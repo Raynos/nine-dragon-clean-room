@@ -12,6 +12,10 @@ export const YARD = {
   dispatch: [72, 5, 44],
 } as const;
 
+/** Measured from the front of Dispatch. The register faces north over
+ * the weighing platform. Leave the narrow coach aisle for the workshop. */
+export const SORTER = { height: 3.87, panel: 1.77, pitch: 2.1, depth: 3 } as const;
+
 export const SCRAP = [
   [63.21, 46.63, 2], [64.56, 46.64, 1], [63.2, 47.89, 1],
   [71.82, 30.82, 2], [73.18, 30.82, 1],
@@ -64,7 +68,11 @@ export const PORTALS = [
 export function yardFight(b: Build): void {
   const f = SQUARE_Y + YARD.ground, h = SQUARE_Y + YARD.top;
   // Dispatch display above the console and the four illuminated lintels.
-  b.screen([68.867, 75.136], [f + 2.15, f + 4.1], [45.87, 46.24]);
+  // The control desk faces north. Include the raised letters on its
+  // reverse and the jutting top and bottom trims when looking down.
+  const [x,,z] = YARD.dispatch;
+  const y = f + SORTER.height, cz = z + SORTER.panel;
+  b.screen([x - 3.23, x + 3.23], [y - .99, y + .99], [cz - .28, cz + .22]);
   for (const [x, z, yaw, width] of PORTALS) {
     const alongX = yaw === Math.PI;
     const span = (u: number, v: number, a: number, c: number) => {

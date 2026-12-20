@@ -475,6 +475,8 @@ export class Play {
   /** how much of these real seconds goes by: time drags for a moment when a blow has told */
   pace(dt: number): number { return this.game.fight.pace(dt); }
   get paused(): boolean { return this.hud.paused; }
+  /** A runner can sidestep across the scales without losing sight of the moving cars. */
+  get followRunner() { return !this.fighting && !this.game.chapter?.station.sorting; }
   get movement() { return this.bot?.hand.move ?? this.s.input.move; }
   get fighting(): boolean { return this.game.fight.fighting || this.game.fight.fighter.fp > 0; }
   /** a drag turns the camera less down the sights */

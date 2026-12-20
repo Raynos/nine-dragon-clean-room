@@ -8,7 +8,7 @@ import { vec } from '../ground/city';
 import { PLATFORMS } from '../ground/stack-rail';
 import type { P3 } from '../places/build';
 import { footbridge } from '../places/stack/footbridge';
-import { YARD } from '../places/stack/yard-fight';
+import { SORTER, YARD } from '../places/stack/yard-fight';
 import { LINE_ID } from '../world/open-rides';
 import type { Offer } from './chapter';
 import { CHALLENGES, type RunMode } from './challenges';
@@ -138,6 +138,8 @@ export class Station {
   }
   private label(code: Code): string { return `${code.color} ${code.symbol} ${code.glyph}`; }
 
+  get sorting(): boolean { return !!this.run; }
+
   get dispatch() {
     const r = this.run;
     if (!r) return null;
@@ -149,7 +151,8 @@ export class Station {
       cars: [0, 1, 2].map((index) => {
         const progress = ((elapsed + 3 * index) % 9) / 9;
         const code = index === target ? crate : decoys[(index - target + 2) % 3];
-        const at = { ...this.dispatchDesk, x: this.dispatchDesk.x + (index - 1) * 2.1, z: this.dispatchDesk.z + 3.1 };
+        // Bay one is on the left facing the register from the scales.
+        const at = { ...this.dispatchDesk, x: this.dispatchDesk.x + (1 - index) * SORTER.pitch, z: this.dispatchDesk.z - SORTER.depth };
         return { index, code, at, progress, loading: progress >= 0.2 && progress <= 0.68 };
       }) };
   }
@@ -224,7 +227,7 @@ export class Station {
   private startDispatch(mode: RunMode): void {
     this.run = { mode, began: this.now, moved: 0, serial: this.serial++ };
     this.g.bark('pang.dispatch');
-    this.g.say(`Load the ${this.label(this.dispatch!.crate)} crate when its car reaches the loading stripe`, 5);
+    this.g.say('Step on the matching stamp. Wait for LOAD.', 2.65);
   }
 
   offer(add: Offer): void {

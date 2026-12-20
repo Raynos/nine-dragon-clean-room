@@ -7,7 +7,7 @@ import { Geo, S, V3 } from '../look/geo';
 import { bakeNoise } from '../look/noise';
 import { abs, attribute, float, min, mix, normalWorldGeometry, positionGeometry, smoothstep, step, texture, uniform, vec2, vec3 } from '../look/tsl';
 import { BRIDGE, SERVICE_DOORS } from '../places/stack/footbridge';
-import { PORTALS, SCRAP, YARD } from '../places/stack/yard-fight';
+import { PORTALS, SCRAP, SORTER, YARD } from '../places/stack/yard-fight';
 import { AMBER, BOTH } from './hoist';
 import { crate, hookEye, ivy } from './yard';
 import { legends } from './plates';
@@ -182,7 +182,8 @@ function dispatch(g: Geo) {
 }
 
 function scales(g: Geo) {
-  g.at(75, 0, 41);
+  const [x,,z] = YARD.dispatch;
+  g.at(x, 0, z - SORTER.depth);
   g.hex(NIGHT).box(6.89, 0.038, 4.48, 0, -0.004);
   for (let i = -4; i <= 4; i++) {
     g.hex(i % 2 ? STEEL : 0x645f52).box(0.657, 0.024, 3.81, i * 0.673, 0.012);
@@ -193,12 +194,12 @@ function scales(g: Geo) {
     g.hex(STEEL).box(0.119, 0.026, 4.31, d * 3.345, 0.009);
     for (let i = -11; i <= 11; i++) g.at(i * 0.28, 0.019, d * 2.119, d * 0.39)
       .hex(AMBER).box(0.131, 0.011, 0.16).pop();
-    for (let i = 0; i < 9; i++) g.hex(BARE).box(0.67, 0.015, 0.087, -12.41 + i * 0.996, 0.007, d * 2.09);
+    for (let i = 0; i < 9; i++) g.hex(BARE).box(0.67, 0.015, 0.087, -9.41 + i * 0.996, 0.007, d * 2.09);
   }
   g.pop();
   for (const d of BOTH) {
-    g.hex(GRIP).box(6.38, 0.044, 0.307, 74.57, -0.004, 44.06 + d * 0.22);
-    for (let i = 0; i < 19; i++) g.hex(RAIL).box(0.08, 0.012, 0.287, 71.53 + i * 0.34, 0.021, 44.06 + d * 0.22);
+    g.hex(GRIP).box(6.38, 0.044, 0.307, x, -0.004, z + .06 + d * 0.22);
+    for (let i = 0; i < 19; i++) g.hex(RAIL).box(0.08, 0.012, 0.287, x - 3.06 + i * 0.34, 0.021, z + .06 + d * 0.22);
   }
 }
 

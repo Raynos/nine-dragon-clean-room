@@ -3,9 +3,11 @@
 import * as T from 'three/webgpu';
 import type { Station } from '../chapter/station';
 import type { Vec } from '../core/hook';
+import { SORTER } from '../places/stack/yard-fight';
 import { Geo } from '../look/geo';
 import { lettering, metalwork } from './fixtures';
 
+const { height, panel, pitch, depth } = SORTER;
 const brass = 0xb78643, worn = 0x4d6260, green = 0x146056, iron = 0x253033;
 const enamel = () => new T.MeshStandardMaterial({ roughness: .56, metalness: .22, vertexColors: true });
 const INK = { Amber: '#ffae48', Blue: '#74c6ff', Jade: '#61ebac' };
@@ -48,33 +50,35 @@ export class DispatchView {
   constructor(scene: T.Scene, private station: Station) {
     this.panels = [control('VALIDATE', '驗票', station.scanner, 1), control('DOOR CUT', '斷電', station.isolator, 1)];
     const a = station.dispatchDesk;
-    this.board.position.set(a.x, a.y, a.z);
+    this.board.position.set(a.x, a.y, a.z + panel);
+    this.board.rotation.y = Math.PI;
     scene.add(this.board, ...this.panels.map(p => p.group));
     const g = new Geo();
-    g.hex(iron).box(6.28, 1.93, .26, 0, 3.13, 1.77);
-    g.hex(brass).box(6.17, 1.83, .038, 0, 3.13, 1.904);
+    g.hex(iron).box(6.28, 1.93, .26, 0, height, 0);
+    g.hex(brass).box(6.17, 1.83, .038, 0, height, .134);
+    const top = height + .96;
     for (const s of [-1, 1]) {
-      g.hex(iron).cyl(.075, .075, 4.09, 10, 2.79 * s, 2.05, 1.77);
-      for (const y of [.21, 1.76, 2.2, 4.05]) g.hex(brass).cyl(.1, .1, .078, 10, s * 2.79, y, 1.77);
-      g.hex(worn).box(6.46, .07, .5, 0, 3.13 + .95 * s, 1.8);
+      g.hex(iron).cyl(.075, .075, top, 10, 2.79 * s, top / 2, 0);
+      for (const y of [.21, 1.76, height - .93, top - .04]) g.hex(brass).cyl(.1, .1, .078, 10, s * 2.79, y, 0);
+      g.hex(worn).box(6.46, .07, .5, 0, height + .95 * s, .03);
     }
     const face = new T.Mesh(new T.PlaneGeometry(6.06, 1.756), this.print);
-    face.position.set(0, 3.13, 1.932);
+    face.position.set(0, height, .162);
     this.board.add(face);
     const back = new T.Mesh(new T.PlaneGeometry(5.99, 1.72), lettering(1024, 280, c => {
       c.fillStyle = '#183031'; c.fillRect(0, 0, 1024, 280);
       c.textAlign = 'center'; c.fillStyle = '#ecc690'; c.font = 'bold 109px serif'; c.fillText('九龍貨運  03', 512, 118);
       c.font = 'bold 56px sans-serif'; c.fillText('PARCEL DISPATCH', 512, 198);
-      c.font = '34px sans-serif'; c.fillText('Select a loading bay behind this desk', 512, 248);
+      c.font = '34px sans-serif'; c.fillText('Loading bays on the other side', 512, 248);
     }));
-    back.position.set(0, 3.13, 1.626); back.rotation.y = Math.PI;
+    back.position.set(0, height, -.144); back.rotation.y = Math.PI;
     this.board.add(back);
-    for (const x of [-2.1, 0, 2.1]) {
-      for (const side of [-1, 1]) g.hex(brass).box(.037, .027, 2.03, x + side * .695, .01, 3.33);
+    for (const x of [-pitch, 0, pitch]) {
+      for (const side of [-1, 1]) g.hex(brass).box(.037, .027, 2.03, x + side * .695, .041, depth + panel);
       const mat = lettering(320, 256, () => {});
       this.markers.push({ mat, ctx: (mat.map!.image as HTMLCanvasElement).getContext('2d')! });
       const pad = new T.Mesh(new T.PlaneGeometry(1.31, 1.06), mat);
-      pad.rotation.x = -Math.PI / 2; pad.position.set(x, .037, 3.1); this.board.add(pad);
+      pad.rotation.x = -Math.PI / 2; pad.position.set(x, .057, depth + panel); this.board.add(pad);
       const shuttle = new T.Group(), body = new Geo();
       body.hex(iron).box(.541, .201, .025).hex(worn).box(.51, .119, .032, 0, .02);
       for (const f of [-1, 0, 1]) body.hex(0xffe4aa).box(.124, .078, .02, .153 * f, .029, .027);
@@ -97,7 +101,7 @@ export class DispatchView {
     const key = game ? [game.moved, clock, game.crate.color, game.crate.symbol, ...game.cars.map(c => +c.loading)].join('/') : 'off';
     for (const [i, m] of this.shunts.entries()) {
       m.visible = !!game;
-      if (game) m.position.set((i - 1) * 2.06 + (game.cars[i].progress - .5) * 1.35, 2.554, 1.993);
+      if (game) m.position.set((i - 1) * pitch + (game.cars[i].progress - .5) * 1.35, height - .576, .223);
     }
     if (key === this.last) return;
     this.last = key;

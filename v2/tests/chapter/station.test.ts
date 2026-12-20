@@ -137,13 +137,28 @@ it('lets the loading cars run without the clock, a best or a purse in practice',
   s.game.save.seconds += CHALLENGES.station.limit + 8;
   s.tick(2);
   expect(station.dispatch?.mode).toBe('practice');
+  // Back onto the scales and sidestep between loads. Teleporting to
+  // each stamp hid a collision between the last bay and the coach.
+  expect(station.sorting).toBe(true);
+  s.look.yaw = Math.PI;
+  const line = station.dispatch!.cars[0].at.z;
+  expect(line).toBeLessThan(station.dispatchDesk.z - 2.5);
+  s.hand.move.y = -1;
+  until(s, 1.5, () => s.hero.pos.z < line + .33);
+  s.hand.move.y = 0; s.tick(15);
   for (let i = 0; i < 3; i++) {
     const run = station.dispatch!, car = run.cars.find((c) => c.code === run.crate)!;
-    place(s, car.at);
+    const dx = car.at.x - s.hero.pos.x;
+    s.hand.move.x = -Math.sign(dx);
+    until(s, 2, () => Math.abs(s.hero.pos.x - car.at.x) < .37);
+    s.hand.move.x = 0; s.tick(15);
+    expect(s.hero.grounded).toBe(true);
+    expect(gap(s.hero.pos,car.at)).toBeLessThan(.68);
     until(s, 9, () => !!station.dispatch?.cars[car.index].loading);
     use(s, `Car ${car.index + 1}`);
   }
   expect(station.dispatch).toBeNull();
+  expect(station.sorting).toBe(false);
   expect(s.game.save.station?.dispatchBest).toBe(0);
   expect(s.game.chapter!.challenges.best('station')).toBeNull();
   expect(s.game.progress.save.coins).toBe(coins);

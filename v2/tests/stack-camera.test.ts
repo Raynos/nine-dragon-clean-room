@@ -5,6 +5,7 @@ import { G_SHELL, G_VEIL, G_WORLD, type Physics } from '../src/core/physics';
 import { fromCar } from '../src/core/rides';
 import { CARS, seats } from '../src/course/car-plan';
 import { FLOORS, onFloor } from '../src/ground/atlas';
+import { SORTER, YARD } from '../src/places/stack/yard-fight';
 import { HANGERS, REVERSE } from '../src/places/stack/station-signs';
 import { ARCH, SHED } from '../src/places/stack/trestle';
 import { STREET } from '../src/ground/stack';
@@ -290,5 +291,34 @@ it('keeps a shoulder camera on the near side of all station boards and the pitch
     for(let i=0;i<16;i++) camera.update(.075,feet,ratio);
     expect(camera.heroShown).toBe(true);
     expect(camera.eye.y).toBeLessThan(SHED.deck+crown[2]);
+  }
+});
+
+it('leaves room for the full camera arm behind all three dispatch bays and the sightline to each car', () => {
+  const {phys} = world;
+  const [x,,z] = YARD.dispatch, base = 255;
+  for (const ratio of aspect) for (const i of [-1,0,1]) {
+    const feet = {x:x+i*SORTER.pitch,y:base+.03,z:z-SORTER.depth};
+    const camera = new SpringCamera(phys);
+    camera.turn(-Math.PI,camera.pitch+.073);
+    for (let j=0;j<17;j++) camera.update(.06,feet,ratio,undefined,{x:i,y:0});
+    const key = JSON.stringify({ratio,feet,eye:camera.eye});
+    expect(camera.arm,key).toBeGreaterThan(4);
+    expect(camera.heroShown,key).toBe(true);
+    const dz = z+SORTER.panel-.4-camera.eye.z;
+    const dy = base+SORTER.height-camera.eye.y, dx = feet.x-camera.eye.x;
+    const d = Math.hypot(dx,dy,dz);
+    expect(phys.cast(camera.eye.x,camera.eye.y,camera.eye.z,dx/d,dy/d,dz/d,d,G_WORLD|G_VEIL|G_SHELL),key).toBeNull();
+  }
+  // The dispatch panel's rim and both faces must be clear of the lens.
+  const rear=phys.cast(70.5,258.2,45,0,0,1,1,G_VEIL);
+  expect(rear?.t).toBeLessThan(.62);
+  expect(phys.cast(70.5,257.8,45,0,0,1,1,G_VEIL)).toBeNull();
+  for(const ratio of aspect) for(const pitch of [-.105,-1.013]) {
+    const camera=new SpringCamera(phys);
+    camera.yaw=-286.386*Math.PI/180;
+    camera.pitch=pitch;
+    for(let i=0;i<15;i++)camera.update(1/30,{x:70.5,y:255.032,z:45.5},ratio);
+    expect(camera.heroShown,JSON.stringify({ratio,pitch,eye:camera.eye})).toBe(true);
   }
 });
