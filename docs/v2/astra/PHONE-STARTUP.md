@@ -87,6 +87,16 @@ The first scene used to order eight fighters on its opening frame. The build at 
 
 The 360 × 780 profile includes the departed-page release at `05a770bb`. In the same viewport before that change, refresh peaked at 379 MiB of JavaScript backing storage and 1,749 MiB renderer RSS. With the release, the observed peaks were 202 MiB and 1,612 MiB. Instrumented actual reloads confirmed that the departing page freed 92 MiB of scene arrays in WebGL2 and 109 MiB in WebGPU. A simulated persisted pagehide kept the arrays in place. WebGPU refresh RSS still varied substantially across runs.
 
+The WebGPU build at `1279e354` fixes the interpretation of packed static normals, colours and face coordinates. Three widened the half-float wrapper’s Uint16 backing to Uint32 on upload, then read it as half floats. A reference render with controlled colour, normal and UV values reproduced the wrong colours. The native Float16Array path matched the Float32 readback pixel for pixel when given the same half-precision inputs. Browsers without Float16Array use the original Float32 values. Three real Arrival shots resembled the same-build Float32 fallback and corrected visibly magenta walls and bridge surfaces. At the menu the native path used 17.7 MiB less tracked GPU storage than the old WebGPU path.
+
+In the full 402 × 874 local WebGPU profile, this build reached the menu in 2.48 s cold and 2.28 s after refresh. Cold renderer RSS peaked at 1,218 MiB and GPU-process RSS at 465 MiB, down from 2,226 MiB and 671 MiB in the original baseline. Refresh peaked at 1,569 MiB renderer RSS and 489 MiB GPU-process RSS. All nine shots, four audio playback checks, and both touch movement checks passed. A fresh-browser control with an empty Three canvas at the same viewport and drawing ratio measured 321 MiB renderer RSS and 111 MiB GPU-process RSS in WebGPU, and 324 MiB and 111 MiB in WebGL2.
+
+## Remaining startup costs
+
+The local WebGL2 profile before the WebGPU fix took about 3.9 s to the menu while sampling CPU and allocations. About 818 ms were attributed to WebGL shader-link completion and 520 ms to building shader code. `PlaceLook.create` accounted for 791 ms inclusive and `Play.create` for 360 ms inclusive. Inclusive timings can overlap. Temporary geometry lists dominate allocation traffic. The profile attributed 628 MiB of cumulative allocation to array appends, 157 MiB to vertex construction and 108 MiB to geometry merges. These readings include objects the browser collected during startup.
+
+A separate retained-memory census at the menu after a forced collection found 50 MiB of JavaScript heap and 169 MiB of JavaScript backing storage in WebGL2. Identifiable backing stores included 92 MiB of scene geometry, 32 MiB of detached town bodies and pose arrays, 9 MiB of lamp fields, 6 MiB of triangle-range copies and masks, 12 MiB of gameplay data and 6 MiB of renderer objects. The WebGPU run before correcting half attributes held about 18 MiB more scene geometry. Browser-native memory and worker heaps are separate.
+
 ## Where memory went
 
 - Peak JavaScript memory rose during scenery construction and again while preparing actors and the first draw. Native browser allocations and worker isolates are outside the JavaScript heap reading.
