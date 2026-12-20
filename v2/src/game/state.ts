@@ -11,6 +11,7 @@ import type { ArchiveSave } from '../chapter/archive';
 import type { KiteSave } from '../chapter/kite';
 import type { StationSave } from '../chapter/station';
 import type { BestiarySave } from '../chapter/bestiary';
+import type { ChallengeTimes } from '../chapter/challenges';
 import type { HuntSave } from '../chapter/hunts';
 import type { BlackoutSave } from '../chapter/blackout';
 import type { ContractSave } from '../chapter/contracts';
@@ -42,6 +43,7 @@ export interface GameSave {
   blackout?: BlackoutSave;
   hunts?: HuntSave;
   bestiary?: BestiarySave;
+  challengeTimes?: ChallengeTimes;
   station?: StationSave;
   fishPump?: FishPumpSave;
   escape?: EscapeSave;

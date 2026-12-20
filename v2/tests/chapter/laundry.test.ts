@@ -125,6 +125,8 @@ describe('Goods Yard laundry run', () => {
     const loaded = read(write(w.game.kept()));
     if (!loaded || loaded === 'newer') throw new Error('The laundry save did not read back');
     expect(loaded.save.laundryBest).toBe(race(w).best);
+    expect(loaded.save.challengeTimes?.square).toBe(race(w).best);
+    expect(w.game.chapter!.challenges.cosmetics).toContainEqual(expect.objectContaining({ district: 'square', id: 'laundry-ribbon' }));
     expect(loaded.save.quests.flags).toEqual(expect.arrayContaining(['ladder', 'laundry-won']));
   });
 

@@ -7,10 +7,10 @@ import { M } from '../metrics';
 import type { P3 } from '../places/build';
 import { RACK } from '../places/stack/rack';
 import type { Offer } from './chapter';
+import { CHALLENGES } from './challenges';
 
-export const LAUNDRY_LIMIT = 90;
+export const LAUNDRY_LIMIT = CHALLENGES.square.limit;
 export const LAUNDRY_FLAGS = ['ladder', 'laundry-won'] as const;
-const FIRST_WIN = 12;
 const at = (p: P3): Vec => vec(world(p));
 const timed = at([-90.5, 0, -44.6]);
 const practice = at([-90.5, 0, -46.4]);
@@ -60,7 +60,7 @@ export class Laundry {
       else { next = 'Board the laundry rack'; checkpoint = car ?? crank; }
     } else if (stage === 1) { next = 'Pass Mei’s rooftop radio'; checkpoint = radio; }
     return { status, next: active ? next : null, checkpoint: active ? checkpoint : null,
-      time: this.ticks * M.tick, best: this.g.save.laundryBest ?? null };
+      time: this.ticks * M.tick, best: this.g.chapter?.challenges.best('square') ?? this.g.save.laundryBest ?? null };
   }
 
   tick(): void {
@@ -141,16 +141,11 @@ export class Laundry {
     g.bark('tenant.bell');
     if (status === 'practice') { g.say('Laundry practice complete', 5); return; }
     const time = this.ticks * M.tick;
-    const best = g.save.laundryBest;
-    if (best === undefined || time < best) {
-      g.save.laundryBest = time;
-      g.bark('mei.record');
-    }
-    if (!g.log.flag('laundry-won')) {
-      g.log.raise('laundry-won');
-      g.earn(FIRST_WIN);
-      g.say(`Laundry run · ${time.toFixed(1)} s · Laundry ribbon earned`, 6);
-    } else g.say(`Laundry run · ${time.toFixed(1)} s`, 5);
+    const result = g.chapter!.challenges.complete('square', time);
+    if (!result) return;
+    if (result.best) { g.save.laundryBest = time; g.bark('mei.record'); }
+    if (!g.log.flag('laundry-won')) g.log.raise('laundry-won');
+    g.say(result.text, 6);
   }
 
   private startClimb(up: boolean): void {

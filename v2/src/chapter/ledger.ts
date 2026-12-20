@@ -55,10 +55,8 @@ export function streetLog(c: Chapter): string {
   if (g.log.flag('trolley-breach')) notes.push('Eighteen Steps · The freight trolley went straight through the shields.');
   if (g.log.flag('steps-fire-bucket')) notes.push('Long Landing · You stood in the bucket line and saved the stairs.');
   if (g.log.flag('steps-fire-glide')) notes.push('Bridge House · You glided in and got the tenant out.');
-  if (g.save.trolley?.best) notes.push('Freight rings · Best delivery ' + g.save.trolley.best.toFixed(2) + ' seconds.');
   if (g.log.flag('thread-seen')) notes.push(g.log.flag('thread-grip') ? 'Red Thread · Braided grip recovered.' : 'Red Thread · Follow the sightings. Cut the line as it glints.');
   if (g.log.flag('ladder')) notes.push('Pigeon Roofs · Ladder open from the goods yard.');
-  if (g.save.laundryBest) notes.push('Temple bell · Best time ' + g.save.laundryBest.toFixed(2) + ' seconds · Laundry ribbon earned.');
   if (g.log.flag('switch-clean')) notes.push('Clean crossing · Breaker stripe earned.');
   notes.push(...c.finds.survey,...c.finds.visits.souvenirs);
   if (g.log.flag('tea-room')) notes.push('The Second Latch · A quiet pot of tea behind the yard.');
@@ -67,10 +65,11 @@ export function streetLog(c: Chapter): string {
   const sightings = c.hunts.reports.map(r => '<li><h4>' + r.name + '</h4><p>' + r.counter + '</p><small>' +
     r.sightings.join(' · ') + (r.rewarded ? ' · Reward claimed' : '') + '</small></li>');
   if (g.log.flag('station-footbridge')) notes.push('Tower Yard · The service bridge beside the platform is open.');
-  if (g.save.station?.dispatchBest) notes.push('Parcel dispatch · ' + g.save.station.dispatchBest + '/3 crates loaded on your best run.');
+  if (g.save.station?.dispatchBest && !c.challenges.best('station')) notes.push('Parcel dispatch · ' + g.save.station.dispatchBest + '/3 crates loaded on your best run.');
   if (g.log.flag('kite-spool')) notes.push('Goldfish Landing · Ho’s silk is on your hook.');
   const print = c.kite.print;
   const saved = signals.saved;
+  const records = c.challenges.records.map((r) => `<li><h4>${r.name}</h4><p>${r.best.toFixed(2)} seconds · ${r.reward.name} earned</p></li>`);
   const title = `Inspection tapes · ${saved.length}/${RECEIVERS.length}`;
   const tapes = saved.map((r) => `<li><h4>${r.title}</h4><p>${r.clue}</p><small>${r.place} · ${MHZ(r.frequency)} MHz</small><button data-tape="${r.district}">Listen</button></li>`);
   if (g.log.flag('radio-families')) tapes.push('<li><h4>Occupied</h4><p>Six streets speaking through the train aerial.</p><button data-tape="train">Listen</button></li>');
@@ -79,6 +78,7 @@ export function streetLog(c: Chapter): string {
     ${print ? `<section class="train-print"><h3>Siu’s Roof · Exposure ${g.save.kite?.photos}</h3><a href="${print}" download="nine-dragon-train.jpg"><img alt="Your photograph of the monorail" src="${print}"><span>Save photograph ↓</span></a></section>` : ''}
     ${sightings.length ? `<section class="been"><h3>Rare sightings</h3><ul>${sightings.join('')}</ul></section>` : ''}
     ${notes.length ? `<section class="been"><h3>Around the city</h3><ul>${notes.map((n) => '<li><p>' + n + '</p></li>').join('')}</ul></section>` : ''}
+    ${records.length ? `<section class="been"><h3>Personal bests</h3><ul>${records.join('')}</ul></section>` : ''}
     ${tapes.length ? `<section class="been tapes"><h3>${title}</h3><ul>${tapes.join('')}</ul></section>` : ''}`;
 }
 export function replay(c: Chapter, which: string): void {

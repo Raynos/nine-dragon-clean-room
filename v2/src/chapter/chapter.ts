@@ -27,6 +27,7 @@ import { Contracts } from './contracts';
 import { SwitchPuzzle } from './switch';
 import { Partner } from './shan';
 import { districtShops } from './vendors';
+import { Challenges } from './challenges';
 import { COLLECTOR, squareShutter, storyWave } from './encounters';
 
 export type Offer = (at: Vec, reach: number, label: string, action: () => void,
@@ -63,8 +64,10 @@ export class Chapter {
   readonly carriage: Carriage;
   readonly contracts: Contracts;
   readonly laundry: Laundry;
+  readonly challenges: Challenges;
   readonly switchPuzzle: SwitchPuzzle;
   constructor(readonly g: Game) {
+    this.challenges = new Challenges(g);
     this.shan = new Partner(g);
     const rack = g.rides.get(RACK.id);
     if (rack) rackHook(g.hero, rack);

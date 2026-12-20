@@ -11,6 +11,7 @@ import { readDefense } from '../chapter/defense';
 import { readHeat, readSurge } from '../chapter/heat';
 import { readBattery } from '../chapter/battery';
 import { readBestiary } from '../chapter/bestiary';
+import { readChallengeTimes } from '../chapter/challenges';
 import { readArchive } from '../chapter/archive';
 import { readKite } from '../chapter/kite';
 import { readStation } from '../chapter/station';
@@ -86,6 +87,7 @@ export function read(raw: string | null): Loaded | 'newer' | null {
   if (handCity()?.stack) {
     save.weapons = readWeapons(s.weapons, level, true);
     save.bestiary = readBestiary(s.bestiary, save.seconds);
+    save.challengeTimes = readChallengeTimes(s.challengeTimes);
   }
 
   save.quests.done = strings(q.done).filter((id) => all().some((x) => x.id === id));
