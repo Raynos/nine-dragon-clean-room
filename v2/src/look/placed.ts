@@ -519,8 +519,11 @@ export class PlaceLook {
     const shadows = this.street && !this.phone;
     if (shadows) { sun.updateMatrixWorld(); sun.shadow.updateMatrices(sun); }
     const shadow = shadows ? sun.shadow.getFrustum() : null;
-    const flip = PlaceLook.flip.makeScale(1, -1, 1).setPosition(0, this.look.ground.target.position.y * 2, 0);
+    const mirrorY = this.look.ground.target.position.y;
+    const flip = PlaceLook.flip.makeScale(1, -1, 1).setPosition(0, mirrorY * 2, 0);
     const wet = PlaceLook.mirror.setFromProjectionMatrix(PlaceLook.m4.multiply(flip), cam.coordinateSystem, cam.reversedDepth);
+    // The reflected frustum above lacks the oblique near plane the renderer puts at the water surface.
+    const mirrorFloor = !cam.reversedDepth && cam.position.y > mirrorY + .1 ? mirrorY : undefined;
     let key = '';
     for (let i = 0; i < this.lots.length; i++) {
       const l = this.lots[i];
@@ -536,7 +539,7 @@ export class PlaceLook {
         const reach = this.phone ? 32 : 120, mirror = l.mid ? Math.hypot(this.heroAt.x - l.mid.x, this.heroAt.z - l.mid.z) < l.mid.r + reach + (l.mirror ? 13 : 0) : d < 85;
         if (l.ranges) {
           l.mirror = mirror;
-          if (l.statics.visible) for (const range of l.ranges) range.update(f, shadow, mirror ? wet : null);
+          if (l.statics.visible) for (const range of l.ranges) range.update(f, shadow, mirror ? wet : null, mirrorFloor);
         } else if (mirror !== l.mirror) { l.mirror = mirror; l.statics.traverse((o) => { if (o.layers.mask & 1 && !o.userData.low) { if (mirror) o.layers.enable(MIRROR); else o.layers.disable(MIRROR); } }); }
       }
       if (now - l.seen < 1000) key += i + (l.near ? ',' : 'f,');
