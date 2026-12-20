@@ -51,6 +51,27 @@ The local WebGL2 streaming run confirmed that the audio engine played all four l
 
 The throttled build played all four voice lines and completed both movement checks. The longer worst frame gap remains a regression in this sample. Playwright WebKit timed out at browser launch before loading a page with either the newly installed 27.2 build or the cached executable.
 
+## Follow-up measurements
+
+The build at `b7a3cd4e` uses the same landscape throttle and benchmarks the same opening and saved refresh. It prepares the people in the first street, reads the smaller Courier and Square head packs, and reduces temporary geometry and lighting work.
+
+| Throttled Chrome WebGL2 | Baseline | Follow-up |
+|---|---:|---:|
+| Cold menu ready | 30.47 s | 17.52 s |
+| Refresh menu ready | 17.55 s | 9.70 s |
+| Cold first touch movement | 63.64 s | 50.35 s |
+| Refresh first touch movement | 20.33 s | 12.91 s |
+| Cold peak renderer RSS | 2,145 MiB | 1,245 MiB |
+| Refresh peak renderer RSS | 3,439 MiB | 1,550 MiB |
+| Cold peak GPU-process RSS | 653 MiB | 373 MiB |
+| Refresh peak GPU-process RSS | 670 MiB | 374 MiB |
+| CPU scene geometry at first movement | 276 MiB | 99 MiB |
+| Estimated GPU allocations at first movement | 681 MiB | 287 MiB |
+
+The follow-up's cold JavaScript heap peaked at 191 MiB and its backing storage at 212 MiB. Refresh peaked at 318 MiB and 261 MiB respectively. For the first 0.8 s after refresh the browser still reported 212 MiB of backing storage, then it briefly rose to 261 MiB before dropping to 208 MiB by the movement check. The four largest static kit meshes occupied 35.4 MiB in total. Three attributed 85 MiB to geometry, 199 MiB to textures, and 3 MiB to programs and uniform buffers. The end-of-run resource timing includes the main page and active workers. Exited workers and their requests can be absent from those totals.
+
+The build at `e211b9e8` also releases finished crowd jobs and removes 24 MiB of depth attachments from the fixed phone Stack shadow and height passes. Readbacks of the three colour maps and the cloth map matched the previous depth-backed versions byte for byte on both backends. A single local WebGPU portrait run reached the menu in 2.70 s, played all four lines across nine shots, accepted touch movement, and ended at a 277 MiB Three allocation estimate. The renderer and GPU-process peaks in that run were 1,360 MiB and 472 MiB. Chrome already held 268 MiB of renderer RSS before navigation in the throttled landscape run.
+
 ## Where memory went
 
 - Peak JavaScript memory rose during scenery construction and again while preparing actors and the first draw. Native browser allocations and worker isolates are outside the JavaScript heap reading.
@@ -79,4 +100,4 @@ node v2/tools/bench-phone.mjs http://127.0.0.1:47725/ /tmp/phone-landscape.json 
 node v2/tools/bench-phone.mjs http://127.0.0.1:47725/ /tmp/phone-webkit.json --webkit
 ```
 
-The JSON contains absolute phase times, drawn-frame times, opening shots and audio playback, main-page resource timing, Chrome heap and process samples, and Three's end-of-run memory counters. `--graphics` records WebGPU texture descriptors. WebKit runs the same story checks, with keyboard movement for the final probe because the Chrome touch-injection protocol is unavailable. Use repeated fresh-browser runs to establish a stable time and memory range.
+The JSON contains absolute phase times, drawn-frame times, opening shots and audio playback, resource timing from the main page and active workers, Chrome heap and process samples, and Three's end-of-run memory counters. `--graphics` records WebGPU texture descriptors, and `--profile` records Chrome's sampled CPU and allocation profiles from navigation to the menu. WebKit runs the same story checks, with keyboard movement for the final probe because the Chrome touch-injection protocol is unavailable. Use repeated fresh-browser runs to establish a stable time and memory range.
