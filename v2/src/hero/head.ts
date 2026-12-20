@@ -535,7 +535,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
     const part = 0.0031 * Math.sin(5.6 * theta - 0.83) + 0.0019 * Math.sin(10.4 * theta + 1.4);
     const front = 0.134 + rec - fringe - 0.01 * Math.cos(Math.min(a, 0.9) * 1.7) + 0.01 * ss(0.45, 0.85, a) * (1 - p.sex * 0.6)
       + (part - 0.0045 * G(theta + 0.08, 0.17)) * ss(1.04, 0.72, a);
-    const sweep = cut === 'parted' ? 0.0063 * G(theta - 0.22, 0.48) + 0.0046 * G(theta + 0.67, 0.17) - 0.003 * G(theta + 0.39, 0.081) : 0;
+    const sweep = cut === 'parted' && style === 'short' ? 0.0063 * G(theta - 0.22, 0.48) + 0.0046 * G(theta + 0.67, 0.17) - 0.003 * G(theta + 0.39, 0.081) : 0;
     const root = front - (cropped ? 0.008 : 0.004) * G(theta - 0.19, 0.35) - sweep;
     const temple = root - (cut ? 0.032 : 0.024) * ss(0.68, 1.03, a) + 0.0022 * Math.sin(theta * 7);
     const side = lerp(temple, cut ? 0.052 : style === 'long' ? 0.048 : 0.061, ss(cut ? 1 : 0.94, 1.22, a));
@@ -702,7 +702,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
           if (fringe && cut === 'parted') {
             const side = px0 < -.021 ? -1 : 1;
             lock(theta, Y, {
-              len: .051 + .016 * r(), width: width * .97, nseg: 6, grav: .38, lift0: .0015, lift1: .004, swell: .004, shade,
+              len: Math.min(.049 + .013 * r(), Math.max(.019, (py0 - yBrow - .002) * 1.22)), width: width * .91, nseg: 6, grav: .32, lift0: .0015, lift1: .004, swell: .004, shade,
               flow: (_pt, out, t) => out.set(side * (.92 - .53 * t), -.43 - .65 * t, .15 - .52 * t),
             });
           } else if (fringe) lock(theta, Y, { len: clamp((py0 - (yBrow + 0.001 + 0.016 * r() * r())) * (1.05 + 0.3 * r()), 0.02, 0.08), width: width * 0.8, nseg: 5, grav: 0.75, lift0: 0.002, lift1: 0.004 + 0.003 * r(), shade,
@@ -758,7 +758,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
     if (cut && q >= 0.6) {
       const count = Math.round((cut === 'parted' ? 44 : 30) * q);
       for (let i = 0; i < count; i++) {
-        const parted = cut === 'parted';
+        const parted = cut === 'parted', curtain = parted && style === 'long';
         // A few broad locks sit under the finer strays. Cluster the roots
         // into runs that share a bend and lie at different depths over the
         // temple. Keep the long side of the part clear of the eyebrows.
@@ -767,11 +767,11 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
         const Y = hairline(theta) + (parted ? 0.007 + loose * 0.004 + r() * 0.008 : 0.004 + r() * 0.03);
         const side = theta < -0.42 ? -1 : 1;
         lock(theta, Y, {
-          len: parted ? 0.042 + r() * 0.016 - loose * 0.0035 : 0.025 + 0.015 * r(),
-          width: parted ? 0.0086 + 0.0085 * r() : 0.002 + 0.004 * r(), nseg: parted ? 7 : 4,
-          grav: parted ? 0.26 : 0, lift0: 0.001, lift1: parted ? 0.006 + 0.003 * r() : 0.002,
-          swell: parted ? 0.014 + r() * 0.004 + loose * 0.003 : 0.004,
-          shade: 0.7 + 0.62 * r(), body: (parted ? 0.83 : 0.59) + 0.34 * r(), silver: parted ? 0 : 0.086 * Math.pow(r(), 2),
+          len: curtain ? 0.031 + r() * 0.014 : parted ? 0.042 + r() * 0.016 - loose * 0.0035 : 0.025 + 0.015 * r(),
+          width: curtain ? 0.003 + 0.0045 * r() : parted ? 0.0086 + 0.0085 * r() : 0.002 + 0.004 * r(), nseg: parted ? 7 : 4,
+          grav: curtain ? 0.145 : parted ? 0.26 : 0, lift0: 0.001, lift1: parted ? 0.006 + 0.003 * r() : 0.002,
+          swell: curtain ? 0.008 + r() * 0.004 : parted ? 0.014 + r() * 0.004 + loose * 0.003 : 0.004,
+          shade: 0.7 + 0.62 * r(), body: (parted && !curtain ? 0.83 : 0.59) + 0.34 * r(), silver: parted ? 0 : 0.086 * Math.pow(r(), 2),
           flow: (_p, v, t) => { if (parted) v.set(side * (0.97 - 0.39 * t + loose * 0.19), 0.29 - (1.24 - loose * 0.24) * t, 0.53); else v.set(side * 0.12, 0.54, -1); },
         });
       }
