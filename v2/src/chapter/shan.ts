@@ -8,6 +8,7 @@ import type { SceneLens } from '../scene/player';
 import { aim } from '../scene/shot';
 import type { PersonId } from '../quests/people';
 import type { Beat } from '../quests/types';
+import type { Live } from '../town/crowd';
 import type { Offer } from './chapter';
 import type { ChapterLine } from './dialogue';
 
@@ -27,9 +28,14 @@ const shoe: ChapterLine[] = ['shan.breather','you.shoe','shan.seam','you.tooth',
 
 const dist = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 const hidden = { x: -1000, y: -5000, z: -1000 };
+type Walker = Pick<Live, 'pos' | 'vel' | 'doing'>;
 /** Shan can lag behind, take a parallel stair or catch up off camera. Never
  * teleport in front of the player, into a conversation or onto their landing. */
 export class Partner {
+  traffic?: Iterable<Walker>;
+  private crossing: Walker | null = null;
+  private yieldUntil = 0;
+  private checkTrafficAt = 0;
   private glance: { item:'window'|'pencil'; from:Vec; waiting:boolean } | null=null;
   private path: Vec[] = [];
   private next = 0;
@@ -82,6 +88,38 @@ export class Partner {
     const g = this.g, h = g.hero.pos, p = g.folk.of('shan').pos;
     return !this.gone && !g.log.flag('shot') && !g.fight.fighting && Math.abs(h.y - p.y) < 1.5
       && dist(h, p) < 5 && dist(h, g.at('dragon-gate-square:radio')) < 4.5;
+  }
+  get yielding(): boolean { return !!this.crossing && this.g.time < this.yieldUntil; }
+
+  private yieldToTraffic(p: Vec, vx: number, vz: number): boolean {
+    const g = this.g, t = g.time;
+    if (!this.traffic || !g.hero.grounded || g.fight.fighting || dist(p, g.hero.pos) > 6) {
+      this.crossing = null;
+      return false;
+    }
+    if (this.yielding && this.crossing?.doing === 'walk') {
+      const q = this.crossing.pos, actor = g.folk.of('shan');
+      actor.facing += angDiff(actor.facing, Math.atan2(q.x - p.x, q.z - p.z)) * .23;
+      return true;
+    }
+    this.crossing = null;
+    if (t < this.checkTrafficAt) return false;
+    this.checkTrafficAt = t + .12;
+    for (const walker of this.traffic) {
+      if (walker.doing !== 'walk' || Math.abs(walker.pos.y - p.y) > .85) continue;
+      const x = walker.pos.x - p.x, z = walker.pos.z - p.z, range = x * x + z * z;
+      if (range < .9 ** 2 || range > 4 ** 2) continue;
+      // Predict when their walking paths come closest over the next few steps.
+      const dx = walker.vel.x - vx, dz = walker.vel.z - vz;
+      const meet = -(x * dx + z * dz) / (dx * dx + dz * dz);
+      if (!(meet > .08 && meet < .65) || Math.hypot(x + dx * meet, z + dz * meet) > .72) continue;
+      if (!g.nav.lineClear(p, walker.pos)) continue;
+      this.crossing = walker;
+      this.yieldUntil = t + .62;
+      this.checkTrafficAt = t + 2.5;
+      return true;
+    }
+    return false;
   }
   private remember(item:'window'|'pencil') {
     this.glance={item,from:{...this.g.hero.pos},waiting:true};
@@ -188,7 +226,12 @@ export class Partner {
       this.path.shift(); this.walking = false;
       return;
     }
-    const by = Math.min(length, M.tick * Math.min(10.5, 2.4 + d * .7 + (active ? Math.hypot(v.x, v.z) * .45 : 0)));
+    const speed = Math.min(10.5, 2.4 + d * .7 + (active ? Math.hypot(v.x, v.z) * .45 : 0));
+    if (this.yieldToTraffic(p, dx * speed / length, dz * speed / length)) {
+      actor.walking = this.walking = false;
+      return;
+    }
+    const by = Math.min(length, M.tick * speed);
     const x = p.x + dx / length * by, z = p.z + dz / length * by;
     const floor = nav.nearest({ x, y: p.y + (q.y - p.y) * by / length, z }, .85);
     if (!floor || Math.hypot(x - h.x, z - h.z) < .8 || Math.abs(floor.y - p.y) > .56) {

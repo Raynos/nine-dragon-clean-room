@@ -119,6 +119,33 @@ describe('Shan’s day off',()=>{
     again.hand.tap('interact'); again.tick(2);
     expect(again.game.box?.now?.id).toBe('shan.book');
   });
+  it.each([
+    { x: -96, y: 250, z: -28.5 },
+    { x: -85, y: 264, z: -34 },
+  ])('lets a moving resident pass Shan at $y while the Courier keeps walking', async at => {
+    const { game, hero, hand, tick } = await walk('crossing');
+    const shan = game.chapter!.shan;
+    hero.teleport(at);
+    const start = { x: at.x - 3, y: at.y, z: at.z };
+    game.folk.put('shan', start, Math.PI / 2);
+    const person = { pos: { x: start.x + 1.35, y: at.y, z: start.z - 1.25 }, vel: { x: 0, y: 0, z: 3.4 }, doing: 'walk' as const };
+    shan.traffic = [person];
+    hand.move.y = .45;
+    const timer = () => { person.pos.z += person.vel.z / 60; tick(); };
+    for (let i = 0; i < 18 && !shan.yielding; i++) timer();
+    expect(shan.yielding, JSON.stringify({ hero: hero.pos, shan: game.folk.of('shan').pos, person: person.pos })).toBe(true);
+    const before = { ...hero.pos }, waited = { ...game.folk.of('shan').pos };
+    for (let i = 0; i < 18; i++) timer();
+    expect(hero.pos.x - before.x).toBeGreaterThan(.5);
+    expect(game.folk.of('shan').pos).toEqual(waited);
+    expect(game.folk.of('shan').walking).toBe(false);
+    hand.move.y = 0;
+    for (let i = 0; i < 80; i++) timer();
+    expect(shan.yielding).toBe(false);
+    expect(game.folk.of('shan').pos.x - waited.x).toBeGreaterThan(1);
+    expect(game.log.save.on['dead-drop']).toBe(0);
+    expect(game.fight.fighting).toBe(false);
+  });
   it('keeps the pencil in shot, then stows it in the spine when you move away',async()=>{
     const {game:g,hero,tick,phys}=await walk('red-pencil'), shan=g.chapter!.shan;
     for(const flag of ['day-off','day-no','shot','bounty'])g.log.raise(flag);
