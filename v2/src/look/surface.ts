@@ -23,6 +23,7 @@ type N = any;
 
 /** What every look material shares. Built once by createLook(). */
 export interface LookCtx {
+  showers?: import('./showers').Showers;
   tier: LookTier;
   noise: THREE.Texture;
   lamps: LampField;

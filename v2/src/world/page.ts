@@ -3,7 +3,7 @@
 //   ?yaw=90&pitch=20     look that way at the start (degrees; yaw 0 is north, 90 east; pitch up)
 //   ?story=<state>       netsUp, fallen, returned, fortDone, climbedOut (default: netsUp)
 //   (none of these)      the game itself, from a fresh start (game/play.ts); ?walk=1 walks in the empty city instead
-//   ?rain=0..1           how hard it rains, to the ear (default 0.7); ?mute=1 for no sound
+//   ?rain=0..1           hold showers at a fixed intensity. ?mute=1 for no sound
 //   ?town=0              nobody on the street, to see what its people cost
 //   ?still=1             no hero and no readings: a picture from eye height at the start
 import * as THREE from 'three/webgpu';
@@ -26,6 +26,7 @@ import { Rides } from '../core/rides';
 import { damp } from '../core/rng';
 import { CellStream, type CellMeshes, type CellSource } from '../core/stream';
 import { PlainDay } from '../ground/day';
+import { rainfall } from './weather';
 import { massing } from '../places/massing';
 import { ears } from '../ground/ears';
 import { livePanel } from '../dev/live';
@@ -148,8 +149,15 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const live = q.get('live') === '1' ? livePanel(tier.fps, () => `${tier.name} tier, ${backend}, ${size()}\n${draws()}\ncells in ${stream.loaded}, stood still for one ${stream.heldFor.toFixed(1)} s\nslowest cell ${old?.worst.id} ${old?.worst.ms.toFixed(0)} ms`) : null;
 
   const sound = new PageSound(q, tier.name, { where: hand ? ears(hand) : where!, phys });
-  // (after the rain: the stones are still wet, the sky is not)
+  // Wet stones in the opening, then passing showers. The crowd, costume,
+  // lamps, ripples, roof impacts and audio all follow the same front.
+  const showers = stack && day && 'look' in day ? day.look.ctx.showers : undefined;
   if (hand && !q.has('rain')) sound.wet = 0;
+  const autoRain = !q.has('rain') && !q.has('day');
+  if (showers) {
+    showers.cars = view.lines.find(line => line)?.cars;
+    showers.amount.value = sound.wet;
+  }
   // the street's people. In the game they know its foes, its folk and its quests (town/game.ts)
   const town = peopled ? new Town({ shopCats: !!stack, scene: view.scene, camera: view.camera, sun: day && 'look' in day ? day.look.day : null, phys, tier, sound, rides, plans: who, ready: (p) => stream.ready(cellOf(p.x, p.y, p.z)) }) : null;
   await heads;
@@ -222,6 +230,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     turn.was = turn.now;
     stream.tick(hero.pos, hero.vel);
     if (stream.holds(hero.pos, hero.vel) || cover.up) { rides.still(); phys.step(); return; }
+    if (showers && autoRain) showers.amount.value = sound.wet = rainfall(play?.game.time ?? time);
     if (play) { play.tick(); town?.tick(street(play.game, hero)); turn.now += play.game.turned; if (Math.hypot(hero.pos.x - was.x, hero.pos.y - was.y, hero.pos.z - was.z) > 3) Object.assign(was, hero.pos); return; }
     hero.tick(input, cam);
     turn.now += rides.tick(hero);

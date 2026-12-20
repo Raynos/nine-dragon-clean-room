@@ -30,6 +30,7 @@ export type { Lamp } from './lamps';
 export type { LookTier } from './tier';
 
 export interface LookOpts {
+  showers?: import('./showers').Showers;
   /** the box the lamp field covers, in metres */
   fieldMin: THREE.Vector3;
   fieldMax: THREE.Vector3;
@@ -102,7 +103,7 @@ export class Look {
     }
     this.day = new Day(noise, this.time, this.tier.name === 'phone');
     if (opts.byOpenness) this.day.field = this.lamps;
-    this.ctx = { tier: this.tier, noise, lamps: this.lamps, day: this.day, time: this.time, wet: this.wet, isGL: this.isGL, salt: opts.salt };
+    this.ctx = { tier: this.tier, noise, lamps: this.lamps, day: this.day, time: this.time, wet: this.wet, isGL: this.isGL, salt: opts.salt, showers: opts.showers };
     this.atlas = new SignAtlas();
     this.ground = makeWetGround(this.ctx, opts.groundY ?? 0, opts.footprints);
     scene.add(this.ground.target);

@@ -117,12 +117,19 @@ export function makeAir(ctx: LookCtx, scene: THREE.Scene): Air {
     const len = h3.mul(0.5).add(0.55);
     const wide = float(0.011).add(h2.mul(0.008));
     const world = wp.add(right.mul(positionGeometry.x.mul(wide))).add(fall.mul(positionGeometry.y.mul(len)));
-    rainMat.positionNode = world;
+    if (ctx.showers) {
+      // Reject all four corners together, before rasterisation. Test the
+      // lower end of the streak so long drops never poke through a ceiling.
+      const open = step(ctx.showers.top(wp.xz), wp.y.sub(len.mul(.5)));
+      const alive = step(hash(id.add(22.7)), ctx.showers.amount);
+      rainMat.positionNode = mix(vec3(0, -500, 0), world, open.mul(alive));
+    } else rainMat.positionNode = world;
     const u = uv();
     const fade = smoothstep(0.0, 0.3, u.y).mul(smoothstep(1.0, 0.6, u.y)).mul(float(1).sub(abs(u.x.sub(0.5)).mul(2)));
     // a drop is a lens: it shows the lamps round it, plus a little of the sky
     const near = smoothstep(0.5, 3.0, length(wp.sub(cameraPosition)));
-    rainMat.colorNode = vec3(0.07, 0.08, 0.1).add(lamps.at(wp).add(lamps.actorAt(wp)).mul(0.11)).mul(fade).mul(near);
+    const glint = ctx.showers ? mix(vec3(.08,.1,.13), vec3(.38,.47,.55), ctx.day.k) : vec3(.07,.08,.1);
+    rainMat.colorNode = glint.add(lamps.at(wp).add(lamps.actorAt(wp)).mul(0.11)).mul(fade).mul(near);
   }
   const rain = new THREE.Mesh(rainGeo, rainMat);
   rain.frustumCulled = false;
@@ -145,19 +152,23 @@ export function makeAir(ctx: LookCtx, scene: THREE.Scene): Air {
     const cell = vec2(jx, jz).mul(area);
     const c = vec2(cameraPosition.x, cameraPosition.z);
     const xz = mod(cell.sub(c).add(area.mul(0.5)), area).add(c).sub(area.mul(0.5));
-    const inside = step(open.x, xz.x).mul(step(xz.x, open.y)).mul(step(open.z, xz.y)).mul(step(xz.y, open.w));
+    const surface = ctx.showers ? ctx.showers.top(xz).add(.035) : openY;
+    const inside = ctx.showers
+      ? step(abs(surface.sub(cameraPosition.y)), 15).mul(step(h0, ctx.showers.amount))
+      : step(open.x, xz.x).mul(step(xz.x, open.y)).mul(step(open.z, xz.y)).mul(step(xz.y, open.w));
     const toCam = normalize(vec3(cameraPosition.x.sub(xz.x), 0, cameraPosition.z.sub(xz.y)).add(vec3(1e-4, 0, 0)));
     const right = vec3(toCam.z, 0, toCam.x.negate());
     const grow = life.mul(0.9).add(0.25);
     const w = float(0.12).mul(grow).mul(h1.mul(0.6).add(0.7)), hgt = float(0.085).mul(sin(life.mul(Math.PI)).mul(0.8).add(0.3));
-    const wp = vec3(xz.x, openY, xz.y).add(right.mul(positionGeometry.x.mul(w))).add(vec3(0, positionGeometry.y.add(0.5).mul(hgt), 0));
+    const wp = vec3(xz.x, surface, xz.y).add(right.mul(positionGeometry.x.mul(w))).add(vec3(0, positionGeometry.y.add(0.5).mul(hgt), 0));
     spMat.positionNode = wp.mul(inside).add(vec3(0, -500, 0).mul(float(1).sub(inside)));
     const u = uv();
     // a crown: two tines leaning out, fading as it opens
     const tine = smoothstep(0.16, 0.0, abs(abs(u.x.sub(0.5)).sub(u.y.mul(0.42)))).mul(float(1).sub(u.y));
     const core = smoothstep(0.5, 0.0, length(vec2(u.x.sub(0.5).mul(2), u.y.mul(3))));
     const a = tine.add(core).mul(float(1).sub(life)).mul(float(1).sub(life));
-    spMat.colorNode = vec3(0.05, 0.055, 0.065).add(lamps.at(vec3(xz.x, openY.add(0.3), xz.y)).mul(0.1)).mul(a);
+    const glint = ctx.showers ? mix(vec3(.06,.07,.08), vec3(.42,.50,.57), ctx.day.k) : vec3(.05,.055,.065);
+    spMat.colorNode = glint.add(lamps.at(positionWorld.add(vec3(0,.3,0))).mul(0.1)).mul(a);
   }
   const splashes = new THREE.Mesh(spGeo, spMat);
   splashes.frustumCulled = false;

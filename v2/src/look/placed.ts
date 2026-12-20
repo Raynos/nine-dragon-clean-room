@@ -457,6 +457,9 @@ export class PlaceLook {
     stand.geometry.dispose();
     me.light(1);
     lap('sky');
+    // Compile both rain passes once behind the cover. Their initial
+    // intensity is zero, so this cannot appear in the wet floor.
+    if (look.ctx.showers) look.air.rain.visible = look.air.splashes.visible = true;
     // one frame from over the paving with nothing left out: the mirror is drawn (it is not while the eye is under its
     // plane, as at the foot of the Covered Road) and every mesh is in it, so their shaders are built now and not in play
     const was = { pos: camera.position.clone(), quat: camera.quaternion.clone() }, culled: THREE.Object3D[] = [];
@@ -489,8 +492,21 @@ export class PlaceLook {
 
   private light(ease: number): void {
     const { look, page } = this;
+    const showers = look.ctx.showers, rain = showers?.amount.value ?? 0;
+    if (showers) {
+      look.day.gold(.2 * (1 - rain));
+      look.day.haze.value = .006 + rain * .0045;
+    }
     applyLight({ day: look.day, sun: page.view.sun, fill: page.view.fill, sunFrom: page.view.sunFrom, scene: page.view.scene, post: look.post, envIntensity: look.envIntensity, phone: page.tier.name === 'phone', lift: this.portrait }, this.heroAt.y, this.groundY, ease, this.dayHeld);
     if (this.street) this.adaptation = adaptStreet(look, page.view.sun, page.view.sunFrom, ease, this.adaptation);
+    if (showers) {
+      look.air.rain.visible = look.air.splashes.visible = rain > 0;
+      if (rain > 0) {
+        showers.follow();
+        page.view.sun.intensity *= 1 - .62 * rain;
+        look.day.sunColor.value.multiplyScalar(1 - .62 * rain);
+      }
+    }
     look.lamps.out = !this.street && look.day.k.value > 0.985;
   }
 

@@ -8,6 +8,7 @@ import { DAY } from './day';
 import type { PlaceInput } from './place';
 import { footprints } from './footprints';
 import { coveredRoadAt } from './street-plan';
+import { Showers } from './showers';
 
 export function streetField(y: number, builds: readonly PlaceInput[]): LookOpts {
   // Bound the playable levels. A tower's crown should never force the player
@@ -23,9 +24,10 @@ export function streetField(y: number, builds: readonly PlaceInput[]): LookOpts 
   let cell = 1.5;
   while (Math.ceil(span.x / cell) * Math.ceil(span.y / cell) * Math.ceil(span.z / cell) > 800000) cell += 0.25;
   max.copy(span).divideScalar(cell).ceil().multiplyScalar(cell).add(min);
+  const streets = [...builds, { parts: coveredRoadAt(y).boxes }];
   return {
     fieldMin: min, fieldMax: max, fieldCell: cell, byOpenness: true, mirrorLayer: 3, groundY: y + 0.03,
-    footprints: footprints([...builds, { parts: coveredRoadAt(y).boxes }], y),
+    footprints: footprints(streets, y), showers: new Showers(streets),
     // The lamp field carries distant lights. Keep two of the ten live lights
     // on the actor, including in the main pass after the mirror is drawn.
     tweak: { lights: 10, clustered: false },

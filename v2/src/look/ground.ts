@@ -124,7 +124,9 @@ export function makeWetGround(ctx: LookCtx, y = 0, contacts?: Footprints): WetGr
   const tilt = vec2(sh.sub(0.5), sh2.sub(0.5)).mul(0.045);
   const gFade = float(1).sub(smoothstep(0.02, 0.09, fwidth(p.x).add(fwidth(p.y))));
   const grain = vec2(nC.r.sub(0.5), nC.g.sub(0.5)).mul(byOpen ? 0.062 : 0.03).mul(gFade);
-  const rings = rainRings(p, ctx.time, 0.42, 1.25, 3).add(rainRings(p.add(vec2(0.19, 0.31)), ctx.time, 0.67, 0.9, 91)).mul(ctx.wet);
+  // Water stays in hollows after a shower. Only an exposed pool is disturbed.
+  const falling = ctx.showers ? ctx.showers.amount.mul(step(ctx.showers.staticTop(p), P.y.add(.08))) : ctx.wet;
+  const rings = rainRings(p, ctx.time, 0.42, 1.25, 3).add(rainRings(p.add(vec2(0.19, 0.31)), ctx.time, 0.67, 0.9, 91)).mul(falling);
   const lozN = vec2(la, la.mul(mix(float(1), float(-1), par))).mul(loz).mul(0.25);
   const dry2: N = mix(tilt.add(grain), lozN.add(grain.mul(0.5)), inPlate);
   let nxz = mix(dry2, rings.mul(0.14), dip).add(rings.mul(0.025));
