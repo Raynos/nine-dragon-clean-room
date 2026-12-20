@@ -19,6 +19,10 @@ export interface Den {
   /** Sent by a quest: once cleared, cleared for good; they do not give a fight up; and what was done to them stays done when
    *  the hero goes away */
   once?: boolean;
+  /** Bystanders can walk past. Fight only after an intervention or a hit. */
+  passive?: boolean;
+  /** Delay after a clear, in fight seconds. Never refill on top of the player. */
+  respawn?: number;
   /** where steam can come up through the floor: a boss may use it */
   jets?: readonly Vec[];
   /** they come for the hero as soon as they are there, the first time */
@@ -29,42 +33,77 @@ const outside = (p: Vec, b: Box3) => Math.hypot(
   Math.max(b.min.x - p.x, 0, p.x - b.max.x), Math.max(b.min.y - p.y, 0, p.y - b.max.y), Math.max(b.min.z - p.z, 0, p.z - b.max.z),
 );
 
+interface Camp {
+  den: Den; foes: Foe[]; clearedAt: number; in: boolean;
+  /** Which members were defeated, and how much health each survivor still has. */
+  dead: Set<number>; deadAt: number; left: Map<number, number>;
+  first: boolean; engage: boolean;
+}
+
 export class Dens {
-  private live = new Map<string, { den: Den; foes: Foe[]; clearedAt: number; in: boolean; /** who of them is dead, by place in the list, and since when */ dead: Set<number>; deadAt: number; /** how much is left of those that live (0 to 1) */ left: Map<number, number> }>();
+  private live = new Map<string, Camp>();
   constructor(private fight: Fight, dens: readonly Den[]) { for (const den of dens) this.add(den); }
-  add(den: Den): void { if (!this.live.has(den.id)) this.live.set(den.id, { den, foes: [], clearedAt: -Infinity, in: false, dead: new Set(), deadAt: 0, left: new Map() }); }
+  add(den: Den): void { if (!this.live.has(den.id)) this.live.set(den.id, { den, foes: [], clearedAt: -Infinity, in: false, dead: new Set(), deadAt: 0, left: new Map(), first: true, engage: !!den.coming }); }
   has(id: string): boolean { return this.live.has(id); }
+  /** An interaction may trigger a fight before the next streaming tick. */
+  engage(id: string): void {
+    const d = this.live.get(id);
+    if (!d || this.cleared(id)) return;
+    if (d.in) this.wake(d); else d.engage = true;
+  }
 
   tick(): void {
     const f = this.fight, h = f.hero.pos;
     for (const d of this.live.values()) {
       const far = outside(h, d.den.box);
-      if (!d.in && far < FOES.spawnFrom && (d.clearedAt === -Infinity || (!d.den.once && f.time - d.clearedAt > FOES.respawn)) && d.den.foes.every((x) => f.ready(x.at))) this.fill(d);
+      if (!d.in && far < FOES.spawnFrom && this.ready(d, far)) this.fill(d);
       // the hero is well away, or the ground under one of them has gone with its cell: all of them, till next time
       else if (d.in && ((far > FOES.spawnTo && !d.foes.some((x) => x.awake)) || !d.foes.every((x) => f.ready(x.pos)))) this.empty(d);
       if (!d.in) continue;
       d.foes = d.foes.filter((x) => { if (!x.alive && x.place >= 0) { d.dead.add(x.place); d.deadAt = f.time; } return x.alive; });
       if (!d.foes.length) { d.in = false; d.clearedAt = f.time; d.dead.clear(); d.left.clear(); continue; }
-      if (far === 0 && !f.fighter.down) this.wake(d);
+      if (!d.den.passive && far === 0 && !f.fighter.down) this.wake(d);
     }
   }
-  private empty(d: { den: Den; foes: Foe[]; in: boolean; left: Map<number, number> }): void { for (const x of d.foes) { if (d.den.once && x.alive && x.place >= 0) d.left.set(x.place, x.hp / x.maxHp); this.fight.remove(x); } d.foes = []; d.in = false; }
-  private fill(d: { den: Den; foes: Foe[]; in: boolean; dead: Set<number>; deadAt: number; left: Map<number, number> }): void {
+  private ready(d: Camp, far: number): boolean {
+    const { den, clearedAt, first } = d, f = this.fight;
+    if (clearedAt !== -Infinity) {
+      if (den.once || far === 0 || f.time - clearedAt < (den.respawn ?? FOES.respawn)) return false;
+      const h = f.hero.pos, near = (p: Vec) => Math.hypot(h.x - p.x, h.y - p.y, h.z - p.z) <= 3;
+      if (den.callAt && (near(den.callAt) || !f.ready(den.callAt))) return false;
+      if (den.foes.some((x) => near(x.at))) return false;
+    }
+    return den.foes.every((x) => f.ready(x.at) && (!first || !x.from || f.ready(x.from)));
+  }
+  /** Reinforcements file in through the call point when they can walk back to their posts.
+   *  Give each a separate patch of solid floor even in a crowded doorway. */
+  private arrival(d: Camp, at: Vec, to: Vec): Vec | undefined {
+    const nav = d.den.nav ?? this.fight.nav;
+    for (const [x, z] of [[0, 0], [-1, 0], [1, 0], [0, 1], [0, -1], [-1, 1], [1, 1], [-1, -1], [1, -1]]) {
+      const p = nav.nearest({ x: at.x + x * 1.25, y: at.y, z: at.z + z * 1.25 }, 0.5);
+      if (!p || !this.fight.ready(p) || d.foes.some((f) => Math.hypot(f.pos.x - p.x, f.pos.z - p.z) < 1.05)) continue;
+      if (nav.lineClear(p, to) || nav.path(p, to)) return p;
+    }
+  }
+  private empty(d: Camp): void { for (const x of d.foes) { if (d.den.once && x.alive && x.place >= 0) d.left.set(x.place, x.hp / x.maxHp); this.fight.remove(x); } d.foes = []; d.in = false; }
+  private fill(d: Camp): void {
     d.in = true;
+    const entrance = d.clearedAt !== -Infinity ? d.den.callAt : undefined;
+    d.clearedAt = -Infinity;
     // (the dead stay dead: for good, if a quest sent them; else until somebody else has had time to come)
-    if (!d.den.once && this.fight.time - d.deadAt > FOES.respawn) d.dead.clear();
+    if (!d.den.once && this.fight.time - d.deadAt >= (d.den.respawn ?? FOES.respawn)) d.dead.clear();
     let lead = FOES.race.lead;
     for (const [n, x] of d.den.foes.entries()) {
       if (d.dead.has(n)) continue;
-      const r = KINDS[x.kind].rare, { from } = x;
-      x.from = undefined;
+      const r = KINDS[x.kind].rare, from = d.first ? x.from : !x.perch && entrance ? this.arrival(d, entrance, x.at) : undefined;
       d.foes.push(this.fight.spawn(x.kind, d.den.level, from ?? x.at, { facing: x.facing, perch: x.perch, den: d.den.id, nav: d.den.nav, boss: x.boss, rare: x.rare ?? (!!r && this.fight.rng.chance(r.chance)) }));
       { const f = d.foes[d.foes.length - 1]; f.place = n; f.hp = Math.max(1, Math.round(f.maxHp * (d.left.get(n) ?? 1))); }
       if (from) { const f = d.foes[d.foes.length - 1]; f.home = { ...x.at }; f.race = { to: x.at, lead }; lead += 3; }
     }
-    if (d.den.coming) { d.den.coming = false; this.wake(d); }
+    d.first = false;
+    if (d.engage) { d.engage = false; this.wake(d); }
   }
-  private wake(d: { den: Den; foes: Foe[] }): void {
+  private wake(d: Camp): void {
     const asleep = !d.foes.some((x) => x.awake);
     for (const x of d.foes) x.wake();
     if (asleep && d.foes.some((x) => x.awake)) this.fight.emit({ type: 'wake', den: d.den.id });
