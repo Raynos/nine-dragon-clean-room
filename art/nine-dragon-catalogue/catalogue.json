@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T22:26:02.361302+00:00",
+  "updated": "2026-12-20T22:27:18.314370+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -13639,10 +13639,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct original authored modular prototype",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/corner-blocks",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-king-post-parcel-nook-v2",
       "preview": null,
-      "acceptance": "Metric reusable source, evidence, LOD, no integration/collision claim."
+      "acceptance": "Metric reusable source, evidence, LOD, no integration/collision claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/corner-blocks"
+      ]
     },
     {
       "id": "corner-blocks.wraparound-gallery-corner",
@@ -27116,6 +27119,18 @@
     }
   ],
   "packs": [
+    {
+      "name": "King Post · canted parcel office V2",
+      "desc": "Existing canted corner rebuilt around actual angled footprint and two-step threshold. Maintains bounds, 100/100 native tread heights, 63/63 nose profiles, 8/8 post feet. Original blocks 49 doorway rays; new 49/49 clear into 1.94m deep actual vestibule with floor and twelve genuinely slotted letterboxes. Parcel shelves and open service window. Near 18,360 / mid 8,264 triangles, 43 draws each; byte-identical rebuild, Khronos zero issues. Standalone architecture, not game navigation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-king-post-parcel-nook-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-king-post-parcel-nook-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-king-post-parcel-nook-v2-2.webp"
+      ]
+    },
     {
       "name": "Rainfold Stair 07 · rooftop stair headhouse V2",
       "desc": "Existing headhouse rebuilt to remove the solid pad concealing six of seven original steps. Actual seven clear treads at center and both edges in near/mid, clear interior, 89-degree independently hinged real door with nine open passage rays and none closed, 9 lateral rays reach tiled interior. Folded-seam roof, signage, bronze hinges, lamp; 11,700/6,628 tris, 4 markers and bounds within 25 mm; exact reconstruction and independent Khronos 0/0. Standalone art only, no gameplay/collision claim.",
