@@ -71,24 +71,45 @@ for (const [, list] of overAt.map) for (let i = 0; i < list.length; i++) for (le
 for (const v of ALL) if (v.steep > 32) fault(`${v.id} ${v.name} climbs at ${v.steep.toFixed(0)} degrees`);
 
 // ---------------------------------------------------------------- walking
-const key = (x, z) => `${x},${z}`, reach = (from, not) => {
-  const start = cells.filter((c) => c.v === from && c.v !== not), far = new Map(), list = [];
-  const mid = start.reduce((a, b) => (Math.hypot(b.x - from.mid[0], b.z - from.mid[2]) < Math.hypot(a.x - from.mid[0], a.z - from.mid[2]) ? b : a));
-  far.set(mid, 0); list.push([0, mid]);
-  // (buckets of 0.5 m: near enough for a plan)
-  for (let d = 0, b = new Map([[0, [mid]]]); b.size; d++) { const now = b.get(d); if (!now) { if (d > 4000) break; continue; } b.delete(d); for (const c of now) { if (far.get(c) < d / 2 - 0.01) continue;
-    for (const [dx, dz, l] of [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, 1.5], [1, -1, 1.5], [-1, 1, 1.5], [-1, -1, 1.5]]) for (const n of overAt.map.get(key(c.x + dx, c.z + dz)) ?? []) {
-      if (n.v === not || Math.abs(n.y - c.y) > 1.01) continue;
-      const t = d / 2 + l; if (t < (far.get(n) ?? Infinity)) { far.set(n, t); const k = Math.round(t * 2); (b.get(k) ?? b.set(k, []).get(k)).push(n); }
-    } } }
-  return far;
-};
-const home = reach(byId.get('S2')), near = (far, v) => { let m = Infinity; for (const c of cells) if (c.v === v) m = Math.min(m, far.get(c) ?? Infinity); return m; };
+// Build all eight neighbours once. Searches still remove the hall under test and
+// keep every cell at every height, including floors in the same column.
+const key = (x, z) => `${x},${z}`;
+const steps = [[1, 0, 2], [-1, 0, 2], [0, 1, 2], [0, -1, 2], [1, 1, 3], [1, -1, 3], [-1, 1, 3], [-1, -1, 3]];
+const byFloor = Map.groupBy(cells, (c) => c.v);
+const edges = new Uint32Array(cells.length + 1), next = [];
+for (const [i, c] of cells.entries()) c.index = i;
+for (const c of cells) {
+  for (const [dx, dz, cost] of steps) for (const n of overAt(c.x + dx, c.z + dz)) {
+    if (Math.abs(n.y - c.y) <= 1.01) next.push(n.index, cost);
+  }
+  edges[c.index + 1] = next.length;
+}
+// Distances and bucket indices are half-metres. No artificial limit on walk length.
+function reach(from, omit) {
+  const centre = (c) => Math.hypot(c.x - from.mid[0], c.z - from.mid[2]);
+  const mid = byFloor.get(from).reduce((a, b) => centre(b) < centre(a) ? b : a);
+  const far = new Float64Array(cells.length).fill(Infinity), buckets = [[mid.index]];
+  far[mid.index] = 0;
+  for (let d = 0; d < buckets.length; d++) {
+    if (!buckets[d]) continue;
+    for (const i of buckets[d]) {
+      if (far[i] < d) continue;
+      for (let e = edges[i]; e < edges[i + 1]; e += 2) {
+        const j = next[e], t = d + next[e + 1];
+        if (t >= far[j] || cells[j].v === omit) continue;
+        far[j] = t;
+        (buckets[t] ??= []).push(j);
+      }
+    }
+  }
+  return { has: (c) => Number.isFinite(far[c.index]), get: (c) => far[c.index] / 2 };
+}
+const home = reach(byId.get('S2')), near = (far, v) => { let m = Infinity; for (const c of byFloor.get(v)) m = Math.min(m, far.get(c)); return m; };
 for (const v of ALL) if (near(home, v) === Infinity) fault(`${v.id} ${v.name} cannot be walked to`);
 const CAMPS = ROOMS.filter((r) => r.kind === 'camp' || r.kind === 'hall' || r.kind === 'elite');
 for (const r of CAMPS) {
   const round = reach(byId.get('S2'), r), ins = new Set();
-  for (const c of cells) if (c.v === r) for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) for (const n of overAt.map.get(key(c.x + dx, c.z + dz)) ?? []) if (n.v !== r && !n.v.inside && Math.abs(n.y - c.y) <= 1.01 && round.has(n)) ins.add(n.v.id);
+  for (const c of byFloor.get(r)) for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) for (const n of overAt.map.get(key(c.x + dx, c.z + dz)) ?? []) if (n.v !== r && !n.v.inside && Math.abs(n.y - c.y) <= 1.01 && round.has(n)) ins.add(n.v.id);
   r.ways = [...ins, ...LEAPS.filter(([, a, b]) => a === r.id || b === r.id).map(([k, a, b]) => `${k} ${a === r.id ? 'to' : 'from'} ${a === r.id ? b : a}`)];
   if (r.kind !== 'elite' && r.ways.length < 2) fault(`${r.id} ${r.name} has one way in: ${r.ways}`);
   if (r.kind === 'camp' && (Math.min(r.rect.x1 - r.rect.x0, r.rect.z1 - r.rect.z0) < 15.9)) fault(`${r.id} ${r.name} is under 16 m`);
@@ -179,7 +200,7 @@ export const WALKS = MISSIONS.map(([name, place, path, o]) => {
   const d = measure(path), walk = d / RUN, fight = o.fights.reduce((a, b) => a + b, 0);
   return { name, place, path, d, walk, fight, talk: o.talk, total: walk + fight + o.talk };
 });
-export function walkTo(a, b) { const m = (walkTo.map ??= new Map()), A = byId.get(a), B = byId.get(b); if (!A || !B) throw new Error(`no such place: ${a} or ${b}`); if (!m.has(a)) m.set(a, reach(A)); let best = Infinity, q = null; for (const c of cells) if (c.v === B) { const d = Math.hypot(c.x - B.mid[0], c.z - B.mid[2]); if (d < best && m.get(a).has(c)) { best = d; q = c; } } if (!q) { fault(`no way on foot from ${a} to ${b}`); return 0; } return m.get(a).get(q); }
+export function walkTo(a, b) { const m = (walkTo.map ??= new Map()), A = byId.get(a), B = byId.get(b); if (!A || !B) throw new Error(`no such place: ${a} or ${b}`); if (!m.has(a)) m.set(a, reach(A)); let best = Infinity, q = null; for (const c of byFloor.get(B)) { const d = Math.hypot(c.x - B.mid[0], c.z - B.mid[2]); if (d < best && m.get(a).has(c)) { best = d; q = c; } } if (!q) { fault(`no way on foot from ${a} to ${b}`); return 0; } return m.get(a).get(q); }
 export const LAPS = Object.keys(PLACES).filter((p) => p !== 'roofs' && p !== 'bridges').map((place) => {
   const c = ROOMS.filter((r) => r.place === place && r.kind === 'camp').map((r) => r.id), e = ROOMS.find((r) => r.place === place && r.kind === 'elite').id, d = walkTo(c[0], c[1]) + walkTo(c[1], c[2]) + walkTo(c[2], c[0]);
   return { place, d, lap: d / RUN + 3 * 40, elite: walkTo(c[0], e) };
