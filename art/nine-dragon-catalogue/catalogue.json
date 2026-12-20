@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T19:00:02.622139+00:00",
+  "updated": "2026-12-20T19:00:51.298391+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -3940,10 +3940,10 @@
         "Rooftop Town"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-tide-stripe",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3972,10 +3972,10 @@
         "Rooftop Town"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-tide-stripe",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3988,10 +3988,10 @@
         "Rooftop Town"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-tide-stripe",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -4004,10 +4004,10 @@
         "Rooftop Town"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-tide-stripe",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -4020,10 +4020,10 @@
         "Rooftop Town"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-tide-stripe",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26853,12 +26853,22 @@
   ],
   "packs": [
     {
+      "name": "Tide Stripe: final Rooftop Town canonical props",
+      "desc": "Five exact Rooftop Town L13–14 models: antenna, original woven umbrella patio, parapet cap, hollow drainage scupper and fixed-open hatch with verified 86° clearance. Ten deterministic native GLBs, 26,794→8,394 triangles; 64/64 aperture/solid probes, all Khronos issues zero. Static standalone art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-tide-stripe",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-rooftop-tide-stripe-1.webp",
+      "morePreviews": []
+    },
+    {
       "name": "Rooftop Transit: station roof and rooftop life",
       "desc": "Five exact canonical targets: Cable Cross roof truss, rooftop apartment shell with real furnished details, decorative solar heater, metal shed and shared picnic table. Ten deterministic near/mid native GLBs, 20 native controls, clean Khronos, corrected quilt and framing. Static original art, no functional engineering.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-transit",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-rooftop-transit-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-rooftop-transit-2.webp"
+      ]
     },
     {
       "name": "Waiting Line: canonical Cable Cross platform fittings",
