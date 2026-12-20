@@ -132,6 +132,8 @@ export class Ride {
   /** The stop the hero is to go to. A train of a line run out and back that has them aboard, or at its platform, goes on that
    *  way from there, whichever way it came; and the camera turns to the door of it in time */
   off: number | null = null;
+  /** A station rescue can stop one closed leaf without changing any other door. */
+  private jammed: { car: number; door: number } | null = null;
   private sight = 1;
   /** it waits: someone is in its way */
   held = 0;
@@ -197,6 +199,7 @@ export class Ride {
     return state;
   }
   load(s: RideState): void {
+    this.jammed = null;
     this.reached.clear(); this.shut.clear(); this.sealed.clear();
     for (const st of this.spec.stops) {
       if (!st.street || s.reached.includes(st.id)) this.reached.add(st.id);
@@ -211,11 +214,22 @@ export class Ride {
   /** go to a stop (a button in the car, a call from the landing). False when it is not open. */
   send(id: string): boolean {
     const i = this.spec.stops.findIndex((st) => st.id === id);
-    if (i < 0 || !this.isOpen(i) || i === this.at || (this.at === null && this.to !== null)) return false;
+    if (i < 0 || !this.isOpen(i) || this.jammed || i === this.at || (this.at === null && this.to !== null)) return false;
     this.to = i;
     this.unasked = false;
     return true;
   }
+  /** At a stop with no departure pending. Never close a door on an existing passenger. */
+  jamDoor(car: number, door: number): boolean {
+    if (this.spec.kind !== 'rail' || this.at === null || this.to !== null || this.jammed ||
+        this.doorOpen[car]?.[door] !== false) return false;
+    const doors = this.spec.stops[this.at].doors;
+    if (doors && !doors.includes(door)) return false;
+    this.jammed = { car, door };
+    return true;
+  }
+  releaseDoor(): void { this.jammed = null; }
+  isJammed(car: number, door: number): boolean { return this.jammed?.car === car && this.jammed.door === door; }
   /** standing at a stop, a train goes on no sooner, or no later, than this many seconds from now */
   dwell(o: { least?: number; most?: number }): void {
     if (o.least !== undefined) this.wait = Math.min(this.wait, M.railDwell - o.least);
@@ -256,7 +270,7 @@ export class Ride {
   /** An empty train that the hero cannot see comes to stop `i` from `before` metres down the line: nobody should wait a
    *  whole round for it. To the first stop of a line that is run out and back it comes from further up. False, and nothing done, when it is near them now or would be then (m). */
   bring(i: number, before: number, h: Vec, unseen = 100): boolean {
-    if (this.aboard !== null || !this.isOpen(i) || (this.to === i && this.at === null)) return false;
+    if (this.aboard !== null || this.jammed || !this.isOpen(i) || (this.to === i && this.at === null)) return false;
     const L = this.track.length, way = !this.track.loop && i === 0 ? -1 : 1, s = this.track.loop ? (((this.stopS[i] - before) % L) + L) % L : this.stopS[i] - way * before, half = (((this.spec.cars ?? 1) - 1) / 2) * (this.spec.pitch ?? 0) + this.spec.car.hz;
     if (!this.track.loop && (s < half || s > L - half)) return false;
     const to = this.cars.map((_, k) => this.poseOf(k, s));
@@ -298,7 +312,7 @@ export class Ride {
     });
   }
   private think(h: Mover): void {
-    if (this.at === null) return;
+    if (this.at === null || this.jammed) return;
     const on = this.aboard !== null;
     if (!on && this.unasked) { this.to = null; this.unasked = false; }
     if (this.off !== null && this.off !== this.at && !this.track.loop && this.spec.kind === 'rail' && (on || this.waits(h.pos))) { this.dir = this.off > this.at ? 1 : -1; this.sight = this.dir; }
@@ -508,6 +522,10 @@ export class Ride {
     const open = here === null ? undefined : this.spec.stops[here].doors, first = this.spec.car.boxes.length;
     this.cars.forEach((car, c) => this.spec.car.doors.forEach((b, d) => {
       const want = welcome && (!open || open.includes(d)), step = this.spec.car.slide ? DT / this.spec.car.slide : 1, was = this.doorAt[c][d];
+      if (this.isJammed(c, d)) {
+        if (want) this.doorAt[c][d] = Math.min(0.35, was + step);
+        return;
+      }
       if (was === (want ? 1 : 0)) return;
       if (!want && this.doorOpen[c][d] && this.touches(h, b, car.pose)) {
         // Whoever rides in a train's doorway is eased inside, or that door would stand open on the wrong side at the next stop; who stands before it, outside
