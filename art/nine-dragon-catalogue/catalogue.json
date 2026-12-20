@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T22:13:57.056123+00:00",
+  "updated": "2026-12-20T22:15:41.150213+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -11934,10 +11934,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered authored production target, first-pass prototype",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tailor",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-white-heron-treadle-v2",
       "preview": null,
-      "acceptance": "Editable source, metric bounds, actual rendered evidence, LOD and placement guidance."
+      "acceptance": "Editable source, metric bounds, actual rendered evidence, LOD and placement guidance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tailor"
+      ]
     },
     {
       "id": "tailor.neutral-dressmaker-form",
@@ -13478,10 +13481,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original independently authored architectural prototype",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/vertical-courts",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-vermilion-court-x-truss-v2",
       "preview": null,
-      "acceptance": "Metric socket/clearance notes, source, visual LOD proof, no game collision or structural claim."
+      "acceptance": "Metric socket/clearance notes, source, visual LOD proof, no game collision or structural claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/vertical-courts"
+      ]
     },
     {
       "id": "vertical-courts.enclosed-corrugated-glazed-connector",
@@ -13602,10 +13608,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct original authored modular prototype",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/corner-blocks",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-bend-bowed-corner-v2",
       "preview": null,
-      "acceptance": "Metric reusable source, evidence, LOD, no integration/collision claim."
+      "acceptance": "Metric reusable source, evidence, LOD, no integration/collision claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/corner-blocks"
+      ]
     },
     {
       "id": "corner-blocks.asymmetric-recessed-canted-corner",
@@ -27090,6 +27099,41 @@
   ],
   "packs": [
     {
+      "name": "White Heron · treadle sewing table V2",
+      "desc": "Existing bespoke tailor machine and table remastered into shaped cast-iron treadle and flywheel, original enamel livery, separate swatch and drawers; real belt passes two table slots with zero crossings. Two actual 65,074 /26,738 triangle GLBs, 18 harp openings, 13 wheel apertures and 13 solid spokes, 11 treadle openings and 12 bars. Original socket preserved, exact mesh and textures rebuilt; no Khronos errors/warnings. Static visual asset, no functioning sewing machinery.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-white-heron-treadle-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-white-heron-treadle-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Kingfisher Bend · bowed ceramic tower corner V2",
+      "desc": "Existing bowed corner module remastered with continuous curved mosaic oriel, real bowed transparent windows, scalloped lead transoms and tied-back linen. Two actual 28,138 /10,852 triangle GLBs with 1,248 individually beveled near mural tesserae, 63 real pane openings and 18 mullion controls, exact old storey/return datums. Static art, original custom mural, not gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-bend-bowed-corner-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-kingfisher-bend-bowed-corner-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Vermilion Court · steel X-truss crossing V2",
+      "desc": "Existing independent vertical-court X-truss bridge revision, same exact 5.98 ×2.10 ×1.72m original envelope and four bearing sockets / 5.8m portal pitch. Eight real open X panels, recessed kick-rail ports, seated grip ribs and nine by three genuine underdeck joins; clears 16 earlier edge probe hits. Two native 27,108 /17,604 triangle GLBs, deterministic and zero validator diagnostics. Static art not game navigation or real-world structure.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-vermilion-court-x-truss-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-vermilion-court-x-truss-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-vermilion-court-x-truss-v2-2.webp",
+        "previews/ultra-vermilion-court-x-truss-v2-3.webp",
+        "previews/ultra-vermilion-court-x-truss-v2-4.webp",
+        "previews/ultra-vermilion-court-x-truss-v2-5.webp"
+      ]
+    },
+    {
       "name": "Jade Veil · enclosed glazed sky connector V2",
       "desc": "Existing 5.8m covered court connector remastered with genuine clear glazing, alternating vent louvres, corrugated curved galvanized roof, real open side gutters, separate ceramic tiles and framed opal lights. Two native 46,424 / 17,584 triangle GLBs, 11 draws. Native entry/exit sockets unchanged, 49/49 clear traversal rays across 1.79m, 45 roof checks with 2.413m minimum headroom, 48 floor samples at old datum plus 12 intentional 4mm grout recess samples, 10 gutter-bottom probes. Exact source-only rebuild, zero validator errors/warnings. No gameplay or structural claims.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-veil-connector-v2",
@@ -27097,7 +27141,9 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-jade-veil-connector-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-jade-veil-connector-v2-2.webp"
+      ]
     },
     {
       "name": "River Reed · jacquard hanging towel V2",
@@ -27109,7 +27155,9 @@
       "preview": "previews/ultra-river-reed-hanging-towel-v2-1.webp",
       "morePreviews": [
         "previews/ultra-river-reed-hanging-towel-v2-2.webp",
-        "previews/ultra-river-reed-hanging-towel-v2-3.webp"
+        "previews/ultra-river-reed-hanging-towel-v2-3.webp",
+        "previews/ultra-river-reed-hanging-towel-v2-4.webp",
+        "previews/ultra-river-reed-hanging-towel-v2-5.webp"
       ]
     },
     {
@@ -27121,7 +27169,8 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-dragonfly-court-landing-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-dragonfly-court-landing-v2-2.webp"
+        "previews/ultra-dragonfly-court-landing-v2-2.webp",
+        "previews/ultra-dragonfly-court-landing-v2-3.webp"
       ]
     },
     {
