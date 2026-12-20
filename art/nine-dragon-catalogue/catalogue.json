@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T22:20:07.160942+00:00",
+  "updated": "2026-12-20T22:21:17.432330+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -13652,10 +13652,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct original authored modular prototype",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/corner-blocks",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-camellia-walk-gallery-v2",
       "preview": null,
-      "acceptance": "Metric reusable source, evidence, LOD, no integration/collision claim."
+      "acceptance": "Metric reusable source, evidence, LOD, no integration/collision claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/corner-blocks"
+      ]
     },
     {
       "id": "corner-blocks.stepped-terrace-corner-block",
@@ -27108,6 +27111,18 @@
   ],
   "packs": [
     {
+      "name": "Camellia Walk · wraparound gallery corner V2",
+      "desc": "Existing wraparound gallery corner reauthored with true recessed two-sided pedestrian space, continuous jade fascia, open bronze coinlights, timber shutters and proper canopy at the old five columns. Two native 23,300 /13,852 triangle GLBs, 32 primitives each; 40 originally missing floor probes now hit correct level, 25 corner canopy misses fixed, all 105 old deck samples and five column axes retained. Deterministic, zero validator issues. Standalone architecture, not actual game navigation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-camellia-walk-gallery-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-camellia-walk-gallery-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-camellia-walk-gallery-v2-2.webp"
+      ]
+    },
+    {
       "name": "Moon Ferry · woven lounge runner V2",
       "desc": "Existing family lounge woven rug remastered into original two koi medallions, dye pattern and binding, actual fringed warp ends and turned layered wool corner. Two native 103,270 /23,274 triangle GLBs, 4 draws each; genuine dual cloth layers, up to 39.05mm air under turned corner, 102 near fringe solid/air transitions. Exact source rebuild and clean Khronos diagnostics; actual original room native comparison, no cloth dynamics.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-ferry-lounge-rug-v2",
@@ -27116,7 +27131,8 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-moon-ferry-lounge-rug-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-moon-ferry-lounge-rug-v2-2.webp"
+        "previews/ultra-moon-ferry-lounge-rug-v2-2.webp",
+        "previews/ultra-moon-ferry-lounge-rug-v2-3.webp"
       ]
     },
     {
