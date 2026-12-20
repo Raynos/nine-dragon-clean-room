@@ -19,7 +19,8 @@
     "interior.study",
     "interior.kitchenette",
     "interior.service",
-    "interior.window-near"
+    "interior.window-near",
+    "interior.workerflat.dressing"
   ],
   "nativeCollidersCandidate": [
     {
@@ -98,6 +99,45 @@
         1.75,
         0.49,
         0.06
+      ]
+    },
+    {
+      "id": "doorway-left",
+      "center": [
+        -1.08,
+        1.325,
+        2.05
+      ],
+      "halfExtents": [
+        0.62,
+        1.325,
+        0.05
+      ]
+    },
+    {
+      "id": "doorway-right",
+      "center": [
+        1.08,
+        1.325,
+        2.05
+      ],
+      "halfExtents": [
+        0.62,
+        1.325,
+        0.05
+      ]
+    },
+    {
+      "id": "ceiling",
+      "center": [
+        0,
+        2.7,
+        0
+      ],
+      "halfExtents": [
+        1.75,
+        0.05,
+        2.07
       ]
     }
   ],
