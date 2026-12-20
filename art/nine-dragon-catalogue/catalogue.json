@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T15:55:00Z",
+  "updated": "2026-12-20T15:57:00Z",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -17483,9 +17483,190 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/canonical-furniture-v2",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "black-lotus-lanterns.carved-red-lantern-gateway",
+      "name": "carved red lantern gateway",
+      "pack": "Black Lotus lanterns and shrine signs V1.1",
+      "category": "Street signage and decoration",
+      "districts": [
+        "Black Lotus",
+        "Temple Street"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "black-lotus-lanterns.octagonal-lattice-paper-lamp",
+      "name": "octagonal lattice paper lamp",
+      "pack": "Black Lotus lanterns and shrine signs V1.1",
+      "category": "Street signage and decoration",
+      "districts": [
+        "Black Lotus",
+        "Temple Street"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "black-lotus-lanterns.curved-petal-lotus-pedestal",
+      "name": "curved petal lotus pedestal",
+      "pack": "Black Lotus lanterns and shrine signs V1.1",
+      "category": "Street signage and decoration",
+      "districts": [
+        "Black Lotus",
+        "Temple Street"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "black-lotus-lanterns.silk-cylinder-lamps",
+      "name": "silk cylinder lamps",
+      "pack": "Black Lotus lanterns and shrine signs V1.1",
+      "category": "Street signage and decoration",
+      "districts": [
+        "Black Lotus",
+        "Temple Street"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "black-lotus-lanterns.bilingual-black-lotus-lightbox",
+      "name": "bilingual black lotus lightbox",
+      "pack": "Black Lotus lanterns and shrine signs V1.1",
+      "category": "Street signage and decoration",
+      "districts": [
+        "Black Lotus",
+        "Temple Street"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "black-lotus-lanterns.sagging-overhead-lantern-garland",
+      "name": "sagging overhead lantern garland",
+      "pack": "Black Lotus lanterns and shrine signs V1.1",
+      "category": "Street signage and decoration",
+      "districts": [
+        "Black Lotus",
+        "Temple Street"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "black-lotus-lanterns.cloth-calligraphy-banners",
+      "name": "cloth calligraphy banners",
+      "pack": "Black Lotus lanterns and shrine signs V1.1",
+      "category": "Street signage and decoration",
+      "districts": [
+        "Black Lotus",
+        "Temple Street"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "black-lotus-lanterns.reflective-lotus-offering-bowl",
+      "name": "reflective lotus offering bowl",
+      "pack": "Black Lotus lanterns and shrine signs V1.1",
+      "category": "Street signage and decoration",
+      "districts": [
+        "Black Lotus",
+        "Temple Street"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "black-lotus-lanterns.shrine-plaque-and-pedestal-lamps",
+      "name": "shrine plaque and pedestal lamps",
+      "pack": "Black Lotus lanterns and shrine signs V1.1",
+      "category": "Street signage and decoration",
+      "districts": [
+        "Black Lotus",
+        "Temple Street"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "black-lotus-lanterns.merchant-lantern-stand",
+      "name": "merchant lantern stand",
+      "pack": "Black Lotus lanterns and shrine signs V1.1",
+      "category": "Street signage and decoration",
+      "districts": [
+        "Black Lotus",
+        "Temple Street"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Black Lotus lanterns and shrine signs V1.1",
+      "desc": "10 distinct static lantern, silk and shrine-display modules; 61,050/19,292 triangles, 9 emissive materials retained. Actual conservative night capture after bloom/lighting correction; text and cloth clear. Preview point lights are not baked or integrated native city light spill.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns",
+      "status": "prototype / source checkpoint",
+      "preview": "previews/black-lotus-overview.jpg",
+      "morePreviews": [
+        "previews/black-lotus-lanterns.jpg",
+        "previews/black-lotus-lotus.jpg"
+      ]
+    },
     {
       "name": "Canonical furniture near and medium V2",
       "desc": "Four separately rooted standalone props, actual two-row visual near/mid comparison: chair, social table and stool, residential bunk. Feature-preserving medium upholstery corrected; separately documented collision and placement guidance. Not game/device certification.",
