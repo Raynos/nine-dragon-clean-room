@@ -1,3 +1,4 @@
+import { followWork } from '../game/errands';
 import type { AudioEngine } from '../audio/engine';
 import { DISTRICTS } from '../ground/atlas';
 import { ICONS } from '../ui/icons';
@@ -88,14 +89,15 @@ export function desks(c: Chapter, audio: AudioEngine): void {
           return `<article class="posting${mine ? ' taken' : ''}">
             <div class="switch-label"><span>${j.kind} · ${j.minutes} min</span><b>${j.coins} coins</b></div>
             <h4>${j.title}</h4><p>${j.description}</p><small>${j.route}</small>
-            <button data-job="${j.id}" ${delay || active ? 'disabled' : ''}>${label}</button></article>`;
+            <div class="accept-job"><button data-job="${j.id}" ${delay || active ? 'disabled' : ''}>${label}</button>
+              ${delay || active ? '' : `<button data-job="${j.id}" data-act="follow">Take &amp; follow</button>`}</div></article>`;
         }).join('');
         body.innerHTML = `<div class="pinboard"><h3>${DISTRICTS[d].name}</h3>
           ${active ? `<div class="pay"><div><b>${active.contract.title}</b><p>${active.text}</p></div>
             ${pending && active.contract.district === d ? `<button data-act="claim">Collect ${active.contract.coins} coins</button>`
               : confirm ? '<button data-act="abandon">Give up job</button><button data-act="keep">Keep job</button>'
-              : '<button data-act="ask">Cancel job</button>'}</div>`
-           : '<p class="job-tip">Take one job at a time. Return here for payment.</p>'}
+              : `<button data-act="track">${jobs.tracked ? 'Stop following' : 'Follow job'}</button><button data-act="ask">Cancel job</button>`}</div>`
+           : '<p class="job-tip">Take one job at a time. Follow it for directions, then return here for payment.</p>'}
           ${bulletins.map((n,i)=>`<aside class="circular"><div><b>${n.title}</b><p>${n.text}</p></div>
             <button data-listen="${i}" aria-label="Listen to ${n.title}">Listen</button></aside>`).join('')}
           <div class="postings">${appointments}</div></div>`;
@@ -110,7 +112,13 @@ export function desks(c: Chapter, audio: AudioEngine): void {
           if (message) { closeScreen(); c.g.recording(message.lines); }
           return;
         }
-        if (job && jobs.accept(job)) { audio.play('quest_accept'); closeScreen(); return; }
+        if (job && jobs.accept(job)) {
+          if (act === 'follow') followWork(c.g,true);
+          audio.play('quest_accept');
+          closeScreen();
+          return;
+        }
+        if (act === 'track' && followWork(c.g,!jobs.tracked)) { closeScreen(); return; }
         if (act === 'claim' && jobs.claim()) audio.play('cash');
         if (act === 'abandon' && confirm) jobs.abandon();
         confirm = act === 'ask';

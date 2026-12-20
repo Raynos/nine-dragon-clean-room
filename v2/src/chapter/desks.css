@@ -55,3 +55,10 @@
 #screen.local .circular p { font-size:14px; line-height:1.4; color:#f4e8d0; margin:3px 0 0; }
 #screen.local .circular button { flex:none; min-height:44px; padding:0 18px; font-weight:700; }
 @media(max-width:480px){ #screen.local .circular { flex-wrap:wrap; } }
+
+#screen.local .posting .accept-job { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+#screen.local .posting .accept-job button { flex: 1 1 auto; padding-inline: 10px; }
+#screen.local .body .posting .accept-job button:not([data-act]):enabled, #screen.local .body .pay button[data-act="ask"]:enabled { background: #173934; border: 1px solid #61978b; color: #92edd1; }
+#screen.local .body .pinboard button[data-act]:is(:hover,:focus-visible):enabled { background: #9ceacc; color: #142724; }
+#screen.local .pay > div { flex: 1 1 195px; }
+#screen.local .pay button, #screen.local .posting button { min-height: 46px; }

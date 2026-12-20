@@ -17,6 +17,7 @@ import { LAUNDRY_LIMIT } from '../chapter/laundry';
 import { FlatNav } from '../ground/flat-nav';
 import { against, effect } from './bag';
 import { Counter } from './counter';
+import { leftOnJob } from './errands';
 import { DeskHud } from './desk-hud';
 import { better, GRADES, pictureOf, slotOf, titleOf, type Item } from './items';
 import { STALL, type Game } from './game';
@@ -300,7 +301,9 @@ export class GameHud {
     if (this.last.coins !== coins) { this.last.coins = coins; this.coins.innerHTML = `${picture('coins')}${coins}`; this.coins.setAttribute('aria-label', `${coins} coins`); }
 
     const t = g.log.tracked(), pin = g.directions.active, to = g.directions.target(), way = to && to.left > 4 ? this.far(to) : '';
-    if (t && this.last.step !== g.words) { this.last.step = g.words!; el.goal.classList.remove('new'); void el.goal.offsetWidth; el.goal.classList.add('new'); }
+    const selectedJob = !pin && g.directions.work;
+    const objective = g.directions.words;
+    if (objective && this.last.step !== objective) { this.last.step = objective; el.goal.classList.remove('new'); void el.goal.offsetWidth; el.goal.classList.add('new'); }
     const train = g.trainIn === null ? '' : g.trainIn > 1 ? `Train in ${Math.ceil(g.trainIn)} s` : 'The train is in';
     const goal = t?.step.goal, foes = goal?.do === 'fight' && g.fight.fighting ? g.fight.dens.of(goal.den).filter((x) => x.alive).length : 0;
     const under = foes ? `${foes} left` : g.astray ? `This train goes the other way. Stay on: it turns round at ${g.stopName}` : g.missed ? `You rode past ${g.missed}. Stay on: the train comes back` : g.stopName ? `${g.atStop ? 'This is' : 'Next stop:'} ${g.stopName}` : train || way || t?.quest.name;
@@ -316,7 +319,7 @@ export class GameHud {
     const pump = g.chapter?.fishPump, fish = !trip && !alarm && !reserve && !relief && pump?.objective;
     const surgical = g.chapter?.surgery.objective, lap = g.chapter?.kite.lap ?? g.chapter?.archive.lap ?? g.chapter?.vents.lap;
     const local = !power && !race?.next ? trip || lap || alarm || reserve || relief || fish || surgical || (trainJob && request) || null : null;
-    const work = race?.checkpoint ?? power?.target ?? local?.at ?? job?.at;
+    const work = race?.checkpoint ?? power?.target ?? local?.at ?? (selectedJob || pin ? null : job?.at);
     let extra = '';
     const raid = g.log.step('the-engineer')?.goal.do === 'activity' && g.chapter?.defense.state;
     if (raid && (raid.phase === 'fighting' || raid.phase === 'warning') && !g.framed) {
@@ -343,8 +346,10 @@ export class GameHud {
     }
     const visiting = g.chapter ? '<b>Dragon Gate · Free roam</b><span>Find work on a district board</span>' :
       '<b>The next street is being built</b><span>Walk where you like</span>';
-    this.el.goal.classList.toggle('pinned',!!pin);
-    this.set('goal', pin ? `<b>${pin.site.name}</b><span>Pinned · ${way || 'Nearby'}</span>${extra}` : t ? `<b>${g.words}</b><span>${under}</span>${extra}` : extra || (g.over ? visiting : ''));
+    this.el.goal.classList.toggle('pinned',!!pin || !!selectedJob);
+    const jobHint = selectedJob && (g.directions.workReason || [leftOnJob(g,selectedJob), way || 'Nearby'].filter(Boolean).join(' · '));
+    this.set('goal', pin ? `<b>${pin.site.name}</b><span>Pinned · ${way || 'Nearby'}</span>${extra}` :
+      selectedJob ? `<b>${selectedJob.text}</b><span>Job · ${jobHint}</span>${extra}` : t ? `<b>${g.words}</b><span>${under}</span>${extra}` : extra || (g.over ? visiting : ''));
     this.mark(to);
     const lens = this.camera.matrixWorld.elements;
     this.mini.draw(Math.atan2(-lens[8], -lens[10]));
@@ -416,7 +421,7 @@ export class GameHud {
   private mark(to: ReturnType<Game['target']>): void {
     const m = this.el.mark, w = innerWidth, h = innerHeight, tall = w < h;
     if (!to || this.paused || this.g.riding || to.dist < 2.5 || (this.g.fight.fighting && to.dist < 25)) { m.style.display = 'none'; return; }
-    const lift = this.g.log.tracked()?.step.goal.do === 'hook' ? 0 : to.go === to.at ? 2.4 : 1.4, v = this.v.set(to.go.x, to.go.y + lift, to.go.z).applyMatrix4(this.camera.matrixWorldInverse), back = v.z > -0.1;
+    const lift = !this.g.directions.active && !this.g.directions.work && this.g.log.tracked()?.step.goal.do === 'hook' ? 0 : to.go === to.at ? 2.4 : 1.4, v = this.v.set(to.go.x, to.go.y + lift, to.go.z).applyMatrix4(this.camera.matrixWorldInverse), back = v.z > -0.1;
     v.applyMatrix4(this.camera.projectionMatrix);
     let x = back ? (v.x > 0 ? -2 : 2) : v.x, y = back ? 0 : v.y;
     this.measure(w, h);

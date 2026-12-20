@@ -80,3 +80,10 @@
 @media (prefers-reduced-motion: reduce) {
   #screen .pocket-book .book-leaf { transition: none; }
 }
+
+#screen .ledger .now li .issue { display: block; margin: 0 0 7px; }
+#screen .ledger .journal-walk { margin: 14px 0; padding: 12px 16px; border: 1px solid #56847f; border-left: 4px solid #7bead0; background: #162f32; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+#screen .ledger .journal-walk strong { display: block; font: 640 19px/1.35 var(--face); color: #f4ecd6; }
+#screen .ledger .journal-walk small { font: 500 15px/1.2 var(--face); color: #c3cfc4; }
+#screen .body .ledger .journal-walk button, #screen .body .ledger .now button[data-work="stop"] { border: 1px solid #78caba; color: #9beedb; background: none; padding: 8px 12px; }
+#screen .body .ledger button[data-work]:is(:hover,:focus-visible) { background: #94f4dc; color: #15262c; }

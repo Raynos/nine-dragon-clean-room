@@ -19,8 +19,9 @@ import type { Pane } from './portrait';
 import { newGear, perkOf, ROOM, slotOf, titleOf, type Gear } from './items';
 import { EDGE, NEXT, TOP_LEVEL, type ProgressSave } from './progress';
 import { LINING, POCKET } from './shop';
-import { STORY, wages } from './story';
+import { STORY } from './story';
 import { replay, retell, streetLog } from '../chapter/ledger';
+import { earnings, followWork, jobEntry, onTheWay } from './errands';
 import { blow, totals } from './loadout';
 import './screens.css';
 import './outfit.css';
@@ -161,20 +162,28 @@ export function skillsSheet(level: number, skilled: Skilled, thumbs: boolean, st
 // ---------------------------------------------------------------- the log
 export function logSheet(g: Game): string {
   const { log } = g, first = log.tracked(), on = log.live().filter((l) => l.begun), done = log.save.done.flatMap((id) => log.quests.find((q) => q.id === id) ?? []);
-  const won = (q: Quest): string => { const w = wages(q); return `<small>${w.xp}${g.chapter && q.main ? '+' : ''} XP, ${coins(w.coins)}</small>`; };
+  const won = (q: Quest): string => earnings(g,q);
+  const following = g.chapter && !!g.directions.work;
+  const pinned = g.chapter && !!g.directions.active;
   const was = (q: Quest): string => `<li><h4>${q.name}</h4><p>${g.chapter ? retell(g.chapter, q.id) : STORY[q.id] ?? ''}</p>${won(q)}</li>`;
+  if (g.chapter && first) on.sort((a,b) => Number(b.quest === first.quest) - Number(a.quest === first.quest));
   const now = on.map(({ quest, step }) => {
-    const here = quest.id === first?.quest.id, n = quest.steps.indexOf(step);
-    return `<li class="${here ? 'on' : ''}"><h4>${quest.name}</h4><p>${here && g.words ? g.words : step.text}</p><div class="steps" role="img" aria-label="${n} of ${quest.steps.length} steps done">${quest.steps.map((_, i) => `<i class="${i < n ? 'done' : i === n ? 'now' : ''}"></i>`).join('')}</div>${won(quest)}${on.length < 2 ? '' : here ? '<em>Following</em>' : `<button data-quest="${quest.id}">Follow this</button>`}</li>`;
+    const here = quest.id === first?.quest.id && !following, n = quest.steps.indexOf(step);
+    const action = here && !pinned ? '<em>Following</em>' : first?.quest.alone && !here ? '<em>After the last train</em>'
+      : `<button data-quest="${quest.id}">${here ? 'Resume quest' : 'Follow this'}</button>`;
+    const label = g.chapter ? `<span class="issue">${quest.main ? 'Story' : 'Side quest'} · Level ${quest.level} · ${n + 1} / ${quest.steps.length}</span>` : '';
+
+    return `<li class="${here ? 'on' : ''}">${label}<h4>${quest.name}</h4><p>${here && g.words ? g.words : step.text}</p><div class="steps" role="img" aria-label="${n} of ${quest.steps.length} steps done">${quest.steps.map((_, i) => `<i class="${i < n ? 'done' : i === n ? 'now' : ''}"></i>`).join('')}</div>${won(quest)}${g.chapter || on.length > 1 ? action : ''}</li>`;
   }).join('');
   const main = done.filter((q) => q.main), sides = done.filter((q) => !q.main);
   if (g.chapter) {
     const c = g.chapter, tomorrow = log.flag('day-off'), free = log.isDone('forty-thousand');
+    const list = following ? jobEntry(g) + now : now + jobEntry(g);
     const idle = free
       ? '<p>The last train has gone. The six streets are still open. Pick up a job at a work board or follow a trail from your map.</p>'
       : '<p>The streets are open. Follow a marker on your map to pick up the thread.</p>';
-    return `<div class="ledger-split"><div>${masthead(c)}
-      <section class="now"><h3>${free && !now ? 'After the last train' : 'On the street'}</h3>${now ? `<ul>${now}</ul>` : idle}</section>
+    return `<div class="ledger-split"><div>${masthead(c)}${onTheWay(g)}
+      <section class="now"><h3>${free && !list ? 'After the last train' : 'On the street'}</h3>${list ? `<ul>${list}</ul>` : idle}</section>
       <section class="been"><h3>The story so far</h3>${main.length ? `<ol>${main.map(was).reverse().join('')}</ol>` : log.flag('shot')
         ? '<p>The case is locked to your wrist. Get out of the noodle house.</p>'
         : '<p>You and Shan have a case for Qiao. He’s waiting at a table in the noodle house.</p>'}</section>
@@ -320,7 +329,25 @@ export function gameScreens(g: Game, desk: Desk): void {
           draw();
           if (!touch()) body.querySelector<HTMLButtonElement>(`.foe-index [data-enemy="${enemy}"]`)?.focus({ preventScroll: true });
         }
-        if (quest) { g.directions.follow(null); g.log.track(quest); draw(); }
+        const refreshTask = () => {
+          draw();
+          body.scrollTop = 0;
+          if (!touch()) {
+            const active = body.querySelector<HTMLElement>('.now li.on');
+            if (active) { active.tabIndex = -1; active.focus({ preventScroll:true }); }
+          }
+        };
+        if (button.dataset.work) {
+          if (button.dataset.work === 'clear') g.directions.follow(null);
+          else followWork(g, button.dataset.work === 'follow');
+          refreshTask();
+        }
+        if (quest) {
+          if (g.chapter?.contracts.tracked) followWork(g,false);
+          g.directions.follow(null);
+          g.log.track(quest);
+          refreshTask();
+        }
         if (tape && g.chapter) { closeScreen(); replay(g.chapter, tape); }
       });
     },
