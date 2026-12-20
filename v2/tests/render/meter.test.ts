@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { response } from '../../src/look/meter';
+import { ExposureClock, response } from '../../src/look/meter';
 
 function adapted(fps:number, brighter:boolean, seconds:number):number {
   let stop = 0;
@@ -12,6 +12,20 @@ it('takes the same real time to adjust on a phone or desktop',()=>{
     for(const fps of [15, 30, 60, 120]) {
       expect(adapted(fps,enteringDay,.2)).toBeCloseTo(adapted(90,enteringDay,.2),10);
     }
+  }
+});
+it('counts skipped refreshes when a phone draws 30 times on a 60 or 120 Hz display',()=>{
+  for (const hz of [60,120]) for (const brighter of [false,true]) {
+    const clock = new ExposureClock();
+    let stop = 0;
+    clock.read(19,1/hz);
+    for (let frame=1;frame<=6;frame++) {
+      const dt = clock.read(19 + frame/30,1/hz);
+      stop += (1-stop)*response(dt,brighter);
+    }
+    expect(stop).toBeCloseTo(adapted(hz,brighter,.2),10);
+    expect(clock.read(19.2,1/hz)).toBe(0);
+    expect(clock.read(0,1/hz)).toBe(1/hz);
   }
 });
 it('opens gradually in the tunnels and closes quicker on the roof',()=>{

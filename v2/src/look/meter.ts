@@ -19,7 +19,20 @@ export function response(dt:number,brighter:boolean):number {
   return 1-Math.exp(-Math.min(.1,Math.max(0,dt))*(brighter?10.2:5.7));
 }
 
+/** Three advances its clock on every display refresh. Our phone renderer
+ * skips some refreshes. Integrate the interval between actual readings. */
+export class ExposureClock {
+  private last?: number;
+  read(time: number, fallback: number): number {
+    const dt = this.last === undefined || !Number.isFinite(time) || time < this.last
+      ? fallback : time - this.last;
+    this.last = Number.isFinite(time) ? time : undefined;
+    return dt;
+  }
+}
+
 class StreetMeter extends T.Node {
+  private clock = new ExposureClock();
   static get type(){return 'StreetMeter';}
   private readonly patch=target(W,H,'Street • centre weighted reading');
   private last=target(1,1,'Street • last exposure');
@@ -84,7 +97,7 @@ class StreetMeter extends T.Node {
     const {renderer}=frame;
     this.state=T.RendererUtils.resetRendererState(renderer,this.state);
     try {
-      const dt=frame.deltaTime??1/60;
+      const dt=this.clock.read(frame.time, frame.deltaTime ?? 1/60);
       this.rate.value.set(this.first?1:response(dt,false),this.first?1:response(dt,true));
       this.previous.value=this.last.texture;
       this.result.value=this.next.texture;
