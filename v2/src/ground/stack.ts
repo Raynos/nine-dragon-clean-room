@@ -1,7 +1,7 @@
 // The walked stack. Presentation, story, navigation and physics read the same
 // surfaces. Colliders are baked before shipping rather than sampling on a phone.
 import type { Vec } from '../core/hook';
-import { coveredRoadAt, shopApron, STAIR_BEND, STAIR_LIGHTS, STAIR_MAIN, STREET_ID, TEA_BLADE } from '../look/street-plan';
+import { coveredRoadAt, shopApron, soupSign, STAIR_BEND, STAIR_LIGHTS, STAIR_MAIN, STREET_ID, TEA_BLADE } from '../look/street-plan';
 import { Build, type P3, type Span } from '../places/build';
 import type { Court, PlaceDef, Road } from '../places/types';
 import { HandCity } from './city';
@@ -160,6 +160,9 @@ function definition(district: District): PlaceDef {
         if(id==='noodles'){
           // The enamel shade over the wok hangs well beyond the shelf.
           b.screen([counter.x+.258,counter.x+.742],[y+2.317,y+2.528],[counter.z-.24,counter.z+.24]);
+          const sign = soupSign(width, true), centre = x + sign.x * out, front = wall + sign.z * out;
+          b.screen([centre - sign.halfWidth, centre + sign.halfWidth],
+            [y + sign.y - sign.height / 2, y + sign.top], [front - .09, front + .09]);
         }
       }
       // The player's shoulder passes within a hand's breadth of these

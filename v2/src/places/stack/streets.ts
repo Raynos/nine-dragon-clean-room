@@ -2,7 +2,7 @@
 // in the same coordinate system as the plans until the final Build operation.
 import { SQUARE_Y as F, world } from '../../ground/atlas';
 import type { Build, Face, P3, Shade, Span } from '../build';
-import type { Trade } from '../../look/street-plan';
+import { soupSign, type Trade } from '../../look/street-plan';
 
 const colours = ['red', 'jade', 'blue', 'ochre'];
 /** Axis is the length of the facade, sign is which way it looks. */
@@ -56,6 +56,11 @@ export function shop(b: Build, f: Face, u: number, y: number, w: number, id: Tra
   const screen = { soft: true, ghost: true, veil: true };
   b.on(f, 'wood', [a + .19, c - .19], [h, h + 2.66], [-d, -d + .648], screen);
   b.on(f, 'cloth', [a + .04, c - .04], [h + 2.73, h + 3.27], [apron - 1.05, apron + .04], screen);
+  if (id === 'noodles') {
+    const sign = soupSign(w, recess > 0), centre = u + sign.x * dx;
+    b.on(f, 'metal', [centre - sign.halfWidth, centre + sign.halfWidth],
+      [h + sign.y - sign.height / 2, h + sign.top], [sign.z - .09, sign.z + .09], screen);
+  }
   for (const x of [u - w * .26, u, u + w * .26])
     b.on(f, 'metal', [x - .247, x + .247], [h + 2.41, h + 2.91], [-2, -1.5], screen);
   b.marks.push({kind:'street-shop', at, yaw:yaw(f), size:[w, 3.5, d], id, recess});

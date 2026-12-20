@@ -6,7 +6,7 @@ import { fromCar } from '../src/core/rides';
 import { CARS, seats } from '../src/course/car-plan';
 import { FLOORS, onFloor } from '../src/ground/atlas';
 import { STREET } from '../src/ground/stack';
-import { shopApron, STAIR_BEND, STAIR_LIGHTS, STAIR_MAIN, TEA_BLADE } from '../src/look/street-plan';
+import { shopApron, soupSign, STAIR_BEND, STAIR_LIGHTS, STAIR_MAIN, TEA_BLADE } from '../src/look/street-plan';
 import { stackRail } from '../src/ground/stack-rail';
 import { Skin } from '../src/cityscape/faces';
 import { NOODLE_FRONT, NOODLE_RECESS } from '../src/places/stack/vein';
@@ -70,6 +70,26 @@ it('keeps the portrait melee lens in front of the noodle counter at the first st
   for(let i=0;i<36;i++)camera.update(1/30,feet,402/874);
   expect(camera.heroShown).toBe(true);
   expect(camera.eye.z,JSON.stringify(camera.eye)).toBeGreaterThan(-30.76);
+});
+
+it('clears the noodle aisle at head height and catches high camera swings on the soup board', () => {
+  const { phys, city } = world;
+  const check = (x: number, y: number, z: number, yaw: number, width: number, fitted: boolean) => {
+    const sign = soupSign(width, fitted), sx = Math.sin(yaw), cz = Math.cos(yaw);
+    expect(sign.y - sign.height / 2).toBeGreaterThan(2.2);
+    for (const u of [sign.x - .36, sign.x, sign.x + .36]) {
+      const px = x + u * cz + (sign.z + .37) * sx, pz = z - u * sx + (sign.z + .37) * cz;
+      const label = JSON.stringify({x, y, z, yaw, u});
+      expect(phys.cast(px,y+1.72,pz,-sx,0,-cz,.74,G_VEIL),label).toBeNull();
+      expect(phys.cast(px,y+sign.y,pz,-sx,0,-cz,.74,G_VEIL)?.t,label).toBeCloseTo(.28,3);
+      expect(phys.cast(px,y+sign.y,pz,-sx,0,-cz,.74,G_WORLD),label).toBeNull();
+    }
+  };
+  const s = STREET.shops.find(s => s.id === 'noodles')!;
+  check(s.x, s.y, s.wall, s.yaw, s.width, true);
+  for (const district of city.builds.values()) for (const m of district.marks) {
+    if (m.kind === 'street-shop' && m.id === 'noodles') check(...m.at, m.yaw, m.size![0], !!m.recess);
+  }
 });
 
 it('keeps the kitchen and stock shelves behind the camera while looking back at the road', () => {

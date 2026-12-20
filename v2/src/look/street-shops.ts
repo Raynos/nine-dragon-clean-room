@@ -2,7 +2,7 @@
 // Local x runs along the counter, +z points out into the street.
 import { awningDrop } from '../core/canvas-roof';
 import { Geo, S, V3, xform, type KitChunk, type Look } from './index';
-import { HATCH_REACH, shopApron, type Trade } from './street-plan';
+import { HATCH_REACH, shopApron, soupSign, type Trade } from './street-plan';
 import { shopFit, type Trade as Stock } from './wares';
 import { HATCH, worktop } from './worktop';
 import { kitchen, kitchenEnds } from './street-kitchen';
@@ -143,7 +143,8 @@ export function streetShop(look: Look, chunk: KitChunk, s: ShopSpace, Y: number,
       light(-2.21, 1.872, -depth+.993, 3.18, 2.24);
       look.air.addSteam(wx(-1.686, .574-depth), base+1.543, wz(-1.686, .574-depth), .288);
     }
-    if (s.kitchen || recess > 0) {
+    const fitted = s.kitchen || recess > 0;
+    if (fitted) {
       kitchenEnds(g, width, depth, recess, phone, (key, u, v, w, turn, h) =>
         look.sign(chunk, key, xform(wx(u,w),base+v,wz(u,w),yaw+turn),h,{depth:.033,gain:.44,lamp:false}));
       light(-width / 2 + 1.02, 2.244, -(depth-.74+recess)*.5, 3.12, 2.91);
@@ -151,12 +152,13 @@ export function streetShop(look: Look, chunk: KitChunk, s: ShopSpace, Y: number,
     for (const [u, w, angle] of [[-1.86, 1.83, -0.06], [-0.98, 1.87, 0.16], [0.33, 1.78, -0.12]]) {
       chunk.add('stool', xform(wx(u, w), base + 0.03, wz(u, w), angle + yaw), 0.38);
     }
-    const soup = width / 2 - 1.22;
-    for (const u of [soup-.289,soup+.289]){
-      g.hex(0x4b392a).surf(S.bareMetal).box(.021,.893,.037,u,2.534,.148);
-      g.hex(0xc08746).surf(S.gold).box(.072,.093,.087,u,2.082,.15);
+    const soup = soupSign(width, fitted), rim = soup.y + soup.height / 2;
+    for (const u of [soup.x - .289, soup.x + .289]) {
+      g.hex(0x4b392a).surf(S.bareMetal).box(.021, soup.top - rim, .037, u, (soup.top + rim) / 2, soup.z);
+      g.hex(0xc08746).surf(S.gold).box(.072, .093, .087, u, rim - .008, soup.z);
+      g.box(.043, .036, .103, u, soup.top - .018, soup.z - .044);
     }
-    word('hot-soup', soup, 1.82, 0.15, 0.54);
+    word('hot-soup', soup.x, soup.y, soup.z, soup.height);
     for (let i = 0; i < 3; i++) chunk.add('crate', location(width / 2 - 0.62, i * 0.32 + 0.03, 0.42), i * 0.24, { tint: [0.8, 0.33, 0.06] });
   }
   if (id === 'mei') {

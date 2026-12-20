@@ -42,6 +42,11 @@ export type Trade = 'noodles' | 'radio' | 'mei' | 'tea' | 'produce' | 'laundry';
 /** Projection of the canvas and its hanging sign from the wall. The
  * cloth mesh and the camera use the same opening on all six frontages. */
 export const shopApron = (id:Trade) => id === 'noodles' ? 2.24 : id === 'laundry' ? .52 : 1.16;
+// The fitted kitchens hang their pans on the left and have a clear right
+// entrance. Use the other post in the bays with projecting shop signs.
+export const soupSign = (width: number, fitted: boolean) => ({
+  x: (fitted ? 1 : -1) * (width / 2 - 1.22), y: 2.51, z: .15, height: .54, halfWidth: .52, top: 3.084,
+});
 export interface StreetShop extends Vec {
   id: Trade;
   /** yaw looks from behind the counter into the street */
