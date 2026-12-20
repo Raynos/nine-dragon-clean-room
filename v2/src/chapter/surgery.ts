@@ -17,7 +17,7 @@ const lanes = [
   { name: 'rear', reset: at([43, -30, -76]), flank: at([42, -30, -74]), from: at([42, -26, -76]), flag: 'surgery-lamp-rear' },
 ] as const;
 export const SURGERY = {
-  clinic: at([42, -30, -57]),
+  clinic: at([41.64, -30, -57.84]),
   mask: at([42, -30, -70]),
   reveal: [at([42, -30, -68]), at([44, -30, -74])],
   lanes,

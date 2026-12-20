@@ -68,6 +68,8 @@ import type { KitePhoto } from '../chapter/kite';
 import { WindLine } from '../cityscape/kite';
 import { HawkSight } from '../cityscape/hawk-sight';
 import { GaugeYard } from '../cityscape/gauge-yard';
+import { Evacuation } from '../cityscape/evacuation';
+import { SurgeryLights } from '../cityscape/surgery-lights';
 import { Theatre } from '../cityscape/theatre';
 import { Tenants } from '../cityscape/tenants';
 import { LAYER_SMALL } from '../look/kit';
@@ -187,6 +189,8 @@ export class Play {
   private readonly scales: Scales | null;
   private readonly hawkSight: HawkSight | null;
   private readonly gauges: GaugeYard | null;
+  private readonly evacuation: Evacuation | null;
+  private readonly clinic: SurgeryLights | null;
   private readonly theatre: Theatre | null;
   private readonly tenants: Tenants | null;
   private readonly vein: Vein | null;
@@ -251,6 +255,8 @@ export class Play {
     this.hawkSight = this.game.chapter && new HawkSight(scene, this.game.chapter, body.bones[body.rig.id.chest], s.lights?.look.lamps);
     this.fightView.hawkHasSight = !!this.hawkSight;
     this.gauges = this.game.chapter && new GaugeYard(scene, this.game.chapter, s.lights?.look.lamps);
+    this.evacuation = this.game.chapter && new Evacuation(scene, phone);
+    this.clinic = this.game.chapter && new SurgeryLights(scene, this.game.chapter.surgery, s.lights?.look.lamps);
     this.theatre = this.game.chapter && new Theatre(scene, this.game.chapter, s.lights?.look.lamps);
     this.tenants = this.game.chapter && new Tenants(scene, this.game.chapter);
     this.vein = this.game.chapter && new Vein(scene, phone, s.lights?.look.ctx.noise);
@@ -259,7 +265,7 @@ export class Play {
     // Don't let rising steam, spray or smoke overwrite opaque normals
     // and motion vectors in the same picture. Match the city's rain.
     const post = s.lights?.look.post;
-    if (post) for (const view of [this.hawkSight, this.vein, this.archive, this.market, this.steps]) {
+    if (post) for (const view of [this.clinic, this.hawkSight, this.vein, this.archive, this.market, this.steps]) {
       view?.group.traverse(o => {
         if (!(o instanceof THREE.Mesh) || !o.material.transparent) return;
         post.transparent(o.material);
@@ -506,10 +512,12 @@ export class Play {
     this.tenants?.draw(cam.eye, this.scenes.player.main);
     this.hawkSight?.draw(cam.eye, this.scenes.player.main);
     this.gauges?.draw(cam.eye, this.scenes.player.main);
+    this.clinic?.draw(cam.eye, this.game.fight.time);
     this.theatre?.draw(cam.eye, this.scenes.player.main);
     this.s.view.silk = this.game.chapter?.kite.completed ?? false;
     if (this.game.chapter) {
       const { archive, battery, stepsFire, trolley, surgery } = this.game.chapter;
+      this.evacuation?.update(cam.eye, this.game.time, this.game.chapter.escape.state);
       this.steps?.update(cam.eye, this.game.time, trolley.state, stepsFire.state);
       const { hawk, heat, surge } = this.game.chapter;
       this.vein?.update(cam.eye, this.game.time, hawk.state, heat.state, surge.state);

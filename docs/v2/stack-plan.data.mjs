@@ -403,7 +403,7 @@ export const SPOTS = [
   ['steps', 'chase', 'Bottom bridge', 49, -20, 69, 'chase-6'],
   ['ward', 'dungeon', 'Flood Archive', 18, -30, -71, 'flood-archive'],
   ['ward', 'puzzle', 'Return crank', 9, -38, -68, 'crank'],
-  ['ward', 'story', 'Dr Fong’s clinic', 42, -30, -57, 'clinic'],
+  ['ward', 'story', 'Dr Fong’s clinic', 41.64, -30, -57.84, 'clinic'],
   ['ward', 'boss', 'Red Mask', 42, -30, -70, 'red-mask'],
   ['ward', 'activity', 'Battery relay', 44, -30, 5, 'battery'],
   ['vein', 'boss', 'Neon Hawk', -30, -44, 34, 'hawk'],

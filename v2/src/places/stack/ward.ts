@@ -2,6 +2,7 @@
 // works a level below the Water Gate. Coordinates are in Square-local metres.
 import { SQUARE_Y as F, world } from '../../ground/atlas';
 import type { Build } from '../build';
+import { theatreBoundaries } from './theatre';
 import { archiveFittings } from './archive-fittings';
 import { awning, flats, line, pendant, pipes, shop, sign, stall, supper, X, Z } from './streets';
 
@@ -104,6 +105,7 @@ function noodleCourt(b: Build) {
 }
 
 export function ward(b: Build) {
+  theatreBoundaries(b);
   waterGate(b);
   dentist(b);
   noodleCourt(b);
