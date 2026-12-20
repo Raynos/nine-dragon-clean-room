@@ -4,22 +4,48 @@ import { testSave } from '../../src/game/state';
 import { M } from '../../src/metrics';
 import { walk } from './walk';
 
-async function roof(next: number, before: number) {
+async function moving(next: number, before: number) {
   await walk('load rail plan');
   const save = testSave('price-on-your-arm')!;
   save.quests.done.push('price-on-your-arm');
   save.quests.flags.push('market-open', 'steps-open');
   const s = await walk('ride exit', save), train = s.rides.get('monorail');
   expect(train.bring(next, before, s.hero.pos, 0)).toBe(true);
+  s.look.yaw = 0;
+  return { ...s, train };
+}
+
+async function roof(next: number, before: number) {
+  const s = await moving(next, before), { train } = s;
   const top = train.spec.car.lid!;
   s.hero.teleport(fromCar(train.cars[1].pose, { x: 0, y: top.y + top.hy + .13, z: 0 }));
   s.game.rescue.placed();
   for (let i = 0; i < 30 && !train.onTop; i++) s.tick();
   expect(train.onTop, JSON.stringify(s.hero.pos)).toBe(true);
   expect(train.v).toBeGreaterThan(2);
-  s.look.yaw = 0;
-  return { ...s, train };
+  return s;
 }
+
+it('boards the moving roof by jumping from the Station platform', async () => {
+  const s = await moving(0, 37), start = { x: 24, y: 261.035, z: 7.65 };
+  s.hero.teleport(start);
+  s.game.rescue.placed();
+  s.tick(5);
+  expect(s.hero.grounded).toBe(true);
+  s.hand.press('jump');
+  s.tick(15);
+  s.hand.release('jump');
+  s.hand.press('jump');
+  s.hand.move.y = 1;
+  for (let i = 0; i < 60 && !s.train.onTop; i++) {
+    if (i === 8) s.hand.release('jump'); // Release before the umbrella opens over the passing roof.
+    if (s.hero.pos.z < 6.2) s.hand.move.y = -0.45;
+    s.tick();
+  }
+  expect(s.hero.jumps).toBe(2);
+  expect(s.train.onTop, JSON.stringify(s.hero.pos)).toBe(true);
+  expect(s.train.v).toBeGreaterThan(2);
+}, 60_000);
 
 it('glides from a moving train roof down to the Square without a platform rescue', async () => {
   const s = await roof(0, 35), start = { ...s.hero.pos };
