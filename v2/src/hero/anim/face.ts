@@ -31,7 +31,7 @@ export class Face {
   /** Radians: jaw drop; eye turn (left positive) and tip (down positive); upper-lid closing. */
   jaw = 0; eyeYaw = 0; eyePitch = 0; lid = 0;
   readonly cur: Record<Key, number> = Object.fromEntries(FACE_KEYS.map((k) => [k, 0])) as Record<Key, number>;
-  private t = 0; private blinkT: number; private blinkLen = 0.13; private dbl = false;
+  private t = 0; private blinkT: number; private blinkLen = 0.168; private dbl = false;
   private dartT = 0.5; private dartX = 0; private dartY = 0; private swallowT: number; private gy = 0; private gp = 0;
 
   constructor(private r: Rng, private lidClose = 0.8) { this.blinkT = 1 + r() * 3; this.swallowT = 8 + r() * 14; }
@@ -58,11 +58,14 @@ export class Face {
     this.eyePitch = damp(this.eyePitch, clamp(gazePitch + this.dartY, -0.42, 0.45), 38, dt);
     this.blinkT -= dt;
     if (jump > 0.35 && this.blinkT > 0.25) this.blinkT = 0.02;
-    if (this.blinkT < -this.blinkLen) { this.dbl = !this.dbl && this.r() < 0.18; this.blinkT = this.dbl ? 0.12 : 1.4 + this.r() * 4.2; this.blinkLen = 0.11 + this.r() * 0.05; }
-    const blink = this.blinkT < 0 ? Math.pow(Math.sin((-this.blinkT / this.blinkLen) * Math.PI), 0.7) : 0;
+    if (this.blinkT < -this.blinkLen) { this.dbl = !this.dbl && this.r() < 0.18; this.blinkT = this.dbl ? 0.12 : 1.4 + this.r() * 4.2; this.blinkLen = 0.151 + this.r() * 0.051; }
+    // A short downward stroke, a moment of contact and a slower release.
+    // Keep a closed sample even on the phone's thirty-frame animation.
+    const phase = clamp(-this.blinkT / this.blinkLen, 0, 1);
+    const blink = Math.sin(Math.PI * 0.5 * Math.min(1, phase / 0.36, (1 - phase) / 0.49));
     const shut = Math.max(blink, c.shut, 0.3 * c.squint);
     // at rest the upper lid sits on the iris, not clear of it
-    this.lid = this.lidClose * Math.max(shut, 0.15 * (1 - c.wideEyes)) + Math.max(-0.2, this.eyePitch) * 0.55 - 0.1 * c.wideEyes * (1 - shut) + 0.05 * c.browDown;
+    this.lid = this.lidClose * Math.max(shut, 0.192 * (1 - c.wideEyes)) + (1 - shut) * Math.max(-0.2, this.eyePitch) * 0.65 - 0.1 * c.wideEyes * (1 - shut) + 0.05 * c.browDown;
 
     this.swallowT -= dt;
     if (this.swallowT < -0.6) this.swallowT = 9 + this.r() * 16;

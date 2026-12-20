@@ -215,7 +215,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
   if (jM - nu / 2 < 2) jM = nu / 2 + 2;
   const mwCol = Math.sin(thetaOf(jM)) * (zL - 0.012 - ZC) / Math.cos(thetaOf(jM)); // the half width the grid really has
   const young = ss(22, 12, p.age);
-  const hU = 0.00642 * (1 + 0.138 * F.eyeSize + 0.06 * young) * (1 - 0.13 * old), hL = 0.00506 * (1 + 0.08 * F.eyeSize), bandU = 0.017, bandL = 0.012;
+  const hU = 0.00614 * (1 + 0.122 * F.eyeSize + 0.06 * young) * (1 - 0.13 * old), hL = 0.00442 * (1 + 0.072 * F.eyeSize), bandU = 0.017, bandL = 0.012;
   /** Eye opening at a column: 0..1 across the eye, or -1 outside it. */
   const eyeT = (j: number) => { const jj = j > nu / 2 ? j : nu - j; return jj > jIn && jj < jOut ? (thetaOf(jj) - thIn) / (thOut - thIn) : -1; };
   const lidU = (t: number) => hU * Math.pow(Math.sin(Math.PI * Math.pow(t, 0.91)), 0.79);
@@ -378,14 +378,17 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
   // ---- eyeballs: the pole looks forward; rings set pupil, iris, the dark ring round it and the white
   for (const sd of ['L', 'R'] as const) {
     const m0 = g.mark(), bone = id['eye' + sd], c = rig.restPos[bone], rr = R * hk;
-    const rings = [0, 0.09, 0.159, 0.183, 0.26, 0.35, 0.43, 0.47, 0.501, 0.555, 0.74, 1.04, 1.5, 2.0], nuE = Math.max(10, Math.round(20 * q));
+    const rings = [0, 0.098, 0.185, 0.203, 0.28, 0.36, 0.451, 0.484, 0.517, 0.578, 0.74, 1.04, 1.5, 2.0], nuE = Math.max(10, Math.round(20 * q));
     const iris = [0.13 + 0.06 * (1 - p.skin), 0.064 + 0.04 * (1 - p.skin), 0.031];
     const ringCol = (a: number, k: number): number[] => {
-      if (a <= 0.16) return [0.001, 0.001, 0.002, 1];
+      if (a <= 0.185) return [0.001, 0.001, 0.002, 1];
       // a brown eye at night is nearly black, with a little colour toward its rim
-      if (a <= 0.43) { const t = (a - 0.18) / 0.25, s = 0.68 + 0.7 * ((k * 7919) % 5) / 5; return [iris[0] * (0.4 + 0.42 * t) * s, iris[1] * (0.32 + 0.38 * t) * s, iris[2] * (0.32 + 0.58 * t), 1]; }
-      if (a <= 0.51) return [0.023, 0.014, 0.012, 1];
-      const t = ss(0.55, 1.34, a); return [0.56 - 0.30 * t, 0.534 - 0.32 * t, 0.49 - 0.302 * t, 1];
+      if (a <= 0.451) { const t = (a - 0.20) / 0.251, s = 0.68 + 0.7 * ((k * 7919) % 5) / 5; return [iris[0] * (0.4 + 0.42 * t) * s, iris[1] * (0.32 + 0.38 * t) * s, iris[2] * (0.32 + 0.58 * t), 1]; }
+      if (a <= 0.517) return [0.022, 0.013, 0.011, 1];
+      // The sclera sits behind the lash line. A warm edge near the
+      // canthi keeps it distinct from the smaller corneal reflection.
+      const t = ss(0.57, 1.26, a);
+      return [0.334 - 0.174 * t, 0.30 - 0.19 * t, 0.273 - 0.178 * t, 1];
     };
     sk.one(bone);
     const b0 = g.verts;
@@ -452,7 +455,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
     const E = new Vector3(), o = new Vector3(), d1 = new Vector3(), s1 = new Vector3(), s2 = new Vector3(), up = new Vector3(0, 1, 0), nn = new Vector3();
     const like = (v: number) => { sk.clear(); for (let k = 0; k < 4; k++) sk.add(g.si[v * 4 + k], g.sw[v * 4 + k]); };
     const put = (pt: Vector3, mat: number, col: number[], u1: number, v1: number, n: Vector3) => { tmp.copy(pt).multiplyScalar(hk).add(origin); const v = g.vert(tmp, sk, 0, 0, mat, col, u1, v1); g.setNormal(v, n); lipSide.push(0); lidW.push(0); return v; };
-    const lashCol = [0.021, 0.015, 0.011, 0.81 - 0.3 * old], tear = [tone[0] * 0.79, tone[1] * 0.61, tone[2] * 0.59, 1];
+    const lashCol = [0.021, 0.015, 0.011, 0.81 - 0.3 * old], tear = [tone[0] * 0.88, tone[1] * 0.62, tone[2] * 0.57, 0.92];
     for (const sgn of [1, -1]) {
       const j0 = sgn > 0 ? jIn : nu - jOut, j1 = sgn > 0 ? jOut : nu - jIn;
       // lashes: out from the upper lid, then curling up; none at the corners
@@ -479,10 +482,12 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
         const e = at(eyeRow, j);
         pos(e, E); like(e);
         o.set(sgn * ex - E.x, ey - E.y, ez - E.z).normalize();
-        s1.copy(E).addScaledVector(o, 0.0004); s1.y += 0.00025;
-        s2.set(E.x - sgn * ex, E.y - ey + 0.00065, E.z - ez).normalize().multiplyScalar(R + 0.00032); s2.x += sgn * ex; s2.y += ey; s2.z += ez;
-        nn.set(0, 0.75, 0.66);
-        const cur = [put(s1, MAT.eye, tear, 0.004, 0.004, nn), put(s2, MAT.eye, tear, 0.004, 0.004, nn)];
+        s1.copy(E).addScaledVector(o, 0.00035); s1.y += 0.00018;
+        s2.set(E.x - sgn * ex, E.y - ey + 0.00041, E.z - ez).normalize().multiplyScalar(R + 0.00032); s2.x += sgn * ex; s2.y += ey; s2.z += ez;
+        // A fine rim of warm skin, following the curve of the eyeball.
+        // A shared upward normal would reflect a light along the entire lid.
+        nn.set((E.x - sgn * ex) / R * 0.55, 0.31, 0.93).normalize();
+        const cur = [put(s1, MAT.skin, tear, 0.004, 0.004, nn), put(s2, MAT.skin, tear, 0.004, 0.004, nn)];
         if (prev.length) g.quad(prev[0], cur[0], cur[1], prev[1]);
         prev = cur;
       }
@@ -530,7 +535,8 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
     const part = 0.0031 * Math.sin(5.6 * theta - 0.83) + 0.0019 * Math.sin(10.4 * theta + 1.4);
     const front = 0.134 + rec - fringe - 0.01 * Math.cos(Math.min(a, 0.9) * 1.7) + 0.01 * ss(0.45, 0.85, a) * (1 - p.sex * 0.6)
       + (part - 0.0045 * G(theta + 0.08, 0.17)) * ss(1.04, 0.72, a);
-    const root = front - (cropped ? 0.008 : 0.004) * G(theta - 0.19, 0.35);
+    const sweep = cut === 'parted' ? 0.0086 * G(theta - 0.22, 0.48) + 0.005 * G(theta + 0.67, 0.17) - 0.003 * G(theta + 0.39, 0.081) : 0;
+    const root = front - (cropped ? 0.008 : 0.004) * G(theta - 0.19, 0.35) - sweep;
     const temple = root - (cut ? 0.032 : 0.024) * ss(0.68, 1.03, a) + 0.0022 * Math.sin(theta * 7);
     const side = lerp(temple, cut ? 0.052 : style === 'long' ? 0.048 : 0.061, ss(cut ? 1 : 0.94, 1.22, a));
     const overEar = lerp(side, cut ? 0.086 : 0.071, ss(1.24, 1.46, a));
@@ -561,7 +567,8 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
         if (cropped) th += (0.006 + 0.009 * G(theta - 0.32, 0.74)) * clump * ss(0, 0.36, s);
       } else if (cut) {
         const front = G(theta - 0.14, 0.97) * ss(0, 0.28, s) * ss(1, 0.65, s);
-        th += (cut === 'parted' ? 0.0085 : 0.005) * clump * front;
+        th += (cut === 'parted' ? 0.0115 : 0.005) * clump * front;
+        if (cut === 'parted') th += G(theta - 0.22, 0.66) * 0.005 * ss(0.11, 0.57, s) * ss(0.98, 0.74, s);
       }
       if (style === 'long' && Y < 0 && !cards) th += 0.01 * ss(0, -0.06, Y);
       P.addScaledVector(N, th);
@@ -708,7 +715,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
           const silver = cut === 'brushed' ? 0.073 * ss(0.055, 0.073, Math.abs(px0)) * Math.pow(r(), 2) : 0;
           const w = width * (0.66 + top * 0.24);
           lock(theta, Y, { len: length, width: w, nseg: q >= 0.6 ? 4 : 3, grav: 0.06, lift0: 0.0014, lift1: 0.002 + top * 0.004, shade, silver,
-            swell: (cut === 'parted' ? 0.010 : 0.006) * top * (0.56 + 0.44 * brow),
+            swell: (cut === 'parted' ? 0.015 : 0.006) * top * (0.56 + 0.44 * brow),
             flow: (pt, out, t) => {
               if (cut === 'brushed') out.set(0.06 * Math.sign(pt.x) - 0.15 * top, -0.36 + 0.94 * top * brow, -1);
               else out.set(part * (brow * top * 0.89 + 0.075), -0.88 + 1.21 * top * (1 - t), -0.71 + top * (0.59 + 0.73 * brow));
@@ -752,14 +759,20 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
       const count = Math.round((cut === 'parted' ? 44 : 30) * q);
       for (let i = 0; i < count; i++) {
         const parted = cut === 'parted';
-        const theta = parted ? -0.62 + 1.1 * i / count : (i % 2 ? 1 : -1) * (0.9 + 0.45 * r());
-        const Y = hairline(theta) + 0.004 + r() * 0.03;
+        // A few broad locks sit under the finer strays. Cluster the roots
+        // into runs that share a bend and lie at different depths over the
+        // temple. Keep the long side of the part clear of the eyebrows.
+        const u = i / count, bunch = Math.floor(u * 9), loose = Math.sin(bunch * 7.47);
+        const theta = parted ? -0.835 + (bunch + (u * 9 - bunch) * 0.78) * 0.166 : (i % 2 ? 1 : -1) * (0.9 + 0.45 * r());
+        const Y = hairline(theta) + (parted ? 0.007 + loose * 0.004 + r() * 0.008 : 0.004 + r() * 0.03);
         const side = theta < -0.42 ? -1 : 1;
         lock(theta, Y, {
-          len: parted ? 0.044 + r() * 0.028 : 0.025 + 0.015 * r(), width: 0.002 + 0.004 * r(), nseg: parted ? 7 : 4,
-          grav: parted ? 0.29 : 0, lift0: 0.001, lift1: parted ? 0.003 + 0.004 * r() : 0.002, swell: parted ? 0.009 + r() * 0.005 : 0.004,
-          shade: 0.7 + 0.62 * r(), body: 0.59 + 0.34 * r(), silver: parted ? 0 : 0.086 * Math.pow(r(), 2),
-          flow: (_p, v, t) => { if (parted) v.set(side * (0.88 - 0.4 * t), 0.38 - 1.41 * t, 0.65); else v.set(side * 0.12, 0.54, -1); },
+          len: parted ? 0.048 + r() * 0.016 - loose * 0.007 : 0.025 + 0.015 * r(),
+          width: parted ? 0.0076 + 0.008 * r() : 0.002 + 0.004 * r(), nseg: parted ? 7 : 4,
+          grav: parted ? 0.26 : 0, lift0: 0.001, lift1: parted ? 0.006 + 0.003 * r() : 0.002,
+          swell: parted ? 0.014 + r() * 0.004 + loose * 0.003 : 0.004,
+          shade: 0.7 + 0.62 * r(), body: (parted ? 0.83 : 0.59) + 0.34 * r(), silver: parted ? 0 : 0.086 * Math.pow(r(), 2),
+          flow: (_p, v, t) => { if (parted) v.set(side * (0.88 - 0.53 * t + loose * 0.18), 0.17 - (1.29 - loose * 0.27) * t, 0.67); else v.set(side * 0.12, 0.54, -1); },
         });
       }
       for (let i = 0; i < Math.round(86 * q); i++) {
@@ -856,7 +869,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
         sk.clear(); for (let m = 0; m < 4; m++) sk.add(g.si[e * 4 + m], g.sw[e * 4 + m] * (rig.names[g.si[e * 4 + m]].startsWith('lid') ? Math.pow(1 - t, 1.5) : 1));
         sk.add(id.head, 1e-3 + t);
         const corner = Math.pow(Math.abs(2 * sx - 1), 3);
-        shade.vert(P, sk, 0, 0, MAT.eye, [0.038, 0.015, 0.013, Math.min(0.73, 0.53 * Math.pow(1 - t, 2.65) + 0.09 * Math.pow(t, 4) + 0.32 * corner)]);
+        shade.vert(P, sk, 0, 0, MAT.eye, [0.038, 0.015, 0.013, Math.min(0.80, 0.65 * Math.pow(1 - t, 2.22) + 0.16 * Math.pow(t, 4) + 0.43 * corner)]);
       }
       for (let k = 0; k < ny; k++) for (let j = 0; j < w - 1; j++) { const v = b0 + k * w + j; shade.quad(v, v + w, v + w + 1, v + 1); }
     }

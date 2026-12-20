@@ -15,15 +15,15 @@ import type { ClothGPU } from './cloth';
 const T = {
   layer:   [LAYER.cloth, LAYER.wool, LAYER.leather, LAYER.straw, LAYER.metal, LAYER.skin, LAYER.rough, LAYER.hair, LAYER.rough, LAYER.rough, LAYER.skin],
   tiles:   [26,   11,   9,    11.5, 14,   20,   1,    15,   10,   1,    20],
-  rough:   [0.86, 0.96, 0.52, 0.72, 0.3,  0.51, 0.13, 0.54, 0.85, 0.4,  0.43],
+  rough:   [0.86, 0.96, 0.52, 0.72, 0.3,  0.57, 0.19, 0.66, 0.85, 0.4,  0.535],
   roughV:  [0.1,  0.05, 0.3,  0.2,  0.25, 0.14, 0,    0.25, 0.1,  0,    0.14],
   metal:   [0,    0,    0,    0,    1,    0,    0,    0,    0,    0,    0],
-  bump:    [0.64, 0.78, 0.7,  0.94, 0.35, 0.28, 0,    0.68, 0.6,  0,    0.17],
-  sheen:   [0.2,  0.3,  0,    0.12, 0,    0.22, 0,    0.15, 0,    0,    0.22],
+  bump:    [0.64, 0.78, 0.7,  0.94, 0.35, 0.26, 0,    0.59, 0.6,  0,    0.154],
+  sheen:   [0.2,  0.3,  0,    0.12, 0,    0.18, 0,    0.10, 0,    0,    0.15],
   colV:    [0.16, 0.24, 0.3,  0.55, 0.12, 0.05, 0,    0.35, 0.12, 0,    0.05],
   cavity:  [0.3,  0.55, 0.5,  0.6,  0.2,  0.12, 0,    0.5,  0.3,  0,    0.12],
   wetDark: [0.62, 0.5,  0.25, 0.35, 0,    0.03, 0,    0.2,  0.3,  0,    0.03],
-  wetRough:[0.6,  0.7,  0.14, 0.4,  0.12, 0.4,  0.16, 0.2,  0.3,  0.4,  0.46],
+  wetRough:[0.6,  0.7,  0.14, 0.4,  0.12, 0.46, 0.18, 0.4,  0.3,  0.4,  0.47],
   // how deeply it folds when it hangs: heavy cloth much, knit less, hide a little
   fold:    [1,    0.55, 0.2,  0,    0,    0,    0,    0,    0,    0,    0],
 };
@@ -165,9 +165,9 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
     const r: any = uvEye.length(), a: any = atan(uvEye.y, uvEye.x.add(0.00001));
     const rays = a.mul(42).add(a.mul(19).sin().mul(1.7)).add(r.mul(5)).sin().mul(0.29)
       .add(a.mul(27).sub(r.mul(8)).sin().mul(0.19));
-    const iris = smoothstep(0.155, 0.205, r).mul(smoothstep(0.455, 0.404, r)).mul(eye);
+    const iris = smoothstep(0.187, 0.211, r).mul(smoothstep(0.467, 0.417, r)).mul(eye);
     const inner = smoothstep(0.35, 0.19, r);
-    base = base.add(vec3(0.076, 0.037, 0.009).mul(inner).add(base.mul(rays).mul(smoothstep(0.09, 0.024, fwidth(r)))).mul(iris));
+    base = base.add(vec3(0.051, 0.024, 0.007).mul(inner).add(base.mul(rays).mul(smoothstep(0.09, 0.024, fwidth(r)))).mul(iris));
   }
   base = mix(base, base.mul(skinTint), isSkin);
   let nail: any = float(0);
@@ -258,11 +258,11 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
     // breaks up each reflected band without more texture fetches.
     const comb = d.a.sub(0.5);
     const tilt = Nf.y.add(Nf.x.mul(0.236)).add(comb.mul(0.34));
-    const crest = smoothstep(0.246, 0.011, tilt.sub(0.48).abs());
-    const streak = smoothstep(0.195, 0.016, tilt.sub(0.69).abs());
+    const crest = smoothstep(0.181, 0.011, tilt.sub(0.48).abs());
+    const streak = smoothstep(0.159, 0.016, tilt.sub(0.69).abs());
     const streaks = crest.mul(0.59).add(streak.mul(0.27)).add(turn.pow(2).mul(0.39));
     const fibres = comb.mul(1.34).add(0.65).max(0).mul(isHair);
-    base = base.add(vec3(0.041, 0.047, 0.058).mul(streaks).mul(fibres));
+    base = base.add(vec3(0.032, 0.035, 0.042).mul(streaks).mul(fibres));
   }
   // (as much as a dark cloth's own colour again, and no more than that on a bright one: a red hem that doubled in the sun
   // burned like a lamp)
@@ -275,10 +275,14 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
   const grain: any = float(52.9829189).mul(dot(screenCoordinate.xy, vec2(0.06711056, 0.00583715)).fract()).fract();
   m.maskNode = grain.mul(0.98).add(0.01).greaterThan(GONE);
   // pores and patches break the shine up; a hollow is duller than a ridge; old skin is drier
-  const skinR = mottle.mul(0.077).add(fine.mul(0.051)).add(age.mul(0.082)).add(vc.a.oneMinus().mul(0.25)).sub(lip.mul(0.125));
+  const skinR = mottle.mul(0.043).add(fine.mul(0.037)).add(age.mul(0.082)).add(vc.a.oneMinus().mul(0.25)).sub(lip.mul(0.125));
   const r0 = tab('rough').add(d.a.sub(0.5).mul(tab('roughV'))).add(d.b.oneMinus().mul(0.12)).add(skinR.mul(isSkin));
   m.roughnessNode = mix(float(1), mix(mix(r0, float(0.31), nail), tab('wetRough'), rain).clamp(0.03, 1), inside);
   m.metalnessNode = o.courier ? mix(tab('metal').mul(0.68), 0.22, silk) : tab('metal');
+  // Keep broad reflected light on dry cheeks below the eye glints. Bring
+  // some of that response back on the wet lower lip and in beaded rain.
+  const dry = rain.mul(0.64).oneMinus();
+  m.specularIntensityNode = float(1).sub(isSkin.mul(0.39).sub(lip.mul(0.29)).add(isHair.mul(0.47)).mul(dry));
   m.normalNode = Nf;
   // on skin the sheen stands in for light that gets under it: warm, and widest where the light only grazes
   const sheenCol = mix(base.mul(1.5).add(0.05), base.mul(vec3(2.6, 1.1, 0.8)).add(vec3(0.03, 0.008, 0.004)), isSkin);
@@ -318,7 +322,7 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
     const low = Nf.y.mul(-0.33).add(0.55).add(turn.mul(0.46));
     const tissue = base.mul(vec3(0.178, 0.113, 0.091)).mul(low).mul(vc.a).mul(inside).mul(isFace);
     const lower = glint(0.125, -0.209, 0.247, 0.163);
-    m.emissiveNode = (m.emissiveNode as any).add(vec3(1.63, 1.81, 2.12).mul(sky).add(vec3(0.77, 0.57, 0.35).mul(warm))
+    m.emissiveNode = (m.emissiveNode as any).add(vec3(1.33, 1.5, 1.8).mul(sky).add(vec3(0.77, 0.57, 0.35).mul(warm))
       .add(vec3(0.094, 0.111, 0.132).mul(window)).add(vec3(0.032, 0.014, 0.005).mul(lower))
       .mul(eye).add(tissue).mul(here));
   }

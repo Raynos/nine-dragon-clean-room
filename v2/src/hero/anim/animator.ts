@@ -540,17 +540,26 @@ export class Animator {
     // the eyes: aimed on their own at `gaze`, else they lead the head a little
     const id = this.rig.id;
     let gy = this.lookYaw * 0.22 * lookW + (st.lookAt || moving ? 0 : this.glanceYaw * 0.5), gp = this.lookPitch * 0.2 * lookW;
-    const gz = st.gaze ?? null;
+    // During live dialogue the head may be tipping, nodding or turning
+    // with a gesture. Keep the eyes on the listener through that movement.
+    // A director's explicit glance always takes precedence.
+    const gz = st.gaze ?? (st.speak || st.listen ? st.lookAt : null);
+    let converge = 0;
     if (gz) {
-      const dx = gz.x - st.pos.x, dz = gz.z - st.pos.z, hp = S.wp[id.head];
-      _v.set(dx * cosF - dz * sinF - hp.x, gz.y - st.pos.y - hp.y - 0.05 * this.s, dx * sinF + dz * cosF - hp.z).applyQuaternion(_q.copy(S.wq[id.head]).invert());
-      gy = Math.atan2(_v.x, _v.z); gp = -Math.atan2(_v.y, Math.hypot(_v.x, _v.z));
+      const dx = gz.x - st.pos.x, dz = gz.z - st.pos.z, l = this.rig.localPos[id.eyeL], r = this.rig.localPos[id.eyeR];
+      // The trunk solver stops at the skull. Take the target into skull
+      // space first so the origin between the eyes moves with its pitch.
+      _v.set(dx * cosF - dz * sinF, gz.y - st.pos.y, dx * sinF + dz * cosF)
+        .sub(S.wp[id.head]).applyQuaternion(_q.copy(S.wq[id.head]).invert()).addScaledVector(l, -0.5).addScaledVector(r, -0.5);
+      const reach = Math.hypot(_v.x, _v.z);
+      gy = Math.atan2(_v.x, _v.z); gp = -Math.atan2(_v.y, reach);
       if (Math.abs(gy) > 1.3) { gy = 0; gp = 0; }
+      else converge = Math.min(0.062, Math.atan2(l.distanceTo(r) * 0.5 * Math.cos(gy), reach));
     }
     const F = this.face;
     F.update(dt, st.face ?? (this.stW > 0.3 ? STARE.face : null), st.talk ?? 0, gy, gp);
     for (const sd of SIDES) {
-      S.localQ[id['eye' + sd]].setFromEuler(_eu.set(F.eyePitch, F.eyeYaw, 0, 'YXZ'));
+      S.localQ[id['eye' + sd]].setFromEuler(_eu.set(F.eyePitch, F.eyeYaw + (sd === 'L' ? -converge : converge), 0, 'YXZ'));
       S.localQ[id['lid' + sd]].setFromAxisAngle(_v.set(1, 0, 0), F.lid);
     }
     S.localQ[id.jaw].setFromAxisAngle(_v.set(1, 0, 0), F.jaw);
