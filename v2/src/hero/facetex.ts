@@ -6,7 +6,7 @@ import { heightOfV, thetaOfU, type HeadMarks } from './head';
 import type { BodyParams } from './params';
 import { rng, ss } from './rng';
 
-export function faceTexture(m: HeadMarks, p: BodyParams, hair: { col: [number, number, number]; style: string }, size: number, seed: number): THREE.Texture | null {
+export function faceTexture(m: HeadMarks, p: BodyParams, hair: { col: [number, number, number]; style: string }, size: number, seed: number, courier = false): THREE.Texture | null {
   const cv: any = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(size, size) : typeof document !== 'undefined' ? Object.assign(document.createElement('canvas'), { width: size, height: size }) : null;
   if (!cv) return null;
   const c = cv.getContext('2d') as CanvasRenderingContext2D, r = rng(seed * 977 + 5), S = size, F = p.face;
@@ -195,6 +195,69 @@ export function faceTexture(m: HeadMarks, p: BodyParams, hair: { col: [number, n
     const Y = (1 - v) * S, soft = (bald ? 74 + 12 * r() : 9 + 21 * r()) * mm, g = c.createLinearGradient(0, Y + 4 * mm, 0, Y - soft);
     g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, rgba(hc[0] * 0.5 + 128, hc[1] * 0.5 + 118, hc[2] * 0.5 + 114, 0.7 * full)); g.addColorStop(1, rgba(hc[0], hc[1], hc[2], full));
     c.fillStyle = g; c.fillRect(X, 0, 2, Y + 4 * mm);
+  }
+  if (courier) {
+    // Work in the sculpt's metres. The same painted creases ride the lids,
+    // lips and brow from conversation distance down to the phone atlas.
+    c.save();
+    const grain = rng(71883);
+    for (const sx of [1, -1]) {
+      const lower = m.lidLow.slice(1, -1).map(q => p3(q, sx));
+      const inner = sx * (m.ex - 0.011);
+      const arch = (t: number): [number, number] => [sx * (0.012 + 0.044 * t), browY(t) - 0.0016 + 0.0015 * t * (1 - t) * sx];
+      // Sparse hairs beyond the groom break the straight lower edge.
+      for (let j = 0; j < 67; j++) {
+        const t = grain(),
+          [x, y] = arch(t),
+          dy = 0.0044 * (grain() - 0.52) * (1 - t);
+        line([px(x, y + dy), px(x + sx * (0.001 + 0.004 * t), y + dy + 0.004 * (0.82 - t))], rgba(43, 30, 24, 0.36), 1.03);
+      }
+      c.globalCompositeOperation = 'source-over';
+      // Reflected sky below the wet rim and on the upper cheek. A narrow
+      // dark return along its underside gives the lower lid thickness.
+      line(
+        lower.map(([x, y]) => [x, y + mm * 1.7]),
+        rgba(255, 211, 177, 0.43),
+        1.65
+      );
+      line(
+        lower.map(([x, y], i) => [x, y + mm * (3.3 + 2 * Math.sin((i * Math.PI) / lower.length))]),
+        rgba(104, 72, 55, 0.24),
+        1.11
+      );
+      blob(sx * (m.ex + 0.004), m.ey - 0.012, 0.024, 0.01, rgba(245, 194, 166, 0.24));
+      blob(inner, m.ey - 0.002, 0.007, 0.005, rgba(177, 85, 65, 0.22));
+      blob(sx * 0.045, m.ey - 0.021, 0.017, 0.01, rgba(255, 212, 176, 0.21));
+      // The reddish cheek falls into a cooler beard shadow in front of the ear.
+      blob(sx * 0.056, -0.014, 0.016, 0.041, rgba(94, 98, 109, 0.14));
+      blob(sx * 0.026, m.yM - 0.023, 0.026, 0.019, rgba(94, 92, 97, 0.15));
+      c.globalCompositeOperation = 'multiply';
+      blob(sx * 0.046, 0.003, 0.021, 0.024, rgba(162, 104, 65, 0.19));
+      blob(sx * 0.022, -0.003, 0.005, 0.009, rgba(123, 66, 49, 0.13));
+      line(
+        curve(t => [sx * (0.003 + 0.009 * t), 0.0023 + 0.0018 * Math.sin(3.41 * t)]),
+        rgba(47, 20, 17, 0.4),
+        1.82,
+        0.69
+      );
+      // A few isolated dark pores and healed sun spots across nose and cheek.
+      for (let j = 0; j < 64; j++) {
+        const u = grain(),
+          v = grain(),
+          [x, y] = px(sx * (0.016 + 0.05 * u), m.ey - 0.014 - 0.033 * v - 0.011 * u);
+        c.fillStyle = rgba(96, 57, 37, 0.13 + 0.28 * grain());
+        c.beginPath();
+        c.arc(x, y, mm * (0.31 + 1.08 * grain()), 0, 7);
+        c.fill();
+      }
+      // Shaved sideburns and the broken shadow over the upper lip.
+      blob(sx * 0.012, m.yM + 0.013, 0.014, 0.006, rgba(102, 93, 86, 0.16));
+      blob(sx * (mw - 0.001), m.yM - 0.001, 0.005, 0.004, rgba(82, 29, 25, 0.27));
+    }
+    c.globalCompositeOperation = 'source-over';
+    blob(0.001, 0.007, 0.009, 0.007, rgba(255, 201, 165, 0.26));
+    blob(0.001, m.yM - 0.006, 0.012, 0.0022, rgba(255, 177, 148, 0.32));
+    c.restore();
   }
   const tex = new THREE.CanvasTexture(cv);
   tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4; tex.generateMipmaps = true;

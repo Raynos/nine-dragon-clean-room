@@ -198,18 +198,16 @@ export function roadKit(W: Wardrobe) {
         const dye = t === 0 || t === 1 ? soot : t < 0.27 ? wax : wrap ? calf : hide;
         return limb('leg', sd, st, a, 0.034 + 0.006 * Math.sin(Math.PI * t), dye, MAT.leather);
       });
-      if (wrap)
-        grid(3, 2, (u, v) =>
-          limb(
-            'leg',
-            sd,
-            station + v * span - 0.037 * sign,
-            -sign * 1.07 + 0.49 * (u - 0.5),
-            0.043 + 0.006 * Math.sin(Math.PI * u),
-            v === 0.5 ? brass : hide,
-            MAT.metal
-          )
-        );
+      if (wrap) {
+        // The buckle crosses the same diagonal as its strap. Mirror the
+        // angle on the far leg before evaluating the rise around the calf.
+        grid(light ? 3 : 5, light ? 3 : 4, (u, v) => {
+          const a = -sign * 1.07 + .57 * (u - .5);
+          const st = station + (.18 + .64 * v) * span + .041 * Math.cos(a + 1.33);
+          const lip = v === 0 || v === 1 || u === 0 || u === 1;
+          return limb('leg', sd, st, a, lip ? .042 : .041, lip ? brass : hide, MAT.metal);
+        });
+      }
     }
     if (!light)
       grid(6, 10, (u, t) =>

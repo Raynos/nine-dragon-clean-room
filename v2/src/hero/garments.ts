@@ -159,8 +159,16 @@ export function boots(W: Wardrobe) {
     ];
     const strap = (t: number) => Math.max(gauss(t, 1.84, 0.022), gauss(t, top + 0.16, 0.02));
     g.tube(rings, Math.round(18 * B.q), {
-      mat: MAT.leather, skin: (r, _i, _a, _p, sk) => B.limbSkin('leg', sd, r.s!, sk),
-      col: (r, _i, _a, c) => { const k = 1 - 0.35 * strap(r.s!); c[0] = o.col[0] * k; c[1] = o.col[1] * k; c[2] = o.col[2] * k; },
+      mat: MAT.leather, uScale: W.courier ? 1.51 : 1, skin: (r, _i, _a, _p, sk) => B.limbSkin('leg', sd, r.s!, sk),
+      col: (r, _i, a, c) => {
+        const t = r.s!;
+        const bend = W.courier ? .12 * Math.sin(t * 57 + 2 * Math.sin(a * 2 + seed)) * gauss(t, 1.8, .19) : 0;
+        const k = 1 - .35 * strap(t) + bend;
+        c[0] = o.col[0] * k; c[1] = o.col[1] * k; c[2] = o.col[2] * k;
+      },
+      uv1: W.courier ? (_p, out, r, a) => {
+        out[0] = 2.8 + 1.04 * Math.sin(a + .07 * Math.sin(19 * r.s!)); out[1] = 47 * r.s!;
+      } : undefined,
       disp: (r, i, a) => i < 2 ? 0 : 0.0035 * s * strap(r.s!) + 0.005 * s * gauss(r.s!, 1.8, 0.1) * Math.sin(r.s! * 95 + 2 * Math.sin(a * 2 + seed)) + 0.002 * s * fold(a, r.s! * 5, seed),
     });
     g.smooth(m0);
@@ -181,8 +189,18 @@ export function boots(W: Wardrobe) {
       return { c: at(z, cy), q, rx: hw(z) * s * (W.courier ? 1.15 : 1), rz: tp - cy, rzb: cy - bot, n: 2.5, v: z * s, s: z };
     });
     g.tube(upper, Math.round(14 * B.q), {
-      mat: MAT.leather, skin: (r, _i, _a, _p, sk) => skinFoot(r.s!, sk), cap0: true, cap1: true,
-      col: (r, _i, a, c) => { const k = 1 - 0.25 * ss(0.15, 0.19, r.s!) * ss(0.2, 0.8, Math.cos(a)); c[0] = o.col[0] * k; c[1] = o.col[1] * k; c[2] = o.col[2] * k; },
+      mat: MAT.leather, uScale: W.courier ? 1.69 : 1, skin: (r, _i, _a, _p, sk) => skinFoot(r.s!, sk), cap0: true, cap1: true,
+      col: (r, _i, a, c) => {
+        const toe = ss(.15, .19, r.s!) * ss(.2, .8, Math.cos(a));
+        const worn = W.courier ? .16 * Math.cos(7*a + seed) * gauss(r.s!, .146, .056) : 0;
+        const k = 1 - .25 * toe + worn;
+        c[0] = o.col[0] * k; c[1] = o.col[1] * k; c[2] = o.col[2] * k;
+      },
+      // Double stitching across the toe cap, in the same thread as the cuffs.
+      uv1: W.courier ? (_p, out, r, a) => {
+        out[0] = Math.max(.86, Math.min(4.8, 2.8 + 54 * (r.s! - .115 - .009 * Math.cos(a))));
+        out[1] = a * 24 / (2 * Math.PI);
+      } : undefined,
       disp: (r, _i, a) => 0.0025 * s * gauss(r.s!, 0.1, 0.03) * Math.sin(a * 5 + seed) * ss(0, 0.6, Math.cos(a)),
     });
     g.smooth(m1);
@@ -191,7 +209,13 @@ export function boots(W: Wardrobe) {
       const h = soleT(z) * s, lift = 0.012 * s * ss(0.15, 0.21, z);
       return { c: at(z, h / 2 + lift / 2), q, rx: (hw(z) * (W.courier ? 1.15 : 1) + 0.0045) * s, rz: h / 2 - lift / 2, n: 7, v: z * s, s: z };
     });
-    g.tube(soleR, Math.round(14 * B.q), { mat: MAT.sole, skin: (r, _i, _a, _p, sk) => skinFoot(r.s!, sk), col: flat(o.soleCol ?? [0.02, 0.018, 0.016]), cap0: true, cap1: true });
+    const sole = o.soleCol ?? [.02, .018, .016];
+    g.tube(soleR, Math.round(14 * B.q), { mat: MAT.sole, skin: (r, _i, _a, _p, sk) => skinFoot(r.s!, sk),
+      col: W.courier ? (_r, _i, a, c) => {
+        // An umber welt, with dark rubber tread below it.
+        const welt = ss(-.06, .36, Math.cos(a));
+        c[0] = sole[0] + .068 * welt; c[1] = sole[1] + .029 * welt; c[2] = sole[2] + .011 * welt;
+      } : flat(sole), cap0: true, cap1: true });
     g.smooth(m2);
   }
 }
@@ -544,15 +568,34 @@ export function scarf(W: Wardrobe) {
     const m0 = g.mark(), n = W.courier && !hero ? 16 : Math.round(28 * B.q), rings: Ring[] = [];
     for (let i = 0; i <= n; i++) {
       const ph = (i / n) * Math.PI * 2 + k * 0.7;
-      const pt = (a: number) => new Vector3(coil.rx * Math.sin(a), coil.y - coil.tilt * Math.cos(a) + 0.008 * Math.sin(a * 2 + k), coil.z + coil.rz * Math.cos(a)).multiplyScalar(s).add(new Vector3(0, M.neckY, 0));
+      const pt = (a: number) => {
+        // Slant the returns in opposite directions so one fold vanishes
+        // beneath the other at the shoulder where he tucks the end in.
+        const cross = W.courier ? (k ? -.018 : .018) * Math.sin(a + .4) + (k ? .009 : .002) : 0;
+        const tuck = W.courier ? .013 * Math.sin(2 * a + k) : 0;
+        return new Vector3(coil.rx * Math.sin(a), coil.y - coil.tilt * Math.cos(a) + .008 * Math.sin(a * 2 + k) + cross,
+          coil.z + (coil.rz + tuck) * Math.cos(a)).multiplyScalar(s).add(new Vector3(0, M.neckY, 0));
+      };
       const c = pt(ph), tan = pt(ph + 0.01).sub(pt(ph - 0.01)).normalize();
       const lump = 1 + 0.12 * Math.sin(ph * 3 + k * 2) + 0.08 * Math.sin(ph * 5 + 1);
       rings.push({ c, q: basis(tan, new Vector3(0, 1, 0)), rx: coil.r * s * lump, rz: coil.rv * s * lump, v: ph * coil.rx * s, s: ph });
     }
-    g.tube(rings, W.courier && !hero ? 7 : Math.round(14 * B.q), {
-      mat: MAT.wool, col: flat(sc.col),
+    const pleat = (ph: number, a: number) => 4 * a + 1.51 * Math.sin(2 * ph + k) + .68 * Math.cos(4 * ph - a + k);
+    g.tube(rings, W.courier ? (hero ? 18 : 8) : Math.round(14 * B.q), {
+      mat: MAT.wool, uScale: W.courier ? 1.74 : 1,
+      col: W.courier ? (r, _i, a, out) => {
+        const ph = r.s!, w = Math.sin(pleat(ph, a)), dye = .72 + .216 * w + .092 * Math.sin(7 * ph - a + k);
+        out[0] = sc.col[0] * dye; out[1] = sc.col[1] * dye * (.92 + .13 * w); out[2] = sc.col[2] * dye * 1.09;
+        out[3] = .75 + .24 * w;
+      } : flat(sc.col),
+      uv1: W.courier ? (_p, out, r, a) => {
+        out[0] = k ? 2.49 + 1.53 * Math.cos(a + .31 * Math.sin(2 * r.s! + k)) : 0;
+        out[1] = (r.s! * 124) / (2 * Math.PI);
+      } : undefined,
       skin: (_r, _i, _a, p, o) => { const up = ss(M.neckY + 0.02 * s, M.neckY + 0.11 * s, p.y); o.add(id.chest, 0.75 - 0.45 * up).add(id.neck, 0.25 + 0.45 * up); },
-      disp: (r, _i, a) => 0.006 * s * Math.sin(a * 5 + 2 * Math.sin(r.s! * 2 + k)) + 0.004 * s * fold(a * 2, r.s! * 3, 31 + k),
+      disp: (r, _i, a) => W.courier
+        ? s * (.009 * Math.sin(pleat(r.s!, a)) + .003 * Math.sin(2*a - 5*r.s! + k))
+        : .006 * s * Math.sin(a * 5 + 2 * Math.sin(r.s! * 2 + k)) + .004 * s * fold(a * 2, r.s! * 3, 31 + k),
     });
     g.smooth(m0);
   }
@@ -564,13 +607,13 @@ export function scarf(W: Wardrobe) {
     const t = r / (rows - 1), y = M.neckY + 0.04 * s - sc.tail * s * t, tor = B.torso(Math.max(y, B.waistY - 0.1));
     const back = -(tor.b - tor.cz) - (0.026 + 0.012 * ss(0, 0.2, t) * ss(0.55, 0.2, t) + (W.courier ? .043 * ss(.76,.32,t) : 0)) * s - Math.max(0, B.waistY + 0.02 - y) * 0.4;
     // (a scarf's end, not a cape: a hand and a half wide where it hangs free)
-    const wd = (W.courier ? lerp(0.128, 0.244, ss(0, 0.42, t)) : lerp(0.06, 0.17, ss(0, 0.6, t))) * s;
-    const cx = (W.courier ? lerp(0.086, 0.233, Math.pow(t, 1.16)) : lerp(0.045, 0.13, Math.pow(t, 1.2))) * s, turn = 0.5 * t;
+    const wd = (W.courier ? lerp(.078, .244, ss(0, .375, t)) : lerp(0.06, 0.17, ss(0, 0.6, t))) * s;
+    const cx = (W.courier ? lerp(.052, .233, Math.pow(t, .98)) : lerp(0.045, 0.13, Math.pow(t, 1.2))) * s, turn = 0.5 * t;
     for (let cI = 0; cI < cols; cI++) {
       const u = cI / (cols - 1) - 0.5;
       // gathered into an arc at the top, a slow quarter twist on the way down
       const arc = 0.026 * s * (1 - ss(0, 0.4, t)) * (1 - 4 * u * u);
-      rest.set([cx + u * wd * Math.cos(turn), y - 0.02 * s * Math.abs(u) * (1 - t), back - arc - u * wd * Math.sin(turn) * 0.5 + (r === 0 ? 0.03 * s : 0)], (r * cols + cI) * 3);
+      rest.set([cx + u * wd * Math.cos(turn), y - 0.02 * s * Math.abs(u) * (1 - t), back - arc - u * wd * Math.sin(turn) * 0.5 + (r === 0 ? (W.courier ? .061 : .03) * s : 0)], (r * cols + cI) * 3);
     }
   }
   const prof = (k: number[]) => Array.from({ length: rows }, (_v, r) => spl(k.map((v, i) => [i / (k.length - 1), v] as const), r / (rows - 1)));
@@ -626,10 +669,14 @@ export function hat(W: Wardrobe) {
   const phone = W.courier && B.q < .9;
   const nu = phone ? 28 : Math.round((B.q >= 0.6 && B.q < 0.9 ? 47 : 56) * B.q);
   const nr = phone ? 6 : Math.round((B.q >= 0.6 && B.q < 0.9 ? 10 : 12) * B.q);
-  const yAt = (r: number) => apexY - Ht * Math.pow(r / R, 0.92) - 0.006 * hk * ss(0.8, 1, r / R);
+  const yAt = (r: number, a = 0) => {
+    // A rain-warped outer edge. The ribs, plait and lining follow it.
+    const wave = W.courier ? .0041 * Math.sin(3 * a + .32) + .0025 * Math.cos(5 * a - .7) : 0;
+    return apexY - Ht * Math.pow(r / R, .92) - .006 * hk * ss(.8, 1, r / R) + wave * hk * ss(.43, 1, r / R);
+  };
   const sk = new Skin().one(head), p = new Vector3();
   const tint = (r: number, a: number, k: number): number[] => {
-    const v = (W.courier ? 0.65 + 0.17 * Math.cos(a * 11) + 0.19 * Math.sin(a * 8 + r * 17) : 0.86) + 0.14 * Math.sin(r * 310) * Math.sin(a * 23 + r * 40) + 0.1 * fbm(a * 3, r * 30, 1, 2, 5);
+    const v = (W.courier ? .64 + .061 * Math.cos(a * 11) + .092 * Math.sin(a * 8 + r * 17) + .093 * ss(.63, 1, r / R) : .86) + 0.14 * Math.sin(r * 310) * Math.sin(a * 23 + r * 40) + 0.1 * fbm(a * 3, r * 30, 1, 2, 5);
     return [h.col[0] * v * k, h.col[1] * v * k, h.col[2] * v * k * 0.95, 1];
   };
   for (const side of [1, -1]) {
@@ -637,7 +684,7 @@ export function hat(W: Wardrobe) {
     const rows = W.courier && side < 0 ? (B.q > 0.8 ? 7 : 4) : nr;
     g.grid(nu, rows, (i, j) => {
       const r = Math.max(0.004, (i / rows)) * R * (side > 0 ? 1 : 0.985), a = (j / nu) * Math.PI * 2;
-      p.set(Math.sin(a) * r, yAt(r) - drop, Math.cos(a) * r + cz);
+      p.set(Math.sin(a) * r, yAt(r, a) - drop, Math.cos(a) * r + cz);
       // inside: darker, with radial bamboo ribs raised by a few millimetres
       const rib = side < 0 ? Math.pow(Math.abs(Math.cos(a * 8)), 24) : 0;
       p.y -= rib * 0.004 * hk;
@@ -648,10 +695,14 @@ export function hat(W: Wardrobe) {
   // bound rim
   const m1 = g.mark(), rim: Ring[] = [];
   for (let i = 0; i <= nu; i++) {
-    const a = (i / nu) * Math.PI * 2, c = new Vector3(Math.sin(a) * R, yAt(R) - 0.0035 * hk, Math.cos(a) * R + cz);
+    const a = (i / nu) * Math.PI * 2, c = new Vector3(Math.sin(a) * R, yAt(R, a) - 0.0035 * hk, Math.cos(a) * R + cz);
     rim.push({ c, q: basis(new Vector3(Math.cos(a), 0, -Math.sin(a)), new Vector3(0, 1, 0)), rx: 0.0065 * hk, rz: 0.0075 * hk, v: a * R });
   }
-  g.tube(rim, 6, { mat: MAT.straw, skin: (_r, _i, _a, _p, o) => o.add(head, 1), col: flat([h.col[0] * 0.55, h.col[1] * 0.5, h.col[2] * 0.45]) });
+  g.tube(rim, phone ? 5 : 6, { mat: MAT.straw, skin: (_r, _i, _a, _p, o) => o.add(head, 1),
+    col: W.courier ? (r, _i, a, c) => {
+      const turn = Math.cos(13 * r.v / R), lit = .71 + .23 * Math.cos(a) + turn * .14;
+      c[0] = h.col[0] * .55 * lit; c[1] = h.col[1] * .5 * lit; c[2] = h.col[2] * .45 * lit;
+    } : flat([h.col[0] * .55, h.col[1] * .5, h.col[2] * .45]) });
   g.smooth(m1);
   // finial knot
   const m2 = g.mark();
@@ -665,7 +716,7 @@ export function hat(W: Wardrobe) {
     // rim. A few dark joins keep its outline readable against pale sky.
     const ribs = phone ? 8 : 12, along = phone ? 4 : 8;
     const cane = (u: number, r: number, ridge: number, colour: RGB) => {
-      const y = yAt(r) + (0.0027 + ridge * .0026) * hk;
+      const y = yAt(r, u) + (0.0027 + ridge * .0026) * hk;
       p.set(Math.sin(u) * r, y, Math.cos(u) * r + cz);
       return g.vert(p, sk, u * r, r, MAT.leather, [...colour, 1]);
     };
@@ -695,8 +746,14 @@ export function hat(W: Wardrobe) {
     }
   }
   // chin cord: from the inside of the cone, down each cheek, under the chin
-  const m3 = g.mark(), cord: Ring[] = [], nC = Math.round(22 * B.q);
+  const m3 = g.mark(), cord: Ring[] = [], nC = W.courier ? (phone ? 20 : 38) : Math.round(22 * B.q);
   const hy = M.headY, pts = [new Vector3(0.088, yAt(0.09 * hk) - 0.008 - hy, -0.01), new Vector3(0.079, 0.03, 0.012), new Vector3(0.066, -0.03, 0.03), new Vector3(0.036, -0.068, 0.05), new Vector3(0, -0.074, 0.058)];
+  if (W.courier) {
+    pts[1].set(.076, .031, .015);
+    pts[2].set(.066, -.028, .032);
+    pts[3].set(.035, -.064, .049);
+    pts[4].set(0, -.072, .057);
+  }
   const path = (t: number) => {
     const m = t <= 0.5 ? t * 2 : (1 - t) * 2, sgn = t <= 0.5 ? 1 : -1, f = m * (pts.length - 1), i = Math.min(pts.length - 2, Math.floor(f)), u = f - i;
     const a = pts[i], b = pts[i + 1];
@@ -704,9 +761,15 @@ export function hat(W: Wardrobe) {
   };
   for (let i = 0; i <= nC; i++) {
     const t = i / nC, c = path(t), tan = path(Math.min(1, t + 0.02)).sub(path(Math.max(0, t - 0.02))).normalize();
-    cord.push({ c, q: basis(tan, new Vector3(0, 0, 1)), rx: 0.0028 * hk, rz: 0.0028 * hk, v: t * 0.4 });
+    const loop = W.courier && Math.abs(Math.abs(t - .5) - .25) < .033;
+    const rad = (loop ? .0047 : .0028) * hk;
+    cord.push({ c, q: basis(tan, new Vector3(0, 0, 1)), rx: rad, rz: rad, v: t * .4, s: loop ? 1 : 0 });
   }
-  g.tube(cord, 5, { mat: MAT.wool, skin: (_r, _i, _a, pp, o) => { const j = ss(hy - 0.02 * hk, hy - 0.06 * hk, pp.y); o.add(head, 1 - j * 0.8).add(B.rig.id.jaw, j * 0.8); }, col: flat([0.3, 0.03, 0.025]) });
+  g.tube(cord, phone ? 4 : 5, { mat: MAT.wool, skin: (_r, _i, _a, pp, o) => { const j = ss(hy - 0.02 * hk, hy - 0.06 * hk, pp.y); o.add(head, 1 - j * 0.8).add(B.rig.id.jaw, j * 0.8); },
+    col: W.courier ? (r, _i, a, out) => {
+      const k = .79 + .21 * Math.sin(a + r.v * 557);
+      out[0] = (r.s ? .219 : .163) * k; out[1] = (r.s ? .085 : .014) * k; out[2] = (r.s ? .024 : .011) * k; out[3] = .88;
+    } : flat([.3, .03, .025]) });
   g.smooth(m3);
 }
 

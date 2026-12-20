@@ -68,7 +68,7 @@ export const heightOfV = (v: number) => Y0 + v * (Y1 - Y0);
 export const uvAtSkin = (x: number, y: number, z: number): [number, number] => [uvU(Math.atan2(x, z - ZC)), uvV(y)];
 
 /** The sculpt, from the face numbers. */
-function sculpt(p: BodyParams, ex: number, ey: number, ez: number, R: number, yM: number, zL: number, mw: number) {
+function sculpt(p: BodyParams, ex: number, ey: number, ez: number, R: number, yM: number, zL: number, mw: number, courier = false) {
   const F = p.face, old = ss(45, 78, p.age), fat = F.fat + 0.25 * Math.max(0, p.build), jw = 1 + 0.085 * F.jawWidth, nl = F.noseLen, sexM = 1 - p.sex;
   const lipT = (1 + 0.28 * F.lips) * (1 - 0.3 * old);
   const lean = clamp(-fat, 0, 1), gauss = (dx: number, dy: number, dz: number) => Math.exp(-(dx * dx + dy * dy + dz * dz));
@@ -133,6 +133,21 @@ function sculpt(p: BodyParams, ex: number, ey: number, ez: number, R: number, yM
       m += 0.0011 * gauss((ax - (0.0205 + 0.0028 * F.noseWidth)) / 0.004, (y - (0.013 - 0.004 * nl)) / 0.006, (z - 0.091) / 0.006);
       // under the jaw's edge, so that the jaw throws a line on the neck
       m += 0.0018 * (0.4 + 0.6 * lean) * gauss((ax - 0.028) / 0.022, (y + 0.058) / 0.008, (z - 0.03) / 0.03);
+      if (courier) {
+        // The Courier's narrow nose turns a little to his left. Define
+        // the bridge and the alar rim in profile, down to the philtrum.
+        const bridge = x - .0012;
+        m -= .0015 * gauss(bridge / .0056, (y - .035) / .022, (z - .101) / .014);
+        m += .0011 * gauss((ax - .0096) / .0048, (y - .027) / .016, (z - .102) / .012);
+        m -= .0014 * gauss((ax - .012) / .0059, (y - .009) / .0047, (z - .103) / .009);
+        m -= .0007 * gauss((ax - .0047) / .0025, (y + .006) / .0068, (z - .098) / .007);
+        // A softer return below the lid, then a stronger cheek plane
+        // over the hollow between the zygomatic arch and the jaw.
+        m -= .0019 * gauss((ax - .035) / .016, (y - .034) / .009, (z - .078) / .016);
+        m += .0014 * gauss((ax - .047) / .012, (y + .002) / .017, (z - .062) / .018);
+        m -= .0017 * gauss((ax - .049) / .018, (y + .029) / .014, (z - .033) / .021);
+        m += .00075 * gauss((ax - .021) / .006, (y - yM + .002) / .005, (z - .092) / .008);
+      }
       d += front * m;
     }
     // Recess the skull under the concha. Without this seat the cheek
@@ -158,7 +173,7 @@ function rowsFor(q: number, yM: number, ey: number) {
   return out;
 }
 
-export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hair'] } = {}): HeadBuild {
+export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hair']; courier?: boolean } = {}): HeadBuild {
   const p = B.p, F = p.face, rig = B.rig, id = rig.id, hk = rig.m.hk, q = B.q;
   const origin = rig.restPos[id.head].clone();
   const eyeW = rig.restPos[id.eyeL].clone().sub(origin).multiplyScalar(1 / hk);
@@ -166,7 +181,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
   const old = ss(45, 78, p.age);
   const yM = -0.0185 - 0.002 * F.noseLen, zL = 0.0995, mw = 0.0235 * (1 + 0.1 * F.mouthWidth);
   const yBrow = ey + 0.0185 - 0.0015 * F.brow - 0.002 * old;
-  const sdf = sculpt(p, ex, ey, ez, R, yM, zL, mw);
+  const sdf = sculpt(p, ex, ey, ez, R, yM, zL, mw, opts.courier);
   const g = new Geo(), tone = B.skinTone;
 
   /** Cast onto the sculpt: sideways from the axis below the crown line, from a point above it. */
@@ -536,9 +551,10 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
     const front = 0.134 + rec - fringe - 0.01 * Math.cos(Math.min(a, 0.9) * 1.7) + 0.01 * ss(0.45, 0.85, a) * (1 - p.sex * 0.6)
       + (part - 0.0045 * G(theta + 0.08, 0.17)) * ss(1.04, 0.72, a);
     const sweep = cut === 'parted' && style === 'short' ? 0.0063 * G(theta - 0.22, 0.48) + 0.0046 * G(theta + 0.67, 0.17) - 0.003 * G(theta + 0.39, 0.081) : 0;
-    const root = front - (cropped ? 0.008 : 0.004) * G(theta - 0.19, 0.35) - sweep;
+    const pulled = opts.courier ? .016 * G(theta + .48, .33) + .009 * G(theta - .56, .22) + .003 * Math.sin(theta * 11 + .67) : 0;
+    const root = front - (cropped ? 0.008 : 0.004) * G(theta - 0.19, 0.35) - sweep - pulled;
     const temple = root - (cut ? 0.032 : 0.024) * ss(0.68, 1.03, a) + 0.0022 * Math.sin(theta * 7);
-    const side = lerp(temple, cut ? 0.052 : style === 'long' ? 0.048 : 0.061, ss(cut ? 1 : 0.94, 1.22, a));
+    const side = lerp(temple, opts.courier ? .046 : cut ? 0.052 : style === 'long' ? 0.048 : 0.061, ss(cut ? 1 : 0.94, 1.22, a));
     const overEar = lerp(side, cut ? 0.086 : 0.071, ss(1.24, 1.46, a));
     return lerp(overEar, style === 'long' ? -0.1 : cut ? -0.018 : style === 'bun' ? -0.009 : -0.021, ss(1.75, 2.15, a));
   };
@@ -657,7 +673,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
         const t = k / o.nseg;
         tk.subVectors(pts[Math.min(o.nseg, k + 1)], pts[Math.max(0, k - 1)]).normalize();
         side.crossVectors(tk, nrm[k]).normalize();
-        const wk = o.width * (0.48 + 0.48 * ss(0, 0.33, t)) * (1 - 0.94 * ss(0.45, 1, t));
+        const wk = o.width * (opts.courier ? .16 + .8 * ss(0, .39, t) : .48 + .48 * ss(0, .33, t)) * (1 - 0.94 * ss(0.45, 1, t));
         for (let a = 0; a <= na; a++) {
           const x = a / na - 0.5;
           pk.copy(pts[k]).addScaledVector(side, x * wk).addScaledVector(nrm[k], (0.25 - x * x) * wk * 0.5);
@@ -745,6 +761,18 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
       const side = theta < -0.42 ? -1 : 1;
       const temple = ss(0.65, 1.06, Math.abs(theta));
       const stray = (cropped || cut === 'parted') && temple < 0.7;
+      if (opts.courier && (temple > .24 || Math.abs(theta) > .18 && Math.abs(theta) < .86)) {
+        // A few damp locks have slipped free of the knot beneath the hat.
+        // Reuse the small root cards, sweeps and sideburns share this budget.
+        const crest = G(theta + .41, .25) + .47 * G(theta - .57, .16), dir = Math.sign(theta);
+        lock(theta, hairline(theta) + .003 + .006 * r(), {
+          len: .025 + .024 * crest + .017 * temple + .006 * r(),
+          width: .0068 + .0062 * r(), nseg: 4, grav: .15, lift0: .0019, lift1: .0016 + .003 * r(),
+          swell: .0027 + .002 * crest, shade: .82 + .47 * r(), body: .95,
+          flow: (_pt, out, t) => out.set(dir * (.76 * (1 - temple) - .61 * t), -.69 - t, .23 - temple * .28),
+        });
+        continue;
+      }
       const pull = style === 'bun' || cut === 'brushed';
       lock(theta, hairline(theta) + (pull ? -0.006 : 0.009) + r() * 0.004, {
         len: (stray ? 0.033 : 0.018) + r() * 0.014, width: (q < 0.6 ? 0.006 : 0.002) + 0.005 * r(),

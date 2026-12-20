@@ -6,7 +6,7 @@ import { Quaternion, Vector3 } from 'three/webgpu';
 import { Pose, Solver } from './pose';
 import { staff } from './staff';
 import { ACTIONS, applyAction, type ActionCtx } from './clips';
-import { Face } from './face';
+import { Face, type FacePose } from './face';
 import type { FallWay, GroundProbe, HeroState } from '../state';
 import type { Rig, Side } from '../skeleton';
 import { clamp, lerp, rng, ss, type Rng } from '../rng';
@@ -115,6 +115,7 @@ export class Animator {
   swordInHand = false; umbrella = 0;
   /** The face: morph weights and the jaw, eye and lid angles. */
   readonly face: Face;
+  private readonly travellingFace: FacePose = {};
   /** Seconds of the last update, for the budget test. */
   private tmp = new Pose(); private tmp2 = new Pose();
   private r: Rng;
@@ -561,7 +562,22 @@ export class Animator {
       else converge = Math.min(0.062, Math.atan2(l.distanceTo(r) * 0.5 * Math.cos(gy), reach));
     }
     const F = this.face;
-    F.update(dt, st.face ?? (this.stW > 0.3 ? STARE.face : null), st.talk ?? 0, gy, gp);
+    let expression = st.face ?? (this.stW > 0.3 ? STARE.face : null);
+    if (st.travelling && !expression && !st.talk && !st.speak && !st.listen && !st.lookAt) {
+      // In play the eyes lead a glance. A slower breath opens the jaw when
+      // running, while drawing the sword sets it. Spoken acting owns the face.
+      const moving = this.runBlend, set = st.armed ? 1 : 0;
+      const inhale = .5 + .5 * breath;
+      const f = this.travellingFace, glance = Math.min(1, Math.abs(gy)*3.6);
+      f.squint = .119 + .064 * glance + .23 * moving + .164 * set;
+      f.browDown = .174 + .091 * moving + .28 * set;
+      f.browUpL = .096 + .092 * glance + .043 * inhale;
+      f.press = (.078 + .115 * set) * (1 - moving);
+      f.smileR = (.107 + .061 * inhale) * (1 - moving) * (1 - set);
+      f.jaw = moving * (.112 + .132 * inhale);
+      expression = f;
+    }
+    F.update(dt, expression, st.talk ?? 0, gy, gp);
     for (const sd of SIDES) {
       S.localQ[id['eye' + sd]].setFromEuler(_eu.set(F.eyePitch, F.eyeYaw + (sd === 'L' ? -converge : converge), 0, 'YXZ'));
       S.localQ[id['lid' + sd]].setFromAxisAngle(_v.set(1, 0, 0), F.lid);

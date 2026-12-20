@@ -6,7 +6,8 @@ import { MORPHS } from '../../src/hero/head';
 import { rng } from '../../src/hero/rng';
 import { bookFace } from '../../src/town/shan';
 import { NAMED, storyTier } from '../../src/hero/trades';
-import type { HeroState } from '../../src/hero/state';
+import { idleState, type HeroState } from '../../src/hero/state';
+import { COURIER } from '../../src/hero/params';
 
 it.each(['desktop', 'phone'] as const)('keeps Shan’s eyes on a nearby listener through gesture and response on %s', screen => {
   const s = NAMED.shan,
@@ -101,4 +102,39 @@ it.each([30, 60])('preserves voiced shapes and complete blinks when Shan’s rep
   expect(peakSmile).toBeGreaterThan(0.36);
   expect(bookFace('shan.window', 0.3, false)).toBeNull();
   expect(bookFace('shan.door', 0.5, true)).not.toEqual(bookFace('shan.door', 0.5, false));
+});
+
+it.each(['hero', 'heroPhone'] as const)('lets the Courier catch his breath, set his jaw and yield to speech on %s', tier => {
+  const h = create(COURIER, 1, tier),
+    st = idleState(),
+    face = h.anim.face;
+  st.travelling = true;
+  const settle = () => {
+    for (let i = 0; i < 45; i++) {
+      st.pos.z += st.vel.z / 30;
+      h.anim.update(1 / 30, st);
+    }
+  };
+  const weight = (key: (typeof MORPHS)[number]) => face.weights[MORPHS.indexOf(key)];
+  settle();
+  const brow = weight('browDownL');
+  expect(weight('smileR')).toBeGreaterThan(weight('smileL'));
+  st.vel.z = 9.4;
+  st.sprinting = true;
+  settle();
+  expect(face.jaw).toBeGreaterThan(0.018);
+  st.vel.z = 0;
+  st.sprinting = false;
+  st.armed = true;
+  settle();
+  expect(weight('browDownL')).toBeGreaterThan(brow + 0.2);
+  expect(face.jaw).toBeLessThan(0.006);
+  // Live dialogue can start with the blade still drawn.
+  st.speak = 1;
+  st.face = { jaw: 0.55, smileL: 0.47, browSad: 0.8 };
+  settle();
+  expect(face.jaw).toBeCloseTo(0.55 * 0.24, 3);
+  expect(weight('browDownL')).toBeLessThan(0.002);
+  expect(weight('browInnerUp')).toBeCloseTo(0.8, 3);
+  expect(weight('smileL')).toBeCloseTo(0.47, 3);
 });

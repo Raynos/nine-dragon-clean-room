@@ -237,7 +237,8 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   const out = opts.outfit ?? COURIER_OUTFIT;
   const rig = buildRig(p, opts.bare ? 0 : out.boots.sole, T.fingers);
   const body = makeBody(rig, p, T.q);
-  const head = opts.head ?? buildHead(body, { normals: tier === 'hero' || tier === 'heroPhone', hair: opts.bare ? undefined : out.hair });
+  const courier = !opts.bare && out === COURIER_OUTFIT && (tier === 'hero' || tier === 'heroPhone');
+  const head = opts.head ?? buildHead(body, { normals: tier === 'hero' || tier === 'heroPhone', hair: opts.bare ? undefined : out.hair, courier });
   if (!opts.face && typeof head.marks.uvOf !== 'function') throw new Error('a head built elsewhere has lost the functions the face is painted with: give `face` too');
   const hero = new Hero(rig, body, tier, seed, head.marks);
   hero.anim.stoop = Math.min(1, Math.max(0, (p.age - 58) / 26));
@@ -245,7 +246,7 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   { const c = (opts.outfit ?? COURIER_OUTFIT).coat; hero.anim.armOut = c && c.hem < 0.48 ? 0.11 * p.sex : 0; }
   const skin = new Geo(), gear = new Geo(), cloth = new ClothGeo();
   const W: Wardrobe = { B: body, gear, cloth, sim: hero.sim, sheets: hero.sheets, out,
-    courier: out === COURIER_OUTFIT && (tier === 'hero' || tier === 'heroPhone') };
+    courier };
   // (a machine's arm is the same arm in metal: gang.ts)
   const chrome = opts.bare ? null : out.chrome ?? null, metal = (sd: 'L' | 'R'): boolean => !!chrome && sd === 'R';
   for (const sd of ['L', 'R'] as const) {
@@ -294,7 +295,7 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   if (opts.oneBody && gear.tris) { join(skin, gear); gear.idx.length = 0; }
   const bodyMesh = hero.addSkinned(skin, mats.material, 'skin');
   // the head is its own mesh: it alone carries the face's morph targets and painted map
-  const face = opts.face ?? faceTexture(head.marks, p, out.hair, T.faceTex, seed);
+  const face = opts.face ?? faceTexture(head.marks, p, out.hair, T.faceTex, seed, courier);
   const hm = face ? heroMaterial({ face, hair: true, brim: W.courier ? rig.m.H + rig.m.sole - .11 * rig.m.hk : undefined }) : mats;
   hm.uniforms.hairBody.value = 1 - 0.45 * head.marks.thin;
   if (face) hero.uniforms.push(hm.uniforms);

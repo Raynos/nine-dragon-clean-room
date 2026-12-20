@@ -225,7 +225,11 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
     const teeth = d.a.sub(0.52).mul(0.28).add(d.b.sub(0.43).mul(0.064));
     const lump = smoothstep(float(0.92).sub(edge.mul(edge).mul(0.32)), float(0.57).sub(edge.mul(edge).mul(0.32)), v.add(teeth))
       .mul(vc.a.mul(0.67).add(mix(float(0.143), float(0.37), smoothstep(42, 64, card)))).mul(smoothstep(1.04, 0.64, edge));
-    const tips = smoothstep(1, 0.79, v);
+    let tips = smoothstep(1, 0.79, v);
+    if (o.brim !== undefined) {
+      const root = smoothstep(-.035, .189, v.add(teeth.mul(.61)));
+      tips = tips.mul(mix(float(1), root, smoothstep(63, 64, card)));
+    }
     // At the edge of the undercoat, follow the texture's combed grain.
     // Let the roots emerge at different heights instead of a straight band.
     const shell = isHair.mul(smoothstep(-0.5, -0.92, c1.x));
@@ -315,7 +319,8 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
       const p: any = Nf.xy.sub(vec2(x, y)).div(vec2(w, h));
       return smoothstep(1, 0.12, dot(p, p));
     };
-    const sky = glint(-0.147, 0.133, 0.104, 0.091), warm = glint(0.229, 0.074, 0.061, 0.051);
+    const sky = o.brim !== undefined ? glint(-.147, .106, .116, .11) : glint(-.147, .133, .104, .091);
+    const warm = glint(0.229, 0.074, 0.061, 0.051);
     const window = glint(-0.13, 0.19, 0.33, 0.117);
     // A small warm return from the ground rounds the skin on the shadow
     // side of a face. Keep the mouth, sockets and deep folds in shadow.
