@@ -6,6 +6,7 @@ import { SQUARE_Y } from '../ground/atlas';
 import { Geo, S, V3 } from '../look/geo';
 import { BELL } from '../places/stack/court';
 import { BOTH, CIRCLE, JADE, OXIDE, STEEL, TIMBER, workshopMetal } from './hoist';
+import { clockShop, gable, kite, ledge, lifts, sprocket } from './court-work';
 import { legends } from './plates';
 
 const GOLD = 0xd9a24b, BRONZE = 0xa46d32, PATINA = 0x467368, DRAGON = 0x982817;
@@ -71,6 +72,8 @@ export class Court {
   private readonly enamel = workshopMetal();
   private readonly bell: THREE.Mesh;
   private readonly pull: THREE.Mesh;
+  private readonly sails: THREE.Mesh[] = [];
+  private readonly gears: THREE.Mesh[] = [];
   private strike = false;
   private rang = -Infinity;
 
@@ -89,7 +92,38 @@ export class Court {
     this.part(frame(), 'Bell porch', x, y, z);
     this.bell = this.part(bronze(phone), 'Temple bell', x, y + 3.09, z);
     this.pull = this.part(rope(), 'Clapper and pull', x, y + 2.37, z);
-    legends(this.group, [['終點鐘', 'Temple Bell', x, y + 3.11, z + 0.912, 1.656, 0, 'wine']]);
+    const hall = new Geo(), clock = new Geo(), roof = new Geo(), loft = new Geo();
+    lifts(hall, phone); clockShop(clock, phone); gable(roof, phone); ledge(loft, phone);
+    for (const [a, b, c, r, paint, fx, fy, fz] of [
+      [47.7, 24.9, -62.86, 1.87, DRAGON, 46.06, 20.81, -62.88],
+      [57.1, 27.7, -60.69, 1.54, JADE, 53.69, 20.81, -62.88],
+      [22.48, 23.7, -57.7, 1.61, DRAGON, 25.52, 16.4, -61.59],
+      [5.4, 26.4, -58.61, 1.31, GOLD, 9.07, 16.4, -61.59],
+    ]) {
+      const shape = kite(r, paint, phone);
+      const sail = this.part(shape, 'Fighting kite', a, b, c);
+      this.sails.push(sail);
+      const pin = V3(fx, fy, fz);
+      loft.hex(TIMBER).tube([pin, V3((fx + a) / 2, (fy + b) / 2 - 0.34, (fz + c) / 2), V3(a, b, c)], 0.017, 4);
+    }
+    for (const [x, y, r, n] of [[-0.451, 2.66, 0.607, 18], [0.431, 2.098, 0.353, 12], [0.877, 2.736, 0.351, 12]]) {
+      const g = new Geo(); sprocket(g, r, n);
+      const gear = this.part(g, 'Clock escapement', 33.413, y, -28.82 + x);
+      gear.rotation.order = 'YXZ'; gear.rotation.y = -Math.PI / 2;
+      this.gears.push(gear);
+    }
+    this.part(hall, 'Lift Hall', 0, 0, 0);
+    this.part(clock, 'Clock Yard', 0, 0, 0);
+    this.part(roof, 'Bell gable', 0, 0, 0);
+    this.part(loft, 'Kite Ledge', 0, 0, 0);
+    legends(this.group, [
+      ['終點鐘', 'Temple Bell', x, y + 3.11, z + 0.912, 1.656, 0, 'wine'],
+      ['天后廟', 'Temple Roof', 6.19, 11.266, -32.61, 2.633, -Math.PI / 2, 'wine'],
+      ['鐘錶修理', 'Clock Repair', 33.398, 4.098, -28.82, 3.67, -Math.PI / 2, 'wine'],
+      ['龍門升降機', 'Lift Hall', 59.233, 7.84, -17.31, 4.82, -Math.PI / 2, 'wine'],
+      ['天台', 'Kite Ledge', 54, 4.21, -25.871, 4.65, 0, 'wine'],
+      ['紙鳶坊', 'Kite Makers', 49.88, 19.862, -62.836, 4.07, 0, 'gold'],
+    ]);
     scene.add(this.group);
   }
 
@@ -98,7 +132,15 @@ export class Court {
   update(eye: Vec, seconds: number) {
     if (this.strike) { this.rang = seconds; this.strike = false; }
     const t = seconds - this.rang;
-    this.group.visible = Math.hypot(eye.x - 0.26, eye.y - SQUARE_Y - 6, eye.z + 46.54) < 90;
+    this.group.visible = Math.hypot(eye.x - 30, eye.y - SQUARE_Y - 9, eye.z + 36) < 115;
+    if (!this.group.visible) return;
+    for (const [i, sail] of this.sails.entries()) {
+      const phase = seconds * (0.47 + 0.06 * i) + i * 2.29;
+      sail.rotation.set(0.23 + 0.18 * Math.sin(phase), -0.74 + 0.46 * Math.cos(phase * 0.45),
+        Math.sin(phase) * 0.337 + 0.107 * Math.sin(phase * 2.48), 'YXZ');
+    }
+    for (let i = 0; i < 3; i++) this.gears[i].rotation.z = (i === 0 ? 1 : i === 1 ? -1.5 : 1.5)
+      * (Math.floor(seconds * 2) + 0.069 * Math.sin(seconds * 12.566)) * 0.093;
     const bell = t < 6 ? 0.12 * Math.sin(6.6 * t) * Math.exp(-0.93 * t) : 0;
     this.bell.rotation.x = bell;
     this.pull.rotation.x = bell - (t < 6 ? 0.37 * Math.cos(9.18 * t) * Math.exp(-1.47 * t) : 0);
