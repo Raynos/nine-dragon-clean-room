@@ -4,12 +4,19 @@ import { MHZ, RECEIVERS } from './receiver';
 const AFTER: Record<string, string> = {
   'dead-drop': 'Qiao’s signature, a boy in a vacant flat, and a shot through the window. Shan put you under the table. Five years’ rent for the arm that carries the case.',
   'eighteen-down': 'The Visors ordered everyone out. Nine hundred on the first door, six hundred on the next. A bowl of soup still warm.',
+  'the-surgeon': 'Fong saved the hand. The carbon sheet in the lining gave the numbers a unit and the homes a deadline. Ling recognised her own address.',
   'last-passenger': 'Mrs Lam got past the inspector with a bag full of receipts. Her key opens the maintenance footbridge over Tower Yard.',
   'above-the-scales': 'A silk line, a passing train and a bird’s-eye view of home. Ho will lend you his camera again.',
   'price-on-your-arm': 'Seven took a favour in advance. A stranger on the train hid the case under her arm. The Carp took Ling to West Market.',
 };
 
 export function retell(c: Chapter, id: string): string {
+  if (id === 'voices-below') return c.g.log.flag('archive-ward') ?
+    'Wai put the sisters back on the register. Two beds in the ward tonight.' :
+    'We put a page of the register in every family’s hands. No names on file.';
+  if (id === 'empty-shoes') return c.g.log.flag('claim-cart') ?
+    'We reclaimed the lanterns in front of the neighbours. The cart still bears the family name. Fei fixed the return brake.' :
+    'Yee carried a lifetime of tools in his pockets. His family slipped through Fei’s workshop. The trolley goes uphill again.';
   if (id === 'red-pole') {
     const way = c.g.log.flag('market-quiet') ? 'With both cameras blinded we slipped past the Carp.' : 'The Carp tried to hold the food deck.';
     const debt = c.g.log.flag('han-spared') ? 'Han promised to open the west gate if I knock twice.' : 'Ling stayed to watch Han die.';
@@ -26,6 +33,10 @@ export function streetLog(c: Chapter): string {
   if (g.log.flag('switch-seen')) notes.push(g.log.flag('switch-lit')
     ? (g.log.flag('switch-peace') ? 'Switch House · You isolated the rail from the vent. The homes are lit.' : 'Switch House · The line is back on. The test circuit is ready.')
     : 'Switch House · Follow the double flash under the goods yard. Divert the feeder to the lift.');
+  if (g.log.flag('archive-files-returned')) notes.push('Flood Archive · Door open to the pipe lift. Lower the water again at the listening desk.');
+  if (g.log.flag('archive-echo')) notes.push('Recovered call · A Visor ordered the lifts stopped before declaring the building empty.');
+  if (g.log.flag('battery-lift')) notes.push('Noodle Court · The lift ran on battery power. You cranked the theatre lights by hand.');
+  if (g.log.flag('battery-theatre')) notes.push('Noodle Court · Theatre lights restored. You released the evacuation lift by hand.');
   if (g.log.flag('trolley-breach')) notes.push('Eighteen Steps · The freight trolley went straight through the shields.');
   if (g.log.flag('steps-fire-bucket')) notes.push('Long Landing · You stood in the bucket line and saved the stairs.');
   if (g.log.flag('steps-fire-glide')) notes.push('Bridge House · You glided in and got the tenant out.');

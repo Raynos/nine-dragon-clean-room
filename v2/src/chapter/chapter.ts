@@ -4,6 +4,9 @@ import type { Game } from '../game/game';
 import type { Step } from '../quests/types';
 import { RACK, rackHook } from '../places/stack/rack';
 import { Airwaves, SIGNAL_FLAGS } from './receiver';
+import { Shoes, SHOE_FLAGS } from './shoes';
+import { Battery, BATTERY_FLAGS } from './battery';
+import { Archive, ARCHIVE_FLAGS } from './archive';
 import { Surgery, SURGERY_FLAGS } from './surgery';
 import { Trolley, TROLLEY_FLAGS } from './trolley';
 import { StepsFire, STEPS_FIRE_FLAGS } from './steps-fire';
@@ -22,7 +25,7 @@ import { COLLECTOR, THREAD, squareCamps, storyWave } from './encounters';
 
 export type Offer = (at: Vec, reach: number, label: string, action: () => void,
   options?: { small?: boolean; hold?: number }) => void;
-export const MEMORY = [...SURGERY_FLAGS, ...TROLLEY_FLAGS, 'brace', ...STEPS_FIRE_FLAGS, ...KITE_FLAGS, ...POLE_FLAGS, ...STATION_FLAGS, ...HUNT_FLAGS, ...FIND_FLAGS, ...SIGNAL_FLAGS, 'mei-safe', 'shan-fm', 'shan-roof', 'shan-climb', 'shan-seven', 'shan-wrist',
+export const MEMORY = [...BATTERY_FLAGS, ...SHOE_FLAGS, ...ARCHIVE_FLAGS, ...SURGERY_FLAGS, ...TROLLEY_FLAGS, 'brace', ...STEPS_FIRE_FLAGS, ...KITE_FLAGS, ...POLE_FLAGS, ...STATION_FLAGS, ...HUNT_FLAGS, ...FIND_FLAGS, ...SIGNAL_FLAGS, 'mei-safe', 'shan-fm', 'shan-roof', 'shan-climb', 'shan-seven', 'shan-wrist',
   'thread-seen', 'thread-grip', 'switch-lit', 'ladder', 'heard-collector', 'price-wave-one', 'price-wave-two'] as const;
 
 /** One instance belongs to one save. Absolutely no wall-clock timers. */
@@ -30,6 +33,9 @@ export class Chapter {
   /** For this frame only. The street keeps the actor, the shot directs the performance. */
   staged = new Map<string, import('../scene/score').ActorPose & { talk: number }>();
   readonly shan: Partner;
+  readonly shoes: Shoes;
+  readonly battery: Battery;
+  readonly archive: Archive;
   readonly surgery: Surgery;
   readonly trolley: Trolley;
   readonly stepsFire: StepsFire;
@@ -50,6 +56,9 @@ export class Chapter {
     if (rack) rackHook(g.hero, rack);
     squareCamps(g);
     this.kite = new Kite(g);
+    this.shoes = new Shoes(g);
+    this.battery = new Battery(g);
+    this.archive = new Archive(g);
     this.surgery = new Surgery(g);
     this.trolley = new Trolley(g);
     this.stepsFire = new StepsFire(g);
@@ -68,6 +77,8 @@ export class Chapter {
   }
   objective(id: Extract<Step['goal'], { do: 'activity' }>['id']) {
     switch (id) {
+      case 'empty-shoes': return this.shoes.objective;
+      case 'voices-below': return this.archive.objective;
       case 'kite': return this.kite.objective;
       case 'food-deck': return this.market.objective;
       case 'last-passenger': return this.station.objective;
@@ -92,6 +103,10 @@ export class Chapter {
     this.kite.tick();
     this.trolley.tick();
     this.surgery.tick();
+    if (log.step('voices-below')?.goal.do === 'activity' && this.archive.phase === 'idle' && !this.archive.completed) this.archive.start();
+    this.archive.tick();
+    this.battery.tick();
+    this.shoes.tick();
     if (log.flag('brake-strap') && !this.trolley.repaired) this.trolley.repair();
     if (!log.flag('brace') && log.step('eighteen-down')?.goal.do === 'fight' && hero.pos.x > 27 &&
         Math.hypot(hero.pos.x - 49.5, hero.pos.y - 230, hero.pos.z - 69) < 21) {
@@ -129,7 +144,9 @@ export class Chapter {
   offer(add: Offer): void {
     const { g } = this;
     this.kite.offer(add);
+    this.shoes.offer(add);
     this.trolley.offer(add);
+    this.battery.offer(add);
     this.stepsFire.offer(add);
     this.market.offer(add);
     this.blackout.offer(add);

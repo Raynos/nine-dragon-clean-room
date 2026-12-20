@@ -177,7 +177,7 @@ export class TownView {
     this.asked.add(f.key);
     const { seed, dye } = this.is(f, true, null), age = f.age ?? 35, params = Object.fromEntries(Object.entries({ sex: f.sex, age, height: f.height }).filter(([, v]) => v !== undefined));
     // (who the story has drawn as themselves comes as drawn, in their own colours: hero/trades.ts)
-    const named = f.key === 'pole' ? GANG.red_pole[0] : f.key === 'hawk' ? GANG.neon_hawk[0] : f.key === 'mask' ? GANG.red_mask[0] : (NAMED as Readonly<Record<string, (typeof NAMED)[keyof typeof NAMED] | undefined>>)[f.key];
+    const named = f.key === 'visor' ? GANG.visor_blade[0] : f.key === 'pole' ? GANG.red_pole[0] : f.key === 'hawk' ? GANG.neon_hawk[0] : f.key === 'mask' ? GANG.red_mask[0] : (NAMED as Readonly<Record<string, (typeof NAMED)[keyof typeof NAMED] | undefined>>)[f.key];
     const o: Order = named ? { key: f.key, seed: named.seed, tier: storyTier(f.key, this.tier), params: named.params as Order['params'], outfit: f.freeHands ? { ...named.outfit, held: null } : named.outfit, heads: headsUrl(this.tier, 'rest') } : { key: f.key, seed, tier: kitOf(this.tier), params, outfit: cut(seed, age, { hat: false }) }, m = await tailoring().make(o);
     await this.turn();
     const b = this.body(o, m, null, []);

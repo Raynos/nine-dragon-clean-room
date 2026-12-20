@@ -66,6 +66,7 @@ import { RACK } from '../places/stack/rack';
 import { StreetPower } from '../cityscape/power';
 import type { KitePhoto } from '../chapter/kite';
 import { WindLine } from '../cityscape/kite';
+import { Ward } from '../cityscape/ward';
 import { Steps } from '../cityscape/steps';
 import { Market } from '../cityscape/market';
 import { DispatchView } from '../cityscape/dispatch';
@@ -158,6 +159,7 @@ export class Play {
   private readonly power: StreetPower | null;
   private readonly court: Court | null;
   private readonly scales: Scales | null;
+  private readonly ward: Ward | null;
   private readonly steps: Steps | null;
   private exposure: KitePhoto | null = null;
   private readonly kites: WindLine | null;
@@ -214,6 +216,7 @@ export class Play {
     this.scales = this.game.chapter && new Scales(scene, this.game.chapter.market);
     this.market = this.game.chapter && new Market(scene, phone);
     this.steps = this.game.chapter && new Steps(scene, phone);
+    this.ward = this.game.chapter && new Ward(scene, phone);
     this.kites = this.game.chapter && new WindLine(scene, this.game.chapter.kite);
     this.dispatch = this.game.chapter && new DispatchView(scene, this.game.chapter.station);
     this.stores = this.game.chapter && new Stores(scene, phone, this.game.chapter);
@@ -434,7 +437,11 @@ export class Play {
     this.scales?.draw(cam.eye, this.game.time);
     this.kites?.draw(cam.eye, this.game.time);
     this.s.view.silk = this.game.chapter?.kite.completed ?? false;
-    if (this.game.chapter) this.steps?.update(cam.eye, this.game.time, this.game.chapter.trolley.state, this.game.chapter.stepsFire.state);
+    if (this.game.chapter) {
+      const { battery, stepsFire, trolley, surgery } = this.game.chapter;
+      this.steps?.update(cam.eye, this.game.time, trolley.state, stepsFire.state);
+      this.ward?.update(cam.eye, this.game.time, surgery.state.blackout, battery.state);
+    }
     this.dispatch?.draw(cam.eye);
     this.yard?.update(cam.eye, this.game.time, this.game.log.step('price-on-your-arm')?.goal.do === 'fight', this.game.log.flag('nine-forty'), this.game.log.flag('station-footbridge'), this.game.chapter?.station.phase === 'choose');
     this.stores?.update(cam.eye, this.game.time, this.paused ? 0 : dt);

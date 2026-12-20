@@ -15,7 +15,9 @@ export const CAST: Person[] = [
   actor('pang', 'through-tower-station:pang'),
   actor('ling', 'west-market:ling'),
   actor('ho', 'west-market:ho', { flag: 'kite-spool', say: ['ho.rest'] }, { say: ['ho.hand'] }),
-  actor('fei', 'eighteen-steps:fei'),
+  actor('fei', 'eighteen-steps:fei', { flag: 'goods-brake', say: ['fei.after'] }, { say: ['fei.solace'] }),
+  actor('yee', 'eighteen-steps:workshop'),
+  actor('diver', 'taiping-ward:flood-archive', { flag: 'archive-files-returned', say: ['diver.ready'] }),
   actor('fong', 'taiping-ward:clinic', { flag: 'vein-open', say: ['fong.back'] }, { say: ['fong.still'] }),
   actor('ma', 'dragon-vein:ma'),
   // The old cutscene actor is held off stage. He is not a second resident.
@@ -46,6 +48,11 @@ export const NEGATIVE: ChapterLine[] = [
 ];
 export const SHUTTERS: ChapterLine[] = ['pole.apron', 'you.film', 'pole.bargain', 'you.key', 'pole.door', 'pole.swing'];
 export const YIELD: ChapterLine[] = ['pole.yield', 'ling.fate'];
+
+export const KEYS: ChapterLine[] = ['visor.keys','tenant.lock','visor.none','tenant.flame','you.why-stairs','tenant.soup','fei.gas','visor.beam','fei.roll'];
+export const NUMBERS: ChapterLine[] = ['ling.marks','you.rent','ling.alike','you.heat','ling.blue'];
+export const SCALPEL: ChapterLine[] = ['fong.pulse','fong.burn','ling.pulse','fong.knife','you.left','fong.light','ling.switch','mask.hello'];
+export const CARBON: ChapterLine[] = ['fong.after','you.count','fong.paper','ling.ink','you.nine','fong.kilos','ling.stamp','you.time','ling.alarm'];
 
 export const MAIN: Quest[] = [{
   id: 'dead-drop', name: 'Dead Drop', district: 'dragon-gate-square', level: 1, main: true, xp: 30, coins: 36,
@@ -99,10 +106,10 @@ export const MAIN: Quest[] = [{
 }, {
   id: 'eighteen-down', name: 'Eighteen Floors Down', district: 'eighteen-steps', level: 3, main: true, after: ['red-pole'], xp: 64, coins: 84,
   steps: [
-    { text: 'Find the families at the head of the stairs', goal: { do: 'go', at: stairs('key-bowl'), near: 7 }, xp: 12 },
+    { text: 'Find the families at the head of the stairs', goal: { do: 'scene', at: stairs('key-bowl'), id: 'the-key-bowl', say: KEYS }, xp: 12, flag: 'stair-orders' },
     { ...fight('Break the shield wall by trolley or on foot', stairs('shield-wall'), 78), start: ['fei.cover'] },
     { text: 'Examine the numbers on the empty flat', goal: { do: 'use', at: stairs('marked'), verb: 'Touch the wet paint' }, xp: 22 },
-    { text: 'Read the door with Ling', goal: { do: 'talk', to: 'ling', say: ['ling.marks','you.rent','ling.alike','you.heat','ling.blue'] },
+    { text: 'Read the door with Ling', goal: { do: 'scene', at: stairs('marked'), id: 'wet-paint', say: NUMBERS },
       cast: { ling: stairs('marked') }, flag: 'ward-open' },
   ],
 }, {
@@ -110,9 +117,36 @@ export const MAIN: Quest[] = [{
   steps: [
     { text: 'Follow the drill to the clinic', goal: { do: 'go', at: ward('clinic'), near: 6.5 }, start: ['ling.dentist'], xp: 21 },
     { text: 'Show Doctor Fong your arm', goal: { do: 'talk', to: 'fong', say: ['fong.queue', 'you.number', 'fong.sorry', 'you.floors'] }, flag: 'under-knife' },
+    { text: 'Put your arm under the lamp', goal: { do: 'scene', at: ward('clinic'), id: 'operating-light', say: SCALPEL },
+      cast: { ling: ward('desk') }, flag: 'lamp-out' },
     { ...fight('Track Red Mask in the reflected light', ward('mask'), 110) },
     { text: 'Hold the carbon sheet up to the lamp', goal: { do: 'use', at: ward('desk'), verb: 'Turn the sheet over' }, xp: 25 },
+    { text: 'Read the back of the sheet', goal: { do: 'scene', at: ward('desk'), id: 'a-sheet-of-carbon', say: CARBON }, flag: 'door-weights' },
     { text: 'Tell Fong about the markings', goal: { do: 'talk', to: 'fong', say: ['ling.found','you.fong','fong.free'] }, flag: 'vein-open' },
+  ],
+}, {
+  id: 'empty-shoes', name: 'The Empty Shoes', district: 'eighteen-steps', level: 3, xp: 66, coins: 43,
+  after: ['red-pole'],
+  steps: [
+    { text: 'Ask Fei about the soldier’s boots', goal: { do: 'talk', to: 'fei', say: ['fei.see','you.know-boots','fei.heel','fei.mark'] } },
+    { text: 'Follow the uneven footprints to the freight stair', goal: { do: 'use', at: stairs('scuff'), verb: 'Feel the heavy heel mark' },
+      end: ['you.scuff'], flag: 'heel' },
+    { text: 'Find the barefoot lantern-maker', goal: { do: 'talk', to: 'yee', say: ['yee.hush','you.bare','yee.bones','yee.bundle', {
+      choose: [{ say: 'you.back', then: ['yee.needles'], flag: 'hide-family' }, { say: 'you.public', then: ['yee.call'], flag: 'claim-cart' }],
+    }] } },
+    { text: 'Help the family leave', goal: { do: 'activity', id: 'empty-shoes', until: 'shoes-returned' } },
+    { text: 'Fit Fei’s strap at the foot of the stair', goal: { do: 'use', at: stairs('brake'), verb: 'Repair the goods brake', hold: 1.1 }, flag: 'brake-strap' },
+  ],
+}, {
+  id: 'voices-below', name: 'Voices Below the Waterline', district: 'taiping-ward', level: 4, xp: 91, coins: 48,
+  after: ['eighteen-down'],
+  steps: [
+    { text: 'Listen to a call with Wai at the Flood Archive', goal: { do: 'talk', to: 'diver',
+      say: ['diver.dry', 'you.pools', 'diver.ring', 'tenant.archive', 'diver.block', 'you.proof', 'diver.files'] } },
+    { text: 'Bring back the lost patient list', goal: { do: 'activity', id: 'voices-below', until: 'archive-files-returned' } },
+    { text: 'Decide where the register belongs', goal: { do: 'talk', to: 'diver', say: ['diver.record','you.sign','diver.chance', {
+      choose: [{ say: 'you.clinic', then: ['diver.bed'], flag: 'archive-ward' }, { say: 'you.family', then: ['diver.paper'], flag: 'archive-family' }],
+    }] } },
   ],
 }];
 export const SIDES: Quest[] = [{

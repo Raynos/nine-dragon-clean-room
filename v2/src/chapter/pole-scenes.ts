@@ -35,7 +35,7 @@ export const NEGATIVE_CUT: SceneData = {
   gestures: { ling: [{ t: 'ling.second', name: 'tilt' }, { t: 'ling.bait', name: 'beckon' }], courier: [{ t: 'you.no', name: 'nod' }] },
   music: [{ t: 0, mood: 'silence' }, { t: 'ling.sight', mood: 'tension', intensity: .22 }],
   shots: [
-    track(0, 'A slip of the knife', [.01, 1.01, .43], [1.14, 1.33, .8], [.83, .94, .66], 30, 46),
+    track(0, 'A slip of the knife', [.075, 1.06, .441], [1.12, 1.51, .37], [1.22, 1.37, .33], 27, 43),
     close('ling.left#4', 'My left', 'ling', 34),
     track('you.knife-.2', 'A second man', [.07, 1.53, 1.08], [.97, .97, -.15], [.79, 1.04, -.07], 28, 42),
     close('ling.second-.42', 'You saw him', 'ling', 39),

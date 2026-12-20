@@ -137,7 +137,7 @@ export class GameHud {
       if (near(seven) && !g.wants('seven')) out.push({ kind: 'shop', at: seven });
       const station = g.chapter.station;
       if (g.connections?.isOpen('station') && near(station.dispatchDesk)) out.push({ kind: 'board', at: station.dispatchDesk });
-      const at = laundry.race.checkpoint ?? g.chapter.trolley.objective?.at ?? g.chapter.stepsFire.objective?.at ?? station.objective?.at ?? g.chapter.blackout.state.target ?? contracts.current?.at;
+      const at = laundry.race.checkpoint ?? g.chapter.trolley.objective?.at ?? g.chapter.stepsFire.objective?.at ?? g.chapter.battery.objective?.at ?? g.chapter.surgery.objective?.at ?? station.objective?.at ?? g.chapter.blackout.state.target ?? contracts.current?.at;
       if (at && near(at)) out.push({ kind: 'errand', at });
     }
     const wanted = new Set(g.log.live().map(({ step: { goal } }) => (goal.do === 'talk' || goal.do === 'shop' ? goal.to : null)));
@@ -180,9 +180,12 @@ export class GameHud {
       ['red-pole', g.log.flag('han-spared') ? 'Two knocks to open the west gate' : 'A plate of glass where Han’s weight sat'],
       ['above-the-scales', 'A photograph for the kite-maker'],
       ['eighteen-down', 'The paint still wet on an empty flat'],
+      ['empty-shoes', g.log.flag('claim-cart') ? 'A lantern cart returned to its owners' : 'A family slipped out through a hidden workshop'],
+      ['the-surgeon', 'The weight of every home, in carbon'],
+      ['voices-below', g.log.flag('archive-ward') ? 'Two beds under the sisters’ names' : 'A page of the register in every home'],
     ] : SEEN;
     if (g.chapter) {
-      card.querySelector('h2')!.textContent = 'Under the blue light';
+      card.querySelector('h2')!.textContent = 'The red main';
       card.querySelector('.next')!.textContent = 'The story pauses here. The trains keep running, and there’s work on the district boards.';
     }
     card.querySelector('ul')!.innerHTML = seen.filter(([quest]) => g.log.isDone(quest)).map(([, what], i) => `<li style="animation-delay:${(0.6 + i * 0.45).toFixed(2)}s">${what}</li>`).join('');
@@ -254,13 +257,15 @@ export class GameHud {
     const request = station?.objective, trainJob = jam || dispatch || station?.passenger && !station.phase || station?.phase === 'relay';
     const trolley = g.chapter?.trolley, fire = g.chapter?.stepsFire;
     const trip = trolley?.objective, alarm = !trip && fire?.objective;
-    const local = !power && !race?.next ? trip || alarm || (trainJob && request) || null : null;
+    const battery = g.chapter?.battery, reserve = !trip && !alarm && battery?.objective;
+    const surgical = g.chapter?.surgery.objective;
+    const local = !power && !race?.next ? trip || alarm || reserve || surgical || (trainJob && request) || null : null;
     const work = race?.checkpoint ?? power?.target ?? local?.at ?? job?.at;
     let extra = '';
     if (power && (!power.target || power.phase === 'defend')) {
       const risk = Math.round(100 * Math.max(...power.danger, 0));
       extra = `<small class="errand"><strong>${Math.ceil(power.seconds)} s</strong> ${power.text}${risk > 0 ? ' · Danger ' + risk + '%' : ''}</small>`;
-    } else if (work && (trip || !g.fight.fighting) && !g.box && !g.framed) {
+    } else if (work && (trip || surgical || !g.fight.fighting) && !g.box && !g.framed) {
       const me = g.hero.pos, dx = work.x - me.x, dz = work.z - me.z, dy = Math.round(work.y - me.y);
       const m = Math.round(Math.hypot(dx, dz, dy));
       // Convert the world vector to the camera's horizontal right and forward axes.
@@ -268,7 +273,7 @@ export class GameHud {
         Math.round(Math.atan2(dx * v[0] + dz * v[2], -dx * v[8] - dz * v[10]) * 180 / Math.PI / 5) * 5;
       const tag = race?.next ? race.status === 'practice' ? 'Practice' : Math.max(0, LAUNDRY_LIMIT - race.time).toFixed(1) + ' s' : power ? Math.ceil(power.seconds) + ' s' : trip && trolley
         ? trolley.state.brake ? 'Braking' : (trolley.state.speed * 3.6).toFixed(0) + ' km/h'
-        : alarm && fire ? Math.ceil(fire.state.seconds) + ' s' : local && (jam || dispatch) ? Math.ceil((jam ?? dispatch)!.seconds) + ' s' : m + ' m';
+        : alarm && fire ? Math.ceil(fire.state.seconds) + ' s' : reserve && battery ? Math.ceil(battery.state.seconds) + ' s' : local && (jam || dispatch) ? Math.ceil((jam ?? dispatch)!.seconds) + ' s' : m + ' m';
       const level = Math.abs(dy) > 2 ? (dy < 0 ? ' ↓' : ' ↑') : '';
       extra = `<small class="errand"><i style="transform:rotate(${heading}deg)">↑</i><strong>${tag}${level}</strong> ${race?.next ?? power?.text ?? local?.text ?? job!.text}</small>`;
     }

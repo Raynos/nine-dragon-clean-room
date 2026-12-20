@@ -11,6 +11,7 @@ import type { ActorPose } from '../scene/score';
 import { scenePage, type ScenePage } from '../scene/page';
 import { ScenePlayer, type SceneLens } from '../scene/player';
 import { ARRIVAL, ARRIVAL_SPEECH, FILMS, LUNCH, SLEEVE, CHECK } from './direction';
+import { EVICTION, MARKS, KNIFE, SHEET } from './ward-scenes';
 import { Negative } from './negative';
 import { NEGATIVE_CUT, SHUTTERS_CUT, UNDER_SCALES } from './pole-scenes';
 import { DeliveryProps } from './delivery';
@@ -51,6 +52,8 @@ export class ChapterScenes {
     else if (!game.log.flag('seven-debt')) this.player.prime([SLEEVE]);
     else if (!game.log.flag('fare-paid')) this.player.prime([CHECK]);
     else if (!game.log.flag('steps-open')) this.player.prime([NEGATIVE_CUT, SHUTTERS_CUT, UNDER_SCALES]);
+    else if (!game.log.flag('ward-open')) this.player.prime([EVICTION, MARKS]);
+    else if (!game.log.flag('vein-open')) this.player.prime([KNIFE, SHEET]);
   }
 
   private go(id: SceneId): boolean {
@@ -192,17 +195,24 @@ export class ChapterScenes {
         if (run.data.id === 'the-negative') {
           const when = (id: string) => t - run.score.lines.find(l => l.id === id)!.t;
           const left = when('ling.left'), proof = when('ling.photo');
-          this.print.show(proof, left);
-          const weight = Math.max(0, Math.min(1, (proof+.71)*2, (9.43-proof)*2));
-          const bind = Math.max(0, Math.min(1, (2.4-left)*2));
+          const grips = this.print.show(proof, left);
+          const weight = Math.max(0, Math.min(1, (proof + .31) * 3.4, (9.8 - proof) * 2.3));
+          const bind = Math.max(0, Math.min(1, (2.67 - left) * 2.18));
           const ling = now.get('ling')!, hero = now.get('courier')!;
           const point = (x: number, y: number, z: number) => ({ x: -15+x, y: 248+y, z: 51+z });
           if (bind) {
-            ling.contact = { weight:bind, left:point(-.034,1.05,.43), right:point(.084,1.05,.42), bow:.09 };
-            hero.contact = { weight:bind, right:point(.023,1.085,.451), bow:.21, curl:.52 };
+            ling.contact = {
+              weight: bind, lean: .14, curl: .34,
+              left: touch(point(.065, 1.024, .473), [.05, -.29, 1], [.84, .54, .03]),
+              right: touch(point(-.025, 1.024, .473), [-.05, -.29, 1], [-.84, .54, .03]),
+            };
+            hero.contact = { weight: bind, right: touch(grips.tool, [.12, -1, -.1], [.96, .22, -.17]),
+              lean: .34, bow: .16, curl: .89 + .09 * Math.max(0, 1 - Math.abs(left - 1.68) * 4) };
           } else if (weight) {
-            ling.contact = { weight, right: point(.107,1.14,.47), turn: .09, bow: .2 };
-            hero.contact = { weight, left: point(.172,1.16,.652), bow:.18 };
+            ling.contact = { weight, left: { ...touch(grips.ling, [.28, .24, 1], [.95, .16, -.2]), pinch: true },
+              right: point(-.45, .83, .32), turn: .09, lean: .28, curl: .81 };
+            hero.contact = { weight, right: { ...touch(grips.courier, [-.17, -.12, -1], [.95, .28, -.14]), pinch: true },
+              left: point(-.15, .91, .98), lean: .16, curl: .83 };
           }
         }
         if (run.data.id === 'under-the-scales') {

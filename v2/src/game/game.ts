@@ -295,6 +295,7 @@ export class Game {
   /** between the hero's own move and the foes': the order core/rides.ts asks for */
   private moved(): void {
     this.turned = this.rides.tick(this.hero) + (this.chapter?.trolley.moved() ?? 0);
+    this.chapter?.archive.moved();
     const { x, y, z } = this.hero.pos;
     // (a nudge out of a crease is nobody's news)
     if (this.rescue.tick(this.framed) && Math.hypot(this.hero.pos.x - x, this.hero.pos.y - y, this.hero.pos.z - z) > 2) this.say('Back on solid ground');
@@ -521,6 +522,7 @@ export class Game {
       return this.pickPrompt(c, found);
     }
     this.chapter?.surgery.offer(offer);
+    this.chapter?.archive.offer(offer);
     this.chapter?.switchPuzzle.offer(offer);
     this.chapter?.laundry.offer(offer);
     this.chapter?.carriage.offer(offer);

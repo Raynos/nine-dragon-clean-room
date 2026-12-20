@@ -42,6 +42,14 @@ export function fightCues(fight: Fight, out: Speaker): void {
   fight.on((e) => {
     switch (e.type) {
       // ---- the foes
+      case 'mask_step':
+        at('step_stone', e.at, { volume: 2.1, pitch: .73 + e.lane * .11 });
+        at('step_metal', e.at, { volume: .9, pitch: 1.63 });
+        break;
+      case 'mask_crack':
+        at('hit_armor', e.at, { volume: .71, pitch: 1.6 });
+        at('hit_metal', e.at, { volume: 1.1, pitch: 1.46 });
+        break;
       case 'tell': {
         const { attack, foe } = e.tell;
         warn(WARNING[attack.strike], foe.chest, attack.heavy);

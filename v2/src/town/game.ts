@@ -12,7 +12,7 @@ import type { Figure } from './view';
 
 /** the part of game/game.ts that the street reads */
 export interface Story {
-  chapter?: { station?: { readonly passenger: { at: Vec; caught: boolean } | null }; blackout?: { readonly people: readonly Passer[] }; contracts?: { readonly escort: Passer | null }; staged: ReadonlyMap<string, import('../scene/score').ActorPose & { talk: number }> } | null;
+  chapter?: { shoes?: { readonly people: readonly Passer[] }; station?: { readonly passenger: { at: Vec; caught: boolean } | null }; blackout?: { readonly people: readonly Passer[] }; contracts?: { readonly escort: Passer | null }; staged: ReadonlyMap<string, import('../scene/score').ActorPose & { talk: number }> } | null;
   riding?: unknown;
   fight: { foes: readonly { alive: boolean; awake: boolean; pos: Vec }[] };
   /** people of something that happens on the way (game/moments.ts) */
@@ -37,6 +37,7 @@ const WHO: Readonly<Record<string, { sex: number; age: number; height?: number }
   shan: { sex: 0, age: 27, height: 1.76 }, qiao: { sex: 0, age: 52, height: 1.72 }, mei: { sex: 1, age: 42, height: 1.61 },
   ling: { sex: 1, age: 19, height: 1.58 },
   pole: { sex: 0, age: 45, height: 2.05 }, hawk: { sex: 0, age: 35 }, mask: { sex: 0, age: 39 },
+  visor: { sex: 0, age: 29, height: 1.82 },
   guard: { sex: 0, age: 31 }, diver: { sex: 1, age: 34 }, tenant: { sex: 1, age: 65 },
   seven: { sex: 1, age: 64 }, pang: { sex: 0, age: 55 }, yee: { sex: 0, age: 74 }, ho: { sex: 0, age: 54 }, chow: { sex: 0, age: 45 }, ma: { sex: 1, age: 55 },
   porter: { sex: 0, age: 63 }, onlooker: { sex: 1, age: 56 },
@@ -84,7 +85,7 @@ export function street(g: Story, hero: Walker, scene: Ball | null = null): TownN
 export function cast(g: Story, hero: Pick<Walker, 'pos'>, teller: Pick<Teller, 'now' | 'mouth'>, late = 0, sight: Vec | null = null): Figure[] {
   const { now } = teller, says = now && line(now.id).who, h = hero.pos, out: Figure[] = [], box = g.box, said = box?.now?.who ?? null;
   const escort = g.chapter?.contracts?.escort;
-  const all: Passer[] = [...g.folk.bodies, ...(g.moments?.people ?? []), ...(escort ? [escort] : []), ...(g.chapter?.blackout?.people ?? [])];
+  const all: Passer[] = [...g.folk.bodies, ...(g.moments?.people ?? []), ...(escort ? [escort] : []), ...(g.chapter?.blackout?.people ?? []), ...(g.chapter?.shoes?.people ?? [])];
   const passenger = g.chapter?.station?.passenger;
   if (passenger && !all.some((p) => p.person.id === 'tenant') && !g.chapter?.staged.has('tenant')) {
     all.push({ person: { id: 'tenant' }, pos: passenger.at, facing: Math.PI, walking: false, job: passenger.caught ? 'duck' : undefined });

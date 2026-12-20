@@ -7,6 +7,7 @@ import type { Court, PlaceDef, Road } from '../places/types';
 import { HandCity } from './city';
 import { SWITCH, switchHouse } from '../places/stack/switch-house';
 import { court } from '../places/stack/court';
+import { ward } from '../places/stack/ward';
 import { steps } from '../places/stack/steps';
 import { market } from '../places/stack/market';
 import { yardFight } from '../places/stack/yard-fight';
@@ -99,6 +100,7 @@ function definition(district: District): PlaceDef {
     spots[id + ':marked'] = [59, SQUARE_Y - 20, 76.2];
     spots[id + ':scuff'] = [-10.9, SQUARE_Y - 10, 82];
     spots[id + ':workshop'] = [3, SQUARE_Y - 10, 93];
+    spots[id + ':workshop-exit'] = [3, SQUARE_Y - 10, 89.25];
     spots[id + ':cart'] = [-2, SQUARE_Y - 10, 95];
     spots[id + ':brake'] = [56, SQUARE_Y - 20, 72.4];
   }
@@ -119,6 +121,7 @@ function definition(district: District): PlaceDef {
     if (district === 'station') yardFight(b);
     if (district === 'market') market(b);
     if (district === 'steps') steps(b);
+    if (district === 'ward') ward(b);
     if (district === 'square') {
       // The street kit is drawn separately. Only collisions and anchors belong here.
       for (const box of STREET.boxes) b.parts.push({ ...box, ghost: true });
