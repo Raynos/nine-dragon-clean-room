@@ -1,5 +1,6 @@
 // For the new city a person on camera has exactly the same clothes, hair and
 // position as a person on the street. The pose override lasts one drawn frame.
+import { Object3D } from 'three/webgpu';
 import type { Hero } from '../hero/hero';
 import type { Stage } from '../game/play';
 import type { Game } from '../game/game';
@@ -18,6 +19,7 @@ export class ChapterScenes {
   readonly props: DeliveryProps;
   warm: number | null = null;
   private id: SceneId | null = null;
+  private focus = new Object3D();
   private intro: boolean;
   constructor(private s: Stage, private game: Game, private courier: Hero) {
     const { hero, cam, sound, rides, place, begin } = s;
@@ -84,7 +86,14 @@ export class ChapterScenes {
       const t = run.t;
       const speaker = run.score.lines.find((l) => t >= l.t - .1 && t <= l.end + .12)?.who;
       const actor = speaker && speaker !== 'courier' ? this.s.town?.view.actor(speaker) : this.courier;
-      this.s.lights?.focus(actor?.group ?? null, run.data.id === 'the-table' ? 1.12 : 1.64);
+      const aim = run.score.shots[run.score.shotAt(t)]?.frame[0];
+      const o = run.data.origin;
+      if (o && aim && typeof aim !== 'string' && !run.data.aboard) {
+        // At a close insert the case, or the person listening, is often
+        // nearer the camera than the actor speaking off screen.
+        this.focus.position.set(o.x + aim[0], o.y + aim[1] - .63, o.z + aim[2]);
+        this.s.lights?.focus(this.focus, .75);
+      } else this.s.lights?.focus(actor?.group ?? null, 1.64);
       if (run.data.id === 'the-table') {
         const shot = t - run.score.lines.find((l) => l.id === 'shan.down')!.t;
         const last = run.score.lines.at(-1)!.end;
@@ -97,10 +106,31 @@ export class ChapterScenes {
             else if (shot > .59) a.down = { t: shot - .59, way: 'back' };
           } else if (who === 'courier') {
             if (shot < -.04) a.seat = .5;
-            else if (shot > .54 && t < last + 1.18) a.low = true;
+            else if (shot > 1.86 && t < last + 1.18) a.low = true;
           }
         }
-        this.props.stand(shot, t - run.score.lines.find((l) => l.id === 'qiao.hand')!.t, g.time);
+        const hand = t - run.score.lines.find((l) => l.id === 'qiao.hand')!.t;
+        const pulse = t - run.score.lines.find((l) => l.id === 'shan.hold')!.t;
+        const shan = now.get('shan')!, hero = now.get('courier')!;
+        const point = (x: number, y: number, z: number) => ({ x: -27.15 + x, y: 250 + y, z: -58.2 + z });
+        const weight = (...a: number[]) => Math.max(0, Math.min(1, ...a));
+        if (shot < -.3) {
+          if (hand > -1 && hand < 3) hero.contact = { right: point(.16, .91, .29 - .14 * weight(hand * .71)),
+            weight: weight((hand + 1) * 1.8, (3 - hand) * 1.4), bow: .16 };
+          if (t < 8.5) shan.contact = { left: point(-.45, .97, .13), right: point(-.37, .92, .23),
+            weight: weight((t - 2) * 1.3, (8.5 - t) * 1.4), bow: .06, curl: .43 };
+        } else if (shot > 1.26) {
+          const w = weight((shot - 1.96) * 1.74, last + 1.08 - t);
+          hero.contact = {
+            weight: w, left: point(-1.83, .37, 1.95), right: point(-1.58, .29, 1.87),
+            bow: -.26 + .055 * Math.cos(2.2 * t), tilt: -.68 + .16 * weight(t - last + 1.1), turn: .32,
+          };
+          const grip = weight(pulse * 1.04, (last - 9 - t) * .76);
+          shan.contact = {
+            weight: grip, right: point(-1.7, .4, 2.09), turn: .24, tilt: .16, curl: .72,
+          };
+        }
+        this.props.stand(shot, hand, g.time);
       }
       this.page.draw(dt);
       return now.get(run.score.hero) ?? null;

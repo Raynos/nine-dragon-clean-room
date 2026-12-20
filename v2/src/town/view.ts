@@ -68,6 +68,7 @@ export interface Figure {
   /** what they sit on, over the floor (m) */
   seat?: number;
   down?: HeroState['down'];
+  contact?: HeroState['contact'];
   /** who they are, when the street may not choose: 0 man to 1 woman, and years */
   sex?: number; age?: number; /** m */ height?: number;
   /** the pose of what carries them, if something does: they and their feet go along with it */
@@ -332,6 +333,7 @@ export class TownView {
     b.job = riding ? f.job! : f.pace > 2.6 ? (f.job === 'parcel' ? 'parcel' : null) : f.pace > 0.25 && f.job !== 'carry' && f.job !== 'parcel' ? null : (f.job ?? null);
     st.seat = f.seat;
     st.down = f.down ?? null;
+    st.contact = f.contact;
     b.update(Math.min(0.1, b.due), far < 14);
     b.due = 0;
   }

@@ -23,6 +23,7 @@ export interface ActorPose {
   seat?: number;
   down?: import('../hero/state').HeroState['down'];
   low?: boolean;
+  contact?: import('../hero/state').Contact;
   lookAt: P3 | null; gaze: P3 | null;
   /** the gesture and the seconds since it began; the rig knows how long it lasts unless `for` says */
   action: { name: string; t: number; for?: number } | null;

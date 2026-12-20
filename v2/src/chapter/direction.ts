@@ -68,12 +68,12 @@ export const LUNCH: SceneData = {
     'shan.down': .62, 'you.shan': 5.7, 'shan.hold': 1.67, 'you.press': .98, 'shan.no': .52, 'shan.never': 1.92, 'you.day': 4.35,
   }),
   turns: {
-    courier: [{ t: 'shan.down+.24', to: 'shan:feet' }, { t: 'you.day$+2.1', to: [7, 1.5, -3] }],
-    shan: [{ t: 'shan.down-.64', to: 'courier:feet' }],
+    courier: [{ t: 'shan.down+.24', to: [-1.97, 0, 1.37] }, { t: 'you.day$+2.1', to: [7, 1.5, -3] }],
+    shan: [{ t: 'shan.down-.64', to: 'courier:feet' }, { t: 'shan.down-.25', to: [3.14, .2, 1.78] }],
   },
   moves: {
-    shan: [{ t: 'shan.down-.27', to: [-.87, 1.23], speed: 4.31 }],
-    courier: [{ t: 'shan.down+.29', to: [.1, 2.02], speed: 3.45 }, { t: 'you.day$+1.7', to: [.44, 2.37], speed: 1 }],
+    shan: [{ t: 'shan.down-.27', to: [-.78, 1.72], speed: 4.31 }],
+    courier: [{ t: 'shan.down+.29', to: [-1.8, 2.51], speed: 3.65 }, { t: 'you.day$+1.7', to: [-1.14, 2.66], speed: 1.12 }],
   },
   looks: {
     shan: [
@@ -83,7 +83,7 @@ export const LUNCH: SceneData = {
     ],
     courier: [{ t: 0, at: 'shan:eyes' }, { t: 'you.dumpling', at: hand }, { t: 'qiao.count#2', at: 'qiao:eyes' },
       { t: 'qiao.hand', at: hand }, { t: 'you.receipt', at: 'qiao:eyes' }, { t: 'shan.down', at: glass },
-      { t: 'you.shan-1', at: [-.91, .42, 2.1] }, { t: 'you.day$+1.2', at: null }],
+      { t: 'you.shan-1', at: [-2.12, .23, 1.69] }, { t: 'you.day$+1.2', at: null }],
     qiao: [{ t: 0, at: hand }, { t: 'qiao.count-.1', at: 'shan:eyes' }, { t: 'qiao.hand', at: hand },
       { t: 'qiao.ink', at: 'courier:eyes' }, { t: 'qiao.bowl', at: hand }, { t: 'shan.wait', at: glass }, { t: 'shan.down', at: null }],
   },
@@ -121,14 +121,14 @@ export const LUNCH: SceneData = {
     track('qiao.where#5', 'Across the room', glass, [-.88, 1.27, .27], [-1.97, 1.25, .11], 28),
     track('shan.down-.35', 'The first shot', [-.49, 1.37, -.49], [2.7, 1.43, .65], [2.65, 1.38, .8], 38, 57),
     track('shan.down+.18', 'He moves first', [-.39, 1.23, 1.12], [-1.42, 1.7, 3.03], [-1.79, 1.02, 3.21], 47, 59),
-    track('shan.down+1.36', 'Under the table', [-.44, .48, 1.75], [.49, .15, .39], [.59, .21, .63], 52, 64),
-    track('you.shan-1.15', 'The name', [.1, .93, 2.03], [-1.35, .54, 2.79], [-1.07, .46, 2.73], 39),
-    track('shan.hold-.42', 'Found you', [-.3, .65, 1.86], [-.8, 1.79, 2.81], [-.68, 1.69, 2.73], 49, 62),
-    track('you.press-.4', 'Hold on', [.1, .99, 2.02], [-.74, .64, 2.79], [-.61, .69, 2.66], 35),
-    track('shan.no-.24', 'No', [-1.21, .24, 1.54], [-1.42, 1.37, 2.18], [-1.25, 1.24, 2.14], 56, 69),
-    track('shan.never-.45', 'Promise', [-.93, .26, 1.49], [-1.24, 1.29, 2.31], [-1.02, 1.08, 2.21], 41, 57),
-    track('shan.never$+.9', 'Day off', [.1, .93, 2.02], [-1.08, .81, 2.44], [-.79, .76, 2.33], 30, 42),
-    track('you.day$+.1', 'The men at the door', [-.32, .98, 1.65], [1.62, 2.06, 3.64], [2.64, 2.32, 3.95], 45, 62),
+    track('shan.down+1.36', 'Under the table', [-1.51, .53, 1.96], [-.34, .19, .72], [-.54, .18, .84], 54, 64),
+    track('you.shan-1.15', 'The name', [-1.64, .85, 2.08], [-2.33, .32, .78], [-2.27, .37, .94], 40),
+    track('shan.hold-.42', 'Found you', [-1.81, .34, 1.96], [-2.86, 1.32, 1.36], [-2.63, 1.19, 1.33], 42, 55),
+    track('you.press-.4', 'Hold on', [-1.59, .84, 2.1], [-2.28, .38, .76], [-2.14, .41, .94], 35),
+    track('shan.no-.24', 'No', [-2.01, .21, 1.89], [-2.57, 1.14, 1.73], [-2.47, 1.05, 1.78], 37, 48),
+    track('shan.never-.45', 'Promise', [-2.02, .2, 1.88], [-2.42, 1.21, 1.64], [-2.32, 1.06, 1.73], 31, 43),
+    track('shan.never$+.9', 'Day off', [-1.56, .86, 2.11], [-1.33, .27, .87], [-1.4, .29, 1.05], 33, 45),
+    track('you.day$+.1', 'The men at the door', [-1.44, .99, 1.87], [-3.72, 1.87, 3.25], [-4.46, 2.01, 3.61], 51, 64),
   ],
 };
 export const FILMS: Partial<Record<SceneId, SceneData>> = { arrival: ARRIVAL, 'the-table': LUNCH };

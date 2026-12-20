@@ -77,7 +77,20 @@ export type HeroActionName = 'slash1' | 'slash2' | 'slash3'
    */
   | 'chop' | 'aim' | 'club' | 'shove' | 'stagger' | 'whistle' | 'haymaker' | 'backhand' | 'slam' | 'sweep' | 'thrust' | 'plunge' | 'cast' | 'cleave' | 'claw';
 
+/** A prop or another actor to reach for. Targets are wrists in world space. */
+export interface Contact {
+  weight: number;
+  left?: Vec3Like;
+  right?: Vec3Like;
+  /** Pitch relative to the current pose. Positive leans in. */
+  bow?: number;
+  tilt?: number;
+  turn?: number;
+  curl?: number;
+}
+
 export interface HeroState {
+  contact?: Contact;
   /** The feet, in the world. */
   pos: Vec3Like;
   /** Yaw of the body: forward is (sin facing, 0, cos facing), as in the Mover. */

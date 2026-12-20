@@ -86,7 +86,7 @@ export function cast(g: Story, hero: Pick<Walker, 'pos'>, teller: Pick<Teller, '
     if (a) {
       out.push({ key: id, pos: a.pos, facing: a.facing, pace: Math.hypot(a.vel.x, a.vel.z),
         look: a.lookAt, gaze: a.gaze, face: a.face, talk: a.talk, action: a.action as Figure['action'],
-        seat: a.seat, job: a.seat ? 'sit' : a.low ? 'duck' : null, down: a.down, ...WHO[id] });
+        seat: a.seat, job: a.seat ? 'sit' : a.low ? 'duck' : null, down: a.down, contact: a.contact, ...WHO[id] });
       continue;
     }
     const f: Figure = { key: id, pos, facing, pace: walking ? pace ?? WALK : 0, ...WHO[id] };

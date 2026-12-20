@@ -440,6 +440,24 @@ export class Animator {
     p.neck.x += this.lookPitch * 0.35 * lookW; p.head.x += this.lookPitch * 0.5 * lookW;
     this.stare(dt, st, p, m === 'move' && st.grounded && !moving);
     this.struck(st, p, sinF, cosF);
+    if (st.contact) {
+      // Aim the two-bone solve at the prop. Do this after the gesture so
+      // speech and a moving head cannot drag the hand off a stationary object.
+      const c = st.contact, w = clamp(c.weight, 0, 1);
+      p.chest.x += (c.bow ?? 0) * w;
+      p.neck.x += (c.tilt ?? 0) * w;
+      p.head.y += (c.turn ?? 0) * w;
+      for (const sd of SIDES) {
+        const v = sd === 'L' ? c.left : c.right;
+        if (!v) continue;
+        const dx = v.x - st.pos.x, dz = v.z - st.pos.z, h = p.hand(sd);
+        h.pos.lerp(_v.set(dx * cosF - dz * sinF, v.y - st.pos.y, dz * cosF + dx * sinF), w);
+        h.pole.lerp(_v.set(sd === 'L' ? 1 : -1, -.48, -.2), w);
+        h.rotW *= 1 - w;
+        h.curl = lerp(h.curl, c.curl ?? .18, w);
+        h.spread = lerp(h.spread, .12, w);
+      }
+    }
     S.solve(p);
     // the eyes: aimed on their own at `gaze`, else they lead the head a little
     const id = this.rig.id;
