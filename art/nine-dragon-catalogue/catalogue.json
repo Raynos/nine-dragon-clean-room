@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T18:35:05.840624+00:00",
+  "updated": "2026-12-20T18:39:05.863987+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -2676,10 +2676,10 @@
         "Ghost Station"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinder-post-09",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -2692,10 +2692,10 @@
         "Ghost Station"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinder-post-09",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -2724,10 +2724,10 @@
         "Furnace Ward"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinder-post-09",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -2740,10 +2740,10 @@
         "Furnace Ward"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinder-post-09",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -2756,10 +2756,10 @@
         "Furnace Ward"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinder-post-09",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26853,13 +26853,25 @@
   ],
   "packs": [
     {
+      "name": "Cinder Post No. 9: Ghost Station and Furnace Ward canonical details",
+      "desc": "Five exact district targets: lost luggage, wired service access door, corrugated heat shielding, open slag bin and half-loaded spoked cart. Ten deterministic native reimports and Khronos 0/0/0, 51,646→22,250 triangles, 28 actual independent controls, improved high-res camera framing. Static fictional art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinder-post-09",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-cinder-post-09-1.webp",
+      "morePreviews": [
+        "previews/ultra-cinder-post-09-2.webp",
+        "previews/ultra-cinder-post-09-3.webp"
+      ]
+    },
+    {
       "name": "Fallow Signal Works: Ghost Station canonical ruin kit",
       "desc": "Five exact Ghost Station targets: obsolete open sign, fully open tunnel recess, debris, fractured light cage and fictional signal cabinet. 35,608→15,140 triangles, ten byte-identical native reimports, Khronos 0 errors/warnings, 50 real aperture/solid probes, refined outer louvred door. Static fictional art.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fallow-signal",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-fallow-signal-1.webp",
       "morePreviews": [
-        "previews/ultra-fallow-signal-2.webp"
+        "previews/ultra-fallow-signal-2.webp",
+        "previews/ultra-fallow-signal-3.webp"
       ]
     },
     {
@@ -26868,7 +26880,10 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-last-bell-station",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-last-bell-station-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-last-bell-station-2.webp",
+        "previews/ultra-last-bell-station-3.webp"
+      ]
     },
     {
       "name": "Salt Finch Landing: remaining Sparrow Town canonical details",
@@ -26876,7 +26891,11 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-salt-finch-r3",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-salt-finch-r3-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-salt-finch-r3-2.webp",
+        "previews/ultra-salt-finch-r3-3.webp",
+        "previews/ultra-salt-finch-r3-4.webp"
+      ]
     },
     {
       "name": "Festival Textile Works: canopy, rolled silk and room partition",
