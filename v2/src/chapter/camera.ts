@@ -19,6 +19,7 @@ import { orderHands } from './order-hands';
 import { THE_WHEEL, broadcast, BROADCASTS } from './ending-scenes';
 import { LAST_TUESDAY } from './order-scene';
 import { WINDOW_SEAT, ON_THE_WIRE } from './hawk-scenes';
+import { blueCoat } from './blue-coat';
 import { NEGATIVE_CUT, SHUTTERS_CUT, UNDER_SCALES } from './pole-scenes';
 import { handoff } from './stair-hands';
 import { inspectionHands } from './inspection-hands';
@@ -267,12 +268,7 @@ export class ChapterScenes {
               left: point(-.15, .91, .98), lean: .16, curl: .83 };
           }
         }
-        if (run.data.id === 'on-the-wire') {
-          const hawk = now.get('hawk')!;
-          const take = run.score.lines.find(l => l.id === 'hawk.ma')!.t;
-          if (t < take - .68) hawk.low = true;
-          else hawk.contact = { weight: 1, bow: .14 + .19 * Math.max(0, 1 - (t - take + .68)), curl: .27 };
-        }
+        if (run.data.id === 'on-the-wire') blueCoat(t, run.score, now);
         if (run.data.id === 'under-the-scales') {
           const pole = now.get('pole')!;
           if (t < .93) pole.low = true;

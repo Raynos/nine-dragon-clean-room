@@ -5,6 +5,7 @@
 // origin, facing +Z, left is +X).
 import { Quaternion, Vector3, Euler } from 'three/webgpu';
 import type { Rig, Side } from '../skeleton';
+import type { Contact } from '../state';
 import { clamp } from '../rng';
 
 const SIDES: Side[] = ['L', 'R'];
@@ -226,13 +227,22 @@ export class Solver {
     return Math.PI - Math.acos(clamp((l1 * l1 + l2 * l2 - d * d) / (2 * l1 * l2), -1, 1));
   }
 
-  /** Solve a pose into localQ and hipsPos. groundN, if given per foot, tilts a flat foot onto a slope. */
-  solve(p: Pose) {
+  /** Solve a pose into localQ and hipsPos, with limbs placed from left to right. */
+  solve(p: Pose, leftSleeve?: Contact['leftSleeve']) {
     const { id, rig, wq, wp, localQ } = this;
     this.trunk(p);
     this.hipsPos.copy(wp[id.hips]);
     for (const s of SIDES) {
       const sx = SX[s], h = p.hand(s), a = id['arm' + s], f = id['fore' + s], hb = id['hand' + s], tw = id['twist' + s], cl = id['clav' + s];
+      // The left elbow was just solved for this frame. Follow that sleeve
+      // through speech, breathing and weight shifts without running IK twice.
+      if (leftSleeve && s === 'R') {
+        const axis = _a.subVectors(wp[id.foreL], wp[id.armL]);
+        const radial = _b.copy(this.gripAt.R).applyQuaternion(h.rot).add(h.pos).sub(wp[id.armL]);
+        radial.addScaledVector(axis, -clamp(radial.dot(axis) / axis.lengthSq(), 0, 1));
+        const d = radial.length();
+        if (d > 1e-6) h.pos.addScaledVector(radial, leftSleeve.weight * (leftSleeve.radius / d - 1));
+      }
       // a hand above the shoulder lifts the collar bone
       const lift = clamp((h.pos.y - wp[a].y + 0.05) / 0.5, 0, 1) * 0.38;
       if (lift > 0.01) {

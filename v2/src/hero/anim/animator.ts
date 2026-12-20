@@ -276,7 +276,8 @@ export class Animator {
     if (this.supportT < 0 && !moving) { this.support = -this.support; this.supportT = 4 + this.r() * 7; }
     this.shift = damp(this.shift, moving ? 0 : this.support, 1.6, dt);
     const manner = this.street, ownTime = manner ? this.t * manner.pace + manner.phase : this.t;
-    const breath = Math.sin(ownTime * 1.7), idle = 1 - amp, sh = this.shift * idle * (1 + CONVERSE.shift * this.cv);
+    const steady = st.contact?.steady ? st.contact.weight * st.contact.steady : 0;
+    const breath = Math.sin(ownTime * 1.7), idle = 1 - amp, sh = this.shift * idle * (1 + CONVERSE.shift * this.cv) * (1 - steady);
 
     p.hips.set(sh * 0.046 * s + amp * 0.018 * s * (1 - run) * Math.sin(th - 0.3), 0, 0);
     const bobA = lerp(0.022, -0.045, run) * s * amp;
@@ -546,7 +547,7 @@ export class Animator {
         h.spread = lerp(h.spread, v.pinch ? 0 : .12, w);
       }
     }
-    S.solve(p);
+    S.solve(p, st.contact?.leftSleeve);
     // the eyes: aimed on their own at `gaze`, else they lead the head a little
     const id = this.rig.id;
     let gy = this.lookYaw * 0.22 * lookW + (st.lookAt || moving ? 0 : this.glanceYaw * 0.5), gp = this.lookPitch * 0.2 * lookW;

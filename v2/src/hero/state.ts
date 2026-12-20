@@ -96,6 +96,11 @@ export interface Contact {
   stance?: Pick<Vec3Like, 'x' | 'z'>;
   left?: ContactPoint;
   right?: ContactPoint;
+  /** Guide the right grip around the moving left upper arm. Radius is
+   * measured in metres from the shoulder-to-elbow axis to the grip. */
+  leftSleeve?: { radius: number; weight: number };
+  /** How far to settle over both feet instead of shifting from hip to hip. */
+  steady?: number;
   /** Reach from the waist as well as the shoulder. */
   lean?: number;
   /** Pitch relative to the current pose. Positive leans in. */
