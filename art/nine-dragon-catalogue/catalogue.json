@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T18:40:58.764571+00:00",
+  "updated": "2026-12-20T18:41:46.859630+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -3092,10 +3092,10 @@
         "Pile Forest"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-p17-pile-forest",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3108,10 +3108,10 @@
         "Pile Forest"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-p17-pile-forest",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3124,10 +3124,10 @@
         "Pile Forest"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-p17-pile-forest",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3140,10 +3140,10 @@
         "Pile Forest"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-p17-pile-forest",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3156,10 +3156,10 @@
         "Pile Forest"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-p17-pile-forest",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26852,6 +26852,14 @@
     }
   ],
   "packs": [
+    {
+      "name": "P17 Pile Forest: canonical foundation modules",
+      "desc": "Five exact Pile Forest L11 targets: original concrete foundation pile, split brace collar, pile cap, open maintenance boardwalk and rusted beam with real web bores. Ten deterministic native near/mid GLBs, 80 geometric probes and zero Khronos errors/warnings. Fictional static architectural art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-p17-pile-forest",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-p17-pile-forest-1.webp",
+      "morePreviews": []
+    },
     {
       "name": "Kiln Court: Furnace Ward canonical industrial architecture",
       "desc": "Five exact Furnace Ward targets: brick arch chamber, hollow louvered ventilation stack, refractory bench, open-bore ribbed bellows, wheeled ladle carrier. Near/mid 56,831→22,727 triangles, ten deterministic native imports and Khronos passes, 68 independent BVH checks; grounding/carrier rim/soot corrected. Fictional static decorative art.",
