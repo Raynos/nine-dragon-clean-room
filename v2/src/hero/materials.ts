@@ -292,7 +292,11 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
   const sheenCol = mix(base.mul(1.5).add(0.05), base.mul(vec3(2.6, 1.1, 0.8)).add(vec3(0.03, 0.008, 0.004)), isSkin);
   m.sheenNode = sheenCol.mul(tab('sheen')).mul(rain.mul(0.7).oneMinus());
   m.sheenRoughnessNode = mix(float(0.5), float(0.75), isSkin);
-  m.emissiveNode = glowColor.mul(glow).mul(isGlow).mul(8).add(vc.rgb.mul(isGlow).mul(NEON.mul(FLARE - SHINE).add(SHINE))).add(LIT).mul(here);
+  // The spare U on a weapon or a gauntlet is -1 at the striking edge,
+  // zero elsewhere. Only an attack lights it. A hit flash stays even.
+  const edge = o.face || o.cloth ? float(0) : attribute('uv1', 'vec2').x.negate().clamp(0, 1);
+  const intent = LIT.mul(mix(float(1), edge.mul(0.54).add(0.15), NEON.mul(18).clamp(0, 1)));
+  m.emissiveNode = glowColor.mul(glow).mul(isGlow).mul(8).add(vc.rgb.mul(isGlow).mul(NEON.mul(FLARE - SHINE).add(SHINE))).add(intent).mul(here);
   if (o.courier) {
     // Very broad bounce from the wet ground. Brass, hide and the turned
     // cloth edge pick up the long light above a shop front. Use the actual

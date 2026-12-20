@@ -219,6 +219,8 @@ export interface CreateOptions {
   face?: THREE.Texture;
   /** Skin, clothes and what is held as one mesh, not two: a draw less for somebody of whom there are many. */
   oneBody?: boolean;
+  /** Reserve alternative fittings on the worn mesh before upload. */
+  fittings?: (wardrobe: Wardrobe) => void;
   /**
    * The head already built (by `buildHead` on a body of the same params and seed, with the same tier's `normals` and the same
    * hair, in a worker say): create() then builds none. A head that has crossed from a worker has lost the functions in its
@@ -293,6 +295,9 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   const mats = heroMaterial({ courier: W.courier });
   hero.uniforms.push(mats.uniforms);
   if (opts.oneBody && gear.tris) { join(skin, gear); gear.idx.length = 0; }
+  const wornGeo = gear.tris ? gear : skin;
+  const maskStart = wornGeo.idx.length - maskIndices;
+  if (opts.fittings) opts.fittings({ ...W, gear: wornGeo });
   const bodyMesh = hero.addSkinned(skin, mats.material, 'skin');
   // the head is its own mesh: it alone carries the face's morph targets and painted map
   const face = opts.face ?? faceTexture(head.marks, p, out.hair, T.faceTex, seed, courier);
@@ -302,7 +307,7 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   hero.head = hero.addSkinned(head.geo, hm.material, 'head', head.morphs, head.morphNormals);
   if (head.shade && face) { const sh = hero.addSkinned(head.shade, shadeMaterial(), 'eyeShade'); sh.castShadow = sh.receiveShadow = false; sh.renderOrder = 2; }
   const worn = gear.tris ? hero.addSkinned(gear, mats.material, 'gear') : bodyMesh;
-  if (maskIndices) hero.mask = { geometry: worn.geometry, start: worn.geometry.index!.count - maskIndices };
+  if (maskIndices) hero.mask = { geometry: worn.geometry, start: maskStart };
   if (cloth.tris) {
     // the cloth is worked hardest on the one the camera sits behind; a face in the crowd gets one look a step
     if (tier !== 'hero') { hero.sim.passes = 3; if (tier !== 'heroPhone') hero.sim.parts = 1; }

@@ -198,6 +198,7 @@ export function hold(W: Wardrobe, thing: Geo) {
   for (let i = 0; i < thing.verts; i++) {
     v.set(thing.pos[i * 3], thing.pos[i * 3 + 1], thing.pos[i * 3 + 2]).applyQuaternion(q).add(at);
     const id = g.vert(v, sk, thing.uv[i * 2], thing.uv[i * 2 + 1], thing.mat[i], [thing.col[i * 4], thing.col[i * 4 + 1], thing.col[i * 4 + 2], thing.col[i * 4 + 3]]);
+    g.uv1[2 * id] = -1; // weapon signal, see materials.ts
     g.setNormal(id, v.set(thing.nrm[i * 3], thing.nrm[i * 3 + 1], thing.nrm[i * 3 + 2]).applyQuaternion(q));
   }
   for (const i of thing.idx) g.idx.push(base + i);

@@ -12,7 +12,8 @@ import { FOES } from '../foes/data';
 import type { Foe } from '../foes/foe';
 import { tellProgress } from '../foes/foe';
 import type { FacePose } from '../hero/anim/face';
-import { chopperGeo, GANG, type GangKind, type GangRole } from '../hero/gang';
+import { AdversaryKit } from '../hero/adversary';
+import { GANG, type GangKind, type GangRole } from '../hero/gang';
 import { create, type Hero } from '../hero/hero';
 import { headsUrl } from '../heads/urls';
 import { BLOW } from '../hero/anim/animator';
@@ -114,26 +115,23 @@ export class FoeBody {
   private readonly look: Vec = { x: 0, y: 0, z: 0 };
   private readonly aim: Vec = { x: 0, y: 0, z: 0 };
   private readonly fights: boolean;
-  private readonly chopper: THREE.Mesh | null;
   readonly mask: MaskBreak | null;
 
-  constructor(readonly kind: GangKind, readonly hero: Hero, readonly tall: number) {
+  constructor(readonly kind: GangKind, readonly hero: Hero, readonly tall: number, private readonly kit?: AdversaryKit) {
     this.mask = kind === 'red_mask' && hero.mask ? new MaskBreak(hero) : null;
     this.shapes = hero.head?.geometry.morphAttributes.position ? new Shapes(hero.head) : null;
     // (what he was made holding says how he carries himself; a Runner has nothing, and no guard)
     this.fights = !!hero.anim.carry;
     this.st.carry = hero.anim.carry ?? undefined;
-    this.chopper = kind === 'red_pole'
-      ? new THREE.Mesh(chopperGeo(1.75).toGeometry(), new THREE.MeshStandardNodeMaterial({ vertexColors: true, metalness: 0.55, roughness: 0.44 }))
-      : null;
-    if (this.chopper) {
-      this.chopper.name = 'Iron Han’s cleaver';
-      this.chopper.castShadow = true;
-      hero.sockets.gripR.add(this.chopper);
-    }
+    if (kit) kit.attach((hero.meshes.find(m => m.name === 'skin') as THREE.Mesh).geometry);
   }
   give(f: Foe): void {
     this.mask?.reset(f.maskCracked);
+    const style = f.variant === 'rail_captain' || f.variant === 'stair_marshal' ? 'shield'
+      : f.variant === 'grenadier' ? 'pitch' : f.variant === 'night_porter' ? 'porter'
+      : this.kind === 'red_mask' ? 'general' : this.kind === 'neon_hawk' ? 'hawk'
+      : f.boss?.weapon === 'chopper' ? 'han' : this.hero.anim.carry === 'long' ? 'gun' : 'other';
+    this.st.opponent = { style, phase: 0, wind: 1, attack: '' };
     this.foe = f; this.lain = -1; this.age = 0; this.due = 0; this.last = f.struck; this.blow.t = 9; this.way = 'back'; this.held = false; this.rose = 0; this.fell = 1.2; this.hero.group.scale.setScalar(f.rare ? 1.08 : 1); this.hero.lit.setRGB(0, 0, 0); this.hero.neon.value = 0; this.hero.fade(0); this.hero.group.visible = false;
   }
   free(): void {
@@ -167,7 +165,8 @@ export class FoeBody {
     hero.group.visible = s.seen && this.age > 1;
     // the light is the fight's, and is never a frame late
     const tell = act && !act.tell.struck ? tellProgress(act.tell, s.now) : 0;
-    // (half of what a capsule is given: in daylight a body lit white all over is lost against pale ground)
+    // Only the striking edge and wrist carry the bright signal (hero/materials.ts).
+    // Keep the actor's expression and the local cloth colours through the tell.
     if (s.flash > 0) hero.lit.copy(s.flashColor).multiplyScalar(s.flashStrength * 0.5); else hero.lit.copy(WARN).multiplyScalar(f.awake ? tell * tell * 0.55 : 0);
     // what he wears that is lit flares as the blow comes, is brightest as it lands, and goes out with him
     hero.neon.value = f.st === 'dead' ? OUT : act ? (!act.tell.struck ? tell * tell : Math.max(0, 1 - act.t / 0.3)) : 0;
@@ -191,10 +190,15 @@ export class FoeBody {
     st.blow = hit ? this.blow : null;
     st.armed = f.awake && !lying && !f.broken && this.fights;
     const cleaver = f.boss?.weapon === 'chopper';
-    if (this.chopper) this.chopper.visible = cleaver;
+    const throwing = f.variant === 'grenadier' && act && !act.tell.struck;
+    const second = cleaver && f.fight.boss.foe === f && f.fight.boss.part > 0;
+    this.kit?.wear(cleaver ? second ? 'han_unbound' : 'han' : throwing ? 'throwing' : f.variant ?? null);
     st.carry = cleaver ? 'chopper' : hero.anim.carry ?? undefined;
     st.lookAt = f.gaping ? Object.assign(this.look, f.gaping.at) : f.awake && !lying ? Object.assign(this.look, { x: s.hero.x, y: s.hero.y + 1.5, z: s.hero.z }) : null;
     st.action = null; st.hookTarget = null;
+    const pose = st.opponent!;
+    pose.phase = f.boss && f.fight.boss.foe === f ? f.fight.boss.part : 0;
+    pose.attack = '';
     let face: FacePose | null = f.awake ? FACES.fight : null;
     if (fin) {
       // a finisher is done to him: his half of it, on the hero's clip's clock
@@ -212,6 +216,8 @@ export class FoeBody {
       const a = act.a, name = CLIP_OF[this.kind]?.[a.id] ?? CLIP[a.id] ?? (a.strike === 'shot' ? 'aim' : this.kind === 'toll_shooter' || this.kind === 'visor_gunner' ? 'club' : this.kind === 'cleaver_boy' ? 'chop' : this.kind === 'visor_blade' ? 'sweep' : 'shove');
       // (the clip's clock: hero/state.ts)
       st.action = { name, t: !act.tell.struck ? tell : act.t < 0.25 ? 1 + Math.max(0, act.t) : 1.25 + Math.min(0.999, (act.t - 0.25) / Math.max(0.1, a.recover - 0.15)) * 0.75 };
+      pose.attack = a.id;
+      pose.wind = act.tell.strikeAt - act.tell.t0;
       const to = act.tell.to;
       st.hookTarget = to ? Object.assign(this.aim, to) : Object.assign(this.aim, { x: s.hero.x, y: s.hero.y + 1.2, z: s.hero.z });
       face = !act.tell.struck ? FACES.wind : act.t < 0.3 ? FACES.blow : FACES.spent;
@@ -286,9 +292,10 @@ export class FoeBodies {
   private build(kind: GangKind, role: GangRole, o: Order, m: Made): FoeBody {
     const from = performance.now(), face = new THREE.Texture(m.face as unknown as HTMLImageElement);
     face.colorSpace = THREE.SRGBColorSpace; face.anisotropy = 4; face.generateMipmaps = true; face.needsUpdate = !!m.face;
-    const hero = create(role.params, role.seed, o.tier, { outfit: role.outfit, face, head: headOf(m), oneBody: true });
+    const kit = new AdversaryKit(kind);
+    const hero = create(role.params, role.seed, o.tier, { outfit: role.outfit, face, head: headOf(m), oneBody: true, fittings: w => kit.prepare(w) });
     this.shared.dress(hero, face);
-    const b = new FoeBody(kind, hero, hero.rig.m.H + hero.rig.m.sole);
+    const b = new FoeBody(kind, hero, hero.rig.m.H + hero.rig.m.sole, kit);
     if (b.mask) {
       if (this.tier === 'phone') b.mask.group.traverse(x => x.layers.set(LAYER_SMALL));
       this.scene.add(b.mask.group);

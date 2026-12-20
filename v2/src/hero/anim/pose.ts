@@ -170,6 +170,12 @@ export class Solver {
     return f;
   }
 
+  /** A point along a held weapon in the current pose, measured from the palm. */
+  handlePoint(p: Pose, side: Side, length: number, out: Vector3) {
+    const h = p.hand(side);
+    return out.set(0, length, 0).applyQuaternion(this.gripLocal[side]).add(this.gripAt[side]).applyQuaternion(h.rot).add(h.pos);
+  }
+
   /** Hold a handle: hand at pos with the blade along `blade` and its edge toward `edge` (person space). */
   grip(p: Pose, s: Side, pos: Vector3, blade: Vector3, edge: Vector3, w = 1) {
     const h = p.hand(s);

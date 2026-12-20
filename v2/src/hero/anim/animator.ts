@@ -6,6 +6,7 @@ import { Quaternion, Vector3 } from 'three/webgpu';
 import { Pose, Solver } from './pose';
 import { staff } from './staff';
 import { ACTIONS, applyAction, type ActionCtx } from './clips';
+import { oppose, release } from './opponent';
 import { Face, type FacePose } from './face';
 import type { FallWay, GroundProbe, HeroState } from '../state';
 import type { Rig, Side } from '../skeleton';
@@ -449,7 +450,10 @@ export class Animator {
     }
     this.swordInHand = !!st.armed;
     const ctx: ActionCtx = { aim: _aim, armed: !!st.armed, left: carry === 'kettle' || carry === 'paddle' || carry === 'lantern' };
-    if (act) this.swordInHand = applyAction(act.name, act.t, p, S, ctx);
+    const opponent = st.opponent;
+    if (act) this.swordInHand = applyAction(act.name, opponent ? release(act, opponent) : act.t, p, S, ctx);
+    if (opponent && opponent.style !== 'other' && m === 'move')
+      oppose(p, this.tmp, S, opponent, act, this.wArmed, this.wCarry, this.t, run * amp, _aim);
     // what somebody has in hand for their work stays there through whatever else they do: the other hand does the talking
     if ((carry === 'kettle' || carry === 'paddle' || carry === 'lantern') && this.wCarry > 0.01) {
       S.trunk(p);
