@@ -153,6 +153,7 @@ export class Archive {
     this.run = null;
     this.save.phase = 'complete';
     this.save.loop = undefined;
+    if (result?.first) g.bark('diver.lap-first');
     g.say(result?.text ?? 'Floodgate practice complete', 5);
   }
   moved(): void {

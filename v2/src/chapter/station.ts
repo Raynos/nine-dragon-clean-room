@@ -213,7 +213,7 @@ export class Station {
     if (r.mode === 'timed') this.save.dispatchBest = Math.max(this.save.dispatchBest, r.moved);
     const result = done && r.mode === 'timed' ? this.g.chapter!.challenges.complete('station', this.now - r.began) : null;
     if (result && !result.first) this.g.earn(9);
-    if (done) this.g.bark('pang.dispatch-good');
+    if (done) this.g.bark(result?.first ? 'pang.lap-first' : 'pang.dispatch-good');
     this.g.say(result?.text ?? (done && r.mode === 'practice' ? 'Dispatch practice complete · All three crates loaded' : `Dispatch ended · ${r.moved}/3 crates loaded`), 4);
   }
 

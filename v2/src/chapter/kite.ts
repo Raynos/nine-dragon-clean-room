@@ -168,6 +168,7 @@ export class Kite {
       if (run && atCanopy) {
         const result = run.mode === 'timed' ? this.g.chapter!.challenges.complete('market', this.g.save.seconds - run.began) : null;
         s.phase = 'done'; this.run = null;
+        if (result?.first) this.g.bark('ho.lap-first');
         this.g.say(result?.text ?? 'Wind print practice complete', 5);
       } else if (atHo) this.run = null;
     }

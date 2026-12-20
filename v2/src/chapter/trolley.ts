@@ -191,7 +191,7 @@ export class Trolley {
     const result = full && mode === 'timed' ? this.g.chapter!.challenges.complete('steps', time) : null;
     if (full) {
       if (result?.best) this.save.best = time;
-      this.g.bark('fei.finish');
+      this.g.bark(result?.first ? 'fei.lap-first' : 'fei.finish');
     }
     this.g.say(result?.text ?? (expired ? 'Delivery clock ended · The trolley keeps going' : `${mode === 'practice' ? 'Ring practice' : 'Delivery rings'} · ${rings}/${DELIVERY_RINGS.length}`), 5);
   }

@@ -143,7 +143,7 @@ export class Laundry {
     const time = this.ticks * M.tick;
     const result = g.chapter!.challenges.complete('square', time);
     if (!result) return;
-    if (result.best) { g.save.laundryBest = time; g.bark('mei.record'); }
+    if (result.best) { g.save.laundryBest = time; g.bark(result.first ? 'mei.lap-first' : 'mei.record'); }
     if (!g.log.flag('laundry-won')) g.log.raise('laundry-won');
     g.say(result.text, 6);
   }
