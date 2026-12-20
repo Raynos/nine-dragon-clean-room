@@ -133,18 +133,24 @@ export function faceTexture(m: HeadMarks, p: BodyParams, hair: { col: [number, n
   // beard shadow
   const stub = male * (p.age < 17 ? 0 : 0.75 + 0.25 * r());
   if (stub > 0.05) {
-    c.fillStyle = rgba(64, 70, 84, 0.32 * stub);
+    // A shaven jaw is densest at the chin. The shadow climbs toward
+    // the sideburns, leaving a bare curve under the lower lip.
+    const fuzz = rng(seed * 29 + 31);
+    c.fillStyle = rgba(64, 62, 63, (0.20 + old * 0.10) * stub);
     for (let i = 0; i < 16000; i++) {
-      const x = (r() - 0.5) * 0.118, y = -0.088 + r() * 0.085, ax = Math.abs(x);
-      const tache = y > m.yM + 0.003 && y < m.yM + 0.016 && ax < mw * 1.15, jaw = y < m.yM - 0.012 - 0.6 * Math.max(0, mw * 1.1 - ax) * 0 && (y < -0.04 || ax > mw * 0.9), chin = y < m.yM - 0.013 && ax < mw;
-      if (!(tache || jaw || chin)) continue;
-      if (y > -0.02 && ax > 0.05) continue;
-      const [X, Y] = px(x, y); c.fillRect(X, Y, mm * 1.3, mm * 1.3);
+      const x = (r() - 0.5) * 0.125, y = -0.082 + r() * 0.101, ax = Math.abs(x);
+      const arch = y - m.yM + 0.005 * ss(0.006, mw, ax);
+      const tache = ss(0.003, 0.009, arch) * ss(0.019, 0.011, arch) * ss(mw * 1.13, mw * 0.72, ax) * ss(0.001, 0.006, ax);
+      const chin = m.yM - 0.021 + 0.006 * ss(0.011, 0, ax) + 0.039 * ss(0.022, 0.068, ax);
+      const jaw = ss(chin + 0.01, chin - 0.009, y) * ss(-0.08, -0.06, y) * ss(0.063, 0.04, ax);
+      if (fuzz() > Math.max(0.8 * tache, jaw)) continue;
+      const [X, Y] = px(x, y);
+      c.fillRect(X, Y, mm * (0.65 + fuzz() * 0.6), mm * (0.9 + fuzz() * 1.45));
     }
   }
   // the folds every face has, and what years add to them
   for (const sx of [1, -1]) {
-    line(curve((t) => [sx * (0.0165 + 0.014 * t + 0.004 * Math.sin(t * 3)), 0.009 - 0.034 * t], 10), rgba(150, 105, 100, 0.22 + 0.5 * old), 2.4 + 2 * old, 1.6);
+    line(curve((t) => [sx * (0.0165 + 0.014 * t + 0.004 * Math.sin(t * 3)), 0.009 - 0.034 * t], 10), rgba(150, 105, 100, 0.12 + 0.36 * old), 2.2 + 2 * old, 2.1);
     if (old > 0.05) {
       for (let k = 0; k < 4; k++) line(curve((t) => [sx * (m.ex + 0.017 + 0.011 * t), m.ey + 0.001 + (k - 1.5) * 0.0045 * t - 0.002 * t * t], 5), rgba(130, 90, 86, 0.5 * old), 1.3, 0.5);
       line(curve((t) => [sx * (mw + 0.003 + 0.004 * t), m.yM - 0.004 - 0.018 * t], 6), rgba(140, 100, 96, 0.55 * old), 2, 1);
