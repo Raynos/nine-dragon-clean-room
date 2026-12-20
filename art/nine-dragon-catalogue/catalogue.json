@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T19:24:22.855634+00:00",
+  "updated": "2026-12-20T19:26:45.898832+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -5621,10 +5621,10 @@
         "The Balance"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-equinox-balance",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -5637,10 +5637,10 @@
         "The Balance"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-equinox-balance",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -5653,10 +5653,10 @@
         "The Balance"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-equinox-balance",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -5669,10 +5669,10 @@
         "The Balance"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-equinox-balance",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -5685,10 +5685,10 @@
         "The Balance"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-equinox-balance",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -5701,10 +5701,10 @@
         "The Balance"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-meridian-viaduct",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -5717,10 +5717,10 @@
         "The Balance"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-meridian-viaduct",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -5733,10 +5733,10 @@
         "The Balance"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-meridian-viaduct",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -5749,10 +5749,10 @@
         "The Balance"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-meridian-viaduct",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -5765,10 +5765,10 @@
         "The Balance"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-meridian-viaduct",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26853,6 +26853,22 @@
   ],
   "packs": [
     {
+      "name": "Meridian Viaduct: The Balance civic accents",
+      "desc": "Five original decorative architectural fittings: sculpted pillar, inert louver housing, fixed viewer, double-sided sign and mosaic bridge threshold. Near/mid GLBs and editable source, validated native geometry",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-meridian-viaduct",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-meridian-viaduct-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Equinox: The Balance monument and observation terrace",
+      "desc": "Five original inert civic architecture props with genuine recessed medallion engraving, open deck and static monuments. Near/mid GLBs, native ray and geometry tests, editable source.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-equinox-balance",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-equinox-balance-1.webp",
+      "morePreviews": []
+    },
+    {
       "name": "Equipoise: Visor Barracks and Balance monuments",
       "desc": "Five distinct original assets: woven blanket, wainscot, static courtyard exercise frame and two inert artistic monuments. All near/mid GLBs and editable source, native rays and photo proofs.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-visor-balance-canonical",
@@ -26879,7 +26895,10 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-visor-crew-facilities",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-visor-crew-facilities-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-visor-crew-facilities-2.webp",
+        "previews/ultra-visor-crew-facilities-3.webp"
+      ]
     },
     {
       "name": "Spire Foot: hollow framework and access kit",
@@ -26887,7 +26906,10 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-structural",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-spire-structural-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-spire-structural-2.webp",
+        "previews/ultra-spire-structural-3.webp"
+      ]
     },
     {
       "name": "Carp Moon: Glass Market artistry and fittings",
@@ -26895,7 +26917,10 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-carp-moon-gallery",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-carp-moon-gallery-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-carp-moon-gallery-2.webp",
+        "previews/ultra-carp-moon-gallery-3.webp"
+      ]
     },
     {
       "name": "North Watch: training, duty and mess kit",
@@ -26903,7 +26928,10 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-north-watch-mess",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-north-watch-mess-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-north-watch-mess-2.webp",
+        "previews/ultra-north-watch-mess-3.webp"
+      ]
     },
     {
       "name": "Studio Nine reception and Glass Market arcade",
@@ -26922,7 +26950,10 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-studio-nine-picture-sound",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-studio-nine-picture-sound-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-studio-nine-picture-sound-2.webp",
+        "previews/ultra-studio-nine-picture-sound-3.webp"
+      ]
     },
     {
       "name": "Studio Nine Backlot: cameras, lighting and wardrobe",
@@ -26930,7 +26961,12 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-studio-nine-backlot",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-studio-nine-backlot-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-studio-nine-backlot-2.webp",
+        "previews/ultra-studio-nine-backlot-3.webp",
+        "previews/ultra-studio-nine-backlot-4.webp",
+        "previews/ultra-studio-nine-backlot-5.webp"
+      ]
     },
     {
       "name": "Mist Leaf: Tea Terraces pavilion and finishing tools",
@@ -26939,7 +26975,8 @@
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-mist-leaf-tea-terraces-1.webp",
       "morePreviews": [
-        "previews/ultra-mist-leaf-tea-terraces-2.webp"
+        "previews/ultra-mist-leaf-tea-terraces-2.webp",
+        "previews/ultra-mist-leaf-tea-terraces-3.webp"
       ]
     },
     {
