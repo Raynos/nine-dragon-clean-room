@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T19:52:41.818031+00:00",
+  "updated": "2026-12-20T19:53:50.445217+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -9685,10 +9685,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P1",
-      "status": "planned",
+      "status": "prototype",
       "type": "rigged character",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Distinct public CC0 character base adaptation, original outfit and accessories, 53-joint skin and idle/walk/run, independently native stride tested; one genuine rig GLB per character, not game integrated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-shift-workers-rigs",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -9701,10 +9701,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P1",
-      "status": "planned",
+      "status": "prototype",
       "type": "rigged character",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Distinct public CC0 character base adaptation, original outfit and accessories, 53-joint skin and idle/walk/run, independently native stride tested; one genuine rig GLB per character, not game integrated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-shift-workers-rigs",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26852,6 +26852,18 @@
     }
   ],
   "packs": [
+    {
+      "name": "Nine Dragon shift workers: Cable Cross commuter and North Market vendor",
+      "desc": "Two distinct background civilian NPC adaptations authored using verified public CC0 CharacterCreator bases and original city-specific outfits/accessories. One actual 53-joint GLB each, idle/walk/run clips and native stride proof; single-LOD exception, no hero/fabric simulation or game integration claim.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-shift-workers-rigs",
+      "status": "canonical target remaster / CC0 rig adaptation source checkpoint",
+      "preview": "previews/ultra-city-shift-workers-rigs-1.webp",
+      "morePreviews": [
+        "previews/ultra-city-shift-workers-rigs-2.webp",
+        "previews/ultra-city-shift-workers-rigs-3.webp"
+      ],
+      "metricMode": "cc0_rig_adaptation"
+    },
     {
       "name": "Modular City Shell: brick, lime plaster and concrete",
       "desc": "Three original reusable metric architecture models. Near modular brick with actual ~13mm mortar recess and baked atlas mid; continuous damp painted plaster and concrete pillar. Six verified GLBs, genuine generated PBR maps with tangents, source recipes and exact texture hashes; no extra texture target counts.",
