@@ -1,6 +1,7 @@
 // Bind only to the player's Courier. The portrait uses this same rig, so a
 // swap preserves the animator, the cloth simulation and the current pose.
 import * as T from 'three/webgpu';
+import { CHALLENGES, type Challenges } from '../chapter/challenges';
 import { lookOf, SLOTS, type Gear, type Item } from '../game/items';
 import { deliveryCase } from './delivery-case';
 import { fittings } from './fittings';
@@ -22,6 +23,7 @@ interface Dressing {
   shot: boolean;
   stripe: boolean;
   ribbon: boolean;
+  medals: number;
   pieces?: T.SkinnedMesh;
 }
 const dressed = new WeakMap<Hero, Dressing>();
@@ -37,7 +39,7 @@ function measure(hero: Hero): Dressing {
     if (mesh instanceof T.Mesh) save(mesh, range.part, range.first, range.end);
   }
   if (hero.sword) save(hero.sword, 'sword', 0, hero.sword.geometry.getAttribute('color').count);
-  const result = { cuts, items: [], grades: [], shot: false, stripe: false, ribbon: false };
+  const result = { cuts, items: [], grades: [], shot: false, stripe: false, ribbon: false, medals: 0 };
   dressed.set(hero, result);
   return result;
 }
@@ -73,11 +75,17 @@ function dye(cut: Cut, gear: Gear) {
   colour.needsUpdate = true;
 }
 
+const challenges = Object.keys(CHALLENGES) as (keyof typeof CHALLENGES)[];
+
 /** Safe to call once a frame. Inventory updates may mutate an item in place. */
-export function dressCourier(hero: Hero, gear: Gear, shot: boolean, switchClean: boolean, ribbon = false): void {
+export function dressCourier(hero: Hero, gear: Gear, shot: boolean, switchClean: boolean, ribbon = false, runs?: Pick<Challenges, 'best' | 'cosmetics'>): void {
   const c = dressed.get(hero) ?? measure(hero);
   if (shot !== c.shot) { deliveryCase(hero).carry(shot, 0); c.shot = shot; }
-  let changed = c.stripe !== switchClean || c.ribbon !== ribbon;
+  // The reward list builds records, so request it only on a change. An
+  // improved time for a medal already worn keeps the exact same geometry.
+  let medals = 0;
+  if (runs) for (let i = 0; i < challenges.length; i++) if (runs.best(challenges[i]) !== null) medals |= 1 << i;
+  let changed = c.stripe !== switchClean || c.ribbon !== ribbon || c.medals !== medals;
   for (let i = 0; i < SLOTS.length; i++) {
     const current = gear.worn[SLOTS[i]];
     if (current?.base !== c.items[i] || current?.grade !== c.grades[i]) {
@@ -87,7 +95,7 @@ export function dressCourier(hero: Hero, gear: Gear, shot: boolean, switchClean:
   }
   if (!changed) return;
   for (const cut of c.cuts) dye(cut, gear);
-  const pieces = fittings(hero, gear, switchClean, ribbon);
+  const pieces = fittings(hero, gear, switchClean, ribbon, runs?.cosmetics);
   if (c.pieces) {
     hero.triangles -= (c.pieces.geometry.index?.count ?? 0) / 3;
     c.pieces.geometry.dispose();
@@ -105,5 +113,5 @@ export function dressCourier(hero: Hero, gear: Gear, shot: boolean, switchClean:
     c.pieces.castShadow = hero.shadows && hero.gone.value <= 0.5;
     c.pieces.layers.mask = source.layers.mask;
   }
-  c.stripe = switchClean; c.ribbon = ribbon;
+  c.stripe = switchClean; c.ribbon = ribbon; c.medals = medals;
 }

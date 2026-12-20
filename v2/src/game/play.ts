@@ -506,7 +506,7 @@ export class Play {
     setWet(this.s.sound.wet);
     if (this.game.chapter) {
       const { log, save } = this.game;
-      dressCourier(this.courier, save.gear, log.flag('shot'), log.flag('switch-clean'), log.flag('laundry-won'));
+      dressCourier(this.courier, save.gear, log.flag('shot'), log.flag('switch-clean'), log.flag('laundry-won'), this.game.chapter.challenges);
       this.fightView.dressBow(save.gear);
     }
     this.fightView.draw(this.game.fight.slowed(dt), cam);

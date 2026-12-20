@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest';
+import { CHALLENGES, type Challenges } from '../../src/chapter/challenges';
 import { Mesh, SkinnedMesh } from 'three/webgpu';
 import { BASE_IDS, newGear, slotOf, type BaseId, type Gear } from '../../src/game/items';
 import { deliveryCase } from '../../src/hero/delivery-case';
@@ -64,4 +65,38 @@ for (const tier of ['heroPhone', 'hero'] as const) it(tier + ' shares one fitted
   dressCourier(h, gear, true, false);
   expect(h.triangles).toBeLessThan(full);
   expect(fit.geometry).not.toBe(geo);
+});
+
+for (const tier of ['heroPhone', 'hero'] as const) it(tier + ' wears all six earned lap keepsakes in one reusable draw', () => {
+  const h = create({}, 1, tier), gear = newGear(), start = h.triangles;
+  const rewards: Challenges['cosmetics'] = [];
+  const earned: Pick<Challenges, 'best' | 'cosmetics'> = {
+    best: d => rewards.some(r => r.district === d) ? 37 : null,
+    cosmetics: rewards,
+  };
+  const draw = () => dressCourier(h, gear, false, false, false, earned);
+  const fitted = () => h.meshes.filter(m => m.name === 'fittings') as SkinnedMesh[];
+  draw();
+  expect(fitted()).toHaveLength(0);
+  let count = h.triangles;
+  for (const district of Object.keys(CHALLENGES) as (keyof typeof CHALLENGES)[]) {
+    rewards.push({ district, ...CHALLENGES[district].reward });
+    draw();
+    expect(fitted()).toHaveLength(1);
+    expect(h.triangles, district).toBeGreaterThan(count);
+    count = h.triangles;
+    const piece = fitted()[0];
+    const { geometry } = piece;
+    draw();
+    expect(fitted()[0].geometry).toBe(geometry);
+    expect(piece.skeleton).toBe(h.skeleton);
+    for (const key of ['position', 'skinWeight', 'normal', 'color']) {
+      expect(Array.from(geometry.getAttribute(key).array).every(Number.isFinite), key).toBe(true);
+    }
+  }
+  expect(count - start).toBeLessThan(tier === 'heroPhone' ? 640 : 980);
+  rewards.length = 0;
+  draw();
+  expect(fitted()).toHaveLength(0);
+  expect(h.triangles).toBe(start);
 });

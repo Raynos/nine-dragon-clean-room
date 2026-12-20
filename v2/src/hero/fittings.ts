@@ -19,7 +19,7 @@ const brass = rgb(0xdb9f51), steel = rgb(0x515659), hide = rgb(0x3b2117), ink = 
 const up = new Vector3(0, 1, 0), rear = new Vector3(0, 0, -1);
 const flat = (color: RGB) => (_r: Ring, _i: number, _a: number, out: number[]) => { for (let j = 0; j < 3; j++) out[j] = color[j]; };
 
-export function fittings(hero: Hero, gear: Gear, stripe: boolean, ribbon = false): Geo {
+export function fittings(hero: Hero, gear: Gear, stripe: boolean, ribbon = false, rewards: readonly { id: string; tint: number }[] = []): Geo {
   const g = new Geo(), B = hero.body, { id, m } = B.rig, s = B.s, sk = new Skin();
   const light = B.q < 0.9, around = light ? 10 : 16;
   const { module, coat, boots, bow } = gear.worn;
@@ -40,11 +40,12 @@ export function fittings(hero: Hero, gear: Gear, stripe: boolean, ribbon = false
     g.smooth(first);
   }
 
-  if (ribbon) {
+  const laundry = rewards.find(r => r.id === 'laundry-ribbon');
+  if (ribbon || laundry) {
     // Woven in the same red, green and cream as the yard's drying flags.
     band('arm', 'L', .407, .075, .033, rgb(0x2dc6a7), MAT.cloth, .021);
     band('arm', 'L', .422, .024, .035, rgb(0xffecb9), MAT.cloth, .021);
-    band('arm', 'L', .456, .017, .033, rgb(0xd4432c), MAT.cloth, .021);
+    band('arm', 'L', .456, .017, .033, rgb(laundry?.tint ?? 0xd4432c), MAT.cloth, .021);
   }
   if (stripe) {
     // The black-and-amber switch-house band is sewn above the right elbow.
@@ -155,6 +156,52 @@ export function fittings(hero: Hero, gear: Gear, stripe: boolean, ribbon = false
     bar(0, 0.916, 0.971, 0, 0.047, 0.029, edge, MAT.metal);
     bar(0, 0.063, 0.091, 0, 0.025, 0.03, brass, MAT.metal);
     if (bow.base === 'arc-bolt-mod') for (let i = 0; i < 5; i++) bar(0, 0.271 + 0.032 * i, 0.282 + 0.032 * i, 0, 0.03, 0.034, edge, MAT.cloth);
+  }
+  // A fastening at the belt for each run. Ribbons follow the upper edge of
+  // the coat as the hips turn. The long tails end above the knee hinge.
+  for (const reward of rewards) {
+    const dye = rgb(reward.tint);
+    if (reward.id === 'laundry-ribbon') continue;
+    const y = beltY(B);
+    const at = (a: number, d: number, h: number) => g.ringPoint(coatRing(B, y - Math.min(d, 0.128) * s, h * s), a, 0, new Vector3()).setY(y - d * s);
+    const pendant = (a: number, path: [number, number, RGB][], extra = .056) => {
+      const o = g.mark(), q = basis(new Vector3(0, -1, 0), new Vector3(Math.sin(a), 0, Math.cos(a)));
+      const rings = path.map(([d, radius]) => ({ c: at(a, d, extra + d * .14), q, rx: radius * s, rz: radius * s, v: d * s }));
+      g.tube(rings, light ? 6 : 10, {
+        mat: MAT.leather, cap0: true, cap1: true,
+        skin: (_r, _i, _a, p, o) => B.torsoSkin(p, o),
+        col: (_r, i, _a, out) => { const c = path[i][2]; out[0] = c[0]; out[1] = c[1]; out[2] = c[2]; },
+      });
+      g.smooth(o);
+    };
+    const strip = (a: number, w: number, len: number, tilt: number, turn: number, loop = false) => {
+      const o = g.mark(), n = light ? 5 : 9;
+      g.grid(1, n, (i, j) => {
+        const t = i / n, d = loop ? Math.sin(t * Math.PI) * len : t * len;
+        const ang = a + tilt * t + w * (j - .5) * (.86 + .14 * Math.cos(t * turn)) + .025 * Math.sin(t * turn);
+        const p = at(ang, d + .009, .066 + .014 * Math.sin(t * turn) + .14 * d);
+        const colour = i === 0 || i === n - 1 ? brass : dye;
+        sk.clear(); B.torsoSkin(p, sk);
+        return g.vert(p, sk, j * .027, t * len, MAT.cloth, [...colour, j ? 1 : .68]);
+      });
+      g.smooth(o);
+      const end = g.idx.length;
+      for (let i = o.i; i < end; i += 3) g.idx.push(g.idx[i], g.idx[i + 2], g.idx[i + 1]);
+    };
+    if (reward.id === 'luggage-cord') {
+      strip(2.62, .066, .096, .65, 3.4, true);
+      strip(2.69, .041, .069, .5, 3.1, true);
+    } else if (reward.id === 'heron-tail') {
+      strip(4.47, .12, .215, .145, 9);
+      strip(4.5, .098, .178, -.096, 6);
+    } else if (reward.id === 'cart-tassel') {
+      pendant(-1.31, [[.007,.009,brass],[.048,.014,brass],[.06,.02,dye],[.076,.009,hide],[.146,.025,dye],[.152,.022,dye]]);
+    } else if (reward.id === 'float-charm') {
+      pendant(3.61, [[.014,.008,hide],[.046,.008,brass],[.052,.021,dye],[.073,.027,dye],[.093,.02,dye],[.102,.009,brass]], .071);
+    } else if (reward.id === 'steam-streamer') {
+      strip(1.91, .136, .188, -.208, 8);
+      strip(1.86, .061, .144, .139, 13);
+    }
   }
   return g;
 }
