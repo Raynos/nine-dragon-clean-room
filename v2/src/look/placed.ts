@@ -7,6 +7,7 @@ import * as THREE from 'three/webgpu';
 import type { Tier } from '../render/tier';
 import type { Mover } from '../actors/mover';
 import { create as createBody, type Hero as Body } from '../hero/hero';
+import { COURIER } from '../hero/params';
 import { createLook, xform, type KitChunk, type Look } from './index';
 import { Geo, S } from './geo';
 import { KitBatch } from './kit';
@@ -250,7 +251,7 @@ export class PlaceLook {
   private speakerFeet = new THREE.Vector3();
 
   private constructor(readonly look: Look, readonly page: PlacedPage) {
-    this.body = page.body ? createBody({}, 1, page.tier.name === 'phone' ? 'heroPhone' : 'hero') : null;
+    this.body = page.body ? createBody(COURIER, 1, page.tier.name === 'phone' ? 'heroPhone' : 'hero') : null;
   }
 
   static async create(p: PlacedPage): Promise<PlaceLook> {

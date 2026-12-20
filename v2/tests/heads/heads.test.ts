@@ -1,7 +1,7 @@
 // The heads that are shipped as a file are the heads hero/ makes, and the face painted on one is the same face.
 import { describe, expect, it } from 'vitest';
 import { create } from '../../src/hero/hero';
-import { TIERS } from '../../src/hero/params';
+import { COURIER, TIERS } from '../../src/hero/params';
 import { asksOf, bakeHeads, headOf } from '../../src/heads/bake';
 import { HeadFile, keyOf } from '../../src/heads/file';
 import { PARTS, whose } from '../../src/heads/who';
@@ -36,9 +36,12 @@ describe.each(['phone', 'desktop'] as const)('the heads made for a %s', (screen)
 
 it('a new face is another head: nothing old is given for it', () => {
   const file = new HeadFile(bakeHeads('phone', 'first')), [courier] = whose('phone', 'first');
+  expect(courier.params).toEqual(COURIER);
+  expect(file.head({ ...courier, params: {} })).toBeUndefined();
   expect(file.head(courier)).toBeDefined();
   for (const w of [{ ...courier, seed: 2 }, { ...courier, params: { age: 30 } }, { ...courier, tier: 'hero' as const }, { ...courier, outfit: { ...courier.outfit, hair: { ...courier.outfit.hair, style: 'short' as const } } }]) expect(file.head(w)).toBeUndefined();
   // and create() takes it for its own
-  const a = create({}, 1, 'heroPhone', { head: file.head(courier) }), b = create({}, 1, 'heroPhone');
+  const a = create(COURIER, 1, 'heroPhone', { head: file.head(courier) }), b = create(COURIER, 1, 'heroPhone');
+  expect(a.rig.m.H).toBe(COURIER.height);
   expect(a.triangles).toBe(b.triangles);
 });

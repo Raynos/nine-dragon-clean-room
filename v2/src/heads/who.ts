@@ -3,7 +3,6 @@
 import { CAST } from '../../hero/cast';
 import { MAGPIE } from '../game/magpie';
 import { GANG } from '../hero/gang';
-import { COURIER_OUTFIT } from '../hero/garments';
 import type { Tier } from '../hero/params';
 import { NAMED, storyTier } from '../hero/trades';
 import type { Who } from './file';
@@ -16,7 +15,7 @@ export type Screen = 'phone' | 'desktop';
 export function whose(screen: Screen, part: Part): Who[] {
   const hero: Tier = screen === 'phone' ? 'heroPhone' : 'hero', npc: Tier = screen === 'phone' ? 'npcPhone' : 'npc';
   return part === 'first'
-    ? [{ params: {}, seed: 1, tier: hero, outfit: COURIER_OUTFIT }, ...[CAST.grandpa, CAST.girl].map((r) => ({ ...r, tier: hero })), { ...MAGPIE, tier: npc }]
+    ? [...[CAST.courier, CAST.grandpa, CAST.girl].map((r) => ({ ...r, tier: hero })), { ...MAGPIE, tier: npc }]
     : [...Object.values(GANG).flat().map(r => ({ ...r, tier: npc })),
       ...Object.entries(NAMED).map(([id, r]) => ({ ...r, tier: storyTier(id, screen) }))];
 }
