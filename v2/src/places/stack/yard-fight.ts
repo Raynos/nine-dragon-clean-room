@@ -1,6 +1,7 @@
 // Tower Yard. The salvage roof can be fought across in either direction.
 // The old western stair (t16) ends a metre above it. Keep both approaches.
 import { SQUARE_Y, world } from '../../ground/atlas';
+import { serviceCage } from './footbridge';
 import { flats, line, pendant, pipes, sign, X, Z } from './streets';
 import type { Build } from '../build';
 
@@ -55,6 +56,7 @@ function occupied(b: Build) {
 
 export function yardFight(b: Build): void {
   const f = SQUARE_Y + YARD.ground, h = SQUARE_Y + YARD.top;
+  serviceCage(b);
   coach(b, f);
   occupied(b);
   for (const [x, z, n] of SCRAP)

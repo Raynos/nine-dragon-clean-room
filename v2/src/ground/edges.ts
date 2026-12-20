@@ -60,6 +60,9 @@ export function enclose(b: Build, district: District) {
     if (f.id === 'S2' && side === 'east') continue;
     // T16 continues down two metres of steps to the fighting roof.
     if (f.id === 't16' && side === 'east') continue;
+    // Enclose the shortcut in its own wire cage, including the sides
+    // above T3. A rail lip here could otherwise bypass a locked entrance.
+    if (f.id === 't23') continue;
     if (!edge.open) {
       const a = offset(from, dx * .083, 0, dz * .083), c = offset(to, dx * .083, 0, dz * .083);
       const shade = district === 'ward' ? 'mint' : district === 'vein' ? 'dark' : district === 'station' ? 'metal' : 'wall';

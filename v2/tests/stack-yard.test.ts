@@ -1,6 +1,7 @@
 // Exercise the actual district collisions, including t16's intersection
 // with the salvage roof. The same apertures are in the navigation build.
 import { describe, expect, it } from 'vitest';
+import { footbridge } from '../src/places/stack/footbridge';
 import { StackCity } from '../src/ground/stack';
 import { Bot, rig } from './bot';
 
@@ -8,6 +9,28 @@ async function yard() {
   const b = new StackCity().builds.get('through-tower-station')!;
   return rig(b.parts.filter((p) => !p.soft), { anchors: b.anchors });
 }
+
+describe('Station shortcut', () => {
+  it('locks both approaches, then permits a full descent and return via the same gates', async () => {
+    const place = await yard();
+    const open = footbridge(place.phys, false);
+    const top = new Bot(place, { x: 58, y: 261.08, z: 15.4 });
+    top.stick(0, 1);
+    top.run(1);
+    expect(top.hero.pos.z).toBeLessThan(17.01);
+    const bottom = new Bot(place, { x: 58, y: 255.08, z: 36.1 });
+    bottom.stick(0, -1);
+    bottom.run(1);
+    expect(bottom.hero.pos.z).toBeGreaterThan(34.76);
+    bottom.remove();
+    open();
+    expect(top.run(6, () => top.hero.pos.z > 36), JSON.stringify(top.hero.pos)).toBe(true);
+    expect(top.hero.pos.y).toBeCloseTo(255, 1);
+    top.stick(0, -1);
+    expect(top.run(6, () => top.hero.pos.z < 15.84), JSON.stringify(top.hero.pos)).toBe(true);
+    expect(top.hero.pos.y).toBeCloseTo(261, 1);
+  });
+});
 
 describe('Tower Yard', () => {
   it('boards the retired coach, walks through its cabin and climbs onto its roof', async () => {

@@ -6,6 +6,7 @@ import { SQUARE_Y } from '../ground/atlas';
 import { Geo, S, V3 } from '../look/geo';
 import { bakeNoise } from '../look/noise';
 import { abs, attribute, float, min, mix, normalWorldGeometry, positionGeometry, smoothstep, step, texture, uniform, vec2, vec3 } from '../look/tsl';
+import { BRIDGE, SERVICE_DOORS } from '../places/stack/footbridge';
 import { SCRAP, YARD } from '../places/stack/yard-fight';
 import { AMBER, BOTH } from './hoist';
 import { crate, hookEye, ivy } from './yard';
@@ -17,7 +18,7 @@ const CHALK = 0xdfdac3, FABRIC = 0x86493b, OCHRE = 0xe1a439;
 
 function paint() {
   const marks = bakeNoise(), m = new THREE.MeshStandardNodeMaterial();
-  const active = uniform(0), sent = uniform(0);
+  const active = uniform(0), sent = uniform(0), unlocked = uniform(0);
   const col = attribute('aCol', 'vec4'), face = attribute('aFace', 'vec4'), p = positionGeometry;
   const bands = texture(marks, vec2(p.x.add(p.z).mul(0.26), p.y.mul(0.132).add(p.z.mul(0.058))));
   const spots = texture(marks, vec2(p.x.add(p.y).mul(0.58), p.z.add(p.y.mul(0.41)).mul(0.64)));
@@ -29,14 +30,14 @@ function paint() {
   const oxides = mix(finish, vec3(0.19, 0.069, 0.028), patina.mul(0.398));
   const worn = mix(oxides, vec3(0.52, 0.408, 0.27), chips.mul(0.67));
   const is = (code: number) => float(1).sub(step(0.4, abs(col.w.sub(code))));
-  const lights = is(S.emissive).add(is(S.rubber).mul(active)).add(is(S.gold).mul(sent));
-  const base = mix(worn, col.rgb.mul(0.066), is(S.emissive).add(is(S.rubber)).add(is(S.gold)));
+  const lights = is(S.emissive).add(is(S.rubber).mul(active)).add(is(S.gold).mul(sent)).add(is(S.paper).mul(unlocked));
+  const base = mix(worn, col.rgb.mul(0.066), is(S.emissive).add(is(S.rubber)).add(is(S.gold)).add(is(S.paper)));
   m.name = 'Tower Yard • enamel, grime and split lacquer';
   m.colorNode = base;
   m.metalnessNode = float(0.31).add(chips.mul(0.27)).mul(float(1).sub(is(S.cloth)));
   m.roughnessNode = spots.g.mul(0.43).add(0.31).add(is(S.cloth).mul(0.16));
   m.emissiveNode = base.mul(normalWorldGeometry.y.mul(0.086).add(0.235)).add(col.rgb.mul(lights));
-  return { m, active, sent };
+  return { m, active, sent, unlocked };
 }
 
 function cabin(g: Geo, phone: boolean) {
@@ -366,6 +367,51 @@ function skylight(g: Geo) {
   g.pop();
 }
 
+function footbridge(g: Geo) {
+  for (const { x, y, z } of SERVICE_DOORS) {
+    g.at(x, y - YARD.ground, z);
+    for (const d of BOTH) {
+      g.hex(RED).post(0.157, 3.89, 0.251, d * 1.567, 0, 0);
+      g.hex(AMBER).box(0.174, 0.476, 0.269, d * 1.567, 1.164, 0);
+    }
+    g.hex(STEEL).box(3.35, 0.986, 0.362, 0, 3.375, 0);
+    g.hex(BRASS).box(3.31, 0.093, 0.379, 0, 2.879);
+    g.surf(S.paper).color(0.264, 2.21, 1.277).box(2.869, 0.059, 0.423, 0, 2.981).surf(S.concrete);
+    g.pop();
+  }
+  for (let i = 1; i < BRIDGE.length; i++) {
+    const [a, h] = BRIDGE[i - 1], [c, j] = BRIDGE[i], n = Math.ceil((c - a) / 0.259);
+    for (const x of [56.302, 59.698]) {
+      for (let k = 0; k <= n; k++) {
+        const u = k / n;
+        g.hex(k % 7 ? RAIL : STEEL).post(k % 7 ? 0.035 : 0.104, 3.892, k % 7 ? 0.025 : 0.111, x,
+          h + (j - h) * u - YARD.ground, a + (c - a) * u);
+      }
+      for (let k = 0; k < 8; k++) {
+        const y = k * 0.49 + 0.136 - YARD.ground;
+        g.hex(k === 2 ? AMBER : STEEL).tube([V3(x, h + y, a), V3(x, j + y, c)], k === 2 ? 0.093 : 0.037, 5);
+      }
+    }
+    for (const u of [0.1, 0.6]) {
+      const z = a + (c - a) * u, y = h + (j - h) * u - YARD.ground + 3.646;
+      g.hex(STEEL).box(3.485, 0.128, 0.266, 58, y, z);
+      g.surf(S.emissive).color(1.421, 1.962, 1.091).box(1.219, 0.062, 0.131, 58, y - 0.078, z).surf(S.concrete);
+    }
+  }
+}
+
+function gate() {
+  const g = new Geo();
+  for (let j = 0; j < 14; j++) {
+    g.hex(j % 2 ? STEEL : JADE).box(3.09, 0.218, 0.126, 0, -0.109 - 0.201 * j, 0);
+    g.hex(GRIP).box(3.105, 0.032, 0.144, 0, -0.195 - 0.201 * j, 0);
+  }
+  g.hex(AMBER).box(3.118, 0.182, 0.146, 0, -2.751, 0);
+  for (let i = -4; i <= 4; i++) g.at(i * 0.333, -2.757, 0, 0, 0, 0.483).hex(NIGHT).box(0.155, 0.147, 0.164).pop();
+  g.surf(S.emissive).color(2.611, 0.152, 0.039).box(0.625, 0.131, 0.167, 0, -1.407).surf(S.concrete);
+  return g;
+}
+
 function control() {
   const g = new Geo();
   g.hex(BRASS).cyl(0.094, 0.092, 0.287, 8, -0.144, 0, 0, 'x');
@@ -377,6 +423,9 @@ function control() {
 export class YardFight {
   readonly group = new THREE.Group();
   private readonly ink = paint();
+  private readonly scene: THREE.Scene;
+  private lid?: THREE.Object3D;
+  private readonly doors: THREE.Mesh[];
   private readonly arm: THREE.Mesh;
   private readonly trolley: THREE.Mesh;
   private readonly block: THREE.Mesh;
@@ -390,6 +439,11 @@ export class YardFight {
   }
 
   constructor(scene: THREE.Scene, phone: boolean) {
+    this.scene = scene;
+    const bridge = new Geo();
+    footbridge(bridge);
+    this.part(bridge, 'Maintenance footbridge');
+    this.doors = SERVICE_DOORS.map(({x,y,z}) => this.part(gate(), 'Footbridge shutter', x, y - YARD.ground + 2.84, z));
     const body = new Geo();
     cabin(body, phone);
     dispatch(body);
@@ -409,6 +463,8 @@ export class YardFight {
     this.arm = this.part(control(), 'Dispatch handle', 71.97, 1.222, 45.238);
     legends(this.group, [
       ['屋頂通道', 'Roof walk', 89.69, 4.49, 32.799, 2.21, 0, 'gold'],
+      ['維修天橋', 'Maintenance', 58, 9.378, 17.173, 3.027, Math.PI, 'jade'],
+      ['維修天橋', 'Maintenance', 58, 3.378, 34.609, 3.027, 0, 'jade'],
       ['穿樓站', 'Through-Tower Station', 77, 11.081, 39.762, 5.88, 0, 'wine'],
       ['載重五噸', '5 tonne limit', 77, 11.081, 37.003, 5.9, Math.PI, 'gold'],
       ['大堂', 'Concourse', 62.362, 4.682, 39, 3.91, Math.PI / 2, 'jade'],
@@ -423,10 +479,14 @@ export class YardFight {
     scene.add(this.group);
   }
 
-  update(eye: Vec, seconds: number, active = false, dispatched = false) {
+  update(eye: Vec, seconds: number, active = false, dispatched = false, open = false, seat = false) {
+    if (seat && !this.lid) this.lid = this.scene.getObjectByName('Rear inspection hatch');
+    if (this.lid) this.lid.rotation.z = seat ? -1.12 : 0;
     this.group.visible = Math.hypot(eye.x - 77, eye.y - SQUARE_Y - 11, eye.z - 40) < 91;
     if (!this.group.visible) return;
     this.ink.active.value = active ? 1.27 + 0.83 * Math.sin(seconds * 7.75) : dispatched ? 0.032 : 0.43;
+    this.ink.unlocked.value = open ? 1 : 0;
+    for (const door of this.doors) door.scale.y = open ? 0.032 : 1;
     this.ink.sent.value = dispatched ? 1.05 : 0;
     // Driven from one phase so a swinging load trails the acceleration.
     const phase = seconds * 0.29, swing = Math.sin(phase);
