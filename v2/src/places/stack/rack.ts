@@ -3,7 +3,8 @@
 import type { Mover } from '../../actors/mover';
 import type { Anchor } from '../../core/hook';
 import type { Ride, RideSpec } from '../../core/rides';
-import { SQUARE_Y } from '../../ground/atlas';
+import { SQUARE_Y, world } from '../../ground/atlas';
+import { awning, line, pendant, supper, tree, X, Z } from './streets';
 import type { Build, P3 } from '../build';
 
 export const RACK = {
@@ -69,9 +70,46 @@ export function rackHook(hero: Mover, ride: Ride): Anchor {
   return hold;
 }
 
+// Two elevated fighting positions. Both have a three-metre-deep
+// landing and a usable passage underneath. The front faces the fight.
+export const LOFTS = [
+  { id: 'yard-deck', x: -81.6, y: 0, z: -54.22, top: 4, reach: 1 },
+  { id: 'pigeon-loft', x: -82.5, y: 14, z: -23.77, top: 17, reach: -1 },
+] as const;
+
+export const FREIGHT = [
+  [-90.58, 0, -54.45, 2], [-89.27, 0, -54.43, 1],
+  [-90.61, 0, -38.78, 1], [-77.17, 0, -54.82, 2],
+  [-75.78, 0, -54.79, 1], [-89.04, 14, -23.76, 2],
+  [-87.75, 14, -23.79, 1], [-73.25, 14, -23.22, 1],
+] as const;
+
 export function goodsYard(b: Build) {
   // Real guards keep a walking player out of both moving mechanisms.
   b.box('metal', [-92, -90.96], [SQUARE_Y, SQUARE_Y + 3.6], [-42.95, -39.05], { ghost: true });
   b.box('metal', [-76.08, -74.42], [SQUARE_Y, SQUARE_Y + 20.67], [-48.51, -46.79], { ghost: true });
+  b.box('wood', [-91.99, -91.63], [SQUARE_Y, SQUARE_Y + 3.14], [-47.53, -43.47], { ghost: true });
+  for (const { id, x, z, y, top, reach } of LOFTS) {
+    b.box('wood', [x - 4.16, x + 4.16], [SQUARE_Y + top - 0.26, SQUARE_Y + top], [z - 1.57, z + 1.57], { ghost: true });
+    for (const d of [-1, 1]) for (const t of [-1, 1]) {
+      const px = x + d * 3.94, pz = z + t * 1.39;
+      b.box('metal', [px - 0.092, px + 0.092], [SQUARE_Y + y, SQUARE_Y + top], [pz - 0.092, pz + 0.092], { ghost: true });
+    }
+    b.hook(id, world([x, top + 0.19, z + reach * 1.75]), world([x, top, z + reach * 0.13]));
+    pendant(b, [x + 2.8, top - 0.25, z], 'amber', 0.3, 10, 3.8);
+  }
+  for (const [x, y, z, n] of FREIGHT) b.box('wood', [x - 0.62, x + 0.62], [SQUARE_Y + y, SQUARE_Y + y + n * 0.96],
+    [z - 0.59, z + 0.59], { ghost: true });
+  // The foot of the kick-down ladder and both lower doors stay clear.
+  awning(b, Z(-91.87, 1), -45.51, 3.74, 4.36, 0, 1.03);
+  pendant(b, [-91.06, 3.5, -47.03], 'amber', 0.36, 14, 4.5);
+  line(b, [-90.8, 9.4, -54.61], [-74.33, 9.4, -54.62], 9);
+  b.box('wood', [-85.84, -79.16], [SQUARE_Y + 14, SQUARE_Y + 16.53], [-23.38, -22.3], { ghost: true });
+  awning(b, X(-22.23, -1), -82.5, 20.43, 8.27, 1, 2.4);
+  tree(b, -74.46, 14, -25.66, 4.5);
+  supper(b, -77.01, 14, -23.73, 0.58);
+  // Don't occupy the radio porch on the west wall.
+  b.pot(-89.19, SQUARE_Y + 14, -29.43, 1.19);
+  b.pot(-89.21, SQUARE_Y + 14, -28.46, 0.87);
   b.hook('rack-landing', [-79.3, SQUARE_Y + 14.22, -38.36], [-79.3, SQUARE_Y + 14, -36.8]);
 }

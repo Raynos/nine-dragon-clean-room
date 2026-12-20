@@ -5,6 +5,8 @@ import type { Ride } from '../core/rides';
 import { SQUARE_Y } from '../ground/atlas';
 import { Geo, S, V3 } from '../look/geo';
 import { RACK } from '../places/stack/rack';
+import { legends } from './plates';
+import { yard } from './yard';
 import { AMBER, BOTH, CIRCLE, JADE, LINEN, OXIDE, STEEL, TIMBER, workshopMetal } from './hoist';
 
 const INK = 0x21292b, BRASS = 0xc48b4a, IRON = 0x667172;
@@ -69,6 +71,10 @@ function chain(g: Geo) {
     for (let i = 0; i <= 6; i++) g.hex(BRASS).box(0.103, 0.08, 0.065, 1.48 * d, 0.41 + i * 0.39, 0.39);
   }
   g.hex(AMBER).cyl(0.45, 0.45, 0.19, 12, 0, 5.55, 0.34, 'z');
+  g.hex(INK).cyl(0.354, 0.354, 0.055, 12, 0, 5.55, 0.53, 'z');
+  g.hex(BRASS).cyl(0.129, 0.129, 0.161, 8, 0, 5.55, 0.56, 'z');
+  for (let j = 0; j < 8; j++) g.at(0, 5.55, 0.586, 0, 0, j * CIRCLE / 8).hex(IRON)
+    .box(0.071, 0.38, 0.044, 0, 0.199, 0).pop();
   g.surf(S.emissive).color(2.31, 1.38, 0.61).box(2.67, 0.11, 0.08, 0, 3.34, 0.414).surf(S.concrete);
   // Transfer belt folds around the walls, over both yard doors.
   g.pop();
@@ -140,6 +146,16 @@ export class Rack {
     const fixed = new Geo();
     gantry(fixed); chain(fixed); grips(fixed);
     add(fixed, 'Cable derrick');
+    const props = new Geo();
+    yard(props, phone);
+    add(props, 'Pigeon loft and packing cases');
+    legends(this.group, [
+      ['天台飛鴿', 'Pigeon Roofs', -82.5, 18.78, -22.556, 3.63, Math.PI, 'jade'],
+      ['天台競賽', 'Roof race', -91.619, 2.63, -45.5, 2.41, Math.PI / 2, 'gold'],
+      ['練習', 'Practice', -91.622, 1.81, -44.57, 1.57, Math.PI / 2, 'jade'],
+      ['計時', 'Timed', -91.622, 1.81, -46.43, 1.57, Math.PI / 2, 'wine'],
+      ['洗衣架', 'Laundry rack', -91.453, 2.989, -41, 1.73, Math.PI / 2, 'ink'],
+    ]);
     this.weight = add(ballast(), 'Counterweight', REEL.x, 0, REEL.z);
     this.drive = add(wheel(phone), 'Crank', -91.19, 1.49, -41);
     this.drive.rotation.order = 'YXZ';
