@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T20:42:10.990987+00:00",
+  "updated": "2026-12-20T20:44:53.802936+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -412,10 +412,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/through-tower-station",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-platform-canopy-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/through-tower-station"
+      ]
     },
     {
       "id": "through-tower-station.ticket-window",
@@ -8863,10 +8866,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "audit related native kit; remaster or extend; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/repair-workshop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-harbour-h57-finished-receiver",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/repair-workshop"
+      ]
     },
     {
       "id": "workshop-service.radio-speaker-grille",
@@ -13376,10 +13382,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct original authored modular prototype",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/corner-blocks",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wing-kee-corner-retail-v2",
       "preview": null,
-      "acceptance": "Metric reusable source, evidence, LOD, no integration/collision claim."
+      "acceptance": "Metric reusable source, evidence, LOD, no integration/collision claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/corner-blocks"
+      ]
     },
     {
       "id": "corner-blocks.bowed-ceramic-tower-corner",
@@ -26880,6 +26889,44 @@
   ],
   "packs": [
     {
+      "name": "Harbour H-57 · finished analog radio V2",
+      "desc": "One existing chassis target adds a true finished variant without discarding the prior open service tray. Recessed glass/printed scale, rotating tuning knobs/pointer, 262 tested open grille controls and four modeled terminals; actual near and reduced mid GLBs. Native 1m and existing-room 5m swap-in proof, no game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-harbour-h57-finished-receiver",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-harbour-h57-finished-receiver-1.webp",
+      "morePreviews": [
+        "previews/ultra-harbour-h57-finished-receiver-2.webp"
+      ]
+    },
+    {
+      "name": "Wing Kee · clock-repair chamfer storefront V2",
+      "desc": "One existing chamfer corner frontage redesigned with two stocked watch windows, actual recessed 570mm angled entry, physically open vestibule, split-height fascia and projecting clock, layered glazing and 2.085m shop depth. Two near/mid GLBs, V1 mating planes and 3.20m height preserved. Native player-eye photos, integration not tested.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wing-kee-corner-retail-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-wing-kee-corner-retail-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-wing-kee-corner-retail-v2-2.webp"
+      ]
+    },
+    {
+      "name": "Through-Tower Platform 04 · structural canopy V2",
+      "desc": "Existing overhead canopy reconstructed with dimensional C-section beams, triangular braces, four matching mount seats, overlapping corrugated sheets, actual gutter and three twin-tube fixtures; original bilingual Platform 04 board. Two true near/mid GLBs, seven material batches, 24 native mount/roof probes across both tiers. Context only, no gameplay/structural certification.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-platform-canopy-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-through-tower-platform-canopy-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-through-tower-platform-canopy-v2-2.webp",
+        "previews/ultra-through-tower-platform-canopy-v2-3.webp",
+        "previews/ultra-through-tower-platform-canopy-v2-4.webp"
+      ]
+    },
+    {
       "name": "Dragon Gate · East Gate civic map board V2",
       "desc": "One existing map board remastered: dimensional original two-sided bilingual wayfinding with four illustrated gates, district orientation, 260m square, monorail rise, seven-stop height key and actual rear hardware. Two near/mid GLBs, native reimport and deterministic rebuild. Mapping is an authored visual asset, not gameplay navigation.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dragon-gate-east-survey-v2",
@@ -26890,7 +26937,8 @@
       "morePreviews": [
         "previews/ultra-dragon-gate-east-survey-v2-2.webp",
         "previews/ultra-dragon-gate-east-survey-v2-3.webp",
-        "previews/ultra-dragon-gate-east-survey-v2-4.webp"
+        "previews/ultra-dragon-gate-east-survey-v2-4.webp",
+        "previews/ultra-dragon-gate-east-survey-v2-5.webp"
       ]
     },
     {
@@ -26916,7 +26964,9 @@
       "preview": "previews/ultra-taiping-civic-lift-v2-1.webp",
       "morePreviews": [
         "previews/ultra-taiping-civic-lift-v2-2.webp",
-        "previews/ultra-taiping-civic-lift-v2-3.webp"
+        "previews/ultra-taiping-civic-lift-v2-3.webp",
+        "previews/ultra-taiping-civic-lift-v2-4.webp",
+        "previews/ultra-taiping-civic-lift-v2-5.webp"
       ]
     },
     {
@@ -26930,7 +26980,8 @@
       "morePreviews": [
         "previews/ultra-azure-ribbon-carriage-windows-v2-2.webp",
         "previews/ultra-azure-ribbon-carriage-windows-v2-3.webp",
-        "previews/ultra-azure-ribbon-carriage-windows-v2-4.webp"
+        "previews/ultra-azure-ribbon-carriage-windows-v2-4.webp",
+        "previews/ultra-azure-ribbon-carriage-windows-v2-5.webp"
       ]
     },
     {
@@ -26942,7 +26993,8 @@
       "actualGLBCount": 6,
       "preview": "previews/ultra-deep-shop-rain-glass-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-deep-shop-rain-glass-v2-2.webp"
+        "previews/ultra-deep-shop-rain-glass-v2-2.webp",
+        "previews/ultra-deep-shop-rain-glass-v2-3.webp"
       ]
     },
     {
