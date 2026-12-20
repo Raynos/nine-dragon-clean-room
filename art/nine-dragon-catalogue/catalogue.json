@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T22:27:18.314370+00:00",
+  "updated": "2026-12-20T22:28:06.088259+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -19173,10 +19173,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/bathhouse-materials",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-twin-swallow-washstand-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/bathhouse-materials"
+      ]
     },
     {
       "id": "ultra-fort-guardian.sculpted-eastern-terrace-stone-guardian",
@@ -27120,6 +27123,16 @@
   ],
   "packs": [
     {
+      "name": "Twin Swallow · two-basin ceramic washstand V2",
+      "desc": "Existing bathhouse fixture remastered in its real original placement (9,584 old triangles replaced; 14,422 original room triangles preserved). Milled terrazzo deck, deeper rolled-glaze ceramic wells, genuine drain windows (12 ray-confirmed), bridge mixers and support brackets; both old and new have hollow basins. 45,162/20,130 tris, 21 primitives, 3 embedded original maps; byte-identical rebuild, clean Khronos validation. Actual old-room native photographs, not game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-twin-swallow-washstand-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-twin-swallow-washstand-v2-1.webp",
+      "morePreviews": []
+    },
+    {
       "name": "King Post · canted parcel office V2",
       "desc": "Existing canted corner rebuilt around actual angled footprint and two-step threshold. Maintains bounds, 100/100 native tread heights, 63/63 nose profiles, 8/8 post feet. Original blocks 49 doorway rays; new 49/49 clear into 1.94m deep actual vestibule with floor and twelve genuinely slotted letterboxes. Parcel shelves and open service window. Near 18,360 / mid 8,264 triangles, 43 draws each; byte-identical rebuild, Khronos zero issues. Standalone architecture, not game navigation.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-king-post-parcel-nook-v2",
@@ -27128,7 +27141,8 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-king-post-parcel-nook-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-king-post-parcel-nook-v2-2.webp"
+        "previews/ultra-king-post-parcel-nook-v2-2.webp",
+        "previews/ultra-king-post-parcel-nook-v2-3.webp"
       ]
     },
     {
@@ -27139,7 +27153,9 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-rainfold-stair-headhouse-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-rainfold-stair-headhouse-v2-2.webp"
+      ]
     },
     {
       "name": "Pomegranate Court · masonry arcade connector V2",
@@ -27151,7 +27167,9 @@
       "preview": "previews/ultra-pomegranate-court-arcade-v2-1.webp",
       "morePreviews": [
         "previews/ultra-pomegranate-court-arcade-v2-2.webp",
-        "previews/ultra-pomegranate-court-arcade-v2-3.webp"
+        "previews/ultra-pomegranate-court-arcade-v2-3.webp",
+        "previews/ultra-pomegranate-court-arcade-v2-4.webp",
+        "previews/ultra-pomegranate-court-arcade-v2-5.webp"
       ]
     },
     {
