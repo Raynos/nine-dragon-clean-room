@@ -10,6 +10,7 @@ import { metalwork } from '../cityscape/fixtures';
 import { Geo } from '../look/geo';
 import { CART, HATCH, type Task } from '../look/worktop';
 import { carriedBy, givesWay } from './clearing';
+import { Stitch } from './silk-work';
 import { GRIP, instrument } from './instruments';
 
 type P = readonly [number, number, number];
@@ -228,8 +229,12 @@ export class Workshops {
   readonly group = new T.Group();
   private readonly benches = new Map<string, Bench>();
   private time = 0;
+  get seconds() { return this.time; }
+  readonly machine: Stitch;
   constructor(phone = false) {
     const mat = givesWay(new T.MeshStandardNodeMaterial({ vertexColors: true, roughness: 0.68 }), 'body');
+    this.machine = new Stitch(mat);
+    this.group.add(this.machine.group);
     for (const [i, { id, key, base }] of WORKERS.entries()) {
       const root = new T.Group(),
         tool = metalwork(instrument(id), mat);
@@ -248,6 +253,7 @@ export class Workshops {
 
   begin(dt: number) {
     this.time += dt;
+    this.machine.group.visible = false;
     for (const b of this.benches.values()) b.root.visible = b.worn.visible = false;
   }
   station(key: string) {

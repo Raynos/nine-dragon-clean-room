@@ -2,6 +2,8 @@ import { Vector3 } from 'three';
 import { expect, it } from 'vitest';
 import { create } from '../../src/hero/hero';
 import type { HeroState } from '../../src/hero/state';
+import { atWork, TAILORS } from '../../src/places/stack/market';
+import { feedCloth } from '../../src/town/silk-work';
 import { STALLS } from '../../src/places/stack/counters';
 import { COVERED_ROAD } from '../../src/look/street-plan';
 import { GRIP } from '../../src/town/instruments';
@@ -73,4 +75,54 @@ it.each(['npc', 'npcPhone'] as const)('stays in contact with the bench across fu
     expect(shift.worn.geometry.index!.count / 3, id).toBeLessThan(1200);
   }
   expect(WORKERS).toHaveLength(11);
+});
+
+it.each(['npc', 'npcPhone'] as const)('feeds a seam and measures a length on both sides of Cloth Way on %s', tier => {
+  for (const t of TAILORS) {
+    const { sex, age, seed } = LOOKS[t.who === 'girl' ? 'shop' : 'bun'];
+    const actor = create({ sex, age }, seed, tier);
+    const [x,y,z] = atWork(t);
+    const state: HeroState = {
+      pos:{x,y,z}, facing:t.side*Math.PI/2, vel:{x:0,y:0,z:0}, grounded:true, mode:'move',
+    };
+    const at = new Vector3(), target = new Vector3(), last = new Vector3();
+    let error = 0, travel = 0, step = 0;
+    for (let i = 0; i <= 144; i++) {
+      feedCloth(t,state,i/24);
+      actor.update(1/24,state);
+      actor.group.updateMatrixWorld(true);
+      const { left, right } = state.contact!;
+      const l = actor.sockets.gripL.getWorldPosition(at).distanceTo(target.copy(left!));
+      const r = actor.sockets.gripR.getWorldPosition(at).distanceTo(target.copy(right!));
+      error = Math.max(l,r,error);
+      if (i) {
+        travel += at.distanceTo(last);
+        step = Math.max(step, at.distanceTo(last));
+      }
+      last.copy(at);
+    }
+    expect(error, t.work).toBeLessThan(.008);
+    expect(step,t.work).toBeLessThan(.04);
+    expect(travel,t.work).toBeGreaterThan(.3);
+  }
+});
+
+it('drives the needle to the cloth, clear of the case, and parks high between passes', () => {
+  const set = new Workshops(), { machine } = set;
+  const [wheel, needle] = machine.group.children;
+  machine.set(0);
+  const high = needle.position.y;
+  let low = high;
+  for (let i = 1; i <= 120; i++) {
+    const before = wheel.rotation.x;
+    machine.set(i/60);
+    low = Math.min(low,needle.position.y);
+    expect(wheel.rotation.x).toBeGreaterThanOrEqual(before);
+    if (i >= 72) {
+      expect(needle.position.y).toBeCloseTo(high);
+      expect(wheel.rotation.x).toBeCloseTo(8*Math.PI);
+    }
+  }
+  expect(low).toBeCloseTo(.048,3);
+  expect(high-low).toBeCloseTo(.052,3);
 });

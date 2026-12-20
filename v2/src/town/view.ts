@@ -3,6 +3,7 @@
 // quests' own people come first and keep a body of their own. What a body is made of comes from a worker (tailoring.ts).
 import * as THREE from 'three/webgpu';
 import { givesWay } from './clearing';
+import { CUTTERS, feedCloth } from './silk-work';
 import { Workshops } from './service';
 import { AlleyCats } from './animals/cats';
 import type { Street } from './animals/footing';
@@ -263,7 +264,7 @@ export class TownView {
     // A customer at the counter needs the operator's actual hands. On a
     // phone the other person in the queue may share their only adult rig.
     const serving = (f: Figure, far: number) => far < ANY && (f.job === 'sell' || f.job === 'cook') &&
-      this.workshops.station(f.key) && yoursAt && gap(f.pos, yoursAt) < 4 && this.inSight(f.pos, 2) ? 12 : 0;
+      (this.workshops.station(f.key) || CUTTERS.has(f.key)) && yoursAt && gap(f.pos, yoursAt) < 4 && this.inSight(f.pos, 2) ? 12 : 0;
     const all: One[] = yours.map((f) => {
       const far = gap(f.pos, eye);
       return { f, ...this.is(f, true, null), ours: !!f.plain, near: f.plain ? far - KEEP - serving(f, far) : -1000 + far, far };
@@ -277,6 +278,13 @@ export class TownView {
         look: target ?? a.look, gaze: target,
         ...(speaks && { face: talk.face, talk: talk.loud, speak: 1 }), ...(s && !speaks && talk.party.includes(a) && { listen: 1 }),
       };
+      // The wheel belongs to the bench. It stays on the spindle even
+      // when its operator is startled or swaps to a distant figure.
+      if (CUTTERS.get(key)?.work === 'sewing') {
+        const machine = this.workshops.machine;
+        machine.group.visible = true;
+        if (a.job === 'sell' && !f.stare) machine.set(this.workshops.seconds);
+      }
       all.push({ f, ...this.is(f, false, a), ours: true, far, near: far - serving(f, far) - (has.has(key) ? KEEP : 0) - (speaks ? 8 : target ? 5 : 0) + (this.inSight(a.pos, 2) ? 0 : 12) });
     }
     all.sort((a, b) => a.near - b.near);
@@ -394,6 +402,7 @@ export class TownView {
   private move(b: Body, s: Shown, f: Figure, dt: number, far: number, sight: boolean, customer?: Vec | null): void {
     const { st } = b, { group } = b.hero, riding = rides(f.job), walks = f.pace > 0.2 && b.age > 1 && !riding, every = !sight ? 12 : far > THIRD ? 3 : far > HALF ? 2 : 1;
     const station = this.workshops.station(f.key);
+    const tailor = f.job === 'sell' && !f.stare && !f.contact && f.pace < .05 && CUTTERS.get(f.key);
     if (station) this.workshops.wear(station, b.hero, sight && b.age > 0);
     const bench = (f.job === 'sell' || f.job === 'cook') && !f.stare && !f.contact && f.pace < .05 && station;
     if (bench) bench.root.visible = sight && b.age > 0;
@@ -414,6 +423,7 @@ export class TownView {
     st.down = f.down ?? null;
     st.contact = f.contact;
     if (bench) { b.job = null; this.workshops.move(bench, st, customer); }
+    if (tailor) { b.job = null; feedCloth(tailor, st, this.workshops.seconds); }
     b.update(Math.min(0.1, b.due), far < 14);
     b.due = 0;
   }

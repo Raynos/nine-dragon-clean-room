@@ -34,6 +34,12 @@ export const TAILORS = [
   { side: -1, row: 1, who: 'girl', work: 'sewing' },
   { side: 1, row: 3, who: 'auntie', work: 'cutting' },
 ] as const;
+export type Tailor = typeof TAILORS[number];
+export const cutterKey = ({row}: Tailor) => 'silk-cutter-' + row;
+export function atWork(t: Tailor) {
+  const z = BOLTS[t.row] - t.side * (t.work === 'sewing' ? .176 : 0);
+  return world([-88 + t.side * 2.24, clothY(z), z]);
+}
 export const POSTS = [
   ...Array.from({ length: 6 }, (_, i) => [-94.532 + 6.437 * i, 11.313, 3.884]),
   ...[-92.13, -84.01, -70.89, -58.31].map(x => [x, 19.71, 4.197]),

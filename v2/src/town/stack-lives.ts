@@ -1,5 +1,5 @@
 import { DISTRICTS, ORDER, legs, onFloor, point, world, type District } from '../ground/atlas';
-import { BOLTS, clothY, TAILORS } from '../places/stack/market';
+import { atWork, BOLTS, clothY, cutterKey, TAILORS } from '../places/stack/market';
 import { STREET } from '../ground/stack';
 import { PLATFORMS } from '../ground/stack-rail';
 import type { At, LifeSpot, LifeWay, PlaceLife } from './spots';
@@ -146,8 +146,8 @@ function lives(d: District): PlaceLife {
     // Leave the centre to the yokes and the last bend to Han's shutter.
     const along = (x:number, z:number) => world([x, clothY(z), z]);
     const rack = (side:number, row:number, shift = 0) => along(-88 + side * 2.08, BOLTS[row] + shift);
-    for (const { side, row, who } of TAILORS) {
-      stop('silk-cutter-' + row, along(-88+side*2.24, BOLTS[row]), 'sell', side * Math.PI/2, {who, group:'silk-' + row});
+    for (const t of TAILORS) {
+      stop(cutterKey(t), atWork(t), 'sell', t.side * Math.PI/2, {who:t.who, group:'silk-' + t.row});
     }
     // Three trips from a favoured bolt to a second colour and back via a
     // different rack. A shopper can be away when the Courier doubles back.

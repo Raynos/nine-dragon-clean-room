@@ -14,14 +14,10 @@ function lockstitch(g: Geo, phone: boolean) {
   g.hex(BLACK).box(.79,.04,.34, .048,.023).box(.167,.353,.218, .258,.218);
   g.box(.624,.121,.193, .023,.375).box(.148,.214,.178, -.239,.313);
   g.hex(BRASS).box(.623,.018,.201, .02,.41).box(.77,.008,.345, .05,.032);
-  g.hex(CHROME).cyl(.014,.014,.164,6, -.242,.053,.032);
+  g.hex(CHROME).cyl(.017,.017,.075,6, -.242,.144,.032);
   g.box(.064,.013,.065, -.242,.061,.047);
   g.hex(STEEL).cyl(.032,.032,.19,8,.303,.345,0,'x');
   g.hex(BLACK).tube(loop(a=>V3(.422,.345+.15*Math.cos(a),.15*Math.sin(a)),phone?10:16),.019,5);
-  for (let i = 0; i < 3; i++) {
-    const y=.15*Math.cos(Math.PI*i/3), z=.15*Math.sin(Math.PI*i/3);
-    g.hex(BRASS).tube([V3(.422,.345-y,-z), V3(.422,.345+y,z)],.009,4);
-  }
   g.hex(BRASS).cyl(.009,.009,.151,5,.194,.424,0);
   g.hex(OXIDE).cyl(.047,.047,.108,8,.194,.442,0);
   g.hex(LINEN).tube([V3(.157,.523,.019), V3(-.23,.473,.034), V3(-.238,.35,.105), V3(-.24,.061,.061)],.0029,3);
@@ -57,7 +53,7 @@ export function sewingTable(g: Geo, work: typeof TAILORS[number]['work'], phone:
     const fold = .013 * Math.sin(21*u) + .011*Math.sin(32*u + 3*v);
     const bend = Math.min(1,Math.max(0, (v-.5)*5));
     const drop = Math.max(0, v-.7);
-    p.set(x + width * (u-.5), .925 - .06 * (1-Math.cos(bend*Math.PI/2))
+    p.set(x + width * (u-.5), .925 + (sewing ? .041 : 0) * (1-bend) - .06 * (1-Math.cos(bend*Math.PI/2))
       - (1.51 + .14*Math.sin(13*u))*drop + fold*.16, .098 + Math.min(v,.5)*1.104
         + .066*Math.sin(bend*Math.PI/2) + fold*bend);
   },width,1,true);

@@ -50,7 +50,7 @@ it('keeps Cloth Way active between Gate Hall and the steps and clear at Han’s 
     const {spot} = cutter.stops[0];
     expect(spot.job).toBe('sell');
     expect(Math.sin(spot.face)).toBe(side);
-    expect(spot.z).toBe(BOLTS[row]);
+    expect(Math.abs(spot.z - BOLTS[row])).toBeLessThan(.2);
     expect(cutter.walks).toHaveLength(0);
   }
   const buyers = street.filter(r => r.id.includes('-buyer-'));
