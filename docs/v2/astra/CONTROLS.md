@@ -29,6 +29,22 @@ The first laundry route tells the player to use the green ring when the rack sta
 
 An emulated phone walked from the Goods Yard save point to the crank, raised the rack by touch, hooked it, cut the line and tapped the same marked ring again. The trusted second tap arrived 0.133 s before the end of recovery. The Courier caught the line without another tap and landed on the rack while it was moving at 7.05 m/s. The focused 26-test run covers four points on the rising rack, its ordinary route and ladder, the Switch House, and train-roof recovery.
 
+## Tower Yard
+
+The approach to Pang exposed two separate problems. Walking within earshot of Pang let a question about the Night Porter take priority over showing him a ticket. The campaign could stall there. An active conversation now has priority as you approach. The Station test walks in from outside talking range and checks that the optional question returns. Both chapter routes reached the finale after this fix.
+
+The camera could also turn a straight walking input away from the stairs when a roof pressed the lens forward. Walking the same stair up to the platform and straight back now returns within 3 cm of the starting lateral coordinate. The camera can still pivot at rest. While sorting, the three loading bays stay in the same order. The parcel now rides the weighing lift, with an unobstructed view of the loading lamps and the coach’s words.
+
+A browser probe on `b751344e` placed the Courier at the desk, used ordinary movement and interaction to load all three parcels and checked the timed result. Each run earned the 17 coins and Cinnabar luggage cord. The last two rows used Chrome touch events on a Mac.
+
+| Layout | Input | Record | Frames with two or more prompts | Overlaps |
+|---|---|---:|---:|---:|
+| 1320×780 | Keys | 14.22 s | 501 | 0 |
+| 402×874 | Touch, portrait | 14.22 s | 494 | 0 |
+| 844×390 | Touch, landscape | 14.23 s | 486 | 0 |
+
+The overlap check counts intersections greater than one pixel on both axes between the bark, action, note, banner, hint and direction prompt. These times use the loading windows directly. A first-time player will need time to read the signs and find a bay. The [three-parcel exercise](https://nine-dragon-field-notes.raynos.chatgpt.site/#freight) uses the actual frames at the register.
+
 ## Reproduce
 
 Use the save exporter and frozen production build from the [save audit](STABILITY.md). Run the control probe against the completed open-gates save export with Playwright and local Chrome. Each fixture opens a fresh browser and uses the real Continue button.

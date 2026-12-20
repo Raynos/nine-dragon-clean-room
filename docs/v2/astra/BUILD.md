@@ -10,11 +10,11 @@
 
 | Plan | Build estimate | Available today | Open work |
 |---|---:|---|---|
-| [Levels 1–6](LEVELS-1-6.md) | 87% | Six districts, eight missions, three major bosses, both endings and return play. Story XP covers the full chapter. | First human run from a clean save. Check interruptions, pacing, late fights, touch readability and the desire to return. |
+| [Levels 1–6](LEVELS-1-6.md) | 89% | Six districts, eight missions, three major bosses, both endings and return play. Story XP covers the full chapter. | First human run from a clean save. Check interruptions, pacing, late fights, touch readability and the desire to return. |
 | [City megabuild](CITY-MEGABUILD.md) | 25% | A vertical section of all 31 districts with 25 planned crossings. Six districts have active quest content. | Keep levels 7–20 gated until Jake has played the slice. The other 25 districts need authored routes, inhabitants and encounters. |
-| [Graphics Maxx](GRAPHICS-MAXX.md) | 60% | Occupied shopfronts, train interiors, changing street light, rain and shelter, case contact, resident faces, and desktop and phone camera work. | Specialist art outside the Square, peak cost, motion under load, physical phone checks and a fresh independent visual review. |
+| [Graphics Maxx](GRAPHICS-MAXX.md) | 62% | Occupied shopfronts, train interiors, changing street light, rain and shelter, case contact, resident faces, and desktop and phone camera work. | Specialist art outside the Square, peak cost, motion under load, physical phone checks and a fresh independent visual review. |
 
-The estimates describe production effort. The hard counts come from the build and its checks. Six of 31 districts are playable. No PS5 comparison, independent score or hardware pass is implied.
+These are estimates of production work. The latest changes cover the parcel register, unfinished hunts, Flood Archive return runs, station camera and two shop interiors. The hard counts come from the build and its checks. Six of 31 districts are playable. No PS5 comparison, independent score or hardware pass is implied.
 
 The story budget is about an hour with room to listen and look around. The [continuous controller run](PHYSICS.md) reached the end in 26 minutes 30 seconds of game time. It knew the route. Judge the length from a new player’s run before changing payouts, inserting fights or shortening conversations.
 
@@ -35,6 +35,18 @@ From the fish stalls, follow the stair under the gold fish. Two tailors work on 
 The [journal](https://nine-dragon-field-notes.raynos.chatgpt.site/#cloth-way) has the same view before and after. The [round trip](PERFORMANCE.md#cloth-way) measures what the crowd and stitching cost in play.
 
 ![The tailor guides a new length of teal fabric through the machine.](photos/needle.jpg)
+
+## Three parcels and a pair of shoes
+
+At Through-Tower Station, show Pang the ticket. Come back to ask about the Night Porter. If you want a break from fighting, look at the scales in Tower Yard. Each parcel has a shape and a colour. Two cars almost match. When you see the right car, walk up to its bay and wait for the loading light. Practice is free. Beat 42 seconds at the other desk for 17 coins and a luggage cord.
+
+![The scales hold an amber triangle. Two cars have a load light, but only one matches the parcel.](photos/dispatch.jpg)
+
+[Sort three parcels in the journal](https://nine-dragon-field-notes.raynos.chatgpt.site/#freight) or [check the measured run](CONTROLS.md#tower-yard). The journal keeps the clock stopped so you can study the windows.
+
+At Eighteen Steps, turn around behind the shoe counter. Look past the handwheel to the street. A customer should be able to see the two boots Fei is working on. Take the first flight down and look back for the barber’s rotating pole. [Compare the previous shopfronts](https://nine-dragon-field-notes.raynos.chatgpt.site/#shoemaker).
+
+![A view across Fei’s worktop to the lane, between the boot lasts and handwheel.](photos/fei.webp)
 
 ## What to listen and look for
 
@@ -58,6 +70,8 @@ The speech package has 823 scripted lines with two recorded takes each and timin
 **Keep the blind review separate.** For an unaided playthrough send the game link alone. Ask afterwards where the player first chose to go, which moment cost them the most time and which district they would revisit. Use the reports to investigate failures after they have played.
 
 ## Reproduce
+
+All 2,933 tests in 199 files passed on a clean archive of `7d270a06`. The harness found recordings for all 823 lines. This includes both automated chapter routes and the ticket regression at Pang’s counter.
 
 From the repository root, use the existing pnpm install and the following checks. Browser captures require Chrome and Playwright. The individual reports give the route, revision, viewport and limitations of each measurement.
 

@@ -47,3 +47,11 @@ Build `f7dec192` twice, changing only [meter.ts](../../../v2/src/look/meter.ts).
 ![Attack footprint, timed parry, jade trails and reply at the stairs](photos/parry.jpg)
 
 A staged cleaver attack on the actual street. The floor shape marks reach and direction, the moving stroke gives timing and the crossed trails acknowledge a precise parry. A normal block must remain visually distinct. The original portrait camera hid the opponent behind an orange cloth sign. The six shop aprons now leave the near camera path clear. The local `05-fx` sequence retains the failed frame and both timings. Run the [warning](../../../v2/tests/combat/warning.test.ts) and [impact](../../../v2/tests/render/parry.test.ts) tests together. A moving fight in a crowd and a player's unaided ability to read the cue remain playtest questions.
+
+### Eighteen Steps and the station roof
+
+At Fei’s bench the old shelf could fill the entire view. The opening now frames the street over the two lasts. The handwheel and the barber’s moving pole give the two trades different silhouettes. In a matched daytime set of ten views per tier, the number inside both exposure limits increased from 18 to 20 out of 20. The camera transforms matched across the two builds. The landing on the phone tier went from 251 draws and 1,011,028 triangles to 251 and 1,011,655. Both exceed the phone budget. Five of ten views still fell outside the dark-pixel limit with the tutorial showing.
+
+The station gained a reverse Train Street sign under the arched roof. A phone survey covered sixteen locations at six headings each. The Courier remained visible in 95 of the 96 views. Looking up beside dispatch still hid him in one. The number inside the light limits dropped from 81 to 79. Inspect the area in motion and retain the new direction cue while tuning the dark turns.
+
+[See the shoe bench and barber in the field notes](https://nine-dragon-field-notes.raynos.chatgpt.site/#shoemaker). These are screen captures from Chrome running on a Mac.
