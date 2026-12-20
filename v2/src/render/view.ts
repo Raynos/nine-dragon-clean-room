@@ -214,7 +214,7 @@ export class View {
   }
 
   /** draw the hero with their feet at `feet`, through `cam`, `k` of the way from the last tick to this one */
-  draw(hero: Mover, feet: Vec, cam: Lens, k: number): void {
+  draw(hero: Mover, feet: Vec, cam: Lens, k: number, beforeRender?: () => void): void {
     const then = new THREE.Quaternion(), lens = new THREE.Vector3();
     this.rides.rides.forEach((r, i) => {
       const line = this.lines[i];
@@ -268,6 +268,11 @@ export class View {
     c.rotation.set(cam.look.pitch, cam.look.yaw, cam.roll, 'YXZ');
     c.fov = cam.fov;
     c.updateProjectionMatrix();
+    if (beforeRender) {
+      // Cast visibility uses this frame’s lens, including the first frame after a cut.
+      c.updateMatrixWorld();
+      beforeRender();
+    }
     this.show();
   }
 }

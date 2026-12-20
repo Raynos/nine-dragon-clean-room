@@ -266,13 +266,14 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     look?.draw(now, cam.eye, hero.zip?.a ?? (still ? null : hero.hook));
     const lens = play?.eye(dt, innerWidth / innerHeight, k) ?? cam;
     skyline?.update(lens.eye, now / 1000);
-    view.draw(hero, feet, lens, k);
+    // onPose stages the speakers on the interpolated deck. Move everyone onto
+    // that deck before rendering, or the camera leads them by a frame at speed.
+    view.draw(hero, feet, lens, k, town ? () => town.draw(play?.paused ? 0 : dt, lens.eye, folk(k)) : undefined);
     play?.after(dt);
     sound.draw(dt, lens.eye, lens.look.yaw, stage === 'play' && !cover.up && !play?.paused && !stream.holds(hero.pos, hero.vel), play?.speaking());
     if (arm !== undefined) cam.arm = arm;
     drawTouch(hero.hook !== null, play?.thumbs());
     drawStops(rides);
-    town?.draw(play?.paused ? 0 : dt, lens.eye, folk(k));
     subs?.draw(dt);
     live?.(now);
     // the picture's size follows what the card can carry, from the last frames behind the title on
