@@ -125,3 +125,13 @@
   #screen .qi-board .moved span { animation: qi-land .18s ease-out; }
   @keyframes qi-land { from { transform: translateY(-1.7cqw) scale(1.1); } }
 }
+/* Keep the far palace and the action row together on short portrait screens. */
+@media (orientation:portrait) and (max-height:660px) and (max-width:640px) {
+  #screen.local .body.xiangqi { padding-top: 4px; padding-bottom: max(var(--safe-bottom),6px); }
+  #screen .qi-room { gap: 10px; }
+  #screen .qi-board { width: min(100%,max(224px,calc((100cqh - 233px)*.89))); }
+  #screen .body .qi-notes h3 { font-size: 23px; margin: 4px 0; }
+  #screen .body .qi-notes h4 { font-size: 15px; }
+  #screen .body .qi-notes p { font-size: 14px; line-height: 1.28; min-height: 3.84em; }
+  #screen .qi-actions { margin-top: 5px; }
+}

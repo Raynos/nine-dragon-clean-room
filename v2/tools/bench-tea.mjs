@@ -1,4 +1,4 @@
-// PLAYWRIGHT_MODULE=/path/to/playwright node v2/tools/bench-tea.mjs URL OUT [--portrait|--landscape]
+// PLAYWRIGHT_MODULE=/path/to/playwright node v2/tools/bench-tea.mjs URL OUT [--portrait|--landscape|--compact]
 // Place a fresh courier by each stop. Use real controls, then revisit the room from a saved game.
 import assert from 'node:assert/strict';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -6,9 +6,10 @@ import { createRequire } from 'node:module';
 import { join } from 'node:path';
 
 const [, , base, dir, layout = 'desktop'] = process.argv;
-const portrait = layout === '--portrait', phone = portrait || layout === '--landscape';
-if (!dir || (!phone && layout !== 'desktop')) throw Error('Expected URL OUT [--portrait|--landscape]');
-const viewport = portrait ? { width: 402, height: 874 } : phone ? { width: 844, height: 390 } : { width: 1320, height: 780 };
+const portrait = layout === '--portrait', compact = layout === '--compact';
+const phone = compact || portrait || layout === '--landscape';
+if (!dir || (!phone && layout !== 'desktop')) throw Error('Expected URL OUT [--portrait|--landscape|--compact]');
+const viewport = compact ? {width:320,height:568} : portrait ? { width: 402, height: 874 } : phone ? { width: 844, height: 390 } : { width: 1320, height: 780 };
 const url = new URL(base);
 url.search = '?city=1&stack=1&go=1&dev=0&intro=0&' + (phone ? 'tier=phone&gl=1&touch=1' : 'tier=desktop');
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE ?? 'playwright');
