@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T20:51:37.896915+00:00",
+  "updated": "2026-12-20T20:53:09.270991+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -772,10 +772,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-produce",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-forktail-kite-stall-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-produce"
+      ]
     },
     {
       "id": "west-market.tea-counter",
@@ -26898,6 +26901,19 @@
   ],
   "packs": [
     {
+      "name": "Forktail Kite & Line · West Market stall V2",
+      "desc": "One earlier stall remastered with actual bamboo canopy, sculpted original swallow and dragonfly silk kites, three separately wound open-spoked reels, thread lacing, brass bushes and a stocked workbench/folio. Two native near/mid GLBs; 16/18 spoke aperture rays plus all solid-rim controls each tier. Three actual native angles, no game interaction.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-forktail-kite-stall-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-forktail-kite-stall-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-forktail-kite-stall-v2-2.webp",
+        "previews/ultra-forktail-kite-stall-v2-3.webp"
+      ]
+    },
+    {
       "name": "Pearl Current · West Market ice counter V2",
       "desc": "One existing vendor counter remastered: two genuinely recessed rolled trays (65.43mm native depth), separate slender mackerel and deep-bodied golden pomfret models, 350/132 ice chips, original Chinese/English Pearl Current merchant sign and price tickets, indigo cloth and free scale pad. Two validated near/mid GLBs; actual native photos, no duplicated scale model or gameplay.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-current-ice-counter-v2",
@@ -26906,7 +26922,8 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-pearl-current-ice-counter-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-pearl-current-ice-counter-v2-2.webp"
+        "previews/ultra-pearl-current-ice-counter-v2-2.webp",
+        "previews/ultra-pearl-current-ice-counter-v2-3.webp"
       ]
     },
     {
