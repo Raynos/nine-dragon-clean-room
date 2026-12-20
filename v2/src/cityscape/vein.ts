@@ -2,6 +2,7 @@
 // street through the Warm Row gallery, the Works and the red main.
 import * as THREE from 'three/webgpu';
 import { streetSet } from '../look/ranges';
+import { PAVING_MIRROR } from '../look/paving';
 import type { Vec } from '../core/hook';
 import { SQUARE_Y as F } from '../ground/atlas';
 import { Geo, S, V3 } from '../look/geo';
@@ -206,6 +207,9 @@ export class Vein {
     pumpFrame(mains,phone);
     mainBridge(mains,phone);
     for(const g of [row,works,mains]) this.group.add(streetSet(g.build(),this.iron.m));
+    // Put the fixed pipes, gauge hand and working crank in the wet apron.
+    // Keep the warning graphics, steam and placards out of the reflected pass.
+    if (!phone) this.group.traverse(o => { if (o instanceof THREE.Mesh) o.layers.enable(PAVING_MIRROR); });
     this.vents = new Plumes(this.iron.m,noise,phone);
     this.controls = new Pressure(this.iron.m,phone);
     this.group.add(this.vents.group,this.controls.group);

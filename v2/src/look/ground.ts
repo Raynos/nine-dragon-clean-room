@@ -52,7 +52,7 @@ export function makeWetGround(ctx: LookCtx, y = 0, contacts?: Footprints): WetGr
   // sample against the courses so separate materials don't share a pattern.
   const grit = byOpen ? texture(weathering(), vec2(p.x.add(p.y.mul(0.56)), p.y.sub(p.x.mul(0.56))).mul(0.97).add(nA.rg.mul(0.19))) :
     texture(ctx.noise, vec2(p.x.add(p.y.mul(0.56)), p.y.sub(p.x.mul(0.56))).mul(6.83));
-  const contact = contacts ? texture(contacts.map, p.sub(vec2(contacts.origin.x, contacts.origin.y)).mul(vec2(contacts.scale.x, contacts.scale.y))).r : float(0);
+  const contact = contacts ? texture(contacts.map, p.sub(uniform(contacts.origin)).mul(uniform(contacts.scale))).r : float(0);
 
   // slabs: 0.9 x 0.6 m in running bond
   const sp = byOpen ? p.add(nC.rg.sub(0.5).mul(0.009)).add(grit.ra.sub(0.5).mul(0.005)) : p;

@@ -1,7 +1,7 @@
 // A contact shadow along the apron of a wall or the foot of a post survives
 // even when it is outside the reflection pass, the shadow map or the camera.
-// This covers only the common wet paving plane. Upper walks cast no second
-// contact on the road underneath.
+// Each level has its own contact field. Upper walks cast no second contact
+// on the road underneath.
 import * as T from 'three/webgpu';
 import type { PlaceInput } from './place';
 
@@ -9,6 +9,7 @@ export interface Footprints {
   map: T.DataTexture;
   origin: T.Vector2;
   scale: T.Vector2;
+  pages?: ReadonlyMap<number, { origin: T.Vector2; scale: T.Vector2 }>;
 }
 
 export function footprints(builds: readonly PlaceInput[], y: number): Footprints | undefined {
@@ -45,9 +46,47 @@ export function footprints(builds: readonly PlaceInput[], y: number): Footprints
       }
     }
   }
+  return { map: contactMap(data, w, h), origin: new T.Vector2(x0, z0), scale: new T.Vector2(rate / w, rate / h) };
+}
+
+function contactMap(data: Uint8Array, w: number, h: number): T.DataTexture {
   const map = new T.DataTexture(data, w, h, T.RedFormat, T.UnsignedByteType);
   map.name = 'Paving contact';
   map.minFilter = map.magFilter = T.LinearFilter;
   map.needsUpdate = true;
-  return { map, origin: new T.Vector2(x0, z0), scale: new T.Vector2(rate / w, rate / h) };
+  return map;
+}
+
+/** Keep the contact field for each level in a single texture. A metre of spare
+ * ground around each page protects the edge when sampled with linear filtering. */
+export function pavingContacts(builds: readonly PlaceInput[], home: number, levels: readonly number[]): Footprints | undefined {
+  const base = footprints(builds, home);
+  if (!base || !levels.length) return base;
+  const fields = new Map([[home, base]]);
+  let width = base.map.image.width, height = base.map.image.height;
+  for (const y of levels) {
+    if (fields.has(y)) continue;
+    const page = footprints(builds, y);
+    if (!page || height + page.map.image.height > 4096) continue;
+    width = Math.max(width, page.map.image.width);
+    height += page.map.image.height;
+    fields.set(y, page);
+  }
+  if (fields.size === 1) return base;
+  const pages = new Map<number, { origin: T.Vector2; scale: T.Vector2 }>();
+  const data = new Uint8Array(width * height);
+  let offset = 0;
+  for (const [y, field] of fields) {
+    const { width: w, height: h, data: src } = field.map.image;
+    if (!src) throw Error('Paving level has no contact pixels');
+    const origin = field.origin.clone(), scale = field.scale.clone();
+    origin.y -= offset / (scale.y * h);
+    scale.x *= w / width;
+    scale.y *= h / height;
+    pages.set(y, { origin, scale });
+    for (let row = 0; row < h; row++) data.set(src.subarray(row * w, (row + 1) * w), (row + offset) * width);
+    offset += h;
+  }
+  const { origin, scale } = pages.get(home)!;
+  return { map: contactMap(data, width, height), pages, origin: origin.clone(), scale: scale.clone() };
 }

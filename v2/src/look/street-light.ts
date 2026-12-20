@@ -6,11 +6,12 @@ import { onStall, STALLS } from '../places/stack/counters';
 import type { Look, LookOpts } from './index';
 import { DAY } from './day';
 import type { PlaceInput } from './place';
-import { footprints } from './footprints';
+import { PAVING_MIRROR } from './paving';
+import { pavingContacts } from './footprints';
 import { coveredRoadAt } from './street-plan';
 import { Showers } from './showers';
 
-export function streetField(y: number, builds: readonly PlaceInput[]): LookOpts {
+export function streetField(y: number, builds: readonly PlaceInput[], deep = false): LookOpts {
   // Bound the playable levels. A tower's crown should never force the player
   // into a coarser grid. Keep both half-float 3D textures below 13 MB combined.
   const min = new THREE.Vector3(-120, y - 6, -44), max = new THREE.Vector3(-36, y + 32, -14);
@@ -26,8 +27,8 @@ export function streetField(y: number, builds: readonly PlaceInput[]): LookOpts 
   max.copy(span).divideScalar(cell).ceil().multiplyScalar(cell).add(min);
   const streets = [...builds, { parts: coveredRoadAt(y).boxes }];
   return {
-    fieldMin: min, fieldMax: max, fieldCell: cell, byOpenness: true, mirrorLayer: 3, groundY: y + 0.03,
-    footprints: footprints(streets, y), showers: new Showers(streets),
+    fieldMin: min, fieldMax: max, fieldCell: cell, byOpenness: true, mirrorLayer: PAVING_MIRROR, groundY: y + 0.03,
+    footprints: pavingContacts(streets, y, deep ? [y - 44, y - 60] : []), showers: new Showers(streets),
     // The lamp field carries distant lights. Keep two of the ten live lights
     // on the actor, including in the main pass after the mirror is drawn.
     tweak: { lights: 10, clustered: false },

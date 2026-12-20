@@ -55,3 +55,32 @@ At Fei’s bench the old shelf could fill the entire view. The opening now frame
 The station gained a reverse Train Street sign under the arched roof. A phone survey covered sixteen locations at six headings each. The Courier remained visible in 95 of the 96 views. Looking up beside dispatch still hid him in one. The number inside the light limits dropped from 81 to 79. Inspect the area in motion and retain the new direction cue while tuning the dark turns.
 
 [See the shoe bench and barber in the field notes](https://nine-dragon-field-notes.raynos.chatgpt.site/#shoemaker). These are screen captures from Chrome running on a Mac.
+
+## The dentist’s window
+
+At the clinic you can see a dentist at work, two films on the light box and a patient’s coat and bag. The operator straightens and withdraws when the blackout curtain falls. The same position in `634bcb13` showed an empty chair. Thirty matched camera positions around Ward and inside the surgery stayed clear in the comparison for `14786d92`. The room adds one moving draw when in sight. Replacing repeated fixtures reduced the room geometry from 28,748 to 26,576 triangles on desktop and 15,660 to 15,358 on the phone tier.
+
+The phone street view across the lane still asked for 1.043 million triangles before the phone renderer changes. A distant view of Noodle Court reached 15.69% near black after nine frames of settling. The daylight pass count was 29 of 30. The motion check drove the blackout cue directly. Review the transition in an actual fight as well.
+
+## Water under the mains
+
+Follow the big red pipe to the brass valve and look back at the Return Line sign. On desktop the ground now catches the windows, the pipe and the work lamps at the height of these lanes. One reflection serves the Square, the lanes 44 m lower and the yard 60 m lower. The nearby walls and posts that darken each floor change with the selected level. No second reflection target or additional pass per level is allocated. On the phone tier, only the high street gets that mirror.
+
+A WebGPU test in Chrome on a Mac at 1320×780 held each lens in turn. The control kept the mirror at Square height. The second view let it follow the Courier. The tests include mixed daylight, a separate bright pass and a low-light pass. These are median counts from 34 frames in the ordinary lighting run, after 19 to settle. The camera and quest stayed fixed. Background people and machinery can move.
+
+| View | Draws, control → active | Triangles, control → active |
+|---|---:|---:|
+| Warm Row | 196 → 213 | 1,054,193 → 1,205,756 |
+| Return Line | 223 → 246 | 1,071,848 → 1,190,502 |
+| Valve Floor across the district | 262 → 291 | 1,817,211 → 2,175,515 |
+| Pipe Works | 197 → 217 | 1,358,311 → 1,456,541 |
+| Gauge Yard facing the pump | 223 → 243 | 1,540,716 → 1,682,020 |
+| Red Main above the yard | 162 → 162 | 782,754 → 782,754 |
+
+The long view from Valve Floor costs an extra 358,304 triangles. Watch the lower landings in motion. The switch follows the closest deck within twelve metres, with two metres of grace to stop the reflection alternating between levels on an edge.
+
+```sh
+node v2/tools/bench-paving.mjs http://127.0.0.1:47840/ /tmp/paving
+node v2/tools/bench-paving.mjs http://127.0.0.1:47840/ /tmp/paving-light --day
+node v2/tools/bench-paving.mjs http://127.0.0.1:47840/ /tmp/paving-dark --night
+```

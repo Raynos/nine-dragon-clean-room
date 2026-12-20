@@ -22,12 +22,11 @@ import { bench, booth, clockTower, daySign, dragonPost, giantTooth, greatLantern
 import { makeShellMaterial } from './shell';
 import { shopFit, TRADES } from './wares';
 import { STREET_ID } from './street-plan';
+import { Paving, PAVING_MIRROR as MIRROR } from './paving';
 import { streetExtras } from './street-extras';
 import { dressStreet, type StreetScene } from './street';
 import { adaptStreet, lightStreet, streetField, streetOcclusion } from './street-light';
 
-/** what the mirror in the wet paving draws: the place and the far city, and nobody who walks in them */
-const MIRROR = 3;
 /** what throws a shadow in the sun's near picture: the place (not on the phone) and the hero. The people of the street are
  *  not on it, so thirty of them are not drawn twice, and a new face builds no shader for it in play. */
 const SHADOW = 4;
@@ -233,6 +232,7 @@ export class PlaceLook {
   /** cloth roofs: they throw a shadow the sun comes partly through */
   private veils: THREE.Mesh[] = [];
   private groundY = 0;
+  private paving?: Paving;
   private street: StreetScene | null = null;
   private adaptation = 0;
   /** the kit's modules by where they stand: a place's own (its box is the place's) and its homes a square of ground at a time */
@@ -284,7 +284,7 @@ export class PlaceLook {
     const groundY = roadFloor ? roadFloor.y + roadFloor.hy : tops.size ? [...tops].sort((a, b) => b[1] - a[1])[0][0] / 20 : p.at.y - 0.8;
     // The deep street has working lamps at noon. Keep the open places on their original daylight path.
     const cell = 2, size = new THREE.Vector3(64, 32, 64), fmin = new THREE.Vector3(Math.floor(p.at.x / cell) * cell - 32, Math.floor(p.at.y / cell) * cell - 8, Math.floor(p.at.z / cell) * cell - 32);
-    const look = await createLook(p.renderer, scene, camera, p.tier, road ? streetField(groundY, p.builds) : { fieldMin: fmin, fieldMax: fmin.clone().add(size), fieldCell: cell, mirrorLayer: MIRROR, tweak: { lights: 0, clustered: false } });
+    const look = await createLook(p.renderer, scene, camera, p.tier, road ? streetField(groundY, p.builds, !phone) : { fieldMin: fmin, fieldMax: fmin.clone().add(size), fieldCell: cell, mirrorLayer: MIRROR, tweak: { lights: 0, clustered: false } });
     if (!road) look.kit.sinks.lamp = (l) => l;
     lap('look');
     const me = new PlaceLook(look, p);
@@ -365,20 +365,9 @@ export class PlaceLook {
     if (far) { me.group.add(far); me.count.far = far.geometry.index!.count / 3; const t = rimTrains(look.kit, path); me.group.add(t.mesh); me.trains = t.move; }
     lap('far');
     scene.add(me.group);
-    // wet paving on every big level floor at that height: one mirror, one draw
-    const pos: number[] = [], idx: number[] = [];
-    for (const b of p.builds) for (const f of b.parts) {
-      if (f.shade !== 'floor' || f.rot || f.ghost || f.hx < 1.5 || f.hz < 1.5 || Math.abs(f.y + f.hy - groundY) > 0.06) continue;
-      const k = pos.length / 3, y = groundY + 0.03;
-      pos.push(f.x - f.hx, y, f.z + f.hz, f.x + f.hx, y, f.z + f.hz, f.x + f.hx, y, f.z - f.hz, f.x - f.hx, y, f.z - f.hz);
-      idx.push(k, k + 1, k + 2, k, k + 2, k + 3);
-    }
-    if (pos.length) {
-      const g = new THREE.BufferGeometry();
-      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-      g.setAttribute('normal', new THREE.Float32BufferAttribute(pos.map((_, i) => (i % 3 === 1 ? 1 : 0)), 3));
-      g.setIndex(idx);
-      const ground = new THREE.Mesh(g, look.materials.ground), gm: any = look.materials.ground;
+    const paving = me.paving = new Paving(p.builds, groundY, look.opts.footprints);
+    if (paving.geometry.index!.count) {
+      const ground = new THREE.Mesh(paving.geometry, look.materials.ground), gm: any = look.materials.ground;
       gm.polygonOffset = true; gm.polygonOffsetFactor = -2; gm.polygonOffsetUnits = -2;
       ground.receiveShadow = true;
       ground.name = 'wet-ground';
@@ -393,7 +382,7 @@ export class PlaceLook {
       // (walls, floors, set pieces and far blocks are in the mirror; panes, boards and oddments are not)
       const inst = m as THREE.InstancedMesh;
       if (m.userData.moving) return;
-      if (m.layers.mask === 1 && !inst.isInstancedMesh && !m.userData.low) m.layers.enable(MIRROR);
+      if (m.layers.mask === 1 && !inst.isInstancedMesh && (!m.userData.low || look.opts.footprints?.pages)) m.layers.enable(MIRROR);
       if (road && (m.name === 'kit:glass' || m.name === 'kit:sign')) m.layers.enable(MIRROR);
       if (m.castShadow) { me.blocks.push(m); if (phone) m.castShadow = false; else m.layers.enable(SHADOW); }
       else if (m.userData.veil) me.veils.push(m);
@@ -541,7 +530,8 @@ export class PlaceLook {
     cam.updateMatrixWorld(true);
     const f = PlaceLook.frustum.setFromProjectionMatrix(PlaceLook.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse), cam.coordinateSystem, cam.reversedDepth);
     const origin = cam.isPerspectiveCamera ? PlaceLook.eye.setFromMatrixPosition(cam.matrixWorld) : undefined;
-    const under = PlaceLook.box, y0 = this.groundY;
+    const under = PlaceLook.box, y0 = this.paving?.follow(this.heroAt) ?? this.groundY;
+    this.look.ground.target.position.y = y0 + .03;
     const sun = this.page.view.sun;
     const shadows = this.street && !this.phone;
     if (shadows) { sun.updateMatrixWorld(); sun.shadow.updateMatrices(sun); }
@@ -566,7 +556,8 @@ export class PlaceLook {
         const reach = this.phone ? 32 : 120, mirror = l.mid ? Math.hypot(this.heroAt.x - l.mid.x, this.heroAt.z - l.mid.z) < l.mid.r + reach + (l.mirror ? 13 : 0) : d < 85;
         if (l.ranges) {
           l.mirror = mirror;
-          if (l.statics.visible) for (const range of l.ranges) range.update(f, shadow, mirror ? wet : null, mirrorFloor, origin);
+          if (l.statics.visible) for (const range of l.ranges) range.update(f, shadow,
+            mirror && (!l.statics.userData.low || y0 < this.groundY - 8) ? wet : null, mirrorFloor, origin);
         } else if (mirror !== l.mirror) { l.mirror = mirror; l.statics.traverse((o) => { if (o.layers.mask & 1 && !o.userData.low) { if (mirror) o.layers.enable(MIRROR); else o.layers.disable(MIRROR); } }); }
       }
       if (now - l.seen < 1000) key += i + (l.near ? ',' : 'f,');
