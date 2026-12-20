@@ -1,9 +1,11 @@
 // Dragon Vein. The Works sight breaks are real solid pipe packs. Keep
 // these clear of the outside stair and the plume at the gallery opening.
 import { SQUARE_Y as F } from '../../ground/atlas';
+import { awning, flats, line, pendant, pipes, shop, sign, supper, X, Z } from './streets';
 import { HEAT, PRESSURE } from './heat';
 import type { Build } from '../build';
 
+export const PRACTICE = { x: -64.44, y: F - 44, z: -5.929 };
 export const RISERS = [[-27.5, 29], [-34.5, 36]] as const;
 
 export const HEAT_GEAR = [
@@ -25,7 +27,10 @@ function heatWorks(b: Build) {
 }
 
 export function vein(b: Build) {
+  b.updrafts.push({ ...PRACTICE, y0: PRACTICE.y - .1, y1: F - 31.92, r: 1.647, lift: 7.2, keeps: 3.3 });
   heatWorks(b);
+  warmRow(b);
+  works(b);
   for (const [x, z] of RISERS) {
     const y = F - 44;
     b.box('metal', [x - .8, x + .8], [y, y + 3.4], [z - .8, z + .8], { ghost: true });
@@ -36,4 +41,72 @@ export function vein(b: Build) {
   }
   b.hook('vein-riser', [-22.263, F - 34.732, 43.2], [-20.639, F - 35, 43.2]);
   b.hook('vein-return', [22, F - 34.744, 56.319], [22, F - 35, 54.555]);
+}
+
+// Shaded frontage at Warm Row and the return tap above it. The gaps
+// between the shops belong to the canopy circuit and the two descending
+// bridges. The repair booth looks out onto the Valve Floor approach.
+function warmRow(b: Build) {
+  for (const [i,z] of [-5.584,3.292].entries()) {
+    shop(b,Z(-67.851,1),z,-44,8.758,i ? 'noodles' : 'tea',3.046);
+    awning(b,Z(-67.851,1),z,-40.422,8.744,i ? 0 : 3,1.484);
+    sign(b,Z(-67.929,1),z+2.56,-41.127,i ? 'cakes' : 'tailor',.691,.473);
+    pendant(b,[-67.071,-41.339,z],'warm',.559,21,6);
+  }
+  for (const [z0,z1] of [[-18.923,.831],[5.094,19.813]]) {
+    flats(b,Z(-70.91,1),[z0,z1],-39.812,z0 < 0 ?
+      ['XwTCB','BPwPL','wLPXC','CTBLB'] : ['LPXw','wCTB','TBBP','BCwX'],z0 < 0 ? 1201 : 1202,3.513,.732);
+    flats(b,Z(-62.094,-1),[z0,z0 < 0 ? -8.694 : z1],-34.762,z0<0 ? ['CTB','BwC','LXT'] :
+      ['BLPX','CwTC','XBCw'],z0<0?1203:1204,3.474,.511);
+  }
+  for (const z of [-15.616,-6.667,6.292,14.727]) line(b,[-70.286,-38.612,z],[-62.121,-38.612,z],3);
+  line(b,[-67.683,-39.152,-18.896],[-67.683,-39.152,19.617],1.172,false);
+  shop(b,X(16.811,-1),-17.467,-44,6.744,'radio',3.077);
+  awning(b,X(16.804,-1),-17.467,-40.414,6.762,3,1.431);
+  sign(b,X(16.753,-1),-14.668,-41.369,'hardware',.757,.329);
+  pendant(b,[-16.996,-41.258,16.109],'amber',.427,18,5);
+  flats(b,X(19.877,-1),[-61.778,-30.396],-39.67,['BXLCTTwB','CTPLwBPX','XwBLCTwB'],1210,3.484,.611);
+  flats(b,X(19.893,-1),[-22.761,-14.147],-39.677,['XB','wL','TC'],1211,3.494,.671);
+  for (const x of [-58.732,-52.588,-43.873,-37.049,-26.871,-15.727])
+    pendant(b,[x,-38.81,14.229],'warm',1.021,25,8);
+  pipes(b,X(19.787,-1),-61.346,-50.217,-44,4.37);
+  line(b,[-60.795,-37.342,11.308],[-11.217,-37.342,11.308],1.322,false);
+  // Leave the family and the fight in the centre of the room.
+  flats(b,Z(-34.071,-1),[-38.792,-23.228],-36.963,['CTwB','XPwL','LBPT'],1212,3.448,.787);
+  flats(b,X(-38.901,1),[-49.781,-34.236],-32.759,['TBLP','XLPB','wwBC'],1213,3.488,.612);
+  supper(b,-47.849,-37,-36.569);
+  supper(b,-36.337,-37,-25.384);
+  awning(b,X(-38.796,1),-42.12,-33.367,6.829,0,2.32);
+  for (const z of [-36.544,-27.596]) line(b,[-49.921,-32.286,z],[-34.329,-32.286,z],6);
+  pendant(b,[-42,-34.227,-37.232],'amber',.614,18,5);
+}
+
+export const WORKS_DRUMS = [
+  [-40.731,-44,25.58,2.044,6.936],[-19.334,-44,27.12,2.165,6.821],
+  [-18.82,-44,40.833,1.743,7.469],[-68.501,-44,38.391,1.641,5.514],
+  [-57.236,-44,48.729,2.087,4.675],[-57.362,-44,36.367,1.641,4.937],
+  [64.833,-60,47.082,1.86,5.797],[75.244,-60,57.981,1.674,4.857],
+  [13.216,-60,73.741,2.072,6.67],[24.519,-60,74.018,2.105,6.669],
+  [13.354,-60,84.736,1.974,6.826],[24.755,-60,84.793,2.168,6.961],
+] as const;
+
+function works(b: Build) {
+  for (const [x,y,z,r,h] of WORKS_DRUMS) {
+    b.drum('metal',x,[y+F,y+F+h],z,r,{ghost:true});
+    pendant(b,[x,y+h+.7,z+r*.92],'amber',.487,16,5);
+  }
+  flats(b,Z(-43.875,1),[22.076,49.823],-36.279,['CTBwTPL','wPXwBCw'],1221,3.677,.738);
+  flats(b,X(22.114,1),[-43.47,-16.324],-36.787,['LCXBwPT','CwTCBXL'],1222,3.521,.587);
+  for (const z of [26.937,35.668,42.154]) {
+    line(b,[-43.694,-31.579,z],[-16.488,-31.579,z],1.629,false);
+    for (const x of [-38.242,-26.612]) pendant(b,[x,-34.911,z],'warm',1.464,46,10);
+  }
+  for (const x of [-8.309,3.41,16.403,27.174,38.377]) pendant(b,[x,-29.309,53.391],'amber',.976,34,8);
+  for (const [a,c,j,k,y] of [[-72,-54,34,52,-44],[62,78,44,61,-60],[10,28,70,88,-60]]) {
+    pipes(b,X(k-.082,-1),a+.221,c-.481,y+2.469,4.391);
+    pipes(b,Z(c-.082,-1),j+.288,k-.281,y+3.577,3.447);
+    flats(b,X(j+.107,1),[a+.143,c-.184],y+6.384,['CTwBP','XLwBC'],1223+a,3.514,.791);
+    line(b,[a+.558,y+5.921,k-4.636],[c-.401,y+5.921,k-4.636],.917,false);
+    pendant(b,[(a+c)*.5,y+5.847,(j+k)*.5],'cool',.873,35,9);
+  }
 }

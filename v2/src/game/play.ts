@@ -68,6 +68,7 @@ import type { KitePhoto } from '../chapter/kite';
 import { WindLine } from '../cityscape/kite';
 import { Theatre } from '../cityscape/theatre';
 import { Tenants } from '../cityscape/tenants';
+import { Vein } from '../cityscape/vein';
 import { FloodArchive } from '../cityscape/archive';
 import { Ward } from '../cityscape/ward';
 import { Steps } from '../cityscape/steps';
@@ -164,6 +165,7 @@ export class Play {
   private readonly scales: Scales | null;
   private readonly theatre: Theatre | null;
   private readonly tenants: Tenants | null;
+  private readonly vein: Vein | null;
   private readonly archive: FloodArchive | null;
   private readonly ward: Ward | null;
   private readonly steps: Steps | null;
@@ -224,6 +226,7 @@ export class Play {
     this.steps = this.game.chapter && new Steps(scene, phone);
     this.theatre = this.game.chapter && new Theatre(scene, this.game.chapter, s.lights?.look.lamps);
     this.tenants = this.game.chapter && new Tenants(scene, this.game.chapter);
+    this.vein = this.game.chapter && new Vein(scene, phone, s.lights?.look.ctx.noise);
     this.archive = this.game.chapter && new FloodArchive(scene, phone);
     this.ward = this.game.chapter && new Ward(scene, phone);
     this.kites = this.game.chapter && new WindLine(scene, this.game.chapter.kite);
@@ -451,6 +454,8 @@ export class Play {
     if (this.game.chapter) {
       const { archive, battery, stepsFire, trolley, surgery } = this.game.chapter;
       this.steps?.update(cam.eye, this.game.time, trolley.state, stepsFire.state);
+      const { hawk, heat, surge } = this.game.chapter;
+      this.vein?.update(cam.eye, this.game.time, hawk.state, heat.state, surge.state);
       this.archive?.update(cam.eye, this.game.time, archive.state);
       this.ward?.update(cam.eye, this.game.time, surgery.state.blackout, battery.state);
     }

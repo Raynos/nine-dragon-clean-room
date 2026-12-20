@@ -66,6 +66,13 @@ export function enclose(b: Build, district: District) {
     if (!edge.open) {
       const a = offset(from, dx * .083, 0, dz * .083), c = offset(to, dx * .083, 0, dz * .083);
       const shade = district === 'ward' ? 'mint' : district === 'vein' ? 'dark' : district === 'station' ? 'metal' : 'wall';
+      if (f.id === 'a5' && side === 'west' && a[2] < -7.9 && c[2] > -4) {
+        // Open the warm-row chimney onto the trunk bridge.
+        const x: Span = [a[0] - .105, c[0] + .105], y: Span = [a[1] - .3, a[1] + cap];
+        b.box(shade, x, y, [a[2], -7.9]);
+        b.box(shade, x, y, [-4, c[2]]);
+        continue;
+      }
       if ((f.id === 'W-records' || f.id === 'W-archive') && side === 'east' && a[2] <= -67.7 && c[2] >= -64.7) {
         // The lift opens west at both landings. The shaft carries
         // its own landing gates, including the moving door colliders.
