@@ -67,9 +67,12 @@ function teaGallery(b: Build) {
   pipes(b, X(-41.72, 1), -23, -3, 9.42, 3);
   line(b, [-48, 18.2, -42.1], [-6, 18.2, -42.4], 1.1, false);
   // Visible landings for players who would rather vault up to the gallery.
-  for (const x of [-42, -32, -22]) {
-    b.hook('gallery-' + x, world([x, 6.18, -41.8]), world([x, 5, -44.12]));
-    b.drum('gold', x, [F + 5.91, F + 6.18], -42.09, .135, { soft: true });
+  // Keep the eastern landing beyond the metal lintel at x=-21.57.
+  for (const [id,x] of [[-42,-42],[-32,-32],[-22,-21]]) {
+    const hook = 'gallery-' + id, at = world([x, 6.18, -41.8]);
+    b.hook(hook, at, world([x, 5, -44.12]));
+    b.mark({kind:'gallery-eye', id:hook, at, yaw:0}, () =>
+      b.drum('gold', x, [F + 5.91, F + 6.18], -42.09, .135, { soft: true }));
   }
 }
 function shrine(b: Build) {
