@@ -51,6 +51,8 @@ export class GameHud {
   private readonly desk: DeskHud;
   /** throws the kept game away and begins again; none in a test */
   again: (() => void) | null = null;
+  replay: (() => void) | null = null;
+  returnToCity: (() => void) | null = null;
 
   constructor(private readonly g: Game, private readonly hints: Hints, private readonly camera: THREE.PerspectiveCamera, private readonly input: Input, test = '') {
     this.root.id = 'game';
@@ -60,7 +62,7 @@ export class GameHud {
       <div class="low"><div class="words"><div class="banner"></div><div class="note"></div><div class="hint"></div><div class="bark"></div><button class="find"></button></div><button class="press"></button></div>
       <div class="talk"><div class="said"></div><div class="picks"></div></div>
       <div class="shop"></div>
-      <div class="end" role="dialog" aria-label="The end, for now"><div><h2>The lift hangs</h2><ul></ul><p class="next">Next: a hand winch, under the opera in Pear Garden.</p><p class="how-far"></p><button data-do="walk" class="main">Go on walking</button><button data-do="again">Start again</button></div></div>
+      <div class="end" role="dialog" aria-label="The end, for now"><div><h2>The lift hangs</h2><ul></ul><p class="next">Next: a hand winch, under the opera in Pear Garden.</p><p class="how-far"></p><button data-do="walk" class="main">Go on walking</button><button data-do="replay" hidden>Replay from Gauge Yard</button><button data-do="again">Start again</button></div></div>
       <button class="menu" aria-label="Menu">${icon('menu')}</button>`;
     document.body.append(this.root);
     const $ = (s: string): HTMLElement => this.root.querySelector<HTMLElement>(s)!;
@@ -169,7 +171,7 @@ export class GameHud {
   /** the last quest there is has ended: said once, when its own words are over */
   finished = false;
   private end(): void {
-    const { g } = this, card = this.root.querySelector<HTMLElement>('.end')!, [walk, again] = card.querySelectorAll('button'), p = g.progress.save;
+    const { g } = this, card = this.root.querySelector<HTMLElement>('.end')!, [walk, replay, again] = card.querySelectorAll('button'), p = g.progress.save;
     this.finished = false;
     // what they saw on the way: each thing by itself, as they saw it. What it comes to, nobody says
     const seen: readonly (readonly [string, string])[] = g.chapter ? [
@@ -188,16 +190,26 @@ export class GameHud {
       ['voices-below', g.log.flag('archive-ward') ? 'Two beds under the sisters’ names' : 'A page of the register in every home'],
     ] : SEEN;
     if (g.chapter) {
-      card.querySelector('h2')!.textContent = 'The weight of a city';
-      card.querySelector('.next')!.textContent = 'The story pauses here. The trains keep running, and there’s work on the district boards.';
+      const rescue = g.log.flag('open-gates');
+      card.querySelector('h2')!.textContent = rescue ? 'Room for one more' : 'The last signature';
+      card.querySelector('.next')!.textContent = rescue ?
+        'You opened the gates. The families carried the order out on the last train.' :
+        'You took the seal. The city heard Ma read her order. Chow is still at the gates.';
     }
     card.querySelector('ul')!.innerHTML = seen.filter(([quest]) => g.log.isDone(quest)).map(([, what], i) => `<li style="animation-delay:${(0.6 + i * 0.45).toFixed(2)}s">${what}</li>`).join('');
     card.querySelector('.how-far')!.textContent = `Level ${p.level}, ${p.coins} coins, ${g.log.save.done.length} quests done. Thank you for playing. You can stay as long as you like.`;
+    if (g.chapter) {
+      card.querySelector('.how-far')!.textContent = `Level ${p.level} · ${g.log.save.done.length} quests complete · ${p.coins} coins` +
+        (this.returnToCity ? ' · Practice replay. Your original save is unchanged.' : ' · Keep exploring the district.');
+    }
+    replay.hidden = !this.replay;
+    replay.onclick = this.replay;
+    if (this.returnToCity) walk.textContent = 'Return to your saved city';
     card.classList.add('on');
     document.body.classList.add('ended');
     this.paused = this.input.blocked = true;
     document.exitPointerLock?.();
-    walk.onclick = () => { card.classList.remove('on'); document.body.classList.remove('ended'); this.paused = this.input.blocked = false; };
+    walk.onclick = this.returnToCity ?? (() => { card.classList.remove('on'); document.body.classList.remove('ended'); this.paused = this.input.blocked = false; });
     again.style.display = this.again ? '' : 'none';
     // (asked twice: it cannot be taken back)
     let sure = false;
@@ -287,7 +299,9 @@ export class GameHud {
       const level = Math.abs(dy) > 2 ? (dy < 0 ? ' ↓' : ' ↑') : '';
       extra = `<small class="errand"><i style="transform:rotate(${heading}deg)">↑</i><strong>${tag}${level}</strong> ${race?.next ?? power?.text ?? local?.text ?? job!.text}</small>`;
     }
-    this.set('goal', t ? `<b>${g.words}</b><span>${under}</span>${extra}` : extra || (g.over ? '<b>The next street is being built</b><span>Walk where you like</span>' : ''));
+    const visiting = g.chapter ? '<b>Dragon Gate · Free roam</b><span>Find work on a district board</span>' :
+      '<b>The next street is being built</b><span>Walk where you like</span>';
+    this.set('goal', t ? `<b>${g.words}</b><span>${under}</span>${extra}` : extra || (g.over ? visiting : ''));
     this.mark(to);
     const lens = this.camera.matrixWorld.elements;
     this.mini.draw(Math.atan2(-lens[8], -lens[10]));

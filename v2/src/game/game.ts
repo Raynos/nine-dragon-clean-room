@@ -181,7 +181,7 @@ export class Game {
   kept(): GameSave {
     this.save.lifts = this.rides.rides.flatMap((r) => r.spec.stops.filter((st) => st.street && r.reached.has(st.id)).map((st) => st.id));
     this.chapter?.switchPuzzle.keepSpot();
-    const spot = this.chapter?.defense.checkpoint ?? this.chapter?.hawk.checkpoint;
+    const spot = this.chapter?.escape.checkpoint ?? this.chapter?.defense.checkpoint ?? this.chapter?.hawk.checkpoint;
     return spot ? { ...this.save, spot: { on: spot.on, at: { ...spot.at } } } : this.save;
   }
   on(f: (e: GameEvent) => void): void { this.ears.push(f); }
@@ -358,6 +358,7 @@ export class Game {
       hooked: this.hookedAt,
       cleared: (den) => this.chapter && den === 'dragon-vein:hawk' ? this.log.flag('hawk-yielded') : this.fight.dens.cleared(den),
       inspectionReady: this.chapter?.carriage.readyForInspection,
+      finaleReady: this.chapter?.escape.readyForFinale,
       atStation: (line, station) => this.atStation(line, station),
     };
   }
@@ -454,7 +455,7 @@ export class Game {
   }
   private getUp(): void {
     this.downFor = 0;
-    this.fight.revive(this.chapter?.defense.checkpoint?.at ?? this.chapter?.hawk.checkpoint?.at ?? this.wakeAt(this.hero.pos));
+    this.fight.revive(this.chapter?.escape.checkpoint?.at ?? this.chapter?.defense.checkpoint?.at ?? this.chapter?.hawk.checkpoint?.at ?? this.wakeAt(this.hero.pos));
     this.rescue.placed();
     this.emit({ type: 'up' });
   }
@@ -523,6 +524,7 @@ export class Game {
       return this.pickPrompt(c, found);
     }
     this.chapter?.surgery.offer(offer);
+    this.chapter?.escape.offer(offer);
     this.chapter?.defense.offer(offer);
     this.chapter?.hawk.offer(offer);
     this.chapter?.archive.offer(offer);
@@ -815,7 +817,8 @@ export class Game {
         const b = this.fight.dens.box(g.den); return b && { x: (b.min.x + b.max.x) / 2, y: b.min.y + 1.5, z: (b.min.z + b.max.z) / 2 }; }
       case 'activity': return this.chapter?.objective(g.id)?.at ?? null;
       case 'carriage': return this.chapter?.carriage.aim ?? this.at('through-tower-station:platform');
-      case 'scene': if (g.id === 'carriage-three') return this.chapter?.carriage.aim ?? null;
+      case 'scene': if (g.id === 'the-last-car') return this.chapter?.escape.objective?.at ?? null;
+        if (g.id === 'carriage-three') return this.chapter?.carriage.aim ?? null;
         return g.at ? this.at(g.at) : null;
       case 'ride': {
         if (this.rides.carrying) return this.at(g.to);

@@ -108,7 +108,16 @@ const near = (a: Vec, b: Vec): boolean => Math.hypot(a.x - b.x, a.y - b.y, a.z -
 export const played = (q: URLSearchParams): boolean => !['still', 'walk', 'at'].some((k) => q.has(k));
 
 /** what is known before the world is there: the ground, and where on it this game begins */
-export interface Begin { /** the hand-built city the game is played in; null: the old one, off the plan */ hand: HandCity | null; shade: Shade | null; cols: Columns | Nav; save: GameSave | undefined; spawn: Vec; test: string; /** null: this game is not kept */ keeper: Keeper | null; back: boolean }
+function finaleReview(replay: boolean): void {
+  const url = new URL(location.href);
+  url.searchParams.delete('new');
+  if (replay) url.searchParams.set('replay', 'finale');
+  else url.searchParams.delete('replay');
+  url.searchParams.set('go', '1');
+  location.replace(url);
+}
+
+export interface Begin { replay?: boolean; /** the hand-built city the game is played in; null: the old one, off the plan */ hand: HandCity | null; shade: Shade | null; cols: Columns | Nav; save: GameSave | undefined; spawn: Vec; test: string; /** null: this game is not kept */ keeper: Keeper | null; back: boolean }
 export async function begin(q: URLSearchParams): Promise<Begin> {
   // (?old=1: the city off the plan, until every District of the slice is built by hand)
   const sunny = q.get('old') === '1' ? null : q.get('stack') === '1' ? await openStack() : await openSunny(), hand = sunny?.city ?? null, plan = sunny ? null : groundOfCity((await fetchPlan()).PLAN), cols = sunny?.nav ?? plan!, id = q.get('quest'), test = id ? testSave(id) : null, nav = sunny?.nav ?? CityNav.all(plan!);
@@ -118,9 +127,12 @@ export async function begin(q: URLSearchParams): Promise<Begin> {
     // (so that coming back to this page goes on with the game, and does not throw it away again)
     const url = new URL(location.href); url.searchParams.delete('new'); url.searchParams.delete('go'); history.replaceState(null, '', url);
   }
-  const old = keeper?.load() ?? null, save = test ?? old?.save, spawn = old ? settleIn(old, nav) : groundOf(save?.spot.on ?? START, nav);
+  const current = keeper?.load() ?? null;
+  const preview = hand?.stack && q.get('replay') === 'finale' && current?.save.quests.done.includes('forty-thousand')
+    ? keeper?.beforeFinale() : null;
+  const old = preview ?? current, save = test ?? old?.save, spawn = old ? settleIn(old, nav) : groundOf(save?.spot.on ?? START, nav);
   if (save) save.spot.at = { ...spawn };
-  return { hand, shade: sunny?.shade ?? null, cols, save, spawn: { ...spawn, y: spawn.y + 0.1 }, keeper, back: !!old, test: test ? `${built().some((x) => x.id === id) ? 'Test start' : 'Not built yet'}: ${id}` : id ? `No such quest: ${id}` : '' };
+  return { hand, shade: sunny?.shade ?? null, cols, save, spawn: { ...spawn, y: spawn.y + 0.1 }, keeper: preview ? null : keeper, replay: !!preview, back: !!old, test: test ? `${built().some((x) => x.id === id) ? 'Test start' : 'Not built yet'}: ${id}` : id ? `No such quest: ${id}` : '' };
 }
 
 /** what the title offers: where they left off first. Nothing at all when a bot plays, or they have just chosen (?go=1) */
@@ -131,9 +143,16 @@ export function choices(b: Begin, q: URLSearchParams, start: () => void): Choice
     const url = new URL(location.href); url.searchParams.set('new', '1'); url.searchParams.set('go', '1');
     location.replace(url);
   };
+  if (b.replay) return [{name: 'Replay the finale', under: 'Gauge Yard · Practice only', go:start},
+    {name: 'Return to your save', go:()=>finaleReview(false)}];
   if (!b.back) return [{ name: 'New game', under: b.test, go: start }];
   const level = b.save!.progress.level, home = (b.hand?.places ?? heldPlan()?.PLAN.districts ?? []).find((d) => d.id === districtOf(b.save!.spot.on));
-  return [{ name: 'Continue', under: `Level ${level}${home ? `, ${home.name}` : ''}`, go: start }, { name: 'New game', sure: `Yes, forget level ${level}`, go: fresh }];
+  const actions: Choice[] = [{ name: 'Continue', under: `Level ${level}${home ? `, ${home.name}` : ''}`, go: start }];
+  if (b.hand?.stack && b.save!.quests.done.includes('forty-thousand') && b.keeper?.beforeFinale()) {
+    actions.push({name: 'Replay the finale', under: 'Gauge Yard · Keeps your ending', go:()=>finaleReview(true)});
+  }
+  actions.push({ name: 'New game', sure: `Yes, forget level ${level}`, go: fresh });
+  return actions;
 }
 
 
@@ -297,8 +316,26 @@ export class Play {
   }
   private keep(): void {
     const { keeper, back } = this.s.begin, { game } = this;
+    if (this.s.begin.replay) {
+      this.hud.returnToCity = () => finaleReview(false);
+      this.hud.replay = () => finaleReview(true);
+      game.say('Finale replay · Your original save stays intact', 6);
+      return;
+    }
     if (back && game.save.seconds > 20) game.say('Welcome back', 3);
     if (!keeper) return;
+    if (game.chapter) {
+      const checkpoint = () => {
+        if (keeper.markFinale(game.kept())) this.hud.replay = () => finaleReview(true);
+        else game.say('Couldn’t save the Gauge Yard replay. Check browser storage.', 8);
+      };
+      if (keeper.beforeFinale()) this.hud.replay = () => finaleReview(true);
+      else if (game.save.quests.on['forty-thousand'] === 0) checkpoint();
+      game.on(e => {
+        if (e.type === 'step' && e.quest.id === 'forty-thousand' && e.step.goal.do === 'scene' &&
+          e.step.goal.id === 'the-wheel') checkpoint();
+      });
+    }
     const now = (): void => void keeper.keep(game.kept());
     game.on((e) => { if (e.type === 'step' || e.type === 'quest_done' || e.type === 'level') this.dirty = true; });
     // a phone tells a page that it is hidden, and often nothing after that

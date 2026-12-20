@@ -14,6 +14,9 @@ import { ScenePlayer, type SceneLens } from '../scene/player';
 import { ARRIVAL, ARRIVAL_SPEECH, FILMS, LUNCH, SLEEVE, CHECK } from './direction';
 import { EVICTION, MARKS, KNIFE, SHEET } from './ward-scenes';
 import { Negative } from './negative';
+import { orderHands } from './order-hands';
+import { THE_WHEEL, broadcast, BROADCASTS } from './ending-scenes';
+import { LAST_TUESDAY } from './order-scene';
 import { WINDOW_SEAT, ON_THE_WIRE } from './hawk-scenes';
 import { NEGATIVE_CUT, SHUTTERS_CUT, UNDER_SCALES } from './pole-scenes';
 import { handoff } from './stair-hands';
@@ -58,10 +61,12 @@ export class ChapterScenes {
     else if (!game.log.flag('ward-open')) this.player.prime([EVICTION, MARKS]);
     else if (!game.log.flag('vein-open')) this.player.prime([KNIFE, SHEET]);
     else if (!game.log.flag('hawk-answered')) this.player.prime([WINDOW_SEAT, ON_THE_WIRE]);
+    else if (!game.log.flag('charge-fired')) this.player.prime([LAST_TUESDAY]);
+    else if (!game.log.flag('order-broadcast')) this.player.prime([THE_WHEEL,...BROADCASTS]);
   }
 
   private go(id: SceneId): boolean {
-    const scene = FILMS[id];
+    const scene = id === 'the-last-car' ? broadcast(this.game.log.flag('pursue-ma'), this.game.log.flag('hawk-spared')) : FILMS[id];
     if (!scene || this.player.play(scene, true)) return false;
     if (id === 'under-the-scales' || id === 'on-the-wire') this.game.fight.boss.hideVerdict(true);
     this.id = id;
@@ -94,7 +99,7 @@ export class ChapterScenes {
       if (seen) {
         const next: Partial<Record<SceneId, string[]>> = {
           'the-table': ['tenant','guard'], 'carriage-three': ['pole'], 'shutters-down': ['visor','tenant'],
-          'the-key-bowl': ['mask'], 'operating-light': ['hawk'],
+          'the-key-bowl': ['mask'], 'operating-light': ['hawk'], 'the-wheel': ['tenant','boy'],
         };
         if (next[id]) this.s.town?.view.prepare(witnesses(next[id]!, g.hero.pos));
       }
@@ -103,6 +108,8 @@ export class ChapterScenes {
       if (seen && id === 'carriage-three') p.prime([NEGATIVE_CUT, SHUTTERS_CUT, UNDER_SCALES]);
       if (seen && id === 'under-the-scales') p.prime([EVICTION, MARKS]);
       if (seen && id === 'wet-paint') p.prime([KNIFE, SHEET]);
+      if (seen && id === 'last-tuesday') p.prime([THE_WHEEL,...BROADCASTS]);
+      if (seen && id === 'on-the-wire') p.prime([LAST_TUESDAY]);
       if (seen && id === 'a-sheet-of-carbon') p.prime([WINDOW_SEAT, ON_THE_WIRE]);
       if (id === 'under-the-scales' || id === 'on-the-wire') g.fight.boss.hideVerdict(false);
     }
@@ -206,7 +213,13 @@ export class ChapterScenes {
             weight: take, lean: .39, curl: .88 };
         }
       } else {
-        this.props.carry(g.log.flag('shot'), g.time, g.log.flag('seven-debt'));
+        const order = run.data.id === 'last-tuesday';
+        if (order) orderHands(t, run.score, now);
+        const unsealed = order ? t > run.score.lines.find(l => l.id === 'ling.seal')!.t - .19 : g.log.flag('charge-fired');
+        this.props.carry(g.log.flag('shot'), g.time, !order && g.log.flag('seven-debt') && !unsealed, unsealed);
+        if (order && t < run.score.lines.find(l => l.id === 'ling.order')!.t + .43) {
+          this.props.unfold(t - run.score.lines.find(l => l.id === 'ling.seal')!.t);
+        }
         if (run.data.id === 'the-negative') {
           const when = (id: string) => t - run.score.lines.find(l => l.id === id)!.t;
           const left = when('ling.left'), proof = when('ling.photo');
@@ -249,7 +262,7 @@ export class ChapterScenes {
       return now.get(run.score.hero) ?? null;
     }
     if (poses.size) poses.clear();
-    this.props.carry(g.log.flag('shot'), g.time, g.log.flag('seven-debt'));
+    this.props.carry(g.log.flag('shot'), g.time, g.log.flag('seven-debt') && !g.log.flag('charge-fired'), g.log.flag('charge-fired'));
     this.page.draw(dt);
     return null;
   }

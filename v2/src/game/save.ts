@@ -5,6 +5,7 @@
 import { MEMORY } from '../chapter/chapter';
 import { readTrolley } from '../chapter/trolley';
 import { readStepsFire } from '../chapter/steps-fire';
+import { readEscape } from '../chapter/escape';
 import { readDefense } from '../chapter/defense';
 import { readHeat, readSurge } from '../chapter/heat';
 import { readBattery } from '../chapter/battery';
@@ -113,6 +114,7 @@ export function read(raw: string | null): Loaded | 'newer' | null {
   save.lifts = strings(s.lifts);
   save.seconds = num(s.seconds, 0, 1e9, 0);
   if (handCity()?.stack && s.contracts) save.contracts = readContracts(s.contracts, save.seconds);
+  if (handCity()?.stack && s.escape) save.escape = readEscape(s.escape);
   if (handCity()?.stack && s.defense) save.defense = readDefense(s.defense);
   if (handCity()?.stack && s.heat) save.heat = readHeat(s.heat);
   if (handCity()?.stack && s.surge) save.surge = readSurge(s.surge, save.seconds);
@@ -150,7 +152,8 @@ const browsers = (): Shelf | null => { try { return globalThis.localStorage ?? n
 /** at least this long between two writes nobody asked for (s) */
 const EVERY = 20;
 
-/** The one save. Storage may be missing, full or forbidden, and the game goes on without it. */
+/** Each build has a live save. The playable district also keeps a verified
+ * copy from before the finale. Replays never write to either slot. */
 export class Keeper {
   private t = 0;
   /** nothing more is written: a newer build's save, or a game that was just thrown away */
@@ -164,6 +167,33 @@ export class Keeper {
     // (what cannot be read is kept beside it, for whoever looks into it)
     if (raw && !got) try { this.shelf!.setItem(`${this.key}.bad`, raw); } catch { /* then not */ }
     return got;
+  }
+  private get forkKey(): string { return this.key + '.before-finale'; }
+  private validFork(s: GameSave): boolean {
+    const q = s.quests;
+    return !!handCity()?.stack && q.done.includes('the-engineer') && !q.done.includes('forty-thousand') &&
+      q.on['forty-thousand'] === 0 && !q.flags.some(f => ['open-gates', 'pursue-ma', 'last-call', 'last-train', 'order-broadcast'].includes(f));
+  }
+  beforeFinale(): Loaded | null {
+    try {
+      const fork = read(this.shelf?.getItem(this.forkKey) ?? null);
+      return fork && fork !== 'newer' && this.validFork(fork.save) ? fork : null;
+    } catch { return null; }
+  }
+  /** Called when the call to Pang begins, before a player can choose a route.
+   * Check the bytes and the decoded flags. Never roll this slot forward. */
+  markFinale(s: GameSave): boolean {
+    if (this.shut || !this.shelf || !this.validFork(s)) return false;
+    try {
+      const old = this.shelf.getItem(this.forkKey);
+      if (old) {
+        if (read(old) === 'newer') return false;
+        if (this.beforeFinale()) return true;
+      }
+      const value = write({ ...s, spot: { at: {x:40, y:190, z:48}, on: 'dragon-vein/V5' } });
+      this.shelf.setItem(this.forkKey, value);
+      return this.shelf.getItem(this.forkKey) === value && !!this.beforeFinale();
+    } catch { return false; }
   }
   /** Writes it. False when it could not be. */
   keep(s: GameSave): boolean {
@@ -186,6 +216,6 @@ export class Keeper {
   /** for a new game. `last`: this page writes no more, it is about to go */
   forget(last = false): void {
     if (last) this.shut = true;
-    try { this.shelf?.removeItem(this.key); this.shelf?.removeItem(this.key + '.print'); } catch { /* nothing to forget */ }
+    try { this.shelf?.removeItem(this.key); this.shelf?.removeItem(this.key + '.print'); this.shelf?.removeItem(this.forkKey); } catch { /* nothing to forget */ }
   }
 }

@@ -5,6 +5,7 @@ import type { Step } from '../quests/types';
 import { RACK, rackHook } from '../places/stack/rack';
 import { Airwaves, SIGNAL_FLAGS } from './receiver';
 import { Shoes, SHOE_FLAGS } from './shoes';
+import { Escape, ESCAPE_FLAGS } from './escape';
 import { YardDefense, DEFENSE_FLAGS } from './defense';
 import { Heat, Surge, HEAT_FLAGS } from './heat';
 import { Battery, BATTERY_FLAGS } from './battery';
@@ -28,7 +29,7 @@ import { COLLECTOR, THREAD, squareCamps, storyWave } from './encounters';
 
 export type Offer = (at: Vec, reach: number, label: string, action: () => void,
   options?: { small?: boolean; hold?: number }) => void;
-export const MEMORY = [...DEFENSE_FLAGS, ...HEAT_FLAGS, ...HAWK_FLAGS, ...BATTERY_FLAGS, ...SHOE_FLAGS, ...ARCHIVE_FLAGS, ...SURGERY_FLAGS, ...TROLLEY_FLAGS, 'brace', ...STEPS_FIRE_FLAGS, ...KITE_FLAGS, ...POLE_FLAGS, ...STATION_FLAGS, ...HUNT_FLAGS, ...FIND_FLAGS, ...SIGNAL_FLAGS, 'mei-safe', 'shan-fm', 'shan-roof', 'shan-climb', 'shan-seven', 'shan-wrist',
+export const MEMORY = [...ESCAPE_FLAGS, ...DEFENSE_FLAGS, ...HEAT_FLAGS, ...HAWK_FLAGS, ...BATTERY_FLAGS, ...SHOE_FLAGS, ...ARCHIVE_FLAGS, ...SURGERY_FLAGS, ...TROLLEY_FLAGS, 'brace', ...STEPS_FIRE_FLAGS, ...KITE_FLAGS, ...POLE_FLAGS, ...STATION_FLAGS, ...HUNT_FLAGS, ...FIND_FLAGS, ...SIGNAL_FLAGS, 'mei-safe', 'shan-fm', 'shan-roof', 'shan-climb', 'shan-seven', 'shan-wrist',
   'thread-seen', 'thread-grip', 'switch-lit', 'ladder', 'heard-collector', 'price-wave-one', 'price-wave-two'] as const;
 
 /** One instance belongs to one save. Absolutely no wall-clock timers. */
@@ -37,6 +38,7 @@ export class Chapter {
   staged = new Map<string, import('../scene/score').ActorPose & { talk: number }>();
   readonly shan: Partner;
   readonly shoes: Shoes;
+  readonly escape: Escape;
   readonly defense: YardDefense;
   readonly heat: Heat;
   readonly surge: Surge;
@@ -66,6 +68,7 @@ export class Chapter {
     squareCamps(g);
     this.kite = new Kite(g);
     this.shoes = new Shoes(g);
+    this.escape = new Escape(g);
     this.defense = new YardDefense(g);
     this.heat = new Heat(g);
     this.surge = new Surge(g);
@@ -91,6 +94,7 @@ export class Chapter {
   objective(id: Extract<Step['goal'], { do: 'activity' }>['id']) {
     switch (id) {
       case 'empty-shoes': return this.shoes.objective;
+      case 'escape': return this.escape.objective;
       case 'gauge-copy': return this.defense.objective;
       case 'borrowed-heat': return this.heat.objective;
       case 'voices-below': return this.archive.objective;
@@ -130,6 +134,7 @@ export class Chapter {
     this.archive.tick();
     if (log.step('borrowed-heat')?.goal.do === 'activity') this.heat.start();
     if (log.step('the-engineer')?.goal.do === 'activity') this.defense.start();
+    this.escape.tick();
     this.defense.tick();
     this.surge.tick();
     this.battery.tick();

@@ -12,6 +12,9 @@ const AFTER: Record<string, string> = {
 };
 
 export function retell(c: Chapter, id: string): string {
+  if (id === 'forty-thousand') return c.g.log.flag('open-gates') ?
+    'The gate opened. The last car was full of people Ma had marked for demolition. Mrs Lam read the order and every radio carried it home.' :
+    'I took the seal. Ma had to read her own order over the air. The city heard. Chow was still trying to get the gates open.';
   if (id === 'borrowed-heat') return c.g.log.flag('heat-balanced') ?
     'The family painted their own settings on the dials. Heat on both loops. One more pair of hands for Chow in Gauge Yard.' :
     'We closed the branch. The nursery got its heat back. Chow took his heater upstairs after his shift.';

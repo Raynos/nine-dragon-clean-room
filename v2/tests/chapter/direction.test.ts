@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { lengthOf, wordsOf } from '../../src/audio/voices/files';
+import { BROADCASTS } from '../../src/chapter/ending-scenes';
 import { FILMS } from '../../src/chapter/direction';
 import { Score } from '../../src/scene/score';
 
 describe('The recorded cut', () => {
-  for (const [id, film] of Object.entries(FILMS)) for (const take of [1, 2]) {
+  for (const [id, film] of Object.entries({ ...FILMS, gatesWitness: BROADCASTS[1], sealTape: BROADCASTS[2], sealWitness: BROADCASTS[3] })) for (const take of [1, 2]) {
     it(id + ' take ' + take + ' uses real voice durations and keeps the cuts playable', () => {
       const score = new Score(film, { take: () => take, length: lengthOf, words: wordsOf });
       for (const l of film.lines ?? []) expect(lengthOf(l.id, take), l.id).toBeGreaterThan(.16);

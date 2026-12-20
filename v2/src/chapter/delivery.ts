@@ -40,9 +40,36 @@ function cloth() {
 }
 
 const clamp = (n: number) => Math.min(1, Math.max(n, 0));
+function originalOrder(){
+  const material = lettering(1024,884,c=>{
+    c.fillStyle='#dfdfc4';c.fillRect(0,0,1024,884);
+    c.fillStyle='#152f39';c.fillRect(39,44,945,128);
+    c.font='bold 79px serif';c.fillStyle='#efead7';c.fillText('下環  /  40,000',75,135);
+    c.font='bold 40px monospace';c.fillStyle='#152f39';c.fillText('K-18  /  SEVERANCE ORDER',63,238);
+    c.font='36px monospace';c.fillText('00.00   LOWER RING   OCCUPIED',66,299);
+    c.strokeStyle='#304348';c.lineWidth=4;c.strokeRect(37,39,950,794);
+    for(let k=0;k<6;k++) {
+      c.fillStyle=k%2?'#304348':'#586263';
+      for(let j=0;j<4;j++) c.fillRect(65+j*225,351+k*41,157+29*Math.sin(j*3+k),7);
+    }
+    c.fillStyle='#152f39';c.font='29px monospace';c.fillText('CHIEF ENGINEER',58,646);
+    c.fillStyle='#ad281c';c.font='italic bold 117px serif';c.fillText('M. Ma',303,741);
+    c.strokeStyle='#ad281c';c.lineWidth=8;c.beginPath();c.moveTo(305,761);c.bezierCurveTo(310,788,550,743,705,796);c.stroke();
+    c.save();c.translate(820,685);c.rotate(-.117);c.lineWidth=9;c.strokeRect(-105,-112,204,215);
+    c.font='bold 142px serif';c.fillText('馬',-73,58);c.restore();
+    for(let k=0;k<6500;k++){c.fillStyle=k%2?'#283a3917':'#efecd03b';c.fillRect(k*1987%1021,k*683%877,4,3);}
+  });
+  material.side=T.DoubleSide;
+  const paper = new T.Mesh(new T.PlaneGeometry(.215,.185),material);
+  paper.rotation.x=-Math.PI/2;paper.position.z=.102;
+  const hinge=new T.Group();hinge.position.set(0,.088,.096);hinge.add(paper);hinge.visible=false;
+  return hinge;
+}
+
 export class DeliveryProps {
   private readonly delivery: ReturnType<typeof deliveryCase>;
   get parcel() { return this.delivery.parcel; }
+  private readonly carbon = originalOrder();
   private readonly pass = railPass();
   private readonly ticketEnds = { seven: new T.Vector3(), courier: new T.Vector3() };
   private readonly cloth = cloth();
@@ -52,6 +79,7 @@ export class DeliveryProps {
   private ready = false;
   constructor(private scene: T.Scene, courier: Hero) {
     this.delivery = deliveryCase(courier);
+    this.parcel.add(this.carbon);
     scene.add(this.bullet, this.debris, this.pass);
     this.parcel.add(this.cloth);
     this.debris.frustumCulled = false;
@@ -71,11 +99,18 @@ export class DeliveryProps {
     this.ticketEnds.courier.set(half, .004, 0).applyQuaternion(this.pass.quaternion).add(this.pass.position);
     return this.ticketEnds;
   }
-  carry(bound: boolean, time: number, covered = false) {
+  unfold(age:number):void {
+    const t=Math.min(1, Math.max(0,age*1.48));
+    this.carbon.visible=age>0;
+    this.carbon.rotation.x=-Math.PI*(1-t*t*(3-2*t));
+  }
+  carry(bound: boolean, time: number, covered = false, unsealed = false) {
+    this.carbon.visible=false;
     this.pass.visible = false;
     this.cloth.visible = covered && bound;
     this.debris.visible = this.bullet.visible = false;
     this.delivery.carry(bound, time);
+    if (unsealed) this.delivery.signal.color.setRGB(.14, 4.2, 1.38);
     this.ready = bound;
   }
   stand(shot: number, hand: number, time: number) {

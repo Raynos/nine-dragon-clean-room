@@ -164,7 +164,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const localCast = folk().filter((f) => Math.hypot(f.pos.x - spawn.x, f.pos.y - spawn.y, f.pos.z - spawn.z) < 90);
   if (play?.game.chapter) {
     const log = play.game.log;
-    const extras = log.flag('vein-open') ? ['hawk'] : log.flag('ward-open') ? ['tenant','visor','mask'] :
+    const extras = log.flag('charge-fired') ? ['tenant','boy'] : log.flag('vein-open') ? ['hawk'] : log.flag('ward-open') ? ['tenant','visor','mask'] :
       log.flag('steps-open') ? ['tenant','visor'] : log.flag('market-open') ? ['pole'] : log.flag('bounty') ? ['tenant','guard'] : [];
     localCast.push(...witnesses(extras.filter(k=>!localCast.some(f=>f.key===k)),spawn));
   }

@@ -64,6 +64,11 @@ export const ORDER: ChapterLine[] = [
   'ma.shear','you.lifts','ma.load','ling.unlock','ma.sign','ma.early','ling.order','visor.silence',
 ];
 
+export const WHEEL: ChapterLine[] = ['ling.no-seal', 'you.train', 'pang.hear', 'chow.split', 'ling.fork'];
+export const SEAL_AIR: ChapterLine[] = ['ling.panel', 'ma.air', 'ling.picture', 'you.read', 'ma.order', 'ma.count', 'ling.lost', 'chow.holding'];
+export const GATES_AIR: ChapterLine[] = ['tenant.hands', 'ling.aerial', 'tenant.hearing', 'you.read-it', 'tenant.order', 'tenant.count', 'ling.screens', 'pang.ma'];
+export const TAPS: ChapterLine[] = ['pang.timetable', 'you.record', 'ling.above', 'you.two-taps', 'ling.tomorrow', 'you.whole-day', 'seven.bowls'];
+
 export const MAIN: Quest[] = [{
   id: 'dead-drop', name: 'Dead Drop', district: 'dragon-gate-square', level: 1, main: true, xp: 30, coins: 36,
   steps: [
@@ -159,6 +164,18 @@ export const MAIN: Quest[] = [{
       cast: { ling: vein('copier') } },
     { text: 'Check the copy with Ling', goal: { do: 'talk', to: 'ling', say: ['you.where-ma','ling.cage','ling.west','tenant.gate'] },
       flag: 'order-copied' },
+  ],
+}, {
+  id: 'forty-thousand', name: 'Forty Thousand', district: 'dragon-vein', level: 6, main: true, alone: true, after: ['the-engineer'],
+  xp: 60, coins: 125,
+  steps: [
+    { text: 'Get a line to Pang', goal: { do: 'scene', at: vein('copier'), id: 'the-wheel', say: WHEEL } },
+    { text: 'Decide with Ling', goal: { do: 'talk', to: 'ling', say: [{
+      choose: [{ say: 'you.ma-up', then: ['ling.race'], flag: 'pursue-ma' }, { say: 'you.gates', then: ['ling.riders'], flag: 'open-gates' }],
+    }] }, flag: 'last-call' },
+    { text: 'Get the order to the last train', goal: { do: 'activity', id: 'escape', until: 'last-train' }, cast: { ling: station('platform') } },
+    { text: 'Stay by the transmitter as the train pulls out', goal: { do: 'scene', id: 'the-last-car',
+      say: [...GATES_AIR, ...TAPS] }, flag: 'order-broadcast' },
   ],
 }];
 export const SIDES: Quest[] = [{

@@ -31,6 +31,7 @@ export interface Facts {
   hooked: number;
   /** at this station, by train, lift or on foot */
   inspectionReady?: boolean;
+  finaleReady?: boolean;
   atStation(line: string, station: string): boolean;
 }
 export type QuestEvent =
@@ -136,6 +137,7 @@ export class QuestLog {
       const g = step.goal;
       if (!this.began.has(quest.id)) this.began.set(quest.id, f.time); // (a game that was loaded)
       if (g.do === 'scene') {
+        if (g.id === 'the-last-car' && !f.finaleReady) continue;
         if (g.id === 'carriage-three' && !f.inspectionReady) continue;
         if (!this.asked.has(quest.id) && (!g.at || f.near(g.at, 4.5)) && f.grounded && !f.fighting) { this.asked.add(quest.id); this.emit({ type: 'scene', id: g.id, quest, step }); }
       } else if (this.holds(quest, g, f)) this.finish(quest);
