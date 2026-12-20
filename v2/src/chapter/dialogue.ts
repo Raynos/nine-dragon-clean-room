@@ -1,13 +1,14 @@
-import { ENGINEER_LINES, HEAT_LINES, HAWK_LINES, RESERVE_LINES, ARCHIVE_LINES, CLINIC_LINES, STAIR_LINES, KITE_LINES, RED_POLE_LINES, STATION_LINES, SIGNAL_LINES, PRICE_LINES, SQUARE_LINES, SQUARE_WORK } from './script.ts';
+import { FINAL_LINES, ENGINEER_LINES, HEAT_LINES, HAWK_LINES, RESERVE_LINES, ARCHIVE_LINES, CLINIC_LINES, STAIR_LINES, KITE_LINES, RED_POLE_LINES, STATION_LINES, SIGNAL_LINES, PRICE_LINES, SQUARE_LINES, SQUARE_WORK } from './script.ts';
 import type { QuestLine } from '../quests/lines.ts';
 
-export const SCRIPT = { ...SQUARE_LINES, ...SQUARE_WORK, ...PRICE_LINES, ...SIGNAL_LINES, ...STATION_LINES, ...RED_POLE_LINES, ...KITE_LINES, ...STAIR_LINES, ...CLINIC_LINES, ...ARCHIVE_LINES, ...RESERVE_LINES, ...HAWK_LINES, ...HEAT_LINES, ...ENGINEER_LINES };
+export const SCRIPT = { ...SQUARE_LINES, ...SQUARE_WORK, ...PRICE_LINES, ...SIGNAL_LINES, ...STATION_LINES, ...RED_POLE_LINES, ...KITE_LINES, ...STAIR_LINES, ...CLINIC_LINES, ...ARCHIVE_LINES, ...RESERVE_LINES, ...HAWK_LINES, ...HEAT_LINES, ...ENGINEER_LINES, ...FINAL_LINES };
 export type ChapterLine = keyof typeof SCRIPT;
 export const CHAPTER_LINES = Object.fromEntries(Object.entries(SCRIPT).map(([id, [who, text]]) => {
   const first = 'dead-drop/en_dd.' + id;
   const through = id.startsWith('radio.') || ['guard.reward', 'guard.relay', 'guard.bypass', 'guard.door', 'guard.lift', 'guard.vent',
     'guard.fan', 'guard.right', 'guard.power', 'guard.retry', 'guard.standby', 'pang.board', 'pang.whistle', 'pang.square',
     'ling.psst', 'ling.tied', 'ling.ways', 'ling.pump', 'ling.pump-two', 'ling.spray', 'pole.bell',
+    'pang.hear', 'chow.split', 'ma.air', 'ma.order', 'ma.count', 'pang.ma', 'chow.holding', 'pang.last', 'pang.send', 'mei.escape', 'chow.gates', 'seven.bowls',
     'ling.yard', 'ma.calm', 'hawk.signed', 'ling.copy', 'ling.cover', 'ling.interrupt', 'ling.copied', 'ling.again', 'tenant.gate', 'chow.defend',
     'chow.trace', 'chow.tuned', 'chow.cut', 'chow.surge', 'chow.relieved', 'chow.rerouted',
     'ling.works', 'ling.roster', 'ling.move', 'ling.vent', 'ling.captured', 'ling.tape', 'hawk.live', 'fong.battery', 'fong.manual', 'fong.brake', 'fong.restored', 'fong.miss', 'tenant.archive', 'visor.cancel', 'diver.echo', 'diver.pair', 'diver.crank', 'diver.float', 'diver.light', 'diver.list', 'ling.dentist', 'ling.found', 'fei.cover', 'fei.trolley', 'fei.brake', 'fei.loose', 'fei.ring', 'fei.finish', 'fei.repair', 'fei.fire', 'fei.bucket', 'fei.glide', 'fei.safe', 'fei.miss',
