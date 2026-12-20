@@ -142,7 +142,7 @@ export async function bootArena(tier: Tier, q: URLSearchParams): Promise<void> {
     for (const a of ['x', 'y', 'z'] as const) feet[a] = Math.abs(hero.pos[a] - was[a]) > 2 ? hero.pos[a] : was[a] + (hero.pos[a] - was[a]) * k;
     const aspect = innerWidth / innerHeight;
     framing.update(dt, feet, aspect);
-    cam.update(dt, feet, aspect, fight.fighting || f.fp > 0 ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) });
+    cam.update(dt, feet, aspect, fight.fighting || f.fp > 0 ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) }, input.move);
     const arm = cam.arm;
     cam.arm = fightLens(cam, phys, feet, aspect, f.fp, f.sights);
     show.draw(fight.slowed(dt), cam);

@@ -23,6 +23,8 @@ const GAP = 0.01;
 const CRAMPED = { least: 1.5, enough: 1.85, down: [0, 0.35, 0.7, 1.05], round: [0, 0.45, 0.9, 1.4, 2, 2.7], idle: 0.3, post: 0.6, every: 0.1, go: 7, back: 2, floor: -0.9 } as const;
 /** the look point stays this far under a roof or a cloth: hard against a sloping one, every way back from there is shut at once */
 const UNDER = 0.35;
+/** Give the player time to start walking after a deliberate camera turn. */
+const FOLLOW_IDLE = 1.6;
 
 export class SpringCamera {
   yaw = 0;
@@ -62,12 +64,13 @@ export class SpringCamera {
   private slope = 0;
   private trauma = 0;
   private idle = 0;
+  private orbitWait: number = CRAMPED.idle;
   private t = 0;
 
   constructor(private phys: Physics) {}
 
   turn(dx: number, dy: number): void {
-    if (dx || dy) this.idle = 0;
+    if (dx || dy) { this.idle = 0; this.orbitWait = FOLLOW_IDLE; this.out.round = 0; }
     this.yaw -= dx;
     this.pitch = clamp(this.pitch - dy, -1.35, 1.3);
   }
@@ -136,7 +139,7 @@ export class SpringCamera {
     // (a post they walk past is no reason to turn: only one they stay behind)
     if (!begun && this.off(this.eye, feet) > CRAMPED.least && (this.hid += CRAMPED.every) < CRAMPED.post) return none;
     let best = none, least = Infinity, most = 0;
-    const still = this.idle > CRAMPED.idle;
+    const still = this.orbitWait === 0;
     for (const down of CRAMPED.down) for (const round of still ? CRAMPED.round : [0]) for (const s of round ? [1, -1] : [1]) {
       const r = Math.min(room(down, round * s), CRAMPED.enough), cost = round + down * 1.6;
       // (what is begun is gone on with; and where nothing is enough, the most there is)
@@ -148,22 +151,31 @@ export class SpringCamera {
   /**
    * @param feet the hero's feet
    * @param follow the hero's heading and level speed: the camera drifts behind a runner who leaves it alone
+   * @param move movement input, including when a wall or train stops the hero
    */
-  update(dt: number, feet: Vec, aspect: number, follow?: { facing: number; speed: number }): void {
+  update(dt: number, feet: Vec, aspect: number, follow?: { facing: number; speed: number }, move?: { x: number; y: number }): void {
     this.t += dt;
     this.idle += dt;
+    // Walking is camera-relative. Orbiting to dodge an obstruction also
+    // steers the hero. Use height and arm length until the stick rests,
+    // and discard a turn already in progress on the first moving frame.
+    this.orbitWait = Math.max(0, this.orbitWait - dt);
+    if (move?.x || move?.y) {
+      this.orbitWait = Math.max(CRAMPED.idle, this.orbitWait);
+      this.out.round = 0;
+    }
     // how steep the ground is they run on (a fall or a jump is not ground): down a stair the lens looks down it, not out over it
     const run = Math.hypot(feet.x - this.feet.x, feet.z - this.feet.z), up = feet.y - this.feet.y;
     this.slope = damp(this.slope, run > 1e-3 && run < 1 && Math.abs(up) < run ? up / run : 0, 2.5, dt);
     Object.assign(this.feet, feet);
-    if (follow && this.idle > 1.6 && follow.speed > 3) {
+    if (follow && this.idle > FOLLOW_IDLE && follow.speed > 3) {
       const d = angDiff(this.yaw, follow.facing + Math.PI);
       if (Math.abs(d) < 0.76 * Math.PI) this.yaw += d * Math.min(1, dt * 0.9);
       this.pitch = damp(this.pitch, -0.1 + clamp(this.slope, -0.7, 0.4) * 0.55, Math.abs(this.slope) > 0.15 ? 1.6 : 0.5, dt);
     }
     const o = this.outlook;
     this.lift = damp(this.lift, (o?.lift ?? 0) * (aspect < 1 ? 1 : 0.5), 1.2, dt); // (a wide picture has less room below)
-    if (o && this.idle > 1.6) {
+    if (o && this.idle > FOLLOW_IDLE) {
       this.yaw += angDiff(this.yaw, o.yaw) * Math.min(1, dt * 1.1);
       this.pitch = damp(this.pitch, -0.15 * o.lift, 0.8, dt);
     }
@@ -174,7 +186,7 @@ export class SpringCamera {
 
     if ((this.outT -= dt) <= 0) { this.outT = CRAMPED.every; this.out = this.wayOut(feet, aspect); }
     this.relief = damp(this.relief, this.out.down, this.out.down ? CRAMPED.go : CRAMPED.back, dt);
-    if (this.out.round && this.idle > CRAMPED.idle) { const turn = this.out.round * (1 - Math.exp(-4 * dt)); this.yaw += turn; this.out.round -= turn; }
+    if (this.out.round && this.orbitWait === 0) { const turn = this.out.round * (1 - Math.exp(-4 * dt)); this.yaw += turn; this.out.round -= turn; }
     const own = clamp(this.pitch + this.shot.tilt, -1.35, 1.3), pitch = Math.min(own, Math.max(CRAMPED.floor, own + this.relief)), pivot = this.pivot(tall);
     const rx = Math.cos(this.yaw), rz = -Math.sin(this.yaw), cp = Math.cos(pitch);
     const fx = -Math.sin(this.yaw) * cp, fy = Math.sin(pitch), fz = -Math.cos(this.yaw) * cp;

@@ -126,7 +126,7 @@ export async function bootCourse(tier: Tier, q: URLSearchParams): Promise<void> 
     cam.riding = rides.carrying !== null;
     const rush = Math.max(0, (hero.speed - M.sprintSpeed) / (M.topSpeed - M.sprintSpeed));
     cam.speedFov = damp(cam.speedFov, rush * 12, 5, dt);
-    cam.update(dt, feet, innerWidth / innerHeight, { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) });
+    cam.update(dt, feet, innerWidth / innerHeight, { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) }, input.move);
     const lens = scenes.lens(dt, innerWidth / innerHeight, k);
     if (!scenes.paused && dt > 0) show?.draw(dt, scenes.actors(k, audio.latency), feet, lens, k);
     view.draw(hero, feet, lens, k);

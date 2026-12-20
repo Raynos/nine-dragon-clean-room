@@ -273,7 +273,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
       Object.assign(cam.look, { yaw: cam.yaw, pitch: cam.pitch });
       cam.arm = 0;
       cam.fov = Number(q.get('fov') ?? 72);
-    } else cam.update(dt, feet, innerWidth / innerHeight, play?.fighting ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) });
+    } else cam.update(dt, feet, innerWidth / innerHeight, play?.fighting ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) }, play?.movement ?? input.move);
     const arm = play?.lens(feet, innerWidth / innerHeight);
     play?.draw(dt);
     // (looked at from near by, they stand in the light, however deep the place)

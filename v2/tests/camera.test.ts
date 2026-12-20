@@ -138,3 +138,25 @@ describe('the arm', () => {
     }
   });
 });
+
+it.each([TALL,WIDE])('keeps a held direction when a train or wall is close behind at aspect %f', async aspect => {
+  const {phys} = await rig([box(0,2,.88,2.8,5,.14)]);
+  const feet = {x:0,y:.03,z:0}, forward = {x:0,y:1}, resting = {x:0,y:0};
+  for(const hz of [30,60]) {
+    const cam = new SpringCamera(phys);
+    cam.turn(cam.yaw,cam.pitch+.16);
+    // Turn to face the stairs, pause, then push into a collision. Input
+    // stays live even at zero speed. A high angle may still clear the head.
+    for(let i=0; i<hz*4; i++) {
+      cam.update(1/hz,feet,aspect,undefined,i<hz*.66?resting:forward);
+      expect(cam.yaw).toBeCloseTo(0,9);
+    }
+    for(let i=0; i<hz*3; i++)cam.update(1/hz,feet,aspect,undefined,resting);
+    expect(Math.abs(cam.yaw)).toBeGreaterThan(.3);
+    expect(cam.heroShown).toBe(true);
+    // Taking the stick back interrupts any remaining orbit immediately.
+    const yaw = cam.yaw;
+    for(let i=0; i<hz; i++)cam.update(1/hz,feet,aspect,undefined,{x:-.35,y:.04});
+    expect(cam.yaw).toBeCloseTo(yaw,9);
+  }
+});

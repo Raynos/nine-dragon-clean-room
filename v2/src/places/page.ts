@@ -104,7 +104,7 @@ export async function bootPlace(tier: Tier, q: URLSearchParams): Promise<void> {
     const k = clock.between;
     for (const a of ['x', 'y', 'z'] as const) feet[a] = was[a] + (hero.pos[a] - was[a]) * k;
     cam.speedFov = damp(cam.speedFov, Math.max(0, (hero.speed - M.sprintSpeed) / (M.topSpeed - M.sprintSpeed)) * 12, 5, dt);
-    cam.update(dt, feet, innerWidth / innerHeight, { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) });
+    cam.update(dt, feet, innerWidth / innerHeight, { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) }, input.move);
     view.draw(hero, feet, cam, k); drawTouch(hero.hook !== null); live?.(now);
     if (now - tagged > 250) { tagged = now; tag.textContent = `${place0.name}, height ${hero.pos.y.toFixed(0)} m at ${hero.pos.x.toFixed(0)}, ${hero.pos.z.toFixed(0)}\n${hero.st}, ${hero.speed.toFixed(1)} m/s${document.body.classList.contains('touch') ? '' : '\nclick to look; WASD run, Space jump (hold to glide), Shift dodge, Q hook, R start'}`; }
   });
