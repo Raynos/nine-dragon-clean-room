@@ -7,6 +7,7 @@ import type { Court, PlaceDef, Road } from '../places/types';
 import { HandCity } from './city';
 import { SWITCH, switchHouse } from '../places/stack/switch-house';
 import { court } from '../places/stack/court';
+import { vein } from '../places/stack/vein';
 import { ward } from '../places/stack/ward';
 import { steps } from '../places/stack/steps';
 import { market } from '../places/stack/market';
@@ -87,6 +88,12 @@ function definition(district: District): PlaceDef {
     spots[id + ':yard-stair'] = [86, SQUARE_Y + 5, 42];
     spots[id + ':yard-roof'] = [85, SQUARE_Y + 10, 30];
   }
+  if (district === 'vein') {
+    spots[id + ':valve-house'] = [-53, SQUARE_Y - 44, 14];
+    spots[id + ':works'] = [-26, SQUARE_Y - 44, 18];
+    spots[id + ':red-pipe'] = [25, SQUARE_Y - 35, 53];
+    spots[id + ':wire'] = [26.84, SQUARE_Y - 35, 54.38];
+  }
   if (district === 'ward') {
     spots[id + ':mask'] = [42, SQUARE_Y - 30, -70];
     spots[id + ':desk'] = [44.8, SQUARE_Y - 30, -56.9];
@@ -122,6 +129,7 @@ function definition(district: District): PlaceDef {
     if (district === 'market') market(b);
     if (district === 'steps') steps(b);
     if (district === 'ward') ward(b);
+    if (district === 'vein') vein(b);
     if (district === 'square') {
       // The street kit is drawn separately. Only collisions and anchors belong here.
       for (const box of STREET.boxes) b.parts.push({ ...box, ghost: true });

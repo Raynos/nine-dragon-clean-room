@@ -181,7 +181,8 @@ export class Game {
   kept(): GameSave {
     this.save.lifts = this.rides.rides.flatMap((r) => r.spec.stops.filter((st) => st.street && r.reached.has(st.id)).map((st) => st.id));
     this.chapter?.switchPuzzle.keepSpot();
-    return this.save;
+    const spot = this.chapter?.hawk.checkpoint;
+    return spot ? { ...this.save, spot: { on: spot.on, at: { ...spot.at } } } : this.save;
   }
   on(f: (e: GameEvent) => void): void { this.ears.push(f); }
   private emit(e: GameEvent): void { for (const f of this.ears) f(e); }
@@ -355,7 +356,7 @@ export class Game {
       near: (at, r, dy = 2.5) => { const p = this.at(at); return Math.hypot(p.x - h.x, p.z - h.z) < r && Math.abs(p.y - h.y) < dy; },
       high: (at) => { const p = this.at(at); return h.y > p.y - 1.2 && Math.hypot(p.x - h.x, p.z - h.z) < 45; },
       hooked: this.hookedAt,
-      cleared: (den) => this.fight.dens.cleared(den),
+      cleared: (den) => this.chapter && den === 'dragon-vein:hawk' ? this.log.flag('hawk-yielded') : this.fight.dens.cleared(den),
       inspectionReady: this.chapter?.carriage.readyForInspection,
       atStation: (line, station) => this.atStation(line, station),
     };
@@ -453,7 +454,7 @@ export class Game {
   }
   private getUp(): void {
     this.downFor = 0;
-    this.fight.revive(this.wakeAt(this.hero.pos));
+    this.fight.revive(this.chapter?.hawk.checkpoint?.at ?? this.wakeAt(this.hero.pos));
     this.rescue.placed();
     this.emit({ type: 'up' });
   }
@@ -522,6 +523,7 @@ export class Game {
       return this.pickPrompt(c, found);
     }
     this.chapter?.surgery.offer(offer);
+    this.chapter?.hawk.offer(offer);
     this.chapter?.archive.offer(offer);
     this.chapter?.switchPuzzle.offer(offer);
     this.chapter?.laundry.offer(offer);
@@ -754,6 +756,7 @@ export class Game {
   /** what the box says: the step, or what is left of it here. Kept until they are well away again */
   get words(): string | null {
     const t = this.log.tracked(), c = t?.step.close;
+    if (t?.step.goal.do === 'fight' && t.step.goal.den === 'dragon-vein:hawk') return this.chapter?.hawk.objective?.text ?? t.step.text;
     if (t?.step.goal.do === 'activity') return this.chapter?.objective(t.step.goal.id)?.text ?? t.step.text;
     // (once they ride, what there was to do on the platform is done)
     if (!t || !c || (t.step.goal.do === 'ride' && this.riding)) return t?.step.text ?? null;
@@ -806,7 +809,9 @@ export class Game {
       }
       case 'carry': return this.at(g.to);
       case 'talk': case 'shop': return this.folk.of(g.to).pos;
-      case 'fight': { const b = this.fight.dens.box(g.den); return b && { x: (b.min.x + b.max.x) / 2, y: b.min.y + 1.5, z: (b.min.z + b.max.z) / 2 }; }
+      case 'fight': {
+        if (g.den === 'dragon-vein:hawk' && this.chapter?.hawk.objective) return this.chapter.hawk.objective.at;
+        const b = this.fight.dens.box(g.den); return b && { x: (b.min.x + b.max.x) / 2, y: b.min.y + 1.5, z: (b.min.z + b.max.z) / 2 }; }
       case 'activity': return this.chapter?.objective(g.id)?.at ?? null;
       case 'carriage': return this.chapter?.carriage.aim ?? this.at('through-tower-station:platform');
       case 'scene': if (g.id === 'carriage-three') return this.chapter?.carriage.aim ?? null;

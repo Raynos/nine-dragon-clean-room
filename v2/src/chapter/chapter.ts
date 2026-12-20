@@ -7,6 +7,7 @@ import { Airwaves, SIGNAL_FLAGS } from './receiver';
 import { Shoes, SHOE_FLAGS } from './shoes';
 import { Battery, BATTERY_FLAGS } from './battery';
 import { Archive, ARCHIVE_FLAGS } from './archive';
+import { Hawk, HAWK_FLAGS } from './hawk';
 import { Surgery, SURGERY_FLAGS } from './surgery';
 import { Trolley, TROLLEY_FLAGS } from './trolley';
 import { StepsFire, STEPS_FIRE_FLAGS } from './steps-fire';
@@ -25,7 +26,7 @@ import { COLLECTOR, THREAD, squareCamps, storyWave } from './encounters';
 
 export type Offer = (at: Vec, reach: number, label: string, action: () => void,
   options?: { small?: boolean; hold?: number }) => void;
-export const MEMORY = [...BATTERY_FLAGS, ...SHOE_FLAGS, ...ARCHIVE_FLAGS, ...SURGERY_FLAGS, ...TROLLEY_FLAGS, 'brace', ...STEPS_FIRE_FLAGS, ...KITE_FLAGS, ...POLE_FLAGS, ...STATION_FLAGS, ...HUNT_FLAGS, ...FIND_FLAGS, ...SIGNAL_FLAGS, 'mei-safe', 'shan-fm', 'shan-roof', 'shan-climb', 'shan-seven', 'shan-wrist',
+export const MEMORY = [...HAWK_FLAGS, ...BATTERY_FLAGS, ...SHOE_FLAGS, ...ARCHIVE_FLAGS, ...SURGERY_FLAGS, ...TROLLEY_FLAGS, 'brace', ...STEPS_FIRE_FLAGS, ...KITE_FLAGS, ...POLE_FLAGS, ...STATION_FLAGS, ...HUNT_FLAGS, ...FIND_FLAGS, ...SIGNAL_FLAGS, 'mei-safe', 'shan-fm', 'shan-roof', 'shan-climb', 'shan-seven', 'shan-wrist',
   'thread-seen', 'thread-grip', 'switch-lit', 'ladder', 'heard-collector', 'price-wave-one', 'price-wave-two'] as const;
 
 /** One instance belongs to one save. Absolutely no wall-clock timers. */
@@ -36,6 +37,8 @@ export class Chapter {
   readonly shoes: Shoes;
   readonly battery: Battery;
   readonly archive: Archive;
+  readonly hawk: Hawk;
+  private hawkResolved = false;
   readonly surgery: Surgery;
   readonly trolley: Trolley;
   readonly stepsFire: StepsFire;
@@ -59,6 +62,7 @@ export class Chapter {
     this.shoes = new Shoes(g);
     this.battery = new Battery(g);
     this.archive = new Archive(g);
+    this.hawk = new Hawk(g);
     this.surgery = new Surgery(g);
     this.trolley = new Trolley(g);
     this.stepsFire = new StepsFire(g);
@@ -103,6 +107,10 @@ export class Chapter {
     this.kite.tick();
     this.trolley.tick();
     this.surgery.tick();
+    this.hawk.tick();
+    if (log.flag('hawk-answered') && !this.hawkResolved) {
+      this.hawkResolved = fight.boss.resolve(log.flag('hawk-spared') ? 'spare' : 'finish', 'dragon-vein:hawk');
+    }
     if (log.step('voices-below')?.goal.do === 'activity' && this.archive.phase === 'idle' && !this.archive.completed) this.archive.start();
     this.archive.tick();
     this.battery.tick();

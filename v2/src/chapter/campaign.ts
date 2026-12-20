@@ -40,6 +40,7 @@ export const INSPECTION: ChapterLine[] = [
   'guard.car','tenant.cover','you.price','tenant.fare','tenant.girl','tenant.window','guard.second','tenant.duck',
 ];
 const station = (id: string): Where => 'through-tower-station:' + id as Where;
+const vein = (id: string): Where => 'dragon-vein:' + id as Where;
 const ward = (id: string): Where => 'taiping-ward:' + id as Where;
 const stairs = (id: string): Where => 'eighteen-steps:' + id as Where;
 const market = (id: string): Where => 'west-market:' + id as Where;
@@ -147,6 +148,18 @@ export const MAIN: Quest[] = [{
     { text: 'Decide where the register belongs', goal: { do: 'talk', to: 'diver', say: ['diver.record','you.sign','diver.chance', {
       choose: [{ say: 'you.clinic', then: ['diver.bed'], flag: 'archive-ward' }, { say: 'you.family', then: ['diver.paper'], flag: 'archive-family' }],
     }] } },
+  ],
+}, {
+  id: 'hawk', name: 'Hawk', district: 'dragon-vein', level: 5, main: true, after: ['the-surgeon'], xp: 92, coins: 118,
+  steps: [
+    { ...fight('Break the line of spotters in the valve house', vein('valve-house'), 61), start: ['ling.roster'] },
+    { text: 'Find Hawk above the pipe works', goal: { do: 'go', at: vein('works'), near: 5 }, start: ['ling.works'], xp: 18 },
+    { ...fight('Follow Hawk onto the red main', vein('hawk'), 130) },
+    { text: 'Get Hawk’s answer on the wire', goal: { do: 'use', at: vein('red-pipe'), verb: 'Open Ling’s channel' }, flag: 'hawk-names-ma' },
+    { text: 'Decide what happens to the shooter', goal: { do: 'talk', to: 'ling', say: [{
+      choose: [{ say: 'you.leave-hawk', then: ['hawk.witness'], flag: 'hawk-spared' },
+        { say: 'you.end-hawk', then: ['ling.captured'], flag: 'hawk-finished' }],
+    }] }, cast: { ling: vein('wire') }, flag: 'hawk-answered', end: ['ling.below'] },
   ],
 }];
 export const SIDES: Quest[] = [{

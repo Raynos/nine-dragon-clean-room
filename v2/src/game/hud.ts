@@ -182,10 +182,11 @@ export class GameHud {
       ['eighteen-down', 'The paint still wet on an empty flat'],
       ['empty-shoes', g.log.flag('claim-cart') ? 'A lantern cart returned to its owners' : 'A family slipped out through a hidden workshop'],
       ['the-surgeon', 'The weight of every home, in carbon'],
+      ['hawk', g.log.flag('hawk-spared') ? 'The man behind the sight, ready to testify' : 'The last words on Ling’s recording'],
       ['voices-below', g.log.flag('archive-ward') ? 'Two beds under the sisters’ names' : 'A page of the register in every home'],
     ] : SEEN;
     if (g.chapter) {
-      card.querySelector('h2')!.textContent = 'The red main';
+      card.querySelector('h2')!.textContent = 'The weight of a city';
       card.querySelector('.next')!.textContent = 'The story pauses here. The trains keep running, and there’s work on the district boards.';
     }
     card.querySelector('ul')!.innerHTML = seen.filter(([quest]) => g.log.isDone(quest)).map(([, what], i) => `<li style="animation-delay:${(0.6 + i * 0.45).toFixed(2)}s">${what}</li>`).join('');

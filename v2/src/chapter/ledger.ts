@@ -11,6 +11,9 @@ const AFTER: Record<string, string> = {
 };
 
 export function retell(c: Chapter, id: string): string {
+  if (id === 'hawk') return c.g.log.flag('hawk-spared') ?
+    'It was my blue coat he was looking for. Shan moved the stool. Hawk will name Chief Engineer Ma in front of the whole yard.' :
+    'It was my blue coat he was looking for. Shan moved the stool. The line went quiet. Ling kept a recording of Hawk naming Ma.';
   if (id === 'voices-below') return c.g.log.flag('archive-ward') ?
     'Wai put the sisters back on the register. Two beds in the ward tonight.' :
     'We put a page of the register in every family’s hands. No names on file.';

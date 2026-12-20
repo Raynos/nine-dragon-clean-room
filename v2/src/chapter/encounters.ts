@@ -4,6 +4,7 @@ import type { Den, DenFoe } from '../foes/dens';
 import type { KindId } from '../foes/data';
 import type { VariantId } from '../foes/variants';
 import { legs, point, role, world } from '../ground/atlas';
+import { HAWK_ARENA } from '../places/stack/hawk';
 import { vec } from '../ground/city';
 
 type Guard = KindId | Pick<DenFoe, 'kind' | 'variant' | 'perch' | 'rare'>;
@@ -18,6 +19,8 @@ const WAVES: Record<string, Wave> = {
   'through-tower-station:yard-scales': { name: 'The weighing floor', level: 2, guards: ['cleaver_boy','cleaver_boy','toll_shooter'], width: 8, depth: 7, radius: 4.1 },
   'through-tower-station:yard-stair': { name: 'Haulage gang', level: 2, guards: ['rope_dart','cleaver_boy','cleaver_boy'], width: 6, depth: 5.7, radius: 3.2 },
   'through-tower-station:yard-roof': { name: 'Over the scales', level: 2, guards: ['toll_shooter','rope_dart','cleaver_boy'], width: 6, depth: 4.4, radius: 3.2 },
+  'dragon-vein:hawk': { name: 'Neon Hawk', level: 6, guards: ['neon_hawk'], boss: true, width: 14, depth: 13 },
+  'dragon-vein:valve-house': { name: 'The spotters', level: 5, guards: ['visor_blade','lookout','visor_gunner'], width: 6.6, depth: 5, radius: 3.46 },
   'taiping-ward:mask': { name: 'Red Mask', level: 5, guards: ['red_mask'], boss: true, width: 13.5, depth: 13.5 },
   'eighteen-steps:cart': { name: 'Seizure detail', level: 3, guards: ['visor_blade','visor_gunner'], width: 5, depth: 6, radius: 2.7 },
   'eighteen-steps:shield-wall': { name: 'The shield wall', level: 4, guards: ['visor_blade','visor_gunner','visor_blade','visor_blade'], width: 8, depth: 6.8, radius: 3.9 },
@@ -55,7 +58,8 @@ export function placeWave(g: Game, id: string, at: Vec, plan: Wave): Den {
 export function storyWave(g: Game, id: string): void {
   const plan = WAVES[id];
   if (!plan || g.fight.dens.has(id)) return;
-  const at = g.at(id), h = g.hero.pos;
+  const at = id === 'dragon-vein:hawk' ? HAWK_ARENA.posts[g.log.flag('hawk-pipe') ? 2 : g.log.flag('hawk-duel') ? 1 : 0] : g.at(id);
+  const h = g.hero.pos;
   const coming = Math.hypot(h.x - at.x, h.y - at.y, h.z - at.z) < 16 && Math.abs(h.y - at.y) < 3;
   g.fight.dens.add({ ...placeWave(g, id, at, plan), once: true, coming });
 }
