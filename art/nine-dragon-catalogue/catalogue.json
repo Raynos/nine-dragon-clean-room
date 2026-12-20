@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T22:04:11.586443+00:00",
+  "updated": "2026-12-20T22:05:44.422936+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1432,10 +1432,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-drawbridge05-cable-crossing-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein"
+      ]
     },
     {
       "id": "dragon-vein.water-residue-decal-kit",
@@ -27066,6 +27069,16 @@
   ],
   "packs": [
     {
+      "name": "Drawbridge 05 · industrial cable tray V2",
+      "desc": "Existing Dragon Vein crossing reauthored with true 50 open side slots, 19 stamped U-section rungs and seven independently selectable meshes. Two actual 34,812 /15,400 triangle GLBs, original 3.05m route and ten sealed cable-end centers preserved; native 34.0–34.2mm jacket-top difference at real crossovers, all ten jacket pairs intersection-free and bounds within 3.70mm. Zero Khronos errors/warnings. Decorative art, not live wiring.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-drawbridge05-cable-crossing-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-drawbridge05-cable-crossing-v2-1.webp",
+      "morePreviews": []
+    },
+    {
       "name": "Persimmon Steps · house slippers V2",
       "desc": "Existing micro apartment floor slippers remastered as independent asymmetric left and right molded textile shoes, turned neck binding, worn indigo repair, actual hollow forefoot and patterned rubber relief. Two native 38,556 / 9,748 triangle pair models, ~57mm real hollow forefoot depth, 261–264mm entry ray depth, 1.72/1.17mm actual tread relief. Actual native reimport, zero nonzero-area failures, source and runtime retained; static wearable prop.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-persimmon-house-slippers-v2",
@@ -27074,7 +27087,8 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-persimmon-house-slippers-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-persimmon-house-slippers-v2-2.webp"
+        "previews/ultra-persimmon-house-slippers-v2-2.webp",
+        "previews/ultra-persimmon-house-slippers-v2-3.webp"
       ]
     },
     {
@@ -27099,7 +27113,11 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-moon-river-register-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-moon-river-register-v2-2.webp",
+        "previews/ultra-moon-river-register-v2-3.webp",
+        "previews/ultra-moon-river-register-v2-4.webp"
+      ]
     },
     {
       "name": "Oxbow · concave wok and open ring V2",
@@ -27125,7 +27143,10 @@
       "preview": "previews/ultra-cloud-loom-crossing-v2-1.webp",
       "morePreviews": [
         "previews/ultra-cloud-loom-crossing-v2-2.webp",
-        "previews/ultra-cloud-loom-crossing-v2-3.webp"
+        "previews/ultra-cloud-loom-crossing-v2-3.webp",
+        "previews/ultra-cloud-loom-crossing-v2-4.webp",
+        "previews/ultra-cloud-loom-crossing-v2-5.webp",
+        "previews/ultra-cloud-loom-crossing-v2-6.webp"
       ]
     },
     {
