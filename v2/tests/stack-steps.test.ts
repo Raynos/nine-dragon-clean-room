@@ -10,6 +10,21 @@ async function street() {
 }
 
 describe('Eighteen Steps', () => {
+  it('takes the marked stair into the workshop and crosses to the back exit', async () => {
+    const place = await street();
+    const bot = new Bot(place, { x: -10.9, y: 240.06, z: 82 });
+    for (const [x, z] of [[-10.9, 93], [3, 93], [-2, 95], [3, 89], [6.4, 90]]) {
+      const h = bot.hero;
+      const ok = bot.run(6, () => {
+        const dx = x - h.pos.x, dz = z - h.pos.z, d = Math.hypot(dx, dz);
+        bot.stick(dx / Math.max(d, 1), dz / Math.max(d, 1));
+        return d < .25;
+      });
+      expect(ok, JSON.stringify(h.pos)).toBe(true);
+      expect(h.grounded).toBe(true);
+      expect(Math.abs(h.pos.y - 240)).toBeLessThan(.41);
+    }
+  });
   for (const [i, ledge] of PERCHES.entries()) {
     it('grapples from the freight deck onto landing ' + (i + 1), async () => {
       const place = await street(), at = trolleyPose(ledge[0], 'low');

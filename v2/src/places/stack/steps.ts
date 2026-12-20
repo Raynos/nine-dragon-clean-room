@@ -146,10 +146,55 @@ function foot(b: Build) {
   for (const x of [54.425, 59.215]) pendant(b, [x, -16.424, 76.713], 'amber', 0.544, 21, 5);
 }
 
+function court(b: Build) {
+  // Herbalists' Court. The workshop where the family shelters is under
+  // the north end of the east gallery. A street crosses to the drains.
+  const low = F - 10, mid = F - 6;
+  const deck = (x0: number, x1: number, z0: number, z1: number) =>
+    b.box('wood', [x0, x1], [mid - .291, mid], [z0, z1]);
+  deck(-21.862, 5.899, 88.11, 91.56);
+  deck(-21.862, -19.16, 91.56, 110.716);
+  deck(-19.16, -16.51, 108.31, 110.716);
+  deck(2.381, 5.899, 91.56, 110.25);
+  b.stair('z', 100.98, 108.31, low, mid, [-19.16, -16.51], { shade: 'wood', railShade: 'red' });
+  const bars = (x: number, z: number, a: number, c: number) => b.rail([x, mid, z], [a, mid, c], { shade: 'red', high: .94 });
+  bars(-19.18, 91.48, -19.18, 108.31); bars(-21.76, 110.65, -16.57, 110.65);
+  bars(-19.18, 91.48, -11.72, 91.48); bars(-8.29, 91.48, 2.43, 91.48);
+  bars(2.43, 91.48, 2.43, 110.15); bars(2.43, 110.15, 5.87, 110.15);
+  b.hook('medicine-ring', [-10, mid + .224, 91.774], [-10, mid, 89.84]);
+  for (const [x, z] of [[-19.62, 91.09], [-15.07, 91.09], [-5.3, 91.09], [-19.64, 96.19], [-20.842, 107.61],
+    [3.145, 99.431], [3.145, 107.617]]) {
+    b.drum('red', x, [low, mid], z, .177);
+    b.drum('metal', x, [low, low + .519], z, .245);
+  }
+  for (const z of [92.791, 105.879]) stall(b, Z(-21.84, 1), z, -10, 1, 5.347);
+  flats(b, X(88.138, 1), [-21.77, 5.811], -1.161, ['wBXwCLB','CCBPwTw'], 918);
+  flats(b, Z(-21.839, 1), [91.811, 114.69], -.799, ['CBCTwB','LXTwCB'], 917);
+  tree(b, -8.736, -10, 103.66, 8.84);
+  for (const x of [-13.627, -3.782]) supper(b, x, -10, 104.37, .664);
+  sign(b, Z(-21.8, 1), 97.349, -7.974, 'herbal', 2.74, .407);
+  sign(b, X(88.41, 1), -4.39, -3.21, 'herbalist', 1.146, .443);
+  for (const z of [92.473, 107.371]) line(b, [-21.598, -2.71, z], [5.641, -2.71, z], 9);
+  for (const x of [-15.554, -1.579]) line(b, [x, 1.951, 88.361], [x, 1.951, 115.612], 9);
+  for (const z of [83.627, 87.27]) pendant(b, [-10.681, -6.031, z], 'amber', .61, 15, 6);
+  pipes(b, Z(-13.91, 1), 78.137, 87.691, -10, 4.159);
+  // The goods yard, drains and tank works remain passable end to end.
+  flats(b, X(95.944, -1), [14.15, 31.852], -10.287, ['BXTLC','PCCBw'], 932);
+  stall(b, X(95.94, -1), 19.653, -14.5, 2, 6.014);
+  pipes(b, Z(31.882, -1), 78.334, 95.693, -14.5, 5.866);
+  line(b, [14.79, -9.621, 83.46], [31.48, -9.621, 83.46], 6);
+  for (const x of [-58.661, -49.317]) pendant(b, [x, -1.393, 99.36], 'cool', .68, 22, 6);
+  pipes(b, X(105.901, -1), -59.81, -44.271, -5, 4.535);
+  pipes(b, X(90.074, 1), -59.45, -44.319, -5, 4.427);
+  for (const z of [62.14, 77.881]) pipes(b, X(z, z < 70 ? 1 : -1), 68.161, 85.918, -20, 6.196);
+  line(b, [68.33, -14.467, 74.267], [85.56, -14.467, 74.267], 6);
+}
+
 export function steps(b: Build) {
   track(b);
   head(b);
   flights(b);
   landing(b);
   foot(b);
+  court(b);
 }
