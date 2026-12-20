@@ -1,5 +1,6 @@
 // The game round the fight: the first slice from a fresh start to its last scene. No renderer and no page: the
 // tests and the bot play exactly this. The page (play.ts) feeds it the buttons, draws what it says, and saves it.
+import { Directions } from '../chapter/directions';
 import { Connections } from '../chapter/connections';
 import { Chapter } from '../chapter/chapter';
 import { CAST } from '../chapter/campaign';
@@ -151,6 +152,7 @@ export class Game {
   readonly save: GameSave;
   private foughtAt = -Infinity;
   private hookedAt = -Infinity;
+  readonly directions = new Directions(this);
   private readonly ways = new Ways();
   private shown: { key: string; t: number; to: Target | null } | null = null;
 
@@ -285,6 +287,7 @@ export class Game {
     this.folk.tick(this.hero.pos, this.fight.foes.filter((f) => f.alive && f.awake).map((f) => f.pos));
     this.chapter?.tick(look);
     this.bestiary?.tick();
+    this.directions.tick();
     this.moments.tick();
     this.passing.tick();
     this.speak();
@@ -768,7 +771,7 @@ export class Game {
     return to;
   }
   /** the mark is not put behind a wall, a pillar or a floor: then it stands nearer, where the hero can see it */
-  private inSight(h: Vec, at: Vec): Vec {
+  inSight(h: Vec, at: Vec): Vec {
     const dx = at.x - h.x, dy = at.y - h.y, dz = at.z - h.z, l = Math.hypot(dx, dy + 0.2, dz);
     if (l < 4) return at;
     const hit = this.fight.phys.cast(h.x, h.y + 1.6, h.z, dx / l, (dy - 0.2) / l, dz / l, l, G_WORLD);

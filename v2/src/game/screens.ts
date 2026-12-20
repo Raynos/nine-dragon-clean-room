@@ -236,7 +236,7 @@ export function gameScreens(g: Game, desk: Desk): void {
           draw();
           if (!touch()) body.querySelector<HTMLButtonElement>(`.foe-index [data-enemy="${enemy}"]`)?.focus({ preventScroll: true });
         }
-        if (quest) { g.log.track(quest); draw(); }
+        if (quest) { g.directions.follow(null); g.log.track(quest); draw(); }
         if (tape && g.chapter) { closeScreen(); replay(g.chapter, tape); }
       });
     },
