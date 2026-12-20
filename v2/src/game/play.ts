@@ -262,7 +262,7 @@ export class Play {
     }
     const { fight } = this.game;
     this.framing = new Framing(cam, fight); this.talk = new TalkCam(cam, s.place.phys); this.close = new TalkLens(s.place.phys); this.aim = new AimHelp(cam, fight); this.kit = new Kit(fight);
-    this.fightView = new FightView(scene, camera, fight, { wet: [] }, { tier: s.phone ? 'phone' : 'desktop', shared: s.town?.view.shared });
+    this.fightView = new FightView(scene, camera, fight, { wet: [] }, { tier: s.phone ? 'phone' : 'desktop', shared: s.town?.view.shared, nearby: s.phone && !!game.chapter });
     honestKeys(s.view.renderer);
     this.warmUp = new WarmUp(scene, () => this.fightView.stock());
     this.fightHud = new ArenaHud(fight, camera, true, this.fightView);

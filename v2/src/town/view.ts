@@ -164,7 +164,12 @@ export class TownView {
   async rehearse(drawn: () => Promise<void>): Promise<void> {
     for (const o of this.group.children) o.visible = false;
     for (const b of this.pool) b.laden(true);
-    const cast = [...this.group.children];
+    // The phone uploads the opening's actor, a street body with props, and
+    // one instance of the shared crowd shader. Other bodies upload in view.
+    const cast = this.tier === 'phone'
+      ? [this.own.get('shan')?.hero.group, this.pool[0]?.hero.group, this.figures.values().next().value?.mesh, this.shade]
+        .filter(o => o !== undefined)
+      : [...this.group.children];
     this.rehearsal.total = cast.length;
     for (const o of cast) {
       const cull = o.frustumCulled;

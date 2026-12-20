@@ -116,7 +116,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const stack = hand instanceof StackCity ? hand : null;
   const who = () => (stack ? settlers(stackFile, true) : hand ? settlers(groundFile) : plans());
   if (peopled) { void who(); orders(tier.name); } // the street's people are worked out, and made, while the city loads
-  if (begin) game.gang(tier.name); // (and the gang's, after them)
+  if (begin && !(stack && tier.name === 'phone')) game.gang(tier.name); // the phone Stack prepares foes near the player
   const was0 = hand ? null : await fetchPlan(), PLAN = was0?.PLAN;
   const spawn = begin?.spawn ?? startAt(q.get('at') ?? 'dragon-gate-square', PLAN!), name = q.get('story') ?? 'netsUp';
   const story = (was0 && name in was0.STORY ? name : 'netsUp') as keyof typeof STORY;
@@ -203,7 +203,8 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
 
   // Before play: the cells round the hero come in and are dressed; then one look all round, so every shader is built
   // behind the title and none in play; then frames until they come evenly. Then cover.ready(): the signal
-  const STILL = { x: 0, y: 0, z: 0 }, LOOKS = 10, EVEN = 12, dev = q.get('dev') === '1';
+  const phone = tier.name === 'phone', LOOKS = phone ? 3 : 10, EVEN = phone ? 2 : 12;
+  const STILL = { x: 0, y: 0, z: 0 }, dev = q.get('dev') === '1';
   let stage: 'cells' | 'look' | 'even' | 'choose' | 'play' = still ? 'play' : 'cells', looks = 0, even = 0, since = 0, asked = 0, faced = cam.yaw, wide = cam.pitch;
   if (play) input.blocked = true;
   document.addEventListener(PLAY, () => { stage = 'play'; input.blocked = false; last = 0; looked.x = looked.y = 0; });
@@ -217,8 +218,17 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
       cover.step('cells', got / Math.max(1, all), `Nearby blocks · ${got} of ${all}`);
       if (got === all && !stream.holds(hero.pos, STILL) && (!look2 || look2.settled(hero.pos)) || (now - since > 45000 && !stream.holds(hero.pos, STILL))) { stage = 'look'; faced = cam.yaw; wide = cam.pitch; }
     } else if (stage === 'look') {
-      cam.yaw = faced + (++looks * 2 * Math.PI) / (LOOKS - 2); cam.pitch = looks === LOOKS - 1 ? 0.7 : looks === LOOKS ? -0.9 : wide;
-      play?.warm(cam.yaw);
+      looks++;
+      if (phone) {
+        // Draw near the starting viewpoint. The full warm-up also uploads
+        // the far city and every hidden set piece into the GPU working set.
+        cam.yaw = faced + (looks === 1 ? 0 : looks === 2 ? .85 : -.85);
+        cam.pitch = looks === 2 ? .35 : wide;
+      } else {
+        cam.yaw = faced + (looks * 2 * Math.PI) / (LOOKS - 2);
+        cam.pitch = looks === LOOKS - 1 ? 0.7 : looks === LOOKS ? -0.9 : wide;
+        play?.warm(cam.yaw);
+      }
       if (looks <= LOOKS) cover.step('look', looks / LOOKS, `Street view ${looks} of ${LOOKS}`);
       if (looks > LOOKS) { play?.warm(null); stage = 'even'; cam.yaw = faced; cam.pitch = wide; since = now; }
     } else if (stage === 'even') {

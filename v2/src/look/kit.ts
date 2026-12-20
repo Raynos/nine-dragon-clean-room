@@ -228,7 +228,8 @@ export class KitChunk {
     return group;
   }
 
-  /** The chunk's one-off geometry, a mesh per material: built once, owned by the chunk. */
+  /** Move the chunk's one-off geometry into a mesh per material. Drop the
+   * source lists once the typed buffers exist. */
   buildStatics(): THREE.Group {
     const group = new THREE.Group();
     for (const [key, s] of this.statics) {
@@ -247,6 +248,7 @@ export class KitChunk {
       mesh.name = `static:${mat}`;
       group.add(mesh);
     }
+    this.statics.clear();
     return group;
   }
 }

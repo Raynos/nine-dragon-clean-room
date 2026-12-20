@@ -45,9 +45,13 @@ const asked: Partial<Record<'phone' | 'desktop', { kind: GangKind; role: GangRol
 /** The gang's heads and faces, asked of the street's worker once. Call it early: it works while the city loads. */
 export function gang(tier: 'phone' | 'desktop'): NonNullable<(typeof asked)['phone']> {
   return (asked[tier] ??= (Object.keys(GANG) as GangKind[]).flatMap((kind) => Array.from({ length: POOL[kind] }, (_, i) => {
-    const role = GANG[kind][i % GANG[kind].length], o: Order = { key: `foe ${kind} ${i}`, seed: role.seed, tier: kitOf(tier), params: role.params as Order['params'], outfit: role.outfit, heads: headsUrl(tier, 'rest') };
+    const { role, o } = foeOrder(tier, kind, i);
     return { kind, role, o, done: tailoring().make(o) };
   })));
+}
+function foeOrder(tier: 'phone' | 'desktop', kind: GangKind, i: number): { role: GangRole; o: Order } {
+  const role = GANG[kind][i % GANG[kind].length];
+  return { role, o: { key: `foe ${kind} ${i}`, seed: role.seed, tier: kitOf(tier), params: role.params as Order['params'], outfit: role.outfit, heads: headsUrl(tier, 'rest') } };
 }
 /** farther off than these (m) a body moves on every second frame, and on every fourth */
 const HALF = 26, QUARTER = 50;
@@ -270,17 +274,44 @@ export class FoeBodies {
   private readonly frustum = new THREE.Frustum();
   private readonly ball = new THREE.Sphere();
   private readonly s: Shown = { now: 0, flash: 0, flashColor: new THREE.Color(1, 1, 1), flashStrength: 0.9, hero: { x: 0, y: 0, z: 0 }, eye: { x: 0, y: 0, z: 0 }, frame: 0, seen: true };
+  private readonly ordered = new Map<GangKind, number>();
+  private fitting: Promise<unknown> = Promise.resolve();
   readonly ready: Promise<void>;
 
   /** `shared`: the street's shaders, if there is a street: then a foe's body needs none of its own */
-  constructor(private readonly scene: THREE.Scene, private readonly camera: THREE.Camera, private readonly tier: 'phone' | 'desktop', private readonly shared: Shared = new Shared()) {
+  constructor(private readonly scene: THREE.Scene, private readonly camera: THREE.Camera, private readonly tier: 'phone' | 'desktop', private readonly shared: Shared = new Shared(), private readonly nearby = false) {
     // a soft shade under each, as the street's people have: a phone gives them no other shadow
     const most = Object.values(POOL).reduce((a, b) => a + b, 0);
     this.shade = new Shadows(3 * most, null);
     this.shade.name = 'foe shade';
     if (tier === 'phone') this.shade.layers.set(LAYER_SMALL);
     scene.add(this.shade);
-    this.ready = this.make();
+    this.there = nearby;
+    this.ready = nearby ? Promise.resolve() : this.make();
+  }
+
+  private prepare(foes: readonly Foe[], hero: Vec): void {
+    const count = new Map<GangKind, number>();
+    for (const foe of foes) {
+      if (!foe.alive || !this.has(foe.kind.id)) continue;
+      if (!foe.awake && Math.hypot(foe.pos.x - hero.x, foe.pos.y - hero.y, foe.pos.z - hero.z) > 100) continue;
+      const kind = foe.kind.id as GangKind;
+      count.set(kind, Math.min(POOL[kind], (count.get(kind) ?? 0) + 1));
+    }
+    for (const [kind, need] of count) {
+      const ordered = this.ordered.get(kind) ?? 0;
+      if (need <= ordered) continue;
+      this.ordered.set(kind, need);
+      for (let i = ordered; i < need; i++) {
+        const { role, o } = foeOrder(this.tier, kind, i);
+        const made = tailoring().make(o);
+        this.fitting = this.fitting.then(async () => {
+          const m = await made;
+          await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+          this.all.push(this.build(kind, role, o, m, false));
+        });
+      }
+    }
   }
 
   /** Puts each together in a frame of its own, as their heads and faces come from the street's worker. */
@@ -302,7 +333,7 @@ export class FoeBodies {
     this.took = performance.now() - from;
     this.there = true;
   }
-  private build(kind: GangKind, role: GangRole, o: Order, m: Made): FoeBody {
+  private build(kind: GangKind, role: GangRole, o: Order, m: Made, warm = true): FoeBody {
     const from = performance.now(), face = new THREE.Texture(m.face as unknown as HTMLImageElement);
     face.colorSpace = THREE.SRGBColorSpace; face.anisotropy = 4; face.generateMipmaps = true; face.needsUpdate = !!m.face;
     const kit = new AdversaryKit(kind);
@@ -315,7 +346,8 @@ export class FoeBodies {
     }
     hero.group.traverse((x) => { if (this.tier === 'phone') { x.castShadow = false; x.layers.set(LAYER_SMALL); } });
     if (this.tier === 'phone') hero.shadows = false;
-    hero.group.position.y = -400; hero.group.visible = true;
+    if (warm) hero.group.position.y = -400;
+    hero.group.visible = warm;
     b.hero.update(1 / 60, b.st);
     this.scene.add(hero.group);
     this.slowest = Math.max(this.slowest, performance.now() - from);
@@ -332,6 +364,7 @@ export class FoeBodies {
   /** Once a frame, before the foes are drawn: where the lens and the hero are, and who has a body. */
   begin(now: number, foes: readonly Foe[], hero: Vec, eye: Vec): void {
     const s = this.s;
+    if (this.nearby) this.prepare(foes, hero);
     s.now = now; s.frame++; Object.assign(s.hero, hero); Object.assign(s.eye, eye);
     this.frustum.setFromProjectionMatrix(this.m.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse), this.camera.coordinateSystem);
     this.lend.assign(foes, hero, this.seen, this.hands);

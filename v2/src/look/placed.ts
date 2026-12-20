@@ -452,22 +452,21 @@ export class PlaceLook {
     stand.geometry.dispose();
     me.light(1);
     lap('sky');
-    // Compile both rain passes once behind the cover. Their initial
-    // intensity is zero, so this cannot appear in the wet floor.
-    if (look.ctx.showers) look.air.rain.visible = look.air.splashes.visible = true;
-    // one frame from over the paving with nothing left out: the mirror is drawn (it is not while the eye is under its
-    // plane, as at the foot of the Covered Road) and every mesh is in it, so their shaders are built now and not in play
-    const was = { pos: camera.position.clone(), quat: camera.quaternion.clone() }, culled: THREE.Object3D[] = [];
-    scene.traverse((o) => { if ((o as THREE.Mesh).isMesh && o.frustumCulled) { o.frustumCulled = false; culled.push(o); } });
-    const views = [[0, 30], [0, -30]];
-    for (const [i, [dx, dz]] of views.entries()) {
-      await p.done?.(.68 + .14 * i, `Rain and reflections · view ${i + 1} of ${views.length}`);
-      camera.position.set(mid.x + dx, groundY + 14, mid.z + dz); camera.lookAt(mid.x, groundY, mid.z); camera.updateMatrixWorld(true);
-      look.frame(0);
-      await (p.renderer.backend as any).device?.queue?.onSubmittedWorkDone?.();
+    if (!phone) {
+      // Warm the desktop rain and mirror with two elevated views of all the placed geometry.
+      if (look.ctx.showers) look.air.rain.visible = look.air.splashes.visible = true;
+      const was = { pos: camera.position.clone(), quat: camera.quaternion.clone() }, culled: THREE.Object3D[] = [];
+      scene.traverse((o) => { if ((o as THREE.Mesh).isMesh && o.frustumCulled) { o.frustumCulled = false; culled.push(o); } });
+      const views = [[0, 30], [0, -30]];
+      for (const [i, [dx, dz]] of views.entries()) {
+        await p.done?.(.68 + .14 * i, `Rain and reflections · view ${i + 1} of ${views.length}`);
+        camera.position.set(mid.x + dx, groundY + 14, mid.z + dz); camera.lookAt(mid.x, groundY, mid.z); camera.updateMatrixWorld(true);
+        look.frame(0);
+        await (p.renderer.backend as any).device?.queue?.onSubmittedWorkDone?.();
+      }
+      for (const o of culled) o.frustumCulled = true;
+      camera.position.copy(was.pos); camera.quaternion.copy(was.quat); camera.updateMatrixWorld(true);
     }
-    for (const o of culled) o.frustumCulled = true;
-    camera.position.copy(was.pos); camera.quaternion.copy(was.quat); camera.updateMatrixWorld(true);
     lap('warm');
     me.times = times;
     // (?times=1: the same on the page, for a browser with no console to read: `from` is when dressing began)

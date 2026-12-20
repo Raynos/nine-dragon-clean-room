@@ -113,9 +113,9 @@ export class FightView {
   readonly people: FoeBodies | null;
 
   /** `people`: give the foes that have them real bodies, of this tier, in the street's shaders if there is a street */
-  constructor(private scene: THREE.Scene, private camera: THREE.PerspectiveCamera, private fight: Fight, arena: Pick<Arena, 'wet'>, people?: { tier: 'phone' | 'desktop'; shared?: Shared }) {
+  constructor(private scene: THREE.Scene, private camera: THREE.PerspectiveCamera, private fight: Fight, arena: Pick<Arena, 'wet'>, people?: { tier: 'phone' | 'desktop'; shared?: Shared; nearby?: boolean }) {
     this.devices = new Devices(scene);
-    this.people = people ? new FoeBodies(scene, camera, people.tier, people.shared) : null;
+    this.people = people ? new FoeBodies(scene, camera, people.tier, people.shared, people.nearby) : null;
     const wet = new THREE.MeshStandardNodeMaterial({ color: 0x28333e, roughness: 0.12, metalness: 0.1, transparent: true, opacity: 0.72, depthWrite: false });
     for (const b of arena.wet) {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(b.max.x - b.min.x, b.max.z - b.min.z), wet);
