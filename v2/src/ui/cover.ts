@@ -7,8 +7,14 @@
 export const READY = 'nine-dragon:ready', PLAY = 'nine-dragon:play';
 /** the steps of a start, and how much of the bar is full when each is done: shares of the time they take */
 export const STEPS = {
-  script: [0.08, 'Fetching the city'], engines: [0.24, 'Fetching the city'], plan: [0.34, 'Drawing the streets'],
-  dress: [0.6, 'Lighting the lamps'], cells: [0.82, 'Building the streets'], look: [0.98, 'A first look round'],
+  script: [.04, 'Loading the game', 'Opening the game files'],
+  engines: [.15, 'Starting the engine', 'Loading graphics and physics'],
+  plan: [.23, 'Opening the city', 'Loading the map and your save'],
+  dress: [.51, 'Lighting the streets', 'Preparing the sky and materials'],
+  scenery: [.76, 'Building the city', 'Setting up the streets and shops'],
+  cells: [.81, 'Checking the streets', 'Finding the ground near you'],
+  look: [.91, 'Preparing the camera', 'Rendering the opening views'],
+  people: [.99, 'Bringing the city to life', 'Preparing the crowd'],
 } as const;
 export type Step = keyof typeof STEPS;
 
@@ -26,18 +32,38 @@ class Cover {
   /** the cover is up again in the middle of play */
   up = false;
 
+  private lastPaint = 0;
+  /** Release the main thread between expensive scenery builds. A resolved
+   * promise only runs microtasks and never paints the new title. */
+  async batch(step: Step, part: number, task: string): Promise<void> {
+    this.step(step, part, task);
+    if (performance.now() - this.lastPaint < 120 || document.hidden) return;
+    await new Promise<void>(resume => setTimeout(resume, 0));
+    this.lastPaint = performance.now();
+  }
+
   /** `part` of this step is done (0 to 1) */
-  step(step: Step, part = 1): void {
+  step(step: Step, part = 1, task?: string): void {
+    if (this.atMenu || this.playing || this.lost) return;
     const i = names.indexOf(step), from = i ? STEPS[names[i - 1]][0] : 0, to = from + (STEPS[step][0] - from) * Math.min(1, Math.max(0, part));
-    if (to <= this.full) return;
-    this.full = to;
-    const next = part < 1 ? step : names[Math.min(names.length - 1, i + 1)], el = root();
+    // Frame stability can reset. Keep showing the current task even if
+    // the previous best run of steady frames was longer.
+    if (to < this.full && step !== 'people' || to === this.full && !task) return;
+    this.full = Math.max(this.full, to);
+    const next = task || part < 1 ? step : names[Math.min(names.length - 1, i + 1)], el = root();
     if (!el) return;
-    el.querySelector<HTMLElement>('.bar i')!.style.transform = `scaleX(${to.toFixed(3)})`;
-    const number = Math.round(to * 100);
+    el.querySelector<HTMLElement>('.bar i')!.style.transform = `scaleX(${this.full.toFixed(3)})`;
+    const number = Math.round(this.full * 100);
     el.querySelector('.bar')!.setAttribute('aria-valuenow', String(number));
     el.querySelector('.percent')!.textContent = number + '%';
-    el.querySelector('.say')!.textContent = STEPS[next][1];
+    const say = el.querySelector('.say')!, work = el.querySelector('.work')!;
+    if (say.textContent !== STEPS[next][1]) say.textContent = STEPS[next][1];
+    const detail = task ?? STEPS[next][2];
+    if (work.textContent !== detail) {
+      work.textContent = detail;
+      el.querySelector<HTMLElement>('.slow')!.hidden = true;
+    }
+    el.querySelector('.bar')!.setAttribute('aria-valuetext', `${number}% · ${detail}`);
   }
 
   /** the picture is gone for good: nothing on this page can be drawn any more */
@@ -51,6 +77,7 @@ class Cover {
     if (!el || !choices.length) return this.begin(choices[0]);
     this.atMenu = true;
     el.querySelector<HTMLElement>('.bar i')!.style.transform = 'scaleX(1)';
+    el.querySelector('.bar')!.removeAttribute('aria-valuetext');
     el.querySelector('.bar')!.setAttribute('aria-valuenow', '100');
     el.querySelector('.percent')!.textContent = '100%';
     const list = el.querySelector<HTMLElement>('.choices')!;
@@ -91,14 +118,14 @@ class Cover {
     this.up = on;
     const el = root();
     if (on && el) {
-      el.querySelector('.say')!.textContent = 'One moment';
+      el.querySelector('.say')!.textContent = 'Loading nearby streets';
       el.querySelector('.bar')!.removeAttribute('aria-valuenow');
     }
     el?.classList.toggle('wait', on);
     el?.classList.toggle('gone', !on);
   }
   /** it could not start: say so, and let them try again */
-  fail(why: string): void { this.stop(`The city did not open. ${why}`, 'Try again'); }
+  fail(why: string): void { this.lost = true; this.stop(`The city did not open. ${why}`, 'Try again'); }
   /** The browser has taken the graphics away (Safari does when memory is short, or after a long sleep): the canvas is black from
    *  now on and only a new page gets another. `kept`: the game was written down just now */
   drop(kept: boolean): void {

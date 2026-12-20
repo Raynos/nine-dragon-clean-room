@@ -164,10 +164,19 @@ export class TownView {
   async rehearse(drawn: () => Promise<void>): Promise<void> {
     for (const o of this.group.children) o.visible = false;
     for (const b of this.pool) b.laden(true);
-    for (const o of [...this.group.children]) { const cull = o.frustumCulled; o.frustumCulled = false; o.visible = true; await drawn(); o.visible = false; o.frustumCulled = cull; }
+    const cast = [...this.group.children];
+    this.rehearsal.total = cast.length;
+    for (const o of cast) {
+      const cull = o.frustumCulled;
+      o.frustumCulled = false; o.visible = true;
+      await drawn();
+      o.visible = false; o.frustumCulled = cull;
+      this.rehearsal.done++;
+    }
     for (const o of this.group.children) o.visible = true;
     for (const b of this.pool) b.laden(false);
   }
+  readonly rehearsal = { done: 0, total: 0 };
   ready(): void { for (const b of [...this.pool, ...this.own.values()]) this.show(b, false); this.playing = true; }
   /** A body nobody sees is out of the scene altogether: three.js works out every bone of what is in it, hidden or not */
   private show(b: Body, on: boolean): void {

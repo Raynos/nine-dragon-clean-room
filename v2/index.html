@@ -48,6 +48,11 @@
   #title .percent { color:var(--amber); font:600 16px ui-monospace,monospace; font-variant-numeric:tabular-nums; }
   #title .bar { margin-top:12px; height:5px; overflow:hidden; background:#eedcb646; }
   #title .bar i { display:block; height:100%; background:linear-gradient(90deg,#e74325,#ffce81); transform:scaleX(0); transform-origin:0 0; transition:transform .35s; }
+  #title .work { margin-top:12px; font-size:15px; line-height:1.35; color:#fff4dc; }
+  #title .readout { display:flex; justify-content:space-between; gap:5px; margin-top:6px; color:#fbdaab; font:500 13px/1.4 ui-monospace,monospace; font-variant-numeric:tabular-nums; }
+  #title .timer { white-space:nowrap; }
+  #title .slow { margin-top:10px; font-size:14px; }
+  #title.ready :is(.work,.readout,.slow) { display:none; }
   #title .route-tip { margin-top:26px; font-weight:400; line-height:1.48; color:#fcf0d5; max-width:24em; }
   #title .choices { display:none; gap:10px; }
   #title.ready .choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -86,14 +91,17 @@
     #title h1 { margin:9px 0 20px; }
     #title:has(.choices button:nth-child(3)) h1 img { max-height:21vh; }
     #title .chapter { font-size:11px; }
-    #title .route-tip { font-size:15px; margin-top:16px; }
+    #title .work { margin-top:8px; font-size:14px; }
+    #title .readout { font-size:12px; }
+    #title .route-tip { font-size:14px; margin-top:12px; }
+    #title:not(.ready) h1 img { max-height:23vh; }
     #title .choices { gap:7px; }
     #title button, #title button.main { min-height:46px; font-size:16px; padding:7px 12px; }
     #title button.main { font-size:18px; padding-right:28px; }
     #title button.main::after { right:15px; }
     #title button small { margin-top:1px; font-size:14px; }
   }
-  @media (max-height:365px) { #title .chapter { display:none; } #title h1 { margin:0 0 12px; } }
+  @media (max-height:365px) { #title .route-tip, #title .chapter { display:none; } #title h1 { margin:0 0 12px; } }
   @media (max-width:359px) { #title button { font-size:15px; } #title button.main { padding:11px 35px 11px 15px; } #title button.main::after { right:17px; } }
   @media (prefers-reduced-motion:reduce) { #title,#title * { transition:none!important; animation:none!important; } }
   /* the readings leave the bottom to the thumbs */
@@ -157,14 +165,43 @@
       <h1><img src="./site/field/lettering.svg" width="456" height="275" alt="Nine Dragon City 九龍城" /></h1>
     </div>
     <div class="foot">
-      <div class="state"><p class="say" role="status">Fetching the city</p><span class="percent" aria-hidden="true">0%</span></div>
+      <div class="state"><p class="say" role="status">Loading the game</p><span class="percent" aria-hidden="true">0%</span></div>
       <div class="bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+      <p class="work">Opening the game files</p>
+      <div class="readout"><span class="files">Reading files</span><span class="timer" role="timer">0:00 elapsed</span></div>
+      <p class="slow" hidden></p>
       <p class="route-tip">The laundry rack in the Goods Yard takes you up to the roofs. Shan will catch up.</p>
       <div class="choices"></div>
     </div>
   </div>
 </div>
 <div id="tag">loading</div>
+<script>
+  // The title is already visible while the entry module downloads.
+  (function (t) {
+    if (!document.documentElement.classList.contains('city')) return;
+    var last = '', changed = 0, shown = -1, timer;
+    function tick() {
+      if (t.matches('.ready,.gone')) { clearInterval(timer); return; }
+      var sec = Math.floor(performance.now() / 1000);
+      if (shown === sec) return;
+      shown = sec;
+      t.querySelector('.timer').textContent = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0') + ' elapsed';
+      var files = performance.getEntriesByType('resource').filter(function (r) {
+        return r.responseEnd && !(r.responseStatus >= 400) && r.encodedBodySize > 0 && r.name.startsWith(location.origin + '/');
+      });
+      var bytes = files.reduce(function (n, r) { return n + r.encodedBodySize; }, 0);
+      if (files.length) t.querySelector('.files').textContent = files.length + (files.length === 1 ? ' file' : ' files') + ' · ' + (bytes / 1e6).toFixed(1) + ' MB';
+      var now = bytes + t.querySelector('.work').textContent + t.querySelector('.percent').textContent;
+      if (now !== last) { last = now; changed = sec; }
+      var slow = t.querySelector('.slow');
+      slow.hidden = sec - changed < 12;
+      if (!slow.hidden) slow.textContent = 'Last change ' + (sec - changed) + 's ago. ' + (navigator.onLine === false ? 'Check your connection.' : 'This step is taking longer than usual.');
+    }
+    timer = setInterval(tick, 200);
+    document.addEventListener('nine-dragon:ready', function () { clearInterval(timer); }, {once:true});
+  })(document.getElementById('title'));
+</script>
 <script type="module" src="./src/main.ts"></script>
 </body>
 </html>

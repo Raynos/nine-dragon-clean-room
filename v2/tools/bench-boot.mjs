@@ -14,23 +14,53 @@ for (const [type,count] of [['page',1],['page',2],['index',2],['bug',1],['index'
     const page=await browser.newPage({viewport:{width:844,height:390}});
     const documents=[], errors=[];
     let failed=0;
+    const pause=type==='index' && count===1;
+    let release;
+    const gate=new Promise(resolve=>{release=resolve;});
+    await page.addInitScript(()=>{
+      const samples=window.coverSamples=[];
+      document.addEventListener('readystatechange',function watch(){
+        const t=document.querySelector('#title');
+        if(!t)return;
+        document.removeEventListener('readystatechange',watch);
+        const sample=()=>samples.push([Number(t.querySelector('.bar').getAttribute('aria-valuenow')),t.querySelector('.work').textContent]);
+        const observer=new MutationObserver(sample);
+        observer.observe(t.querySelector('.bar'),{attributes:true,attributeFilter:['aria-valuenow']});
+        document.addEventListener('nine-dragon:ready',()=>observer.disconnect(),{once:true});
+      });
+    });
     page.on('pageerror',e=>errors.push(e.message));
     page.on('request',r=>{ if (r.isNavigationRequest()) documents.push(r.url()); });
     const match=type==='index' ? /\/assets\/index-[^/]+\.js$/ : /\/assets\/page-[^/]+\.js$/;
-    await page.route(match,route=>{
+    await page.route(match,async route=>{
       // Module preload and import can request the same file. Fail every
       // transfer for the selected document, including browser retries.
       if (documents.length>count) return route.continue();
       failed++;
+      if(pause) await gate;
       return route.fulfill(type==='bug'
         ? {contentType:'application/javascript',body:'throw new Error("diagnostic stays visible")'}
         : {status:503,contentType:'text/plain',body:'unavailable'});
     });
-    await page.goto(base.href,{waitUntil:'domcontentloaded'});
+    await page.goto(base.href,{waitUntil:pause?'commit':'domcontentloaded'});
+    if(pause){
+      // The timer belongs to the initial HTML, even if the entry script never arrives.
+      await page.locator('#title .timer').waitFor();
+      const elapsed=await page.locator('#title .timer').innerText();
+      await page.waitForFunction(prev=>document.querySelector('#title .timer').textContent!==prev,elapsed);
+      assert.equal(await page.locator('#title .percent').innerText(),'0%');
+      release();
+    }
     const playable=count===1 && type!=='bug';
     if(playable) {
       await page.waitForFunction(()=>window.__city?.play?.game?.time>.45,null,{timeout:60000});
       assert.deepEqual(errors,[]);
+      const samples=await page.evaluate(()=>window.coverSamples);
+      assert.ok(samples.every(([n],i)=>n<100 && (!i||n>=samples[i-1][0])));
+      for (const task of ['West Market','Nearby blocks','Street view','Crowd models']){
+        assert.ok(samples.some(([,detail])=>detail.includes(task)),task);
+      }
+      assert.ok(await page.locator('#title .timer').isHidden());
       // A missed file once the player has control must never take them back to the title.
       assert.equal(await page.evaluate(()=>document.dispatchEvent(
         new Event('nine-dragon:missing-script',{cancelable:true}))),true);

@@ -91,7 +91,15 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const onLost = renderer.onDeviceLost;
   let left = (): boolean => false;
   renderer.onDeviceLost = (info) => { onLost.call(renderer, info); if (!cover.lost) cover.drop(left()); };
-  const [phys] = await Promise.all([Physics.create(), renderer.init()]);
+  let first = true;
+  const started = (task: string) => {
+    if (first) cover.step('engines', .5, task);
+    first = false;
+  };
+  const [phys] = await Promise.all([
+    Physics.create().then(p => { started('Starting graphics'); return p; }),
+    renderer.init().then(() => started('Loading movement and physics')),
+  ]);
   keepShaders(renderer);
   cover.step('engines');
   const backend = (renderer.backend as { isWebGLBackend?: boolean }).isWebGLBackend ? 'WebGL2' : 'WebGPU';
@@ -99,7 +107,9 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
 
   // (the heads put together before play, out of their file: src/heads. The gang's are fetched by the worker that makes them)
   const heads = q.has('still') || q.has('walk') || q.has('at') ? null : fetchHeads(headsUrl(tier.name, 'first'));
-  const game = await import('../game/play'), begin = game.played(q) ? await game.begin(q) : null, hand = begin?.hand ?? null;
+  const game = await import('../game/play');
+  cover.step('plan', .4, 'Reading street routes and saved progress');
+  const begin = game.played(q) ? await game.begin(q) : null, hand = begin?.hand ?? null;
   cover.step('plan');
   // (the hand-built city says itself who lives in it: town/spots.ts)
   const peopled = !still && q.get('town') !== '0';
@@ -140,7 +150,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const look2 = old && (q.get('dress') === '1' || (begin && q.get('dress') !== '0')) ? await (await import('../look/city')).CityDress.create({ renderer, view, tier, source: old, at: spawn, cam, hero, yawGiven: q.has('yaw') || !!begin, done: (part) => cover.step('dress', part) }) : null;
   dressed = look2;
   // the Sunny City dressed whole, before the title lifts: every District built by hand, and the blocks of the rest round them
-  const day = plain ?? (hand ? await (await import('../look/placed')).PlaceLook.create({ renderer, view, tier, builds: stack ? stack.drawBuilds() : [...hand.builds.values()], far: stack ? undefined : massing(new Set(hand.places.map((p) => p.id))), at: spawn, done: (part) => cover.step('dress', part) }) : null);
+  const day = plain ?? (hand ? await (await import('../look/placed')).PlaceLook.create({ renderer, view, tier, builds: stack ? stack.drawBuilds() : [...hand.builds.values()], far: stack ? undefined : massing(new Set(hand.places.map((p) => p.id))), at: spawn, done: (part, task) => cover.batch('dress', part, task) }) : null);
   const skyline = stack && q.get('skyline') !== '0'
     ? new (await import('../cityscape/skyline')).Skyline(view.scene, tier.name === 'phone', day && 'look' in day ? day.look : undefined) : null;
   cover.step('dress');
@@ -160,8 +170,11 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   }
   // the street's people. In the game they know its foes, its folk and its quests (town/game.ts)
   const town = peopled ? new Town({ shopCats: !!stack, scene: view.scene, camera: view.camera, sun: day && 'look' in day ? day.look.day : null, phys, tier, sound, rides, plans: who, ready: (p) => stream.ready(cellOf(p.x, p.y, p.z)) }) : null;
+  await cover.batch('scenery', 0, 'Loading character faces');
   await heads;
-  const play = begin && new game.Play({ begin, town, scene: view.scene, camera: view.camera, place, hero, rides, cam, input, sound, q, view, dress: look2, lights: day && 'look' in day ? day : undefined, phone: tier.name === 'phone' });
+  const play = begin && await game.Play.create({ begin, town, scene: view.scene, camera: view.camera, place, hero, rides, cam, input, sound, q, view, dress: look2, lights: day && 'look' in day ? day : undefined, phone: tier.name === 'phone' },
+    (part, task) => cover.batch('scenery', part, task));
+  cover.step('scenery');
   if (town && play?.game.chapter) play.game.chapter.shan.traffic = town.crowd.awake;
   const leadCar = view.lines.find(line => line)?.cars[0];
   const subs = town && !play ? scenePage(NO_SCENES, () => town.said()) : null, folk = (k = 1) => {
@@ -180,7 +193,10 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
       log.flag('steps-open') ? ['tenant','visor'] : log.flag('market-open') ? ['pole'] : log.flag('bounty') ? ['tenant','guard'] : [];
     localCast.push(...witnesses(extras.filter(k=>!localCast.some(f=>f.key===k)),spawn));
   }
-  void town?.load(() => view.drawn(), localCast);
+  void town?.load(() => view.drawn(), localCast).catch(error => {
+    console.error('Could not prepare the crowd', error);
+    cover.fail('The crowd could not load. Check your connection.');
+  });
   left = () => { sound.audio.suspend(); return play ? play.save() : false; };
   const own = { touch: input.touchSens, mouse: input.mouseSens };
   onSettings((s) => { input.touchSens = own.touch * s.turn; input.mouseSens = own.mouse * s.turn; input.invertY = s.invert; input.setKeys(s.keys); cam.shakes = s.shake; sound.audio.setVolumes(s); });
@@ -198,16 +214,22 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     rides.still(); phys.step();
     if (stage === 'cells') {
       const [got, all] = stream.around(hero.pos);
-      cover.step('cells', got / Math.max(1, all));
+      cover.step('cells', got / Math.max(1, all), `Nearby blocks · ${got} of ${all}`);
       if (got === all && !stream.holds(hero.pos, STILL) && (!look2 || look2.settled(hero.pos)) || (now - since > 45000 && !stream.holds(hero.pos, STILL))) { stage = 'look'; faced = cam.yaw; wide = cam.pitch; }
     } else if (stage === 'look') {
       cam.yaw = faced + (++looks * 2 * Math.PI) / (LOOKS - 2); cam.pitch = looks === LOOKS - 1 ? 0.7 : looks === LOOKS ? -0.9 : wide;
       play?.warm(cam.yaw);
-      cover.step('look', looks / (LOOKS + EVEN));
+      if (looks <= LOOKS) cover.step('look', looks / LOOKS, `Street view ${looks} of ${LOOKS}`);
       if (looks > LOOKS) { play?.warm(null); stage = 'even'; cam.yaw = faced; cam.pitch = wide; since = now; }
     } else if (stage === 'even') {
       even = gap < 1600 / tier.fps ? even + 1 : 0;
-      cover.step('look', (LOOKS + even) / (LOOKS + EVEN));
+      const { done, total } = town?.view.rehearsal ?? { done: 0, total: 0 };
+      const crowd = town && !town.there ? done / Math.max(1, total) : 1;
+      const fighters = play?.fightersPrepared ?? 1;
+      const steady = now - since > 4000 ? 1 : Math.min(1, even / EVEN);
+      const task = crowd < 1 ? (total ? `Crowd models · ${done} of ${total}` : 'Preparing the people on your street')
+        : fighters < 1 ? `Preparing fighters · ${Math.floor(fighters * 100)}%` : 'Checking the opening view';
+      cover.step('people', .6 * crowd + .2 * fighters + .2 * steady, task);
       if ((even >= EVEN || now - since > 4000) && (!town || town.there) && (!play || play.peopled)) { stage = 'choose'; cover.ready(begin ? game.choices(begin, q, start) : [], openSettings); }
     }
   };

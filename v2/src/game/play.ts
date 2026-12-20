@@ -171,6 +171,27 @@ export interface Stage { view: View; /** the street's people, who draw the quest
 /** letters to a line of the street's talk, two lines at once (ui/skin.css, .bark) */
 const STREET_ACROSS = 42;
 
+type Report = (part: number, task: string) => Promise<void>;
+
+// The largest fixed meshes used to block the loading screen in one
+// synchronous constructor. Build them before attaching the interactive views.
+async function scenery({ scene, phone, lights }: Stage, report: Report) {
+  await report(.08, 'Dragon Gate Square and the Goods Yard');
+  const court = new Court(scene, phone), yard = new YardFight(scene, phone);
+  await report(.2, 'West Market · stalls and fish tanks');
+  const market = new Market(scene, phone);
+  await report(.31, 'Eighteen Steps · stairways and shops');
+  const steps = new Steps(scene, phone);
+  await report(.43, 'Dragon Vein · tunnels and steam pipes');
+  const vein = new Vein(scene, phone, lights?.look.ctx.noise);
+  await report(.56, 'Flooded archive and evacuation route');
+  const archive = new FloodArchive(scene, phone), evacuation = new Evacuation(scene, phone);
+  await report(.66, 'Taiping Ward · clinics and kitchens');
+  const ward = new Ward(scene, phone);
+  await report(.78, 'Preparing the Courier and the story');
+  return { court, yard, market, steps, vein, archive, evacuation, ward };
+}
+
 export class Play {
   readonly game: Game;
   readonly hints: Hints;
@@ -223,10 +244,15 @@ export class Play {
   private readonly bot: Stranger | null;
   private readonly workshops = new Workshops();
 
-  constructor(private readonly s: Stage) {
+  static async create(s: Stage, report: Report): Promise<Play> {
+    const game = new Game({ place: s.place, hero: s.hero, rides: s.rides, cols: s.begin.cols, save: s.begin.save });
+    return new Play(s, game, game.chapter && await scenery(s, report));
+  }
+
+  private constructor(private readonly s: Stage, game: Game, city: Awaited<ReturnType<typeof scenery>> | null) {
     const { cam, hero, scene, camera, input } = s;
     this.ahead = 'plan' in s.begin.cols ? new Ahead(s.begin.cols) : null;
-    this.game = new Game({ place: s.place, hero, rides: s.rides, cols: s.begin.cols, save: s.begin.save });
+    this.game = game;
     s.sound.audio.workshops = !!this.game.chapter;
     if (this.game.chapter) {
       const { kite } = this.game.chapter;
@@ -261,22 +287,22 @@ export class Play {
     let rang = -1;
     this.loot = new LootView(scene, () => { if (this.game.time - rang > 0.12) { rang = this.game.time; s.sound.audio.play('cash', { volume: 0.35, pitch: 1.2 }); } });
     this.power = this.game.chapter && new StreetPower(scene, this.game.chapter, s.sound.audio, s.lights?.look.lamps);
-    this.court = this.game.chapter && new Court(scene, phone);
-    this.yard = this.game.chapter && new YardFight(scene, phone);
+    this.court = city?.court ?? null;
+    this.yard = city?.yard ?? null;
     this.scales = this.game.chapter && new Scales(scene, this.game.chapter.market);
-    this.market = this.game.chapter && new Market(scene, phone);
-    this.steps = this.game.chapter && new Steps(scene, phone);
+    this.market = city?.market ?? null;
+    this.steps = city?.steps ?? null;
     this.hawkSight = this.game.chapter && new HawkSight(scene, this.game.chapter, body.bones[body.rig.id.chest], s.lights?.look.lamps);
     this.fightView.hawkHasSight = !!this.hawkSight;
     this.gauges = this.game.chapter && new GaugeYard(scene, this.game.chapter, s.lights?.look.lamps,
       (cue,pos,pitch) => s.sound.audio.play(cue,{pos,pitch,volume:1.16}));
-    this.evacuation = this.game.chapter && new Evacuation(scene, phone);
+    this.evacuation = city?.evacuation ?? null;
     this.clinic = this.game.chapter && new SurgeryLights(scene, this.game.chapter.surgery, s.lights?.look.lamps);
     this.theatre = this.game.chapter && new Theatre(scene, this.game.chapter, s.lights?.look.lamps);
     this.tenants = this.game.chapter && new Tenants(scene, this.game.chapter);
-    this.vein = this.game.chapter && new Vein(scene, phone, s.lights?.look.ctx.noise);
-    this.archive = this.game.chapter && new FloodArchive(scene, phone);
-    this.ward = this.game.chapter && new Ward(scene, phone);
+    this.vein = city?.vein ?? null;
+    this.archive = city?.archive ?? null;
+    this.ward = city?.ward ?? null;
     // Don't let rising steam, spray or smoke overwrite opaque normals
     // and motion vectors in the same picture. Match the city's rain.
     const post = s.lights?.look.post;
@@ -644,6 +670,7 @@ export class Play {
   warm(yaw: number | null): void { this.scenes.warm = yaw; if (yaw === null) this.warmUp.done(); else this.warmUp.show(); }
   private readonly warmUp: WarmUp;
   /** the foes that are people have their bodies: the title waits for this as it does for the street's people */
+  get fightersPrepared(): number { return this.fightView.people?.prepared ?? 1; }
   get peopled(): boolean { return this.fightView.people?.there ?? true; }
   thumbs(): ThumbKit { return this.kit.now(); }
 }

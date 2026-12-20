@@ -51,7 +51,7 @@ export interface PlacedPage {
   /** true: the look brings the Courier and poses them (a place on its own); the game brings its own */
   body?: boolean;
   /** told how far along it is, 0 to 1 */
-  done?: (part: number) => void;
+  done?: (part: number, task: string) => void | Promise<void>;
 }
 
 const GATE_SIGN: Record<string, string> = { 'train-gate': 'train-street', 'south-gate': 'square', 'customs-gate': 'customs', 'dragon-gate': 'dragon-gate' };
@@ -293,7 +293,9 @@ export class PlaceLook {
     const q = new URLSearchParams(location.search).get('day');
     if (q !== null && q !== '') me.dayHeld = Math.min(1, Math.max(0, Number(q)));
     if (road) { lightStreet(look, me.dayHeld ?? 1); streetOcclusion(look, p.builds); }
-    p.done?.(0.15);
+    const districts = p.builds.length;
+    let built = 0;
+    await p.done?.(.10, `Rooftops and signs · 0 of ${districts} sections`);
 
     // ---- every District, whole: its fixed parts a few meshes each, its kit modules one batch for all of them ----
     const chunks: KitChunk[] = [], flats: KitChunk[] = [], mirrored: KitChunk[] = [];
@@ -319,6 +321,7 @@ export class PlaceLook {
       me.lots.push({ chunk: d.chunk, flat: null, near: true, box, seen: 0, statics, mirror: true, mid: { x: mx, z: mz, r: out[Math.floor(out.length * 0.8)] ?? 60 } });
       for (const c of d.cells as HomeCell[]) { me.lots.push({ chunk: c.chunk, flat: c.flat, near: true, box: c.box, seen: 0 }); if (c.flat) { flats.push(c.flat); if (c.box.max.y > groundY + 1) mirrored.push(c.flat); } me.count.triangles += c.chunk.triangles; }
       me.group.add(statics);
+      await p.done?.(.10 + .2 * ++built / districts, `Rooftops and signs · ${built} of ${districts} sections`);
       me.count.parts += d.count.parts; me.count.bays += d.count.bays; me.count.marks += d.count.marks; me.count.triangles += d.chunk.triangles;
     }
     for (const l of me.lots) chunks.push(l.chunk);
@@ -398,7 +401,7 @@ export class PlaceLook {
       for (const { mesh, parent } of tails) parent.add(mesh);
     }
     me.count.draws = me.group.children.reduce((n, c) => n + Math.max(1, c.children.length), 0);
-    p.done?.(0.5);
+    await p.done?.(.38, 'Casting shadows across the streets');
 
     // ---- the day: the page's sun and fill, by height; the far shadow drawn once, of the whole place ----
     scene.fog = null;
@@ -443,6 +446,7 @@ export class PlaceLook {
     stand.name = 'place-blocks';
     stand.castShadow = stand.visible = false;
     scene.add(stand);
+    await p.done?.(.45, 'Preparing the sky and reflections');
     await look.finish(new THREE.Vector3(mid.x, groundY + 30, mid.z), far ? [far, stand] : [stand]);
     scene.remove(stand);
     stand.geometry.dispose();
@@ -455,7 +459,9 @@ export class PlaceLook {
     // plane, as at the foot of the Covered Road) and every mesh is in it, so their shaders are built now and not in play
     const was = { pos: camera.position.clone(), quat: camera.quaternion.clone() }, culled: THREE.Object3D[] = [];
     scene.traverse((o) => { if ((o as THREE.Mesh).isMesh && o.frustumCulled) { o.frustumCulled = false; culled.push(o); } });
-    for (const [dx, dz] of [[0, 30], [0, -30]]) {
+    const views = [[0, 30], [0, -30]];
+    for (const [i, [dx, dz]] of views.entries()) {
+      await p.done?.(.68 + .14 * i, `Rain and reflections · view ${i + 1} of ${views.length}`);
       camera.position.set(mid.x + dx, groundY + 14, mid.z + dz); camera.lookAt(mid.x, groundY, mid.z); camera.updateMatrixWorld(true);
       look.frame(0);
       await (p.renderer.backend as any).device?.queue?.onSubmittedWorkDone?.();
@@ -475,7 +481,7 @@ export class PlaceLook {
     }
     p.view.onRender = () => me.frame();
     me.count.ms = performance.now() - t0;
-    p.done?.(1);
+    await p.done?.(.97, 'Setting the skyline');
     (window as any).__placed = me;
     (window as any).__weight = WEIGHT;
     return me;

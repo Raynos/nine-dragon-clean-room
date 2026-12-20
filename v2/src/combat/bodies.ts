@@ -254,6 +254,9 @@ export class FoeBody {
 export class FoeBodies {
   /** all of them are made, and have been drawn once: nothing of theirs is left to build */
   there = false;
+  /** Only the bodies the title actually waits for, excluding LATER. */
+  private required = 0;
+  get prepared(): number { return this.required ? Math.min(1, this.all.length / this.required) : Number(this.there); }
   /** ms the slowest of them held a frame while it was put together; ms from the first asked for to the last drawn; and the bytes they hold on the graphics card, points and pictures */
   slowest = 0; took = 0; bytes = 0;
   /** the same once those made later (LATER) are there too: ms from the first asked for, and when */
@@ -294,6 +297,7 @@ export class FoeBodies {
       if (!LATER.includes(kind)) first = jobs.length;
     }
     this.everybody = Promise.all(jobs).then(() => { this.tookAll = performance.now() - from; });
+    this.required = first;
     await Promise.all(jobs.slice(0, first));
     this.took = performance.now() - from;
     this.there = true;

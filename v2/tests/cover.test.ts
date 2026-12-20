@@ -16,6 +16,10 @@ it('the title needs no script: its words, its bar and its picture are in the pag
   expect(body).toContain('role="progressbar"');
   expect(body).toContain('aria-valuenow="0"');
   expect(body).toContain('class="percent"');
+  expect(body).toContain('class="work"');
+  expect(body).toContain('role="timer"');
+  expect(body).toContain('class="files"');
+  expect(body).toContain('class="slow" hidden');
   expect(body).toContain('class="route-tip"');
   expect(body).toContain('site/field/lettering.svg');
   expect(html.length).toBeLessThan(16_000);
