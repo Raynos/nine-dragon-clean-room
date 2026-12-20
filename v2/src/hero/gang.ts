@@ -11,13 +11,14 @@ import { beltY, prism, type Outfit, type RGB, type Wardrobe } from './garments';
 import type { BodyParams, FaceParams } from './params';
 import { clamp, lerp, spl, ss } from './rng';
 import { sockets } from './skeleton';
+import { livery } from './livery';
 import { DEAD, deadCap, pigtail, talisman } from './dead';
 import { aerial, beamGeo, faceplate, fins, helmet, neon, NEON, smgGeo, vest, vibroGeo, visor } from './visors';
 import { butterflyGeo, coil, dartGeo, flags, guandaoGeo, lanternGeo, OPERA, plumes, pompoms, wings, yoke } from './opera';
 
 const hex = (h: number): RGB => [h >> 16, (h >> 8) & 255, h & 255].map((v) => (v / 255) ** 2.2) as RGB;
 /** the gang's colours, as the eye sees them in the sun */
-export const CARP = { gold: hex(0xf5b51f), orange: hex(0xee6a1c), red: hex(0xcf2a1e), deep: hex(0x8f1b17), cream: hex(0xf1e3c0), ink: hex(0x2a2224) };
+export const CARP = { gold: hex(0xdc9831), orange: hex(0xc45420), red: hex(0xa92720), deep: hex(0x6e1c19), cream: hex(0xf1e3c0), ink: hex(0x2a2224) };
 
 // ---------------------------------------------------------------- the fish
 
@@ -245,6 +246,7 @@ export function chromeArm(W: Wardrobe) {
 /** Everything of the gang's that an outfit asks for, over the kit's clothes. */
 export function gangPieces(W: Wardrobe) {
   const o = W.out, s = W.B.s;
+  livery(W);
   if (o.carp) carp(W);
   if (o.wraps) wraps(W);
   if (o.cap) cap(W);
@@ -336,7 +338,7 @@ const lookout: Outfit = {
 const hawk: Outfit = {
   coat: { col: NEON.pitch, trim: NEON.steel, hem: 0.34, flare: 0.12, sleeve: 1.9, sash: null, belt: NEON.steel },
   trousers: NEON.pitch, boots: { col: NEON.pitch, top: 1.6, sole: 0.035 }, bracers: null, scarf: null, hat: null, sword: false, hook: false,
-  hair: { col: HAIR, style: 'bald' }, helmet: { col: NEON.pitch, glow: NEON.hawk, full: true }, faceplate: { col: [0.016, 0.02, 0.028], glow: NEON.hawk }, vest: { col: NEON.pitch, rib: NEON.steel, glow: NEON.hawk },
+  hair: { col: HAIR, style: 'bald' }, helmet: { col: NEON.pitch, glow: NEON.hawk, full: true }, faceplate: { col: [0.046, 0.061, 0.081], glow: NEON.hawk }, vest: { col: NEON.pitch, rib: NEON.steel, glow: NEON.hawk },
   neon: NEON.hawk, fins: { col: NEON.pitch, glow: NEON.hawk }, held: 'sabre',
 };
 /** A Hopper's: a robe to the ankle the colour of deep water, a cap with its brim turned up, a pigtail, the paper over its face; nothing in its hands, which are held out. */

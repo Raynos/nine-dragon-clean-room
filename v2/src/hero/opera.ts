@@ -20,7 +20,7 @@ const hex = (h: number): RGB => [h >> 16, (h >> 8) & 255, h & 255].map((v) => (v
  */
 export const OPERA = {
   silk: [0.011, 0.011, 0.014] as RGB, ink: [0.008, 0.008, 0.01] as RGB, white: hex(0xf3eee2), crimson: hex(0xc4212c), rose: hex(0xe8457c),
-  violet: hex(0x8a4be0), scarlet: hex(0xf03020), jade: hex(0x18a070), hemp: hex(0xb39a6a), wood: hex(0x5a1a14),
+  violet: hex(0x8a4be0), scarlet: hex(0xe83120), jade: hex(0x18a070), hemp: hex(0xb39a6a), wood: hex(0x5a1a14),
 };
 /** Lacquer: smooth, hard and bright. The kit's shiniest thing that is not a metal is what eyes are made of. */
 const LACQUER = MAT.eye;

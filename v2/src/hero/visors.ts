@@ -52,7 +52,14 @@ export function visor(W: Wardrobe) {
   g.smooth(m0);
   // the glass: a hair's breadth outside it, between the rims, from temple to temple
   const m1 = g.mark(), sk = new Skin().one(head), p = new Vector3(), half = 1.32, na = Math.max(10, Math.round(20 * B.q)), col = [c.glow[0], c.glow[1], c.glow[2], 1];
-  g.grid(na, 4, (i, j) => { const a = lerp(-half, half, j / na); g.ringPoint(rings[i + 1], a, 0.0012 * hk, p); return g.vert(p, sk, a * 0.1, rings[i + 1].v, MAT.glow, col); });
+  g.grid(na, 4, (i, j) => {
+    const a = lerp(-half, half, j / na);
+    g.ringPoint(rings[i + 1], a, 0.0012 * hk, p);
+    // Narrow slit in smoked glass, slightly higher over the two pupils.
+    // The unbroken stripe keeps the colour of its gang at full flare.
+    p.y = y0 + (p.y-y0) * (.17 + .19 * G(Math.abs(a)-.39, .16));
+    return g.vert(p, sk, a * 0.1, rings[i + 1].v, MAT.glow, col);
+  });
   g.smooth(m1);
 }
 

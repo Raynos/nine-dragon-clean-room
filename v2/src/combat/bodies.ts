@@ -191,14 +191,16 @@ export class FoeBody {
     st.armed = f.awake && !lying && !f.broken && this.fights;
     const cleaver = f.boss?.weapon === 'chopper';
     const throwing = f.variant === 'grenadier' && act && !act.tell.struck;
-    const second = cleaver && f.fight.boss.foe === f && f.fight.boss.part > 0;
-    this.kit?.wear(cleaver ? second ? 'han_unbound' : 'han' : throwing ? 'throwing' : f.variant ?? null);
-    st.carry = cleaver ? 'chopper' : hero.anim.carry ?? undefined;
-    st.lookAt = f.gaping ? Object.assign(this.look, f.gaping.at) : f.awake && !lying ? Object.assign(this.look, { x: s.hero.x, y: s.hero.y + 1.5, z: s.hero.z }) : null;
-    st.action = null; st.hookTarget = null;
     const pose = st.opponent!;
     pose.phase = f.boss && f.fight.boss.foe === f ? f.fight.boss.part : 0;
+    if (cleaver) this.kit?.wear(pose.phase ? 'han_unbound' : 'han');
+    else if (this.kind === 'neon_hawk') this.kit?.wear(pose.phase > 1 ? 'pipe' : pose.phase ? 'crossing' : null);
+    else this.kit?.wear(throwing ? 'throwing' : f.variant ?? null);
+    st.carry = cleaver || f.variant === 'brass_butcher' ? 'chopper' : hero.anim.carry ?? undefined;
+    st.lookAt = f.gaping ? Object.assign(this.look, f.gaping.at) : f.awake && !lying ? Object.assign(this.look, { x: s.hero.x, y: s.hero.y + 1.5, z: s.hero.z }) : null;
+    st.action = null; st.hookTarget = null;
     pose.attack = '';
+    pose.burstTime = undefined;
     let face: FacePose | null = f.awake ? FACES.fight : null;
     if (fin) {
       // a finisher is done to him: his half of it, on the hero's clip's clock
@@ -218,6 +220,13 @@ export class FoeBody {
       st.action = { name, t: !act.tell.struck ? tell : act.t < 0.25 ? 1 + Math.max(0, act.t) : 1.25 + Math.min(0.999, (act.t - 0.25) / Math.max(0.1, a.recover - 0.15)) * 0.75 };
       pose.attack = a.id;
       pose.wind = act.tell.strikeAt - act.tell.t0;
+      if (act.shots > 0 && a.every && a.shots && a.shots > 1) {
+        // Short recoil between rounds, then release the stock after the final shot.
+        const elapsed = Math.max(0, act.t - (act.shots - 1) * a.every);
+        const rest = Math.max(.26, a.recover - (act.shots - 1) * a.every);
+        pose.burstTime = act.shots < a.shots ? 1 + .009 * Math.sin(Math.PI * Math.min(1, elapsed / a.every))
+          : elapsed < .25 ? 1 + elapsed : 1.25 + .75 * Math.min(1, (elapsed - .25) / (rest - .25));
+      }
       const to = act.tell.to;
       st.hookTarget = to ? Object.assign(this.aim, to) : Object.assign(this.aim, { x: s.hero.x, y: s.hero.y + 1.2, z: s.hero.z });
       face = !act.tell.struck ? FACES.wind : act.t < 0.3 ? FACES.blow : FACES.spent;

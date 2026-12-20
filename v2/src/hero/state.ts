@@ -127,7 +127,7 @@ export interface HeroState {
   hookTarget?: Vec3Like | null;
   action?: { name: HeroActionName; t: number } | null;
   /** Live opponent's weapon constraints. Wind is the duration of this tell, in seconds. */
-  opponent?: { style: 'shield' | 'pitch' | 'gun' | 'general' | 'porter' | 'hawk' | 'han' | 'other'; phase: number; wind: number; attack: string };
+  opponent?: { style: 'shield' | 'pitch' | 'gun' | 'general' | 'porter' | 'hawk' | 'han' | 'other'; phase: number; wind: number; attack: string; burstTime?: number };
   /** True to carry the sword in the right hand; false to leave it in the scabbard. */
   armed?: boolean;
   /** A load on the forearm and the long coat change how the Courier

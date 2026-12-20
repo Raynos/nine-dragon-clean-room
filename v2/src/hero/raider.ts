@@ -97,6 +97,29 @@ export class Forge {
     );
     this.finish(start);
   }
+  /** Bevels keep the shoulder plates from becoming black rectangles when
+   * viewed against a hot lamp. */
+  shell(rows: [number, number, number, number][], finish: Finish) {
+    const g = this.W.gear,
+      start = g.verts;
+    prism(
+      g,
+      rows.map(([y, w, d, x]) => [
+        this.point(x - w, y, -0.48 * d),
+        this.point(x - w, y, 0.48 * d),
+        this.point(x - 0.57 * w, y, d),
+        this.point(x + 0.57 * w, y, d),
+        this.point(x + w, y, 0.48 * d),
+        this.point(x + w, y, -0.48 * d),
+        this.point(x + 0.57 * w, y, -d),
+        this.point(x - 0.57 * w, y, -d),
+      ]),
+      this.skin,
+      MAT.metal,
+      finish
+    );
+    this.finish(start);
+  }
   box([x, y, z]: Pt, w: number, h: number, d: number, finish: Finish, mat: number = MAT.metal) {
     this.plate(
       [
@@ -112,6 +135,51 @@ export class Forge {
     const g = this.W.gear,
       start = g.verts,
       q = axis(a, b);
+    // Round stock has a burnished edge. Share each rim between the cap and
+    // the wall, with its normal biased slightly towards the machined end.
+    // A round fitting now occupies 2n vertices instead of six per segment.
+    if (n > 4) {
+      const v = new Vector3(),
+        normal = new Vector3(),
+        scale = this.W.B.s;
+      const length = Math.max(0.0001, Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2])),
+        slope = (r - r1) / length;
+      const oq = this.q.clone().multiply(q);
+      for (let i = 0; i < n; i++) {
+        const t = (-i * 2 * Math.PI) / n,
+          x = Math.cos(t),
+          z = Math.sin(t);
+        for (let k = 0; k < 2; k++) {
+          const c = k ? b : a,
+            rad = k ? r1 : r;
+          v.set(rad * x, 0, rad * z).applyQuaternion(q);
+          const vert = g.vert(
+            this.point(c[0] + v.x, c[1] + v.y, c[2] + v.z),
+            this.skin,
+            x * rad * scale,
+            (k * length + z * rad) * scale,
+            mat,
+            finish
+          );
+          g.setNormal(
+            vert,
+            normal
+              .set(x, slope + (k ? 0.4 : -0.4), z)
+              .normalize()
+              .applyQuaternion(oq)
+          );
+        }
+        const s = start + i * 2,
+          next = start + ((i + 1) % n) * 2;
+        g.quad(s, next, next + 1, s + 1);
+        if (i > 0 && i < n - 1) {
+          g.tri(start, next, s);
+          g.tri(start + 1, s + 1, next + 1);
+        }
+      }
+      this.finish(start);
+      return;
+    }
     const section = ([x, y, z]: Pt, rad: number) =>
       Array.from({ length: n }, (_, i) => {
         const t = (-i * 2 * Math.PI) / n;

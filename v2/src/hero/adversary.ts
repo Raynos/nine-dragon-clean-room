@@ -4,7 +4,27 @@ import type { BufferGeometry } from 'three/webgpu';
 import type { Wardrobe } from './garments';
 import { chopperGeo, hold, type GangKind } from './gang';
 import { MAT } from './geo';
-import { Forge, type Pt, IRON, INK, LEAD, STEEL, SILVER, BRASS, GOLD, RED, WINE, HIDE, BONE, JADE, INDIGO, ICE, CORAL, LIME } from './raider';
+import {
+  Forge,
+  type Finish,
+  type Pt,
+  IRON,
+  INK,
+  LEAD,
+  STEEL,
+  SILVER,
+  BRASS,
+  GOLD,
+  RED,
+  WINE,
+  HIDE,
+  BONE,
+  JADE,
+  INDIGO,
+  ICE,
+  CORAL,
+  LIME,
+} from './raider';
 import type { VariantId } from '../foes/variants';
 
 const sides = [-1, 1];
@@ -166,17 +186,17 @@ function poleman(p: Forge, pressure: boolean) {
 function butcher(w: Wardrobe, p: Forge, han: boolean) {
   const enamel = han ? WINE : HIDE,
     edge = han ? STEEL : BRASS;
-  if (han) hold(w, chopperGeo(1.75));
+  hold(w, chopperGeo(han ? 1.75 : 1.42));
   p.on('armR');
   for (let i = 0; i < 3; i++) {
     const x = -0.039 - i * 0.044,
       y = 0.053 - i * 0.073,
       r = 0.14 - i * 0.011;
-    p.plate(
+    p.shell(
       [
-        [y - 0.058, r, 0.123, x, 0],
-        [y + 0.013, r + 0.011, 0.151, x, 0],
-        [y + 0.058, r - 0.027, 0.081, x + 0.024, 0],
+        [y - 0.058, r, 0.112, x],
+        [y + 0.013, r + 0.012, 0.143, x],
+        [y + 0.064, r - 0.048, 0.08, x + 0.018],
       ],
       i === 1 ? LEAD : IRON
     );
@@ -206,7 +226,7 @@ function butcher(w: Wardrobe, p: Forge, han: boolean) {
     }
   } else {
     p.forearm('R');
-    for (const y of [0.048, 0.106, 0.164, 0.222]) p.collar(y, 0.052, 0.093, BRASS);
+    for (const y of [0.06, 0.137, 0.214]) p.collar(y, 0.062, 0.093, BRASS, MAT.metal, 6);
     p.on('hips');
     p.plate(
       [
@@ -323,7 +343,39 @@ function sun(p: Forge) {
   p.rod([0, 0.097, 0.037], [0, 0.58, 0.027], 0.016, LIME, 4, MAT.glow, 0.004);
 }
 
-type Fitting = VariantId | 'han' | 'han_unbound' | 'throwing';
+// The gunner on the high post carries his vanes folded. At the steam
+// crossing a fan opens behind each shoulder. Lower vanes and the illuminated
+// hinges are exposed when he commits to the duel along the pipe.
+function vanes(p: Forge, lower: boolean, finish: Finish) {
+  p.on('chest');
+  for (const side of sides) {
+    const x = side;
+    for (let i = 0; i < 2; i++) {
+      const f = lower ? i + 2 : i;
+      const rear = -0.356 - f * 0.029;
+      const end = 0.317 - f * 0.13;
+      const tip = 0.701 - 0.03 * f;
+      const base: Pt = [x * 0.174, 0.158 - f * 0.026, -0.191];
+      const top: Pt = [x * tip, end, rear];
+      const bottom: Pt = [x * (tip - 0.123), end - 0.097, rear + 0.029];
+      // Hinged vanes have a rolled spar on the upper edge and a folded
+      // feather bevel along the trailing edge. Each tip is independent.
+      p.rod(base, top, 0.052, IRON, 5, MAT.metal, 0.013);
+      p.rod([base[0], base[1] - 0.041, base[2] - 0.013], bottom, 0.081, f % 2 === 0 ? INDIGO : LEAD, 4, MAT.metal, 0.024);
+      p.rod(bottom, top, 0.026, STEEL, 4, MAT.metal, 0.009);
+      p.rod([base[0], base[1] + 0.036, base[2] + 0.031], top, 0.008, finish, 4, MAT.glow, 0.004);
+    }
+    if (lower) {
+      const a: Pt = [x * 0.159, 0.126, -0.153],
+        b: Pt = [x * 0.275, 0.067, -0.243];
+      p.rod(a, b, 0.107, LEAD, 8);
+      p.rod([b[0] - 0.042 * x, b[1] + 0.019, b[2] + 0.031], b, 0.112, finish, 7, MAT.glow);
+      p.rod(b, [x * 0.352, 0.048, -0.283], 0.09, IRON, 8, MAT.metal, 0.062);
+    }
+  }
+}
+
+type Fitting = VariantId | 'han' | 'han_unbound' | 'throwing' | 'crossing' | 'pipe';
 /**
  * A pool member only needs the vertices for its own few trades. The common
  * indices never move. Select one short tail when a body is lent, as a boss
@@ -343,6 +395,14 @@ export class AdversaryKit {
       this.pieces.set(id, new Uint16Array(extend ? g.idx.slice(this.start) : g.idx.splice(this.start)));
     };
     switch (this.kind) {
+      case 'neon_hawk': {
+        const trim = [...w.out.faceplate!.glow, 1];
+        vanes(p, false, trim);
+        save('crossing', true);
+        vanes(p, true, trim);
+        save('pipe');
+        break;
+      }
       case 'cleaver_boy':
         porter(p, false);
         save('collector');

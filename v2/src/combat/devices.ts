@@ -27,17 +27,33 @@ function trolley(): Geo {
 }
 
 /** A double shrouded fan with a glass eye the width of a palm. */
-function drone(): Geo {
-  const g = new Geo();
+function drone(archive = false): Geo {
+  const g = new Geo(), enamel = archive ? 0xaa3b20 : 0x90aeb8, brass = archive ? 0xe7a746 : 0xccc6af;
+  const lamp = () => g.color(archive ? 1.87 : .15, archive ? .53 : .87, archive ? .12 : 1.72).surf(S.emissive);
   g.hex(0x1e2735).surf(S.bareMetal).sphere(0.31, 0, 0, 0, 12, 7, 0.82);
-  g.hex(0xecdfb9).surf(S.paintedMetal).cyl(0.24, 0.18, 0.13, 12, 0, 0, 0.24, 'z');
-  g.color(0.54, 1.7, 2.5).surf(S.emissive).cyl(0.14, 0.12, 0.08, 12, 0, 0, 0.34, 'z');
-  g.hex(0x152639).surf(S.lacquer).cyl(0.072, 0.072, 0.02, 10, 0, 0, 0.38, 'z');
+  g.hex(brass).surf(S.paintedMetal).cyl(0.24, 0.18, 0.13, 12, 0, 0, 0.22, 'z');
+  // The objective projects beyond the luminous ring. With both caps inside
+  // the lens the player sees only a white disk, even face to face.
+  g.hex(0x111b26).surf(S.rubber).cyl(.174,.164,.045,12,0,0,.343,'z');
+  lamp().cyl(.148,.143,.019,16,0,0,.385,'z');
+  g.hex(0x091827).surf(S.lacquer).cyl(.11,.093,.026,14,0,0,.401,'z');
+  lamp().cyl(.032,.028,.011,8,-.037,.021,.427,'z');
+  g.hex(enamel).surf(S.paintedMetal).box(.326,.06,.135,0,.235,.152);
+  g.hex(0x192532).surf(S.rubber).box(.24,.038,.058,0,.233,.206);
   for (const side of [-1, 1]) {
     const x = side * 0.44;
-    g.hex(0xa8c4cd).surf(S.paintedMetal).cyl(0.2, 0.21, 0.078, 12, x, 0.045, 0);
+    g.hex(0x1b2027).surf(S.bareMetal).box(.19,.088,.128,side*.271,.076,0);
+    g.hex(enamel).surf(S.paintedMetal).cyl(0.2, 0.21, 0.078, 12, x, 0.045, 0);
     g.hex(0x1a2730).surf(S.bareMetal).cyl(0.16, 0.16, 0.084, 12, x, 0.045, 0);
-    g.color(0.3, 1.25, 1.7).surf(S.emissive).cyl(0.052, 0.052, 0.115, 10, x, 0.045, 0);
+    lamp().cyl(0.052, 0.052, 0.115, 10, x, 0.045, 0);
+    g.hex(brass).surf(S.paintedMetal).box(.047,.024,.321,x,.134,0).box(.321,.024,.047,x,.134,0);
+    g.hex(0x191e24).surf(S.bareMetal).box(.231,.081,.104,x,.08,.157);
+    lamp().box(.147,.022,.015,x,.081,.21);
+    if (archive) {
+      g.hex(0xaa3b20).surf(S.paintedMetal).tube([V3(x*.42,.095,-.12), V3(x*.77,.332,-.217), V3(x,.376,-.242)], .047);
+      g.hex(brass).surf(S.paintedMetal).box(.119,.075,.137,x,.361,-.226);
+      lamp().box(.064,.03,.019,x,.36,-.151);
+    }
     g.hex(0xd5dde2).surf(S.bareMetal).tube([V3(x * 0.35, -0.13, 0), V3(x * 0.65, -0.3, 0), V3(x, -0.3, 0)], 0.022);
   }
   return g;
@@ -48,12 +64,12 @@ function fuse(): Geo {
     .color(3.1, 0.37, 0.06).surf(S.emissive).cyl(0.129, 0.129, 0.045, 10);
 }
 
-const PARTS = { drone, trolley, fuse };
+const PARTS = { drone, archive: () => drone(true), trolley, fuse };
 type Part = keyof typeof PARTS;
 /** Meshes and geometry are shared across successive visits. */
 export class Devices {
-  private groups: Record<Part, THREE.Mesh[]> = { drone: [], trolley: [], fuse: [] };
-  private used = { drone: 0, trolley: 0, fuse: 0 };
+  private groups: Record<Part, THREE.Mesh[]> = { drone: [], archive: [], trolley: [], fuse: [] };
+  private used = { drone: 0, archive: 0, trolley: 0, fuse: 0 };
   constructor(private scene: THREE.Scene) {}
   private get(id: Part): THREE.Mesh {
     const list = this.groups[id], i = this.used[id]++;
@@ -65,10 +81,10 @@ export class Devices {
     return list[i];
   }
   draw(foes: readonly Foe[], tells: Iterable<Tell>, now: number): void {
-    this.used.drone = this.used.trolley = this.used.fuse = 0;
+    this.used.drone = this.used.archive = this.used.trolley = this.used.fuse = 0;
     for (const f of foes) {
       if (!droneVariant(f.variant)) continue;
-      const body = this.get('drone'), down = f.st === 'dead' || f.st === 'down';
+      const body = this.get(f.variant === 'archive_drone' ? 'archive' : 'drone'), down = f.st === 'dead' || f.st === 'down';
       const bob = Math.sin(now * 5 + f.id) * 0.07, float = down ? 0.32 : f.kind.height * 0.65 + bob;
       body.position.set(f.pos.x, f.pos.y + float, f.pos.z);
       body.rotation.set(down ? -0.9 : bob * 0.8, f.facing, down ? 0.64 : Math.sin(now * 3 + f.id) * 0.09);

@@ -14,6 +14,7 @@ const at = new Vector3(),
 /** Attack data stays on its own clock. Start the visible release in the last
  * fraction of the tell so the leading edge arrives on the damage frame. */
 export function release(a: Action, f: Load): number {
+  if (a.name === 'aim' && f.burstTime !== undefined) return f.burstTime;
   if (!f.attack || a.name === 'aim' || a.name === 'whistle' || a.name === 'halt') return a.t;
   const contact = ACTIONS[a.name].strike;
   if (contact < 1 || contact > 1.2) return a.t;
@@ -144,7 +145,9 @@ export function oppose(p: Pose, tmp: Pose, S: Solver, f: Load, a: Action | null,
       attack = !!a && !!f.attack;
     const draw = attack ? hold * (1 - out) : 0,
       follow = attack ? hit : 0;
-    p.hips.y -= s * (0.048 * ready + 0.018 * draw);
+    p.hips.y -= s * ((0.048 + 0.033 * f.phase) * ready + 0.018 * draw);
+    p.chest.x += 0.112 * f.phase * ready;
+    p.head.x -= 0.081 * f.phase * ready;
     p.chest.y -= 0.172 * ready;
     S.trunk(p);
     S.fromChest(
@@ -206,7 +209,7 @@ export function oppose(p: Pose, tmp: Pose, S: Solver, f: Load, a: Action | null,
     const crouch = (hawk ? 0.079 : 0.039) + f.phase * 0.014;
     p.hips.y -= crouch * s * ready;
     p.chest.x += (hawk ? 0.172 : 0.091) * ready + 0.049 * hold;
-    p.chest.z += (hawk ? -0.155 : 0.09) * ready;
+    p.chest.z += (hawk ? -0.155 - 0.035 * f.phase : 0.09 + 0.08 * f.phase) * ready;
     p.chest.y += (hawk ? 0.31 : 0.24) * ready;
     p.head.x -= (hawk ? 0.148 : 0.092) * ready;
     if (!a || stage < 1) {
@@ -216,8 +219,8 @@ export function oppose(p: Pose, tmp: Pose, S: Solver, f: Load, a: Action | null,
         along.set(-0.59, -0.25 + 0.162 * run, -0.783);
         edge.set(-0.81, -0.54, 0.26);
       } else {
-        S.fromChest(-0.303, -0.191 + 0.022 * bounce, 0.231, at);
-        along.set(-0.436, 0.87, 0.287 + 0.15 * run);
+        S.fromChest(-0.303 - 0.032 * f.phase, -0.191 + 0.022 * bounce + 0.194 * f.phase, 0.231, at);
+        along.set(-0.436 + 0.63 * f.phase, 0.87, 0.287 + 0.15 * run - 0.62 * f.phase);
         edge.set(-0.34, -0.52, 0.91);
       }
       grip(S, p, tmp, 'R', ready);

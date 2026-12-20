@@ -1,5 +1,9 @@
 import { expect, it } from 'vitest';
-import { Vector3, type SkinnedMesh } from 'three/webgpu';
+import { FoeBody } from '../../src/combat/bodies';
+import { Devices } from '../../src/combat/devices';
+import { M } from '../../src/metrics';
+import { ring } from './ring';
+import { Color, Scene, Vector3, type SkinnedMesh } from 'three/webgpu';
 import { VARIANTS, droneVariant, type VariantId } from '../../src/foes/variants';
 import { GANG, type GangKind } from '../../src/hero/gang';
 import { create } from '../../src/hero/hero';
@@ -108,4 +112,62 @@ it('lands the leading edge on the last frame of every length of melee tell', () 
       expect(at(2)).toBe(2);
     }
   }
+});
+
+it('opens the Hawk’s shoulder fans in two stages and folds them on return to the post', () => {
+  const { g, kit } = make('neon_hawk', 'npcPhone');
+  const perch = g.drawRange.count;
+  kit.wear('crossing');
+  const crossing = g.drawRange.count;
+  kit.wear('pipe');
+  expect(g.drawRange.count).toBeGreaterThan(crossing);
+  expect(crossing).toBeGreaterThan(perch);
+  kit.wear(null);
+  expect(g.drawRange.count).toBe(perch);
+});
+
+it('recoils on each actual round in a Visor burst', async () => {
+  const r = await ring({ level: 5 }),
+    [f] = r.face(['visor_gunner'], 8);
+  const { h, kit } = make('visor_gunner', 'npcPhone');
+  const b = new FoeBody('visor_gunner', h, h.rig.m.H, kit);
+  b.give(f);
+  const a = f.kind.attacks.find(v => v.id === 'burst')!;
+  f.begin(a, r.fight.time + a.wind);
+  const hero = r.hero.pos;
+  const s = {
+    now: 0,
+    flash: 0,
+    flashColor: new Color(1, 1, 1),
+    flashStrength: 0.9,
+    hero,
+    eye: { x: hero.x, y: hero.y + 2, z: hero.z + 3 },
+    frame: 0,
+    seen: true,
+  };
+  const kicks = new Set<number>();
+  for (let i = 0; i < 3 / M.tick && f.act; i++) {
+    r.tick();
+    if (!f.act) break;
+    s.frame++;
+    s.now = r.fight.time;
+    b.show(f, M.tick, s);
+    if ((b.st.opponent?.burstTime ?? 0) > 1.004) kicks.add(f.act.shots);
+  }
+  expect(kicks.size).toBe(a.shots);
+});
+
+it('keeps an archive drone distinct from the ordinary camera without adding draw calls', async () => {
+  const r = await ring({ level: 5 }),
+    scene = new Scene(),
+    deck = new Devices(scene);
+  const foes = (['drone', 'archive_drone'] as const).map((variant, i) => r.fight.spawn('lookout', 5, { x: i * 3, y: 50, z: -4 }, { variant }));
+  deck.draw(foes, [], 0);
+  const active = scene.children.filter(o => o.visible);
+  expect(active).toHaveLength(2);
+  expect(active[0].name).not.toBe(active[1].name);
+  deck.draw([], [], 1);
+  expect(scene.children.every(o => !o.visible)).toBe(true);
+  deck.draw(foes, [], 2);
+  expect(scene.children).toHaveLength(2);
 });
