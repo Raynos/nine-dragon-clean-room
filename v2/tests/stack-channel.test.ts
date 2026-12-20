@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import { bed, channelLamps, channelSigns, dryChannel, tide } from '../src/cityscape/dry-channel';
+import { bendSigns, floodLamps, floodWall } from '../src/cityscape/flood-wall';
 import { FLOORS, height } from '../src/ground/atlas';
 import { Geo } from '../src/look/geo';
 import type { Lamp } from '../src/look/lamps';
@@ -52,4 +53,35 @@ it('marks both approaches and puts each working lamp above the sloping bed', () 
     expect(l.x).toBeGreaterThan(left);
     expect(l.x).toBeLessThan(right);
   }
+});
+
+it.each([true, false])('keeps the tiled turn, lamps and strainers on the banks and the stair junction open (phone %s)', phone => {
+  const turn = FLOORS.find(f => f.id === 'f1')!;
+  const [x0,x1,z0,z1] = turn.floor;
+  const g = new Geo();
+  floodWall(g,phone);
+  expect(g.triangleCount).toBeLessThan(phone ? 2700 : 3400);
+  const mesh = g.build(), p = mesh.getAttribute('position'), indices = mesh.index!;
+  const bank = (i:number) => {
+    const x = p.getX(i), z = p.getZ(i), d = p.getY(i) - turn.y[0];
+    if (x < x0 || x > x1 || d < .3 || d > turn.h) return 0;
+    if (z >= z0 && z < z0 + .15) return 1;
+    if (z <= z1 && z > z1 - .15 && x < left) return 2;
+    return 0;
+  };
+  for (let i = 0; i < indices.count; i += 3) {
+    if (!(bank(indices.getX(i)) & bank(indices.getX(i+1)) & bank(indices.getX(i+2))))
+      throw Error('Outside a bank at triangle ' + i/3);
+  }
+  for(const [,,x,y,z,w] of bendSigns){
+    expect(Math.max(z-z0,0)).toBeLessThan(.15);
+    expect(y-w/8).toBeGreaterThan(turn.y[0]);
+    expect(x-w/2).toBeGreaterThan(x0);
+    expect(x+w/2).toBeLessThan(x1);
+  }
+  const lights: Lamp[] = [];
+  floodLamps({lamp(l){ lights.push(l); return l; }});
+  expect(lights.filter(l=>l.z<0)).toHaveLength(3);
+  expect(lights.filter(l=>l.z>0)).toHaveLength(5);
+  mesh.dispose();
 });
