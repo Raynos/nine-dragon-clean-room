@@ -19,7 +19,11 @@ const RISES = 1.2;
 /** the blade stays out this long after a fight (s) */
 const OUT = 4;
 /** which of the body's three swings a move is */
-const SWING: Record<string, HeroActionName> = { cut: 'slash1', 'back cut': 'slash2', thrust: 'slash3', 'draw cut': 'slash3', left: 'slash1', right: 'slash2', 'left again': 'slash1', scissor: 'slash3', 'slip cut': 'slash3', counter: 'slash2', finisher: 'slash3' };
+const SWING: Record<string, HeroActionName> = {
+  cut: 'slash1', 'back cut': 'slash2', thrust: 'slash3', 'draw cut': 'slash3',
+  left: 'slash1', right: 'slash2', 'left again': 'slash1', scissor: 'slash3', 'slip cut': 'slash3',
+  launch: 'slash2', 'sky cut': 'slash1', 'sky fall': 'plunge', 'hook throw': 'shove',
+};
 
 /** how much of the blade's way is behind it when the blow counts: that moment is the one the hit-stop holds, and there the
  *  blade is in the body it hits, not over the shoulder */

@@ -12,6 +12,14 @@ export class Kit {
   now(): ThumbKit {
     const f = this.fight.fighter;
     if (f.drawn === 'ranged') return { shown: BOW, names: { holster: 'Blade' }, lit: f.aiming ? ['aim'] : undefined };
-    return { shown: f.has('butterfly') ? BLADES_BOW : f.has('crossbow') ? BLADE_BOW : BLADE, names: { holster: 'Bow', nextMelee: 'Swap', attack: f.finish ? 'Finish' : f.counter > 0 ? 'Counter' : 'Cut' }, lit: f.finish || f.counter > 0 ? ['attack'] : undefined };
+    const grab = f.grab, cut = f.finish ? 'Finish' : f.counter > 0 ? 'Counter' : f.follow;
+    const lit: ThumbAction[] = [];
+    if (cut) lit.push('attack');
+    if (grab) lit.push('grapple');
+    return {
+      shown: f.has('butterfly') ? BLADES_BOW : f.has('crossbow') ? BLADE_BOW : BLADE,
+      names: { holster: 'Bow', nextMelee: 'Swap', attack: cut ?? 'Cut', grapple: grab ? 'Throw' : 'Hook' },
+      lit,
+    };
   }
 }

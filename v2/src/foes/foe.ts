@@ -92,6 +92,8 @@ export class Foe {
   private calm = 0;
   private sound = 0;
   private thrown = false;
+  /** Momentum still available for one wall impact after a grapple throw. */
+  private hurled = false;
   /** the last blow it took: when, which way it went, and whether it was a hard one. The body tips with it */
   struck: { at: number; x: number; z: number; hard: boolean } | null = null;
   get rank(): Rank { return this.boss ? 'boss' : this.rare ? 'rare' : this.kind.elite ? 'elite' : 'common'; }
@@ -267,7 +269,7 @@ export class Foe {
   tick(): void {
     if (this.gone) return; // taken away by another foe's tick
     this.stT += DT;
-    if (this.fight.fighter.act?.kill === this) {
+    if (this.fight.fighter.paired === this) {
       // Both performers hold the same mark through contact and the release of the clip.
       const h = this.fight.hero.pos;
       this.facing = Math.atan2(h.x - this.pos.x, h.z - this.pos.z);
@@ -723,19 +725,22 @@ export class Foe {
     else if (broke || (looking && !this.kind.elite)) this.reel(FOES.guardBreak, true);
     // an elite in its swing is not to be traded with: light cuts count, but only a heavy stops the blow
     else if (this.kind.elite && !b.heavy && this.st === 'attack' && !this.act?.tell.struck) this.poise = Math.min(this.kind.poise - 0.5, this.poise + poise);
-    else if (b.heavy && !b.bolt && b.knock && !this.kind.elite && this.steady <= 0 && this.st !== 'air' && !this.perched) { this.fling(b.dx * b.knock, b.dz * b.knock); return { amount, blocked, killed: false }; }
+    else if (b.heavy && !b.bolt && b.knock && !this.kind.elite && this.steady <= 0 && this.st !== 'air' && !this.perched) { this.hurl(b.dx * b.knock, b.dz * b.knock, FOES.thrown); return { amount, blocked, killed: false }; }
     else if (this.steady <= 0 && this.st !== 'air' && (this.poise += poise) >= this.kind.poise) this.reel(FOES.stagger, false);
     if (b.knock && this.st !== 'air' && !this.kind.elite) this.push(b.dx * b.knock, b.dz * b.knock);
     return { amount, blocked, killed: false };
   }
   /** off its feet, and on its back where it comes down */
-  private fling(x: number, z: number): void {
+  hurl(x: number, z: number, lift: number, wall = false): void {
+    if (!this.alive || this.st === 'fallen' || this.boss || this.kind.elite) return;
+    const fresh = this.st !== 'air';
     this.poise = 0; this.steady = FOES.down + FOES.steady;
     this.cancel('air');
     this.thrown = true;
-    this.push(x, z); this.vel.y = FOES.thrown;
-    this.grounded = false; this.peak = this.pos.y;
-    this.fight.emit({ type: 'thrown', foe: this });
+    this.hurled = wall;
+    this.push(x, z); this.vel.y = lift;
+    this.grounded = false; this.peak = fresh ? this.pos.y : Math.max(this.peak, this.pos.y);
+    if (fresh) this.fight.emit({ type: 'thrown', foe: this });
   }
   reel(secs: number, guard: boolean): void {
     if (!this.alive || this.st === 'fallen') return;
@@ -824,7 +829,7 @@ export class Foe {
         const k = 1 - Math.exp(-(this.slipT > 0 ? 3 : w.speed ? FOES.accel : lunging ? 4 : 10) * DT);
         v.x += (w.x * w.speed - v.x) * k; v.z += (w.z * w.speed - v.z) * k;
       }
-      if (f.fighter.act?.kill !== this) this.crowd();
+      if (f.fighter.paired !== this) this.crowd();
       // the edge guard: along the edge if that has floor, else not at all
       const drops = !!(this.way?.[0]?.drop || this.way?.[1]?.drop) && w.speed > 0;
       const l = Math.hypot(v.x, v.z);
@@ -841,6 +846,13 @@ export class Foe {
     const touch = f.phys.move(this.cap, dx, dy, dz, o, FILTER);
     if (was && dy === 0 && want > 1e-4 && Math.hypot(o.x, o.z) < want * 0.5) f.phys.stepUp(this.cap, dx / want, dz / want, o);
     this.pos.x += o.x; this.pos.y += o.y; this.pos.z += o.z;
+    // Use actual capsule travel. A blocked throw ends here even if the player
+    // turns away or an intervening wall was out of view at the time of release.
+    if (this.hurled && this.st === 'air' && want > 0.08 && dx * o.x + dz * o.z < want * want * 0.45) {
+      this.hurled = false;
+      v.x *= -0.15; v.z *= -0.15; v.y = Math.min(0, v.y);
+      f.fighter.wallImpact(this, dx / want, dz / want);
+    }
     if (v.y > 0 && o.y < dy * 0.5 - 1e-4) v.y = 0;
     this.grounded = touch && v.y <= 0.5;
     if (this.grounded) { if (!was) this.land(); v.y = -2; } else this.peak = Math.max(was ? this.pos.y : this.peak, this.pos.y);
@@ -877,6 +889,7 @@ export class Foe {
 
   private land(): void {
     const f = this.fight, fall = this.peak - this.pos.y;
+    this.hurled = false;
     if (this.st === 'air') {
       this.vel.x *= 0.3; this.vel.z *= 0.3;
       if (this.boss && !this.thrown) { this.way = null; this.peak = this.pos.y; return this.enter('fight'); } // (he meant to)

@@ -11,9 +11,11 @@ export function feel(fight: Fight, cam: SpringCamera): void {
     switch (e.type) {
       case 'hit': {
         const { hit: h } = e, bow = h.weapon === 'crossbow', k = h.blocked ? 0.35 : h.heavy ? 1.7 : h.crit || h.killed ? 1.3 : 1;
-        cam.shake((bow ? 0.08 : 0.15) * k);
-        if (!bow) knock(h.dx, h.dz, 0.011 * k);
-        if (h.heavy && !h.blocked && !bow) cam.punch(-2.4);
+        if (h.stop && h.weapon !== 'drop' && h.move !== 'finisher') {
+          cam.shake((bow ? 0.08 : 0.15) * k);
+          if (!bow) knock(h.dx, h.dz, 0.011 * k);
+          if (h.heavy && !h.blocked && !bow) cam.punch(-2.4);
+        }
         // the last of them
         if (h.killed && !bow && !fight.foes.some((f) => f !== h.foe && f.alive && f.awake)) fight.slow(...RULES.slow.last);
         break;

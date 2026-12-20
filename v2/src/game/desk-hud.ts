@@ -30,12 +30,13 @@ export function skillsOf(f: Skilled): Slot[] {
 /** what the bar shows now. Nothing that cannot be had yet: the bow comes with its level, the second blade with its own */
 export function slots(fight: Fight): Slot[] {
   const f = fight.fighter, more = f as unknown as Skilled, h = fight.hero, up = h.stamina >= M.dodgeCost, bow = f.drawn === 'ranged', out: Slot[] = [];
+  const cut = f.finish ? 'Finish' : f.counter > 0 ? 'Counter' : f.follow, grab = f.grab;
   if (bow) out.push(
     { id: 'fire', icon: 'fire', name: 'Shoot', side: 'left', mouse: 'left', ready: f.reloading <= 0 && f.ammo > 0, count: `${f.ammo}` },
     { id: 'aim', icon: 'aim', name: 'Aim', side: 'left', mouse: 'right', ready: true, lit: f.aiming },
     { id: 'reload', icon: 'reload', name: 'Load', side: 'left', deed: 'reload', ready: f.ammo < WEAPONS.crossbow.mag, lit: f.reloading > 0 },
   ); else out.push(
-    { id: 'attack', icon: 'cut', name: more.finish ? 'Finish' : 'Cut', side: 'left', mouse: 'left', ready: true, lit: !!more.finish || (more.counter ?? 0) > 0 },
+    { id: 'attack', icon: 'cut', name: cut ?? 'Cut', side: 'left', mouse: 'left', ready: true, lit: !!cut },
     { id: 'heavy', icon: 'heavy', name: 'Heavy', side: 'left', mouse: 'right', ready: up },
   );
   if (!bow && more.counter !== undefined) out.push({ id: 'parry', icon: 'parry', name: 'Parry', side: 'left', deed: 'parry', ready: true });
@@ -43,7 +44,7 @@ export function slots(fight: Fight): Slot[] {
   out.push(
     { id: 'dodge', icon: 'dodge', name: 'Dodge', side: 'right', deed: 'dodge', ready: up },
     { id: 'jump', icon: 'jump', name: 'Jump', side: 'right', deed: 'jump', ready: true },
-    { id: 'grapple', icon: 'grapple', name: 'Hook', side: 'right', deed: 'grapple', ready: h.hook !== null || f.hookFoe !== null, lit: h.hook !== null },
+    { id: 'grapple', icon: 'grapple', name: grab ? 'Throw' : 'Hook', side: 'right', deed: 'grapple', ready: !!grab || h.hook !== null || f.hookFoe !== null, lit: !!grab || h.hook !== null },
   );
   if (f.has('crossbow')) out.push({ id: 'holster', icon: bow ? 'blade' : 'bow', name: bow ? 'Blade' : 'Bow', side: 'right', deed: 'holster', ready: true });
   if (f.has('butterfly') && !bow) out.push({ id: 'nextMelee', icon: 'swap', name: 'Swap', side: 'right', deed: 'nextMelee', ready: true });

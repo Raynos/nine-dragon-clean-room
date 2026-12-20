@@ -34,6 +34,7 @@ export class Framing {
   private turning = false;
   private wait = 0;
   private on = 0;
+  private lift = 0;
   private readonly eye: Vec = { x: 0, y: 0, z: 0 };
 
   constructor(private cam: SpringCamera, private fight: Fight) {}
@@ -50,7 +51,10 @@ export class Framing {
     this.upFor -= dt;
     const over = this.wantOver, going = over > this.over;
     this.over = damp(this.over, over, going ? FRAME.up : FRAME.down, dt);
-    shot.rise = FRAME.rise * this.on + this.over;
+    const air = fight.fighter.airTarget;
+    const lead = air ? clamp((air.pos.y - feet.y + Math.max(0, air.vel.y) * 0.1) * 0.35, 0, 0.8) : 0;
+    this.lift = damp(this.lift, lead, air ? 10 : 6, dt);
+    shot.rise = FRAME.rise * this.on + this.over + this.lift;
     // (up there with the arm still short, as when the bow is put away, it would look straight down on a hat)
     shot.haste = this.over > 0.3 ? FRAME.haste : 1;
     shot.side = aspect < 1 ? FRAME.sideTall * this.on : 0;
@@ -91,6 +95,14 @@ export class Framing {
   /** one foe at a time, and not a new one at every blow */
   private choose(dt: number): void {
     const two = this.fight.focus(FRAME.attacker, FRAME.near);
+    const pair = this.fight.fighter.paired ?? this.fight.fighter.airTarget;
+    if (pair && !pair.gone) {
+      if (this.foe !== pair) this.wait = 0;
+      this.foe = pair;
+      this.also = two.find((x) => x !== pair) ?? null;
+      this.other.foe = null;
+      return;
+    }
     if (this.foe && !this.foe.open) this.foe = null;
     // of the two, the one it already frames stays first: the other is shown beside him when that can be done
     // (but whoever is about to strike from out of the picture comes first, if the one it frames is not striking himself)
@@ -115,7 +127,7 @@ export class Framing {
     const look = (y: number, s: number, up = 0) => {
       cam.shot.boom = up ? FRAME.overBoom : this.boom;
       for (const t of up ? FRAME.overTilt : FRAME.tilt) {
-        const pitch = clamp(Math.max(cam.pitch + t, this.floor(up)), -1.35, 1.3), arm = cam.probe(feet, aspect, y, pitch, this.eye, FRAME.rise + up), whole = cam.boom(aspect);
+        const pitch = clamp(Math.max(cam.pitch + t, this.floor(up)), -1.35, 1.3), arm = cam.probe(feet, aspect, y, pitch, this.eye, FRAME.rise + up + this.lift), whole = cam.boom(aspect);
         if (!up) longest = Math.max(longest, arm * whole);
         const score = this.shows(foe, feet, aspect, y, pitch) - FRAME.lostCost * this.lost(feet, aspect, y, pitch) + (also ? FRAME.second * this.shows(also, feet, aspect, y, pitch) : 0) - FRAME.turnCost * Math.abs(angDiff(cam.yaw, y)) - FRAME.tiltCost * Math.abs(t - FRAME.level) - FRAME.shortCost * (up ? 0.5 : 1 - arm) - this.crowds(feet, aspect, pitch) - FRAME.overCost * up
           + (s !== 0 && s === this.side ? FRAME.hold : 0) + (t === this.wantTilt ? FRAME.hold / 2 : 0) + (up && up === this.wantOver ? FRAME.hold : 0);

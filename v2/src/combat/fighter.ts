@@ -15,6 +15,7 @@ import { foeHit, heroHit, heroHp } from './balance';
 import { COUNTER, FINISHER, RULES, WEAPONS, type Melee, type Move, type Ranged, type WeaponId } from './data';
 import type { Hit, Tell } from './events';
 import type { Fight } from './fight';
+import { CHASE, FLIGHT, grabbable, launchable, LIFT, SPIKE, THROW } from './techniques';
 
 /** what a fight reads of the sticks and buttons: core/input.ts, or a bot */
 export interface FightControls {
@@ -41,7 +42,13 @@ export class Fighter {
   reloading = 0;
   charge = 0;
   /** the swing it is in */
-  act: { move: Move; weapon: WeaponId; t: number; yaw: number; lunge: number; /** s the step in takes before the swing's own clock starts */ late: number; hit: Set<Foe>; arc: number; kill?: Foe } | null = null;
+  act: { move: Move; weapon: WeaponId; t: number; yaw: number; lunge: number; /** s the step in takes before the swing's own clock starts */ late: number; hit: Set<Foe>; arc: number; kill?: Foe; grab?: Foe; cast?: number } | null = null;
+  get paired(): Foe | undefined {
+    const a = this.act;
+    return a?.kill ?? (a && !a.hit.size ? a.grab : undefined);
+  }
+  airTarget: Foe | null = null;
+  get follow(): 'Chase' | 'Slam' | null { return this.airTarget ? this.airSwings ? 'Slam' : 'Chase' : null; }
   /** whom the next press finishes; seconds left in which it is a counter; and the blade held up to turn a blow aside (s left) */
   finish: Foe | null = null;
   counter = 0;
@@ -61,7 +68,7 @@ export class Fighter {
   private chain = 0;
   private chainT = 0;
   private held = false;
-  private queued: 'attack' | 'heavy' | null = null;
+  private queued: 'attack' | 'heavy' | 'launch' | null = null;
   private landT = 0;
   private flinch = 0;
   private mercy = 0;
@@ -90,13 +97,18 @@ export class Fighter {
   before(c: FightControls, look: Look): Controls {
     const h = this.hero;
     this.flinch -= DT; this.mercy -= DT; this.cool -= DT; this.hookCool -= DT; this.edge -= DT; this.landT -= DT; this.parrying -= DT; this.parryRest -= DT; this.counter -= DT; this.chainT += DT; this.quiet += DT;
-    if (h.grounded) this.airSwings = 0;
+    if (h.grounded) {
+      if (this.airSwings) this.airTarget = null;
+      this.airSwings = 0;
+    }
     if (this.quiet > RULES.restAfter && this.alive && !this.fight.fighting) this.hp = Math.min(this.maxHp, this.hp + this.maxHp * RULES.restRate * DT);
-    if (h.st === 'dodge' || h.st === 'zip') this.act = null;
+    if (h.st === 'dodge' || h.st === 'zip') { this.act = null; this.airTarget = null; }
+    const t = this.airTarget;
+    if (t && (t.st !== 'air' || t.gone || Math.hypot(t.pos.x - h.pos.x, t.pos.z - h.pos.z) > FLIGHT.chaseRange || !this.fight.clear(this.eye, t.chest))) this.airTarget = null;
     if (!this.act) this.queued = null;
     if (!this.alive) return STILL;
 
-    if (!this.act?.kill) this.swap(c);
+    if (!this.paired) this.swap(c);
     const sy = Math.sin(look.yaw), cy = Math.cos(look.yaw), wx = -sy * c.move.y + cy * c.move.x, wz = -cy * c.move.y - sy * c.move.x;
     const stick = Math.hypot(wx, wz) > 0.3 ? Math.atan2(wx, wz) : null;
 
@@ -124,7 +136,7 @@ export class Fighter {
     const a = this.act, t = a?.t ?? 0;
     const struck = !a || t >= a.move.wind + a.move.active;
     const may = (b: MoveAction): boolean => {
-      if (this.plunge || this.landT > RULES.dropEnd / 2 || a?.kill) return false;
+      if (this.plunge || this.landT > RULES.dropEnd / 2 || this.paired) return false;
       if (b === 'dodge') return this.flinch <= 0 && !(a?.move.commit && t >= a.move.commit[0] && t < a.move.commit[1]);
       return this.flinch <= 0 && struck;
     };
@@ -157,6 +169,7 @@ export class Fighter {
     const draw = (to: 'melee' | 'ranged') => {
       if (to === 'ranged' && !this.has('crossbow')) return;
       this.drawn = to; this.act = null; this.chain = 0; this.aiming = false; this.charge = 0;
+      this.airTarget = null; this.queued = null;
       this.fight.emit({ type: 'draw', weapon: this.weapon.id });
     };
     if (c.consume('holster')) draw(this.drawn === 'melee' ? 'ranged' : 'melee');
@@ -168,20 +181,58 @@ export class Fighter {
   }
 
   // ---------------------------------------------------------------- melee
+  /** In grappling range, a stagger or charging rush takes priority over an anchor behind it. */
+  get grab(): Foe | null {
+    if (!this.free() || this.drawn !== 'melee' || this.hero.st !== 'move' || !this.hero.grounded || this.paired || this.parrying > 0) return null;
+    const p = this.hero.pos;
+    let chosen: Foe | null = null, best = Infinity;
+    for (const f of this.fight.foes) {
+      if (!grabbable(f, this.level) || Math.abs(f.pos.y - p.y) > 0.65) continue;
+      const d = Math.hypot(f.pos.x - p.x, f.pos.z - p.z);
+      if (d >= best || d - f.kind.radius > FLIGHT.grabRange || this.fight.hidden(f) || !this.fight.clear(this.eye, f.chest)) continue;
+      const step = d - RULES.pairDistance;
+      if (!this.room(Math.atan2(f.pos.x - p.x, f.pos.z - p.z) + (step < 0 ? Math.PI : 0), Math.abs(step))) continue;
+      best = d; chosen = f;
+    }
+    return chosen;
+  }
+  private cast(f: Foe, stick: number | null): void {
+    const p = this.hero.pos, yaw = Math.atan2(f.pos.x - p.x, f.pos.z - p.z);
+    f.hold(0); // cancel its wind-up, then the pairing holds it until release
+    this.chain = 0; this.queued = null; this.counter = 0;
+    this.act = { move: THROW, weapon: this.melee, t: 0, late: 0, yaw, lunge: 0, hit: new Set(), arc: THROW.arc, grab: f, cast: stick ?? yaw };
+    this.fight.emit({ type: 'swing', weapon: this.melee, move: THROW.id, heavy: true });
+  }
   private tickMelee(c: FightControls, stick: number | null): void {
     const w = WEAPONS[this.melee], h = this.hero;
-    if (h.st === 'move' && h.grounded && this.parryRest <= 0 && !this.act?.kill && c.consume('parry', RULES.buffer / 2)) return this.guard();
+    if (h.st === 'move' && h.grounded && this.parryRest <= 0 && !this.paired && c.consume('parry', RULES.buffer / 2)) return this.guard();
     const a = this.act;
+    const grab = this.grab;
+    if (grab && (!a || a.t >= a.move.wind) && c.consume('grapple', RULES.buffer)) return this.cast(grab, stick);
     // one hold, one heavy
     if (!c.isHeld('attack')) this.held = false;
-    const holding = !this.held && c.heldFor('attack') >= RULES.holdHeavy;
+    const holding = !this.held && c.heldFor('attack') >= RULES.holdHeavy && !this.airTarget;
+    if (holding && h.grounded && !this.paired) { this.held = true; this.queued = 'launch'; }
     if (a && a.t < a.move.next) {
       // once the blade is live, the next press is kept until its turn, hit-stop and all
       if (a.t >= a.move.wind) for (const b of ['attack', 'heavy'] as const) if (c.consume(b, RULES.buffer)) this.queued = b;
       return;
     }
     if (this.parrying > 0 || (this.parryRest > 0 && this.counter <= 0)) return;
-    const pressed = (b: 'attack' | 'heavy') => c.consume(b, RULES.buffer) || this.queued === b || (b === 'heavy' && holding);
+    const pressed = (b: 'attack' | 'heavy') => c.consume(b, RULES.buffer) || this.queued === b || (b === 'heavy' && this.queued === 'launch');
+    const air = this.airTarget;
+    if (air && h.st === 'move' && pressed('attack')) {
+      this.held = c.isHeld('attack');
+      if (!this.airSwings && h.grounded) {
+        h.toss(FLIGHT.rise);
+        this.airSwings++;
+        return this.swing(w, CHASE, null, air);
+      }
+      if (this.airSwings && !h.grounded) {
+        this.airSwings = w.lights.length;
+        return this.swing(w, SPIKE, null, air);
+      }
+    }
     if (h.st !== 'move' || !h.grounded) {
       if (pressed('attack') && !this.startPlunge() && h.st === 'move' && this.airSwings < w.lights.length) { this.airSwings++; this.swing(w, w.lights[this.nextLight(w)], stick); }
       return;
@@ -192,7 +243,13 @@ export class Fighter {
       this.counter = 0; this.chain = 0;
       return this.swing(w, COUNTER, stick);
     }
-    if (h.stamina >= (w.heavy.stamina ?? 0) && pressed('heavy')) { h.stamina -= w.heavy.stamina ?? 0; this.chain = 0; this.held = c.isHeld('attack'); this.swing(w, w.heavy, stick); }
+    if (h.stamina >= Math.min(w.heavy.stamina ?? 0, LIFT.stamina ?? 0) && pressed('heavy')) {
+      const target = w.id === 'jian' && (this.queued === 'launch' || c.move.y > 0.5) ? this.target(LIFT.reach + LIFT.lunge, stick) : null;
+      const heavy = target && launchable(target) ? LIFT : w.heavy;
+      if (h.stamina < (heavy.stamina ?? 0)) return;
+      h.stamina -= heavy.stamina ?? 0; this.chain = 0; this.held = c.isHeld('attack');
+      this.swing(w, heavy, stick, heavy === LIFT ? target : null);
+    }
     else if (pressed('attack')) this.swing(w, w.lights[this.nextLight(w)], stick);
   }
   private nextLight(w: Melee): number {
@@ -217,10 +274,10 @@ export class Fighter {
     return best;
   }
 
-  private swing(w: Melee, move: Move, stick: number | null): void {
+  private swing(w: Melee, move: Move, stick: number | null, chosen: Foe | null = null): void {
     this.queued = null;
     const h = this.hero, p = h.pos;
-    const f = this.target(Math.max(move.reach + move.lunge, move.reach * 0.55 + RULES.stepMost) + (move.lunge > RULES.stepMost - 1 ? RULES.reachOut : 0.6), stick);
+    const f = chosen ?? this.target(Math.max(move.reach + move.lunge, move.reach * 0.55 + RULES.stepMost) + (move.lunge > RULES.stepMost - 1 ? RULES.reachOut : 0.6), stick);
     const yaw = f ? Math.atan2(f.pos.x - p.x, f.pos.z - p.z) : stick ?? h.facing;
     let lunge = stick === null ? 0.2 * move.lunge : 0.5 * move.lunge;
     if (f) {
@@ -238,6 +295,7 @@ export class Fighter {
     const h = this.hero, next = this.fight.director.tells.filter((t) => !t.struck && t.foe.open && Math.hypot(t.foe.pos.x - h.pos.x, t.foe.pos.z - h.pos.z) < 8).sort((a, b) => a.strikeAt - b.strikeAt)[0]?.foe ?? this.target(5, null);
     if (next) h.facing = Math.atan2(next.pos.x - h.pos.x, next.pos.z - h.pos.z);
     this.act = null; this.chain = 0; this.queued = null;
+    this.airTarget = null;
     this.parrying = RULES.parry; this.parryRest = RULES.parryMiss;
     this.fight.emit({ type: 'guard' });
   }
@@ -298,18 +356,19 @@ export class Fighter {
     if (!a) return;
     const { move } = a, live = move.wind + move.active;
     // the step in: done as the blade goes live; a cut that goes through keeps on until it is over
-    const step = move.through ? live : a.kill ? RULES.pairStep : move.wind, pace = a.lunge / (step + a.late);
-    if (a.kill) {
+    const pair = this.paired;
+    const step = move.through ? live : pair ? RULES.pairStep : move.wind, pace = a.lunge / (step + a.late);
+    if (pair) {
       // Close the actual remaining gap each tick, including the fractional last step and
       // any motion of the floor. Movement still goes through the Courier's capsule.
-      const p = this.hero.pos, q = a.kill.pos, d = Math.hypot(q.x - p.x, q.z - p.z);
+      const p = this.hero.pos, q = pair.pos, d = Math.hypot(q.x - p.x, q.z - p.z);
       const speed = clamp((d - RULES.pairDistance) / Math.max(DT, step - a.t), -RULES.stepSpeed, RULES.stepSpeed);
       if (d > 0.01) a.yaw = Math.atan2(q.x - p.x, q.z - p.z);
       this.hero.drive(Math.sin(a.yaw) * speed, Math.cos(a.yaw) * speed);
     }
     else if (a.lunge && a.t < step) this.hero.drive(Math.sin(a.yaw) * pace, Math.cos(a.yaw) * pace);
     else if (a.lunge && a.t < step + DT) this.hero.drive(0, 0);
-    if (!this.hero.grounded && a.t < live) this.hero.vel.y = Math.max(this.hero.vel.y, 0); // it hangs for the cut
+    if (!this.hero.grounded && a.t < live && !(move === SPIKE && a.hit.size)) this.hero.vel.y = Math.max(this.hero.vel.y, 0); // it hangs for the cut
     a.t += DT;
     if (a.t >= move.wind && a.t < live + DT) {
       if (move.wide && a.hit.size === 0 && a.arc === move.arc) this.elbow(a);
@@ -329,6 +388,15 @@ export class Fighter {
   private cut(a: NonNullable<Fighter['act']>): void {
     if (a.kill) { if (!a.hit.size) { a.hit.add(a.kill); if (a.kill.alive) this.finishes(a.kill); } return; }
     const p = this.hero.pos, { move } = a, w = WEAPONS[a.weapon];
+    if (a.grab) {
+      const f = a.grab;
+      if (a.hit.size || !f.open || f.gone) return;
+      a.hit.add(f); a.yaw = a.cast ?? a.yaw;
+      const dx = Math.sin(a.yaw), dz = Math.cos(a.yaw);
+      this.land(f, { weapon: 'hook', move: move.id, base: WEAPONS.jian.base, mul: move.mul, poise: move.poise, knock: 0, heavy: true, stop: move.stop, dx, dz, at: f.chest });
+      f.hurl(dx * FLIGHT.throw, dz * FLIGHT.throw, FLIGHT.toss, true);
+      return;
+    }
     for (const t of this.fight.director.tells) {
       if (!t.attack.sever || !t.to || !t.locked || t.struck || t.done) continue;
       // Intersect the frozen rope with the blade. A dodge away cannot still cut it.
@@ -344,6 +412,7 @@ export class Fighter {
     }
     for (const f of this.fight.foes) {
       if (!f.open || a.hit.has(f)) continue;
+      if ((move === CHASE || move === SPIKE) && f !== this.airTarget) continue;
       const dx = f.pos.x - p.x, dz = f.pos.z - p.z, d = Math.hypot(dx, dz);
       if (d - f.kind.radius > move.reach || f.pos.y > p.y + 2.2 || f.pos.y + f.kind.height < p.y - 0.6) continue;
       if (d > 0.8 && Math.abs(angDiff(a.yaw, Math.atan2(dx, dz))) > rad(a.arc) / 2) continue;
@@ -351,10 +420,22 @@ export class Fighter {
       if (!move.heavy && f.slips()) continue;
       a.hit.add(f);
       const sharp = this.edge > 0 ? RULES.slipMul : 1;
-      const l = d || 1;
-      this.land(f, { weapon: a.weapon, move: move.id, base: move === COUNTER ? WEAPONS.jian.base : w.base, mul: move.mul * sharp, sure: move === COUNTER, poise: move.poise, knock: move.knock, heavy: !!move.heavy, stop: a.hit.size === 1 ? move.stop : 0, dx: dx / l, dz: dz / l, at: f.chest });
+      const l = d || 1, lift = move.lift && launchable(f) ? move.lift : 0;
+      const hit = this.land(f, { weapon: a.weapon, move: move.id, base: move === COUNTER ? WEAPONS.jian.base : w.base, mul: move.mul * sharp, sure: move === COUNTER, poise: move.poise, knock: move.knock, heavy: !!move.heavy, stop: a.hit.size === 1 ? move.stop : 0, dx: dx / l, dz: dz / l, at: f.chest });
+      if (move === SPIKE) {
+        f.hurl(0, 0, FLIGHT.fall);
+        this.hero.drive(0, 0, FLIGHT.dive);
+        this.airTarget = null;
+      } else if (lift && !hit.killed && !hit.blocked && !f.broken) {
+        f.hurl(dx / l * FLIGHT.drift, dz / l * FLIGHT.drift, lift);
+        this.airTarget ??= f;
+      } else if (move === CHASE && !hit.killed && !hit.blocked && !f.broken) f.hurl(0, 0, FLIGHT.hold);
     }
     if (a.hit.size) this.edge = 0;
+  }
+
+  wallImpact(f: Foe, dx: number, dz: number): void {
+    this.land(f, { weapon: 'hook', move: 'wall impact', base: WEAPONS.jian.base, mul: 1.8, poise: 1, knock: 0, heavy: true, stop: 6, dx, dz, at: f.chest });
   }
 
   /** every blow of the hero's goes through here: damage, hit-stop, the confirmation */
@@ -550,6 +631,7 @@ export class Fighter {
     this.quiet = 0;
     this.flinch = heavy ? RULES.flinchHeavy : RULES.flinch;
     this.act = null; this.chain = 0; this.charge = 0; this.counter = 0; this.parryRest = 0;
+    this.airTarget = null;
     const h = this.hero, l = Math.hypot(d.x, d.z);
     if (knock && l > 0.1 && h.grounded && (h.st === 'move' || h.st === 'dodge') && this.room(Math.atan2(d.x, d.z), knock * 0.16)) this.shove = { x: (d.x / l) * knock, z: (d.z / l) * knock, t: 0.16 };
     this.fight.freeze(heavy ? 6 : 3);
@@ -578,6 +660,7 @@ export class Fighter {
   }
   revive(share = 1): void {
     this.hp = Math.ceil(this.maxHp * share); this.alive = true; this.act = null; this.plunge = null; this.shove = null;
+    this.airTarget = null; this.airSwings = 0; this.queued = null; this.held = false;
     this.flinch = 0; this.mercy = 1; this.ammo = WEAPONS.crossbow.mag; this.reloading = 0; this.aiming = false; this.edge = 0;
   }
 }
