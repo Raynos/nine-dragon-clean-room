@@ -1,6 +1,7 @@
 // Somebody who has never played: runs at the yellow mark, presses what the screen offers, reads the box and taps it.
 // It knows nothing of the city, so where it gets lost, a player does. `?city=1&bot=1` watches it; the tests play it.
 import { Bot as Fighter, Hand } from '../combat/bot';
+import { SURGERY_DEN } from '../chapter/surgery';
 import type { SpringCamera } from '../actors/camera';
 import type { Vec } from '../core/hook';
 import type { Ride, Rides } from '../core/rides';
@@ -42,7 +43,8 @@ export class Stranger {
       if (!this.cam) Object.assign(fighter.look, look);
       hand.release('interact');
       fighter.goal = null;
-      fighter.think();
+      const surgery = game.chapter?.surgery, mask = surgery?.state.needsParry ? game.fight.dens.of(SURGERY_DEN).find((f) => f.open && f.awake) : undefined;
+      fighter.think(mask);
       Object.assign(look, { yaw: fighter.look.yaw, pitch: fighter.look.pitch });
       this.best = Infinity; this.still = 0;
       return;

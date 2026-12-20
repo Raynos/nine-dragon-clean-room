@@ -78,6 +78,7 @@ export class Bot {
   private wayT = 0;
   private hookT = 0;
   private dodgeDir: { x: number; z: number } | null = null;
+  private readonly deliberate = new WeakSet<Tell>();
 
   constructor(readonly fight: Fight, readonly skill: Skill = ORDINARY, seed: number | string = 'bot', readonly use: { ranged?: boolean; hook?: boolean; heavy?: boolean } = { ranged: true, hook: true, heavy: true }, readonly hand = new Hand()) { this.rng = new Rng(seed); }
 
@@ -90,7 +91,7 @@ export class Bot {
   }
 
   /** reads the fight and sets the hand for this tick */
-  think(): void {
+  think(parryAgainst?: Foe): void {
     const { fight: f, hand, skill } = this, p = f.hero.pos;
     hand.now += M.tick;
     this.hookT -= M.tick; this.wayT -= M.tick; this.pressT -= M.tick;
@@ -99,6 +100,7 @@ export class Bot {
     this.choose();
     const t = this.foe;
     if (t) this.lookAt(t);
+    if (parryAgainst?.open && this.waitForParry(parryAgainst)) return;
     const saw = t ? this.see(t) : null;
     if (this.dodge()) return;
     if (!t || !saw) {
@@ -139,6 +141,22 @@ export class Bot {
     this.walkTo(reachable ? t.pos : this.vantage(t) ?? t.pos, d);
   }
   private tap(a: Action): void { if (this.pressT <= 0) { this.pressT = this.skill.press; this.hand.tap(a); } }
+  /** A guard that only opens to a parry calls for a different approach from trading cuts. */
+  private waitForParry(foe: Foe): boolean {
+    const { fight: f, hand } = this, { hero, fighter } = f, p = hero.pos;
+    hand.release('fire');
+    if (fighter.drawn === 'ranged') { hand.tap('holster'); return true; }
+    const d = Math.hypot(p.x - foe.pos.x, p.z - foe.pos.z);
+    const blow = f.director.tells.find((t) => t.foe === foe && !t.struck && !t.done && !t.cancelled);
+    if (blow && (blow.attack.heavy || blow.attack.strike !== 'arc')) return false;
+    if (blow && this.lands(blow) && d <= blow.attack.reach && f.clear(fighter.eye, foe.chest)) {
+      if (blow.locked && blow.strikeAt - f.time <= .07 && hero.grounded && hero.st === 'move' && !this.deliberate.has(blow)) {
+        this.deliberate.add(blow);
+        hand.tap('parry');
+      }
+    } else if (d > 2.35) this.walkTo(foe.pos, d);
+    return true;
+  }
   /** the foe as it was one reaction ago; null until it has been looked at that long */
   private see(t: Foe): Bot['past'][number] | null {
     const now = this.fight.time, { past } = this, late = now - (this.skill.react[0] + this.skill.react[1]) / 2;
