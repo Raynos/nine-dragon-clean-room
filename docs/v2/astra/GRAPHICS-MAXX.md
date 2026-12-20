@@ -4,7 +4,7 @@
 
 **Show a person working above the noodle counter, a bridge behind that person, and a train disappearing through a tower beyond the bridge.** Climb to the person. See the same counter through the rail, cross the bridge and look back. The player should understand where the train went. This is the first art test because it checks scale, life, light, streaming and physical continuity in one move.
 
-[Compare the 1,200 matched daylight views and the Covered Road parry](LIGHTING.md) · 20 December 2026
+[Current playable build](BUILD.md) · [Compare the 1,200 matched daylight views and the Covered Road parry](LIGHTING.md) · 20 December 2026
 
 ## Read the existing frame before spending more
 

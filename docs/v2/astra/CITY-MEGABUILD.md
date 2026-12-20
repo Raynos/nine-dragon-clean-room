@@ -8,6 +8,7 @@
 
 | Decision | Authority |
 |---|---|
+| What is running and what still needs a player | [Playable build and evidence](BUILD.md) |
 | What this world owes the player | [Zone description](../../../ZONE-DESCRIPTION.md) and this city plan |
 | What to build now, down to encounters and rewards | [Levels 1–6](LEVELS-1-6.md) |
 | How to reach the visual target and measure its cost | [Graphics Maxx](GRAPHICS-MAXX.md) |

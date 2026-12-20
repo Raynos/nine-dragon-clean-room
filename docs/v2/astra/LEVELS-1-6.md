@@ -2,6 +2,8 @@
 
 19 December 2026 · [City plan](CITY-MEGABUILD.md) · [Graphics Maxx](GRAPHICS-MAXX.md) · [Review sheet](REVIEW-MATRIX.md)
 
+[Current playable build, route notes and open checks](BUILD.md) · 20 December 2026
+
 **What Jake should be able to do at playtest.** Start fresh, leave Shan almost immediately, spend a whole session getting lost in Dragon Gate Square, come back and still understand the delivery. Or go straight through eight fully voiced missions, take a real train, beat three bosses, reach level six without grinding and see a proper ending to this chapter. Both runs deserve the same finish.
 
 See the [eight-room comparison](EIGHT-ROOMS.md) for the source and test behind each decision about the HUD, crowd, camera, combat and progression.

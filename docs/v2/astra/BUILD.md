@@ -1,0 +1,59 @@
+# Dead Drop · Playable build
+
+20 December 2026 · [Play](https://raynos.github.io/nine-dragon-clean-room/play/) · [Field guide and city section](https://raynos.github.io/nine-dragon-clean-room/) · [Film](https://raynos.github.io/nine-dragon-clean-room/field/a-day-off.mp4)
+
+**Start in Dragon Gate Square.** Take the red stairs before lunch. Find the rooftop set, turn the dial to 95.6 and listen. Stay for Shan’s answer. When you’re ready to start the delivery, return to Qiao. The route is yours from the first movement input. If you want to see how the city introduces itself, wait through the opening.
+
+![Shan answers Mei’s tape on the roof while Qiao still waits for lunch.](photos/shan-roof.jpg)
+
+## What’s ready for a player
+
+| Plan | Build estimate | Available today | Open work |
+|---|---:|---|---|
+| [Levels 1–6](LEVELS-1-6.md) | 87% | Six districts, eight missions, three major bosses, both endings and return play. Story XP covers the full chapter. | First human run from a clean save. Check interruptions, pacing, late fights, touch readability and the desire to return. |
+| [City megabuild](CITY-MEGABUILD.md) | 25% | A vertical section of all 31 districts with 25 planned crossings. Six districts have active quest content. | Keep levels 7–20 gated until Jake has played the slice. The other 25 districts need authored routes, inhabitants and encounters. |
+| [Graphics Maxx](GRAPHICS-MAXX.md) | 60% | Occupied shopfronts, train interiors, changing street light, rain and shelter, case contact, resident faces, and desktop and phone camera work. | Specialist art outside the Square, peak cost, motion under load, physical phone checks and a fresh independent visual review. |
+
+The estimates describe production effort. The hard counts come from the build and its checks. Six of 31 districts are playable. No PS5 comparison, independent score or hardware pass is implied.
+
+The story budget is about an hour with room to listen and look around. The [continuous controller run](PHYSICS.md) reached the end in 26 minutes 30 seconds of game time. It knew the route. Judge the length from a new player’s run before changing payouts, inserting fights or shortening conversations.
+
+## Play the district two ways
+
+**A quiet crossing.** Tell Shan what you would do tomorrow. Walk by a fight without challenging the crew. Follow the radio lead, leave the street by a different route and reload on the upper walk. Shan should rejoin you without a second reward or a reset of the lunch prompt. The [opening log](EXPLORATION.md) covers the saved reply and the checkpoint by the loft.
+
+**A busy crossing.** Try the district board, buy an upgrade, take an optional fight and return for the feeder outage. Run the cable or protect the line workers. Catch the laundry rack on the way back up. A longer trip can include the Switch House and Flood Archive, six local stories, 24 contracts, caches, hidden rooms, hunts and returning events. The district will still be there after the last choice. Keep the separate pre-finale save if you want to compare routes.
+
+![A shower reaches Dragon Gate Square at the edge of the covered street.](photos/shower.jpg)
+
+## What to listen and look for
+
+The first shower arrives after about three minutes of play. Walk under an awning, up onto the deck and back down. Rain falling on a roof stops there. From underneath you should hear the drumming overhead and the road beyond. The scene uses the same weather for drops, reflected rings, people hurrying, wet clothing and the mix. Compare the [clear street](https://raynos.github.io/nine-dragon-clean-room/play/?rain=0) with [steady rain](https://raynos.github.io/nine-dragon-clean-room/play/?rain=1). These links hold the weather for inspection.
+
+The speech package has 823 scripted lines with two recorded takes each and timing tracks for the mouths. Fish Audio generated the performances. Listen for an interrupted line that fails to resume, a neighbour drowning out a speaker or a gesture that trails a word. The [audio report](AUDIO.md) distinguishes file coverage from the listening checks.
+
+![Hawk’s interrogation. The Courier holds the blue sleeve above the case, then answers.](photos/blue-sleeve.jpg)
+
+## Evidence by question
+
+| What can go wrong? | Where to look |
+|---|---|
+| The delivery overwhelms exploration, a prompt steals an input or a pin leads to the wrong floor | [Square detour](EXPLORATION.md) · [Navigation](NAVIGATION.md) · [Controls and trains](CONTROLS.md) |
+| A fight is unfair, a shop sells a useless upgrade or an optional grind blocks the finale | [Combat](COMBAT.md) · [XP by mission](PROGRESSION.md) · [Purse and repeat visits](RETURN.md) |
+| A Continue loses a choice, a fall skips a mission or a carriage traps the player | [Browser restarts](STABILITY.md) · [Continuous collision log](PHYSICS.md) |
+| A counter is washed out, an effect hides a threat or the camera stutters | [Light and combat images](LIGHTING.md) · [Frame cost and loading](PERFORMANCE.md) |
+| We mistake a technical pass for player approval | [All 56 review questions](REVIEW-MATRIX.md) · [Eight comparison projects](EIGHT-ROOMS.md) · [Vertical city references](VISUAL-RESEARCH.md) |
+| Old branch names or an older plan disagree with the game | [Recovery audit](RECOVERY.md) · [Zone brief](../../../ZONE-DESCRIPTION.md) |
+
+**Keep the blind review separate.** For an unaided playthrough send the game link alone. Ask afterwards where the player first chose to go, which moment cost them the most time and which district they would revisit. Use the reports to investigate failures after they have played.
+
+## Reproduce
+
+From the repository root, use the existing pnpm install and the following checks. Browser captures require Chrome and Playwright. The individual reports give the route, revision, viewport and limitations of each measurement.
+
+```sh
+node docs/v2/stack-plan.check.mjs
+pnpm exec tsc --noEmit -p v2/tsconfig.json
+pnpm v2:test --maxWorkers=3
+pnpm v2:build
+```

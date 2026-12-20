@@ -1,5 +1,7 @@
 # Claude handoff · historical snapshot
 
+[Playable levels 1–6 and current checks](astra/BUILD.md) · [Recovery and remote branch history](astra/RECOVERY.md)
+
 > **Current V2 plans** · [City Megabuild](astra/CITY-MEGABUILD.md) · [Levels 1–6](astra/LEVELS-1-6.md) · [Graphics Maxx](astra/GRAPHICS-MAXX.md)
 >
 > Historical record. Branch status below predates local integration.

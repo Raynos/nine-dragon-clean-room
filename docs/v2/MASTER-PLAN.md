@@ -1,5 +1,7 @@
 # Nine Dragon City: the master plan
 
+[Current playable build and open work](astra/BUILD.md)
+
 > **Current V2 plans** · [City Megabuild](astra/CITY-MEGABUILD.md) · [Levels 1–6](astra/LEVELS-1-6.md) · [Graphics Maxx](astra/GRAPHICS-MAXX.md)
 >
 > Earlier plan. Keep the district register.

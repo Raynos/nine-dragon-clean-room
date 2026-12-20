@@ -1,5 +1,9 @@
 # Recovery ledger · 19 December 2026
 
+**Update, 20 December** · [Current playable build](BUILD.md). The audit below preserves the integration day as it happened. The replacement layout has since passed the checker and now drives levels 1–6. The latest run checked 8,454 drops across 5,914 landing cells, 27 legs, 41 rooms and 270 ways with zero reported faults.
+
+Five old GitHub work branches were ancestors of `main` at `71ccb618`. The separate WebGPU spike held three experimental commits. Before retiring all six names, we verified their original tips against the first recovery archive, created a second self-contained bundle, restored it into an empty repository and ran a full Git object check. No open pull requests depended on them. The branch deletions were atomic and required each tip to match the archived commit. The new Foundry `art` branch was receiving original assets during cleanup and remains separate.
+
 **Local game integration at 5710690. GitHub main was 900380e at audit.** The four remaining WIPs are together, and the playable opening is still The Covered Road. The new stack is an inactive design experiment. No Dead Drop mission, new district or phone score is implied by this merge.
 
 ## What was recovered
@@ -13,7 +17,7 @@ The Mac mini had 11 registered working directories including main, seven agent b
 | Look 3ccfc96 → 9b7c188 | Combined the warm flash, pooled effects and trail with the hit star and its expiry in combat/view.ts. Watch for double impact, check discarded meshes and confirm the moving shadow. The canyon is still a separate stand. |
 | HUD 84ba954 → f5b10b1 | Reconciled character preview, boss and scene cameras in game/play.ts. Retained equipment posing, camera yaw, loot drawing, held meshes and quiet names in game/show.ts. Kept the retired first-ten and old-town tests deleted. Check wide-phone buttons and subtitles, Parry icon, coin visibility at the shop and gear on the live body. |
 | Stack f59cc56 → 5710690 | Chose the derived coupling and cab dimensions from the stack version of course/car-plan.ts. Train geometry is available. Map, collision and spawn still use the old districts. Do not copy the obsolete stack illustrations into any brief. |
-| Spike 3765b9d | Archived separately. Its three commits are a renderer experiment, preserved at origin/spike/webgpu. No second runtime renderer. |
+| Spike 3765b9d | The recovery bundles retain all three renderer experiment commits under `refs/remotes/origin/spike/webgpu`. |
 | Detached base 9ed1287 and merge 900380e | Clean ancestors. No unique game changes. |
 | Detached trial 8254de7 | 11 tracked edits, five untracked source/test files and 1,250 generated output files. Compared all 3,161 tracked and untracked files byte for byte against the archive. Twelve of 16 changed source blobs already occurred in reachable history. The other four were places/types.ts, dragon-gate-square/layout.ts and plan.ts, and tests/ground/lead.test.ts. Keep as experiments on the disowned layout. |
 | Unreachable history | 16 commits outside live refs including WIP snapshots d8c2381 (crowd), 32050b0 (game), 269305c (lighting) and 18efb6b (graph and physics). Some differ from current blobs. Compare the exact behaviour before reviving any. A difference alone does not mean a lost feature. |
