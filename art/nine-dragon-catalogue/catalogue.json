@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T20:07:54.002197+00:00",
+  "updated": "2026-12-20T20:10:20.236520+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -7413,10 +7413,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "audit related native kit; remaster or extend",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-red-camellia-shell-and-materials",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -7429,10 +7429,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-red-camellia-shell-and-materials",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -10213,10 +10213,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "material/FX",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Distinct original tileable material set with editable map source and native channel tests; not a mesh model or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-red-camellia-shell-and-materials",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -10245,10 +10245,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "material/FX",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Distinct original tileable material set with editable map source and native channel tests; not a mesh model or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-red-camellia-shell-and-materials",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -10261,10 +10261,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "material/FX",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Distinct original tileable material set with editable map source and native channel tests; not a mesh model or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-red-camellia-shell-and-materials",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26852,6 +26852,16 @@
     }
   ],
   "packs": [
+    {
+      "name": "Red Camellia: apartment access and three PBR surfaces",
+      "desc": "Two original architecture models (entry door, service hatch), four near/mid GLBs; three distinct tileable 640² PBR material sets (brick, painted steel, worn brass), 9 maps with editable generator. Native channel/geometry checks, not five new models.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-red-camellia-shell-and-materials",
+      "status": "canonical target remaster / mixed architecture and material source checkpoint",
+      "preview": "previews/ultra-red-camellia-shell-and-materials-1.webp",
+      "morePreviews": [],
+      "metricMode": "mixed_original_and_material",
+      "actualGLBCount": 4
+    },
     {
       "name": "Five city surface materials: chrome, plywood, rubber, cotton and tarp",
       "desc": "Five original tileable 1024² PBR material definitions, 15 portable PNG maps, reproducible source and generic native swatch fixture, no new game models or GLBs. Native material binding and 2×2 seam proof.",
