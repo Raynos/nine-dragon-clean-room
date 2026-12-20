@@ -1,40 +1,123 @@
-// Fills the tables of docs/v2/STACK-PLAN.md from the numbers of the stack plan:   node docs/v2/stack-plan.tables.mjs
-// Each table stands between <!-- table:name --> and <!-- /table -->. No line of a table is wider than 80.
+// Fill the generated references in STACK-PLAN.md from the checker.
+// --check is read-only. Missing, duplicate, unused or oversized tables fail.
 import { readFileSync, writeFileSync } from 'node:fs';
-import { CITY, LEAPS, LEGS, PLACES, ROOMS, SHOTS, SPOTS, VIEWS, WAYS } from './stack-plan.data.mjs';
-import { ALL, CUTS, LINKS, PLAY, PURSE, RIDES, RUN, SHAFTS, SIDES, SLOTS, UP, WALKS, walkTo } from './stack-plan.check.mjs';
+import { CITY, LEAPS, LEGS, PLACES, POCKETS, ROOMS, SHOTS, VIEWS } from './stack-plan.data.mjs';
+import { DISTRICTS, SLICE } from './stack-plan.model.mjs';
+import {
+  ALL, DEEPEST, GEOMETRY, GRATES, LANDINGS, LAPS, LINKS, PLAY, PURSE, RIDES,
+  SHAFTS, SIDES, SLOTS, STAGES, UP, WALKS, byId, faults,
+} from './stack-plan.check.mjs';
 
-const byId = new Map(ALL.map((v) => [v.id, v])), n1 = (n) => `${+n.toFixed(1)}`, n0 = (n) => (Math.abs(n) < 0.5 ? '0' : n.toFixed(0)), up = (y) => (y > 0.04 ? `+${n1(y)}` : n1(y)), cap = (s) => s[0].toUpperCase() + s.slice(1);
-const table = (head, rows) => { const all = [head, ...rows].map((r) => r.map(String)), w = head.map((_, i) => Math.max(...all.map((r) => r[i].length))), put = (r) => `| ${r.map((c, i) => c.padEnd(w[i])).join(' | ')} |`; const out = [put(all[0]), `|${w.map((k) => '-'.repeat(k + 2)).join('|')}|`, ...all.slice(1).map(put)]; const wide = Math.max(...out.map((l) => l.length)); if (wide > 80) console.log(`a table is ${wide} wide: ${out.find((l) => l.length === wide)}`); return out.join('\n'); };
-const wrap = (s, first = '- ', rest = '  ') => { const out = []; let l = first; for (const w of s.split(' ')) { if (l.length + w.length > 78 && l.trim()) { out.push(l.trimEnd()); l = rest; } l += `${w} `; } out.push(l.trimEnd()); return out.join('\n'); };
-const nameOf = (id) => { const v = byId.get(id); return v.kind === 'leg' ? `${v.id} ${v.name}` : v.name; };
-
+if (faults.length) throw new Error('Fix physical faults first\n' + faults.join('\n'));
+const n = (x) => Number(x.toFixed(2)), whole = (x) => Math.round(x).toLocaleString('en');
+const range = (a) => a[0] === a[1] ? a[0] : a.join('…');
+const name = (id) => PLACES[id].name;
+const label = (s) => s[0].toUpperCase() + s.slice(1);
+const pct = (x) => n(x * 100) + '%';
 const T = {};
-T.sums = table(['Part', 'Places', 'Hubs', 'Ground, m2', 'Camps', 'Height, m'], SIDES.map((s) => [cap(s.side), s.places, s.hubs, s.ground.toLocaleString('en'), s.camps, n0(s.high)]));
-T.city = table(['Place', 'Kind', 'Part', 'Levels', 'Floor to top', 'Ground'], [...CITY].sort((a, b) => b.middle - a.middle).map((c) => [c.name, c.kind, c.side, c.levels[0] === c.levels[1] ? c.levels[0] : c.levels.join('-'), `${n0(c.box[2])}-${n0(c.box[3])} m`, c.ground.toLocaleString('en')]));
-T.links = [['below', 'Below'], ['above', 'Above']].map(([side, head]) => { const city = new Map(CITY.map((c) => [c.id, c])); return `**${head}:**\n\n` + [...new Set(LINKS.filter((l) => l.from).map((l) => l.a))].map((a) => [a, LINKS.filter((l) => l.a === a && l.from && (city.get(a).side === side || city.get(l.b).side === side))]).filter(([, l]) => l.length).map(([a, l]) => wrap(`${city.get(a).name}: ${l.map((k) => `${k.how} to ${city.get(k.b).name} (${n0(k.long)} m)`).join(', ')}.`)).join('\n'); }).join('\n\n');
-for (const p of Object.keys(PLACES)) if (p !== 'roofs') {
-  const L = LEGS.filter((v) => v.place === p), R = ROOMS.filter((v) => v.place === p && v.kind !== 'yard'), Y = ROOMS.filter((v) => v.place === p && v.kind === 'yard');
-  T[`legs-${p}`] = table(['Leg', 'Name', 'Long x wide x high', 'Floor', 'Faces', 'Sun'], L.map((v) => [v.id, v.name, `${n0(v.long)} x ${v.w} x ${v.h} m`, v.height(0) === v.height(v.long) ? up(v.height(0)) : `${up(v.height(0))} to ${up(v.height(v.long))}`, `${n0(v.bearing)}`, `${n0(v.lit * 100)}%`]))
-    + '\n\n' + L.map((v) => { const cuts = CUTS.filter((c) => c.v === v); return wrap(`**${v.id}** must look like \`${SHOTS.find(([s]) => s === v.paint.split(/[ ,]/)[0])[0]}\`. At its end: ${v.mark[0]}.${v.over?.length ? ` Overhead: ${v.over.map((o) => `${o[3]} at ${o[0]} m`).join(', ')}.` : ''}${v.open ? ` Open ${v.open}.` : ''}${v.sky ? ` A slit of sky ${v.sky} m wide.` : ''}${cuts.length ? ` The sun falls at ${cuts.map((c) => `x ${n0(c.cx)}, z ${n0(c.cz)} (${c.lx} x ${c.lz} m${c.grate ? ', through a grating' : ''})`).join('; ')}.` : v.sky ? ' The sun falls through that slit.' : ' No sun: lamps.'}`); }).join('\n');
-  T[`rooms-${p}`] = table(['Beside the way', 'What', 'Size, floor', 'Ways', 'The high place'], R.map((r) => [r.name, r.kind === 'elite' ? 'den' : r.kind, `${n0(r.rect.x1 - r.rect.x0)} x ${n0(r.rect.z1 - r.rect.z0)}, ${up(r.y)}`, (r.ways ?? []).length, (r.high ?? '').replace(/, (round three sides|up to the red main)/, '').slice(0, 32)]))
-    + '\n\n' + [wrap(`Also: ${Y.map((y) => `${y.name} (yard, ${n0(y.rect.x1 - y.rect.x0)} x ${n0(y.rect.z1 - y.rect.z0)}, ${up(y.y)})`).concat(['board', 'shop', 'rare'].map((k) => { const s = SPOTS.filter((q) => q[0] === p && q[1] === k).map((q) => q[2]); return `${k === 'board' ? 'contract board' : k === 'rare' ? 'rares' : 'shop'}: ${s.join(', ')}`; })).join('; ')}.`), ...LEAPS.filter(([, a]) => byId.get(a).place === p).map(([k, a, b, say]) => wrap(`${cap(k)} from ${nameOf(a)} to ${nameOf(b)}: ${say}.`)), ...VIEWS.filter(([a]) => byId.get(a).place === p).map(([a, say]) => wrap(`From ${a} one sees ${say}.`))].join('\n');
+function table(head, rows) {
+  if (!rows.length) throw new Error('Empty table ' + head.join(' / '));
+  const all = [head, ...rows].map((row) => row.map((v) => String(v).replaceAll('|', '&#124;')));
+  const widths = head.map((_, i) => Math.max(3, ...all.map((row) => row[i].length)));
+  const padded = widths.reduce((s, w) => s + w + 3, 1) <= 80;
+  const put = (row) => padded ? '| ' + row.map((s, i) => s.padEnd(widths[i])).join(' | ') + ' |' : '|' + row.join('|') + '|';
+  const result = [put(all[0]), '|' + widths.map((k) => '-'.repeat(padded ? k + 2 : 3)).join('|') + '|', ...all.slice(1).map(put)];
+  if (all.some((r) => r.length !== head.length)) throw new Error('Wrong cells for ' + head.join(' / '));
+  return result.join('\n');
 }
-const box = (v) => [v.id, v.name.slice(0, 17).trim(), `${n1(v.rect.x0)} to ${n1(v.rect.x1)}`, `${n1(v.rect.z0)} to ${n1(v.rect.z1)}`, v.kind === 'way' && v.b ? `${up(v.a[1])} to ${up(v.b[1])}` : v.kind === 'leg' && v.height(0) !== v.height(v.long) ? `${up(v.height(0))} to ${up(v.height(v.long))}` : up(v.floor((v.rect.x0 + v.rect.x1) / 2, (v.rect.z0 + v.rect.z1) / 2)), n1(v.h)];
-for (const p of ['square', 'station']) T[`boxes-${p}`] = table(['Id', 'Piece', 'x', 'z', 'Floor', 'H'], ALL.filter((v) => v.place === p).map(box));
-T.walk = WALKS.map((w) => wrap(`**${w.name}**, ${n1(w.total / 60)} minutes: ${n0(w.d)} m, ${n0(w.walk)} s on foot, ${n0(w.fight)} s of fights, ${n0(w.talk)} s of talk.`, '', '') + '\n\n' + wrap(w.path.slice(1).map((id, i) => { const leap = LEAPS.find(([, a, b]) => a === w.path[i] && b === id), d = leap && w.name === 'The Engineer' ? 12 : walkTo(w.path[i], id); return `${i ? '' : `${nameOf(w.path[0])}, `}${nameOf(id)} (${n0(d)} m, ${n0(d / RUN)} s)`; }).join(', ') + '.', '', '')).join('\n\n');
-T.train = table(['From', 'To', 'Metres', 'Seconds'], RIDES.map((r) => [cap(r.from), cap(r.to), n0(r.d), n0(r.t)]));
-T.purse = table(['Leg', 'People', 'Street', 'Next', 'Far', 'Mirror', 'All'], PURSE.map((t) => [`${t.id} ${t.name}`, ...[t.people, t.street, t.next, t.far, t.mirror, t.all].map(n0)]));
-T.play = table(['Place', 'Story once', 'Rest once', 'Contracts', 'An evening'], PLAY.map((t) => [PLACES[t.place].name, ...[t.story, t.once, t.board, t.evening].map((n) => `${n0(n / 60)} min`)]));
-T.up = table(['From', 'Sky open', 'Of it upper city', 'Whose'], UP.map((u) => [byId.get(u.id).name, u.sky < 0.01 ? 'under 1%' : `${n0(u.sky * 100)}%`, `${n0(u.city * 100)}%`, u.names.slice(0, 2).join(', ')]));
-T.shafts = table(['Patch in', 'Size', 'The shaft comes through (x, z there)'], SHAFTS.map(({ c, through }) => [`${c.v.id} ${c.v.name}`.slice(0, 21).trim(), `${c.lx} x ${c.lz}`, through.length ? through.slice(0, 2).map((h) => `${h.o.name} ${n0(h.x)}, ${n0(h.z)}`).join('; ') : 'free air']));
-T.slots = wrap(`In all ${SLOTS.length} slots, ${SLOTS.reduce((n, s) => n + s.m2, 0).toLocaleString('en')} m2. Of its ground each gives up: ${CITY.filter((c) => c.slots > 0.005).map((c) => `${c.name} ${n0(c.slots * 100)}%`).join(', ')}.`, '', '');
-const spot = ([paint, at, p, q, why]) => ({ n: paint.split('/')[1], at, p, b: (((Math.atan2(q[0] - p[0], -(q[2] - p[2])) * 180) / Math.PI - 25 + 720) % 360), why });
-T.shots = Object.entries(Object.groupBy(SHOTS, ([s]) => s.split('/')[0])).map(([dir, list]) => `**${dir}**\n\n` + table(['Painting', 'Stand in', 'x, floor, z', 'Faces', 'OK'], list.map(spot).map((s) => [s.n, byId.get(s.at)?.name.slice(0, 20).trim() ?? 'the train’s roof', s.p.map(n1).join(', '), n0(s.b), s.why ? 'no' : 'yes'])) + (list.some((l) => l[4]) ? '\n\n' + list.filter((l) => l[4]).map((l) => wrap(`\`${l[0].split('/')[1]}\`: ${l[4]}.`)).join('\n') : '')).join('\n\n');
-T.shotsum = wrap(`${SHOTS.filter((s) => !s[4]).length} of the 60 can stand as they are painted; ${SHOTS.filter((s) => s[4]).length} must be painted again from the grey.`, '', ''); void WAYS;
+function wrap(s, bullet = true) {
+  let line = bullet ? '- ' : '';
+  const out = [];
+  for (const word of s.replaceAll('; ', ', ').replaceAll(': ', ' — ').split(' ')) {
+    if (line.length + word.length > 80) { out.push(line.trimEnd()); line = bullet ? '  ' : ''; }
+    line += word + ' ';
+  }
+  return out.concat(line.trimEnd()).join('\n');
+}
+const volume = GEOMETRY.mass.reduce((v, b) => v + b.max.reduce((k, x, i) => k * (x - b.min[i]), 1), 0);
+const columns = new Uint16Array(10000);
+for (const { min: a, max: b } of GEOMETRY.mass) {
+  for (let x = a[0]; x < b[0]; x += 5) for (let z = a[2]; z < b[2]; z += 5)
+    columns[(x + 190) * 20 + (z + 295) / 5] += b[1] - a[1];
+}
+T.summary = table(['Checked quantity', 'Result'], [
+  ['Main legs, rooms and connecting ways', [LEGS.length, ROOMS.length, ALL.length - LEGS.length - ROOMS.length].join(' / ')],
+  ['Named pieces and split floor rectangles', ALL.length + ' / ' + SLICE.floors.length],
+  ['Openings and exposed edge spans', SLICE.gates.length + ' / ' + whole(GEOMETRY.edges.length)],
+  ['Named anchors', SLICE.anchors.length],
+  ['Drop samples and distinct landing cells', ['samples', 'cells'].map((k) => whole(LANDINGS.reduce((v, a) => v + a[k], 0))).join(' / ')],
+  ['Deepest open drop', DEEPEST.d + ' m off ' + DEEPEST.from],
+  ['Packed background solids', whole(GEOMETRY.mass.length)],
+  ['Volume occupied by those solids', pct(volume / 500 ** 3)],
+  ['Least building in a 5 × 5 m column', Math.min(...columns) + ' m'],
+]);
+T.stages = table(['Through', 'Pieces', 'Openings', 'Anchors'], STAGES.map((s) => [name(s.district), s.pieces, s.gates, s.anchors]));
+T.sums = table(['Band', 'Places', 'Hubs', 'Set pieces', 'Ground m²', 'Camps'], SIDES.map((s) =>
+  [label(s.side), s.places, s.hubs, s.places - s.hubs, whole(s.ground), s.camps]));
+T.city = table(['Place', 'Kind', 'Band', 'Levels', 'Height m', 'Ground m²'], [...CITY].sort((a, b) => b.middle - a.middle)
+  .map((c) => [c.name, c.kind, c.side, range(c.levels), range(c.box.slice(2, 4)), whole(c.ground)]));
+const cities = new Map(CITY.map((c) => [c.id, c.name]));
+T.links = table(['From', 'To', 'Route', 'm'], LINKS.filter((l) => l.from)
+  .map((l) => [cities.get(l.a), cities.get(l.b), l.how, n(l.long)]));
+T.pockets = POCKETS.map(([id, level, owner, , trip]) =>
+  wrap('**' + id + '** at level ' + level + ' in ' + cities.get(owner) + '. Travel ' + trip + '.')).join('\n');
+T.grates = table(['Floor', 'x', 'y', 'z', 'Size m'], GRATES.map((g) => [g.floor, ...g.at, g.size.join(' × ')]));
+T.up = table(['Leg', 'Open', 'Upper share', 'Reservations in view'], UP.map((u) => [u.id, pct(u.sky), pct(u.city), u.names.slice(0, 2).join(', ') || '—']));
+T.shafts = table(['Patch', 'Size m', 'Upper crossing', 'x', 'z'], SHAFTS.flatMap(({ c, through }) =>
+  (through.length ? through : [null]).map((h) => [c.v.id, [c.lx, c.lz].join(' × '), h?.o.name ?? 'Open', h ? n(h.x) : '—', h ? n(h.z) : '—'])));
+T.slots = wrap('The ' + SLOTS.length + ' cuts reserve ' + whole(SLOTS.reduce((v, s) => v + s.m2, 0)) +
+  ' m² in aggregate across upper sites. The largest share within any single reservation is ' + pct(Math.max(...CITY.map((c) => c.slots ?? 0))) + '.', false);
 
-const file = new URL('./STACK-PLAN.md', import.meta.url); let md = readFileSync(file, 'utf8'); const used = new Set();
-md = md.replace(/<!-- table:([\w-]+) -->[\s\S]*?<!-- \/table -->/g, (_, k) => { if (!T[k]) throw new Error(`no table ${k}`); used.add(k); return `<!-- table:${k} -->\n\n${T[k]}\n\n<!-- /table -->`; });
-for (const k of Object.keys(T)) if (!used.has(k)) console.log(`not used: ${k}`);
-for (const [i, l] of md.split('\n').entries()) if (l.length > 80 && !l.startsWith('![')) console.log(`line ${i + 1} is ${l.length} wide`);
-if (process.argv.includes('--check')) { if (readFileSync(file, 'utf8') !== md) { console.log('STACK-PLAN.md is stale'); process.exitCode = 1; } } else writeFileSync(file, md);
+T.walk = table(['Mission', 'Route m', 'Run s', 'Fight s', 'Talk s', 'Total min'], WALKS.map((w) =>
+  [w.name, whole(w.d), whole(w.walk), w.fight, w.talk, n(w.total / 60)])) + '\n\n' +
+  WALKS.map((w) => wrap('**' + w.name + '** passes through ' + w.path.join(' → ') + '.')).join('\n');
+T.train = table(['From', 'To', 'Plan m', 'Bound s'], RIDES.map((r) => [name(r.from), name(r.to), n(r.d), n(r.t)]));
+T.play = table(['District', 'Story', 'Side', 'Board', 'Repeat session'], PLAY.map((t) =>
+  [name(t.place), ...[t.story, t.once, t.board, t.evening].map((x) => n(x / 60))]));
+T.laps = table(['District', 'Camp loop m', 'Loop s', 'Camp to elite m'], LAPS.map((l) =>
+  [name(l.place), n(l.d), n(l.lap), n(l.elite)]));
+T.purse = table(['Leg', 'People', 'Street', 'Next', 'Far', 'Mirror', 'All'], PURSE.map((t) =>
+  [t.id, ...[t.people, t.street, t.next, t.far, t.mirror, t.all].map(whole)]));
+
+for (const p of DISTRICTS) {
+  const legs = LEGS.filter((v) => v.place === p), rooms = ROOMS.filter((v) => v.place === p);
+  T['legs-' + p] = table(['Leg', 'Name', 'L × W × H m', 'Floor', 'Facing', 'Lit'], legs.map((v) =>
+    [v.id, v.name, [n(v.long), v.w, v.h].join(' × '), range([v.height(0), v.height(v.long)]), n(v.bearing) + '°', pct(v.lit)]));
+  T['rooms-' + p] = table(['ID', 'Room', 'Kind', 'Size m', 'Floor', 'Ways'], rooms.map((v) =>
+    [v.id, v.name, v.kind, [n(v.rect.x1 - v.rect.x0), n(v.rect.z1 - v.rect.z0)].join(' × '), v.y, v.ways?.length ?? 0]));
+  T['anchors-' + p] = table(['ID', 'Use', 'Floor', 'x, y, z'], SLICE.anchors.filter((a) => a.district === p)
+    .map((a) => [a.id, a.kind, a.floor, a.at.map(n).join(', ')]));
+  const detail = [];
+  for (const v of legs) {
+    const over = v.over?.map(([at, , , what]) => what + ' at ' + at + ' m');
+    detail.push(wrap('**' + v.id + '** frames ' + v.mark[0] + '.' + (over?.length ? ' Overhead structures include ' + over.join(', ') + '.' : '')));
+  }
+  for (const [kind, a, b, s] of LEAPS) if (byId.get(a).place === p) detail.push(wrap('**' + label(kind) + ' · ' + a + ' → ' + b + '** — ' + s + '.'));
+  for (const [a, say, eye] of VIEWS) if (byId.get(a).place === p) detail.push(wrap('At ' + a + ' (' + eye.join(', ') + '), look for ' + say + '.'));
+  T['notes-' + p] = detail.join('\n');
+  if (p === 'square' || p === 'station') T['boxes-' + p] = table(['ID', 'x', 'z', 'Slope', 'y', 'H'], SLICE.floors.filter((f) => f.district === p)
+    .map((f) => [f.id, range(f.floor.slice(0, 2)), range(f.floor.slice(2, 4)), f.y[0] === f.y[1] ? '—' : f.axis, range(f.y), f.h]));
+}
+
+T.shots = Object.entries(Object.groupBy(SHOTS, ([s]) => s.split('/')[0])).map(([dir, list]) =>
+  '**' + dir + '**\n\n' + table(['Painting', 'Stand', 'x, y, z', 'Facing', 'Redraw'], list.map(([key, at, p, q, note]) => [
+    key.split('/')[1], at, p.map(n).join(', '), n((Math.atan2(q[0] - p[0], p[2] - q[2]) * 180 / Math.PI + 335) % 360) + '°', note ? 'yes' : '—',
+  ]))).join('\n\n');
+T.shotsum = wrap(SHOTS.filter((s) => s[4]).length + ' of the ' + SHOTS.length +
+  ' art references carry a redraw note in the source. The flag records a change of composition. Visual approval requires a game capture.', false);
+
+const file = new URL('./STACK-PLAN.md', import.meta.url);
+const before = readFileSync(file, 'utf8'), used = new Set();
+const output = before.replace(/<!-- table:([\w-]+) -->[\s\S]*?<!-- \/table -->/g, (_, key) => {
+  if (!T[key]) throw new Error('Unknown table ' + key);
+  if (used.has(key)) throw new Error('Duplicate table ' + key);
+  used.add(key);
+  return '<!-- table:' + key + ' -->\n\n' + T[key] + '\n\n<!-- /table -->';
+});
+for (const key of Object.keys(T)) if (!used.has(key)) throw new Error('Missing table ' + key);
+for (const [i, line] of output.split('\n').entries()) if (line.length > 80 && !line.startsWith('!['))
+  throw new Error('Wide line ' + (i + 1) + ' at ' + line);
+if (process.argv.includes('--check')) {
+  if (output !== before) throw new Error('STACK-PLAN.md is stale');
+} else writeFileSync(file, output);
+console.log(used.size + ' stack plan sections ' + (process.argv.includes('--check') ? 'current' : 'generated'));

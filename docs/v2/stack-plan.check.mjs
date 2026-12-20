@@ -175,7 +175,7 @@ RAIL.line.slice(1).forEach((p, i) => { const g = Math.abs(p[1] - RAIL.line[i][1]
 /** nothing of the places in the train's way: its 3.2 m wide, from the beam's foot to its roof */
 for (let i = 0; i < length.length; i++) for (let t = 0; t < length[i]; t += 1) {
   const [a, b] = [RAIL.line[i], RAIL.line[i + 1]], k = t / length[i], x = a[0] + (b[0] - a[0]) * k, y = a[1] + (b[1] - a[1]) * k, z = a[2] + (b[2] - a[2]) * k;
-  for (const ox of [-1.4, 0, 1.4]) for (const oz of [-1.4, 0, 1.4]) { const cx = Math.floor(x + ox) + 0.5, cz = Math.floor(z + oz) + 0.5; for (const o of overAt(cx, cz)) { if (o.v.stop) continue; if (o.y < y + 3.2 && o.y > y - 1.2) fault(`the train runs through ${o.v.id} ${o.v.name}`); else if (o.y <= y - 1.2 && y - 1.2 - o.y < 3.4) fault(`${o.v.id} ${o.v.name} has ${(y - 1.2 - o.y).toFixed(1)} m under the rail`); } }
+  for (const ox of [-1.4, 0, 1.4]) for (const oz of [-1.4, 0, 1.4]) { const cx = Math.floor(x + ox) + 0.5, cz = Math.floor(z + oz) + 0.5; for (const o of overAt(cx, cz)) { if (o.v.stop) continue; if (o.y < y + 3.2 && o.y > y - 2.4) fault(`the train runs through ${o.v.id} ${o.v.name}`); else if (o.y <= y - 2.4 && y - 2.4 - o.y < 3.4) fault(`${o.v.id} ${o.v.name} has ${(y - 2.4 - o.y).toFixed(1)} m under the rail`); } }
   for (let h = -1; h < 4; h++) for (const ox of [-1.4, 0, 1.4]) for (const oz of [-1.4, 0, 1.4]) {
     set(x + ox, y + h, z + oz, h < 0 ? 1 : 0);
     if (h < 0) railFoot.add(at(x + ox, y + h, z + oz));

@@ -2796,7 +2796,7 @@
         "level": 3,
         "place": "kite-village",
         "box": { "min": [8, 330, -33], "size": [20, 15, 24] },
-        "way": "up the kite scaffold from the Kite Pocket, or by its hoist; down the same way, or by umbrella into the Square"
+        "way": "up and back by the kite hoist from the Kite Pocket"
       },
       {
         "name": "Lu’s Teahouse",

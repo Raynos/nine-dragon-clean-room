@@ -70,8 +70,8 @@ export const ROOMS = [
   room('yard', 'S-k', 'square', 'Kite Pocket', [44, 62, -66, -50], 12, 30, { roof: 1, paint: S + '09-kite-ledge', high: 'the frame, +4', fight: 'Dead Drop: the last ambush' }),
 
   room('yard', 'S-temple', 'square', 'Temple roof', [-2, 10, -39, -20], 6, 14, { high: 'the bell gable, +3' }),
-  room('yard', 'S-switch', 'square', 'Switch House', [-57, -40, -46, -24], -8, 7, { high: 'the breaker cage, +3' }),
-  room('yard', 'S-relay', 'square', 'Feeder vault', [-78, -57, -37, -24], -8, 7, { high: 'the maintenance rack, +3' }),
+  room('yard', 'S-switch', 'square', 'Switch House', [-57, -40, -46, -24], -8, 7, { high: 'the breaker cage, +3.25' }),
+  room('yard', 'S-relay', 'square', 'Feeder vault', [-78, -57, -37, -24], -8, 7, { high: 'the maintenance rack, +3.25' }),
 
   room('hall', 'T-hall', 'station', 'Tower Yard', [62, 92, 26, 54], 5, 30, { sky: 1, cuts: [[76, 40, 16, 12]], paint: T + '05-tower-yard', high: 'old car, +4; roof walk, +6', fight: 'Price on Your Arm: ground, stair, roof' }),
   room('camp', 'T-a', 'station', 'Freight Hall', [62, 80, 60, 78], 5, 8, { high: 'the crane rail, +4' }),
@@ -361,7 +361,7 @@ export const HOMES = [['homes on a bridge', -46, -38, 20, 30, -10, 8], ['homes o
 export const RAIL = { line: [[90, 11, 5], [6, 11, 5], [-16, 11, -13.6], [-48, 11, -13.6], [-101, 5.6, -13.6], [-101, 5, -5], [-101, 5, 24], [-101, 0, 64], [-101, 0, 106]], stops: [['station', 40, 5], ['square', -32, -13.6], ['market', -101, 10], ['steps', -101, 80]], speed: 20, accel: 2.5, dwell: 9.8 };
 
 /** The first of the three early looks at the upper city: Siu's Roof, level 3, a corner of Kite Village that the rest of it is
- *  shut off from. Up by a scaffold on the tower's face from the Kite Pocket (and a hoist beside it), down the same way or by umbrella. */
+ *  shut off from. The hoist beside the kite scaffold carries players in both directions. */
 WAYS.push(flat('q0', 'roofs', 'Kite scaffold landing', [62, 68, -59, -56], 12, 5, { roof: 1 }));
 const FLIGHTS = 8, RISE = 68 / FLIGHTS;
 for (let i = 0; i < FLIGHTS; i++) { const x = i % 2 ? 66.5 : 63.5, z = [-73, -59], [a, b] = i % 2 ? [z[0], z[1]] : [z[1], z[0]]; WAYS.push(way(`p${i + 1}`, 'roofs', i ? 'Kite scaffold' : 'Kite scaffold, foot', [x, 12 + i * RISE, a], [x, 12 + (i + 1) * RISE, b], 3, 5, { roof: 1 }), flat(`q${i + 1}`, 'roofs', 'its landing', i % 2 ? [62, 68, -59, -56] : [62, 68, -76, -73], 12 + (i + 1) * RISE, 5, { roof: 1 })); }
@@ -430,7 +430,7 @@ export const SHOTS = [
     ['02-the-square', 'S2', [-46, 0, -24], [-1, 3, -28], 'the rail over the canyon runs down the whole right side; the temple stands straight ahead, not at one’s elbow'],
     ['03-temple-court', 'S4', [4, 0, -14.5], [41, 5, -15], 'a street of its own behind the temple, with the canyon open at the right'],
     ['04-teahouse-gallery', 'S3', [-44, 5, -45], [-3, 6.5, -45]],
-    ['05-the-rim', 'S2', [-20, 0, -13], [-30, 0.5, 9.5], 'a canyon with a ramp and a lit street in its other wall, not a round hole'],
+    ['05-the-rim', 'S2', [-20, 0, -13], [-30, 0.5, 9.5], 'the ramp and a lit street opposite the rail across the canyon'],
     ['06-lift-hall', 'S-e', [48, 0, -17], [59, 4, -17], 'it is a hall inside the tower: no rail and no open air at the left'],
     ['07-underdeck', 'S-a', [-34, -8, -20], [-15, -6, -20], 'no ramp at its end: one comes by a stair and goes out on to the Duct bridge'],
     ['08-stair-to-roofs', 'S-e', [54, 0, -19], [54, 10.5, -44], 'the stair leaves the Lift Hall, 5 m wide and 12 m up; walls at both sides, the sky in its head'],
@@ -555,7 +555,7 @@ export const COURTS = [
 ];
 /** the three early looks at the upper city, each a corner shut off from the rest of its place: [name, level, whose, box, how one gets there and back] */
 export const POCKETS = [
-  ['Siu’s Roof', 3, 'kite-village', [8, 28, 330, 345, -33, -9], 'up the kite scaffold from the Kite Pocket, or by its hoist; down the same way, or by umbrella into the Square'],
+  ['Siu’s Roof', 3, 'kite-village', [8, 28, 330, 345, -33, -9], 'up and back by the kite hoist from the Kite Pocket'],
   ['Lu’s Teahouse', 7, 'tea-terraces', [-100, -60, 350, 367, -70, -35], 'up and down in the tea hoist, 88 m, from the roof over the noodle house'],
   ['The Valet Garden', 10, 'cloud-terrace', [-145, -105, 400, 415, 60, 90], 'up and down in the valets’ lift, 136 m, from the west roofs over the Market'],
 ];
