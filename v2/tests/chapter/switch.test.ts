@@ -91,10 +91,15 @@ function cross(w: Walk): void {
 
 describe('Switch House', () => {
   it('finds the feeder before the bounty, rides the lift, opens the vent and restores the flats in peace', async () => {
-    const w = await walk('switch peaceful', start());
+    const save = start();
+    save.spot = { at: at([-74.8, 0, -43]), on: 'dragon-gate-square:fuse' };
+    const w = await walk('switch peaceful', save);
     w.tick(25);
+    use(w, 'Read the feeder sketch');
     expect(w.game.log.flag('switch-seen')).toBe(true);
     expect(w.game.log.flag('bounty')).toBe(false);
+    move(w, SWITCH.entrance);
+    expect(w.hero.pos.y).toBeCloseTo(at(SWITCH.entrance).y, 1);
     expect(w.game.fight.dens.of(BREAKER)[0]?.awake).toBe(false);
     move(w, [-55, -8, -33]);
     move(w, SWITCH.selector);
