@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T17:49:23.561751+00:00",
+  "updated": "2026-12-20T17:51:45.945829+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -26141,9 +26141,225 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-heron-laundry",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-amber-steam-tea.mist-leaf-tea-caddy",
+      "name": "mist leaf tea caddy",
+      "pack": "Amber Steam: tea counter service",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Temple Street",
+        "Taiping Ward",
+        "Tea Terraces",
+        "Pear Garden"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-steam-tea",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-amber-steam-tea.locust-slotted-tea-board",
+      "name": "locust slotted tea board",
+      "pack": "Amber Steam: tea counter service",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Temple Street",
+        "Taiping Ward",
+        "Tea Terraces",
+        "Pear Garden"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-steam-tea",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-amber-steam-tea.arc-grip-copper-kettle",
+      "name": "arc grip copper kettle",
+      "pack": "Amber Steam: tea counter service",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Temple Street",
+        "Taiping Ward",
+        "Tea Terraces",
+        "Pear Garden"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-steam-tea",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-amber-steam-tea.willow-steamer-and-buns",
+      "name": "willow steamer and buns",
+      "pack": "Amber Steam: tea counter service",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Temple Street",
+        "Taiping Ward",
+        "Tea Terraces",
+        "Pear Garden"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-steam-tea",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-amber-steam-tea.river-wave-counter-towel",
+      "name": "river wave counter towel",
+      "pack": "Amber Steam: tea counter service",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Temple Street",
+        "Taiping Ward",
+        "Tea Terraces",
+        "Pear Garden"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-steam-tea",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-city-weather-decals.sill-runoff",
+      "name": "sill runoff",
+      "pack": "City weathering: four transparent material decals",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rain Works",
+        "Taiping Ward",
+        "Temple Street",
+        "Eighteen Steps",
+        "Pile Forest",
+        "Sparrow Town",
+        "Furnace Ward",
+        "Hanging Wall"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "material maps",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-weather-decals",
+      "preview": null,
+      "acceptance": "Editable source, source and map hashes, verified zero alpha edge and actual WebGL preview."
+    },
+    {
+      "id": "ultra-city-weather-decals.rising-damp-moss",
+      "name": "rising damp moss",
+      "pack": "City weathering: four transparent material decals",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rain Works",
+        "Taiping Ward",
+        "Temple Street",
+        "Eighteen Steps",
+        "Pile Forest",
+        "Sparrow Town",
+        "Furnace Ward",
+        "Hanging Wall"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "material maps",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-weather-decals",
+      "preview": null,
+      "acceptance": "Editable source, source and map hashes, verified zero alpha edge and actual WebGL preview."
+    },
+    {
+      "id": "ultra-city-weather-decals.worn-plaster-spall",
+      "name": "worn plaster spall",
+      "pack": "City weathering: four transparent material decals",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rain Works",
+        "Taiping Ward",
+        "Temple Street",
+        "Eighteen Steps",
+        "Pile Forest",
+        "Sparrow Town",
+        "Furnace Ward",
+        "Hanging Wall"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "material maps",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-weather-decals",
+      "preview": null,
+      "acceptance": "Editable source, source and map hashes, verified zero alpha edge and actual WebGL preview."
+    },
+    {
+      "id": "ultra-city-weather-decals.stone-heel-scuff",
+      "name": "stone heel scuff",
+      "pack": "City weathering: four transparent material decals",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rain Works",
+        "Taiping Ward",
+        "Temple Street",
+        "Eighteen Steps",
+        "Pile Forest",
+        "Sparrow Town",
+        "Furnace Ward",
+        "Hanging Wall"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "material maps",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-weather-decals",
+      "preview": null,
+      "acceptance": "Editable source, source and map hashes, verified zero alpha edge and actual WebGL preview."
     }
   ],
   "packs": [
+    {
+      "name": "City weathering: four transparent material decals",
+      "desc": "Original seeded 512px RGBA overlays with linear height maps: rain runoff, rising damp, exposed worn plaster, stair heel scuff. Actual Three.js preview; matched before/after camera changed 68,189 pixels; no browser page errors; byte-identical rebuild. Experimental material prototypes, not prop models or final game environment.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-weather-decals",
+      "status": "experimental material source",
+      "preview": "previews/ultra-city-weather-decals-1.webp",
+      "morePreviews": [
+        "previews/ultra-city-weather-decals-2.webp",
+        "previews/ultra-city-weather-decals-3.webp",
+        "previews/ultra-city-weather-decals-4.webp",
+        "previews/ultra-city-weather-decals-5.webp"
+      ]
+    },
+    {
+      "name": "Amber Steam: tea counter service",
+      "desc": "Five original tea shop props ×2 LOD: celadon caddy, true slotted tray, hollow curved kettle spout, woven steamer with pleated buns and patterned towel. 71,000→23,292 triangles total, ten native reimports and Khronos passes, identical deterministic rebuild, aperture probes. Static art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-steam-tea",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-amber-steam-tea-1.webp",
+      "morePreviews": [
+        "previews/ultra-amber-steam-tea-2.webp",
+        "previews/ultra-amber-steam-tea-3.webp"
+      ]
+    },
     {
       "name": "Blue Heron Laundry Court: rooftop wash-day props",
       "desc": "Five original static props ×2 LOD: bamboo rack with split pins, swallow-stamped basin, formed patterned linens, actual woven hamper and open spoke reel. 92,972→36,524 triangles; ten native Blender/Khronos passes with aperture and rig-axis controls. One primitive each; estimated uncompressed texture residency 28.6 MiB near, 6.2 MiB mid; native device performance not tested.",
