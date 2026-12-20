@@ -13,6 +13,7 @@ import { frontRelief, pickFront } from './fronts';
 import { serviceWall } from './service-wall';
 import { ascent } from '../cityscape/ascent';
 import { laundryWalk } from '../cityscape/laundry-walk';
+import { towerCrossing } from '../cityscape/tower-crossing';
 import { roofRun } from '../cityscape/roof-run';
 import { broadcastCabinet, noodleGallery, stationFront } from '../cityscape/workrooms';
 import type { Look } from './index';
@@ -200,6 +201,7 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; fla
   if (look.day.field && input.id === 'through-tower-station') {
     ascent(small, look, chunk, 'station', input);
     stationFront(small,look,chunk);
+    towerCrossing(small,look);
   }
   const q = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1), m = new THREE.Matrix4(), v = new THREE.Vector3();
   let parts = 0, bays = 0, marks = 0;
