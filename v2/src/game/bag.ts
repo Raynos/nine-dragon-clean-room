@@ -3,15 +3,15 @@
 // (game/counter.ts) lays things out the same way.
 import { expectedTier, tierMul } from '../combat/balance';
 import { picture, type PictureId } from '../ui/icons';
-import { asks, BASES, better, GRADES, price, ROOM, SLOTS, slotOf, titleOf, worth, type Gear, type Item, type Slot } from './items';
+import { asks, BASES, better, GRADES, pictureOf, price, ROOM, SLOTS, slotOf, titleOf, worth, type Gear, type Item, type Slot } from './items';
 
-const NAMES: Record<Slot, string> = { blade: 'Blade', bow: 'Bow', hat: 'Hat', coat: 'Coat', boots: 'Boots' };
-const FADED: Record<Slot, PictureId> = { blade: 'rail-jian', bow: 'tram-bow', hat: 'reed-hat', coat: 'post-coat', boots: 'step-boots' };
-const MEASURE: Record<Slot, string> = { blade: 'cut damage', bow: 'bolt damage', hat: 'hard hits', coat: 'health', boots: 'breath for each hit' };
+const NAMES: Record<Slot, string> = { blade: 'Melee', bow: 'Ranged', coat: 'Coat', boots: 'Boots', module: 'Module' };
+const FADED: Record<Slot, PictureId> = { blade: 'rail-jian', bow: 'tram-bow', coat: 'post-coat', boots: 'step-boots', module: 'parts' };
+const MEASURE: Record<Slot, string> = { blade: 'cut damage', bow: 'bolt damage', coat: 'health', boots: 'breath for each hit', module: 'hard hits' };
 
 /** a worth in the words of its slot: tiers are no number anybody can use, so they are told as what they add */
 function told(s: Slot, v: number, hero: number): string {
-  const t = expectedTier(hero), n = s === 'blade' || s === 'bow' ? 100 * (tierMul(t + v) / tierMul(t) - 1) : s === 'hat' ? 100 * v : v, whole = s === 'coat' ? Math.round(n) : Math.round(n * 10) / 10;
+  const t = expectedTier(hero), n = s === 'blade' || s === 'bow' ? 100 * (tierMul(t + v) / tierMul(t) - 1) : s === 'module' ? 100 * v : v, whole = s === 'coat' ? Math.round(n) : Math.round(n * 10) / 10;
   return `${whole}${s === 'coat' || s === 'boots' ? '' : '%'}`;
 }
 /** (a blade too far behind its wearer adds nothing at all: said, and not "+0%") */
@@ -25,7 +25,7 @@ export function against(i: Item, gear: Gear, hero: number): string {
   return `<b class="${d > 0 ? 'up' : 'less'}">${d > 0 ? '▲' : '▼'} ${n}${unit}</b>`;
 }
 const arrow = (i: Item, gear: Gear, hero: number): string => { const d = better(i, gear, hero); return d > 0 ? '<i class="up">▲</i>' : d < 0 ? '<i class="less">▼</i>' : ''; };
-export const thing = (i: Item, gear: Gear, hero: number, more = ''): string => `<button class="thing" data-thing="${i.id}" style="--grade:${GRADES[i.grade].colour}" aria-label="${titleOf(i)}"${more}>${picture(i.base)}${gear.worn[slotOf(i)]?.id === i.id ? '' : arrow(i, gear, hero)}<small>${i.level}</small></button>`;
+export const thing = (i: Item, gear: Gear, hero: number, more = ''): string => `<button class="thing" data-thing="${i.id}" style="--grade:${GRADES[i.grade].colour}" aria-label="${titleOf(i)}"${more}>${picture(pictureOf(i))}${gear.worn[slotOf(i)]?.id === i.id ? '' : arrow(i, gear, hero)}<small>${i.level}</small></button>`;
 
 /** the card: a name in its grade's colour, the one number, the difference, a line about it */
 export function card(i: Item, gear: Gear, hero: number, act = ''): string {

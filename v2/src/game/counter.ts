@@ -7,7 +7,7 @@ import { picture, type PictureId } from '../ui/icons';
 import { settings } from '../ui/settings';
 import { against, effect, sorted } from './bag';
 import type { Game } from './game';
-import { asks, GRADES, PART, price, rework, ROOM, SLOTS, titleOf, type Item } from './items';
+import { asks, canDiscard, GRADES, PART, pictureOf, price, rework, ROOM, SLOTS, titleOf, type Item } from './items';
 import { WARES } from './shop';
 
 interface Row { pic: PictureId; name: string; what: string; does: string; cost: string; may: boolean; grade?: string; act(): void }
@@ -33,11 +33,11 @@ export class Counter {
 
   private goods(): Row[] {
     const { g } = this, p = g.progress.save, { gear } = g.save, shop = g.shop!;
-    const made = (i: Item, cost: string, may: boolean, act: () => void): Row => ({ pic: i.base, name: titleOf(i), what: `Level ${i.level}`, does: `${effect(i, p.level)} ${against(i, gear, p.level)}`, cost, may, grade: GRADES[i.grade].colour, act });
+    const made = (i: Item, cost: string, may: boolean, act: () => void): Row => ({ pic: pictureOf(i), name: titleOf(i), what: `Level ${i.level}`, does: `${effect(i, p.level)} ${against(i, gear, p.level)}`, cost, may, grade: GRADES[i.grade].colour, act });
     if (this.side === 'sell') return [
       ...(gear.parts ? [{ pic: 'parts' as const, name: `${gear.parts} parts`, what: 'Scrap off the gangs. The smith works with it.', does: '', cost: `${gear.parts * PART} coins`, may: true, act: () => void g.sell('parts') }] : []),
       // (what is worth least to them first: nobody sells the better coat by a slip of the thumb)
-      ...sorted(gear, p.level).reverse().map((i) => made(i, `${price(i)} coins`, true, () => void g.sell(i.id))),
+      ...sorted(gear, p.level).reverse().map((i) => made(i, canDiscard(i) ? `${price(i)} coins` : 'Unique', canDiscard(i), () => void g.sell(i.id))),
     ];
     const room = gear.bag.length < ROOM;
     return [

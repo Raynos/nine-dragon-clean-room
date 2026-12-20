@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { expectedTier, tierMul } from '../../src/combat/balance';
 import { Rng } from '../../src/core/rng';
 import { against, card, effect, gridSheet, sorted } from '../../src/game/bag';
-import { asks, BASE_IDS, better, drop, GRADES, newGear, price, readGear, rework, roll, ROOM, slotOf, SLOTS, stow, titleOf, wear, worth, wornOf, type BaseId, type Gear, type Grade, type Item, type Rank } from '../../src/game/items';
+import { asks, BASE_IDS, better, drop, GRADES, newGear, pictureOf, price, readGear, rework, roll, ROOM, slotOf, SLOTS, stow, titleOf, wear, worth, wornOf, type BaseId, type Gear, type Grade, type Item, type Rank } from '../../src/game/items';
 import { PICTURES } from '../../src/ui/icons';
 
 const thing = (gear: Gear, base: BaseId, grade: Grade, level: number): Item => ({ id: gear.next++, base, grade, level });
@@ -44,7 +44,7 @@ describe('what it is worth', () => {
   it('helps, and does not play the game for them: the best of everything is less than a fifth', () => {
     for (let level = 1; level <= 6; level++) {
       const gear = newGear();
-      for (const [s, b] of [['blade', 'carp-jian'], ['bow', 'visor-bow'], ['hat', 'opera-hat'], ['coat', 'plate-coat'], ['boots', 'roof-boots']] as const) gear.worn[s] = thing(gear, b, 3, level);
+      for (const [s, b] of [['blade', 'carp-jian'], ['bow', 'visor-bow'], ['module', 'opera-hat'], ['coat', 'plate-coat'], ['boots', 'roof-boots']] as const) gear.worn[s] = thing(gear, b, 3, level);
       const w = wornOf(gear, level), t = expectedTier(level);
       expect(tierMul(t + w.blade) / tierMul(t)).toBeLessThan(1.2); expect(w.luck).toBeLessThan(0.1); expect(w.breath).toBeLessThan(7);
     }
@@ -57,7 +57,11 @@ describe('what it is worth', () => {
     expect(against(old, gear, 4)).toContain('▼'); expect(against(coat, gear, 4)).toContain('▲'); expect(against(fine, gear, 4)).toContain('Worn');
     expect(card(coat, gear, 4)).toContain('Master post coat');
   });
-  it('has a picture for every thing there is', () => { for (const b of BASE_IDS) expect(PICTURES[b], b).toBeTruthy(); expect(PICTURES.parts).toBeTruthy(); });
+  it('has a picture for every thing there is', () => {
+    const gear = newGear();
+    for (const b of BASE_IDS) expect(PICTURES[pictureOf(thing(gear, b, 0, 1))], b).toBeTruthy();
+    expect(PICTURES.parts).toBeTruthy();
+  });
 });
 
 describe('the bag', () => {

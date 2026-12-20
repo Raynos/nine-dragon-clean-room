@@ -10,7 +10,7 @@ import { FlatNav } from '../ground/flat-nav';
 import { against, effect } from './bag';
 import { Counter } from './counter';
 import { DeskHud } from './desk-hud';
-import { better, GRADES, slotOf, titleOf, type Item } from './items';
+import { better, GRADES, pictureOf, slotOf, titleOf, type Item } from './items';
 import { STALL, type Game } from './game';
 import type { Hints } from './hints';
 import { SELLERS } from './shop';
@@ -175,7 +175,7 @@ export class GameHud {
     if (i && (this.offered > OFFER || !gear.bag.includes(i) || better(i, gear, level) <= 0)) this.better = null;
     const on = !!this.better && free && !g.fight.fighting && !this.paused;
     if (on) this.offered += dt;
-    const html = on ? `${picture(i!.base)}<span><b>${titleOf(i!)}</b>${effect(i!, level)} ${against(i!, gear, level)}</span><em>${touch ? 'Wear' : `<kbd>${keyName(settings.keys.bag)}</kbd>`}</em>` : '';
+    const html = on ? `${picture(pictureOf(i!))}<span><b>${titleOf(i!)}</b>${effect(i!, level)} ${against(i!, gear, level)}</span><em>${touch ? 'Wear' : `<kbd>${keyName(settings.keys.bag)}</kbd>`}</em>` : '';
     if (this.last.find === html) return;
     this.last.find = html; this.find.innerHTML = html;
     if (on) this.find.style.setProperty('--grade', GRADES[i!.grade].colour);
