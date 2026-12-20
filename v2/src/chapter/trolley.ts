@@ -7,12 +7,13 @@ import type { Game } from '../game/game';
 import { M } from '../metrics';
 import { DELIVERY_RINGS, TROLLEY, TROLLEY_HOOKS, TrolleyBody, trolleyPose, type TrolleyBranch, type TrolleyPose } from '../places/stack/trolley';
 import type { Offer } from './chapter';
+import { CHALLENGES, type RunMode } from './challenges';
 
 export const TROLLEY_DEN = 'eighteen-steps:shield-wall';
 export const TROLLEY_FLAGS = ['trolley-breach', 'goods-brake'] as const;
 type Mode = 'parked' | 'riding' | 'loose' | 'returning' | 'stopped' | 'crashed';
 type End = 'head' | 'foot';
-type Trial = { next: number; rings: number; time: number };
+type Trial = { mode: RunMode; next: number; rings: number; time: number };
 export interface TrolleySave { parked: End; best: number | null }
 export function readTrolley(value: unknown): TrolleySave {
   if (!value || typeof value !== 'object') return { parked: 'head', best: null };
@@ -66,8 +67,8 @@ export class Trolley {
   get state() {
     return { pose: { ...this.pose }, mode: this.mode, speed: this.speed, riding: this.riding,
       brake: this.brake || this.heldBrake, branch: this.branch, repaired: this.repaired, breached: this.breached,
-      trial: this.trial && { ...this.trial, total: DELIVERY_RINGS.length, target: this.trialRing },
-      result: this.result, best: this.save.best };
+      trial: this.trial && { ...this.trial, total: DELIVERY_RINGS.length, target: this.trialRing, remaining: Math.max(0, CHALLENGES.steps.limit - this.trial.time) },
+      result: this.result, best: this.g.chapter?.challenges.best('steps') ?? this.save.best };
   }
   get objective(): { at: Vec; text: string } | null {
     if (!this.available) return null;
@@ -118,7 +119,10 @@ export class Trolley {
     const cap = forward < 0 ? RETURN : MAX, braking = this.riding && (this.brake || this.heldBrake);
     const slope = Math.min(.32, Math.abs(Math.sin(before.pitch)));
     this.speed = clamp(this.speed + (braking ? -10 : 2.8 + slope * 18) * M.tick, 0, cap);
-    if (this.trial) this.trial.time += M.tick;
+    if (this.trial) {
+      this.trial.time += M.tick;
+      if (this.trial.mode === 'timed' && this.trial.time > CHALLENGES.steps.limit) this.endTrial(false, true);
+    }
     const x = clamp(was + forward * this.speed * M.tick, TROLLEY.start, TROLLEY.finish);
     const next = trolleyPose(x, this.branch, this.side);
     const ram = forward > 0 && was < TROLLEY.shield - .85 && x >= TROLLEY.shield - .85 && this.speed >= 6.2 &&
@@ -178,16 +182,18 @@ export class Trolley {
     hero.vel.z = Math.cos(this.pose.yaw) * this.speed * .65;
     if (this.trial) this.endTrial(false);
   }
-  private endTrial(finished: boolean): void {
+  private endTrial(finished: boolean, expired = false): void {
     if (!this.trial) return;
-    const { rings, time } = this.trial;
+    const { rings, time, mode } = this.trial;
     this.trial = null;
     this.result = { rings, time };
-    if (finished && rings === DELIVERY_RINGS.length) {
-      this.save.best = this.save.best === null ? time : Math.min(this.save.best, time);
+    const full = finished && rings === DELIVERY_RINGS.length;
+    const result = full && mode === 'timed' ? this.g.chapter!.challenges.complete('steps', time) : null;
+    if (full) {
+      if (result?.best) this.save.best = time;
       this.g.bark('fei.finish');
     }
-    this.g.say(`Delivery rings · ${rings}/${DELIVERY_RINGS.length} · ${time.toFixed(2)} s`, 5);
+    this.g.say(result?.text ?? (expired ? 'Delivery clock ended · The trolley keeps going' : `${mode === 'practice' ? 'Ring practice' : 'Delivery rings'} · ${rings}/${DELIVERY_RINGS.length}`), 5);
   }
   private stop(mode: 'stopped' | 'crashed'): void {
     const riding = this.riding, { hero, nav } = this.g;
@@ -202,7 +208,7 @@ export class Trolley {
     if (p && isOpenGround(this.g.fight.phys, p.x, p.y, p.z)) hero.carry({ ...p, y: p.y + M.bodySkin }, 0);
     if (mode === 'crashed') { hero.stumble(); this.g.say('Trolley stopped · Return to the head to try again', 4); }
   }
-  private begin(mode: 'riding' | 'loose' | 'returning', trial = false): void {
+  private begin(mode: 'riding' | 'loose' | 'returning', trial?: RunMode): void {
     if (this.active) return;
     const { hero } = this.g, at = mode === 'returning' ? finish : start;
     if (mode !== 'loose' && (!hero.grounded || gap(hero.pos, at) > 4.2)) return;
@@ -213,7 +219,7 @@ export class Trolley {
     this.brake = this.heldBrake = false;
     this.pose = at;
     this.body.place(at);
-    this.trial = trial ? { next: 0, rings: 0, time: 0 } : null;
+    this.trial = trial ? { mode: trial, next: 0, rings: 0, time: 0 } : null;
     this.result = null;
     if (this.riding) {
       hero.carry(this.deck(), angDiff(hero.facing, at.yaw));
@@ -231,7 +237,10 @@ export class Trolley {
     if (this.active || g.riding) return;
     add(start, 1.85, 'Ride the freight trolley', () => this.begin('riding'));
     add(TROLLEY.release, 1.5, 'Turn the trolley loose', () => this.begin('loose'));
-    if (!g.fight.fighting && g.log.isDone('eighteen-down')) add(TROLLEY.trial, 1.55, 'Start the delivery-ring trial', () => this.begin('riding', true));
+    if (!g.fight.fighting && g.log.isDone('eighteen-down')) {
+      add(TROLLEY.trial, 1.55, 'Start the delivery-ring trial', () => this.begin('riding', 'timed'));
+      add(TROLLEY.practice, 1.55, 'Practice the delivery rings', () => this.begin('riding', 'practice'));
+    }
     if (this.repaired) add(TROLLEY.brake, 1.75, 'Ride the freight trolley back up', () => this.begin('returning'));
   }
 }

@@ -5,6 +5,7 @@ import { freshSave } from '../../src/game/state';
 import { M } from '../../src/metrics';
 import { DELIVERY_RINGS, TROLLEY, TROLLEY_HOOKS, TrolleyBody, trolleyPose } from '../../src/places/stack/trolley';
 import { TROLLEY_DEN } from '../../src/chapter/trolley';
+import { CHALLENGES } from '../../src/chapter/challenges';
 import { walk } from './walk';
 
 type Play = Awaited<ReturnType<typeof walk>>;
@@ -130,6 +131,7 @@ it('grapples onto the upper landing while the trolley rolls on', async () => {
 
 it('steers through every delivery ring and persists a repeatable best time', async () => {
   const s = await start(), trolley = s.game.chapter!.trolley;
+  const coins = s.game.save.progress.coins;
   place(s, TROLLEY.trial);
   use(s, 'Start the delivery-ring trial');
   for (let i = 0; i < 22 * 60 && trolley.riding; i++) {
@@ -140,11 +142,39 @@ it('steers through every delivery ring and persists a repeatable best time', asy
   }
   expect(trolley.state.result?.rings).toBe(DELIVERY_RINGS.length);
   expect(trolley.state.best).not.toBeNull();
+  expect(s.game.save.progress.coins).toBe(coins + CHALLENGES.steps.coins);
   const saved = read(write(s.game.kept()));
   if (!saved || saved === 'newer') throw Error('lost trolley save');
   const next = await walk('trolley best', saved.save);
   expect(next.game.chapter!.trolley.state.best).toBe(trolley.state.best);
+  expect(next.game.chapter!.challenges.cosmetics[0]?.id).toBe('cart-tassel');
 }, 30000);
+
+it('offers ring practice and lets an expired timed run continue as a normal ride', async () => {
+  const s = await start(), t = s.game.chapter!.trolley, coins = s.game.save.progress.coins;
+  place(s, TROLLEY.practice);
+  use(s, 'Practice the delivery rings');
+  expect(t.state.trial?.mode).toBe('practice');
+  for (let i = 0; i < 22 * 60 && t.riding; i++) {
+    const ring = t.state.trial && DELIVERY_RINGS[t.state.trial.next];
+    s.hand.move.x = ring ? ring.offset / 1.15 : 0;
+    s.tick();
+  }
+  expect(t.state.result?.rings).toBe(DELIVERY_RINGS.length);
+  expect(t.state.best).toBeNull();
+  expect(s.game.save.progress.coins).toBe(coins);
+
+  place(s, TROLLEY.trial);
+  use(s, 'Start the delivery-ring trial');
+  use(s, 'Apply the trolley brake');
+  s.tick(60 * (CHALLENGES.steps.limit + 1));
+  expect(t.riding).toBe(true);
+  expect(t.state.trial).toBeNull();
+  expect(t.state.best).toBeNull();
+  use(s, 'Release the trolley brake');
+  until(s, 19, () => !t.riding);
+  expect(t.state.mode).toBe('stopped');
+});
 
 it('launches an empty trolley into the shield wall while the player remains at the head', async () => {
   const s = await start(true), trolley = s.game.chapter!.trolley;

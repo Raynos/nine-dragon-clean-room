@@ -287,7 +287,7 @@ export class GameHud {
     const power = !race?.next && fault?.text && fault.phase !== 'idle' ? fault : null;
     const station = g.chapter?.station, dispatch = station?.dispatch, jam = station?.jam;
     const request = station?.objective, trainJob = jam || dispatch || station?.passenger && !station.phase || station?.phase === 'relay';
-    const trolley = g.chapter?.trolley, fire = g.chapter?.stepsFire;
+    const trolley = g.chapter?.trolley, fire = g.chapter?.stepsFire, rings = trolley?.state.trial;
     const trip = trolley?.objective, alarm = !trip && fire?.objective;
     const battery = g.chapter?.battery, reserve = !trip && !alarm && battery?.objective;
     const surge = g.chapter?.surge, relief = !trip && !alarm && !reserve && surge?.objective;
@@ -311,7 +311,7 @@ export class GameHud {
       const v = this.camera.matrixWorld.elements, heading = m <= 2 ? 0 :
         Math.round(Math.atan2(dx * v[0] + dz * v[2], -dx * v[8] - dz * v[10]) * 180 / Math.PI / 5) * 5;
       const tag = race?.next ? race.status === 'practice' ? 'Practice' : Math.max(0, LAUNDRY_LIMIT - race.time).toFixed(1) + ' s' : power ? Math.ceil(power.seconds) + ' s' : trip && trolley
-        ? trolley.state.brake ? 'Braking' : (trolley.state.speed * 3.6).toFixed(0) + ' km/h'
+        ? rings ? rings.mode === 'practice' ? 'Practice' : rings.remaining.toFixed(1) + ' s' : trolley.state.brake ? 'Braking' : (trolley.state.speed * 3.6).toFixed(0) + ' km/h'
         : alarm && fire ? Math.ceil(fire.state.seconds) + ' s' : reserve && battery ? Math.ceil(battery.state.seconds) + ' s'
         : relief && surge ? Math.ceil(surge.state.seconds) + ' s'
         : fish && pump ? 'Air ' + Math.ceil(pump.state.oxygen*100) + '%' : local && (jam || dispatch) ? dispatch?.mode === 'practice' && !jam ? 'Practice' : Math.ceil((jam ?? dispatch)!.seconds) + ' s' : m + ' m';

@@ -9,6 +9,7 @@ export const TROLLEY = {
   start: -80, finish: 56.4, shield: 49.5, switch: [-23, -19] as const,
   release: vec(world([-80, 0, 81.4])),
   trial: vec(world([-80, 0, 76.6])),
+  practice: vec(world([-82.35, 0, 76.8])),
   brake: vec(world([56, -20, 72.4])),
   safeFoot: vec(world([52, -20, 75.5])),
   safeHead: vec(world([-81, 0, 75.8])),
