@@ -99,6 +99,8 @@ export const FOOD_FRAMES = [18.617, 25.076, 30.619, 37.981, 43.932] as const;
 export const DINING_TABLES = [20.5, 34.23, 42.15] as const;
 
 function food(b: Build) {
+  // The two round pilots and the wide steel sign over the cold stair.
+  b.screen([-19.954, -19.298], [F + .89, F + 2.251], [44.102, 49.898]);
   const fridge = FREEZER;
   b.box('metal', [fridge.x - fridge.width / 2, fridge.x + fridge.width / 2],
     [F + fridge.y, F + fridge.y + fridge.height],
@@ -147,8 +149,12 @@ function tanks(b: Build) {
     b.box('metal', [x - w / 2, x + w / 2], [y - 0.216, y + h], [z - depth / 2, z + depth / 2], { ghost: true });
   }
   for (const x of BOATS) {
-    const y = -2 - (x + 20) * 0.2, z = x < -40 ? 59.527 : 52.473;
+    const y = -2 - (x + 20) * 0.2, d = x < -40 ? -1 : 1, z = 56 - 3.527 * d;
     b.box('metal', [x - 2.873, x + 2.873], [F + y - 0.627, F + y + 0.969], [z - 0.425, z + 0.425], { ghost: true });
+    // At each break in the grade the wet shutter continues up behind
+    // the stock. The striped tin shade covers the weighing pan.
+    b.screen([x - 2.921, x + 2.921], [F + y + .958, F + y + 4.063], [z - d * .444, z + d * .416]);
+    b.screen([x - 3.13, x + 3.13], [F + y + 3.264, F + y + 3.817], [z - d * .374, z + d * 1.182]);
   }
   for (const [x, y, z, w, d] of GLASS) {
     b.box('metal', [x - w / 2, x + w / 2], [F + y - 0.76, F + y + 3.31], [z - 0.789, z + 0.789], { ghost: true });

@@ -28,6 +28,9 @@ export function sign(b: Build, f: Face, u: number, y: number, id: string, h = 3.
 }
 export function pipes(b: Build, f: Face, lo: number, hi: number, y: number, height = 3.85) {
   piece(b, 'street-pipes', foot(f, (lo + hi) / 2, y, .1), yaw(f), [hi - lo, height, .89]);
+  // Cable trays and the line of steel supports below the water main.
+  const top = F + y + height;
+  b.on(f, 'metal', [lo, hi], [top - .51, top], [0, .99], { ghost: true, soft: true, veil: true });
 }
 export function awning(b: Build, f: Face, u: number, y: number, width: number, style = 0, reach = 1.75) {
   piece(b, 'street-awning', foot(f, u, y), yaw(f), [width, .45, reach], colours[style % colours.length]);
@@ -100,6 +103,8 @@ export function gate(b: Build, face: Face, mid: number, y: number, half: number,
 export function tree(b: Build, x: number, y: number, z: number, height = 4.7) {
   b.mark({ kind: 'grove', at: world([x, y, z]), yaw: 0, size: [1.86, height, 1.86] }, () =>
     b.drum('slab', x, [F + y, F + y + .71], z, .82));
+  const r = height * .295;
+  b.screen([x - r, x + r], [F + y + .74 + height * .42, F + y + .74 + height], [z - r, z + r]);
 }
 export function supper(b: Build, x: number, y: number, z: number, r = .59) {
   b.table(x, F + y, z, r);

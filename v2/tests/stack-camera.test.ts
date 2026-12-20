@@ -1,7 +1,7 @@
 import { beforeAll, expect, it } from 'vitest';
 import { SpringCamera } from '../src/actors/camera';
 import type { Vec } from '../src/core/hook';
-import { G_SHELL, G_WORLD, type Physics } from '../src/core/physics';
+import { G_SHELL, G_VEIL, G_WORLD, type Physics } from '../src/core/physics';
 import { fromCar } from '../src/core/rides';
 import { CARS, seats } from '../src/course/car-plan';
 import { FLOORS, onFloor } from '../src/ground/atlas';
@@ -10,8 +10,10 @@ import { Skin } from '../src/cityscape/faces';
 import { M } from '../src/metrics';
 import { walk } from './chapter/walk';
 
+// Build real walkable footings once. The six-district bake runs alongside
+// other complete chapter fixtures in the full suite.
 let world: Awaited<ReturnType<typeof walk>>;
-beforeAll(async () => { world = await walk('spring'); });
+beforeAll(async () => { world = await walk('spring'); }, 30000);
 const aspect = [1440 / 900, 844 / 390, 402 / 874];
 const skin = new Skin();
 const out = { x: 0, y: 0, z: 0 };
@@ -71,5 +73,25 @@ it('looking down on the station and low decks leaves the player visible below th
       expect(camera.eye.y, label).toBeLessThan(underside);
       expect(camera.heroShown, label).toBe(true);
     }
+  }
+});
+
+it('keeps a direct view of the chest at projecting shop signs, the loft and the Steps tree', () => {
+  // Incoming angles from the high combat shoulder. These corners can
+  // hide the body even when the two separate legs of the arm are clear.
+  const { phys } = world, camera = new SpringCamera(phys);
+  for (const [x, y, z, rise, yaw, pitch] of [
+    [12.5, 250.032, -19, .573, -4.8413, -1.094],
+    [-87, 264.032, -25.5, .697, -5.1962, -1.2816],
+    [-17.5, 248.032, 45, .7, -7.3029, -.3049],
+    [-45.5, 253.142, 58, .7, -1.1675, -.3432],
+    [-75.5, 250.032, 89.5, .7, -4.7123, -.544],
+    [-23.5, 220.032, -39, .7, -3.4691, -.3303],
+    [-70, 206.032, 15, .6, -.667, -.5274],
+  ]) for (const ratio of aspect) {
+    camera.probe({ x, y, z }, ratio, yaw, pitch, out, rise);
+    const dx = out.x - x, dy = out.y - y - 1.45, dz = out.z - z, d = Math.hypot(dx, dy, dz);
+    const blocked = phys.cast(x, y + 1.45, z, dx / d, dy / d, dz / d, d - .02, G_WORLD | G_VEIL | G_SHELL);
+    expect(blocked, JSON.stringify({ x, y, z, ratio, out })).toBeNull();
   }
 });

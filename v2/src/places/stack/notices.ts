@@ -16,8 +16,12 @@ export function noticeBoard(b:Build,d:District) {
   if (d!=='station') {
     // The back of the wall-mounted box sits proud of its brickwork.
     const side = Math.abs(Math.sin(p.yaw)) > .5;
-    const hx = side ? .179 : 1.325, hz = side ? 1.325 : .179;
-    b.screen([p.x-hx,p.x+hx],[p.y+SQUARE_Y+.79,p.y+SQUARE_Y+2.698],[p.z-hz,p.z+hz]);
+    const hx = side ? .179 : 1.325, hz = side ? 1.325 : .179, y = p.y + SQUARE_Y;
+    b.screen([p.x-hx,p.x+hx],[y+.79,y+2.698],[p.z-hz,p.z+hz]);
+    // A deeper folded cap keeps rain off the switches.
+    const x = p.x + .144 * Math.sin(p.yaw), z = p.z + .144 * Math.cos(p.yaw);
+    const dx = side ? .331 : 1.389, dz = side ? 1.389 : .331;
+    b.screen([x-dx,x+dx],[y+2.487,y+2.794],[z-dz,z+dz]);
     return;
   }
   b.box('metal',[p.x-1.282,p.x+1.282],[p.y+SQUARE_Y,p.y+SQUARE_Y+2.64],[p.z-.18,p.z+.144],{ghost:true});

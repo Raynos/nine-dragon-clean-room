@@ -106,6 +106,8 @@ export function goodsYard(b: Build) {
     // to the Courier's head cuts across it. Allow for the projecting eye.
     b.screen([x - 4.25, x + 4.25], [SQUARE_Y + top - .34, SQUARE_Y + top + .08],
       [z - reach * 1.62, z + reach * 1.824], true);
+    for (const d of [-1, 1]) b.screen([x + d * 3.63, x + d * 4.28], [SQUARE_Y + top - .34, SQUARE_Y + top + .08],
+      [z + reach * 1.69, z + reach * 2.15], true);
     for (const d of [-1, 1]) for (const t of [-1, 1]) {
       const px = x + d * 3.94, pz = z + t * 1.39;
       b.box('metal', [px - 0.092, px + 0.092], [SQUARE_Y + y, SQUARE_Y + top], [pz - 0.092, pz + 0.092], { ghost: true });

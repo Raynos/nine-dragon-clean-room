@@ -108,6 +108,8 @@ function shrine(b: Build) {
   stall(b, X(-19.8, 1), 6, 0, 3);
   pipes(b, X(-19.86, 1), 1, 13.5, 0, 4);
   sign(b, X(-19.76, 1), 12.92, 2.42, 'goldsmith');
+  // Two-character blade and its projecting frame, just before the turn.
+  b.screen([12.815, 13.025], [F + 2.36, F + 5.58], [-19.76, -17.59]);
   line(b, [18, 5.3, -10.12], [18, 5.3, -20.7], 4);
   gate(b, X(-10.3, -1), 13, 0, 5.46, 8.2, 'train-gate', 'metal');
   for (const [x, kind] of [[22, 'radio'], [29.2, 'tea'], [36.4, 'produce']] as const) shop(b, X(-13.68, -1), x, 0, 7.04, kind);
