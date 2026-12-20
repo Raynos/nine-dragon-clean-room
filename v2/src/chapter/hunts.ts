@@ -9,7 +9,7 @@ import { GATES, ORDER, floorNear, point, role, type District } from '../ground/a
 import { vec } from '../ground/city';
 import type { PersonId } from '../quests/people';
 import type { Offer } from './chapter';
-import { districtOpen } from './connections';
+import { districtAt, districtOpen } from './connections';
 import { placeWave, THREAD } from './encounters';
 
 type Guard = KindId | Pick<DenFoe, 'kind' | 'variant' | 'perch' | 'rare'>;
@@ -50,7 +50,7 @@ const GROUNDS: Record<District, Ground> = {
       { name: 'Hanging Scales', pin: 'scales', guards: ['painted_knife', 'lantern_smoker', 'cleaver_boy', 'cleaver_boy'] },
       { name: 'Awning Walk', guards: ['lookout', 'painted_knife', 'rope_dart'] },
     ],
-    elite: 'brass_butcher', rare: { id: 'glass-eel', variant: 'glass_eel', sites: 3 }, resident: 'ling',
+    elite: 'brass_butcher', rare: { id: 'glass-eel', variant: 'glass_eel', sites: 3 }, resident: 'ho',
   },
   steps: {
     camps: [
@@ -181,6 +181,7 @@ export class Hunts {
       add(post.at, 3.1, label, challenge, { small: true });
       add(post.entrance, 2, label, challenge, { small: true });
     }
+    const needed = g.log.live().flatMap(({ step }) => step.goal.do === 'talk' ? [step.goal.to] : []);
     for (const d of ORDER) {
       if (!this.districts.has(d)) continue;
       const { rare, resident } = GROUNDS[d], { name, asks } = VARIANTS[rare.variant], foe = dens.of(rare.id)[0];
@@ -188,7 +189,8 @@ export class Hunts {
         g.say(asks, 5);
         dens.engage(rare.id);
       });
-      if (!g.wants(resident)) add(g.folk.of(resident).pos, 2.6, `Ask about ${name}`, () => g.say(this.report(d), 5), { small: true });
+      const { pos } = g.folk.of(resident);
+      if (districtAt(pos) === d && !needed.includes(resident)) add(pos, 2.6, `Ask about ${name}`, () => g.say(this.report(d), 5), { small: true });
     }
   }
 
