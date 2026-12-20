@@ -10,6 +10,7 @@ import { EVAC, WARD_POWER } from '../places/stack/ward';
 import { BOTH, CIRCLE, JADE, LINEN, STEEL, workshopMetal } from './hoist';
 import { legends } from './plates';
 import { dentistry, kitchen, neighbourhood, rowSigns, waterGate } from './ward-street';
+import { clinician, examination, REPAIRS, WAIST } from './ward-dentist';
 import { hookEye } from './yard';
 
 export type Battery = {
@@ -156,6 +157,7 @@ export class Ward {
   private readonly handles = new THREE.Group();
   private readonly car: THREE.Mesh;
   private readonly curtain: THREE.Mesh;
+  private readonly dentist: THREE.Mesh;
   private last = 0;
   constructor(scene: THREE.Scene, private phone: boolean) {
     this.group.name = 'Taiping Ward';
@@ -164,6 +166,13 @@ export class Ward {
     const cloth = new Geo(), shops = new Geo();
     waterGate(shops, lamp, phone);
     dentistry(shops, lamp, cloth, phone);
+    const upper = new Geo(), [x, z, side] = REPAIRS;
+    clinician(upper, phone);
+    this.dentist = new THREE.Mesh(upper.build(), paint);
+    this.dentist.name = 'Dentist Row • mirror examination';
+    this.dentist.position.set(x + side * WAIST.z, ground + WAIST.y, z - side * WAIST.x);
+    this.dentist.rotation.y = side * PI / 2;
+    this.group.add(this.dentist);
     kitchen(shops, lamp, phone);
     neighbourhood(shops, lamp, phone);
     this.curtain = new THREE.Mesh(cloth.build(), paint);
@@ -194,6 +203,7 @@ export class Ward {
     this.last = seconds;
     this.curtain.scale.y += ((blackout ? 1 : .036) - this.curtain.scale.y) * (1 - Math.exp(-dt * 6.8));
     this.curtain.position.y = -27.384 * (1 - this.curtain.scale.y);
+    this.dentist.rotation.z = examination(seconds, this.curtain.scale.y);
     this.circuit.lift.value = lift ? 1 : 0;
     this.circuit.room.value = theatre ? 1 : 0;
     this.circuit.warn.value = out || blackout ? .671 + .307 * Math.sin(seconds * 8.71) : 0;
