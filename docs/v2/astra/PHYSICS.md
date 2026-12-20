@@ -84,6 +84,14 @@ I replayed four short turns with the recorded feet, yaw and pitch. Each turn ran
 
 The camera also hid the Courier less often, from 681 to 228 of the 2,934 samples. Gate Hall still has a tight turn with 17 consecutive hidden samples in the worst offset. Three new checks in [the camera suite](../../../v2/tests/stack-camera.test.ts) fail on the old camera. All 18 checks pass with the fix.
 
+## Pursue Ma in portrait
+
+On a clean `d127cc40` build in Chrome 157 at 402 × 874 with sound, the pilot spared Han and Hawk, pursued Ma, made the broadcast and finished the story at 1,601.27 game seconds. Three defeats. After the last train the Courier walked another 866.35 m around West Market. The run covered 1,801.20 game seconds and 1,814.38 elapsed seconds. There were no browser errors or rescues.
+
+The 54,434 samples contained **zero** contacts between the camera and the fixed world, moving platforms, uncut shells or camera-only obstacles. The Courier cleared both the fixed world and the platforms. Other flags included 335 overlaps with opponents, seven camera cutaway samples and 120 samples in the seat movement envelope, nearly all during the train film. A 0.3 s turn in West Market accounts for the longest movement with the Courier hidden. The body was hidden in ten moving samples with the bow and ten without it.
+
+The only navigation warning was at the 9:40. It followed a wait on the correct mark, then 3.44 m of movement onto the train. There were no warnings during the pursuit or escape. [The station follow-up](NAVIGATION.md#wait-for-the-last-door-at-through-tower-station) also tests an approach without extra steering. See [frame timings for this route](PERFORMANCE.md#pursuit-with-sound-in-portrait).
+
 ## Reproduce
 
 Build and serve one production snapshot. The browser tool uses the game’s Stranger pilot from the opening frame. The driver supplies ordinary movement axes, the same action inputs as the game, and its usual camera controls. The journey lets dialogue lines finish, steers explicitly at boarding and broadcast prompts, and continues by train and on foot after the ending if it reaches the credits before 30 minutes. It runs until both the browser and the game clock have advanced by 1,800 seconds and the main story is complete.

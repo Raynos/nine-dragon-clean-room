@@ -387,3 +387,19 @@ The [continuous desktop route](PHYSICS.md#1440--900-desktop-with-sound) at `d6fb
 | Ride | 4,384 | 20.2 ms | 22.1 ms | 315 | 2,374,503 |
 
 The median interval was 16.6 ms. The longest was 44.8 ms at 256.98 s in Dragon Gate Square. No sampled interval exceeded 50 ms. Peak workload was 391 draws and 3,347,463 triangles. Geometry count rose from 1,174 to 1,451 during the visit to six districts. Browser heap rose from 1,065 MB to 1,112 MB and peaked at 1,133 MB. These are browser callback intervals and renderer counts. Display presentation, isolated GPU time and console performance remain unmeasured.
+
+## Pursuit with sound in portrait
+
+The [Pursue Ma run](PHYSICS.md#pursue-ma-in-portrait) on `d127cc40` used WebGL2 on desktop Chrome 157 with a 402 × 874 phone viewport, 30 Hz cap and sound. It drew 54,434 frames in 1,814.38 s. The audio context was running in all 1,004 polls, including 481 with speech. The browser took 6.68 s to reach the pilot. This leaves power, thermal behaviour, memory pressure and actual touch play on a physical phone untested.
+
+| View | Frames | p95 interval | p99 interval | p95 draws | p95 triangles | Outside either target |
+|---|---:|---:|---:|---:|---:|---:|
+| Overall | 54,434 | 37.3 ms | 39.2 ms | 194 | 759,719 | 353 |
+| Street | 18,177 | 37.4 ms | 39.4 ms | 194 | 772,008 | 30 |
+| Fight | 11,519 | 37.4 ms | 39.1 ms | 204 | 663,906 | 169 |
+| Film | 17,711 | 37.3 ms | 39.1 ms | 188 | 599,460 | 153 |
+| Talk | 4,714 | 36.9 ms | 38.7 ms | 136 | 363,467 | 0 |
+| Ride | 2,286 | 37.4 ms | 39.5 ms | 220 | 680,515 | 1 |
+| Pause | 27 | 36.6 ms | 38.7 ms | 182 | 719,473 | 0 |
+
+The median interval was 33.3 ms. Two frames exceeded 50 ms. The longest was 54.1 ms when approaching Seven’s stall. A total of 333 frames reached 250 draws, 241 reached one million triangles, and 353 reached one or both limits (0.65%). Dragon Gate Square accounts for 188, Through-Tower Station for 163 and Eighteen Steps for two. The station had both peaks, 284 draws on the yard stair and 1,219,102 triangles on the loading roof. These hotspots remain open. The other phone runs took a different route with different encounter timing.
