@@ -5,6 +5,7 @@ import { coveredRoadAt, STREET_ID } from '../look/street-plan';
 import { Build, type P3, type Span } from '../places/build';
 import type { Court, PlaceDef, Road } from '../places/types';
 import { HandCity } from './city';
+import { square } from '../places/stack/square';
 import { enclose, paving } from './edges';
 import { buildPlatform, PLATFORMS } from './stack-rail';
 import {
@@ -77,6 +78,7 @@ function definition(district: District): PlaceDef {
       // The street kit is drawn separately. Only collisions and anchors belong here.
       for (const box of STREET.boxes) b.parts.push({ ...box, ghost: true });
       b.anchors.push(...STREET.anchors);
+      square(b);
     }
     return b;
   };
