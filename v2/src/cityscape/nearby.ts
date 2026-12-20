@@ -16,6 +16,7 @@ function release(set: SetPiece): void {
   const labels = new Set<THREE.CanvasTexture>();
   set.group.traverse(o => {
     if (!(o instanceof THREE.Mesh)) return;
+    if (o instanceof THREE.InstancedMesh) o.dispose();
     buffers.add(o.geometry);
     for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
       materials.add(m);

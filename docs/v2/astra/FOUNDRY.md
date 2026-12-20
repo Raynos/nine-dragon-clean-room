@@ -25,6 +25,25 @@ The first six districts each have twelve signature targets. At this pin, 64 of t
 
 **Cost and checks** · 1,440,988 source bytes became 38,514 bytes including a 512 × 396 WebP sheet. A single instanced draw submits 3,667 triangles per scale. The model is requested only near a stall. The desktop WebGPU and phone-layout WebGL2 captures use the same fixed in-game cameras. Deliberately failing the request preserved the original counter. The captures are browser evidence. Physical phone memory and frame times need separate reporting.
 
+## West Market · today's catch
+
+| Before | Six stalls after delivery |
+| --- | --- |
+| ![Three identical fish on square blue blocks](photos/foundry/fish-before.jpg) | ![Bream on enamel dishes, an ice crock and chalk prices](photos/foundry/fish-after.jpg) |
+| ![The old row from uphill](photos/foundry/fish-1-before.jpg) | ![A basket on the end and different orders on each counter](photos/foundry/fish-1-after.jpg) |
+| [Counter on phone](photos/foundry/fish-before-phone.jpg) · [Approach on phone](photos/foundry/fish-1-before-phone.jpg) | [Counter on phone](photos/foundry/fish-after-phone.jpg) · [Approach on phone](photos/foundry/fish-1-after-phone.jpg) |
+
+The upgrade is easier to see from halfway up the hill. A shopkeeper has left the empty scale at zero. The plates nest, ice catches the sun and a brass nail supports a board that someone could change tomorrow. The shutter darkens beneath the signs and close to the worktop. Those shadows are baked into the slats and counter. No extra lights run for them.
+
+| Selected mid model | Download once | Decision |
+| --- | ---: | --- |
+| Silverfin bream on enamel | 24,251 B | The dark rim and flank stripes resolve from the aisle. Keep the live swimming fish in the tanks. |
+| Silverfin crushed ice | 35,208 B | A change in height breaks the repeated trays. Use one per stall, at a different end for each bank. |
+| Silverfin chalk prices | 21,061 B | Use on four shutters clear of the main sign. Keep the large bilingual trade names as the navigation layer. |
+| North Market dried seafood | 68,310 B | The open weave changes the silhouette. Limit it to four baskets, away from the pans. At 8,030 triangles this is the first piece to revisit if a lighter version appears. |
+
+Skip the matching near versions. The aisle loses the extra small detail and benefits more from different stock. All five models together transfer **187,344 bytes** in place of 2,399,888 source bytes. The near batch draws only sites within 9 m on phone or 14 m on desktop with a 1 m buffer on exit. A failed transfer keeps simple stock in every slot. Leaving the area restores the full distant batch and closes the textures. The browser checks include a deliberately blocked transfer. The [test](../../../v2/tests/render/foundry.test.ts) also moves between groups and checks release.
+
 ## Updating an accepted prop
 
 1. Fetch `origin/art` and record its full commit. Compare the new asset, its variants, its placement contract and our previous reason for keeping or declining it.

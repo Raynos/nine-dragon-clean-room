@@ -70,7 +70,40 @@ async function fetchProp(url: string, signal: AbortSignal) {
 
 export type Site = readonly [x: number, y: number, z: number, yaw: number, scale?: number];
 
-/** One request and one draw for a row of matching props. Distances and
+/** Create both levels from the same transforms. The bounds cover every
+ * slot, so filtering out distant instances never requires a new bound. */
+function copies(geometry: T.BufferGeometry, material: T.Material, sites: readonly Site[]) {
+  const mesh = sites.length > 1 ? new T.InstancedMesh(geometry, material, sites.length) : new T.Mesh(geometry, material);
+  const matrix = new T.Matrix4(), size = new T.Vector3();
+  for (const [i,[x,y,z,angle,scale=1]] of sites.entries()) {
+    matrix.makeRotationY(angle).scale(size.setScalar(scale)).setPosition(x,y,z);
+    if (mesh instanceof T.InstancedMesh) mesh.setMatrixAt(i,matrix);
+    else mesh.applyMatrix4(matrix);
+  }
+  if (mesh instanceof T.InstancedMesh) mesh.computeBoundingSphere();
+  return mesh;
+}
+
+/** Fill a batch only on crossing its distance boundary. Restore the complete
+ * set of silhouettes when the detailed geometry is released. */
+function show(mesh: T.Mesh, matrices: Float32Array | undefined, near?: Uint8Array, want = 1) {
+  if (mesh instanceof T.InstancedMesh && matrices) {
+    let count = 0;
+    const dst = mesh.instanceMatrix.array;
+    for (let i=0; i<matrices.length/16; i++) {
+      if (near && near[i] !== want) continue;
+      for (let j=0; j<16; j++) dst[count*16+j] = matrices[i*16+j];
+      count++;
+    }
+    mesh.count = count;
+    mesh.visible = count > 0;
+    mesh.instanceMatrix.needsUpdate = true;
+  } else mesh.visible = !near || near[0] === want;
+}
+
+type Silhouette = readonly [geometry: T.BufferGeometry, material: T.Material];
+
+/** One request and at most one draw per level of detail. Distances and
  * positions are in the owner's local space. No request during construction. */
 export class Prop {
   private request?: AbortController;
@@ -78,23 +111,40 @@ export class Prop {
   private dispose?: () => void;
   private failed = false;
   private last = -Infinity;
+  private readonly fallback?: T.Mesh;
+  private readonly near: Uint8Array;
+  private transforms?: Float32Array;
   constructor(private readonly parent: T.Group, private readonly name: string,
     private readonly url: string, private readonly sites: readonly Site[],
-    private readonly reach: number, private readonly fallback?: T.Object3D) {}
+    private readonly reach: number, silhouette?: Silhouette) {
+    this.near = new Uint8Array(sites.length);
+    if (silhouette) {
+      this.fallback = copies(silhouette[0], silhouette[1], sites);
+      this.fallback.name = 'Distant • ' + name;
+      parent.add(this.fallback);
+    }
+  }
 
   update(eye: Vec, time: number): void {
-    let nearest = Infinity;
-    for (const [x,y,z] of this.sites) nearest = Math.min(nearest, Math.hypot(x-eye.x, y-eye.y, z-eye.z));
-    if (nearest < this.reach + 5) {
+    let nearest = Infinity, changed = false;
+    for (let i=0; i<this.sites.length; i++) {
+      const [x,y,z] = this.sites[i];
+      const squared = (x-eye.x)**2 + (y-eye.y)**2 + (z-eye.z)**2;
+      nearest = Math.min(nearest, squared);
+      const reach = this.reach + (this.near[i] === 1 ? 1 : 0);
+      const near = squared < reach * reach ? 1 : 0;
+      if (this.near[i] !== near) { changed = true; this.near[i] = near; }
+    }
+    if (nearest < (this.reach + 5)**2) {
       this.last = time;
       if (!this.mesh && !this.request && !this.failed && typeof createImageBitmap === 'function') {
         this.request = new AbortController();
         void this.bring(this.request);
       }
     } else if (time - this.last > 4 && (this.mesh || this.request)) this.release();
-    if (this.mesh) {
-      this.mesh.visible = nearest < this.reach;
-      if (this.fallback) this.fallback.visible = !this.mesh.visible;
+    if (this.mesh && changed) {
+      show(this.mesh, this.transforms, this.near);
+      if (this.fallback) show(this.fallback, this.transforms, this.near, 0);
     }
   }
 
@@ -102,14 +152,10 @@ export class Prop {
     try {
       const { geometry, material, dispose } = await fetchProp(this.url, request.signal);
       if (request.signal.aborted) { dispose(); return; }
-      const mesh = this.sites.length > 1 ? new T.InstancedMesh(geometry, material, this.sites.length) : new T.Mesh(geometry, material);
-      const matrix = new T.Matrix4();
-      for (const [i,[x,y,z,angle,scale=1]] of this.sites.entries()) {
-        matrix.makeRotationY(angle).scale(new T.Vector3(scale,scale,scale)).setPosition(x,y,z);
-        if (mesh instanceof T.InstancedMesh) mesh.setMatrixAt(i,matrix);
-        else mesh.applyMatrix4(matrix);
-      }
-      if (mesh instanceof T.InstancedMesh) mesh.computeBoundingSphere();
+      const mesh = copies(geometry, material, this.sites);
+      if (mesh instanceof T.InstancedMesh) this.transforms = Float32Array.from(mesh.instanceMatrix.array);
+      // Force a fresh split at the current eye on the next update.
+      this.near.fill(2);
       mesh.name = 'Foundry • ' + this.name;
       mesh.visible = false;
       this.dispose = dispose;
@@ -133,6 +179,8 @@ export class Prop {
     this.dispose?.();
     this.mesh = undefined;
     this.dispose = undefined;
-    if (this.fallback) this.fallback.visible = true;
+    if (this.fallback) show(this.fallback, this.transforms);
+    this.transforms = undefined;
+    this.near.fill(0);
   }
 }

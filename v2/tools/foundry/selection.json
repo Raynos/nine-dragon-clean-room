@@ -14,5 +14,47 @@
       "4": 384
     },
     "detail": 96
+  },
+  "market-bream": {
+    "ref": "1c7fd26ab93c79f03983858b1f515899b5c8cc96",
+    "target": "ultra-silverfin-market.silver-bream-enamel-trays",
+    "member": "packs/ultra-silverfin-market/silverfin-market-models.zip!models/silver-bream-enamel-trays-mid.glb",
+    "sha256": "bf0b6fc51800a544111cffe1685bb445754832df71274fceece1734a5196532e",
+    "detail": 112,
+    "width": 384,
+    "sizes": {
+      "1": 96,
+      "2": 224
+    }
+  },
+  "market-ice": {
+    "ref": "1c7fd26ab93c79f03983858b1f515899b5c8cc96",
+    "target": "ultra-silverfin-market.seafoam-crushed-ice-crock",
+    "member": "packs/ultra-silverfin-market/silverfin-market-models.zip!models/seafoam-crushed-ice-crock-mid.glb",
+    "sha256": "a5aaea5323b2c5c8d22d861695537ea76eec5f8843584bc31c2e6e762eb950c8",
+    "detail": 96,
+    "width": 320,
+    "sizes": {
+      "0": 160
+    }
+  },
+  "market-prices": {
+    "ref": "1c7fd26ab93c79f03983858b1f515899b5c8cc96",
+    "target": "ultra-silverfin-market.silverfin-chalk-price-board",
+    "member": "packs/ultra-silverfin-market/silverfin-market-models.zip!models/silverfin-chalk-price-board-mid.glb",
+    "sha256": "724d868f9590851cec62ddfd8e654782320ee7554720c8d76ce30c174dff2675",
+    "detail": 90,
+    "width": 512,
+    "sizes": {
+      "2": 384
+    }
+  },
+  "market-basket": {
+    "ref": "1c7fd26ab93c79f03983858b1f515899b5c8cc96",
+    "target": "markets-food.dried-seafood-basket",
+    "member": "packs/ultra-north-market-prep/north-market-prep-and-catch-game-kit.zip!models/dried-seafood-basket-mid.glb",
+    "sha256": "08e03caddc1ee617e8afdb6aafcc6f422c43fb0c91c13ef97f8486e1fbd4f332",
+    "detail": 128,
+    "width": 320
   }
 }
