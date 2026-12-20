@@ -80,7 +80,10 @@ async function run(){
     await page.addStyleTag({content:'#game, #touch, #tag { display: none !important }'});
     await page.evaluate(()=>{
       const w=window.__city;
-      w.play.tick=()=>{};
+      // Keep the stream's physics step while the story and train stand still.
+      // A prefetched cell may already count as ready on the next teleport.
+      // Without stepping, the spring arm cannot query its new walls or floor.
+      w.play.tick=()=>{w.rides.still();w.place.phys.step();};
       w.play.game.turned=0;
     });
     let count=0, misses=0, blocked=0;
@@ -99,7 +102,11 @@ async function run(){
         w.hero.teleport({...h,y:h.y+.032},Math.PI-s.heading*Math.PI/180);
         return {...w.hero.pos};
       },site);
-      await page.waitForFunction(()=>!window.__city.stream.holds(window.__city.hero.pos,{x:0,y:0,z:0}),null,{timeout:22000});
+      await page.waitForFunction(()=>{
+        const {stream,hero}=window.__city;
+        const [ready,total]=stream.around(hero.pos);
+        return ready===total&&!stream.holds(hero.pos,{x:0,y:0,z:0});
+      },null,{timeout:22000});
       for(let k=0;k<headings.length;k++){
         const heading=headings[k],tag=String(i).padStart(3,'0')+'-'+site.district+'-'+heading;
         const yaw=-(site.heading+(k%4)*(k<4?90:0))*Math.PI/180;
