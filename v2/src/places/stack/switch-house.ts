@@ -72,9 +72,35 @@ export function switchGate(phys: Physics): (open: boolean) => void {
 }
 
 export function switchHouse(b: Build): void {
-  const high = SQUARE_Y + SWITCH.land[1];
+  const high = SQUARE_Y + SWITCH.land[1], ground = SQUARE_Y + SWITCH.fan[1];
+  // Stay inside the two reservations. Walking space under the gallery is
+  // over three metres high, including directly under the closed gate.
   for (const [l, r] of [[-73.51, -71.5], [-63.5, -51.5]] as const) {
     b.box('metal', [l, r], [high - 0.19, high], [-30.5, -27.1]);
+    for (const z of [-30.47, -27.13]) {
+      const end = r === -51.5 && z < -29 ? -54.92 : r;
+      b.rail([l, high, z], [end, high, z], { shade: 'red', high: 0.98, gap: 2 });
+    }
+  }
+  b.rail([-51.57, high, -30.46], [-51.57, high, -27.14], { shade: 'red' });
+  for (const z of [-30.47, -27.13])
+    b.box('metal', [-59.08, -56.62], [high + 0.97, high + 2.82], [z - 0.046, z + 0.046], { ghost: true });
+  // A player who misses the hook can walk off either short end of the
+  // fenced grate. Leave the direct path from the energiser to the lift free.
+  for (const z of [-31.03, -26.57])
+    b.rail([-70.61, ground, z], [-64.34, ground, z], { high: 0.92, gap: 2.1 });
+  const machine = (l: number, r: number, a: number, c: number, h: number) =>
+    b.box('metal', [l, r], [ground, ground + h], [a, c], { ghost: true });
+  machine(-53.14, -41.42, -45.87, -43.69, 4.95);
+  machine(-41.39, -40.22, -32.3, -29.96, 2.53);
+  machine(-74.62, -71.38, -36.92, -35.55, 2.95);
+  machine(-70.84, -64, -25.38, -24.01, 5.94);
+  machine(-63.1, -60.1, -36.92, -35.92, 5.68);
+  for (const [a, c, z] of [[-78, -57, -37], [-57, -40, -46]]) {
+    b.box('slab', [a, c], [SQUARE_Y - 1.18, SQUARE_Y - 1.01], [z, -24]);
+    for (let x = a + 2; x < c; x += 4.19) {
+      b.box('metal', [x - 0.125, x + 0.125], [SQUARE_Y - 1.42, SQUARE_Y - 1.18], [z, -24], { soft: true });
+    }
   }
   b.hook(SWITCH.hookId, world(SWITCH.hook), world(SWITCH.land));
 }
