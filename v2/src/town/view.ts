@@ -227,7 +227,7 @@ export class TownView {
   private readonly sails: ReturnType<typeof kites>[] = [];
   cats: AlleyCats | null = null;
   shopCats(city: Street, ready: (p: Vec) => boolean): void {
-    this.cats = new AlleyCats(city, ready, this.tier === 'phone');
+    this.cats = new AlleyCats(city, ready, this.tier === 'phone', p => this.inSight(p, 1.62));
     this.group.add(this.cats.mesh);
     this.fit(this.cats.mesh);
   }

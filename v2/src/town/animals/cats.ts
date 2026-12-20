@@ -22,7 +22,8 @@ export class AlleyCats {
   constructor(
     private readonly city: Street,
     private readonly ready: (p: Vec) => boolean,
-    private readonly small: boolean
+    private readonly small: boolean,
+    private readonly inSight: (p: Vec) => boolean
   ) {
     const coat = (this.coat = new CatCoat(this.rig, small));
     const material = new MeshStandardNodeMaterial({ vertexColors: true, map: fur(), roughness: 0.86 });
@@ -74,7 +75,9 @@ export class AlleyCats {
     if (!c) return null;
     // Substep a thin phone frame so a footfall never strides over the takeoff.
     for (let rest = Math.min(dt, 0.1); rest > 1e-5; rest -= 1 / 60) c.tick(Math.min(rest, 1 / 60), hero, vel, danger, people);
-    if (near(c.pos, eye) < 0.45) return null;
+    // Keep moving when behind us, so a quick turn finds the animal midway
+    // through the same stride. Only skin, recolour and draw it inside the lens.
+    if (near(c.pos, eye) < 0.45 || !this.inSight(c.pos)) return null;
     this.coat.dye(h.coat);
     this.rig.pose(c);
     const model = this.mesh;
