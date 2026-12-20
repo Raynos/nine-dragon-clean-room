@@ -97,6 +97,21 @@ The local WebGL2 profile before the WebGPU fix took about 3.9 s to the menu whil
 
 A separate retained-memory census at the menu after a forced collection found 50 MiB of JavaScript heap and 169 MiB of JavaScript backing storage in WebGL2. Identifiable backing stores included 92 MiB of scene geometry, 32 MiB of detached town bodies and pose arrays, 9 MiB of lamp fields, 6 MiB of triangle-range copies and masks, 12 MiB of gameplay data and 6 MiB of renderer objects. The WebGPU run before correcting half attributes held about 18 MiB more scene geometry. Browser-native memory and worker heaps are separate.
 
+The static combiner at `50a0de44` writes each finished piece directly into typed vertex buffers. A same-build WebGL2 landscape comparison with the 4×CPU and network throttle measured less setup work during both cold start and refresh.
+
+| Throttled WebGL2 | Previous combiner | Typed combiner |
+|---|---:|---:|
+| Cold menu ready | 17.52 s | 17.23 s |
+| Refresh menu ready | 9.91 s | 9.14 s |
+| Cold static dressing | 1,251 ms | 1,104 ms |
+| Refresh static dressing | 953 ms | 818 ms |
+| Cold peak JavaScript heap used | 268 MiB | 154 MiB |
+| Refresh peak JavaScript heap used | 435 MiB | 235 MiB |
+| Cold peak renderer RSS | 1,193 MiB | 1,198 MiB |
+| Refresh peak renderer RSS | 1,607 MiB | 1,412 MiB |
+
+Opening geometry attributes and lighting fields matched byte for byte against the previous correctly packed build on both backends. A full local WebGPU portrait run reached the menu in 2.48 s cold and 2.31 s after refresh, with 135 MiB and 293 MiB peak JavaScript heap usage. It passed all scene, voice and movement checks. The renderer process still peaked at 1,252 MiB cold and 1,575 MiB after refresh.
+
 ## Where memory went
 
 - Peak JavaScript memory rose during scenery construction and again while preparing actors and the first draw. Native browser allocations and worker isolates are outside the JavaScript heap reading.
