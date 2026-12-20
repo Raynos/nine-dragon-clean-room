@@ -21,6 +21,7 @@ export const SWITCH = {
   vent: [-59.4, -4.75, -28.8],
   shutter: [-58, -4.75, -28.8],
   breaker: [-53.4, -4.75, -28.8],
+  groundBreaker: [-43, -8, -30.9],
   rail: { x: [-55.75, -41.75], z: [-35.05, -33.95], y: -8 },
   guard: [-49, -8, -32],
   ladder: [-61.6, -8, -34.6],
@@ -33,6 +34,8 @@ export interface SwitchState {
   isolated: boolean;
   charged: boolean;
   shortcut: boolean;
+  braked?: boolean;
+  warning?: boolean;
 }
 
 const point = ([x, y, z]: P3) => ({ x, y: y + SQUARE_Y, z });
