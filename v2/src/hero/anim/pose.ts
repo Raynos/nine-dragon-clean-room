@@ -186,6 +186,15 @@ export class Solver {
     return h;
   }
 
+  /** Place a grip socket in a world-directed pose, compensating for each actor's hand length. */
+  touch(p: Pose, s: Side, pos: Vector3, fingers: Vector3, back: Vector3, weight: number) {
+    const h = p.hand(s);
+    frame(fingers, back, h.rot);
+    h.rotW = weight;
+    _d.copy(this.gripAt[s]).applyQuaternion(h.rot).negate().add(pos);
+    h.pos.lerp(_d, weight);
+  }
+
   private ik(root: number, mid: number, A: Vector3, T: Vector3, pole: Vector3, l1: number, l2: number, par: Quaternion): number {
     const { wq, wp, localQ } = this;
     _n.subVectors(T, A);

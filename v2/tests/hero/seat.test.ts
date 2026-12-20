@@ -30,6 +30,29 @@ const seated = (seat?: number): HeroState => ({ ...idleState(), mode: 'sit', sea
 const cowering = (): HeroState => ({ ...idleState(), mode: 'cower' });
 
 describe('sitting', () => {
+  it('places both palms on a bowl in world space, allowing for hand size and facing', () => {
+    for (const who of ['seven', 'courier', 'ma']) {
+      const h = make(who), st = seated(.5);
+      st.pos = { x: -1, y: 250, z: 2 };
+      st.facing = Math.PI / 2;
+      st.contact = {
+        weight: 1, lean: .31, bow: .08, curl: .48,
+        left: { x: -.54, y: 250.85, z: 1.88, palm: { fingers: [1, 0, 0], back: [0, 0, -1] } },
+        right: { x: -.54, y: 250.85, z: 2.12, palm: { fingers: [1, 0, 0], back: [0, 0, 1] } },
+      };
+      run(h, st, 1);
+      h.group.updateMatrixWorld(true);
+      for (const side of ['L', 'R'] as const) {
+        const grip = h.sockets[`grip${side}`].getWorldPosition(new Vector3());
+        const target = side === 'L' ? st.contact.left! : st.contact.right!;
+        expect(grip.distanceTo(new Vector3(target.x, target.y, target.z)), who).toBeLessThan(.002);
+        const hand = h.bones[h.rig.id[`hand${side}`]].matrixWorld;
+        expect(new Vector3(0, 1, 0).transformDirection(hand).x).toBeGreaterThan(.99);
+        expect(new Vector3(0, 0, 1).transformDirection(hand).z * (side === 'L' ? -1 : 1)).toBeGreaterThan(.99);
+      }
+    }
+  });
+
   it('is on the seat at the height it is given, over the place it is given, thighs out in front and near level', () => {
     for (const who of WHO) for (const seat of [undefined, 0.4, 0.52]) {
       const h = make(who), st = seated(seat), s = h.rig.m.H / 1.75, y = seat ?? 0.46;

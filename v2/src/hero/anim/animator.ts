@@ -444,6 +444,11 @@ export class Animator {
       // Aim the two-bone solve at the prop. Do this after the gesture so
       // speech and a moving head cannot drag the hand off a stationary object.
       const c = st.contact, w = clamp(c.weight, 0, 1);
+      if (c.lean) {
+        p.hipsRot.x += 0.48 * c.lean * w;
+        p.spine.x += 0.52 * c.lean * w;
+        p.neck.x -= 0.67 * c.lean * w;
+      }
       p.chest.x += (c.bow ?? 0) * w;
       p.neck.x += (c.tilt ?? 0) * w;
       p.head.y += (c.turn ?? 0) * w;
@@ -451,9 +456,20 @@ export class Animator {
         const v = sd === 'L' ? c.left : c.right;
         if (!v) continue;
         const dx = v.x - st.pos.x, dz = v.z - st.pos.z, h = p.hand(sd);
-        h.pos.lerp(_v.set(dx * cosF - dz * sinF, v.y - st.pos.y, dz * cosF + dx * sinF), w);
-        h.pole.lerp(_v.set(sd === 'L' ? 1 : -1, -.48, -.2), w);
-        h.rotW *= 1 - w;
+        _v.set(dx * cosF - dz * sinF, v.y - st.pos.y, dz * cosF + dx * sinF);
+        if (v.palm) {
+          const { fingers: d, back: n } = v.palm;
+          _blade.set(d[0] * cosF - d[2] * sinF, d[1], d[2] * cosF + d[0] * sinF);
+          _edge.set(n[0] * cosF - n[2] * sinF, n[1], n[2] * cosF + n[0] * sinF);
+          S.touch(p, sd, _v, _blade, _edge, w);
+        } else {
+          h.pos.lerp(_v, w);
+          h.rotW *= 1 - w;
+        }
+        const e = v.elbow;
+        if (e) _v.set(e[0] * cosF - e[2] * sinF, e[1], e[2] * cosF + e[0] * sinF);
+        else _v.set(sd === 'L' ? 1 : -1, -.48, -.2);
+        h.pole.lerp(_v, w);
         h.curl = lerp(h.curl, c.curl ?? .18, w);
         h.spread = lerp(h.spread, .12, w);
       }

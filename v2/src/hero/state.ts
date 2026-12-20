@@ -77,11 +77,20 @@ export type HeroActionName = 'slash1' | 'slash2' | 'slash3'
    */
   | 'chop' | 'aim' | 'club' | 'shove' | 'stagger' | 'whistle' | 'haymaker' | 'backhand' | 'slam' | 'sweep' | 'thrust' | 'plunge' | 'cast' | 'cleave' | 'claw';
 
-/** A prop or another actor to reach for. Targets are wrists in world space. */
+/** World point at the wrist, or at the grip socket when a palm orientation is supplied. */
+export interface ContactPoint extends Vec3Like {
+  /** World directions from wrist to fingertips and out of the back of the hand. */
+  palm?: { fingers: readonly [number, number, number]; back: readonly [number, number, number] };
+  /** Preferred side of the bend, for example to keep a forearm above the floor. */
+  elbow?: readonly [number, number, number];
+}
+
 export interface Contact {
   weight: number;
-  left?: Vec3Like;
-  right?: Vec3Like;
+  left?: ContactPoint;
+  right?: ContactPoint;
+  /** Reach from the waist as well as the shoulder. */
+  lean?: number;
   /** Pitch relative to the current pose. Positive leans in. */
   bow?: number;
   tilt?: number;
