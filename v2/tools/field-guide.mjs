@@ -101,6 +101,9 @@ export function fieldGuide(out, stamp) {
   copyFileSync(join(root, 'src/ui/volume.mjs'), join(out, 'field/volume.js'));
   copyFileSync(join(root, 'src/ui/volume.css'), join(out, 'field/volume.css'));
   writeFileSync(join(out, 'field/volume.json'), JSON.stringify(survey(plan.stack, SLICE)));
+  for (const photo of ['dispatch.jpg', 'needle.jpg', 'fei.webp']) {
+    copyFileSync(join(root, '../docs/v2/astra/photos', photo), join(out, 'field', photo));
+  }
   copyFileSync(join(site, 'square.jpg'), join(out, 'square.jpg'));
   const page = readFileSync(join(site, 'index.html'), 'utf8');
   for (const tag of ['%BUILD%', '%STOPS%', '%ROUTE%']) if (!page.includes(tag)) throw Error('Missing ' + tag);
