@@ -1,0 +1,36 @@
+# The first 40 metres · A realism pass for Covered Road
+
+20 December 2026 · [Graphics Maxx](GRAPHICS-MAXX.md#the-first-40-metres) · [Levels 1–6](LEVELS-1-6.md) · **Design only**
+
+**Make the player look up, choose a window and find the way there.** Start with the reflection of a red sign on a wet slab. A gust pulls the steam aside. Laundry lifts and a bridge comes into view. Shan points out the blue towel. Even if the player takes the stairs before he speaks, they can see the towel from the opposite landing and the same shop through the rail below. That connection is the point of the extra realism.
+
+![Current in-game shower at the edge of Covered Road. The reflected signs, shop lights, residents and rain already exist.](photos/shower.jpg)
+
+## What the comparison actually shows
+
+[Semichenko’s 20-second comparison](https://x.com/semichenkko/status/2134451442706497834) follows the same beats twice. Around 4–6 seconds, the overhead sign and wires give the high buildings a scale. At 8–10 seconds, headlights travel over the road and shop colours move across the cab. At 12 seconds the cat gives the eye a small, close subject. A train crosses at about 14 seconds. The last turn returns to the original sightline. The [author’s workflow](https://x.com/semichenkko/status/2134451644112728130) specifies a Blender Cycles render and a planned loop. It supplies no test of free movement or frame rate.
+
+In [our opening](https://nine-dragon-field-notes.raynos.chatgpt.site/blue-towel.mp4), the cat, reflected lettering, overhead crossing and Shan’s gesture already do much of that work. At 9–11 seconds the brightest thing beside the towel is the red sign. In the [boiler yard](photos/boiler-yard.webp) the steam reads clearly, but its edge barely describes the nearby metal. These are two places to improve how a light or a surface affects its neighbours. Keep Nine Dragon’s daylight, Traditional Chinese signs and busy streets.
+
+## One route for every comparison
+
+Start at [Shan’s opening mark](../../../v2/src/chapter/direction.ts) and follow [Covered Road](../../../v2/src/look/street-plan.ts) east from x = −104 to −64 m. Use z = −28.5 m as the centreline. At the noodle counter look down, at the first bridge look up, at Mei’s frontage turn back, then stop at the tea counter and look into the Square. Repeat from the other end. Take the red stair and look down through the rails. Repeat while ignoring Shan, with the HUD on. Do one climb in the dry and one during a shower.
+
+| Order | What to try | How to tell it helped |
+|---|---|---|
+| 1 · Street depth | Keep the opening in the sky. Stagger visible brackets, conduits, eaves, laundry and a worker on the crossing. Give the noodle shop a greasy exhaust path and the radio shop a dry repair shelf. | At 40 m the crossing and next turn separate. At 10 m the trades read with signs hidden. From above, each cable terminates and each bridge has support. |
+| 2 · Surfaces | Extend [existing wear](../../../v2/src/look/weathering.ts) with local causes. Rub paint off the rail where hands turn, darken grout under the drain, curl a paper notice, gather grit beside a post. Spend geometry on broken silhouettes, normals and roughness on shallow relief. | At 1 m a rail, wet stone and enamel read as different materials under the same lamp. At a run, grain stays on the object and fine edges don’t shimmer. |
+| 3 · Practical light | Give the blue towel a narrow strip of warm window light. Shield the competing sign at its bracket. Test warm bounce under the noodle awning and soft contact under bowls, shoes and stool feet. | A viewer follows Shan’s hand to the towel. His face, the next stair and a dark sleeve stay readable from shade. Switch off the sign and its influence disappears from the wall and wet stone. |
+| 4 · Water | Extend the [current puddles](../../../v2/src/look/ground.ts) with connected runoff from lip to seam to drain. Let a dry strip survive under the shop. Disturb a reflected stroke with one boot, then let it settle. | Compare [dry](https://raynos.github.io/nine-dragon-clean-room/play/?rain=0) and [rain](https://raynos.github.io/nine-dragon-clean-room/play/?rain=1). The same sign breaks differently across rough and smooth patches. No reflected upstairs floor in a downstairs puddle. |
+| 5 · Air | Use the [lamp-coloured mist](../../../v2/src/look/air.ts) for depth. Confine a wisp to the boiling pot, a thin shaft to an opening and haze to the distant gap. Keep the near air clear. | The worker, bridge and far wall separate as the player strafes. The parry tell stays visible through steam. In portrait the overhead opening retains its outline. |
+| 6 · Passing light | Use a real arriving train in Through-Tower Station for the taxi experiment. Let a band of light cross one pillar, the platform edge and a coat in order. Drive it from carriage position, clipped at the wall. | Stand still, run beside it and ride back. The sweep follows the train in both directions, dies behind the pillar and stops when the train stops. No change to boarding or door timing. |
+| 7 · Life and motion | Carry a gust from the laundry to the towel and awning fringe. Let the cat step around a puddle or a porter pause with a tray. Stagger the routines. Keep a quiet interval for Shan’s line. | A player who stops sees a small event complete. A player who runs sees a clear path. The street keeps moving when the conversation is interrupted. |
+| 8 · Camera and finish | In the optional opening, follow the glance from hand to window and settle behind the scarf. In free play let motion and sound suggest the turn. Compare [AgX and ACES](../../../v2/src/look/post.ts) on the same exposure before touching bloom. | Immediate input still releases the opening. No forced turn, extra head bob, repeat of the line or loss of the sightline in reverse. Lettering, skin and deep shadow hold through the turn. |
+
+## First decision and rollout
+
+**Start with the towel, the drain and one passing train.** Capture each change alone against the same save, sun, rain, time, camera and crowd. Include a close view, the reverse view and a continuous 20-second walk with a turn. Ask a fresh viewer which window Shan meant, where the water came from and what moved overhead. If both versions read equally well, keep the cheaper one. Save a losing comparison with the reason.
+
+Use the [existing review and performance rules](GRAPHICS-MAXX.md#review-loop). Record desktop WebGPU, phone portrait and landscape, then a sustained physical phone run. Watch first contact, first shower, a fight and the return trip. Compare frame intervals, draws, triangles and texture memory. Protect the 60/30 fps targets, the phone limits of 250 draws and one million triangles, and the 50 ms hitch check. Prefer the existing lamp pool, one shared mirror and fewer distant effects on phone. Keep face light, threat warnings and route cues.
+
+Only spread a successful technique to a place with a reason for it. Test wet glass beside the West Market scale, runoff down Eighteen Steps, one task lamp on a Ward instrument tray and steam crossing the Vein’s brass gauge. Hold levels 7–20 for Jake’s playtest.
