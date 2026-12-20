@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T20:10:20.236520+00:00",
+  "updated": "2026-12-20T20:13:25.440864+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -10389,10 +10389,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "material/FX",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original transferable material/FX definition with editable maps, native tests and optional GLB material carrier; not a new modeled prop or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-materials-glass-and-light",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -10405,10 +10405,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "material/FX",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original transferable material/FX definition with editable maps, native tests and optional GLB material carrier; not a new modeled prop or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-materials-glass-and-light",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -10421,10 +10421,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "material/FX",
-      "scope": "audit related native kit; remaster or extend",
-      "source": null,
+      "scope": "Original transferable material/FX definition with editable maps, native tests and optional GLB material carrier; not a new modeled prop or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-materials-glass-and-light",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -10437,10 +10437,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "material/FX",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original transferable material/FX definition with editable maps, native tests and optional GLB material carrier; not a new modeled prop or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-materials-glass-and-light",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -10453,10 +10453,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "material/FX",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original transferable material/FX definition with editable maps, native tests and optional GLB material carrier; not a new modeled prop or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-materials-glass-and-light",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -10469,10 +10469,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "material/FX",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original transferable material/FX definition with editable maps, native tests and optional GLB material carrier; not a new modeled prop or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-ferry-decals",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -10485,10 +10485,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "material/FX",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original transferable material/FX definition with editable maps, native tests and optional GLB material carrier; not a new modeled prop or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-ferry-decals",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -10501,10 +10501,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "material/FX",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original transferable material/FX definition with editable maps, native tests and optional GLB material carrier; not a new modeled prop or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-ferry-decals",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -10517,10 +10517,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "material/FX",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original transferable material/FX definition with editable maps, native tests and optional GLB material carrier; not a new modeled prop or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-ferry-decals",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -10533,10 +10533,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "material/FX",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original transferable material/FX definition with editable maps, native tests and optional GLB material carrier; not a new modeled prop or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-ferry-decals",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26852,6 +26852,30 @@
     }
   ],
   "packs": [
+    {
+      "name": "City materials: glazing, wet tile, signs and lanterns",
+      "desc": "Five original transferable named shader/material definitions with 20 embedded maps and five GLB material carriers (not new models). Native channel verification and wet ceramic/glass proof; glass refinement forthcoming.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-materials-glass-and-light",
+      "status": "canonical target remaster / original material source checkpoint",
+      "preview": "previews/ultra-materials-glass-and-light-1.webp",
+      "morePreviews": [
+        "previews/ultra-materials-glass-and-light-2.webp"
+      ],
+      "metricMode": "material_fx",
+      "actualGLBCount": 0,
+      "materialCarrierGLBs": 5
+    },
+    {
+      "name": "South Ferry weathering decals: five transferable materials",
+      "desc": "Five original RGBA/normal/ORM decal sets (15 PNGs) and five optional preview-quad GLB carriers. Native application over actual test surfaces; deterministic source and atlas recipe; zero new original model designs.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-ferry-decals",
+      "status": "canonical target remaster / original material source checkpoint",
+      "preview": "previews/ultra-south-ferry-decals-1.webp",
+      "morePreviews": [],
+      "metricMode": "material_fx",
+      "actualGLBCount": 0,
+      "materialCarrierGLBs": 5
+    },
     {
       "name": "Red Camellia: apartment access and three PBR surfaces",
       "desc": "Two original architecture models (entry door, service hatch), four near/mid GLBs; three distinct tileable 640² PBR material sets (brick, painted steel, worn brass), 9 maps with editable generator. Native channel/geometry checks, not five new models.",
