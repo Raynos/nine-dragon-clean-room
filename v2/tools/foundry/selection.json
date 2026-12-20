@@ -85,5 +85,53 @@
     "sha256": "0f76bc21232fd4ab6231192084004e17802570e3a04cfaf2ada17d7250fd16a2",
     "width": 384,
     "detail": 128
+  },
+  "tea-service": {
+    "ref": "1c7fd26ab93c79f03983858b1f515899b5c8cc96",
+    "target": "black-lotus.tea-set-tray",
+    "member": "packs/ultra-black-lotus-first-sitting/black-lotus-first-sitting-runtime.zip!models/black-lotus.tea-set-tray-mid.glb",
+    "sha256": "90fca5b433ba7648a91b30fcf313960ceac5774fbb32e3a9c046ce22f5a8601e",
+    "width": 320,
+    "detail": 112,
+    "retain": 0.26,
+    "albedo": 0.86
+  },
+  "tea-caddy": {
+    "ref": "1c7fd26ab93c79f03983858b1f515899b5c8cc96",
+    "target": "ultra-amber-steam-tea.mist-leaf-tea-caddy",
+    "member": "packs/ultra-amber-steam-tea/amber-steam-tea-counter-runtime.zip!meshes/mist-leaf-tea-caddy-mid.glb",
+    "sha256": "741e26dd3e6f3221ba183b7579383023f2ca90bce746f4e7e015996ce610836c",
+    "width": 384,
+    "detail": 224,
+    "retain": 0.26,
+    "albedo": 0.8
+  },
+  "street-buns": {
+    "ref": "1c7fd26ab93c79f03983858b1f515899b5c8cc96",
+    "target": "ultra-amber-steam-tea.willow-steamer-and-buns",
+    "member": "packs/ultra-amber-steam-tea/amber-steam-tea-counter-runtime.zip!meshes/willow-steamer-and-buns-mid.glb",
+    "sha256": "b132e04d88ba43e03e08658e252144984ed1dcd2643e5519153d73146fa62b73",
+    "width": 320,
+    "detail": 152,
+    "retain": 0.26,
+    "albedo": 0.74
+  },
+  "street-chilies": {
+    "ref": "1c7fd26ab93c79f03983858b1f515899b5c8cc96",
+    "target": "markets-food.chili-bunch",
+    "member": "packs/ultra-steam-alley-food/game-kit.zip!runtime/chili-bunch-mid.glb",
+    "sha256": "12183f0e53e1af1b150954350e68e5263f58b0760b6f3088ecfb4a7c7b95a13d",
+    "width": 256,
+    "detail": 80,
+    "retain": 0.26
+  },
+  "street-noodles": {
+    "ref": "1c7fd26ab93c79f03983858b1f515899b5c8cc96",
+    "target": "ultra-rain-gate-food-service.watergate-noodle-bowl",
+    "member": "packs/ultra-rain-gate-food-service/rain-gate-morning-service-game-kit.zip!models/watergate-noodle-bowl.mid.glb",
+    "sha256": "91ae4808e86938a996c2a647ec297b5bdedd748fb34cdb7ce0575322c6cd0eac",
+    "width": 320,
+    "detail": 152,
+    "retain": 0.26
   }
 }

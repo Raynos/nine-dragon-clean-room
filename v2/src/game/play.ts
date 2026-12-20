@@ -577,7 +577,8 @@ export class Play {
       this.game.rides.get(SWITCH.liftId), this.k, cam.eye);
     this.power?.draw(cam.eye, this.game.time);
     const phase = this.game.chapter?.escape.state.phase;
-    this.city?.update(cam.eye, this.game.time, !!phase && phase !== 'idle' && phase !== 'finale');
+    this.city?.update(cam.eye, this.game.time, !!phase && phase !== 'idle' && phase !== 'finale',
+      cover.playing && !this.game.framed && this.game.time > .33);
     this.court?.update(cam.eye, this.game.time);
     if (this.game.chapter) this.market?.update(cam.eye, this.game.time, this.game.chapter.market.open, this.game.chapter.market.blinds, this.game.chapter.fishPump.state);
     this.scales?.draw(cam.eye, this.game.time);

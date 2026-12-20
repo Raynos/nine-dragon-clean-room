@@ -50,7 +50,8 @@ export function dressStreet(look: Look, chunk: KitChunk, y: number): StreetScene
   streetFronts(look, chunk, g, detail, cloth, y);
   streetCases(look, chunk, detail, y);
   for (const shop of COVERED_ROAD.shops) streetShop(look, chunk, {
-    ...shop, kitchen: shop.id === 'noodles', counterX: (shop.counter.x - shop.x) * shop.out, counterZ: (shop.counter.z - shop.wall) * shop.out,
+    ...shop, kitchen: shop.id === 'noodles', teaService: shop.id === 'tea',
+    counterX: (shop.counter.x - shop.x) * shop.out, counterZ: (shop.counter.z - shop.wall) * shop.out,
   }, y, detail, cloth);
   const run = freight(look, chunk, g, detail, y, group), tape = playback(look,group);
   const update = (t:number) => {run(t);tape(t);};

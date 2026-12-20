@@ -308,6 +308,26 @@
     "entrance-modules.ornate-temple-door-panels": [
       "Hold",
       "Both Listening Rain tiers use a string in extras.pivot. Three r187 expects a vector here. Rename the description and retest both hinges."
+    ],
+    "ultra-amber-steam-tea.willow-steamer-and-buns": [
+      "Use",
+      "An open woven lid and buns crown three fitted bamboo tiers on the noodle counter. Keep the existing steam source and the cook’s working side."
+    ],
+    "ultra-rain-gate-food-service.watergate-noodle-bowl": [
+      "Use",
+      "A customer’s finished bowl replaces the empty stripe bowl. Set it forward of the serving hand. The cook can still lift noodles out of his pot."
+    ],
+    "markets-food.chili-bunch": [
+      "Use",
+      "Three red bunches hang from their own strings on the two edges of the shop. Leave the sign and central pan rail clear."
+    ],
+    "black-lotus.tea-set-tray": [
+      "Use",
+      "The celadon pot and pair of cups make sense as a prepared order on the right of Auntie Seven. Keep her working set for the pour."
+    ],
+    "ultra-amber-steam-tea.mist-leaf-tea-caddy": [
+      "Use",
+      "Use two green labelled tins in place of the yellow box. Their labels face customers. Both clear the scale and the seller’s moving arm."
     ]
   }
 }

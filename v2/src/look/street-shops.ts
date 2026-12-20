@@ -60,15 +60,34 @@ export function pendant(g: Geo, x: number, y: number, z: number, drop: number, c
 }
 
 /** Bamboo steamers, a striped ceramic bowl and a fan of chopsticks. */
-function dumplings(g: Geo, x: number, z: number, top: number): void {
+function dumplings(g: Geo, x: number, z: number, top: number, service = false): void {
   g.at(x, top, z);
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < (service ? 3 : 4); i++) {
+    if (service) {
+      // Bindings, a split cane hoop and two rows of dark wooden pegs.
+      g.hex(i % 2 ? 0xd29a59 : 0xdbab69).surf(S.paper).cyl(.203,.205,.136,22,0,i*.136,0);
+      for (const edge of [.007,.11]) {
+        g.hex(0xad7539).cyl(.209,.21,.018,22,0,i*.136+edge,0,'y',false);
+        g.hex(0xe1ba76).cyl(.211,.211,.007,22,0,i*.136+edge+.008,0,'y',false);
+      }
+      for (let j=0; j<4; j++) {
+        g.at(0,i*.136,0,j*Math.PI/2+.36+i*.76);
+        g.hex(0xc88e4c).box(.026,.097,.01,0,.068,.202);
+        for (const py of [.042,.097]) g.hex(0x633a1c).box(.007,.007,.009,0,py,.206);
+        g.pop();
+      }
+      continue;
+    }
     g.hex(i % 2 ? 0xb06e32 : 0xca8d52).surf(S.timber).cyl(0.216, 0.222, 0.135, 14, 0, 0.136 * i, 0);
     g.hex(0x764629).cyl(0.224, 0.224, 0.016, 14, 0, 0.124 + 0.136 * i, 0);
   }
-  for (let i = -2; i <= 2; i++) g.hex(0xe2c9a6).surf(S.paper).sphere(0.049, Math.sin(i * 1.25) * 0.121, 0.568, Math.cos(i * 1.25) * 0.121, 7, 4, 0.8);
-  g.hex(0xede2c9).surf(S.tile).lathe([[0.06, 0], [0.065, 0.02], [0.12, 0.072], [0.132, 0.108], [0.12, 0.11], [0.1, 0.09], [0.02, 0.036]], 12, -0.46, 0, 0.12);
-  g.hex(0x235473).cyl(0.13, 0.133, 0.014, 12, -0.46, 0.09, 0.12, 'y', false);
+  // The opening shop keeps three baskets here. Its removable top tier
+  // and bowl are drawn at the same coordinates by CounterStock.
+  if (!service) {
+    for (let i = -2; i <= 2; i++) g.hex(0xe2c9a6).surf(S.paper).sphere(0.049, Math.sin(i * 1.25) * 0.121, 0.568, Math.cos(i * 1.25) * 0.121, 7, 4, 0.8);
+    g.hex(0xede2c9).surf(S.tile).lathe([[0.06, 0], [0.065, 0.02], [0.12, 0.072], [0.132, 0.108], [0.12, 0.11], [0.1, 0.09], [0.02, 0.036]], 12, -0.46, 0, 0.12);
+    g.hex(0x235473).cyl(0.13, 0.133, 0.014, 12, -0.46, 0.09, 0.12, 'y', false);
+  }
   g.hex(0x9a2b15).surf(S.lacquer).cyl(0.056, 0.065, 0.15, 9, 0.39, 0.0, 0.07);
   for (let i = -3; i <= 3; i++) g.hex(0xd7ac77).surf(S.timber).tube([V3(0.39 + i * 0.01, 0.08, 0.07), V3(0.39 + i * 0.021, 0.3 + Math.cos(i * 5) * 0.02, 0.09)], 0.006, 4);
   g.pop();
@@ -76,7 +95,7 @@ function dumplings(g: Geo, x: number, z: number, top: number): void {
 
 export interface ShopSpace {
   id: Trade; x: number; y: number; wall: number; yaw: number; width: number; depth: number;
-  counterX: number; counterZ: number; recess?: number; kitchen?: boolean;
+  counterX: number; counterZ: number; recess?: number; kitchen?: boolean; teaService?: boolean;
 }
 
 export function streetShop(look: Look, chunk: KitChunk, s: ShopSpace, Y: number, detail: Geo, cloth: Geo): void {
@@ -104,10 +123,10 @@ export function streetShop(look: Look, chunk: KitChunk, s: ShopSpace, Y: number,
   for (let i = 0; i < 5; i++) g.hex(0x858581).surf(S.bareMetal).box(width - 0.4, 0.075, 0.13, 0, 2.85 + i * 0.084, 0.05);
   if (fit.stock) {
     const steam = shopFit(g, { wide: width - 0.37, deep: depth - 0.19, c0: cm - len / 2, c1: cm + len / 2,
-      cz, top: 0.94, trade: fit.stock, seed: Math.abs(x * 0.31) % 1, light: phone, kitchen: s.kitchen });
+      cz, top: 0.94, trade: fit.stock, seed: Math.abs(x * 0.31) % 1, light: phone, kitchen: s.kitchen, teaService: s.teaService });
     if (steam) {
       look.air.addSteam(wx(steam[0], steam[2]), base + steam[1], wz(steam[0], steam[2]), 0.64);
-      dumplings(g, cm + 0.65, cz + 0.095, 0.94);
+      dumplings(g, cm + 0.65, cz + 0.095, 0.94, s.kitchen);
       look.air.addSteam(wx(cm + 0.65, cz + 0.095), base + 1.48, wz(cm + 0.65, cz + 0.095), 0.34);
     }
   } else repairShop(g, width, depth, phone);

@@ -78,9 +78,23 @@ Skip the matching near versions. The aisle loses the extra small detail and bene
 
 **Cost and checks** · The cabinet fell from 901,184 to 59,786 bytes and the bench from 514,508 to 68,078. The cabinet has 7,160 triangles, the seats 8,824. Both replace small silhouettes within 11 m on phones and 17 m on desktop. The [navigation check](../../../v2/tests/ground/stack.test.ts) tests the entire passenger lane and all three turns off it in the shipping format. The cabinet blocks movement independently of the art request.
 
+## Covered Road · breakfast service
+
+| Before | After |
+| --- | --- |
+| [Steamer and bowl](photos/foundry/counter-before.jpg) · [Phone](photos/foundry/counter-before-phone.jpg) | [Bamboo and broth](photos/foundry/counter-after.jpg) · [Phone](photos/foundry/counter-after-phone.jpg) |
+| [Tea counter](photos/foundry/counter-1-before.jpg) · [Phone](photos/foundry/counter-1-before-phone.jpg) | [Customer tray](photos/foundry/counter-1-after.jpg) · [Phone](photos/foundry/counter-1-after-phone.jpg) |
+| [Service window](photos/foundry/counter-2-before.jpg) · [Phone](photos/foundry/counter-2-before-phone.jpg) | [Lunch rush](photos/foundry/counter-2-after.jpg) · [Phone](photos/foundry/counter-2-after-phone.jpg) |
+
+**Use** the Willow steamer lid and buns, Watergate bowl and three hanging chili bunches at the noodle counter. The previous empty blue-striped bowl looked unfinished from the street. The lower bamboo tiers now take their diameter and bands from the open basket above. At the tea house, use a pair of Mist Leaf tins and the Black Lotus tray. The maker's label, open handle and two filled cups read at player height.
+
+**Keep** both operators’ working sets. Their grips, ladle, streams and cups are timed together. A second set on the customer's side gives the finished order a place to wait. Drop the large yellow box that competed with the tins, seal the other three jars and put the steamer over the existing plume. The first experiment left isolated dark marks under the caddies and tray on failed downloads. All five pieces now have simple local shapes too.
+
+**Cost and checks** · The five original compact conversions took 242,444 bytes. After comparing full and reduced triangle counts from the same cameras, the final five total 125,204 bytes. The street requests the three food models and two tea models separately. A new phone game requested none of these during its title or on entering the opening scene. Once in control, walks within 11.7 m of a counter start fetching its contents. The detailed models take over at 6.7 m on a phone and 10 m on a desktop. The elevated chilies get one extra metre. Recheck with all `.ndp` requests blocked as well as with the camera on the seller.
+
 ## Updating an accepted prop
 
 1. Fetch `origin/art` and record its full commit. Compare the new asset, its variants, its placement contract and our previous reason for keeping or declining it.
 2. In [selection.json](../../../v2/tools/foundry/selection.json) pin the exact target, member path and SHA-256 of the embedded GLB. The [baker](../../../v2/tools/foundry/bake.py) reads that member without executing pack code. It bakes the active node transforms, smooth normals, paint, roughness, metal response and lettering. The runtime uses the original surface normals and a shared material per prop. It omits tangent-space normal maps.
-3. Run the documented bake command, then repeat with `--check`. Update the [decision list](../../../v2/tools/foundry/decisions.json) and regenerate with `python3 v2/tools/foundry/review.py --write`. Advance its review pin only after addressing differences from the previous comparison. Keep the source pin and the resulting small binary together. Pages needs neither Python nor an art checkout. Never add raw source archives to the game build.
+3. Install the locked Node dependencies with `pnpm install --frozen-lockfile`. The optional `retain` setting runs [meshoptimizer](../../../v2/tools/foundry/reduce.mjs) offline. Its value is a target fraction within material and shape error limits. Inspect the outcome next to the full version. Run the documented bake command, then repeat with `--check`. Update the [decision list](../../../v2/tools/foundry/decisions.json) and regenerate with `python3 v2/tools/foundry/review.py --write`. Advance its review pin only after addressing differences from the previous comparison. Keep the source pin and the resulting small binary together. Pages needs neither Python nor an art checkout. Never add raw source archives to the game build.
 4. Revisit the same camera and normal approach path. Check both backends, failure fallback, repeated entry, collision clearance, and whether a clue or interaction is obscured. Record the cost and the rejected alternative here.

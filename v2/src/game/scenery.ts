@@ -10,6 +10,7 @@ import { Steps } from '../cityscape/steps';
 import { Vein } from '../cityscape/vein';
 import { FloodArchive } from '../cityscape/archive';
 import { Evacuation } from '../cityscape/evacuation';
+import { CounterStock } from '../cityscape/counter-stock';
 import { Waiting } from '../cityscape/waiting';
 import { Ward } from '../cityscape/ward';
 import { Nearby, sphere } from '../cityscape/nearby';
@@ -54,8 +55,16 @@ export async function scenery(stage: Stage, report: Report) {
   const evacuation = new Nearby(() => new Evacuation(scene, phone), sphere(clutch.x, clutch.y, clutch.z, 37));
   const ward = new Nearby(() => new Ward(scene, phone), sphere(27, 224, -9, 88));
   const waiting = new Nearby(() => new Waiting(scene, phone), sphere(39.8, 256, 34.6, phone ? 31 : 51), wet);
+  const counters = new Nearby(() => new CounterStock(scene, phone),
+    p => Math.hypot(Math.max(0, -104-p.x,p.x+75), p.y-251,p.z+32) - 19, wet);
   const sets = [court, yard, market, steps, vein, archive, ward];
-  const update = (eye: Vec, time: number, escaping: boolean) => {
+  const update = (eye: Vec, time: number, escaping: boolean, exploring = false) => {
+    // Nothing additional on the title or first film. At the doorway
+    // the simple stack is already visible before its close view arrives.
+    if (exploring || counters.view) {
+      counters.update(eye, time);
+      if (exploring) counters.view?.update(eye,time);
+    }
     waiting.update(eye, time);
     waiting.view?.update(eye, time);
     if (!phone) return;

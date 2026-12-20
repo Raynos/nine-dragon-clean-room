@@ -6,7 +6,7 @@ The catalogue has 1,535 targets across 380 packs. Of 72 district signatures, 63 
 
 **Use** means an individual model is in the game. **Keep** preserves the current design. **Next** names a worthwhile in-game comparison. **Hold** identifies a specific obstacle. **Source** means there is no current portable model in the handoff. Only the illustrated comparisons document an in-game review.
 
-This pass places 3 signatures and 4 shared pieces in the game. It keeps the existing design for 23, nominates 20 for camera comparisons, holds 17 for specific changes and flags 9 for source review. The older chessboard, telephone and night desk have separate adaptations.
+This pass places 3 signatures and 9 shared pieces in the game. It keeps the existing design for 23, nominates 20 for camera comparisons, holds 17 for specific changes and flags 9 for source review. The older chessboard, telephone and night desk have separate adaptations.
 
 ## Dragon Gate Square
 
@@ -119,5 +119,10 @@ This pass places 3 signatures and 4 shared pieces in the game. It keeps the exis
 | [Silverfin chalk price board](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-silverfin-market) | Use | Four small boards fit the shutter corners beside the bilingual stall signs. |
 | [Dried seafood basket](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-north-market-prep) | Use | The open rattan is worth keeping in the near view. Try a lighter mesh as soon as one is available. |
 | [Ornate temple door panels](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-listening-rain-temple-doors-v2) | Hold | Both Listening Rain tiers use a string in extras.pivot. Three r187 expects a vector here. Rename the description and retest both hinges. |
+| [Willow steamer and buns](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-amber-steam-tea) | Use | An open woven lid and buns crown three fitted bamboo tiers on the noodle counter. Keep the existing steam source and the cook’s working side. |
+| [Watergate noodle bowl](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-rain-gate-food-service) | Use | A customer’s finished bowl replaces the empty stripe bowl. Set it forward of the serving hand. The cook can still lift noodles out of his pot. |
+| [Chili bunch](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-steam-alley-food) | Use | Three red bunches hang from their own strings on the two edges of the shop. Leave the sign and central pan rail clear. |
+| [Tea set tray](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-black-lotus-first-sitting) | Use | The celadon pot and pair of cups make sense as a prepared order on the right of Auntie Seven. Keep her working set for the pour. |
+| [Mist leaf tea caddy](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-amber-steam-tea) | Use | Use two green labelled tins in place of the yellow box. Their labels face customers. Both clear the scale and the seller’s moving arm. |
 
 Update the [decision list](../../../v2/tools/foundry/decisions.json) and regenerate with `python3 v2/tools/foundry/review.py --write`. Run without arguments after fetching art to compare new versions.

@@ -212,7 +212,7 @@ function scale(g: Geo, x: number, y: number, z: number, light: boolean): void {
  * high. Nothing stands on the floor one walks on: shelves at the wall, things on the counter, things overhead.
  * Returns where steam comes off a pot, if there is one.
  */
-export function shopFit(g: Geo, o: { wide: number; deep: number; c0: number; c1: number; cz: number; top: number; trade: Trade; seed: number; light: boolean; kitchen?: boolean }): [number, number, number] | null {
+export function shopFit(g: Geo, o: { wide: number; deep: number; c0: number; c1: number; cz: number; top: number; trade: Trade; seed: number; light: boolean; kitchen?: boolean; teaService?: boolean }): [number, number, number] | null {
   const { wide: W, deep: D, c0, c1, cz, top, trade, light } = o, r = rng(Math.floor(o.seed * 9973) + 53);
   const sw = W - 0.3, sz = -D + 0.2, sd = 0.34, step = light ? 1.35 : 1, cm = (c0 + c1) / 2, cl = c1 - c0;
   let steam: [number, number, number] | null = null;
@@ -241,8 +241,21 @@ export function shopFit(g: Geo, o: { wide: number; deep: number; c0: number; c1:
 
   if (trade === 'jars') {
     tins(0.8); jars(1.42); row(2.04, 0.4, (x, v, i) => (i % 2 ? tin(g, x, v, sz, 0.26, 0.3, r.pick(TINS)) : jar(g, x, v, sz, 0.13, 0.4, r.pick(GLAZE), light)));
-    scale(g, c0 + 0.45, top, cz, light); for (let i = 0; i < 3; i++) jar(g, c1 - 0.3 - i * 0.3, top, cz - 0.05, 0.1, 0.3, r.pick(GLAZE), light);
-    if (cl > 2) tin(g, cl >= 3.5 ? cm - .69 : cm, top, cz + .135, 0.3, 0.24, TINS[4]);
+    scale(g, c0 + 0.45, top, cz, light);
+    for (let i = 0; i < 3; i++) {
+      const x = c1 - .3 - i*.3, z = cz - .05, h = o.teaService && i === 1 ? .345 : .3;
+      jar(g, x, top, z, .1, h, r.pick(GLAZE), light);
+      if (o.teaService) {
+        g.hex(0x39281e).surf(S.lacquer).cyl(.06,.057,.034,9,x,top+h-.013,z);
+        g.hex(0xd3973e).surf(S.gold).cyl(.061,.061,.008,9,x,top+h+.003,z,'y',false);
+        g.at(x,top+h*.43,z,.09-i*.123);
+        g.hex(0xf0d59c).surf(S.paper).box(.065,.114,.008,0,0,.098);
+        g.hex(0xa72519).box(.024,.023,.003,.009,.028,.103);
+        for (let j=0; j<3; j++) g.hex(0x403020).box(.032-.005*j,.005,.003,0,-j*.012-.007,.103);
+        g.pop();
+      }
+    }
+    if (cl > 2 && !o.teaService) tin(g, cl >= 3.5 ? cm - .69 : cm, top, cz + .135, 0.3, 0.24, TINS[4]);
   } else if (trade === 'rice') {
     sacks(0.8); sacks(1.42); tins(2.04);
     // tubs of rice, beans and millet, a heap in each and its price on a stick
