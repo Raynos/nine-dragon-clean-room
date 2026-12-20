@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T18:19:33.207031+00:00",
+  "updated": "2026-12-20T18:21:31.466052+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -2964,10 +2964,10 @@
         "Pump Cathedral"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-registry",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -2996,10 +2996,10 @@
         "Pump Cathedral"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-registry",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3012,10 +3012,10 @@
         "Pump Cathedral"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-registry",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3028,10 +3028,10 @@
         "Pump Cathedral"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-registry",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3060,10 +3060,10 @@
         "Pump Cathedral"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-registry",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26853,13 +26853,24 @@
   ],
   "packs": [
     {
+      "name": "Tide Registry Works: Pump Cathedral canonical fixtures",
+      "desc": "Five exact Pump Cathedral decorative targets: pressure gauge bank, sculpted motor end cap, open service grating, caged inspection ladder and engraved flood marker. Ten deterministic native reimports and zero validator issues, 94 real solid/air aperture controls. Static fictional scenery, not operational machinery.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-registry",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-tide-registry-1.webp",
+      "morePreviews": [
+        "previews/ultra-tide-registry-2.webp"
+      ]
+    },
+    {
       "name": "Plum Joiner: Coffin Row closing canonical kit",
       "desc": "Five exact remaining Coffin Row L8–9 assets: refined carved closed coffin shell, mortise and saw tool displays, decorative candle stand and loading trolley. Ten deterministic native reimports and Khronos 0/0/0, 31,412→22,138 triangles; wheel contact and visible lid relief corrected. Static, no actual functions or game integration.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-joiner",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-plum-joiner-1.webp",
       "morePreviews": [
-        "previews/ultra-plum-joiner-2.webp"
+        "previews/ultra-plum-joiner-2.webp",
+        "previews/ultra-plum-joiner-3.webp"
       ]
     },
     {
@@ -26869,7 +26880,9 @@
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-pear-terrace-dripway-1.webp",
       "morePreviews": [
-        "previews/ultra-pear-terrace-dripway-2.webp"
+        "previews/ultra-pear-terrace-dripway-2.webp",
+        "previews/ultra-pear-terrace-dripway-3.webp",
+        "previews/ultra-pear-terrace-dripway-4.webp"
       ]
     },
     {
@@ -26892,7 +26905,8 @@
       "preview": "previews/ultra-bellwater-works-1.webp",
       "morePreviews": [
         "previews/ultra-bellwater-works-2.webp",
-        "previews/ultra-bellwater-works-3.webp"
+        "previews/ultra-bellwater-works-3.webp",
+        "previews/ultra-bellwater-works-4.webp"
       ]
     },
     {
