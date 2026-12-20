@@ -183,7 +183,7 @@ export class Day {
 
   constructor(private noise: THREE.Texture, private time: N, phone: boolean) {
     const size = phone ? 1024 : 2048;
-    this.farRT = new THREE.RenderTarget(size, size, { type: THREE.HalfFloatType, depthBuffer: true, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+    this.farRT = new THREE.RenderTarget(size, size, { type: THREE.HalfFloatType, format: THREE.RedFormat, depthBuffer: true, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
     this.farRT.texture.name = 'far-shadow';
     this.farCam = new THREE.OrthographicCamera(-DAY.far, DAY.far, DAY.far, -DAY.far, 1, 1600);
     this.farCam.layers.set(FAR_LAYER);
@@ -487,7 +487,16 @@ export class Day {
     r.render(this.veilScene, cam);
     r.setClearColor(0x000000, 1);
     for (const m of this.veilTwins.values()) m.material = this.farMat;
-    // the sky over open ground: eight ways round, four reaches, the steepest thing in each way
+    // The Stack already has a baked sky field. The height and cloth
+    // targets still supply fabric reflections, but their air pass is unused.
+    if (!this.field) this.bakeAir(r);
+    r.setRenderTarget(was);
+    r.setClearColor(col, a);
+    this.topOn.value = 1;
+  }
+
+  /** The sky over open ground: eight ways round, four reaches. */
+  private bakeAir(r: THREE.WebGPURenderer): void {
     if (!this.airQuad) {
       const m = new THREE.MeshBasicNodeMaterial({ fog: false }), u = uv(), h0 = abs(texture(this.topRT.texture, u).level(0).r);
       let shut: N = float(0);
@@ -506,9 +515,6 @@ export class Day {
     }
     r.setRenderTarget(this.airRT);
     this.airQuad.render(r);
-    r.setRenderTarget(was);
-    r.setClearColor(col, a);
-    this.topOn.value = 1;
   }
   private airQuad: THREE.QuadMesh | null = null;
 

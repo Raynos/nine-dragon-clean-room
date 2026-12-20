@@ -127,6 +127,19 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   // ?dress=1: the look kit (look/city.ts) dresses cells as they stream, beside the grey mesh
   let dressed: CellMeshes | null = null;
   const stream = new CellStream(place, source, { add: (id, d) => { look?.add(id, d); dressed?.add(id, d); }, remove: (id) => { look?.remove(id); dressed?.remove(id); } });
+  const STILL = { x: 0, y: 0, z: 0 }, phone = tier.name === 'phone';
+  // The Stack's ground is already baked. Fill the first ring as scenery
+  // and materials load, so cell batches need no intervening GPU draws.
+  let bootGround = phone && !!stack && !still;
+  const groundReady = (async () => {
+    while (bootGround) {
+      for (let i = 0; i < 3; i++) stream.tick(spawn, STILL);
+      rides.still(); phys.step();
+      const [got, all] = stream.around(spawn);
+      if (got === all && !stream.holds(spawn, STILL)) break;
+      await new Promise<void>(resume => setTimeout(resume, 0));
+    }
+  })();
   view.camera.far = 420;
   const sky = new THREE.Color(0xb9c9d4);
   view.scene.background = sky;
@@ -175,6 +188,10 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const play = begin && await game.Play.create({ begin, town, scene: view.scene, camera: view.camera, place, hero, rides, cam, input, sound, q, view, dress: look2, lights: day && 'look' in day ? day : undefined, phone: tier.name === 'phone' },
     (part, task) => cover.batch('scenery', part, task));
   cover.step('scenery');
+  // Hand the streamer to the normal startup loop, which handles the
+  // progress and any cells that did not finish during world setup.
+  bootGround = false;
+  await groundReady;
   if (town && play?.game.chapter) play.game.chapter.shan.traffic = town.crowd.awake;
   const leadCar = view.lines.find(line => line)?.cars[0];
   const subs = town && !play ? scenePage(NO_SCENES, () => town.said()) : null, folk = (k = 1) => {
@@ -203,8 +220,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
 
   // Before play: the cells round the hero come in and are dressed; then one look all round, so every shader is built
   // behind the title and none in play; then frames until they come evenly. Then cover.ready(): the signal
-  const phone = tier.name === 'phone', LOOKS = phone ? 3 : 10, EVEN = phone ? 2 : 12;
-  const STILL = { x: 0, y: 0, z: 0 }, dev = q.get('dev') === '1';
+  const LOOKS = phone ? 3 : 10, EVEN = phone ? 2 : 12, dev = q.get('dev') === '1';
   let stage: 'cells' | 'look' | 'even' | 'choose' | 'play' = still ? 'play' : 'cells', looks = 0, even = 0, since = 0, asked = 0, faced = cam.yaw, wide = cam.pitch;
   if (play) input.blocked = true;
   document.addEventListener(PLAY, () => { stage = 'play'; input.blocked = false; last = 0; looked.x = looked.y = 0; });

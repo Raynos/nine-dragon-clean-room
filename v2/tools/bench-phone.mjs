@@ -1,4 +1,4 @@
-// PLAYWRIGHT_MODULE=/path/to/playwright node v2/tools/bench-phone.mjs URL output.json [--gpu|--webkit] [--landscape] [--throttle] [--cold-only]
+// PLAYWRIGHT_MODULE=/path/to/playwright node v2/tools/bench-phone.mjs URL output.json [--gpu|--webkit] [--landscape] [--throttle] [--cold-only] [--graphics]
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
@@ -44,7 +44,7 @@ try {
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
     await cdp.send('Network.emulateNetworkConditions', { ...network, offline: false });
   }
-  await page.addInitScript(() => {
+  await page.addInitScript((graphics) => {
     const bench = window.phoneBench = { phases: {}, cover: [], voice: [], shots: [], frames: [], tasks: [] };
     const at = (phase, t = performance.now()) => { bench.phases[phase] ??= t; };
     if (PerformanceObserver.supportedEntryTypes?.includes('longtask')) {
@@ -55,6 +55,22 @@ try {
     document.addEventListener('nine-dragon:ready', () => { at('ready'); window.__city.sound.audio.setMuted(false); });
     document.addEventListener('nine-dragon:play', () => at('play'));
     document.addEventListener('webglcontextlost', () => at('contextLost'), true);
+    if (graphics && window.GPUDevice && window.GPUTexture) {
+      const create = GPUDevice.prototype.createTexture, destroy = GPUTexture.prototype.destroy;
+      const ids = new WeakMap(), readings = bench.textures = [];
+      GPUDevice.prototype.createTexture = function (descriptor) {
+        const texture = create.call(this, descriptor);
+        const { width, height, depthOrArrayLayers: depth, mipLevelCount: mips, format, label, sampleCount: samples, dimension } = texture;
+        ids.set(texture, readings.length);
+        readings.push({ t: performance.now(), width, height, depth, mips, format, label, samples, dimension });
+        return texture;
+      };
+      GPUTexture.prototype.destroy = function () {
+        const id = ids.get(this);
+        if (id !== undefined) readings[id].destroyed ??= performance.now();
+        return destroy.call(this);
+      };
+    }
     let last = 0, work = '', shot = '';
     const frame = () => {
       const t = performance.now();
@@ -85,7 +101,7 @@ try {
       requestAnimationFrame(frame);
     };
     requestAnimationFrame(frame);
-  });
+  }, flags.includes('--graphics'));
 
   for (const kind of flags.includes('--cold-only') ? ['cold'] : ['cold', 'refresh']) {
     const baseline = system && await snapshot();

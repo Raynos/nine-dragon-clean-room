@@ -32,6 +32,14 @@ export const PX = 1, NX = 2, PY = 4, NY = 8, PZ = 16, NZ = 32;
 const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3(), _n = new THREE.Vector3();
 const _nm = new THREE.Matrix3();
 
+function halfAttribute(values: readonly number[], size: number, stride = size): THREE.Float16BufferAttribute {
+  const data = new Uint16Array(values.length / size * stride);
+  for (let i = 0, j = 0; i < values.length; i += size, j += stride) {
+    for (let k = 0; k < size; k++) data[j + k] = THREE.DataUtils.toHalfFloat(values[i + k]);
+  }
+  return new THREE.Float16BufferAttribute(data, stride);
+}
+
 export class Geo {
   pos: number[] = [];
   nor: number[] = [];
@@ -443,12 +451,14 @@ export class Geo {
     return this;
   }
 
-  build(): THREE.BufferGeometry {
+  build(compact = false): THREE.BufferGeometry {
     const g = new THREE.BufferGeometry();
+    // Keep full position precision for the close camera and the triangle
+    // ranges. Normals and surface coordinates can use half floats.
     g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(this.pos), 3));
-    g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(this.nor), 3));
-    g.setAttribute('aCol', new THREE.BufferAttribute(new Float32Array(this.col), 4));
-    g.setAttribute('aFace', new THREE.BufferAttribute(new Float32Array(this.face), 4));
+    g.setAttribute('normal', compact ? halfAttribute(this.nor, 3, 4) : new THREE.BufferAttribute(new Float32Array(this.nor), 3));
+    g.setAttribute('aCol', compact ? halfAttribute(this.col, 4) : new THREE.BufferAttribute(new Float32Array(this.col), 4));
+    g.setAttribute('aFace', compact ? halfAttribute(this.face, 4) : new THREE.BufferAttribute(new Float32Array(this.face), 4));
     const n = this.pos.length / 3;
     g.setIndex(new THREE.BufferAttribute(n > 65535 ? new Uint32Array(this.idx) : new Uint16Array(this.idx), 1));
     g.computeBoundingSphere();
