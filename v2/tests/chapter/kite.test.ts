@@ -6,6 +6,7 @@ import { PLATFORMS } from '../../src/ground/stack-rail';
 import { M } from '../../src/metrics';
 import { KiteCanopy, KITE } from '../../src/places/stack/kite';
 import type { KitePhoto } from '../../src/chapter/kite';
+import { CHALLENGES } from '../../src/chapter/challenges';
 import { walk } from './walk';
 
 type Play = Awaited<ReturnType<typeof walk>>;
@@ -142,4 +143,58 @@ it('frames a real moving rail car and keeps the spool when the trial is reset', 
   until(s, 3, () => kite.state.canopy === 0);
   expect(kite.completed).toBe(true);
   expect(s.place.rising(KITE.canopy)).toBeNull();
+}, 30000);
+
+it('times a real print and canopy landing, then leaves an untimed practice option', async () => {
+  await start();
+  const save = freshSave();
+  save.quests.done.push('dead-drop', 'price-on-your-arm', 'above-the-scales');
+  save.quests.flags.push('bounty', 'market-open', 'kite-spool');
+  const s = await walk('Wind print lap', save), { kite, challenges } = s.game.chapter!, rail = s.rides.get('monorail');
+  place(s, { ...KITE.canopy, y: KITE.canopy.y + .32 });
+  const coins = s.game.progress.save.coins;
+  use(s, 'Start the wind print lap');
+  expect(kite.lap?.mode).toBe('timed');
+  place(s, { x: 65, y: KITE.canopy.y + .32, z: -52.9 });
+  s.hand.press('jump');
+  until(s, 10, () => s.hero.pos.y > KITE.roof.y - 7);
+  s.hand.release('jump');
+  lookAt(s, KITE.lip, s.hero.eye);
+  until(s, 2, () => s.hero.hook?.id === KITE.hook);
+  s.hand.tap('grapple');
+  until(s, 6, () => s.hero.grounded && kite.phase === 'photo');
+  place(s, KITE.roof);
+  expect(rail.send(station.name) || rail.to !== null).toBe(true);
+  for (let i = 0; i < 55 * 60 && kite.phase === 'photo'; i++) {
+    s.tick();
+    if (!kite.photoTarget) continue;
+    if (kite.state.trim !== kite.state.wind) {
+      place(s, KITE.line);
+      for (let j = 0; j < 3 && kite.state.trim !== kite.state.wind; j++) use(s, 'Adjust the wind line');
+      place(s, KITE.roof);
+      continue;
+    }
+    lookAt(s, kite.photoTarget);
+    use(s, 'Photograph the train');
+  }
+  expect(kite.phase).toBe('return');
+  expect(challenges.best('market')).toBeNull();
+  place(s, KITE.returnLip);
+  s.look.yaw = Math.PI;
+  s.hand.move.y = .55;
+  s.hand.press('jump');
+  until(s, 3, () => s.hero.pos.z > -53.6);
+  s.hand.move.y = 0;
+  until(s, 32, () => s.hero.grounded && kite.phase === 'done');
+  s.hand.release('jump');
+  expect(challenges.best('market')).toBeGreaterThan(0);
+  expect(s.game.progress.save.coins).toBe(coins + CHALLENGES.market.coins);
+  expect(challenges.cosmetics[0]?.id).toBe('heron-tail');
+
+  place(s, KITE.practice);
+  use(s, 'Practice the wind print lap');
+  s.game.save.seconds += CHALLENGES.market.limit + 1;
+  s.tick(2);
+  expect(kite.lap?.mode).toBe('practice');
+  expect(kite.state.canopy).toBe(1);
 }, 30000);

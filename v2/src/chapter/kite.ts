@@ -5,6 +5,7 @@ import type { Game } from '../game/game';
 import { KiteCanopy, KITE } from '../places/stack/kite';
 import { LINE_ID } from '../world/open-rides';
 import type { Offer } from './chapter';
+import { CHALLENGES, type RunMode } from './challenges';
 
 export const KITE_FLAGS = ['kite-canopy', 'kite-photo', 'kite-spool'] as const;
 type Phase = 'idle' | 'balance' | 'climb' | 'photo' | 'return' | 'done';
@@ -49,6 +50,7 @@ export class Kite {
   private save: KiteSave;
   private readonly rig: KiteCanopy;
   private readonly rail;
+  private run: { mode: RunMode; began: number } | null = null;
   /** Last developed print. The save owns the count, not the image bytes. */
   print: string | null = null;
   armed = false;
@@ -73,6 +75,10 @@ export class Kite {
   private get atRoof(): boolean { return Math.abs(this.g.hero.pos.y - KITE.roof.y) < 1.2 && distance(this.g.hero.pos, KITE.roof) < 16; }
   get phase(): Phase { return this.save.phase; }
   get completed(): boolean { return this.g.log.flag('kite-spool'); }
+  get lap() {
+    const run = this.run, next = run && this.objective;
+    return run && next ? { ...next, mode: run.mode, remaining: Math.max(0, CHALLENGES.market.limit - (this.g.save.seconds - run.began)) } : null;
+  }
   get state() {
     const { weights, held, trim, photos } = this.save;
     const load = (pan: Position) => masses.reduce<number>((sum, m, i) => sum + (weights[i] === pan && held !== i ? m : 0), 0);
@@ -102,7 +108,7 @@ export class Kite {
         return s.trim !== desired ? { at: KITE.line, text: 'Wind wants ' + trimNames[desired] + ' · Line is ' + trimNames[s.trim] }
           : { at: KITE.roof, text: this.photoTarget ? 'Frame the train and release the shutter' : 'Hold the line · Wait for a moving train' };
       }
-      case 'return': return s.touchedDown ? { at: KITE.ho, text: 'Return to Mr. Ho for the spool' }
+      case 'return': return s.touchedDown ? { at: KITE.ho, text: this.completed ? 'Show the new photograph' : 'Return to Mr. Ho for the spool' }
         : { at: pos.y > KITE.roof.y - 4 ? KITE.returnLip : KITE.canopy, text: 'Glide back to the canopy or take the scaffold down' };
       default: return null;
     }
@@ -124,8 +130,21 @@ export class Kite {
     this.save = this.g.save.kite = { ...initial('balance'), photos: this.save.photos };
     this.g.bark('ho.balance');
   }
+  private startLap(mode: RunMode): void {
+    this.run = { mode, began: this.g.save.seconds };
+    this.save.phase = 'climb';
+    this.save.touchedDown = false;
+    this.armed = false;
+    this.g.say(mode === 'timed' ? `Wind print lap · ${CHALLENGES.market.limit} seconds · Photograph the train and land on the canopy`
+      : 'Wind print practice · Photograph the train and glide back to the canopy', 5);
+  }
   tick(): void {
     this.rig.tick(this.raised, this.returning);
+    const run = this.run;
+    if (run?.mode === 'timed' && (this.g.save.seconds - run.began > CHALLENGES.market.limit || this.g.fight.fighter.down || this.g.fight.fighting)) {
+      run.mode = 'practice';
+      this.g.say('Wind print clock ended · You can still take a photograph', 4);
+    }
     if (this.armed) {
       if (!this.atRoof || this.phase !== 'photo' || this.g.fight.fighter.down) this.armed = false;
       else {
@@ -141,8 +160,16 @@ export class Kite {
       s.phase = 'photo';
       this.g.bark('ho.wind');
     }
-    if (s.phase === 'return' && h.grounded && (distance(h.pos, KITE.ho) < 5 ||
-        Math.abs(h.pos.y - KITE.canopy.y) < 1.25 && distance(h.pos, KITE.canopy) < 7)) s.touchedDown = true;
+    if (s.phase === 'return' && h.grounded) {
+      const atCanopy = Math.abs(h.pos.y - KITE.canopy.y) < 1.25 && distance(h.pos, KITE.canopy) < (run ? 3.2 : 7);
+      const atHo = distance(h.pos, KITE.ho) < 5;
+      if (atCanopy || atHo) s.touchedDown = true;
+      if (run && atCanopy) {
+        const result = run.mode === 'timed' ? this.g.chapter!.challenges.complete('market', this.g.save.seconds - run.began) : null;
+        s.phase = 'done'; this.run = null;
+        this.g.say(result?.text ?? 'Wind print practice complete', 5);
+      } else if (atHo) this.run = null;
+    }
   }
 
   private weightAt(i: number): Vec {
@@ -239,6 +266,12 @@ export class Kite {
           g.bark('ho.spool');
         } else g.bark('ho.again');
       });
-    } else if (s.phase === 'done') add(KITE.latch, 2.1, 'Reset the wind trial', () => this.reset());
+    } else if (s.phase === 'done') {
+      add(KITE.latch, 2.1, 'Reset the wind trial', () => this.reset());
+      if (this.completed && g.chapter?.escape.state.phase === 'idle') {
+        add(KITE.canopy, 1.5, 'Start the wind print lap', () => this.startLap('timed'));
+        add(KITE.practice, 1.5, 'Practice the wind print lap', () => this.startLap('practice'));
+      }
+    }
   }
 }
