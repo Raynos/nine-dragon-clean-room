@@ -3,6 +3,7 @@
 import * as THREE from 'three/webgpu';
 
 const MIN_INDICES = 3900 * 3;
+const MIN_DETAIL_GAP = 9000 * 3;
 const CELL = 8;
 const PAD = .4; // allow for projection jitter between the main and reflected passes
 
@@ -62,13 +63,15 @@ function take(cells: Span[], f: THREE.Frustum, into: Slice, minimumY = -Infinity
 
 /** A static kit mesh in the stack, after placement and before the first draw. */
 export class StreetRanges {
+  readonly detailTail: THREE.Mesh | null = null;
   private readonly cells: Span[];
   private readonly mask: number;
   private readonly eye = { start: 0, end: Infinity };
   private readonly sun = { start: 0, end: Infinity };
   private readonly wet = { start: 0, end: Infinity };
+  private readonly tail = { start: 0, end: Infinity };
 
-  constructor(private readonly mesh: THREE.Mesh, private readonly shadow: number, private readonly mirror: number) {
+  constructor(private readonly mesh: THREE.Mesh, private readonly shadow: number, private readonly mirror: number, splitDetail = false) {
     const geo = mesh.geometry;
     this.mask = mesh.layers.mask;
     if (!geo.index || geo.index.count < MIN_INDICES || Array.isArray(mesh.material) || mesh.material.transparent) {
@@ -83,11 +86,48 @@ export class StreetRanges {
     };
     // The cached distant shadow uses a stand-in sharing the complete geometry.
     mesh.onAfterRender = () => geo.setDrawRange(0, Infinity);
+    if (splitDetail && geo.index.count >= MIN_DETAIL_GAP * 3) {
+      // Same geometry and transform. This is only for details in the main phone pass.
+      const tail = this.detailTail = new THREE.Mesh(geo, mesh.material).copy(mesh, false);
+      tail.visible = false;
+      tail.layers.mask = 0;
+      tail.onBeforeRender = () => geo.setDrawRange(this.tail.start, this.tail.end - this.tail.start);
+      tail.onAfterRender = mesh.onAfterRender;
+    }
+  }
+
+  private split(eye: THREE.Frustum): boolean {
+    const { start, end } = this.eye;
+    if (end - start < MIN_DETAIL_GAP * 2) return false;
+    let left = start, gap = MIN_DETAIL_GAP, before = end, after = end;
+    for (const cell of this.cells) {
+      if (cell.end <= start) continue;
+      if (cell.start >= end) break;
+      if (!eye.intersectsBox(cell.box)) continue;
+      if (cell.start - left >= gap) {
+        gap = cell.start - left;
+        before = left;
+        after = cell.start;
+      }
+      left = cell.end;
+    }
+    if (after === end) return false;
+    this.eye.end = before;
+    this.tail.start = after;
+    this.tail.end = end;
+    return true;
   }
 
   update(eye: THREE.Frustum, sun: THREE.Frustum | null, wet: THREE.Frustum | null, mirrorFloor?: number): void {
     let shown = 0;
-    if (take(this.cells, eye, this.eye)) shown |= this.mask & ~(this.shadow | this.mirror);
+    const main = take(this.cells, eye, this.eye);
+    if (main) shown |= this.mask & ~(this.shadow | this.mirror);
+    if (this.detailTail) {
+      const split = main && this.split(eye);
+      this.detailTail.visible = split;
+      // Warm-up forces visibility on, but should never draw this range unless it is in use.
+      this.detailTail.layers.mask = split ? this.mask : 0;
+    }
     if (sun && (this.mask & this.shadow) && take(this.cells, sun, this.sun)) shown |= this.shadow;
     if (wet && (this.mask & this.mirror) && take(this.cells, wet, this.wet, mirrorFloor)) shown |= this.mirror;
     this.mesh.layers.mask = shown;

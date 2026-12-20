@@ -88,6 +88,26 @@ The optimized build from the matched navigation comparison completed the full 1,
 
 The later cleanup that releases the instance-source cache when an entire part leaves the batch passed the focused batch and streaming tests. The full timings above use the immutable production artifact from before that cleanup.
 
+## Phone static detail ranges
+
+A frame-level capture at 1.483M triangles found 721,179 static triangles in the main pass. About 292,000 came from off-screen bins between the first and last visible bin of their mesh. On the phone, opaque static details can now submit a second index range when the largest gap contains at least 9,000 triangles. Both draws share the original vertex and index buffers and material. The padded frustum test uses the complete bounds of each triangle bin.
+
+Two production artifacts from the same source snapshot, with the range split as the only difference, completed the same 294.4 m portrait WebGL2 route with `--stack --gl --passes --legs 4`.
+
+| | One range | Optional second range |
+|---|---:|---:|
+| Triangles p95 / peak | 1.335M / 1.459M | 1.268M / 1.466M |
+| Peak triangles after the first 0.5 s of the walk | 1.426M | 1.379M |
+| Frames at or above one million triangles | 303 | 263 |
+| Draw calls p95 / peak | 282 / 300 | 286 / 304 |
+| Draw CPU p95 | 7.3 ms | 5.8 ms |
+| Frame interval p95 / p99 | 39.5 / 74.3 ms | 39.1 / 73.9 ms |
+| Submitted gaps over 50 ms | 31 | 31 |
+
+The raw peak moved up during the launch transient. In a single Covered Road frame rendered both ways at the same camera pose, four splits eliminated 84,975 triangles and changed zero pixels at 804 × 1748. The triangle and draw budgets still fail on this route.
+
+Both traversals had zero streaming waits and loaded up to 29 collision cells. The instrumented stream used 138–146 ms across 3,047 ticks, including about 6 ms across 24 collider installs. No measured streaming tick or install crossed 24 ms. Quest navigation used 1,428 ms over 36 searches in the baseline and accounted for most of the slow game ticks.
+
 ## Title from an ordinary save
 
 The startup probe pressed New game and Continue, held the opening skip on a fresh game and timed movement of at least 0.7 m. These Chrome WebGPU ranges came from the matched local baseline and geometry candidate builds, using ordinary desktop and emulated touch input.

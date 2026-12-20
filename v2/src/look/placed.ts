@@ -10,7 +10,7 @@ import { create as createBody, type Hero as Body } from '../hero/hero';
 import { COURIER } from '../hero/params';
 import { createLook, xform, type KitChunk, type Look } from './index';
 import { Geo, S } from './geo';
-import { KitBatch } from './kit';
+import { KitBatch, LAYER_SMALL } from './kit';
 import { StreetRanges } from './ranges';
 import { OPEN, applyLight } from './day';
 import { rimLine, rimPath, rimTrains } from './rim';
@@ -395,9 +395,16 @@ export class PlaceLook {
       if (m.castShadow) { me.blocks.push(m); if (phone) m.castShadow = false; else m.layers.enable(SHADOW); }
       else if (m.userData.veil) me.veils.push(m);
     });
-    if (road) for (const l of me.lots) l.statics?.traverse(o => {
-      if (o instanceof THREE.Mesh) (l.ranges ??= []).push(new StreetRanges(o, 1 << SHADOW, 1 << MIRROR));
-    });
+    if (road) for (const l of me.lots) {
+      const tails: { mesh: THREE.Mesh; parent: THREE.Object3D }[] = [];
+      l.statics?.traverse(o => {
+        if (!(o instanceof THREE.Mesh)) return;
+        const range = new StreetRanges(o, 1 << SHADOW, 1 << MIRROR, phone && o.layers.mask === (1 << LAYER_SMALL));
+        (l.ranges ??= []).push(range);
+        if (range.detailTail && o.parent) tails.push({ mesh: range.detailTail, parent: o.parent });
+      });
+      for (const { mesh, parent } of tails) parent.add(mesh);
+    }
     me.count.draws = me.group.children.reduce((n, c) => n + Math.max(1, c.children.length), 0);
     p.done?.(0.5);
 

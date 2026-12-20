@@ -122,6 +122,8 @@ const spy = `(() => {
         timing(city.town, 'draw', 'town view');
         timing(city.town, 'tick', 'town tick');
         timing(city.skyline, 'update', 'skyline');
+        timing(city.stream, 'tick', 'cell stream');
+        timing(city.place, 'addCell', 'cell collider install');
         timing(city.place.phys, 'step', 'physics');
         // Begin after the title. These work counters are deliberately separate from the renderer's reported draws.
         document.addEventListener('nine-dragon:play', () => {
