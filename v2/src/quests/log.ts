@@ -1,7 +1,7 @@
 // The quest engine: which quests are on, which step each is at, and what the world must do to move one on. It is
 // told facts once a tick and asks for things by events; it never touches the world, the screen or a save file.
 import type { Vec } from '../core/hook';
-import type { PersonId } from './people';
+import type { Person, PersonId } from './people';
 import { PEOPLE } from './people';
 import type { Goal, Item, Quest, SceneId, Step } from './types';
 
@@ -49,7 +49,7 @@ export class QuestLog {
   private time = 0;
   private ears: ((e: QuestEvent) => void)[] = [];
 
-  constructor(readonly quests: readonly Quest[], save: QuestSave = noQuests()) {
+  constructor(readonly quests: readonly Quest[], save: QuestSave = noQuests(), readonly people: readonly Person[] = PEOPLE) {
     this.byId = new Map(quests.map((q) => [q.id, q]));
     this.save = save;
   }
@@ -80,7 +80,7 @@ export class QuestLog {
 
   /** where somebody stands: as the last step that moved them says */
   stands(id: PersonId): string {
-    const who = PEOPLE.find((p) => p.id === id)!, moved = who.moves?.filter((m) => this.flag(m.flag)).pop();
+    const who = this.people.find((p) => p.id === id)!, moved = who.moves?.filter((m) => this.flag(m.flag)).pop();
     if (moved) return moved.at;
     let at: string = who.at;
     const take = (q: Quest, n: number): void => { for (const s of q.steps.slice(0, n)) if (s.cast?.[id]) at = s.cast[id]!; };
@@ -156,7 +156,7 @@ export class QuestLog {
   }
   /** the talk with them was heard to its end */
   talked(q: Quest, step: Step): void {
-    if (!(q.id in this.save.on) && this.open(q) && q.steps[0] === step) { this.start(q.id); this.track(q.id); }
+    if (!(q.id in this.save.on) && this.open(q) && q.steps[0] === step) { this.start(q.id); if (this.people === PEOPLE) this.track(q.id); }
     if (this.is(q, step) && step.goal.do === 'talk') this.finish(q);
   }
   /** they looked at what is for sale and went on */

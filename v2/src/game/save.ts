@@ -2,6 +2,7 @@
 // it is checked, because three things change under a save: people's browsers, the quests, and the shape of the city.
 // So a step is kept with its words (steps may be put in before it), what is carried is worked out again from the
 // quests, and where they stood is a point only while that District is as it was, and a name after that.
+import { CHAPTER } from '../chapter/campaign';
 import { heldPlan } from '../city/held';
 import type { Vec } from '../core/hook';
 import type { Nav } from '../foes/nav';
@@ -20,7 +21,8 @@ export const KEY = 'nine-dragon.v2.save', VERSION = 1;
 interface File { v: number; at: number; state: unknown; /** the words of each step in state.quests.on */ steps: Record<string, string>; /** the shape of the District they stood in */ shape: string }
 export interface Loaded { save: GameSave; /** the point they stood at still means what it did */ sure: boolean }
 
-const ALL: readonly Quest[] = [...MAIN, ...SIDES];
+const LEGACY: readonly Quest[] = [...MAIN, ...SIDES];
+const all = (): readonly Quest[] => handCity()?.stack ? CHAPTER : LEGACY;
 const districtId = (on: string): string => placeOf(on).split('/')[0];
 /** changes whenever a street or a place of that District does */
 export function shapeOf(on: string): string {
@@ -32,7 +34,7 @@ export function shapeOf(on: string): string {
 
 export function write(s: GameSave, now = Date.now()): string {
   const steps: Record<string, string> = {};
-  for (const [id, n] of Object.entries(s.quests.on)) { const step = ALL.find((q) => q.id === id)?.steps[n]; if (step) steps[id] = step.text; }
+  for (const [id, n] of Object.entries(s.quests.on)) { const step = all().find((q) => q.id === id)?.steps[n]; if (step) steps[id] = step.text; }
   return JSON.stringify({ v: VERSION, at: now, state: s, steps, shape: shapeOf(s.spot.on) } satisfies File);
 }
 
@@ -60,9 +62,9 @@ export function read(raw: string | null): Loaded | 'newer' | null {
 
   save.gear = readGear(s.gear);
 
-  save.quests.done = strings(q.done).filter((id) => ALL.some((x) => x.id === id));
+  save.quests.done = strings(q.done).filter((id) => all().some((x) => x.id === id));
   const flags = new Set(strings(q.flags)), real = new Set<string>(), carry = new Set<string>();
-  for (const x of ALL) {
+  for (const x of all()) {
     const done = save.quests.done.includes(x.id), saved = on[x.id];
     let n = done ? x.steps.length : 0;
     if (!done && typeof saved === 'number') {
@@ -112,26 +114,26 @@ export class Keeper {
   private t = 0;
   /** nothing more is written: a newer build's save, or a game that was just thrown away */
   private shut = false;
-  constructor(private readonly shelf: Shelf | null = browsers()) {}
+  constructor(private readonly shelf: Shelf | null = browsers(), readonly key = KEY) {}
   load(): Loaded | null {
     let raw: string | null = null;
-    try { raw = this.shelf?.getItem(KEY) ?? null; } catch { /* as if there were none */ }
+    try { raw = this.shelf?.getItem(this.key) ?? null; } catch { /* as if there were none */ }
     const got = read(raw);
     if (got === 'newer') { this.shut = true; return null; }
     // (what cannot be read is kept beside it, for whoever looks into it)
-    if (raw && !got) try { this.shelf!.setItem(`${KEY}.bad`, raw); } catch { /* then not */ }
+    if (raw && !got) try { this.shelf!.setItem(`${this.key}.bad`, raw); } catch { /* then not */ }
     return got;
   }
   /** Writes it. False when it could not be. */
   keep(s: GameSave): boolean {
     this.t = 0;
     if (this.shut || !this.shelf) return false;
-    try { this.shelf.setItem(KEY, write(s)); return true; } catch { return false; }
+    try { this.shelf.setItem(this.key, write(s)); return true; } catch { return false; }
   }
   tick(dt: number, s: () => GameSave): void { if ((this.t += dt) >= EVERY) this.keep(s()); }
   /** for a new game. `last`: this page writes no more, it is about to go */
   forget(last = false): void {
     if (last) this.shut = true;
-    try { this.shelf?.removeItem(KEY); } catch { /* nothing to forget */ }
+    try { this.shelf?.removeItem(this.key); } catch { /* nothing to forget */ }
   }
 }

@@ -1,4 +1,5 @@
 // What a game is, for its save: the progress, the quests, where they stood, how long they have played.
+import { CHAPTER, MAIN as CHAPTER_MAIN } from '../chapter/campaign';
 import type { Vec } from '../core/hook';
 import { noQuests, type QuestSave } from '../quests/log';
 import { MAIN } from '../quests/main';
@@ -28,18 +29,20 @@ const goalAt = (g: Goal): string | null => (g.do === 'go' || g.do === 'use' || g
 const stands = (q: Quest): boolean => handCity()?.places.some((p) => p.id === q.district) ?? true;
 /** the quests there is ground for. The main line ends at the first District that is not built, though a later quest comes back to one that is */
 export function built(): Quest[] {
+  if (handCity()?.stack) return CHAPTER;
   const gap = MAIN.findIndex((q) => !stands(q));
   return [...(gap < 0 ? MAIN : MAIN.slice(0, gap)), ...SIDES.filter(stands)];
 }
 /** A TEST start: as if every main quest before this one were done, standing where the last of them ended. Null: no such quest. For one that is not built yet: after the last that is. */
 export function testSave(id: string): GameSave | null {
-  const at = MAIN.findIndex((q) => q.id === id), n = Math.min(at, built().filter((q) => q.main).length), s = freshSave();
+  const main = handCity()?.stack ? CHAPTER_MAIN : MAIN;
+  const at = main.findIndex((q) => q.id === id), n = Math.min(at, built().filter((q) => q.main).length), s = freshSave();
   if (at < 0) return null;
-  for (const q of MAIN.slice(0, n)) {
+  for (const q of main.slice(0, n)) {
     s.quests.done.push(q.id);
     for (const st of q.steps) if (st.flag) s.quests.flags.push(st.flag);
   }
-  const last = MAIN.slice(0, n).flatMap((q) => q.steps.map((st) => goalAt(st.goal))).filter((p) => p !== null).pop();
+  const last = main.slice(0, n).flatMap((q) => q.steps.map((st) => goalAt(st.goal))).filter((p) => p !== null).pop();
   if (last) s.spot = { at: pointOf(last), on: last };
   s.progress.level = Math.max(1, Math.min(6, n === 0 ? 1 : n));
   return s;

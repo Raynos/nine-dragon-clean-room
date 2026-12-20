@@ -11,8 +11,8 @@ let asked: Promise<TownPlan[]> | null = null;
 export const plans = (): Promise<TownPlan[]> => (asked ??= work(new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' })));
 let settled: Promise<TownPlan[]> | null = null;
 /** and of every hand-built place that says who is where (places.ts), on the ground of that file */
-export const settlers = (groundFile: string): Promise<TownPlan[]> => (settled ??= (() => {
+export const settlers = (groundFile: string, stack = false): Promise<TownPlan[]> => (settled ??= (() => {
   const w = new Worker(new URL('./settle-worker.ts', import.meta.url), { type: 'module' }), all = work(w);
-  w.postMessage(new URL(groundFile, location.href).href);
+  w.postMessage({ url: new URL(groundFile, location.href).href, stack });
   return all;
 })());

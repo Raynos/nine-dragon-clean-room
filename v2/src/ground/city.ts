@@ -22,6 +22,7 @@ const inPoly = (poly: readonly (readonly [number, number])[], x: number, z: numb
 };
 
 export class HandCity implements CellSource {
+  readonly stack: boolean = false;
   readonly builds = new Map<string, Build>();
   readonly geo: PlaceGeo;
   readonly cells: Map<CellId, CellData>;

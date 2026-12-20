@@ -48,7 +48,7 @@ import type { Choice } from '../ui/cover';
 import type { ThumbKit } from '../ui/touch';
 import type { HandCity } from '../ground/city';
 import type { Nav } from '../foes/nav';
-import { openSunny } from '../ground/open';
+import { openStack, openSunny } from '../ground/open';
 import type { Shade } from '../ground/shade';
 import type { Columns } from '../world/columns';
 import { Ahead } from '../world/ahead';
@@ -85,8 +85,8 @@ export const played = (q: URLSearchParams): boolean => !['still', 'walk', 'at'].
 export interface Begin { /** the hand-built city the game is played in; null: the old one, off the plan */ hand: HandCity | null; shade: Shade | null; cols: Columns | Nav; save: GameSave | undefined; spawn: Vec; test: string; /** null: this game is not kept */ keeper: Keeper | null; back: boolean }
 export async function begin(q: URLSearchParams): Promise<Begin> {
   // (?old=1: the city off the plan, until every District of the slice is built by hand)
-  const sunny = q.get('old') === '1' ? null : await openSunny(), hand = sunny?.city ?? null, plan = sunny ? null : groundOfCity((await fetchPlan()).PLAN), cols = sunny?.nav ?? plan!, id = q.get('quest'), test = id ? testSave(id) : null, nav = sunny?.nav ?? CityNav.all(plan!);
-  const keeper = id || q.get('bot') === '1' ? null : new Keeper();
+  const sunny = q.get('old') === '1' ? null : q.get('stack') === '1' ? await openStack() : await openSunny(), hand = sunny?.city ?? null, plan = sunny ? null : groundOfCity((await fetchPlan()).PLAN), cols = sunny?.nav ?? plan!, id = q.get('quest'), test = id ? testSave(id) : null, nav = sunny?.nav ?? CityNav.all(plan!);
+  const keeper = id || q.get('bot') === '1' ? null : new Keeper(undefined, hand?.stack ? 'nine-dragon.v2.dead-drop' : undefined);
   if (q.get('new') === '1') {
     keeper?.forget();
     // (so that coming back to this page goes on with the game, and does not throw it away again)

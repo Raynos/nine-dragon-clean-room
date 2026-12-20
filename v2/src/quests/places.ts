@@ -78,4 +78,4 @@ export const PLACES = {
   'dragon-vein:bath-wheel': 'dragon-vein/trunk-street@0.9', // the wheel on the split pipe, round the corner
 } as const;
 
-export type Where = keyof typeof PLACES;
+export type Where = keyof typeof PLACES | `${import('../ground/atlas').StreetId}:${string}`;

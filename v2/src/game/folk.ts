@@ -25,7 +25,7 @@ export class Folk {
   readonly bodies: Body[];
   private readonly to = new Map<PersonId, { at: string; way: Way[] | null; waited?: number; /** where they belong, while they stand aside */ home?: Vec }>();
   constructor(private readonly log: QuestLog, private readonly nav: Nav) {
-    this.bodies = PEOPLE.map((person) => {
+    this.bodies = log.people.map((person) => {
       const at = log.stands(person.id);
       this.to.set(person.id, { at, way: null });
       return { person, pos: this.spot(person.id, at), facing: 0, walking: false };
@@ -38,7 +38,7 @@ export class Folk {
   /** their own spot at a place: two people there stand beside each other, not in each other */
   private spot(id: PersonId, at: string): Vec {
     if (!known(at)) return { x: 0, y: -5000, z: 0 }; // (a District that is not built yet: they are nowhere)
-    const c = groundOf(at, this.nav), n = PEOPLE.findIndex((p) => p.id === id);
+    const c = groundOf(at, this.nav), n = this.log.people.findIndex((p) => p.id === id);
     for (let r = 1.2; r < 3; r += 0.6) for (let i = 0; i < 8; i++) {
       const a = (n * 2.4 + i * 0.8), p = this.nav.nearest({ x: c.x + Math.sin(a) * r, y: c.y, z: c.z + Math.cos(a) * r }, 0.4);
       if (p && this.nav.lineClear(c, p)) return p;

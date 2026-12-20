@@ -31,7 +31,7 @@ const FOOT = { x: -7.5, z: -2 };
 /** where the place has the scene's stairs: their foot, and the bearing they go up on */
 function stage(id: string): typeof OLD {
   const hand = handCity();
-  if (!hand) return OLD;
+  if (!hand || hand.stack) return OLD;
   const st = hand.stage(id);
   if (!st) throw new Error(`no stage in the hand-built city for ${id}`);
   const yaw = Math.PI - (st.up * Math.PI) / 180, s = Math.sin(yaw), k = Math.cos(yaw), [x, y, z] = st.foot;
@@ -117,7 +117,7 @@ const SQUARE: Pick<SceneData, 'moves' | 'turns' | 'looks' | 'gestures' | 'shots'
 /** the first scene as the city it is played in has it */
 export function dontGo(): SceneData {
   const origin = stage('dont-go-up-there');
-  if (!handCity()) return { ...DONT_GO_SCENE, origin, climbs: 0 };
+  if (!handCity() || handCity()?.stack) return { ...DONT_GO_SCENE, origin, climbs: 0 };
   const { at, ...staged } = SQUARE;
   return { ...DONT_GO_SCENE, origin, climbs: 4.5, ...staged, cast: Object.fromEntries(Object.entries(DONT_GO_SCENE.cast).map(([who, c]) => [who, { ...c, ...at[who] }])) };
 }
@@ -148,7 +148,7 @@ export class CityScenes {
     this.bodies = new Bodies(s.scene, floor);
     for (const [name, who] of Object.entries(WHO)) { const r = CAST[name], tier = s.phone ? 'heroPhone' : 'hero'; this.bodies.add(who, create(r.params, r.seed, tier, { outfit: r.outfit, head: headFor({ ...r, tier }) })); }
     const asked = game.log.live().some((l) => l.step.goal.do === 'scene' && l.step.goal.id === 'dont-go-up-there') || !game.log.save.done.length;
-    if (asked) { this.player.prime([this.data]); if (game.log.save.on['covered-road'] < 3) this.stand(0); }
+    if (asked && !handCity()?.stack) { this.player.prime([this.data]); if (game.log.save.on['covered-road'] < 3) this.stand(0); }
     game.playScene = (id) => {
       if (id !== 'dont-go-up-there') return false;
       const no = this.player.play(this.data, true);

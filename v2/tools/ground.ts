@@ -8,12 +8,12 @@ import { runnerImport, type Plugin } from 'vite';
 const V2 = resolve(import.meta.dirname, '..'), KEEP = join(V2, '.vite/ground');
 const files = (dir: string): string[] => readdirSync(join(V2, dir), { withFileTypes: true, recursive: true }).filter((f) => f.isFile() && f.name.endsWith('.ts')).map((f) => join(f.parentPath, f.name)).sort();
 
-const FILES = { 'sunny.nav': 'bakeSunny', 'sunny.day': 'bakeShade' } as const;
+const FILES = { 'stack.nav': 'bakeStack', 'sunny.nav': 'bakeSunny', 'sunny.day': 'bakeShade' } as const;
 type Name = keyof typeof FILES;
 
 export async function groundFile(name: Name): Promise<Buffer> {
   const h = createHash('sha256');
-  for (const f of [...files('src/places'), ...files('src/ground'), join(V2, 'src/metrics.ts'), join(V2, 'src/core/physics.ts'), join(V2, '../docs/v2/city-plan.json')]) h.update(readFileSync(f));
+  for (const f of [...files('src/places'), ...files('src/ground'), join(V2, 'src/look/street-plan.ts'), join(V2, '../docs/v2/stack-plan.data.mjs'), join(V2, '../docs/v2/stack-plan.slice.mjs'), join(V2, 'src/metrics.ts'), join(V2, 'src/core/physics.ts'), join(V2, '../docs/v2/city-plan.json')]) h.update(readFileSync(f));
   const kept = join(KEEP, `${h.digest('hex').slice(0, 16)}-${name}`);
   if (existsSync(kept)) return readFileSync(kept);
   const { module } = await runnerImport<Record<(typeof FILES)[Name], () => Promise<ArrayBuffer>>>(join(V2, 'src/ground/sunny-bake.ts'), { configFile: false, root: V2, logLevel: 'error' });
@@ -23,7 +23,7 @@ export async function groundFile(name: Name): Promise<Buffer> {
   return out;
 }
 
-const ID = /^virtual:(sunny\.(?:nav|day))$/;
+const ID = /^virtual:(stack\.nav|sunny\.(?:nav|day))$/;
 /** `import url from 'virtual:sunny.nav'`: named after what is in it, so that no page is given an older city's file */
 export function ground(): Plugin {
   let serve = false;

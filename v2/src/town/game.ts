@@ -33,6 +33,8 @@ const PERSON = 1.7, GOAL = 2.2, SCENE = 8;
 
 /** Who they are, where the street may not choose: 0 man to 1 woman, years, and the height of a child. quests/lines.ts says how they sound */
 const WHO: Readonly<Record<string, { sex: number; age: number; height?: number }>> = {
+  shan: { sex: 0, age: 27 }, qiao: { sex: 0, age: 52 }, mei: { sex: 1, age: 42 },
+  guard: { sex: 0, age: 31 }, diver: { sex: 1, age: 34 }, tenant: { sex: 1, age: 65 },
   seven: { sex: 1, age: 64 }, pang: { sex: 0, age: 55 }, yee: { sex: 0, age: 74 }, ho: { sex: 0, age: 54 }, chow: { sex: 0, age: 45 }, ma: { sex: 1, age: 55 },
   porter: { sex: 0, age: 63 }, onlooker: { sex: 1, age: 56 },
   lau: { sex: 0, age: 78 }, mrs: { sex: 1, age: 74 }, ping: { sex: 1, age: 33 }, guo: { sex: 0, age: 64 }, fei: { sex: 0, age: 65 }, bo: { sex: 0, age: 56 }, jun: { sex: 0, age: 48 },

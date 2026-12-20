@@ -61,6 +61,12 @@ function definition(district: District): PlaceDef {
     spots[id + ':platform'] = stop.wait;
     spots[id + ':station'] ??= stop.wait;
   }
+  if (district === 'square') {
+    spots[id + ':seven'] = [-75.5, SQUARE_Y, -31.4];
+    spots[id + ':tables'] = [-26, SQUARE_Y, -60];
+    spots[id + ':back-door'] = [-17, SQUARE_Y, -62];
+    spots[id + ':escape'] = [-19, SQUARE_Y + 12, -58];
+  }
   const build = (): Build => {
     const b = new Build();
     for (const f of fs) lay(b, f);
@@ -75,7 +81,7 @@ function definition(district: District): PlaceDef {
   return { id, name, zh, box: bounds(fs), build, spawn: { at, yaw: 90 }, spots, ...roadsAndCourts(fs) };
 }
 export class StackCity extends HandCity {
-  readonly stack = true;
+  override readonly stack = true;
   constructor() { super(ORDER.map(definition)); }
   override streetAt(p: Vec): string | null {
     const f = floorNear(p, 2.5);

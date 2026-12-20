@@ -43,6 +43,9 @@ import { cast, street } from '../town/game';
 import { orders } from '../town/tailoring';
 import { plans, settlers } from '../town/plans';
 import groundFile from 'virtual:sunny.nav';
+import stackFile from 'virtual:stack.nav';
+import { StackCity } from '../ground/stack';
+import { stackRail } from '../ground/stack-rail';
 import { Town } from '../town/town';
 import { cellOf } from '../core/space';
 import { CityLook } from './look';
@@ -95,14 +98,15 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   cover.step('plan');
   // (the hand-built city says itself who lives in it: town/spots.ts)
   const peopled = !still && q.get('town') !== '0';
-  const who = () => (hand ? settlers(groundFile) : plans());
+  const stack = hand instanceof StackCity ? hand : null;
+  const who = () => (stack ? settlers(stackFile, true) : hand ? settlers(groundFile) : plans());
   if (peopled) { void who(); orders(tier.name); } // the street's people are worked out, and made, while the city loads
   if (begin) game.gang(tier.name); // (and the gang's, after them)
   const was0 = hand ? null : await fetchPlan(), PLAN = was0?.PLAN;
   const spawn = begin?.spawn ?? startAt(q.get('at') ?? 'dragon-gate-square', PLAN!), name = q.get('story') ?? 'netsUp';
   const story = (was0 && name in was0.STORY ? name : 'netsUp') as keyof typeof STORY;
   const geo = { solids: [], anchors: [], updrafts: [], labels: [], spawn };
-  const place = new Place(phys), old = hand ? null : new CitySource(story), source: CellSource = hand ?? old!, rides = new Rides(phys, hand ? openRides(hand.places) : rideSpecs(PLAN!));
+  const place = new Place(phys), old = hand ? null : new CitySource(story), source: CellSource = hand ?? old!, rides = new Rides(phys, stack ? [stackRail()] : hand ? openRides(hand.places) : rideSpecs(PLAN!));
   if (was0) for (const id of shutRides(was0.PLAN, was0.STORY[story])) rides.get(id).setShut(true);
   const view = new View(renderer, tier, geo, rides), look = old && new CityLook(view.scene, old);
   // ?dress=1: the look kit (look/city.ts) dresses cells as they stream, beside the grey mesh
@@ -114,9 +118,9 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   view.scene.fog = new THREE.Fog(0x8796a1, 50, 260);
   // the Sunny City stands whole from the first frame: nothing of it streams in
   // (?plain=1: in plain shades, ground/day.ts; else in the look's materials and light, look/placed.ts, further down)
-  const plain = hand && q.get('plain') === '1' ? new PlainDay(view, tier, hand, begin!.shade!, (p) => { const t = phys.cast(p.x, p.y + 0.5, p.z, 0, -1, 0, 30)?.t; return t === undefined ? null : p.y + 0.5 - t; }) : null;
+  const plain = hand && !stack && q.get('plain') === '1' ? new PlainDay(view, tier, hand, begin!.shade!, (p) => { const t = phys.cast(p.x, p.y + 0.5, p.z, 0, -1, 0, 30)?.t; return t === undefined ? null : p.y + 0.5 - t; }) : null;
   const hero = new Mover(place, spawn), rescue = new Rescue(hero, () => spawn), cam = new SpringCamera(phys), input = new Input(canvas);
-  cam.yaw = (-Number(q.get('yaw') ?? 0) * Math.PI) / 180;
+  cam.yaw = (-Number(q.get('yaw') ?? (stack ? 90 : 0)) * Math.PI) / 180;
   cam.pitch = (Number(q.get('pitch') ?? -4) * Math.PI) / 180;
   const drawTouch = touchControls(input, !still && (matchMedia('(pointer: coarse)').matches || q.get('touch') === '1'));
   if (still) tag.style.display = 'none';
@@ -131,7 +135,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const look2 = old && (q.get('dress') === '1' || (begin && q.get('dress') !== '0')) ? await (await import('../look/city')).CityDress.create({ renderer, view, tier, source: old, at: spawn, cam, hero, yawGiven: q.has('yaw') || !!begin, done: (part) => cover.step('dress', part) }) : null;
   dressed = look2;
   // the Sunny City dressed whole, before the title lifts: every District built by hand, and the blocks of the rest round them
-  const day = plain ?? (hand ? await (await import('../look/placed')).PlaceLook.create({ renderer, view, tier, builds: [...hand.builds.values()], far: massing(new Set(hand.places.map((p) => p.id))), at: spawn, done: (part) => cover.step('dress', part) }) : null);
+  const day = plain ?? (hand ? await (await import('../look/placed')).PlaceLook.create({ renderer, view, tier, builds: stack ? stack.drawBuilds() : [...hand.builds.values()], far: stack ? undefined : massing(new Set(hand.places.map((p) => p.id))), at: spawn, done: (part) => cover.step('dress', part) }) : null);
   cover.step('dress');
   const where = PLAN ? new CityQuery(PLAN) : null, size = () => `${canvas.width}x${canvas.height}`;
   const draws = () => { const r = renderer.info.render; return `${r.drawCalls} draws, ${(r.triangles / 1000).toFixed(0)}k triangles`; };

@@ -1,5 +1,6 @@
 // The game round the fight: the first slice from a fresh start to its last scene. No renderer and no page: the
 // tests and the bot play exactly this. The page (play.ts) feeds it the buttons, draws what it says, and saves it.
+import { CAST } from '../chapter/campaign';
 import type { Look, Mover } from '../actors/mover';
 import { oldPlan } from '../city/held';
 import type { Station } from '../city/types';
@@ -148,7 +149,7 @@ export class Game {
     const cols = 'plan' in s.cols ? s.cols : null;
     this.nav = cols ? CityNav.all(cols) : (s.cols as Nav);
     this.progress = new Progress(this.save.progress);
-    this.log = new QuestLog(built(), this.save.quests);
+    this.log = new QuestLog(built(), this.save.quests, handCity()?.stack ? CAST : PEOPLE);
     this.camps = [{ ...this.save.spot, at: { ...this.save.spot.at } }];
     this.street = this.save.spot.on;
     this.rescue = new Rescue(s.hero, () => this.camps[this.camps.length - 1].at);

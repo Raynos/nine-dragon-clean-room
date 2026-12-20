@@ -1,0 +1,99 @@
+import { DISTRICTS, ORDER, legs, onFloor, point, world, type District } from '../ground/atlas';
+import { STREET } from '../ground/stack';
+import { PLATFORMS } from '../ground/stack-rail';
+import type { At, LifeSpot, LifeWay, PlaceLife } from './spots';
+
+type Stop = readonly [floor: string, u: number, v: number, who: LifeSpot['who'], doing: LifeSpot['doing'], yaw: number];
+// These are individuals with a home and two visits, rather than a population
+// rolled at the edge of the view. settle() routes each trip over the baked grid.
+const RESIDENTS: Record<District, readonly Stop[]> = {
+  square: [
+    ['S2', .26, .45, 'granny', 'talk', 0], ['S2', .26, .49, 'old man', 'talk', Math.PI],
+    ['S2', .83, .84, 'porter', 'stand', -1.8], ['S2', .05, .74, 'girl', 'stand', 1],
+    ['S2', .71, .78, 'man', 'sit', -1.2], ['S3', .65, .5, 'girl', 'stand', .4],
+    ['S4', .39, .7, 'auntie', 'stand', -1.8], ['S4', .75, .23, 'man', 'stand', 2.3],
+    ['S-hall', .17, .65, 'porter', 'sit', 1.5], ['S-hall', .21, .65, 'man', 'sit', -1.5],
+    ['S-hall', .88, .2, 'auntie', 'cook', -1.2], ['S-y', .31, .28, 'old man', 'sit', 0],
+    ['S-k', .72, .45, 'man', 'lean', .2], ['S5', .55, .77, 'porter', 'stand', 1],
+  ],
+  station: [
+    ['T2', .21, .3, 'man', 'stand', 1], ['T2', .5, .68, 'porter', 'stand', -1.5],
+    ['T4', .33, .8, 'girl', 'stand', 3], ['T4', .51, .62, 'auntie', 'stand', 3],
+    ['T4', .83, .8, 'old man', 'sit', 3], ['T-hall', .7, .5, 'porter', 'stand', 1],
+  ],
+  market: [
+    ['K1', .18, .2, 'man', 'stand', .4], ['K3', .42, .7, 'auntie', 'cook', 1.8],
+    ['K3', .3, .52, 'girl', 'stand', .5], ['K3', .33, .59, 'granny', 'stand', 3],
+    ['K-y', .2, .2, 'old man', 'sit', 0], ['K-y', .7, .5, 'porter', 'stand', 1],
+  ],
+  steps: [
+    ['E1', .2, .6, 'man', 'stand', 1], ['E3', .2, .5, 'old man', 'sit', -1.7],
+    ['E3', .6, .66, 'auntie', 'stand', -1], ['E3', .7, .6, 'man', 'stand', 1],
+    ['E5', .51, .48, 'porter', 'stand', 2], ['E-hall', .31, .55, 'girl', 'sell', .8],
+  ],
+  ward: [
+    ['W2', .4, .22, 'man', 'sit', 0], ['W2', .8, .72, 'old man', 'stand', -1.2],
+    ['W3', .15, .31, 'girl', 'stand', 1], ['W3', .64, .74, 'porter', 'stand', 1.5],
+    ['W-y', .6, .42, 'auntie', 'cook', 2], ['W-y', .25, .58, 'man', 'stand', -1],
+  ],
+  vein: [
+    ['V2', .18, .46, 'man', 'stand', 1], ['V2', .32, .5, 'old man', 'sit', 0],
+    ['V2', .48, .63, 'auntie', 'stand', 2], ['V2', .78, .6, 'girl', 'stand', -1.5],
+    ['V3', .22, .55, 'porter', 'stand', .3], ['V3', .68, .5, 'porter', 'stand', 1],
+  ],
+};
+const floor = (id: string, x: number, z: number) => onFloor(legs(id)[0], x, z);
+const line = (a: At, b: At): At[] => {
+  const n = Math.max(1, Math.ceil(Math.hypot(a[0] - b[0], a[2] - b[2]) / 6));
+  return Array.from({ length: n + 1 }, (_, i) => a.map((j, k) => j + (b[k] - j) * i / n) as unknown as At);
+};
+function lives(d: District): PlaceLife {
+  const place = DISTRICTS[d].id, spots: LifeSpot[] = [], ways: LifeWay[] = [];
+  function stop(id: string, at: At, doing: LifeSpot['doing'], facing: number, extras: Partial<LifeSpot> = {}) {
+    spots.push({ id: place + '/' + id, at, doing, facing, dry: true, on: doing === 'sit' ? 'stool' : undefined, ...extras });
+  }
+  function lane(name: string, who: LifeWay['who'], people: number, a: At, b: At) {
+    ways.push({ id: place + '/' + name, who, people, points: line(a, b), loop: false });
+  }
+  for (const [i, [f, x, z, who, doing, yaw]] of RESIDENTS[d].entries()) {
+    stop('resident-' + i, floor(f, x, z), doing, yaw, { who, group: f + '-' + Math.floor(i / 2) });
+  }
+  const p = PLATFORMS.find((a) => a.district === d);
+  if (p) {
+    for (const i of [-1, 1]) {
+      const [x, y, z] = p.wait;
+      stop('rail-' + i, [x + p.sideZ * i * 8, y, z + p.sideX * i * 8], 'buy', Math.atan2(-p.sideX, -p.sideZ));
+    }
+  }
+  for (const k of ['board', 'shop']) stop(k + '-visit', point(d + '-' + k).at, 'buy', 0);
+  if (d === 'square') {
+    for (const s of STREET.shops) {
+      const { operator: o } = s;
+      if (s.id !== 'mei') stop(s.id, [o.x, o.y, o.z], ['tea', 'noodles'].includes(s.id) ? 'cook' : 'sell', s.yaw,
+        { who: s.id === 'tea' ? 'granny' : s.id === 'laundry' ? 'girl' : 'man', group: s.id });
+      stop(s.id + '-queue', [s.x, s.y, s.z], 'buy', s.yaw + Math.PI, { group: s.id });
+    }
+    for (const [i, [x, z]] of [[-107, -30], [-100.5, -31], [-94, -25.4], [-85, -31], [-82, -26], [-79, -25], [-73, -31], [-65, -26], [-60, -31], [-55, -26]].entries()) {
+      stop('alley-' + i, world([x, 0, z]), 'stand', z > -28 ? Math.PI : 0, { who: i % 3 === 0 ? 'porter' : i % 2 ? 'girl' : 'old man' });
+    }
+    lane('lunch', 'strollers', 12, world([-108, 0, -28.8]), world([-43, 0, -28.8]));
+    lane('parcel', 'porters', 5, world([-105, 0, -27.2]), world([-35, 0, -27.2]));
+    lane('temple-road', 'strollers', 8, world([-40, 0, -15]), world([37, 0, -15]));
+    lane('gallery', 'strollers', 5, world([-47, 5, -45]), world([-5, 5, -45]));
+    stop('temple', world([-6, 0, -28]), 'bow', 1.57);
+    stop('clock', world([23, 0, -23]), 'buy', Math.PI);
+    stop('kitchen', world([-16, 0, -58]), 'buy', 1.2);
+    stop('gallery-buyer', world([-32, 5, -45]), 'buy', Math.PI);
+    return { place, spots, ways, birds: [{ id: 'pigeon-loft', at: world([-79, 14, -29]), wide: 2.5, many: 13 }],
+      kites: [{ id: 'square-swallow', kind: 'blue swallow', hand: world([53, 13.3, -54]), up: world([30, 42, -64]), who: 'girl' }] };
+  }
+  for (const f of [...new Set(RESIDENTS[d].map(([k]) => k))]) {
+    const [x0, x1, z0, z1] = legs(f)[0].floor, x = x1 - x0 > z1 - z0;
+    const to = (k: number) => floor(f, x ? k : .38, x ? .38 : k);
+    lane(f, 'strollers', Math.max(3, Math.round(Math.max(x1 - x0, z1 - z0) / 6)), to(.12), to(.88));
+    stop(f + '-stand', floor(f, .24, .71), 'buy', Math.PI);
+    stop(f + '-chat', floor(f, .75, .29), 'buy', 0);
+  }
+  return { place, spots, ways };
+}
+export const stackLives = (): PlaceLife[] => ORDER.map(lives);

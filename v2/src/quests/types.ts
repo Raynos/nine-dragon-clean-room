@@ -8,10 +8,10 @@ import type { SideLineId } from './side-lines';
 import type { LineId } from '../audio/voices/lines';
 
 /** a quest's own line, or one a cutscene already has */
-export type LineRef = QuestLineId | SideLineId | LineId;
+export type LineRef = QuestLineId | SideLineId | LineId | import('../chapter/dialogue').ChapterLine;
 /** the things a courier can be given to carry */
 export type Item = 'crowbar' | 'lantern' | 'kitten' | 'dumplings' | 'shoes';
-export type SceneId = 'arrival' | 'dont-go-up-there' | 'plumb-line' | 'lift-sticks';
+export type SceneId = 'arrival' | 'dont-go-up-there' | 'plumb-line' | 'lift-sticks' | 'the-table';
 export type Move = 'hook' | 'dodge' | 'double jump' | 'sprint' | 'glide' | 'climb' | 'drop' | 'ride';
 
 /** one thing the Courier may answer, and what comes of it */
