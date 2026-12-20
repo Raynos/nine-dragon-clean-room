@@ -4,7 +4,7 @@ import * as THREE from 'three/webgpu';
 import type { Vec } from '../core/hook';
 import { SQUARE_Y } from '../ground/atlas';
 import { Geo, S, V3, xform } from '../look/geo';
-import { abs, attribute, float, fract, min, mix, normalWorldGeometry, positionGeometry, sin, sqrt, step, uniform, vec3 } from '../look/tsl';
+import { abs, attribute, float, fract, length, min, mix, normalWorldGeometry, positionGeometry, sin, smoothstep, sqrt, step, uniform, vec3 } from '../look/tsl';
 import { BOATS, GLASS, TANKS } from '../places/stack/market';
 import { BOTH, JADE, LINEN, STEEL, workshopMetal } from './hoist';
 import { legends } from './plates';
@@ -91,6 +91,37 @@ function schools(phone: boolean, clock: ReturnType<typeof lights>) {
   return new THREE.Mesh(geo, m);
 }
 
+// A tap redirects the return stream onto the camera beside that tank.
+// Seed the drops on the nozzle, with a short rising jet and wider splash
+// as the water hits the glass. Both pumps share one transparent draw.
+function spray(phone: boolean, clock: ReturnType<typeof lights>) {
+  const g = new Geo();
+  for (const { bit, yaw, panel: [x, y, z] } of TANKS) {
+    g.at(x, y + 0.743, z, yaw).surf(bit === 1 ? S.rubber : S.gold);
+    for (let i = 0; i < (phone ? 62 : 129); i++) {
+      const r = i % 4 ? 0.017 : 0.077;
+      g.color(rand(i + 6), rand(i * 3), rand(i + 88)).grid(1, 1, (u, v, out) =>
+        out.set(0.746 + (u - 0.5) * r, (v - 0.5) * r, 0.132), 1, 1, true);
+    }
+    g.pop();
+  }
+  const geo = g.build(), m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false });
+  geo.boundingSphere!.radius += 2;
+  const seed = attribute('aCol', 'vec4'), f = attribute('aFace', 'vec4');
+  const t = fract(clock.t.mul(1.731).add(seed.r)), u = smoothstep(0.39, 0.83, t);
+  const side = step(12, seed.w), d = float(1).sub(side.mul(2));
+  const on = float(1).sub(mix(clock.a, clock.b, side)), spread = u.mul(0.72).add(t.mul(0.24));
+  const ripple = seed.g.sub(0.5).mul(spread);
+  m.positionNode = positionGeometry.add(vec3(t.mul(d).mul(1.219).add(ripple),
+    t.mul(float(1.718).sub(t.mul(1.531))).add(seed.b.sub(0.5).mul(spread)),
+    d.mul(t.mul(0.221).add(ripple))));
+  m.colorNode = vec3(0.52, 1.186, 1.617);
+  m.opacityNode = on.mul(float(1).sub(smoothstep(0.1, 0.5, length(f.xy.sub(0.5)))))
+    .mul(float(0.86).sub(t.mul(0.617)));
+  m.name = 'Aquarium spray';
+  return new THREE.Mesh(geo, m);
+}
+
 function aquarium(g: Geo, lit: Geo, phone: boolean) {
   for (const [i, [x, y, z, w, d, bit]] of GLASS.entries()) {
     const yaw = d === 1 ? 0 : PI;
@@ -129,6 +160,12 @@ function aquarium(g: Geo, lit: Geo, phone: boolean) {
       g.hex(BRASS).box(0.988, 0.851, 0.089, 0, plate[1] - y, 0.759);
       g.hex(NIGHT).box(0.907, 0.771, 0.029, 0, plate[1] - y, 0.789);
       for (const side of BOTH) g.hex(STEEL).box(0.047, 2.079, 0.078, side * 0.409, 1.943, 0.654);
+      g.hex(BRASS).tube([V3(0.432, 1.573, 0.829), V3(0.667, 1.573, 0.885),
+        V3(0.667, 2.131, 0.947), V3(0.746, 2.187, 0.982)], 0.041, 8, true);
+      g.hex(STEEL).box(0.131, 0.518, 0.263, 1.524, 2.887, 0.789);
+      g.hex(LINEN).box(0.471, 0.368, 0.519, 1.524, 2.641, 0.948);
+      g.hex(INK).cyl(0.143, 0.148, 0.132, 12, 1.524, 2.641, 1.101, 'z');
+      lit.surf(surface).color(3.16, 0.196, 0.047).sphere(0.065, 1.524, 2.641, 1.219, 7, 4);
     }
     if (i % 2) ivy(g, -w * 0.34, 3.37, 0.763, 1.04, 1.28, phone);
     g.pop(); lit.pop();
@@ -195,6 +232,7 @@ export class Market {
   readonly group = new THREE.Group();
   private readonly lamp = lights();
   private readonly school: THREE.Mesh;
+  private readonly jets: THREE.Mesh;
   private readonly sections: THREE.Mesh[] = [];
   private readonly local = new THREE.Vector3();
   constructor(scene: THREE.Scene, private phone: boolean) {
@@ -209,7 +247,8 @@ export class Market {
       this.group.add(mesh);
     }
     this.school = schools(phone, this.lamp);
-    this.group.add(new THREE.Mesh(lit.build(), this.lamp.m), this.school);
+    this.jets = spray(phone, this.lamp);
+    this.group.add(new THREE.Mesh(lit.build(), this.lamp.m), this.school, this.jets);
     legends(this.group, [
       ...BOATS.map((x, i) => [
         i % 2 ? '海鮮' : '鮮魚', i % 2 ? 'Seafood' : 'Fresh catch', x, 0.656 - (x + 20) * 0.2, x < -40 ? 59.625 : 52.375, 2.831, x < -40 ? PI : 0, i % 2 ? 'ink' : 'jade',
@@ -233,6 +272,7 @@ export class Market {
     }, false);
     if (!this.group.visible) return;
     this.school.visible = Math.hypot(eye.x + 46, eye.y - SQUARE_Y - 4, eye.z - 56) < (this.phone ? 34 : 48);
+    this.jets.visible = blinds !== 0 && this.school.visible;
     this.lamp.t.value = seconds;
     this.lamp.open.value = rescued ? 1 : 0;
     this.lamp.a.value = blinds & 1 ? 0 : 1;
