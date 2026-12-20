@@ -92,6 +92,9 @@ const STREET = 0.5;
 const DOWN = 2.4;
 /** an honest place to get up: this far from any den (m), and no further than this from where they fell */
 const CALM = 8, WAKE = 60;
+/** Allow a save by the rooftop radio while the optional challengers sleep.
+ * Keep clear of their ring. Defeat still checks the full 8 m on every camp. */
+const WALK_PAST = 3;
 const QUIET: FightControls = { move: { x: 0, y: 0 }, isHeld: () => false, heldFor: () => 0, consume: () => false };
 /** where the blade is honed */
 export const STALL = 'west-market:smith';
@@ -440,7 +443,7 @@ export class Game {
     if (!on || !known(on)) return;
     this.street = on;
     const safe = this.rescue.lastSafe;
-    if (!safe || this.fight.fighting || Math.hypot(safe.x - h.x, safe.y - h.y, safe.z - h.z) > 12 || this.fight.dens.inside(safe, CALM)) return;
+    if (!safe || this.fight.fighting || Math.hypot(safe.x - h.x, safe.y - h.y, safe.z - h.z) > 12 || this.fight.dens.inside(safe, CALM, WALK_PAST)) return;
     const last = this.camps[this.camps.length - 1];
     if (Math.hypot(last.at.x - safe.x, last.at.y - safe.y, last.at.z - safe.z) < 6) return;
     this.camps.push({ at: { ...safe }, on });

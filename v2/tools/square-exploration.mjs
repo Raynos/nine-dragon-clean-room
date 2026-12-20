@@ -1,7 +1,8 @@
 // PLAYWRIGHT_MODULE=/path/to/playwright node v2/tools/square-exploration.mjs <production URL> <report.json> [--walk-skip] [--opening-only | --table-only | roof-save.json]
 // Set SQUARE_SAVE to export the real in-browser rooftop checkpoint from a fresh visit.
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { createRequire } from 'node:module';
 import { setTimeout as sleep } from 'node:timers/promises';
 
@@ -11,6 +12,12 @@ const shortcut = options.includes('--walk-skip');
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE ?? 'playwright');
 const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--enable-unsafe-webgpu'] });
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+const images = process.env.SQUARE_IMAGES;
+async function capture(step) {
+  if (!images) return;
+  mkdirSync(images, { recursive: true });
+  await page.screenshot({ path: join(images, step + '.jpg'), quality: 93 });
+}
 page.setDefaultTimeout(25_000);
 const address = new URL(url), key = 'nine-dragon.v2.dead-drop';
 for (const [k, v] of Object.entries({ city: 1, stack: 1, tier: 'desktop', dev: 0 })) address.searchParams.set(k, v);
@@ -54,7 +61,8 @@ async function resumeRoof() {
   await page.getByRole('button', { name: /^Continue/ }).first().click({ timeout: 90_000 });
   await page.waitForFunction(() => window.__city?.play?.game.time > .4 && window.__city.hero.grounded);
   data.restored = await state();
-  assert(data.restored.pos.y > (restore ? 263.8 : 263) && data.restored.radio && data.restored.day);
+  await capture('rooftop-continue');
+  assert(data.restored.pos.y > 263.8 && data.restored.radio && data.restored.day);
   assert.equal(data.restored.quest, 'Meet Qiao at the noodle house');
   assert(!data.restored.shot);
   assert(Math.hypot(data.restored.shan.x - data.restored.pos.x, data.restored.shan.y - data.restored.pos.y, data.restored.shan.z - data.restored.pos.z) < 2.6, 'Shan is with the player on Continue');
@@ -91,6 +99,7 @@ async function quietDetour() {
     });
     if (next === 'done') break;
     await page.waitForFunction(() => window.__city.play.game.box?.age > .3);
+    if (i === 0 || next === 'choice') await capture(next === 'choice' ? 'plans' : 'talk');
     await page.keyboard.press('KeyE');
     await sleep(45);
   }
@@ -113,11 +122,13 @@ async function quietDetour() {
     assert(current !== value, 'Tuning changed with a real button press');
     value = current;
   }
+  await capture('tune');
   await page.getByRole('button', { name: 'Record', exact: true }).click();
   await page.waitForFunction(() => window.__city.play.game.log.flag('radio-square'));
   data.recorded = await state();
   await page.waitForFunction(() => window.__city.play.game.saying?.id === 'shan.radio2', undefined, { timeout: 45_000 });
   data.reply = await state();
+  await capture('reply');
   data.lines = await page.evaluate(() => window.__quietLines);
   const tape = data.lines.indexOf('radio.square');
   assert(tape !== -1);
@@ -127,8 +138,8 @@ async function quietDetour() {
   assert(data.replyAssets.some(asset => asset.status === 200 && asset.path.endsWith('.m4a')), 'Shan’s delivered voice take was loaded');
   // Walk another stretch of the deck so the rescue marker behind the player also moves onto it.
   const ledge = { x: -89, z: -26 };
-  await drive(s => s.safe.y > 263 || Math.hypot(ledge.x - s.pos.x, ledge.z - s.pos.z) < .6 ? null : ledge, 10, 'leave a safe step near the roof');
-  await page.waitForFunction(() => window.__city.play.game.save.spot.at.y > 263);
+  await drive(s => s.safe.y > 263.8 || Math.hypot(ledge.x - s.pos.x, ledge.z - s.pos.z) < .6 ? null : ledge, 10, 'leave a safe step on the roof');
+  await page.waitForFunction(() => window.__city.play.game.save.spot.at.y > 263.8);
   data.traffic = await page.evaluate(() => window.__quietTraffic);
   await page.reload();
   await resumeRoof();

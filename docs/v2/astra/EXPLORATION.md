@@ -8,7 +8,15 @@ The Square tests cover the alternative answer to Shan, the Switch House before l
 
 Shan now gives way to actual moving residents on the same level. The pause lasts up to 0.62 seconds and leaves the Courier free to move. Chrome observed him pause for 0.617 seconds as a resident crossed the direct lunch route. The Courier still reached Qiao at 15.15 seconds of game time. The controller tests drive the Courier through street and roof crossings while Shan waits and catches up. Continuing from the original recorded rooftop save put Shan 0.81 m away and made Talk to Shan immediately available.
 
+## Saving beside the loft
+
+One run reached the radio at 264 m and walked another eight metres without saving the roof. The last camp was still on the stair at 262.70 m. The loft challenge was asleep but its eight-metre recovery buffer included the receiver. Peaceful travel now keeps three metres clear of the boundary of a dormant, opt-in fight. Active and hostile camps keep eight metres. Defeat always uses the larger distance.
+
+The repeat run with the fishing choice restored the Courier at 264.03 m and Shan 0.84 m away. The browser check now requires the full roof elevation. The regression also checks that a defeat there still places you outside the larger buffer. The feeder repair in the same district now counts complete input ticks, so a 0.6-second hold succeeds after the 36th interval even following a load.
+
 ## Reproduce
+
+Set `SQUARE_IMAGES` to a directory to keep five screenshots of the choice, tuning, reply and return alongside the run report. This uses normal dialogue, keyboard input and the saved rooftop position.
 
 Serve a local production build, then run the Chrome probe with the full reveal. Add `--walk-skip` to skip it while keeping the same quiet detour. Add `--opening-only` to measure input without the detour, or `--table-only` to walk directly to Qiao and open the lunch conversation. The report records timings, spoken line IDs, the reply’s voice request, observed traffic pauses and the restored checkpoint. Set `SQUARE_SAVE` to export the real save. Pass a recorded Pigeon Roofs save as the last argument to check Continue alone.
 

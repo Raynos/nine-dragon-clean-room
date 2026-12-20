@@ -4,10 +4,35 @@ import { describe, expect, it } from 'vitest';
 import * as scripts from '../../src/chapter/script';
 import { CHAPTER_LINES } from '../../src/chapter/dialogue';
 import { streetLog } from '../../src/chapter/ledger';
-import { read, write } from '../../src/game/save';
+import { read, settleIn, write } from '../../src/game/save';
 import { walk } from './walk';
 
 type Run = Awaited<ReturnType<typeof walk>>;
+it('keeps the roof on Continue when a quiet detour passes the unchallenged loft', async () => {
+  const { game, hero, hand, look, tick, nav } = await walk('continue past the loft');
+  hero.teleport({x:-88.47, y:264.08, z:-34.36});
+  tick(30);
+  look.yaw = Math.PI;
+  hand.move.y = 1;
+  tick(90);
+  hand.move.y = 0;
+  tick(100);
+  const saved = read(write(game.kept()));
+  if (!saved || saved === 'newer') throw new Error('Lost the rooftop save');
+  const spot = settleIn(saved, nav);
+  expect(spot.y).toBeCloseTo(264, 0);
+  expect(game.fight.dens.inside(spot, 3)).toBe(false);
+  expect(game.fight.dens.inside(spot, 8)).toBe(true);
+  expect(game.fight.fighting).toBe(false);
+  expect(game.fight.dens.inside(game.wakeAt(spot), 8)).toBe(false);
+  expect(game.fight.dens.inside({x:-81,y:264,z:-30},8,3)).toBe(true);
+  saved.save.spot.at = spot;
+  const again = await walk('quiet rooftop reload', saved.save);
+  again.tick(75);
+  expect(again.hero.pos.y).toBeCloseTo(264,0);
+  expect(again.game.fight.fighting).toBe(false);
+  expect(again.game.log.flag('shot')).toBe(false);
+});
 const qiao='dragon-gate-square:qiao';
 const answer=(run:Run,pick=0)=>{
   const {game,tick}=run,spoken=[];

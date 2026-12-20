@@ -165,8 +165,16 @@ export class Dens {
   /** sent here for a fight that has to be fought */
   keeps(id: string): boolean { return !!this.live.get(id)?.den.once; }
   jets(id: string): readonly Vec[] { return this.live.get(id)?.den.jets ?? []; }
-  /** inside some den's ground, or within `r` of it, while it is not cleared */
-  inside(p: Vec, r = 0): boolean { for (const d of this.live.values()) if (!this.cleared(d.den.id) && outside(p, d.den.box) <= r) return true; return false; }
+  /** Distance from uncleared ground. A voluntary challenge that is still
+   * asleep may have a smaller buffer for a peaceful walk past it. */
+  inside(p: Vec, r = 0, unchallenged = r): boolean {
+    for (const d of this.live.values()) {
+      if (this.cleared(d.den.id)) continue;
+      const quiet = d.den.passive && !d.foes.some(f => f.awake);
+      if (outside(p, d.den.box) <= (quiet ? unchallenged : r)) return true;
+    }
+    return false;
+  }
   /** its ground */
   box(id: string): Box3 | null { return this.live.get(id)?.den.box ?? null; }
   cleared(id: string): boolean {
