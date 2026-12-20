@@ -12,7 +12,7 @@ import type { Figure } from './view';
 
 /** the part of game/game.ts that the street reads */
 export interface Story {
-  chapter?: { contracts?: { readonly escort: Passer | null }; staged: ReadonlyMap<string, import('../scene/score').ActorPose & { talk: number }> } | null;
+  chapter?: { blackout?: { readonly people: readonly Passer[] }; contracts?: { readonly escort: Passer | null }; staged: ReadonlyMap<string, import('../scene/score').ActorPose & { talk: number }> } | null;
   riding?: unknown;
   fight: { foes: readonly { alive: boolean; awake: boolean; pos: Vec }[] };
   /** people of something that happens on the way (game/moments.ts) */
@@ -60,6 +60,9 @@ const HANDS: readonly HeroActionName[] = ['nod', 'shrug', 'tilt', 'beckon', 'shi
 export function street(g: Story, hero: Walker, scene: Ball | null = null): TownNow {
   const h = hero.pos, near = (p: Vec): boolean => Math.hypot(p.x - h.x, p.y - h.y, p.z - h.z) < 80, keep: Ball[] = [];
   for (const b of g.folk.bodies) if (near(b.pos)) keep.push({ ...b.pos, r: PERSON });
+  for (const b of g.chapter?.blackout?.people ?? []) if (near(b.pos)) keep.push({ ...b.pos, r: PERSON });
+  const escort = g.chapter?.contracts?.escort;
+  if (escort && near(escort.pos)) keep.push({ ...escort.pos, r: PERSON });
   const at = g.target()?.at;
   if (at && near(at)) keep.push({ ...at, r: g.log.tracked()?.step.goal.do === 'scene' ? SCENE : GOAL });
   if (scene) keep.push(scene);
@@ -80,7 +83,7 @@ export function street(g: Story, hero: Walker, scene: Ball | null = null): TownN
 export function cast(g: Story, hero: Pick<Walker, 'pos'>, teller: Pick<Teller, 'now' | 'mouth'>, late = 0, sight: Vec | null = null): Figure[] {
   const { now } = teller, says = now && line(now.id).who, h = hero.pos, out: Figure[] = [], box = g.box, said = box?.now?.who ?? null;
   const escort = g.chapter?.contracts?.escort;
-  const all: readonly Passer[] = [...g.folk.bodies, ...(g.moments?.people ?? []), ...(escort ? [escort] : [])];
+  const all: readonly Passer[] = [...g.folk.bodies, ...(g.moments?.people ?? []), ...(escort ? [escort] : []), ...(g.chapter?.blackout?.people ?? [])];
   for (const { person: { id }, pos, facing, walking, pace, holds, on, look, job, plain, sex, age } of all) {
     if (SCENES.has(id) && (!g.chapter || id === 'yeung')) continue;
     const a = g.chapter?.staged.get(id);
@@ -91,7 +94,7 @@ export function cast(g: Story, hero: Pick<Walker, 'pos'>, teller: Pick<Teller, '
       continue;
     }
     const f: Figure = { key: id, pos, facing, pace: walking ? pace ?? WALK : 0, ...WHO[id] };
-    if (plain) Object.assign(f, { plain, sex, age });
+    if (plain || id.startsWith('feeder-')) Object.assign(f, { plain, sex, age });
     if (on) f.on = on;
     if (job) f.job = job;
     if (holds) f.job = 'parcel';

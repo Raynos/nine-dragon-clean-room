@@ -6,6 +6,7 @@ import { Build, type P3, type Span } from '../places/build';
 import type { Court, PlaceDef, Road } from '../places/types';
 import { HandCity } from './city';
 import { SWITCH, switchHouse } from '../places/stack/switch-house';
+import { court } from '../places/stack/court';
 import { storeroom } from '../places/stack/storeroom';
 import { goodsYard } from '../places/stack/rack';
 import { square } from '../places/stack/square';
@@ -89,6 +90,7 @@ function definition(district: District): PlaceDef {
       switchHouse(b);
       goodsYard(b);
       storeroom(b);
+      court(b);
     }
     return b;
   };

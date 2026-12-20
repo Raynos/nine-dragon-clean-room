@@ -4,6 +4,7 @@ import type { Game } from '../game/game';
 import type { Step } from '../quests/types';
 import { RACK, rackHook } from '../places/stack/rack';
 import { Airwaves, SIGNAL_FLAGS } from './receiver';
+import { Blackout } from './blackout';
 import { Finds, FIND_FLAGS } from './finds';
 import { Laundry } from './laundry';
 import { Contracts } from './contracts';
@@ -21,6 +22,7 @@ export class Chapter {
   /** For this frame only. The street keeps the actor, the shot directs the performance. */
   staged = new Map<string, import('../scene/score').ActorPose & { talk: number }>();
   readonly shan: Partner;
+  readonly blackout: Blackout;
   readonly finds: Finds;
   readonly signals: Airwaves;
   readonly contracts: Contracts;
@@ -33,6 +35,7 @@ export class Chapter {
     squareCamps(g);
     this.contracts = new Contracts(g);
     this.finds = new Finds(g);
+    this.blackout = new Blackout(g);
     this.laundry = new Laundry(g);
     this.signals = new Airwaves(g);
     this.switchPuzzle = new SwitchPuzzle(g);
@@ -45,6 +48,7 @@ export class Chapter {
   }
   tick(look: Look): void {
     const { g } = this, { log, fight, hero } = g;
+    this.blackout.tick();
     if (g.framed) return;
     this.shan.tick(look);
     this.contracts.tick();
@@ -71,6 +75,7 @@ export class Chapter {
   }
   offer(add: Offer): void {
     const { g } = this;
+    this.blackout.offer(add);
     this.finds.offer(add);
     this.contracts.offer(add);
     this.signals.offer(add);

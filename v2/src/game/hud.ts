@@ -135,7 +135,7 @@ export class GameHud {
       if (near(shop)) out.push({ kind: 'shop', at: shop });
       const seven = g.folk.of('seven').pos;
       if (near(seven) && !g.wants('seven')) out.push({ kind: 'shop', at: seven });
-      const at = laundry.race.checkpoint ?? contracts.current?.at;
+      const at = laundry.race.checkpoint ?? g.chapter.blackout.state.target ?? contracts.current?.at;
       if (at && near(at)) out.push({ kind: 'errand', at });
     }
     const wanted = new Set(g.log.live().map(({ step: { goal } }) => (goal.do === 'talk' || goal.do === 'shop' ? goal.to : null)));
@@ -233,17 +233,22 @@ export class GameHud {
     const goal = t?.step.goal, foes = goal?.do === 'fight' && g.fight.fighting ? g.fight.dens.of(goal.den).filter((x) => x.alive).length : 0;
     const under = foes ? `${foes} left` : g.astray ? `This train goes the other way. Stay on: it turns round at ${g.stopName}` : g.missed ? `You rode past ${g.missed}. Stay on: the train comes back` : g.stopName ? `${g.atStop ? 'This is' : 'Next stop:'} ${g.stopName}` : train || way || t?.quest.name;
     const job = g.chapter?.contracts.current, race = g.chapter?.laundry.race;
-    const work = race?.checkpoint ?? job?.at;
+    const fault = g.chapter?.blackout.state;
+    const power = !race?.next && fault?.text && fault.phase !== 'idle' ? fault : null;
+    const work = race?.checkpoint ?? power?.target ?? job?.at;
     let extra = '';
-    if (work && !g.fight.fighting && !g.box && !g.framed) {
+    if (power && (!power.target || power.phase === 'defend')) {
+      const risk = Math.round(100 * Math.max(...power.danger, 0));
+      extra = `<small class="errand"><strong>${Math.ceil(power.seconds)} s</strong> ${power.text}${risk > 0 ? ' · Danger ' + risk + '%' : ''}</small>`;
+    } else if (work && !g.fight.fighting && !g.box && !g.framed) {
       const me = g.hero.pos, dx = work.x - me.x, dz = work.z - me.z, dy = Math.round(work.y - me.y);
       const m = Math.round(Math.hypot(dx, dz, dy));
       // Convert the world vector to the camera's horizontal right and forward axes.
       const v = this.camera.matrixWorld.elements, heading = m <= 2 ? 0 :
         Math.round(Math.atan2(dx * v[0] + dz * v[2], -dx * v[8] - dz * v[10]) * 180 / Math.PI / 5) * 5;
-      const tag = race?.next ? race.status === 'practice' ? 'Practice' : Math.max(0, LAUNDRY_LIMIT - race.time).toFixed(1) + ' s' : m + ' m';
+      const tag = race?.next ? race.status === 'practice' ? 'Practice' : Math.max(0, LAUNDRY_LIMIT - race.time).toFixed(1) + ' s' : power ? Math.ceil(power.seconds) + ' s' : m + ' m';
       const level = Math.abs(dy) > 2 ? (dy < 0 ? ' ↓' : ' ↑') : '';
-      extra = `<small class="errand"><i style="transform:rotate(${heading}deg)">↑</i><strong>${tag}${level}</strong> ${race?.next ?? job!.text}</small>`;
+      extra = `<small class="errand"><i style="transform:rotate(${heading}deg)">↑</i><strong>${tag}${level}</strong> ${race?.next ?? power?.text ?? job!.text}</small>`;
     }
     this.set('goal', t ? `<b>${g.words}</b><span>${under}</span>${extra}` : extra || (g.over ? '<b>The next street is being built</b><span>Walk where you like</span>' : ''));
     this.mark(to);

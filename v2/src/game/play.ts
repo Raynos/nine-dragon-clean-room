@@ -61,6 +61,8 @@ import { Keeper, settleIn } from './save';
 import { desks, openDesk } from '../chapter/desks';
 import { dressCourier } from '../hero/equipment';
 import { RACK } from '../places/stack/rack';
+import { StreetPower } from '../cityscape/power';
+import { Court } from '../cityscape/court';
 import { Stores } from '../cityscape/stores';
 import { Rack } from '../cityscape/rack';
 import { SWITCH } from '../places/stack/switch-house';
@@ -145,6 +147,8 @@ export class Play {
   private readonly grow: GrowView;
   private readonly loot: LootView;
   private readonly moments: MomentView;
+  private readonly power: StreetPower | null;
+  private readonly court: Court | null;
   private readonly stores: Stores | null;
   private readonly laundry: Rack | null;
   private readonly feeder: SwitchHouse | null;
@@ -182,6 +186,8 @@ export class Play {
     // (one sound for a handful, not one for each coin)
     let rang = -1;
     this.loot = new LootView(scene, () => { if (this.game.time - rang > 0.12) { rang = this.game.time; s.sound.audio.play('cash', { volume: 0.35, pitch: 1.2 }); } });
+    this.power = this.game.chapter && new StreetPower(scene, this.game.chapter, s.sound.audio, s.lights?.look.lamps);
+    this.court = this.game.chapter && new Court(scene, phone);
     this.stores = this.game.chapter && new Stores(scene, phone, this.game.chapter);
     this.laundry = this.game.chapter && new Rack(scene, phone);
     this.feeder = this.game.chapter && new SwitchHouse(scene, phone);
@@ -210,7 +216,7 @@ export class Play {
     this.game.on((e) => {
       if (e.type === 'coins') this.hud.coin();
       if (e.type === 'startle') s.town?.notice(e.at, e.secs);
-      if (e.type === 'bell') s.sound.audio.play('bell', { pos: e.at, pitch: .5 });
+      if (e.type === 'bell') { this.court?.ring(); s.sound.audio.play('bell', { pos: e.at, pitch: .5 }); }
       if (e.type === 'train') s.sound.audio.play('monorail_pass', { pos: e.at });
       if (e.type === 'out') console.info(`get me out: from ${[e.from.x, e.from.y, e.from.z].map((v) => v.toFixed(1)).join(', ')} to ${e.street}`);
       const { audio } = s.sound;
@@ -252,7 +258,8 @@ export class Play {
     const { game, s: { sound: { teller } } } = this;
     game.voice = (w) => {
       teller.hush();
-      const person = [...game.folk.bodies, ...game.moments.people].find((b) => b.person.id === w.who), foe = game.fight.foes.find((f) => f.alive && f.awake);
+      const escort = game.chapter?.contracts.escort;
+      const person = [...game.folk.bodies, ...game.moments.people, ...(game.chapter?.blackout.people ?? []), ...(escort ? [escort] : [])].find((b) => b.person.id === w.who), foe = game.fight.foes.find((f) => f.alive && f.awake);
       const here = w.who === 'courier' || w.who === 'ma' && w.through ? null : person && near(person.pos, this.s.hero.pos) ? () => ({ x: person.pos.x, y: person.pos.y + 1.5, z: person.pos.z }) : !person && foe ? () => foe.chest : null;
       // (a line the voices do not know yet is read at a reader's pace)
       return w.id in LINES ? teller.say(w.id as LineId, here) : w.secs;
@@ -349,6 +356,7 @@ export class Play {
     if (!this.paused && hero.grounded) hero.facing += angDiff(hero.facing, Math.atan2(p.pos.x - feet.x, p.pos.z - feet.z)) * (1 - Math.exp(-6 * this.dt));
     const others: Vec[] = [];
     for (const o of game.folk.bodies) if (o !== p && by(o.pos, feet)) others.push(o.pos);
+    for (const o of game.chapter?.blackout.people ?? []) if (by(o.pos, feet)) others.push(o.pos);
     for (const o of game.moments.people) if (by(o.pos, feet)) others.push(o.pos);
     for (const o of this.s.town?.crowd.awake ?? []) if (by(o.pos, feet)) others.push(o.pos);
     const said = b.now?.who;
@@ -385,6 +393,8 @@ export class Play {
     this.folk.draw(cam.eye, this.s.hero, this.posing);
     this.grow.draw(this.paused ? 0 : dt, this.s.hero.pos, cam.look.yaw); this.loot.draw(this.paused ? 0 : dt, this.s.hero.pos);
     if (this.game.chapter) this.feeder?.update(this.game.time, this.game.chapter.switchPuzzle.state, this.game.rides.get(SWITCH.liftId), this.k);
+    this.power?.draw(cam.eye, this.game.time);
+    this.court?.update(cam.eye, this.game.time);
     this.stores?.update(cam.eye, this.game.time, this.paused ? 0 : dt);
     this.laundry?.update(this.game.time, this.game.rides.get(RACK.id), this.game.log.flag('ladder'), this.k);
     this.shutters?.draw(this.paused ? 0 : dt, cam.eye);
