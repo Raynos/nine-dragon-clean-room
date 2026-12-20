@@ -72,6 +72,21 @@ The follow-up's cold JavaScript heap peaked at 191 MiB and its backing storage a
 
 The build at `e211b9e8` also releases finished crowd jobs and removes 24 MiB of depth attachments from the fixed phone Stack shadow and height passes. Readbacks of the three colour maps and the cloth map matched the previous depth-backed versions byte for byte on both backends. A single local WebGPU portrait run reached the menu in 2.70 s, played all four lines across nine shots, accepted touch movement, and ended at a 277 MiB Three allocation estimate. The renderer and GPU-process peaks in that run were 1,360 MiB and 472 MiB. Chrome already held 268 MiB of renderer RSS before navigation in the throttled landscape run.
 
+The first scene used to order eight fighters on its opening frame. The build at `2881f511` ordered one visible fighter. The worker pulled the 127 KiB Cleaver head file during the film instead of the 949 KiB remainder of the cast. Both portrait runs below completed all nine shots and confirmed playback of all four authored lines. The S24-size and iPhone-13-size profiles vary the simulated viewport only. The desktop browser handles the rendering and process memory in both profiles.
+
+| Portrait CSS viewport, DPR 3 | 360 × 780, throttled WebGL2 | 390 × 844, local WebGPU |
+|---|---:|---:|
+| Cold menu ready | 16.78 s | 2.56 s |
+| Refresh menu ready | 9.53 s | 2.17 s |
+| Cold first touch movement | 49.78 s | 33.81 s |
+| Refresh first touch movement | 12.50 s | 3.10 s |
+| Cold peak renderer RSS | 1,219 MiB | 1,265 MiB |
+| Refresh peak renderer RSS | 1,612 MiB | 1,716 MiB |
+| Cold peak GPU-process RSS | 371 MiB | 458 MiB |
+| Refresh peak GPU-process RSS | 373 MiB | 469 MiB |
+
+The 360 × 780 profile includes the departed-page release at `05a770bb`. In the same viewport before that change, refresh peaked at 379 MiB of JavaScript backing storage and 1,749 MiB renderer RSS. With the release, the observed peaks were 202 MiB and 1,612 MiB. Instrumented actual reloads confirmed that the departing page freed 92 MiB of scene arrays in WebGL2 and 109 MiB in WebGPU. A simulated persisted pagehide kept the arrays in place. WebGPU refresh RSS still varied substantially across runs.
+
 ## Where memory went
 
 - Peak JavaScript memory rose during scenery construction and again while preparing actors and the first draw. Native browser allocations and worker isolates are outside the JavaScript heap reading.
@@ -97,6 +112,7 @@ Run each profile sequentially with a Playwright installation available through `
 node v2/tools/bench-phone.mjs http://127.0.0.1:47725/ /tmp/phone-gl.json
 node v2/tools/bench-phone.mjs http://127.0.0.1:47725/ /tmp/phone-gpu.json --gpu --graphics
 node v2/tools/bench-phone.mjs http://127.0.0.1:47725/ /tmp/phone-landscape.json --landscape --throttle
+node v2/tools/bench-phone.mjs http://127.0.0.1:47725/ /tmp/phone-small.json --viewport=360x780 --throttle
 node v2/tools/bench-phone.mjs http://127.0.0.1:47725/ /tmp/phone-webkit.json --webkit
 ```
 
