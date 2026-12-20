@@ -3,6 +3,8 @@ import { CACHES, KEY, VISTA } from '../../src/chapter/finds';
 import { leaf } from '../../src/game/delivery-book';
 import type { Vec } from '../../src/core/hook';
 import { read, write } from '../../src/game/save';
+import { LATCH } from '../../src/places/stack/storeroom';
+import { M } from '../../src/metrics';
 import { walk } from './walk';
 
 describe('A detour from Covered Road', () => {
@@ -33,6 +35,44 @@ describe('A detour from Covered Road', () => {
     expect(back.game.log.flag('tea-room')).toBe(true);
     expect(back.game.log.flag('shot')).toBe(false);
   }, 30000);
+  it('keeps the counter above a sprinting courier and restores it open mid-lift',async()=>{
+    const {game,hero,tick,hand,look}=await walk('through the hatch');
+    game.log.raise('green-key');
+    hero.teleport({...LATCH,x:LATCH.x-2.95,y:LATCH.y+.08});
+    tick(22);
+    look.yaw=-Math.PI/2; hand.press('sprint'); hand.move.y=1;
+    for(let n=0;n<30 && !game.prompt?.text.includes('brass key');n++) tick();
+    expect(game.prompt?.text).toContain('brass key');
+    expect(hero.sprinting).toBe(true);
+    hand.tap('interact'); tick(2);
+    const finds=game.chapter!.finds;
+    expect(game.log.flag('second-latch')).toBe(true);
+    expect(finds.hatch).toBeGreaterThan(0);
+    expect(finds.hatch).toBeLessThan(.92);
+    const saved=read(write(game.kept()));
+    if(!saved || saved==='newer') throw Error('lost turn of key');
+    const stop=LATCH.x-.395-M.bodyRadius;
+    let held=0, across=0;
+    for(let n=0;n<38;n++) {
+      tick();
+      if(finds.hatch<.92) {
+        expect(hero.pos.x).toBeLessThan(stop);
+        if(stop-hero.pos.x<.1) held++;
+      }
+      if(hero.pos.x>=stop) {
+        expect(2.54*finds.hatch).toBeGreaterThan(2*(M.bodyHalfHeight+M.bodyRadius+M.bodySkin));
+        across++;
+      }
+    }
+    expect(held).toBeGreaterThan(0);
+    expect(across).toBeGreaterThan(10);
+    expect(hero.pos.x).toBeGreaterThan(LATCH.x+1);
+    const back=await walk('through the hatch',saved.save);
+    expect(back.game.chapter!.finds.hatch).toBe(1);
+    back.hero.teleport({...LATCH,x:LATCH.x-1.3,y:LATCH.y+.08});
+    back.look.yaw=-Math.PI/2; back.hand.move.y=1; back.tick(33);
+    expect(back.hero.pos.x).toBeGreaterThan(LATCH.x+1);
+  },30000);
   it('lets the blue towel exchange finish and retires the latch hint once inside', async () => {
     const { game, hero, tick, hand } = await walk('quick tea');
     const heard:string[]=[];

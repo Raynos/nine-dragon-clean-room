@@ -88,8 +88,17 @@ async function openSquare(loading) {
 // long way round the backs of the shops between the key and the latch.
 async function teaDetour() {
   await page.evaluate(() => {
-    window.__quietLines=[]; window.__spoken=[];
-    const g=window.__city.play.game;
+    window.__quietLines=[]; window.__spoken=[]; window.__latchSounds=[];
+    const {play,sound}=window.__city, g=play.game;
+    for (const key of ['play','work']) {
+      const original=sound.audio[key].bind(sound.audio);
+      sound.audio[key]=(cue,...args)=>{
+        const pos=key==='play'?args[0]?.pos:args[0];
+        if((cue==='pickup' || cue==='shutter') && pos?.x < -70)
+          window.__latchSounds.push({cue,time:g.time,x:pos.x});
+        return original(cue,...args);
+      };
+    }
     g.on(e=>{
       if(e.type!=='line')return;
       window.__quietLines.push(e.words.id);
@@ -113,8 +122,20 @@ async function teaDetour() {
   await approach(-80.5,-39.4);
   data.latch=await approach(-75.18,-39.47);
   await use('brass key','second-latch','latch');
-  await page.waitForTimeout(840);
+  // Move on immediately. Sample the first frame at the threshold to catch
+  // a visible shutter lagging a collider that has already let the player by.
+  await page.evaluate(()=>{
+    const {play,hero}=window.__city;
+    function crossing(){
+      if(hero.pos.x < -74.68) { requestAnimationFrame(crossing); return; }
+      window.__crossed={at:play.game.time,feet:hero.pos.y,sill:play.stores.sill.position.y};
+    }
+    crossing();
+  });
   data.tea=await approach(-64.9,-39.35);
+  data.passage=await page.evaluate(()=>({...window.__crossed,sounds:window.__latchSounds}));
+  assert.ok(data.passage.sill-data.passage.feet>2, 'The hatch caught the runner');
+  assert.deepEqual(data.passage.sounds.map(s=>s.cue),['pickup','shutter']);
   await use('Pour some tea','tea-room','pour');
   const quick=options.includes('--sit-now');
   if (!quick) await page.waitForFunction(()=>window.__quietLines.includes('seven.show'),null,{timeout:21000});

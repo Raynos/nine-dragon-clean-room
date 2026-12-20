@@ -131,6 +131,7 @@ export class Chapter {
       this.maGone = true;
     }
     this.carriage.tick();
+    this.finds.lift();
     if (log.step('last-passenger')?.goal.do === 'activity' && !this.station.phase && !this.station.completed) this.station.start();
     this.station.tick();
     if (log.step('above-the-scales')?.goal.do === 'activity' && this.kite.phase === 'idle' && !this.kite.completed) this.kite.start();

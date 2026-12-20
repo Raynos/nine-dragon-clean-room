@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest';
+import { servingCounter, teaGrille, brassKey } from '../../src/cityscape/tea-shutter';
 import { teaCounter } from '../../src/cityscape/tea-wall';
 import { FACES, east, south } from '../../src/chapter/tea-layout';
 import { PROBLEMS } from '../../src/chapter/xiangqi';
@@ -50,4 +51,19 @@ it('keeps the hob on the counter and the kettle on its brass ring',()=>{
   expect(feet.size).toBe(4);
   expect(Math.min(...centre)).toBeCloseTo(.994,4);
   expect(centre.filter(y=>Math.abs(y-1.035)<.0001).length).toBeGreaterThanOrEqual(96);
+});
+
+it('lifts the display behind the counter and keeps both inside the guides',()=>{
+  const edge=(g:ReturnType<typeof servingCounter>,axis:number)=>g.pos.filter((_,i)=>i%3===axis);
+  const grille=teaGrille(), counter=servingCounter(), key=brassKey();
+  for(const g of [grille,counter,key]){
+    expect(g.pos.every(Number.isFinite) && g.nor.every(Number.isFinite)).toBe(true);
+    expect(Math.max(...g.idx)).toBeLessThan(g.vertexCount);
+    expect(Math.max(...edge(g,0).map(Math.abs))).toBeLessThan(1.115);
+  }
+  expect(Math.max(...edge(grille,2))).toBeLessThan(Math.min(...edge(counter,2)));
+  expect(Math.max(...edge(counter,2))).toBeLessThan(.395);
+  expect(Math.min(...edge(counter,1))+2.54).toBeGreaterThan(2.5);
+  expect(Math.min(...edge(grille,1))+1.38).toBeGreaterThan(2.5);
+  expect(grille.triangleCount+counter.triangleCount+key.triangleCount).toBeLessThan(7600);
 });

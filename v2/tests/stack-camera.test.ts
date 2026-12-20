@@ -413,3 +413,22 @@ it('leaves room for the full camera arm behind all three dispatch bays and the s
     expect(camera.heroShown,JSON.stringify({ratio,pitch,eye:camera.eye})).toBe(true);
   }
 });
+
+it('keeps the high shoulder below the freight awning on the approach to Seven’s hatch',()=>{
+  const {phys}=world, camera=new SpringCamera(phys);
+  const clipped:Vec[]=[];
+  for(const ratio of aspect) for(const x of [-75.15,-75.59,-76.2]) for(const z of [-39.28,-39.54,-39.75]) {
+    const feet={x,y:250.028,z};
+    for(let i=0;i<=12;i++) for(let j=0;j<=8;j++) {
+      camera.probe(feet,ratio,-.72-.055*i,-.45-j*.069,out,.7);
+      // A steep aerial view may clear the edge. Trace the sight line
+      // through the lip back to the Courier instead of capping height.
+      const t=Math.min(1,(253.51-feet.y-1.6)/(out.y-feet.y-1.6));
+      const hx=x+(out.x-x)*t, hz=z+(out.z-z)*t;
+      if(hx>=-80 && hx<=-74 && hz>=-38.955 && hz<=-38 && out.y>=253.51)
+        clipped.push({...out});
+    }
+  }
+  expect(clipped.length,JSON.stringify(clipped.slice(0,2))).toBe(0);
+  expect(phys.cast(-77,252,-38.55,0,1,0,2,G_WORLD)).toBeNull();
+});

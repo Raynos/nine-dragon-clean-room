@@ -1,6 +1,7 @@
 // Each inspection radio has four knobs, an orange needle and a green light.
 // In the Ward the set is wired into the old switchboard.
 import * as T from 'three/webgpu';
+import type { AudioEngine } from '../audio/engine';
 import type { Chapter } from '../chapter/chapter';
 import { OUTLOOKS } from '../chapter/outlooks';
 import { CACHES, KEY } from '../chapter/finds';
@@ -11,7 +12,8 @@ import { radioStand } from '../places/stack/receivers';
 import { ENDGAMES, LATCH } from '../places/stack/storeroom';
 import { SQUARE_Y as BASE } from '../ground/atlas';
 import { Outfitters } from './outfitters';
-import { lettering, metalwork } from './fixtures';
+import { metalwork } from './fixtures';
+import { brassKey, servingCounter, teaFascia, teaGrille, teaSigns } from './tea-shutter';
 import { TeaWall } from './tea-wall';
 import { TeaSetting } from './tea-table';
 import { cacheModel } from './street-finds';
@@ -66,20 +68,7 @@ function teaRacks(phone: boolean) {
     g.hex(i%2 ? 0x977146 : 0x6c753a).cyl(.13,.03,.34,6,x,top-.32,-40.2);
     g.hex(red).cyl(.084,.084,.045,6,x,top-.062,-40.2);
   }
-  return g;
-}
-
-function storeDoor() {
-  const g = new Geo().hex(ash).box(2.23,2.56,.12,0,1.28,0);
-  for (let i=-5;i<=5;i++) g.hex(i%2?sea:0x306061).box(.186,2.4,.055,i*.2,1.28,.081);
-  for (const y of [.22,2.34]) g.hex(rust).box(2.25,.145,.09,0,y,.134);
-  for (const x of [-1.07,-.045,.045,1.07]) {
-    g.hex(0x412b22).box(.066,2.56,.08,x,1.28,.13);
-    for (const y of [.22,2.34]) g.hex(0xcb975b).cyl(.023,.023,.04,7,x,y,.187,'z');
-  }
-  g.hex(brass).box(.57,.154,.11,0,1.09,.169).box(.124,.18,.067,.04,.98,.26);
-  g.hex(charcoal).cyl(.022,.022,.02,8,.04,.981,.3,'z');
-  g.hex(0x45cc92).tube([V(.04,.94,.265),V(.061,.91,.292),V(.102,.76,.248),V(.034,.63,.243)],.016);
+  teaFascia(g);
   return g;
 }
 
@@ -154,13 +143,6 @@ function tin() {
   g.hex(0xfcd275).tube([V(-.105,.39,0),V(-.091,.504,0),V(.091,.504,0),V(.105,.39,0)],.015);
   return g;
 }
-function keyring() {
-  const g = new Geo().hex(0x3bdc81).tube([V(-.04,1.98,0),V(.006,1.69,.04),V(.02,1.46,.09)],.018);
-  const p = Array.from({length:15},(_,i) => V(.02 + .082*Math.sin(i*Math.PI/7),1.38+.082*Math.cos(i*Math.PI/7),.09));
-  g.hex(0xf3ad32).tube(p,.017,7);
-  g.box(.042,.205,.026,.02,1.216,.09).box(.102,.042,.03,.057,1.149,.09).box(.081,.029,.032,.046,1.208,.09);
-  return g;
-}
 function telescope() {
   const g = new Geo().hex(0x344542);
   g.cyl(.28,.24,.11,12,0,.055,0).cyl(.09,.075,1.14,10,0,.634,0);
@@ -177,7 +159,8 @@ function telescope() {
 /** Kept out of the street bake since the brass key, case and slats move. */
 export class Stores {
   private readonly counters: Outfitters;
-  private readonly door: T.Mesh;
+  private readonly sill: T.Mesh;
+  private readonly grille: T.Mesh;
   private readonly key: T.Mesh;
   private readonly room: T.Group;
   private tea?: TeaSetting;
@@ -188,11 +171,12 @@ export class Stores {
   private readonly scopes: T.Mesh[];
   private readonly dial: T.MeshBasicMaterial;
   private readonly lit: T.MeshBasicMaterial;
-  private slide = 0;
+  private latched: boolean;
+  private tied: boolean;
 
   private readonly bell = new KitchenBell();
   private readonly wardFace?: T.BufferGeometry;
-  constructor(scene: T.Scene, private readonly phone: boolean, private readonly c: Chapter, private readonly ring: (at:Vec) => void) {
+  constructor(scene: T.Scene, private readonly phone: boolean, private readonly c: Chapter, private readonly audio: Pick<AudioEngine,'play'|'work'>) {
     const metal = new T.MeshStandardMaterial({ vertexColors:true, roughness:.6, metalness:.25 });
     this.counters = new Outfitters(scene,metal,phone);
     const put = (g: Geo, p: Vec, angle = 0) => {
@@ -202,24 +186,19 @@ export class Stores {
     };
     this.dial = new T.MeshBasicMaterial({color:0x96ffb5});
     this.lit = new T.MeshBasicMaterial({color:0xffa439});
-    const plate = lettering(512,128,ctx => {
-      ctx.fillStyle='#501c16'; ctx.fillRect(0,0,512,128);
-      ctx.fillStyle='#e3b071'; ctx.strokeStyle='#e3b071'; ctx.lineWidth=3; ctx.strokeRect(6,6,500,116);
-      ctx.textBaseline='middle'; ctx.font='700 66px serif'; ctx.fillText('茶庫',22,64);
-      ctx.font='700 40px sans-serif'; ctx.fillText('TEA STORES',177,64,311);
-    });
     this.room = new T.Group();
     this.room.position.y=BASE;
     this.room.add(metalwork(teaRacks(phone),metal)); scene.add(this.room);
-    const sign = plane(1.63,.405,plate,-74.19,2.87,LATCH.z);
-    sign.rotation.y=-Math.PI/2; this.room.add(sign);
-    this.door=put(storeDoor(),LATCH,-Math.PI/2);
-    this.key=put(keyring(),{x:KEY.x,y:KEY.y,z:-35.54});
+    this.room.add(teaSigns(phone));
+    this.sill=put(servingCounter(),LATCH,-Math.PI/2);
+    this.grille=put(teaGrille(),LATCH,-Math.PI/2);
+    this.key=put(brassKey(),{x:KEY.x,y:KEY.y,z:-35.54});
     this.scopes=OUTLOOKS.map(({at,mark,target})=>put(telescope(),
       {x:at.x+mark[0],y:at.y,z:at.z+mark[1]},Math.atan2(at.x-target.x,at.z-target.z)));
     this.tins=CACHES.map(t=>put(cacheModel(t.id),t.at,t.id==='square-bell-tin'?2.27:-1.05));
     this.parcel=put(tin(),{x:0,y:0,z:0}); this.parcel.visible=false;
-    this.slide=c.g.log.flag('second-latch')?1:0;
+    this.latched=!c.g.log.flag('second-latch');
+    this.tied=!c.g.log.flag('green-key');
     const set = metalwork(receiver(),metal);
     for (const r of RECEIVERS) {
       const group = new T.Group(), {x,y,z,yaw}=radioStand(r.district);
@@ -241,7 +220,14 @@ export class Stores {
     const { g, signals, contracts } = this.c, { log } = g;
     this.counters.update(g,eye);
     this.room.visible=near(eye,LATCH,29);
-    if (log.flag('second-latch')) this.slide=Math.min(1,this.slide+dt*1.4);
+    if (this.tied && log.flag('green-key')) {
+      this.tied=false;
+      this.audio.play('pickup',{pos:this.key.position,volume:.48,pitch:1.24});
+    }
+    if (this.latched && log.flag('second-latch')) {
+      this.latched=false;
+      this.audio.work('shutter',{...LATCH,y:LATCH.y+1.19},.9);
+    }
     const visit=this.room.visible && log.flag('second-latch') && Math.abs(eye.y-BASE-1.5)<3 && near(eye,ENDGAMES,14);
     if (visit && !this.tea) {
       this.tea=new TeaSetting(this.phone,this.c.finds.table.next);
@@ -255,9 +241,11 @@ export class Stores {
         this.counter.mark(this.c.finds.table,seconds);
       }
     }
-    this.door.position.z=LATCH.z+this.slide*2.35;
-    this.door.visible=this.room.visible && this.slide<1;
-    this.key.visible=!log.flag('green-key') && near(eye,KEY,22);
+    const rise=this.c.finds.hatch;
+    this.sill.position.y=LATCH.y+2.54*rise;
+    this.grille.position.y=LATCH.y+1.38*rise;
+    this.grille.visible=this.sill.visible=this.room.visible && rise<1;
+    this.key.visible=this.tied && near(eye,KEY,22);
     if (this.key.visible) this.key.rotation.y=.16+.23*Math.sin(seconds);
     for (const scope of this.scopes) scope.visible=near(eye,scope.position);
     for (const [i,m] of this.tins.entries()) m.visible=near(eye,m.position,32)&&!log.flag(CACHES[i].id);
@@ -276,7 +264,7 @@ export class Stores {
         const quiet = dt <= 0 || g.framed || g.fight.fighting || g.riding || !!g.box || !!g.saying ||
           !!signals.pending || !g.connections?.isOpen('ward');
         if (this.bell.update(g.hero.pos, seconds, quiet, done))
-          this.ring({x:group.position.x,y:group.position.y+1.57,z:group.position.z});
+          this.audio.play('ward_phone',{pos:{x:group.position.x,y:group.position.y+1.57,z:group.position.z}});
       }
       group.visible=near(eye,group.position,46);
       if (!group.visible) continue;

@@ -37,7 +37,23 @@ export class Finds {
   readonly table:TeaTable;
   private visit?:Visit;
   private readonly unlock: () => void;
-  constructor(private readonly g: Game) { this.table=new TeaTable(g); this.visits=new Visits(g); this.unlock = teaLock(g.fight.phys, g.log.flag('second-latch')); }
+  private raisedAt?: number;
+  hatch=0;
+  constructor(private readonly g: Game) {
+    this.table=new TeaTable(g); this.visits=new Visits(g);
+    this.hatch=g.log.flag('second-latch') ? 1 : 0;
+    this.unlock=teaLock(g.fight.phys,this.hatch===1);
+  }
+  // The first rattle follows the turn of the key. The counter stops against
+  // the sign on the final clack of the shutter. Resuming leaves it up.
+  lift(): void {
+    if (this.raisedAt===undefined) return;
+    const t=Math.min(1,(this.g.time-this.raisedAt)/.426);
+    const previous=this.hatch;
+    this.hatch=1-(1-t)**3;
+    if(previous<.92 && this.hatch>=.92) this.unlock();
+    if(t===1) this.raisedAt=undefined;
+  }
   get collected(): number { return CACHES.filter((r) => this.g.log.flag(r.id)).length; }
 
   get views(){return OUTLOOKS.filter(v=>this.g.log.flag(v.id));}
@@ -85,7 +101,7 @@ export class Finds {
         if (!log.flag('tea-hint')) g.bark('tenant.advice');
         log.raise('tea-hint'); g.say('Locked · Look behind the signs inside Seven’s tea hatch.', 5);
       } else {
-        this.unlock(); log.raise('second-latch'); g.say('Tea stores · Unlocked');
+        this.raisedAt=g.time; log.raise('second-latch'); g.say('Tea stores · Unlocked');
       }
     });
     else if (!log.flag('tea-room')) add(STORE, 2, 'Pour some tea', () => {
