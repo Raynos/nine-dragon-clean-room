@@ -4,9 +4,21 @@ import { DISTRICTS, FLOORS, ORDER, POINTS, SQUARE_Y, floorNear, onFloor, role } 
 import { vec } from '../../src/ground/city';
 import { bakeGround } from '../../src/ground/bake';
 import { FlatNav, pack, unpack } from '../../src/ground/flat-nav';
+import { PLATFORMS, stackRail } from '../../src/ground/stack-rail';
+import { Physics } from '../../src/core/physics';
+import { Ride } from '../../src/core/rides';
 
 describe('the walked stack', () => {
   const city = new StackCity();
+  it('fits a three-car train to four actual platforms and opens onto the walkable side', async () => {
+    const phys = await Physics.create(), ride = new Ride(phys, stackRail());
+    expect(ride.cars).toHaveLength(3);
+    expect(ride.spec.stops).toHaveLength(4);
+    expect(PLATFORMS.map((s) => s.door)).toEqual([0, 1, 0, 0]);
+    for (const p of PLATFORMS) {
+      expect(city.streetAt(vec(p.wait))).toBe(DISTRICTS[p.district].id + '/' + p.floor.id);
+    }
+  });
   it('uses the street for fresh saves and renders its floor exactly once', () => {
     expect(city.geo.spawn).toEqual({ x: -104, y: SQUARE_Y, z: -28.5 });
     expect(city.spot('dragon-gate-square:way-in')).toEqual(city.geo.spawn);
@@ -38,5 +50,12 @@ describe('the walked stack', () => {
     }
     const path = nav.path(city.geo.spawn, city.spot('dragon-gate-square:qiao'));
     expect(path).not.toBeNull();
+    const fails: string[] = [];
+    for (const a of POINTS) {
+      const at = vec(a.at), home = vec(city.places[ORDER.indexOf(a.district)].spawn.at);
+      if (!nav.path(home, at, 300000)) fails.push('to ' + a.id);
+      if (!nav.path(at, home, 300000)) fails.push('from ' + a.id);
+    }
+    expect(fails).toEqual([]);
   });
 });

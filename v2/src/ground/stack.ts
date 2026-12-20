@@ -5,6 +5,7 @@ import { coveredRoadAt, STREET_ID } from '../look/street-plan';
 import { Build, type P3, type Span } from '../places/build';
 import type { Court, PlaceDef, Road } from '../places/types';
 import { HandCity } from './city';
+import { buildPlatform, PLATFORMS } from './stack-rail';
 import {
   DISTRICTS, FLOORS, ORDER, POINTS, SQUARE_Y, floorNear, legs, onFloor, point, role, streetName,
   type District, type Floor,
@@ -55,9 +56,15 @@ function definition(district: District): PlaceDef {
   for (const a of POINTS) if (a.district === district) spots[role(a)] = a.at;
   const at = district === 'square' ? point('spawn').at : onFloor(legs(first)[0]);
   spots[id + ':way-in'] = at;
+  const stop = PLATFORMS.find((p) => p.district === district);
+  if (stop) {
+    spots[id + ':platform'] = stop.wait;
+    spots[id + ':station'] ??= stop.wait;
+  }
   const build = (): Build => {
     const b = new Build();
     for (const f of fs) lay(b, f);
+    buildPlatform(b, district);
     if (district === 'square') {
       // The street kit is drawn separately. Only collisions and anchors belong here.
       for (const box of STREET.boxes) b.parts.push({ ...box, ghost: true });
