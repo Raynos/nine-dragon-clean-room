@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { DEFENSE_DEN } from '../../src/chapter/defense';
+import { DEFENSE_DEN, readDefense } from '../../src/chapter/defense';
 import type { FightEvent, Tell } from '../../src/combat/events';
 import type { Vec } from '../../src/core/hook';
 import { read, write } from '../../src/game/save';
@@ -84,6 +84,42 @@ it('warns of uncovered approaches, then holds all three waves with no previous r
   expect(next.game.log.flag('gauge-held')).toBe(true);
   expect(resumed.state.copy).toBe(1);
   expect(all(next)).toHaveLength(0);
+}, 30000);
+
+it('pays each guard once across saving mid-wave and restarting after a defeat', async () => {
+  expect(readDefense({ wave: 1, active: true })).toEqual({ wave: 1, active: true, retry: false, paid: 0 });
+  const s = await start();
+  use(s, 'Connect Ling’s copier', 38);
+  until(s, 6, () => all(s).length === 3);
+  expect(all(s)[0].hit(blow).killed).toBe(true);
+  const saved = saveAgain(s);
+  expect(saved.defense?.paid).toBe(1);
+
+  const next = await walk('Gauge Yard mid-wave reload', saved);
+  until(next, 6, () => all(next).length === 3);
+  const { game } = next, { fight } = game;
+  const earnings = () => [game.progress.totalXp, game.progress.save.bankedXp, game.progress.save.coins, game.save.gear.parts, game.save.gear.next];
+  const first = earnings(), [again, second, third] = all(next);
+  expect(again.hit(blow).killed).toBe(true);
+  expect(earnings()).toEqual(first);
+  expect(second.hit(blow).killed).toBe(true);
+  expect(earnings()).not.toEqual(first);
+  expect(game.save.defense?.paid).toBe(3);
+
+  third.begin(third.kind.attacks[0], fight.time + 1);
+  expect(fight.fighter.hurt(third.act!.tell, 100, { x: 0, y: 0, z: 1 }, 0, true)).toBe(true);
+  for (let i = 0; i < 180 && fight.fighter.down; i++) next.tick();
+  expect(game.downs).toBe(1);
+  expect(game.chapter!.defense.state.phase).toBe('retry');
+  use(next, 'Reset Ling’s copier', 38);
+  until(next, 6, () => all(next).length === 3);
+  const before = earnings(), [firstAgain, secondAgain, last] = all(next);
+  expect(firstAgain.hit(blow).killed).toBe(true);
+  expect(secondAgain.hit(blow).killed).toBe(true);
+  expect(earnings()).toEqual(before);
+  expect(last.hit(blow).killed).toBe(true);
+  expect(earnings()).not.toEqual(before);
+  expect(game.save.defense?.paid).toBe(7);
 }, 30000);
 
 it('can parry the visible saboteur and can spend earlier repairs on working defenses', async () => {

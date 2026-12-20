@@ -2,6 +2,7 @@ import { bagSheet } from '../../src/game/screens';
 import { describe, expect, it } from 'vitest';
 import { MAIN } from '../../src/chapter/campaign';
 import { buyChapterItem, chapterCompletionXp, chapterStock, grantReward } from '../../src/chapter/economy';
+import { placeWave, storyWave } from '../../src/chapter/encounters';
 import { asks, canDiscard, claim, lookOf, newGear, readGear, ROOM, salvage, slotOf, stow, UNIQUE_REWARDS, wear, wornOf, type Gear, type RewardId } from '../../src/game/items';
 import { MIN_XP, newProgress, Progress } from '../../src/game/progress';
 import { read, write } from '../../src/game/save';
@@ -130,30 +131,69 @@ describe('unique rewards', () => {
 });
 
 describe('minimum mission XP', () => {
-  it('reaches each gate on fixed payouts, caps at six and saves overflow as earned XP', () => {
+  it('reaches each gate even on sparse mandatory payouts, caps at six and keeps overflow', () => {
     const mandatory = [
       MAIN[0],
       ...Array.from({ length: 7 }, (_, i): Quest => ({ ...MAIN[0], id: `mission-${i + 2}`, xp: 0, steps: [] })),
     ];
-    const optional = { ...MAIN[0], id: 'optional', main: false, xp: 689 };
+    const optional = { ...MAIN[0], id: 'optional', main: false, xp: 2000 };
     const quests = [optional, ...mandatory];
     const direct = new Progress(), detour = new Progress();
-    detour.gain(chapterCompletionXp(quests, 'optional'));
+    detour.gain(chapterCompletionXp(quests, 'optional', detour.totalXp));
     for (const [n, quest] of mandatory.entries()) {
       for (const step of quest.steps) {
         direct.gain(step.xp ?? 0);
         detour.gain(step.xp ?? 0);
       }
-      const xp = chapterCompletionXp(quests, quest.id);
-      direct.gain(xp);
-      detour.gain(xp);
-      expect(direct.save.level).toBe(Math.min(n + 1, 6));
+      direct.gain(chapterCompletionXp(quests, quest.id, direct.totalXp));
+      detour.gain(chapterCompletionXp(quests, quest.id, detour.totalXp));
+      expect(direct.save.level).toBe(Math.min(Math.max(n + 1, 2), 6));
       expect(direct.totalXp).toBeGreaterThanOrEqual(MIN_XP[direct.save.level - 1]);
     }
     expect(MIN_XP).toEqual([0, 100, 310, 630, 1070, 1630]);
     expect(direct.save).toMatchObject({ level: 6, xp: 0 });
-    expect(detour.save).toMatchObject({ level: 6, xp: 0, bankedXp: 689 });
+    expect(detour.save).toMatchObject({ level: 6, xp: 0, bankedXp: 440 });
     expect(detour.gain(25)).toEqual([]);
-    expect(detour.save.bankedXp).toBe(714);
+    expect(detour.save.bankedXp).toBe(465);
   });
+
+  it('pays the authored completion plus only the shortfall still needed after combat', () => {
+    const ward = MAIN.find(q => q.id === 'the-surgeon')!;
+    expect(chapterCompletionXp(MAIN, ward.id, 885)).toBe(185);
+    expect(chapterCompletionXp(MAIN, ward.id, 995)).toBe(75);
+    expect(chapterCompletionXp(MAIN, ward.id, 1500)).toBe(75);
+    const direct = new Progress();
+    for (const [i, q] of MAIN.entries()) {
+      for (const step of q.steps) direct.gain(step.xp ?? 0);
+      direct.gain(chapterCompletionXp(MAIN, q.id, direct.totalXp));
+      expect(direct.save.level).toBe(Math.min(Math.max(i + 1, 2), 6));
+    }
+  });
+});
+
+it.each(['city', 'quiet', 'rare road'])('keeps the story roster fixed and preserves a repeatable camp’s XP on seed %s', async (seed) => {
+  const { game, put, tick } = await walk(seed);
+  const { fight } = game;
+  const den = 'dragon-gate-square:tables';
+  const blow = { amount: 9000, poise: 4, heavy: true, knock: 0, dx: 0, dz: 1 };
+  fight.rng.chance = () => true;
+  storyWave(game, den);
+  put(den);
+  const guards = fight.dens.of(den);
+  expect(guards.map(f => f.name)).toEqual(['Cleaver Boy', 'Cleaver Boy']);
+  expect(guards[0].hit(blow).killed).toBe(true);
+  expect(game.progress.totalXp).toBe(4);
+
+  const drop = 'economy-test-camp';
+  fight.dens.add(placeWave(game, drop, game.at(den), {
+    name: 'Repeatable camp', level: 1, guards: ['cleaver_boy', { kind: 'cleaver_boy', rare: false }],
+  }));
+  tick(5);
+  const [rare, plain] = fight.dens.of(drop);
+  expect(rare.name).toBe('Gold-Tooth Bouncer');
+  expect(plain.name).toBe('Cleaver Boy');
+  expect(plain.hit(blow).killed).toBe(true);
+  expect(game.progress.totalXp).toBe(24);
+  expect(rare.hit(blow).killed).toBe(true);
+  expect(game.progress.totalXp).toBe(84);
 });

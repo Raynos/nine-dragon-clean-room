@@ -72,22 +72,19 @@ export function grantReward(gear: Gear, id: RewardId): { item: Item; queued: boo
 }
 
 /**
- * The main line has a minimum of level one at the end of Dead Drop,
- * then rises a level with each mission through Hawk. Only XP written
- * on required quest steps and completions counts toward the floor.
+ * Dead Drop unlocks the crossbow for the Station. From West Market
+ * through Hawk, each mission raises the minimum by a level.
+ * Combat and step awards already received count toward that minimum.
  */
-export function chapterCompletionXp(quests: readonly Quest[], id: string): number {
-  let mandatory = 0, level = 1;
+export function chapterCompletionXp(quests: readonly Quest[], id: string, earnedXp: number): number {
+  let main = 0;
   for (const q of quests) {
-    if (!q.main) {
-      if (q.id === id) return q.xp;
-      continue;
+    if (q.id === id) {
+      if (!q.main) return q.xp;
+      const gate = MIN_XP[Math.min(TOP_LEVEL - 1, Math.max(1, main))];
+      return Math.max(q.xp, gate - earnedXp);
     }
-    mandatory += q.steps.reduce((sum, step) => sum + (step.xp ?? 0), 0) + q.xp;
-    const shortfall = Math.max(0, MIN_XP[level - 1] - mandatory);
-    if (q.id === id) return q.xp + shortfall;
-    mandatory += shortfall;
-    level = Math.min(TOP_LEVEL, level + 1);
+    if (q.main) main++;
   }
   return 0;
 }

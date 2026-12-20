@@ -697,7 +697,7 @@ export class Game {
       const g = e.step.goal, won = g.do === 'go' && !!g.race && !this.fight.dens.of(g.at).some((f) => f.first);
       if (e.brisk || won) { this.win(15); this.say('First down the stairs'); }
     }
-    if (e.type === 'quest_done') { this.win(e.quest.coins); this.gain(this.chapter ? chapterCompletionXp(this.log.quests, e.quest.id) : e.quest.xp); }
+    if (e.type === 'quest_done') { this.win(e.quest.coins); this.gain(this.chapter ? chapterCompletionXp(this.log.quests, e.quest.id, this.progress.totalXp) : e.quest.xp); }
     if (e.type === 'scene') this.scene(e.id, e.quest, e.step);
   }
   private scene(id: SceneId, _quest: Quest, step: Step): void {

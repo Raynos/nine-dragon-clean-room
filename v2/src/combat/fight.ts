@@ -218,8 +218,13 @@ export class Fight {
     f.dispose();
   }
   died(f: Foe, cause: Cause, credited: boolean): void {
+    const earned = credited && !f.rewarded;
     const size = f.kind.elite || f.rare ? 3 : 1;
-    this.emit({ type: 'kill', foe: f, cause, credited, xp: credited ? foeXp(f.level, this.fighter.level) * size : 0 });
+    const repeatable = this.dens.has(f.den) && !this.dens.keeps(f.den);
+    const ordinary = this.fighter.stackKit && f.rank === 'common' && !repeatable;
+    const share = f.level <= 2 ? 0.2 : f.level <= 4 ? 0.45 : 0.65;
+    const xp = Math.max(1, Math.round(foeXp(f.level, this.fighter.level) * (ordinary ? share : size)));
+    this.emit({ type: 'kill', foe: f, cause, credited: earned, xp: earned ? xp : 0 });
   }
   /** the hero fell: back on their feet at `at`, and every den whole again */
   revive(at: Vec): void {

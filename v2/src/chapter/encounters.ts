@@ -61,7 +61,10 @@ export function storyWave(g: Game, id: string): void {
   const at = id === 'dragon-vein:hawk' ? HAWK_ARENA.posts[g.log.flag('hawk-pipe') ? 2 : g.log.flag('hawk-duel') ? 1 : 0] : g.at(id);
   const h = g.hero.pos;
   const coming = Math.hypot(h.x - at.x, h.y - at.y, h.z - at.z) < 16 && Math.abs(h.y - at.y) < 3;
-  g.fight.dens.add({ ...placeWave(g, id, at, plan), once: true, coming });
+  const den = placeWave(g, id, at, plan);
+  // A required fight keeps its authored roster and rewards across seeds.
+  const foes = den.foes.map(f => ({ ...f, rare: f.rare ?? false }));
+  g.fight.dens.add({ ...den, foes, once: true, coming });
 }
 
 export const COLLECTOR = 'mei-shutter';

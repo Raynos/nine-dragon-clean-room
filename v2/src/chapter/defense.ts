@@ -14,10 +14,19 @@ export const DEFENSE_CONTROLS = {
   pressure: 'Open the pressure diversion',
   power: 'Power the east shutter',
 } as const;
-export interface DefenseSave { wave: 0 | 1 | 2; active: boolean; retry: boolean }
+export interface DefenseSave {
+  wave: 0 | 1 | 2;
+  active: boolean;
+  retry: boolean;
+  /** One bit per rewarded attacker in the current wave. */
+  paid: number;
+}
 export function readDefense(value: unknown): DefenseSave {
   const s = value && typeof value === 'object' ? value as Partial<DefenseSave> : {};
-  return { wave: s.wave === 1 || s.wave === 2 ? s.wave : 0, active: s.active === true, retry: s.retry === true };
+  const wave = s.wave === 1 || s.wave === 2 ? s.wave : 0;
+  const slots = 1 << waves[wave].length;
+  const paid = typeof s.paid === 'number' && Number.isInteger(s.paid) && s.paid >= 0 && s.paid < slots ? s.paid : 0;
+  return { wave, active: s.active === true, retry: s.retry === true, paid };
 }
 
 type Lane = keyof typeof GAUGE.entrances;
@@ -126,6 +135,7 @@ export class YardDefense {
         this.foes.some((f) => f.alive && !f.gone)) return;
     if (this.save.wave < 2) {
       this.save.wave = this.save.wave === 0 ? 1 : 2;
+      this.save.paid = 0;
       this.integrity = Math.min(1, this.integrity + .34);
       this.prepare();
       g.bark('ling.cover');
@@ -182,6 +192,7 @@ export class YardDefense {
     const spawn = options.map((p) => g.nav.nearest(p, 1)).find((p) => p && Math.abs(p.y - at.y) < .75 && g.fight.ready(p) && hasSpace(p));
     if (!spawn) { this.interval = .35; return; }
     const foe = g.fight.spawn(plan.kind, this.save.wave === 2 ? 6 : 5, spawn, { den: DEFENSE_DEN });
+    foe.rewarded = !!(this.save.paid & (1 << this.wave.length));
     if (plan.raid) foe.raidTarget(GAUGE.target, SABOTAGE);
     foe.wake();
     this.wave.push(foe);
@@ -223,6 +234,10 @@ export class YardDefense {
     if (this.g.time >= this.reset) { this.reset = this.g.time + 3; this.g.bark('ling.again'); }
   }
   private fought(e: FightEvent): void {
+    if (e.type === 'kill' && e.credited && e.foe.den === DEFENSE_DEN) {
+      const slot = this.wave.indexOf(e.foe);
+      if (slot >= 0) this.save.paid |= 1 << slot;
+    }
     if (e.type !== 'raid_strike' || e.tell.foe.den !== DEFENSE_DEN || !this.current || !this.save.active) return;
     this.integrity = Math.max(0, this.integrity - (this.save.wave === 2 ? .28 : .23));
     this.disrupted = 2.7;

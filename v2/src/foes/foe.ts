@@ -188,6 +188,8 @@ export class Foe {
   /** which part of him this is, for his bar */
   get phase(): { now: number; of: number } | null { const b = this.fight.boss; return this.boss && b.foe === this ? { now: b.part + 1, of: this.boss.parts.length } : null; }
   readonly den: string;
+  /** This opponent already paid out before a story wave was retried. */
+  rewarded = false;
   /** which of its den it is; none: a friend who came */
   place = -1;
   /** the ground it knows: its own District's, in the city */
