@@ -305,7 +305,8 @@ export class GameHud {
     const selectedJob = !pin && !pausedPin && g.directions.work;
     const objective = g.directions.words;
     if (objective && this.last.step !== objective) { this.last.step = objective; el.goal.classList.remove('new'); void el.goal.offsetWidth; el.goal.classList.add('new'); }
-    const train = g.trainIn === null ? '' : g.trainIn > 1 ? `Train in ${Math.ceil(g.trainIn)} s` : 'The train is in';
+    const eta = g.trainIn;
+    const train = eta === null ? '' : eta > 0 ? `Train in ${Math.ceil(eta)} s` : 'The train is in';
     const goal = t?.step.goal, foes = goal?.do === 'fight' && g.fight.fighting ? g.fight.dens.of(goal.den).filter((x) => x.alive).length : 0;
     const under = foes ? `${foes} left` : g.astray ? `This train goes the other way. Stay on: it turns round at ${g.stopName}` : g.missed ? `You rode past ${g.missed}. Stay on: the train comes back` : g.stopName ? `${g.atStop ? 'This is' : 'Next stop:'} ${g.stopName}` : train || way || t?.quest.name;
     const job = g.chapter?.contracts.current, race = g.chapter?.laundry.race;

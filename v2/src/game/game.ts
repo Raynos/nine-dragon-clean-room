@@ -451,12 +451,13 @@ export class Game {
     this.save.spot = { at: { ...safe }, on };
   }
   /** seconds until the train the hero waits for is in, when they wait for one */
-  trainIn: number | null = null;
+  get trainIn(): number | null { return this.chapter?.escape.trainIn ?? this.rideIn; }
+  private rideIn: number | null = null;
   /** who comes to a platform for a quest's train sees it come, and does not wait out a whole round */
   private ridden: Ride | null = null;
   private meetTrain(): void {
     const g = this.log.tracked()?.step.goal, to = g?.do === 'ride' && !this.riding ? this.target() : null;
-    this.trainIn = null;
+    this.rideIn = null;
     // aboard, the driver does not wait for anybody else
     if (g?.do === 'ride' && this.rides.carrying?.spec.id === g.line && this.atStop) this.rides.carrying.dwell({ most: 2.5 });
     // where they get off, for the camera: it holds until they are out, though the step is done as the doors open
@@ -473,7 +474,7 @@ export class Game {
     if (r.at === i && to.left < 120) r.dwell({ least: 3 });
     if (to.left > 45) return;
     for (let before = 115; r.eta(i) > 14 && before < 420; before += 30) if (r.bring(i, before, this.hero.pos)) break;
-    if (to.left < 14) this.trainIn = r.eta(i);
+    if (to.left < 14) this.rideIn = r.eta(i);
   }
   /** the nearest boarding platform of a ride's line */
   private stationFor(g: { line: string; to: string }): { id: string; name: string } | null {

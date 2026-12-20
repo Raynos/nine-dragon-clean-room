@@ -107,6 +107,19 @@ export class Escape {
     const p = toCar(this.rail.cars[ESCAPE_CAR].pose, this.g.hero.pos);
     return Math.abs(p.x) < .7 && Math.abs(p.y) < .23 && Math.abs(p.z - ESCAPE.pa.z) < 1.05;
   }
+  /** The escape is an activity, so the usual ride objective has no timetable.
+   * Report the platform we actually send the player to, including on Continue. */
+  get trainIn(): number | null {
+    const phase = this.phase;
+    if ((phase !== 'platform' && phase !== 'finale') || this.g.riding || this.rail.aboard !== null) return null;
+    const stop = this.sent ? this.save.stop : STATION;
+    if (dist(this.g.hero.pos, this.g.chapter!.carriage.rearWaitAt(stop)) >= 14) return null;
+    const eta = this.rail.eta(stop);
+    // The dispatcher may be bringing this train forward. Do not flash a
+    // full-loop time before that request has actually reached the driver.
+    return eta <= 22 ? eta : null;
+  }
+
   get objective(): { at: Vec; text: string } | null {
     const { g } = this, phase = this.phase;
     if (phase === 'idle') return null;
@@ -136,7 +149,11 @@ export class Escape {
     if (this.rail.aboard !== null && !this.rail.onTop) {
       return { at: this.nav.path(g.hero.pos, this.paAt)?.[0] ?? this.paAt, text: 'Go to the rear carriage' };
     }
-    return { at: g.chapter!.carriage.rearBoardAt(this.sent ? this.save.stop : STATION), text: 'Board carriage three of the last train' };
+    const stop = this.sent ? this.save.stop : STATION;
+    const at = g.chapter!.carriage.rearBoardAt(stop);
+    const open = this.rail.at === stop && this.rail.doorOpen[ESCAPE_CAR][PLATFORMS[stop].door];
+    const waiting = !open && dist(g.hero.pos, g.chapter!.carriage.rearWaitAt(stop)) < 2.5;
+    return { at, text: waiting ? 'Wait here for carriage three' : 'Board carriage three of the last train' };
   }
 
   tick(): void {

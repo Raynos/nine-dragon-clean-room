@@ -29,6 +29,12 @@ The first laundry route tells the player to use the green ring when the rack sta
 
 An emulated phone walked from the Goods Yard save point to the crank, raised the rack by touch, hooked it, cut the line and tapped the same marked ring again. The trusted second tap arrived 0.133 s before the end of recovery. The Courier caught the line without another tap and landed on the rack while it was moving at 7.05 m/s. The focused 26-test run covers four points on the rising rack, its ordinary route and ladder, the Switch House, and train-roof recovery.
 
+## The last train
+
+On approach to the rear platform mark, the objective leads to carriage three. The instruction to board depends on the actual door on that side of the platform. At the mark, a closed door gives a waiting instruction. The arrival estimate follows the train that the dispatcher calls, including after Continue. The counter clears as you board.
+
+During a continuous phone-tier run the courier spent roughly twelve seconds at that mark with no direction input. Before the change the objective asked the player to board throughout the wait. The first test also caught a stale 96-second estimate when the train had already been called in and was twelve seconds out. The test now watches the live arrival, door opening, boarding and move to the transmitter. The same test file resumes a pending finale and boards again.
+
 ## Tower Yard
 
 The approach to Pang exposed two separate problems. Walking within earshot of Pang let a question about the Night Porter take priority over showing him a ticket. The campaign could stall there. An active conversation now has priority as you approach. The Station test walks in from outside talking range and checks that the optional question returns. Both chapter routes reached the finale after this fix.

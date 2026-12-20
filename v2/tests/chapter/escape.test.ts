@@ -170,6 +170,24 @@ function board(s: Play): void {
   guide(s, pa, () => rail.aboard === ESCAPE_CAR && dist(s.hero.pos, pa()) < .52);
 }
 
+it('tells a waiting courier when to board, keeps the live train time and clears it on boarding', async () => {
+  const s = await start('open-gates', 5, ['escape-release', 'escape-evacuated']);
+  const rail = s.rides.get('monorail'), { escape, carriage } = s.game.chapter!;
+  const wait = carriage.rearWaitAt(STATION);
+  expect(rail.at).not.toBe(STATION);
+  expect(escape.objective?.at).toEqual(wait);
+  expect(s.game.words).toBe('Wait here for carriage three');
+  expect(escape.trainIn).toBeGreaterThan(0);
+  expect(s.game.trainIn).toBeCloseTo(rail.eta(STATION), 0);
+  until(s, 48, () => rail.at === STATION && rail.doorOpen[ESCAPE_CAR][PLATFORMS[STATION].door]);
+  expect(escape.trainIn).toBe(0);
+  expect(s.game.words).toBe('Board carriage three of the last train');
+  board(s);
+  until(s, 1, () => s.game.trainIn === null);
+  expect(escape.trainIn).toBeNull();
+  expect(s.game.words).toContain('Broadcast');
+});
+
 it('broadcasts in the real rear carriage and reboards after loading the pending finale', async () => {
   const s = await start('open-gates', 5, ['escape-release', 'escape-evacuated']);
   const { escape } = s.game.chapter!, rail = s.rides.get('monorail');
