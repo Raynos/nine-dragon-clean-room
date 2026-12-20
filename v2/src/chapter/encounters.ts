@@ -73,9 +73,8 @@ export function squareCamps(g: Game): void {
   const special = (id: string, key: string, name: string, kind: KindId, variant: VariantId, passive: boolean) => {
     const at = g.at(role(point(key)));
     const den = placeWave(g, id, at, { name, level: 2, guards: [kind], variant, width: 5 });
-    g.fight.dens.add({ ...den, passive, once: id === BREAKER, respawn: 90 });
+    g.fight.dens.add({ ...den, passive, respawn: 90 });
   };
   special('square-elite', 'square-elite', 'Toll Collector', 'red_pole', 'toll_collector', false);
   special(THREAD, 'square-rare-1', 'Red Thread', 'rope_dart', 'red_thread', true);
-  if (!g.log.flag('switch-lit')) special(BREAKER, 'dimming-sun', 'Dimming Sun', 'visor_blade', 'dimming_sun', true);
 }

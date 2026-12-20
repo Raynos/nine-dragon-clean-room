@@ -1,5 +1,6 @@
 // What a game is, for its save: the progress, the quests, where they stood, how long they have played.
 import { CHAPTER, MAIN as CHAPTER_MAIN } from '../chapter/campaign';
+import type { SwitchRun } from '../chapter/switch';
 import type { Vec } from '../core/hook';
 import { noQuests, type QuestSave } from '../quests/log';
 import { MAIN } from '../quests/main';
@@ -20,6 +21,7 @@ export interface GameSave {
   spot: { at: Vec; on: string };
   /** lift stations that are open */
   lifts: string[];
+  switch?: SwitchRun;
   seconds: number;
 }
 export const freshSave = (): GameSave => ({ progress: newProgress(), gear: newGear(), quests: noQuests(), spot: { at: pointOf(START), on: START }, lifts: [], seconds: 0 });

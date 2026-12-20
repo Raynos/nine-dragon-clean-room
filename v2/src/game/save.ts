@@ -5,6 +5,7 @@
 import { MEMORY } from '../chapter/chapter';
 import { CHAPTER } from '../chapter/campaign';
 import { CONNECTION_FLAGS, districtAt, districtOpen } from '../chapter/connections';
+import { readSwitch, SWITCH_FLAGS } from '../chapter/switch';
 import { heldPlan } from '../city/held';
 import type { Vec } from '../core/hook';
 import type { Nav } from '../foes/nav';
@@ -87,9 +88,10 @@ export function read(raw: string | null): Loaded | 'newer' | null {
     });
   }
   // (and what happened on the way, which is nobody's quest)
-  if (handCity()?.stack) for (const f of [...MEMORY, ...CONNECTION_FLAGS]) real.add(f);
+  if (handCity()?.stack) for (const f of [...MEMORY, ...CONNECTION_FLAGS, ...SWITCH_FLAGS]) real.add(f);
   for (const f of MOMENT_FLAGS) real.add(f);
   save.quests.flags = [...flags].filter((f) => real.has(f));
+  if (handCity()?.stack) save.switch = readSwitch(s.switch, flags.has('switch-lit'));
   save.quests.carry = [...carry] as GameSave['quests']['carry'];
   save.quests.tracked = typeof q.tracked === 'string' && q.tracked in save.quests.on ? q.tracked : null;
 
