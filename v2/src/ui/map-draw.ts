@@ -29,7 +29,7 @@ const AIR: readonly (readonly [number, string])[] = [[460, '#2a3b44'], [330, '#2
 export const topOf = (y: number): string => mix(TOP, y);
 export const edgeOf = (y: number): string => mix(EDGE, y);
 export const INK = '#0a0f12', PAPER = '#f1ece0', GOLD = '#ffc65c', RED = '#e0432c', BRASS = '#c99a44';
-const FACE = 'system-ui, sans-serif', HAN = '"Noto Serif TC", "Songti TC", STSong, serif';
+const FACE = 'system-ui, sans-serif', HAN = '"Nine Dragon Song", "Songti TC", STSong, serif';
 
 /** `k`: pixels to a metre; `u`, `v`: the point of the sheet in the middle */
 export interface View { w: number; h: number; k: number; u: number; v: number }

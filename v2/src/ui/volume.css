@@ -42,7 +42,7 @@
 .sv-alt {margin:13px 0}
 .sv-alt b {font-size:clamp(26px,3cqw,37px);letter-spacing:-.05em;line-height:1;white-space:nowrap}
 .sv-alt small {font-size:17px}
-.sv-alt [lang] {color:var(--sv-amber);font:800 20px/1.1 "Noto Serif TC",serif;margin-left:10px;text-align:right}
+.sv-alt [lang] {color:var(--sv-amber);font:800 20px/1.1 "Nine Dragon Song",serif;margin-left:10px;text-align:right}
 .sv-file p,#screen .chart .survey .sv-file p {font:400 16px/1.54 system-ui,sans-serif;color:#cee0d8;margin:0 0 16px}
 .sv-file .sv-closed,#screen .chart .survey .sv-file .sv-closed {color:var(--sv-amber)}
 .survey .sv-visit,#screen .chart .survey .sv-visit {background:#ffcf80;color:#0d2625;min-height:46px;width:100%;text-align:left;padding-inline:13px}

@@ -15,7 +15,7 @@ type Stops = StackRailSpec['platforms'];
 function atlas(stops: Stops): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 1024;
-  const c = canvas.getContext('2d')!, tc = '"Noto Serif TC", "Songti TC", "PingFang TC", serif';
+  const c = canvas.getContext('2d')!, tc = '"Nine Dragon Song", "Songti TC", "PingFang TC", serif';
   const box = (fill: string, x: number, y: number, w: number, h: number) => {
     c.fillStyle = fill; c.fillRect(x, y, w, h);
   };
@@ -73,7 +73,7 @@ function atlas(stops: Stops): THREE.CanvasTexture {
   // The line is made before the look has loaded its Traditional Chinese face.
   // Keep the system face as a fallback on a device with local fonts only.
   const glyphs = '九龍城小心空隙出口' + stops.map((s) => s.zh).join('');
-  document.fonts.load('900 64px "Noto Serif TC"', glyphs).then(() => {
+  document.fonts.load('900 64px "Nine Dragon Song"', glyphs).then(() => {
     coat(); tex.needsUpdate = true;
   }).catch(() => {});
   return tex;

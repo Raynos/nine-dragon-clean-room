@@ -356,7 +356,7 @@ function sealFace(): THREE.CanvasTexture {
     g.beginPath(); (g.roundRect ? g.roundRect(26, 26, S - 52, S - 52, 10) : g.rect(26, 26, S - 52, S - 52)); g.fill();
     g.globalCompositeOperation = 'source-over';
     g.fillStyle = '#c0220f'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.font = '700 176px "LXGW WenKai TC", "Noto Serif TC", serif';
+    g.font = '700 176px "Nine Dragon Kai", "Nine Dragon Song", serif';
     g.fillText('升', S / 2, S / 2 + 8);
     // (where the ink did not take)
     g.globalCompositeOperation = 'destination-out';
@@ -369,7 +369,7 @@ function sealFace(): THREE.CanvasTexture {
   draw();
   // (the brush-written face of the signs, once it has this word)
   const fonts = (document as Document).fonts as FontFaceSet | undefined;
-  if (fonts?.load) void fonts.load('700 176px "LXGW WenKai TC"', '升').then(draw, () => undefined);
+  if (fonts?.load) void fonts.load('700 176px "Nine Dragon Kai"', '升').then(draw, () => undefined);
   return t;
 }
 

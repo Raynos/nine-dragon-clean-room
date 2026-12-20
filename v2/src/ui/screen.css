@@ -4,7 +4,7 @@
 :root {
   --glass: #0d1316d9; --glass-2: #182126f0; --sheet: #11181c; --sheet-2: #1d272c; --steel: #66747a; --steel-2: #36434a; --cinnabar: #e0432c; --gilt: #ffc65c; --neon: #35f0e0; --text: #f1ece0; --dim: #b3bdbe;
   --plate: linear-gradient(#212c31f0, #0d1316f0);
-  --face: system-ui, sans-serif; --cond: "Avenir Next Condensed", "DIN Alternate", Bahnschrift, "Roboto Condensed", "Arial Narrow", system-ui, sans-serif; --han: "Noto Serif TC", "Songti TC", STSong, "Noto Serif CJK TC", serif;
+  --face: system-ui, sans-serif; --cond: "Avenir Next Condensed", "DIN Alternate", Bahnschrift, "Roboto Condensed", "Arial Narrow", system-ui, sans-serif; --han: "Nine Dragon Song", "Songti TC", STSong, "Noto Serif CJK TC", serif;
   /* a square with its corners cut off */
   --cut: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0 calc(100% - 9px), 0 9px);
 }

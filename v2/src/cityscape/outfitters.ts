@@ -30,7 +30,7 @@ function nameplate(s:Counter) {
     c.textAlign='center';c.textBaseline='middle';c.fillStyle=enamel;
     c.font='bold 24px sans-serif';c.fillText(owner,79,40,106);
     c.font='900 65px sans-serif';c.fillText(no,79,88);
-    c.fillStyle='#fff1c9';c.font='900 84px "Noto Serif TC",serif';c.fillText(zh,326,76,330);
+    c.fillStyle='#fff1c9';c.font='900 84px "Nine Dragon Song",serif';c.fillText(zh,326,76,330);
     c.fillRect(505,26,2,92);
     c.font='900 39px sans-serif';
     const split=title.indexOf(' ');

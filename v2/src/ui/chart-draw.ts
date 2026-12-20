@@ -213,7 +213,7 @@ export function drawChart(g: CanvasRenderingContext2D,v:View,d:number,c:Chart): 
         placed.add(f.name);
         const zh=HALLS[f.id], baseline=y+dy-(small?23:29);
         if(zh && (f.floor[3]-f.floor[2])*k>70 && reserve(x,baseline,zh.length*(small?8:11),small?8:10)){
-          g.font='bold '+(small?15:20)+'px "Songti TC", "Noto Serif TC", serif';
+          g.font='bold '+(small?15:20)+'px "Songti TC", "Nine Dragon Song", serif';
           g.fillStyle='#eed3a0';g.strokeStyle='#122925';g.lineWidth=2.8;g.strokeText(zh,x,baseline);g.fillText(zh,x,baseline);
         }
         break;

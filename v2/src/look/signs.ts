@@ -3,8 +3,7 @@
 //   neon   outlined tube characters on a dark board, the light itself
 //   box    a lit acrylic lightbox
 //   paint  a painted board, lit by the scene
-import '@fontsource/noto-serif-tc/900.css';
-import '@fontsource/lxgw-wenkai-tc/700.css';
+import './letters/signs.css';
 import * as THREE from 'three/webgpu';
 import { attribute, uv, texture, vec2, vec3, float, step, abs, mix, sin, normalGeometry, positionWorld, normalWorldGeometry, hash, uniform } from './tsl';
 import type { LookCtx } from './surface';
@@ -153,8 +152,8 @@ export async function signLetters(
     for (const ch of s.text) letters.add(ch);
   }
   const jobs: Promise<unknown>[] = [];
-  if (song.size) jobs.push(load(`900 ${CELL}px "Noto Serif TC"`, [...song].join('')));
-  if (kai.size) jobs.push(load(`700 ${CELL}px "LXGW WenKai TC"`, [...kai].join('')));
+  if (song.size) jobs.push(load(`900 ${CELL}px "Nine Dragon Song"`, [...song].join('')));
+  if (kai.size) jobs.push(load(`700 ${CELL}px "Nine Dragon Kai"`, [...kai].join('')));
   const fonts = Promise.allSettled(jobs);
   let timer: ReturnType<typeof setTimeout> | undefined;
   const limit = new Promise<null>(resolve => { timer = setTimeout(() => resolve(null), patience); });
@@ -240,7 +239,7 @@ export class SignAtlas {
 
   private draw(ctx: CanvasRenderingContext2D, s: SignSpec, x: number, y: number, w: number, h: number, m: number): void {
     const chars = [...s.text];
-    const font = s.font === 'kai' ? `700 ${CELL * 0.92}px "LXGW WenKai TC"` : `900 ${CELL * 0.9}px "Noto Serif TC"`;
+    const font = s.font === 'kai' ? `700 ${CELL * 0.92}px "Nine Dragon Kai"` : `900 ${CELL * 0.9}px "Nine Dragon Song"`;
     ctx.save();
     ctx.beginPath();
     ctx.rect(x, y, w, h);

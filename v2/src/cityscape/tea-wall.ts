@@ -67,7 +67,7 @@ function advert(ctx:CanvasRenderingContext2D) {
   }
   fill(vermilion,875,48,276,540);
   ctx.textAlign='center'; ctx.textBaseline='middle';
-  ctx.font='900 124px "Noto Serif TC","Songti TC",serif';
+  ctx.font='900 124px "Nine Dragon Song","Songti TC",serif';
   ctx.fillStyle=paper;
   [...'七記茶莊'].forEach((c,i)=>ctx.fillText(c,1013,121+i*132));
   fill(ink,48,568,1103,84);
@@ -198,7 +198,7 @@ const inkMetal=0x294448;
 function record(ctx:CanvasRenderingContext2D, mask:number) {
   ctx.fillStyle='#143e3a'; ctx.fillRect(0,0,192,768);
   ctx.textAlign='center'; ctx.textBaseline='middle';
-  ctx.fillStyle='#ffdb90'; ctx.font='bold 52px "Noto Serif TC",serif';
+  ctx.fillStyle='#ffdb90'; ctx.font='bold 52px "Nine Dragon Song",serif';
   ctx.fillText('殘局',96,55);
   for(let i=0;i<3;i++) {
     ctx.save(); ctx.translate(96,191+209*i); ctx.rotate([-.052,.032,-.017][i]);
@@ -212,7 +212,7 @@ function record(ctx:CanvasRenderingContext2D, mask:number) {
       ctx.strokeStyle='#a6321c'; ctx.lineWidth=6;
       ctx.beginPath(); ctx.arc(0,0,56,0,2*Math.PI); ctx.stroke();
       ctx.lineWidth=2; ctx.beginPath(); ctx.arc(0,0,49,0,2*Math.PI); ctx.stroke();
-      ctx.fillStyle='#9c2f1c'; ctx.font='900 76px "Noto Serif TC",serif'; ctx.fillText(['俥','兵','傌'][i],0,4);
+      ctx.fillStyle='#9c2f1c'; ctx.font='900 76px "Nine Dragon Song",serif'; ctx.fillText(['俥','兵','傌'][i],0,4);
     } else {
       ctx.strokeStyle='#9a724e'; ctx.lineWidth=2;
       ctx.beginPath(); ctx.arc(0,33,49,0,2*Math.PI); ctx.stroke();
@@ -237,7 +237,7 @@ export class TeaWall extends T.Group {
     sheet(lettering(phone?720:1200,phone?420:700,advert),2.12,1.237,-.08,2.295,.172);
     sheet(lettering(192,768,ctx=>{
       ctx.fillStyle='#942c19'; ctx.fillRect(0,0,192,768);
-      ctx.fillStyle='#ffdd9a'; ctx.font='900 123px "Noto Serif TC","Songti TC",serif';
+      ctx.fillStyle='#ffdd9a'; ctx.font='900 123px "Nine Dragon Song","Songti TC",serif';
       ctx.textAlign='center'; ctx.textBaseline='middle';
       [...'茶樓點心'].forEach((c,i)=>ctx.fillText(c,96,128+i*169));
     }),.411,1.667,-1.59,2.21,.163);

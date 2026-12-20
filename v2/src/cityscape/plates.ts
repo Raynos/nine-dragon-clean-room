@@ -21,7 +21,7 @@ export function legends(group: THREE.Group, plates: Plate[]) {
   sheet.height = pages * height;
   const ctx = sheet.getContext('2d')!;
   const pos: number[] = [], uv: number[] = [], faces: number[] = [];
-  const tc = '"Noto Serif TC", "Songti TC", "PingFang TC", serif';
+  const tc = '"Nine Dragon Song", "Songti TC", "PingFang TC", serif';
   for (let i = 0; i < plates.length; i++) {
     const [zh, name, x, y, z, w, yaw = 0, coat = 'jade'] = plates[i];
     const [bg, ink, trim] = palette[coat], column = i % 2, row = i >> 1;

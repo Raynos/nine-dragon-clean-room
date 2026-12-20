@@ -6,7 +6,7 @@
 #game button { font: inherit; color: var(--text); background: var(--plate); border: 1.5px solid var(--steel); border-radius: 4px; pointer-events: auto; touch-action: manipulation; min-height: 46px; padding: 8px 14px; }
 #game .icon { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 /* what can be done, drawn in steel and one light (icons.ts, DEEDS) */
-.deed { --light: var(--gilt); --body: #e9eef0; overflow: visible; } .deed .s { fill: var(--body); } .deed .a { fill: var(--light); } .deed :is(.l, .m) { fill: none; stroke: var(--body); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; } .deed .m { stroke: var(--light); stroke-width: 2; } .deed .m.w { stroke-width: 3.5; } .deed text { font-family: "Songti TC", STSong, "Noto Serif TC", "Noto Serif CJK TC", serif; }
+.deed { --light: var(--gilt); --body: #e9eef0; overflow: visible; } .deed .s { fill: var(--body); } .deed .a { fill: var(--light); } .deed :is(.l, .m) { fill: none; stroke: var(--body); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; } .deed .m { stroke: var(--light); stroke-width: 2; } .deed .m.w { stroke-width: 3.5; } .deed text { font-family: "Songti TC", STSong, "Nine Dragon Song", "Noto Serif CJK TC", serif; }
 #game kbd { box-sizing: border-box; min-width: 22px; padding: 1px 5px; font: 700 15px/1.15 var(--cond); text-align: center; color: #10171a; background: linear-gradient(#e6ebe9, #a9b5b6); border: 1px solid #0a0f12; border-radius: 3px; }
 
 /* ---- what to do, and under it whom the fight is with */
