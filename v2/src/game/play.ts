@@ -64,7 +64,7 @@ import { desks, openDesk } from '../chapter/desks';
 import { dressCourier } from '../hero/equipment';
 import { RACK } from '../places/stack/rack';
 import { StreetPower } from '../cityscape/power';
-import type { KitePhoto } from '../chapter/kite';
+import { printFov, type KitePhoto } from '../chapter/kite';
 import { WindLine } from '../cityscape/kite';
 import { HawkSight } from '../cityscape/hawk-sight';
 import { GaugeYard } from '../cityscape/gauge-yard';
@@ -82,6 +82,7 @@ import { DispatchView } from '../cityscape/dispatch';
 import { YardFight } from '../cityscape/yard-fight';
 import { Court } from '../cityscape/court';
 import { Keepsakes } from '../cityscape/keepsakes';
+import { WindPrint } from '../ui/wind-print';
 import { Bulletins } from '../cityscape/bulletins';
 import { Stores } from '../cityscape/stores';
 import { Rack } from '../cityscape/rack';
@@ -199,6 +200,7 @@ export class Play {
   private readonly archive: FloodArchive | null;
   private readonly ward: Ward | null;
   private readonly steps: Steps | null;
+  private readonly finder:WindPrint|null;
   private exposure: KitePhoto | null = null;
   private readonly kites: WindLine | null;
   private readonly market: Market | null;
@@ -281,6 +283,7 @@ export class Play {
     this.dispatch = this.game.chapter && new DispatchView(scene, this.game.chapter.station);
     this.keepsakes = this.game.chapter && new Keepsakes(scene, this.game.chapter,
       (id,pos,pitch,volume)=>s.sound.audio.play(id,{pos,pitch,volume}),s.lights?.look.lamps);
+    this.finder = this.game.chapter && new WindPrint();
     this.bulletins = this.game.chapter && new Bulletins(scene, s.view, this.game.chapter, this.scenes.player);
     this.stores = this.game.chapter && new Stores(scene, phone, this.game.chapter);
     this.laundry = this.game.chapter && new Rack(scene, phone);
@@ -392,6 +395,9 @@ export class Play {
     const play = this.scenes.lens(dt, aspect, k), { pane } = this.portrait, lens = (this.seen = pane ? this.portrait.lens(innerWidth, innerHeight) : this.bossView.lens(dt, aspect) ?? play), { feet, eyes } = this.looked;
     const panorama=this.game.chapter?.finds.lens(aspect);
     document.body.classList.toggle('overlook',!!panorama&&!pane);
+    const frame=!pane&&!panorama&&!this.exposure?this.game.chapter?.kite.finder(aspect)??null:null;
+    this.finder?.frame(frame);
+    if(frame) return this.seen=frame.lens;
     if(panorama&&!pane){
       this.seen=panorama;
       return this.seen;
@@ -400,7 +406,7 @@ export class Play {
       const { from, subject } = this.exposure;
       const dx = subject.x - from.x, dy = subject.y - from.y, dz = subject.z - from.z;
       this.seen = { eye: from, look: { yaw: Math.atan2(-dx, -dz), pitch: Math.atan2(dy, Math.hypot(dx, dz)) },
-        roll: 0, fov: aspect < 1 ? 49 : 36, heroShown: false };
+        roll: 0, fov: printFov(aspect), heroShown: false };
       return this.seen;
     }
     // whoever stands before the hero, or before the one who speaks to them, gives way; a foe not altogether

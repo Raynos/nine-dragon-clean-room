@@ -115,8 +115,16 @@ it('frames a real moving rail car and keeps the spool when the trial is reset', 
   const taken: KitePhoto[] = [];
   kite.onPhoto = (photo) => { taken.push(photo); };
   kite.onAim = (look) => Object.assign(s.look, look);
+  expect(kite.finder(1.5)).toBeNull();
   use(s, 'Frame the train');
   expect(s.look.pitch).toBeLessThan(-.5);
+  s.tick(2);
+  expect(kite.finder(1.5)?.lens.eye).toEqual(KITE.sky);
+  expect(kite.finder(.46)?.lens.heroShown).toBe(false);
+  const facing=s.look.yaw;
+  s.look.yaw+=Math.PI;s.tick();
+  expect(kite.finder(1.5)).toBeNull();
+  s.look.yaw=facing;s.tick();
   expect(r.send(station.name) || r.to !== null).toBe(true);
   for (let i = 0; i < 55 * 60 && kite.phase === 'photo'; i++) {
     s.tick();
@@ -131,6 +139,7 @@ it('frames a real moving rail car and keeps the spool when the trial is reset', 
     use(s, 'Photograph the train');
   }
   expect(taken).toHaveLength(1);
+  expect(kite.finder(1.5)).toBeNull();
   expect(kite.phase).toBe('return');
   expect(s.game.log.flag('kite-photo')).toBe(true);
   place(s, { ...KITE.canopy, y: KITE.canopy.y + .32 });

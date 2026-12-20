@@ -15,7 +15,9 @@ export const KITE = {
   // The roof sees across to Ho’s second kite over the uncovered bend.
   // Inside the tower the railway has a concrete roof from x=20 east.
   frame: vec(world([6, 13, 5])),
-  sky: vec(world([10, 50, 13])),
+  // Keep a low diagonal on the bend. From above it is all roof and the
+  // last car's red lamp disappears behind the baggage rack.
+  sky: vec(world([16, 22, 25])),
   line: vec(world([73.7, 80, -56.4])),
   lip: vec(world([68.32, 81.05, -55.4])),
   land: vec(world([70, 80, -56])),

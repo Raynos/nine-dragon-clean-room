@@ -39,6 +39,8 @@ export function readKite(value: unknown): KiteSave {
   return s;
 }
 
+// Preserve enough track on either side of the bend in portrait.
+export const printFov=(aspect:number)=>Math.min(89,Math.max(43,48/aspect));
 const padRange = 2.15;
 const trimNames = ['Slack', 'Set', 'Taut'] as const;
 /** Damp mornings call for taut line. As a gust rises, ease it one stop at a time. */
@@ -121,6 +123,23 @@ export class Kite {
     return { yaw: Math.atan2(-x, -z), pitch: Math.atan2(y, Math.hypot(x, z)) };
   }
 
+  /** A fixed bellows camera rides Ho's second kite. Looking down the line
+   * on the painted pad shows that camera's view. The trim handle, a turn
+   * away or a step off the mark always restores the shoulder camera. */
+  finder(aspect:number) {
+    const g=this.g;
+    if(this.phase!=='photo'||!this.quiet||!g.hero.grounded||distance(g.hero.pos,KITE.roof)>padRange||
+      distance(g.hero.pos,KITE.line)<=1.35||
+      this.facing(this.photoOrigin,KITE.frame,g.fight.look)<Math.cos(Math.PI/9))return null;
+    const eye=KITE.sky, to=KITE.frame;
+    const x=to.x-eye.x, y=to.y-eye.y, z=to.z-eye.z;
+    const wind=windAt(g.save.seconds), trim=this.save.trim;
+    const status=this.armed?'armed':trim!==wind?'trim':this.photoTarget?'ready':'wait';
+    return { status, wind:trimNames[wind], line:trimNames[trim],
+      lens:{ eye, look:{ yaw:Math.atan2(-x,-z), pitch:Math.atan2(y,Math.hypot(x,z)) },
+        roll:0, fov:printFov(aspect),heroShown:false } };
+  }
+
   start(): boolean {
     if (!this.open || this.phase !== 'idle' || this.completed) return false;
     this.reset();
@@ -151,7 +170,7 @@ export class Kite {
       if (!this.atRoof || this.phase !== 'photo' || this.g.fight.fighter.down) this.armed = false;
       else {
         const shot = this.picture();
-        if (shot && shot.subject.x > 2 && shot.subject.x < 12) this.develop(shot);
+        if (shot && shot.car === 1 && shot.subject.x > 4 && shot.subject.x < 8) this.develop(shot);
         else if (this.rail.at !== null && this.rail.to === null && this.rail.aboard === null) {
           this.rail.send(this.rail.spec.stops[this.rail.at === 0 ? 1 : 0].id);
         }
