@@ -1,6 +1,6 @@
 // Joinery at arm's length. These props also recur on the next street,
 // where the clock makers salvage the same packing cases and steel eyes.
-import { Geo, S, V3 } from '../look/geo';
+import { Geo, NX, NY, NZ, PX, PZ, S, V3 } from '../look/geo';
 import { AMBER, BOTH, CIRCLE, JADE, LINEN, OXIDE, STEEL, TIMBER, garment } from './hoist';
 import { FREIGHT, LOFTS } from '../places/stack/rack';
 
@@ -59,7 +59,18 @@ function gallery(g: Geo) {
       g.hex(JADE).box(8.36, 0.22, 0.144, 0, h - 0.16, d * 1.493);
       g.hex(STEEL).box(8.36, 0.066, 0.176, 0, h - 0.258, d * 1.493);
     }
-    for (let j = 0; j < 21; j++) g.hex(j % 4 ? TIMBER : SPLIT).box(0.389, 0.117, 3.14, (j - 10) * 0.396, h - 0.059);
+    for (let j = 0; j < 21; j++) {
+      const u=(j-10)*.396, split=((j*3)%5-2)*.486;
+      g.hex([TIMBER,0x73503b,0x805b43,0x735b40,SPLIT][j%5]).surf(S.timber)
+        .box(.389, .117, 1.565+split, u, h-.059, (split-1.575)/2)
+        .box(.389, .117, 1.565-split, u, h-.059, (split+1.575)/2);
+      for(const end of BOTH)g.hex(IRON).surf(S.bareMetal)
+        .box(.038,.008,.036,u+end*.089,h+.002,end*1.371,NZ|NX|NY|PX|PZ);
+    }
+    for (const d of BOTH) {
+      g.hex(JADE).surf(S.paintedMetal).box(8.34,.127,.083,0,h-.057,d*1.56);
+      g.hex(AMBER).box(8.32,.031,.037,0,h-.052,d*1.606);
+    }
     g.hex(DARK).box(8.25, 0.083, 2.99, 0, h - 0.146);
     for (let j = -3; j <= 3; j++) g.hex(STEEL).box(0.14, 0.136, 3.14, j * 1.12, h - 0.203);
     hookEye(g, 0, h + 0.19, 1.75);
@@ -83,15 +94,62 @@ export function pigeon(g: Geo, x: number, y: number, z: number, yaw: number, whi
   g.pop();
 }
 
+// A cut-out in each wooden shutter. Project the four sides inwards to
+// the round entrance, preserving a continuous face across the bevel.
+function cubby(g:Geo, i:number, j:number, phone:boolean) {
+  const w=.454,h=.373, n=phone?3:5;
+  const colour=(i+j)%5 ? [0x8e5b35,0xb37c4a,0x755337,0x976742][(i+j*3)%4]:JADE;
+  const edge=(k:number)=>{
+    const t=(k%n)*2/n-1;
+    switch(Math.floor(k/n)%4){
+      case 0: return V3(w*t,-h,.069);
+      case 1: return V3(w,h*t,.069);
+      case 2: return V3(-w*t,h,.069);
+      default: return V3(-w,-h*t,.069);
+    }
+  };
+  const hole=(p:ReturnType<typeof V3>,r:number,z:number)=>{
+    const s=r/Math.hypot(p.x,p.y);
+    return V3(s*p.x,s*p.y,z);
+  };
+  const uv=(p:ReturnType<typeof V3>):[number,number]=>[p.x+w,p.y+h];
+  g.at(0,.399,0).hex(0x271e19).surf(S.timber).box(.927,.789,.018,0,0,-.026,NZ);
+  for(let k=0;k<n*4;k++){
+    const a=edge(k), b=edge(k+1), c=hole(b,.254,.069), d=hole(a,.254,.069);
+    g.hex(colour).quadF(a,b,c,d,uv(a),uv(b),uv(c),uv(d),2*w,2*h);
+    const m=hole(a,.224,.049), p=hole(b,.224,.049);
+    g.hex(SPLIT).quad(d,c,p,m);
+    g.hex(0x4a3026).quad(m,p,hole(b,.224,-.016),hole(a,.224,-.016));
+  }
+  for(const side of BOTH) {
+    g.hex(TIE).box(.019,.751,.092,side*.451,0,.028,NZ);
+    g.hex(IRON).surf(S.bareMetal).box(.097,.057,.036,.396,.222*side,.082,NZ);
+    if(!phone)g.hex(BRASS).cyl(.016,.015,.012,6,.376,.222*side,.099,'z');
+  }
+  if(i%3!==j) {
+    g.hex(STEEL).surf(S.bareMetal);
+    for(let k=-1;k<=1;k++)g.box(.022,.464,.027,k*.123,0,.054);
+    g.hex(0x9d702e).box(.167,.053,.044,-.382,.108,.084,NZ);
+    g.hex(IRON).box(.037,.121,.027,-.389,.093,.119,NZ);
+  } else {
+    for(let k=-1;k<=1;k++)g.at(.086*k,-.176,.026,0,0,k*.24)
+      .hex(k===0?0x896333:0xc49251).surf(S.timber).box(.162,.021,.024).pop();
+  }
+  g.hex((i+j)%2?LINEN:0xd4ac6d).surf(S.paper).box(.129,.096,.008,-.343,.244,.075,NZ);
+  g.hex(OXIDE).box(.042,.066,.005,-.374,.244,.082,NZ);
+  if(!phone)for(let k=0;k<3;k++)
+    g.hex(DARK).box(k===j?.031:.053,.008,.005,-.316,.26-k*.017,.082,NZ);
+  g.pop();
+}
+
 function loft(g: Geo, phone: boolean) {
   g.at(-82.5, 14, -22.77, Math.PI);
-  g.hex(TIE).post(6.68, 2.53, 0.93);
+  g.hex(TIE).surf(S.timber).post(6.68, 2.53, 0.93);
   for (let j = 0; j < 3; j++) for (let i = 0; i < 7; i++) {
     g.at((i - 3) * 0.936, 0.061 + j * 0.806, 0.507);
-    g.hex((i + j) % 5 ? TIMBER : JADE).post(0.917, 0.781, 0.13);
-    g.hex(DARK).cyl(0.243, 0.243, 0.03, 10, 0, 0.43, 0.062, 'z');
-    g.hex(SPLIT).box(0.84, 0.058, 0.26, 0, 0.11, 0.153);
-    if (i % 3 !== j) for (let k = -1; k <= 1; k++) g.hex(STEEL).box(0.022, 0.46, 0.03, k * 0.13, 0.436, 0.111);
+    cubby(g,i,j,phone);
+    g.hex(SPLIT).surf(S.timber).box(0.84, 0.058, 0.26, 0, 0.11, 0.153);
+    for(const side of BOTH)g.hex(TIE).box(.054,.096,.187,side*.311,.046,.159,NZ);
     g.pop();
   }
   for (let i = 0; i < 4; i++) g.hex(SPLIT).box(6.7, 0.059, 0.19, 0, 0.054 + i * 0.805, 0.556);
