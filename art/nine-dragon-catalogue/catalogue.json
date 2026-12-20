@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T17:56:38.560172+00:00",
+  "updated": "2026-12-20T17:58:35.892840+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1188,10 +1188,10 @@
         "Dragon Vein"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical asset prototype; independent native near/mid validation; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-verdigris-dragon-vein",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -1220,10 +1220,10 @@
         "Dragon Vein"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend",
-      "source": null,
+      "scope": "Original canonical asset prototype; independent native near/mid validation; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-verdigris-dragon-vein",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -1236,10 +1236,10 @@
         "Dragon Vein"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical asset prototype; independent native near/mid validation; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-verdigris-dragon-vein",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -1252,10 +1252,10 @@
         "Dragon Vein"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical asset prototype; independent native near/mid validation; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-verdigris-dragon-vein",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -1284,10 +1284,10 @@
         "Dragon Vein"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend",
-      "source": null,
+      "scope": "Original canonical asset prototype; independent native near/mid validation; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-verdigris-dragon-vein",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26633,16 +26633,141 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-abacus-pawn",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-silver-rill-canal.silver-rill-grate",
+      "name": "silver rill grate",
+      "pack": "Silver Rill Canal Works: waterside utility details",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rain Works",
+        "Dragon Vein",
+        "Pump Cathedral",
+        "Water Tower Village",
+        "Pile Forest"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-silver-rill-canal",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-silver-rill-canal.reed-bank-sight-stone",
+      "name": "reed bank sight stone",
+      "pack": "Silver Rill Canal Works: waterside utility details",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rain Works",
+        "Dragon Vein",
+        "Pump Cathedral",
+        "Water Tower Village",
+        "Pile Forest"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-silver-rill-canal",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-silver-rill-canal.cinnabar-runnel-chute",
+      "name": "cinnabar runnel chute",
+      "pack": "Silver Rill Canal Works: waterside utility details",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rain Works",
+        "Dragon Vein",
+        "Pump Cathedral",
+        "Water Tower Village",
+        "Pile Forest"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-silver-rill-canal",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-silver-rill-canal.six-petal-cover-wheel",
+      "name": "six petal cover wheel",
+      "pack": "Silver Rill Canal Works: waterside utility details",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rain Works",
+        "Dragon Vein",
+        "Pump Cathedral",
+        "Water Tower Village",
+        "Pile Forest"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-silver-rill-canal",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-silver-rill-canal.willow-brush-and-catchpot",
+      "name": "willow brush and catchpot",
+      "pack": "Silver Rill Canal Works: waterside utility details",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rain Works",
+        "Dragon Vein",
+        "Pump Cathedral",
+        "Water Tower Village",
+        "Pile Forest"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-silver-rill-canal",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Verdigris Gallery: Dragon Vein canonical tunnel kit",
+      "desc": "Five exact pending Dragon Vein level 5–6 catalogue targets now have original near/mid geometry. Ten deterministic GLBs, 67,232→22,560 triangles total; all native and Khronos checks plus 78 actual geometry aperture/solid controls. Standalone tunnel components, no game integration or functional engineering.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-verdigris-dragon-vein",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-verdigris-dragon-vein-1.webp",
+      "morePreviews": [
+        "previews/ultra-verdigris-dragon-vein-2.webp",
+        "previews/ultra-verdigris-dragon-vein-3.webp"
+      ]
+    },
+    {
+      "name": "Silver Rill Canal Works: waterside utility details",
+      "desc": "Five original static near/mid models: real open cast grating, hand-painted gauge stone, grooved clay runnel, decorative six-petal wheel cover and bound reed broom/holder. 39,656→14,052 triangles; ten deterministic Blender reimports, Khronos 0 errors/warnings/infos; physically open grate and wheel control rays.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-silver-rill-canal",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-silver-rill-canal-1.webp",
+      "morePreviews": [
+        "previews/ultra-silver-rill-canal-2.webp",
+        "previews/ultra-silver-rill-canal-3.webp"
+      ]
+    },
     {
       "name": "Jade Abacus: pawnshop display and fittings",
       "desc": "Five original near/mid models: transparent glazed brass case, five independently formed jewel pieces in velvet tray, decorative desk balance, gilt lacquer caskets and bowed-glass fanlight cabinet. 47,200→19,276 triangles; ten deterministic native reimports, Khronos 0 errors/warnings/infos, aperture controls. Transmission tested in native reimport, actual engine compatibility pending.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-abacus-pawn",
       "status": "quality remaster / source checkpoint",
       "preview": "previews/ultra-jade-abacus-pawn-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-jade-abacus-pawn-2.webp",
+        "previews/ultra-jade-abacus-pawn-3.webp"
+      ]
     },
     {
       "name": "First Rain Stairworks: stone and ironwork",
@@ -26663,7 +26788,8 @@
       "preview": "previews/ultra-brass-rain-courtyard-1.webp",
       "morePreviews": [
         "previews/ultra-brass-rain-courtyard-2.webp",
-        "previews/ultra-brass-rain-courtyard-3.webp"
+        "previews/ultra-brass-rain-courtyard-3.webp",
+        "previews/ultra-brass-rain-courtyard-4.webp"
       ]
     },
     {
@@ -26711,7 +26837,8 @@
       "preview": "previews/ultra-hallway-memory-1.webp",
       "morePreviews": [
         "previews/ultra-hallway-memory-2.webp",
-        "previews/ultra-hallway-memory-3.webp"
+        "previews/ultra-hallway-memory-3.webp",
+        "previews/ultra-hallway-memory-4.webp"
       ]
     },
     {
