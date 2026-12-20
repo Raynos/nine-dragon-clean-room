@@ -73,6 +73,8 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const nA = texture(ctx.noise, uvw.mul(0.043));
   const nB = texture(ctx.noise, uvw.mul(0.37).add(seed.mul(7.31)));
   const nC = texture(ctx.noise, uvw.mul(2.9));
+  const stacked = !!ctx.day.field;
+  const micro = texture(ctx.noise, vec2(uvw.x.add(uvw.y.mul(0.45)), uvw.y.sub(uvw.x.mul(0.45))).mul(8.6));
   // runs of water: wide and soft, a finer set inside them
   const dripTex = texture(ctx.noise, uvw.mul(vec2(0.31, 0.017)).add(seed)).r.mul(0.7).add(texture(ctx.noise, uvw.mul(vec2(1.9, 0.06)).add(0.5)).g.mul(0.42));
 
@@ -88,13 +90,14 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const clean: N = ctx.day.field ? dayP.mul(0.2) : dayP;
   const kept = mix(float(1), float(0.06), clean);
   const grime = clamp(drip.mul(0.8).add(splash.mul(0.5)).add(patch.mul(0.35)), 0, 1).mul(mix(float(1), float(0.1), clean));
-  const wear = float(1).sub(smoothstep(0.0, 0.022, edge.sub(nC.a.mul(0.04))));
+  const wear = stacked ? float(1).sub(smoothstep(0, 0.008, edge.sub(nC.a.mul(micro.g).mul(0.018)))) :
+    float(1).sub(smoothstep(0.0, 0.022, edge.sub(nC.a.mul(0.04))));
 
   const base = aCol.rgb.mul(mix(vec3(1), tint, tintable));
   const dirt = mix(vec3(0.3, 0.31, 0.27), vec3(0.62, 0.58, 0.5), clean);
   // (in the stacked city iron is old and brown under soot: no orange)
   const rustCol = mix(RUST_DARK, RUST_LIGHT, nC.r).mul(ctx.day.field ? vec3(0.46, 0.36, 0.3) : vec3(1));
-  const rustSum = nB.r.mul(mix(float(0.45), float(0.3), clean)).add(nC.a.mul(0.25)).add(wear.mul(0.7)).add(drip.mul(0.3)).add(splash.mul(0.2)).add(nA.g.mul(0.2));
+  const rustSum = nB.r.mul(mix(float(0.45), float(0.3), clean)).add(nC.a.mul(0.25)).add(wear.mul(stacked ? 0.43 : 0.7)).add(drip.mul(0.3)).add(splash.mul(0.2)).add(nA.g.mul(0.2));
 
   // 0 concrete
   let c0: N = base.mul(mix(nB.r.mul(0.44).add(0.78), nB.r.mul(0.16).add(0.92), clean)).mul(nC.r.mul(0.16).add(0.92));
@@ -114,25 +117,26 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const tcell = floor(tg);
   const th = hash(tcell.x.add(tcell.y.mul(57.0)).add(1000));
   const tileFade = float(1).sub(smoothstep(0.25, 0.7, fwidth(tg.x).add(fwidth(tg.y))));
-  const grout = max(step(fract(tg.x), 0.09), step(fract(tg.y), 0.09)).mul(tileFade);
-  const fallen = smoothstep(0.66, 0.68, nB.g.mul(0.7).add(nA.r.mul(0.3)).add(th.mul(0.14).mul(tileFade)));
+  const spacing = stacked ? 0.045 : 0.09;
+  const grout = max(step(fract(tg.x), spacing), step(fract(tg.y), spacing)).mul(tileFade);
+  const fallen = smoothstep(stacked ? 0.82 : 0.66, stacked ? 0.86 : 0.68, nB.g.mul(0.7).add(nA.r.mul(0.3)).add(th.mul(0.14).mul(tileFade)));
   const tgap = max(grout, fallen);
-  let c2: N = mix(base.mul(th.mul(0.5).mul(tileFade).add(0.75)), vec3(0.21, 0.2, 0.19).mul(nC.r.add(0.5)), max(grout.mul(0.8), fallen));
+  let c2: N = mix(base.mul(th.mul(stacked ? 0.22 : 0.5).mul(tileFade).add(stacked ? 0.89 : 0.75)), vec3(0.21, 0.2, 0.19).mul(nC.r.add(0.5)), max(grout.mul(0.8), fallen));
   c2 = c2.mul(float(1).sub(grime.mul(0.55)));
   const r2 = mix(float(0.1), float(0.85), tgap);
   const h2 = tgap.mul(-0.003);
 
   // 3 painted metal rusting from its edges and drips
-  const rust3 = smoothstep(0.62, 0.82, rustSum).mul(kept);
+  const rust3 = smoothstep(stacked ? 0.74 : 0.62, stacked ? 0.93 : 0.82, rustSum).mul(kept);
   const c3 = mix(base.mul(nB.g.mul(0.3).add(0.85)), rustCol, rust3).mul(float(1).sub(grime.mul(0.3)));
   const r3 = mix(float(0.32), float(0.85), rust3);
   const h3 = rust3.mul(nC.r).mul(0.002);
 
   // 4 bare metal
-  const rust4 = smoothstep(0.64, 0.82, rustSum).mul(kept);
+  const rust4 = smoothstep(stacked ? 0.78 : 0.64, stacked ? 0.98 : 0.82, rustSum).mul(kept);
   const c4 = mix(base.mul(nB.r.mul(0.4).add(0.8)), rustCol, rust4);
   const r4 = mix(float(0.36), float(0.8), rust4).add(nC.r.mul(0.1));
-  const m4 = float(0.9).mul(float(1).sub(rust4));
+  const m4 = float(stacked ? 0.61 : 0.9).mul(float(1).sub(rust4));
 
   // 5 timber: planks along the long side of the face, grain along them
   const along = step(fh, fw); // 1 when the face is wider than tall
@@ -202,7 +206,7 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   // the kit's paints were mixed to be seen by lamp: in sun they are lifted, walls most, and their colour kept
   const lift = any(S.concrete, S.plaster, S.tile, S.stone).mul(0.42).add(any(S.lacquer, S.roofTile, S.cloth, S.paper).mul(0.36)).add(any(S.timber, S.paintedMetal, S.corrugated).mul(0.3)).add(is(S.foliage).mul(0.7));
   const lum = dot(alb, vec3(0.3, 0.55, 0.15));
-  alb = mix(alb, mix(vec3(lum), alb, 1.3).max(0).mul(lift.add(1)).min(0.9), dayP);
+  alb = mix(alb, mix(vec3(lum), alb, stacked ? 1.05 : 1.3).max(0).mul(lift.add(1)).min(0.9), dayP);
 
   // ---- by day a great blank wall is not left blank ----
   // A plain upright face of concrete or plaster more than 5 m each way is somebody's wall: it has a painted dado and
@@ -300,10 +304,24 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const paved = flatUp.mul(any(S.concrete, S.stone)).mul(dayP).mul(ctx.wet);
   const lowP = nA.g.mul(0.62).add(nB.r.mul(0.3)).add(nA.r.mul(0.2));
   const dipP = smoothstep(0.43, 0.66, lowP).mul(paved), dampP = smoothstep(0.2, 0.46, lowP).mul(0.3).add(0.7).mul(paved);
-  const albWet = alb.mul(mix(float(1), float(0.6), wetAmt.mul(porous))).mul(mix(float(1), float(0.62), dampP)).mul(mix(float(1), float(0.82), dipP));
+  let albWet = alb.mul(mix(float(1), float(0.6), wetAmt.mul(porous))).mul(mix(float(1), float(0.62), dampP)).mul(mix(float(1), float(0.82), dipP));
   // (leaves hold the rain in beads: a wet tree is not a glazed one)
   const roughWet = mix(roughDry, min(roughDry, nC.r.mul(0.14).add(0.16)), wetAmt.mul(0.85).mul(float(1).sub(is(S.foliage).mul(0.85))));
-  const rough = mix(mix(mix(roughWet, mix(float(0.36), float(0.12), dampP).add(nC.a.mul(0.06)), paved), float(0.03), dipP), float(0.1), glassW.mul(big));
+  let rough = mix(mix(mix(roughWet, mix(float(0.36), float(0.12), dampP).add(nC.a.mul(0.06)), paved), float(0.03), dipP), float(0.1), glassW.mul(big));
+  let relief = height;
+  if (stacked) {
+    // Cement shows the fine stone inside it. Paint on well-handled steel
+    // polishes along its edges and wears through to clean, brighter metal.
+    const cement = any(S.concrete, S.stone, S.plaster);
+    const hard = any(S.paintedMetal, S.bareMetal, S.lacquer, S.gold);
+    const bevel = smoothstep(0, 0.012, edge).oneMinus().mul(hard);
+    const scuff = bevel.mul(micro.r.mul(0.45).add(0.1)).mul(nC.a);
+    const speck = micro.a.sub(0.45).mul(0.48).add(nC.b.sub(0.5).mul(0.24));
+    const dark = wall.mul(smoothstep(0.0, 0.55, fv).oneMinus()).mul(cement).mul(0.43);
+    albWet = mix(albWet.mul(speck.mul(cement).add(1)).mul(dark.oneMinus()), vec3(0.37, 0.32, 0.25), scuff);
+    rough = mix(rough.add(speck.mul(0.26)), float(0.18), bevel);
+    relief = height.add(micro.a.mul(0.0023).mul(cement)).sub(bevel.mul(0.0037));
+  }
 
   // a bay's wall under what hangs over it: in its shadow as far down as the sun's height and the wall's turn to the
   // sun say, and short of sky close under it. Every storey has the line of shade under its slab's edge as well.
@@ -327,7 +345,7 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   (mat as N).aoNode = open.mul(float(1).sub(dipP.mul(0.7))).mul(float(1).sub(paved.mul(lowP2).mul(0.72)));
   mat.roughnessNode = clamp(rough, 0.05, 1);
   mat.metalnessNode = metal;
-  if (ctx.tier.bump) mat.normalNode = bumpNormal(height);
+  if (ctx.tier.bump) mat.normalNode = bumpNormal(relief);
 
   // light: the baked lamp field as soft fill; cloth takes it from both sides
   const off = float(1).sub(is(S.cloth));

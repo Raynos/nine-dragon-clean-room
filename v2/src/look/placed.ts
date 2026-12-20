@@ -522,8 +522,17 @@ export class PlaceLook {
     const now = performance.now(), info = this.page.renderer.info, t = fixedTime ?? (now - this.t0) / 1000;
     // (the game brings its own Courier after the look is made)
     const body = (this.page.view as unknown as { body?: THREE.Object3D | null }).body;
-    if (body && body !== this.hero) { this.hero = body; body.traverse((o) => o.layers.enable(SHADOW)); }
+    if (body && body !== this.hero) {
+      this.hero = body;
+      body.traverse((o) => {
+        o.layers.enable(SHADOW);
+        if (this.street) o.layers.enable(MIRROR);
+      });
+    }
     this.light(fixedTime === undefined ? 0.04 : 1);
+    if (this.street && this.hero) {
+      this.look.lightActor(this.hero.visible ? this.hero.position : null, { power: 18 - this.adaptation * 14 });
+    }
     this.look.day.far(this.page.renderer, this.heroAt, this.blocks, this.veils);
     this.street?.update(t);
     this.trains?.(t);

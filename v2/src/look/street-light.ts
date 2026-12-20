@@ -10,6 +10,9 @@ export function streetField(y: number): LookOpts {
     fieldMin: new THREE.Vector3(-120, y - 4, -44),
     fieldMax: new THREE.Vector3(-36, y + 32, -14),
     fieldCell: 1.5, byOpenness: true, mirrorLayer: 3, groundY: y + 0.03,
+    // The lamp field carries distant lights. Keep two of the ten live lights
+    // on the actor, including in the main pass after the mirror is drawn.
+    tweak: { lights: 10, clustered: false },
   };
 }
 
@@ -19,8 +22,8 @@ export function lightStreet(look: Look, sun: number): void {
   day.gold(0.2);
   day.haze.value = 0.006;
   lamps.opening.gain.value = 0;
-  lamps.gain.value = look.tier.name === 'phone' ? 0.9 : 0.72;
-  lamps.daylight = { dir: day.sunDir.value.clone(), color: [...DAY.ground], k: sun, left: 0.25 };
+  lamps.gain.value = look.tier.name === 'phone' ? 0.77 : 0.71;
+  lamps.daylight = { dir: day.sunDir.value.clone(), color: [...DAY.ground], k: sun, left: 0.36 };
 }
 
 /** The visibility of the sky at the eye changes the adaptation, never the sun. */
@@ -32,8 +35,8 @@ export function adaptStreet(look: Look, sun: THREE.DirectionalLight, from: THREE
   sun.position.copy(eye).add(from);
   sun.target.updateMatrixWorld();
   if (look.post) {
-    look.post.exposure.value += (1 - a) * k * 0.27;
-    look.post.depth.value *= 0.84;
+    look.post.exposure.value += (1 - a) * k * (look.tier.name === 'phone' ? 0.22 : 0.27);
+    look.post.depth.value *= 0.5;
     look.post.bloomNode.threshold.value = 1.1 + 0.32 * k;
     look.post.bloomNode.strength.value = 0.38;
   }
