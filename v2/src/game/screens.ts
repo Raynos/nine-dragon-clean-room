@@ -10,7 +10,7 @@ import { addScreen, closeScreen, openScreen } from '../ui/screen';
 import { settings, settingsIn, type SettingsSheet } from '../ui/settings';
 import { skillsOf, type Skilled } from './desk-hud';
 import type { Game } from './game';
-import { byId, card, gridSheet, slotsSheet, sorted } from './bag';
+import { actions, byId, card, claimSheet, gridSheet, slotsSheet, sorted } from './bag';
 import type { Pane } from './portrait';
 import { newGear, wornOf, type Gear } from './items';
 import { EDGE, NEXT, TOP_LEVEL, type ProgressSave } from './progress';
@@ -75,11 +75,12 @@ const parcel = (g: Game): PictureId | null => {
   if (!done.includes('the-plumb-line') && (on['the-plumb-line'] ?? 0) < 2) return 'parcel';
   return done.includes('the-plumb-line') && !done.includes('everyone-looks-up') && (on['everyone-looks-up'] ?? 0) < 4 ? 'line' : null;
 };
-export function bagSheet(g: Game, picked: number | null = null): string {
+export function bagSheet(g: Game, picked: number | null = null, confirming = false): string {
   const p = g.progress.save, { gear } = g.save, post = parcel(g), on = byId(gear, picked);
   const slot = (pic: PictureId, name: string, what: string, count = ''): string => `<li>${picture(pic)}<div><h4>${name}${count ? ` <b>${count}</b>` : ''}</h4><p>${what}</p></div></li>`;
   const carried = [
-    ...(post === 'parcel' ? [slot('parcel', 'A parcel', 'For Chief Engineer Ma. By hand.')] : post ? [slot('line', 'Ma’s plumb line', 'Hang it over the rim of the square.')] : []),
+    ...(g.chapter ? [slot('parcel', 'The case', g.log.flag('shot') ? 'Locked to your pulse. It burns the contents if your heart stops.' : 'Hand delivery to Qiao. Get a signature.')]
+      : post === 'parcel' ? [slot('parcel', 'A parcel', 'For Chief Engineer Ma. By hand.')] : post ? [slot('line', 'Ma’s plumb line', 'Hang it over the rim of the square.')] : []),
     ...g.log.save.carry.map((i) => slot(...CARRIED[i])),
   ], own = [
     p.edge ? slot('edge', 'Whetstone', `Your blade is keener: edge ${p.edge} of ${EDGE.price.length}.`) : '',
@@ -88,9 +89,10 @@ export function bagSheet(g: Game, picked: number | null = null): string {
   ].filter(Boolean);
   return `<div class="stand" aria-label="The Courier. Drag to turn them"></div>${slotsSheet(gear, p.level)}
     <div class="pack"><header class="purse"><span>${picture('coins')}<b>${coins(p.coins)}</b></span>${gear.parts ? `<span>${picture('parts')}<b>${gear.parts} parts</b></span>` : ''}</header>
+      ${claimSheet(gear, p.level, picked)}
       ${gear.bag.length ? gridSheet(gear, p.level, picked) : '<p class="empty">Nothing found yet. What a foe leaves behind goes in here, and what is better than yours has an arrow up.</p>'}
       ${carried.length ? `<section><h3>To deliver</h3><ul class="things">${carried.join('')}</ul></section>` : ''}${own.length ? `<section><h3>Your own</h3><ul class="things">${own.join('')}</ul></section>` : ''}</div>
-    <div class="side">${on ? card(on, gear, p.level, gear.bag.includes(on) ? '<button class="main" data-do="wear">Wear it</button>' : '<button class="main" disabled>You wear it</button>') : ''}</div>`;
+    <div class="side">${on ? card(on, gear, p.level, actions(on, gear, confirming)) : ''}</div>`;
 }
 
 // ---------------------------------------------------------------- what they can do
@@ -161,17 +163,30 @@ export function gameScreens(g: Game, desk: Desk): void {
     id: 'bag', name: 'Bag', zh: '行囊', icon: ICONS.bag, key: 'bag',
     open(body) {
       body.classList.add('world');
-      look ??= sorted(g.save.gear, g.progress.save.level)[0]?.id ?? null;
-      const draw = (): void => { const top = body.querySelector('.pack')?.scrollTop ?? 0; body.innerHTML = bagSheet(g, look); body.querySelector('.pack')!.scrollTop = top; standing(body); };
+      const { gear } = g.save;
+      let confirming = false;
+      const first = (): number | null => gear.claimBox[0]?.id ?? sorted(gear, g.progress.save.level)[0]?.id ?? null;
+      look ??= first();
+      const draw = (): void => { const top = body.querySelector('.pack')?.scrollTop ?? 0; body.innerHTML = bagSheet(g, look, confirming); body.querySelector('.pack')!.scrollTop = top; standing(body); };
       const wear = (id: number): void => { if (g.wear(id)) draw(); };
       draw();
       // (a second tap on the same thing puts it on, as in every other bag there is)
       body.addEventListener('click', (e) => {
         const t = (e.target as Element).closest<HTMLElement>('button');
-        if (t?.dataset.do === 'wear' && look !== null) { wear(look); return; }
+        if (look !== null && t?.dataset.do) {
+          if (t.dataset.do === 'ask-recycle') { confirming = true; draw(); return; }
+          const selected = look;
+          if (t.dataset.do === 'recycle' && confirming && g.recycle(selected)) look = first();
+          confirming = false;
+          if (t.dataset.do === 'claim') g.claim(selected);
+          if (t.dataset.do === 'wear') wear(selected);
+          else draw();
+          return;
+        }
         if (!t?.dataset.thing) return;
+        confirming = false;
         const id = Number(t.dataset.thing);
-        if (id === look) { wear(id); return; }
+        if (id === look && gear.bag.some((i) => i.id === id)) { wear(id); return; }
         look = id; draw();
         if (!touch()) body.querySelector<HTMLElement>(`[data-thing="${id}"]`)?.focus();
       });

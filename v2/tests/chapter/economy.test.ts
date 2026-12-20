@@ -1,3 +1,4 @@
+import { bagSheet } from '../../src/game/screens';
 import { describe, expect, it } from 'vitest';
 import { MAIN } from '../../src/chapter/campaign';
 import { buyChapterItem, chapterCompletionXp, chapterStock, grantReward } from '../../src/chapter/economy';
@@ -72,6 +73,20 @@ describe('chapter counters', () => {
     back.prize('red-thread');
     expect(back.save.gear.claimBox).toEqual(gear.claimBox);
     expect(back.save.gear.claimBox).toHaveLength(1);
+    back.leave();
+    const { bag, claimBox } = back.save.gear, reward = claimBox[0].id, item = bag[0].id;
+    expect(bagSheet(back, reward)).toContain('Bag full');
+    expect(back.claim(reward)).toBe(false);
+    expect(bagSheet(back, item)).toContain('ask-recycle');
+    expect(bagSheet(back, item, true)).toContain('Get 2 parts');
+    expect(back.recycle(item)).toBe(true);
+    expect(back.recycle(item)).toBe(false);
+    expect(bagSheet(back, reward)).toContain('Move to bag');
+    expect(back.claim(reward)).toBe(true);
+    expect(back.claim(reward)).toBe(false);
+    expect(back.recycle(reward)).toBe(false);
+    expect(bagSheet(back, reward)).not.toContain('ask-recycle');
+    expect(back.wear(reward)).toBe(true);
   }, 30000);
 });
 

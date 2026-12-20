@@ -216,7 +216,7 @@ export class Play {
         const { item } = e;
         if (item && !e.full && better(item, this.game.save.gear, this.game.progress.save.level) > 0) this.hud.found(item);
       }
-      if (e.type === 'worn') { audio.play('weapon_swap'); this.dirty = true; }
+      if (e.type === 'worn' || e.type === 'claimed' || e.type === 'recycled') { audio.play('weapon_swap'); this.dirty = true; }
       if (e.type === 'sold') { audio.play('cash'); this.dirty = true; }
       if (e.type === 'bought') { audio.play('cash'); this.game.say(`${e.name}: yours`, 2); }
     });

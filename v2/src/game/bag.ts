@@ -3,7 +3,7 @@
 // (game/counter.ts) lays things out the same way.
 import { expectedTier, tierMul } from '../combat/balance';
 import { picture, type PictureId } from '../ui/icons';
-import { asks, BASES, better, GRADES, pictureOf, price, ROOM, SLOTS, slotOf, titleOf, worth, type Gear, type Item, type Slot } from './items';
+import { asks, BASES, better, canDiscard, GRADES, pictureOf, price, ROOM, salvageYield, SLOTS, slotOf, titleOf, worth, type Gear, type Item, type Slot } from './items';
 
 const NAMES: Record<Slot, string> = { blade: 'Melee', bow: 'Ranged', coat: 'Coat', boots: 'Boots', module: 'Module' };
 const FADED: Record<Slot, PictureId> = { blade: 'rail-jian', bow: 'tram-bow', coat: 'post-coat', boots: 'step-boots', module: 'parts' };
@@ -39,7 +39,26 @@ export function gridSheet(gear: Gear, hero: number, picked: number | null): stri
   const list = sorted(gear, hero);
   return `<div class="grid">${list.map((i) => thing(i, gear, hero, i.id === picked ? ' aria-pressed="true"' : '')).join('')}${'<span class="thing"></span>'.repeat(ROOM - list.length)}</div>`;
 }
-export const byId = (gear: Gear, id: number | null): Item | null => (id === null ? null : [...gear.bag, ...Object.values(gear.worn)].find((i) => i?.id === id) ?? null);
+export const byId = (gear: Gear, id: number | null): Item | null => (id === null ? null : [...gear.bag, ...gear.claimBox, ...Object.values(gear.worn)].find((i) => i?.id === id) ?? null);
+export function claimSheet(gear: Gear, hero: number, picked: number | null): string {
+  if (!gear.claimBox.length) return '';
+  const tip = gear.bag.length < ROOM ? 'Select a reward to move it into your bag.' : 'Make room by wearing, selling or recycling an item.';
+  return `<section class="claims"><h3>Claim box · ${gear.claimBox.length}</h3><p>${tip}</p><div class="grid">${gear.claimBox
+    .map((i) => thing(i, gear, hero, i.id === picked ? ' aria-pressed="true"' : '')).join('')}</div></section>`;
+}
+export function actions(i: Item, gear: Gear, confirming: boolean): string {
+  if (gear.claimBox.includes(i)) return gear.bag.length < ROOM
+    ? '<button class="main" data-do="claim">Move to bag</button>'
+    : '<button class="main" disabled>Bag full</button>';
+  if (!gear.bag.includes(i)) return '<button class="main" disabled>Equipped</button>';
+  const wear = '<button class="main" data-do="wear">Wear it</button>';
+  if (!canDiscard(i)) return wear;
+  const n = salvageYield(i), parts = n === 1 ? '1 part' : `${n} parts`;
+  // Opposite positions prevent a double tap from destroying an item.
+  return '<div class="item-actions">' + (confirming
+    ? `<button class="confirm" data-do="recycle">Get ${parts}</button><button data-do="keep">Keep</button>`
+    : `${wear}<button data-do="ask-recycle" aria-label="Recycle for ${parts}">Recycle</button>`) + '</div>';
+}
 /** what a counter pays and asks, for the button on the card */
 export const sells = (i: Item): string => `Sell for ${price(i)}`;
 export const costs = (i: Item): string => `Buy for ${asks(i)}`;

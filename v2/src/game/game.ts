@@ -37,7 +37,7 @@ import { built, freshSave, type GameSave } from './state';
 import { Ways } from './way';
 import type { Foe } from '../foes/foe';
 import { buyChapterItem, chapterCompletionXp, chapterStock, grantReward } from '../chapter/economy';
-import { asks, canDiscard, type RewardId, drop, PART, price, rework, roll, ROOM, SLOTS, stow, titleOf, wear, wornOf, type Item, type Rank, type Slot } from './items';
+import { asks, canDiscard, claim, salvage, type RewardId, drop, PART, price, rework, roll, ROOM, SLOTS, stow, titleOf, wear, wornOf, type Item, type Rank, type Slot } from './items';
 import { buy, LINING, SELLERS, WARES, type WareId } from './shop';
 import { groundOf, handCity, known, nameOf, pointOf } from './where';
 
@@ -48,6 +48,7 @@ export type GameEvent =
   /** a foe left something there. `full`: no room in the bag, so the thing went for parts */
   | { type: 'loot'; at: Vec; coins: number; parts: number; item: Item | null; full: boolean }
   | { type: 'worn'; item: Item }
+  | { type: 'recycled' | 'claimed'; item: Item }
   | { type: 'sold'; name: string }
   /** lines that may be next */
   | { type: 'soon'; lines: LineRef[] }
@@ -196,6 +197,18 @@ export class Game {
     if (!i || !wear(gear, id)) return false;
     this.strengthen();
     this.emit({ type: 'worn', item: i });
+    return true;
+  }
+  claim(id: number): boolean {
+    const { gear } = this.save, item = gear.claimBox.find((x) => x.id === id);
+    if (!item || !claim(gear, id)) return false;
+    this.emit({ type: 'claimed', item });
+    return true;
+  }
+  recycle(id: number): boolean {
+    const item = salvage(this.save.gear, id);
+    if (!item) return false;
+    this.emit({ type: 'recycled', item });
     return true;
   }
   /** for coins: a thing out of the bag, or every part there is. Only over a counter */
