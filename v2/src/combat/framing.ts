@@ -61,7 +61,11 @@ export class Framing {
     // (an upright phone is close in while they are, and steps back for whoever runs at them from further off)
     const h = fight.hero.pos, off = Math.max(0, ...[foe, this.also, ...(foe ? fight.director.tells.filter((t) => !t.done && t.foe.alive).map((t) => t.foe) : [])].map((f) => (f ? Math.hypot(f.pos.x - h.x, f.pos.z - h.z) : 0)));
     const [a, b] = FRAME.closeTall, want = aspect < 1 ? FRAME.boomTall + (FRAME.boom - FRAME.boomTall) * clamp((off - a) / (b - a), 0, 1) : FRAME.boom;
-    this.boom = damp(this.boom, want, want > this.boom ? 5 : 1.6, dt);
+    // A narrow phone can cut the attacker out behind the player's shoulder
+    // during a running blow. Let the arm out for the warning, ease it back
+    // once the assailant crosses into the frame.
+    const room = aspect < 1 && late ? Math.max(want, FRAME.boom) : want;
+    this.boom = damp(this.boom, room, room > this.boom ? 5 : 1.6, dt);
     const long = 1 + (this.boom - 1) * this.on;
     shot.boom = long + (foe ? (FRAME.overBoom - long) * clamp(this.over / FRAME.over[0], 0, 1) : 0);
     // (the look down comes with the climb, or it looks at the sky on the way)

@@ -56,7 +56,6 @@ export function fightCues(fight: Fight, out: Speaker): void {
         warn(WARNING[attack.strike], foe.chest, attack.heavy);
         const cue = CALL[attack.id];
         if (cue) at(cue[0], foe.chest, { pitch: cue[1], volume: 0.9 });
-        if (attack.id === 'whistle' && foe.variant === 'night_porter') at('firework_whistle', foe.chest, { pitch: 0.85 });
         break;
       }
       case 'strike': {

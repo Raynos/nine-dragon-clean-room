@@ -938,6 +938,13 @@ export class Foe {
     return !!n && Math.abs(n.y - this.pos.y) <= M.stepHeight + 0.1;
   }
   private steer(x: number, z: number, speed: number): boolean {
+    // Ranged fighters backpedal without a path. At a wall they need the
+    // same sidestep as a pursuing fighter, including a check for ledges.
+    if (this.side) {
+      const s=this.side;
+      if (this.floor(-z*s*.56,x*s*.56)) [x,z]=[-z*s,x*s];
+      else if (this.floor(z*s*.56,-x*s*.56)) [x,z]=[z*s,-x*s];
+    }
     if (!this.floor(x * 0.4, z * 0.4)) return false;
     this.want = { x, z, speed };
     return true;
