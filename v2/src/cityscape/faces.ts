@@ -49,7 +49,7 @@ export class Skin {
       const t = Math.min(1, Math.max(0, (81.6 - y - pitch / 2) / 68.6));
       for (let x = 20; x < 85; x += pitch) for (let z = -60; z < 15; z += pitch) {
         const draft = x >= 60 && x < 70 && z >= -55 && z < -50;
-        const view = x + pitch > 67 - 45 * t && x < 77 - 12 * t && Math.abs(z + pitch / 2 + 54.57 - 59.57 * t) < 8;
+        const view = x + pitch > 65 - 47 * t && x < 79 - 7 * t && Math.abs(z + pitch / 2 + 54.57 - 59.57 * t) < 14;
         if (draft || view) this.solid[index((x - base[0]) / pitch, (y + SQUARE_Y) / pitch, (z - base[2]) / pitch)] = 0;
       }
     }

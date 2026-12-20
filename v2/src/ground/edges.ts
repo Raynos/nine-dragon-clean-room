@@ -96,7 +96,14 @@ export function enclose(b: Build, district: District) {
       }
       continue;
     }
-    b.rail(a, c, { shade, high: .97, gap: 2.55 });
+    if (f.id === 'P1' && side === 'south') {
+      // The train photograph is taken through this lower guard. Keep
+      // edge protection under the lens and the approach from the hook.
+      const left: P3 = [70.44, a[1], a[2]], right: P3 = [73.56, a[1], a[2]];
+      b.rail(a, left, { shade, high: .97, gap: 2.55 });
+      b.rail(left, right, { shade, high: .71, gap: 3.2 });
+      b.rail(right, c, { shade, high: .97, gap: 2.55 });
+    } else b.rail(a, c, { shade, high: .97, gap: 2.55 });
     if (n < 3.5 || a[1] !== c[1] || !(edge.landing || f.roof)) continue;
     const count = Math.max(1, Math.floor(n / 11));
     for (let k = 0; k < count; k++) {
