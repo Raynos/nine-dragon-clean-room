@@ -25,6 +25,7 @@ import { MiniMap } from '../ui/mini';
 import { addScreen, closeScreen, openScreen, screensOver } from '../ui/screen';
 import { onSettings, settings } from '../ui/settings';
 import '../ui/skin.css';
+import '../ui/last-call.css';
 
 /** something better is offered so long (s) */
 const OFFER = 9;
@@ -190,17 +191,34 @@ export class GameHud {
       ['voices-below', g.log.flag('archive-ward') ? 'Two beds under the sisters’ names' : 'A page of the register in every home'],
     ] : SEEN;
     if (g.chapter) {
+      if(!card.classList.contains('last-call')){
+        card.classList.add('last-call');
+        card.setAttribute('aria-label','Dead Drop complete');
+        const record=card.querySelector('div')!;
+        const [title,memories,ending,summary]=record.children;
+        const copy=document.createElement('section'), keepsakes=document.createElement('section'), actions=document.createElement('footer');
+        copy.innerHTML='<div class="ticket"><span aria-hidden="true">九龍</span> Dead Drop <i></i> 09:40</div>';
+        copy.append(title,ending,summary);
+        keepsakes.innerHTML='<div class="keepsakes">What stays with you</div>';
+        memories.setAttribute('tabindex','0');
+        memories.setAttribute('aria-label','Memories from this journey');
+        keepsakes.append(memories);
+        actions.append(walk,replay,again);
+        record.replaceChildren(copy,keepsakes,actions);
+      }
+      walk.textContent='Keep exploring';
+      again.textContent='New game';
       const rescue = g.log.flag('open-gates');
       card.querySelector('h2')!.textContent = rescue ? 'Room for one more' : 'The last signature';
       card.querySelector('.next')!.textContent = rescue ?
         'You opened the gates. The families carried the order out on the last train.' :
         'You took the seal. The city heard Ma read her order. Chow is still at the gates.';
     }
-    card.querySelector('ul')!.innerHTML = seen.filter(([quest]) => g.log.isDone(quest)).map(([, what], i) => `<li style="animation-delay:${(0.6 + i * 0.45).toFixed(2)}s">${what}</li>`).join('');
+    card.querySelector('ul')!.innerHTML = seen.filter(([quest]) => g.log.isDone(quest)).map(([, what], i) => `<li style="animation-delay:${(0.6 + i * (g.chapter ? .072 : .45)).toFixed(2)}s">${what}</li>`).join('');
     card.querySelector('.how-far')!.textContent = `Level ${p.level}, ${p.coins} coins, ${g.log.save.done.length} quests done. Thank you for playing. You can stay as long as you like.`;
     if (g.chapter) {
       card.querySelector('.how-far')!.textContent = `Level ${p.level} · ${g.log.save.done.length} quests complete · ${p.coins} coins` +
-        (this.returnToCity ? ' · Practice replay. Your original save is unchanged.' : ' · Keep exploring the district.');
+        (this.returnToCity ? ' · Practice replay. Your original save is unchanged.' : '');
     }
     replay.hidden = !this.replay;
     replay.onclick = this.replay;
@@ -209,6 +227,7 @@ export class GameHud {
     document.body.classList.add('ended');
     this.paused = this.input.blocked = true;
     document.exitPointerLock?.();
+    if (g.chapter) walk.focus({preventScroll:true});
     walk.onclick = this.returnToCity ?? (() => { card.classList.remove('on'); document.body.classList.remove('ended'); this.paused = this.input.blocked = false; });
     again.style.display = this.again ? '' : 'none';
     // (asked twice: it cannot be taken back)
