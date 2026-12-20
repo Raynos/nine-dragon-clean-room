@@ -209,6 +209,8 @@ export const WORKROOMS: readonly Lease[] = [
   [-40,-8,-17,'lockers'], [-14,-8,-22.5,'freight'], [-27,-8,-30,'freight-door','goods-yard'],
   [-92,0,-43.5,'freight'], [-74,0,-47.5,'lockers'],
   [18,0,5,'station','train-street'], [18,0,16.5,'station'], [28,5,34,'station','tickets'],
+  [22,5,31.5,'station','tickets'], [20,5,26,'lockers'], [38,11,25.5,'station'],
+  [36,11,29,'station','trains'], [34,11,24,'lockers'],
   [62,5,69,'freight-door','freight'], [80,5,74,'lockers'], [76,5,60,'station'], [71,5,78,'freight-door','carter'],
   [64,16,15,'station'], [82,16,18,'rest','inn'], [74,16,10,'tea','teahouse'],
   [22,-7,7,'lockers'], [40,-7,-1.5,'freight-door','hardware'], [32.5,-7,-8,'freight'],
@@ -323,10 +325,92 @@ export function workroom(g:Geo,look:Look,chunk:KitChunk,wall:Wall,lease:Lease,se
   }
 }
 
+// The west stair and the roof stair cross at a gap in the shared
+// partition. Survey both sides, ending each bank at the actual opening.
+// End points are on the centreline of the floor edge in local heights.
+type Bank = readonly [floor:string, side:string, x:number, y:number, z:number,
+  count:number, width:number, rise:number, h:number, outer?:boolean];
+export const BANKS: readonly Bank[] = [
+  ['T1','east',18,0,19,4,2,40/11,6],
+  ['t20','north',22,5,26,6,2,6,3.92],
+  ['t20','north',34,11,26,6,2,-6,3.92,true],
+  ['t20','south',27,7.5,29,3,5/3,-2.5,3.92],
+  ['r6','north',18,14,29,4,2,-4.5,4.92],
+  ['r6','north',26,9.5,29,4,2,4.5,4.92,true],
+  ['r6','north',30,7.25,29,2,2,-2.25,4.92],
+  ['r6','south',34,5,33,8,2,9,4.92],
+  ['r6','south',18,14,33,4,2,-4.5,4.92,true],
+];
+
+export function stairBank(g:Geo, bank:Bank, phone:boolean) {
+  const [floor,side,x,y,z,count,w,rise,h,outer]=bank;
+  const s=count*w, n=rise/s, backing=floor==='t20'&&side==='south';
+  const r=rng(Math.round((x*13+z*7+y)*93));
+  const colour=floor==='T1'?JADE:floor==='r6'?0x325664:OXIDE;
+  // Metal panels are a little over 20 cm thick and sit outside the line.
+  const yaw=side==='east'?-Math.PI/2:(side==='north')!==!!outer?0:Math.PI;
+  g.at(x,y+250,z,yaw);
+  g.at(0,0,outer?.208:.025);
+  // Low continuous hand rail. Behind it the green tile bed follows the
+  // grade, leaving space between the top of each tread and the glazing.
+  const pitch=Math.atan(n), length=Math.hypot(s,rise);
+  function rail(height:number, thickness:number, depth:number, offset:number) {
+    // The higher edge of an inclined strip projects past a square end.
+    // Shorten each strip by that projection at the actual pitch.
+    const cut=length-.073-thickness*Math.abs(n);
+    g.at(s*.5,rise*.5+height,offset,0,0,pitch).box(cut,thickness,depth,0,0,0,NZ).pop();
+  }
+  g.hex(colour).surf(S.tile); rail(.644,.617,.046,.037);
+  g.hex(IRON).surf(S.paintedMetal); rail(1.023,.087,.094,.063);
+  g.hex(BRASS).surf(S.bareMetal); rail(.985,.061,.062,.125);
+  for(let i=0;i<count;i++) {
+    const cx=(i+.5)*w, eave=h+Math.abs(n)*w*.5;
+    g.at(cx,cx*n,0);
+    // Matt paint behind the glass cuts the harsh reflection of the
+    // opposite windows in the rusty sheet. Leave the sill exposed.
+    const high=eave-.33;
+    g.hex(i%3?colour:0x675b4b).surf(S.plaster)
+      .box(w-.126,high-.84,.027,0,(high+.84)*.5,-.007,NZ);
+    if(!backing) {
+      g.hex(IRON).surf(S.paintedMetal).box(w-.043,.212,.19,0,eave-.112,.086,NZ);
+      g.hex(BRASS).box(w-.018,.041,.207,0,eave-.258,.089,END);
+      g.hex(colour).box(.109,eave-.826,.114,-w*.5+.079,(eave+.697)/2,.061,NZ);
+    }
+    const sill=backing?1.263:1.527;
+    g.at(0,sill,0);
+    glass(g,r,w-.353,backing?.634:1.217,phone||!!outer,i%3!==0);
+    g.pop();
+    if(backing) {
+      g.hex(DARK).surf(S.rubber).box(w-.315,.764,.047,0,2.79,.029,NZ);
+      for (let i=0;i<5;i++) g.hex(STEEL).surf(S.paintedMetal)
+        .box(w-.326,.069,.062,0,2.505+i*.148,.073,END);
+    } else {
+      if (h>4.5) {
+        g.at(0,3.252,0);
+        glass(g,r,w-.353,h>5?1.496:.793,true,i%3===0);
+        g.pop();
+      }
+      if ((i+(outer?1:0))%2===0) {
+        g.hex(DARK).surf(S.paintedMetal).box(w-.179,.158,.308,0,3.076,.137,NZ);
+        g.surf(S.emissive).color(1.83,1.251,.781).box(.817,.048,.073,0,2.976,.218,TOP);
+      }
+    }
+    g.pop();
+  }
+  g.pop().pop();
+}
+
 // The return of the long block above Tower Yard. Its gallery faces the
 // arrivals hall. The maintenance bridge beside it has its own low portal.
 export function stationFront(g: Geo, look:Look, chunk:KitChunk) {
   const phone=look.tier.name==='phone', r=rng(27699);
+  for (const bank of BANKS) stairBank(g,bank,phone);
+  // The rear of the west landing looks down on the ticket office.
+  g.at(36,261,29.196);
+  g.hex(JADE).surf(S.tile).box(4.017,.824,.063,0,.321,.027,NZ);
+  g.at(0,1.139,0);glass(g,r,3.457,2.018,phone,true);g.pop();
+  hood(g,3.633,3.36,OXIDE);
+  g.pop();
   const x=59.958,y=261,z=39.12, yaw=-Math.PI/2;
   g.at(x,y,z,yaw);
   g.hex(IRON).surf(S.paintedMetal).box(22.23,.57,1.113,2.445,.264,.467,NZ);

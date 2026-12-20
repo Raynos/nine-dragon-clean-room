@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { ROAD_SCREEN, WORKROOMS, broadcastCabinet, noodleGallery, stationFront, tenancy, workroom } from '../src/cityscape/workrooms';
+import { BANKS, ROAD_SCREEN, WORKROOMS, broadcastCabinet, noodleGallery, stairBank, stationFront, tenancy, workroom } from '../src/cityscape/workrooms';
 import { RUNS } from '../src/ground/edges';
 import { legs } from '../src/ground/atlas';
 import { Geo } from '../src/look/geo';
@@ -73,5 +73,29 @@ it('mounts the news cabinet behind the glass and well above the entrance', () =>
     expect(box.max.x).toBeGreaterThan(-51.42);
     expect(box.max.y).toBeGreaterThan(257.05);
     expect(y - w * .3125).toBeGreaterThan(4);
+  }
+});
+
+it('cuts the grilles to the grade and openings of both crossing stairs', () => {
+  for (const bank of BANKS) {
+    const [floor,side,x,y,z,count,w,rise,,outer] = bank;
+    const run = RUNS.find(e => e.floor===floor && e.side===side && !e.open && e.from[1]!==e.to[1] &&
+      x>=e.from[0] && x<=e.to[0] && z>=e.from[2] && z<=e.to[2]);
+    if (!run) throw new Error('missing stair wall ' + bank);
+    const [a,lo,b] = run.from, [c,hi,d] = run.to, length = Math.hypot(c-a,d-b);
+    const at = Math.hypot(x-a,z-b), rate = (hi-lo)/length;
+    expect(y+250).toBeCloseTo(lo + rate*at);
+    expect(Math.abs(rise)).toBeCloseTo(Math.abs(rate)*w*count);
+    for (const phone of [false,true]) {
+      const g = new Geo();
+      stairBank(g,bank,phone);
+      for(let i=0;i<g.pos.length;i+=3) {
+        const u = side==='east'?g.pos[i+2]-b:g.pos[i]-a;
+        const depth = (side==='east'?a-g.pos[i]:side==='south'?b-g.pos[i+2]:g.pos[i+2]-b);
+        const h=g.pos[i+1]-lo-rate*u;
+        if (u<-.02 || u>length+.02 || h<0 || (h<2.4 && depth>.19) || (outer && depth>-.184))
+          throw new Error(`stair grille ${floor} ${side} at ${u}, ${h}, ${depth}`);
+      }
+    }
   }
 });
