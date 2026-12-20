@@ -22,6 +22,7 @@ export function signs(group: THREE.Group) {
     ['放車', 'Release', -80, 1.091, 81.939, 0.691, PI, 'wine'],
     ['回程', 'Return', 56, -18.909, 73.031, 0.691, PI, 'jade'],
     ['水站', 'Fire buckets', -48, -3.026, 74.949, 1.571, 0, 'wine'],
+    ['橋屋', 'Bridge House', -25.798, -6.362, 71, 4.203, PI/2, 'jade'],
     ['下梯', 'Lower flights', 5.92, -6.179, 68.96, 5.019, -PI / 2, 'wine'],
     ['上梯', 'Upper flights', 6.798, -6.179, 68.96, 5.019, PI / 2, 'jade'],
     ['十八梯', 'Eighteen Steps', 42.555, -14.905, 68.96, 5.708, PI / 2, 'wine'],
