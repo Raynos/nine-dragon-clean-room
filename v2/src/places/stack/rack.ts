@@ -106,6 +106,16 @@ export function goodsYard(b: Build) {
     // to the Courier's head cuts across it. Allow for the projecting eye.
     b.screen([x - 4.25, x + 4.25], [SQUARE_Y + top - .34, SQUARE_Y + top + .08],
       [z - reach * 1.62, z + reach * 1.824], true);
+    if (id === 'pigeon-loft') {
+      // Lower the camera pivot by the shutters and let the boom rise out
+      // under the lip. A flat stop here can pin a high shoulder to the
+      // back of the hat. Keep the real platform, hook and perches as drawn.
+      const angle=.335, y0=SQUARE_Y+top-.775;
+      b.box('metal',[x-3.575,x+3.575],[y0,y0+.256],[z-1.725,z+.265],{
+        soft:true,ghost:true,veil:'fixed',
+        rot:{ x:Math.sin(angle/2), y:0, z:0, w:Math.cos(angle/2) },
+      });
+    }
     for (const d of [-1, 1]) b.screen([x + d * 3.63, x + d * 4.28], [SQUARE_Y + top - .34, SQUARE_Y + top + .08],
       [z + reach * 1.69, z + reach * 2.15], true);
     for (const d of [-1, 1]) for (const t of [-1, 1]) {

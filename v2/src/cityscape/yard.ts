@@ -124,7 +124,7 @@ export function yard(g: Geo, phone: boolean) {
   gallery(g); loft(g, phone); board(g);
   for (const [x, y, z, n] of FREIGHT) for (let j = 0; j < n; j++) crate(g, x, y + j * 0.96, z, j === 0);
   const cotton = [LINEN, 0xd2965d, 0xb64a3d, 0x60969b, 0xb4c4bf, 0x617296];
-  for (const [x, y, z, span] of [[-91.31, 6.88, -52.14, 15.39], [-91.36, 8.81, -53.38, 15.71], [-89.48, 19.61, -26.41, 15.6]]) {
+  for (const [x, y, z, span] of [[-91.31, 6.88, -52.14, 15.39], [-91.36, 8.81, -53.38, 15.71], [-89.48, 22.66, -26.41, 15.6]]) {
     const path = [], n = Math.floor(span / 1.26);
     for (let i = 0; i <= n; i++) {
       const px = x + (i / n) * span, py = y - (1 - (i / n * 2 - 1) ** 2) * 0.69;
@@ -133,6 +133,21 @@ export function yard(g: Geo, phone: boolean) {
         i % 3 ? 1.168 : 1.64, cotton[(i * 5 + Math.ceil(y)) % cotton.length], i % 3 !== 0);
     }
     g.hex(DARK).tube(path, 0.031, 4);
+    // The line returns across the standing seam above the loft. Keep
+    // even the longest sheet over the arc from the ring to the deck.
+    if (y>15) {
+      g.hex(IRON).surf(S.bareMetal).box(span,.094,.119,x+span*.5,y+.181,z+.071);
+      for(const d of BOTH) {
+        const a=x+(d<0?span:0);
+        g.hex(STEEL).tube([V3(a,y-1.765,z),V3(a+1.418*d,y+.141,z+.071)],.047,5);
+        for(const h of [y-1.763,y-.164,y+.143]) {
+          g.hex(JADE).surf(S.paintedMetal).box(.172,.133,.146,a,h,z);
+          g.hex(AMBER).box(.181,.027,.151,a,h+.012,z);
+        }
+        g.hex(IRON).surf(S.bareMetal).cyl(.165,.165,.088,12,a,y+.069,z-.131,'z');
+        g.hex(BRASS).cyl(.071,.071,.104,9,a,y+.069,z-.157,'z');
+      }
+    }
     for (const px of [x, x + span]) {
       const base = y > 15 ? 14 : 5.49;
       g.hex(STEEL).post(0.114, y - base + 0.23, 0.098, px, base, z);

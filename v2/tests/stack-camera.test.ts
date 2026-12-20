@@ -188,6 +188,23 @@ it('looking down on the station and low decks leaves the player visible below th
   }
 });
 
+it('draws back under the loft lip on both shoulders when the Courier faces the pigeon boxes', () => {
+  for (const ratio of aspect) for (const rise of [.52, .573, .61, .7]) {
+    for (const x of [-83, -80]) for (const z of [-24,-24.5]) {
+      const camera=new SpringCamera(world.phys), feet={x,y:264.032,z};
+      camera.shot.rise=rise;
+      camera.pitch=-16*Math.PI/180;
+      camera.yaw=-181*Math.PI/180;
+      for(let i=0;i<17;i++)camera.update(.04,feet,ratio);
+      const {eye}=camera, label=JSON.stringify({feet,ratio,eye,rise});
+      expect(camera.heroShown,label).toBe(true);
+      expect(feet.z-eye.z,label).toBeGreaterThan(1.5);
+      const dx=eye.x-x, dy=eye.y-265.472, dz=eye.z-z, d=Math.hypot(dx,dy,dz);
+      expect(world.phys.cast(x,265.472,z,dx/d,dy/d,dz/d,d-.02,G_WORLD|G_VEIL|G_SHELL),label).toBeNull();
+    }
+  }
+});
+
 it('keeps a direct view of the chest at projecting shop signs, the loft and the Steps tree', () => {
   // Incoming angles from the high combat shoulder. These corners can
   // hide the body even when the two separate legs of the arm are clear.
