@@ -2,6 +2,7 @@
 import { CHAPTER, MAIN as CHAPTER_MAIN } from '../chapter/campaign';
 import type { TrolleySave } from '../chapter/trolley';
 import type { StepsFireSave } from '../chapter/steps-fire';
+import type { HeatSave, SurgeSave } from '../chapter/heat';
 import type { BatterySave } from '../chapter/battery';
 import type { ArchiveSave } from '../chapter/archive';
 import type { KiteSave } from '../chapter/kite';
@@ -35,6 +36,8 @@ export interface GameSave {
   blackout?: BlackoutSave;
   hunts?: HuntSave;
   station?: StationSave;
+  heat?: HeatSave;
+  surge?: SurgeSave;
   battery?: BatterySave;
   archive?: ArchiveSave;
   kite?: KiteSave;

@@ -137,7 +137,7 @@ export class GameHud {
       if (near(seven) && !g.wants('seven')) out.push({ kind: 'shop', at: seven });
       const station = g.chapter.station;
       if (g.connections?.isOpen('station') && near(station.dispatchDesk)) out.push({ kind: 'board', at: station.dispatchDesk });
-      const at = laundry.race.checkpoint ?? g.chapter.trolley.objective?.at ?? g.chapter.stepsFire.objective?.at ?? g.chapter.battery.objective?.at ?? g.chapter.surgery.objective?.at ?? station.objective?.at ?? g.chapter.blackout.state.target ?? contracts.current?.at;
+      const at = laundry.race.checkpoint ?? g.chapter.trolley.objective?.at ?? g.chapter.stepsFire.objective?.at ?? g.chapter.surge.objective?.at ?? g.chapter.battery.objective?.at ?? g.chapter.surgery.objective?.at ?? station.objective?.at ?? g.chapter.blackout.state.target ?? contracts.current?.at;
       if (at && near(at)) out.push({ kind: 'errand', at });
     }
     const wanted = new Set(g.log.live().map(({ step: { goal } }) => (goal.do === 'talk' || goal.do === 'shop' ? goal.to : null)));
@@ -182,6 +182,7 @@ export class GameHud {
       ['eighteen-down', 'The paint still wet on an empty flat'],
       ['empty-shoes', g.log.flag('claim-cart') ? 'A lantern cart returned to its owners' : 'A family slipped out through a hidden workshop'],
       ['the-surgeon', 'The weight of every home, in carbon'],
+      ['borrowed-heat', g.log.flag('heat-balanced') ? 'The nursery warm and a kettle singing upstairs' : 'A borrowed heater on Warm Row'],
       ['hawk', g.log.flag('hawk-spared') ? 'The man behind the sight, ready to testify' : 'The last words on Ling’s recording'],
       ['voices-below', g.log.flag('archive-ward') ? 'Two beds under the sisters’ names' : 'A page of the register in every home'],
     ] : SEEN;
@@ -259,8 +260,9 @@ export class GameHud {
     const trolley = g.chapter?.trolley, fire = g.chapter?.stepsFire;
     const trip = trolley?.objective, alarm = !trip && fire?.objective;
     const battery = g.chapter?.battery, reserve = !trip && !alarm && battery?.objective;
+    const surge = g.chapter?.surge, relief = !trip && !alarm && !reserve && surge?.objective;
     const surgical = g.chapter?.surgery.objective;
-    const local = !power && !race?.next ? trip || alarm || reserve || surgical || (trainJob && request) || null : null;
+    const local = !power && !race?.next ? trip || alarm || reserve || relief || surgical || (trainJob && request) || null : null;
     const work = race?.checkpoint ?? power?.target ?? local?.at ?? job?.at;
     let extra = '';
     if (power && (!power.target || power.phase === 'defend')) {
@@ -274,7 +276,8 @@ export class GameHud {
         Math.round(Math.atan2(dx * v[0] + dz * v[2], -dx * v[8] - dz * v[10]) * 180 / Math.PI / 5) * 5;
       const tag = race?.next ? race.status === 'practice' ? 'Practice' : Math.max(0, LAUNDRY_LIMIT - race.time).toFixed(1) + ' s' : power ? Math.ceil(power.seconds) + ' s' : trip && trolley
         ? trolley.state.brake ? 'Braking' : (trolley.state.speed * 3.6).toFixed(0) + ' km/h'
-        : alarm && fire ? Math.ceil(fire.state.seconds) + ' s' : reserve && battery ? Math.ceil(battery.state.seconds) + ' s' : local && (jam || dispatch) ? Math.ceil((jam ?? dispatch)!.seconds) + ' s' : m + ' m';
+        : alarm && fire ? Math.ceil(fire.state.seconds) + ' s' : reserve && battery ? Math.ceil(battery.state.seconds) + ' s'
+        : relief && surge ? Math.ceil(surge.state.seconds) + ' s' : local && (jam || dispatch) ? Math.ceil((jam ?? dispatch)!.seconds) + ' s' : m + ' m';
       const level = Math.abs(dy) > 2 ? (dy < 0 ? ' ↓' : ' ↑') : '';
       extra = `<small class="errand"><i style="transform:rotate(${heading}deg)">↑</i><strong>${tag}${level}</strong> ${race?.next ?? power?.text ?? local?.text ?? job!.text}</small>`;
     }

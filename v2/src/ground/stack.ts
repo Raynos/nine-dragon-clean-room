@@ -89,6 +89,7 @@ function definition(district: District): PlaceDef {
     spots[id + ':yard-roof'] = [85, SQUARE_Y + 10, 30];
   }
   if (district === 'vein') {
+    spots[id + ':return-line'] = [-46.8, SQUARE_Y - 44, 16.5];
     spots[id + ':valve-house'] = [-53, SQUARE_Y - 44, 14];
     spots[id + ':works'] = [-26, SQUARE_Y - 44, 18];
     spots[id + ':red-pipe'] = [25, SQUARE_Y - 35, 53];

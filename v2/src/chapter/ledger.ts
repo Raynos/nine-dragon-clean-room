@@ -11,6 +11,9 @@ const AFTER: Record<string, string> = {
 };
 
 export function retell(c: Chapter, id: string): string {
+  if (id === 'borrowed-heat') return c.g.log.flag('heat-balanced') ?
+    'The family painted their own settings on the dials. Heat on both loops. One more pair of hands for Chow in Gauge Yard.' :
+    'We closed the branch. The nursery got its heat back. Chow took his heater upstairs after his shift.';
   if (id === 'hawk') return c.g.log.flag('hawk-spared') ?
     'It was my blue coat he was looking for. Shan moved the stool. Hawk will name Chief Engineer Ma in front of the whole yard.' :
     'It was my blue coat he was looking for. Shan moved the stool. The line went quiet. Ling kept a recording of Hawk naming Ma.';
@@ -38,6 +41,9 @@ export function streetLog(c: Chapter): string {
     : 'Switch House · Follow the double flash under the goods yard. Divert the feeder to the lift.');
   if (g.log.flag('archive-files-returned')) notes.push('Flood Archive · Door open to the pipe lift. Lower the water again at the listening desk.');
   if (g.log.flag('archive-echo')) notes.push('Recovered call · A Visor ordered the lifts stopped before declaring the building empty.');
+  if (g.log.flag('heat-crawlway')) notes.push('Return line · Both grilles behind the gauges are open.');
+  if (g.log.flag('surge-saved')) notes.push('Gauge Yard · The workers held the valves while you took the steam up to the relief wheel.');
+  if (g.log.flag('surge-rerouted')) notes.push('Gauge Yard · The next leak will come through a different set of pipes.');
   if (g.log.flag('battery-lift')) notes.push('Noodle Court · The lift ran on battery power. You cranked the theatre lights by hand.');
   if (g.log.flag('battery-theatre')) notes.push('Noodle Court · Theatre lights restored. You released the evacuation lift by hand.');
   if (g.log.flag('trolley-breach')) notes.push('Eighteen Steps · The freight trolley went straight through the shields.');

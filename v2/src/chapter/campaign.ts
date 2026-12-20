@@ -19,6 +19,7 @@ export const CAST: Person[] = [
   actor('yee', 'eighteen-steps:workshop'),
   actor('diver', 'taiping-ward:flood-archive', { flag: 'archive-files-returned', say: ['diver.ready'] }),
   actor('fong', 'taiping-ward:clinic', { flag: 'vein-open', say: ['fong.back'] }, { say: ['fong.still'] }),
+  actor('chow', 'dragon-vein:return-line', { flag: 'heat-crawlway', say: ['chow.crawl'] }, { say: ['chow.listening'] }),
   actor('ma', 'dragon-vein:ma'),
   // The old cutscene actor is held off stage. He is not a second resident.
   actor('yeung', 'dragon-gate-square:off-stage'),
@@ -126,6 +127,19 @@ export const MAIN: Quest[] = [{
     { text: 'Tell Fong about the markings', goal: { do: 'talk', to: 'fong', say: ['ling.found','you.fong','fong.free'] }, flag: 'vein-open' },
   ],
 }, {
+  id: 'hawk', name: 'Hawk', district: 'dragon-vein', level: 5, main: true, after: ['the-surgeon'], xp: 92, coins: 118,
+  steps: [
+    { ...fight('Break the line of spotters in the valve house', vein('valve-house'), 61), start: ['ling.roster'] },
+    { text: 'Find Hawk above the pipe works', goal: { do: 'go', at: vein('works'), near: 5 }, start: ['ling.works'], xp: 18 },
+    { ...fight('Follow Hawk onto the red main', vein('hawk'), 130) },
+    { text: 'Get Hawk’s answer on the wire', goal: { do: 'use', at: vein('red-pipe'), verb: 'Open Ling’s channel' }, flag: 'hawk-names-ma' },
+    { text: 'Decide what happens to the shooter', goal: { do: 'talk', to: 'ling', say: [{
+      choose: [{ say: 'you.leave-hawk', then: ['hawk.witness'], flag: 'hawk-spared' },
+        { say: 'you.end-hawk', then: ['ling.captured'], flag: 'hawk-finished' }],
+    }] }, cast: { ling: vein('wire') }, flag: 'hawk-answered', end: ['ling.below'] },
+  ],
+}];
+export const SIDES: Quest[] = [{
   id: 'empty-shoes', name: 'The Empty Shoes', district: 'eighteen-steps', level: 3, xp: 66, coins: 43,
   after: ['red-pole'],
   steps: [
@@ -150,19 +164,17 @@ export const MAIN: Quest[] = [{
     }] } },
   ],
 }, {
-  id: 'hawk', name: 'Hawk', district: 'dragon-vein', level: 5, main: true, after: ['the-surgeon'], xp: 92, coins: 118,
+  id: 'borrowed-heat', name: 'Borrowed Heat', district: 'dragon-vein', level: 5, xp: 86, coins: 68,
+  after: ['the-surgeon'],
   steps: [
-    { ...fight('Break the line of spotters in the valve house', vein('valve-house'), 61), start: ['ling.roster'] },
-    { text: 'Find Hawk above the pipe works', goal: { do: 'go', at: vein('works'), near: 5 }, start: ['ling.works'], xp: 18 },
-    { ...fight('Follow Hawk onto the red main', vein('hawk'), 130) },
-    { text: 'Get Hawk’s answer on the wire', goal: { do: 'use', at: vein('red-pipe'), verb: 'Open Ling’s channel' }, flag: 'hawk-names-ma' },
-    { text: 'Decide what happens to the shooter', goal: { do: 'talk', to: 'ling', say: [{
-      choose: [{ say: 'you.leave-hawk', then: ['hawk.witness'], flag: 'hawk-spared' },
-        { say: 'you.end-hawk', then: ['ling.captured'], flag: 'hawk-finished' }],
-    }] }, cast: { ling: vein('wire') }, flag: 'hawk-answered', end: ['ling.below'] },
+    { text: 'Find out what Chow hears in the pipes', goal: { do: 'talk', to: 'chow',
+      say: ['chow.wrong', 'you.kettle', 'chow.cold', 'chow.glove'] } },
+    { text: 'Find a way to restore the nursery’s heat', goal: { do: 'activity', id: 'borrowed-heat', until: 'heat-crawlway' } },
+    { text: 'Tell Chow what you did', goal: { do: 'talk', to: 'chow', say: [
+      { if: 'heat-balanced', say: ['you.dials', 'chow.back'], or: ['you.heater', 'chow.coat'] }, 'chow.crawl',
+    ] } },
   ],
-}];
-export const SIDES: Quest[] = [{
+}, {
   id: 'under-paint', name: 'The Names Under the Paint', district: 'dragon-gate-square', level: 1, xp: 52, coins: 30,
   steps: [
     { text: 'Ask Mei about the yellow marks', goal: { do: 'talk', to: 'mei', say: [

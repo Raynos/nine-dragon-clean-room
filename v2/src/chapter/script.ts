@@ -410,3 +410,22 @@ export const HAWK_LINES = {
   'hawk.live': ['hawk', '[over the public address, no swagger left] I took her money. I shot two people.'],
   'ling.tape': ['ling', '[on the train radio] Listen to the man who fired the shots.'],
 } as const;
+export const HEAT_LINES = {
+  'chow.listening': ['chow', '[to a passer-by] Ever hear a pipe sing harmony?'],
+  'chow.wrong': ['chow', '[ear against a hot pipe] Hear the second note? That’s somebody’s kettle.'],
+  'you.kettle': ['courier', '[over the hiss] On a district line?'],
+  'chow.cold': ['chow', '[wry] Smart family. Getting cold in the nursery, though.'],
+  'chow.glove': ['chow', '[offering a glove] Hand here. Follow the shake back to the tap.'],
+  'chow.trace': ['chow', '[over a crackling wire] Shut it there. Or go upstairs, see what they need.'],
+  'family.heat': ['tenant', '[speaking over a kettle] We painted marks on all three dials. Try those.'],
+  'chow.tuned': ['chow', '[listening to the line settle] Nursery’s warm. And there’s your kettle.'],
+  'chow.cut': ['chow', '[worried] Pressure’s back. Cold night upstairs.'],
+  'you.dials': ['courier', '[with a little pride] They knew just where to set them.'],
+  'chow.back': ['chow', '[laughs] I should hire them. Already got one helping in the yard.'],
+  'you.heater': ['courier', '[uneasy] Got a spare heater?'],
+  'chow.coat': ['chow', '[pulling on a coat] I’ll take mine up when the next shift comes.'],
+  'chow.crawl': ['chow', '[conspiratorial] Behind the gauges. Mind your head. I left it unlocked.'],
+  'chow.surge': ['chow', '[yelling over steam] Hold those valves! Take the draft to the relief wheel!'],
+  'chow.relieved': ['chow', '[laughing with relief] We’ve got it! You can let go!'],
+  'chow.rerouted': ['chow', '[calling to workers] Clear the line! Run it through the other side!'],
+} as const;
