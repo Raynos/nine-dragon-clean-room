@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T21:59:35.709712+00:00",
+  "updated": "2026-12-20T22:04:11.586443+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -614,10 +614,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype; independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-line-station",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-line-station-stair-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-line-station"
+      ]
     },
     {
       "id": "through-tower-station.station-wayfinding-sign",
@@ -6859,10 +6862,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; first-pass authored prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/worker-flat",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-persimmon-house-slippers-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/worker-flat"
+      ]
     },
     {
       "id": "micro-apartments.folded-clothes",
@@ -12607,10 +12613,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target; first pass, not approved final art",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/bookshop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-river-register-v2",
       "preview": null,
-      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes."
+      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/bookshop"
+      ]
     },
     {
       "id": "bookshop.bookshop-reading-counter",
@@ -27056,6 +27065,42 @@
     }
   ],
   "packs": [
+    {
+      "name": "Persimmon Steps · house slippers V2",
+      "desc": "Existing micro apartment floor slippers remastered as independent asymmetric left and right molded textile shoes, turned neck binding, worn indigo repair, actual hollow forefoot and patterned rubber relief. Two native 38,556 / 9,748 triangle pair models, ~57mm real hollow forefoot depth, 261–264mm entry ray depth, 1.72/1.17mm actual tread relief. Actual native reimport, zero nonzero-area failures, source and runtime retained; static wearable prop.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-persimmon-house-slippers-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-persimmon-house-slippers-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-persimmon-house-slippers-v2-2.webp"
+      ]
+    },
+    {
+      "name": "Lantern Line · station staircase V2",
+      "desc": "Existing Through Tower Station steps remastered with genuine glazed green and oxblood risers, three-part terrazzo treads, bronze collars and open fan guards. Two native 14,852 / 10,284 triangle GLBs; 120 matched tread/nosing elevations per tier, six original guard locations, 66 post controls, 30 solid fan ribs + 24 real openings and 42 grout checks. Zero Khronos diagnostics, deterministic. Static asset; not certified navigation or real-world structure.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-line-station-stair-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-lantern-line-station-stair-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-lantern-line-station-stair-v2-2.webp",
+        "previews/ultra-lantern-line-station-stair-v2-3.webp",
+        "previews/ultra-lantern-line-station-stair-v2-4.webp"
+      ]
+    },
+    {
+      "name": "Moon River · mechanical bookshop till V2",
+      "desc": "Existing bookshop mechanical checkout remastered into original curved enamel till: 20 individual lettered keys, five recessed curved numeral wheels with 15 aperture/positive checks, independent real 190mm sliding drawer exposing four token bays. Two actual 31,464 /16,118 triangle GLBs, no contact with earlier counter stationery, zero validator errors/warnings and deterministic. Native static staging plus drawer animation, no purchase logic.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-river-register-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-moon-river-register-v2-1.webp",
+      "morePreviews": []
+    },
     {
       "name": "Oxbow · concave wok and open ring V2",
       "desc": "Existing communal kitchen wok and ring revised with actual thin dished blued iron, separate shaped handles and a genuine pierced casting. Two native 34,412 / 11,928 triangle GLBs, 157.8mm cavity, 16 radial arch passages and 24 unobstructed ring probes each, zero adjacent counter/hood intersections. Earlier fixture already concave/open; this improves shape and material, not a new target. Deterministic, zero validator errors/warnings.",
