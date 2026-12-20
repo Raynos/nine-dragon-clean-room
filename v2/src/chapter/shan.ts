@@ -97,7 +97,7 @@ export class Partner {
       this.crossing = null;
       return false;
     }
-    if (this.yielding && this.crossing?.doing === 'walk') {
+    if (this.yielding && this.crossing) {
       const q = this.crossing.pos, actor = g.folk.of('shan');
       actor.facing += angDiff(actor.facing, Math.atan2(q.x - p.x, q.z - p.z)) * .23;
       return true;
