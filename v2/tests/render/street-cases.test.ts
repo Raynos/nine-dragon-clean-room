@@ -1,5 +1,6 @@
 import { expect, it, vi } from 'vitest';
-import { Geo } from '../../src/look/geo';
+import * as THREE from 'three/webgpu';
+import { Geo, PackedGeo } from '../../src/look/geo';
 import { Kit } from '../../src/look/kit';
 import { SIGNS } from '../../src/look/signs';
 import { BAYS, streetCases } from '../../src/look/street-cases';
@@ -26,6 +27,20 @@ it('keeps the phone’s material attributes in a vertex format the backend can u
     }
   } finally {
     vi.unstubAllGlobals();
+  }
+});
+
+it('packs merged phone scenery at the same precision and index order', () => {
+  const part = new Geo().color(.31, .57, .83).box(.69, 1.25, 2.7);
+  const matrix = new THREE.Matrix4().makeRotationY(.37).scale(new THREE.Vector3(0.7, 1.5, 2)).setPosition(24, 72, -3);
+  const reference = new Geo().add(part).add(part, matrix).build('webgl');
+  const merged = new PackedGeo();
+  merged.add(part);
+  merged.add(part, matrix);
+  const result = merged.build();
+  expect(result.index!.array).toEqual(reference.index!.array);
+  for (const [key, attr] of Object.entries(reference.attributes)) {
+    expect(result.getAttribute(key).array).toEqual(attr.array);
   }
 });
 

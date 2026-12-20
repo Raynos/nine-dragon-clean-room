@@ -4,7 +4,7 @@
 // One-off pieces (a temple, a tower's core) go in by addGeo() and merge into one
 // mesh per chunk.
 import * as THREE from 'three/webgpu';
-import { Geo } from './geo';
+import { Geo, PackedGeo } from './geo';
 import type { Lamp } from './lamps';
 import type { LookTier } from './tier';
 
@@ -79,6 +79,7 @@ export class Kit {
   private built = new Map<string, Built[]>();
   readonly materials: Record<string, THREE.Material>;
   readonly tier: LookTier;
+  readonly nativeHalf?: typeof Float16Array;
   /** instances placed per module, for the budget print */
   readonly counts = new Map<string, number>();
   sinks: KitSinks = {};
@@ -86,6 +87,7 @@ export class Kit {
   constructor(tier: LookTier, materials: Record<string, THREE.Material>, readonly backend: 'webgl' | 'webgpu' = 'webgl') {
     this.tier = tier;
     this.materials = materials;
+    if (backend === 'webgpu' && typeof Float16Array === 'function') this.nativeHalf = Float16Array;
   }
 
   define(name: string, def: ModuleDef): void {
@@ -124,7 +126,7 @@ export class Kit {
 
 export class KitChunk {
   readonly buckets = new Map<Built, Bucket>();
-  private statics = new Map<string, { geo: Geo; seed: number[]; tint: number[]; small: boolean; veil: boolean }>();
+  private statics = new Map<string, { geo: Geo | PackedGeo; seed: number[]; tint: number[]; small: boolean; veil: boolean }>();
   triangles = 0;
   instances = 0;
   constructor(readonly kit: Kit) {}
@@ -176,7 +178,11 @@ export class KitChunk {
   addGeo(geo: Geo, m?: THREE.Matrix4, seed = 0, tint: [number, number, number] = [1, 1, 1], mat = 'kit', small: boolean | 'veil' = false): void {
     const key = `${mat}:${small === 'veil' ? 2 : small ? 1 : 0}`;
     let s = this.statics.get(key);
-    if (!s) { s = { geo: new Geo(), seed: [], tint: [], small: small === true, veil: small === 'veil' }; this.statics.set(key, s); }
+    if (!s) {
+      const packed = this.kit.tier.name === 'phone' && (this.kit.backend === 'webgl' || this.kit.nativeHalf);
+      s = { geo: packed ? new PackedGeo() : new Geo(), seed: [], tint: [], small: small === true, veil: small === 'veil' };
+      this.statics.set(key, s);
+    }
     const n0 = s.geo.vertexCount;
     s.geo.add(geo, m);
     const n = s.geo.vertexCount;
@@ -240,7 +246,7 @@ export class KitChunk {
     const group = new THREE.Group();
     for (const [key, s] of this.statics) {
       const mat = key.split(':')[0];
-      const geo = s.geo.build(this.kit.tier.name === 'phone' && this.kit.backend);
+      const geo = s.geo instanceof PackedGeo ? s.geo.build(this.kit.nativeHalf) : s.geo.build();
       geo.setAttribute('aSeed', new THREE.BufferAttribute(new Float32Array(s.seed), 1));
       geo.setAttribute('aTint', new THREE.BufferAttribute(new Float32Array(s.tint), 3));
       const material = this.kit.materials[mat];

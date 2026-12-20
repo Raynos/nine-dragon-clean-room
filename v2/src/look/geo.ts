@@ -44,11 +44,20 @@ function append(target: number[], source: readonly number[], offset = 0): void {
 
 function halfAttribute(values: readonly number[], size: number, stride: number, Native?: typeof Float16Array): THREE.BufferAttribute {
   const data = new Uint16Array(values.length / size * stride);
-  for (let i = 0, j = 0; i < values.length; i += size, j += stride) {
+  writeHalf(values, size, data, stride, 0);
+  return halfBuffer(data, stride, Native);
+}
+
+function writeHalf(values: readonly number[], size: number, data: Uint16Array, stride: number, offset: number): void {
+  for (let i = 0, j = offset; i < values.length; i += size, j += stride) {
     for (let k = 0; k < size; k++) data[j + k] = THREE.DataUtils.toHalfFloat(values[i + k]);
   }
-  return Native ? new THREE.BufferAttribute(new Native(data.buffer) as unknown as THREE.TypedArray, stride)
-    : new THREE.Float16BufferAttribute(data.buffer, stride);
+}
+
+function halfBuffer(data: Uint16Array, stride: number, Native?: typeof Float16Array): THREE.BufferAttribute {
+  const bits = data.buffer as ArrayBuffer;
+  return Native ? new THREE.BufferAttribute(new Native(bits) as unknown as THREE.TypedArray, stride)
+    : new THREE.Float16BufferAttribute(bits, stride);
 }
 
 export class Geo {
@@ -483,6 +492,78 @@ export class Geo {
     g.computeBoundingBox();
     return g;
   }
+}
+
+/** A phone's combined static mesh. Copy each finished piece straight to its
+ * drawing precision instead of collecting a second set of JS number arrays. */
+export class PackedGeo {
+  private pos = new Float32Array(0);
+  private nor = new Uint16Array(0);
+  private col = new Uint16Array(0);
+  private face = new Uint16Array(0);
+  private idx = new Uint32Array(0);
+  private vertices = 0;
+  private indices = 0;
+
+  get vertexCount(): number { return this.vertices; }
+
+  add(piece: Geo, matrix?: THREE.Matrix4): void {
+    const before = this.vertices, count = before + piece.vertexCount;
+    if (count * 3 > this.pos.length) {
+      const capacity = Math.max(count, Math.ceil(this.pos.length / 2));
+      this.pos = resize(this.pos, capacity * 3);
+      this.nor = resize(this.nor, capacity * 4);
+      this.col = resize(this.col, capacity * 4);
+      this.face = resize(this.face, capacity * 4);
+    }
+    const oldIndices = this.indices, indices = oldIndices + piece.idx.length;
+    if (indices > this.idx.length) this.idx = resize(this.idx, Math.max(indices, Math.ceil(this.idx.length * 1.5)));
+    const { pos, nor, col, face, idx } = piece;
+    if (matrix) {
+      _nm.getNormalMatrix(matrix);
+      for (let i = 0, v = before; i < pos.length; i += 3, v++) {
+        _a.set(pos[i], pos[i + 1], pos[i + 2]).applyMatrix4(matrix);
+        _b.set(nor[i], nor[i + 1], nor[i + 2]).applyMatrix3(_nm).normalize();
+        const p = v * 3, n = v * 4;
+        this.pos[p] = _a.x; this.pos[p + 1] = _a.y; this.pos[p + 2] = _a.z;
+        this.nor[n] = THREE.DataUtils.toHalfFloat(_b.x);
+        this.nor[n + 1] = THREE.DataUtils.toHalfFloat(_b.y);
+        this.nor[n + 2] = THREE.DataUtils.toHalfFloat(_b.z);
+      }
+    } else {
+      this.pos.set(pos, before * 3);
+      writeHalf(nor, 3, this.nor, 4, before * 4);
+    }
+    writeHalf(col, 4, this.col, 4, before * 4);
+    writeHalf(face, 4, this.face, 4, before * 4);
+    for (let i = 0; i < idx.length; i++) this.idx[oldIndices + i] = idx[i] + before;
+    this.vertices = count;
+    this.indices = indices;
+  }
+
+  build(Native?: typeof Float16Array): THREE.BufferGeometry {
+    const n = this.vertices, g = new THREE.BufferGeometry();
+    // Keep position precision for the close camera and the triangle ranges.
+    g.setAttribute('position', new THREE.BufferAttribute(resize(this.pos, n * 3), 3));
+    g.setAttribute('normal', halfBuffer(resize(this.nor, n * 4), 4, Native));
+    g.setAttribute('aCol', halfBuffer(resize(this.col, n * 4), 4, Native));
+    g.setAttribute('aFace', halfBuffer(resize(this.face, n * 4), 4, Native));
+    g.setIndex(new THREE.BufferAttribute(n > 65535 ? resize(this.idx, this.indices) : new Uint16Array(this.idx.subarray(0, this.indices)), 1));
+    g.computeBoundingSphere();
+    g.computeBoundingBox();
+    return g;
+  }
+}
+
+type PackedArray = Float32Array | Uint16Array | Uint32Array;
+function resize<T extends PackedArray>(a: T, n: number): T {
+  if (a.length === n) return a;
+  const Data = a.constructor as { new (length: number): T; new (buffer: ArrayBuffer): T };
+  const buffer = a.buffer as ArrayBuffer & { transferToFixedLength?(length: number): ArrayBuffer };
+  if (buffer.transferToFixedLength) return new Data(buffer.transferToFixedLength(n * a.BYTES_PER_ELEMENT));
+  const next = new Data(n);
+  next.set(n < a.length ? a.subarray(0, n) : a);
+  return next;
 }
 
 export const V3 = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
