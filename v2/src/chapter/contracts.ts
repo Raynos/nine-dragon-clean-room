@@ -9,6 +9,7 @@ import { vec } from '../ground/city';
 import { M } from '../metrics';
 import type { P3 } from '../places/build';
 import type { Offer } from './chapter';
+import type { ChapterLine } from './dialogue';
 import { districtAt, districtOpen } from './connections';
 import { placeWave } from './encounters';
 
@@ -45,9 +46,9 @@ const recover = (district: District, level: number, item: string, at: string | P
   id: `${district}-recover`, district, kind: 'recover', title: `Recover the ${item}`, description: `Bring the ${item} back to the board.`,
   route, minutes: 3, coins: 12 + level * 4, at, item,
 });
-const escort = (district: District, level: number, name: string, at: string, route: string): Contract => ({
+const escort = (district: District, level: number, name: string, at: string | P3, route: string): Contract => ({
   id: `${district}-escort`, district, kind: 'escort', title: `Walk with ${name}`, description: `Meet ${name} and walk back to the board together.`,
-  route, minutes: 4, coins: 16 + level * 4, at: role(district, at), name, destination: boardRole(district),
+  route, minutes: 4, coins: 16 + level * 4, at: typeof at === 'string' ? role(district, at) : at, name, destination: boardRole(district),
 });
 
 const CONTRACTS: readonly Contract[] = [
@@ -57,8 +58,8 @@ const CONTRACTS: readonly Contract[] = [
   escort('square', 1, 'Mrs. Lam', 'clock', 'Find her by the clock. Use the street through Temple Court to walk back through the Square.'),
   clear('station', 2, 'Clear the Freight Hall', 'Follow the parcel route through Tower Yard.', ['cleaver_boy', 'toll_shooter', 'rope_dart']),
   hunt('station', 2, 'rail_captain', 'Take the east service walk from Tower Yard to Signal Works.'),
-  recover('station', 2, 'dispatch key', role('station', 'dispatch'), 'Cross Tower Yard to the dispatch switch.'),
-  escort('station', 2, 'Mrs. Lam', 'dispatch', 'Meet at dispatch and take the street to the ticket window.'),
+  recover('station', 2, 'dispatch key', [74.1, 5, 43.8], 'Cross Tower Yard to the east side of the dispatch switch.'),
+  escort('station', 2, 'Mrs. Lam', [69.8, 5, 44.25], 'Meet by dispatch and take the street to the ticket window.'),
   clear('market', 3, 'Clear the Car Deck', 'Take the lower way past the fish tanks to the Car Deck.', ['cleaver_boy', 'cleaver_boy', 'rope_dart']),
   hunt('market', 3, 'brass_butcher', 'Find the Cold Store along the west service lane.'),
   recover('market', 3, 'scale weights', role('market', 'scales'), 'Look by the hanging scales above the food deck.'),
@@ -82,6 +83,9 @@ const BOARD_REACH = 2.35;
 const PACE = 3.6;
 const LEASH = 17;
 const distance = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
+const BOARD_VOICE = { station: 'pang', market: 'ho', steps: 'fei', ward: 'fong', vein: 'chow' } as const;
+const boardLine = (district: District, action: Contract['kind'] | 'paid'): ChapterLine => district === 'square'
+  ? `guard.${action}` : `${BOARD_VOICE[district]}.work-${action}`;
 
 interface Active {
   id: string;
@@ -167,7 +171,7 @@ export class Contracts {
     if (this.combat(c)) this.prepare(c);
     this.leave();
     this.g.say(`${c.title} · ${c.route}`, 6);
-    if (c.district === 'square') this.g.bark(`guard.${c.kind}`);
+    this.g.bark(boardLine(c.district, c.kind));
     return true;
   }
 
@@ -177,7 +181,7 @@ export class Contracts {
     this.save.claimed[c.id] = this.g.save.seconds;
     this.save.active = undefined;
     this.g.earn(c.coins);
-    this.g.bark('guard.paid');
+    this.g.bark(boardLine(c.district, 'paid'));
     this.g.say(`Contract paid · ${c.coins} coins`);
     return true;
   }

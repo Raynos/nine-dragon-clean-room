@@ -3,7 +3,8 @@ import { Bot, ORDINARY } from '../../src/combat/bot';
 import { read, write } from '../../src/game/save';
 import { freshSave } from '../../src/game/state';
 import { standOn } from '../../src/game/where';
-import { ORDER } from '../../src/ground/atlas';
+import { ORDER, world, type District } from '../../src/ground/atlas';
+import { vec } from '../../src/ground/city';
 import { StackCity } from '../../src/ground/stack';
 import type { Vec } from '../../src/core/hook';
 import { walk } from './walk';
@@ -30,6 +31,18 @@ async function reload(w: Walk) {
   const next = await walk('board work restored', s.save);
   next.tick(25);
   return next;
+}
+
+async function unlocked(district: District) {
+  standOn(city);
+  const save = freshSave(), on = `${city.places[ORDER.indexOf(district)].id}:${district}-board`;
+  save.progress.level = 6;
+  save.quests.flags.push('bounty', 'market-open', 'steps-open', 'ward-open', 'vein-open');
+  save.quests.done.push('dead-drop', 'price-on-your-arm', 'red-pole', 'eighteen-down', 'the-surgeon', 'hawk', 'the-engineer', 'forty-thousand');
+  save.spot = { at: city.spot(on), on };
+  const w = await walk(`The ${district} work board`, save);
+  w.tick(18);
+  return w;
 }
 
 function use(w: Walk, term: string): void {
@@ -89,7 +102,7 @@ describe('work boards', () => {
       expect(work.list(district).map((c) => c.kind)).toEqual(['clear', 'hunt', 'recover', 'escort']);
       expect(w.nav.nearest(work.boardAt(district), .75)).toBeTruthy();
       const escort = work.list(district).find((c) => c.kind === 'escort')!;
-      const from = w.game.at(escort.at as string);
+      const from = typeof escort.at === 'string' ? w.game.at(escort.at) : vec(world(escort.at));
       const route = w.nav.path(from, work.boardAt(district));
       expect(route?.some((p) => p.drop), `${district} escort route`).toBe(false);
     }
@@ -180,4 +193,51 @@ describe('work boards', () => {
     expect(jobs(back).claim()).toBe(true);
     expect(jobs(back).escort).toBeNull();
   });
+
+  it.each(ORDER)('completes and pays all four jobs at the %s board', async (district) => {
+    let w = await unlocked(district);
+    for (const c of jobs(w).list(district)) {
+      place(w, jobs(w).boardAt(district));
+      use(w, 'Read the work board');
+      expect(jobs(w).accept(c.id), c.id).toBe(true);
+      const target = jobs(w).current!.at;
+      expect(w.nav.nearest(target, .85), c.id).toBeTruthy();
+      expect(w.nav.path(w.hero.pos, target), c.id).toBeTruthy();
+      place(w, target);
+      if (c.kind === 'recover') use(w, `Pick up the ${c.item}`);
+      else if (c.kind === 'escort') {
+        use(w, `Walk with ${c.name}`);
+        const origin = jobs(w).escort!.pos;
+        const dest = jobs(w).boardAt(district);
+        const path = w.nav.path(origin, dest)!;
+        expect(path.some((p) => p.drop), c.id).toBe(false);
+        follow(w, path.slice(0, Math.max(1, Math.floor(path.length / 2))), true);
+        w.tick(80);
+        if (jobs(w).current?.phase !== 'return') {
+          const saved = { ...jobs(w).escort!.pos };
+          w = await reload(w);
+          const escort = jobs(w).escort!;
+          expect(dist(escort.pos, saved), c.id).toBeLessThan(1);
+          place(w, escort.pos);
+          const rest = w.nav.path(escort.pos, jobs(w).boardAt(district))!;
+          follow(w, rest, true);
+          w.tick(260);
+        }
+      } else {
+        use(w, 'Challenge');
+        const defenders = w.game.fight.dens.of(c.den);
+        expect(defenders.every((f) => f.awake), c.id).toBe(true);
+        for (const f of defenders) f.hit({ amount: 9000, poise: 5, knock: 0, dx: 0, dz: -1, heavy: true });
+        w.tick(9);
+      }
+      expect(jobs(w).current?.phase, c.id).toBe('return');
+      place(w, jobs(w).boardAt(district));
+      use(w, 'Read the work board');
+      const coins = w.game.progress.save.coins;
+      expect(jobs(w).claim(), c.id).toBe(true);
+      expect(jobs(w).claim(), c.id).toBe(false);
+      expect(w.game.progress.save.coins - coins, c.id).toBe(c.coins);
+      expect(jobs(w).cooldown(c.id), c.id).toBeGreaterThan(100);
+    }
+  }, 40000);
 });
