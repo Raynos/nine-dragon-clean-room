@@ -225,7 +225,7 @@ function sidewall(side: 1 | -1, index: number) {
   g.at(0, 2.36, -0.073, Math.PI);
   plaque(g, 4, 1.73, 0.39, 1.08, true);
   g.pop().pop();
-  return g.build();
+  return g;
 }
 
 function leaf() {
@@ -284,7 +284,7 @@ function lid(cab: Cab, phone: boolean) {
       g.hex(IVORY).tube(loop, 0.014, 4);
     }
   }
-  return {geometry:g.build(), ceiling};
+  return {geometry:g, ceiling};
 }
 
 /** The normal camera is allowed to stand across the coupling from its
@@ -305,6 +305,9 @@ export class Carriage {
   private readonly roof: THREE.Mesh;
   private readonly shell: THREE.BufferGeometry;
   private readonly ceiling: number;
+  private readonly shellEnd: number;
+  private readonly leaves: THREE.InstancedMesh;
+  private readonly open = [NaN, NaN];
   private readonly rearEnd: number;
   private readonly frontStart: number;
   private readonly focus = new THREE.Vector3();
@@ -330,11 +333,28 @@ export class Carriage {
       this.group.add(mesh);
       return mesh;
     };
-    this.shell = body.build();
-    attach(this.shell, cab ? 'Cab and saloon' : 'Through saloon');
+    // From the street, a car is one rigid body. Store the roof and sides at
+    // the end of its buffer. In the saloon the same vertices are addressable
+    // separately, so the view can still open the near wall and trim the straps.
     const top = lid(cab, phone);
     this.ceiling = top.ceiling;
-    this.roof = attach(top.geometry, 'Roof and straps');
+    this.shellEnd = body.idx.length;
+    body.add(top.geometry);
+    const roofEnd = body.idx.length, walls = both.map((side) => {
+      const start = body.idx.length;
+      body.add(sidewall(side, index));
+      return [start, body.idx.length] as const;
+    });
+    this.shell = body.build();
+    attach(this.shell, cab ? 'Cab and saloon' : 'Through saloon');
+    const section = (start: number, end: number) => {
+      const geo = new THREE.BufferGeometry();
+      for (const [key, attribute] of Object.entries(this.shell.attributes)) geo.setAttribute(key, attribute);
+      geo.setIndex(new THREE.BufferAttribute(this.shell.index!.array.subarray(start, end), 1));
+      geo.boundingSphere = this.shell.boundingSphere!.clone();
+      return geo;
+    };
+    this.roof = attach(section(this.shellEnd, roofEnd), 'Roof and straps');
     if (index === 2) {
       const hatch = attach(falseSeat(), 'Rear inspection hatch');
       hatch.position.set(1.298, BENCH.seat - 0.013, -2.6);
@@ -343,8 +363,8 @@ export class Carriage {
       this.warning.visible = false;
     }
     const door = leaf();
-    this.sides = both.map((side) => ({
-      wall: attach(sidewall(side, index), 'Window side'),
+    this.sides = both.map((side, d) => ({
+      wall: attach(section(...walls[d]), 'Window side'),
       doors: both.map(() => {
         const mesh = attach(door, 'Sliding leaf');
         mesh.rotation.y = side * Math.PI / 2;
@@ -352,6 +372,12 @@ export class Carriage {
         return mesh;
       }),
     }));
+    // The four leaves keep their own transforms and the paint stays in the
+    // leaf's local coordinates. The single instance buffer changes only while
+    // a door is moving. Boarded players keep the per-side cutaway below.
+    this.leaves = new THREE.InstancedMesh(door, material, 4);
+    this.leaves.name = 'Sliding doors';
+    this.group.add(this.leaves);
     this.group.name = 'Car ' + (index + 1);
     scene.add(this.group);
   }
@@ -371,7 +397,12 @@ export class Carriage {
     const front = inside && across(1, cab, local.z, z);
     this.driverVisible = cab === 1 ? !front : cab === -1 ? !rear : false;
     const start = rear ? this.rearEnd : 0;
-    this.shell.setDrawRange(start, (front ? this.frontStart : this.shell.index!.count) - start);
+    const end = !inside ? this.shell.index!.count : front ? this.frontStart : this.shellEnd;
+    this.shell.setDrawRange(start, end - start);
+    // Keep the geometric visibility flags for the physics camera probe.
+    this.roof.layers.mask = inside ? 1 : 0;
+    this.leaves.visible = !inside;
+    let changed = false;
     this.roof.visible = !inside || local.y < CEILING - .19;
     const along = inside && Math.abs(z - local.z) > 2.25 && local.y > STRAPS.ring;
     this.roof.geometry.setDrawRange(0, along ? this.ceiling : this.roof.geometry.index!.count);
@@ -381,11 +412,23 @@ export class Carriage {
         this.warning.visible = r.isJammed(c, d) && open > 0.09;
         this.warning.scale.z = Math.min(1, open / 0.35);
       }
+      wall.layers.mask = inside ? 1 : 0;
       wall.visible = !inside || both[d] * local.x < X - WALL - .07;
+      const slide = !inside && this.open[d] !== open;
+      if (slide) { this.open[d] = open; changed = true; }
       for (let j = 0; j < doors.length; j++) {
-        doors[j].visible = wall.visible;
-        doors[j].position.z = both[j] * DOOR.half * (0.5 + open);
+        const leaf = doors[j];
+        leaf.visible = inside && wall.visible;
+        leaf.position.z = both[j] * DOOR.half * (0.5 + open);
+        if (slide) {
+          leaf.updateMatrix();
+          this.leaves.setMatrixAt(d * 2 + j, leaf.matrix);
+        }
       }
+    }
+    if (changed) {
+      this.leaves.instanceMatrix.needsUpdate = true;
+      this.leaves.computeBoundingSphere();
     }
   }
 }

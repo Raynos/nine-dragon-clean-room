@@ -94,6 +94,65 @@ describe('the through train as drawn', () => {
     }
   });
 
+  it('draws one shell and one set of moving doors from the street, with the same surfaces on boarding', async () => {
+    const place = await rig(), r = new Ride(place.phys, spec);
+    r.load({ at: spec.stops[0].id, reached: [], shut: [] });
+    const front = new THREE.Layers();
+    for (const phone of [true, false]) {
+      const scene = new THREE.Scene(), paint = new THREE.MeshBasicNodeMaterial();
+      for (let i=0; i<CARS.length; i++) {
+        const car = new Carriage(scene, paint, i, phone);
+        const base = car.group.children[0] as THREE.Mesh;
+        const leaves = car.group.getObjectByName('Sliding doors') as THREE.InstancedMesh;
+        const singles = car.group.children.filter(m=>m.name==='Sliding leaf');
+        const sides = car.group.children.filter(m=>m.name==='Window side') as THREE.Mesh[];
+        const lid = car.group.getObjectByName('Roof and straps') as THREE.Mesh;
+        const eye = new THREE.Vector3().copy(r.cars[i].pose);
+        eye.y += 1.5;
+        function draw(aboard: boolean) {
+          r.aboard=aboard ? i : null;
+          car.update(r,eye,1);
+          scene.updateMatrixWorld();
+          return car.group.children.filter(m=>m.visible && m.layers.test(front));
+        }
+        for(const gap of [0, .1, .7, 1, .4, 0]) {
+          // Change both sides independently, including while the player is in the car.
+          r.doorAt[i][0] = gap;
+          r.doorAt[i][1] = 1-gap;
+          const outside = draw(false);
+          expect(outside).toHaveLength(i===2 ? 3 : 2);
+          expect(outside.includes(leaves)).toBe(true);
+          const count = base.geometry.drawRange.count;
+          const version = leaves.instanceMatrix.version;
+          draw(false);
+          expect(leaves.instanceMatrix.version).toBe(version);
+          for(const [j,leaf] of singles.entries()){
+            const m=new THREE.Matrix4();
+            leaves.getMatrixAt(j,m);
+            expect(m.elements.map(v=>Math.fround(v))).toEqual(leaf.matrix.elements.map(v=>Math.fround(v)));
+            expect(leaves.boundingSphere!.containsPoint(leaf.position)).toBe(true);
+          }
+          const seated = draw(true);
+          expect(seated.includes(leaves)).toBe(false);
+          expect(singles.every(m=>seated.includes(m))).toBe(true);
+          const roofAndSides = [lid,...sides];
+          let at = base.geometry.drawRange.count;
+          for(const piece of roofAndSides){
+            const g=piece.geometry;
+            expect(seated.includes(piece)).toBe(true);
+            expect(g.getAttribute('position')).toBe(base.geometry.getAttribute('position'));
+            expect(g.index!.array.buffer).toBe(base.geometry.index!.array.buffer);
+            expect(g.index!.array.byteOffset).toBe(at * g.index!.array.BYTES_PER_ELEMENT);
+            at+=g.drawRange.count===Infinity ? g.index!.count : g.drawRange.count;
+          }
+          expect(at).toBe(count);
+          r.doorAt[i].fill(gap);
+          draw(true);
+        }
+      }
+    }
+  });
+
   it('keeps both gangways and cabs clear of a following lens while leaving the floor and the far partition', async () => {
     const place = await rig(), r = new Ride(place.phys,spec);
     const scene = new THREE.Scene(), paint = new THREE.MeshBasicNodeMaterial();

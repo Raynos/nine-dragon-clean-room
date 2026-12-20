@@ -301,3 +301,20 @@ Two 30-minute runs on the same Mac used Chrome 157, WebGL2 at 402×874, sound on
 West Market is the biggest improvement. The Square and Station accounted for 630 of the remaining 718 misses. Both builds averaged 30 fps at this setting. The reduced geometry left frame pacing largely unchanged. These results cover desktop Chrome running the phone layout. The hardware phone test remains open.
 
 Both pilots encountered a gap on the same few centimetres of pavement on the way to Seven, near (−87.22, 250.02, −43.95). The first gap was 165.9 ms and the second was 171.8 ms. Another browser was starting near the second gap. The other two gaps were at different points in the story, 274.6 ms in the Ward and 56.1 ms in Dragon Vein.
+
+## Passing the monorail
+
+From the street each carriage can draw its fixed body and four sliding doors in two calls. When the camera moves inside, the nearby walls, straps and doors become separate again so the lens can see the Courier. The train still uses its ordinary collision bodies. The touch controls test boarded, travelled, exited, waited for the returning train and got off again at the starting station in 85 seconds.
+
+The two 294 m portrait WebGL2 approaches used the route cache. The second included the new Gauge Yard dial and the carriage change. The sampled view of all three carriages went from 24 calls to six for the body, sides, roof and doors. The separate inspection hatch was unchanged.
+
+| Measure | Earlier | With grouped carriages |
+|---|---:|---:|
+| Calls at p95 | 281 | 263 |
+| Calls at peak | 302 | 284 |
+| At either limit | 239 / 1,504 | 221 / 1,506 |
+| At or over one million triangles | 204 | 204 |
+| Main thread draw time at p95 | 6.8 ms | 6.6 ms |
+| Frame intervals above 50 ms | 2 | 5 |
+
+The new approach built no shader pipelines during play. The remaining peaks include the façades in the main and reflected street views.
