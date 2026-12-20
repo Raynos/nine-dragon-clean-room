@@ -4,7 +4,7 @@ import * as THREE from 'three/webgpu';
 import type { Vec } from '../core/hook';
 import type { Look } from '../look';
 import { hash3 } from '../look/rng';
-import { attribute, cameraPosition, dot, exp, float, length, max, min, mix, normalWorldGeometry, positionWorld, smoothstep, step, texture, uv, vec2, vec3 } from '../look/tsl';
+import { attribute, cameraPosition, dot, exp, float, fract, length, max, min, mix, normalWorldGeometry, positionWorld, smoothstep, step, texture, uv, vec2, vec3 } from '../look/tsl';
 import { bakeNoise } from '../look/noise';
 import { Skin, along, type Face } from './faces';
 import { paint } from './paint';
@@ -97,6 +97,8 @@ export class Skyline {
   readonly group = new THREE.Group();
   readonly stats = { draw: 0, triangles: 0, buildMs: 0 };
   private readonly outside: THREE.Mesh;
+  private readonly back: THREE.Mesh[] = [];
+  private readonly skin: Skin;
   private readonly pieces: DistrictDetail[];
   private readonly range: number;
   private readonly marks: ReturnType<typeof landmarks>;
@@ -104,6 +106,7 @@ export class Skyline {
 
   constructor(scene: THREE.Scene, phone: boolean, look?: Pick<Look, 'atlas' | 'ctx'>) {
     const begin = performance.now(), skin = new Skin();
+    this.skin = skin;
     const flats = new Plates(), decks = new Plates(), facade = new Plates(), inside: Face[] = [];
     skin.each((f) => {
       const [x, y, z] = f.at;
@@ -117,7 +120,24 @@ export class Skyline {
     this.range = phone ? 14 : 26;
     this.outside = facade.mesh(homes, 'Outer faces');
     this.group.name = 'Nine Dragon skyline';
-    this.group.add(flats.mesh(homes, 'Houses'), decks.mesh(material(true, phone, noise), 'Services'), this.outside);
+    const interiors = [flats.mesh(homes, 'Houses'), decks.mesh(material(true, phone, noise), 'Services'), this.outside];
+    this.group.add(...interiors);
+    // If a fall carries the lens behind a wall, the back of the same
+    // masonry still occludes the blocks behind it. Share all geometry
+    // and textures. Normal play pays no extra draws for the interior.
+    const lining = new THREE.MeshBasicNodeMaterial({ side: THREE.BackSide, fog: false });
+    lining.name = 'Inner masonry';
+    const brick = vec2(positionWorld.x.add(positionWorld.z).mul(.41), positionWorld.y.add(positionWorld.z.mul(.38)).mul(.69));
+    const grit = texture(noise, brick.mul(.24));
+    const joint = min(fract(brick.x), fract(brick.y));
+    lining.colorNode = vec3(.214, .187, .168).mul(grit.g.mul(.37).add(grit.r.mul(.26)).add(.29))
+      .mul(smoothstep(0, .029, joint).mul(.289).add(.711));
+    for (const m of interiors) {
+      const reverse = new THREE.Mesh(m.geometry, lining);
+      reverse.name = m.name + ' • reverse';
+      this.group.add(reverse);
+      this.back.push(reverse);
+    }
     this.marks = landmarks(inside, trim, phone, look?.atlas);
     this.group.add(this.marks.marks, this.marks.fan, this.marks.skyline);
     if (this.marks.signs) this.group.add(this.marks.signs);
@@ -129,6 +149,8 @@ export class Skyline {
 
   update(eye: Vec, seconds: number): void {
     this.eye.set(eye.x, eye.y, eye.z);
+    const enclosed = this.skin.inside(eye.x, eye.y, eye.z);
+    for (const mesh of this.back) mesh.visible = enclosed;
     for (const p of this.pieces) p.mesh.visible = p.box.distanceToPoint(this.eye) < this.range;
     this.marks.skyline.visible = eye.y >= 310;
     this.marks.fan.visible = this.eye.distanceToSquared(this.marks.fan.position) < 130 ** 2;

@@ -68,6 +68,13 @@ export class Skin {
     }
   }
 
+  // A third-person lens can slip behind a facade during a long fall or
+  // umbrella turn, even when the hero stays entirely out in the light well.
+  inside(x: number, y: number, z: number): boolean {
+    const i = Math.floor((x - base[0]) / pitch), j = Math.floor(y / pitch), k = Math.floor((z - base[2]) / pitch);
+    return i >= 0 && i < size && j >= 0 && j < size && k >= 0 && k < size && !!this.solid[index(i, j, k)];
+  }
+
   // Estimate direct light and sky bounce at the corners of a patch. Sample
   // the air just outside the wall. Low yards stay blue under their bridges.
   daylight(x: number, y: number, z: number, n: Triple): number {
