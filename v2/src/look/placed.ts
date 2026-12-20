@@ -15,6 +15,7 @@ import { StreetRanges } from './ranges';
 import { OPEN, applyLight } from './day';
 import { rimLine, rimPath, rimTrains } from './rim';
 import { STEAM } from '../places/dragon-vein/plan';
+import type { PlaceDef } from '../places/types';
 import { farCity, type FarMark, type FarWall } from './far';
 import { dressInto, GOLD_WORDS, shadeHex, WEIGHT, wordOn, type HomeCell, type PlaceInput, type PlaceMark, type PlacePart } from './place';
 import { bountyWall, lanternString, paifang, temple } from './sets';
@@ -30,6 +31,28 @@ import { adaptStreet, lightStreet, streetField, streetOcclusion } from './street
 /** what throws a shadow in the sun's near picture: the place (not on the phone) and the hero. The people of the street are
  *  not on it, so thirty of them are not drawn twice, and a new face builds no shader for it in play. */
 const SHADOW = 4;
+const NEAR_DISTRICT = 28;
+
+function floorDistance(floors: readonly PlacePart[], p: THREE.Vector3, box: THREE.Box3): number {
+  if (!floors.length) return box.distanceToPoint(p);
+  let nearest = Infinity;
+  for (const f of floors) nearest = Math.min(nearest, Math.hypot(
+    Math.max(0, Math.abs(p.x - f.x) - f.hx), p.y - f.y - f.hy, Math.max(0, Math.abs(p.z - f.z) - f.hz),
+  ));
+  return nearest;
+}
+
+function outline(builds: readonly PlaceInput[], material: THREE.Material): THREE.Mesh {
+  const floors: FarWall[] = [], blocks: FarMark[] = [];
+  for (const b of builds) for (const f of b.parts) {
+    if (f.ghost || f.soft || f.rot || Math.max(f.hx, f.hy, f.hz) < 1.5) continue;
+    if (f.shade === 'floor' && f.hy < 2) floors.push({ at: [f.x, f.y, f.z], size: [f.hx * 2, f.hy * 2, f.hz * 2], tint: 0xffffff });
+    else blocks.push({ at: [f.x, f.y, f.z], size: [f.hx * 2, f.hy * 2, f.hz * 2], hex: shadeHex(f.shade), drum: f.drum });
+  }
+  const mesh = farCity(floors, blocks, material);
+  mesh.frustumCulled = true;
+  return mesh;
+}
 
 export interface PlacedPage {
   renderer: THREE.WebGPURenderer;
@@ -42,6 +65,8 @@ export interface PlacedPage {
   tier: Tier;
   /** every District built by hand, as its Build */
   builds: readonly PlaceInput[];
+  /** Playable district bounds, for preparing detailed phone scenery on approach. */
+  regions?: readonly Pick<PlaceDef, 'id' | 'box'>[];
   /** the rest of the city as plain blocks (places/massing.ts massing()) */
   far?: { walls: readonly FarWall[]; marks: readonly FarMark[] };
   /** where the hero starts */
@@ -251,6 +276,9 @@ export class PlaceLook {
   private flatFrom = 90;
   private batch: KitBatch | null = null;
   private reflected?: KitBatch;
+  private readonly flats: KitChunk[] = [];
+  private readonly mirrored: KitChunk[] = [];
+  private readonly pending: { build: PlaceInput; box: THREE.Box3; floors: PlacePart[]; shell: THREE.Mesh }[] = [];
   private shown = '';
   /** the hero's body once it is known: the one walker in the sun's near shadow */
   private hero: THREE.Object3D | null = null;
@@ -293,78 +321,49 @@ export class PlaceLook {
     const q = new URLSearchParams(location.search).get('day');
     if (q !== null && q !== '') me.dayHeld = Math.min(1, Math.max(0, Number(q)));
     if (road) { lightStreet(look, me.dayHeld ?? 1); streetOcclusion(look, p.builds); }
-    const districts = p.builds.length;
-    let built = 0;
-    await p.done?.(.10, `Rooftops and signs · 0 of ${districts} sections`);
-
-    // ---- every District, whole: its fixed parts a few meshes each, its kit modules one batch for all of them ----
-    const chunks: KitChunk[] = [], flats: KitChunk[] = [], mirrored: KitChunk[] = [];
-    me.flatFrom = phone ? 90 : 170; me.phone = phone;
+    const shell = makeShellMaterial(look.ctx, false).material;
+    const regions = new Map(p.regions?.map(({ id, box }) => [id, new THREE.Box3(new THREE.Vector3(...box.min), new THREE.Vector3(...box.max))]));
+    const starting: PlaceInput[] = [];
     for (const b of p.builds) {
-      const d = dressInto(look, b, { flat: true, setPiece: (chunk, mark, parts, hide) => setPiece(look, chunk, mark, parts, hide) });
-      const box = new THREE.Box3();
-      for (const f of b.parts) if (!f.ghost) { const r = f.rot ? Math.hypot(f.hx, f.hy, f.hz) : 0; box.expandByPoint(new THREE.Vector3(f.x - (r || f.hx), f.y - (r || f.hy), f.z - (r || f.hz))); box.expandByPoint(new THREE.Vector3(f.x + (r || f.hx), f.y + (r || f.hy), f.z + (r || f.hz))); }
-      if (b === road) {
-        const here = me.street = dressStreet(look, d.chunk, groundY);
-        me.group.add(here.group);
-        box.union(here.bounds);
-        min.min(box.min); max.max(box.max);
-      }
-      const statics = d.chunk.buildStatics();
-      // (what lies under the wet paving is never in its mirror: a place whose middle is well below it is such a place,
-      // whatever stair or gate of it comes up to the paving)
-      if ((box.min.y + box.max.y) / 2 < groundY - 8) statics.traverse((o) => { o.userData.low = true; });
-      // a place's box takes in every rail and road that leaves it: where most of it stands is a better measure of
-      // being in it. The middle of its parts, and the distance that four in five of them lie within.
-      const real = b.parts.filter((f) => !f.ghost), mx = real.reduce((t, f) => t + f.x, 0) / Math.max(1, real.length), mz = real.reduce((t, f) => t + f.z, 0) / Math.max(1, real.length);
-      const out = real.map((f) => Math.hypot(f.x - mx, f.z - mz)).sort((p, q) => p - q);
-      me.lots.push({ chunk: d.chunk, flat: null, near: true, box, seen: 0, statics, mirror: true, mid: { x: mx, z: mz, r: out[Math.floor(out.length * 0.8)] ?? 60 } });
-      for (const c of d.cells as HomeCell[]) { me.lots.push({ chunk: c.chunk, flat: c.flat, near: true, box: c.box, seen: 0 }); if (c.flat) { flats.push(c.flat); if (c.box.max.y > groundY + 1) mirrored.push(c.flat); } me.count.triangles += c.chunk.triangles; }
-      me.group.add(statics);
-      await p.done?.(.10 + .2 * ++built / districts, `Rooftops and signs · ${built} of ${districts} sections`);
-      me.count.parts += d.count.parts; me.count.bays += d.count.bays; me.count.marks += d.count.marks; me.count.triangles += d.chunk.triangles;
+      const box = b.id ? regions.get(b.id) : undefined;
+      const floors = box && phone ? b.parts.filter(f => !f.ghost && !f.soft && !f.rot && f.hy <= 1.5
+        && f.hx >= 1 && f.hz >= 1 && (f.shade === 'floor' || f.shade === 'slab')) : [];
+      if (phone && box && b !== road && b.id !== 'dragon-gate-square' && floorDistance(floors, me.heroAt, box) > NEAR_DISTRICT) {
+        const proxy = outline([b], shell);
+        proxy.name = `${b.id} · distance`;
+        me.pending.push({ build: b, box, floors, shell: proxy });
+        me.group.add(proxy);
+      } else starting.push(b);
     }
-    for (const l of me.lots) chunks.push(l.chunk);
-    // a turning sign is a batch of its own on a group that turns about the sign's axis: two or three draws
-    for (const t of TURNING.splice(0)) {
-      const tc = look.kit.chunk(), tb = new KitBatch(look.kit), grp = new THREE.Group(), geo = new Geo();
-      turningSign(look, tc, t.r, t.high, phone);
-      // (the rod it hangs from, up to the arm)
-      geo.hex(0x2a2c2e).surf(S.bareMetal).cyl(0.16, 0.16, Math.max(0.2, t.top - t.y - t.high - 2.1), 8, 0, t.high + 2.1, 0, 'y', false);
-      tc.addGeo(geo);
-      tb.set([tc]);
-      grp.position.set(t.x, t.y, t.z);
-      grp.add(tc.buildStatics(), tb.group);
-      grp.name = 'turning-sign';
-      me.group.add(grp);
-      me.turning.push(grp);
-      me.count.triangles += tc.triangles;
+    const districts = starting.length;
+    let built = 0;
+    await p.done?.(.10, `Rooftops and signs · 0 of ${districts} nearby sections`);
+    me.flatFrom = phone ? 90 : 170; me.phone = phone;
+    for (const b of starting) {
+      const box = me.dress(b, b === road);
+      if (b === road) { min.min(box.min); max.max(box.max); }
+      await p.done?.(.10 + .2 * ++built / districts, `Rooftops and signs · ${built} of ${districts} nearby sections`);
     }
+    me.addTurningSigns();
     lap('dress');
     // every module of every place in one batch, all of it to begin with: each part is then made, and its shader built,
     // before play. In play only the lots in sight are written into it (see())
     const batch = new KitBatch(look.kit);
     // (first with the far stand-ins as well, so that each part has room for whichever of the two a lot shows)
-    if (flats.length) batch.set([...chunks, ...flats]);
+    const chunks = me.lots.map(l => l.chunk);
+    if (me.flats.length) batch.set([...chunks, ...me.flats]);
     batch.set(chunks);
     me.batch = batch;
     me.group.add(batch.group);
     // the mirror is wet stone with rings on it: it draws every home as its flat stand-in, and none of the homes
     // themselves. On the desktop too: the Square's two pictures cannot be told apart, and it is 350k triangles a frame.
-    if (mirrored.length) {
-      const fb = new KitBatch(look.kit);
-      fb.set(mirrored);
-      if (road && phone) me.reflected = fb;
-      fb.group.name = 'flat';
-      fb.group.traverse((o) => { o.layers.set(MIRROR); (o as THREE.Mesh).castShadow = false; });
-      me.group.add(fb.group);
-    }
+    me.setMirrorBatch();
     me.group.name = 'place';
     lap('batch');
     // ---- the city past them ----
     // (with the Rim Line round it: the viaduct in the far mesh, its trains one instanced mesh that frame() moves)
     const path = rimPath(), rim = p.far ? rimLine(path, (x, z) => !(x > 225 && Math.abs(z) < 40)) : null;
-    const shell = makeShellMaterial(look.ctx, false).material, far = p.far && rim ? farCity([...p.far.walls, ...rim.walls], [...p.far.marks, ...rim.marks], shell) : null;
+    const far = p.far && rim ? farCity([...p.far.walls, ...rim.walls], [...p.far.marks, ...rim.marks], shell) : null;
     if (far) { me.group.add(far); me.count.far = far.geometry.index!.count / 3; const t = rimTrains(look.kit, path); me.group.add(t.mesh); me.trains = t.move; }
     lap('far');
     scene.add(me.group);
@@ -379,27 +378,8 @@ export class PlaceLook {
     look.ground.target.position.y = groundY + 0.03;
     // what the mirror sees and what throws the far shadow: all of the place that is not small dressing
     me.group.updateMatrixWorld(true);
-    me.group.traverse((o) => {
-      const m = o as THREE.Mesh;
-      if (!m.isMesh) return;
-      // (walls, floors, set pieces and far blocks are in the mirror; panes, boards and oddments are not)
-      const inst = m as THREE.InstancedMesh;
-      if (m.userData.moving) return;
-      if (m.layers.mask === 1 && !inst.isInstancedMesh && (!m.userData.low || look.opts.footprints?.pages)) m.layers.enable(MIRROR);
-      if (road && (m.name === 'kit:glass' || m.name === 'kit:sign')) m.layers.enable(MIRROR);
-      if (m.castShadow) { me.blocks.push(m); if (phone) m.castShadow = false; else m.layers.enable(SHADOW); }
-      else if (m.userData.veil) me.veils.push(m);
-    });
-    if (road) for (const l of me.lots) {
-      const tails: { mesh: THREE.Mesh; parent: THREE.Object3D }[] = [];
-      l.statics?.traverse(o => {
-        if (!(o instanceof THREE.Mesh)) return;
-        const range = new StreetRanges(o, 1 << SHADOW, 1 << MIRROR, phone);
-        (l.ranges ??= []).push(range);
-        if (range.detailTail && o.parent) tails.push({ mesh: range.detailTail, parent: o.parent });
-      });
-      for (const { mesh, parent } of tails) parent.add(mesh);
-    }
+    me.setLayers(me.group);
+    if (road) for (const l of me.lots) me.setRanges(l);
     me.count.draws = me.group.children.reduce((n, c) => n + Math.max(1, c.children.length), 0);
     await p.done?.(.38, 'Casting shadows across the streets');
 
@@ -436,18 +416,12 @@ export class PlaceLook {
     // the sky and the roofs from above them: what a window or a puddle has to show
     // taken of the far city and of the place as plain blocks in the far city's material: a window or a puddle shows
     // sky, towers and the lie of the roofs, and none of the place's own materials is built for this one picture
-    const floors: FarWall[] = [], blocks: FarMark[] = [];
-    for (const b of p.builds) for (const f of b.parts) {
-      if (f.ghost || f.soft || f.rot || Math.max(f.hx, f.hy, f.hz) < 1.5) continue;
-      if (f.shade === 'floor' && f.hy < 2) floors.push({ at: [f.x, f.y, f.z], size: [f.hx * 2, f.hy * 2, f.hz * 2], tint: 0xffffff });
-      else blocks.push({ at: [f.x, f.y, f.z], size: [f.hx * 2, f.hy * 2, f.hz * 2], hex: shadeHex(f.shade), drum: f.drum });
-    }
-    const stand = farCity(floors, blocks, shell);
+    const stand = outline(starting, shell);
     stand.name = 'place-blocks';
     stand.castShadow = stand.visible = false;
     scene.add(stand);
     await p.done?.(.45, 'Preparing the sky and reflections');
-    await look.finish(new THREE.Vector3(mid.x, groundY + 30, mid.z), far ? [far, stand] : [stand]);
+    await look.finish(new THREE.Vector3(mid.x, groundY + 30, mid.z), [stand, ...me.pending.map(d => d.shell), ...(far ? [far] : [])]);
     scene.remove(stand);
     stand.geometry.dispose();
     me.light(1);
@@ -484,6 +458,126 @@ export class PlaceLook {
     (window as any).__placed = me;
     (window as any).__weight = WEIGHT;
     return me;
+  }
+
+  private dress(b: PlaceInput, road = false): THREE.Box3 {
+    const { look, groundY } = this;
+    const d = dressInto(look, b, { flat: true, setPiece: (chunk, mark, parts, hide) => setPiece(look, chunk, mark, parts, hide) });
+    const box = new THREE.Box3();
+    const lo = new THREE.Vector3(), hi = new THREE.Vector3();
+    let sumX = 0, sumZ = 0, count = 0;
+    const real = b.parts.filter(f => !f.ghost);
+    for (const f of real) {
+      const r = f.rot ? Math.hypot(f.hx, f.hy, f.hz) : 0;
+      box.expandByPoint(lo.set(f.x - (r || f.hx), f.y - (r || f.hy), f.z - (r || f.hz)));
+      box.expandByPoint(hi.set(f.x + (r || f.hx), f.y + (r || f.hy), f.z + (r || f.hz)));
+      sumX += f.x; sumZ += f.z; count++;
+    }
+    const x = sumX / Math.max(1, count), z = sumZ / Math.max(1, count);
+    const out = real.map(f => Math.hypot(f.x - x, f.z - z)).sort((p, q) => p - q);
+    if (road) {
+      const street = this.street = dressStreet(look, d.chunk, groundY);
+      this.group.add(street.group);
+      box.union(street.bounds);
+    }
+    const statics = d.chunk.buildStatics();
+    statics.name = b.id ?? '';
+    if ((box.min.y + box.max.y) / 2 < groundY - 8) statics.traverse(o => { o.userData.low = true; });
+    this.lots.push({ chunk: d.chunk, flat: null, near: true, box, seen: 0, statics, mirror: true, mid: { x, z, r: out[Math.floor(out.length * 0.8)] ?? 60 } });
+    for (const c of d.cells as HomeCell[]) {
+      this.lots.push({ chunk: c.chunk, flat: c.flat, near: true, box: c.box, seen: 0 });
+      if (c.flat) { this.flats.push(c.flat); if (c.box.max.y > groundY + 1) this.mirrored.push(c.flat); }
+      this.count.triangles += c.chunk.triangles;
+    }
+    this.group.add(statics);
+    this.count.parts += d.count.parts; this.count.bays += d.count.bays; this.count.marks += d.count.marks;
+    this.count.triangles += d.chunk.triangles;
+    return box;
+  }
+
+  private addTurningSigns(): void {
+    const { look, phone } = this;
+    for (const t of TURNING.splice(0)) {
+      const tc = look.kit.chunk(), tb = new KitBatch(look.kit), grp = new THREE.Group(), geo = new Geo();
+      turningSign(look, tc, t.r, t.high, phone);
+      geo.hex(0x2a2c2e).surf(S.bareMetal).cyl(0.16, 0.16, Math.max(0.2, t.top - t.y - t.high - 2.1), 8, 0, t.high + 2.1, 0, 'y', false);
+      tc.addGeo(geo);
+      tb.set([tc]);
+      grp.position.set(t.x, t.y, t.z);
+      grp.add(tc.buildStatics(), tb.group);
+      grp.name = 'turning-sign';
+      this.group.add(grp);
+      this.turning.push(grp);
+      this.count.triangles += tc.triangles;
+    }
+  }
+
+  private setMirrorBatch(): void {
+    if (!this.mirrored.length) return;
+    const fb = this.reflected ?? new KitBatch(this.look.kit);
+    fb.set(this.mirrored);
+    if (this.street && this.phone) this.reflected = fb;
+    fb.group.name = 'flat';
+    fb.group.traverse(o => { o.layers.set(MIRROR); (o as THREE.Mesh).castShadow = false; });
+    if (!fb.group.parent) this.group.add(fb.group);
+  }
+
+  private setLayers(root: THREE.Object3D, coarseShadow = false): void {
+    root.traverse(o => {
+      const m = o as THREE.Mesh;
+      if (!m.isMesh || m.userData.moving) return;
+      if (m.layers.mask === 1 && !(m as THREE.InstancedMesh).isInstancedMesh && (!m.userData.low || this.look.opts.footprints?.pages)) m.layers.enable(MIRROR);
+      if (this.street && (m.name === 'kit:glass' || m.name === 'kit:sign')) m.layers.enable(MIRROR);
+      if (m.castShadow) {
+        if (!coarseShadow) this.blocks.push(m);
+        if (this.phone) m.castShadow = false; else m.layers.enable(SHADOW);
+      } else if (m.userData.veil) this.veils.push(m);
+    });
+  }
+
+  private setRanges(lot: PlaceLook['lots'][number]): void {
+    const tails: { mesh: THREE.Mesh; parent: THREE.Object3D }[] = [];
+    lot.statics?.traverse(o => {
+      if (!(o instanceof THREE.Mesh)) return;
+      const range = new StreetRanges(o, 1 << SHADOW, 1 << MIRROR, this.phone);
+      (lot.ranges ??= []).push(range);
+      if (range.detailTail && o.parent) tails.push({ mesh: range.detailTail, parent: o.parent });
+    });
+    for (const { mesh, parent } of tails) parent.add(mesh);
+  }
+
+  private dressNearby(): void {
+    if (!this.pending.length) return;
+    let closest = NEAR_DISTRICT, index = -1;
+    for (const [i, district] of this.pending.entries()) {
+      const d = floorDistance(district.floors, this.heroAt, district.box);
+      if (d < closest) { closest = d; index = i; }
+    }
+    if (index < 0) return;
+    const [district] = this.pending.splice(index, 1);
+    const start = this.lots.length, signs = this.turning.length, firstLamp = this.look.lamps.lamps.length;
+    this.dress(district.build);
+    this.addTurningSigns();
+    for (const lot of this.lots.slice(start)) if (lot.statics) {
+      lot.statics.updateMatrixWorld(true);
+      this.setLayers(lot.statics, true);
+      this.setRanges(lot);
+    }
+    for (const sign of this.turning.slice(signs)) this.setLayers(sign, true);
+    this.setMirrorBatch();
+    // The outline remains in the far shadow's scene. Retaining its coarse
+    // silhouette avoids rebuilding the whole skyline's shadow on a move.
+    district.shell.visible = false;
+    const lamps = this.look.lamps.lamps.slice(firstLamp);
+    if (lamps.length) {
+      const patch = new THREE.Box3(), p = new THREE.Vector3();
+      for (const { x, y, z, radius } of lamps) {
+        patch.expandByPoint(p.set(x - radius, y - radius, z - radius));
+        patch.expandByPoint(p.set(x + radius, y + radius, z + radius));
+      }
+      this.look.lamps.bake(patch);
+    }
+    this.look.air.buildSteam(this.page.view.scene);
   }
 
   private light(ease: number): void {
@@ -595,6 +689,7 @@ export class PlaceLook {
         if (this.street) o.layers.enable(MIRROR);
       });
     }
+    this.dressNearby();
     this.light(fixedTime === undefined ? 0.04 : 1);
     if (this.street) {
       const actor = this.speaker ?? this.hero;

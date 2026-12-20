@@ -163,7 +163,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const look2 = old && (q.get('dress') === '1' || (begin && q.get('dress') !== '0')) ? await (await import('../look/city')).CityDress.create({ renderer, view, tier, source: old, at: spawn, cam, hero, yawGiven: q.has('yaw') || !!begin, done: (part) => cover.step('dress', part) }) : null;
   dressed = look2;
   // the Sunny City dressed whole, before the title lifts: every District built by hand, and the blocks of the rest round them
-  const day = plain ?? (hand ? await (await import('../look/placed')).PlaceLook.create({ renderer, view, tier, builds: stack ? stack.drawBuilds() : [...hand.builds.values()], far: stack ? undefined : massing(new Set(hand.places.map((p) => p.id))), at: spawn, done: (part, task) => cover.batch('dress', part, task) }) : null);
+  const day = plain ?? (hand ? await (await import('../look/placed')).PlaceLook.create({ renderer, view, tier, builds: stack ? stack.drawBuilds() : [...hand.builds.values()], regions: stack?.places, far: stack ? undefined : massing(new Set(hand.places.map((p) => p.id))), at: spawn, done: (part, task) => cover.batch('dress', part, task) }) : null);
   const skyline = stack && q.get('skyline') !== '0'
     ? new (await import('../cityscape/skyline')).Skyline(view.scene, tier.name === 'phone', day && 'look' in day ? day.look : undefined) : null;
   cover.step('dress');
@@ -215,6 +215,14 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     cover.fail('The crowd could not load. Check your connection.');
   });
   left = () => { sound.audio.suspend(); return play ? play.save() : false; };
+  addEventListener('pagehide', (event) => {
+    // A reload can start building the next copy while the previous page
+    // still owns its GPU buffers. A cached history entry still needs them.
+    if (event.persisted) return;
+    renderer.setAnimationLoop(null);
+    renderer.onDeviceLost = onLost;
+    void renderer.dispose().catch(() => {});
+  });
   const own = { touch: input.touchSens, mouse: input.mouseSens };
   onSettings((s) => { input.touchSens = own.touch * s.turn; input.mouseSens = own.mouse * s.turn; input.invertY = s.invert; input.setKeys(s.keys); cam.shakes = s.shake; sound.audio.setVolumes(s); });
 

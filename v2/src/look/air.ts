@@ -198,7 +198,8 @@ export function makeAir(ctx: LookCtx, scene: THREE.Scene): Air {
     },
     buildSteam(sc) {
       const n = emitters.length / 4;
-      if (!n) return;
+      const old = air.steam;
+      if (!n || (old?.geometry as THREE.InstancedBufferGeometry | undefined)?.instanceCount === n * PUFFS) return;
       const geo = new THREE.InstancedBufferGeometry().copy(new THREE.PlaneGeometry(1, 1) as any);
       geo.instanceCount = n * PUFFS;
       const org = new Float32Array(n * PUFFS * 4);
@@ -207,6 +208,11 @@ export function makeAir(ctx: LookCtx, scene: THREE.Scene): Air {
       const up = new Float32Array(n * PUFFS * 4);
       for (let i = 0; i < n; i++) for (let k = 0; k < PUFFS; k++) up.set(ups.slice(i * 4, i * 4 + 4), (i * PUFFS + k) * 4);
       geo.setAttribute('aUp', new THREE.InstancedBufferAttribute(up, 4));
+      if (old) {
+        old.geometry.dispose();
+        old.geometry = geo;
+        return;
+      }
       const m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, fog: false });
       const o: N = attribute('aOrg', 'vec4'), go: N = attribute('aUp', 'vec4');
       const id = float(instanceIndex);

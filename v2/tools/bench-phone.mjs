@@ -28,7 +28,8 @@ const network = { latency: 80, downloadThroughput: 1_250_000, uploadThroughput: 
 const result = { url: url.href, engine: safari ? 'Playwright WebKit' : 'Chrome', version: browser.version(), viewport,
   dpr: 3, throttle: throttle ? { ...network, cpu: 4 } : null, runs: [], errors };
 const snapshot = async () => {
-  const [heap, { processInfo }] = await Promise.all([cdp.send('Runtime.getHeapUsage'), system.send('SystemInfo.getProcessInfo')]);
+  const heap = cdp.send('Runtime.getHeapUsage').then(usage => ({ ...usage, at: Date.now() }));
+  const { processInfo } = await system.send('SystemInfo.getProcessInfo');
   const rss = {};
   const list = execFileSync('ps', ['-o', 'pid=,rss=', '-p', processInfo.map(({ id }) => id).join(',')], { encoding: 'utf8' });
   for (const row of list.trim().split('\n')) {
@@ -36,7 +37,7 @@ const snapshot = async () => {
     const type = processInfo.find(p => p.id === id)?.type;
     rss[type] = (rss[type] ?? 0) + kb * 1024;
   }
-  return { heap, rss };
+  return { wallMs: Date.now(), rss, heap: await heap };
 };
 
 try {
@@ -45,7 +46,7 @@ try {
     await cdp.send('Network.emulateNetworkConditions', { ...network, offline: false });
   }
   await page.addInitScript((graphics) => {
-    const bench = window.phoneBench = { phases: {}, cover: [], voice: [], shots: [], frames: [], tasks: [] };
+    const bench = window.phoneBench = { phases: {}, cover: [], voice: [], heard: [], shots: [], frames: [], tasks: [] };
     const at = (phase, t = performance.now()) => { bench.phases[phase] ??= t; };
     if (PerformanceObserver.supportedEntryTypes?.includes('longtask')) {
       new PerformanceObserver(list => bench.tasks.push(...list.getEntries().map(e => [e.startTime, e.duration])))
@@ -94,6 +95,7 @@ try {
         if (camera && shot !== camera) bench.shots.push([t, shot = camera]);
         for (const line of city.play.speaking()) {
           if (!bench.voice.some(v => v[1] === line.key && v[2] === Boolean(line.buf))) bench.voice.push([t, line.key, Boolean(line.buf)]);
+          if (city.sound.audio.desk?.live.has(line.key) && !bench.heard.includes(line.key)) bench.heard.push(line.key);
         }
       } else if (game?.time > .1 && (bench.phases.opening || sessionStorage.getItem('phone-bench-reload'))) at('gameplay', t);
       if (document.getElementById('title')?.classList.contains('failed')) at('failed', t);
@@ -111,7 +113,7 @@ try {
     let sampling = true;
     const sample = async () => {
       while (sampling) {
-        try { memory.push({ wallMs: Date.now(), ...await snapshot() }); }
+        try { memory.push(await snapshot()); }
         catch { if (sampling) memory.push({ wallMs: Date.now(), unavailable: true }); }
         await new Promise(resolve => setTimeout(resolve, 350));
       }
@@ -127,7 +129,14 @@ try {
       await page.getByRole('button', { name: kind === 'cold' ? /^New game/ : /^Continue/ }).tap({ timeout: 90000 });
       await page.waitForFunction(() => window.phoneBench.phases.gameplay, null, { timeout: 90000, polling: 200 });
       assert.equal(await page.evaluate(() => window.__city.play.game.framed), false);
-      if (kind === 'cold') assert.ok(await page.evaluate(() => window.phoneBench.phases.opening), 'The full opening ran before gameplay');
+      if (kind === 'cold') {
+        const opening = await page.evaluate(() => window.phoneBench);
+        assert.ok(opening.phases.opening, 'The full opening ran before gameplay');
+        assert.equal(opening.shots.length, 9, 'Every authored opening shot appeared');
+        for (const id of ['shan.window', 'you.window', 'shan.strike', 'shan.late']) {
+          assert.ok(opening.heard.includes(`arrival/${id}`), `The audio engine played ${id}`);
+        }
+      }
       await page.waitForFunction(() => window.__city.hero.grounded);
       const start = await page.evaluate(() => window.__city.hero.pos);
       if (cdp) {

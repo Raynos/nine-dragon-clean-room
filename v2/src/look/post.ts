@@ -114,7 +114,11 @@ export function makePost(renderer: THREE.WebGPURenderer, scene: THREE.Scene, cam
     bloomNode = bloom(aa, B.strength, B.radius, B.threshold);
     resolved = aa.getTextureNode();
   } else {
-    const scenePass = pass(scene, camera, { samples: tier.msaa, ...depthTarget });
+    // Every picture resolves to the texture read below. Let a tile-based
+    // WebGPU backend discard the colour samples after the resolve.
+    const scenePass = pass(scene, camera, {
+      samples: tier.msaa, storeMultisampledColorBuffer: ctx.isGL, ...depthTarget,
+    });
     mainPass = scenePass;
     const beauty = scenePass.getTextureNode('output');
     bloomNode = bloom(beauty, B.strength, B.radius, B.threshold);
