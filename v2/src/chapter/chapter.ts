@@ -2,6 +2,7 @@ import type { Look } from '../actors/mover';
 import type { Vec } from '../core/hook';
 import type { Game } from '../game/game';
 import type { Step } from '../quests/types';
+import { SwitchPuzzle } from './switch';
 import { Partner } from './shan';
 import { COLLECTOR, THREAD, squareCamps, storyWave } from './encounters';
 
@@ -15,9 +16,11 @@ export class Chapter {
   /** For this frame only. The street keeps the actor, the shot directs the performance. */
   staged = new Map<string, import('../scene/score').ActorPose & { talk: number }>();
   readonly shan: Partner;
+  readonly switchPuzzle: SwitchPuzzle;
   constructor(readonly g: Game) {
     this.shan = new Partner(g);
     squareCamps(g);
+    this.switchPuzzle = new SwitchPuzzle(g);
     if (g.log.flag('thread-grip')) g.prize('red-thread');
     if (g.log.flag('switch-lit')) g.prize('switch-house');
   }
@@ -29,6 +32,7 @@ export class Chapter {
     const { g } = this, { log, fight, hero } = g;
     if (g.framed) return;
     this.shan.tick(look);
+    this.switchPuzzle.tick();
     if (fight.dens.cleared(COLLECTOR) && !log.flag('mei-safe')) {
       log.raise('mei-safe'); g.earn(7);
       g.bark('mei.gone');

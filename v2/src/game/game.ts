@@ -133,7 +133,7 @@ export class Game {
   private downFor = 0;
   private closedAt = -Infinity;
   private streetT = 0;
-  private readonly rides: Rides;
+  readonly rides: Rides;
   private readonly place: Place;
   readonly hero: Mover;
   private readonly ground = new Map<string, Vec>();
@@ -176,7 +176,11 @@ export class Game {
     for (const r of s.rides.rides) for (const st of r.spec.stops) if (this.save.lifts.includes(st.id)) r.reached.add(st.id);
   }
   /** as it is to be kept */
-  kept(): GameSave { this.save.lifts = this.rides.rides.flatMap((r) => r.spec.stops.filter((st) => st.street && r.reached.has(st.id)).map((st) => st.id)); return this.save; }
+  kept(): GameSave {
+    this.save.lifts = this.rides.rides.flatMap((r) => r.spec.stops.filter((st) => st.street && r.reached.has(st.id)).map((st) => st.id));
+    this.chapter?.switchPuzzle.keepSpot();
+    return this.save;
+  }
   on(f: (e: GameEvent) => void): void { this.ears.push(f); }
   private emit(e: GameEvent): void { for (const f of this.ears) f(e); }
   /** the hero as strong as the level, the edge and what they wear make them */
@@ -482,7 +486,9 @@ export class Game {
   private offer(c: FightControls, look: Look): void {
     this.prompt = null;
     const h = this.hero.pos;
-    if (this.fight.fighting || this.fight.fighter.down || !this.hero.grounded || this.hero.st !== 'move' || this.rides.carrying) return;
+    if (this.fight.fighter.down || !this.hero.grounded || this.hero.st !== 'move') return;
+    const restricted = this.fight.fighting || !!this.rides.carrying;
+    if (restricted && !this.chapter) return;
     // One prompt: for the nearest thing in front of the hero. (In front of the body, or of the picture.) What their quest wants goes
     // before small talk with the same person, or with one a step nearer, and is there behind them too if nothing is in front:
     // nobody has to learn to face Conductor Pang.
@@ -495,6 +501,8 @@ export class Game {
       if (back && o.small) return;
       found.push({ far: d + (o.small ? 1 : 0) + (back ? 10 : 0), text, hold: o.hold, act });
     };
+    this.chapter?.switchPuzzle.offer(offer);
+    if (restricted) return this.pickPrompt(c, found);
     this.chapter?.offer(offer);
     const tracked = this.log.tracked()?.quest, live = this.log.live().sort((a, b) => Number(b.quest === tracked) - Number(a.quest === tracked) || Number(b.begun) - Number(a.begun));
     for (const { quest, step } of live) {
@@ -513,6 +521,9 @@ export class Game {
       if (sells) offer(pos, TALK - 0.5, `Buy from ${person.name}`, () => this.trade(person.id, person.name, sells), { small: true });
       else if (say) offer(pos, TALK - 0.5, `Talk to ${person.name}`, () => this.open(person.id, say, () => {}), { small: true });
     }
+    this.pickPrompt(c, found);
+  }
+  private pickPrompt(c: FightControls, found: { far: number; text: string; hold?: number; act: () => void }[]): void {
     // (a press that was meant for the last words of a talk does not begin the next one)
     if (!found.length || this.time - this.closedAt < REST) return;
     const { text, hold = 0, act } = found.reduce((a, b) => (b.far < a.far ? b : a));

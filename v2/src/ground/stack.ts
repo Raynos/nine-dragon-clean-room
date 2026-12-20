@@ -5,6 +5,7 @@ import { coveredRoadAt, STREET_ID } from '../look/street-plan';
 import { Build, type P3, type Span } from '../places/build';
 import type { Court, PlaceDef, Road } from '../places/types';
 import { HandCity } from './city';
+import { switchHouse } from '../places/stack/switch-house';
 import { square } from '../places/stack/square';
 import { enclose, paving } from './edges';
 import { buildPlatform, PLATFORMS } from './stack-rail';
@@ -79,6 +80,7 @@ function definition(district: District): PlaceDef {
       for (const box of STREET.boxes) b.parts.push({ ...box, ghost: true });
       b.anchors.push(...STREET.anchors);
       square(b);
+      switchHouse(b);
     }
     return b;
   };
