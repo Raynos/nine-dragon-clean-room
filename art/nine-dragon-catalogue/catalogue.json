@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T18:16:52.595530+00:00",
+  "updated": "2026-12-20T18:18:34.436897+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1364,10 +1364,10 @@
         "Pear Garden"
       ],
       "priority": "P1",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-terrace-dripway",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -1476,10 +1476,10 @@
         "Pear Garden"
       ],
       "priority": "P1",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-terrace-dripway",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -1540,10 +1540,10 @@
         "Pear Garden"
       ],
       "priority": "P1",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-terrace-dripway",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -1588,10 +1588,10 @@
         "Throat's Foot"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-terrace-dripway",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -1716,10 +1716,10 @@
         "Throat's Foot"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-terrace-dripway",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26853,6 +26853,16 @@
   ],
   "packs": [
     {
+      "name": "Pear Terrace and Dripway: final garden signatures",
+      "desc": "Five exact canonical targets: fruit-bearing pear canopy, open tea gazebo, handpainted celadon water vessel, seamless damp rock wall relief and open lamp cage. Ten byte-identical native reimports and Khronos 0/0/0, 100,060→42,240 triangles; repeat-edge <0.2mm and hundreds of real cage rays. Static art; use mid tier for repeated scenery.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-terrace-dripway",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-pear-terrace-dripway-1.webp",
+      "morePreviews": [
+        "previews/ultra-pear-terrace-dripway-2.webp"
+      ]
+    },
+    {
       "name": "Coffin Row: cedar shavings and paper wreath",
       "desc": "Two exact canonical workshop and remembrance targets. Real curved wood bundles (34,032→6,720 tris) plus true 1024px overhead RGBA decal with zero-alpha border for far/scatter; paper flower wreath with genuine layered geometry (54,152→9,480 tris). Four deterministic GLB rebuilds, native reimports zero degenerate geometry, Khronos 0/0/0; actual Three.js WebGL screenshots. Static original art, close-tier only for near.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-coffin-craft-details",
@@ -26871,7 +26881,8 @@
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-bellwater-works-1.webp",
       "morePreviews": [
-        "previews/ultra-bellwater-works-2.webp"
+        "previews/ultra-bellwater-works-2.webp",
+        "previews/ultra-bellwater-works-3.webp"
       ]
     },
     {
