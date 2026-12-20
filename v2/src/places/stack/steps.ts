@@ -14,7 +14,7 @@ export const CONTROLS = [
 ] as const;
 export const PERCHES = [
   // x, z, length, depth, height above Square, faces south (+1) or north
-  [-58.462, 75.352, 5.411, 2.421, 1.842, 1], [-41.723, 82.56, 5.5, 2.388, -0.66, -1],
+  [-58.462, 75.352, 5.411, 2.421, 1.842, 1], [-41.723, 82.694, 5.5, 2.388, 0.119, -1],
   [14.14, 65.212, 6.341, 2.319, -8.84, 1], [34.65, 72.65, 6.057, 2.278, -12.651, -1],
 ] as const;
 export function perchHold([x, z, w, depth, y, d]: (typeof PERCHES)[number]): P3 {
@@ -95,7 +95,7 @@ function flights(b: Build) {
   flats(b, X(87.96, -1), [-65.82, -24.21], 1.62, ['PXBwCTwBwXB','wBLPwwCwBPT'], 834);
   line(b, [-64.93, 2.267, 87.115], [-25.449, 2.267, 86.997], 14);
   for (const [x, z, n, id] of [[-61.71, 74.21, 0, 'barber'], [-46.119, 83.912, 3, 'herbalist'],
-    [8.391, 73.93, 2, 'rice'], [23.83, 64.034, 1, 'herbalist'], [31.673, 73.945, 2, 'barber']] as const) {
+    [8.391, 73.93, 2, 'rice'], [23.83, 64.034, 1, 'herbalist'], [30.712, 73.945, 2, 'barber']] as const) {
     const y = trolleyPose(x, 'low').y - F, f = X(z, z < 65 || z === 74.21 ? 1 : -1);
     awning(b, f, x, y + 3.833, 5.367, n, 2.096);
     sign(b, f, x - 2.369, y + 2.684, id, 0.777, 0.331);
