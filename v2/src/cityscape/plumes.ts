@@ -9,7 +9,7 @@ import { GAUGE } from '../places/stack/defense';
 import { PRESSURE } from '../places/stack/heat';
 import { PRACTICE } from '../places/stack/vein';
 import { AMBER, BOTH, CIRCLE, JADE, STEEL } from './hoist';
-import type { SurgeState } from './pressure';
+import type { OpenVents, SurgeState } from './pressure';
 
 const OUTLETS = [A.riser,A.duelVent,...A.pipeVents,...PRESSURE.routes.map(r => r.at),PRACTICE,GAUGE.blow];
 const HEIGHTS = [12.5,5,5,5,29.5,29.5,12.08,4.47];
@@ -100,12 +100,12 @@ export class Plumes {
     steam.renderOrder = 2;
     this.group.add(new THREE.Mesh(iron.build(),paint),new THREE.Mesh(flags.build(),this.jets.ribbon),steam);
   }
-  update(seconds:number,hawk:HawkState,surge:SurgeState,pursuit=0,purge=0) {
+  update(seconds:number,hawk:HawkState,surge:SurgeState,pursuit=0,purge=0,vents?:OpenVents) {
     this.jets.time.value = seconds;
     for (const [i,v] of hawk.vents.entries()) {
       this.jets.amount[i].value = v.phase === 'blow' ? 1 : v.phase === 'hiss' ? .146+.032*Math.sin(seconds*18.2) : 0;
     }
-    for (const i of [0,1]) this.jets.amount[4+i].value = i !== surge.route ? 0 : surge.draft ? 1 : surge.phase === 'warning' ? .138 : 0;
+    for (const i of [0,1]) this.jets.amount[4+i].value = vents?.[i].on ? 1 : i !== surge.route ? 0 : surge.draft ? 1 : surge.phase === 'warning' ? .138 : 0;
     // The pursuit borrows the north mouth even if the optional surge
     // event is idle. Warn at the grating before the full column goes up.
     if(pursuit) this.jets.amount[4].value=Math.max(this.jets.amount[4].value,pursuit);

@@ -13,6 +13,7 @@ import { legends } from './plates';
 const BRASS = 0xb48645, INK = 0x282e30, RED = 0xbd311a, PI = Math.PI;
 export type HeatState = Heat['state'];
 export type SurgeState = Surge['state'];
+export type OpenVents = ReadonlyArray<{on:boolean}>;
 const turn = (needle: number) => (needle - .5) * 4.377;
 
 export function wheel(g: Geo, r: number, colour: number, spokes = 6) {
@@ -128,7 +129,7 @@ export class Pressure {
     legends(this.group,plates);
   }
 
-  update(seconds: number, heat:HeatState, surge:SurgeState) {
+  update(seconds: number, heat:HeatState, surge:SurgeState, vents?:OpenVents) {
     this.gates.visible = !heat.open;
     const v = this.lights.values, pulse = .658 + Math.sin(seconds*5.912)*.325;
     for (const [i,p] of heat.valves.entries()) {
@@ -139,7 +140,7 @@ export class Pressure {
     v[4].value = heat.branch === 'balanced' ? 1 : heat.phase === 'choice' ? pulse : 0;
     for (const j of [0,1]) {
       const selected = j === surge.route;
-      v[5+j].value = selected && surge.draft ? pulse : 0;
+      v[5+j].value = vents?.[j].on || (selected && surge.draft) ? pulse : 0;
       v[7+j*2].value = v[8+j*2].value = selected && surge.helpers.length ? pulse : 0;
     }
     v[11].value = heat.open ? 1 : 0;

@@ -10,7 +10,7 @@ import { abs, attribute, float, min, mix, normalWorldGeometry, positionGeometry,
 import { RISERS, WORKS_DRUMS } from '../places/stack/vein';
 import { AMBER, BOTH, CIRCLE, JADE, LINEN, STEEL } from './hoist';
 import { type HawkState, Plumes } from './plumes';
-import { type HeatState, Pressure, type SurgeState, wheel } from './pressure';
+import { type HeatState, type OpenVents, Pressure, type SurgeState, wheel } from './pressure';
 import { legends } from './plates';
 import { compression, patchwork, pipeGate } from './works';
 import { hookEye, ivy } from './yard';
@@ -205,12 +205,12 @@ export class Vein {
     ]);
     scene.add(this.group);
   }
-  update(eye:Vec,seconds:number,hawk:HawkState,heat:HeatState,surge:SurgeState,pursuit=0,purge=0) {
+  update(eye:Vec,seconds:number,hawk:HawkState,heat:HeatState,surge:SurgeState,pursuit=0,purge=0,vents?:OpenVents) {
     this.group.visible = eye.y < (this.phone ? 244:258) && eye.x < 96 && eye.z > -81 && eye.z < 124 &&
       !(eye.x < -76 && eye.z < -21 && eye.y > 242);
     if (!this.group.visible) return;
     this.iron.beat.value = heat.branch==='cut' ? .012 : .731+.52*Math.sin(seconds*6.149);
-    this.vents.update(seconds,hawk,surge,pursuit,purge);
-    this.controls.update(seconds,heat,surge);
+    this.vents.update(seconds,hawk,surge,pursuit,purge,vents);
+    this.controls.update(seconds,heat,surge,vents);
   }
 }

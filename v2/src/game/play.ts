@@ -534,7 +534,8 @@ export class Play {
       const { hawk, heat, surge } = this.game.chapter;
       this.vein?.update(cam.eye, this.game.time, hawk.state, heat.state, surge.state,
         escape.vent ? 1 : escape.phase==='vein' && escape.branch==='pursue' && !escape.seal ? .156 : 0,
-        this.game.chapter.defense.state.defenses[1].cooldown);
+        this.game.chapter.defense.state.defenses[1].cooldown,
+        this.game.chapter.vents.active ? this.game.chapter.vents.state.jets : undefined);
       this.archive?.update(cam.eye, this.game.time, archive.state);
       this.ward?.update(cam.eye, this.game.time, surgery.state.blackout, battery.state);
     }
