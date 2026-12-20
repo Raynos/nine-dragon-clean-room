@@ -1,5 +1,9 @@
 # The stack plan
 
+> **Current V2 plans** · [City Megabuild](astra/CITY-MEGABUILD.md) · [Levels 1–6](astra/LEVELS-1-6.md) · [Graphics Maxx](astra/GRAPHICS-MAXX.md)
+>
+> Obsolete well layout and drawings. Do not build from these. See [the fault inventory](astra/RECOVERY.md).
+
 One walled city, stood on end. The six places of levels 1 to 6 lie round one
 well, over and under each other, and the way winds down it. Over them hangs an
 upper city as large as the undercity.

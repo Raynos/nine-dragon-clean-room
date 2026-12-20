@@ -1,5 +1,9 @@
 # Dead Drop: the main story of levels 1 to 6, and the MMO round it
 
+> **Current V2 plans** · [City Megabuild](astra/CITY-MEGABUILD.md) · [Levels 1–6](astra/LEVELS-1-6.md) · [Graphics Maxx](astra/GRAPHICS-MAXX.md)
+>
+> Story pitch. The fight timer and XP split below are superseded.
+
 19 December 2026. Jake:
 
 > the quests are too wishy washy. Like what's up with lanterns and old

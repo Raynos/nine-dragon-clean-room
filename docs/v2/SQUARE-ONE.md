@@ -1,5 +1,9 @@
 # Square one: the walled city first, the sun cut into it
 
+> **Current V2 plans** · [City Megabuild](astra/CITY-MEGABUILD.md) · [Levels 1–6](astra/LEVELS-1-6.md) · [Graphics Maxx](astra/GRAPHICS-MAXX.md)
+>
+> Preserve the world rules. Progress below is historical.
+
 19 December 2026. Jake played the live slice on his iPhone and said:
 
 > There is nothing cyberpunk or walled city about the current city right

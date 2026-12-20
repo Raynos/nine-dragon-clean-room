@@ -36,12 +36,12 @@ The one lit tower at the top of the **Heights**, seen from below through the
 _Avoid_: Antenna crown, beacon
 
 **Well**:
-A vertical shaft cut through the **Mass**, open across several **Strata**.
+A local opening between offset crossings with a visible route back up.
 _Avoid_: Hole, pit, void
 
 **Dragon's Throat**:
-The one **Well** that runs the full height of the **Mass**, the route of the
-full-height freefall; narrow, irregular and off-centre.
+A twisting route through linked **Wells** for chained dives and umbrella
+glides. Roofs and landings interrupt every open drop within 25 m.
 _Avoid_: The hole, the centre
 
 ## The hero

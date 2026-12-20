@@ -1,4 +1,8 @@
-# Handoff: start here
+# Claude handoff · historical snapshot
+
+> **Current V2 plans** · [City Megabuild](astra/CITY-MEGABUILD.md) · [Levels 1–6](astra/LEVELS-1-6.md) · [Graphics Maxx](astra/GRAPHICS-MAXX.md)
+>
+> Historical record. Branch status below predates local integration.
 
 Written 19 December 2026, 08:45, when the weekly limit stopped the work.
 It is for whoever goes on, any model or person, with no memory of the

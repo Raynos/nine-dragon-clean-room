@@ -1,9 +1,8 @@
 # Nine Dragon City V2: the log
 
-> **Read `docs/v2/MASTER-PLAN.md` and `docs/v2/SLICE-1-PLAN.md` first.**
-> They replace this file as the plan (2026-12-18). This one stays as the
-> record of decisions, movement numbers and build history. Where they
-> disagree, they win.
+> **Current V2 plans** · [City Megabuild](v2/astra/CITY-MEGABUILD.md) · [Levels 1–6](v2/astra/LEVELS-1-6.md) · [Graphics Maxx](v2/astra/GRAPHICS-MAXX.md)
+>
+> Historical development log.
 
 > Written by: Claude (Opus 5.5), 2026-12-18, at `7473008`.
 > The master plan and the resume state for V2. A session that arrives

@@ -1,7 +1,10 @@
 # What's next
 
-**This page is about the first game, V1. For the game being built now, start
-at [docs/v2/HANDOFF.md](docs/v2/HANDOFF.md).**
+> **Current V2 plans** · [City Megabuild](docs/v2/astra/CITY-MEGABUILD.md) · [Levels 1–6](docs/v2/astra/LEVELS-1-6.md) · [Graphics Maxx](docs/v2/astra/GRAPHICS-MAXX.md)
+>
+> V1 tasks follow.
+
+**This page is about the first game, V1. For V2 use the current plans above.**
 
 
 Written 2026-11-30. The game is built and plays from level 1 to the final boss

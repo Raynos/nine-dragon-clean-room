@@ -24,7 +24,7 @@ It is one zone of a bigger MMO world, joined to its neighbours by
 roads, so it fits inside one 500 × 500 × 500 m cube and never grows.
 Four streets enter at the middle of the cube's four sides, halfway up,
 each crossing a bridge off the edge to the rest of the world;
-nothing beyond needs to exist yet. All three mini dungeons sit
+nothing beyond needs to exist yet. All three signature mini-dungeons sit
 inside the cube too.
 
 Because the roads arrive halfway up, the middle of the city is where
@@ -49,7 +49,7 @@ the city gets harder going up and going down from there.
   the sky; neon and fire are its only light.
 - **The Heights** are the top, and the only open sky: rich towers, sky
   bridges and roof gardens above a lid of smog and cloud, crowned by
-  one lit spire whose tip you glimpse from the Dragon's Throat, the
+  one lit spire whose tip you glimpse through crooked canyons, the
   roads and everywhere above them. Deeper in, losing sight of it is
   part of going down, and seeing it again means you have climbed.
 - **Every way across:** stairs and alleys, bridges over the wells,
@@ -62,7 +62,9 @@ the city gets harder going up and going down from there.
   ladders, grapple chains, updrafts. Wherever a fall, a dive or a
   glide can land you, there is a way back up from there, in sight
   or close by. No well, canyon or drop is a one-way door.
-- **One open zone**, no fixed sides: go anywhere, up or down.
+- **One connected zone.** Start with a whole district to explore. Open
+  connections as the story advances. Signal closures physically and keep
+  return routes. A missed jump must never skip a story gate.
 - **Five or more epic set pieces**: moments a player remembers and
   wants to show someone.
 - Each set piece must work as a ten-second clip, filmed on a phone in
@@ -73,12 +75,11 @@ the city gets harder going up and going down from there.
 To get a feeling for what to build, here are some ideas for the zone
 that you can start with:
 
-- **The wells:** narrow wells and canyons crack the city top to
-  bottom, crossed by bridges, with neon mist falling away below you.
-  One, the Dragon's Throat, runs the full height.
+- **The wells** turn between buildings. Occupied bridges and roofs
+  interrupt each open drop within 25 m. No central hole or full-height shaft.
 - **The wrist grapple:** hook any sign, mast or balcony; swing and zip.
-- **The freefall:** dive the Throat past band after band, pop an
-  oil-paper umbrella at the last second and glide out.
+- **The freefall** chains dives through bends in the Dragon's Throat.
+  Open an oil-paper umbrella to steer to the next opening or glide out.
 - **The monorail** runs through a tower: ride it, or fight on its roof.
 - You start on a peaceful square where the roads come in, halfway up.
   It gets wilder the deeper or higher you go.
@@ -110,6 +111,28 @@ that you can start with:
   that take real time, not fast travel: nothing teleports, and they
   never replace the climb.
 
+## The first slice
+
+[Levels 1–6](docs/v2/astra/LEVELS-1-6.md) begin with the Courier and Shan
+in Dragon Gate Square. Open the entire district. Visit a shop, help a
+resident, ride a laundry counterweight or find a neighbourhood dungeon
+before lunch. Shan catches up. The meeting waits at the noodle counter.
+The station opens after the escape.
+
+Dead Drop is a serious main story through six districts. About an hour
+is a pacing estimate. Let the story take the time it earns. Keep it
+completable without grinding. Preserve camps, named rares, equipment,
+street events, movement puzzles and entirely peaceful activities for
+players who stay. Every district needs a reason to come back.
+
+Voice every conversation, including failures, side stories and alternate
+responses. English for story and quests, Mandarin for the street and
+battle shouts, English subtitles, Traditional Chinese signs. Direct every
+major scene anew inside the game.
+
+Keep the level-six save and a way to revisit the slice for Jake’s
+playtest. Stop there until he approves the next release.
+
 ## Main quest
 
 An epic quest line in many steps that takes you through the whole
@@ -121,10 +144,10 @@ the boss are yours to design.
 
 - AAA realistic, at the rendering bar of Cyberpunk 2077: real
   materials, real light, real scale. Not painted, not stylised.
-- A real day and night in the Heights and down the wells. Below the
-  cloud lid it is always neon night, like the sunless alleys of the
-  real Walled City: darker and mistier the deeper you go, lit windows
-  thickening as you climb.
+- Start in daylight at 250 m. Use slots and bounced light while preserving
+  building height and density. More sky and real day and night in the
+  Heights. Shade deepens through the works. Only the Undercity stays
+  in permanent neon night.
 - Neon is the city's light; it bleeds into the mist and streaks across
   wet streets. Rain, and Chinese signs, neon and painted, on every
   surface. Cinnabar and gold are the city's own colours against it.

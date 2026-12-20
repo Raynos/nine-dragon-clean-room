@@ -1,9 +1,11 @@
 # Nine Dragon City: the master plan
 
-The whole game, start to finish. **New here? Read `HANDOFF.md` first.** The
-first part, levels 1 to 6, is in `SQUARE-ONE.md` (the city) and
-`DEAD-DROP.md` (story, fight, HUD, grinding). Where an older document
-disagrees with these, these win.
+> **Current V2 plans** · [City Megabuild](astra/CITY-MEGABUILD.md) · [Levels 1–6](astra/LEVELS-1-6.md) · [Graphics Maxx](astra/GRAPHICS-MAXX.md)
+>
+> Earlier plan. Keep the district register.
+
+The earlier city plan follows. Use the current plans above for production.
+The district names and reservations below remain the basis of the megabuild.
 
 ## 1. What we are making
 

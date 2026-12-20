@@ -1,5 +1,9 @@
 # Slice 1, The Sunny City: levels 1 to 6 at nine out of ten
 
+> **Current V2 plans** · [City Megabuild](astra/CITY-MEGABUILD.md) · [Levels 1–6](astra/LEVELS-1-6.md) · [Graphics Maxx](astra/GRAPHICS-MAXX.md)
+>
+> The visual bar in section 2 is still useful.
+
 **Overridden on 19 December 2026 by `SQUARE-ONE.md`: the city starts
 again from the original paintings, the first zone first. The slice is
 still levels 1 to 6.**

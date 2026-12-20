@@ -1,4 +1,8 @@
-# Nine Dragon Stack
+# Nine Dragon City
+
+> **Current V2 plans** · [City Megabuild](docs/v2/astra/CITY-MEGABUILD.md) · [Levels 1–6](docs/v2/astra/LEVELS-1-6.md) · [Graphics Maxx](docs/v2/astra/GRAPHICS-MAXX.md)
+>
+> Original V1 brief below.
 
 Make an absolutely amazing single-player game that feels like an MMO
 zone and plays like a AAA PS5 MMORPG. `ZONE-DESCRIPTION.md` describes
