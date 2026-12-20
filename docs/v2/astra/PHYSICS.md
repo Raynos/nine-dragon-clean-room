@@ -1,5 +1,23 @@
 # Continuous physics journey
 
+## December 20, 2026 run
+
+The frozen `877c3f25` production build, entry `index-BXj21Di3.js`, ran in Chrome 157 with desktop WebGPU at 1280×720. The Courier spared Han and Hawk, pursued Ma and finished Forty Thousand at 1,589.5 seconds. He left the last train and walked another 920 m around the West Market approaches. The pass finished with 1,801.6 simulated seconds, 1,813.1 elapsed seconds, 108,753 rendered frames and zero page errors.
+
+| Probe | Contact frames | Episodes lasting at least 0.2 s |
+|---|---:|---:|
+| Courier capsule against fixed world or moving platforms | 0 | 0 |
+| Courier capsule against foe capsules | 1,671 | 9 |
+| Lens against fixed world or retained platform geometry | 0 | 0 |
+| Lens against cut-away train geometry | 84 | 2 |
+| Lens against train bench movement envelopes | 9 | 0 |
+
+The foe contact total includes 1,396 film frames. The longest run lasted 22.5 s during Hawk’s verdict, where the scene hides the combat model and places its own actors. The longest foe-capsule contacts outside films were 0.55 s in the Red Mask fight and Gauge Yard. The two sustained cutaway contacts were 0.23 s during the moving-train fight and 0.22 s when boarding the last train.
+
+The trace logged 16 requested-stick pauses lasting at least 0.2 s. The longest ten began within 34 ms of combat ending. The Red Mask finish held movement for 2.0 simulated seconds, with no world intersection or rescue. The ten pilot `lost` reports were all during the final escape, after 58.6–67.8 m of sampled movement in the preceding roughly 11 seconds. The route progressed to the broadcast without a recovery or change to the driver. Two rendered-frame gaps exceeded 200 ms, peaking at 240.1 ms.
+
+Both Gauge Yard defeats returned the Courier to grounded positions at the copier checkpoint, 6.35 m and 3.25 m from their defeat locations. The same objective stayed active through both retries and completed. The largest sampled airborne descent was 4.77 m in Tower Yard. The focused physics, safety, train art and broadcast-lens tests passed 35/35.
+
 ## Reproduce
 
 Build and serve one production snapshot. The browser tool uses the game’s Stranger pilot from the opening frame. The driver supplies ordinary movement axes, the same action inputs as the game, and its usual camera controls. The journey lets dialogue lines finish, steers explicitly at boarding and broadcast prompts, and continues by train and on foot after the ending if it reaches the credits before 30 minutes. It runs until both the browser and the game clock have advanced by 1,800 seconds and the main story is complete.
