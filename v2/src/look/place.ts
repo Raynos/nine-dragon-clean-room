@@ -11,7 +11,7 @@ import { KitBatch, type KitChunk } from './kit';
 import { rng } from './rng';
 import { frontRelief, pickFront } from './fronts';
 import { serviceWall } from './service-wall';
-import { noodleGallery, stationFront } from '../cityscape/workrooms';
+import { broadcastCabinet, noodleGallery, stationFront } from '../cityscape/workrooms';
 import type { Look } from './index';
 import { MESH } from './surface';
 
@@ -187,7 +187,10 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; fla
     return c;
   };
   const big = new Geo(), small = new Geo(), bars = new Geo(), veil = new Geo();
-  if (look.day.field && input.id === 'dragon-gate-square') noodleGallery(small, look, chunk);
+  if (look.day.field && input.id === 'dragon-gate-square') {
+    noodleGallery(small, look, chunk);
+    broadcastCabinet(small, phone);
+  }
   if (look.day.field && input.id === 'through-tower-station') stationFront(small,look,chunk);
   const q = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1), m = new THREE.Matrix4(), v = new THREE.Vector3();
   let parts = 0, bays = 0, marks = 0;

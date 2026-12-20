@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { WORKROOMS, noodleGallery, stationFront, tenancy, workroom } from '../src/cityscape/workrooms';
+import { ROAD_SCREEN, WORKROOMS, broadcastCabinet, noodleGallery, stationFront, tenancy, workroom } from '../src/cityscape/workrooms';
 import { RUNS } from '../src/ground/edges';
 import { legs } from '../src/ground/atlas';
 import { Geo } from '../src/look/geo';
@@ -56,5 +56,22 @@ it('keeps the upper noodle stair and the maintenance cage free of fittings', () 
       const top=261-Math.min(6,Math.max(0,z-22)*6/11)+3.89;
       if (y<top) throw new Error(`cage obstructed at ${x}, ${y}, ${z}`);
     }
+  }
+});
+
+it('mounts the news cabinet behind the glass and well above the entrance', () => {
+  const [x,y,z,,w] = ROAD_SCREEN;
+  expect(z + w * .5 + .16).toBeLessThan(-24);
+  for (const phone of [false, true]) {
+    const g = new Geo();
+    broadcastCabinet(g, phone);
+    const box = g.build().boundingBox!;
+    expect(box.min.x).toBeGreaterThan(x);
+    expect(box.min.y).toBeGreaterThan(253.9);
+    expect(box.min.z).toBeLessThan(z - w * .5);
+    expect(box.max.z).toBeGreaterThan(z + w * .5);
+    expect(box.max.x).toBeGreaterThan(-51.42);
+    expect(box.max.y).toBeGreaterThan(257.05);
+    expect(y - w * .3125).toBeGreaterThan(4);
   }
 });

@@ -132,12 +132,79 @@ export function noodleGallery(g:Geo,look:Look,chunk:KitChunk) {
   g.hex(BRASS).box(3.964,.073,.404,-17,258.879,-47.824);
 }
 
-type Trade = Fitting | 'tea' | 'station' | 'lockers' | 'freight' | 'rest' | 'freight-door';
+// The evening news faces down the road. Keep its whole face clear of
+// the shop wall at z = -24 and leave sight up the left side of the gate.
+export const ROAD_SCREEN = [-52.026, 5.449, -26.804, -Math.PI / 2, 3.231] as const;
+
+// Approaching from the square, the same set is a vented steel cabinet
+// hanging by two straps from the lower transom of the red gate.
+export function broadcastCabinet(g: Geo, phone: boolean) {
+  const [x,y,z,yaw]=ROAD_SCREEN;
+  g.at(x+.13, 250+y, z, -yaw);
+  g.hex(IRON).surf(S.paintedMetal).box(3.574, 2.45, .167, 0, 0, .081);
+  g.hex(0x476764).box(3.443, 2.317, .074, 0, 0, .177);
+  for (const d of [-1, 1]) {
+    g.hex(BRASS).surf(S.bareMetal).box(3.586, .061, .236, 0, d * 1.181, .128);
+    g.hex(STEEL).box(.322, .194, .81, d * 1.335, 1.811, .491);
+    g.hex(IRON).box(.211, 3.417, .168, d * 1.335, .22, .184);
+    g.hex(BRASS).box(.278, .193, .23, d * 1.335, 1.45, .184);
+    g.hex(STEEL).tube([V3(d * 1.335, .961, .21),V3(d * 1.335, 1.812, .827)], .058, 5);
+    g.hex(DARK).box(.85, 1.137, .058, d * .746, .145, .225);
+    for (let j = 0; j < 8; j++)
+      g.hex(0x758473).at(d * .746, .639 - j * .139, .27, 0, .32)
+        .box(.833, .048, .106, 0, 0, 0, END).pop();
+    for (const v of [-1.225, .866, 1.22])
+      g.hex(BRASS).cyl(.046, .046, .073, 6, d * 1.334, v, .25, 'z');
+  }
+  g.hex(CREAM).surf(S.paper).rectZ(.529, -.921, 1.078, -.615, .222);
+  for (let j = 0; j < 5; j++) g.hex(j ? DARK : OXIDE)
+    .rectZ(.562, -.679 - j * .049, j ? 1.029 : .772, -.658 - j * .049, .229);
+  // A flexible lead hooks around the post into the duct over the TV shop.
+  g.hex(DARK).surf(S.rubber).tube([V3(-1.54, .88, .182), V3(-1.982, .933, .171),
+    V3(-2.77, .435, .184), V3(-3.48, .224, .263), V3(-3.941, .245, .36),
+    V3(-4.646, .061, .187), V3(-6.002, -.143, .169), V3(-8.76, .081, .066)], .053, phone ? 4 : 6);
+  g.pop();
+}
+
+function television(g:Geo,r:Rng,w:number,phone:boolean) {
+  const cols = 5, dx = w / cols;
+  g.hex(DARK).surf(S.rubber).box(w, 2.11, .065, 0, 1.044, .037, NZ);
+  for (let j = 0; j < 3; j++) {
+    g.hex(WOOD).surf(S.timber).box(w + .062, .083, .173, 0, .04 + j * 1.018, .087, NZ);
+    for (const d of [-1, 1]) g.hex(BRASS).surf(S.bareMetal)
+      .box(.044, .12, .039, d * (w * .47), .04 + j * 1.018, .164, NZ);
+  }
+  for (let i = 0; i < cols * 2; i++) {
+    const x = (i % cols + .5) * dx - w * .5, y = i < cols ? .087 : 1.107;
+    const h = r.range(.546, .683), left = -dx * .412, right = dx * .182;
+    g.at(x, y, 0);
+    g.hex(r.pick([STEEL, WOOD, CREAM, JADE, 0x873129])).surf(S.paintedMetal)
+      .box(dx - .064, h, .071, 0, h * .5, .104, NZ);
+    g.hex(DARK).surf(S.rubber).rectZ(left - .018, .061, right + .018, h - .049, .143);
+    if (i === 6 || i === 2) {
+      const palette = [0xdadccb, 0xe5bb47, 0x65b8b9, 0x72a95a, 0xb76799, 0xc3604d, 0x35375f];
+      const step = (right - left) / palette.length;
+      for (const [k, ink] of palette.entries()) g.hex(ink).surf(S.emissive)
+        .rectZ(left + k * step, .166, left + (k + 1) * step, h - .078, .148);
+    } else {
+      g.hex(r.pick([0x435754, 0x5d635f, 0x342c2d])).surf(S.tile).rectZ(left, .09, right, h - .077, .148);
+      g.hex(0x758680).rectZ(left + .031, h - .116, right - .102, h - .096, .153);
+    }
+    g.hex(DARK).surf(S.rubber).cyl(.057, .057, .041, 7, dx * .293, h - .119, .139, 'z');
+    if (!phone) for (let k = 0; k < 6; k++) g.rectZ(dx * .249, .099 + k * .037, dx * .377, .112 + k * .037, .147);
+    if (i % 3 === 1) for (const d of [-1, 1]) g.hex(STEEL).surf(S.bareMetal)
+      .tube([V3(-.01, h, .114), V3(.252 * d, .924, .108)], .011, 4);
+    g.pop();
+  }
+}
+
+type Trade = Fitting | 'tea' | 'station' | 'lockers' | 'freight' | 'rest' | 'freight-door' | 'radio';
 type Lease = readonly [x:number,y:number,z:number,trade:Trade,board?:string];
 // A centre lies on the surveyed wall and is independent of its paint.
 // Keep the mechanic's upstairs shutter, the open room behind the station
 // clock and the armoured news displays off this list.
 export const WORKROOMS: readonly Lease[] = [
+  [-52,0,-17,'radio','radio-repair'],
   [-46,5,-48,'tea','tea'], [-6,5,-48,'tea','cafe'], [-50,5,-45,'tea'],
   [-40,-8,-17,'lockers'], [-14,-8,-22.5,'freight'], [-27,-8,-30,'freight-door','goods-yard'],
   [-92,0,-43.5,'freight'], [-74,0,-47.5,'lockers'],
@@ -205,7 +272,13 @@ export function workroom(g:Geo,look:Look,chunk:KitChunk,wall:Wall,lease:Lease,se
   for(let i=0;i<n;i++) {
     const u=(i+.5)*span-w*.5;
     g.at(u,0,0);
-    if (special && (trade==='bunks' || i===boardAt || i%3===1)) {
+    if (trade==='radio' && i===boardAt) {
+      g.at(0,1.077,0); television(g,r,span-.57,phone); g.pop();
+    } else if (trade==='radio' && i===n-1) {
+      g.at(0,.331,0); sleeve(g,r,span-.59,2.857,JADE);g.pop();
+      g.pop();
+      continue;
+    } else if (special && (trade==='bunks' || i===boardAt || i%3===1)) {
       fitting(g,span-.518,r,trade,phone);
     } else if ((closed && i===boardAt) || (trade==='freight' && i===0)
         || (special && i%2===0 && r.chance(.57))) {
@@ -238,7 +311,9 @@ export function workroom(g:Geo,look:Look,chunk:KitChunk,wall:Wall,lease:Lease,se
       .box(.186,h-1.33,.111,-span*.5,(h+.692)*.5,.077,NZ);
     g.pop();
   }
-  if((high || !board) && !(special && h>5.75))bus(g,r,w,h,phone);
+  if(trade==='radio') {
+    g.at(-1.967,0,0);bus(g,r,w-3.932,h,phone);g.pop();
+  } else if((high || !board) && !(special && h>5.75))bus(g,r,w,h,phone);
   if(board) {
     const u=(boardAt+.5)*span-w*.5, v=high?4.53:h-.688;
     const h0=Math.min(high?1.054:.656,(span-.846)/look.atlas.rect(board).aspect);

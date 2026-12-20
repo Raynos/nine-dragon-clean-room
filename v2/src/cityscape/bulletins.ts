@@ -7,6 +7,7 @@ import { POSTS } from '../places/stack/notices';
 import type { ScenePlayer } from '../scene/player';
 import type { View } from '../render/view';
 import { chalkFish, chalkPaint } from './chalk-fish';
+import { ROAD_SCREEN } from './workrooms';
 import { Fittings as Geo, lettering, metalwork } from './fixtures';
 
 const ink='#142426', yellow='#ffe19a', paper='#ffeed2', ruby='#ba361b', sea='#9bedc6';
@@ -244,7 +245,7 @@ export class Bulletins {
     this.boards=POSTS.map(s=>kiosk(s,metal,initial));
     this.train=view.lines.flatMap(l=>railway(l,initial,metal));
     this.streets=[
-      screen(-52.026,5.449,-23.21,-Math.PI/2,3.231,metal,initial),
+      screen(...ROAD_SCREEN,metal,initial),
       screen(44.8,13.76,16.559,Math.PI,3.016,metal,initial),
       screen(-19,15.45,-45.98,Math.PI,4.159,metal,initial),
     ];
