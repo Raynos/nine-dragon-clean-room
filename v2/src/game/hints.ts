@@ -36,6 +36,7 @@ export class Hints {
   readonly seen: Seen = { walked: 0, looked: 0, sprinted: 0, hits: 0, dodged: 0, carried: false, glided: 0 };
   private readonly over = new Set<string>();
   private readonly shown = new Map<string, number>();
+  private visible: string | null = null;
   /** what is said now */
   now: Hint | null = null;
   private was: { x: number; z: number } | null = null;
@@ -43,21 +44,23 @@ export class Hints {
     g.fight.on((e) => { if (e.type === 'hit') this.seen.hits++; if (e.type === 'evade') this.seen.dodged++; });
   }
   tick(): void { this.now = this.pick(); }
+  /** Banners and local chatter can cover a hint even when the game would offer it. */
+  present(hint: Hint | null): void { this.visible = hint?.id ?? null; }
   private pick(): Hint | null {
     const { g, seen } = this, { hero } = g.fight, h = hero.pos;
-    if (this.was && !g.riding && hero.grounded) seen.walked += Math.min(0.5, Math.hypot(h.x - this.was.x, h.z - this.was.z));
+    if (this.was && !g.riding && !g.framed && hero.grounded) seen.walked += Math.min(0.5, Math.hypot(h.x - this.was.x, h.z - this.was.z));
     this.was = { x: h.x, z: h.z };
     if (hero.st === 'glide') seen.glided += M.tick;
     if (hero.sprinting) seen.sprinted += M.tick;
     if (g.riding && g.fight.time > 1 && goal(g) !== 'ride' && !g.atStop) seen.carried = true;
     // (one thing at a time: a hint waits for whoever is talking, and its time does not run while it does)
-    if (g.box || g.saying || g.fight.fighter.down) return null;
+    if (g.framed || g.shop || g.box || g.saying || g.fight.fighter.down) return null;
     for (const t of HINTS) {
       if (this.over.has(t.id)) continue;
       if (t.done(g, seen)) { this.over.add(t.id); continue; }
       if (!t.when(g, seen)) continue;
-      const n = (this.shown.get(t.id) ?? 0) + M.tick;
-      this.shown.set(t.id, n);
+      const n = (this.shown.get(t.id) ?? 0) + (this.visible === t.id ? M.tick : 0);
+      if (this.visible === t.id) this.shown.set(t.id, n);
       if (t.most && n > t.most) { this.over.add(t.id); continue; }
       return t;
     }
