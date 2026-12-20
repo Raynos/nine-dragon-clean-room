@@ -1,0 +1,1161 @@
+{
+  "sourceCommit": "9d5f114be780782aac649ac0af59c69b34884dea",
+  "baselineMain": "71ccb6183a002c61945d86aca029c8ea4407b871",
+  "note": "Pinned manifest of standalone asset delivery files. Archive flags refer to source archives and not always a compiled GLB. Use per-pack README/manifest to generate. Existing gameplay/native kit unaffected. Later art commits may add newer sources. Do not deploy noodle LOD2 V1. No device performance certification.",
+  "packCount": 43,
+  "packs": [
+    {
+      "packId": "apothecary",
+      "name": "Bai Cao apothecary",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/apothecary/bai-cao-v2-editable-source.zip"
+      ],
+      "districtTargetRecords": [
+        "Taiping Ward",
+        "Temple Street",
+        "West Market"
+      ],
+      "mappedCatalogueTargets": 7,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/apothecary/bai-cao-editable-source.zip",
+          "blobSha": "928a5e3518b20c46298b6c5a7f4ffa1fdddbb199",
+          "bytes": 38071,
+          "kind": "archive"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/apothecary/bai-cao-v2-editable-source.zip",
+          "blobSha": "f6974b070da7937f1ce3f2874f4f61542302d595",
+          "bytes": 949506,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "balcony-access",
+      "name": "Vertical balconies and fire escapes",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/balcony-access/nine-dragon-balconies-source.zip"
+      ],
+      "districtTargetRecords": [
+        "All districts (as appropriate)",
+        "Hanging Wall",
+        "Sparrow Town"
+      ],
+      "mappedCatalogueTargets": 9,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/balcony-access/nine-dragon-balconies-source.zip",
+          "blobSha": "7cd688a90d7879326f90afa90cc6ad86d98f8574",
+          "bytes": 23096,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "birdshop",
+      "name": "Sparrow Town bird shop",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/birdshop/birdshop-source-r1.zip"
+      ],
+      "districtTargetRecords": [
+        "Sparrow Town"
+      ],
+      "mappedCatalogueTargets": 7,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/birdshop/birdshop-source-r1.zip",
+          "blobSha": "b63a83cfeac2267c8b6d12450edbc6407589c224",
+          "bytes": 1970579,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "bookshop",
+      "name": "Old Street Books V2",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/bookshop/bookshop-v2-source.zip"
+      ],
+      "districtTargetRecords": [
+        "Sparrow Town",
+        "Taiping Ward",
+        "West Market"
+      ],
+      "mappedCatalogueTargets": 5,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/bookshop/bookshop-v2-source.zip",
+          "blobSha": "9ccb5ed19085574007b3a91e2a8f52289f9d3234",
+          "bytes": 28392,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "carpentry",
+      "name": "Coffin Row carpentry workshop",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/carpentry/carpentry-source-r1.zip"
+      ],
+      "districtTargetRecords": [
+        "Coffin Row"
+      ],
+      "mappedCatalogueTargets": 5,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/carpentry/carpentry-source-r1.zip",
+          "blobSha": "9bafae033b47d3b35f3a998ce6a18a70e3b41f68",
+          "bytes": 1099521,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "clockmaker",
+      "name": "Clockmaker workshop",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/clockmaker/clockmaker-editable-source.zip"
+      ],
+      "districtTargetRecords": [
+        "Taiping Ward",
+        "West Market"
+      ],
+      "mappedCatalogueTargets": 7,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/clockmaker/clockmaker-editable-source.zip",
+          "blobSha": "2a7563f55601fc8371bdb7017c4c1fbc2f90b9aa",
+          "bytes": 36736,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "communal-kitchen",
+      "name": "Taiping communal kitchen hardware",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/communal-kitchen/communal-kitchen-source-r1.zip"
+      ],
+      "districtTargetRecords": [
+        "Taiping Ward",
+        "West Market"
+      ],
+      "mappedCatalogueTargets": 5,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/communal-kitchen/communal-kitchen-source-r1.zip",
+          "blobSha": "6af02cec68153729a83ef900a073115619104b3c",
+          "bytes": 1490573,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "dragon-gate-square",
+      "name": "Dragon Gate civic square",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/dragon-gate-square/gate-source-r1.zip"
+      ],
+      "districtTargetRecords": [
+        "Dragon Gate Square"
+      ],
+      "mappedCatalogueTargets": 7,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/dragon-gate-square/gate-source-r1.zip",
+          "blobSha": "6eed680f259a5a2fa3c9d39173208831dbec9063",
+          "bytes": 1213533,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "dragon-vein",
+      "name": "Dragon Vein utility wall",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/dragon-vein/utilities-source-r1.zip"
+      ],
+      "districtTargetRecords": [
+        "All districts (as appropriate)",
+        "Dragon Vein"
+      ],
+      "mappedCatalogueTargets": 9,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/dragon-vein/utilities-source-r1.zip",
+          "blobSha": "943e978e33d7dc94955fcb16528fa6694104b57e",
+          "bytes": 675747,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "eighteen-steps",
+      "name": "Eighteen Steps and cobbler",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/eighteen-steps/eighteen-steps-v2-compact-source.zip"
+      ],
+      "districtTargetRecords": [
+        "All districts (as appropriate)",
+        "Eighteen Steps"
+      ],
+      "mappedCatalogueTargets": 11,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/eighteen-steps/eighteen-steps-source.zip",
+          "blobSha": "9c625371cd8d6c4faa5b9cf00a1d2ccaf0b273c3",
+          "bytes": 696672,
+          "kind": "archive"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/eighteen-steps/eighteen-steps-v2-compact-source.zip",
+          "blobSha": "7d695f430e551b124fa685636b17f07d32188484",
+          "bytes": 1062203,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "entrance-modules",
+      "name": "Modular entrances and doors",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/entrance-modules/entrance-modules-source.zip"
+      ],
+      "districtTargetRecords": [
+        "All districts (as appropriate)"
+      ],
+      "mappedCatalogueTargets": 11,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/entrance-modules/entrance-modules-source.zip",
+          "blobSha": "db178d3d5cb22d3f4c0ccfcf76d98b4d79e2a587",
+          "bytes": 608226,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "family-lounge",
+      "name": "Family living and dining room",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/family-lounge/family-flat-v2-source.zip"
+      ],
+      "districtTargetRecords": [
+        "Sparrow Town",
+        "Taiping Ward"
+      ],
+      "mappedCatalogueTargets": 6,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/family-lounge/family-flat-v2-source.zip",
+          "blobSha": "dcf29011328d1f753058d1fd2b7b671a8eb214f5",
+          "bytes": 28685,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "flower-vendor",
+      "name": "Temple Street flower and incense vendor",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/flower-vendor/TempleFlowerVendor-source-recipe.zip"
+      ],
+      "districtTargetRecords": [
+        "Temple Street",
+        "West Market"
+      ],
+      "mappedCatalogueTargets": 7,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/flower-vendor/TempleFlowerVendor-source-recipe.zip",
+          "blobSha": "bc44d7f8aab759d23720b482f606430a4300de19",
+          "bytes": 555247,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "hvac",
+      "name": "Kowloon exterior HVAC and services",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/hvac/nine-dragon-hvac-source.zip"
+      ],
+      "districtTargetRecords": [
+        "All districts (as appropriate)"
+      ],
+      "mappedCatalogueTargets": 8,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/hvac/nine-dragon-hvac-source.zip",
+          "blobSha": "e9ec542a01a8a0e9900c003ea8e2e9aac49ab26f",
+          "bytes": 24892,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "lift-access",
+      "name": "Elevator and mechanical traversal",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/lift-access/nine-dragon-lifts-source.zip"
+      ],
+      "districtTargetRecords": [
+        "Hanging Wall",
+        "Spire Foot",
+        "Taiping Ward",
+        "Throat's Foot"
+      ],
+      "mappedCatalogueTargets": 7,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/lift-access/nine-dragon-lifts-source.zip",
+          "blobSha": "cff4d7ead22fa022e9e95688f1ac5a2960ce84c0",
+          "bytes": 22854,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "lower-city-signage",
+      "name": "Lower City signage and lighting",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/lower-city-signage/lower-city-signage-source.zip"
+      ],
+      "districtTargetRecords": [
+        "All districts (as appropriate)"
+      ],
+      "mappedCatalogueTargets": 15,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/lower-city-signage/lower-city-signage-source.zip",
+          "blobSha": "167a8d0a025ef12028819d02a43a903562414d75",
+          "bytes": 861582,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "market-produce",
+      "name": "Market produce and kite merchant",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/market-produce/produce-craft-editable-source.zip",
+        "art/nine-dragon-catalogue/packs/market-produce/MarketHero-source-recipe.zip",
+        "art/nine-dragon-catalogue/packs/market-produce/MarketHero-LOD2-addendum.zip",
+        "art/nine-dragon-catalogue/packs/market-produce/market-hero-kit-LOD2.glb"
+      ],
+      "districtTargetRecords": [
+        "All districts (as appropriate)",
+        "Kite Village",
+        "West Market"
+      ],
+      "mappedCatalogueTargets": 12,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/market-produce/MarketHero-LOD2-addendum.zip",
+          "blobSha": "5e6cbd64ce8287b1268eec7ba9a0e4f72820fafe",
+          "bytes": 20112,
+          "kind": "archive"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/market-produce/MarketHero-source-recipe.zip",
+          "blobSha": "f7a8cfd1dd691aa0c14d80732a347bf158bae3b8",
+          "bytes": 810861,
+          "kind": "archive"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/market-produce/market-hero-kit-LOD2.glb",
+          "blobSha": "2b40825051184136ab0c44efed2c1734c7ec435b",
+          "bytes": 727548,
+          "kind": "portable GLB"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/market-produce/produce-craft-editable-source.zip",
+          "blobSha": "e72b3b1b361f5c7a80e5352e326bdccfb5a5e9c5",
+          "bytes": 33508,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "noodle-stall",
+      "name": "Street noodle stall",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/noodle-stall/noodle-stall-source.zip",
+        "art/nine-dragon-catalogue/packs/noodle-stall/KNOWN_LIMITATIONS.md"
+      ],
+      "districtTargetRecords": [
+        "All districts (as appropriate)",
+        "West Market"
+      ],
+      "mappedCatalogueTargets": 8,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/noodle-stall/KNOWN_LIMITATIONS.md",
+          "blobSha": "b7a0bdef429eb7fdd9331a83220eee5fb47eb632",
+          "bytes": 571,
+          "kind": "source or metadata"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/noodle-stall/noodle-stall-source.zip",
+          "blobSha": "c1f3e6f82535a8b39ec6bfa9eaefd67c8eed1855",
+          "bytes": 370383,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "parked-transport",
+      "name": "Parked transport props",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/parked-transport/parked-transport-source.zip"
+      ],
+      "districtTargetRecords": [
+        "All districts (as appropriate)"
+      ],
+      "mappedCatalogueTargets": 6,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/parked-transport/parked-transport-source.zip",
+          "blobSha": "26bdb7a3e678e23613b84e6bfbc2338c8680cfa1",
+          "bytes": 132495,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "rail-carriage",
+      "name": "Through-Tower commuter carriage interior",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/rail-carriage/rail-carriage-source-r1.zip"
+      ],
+      "districtTargetRecords": [
+        "Through-Tower Station"
+      ],
+      "mappedCatalogueTargets": 7,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/rail-carriage/rail-carriage-source-r1.zip",
+          "blobSha": "3565ce49995e4d222ba7acf56970461928c51529",
+          "bytes": 1058904,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "repair-workshop",
+      "name": "Radio repair workshop",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/repair-workshop/radio-v2-editable-source.zip"
+      ],
+      "districtTargetRecords": [
+        "All districts (as appropriate)"
+      ],
+      "mappedCatalogueTargets": 10,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/repair-workshop/radio-v2-editable-source.zip",
+          "blobSha": "7668d4d6c075899076b643b39a89b0db5d688d84",
+          "bytes": 1370148,
+          "kind": "archive"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/repair-workshop/radio-workshop-source.zip",
+          "blobSha": "511851113a1ecd08234ce588a0feef3f0e99b67a",
+          "bytes": 37024,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "rooftop-garden",
+      "name": "Rooftop garden and planters",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/rooftop-garden/RooftopGarden-source-recipe.zip"
+      ],
+      "districtTargetRecords": [
+        "All districts (as appropriate)",
+        "Cloud Terrace",
+        "Pear Garden",
+        "Rooftop Town"
+      ],
+      "mappedCatalogueTargets": 6,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/rooftop-garden/RooftopGarden-source-recipe.zip",
+          "blobSha": "ed5490726dae4998e711eca556b7788aa9029f14",
+          "bytes": 433684,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "sanitary",
+      "name": "Taiping sanitary interiors",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/sanitary/sanitary-source-r1.zip"
+      ],
+      "districtTargetRecords": [
+        "All districts (as appropriate)",
+        "Taiping Ward"
+      ],
+      "mappedCatalogueTargets": 6,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/sanitary/sanitary-source-r1.zip",
+          "blobSha": "bfced052cdf333f1b3fd82c100ae92d06e7d5850",
+          "bytes": 1113905,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "shared-landing",
+      "name": "Shared apartment landing",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/shared-landing/shared-landing-v2-source.zip"
+      ],
+      "districtTargetRecords": [
+        "All districts (as appropriate)",
+        "Taiping Ward"
+      ],
+      "mappedCatalogueTargets": 6,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/shared-landing/shared-landing-v2-source.zip",
+          "blobSha": "5a0bbb68ab56305c5159d15fb3263adc75cf4912",
+          "bytes": 25243,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "shop-stockroom",
+      "name": "Shop stockroom",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/shop-stockroom/shop-store-source.zip"
+      ],
+      "districtTargetRecords": [
+        "All districts (as appropriate)",
+        "Sky Docks"
+      ],
+      "mappedCatalogueTargets": 5,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/shop-stockroom/shop-store-source.zip",
+          "blobSha": "a533ec195303a8c3f02bb5d9ce28f27daf2059f8",
+          "bytes": 24811,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "street-clutter",
+      "name": "Street sanitation and delivery",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/street-clutter/StreetClutter-source-recipe.zip"
+      ],
+      "districtTargetRecords": [
+        "All districts (as appropriate)"
+      ],
+      "mappedCatalogueTargets": 15,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/street-clutter/StreetClutter-source-recipe.zip",
+          "blobSha": "731b542d5535259d63e06e646ab5aae8950a72c7",
+          "bytes": 524414,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "street-facade",
+      "name": "Modular street façades",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/street-facade/nine-dragon-facade-v3-final-source.zip"
+      ],
+      "districtTargetRecords": [
+        "All districts (as appropriate)"
+      ],
+      "mappedCatalogueTargets": 9,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/street-facade/nine-dragon-facade-source-only.zip",
+          "blobSha": "af140fd8ef2e2f0ca4e39f48276a39f11edcf8d0",
+          "bytes": 17259,
+          "kind": "archive"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/street-facade/nine-dragon-facade-v3-final-source.zip",
+          "blobSha": "4a73edf2ababbd7e5cad4b44ae308371cc0f7f8a",
+          "bytes": 111271,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "tailor",
+      "name": "Lower City textile tailor",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/tailor/TailorTextiles-source-recipe.zip"
+      ],
+      "districtTargetRecords": [
+        "Taiping Ward",
+        "Temple Street",
+        "West Market"
+      ],
+      "mappedCatalogueTargets": 6,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/tailor/TailorTextiles-source-recipe.zip",
+          "blobSha": "f1f25f6c75f9b09d394ee3d89db094aca0b79d17",
+          "bytes": 593226,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "taiping-clinic",
+      "name": "Taiping medical clinic",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/taiping-clinic/clinic-v2b-source-only.zip"
+      ],
+      "districtTargetRecords": [
+        "Taiping Ward"
+      ],
+      "mappedCatalogueTargets": 5,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/taiping-clinic/clinic-source-r1.zip",
+          "blobSha": "528a4c50219fbb07ba65e97783008281156333a8",
+          "bytes": 1350021,
+          "kind": "archive"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/taiping-clinic/clinic-v2b-source-only.zip",
+          "blobSha": "40ed98ae89862decf16959ca6f0d3e5e0a9f7e75",
+          "bytes": 1147371,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "tea-cafe",
+      "name": "Rooftop tea café",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/tea-cafe/tea-cafe-editable-source.zip"
+      ],
+      "districtTargetRecords": [
+        "All districts (as appropriate)",
+        "West Market"
+      ],
+      "mappedCatalogueTargets": 6,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/tea-cafe/tea-cafe-editable-source.zip",
+          "blobSha": "4e0afb0611580ba0341582ad67b584be93ce95fc",
+          "bytes": 34444,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "tea-terrace",
+      "name": "Pear Garden tea harvesting",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/tea-terrace/pear-garden-editable-source.zip"
+      ],
+      "districtTargetRecords": [
+        "Pear Garden",
+        "Tea Terraces"
+      ],
+      "mappedCatalogueTargets": 4,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/tea-terrace/pear-garden-editable-source.zip",
+          "blobSha": "26d8ebab9ae29b76ea05ed037989be35f4955d72",
+          "bytes": 36832,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "temple-shrine",
+      "name": "Temple Street shrine",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/temple-shrine/shrine-v2b-source-only.zip",
+        "art/nine-dragon-catalogue/packs/temple-shrine/shrine-v2b-lod1.glb"
+      ],
+      "districtTargetRecords": [
+        "Temple Street"
+      ],
+      "mappedCatalogueTargets": 4,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/temple-shrine/shrine-source-r1.zip",
+          "blobSha": "74335090594ecf3a2363f661d47ca4343066bfd9",
+          "bytes": 1426778,
+          "kind": "archive"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/temple-shrine/shrine-v2b-lod1.glb",
+          "blobSha": "e854d237b853ffb4b2a95a796d1e800f196023be",
+          "bytes": 839052,
+          "kind": "portable GLB"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/temple-shrine/shrine-v2b-source-only.zip",
+          "blobSha": "199f9e8c666f82de053f11bfa12ec0ec37c64ada",
+          "bytes": 439110,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "through-tower-station",
+      "name": "Through-Tower Station",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/through-tower-station/Station-source-recipe.zip"
+      ],
+      "districtTargetRecords": [
+        "Through-Tower Station"
+      ],
+      "mappedCatalogueTargets": 7,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/through-tower-station/Station-source-recipe.zip",
+          "blobSha": "ba8dd8668b8856a2c587b3d02aed93e1cb21647a",
+          "bytes": 579684,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "traditional-roof",
+      "name": "Pear Garden traditional roofs",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/traditional-roof/nine-dragon-roof-source.zip"
+      ],
+      "districtTargetRecords": [
+        "Pear Garden",
+        "Rooftop Town",
+        "Temple Street"
+      ],
+      "mappedCatalogueTargets": 6,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/traditional-roof/nine-dragon-roof-source.zip",
+          "blobSha": "1fe9da147282750786d40996827d33db665da9cc",
+          "bytes": 23157,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "transit-shelters",
+      "name": "Transit shelters and public seating",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/transit-shelters/TransitShelters-source-recipe.zip"
+      ],
+      "districtTargetRecords": [
+        "Cable Cross",
+        "Dragon Gate Square",
+        "Through-Tower Station"
+      ],
+      "mappedCatalogueTargets": 6,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/transit-shelters/TransitShelters-source-recipe.zip",
+          "blobSha": "be780b242fe1d5d057bcd3742f247aaabfe8bec2",
+          "bytes": 778725,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "urban-decals",
+      "name": "Original local weathering decals",
+      "recommendedFiles": [],
+      "districtTargetRecords": [
+        "All districts (as appropriate)"
+      ],
+      "mappedCatalogueTargets": 16,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/urban-decals/README.md",
+          "blobSha": "8a3d55c33e4843e19dc9c7690086f28adc546548",
+          "bytes": 1341,
+          "kind": "source or metadata"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/urban-decals/decal-atlas.png",
+          "blobSha": "15a40d5cb52fa49ee4122b1011bbcdfeb7088013",
+          "bytes": 1253565,
+          "kind": "source or metadata"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/urban-decals/generate.py",
+          "blobSha": "7b329f23a3cba402a2b97c58c1c2ebd1bd8d592a",
+          "bytes": 9069,
+          "kind": "source or metadata"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/urban-decals/manifest.json",
+          "blobSha": "96e146f29c6facd163f77ba7c395cfc098eea4a7",
+          "bytes": 7239,
+          "kind": "source or metadata"
+        }
+      ]
+    },
+    {
+      "packId": "urban-labels",
+      "name": "Original paper notices and label atlas",
+      "recommendedFiles": [],
+      "districtTargetRecords": [
+        "All districts (as appropriate)"
+      ],
+      "mappedCatalogueTargets": 16,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/urban-labels/README.md",
+          "blobSha": "fa78dd2059318b39cade9143a4c09edfc82cdd5e",
+          "bytes": 855,
+          "kind": "source or metadata"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/urban-labels/generate.py",
+          "blobSha": "d91d13a219cf8e4f7dafee244c07cc1241803d9f",
+          "bytes": 6950,
+          "kind": "source or metadata"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/urban-labels/label-atlas.png",
+          "blobSha": "e13a4bd471bb5661516f7888b38e947ae98172d3",
+          "bytes": 1216554,
+          "kind": "source or metadata"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/urban-labels/manifest.json",
+          "blobSha": "2111a5d16f3a3e205bb306c5d44f38ad08edd600",
+          "bytes": 7487,
+          "kind": "source or metadata"
+        }
+      ]
+    },
+    {
+      "packId": "urban-materials",
+      "name": "Urban PBR material generator",
+      "recommendedFiles": [],
+      "districtTargetRecords": [
+        "All districts (as appropriate)"
+      ],
+      "mappedCatalogueTargets": 6,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/urban-materials/README.md",
+          "blobSha": "930ec8dee8c160c9b1cb9844812a5653b758e874",
+          "bytes": 669,
+          "kind": "source or metadata"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/urban-materials/generate.py",
+          "blobSha": "11529148431acebe4aa664c5242f7834fc23f683",
+          "bytes": 6928,
+          "kind": "source or metadata"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/urban-materials/manifest.json",
+          "blobSha": "67e09e3c406714ce21e011fb1a68df807eeba8bd",
+          "bytes": 4344,
+          "kind": "source or metadata"
+        }
+      ]
+    },
+    {
+      "packId": "urban-materials-cc0",
+      "name": "Optional CC0 scanned/procedural surface maps",
+      "recommendedFiles": [],
+      "districtTargetRecords": [],
+      "mappedCatalogueTargets": 0,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/urban-materials-cc0/README.md",
+          "blobSha": "d9e363ea1dc7fd715441e9bb757a05ff5468ae4b",
+          "bytes": 807,
+          "kind": "source or metadata"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/urban-materials-cc0/extract.py",
+          "blobSha": "defba534b209525ac02a868845c7b595914d9102",
+          "bytes": 3655,
+          "kind": "source or metadata"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/urban-materials-cc0/manifest.json",
+          "blobSha": "7ae49b1832365f40524796debe082256e364e7bf",
+          "bytes": 5040,
+          "kind": "source or metadata"
+        }
+      ]
+    },
+    {
+      "packId": "vertical-courts",
+      "name": "vertical-courts",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/vertical-courts/nine-dragon-vertical-court-final-source.zip"
+      ],
+      "districtTargetRecords": [],
+      "mappedCatalogueTargets": 0,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/vertical-courts/nine-dragon-vertical-court-final-source.zip",
+          "blobSha": "b576e9292f64b0c33b4415601f31cb1cf465bbe6",
+          "bytes": 25955,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "water-tower",
+      "name": "Rooftop water tower service",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/water-tower/water-source-r1-corrected.zip"
+      ],
+      "districtTargetRecords": [
+        "All districts (as appropriate)",
+        "Rooftop Town",
+        "Water Tower Village"
+      ],
+      "mappedCatalogueTargets": 8,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/water-tower/water-source-r1-corrected.zip",
+          "blobSha": "9b55ae6d3b907a57a79f82ce714cf8b929bcc240",
+          "bytes": 1050833,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "packId": "west-market",
+      "name": "West Market wet stall",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/west-market/WestMarket-source-recipe.zip"
+      ],
+      "districtTargetRecords": [
+        "All districts (as appropriate)",
+        "West Market"
+      ],
+      "mappedCatalogueTargets": 7,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/west-market/WestMarket-source-recipe.zip",
+          "blobSha": "8835225eecbd1ada33f1a760f037220f69ac71f1",
+          "bytes": 490007,
+          "kind": "archive"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/west-market/modules/WM01_tiered_aquarium_rack__part01.glb",
+          "blobSha": "38b52caecfd0d5412b542d3b3c38c206d478d8ac",
+          "bytes": 695924,
+          "kind": "portable GLB"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/west-market/modules/WM01_tiered_aquarium_rack__part02.glb",
+          "blobSha": "a25838aad974481aa8baf6263ce6b6fe099d182f",
+          "bytes": 630576,
+          "kind": "portable GLB"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/west-market/modules/WM02_low_fish_display.glb",
+          "blobSha": "6a36d7d0b8f3c1de5234a5162aecf2e14fc24aef",
+          "bytes": 676112,
+          "kind": "portable GLB"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/west-market/modules/WM03_recirculation_pump_manifold.glb",
+          "blobSha": "ba09a0c69a8a684c7abb08c5df25460256a4adef",
+          "bytes": 490200,
+          "kind": "portable GLB"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/west-market/modules/WM04_fishmonger_counter_scale.glb",
+          "blobSha": "5c5c1babc114ab9cfc8ff67eac0d5bea407a9854",
+          "bytes": 694492,
+          "kind": "portable GLB"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/west-market/modules/WM05_crate_00.glb",
+          "blobSha": "c6bbb03cf9e12c5a225bcd68975ff218d73795da",
+          "bytes": 296424,
+          "kind": "portable GLB"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/west-market/modules/WM05_crate_01.glb",
+          "blobSha": "9b1613878794f2ac906326b2c2096466db14d9aa",
+          "bytes": 281092,
+          "kind": "portable GLB"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/west-market/modules/WM05_crate_02.glb",
+          "blobSha": "d7ddb08d7f0eb0695404ded641c6f6a26f6effc2",
+          "bytes": 296420,
+          "kind": "portable GLB"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/west-market/modules/WM06_overhead_canvas_and_sign.glb",
+          "blobSha": "8c0d2b1e240ddfaf0698ed316d8f3af085c8ea23",
+          "bytes": 444248,
+          "kind": "portable GLB"
+        }
+      ]
+    },
+    {
+      "packId": "worker-flat",
+      "name": "Worker micro-apartment",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/worker-flat/worker-flat-v51-source.zip",
+        "art/nine-dragon-catalogue/packs/worker-flat/worker-flat-v51-lod1-recipe.zip"
+      ],
+      "districtTargetRecords": [
+        "All districts (as appropriate)"
+      ],
+      "mappedCatalogueTargets": 17,
+      "status": "prototype, no gameplay integration or final AAA certification",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/worker-flat/CATALOGUE.md",
+          "blobSha": "1728066251b29218a4fc0388965e09cbb00bec04",
+          "bytes": 5352,
+          "kind": "source or metadata"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/worker-flat/build.py",
+          "blobSha": "2517600a4697da5df537c5dca06d46058aebe6b6",
+          "bytes": 20614,
+          "kind": "source or metadata"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/worker-flat/modules/bunk.glb",
+          "blobSha": "96238a1f5551f2352a1857f39e443058770b4850",
+          "bytes": 775832,
+          "kind": "portable GLB"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/worker-flat/modules/dressing.glb",
+          "blobSha": "e4922c58d0e5420e4c75cfd302ec6480bc32e3d1",
+          "bytes": 460260,
+          "kind": "portable GLB"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/worker-flat/modules/kitchenette.glb",
+          "blobSha": "2734b90f0405945cf1c27464f4fe89138f60dd14",
+          "bytes": 602296,
+          "kind": "portable GLB"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/worker-flat/modules/service.glb",
+          "blobSha": "af68b839ec7da49c6c6ceb04232a056659d93345",
+          "bytes": 240988,
+          "kind": "portable GLB"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/worker-flat/modules/shell.glb",
+          "blobSha": "0e299cc3718d5efd3b62d00139e87356d2405a99",
+          "bytes": 886364,
+          "kind": "portable GLB"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/worker-flat/modules/study.glb",
+          "blobSha": "1901700c8d6c0a216544c4dec9af058635df7a65",
+          "bytes": 911296,
+          "kind": "portable GLB"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/worker-flat/modules/window-near.glb",
+          "blobSha": "379d09fd203a402c856a7bd6fc5aeb800ee7d3f2",
+          "bytes": 356712,
+          "kind": "portable GLB"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/worker-flat/scene-contract.json",
+          "blobSha": "a5cc43f44c2ffeb8c035682014d2930e6c81bcfb",
+          "bytes": 4965,
+          "kind": "source or metadata"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/worker-flat/study-v4.glb",
+          "blobSha": "d0de12e9e32505a6699d098a32c8b97c31e41e35",
+          "bytes": 1688304,
+          "kind": "portable GLB"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/worker-flat/worker-flat-v3-source.zip",
+          "blobSha": "674e676b8bfaa5c7bf4c67f22eaba4e969b043c6",
+          "bytes": 19796,
+          "kind": "archive"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/worker-flat/worker-flat-v4-source.zip",
+          "blobSha": "35e396cdd314dc0933d9c1c9bac0df9e2194d65e",
+          "bytes": 26795,
+          "kind": "archive"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/worker-flat/worker-flat-v51-lod1-recipe.zip",
+          "blobSha": "d106b04160cfa921f20f300afccf697b7e5cdaa8",
+          "bytes": 3520,
+          "kind": "archive"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/worker-flat/worker-flat-v51-source.zip",
+          "blobSha": "064a560432de41e0a30e9059b460cd6d289da79f",
+          "bytes": 37224,
+          "kind": "archive"
+        }
+      ]
+    }
+  ]
+}

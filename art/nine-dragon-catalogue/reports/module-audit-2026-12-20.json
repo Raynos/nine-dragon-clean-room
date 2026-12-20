@@ -1,0 +1,2683 @@
+{
+  "summary": {
+    "filesChecked": 139,
+    "failed": 0,
+    "totalGLBBytes": 49051268,
+    "totalEmbeddedTextureBytes": 15015667,
+    "uniqueImageHashes": 107,
+    "repeatedImageHashesAcrossFiles": 74,
+    "potentialExactDuplicateImageBytes": 10629064,
+    "note": "Counts include all versions, variants and LODs passed to this invocation. Not a claim of actual runtime VRAM or unique shipped assets. Exact encoded image-byte hash only; no visual similarity grouping, no asset modification. Unique mesh triangles differ from submitted triangles and draw calls."
+  },
+  "largestRepeatedImages": [
+    {
+      "sha256": "f7799a0eb88ce3913c00e7ea0d6862f8931217df436288bf4664fa0d5cccfdea",
+      "occurrences": 24,
+      "uniqueFiles": 24,
+      "bytesPerCopy": 86778,
+      "potentialRepeatedBytes": 1995894,
+      "examples": [
+        {
+          "path": "nine-doors/assets/01_jade_grille-lod0.glb",
+          "image": "marble",
+          "bytes": 86778
+        },
+        {
+          "path": "nine-doors/assets/01_jade_grille-lod1.glb",
+          "image": "marble",
+          "bytes": 86778
+        },
+        {
+          "path": "nine-doors/assets/02_teak_storefront-lod0.glb",
+          "image": "marble",
+          "bytes": 86778
+        },
+        {
+          "path": "nine-doors/assets/02_teak_storefront-lod1.glb",
+          "image": "marble",
+          "bytes": 86778
+        },
+        {
+          "path": "nine-doors/assets/03_domestic_slider-lod0.glb",
+          "image": "marble",
+          "bytes": 86778
+        },
+        {
+          "path": "nine-doors/assets/03_domestic_slider-lod1.glb",
+          "image": "marble",
+          "bytes": 86778
+        },
+        {
+          "path": "nine-doors/assets/04_frosted_washroom-lod0.glb",
+          "image": "marble",
+          "bytes": 86778
+        },
+        {
+          "path": "nine-doors/assets/04_frosted_washroom-lod1.glb",
+          "image": "marble",
+          "bytes": 86778
+        }
+      ]
+    },
+    {
+      "sha256": "a27e30da016a444c7ac5aebf019ef8003a91bace72b145761b6deb4f2a97e081",
+      "occurrences": 40,
+      "uniqueFiles": 40,
+      "bytesPerCopy": 20664,
+      "potentialRepeatedBytes": 805896,
+      "examples": [
+        {
+          "path": "nine-market/modules/WM01_tiered_aquarium_rack.glb",
+          "image": "galvanized",
+          "bytes": 20664
+        },
+        {
+          "path": "nine-market/modules/WM01_tiered_aquarium_rack__part01.glb",
+          "image": "galvanized",
+          "bytes": 20664
+        },
+        {
+          "path": "nine-market/modules/WM02_low_fish_display.glb",
+          "image": "galvanized",
+          "bytes": 20664
+        },
+        {
+          "path": "nine-market/modules/WM03_recirculation_pump_manifold.glb",
+          "image": "galvanized",
+          "bytes": 20664
+        },
+        {
+          "path": "nine-market/modules/WM04_fishmonger_counter_scale.glb",
+          "image": "galvanized",
+          "bytes": 20664
+        },
+        {
+          "path": "nine-market/modules/WM06_overhead_canvas_and_sign.glb",
+          "image": "galvanized",
+          "bytes": 20664
+        },
+        {
+          "path": "nine-rooftop-garden/modules-LOD1/RG06_balcony_rail_planters.glb",
+          "image": "galvanized",
+          "bytes": 20664
+        },
+        {
+          "path": "nine-rooftop-garden/modules-LOD1/RG07_garden_bench.glb",
+          "image": "galvanized",
+          "bytes": 20664
+        }
+      ]
+    },
+    {
+      "sha256": "fb8815052e39b0bc40209aeafd365ce3f02ae64a5f95284a91ffe2c1311492e5",
+      "occurrences": 18,
+      "uniqueFiles": 18,
+      "bytesPerCopy": 44090,
+      "potentialRepeatedBytes": 749530,
+      "examples": [
+        {
+          "path": "nine-doors/assets/01_jade_grille-lod0.glb",
+          "image": "slate",
+          "bytes": 44090
+        },
+        {
+          "path": "nine-doors/assets/02_teak_storefront-lod0.glb",
+          "image": "slate",
+          "bytes": 44090
+        },
+        {
+          "path": "nine-doors/assets/03_domestic_slider-lod0.glb",
+          "image": "slate",
+          "bytes": 44090
+        },
+        {
+          "path": "nine-doors/assets/03_domestic_slider-lod1.glb",
+          "image": "slate",
+          "bytes": 44090
+        },
+        {
+          "path": "nine-doors/assets/04_frosted_washroom-lod0.glb",
+          "image": "slate",
+          "bytes": 44090
+        },
+        {
+          "path": "nine-doors/assets/04_frosted_washroom-lod1.glb",
+          "image": "slate",
+          "bytes": 44090
+        },
+        {
+          "path": "nine-doors/assets/05_rolling_shutter-lod0.glb",
+          "image": "slate",
+          "bytes": 44090
+        },
+        {
+          "path": "nine-doors/assets/05_rolling_shutter-lod1.glb",
+          "image": "slate",
+          "bytes": 44090
+        }
+      ]
+    },
+    {
+      "sha256": "9d4c8e0f639526639d254eca56158f0bb941dd5fbe3ed0bcb6032bb2453509b9",
+      "occurrences": 16,
+      "uniqueFiles": 16,
+      "bytesPerCopy": 39103,
+      "potentialRepeatedBytes": 586545,
+      "examples": [
+        {
+          "path": "nine-doors/assets/01_jade_grille-lod0.glb",
+          "image": "black",
+          "bytes": 39103
+        },
+        {
+          "path": "nine-doors/assets/01_jade_grille-lod1.glb",
+          "image": "black",
+          "bytes": 39103
+        },
+        {
+          "path": "nine-doors/assets/04_frosted_washroom-lod0.glb",
+          "image": "black",
+          "bytes": 39103
+        },
+        {
+          "path": "nine-doors/assets/04_frosted_washroom-lod1.glb",
+          "image": "black",
+          "bytes": 39103
+        },
+        {
+          "path": "nine-doors/assets/05_rolling_shutter-lod0.glb",
+          "image": "black",
+          "bytes": 39103
+        },
+        {
+          "path": "nine-doors/assets/05_rolling_shutter-lod1.glb",
+          "image": "black",
+          "bytes": 39103
+        },
+        {
+          "path": "nine-doors/assets/06_service_hatch-lod0.glb",
+          "image": "black",
+          "bytes": 39103
+        },
+        {
+          "path": "nine-doors/assets/06_service_hatch-lod1.glb",
+          "image": "black",
+          "bytes": 39103
+        }
+      ]
+    },
+    {
+      "sha256": "a37ea5f3feff789e691db1b5de959669bb7dda852fa6fe36ad48768411262c9b",
+      "occurrences": 7,
+      "uniqueFiles": 7,
+      "bytesPerCopy": 85660,
+      "potentialRepeatedBytes": 513960,
+      "examples": [
+        {
+          "path": "nine-rooftop-garden/modules-LOD1/RG01_concrete_shrub_terrace_planter.glb",
+          "image": "leaf_atlas",
+          "bytes": 85660
+        },
+        {
+          "path": "nine-rooftop-garden/modules-LOD1/RG02_terracotta_fern_and_succulent.glb",
+          "image": "leaf_atlas",
+          "bytes": 85660
+        },
+        {
+          "path": "nine-rooftop-garden/modules-LOD1/RG03_rooftop_small_tree.glb",
+          "image": "leaf_atlas",
+          "bytes": 85660
+        },
+        {
+          "path": "nine-rooftop-garden/modules-LOD1/RG04_raised_herb_box.glb",
+          "image": "leaf_atlas",
+          "bytes": 85660
+        },
+        {
+          "path": "nine-rooftop-garden/modules-LOD1/RG05_climbing_vine_trellis.glb",
+          "image": "leaf_atlas",
+          "bytes": 85660
+        },
+        {
+          "path": "nine-rooftop-garden/modules-LOD1/RG06_balcony_rail_planters.glb",
+          "image": "leaf_atlas",
+          "bytes": 85660
+        },
+        {
+          "path": "nine-rooftop-garden/modules-LOD1/RG11_compact_ornamental_planter_set.glb",
+          "image": "leaf_atlas",
+          "bytes": 85660
+        }
+      ]
+    },
+    {
+      "sha256": "55933a9a6e5a32f8925a01f007a1b81b8981b6900e5ac695678ed1b97a06abaa",
+      "occurrences": 25,
+      "uniqueFiles": 25,
+      "bytesPerCopy": 19407,
+      "potentialRepeatedBytes": 465768,
+      "examples": [
+        {
+          "path": "nine-market/modules/WM01_tiered_aquarium_rack.glb",
+          "image": "painted_wood",
+          "bytes": 19407
+        },
+        {
+          "path": "nine-market/modules/WM01_tiered_aquarium_rack__part02.glb",
+          "image": "painted_wood",
+          "bytes": 19407
+        },
+        {
+          "path": "nine-market/modules/WM02_low_fish_display.glb",
+          "image": "painted_wood",
+          "bytes": 19407
+        },
+        {
+          "path": "nine-market/modules/WM03_recirculation_pump_manifold.glb",
+          "image": "painted_wood",
+          "bytes": 19407
+        },
+        {
+          "path": "nine-market/modules/WM04_fishmonger_counter_scale.glb",
+          "image": "painted_wood",
+          "bytes": 19407
+        },
+        {
+          "path": "nine-rooftop-garden/modules-LOD1/RG04_raised_herb_box.glb",
+          "image": "painted_wood",
+          "bytes": 19407
+        },
+        {
+          "path": "nine-rooftop-garden/modules-LOD1/RG05_climbing_vine_trellis.glb",
+          "image": "painted_wood",
+          "bytes": 19407
+        },
+        {
+          "path": "nine-rooftop-garden/modules-LOD1/RG07_garden_bench.glb",
+          "image": "painted_wood",
+          "bytes": 19407
+        }
+      ]
+    },
+    {
+      "sha256": "ab211a52e1d079b3ea5d4954dc309617201e357ed130c08fb210a83f386825ab",
+      "occurrences": 34,
+      "uniqueFiles": 34,
+      "bytesPerCopy": 13193,
+      "potentialRepeatedBytes": 435369,
+      "examples": [
+        {
+          "path": "nine-market/modules/WM01_tiered_aquarium_rack.glb",
+          "image": "darksteel",
+          "bytes": 13193
+        },
+        {
+          "path": "nine-market/modules/WM01_tiered_aquarium_rack__part02.glb",
+          "image": "darksteel",
+          "bytes": 13193
+        },
+        {
+          "path": "nine-market/modules/WM02_low_fish_display.glb",
+          "image": "darksteel",
+          "bytes": 13193
+        },
+        {
+          "path": "nine-market/modules/WM03_recirculation_pump_manifold.glb",
+          "image": "darksteel",
+          "bytes": 13193
+        },
+        {
+          "path": "nine-market/modules/WM04_fishmonger_counter_scale.glb",
+          "image": "darksteel",
+          "bytes": 13193
+        },
+        {
+          "path": "nine-market/modules/WM06_overhead_canvas_and_sign.glb",
+          "image": "darksteel",
+          "bytes": 13193
+        },
+        {
+          "path": "nine-rooftop-garden/modules-LOD1/RG06_balcony_rail_planters.glb",
+          "image": "darksteel",
+          "bytes": 13193
+        },
+        {
+          "path": "nine-rooftop-garden/modules-LOD1/RG07_garden_bench.glb",
+          "image": "darksteel",
+          "bytes": 13193
+        }
+      ]
+    },
+    {
+      "sha256": "b5e84195cf41a7c9849810d542d942dae3e63e348a585468c42b2a74f83a03a9",
+      "occurrences": 10,
+      "uniqueFiles": 10,
+      "bytesPerCopy": 39339,
+      "potentialRepeatedBytes": 354051,
+      "examples": [
+        {
+          "path": "nine-doors/assets/03_domestic_slider-lod0.glb",
+          "image": "cream",
+          "bytes": 39339
+        },
+        {
+          "path": "nine-doors/assets/03_domestic_slider-lod1.glb",
+          "image": "cream",
+          "bytes": 39339
+        },
+        {
+          "path": "nine-doors/assets/04_frosted_washroom-lod0.glb",
+          "image": "cream",
+          "bytes": 39339
+        },
+        {
+          "path": "nine-doors/assets/04_frosted_washroom-lod1.glb",
+          "image": "cream",
+          "bytes": 39339
+        },
+        {
+          "path": "nine-doors/assets/05_rolling_shutter-lod0.glb",
+          "image": "cream",
+          "bytes": 39339
+        },
+        {
+          "path": "nine-doors/assets/05_rolling_shutter-lod1.glb",
+          "image": "cream",
+          "bytes": 39339
+        },
+        {
+          "path": "nine-doors/assets/06_service_hatch-lod0.glb",
+          "image": "cream",
+          "bytes": 39339
+        },
+        {
+          "path": "nine-doors/assets/06_service_hatch-lod1.glb",
+          "image": "cream",
+          "bytes": 39339
+        }
+      ]
+    },
+    {
+      "sha256": "1fdc94992cda4f124779d4c982b87af121f43dc56220e4bb69dade82a8bc10c6",
+      "occurrences": 18,
+      "uniqueFiles": 18,
+      "bytesPerCopy": 15715,
+      "potentialRepeatedBytes": 267155,
+      "examples": [
+        {
+          "path": "nine-signage/assets/01_noodle_fascia-lod0.glb",
+          "image": "steel",
+          "bytes": 15715
+        },
+        {
+          "path": "nine-signage/assets/01_noodle_fascia-lod1.glb",
+          "image": "steel",
+          "bytes": 15715
+        },
+        {
+          "path": "nine-signage/assets/03_fish_silhouette-lod0.glb",
+          "image": "steel",
+          "bytes": 15715
+        },
+        {
+          "path": "nine-signage/assets/03_fish_silhouette-lod1.glb",
+          "image": "steel",
+          "bytes": 15715
+        },
+        {
+          "path": "nine-signage/assets/08_laundry_neon-lod0.glb",
+          "image": "steel",
+          "bytes": 15715
+        },
+        {
+          "path": "nine-signage/assets/08_laundry_neon-lod1.glb",
+          "image": "steel",
+          "bytes": 15715
+        },
+        {
+          "path": "nine-signage/assets/09_clinic_lightbox-lod0.glb",
+          "image": "steel",
+          "bytes": 15715
+        },
+        {
+          "path": "nine-signage/assets/09_clinic_lightbox-lod1.glb",
+          "image": "steel",
+          "bytes": 15715
+        }
+      ]
+    },
+    {
+      "sha256": "b5290e8b7dcccbf194716ab8373c3137f3bff8781be2a59835d861224c035195",
+      "occurrences": 15,
+      "uniqueFiles": 15,
+      "bytesPerCopy": 16310,
+      "potentialRepeatedBytes": 228340,
+      "examples": [
+        {
+          "path": "nine-market/modules/WM01_tiered_aquarium_rack.glb",
+          "image": "enamel",
+          "bytes": 16310
+        },
+        {
+          "path": "nine-market/modules/WM01_tiered_aquarium_rack__part02.glb",
+          "image": "enamel",
+          "bytes": 16310
+        },
+        {
+          "path": "nine-market/modules/WM02_low_fish_display.glb",
+          "image": "enamel",
+          "bytes": 16310
+        },
+        {
+          "path": "nine-market/modules/WM04_fishmonger_counter_scale.glb",
+          "image": "enamel",
+          "bytes": 16310
+        },
+        {
+          "path": "nine-market/modules/WM06_overhead_canvas_and_sign.glb",
+          "image": "enamel",
+          "bytes": 16310
+        },
+        {
+          "path": "nine-shelters/modules/SH01_curved_glass_bus_shelter.glb",
+          "image": "enamel",
+          "bytes": 16310
+        },
+        {
+          "path": "nine-shelters/modules/SH03_industrial_rain_walkway.glb",
+          "image": "enamel",
+          "bytes": 16310
+        },
+        {
+          "path": "nine-shelters/modules/SH04_wooden_shade_pergola.glb",
+          "image": "enamel",
+          "bytes": 16310
+        }
+      ]
+    },
+    {
+      "sha256": "312aef6db51b3e5259938f91b0b87f46c3f2c43c373b85f6f321e38944fc945c",
+      "occurrences": 5,
+      "uniqueFiles": 5,
+      "bytesPerCopy": 56381,
+      "potentialRepeatedBytes": 225524,
+      "examples": [
+        {
+          "path": "nine-tailor/modules-LOD1/TL02_rolled_fabric_bolts.glb",
+          "image": "indigo_brocade",
+          "bytes": 56381
+        },
+        {
+          "path": "nine-tailor/modules-LOD1/TL04_hanging_clothing_rack.glb",
+          "image": "indigo_brocade",
+          "bytes": 56381
+        },
+        {
+          "path": "nine-tailor/modules-LOD1/TL06_folded_textile_shelving.glb",
+          "image": "indigo_brocade",
+          "bytes": 56381
+        },
+        {
+          "path": "nine-tailor/modules-LOD1/TL07_tailor_sign_and_swatches.glb",
+          "image": "indigo_brocade",
+          "bytes": 56381
+        },
+        {
+          "path": "nine-tailor/modules-LOD1/TL09_mending_basket_and_thread.glb",
+          "image": "indigo_brocade",
+          "bytes": 56381
+        }
+      ]
+    },
+    {
+      "sha256": "b4328d1fec2ca6de6970e9b0e3e7ceeaa521959cc99173059b47a05cc381d6d1",
+      "occurrences": 14,
+      "uniqueFiles": 14,
+      "bytesPerCopy": 15141,
+      "potentialRepeatedBytes": 196833,
+      "examples": [
+        {
+          "path": "nine-signage/assets/02_tea_medallion-lod0.glb",
+          "image": "jade",
+          "bytes": 15141
+        },
+        {
+          "path": "nine-signage/assets/02_tea_medallion-lod1.glb",
+          "image": "jade",
+          "bytes": 15141
+        },
+        {
+          "path": "nine-signage/assets/03_fish_silhouette-lod0.glb",
+          "image": "jade",
+          "bytes": 15141
+        },
+        {
+          "path": "nine-signage/assets/03_fish_silhouette-lod1.glb",
+          "image": "jade",
+          "bytes": 15141
+        },
+        {
+          "path": "nine-signage/assets/09_clinic_lightbox-lod0.glb",
+          "image": "jade",
+          "bytes": 15141
+        },
+        {
+          "path": "nine-signage/assets/09_clinic_lightbox-lod1.glb",
+          "image": "jade",
+          "bytes": 15141
+        },
+        {
+          "path": "nine-signage/assets/11_bike_wheel_sign-lod0.glb",
+          "image": "jade",
+          "bytes": 15141
+        },
+        {
+          "path": "nine-signage/assets/11_bike_wheel_sign-lod1.glb",
+          "image": "jade",
+          "bytes": 15141
+        }
+      ]
+    },
+    {
+      "sha256": "bd9cbffa5fee9989e0a9be89ad6376b4c0c7f1111aa66bc49c610edfb84b9681",
+      "occurrences": 5,
+      "uniqueFiles": 5,
+      "bytesPerCopy": 38319,
+      "potentialRepeatedBytes": 153276,
+      "examples": [
+        {
+          "path": "nine-tailor/modules-LOD1/TL02_rolled_fabric_bolts.glb",
+          "image": "crimson_floral",
+          "bytes": 38319
+        },
+        {
+          "path": "nine-tailor/modules-LOD1/TL04_hanging_clothing_rack.glb",
+          "image": "crimson_floral",
+          "bytes": 38319
+        },
+        {
+          "path": "nine-tailor/modules-LOD1/TL06_folded_textile_shelving.glb",
+          "image": "crimson_floral",
+          "bytes": 38319
+        },
+        {
+          "path": "nine-tailor/modules-LOD1/TL07_tailor_sign_and_swatches.glb",
+          "image": "crimson_floral",
+          "bytes": 38319
+        },
+        {
+          "path": "nine-tailor/modules-LOD1/TL09_mending_basket_and_thread.glb",
+          "image": "crimson_floral",
+          "bytes": 38319
+        }
+      ]
+    },
+    {
+      "sha256": "88dab2787643e3abb6f752398d6fcb46db8cbc0e225d9504a24816477d135226",
+      "occurrences": 7,
+      "uniqueFiles": 7,
+      "bytesPerCopy": 24168,
+      "potentialRepeatedBytes": 145008,
+      "examples": [
+        {
+          "path": "nine-tailor/modules-LOD1/TL02_rolled_fabric_bolts.glb",
+          "image": "ivory_weave",
+          "bytes": 24168
+        },
+        {
+          "path": "nine-tailor/modules-LOD1/TL04_hanging_clothing_rack.glb",
+          "image": "ivory_weave",
+          "bytes": 24168
+        },
+        {
+          "path": "nine-tailor/modules-LOD1/TL05_pattern_cutting_worktable.glb",
+          "image": "ivory_weave",
+          "bytes": 24168
+        },
+        {
+          "path": "nine-tailor/modules-LOD1/TL06_folded_textile_shelving.glb",
+          "image": "ivory_weave",
+          "bytes": 24168
+        },
+        {
+          "path": "nine-tailor/modules-LOD1/TL07_tailor_sign_and_swatches.glb",
+          "image": "ivory_weave",
+          "bytes": 24168
+        },
+        {
+          "path": "nine-tailor/modules-LOD1/TL09_mending_basket_and_thread.glb",
+          "image": "ivory_weave",
+          "bytes": 24168
+        },
+        {
+          "path": "nine-tailor/modules-LOD1/TL10_pressing_board_and_iron.glb",
+          "image": "ivory_weave",
+          "bytes": 24168
+        }
+      ]
+    },
+    {
+      "sha256": "b4f6c6b1428e4043cb1392eab544154949de2b96d86ba76d3e731a8ef5798dcd",
+      "occurrences": 7,
+      "uniqueFiles": 7,
+      "bytesPerCopy": 22689,
+      "potentialRepeatedBytes": 136134,
+      "examples": [
+        {
+          "path": "nine-rooftop-garden/modules-LOD1/RG01_concrete_shrub_terrace_planter.glb",
+          "image": "soil",
+          "bytes": 22689
+        },
+        {
+          "path": "nine-rooftop-garden/modules-LOD1/RG02_terracotta_fern_and_succulent.glb",
+          "image": "soil",
+          "bytes": 22689
+        },
+        {
+          "path": "nine-rooftop-garden/modules-LOD1/RG03_rooftop_small_tree.glb",
+          "image": "soil",
+          "bytes": 22689
+        },
+        {
+          "path": "nine-rooftop-garden/modules-LOD1/RG04_raised_herb_box.glb",
+          "image": "soil",
+          "bytes": 22689
+        },
+        {
+          "path": "nine-rooftop-garden/modules-LOD1/RG05_climbing_vine_trellis.glb",
+          "image": "soil",
+          "bytes": 22689
+        },
+        {
+          "path": "nine-rooftop-garden/modules-LOD1/RG06_balcony_rail_planters.glb",
+          "image": "soil",
+          "bytes": 22689
+        },
+        {
+          "path": "nine-rooftop-garden/modules-LOD1/RG11_compact_ornamental_planter_set.glb",
+          "image": "soil",
+          "bytes": 22689
+        }
+      ]
+    },
+    {
+      "sha256": "dfceddf539a6b3d8996bd5c962005c1d140ba8ec3bd25182e4f40e9843d195e4",
+      "occurrences": 3,
+      "uniqueFiles": 3,
+      "bytesPerCopy": 63555,
+      "potentialRepeatedBytes": 127110,
+      "examples": [
+        {
+          "path": "nine-market/modules/WM01_tiered_aquarium_rack.glb",
+          "image": "filter_label",
+          "bytes": 63555
+        },
+        {
+          "path": "nine-market/modules/WM01_tiered_aquarium_rack__part01.glb",
+          "image": "filter_label",
+          "bytes": 63555
+        },
+        {
+          "path": "nine-market/modules/WM03_recirculation_pump_manifold.glb",
+          "image": "filter_label",
+          "bytes": 63555
+        }
+      ]
+    },
+    {
+      "sha256": "3e1a5dc6f9d0f9f7cd20d7cdbe72a0af95bb031908499693ec4d1ed5632e6cf1",
+      "occurrences": 4,
+      "uniqueFiles": 4,
+      "bytesPerCopy": 42000,
+      "potentialRepeatedBytes": 126000,
+      "examples": [
+        {
+          "path": "nine-doors/assets/02_teak_storefront-lod0.glb",
+          "image": "teak",
+          "bytes": 42000
+        },
+        {
+          "path": "nine-doors/assets/02_teak_storefront-lod1.glb",
+          "image": "teak",
+          "bytes": 42000
+        },
+        {
+          "path": "nine-doors/assets/07_arch_entry-lod0.glb",
+          "image": "teak",
+          "bytes": 42000
+        },
+        {
+          "path": "nine-doors/assets/07_arch_entry-lod1.glb",
+          "image": "teak",
+          "bytes": 42000
+        }
+      ]
+    },
+    {
+      "sha256": "be3805fed7e385a3e4f7f533038a8afb216473003d911b6b80020bacc47f6bba",
+      "occurrences": 4,
+      "uniqueFiles": 4,
+      "bytesPerCopy": 41830,
+      "potentialRepeatedBytes": 125490,
+      "examples": [
+        {
+          "path": "nine-doors/assets/02_teak_storefront-lod0.glb",
+          "image": "deepwood",
+          "bytes": 41830
+        },
+        {
+          "path": "nine-doors/assets/02_teak_storefront-lod1.glb",
+          "image": "deepwood",
+          "bytes": 41830
+        },
+        {
+          "path": "nine-doors/assets/07_arch_entry-lod0.glb",
+          "image": "deepwood",
+          "bytes": 41830
+        },
+        {
+          "path": "nine-doors/assets/07_arch_entry-lod1.glb",
+          "image": "deepwood",
+          "bytes": 41830
+        }
+      ]
+    },
+    {
+      "sha256": "d53bac5de34b04db10e7aca23718835027fc46ae7a49c266f83e3db4fb5d30ed",
+      "occurrences": 10,
+      "uniqueFiles": 10,
+      "bytesPerCopy": 13272,
+      "potentialRepeatedBytes": 119448,
+      "examples": [
+        {
+          "path": "nine-bikes/assets/01_commuter_bicycle-lod0.glb",
+          "image": "gray-steel",
+          "bytes": 13272
+        },
+        {
+          "path": "nine-bikes/assets/01_commuter_bicycle-lod1.glb",
+          "image": "gray-steel",
+          "bytes": 13272
+        },
+        {
+          "path": "nine-bikes/assets/02_delivery_cargo_tricycle-lod0.glb",
+          "image": "gray-steel",
+          "bytes": 13272
+        },
+        {
+          "path": "nine-bikes/assets/02_delivery_cargo_tricycle-lod1.glb",
+          "image": "gray-steel",
+          "bytes": 13272
+        },
+        {
+          "path": "nine-bikes/assets/03_parked_utility_scooter-lod0.glb",
+          "image": "gray-steel",
+          "bytes": 13272
+        },
+        {
+          "path": "nine-bikes/assets/03_parked_utility_scooter-lod1.glb",
+          "image": "gray-steel",
+          "bytes": 13272
+        },
+        {
+          "path": "nine-bikes/assets/04_street_bike_rack-lod0.glb",
+          "image": "gray-steel",
+          "bytes": 13272
+        },
+        {
+          "path": "nine-bikes/assets/04_street_bike_rack-lod1.glb",
+          "image": "gray-steel",
+          "bytes": 13272
+        }
+      ]
+    },
+    {
+      "sha256": "ff4efe841866168c873519a8338c12c18d5e5f1f3f637e6291c3a1ea278fb916",
+      "occurrences": 4,
+      "uniqueFiles": 4,
+      "bytesPerCopy": 39285,
+      "potentialRepeatedBytes": 117855,
+      "examples": [
+        {
+          "path": "nine-doors/assets/04_frosted_washroom-lod0.glb",
+          "image": "blue",
+          "bytes": 39285
+        },
+        {
+          "path": "nine-doors/assets/04_frosted_washroom-lod1.glb",
+          "image": "blue",
+          "bytes": 39285
+        },
+        {
+          "path": "nine-doors/assets/11_station_threshold-lod0.glb",
+          "image": "blue",
+          "bytes": 39285
+        },
+        {
+          "path": "nine-doors/assets/11_station_threshold-lod1.glb",
+          "image": "blue",
+          "bytes": 39285
+        }
+      ]
+    },
+    {
+      "sha256": "4802a324c8c7332012401b186cdc100128609d2b6b9ccb7b9861121e4d5c3913",
+      "occurrences": 4,
+      "uniqueFiles": 4,
+      "bytesPerCopy": 39145,
+      "potentialRepeatedBytes": 117435,
+      "examples": [
+        {
+          "path": "nine-doors/assets/04_frosted_washroom-lod0.glb",
+          "image": "frost",
+          "bytes": 39145
+        },
+        {
+          "path": "nine-doors/assets/04_frosted_washroom-lod1.glb",
+          "image": "frost",
+          "bytes": 39145
+        },
+        {
+          "path": "nine-doors/assets/10_clinic_privacy-lod0.glb",
+          "image": "frost",
+          "bytes": 39145
+        },
+        {
+          "path": "nine-doors/assets/10_clinic_privacy-lod1.glb",
+          "image": "frost",
+          "bytes": 39145
+        }
+      ]
+    },
+    {
+      "sha256": "060cdf80de8e272433a271950b08346455bc3cd94d3b7e5da54295cdbec4664d",
+      "occurrences": 4,
+      "uniqueFiles": 4,
+      "bytesPerCopy": 38820,
+      "potentialRepeatedBytes": 116460,
+      "examples": [
+        {
+          "path": "nine-doors/assets/01_jade_grille-lod0.glb",
+          "image": "jade",
+          "bytes": 38820
+        },
+        {
+          "path": "nine-doors/assets/01_jade_grille-lod1.glb",
+          "image": "jade",
+          "bytes": 38820
+        },
+        {
+          "path": "nine-doors/assets/10_clinic_privacy-lod0.glb",
+          "image": "jade",
+          "bytes": 38820
+        },
+        {
+          "path": "nine-doors/assets/10_clinic_privacy-lod1.glb",
+          "image": "jade",
+          "bytes": 38820
+        }
+      ]
+    },
+    {
+      "sha256": "7b27d1697edcf349e15b1622ae9c18c2b6d1e48150f670ceb45b06535ba1c990",
+      "occurrences": 3,
+      "uniqueFiles": 3,
+      "bytesPerCopy": 57485,
+      "potentialRepeatedBytes": 114970,
+      "examples": [
+        {
+          "path": "nine-market/modules/WM01_tiered_aquarium_rack.glb",
+          "image": "fish_label",
+          "bytes": 57485
+        },
+        {
+          "path": "nine-market/modules/WM01_tiered_aquarium_rack__part01.glb",
+          "image": "fish_label",
+          "bytes": 57485
+        },
+        {
+          "path": "nine-market/modules/WM02_low_fish_display.glb",
+          "image": "fish_label",
+          "bytes": 57485
+        }
+      ]
+    },
+    {
+      "sha256": "c87434889211af6b65672acde7e5aeb30484a333059abdeab3446628e1d885fb",
+      "occurrences": 5,
+      "uniqueFiles": 5,
+      "bytesPerCopy": 28518,
+      "potentialRepeatedBytes": 114072,
+      "examples": [
+        {
+          "path": "nine-tailor/modules-LOD1/TL02_rolled_fabric_bolts.glb",
+          "image": "jade_stripe",
+          "bytes": 28518
+        },
+        {
+          "path": "nine-tailor/modules-LOD1/TL05_pattern_cutting_worktable.glb",
+          "image": "jade_stripe",
+          "bytes": 28518
+        },
+        {
+          "path": "nine-tailor/modules-LOD1/TL06_folded_textile_shelving.glb",
+          "image": "jade_stripe",
+          "bytes": 28518
+        },
+        {
+          "path": "nine-tailor/modules-LOD1/TL07_tailor_sign_and_swatches.glb",
+          "image": "jade_stripe",
+          "bytes": 28518
+        },
+        {
+          "path": "nine-tailor/modules-LOD1/TL09_mending_basket_and_thread.glb",
+          "image": "jade_stripe",
+          "bytes": 28518
+        }
+      ]
+    },
+    {
+      "sha256": "3a6a53dc19324762566e91803d8b12cf12e6900cc61f3502966628ff45379c76",
+      "occurrences": 5,
+      "uniqueFiles": 5,
+      "bytesPerCopy": 28397,
+      "potentialRepeatedBytes": 113588,
+      "examples": [
+        {
+          "path": "nine-tailor/modules-LOD1/TL02_rolled_fabric_bolts.glb",
+          "image": "ochre_check",
+          "bytes": 28397
+        },
+        {
+          "path": "nine-tailor/modules-LOD1/TL04_hanging_clothing_rack.glb",
+          "image": "ochre_check",
+          "bytes": 28397
+        },
+        {
+          "path": "nine-tailor/modules-LOD1/TL06_folded_textile_shelving.glb",
+          "image": "ochre_check",
+          "bytes": 28397
+        },
+        {
+          "path": "nine-tailor/modules-LOD1/TL07_tailor_sign_and_swatches.glb",
+          "image": "ochre_check",
+          "bytes": 28397
+        },
+        {
+          "path": "nine-tailor/modules-LOD1/TL09_mending_basket_and_thread.glb",
+          "image": "ochre_check",
+          "bytes": 28397
+        }
+      ]
+    },
+    {
+      "sha256": "95e37fbc0610551715449ddda7f6af04ca7952ecf154191a77ca56c06aa154bb",
+      "occurrences": 2,
+      "uniqueFiles": 2,
+      "bytesPerCopy": 111406,
+      "potentialRepeatedBytes": 111406,
+      "examples": [
+        {
+          "path": "nine-doors/assets/06_service_hatch-lod0.glb",
+          "image": "rust",
+          "bytes": 111406
+        },
+        {
+          "path": "nine-doors/assets/06_service_hatch-lod1.glb",
+          "image": "rust",
+          "bytes": 111406
+        }
+      ]
+    },
+    {
+      "sha256": "052813565dd582682b940d624228123eb91b914616ff17c1ab6304a5c32672ce",
+      "occurrences": 3,
+      "uniqueFiles": 3,
+      "bytesPerCopy": 46375,
+      "potentialRepeatedBytes": 92750,
+      "examples": [
+        {
+          "path": "nine-station/modules/ST05_drink_vending_cabinet.glb",
+          "image": "card_sign",
+          "bytes": 46375
+        },
+        {
+          "path": "nine-station/modules/ST05_drink_vending_cabinet__part01.glb",
+          "image": "card_sign",
+          "bytes": 46375
+        },
+        {
+          "path": "nine-station/modules/ST06_card_reader_turnstile.glb",
+          "image": "card_sign",
+          "bytes": 46375
+        }
+      ]
+    },
+    {
+      "sha256": "0058182ce9814c5148144236c2631bbcf26ecad092602f73290041dc20120736",
+      "occurrences": 8,
+      "uniqueFiles": 8,
+      "bytesPerCopy": 12907,
+      "potentialRepeatedBytes": 90349,
+      "examples": [
+        {
+          "path": "nine-bikes/assets/01_commuter_bicycle-lod0.glb",
+          "image": "teal-enamel",
+          "bytes": 12907
+        },
+        {
+          "path": "nine-bikes/assets/01_commuter_bicycle-lod1.glb",
+          "image": "teal-enamel",
+          "bytes": 12907
+        },
+        {
+          "path": "nine-bikes/assets/03_parked_utility_scooter-lod0.glb",
+          "image": "teal-enamel",
+          "bytes": 12907
+        },
+        {
+          "path": "nine-bikes/assets/03_parked_utility_scooter-lod1.glb",
+          "image": "teal-enamel",
+          "bytes": 12907
+        },
+        {
+          "path": "nine-bikes/assets/04_street_bike_rack-lod0.glb",
+          "image": "teal-enamel",
+          "bytes": 12907
+        },
+        {
+          "path": "nine-bikes/assets/04_street_bike_rack-lod1.glb",
+          "image": "teal-enamel",
+          "bytes": 12907
+        },
+        {
+          "path": "nine-bikes/assets/06_bike_lock_props-lod0.glb",
+          "image": "teal-enamel",
+          "bytes": 12907
+        },
+        {
+          "path": "nine-bikes/assets/06_bike_lock_props-lod1.glb",
+          "image": "teal-enamel",
+          "bytes": 12907
+        }
+      ]
+    },
+    {
+      "sha256": "9a8d566e453cd2b991824c3f829e61e4cf567266c449f5114e89c8a103754d0a",
+      "occurrences": 2,
+      "uniqueFiles": 2,
+      "bytesPerCopy": 80715,
+      "potentialRepeatedBytes": 80715,
+      "examples": [
+        {
+          "path": "nine-station/modules/ST05_drink_vending_cabinet.glb",
+          "image": "vending_sign",
+          "bytes": 80715
+        },
+        {
+          "path": "nine-station/modules/ST05_drink_vending_cabinet__part02.glb",
+          "image": "vending_sign",
+          "bytes": 80715
+        }
+      ]
+    },
+    {
+      "sha256": "c3fdee2d463034606f16cf85c15226e490b021458fda8038661fea01cab38565",
+      "occurrences": 6,
+      "uniqueFiles": 6,
+      "bytesPerCopy": 15949,
+      "potentialRepeatedBytes": 79745,
+      "examples": [
+        {
+          "path": "nine-signage/assets/05_restaurant_box_lantern-lod0.glb",
+          "image": "timber",
+          "bytes": 15949
+        },
+        {
+          "path": "nine-signage/assets/05_restaurant_box_lantern-lod1.glb",
+          "image": "timber",
+          "bytes": 15949
+        },
+        {
+          "path": "nine-signage/assets/06_tailor_timber-lod0.glb",
+          "image": "timber",
+          "bytes": 15949
+        },
+        {
+          "path": "nine-signage/assets/06_tailor_timber-lod1.glb",
+          "image": "timber",
+          "bytes": 15949
+        },
+        {
+          "path": "nine-signage/assets/16_paper_box_lantern-lod0.glb",
+          "image": "timber",
+          "bytes": 15949
+        },
+        {
+          "path": "nine-signage/assets/16_paper_box_lantern-lod1.glb",
+          "image": "timber",
+          "bytes": 15949
+        }
+      ]
+    },
+    {
+      "sha256": "e6f9230fadbf4e08fc045c0af265af1074baed023920e220d783457dd9e7f2d6",
+      "occurrences": 5,
+      "uniqueFiles": 5,
+      "bytesPerCopy": 19253,
+      "potentialRepeatedBytes": 77012,
+      "examples": [
+        {
+          "path": "nine-rooftop-garden/modules-LOD1/RG01_concrete_shrub_terrace_planter.glb",
+          "image": "concrete",
+          "bytes": 19253
+        },
+        {
+          "path": "nine-rooftop-garden/modules-LOD1/RG03_rooftop_small_tree.glb",
+          "image": "concrete",
+          "bytes": 19253
+        },
+        {
+          "path": "nine-rooftop-garden/modules-LOD1/RG05_climbing_vine_trellis.glb",
+          "image": "concrete",
+          "bytes": 19253
+        },
+        {
+          "path": "nine-rooftop-garden/modules-LOD1/RG08_pebble_and_stepping_path.glb",
+          "image": "concrete",
+          "bytes": 19253
+        },
+        {
+          "path": "nine-rooftop-garden/modules-LOD1/RG10_protective_shade_canopy.glb",
+          "image": "concrete",
+          "bytes": 19253
+        }
+      ]
+    },
+    {
+      "sha256": "df06533f3ed091d79a17a312615c78f75e9de840a5cc3588750944f1142b6c9d",
+      "occurrences": 6,
+      "uniqueFiles": 6,
+      "bytesPerCopy": 15218,
+      "potentialRepeatedBytes": 76090,
+      "examples": [
+        {
+          "path": "nine-signage/assets/01_noodle_fascia-lod0.glb",
+          "image": "redmetal",
+          "bytes": 15218
+        },
+        {
+          "path": "nine-signage/assets/01_noodle_fascia-lod1.glb",
+          "image": "redmetal",
+          "bytes": 15218
+        },
+        {
+          "path": "nine-signage/assets/05_restaurant_box_lantern-lod0.glb",
+          "image": "redmetal",
+          "bytes": 15218
+        },
+        {
+          "path": "nine-signage/assets/05_restaurant_box_lantern-lod1.glb",
+          "image": "redmetal",
+          "bytes": 15218
+        },
+        {
+          "path": "nine-signage/assets/07_pharmacy_capsule-lod0.glb",
+          "image": "redmetal",
+          "bytes": 15218
+        },
+        {
+          "path": "nine-signage/assets/07_pharmacy_capsule-lod1.glb",
+          "image": "redmetal",
+          "bytes": 15218
+        }
+      ]
+    },
+    {
+      "sha256": "e16006b9a80eb9cb145cf5836c795f2da47a7fd4768fe12fe326b49bd591c4d7",
+      "occurrences": 3,
+      "uniqueFiles": 3,
+      "bytesPerCopy": 37828,
+      "potentialRepeatedBytes": 75656,
+      "examples": [
+        {
+          "path": "nine-tailor/modules-LOD1/TL02_rolled_fabric_bolts.glb",
+          "image": "plum_leaf",
+          "bytes": 37828
+        },
+        {
+          "path": "nine-tailor/modules-LOD1/TL06_folded_textile_shelving.glb",
+          "image": "plum_leaf",
+          "bytes": 37828
+        },
+        {
+          "path": "nine-tailor/modules-LOD1/TL07_tailor_sign_and_swatches.glb",
+          "image": "plum_leaf",
+          "bytes": 37828
+        }
+      ]
+    },
+    {
+      "sha256": "bdf59e88770c80dcdbdaa6c7822d196e759176be0352909ff493964006867a4f",
+      "occurrences": 6,
+      "uniqueFiles": 6,
+      "bytesPerCopy": 14855,
+      "potentialRepeatedBytes": 74275,
+      "examples": [
+        {
+          "path": "nine-bikes/assets/01_commuter_bicycle-lod0.glb",
+          "image": "black-leather",
+          "bytes": 14855
+        },
+        {
+          "path": "nine-bikes/assets/01_commuter_bicycle-lod1.glb",
+          "image": "black-leather",
+          "bytes": 14855
+        },
+        {
+          "path": "nine-bikes/assets/02_delivery_cargo_tricycle-lod0.glb",
+          "image": "black-leather",
+          "bytes": 14855
+        },
+        {
+          "path": "nine-bikes/assets/02_delivery_cargo_tricycle-lod1.glb",
+          "image": "black-leather",
+          "bytes": 14855
+        },
+        {
+          "path": "nine-bikes/assets/03_parked_utility_scooter-lod0.glb",
+          "image": "black-leather",
+          "bytes": 14855
+        },
+        {
+          "path": "nine-bikes/assets/03_parked_utility_scooter-lod1.glb",
+          "image": "black-leather",
+          "bytes": 14855
+        }
+      ]
+    },
+    {
+      "sha256": "02c31d5c3ce400411f96648733233bfcb0e23acf27030ace2c2a22819e8908a3",
+      "occurrences": 2,
+      "uniqueFiles": 2,
+      "bytesPerCopy": 68939,
+      "potentialRepeatedBytes": 68939,
+      "examples": [
+        {
+          "path": "nine-signage/assets/01_noodle_fascia-lod0.glb",
+          "image": "noodles",
+          "bytes": 68939
+        },
+        {
+          "path": "nine-signage/assets/01_noodle_fascia-lod1.glb",
+          "image": "noodles",
+          "bytes": 68939
+        }
+      ]
+    },
+    {
+      "sha256": "94afa5170ca4b6c0432cc753dc5fa70b807d6b9b4cd681a6092e19da4e59059a",
+      "occurrences": 2,
+      "uniqueFiles": 2,
+      "bytesPerCopy": 68544,
+      "potentialRepeatedBytes": 68544,
+      "examples": [
+        {
+          "path": "nine-signage/assets/02_tea_medallion-lod0.glb",
+          "image": "tea",
+          "bytes": 68544
+        },
+        {
+          "path": "nine-signage/assets/02_tea_medallion-lod1.glb",
+          "image": "tea",
+          "bytes": 68544
+        }
+      ]
+    },
+    {
+      "sha256": "fdc8216a6195bea3bc1d50eacb3f5e202071bac84d53a578c3c59f94005789ce",
+      "occurrences": 2,
+      "uniqueFiles": 2,
+      "bytesPerCopy": 66353,
+      "potentialRepeatedBytes": 66353,
+      "examples": [
+        {
+          "path": "nine-signage/assets/08_laundry_neon-lod0.glb",
+          "image": "laundry",
+          "bytes": 66353
+        },
+        {
+          "path": "nine-signage/assets/08_laundry_neon-lod1.glb",
+          "image": "laundry",
+          "bytes": 66353
+        }
+      ]
+    },
+    {
+      "sha256": "f53846e7f00ad17f6a6c65016c7b0ee8b4852e456b44e38f019289acbbaa700c",
+      "occurrences": 5,
+      "uniqueFiles": 5,
+      "bytesPerCopy": 16508,
+      "potentialRepeatedBytes": 66032,
+      "examples": [
+        {
+          "path": "nine-tailor/modules-LOD1/TL01_antique_sewing_machine_table.glb",
+          "image": "blackiron",
+          "bytes": 16508
+        },
+        {
+          "path": "nine-tailor/modules-LOD1/TL03_neutral_dressmaker_form.glb",
+          "image": "blackiron",
+          "bytes": 16508
+        },
+        {
+          "path": "nine-tailor/modules-LOD1/TL05_pattern_cutting_worktable.glb",
+          "image": "blackiron",
+          "bytes": 16508
+        },
+        {
+          "path": "nine-tailor/modules-LOD1/TL08_woven_stool_and_foot_treadle.glb",
+          "image": "blackiron",
+          "bytes": 16508
+        },
+        {
+          "path": "nine-tailor/modules-LOD1/TL10_pressing_board_and_iron.glb",
+          "image": "blackiron",
+          "bytes": 16508
+        }
+      ]
+    },
+    {
+      "sha256": "9f5a34061b99cd8cec2f1243fff46bf5eaa824abf50fe919032b4202a4505d59",
+      "occurrences": 2,
+      "uniqueFiles": 2,
+      "bytesPerCopy": 64412,
+      "potentialRepeatedBytes": 64412,
+      "examples": [
+        {
+          "path": "nine-signage/assets/11_bike_wheel_sign-lod0.glb",
+          "image": "bike",
+          "bytes": 64412
+        },
+        {
+          "path": "nine-signage/assets/11_bike_wheel_sign-lod1.glb",
+          "image": "bike",
+          "bytes": 64412
+        }
+      ]
+    },
+    {
+      "sha256": "7c6e41f7b124363a0b657a638895b463b98262147b3ee56daf0feb0133d5780f",
+      "occurrences": 2,
+      "uniqueFiles": 2,
+      "bytesPerCopy": 62049,
+      "potentialRepeatedBytes": 62049,
+      "examples": [
+        {
+          "path": "nine-shelters/modules/SH02_wall_cantilever_waiting_awning.glb",
+          "image": "rail_wait",
+          "bytes": 62049
+        },
+        {
+          "path": "nine-shelters/modules/SH04_wooden_shade_pergola.glb",
+          "image": "rail_wait",
+          "bytes": 62049
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "bytes": 775832,
+      "uniqueMeshTriangles": 32212,
+      "primitives": 6,
+      "meshNodes": 6,
+      "imageCount": 0,
+      "embeddedBytes": 0,
+      "path": "nine-apartment/modules/bunk.glb"
+    },
+    {
+      "bytes": 460260,
+      "uniqueMeshTriangles": 8352,
+      "primitives": 10,
+      "meshNodes": 10,
+      "imageCount": 0,
+      "embeddedBytes": 0,
+      "path": "nine-apartment/modules/dressing.glb"
+    },
+    {
+      "bytes": 602296,
+      "uniqueMeshTriangles": 11796,
+      "primitives": 9,
+      "meshNodes": 9,
+      "imageCount": 0,
+      "embeddedBytes": 0,
+      "path": "nine-apartment/modules/kitchenette.glb"
+    },
+    {
+      "bytes": 240988,
+      "uniqueMeshTriangles": 11176,
+      "primitives": 6,
+      "meshNodes": 6,
+      "imageCount": 0,
+      "embeddedBytes": 0,
+      "path": "nine-apartment/modules/service.glb"
+    },
+    {
+      "bytes": 886364,
+      "uniqueMeshTriangles": 15536,
+      "primitives": 14,
+      "meshNodes": 14,
+      "imageCount": 0,
+      "embeddedBytes": 0,
+      "path": "nine-apartment/modules/shell.glb"
+    },
+    {
+      "bytes": 911296,
+      "uniqueMeshTriangles": 17312,
+      "primitives": 11,
+      "meshNodes": 11,
+      "imageCount": 0,
+      "embeddedBytes": 0,
+      "path": "nine-apartment/modules/study.glb"
+    },
+    {
+      "bytes": 356712,
+      "uniqueMeshTriangles": 7372,
+      "primitives": 3,
+      "meshNodes": 3,
+      "imageCount": 0,
+      "embeddedBytes": 0,
+      "path": "nine-apartment/modules/window-near.glb"
+    },
+    {
+      "bytes": 1759708,
+      "uniqueMeshTriangles": 44820,
+      "primitives": 10,
+      "meshNodes": 10,
+      "imageCount": 3,
+      "embeddedBytes": 41034,
+      "path": "nine-bikes/assets/01_commuter_bicycle-lod0.glb"
+    },
+    {
+      "bytes": 606380,
+      "uniqueMeshTriangles": 13980,
+      "primitives": 10,
+      "meshNodes": 10,
+      "imageCount": 3,
+      "embeddedBytes": 41034,
+      "path": "nine-bikes/assets/01_commuter_bicycle-lod1.glb"
+    },
+    {
+      "bytes": 1826184,
+      "uniqueMeshTriangles": 45958,
+      "primitives": 11,
+      "meshNodes": 11,
+      "imageCount": 5,
+      "embeddedBytes": 83194,
+      "path": "nine-bikes/assets/02_delivery_cargo_tricycle-lod0.glb"
+    },
+    {
+      "bytes": 691224,
+      "uniqueMeshTriangles": 15186,
+      "primitives": 11,
+      "meshNodes": 11,
+      "imageCount": 5,
+      "embeddedBytes": 83194,
+      "path": "nine-bikes/assets/02_delivery_cargo_tricycle-lod1.glb"
+    },
+    {
+      "bytes": 1160672,
+      "uniqueMeshTriangles": 30472,
+      "primitives": 11,
+      "meshNodes": 11,
+      "imageCount": 4,
+      "embeddedBytes": 53937,
+      "path": "nine-bikes/assets/03_parked_utility_scooter-lod0.glb"
+    },
+    {
+      "bytes": 472816,
+      "uniqueMeshTriangles": 11144,
+      "primitives": 11,
+      "meshNodes": 11,
+      "imageCount": 4,
+      "embeddedBytes": 53937,
+      "path": "nine-bikes/assets/03_parked_utility_scooter-lod1.glb"
+    },
+    {
+      "bytes": 136140,
+      "uniqueMeshTriangles": 3072,
+      "primitives": 3,
+      "meshNodes": 3,
+      "imageCount": 2,
+      "embeddedBytes": 26179,
+      "path": "nine-bikes/assets/04_street_bike_rack-lod0.glb"
+    },
+    {
+      "bytes": 74852,
+      "uniqueMeshTriangles": 1280,
+      "primitives": 2,
+      "meshNodes": 2,
+      "imageCount": 2,
+      "embeddedBytes": 26179,
+      "path": "nine-bikes/assets/04_street_bike_rack-lod1.glb"
+    },
+    {
+      "bytes": 128524,
+      "uniqueMeshTriangles": 2452,
+      "primitives": 6,
+      "meshNodes": 6,
+      "imageCount": 2,
+      "embeddedBytes": 26169,
+      "path": "nine-bikes/assets/05_street_repair_pump-lod0.glb"
+    },
+    {
+      "bytes": 92956,
+      "uniqueMeshTriangles": 1476,
+      "primitives": 6,
+      "meshNodes": 6,
+      "imageCount": 2,
+      "embeddedBytes": 26169,
+      "path": "nine-bikes/assets/05_street_repair_pump-lod1.glb"
+    },
+    {
+      "bytes": 52384,
+      "uniqueMeshTriangles": 952,
+      "primitives": 3,
+      "meshNodes": 3,
+      "imageCount": 1,
+      "embeddedBytes": 12907,
+      "path": "nine-bikes/assets/06_bike_lock_props-lod0.glb"
+    },
+    {
+      "bytes": 46684,
+      "uniqueMeshTriangles": 824,
+      "primitives": 3,
+      "meshNodes": 3,
+      "imageCount": 1,
+      "embeddedBytes": 12907,
+      "path": "nine-bikes/assets/06_bike_lock_props-lod1.glb"
+    },
+    {
+      "bytes": 479432,
+      "uniqueMeshTriangles": 6696,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 4,
+      "embeddedBytes": 208791,
+      "path": "nine-doors/assets/01_jade_grille-lod0.glb"
+    },
+    {
+      "bytes": 275444,
+      "uniqueMeshTriangles": 2456,
+      "primitives": 4,
+      "meshNodes": 4,
+      "imageCount": 3,
+      "embeddedBytes": 164701,
+      "path": "nine-doors/assets/01_jade_grille-lod1.glb"
+    },
+    {
+      "bytes": 547796,
+      "uniqueMeshTriangles": 7280,
+      "primitives": 6,
+      "meshNodes": 6,
+      "imageCount": 4,
+      "embeddedBytes": 214698,
+      "path": "nine-doors/assets/02_teak_storefront-lod0.glb"
+    },
+    {
+      "bytes": 300500,
+      "uniqueMeshTriangles": 2416,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 3,
+      "embeddedBytes": 170608,
+      "path": "nine-doors/assets/02_teak_storefront-lod1.glb"
+    },
+    {
+      "bytes": 301992,
+      "uniqueMeshTriangles": 2784,
+      "primitives": 4,
+      "meshNodes": 4,
+      "imageCount": 3,
+      "embeddedBytes": 170207,
+      "path": "nine-doors/assets/03_domestic_slider-lod0.glb"
+    },
+    {
+      "bytes": 246076,
+      "uniqueMeshTriangles": 1344,
+      "primitives": 4,
+      "meshNodes": 4,
+      "imageCount": 3,
+      "embeddedBytes": 170207,
+      "path": "nine-doors/assets/03_domestic_slider-lod1.glb"
+    },
+    {
+      "bytes": 462192,
+      "uniqueMeshTriangles": 3646,
+      "primitives": 7,
+      "meshNodes": 7,
+      "imageCount": 7,
+      "embeddedBytes": 304025,
+      "path": "nine-doors/assets/04_frosted_washroom-lod0.glb"
+    },
+    {
+      "bytes": 370624,
+      "uniqueMeshTriangles": 1286,
+      "primitives": 7,
+      "meshNodes": 7,
+      "imageCount": 7,
+      "embeddedBytes": 304025,
+      "path": "nine-doors/assets/04_frosted_washroom-lod1.glb"
+    },
+    {
+      "bytes": 425476,
+      "uniqueMeshTriangles": 4740,
+      "primitives": 4,
+      "meshNodes": 4,
+      "imageCount": 4,
+      "embeddedBytes": 209310,
+      "path": "nine-doors/assets/05_rolling_shutter-lod0.glb"
+    },
+    {
+      "bytes": 289584,
+      "uniqueMeshTriangles": 1332,
+      "primitives": 4,
+      "meshNodes": 4,
+      "imageCount": 4,
+      "embeddedBytes": 209310,
+      "path": "nine-doors/assets/05_rolling_shutter-lod1.glb"
+    },
+    {
+      "bytes": 540080,
+      "uniqueMeshTriangles": 5184,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 5,
+      "embeddedBytes": 320716,
+      "path": "nine-doors/assets/06_service_hatch-lod0.glb"
+    },
+    {
+      "bytes": 338836,
+      "uniqueMeshTriangles": 1120,
+      "primitives": 4,
+      "meshNodes": 4,
+      "imageCount": 4,
+      "embeddedBytes": 276626,
+      "path": "nine-doors/assets/06_service_hatch-lod1.glb"
+    },
+    {
+      "bytes": 327544,
+      "uniqueMeshTriangles": 2424,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 4,
+      "embeddedBytes": 209711,
+      "path": "nine-doors/assets/07_arch_entry-lod0.glb"
+    },
+    {
+      "bytes": 283632,
+      "uniqueMeshTriangles": 1208,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 4,
+      "embeddedBytes": 209711,
+      "path": "nine-doors/assets/07_arch_entry-lod1.glb"
+    },
+    {
+      "bytes": 795980,
+      "uniqueMeshTriangles": 16320,
+      "primitives": 3,
+      "meshNodes": 3,
+      "imageCount": 3,
+      "embeddedBytes": 169971,
+      "path": "nine-doors/assets/08_accordion_grille-lod0.glb"
+    },
+    {
+      "bytes": 382880,
+      "uniqueMeshTriangles": 4112,
+      "primitives": 3,
+      "meshNodes": 3,
+      "imageCount": 3,
+      "embeddedBytes": 169971,
+      "path": "nine-doors/assets/08_accordion_grille-lod1.glb"
+    },
+    {
+      "bytes": 292720,
+      "uniqueMeshTriangles": 3596,
+      "primitives": 3,
+      "meshNodes": 3,
+      "imageCount": 2,
+      "embeddedBytes": 130868,
+      "path": "nine-doors/assets/09_office_glazing-lod0.glb"
+    },
+    {
+      "bytes": 195844,
+      "uniqueMeshTriangles": 1180,
+      "primitives": 3,
+      "meshNodes": 3,
+      "imageCount": 2,
+      "embeddedBytes": 130868,
+      "path": "nine-doors/assets/09_office_glazing-lod1.glb"
+    },
+    {
+      "bytes": 458776,
+      "uniqueMeshTriangles": 3426,
+      "primitives": 7,
+      "meshNodes": 7,
+      "imageCount": 7,
+      "embeddedBytes": 300242,
+      "path": "nine-doors/assets/10_clinic_privacy-lod0.glb"
+    },
+    {
+      "bytes": 365976,
+      "uniqueMeshTriangles": 1122,
+      "primitives": 7,
+      "meshNodes": 7,
+      "imageCount": 7,
+      "embeddedBytes": 300242,
+      "path": "nine-doors/assets/10_clinic_privacy-lod1.glb"
+    },
+    {
+      "bytes": 429532,
+      "uniqueMeshTriangles": 4214,
+      "primitives": 6,
+      "meshNodes": 6,
+      "imageCount": 5,
+      "embeddedBytes": 226905,
+      "path": "nine-doors/assets/11_station_threshold-lod0.glb"
+    },
+    {
+      "bytes": 297968,
+      "uniqueMeshTriangles": 1190,
+      "primitives": 6,
+      "meshNodes": 6,
+      "imageCount": 5,
+      "embeddedBytes": 226905,
+      "path": "nine-doors/assets/11_station_threshold-lod1.glb"
+    },
+    {
+      "bytes": 714988,
+      "uniqueMeshTriangles": 13304,
+      "primitives": 4,
+      "meshNodes": 4,
+      "imageCount": 3,
+      "embeddedBytes": 172783,
+      "path": "nine-doors/assets/12_temple_panels-lod0.glb"
+    },
+    {
+      "bytes": 385148,
+      "uniqueMeshTriangles": 5176,
+      "primitives": 3,
+      "meshNodes": 3,
+      "imageCount": 2,
+      "embeddedBytes": 128693,
+      "path": "nine-doors/assets/12_temple_panels-lod1.glb"
+    },
+    {
+      "bytes": 1326148,
+      "uniqueMeshTriangles": 24612,
+      "primitives": 18,
+      "meshNodes": 18,
+      "imageCount": 6,
+      "embeddedBytes": 190614,
+      "path": "nine-market/modules/WM01_tiered_aquarium_rack.glb"
+    },
+    {
+      "bytes": 695924,
+      "uniqueMeshTriangles": 12524,
+      "primitives": 12,
+      "meshNodes": 12,
+      "imageCount": 3,
+      "embeddedBytes": 141704,
+      "path": "nine-market/modules/WM01_tiered_aquarium_rack__part01.glb"
+    },
+    {
+      "bytes": 630576,
+      "uniqueMeshTriangles": 12088,
+      "primitives": 6,
+      "meshNodes": 6,
+      "imageCount": 3,
+      "embeddedBytes": 48910,
+      "path": "nine-market/modules/WM01_tiered_aquarium_rack__part02.glb"
+    },
+    {
+      "bytes": 676112,
+      "uniqueMeshTriangles": 11908,
+      "primitives": 15,
+      "meshNodes": 15,
+      "imageCount": 5,
+      "embeddedBytes": 127059,
+      "path": "nine-market/modules/WM02_low_fish_display.glb"
+    },
+    {
+      "bytes": 490200,
+      "uniqueMeshTriangles": 8296,
+      "primitives": 12,
+      "meshNodes": 12,
+      "imageCount": 5,
+      "embeddedBytes": 174176,
+      "path": "nine-market/modules/WM03_recirculation_pump_manifold.glb"
+    },
+    {
+      "bytes": 694492,
+      "uniqueMeshTriangles": 11438,
+      "primitives": 13,
+      "meshNodes": 13,
+      "imageCount": 6,
+      "embeddedBytes": 175593,
+      "path": "nine-market/modules/WM04_fishmonger_counter_scale.glb"
+    },
+    {
+      "bytes": 296424,
+      "uniqueMeshTriangles": 3996,
+      "primitives": 1,
+      "meshNodes": 1,
+      "imageCount": 1,
+      "embeddedBytes": 15149,
+      "path": "nine-market/modules/WM05_crate_00.glb"
+    },
+    {
+      "bytes": 281092,
+      "uniqueMeshTriangles": 3996,
+      "primitives": 1,
+      "meshNodes": 1,
+      "imageCount": 0,
+      "embeddedBytes": 0,
+      "path": "nine-market/modules/WM05_crate_01.glb"
+    },
+    {
+      "bytes": 296420,
+      "uniqueMeshTriangles": 3996,
+      "primitives": 1,
+      "meshNodes": 1,
+      "imageCount": 1,
+      "embeddedBytes": 15149,
+      "path": "nine-market/modules/WM05_crate_02.glb"
+    },
+    {
+      "bytes": 444248,
+      "uniqueMeshTriangles": 4366,
+      "primitives": 7,
+      "meshNodes": 7,
+      "imageCount": 5,
+      "embeddedBytes": 168871,
+      "path": "nine-market/modules/WM06_overhead_canvas_and_sign.glb"
+    },
+    {
+      "bytes": 312532,
+      "uniqueMeshTriangles": 3480,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 4,
+      "embeddedBytes": 148315,
+      "path": "nine-rooftop-garden/modules-LOD1/RG01_concrete_shrub_terrace_planter.glb"
+    },
+    {
+      "bytes": 342912,
+      "uniqueMeshTriangles": 6240,
+      "primitives": 6,
+      "meshNodes": 6,
+      "imageCount": 3,
+      "embeddedBytes": 129050,
+      "path": "nine-rooftop-garden/modules-LOD1/RG02_terracotta_fern_and_succulent.glb"
+    },
+    {
+      "bytes": 272212,
+      "uniqueMeshTriangles": 3096,
+      "primitives": 4,
+      "meshNodes": 4,
+      "imageCount": 4,
+      "embeddedBytes": 147933,
+      "path": "nine-rooftop-garden/modules-LOD1/RG03_rooftop_small_tree.glb"
+    },
+    {
+      "bytes": 366268,
+      "uniqueMeshTriangles": 3490,
+      "primitives": 6,
+      "meshNodes": 6,
+      "imageCount": 4,
+      "embeddedBytes": 172204,
+      "path": "nine-rooftop-garden/modules-LOD1/RG04_raised_herb_box.glb"
+    },
+    {
+      "bytes": 372388,
+      "uniqueMeshTriangles": 3856,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 4,
+      "embeddedBytes": 147009,
+      "path": "nine-rooftop-garden/modules-LOD1/RG05_climbing_vine_trellis.glb"
+    },
+    {
+      "bytes": 369980,
+      "uniqueMeshTriangles": 4568,
+      "primitives": 6,
+      "meshNodes": 6,
+      "imageCount": 4,
+      "embeddedBytes": 142206,
+      "path": "nine-rooftop-garden/modules-LOD1/RG06_balcony_rail_planters.glb"
+    },
+    {
+      "bytes": 183840,
+      "uniqueMeshTriangles": 1968,
+      "primitives": 4,
+      "meshNodes": 4,
+      "imageCount": 3,
+      "embeddedBytes": 53264,
+      "path": "nine-rooftop-garden/modules-LOD1/RG07_garden_bench.glb"
+    },
+    {
+      "bytes": 137604,
+      "uniqueMeshTriangles": 1656,
+      "primitives": 2,
+      "meshNodes": 2,
+      "imageCount": 2,
+      "embeddedBytes": 39966,
+      "path": "nine-rooftop-garden/modules-LOD1/RG08_pebble_and_stepping_path.glb"
+    },
+    {
+      "bytes": 106600,
+      "uniqueMeshTriangles": 1584,
+      "primitives": 4,
+      "meshNodes": 4,
+      "imageCount": 2,
+      "embeddedBytes": 40071,
+      "path": "nine-rooftop-garden/modules-LOD1/RG09_watering_can_and_tools.glb"
+    },
+    {
+      "bytes": 316312,
+      "uniqueMeshTriangles": 3982,
+      "primitives": 8,
+      "meshNodes": 8,
+      "imageCount": 6,
+      "embeddedBytes": 153816,
+      "path": "nine-rooftop-garden/modules-LOD1/RG10_protective_shade_canopy.glb"
+    },
+    {
+      "bytes": 237104,
+      "uniqueMeshTriangles": 2216,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 3,
+      "embeddedBytes": 129050,
+      "path": "nine-rooftop-garden/modules-LOD1/RG11_compact_ornamental_planter_set.glb"
+    },
+    {
+      "bytes": 529560,
+      "uniqueMeshTriangles": 7402,
+      "primitives": 10,
+      "meshNodes": 10,
+      "imageCount": 6,
+      "embeddedBytes": 143537,
+      "path": "nine-shelters/modules/SH01_curved_glass_bus_shelter.glb"
+    },
+    {
+      "bytes": 241800,
+      "uniqueMeshTriangles": 2044,
+      "primitives": 7,
+      "meshNodes": 7,
+      "imageCount": 5,
+      "embeddedBytes": 131370,
+      "path": "nine-shelters/modules/SH02_wall_cantilever_waiting_awning.glb"
+    },
+    {
+      "bytes": 490232,
+      "uniqueMeshTriangles": 9868,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 3,
+      "embeddedBytes": 50167,
+      "path": "nine-shelters/modules/SH03_industrial_rain_walkway.glb"
+    },
+    {
+      "bytes": 392128,
+      "uniqueMeshTriangles": 4394,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 4,
+      "embeddedBytes": 110959,
+      "path": "nine-shelters/modules/SH04_wooden_shade_pergola.glb"
+    },
+    {
+      "bytes": 230344,
+      "uniqueMeshTriangles": 6360,
+      "primitives": 3,
+      "meshNodes": 3,
+      "imageCount": 3,
+      "embeddedBytes": 52499,
+      "path": "nine-shelters/modules/SH05_perforated_metal_bench.glb"
+    },
+    {
+      "bytes": 331468,
+      "uniqueMeshTriangles": 742,
+      "primitives": 8,
+      "meshNodes": 8,
+      "imageCount": 6,
+      "embeddedBytes": 274674,
+      "path": "nine-shelters/modules/SH06_route_pole_timetable.glb"
+    },
+    {
+      "bytes": 479012,
+      "uniqueMeshTriangles": 1592,
+      "primitives": 10,
+      "meshNodes": 10,
+      "imageCount": 9,
+      "embeddedBytes": 376640,
+      "path": "nine-shelters/modules/SH07_community_notice_board.glb"
+    },
+    {
+      "bytes": 154996,
+      "uniqueMeshTriangles": 2140,
+      "primitives": 6,
+      "meshNodes": 6,
+      "imageCount": 4,
+      "embeddedBytes": 67476,
+      "path": "nine-shelters/modules/SH08_octagonal_umbrella_waiting_spot.glb"
+    },
+    {
+      "bytes": 177144,
+      "uniqueMeshTriangles": 1938,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 3,
+      "embeddedBytes": 99872,
+      "path": "nine-signage/assets/01_noodle_fascia-lod0.glb"
+    },
+    {
+      "bytes": 133668,
+      "uniqueMeshTriangles": 558,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 3,
+      "embeddedBytes": 99872,
+      "path": "nine-signage/assets/01_noodle_fascia-lod1.glb"
+    },
+    {
+      "bytes": 259864,
+      "uniqueMeshTriangles": 5532,
+      "primitives": 4,
+      "meshNodes": 4,
+      "imageCount": 2,
+      "embeddedBytes": 83685,
+      "path": "nine-signage/assets/02_tea_medallion-lod0.glb"
+    },
+    {
+      "bytes": 135812,
+      "uniqueMeshTriangles": 1232,
+      "primitives": 4,
+      "meshNodes": 4,
+      "imageCount": 2,
+      "embeddedBytes": 83685,
+      "path": "nine-signage/assets/02_tea_medallion-lod1.glb"
+    },
+    {
+      "bytes": 205408,
+      "uniqueMeshTriangles": 3590,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 3,
+      "embeddedBytes": 91266,
+      "path": "nine-signage/assets/03_fish_silhouette-lod0.glb"
+    },
+    {
+      "bytes": 141936,
+      "uniqueMeshTriangles": 1206,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 3,
+      "embeddedBytes": 91266,
+      "path": "nine-signage/assets/03_fish_silhouette-lod1.glb"
+    },
+    {
+      "bytes": 213840,
+      "uniqueMeshTriangles": 4204,
+      "primitives": 4,
+      "meshNodes": 4,
+      "imageCount": 2,
+      "embeddedBytes": 69909,
+      "path": "nine-signage/assets/04_pawn_vertical-lod0.glb"
+    },
+    {
+      "bytes": 127416,
+      "uniqueMeshTriangles": 1228,
+      "primitives": 4,
+      "meshNodes": 4,
+      "imageCount": 2,
+      "embeddedBytes": 69909,
+      "path": "nine-signage/assets/04_pawn_vertical-lod1.glb"
+    },
+    {
+      "bytes": 255560,
+      "uniqueMeshTriangles": 4594,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 3,
+      "embeddedBytes": 78493,
+      "path": "nine-signage/assets/05_restaurant_box_lantern-lod0.glb"
+    },
+    {
+      "bytes": 149984,
+      "uniqueMeshTriangles": 1350,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 3,
+      "embeddedBytes": 78493,
+      "path": "nine-signage/assets/05_restaurant_box_lantern-lod1.glb"
+    },
+    {
+      "bytes": 173020,
+      "uniqueMeshTriangles": 2542,
+      "primitives": 4,
+      "meshNodes": 4,
+      "imageCount": 2,
+      "embeddedBytes": 76737,
+      "path": "nine-signage/assets/06_tailor_timber-lod0.glb"
+    },
+    {
+      "bytes": 103472,
+      "uniqueMeshTriangles": 506,
+      "primitives": 4,
+      "meshNodes": 4,
+      "imageCount": 2,
+      "embeddedBytes": 76737,
+      "path": "nine-signage/assets/06_tailor_timber-lod1.glb"
+    },
+    {
+      "bytes": 186232,
+      "uniqueMeshTriangles": 3280,
+      "primitives": 4,
+      "meshNodes": 4,
+      "imageCount": 2,
+      "embeddedBytes": 67535,
+      "path": "nine-signage/assets/07_pharmacy_capsule-lod0.glb"
+    },
+    {
+      "bytes": 113096,
+      "uniqueMeshTriangles": 1036,
+      "primitives": 3,
+      "meshNodes": 3,
+      "imageCount": 2,
+      "embeddedBytes": 67535,
+      "path": "nine-signage/assets/07_pharmacy_capsule-lod1.glb"
+    },
+    {
+      "bytes": 183676,
+      "uniqueMeshTriangles": 1954,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 3,
+      "embeddedBytes": 99261,
+      "path": "nine-signage/assets/08_laundry_neon-lod0.glb"
+    },
+    {
+      "bytes": 125832,
+      "uniqueMeshTriangles": 534,
+      "primitives": 4,
+      "meshNodes": 4,
+      "imageCount": 3,
+      "embeddedBytes": 99261,
+      "path": "nine-signage/assets/08_laundry_neon-lod1.glb"
+    },
+    {
+      "bytes": 222168,
+      "uniqueMeshTriangles": 3292,
+      "primitives": 6,
+      "meshNodes": 6,
+      "imageCount": 4,
+      "embeddedBytes": 85689,
+      "path": "nine-signage/assets/09_clinic_lightbox-lod0.glb"
+    },
+    {
+      "bytes": 138064,
+      "uniqueMeshTriangles": 1028,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 4,
+      "embeddedBytes": 85689,
+      "path": "nine-signage/assets/09_clinic_lightbox-lod1.glb"
+    },
+    {
+      "bytes": 262224,
+      "uniqueMeshTriangles": 6010,
+      "primitives": 8,
+      "meshNodes": 8,
+      "imageCount": 2,
+      "embeddedBytes": 57582,
+      "path": "nine-signage/assets/10_barber_pole-lod0.glb"
+    },
+    {
+      "bytes": 145924,
+      "uniqueMeshTriangles": 2298,
+      "primitives": 8,
+      "meshNodes": 8,
+      "imageCount": 2,
+      "embeddedBytes": 57582,
+      "path": "nine-signage/assets/10_barber_pole-lod1.glb"
+    },
+    {
+      "bytes": 380944,
+      "uniqueMeshTriangles": 8520,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 3,
+      "embeddedBytes": 95268,
+      "path": "nine-signage/assets/11_bike_wheel_sign-lod0.glb"
+    },
+    {
+      "bytes": 196444,
+      "uniqueMeshTriangles": 2384,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 3,
+      "embeddedBytes": 95268,
+      "path": "nine-signage/assets/11_bike_wheel_sign-lod1.glb"
+    },
+    {
+      "bytes": 182276,
+      "uniqueMeshTriangles": 3464,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 2,
+      "embeddedBytes": 58064,
+      "path": "nine-signage/assets/12_inn_oval_blade-lod0.glb"
+    },
+    {
+      "bytes": 106504,
+      "uniqueMeshTriangles": 1104,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 2,
+      "embeddedBytes": 58064,
+      "path": "nine-signage/assets/12_inn_oval_blade-lod1.glb"
+    },
+    {
+      "bytes": 131076,
+      "uniqueMeshTriangles": 3370,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 2,
+      "embeddedBytes": 30856,
+      "path": "nine-signage/assets/13_caged_bulkhead-lod0.glb"
+    },
+    {
+      "bytes": 89132,
+      "uniqueMeshTriangles": 1956,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 2,
+      "embeddedBytes": 30856,
+      "path": "nine-signage/assets/13_caged_bulkhead-lod1.glb"
+    },
+    {
+      "bytes": 76288,
+      "uniqueMeshTriangles": 2024,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 1,
+      "embeddedBytes": 15141,
+      "path": "nine-signage/assets/14_gooseneck_pendant-lod0.glb"
+    },
+    {
+      "bytes": 49748,
+      "uniqueMeshTriangles": 1112,
+      "primitives": 4,
+      "meshNodes": 4,
+      "imageCount": 1,
+      "embeddedBytes": 15141,
+      "path": "nine-signage/assets/14_gooseneck_pendant-lod1.glb"
+    },
+    {
+      "bytes": 415828,
+      "uniqueMeshTriangles": 14440,
+      "primitives": 4,
+      "meshNodes": 4,
+      "imageCount": 1,
+      "embeddedBytes": 15643,
+      "path": "nine-signage/assets/15_red_ribbed_lantern-lod0.glb"
+    },
+    {
+      "bytes": 113164,
+      "uniqueMeshTriangles": 3244,
+      "primitives": 4,
+      "meshNodes": 4,
+      "imageCount": 1,
+      "embeddedBytes": 15643,
+      "path": "nine-signage/assets/15_red_ribbed_lantern-lod1.glb"
+    },
+    {
+      "bytes": 296640,
+      "uniqueMeshTriangles": 6656,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 2,
+      "embeddedBytes": 44433,
+      "path": "nine-signage/assets/16_paper_box_lantern-lod0.glb"
+    },
+    {
+      "bytes": 173380,
+      "uniqueMeshTriangles": 2436,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 2,
+      "embeddedBytes": 44433,
+      "path": "nine-signage/assets/16_paper_box_lantern-lod1.glb"
+    },
+    {
+      "bytes": 212552,
+      "uniqueMeshTriangles": 5416,
+      "primitives": 4,
+      "meshNodes": 4,
+      "imageCount": 2,
+      "embeddedBytes": 30856,
+      "path": "nine-signage/assets/17_corrugated_window_shade-lod0.glb"
+    },
+    {
+      "bytes": 99460,
+      "uniqueMeshTriangles": 2040,
+      "primitives": 3,
+      "meshNodes": 3,
+      "imageCount": 2,
+      "embeddedBytes": 30856,
+      "path": "nine-signage/assets/17_corrugated_window_shade-lod1.glb"
+    },
+    {
+      "bytes": 248956,
+      "uniqueMeshTriangles": 6272,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 3,
+      "embeddedBytes": 47112,
+      "path": "nine-signage/assets/18_striped_fabric_awning-lod0.glb"
+    },
+    {
+      "bytes": 102880,
+      "uniqueMeshTriangles": 1688,
+      "primitives": 4,
+      "meshNodes": 4,
+      "imageCount": 3,
+      "embeddedBytes": 47112,
+      "path": "nine-signage/assets/18_striped_fabric_awning-lod1.glb"
+    },
+    {
+      "bytes": 415892,
+      "uniqueMeshTriangles": 3642,
+      "primitives": 12,
+      "meshNodes": 12,
+      "imageCount": 5,
+      "embeddedBytes": 150489,
+      "path": "nine-station/modules/ST01_ticket_booth.glb"
+    },
+    {
+      "bytes": 129252,
+      "uniqueMeshTriangles": 238,
+      "primitives": 4,
+      "meshNodes": 4,
+      "imageCount": 2,
+      "embeddedBytes": 110080,
+      "path": "nine-station/modules/ST02_station_wayfinding.glb"
+    },
+    {
+      "bytes": 257488,
+      "uniqueMeshTriangles": 1524,
+      "primitives": 6,
+      "meshNodes": 6,
+      "imageCount": 4,
+      "embeddedBytes": 197262,
+      "path": "nine-station/modules/ST03_overhead_platform_sign.glb"
+    },
+    {
+      "bytes": 194420,
+      "uniqueMeshTriangles": 3464,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 2,
+      "embeddedBytes": 33857,
+      "path": "nine-station/modules/ST04_three_seat_bench.glb"
+    },
+    {
+      "bytes": 827432,
+      "uniqueMeshTriangles": 13100,
+      "primitives": 18,
+      "meshNodes": 18,
+      "imageCount": 5,
+      "embeddedBytes": 177257,
+      "path": "nine-station/modules/ST05_drink_vending_cabinet.glb"
+    },
+    {
+      "bytes": 696696,
+      "uniqueMeshTriangles": 12314,
+      "primitives": 13,
+      "meshNodes": 13,
+      "imageCount": 4,
+      "embeddedBytes": 96542,
+      "path": "nine-station/modules/ST05_drink_vending_cabinet__part01.glb"
+    },
+    {
+      "bytes": 132012,
+      "uniqueMeshTriangles": 786,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 1,
+      "embeddedBytes": 80715,
+      "path": "nine-station/modules/ST05_drink_vending_cabinet__part02.glb"
+    },
+    {
+      "bytes": 184800,
+      "uniqueMeshTriangles": 1982,
+      "primitives": 9,
+      "meshNodes": 9,
+      "imageCount": 3,
+      "embeddedBytes": 80232,
+      "path": "nine-station/modules/ST06_card_reader_turnstile.glb"
+    },
+    {
+      "bytes": 389544,
+      "uniqueMeshTriangles": 4754,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 3,
+      "embeddedBytes": 119723,
+      "path": "nine-station/modules/ST07_tactile_platform_edge.glb"
+    },
+    {
+      "bytes": 464812,
+      "uniqueMeshTriangles": 8540,
+      "primitives": 3,
+      "meshNodes": 3,
+      "imageCount": 2,
+      "embeddedBytes": 33857,
+      "path": "nine-station/modules/ST08_platform_canopy_truss.glb"
+    },
+    {
+      "bytes": 191560,
+      "uniqueMeshTriangles": 2508,
+      "primitives": 6,
+      "meshNodes": 6,
+      "imageCount": 3,
+      "embeddedBytes": 49032,
+      "path": "nine-street-clutter/modules/CL01_upright_delivery_dolly.glb"
+    },
+    {
+      "bytes": 249340,
+      "uniqueMeshTriangles": 3172,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 3,
+      "embeddedBytes": 49032,
+      "path": "nine-street-clutter/modules/CL02_platform_delivery_cart.glb"
+    },
+    {
+      "bytes": 260640,
+      "uniqueMeshTriangles": 2976,
+      "primitives": 4,
+      "meshNodes": 4,
+      "imageCount": 2,
+      "embeddedBytes": 68580,
+      "path": "nine-street-clutter/modules/CL03_tied_delivery_parcels.glb"
+    },
+    {
+      "bytes": 247244,
+      "uniqueMeshTriangles": 4422,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 2,
+      "embeddedBytes": 69421,
+      "path": "nine-street-clutter/modules/CL04_water_jug_canister.glb"
+    },
+    {
+      "bytes": 179328,
+      "uniqueMeshTriangles": 1098,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 5,
+      "embeddedBytes": 110260,
+      "path": "nine-street-clutter/modules/CL05_wheeled_refuse_bin.glb"
+    },
+    {
+      "bytes": 200788,
+      "uniqueMeshTriangles": 4556,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 3,
+      "embeddedBytes": 47295,
+      "path": "nine-street-clutter/modules/CL06_pedal_bin_and_sacks.glb"
+    },
+    {
+      "bytes": 315804,
+      "uniqueMeshTriangles": 5372,
+      "primitives": 9,
+      "meshNodes": 9,
+      "imageCount": 4,
+      "embeddedBytes": 70837,
+      "path": "nine-street-clutter/modules/CL07_bucket_broom_mop.glb"
+    },
+    {
+      "bytes": 390516,
+      "uniqueMeshTriangles": 4616,
+      "primitives": 3,
+      "meshNodes": 3,
+      "imageCount": 2,
+      "embeddedBytes": 80602,
+      "path": "nine-street-clutter/modules/CL08_stacked_tied_newspapers.glb"
+    },
+    {
+      "bytes": 301288,
+      "uniqueMeshTriangles": 4228,
+      "primitives": 4,
+      "meshNodes": 4,
+      "imageCount": 2,
+      "embeddedBytes": 36445,
+      "path": "nine-street-clutter/modules/CL09_broken_tile_debris.glb"
+    },
+    {
+      "bytes": 295104,
+      "uniqueMeshTriangles": 5914,
+      "primitives": 6,
+      "meshNodes": 6,
+      "imageCount": 3,
+      "embeddedBytes": 92074,
+      "path": "nine-street-clutter/modules/CL10_wall_hose_reel.glb"
+    },
+    {
+      "bytes": 138712,
+      "uniqueMeshTriangles": 384,
+      "primitives": 4,
+      "meshNodes": 4,
+      "imageCount": 4,
+      "embeddedBytes": 112521,
+      "path": "nine-street-clutter/modules/CL11_foldable_wet_floor_sign.glb"
+    },
+    {
+      "bytes": 409436,
+      "uniqueMeshTriangles": 8044,
+      "primitives": 6,
+      "meshNodes": 6,
+      "imageCount": 3,
+      "embeddedBytes": 56579,
+      "path": "nine-tailor/modules-LOD1/TL01_antique_sewing_machine_table.glb"
+    },
+    {
+      "bytes": 489424,
+      "uniqueMeshTriangles": 5068,
+      "primitives": 9,
+      "meshNodes": 9,
+      "imageCount": 8,
+      "embeddedBytes": 246211,
+      "path": "nine-tailor/modules-LOD1/TL02_rolled_fabric_bolts.glb"
+    },
+    {
+      "bytes": 179660,
+      "uniqueMeshTriangles": 2972,
+      "primitives": 6,
+      "meshNodes": 6,
+      "imageCount": 4,
+      "embeddedBytes": 72253,
+      "path": "nine-tailor/modules-LOD1/TL03_neutral_dressmaker_form.glb"
+    },
+    {
+      "bytes": 405044,
+      "uniqueMeshTriangles": 6388,
+      "primitives": 8,
+      "meshNodes": 8,
+      "imageCount": 7,
+      "embeddedBytes": 200529,
+      "path": "nine-tailor/modules-LOD1/TL04_hanging_clothing_rack.glb"
+    },
+    {
+      "bytes": 354844,
+      "uniqueMeshTriangles": 2874,
+      "primitives": 10,
+      "meshNodes": 10,
+      "imageCount": 7,
+      "embeddedBytes": 184883,
+      "path": "nine-tailor/modules-LOD1/TL05_pattern_cutting_worktable.glb"
+    },
+    {
+      "bytes": 696752,
+      "uniqueMeshTriangles": 8128,
+      "primitives": 8,
+      "meshNodes": 8,
+      "imageCount": 8,
+      "embeddedBytes": 248343,
+      "path": "nine-tailor/modules-LOD1/TL06_folded_textile_shelving.glb"
+    },
+    {
+      "bytes": 367884,
+      "uniqueMeshTriangles": 786,
+      "primitives": 10,
+      "meshNodes": 10,
+      "imageCount": 9,
+      "embeddedBytes": 319285,
+      "path": "nine-tailor/modules-LOD1/TL07_tailor_sign_and_swatches.glb"
+    },
+    {
+      "bytes": 251228,
+      "uniqueMeshTriangles": 3496,
+      "primitives": 4,
+      "meshNodes": 4,
+      "imageCount": 4,
+      "embeddedBytes": 76472,
+      "path": "nine-tailor/modules-LOD1/TL08_woven_stool_and_foot_treadle.glb"
+    },
+    {
+      "bytes": 456396,
+      "uniqueMeshTriangles": 7288,
+      "primitives": 7,
+      "meshNodes": 7,
+      "imageCount": 7,
+      "embeddedBytes": 215083,
+      "path": "nine-tailor/modules-LOD1/TL09_mending_basket_and_thread.glb"
+    },
+    {
+      "bytes": 158096,
+      "uniqueMeshTriangles": 1180,
+      "primitives": 5,
+      "meshNodes": 5,
+      "imageCount": 4,
+      "embeddedBytes": 80747,
+      "path": "nine-tailor/modules-LOD1/TL10_pressing_board_and_iron.glb"
+    }
+  ],
+  "failures": []
+}
