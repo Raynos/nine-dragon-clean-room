@@ -4,7 +4,7 @@ import { Geo, S, V3, xform, type KitChunk, type Look } from './index';
 import { HATCH_REACH, shopApron, type Trade } from './street-plan';
 import { shopFit, type Trade as Stock } from './wares';
 import { HATCH, worktop } from './worktop';
-import { rng } from './rng';
+import { repairShop } from './signal-shop';
 
 const FIT: Record<Trade, { sign: string; stock: Stock | null; paint: number; cool?: boolean }> = {
   noodles: { sign: 'congee', stock: 'food', paint: 0xb52614 },
@@ -55,35 +55,6 @@ export function pendant(g: Geo, x: number, y: number, z: number, drop: number, c
     g.at(0, 0, 0, t).tube([V3(-0.102, 0.026, 0), V3(-0.1, -0.12, 0), V3(-0.06, -0.16, 0), V3(0.06, -0.16, 0), V3(0.1, -0.12, 0), V3(0.102, 0.026, 0)], 0.007, 4).pop();
   }
   g.pop();
-}
-
-function repairShop(g: Geo, w: number, d: number, light: boolean): void {
-  const r = rng(84);
-  const radio = (x: number, y: number, z: number, paint: number, size: number): void => {
-    g.at(x, y, z, r.range(-0.07, 0.07));
-    g.hex(paint).surf(S.paintedMetal).post(size, size * 0.6, size * 0.48);
-    g.hex(0x202324).surf(S.rubber).box(size * 0.88, size * 0.47, 0.025, 0, size * 0.3, size * 0.24);
-    g.hex(0x746d5e).surf(S.bareMetal).cyl(size * 0.18, size * 0.17, 0.035, 12, -size * 0.209, size * 0.3, size * 0.24, 'z');
-    g.color(0.18, 0.8, 0.7).surf(S.emissive).box(size * 0.36, 0.037, 0.02, size * 0.22, size * 0.41, size * 0.26);
-    for (const i of [0.11, 0.29]) g.hex(0xceb894).surf(S.bareMetal).cyl(size * 0.05, size * 0.055, 0.07, 6, i * size, size * 0.19, size * 0.22, 'z');
-    if (!light) for (let i = -2; i <= 2; i++) g.hex(0x252728).box(0.011, size * 0.3, 0.015, size * (-0.209 + 0.052 * i), size * 0.3, size * 0.24 + 0.034);
-    g.pop();
-  };
-  for (const h of [0.87, 1.54, 2.21]) {
-    g.hex(0x815b37).surf(S.timber).box(w - 0.3, 0.05, 0.62, 0, h - 0.02, -d + 0.52);
-    for (let x = -w / 2 + 0.56; x < w / 2 - 0.52; x += 0.79) {
-      if (r.chance(0.2)) continue;
-      radio(x, h + 0.008, -d + 0.54, r.pick([0x674937, 0xbcb89f, 0x31554f, 0x75524b]), r.range(0.52, 0.73));
-    }
-  }
-  radio(-1.56, 0.94, -0.32, 0x784134, 0.78);
-  radio(0.14, 0.94, -0.42, 0xb28957, 0.62);
-  g.hex(0x494237).surf(S.bareMetal).tube([V3(0.33, 1.29, -0.5), V3(0.52, 1.84, -0.5)], 0.012, 4);
-  for (let i = 0; i < 3; i++) {
-    const x = -2.4 + i * 0.83;
-    g.hex(i === 1 ? 0xae3825 : 0x242525).surf(S.rubber);
-    g.tube([V3(x, 3.3, -1.2), V3(x, 2.52, -1.2), V3(x + 0.2, 2.33, -1.1), V3(x + 0.47, 2.44, -1.15), V3(x + 0.52, 3.3, -1.2)], 0.019, 5);
-  }
 }
 
 /** Bamboo steamers, a striped ceramic bowl and a fan of chopsticks. */

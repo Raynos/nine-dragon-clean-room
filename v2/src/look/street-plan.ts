@@ -62,7 +62,7 @@ export function stairFlight(s: StreetStair) {
 }
 export interface StreetBox extends BoxCol {
   shade: Shade;
-  kind: 'wall' | 'shop' | 'deck' | 'stair' | 'rail' | 'soffit' | 'counter' | 'stock';
+  kind: 'wall' | 'shop' | 'deck' | 'stair' | 'rail' | 'soffit' | 'counter' | 'stock' | 'gate';
 }
 export interface StreetPlan {
   boxes: StreetBox[];
@@ -158,6 +158,9 @@ function road(): StreetPlan {
   hook('laundry', -103.9, 3.5, -30.89, -103.9, -31.9);
   hook('radio', -95.6, 3.5, -26.16, -95.6, -25.0);
   hook('crossing', -89.61, 6.5, -28.82, -88.45, -28.82);
+  // The west landing is a closed goods cage. Behind it is a drop to
+  // the lower flats. Leave the rest of the street open to the east.
+  box('gate','metal',STREET.start-.181,STREET.start+.019,0,5.55,STREET.left,STREET.right);
   return { boxes, stairs, shops, anchors };
 }
 

@@ -10,6 +10,8 @@ import { freight } from './street-freight';
 import { streetSteel } from './street-steel';
 import { streetFronts } from './street-fronts';
 import { streetShop } from './street-shops';
+import { playback } from './signal-shop';
+import { deliveryGate } from './loading-gate';
 
 export interface StreetScene {
   group: THREE.Group;
@@ -25,6 +27,10 @@ export function dressStreet(look: Look, chunk: KitChunk, y: number): StreetScene
   for (const b of COVERED_ROAD.boxes) {
     const { x, z, hx, hy, hz, kind } = b;
     if (kind === 'stair' || kind === 'rail') continue;
+    if (kind === 'gate') {
+      deliveryGate(g,look,chunk,y,b);
+      continue;
+    }
     if (kind === 'counter') {
       g.at(x, b.y, z); counter(g, hx, hy, hz, Math.abs(x * 0.537) % 1); g.pop();
       continue;
@@ -42,7 +48,8 @@ export function dressStreet(look: Look, chunk: KitChunk, y: number): StreetScene
   for (const shop of COVERED_ROAD.shops) streetShop(look, chunk, {
     ...shop, counterX: (shop.counter.x - shop.x) * shop.out, counterZ: (shop.counter.z - shop.wall) * shop.out,
   }, y, detail, cloth);
-  const update = freight(look, chunk, g, detail, y, group);
+  const run = freight(look, chunk, g, detail, y, group), tape = playback(look,group);
+  const update = (t:number) => {run(t);tape(t);};
   update(0);
   chunk.addGeo(g, floors);
   chunk.addGeo(detail, floors, 0.32, [1, 1, 1], 'kit', true);
