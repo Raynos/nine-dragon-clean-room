@@ -36,6 +36,7 @@ export function cutPlace(geo: PlaceGeo): Map<CellId, CellData> {
 export class Place {
   readonly anchors = new AnchorIndex();
   private updrafts = new Map<CellId, readonly Updraft[]>();
+  private readonly localDrafts = new Map<string, Updraft>();
 
   constructor(readonly phys: Physics, geo?: PlaceGeo) {
     if (!geo) return;
@@ -56,7 +57,13 @@ export class Place {
 
   /** how fast the air rises here (m/s), 0 in still air */
   updraft(p: Vec): number { return this.rising(p)?.lift ?? 0; }
+  /** A small authored mechanism can start or stop its own column without changing streamed cells. */
+  setDraft(id: string, air: Updraft | null): void {
+    if (air) this.localDrafts.set(id, air);
+    else this.localDrafts.delete(id);
+  }
   rising(p: Vec): Updraft | null {
+    for (const u of this.localDrafts.values()) if (p.y >= u.y0 && p.y <= u.y1 && Math.hypot(p.x - u.x, p.z - u.z) <= u.r) return u;
     for (const u of this.updrafts.get(cellOf(p.x, p.y, p.z)) ?? []) if (p.y >= u.y0 && p.y <= u.y1 && Math.hypot(p.x - u.x, p.z - u.z) <= u.r) return u;
     return null;
   }
