@@ -44,7 +44,7 @@ export class SpringCamera {
   private lift = 0;
   /** A shot someone asks for on top of where the player points it (combat/framing.ts): a tilt (rad), the boom
    *  let out by this factor (and this much faster than it eases out on foot), the look point raised (m). The player's own yaw and pitch stay as they are. */
-  readonly shot = { tilt: 0, boom: 1, rise: 0, haste: 1 };
+  readonly shot = { tilt: 0, boom: 1, rise: 0, haste: 1, side: 0 };
   /** the corners of the way the arm took: over the feet, then out at the shoulder */
   readonly hub: Vec = { x: 0, y: 0, z: 0 };
   readonly shoulder: Vec = { x: 0, y: 0, z: 0 };
@@ -107,7 +107,7 @@ export class SpringCamera {
     const tall = aspect < 1, pivot = this.pivot(tall, rise), cp = Math.cos(pitch), boom = this.boomAt(pitch, tall);
     out.x = feet.x; out.y = feet.y + Math.min(NECK, pivot); out.z = feet.z;
     out.y += this.sweep(out, 0, 1, 0, pivot - NECK, UNDER);
-    const rx = Math.cos(yaw), rz = -Math.sin(yaw), side = this.sweep(out, rx, 0, rz, tall ? M.shoulderTall : M.shoulderWide);
+    const rx = Math.cos(yaw), rz = -Math.sin(yaw), side = this.sweep(out, rx, 0, rz, (tall ? M.shoulderTall : M.shoulderWide) + this.shot.side);
     out.x += rx * side; out.z += rz * side;
     const bx = Math.sin(yaw) * cp, by = -Math.sin(pitch), bz = Math.cos(yaw) * cp, free = this.sweep(out, bx, by, bz, boom);
     out.x += bx * free; out.y += by * free; out.z += bz * free;
@@ -184,7 +184,7 @@ export class SpringCamera {
     e.x = feet.x; e.y = feet.y + Math.min(NECK, pivot); e.z = feet.z;
     e.y += this.sweep(e, 0, 1, 0, pivot - NECK, UNDER);
     Object.assign(this.hub, e);
-    const side = this.sweep(e, rx, 0, rz, tall ? M.shoulderTall : M.shoulderWide);
+    const side = this.sweep(e, rx, 0, rz, (tall ? M.shoulderTall : M.shoulderWide) + this.shot.side);
     this.side = Math.min(side, damp(this.side, side, M.boomOut, dt));
     e.x += rx * this.side; e.z += rz * this.side;
     Object.assign(this.shoulder, e);

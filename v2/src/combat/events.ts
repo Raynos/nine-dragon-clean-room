@@ -1,4 +1,5 @@
 // What a fight tells the rest of the game: sound, captions, screen shake, quests and the tests listen here.
+import type { BossCue } from './boss';
 import type { Vec } from '../core/hook';
 import type { Foe } from '../foes/foe';
 import type { Attack } from '../foes/data';
@@ -81,4 +82,6 @@ export type FightEvent =
   | { type: 'arc'; from: Vec; to: Vec }
   | { type: 'yank'; foe: Foe }
   | { type: 'reel'; foe: Foe }
+  /** somebody with a name (combat/boss.ts) */
+  | { type: 'boss'; what: BossCue; at: Vec; foe: Foe }
   | { type: 'drop_strike'; at: Vec; height: number; hits: number };

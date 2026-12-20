@@ -13,6 +13,7 @@ import { linesAhead } from '../audio/voices/ahead';
 import { LINES, type LineId } from '../audio/voices/lines';
 import { fetchPlan, heldPlan } from '../city/held';
 import { AimHelp } from '../combat/aim';
+import { BossView } from '../combat/boss-view';
 import { feel } from '../combat/feel';
 import { Framing } from '../combat/framing';
 import { TalkCam } from './talk-cam';
@@ -122,6 +123,7 @@ export class Play {
   private readonly aim: AimHelp;
   private readonly kit: Kit;
   private readonly fightView: FightView;
+  private readonly bossView: BossView;
   private readonly fightHud: ArenaHud;
   private readonly folk: FolkView;
   private readonly lift: LiftView;
@@ -170,6 +172,7 @@ export class Play {
     s.sound.fight(fight);
     this.voices();
     feel(fight, cam);
+    this.bossView = new BossView(scene, camera, fight, cam);
     this.game.on((e) => {
       if (e.type === 'coins') this.hud.coin();
       if (e.type === 'startle') s.town?.notice(e.at, e.secs);
@@ -221,9 +224,9 @@ export class Play {
   private dt = 0;
   private k = 0;
   /** what the picture is taken through, after everything that moves the play camera */
-  eye(dt: number, aspect: number, k: number): SceneLens { this.dt = dt; this.k = this.game.moments.k = k; const lens = (this.seen = this.scenes.lens(dt, aspect, k)), { feet, eyes } = this.looked;
+  eye(dt: number, aspect: number, k: number): SceneLens { this.dt = dt; this.k = this.game.moments.k = k; const own = this.scenes.lens(dt, aspect, k), lens = (this.seen = this.bossView.lens(dt, aspect) ?? own), { feet, eyes } = this.looked;
     // whoever stands before the hero, or before the one who speaks to them, gives way; a foe not altogether
-    clearWay(lens.eye, this.game.framed ? lens.eye : eyes ?? { x: feet.x, y: feet.y + 1.15, z: feet.z }, this.game.fight.fighting ? 0.45 : 0);
+    clearWay(lens.eye, this.game.framed || this.game.fight.boss.holds ? lens.eye : eyes ?? { x: feet.x, y: feet.y + 1.15, z: feet.z }, this.game.fight.fighting ? 0.45 : 0);
     return lens;
   }
   private readonly looked: { feet: Vec; eyes: Vec | null } = { feet: { x: 0, y: 0, z: 0 }, eyes: null };
@@ -317,6 +320,7 @@ export class Play {
     this.rumble();
     setWet(this.s.sound.wet);
     this.fightView.draw(this.game.fight.slowed(dt), cam);
+    this.bossView.draw(this.paused ? 0 : this.game.fight.slowed(dt));
     this.lift.draw(this.game.time);
     this.folk.draw(cam.eye, this.s.hero);
     this.grow.draw(this.paused ? 0 : dt, this.s.hero.pos);

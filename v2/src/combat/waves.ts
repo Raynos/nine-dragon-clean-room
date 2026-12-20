@@ -3,6 +3,7 @@
 import { M } from '../metrics';
 import type { Vec } from '../core/hook';
 import { KINDS, type KindId } from '../foes/data';
+import { BOSSES } from './boss';
 import type { Fight } from './fight';
 
 export interface WaveSet { id: string; name: string; waves: readonly (readonly KindId[])[] }
@@ -33,7 +34,7 @@ export class Waves {
   /** from the first wave again, whatever is going on; another set when named */
   restart(id?: string): void {
     this.set = WAVE_SETS.find((s) => s.id === id) ?? this.set;
-    this.at = 0;
+    this.at = 0; this.fight.boss.forget();
     this.fight.revive(this.home);
     this.enter('breath');
   }
@@ -61,7 +62,7 @@ export class Waves {
     kinds.forEach((kind, i) => {
       const at = this.spot(h, yaw, (i - (kinds.length - 1) / 2) * 0.35, taken);
       taken.push(at);
-      f.spawn(kind, f.fighter.level, at, { facing: Math.atan2(h.x - at.x, h.z - at.z) }).wake();
+      f.spawn(kind, f.fighter.level, at, { facing: Math.atan2(h.x - at.x, h.z - at.z), boss: kinds.length === 1 && !!BOSSES[kind] }).wake();
     });
   }
   /** floor they can walk from, as near as can be to `off` radians round from the middle of the view */

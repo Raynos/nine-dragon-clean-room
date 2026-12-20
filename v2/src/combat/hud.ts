@@ -53,15 +53,20 @@ export class ArenaHud {
       if (e.type === 'tell') word(`${e.tell.foe.name}: ${e.tell.attack.name}`, 1.2);
       if (e.type === 'evade' && e.slip) word('Slipped');
       if (e.type === 'parry') this.number('Parried', e.at, 'crit');
-      if (e.type === 'broken') this.number('Broken', e.foe.chest, 'crit');
+      // (the body and its bar say so; the word only until it is known)
+      if (e.type === 'broken' && this.told < 3) { this.told++; this.number('Broken', e.foe.chest, 'crit'); this.quiet = e.foe; this.quietTo = fight.time + 0.3; }
       if (e.type === 'line_cut') word('Your line is cut');
       if (e.type === 'called') word('A friend comes');
       if (e.type === 'rise') word(`${e.foe.name} gets up`);
       if (e.type === 'hurt') this.hurtT = 0.4;
-      if (e.type === 'hit' && !(e.hit.blocked && e.hit.foe.broken)) this.number(e.hit.blocked && e.hit.amount === 0 ? 'ducked' : e.hit.blocked ? `${e.hit.amount} blocked` : `${e.hit.amount}`, e.hit.at, e.hit.crit || e.hit.behind || e.hit.weapon === 'drop' ? 'crit' : e.hit.blocked ? 'weak' : '');
+      if (e.type === 'hit' && !(e.hit.blocked && e.hit.foe.broken) && !(this.quiet === e.hit.foe && fight.time < this.quietTo)) this.number(e.hit.blocked && e.hit.amount === 0 ? 'ducked' : e.hit.blocked ? `${e.hit.amount} blocked` : `${e.hit.amount}`, e.hit.at, e.hit.crit || e.hit.behind || e.hit.weapon === 'drop' ? 'crit' : e.hit.blocked ? 'weak' : '');
       if (e.type === 'slipped') this.number('slipped', e.foe.chest, 'weak');
     });
   }
+  private told = 0;
+  /** whose numbers wait for the word over them */
+  private quiet: unknown = null;
+  private quietTo = 0;
   /** what is written for the weapon in hand: only when it changes */
   private armed = '';
   private number(text: string, at: THREE.Vector3Like, kind: string): void {

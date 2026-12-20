@@ -6,7 +6,7 @@ import { FOES, KINDS, type KindId } from './data';
 import type { Foe } from './foe';
 import type { Box3, Nav } from './nav';
 
-export interface DenFoe { kind: KindId; at: Vec; facing?: number; /** stays up here: a sniper, or one who drops */ perch?: boolean; rare?: boolean; /** the first time it comes running to its place from here */ from?: Vec }
+export interface DenFoe { kind: KindId; at: Vec; facing?: number; /** stays up here: a sniper, or one who drops */ perch?: boolean; rare?: boolean; /** he is somebody, with an entrance, a bar and an end (combat/boss.ts) */ boss?: boolean; /** the first time it comes running to its place from here */ from?: Vec }
 export interface Den {
   id: string; name: string; level: number;
   /** step into this and they come */
@@ -19,6 +19,8 @@ export interface Den {
   /** Sent by a quest: once cleared, cleared for good; they do not give a fight up; and what was done to them stays done when
    *  the hero goes away */
   once?: boolean;
+  /** where steam can come up through the floor: a boss may use it */
+  jets?: readonly Vec[];
   /** they come for the hero as soon as they are there, the first time */
   coming?: boolean;
 }
@@ -56,7 +58,7 @@ export class Dens {
       if (d.dead.has(n)) continue;
       const r = KINDS[x.kind].rare, { from } = x;
       x.from = undefined;
-      d.foes.push(this.fight.spawn(x.kind, d.den.level, from ?? x.at, { facing: x.facing, perch: x.perch, den: d.den.id, nav: d.den.nav, rare: x.rare ?? (!!r && this.fight.rng.chance(r.chance)) }));
+      d.foes.push(this.fight.spawn(x.kind, d.den.level, from ?? x.at, { facing: x.facing, perch: x.perch, den: d.den.id, nav: d.den.nav, boss: x.boss, rare: x.rare ?? (!!r && this.fight.rng.chance(r.chance)) }));
       { const f = d.foes[d.foes.length - 1]; f.place = n; f.hp = Math.max(1, Math.round(f.maxHp * (d.left.get(n) ?? 1))); }
       if (from) { const f = d.foes[d.foes.length - 1]; f.home = { ...x.at }; f.race = { to: x.at, lead }; lead += 3; }
     }
@@ -78,6 +80,7 @@ export class Dens {
   reset(): void { for (const d of this.live.values()) { for (const x of d.foes) if (!x.alive && x.place >= 0) { d.dead.add(x.place); d.deadAt = this.fight.time; } this.empty(d); d.left.clear(); } }
   /** sent here for a fight that has to be fought */
   keeps(id: string): boolean { return !!this.live.get(id)?.den.once; }
+  jets(id: string): readonly Vec[] { return this.live.get(id)?.den.jets ?? []; }
   /** inside some den's ground, or within `r` of it, while it is not cleared */
   inside(p: Vec, r = 0): boolean { for (const d of this.live.values()) if (!this.cleared(d.den.id) && outside(p, d.den.box) <= r) return true; return false; }
   /** its ground */

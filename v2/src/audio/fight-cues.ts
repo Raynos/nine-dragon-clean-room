@@ -1,5 +1,6 @@
 // What a fight sounds like: combat/events.ts in, engine.play out. Placeholder sounds, synthesised. The rule it keeps: every
 // telegraph is heard the moment it is shown, from where it will come, and no two at once are heard as one.
+import type { BossCue } from '../combat/boss';
 import type { Fight } from '../combat/fight';
 import type { Strike } from '../foes/data';
 import type { PlayOpts, SfxId, Vec3 } from './types';
@@ -10,6 +11,12 @@ export const WARNING = { arc: 'tell_arc', ring: 'tell_ring', shot: 'tell_shot', 
 const BLOW: Record<Strike, SfxId | null> = { arc: 'enemy_swing', ring: 'boss_slam', shot: 'enemy_shot', pull: 'ropedart_swing', leap: 'land_heavy', dash: 'enemy_swing', smoke: 'lantern_pop', mark: null, call: null };
 /** two of the same warning are this far apart (s); the engine drops a sound asked for twice within 0.03 s */
 const APART = 0.09;
+
+/** what is heard of a boss (combat/boss.ts): his cape, his landing, the glass, the steam */
+const BOSS: Record<BossCue, readonly [SfxId, PlayOpts]> = {
+  enter: ['umbrella_open', { pitch: 0.6, volume: 1.4 }], land: ['boss_slam', { volume: 1.3 }], cape: ['umbrella_open', { pitch: 0.75, volume: 1.4 }], glass: ['lightning_strike', { pitch: 1.5, volume: 0.9 }],
+  hiss: ['tell_smoke', { pitch: 1.3 }], blow: ['flame_burst', { pitch: 0.8, volume: 1.1 }], caught: ['crit', { pitch: 0.7, volume: 1.2 }], thrown: ['wind_rush', { volume: 1.1 }], over: ['gong', { volume: 1.2 }],
+};
 
 export interface Speaker { play(id: SfxId, opts?: PlayOpts): void }
 
@@ -46,6 +53,7 @@ export function fightCues(fight: Fight, out: Speaker): void {
       case 'parry': at('parry', e.at, { volume: e.near ? 1.3 : 0.8, pitch: e.near ? 1 : 1.3 }); break;
       case 'finish': at('boss_slam', e.foe.chest, { pitch: 1.25 }); break;
       case 'hurt': at('hurt'); break;
+      case 'boss': { const [id, o] = BOSS[e.what]; at(id, e.at, o); break; }
       case 'hero_down': at('death'); break;
       case 'evade': if (e.slip) at('wind_rush', undefined, { volume: 0.5 }); break;
       // ---- the hero

@@ -248,6 +248,9 @@ export class Mover {
     this.vel.y = speed; this.grounded = false; this.coyote = 0; this.jumpCut = cut; this.jumps++;
   }
 
+  /** thrown up off the floor by something under it: no jump of theirs, and the fall is theirs to use */
+  toss(speed: number): boolean { if (this.st !== 'move') return false; this.vel.y = speed; this.grounded = false; this.coyote = 0; this.jumpCut = false; return true; }
+
   private tickDodge(c: Controls, wl: number): void {
     const t = this.stT / M.dodgeTime, sp = M.dodgeSpeed * (1 - t * t * 0.7);
     this.vel.x = this.dodgeX * sp; this.vel.z = this.dodgeZ * sp;

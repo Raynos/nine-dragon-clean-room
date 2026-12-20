@@ -4,6 +4,7 @@
 import type { Fight } from '../combat/fight';
 import { RULES } from '../combat/data';
 import { foeHp, restScale } from '../combat/balance';
+import { BOSSES, type BossPlan } from '../combat/boss';
 import type { Cause, Tell } from '../combat/events';
 import type { Vec } from '../core/hook';
 import { G_ENEMY, G_PLATFORM, G_WORLD, groups, type Capsule } from '../core/physics';
@@ -72,6 +73,12 @@ export class Foe {
   readonly cap: Capsule;
 
   private readonly dmg: number;
+  /** what it can do, and how fast it is: its kind's, until a boss changes */
+  private attacks: readonly Attack[];
+  private speed: number;
+  /** no blow takes it under this, until a boss has had his turn */
+  private least = 0;
+  private heldT = 0;
   private cds = new Map<string, number>();
   private poise = 0;
   private steady = 0;
@@ -85,7 +92,7 @@ export class Foe {
   private thrown = false;
   /** the last blow it took: when, which way it went, and whether it was a hard one. The body tips with it */
   struck: { at: number; x: number; z: number; hard: boolean } | null = null;
-  get rank(): Rank { return this.rare ? 'rare' : this.kind.elite ? 'elite' : 'common'; }
+  get rank(): Rank { return this.boss ? 'boss' : this.rare ? 'rare' : this.kind.elite ? 'elite' : 'common'; }
   private get most(): number { return this.kind.poise * FOES.strain[this.rank]; }
   /** that bar, 0 to 1; while it is broken, what is left of that */
   get stagger(): number { return this.st === 'broken' ? Math.max(0, 1 - this.stT / this.stunFor) : this.sound > 0 ? 0 : Math.min(1, this.strain / this.most); }
@@ -132,13 +139,15 @@ export class Foe {
   private want = { x: 0, z: 0, speed: 0 };
   private readonly out: Vec = { x: 0, y: 0, z: 0 };
 
-  constructor(readonly fight: Fight, readonly id: number, kind: KindId, readonly level: number, at: Vec, o: { facing?: number; perch?: boolean; rare?: boolean; den?: string; nav?: Nav } = {}) {
+  constructor(readonly fight: Fight, readonly id: number, kind: KindId, readonly level: number, at: Vec, o: { facing?: number; perch?: boolean; rare?: boolean; den?: string; nav?: Nav; /** he is somebody: combat/boss.ts */ boss?: boolean } = {}) {
     this.kind = KINDS[kind];
     const r = o.rare ? this.kind.rare : undefined;
+    this.boss = o.boss ? BOSSES[kind] ?? null : null;
+    this.attacks = this.kind.attacks; this.speed = this.kind.speed;
     this.rare = !!r;
     this.name = r?.name ?? this.kind.name;
-    this.maxHp = this.hp = Math.round(foeHp(level) * (r?.hp ?? 1) * this.kind.hp);
-    this.dmg = r?.dmg ?? 1;
+    this.maxHp = this.hp = Math.round(foeHp(level) * (r?.hp ?? 1) * (this.boss?.hp ?? 1) * this.kind.hp);
+    this.dmg = r?.dmg ?? this.boss?.dmg ?? 1;
     this.pos = { ...at };
     this.home = { ...at };
     this.facing = o.facing ?? 0;
@@ -150,6 +159,9 @@ export class Foe {
     this.strafe = fight.rng.sign();
     this.cap = fight.phys.capsule(at.x, at.y + BODY_C, at.z, M.bodyHalfHeight, M.bodyRadius, G_ENEMY, G_WORLD | G_PLATFORM);
   }
+  readonly boss: BossPlan | null;
+  /** which part of him this is, for his bar */
+  get phase(): { now: number; of: number } | null { const b = this.fight.boss; return this.boss && b.foe === this ? { now: b.part + 1, of: this.boss.parts.length } : null; }
   readonly den: string;
   /** which of its den it is; none: a friend who came */
   place = -1;
@@ -209,7 +221,7 @@ export class Foe {
     const off = d - 1.6, w = Math.hypot(off * 1.2, 0.7) || 1;
     this.steer((x * off * 1.2 - z * 0.7) / w, (z * off * 1.2 + x * 0.7) / w, Math.min(2, 0.9 + Math.abs(off)));
     if ((s.rest -= DT) > 0 || o.act || o.st !== 'idle' || Math.abs(off) > 0.5) return;
-    const a = this.kind.attacks[0], tell: Tell = { id: f.nextId(), foe: this, attack: a, t0: f.time, strikeAt: f.time + a.wind * 0.75, at: { ...this.pos }, yaw: this.facing, spot: null, to: null, locked: false, struck: false, cancelled: false, done: true, flying: 0 };
+    const a = this.attacks[0], tell: Tell = { id: f.nextId(), foe: this, attack: a, t0: f.time, strikeAt: f.time + a.wind * 0.75, at: { ...this.pos }, yaw: this.facing, spot: null, to: null, locked: false, struck: false, cancelled: false, done: true, flying: 0 };
     this.act = { a, tell, t: 0, hit: true, shots: 0, dir: { x: 0, y: 0, z: 0 }, dashed: 0, over: true, unseen: 0 };
     this.enter('attack');
   }
@@ -217,7 +229,7 @@ export class Foe {
   /** the hero could walk straight up to it */
   get walkable(): boolean { const h = this.fight.heroGround; return Math.abs(h.y - this.pos.y) < 1.5 && this.nav.lineClear(this.pos, h); }
   private back(): void { this.enter(this.perched ? 'perch' : this.awake ? 'fight' : 'idle'); }
-  private drop(): boolean { return this.perched && this.kind.attacks.some((a) => a.id === 'drop'); }
+  private drop(): boolean { return this.perched && this.attacks.some((a) => a.id === 'drop'); }
 
   wake(): void {
     if (this.awake || !this.open || this.rest > 0) return;
@@ -227,14 +239,35 @@ export class Foe {
     if (this.st === 'idle') this.enter('fight');
   }
   gone = false;
+  // ---- what a boss's fight asks of him
+  /** he stands, and does nothing */
+  hold(secs: number): void { this.heldT = secs; if (this.act) this.cancel(this.grounded ? 'fight' : 'air'); }
+  /** other blows, another pace, and a floor under his health */
+  change(attacks: readonly Attack[], speed: number, least: number): void {
+    this.attacks = attacks; this.speed = speed; this.least = least; this.cds.clear();
+    if (this.st === 'broken' || this.st === 'stagger' || this.st === 'down') this.mend();
+  }
+  /** down out of the air on to `at` */
+  dropIn(at: Vec, high: number): void {
+    this.home = { ...at }; Object.assign(this.pos, at, { y: at.y + high });
+    this.vel.x = this.vel.z = 0; this.vel.y = -2; this.grounded = false; this.peak = this.pos.y; this.thrown = false; this.perched = false;
+    this.fight.phys.teleport(this.cap, this.pos.x, this.pos.y + BODY_C, this.pos.z);
+    this.facing = Math.atan2(this.fight.hero.pos.x - at.x, this.fight.hero.pos.z - at.z);
+    this.cancel('air');
+  }
+  /** caught by something worse than a blade: he reels, and takes more for as long */
+  crack(secs: number): void { this.soft = this.kind.cracks?.takes ?? 1.3; this.softT = secs; this.reel(secs, true); }
+  private softT = 0;
   dispose(): void { this.gone = true; this.fight.phys.removeCapsule(this.cap); }
 
   // ---------------------------------------------------------------- one tick
   tick(): void {
     if (this.gone) return; // taken away by another foe's tick
     this.stT += DT;
+    if ((this.heldT -= DT) > 0 && this.st !== 'dead') { this.want.speed = 0; if (this.st === 'fight') this.turn(this.fight.hero.pos, FOES.turn); return this.move(); }
     for (const [k, v] of this.cds) this.cds.set(k, v - DT);
     this.poise = Math.max(0, this.poise - DT * FOES.poiseBack);
+    if (this.softT > 0 && (this.softT -= DT) <= 0) this.soft = 1;
     this.steady -= DT; this.rest -= DT; this.hookRest -= DT; this.slipT -= DT; this.slipRest -= DT;
     this.want.speed = 0;
     this.sound -= DT;
@@ -271,7 +304,7 @@ export class Foe {
     if (d < 3 && Math.abs(dy) < 1.5 && this.nav.lineClear(this.pos, f.heroGround)) { this.perched = false; return this.enter('fight'); }
     if (this.giveUp()) return;
     if (this.drop()) {
-      const a = this.kind.attacks.find((x) => x.id === 'drop')!;
+      const a = this.attacks.find((x) => x.id === 'drop')!;
       if (d <= a.from[1] && dy > 2 && dy < 10 && this.landing(a)) f.director.ask(this, a, this.windOf(a), f.time);
       // found out, or nobody coming: down on his own feet
       else if (f.time - this.hurtAt < 1 || this.stT > 14) { this.perched = false; this.enter('fight'); }
@@ -296,12 +329,12 @@ export class Foe {
     const keep = this.kind.keep + (asked || ranged ? 0 : this.fight.director.attackers >= FOES.slots ? 2 : 0.7);
     const inPlace = level || ranged ? sees : false;
     if (!inPlace || d > keep + 0.5) {
-      const found = this.follow(g, this.kind.speed * (d > keep + 2 || !inPlace ? 1 : 0.7));
+      const found = this.follow(g, this.speed * (d > keep + 2 || !inPlace ? 1 : 0.7));
       if (!found && sees && this.throws(g)) this.noWay = 0; // it can fight from here
     }
     else {
       this.way = null; this.noWay = 0;
-      if (d < keep - 1 && d > 0.01) this.steer((this.pos.x - g.x) / d, (this.pos.z - g.z) / d, this.kind.speed * 0.6);
+      if (d < keep - 1 && d > 0.01) this.steer((this.pos.x - g.x) / d, (this.pos.z - g.z) / d, this.speed * 0.6);
       else this.circle(g, d);
     }
   }
@@ -319,7 +352,7 @@ export class Foe {
     }
     if (d < 0.01) return;
     const x = (g.x - this.pos.x) / d, z = (g.z - this.pos.z) / d;
-    if (!this.steer(-z * this.strafe, x * this.strafe, this.kind.speed * (out ? 0.75 : 0.35))) this.strafe = -this.strafe;
+    if (!this.steer(-z * this.strafe, x * this.strafe, this.speed * (out ? 0.75 : 0.35))) this.strafe = -this.strafe;
   }
 
   /** off for a friend: to the den's back door, or the far end of wherever this is */
@@ -328,9 +361,9 @@ export class Foe {
     this.fleeT += DT;
     const near = flat(this.pos, to) < 1.2 && Math.abs(this.pos.y - to.y) < 1.5;
     if (near || this.fleeT > 7) {
-      const a = this.kind.attacks.find((x) => x.strike === 'call')!;
+      const a = this.attacks.find((x) => x.strike === 'call')!;
       f.director.ask(this, a, this.windOf(a), f.time);
-    } else if (!this.follow(to, this.kind.speed)) this.fleeT = 99;
+    } else if (!this.follow(to, this.speed)) this.fleeT = 99;
   }
 
   private tickHome(): void {
@@ -339,7 +372,7 @@ export class Foe {
     const keeps = f.dens.keeps(this.den);
     if (!keeps) this.hp = Math.min(this.maxHp, this.hp + this.maxHp * FOES.homeHeal * DT);
     const there = flat(this.pos, this.home) < 0.8 && Math.abs(this.pos.y - this.home.y) < 1.5;
-    const lostWay = !there && !this.follow(this.home, this.kind.speed * FOES.homeSpeed);
+    const lostWay = !there && !this.follow(this.home, this.speed * FOES.homeSpeed);
     // no way back on foot (it was pulled off a balcony): this is home now
     if (lostWay) this.home = { ...this.pos };
     if (!there && !lostWay && this.stT < 25) return;
@@ -361,6 +394,7 @@ export class Foe {
     const h = this.fight.hero.pos;
     // who was sent for this fight goes after the hero as far as it takes, and waits a while where no foot can follow;
     // nobody else turns round either while there are blows
+    if (this.boss) return false; // he does not go home
     const sent = this.fight.dens.keeps(this.den), fresh = this.fight.time - this.hurtAt < FOES.hot;
     const gone = h.y - this.pos.y > FOES.loseUp || Math.hypot(h.x - this.pos.x, h.y - this.pos.y, h.z - this.pos.z) > FOES.loseFar;
     // up on a perch it cannot come after anybody: out of its sight is gone, and a lookout with nobody left to tell goes quiet.
@@ -387,7 +421,7 @@ export class Foe {
   /** is the hero within a throw or a shot, whatever lies between on foot? */
   private throws(h: Vec, more = 0): boolean {
     const d = Math.hypot(h.x - this.pos.x, h.y - this.pos.y, h.z - this.pos.z);
-    return this.kind.attacks.some((a) => a.speed && a.strike !== 'dash' && d <= a.from[1] + more);
+    return this.attacks.some((a) => a.speed && a.strike !== 'dash' && d <= a.from[1] + more);
   }
   private windOf(a: Attack): number { return a.wind + (this.fight.inView(this) ? 0 : FOES.unseen); }
   private ready(a: Attack): boolean { return (this.cds.get(a.id) ?? 0) <= 0; }
@@ -397,13 +431,14 @@ export class Foe {
     const f = this.fight, h = f.hero.pos, d = flat(this.pos, h), d3 = Math.hypot(d, h.y - this.pos.y);
     const level = Math.abs(f.heroGround.y - this.pos.y) < 1.3 && Math.abs(h.y - this.pos.y) < 3.5;
     if (this.stT < 0.25) return false;
-    for (const a of this.kind.attacks) {
+    for (const a of this.attacks) {
       if (a.chained || a.strike === 'call' || !this.ready(a)) continue;
       const far = a.strike === 'shot' || a.strike === 'pull' || a.strike === 'mark' || a.strike === 'smoke';
       const dist = far ? d3 : d;
       if (dist < a.from[0] || dist > a.from[1]) continue;
       if (perched && !far) continue;
-      if (!far && !level) continue;
+      // (a boss comes out of the air wherever the hero has got to)
+      if (!far && !level && !(this.boss && a.strike === 'leap')) continue;
       if (!this.sees()) continue;
       // nothing is dragged or cut across a gap, and nobody leaps at a spot they cannot reach
       if ((a.strike === 'pull' || a.strike === 'dash' || (a.lunge ?? 0) > 1) && !this.nav.lineClear(this.pos, f.heroGround)) continue;
@@ -522,7 +557,7 @@ export class Foe {
     if (!act.over) this.strike(act);
     if (!act.over) return;
     // the rest after it, which is the player's turn; with another blow to follow it keeps its attacker's place
-    const next = a.then && (a.strike !== 'pull' || act.hit) ? this.kind.attacks.find((x) => x.id === a.then) : undefined;
+    const next = a.then && (a.strike !== 'pull' || act.hit) ? this.attacks.find((x) => x.id === a.then) : undefined;
     if (!next) tell.done = true;
     if (act.t < act.dashed + a.recover) return;
     tell.done = true;
@@ -652,7 +687,7 @@ export class Foe {
       else { amount *= g.through; blocked = true; }
     }
     amount = Math.max(1, Math.round(amount));
-    this.hp -= amount;
+    this.hp = Math.max(this.least, this.hp - amount);
     if (!blocked) this.struck = { at: f.time, x: b.dx, z: b.dz, hard: b.heavy || broke };
     if (this.hp <= 0) {
       if (this.talisman && !this.risen) { this.hp = 1; this.cancel('fallen'); return { amount, blocked, killed: false }; }
@@ -826,6 +861,7 @@ export class Foe {
     const f = this.fight, fall = this.peak - this.pos.y;
     if (this.st === 'air') {
       this.vel.x *= 0.3; this.vel.z *= 0.3;
+      if (this.boss && !this.thrown) { this.way = null; this.peak = this.pos.y; return this.enter('fight'); } // (he meant to)
       if (fall > RULES.fallKill) return this.die('fall');
       if (fall > RULES.fallFrom) {
         this.hp -= this.maxHp * RULES.fallPerMetre * fall;
