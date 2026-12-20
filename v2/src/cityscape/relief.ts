@@ -189,7 +189,54 @@ export function framing(faces: Face[], material: THREE.Material, phone: boolean)
   return mesh;
 }
 
-export interface DistrictDetail { mesh: THREE.Mesh; box: THREE.Box3 }
+/** The walls themselves stay in the skyline. Keep a list of small face
+ * descriptions so a phone can release the fittings on the far side of town.
+ * Each face has its own seed, so a return trip rebuilds the same laundry. */
+export class DistrictDetail {
+  private readonly bounds = new THREE.Box3();
+  mesh: THREE.Mesh | null = null;
+
+  constructor(private readonly name: string, private readonly faces: readonly Face[],
+    private readonly material: THREE.Material, private readonly phone: boolean) {
+    const point = new THREE.Vector3();
+    for (const f of faces) {
+      this.bounds.expandByPoint(point.set(...f.at));
+      this.bounds.expandByPoint(point.set(...along(f, f.w, f.h)));
+    }
+    // Each patch is axis aligned. Include the awnings and pipes projecting
+    // from the front, and overhang at either side.
+    this.bounds.expandByScalar(2);
+  }
+
+  update(parent: THREE.Group, eye: THREE.Vector3, range: number): void {
+    if (this.phone) {
+      const d = this.bounds.distanceToPoint(eye);
+      if (!this.mesh && d > range + 6) return;
+      if (this.mesh && d > range + 20) {
+        parent.remove(this.mesh);
+        this.mesh.geometry.dispose();
+        this.mesh = null;
+        return;
+      }
+    }
+    if (!this.mesh) {
+      const g = new Geo();
+      for (const f of this.faces) {
+        const r = rng(hash3(...f.at) * 10000);
+        g.at(...f.at, yawOf(f), -f.n[1] * Math.PI / 2);
+        if (f.n[1]) ducts(g, f, r);
+        else residential(g, f, r, this.phone);
+        g.pop();
+      }
+      this.mesh = new THREE.Mesh(g.build(), this.material);
+      this.mesh.name = 'Balconies ' + this.name;
+      this.mesh.matrixAutoUpdate = false;
+      parent.add(this.mesh);
+    }
+    this.mesh.visible = this.mesh.geometry.boundingBox!.distanceToPoint(eye) < range;
+  }
+}
+
 export function details(faces: Face[], material: THREE.Material, phone: boolean): DistrictDetail[] {
   const groups = new Map<string, Face[]>();
   for (const f of faces) {
@@ -204,21 +251,5 @@ export function details(faces: Face[], material: THREE.Material, phone: boolean)
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key)!.push(f);
   }
-  const result: DistrictDetail[] = [];
-  for (const [name, list] of groups) {
-    const g = new Geo();
-    for (const f of list) {
-      const r = rng(hash3(...f.at) * 10000);
-      g.at(...f.at, yawOf(f), -f.n[1] * Math.PI / 2);
-      if (f.n[1]) ducts(g, f, r);
-      else residential(g, f, r, phone);
-      g.pop();
-    }
-    const geometry = g.build();
-    const mesh = new THREE.Mesh(geometry, material);
-    mesh.name = 'Balconies ' + name;
-    mesh.matrixAutoUpdate = false;
-    result.push({ mesh, box: geometry.boundingBox! });
-  }
-  return result;
+  return Array.from(groups, ([name, list]) => new DistrictDetail(name, list, material, phone));
 }

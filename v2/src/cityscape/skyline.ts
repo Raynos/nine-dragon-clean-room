@@ -166,7 +166,6 @@ export class Skyline {
     this.group.add(this.marks.marks, this.marks.fan, this.marks.skyline);
     if (this.marks.signs) this.group.add(this.marks.signs);
     this.group.add(framing(inside, trim, phone));
-    for (const d of this.pieces) this.group.add(d.mesh);
     this.update({ x: -104, y: 252, z: -28.5 }, 0);
     scene.add(this.group);
     this.stats.buildMs = performance.now() - begin;
@@ -176,7 +175,7 @@ export class Skyline {
     this.eye.set(eye.x, eye.y, eye.z);
     const enclosed = this.skin.inside(eye.x, eye.y, eye.z);
     for (const mesh of this.back) mesh.visible = enclosed;
-    for (const p of this.pieces) p.mesh.visible = p.box.distanceToPoint(this.eye) < this.range;
+    for (const p of this.pieces) p.update(this.group, this.eye, this.range);
     this.street.lift.position.set(-56.35, liftHeight(seconds), -26.16);
     movePort(this.port, seconds);
     this.marks.fan.visible = this.eye.distanceToSquared(this.marks.fan.position) < 130 ** 2;
