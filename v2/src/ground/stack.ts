@@ -89,10 +89,8 @@ function definition(district: District): PlaceDef {
     spots[id + ':yard-roof'] = [85, SQUARE_Y + 10, 30];
   }
   if (district === 'vein') {
-    spots[id + ':ma'] = [46, SQUARE_Y - 60, 48];
     spots[id + ':signatory'] = [44.67, SQUARE_Y - 60, 47.42];
     spots[id + ':copier'] = [38, SQUARE_Y - 60, 48];
-    spots[id + ':return-line'] = [-46.8, SQUARE_Y - 44, 16.5];
     spots[id + ':valve-house'] = [-53, SQUARE_Y - 44, 14];
     spots[id + ':works'] = [-26, SQUARE_Y - 44, 18];
     spots[id + ':red-pipe'] = [25, SQUARE_Y - 35, 53];
@@ -103,7 +101,6 @@ function definition(district: District): PlaceDef {
     spots[id + ':desk'] = [44.8, SQUARE_Y - 30, -56.9];
   }
   if (district === 'steps') {
-    spots[id + ':fei'] = [-86, SQUARE_Y, 85.8];
     spots[id + ':key-bowl'] = [-87, SQUARE_Y, 83];
     spots[id + ':shield-wall'] = [49.5, SQUARE_Y - 20, 69];
     spots[id + ':upper-gunner'] = [-26, SQUARE_Y - 1.9, 86];
