@@ -105,16 +105,18 @@ export function hungLantern(): THREE.Mesh {
  * cold light, and a ring of it at the nose; the right hand on the grip and the left under the fore-end, in the Courier's
  * blue sleeves and leather bracers. The lens looks along -z; the origin is the tiller's middle.
  */
-export function crossbow(): THREE.Mesh {
-  const g = new Geo(), SKIN = 0xb98a66, COAT = 0x1e2c58, HIDE = 0x4a2c1a, COLD: [number, number, number] = [0.45, 1.1, 1.7];
+export function crossbow(dress: { stock?: number; accent?: number; coat?: number; cuff?: number; type?: 'company' | 'tram' | 'arc' } = {}): THREE.Mesh {
+  const g = new Geo(), SKIN = 0xb98a66, COAT = dress.coat ?? 0x1e2c58, HIDE = 0x4a2c1a;
+  const light = dress.accent === undefined ? new THREE.Color(0.45, 1.1, 1.7) : new THREE.Color(dress.accent).multiplyScalar(1.65);
+  const COLD: [number, number, number] = [light.r, light.g, light.b];
   // the tiller: a long stock, deeper at the butt, a groove for the bolt along its top
   g.hex(0x241610).surf(S.lacquer).box(0.05, 0.06, 0.52, 0, 0, -0.1).box(0.046, 0.085, 0.16, 0, -0.02, 0.2);
   g.hex(INK).box(0.012, 0.004, 0.36, 0, 0.032, -0.17);
   // (nothing stands higher than the bolt: the eye looks along it)
   // cinnabar panels let into its sides, gilt bands across it, the nut that holds the string
-  g.hex(CINNABAR);
+  g.hex(dress.stock ?? CINNABAR);
   for (const s of [-1, 1]) g.box(0.004, 0.034, 0.3, s * 0.026, 0, -0.14, PY | NY);
-  g.hex(GILT).surf(S.gold).box(0.054, 0.064, 0.012, 0, 0, -0.32).box(0.054, 0.064, 0.01, 0, 0, 0.04).cyl(0.012, 0.012, 0.03, 8, -0.015, 0.03, -0.1, 'x', true);
+  g.hex(dress.accent ?? GILT).surf(S.gold).box(0.054, 0.064, 0.012, 0, 0, -0.32).box(0.054, 0.064, 0.01, 0, 0, 0.04).cyl(0.012, 0.012, 0.03, 8, -0.015, 0.03, -0.1, 'x', true);
   // the bolt in its groove: a bamboo shaft, a steel head, cold at its point
   g.hex(BAMBOO).surf(S.timber).cyl(0.0045, 0.0045, 0.26, 5, 0, 0.037, -0.36, 'z', false);
   g.hex(0x3c4046).surf(S.bareMetal).cyl(0.002, 0.007, 0.035, 5, 0, 0.037, -0.395, 'z', false);
@@ -125,6 +127,20 @@ export function crossbow(): THREE.Mesh {
   // the string and the ring at the nose: cold light
   g.color(...COLD).surf(S.emissive).tube([V3(-0.268, 0.014, -0.235), V3(0, 0.036, -0.1), V3(0.268, 0.014, -0.235)], 0.0018, 4);
   g.cyl(0.03, 0.03, 0.006, 10, 0, 0.012, -0.372, 'z', false);
+  // The attachments stay clear of the sight line along the bolt.
+  if (dress.type) for (const side of [-1, 1]) {
+    const x = side * 0.043;
+    if (dress.type === 'tram') {
+      g.hex(0x4b2e1d).surf(S.timber).cyl(0.021, 0.021, 0.093, 10, x, 0.002, -0.224, 'z', true);
+      for (let i = 0; i < 6; i++) g.hex(dress.accent ?? GILT).surf(S.gold).cyl(0.023, 0.023, 0.005, 10, x, 0.002, -0.22 + i * 0.015, 'z', false);
+    } else {
+      g.hex(dress.stock ?? INK).surf(S.bareMetal).box(0.036, 0.044, 0.21, x, 0.006, -0.125);
+      g.hex(0x2a2521).box(0.023, 0.009, 0.177, x, 0.028, -0.125);
+      if (dress.type === 'arc') {
+        for (let i = 0; i < 8; i++) g.color(...COLD).surf(S.emissive).cyl(0.014, 0.014, 0.008, 9, x, 0.022, -0.2 + 0.019 * i, 'z', true);
+      } else g.hex(dress.accent ?? GILT).surf(S.gold).box(0.009, 0.003, 0.144, x, 0.033, -0.125);
+    }
+  }
   // the grip and its guard
   g.hex(0x241610).surf(S.lacquer).box(0.038, 0.12, 0.05, 0, -0.085, 0.08);
   g.hex(GILT).surf(S.gold).tube([V3(0, -0.03, -0.02), V3(0, -0.075, -0.01), V3(0, -0.085, 0.05)], 0.004, 4);
@@ -137,7 +153,7 @@ export function crossbow(): THREE.Mesh {
     g.hex(HIDE).surf(S.cloth).tube([V3(wx, wy, wz), V3(x + ax * 0.2, y + ay * 0.2, z + az * 0.2)], 0.04, 8, true);
     g.hex(GILT).surf(S.gold).tube([V3(x + ax * 0.075, y + ay * 0.075, z + az * 0.075), V3(x + ax * 0.09, y + ay * 0.09, z + az * 0.09)], 0.042, 8);
     g.hex(COAT).surf(S.cloth).tube([V3(x + ax * 0.19, y + ay * 0.19, z + az * 0.19), V3(x + ax * 0.34, y + ay * 0.34, z + az * 0.34), V3(x + ax * 0.75, y + ay * 0.75, z + az * 0.75)], 0.062, 8);
-    g.hex(0x8f1a10).tube([V3(x + ax * 0.185, y + ay * 0.185, z + az * 0.185), V3(x + ax * 0.2, y + ay * 0.2, z + az * 0.2)], 0.064, 8);
+    g.hex(dress.cuff ?? 0x8f1a10).tube([V3(x + ax * 0.185, y + ay * 0.185, z + az * 0.185), V3(x + ax * 0.2, y + ay * 0.2, z + az * 0.2)], 0.064, 8);
   };
   hand(-1, 0.012, -0.085, 0.082, 0.42, -0.6, 0.68);
   hand(1, -0.018, -0.058, -0.2, -0.62, -0.5, 0.6);

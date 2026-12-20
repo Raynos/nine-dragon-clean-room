@@ -30,6 +30,8 @@ export class Hero {
   /** Attachment points that ride the bones: parent weapons, the hook line or effects to them. */
   readonly sockets = {} as Record<SocketName, THREE.Object3D>;
   readonly meshes: THREE.Object3D[] = [];
+  /** Half-open vertex ranges for the pieces that can be dyed while worn. */
+  readonly costume: { part: 'boots' | 'coat' | 'bracers' | 'hat' | 'scabbard'; mesh: 'gear' | 'skin' | 'cloth'; first: number; end: number }[] = [];
   triangles = 0;
   readonly sim = new ClothSim();
   readonly sheets: { slot: number; patch: number }[] = [];
@@ -240,18 +242,29 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
     for (const sd of ['L', 'R'] as const) { buildLimb(skin, body, 'arm', sd, 0, 2); buildLimb(skin, body, 'leg', sd, 0, 2); }
   } else {
     for (const sd of ['L', 'R'] as const) { if (metal(sd)) buildLimb(skin, body, 'arm', sd, Math.min(1.8, out.coat.sleeve - 0.1), 2, MAT.metal, chrome!.col); else buildLimb(skin, body, 'arm', sd, Math.min(1.8, out.coat.sleeve - 0.1), 2); }
-    trousers(W); boots(W); coatUpper(W); sleeves(W);
-    if (out.bracers) bracers(W);
-    sashBelt(W); skirt(W);
+    const piece = (part: Hero['costume'][number]['part'], draw: () => void) => {
+      const a = gear.verts, b = cloth.col.length / 4;
+      draw();
+      if (!out.sword) return;
+      const offset = opts.oneBody ? skin.verts : 0;
+      if (gear.verts > a) hero.costume.push({ part, mesh: opts.oneBody ? 'skin' : 'gear', first: offset + a, end: offset + gear.verts });
+      if (cloth.col.length > b * 4) hero.costume.push({ part, mesh: 'cloth', first: b, end: cloth.col.length / 4 });
+    };
+    trousers(W);
+    piece('boots', () => boots(W));
+    piece('coat', () => { coatUpper(W); sleeves(W); });
+    if (out.bracers) piece('bracers', () => bracers(W));
+    sashBelt(W);
+    piece('coat', () => skirt(W));
     if (out.scarf) scarf(W);
-    if (out.hat) hat(W);
+    if (out.hat) piece('hat', () => hat(W));
     if (out.hood) hood(W);
     gangPieces(W);
     tradePieces(W);
     hero.anim.carry = out.held === 'longgun' || out.held === 'smg' || out.held === 'guandao' || out.held === 'beam' ? 'long' : out.held === 'vibro' || out.held === 'butterfly' || out.held === 'dart' || out.held === 'sabre' ? 'blade' : out.held ?? null;
     if (out.sword) {
       const sp = socketSpecs(rig).sheath, hb = rig.id.hips;
-      scabbard(W, sp.pos.clone().applyQuaternion(rig.restQ[hb]).add(rig.restPos[hb]), rig.restQ[hb].clone().multiply(sp.q));
+      piece('scabbard', () => scabbard(W, sp.pos.clone().applyQuaternion(rig.restQ[hb]).add(rig.restPos[hb]), rig.restQ[hb].clone().multiply(sp.q)));
     }
   }
   const mats = heroMaterial({});

@@ -10,6 +10,7 @@ import type { Foe } from '../foes/foe';
 import { tellProgress } from '../foes/foe';
 import { Bits, BladeTrail, Puffs, DUST, SOOT } from '../look/fx';
 import { crossbow } from '../look/props';
+import { lookOf, type Gear } from '../game/items';
 import type { Shared } from '../town/shared';
 import type { Arena } from './arena';
 import { FoeBodies, type FoeBody } from './bodies';
@@ -112,6 +113,24 @@ export class FightView {
   /** the Courier's own sword, where there is a body that holds one: the cut is drawn where it goes */
   sword: THREE.Mesh | null = null;
   private bow = new THREE.Group();
+  private readonly handBow = crossbow();
+  private bowStyle = '/';
+
+  /** The first-person hands and the weapon have a single shared draw. */
+  dressBow(gear: Gear) {
+    const { bow, coat } = gear.worn;
+    const key = (bow ? bow.base + bow.grade : '') + '/' + (coat ? coat.base + coat.grade : '');
+    if (this.bowStyle === key) return;
+    const b = bow && lookOf(bow), c = coat && lookOf(coat);
+    const next = crossbow({
+      type: !bow ? undefined : bow.base === 'arc-bolt-mod' ? 'arc' : bow.base === 'visor-bow' ? 'company' : 'tram',
+      stock: b && new THREE.Color(b.colour).getHex(), accent: b && new THREE.Color(b.accent).getHex(),
+      coat: c && new THREE.Color(c.colour).getHex(), cuff: c && new THREE.Color(c.accent).getHex(),
+    });
+    this.handBow.geometry.dispose();
+    this.handBow.geometry = next.geometry;
+    this.bowStyle = key;
+  }
   private sparks: { mesh: THREE.Mesh; left: number; hex: number }[] = [];
   private flash = new Map<Foe, number>();
   /** the foes that are people; null where there are none (a test, a page that asked for stand-ins) */
@@ -134,7 +153,7 @@ export class FightView {
     this.puffs = new Puffs(84, people?.tier !== 'desktop');
     scene.add(this.trail.mesh, this.bits.mesh, this.puffs.mesh);
     // the crossbow and the hands that hold it (look/props.ts): one mesh
-    const bow = crossbow();
+    const bow = this.handBow;
     bow.castShadow = false; bow.frustumCulled = false;
     this.bow.add(bow);
     scene.add(this.bow);

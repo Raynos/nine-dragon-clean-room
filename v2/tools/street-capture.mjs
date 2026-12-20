@@ -22,7 +22,7 @@ for (const mode of tiers) {
     page.on('pageerror', e => { errors.push(String(e)); console.error(e); });
     page.on('console', m => { if (m.type() === 'error' || opts.verbose) console.error(m.text().slice(0, 800)); });
     const params = new URLSearchParams({ stand, tier, still: '1', dpr: String(deviceScaleFactor) });
-    for (const key of ['cold', 'gl', 'sun', 'dress', 'haze', 'people', 'hero', 'grade', 'stack', 'cast']) if (opts[key]) params.set(key, opts[key]);
+    for (const key of ['cold', 'gl', 'sun', 'dress', 'haze', 'people', 'hero', 'grade', 'stack', 'cast', 'gear']) if (opts[key]) params.set(key, opts[key]);
     const url = base + '?' + params;
     const t0 = Date.now();
     const response = await page.goto(url);
