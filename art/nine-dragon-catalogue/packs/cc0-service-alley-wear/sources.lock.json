@@ -1,0 +1,264 @@
+{
+  "licence": "CC0-1.0",
+  "licence_url": "https://polyhaven.com/license",
+  "source": "Poly Haven",
+  "role": "Credited urban prop adaptations, static decorative only.",
+  "assets": [
+    {
+      "id": "metal_trash_can",
+      "title": "Metal Trash Can",
+      "artist": "GurJas Studios",
+      "role": "static street dressing",
+      "page": "https://polyhaven.com/a/metal_trash_can",
+      "manifest": "https://api.polyhaven.com/files/metal_trash_can",
+      "target_axis": 1,
+      "target_m": 0.9,
+      "files": [
+        {
+          "local": "metal_trash_can_1k.gltf",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/metal_trash_can/metal_trash_can_1k.gltf",
+          "bytes": 15481,
+          "upstream_md5": "c322802832a61ad7b17711dfbbc52e6b",
+          "sha256": "ccdc55ecfe43db2174c9257891e92551882a874564bb9a7908cafc5268b46c0c"
+        },
+        {
+          "local": "textures/metal_trash_can_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_trash_can/metal_trash_can_diff_1k.jpg",
+          "bytes": 551939,
+          "upstream_md5": "55d375d8d51b268b6ed8a4308155959c",
+          "sha256": "920c895a31b1cd2c000123c0592c70c33d46562752987da98070e7e0eebb662f"
+        },
+        {
+          "local": "textures/metal_trash_can_rust_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_trash_can/metal_trash_can_rust_diff_1k.jpg",
+          "bytes": 768161,
+          "upstream_md5": "8b90447d250cb790ca537748a2b16691",
+          "sha256": "51c44248305b111d978f7e0cbfe4a71ab7f49549968ce37c54b635d74c2cfba1"
+        },
+        {
+          "local": "textures/metal_trash_can_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_trash_can/metal_trash_can_arm_1k.jpg",
+          "bytes": 731776,
+          "upstream_md5": "af676572c13fae2bb584538f03175efc",
+          "sha256": "b23dcdb2ed40c1c6cfbd2d2779c6f075025b7269bfbbed2a70c6bdb7167e47fb"
+        },
+        {
+          "local": "textures/metal_trash_can_rust_nor_gl_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_trash_can/metal_trash_can_rust_nor_gl_1k.jpg",
+          "bytes": 1085844,
+          "upstream_md5": "25187818d1236815d4a34fd743cadc29",
+          "sha256": "a5497588e00e5e56db72e701457fc8a46d3a1fa7d9dd7bf9d79e02cada09e84b"
+        },
+        {
+          "local": "textures/metal_trash_can_nor_gl_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_trash_can/metal_trash_can_nor_gl_1k.jpg",
+          "bytes": 842945,
+          "upstream_md5": "fa6db04e021f6335ae2d9ad501120cae",
+          "sha256": "b977f17aa9d4718ffc91a62868b7171b4479578b8cffd1d32001d92552af81a4"
+        },
+        {
+          "local": "metal_trash_can.bin",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/metal_trash_can/metal_trash_can.bin",
+          "bytes": 378288,
+          "upstream_md5": "fbde1679a66ea644223b97ebc8336a77",
+          "sha256": "a9b9f526b655bef865933335f2cfc8c8f0bd1a35fda05b290a93e3061f2b6c8a"
+        },
+        {
+          "local": "textures/metal_trash_can_rust_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_trash_can/metal_trash_can_rust_arm_1k.jpg",
+          "bytes": 620549,
+          "upstream_md5": "ed9f635917cde411f235d4585c90b310",
+          "sha256": "31a6269e98a3a8b2a2d6db8f58724e0151d5312b5137e6d59b5a2ba873989159"
+        }
+      ]
+    },
+    {
+      "id": "old_tyre",
+      "title": "Old Tyre",
+      "artist": "MP",
+      "role": "static street dressing",
+      "page": "https://polyhaven.com/a/old_tyre",
+      "manifest": "https://api.polyhaven.com/files/old_tyre",
+      "target_axis": 0,
+      "target_m": 0.62,
+      "files": [
+        {
+          "local": "old_tyre_1k.gltf",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/old_tyre/old_tyre_1k.gltf",
+          "bytes": 2734,
+          "upstream_md5": "e29d7aee130a850f2224ac0dd103617b",
+          "sha256": "ba7b417eb3dc747c356ac3cd1f125754755684eb664737a9f1fc9e490c0b766e"
+        },
+        {
+          "local": "textures/old_tyre_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/old_tyre/old_tyre_diff_1k.jpg",
+          "bytes": 650708,
+          "upstream_md5": "f52b712b8373b1d1a7c46702613f76cb",
+          "sha256": "0e34ce658c0844c0c94022233226d495930d514c917a5fa15ffee4760567439e"
+        },
+        {
+          "local": "textures/old_tyre_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/old_tyre/old_tyre_arm_1k.jpg",
+          "bytes": 776823,
+          "upstream_md5": "c9256d0d7cac005512cba4744ab29ab4",
+          "sha256": "3bcf192f5b99a7a574f9e21e75927043e6726c601a5da15e3210a31db05e12d4"
+        },
+        {
+          "local": "old_tyre.bin",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/old_tyre/old_tyre.bin",
+          "bytes": 84160,
+          "upstream_md5": "e29bd9703ad64da8883d8389b0cfb797",
+          "sha256": "659e7982c2de92ca1d13194c97bf112b6dec22d91daecc88e3912d37ce1b7252"
+        },
+        {
+          "local": "textures/old_tyre_nor_gl_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/old_tyre/old_tyre_nor_gl_1k.jpg",
+          "bytes": 722778,
+          "upstream_md5": "e5eb6dd2cf7a8e80813bbc1bc21a6d3d",
+          "sha256": "34b716e140408985ddbab7d4bf1d8d430edf834cd2fd4639d82b14cb393fa73e"
+        }
+      ]
+    },
+    {
+      "id": "utility_box_02",
+      "title": "Utility Box 02",
+      "artist": "James Ray Cock",
+      "role": "static street dressing",
+      "page": "https://polyhaven.com/a/utility_box_02",
+      "manifest": "https://api.polyhaven.com/files/utility_box_02",
+      "target_axis": 1,
+      "target_m": 1.05,
+      "files": [
+        {
+          "local": "utility_box_02_1k.gltf",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/utility_box_02/utility_box_02_1k.gltf",
+          "bytes": 2764,
+          "upstream_md5": "e73af61886eedd147d66e7e295543142",
+          "sha256": "d3f87ce0852709498602f6a096be99a9e13f0ac2619f99edcebad9e89f9faf00"
+        },
+        {
+          "local": "textures/utility_box_02_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/utility_box_02/utility_box_02_diff_1k.jpg",
+          "bytes": 553096,
+          "upstream_md5": "119987b82e0faac169e2109ff5961743",
+          "sha256": "78a0c93b1d8d394beee5989c0d3470a9c8c4e902f708acf3c11cd4edafbe08b1"
+        },
+        {
+          "local": "textures/utility_box_02_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/utility_box_02/utility_box_02_arm_1k.jpg",
+          "bytes": 720694,
+          "upstream_md5": "062e9ea1df88d177e332b1595bb27a12",
+          "sha256": "f85575f891c97354d2fff11d5d0e2bc5f7d3aeab853ff3d75100c30c177a9cc5"
+        },
+        {
+          "local": "textures/utility_box_02_nor_gl_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/utility_box_02/utility_box_02_nor_gl_1k.jpg",
+          "bytes": 552902,
+          "upstream_md5": "6704e7af3075eaf58ff7b7fb791f6610",
+          "sha256": "e7c85b37fa5420591b6fa5dcef7875c927c8dc51f38c39c5844d53284ef37c74"
+        },
+        {
+          "local": "utility_box_02.bin",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/utility_box_02/utility_box_02.bin",
+          "bytes": 199784,
+          "upstream_md5": "bff3e7d9375d8c5ea5723ad007e45258",
+          "sha256": "0f0a3f8ecc0358e36e97120aa752c2456a78bf922671e6f77e402b0aa58ecfce"
+        }
+      ]
+    },
+    {
+      "id": "dustpan",
+      "title": "Dustpan",
+      "artist": "Balen",
+      "role": "static street dressing",
+      "page": "https://polyhaven.com/a/dustpan",
+      "manifest": "https://api.polyhaven.com/files/dustpan",
+      "target_axis": 0,
+      "target_m": 0.4,
+      "files": [
+        {
+          "local": "dustpan_1k.gltf",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/dustpan/dustpan_1k.gltf",
+          "bytes": 2711,
+          "upstream_md5": "735ae3d79b90ac4468632f47fa5f3d02",
+          "sha256": "68011bba3b576e5af7e03988c2796c87bba35cacd15e355e001ded4c7add68d8"
+        },
+        {
+          "local": "textures/dustpan_nor_gl_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/dustpan/dustpan_nor_gl_1k.jpg",
+          "bytes": 799568,
+          "upstream_md5": "39112c5cff53555f6cdc9c27efd01a72",
+          "sha256": "28f228e904c6402d66b15dc958a74e3a51c54d95d69f058fa45408b5a8b0950f"
+        },
+        {
+          "local": "textures/dustpan_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/dustpan/dustpan_diff_1k.jpg",
+          "bytes": 636302,
+          "upstream_md5": "6acc557516cfd6f890e4d710b17f0bd5",
+          "sha256": "6dbfaddae00c9d1cd323c4ab3a9350441c3c55c378cd8068cfd786680faa8a20"
+        },
+        {
+          "local": "textures/dustpan_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/dustpan/dustpan_arm_1k.jpg",
+          "bytes": 729106,
+          "upstream_md5": "a3975d024dd74bd134ef6acd78082ac3",
+          "sha256": "6b8f2ad6da74821f4773b217329db3a135760e6c96fcfad29d2c3263747b9763"
+        },
+        {
+          "local": "dustpan.bin",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/dustpan/dustpan.bin",
+          "bytes": 108296,
+          "upstream_md5": "c2aa7bac8e36c6dddfb5ccb292f1dcba",
+          "sha256": "14d316b081ed949f8897fcc26bdc7abb8775c630ad4fe69712f9eacf2e027c30"
+        }
+      ]
+    },
+    {
+      "id": "barrel_stove",
+      "title": "Barrel Stove",
+      "artist": "MP",
+      "role": "static street dressing",
+      "page": "https://polyhaven.com/a/barrel_stove",
+      "manifest": "https://api.polyhaven.com/files/barrel_stove",
+      "target_axis": 1,
+      "target_m": 0.9,
+      "files": [
+        {
+          "local": "barrel_stove_1k.gltf",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/barrel_stove/barrel_stove_1k.gltf",
+          "bytes": 2747,
+          "upstream_md5": "a8d7092ddb16690f467e282e5615645f",
+          "sha256": "33006d0166cda06b377b749553571220c9dcbb6f89d42d123d74d0308cf4df32"
+        },
+        {
+          "local": "textures/barrel_stove_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/barrel_stove/barrel_stove_diff_1k.jpg",
+          "bytes": 858608,
+          "upstream_md5": "3f20af89cf63352537c3c875dbc61f1e",
+          "sha256": "7661395a02b37db8dde222dd16947e41fa3b06d2ee9a198c57b6d015222afaeb"
+        },
+        {
+          "local": "textures/barrel_stove_nor_gl_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/barrel_stove/barrel_stove_nor_gl_1k.jpg",
+          "bytes": 228496,
+          "upstream_md5": "500cf0890066f4223d324131d5672d1c",
+          "sha256": "533b75cb95ae236aab74c3a5b8ccbeff567b4a402c5bc3373c20c9afea48d680"
+        },
+        {
+          "local": "textures/barrel_stove_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/barrel_stove/barrel_stove_arm_1k.jpg",
+          "bytes": 789380,
+          "upstream_md5": "17ee54647d1f2e9b4e43fe700c17fad0",
+          "sha256": "f0ec5ddee6660953cad654e883e641f60e0c814afcbab2fa7c90a75843790145"
+        },
+        {
+          "local": "barrel_stove.bin",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/barrel_stove/barrel_stove.bin",
+          "bytes": 267680,
+          "upstream_md5": "6f152ba1f02c40efc326247416d18a51",
+          "sha256": "09d7eb63b75a4a214fdb9f03349e5ddf990ea9865b3fbfb3fede6e5ccfa19e68"
+        }
+      ]
+    }
+  ]
+}

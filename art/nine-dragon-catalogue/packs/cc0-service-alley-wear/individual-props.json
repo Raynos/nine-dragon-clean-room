@@ -1,0 +1,308 @@
+[
+  {
+    "file": "props/metal_trash_can.near.glb",
+    "artist": "GurJas Studios",
+    "id": "metal_trash_can",
+    "level": "near",
+    "sourceTriangles": 7532,
+    "triangles": 7532,
+    "primitives": 4,
+    "materialCount": 2,
+    "mapCount": 3,
+    "textureSize": 1024,
+    "dimensionsMetres": [
+      0.76801,
+      0.9,
+      0.54528
+    ],
+    "bottomM": 0.0,
+    "sourceDimensionsMetres": [
+      0.77327,
+      0.90616,
+      0.54901
+    ],
+    "uniformScale": 0.9932049452246242,
+    "simplifyMaxRelativeError": 0,
+    "bytes": 1294856,
+    "sha256": "4da66802f719cc4d109f661a196a798cb3329992a9f5d12d724d5e2e53f8293a",
+    "subparts": [
+      "metal_trash_can_rust",
+      "metal_trash_can_rust_handle_left",
+      "metal_trash_can_rust_handle_right",
+      "metal_trash_can_rust_lid"
+    ]
+  },
+  {
+    "file": "props/metal_trash_can.medium.glb",
+    "artist": "GurJas Studios",
+    "id": "metal_trash_can",
+    "level": "medium",
+    "sourceTriangles": 7532,
+    "triangles": 3160,
+    "primitives": 4,
+    "materialCount": 2,
+    "mapCount": 3,
+    "textureSize": 512,
+    "dimensionsMetres": [
+      0.76647,
+      0.9,
+      0.54449
+    ],
+    "bottomM": 0.0,
+    "sourceDimensionsMetres": [
+      0.77327,
+      0.90616,
+      0.54901
+    ],
+    "uniformScale": 0.9932049452246242,
+    "simplifyMaxRelativeError": 0.013484562747180462,
+    "bytes": 361924,
+    "sha256": "ac67340ea57e55280145922a12739e4c64ac666ef69bda59da5337d8402bf610",
+    "subparts": [
+      "metal_trash_can_rust",
+      "metal_trash_can_rust_handle_left",
+      "metal_trash_can_rust_handle_right",
+      "metal_trash_can_rust_lid"
+    ]
+  },
+  {
+    "file": "props/old_tyre.near.glb",
+    "artist": "MP",
+    "id": "old_tyre",
+    "level": "near",
+    "sourceTriangles": 2880,
+    "triangles": 2880,
+    "primitives": 1,
+    "materialCount": 1,
+    "mapCount": 3,
+    "textureSize": 1024,
+    "dimensionsMetres": [
+      0.62,
+      0.62,
+      0.1705
+    ],
+    "bottomM": 0.0,
+    "sourceDimensionsMetres": [
+      0.6,
+      0.6,
+      0.165
+    ],
+    "uniformScale": 1.0333332922723575,
+    "simplifyMaxRelativeError": 0,
+    "bytes": 923980,
+    "sha256": "05dfaef1dd8277965da9b41dac172f74f2fd9b64a13e918110e8c59f7e3ec480",
+    "subparts": [
+      "old_tyre"
+    ]
+  },
+  {
+    "file": "props/old_tyre.medium.glb",
+    "artist": "MP",
+    "id": "old_tyre",
+    "level": "medium",
+    "sourceTriangles": 2880,
+    "triangles": 1208,
+    "primitives": 1,
+    "materialCount": 1,
+    "mapCount": 3,
+    "textureSize": 512,
+    "dimensionsMetres": [
+      0.62,
+      0.62,
+      0.1705
+    ],
+    "bottomM": 0.0,
+    "sourceDimensionsMetres": [
+      0.6,
+      0.6,
+      0.165
+    ],
+    "uniformScale": 1.0333332922723575,
+    "simplifyMaxRelativeError": 0.004195337649434805,
+    "bytes": 217536,
+    "sha256": "e410b067fe71b8553f9467e7ed6f6fe4f3d3aa676edf13397f12f43ec7fafe9b",
+    "subparts": [
+      "old_tyre"
+    ]
+  },
+  {
+    "file": "props/utility_box_02.near.glb",
+    "artist": "James Ray Cock",
+    "id": "utility_box_02",
+    "level": "near",
+    "sourceTriangles": 6268,
+    "triangles": 6268,
+    "primitives": 1,
+    "materialCount": 1,
+    "mapCount": 3,
+    "textureSize": 1024,
+    "dimensionsMetres": [
+      0.86224,
+      1.05,
+      0.40488
+    ],
+    "bottomM": 0.0,
+    "sourceDimensionsMetres": [
+      0.92,
+      1.12033,
+      0.432
+    ],
+    "uniformScale": 0.9372209816559585,
+    "simplifyMaxRelativeError": 0,
+    "bytes": 886988,
+    "sha256": "d152a362dc0ca75be7c9c507e765d0087862a3161177684984ab94756953a0a0",
+    "subparts": [
+      "utility_box_02"
+    ]
+  },
+  {
+    "file": "props/utility_box_02.medium.glb",
+    "artist": "James Ray Cock",
+    "id": "utility_box_02",
+    "level": "medium",
+    "sourceTriangles": 6268,
+    "triangles": 2632,
+    "primitives": 1,
+    "materialCount": 1,
+    "mapCount": 3,
+    "textureSize": 512,
+    "dimensionsMetres": [
+      0.86224,
+      1.05,
+      0.40488
+    ],
+    "bottomM": 0.0,
+    "sourceDimensionsMetres": [
+      0.92,
+      1.12033,
+      0.432
+    ],
+    "uniformScale": 0.9372209816559585,
+    "simplifyMaxRelativeError": 0.0012391922064125538,
+    "bytes": 266888,
+    "sha256": "6c01a1e6a559aeb68018a1a1b9c362a8dbcf3aa4d82cb4c9fc8e8bb82a9b6807",
+    "subparts": [
+      "utility_box_02"
+    ]
+  },
+  {
+    "file": "props/dustpan.near.glb",
+    "artist": "Balen",
+    "id": "dustpan",
+    "level": "near",
+    "sourceTriangles": 4332,
+    "triangles": 4332,
+    "primitives": 1,
+    "materialCount": 1,
+    "mapCount": 3,
+    "textureSize": 1024,
+    "dimensionsMetres": [
+      0.4,
+      0.12082,
+      0.44321
+    ],
+    "bottomM": 0.0,
+    "sourceDimensionsMetres": [
+      0.3321,
+      0.10031,
+      0.36798
+    ],
+    "uniformScale": 1.204440261865647,
+    "simplifyMaxRelativeError": 0,
+    "bytes": 1014184,
+    "sha256": "ca8de907ede4f25164a622b3a06e9f00c5262a1281082e838ce4dbfca4de8be0",
+    "subparts": [
+      "dustpan"
+    ]
+  },
+  {
+    "file": "props/dustpan.medium.glb",
+    "artist": "Balen",
+    "id": "dustpan",
+    "level": "medium",
+    "sourceTriangles": 4332,
+    "triangles": 1818,
+    "primitives": 1,
+    "materialCount": 1,
+    "mapCount": 3,
+    "textureSize": 512,
+    "dimensionsMetres": [
+      0.39994,
+      0.12081,
+      0.44316
+    ],
+    "bottomM": 4e-06,
+    "sourceDimensionsMetres": [
+      0.3321,
+      0.10031,
+      0.36798
+    ],
+    "uniformScale": 1.204440261865647,
+    "simplifyMaxRelativeError": 0.0013351213419809937,
+    "bytes": 236672,
+    "sha256": "e596cd41dc81c69544853e66a2a63bbeadbc214f2946c91934514f65c81b15ff",
+    "subparts": [
+      "dustpan"
+    ]
+  },
+  {
+    "file": "props/barrel_stove.near.glb",
+    "artist": "MP",
+    "id": "barrel_stove",
+    "level": "near",
+    "sourceTriangles": 9216,
+    "triangles": 9216,
+    "primitives": 1,
+    "materialCount": 1,
+    "mapCount": 3,
+    "textureSize": 1024,
+    "dimensionsMetres": [
+      0.62331,
+      0.9,
+      0.62331
+    ],
+    "bottomM": 0.0,
+    "sourceDimensionsMetres": [
+      0.59257,
+      0.8556,
+      0.59257
+    ],
+    "uniformScale": 1.051888572429342,
+    "simplifyMaxRelativeError": 0,
+    "bytes": 1000136,
+    "sha256": "03a316d2c39cde35b817c27314ffb964cbbae610e1d0d29b2eabc0b99de6fa68",
+    "subparts": [
+      "barrel_stove"
+    ]
+  },
+  {
+    "file": "props/barrel_stove.medium.glb",
+    "artist": "MP",
+    "id": "barrel_stove",
+    "level": "medium",
+    "sourceTriangles": 9216,
+    "triangles": 3870,
+    "primitives": 1,
+    "materialCount": 1,
+    "mapCount": 3,
+    "textureSize": 512,
+    "dimensionsMetres": [
+      0.62046,
+      0.9,
+      0.62211
+    ],
+    "bottomM": 0.0,
+    "sourceDimensionsMetres": [
+      0.59257,
+      0.8556,
+      0.59257
+    ],
+    "uniformScale": 1.051888572429342,
+    "simplifyMaxRelativeError": 0.002850402146577835,
+    "bytes": 295492,
+    "sha256": "93266eeb3e425eb9f813503ddbebf6cb6196144f9227fd944819ed1c16b6ef3d",
+    "subparts": [
+      "barrel_stove"
+    ]
+  }
+]

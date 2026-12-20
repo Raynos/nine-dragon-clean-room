@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T17:13:47.602649+00:00",
+  "updated": "2026-12-20T17:19:04.223026+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -23822,7 +23822,7 @@
       "type": "static/modular",
       "scope": "Standalone validated candidate; not final approved quality",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-quay-miniatures",
-      "preview": null,
+      "preview": "previews/ultra-lantern-quay-two-egrets-tea-seal.webp",
       "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
     },
     {
@@ -23842,7 +23842,7 @@
       "type": "static/modular",
       "scope": "Standalone validated candidate; not final approved quality",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-quay-miniatures",
-      "preview": null,
+      "preview": "previews/ultra-lantern-quay-cloud-ribbon-porcelain-dragon.webp",
       "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
     },
     {
@@ -23862,7 +23862,7 @@
       "type": "static/modular",
       "scope": "Standalone validated candidate; not final approved quality",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-quay-miniatures",
-      "preview": null,
+      "preview": "previews/ultra-lantern-quay-double-coin-silk-knot.webp",
       "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
     },
     {
@@ -23882,7 +23882,7 @@
       "type": "static/modular",
       "scope": "Standalone validated candidate; not final approved quality",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-quay-miniatures",
-      "preview": null,
+      "preview": "previews/ultra-lantern-quay-painted-eelgrass-toy-boat.webp",
       "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
     },
     {
@@ -23902,18 +23902,139 @@
       "type": "static/modular",
       "scope": "Standalone validated candidate; not final approved quality",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-quay-miniatures",
+      "preview": "previews/ultra-lantern-quay-tiered-rain-pagoda.webp",
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "cc0-service-alley-wear.metal-trash-can",
+      "name": "metal trash can",
+      "pack": "Service Alley Street Wear: credited CC0 adaptation",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Furnace Ward",
+        "Rain Works",
+        "Taiping Ward",
+        "Eighteen Steps",
+        "Pile Forest"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Credited CC0 standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-service-alley-wear",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "cc0-service-alley-wear.old-tyre",
+      "name": "old tyre",
+      "pack": "Service Alley Street Wear: credited CC0 adaptation",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Furnace Ward",
+        "Rain Works",
+        "Taiping Ward",
+        "Eighteen Steps",
+        "Pile Forest"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Credited CC0 standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-service-alley-wear",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "cc0-service-alley-wear.utility-box-02",
+      "name": "utility box 02",
+      "pack": "Service Alley Street Wear: credited CC0 adaptation",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Furnace Ward",
+        "Rain Works",
+        "Taiping Ward",
+        "Eighteen Steps",
+        "Pile Forest"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Credited CC0 standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-service-alley-wear",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "cc0-service-alley-wear.dustpan",
+      "name": "dustpan",
+      "pack": "Service Alley Street Wear: credited CC0 adaptation",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Furnace Ward",
+        "Rain Works",
+        "Taiping Ward",
+        "Eighteen Steps",
+        "Pile Forest"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Credited CC0 standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-service-alley-wear",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "cc0-service-alley-wear.barrel-stove",
+      "name": "barrel stove",
+      "pack": "Service Alley Street Wear: credited CC0 adaptation",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Furnace Ward",
+        "Rain Works",
+        "Taiping Ward",
+        "Eighteen Steps",
+        "Pile Forest"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Credited CC0 standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-service-alley-wear",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
     }
   ],
   "packs": [
     {
+      "name": "Service Alley Street Wear: credited CC0 adaptation",
+      "desc": "Five credited Poly Haven CC0 urban models: rusted trash can (GurJas Studios), tyre and decorative barrel stove (MP), utility box (James Ray Cock), dustpan (Balen). Rust can selected independently from upstream side-by-side variants; original named lid/handles, weathered PBR, exact checksum lock and metric ground roots. 30,228→12,688 triangles, ten independent native imports, actual near Three.js photos. Nonfunctional art, not original Nine Dragon sculptures.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-service-alley-wear",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/cc0-service-alley-wear-1.webp",
+      "morePreviews": [
+        "previews/cc0-service-alley-wear-2.webp",
+        "previews/cc0-service-alley-wear-3.webp",
+        "previews/cc0-service-alley-wear-4.webp"
+      ]
+    },
+    {
       "name": "Lantern Quay: handmade ornaments",
       "desc": "Five original miniature objects ×2 LOD: tiered ceramic pagoda, painted wooden boat, braided knot with alternating actual geometry, porcelain dragon figurine and carved tea stamp. 86,160→30,654 triangles, all ten revised GLBs validated and native reimported. Roof 15/15 corridor rays and 4/4 solid controls at each tier. Actual 1440px group photo.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-quay-miniatures",
       "status": "quality remaster / source checkpoint",
       "preview": "previews/ultra-lantern-quay-miniatures-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-lantern-quay-miniatures-2.webp",
+        "previews/ultra-lantern-quay-miniatures-3.webp",
+        "previews/ultra-lantern-quay-miniatures-4.webp"
+      ]
     },
     {
       "name": "Mist Ridge Tea: shop shelf craft",
@@ -23968,7 +24089,8 @@
       "preview": "previews/ultra-carp-pond-household-1.webp",
       "morePreviews": [
         "previews/ultra-carp-pond-household-2.webp",
-        "previews/ultra-carp-pond-household-3.webp"
+        "previews/ultra-carp-pond-household-3.webp",
+        "previews/ultra-carp-pond-household-4.webp"
       ]
     },
     {
