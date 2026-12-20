@@ -18,6 +18,23 @@ The trace logged 16 requested-stick pauses lasting at least 0.2 s. The longest t
 
 Both Gauge Yard defeats returned the Courier to grounded positions at the copier checkpoint, 6.35 m and 3.25 m from their defeat locations. The same objective stayed active through both retries and completed. The largest sampled airborne descent was 4.77 m in Tower Yard. The focused physics, safety, train art and broadcast-lens tests passed 35/35.
 
+## Phone layout with sound and the opposite choices
+
+On `7d270a06`, Chrome 157 on a Mac ran the 402×874 WebGL2 phone tier from the opening through Open Gates. The Courier finished Han and Hawk. After one defeat and a return to the fight, the last broadcast finished at 26 minutes 28 seconds of game time. The pilot continued another 922.58 m on foot. The full sample covers 54,369 frames, 1,800.4 seconds of game time and 1,812.5 seconds elapsed. There were no page errors. The mixer was running in all 1,003 audio samples, including 482 with speech and 199 with music. A listener still needs to judge the mix. A human timing run includes decisions, getting lost and choosing where to stop.
+
+| Probe | Frames |
+|---|---:|
+| Courier against fixed world or platforms | 0 |
+| Courier against enemies | 149 |
+| Lens against world, retained platforms, veil or shell | 0 |
+| Lens crossing cut-away train geometry | 59 |
+| Lens against bench movement envelope | 1 |
+| Moving with the Courier hidden, outside film and combat | 31 |
+
+Two close camera incidents lasted at least 0.2 seconds. One followed the fight beside the copier at Gauge Yard (0.60 s at 31.65, 190.02, 63.37). The other occurred on the way to the clinic (0.23 s at 54.41, 230.03, 40.89). Keep both in the review. The largest drop was 4.81 m on the walk to Pang. Twenty pauses with directional input lasted at least 0.2 s. The longest began 67 ms after the Red Mask fight.
+
+Nine of ten escape navigation warnings came after travelling 56–67 m in the previous eleven seconds. The last one came after travelling just 0.95 m, waiting for the train. This led to the [live door and arrival check](CONTROLS.md#the-last-train). The [render profile](PERFORMANCE.md#the-story-with-sound) identifies the expensive part of the route.
+
 ## Reproduce
 
 Build and serve one production snapshot. The browser tool uses the game’s Stranger pilot from the opening frame. The driver supplies ordinary movement axes, the same action inputs as the game, and its usual camera controls. The journey lets dialogue lines finish, steers explicitly at boarding and broadcast prompts, and continues by train and on foot after the ending if it reaches the credits before 30 minutes. It runs until both the browser and the game clock have advanced by 1,800 seconds and the main story is complete.

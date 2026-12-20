@@ -219,3 +219,19 @@ The second-floor kitchen, drain and loading gate have a separate comparison. Eig
 | 402 × 874 | 168.82 → 169.86 | 681,858 → 702,266 | 37.99 → 37.34 |
 
 The revised views submit about 3% more triangles at both sizes. At refresh-limited pacing a single pass cannot establish a speed gain. See the [counter comparison and the opening film](https://nine-dragon-field-notes.raynos.chatgpt.site/#counter) to judge the extra work.
+
+## The story with sound
+
+The [continuous phone journey](PHYSICS.md#phone-layout-with-sound-and-the-opposite-choices) used `7d270a06`, production entry `index-CEwpAe3v.js`. Chrome 157 ran WebGL2 with a 402×874 drawing buffer at scale one, phone settings, touch UI and the quest pilot. Each frame belongs to one location and one activity. The threshold counts a frame once if it reached 250 calls, one million triangles or both.
+
+| Area | Frames | Interval p95 (ms) | Calls p95 | Triangles p95 | At threshold or above |
+|---|---:|---:|---:|---:|---:|
+| Dragon Gate Square | 10,597 | 37.0 | 231 | 1,052,382 | 748 |
+| Through-Tower Station | 9,039 | 37.6 | 249 | 1,008,472 | 706 |
+| West Market | 12,117 | 37.4 | 210 | 1,056,818 | 5,721 |
+| Eighteen Steps | 4,312 | 37.4 | 216 | 872,090 | 198 |
+| Taiping Ward | 4,820 | 37.2 | 202 | 844,017 | 19 |
+| Dragon Vein | 13,484 | 37.2 | 176 | 745,926 | 6 |
+| Whole journey | 54,369 | 37.3 | 219 | 1,039,979 | 7,398 |
+
+The game averaged 30.0 frames per second here with 33.3 ms at the median and 39.2 ms at p99. Two intervals exceeded 50 ms. The longest was 274.6 ms at Red Mask. Peak counts across the trip were 310 calls and 1,648,588 triangles. West Market accounted for 77% of all frames above budget. That includes the after-story walk. This is a reason to reduce the cost of the market while keeping its stalls, cloth and residents in view. Physical phone performance remains open.
