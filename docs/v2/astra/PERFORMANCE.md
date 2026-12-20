@@ -337,3 +337,18 @@ At six points on the walk from the Covered Road, both orientations showed three 
 | Intervals above 50 ms | 5 | 2 |
 
 These runs used the grouped train trial on `4713be6f` and the renderer trial on `ff84b584`. An intermediate trial on the earlier scene with both views packed gave the same 70 geometry misses and 218 combined misses, with 7.6 ms at p95 for drawing. The CPU spends more time deciding which geometry to send. The remaining problem on this walk is how often the renderer has to issue separate draws.
+
+## Seven’s corner
+
+At the second mission the power drops as the Courier takes the turn to the tea hatch. Two earlier uninterrupted phone simulations with audio both stalled here, for 165.9 and 171.8 ms. In a third run on `b0af1535`, the frame interval hit 165.8 ms at (−87.17, 250.02, −43.88). Chrome reported a 141 ms task. Of the 338 samples during it, 313 were in the light bake and 297 in daylight.
+
+The circuit now keeps 309,120 bytes of daylight for the affected street. Switching the 165 lamps restores the same light and adds the lamps again. Moving the field, changing the sun or rebuilding the walls invalidates it. No extra pass runs each frame.
+
+| Feed 08 | Recompute daylight | Reuse daylight | Different light, direction or sky entries |
+|---|---:|---:|---:|
+| Off | 117.4 ms | 14.9 ms | 0 |
+| Stalls only | 98.7 ms | 4.8 ms | 0 |
+| Flats only | 106.5 ms | 5.4 ms | 0 |
+| Restored | 104.5 ms | 5.4 ms | 0 |
+
+The table times a synchronous A/B on the production 109 × 74 × 96 field. The first switch changed 14,239 light values and restoring power returned all of them to their starting values. The separate continuous replay from the opening through the kitchen and rooftop ambush had a **51.0 ms** interval at the same turn (−87.19, 250.02, −43.91), with no long task reported after the profiler started. This remains above a single 30 fps interval. The profiler itself paused both runs at the roof before the turn. These are 402 × 874 Chrome WebGL2 runs on the Mac with the phone settings. The second run includes the reflection work above.

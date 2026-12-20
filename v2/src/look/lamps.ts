@@ -33,6 +33,16 @@ export interface Lamp {
 
 type N = any;
 
+type Bounds = [number, number, number, number, number, number];
+interface SunPatch {
+  region: THREE.Box3;
+  sun: THREE.Vector3;
+  k: number;
+  color: number[];
+  light: Float32Array;
+  direction: Float32Array;
+}
+
 export class LampField {
   readonly lamps: Lamp[] = [];
   /** the field's box. It is a window: `move` slides it, in whole cells, to follow whoever walks. */
@@ -136,6 +146,7 @@ export class LampField {
   }
 
   private redraw(): void {
+    this.patch = null;
     this.occ.fill(0);
     const keep = this.boxes, was = this.owner;
     this.boxes = []; this.owner = null;
@@ -185,6 +196,7 @@ export class LampField {
 
   /** A solid the bake treats as a wall. Thin things still fill one half-cell. */
   occlude(x0: number, y0: number, z0: number, x1: number, y1: number, z1: number): void {
+    this.patch = null;
     const h = this.cell / 2;
     if (this.owner !== null) this.boxes.push({ b: [x0, y0, z0, x1, y1, z1], owner: this.owner });
     if (Math.max(x0, x1) <= this.min.x || Math.min(x0, x1) >= this.max.x || Math.max(y0, y1) <= this.min.y || Math.min(y0, y1) >= this.max.y || Math.max(z0, z1) <= this.min.z || Math.min(z0, z1) >= this.max.z) return;
@@ -204,7 +216,8 @@ export class LampField {
   // ---- the day in the same field (a deep street lit by shafts): how much of the sky each cell sees, and the sun come
   // back off whatever it falls on. Both are found by rays through the occupancy the lamps' shadows use.
   /** towards the sun, its colour times its power, and how much day there is (0 none); null: no day in the field */
-  daylight: { dir: THREE.Vector3; color: [number, number, number]; k: number; left: number; city?: boolean } | null = null;
+  daylight: { dir: THREE.Vector3; color: [number, number, number]; k: number; left: number; city?: boolean; circuit?: THREE.Box3 } | null = null;
+  private patch: SunPatch | null = null;
   /** the share of the sky each cell sees, 0 to 1 */
   sky: Float32Array | null = null;
   private sunSeen: Uint8Array | null = null;
@@ -305,6 +318,33 @@ export class LampField {
     return this.occ[(k * this.oy + j) * this.ox + i] === 1;
   }
 
+  private bounds(region?: THREE.Box3): Bounds {
+    const { nx, ny, nz, cell, min } = this;
+    if (!region) return [0,nx-1,0,ny-1,0,nz-1];
+    const cl = (v: number, lo: number, n: number) => Math.max(0, Math.min(n - 1, Math.floor((v-lo)/cell)));
+    return [
+      cl(region.min.x,min.x,nx), cl(region.max.x,min.x,nx),
+      cl(region.min.y,min.y,ny), cl(region.max.y,min.y,ny),
+      cl(region.min.z,min.z,nz), cl(region.max.z,min.z,nz),
+    ];
+  }
+
+  // A breaker changes the lamps, but the same roofs still hide the sun.
+  // Save just the daylight in this circuit before adding any lamp energy.
+  private saveSun(region: THREE.Box3, acc: Float32Array, dir: Float32Array): void {
+    const [a,b,c,d,e,f] = this.bounds(region), width = b-a+1;
+    const n = width * (d-c+1) * (f-e+1), sun = this.daylight!;
+    const light = new Float32Array(3*n), direction = new Float32Array(4*n);
+    let at = 0;
+    for (let z=e; z<=f; z++) for (let y=c; y<=d; y++) {
+      const start = (z*this.ny+y)*this.nx+a;
+      light.set(acc.subarray(start*3,(start+width)*3),at*3);
+      direction.set(dir.subarray(start*4,(start+width)*4),at*4);
+      at += width;
+    }
+    this.patch = { region: region.clone(), sun: sun.dir.clone(), k: sun.k, color: [...sun.color], light, direction };
+  }
+
   /** Bake every lamp into the field. About 0.1 s for 200 lamps in a 64 x 32 x 80 m box. */
   bake(region?: THREE.Box3): void {
     // (the first bake always runs: the textures must be filled once)
@@ -312,19 +352,33 @@ export class LampField {
     const t0 = performance.now();
     const { nx, ny, nz, cell, min } = this;
     // a region bakes only its own block of the field: a streamed cell and the reach of its lamps
-    const cl = (v: number, n: number) => Math.max(0, Math.min(n - 1, v));
-    const a0 = region ? cl(Math.floor((region.min.x - min.x) / cell), nx) : 0, a1 = region ? cl(Math.floor((region.max.x - min.x) / cell), nx) : nx - 1;
-    const b0 = region ? cl(Math.floor((region.min.y - min.y) / cell), ny) : 0, b1 = region ? cl(Math.floor((region.max.y - min.y) / cell), ny) : ny - 1;
-    const c0 = region ? cl(Math.floor((region.min.z - min.z) / cell), nz) : 0, c1 = region ? cl(Math.floor((region.max.z - min.z) / cell), nz) : nz - 1;
+    const [a0,a1,b0,b1,c0,c1] = this.bounds(region);
     if (!this.acc) { this.acc = new Float32Array(nx * ny * nz * 3); this.dir = new Float32Array(nx * ny * nz * 4); }
     const acc = this.acc, dir = this.dir!;
-    for (let k = c0; k <= c1; k++) for (let j = b0; j <= b1; j++) {
-      const row = (k * ny + j) * nx;
-      acc.fill(0, (row + a0) * 3, (row + a1 + 1) * 3); dir.fill(0, (row + a0) * 4, (row + a1 + 1) * 4);
+    const sun = this.daylight, patch = this.patch;
+    if (sun?.city && region && patch && patch.region.equals(region) && patch.sun.equals(sun.dir)
+        && sun.k === patch.k && sun.color.every((v,i) => v === patch.color[i])) {
+      const width = a1-a0+1;
+      let at = 0;
+      for (let k=c0; k<=c1; k++) for (let j=b0; j<=b1; j++) {
+        const start = (k*ny+j)*nx+a0;
+        acc.set(patch.light.subarray(at*3,(at+width)*3),start*3);
+        dir.set(patch.direction.subarray(at*4,(at+width)*4),start*4);
+        at += width;
+      }
+    } else if (sun) {
+      this.patch = null;
+      acc.fill(0); dir.fill(0);
+      this.bakeDay(acc, dir);
+      if (sun.city && sun.circuit) this.saveSun(sun.circuit,acc,dir);
+    } else {
+      this.patch = null;
+      for (let k = c0; k <= c1; k++) for (let j = b0; j <= b1; j++) {
+        const row = (k * ny + j) * nx;
+        acc.fill(0, (row + a0) * 3, (row + a1 + 1) * 3); dir.fill(0, (row + a0) * 4, (row + a1 + 1) * 4);
+      }
     }
     const step = cell * 0.5;
-    // (the day is baked whole: a region of it is not worth the care)
-    if (this.daylight) this.bakeDay(acc, dir);
     const sky = this.daylight ? this.sky : null;
     for (const l of this.lamps) {
       const R = l.radius;

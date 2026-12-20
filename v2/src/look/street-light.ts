@@ -2,6 +2,7 @@
 // +x bears 65° and +z bears 155° on the site plan. The city's 225° sun is at
 // a local bearing of 250°, or [-.470, .866, .171] in these coordinates.
 import * as THREE from 'three/webgpu';
+import { SQUARE_Y } from '../ground/atlas';
 import { onStall, STALLS } from '../places/stack/counters';
 import type { Look, LookOpts } from './index';
 import { DAY } from './day';
@@ -46,6 +47,9 @@ export function streetOcclusion(look: Look, builds: readonly PlaceInput[]): void
   }
 }
 
+/** The two circuits of Feed 08 and the spill of their lamps. */
+export const FEED_AREA = new THREE.Box3(new THREE.Vector3(-119,SQUARE_Y-6,-56),new THREE.Vector3(-18,SQUARE_Y+19,-13));
+
 export function lightStreet(look: Look, sun: number): void {
   const { day, lamps } = look;
   day.setSun(250, DAY.sun.height);
@@ -59,7 +63,7 @@ export function lightStreet(look: Look, sun: number): void {
     const cool = s.id === 'fong' || s.id === 'pang';
     look.lamp({ ...onStall(s,-.26,.295,1.96), r: cool ? .65 : 1, g: cool ? .89 : .74, b: cool ? 1 : .45, power: 4.8, radius: 2.65 });
   }
-  lamps.daylight = { dir: day.sunDir.value.clone(), color: [...DAY.ground], k: sun, left: 0.36, city: true };
+  lamps.daylight = { dir: day.sunDir.value.clone(), color: [...DAY.ground], k: sun, left: 0.36, city: true, circuit: FEED_AREA };
 }
 
 /** The visibility of the sky at the eye changes the adaptation, never the sun. */

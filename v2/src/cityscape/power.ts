@@ -4,6 +4,7 @@ import type { Vec } from '../core/hook';
 import { SQUARE_Y as F } from '../ground/atlas';
 import { Geo } from '../look/geo';
 import type { Lamp, LampField } from '../look/lamps';
+import { FEED_AREA } from '../look/street-light';
 import type { AudioEngine } from '../audio/engine';
 import { metalwork, lettering } from './fixtures';
 
@@ -92,7 +93,7 @@ export class StreetPower {
     const bits=+stallsOn+2*(+flatsOn);
     if(bits!==this.previous){
       for(const {lamp,full,bank} of this.circuits) lamp.power = bank&bits ? full : .016*full;
-      this.field?.bake(new T.Box3(V(-119,F-6,-56),V(-18,F+19,-13)));
+      this.field?.bake(FEED_AREA);
       this.audio.play(bits?'blackout_up':'blackout_down',{pos:blackout.feeder});
       this.previous=bits;
     }
