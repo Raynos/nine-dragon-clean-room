@@ -20,6 +20,7 @@ import type { Grade } from '../src/look/post';
 import { buildSquare, FIELD, SKY, WALK as SQUARE_WALK } from './square';
 import { buildCanyon, CANYON_FIELD, CANYON_WALK } from './canyon';
 import camerasJson from './cameras.json';
+import { ELEVATION, streetCameras, streetStand, STREET_WALK } from './street';
 
 const T0 = performance.now();
 const q = new URLSearchParams(location.search);
@@ -30,7 +31,8 @@ const forceWebGL = q.get('gl') === '1';
 const still = q.get('still') === '1';
 /** ?stand=canyon: the stand for the light of a deep street (canyon.ts), in place of the proof corner */
 const canyonStand = q.get('stand') === 'canyon';
-const WALK = canyonStand ? CANYON_WALK : SQUARE_WALK;
+const road = q.get('stand') === 'street';
+const WALK = road ? STREET_WALK : canyonStand ? CANYON_WALK : SQUARE_WALK;
 
 const renderer = new THREE.WebGPURenderer({ canvas, antialias: false, forceWebGL, powerPreference: 'high-performance' });
 const dpr = Number(q.get('dpr') ?? Math.min(devicePixelRatio, base.maxDpr));
@@ -39,7 +41,7 @@ renderer.setSize(innerWidth, innerHeight, false);
 renderer.toneMapping = THREE.NoToneMapping;
 renderer.info.autoReset = false;
 // (the stand has a sun: its shadow must be on before the first shader is built)
-if (new URLSearchParams(location.search).get('stand') === 'canyon') renderer.shadowMap.enabled = true;
+if (road || canyonStand) renderer.shadowMap.enabled = true;
 await renderer.init();
 const isGL = (renderer.backend as any).isWebGLBackend === true;
 
@@ -49,7 +51,7 @@ const camera = new THREE.PerspectiveCamera(portrait ? 74 : 58, innerWidth / inne
 
 // ---- cameras: the look loop's fixed set (cameras.json), never moved between rounds ----
 interface Cam { id: string; pos: number[]; look: number[]; fov?: number; fovTall?: number; up?: number[] }
-const CAMS: Cam[] = (camerasJson as any).cameras;
+const CAMS: Cam[] = [...camerasJson.cameras, ...streetCameras(portrait)];
 function pose(c: Cam | string): void {
   const cam = typeof c === 'string' ? CAMS.find(k => k.id === c) : c;
   if (!cam) throw new Error(`no camera ${c}`);
@@ -70,11 +72,13 @@ let look: Look;
 const tBuild0 = performance.now();
 // (a stand is built open: nothing of it is cut away to let the sun in)
 if (canyonStand) OPEN.on = false;
-look = await createLook(renderer, scene, camera, base, canyonStand
+if (road) pose(q.get('cam') ?? 'street');
+const play = road ? await streetStand(renderer, scene, camera, base, q) : null;
+look = play?.place.look ?? await createLook(renderer, scene, camera, base, canyonStand
   ? { fieldMin: CANYON_FIELD.min, fieldMax: CANYON_FIELD.max, fieldCell: 2, groundY: 0, byOpenness: true, mirrorLayer: 3, salt: q.get('cold') ? Math.floor(Math.random() * 1e6) : 0, grade: (q.get('grade') ?? 'a') as Grade }
   : { fieldMin: FIELD.min, fieldMax: FIELD.max, groundY: 0, sky: SKY, salt: q.get('cold') ? Math.floor(Math.random() * 1e6) : 0, grade: (q.get('grade') ?? 'a') as Grade });
 const canyon = canyonStand ? buildCanyon(look, { sun: Number(q.get('sun') ?? 1), dress: q.get('dress') !== '0', shadowMap: base.shadowMap }) : null;
-const square = canyon ? { update: (t: number) => canyon.update(t, camera.position) } : buildSquare(look);
+const square = play ?? (canyon ? { update: (t: number) => canyon.update(t, camera.position) } : buildSquare(look));
 // taste dials for an A/B/C board: ?mist=a|b|c, ?neon=a|b|c
 const mist = q.get('mist'), neon = q.get('neon');
 if (mist) { look.air.scatter.value = { a: 0.04, b: 0.16, c: 0.45 }[mist] ?? 0.16; look.air.density.value = { a: 0.002, b: 0.005, c: 0.014 }[mist] ?? 0.005; }
@@ -86,9 +90,9 @@ if (neon === 'a' || neon === 'c') {
   look.air.scatter.value *= hot ? 2.2 : 0.5;
 }
 const tBuilt = performance.now();
-pose(q.get('cam') ?? (canyonStand ? 'canyon' : 'hero'));
-if (!q.get('cam') && (q.get('walk') ? q.get('walk') === '1' : matchMedia('(pointer: coarse)').matches)) { camera.position.set(WALK.start[0], 1.7, WALK.start[1]); yaw = 0; pitch = 0.08; }
-await look.finish(canyonStand ? new THREE.Vector3(0, 6, 4) : new THREE.Vector3(0, 2.2, -14));
+pose(q.get('cam') ?? (road ? 'street' : canyonStand ? 'canyon' : 'hero'));
+if (!q.get('cam') && (q.get('walk') ? q.get('walk') === '1' : matchMedia('(pointer: coarse)').matches)) { camera.position.set(WALK.start[0], (road ? ELEVATION : 0) + 1.7, WALK.start[1]); yaw = road ? -Math.PI / 2 : 0; pitch = 0.08; }
+if (!road) await look.finish(canyonStand ? new THREE.Vector3(0, 6, 4) : new THREE.Vector3(0, 2.2, -14));
 if (neon === 'a' || neon === 'c') { const b: any = look.post.bloomNode; b.strength.value = neon === "c" ? 0.85 : 0.05; }
 // ?actor=1: the cutscene key and rim on a stand-in at the first mark
 if (q.get('actor')) look.lightActor(new THREE.Vector3(WALK.marks[0][0], 0, WALK.marks[0][1]));
@@ -133,8 +137,8 @@ function frame(time: number, fromLoop = false): void {
   renderer.info.reset();
   passLog = {};
   simTime = time;
-  square.update(time);
-  look.frame(time);
+  if ('frame' in square) square.frame(time);
+  else { square.update(time); look.frame(time); }
   stats = {
     draws: renderer.info.render.drawCalls, tris: renderer.info.render.triangles,
     scene: passLog.scene?.draws ?? 0, mirror: passLog.mirror?.draws ?? 0, post: passLog.post?.draws ?? 0,
@@ -289,7 +293,7 @@ function fly(dt: number): void {
     // one axis at a time, so a wall is slid along and never entered
     if (standable(p.x + dx, p.z)) p.x += dx;
     if (standable(p.x, p.z + dz)) p.z += dz;
-    p.y = EYE;
+    p.y = EYE + (road ? ELEVATION : 0);
   } else {
     const sp = (keys.has('ShiftLeft') ? 14 : 4) * dt;
     camera.position.addScaledVector(f, sp * mz).addScaledVector(rgt, sp * mx);
@@ -339,7 +343,7 @@ renderer.setAnimationLoop((now: number) => {
 });
 
 (window as any).__look = {
-  ready: true, look, scene, camera, renderer, canyon, cams: CAMS, pose: (c: Cam | string) => { pose(c); frame(simTime); }, shot, shootSet, clip, measure,
+  ready: true, look, scene, camera, renderer, canyon, play, cams: CAMS, pose: (c: Cam | string) => { pose(c); frame(simTime); }, shot, shootSet, clip, measure,
   frame: (t?: number) => frame(t ?? simTime + 1 / 30), stats: () => ({ ...stats, passes: passLog, programs: programs() }),
   run: (on: boolean) => { running = on; },
   /** what a ray from `p` meets first (towards the sun when no way is given): for finding what throws a shadow */

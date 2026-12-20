@@ -19,6 +19,9 @@ import { bountyWall, lanternString, paifang, temple } from './sets';
 import { bench, booth, clockTower, daySign, dragonPost, giantTooth, greatLantern, handCart, noodleBowl, portal, postClock, railBeam, railPier, teaStall, tree, turningSign } from './pieces';
 import { makeShellMaterial } from './shell';
 import { shopFit, TRADES } from './wares';
+import { STREET_ID } from './street-plan';
+import { dressStreet, type StreetScene } from './street';
+import { adaptStreet, lightStreet, streetField } from './street-light';
 
 /** what the mirror in the wet paving draws: the place and the far city, and nobody who walks in them */
 const MIRROR = 3;
@@ -225,6 +228,8 @@ export class PlaceLook {
   /** cloth roofs: they throw a shadow the sun comes partly through */
   private veils: THREE.Mesh[] = [];
   private groundY = 0;
+  private street: StreetScene | null = null;
+  private adaptation = 0;
   /** the kit's modules by where they stand: a place's own (its box is the place's) and its homes a square of ground at a time */
   /** things that turn about their own upright axis, a turn in about 40 s */
   private turning: THREE.Group[] = [];
@@ -260,17 +265,20 @@ export class PlaceLook {
       if (f.shade === 'floor' && !f.rot && f.hx > 1.5 && f.hz > 1.5) { const k = Math.round((f.y + f.hy) * 20); tops.set(k, (tops.get(k) ?? 0) + f.hx * f.hz); }
     }
     const mid = min.clone().add(max).multiplyScalar(0.5), half = Math.max(max.x - min.x, max.z - min.z) / 2;
-    const groundY = tops.size ? [...tops].sort((a, b) => b[1] - a[1])[0][0] / 20 : p.at.y - 0.8;
-    // by day the lamps are out: no pool of them in every shader, and a small field that is baked once and left
+    const road = p.builds.find(b => b.id === STREET_ID);
+    const roadFloor = road?.parts.find(f => f.shade === 'floor' && !f.ghost && !f.rot);
+    const groundY = roadFloor ? roadFloor.y + roadFloor.hy : tops.size ? [...tops].sort((a, b) => b[1] - a[1])[0][0] / 20 : p.at.y - 0.8;
+    // The deep street has working lamps at noon. Keep the open places on their original daylight path.
     const cell = 2, size = new THREE.Vector3(64, 32, 64), fmin = new THREE.Vector3(Math.floor(p.at.x / cell) * cell - 32, Math.floor(p.at.y / cell) * cell - 8, Math.floor(p.at.z / cell) * cell - 32);
-    const look = await createLook(p.renderer, scene, camera, p.tier, { fieldMin: fmin, fieldMax: fmin.clone().add(size), fieldCell: cell, mirrorLayer: MIRROR, tweak: { lights: 0, clustered: false } });
-    look.kit.sinks.lamp = (l) => l;
+    const look = await createLook(p.renderer, scene, camera, p.tier, road ? streetField(groundY) : { fieldMin: fmin, fieldMax: fmin.clone().add(size), fieldCell: cell, mirrorLayer: MIRROR, tweak: { lights: 0, clustered: false } });
+    if (!road) look.kit.sinks.lamp = (l) => l;
     lap('look');
     const me = new PlaceLook(look, p);
     me.groundY = groundY;
     me.heroAt.set(p.at.x, p.at.y, p.at.z);
     const q = new URLSearchParams(location.search).get('day');
     if (q !== null && q !== '') me.dayHeld = Math.min(1, Math.max(0, Number(q)));
+    if (road) lightStreet(look, me.dayHeld ?? 1);
     p.done?.(0.15);
 
     // ---- every District, whole: its fixed parts a few meshes each, its kit modules one batch for all of them ----
@@ -280,6 +288,12 @@ export class PlaceLook {
       const d = dressInto(look, b, { flat: true, setPiece: (chunk, mark, parts, hide) => setPiece(look, chunk, mark, parts, hide) });
       const box = new THREE.Box3();
       for (const f of b.parts) if (!f.ghost) { const r = f.rot ? Math.hypot(f.hx, f.hy, f.hz) : 0; box.expandByPoint(new THREE.Vector3(f.x - (r || f.hx), f.y - (r || f.hy), f.z - (r || f.hz))); box.expandByPoint(new THREE.Vector3(f.x + (r || f.hx), f.y + (r || f.hy), f.z + (r || f.hz))); }
+      if (b === road) {
+        const here = me.street = dressStreet(look, d.chunk, groundY);
+        me.group.add(here.group);
+        box.union(here.bounds);
+        min.min(box.min); max.max(box.max);
+      }
       const statics = d.chunk.buildStatics();
       // (what lies under the wet paving is never in its mirror: a place whose middle is well below it is such a place,
       // whatever stair or gate of it comes up to the paving)
@@ -357,12 +371,15 @@ export class PlaceLook {
     }
     look.ground.target.position.y = groundY + 0.03;
     // what the mirror sees and what throws the far shadow: all of the place that is not small dressing
+    me.group.updateMatrixWorld(true);
     me.group.traverse((o) => {
       const m = o as THREE.Mesh;
       if (!m.isMesh) return;
       // (walls, floors, set pieces and far blocks are in the mirror; panes, boards and oddments are not)
       const inst = m as THREE.InstancedMesh;
+      if (m.userData.moving) return;
       if (m.layers.mask === 1 && !inst.isInstancedMesh && !m.userData.low) m.layers.enable(MIRROR);
+      if (road && (m.name === 'kit:glass' || m.name === 'kit:sign')) m.layers.enable(MIRROR);
       if (m.castShadow) { me.blocks.push(m); if (phone) m.castShadow = false; else m.layers.enable(SHADOW); }
       else if (m.userData.veil) me.veils.push(m);
     });
@@ -450,7 +467,8 @@ export class PlaceLook {
   private light(ease: number): void {
     const { look, page } = this;
     applyLight({ day: look.day, sun: page.view.sun, fill: page.view.fill, sunFrom: page.view.sunFrom, scene: page.view.scene, post: look.post, envIntensity: look.envIntensity, phone: page.tier.name === 'phone', lift: this.portrait }, this.heroAt.y, this.groundY, ease, this.dayHeld);
-    look.lamps.out = look.day.k.value > 0.985;
+    if (this.street) this.adaptation = adaptStreet(look, page.view.sun, page.view.sunFrom, ease, this.adaptation);
+    look.lamps.out = !this.street && look.day.k.value > 0.985;
   }
 
   private pose(m: Mover, feet: { x: number; y: number; z: number }): void {
@@ -498,19 +516,20 @@ export class PlaceLook {
   private static box = new THREE.Box3();
 
   /** One frame, in place of the page's own. */
-  frame(): void {
-    const now = performance.now(), info = this.page.renderer.info;
+  frame(fixedTime?: number): void {
+    const now = performance.now(), info = this.page.renderer.info, t = fixedTime ?? (now - this.t0) / 1000;
     // (the game brings its own Courier after the look is made)
     const body = (this.page.view as unknown as { body?: THREE.Object3D | null }).body;
     if (body && body !== this.hero) { this.hero = body; body.traverse((o) => o.layers.enable(SHADOW)); }
-    this.light(0.04);
+    this.light(fixedTime === undefined ? 0.04 : 1);
     this.look.day.far(this.page.renderer, this.heroAt, this.blocks, this.veils);
-    this.trains?.((now - this.t0) / 1000);
-    for (const g of this.turning) { g.rotation.y = ((now - this.t0) / 1000) * 0.16; g.updateMatrixWorld(true); }
+    this.street?.update(t);
+    this.trains?.(t);
+    for (const g of this.turning) { g.rotation.y = t * 0.16; g.updateMatrixWorld(true); }
     this.see(now);
     info.autoReset = false;
     info.reset();
-    this.look.frame((now - this.t0) / 1000);
+    this.look.frame(t);
     this.stats = { draws: info.render.drawCalls, tris: info.render.triangles };
   }
 }
