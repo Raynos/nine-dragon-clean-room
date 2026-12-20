@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T15:53:00Z",
+  "updated": "2026-12-20T15:55:00Z",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -16715,9 +16715,841 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/instrument-artisan",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "pile-forest.steel-lattice-column",
+      "name": "steel lattice column",
+      "pack": "Pile Forest architectural salvage",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Pile Forest"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pile-forest",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "pile-forest.decorative-concrete-pier",
+      "name": "decorative concrete pier",
+      "pack": "Pile Forest architectural salvage",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Pile Forest"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pile-forest",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "pile-forest.masonry-retaining-block",
+      "name": "masonry retaining block",
+      "pack": "Pile Forest architectural salvage",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Pile Forest"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pile-forest",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "pile-forest.corroded-diagonal-brace",
+      "name": "corroded diagonal brace",
+      "pack": "Pile Forest architectural salvage",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Pile Forest"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pile-forest",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "pile-forest.corrugated-utility-bunker",
+      "name": "corrugated utility bunker",
+      "pack": "Pile Forest architectural salvage",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Pile Forest"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pile-forest",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "pile-forest.salvaged-plank-pallet",
+      "name": "salvaged plank pallet",
+      "pack": "Pile Forest architectural salvage",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Pile Forest"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pile-forest",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "pile-forest.hollow-salvage-pipes",
+      "name": "hollow salvage pipes",
+      "pack": "Pile Forest architectural salvage",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Pile Forest"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pile-forest",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "pile-forest.concrete-rubble-cluster",
+      "name": "concrete rubble cluster",
+      "pack": "Pile Forest architectural salvage",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Pile Forest"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pile-forest",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "pile-forest.warning-board",
+      "name": "warning board",
+      "pack": "Pile Forest architectural salvage",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Pile Forest"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pile-forest",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "pile-forest.guarded-industrial-lamp",
+      "name": "guarded industrial lamp",
+      "pack": "Pile Forest architectural salvage",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Pile Forest"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pile-forest",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "ghost-station.boarded-exit",
+      "name": "boarded exit",
+      "pack": "Ghost Station abandoned fixtures R1B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Ghost Station"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-station",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "ghost-station.sealed-ticket-booth",
+      "name": "sealed ticket booth",
+      "pack": "Ghost Station abandoned fixtures R1B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Ghost Station"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-station",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "ghost-station.obsolete-vending-machine",
+      "name": "obsolete vending machine",
+      "pack": "Ghost Station abandoned fixtures R1B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Ghost Station"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-station",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "ghost-station.static-turnstile-pair",
+      "name": "static turnstile pair",
+      "pack": "Ghost Station abandoned fixtures R1B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Ghost Station"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-station",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "ghost-station.lost-baggage-shelf",
+      "name": "lost baggage shelf",
+      "pack": "Ghost Station abandoned fixtures R1B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Ghost Station"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-station",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "ghost-station.station-bench",
+      "name": "station bench",
+      "pack": "Ghost Station abandoned fixtures R1B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Ghost Station"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-station",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "ghost-station.route-and-analog-clock",
+      "name": "route and analog clock",
+      "pack": "Ghost Station abandoned fixtures R1B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Ghost Station"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-station",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "ghost-station.sealed-service-booth",
+      "name": "sealed service booth",
+      "pack": "Ghost Station abandoned fixtures R1B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Ghost Station"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-station",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "ghost-station.fractured-floor-tile-fragments",
+      "name": "fractured floor tile fragments",
+      "pack": "Ghost Station abandoned fixtures R1B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Ghost Station"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-station",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "balance-cloud-terrace.curved-stone-bench",
+      "name": "curved stone bench",
+      "pack": "Balance and Cloud Terrace furnishings B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "The Balance",
+        "Cloud Terrace"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/balance-cloud-terrace",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "balance-cloud-terrace.octagonal-pavilion",
+      "name": "octagonal pavilion",
+      "pack": "Balance and Cloud Terrace furnishings B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "The Balance",
+        "Cloud Terrace"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/balance-cloud-terrace",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "balance-cloud-terrace.ornate-stone-planter",
+      "name": "ornate stone planter",
+      "pack": "Balance and Cloud Terrace furnishings B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "The Balance",
+        "Cloud Terrace"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/balance-cloud-terrace",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "balance-cloud-terrace.tiled-wall-perforated-screen",
+      "name": "tiled wall perforated screen",
+      "pack": "Balance and Cloud Terrace furnishings B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "The Balance",
+        "Cloud Terrace"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/balance-cloud-terrace",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "balance-cloud-terrace.wind-chime-bracket",
+      "name": "wind chime bracket",
+      "pack": "Balance and Cloud Terrace furnishings B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "The Balance",
+        "Cloud Terrace"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/balance-cloud-terrace",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "balance-cloud-terrace.bentwood-garden-bench",
+      "name": "bentwood garden bench",
+      "pack": "Balance and Cloud Terrace furnishings B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "The Balance",
+        "Cloud Terrace"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/balance-cloud-terrace",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "balance-cloud-terrace.decorative-water-basin",
+      "name": "decorative water basin",
+      "pack": "Balance and Cloud Terrace furnishings B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "The Balance",
+        "Cloud Terrace"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/balance-cloud-terrace",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "balance-cloud-terrace.stepped-vertical-planting",
+      "name": "stepped vertical planting",
+      "pack": "Balance and Cloud Terrace furnishings B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "The Balance",
+        "Cloud Terrace"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/balance-cloud-terrace",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "fort-ornaments.moon-gate",
+      "name": "moon gate",
+      "pack": "Fort Ward ceremonial architecture and ornaments",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Fort Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/fort-ornaments",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "fort-ornaments.triple-ceremonial-arch",
+      "name": "triple ceremonial arch",
+      "pack": "Fort Ward ceremonial architecture and ornaments",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Fort Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/fort-ornaments",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "fort-ornaments.timber-paifang",
+      "name": "timber paifang",
+      "pack": "Fort Ward ceremonial architecture and ornaments",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Fort Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/fort-ornaments",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "fort-ornaments.two-tier-pagoda-display-kiosk",
+      "name": "two-tier pagoda display kiosk",
+      "pack": "Fort Ward ceremonial architecture and ornaments",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Fort Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/fort-ornaments",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "fort-ornaments.stepped-ornamental-low-wall",
+      "name": "stepped ornamental low wall",
+      "pack": "Fort Ward ceremonial architecture and ornaments",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Fort Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/fort-ornaments",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "fort-ornaments.carved-cloud-frieze",
+      "name": "carved cloud frieze",
+      "pack": "Fort Ward ceremonial architecture and ornaments",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Fort Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/fort-ornaments",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "fort-ornaments.stylized-guardian-lion",
+      "name": "stylized guardian lion",
+      "pack": "Fort Ward ceremonial architecture and ornaments",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Fort Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/fort-ornaments",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "fort-ornaments.mythic-roof-finial",
+      "name": "mythic roof finial",
+      "pack": "Fort Ward ceremonial architecture and ornaments",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Fort Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/fort-ornaments",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "barracks-residential.stacked-bunk-and-bedding",
+      "name": "stacked bunk and bedding",
+      "pack": "Visor Barracks residential fixtures V1.1",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Visor Barracks"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barracks-residential",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "barracks-residential.compact-lockers",
+      "name": "compact lockers",
+      "pack": "Visor Barracks residential fixtures V1.1",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Visor Barracks"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barracks-residential",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "barracks-residential.gear-storage-shelving",
+      "name": "gear storage shelving",
+      "pack": "Visor Barracks residential fixtures V1.1",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Visor Barracks"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barracks-residential",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "barracks-residential.towel-rack",
+      "name": "towel rack",
+      "pack": "Visor Barracks residential fixtures V1.1",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Visor Barracks"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barracks-residential",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "barracks-residential.wash-counter",
+      "name": "wash counter",
+      "pack": "Visor Barracks residential fixtures V1.1",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Visor Barracks"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barracks-residential",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "barracks-residential.desk",
+      "name": "desk",
+      "pack": "Visor Barracks residential fixtures V1.1",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Visor Barracks"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barracks-residential",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "barracks-residential.uniform-wall-hooks",
+      "name": "uniform wall hooks",
+      "pack": "Visor Barracks residential fixtures V1.1",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Visor Barracks"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barracks-residential",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "barracks-residential.bench",
+      "name": "bench",
+      "pack": "Visor Barracks residential fixtures V1.1",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Visor Barracks"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barracks-residential",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "canonical-furniture-v2.canonical-barber-chair",
+      "name": "canonical barber chair",
+      "pack": "Canonical furniture near and medium V2",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Eighteen Steps",
+        "Rooftop Town",
+        "Visor Barracks"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/canonical-furniture-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "canonical-furniture-v2.canonical-community-table",
+      "name": "canonical community table",
+      "pack": "Canonical furniture near and medium V2",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Eighteen Steps",
+        "Rooftop Town",
+        "Visor Barracks"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/canonical-furniture-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "canonical-furniture-v2.canonical-padded-stool",
+      "name": "canonical padded stool",
+      "pack": "Canonical furniture near and medium V2",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Eighteen Steps",
+        "Rooftop Town",
+        "Visor Barracks"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/canonical-furniture-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "canonical-furniture-v2.canonical-residential-bunk",
+      "name": "canonical residential bunk",
+      "pack": "Canonical furniture near and medium V2",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Eighteen Steps",
+        "Rooftop Town",
+        "Visor Barracks"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/canonical-furniture-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Canonical furniture near and medium V2",
+      "desc": "Four separately rooted standalone props, actual two-row visual near/mid comparison: chair, social table and stool, residential bunk. Feature-preserving medium upholstery corrected; separately documented collision and placement guidance. Not game/device certification.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/canonical-furniture-v2",
+      "status": "prototype / source checkpoint",
+      "preview": "previews/canonical-furniture-lods.jpg",
+      "morePreviews": []
+    },
+    {
+      "name": "Visor Barracks residential fixtures V1.1",
+      "desc": "8 independent metric anchored furnishings with actual medium LODs, original PBR. Fixed most bedding intersections and mounted sink/hooks; some raised blanket fold remains. Decorative residential furniture only. No weapons/combat systems.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barracks-residential",
+      "status": "prototype / source checkpoint",
+      "preview": "previews/barracks-room.jpg",
+      "morePreviews": [
+        "previews/barracks-bunk.jpg"
+      ]
+    },
+    {
+      "name": "Fort Ward ceremonial architecture and ornaments",
+      "desc": "8 original decorative architecture/families ×3 LOD 63,396/28,632/10,400 tris, stable pivots, worst bounds drift .75cm. Distinct arches and swept roofs, stylized lion (not realistic historical carving). Native near photos; nonfunctional ceremonial art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/fort-ornaments",
+      "status": "prototype / source checkpoint",
+      "preview": "previews/fort-pagoda.jpg",
+      "morePreviews": [
+        "previews/fort-court.jpg",
+        "previews/fort-guardian.jpg"
+      ]
+    },
+    {
+      "name": "Balance and Cloud Terrace furnishings B",
+      "desc": "8 original furnishings ×3 LOD 64,632/28,308/26,088 tris. 66 spatial tests, 720 roof/wood and 324 bench/iron separation probes; fixed roof and backrest crossings. Actual near and representative far stage.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/balance-cloud-terrace",
+      "status": "prototype / source checkpoint",
+      "preview": "previews/balance-pavilion-screen.jpg",
+      "morePreviews": [
+        "previews/balance-stone-bentwood-basin.jpg",
+        "previews/balance-planting-chimes.jpg",
+        "previews/balance-far-pavilion-screen.jpg"
+      ]
+    },
+    {
+      "name": "Ghost Station abandoned fixtures R1B",
+      "desc": "9 modules ×2 LOD 12,939/4,407 tris; 72 actual crack probes and localized wear. True boarded exit, sealed ticket and service booths, route signage, static obsolete vending and turnstiles. Near stage proof only, not a playable station.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-station",
+      "status": "prototype / source checkpoint",
+      "preview": "previews/ghost-station-hall.jpg",
+      "morePreviews": [
+        "previews/ghost-station-tickets.jpg",
+        "previews/ghost-station-closed.jpg"
+      ]
+    },
+    {
+      "name": "Pile Forest architectural salvage",
+      "desc": "10 decorative modular original static architectural props, 48,600/15,912/11,240 tris; ground and pivots verified. Real tube apertures, steel lattice, corrugated bunker, corrected jamb and grounded hardware. Not structural engineering.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pile-forest",
+      "status": "prototype / source checkpoint",
+      "preview": "previews/pile-forest-hero.jpg",
+      "morePreviews": [
+        "previews/pile-forest-detail.jpg",
+        "previews/pile-forest-left.jpg",
+        "previews/pile-forest-macro.jpg"
+      ]
+    },
     {
       "name": "Traditional instrument artisan V1.1",
       "desc": "10 original static craft modules, distinct curved pipa, guzheng with fine strings and bridge array, twin erhu, dizi case, ruan, brocade cases, carved stand/bench and score books. Actual 32,130/10,224 tris, 10 matched pivots and supported cradles, near shots checked. No functional sound or tuning.",
