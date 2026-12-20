@@ -205,7 +205,11 @@ export class ChapterScenes {
             hero.contact = { weight, left: point(.172,1.16,.652), bow:.18 };
           }
         }
-        if (run.data.id === 'under-the-scales') now.get('pole')!.low = true;
+        if (run.data.id === 'under-the-scales') {
+          const pole = now.get('pole')!;
+          if (t < .93) pole.low = true;
+          else pole.contact = { weight: Math.min(1, (t - .93) * 2), bow: .18, curl: .34 };
+        }
         if (run.data.id === 'carriage-three' && t > run.score.lines.at(-1)!.t + .24) {
           now.get('tenant')!.low = true; now.get('courier')!.low = true;
         }

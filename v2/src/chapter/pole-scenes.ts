@@ -99,10 +99,10 @@ export const UNDER_SCALES: SceneData = {
   faces: { pole: [{ t: 0, pose: { browSad: .72, press: .6, squint: .47 } }], ling: [{ t: .33, pose: { frown: .6 } }] },
   music: [{ t: 0, mood: 'silence' }],
   shots: [
-    track(0, 'Down to his height', [.04, 1, .03], [2.37, 1.76, 1.13], [1.35, .95, .93], 47, 59),
-    track('pole.yield-.16', 'Iron at rest', [.04, .98, .01], [.92, .82, 1.31], [.63, .8, 1.22], 42, 57),
-    track('pole.yield#5', 'The scale reads eight twenty', [2.56, 1.25, -.58], [1.47, 1.52, .64], [1.97, 1.36, .38], 42, 57),
-    close('ling.fate-.6', 'No witness', 'ling', -36, -8),
-    close('ling.fate$-.22', 'Leave it to you', 'courier', -149, -13),
+    track(0, 'The cleaver is down', [.64, 1.04, .51], [-.78, 1.67, 3.8], [-.42, 1.54, 3.56], 48, 64),
+    track('pole.yield-.16', 'Iron at rest', [.075, 1.81, .08], [1.12, 1.44, .68], [.96, 1.54, .57], 34, 46),
+    track('pole.yield#5', 'The scale reads eight twenty', [2.56, 1.29, -.58], [2.93, 1.42, .51], [2.94, 1.39, .36], 42, 57),
+    track('ling.fate-.6', 'No witness', [1.85, 1.428, .214], [.71, 1.55, .64], [.82, 1.51, .61], 29, 43),
+    track('ling.fate$-.22', 'Leave it to you', [.929, 1.58, 1.31], [.68, 1.27, .24], [.61, 1.24, .31], 30, 48),
   ],
 };
