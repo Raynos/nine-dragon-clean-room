@@ -8,6 +8,8 @@ The title now asks once for a fresh document on a missing startup module. It kee
 
 `node v2/tools/bench-boot.mjs "$URL"` uses an isolated browser for each case. With the production preview it passed temporary and persistent HTTP 503 responses for both the entry script and the imported city module, plus an application error. The two temporary failures reached play with two document requests each. Permanent failures stopped at two requests. An application error stopped at one. The test also checks the address and issues a late failure signal during play.
 
+The same five cases passed on the [live Pages build](https://raynos.github.io/nine-dragon-clean-room/play/) on 20 December. Chrome simulated the missing files inside isolated tabs. Both short outages recovered to gameplay. The two longer outages offered a retry and the simulated code error kept its diagnostic on screen.
+
 The voice loader retries a failed request independently. [Audio tests](../../../v2/tests/audio/voices.test.ts) cover a 503 during Shan’s whisper, a stalled take, a missed mouth track and cancellation. The second request keeps the same take. A voice transfer cannot restart the city.
 
 ## December 20, 2026 run

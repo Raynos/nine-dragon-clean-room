@@ -2,6 +2,8 @@
 
 [Play Dead Drop · Levels 1–6](https://raynos.github.io/nine-dragon-clean-room/play/) · [Walk the districts](https://raynos.github.io/nine-dragon-clean-room/) · [Build progress and test results](docs/v2/astra/BUILD.md)
 
+[Compare 24 pairs of progress photos](https://nine-dragon-field-notes.raynos.chatgpt.site/#changes) · [Try Seven’s table](https://nine-dragon-field-notes.raynos.chatgpt.site/#sevens-table) · [Keep playtest notes](https://nine-dragon-field-notes.raynos.chatgpt.site/#notes)
+
 > **Current V2 plans** · [City Megabuild](docs/v2/astra/CITY-MEGABUILD.md) · [Levels 1–6](docs/v2/astra/LEVELS-1-6.md) · [Graphics Maxx](docs/v2/astra/GRAPHICS-MAXX.md)
 >
 > Original V1 brief below.

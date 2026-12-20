@@ -23,6 +23,16 @@ Rail times are simulation seconds from boarding to standing on the arrival platf
 
 The full-geometry simulation also double-jumps from the Station platform onto a passing roof, starting on ordinary ground. The focused suite passed 35 tests, including carriage combat and the ending.
 
+## Putting the crossbow away
+
+Watch the Cleaver Boy’s front foot when the crossbow drops. His overhead warning and the red angle on the platform should tell you where to step. On the rack, watch the green ring. A second tap just before the wrist recovers should carry you up with the laundry.
+
+| Looking down the sights | Back in melee | Catching the laundry rack |
+|---|---|---|
+| ![The crossbow points at the approaching Cleaver Boy.](photos/active-threat-sights.jpg) | ![The camera returns behind the Courier as the attacker signals a running chop.](photos/active-threat-return.jpg) | ![The Courier lands under the green ring on the rising laundry rack.](photos/on-moving-laundry-rack.jpg) |
+
+These images come from the [public build](https://raynos.github.io/nine-dragon-clean-room/play/) at 390 × 844 with touch emulation in Chrome. The test places a level-two Cleaver Boy nine metres away so each run starts at the same distance. It uses a separate save beside the laundry crank. During combat the heading changed by 5.29° with touch and 4.98° with mouse and keyboard. It stayed steady on the quiet platform with both controls. A tap 133 ms before recovery caught the rack as it rose at 6.65 m/s. Physical phone handling still needs a player check.
+
 ## Goods Yard rack
 
 The first laundry route tells the player to use the green ring when the rack starts rising. A throw tapped at a marked ring during wrist recovery can now wait briefly for the wrist, while retaining the selected ring. The game still checks the ring’s distance, line of sight and availability before casting.
