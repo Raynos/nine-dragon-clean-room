@@ -542,3 +542,26 @@ export const WORK_LINES = {
   'chow.work-escort': ['chow', '[calling across the room] Walk the new hand from the return line to the first wheel.'],
   'chow.work-paid': ['chow', '[happy with the work] Good hands. Here’s your day’s pay.'],
 } as const;
+
+export const CROSSINGS = {
+  'pang.counter': ['pang', '[matter of fact, over a counter] The railway writes off a lot of good wire. Put it to work.'],
+  'ho.counter': ['ho', '[warmly advising] The fish people buy fresh cord. You should too.'],
+  'fei.counter': ['fei', '[with a dry smile] Turn the sole over. The old one never failed on the side you could see.'],
+  'fong.counter': ['fong', '[clinical, kind] These are spare wraps. Start with the one that fits.'],
+  'chow.counter': ['chow', '[proprietary] Take the fittings that still have their threads. I paid for those myself.'],
+  'pang.sky': ['pang', '[quietly pointing across the gap] Count the windows in that bridge. Thirty families live over the tracks.'],
+  'ho.sky': ['ho', '[softly amused] See that red star? My father could find his way home by that.'],
+  'fei.sky': ['fei', '[remembering, affectionate] On a clear day, you can see all the way down to the kettle on my sister’s stove.'],
+  'fong.sky': ['fong', '[a pause, then smiling] That little noodle stand kept the night shift alive.'],
+  'chow.sky': ['chow', '[slow, reflective] People call it the red main. My mother used to call it the spine.'],
+  'pang.winders': ['pang', '[hushed, near the ticking of clocks] The short hand lies. Listen for the little clock that’s out of step.'],
+  'pang.minute': ['pang', '[quietly surprised] We got our minute back. Think I’ll spend mine here.'],
+  'ho.darkroom': ['ho', '[in a dark room, serious] Keep the red lamp on. Give the paper a few seconds in the tray.'],
+  'ho.negative': ['ho', '[moved, softly laughing] Look at that. There were still birds in the market.'],
+  'yee.wish': ['yee', '[telling a child a secret] Pick a lantern. Write a name where only the light can read it.'],
+  'yee.love': ['yee', '[fondly, nearly to himself] I wrote my grandson’s name on the first one.'],
+  'fong.ceiling': ['fong', '[whispering, careful] Close the curtain. The children made their own sky in here.'],
+  'fong.stars': ['fong', '[whispering in wonder] Every star is a hole in an old milk tin.'],
+  'chow.green': ['chow', '[friendly, giving directions] A little water from the pipe. Easy. Those roots like it warm.'],
+  'chow.mint': ['chow', '[delighted at new leaves] Smell that? Fresh mint. All the way down here.'],
+} as const;
