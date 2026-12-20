@@ -199,6 +199,8 @@ design leaves the solution open. Passing the tests alone cannot award a 9.
 
 [Audio and speech audit](AUDIO.md) records the M10 mixer, speech and browser lifecycle checks.
 
+[Movement and camera controls](CONTROLS.md) records the M8 traversal and M9 sights checks in production Chrome.
+
 [Handoff](../HANDOFF.md), [Square One](../SQUARE-ONE.md) and
 [Dead Drop](../DEAD-DROP.md) govern scope, lighting, missions, optional
 play and the HUD. [Polish](../POLISH.md) supplies camera, movement, combat
