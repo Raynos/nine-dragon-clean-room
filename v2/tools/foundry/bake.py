@@ -124,6 +124,7 @@ class Model:
                     colour = np.tile(pbr.get("baseColorFactor", [1, 1, 1, 1])[:3], (len(points), 1)).astype(float)
                     if "COLOR_0" in attrs:
                         colour *= self.attribute(attrs["COLOR_0"])[:, :3]
+                    colour *= spec.get("albedo", 1.0)
                     finish = np.tile([pbr.get("roughnessFactor", 1), pbr.get("metallicFactor", 1)], (len(points), 1)).astype(float)
                     if "metallicRoughnessTexture" in pbr:
                         mr = pbr["metallicRoughnessTexture"]
@@ -139,6 +140,29 @@ class Model:
 
         for node in g["scenes"][g.get("scene", 0)]["nodes"]:
             yield from visit(node, np.eye(4))
+
+
+def reduce_detail(parts, fraction):
+    # Preserve each original material's UVs. Run all pieces together through
+    # the same pinned WASM implementation on every build host.
+    raw = BytesIO()
+    for _, xyz, normals, uv, tint, _, _, faces in parts:
+        if faces.max() >= len(xyz) or faces.min() < 0:
+            raise ValueError("Invalid prop index")
+        raw.write(struct.pack("<II", len(xyz), len(faces)))
+        raw.write(xyz.astype("<f4").tobytes())
+        raw.write(np.column_stack((normals, uv, tint)).astype("<f4").tobytes())
+        raw.write(faces.astype("<u4").tobytes())
+    result = BytesIO(subprocess.check_output(
+        ["node", "reduce.mjs", str(fraction)], cwd=HERE, input=raw.getvalue()))
+    for m, xyz, normals, uv, tint, finish, glow, faces in parts:
+        count, = struct.unpack("<I", result.read(4))
+        if count < 3 or count % 3 or count > faces.size:
+            raise ValueError("Bad triangle count after reduction")
+        ids = np.frombuffer(result.read(4*count), dtype="<u4", count=count)
+        keep, indices = np.unique(ids, return_inverse=True)
+        yield (m, xyz[keep], normals[keep], uv[keep], tint[keep], finish[keep],
+               glow, indices.reshape(-1, 3))
 
 
 def atlas(model, parts, spec):
@@ -206,6 +230,8 @@ def bake(spec):
     raw = source(spec)
     model = Model(raw)
     parts = list(model.pieces(spec))
+    if "retain" in spec:
+        parts = list(reduce_detail(parts, spec["retain"]))
     place, image, dimensions = atlas(model, parts, spec)
     points, normals, coords, paint, surfaces, indices = [], [], [], [], [], []
     count = 0
