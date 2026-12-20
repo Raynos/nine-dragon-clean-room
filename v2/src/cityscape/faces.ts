@@ -1,0 +1,97 @@
+// The reservation mesh packs solid five-metre cells into cuboids. Only the
+// boundary between solid and air belongs on screen. Sweep adjacent slices,
+// then merge the surviving coplanar patches before doing any material work.
+import { SLICE } from '../../../docs/v2/stack-plan.slice.mjs';
+import { SQUARE_Y } from '../ground/atlas';
+
+export type Triple = readonly [number, number, number];
+export interface Face {
+  at: Triple;
+  n: Triple;
+  u: Triple;
+  v: Triple;
+  w: number;
+  h: number;
+}
+const size = 100, pitch = 5;
+const step = [1, size, size * size];
+const base = [-190, 0, -295];
+const index = (x: number, y: number, z: number) => x + size * (y + size * z);
+export function along(f: Face, a: number, b: number, d = 0): Triple {
+  const { at, u, v, n } = f;
+  return [
+    at[0] + a * u[0] + b * v[0] + d * n[0],
+    at[1] + a * u[1] + b * v[1] + d * n[1],
+    at[2] + a * u[2] + b * v[2] + d * n[2],
+  ];
+}
+
+export class Skin {
+  private solid = new Uint8Array(size ** 3);
+
+  constructor() {
+    for (const { min, max } of SLICE.mass) {
+      const l = (min[0] - base[0]) / pitch, r = (max[0] - base[0]) / pitch;
+      for (let z = (min[2] - base[2]) / pitch; z < (max[2] - base[2]) / pitch; z++)
+        for (let y = (min[1] + SQUARE_Y) / pitch; y < (max[1] + SQUARE_Y) / pitch; y++)
+          this.solid.fill(1, index(l, y, z), index(r, y, z));
+    }
+  }
+
+  // Estimate direct light and sky bounce at the corners of a patch. Sample
+  // the air just outside the wall. Low yards stay blue under their bridges.
+  daylight(x: number, y: number, z: number, n: Triple): number {
+    const a = (x - base[0]) / pitch, b = y / pitch, c = (z - base[2]) / pitch;
+    const incidence = Math.max(0, -0.47 * n[0] + 0.866 * n[1] + 0.171 * n[2]);
+    let sky = 1, sun = incidence;
+    const i = Math.floor(a), k = Math.floor(c);
+    for (let j = Math.floor(b) + 1; j < size; j++) {
+      if (sky === 1 && i >= 0 && i < size && k >= 0 && k < size && this.solid[index(i, j, k)])
+        sky = Math.min(0.82, (j - b) * 0.065);
+      if (sun > 0) {
+        const h = j + 0.5 - b, p = Math.floor(a - h * 0.543), q = Math.floor(c + h * 0.197);
+        if (p >= 0 && p < size && q >= 0 && q < size && this.solid[index(p, j, q)]) sun = 0;
+      }
+      if (sky < 1 && sun === 0) break;
+    }
+    return (0.16 + sky * 0.87 + sun * 2.9) * (n[1] < 0 ? 0.42 : n[1] > 0 ? 1.15 : 0.88);
+  }
+
+  each(emit: (f: Face) => void): void {
+    const mask = new Int8Array(size * size);
+    for (let d = 0; d < 3; d++) {
+      const u = d === 0 ? 2 : 0, v = d === 1 ? 2 : 1;
+      for (let k = 0; k <= size; k++) {
+        let t = 0;
+        for (let b = 0; b < size; b++) {
+          let j = b * step[v] + k * step[d];
+          for (let a = 0; a < size; a++, j += step[u])
+            mask[t++] = (k > 0 ? this.solid[j - step[d]] : 0) - (k < size ? this.solid[j] : 0);
+        }
+        for (let b = 0; b < size; b++) for (let a = 0; a < size;) {
+          const start = a + b * size, side = mask[start];
+          if (!side) { a++; continue; }
+          let w = 1, h = 1;
+          while (a + w < size && mask[start + w] === side) w++;
+          grow: while (b + h < size) {
+            for (let i = 0; i < w; i++) if (mask[start + i + h * size] !== side) break grow;
+            h++;
+          }
+          for (let i = 0; i < h; i++) mask.fill(0, start + i * size, start + i * size + w);
+          // U points right when looking at the wall. V points up. The same
+          // winding holds on decks, with north at the top of the painting.
+          const at: [number, number, number] = [0, 0, 0];
+          const du = d === 0 ? -side : d === 1 ? 1 : side, dv = d === 1 ? -side : 1;
+          at[d] = base[d] + k * pitch;
+          at[u] = base[u] + (a + (du < 0 ? w : 0)) * pitch;
+          at[v] = base[v] + (b + (dv < 0 ? h : 0)) * pitch;
+          const n: [number, number, number] = [0, 0, 0];
+          const U: [number, number, number] = [0, 0, 0], V: [number, number, number] = [0, 0, 0];
+          n[d] = side; U[u] = du; V[v] = dv;
+          emit({ at, n, u: U, v: V, w: w * pitch, h: h * pitch });
+          a += w;
+        }
+      }
+    }
+  }
+}
