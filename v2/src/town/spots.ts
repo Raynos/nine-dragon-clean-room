@@ -59,7 +59,7 @@ export interface LifeWay {
 /** A kite on its cord: from the hand that holds it (the street puts somebody there, so there must be floor 1.3 m under it), to where it stands in the wind. It wanders 3 m about that */
 export interface Kite { id: string; kind: 'swallow' | 'blue swallow' | 'dragon' | 'goldfish' | 'diamond'; hand: At; up: At; who?: SpotWho }
 /** Pigeons on open, level floor, so far about its middle (m). They go up when somebody runs at them. Keep it off everybody's spot and 9 m clear above */
-export interface Flock { id: string; at: At; wide: number; many: number }
+export interface Flock { id: string; at: At; wide: number; many: number; /** Extra residents of a loft opening towards −Z, in addition to the ground flock. */ perches?: readonly At[] }
 /** A lane in the air for small freight (drones.ts): a round loop through points 5 to 20 m apart, 1.3 m clear of everything all the way. `stops`: at which of the points they wait, a balcony's rail 2 m off. One drone for every 15 m at most */
 export interface Lane { id: string; points: readonly At[]; stops?: readonly number[]; many: number }
 

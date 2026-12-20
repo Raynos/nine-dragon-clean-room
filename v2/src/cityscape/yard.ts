@@ -99,10 +99,7 @@ function loft(g: Geo, phone: boolean) {
   g.hex(STEEL).box(7.9, 0.161, 0.147, 0, 6.33, -0.36);
   g.hex(IRON).box(3.78, 0.96, 0.124, 0, 4.78, -0.29);
   for (const d of BOTH) g.hex(BRASS).box(0.057, 2.02, 0.045, d * 1.74, 5.37, -0.33);
-  pigeon(g, -1.88, 1.825, 0.706, 0.34, false);
-  pigeon(g, 2.84, 1.017, 0.706, -0.74, true);
-  pigeon(g, 3.16, 3, 2.44, -0.54, false);
-  pigeon(g, 2.52, 3, 2.29, 1.34, true);
+  // The four birds on these sills are part of the live flock (town/stack-lives.ts).
   ivy(g, -3.51, 6.03, -0.05, 0.83, 1.93, phone);
   g.pop();
 }

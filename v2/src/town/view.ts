@@ -221,7 +221,7 @@ export class TownView {
   /** what is in the air over a place */
   fly(list: readonly Kite[], flocks: readonly Flock[], lanes: readonly Lane[] = []): void {
     if (list.length) { const k = kites(list); this.sails.push(k); this.group.add(k); this.fit(k); }
-    if (flocks.length) { const w = new Wings(new Birds(flocks)); this.wings.push(w); this.group.add(w.mesh); this.fit(w.mesh); }
+    if (flocks.length) { const w = new Wings(new Birds(flocks), this.tier === 'phone'); this.wings.push(w); this.group.add(w.mesh); this.fit(w.mesh); }
     if (lanes.length) { const f = new Freight(new Drones(lanes)); this.freight.push(f); this.group.add(f.mesh); this.fit(f.mesh); }
   }
   private readonly sails: ReturnType<typeof kites>[] = [];
@@ -336,8 +336,20 @@ export class TownView {
     for (const f of this.freight) { f.drones.tick(Math.min(dt, 0.05), yoursAt ?? eye); if ((f.mesh.visible = f.drones.far(eye) < FLIES)) f.draw(dt); }
     if (this.cats?.frame(dt, eye, yoursAt ?? eye, go, danger, all)) n = this.cats.shadows(this.shade, n);
     for (const w of this.wings) {
-      w.birds.tick(Math.min(dt, 0.05), yoursAt ?? eye, go, danger); w.draw();
-      for (const b of w.birds.all) if (!b.up && n < SHADES && gap(b.pos, eye) < 45) this.shade.setMatrixAt(n++, this.m.compose(this.p.set(b.pos.x, b.pos.y, b.pos.z), this.q.identity(), this.s.set(0.2, 1, 0.2)));
+      w.birds.tick(Math.min(dt, 0.05), yoursAt ?? eye, go, danger);
+      // From under a roof only a flying bird can clear its edge. Allow
+      // enough margin in the frustum for a full wingspan and the next beat.
+      w.mesh.visible = w.birds.all.some(b => (b.up || b.pos.y < eye.y + 4) && gap(b.pos, eye) < 50 && this.inSight(b.pos, 1.45));
+      if (!w.mesh.visible) continue;
+      w.draw();
+      for (const b of w.birds.all) {
+        const { x, y, z } = b.pos;
+        if (!b.up && gap(b.pos, eye) < 45) {
+          n = b.perched
+            ? this.shade.patch(n, x, y - 0.047, z + 0.018, 0, 0.24, 0.15, 0.72)
+            : this.shade.patch(n, x, y - 0.036, z, b.facing, 0.28, 0.46, 0.62);
+        }
+      }
     }
     for (const f of this.figures.values()) f.end();
     this.bikes.end();

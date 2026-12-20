@@ -126,7 +126,11 @@ function lives(d: District): PlaceLife {
     stop('clock', world([23, 0, -23]), 'buy', Math.PI);
     stop('kitchen', world([-16, 0, -58]), 'buy', 1.2);
     stop('gallery-buyer', world([-32, 5, -45]), 'buy', Math.PI);
-    return { place, spots, ways, birds: [{ id: 'pigeon-loft', at: world([-79, 14, -29]), wide: 2.5, many: 13 }],
+    // The four open cubbies in cityscape/yard.ts. The rim is 20 cm above
+    // the roof, on the side facing out into the open flight corridor.
+    const perches = [[1, 1], [5, 2], [4, 1], [3, 0]].map(([i, j]) =>
+      world([-82.5 - (i - 3) * 0.936, 14.2 + j * 0.806, -23.516]));
+    return { place, spots, ways, birds: [{ id: 'pigeon-loft', at: world([-79, 14, -29]), wide: 2.5, many: 13, perches }],
       kites: [{ id: 'square-swallow', kind: 'blue swallow', hand: world([53, 13.3, -54]), up: world([30, 42, -64]), who: 'girl' }] };
   }
   for (const f of [...new Set(RESIDENTS[d].map(([k]) => k))]) {

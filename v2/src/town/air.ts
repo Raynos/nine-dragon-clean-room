@@ -2,6 +2,7 @@
 import * as THREE from 'three/webgpu';
 import { attribute, cameraPosition, cos, cross, faceDirection, float, length, max, mix, normalize, select, sin, transformNormalToView, uniform, vec3 } from 'three/tsl';
 import type { Birds } from './birds';
+import { plumage } from './animals/plumage';
 import type { Kite } from './spots';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -96,50 +97,60 @@ export function kites(list: readonly Kite[]): THREE.Mesh & { material: THREE.Mat
   return mesh;
 }
 
-/** m from beak to tail, and from one wing's tip to the other's */
-const LONG = 0.36, SPAN = 0.72;
-/** the pigeons, all in one draw */
+/** Flock detail is instanced, with just twelve floats of animation per bird. */
 export class Wings {
   readonly mesh: THREE.Mesh;
   private readonly data: Float32Array;
   private readonly buf: THREE.InstancedInterleavedBuffer;
-  private readonly geo = new THREE.InstancedBufferGeometry();
-  constructor(readonly birds: Birds) {
-    const pos: number[] = [], wing: number[] = [], tone: number[] = [], { geo } = this, L = LONG;
-    // (a wing's upper side is up, and the body's outside is out)
-    const tri = (p: number[][], w: number[], c: number): void => {
-      const [a, b, d] = p.map((v) => new THREE.Vector3(...v)), n = b.clone().sub(a).cross(d.clone().sub(a)), mid = a.clone().add(b).add(d).divideScalar(3), out = w.some((x) => x) || mid.z < -L * 0.3 ? n.y : n.x * mid.x + n.y * (mid.y - 0.15);
-      for (const i of out < 0 ? [0, 2, 1] : [0, 1, 2]) { pos.push(...p[i]); wing.push(w[i]); tone.push(c); }
-    };
-    const ring = (z: number, r: number, y: number): number[][] => [0, 1, 2, 3, 4].map((i) => [Math.cos((i / 5) * 6.283) * r, y + Math.sin((i / 5) * 6.283) * r, z]), tube = (a: number[][], b: number[][], c: number): void => a.forEach((p, i) => { const j = (i + 1) % 5; tri([p, a[j], b[j]], [0, 0, 0], c); tri([p, b[j], b[i]], [0, 0, 0], c); });
-    // beak, head, neck, breast, rump, tail
-    const R = [ring(L * 0.5, 0.005, 0.2), ring(L * 0.42, 0.03, 0.205), ring(L * 0.33, 0.036, 0.2), ring(L * 0.2, 0.05, 0.145), ring(-L * 0.02, 0.066, 0.125), ring(-L * 0.28, 0.03, 0.12)];
-    for (let i = 0; i + 1 < R.length; i++) tube(R[i], R[i + 1], [1.6, 0.6, 0.45, 0.9, 1][i]);
-    tri([[-0.03, 0.12, -L * 0.26], [0.03, 0.12, -L * 0.26], [0.06, 0.115, -L * 0.6]], [0, 0, 0], 0.5); tri([[-0.03, 0.12, -L * 0.26], [0.06, 0.115, -L * 0.6], [-0.06, 0.115, -L * 0.6]], [0, 0, 0], 0.5);
-    for (const k of [-1, 1]) {
-      const a = [0.03 * k, 0.16, L * 0.18], b = [0.03 * k, 0.16, -L * 0.24], c = [SPAN * 0.27 * k, 0.16, L * 0.24], d = [SPAN * 0.27 * k, 0.16, -L * 0.24], e = [(SPAN / 2) * k, 0.16, -L * 0.14];
-      tri([a, c, d], [0, 0.5 * k, 0.5 * k], 1.15); tri([a, d, b], [0, 0.5 * k, 0], 1.15); tri([c, e, d], [0.5 * k, k, 0.5 * k], 0.55);
-    }
-    const at = new THREE.Float32BufferAttribute(pos, 3); geo.setAttribute('position', at); geo.computeVertexNormals();
-    geo.setAttribute('aWing', new THREE.Float32BufferAttribute(wing, 1)); geo.setAttribute('aTone', new THREE.Float32BufferAttribute(tone, 1));
-    this.data = new Float32Array(birds.all.length * 8); this.buf = new THREE.InstancedInterleavedBuffer(this.data, 8, 1); this.buf.setUsage(THREE.DynamicDrawUsage);
-    geo.setAttribute('iAt', new THREE.InterleavedBufferAttribute(this.buf, 4, 0)); geo.setAttribute('iHow', new THREE.InterleavedBufferAttribute(this.buf, 4, 4));
-    geo.instanceCount = birds.all.length;
 
-    const m = new THREE.MeshStandardNodeMaterial({ roughness: 0.8, side: THREE.DoubleSide }), where: any = attribute('iAt', 'vec4'), how: any = attribute('iHow', 'vec4'), w: any = attribute('aWing', 'float'), p: any = attribute('position', 'vec3'), open = how.y;
-    // a wing turns at the shoulder and bends at the wrist; folded, it lies along the back
-    const lift = how.z.mul(w.abs()).mul(SPAN / 2).mul(open), out = p.x.mul(select(w.abs().greaterThan(0.01), mix(float(0.2), float(1), open), float(1)));
-    const q: any = vec3(out, p.y.add(lift).add(w.abs().mul(float(1).sub(open)).mul(0.02)), p.z.sub(w.abs().mul(float(1).sub(open)).mul(LONG * 0.5))), cp = cos(how.x), sp = sin(how.x), cy = cos(where.w), sy = sin(where.w), H = 0.12;
-    const tip = (v: any): any => vec3(v.x, v.y.mul(cp).sub(v.z.mul(sp)), v.z.mul(cp).add(v.y.mul(sp))), yaw = (v: any): any => vec3(v.x.mul(cy).add(v.z.mul(sy)), v.y, v.z.mul(cy).sub(v.x.mul(sy)));
-    m.positionNode = yaw(tip(q.sub(vec3(0, H, 0))).add(vec3(0, H, 0))).add(where.xyz);
-    // (a wing is seen from both sides)
-    m.normalNode = (transformNormalToView(normalize(yaw(tip(attribute('normal', 'vec3') as any)))).toVarying() as any).mul(faceDirection);
-    m.colorNode = mix(vec3(0.25, 0.29, 0.36), vec3(0.86, 0.83, 0.78), how.w).mul(attribute('aTone', 'float')).min(1).toVarying();
+  constructor(readonly birds: Birds, small = false) {
+    const geo = plumage(small);
+    this.data = new Float32Array(birds.all.length * 12);
+    this.buf = new THREE.InstancedInterleavedBuffer(this.data, 12, 1); this.buf.setUsage(THREE.DynamicDrawUsage);
+    for (const [i, key] of ['iAt', 'iHow', 'iStep'].entries()) geo.setAttribute(key, new THREE.InterleavedBufferAttribute(this.buf, 4, i * 4));
+    geo.instanceCount = birds.all.length;
+    const m = new THREE.MeshStandardNodeMaterial({ roughness: 0.73, side: THREE.DoubleSide });
+    const where: any = attribute('iAt', 'vec4'), how: any = attribute('iHow', 'vec4'), step: any = attribute('iStep', 'vec4');
+    const pose: any = attribute('aPose', 'vec4'), p: any = attribute('position', 'vec3'), open = how.y;
+    const leg = pose.y, foot = leg.abs(), head = pose.z;
+    const roll = (v: any, a: any): any => vec3(v.x.mul(cos(a)).sub(v.y.mul(sin(a))), v.y.mul(cos(a)).add(v.x.mul(sin(a))), v.z);
+    const yaw = (v: any, a: any): any => vec3(v.x.mul(cos(a)).add(v.z.mul(sin(a))), v.y, v.z.mul(cos(a)).sub(v.x.mul(sin(a))));
+    const tip = (v: any, a: any): any => vec3(v.x, v.y.mul(cos(a)).sub(v.z.mul(sin(a))), v.z.mul(cos(a)).add(v.y.mul(sin(a))));
+    // Add a little flex to the primaries. The wrists lag on the recovery.
+    const wing = pose.x, beat = wing.sign().mul(how.z).mul(open).mul(wing.abs().mul(0.26).add(0.82));
+    const shoulder = vec3(wing.sign().mul(0.026), 0.133, 0.017);
+    const swivel = step.y.mul(head), point = how.x.mul(head.mul(0.32).add(0.68)).mul(float(1).sub(foot));
+    const skull = vec3(0, 0.178, 0.077), centre = vec3(0, 0.104, 0);
+    const rotate = (v: any): any => yaw(roll(v, step.x), where.w);
+    const spread: any = mix(p, attribute('aFlight', 'vec3'), open);
+    const flapped = roll(spread.sub(shoulder), beat).add(shoulder);
+    const turn = yaw(flapped.sub(skull), swivel).add(skull);
+    // Place alternate feet. Pull both backwards on launch and reach them
+    // down again before contact. Peck from the hips, not the ankles.
+    const lift = max(leg.mul(step.z), 0).mul(0.017).add(foot.mul(open).mul(0.06));
+    const stride = leg.mul(step.w).mul(0.021).sub(foot.mul(open).mul(0.053));
+    const local = tip(turn.sub(centre), point).add(vec3(0, lift, stride));
+    m.positionNode = rotate(local).add(centre).add(where.xyz);
+    const normal: any = mix(attribute('normal', 'vec3'), attribute('aFlightNormal', 'vec3'), open);
+    const posed = rotate(tip(yaw(roll(normal, beat), swivel), point));
+    m.normalNode = (transformNormalToView(normalize(posed)).toVarying() as any).mul(faceDirection);
+    const plumageTone: any = attribute('aPigment', 'vec3');
+    m.colorNode = mix(plumageTone, vec3(0.93, 0.91, 0.84), pose.w.mul(how.w)).toVarying();
     this.mesh = new THREE.Mesh(geo, m); this.mesh.name = 'birds'; this.mesh.frustumCulled = false; this.mesh.castShadow = false;
   }
+
   draw(): void {
     const d = this.data;
-    this.birds.all.forEach((b, i) => { const o = i * 8; d[o] = b.pos.x; d[o + 1] = b.pos.y; d[o + 2] = b.pos.z; d[o + 3] = b.facing; d[o + 4] = b.pitch; d[o + 5] = b.open; d[o + 6] = Math.sin(b.beat) * 0.95 + 0.15; d[o + 7] = b.shade > 0.75 ? 0.95 : b.shade * 0.35; });
+    this.birds.all.forEach((b, i) => {
+      const o = i * 12;
+      d[o] = b.pos.x; d[o + 1] = b.pos.y; d[o + 2] = b.pos.z; d[o + 3] = b.facing;
+      // Brake with raised wings just above the pavement or the landing rail.
+      const clear = Math.min(1, Math.max(0, (b.pos.y - b.home.y) * 4));
+      d[o + 4] = b.pitch; d[o + 5] = b.open;
+      d[o + 6] = Math.max(0.12 - clear, Math.sin(b.beat) * 0.91 + 0.16);
+      d[o + 7] = b.shade > 0.75 ? 0.83 : b.shade * 0.15;
+      d[o + 8] = b.bank; d[o + 9] = b.head; d[o + 10] = Math.sin(b.stride) * b.walk; d[o + 11] = -Math.cos(b.stride) * b.walk;
+    });
     this.buf.needsUpdate = true;
   }
 }
