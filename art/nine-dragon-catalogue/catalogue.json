@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T19:18:42.147812+00:00",
+  "updated": "2026-12-20T19:19:34.904259+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -5253,10 +5253,10 @@
         "Glass Market"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-carp-moon-gallery",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -5269,10 +5269,10 @@
         "Glass Market"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-carp-moon-gallery",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -5285,10 +5285,10 @@
         "Glass Market"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-carp-moon-gallery",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -5301,10 +5301,10 @@
         "Glass Market"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-carp-moon-gallery",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -5317,10 +5317,10 @@
         "Glass Market"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-carp-moon-gallery",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26853,6 +26853,14 @@
   ],
   "packs": [
     {
+      "name": "Carp Moon: Glass Market artistry and fittings",
+      "desc": "Five original glass market models with actual layered glazing, cast metals and raised mosaic tesserae. Near/mid GLBs, native material/geometry checks, editable source.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-carp-moon-gallery",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-carp-moon-gallery-1.webp",
+      "morePreviews": []
+    },
+    {
       "name": "North Watch: training, duty and mess kit",
       "desc": "Three separately authored static models: stitched padded mat, framed original raster duty roster and genuinely hollow four-compartment stamped tray. Six zero-finding GLBs, editable procedural source and metric ray checks.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-north-watch-mess",
@@ -26873,7 +26881,7 @@
     },
     {
       "name": "Studio Nine Picture/Sound: technical production equipment",
-      "desc": "Five original detailed studio tools, independent LODs, native check and editable source; not functional electronics or integrated gameplay.",
+      "desc": "Five original detailed studio tools, independent LODs, native check and editable source; not functional electronics or integrated gameplay. V2 supersedes initial export: corrected backdrop ties and storyboard support; native 16/16 rivet tests.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-studio-nine-picture-sound",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-studio-nine-picture-sound-1.webp",
