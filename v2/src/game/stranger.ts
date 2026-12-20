@@ -1,16 +1,20 @@
 // Somebody who has never played: runs at the yellow mark, presses what the screen offers, reads the box and taps it.
 // It knows nothing of the city, so where it gets lost, a player does. `?city=1&bot=1` watches it; the tests play it.
-import { Bot as Fighter, Hand } from '../combat/bot';
+import { type BattleTask, Bot as Fighter, Hand } from '../combat/bot';
+import { DEFENSE_CONTROLS, DEFENSE_DEN } from '../chapter/defense';
 import { SURGERY_DEN } from '../chapter/surgery';
 import type { SpringCamera } from '../actors/camera';
 import type { Vec } from '../core/hook';
 import type { Ride, Rides } from '../core/rides';
 import { angDiff } from '../core/rng';
+import type { Foe } from '../foes/foe';
 import { M } from '../metrics';
+import { GAUGE } from '../places/stack/defense';
 import type { Game } from './game';
 
 /** (s) */
 const LOST = 12;
+const gap = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 
 export class Stranger {
   readonly hand = new Hand();
@@ -22,6 +26,7 @@ export class Stranger {
   private side = 1;
   private aside = 0;
   private last: Vec | null = null;
+  private readonly saboteurs = new WeakSet<Foe>();
   private aim = { step: '', left: Infinity, since: 0 };
   /** how often it stood before something and did not know how to go on, and where */
   readonly lost: { at: Vec; step: string }[] = [];
@@ -41,10 +46,11 @@ export class Stranger {
     if (game.fight.fighting || game.box || game.shop || game.framed || game.riding) this.aim.since = game.time;
     if (!game.box && game.fight.fighting) {
       if (!this.cam) Object.assign(fighter.look, look);
-      hand.release('interact');
+      const task = this.guardCopier();
+      if (!task?.control?.hold) hand.release('interact');
       fighter.goal = null;
       const surgery = game.chapter?.surgery, mask = surgery?.state.needsParry ? game.fight.dens.of(SURGERY_DEN).find((f) => f.open && f.awake) : undefined;
-      fighter.think(mask);
+      fighter.think(mask, task);
       Object.assign(look, { yaw: fighter.look.yaw, pitch: fighter.look.pitch });
       this.best = Infinity; this.still = 0;
       return;
@@ -98,6 +104,23 @@ export class Stranger {
     if (step !== this.aim.step || t.left < this.aim.left - 2) this.aim = { step, left: t.left, since: game.time };
     else if (game.time - this.aim.since > LOST) { this.lost.push({ at: { ...h }, step }); this.aim.since = game.time; }
     if ((this.aside -= M.tick) > 0) { hand.move.x = this.side; hand.move.y = 0.2; }
+  }
+  private guardCopier(): BattleTask | undefined {
+    const { game } = this, goal = game.log.tracked()?.step.goal;
+    if (goal?.do !== 'activity' || goal.id !== 'gauge-copy') return;
+    const state = game.chapter?.defense.state;
+    if (state?.phase !== 'fighting' && state?.phase !== 'warning') return;
+    const h = game.hero.pos, foes = game.fight.foes.filter((f) => f.den === DEFENSE_DEN && f.open && f.awake);
+    for (const foe of foes) if (foe.act?.tell.spot === GAUGE.target) this.saboteurs.add(foe);
+    const raiders = foes.filter((f) => this.saboteurs.has(f) && gap(f.pos, h) < 12);
+    raiders.sort((a, b) => gap(a.pos, state.at) - gap(b.pos, state.at));
+    const atGong = foes.filter((f) => gap(f.pos, state.at) <= 5.5).length;
+    const atPressure = foes.filter((f) => gap(f.pos, GAUGE.blow) <= 7).length;
+    const use = state.defenses.find((d) => d.available && d.cooldown <= 0 && gap(d.at, h) < 12 &&
+      (d.id === 'manual' ? state.interrupted || atGong >= 2 :
+        d.id === 'pressure' ? atPressure >= 2 : state.incoming.some((lane) => lane.lane === 'east')));
+    const hold = use && game.prompt?.text === DEFENSE_CONTROLS[use.id] ? game.prompt.hold : undefined;
+    return { target: raiders[0], control: use && { at: use.at, hold } };
   }
   private face(p: Vec, k = 0.12, tilt = true): void {
     const h = this.game.fight.hero.pos, dx = p.x - h.x, dz = p.z - h.z;

@@ -24,7 +24,8 @@ function pad(s: Play): Stranger {
 }
 
 async function play(s: Play, opposite = false, keeper?: Keeper): Promise<Play> {
-  let driver = pad(s), returned = false;
+  const freshDefense = !s.game.log.isDone('the-engineer') && !opposite;
+  let driver = pad(s), returned = false, rang = false;
   const trail: { at: number; quest: string; step: string }[] = [];
   let last = '';
   for (let i = 0; i < 2400 / M.tick && !s.game.log.isDone('forty-thousand'); i++) {
@@ -46,8 +47,8 @@ async function play(s: Play, opposite = false, keeper?: Keeper): Promise<Play> {
     const goal = tracked?.step.goal;
     const aboard = rides.carrying;
     const { escape } = game.chapter!, escapePhase = tracked?.quest.id === 'forty-thousand' ? escape.state.phase : 'idle';
-    if (goal?.do === 'activity' && goal.id === 'gauge-copy' && game.prompt?.text === 'Trip the yard’s relief gong') {
-      driver.hand.tap('interact');
+    if (goal?.do === 'activity' && goal.id === 'gauge-copy') {
+      rang ||= game.chapter!.defense.state.defenses.some((d) => d.id === 'manual' && d.cooldown > 0);
     }
     if (!game.box && !game.framed && !game.fight.fighting && !game.fight.fighter.down) {
       if (goal?.do === 'carriage' || goal?.do === 'scene' && goal.id === 'carriage-three') {
@@ -91,6 +92,7 @@ async function play(s: Play, opposite = false, keeper?: Keeper): Promise<Play> {
   const book = game.bestiary!.entries;
   for (const id of ['boss:iron-han', 'boss:red-mask', 'boss:neon-hawk']) expect(book.find((e) => e.id === id)?.defeated, id).toBe(1);
   expect(game.log.flag('mask-cracked')).toBe(true);
+  if (freshDefense) expect(rang).toBe(true);
   expect(game.log.flag(opposite ? 'escape-evacuated' : 'escape-seal')).toBe(true);
   expect(game.log.flag('order-broadcast')).toBe(true);
   expect(rides.get('monorail').aboard).toBe(ESCAPE_CAR);

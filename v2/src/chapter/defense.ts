@@ -9,6 +9,11 @@ import type { Offer } from './chapter';
 
 export const DEFENSE_FLAGS = ['gauge-held'] as const;
 export const DEFENSE_DEN = 'dragon-vein:gauge-defense';
+export const DEFENSE_CONTROLS = {
+  manual: 'Trip the yard’s relief gong',
+  pressure: 'Open the pressure diversion',
+  power: 'Power the east shutter',
+} as const;
 export interface DefenseSave { wave: 0 | 1 | 2; active: boolean; retry: boolean }
 export function readDefense(value: unknown): DefenseSave {
   const s = value && typeof value === 'object' ? value as Partial<DefenseSave> : {};
@@ -140,16 +145,16 @@ export class YardDefense {
       return;
     }
     if (phase !== 'warning' && phase !== 'fighting') return;
-    if (this.manual <= 0) add(GAUGE.manual, 1.65, 'Trip the yard’s relief gong', () => {
+    if (this.manual <= 0) add(GAUGE.manual, 1.65, DEFENSE_CONTROLS.manual, () => {
       this.manual = 15;
       this.checkAttackers(GAUGE.copier, 5.5, 1.3);
       this.disrupted = 0;
     });
-    if (this.hasPressure && this.pressure <= 0) add(GAUGE.pressure, 1.65, 'Open the pressure diversion', () => {
+    if (this.hasPressure && this.pressure <= 0) add(GAUGE.pressure, 1.65, DEFENSE_CONTROLS.pressure, () => {
       this.pressure = 17;
       this.checkAttackers(GAUGE.blow, g.log.flag('heat-balanced') ? 10 : 7, 2.7);
     }, { hold: .4 });
-    if (this.hasPower && this.power <= 0) add(GAUGE.power, 1.65, 'Power the east shutter', () => this.closeShutter(), { hold: .58 });
+    if (this.hasPower && this.power <= 0) add(GAUGE.power, 1.65, DEFENSE_CONTROLS.power, () => this.closeShutter(), { hold: .58 });
   }
 
   private begin(): void {

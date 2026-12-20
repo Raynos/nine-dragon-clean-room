@@ -59,6 +59,11 @@ export const ORDINARY: Skill = { react: [0.25, 0.35], heed: 0.82, heedHard: 0.65
 /** holds attack and walks at them */
 export const CARELESS: Skill = { react: [0.3, 0.4], heed: 0, heedHard: 0, heedNew: 0, misread: 0, parry: 0, press: 0.16, early: 0, jitter: 0, aim: 0.04 };
 
+export interface BattleTask {
+  target?: Foe;
+  control?: { at: Vec; hold?: number };
+}
+
 export class Bot {
   look: Look = { yaw: 0, pitch: 0 };
   /** a real camera in its hands: it plays by this one, and turns it as a thumb busy with buttons does */
@@ -75,6 +80,7 @@ export class Bot {
   met = new Map<string, number>();
   private rng: Rng;
   private way: Way[] | null = null;
+  private wayTo: Vec | null = null;
   private wayT = 0;
   private hookT = 0;
   private dodgeDir: { x: number; z: number } | null = null;
@@ -91,18 +97,27 @@ export class Bot {
   }
 
   /** reads the fight and sets the hand for this tick */
-  think(parryAgainst?: Foe): void {
+  think(parryAgainst?: Foe, task?: BattleTask): void {
     const { fight: f, hand, skill } = this, p = f.hero.pos;
     hand.now += M.tick;
     this.hookT -= M.tick; this.wayT -= M.tick; this.pressT -= M.tick;
     hand.move.x = hand.move.y = 0;
     if (!f.fighter.alive) { hand.release('fire'); return; }
     this.choose();
+    if (task?.target?.open && task.target.awake) this.foe = task.target;
     const t = this.foe;
     if (t) this.lookAt(t);
     if (parryAgainst?.open && this.waitForParry(parryAgainst)) return;
     const saw = t ? this.see(t) : null;
     if (this.dodge()) return;
+    if (task?.control) {
+      const { at, hold } = task.control;
+      hand.release('fire');
+      if (hold === undefined) this.walkTo(at, Math.hypot(at.x - p.x, at.z - p.z));
+      else if (hold > 0) hand.press('interact');
+      else hand.tap('interact');
+      return;
+    }
     if (!t || !saw) {
       hand.release('fire');
       if (this.goal) {
@@ -129,7 +144,8 @@ export class Bot {
     const w = WEAPONS[f.fighter.melee], near = d - t.kind.radius;
     // hold off at the edge of its reach while a blow it has seen is on the way
     const threat = this.coming(t);
-    if (reachable && near < w.lights[0].reach + 0.8 && !(threat && threat.left < 0.35 && this.plans.get(threat.tell)?.heed)) {
+    if (reachable && near < w.lights[0].reach + 0.8 && !(threat && threat.left < 0.35 && this.plans.get(threat.tell)?.heed) &&
+        (!task || f.clear(f.fighter.eye, t.chest))) {
       this.stick(dx / d, dz / d, near > 1 ? 1 : 0.35);
       const rest = saw.st === 'stagger' || saw.st === 'broken' || saw.st === 'down' || saw.st === 'fallen' || (saw.st === 'attack' && saw.struck);
       const heavy = this.use.heavy && f.hero.stamina > 60 && ((saw.guarding && !rest) || saw.st === 'fallen' || (rest && t.kind.elite));
@@ -262,7 +278,11 @@ export class Bot {
   // ---------------------------------------------------------------- getting there
   private walkTo(to: Vec, d: number): void {
     const f = this.fight, p = f.hero.pos;
-    if (this.wayT <= 0) { this.wayT = 0.4; this.way = f.nav.lineClear(p, to) ? [{ ...to }] : f.nav.path(p, f.nav.nearest(to, 4) ?? to); }
+    if (this.wayT <= 0 || !this.wayTo || Math.hypot(to.x - this.wayTo.x, to.y - this.wayTo.y, to.z - this.wayTo.z) > 2) {
+      this.wayT = 0.4;
+      this.wayTo = { ...to };
+      this.way = f.nav.lineClear(p, to) ? [{ ...to }] : f.nav.path(p, f.nav.nearest(to, 4) ?? to);
+    }
     while (this.way && this.way.length > 1 && Math.hypot(this.way[0].x - p.x, this.way[0].z - p.z) < 0.5) this.way.shift();
     const w = this.way?.[0] ?? to, x = w.x - p.x, z = w.z - p.z, l = Math.hypot(x, z);
     if (l > 0.1 && (this.way || d > 2)) this.stick(x / l, z / l);
