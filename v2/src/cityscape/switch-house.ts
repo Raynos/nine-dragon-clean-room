@@ -269,10 +269,10 @@ function conduit(g: Geo) {
   }
   for (const d of sides) {
     const x = -48.75 + d * 6.79;
-    g.hex(IRON).box(0.51, 0.106, 6.86, x, LO + 0.035, -38.43);
-    g.surf(S.gold).color(2.12, 0.37, 0.047).box(0.073, 0.029, 6.86, x, LO + 0.092, -38.43).surf(S.concrete);
+    g.hex(IRON).box(0.51, 0.106, 6.86, x, LO - 0.024, -38.43);
+    g.surf(S.gold).color(2.12, 0.37, 0.047).box(0.073, 0.029, 6.86, x, LO + 0.032, -38.43).surf(S.concrete);
   }
-  g.hex(IRON).box(13.86, 0.16, 0.71, -48.75, LO + 0.042, -42.18);
+  g.hex(IRON).box(13.86, 0.16, 0.71, -48.75, LO - 0.044, -42.18);
   g.hex(INK).box(4.79, 1.098, 0.12, -48.75, LO + 3.66, -24.19);
   g.hex(IRON).box(3.73, 0.92, 0.1, -55.12, LO + 2.25, -45.82);
 }
