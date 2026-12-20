@@ -69,20 +69,25 @@ export function vein(b: Build) {
 // Shaded frontage at Warm Row and the return tap above it. The gaps
 // between the shops belong to the canopy circuit and the two descending
 // bridges. The repair booth looks out onto the Valve Floor approach.
+// Recess the noodle counter under its awning. The red end post used to
+// come between the street and the right shoulder on the turn to Valve Floor.
+export const NOODLE_FRONT=-68.331;
+
 function warmRow(b: Build) {
   // The low counter does not cover the stacks of steamers or the rail
   // of hanging woks seen from the alley with the shoulder camera lifted.
-  b.screen([-67.636,-66.677],[F-43.068,F-42.291],[4.812,6.251]);
-  b.screen([-67.838,-66.919],[F-42.332,F-41.374],[1.662,6.322]);
+  b.screen([NOODLE_FRONT+.215,NOODLE_FRONT+1.174],[F-43.068,F-42.291],[4.812,6.251]);
+  b.screen([NOODLE_FRONT+.013,NOODLE_FRONT+.932],[F-42.332,F-41.374],[1.662,6.322]);
   for (const z of [-8.627,-2.869,6.783]) b.drum('metal',-62.681,[F-44,F-36.579],z,.452,{ghost:true});
   b.drum('metal',-43,[F-44,F-40.188],13.218,.198,{ghost:true});
   for (const x of [-38.788,-34.076,-29.364,-24.652]) for (const z of [45.759,49.242]) {
     b.box('metal',[x-.138,x+.138],[F-44,F-44+(x+42)*.45-.536],[z-.116,z+.116],{ghost:true});
   }
   for (const [i,z] of [-5.584,3.292].entries()) {
-    shop(b,Z(-67.851,1),z,-44,8.758,i ? 'noodles' : 'tea',3.046);
-    awning(b,Z(-67.851,1),z,-40.422,8.744,i ? 0 : 3,1.484);
-    sign(b,Z(-67.929,1),z+2.56,-41.127,i ? 'cakes' : 'tailor',.691,.473);
+    const front=i ? NOODLE_FRONT : -67.851;
+    shop(b,Z(front,1),z,-44,8.758,i ? 'noodles' : 'tea',front+70.897);
+    awning(b,Z(front,1),z,-40.422,8.744,i ? 0 : 3,-66.367-front);
+    sign(b,Z(front-.078,1),z+2.56,-41.127,i ? 'cakes' : 'tailor',.691,.473);
     pendant(b,[-67.071,-41.339,z],'warm',.559,21,6);
   }
   for (const [z0,z1] of [[-18.923,.831],[5.094,19.813]]) {

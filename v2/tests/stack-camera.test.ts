@@ -1,5 +1,5 @@
 import { beforeAll, expect, it } from 'vitest';
-import { SpringCamera } from '../src/actors/camera';
+import { FOV_TALL, FOV_WIDE, SpringCamera } from '../src/actors/camera';
 import type { Vec } from '../src/core/hook';
 import { G_SHELL, G_VEIL, G_WORLD, type Physics } from '../src/core/physics';
 import { fromCar } from '../src/core/rides';
@@ -9,6 +9,7 @@ import { STREET } from '../src/ground/stack';
 import { shopApron } from '../src/look/street-plan';
 import { stackRail } from '../src/ground/stack-rail';
 import { Skin } from '../src/cityscape/faces';
+import { NOODLE_FRONT } from '../src/places/stack/vein';
 import { M } from '../src/metrics';
 import { walk } from './chapter/walk';
 
@@ -82,7 +83,16 @@ it('stays in front of the steamer baskets looking out along Warm Row', () => {
     const {eye}=camera, trace=JSON.stringify({ratio,rise,eye});
     // Under combat framing the arm may also find a clear view on the
     // alley side. Neither end of the shoulder line should enter the shop.
-    expect(eye.z>6.32 || eye.x>-66.675,trace).toBe(true);
+    expect(eye.z>6.322 || eye.x>NOODLE_FRONT+1.176,trace).toBe(true);
+    if(rise===0){
+      // The sill has a return at head height, beyond the baskets. Keep
+      // its near corner out of the centre half of the view.
+      const dx=NOODLE_FRONT+.168-eye.x, dz=7.519-eye.z;
+      const sin=Math.sin(camera.look.yaw),cos=Math.cos(camera.look.yaw);
+      const ahead=-sin*dx-cos*dz, right=cos*dx-sin*dz;
+      const half=ratio*Math.tan((ratio<1?FOV_TALL:FOV_WIDE)*Math.PI/360);
+      if(ahead>0)expect(right,trace).toBeGreaterThan(.5*ahead*half);
+    }
     for(const h of [1.16,1.581]) {
       const dx=eye.x-feet.x,dy=eye.y-feet.y-h,dz=eye.z-feet.z,d=Math.hypot(dx,dy,dz);
       expect(world.phys.cast(feet.x,feet.y+h,feet.z,dx/d,dy/d,dz/d,d-.02,G_WORLD|G_VEIL|G_SHELL),trace).toBeNull();
