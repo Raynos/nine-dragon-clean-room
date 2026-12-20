@@ -1,7 +1,7 @@
 import type { SceneData, Shot } from '../scene/data';
 import { SQUARE_Y as Y } from '../ground/atlas';
 import { GATES_AIR, SEAL_AIR, TAPS, WHEEL } from './campaign';
-import { close, dialogue, track, type Point } from './shots';
+import { dialogue, track, type Point } from './shots';
 
 export const THE_WHEEL: SceneData = {
   id:'the-wheel',kind:'framed',origin:{x:38,y:Y-60,z:48},brave:true,climbs:.11,length:'ling.fork$+.88',
@@ -27,46 +27,65 @@ export const THE_WHEEL: SceneData = {
     {t:'chow.split-.3',sound:'thunder_far'}],
   music:[{t:0,mood:'tension',intensity:.34},{t:'ling.fork',mood:'silence'}],
   shots:[
-    track(0,'A stolen copy',[.12,1.01,-.64],[-.28,1.37,-.036],[-.17,1.36,-.17],34,51),
-    close('ling.no-seal#5','Every screen','ling',-122,1),
-    close('you.train-.61','A moving aerial','courier',72,-5),
+    track(0,'A stolen copy',[.121,1.022,-.581],[-.311,1.495,-.126],[-.214,1.442,-.199],37,51),
+    track('ling.no-seal#5','Every screen',[.129,1.352,-.344],[-.61,1.385,-.615],[-.512,1.371,-.581],42,57),
+    track('you.train-.61','A moving aerial',[-.533,1.579,.155],[.527,1.327,.447],[.384,1.361,.403],35,49),
     track('pang.hear-.22','Back of the platform',[-.12,1.41,-.28],[1.26,1.61,.52],[1.48,1.94,.06],43,56),
-    track('chow.split-.11','The locked gate',[-18,1.5,4],[-1.94,3.62,1.71],[-3.86,3.16,2.55],34,53),
-    close('ling.fork-.52','One pair of hands','ling',-55,-4,.8),
-    close('ling.fork#7','Which way','courier',75,-8,.82),
+    track('chow.split-.11','The locked gate',[-29,1.38,6.94],[-27.49,1.68,4.52],[-27.919,1.544,4.917],42,55),
+    track('ling.fork-.52','One pair of hands',[.288,1.421,-.087],[-.641,1.331,.729],[-.42,1.344,.589],32,47),
+    track('ling.fork#7','Which way',[-.551,1.592,.09],[.59,1.342,.49],[.405,1.383,.428],31,41),
   ],
 };
 
 // The last carriage is the one from the inspection. On one route the woman
 // who shielded us gets the microphone. On the other, Ma hears her own voice
 // playing to the whole city. Everyone stands in the moving car's coordinates.
-const out:Point=[2.65,1.74,-.22];
+const out:Point=[2.65,1.74,-.22], glass:Point=[1.45,1.415,-2.03];
 const carriers = ['ma','pang','chow','hawk','seven'];
+// Hold an individual face, or stack the pair in depth, on an upright phone.
+// A wide shot cropped to the centre would leave only the gap between them.
+const upright: Readonly<Record<string, NonNullable<Shot['tall']>>> = {
+  'Watch your hands': { frame:[[-.546,1.136,1.272]],from:[-1.26,1.33,-.569],to:[-1.184,1.211,-.091],fov:69 },
+  'My shop': { frame:[[-.052,1.384,1.12]],from:[.357,1.353,.201],to:[.27,1.337,.285],fov:56 },
+  'At the microphone': { frame:[[.012,1.313,1.036]],from:[.292,1.382,.119],to:[.237,1.396,.207],fov:64 },
+  'Us': { frame:[[.092,1.37,1.091]],from:[.559,1.355,.299],to:[.538,1.351,.348],fov:51 },
+  'Leave him on': { frame:[[.313,1.539,-.482]],from:[1.236,1.363,.277],to:[1.187,1.367,.233],fov:55 },
+  'Listen': { frame:[[.91,1.467,-2.124]],from:[.617,1.247,-.234],to:[.684,1.391,-.366],fov:52 },
+  'Two taps': { frame:[[1.371,1.393,-2.045]],fov:51 },
+  'A saved seat': { frame:[[.908,1.538,-2.127]],from:[1.386,1.322,-1.081],to:[1.356,1.361,-1.11],fov:61 },
+  'Tomorrow': { frame:[[-.16,1.419,-1.106]],from:[.477,1.448,-2.041],to:[.369,1.448,-1.946],fov:56 },
+  'The whole day': { frame:[[.669,1.542,-2.087]],from:[-.372,1.321,-1.226],to:[-.301,1.314,-1.371],fov:48 },
+  'Still warm': { frame:[[.222,1.412,-1.635]],from:[-.817,1.296,-3.287],to:[-.842,1.406,-3.454],fov:95 },
+};
+function portrait(shot: Shot): Shot {
+  return upright[shot.name] ? { ...shot, tall:upright[shot.name] } : shot;
+}
+
 function ending(pursuit:boolean, spared:boolean):SceneData{
   const proof = spared ? 'hawk.live' : 'ling.tape';
   const speaker = pursuit ? 'ma.order' : 'tenant.order';
   const signature = pursuit ? 'ma.count' : 'tenant.count';
   const guests: SceneData['cast'] = pursuit ? {} : {
-    tenant:{at:[.07,1.27] as const,facing:-2.86,height:1.56},
-    boy:{at:[-.39,1.96] as const,facing:2.73,height:1.16},
+    tenant:{at:[-.345,1.27] as const,facing:-2.26,height:1.56},
+    boy:{at:[-1.06,.727] as const,facing:.91,height:1.16},
   };
   const cut: Shot[] = pursuit ? [
-    track(0,'Chief access',[-.27,1.274,.4],[.41,1.05,.63],[.22,1.25,.76],36,51),
-    track('ma.air-.12','What have you done',[-.26,1.447,.45],[.55,1.44,-.68],[.49,1.41,-.56],35,49),
-    track('ling.picture-.21','All nine rings',out,[.08,1.44,-.13],[.26,1.62,-.2],57,67),
-    track('you.read-.24','Read it',[.21,1.555,-.55],[-.37,1.44,.25],[-.28,1.49,.16],36,48),
+    track(0,'Chief access',[-.183,1.222,.211],[.332,1.295,.353],[.233,1.267,.31],34,53),
+    track('ma.air-.12','What have you done',[-.211,1.389,.328],[.733,1.458,.095],[.591,1.428,.013],35,49),
+    track('ling.picture-.21','All nine rings',[1.374,2.36,0],[-.364,1.87,-.236],[-.292,1.943,-.097],42,82),
+    track('you.read-.24','Read it',[.147,1.522,-.463],[.616,1.376,.283],[.431,1.36,.263],41,54),
     track('ma.order-.32','The empty aisle',[-.29,1.53,.44],[-.63,1.65,2.73],[.27,1.5,2.34],40,55),
-    track('ma.count-.28','The signature',[.21,1.536,-.57],[-.17,1.04,.51],[-.35,1.15,.32],36,49),
+    track('ma.count-.28','The signature',[.268,1.526,-.529],[1.09,1.298,.253],[.961,1.344,.145],32,47),
     track('ling.lost-.38','Who we left',[-.29,1.431,.44],[.31,1.31,-.29],[.36,1.41,-.14],33,46),
-    track('chow.holding-.2','A voice below',[1.67,.59,-.58],[.13,1.46,-.04],[.39,1.41,-.18],49,62),
+    track('chow.holding-.2','A voice below',[-.22,1.147,.197],[.359,1.278,.23],[.308,1.216,.169],38,55),
   ] : [
-    track(0,'Watch your hands',[.07,1.21,1.39],[.8,1.18,.61],[.81,1.33,.4],43,62),
-    track('ling.aerial-.18','All together',[-.29,1.414,.45],[.63,1.41,-.53],[.64,1.47,-.31],41,54),
-    track('tenant.hearing-.34','My shop',[.07,1.43,1.27],[-.14,1.27,.42],[-.21,1.31,.53],33,49),
-    track('you.read-it-.16','Will you read it',[.21,1.53,-.55],[-.1,1.44,.54],[-.22,1.37,.32],35,48),
-    track('tenant.order-.36','At the microphone',[.07,1.35,1.27],[.65,1.32,.42],[.43,1.45,.62],32,47),
+    track(0,'Watch your hands',[-.683,1.162,1.089],[-1.323,1.259,-.312],[-1.169,1.123,.51],48,65),
+    track('ling.aerial-.18','All together',[-.208,1.366,.538],[.812,1.482,.911],[.661,1.491,.878],37,53),
+    track('tenant.hearing-.34','My shop',[.018,1.383,1.131],[.379,1.301,.317],[.259,1.314,.339],32,47),
+    track('you.read-it-.16','Will you read it',[.147,1.522,-.463],[.597,1.372,.288],[.463,1.365,.265],41,54),
+    track('tenant.order-.36','At the microphone',[.019,1.279,1.114],[.696,1.383,.484],[.528,1.414,.566],42,55),
     track('tenant.count#2','Us',[.07,1.414,1.27],[.43,1.37,.56],[.32,1.44,.64],30,41),
-    track('ling.screens-.43','Passing it up',out,[-.17,1.18,-.05],[.24,1.51,-.24],57,68),
+    track('ling.screens-.43','Passing it up',[1.374,2.36,0],[-.31,1.894,-.263],[-.29,1.936,-.13],41,82),
     track('pang.ma-.35','Up past the station',[.217,1.517,-.58],[.87,1.43,.41],[.72,1.58,.31],36,46),
   ];
   return {
@@ -82,20 +101,32 @@ function ending(pursuit:boolean, spared:boolean):SceneData{
       'ling.lost':1.14,'chow.holding':.42,'pang.timetable':1.04,'you.record':.61,'hawk.live':.84,'ling.tape':.8,
       'ling.above':1.03,'you.two-taps':2.93,'ling.tomorrow':1.2,'you.whole-day':1.94,'seven.bowls':2.11,
     }).map(l=>carriers.includes(l.who)?{...l,who:'pa-'+l.who}:l),
+    moves:{
+      ...(!pursuit?{
+        boy:[{t:1.331,to:[-.39,1.938] as const,speed:.987}],
+        tenant:[{t:1.426,to:[.07,1.27] as const,speed:.396}],
+      }:{}),
+      courier:[{t:proof+'-.39',to:[.776,-2.184],speed:1.11}],
+      ling:[{t:'you.record-.36',to:[-.249,-1.079],speed:.99}],
+    },
     turns:{
-      courier:[{t:'pang.timetable',to:out},{t:'ling.tomorrow',to:'ling:feet'}],
-      ling:[{t:signature,to:'courier:feet'},{t:'ling.above-.31',to:out},{t:'you.two-taps#2',to:'courier:feet'}],
+      ...(!pursuit?{
+        tenant:[{t:'ling.aerial-.37',to:'ling:feet' as const}],
+        boy:[{t:3.32,to:'tenant:feet' as const}],
+      }:{}),
+      courier:[{t:'pang.timetable',to:out},{t:proof+'+1.4',to:glass},{t:'ling.tomorrow',to:'ling:feet'}],
+      ling:[{t:signature,to:'courier:feet'},{t:'ling.above-.31',to:glass},{t:'you.two-taps#2',to:'courier:feet'}],
     },
     looks:{
       courier:[{t:0,at:'ling:eyes'},{t:speaker,at:pursuit?out:'tenant:eyes'},{t:'pang.timetable',at:out},
-        {t:'you.record',at:'ling:eyes'},{t:'ling.above',at:out},{t:'ling.tomorrow',at:'ling:eyes'},{t:'seven.bowls',at:out}],
+        {t:'you.record',at:'ling:eyes'},{t:'ling.above',at:glass},{t:'ling.tomorrow',at:'ling:eyes'},{t:'seven.bowls',at:glass},{t:'seven.bowls#3',at:'ling:eyes'}],
       ling:[{t:0,at:pursuit?'courier:chest':'tenant:eyes'},{t:signature,at:'courier:eyes'},{t:'pang.timetable',at:out},
-        {t:'you.record',at:'courier:eyes'},{t:'ling.above-.21',at:out},{t:'you.two-taps#3',at:'courier:eyes'}],
+        {t:'you.record',at:'courier:eyes'},{t:'ling.above-.21',at:glass},{t:'you.two-taps#3',at:'courier:eyes'}],
       ...(!pursuit?{tenant:[{t:0,at:'boy:eyes' as const},{t:'ling.aerial',at:'ling:eyes' as const},
         {t:'you.read-it',at:'courier:eyes' as const},{t:'tenant.order',at:'ling:chest' as const},{t:'tenant.count',at:out}]}:{}),
     },
     faces:{
-      ling:[{t:0,pose:{press:.67,squint:.29}},{t:'ling.above',pose:{browUp:.47}},{t:'you.two-taps',pose:{browSad:.61}}],
+      ling:[{t:0,pose:{press:.67,squint:.29}},{t:'ling.above',pose:{browUp:.47}},{t:'you.two-taps',pose:{browSad:.61}},{t:'seven.bowls',pose:{browSad:.36,press:.17}}],
       courier:[{t:0,pose:{browDown:.48}},{t:signature,pose:{press:.61,squint:.41}},
         {t:'you.two-taps',pose:{browSad:.74,press:.48}},{t:'you.whole-day',pose:{browUpL:.29,browSad:.46}}],
     },
@@ -103,16 +134,16 @@ function ending(pursuit:boolean, spared:boolean):SceneData{
     music:[{t:0,mood:'silence'}],
     shots:[
       ...cut,
-      track('pang.timetable-.23','Departure board',[1.48,1.81,-.58],[.27,1.33,.54],[.48,1.49,.38],52,67),
-      track('you.record-.26','Leave him on',[.21,1.521,-.55],[-.41,1.26,.48],[-.36,1.36,.31],35,47),
-      track(proof+'-.12','The shooter',[-.29,1.401,.45],[.47,1.39,-.43],[.33,1.36,-.22],34,49),
-      track('ling.above-.16','Listen',[.02,1.46,.03],[.92,1.18,-.34],[1.01,1.46,-.09],59,72),
-      track('you.two-taps-2.37','Two taps',[1.115,1.37,-.29],[.23,1.38,.15],[.44,1.39,.01],32,42),
-      track('you.two-taps-.46','A saved seat',[.21,1.555,-.55],[.84,1.32,.31],[.8,1.36,.05],34,49),
-      track('ling.tomorrow-.33','Tomorrow',[-.29,1.437,.45],[.24,1.38,-.31],[.17,1.43,-.23],32,48),
-      track('you.whole-day-1.31','The whole day',[.21,1.56,-.55],[-.31,1.36,.31],[-.18,1.49,.13],30,44),
-      track('seven.bowls-1.13','Still warm',out,[-.39,1.61,-.18],[.53,1.41,-.37],57,69),
-    ],
+      track('pang.timetable-.23','Departure board',[1.374,2.35,.012],[-.183,2.044,.435],[-.271,2.048,.326],43,82),
+      track('you.record-.26','Leave him on',[.25,1.529,-.496],[1.125,1.347,.191],[.974,1.359,.149],35,47),
+      track(proof+'-.12','The shooter',[-.25,1.401,-1.11],[.46,1.39,-1.8],[.42,1.437,-1.674],36,49),
+      track('ling.above-.16','Listen',[.19,1.44,-1.643],[.894,1.228,-.34],[.92,1.429,-.379],54,72),
+      track('you.two-taps-2.37','Two taps',glass,[.91,1.495,-1.647],[1.023,1.423,-1.667],32,46),
+      track('you.two-taps-.46','A saved seat',[.807,1.559,-2.139],[1.348,1.373,-1.413],[1.357,1.402,-1.51],43,57),
+      track('ling.tomorrow-.33','Tomorrow',[-.201,1.428,-1.169],[.514,1.458,-1.86],[.402,1.434,-1.791],29,45),
+      track('you.whole-day-1.31','The whole day',[.698,1.549,-2.063],[-.314,1.341,-1.315],[-.218,1.414,-1.417],29,41),
+      track('seven.bowls-1.13','Still warm',[.231,1.406,-1.629],[-.939,1.287,-2.736],[-1.201,1.376,-2.686],46,85),
+    ].map(portrait),
   };
 }
 export const BROADCASTS = [ending(false,false),ending(false,true),ending(true,false),ending(true,true)] as const;
