@@ -1,4 +1,4 @@
-// PLAYWRIGHT_MODULE=/path/to/playwright node v2/tools/bench-phone.mjs URL output.json [--gpu|--webkit] [--landscape] [--throttle] [--cold-only] [--graphics] [--profile]
+// PLAYWRIGHT_MODULE=/path/to/playwright node v2/tools/bench-phone.mjs URL output.json [--gpu|--webkit] [--landscape|--viewport=360x780] [--throttle] [--cold-only] [--graphics] [--profile]
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
@@ -11,10 +11,14 @@ const safari = flags.includes('--webkit'), gpu = flags.includes('--gpu');
 const throttle = flags.includes('--throttle'), landscape = flags.includes('--landscape');
 const profile = flags.includes('--profile');
 if (safari && (throttle || profile)) throw new Error('CPU and network throttling and CPU profiles require CDP');
+const custom = flags.find(flag => flag.startsWith('--viewport='));
+const dimensions = custom?.match(/^--viewport=([1-9]\d*)x([1-9]\d*)$/);
+if (custom && !dimensions) throw new Error('Expected --viewport=WIDTHxHEIGHT in CSS pixels');
+const viewport = dimensions ? { width: Number(dimensions[1]), height: Number(dimensions[2]) }
+  : landscape ? { width: 874, height: 402 } : { width: 402, height: 874 };
 const browser = safari ? await webkit.launch() : await chromium.launch({
   channel: 'chrome', headless: true, args: ['--enable-unsafe-webgpu', '--disable-background-timer-throttling', '--disable-renderer-backgrounding'],
 });
-const viewport = landscape ? { width: 874, height: 402 } : { width: 402, height: 874 };
 const page = await browser.newPage({ viewport, isMobile: true, hasTouch: true, deviceScaleFactor: 3 });
 const cdp = safari ? null : await page.context().newCDPSession(page);
 const system = safari ? null : await browser.newBrowserCDPSession();
@@ -192,6 +196,7 @@ try {
           ...window.phoneBench, title: document.querySelector('#title .say')?.textContent,
           renderer: city?.renderer.backend.isWebGLBackend ? 'WebGL2' : city ? 'WebGPU' : null,
           drawSize: [canvas.width, canvas.height], town: city?.town?.steps, stage: window.__placed?.times,
+          bodies: { town: city?.town?.view.bodies, fighters: city?.play?.fightView.people?.all.length },
           rendererMemory: city?.renderer.info.memory,
           geometry: { bytes: geometry.reduce((total, g) => total + g.bytes, 0), biggest: geometry.slice(0, 30) },
           navigation: performance.getEntriesByType('navigation')[0]?.toJSON(),

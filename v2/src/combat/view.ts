@@ -259,7 +259,6 @@ export class FightView {
     // found for, so that nothing unseen ever strikes
     const person = !!this.people?.has(k.id), real = (b.real = this.people?.of(f) ?? null), top = real ? real.tall * (f.rare ? 1.08 : 1) : k.height;
     b.group.visible = !f.staged && (!person || !!real || f.awake || f.yielded || droneVariant(f.variant));
-    b.lean.visible = !real && !droneVariant(f.variant);
     if (!b.group.visible) { if (real) real.hero.group.visible = false; return; }
     b.bar.position.y = top + (real ? 0.3 : 0.35); b.bang.position.y = top + (real ? 0.77 : 0.82);
     if (real && this.people) {
@@ -267,7 +266,11 @@ export class FightView {
       const s = this.people.shown;
       s.flash = 0; s.flashColor = FLASH; s.flashStrength = HIT_FLASH.strength; s.seen = this.people.inSight(f.pos);
       real.show(f, dt, s);
-    } else {
+    }
+    // Some rigs wait for their first pose before showing. Keep the stand-in
+    // through that handoff for an active fighter.
+    b.lean.visible = !droneVariant(f.variant) && (!real || (!real.hero.group.visible && (f.awake || f.yielded)));
+    if (b.lean.visible) {
       b.lean.rotation.order = 'YXZ';
       b.lean.rotation.x = lying ? -Math.PI / 2 * Math.min(1, f.stT / 0.2) : f.st === 'stagger' || f.broken ? -0.35 : act && !act.tell.struck ? -0.22 * tellProgress(act.tell, now) : act && act.t < 0.2 ? 0.3 : 0;
       b.lean.position.y = lying ? k.radius : 0;

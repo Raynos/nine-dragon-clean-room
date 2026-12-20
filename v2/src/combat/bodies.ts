@@ -51,7 +51,8 @@ export function gang(tier: 'phone' | 'desktop'): NonNullable<(typeof asked)['pho
 }
 function foeOrder(tier: 'phone' | 'desktop', kind: GangKind, i: number): { role: GangRole; o: Order } {
   const role = GANG[kind][i % GANG[kind].length];
-  return { role, o: { key: `foe ${kind} ${i}`, seed: role.seed, tier: kitOf(tier), params: role.params as Order['params'], outfit: role.outfit, heads: headsUrl(tier, 'rest') } };
+  const part = tier === 'phone' && kind === 'cleaver_boy' ? 'cleavers' : 'rest';
+  return { role, o: { key: `foe ${kind} ${i}`, seed: role.seed, tier: kitOf(tier), params: role.params as Order['params'], outfit: role.outfit, heads: headsUrl(tier, part) } };
 }
 /** farther off than these (m) a body moves on every second frame, and on every fourth */
 const HALF = 26, QUARTER = 50;
@@ -290,11 +291,16 @@ export class FoeBodies {
     this.ready = nearby ? Promise.resolve() : this.make();
   }
 
-  private prepare(foes: readonly Foe[], hero: Vec): void {
+  private prepare(foes: readonly Foe[], hero: Vec, eye: Vec): void {
     const count = new Map<GangKind, number>();
     for (const foe of foes) {
-      if (!foe.alive || !this.has(foe.kind.id)) continue;
-      if (!foe.awake && Math.hypot(foe.pos.x - hero.x, foe.pos.y - hero.y, foe.pos.z - hero.z) > 100) continue;
+      if (!foe.alive || foe.staged || !this.has(foe.kind.id)) continue;
+      if (!foe.awake && !foe.yielded) {
+        const d = Math.hypot(foe.pos.x - hero.x, foe.pos.y - hero.y, foe.pos.z - hero.z);
+        // A nearby fighter can round the corner before a new body finishes.
+        // The longer look-ahead is for fighters the lens can actually see.
+        if (d > 16 && (d > 64 || !this.inSight(foe.pos) || !foe.fight.clear(eye, foe.chest, .15))) continue;
+      }
       const kind = foe.kind.id as GangKind;
       count.set(kind, Math.min(POOL[kind], (count.get(kind) ?? 0) + 1));
     }
@@ -364,9 +370,9 @@ export class FoeBodies {
   /** Once a frame, before the foes are drawn: where the lens and the hero are, and who has a body. */
   begin(now: number, foes: readonly Foe[], hero: Vec, eye: Vec): void {
     const s = this.s;
-    if (this.nearby) this.prepare(foes, hero);
+    this.frustum.setFromProjectionMatrix(this.m.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse), this.camera.coordinateSystem, this.camera.reversedDepth);
+    if (this.nearby) this.prepare(foes, hero, eye);
     s.now = now; s.frame++; Object.assign(s.hero, hero); Object.assign(s.eye, eye);
-    this.frustum.setFromProjectionMatrix(this.m.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse), this.camera.coordinateSystem);
     this.lend.assign(foes, hero, this.seen, this.hands);
   }
   /** what a body is told as it is drawn */

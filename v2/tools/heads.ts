@@ -22,7 +22,7 @@ export async function headsFile(screen: string, part: string): Promise<Buffer> {
   return out;
 }
 
-const ID = /^virtual:(heads\.(phone|desktop)\.(first|rest|stack|square))$/, AT = /^\/(phone|desktop)\.(first|rest|stack|square)/;
+const ID = /^virtual:(heads\.(phone|desktop)\.(first|rest|stack|square|cleavers))$/, AT = /^\/(phone|desktop)\.(first|rest|stack|square|cleavers)/;
 export function heads(): Plugin {
   let serve = false;
   return {
