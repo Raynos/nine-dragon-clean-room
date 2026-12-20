@@ -4,6 +4,7 @@ import { givesWay } from './clearing';
 import { create, type CreateOptions, type Hero } from '../hero/hero';
 import type { Outfit } from '../hero/garments';
 import type { HeroState } from '../hero/state';
+import { ornaments } from './portrait';
 import { armRoom, dyed, mannerOf, type Dye } from './clothes';
 import { Doll, LOOP, modeOf, work, type Job } from './jobs';
 import type { LookId } from './looks';
@@ -36,7 +37,7 @@ export class Body {
   private readonly cloths: { a: THREE.BufferAttribute; at: number[]; how: number[] }[] = [];
 
   constructor(o: Order, made: Made, face: THREE.Texture, shared: Shared, readonly look: LookId | null, props: readonly Prop[] = []) {
-    const opts: CreateOptions & { head: unknown } = { outfit: o.outfit as Outfit, face, head: headOf(made), oneBody: true }, hero = (this.hero = create(o.params, o.seed, o.tier, opts));
+    const opts: CreateOptions & { head: unknown } = { outfit: o.outfit as Outfit, face, head: headOf(made), oneBody: true, fittings: look ? w => ornaments(w, look, o.variation ?? 0) : undefined }, hero = (this.hero = create(o.params, o.seed, o.tier, opts));
     if (look) {
       hero.anim.armOut = armRoom(o.outfit);
       hero.anim.street = mannerOf(o.seed, o.params.age ?? 35);

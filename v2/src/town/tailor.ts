@@ -22,7 +22,7 @@ import { Doll, JOBS, LOOP, modeOf, work, type Job } from './jobs';
 import { PROPS, usedBy, type Prop } from './props';
 
 /** who it is: what create() is given */
-export interface Order { key: string; params: { sex?: number; age?: number; height?: number; headScale?: number; legRatio?: number; build?: number }; seed: number; tier: Tier; outfit: wear.Outfit; /** the file its head is in (heads/): fetched before it is made */ heads?: string; /** a figure too, with these in hand now and then */ figure?: readonly Prop[] }
+export interface Order { key: string; params: NonNullable<Parameters<typeof resolveParams>[0]>; variation?: number; seed: number; tier: Tier; outfit: wear.Outfit; /** the file its head is in (heads/): fetched before it is made */ heads?: string; /** a figure too, with these in hand now and then */ figure?: readonly Prop[] }
 /** the head as numbers; `marks` without its functions, which do not cross from a worker */
 export interface Made { key: string; head: { geo: Cut; shade: Cut | null; morphs: Float32Array[]; normals?: Float32Array[] | null; marks: Partial<HeadMarks>; verts: number }; face: ImageBitmap | null; figure: Figure | null }
 type Cut = Record<'pos' | 'nrm' | 'uv' | 'uv1' | 'col' | 'si' | 'sw' | 'mat' | 'idx', number[]>;

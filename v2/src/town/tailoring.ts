@@ -1,7 +1,7 @@
 // Asks the worker for people's parts. Where there is no worker, or it fails, they are made here: slower, and still right.
-import { cut } from './clothes';
+import { portrait } from './portrait';
 import { fetchHeads } from '../heads/heads';
-import { BODIES, LOOKS, type LookId, type LookSpec } from './looks';
+import { BODIES, LOOKS, type LookId } from './looks';
 import type { Made, Order } from './tailor';
 
 export type TownTier = keyof typeof BODIES;
@@ -9,11 +9,10 @@ export type TownTier = keyof typeof BODIES;
 export const kitOf = (t: TownTier): 'npcPhone' | 'npc' => (t === 'phone' ? 'npcPhone' : 'npc');
 /** The street's bodies, in the order they are made. The first of each look is a figure too. */
 export function orders(tier: TownTier): { look: LookId; o: Order; done: Promise<Made> }[] {
-  const seen = new Set<LookId>(), t = tailoring();
+  const t = tailoring();
   return (street[tier] ??= BODIES[tier].map((look, i) => {
-    const l: LookSpec = LOOKS[look], first = !seen.has(look), seed = l.seed + (first ? 0 : 1000 * i);
-    seen.add(look);
-    const o: Order = { key: `${look} ${i}`, seed, tier: kitOf(tier), params: { sex: l.sex, age: l.age, ...(l.height && { height: l.height }), ...l.more }, outfit: cut(l.seed, l.age, { ...l, work: look }), ...(first && { figure: l.props }) };
+    const person = portrait(tier, i);
+    const o: Order = { key: `${look} ${i}`, tier: kitOf(tier), ...person, ...(person.variation === 0 && { figure: LOOKS[look].props }) };
     return { look, o, done: t.make(o) };
   }));
 }
