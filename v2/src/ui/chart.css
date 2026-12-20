@@ -108,3 +108,14 @@
 .chart .altitude button[data-route=true]::after{content:"";position:absolute;width:6px;height:6px;top:8px;left:calc(50% - 3px);background:#ffcc66;transform:rotate(45deg)}
 @media(max-width:1220px),(pointer:coarse) {.chart .altitude {display:none}}
 @media(max-width:450px){#screen .chart .cut-name{font-size:14px;max-width:104px;line-height:1.04}}
+
+#screen .chart .drawing [data-cmd=overview] {
+  position:absolute;bottom:15px;left:15px;display:flex;align-items:center;gap:7px;
+  background:#0c2028f5;border:1px solid #749081;font-size:15px;color:#fce2a6;padding:6px 12px;
+}
+#screen .chart .drawing [data-cmd=overview] svg {width:19px;height:19px}
+#screen .body.chart.surveying {display:block}
+#screen .chart.surveying > :not(.survey) {display:none}
+@media(max-width:600px),(max-height:500px) {
+  #screen .chart .drawing [data-cmd=overview] {bottom:5px;left:5px;padding:4px 8px;font-size:14px}
+}

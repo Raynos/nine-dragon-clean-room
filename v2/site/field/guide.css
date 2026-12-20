@@ -274,3 +274,13 @@ html:has(#preview[open]) { overflow:hidden }
 .reel .film-error { margin:16px }
 .reel .film-error a { text-decoration:underline }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } * { transition:none!important } }
+
+.intro .section-jump { margin-top:12px; color:var(--rust); font-weight:750; font-size:16px }
+.section-jump svg { transform:rotate(90deg) }
+#section { border-block:1px solid #4b6961; background:#0b1919 }
+#section .kicker { color:var(--gold) }
+#section .intro p { color:#cdded5 }
+#section .intro b { color:var(--gold) }
+.section-frame { border:1px solid #57766c; height:clamp(590px,71svh,810px) }
+#section-view:not(.survey) { padding:30px }
+@media(max-width:760px) { .section-frame { height:clamp(595px,84svh,750px) } }

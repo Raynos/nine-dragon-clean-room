@@ -8,6 +8,10 @@ import { citySheet, p3, wayOf, type Ahead } from './map';
 import type { View } from './map-draw';
 import { drawChart, plans, SIGNS, symbol, tint, type Chart, type Hit } from './chart-draw';
 import { closeScreen, type Screen } from './screen';
+import plan from '../../../docs/v2/city-plan.json';
+import { SLICE } from '../../../docs/v2/stack-plan.slice.mjs';
+import { mountSurvey, survey, type MountedSurvey } from './volume.mjs';
+import './volume.css';
 import './chart.css';
 
 const clamp=(n:number,min:number,max:number)=>Math.max(min,Math.min(n,max));
@@ -19,6 +23,7 @@ const districtName=(d:District)=>DISTRICTS[d].name;
 
 export function chartScreen(ahead:Ahead,game:Game): Screen {
   const dir=game.directions;
+  let display: MountedSurvey|undefined;
   let root:HTMLElement, canvas:HTMLCanvasElement, chart:Chart, hits:Hit[]=[], watcher:ResizeObserver;
   let frame=0, dpr=1, reason='', pending:Detour|null=null, scope:'walk'|'district'|'city'|'free'='walk';
   const view:View={w:1,h:1,k:1,u:0,v:0};
@@ -171,8 +176,27 @@ export function chartScreen(ahead:Ahead,game:Game): Screen {
     canvas.onpointercancel=e=>{pointers.delete(e.pointerId);};
     canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*(e.ctrlKey?.009:.0016)),...position(e));},{passive:false});
   }
+  function overview(){
+    if(display)return;
+    const host=document.createElement('div');
+    root.classList.add('surveying');root.append(host);
+    function back(){
+      display?.dispose();display=undefined;host.remove();
+      root.classList.remove('surveying');
+      el('[data-cmd="overview"]').focus({preventScroll:true});
+      ask();
+    }
+    display=mountSurvey(host,survey(plan.stack,SLICE),{
+      initial:chart.district,me:chart.me.at,open:chart.open,locked:lockReason,back,
+      visit(d) {
+        if(!chart.open.has(d))return;
+        back();root.classList.remove('listing');district(d);el('.places').scrollTop=0;
+      },
+    });
+  }
   function command(cmd:string){
     switch(cmd){
+      case 'overview':overview();break;
       case 'prev': case 'next': district(ORDER[(ORDER.indexOf(chart.district)+(cmd==='prev'?-1:1)+ORDER.length)%ORDER.length]);el('.places').scrollTop=0;break;
       case 'plus':zoom(1.5);break;
       case 'minus':zoom(1/1.5);break;
@@ -203,6 +227,7 @@ export function chartScreen(ahead:Ahead,game:Game): Screen {
         '<div class="draft"><div class="chart-tools"><div><button data-cmd="up" aria-label="Higher floor">↑</button><span class="cut-name"></span><button data-cmd="down" aria-label="Lower floor">↓</button></div>'+
         '<section class="altitude" aria-label="Floors, highest first"></section><div><button data-cmd="city">City</button><button data-cmd="me">Me</button><button data-cmd="goal">Goal</button></div></div>'+
         '<div class="drawing"><canvas aria-label="City floor plan. Select an open street or use Places to preview the walk."></canvas>'+
+        '<button data-cmd="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>City section</button>'+
         '<div class="magnify"><button data-cmd="plus" aria-label="Zoom in">+</button><button data-cmd="minus" aria-label="Zoom out">−</button></div></div>'+
         '<div class="map-key"></div></div><div class="brief" role="status"></div>';
       canvas=body.querySelector('canvas')!;
@@ -217,8 +242,17 @@ export function chartScreen(ahead:Ahead,game:Game): Screen {
       normal();gestures();size();
       watcher=new ResizeObserver(size);watcher.observe(canvas);
     },
-    close(){watcher?.disconnect();if(frame)cancelAnimationFrame(frame);frame=0;pointers.clear();hits=[];},
+    close(){display?.dispose();display=undefined;watcher?.disconnect();if(frame)cancelAnimationFrame(frame);frame=0;pointers.clear();hits=[];},
     press(e){
+      if(display) {
+        if(e.code==='Escape'){el('[data-back]').click();return true;}
+        if(e.target instanceof HTMLSelectElement)return false;
+        if(e.code==='ArrowLeft'||e.code==='ArrowRight'){
+          display.rotate((e.code==='ArrowRight'?1:-1)*Math.PI/12);
+          return true;
+        }
+        return false;
+      }
       const keys:Record<string,string>={Equal:'plus',NumpadAdd:'plus',Minus:'minus',NumpadSubtract:'minus',Home:'me',KeyH:'me',End:'goal',KeyG:'goal',PageUp:'up',PageDown:'down',BracketLeft:'down',BracketRight:'up'};
       if(keys[e.code]){command(keys[e.code]);return true;}
       const movement:Record<string,Pair>={KeyW:[0,-1],KeyA:[-1,0],KeyS:[0,1],KeyD:[1,0],ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};

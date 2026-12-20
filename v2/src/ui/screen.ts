@@ -111,6 +111,7 @@ function heard(e: KeyboardEvent): void {
   if (!root) { if (s && !e.repeat && openScreen(s.id)) { e.preventDefault(); e.stopPropagation(); } return; }
   // (the game behind hears none of it)
   e.stopPropagation();
+  if (e.target instanceof HTMLSelectElement && e.code !== 'Escape') return;
   if (now?.press?.(e)) { e.preventDefault(); return; }
   const out = e.code === 'Escape' || e.code === settings.keys.pause || (!!s && s === now);
   if (!out && !s) { arrows(root, e); return; }

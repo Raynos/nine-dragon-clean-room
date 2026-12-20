@@ -127,3 +127,18 @@ if (typeof preview.showModal === 'function') {
 function quiet() { stop(); film.pause(); }
 window.addEventListener('pagehide', quiet);
 document.addEventListener('visibilitychange', () => { if (document.hidden) quiet(); });
+
+// Assemble the cutaway only as the reader approaches it. The short
+// explanation and every district link still work on an offline copy.
+const section=document.getElementById('section-view');
+const cutaway=new IntersectionObserver(async entries=>{
+  if(!entries.some(e=>e.isIntersecting))return;
+  cutaway.disconnect();
+  try {
+    const [{mountSurvey},data]=await Promise.all([
+      import('./volume.js'),fetch(new URL('./volume.json',import.meta.url)).then(r=>r.json()),
+    ]);
+    mountSurvey(section,data,{visit:id=>{location.hash=id;}});
+  } catch { /* Retain the section text if either request fails. */ }
+},{rootMargin:'640px'});
+cutaway.observe(section);

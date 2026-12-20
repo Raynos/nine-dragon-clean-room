@@ -3,6 +3,9 @@
 import { cpSync, copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import plan from '../../docs/v2/city-plan.json' with { type: 'json' };
+import { SLICE } from '../../docs/v2/stack-plan.slice.mjs';
+import { survey } from '../src/ui/volume.mjs';
 import { STREET_LINES, STREET_VOICES } from '../src/town/lines.ts';
 
 const root = resolve(import.meta.dirname, '..');
@@ -95,6 +98,9 @@ function article(out, d, i) {
 export function fieldGuide(out, stamp) {
   mkdirSync(out, { recursive: true });
   cpSync(join(site, 'field'), join(out, 'field'), { recursive: true });
+  copyFileSync(join(root, 'src/ui/volume.mjs'), join(out, 'field/volume.js'));
+  copyFileSync(join(root, 'src/ui/volume.css'), join(out, 'field/volume.css'));
+  writeFileSync(join(out, 'field/volume.json'), JSON.stringify(survey(plan.stack, SLICE)));
   copyFileSync(join(site, 'square.jpg'), join(out, 'square.jpg'));
   const page = readFileSync(join(site, 'index.html'), 'utf8');
   for (const tag of ['%BUILD%', '%STOPS%', '%ROUTE%']) if (!page.includes(tag)) throw Error('Missing ' + tag);
