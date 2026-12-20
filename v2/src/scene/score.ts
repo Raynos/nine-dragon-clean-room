@@ -19,6 +19,8 @@ interface Way { start: P3; legs: Leg[]; facings: Facing[]; height: number }
 
 /** what a body is told each frame: the same names as HeroState (hero/state.ts) */
 export interface ActorPose {
+  /** A moving floor carries the actor's foot plants between drawn frames. */
+  on?: Live['base'];
   pos: P3; facing: number; vel: P3;
   seat?: number;
   down?: import('../hero/state').HeroState['down'];
@@ -207,6 +209,7 @@ export class Score {
     // along the ground it walks on, up a stair too
     const on2 = v > 0 ? this.stand(who, t + 0.05, live).pos : pos;
     return {
+      on: this.data.aboard ? live.base : undefined,
       pos, facing, vel: { x: (on2.x - pos.x) / 0.05, y: (on2.y - pos.y) / 0.05, z: (on2.z - pos.z) / 0.05 },
       lookAt: on(look?.at), gaze: on(look?.eyes === undefined ? look?.at : look.eyes),
       action: act && (act.for === undefined || t < act.t + act.for) ? { name: act.name, t: t - act.t, for: act.for } : null,

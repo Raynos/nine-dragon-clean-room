@@ -104,7 +104,7 @@ export function cast(g: Story, hero: Pick<Walker, 'pos'>, teller: Pick<Teller, '
     if (SCENES.has(id) && (!g.chapter || id === 'yeung')) continue;
     const a = g.chapter?.staged.get(id);
     if (a) {
-      out.push({ key: id, acted: true, freeHands: id === 'seven', pos: a.pos, facing: a.facing, pace: Math.hypot(a.vel.x, a.vel.z),
+      out.push({ key: id, acted: true, on: a.on, freeHands: id === 'seven', pos: a.pos, facing: a.facing, pace: Math.hypot(a.vel.x, a.vel.z),
         look: a.lookAt, gaze: a.gaze, face: a.face, talk: a.talk, action: a.action as Figure['action'],
         seat: a.seat, job: a.seat ? 'sit' : a.low ? 'duck' : null, down: a.down, contact: a.contact, ...WHO[id] });
       continue;
