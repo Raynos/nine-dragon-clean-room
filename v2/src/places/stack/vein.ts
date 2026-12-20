@@ -5,6 +5,7 @@ import { SQUARE_Y as F } from '../../ground/atlas';
 import { awning, flats, line, pendant, pipes, shop, sign, supper, X, Z } from './streets';
 import { ESCAPE } from './escape';
 import { HEAT, PRESSURE } from './heat';
+import { heatNetwork } from './heat-network';
 import type { Build } from '../build';
 
 export const PRACTICE = { x: -64.44, y: F - 44, z: -5.929 };
@@ -30,6 +31,7 @@ function heatWorks(b: Build) {
 }
 
 export function vein(b: Build) {
+  heatNetwork(b);
   yardBoundaries(b);
   // Six parallel flue tubes under the red main cover the repair walk.
   b.screen([7.536, 24.472], [F - 36.46, F - 35.65], [50.21, 55.82], true);
@@ -68,6 +70,10 @@ export function vein(b: Build) {
 // between the shops belong to the canopy circuit and the two descending
 // bridges. The repair booth looks out onto the Valve Floor approach.
 function warmRow(b: Build) {
+  // The low counter does not cover the stacks of steamers or the rail
+  // of hanging woks seen from the alley with the shoulder camera lifted.
+  b.screen([-67.636,-66.677],[F-43.068,F-42.291],[4.812,6.251]);
+  b.screen([-67.838,-66.919],[F-42.332,F-41.374],[1.662,6.322]);
   for (const z of [-8.627,-2.869,6.783]) b.drum('metal',-62.681,[F-44,F-36.579],z,.452,{ghost:true});
   b.drum('metal',-43,[F-44,F-40.188],13.218,.198,{ghost:true});
   for (const x of [-38.788,-34.076,-29.364,-24.652]) for (const z of [45.759,49.242]) {
@@ -85,8 +91,8 @@ function warmRow(b: Build) {
     flats(b,Z(-62.094,-1),[z0,z0 < 0 ? -8.694 : z1],-34.762,z0<0 ? ['CTB','BwC','LXT'] :
       ['BLPX','CwTC','XBCw'],z0<0?1203:1204,3.474,.511);
   }
-  for (const z of [-15.616,-6.667,6.292,14.727]) line(b,[-70.286,-38.612,z],[-62.121,-38.612,z],3);
-  line(b,[-67.683,-39.152,-18.896],[-67.683,-39.152,19.617],1.172,false);
+  for (const z of [-6.667,6.292,14.727]) line(b,[-70.286,-38.612,z],[-62.121,-38.612,z],3);
+  line(b,[-68.728,-37.789,-10.026],[-68.728,-37.789,19.617],1.172,false);
   shop(b,X(16.811,-1),-17.467,-44,6.744,'radio',3.077);
   awning(b,X(16.804,-1),-17.467,-40.414,6.762,3,1.431);
   sign(b,X(16.753,-1),-14.668,-41.369,'hardware',.757,.329);

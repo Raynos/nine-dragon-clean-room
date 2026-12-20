@@ -18,6 +18,46 @@ const aspect = [1440 / 900, 844 / 390, 402 / 874];
 const skin = new Skin();
 const out = { x: 0, y: 0, z: 0 };
 
+it('places the eye over the Archive stairs and routes both dry walks above the water', () => {
+  const { nav,phys } = world;
+  const at = nav.nearest({x:18.312,y:212,z:-73.029},3.5)!;
+  expect(at.y).toBeCloseTo(213.6,2);
+  const feet = {...at,y:at.y+.032};
+  const camera = new SpringCamera(phys);
+  for(const ratio of aspect) for(const [direction,tilt] of [[0,-.14],[-90,-.14],[0,.96]]){
+    camera.probe(feet,ratio,-(224.731+direction)*Math.PI/180,tilt,out);
+    const x=out.x-feet.x,y=out.y-feet.y-1.32,z=out.z-feet.z,d=Math.hypot(x,y,z);
+    expect(phys.cast(feet.x,feet.y+1.32,feet.z,x/d,y/d,z/d,d-.02,G_WORLD|G_VEIL|G_SHELL),
+      JSON.stringify({ratio,direction,tilt,out})).toBeNull();
+  }
+  for (const x of [7.5,18]) {
+    const lower={x,y:212,z:-68.5}, landing={x,y:213.8,z:-74.5};
+    expect(nav.nearest(landing,.16)?.y).toBeCloseTo(landing.y,2);
+    expect(nav.path(lower,landing)).toBeTruthy();
+    expect(nav.path(landing,lower)).toBeTruthy();
+  }
+});
+
+it('stays in front of the steamer baskets looking out along Warm Row', () => {
+  const feet = {x:-67,y:206.032,z:8};
+  for (const ratio of aspect) for (const rise of [0,.7]) {
+    const camera = new SpringCamera(world.phys);
+    camera.shot.rise = rise;
+    camera.yaw = -182*Math.PI/180;
+    camera.pitch = Math.PI/180;
+    for(let frame=0;frame<20;frame++)camera.update(.06,feet,ratio);
+    const {eye}=camera, trace=JSON.stringify({ratio,rise,eye});
+    // Under combat framing the arm may also find a clear view on the
+    // alley side. Neither end of the shoulder line should enter the shop.
+    expect(eye.z>6.32 || eye.x>-66.675,trace).toBe(true);
+    for(const h of [1.16,1.581]) {
+      const dx=eye.x-feet.x,dy=eye.y-feet.y-h,dz=eye.z-feet.z,d=Math.hypot(dx,dy,dz);
+      expect(world.phys.cast(feet.x,feet.y+h,feet.z,dx/d,dy/d,dz/d,d-.02,G_WORLD|G_VEIL|G_SHELL),trace).toBeNull();
+    }
+    expect(camera.heroShown).toBe(true);
+  }
+});
+
 function check(phys: Physics, feet: Vec, riding: boolean, name: string) {
   const camera = new SpringCamera(phys);
   camera.riding = riding;

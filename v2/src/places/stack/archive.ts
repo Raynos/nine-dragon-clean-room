@@ -5,7 +5,7 @@ import type { RideSpec } from '../../core/rides';
 import { world } from '../../ground/atlas';
 import { vec } from '../../ground/city';
 import { M } from '../../metrics';
-import type { P3 } from '../build';
+import type { Build, P3 } from '../build';
 
 const at = (p: P3): Vec => vec(world(p));
 const lower = at([0, -38, 0]).y, deckY = lower + 1.8;
@@ -63,6 +63,22 @@ const slab = (x0: number, x1: number, z0: number, z1: number, y: number, t = .2)
 const steps = (x0: number, x1: number) => Array.from({ length: 9 }, (_, i) =>
   slab(x0, x1, -69.2 - .46 * (i + 1), -69.2 - .46 * i + .025, lower + .2 * (i + 1), .22));
 
+// Bake the permanent footings with the district. Registering these only
+// when the puzzle starts leaves navigation cells inside the stairs and
+// under the decks, where there is not enough room to stand.
+export function archiveFloors(b: Build) {
+  const fixed = [
+    slab(6.18, 9.5, -77.45, -73.18, deckY),
+    slab(14.5, 20.7, -77.45, -73.18, deckY),
+    ...steps(6.45, 8.9), ...steps(16.55, 19.05),
+    slab(21.99, 25.01, -67.72, -64.68, lower - .15),
+    { x: 25, y: lower + 5, z: -66.2, hx: .09, hy: 5.1, hz: 1.49 },
+    ...[-67.69, -64.71].map((z) => ({ x: 23.5, y: lower + 5, z, hx: 1.5, hy: 5.1, hz: .07 })),
+  ];
+  for(const {x,y,z,hx,hy,hz} of fixed)
+    b.box('metal', [x-hx,x+hx], [y-hy,y+hy], [z-hz,z+hz], {ghost:true});
+}
+
 export class ArchiveHardware {
   private readonly filing;
   private readonly shutter;
@@ -75,14 +91,6 @@ export class ArchiveHardware {
   constructor(private readonly phys: Physics, water: ArchiveWater) {
     this.target = water;
     this.pose = this.from = { ...flood[water] };
-    phys.addStatic([
-      slab(6.18, 9.5, -77.45, -73.18, deckY),
-      slab(14.5, 20.7, -77.45, -73.18, deckY),
-      ...steps(6.45, 8.9), ...steps(16.55, 19.05),
-      slab(21.99, 25.01, -67.72, -64.68, lower - .15),
-      { x: 25, y: lower + 5, z: -66.2, hx: .09, hy: 5.1, hz: 1.49 },
-      ...[-67.69, -64.71].map((z) => ({ x: 23.5, y: lower + 5, z, hx: 1.5, hy: 5.1, hz: .07 })),
-    ]);
     this.shutter = phys.addStatic([{ x: threshold, y: lower + 3.3, z: -72, hx: .115, hy: 3.3, hz: 7.98 }]).collider(0);
     this.filing = phys.platform([{ x: 0, y: -.095, z: 0, hx: slabWidth, hy: .095, hz: slabDepth }]);
     this.place();

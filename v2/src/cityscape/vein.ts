@@ -6,13 +6,15 @@ import type { Vec } from '../core/hook';
 import { SQUARE_Y as F } from '../ground/atlas';
 import { Geo, S, V3 } from '../look/geo';
 import { bakeNoise } from '../look/noise';
-import { abs, attribute, float, min, mix, normalWorldGeometry, positionGeometry, smoothstep, step, texture, uniform, vec2, vec3 } from '../look/tsl';
+import { abs, attribute, float, min, mix, normalWorldGeometry, positionGeometry, sin, smoothstep, step, texture, uniform, vec2, vec3 } from '../look/tsl';
 import { DRUM_MAINS, RISERS, WORKS_DRUMS } from '../places/stack/vein';
 import { AMBER, BOTH, CIRCLE, JADE, LINEN, STEEL } from './hoist';
 import { type HawkState, Plumes } from './plumes';
 import { type HeatState, type OpenVents, Pressure, type SurgeState, wheel } from './pressure';
 import { legends } from './plates';
 import { compression, patchwork, pipeGate } from './works';
+import { heatNetwork, indicator, dialAngle } from './heat-network';
+import { boilerRooms, drumFittings } from './boiler-rooms';
 import { hookEye, ivy } from './yard';
 
 const PI = Math.PI, RED = 0xae2e1b, BRASS = 0xb48849, INK = 0x272628, RUST = 0x6b3925;
@@ -34,8 +36,15 @@ function enamel(noise:THREE.Texture) {
   m.colorNode = brass;
   m.roughnessNode = grain.r.mul(.398).add(.243).add(corrosion.mul(.186));
   m.metalnessNode = scars.mul(.419).add(.341);
-  m.emissiveNode = brass.mul(normalWorldGeometry.y.mul(.081).add(.266)).add(c.rgb.mul(is(S.emissive).add(is(S.gold).mul(beat))));
-  return { m, beat };
+  const pulse = uniform(0), pressure = uniform(1);
+  // Light travelling down the feed, around Pipe Gate and along the row.
+  // The blue branch still follows its own valve, including a cold shutoff.
+  const distance = p.z.sub(p.x);
+  const glow = sin(distance.mul(.407).sub(pulse)).mul(.432).add(.576).mul(pressure);
+  const heat = is(S.lacquer).mul(glow);
+  m.emissiveNode = brass.mul(normalWorldGeometry.y.mul(.081).add(.266))
+    .add(c.rgb.mul(is(S.emissive).add(is(S.gold).mul(beat)).add(heat)));
+  return { m, beat, pulse, pressure };
 }
 
 // Straight circular section in local Y. Stagger the flanges and split
@@ -126,10 +135,7 @@ function vessels(g:Geo,phone:boolean) {
     g.hex(INK).cyl(.61,.613,.396,13,0,2.07,r-.194,'z');
     g.at(0,2.071,r+.31);wheel(g,.587,AMBER);g.pop();
     g.hex(LINEN).box(.66,.199,.07,0,1.168,r);
-    for (const d of BOTH) {
-      g.hex(BRASS).tube([V3(.591*d,h-.266,0),V3(.591*d,h+.112,0),
-        V3(.871*d,h+.698,0),V3(1.751*d,h+.698,-1.476)],.146,7);
-    }
+    drumFittings(g,h,r,phone);
     g.pop();
   }
   for (const [x,z] of RISERS) {
@@ -182,12 +188,16 @@ export class Vein {
   private readonly iron;
   private readonly vents: Plumes;
   private readonly controls: Pressure;
+  private readonly needle: THREE.Mesh;
   constructor(scene:THREE.Scene, private readonly phone:boolean, noise: THREE.Texture = bakeNoise()) {
     this.group.name = 'Dragon Vein';
     this.iron = enamel(noise);
+    this.needle = indicator(this.iron.m);
+    this.group.add(this.needle);
     const row = new Geo(), works = new Geo(), mains = new Geo();
     street(row,phone); pipeGate(row,phone);
-    vessels(works,phone); compression(works,phone);
+    heatNetwork(row,phone);
+    vessels(works,phone); compression(works,phone); boilerRooms(works,phone);
     gallery(mains,phone); patchwork(mains,phone);
     for(const g of [row,works,mains]) this.group.add(streetSet(g.build(),this.iron.m));
     this.vents = new Plumes(this.iron.m,noise,phone);
@@ -210,6 +220,9 @@ export class Vein {
       !(eye.x < -76 && eye.z < -21 && eye.y > 242);
     if (!this.group.visible) return;
     this.iron.beat.value = heat.branch==='cut' ? .012 : .731+.52*Math.sin(seconds*6.149);
+    this.iron.pulse.value = seconds * 3.257;
+    this.iron.pressure.value = surge.phase==='active' ? 1.422 : surge.phase==='warning' ? 1.137 : .719;
+    this.needle.rotation.z = dialAngle(seconds,heat,surge);
     this.vents.update(seconds,hawk,surge,pursuit,purge,vents);
     this.controls.update(seconds,heat,surge,vents);
   }

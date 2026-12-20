@@ -16,6 +16,7 @@ import { laundryWalk } from '../cityscape/laundry-walk';
 import { towerCrossing } from '../cityscape/tower-crossing';
 import { roofRun } from '../cityscape/roof-run';
 import { broadcastCabinet, noodleGallery, stationFront } from '../cityscape/workrooms';
+import { heatLamps } from '../cityscape/heat-network';
 import type { Look } from './index';
 import { MESH } from './surface';
 
@@ -191,6 +192,7 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; fla
     return c;
   };
   const big = new Geo(), small = new Geo(), bars = new Geo(), veil = new Geo();
+  if (look.day.field && input.id === 'dragon-vein') heatLamps(look);
   if (look.day.field && input.id === 'dragon-gate-square') {
     ascent(small, look, chunk, 'square', input);
     noodleGallery(small, look, chunk);

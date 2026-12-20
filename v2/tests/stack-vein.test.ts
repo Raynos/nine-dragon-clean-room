@@ -1,7 +1,50 @@
 import { expect, it } from 'vitest';
+import { Box3, Triangle, Vector3 } from 'three/webgpu';
+import { dialAngle, heatNetwork } from '../src/cityscape/heat-network';
+import { boilerRooms } from '../src/cityscape/boiler-rooms';
 import { StackCity } from '../src/ground/stack';
+import { Geo, V3 } from '../src/look/geo';
+import { GAUGE, ROW, rise, SUPPLY } from '../src/places/stack/heat-network';
 import { PRACTICE } from '../src/places/stack/vein';
 import { Bot, rig } from './bot';
+
+it('keeps the return line clear of the practice draft, main stair and condenser passage', () => {
+  const {x,z}=PRACTICE;
+  const clear=[
+    new Box3(V3(x-1.647,ROW,z-1.647),V3(x+1.647,ROW+12.08,z+1.647)),
+    new Box3(V3(-70.57,ROW,20),V3(-65.5,ROW+2.792,34)),
+    new Box3(V3(-71,ROW,-17),V3(-68,ROW+2.836,-13)),
+  ];
+  for(let x=SUPPLY.a; x<SUPPLY.b; x++) {
+    const floor = rise(x)-SUPPLY.h;
+    clear.push(new Box3(V3(x,floor,-18.445),V3(x+1,floor+SUPPLY.slope+2.41,-10.637)));
+  }
+  for (const phone of [true,false]) {
+    const g = new Geo();
+    heatNetwork(g,phone);
+    boilerRooms(g,phone);
+    const at=(k:number)=>new Vector3().fromArray(g.pos,g.idx[k]*3);
+    for(let i=0;i<g.idx.length;i+=3) {
+      const t=new Triangle(at(i),at(i+1),at(i+2));
+      if(clear.some(b=>b.intersectsTriangle(t)))
+        throw Error('blocked by return line '+JSON.stringify(t));
+    }
+  }
+});
+
+it('takes the district dial into the red before the surge, then settles according to the family branch', () => {
+  expect(GAUGE.y-GAUGE.r-ROW).toBeGreaterThan(3);
+  for (const seconds of [0,.1,.6,7.8,13.32]) {
+    const safe = dialAngle(seconds,{branch:'balanced'},{phase:'saved'});
+    const cut = dialAngle(seconds,{branch:'cut'},{phase:'idle'});
+    const warn = dialAngle(seconds,{branch:'cut'},{phase:'warning'});
+    const high = dialAngle(seconds,{branch:null},{phase:'active'});
+    expect(safe).toBeGreaterThan(cut);
+    expect(cut).toBeGreaterThan(warn);
+    expect(warn).toBeGreaterThan(high);
+    expect(high).toBeGreaterThan(-2.18);
+  }
+});
 
 async function vein(x: number, y: number, z: number) {
   const city = new StackCity();

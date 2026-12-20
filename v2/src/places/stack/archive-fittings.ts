@@ -2,7 +2,7 @@
 // in ArchiveHardware. Keep the playback knobs a step in front of each use.
 import type { Vec } from '../../core/hook';
 import type { Build } from '../build';
-import { ARCHIVE as A } from './archive';
+import { ARCHIVE as A, archiveFloors } from './archive';
 import { pendant, pipes, X, Z } from './streets';
 
 function facing(at: Vec, dx: number, dz: number) {
@@ -24,6 +24,7 @@ export const FILES = [
 export const STAIR_WELLS = [[6.3, 9.03], [16.4, 19.2]] as const;
 
 export function archiveFittings(b: Build) {
+  archiveFloors(b);
   // Leave the shaft open at the edge of the two reading rooms.
   for (const y of [A.wai.y + 5.86, A.entry.y + 6.989])
     b.screen([4.015, 21.986], [y - .537, y + .11], [-79.986, -64.015], true);
