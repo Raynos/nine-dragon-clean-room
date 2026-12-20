@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T15:45:00Z",
+  "updated": "2026-12-20T15:47:00Z",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -15506,9 +15506,320 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/window-panes",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "civic-maintenance.closed-decorative-cast-pump-housing",
+      "name": "closed decorative cast pump housing",
+      "pack": "Pump Cathedral civic maintenance",
+      "category": "Workshop & service",
+      "districts": [
+        "Pump Cathedral",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/civic-maintenance",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "civic-maintenance.capped-junction-housing",
+      "name": "capped junction housing",
+      "pack": "Pump Cathedral civic maintenance",
+      "category": "Workshop & service",
+      "districts": [
+        "Pump Cathedral",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/civic-maintenance",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "civic-maintenance.round-and-square-municipal-covers",
+      "name": "round and square municipal covers",
+      "pack": "Pump Cathedral civic maintenance",
+      "category": "Workshop & service",
+      "districts": [
+        "Pump Cathedral",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/civic-maintenance",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "civic-maintenance.recessed-drainage-grate",
+      "name": "recessed drainage grate",
+      "pack": "Pump Cathedral civic maintenance",
+      "category": "Workshop & service",
+      "districts": [
+        "Pump Cathedral",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/civic-maintenance",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "civic-maintenance.closed-service-hatch",
+      "name": "closed service hatch",
+      "pack": "Pump Cathedral civic maintenance",
+      "category": "Workshop & service",
+      "districts": [
+        "Pump Cathedral",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/civic-maintenance",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "civic-maintenance.fictional-gauge-bank",
+      "name": "fictional gauge bank",
+      "pack": "Pump Cathedral civic maintenance",
+      "category": "Workshop & service",
+      "districts": [
+        "Pump Cathedral",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/civic-maintenance",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "civic-maintenance.closed-utility-cabinet",
+      "name": "closed utility cabinet",
+      "pack": "Pump Cathedral civic maintenance",
+      "category": "Workshop & service",
+      "districts": [
+        "Pump Cathedral",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/civic-maintenance",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "civic-maintenance.static-decorative-pipe-support",
+      "name": "static decorative pipe support",
+      "pack": "Pump Cathedral civic maintenance",
+      "category": "Workshop & service",
+      "districts": [
+        "Pump Cathedral",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/civic-maintenance",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "civic-maintenance.bollard-and-notice-cluster",
+      "name": "bollard and notice cluster",
+      "pack": "Pump Cathedral civic maintenance",
+      "category": "Workshop & service",
+      "districts": [
+        "Pump Cathedral",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/civic-maintenance",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "record-shop.vinyl-sleeves-and-browse-crates",
+      "name": "vinyl sleeves and browse crates",
+      "pack": "Sparrow Town record shop",
+      "category": "Workshop & service",
+      "districts": [
+        "Sparrow Town",
+        "Studio Nine"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/record-shop",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "record-shop.turntable-display",
+      "name": "turntable display",
+      "pack": "Sparrow Town record shop",
+      "category": "Workshop & service",
+      "districts": [
+        "Sparrow Town",
+        "Studio Nine"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/record-shop",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "record-shop.recessed-speaker-cones",
+      "name": "recessed speaker cones",
+      "pack": "Sparrow Town record shop",
+      "category": "Workshop & service",
+      "districts": [
+        "Sparrow Town",
+        "Studio Nine"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/record-shop",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "record-shop.cassette-deck",
+      "name": "cassette deck",
+      "pack": "Sparrow Town record shop",
+      "category": "Workshop & service",
+      "districts": [
+        "Sparrow Town",
+        "Studio Nine"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/record-shop",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "record-shop.record-shelving",
+      "name": "record shelving",
+      "pack": "Sparrow Town record shop",
+      "category": "Workshop & service",
+      "districts": [
+        "Sparrow Town",
+        "Studio Nine"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/record-shop",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "record-shop.acoustic-instrument-display",
+      "name": "acoustic instrument display",
+      "pack": "Sparrow Town record shop",
+      "category": "Workshop & service",
+      "districts": [
+        "Sparrow Town",
+        "Studio Nine"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/record-shop",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "record-shop.counter-and-sleeve-display",
+      "name": "counter and sleeve display",
+      "pack": "Sparrow Town record shop",
+      "category": "Workshop & service",
+      "districts": [
+        "Sparrow Town",
+        "Studio Nine"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/record-shop",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "record-shop.record-shop-shell",
+      "name": "record shop shell",
+      "pack": "Sparrow Town record shop",
+      "category": "Workshop & service",
+      "districts": [
+        "Sparrow Town",
+        "Studio Nine"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/record-shop",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Sparrow Town record shop",
+      "desc": "8 original independent module families, both LODs 43,152/13,808 triangles, 16 reimports. Original sleeve artwork, acoustic apertures 20/20 probes, shelves, crates, fixed turntable and speakers. Actual near render. No functioning playback.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/record-shop",
+      "status": "prototype / source checkpoint",
+      "preview": "previews/record-shop-room.jpg",
+      "morePreviews": [
+        "previews/record-shop-deck.jpg",
+        "previews/record-shop-instruments.jpg"
+      ]
+    },
+    {
+      "name": "Pump Cathedral civic maintenance",
+      "desc": "9 static reusable modules, 45,120/21,960/13,772 triangles, 69% LOD2 reduction; grounded pivots and nondegenerate triangles. Closed pump housings, capped junctions, real recess grates/covers, cabinet, dials, support and bollards. Decorative only, no operational specifications.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/civic-maintenance",
+      "status": "prototype / source checkpoint",
+      "preview": "previews/civic-maintenance-hero.jpg",
+      "morePreviews": [
+        "previews/civic-maintenance-detail.jpg",
+        "previews/civic-maintenance-left.jpg"
+      ]
+    },
     {
       "name": "Window and glazing variants V2",
       "desc": "9 distinct assemblies with actual open apertures, clear and frosted glazing, opaque curtains, sliding/casement/transom frames and arch masonry. 14,432/5,946/4,588 tris across three tiers; actual aperture ray tests and equal envelopes; near preview only.",
