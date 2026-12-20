@@ -15,11 +15,15 @@ export interface SheetOpts {
   /** Tassels hanging from the last row: [count, length, width]. */
   fringe?: [number, number, number];
   uvScale?: number;
+  /** Part of the panel cut away at this column, measured up from the hem. */
+  cut?: (u: number) => number;
+  embroidered?: boolean;
 }
 
 /** Builds the render mesh of every patch of one person. */
 export class ClothGeo {
   pos: number[] = []; aCloth: number[] = []; aSlope: number[] = []; uv: number[] = []; col: number[] = []; mat: number[] = []; idx: number[] = [];
+  private panel?: number[];
   rows = 0; cols = 0;
   readonly row0: number[] = [];
   get tris() { return this.idx.length / 3; }
@@ -43,6 +47,9 @@ export class ClothGeo {
     const off = o.off ?? (() => 0), us = o.uvScale ?? 1;
     const push = (cu: number, rv: number, side: number, ext = 0, du = 0) => {
       cu = Math.min(maxC, Math.max(0, cu)); rv = Math.min(maxR, Math.max(0, rv));
+      const u = cu / (cols - 1), v = rv / (rows - 1);
+      if (o.embroidered) (this.panel ??= []).push(u, v);
+      if (o.cut) rv -= (rows - 1) * o.cut(u) * v * v * v;
       at(cu, rv, a);
       const e = 0.02;
       at(Math.min(maxC, cu + e), rv, b); const mu = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) / e || 1;
@@ -93,6 +100,7 @@ export class ClothGeo {
     g.setAttribute('position', new THREE.Float32BufferAttribute(this.pos, 3));
     g.setAttribute('aCloth', new THREE.Float32BufferAttribute(this.aCloth, 4));
     g.setAttribute('aSlope', new THREE.Float32BufferAttribute(this.aSlope, 3));
+    if (this.panel) g.setAttribute('panel', new THREE.Float32BufferAttribute(this.panel, 2));
     g.setAttribute('uv', new THREE.Float32BufferAttribute(this.uv, 2));
     g.setAttribute('color', new THREE.Float32BufferAttribute(this.col, 4));
     g.setAttribute('mat', new THREE.Float32BufferAttribute(this.mat, 1));

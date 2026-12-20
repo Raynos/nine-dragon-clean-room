@@ -4,9 +4,9 @@ import { Geo, MAT, Skin, type Ring } from './geo';
 import { ss } from './rng';
 
 /** The oil-paper umbrella the Courier glides under, in the grip socket's space: handle at the origin, shaft up +Y. */
-export function umbrellaGeo(s = 1): Geo {
+export function umbrellaGeo(s = 1, phone = false): Geo {
   const g = new Geo(), sk = new Skin().one(0), q = new Quaternion();
-  const R = 0.62 * s, top = 0.74 * s, ribs = 16, nu = ribs * 3, nr = 6;
+  const R = 0.62 * s, top = 0.74 * s, ribs = 16, nu = ribs * (phone ? 2 : 3), nr = phone ? 4 : 6;
   const p = new Vector3();
   for (const side of [1, -1]) {
     const m0 = g.mark();

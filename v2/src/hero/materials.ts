@@ -8,6 +8,7 @@ import {
   positionGeometry, positionView, positionViewDirection, positionWorld, smoothstep, texture, transformNormalToView, uniform, uniformArray, uv, vec2, vec3, vec4, vertexColor, positionLocal, modelWorldMatrix, screenCoordinate,
 } from 'three/tsl';
 import { LAYER, detailTextures } from './textures';
+import { brocade } from './brocade';
 import type { ClothGPU } from './cloth';
 
 //                    cloth  wool  leather straw metal skin  eye   hair  sole  glow  face
@@ -57,7 +58,7 @@ const GONE = uniform(0).onObjectUpdate(({ object }) => (object?.userData.gone as
 /** how bright such a thing is beside a sunlit wall (1), steady and at full flare */
 const SHINE = 1.6, FLARE = 6;
 
-export interface MaterialOpts { cloth?: ClothGPU; face?: THREE.Texture; detailSize?: number; /** the mesh carries hair cards (head.ts): cut them into strands */ hair?: boolean }
+export interface MaterialOpts { cloth?: ClothGPU; courier?: boolean; brim?: number; face?: THREE.Texture; detailSize?: number; /** the mesh carries hair cards (head.ts): cut them into strands */ hair?: boolean }
 
 /** Normal bent by a tangent-space map, with the frame taken from screen derivatives (no tangents needed). */
 function perturb(N: any, st: any, mapXY: any, strength: any) {
@@ -130,6 +131,18 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
   const skinTint = vec3(1.015, 0.997, 0.99).add(vec3(0.075, -0.024, -0.047).mul(skinVar)).mul(fine.mul(0.026).add(1));
 
   let base: any = vc.rgb;
+  let silk: any = float(0);
+  if (o.courier && o.cloth) {
+    const panel: any = attribute('panel', 'vec2'), scarf = smoothstep(0.2, 0.8, matF);
+    const x = mix(panel.x.mul(0.838).add(0.005), panel.x.mul(0.127).add(0.864), scarf);
+    const b: any = texture(brocade(), vec2(x, panel.y));
+    // The lining is turned in and dark. The outer thread catches rain.
+    const right = mix(smoothstep(-0.6, 0.6, attribute('aSlope', 'vec3').z), 1, scarf);
+    silk = b.r.mul(right);
+    const rib = base.mul(b.g.mul(-0.61).add(1)).mul(b.a.mul(0.77).add(0.63));
+    const bias = mix(rib, vec3(0.24, 0.041, 0.021), b.b);
+    base = mix(bias.mul(right.mul(0.45).add(0.55)), vec3(0.77, 0.439, 0.143), silk);
+  }
   // Cloth has a floor: the blackest dyed cloth still sends back a twenty-fifth of the light, and its hue with it. Below that
   // a coat in shade is a hole in the picture. (No more than twice as bright, whatever it asks: along the rim of a sheet seen
   // edge-on a pixel's colour is read from beyond its triangle and can be nearly nothing in all but one channel, and that
@@ -217,6 +230,12 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
   // Cloth is not a wall. Its nap stands off it, and seen along the surface there is more lit thread and less dark weave: cloth
   // is paler where it turns from the eye. That is what gives a dark coat its roundness and its folds under a sky with no sun
   // in it, where every side of it is lit alike. It is colour, not light: in the dark it is as dark as the rest.
+  if (o.brim !== undefined) {
+    // Cast shade under the brim even in diffuse light. This follows the
+    // forehead through expressions and leaves the mouth in the bounce.
+    const shade = smoothstep(o.brim - 0.105, o.brim + 0.021, P0.y);
+    base = base.mul(shade.mul(-0.39).add(1));
+  }
   const Nf: any = perturb(N, st, d.xy.mul(2).sub(1), tab('bump'));
   const turn: any = dot(Nf, positionViewDirection).abs().oneMinus().clamp(0, 1);
   // (as much as a dark cloth's own colour again, and no more than that on a bright one: a red hem that doubled in the sun
@@ -233,13 +252,31 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
   const skinR = mottle.mul(0.077).add(fine.mul(0.051)).add(age.mul(0.082)).add(vc.a.oneMinus().mul(0.25)).sub(lip.mul(0.125));
   const r0 = tab('rough').add(d.a.sub(0.5).mul(tab('roughV'))).add(d.b.oneMinus().mul(0.12)).add(skinR.mul(isSkin));
   m.roughnessNode = mix(float(1), mix(mix(r0, float(0.31), nail), tab('wetRough'), rain).clamp(0.03, 1), inside);
-  m.metalnessNode = tab('metal');
+  m.metalnessNode = o.courier ? mix(tab('metal').mul(0.68), 0.22, silk) : tab('metal');
   m.normalNode = Nf;
   // on skin the sheen stands in for light that gets under it: warm, and widest where the light only grazes
   const sheenCol = mix(base.mul(1.5).add(0.05), base.mul(vec3(2.6, 1.1, 0.8)).add(vec3(0.03, 0.008, 0.004)), isSkin);
   m.sheenNode = sheenCol.mul(tab('sheen')).mul(rain.mul(0.7).oneMinus());
   m.sheenRoughnessNode = mix(float(0.5), float(0.75), isSkin);
   m.emissiveNode = glowColor.mul(glow).mul(isGlow).mul(8).add(vc.rgb.mul(isGlow).mul(NEON.mul(FLARE - SHINE).add(SHINE))).add(LIT).mul(here);
+  if (o.courier) {
+    // Very broad bounce from the wet ground. Brass, hide and the turned
+    // cloth edge pick up the long light above a shop front. Use the actual
+    // surface normal and current water film so the highlights move when
+    // the wrist, hem or brim turns under the lens.
+    const sky: any = smoothstep(-0.66, 0.86, Nw.y);
+    const plate: any = tab('metal').max(silk);
+    const hide: any = smoothstep(1.41, 1.98, matF).mul(smoothstep(2.57, 2.07, matF));
+    const exposed = isSkin.oneMinus().mul(isGlow.oneMinus());
+    const shine = plate.mul(0.72).add(hide.mul(0.19)).add(turn.pow(3).mul(0.22));
+    const reflected: any = Nf.y.mul(dot(Nf, positionViewDirection)).mul(2).sub(positionViewDirection.y);
+    const shop = smoothstep(0.29, 0.03, reflected.sub(0.42).abs());
+    const bounce = mix(vec3(0.195, 0.166, 0.135), vec3(0.118, 0.158, 0.218), sky);
+    const trim = base.mul(bounce).mul(wet.mul(0.37).add(0.72)).mul(blotch.mul(0.37).add(0.79));
+    const strip = mix(vec3(0.78, 0.5, 0.28), vec3(0.62, 0.78, 1), sky).mul(shop.mul(0.56).add(0.061))
+      .mul(shine).mul(rain.mul(0.65).add(0.66));
+    m.emissiveNode = (m.emissiveNode as any).add(trim.add(strip).mul(exposed).mul(cavity).mul(here));
+  }
   if (o.face) {
     // Reflection of a high window and small warm counter-light on the cornea.
     // These move across the eye with its normal and are covered by the lids.

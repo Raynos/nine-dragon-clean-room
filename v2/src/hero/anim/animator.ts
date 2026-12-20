@@ -281,17 +281,42 @@ export class Animator {
     p.head.set(-leanF * 0.35 + this.land * 0.4 + idle * 0.03 * Math.sin(this.t * 0.31 + 1), pelYaw * 0.4 + idle * 0.07 * Math.sin(this.t * 0.23) * Math.sin(this.t * 0.071 + 2), -leanS * 0.2 + sh * 0.035);
     p.shrugL = p.shrugR = breath * 0.016 + 0.02 * run;
     if (this.stoop > 0) { const k = this.stoop; p.hips.y -= 0.03 * s * k; p.hipsRot.x += 0.05 * k; p.spine.x += 0.14 * k; p.chest.x += 0.26 * k; p.neck.x -= 0.1 * k; p.head.x -= 0.2 * k; p.hips.z -= 0.02 * s * k; p.shrugL -= 0.035 * k; p.shrugR -= 0.035 * k; }
+    const carried = st.travelling ? 1 : 0;
+    if (carried) {
+      // Knees take the load. Counter the left forearm with the opposite
+      // shoulder and let the chest turn on the planted feet.
+      const set = st.armed ? .049 : .014;
+      p.hips.y -= (set * idle + .019 * amp) * s;
+      p.hipsRot.y -= .071 * idle;
+      p.chest.y += .163 * idle;
+      p.spine.x += .041 * idle + .066 * run * amp;
+      p.neck.x -= .036 * idle + .041 * run * amp;
+      p.neck.y -= .062 * idle;
+    }
     S.trunk(p);
     const aA = amp * lerp(0.42, 0.78, run) + sprint * 0.3, bias = amp * lerp(0.04, 0.2, run), ph = Math.cos(th - 0.35);
-    const bend = lerp(0.26, 1.42, run * amp) + sprint * 0.1, tw = lerp(0.35, 0.55, run);
+    const bend = lerp(0.26, 1.42, run * amp) + sprint * 0.1 + .123 * carried * idle, tw = lerp(0.35, 0.55, run);
     // standing, the elbows hang in by the ribs and the two arms are not a pair
     const hang = this.stoop * 0.3; // a bent back: the arms still hang by their weight
-    const out = lerp(0.045, 0.11, amp) + 0.07 * run + idle * 0.012 * breath + this.armOut * (1 - 0.6 * amp);
+    const out = lerp(0.045, 0.11, amp) + .085 * carried * idle + 0.07 * run + idle * 0.012 * breath + this.armOut * (1 - 0.6 * amp);
     S.arm(p, 'L', hang + bias - aA * ph + idle * (0.07 - 0.03 * sh), out + idle * 0.02 * sh, bend + idle * 0.12 + 0.22 * amp * Math.max(0, -ph), tw + idle * 0.25);
     S.arm(p, 'R', hang + bias + aA * ph + idle * (0.01 + 0.03 * sh), out - idle * 0.02 * sh, bend + 0.22 * amp * Math.max(0, ph), tw + idle * 0.15);
     p.handL.curl = p.handR.curl = lerp(0.42, 0.72, run * amp) - sprint * 0.45; p.handL.thumb = p.handR.thumb = 0.4;
     p.handL.curl += idle * 0.08;
-    p.handL.spread = p.handR.spread = sprint * 0.3 - 0.2 * (1 - sprint);
+    if (carried) {
+      p.handL.thumb += .19 + .026 * breath;
+      p.handR.thumb += .12;
+      p.handR.curl += .126 * idle + .058 * Math.sin(th) * amp;
+      p.handL.curl += .085 * idle - .047 * Math.sin(th) * amp;
+      // The index leads. Relax the two outside fingers on the return
+      // swing without changing the hand shapes used by contact poses.
+      const open = .09 * amp * Math.sin(th - .29);
+      p.handL.spread = open;
+      p.handR.spread = -open;
+    }
+    const opening = sprint * .3 - .2 * (1 - sprint);
+    p.handL.spread = opening + (carried ? p.handL.spread : 0);
+    p.handR.spread = opening + (carried ? p.handR.spread : 0);
     for (const sd of SIDES) this.footToPose(sd, st, sinF, cosF, p);
 
     // ---- off the ground and the special modes
@@ -502,7 +527,7 @@ export class Animator {
     const sinF = Math.sin(st.facing), cosF = Math.cos(st.facing);
     for (const sd of SIDES) {
       const f = this.feet[sd], rb = this.restBall[sd];
-      const bx = rb.x + 0.045 * this.s * f.sx, bz = rb.z - 0.02 * this.s * f.sx;
+      const bx = rb.x + (st.travelling ? .072 : .045) * this.s * f.sx, bz = rb.z - (st.travelling ? .048 : .02) * this.s * f.sx;
       f.x = st.pos.x + cosF * bx + sinF * bz; f.z = st.pos.z - sinF * bx + cosF * bz;
       f.y = gnd(f.x, f.z) + this.ballH; f.yaw = st.facing; f.planted = true; f.u = 1; f.stance = 0; f.slope = 0; f.pitch = 0;
     }
@@ -545,7 +570,7 @@ export class Animator {
         tx = st.pos.x + dx * lead + cosF * side; tz = st.pos.z + dz * lead - sinF * side;
       } else {
         // standing: feet a little wider than the hips, the right a touch ahead; wider still to fight
-        const stance = st.action || st.armed ? 1 : 0, wide = (0.045 + stance * 0.05) * s * f.sx, stag = -(0.02 + stance * 0.1) * s * f.sx;
+        const stance = st.action || st.armed ? 1 : 0, wide = ((st.travelling ? .072 : .045) + stance * (st.travelling ? .079 : .05)) * s * f.sx, stag = -((st.travelling ? .048 : .02) + stance * .1) * s * f.sx;
         tx = st.pos.x + cosF * (rb.x + wide) + sinF * (rb.z + stag); tz = st.pos.z - sinF * (rb.x + wide) + cosF * (rb.z + stag);
       }
       const other = this.feet[sd === 'L' ? 'R' : 'L'];

@@ -67,8 +67,10 @@ export class CourierBody {
   }
   /** stands to be looked at, turned this way (game/portrait.ts) */
   posed: number | null = null;
+  private weatherTime = 0;
+  private readonly current = { x: 0, y: 0, z: 0 };
   state(feet: Vec, acted: (ActorPose & { talk?: number }) | null): HeroState {
-    if (this.posed !== null) return { pos: feet, facing: this.posed, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', sprinting: false, hookTarget: null, armed: false, action: null, ...PLAIN };
+    if (this.posed !== null) return { pos: feet, facing: this.posed, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', sprinting: false, hookTarget: null, armed: false, travelling: true, action: null, ...PLAIN };
     const { hero: h, fight } = this, { fighter } = fight, a = fighter.act;
     const over = this.over(), talk = acted || a ? null : this.talking();
     let action: HeroState['action'] = null;
@@ -85,6 +87,7 @@ export class CourierBody {
     return {
       pos: feet, facing: h.facing, vel: h.vel, grounded: h.grounded, mode: beaten ? 'down' : acted?.low ? 'cower' : acted?.seat ? 'sit' : h.st, seat: acted?.seat, contact: acted?.contact, sprinting: h.sprinting, hookTarget: h.zip?.a ?? h.hook ?? null,
       down: beaten ? { t: this.lain, up: this.up, knee: true } : null,
+      travelling: !acted && !beaten && h.st === 'move',
       armed: !acted && fighter.drawn === 'melee' && this.since < OUT, action,
       // (struck, he goes with the blow, away from whoever struck it)
       blow: !acted && this.hurt < BLOW.dur ? { from: this.from, t: this.hurt, power: 0.75 } : null,
@@ -123,6 +126,19 @@ export class CourierBody {
       st.facing = this.car.yaw + seat.yaw;
       st.mode = 'sit'; st.seat = seat.at.y; st.armed = false;
       st.vel = { x: 0, y: 0, z: 0 };
+    }
+    // The street breathes through cross-passages. The solver already
+    // carries the cloth through each stride and stop. Add only the air
+    // itself, with a stronger current above the shop roofs.
+    this.weatherTime += dt;
+    if (!acted && !seat && this.posed === null) {
+      const t = this.weatherTime, phase = .087 * feet.x + .032 * feet.z;
+      const gust = .67 + .31 * Math.sin(t * 1.38 + phase) + .18 * Math.sin(t * 2.61 + 1);
+      const air = gust * (feet.y > 259 ? 1.36 : 1);
+      this.current.x = -1.07 * air + .37 * Math.cos(phase + .85 * t);
+      this.current.y = .25 * gust;
+      this.current.z = -1.79 * air;
+      st.wind = this.current;
     }
     this.rack.pose(dt, this.fight.fighter, st, !!acted);
     this.body.update(dt, st);

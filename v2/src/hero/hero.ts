@@ -1,6 +1,7 @@
 // Puts a person together: skeleton, body, clothes, materials, cloth and the
 // animator, behind create() and update().
 import * as THREE from 'three/webgpu';
+import { roadKit } from './road-kit';
 import { Geo, MAT } from './geo';
 import { buildRig, sockets as socketSpecs, type Rig } from './skeleton';
 import { makeBody, buildTorso, buildLimb, buildHand, type Body } from './body';
@@ -237,7 +238,8 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   // a long coat on a woman's frame: the skirt hangs from hips that are wider than the shoulders the arms hang from
   { const c = (opts.outfit ?? COURIER_OUTFIT).coat; hero.anim.armOut = c && c.hem < 0.48 ? 0.11 * p.sex : 0; }
   const skin = new Geo(), gear = new Geo(), cloth = new ClothGeo();
-  const W: Wardrobe = { B: body, gear, cloth, sim: hero.sim, sheets: hero.sheets, out };
+  const W: Wardrobe = { B: body, gear, cloth, sim: hero.sim, sheets: hero.sheets, out,
+    courier: out === COURIER_OUTFIT && (tier === 'hero' || tier === 'heroPhone') };
   // (a machine's arm is the same arm in metal: gang.ts)
   const chrome = opts.bare ? null : out.chrome ?? null, metal = (sd: 'L' | 'R'): boolean => !!chrome && sd === 'R';
   for (const sd of ['L', 'R'] as const) {
@@ -263,6 +265,7 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
     piece('coat', () => { coatUpper(W); sleeves(W); });
     if (out.bracers) piece('bracers', () => bracers(W));
     sashBelt(W);
+    if (W.courier) roadKit(W);
     piece('coat', () => skirt(W));
     if (out.scarf) scarf(W);
     if (out.hat) piece('hat', () => hat(W));
@@ -280,13 +283,13 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   const beforeMask = gear.idx.length;
   if (!opts.bare && out.mask) mask(W);
   const maskIndices = gear.idx.length - beforeMask;
-  const mats = heroMaterial({});
+  const mats = heroMaterial({ courier: W.courier });
   hero.uniforms.push(mats.uniforms);
   if (opts.oneBody && gear.tris) { join(skin, gear); gear.idx.length = 0; }
   const bodyMesh = hero.addSkinned(skin, mats.material, 'skin');
   // the head is its own mesh: it alone carries the face's morph targets and painted map
   const face = opts.face ?? faceTexture(head.marks, p, out.hair, T.faceTex, seed);
-  const hm = face ? heroMaterial({ face, hair: true }) : mats;
+  const hm = face ? heroMaterial({ face, hair: true, brim: W.courier ? rig.m.H + rig.m.sole - .11 * rig.m.hk : undefined }) : mats;
   hm.uniforms.hairBody.value = 1 - 0.45 * head.marks.thin;
   if (face) hero.uniforms.push(hm.uniforms);
   hero.head = hero.addSkinned(head.geo, hm.material, 'head', head.morphs, head.morphNormals);
@@ -298,7 +301,7 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
     if (tier !== 'hero') { hero.sim.passes = 3; if (tier !== 'heroPhone') hero.sim.parts = 1; }
     hero.clothGPU = new ClothGPU(cloth.cols, cloth.rows);
     hero.clothRows = cloth.row0;
-    const cm = heroMaterial({ cloth: hero.clothGPU });
+    const cm = heroMaterial({ cloth: hero.clothGPU, courier: W.courier });
     hero.uniforms.push(cm.uniforms);
     const mesh = new THREE.Mesh(cloth.toGeometry(), cm.material);
     mesh.name = 'cloth'; mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false; mesh.userData.lit = hero.lit; mesh.userData.neon = hero.neon; mesh.userData.gone = hero.gone;
@@ -310,7 +313,7 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
     sm.name = 'sword'; sm.castShadow = true;
     hero.sword = sm; hero.triangles += sg.tris; hero.meshes.push(sm);
     hero.setWeapon('sheathed');
-    const um = new THREE.Mesh(umbrellaGeo(body.s).toGeometry(), mats.material);
+    const um = new THREE.Mesh(umbrellaGeo(body.s, tier === 'heroPhone').toGeometry(), mats.material);
     um.name = 'umbrella'; um.castShadow = true; um.visible = false;
     hero.umbrella = um; hero.sockets.gripR.add(um); hero.meshes.push(um);
   }

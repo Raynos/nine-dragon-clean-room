@@ -3,6 +3,10 @@
 import * as T from 'three/webgpu';
 import type { Hero } from './hero';
 
+const strappedAt = new T.Vector3(.006, -.029, .072);
+const strappedQ = new T.Quaternion().setFromEuler(new T.Euler(0, Math.PI / 2, Math.PI / 2));
+const strapScale = .79;
+
 class DeliveryCase {
   readonly parcel = new T.Group();
   readonly signal = new T.MeshBasicMaterial({ color: 0xf45124 });
@@ -21,7 +25,7 @@ class DeliveryCase {
       parts.setMatrixAt(n, o.matrix);
       parts.setColorAt(n++, new T.Color(colour));
     };
-    const enamel = 0x183b39, gold = 0xe5a454;
+    const enamel = 0x1c393b, gold = 0xbc8747;
     fit(0, 0, 0, .355, .12, .188, enamel);
     fit(0, .061, 0, .31, .018, .172, 0x862d1d);
     fit(0, .005, 0, .358, .009, .193, gold);
@@ -30,6 +34,9 @@ class DeliveryCase {
       fit(s * .091, -.060, 0, .041, .012, .192, 0x495051);
       fit(s * .091, -.060, 0, .025, .016, .198, 0x212b2a);
       fit(s * .157, .013, 0, .023, .138, .202, gold);
+      // Recessed steel rail along the short edge, with two enamel bolts.
+      fit(s * .179, .024, 0, .006, .042, .155, 0x656965);
+      for (const v of [-1, 1]) fit(s * .183, .024, v * .055, .006, .014, .016, 0x242725);
       fit(s * .158, .014, 0, .012, .142, .206, 0x7c3d23);
       for (const v of [-1, 1]) {
         fit(s * .091, -.033, v * .098, .039, .043, .009, 0x67402b);
@@ -44,9 +51,20 @@ class DeliveryCase {
     fit(0, .083, 0, .076, .018, .076, enamel, .785);
     this.closed = n;
     // Two leather loops engage after the release. They share the box draw.
-    for (const side of [-1, 1]) for (let j = 0; j < 12; j++) {
-      const a = j * Math.PI / 6;
-      fit(side * .091, -.132 + .075 * Math.cos(a), .075 * Math.sin(a), .031, .012, .043, 0x4e2e1d, 0, a);
+    // The hook is offset from the forearm axis. Bring the twist bone's
+    // centre into case coordinates before cutting both leather loops.
+    const hook = courier.sockets.hook;
+    const centre = hook.position.clone().negate().applyQuaternion(hook.quaternion.clone().invert())
+      .sub(strappedAt).applyQuaternion(strappedQ.clone().invert()).divideScalar(strapScale);
+    for (const side of [-1, 1]) {
+      const ring = courier.body.limbRing('arm', 'L', side < 0 ? 1.27 : 1.84, side < 0 ? .029 : .017);
+      const r = (ring.rx + ring.rz) / (2 * strapScale);
+      for (let j = 0; j < 12; j++) {
+        const a = j * Math.PI / 6;
+        fit(side * .091, centre.y + r * Math.cos(a), centre.z + r * Math.sin(a), .035, .011, .56 * r, 0x5a3522, 0, a);
+      }
+      fit(side * .091, centre.y - r, centre.z, .043, .017, .034, gold);
+      fit(side * .091, centre.y - r - .01, centre.z, .027, .006, .021, 0x3e2318);
     }
     this.strapped = n;
     parts.count = this.closed;
@@ -61,12 +79,13 @@ class DeliveryCase {
     if (socket !== this.parcel.parent) {
       socket.add(this.parcel);
       this.parts.count = bound ? this.strapped : this.closed;
-      this.parcel.position.set(bound ? .006 : .09, bound ? -.029 : -.12, bound ? .072 : -.105);
+      if (bound) this.parcel.position.copy(strappedAt);
+      else this.parcel.position.set(.09, -.12, -.105);
       // The long axis follows the launcher. Its seal faces away from the
       // sleeve, and the back mount sits outside the coat.
-      if (bound) this.parcel.rotation.set(0, Math.PI / 2, Math.PI / 2);
+      if (bound) this.parcel.quaternion.copy(strappedQ);
       else this.parcel.rotation.set(-Math.PI / 2, .31, 0);
-      this.parcel.scale.setScalar(bound ? .79 : 1);
+      this.parcel.scale.setScalar(bound ? strapScale : 1);
     }
     this.signal.color.setHex(bound ? 0xff4314 : 0x213933).multiplyScalar(bound ? 1.2 + 2.7 * Math.pow(Math.max(0, Math.cos(time * 6)), 9) : 1);
   }

@@ -86,17 +86,17 @@ export interface Outfit {
 }
 
 export const COURIER_OUTFIT: Outfit = {
-  coat: { col: [0.017, 0.026, 0.06], trim: [0.3, 0.03, 0.026], hem: 0.455, flare: 0.15, sleeve: 1.5, sash: [0.3, 0.03, 0.026], belt: [0.09, 0.05, 0.028] },
-  trousers: [0.022, 0.026, 0.038],
-  boots: { col: [0.03, 0.024, 0.02], top: 1.1, sole: 0.024 },
-  bracers: [0.075, 0.042, 0.024],
-  scarf: { col: [0.3, 0.032, 0.027], tail: 0.86 },
-  hat: { col: [0.52, 0.39, 0.2], radius: 0.275, height: 0.14, tilt: 0.15 },
+  coat: { col: [0.024, 0.037, 0.067], trim: [0.23, 0.033, 0.018], hem: 0.433, flare: 0.104, sleeve: 1.5, sash: [0.3, 0.03, 0.026], belt: [0.09, 0.05, 0.028] },
+  trousers: [0.041, 0.044, 0.051],
+  boots: { col: [0.078, 0.049, 0.028], top: 1.1, sole: 0.024 },
+  bracers: [0.101, 0.048, 0.021],
+  scarf: { col: [0.385, 0.031, 0.019], tail: 0.94 },
+  hat: { col: [0.36, 0.235, 0.111], radius: 0.294, height: 0.15, tilt: 0.049 },
   sword: true, hook: true,
   hair: { col: [0.012, 0.011, 0.012], style: 'bun' },
 };
 
-export interface Wardrobe { B: Body; gear: Geo; cloth: ClothGeo; sim: ClothSim; sheets: { slot: number; patch: number }[]; out: Outfit; /** where the coat's body is in `gear`, once it is cut: its first vertex, how many go round, how many rings */ coat?: { base: number; nu: number; rows: number } }
+export interface Wardrobe { courier?: boolean; B: Body; gear: Geo; cloth: ClothGeo; sim: ClothSim; sheets: { slot: number; patch: number }[]; out: Outfit; /** where the coat's body is in `gear`, once it is cut: its first vertex, how many go round, how many rings */ coat?: { base: number; nu: number; rows: number } }
 
 const ID_Q = new Quaternion();
 const flat = (c: RGB, a = 1) => (_r: Ring, _i: number, _a: number, o: number[]) => { o[0] = c[0]; o[1] = c[1]; o[2] = c[2]; o[3] = a; };
@@ -114,18 +114,19 @@ const SEAT = 0.005;
 export function trousers(W: Wardrobe) {
   const { B, gear: g } = W, M = B.rig.m, c = W.out.trousers;
   const m0 = g.mark();
-  const nv = Math.round(8 * B.q), rings: Ring[] = [];
+  const phone = W.courier && B.q < .9;
+  const nv = phone ? 3 : Math.round(8 * B.q), rings: Ring[] = [];
   for (let i = 0; i <= nv; i++) {
     const y = lerp(B.crotchY - 0.01, M.hipY + 0.14 * B.s, i / nv), t = B.torso(y);
     rings.push({ c: new Vector3(0, y, t.cz), q: ID_Q, rx: t.w + SEAT, rz: t.f + SEAT, rzb: t.b + SEAT, n: t.n, v: y });
   }
-  g.tube(rings, Math.round(26 * B.q), { mat: MAT.cloth, skin: (_r, _i, _a, p, o) => B.torsoSkin(p, o), col: flat(c), cap0: true });
+  g.tube(rings, phone ? 12 : Math.round(26 * B.q), { mat: MAT.cloth, skin: (_r, _i, _a, p, o) => B.torsoSkin(p, o), col: flat(c), cap0: true });
   g.smooth(m0);
   const end = Math.min(1.9, W.out.boots.top + 0.12);
   for (const sd of ['L', 'R'] as const) {
     const m1 = g.mark(), seed = sd === 'L' ? 3 : 7;
     const rs = stations(0.04, end, Math.round(12 * B.q)).map((t) => B.limbRing('leg', sd, t, SEAT + (0.016 - SEAT) * ss(0.12, 0.5, t) + 0.008 * gauss(t, 1, 0.3)));
-    g.tube(rs, Math.round(18 * B.q), {
+    g.tube(rs, phone ? 10 : Math.round(18 * B.q), {
       mat: MAT.cloth, skin: (r, _i, _a, _p, o) => B.limbSkin('leg', sd, r.s!, o),
       col: (r, _i, a, out) => {
         const wear = gauss(r.s!, 1, 0.16) * ss(0, 0.8, Math.cos(a));
@@ -149,7 +150,7 @@ export function boots(W: Wardrobe) {
     // shaft, with a turned cuff
     // (a short boot's cuff starts above the fixed keys: only those past it are kept, so the keys stay in order)
     const keys: [number, number][] = [[top, 0.02], [top + 0.12, 0.014], ...([[1.6, 0.012], [1.85, 0.014], [1.96, 0.016]] as [number, number][]).filter((k) => k[0] > top + 0.14)];
-    const grow = (t: number) => spl(keys, t) * s;
+    const grow = (t: number) => (spl(keys, t) + (W.courier ? 0.011 + 0.004 * Math.sin(t * 34) : 0)) * s;
     const sts = stations(top, 1.96, Math.round(12 * B.q), 9);
     const rings: Ring[] = [
       { ...B.limbRing('leg', sd, top + 0.07, grow(top) - 0.008 * s), s: top + 0.07 },
@@ -177,7 +178,7 @@ export function boots(W: Wardrobe) {
     const skinFoot = (z: number, sk: Skin) => { const t = ss(0.095, 0.15, z); sk.add(foot, 1 - t).add(toe, t); };
     const upper: Ring[] = zs.map((z) => {
       const bot = soleT(z) * s - 0.004, tp = soleT(z) * s + th(z) * s, cy = bot + 0.42 * (tp - bot);
-      return { c: at(z, cy), q, rx: hw(z) * s, rz: tp - cy, rzb: cy - bot, n: 2.5, v: z * s, s: z };
+      return { c: at(z, cy), q, rx: hw(z) * s * (W.courier ? 1.15 : 1), rz: tp - cy, rzb: cy - bot, n: 2.5, v: z * s, s: z };
     });
     g.tube(upper, Math.round(14 * B.q), {
       mat: MAT.leather, skin: (r, _i, _a, _p, sk) => skinFoot(r.s!, sk), cap0: true, cap1: true,
@@ -188,7 +189,7 @@ export function boots(W: Wardrobe) {
     const m2 = g.mark();
     const soleR: Ring[] = zs.map((z) => {
       const h = soleT(z) * s, lift = 0.012 * s * ss(0.15, 0.21, z);
-      return { c: at(z, h / 2 + lift / 2), q, rx: (hw(z) + 0.0045) * s, rz: h / 2 - lift / 2, n: 7, v: z * s, s: z };
+      return { c: at(z, h / 2 + lift / 2), q, rx: (hw(z) * (W.courier ? 1.15 : 1) + 0.0045) * s, rz: h / 2 - lift / 2, n: 7, v: z * s, s: z };
     });
     g.tube(soleR, Math.round(14 * B.q), { mat: MAT.sole, skin: (r, _i, _a, _p, sk) => skinFoot(r.s!, sk), col: flat(o.soleCol ?? [0.02, 0.018, 0.016]), cap0: true, cap1: true });
     g.smooth(m2);
@@ -345,7 +346,7 @@ export function bracers(W: Wardrobe) {
     const gr = [0.004, 0.0135, 0.014, 0.011, 0.0095, 0.009, 0.0085, 0.0105, 0.011, 0.008, 0.003];
     const rings = sts.map((t, i) => ({ ...B.limbRing('arm', sd, t, gr[i] * s), s: t }));
     const band = (t: number) => Math.max(gauss(t, 1.6, 0.012), gauss(t, 1.8, 0.012));
-    g.tube(rings, Math.round(16 * B.q), {
+    g.tube(rings, W.courier && B.q < .9 ? 9 : Math.round(16 * B.q), {
       mat: MAT.leather, skin: (r, _i, _a, _p, o) => B.limbSkin('arm', sd, r.s!, o),
       col: (r, _i, _a, o) => { const k = 1 - 0.3 * band(r.s!); o[0] = c[0] * k; o[1] = c[1] * k; o[2] = c[2] * k; },
       disp: (r) => 0.0025 * s * band(r.s!),
@@ -440,7 +441,10 @@ export function skirt(W: Wardrobe) {
   for (let r = 0; r < rows; r++) {
     const y = lerp(yTop, yHem, Math.pow(r / (rows - 1), 0.92)), ring = ringAt(y);
     for (let cI = 0; cI < cols; cI++) {
-      const t = cI / (cols - 1), a = lerp(a0, a1, t);
+      // The front wrap opens below the thigh. Keep the cloth anchored to
+      // the existing belt and leg simulation even when the legs cross.
+      const open = W.courier ? 0.744 * ss(0.17, 1, r / (rows - 1)) : 0;
+      const t = cI / (cols - 1), a = lerp(a0 + open, a1 - open * 1.11, t);
       // the under edge tucks in behind the over edge
       const tuck = -0.016 * s * ss(0.86, 0.97, t) + 0.008 * s * ss(0.14, 0.02, t);
       g.ringPoint(ring, a, tuck, p);
@@ -465,7 +469,7 @@ export function skirt(W: Wardrobe) {
   const slot = cloth.reserve(cols, rows);
   const pleat = (cu: number, rv: number) => {
     const t = cu / (cols - 1), d = rv / (rows - 1);
-    const A = (0.003 + 0.026 * Math.pow(d, 1.25)) * s;
+    const A = (0.003 + (W.courier ? 0.038 : 0.026) * Math.pow(d, 1.25)) * s;
     const w = 0.62 * Math.sin(t * Math.PI * 2 * 9 + 2.2 * Math.sin(t * 17)) + 0.38 * Math.sin(t * Math.PI * 2 * 17 + 1.3 + d * 1.5);
     // (under the belt a fold only stands out, never dips in: what is under the coat there is a hair's breadth away)
     const out = ss(0.5, 0.12, d);
@@ -475,9 +479,13 @@ export function skirt(W: Wardrobe) {
   const ap = W.out.apron;
   const trimRow = (rows - 1) * (1 - 0.032 * s / (yTop - yHem)), trimCol = 0.028 * s / (Math.hypot(rest[3] - rest[0], rest[4] - rest[1], rest[5] - rest[2]) || 1);
   const o: SheetOpts = {
-    nu: hero ? 88 : 36, nv: hero ? 26 : 12, thick: 0.0045 * s, mat: MAT.cloth, off: pleat,
+    // The travelling coat has twice the vertical samples of its simulation.
+    // Omitting intermediate rows leaves the actual drape and contacts intact.
+    nu: W.courier ? (hero ? 80 : 28) : hero ? 88 : 36, nv: W.courier ? (hero ? 14 : 10) : hero ? 26 : 12, thick: 0.0045 * s, mat: MAT.cloth, off: pleat, embroidered: W.courier,
+    cut: W.courier ? u => 0.012 + 0.27 * gauss(u, 0.5, 0.014) + 0.08 * gauss(u, 0.013, 0.047) +
+      0.13 * gauss(u, 0.23, 0.014) + 0.12 * gauss(u, 0.77, 0.014) + 0.012 * Math.sin(u * 42) : undefined,
     col: (cu, rv, out) => {
-      let tr = rv > trimRow || cu < trimCol ? c.trim : c.col;
+      let tr = !W.courier && (rv > trimRow || cu < trimCol) ? c.trim : c.col;
       // an apron's skirt is the front of this one, to a hand above the hem
       if (ap) { const f = Math.cos(lerp(a0, a1, cu / (cols - 1))), d = rv / (rows - 1); if (f > 0.42 && d < 0.9) tr = f < 0.52 || d > 0.84 ? ap.edge : ap.col; }
       out[0] = tr[0]; out[1] = tr[1]; out[2] = tr[2];
@@ -494,7 +502,7 @@ export function scarf(W: Wardrobe) {
   const hero = B.q > 0.8;
   // two coils round the neck, resting on the shoulders
   for (const [k, coil] of [[0, { rx: 0.112, rz: 0.102, y: -0.008, tilt: 0.046, r: 0.05, rv: 0.038, z: -0.012 }], [1, { rx: 0.09, rz: 0.088, y: 0.03, tilt: 0.05, r: 0.04, rv: 0.03, z: -0.014 }]] as const) {
-    const m0 = g.mark(), n = Math.round(28 * B.q), rings: Ring[] = [];
+    const m0 = g.mark(), n = W.courier && !hero ? 16 : Math.round(28 * B.q), rings: Ring[] = [];
     for (let i = 0; i <= n; i++) {
       const ph = (i / n) * Math.PI * 2 + k * 0.7;
       const pt = (a: number) => new Vector3(coil.rx * Math.sin(a), coil.y - coil.tilt * Math.cos(a) + 0.008 * Math.sin(a * 2 + k), coil.z + coil.rz * Math.cos(a)).multiplyScalar(s).add(new Vector3(0, M.neckY, 0));
@@ -502,7 +510,7 @@ export function scarf(W: Wardrobe) {
       const lump = 1 + 0.12 * Math.sin(ph * 3 + k * 2) + 0.08 * Math.sin(ph * 5 + 1);
       rings.push({ c, q: basis(tan, new Vector3(0, 1, 0)), rx: coil.r * s * lump, rz: coil.rv * s * lump, v: ph * coil.rx * s, s: ph });
     }
-    g.tube(rings, Math.round(14 * B.q), {
+    g.tube(rings, W.courier && !hero ? 7 : Math.round(14 * B.q), {
       mat: MAT.wool, col: flat(sc.col),
       skin: (_r, _i, _a, p, o) => { const up = ss(M.neckY + 0.02 * s, M.neckY + 0.11 * s, p.y); o.add(id.chest, 0.75 - 0.45 * up).add(id.neck, 0.25 + 0.45 * up); },
       disp: (r, _i, a) => 0.006 * s * Math.sin(a * 5 + 2 * Math.sin(r.s! * 2 + k)) + 0.004 * s * fold(a * 2, r.s! * 3, 31 + k),
@@ -515,9 +523,10 @@ export function scarf(W: Wardrobe) {
   const cols = 5, rows = hero ? 10 : 6, rest = new Float32Array(cols * rows * 3);
   for (let r = 0; r < rows; r++) {
     const t = r / (rows - 1), y = M.neckY + 0.04 * s - sc.tail * s * t, tor = B.torso(Math.max(y, B.waistY - 0.1));
-    const back = -(tor.b - tor.cz) - (0.026 + 0.012 * ss(0, 0.2, t) * ss(0.55, 0.2, t)) * s - Math.max(0, B.waistY + 0.02 - y) * 0.4;
+    const back = -(tor.b - tor.cz) - (0.026 + 0.012 * ss(0, 0.2, t) * ss(0.55, 0.2, t) + (W.courier ? .043 * ss(.76,.32,t) : 0)) * s - Math.max(0, B.waistY + 0.02 - y) * 0.4;
     // (a scarf's end, not a cape: a hand and a half wide where it hangs free)
-    const wd = lerp(0.06, 0.17, ss(0, 0.6, t)) * s, cx = lerp(0.045, 0.13, Math.pow(t, 1.2)) * s, turn = 0.5 * t;
+    const wd = (W.courier ? lerp(0.128, 0.244, ss(0, 0.42, t)) : lerp(0.06, 0.17, ss(0, 0.6, t))) * s;
+    const cx = (W.courier ? lerp(0.086, 0.233, Math.pow(t, 1.16)) : lerp(0.045, 0.13, Math.pow(t, 1.2))) * s, turn = 0.5 * t;
     for (let cI = 0; cI < cols; cI++) {
       const u = cI / (cols - 1) - 0.5;
       // gathered into an arc at the top, a slow quarter twist on the way down
@@ -531,12 +540,13 @@ export function scarf(W: Wardrobe) {
     hold: prof([1, 0.25, 0.07, 0.035, 0.022, 0.017, 0.014, 0.012, 0.012]), reach: prof([0, 0.03, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7]).map((v) => v * s),
     hang: prof([0, 0.5, 1, 1, 1, 1, 1, 1, 1]), skin: 0.012 * s, collide: 2, drag: 3.2,
     // it hangs down the back and stays behind the shoulders: swung round a turning body, its fringe lay on a hand like red fingers
-    ahead: prof([1, 1, 0.16, 0.1, 0.09, 0.085, 0.08, 0.08, 0.08]).map((v) => v * s),
+    ahead: prof(W.courier ? [1, .027, .033, .037, .055, .068, .072, .081, .085] : [1, 1, 0.16, 0.1, 0.09, 0.085, 0.08, 0.08, 0.08]).map((v) => v * s),
   };
   const patch = sim.add(spec, B.rig.restPos[spec.bone], B.rig.restQ[spec.bone]);
   const slot = cloth.reserve(cols, rows);
   cloth.sheet(patch, slot, {
-    nu: hero ? 22 : 8, nv: hero ? 36 : 12, thick: 0.006 * s, mat: MAT.wool,
+    nu: hero ? 22 : 8, nv: W.courier ? (hero ? 29 : 10) : hero ? 36 : 12, thick: 0.006 * s, mat: MAT.wool, embroidered: W.courier,
+    cut: W.courier ? u => 0.017 + 0.108 * u + 0.092 * gauss(u, 0.38, 0.049) + 0.014 * Math.sin(u * 48) : undefined,
     // three deep folds that wander down the length, tighter near the neck
     off: (cu, rv) => {
       const u = cu / (cols - 1), v = rv / (rows - 1);
@@ -574,23 +584,26 @@ export function hood(W: Wardrobe) {
 export function hat(W: Wardrobe) {
   const { B, gear: g } = W, M = B.rig.m, h = W.out.hat!, head = B.rig.id.head, hk = M.hk;
   const start = g.verts, R = h.radius * hk, Ht = h.height * hk, apexY = M.H + M.sole + 0.07 * hk, cz = 0.004;
-  const nu = Math.round((B.q >= 0.6 && B.q < 0.9 ? 47 : 56) * B.q), nr = Math.round((B.q >= 0.6 && B.q < 0.9 ? 10 : 12) * B.q);
+  const phone = W.courier && B.q < .9;
+  const nu = phone ? 28 : Math.round((B.q >= 0.6 && B.q < 0.9 ? 47 : 56) * B.q);
+  const nr = phone ? 6 : Math.round((B.q >= 0.6 && B.q < 0.9 ? 10 : 12) * B.q);
   const yAt = (r: number) => apexY - Ht * Math.pow(r / R, 0.92) - 0.006 * hk * ss(0.8, 1, r / R);
   const sk = new Skin().one(head), p = new Vector3();
   const tint = (r: number, a: number, k: number): number[] => {
-    const v = 0.86 + 0.14 * Math.sin(r * 310) * Math.sin(a * 23 + r * 40) + 0.1 * fbm(a * 3, r * 30, 1, 2, 5);
+    const v = (W.courier ? 0.65 + 0.17 * Math.cos(a * 11) + 0.19 * Math.sin(a * 8 + r * 17) : 0.86) + 0.14 * Math.sin(r * 310) * Math.sin(a * 23 + r * 40) + 0.1 * fbm(a * 3, r * 30, 1, 2, 5);
     return [h.col[0] * v * k, h.col[1] * v * k, h.col[2] * v * k * 0.95, 1];
   };
   for (const side of [1, -1]) {
     const m0 = g.mark(), drop = side > 0 ? 0 : 0.007 * hk;
-    g.grid(nu, nr, (i, j) => {
-      const r = Math.max(0.004, (i / nr)) * R * (side > 0 ? 1 : 0.985), a = (j / nu) * Math.PI * 2;
+    const rows = W.courier && side < 0 ? (B.q > 0.8 ? 7 : 4) : nr;
+    g.grid(nu, rows, (i, j) => {
+      const r = Math.max(0.004, (i / rows)) * R * (side > 0 ? 1 : 0.985), a = (j / nu) * Math.PI * 2;
       p.set(Math.sin(a) * r, yAt(r) - drop, Math.cos(a) * r + cz);
       // inside: darker, with radial bamboo ribs raised by a few millimetres
       const rib = side < 0 ? Math.pow(Math.abs(Math.cos(a * 8)), 24) : 0;
       p.y -= rib * 0.004 * hk;
-      return g.vert(p, sk, a * 0.62 * R, r, MAT.straw, tint(r, a, side > 0 ? 1 : 0.55 - 0.2 * rib));
-    }, side < 0);
+      return g.vert(p, sk, a * 0.62 * R, r, MAT.straw, tint(r, a, side > 0 ? (W.courier ? .68 : 1) : 0.55 - 0.2 * rib));
+    }, W.courier ? side > 0 : side < 0);
     g.smooth(m0);
   }
   // bound rim
@@ -608,6 +621,32 @@ export function hat(W: Wardrobe) {
   g.smooth(m2);
   // Wear it a little back on the crown. The near edge clears the eyebrows
   // on downward looks. Keep the chin loops against the cheeks.
+  if (W.courier) {
+    // The crown is held together by split cane, secured under the plaited
+    // rim. A few dark joins keep its outline readable against pale sky.
+    const ribs = phone ? 8 : 12, along = phone ? 4 : 8;
+    const cane = (u: number, r: number, ridge: number, colour: RGB) => {
+      const y = yAt(r) + (0.0027 + ridge * .0026) * hk;
+      p.set(Math.sin(u) * r, y, Math.cos(u) * r + cz);
+      return g.vert(p, sk, u * r, r, MAT.leather, [...colour, 1]);
+    };
+    for (let j = 0; j < ribs; j++) {
+      const a = j * Math.PI * 2 / ribs, from = g.mark();
+      g.grid(phone ? 1 : 2, along, (i, k) => {
+        const r = (.072 + .891 * i / along) * R, across = k / (phone ? 1 : 2);
+        return cane(a + (across - .5) * .0085 / r, r, Math.sin(Math.PI * across), across === .5 ? [.195,.093,.032] : [.062,.029,.011]);
+      }, true);
+      g.smooth(from);
+    }
+    for (const ratio of phone ? [.93] : [.178,.883,.95]) {
+      const from = g.mark();
+      g.grid(nu, phone ? 1 : 2, (i, j) => {
+        const mid = !phone && i === 1;
+        return cane(j * Math.PI * 2 / nu, ratio * R + .004 * i, mid ? 1 : .52, mid ? [.284,.151,.048] : [.047,.023,.008]);
+      }, true);
+      g.smooth(from);
+    }
+  }
   if (h.tilt) {
     const tilt = new Quaternion().setFromAxisAngle(new Vector3(1, 0, 0), -h.tilt);
     const pivot = new Vector3(0, yAt(0.09 * hk), -0.01 * hk);
