@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T18:11:06.368286+00:00",
+  "updated": "2026-12-20T18:14:39.961391+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -724,10 +724,10 @@
         "West Market"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-understreet-supply",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -772,10 +772,10 @@
         "West Market"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-understreet-supply",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -1348,10 +1348,10 @@
         "Dragon Vein"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-understreet-supply",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -1444,10 +1444,10 @@
         "Pear Garden"
       ],
       "priority": "P1",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-understreet-supply",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -1492,10 +1492,10 @@
         "Pear Garden"
       ],
       "priority": "P1",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-understreet-supply",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26853,12 +26853,28 @@
   ],
   "packs": [
     {
+      "name": "Understreet Supply: lower-city canonical props",
+      "desc": "Five exact remaining low-level catalogue targets: decorative rescue hoist, market cash drawer, chilled glass display, orchard irrigation channel and rooted planter rubble. Ten deterministic native and Khronos passes (50,108→26,959 triangles), 20 independent aperture/solid controls; real irrigation bed drop and corrected glass/roots. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-understreet-supply",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-understreet-supply-1.webp",
+      "morePreviews": [
+        "previews/ultra-understreet-supply-2.webp",
+        "previews/ultra-understreet-supply-3.webp",
+        "previews/ultra-understreet-supply-4.webp",
+        "previews/ultra-understreet-supply-5.webp"
+      ]
+    },
+    {
       "name": "Bellmouth Maintenance Works: Throat’s Foot canonical modules",
       "desc": "Five canonical L7 decorative maintenance models: split pipe brace, static platform, weathered warning plate, open rain gutter and cable cover. Ten deterministic near/mid GLBs, 30,214→16,902 tris, all native and Khronos passes; 13 slot probes, pipe bore, three cable cavities and gutter depth 151mm. Static fictional art only.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellmouth-works",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-bellmouth-works-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-bellmouth-works-2.webp",
+        "previews/ultra-bellmouth-works-3.webp"
+      ]
     },
     {
       "name": "Rainward Eighteen Steps: canonical streetscape kit",
