@@ -14,6 +14,9 @@ export const foot = (f: Face, u: number, y: number, out = 0): P3 =>
 export const piece = (b: Build, kind: string, at: P3, yaw: number, size: P3, id?: string) =>
   b.marks.push({ kind, at, yaw, size, id });
 
+export function pendant(b: Build, at: P3, tone = 'warm', drop = .55, power = 18, reach = 6) {
+  piece(b, 'street-lamp', world(at), 0, [power, reach, drop], tone);
+}
 export function flats(b: Build, f: Face, u: Span, y: number, rows: string[], seed: number, h = 3.55, back = 2.8) {
   // The kit models individual openings, overhangs and the structure behind
   // them. A single back plate keeps hooks and players outside these homes.

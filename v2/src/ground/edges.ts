@@ -55,6 +55,9 @@ export function enclose(b: Build, district: District) {
     // The gallery is open to the noodle room over the ground-floor doors.
     const cap = f.id === 'S-hall' && side === 'south' || f.id === 'S2' && side === 'north' ? 4.53 :
       f.id === 'S2' && side === 'east' ? 5.6 : Math.min(f.h - .08, 6);
+    // The temple fills this reveal. Keep the backstop behind the altar instead
+    // of drawing a perimeter wall between the player and the red columns.
+    if (f.id === 'S2' && side === 'east') continue;
     if (!edge.open) {
       const a = offset(from, dx * .083, 0, dz * .083), c = offset(to, dx * .083, 0, dz * .083);
       const shade = district === 'ward' ? 'mint' : district === 'vein' ? 'dark' : district === 'station' ? 'metal' : 'wall';

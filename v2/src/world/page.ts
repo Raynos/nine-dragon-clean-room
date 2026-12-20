@@ -136,6 +136,8 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   dressed = look2;
   // the Sunny City dressed whole, before the title lifts: every District built by hand, and the blocks of the rest round them
   const day = plain ?? (hand ? await (await import('../look/placed')).PlaceLook.create({ renderer, view, tier, builds: stack ? stack.drawBuilds() : [...hand.builds.values()], far: stack ? undefined : massing(new Set(hand.places.map((p) => p.id))), at: spawn, done: (part) => cover.step('dress', part) }) : null);
+  const skyline = stack && q.get('skyline') !== '0'
+    ? new (await import('../cityscape/skyline')).Skyline(view.scene, tier.name === 'phone') : null;
   cover.step('dress');
   const where = PLAN ? new CityQuery(PLAN) : null, size = () => `${canvas.width}x${canvas.height}`;
   const draws = () => { const r = renderer.info.render; return `${r.drawCalls} draws, ${(r.triangles / 1000).toFixed(0)}k triangles`; };
@@ -247,6 +249,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     day?.follow(feet);
     look?.draw(now, cam.eye, hero.zip?.a ?? (still ? null : hero.hook));
     const lens = play?.eye(dt, innerWidth / innerHeight, k) ?? cam;
+    skyline?.update(lens.eye, now / 1000);
     view.draw(hero, feet, lens, k);
     play?.after(dt);
     sound.draw(dt, lens.eye, lens.look.yaw, stage === 'play' && !cover.up && !play?.paused && !stream.holds(hero.pos, hero.vel), play?.speaking());
@@ -268,5 +271,5 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
       tag.textContent = `${d?.name ?? 'In the Mass'}, height ${hero.pos.y.toFixed(0)} m at ${hero.pos.x.toFixed(0)}, ${hero.pos.z.toFixed(0)}\n${stream.holds(hero.pos, { x: 0, y: 0, z: 0 }) ? 'building the city' : `${hero.st}, ${hero.speed.toFixed(1)} m/s`}${time < said ? `\n${news}` : ''}${keys}`;
     }
   });
-  (window as any).__city = { play, hero, rides, rescue, stream, source, cam, place, input, renderer, view, look, spawn, sound, town, pixels };
+  (window as any).__city = { play, hero, rides, rescue, stream, source, cam, place, input, renderer, view, look, spawn, sound, town, pixels, skyline };
 }

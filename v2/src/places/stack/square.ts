@@ -1,6 +1,7 @@
 // The first street runs east through a red frame. The tea balcony and the
 // noodle-house opening share the north wall. South is a drop under the train.
-import type { Build, P3 } from '../build';
+import { noodleHouse } from './noodle-house';
+import type { Build } from '../build';
 import { SQUARE_Y as F, world } from '../../ground/atlas';
 import { X, Z, awning, flats, gate, line, piece, pipes, shop, sign, stall, supper, tree } from './streets';
 
@@ -74,8 +75,10 @@ function teaGallery(b: Build) {
 function shrine(b: Build) {
   // A temple over the main stair, with an occupied court on its roof.
   // The temple faces the approaching courier across the paving.
-  b.mark({ kind: 'temple', at: world([2.5, 0, -29.25]), yaw: -Math.PI / 2, size: [8.4, 6.05, 10] }, () =>
-    b.box('red', [-.1, 5.4], [F, F + 5.72], [-33.25, -25.25]));
+  b.mark({ kind: 'temple', at: world([.48, .51, -29.25]), yaw: -Math.PI / 2, size: [8.4, 5.46, 10] }, () =>
+    b.box('red', [-1.95, 5.4], [F, F + 5.72], [-33.94, -25.12]));
+  b.box('dark', [1, 1.8], [F, F + 6], [-42, -20]);
+  for (const z of [-32.37, -26.15]) piece(b, 'street-lamp', world([-2.27, 3.34, z]), 0, [14, 5, .54], 'amber');
   flats(b, Z(-1.96, -1), [-41.8, -34], .1, ['wP', 'wB'], 350, 2.67);
   flats(b, Z(-1.95, -1), [-25.2, -20.2], .1, ['B', 'D'], 351, 2.67);
   // Steps of red lacquered stone stop short of the paths on either side.
@@ -116,4 +119,5 @@ export function square(b: Build) {
   arrival(b);
   teaGallery(b);
   shrine(b);
+  noodleHouse(b);
 }
