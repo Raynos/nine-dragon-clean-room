@@ -14,15 +14,16 @@ it('stages the cast and updates the lens before a moving carriage is drawn', () 
   let posed = -1, passenger = -1;
   view.onPose = (_, feet) => { posed = feet.x; };
   const frames: number[] = [];
+  view.onCast = () => {
+    passenger = posed;
+    // Visibility and billboards project using the camera in this phase.
+    expect(new Vector3(passenger, 1.6, 0).project(view.camera).x).toBeCloseTo(0);
+  };
   view.onRender = () => { frames.push(passenger); };
 
   for (const x of [2, 2.4, 2.8]) {
     const lens = { eye: { x, y: 1.6, z: 1 }, look: { yaw: 0, pitch: 0 }, roll: 0, fov: 32, heroShown: true };
-    view.draw(hero, { ...spawn, x }, lens, .5, () => {
-      passenger = posed;
-      // Visibility and billboards project using the camera in this phase.
-      expect(new Vector3(passenger, 1.6, 0).project(view.camera).x).toBeCloseTo(0);
-    });
+    view.draw(hero, { ...spawn, x }, lens, .5);
   }
   expect(frames).toEqual([2, 2.4, 2.8]);
 });

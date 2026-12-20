@@ -160,6 +160,8 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     if (play.game.chapter) commuters(rides, k, all);
     return all;
   };
+  let castDt = 0;
+  if (town) view.onCast = (eye, k) => town.draw(castDt, eye, folk(k));
   // (beside the cells and the first frames; the title waits for them too)
   const localCast = folk().filter((f) => Math.hypot(f.pos.x - spawn.x, f.pos.y - spawn.y, f.pos.z - spawn.z) < 90);
   if (play?.game.chapter) {
@@ -268,7 +270,8 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     skyline?.update(lens.eye, now / 1000);
     // onPose stages the speakers on the interpolated deck. Move everyone onto
     // that deck before rendering, or the camera leads them by a frame at speed.
-    view.draw(hero, feet, lens, k, town ? () => town.draw(play?.paused ? 0 : dt, lens.eye, folk(k)) : undefined);
+    castDt = play?.paused ? 0 : dt;
+    view.draw(hero, feet, lens, k);
     play?.after(dt);
     sound.draw(dt, lens.eye, lens.look.yaw, stage === 'play' && !cover.up && !play?.paused && !stream.holds(hero.pos, hero.vel), play?.speaking());
     if (arm !== undefined) cam.arm = arm;

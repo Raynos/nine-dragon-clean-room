@@ -96,6 +96,8 @@ export class View {
   }
   /** Called each frame after the hero is placed: for a body that animates itself. */
   onPose: ((hero: Mover, feet: Vec, shown: boolean, k: number) => void) | null = null;
+  /** The same frame's staged actors, once both onPose and the camera are current. */
+  onCast: ((eye: Vec, k: number) => void) | null = null;
   private hero = new THREE.Group();
   private capsule: THREE.Object3D[] = [];
   private umbrella: THREE.Mesh;
@@ -214,7 +216,7 @@ export class View {
   }
 
   /** draw the hero with their feet at `feet`, through `cam`, `k` of the way from the last tick to this one */
-  draw(hero: Mover, feet: Vec, cam: Lens, k: number, beforeRender?: () => void): void {
+  draw(hero: Mover, feet: Vec, cam: Lens, k: number): void {
     const then = new THREE.Quaternion(), lens = new THREE.Vector3();
     this.rides.rides.forEach((r, i) => {
       const line = this.lines[i];
@@ -268,10 +270,10 @@ export class View {
     c.rotation.set(cam.look.pitch, cam.look.yaw, cam.roll, 'YXZ');
     c.fov = cam.fov;
     c.updateProjectionMatrix();
-    if (beforeRender) {
+    if (this.onCast) {
       // Cast visibility uses this frame’s lens, including the first frame after a cut.
       c.updateMatrixWorld();
-      beforeRender();
+      this.onCast(cam.eye, k);
     }
     this.show();
   }
