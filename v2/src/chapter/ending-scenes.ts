@@ -28,7 +28,7 @@ export const THE_WHEEL: SceneData = {
   music:[{t:0,mood:'tension',intensity:.34},{t:'ling.fork',mood:'silence'}],
   shots:[
     track(0,'A stolen copy',[.121,1.022,-.581],[-.311,1.495,-.126],[-.214,1.442,-.199],37,51),
-    track('ling.no-seal#5','Every screen',[.129,1.352,-.344],[-.61,1.385,-.615],[-.512,1.371,-.581],42,57),
+    track('ling.no-seal#5','Every screen',[.129,1.352,-.344],[-.628,1.389,-.513],[-.53,1.371,-.484],42,57),
     track('you.train-.61','A moving aerial',[-.533,1.579,.155],[.527,1.327,.447],[.384,1.361,.403],35,49),
     track('pang.hear-.22','Back of the platform',[-.12,1.41,-.28],[1.26,1.61,.52],[1.48,1.94,.06],43,56),
     track('chow.split-.11','The locked gate',[-29,1.38,6.94],[-27.49,1.68,4.52],[-27.919,1.544,4.917],42,55),
