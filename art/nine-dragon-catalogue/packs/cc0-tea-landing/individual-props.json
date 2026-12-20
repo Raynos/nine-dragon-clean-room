@@ -1,0 +1,266 @@
+[
+  {
+    "file": "props/chinese_tea_table.near.glb",
+    "triangles": 2508,
+    "vertices": 1992,
+    "dimensionsMeters": [
+      0.8413149118423462,
+      0.4986410439014435,
+      0.8356219530105591
+    ],
+    "pivot": "bottom center, meters, Y up",
+    "translation": [
+      0,
+      0,
+      0
+    ],
+    "mapSizes": [
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ]
+    ],
+    "maps": [
+      "baseColor sRGB",
+      "normal linear",
+      "ao-rough-metal linear"
+    ],
+    "source": {
+      "source": "https://polyhaven.com/a/chinese_tea_table",
+      "artist": "Kirill Sannikov",
+      "license": "CC0-1.0",
+      "units": "metres",
+      "pivot": "footprint centre, bottom"
+    },
+    "bytes": 664032,
+    "sha256": "9cf2c8a7bbf008206386e985336a06175a9b4341719fa285f6c6b9b4d3d5850f"
+  },
+  {
+    "file": "props/antique_ceramic_vase_01.near.glb",
+    "triangles": 9408,
+    "vertices": 5024,
+    "dimensionsMeters": [
+      0.25502997636795044,
+      0.43955305218696594,
+      0.25502994656562805
+    ],
+    "pivot": "bottom center, meters, Y up",
+    "translation": [
+      0,
+      0,
+      0
+    ],
+    "mapSizes": [
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ]
+    ],
+    "maps": [
+      "baseColor sRGB",
+      "normal linear",
+      "ao-rough-metal linear"
+    ],
+    "source": {
+      "source": "https://polyhaven.com/a/antique_ceramic_vase_01",
+      "artist": "James Ray Cock",
+      "license": "CC0-1.0",
+      "units": "metres",
+      "pivot": "footprint centre, bottom"
+    },
+    "bytes": 625380,
+    "sha256": "9eb9b5e6e6c1d50f8d961a92bc08c1c9b81baaf6a054efc86362fd014336eeb9"
+  },
+  {
+    "file": "props/wooden_bowl_02.near.glb",
+    "triangles": 4666,
+    "vertices": 2755,
+    "dimensionsMeters": [
+      0.13071346282958984,
+      0.07309794425964355,
+      0.12453967332839966
+    ],
+    "pivot": "bottom center, meters, Y up",
+    "translation": [
+      0,
+      0,
+      0
+    ],
+    "mapSizes": [
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ]
+    ],
+    "maps": [
+      "baseColor sRGB",
+      "normal linear",
+      "ao-rough-metal linear"
+    ],
+    "source": {
+      "source": "https://polyhaven.com/a/wooden_bowl_02",
+      "artist": "Kuutti Siitonen",
+      "license": "CC0-1.0",
+      "units": "metres",
+      "pivot": "footprint centre, bottom"
+    },
+    "bytes": 1182152,
+    "sha256": "35dd4b2cd73105eab6bb4fee093c18db7b8eed9323d04b5dbe207348362e96c5"
+  },
+  {
+    "file": "props/chinese_tea_table.medium.glb",
+    "triangles": 1052,
+    "vertices": 942,
+    "dimensionsMeters": [
+      0.8405361175537109,
+      0.4986410439014435,
+      0.8348456025123596
+    ],
+    "pivot": "bottom center, meters, Y up",
+    "translation": [
+      0,
+      0,
+      0
+    ],
+    "mapSizes": [
+      [
+        512,
+        512
+      ],
+      [
+        512,
+        512
+      ],
+      [
+        512,
+        512
+      ]
+    ],
+    "maps": [
+      "baseColor sRGB",
+      "normal linear",
+      "ao-rough-metal linear"
+    ],
+    "source": {
+      "source": "https://polyhaven.com/a/chinese_tea_table",
+      "artist": "Kirill Sannikov",
+      "license": "CC0-1.0",
+      "units": "metres",
+      "pivot": "footprint centre, bottom"
+    },
+    "bytes": 175332,
+    "sha256": "96910af703435143f582b56675905588348f29e177fca5de88b68d3b54c5358f"
+  },
+  {
+    "file": "props/antique_ceramic_vase_01.medium.glb",
+    "triangles": 3950,
+    "vertices": 2228,
+    "dimensionsMeters": [
+      0.25502997636795044,
+      0.4392818510532379,
+      0.25502994656562805
+    ],
+    "pivot": "bottom center, meters, Y up",
+    "translation": [
+      0,
+      0,
+      0
+    ],
+    "mapSizes": [
+      [
+        512,
+        512
+      ],
+      [
+        512,
+        512
+      ],
+      [
+        512,
+        512
+      ]
+    ],
+    "maps": [
+      "baseColor sRGB",
+      "normal linear",
+      "ao-rough-metal linear"
+    ],
+    "source": {
+      "source": "https://polyhaven.com/a/antique_ceramic_vase_01",
+      "artist": "James Ray Cock",
+      "license": "CC0-1.0",
+      "units": "metres",
+      "pivot": "footprint centre, bottom"
+    },
+    "bytes": 217676,
+    "sha256": "db8272889bc251a1d960d4e7f039d10491efb2329bc145bd475aeee9377f11c6"
+  },
+  {
+    "file": "props/wooden_bowl_02.medium.glb",
+    "triangles": 1958,
+    "vertices": 1318,
+    "dimensionsMeters": [
+      0.13063044846057892,
+      0.07306171953678131,
+      0.12426001578569412
+    ],
+    "pivot": "bottom center, meters, Y up",
+    "translation": [
+      0,
+      0,
+      0
+    ],
+    "mapSizes": [
+      [
+        512,
+        512
+      ],
+      [
+        512,
+        512
+      ],
+      [
+        512,
+        512
+      ]
+    ],
+    "maps": [
+      "baseColor sRGB",
+      "normal linear",
+      "ao-rough-metal linear"
+    ],
+    "source": {
+      "source": "https://polyhaven.com/a/wooden_bowl_02",
+      "artist": "Kuutti Siitonen",
+      "license": "CC0-1.0",
+      "units": "metres",
+      "pivot": "footprint centre, bottom"
+    },
+    "bytes": 320012,
+    "sha256": "91ab274519665cc246e7eb44f2a319d432ff159c1594dbd22d027db7526cbcbe"
+  }
+]

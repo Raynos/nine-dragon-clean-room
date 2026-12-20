@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T16:04:00Z",
+  "updated": "2026-12-20T16:10:00Z",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -18654,9 +18654,455 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/spire-observatory",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "cc0-tea-landing.adapted-chinese-tea-table",
+      "name": "adapted Chinese tea table",
+      "pack": "Poly Haven CC0 tea landing adaptations",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Tea Terraces",
+        "Cloud Terrace",
+        "Pear Garden"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-tea-landing",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "cc0-tea-landing.adapted-antique-ceramic-vase",
+      "name": "adapted antique ceramic vase",
+      "pack": "Poly Haven CC0 tea landing adaptations",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Tea Terraces",
+        "Cloud Terrace",
+        "Pear Garden"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-tea-landing",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "cc0-tea-landing.adapted-carved-wooden-bowl",
+      "name": "adapted carved wooden bowl",
+      "pack": "Poly Haven CC0 tea landing adaptations",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Tea Terraces",
+        "Cloud Terrace",
+        "Pear Garden"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-tea-landing",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-shopfronts.wing-kee-provision-shopfront",
+      "name": "Wing Kee provision shopfront",
+      "pack": "Four Ultra storefronts R2",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "West Market",
+        "Taiping Ward",
+        "Glass Market"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-shopfronts",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-shopfronts.sunbeam-streamline-cafe-facade",
+      "name": "Sunbeam streamline cafe facade",
+      "pack": "Four Ultra storefronts R2",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "West Market",
+        "Taiping Ward",
+        "Glass Market"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-shopfronts",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-shopfronts.shing-kee-tiled-noodle-hatch",
+      "name": "Shing Kee tiled noodle hatch",
+      "pack": "Four Ultra storefronts R2",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "West Market",
+        "Taiping Ward",
+        "Glass Market"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-shopfronts",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-shopfronts.yu-wah-residential-service-bay",
+      "name": "Yu Wah residential service bay",
+      "pack": "Four Ultra storefronts R2",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "West Market",
+        "Taiping Ward",
+        "Glass Market"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-shopfronts",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "bathhouse-materials.capillary-concrete-pbr",
+      "name": "capillary concrete PBR",
+      "pack": "Bathhouse 07 material and fixture remaster",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Rain Works",
+        "Water Tower Village"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "material",
+      "scope": "Standalone source candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/bathhouse-materials",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "bathhouse-materials.celadon-enamel-pbr",
+      "name": "celadon enamel PBR",
+      "pack": "Bathhouse 07 material and fixture remaster",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Rain Works",
+        "Water Tower Village"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "material",
+      "scope": "Standalone source candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/bathhouse-materials",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "bathhouse-materials.jade-bath-tile-pbr",
+      "name": "jade bath tile PBR",
+      "pack": "Bathhouse 07 material and fixture remaster",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Rain Works",
+        "Water Tower Village"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "material",
+      "scope": "Standalone source candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/bathhouse-materials",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "bathhouse-materials.aged-zinc-spangle-pbr",
+      "name": "aged zinc spangle PBR",
+      "pack": "Bathhouse 07 material and fixture remaster",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Rain Works",
+        "Water Tower Village"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "material",
+      "scope": "Standalone source candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/bathhouse-materials",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "bathhouse-materials.old-teak-pbr",
+      "name": "old teak PBR",
+      "pack": "Bathhouse 07 material and fixture remaster",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Rain Works",
+        "Water Tower Village"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "material",
+      "scope": "Standalone source candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/bathhouse-materials",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "bathhouse-materials.local-wear-transfer-atlas",
+      "name": "local wear transfer atlas",
+      "pack": "Bathhouse 07 material and fixture remaster",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Rain Works",
+        "Water Tower Village"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "material",
+      "scope": "Standalone source candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/bathhouse-materials",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "bathhouse-materials.two-basin-washstand-contextual-fixture",
+      "name": "two basin washstand contextual fixture",
+      "pack": "Bathhouse 07 material and fixture remaster",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Rain Works",
+        "Water Tower Village"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/bathhouse-materials",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-fort-guardian.sculpted-eastern-terrace-stone-guardian",
+      "name": "sculpted Eastern Terrace stone guardian",
+      "pack": "Eastern Terrace original sculpted guardian",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Fort Ward",
+        "Pear Garden"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fort-guardian",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-horology.walnut-regulator-clock",
+      "name": "walnut regulator clock",
+      "pack": "Horology cabinet V1 premium detail props",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "Studio Nine"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-horology",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-horology.enamel-mantel-clock",
+      "name": "enamel mantel clock",
+      "pack": "Horology cabinet V1 premium detail props",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "Studio Nine"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-horology",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-horology.cased-pocket-watch",
+      "name": "cased pocket watch",
+      "pack": "Horology cabinet V1 premium detail props",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "Studio Nine"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-horology",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-horology.brass-inspection-lens",
+      "name": "brass inspection lens",
+      "pack": "Horology cabinet V1 premium detail props",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "Studio Nine"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-horology",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ghost-kiosk-hero.vintage-teal-ticket-kiosk-hero",
+      "name": "vintage teal ticket kiosk hero",
+      "pack": "Ghost Station hero kiosk pair",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Ghost Station",
+        "Throat’s Foot"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-kiosk-hero",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ghost-kiosk-hero.cream-sloped-screen-terminal-hero",
+      "name": "cream sloped-screen terminal hero",
+      "pack": "Ghost Station hero kiosk pair",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Ghost Station",
+        "Throat’s Foot"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-kiosk-hero",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Ghost Station hero kiosk pair",
+      "desc": "Two original manufactured enclosure forms: teal vintage CRT, cream sloped-screen terminal. Localized UV wear, rounded controls, actual nested display frames/recess and receptacles. 27,356/8,268 tris, all 60 real recess rays passed, actual 4 views. Static visual only, no functioning devices.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-kiosk-hero",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ghost-hero-pair.jpg",
+      "morePreviews": [
+        "previews/ghost-hero-vintage.jpg",
+        "previews/ghost-hero-terminal.jpg",
+        "previews/ghost-hero-recess.jpg"
+      ]
+    },
+    {
+      "name": "Horology cabinet V1 premium detail props",
+      "desc": "Four independently rooted clocks and visual workshop object, two LODs each. 17,706/5,480 regulator; 13,252/3,780 mantel; 14,984/4,908 pocket watch case; 7,214/2,862 inspection lens. Real modeled hands, rims, glass, PBR dial graphics. Original static props only; 5 actual native photos, embedded textures, zero tiny degenerate triangles.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-horology",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-horology-cabinet.jpg",
+      "morePreviews": [
+        "previews/ultra-horology-regulator.jpg",
+        "previews/ultra-horology-transit.jpg",
+        "previews/ultra-horology-watch.jpg",
+        "previews/ultra-horology-loupe.jpg"
+      ]
+    },
+    {
+      "name": "Eastern Terrace original sculpted guardian",
+      "desc": "Original implicit sculpt, asymmetrical seated stone guardian, carved relief, integrated 2.13m plinth and authored material. 63,999/17,000/3,599 tris, one draw/material each; actual native captures three angles, finite unit normals, connected welded decorative mesh. Not watertight for collision and not photoreal.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fort-guardian",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-guardian-court.jpg",
+      "morePreviews": [
+        "previews/ultra-guardian-mask.jpg",
+        "previews/ultra-guardian-reverse.jpg"
+      ]
+    },
+    {
+      "name": "Bathhouse 07 material and fixture remaster",
+      "desc": "Five original metric repeat PBR surface materials plus three local wear transfers and contextual washstand GLB. 24,006 triangles / 16 draw primitives, full embedded maps; 330 basin rays and towel rail clearance checked. Actual final GLB reimported into Blender for 1440×900 studio proof; not running game/no LOD or collision certification.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/bathhouse-materials",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/bathhouse-glb-hero.jpg",
+      "morePreviews": [
+        "previews/bathhouse-fixture.jpg",
+        "previews/bathhouse-cabinet.jpg"
+      ]
+    },
+    {
+      "name": "Four Ultra storefronts R2",
+      "desc": "Four independently modeled original distinct city storefronts ×3 tiers; 12 actual portable GLBs, 3.50 MiB total. Actual open three-dimensional retail recesses, curved café and vendor hatch; far each one draw. Near 8,198 / 6,574 / 7,844 / 4,188 triangles. Near native views; stylized midground, not completed native gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-shopfronts",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-shopfront-all.jpg",
+      "morePreviews": [
+        "previews/ultra-shopfront-wing-kee.jpg",
+        "previews/ultra-shopfront-sunbeam.jpg",
+        "previews/ultra-shopfront-shing-kee.jpg"
+      ]
+    },
+    {
+      "name": "Poly Haven CC0 tea landing adaptations",
+      "desc": "Three selected and adapted licensed third-party CC0 assets (not original models): Chinese tea table by Kirill Sannikov, blue-floral antique vase by James Ray Cock, carved wooden bowl by Kuutti Siitonen. Standalone metric near/medium pairs, embedded PBR maps, original textures/provenance pinned, actual native assembled preview. Near 16,582 tris and medium 6,960 combined.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-tea-landing",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/cc0-tea-hero.jpg",
+      "morePreviews": [
+        "previews/cc0-tea-glaze.jpg",
+        "previews/cc0-tea-joinery.jpg",
+        "previews/cc0-tea-medium.jpg"
+      ]
+    },
     {
       "name": "Spire Foot summit observatory R1B",
       "desc": "9 original observation terrace decorative assets; 40,314/20,814 tris near/mid. Fixed intended blue glass lens with 10/10 first-hit material probes, 16/16 unrelated module bytes unchanged. Two actual corrected near shots; skyline context sparse/stylized, no viewing mechanics.",
