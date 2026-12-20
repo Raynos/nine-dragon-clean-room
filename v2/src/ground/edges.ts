@@ -180,6 +180,22 @@ export function enclose(b: Build, district: District) {
       }
       continue;
     }
+    if (f.id === 'v2' && side === 'south') {
+      // A backward dodge can land on this guard from the stairs. The
+      // slot to the wall is narrower than a shoulder. Close it all the
+      // way up with one continuous, walkable cable trunk and a steel lid.
+      const tray = (t: number, h: number, z = .26): P3 =>
+        [a[0]+(c[0]-a[0])*t, a[1]+(c[1]-a[1])*t+h, a[2]+z];
+      b.beam('metal', tray(0,.485), tray(1,.485), .62, .97);
+      b.beam('trim', tray(.004,.966), tray(.996,.966), .625, .065, { soft: true });
+      b.beam('dark', tray(.003,.78,-.05), tray(.997,.78,-.05), .042, .128, { soft: true });
+      for (let i=0;i<10;i++) {
+        const t=(i+.5)/10;
+        b.beam('trim', tray(t,.042,-.053), tray(t,.956,-.053), .067, .088, { soft: true });
+        b.beam('ochre', tray(t-.004,.973), tray(t+.004,.973), .63, .086, { soft: true });
+      }
+      continue;
+    }
     if (f.id === 'P1' && side === 'south') {
       // The train photograph is taken through this lower guard. Keep
       // edge protection under the lens and the approach from the hook.

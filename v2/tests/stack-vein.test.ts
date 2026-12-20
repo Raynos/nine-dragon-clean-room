@@ -2,6 +2,7 @@ import { expect, it } from 'vitest';
 import { Box3, Triangle, Vector3 } from 'three/webgpu';
 import { dialAngle, heatNetwork } from '../src/cityscape/heat-network';
 import { boilerRooms } from '../src/cityscape/boiler-rooms';
+import { G_WORLD } from '../src/core/physics';
 import { StackCity } from '../src/ground/stack';
 import { Geo, V3 } from '../src/look/geo';
 import { GAUGE, ROW, rise, SUPPLY } from '../src/places/stack/heat-network';
@@ -80,6 +81,28 @@ it('takes the Warm Row practice plume through the aperture onto the trunk bridge
   expect(h.pos.y,JSON.stringify(h.pos)).toBeCloseTo(214,1);
   expect(h.pos.x).toBeGreaterThan(-61.5);
   expect(h.pos.x).toBeLessThan(-50.5);
+});
+
+it('can steer uphill after dodging down the south side of the Works stairs', async () => {
+  const x = -37.28, y = 206 + (x+42)*.45;
+  const { bot } = await vein(x,y,48.36), { hero } = bot;
+  // The seam next to the wall used to accept a foot but trap its shoulder.
+  // Check the whole width of the landing, independent of contact order.
+  for (const z of [49.43, 49.63, 49.85]) {
+    const top = bot.place.phys.cast(-40.55,208.5,z,0,-1,0,1.2,G_WORLD);
+    expect(top, String(z)).toBeTruthy();
+    expect(top!.t, String(z)).toBeCloseTo(.83,1);
+  }
+  bot.stick(-.955,.296);
+  bot.pad.tap('dodge');
+  bot.tick();
+  expect(hero.st).toBe('dodge');
+  expect(bot.run(.6, () => hero.st==='move')).toBe(true);
+  expect(hero.pos.x).toBeLessThan(x-1);
+  expect(hero.pos.z).toBeGreaterThan(49);
+  bot.stick(.982,-.189);
+  expect(bot.run(1.6, () => hero.pos.x > -35 && hero.pos.z < 49.1), JSON.stringify(hero.pos)).toBe(true);
+  expect(hero.grounded).toBe(true);
 });
 
 it('walks the Works stair and both red main levels without steam or a hook',async () => {
