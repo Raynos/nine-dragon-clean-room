@@ -72,6 +72,10 @@ export class Foe {
   hops = 0;
   /** a foe of a call, not of the den's own */
   friend = false;
+  /** A linked mirror is spawned only once for this visit, including a retreat. */
+  mirror: Foe | null = null;
+  reflected: Foe | null = null;
+  private mirrored = false;
   readonly cap: Capsule;
 
   private readonly dmg: number;
@@ -242,6 +246,17 @@ export class Foe {
     this.awake = true;
     this.lost = this.noWay = this.leashT = 0;
     if (this.st === 'idle') this.enter('fight');
+    if (this.variant === 'pale_sister' && !this.mirrored) {
+      this.mirrored = true;
+      for (const [dx, dz] of [[2, -1], [-2, -1], [0, 2], [0, -2]]) {
+        const p = this.nav.nearest({ x: this.pos.x + dx, y: this.pos.y, z: this.pos.z + dz }, 0.65);
+        if (!p || !this.fight.ready(p) || !this.nav.lineClear(this.pos, p)) continue;
+        this.mirror = this.fight.spawn('lookout', this.level, p, { variant: 'drone', den: this.den, nav: this.nav });
+        this.mirror.reflected = this;
+        this.mirror.wake();
+        break;
+      }
+    } else this.mirror?.wake();
   }
   gone = false;
   // ---- what a boss's fight asks of him
@@ -262,8 +277,20 @@ export class Foe {
   }
   /** caught by something worse than a blade: he reels, and takes more for as long */
   crack(secs: number): void { this.soft = this.kind.cracks?.takes ?? 1.3; this.softT = secs; this.reel(secs, true); }
+  /** The return valve starves Blue Rupture's discharge of pressure. */
+  vent(): boolean {
+    if (!this.open || this.variant !== 'blue_rupture' || this.act?.a.id !== 'freeze' || this.act.t > 1.5) return false;
+    this.crack(3.2);
+    this.fight.emit({ type: 'sever', foe: this, at: this.chest });
+    return true;
+  }
   private softT = 0;
-  dispose(): void { this.gone = true; this.fight.phys.removeCapsule(this.cap); }
+  dispose(): void {
+    this.gone = true;
+    if (this.mirror) this.fight.remove(this.mirror);
+    if (this.reflected) this.reflected.mirror = null;
+    this.fight.phys.removeCapsule(this.cap);
+  }
 
   // ---------------------------------------------------------------- one tick
   tick(): void {
@@ -451,7 +478,7 @@ export class Foe {
     if (this.stT < 0.25) return false;
     for (const a of this.attacks) {
       if (a.chained || a.strike === 'call' || !this.ready(a)) continue;
-      const far = a.strike === 'shot' || a.strike === 'pull' || a.strike === 'mark' || a.strike === 'smoke';
+      const far = a.ground || a.strike === 'shot' || a.strike === 'pull' || a.strike === 'mark' || a.strike === 'smoke';
       const dist = far ? d3 : d;
       if (dist < a.from[0] || dist > a.from[1]) continue;
       if (perched && !far) continue;
@@ -461,6 +488,7 @@ export class Foe {
       // nothing is dragged or cut across a gap, and nobody leaps at a spot they cannot reach
       if ((a.strike === 'pull' || a.strike === 'dash' || (a.lunge ?? 0) > 1) && !this.nav.lineClear(this.pos, f.heroGround)) continue;
       if (a.strike === 'leap' && !this.landing(a)) continue;
+      if (a.ground && !this.nav.nearest(f.heroGround, 2)) continue;
       if (a.strike === 'mark' && f.markedBy) continue;
       if (a.strike === 'smoke' && f.inSmoke(f.heroGround)) continue;
       f.director.ask(this, a, this.windOf(a), f.time);
@@ -520,7 +548,7 @@ export class Foe {
       const e = hit ? hit.t : far;
       tell.at = from;
       tell.to = { x: from.x + dir.x * e, y: from.y + dir.y * e, z: from.z + dir.z * e };
-    } else if (a.strike === 'leap' || a.strike === 'smoke') {
+    } else if (a.ground || a.strike === 'leap' || a.strike === 'smoke') {
       tell.spot = (a.strike === 'leap' ? this.landing(a) : this.nav.nearest(f.heroGround, 2)) ?? tell.spot;
     } else if (a.strike === 'dash') {
       dir.x = Math.sin(this.facing); dir.z = Math.cos(this.facing);
@@ -546,7 +574,7 @@ export class Foe {
     const left = tell.strikeAt - f.time;
 
     if (!tell.struck) {
-      const lock = a.sever ? 0.55 : a.strike === 'leap' ? flight(this.pos.y - (tell.spot ?? this.pos).y) : a.strike === 'arc' || a.strike === 'ring' ? FOES.lock : a.strike === 'mark' || a.strike === 'call' ? 0 : FOES.lockShot;
+      const lock = a.lock ?? (a.ground ? 0.75 : a.sever ? 0.55 : a.strike === 'leap' ? flight(this.pos.y - (tell.spot ?? this.pos).y) : a.strike === 'arc' || a.strike === 'ring' ? FOES.lock : a.strike === 'mark' || a.strike === 'call' ? 0 : FOES.lockShot);
       if (afar(a) && f.fighter.level <= FOES.fairShot && left > lock) {
         act.unseen = f.inView(this) ? 0 : act.unseen + DT;
         if (act.unseen > FOES.lowers) return this.cancel('fight');
@@ -584,6 +612,7 @@ export class Foe {
   }
   private strike(act: NonNullable<Foe['act']>): void {
     const { a, tell, t, dir } = act, f = this.fight;
+    if (a.feint) { act.over = true; return; }
     switch (a.strike) {
       case 'arc': {
         if (!act.hit) act.hit = this.sweep(a, tell, this.pos, a.reach);
@@ -591,7 +620,7 @@ export class Foe {
         break;
       }
       case 'ring':
-        this.sweep(a, tell, this.pos, a.reach);
+        if (!a.ground || tell.spot) this.sweep(a, tell, tell.spot ?? this.pos, a.reach);
         act.over = true;
         break;
       case 'leap':
@@ -616,6 +645,14 @@ export class Foe {
         break;
       }
       case 'dash': {
+        if (a.phantom) {
+          const distance = flat(tell.at, tell.to!), s = Math.min(distance, t * a.speed!);
+          const at = { x: tell.at.x + dir.x * s, y: tell.at.y, z: tell.at.z + dir.z * s };
+          if (!act.hit) act.hit = this.sweep(a, tell, at, a.reach);
+          act.dashed = t;
+          act.over = s >= distance;
+          break;
+        }
         // along the line, not to its end: one bumped aside on the way must not run on past it
         const left = (tell.to!.x - this.pos.x) * dir.x + (tell.to!.z - this.pos.z) * dir.z, step = a.speed! * DT;
         if (left > step && t < a.far! / a.speed! + 0.1) {
@@ -637,7 +674,7 @@ export class Foe {
     const f = this.fight, h = f.hero.pos, dx = h.x - at.x, dz = h.z - at.z, d = Math.hypot(dx, dz), dy = h.y - at.y;
     if (d > reach + M.bodyRadius || d < (a.inside ?? 0) - M.bodyRadius) return false;
     // shoved aside by a friend since its aim was fixed, a blow still only lands inside what was drawn
-    if (a.strike === 'arc' || a.strike === 'ring') {
+    if (!a.ground && (a.strike === 'arc' || a.strike === 'ring')) {
       const ox = h.x - tell.at.x, oz = h.z - tell.at.z, o = Math.hypot(ox, oz);
       if (o > a.reach + (a.lunge ?? 0) + M.bodyRadius) return false;
       if (a.arc && o > 0.5 && Math.abs(angDiff(tell.yaw, Math.atan2(ox, oz))) > rad(a.arc) / 2) return false;
@@ -699,6 +736,7 @@ export class Foe {
     if (b.bolt && this.perched && !this.drop() && !this.throws(f.hero.pos, FOES.duck)) return { amount: 0, blocked: true, killed: false };
     if (b.bolt && this.noWay > FOES.loseSure) this.noWay += FOES.loseShot;
     let amount = b.amount * this.soft * (this.st === 'broken' ? FOES.brokenTakes : 1), blocked = false, broke = false;
+    if (this.mirror?.open && !b.finish) amount *= 0.62;
     const g = this.kind.guard;
     if (g && this.guarding && !b.drop && Math.abs(angDiff(this.facing, Math.atan2(-b.dx, -b.dz))) < rad(g.arc) / 2) {
       if (b.heavy) broke = true;
@@ -778,6 +816,13 @@ export class Foe {
   private die(cause: Cause): void {
     this.cancel('dead');
     this.hp = 0;
+    if (this.mirror) this.fight.remove(this.mirror);
+    if (this.reflected?.open) {
+      this.reflected.mirror = null;
+      this.reflected.crack(2.7);
+      this.fight.emit({ type: 'sever', foe: this.reflected, at: this.chest });
+      this.reflected = null;
+    }
     this.fight.died(this, cause, cause === 'hero' || cause === 'talisman' || this.fight.time - this.hurtAt < 8);
   }
 

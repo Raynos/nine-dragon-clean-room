@@ -156,6 +156,11 @@ export class FightView {
         for (const side of [-1, 1]) this.bits.sparks(e.at, Math.cos(angle) * side, -Math.sin(angle) * side, e.near ? 7 : 4, true, 0.85);
       }
       if (e.type === 'thrown') this.puffs.dust(e.foe.pos, 4, 0.65, DUST, 0.38);
+      if (e.type === 'strike' && e.tell.attack.ground && e.tell.spot) {
+        const { spot, attack } = e.tell, cold = attack.id === 'freeze' || attack.id === 'ripple';
+        this.bits.sparks(spot, 0, 0, 18, cold, 1.6);
+        this.puffs.dust(spot, 9, attack.reach * 0.52, cold ? [0.46, 0.75, 0.96] : DUST, 0.55, 2.4);
+      }
       if (e.type === 'spar') { this.bits.strike(e.at, 0.4, true); this.bits.sparks(e.at, 0, 0, 4, true, 0.6); }
       if (e.type === 'sever') { this.bits.strike(e.at, 0.58, true); this.bits.paper(e.at, 0, 0, 8); this.spark(e.at, e.foe.chest, JADE, 0.12); }
       // dust underfoot: where a foot is driven into the ground
@@ -290,7 +295,7 @@ export class FightView {
     const a = t.attack, k = `${t.foe.kind.id} ${a.id}`;
     let gs = this.rims.get(k);
     if (!gs) {
-      const r = a.strike === 'call' ? 1.6 : a.reach + (a.lunge ?? 0), spot = a.strike === 'leap' || a.strike === 'smoke';
+      const r = a.strike === 'call' ? 1.6 : a.reach + (a.lunge ?? 0), spot = !!a.ground || a.strike === 'leap' || a.strike === 'smoke';
       const sides = (w: number): [number, number][][] => [1, -1].map((s) => [[s * a.reach, -0.5], [s * (a.reach - w), -0.5], [s * (a.reach - w), 0.5], [s * a.reach, 0.5]]);
       const ring = a.strike === 'dash' ? null : round(a.strike === 'call' ? 0.9 * r : spot ? 0 : a.inside ?? 0, r, spot || a.strike === 'call' ? 360 : a.arc ?? 360);
       const band = (w: number) => {
@@ -310,7 +315,7 @@ export class FightView {
       this.scene.add(m.base, m.fill, ...m.edges);
       this.marks.set(t, m);
     }
-    const a = t.attack, line = a.strike === 'shot' || a.strike === 'pull' || a.strike === 'mark', strip = a.strike === 'dash', spot = a.strike === 'leap' || a.strike === 'smoke';
+    const a = t.attack, line = a.strike === 'shot' || a.strike === 'pull' || a.strike === 'mark', strip = a.strike === 'dash', spot = !!a.ground || a.strike === 'leap' || a.strike === 'smoke';
     if (!m) {
       const g = line || strip ? this.unit : spot ? this.shape(0, 1, 360) : a.strike === 'call' ? this.shape(0.9, 1, 360) : this.shape((a.inside ?? 0) / (a.reach + (a.lunge ?? 0)), 1, a.arc ?? 360);
       m = { base: new THREE.Mesh(g, line ? this.faint : this.striped), fill: new THREE.Mesh(g, line ? this.full : this.filled), edges: line ? [] : this.edges(t) };

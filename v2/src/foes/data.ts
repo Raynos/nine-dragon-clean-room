@@ -44,6 +44,14 @@ export interface Attack {
   sweep?: number;
   /** A blade through the taut line interrupts this pull before it leaves the hand. */
   sever?: boolean;
+  /** A thrown or vented burst centred on the marked floor, away from the attacker. */
+  ground?: boolean;
+  /** A trolley runs the marked lane while its caller stays in place. */
+  phantom?: boolean;
+  /** A false swing cues the next blow without inflicting damage. */
+  feint?: boolean;
+  /** Seconds of fixed aim at the end of the warning. */
+  lock?: number;
   /** only in its place in a chain, never picked on its own */
   chained?: boolean;
   /** goes straight on into this one, which has a telegraph of its own */

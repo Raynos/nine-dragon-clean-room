@@ -55,3 +55,63 @@ it('the Switch House gatekeeper traces the rail before charging it', async () =>
   r.hand.move.x = 1; r.hand.tap('dodge'); r.run(1.4);
   expect(r.of('hurt')).toHaveLength(0);
 });
+
+it('the Porter sends the trolley down its lane and stays clear of the rails himself', async () => {
+  for (const dodge of [false, true]) {
+    const r = await ring({ level: 2 });
+    const f = r.fight.spawn('cleaver_boy', 2, { x: 0, y: 50, z: -6.5 }, { variant: 'night_porter' });
+    f.wake();
+    expect(r.run(4, () => f.act?.a.id === 'trolley' && f.act.tell.locked)).toBe(true);
+    const start = { ...f.pos };
+    expect(r.of('tell').map((e) => e.tell.attack.id)).toEqual(['whistle', 'trolley']);
+    if (dodge) { r.hand.move.x = 1; r.hand.tap('dodge'); }
+    r.run(1.4);
+    expect(r.of('hurt')).toHaveLength(dodge ? 0 : 1);
+    expect(Math.hypot(f.pos.x - start.x, f.pos.z - start.z)).toBeLessThan(0.5);
+  }
+});
+
+it('the floor surge lands on the promised mark and a late jump clears it', async () => {
+  for (const jump of [false, true]) {
+    const r = await ring({ level: 3 });
+    const f = r.fight.spawn('rope_dart', 3, { x: 0, y: 50, z: -8 }, { variant: 'glass_eel' });
+    f.wake(); r.run(3, () => !!f.act?.tell.locked);
+    const t = f.act!.tell, target = { ...t.spot! };
+    expect(t.attack.id).toBe('ripple');
+    r.run(1, () => t.strikeAt - r.fight.time < 0.22);
+    if (jump) r.hand.tap('jump');
+    r.run(0.4);
+    expect(t.spot).toEqual(target);
+    expect(r.of('hurt')).toHaveLength(jump ? 0 : 1);
+  }
+});
+
+it('venting a frosted line cuts off the discharge and opens the gunner once', async () => {
+  const r = await ring({ level: 6 });
+  const f = r.fight.spawn('visor_gunner', 6, { x: 0, y: 50, z: -7 }, { variant: 'blue_rupture' });
+  expect(f.vent()).toBe(false);
+  f.wake(); r.run(4, () => !!f.act?.tell.locked);
+  expect(f.vent()).toBe(true);
+  expect(f.vent()).toBe(false);
+  r.run(2.5);
+  expect(f.st).toBe('stagger'); expect(f.soft).toBeGreaterThan(1);
+  expect(r.of('hurt')).toHaveLength(0);
+});
+
+it('breaking the mirror exposes Pale Sister and removing her cannot leave a stray drone', async () => {
+  for (const breakIt of [false, true]) {
+    const r = await ring({ level: 5 });
+    const f = r.fight.spawn('painted_knife', 5, { x: 0, y: 50, z: -6 }, { variant: 'pale_sister' });
+    f.wake(); f.wake();
+    expect(r.fight.foes).toHaveLength(2);
+    const drone = f.mirror!;
+    expect(drone.variant).toBe('drone');
+    if (breakIt) {
+      drone.hit({ amount: drone.maxHp, poise: 2, heavy: true, knock: 0, dx: 0, dz: 1 });
+      expect(f.mirror).toBeNull(); expect(f.st).toBe('stagger');
+      expect(f.soft).toBeGreaterThan(1);
+    }
+    r.fight.remove(f); r.run(1.5);
+    expect(r.fight.foes).toHaveLength(0);
+  }
+});
