@@ -160,3 +160,27 @@ it.each([TALL,WIDE])('keeps a held direction when a train or wall is close behin
     expect(cam.yaw).toBeCloseTo(yaw,9);
   }
 });
+
+it.each([30, 60])('starts moving off the right shoulder before a post cuts the view at %i Hz', async hz => {
+  // The inside of the post is still 80 cm away when the Courier draws
+  // level. There is room to centre the lens without hitting the post.
+  const { phys } = await rig([box(1, 2, 0, .2, 2, .24)]);
+  const cam = new SpringCamera(phys), dt = 1 / hz;
+  const stick = { x: 0, y: 1 };
+  for (let i = 0; i < 2 * hz; i++) cam.update(dt, {x:0,y:.02,z:2}, WIDE, undefined, stick);
+  expect(cam.shoulder.x).toBeCloseTo(M.shoulderWide, 2);
+  let centre = Infinity, fastest = 0;
+  for (let i = 0; i <= hz * 2; i++) {
+    const feet = {x:0, y:.02, z:2 - i * 2 * dt};
+    const before = cam.shoulder.x;
+    cam.update(dt, feet, WIDE, undefined, stick);
+    fastest = Math.max(fastest, Math.abs(cam.shoulder.x - before) / dt);
+    centre = Math.min(centre, Math.abs(cam.shoulder.x));
+    expect(cam.heroShown).toBe(true);
+    expect(cam.yaw).toBe(0);
+    expect(fault(phys, cam.eye, feet)).toBeNull();
+  }
+  expect(centre).toBeLessThan(.1);
+  expect(fastest).toBeLessThanOrEqual(M.runSpeed / 2 + .001);
+  expect(cam.shoulder.x).toBeCloseTo(M.shoulderWide, 1);
+});

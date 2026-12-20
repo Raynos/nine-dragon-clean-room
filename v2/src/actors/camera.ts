@@ -119,9 +119,9 @@ export class SpringCamera {
     if (!side && (dt === undefined || this.side === 0) &&
       !this.phys.holds(reach + M.lensRadius, p, G_WORLD | G_PLATFORM | G_SHELL | G_VEIL)) return 0;
     // In landscape the lens rides over the right shoulder. Feel one body
-    // radius beyond that shoulder so it can tuck in before a corner hits
+    // width beyond that shoulder so it can tuck in before a corner hits
     // the boom. The portrait view starts centred.
-    const margin = tall ? 0 : M.bodyRadius;
+    const margin = tall ? 0 : 2 * M.bodyRadius;
     let right = this.sweep(p, rx, 0, rz, reach + margin);
     if (right === reach + margin && side === reach && (dt === undefined || this.side >= 0))
       return dt === undefined ? side : Math.min(side, damp(this.side, side, M.boomOut, dt));
@@ -140,7 +140,12 @@ export class SpringCamera {
     const target = clamp(Math.min(side, right) + right - left - margin, -left, Math.min(reach, right));
     if (dt === undefined) return target;
     const rate = !tall && target < this.side ? 2 * M.boomOut : M.boomOut;
-    const offset = clamp(damp(this.side, target, rate, dt), -left, right);
+    // A post can change the preferred shoulder in one tick. Ease that
+    // move at most half as fast as a run. Keep the collision limits last
+    // so a real obstruction can always pull the shoulder in immediately.
+    const step = .5 * M.runSpeed * dt;
+    const wanted = damp(this.side, target, rate, dt);
+    const offset = clamp(tall ? wanted : clamp(wanted, this.side - step, this.side + step), -left, right);
     return Math.abs(offset) < .001 ? 0 : offset;
   }
 
