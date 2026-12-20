@@ -78,7 +78,11 @@ it('takes Ma’s seal, walks every city crossing, and opens the market route wit
   }
   place(s, ESCAPE.seal);
   expect(escape.state.leg).toBe(0);
+  const ma = escape.people.find(p => p.person.id === 'ma');
+  expect(ma && dist(ma.pos, ESCAPE.seal)).toBeLessThan(1.5);
   use(s, 'Take Ma’s emergency seal', 31);
+  s.tick(52);
+  expect(escape.people.find(p => p.person.id === 'ma')?.pos.x).toBeGreaterThan(ma!.pos.x + 1);
   expect(escape.state.seal).toBe(true);
   expect(escape.state.evacuated).toBe(false);
   expect(escape.state.leg).toBe(1);
@@ -116,7 +120,12 @@ it('operates both evacuation releases and keeps the Ward checkpoint on the branc
   expect(escape.state.released).toBe(true);
   expect(escape.state.obstacles).not.toContain('warm-row-grille');
   place(s, ESCAPE.passengers);
+  const queue = escape.people;
+  expect(queue.length).toBe(12);
+  expect(queue.every(p => !p.walking && p.pos.x < -62)).toBe(true);
   use(s, 'Send the families to the last train', 35);
+  s.tick(90);
+  expect(escape.people.every((p, i) => p.walking && p.pos.x > queue[i].pos.x)).toBe(true);
   expect(escape.state.evacuated).toBe(true);
   expect(escape.state.seal).toBe(false);
   place(s, { x: -23.65, y: 219.42, z: -14.5 });
@@ -126,6 +135,17 @@ it('operates both evacuation releases and keeps the Ward checkpoint on the branc
   expect(resumed.game.chapter!.escape.state.evacuated).toBe(true);
   expect(resumed.game.chapter!.escape.state.phase).toBe('ward');
   expect(resumed.hero.pos.x).toBeLessThan(-15);
+  const continued = resumed.game.chapter!.escape;
+  expect(continued.people.length).toBe(12);
+  expect(continued.people.every((p,i) => dist(p.pos, escape.people[i].pos) < 1)).toBe(true);
+  // Run ahead, check that even after leaving the door's safety margin
+  // the steel grille waits until both files are clear before it drops.
+  place(resumed, { x: -11.7, y: 220, z: -14.5 });
+  expect(continued.state.obstacles).not.toContain('pipe-gate');
+  until(resumed, 24, () => continued.state.obstacles.includes('pipe-gate'));
+  expect(continued.people.every(f => f.pos.x > -21.1 || f.pos.z < -19)).toBe(true);
+  resumed.tick(600);
+  expect(continued.state.obstacles).toContain('pipe-gate');
 }, 30000);
 
 it('faces the Carp at the service shutter after finishing Han', async () => {

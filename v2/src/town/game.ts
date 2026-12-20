@@ -12,7 +12,7 @@ import type { Figure } from './view';
 
 /** the part of game/game.ts that the street reads */
 export interface Story {
-  chapter?: { shoes?: { readonly people: readonly Passer[] }; station?: { readonly passenger: { at: Vec; caught: boolean } | null }; blackout?: { readonly people: readonly Passer[] }; contracts?: { readonly escort: Passer | null }; staged: ReadonlyMap<string, import('../scene/score').ActorPose & { talk: number }> } | null;
+  chapter?: { shoes?: { readonly people: readonly Passer[] }; station?: { readonly passenger: { at: Vec; caught: boolean } | null }; blackout?: { readonly people: readonly Passer[] }; escape?: { readonly people: readonly Passer[] }; contracts?: { readonly escort: Passer | null }; staged: ReadonlyMap<string, import('../scene/score').ActorPose & { talk: number }> } | null;
   riding?: unknown;
   fight: { foes: readonly { alive: boolean; awake: boolean; pos: Vec }[] };
   /** people of something that happens on the way (game/moments.ts) */
@@ -68,6 +68,7 @@ const HANDS: readonly HeroActionName[] = ['nod', 'shrug', 'tilt', 'beckon', 'shi
 export function street(g: Story, hero: Walker, scene: Ball | null = null): TownNow {
   const h = hero.pos, near = (p: Vec): boolean => Math.hypot(p.x - h.x, p.y - h.y, p.z - h.z) < 80, keep: Ball[] = [];
   for (const b of g.folk.bodies) if (near(b.pos)) keep.push({ ...b.pos, r: PERSON });
+  for (const b of g.chapter?.escape?.people ?? []) if (near(b.pos)) keep.push({ ...b.pos, r: PERSON });
   for (const b of g.chapter?.blackout?.people ?? []) if (near(b.pos)) keep.push({ ...b.pos, r: PERSON });
   const escort = g.chapter?.contracts?.escort;
   if (escort && near(escort.pos)) keep.push({ ...escort.pos, r: PERSON });
@@ -91,7 +92,11 @@ export function street(g: Story, hero: Walker, scene: Ball | null = null): TownN
 export function cast(g: Story, hero: Pick<Walker, 'pos'>, teller: Pick<Teller, 'now' | 'mouth'>, late = 0, sight: Vec | null = null): Figure[] {
   const { now } = teller, says = now && line(now.id).who, h = hero.pos, out: Figure[] = [], box = g.box, said = box?.now?.who ?? null;
   const escort = g.chapter?.contracts?.escort;
-  const all: Passer[] = [...g.folk.bodies, ...(g.moments?.people ?? []), ...(escort ? [escort] : []), ...(g.chapter?.blackout?.people ?? []), ...(g.chapter?.shoes?.people ?? [])];
+  // The pursuit uses Ma's existing body. Replace her old standing mark
+  // while she is in the escape, so one skeleton is never drawn twice.
+  const escaping = g.chapter?.escape?.people ?? [];
+  const folk = escaping.some(p => p.person.id === 'ma') ? g.folk.bodies.filter(p => p.person.id !== 'ma') : g.folk.bodies;
+  const all: Passer[] = [...folk, ...escaping, ...(g.moments?.people ?? []), ...(escort ? [escort] : []), ...(g.chapter?.blackout?.people ?? []), ...(g.chapter?.shoes?.people ?? [])];
   const passenger = g.chapter?.station?.passenger;
   if (passenger && !all.some((p) => p.person.id === 'tenant') && !g.chapter?.staged.has('tenant')) {
     all.push({ person: { id: 'tenant' }, pos: passenger.at, facing: Math.PI, walking: false, job: passenger.caught ? 'duck' : undefined });

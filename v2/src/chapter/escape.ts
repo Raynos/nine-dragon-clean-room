@@ -4,6 +4,8 @@ import type { KindId } from '../foes/data';
 import type { Foe } from '../foes/foe';
 import { TrainNav } from '../foes/train-nav';
 import type { Game } from '../game/game';
+import type { Passer } from '../town/game';
+import { evacuees } from './evacuees';
 import { districtAt } from './connections';
 import { DISTRICTS } from '../ground/atlas';
 import { PLATFORMS } from '../ground/stack-rail';
@@ -23,11 +25,12 @@ const DRAFT = 'escape-pursuit-vent';
 const dist = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 const changed = [...ESCAPE.breaks, ESCAPE.hanGate, ...ESCAPE.evacuationGates, ESCAPE.chalkGate];
 
-export interface EscapeSave { leg: number; stop: number }
+export interface EscapeSave { leg: number; stop: number; departed?: number }
 export function readEscape(value: unknown): EscapeSave {
   const s = value && typeof value === 'object' ? value as Partial<EscapeSave> : {};
   return {
     leg: typeof s.leg === 'number' && Number.isInteger(s.leg) ? Math.max(0, Math.min(ESCAPE.stops.length, s.leg)) : 0,
+    ...(typeof s.departed === 'number' && Number.isFinite(s.departed) && s.departed >= 0 ? { departed: s.departed } : {}),
     stop: typeof s.stop === 'number' && Number.isInteger(s.stop) && !!PLATFORMS[s.stop] ? s.stop : STATION,
   };
 }
@@ -48,9 +51,11 @@ export class Escape {
   private readonly fights = new Map<RouteFight, Foe[]>();
   private drafted = false;
   private called = false;
+  people: Passer[] = [];
 
   constructor(private readonly g: Game) {
     this.save = g.save.escape = readEscape(g.save.escape);
+    if (this.save.departed !== undefined) this.save.departed = Math.min(this.save.departed, g.save.seconds);
     this.rail = g.rides.get(LINE_ID);
     this.nav = new TrainNav(this.rail, false);
     this.walls = g.fight.phys.addStatic(changed.map(({ at: p, axis, half }) => ({
@@ -81,7 +86,8 @@ export class Escape {
   }
   get state() {
     return { phase: this.phase, leg: this.save.leg, branch: this.branch, boarded: this.boarded, seal: this.seal, evacuated: this.evacuated,
-      released: this.g.log.flag('escape-release'), han: this.han, obstacles: [...this.closed], vent: this.drafted,
+      released: this.g.log.flag('escape-release'), han: this.han,
+      chalk: this.g.log.flag('escape-chalk'), marked: this.g.log.flag('mei-safe') || this.g.log.isDone('under-paint'), obstacles: [...this.closed], vent: this.drafted,
       stop: this.save.stop, at: this.objective?.at ?? null } as const;
   }
   get checkpoint(): { at: Vec; on: string } | null {
@@ -132,6 +138,12 @@ export class Escape {
 
   tick(): void {
     const { g } = this;
+    if (this.active && this.branch && !this.sent) {
+      const pursuit = this.branch === 'pursue';
+      const elapsed = !(pursuit ? this.seal : this.evacuated) ? -1 :
+        this.save.departed === undefined ? Infinity : Math.max(0, g.save.seconds - this.save.departed);
+      this.people = evacuees(pursuit, elapsed, this.save.leg, g.hero.pos);
+    } else if (this.people.length) this.people = [];
     if (!this.active || !this.branch) { this.syncWalls(); this.draft(false); this.clearFights(); return; }
     if (g.fight.fighter.down) { this.clearFights(); this.draft(false); return; }
     this.syncWalls();
@@ -152,13 +164,14 @@ export class Escape {
           this.draft(true);
           g.say('Hold the umbrella open in the column or take the repair stair.');
         }, { hold: .45 });
-        add(ESCAPE.seal, 1.8, 'Take Ma’s emergency seal', () => { g.log.raise('escape-seal'); g.bark('ma.seal'); }, { hold: .44 });
+        add(ESCAPE.seal, 1.8, 'Take Ma’s emergency seal', () => { this.save.departed = g.save.seconds; g.log.raise('escape-seal'); g.bark('ma.seal'); }, { hold: .44 });
       } else if (this.branch === 'gates') {
         if (!g.log.flag('escape-release')) add(ESCAPE.release, 1.9, 'Raise the lower evacuation gates', () => {
           g.log.raise('escape-release');
           g.bark('chow.gates');
         }, { hold: g.log.flag('battery-lift') ? .5 : 1.2 });
         else if (!this.evacuated) add(ESCAPE.passengers, 2, 'Send the families to the last train', () => {
+          this.save.departed = g.save.seconds;
           g.log.raise('escape-evacuated');
         }, { hold: g.log.flag('heat-balanced') ? .48 : .86 });
       }
@@ -243,7 +256,10 @@ export class Escape {
       const market = han && this.save.leg <= 3 && (this.han === 'waiting' || this.han === 'threat');
       const evacuation = (w.id === 'warm-row-grille' || w.id === 'pipe-grille') && this.branch === 'gates' && !g.log.flag('escape-release');
       const chalk = w.id === 'chalk-ramp' && this.save.leg <= 4 && !g.log.flag('escape-chalk');
-      const want = running && (fallen || market || evacuation || chalk);
+      // A fast courier can reach the ward while the last file is
+      // still climbing. Hold back the physical gate until everybody clears.
+      const crossing = fallen && w.id === 'pipe-gate' && this.people.some(f => f.pos.x < w.at.x + 0.92 && Math.abs(f.pos.z - w.at.z) < w.half);
+      const want = running && ((fallen && !crossing) || market || evacuation || chalk);
       if (want === this.closed.has(w.id) || (want && dist(h, w.at) < w.half + 1.25)) continue;
       if (want) this.closed.add(w.id); else this.closed.delete(w.id);
       this.walls.collider(i).setEnabled(want);
