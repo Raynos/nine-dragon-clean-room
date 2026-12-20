@@ -1,7 +1,7 @@
 import type { Vec } from '../core/hook';
 import type { Ride } from '../core/rides';
 import type { Game } from '../game/game';
-import { world } from '../ground/atlas';
+import { floorNear, point, world } from '../ground/atlas';
 import { vec } from '../ground/city';
 import { M } from '../metrics';
 import type { P3 } from '../places/build';
@@ -15,6 +15,7 @@ const at = (p: P3): Vec => vec(world(p));
 const timed = at(RACK.timed);
 const practice = at(RACK.practice);
 const crank = at(RACK.crank), landing = at(RACK.landing), radio = at(RACK.radio);
+const roofFloor = point('radio').floor;
 const stairhead = at([-87.5, 14, -39.5]);
 const ladder = at(RACK.ladder), foot = at(RACK.foot);
 const shaft = { x: ladder.x, z: -38.6 };
@@ -84,7 +85,10 @@ export class Laundry {
     if (this.stage === 0) {
       if (rack.aboard !== null && rack.to === 1 && rack.cars[0].pose.y >= landing.y - 3) this.rodeUp = true;
       const reached = (rack.at === 1 && rack.aboard !== null) || (hero.grounded && near(hero.pos, landing, 2.1));
-      if ((this.rodeUp && reached) || (this.status === 'practice' && (reached || (hero.grounded && near(hero.pos, stairhead, 2.1))))) this.stage = 1;
+      const practising = this.status === 'practice';
+      const onRoof = practising && hero.grounded && (near(hero.pos, stairhead, 2.1) ||
+        (Math.abs(hero.pos.y - radio.y) < .8 && floorNear(hero.pos, .8)?.id === roofFloor));
+      if (onRoof || (reached && (this.rodeUp || practising))) this.stage = 1;
     }
     if (this.stage === 1 && near(hero.pos, radio, 2.65)) {
       this.stage = 2;
@@ -131,7 +135,7 @@ export class Laundry {
     this.rodeUp = false;
     this.rack?.send(RACK.stops[0]);
     this.g.bark(status === 'practice' ? 'mei.practice' : 'mei.lap');
-    this.g.say(status === 'practice' ? 'Practice · Hook onto the rack, then find Mei’s radio and the temple bell.' :
+    this.g.say(status === 'practice' ? 'Practice · Reach Pigeon Roofs, pass Mei’s radio, then ring the temple bell.' :
       'Laundry time trial · 90 seconds · Catch the rack, then pass the radio.', 4);
   }
 

@@ -54,7 +54,11 @@ export class Airwaves {
   tune(n: number): void {
     if (Number.isFinite(n)) this.dial = Math.max(880, Math.min(1080, Math.round(n / 2) * 2));
   }
-  hear(r: Receiver): void { if (this.has(r)) for (const line of r.lines) this.g.bark(line); }
+  hear(r: Receiver, reply = false): void {
+    if (this.has(r) && !r.lines.some(line => line === this.g.saying?.id)) {
+      this.g.recording(reply ? [...r.lines, 'shan.radio2'] : r.lines);
+    }
+  }
   join(): void {
     if (this.g.log.flag('radio-families')) for (const line of home) this.g.bark(line);
   }
@@ -67,8 +71,7 @@ export class Airwaves {
     if (first) { this.g.log.raise(id); this.g.earn(8); }
     const directions = this.g.directions, pin = directions.active?.site;
     if (pin?.kind === 'radio' && pin.district === r.district) directions.follow(null);
-    this.hear(r);
-    if (first && r.district === 'square' && !this.g.log.flag('shot')) this.g.bark('shan.radio2');
+    this.hear(r, first && r.district === 'square' && !this.g.log.flag('shot'));
     this.g.say(`Inspection tape ${this.saved.length}/6 · ${r.title} · Saved to log`, 4);
     this.advance();
     return true;

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { LAUNDRY_LIMIT } from '../../src/chapter/laundry';
 import type { Vec } from '../../src/core/hook';
-import { read, write } from '../../src/game/save';
+import { read, settleIn, write } from '../../src/game/save';
 import { freshSave } from '../../src/game/state';
 import { standOn } from '../../src/game/where';
 import { world } from '../../src/ground/atlas';
@@ -50,6 +50,12 @@ function move(w: Walk, to: Vec, within = .32): void {
   expect(d, `walking to ${JSON.stringify(to)} from ${JSON.stringify(w.hero.pos)}`).toBeLessThanOrEqual(within);
 }
 
+function walkTo(w: Walk, to: Vec): void {
+  const route = w.nav.path(w.hero.pos, to, 12000);
+  expect(route, `route from ${JSON.stringify(w.hero.pos)} to ${JSON.stringify(to)}`).not.toBeNull();
+  for (const point of route ?? []) move(w, point, .42);
+}
+
 function place(w: Walk, p: P3): void {
   const q = at(p);
   w.hero.teleport({ ...q, y: q.y + .1 });
@@ -73,6 +79,79 @@ function ontoRack(w: Walk): void {
 }
 
 describe('Goods Yard laundry run', () => {
+  it('uses both rack landings and practises by ladder before coming back for lunch', async () => {
+    let w = await walk('rack before lunch');
+    w.tick(20);
+    const { game } = w, rack = w.rides.get(RACK.id);
+    const crank = at(RACK.crank), roof = at(RACK.landing);
+    expect(game.directions.sites()).toContainEqual(expect.objectContaining({ name: 'Laundry run', at: at(RACK.timed) }));
+    walkTo(w, crank);
+    use(w, 'Raise the laundry rack');
+    for (let i = 0; i < 450 && rack.at !== 1; i++) w.tick();
+    expect(rack.at).toBe(1);
+    use(w, 'Call the laundry rack');
+    for (let i = 0; i < 450 && rack.at !== 0; i++) w.tick();
+    expect(rack.at).toBe(0);
+    ontoRack(w);
+    use(w, 'Ride to Pigeon Roofs');
+    for (let i = 0; i < 450 && rack.at !== 1; i++) w.tick();
+    expect(rack.at).toBe(1);
+    move(w, roof);
+    walkTo(w, at(RACK.radio));
+    use(w, 'Tune the rooftop set');
+    game.chapter!.signals.tune(956);
+    expect(game.chapter!.signals.lock()).toBe(true);
+    walkTo(w, at(RACK.ladder));
+    use(w, 'Kick down the laundry ladder');
+
+    const saved = read(write(game.kept()));
+    if (!saved || saved === 'newer') throw Error('The rooftop save did not read back');
+    saved.save.spot.at = settleIn(saved, w.nav);
+    w = await walk('rack before lunch', saved.save);
+    w.tick(30);
+    expect(w.hero.pos.y).toBeCloseTo(roof.y, 1);
+    expect(w.game.log.flag('radio-square')).toBe(true);
+    expect(w.game.log.flag('shot')).toBe(false);
+    expect(w.game.log.tracked()?.quest.id).toBe('dead-drop');
+    const returnedRack = w.rides.get(RACK.id);
+    walkTo(w, roof);
+    use(w, 'Call the laundry rack');
+    for (let i = 0; i < 450 && returnedRack.at !== 1; i++) w.tick();
+    expect(returnedRack.at).toBe(1);
+    move(w, at(RACK.high));
+    expect(w.rides.carrying).toBe(returnedRack);
+    use(w, 'Ride to the Goods Yard');
+    for (let i = 0; i < 450 && returnedRack.at !== 0; i++) w.tick();
+    expect(returnedRack.at).toBe(0);
+    const low = at(RACK.low);
+    move(w, { ...low, x: low.x - 3 });
+    expect(w.hero.pos.y).toBeCloseTo(crank.y, 1);
+    expect(w.rides.carrying).toBeNull();
+
+    const coins = w.game.progress.save.coins;
+    walkTo(w, at(practice));
+    use(w, 'Practice the laundry route');
+    walkTo(w, at(RACK.foot));
+    use(w, 'Climb up the laundry ladder');
+    w.tick(285);
+    expect(w.hero.pos.y).toBeCloseTo(roof.y, 1);
+    expect(race(w).next).toBe('Pass Mei’s rooftop radio');
+    walkTo(w, at(RACK.radio));
+    expect(race(w).next).toBe('Ring the temple bell');
+    walkTo(w, at(RACK.ladder));
+    use(w, 'Climb down the laundry ladder');
+    w.tick(285);
+    walkTo(w, at(bell));
+    use(w, 'Ring the temple bell');
+    expect(race(w)).toMatchObject({ status: 'finished', best: null });
+    expect(w.game.progress.save.coins).toBe(coins);
+
+    walkTo(w, w.game.at('dragon-gate-square:qiao'));
+    use(w, 'Sit down with Shan');
+    expect(w.game.box?.now?.id).toBe('shan.book');
+    expect(w.game.downs).toBe(0);
+  });
+
   it.each([75, 85, 95, 115])('accepts an early second throw onto the rising rack after %i lift ticks', async (pre) => {
     const w = await begin(RACK.crank), { hero, hand } = w, rack = w.rides.get(RACK.id);
     const ring = hero.moreHooks(hero.eye).find(a => a.id === RACK.hookId)!;

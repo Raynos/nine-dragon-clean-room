@@ -55,6 +55,23 @@ describe('Inspection tapes', () => {
     expect(game.progress.save.coins).toBe(purse);
     expect(air.pending).toBeNull();
   });
+  it('plays the requested Square tape before waiting street chatter', async () => {
+    const { game, hand, tick, put } = await walk('radio amid chatter');
+    put('dragon-gate-square:radio');
+    game.hushStreet();
+    const heard: string[] = [];
+    game.on(e => { if (e.type === 'line') heard.push(e.words.id); });
+    game.bark('mei.ladder');
+    tick();
+    game.bark('mei.rack');
+    hand.tap('interact'); tick();
+    const air = game.chapter!.signals;
+    air.tune(956);
+    expect(air.lock()).toBe(true);
+    expect(game.saying?.id).toBe('mei.ladder');
+    for (let i = 0; i < 1200 && heard.length < 4; i++) tick();
+    expect(heard.slice(0, 3)).toEqual(['mei.ladder', 'radio.square', 'radio.square-b']);
+  });
   it('plays Shan’s answer once just after Mei, when they are both at the radio', async () => {
     const entry = await walk('first tape');
     const at = { x: -88.9, y: 264, z: -34.5 };
