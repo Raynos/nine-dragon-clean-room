@@ -5,6 +5,7 @@
 import { MEMORY } from '../chapter/chapter';
 import { CHAPTER } from '../chapter/campaign';
 import { CONNECTION_FLAGS, districtAt, districtOpen } from '../chapter/connections';
+import { readContracts } from '../chapter/contracts';
 import { readSwitch, SWITCH_FLAGS } from '../chapter/switch';
 import { heldPlan } from '../city/held';
 import type { Vec } from '../core/hook';
@@ -97,6 +98,7 @@ export function read(raw: string | null): Loaded | 'newer' | null {
 
   save.lifts = strings(s.lifts);
   save.seconds = num(s.seconds, 0, 1e9, 0);
+  if (handCity()?.stack && s.contracts) save.contracts = readContracts(s.contracts, save.seconds);
   const name = typeof spot.on === 'string' ? spot.on : START, point = [at.x, at.y, at.z], whole = point.every((v) => typeof v === 'number' && Math.abs(v) < FAR);
   // a street that is gone: the heart of its District, if that still has one
   const heart = `${districtId(name)}:heart`;

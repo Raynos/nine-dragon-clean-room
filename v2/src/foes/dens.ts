@@ -46,6 +46,13 @@ export class Dens {
   constructor(private fight: Fight, dens: readonly Den[]) { for (const den of dens) this.add(den); }
   add(den: Den): void { if (!this.live.has(den.id)) this.live.set(den.id, { den, foes: [], clearedAt: -Infinity, in: false, dead: new Set(), deadAt: 0, left: new Map(), first: true, engage: !!den.coming }); }
   has(id: string): boolean { return this.live.has(id); }
+  /** A distant work board can dispatch the next wave. Streaming and the
+   * ordinary checks around an entrance still decide when it can appear. */
+  prepare(id: string): void {
+    const d = this.live.get(id);
+    if (!d || d.den.once || !this.cleared(id) || outside(this.fight.hero.pos, d.den.box) < 6) return;
+    d.clearedAt = Math.min(d.clearedAt, this.fight.time - (d.den.respawn ?? FOES.respawn));
+  }
   /** An interaction may trigger a fight before the next streaming tick. */
   engage(id: string): void {
     const d = this.live.get(id);
