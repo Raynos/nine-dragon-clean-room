@@ -96,6 +96,18 @@ export function enclose(b: Build, district: District) {
     }
     const shade = district === 'square' ? 'red' : district === 'market' ? 'wood' : 'metal';
     const a = offset(from, -dx * .07, 0, -dz * .07), c = offset(to, -dx * .07, 0, -dz * .07);
+    // The Works plume clears the east gallery. On the red main a
+    // second opening lets the player drop onto the return stair shelf.
+    if (f.id === 'v3' && side === 'west' && a[2] < 41.2 && c[2] >= 45.2) {
+      b.rail(a, [a[0], a[1], 41.2], { shade, high: .97 });
+      b.rail([a[0], a[1], 45.2], c, { shade, high: .97 });
+      continue;
+    }
+    if (f.id === 'V4' && side === 'south' && a[0] <= 20.4 && c[0] >= 23.6) {
+      b.rail(a, [20.4, a[1], a[2]], { shade, high: .97 });
+      b.rail([23.6, a[1], a[2]], c, { shade, high: .97 });
+      continue;
+    }
     // The emergency lift's upper gallery joins the upper court landing.
     if (f.id === 'w21' && side === 'north') {
       b.rail(a, [46.265, a[1], a[2]], { shade, high: .97 });
