@@ -100,12 +100,44 @@ export class SpringCamera {
     if (this.riding || open <= 0) return open;
     const veil = this.phys.sweepBall(M.lensRadius, p.x, p.y, p.z, dx, dy, dz, open, G_VEIL);
     if (veil >= open) return open;
-    // A raised shoulder can start millimetres below the silk. Only ignore
-    // a close stop when the lens already starts inside the hanging cloth.
-    if (veil <= GAP && this.phys.holds(M.lensRadius - GAP, p, G_VEIL)) return open;
+    // A shelf can touch the outer lens sphere without touching its centre.
+    // Only escape a fitting that already encloses the eye itself.
+    if (veil <= GAP && this.phys.holds(NEAR * .4, p, G_VEIL)) return open;
     return Math.max(0, veil - gap);
   }
 
+  /** Look around the other shoulder when the preferred side is against
+   * a fitting. Both legs stay swept, including the spring on the way back.
+   * The portrait lens is centred, so it needs clearance on either side. */
+  private slide(p: Vec, floor: number, rx: number, rz: number, tall: boolean, dt?: number): number {
+    const side = (tall ? M.shoulderTall : M.shoulderWide) + this.shot.side;
+    if (this.riding || this.aims || this.placed) {
+      const end = this.sweep(p, rx, 0, rz, side);
+      return dt === undefined ? end : clamp(damp(this.side, end, M.boomOut, dt), 0, end);
+    }
+    const reach = Math.max(.48, side);
+    if (!side && (dt === undefined || this.side === 0) &&
+      !this.phys.holds(reach + M.lensRadius, p, G_WORLD | G_PLATFORM | G_SHELL | G_VEIL)) return 0;
+    let right = this.sweep(p, rx, 0, rz, reach);
+    if (right === reach && side === reach && (dt === undefined || this.side >= 0))
+      return dt === undefined ? side : Math.min(right, damp(this.side, side, M.boomOut, dt));
+    let left = this.sweep(p, -rx, 0, -rz, reach);
+
+    // A pendant at shoulder height can pinch both sides. Try a little
+    // lower on the vertical segment already swept above the neck.
+    const room = Math.max(left, right);
+    if (room < M.lensRadius && p.y > floor + NECK + .15) {
+      const high = p.y;
+      p.y -= Math.min(high - floor - NECK, M.lensRadius - room);
+      const r = this.sweep(p, rx, 0, rz, reach), l = this.sweep(p, -rx, 0, -rz, reach);
+      if (Math.max(r, l) > room + .14) { right = r; left = l; }
+      else p.y = high;
+    }
+    const target = clamp(Math.min(side, right) + right - left, -left, right);
+    if (dt === undefined) return target;
+    const offset = clamp(damp(this.side, target, M.boomOut, dt), -left, right);
+    return Math.abs(offset) < .001 ? 0 : offset;
+  }
   private pivot(tall: boolean, rise = this.shot.rise): number { return (tall ? M.pivotTall : M.pivotWide) + rise + this.lift; }
   private boomAt(pitch: number, tall: boolean): number { return (tall ? M.boomTall : M.boomWide) * (1 + clamp(-pitch, -0.9, 1) * 0.28) * this.shot.boom; }
   /** the whole boom at this window shape, as the player has it pitched */
@@ -115,7 +147,7 @@ export class SpringCamera {
     const tall = aspect < 1, pivot = this.pivot(tall, rise), cp = Math.cos(pitch), boom = this.boomAt(pitch, tall);
     out.x = feet.x; out.y = feet.y + Math.min(NECK, pivot); out.z = feet.z;
     out.y += this.sweep(out, 0, 1, 0, pivot - NECK, UNDER);
-    const rx = Math.cos(yaw), rz = -Math.sin(yaw), side = this.sweep(out, rx, 0, rz, (tall ? M.shoulderTall : M.shoulderWide) + this.shot.side);
+    const rx = Math.cos(yaw), rz = -Math.sin(yaw), side = this.slide(out, feet.y, rx, rz, tall);
     out.x += rx * side; out.z += rz * side;
     const bx = Math.sin(yaw) * cp, by = -Math.sin(pitch), bz = Math.cos(yaw) * cp, free = this.sweep(out, bx, by, bz, boom);
     out.x += bx * free; out.y += by * free; out.z += bz * free;
@@ -201,9 +233,8 @@ export class SpringCamera {
     const e = this.eye;
     e.x = feet.x; e.y = feet.y + Math.min(NECK, pivot); e.z = feet.z;
     e.y += this.sweep(e, 0, 1, 0, pivot - NECK, UNDER);
+    this.side = this.slide(e, feet.y, rx, rz, tall, dt);
     Object.assign(this.hub, e);
-    const side = this.sweep(e, rx, 0, rz, (tall ? M.shoulderTall : M.shoulderWide) + this.shot.side);
-    this.side = Math.min(side, damp(this.side, side, M.boomOut, dt));
     e.x += rx * this.side; e.z += rz * this.side;
     Object.assign(this.shoulder, e);
 
