@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { atlasOf } from '../../src/ui/atlas';
 import { StackCity } from '../../src/ground/stack';
 import { DISTRICTS, FLOORS, ORDER, POINTS, SQUARE_Y, floorNear, onFloor, role } from '../../src/ground/atlas';
 import { vec } from '../../src/ground/city';
@@ -43,7 +44,10 @@ describe('the walked stack', () => {
     expect(city.streetAt({ x: -88, z: -31, y: SQUARE_Y + 14 })).toBe('dragon-gate-square/S-c');
   });
   it('can load all named destinations from the actual shipped navigation format', async () => {
-    const nav = new FlatNav(unpack(pack(await bakeGround(city))));
+    const floors = unpack(pack(await bakeGround(city))), nav = new FlatNav(floors);
+    const atlas = atlasOf(city, floors);
+    expect(atlas.stops.map((s) => s.at)).toEqual(PLATFORMS.map((p) => p.at));
+    expect(new Set(atlas.pieces.map((p) => p.zone))).toEqual(new Set([0, 1, 2, 3, 4, 5]));
     for (const a of POINTS) {
       expect(city.spot(role(a)), a.id).toEqual(vec(a.at));
       expect(nav.nearest(vec(a.at), 0.8), a.id).not.toBeNull();

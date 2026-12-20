@@ -63,7 +63,9 @@ export function pieces(d: FlatData, zone: (x: number, y: number, z: number) => n
     const c = col[i], x = c % d.nx, z = Math.floor(c / d.nx), a = z * w + x, corners = [a, a + 1, a + w + 1, a + w];
     for (const [k, from, to] of [[3, 0, 1], [0, 1, 2], [1, 2, 3], [2, 3, 0]]) {
       const t = side[i * 8 + k];
-      if (t >= 0 && of[t] === p) continue;
+      // A ledge can be a step down with no step back up. Removing an edge
+      // in just one direction leaves an open polygon on overlapping floors.
+      if (t >= 0 && of[t] === p && side[t * 8 + ((k + 2) % 4)] === i) continue;
       const m = (next[p] ??= new Map()), was = m.get(corners[from]);
       if (was) was.push(corners[to]); else m.set(corners[from], [corners[to]]);
     }

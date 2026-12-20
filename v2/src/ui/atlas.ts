@@ -2,6 +2,8 @@
 // stops, what stands out, and the Districts that are still shut, as the city's plan has them. All of it is read from the
 // layouts and the plan when the first map is drawn, and nothing here is a number of the city's.
 import PLAN from '../../../docs/v2/city-plan.json';
+import { DISTRICTS, RAIL } from '../ground/atlas';
+import { PLATFORMS } from '../ground/stack-rail';
 import type { HandCity } from '../ground/city';
 import type { FlatData } from '../ground/flat-nav';
 import { BEND, LINE, STOPS } from '../places/line';
@@ -46,15 +48,17 @@ export function atlasOf(city: HandCity, floors: FlatData): Atlas {
   const open = new Set(city.places.map((p) => p.id)), plan = new Map(PLAN.districts.map((d) => [d.id, d]));
   const ward = (id: string): Ward => {
     const d = plan.get(id)!, p = city.places.find((q) => q.id === id), min = d.box.min as unknown as P3, size = d.box.size;
-    return { id, name: p?.name ?? d.name, zh: p?.zh ?? d.zh, open: !!p, first: d.levels[0], last: d.levels[1], at: d.heart as unknown as P3, box: p?.box ?? { min, max: [min[0] + size[0], min[1] + size[1], min[2] + size[2]] }, line: d.idea };
+    return { id, name: p?.name ?? d.name, zh: p?.zh ?? d.zh, open: !!p, first: d.levels[0], last: d.levels[1], at: city.stack && p ? p.spawn.at : d.heart as unknown as P3, box: p?.box ?? { min, max: [min[0] + size[0], min[1] + size[1], min[2] + size[2]] }, line: d.idea };
   };
   const wards = [...city.places.map((p) => ward(p.id)), ...PLAN.districts.filter((d) => !open.has(d.id)).map((d) => ward(d.id))];
   const order = new Map(city.places.map((p, i) => [p as unknown, i])), zone = (x: number, y: number, z: number): number => order.get(city.at({ x, y, z })) ?? -1;
-  const rail = rounded(LINE, BEND);
+  const rail = rounded(city.stack ? RAIL.line : LINE, BEND);
+  const stops: [string, { at: readonly number[] }][] = city.stack
+    ? PLATFORMS.map((s) => [DISTRICTS[s.district].id, { at: s.at }]) : Object.entries(STOPS);
   return {
     pieces: pieces(floors, zone), wards, rail,
     roads: city.places.flatMap((p, i) => p.roads.map((r) => ({ name: r.name, path: r.path, zone: i }))),
-    stops: Object.entries(STOPS).filter(([id]) => open.has(id)).map(([id, s]) => {
+    stops: stops.filter(([id]) => open.has(id)).map(([id, s]) => {
       const at = s.at as unknown as P3, off = (q: P3): number => Math.hypot(q[0] - at[0], q[1] - at[1], q[2] - at[2]);
       return { id, name: wards.find((w) => w.id === id)!.name, at, on: rail.reduce((b, q, i) => (off(q) < off(rail[b]) ? i : b), 0) };
     }),
