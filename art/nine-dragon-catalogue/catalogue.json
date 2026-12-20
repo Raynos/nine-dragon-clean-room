@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T21:21:03.574643+00:00",
+  "updated": "2026-12-20T21:23:10.075726+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1105,10 +1105,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset; first-pass authored prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/taiping-clinic",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-ward-trolley-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/taiping-clinic"
+      ]
     },
     {
       "id": "taiping-ward.privacy-divider",
@@ -26967,6 +26970,16 @@
   ],
   "packs": [
     {
+      "name": "Willow Ward · Taiping instrument trolley V2",
+      "desc": "Original P0 clinic trolley remaster, distinct native near/mid GLBs with twin mint drawers, four actual caster forks, real basin depth and clinical livery; 23,286 / 10,794 tris, zero Khronos errors/warnings, deterministic empty-directory rebuild. Standalone prop, no integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-ward-trolley-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-willow-ward-trolley-v2-1.webp",
+      "morePreviews": []
+    },
+    {
       "name": "Rainbird · school satchel V2",
       "desc": "Micro apartment school bag now has genuine woven swift emblem, shaped canvas volume, twin strap stand-offs, functional hand grip and readable rear transit card. Two native near/mid models, 68,944 / 18,866 triangles, two draws, 54 mm strap standoff; byte-identical rebuild, zero validator errors or warnings. Standalone prop.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainbird-school-satchel-v2",
@@ -26989,7 +27002,8 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-twin-swallow-noodle-stove-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-twin-swallow-noodle-stove-v2-2.webp"
+        "previews/ultra-twin-swallow-noodle-stove-v2-2.webp",
+        "previews/ultra-twin-swallow-noodle-stove-v2-3.webp"
       ]
     },
     {
