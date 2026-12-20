@@ -1,3 +1,4 @@
+import { MARKS } from '../places/stack/counters';
 import type { Vec } from '../core/hook';
 import type { Game } from '../game/game';
 import { SLOTS, type Slot } from '../game/items';
@@ -23,11 +24,11 @@ interface Vendor {
 export const VENDORS: Record<ChapterSeller, Vendor> = {
   seven: { district: 'square', who: 'seven', name: 'Auntie Seven’s tea hatch', wares: ['bun'], work: SLOTS },
   smith: { district: 'square', who: null, name: 'Square workshop', wares: ['edge'], work: SLOTS },
-  pang: { district: 'station', who: 'pang', name: 'Pang’s railway surplus', counter: [51.8, 11, 11.7], wares: [], work: ['bow'], greeting: 'pang.counter' },
-  ho: { district: 'market', who: 'ho', name: 'Mr. Ho’s cord and canvas', counter: [-70.0, 6, 51.4], wares: ['bun'], work: ['blade', 'module'], greeting: 'ho.counter' },
-  fei: { district: 'steps', who: 'fei', name: 'Fei’s cobbler bench', counter: [-80.6, 0, 84.3], wares: [], work: ['boots'], greeting: 'fei.counter' },
-  fong: { district: 'ward', who: 'fong', name: 'Dr. Fong’s supply cupboard', counter: [37.5, -30, -57.8], wares: ['lining'], work: ['coat'], greeting: 'fong.counter' },
-  chow: { district: 'vein', who: 'chow', name: 'Chow’s salvage rack', counter: [-42.3, -44, 10.2], wares: [], work: ['bow', 'module'], greeting: 'chow.counter' },
+  pang: { district: 'station', who: 'pang', name: 'Pang’s railway surplus', counter: MARKS.pang, wares: [], work: ['bow'], greeting: 'pang.counter' },
+  ho: { district: 'market', who: 'ho', name: 'Mr. Ho’s cord and canvas', counter: MARKS.ho, wares: ['bun'], work: ['blade', 'module'], greeting: 'ho.counter' },
+  fei: { district: 'steps', who: 'fei', name: 'Fei’s cobbler bench', counter: MARKS.fei, wares: [], work: ['boots'], greeting: 'fei.counter' },
+  fong: { district: 'ward', who: 'fong', name: 'Dr. Fong’s supply cupboard', counter: MARKS.fong, wares: ['lining'], work: ['coat'], greeting: 'fong.counter' },
+  chow: { district: 'vein', who: 'chow', name: 'Chow’s salvage rack', counter: MARKS.chow, wares: [], work: ['bow', 'module'], greeting: 'chow.counter' },
 };
 
 export function districtShop(g: Game, id: ChapterSeller, live = g.log.live()): { id: ChapterSeller; name: string; at: Vec } | null {

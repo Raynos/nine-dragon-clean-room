@@ -1,6 +1,8 @@
 import { expect, it } from 'vitest';
 import { chapterStock, type ChapterSeller } from '../../src/chapter/economy';
 import { districtShop, districtShops, VENDORS } from '../../src/chapter/vendors';
+import { STALLS, onStall } from '../../src/places/stack/counters';
+import { G_WORLD } from '../../src/core/physics';
 import { asks, stow } from '../../src/game/items';
 import { read, write } from '../../src/game/save';
 import { freshSave, type GameSave } from '../../src/game/state';
@@ -84,4 +86,17 @@ it('keeps a recurring listing sold until local game time has elapsed and allows 
   expect(c.rework('boots')).toBe(false);
   c.leave(); c.visit('fei');
   expect(c.rework('boots')).toBe(true);
+});
+
+it('anchors each apprentice on the floor and keeps the display solid between them and the queue', async () => {
+  const s = await walk('Service aisle');
+  for (const stall of STALLS) {
+    const { x,y,z } = onStall(stall,-.54,-stall.apron);
+    const ground = s.phys.cast(x,y+.41,z,0,-1,0,.84,G_WORLD);
+    expect(ground?.t,stall.id).toBeCloseTo(.41,2);
+    const cart = onStall(stall);
+    expect(s.phys.cast(cart.x,y+1.9,cart.z,0,-1,0,1.1,G_WORLD)?.t,stall.id).toBeCloseTo(.93,2);
+    const service = onStall(stall,-stall.shift,stall.reach);
+    expect(s.phys.cast(service.x,y+1.9,service.z,0,-1,0,2.1,G_WORLD)?.t,stall.id).toBeCloseTo(1.9,2);
+  }
 });

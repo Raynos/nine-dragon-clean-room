@@ -1,5 +1,6 @@
 // What the street needs from the game, and the quests' own people as the street's view draws them. The game gives itself
 // and nothing more; only what is read here is asked for, so neither has to know the other.
+import { onStall, STALLS } from '../places/stack/counters';
 import { line } from '../audio/voices/lines';
 import type { Teller } from '../audio/voices/teller';
 import type { Vec } from '../core/hook';
@@ -27,6 +28,12 @@ export interface Story {
 }
 /** somebody in a moment on the way */
 export interface Passer { person: { id: string }; pos: Vec; facing: number; walking: boolean; pace?: number; holds?: boolean; /** the pose of what carries them */ on?: (Vec & { yaw: number }) | null; look?: Vec | null; job?: Job; /** one of a crowd */ plain?: boolean; sex?: number; age?: number }
+// Apprentices mind the display while the owner can still give quests on
+// the street. They never replace a talking body or borrow its voice.
+const CLERKS: Passer[] = STALLS.map(s=>({
+  person:{id:s.id+'-apprentice'}, pos:onStall(s,-.54,-s.apron), facing:s.yaw,
+  sex:s.sex, age:s.age, plain:true, walking:false, job:'sell',
+}));
 /** the part of actors/mover.ts */
 export interface Walker { pos: Vec; vel: Vec; grounded: boolean }
 /** room round a quest person, round the place the quest points at, and round a scene's stage (m) */
@@ -98,6 +105,10 @@ export function cast(g: Story, hero: Pick<Walker, 'pos'>, teller: Pick<Teller, '
   const ma = escaping.some(p => p.person.id === 'ma'), yee = g.chapter?.shoes?.cleared;
   const folk = ma || yee ? g.folk.bodies.filter(p => !(ma && p.person.id === 'ma' || yee && p.person.id === 'yee')) : g.folk.bodies;
   const all: Passer[] = [...folk, ...escaping, ...(g.moments?.people ?? []), ...(escort ? [escort] : []), ...(g.chapter?.blackout?.people ?? []), ...(g.chapter?.shoes?.people ?? [])];
+  if (g.chapter) for (const helper of CLERKS) {
+    const p = helper.pos;
+    if (Math.abs(p.y-h.y)<25 && (p.x-h.x)**2+(p.z-h.z)**2 < 48**2) all.push(helper);
+  }
   const passenger = g.chapter?.station?.passenger;
   if (passenger && !all.some((p) => p.person.id === 'tenant') && !g.chapter?.staged.has('tenant')) {
     all.push({ person: { id: 'tenant' }, pos: passenger.at, facing: Math.PI, walking: false, job: passenger.caught ? 'duck' : undefined });

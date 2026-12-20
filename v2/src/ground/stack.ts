@@ -13,6 +13,7 @@ import { steps } from '../places/stack/steps';
 import { market } from '../places/stack/market';
 import { yardFight } from '../places/stack/yard-fight';
 import { BACKROOMS, backrooms, insideRoom, local } from '../places/stack/backrooms';
+import { counters } from '../places/stack/counters';
 import { storeroom } from '../places/stack/storeroom';
 import { goodsYard } from '../places/stack/rack';
 import { square } from '../places/stack/square';
@@ -130,6 +131,7 @@ function definition(district: District): PlaceDef {
     buildPlatform(b, district);
     enclose(b, district);
     backrooms(b,district);
+    counters(b,district);
     if (district === 'station') yardFight(b);
     if (district === 'market') market(b);
     if (district === 'steps') steps(b);

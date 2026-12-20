@@ -9,6 +9,7 @@ import type { Vec } from '../core/hook';
 import { Geo } from '../look/geo';
 import { LATCH } from '../places/stack/storeroom';
 import { SQUARE_Y as BASE } from '../ground/atlas';
+import { Outfitters } from './outfitters';
 import { lettering, metalwork } from './fixtures';
 
 const red = 0xa33925, sea = 0x255555, brass = 0xd89947, ash = 0x49352a;
@@ -150,6 +151,7 @@ function telescope() {
 
 /** Kept out of the street bake since the brass key, case and slats move. */
 export class Stores {
+  private readonly counters: Outfitters;
   private readonly door: T.Mesh;
   private readonly key: T.Mesh;
   private readonly room: T.Group;
@@ -163,6 +165,7 @@ export class Stores {
 
   constructor(scene: T.Scene, phone: boolean, private readonly c: Chapter) {
     const metal = new T.MeshStandardMaterial({ vertexColors:true, roughness:.6, metalness:.25 });
+    this.counters = new Outfitters(scene,metal,phone);
     const put = (g: Geo, p: Vec, angle = 0) => {
       const m = metalwork(g,metal);
       m.position.copy(p); m.rotation.y = angle;
@@ -201,6 +204,7 @@ export class Stores {
 
   update(eye: Vec, seconds: number, dt: number): void {
     const { g, signals, contracts } = this.c, { log } = g;
+    this.counters.update(g,eye);
     this.room.visible=near(eye,LATCH,29);
     if (log.flag('second-latch')) this.slide=Math.min(1,this.slide+dt*1.4);
     this.door.position.z=LATCH.z+this.slide*2.35;
