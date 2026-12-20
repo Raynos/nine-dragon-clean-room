@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T18:45:45.602477+00:00",
+  "updated": "2026-12-20T18:48:12.821295+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -3252,10 +3252,10 @@
         "Pile Forest"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pile-portico",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3268,10 +3268,10 @@
         "Pile Forest"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pile-portico",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3284,10 +3284,10 @@
         "Fort Ward"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pile-portico",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3300,10 +3300,10 @@
         "Fort Ward"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "animated-capable",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pile-portico",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3316,10 +3316,10 @@
         "Fort Ward"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pile-portico",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3556,10 +3556,10 @@
         "Hanging Wall"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hanging-wall-life",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3620,10 +3620,10 @@
         "Hanging Wall"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hanging-wall-life",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3636,10 +3636,10 @@
         "Hanging Wall"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hanging-wall-life",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26853,12 +26853,36 @@
   ],
   "packs": [
     {
+      "name": "Hanging Wall Life: banner line, greenery and ornamental plaque",
+      "desc": "Three exact Hanging Wall targets: original patterned suspended cloth and rope, trailing venated foliage rooted in real ceramic trough, and hollow oval ornamental plate. Six byte-identical native GLBs, 47,684→11,002 triangles total, 14 actual geometry checks incl descending vines clear front rim. Khronos 0/0/0. Genuine WebGL exported model proof; static art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hanging-wall-life",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-hanging-wall-life-1.webp",
+      "morePreviews": [
+        "previews/ultra-hanging-wall-life-2.webp",
+        "previews/ultra-hanging-wall-life-3.webp",
+        "previews/ultra-hanging-wall-life-4.webp"
+      ]
+    },
+    {
+      "name": "Pile & Portico: final Pile Forest and first Fort Ward models",
+      "desc": "Five exact cross-district targets: decorative rebar-end caps, eroded sludge bank, Fort entry frame, fixed turnstile and registry desk. Ten deterministic native and Khronos 0/0/0, 58 actual aperture/solid checks. Native photo review corrected pool basin, soil atlas and glazed arcade detail. Static fictional art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pile-portico",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-pile-portico-1.webp",
+      "morePreviews": [
+        "previews/ultra-pile-portico-2.webp"
+      ]
+    },
+    {
       "name": "Siltmark: Pile Forest canonical support and channel props",
-      "desc": "Five exact Pile Forest L11 targets: water-worn debris, static support frame, bilingual maintenance sign, open rope gangway with warped planks and decorative floodlight frame. Ten deterministic near/mid GLBs, Khronos 0/0/0, 54 native geometric controls after correcting lamp brace connections. Static fictional art.",
+      "desc": "R2 recommended, supersedes R1: five exact Pile Forest L11 targets: grounded water-worn debris, static support, bilingual maintenance sign, open rope gangway and connected floodlight frame. Ten byte-identical GLBs, Khronos 0/0/0, 77 actual native ray checks including 23 cobble seating probes. Static fictional art; R1 retained historical only.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-siltmark-pile-forest",
       "status": "canonical target remaster / source checkpoint",
-      "preview": "previews/ultra-siltmark-pile-forest-1.webp",
-      "morePreviews": []
+      "preview": "previews/ultra-siltmark-pile-forest-r2-2.webp",
+      "morePreviews": [
+        "previews/ultra-siltmark-pile-forest-r2-3.webp"
+      ]
     },
     {
       "name": "P17 Pile Forest: canonical foundation modules",
