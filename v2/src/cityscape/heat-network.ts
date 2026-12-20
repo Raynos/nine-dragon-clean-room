@@ -7,6 +7,7 @@ import { BOTH, CIRCLE } from './hoist';
 import type { HeatState, SurgeState } from './pressure';
 import { DIAL_SWEEP, GAUGE, ROW, SUPPLY, rise } from '../places/stack/heat-network';
 import { bridgeLamps } from './main-bridge';
+import { channelLamps } from './dry-channel';
 
 const BRASS = 0xb68544, BRONZE = 0x7d5034, RED = 0xb33221, DARK = 0x1c2421;
 const PLUM = 0x602627, PIPE = 0x9a3623, IRON = 0x4c4f4c, JADE = 0x267766;
@@ -181,6 +182,7 @@ function kitchens(g: Geo, phone: boolean) {
 
 export function heatLamps(look: Look) {
   bridgeLamps(look);
+  channelLamps(look);
   const lamp = (x:number,y:number,z:number,c:number[],power:number,radius=7) =>
     look.lamp({x,y,z,r:c[0],g:c[1],b:c[2],power,radius});
   for(const x of [-57.64,-48.66,-38.643,-28.629])

@@ -16,6 +16,7 @@ import { legends } from './plates';
 import { compression, patchwork, pipeGate } from './works';
 import { heatNetwork, indicator, dialAngle } from './heat-network';
 import { receiverFrame, YardMeter } from './yard-meter';
+import { channelSigns, dryChannel } from './dry-channel';
 import { boilerRooms, drumFittings } from './boiler-rooms';
 import { pumpFrame, ReturnPump } from './return-pump';
 import { mainBridge } from './main-bridge';
@@ -211,6 +212,7 @@ export class Vein {
     pumpFrame(mains,phone);
     mainBridge(mains,phone);
     receiverFrame(mains,phone);
+    dryChannel(mains,phone);
     for(const g of [row,works,mains]) this.group.add(streetSet(g.build(),this.iron.m));
     // Put the fixed pipes, gauge hand and working crank in the wet apron.
     // Keep the warning graphics, steam and placards out of the reflected pass.
@@ -219,6 +221,7 @@ export class Vein {
     this.controls = new Pressure(this.iron.m,phone);
     this.group.add(this.vents.group,this.controls.group);
     legends(this.group,[
+      ...channelSigns,
       ['龍脈','Dragon Vein',-23.071,F-25.783,-14.5,6.39,PI/2,'wine'],
       ['太平坊','Taiping Ward',-23.789,F-25.783,-14.5,6.39,-PI/2,'jade'],
       ['暖巷','Warm Row',-66.437,LO+3.884,-10.071,4.137,PI,'ink'],
