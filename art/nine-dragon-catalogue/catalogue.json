@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T15:40:00Z",
+  "updated": "2026-12-20T15:42:00Z",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -14768,9 +14768,173 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rain-works-weather",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "sky-docks-logistics.stacked-cargo-cases",
+      "name": "stacked cargo cases",
+      "pack": "Sky Docks logistics",
+      "category": "Logistics and docks",
+      "districts": [
+        "Sky Docks",
+        "Cable Cross"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone decorative prototype; not approved quality, no operational mechanics.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sky-docks-logistics",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "sky-docks-logistics.braced-long-cargo-chest",
+      "name": "braced long cargo chest",
+      "pack": "Sky Docks logistics",
+      "category": "Logistics and docks",
+      "districts": [
+        "Sky Docks",
+        "Cable Cross"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone decorative prototype; not approved quality, no operational mechanics.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sky-docks-logistics",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "sky-docks-logistics.padded-wheeled-hand-truck",
+      "name": "padded wheeled hand truck",
+      "pack": "Sky Docks logistics",
+      "category": "Logistics and docks",
+      "districts": [
+        "Sky Docks",
+        "Cable Cross"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone decorative prototype; not approved quality, no operational mechanics.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sky-docks-logistics",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "sky-docks-logistics.helical-rope-coils",
+      "name": "helical rope coils",
+      "pack": "Sky Docks logistics",
+      "category": "Logistics and docks",
+      "districts": [
+        "Sky Docks",
+        "Cable Cross"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone decorative prototype; not approved quality, no operational mechanics.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sky-docks-logistics",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "sky-docks-logistics.decorative-mooring-rail",
+      "name": "decorative mooring rail",
+      "pack": "Sky Docks logistics",
+      "category": "Logistics and docks",
+      "districts": [
+        "Sky Docks",
+        "Cable Cross"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone decorative prototype; not approved quality, no operational mechanics.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sky-docks-logistics",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "sky-docks-logistics.decorative-sling-stand",
+      "name": "decorative sling stand",
+      "pack": "Sky Docks logistics",
+      "category": "Logistics and docks",
+      "districts": [
+        "Sky Docks",
+        "Cable Cross"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone decorative prototype; not approved quality, no operational mechanics.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sky-docks-logistics",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "sky-docks-logistics.hanging-utility-cage",
+      "name": "hanging utility cage",
+      "pack": "Sky Docks logistics",
+      "category": "Logistics and docks",
+      "districts": [
+        "Sky Docks",
+        "Cable Cross"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone decorative prototype; not approved quality, no operational mechanics.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sky-docks-logistics",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "sky-docks-logistics.A-frame-dock-tally-board",
+      "name": "A-frame dock tally board",
+      "pack": "Sky Docks logistics",
+      "category": "Logistics and docks",
+      "districts": [
+        "Sky Docks",
+        "Cable Cross"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone decorative prototype; not approved quality, no operational mechanics.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sky-docks-logistics",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "sky-docks-logistics.stocked-storage-rack",
+      "name": "stocked storage rack",
+      "pack": "Sky Docks logistics",
+      "category": "Logistics and docks",
+      "districts": [
+        "Sky Docks",
+        "Cable Cross"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone decorative prototype; not approved quality, no operational mechanics.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sky-docks-logistics",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Sky Docks logistics",
+      "desc": "9 static logistics props in 3 tiers: braced cases, cargo chest, padded hand truck, rope coils, rail, decorative sling, utility cage, tally board and stocked rack. 86,418/28,570/22,754 triangles, 74% reduction; stable pivots/contact, corrected labels and hemp. Near reviewed, lower tiers structural.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sky-docks-logistics",
+      "status": "prototype / source checkpoint",
+      "preview": "previews/sky-docks-hero.jpg",
+      "morePreviews": [
+        "previews/sky-docks-detail.jpg",
+        "previews/sky-docks-left.jpg"
+      ]
+    },
     {
       "name": "Rain Works weather protection",
       "desc": "9 distinct awnings, canopies, shutters and screens, 27 GLBs, 132,682/58,834/28,094 triangles. 216 ray checks; corrected folding arms seated under canvas by 5.36mm minimum. Near and one far gallery rechecked; remaining far structural.",
@@ -14819,12 +14983,19 @@
     },
     {
       "name": "24 independent local shop signs",
-      "desc": "Original fictional Traditional Chinese storefront names; four panel material types and 24 individually named GLBs. Three tiers total 28,560/2,064/336 triangles. Appropriate metallic/roughness and emission maps. Material proof sheet; 3D runtime capture pending.",
+      "desc": "Original fictional Traditional Chinese storefront names; four panel material types and 24 individually named GLBs. Three tiers total 28,560/2,064/336 triangles. Native v2.1 front and oblique stage rechecked after graphic separation correction; portable source included. Actual game integration not done.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
-      "status": "material + geometry prototype / source checkpoint",
-      "preview": "previews/shop-signs-v2-proof.jpg",
-      "morePreviews": [],
-      "previewLabel": "Actual generated textures, not a 3D runtime screenshot"
+      "status": "prototype / source checkpoint",
+      "preview": "previews/shop-signs-v21-hero.jpg",
+      "morePreviews": [
+        "previews/shop-signs-v21-angle.jpg",
+        "previews/shop-signs-v2-proof.jpg"
+      ],
+      "previewLabel": "Latest actual runtime preview",
+      "morePreviewLabels": [
+        "Actual alternate view",
+        "Original texture proof sheet, not a scene"
+      ]
     },
     {
       "name": "Vendor carts and market stalls",
