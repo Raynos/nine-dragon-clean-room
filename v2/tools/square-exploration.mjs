@@ -207,13 +207,20 @@ async function quietDetour() {
   const dial = page.getByRole('slider', { name: 'Frequency' });
   await dial.waitFor();
   let value = Number(await dial.inputValue());
-  while (Math.abs(value - 956) > 2) {
+  // One step either side also gives five bars. Check the exact frequency in the guide.
+  while (value !== 956) {
     const delta = 956 - value, arrow = delta > 0 ? 'ArrowRight' : 'ArrowLeft';
     await dial.press(Math.abs(delta) > 10 ? `Shift+${arrow}` : arrow);
     const current = Number(await dial.inputValue());
-    assert(current !== value, 'Tuning changed with a real button press');
+    assert(Math.abs(956 - current) < Math.abs(delta), 'The key brought the dial closer to Pigeon Roofs');
     value = current;
   }
+  data.tuning = {
+    frequency: await dial.getAttribute('aria-valuetext'),
+    signal: await page.getByRole('meter', { name: 'Signal' }).getAttribute('aria-valuenow'),
+  };
+  assert.deepEqual(data.tuning, { frequency: '95.6 MHz', signal: '5' });
+  assert.equal(await page.locator('.receiver output').textContent(), data.tuning.frequency);
   await capture('tune');
   await page.getByRole('button', { name: 'Record', exact: true }).click();
   await page.waitForFunction(() => window.__city.play.game.log.flag('radio-square'));
