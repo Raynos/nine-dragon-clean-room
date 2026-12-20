@@ -223,7 +223,7 @@ export class Look {
     this.timings.env = performance.now() - t;
 
     t = performance.now();
-    this.post = makePost(renderer, scene, camera, this.ctx, this.opts.grade ?? 'a');
+    this.post = makePost(renderer, scene, camera, this.ctx, this.opts.grade ?? 'a', this.opts.byOpenness);
     for (const name of ['rain', 'splashes', 'steam']) {
       const o = scene.getObjectByName(name) as THREE.Mesh | undefined;
       if (o) this.post.transparent(o.material as THREE.Material);

@@ -14,6 +14,7 @@ import { traa } from 'three/addons/tsl/display/TRAANode.js';
 import { bloom } from 'three/addons/tsl/display/BloomNode.js';
 import { fxaa } from 'three/addons/tsl/display/FXAANode.js';
 import type { LookCtx } from './surface';
+import { measureStreet } from './meter';
 
 type N = any;
 
@@ -22,6 +23,7 @@ export type Grade = 'a' | 'b' | 'c';
 export interface Post {
   pipeline: THREE.RenderPipeline;
   exposure: N;
+  metering: N;
   /** how far the day's tones are pulled apart about the middle, 0 for the night's own curve */
   depth: N;
   /** Distance in metres along the optical axis to the active speaker.
@@ -37,7 +39,7 @@ export interface Post {
   render(): void;
 }
 
-export function makePost(renderer: THREE.WebGPURenderer, scene: THREE.Scene, camera: THREE.Camera, ctx: LookCtx, grade: Grade = 'a'): Post {
+export function makePost(renderer: THREE.WebGPURenderer, scene: THREE.Scene, camera: THREE.Camera, ctx: LookCtx, grade: Grade = 'a', street = false): Post {
   const tier = ctx.tier;
   const pipeline = new THREE.RenderPipeline(renderer);
   pipeline.outputColorTransform = false;
@@ -119,7 +121,9 @@ export function makePost(renderer: THREE.WebGPURenderer, scene: THREE.Scene, cam
   }
 
   // grade: exposure in linear, the curve, then a lens falloff in display tones
-  const exposed = hdr.mul(exposure);
+  const metering=uniform(0);
+  const reading=street?measureStreet(mainPass.getTextureNode('output'),exposure,metering):null;
+  const exposed = hdr.mul(reading?exposure.mul(reading.gain):exposure);
   const curve = grade === 'b' ? THREE.AgXToneMapping : grade === 'c' ? THREE.NeutralToneMapping : THREE.ACESFilmicToneMapping;
   let ldr: N = renderOutput(exposed, curve, THREE.SRGBColorSpace);
   const r = length(screenUV.sub(0.5).mul(vec3(1.0, 1.0, 0).xy));
@@ -129,7 +133,8 @@ export function makePost(renderer: THREE.WebGPURenderer, scene: THREE.Scene, cam
     // mid grey, by luma so that a colour keeps its hue, and colour comes up a little with it
     const l = dot(ldr.rgb, vec3(0.2126, 0.7152, 0.0722)).clamp(0, 1);
     const s = l.mul(l).mul(l.mul(-2).add(3));
-    const c2 = ldr.rgb.mul(mix(l, s, depth).div(max(l, 1e-4)));
+    const lift = reading ? float(1).add(reading.shadow.mul(.31).mul(float(1).sub(smoothstep(.10,.41,l)))) : float(1);
+    const c2 = ldr.rgb.mul(mix(l, s, depth).mul(lift).div(max(l, 1e-4)));
     ldr = vec4(mix(vec3(dot(c2, vec3(0.2126, 0.7152, 0.0722))), c2, depth.mul(0.22).add(1)).clamp(0, 1), 1);
   }
   if (grade === 'b') {
@@ -153,7 +158,7 @@ export function makePost(renderer: THREE.WebGPURenderer, scene: THREE.Scene, cam
   void hash;
 
   return {
-    pipeline, exposure, depth, focus, vignette, bloomNode,
+    pipeline, exposure, metering, depth, focus, vignette, bloomNode,
     transparent(mat) { if (zero) (mat as N).mrtNode = zero; },
     render() { pipeline.render(); },
     async compile() { if (mainPass?.compileAsync) await mainPass.compileAsync(renderer); },
