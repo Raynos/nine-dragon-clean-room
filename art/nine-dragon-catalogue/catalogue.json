@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T21:52:16.943676+00:00",
+  "updated": "2026-12-20T21:53:14.852571+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1410,10 +1410,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ward-lantern05-worklight-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein"
+      ]
     },
     {
       "id": "dragon-vein.cable-tray-crossing",
@@ -6757,10 +6760,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; first-pass authored prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/worker-flat",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-swallow-reach-curtain-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/worker-flat"
+      ]
     },
     {
       "id": "micro-apartments.sliding-shutters",
@@ -27041,6 +27047,30 @@
     }
   ],
   "packs": [
+    {
+      "name": "Ward Lantern 05 · maintenance work light V2",
+      "desc": "Existing Dragon Vein paired wall fixture reauthored with original pivot and both sockets, real curved open cages, fluted transmission glass and separate emissive diffusers; native aim poses 14°/-12°. Two GLBs 58,420 / 22,952 triangles, 1.20m lamp spacing; original far fallback retained. Native cage-hit/gap/lens controls pass, zero validator errors/warnings and exact rebuild. Decorative light model, not live wiring.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ward-lantern05-worklight-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-ward-lantern05-worklight-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Swallow Reach · animated privacy curtain V2",
+      "desc": "Existing micro apartment privacy curtain revised using real weighted folded textiles, original swallow/reed design, individual pickup rings and wand. Two native 66,316 / 20,338 triangle GLBs; exact original window rod socket, native opening state from 1.195m aperture to closed and back, matching actual old room preserved. Zero Khronos issues. Visual draw animation, not a full cloth simulation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-swallow-reach-curtain-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-swallow-reach-curtain-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-swallow-reach-curtain-v2-2.webp",
+        "previews/ultra-swallow-reach-curtain-v2-3.webp",
+        "previews/ultra-swallow-reach-curtain-v2-4.webp"
+      ]
+    },
     {
       "name": "West Market · curved glass transit shelter V2",
       "desc": "Existing street shelter revised into a complete glazed concourse kiosk, 11 true closed glass solids including curved roof lites and wing glazing, deep cast gasket frames, public destination information and timber seating. Two native 36,306 / 16,994 triangle GLBs, 13 physical glass thickness checks and 9 clear entry rays, preserved 2.365 ×1.382m footprint and original four anchors. Byte-identical rebuild and zero Khronos issues; standalone art.",
