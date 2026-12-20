@@ -5,8 +5,9 @@
 // Faults: an open drop of more than 25 m, or one that lands where no way up is in sight; a canyon whose two ends are seen at once;
 // two places in one space; a place nobody can walk to; a camp with one way in; a landmark or a view that is hidden; a
 // sun's cut that goes through somebody's floor and is not named a grating; a slope over 32 degrees; a train's leg over 15 s.
-import { readFileSync, writeFileSync } from 'node:fs';
-import { DISTRICTS, SLICE, floorY } from './stack-plan.slice.mjs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { DISTRICTS, SLICE, floorY } from './stack-plan.model.mjs';
+import { makeEdges, makeMass } from './stack-plan.mesh.mjs';
 import { AIR, CANYON, CITY, COURTS, FRAME, HOMES, JOINS, LEAPS, LEGS, LOOK_UP, MARGIN, MISSIONS, PLACES, POCKETS, RAIL, ROOMS, SHOTS, SPOTS, START, VIEWS, WAYS } from './stack-plan.data.mjs';
 
 const rad = Math.PI / 180, { box } = FRAME;
@@ -26,7 +27,8 @@ for (const v of ALL) {
   v.walk = up.slice(1).reduce((n, [t, y], i) => n + Math.hypot(t - up[i][0], y - up[i][1]), 0);
   v.bearing = (((Math.atan2(bx - ax, -(bz - az)) / rad) + FRAME.xBearing - 90) % 360 + 360) % 360;
 }
-const faults = [], fault = (s) => { if (!faults.includes(s)) faults.push(s); };
+export const faults = [];
+const fault = (s) => { if (!faults.includes(s)) faults.push(s); };
 
 // ---------------------------------------------------------------- the solid city, and what is cut out of it
 const [X0, X1] = box.x, [Y0, Y1] = box.y, [Z0, Z1] = box.z, NX = X1 - X0, NY = Y1 - Y0, NZ = Z1 - Z0, solid = new Uint8Array(NX * NY * NZ).fill(1);
@@ -67,7 +69,7 @@ overAt(0, 0);
 for (const [, list] of overAt.map) for (let i = 0; i < list.length; i++) for (let k = i + 1; k < list.length; k++) {
   const [p, q] = list[i].y <= list[k].y ? [list[i], list[k]] : [list[k], list[i]];
   if (q.y - p.y <= 1.01 || linked(p, q)) continue;
-  const room = q.y - 0.8 - p.y; if (room < Math.min(p.v.h, p.v.h)) { if (room < 3.6) fault(`${p.v.id} ${p.v.name} has ${room.toFixed(1)} m under ${q.v.id} ${q.v.name}`); else p.v.low = Math.min(p.v.low ?? 99, room); }
+  const room = q.y - 0.8 - p.y; if (room < p.v.h) { if (room < 3.6) fault(`${p.v.id} ${p.v.name} has ${room.toFixed(1)} m under ${q.v.id} ${q.v.name}`); else p.v.low = Math.min(p.v.low ?? 99, room); }
 }
 for (const v of ALL) if (v.steep > 32) fault(`${v.id} ${v.name} climbs at ${v.steep.toFixed(0)} degrees`);
 
@@ -157,10 +159,15 @@ for (const c of cells) for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]
   if (/^[pqP]\d/.test(c.v.id)) break; // (the kite scaffold is netted on both sides)
   if (d > DEEPEST.d) DEEPEST = { d, from: c.v.id, x, z, y };
   if (d > CANYON.fall) fault(`off ${c.v.id} ${c.v.name} one falls ${d} m at ${x}, ${z}`);
-  if (d > 3) { const on = here.filter((n) => Math.abs(n.y - (y - d)) < 1.6).sort((a, b) => b.y - a.y)[0]; if (on) { const l = FALLS.get(on.v) ?? FALLS.set(on.v, []).get(on.v); l.push([c.v.id, d, on]); } else fault(`off ${c.v.id} ${c.v.name} one falls ${d} m at ${x}, ${z} on to nothing one can walk on`); }
+  if (d > 3) { const on = here.filter((n) => Math.abs(n.y - (y - d)) < 1.6).sort((a, b) => b.y - a.y)[0]; if (on) {
+      const { x0, x1, z0, z1 } = c.v.rect;
+      const exact = c.v.floor(Math.max(x0, Math.min(x, x1)), Math.max(z0, Math.min(z, z1))) - on.y;
+      if (exact > CANYON.fall + 1e-6) fault(`off ${c.v.id} the unrounded drop is ${exact.toFixed(3)} m at ${x}, ${z}`);
+      const l = FALLS.get(on.v) ?? FALLS.set(on.v, []).get(on.v); l.push([c.v.id, d, on]); } else fault(`off ${c.v.id} ${c.v.name} one falls ${d} m at ${x}, ${z} on to nothing one can walk on`); }
 }
 
 // ---------------------------------------------------------------- the train
+const railFoot = new Set();
 const length = RAIL.line.slice(1).map((p, i) => Math.hypot(p[0] - RAIL.line[i][0], p[1] - RAIL.line[i][1], p[2] - RAIL.line[i][2]));
 const alongRail = (x, z) => { let s = 0; for (let i = 0; i < length.length; i++) { const [a, b] = [RAIL.line[i], RAIL.line[i + 1]], l = Math.hypot(b[0] - a[0], b[2] - a[2]), t = ((x - a[0]) * (b[0] - a[0]) + (z - a[2]) * (b[2] - a[2])) / l; if (t >= -0.1 && t <= l + 0.1 && Math.hypot(a[0] + ((b[0] - a[0]) * t) / l - x, a[2] + ((b[2] - a[2]) * t) / l - z) < 0.2) return s + (t / l) * length[i]; s += length[i]; } throw new Error(`no such stop ${x}, ${z}`); };
 export const RIDES = RAIL.stops.slice(1).map(([name, x, z], i) => { const [was, px, pz] = RAIL.stops[i], d = alongRail(x, z) - alongRail(px, pz), t = d / RAIL.speed + RAIL.speed / RAIL.accel; if (t > 15) fault(`the train takes ${t.toFixed(0)} s from ${was} to ${name}`); return { from: was, to: name, d, t }; });
@@ -169,23 +176,68 @@ RAIL.line.slice(1).forEach((p, i) => { const g = Math.abs(p[1] - RAIL.line[i][1]
 for (let i = 0; i < length.length; i++) for (let t = 0; t < length[i]; t += 1) {
   const [a, b] = [RAIL.line[i], RAIL.line[i + 1]], k = t / length[i], x = a[0] + (b[0] - a[0]) * k, y = a[1] + (b[1] - a[1]) * k, z = a[2] + (b[2] - a[2]) * k;
   for (const ox of [-1.4, 0, 1.4]) for (const oz of [-1.4, 0, 1.4]) { const cx = Math.floor(x + ox) + 0.5, cz = Math.floor(z + oz) + 0.5; for (const o of overAt(cx, cz)) { if (o.v.stop) continue; if (o.y < y + 3.2 && o.y > y - 1.2) fault(`the train runs through ${o.v.id} ${o.v.name}`); else if (o.y <= y - 1.2 && y - 1.2 - o.y < 3.4) fault(`${o.v.id} ${o.v.name} has ${(y - 1.2 - o.y).toFixed(1)} m under the rail`); } }
-  for (let h = -1; h < 4; h++) for (const ox of [-1.4, 0, 1.4]) for (const oz of [-1.4, 0, 1.4]) set(x + ox, y + h, z + oz, h < 0 ? 1 : 0);
+  for (let h = -1; h < 4; h++) for (const ox of [-1.4, 0, 1.4]) for (const oz of [-1.4, 0, 1.4]) {
+    set(x + ox, y + h, z + oz, h < 0 ? 1 : 0);
+    if (h < 0) railFoot.add(at(x + ox, y + h, z + oz));
+  }
 }
 
 // ---------------------------------------------------------------- the sun's cuts: a shaft from its patch up along the sun's line to the sky
 const beam = (x, y, z, f) => { for (let t = 0; y + t * SUN[1] < SKY; t += 0.5) if (f(x + t * SUN[0], y + t * SUN[1], z + t * SUN[2]) === false) return false; return true; };
+// Intersect the actual floor samples, independent of whether an earlier
+// shaft has already opened the corresponding solid voxel.
+const meshes = new Map();
+function sunBlockers(v, cx, cz, lx, lz, grating) {
+  const through = new Set(), y = v.floor(cx, cz);
+  for (let x = cx - lx / 2 + 0.25; x < cx + lx / 2; x += 0.5) {
+    for (let z = cz - lz / 2 + 0.25; z < cz + lz / 2; z += 0.5) {
+      beam(x, y + 0.3, z, (bx, by, bz) => {
+        if (railFoot.has(at(bx, by, bz))) through.add('rail');
+        for (const o of overAt(Math.floor(bx) + 0.5, Math.floor(bz) + 0.5)) {
+          if (o.v === v || by >= o.y || by <= o.y - 1.5) continue;
+          through.add(o.v.id);
+          if (o.v.id === grating) {
+            if (!meshes.has(grating)) meshes.set(grating, new Set());
+            meshes.get(grating).add(o);
+          }
+        }
+      });
+    }
+  }
+  return through;
+}
 export const CUTS = [];
 for (const v of [...LEGS, ...ROOMS]) for (const c of v.cuts ?? []) {
   let cx, cz, lx, lz;
   if (v.along) { const [t, right, long, wide] = c, sx = v.along === 'x' ? v.sign : 0, sz = v.along === 'z' ? v.sign : 0; cx = v.a[0] + sx * t - sz * right; cz = v.a[2] + sz * t + sx * right; [lx, lz] = v.along === 'x' ? [long, wide] : [wide, long]; } else [cx, cz, lx, lz] = c;
-  const y = v.floor(cx, cz), through = new Map(); let dug = 0;
+  const y = v.floor(cx, cz), through = sunBlockers(v, cx, cz, lx, lz, c[4]); let dug = 0;
   for (let x = cx - lx / 2 + 0.25; x < cx + lx / 2; x += 0.5) for (let z = cz - lz / 2 + 0.25; z < cz + lz / 2; z += 0.5) beam(x, y + 0.3, z, (bx, by, bz) => {
-    const i = at(bx, by, bz); if (i >= 0 && solid[i]) { for (const o of overAt(Math.floor(bx) + 0.5, Math.floor(bz) + 0.5)) if (o.v !== v && by < o.y && by > o.y - 1.5) through.set(o.v.id, (through.get(o.v.id) ?? 0) + 0.125); solid[i] = 0; dug++; }
+    const i = at(bx, by, bz); if (i >= 0 && solid[i]) { solid[i] = 0; dug++; }
   });
-  const names = [...through].map(([k]) => k), grate = c[4] ?? null;
-  for (const k of names) if (k !== grate && !byId.get(k).roof) fault(`the sun for ${v.id} ${v.name} at ${cx.toFixed(0)}, ${cz.toFixed(0)} goes through the floor of ${k} ${byId.get(k).name}`); else if (k !== grate) fault(`the sun for ${v.id} goes through the roof walk ${k}`);
+  const names = [...through], grate = c[4] ?? null;
+  if (grate && !through.has(grate)) fault(`unnecessary grating for ${v.id} through ${grate}`);
+  if (cx - lx / 2 < v.rect.x0 || cx + lx / 2 > v.rect.x1 || cz - lz / 2 < v.rect.z0 || cz + lz / 2 > v.rect.z1)
+    fault(`sun patch outside ${v.id} at ${cx}, ${cz}`);
+  for (const k of names) if (k === 'rail') fault(`the sun for ${v.id} cuts the railway`); else if (k !== grate && !byId.get(k).roof) fault(`the sun for ${v.id} ${v.name} at ${cx.toFixed(0)}, ${cz.toFixed(0)} goes through the floor of ${k} ${byId.get(k).name}`); else if (k !== grate) fault(`the sun for ${v.id} goes through the roof walk ${k}`);
   CUTS.push({ grate, v, cx, y, cz, lx, lz, dug, through: names, from: [cx + (45 - y) / SUN[1] * SUN[0], cz + (45 - y) / SUN[1] * SUN[2]] });
 }
+// Count real grilles in the slab. The adjoining Laundry and Noodle Court
+// patches share a single continuous grating across the Car Shed floor.
+export const GRATES = [];
+for (const [floor, remaining] of meshes) {
+  while (remaining.size) {
+    const connected = new Set([remaining.values().next().value]);
+    for (const p of connected) {
+      remaining.delete(p);
+      for (const [dx, dz] of steps.slice(0, 4)) for (const n of overAt(p.x + dx, p.z + dz))
+        if (remaining.has(n)) connected.add(n);
+    }
+    const xx = [...connected].map((p) => p.x), zz = [...connected].map((p) => p.z);
+    const x0 = Math.min(...xx), x1 = Math.max(...xx), z0 = Math.min(...zz), z1 = Math.max(...zz);
+    GRATES.push({ floor, at: [(x0 + x1) / 2, byId.get(floor).y ?? byId.get(floor).a[1], (z0 + z1) / 2], size: [x1 - x0 + 1, z1 - z0 + 1] });
+  }
+}
+if (GRATES.length > 3) fault(`${GRATES.length} grates exceed the allowance of three`);
 export const LIT = (x, y, z) => beam(x, y, z, (a, b, c) => !isSolid(a, b, c));
 for (const v of [...LEGS, ...ROOMS]) { let n = 0, lit = 0; each(v.rect, (x, z) => { n++; if (LIT(x, v.floor(x, z) + 1.1, z)) lit++; }); v.lit = lit / n; }
 
@@ -220,7 +272,11 @@ function ascent(v, p) {
 }
 export const LANDINGS = [...FALLS].map(([v, l]) => {
   l.sort((a, b) => b[1] - a[1]);
-  const returns = Array.from(new Set(l.map((q) => q[2])), (p) => ascent(v, p));
+  const returns = Array.from(new Set(l.map((q) => q[2])), (p) => {
+    const r = ascent(v, p);
+    p.ascent = r.up?.id;
+    return r;
+  });
   return { v, deep: l[0][1], from: [...new Set(l.map((q) => q[0]))], samples: l.length, cells: returns.length, ...returns[0] };
 });
 
@@ -232,9 +288,21 @@ for (const [paint, id, p, q] of SHOTS) {
   if (hid) fault(`${paint}: what it looks at is hidden at ${hid}`); if (back) fault(`${paint}: no room for the camera, ${back}`);
 }
 for (const v of LEGS) if (!SHOTS.some(([paint]) => v.paint.split(/[ ,]/)[0] === paint)) fault(`${v.id} names no painting`);
-// `--sun=V1,V3`: where a patch of 4 x 3 m could fall on these, and through which other floors it would come
+// Search using the same 4 m minimum and floor tests as the check.
 const wanted = process.argv.find((a) => a.startsWith('--sun='))?.slice(6).split(',') ?? [];
-for (const id of wanted) { const v = byId.get(id), got = []; for (let cx = v.rect.x0 + 2; cx <= v.rect.x1 - 2; cx++) for (let cz = v.rect.z0 + 2; cz <= v.rect.z1 - 2; cz++) { const thr = new Set(); for (const ox of [-2, 0, 2]) for (const oz of [-1.5, 0, 1.5]) beam(cx + ox, v.floor(cx, cz) + 0.3, cz + oz, (bx, by, bz) => { if (isSolid(bx, by, bz)) for (const o of overAt(Math.floor(bx) + 0.5, Math.floor(bz) + 0.5)) if (o.v !== v && by < o.y && by > o.y - 1.5) thr.add(o.v.id); }); got.push([thr.size, cx, cz, [...thr].join('+')]); } got.sort((a, b) => a[0] - b[0]); console.log(id, got.slice(0, 400).filter((g, i) => i % Math.ceil(Math.max(1, got.filter((h) => h[0] === got[0][0]).length / 14)) === 0).slice(0, 18).map((g) => g.slice(1).join(' ')).join(' | ')); }
+for (const id of wanted) {
+  const v = byId.get(id), options = new Map();
+  for (let x = v.rect.x0 + 2; x <= v.rect.x1 - 2; x++) for (let z = v.rect.z0 + 2; z <= v.rect.z1 - 2; z++) {
+    const key = [...sunBlockers(v, x, z, 4, 4)].sort().join('+') || 'clear';
+    if (!options.has(key)) options.set(key, []);
+    options.get(key).push([x, z]);
+  }
+  console.log(id);
+  for (const [key, pts] of [...options].sort((a, b) => a[0].split('+').length - b[0].split('+').length)) {
+    if (key.includes('+')) continue;
+    console.log(`  ${key} (${pts.length}): ${pts.filter((_, i) => i % Math.ceil(pts.length / 18) === 0).join(' | ')}`);
+  }
+}
 
 // ---------------------------------------------------------------- missions, laps and minutes
 export const RUN = 5.2; // m/s: a run of 6.3 with its corners and looks
@@ -278,7 +346,11 @@ const across = (a, b) => a[0] < b[1] && b[0] < a[1] && a[2] < b[3] && b[2] < a[3
 others.forEach((a, i) => { const w = inCity(a.box); if (w[0] < -250 || w[1] > 250 || w[2] < 0 || w[3] > 500 || w[4] < -250 || w[5] > 250) fault(`${a.name} leaves the city`); if (across(a.box, hull)) { if (!ALL.every((v) => !across(a.box, [v.rect.x0 - 1, v.rect.x1 + 1, START + v.mid[1] - 12, START + v.mid[1] + v.h, v.rect.z0 - 1, v.rect.z1 + 1]) || v.id === 'P1' || /^[pq]/.test(v.id))) fault(`${a.name} stands in the slice`); } for (const b of others.slice(i + 1)) if (across(a.box, b.box)) fault(`${a.name} and ${b.name} overlap`); });
 for (const c of CITY) { const is = c.side === 'start' ? Math.abs(c.middle - START) <= 8 : c.side === 'above' ? c.middle > START : c.middle < START; if (!is) fault(`${c.name} is said to be ${c.side} and has its middle at ${c.middle.toFixed(0)} m`); }
 export const SIDES = ['above', 'start', 'below'].map((side) => { const l = CITY.filter((c) => c.side === side), sum = (f) => l.reduce((n, c) => n + f(c), 0); return { side, places: l.length, hubs: l.filter((c) => c.kind === 'hub').length, ground: sum((c) => c.ground), camps: sum((c) => c.camps), high: sum((c) => c.box[3] - c.box[2]) }; });
-for (const k of ['places', 'ground', 'camps']) if (SIDES[0][k] < MARGIN * SIDES[2][k]) fault(`above has ${SIDES[0][k]} ${k} and below ${SIDES[2][k]}: under ${MARGIN * 100}%`);
+for (const k of ['places', 'ground', 'camps']) if (Math.min(SIDES[0][k], SIDES[2][k]) < MARGIN * Math.max(SIDES[0][k], SIDES[2][k])) fault(`above has ${SIDES[0][k]} ${k} and below ${SIDES[2][k]}: under ${MARGIN * 100}%`);
+for (const [i, side] of SIDES.entries()) {
+  if (side.places !== [14, 3, 14][i] || side.hubs !== [7, 2, 7][i] || side.camps !== 3 * side.places)
+    fault(`reservation count changed for ${side.side}`);
+}
 export const LINKS = JOINS.map(([a, b, how]) => {
   const A = city.get(a), B = city.get(b); if (!A || !B) throw new Error(`no such place: ${a}, ${b}`);
   const near1 = (p, q, r, s) => (q < r ? [q, r] : s < p ? [p, s] : [(Math.max(p, r) + Math.min(q, s)) / 2, (Math.max(p, r) + Math.min(q, s)) / 2]), [ax, bx] = near1(A.box[0], A.box[1], B.box[0], B.box[1]), [ay, by] = near1(A.box[2], A.box[3], B.box[2], B.box[3]), [az, bz] = near1(A.box[4], A.box[5], B.box[4], B.box[5]), long = Math.hypot(bx - ax, by - ay, bz - az);
@@ -306,6 +378,27 @@ export const SHAFTS = CUTS.map((c) => ({ c, through: others.filter((o) => o.side
 export const UP = LOOK_UP.map(([id, x, y, z]) => { let sky = 0; const hit = {}; const n = 4000; for (let i = 0; i < n; i++) { const up = (i + 0.5) / n, flat = Math.sqrt(1 - up * up), a = i * 2.399963229728653, d = [Math.cos(a) * flat, up, Math.sin(a) * flat]; if (up < 0.35) continue; let free = true; for (let t = 1; y + 1.6 + d[1] * t < Y1; t += 0.6) if (isSolid(x + d[0] * t, y + 1.6 + d[1] * t, z + d[2] * t)) { free = false; break; } if (!free) continue; sky++; let best = null, bt = Infinity; for (const c of others) if (c.side === 'above') { const t = (c.box[2] - START - y - 1.6) / d[1], px = x + d[0] * t, pz = z + d[2] * t; if (t > 0 && t < bt && px > c.box[0] && px < c.box[1] && pz > c.box[4] && pz < c.box[5] && !open.get(c.id).has(`${Math.floor(px / 2)},${Math.floor(pz / 2)}`)) { best = c; bt = t; } } if (best) hit[best.name] = (hit[best.name] ?? 0) + 1; } const all = Object.values(hit).reduce((a, b) => a + b, 0); if (!sky || !all) fault(`from ${id} one sees nothing of the upper city`); return { id, sky: sky / (n * 0.65), city: all / (sky || 1), names: Object.entries(hit).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => k) }; });
 
 // ---------------------------------------------------------------- said
+export const GEOMETRY = { edges: makeEdges({ FALLS, isSolid }), mass: makeMass({ ALL, CUTS, SUN }), grates: GRATES };
+const occupied = new Uint16Array(10000);
+for (const { min, max } of GEOMETRY.mass) {
+  const [x, y, z] = min, [X, Y, Z] = max;
+  if (x + OFF[0] < -250 || X + OFF[0] > 250 || y < -START || Y > 500 - START || z + OFF[1] < -250 || Z + OFF[1] > 250)
+    fault(`mass outside the cube at ${min}`);
+  for (const v of ALL) {
+    if (x >= v.rect.x1 || X <= v.rect.x0 || z >= v.rect.z1 || Z <= v.rect.z0) continue;
+    const bottom = v.at ? v.y : Math.min(v.a[1], v.b[1]), top = v.at ? v.y : Math.max(v.a[1], v.b[1]);
+    if (y < top + v.h && Y > bottom) fault(`mass at ${min} intersects ${v.id}`);
+  }
+  for (let i = x; i < X; i += 5) for (let j = z; j < Z; j += 5)
+    occupied[((i + OFF[0] + 250) / 5) * 100 + (j + OFF[1] + 250) / 5] += Y - y;
+}
+if (occupied.includes(0)) fault('a full-height open column crosses the city');
+for (const e of GEOMETRY.edges) {
+  if (!e.landing) continue;
+  if (!e.open || !e.at || !e.up || !byId.has(e.up)) fault(`unusable landing at ${e.floor} ${e.side}`);
+  if (Math.max(e.from[1], e.to[1]) - e.at[1] > CANYON.fall + 0.001) fault(`overlong drop at ${e.floor} ${e.side}`);
+}
+
 if (process.argv[1]?.endsWith('stack-plan.check.mjs')) {
   const f0 = (n) => n.toFixed(0), pad = (s, n) => String(s).padEnd(n).slice(0, n);
   console.log(`${LEGS.length} legs, ${ROOMS.length} rooms, ${WAYS.length} ways; ${faults.length} faults`);
@@ -330,10 +423,59 @@ if (process.argv[1]?.endsWith('stack-plan.check.mjs')) {
   console.log('\nlooking up: share of the sky (over 20 degrees) that is open, and how much of that is upper city'); for (const u of UP) console.log('  ' + pad(byId.get(u.id).name, 22) + pad(f0(u.sky * 100) + '%', 6) + pad(f0(u.city * 100) + '%', 6) + u.names.join(', '));
   console.log('\npurse of triangles, thousands: people, street, the next leg, far, mirror, all'); for (const t of PURSE) console.log('  ' + pad(`${t.id} ${t.name}`, 28) + [t.people, t.street, t.next, t.far, t.mirror, t.all].map((n) => pad(f0(n), 6)).join(''));
   console.log('\nminutes: the story, the rest once, a board of four contracts, an evening'); for (const t of PLAY) console.log('  ' + pad(t.place, 10) + [t.story, t.once, t.board, t.evening].map((n) => pad((n / 60).toFixed(0), 6)).join(''));
-  // the same numbers in city-plan.json, under `stack`: the 31 places, for whoever reads that file (the present game reads the rest of it)
-  const file = new URL('./city-plan.json', import.meta.url), plan = JSON.parse(readFileSync(file, 'utf8')), r1 = (n) => Math.round(n * 10) / 10;
-  const stack = { readme: 'The whole city as 31 places, made from stack-plan.data.mjs by `node docs/v2/stack-plan.check.mjs --write`. Never edit here. Boxes are in the frame of the stack: x points to bearing 65, z to bearing 155, y 250 is the floor of Dragon Gate Square. `districts` above is the old layout, which the game stands on until the new one is picked.', start: START, margin: MARGIN, frame: { xBearing: FRAME.xBearing, zBearing: FRAME.zBearing }, offset: OFF, sum: SIDES, places: CITY.map((c) => ({ ...c, at: inCity(c.box) })).map((c) => ({ id: c.id, name: c.name, zh: c.zh, kind: c.kind, part: c.side, levels: c.levels, box: { min: [r1(c.at[0]), r1(c.at[2]), r1(c.at[4])], size: [r1(c.box[1] - c.box[0]), r1(c.box[3] - c.box[2]), r1(c.box[5] - c.box[4])] }, middle: r1(c.middle), camps: c.camps, landmark: c.landmark })), pockets: POCKETS.map(([name, level, place, b, way]) => [name, level, place, inCity(b), way]).map(([name, level, place, b, way]) => ({ name, level, place, box: { min: [b[0], b[2], b[4]], size: [b[1] - b[0], b[3] - b[2], b[5] - b[4]] }, way })), links: LINKS.map((l) => ({ a: l.a, b: l.b, how: l.how, len: Math.round(l.long) })), courts: COURTS.map(([name, place, x0, x1, y0, y1, z0, z1]) => ({ name, place, box: { min: [x0, y0, z0], size: [x1 - x0, y1 - y0, z1 - z0] } })), sun: { readme: 'One slot for each patch of sun in the slice, in the slice’s own axes (y 0 is the Square’s floor): a straight shaft on the line of the sun. `patch` is its middle on the floor and `size` its size there in x and z; `mouth` is where it leaves the street into the mass, `sky` where it comes out of the city’s roofs at y 45. The walls one sees stay whole.', toSun: SUN.map((n) => Math.round(n * 1000) / 1000), bearing: FRAME.sunBearing, up: FRAME.sunUp, slots: SUNS }, slots: SLOTS.map((q) => ({ place: q.place, x: q.x.map((n) => n + OFF[0]), y: q.y, z: q.z.map((n) => n + OFF[1]) })) };
-  if (process.argv.includes('--write')) { plan.stack = stack; plan.gone = []; const show = (v, pad = '') => { const flat = JSON.stringify(v, null, 1).replace(/\n\s*/g, ' ').replace(/\[ /g, '[').replace(/ \]/g, ']'); if (typeof v !== 'object' || v === null || flat.length + pad.length <= 180) return flat; const inner = pad + '  '; return Array.isArray(v) ? `[\n${v.map((x) => inner + show(x, inner)).join(',\n')}\n${pad}]` : `{\n${Object.entries(v).map(([k, x]) => `${inner}${JSON.stringify(k)}: ${show(x, inner)}`).join(',\n')}\n${pad}}`; }; writeFileSync(file, show(plan) + '\n'); console.log('\ncity-plan.json: stack written'); }
-  else if (JSON.stringify(plan.stack) !== JSON.stringify(stack)) { console.log('\ncity-plan.json: its stack is stale; run with --write'); faults.push('stale'); }
+  const file = new URL('./city-plan.json', import.meta.url), data = readFileSync(file, 'utf8');
+  const mesh = new URL('./stack/geometry.json', import.meta.url);
+  const round = (n) => Math.round(n * 10) / 10;
+  const cityBox = ([a, b, c, d, e, f]) => ({ min: [a, c, e].map(round), size: [b - a, d - c, f - e].map(round) });
+  const stack = {
+    readme: '31 reservations from stack-plan.data.mjs. Rebuild with node docs/v2/stack-plan.check.mjs --write. City boxes use bearings 65 and 155 with the Square at 250 m. The separate districts field retains the earlier layout.',
+    start: START, margin: MARGIN, frame: { xBearing: FRAME.xBearing, zBearing: FRAME.zBearing }, offset: OFF, sum: SIDES,
+    slice: {
+      source: './stack-plan.slice.mjs', geometry: './stack/geometry.json', stages: STAGES,
+      canyon: CANYON, rail: SLICE.rail, deepest: DEEPEST,
+      floors: SLICE.floors.length, edges: GEOMETRY.edges.length, blocks: GEOMETRY.mass.length,
+      samples: LANDINGS.reduce((n, v) => n + v.samples, 0), cells: LANDINGS.reduce((n, v) => n + v.cells, 0),
+    },
+    places: CITY.map((c) => ({
+      id: c.id, name: c.name, zh: c.zh, kind: c.kind, part: c.side, levels: c.levels,
+      box: cityBox(inCity(c.box)), middle: round(c.middle), camps: c.camps, landmark: c.landmark,
+    })),
+    pockets: POCKETS.map(([name, level, place, b, way]) => ({ name, level, place, box: cityBox(inCity(b)), way })),
+    links: LINKS.map((l) => ({ a: l.a, b: l.b, how: l.how, len: Math.round(l.long) })),
+    courts: COURTS.map(([name, place, ...box]) => ({ name, place, box: cityBox(box) })),
+    sun: {
+      readme: 'Patch, mouth and sky use local metres relative to the Square. Continue each shaft past y 45 through the reserved upper city. The three gratings preserve walkable floors.',
+      toSun: SUN.map((n) => Math.round(n * 1000) / 1000), bearing: FRAME.sunBearing, up: FRAME.sunUp, slots: SUNS, grates: GRATES,
+    },
+    slots: SLOTS.map((q) => ({ place: q.place, x: q.x.map((n) => n + OFF[0]), y: q.y, z: q.z.map((n) => n + OFF[1]) })),
+  };
+  const compact = (v, pad = '') => {
+    const flat = JSON.stringify(v, null, 1).replace(/\n\s*/g, ' ').replace(/\[ /g, '[').replace(/ \]/g, ']');
+    if (typeof v !== 'object' || v === null || flat.length + pad.length <= 180) return flat;
+    const inner = pad + '  ';
+    const values = Array.isArray(v)
+      ? v.map((x) => inner + compact(x, inner))
+      : Object.entries(v).map(([k, x]) => `${inner}${JSON.stringify(k)}: ${compact(x, inner)}`);
+    const [l, r] = Array.isArray(v) ? '[]' : '{}';
+    return `${l}\n${values.join(',\n')}\n${pad}${r}`;
+  };
+  const baked = JSON.stringify(GEOMETRY) + '\n';
+  if (process.argv.includes('--write') && !faults.length) {
+    // Preserve every byte of the earlier plan. The stack is its final field.
+    const marker = '\n  "stack": ', i = data.lastIndexOf(marker);
+    if (i < 0 || Object.keys(JSON.parse(data)).at(-1) !== 'stack') throw new Error('expected stack as the last field');
+    writeFileSync(file, data.slice(0, i + marker.length) + compact(stack, '  ') + '\n}\n');
+    writeFileSync(mesh, baked);
+    console.log('Updated city-plan.json#stack and stack/geometry.json');
+  } else {
+    if (JSON.stringify(JSON.parse(data).stack) !== JSON.stringify(stack)) {
+      console.log('city-plan.json stack is stale. Run with --write');
+      fault('stale stack');
+    }
+    if (!existsSync(mesh) || readFileSync(mesh, 'utf8') !== baked) {
+      console.log('stack/geometry.json is stale. Run with --write');
+      fault('stale geometry');
+    }
+  }
   process.exitCode = faults.length ? 1 : 0;
 }
