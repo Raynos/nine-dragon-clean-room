@@ -2,10 +2,12 @@
 // Reproducible environment inspection in the actual game, not a traversal
 // or frame-rate run. Keep crowds and the spring arm; hold the story clock
 // and hazards so the same eye can turn six ways without starting a fight.
+// Compare lighting against an earlier survey with --replay=/tmp/turns/results-0.jsonl.
+// Replays hold the recorded lens, so only a fresh survey tests the spring arm.
 // PLAYWRIGHT_PATH=/path/to/playwright node v2/tools/turns.mjs --url=http://127.0.0.1:4173/ --out=/tmp/turns
 import { createRequire } from 'node:module';
-import { mkdirSync, appendFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { mkdirSync, appendFileSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { homedir } from 'node:os';
 import { SLICE } from '../../docs/v2/stack-plan.slice.mjs';
@@ -55,10 +57,22 @@ async function run(){
     target.searchParams.set(key,v);
   if(options.gl==='1')target.searchParams.set('gl','1');
   const out=options.out??join(homedir(),'.cache','nine-dragon-look','turns-'+tier);
+  if(options.replay && resolve(options.replay)===resolve(out,'results-'+start+'.jsonl'))
+    throw Error('Choose a separate --out directory to keep the original survey.');
   mkdirSync(out,{recursive:true});
   const selected=positions(seed);
+  const replay=options.replay ? new Map(readFileSync(options.replay,'utf8').trim().split('\n').map(line=>{
+    const entry=JSON.parse(line);
+    if(JSON.stringify(entry.site)!==JSON.stringify(selected[entry.i]) ||
+       entry.light.w!==viewport.width || entry.light.h!==viewport.height)
+      throw Error('Keep the original tier, seed and plan for lens playback: '+entry.tag);
+    return [entry.tag,entry];
+  })) : null;
+  const settle=Number(options.settle??36);
+  if(!Number.isInteger(settle)||settle<1||settle>600) throw Error('Expected --settle=1..600 rendered frames');
   writeFileSync(join(out,'plan.json'),JSON.stringify({url:target.toString(),seed,tier,viewport,
-    fixture:'Stationary site inspection with the hero and crowds visible. Quests, hazards, train motion and HUD held.',selected},null,2));
+    fixture:'Stationary site inspection with the hero and crowds visible. Quests, hazards, train motion and HUD held.',
+    replay:replay?{source:options.replay,settle}:null,selected},null,2));
   const log=join(out,'results-'+start+'.jsonl');
   writeFileSync(log,'');
   const browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-unsafe-webgpu','--disable-background-timer-throttling']});
@@ -78,14 +92,24 @@ async function run(){
     await page.goto(target.toString(),{waitUntil:'domcontentloaded',timeout:60000});
     await page.waitForFunction(()=>window.__city?.play?.game?.time>.4,null,{timeout:120000});
     await page.addStyleTag({content:'#game, #touch, #tag { display: none !important }'});
-    await page.evaluate(()=>{
+    await page.evaluate(fixed=>{
       const w=window.__city;
       // Keep the stream's physics step while the story and train stand still.
       // A prefetched cell may already count as ready on the next teleport.
       // Without stepping, the spring arm cannot query its new walls or floor.
       w.play.tick=()=>{w.rides.still();w.place.phys.step();};
       w.play.game.turned=0;
-    });
+      if(fixed){
+        const liveLens=w.play.eye.bind(w.play);
+        w.play.eye=(...args)=>{
+          const natural=liveLens(...args),survey=w.survey;
+          if(!survey)return natural;
+          survey.frames++;
+          const {eye,look,fov,shown}=survey.view;
+          return w.play.seen={...natural,eye:{...eye},look:{...look},fov,roll:0,heroShown:shown};
+        };
+      }
+    },!!replay);
     let count=0, misses=0, blocked=0;
     for(let i=start;i<Math.min(selected.length,end);i++){
       const site=selected[i];
@@ -109,17 +133,31 @@ async function run(){
       },null,{timeout:22000});
       for(let k=0;k<headings.length;k++){
         const heading=headings[k],tag=String(i).padStart(3,'0')+'-'+site.district+'-'+heading;
+        const source=replay?.get(tag);
+        if(replay&&!source)throw Error('No recorded camera at '+tag);
+        if(source&&Math.hypot(feet.x-source.feet.x,feet.y-source.feet.y,feet.z-source.feet.z)>.005)
+          throw Error('Footing changed since survey at '+tag);
         const yaw=-(site.heading+(k%4)*(k<4?90:0))*Math.PI/180;
         const pitch=(k===4?55:k===5?-58:-6)*Math.PI/180;
-        const view=await page.evaluate(async({yaw,pitch,k})=>{
+        const view=await page.evaluate(async({yaw,pitch,k,reference,settle})=>{
           const w=window.__city;
           w.cam.yaw=yaw;w.cam.pitch=pitch;
-          // Spring recovery takes longer when exiting a solid wall.
-          for(let f=0;f<(k===0?29:12);f++)await new Promise(requestAnimationFrame);
+          if(reference) {
+            w.survey={view:reference,frames:0};
+            // Count actual renders. A phone can present one for every other rAF.
+            const deadline=performance.now()+30000;
+            while(w.survey.frames<settle){
+              if(performance.now()>deadline)throw Error('Unable to render the recorded pose');
+              await new Promise(requestAnimationFrame);
+            }
+          } else {
+            // Spring recovery takes longer when exiting a solid wall.
+            for(let f=0;f<(k===0?29:12);f++)await new Promise(requestAnimationFrame);
+          }
           const scene=w.play.seen;
           return {eye:{...scene.eye},look:{yaw:scene.look.yaw,pitch:scene.look.pitch},fov:scene.fov,
-            arm:w.cam.arm,inside:w.place.phys.holds(.045,scene.eye),shown:scene.heroShown};
-        },{yaw,pitch,k});
+            arm:reference?.arm??w.cam.arm,inside:w.place.phys.holds(.045,scene.eye),shown:scene.heroShown};
+        },{yaw,pitch,k,reference:source?.view,settle});
         const frame=await page.screenshot({path:join(out,tag+'.png'),type:'png',timeout:25000});
         const light=grey(frame);
         if(!light.ok)misses++;
