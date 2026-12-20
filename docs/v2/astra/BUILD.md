@@ -14,7 +14,7 @@
 | [City megabuild](CITY-MEGABUILD.md) | 25% | A vertical section of all 31 districts with 25 planned crossings. Six districts have active quest content. | Keep levels 7–20 gated until Jake has played the slice. The other 25 districts need authored routes, inhabitants and encounters. |
 | [Graphics Maxx](GRAPHICS-MAXX.md) | 62% | Occupied shopfronts, train interiors, changing street light, rain and shelter, case contact, resident faces, and desktop and phone camera work. | Specialist art outside the Square, peak cost, motion under load, physical phone checks and a fresh independent visual review. |
 
-These are estimates of production work. The latest changes cover the parcel register, unfinished hunts, Flood Archive return runs, station camera and two shop interiors. The hard counts come from the build and its checks. Six of 31 districts are playable. No PS5 comparison, independent score or hardware pass is implied.
+These are estimates of production work. Recent changes include the route back from Gauge Yard, the camera under the market silk and the lighting cost of a street blackout. The hard counts come from the build and its checks. Six of 31 districts are playable. No PS5 comparison, independent score or hardware pass is implied.
 
 The story budget is about an hour with room to listen and look around. The [continuous controller run](PHYSICS.md) reached the end in 26 minutes 30 seconds of game time. It knew the route. Judge the length from a new player’s run before changing payouts, inserting fights or shortening conversations.
 
@@ -53,6 +53,10 @@ At Eighteen Steps, turn around behind the shoe counter. Look past the handwheel 
 At Gauge Yard, look up the Dry Channel. If you came through the stair, turn back to see how far the channel fell. The brass skirting drops six metres under Valve Bridge. The last flood left a level stain across the grilles. Follow it uphill until it meets the ground.
 
 ![The work lights, grilles and drainage channels on the way back up from Gauge Yard.](photos/channel.webp)
+
+The flock on the blue tiles marks the turn, 54 metres below the Square. Face the birds. Go left under the red pipes to Warm Row, or take the short stair on the right and double back along Pipe Gallery. Each flight climbs ten metres. [Trace both routes and compare the old wall](https://nine-dragon-field-notes.raynos.chatgpt.site/#herons).
+
+![Three white herons above the flood line and two arrows for the return stairs.](photos/herons.webp)
 
 The dial above the south gate reads the same pressure as Pipe Gate. Finish Borrowed Heat to open the grilles and unlock the diversion. During the fight at Ling’s copier, wait until two attackers cross the vents together. Open the diversion. Watch the dial fall, then count how long before you can do it again.
 
