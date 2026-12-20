@@ -1,0 +1,97 @@
+// The walked stack. Presentation, story, navigation and physics read the same
+// surfaces. Colliders are baked before shipping rather than sampling on a phone.
+import type { Vec } from '../core/hook';
+import { coveredRoadAt, STREET_ID } from '../look/street-plan';
+import { Build, type P3, type Span } from '../places/build';
+import type { Court, PlaceDef, Road } from '../places/types';
+import { HandCity } from './city';
+import {
+  DISTRICTS, FLOORS, ORDER, POINTS, SQUARE_Y, floorNear, legs, onFloor, point, role, streetName,
+  type District, type Floor,
+} from './atlas';
+
+export const STREET = coveredRoadAt(SQUARE_Y);
+const corner = (f: Floor, end: 0 | 1): P3 => f.axis === 'x' ? onFloor(f, end) : onFloor(f, 0.5, end);
+
+function lay(b: Build, f: Floor): void {
+  const [x0, x1, z0, z1] = f.floor, [y0, y1] = f.y;
+  const x: Span = [x0, x1], z: Span = [z0, z1];
+  if (y0 === y1) b.plate(f.roof ? 'slab' : 'floor', x, y0, z, 0.4);
+  else {
+    const along = f.axis === 'x' ? x : z, across = f.axis === 'x' ? z : x;
+    if (Math.abs(y1 - y0) / (along[1] - along[0]) < 0.19 || f.name.includes('Ramp')) {
+      b.ramp(f.axis, ...along, y0, y1, across, 0.4);
+    } else b.stair(f.axis, ...along, y0, y1, across, { rails: 'none' });
+  }
+}
+function roadsAndCourts(fs: Floor[]): { roads: Road[]; courts: Court[] } {
+  const roads: Road[] = [], courts: Court[] = [];
+  for (const f of fs) {
+    const [x0, x1, z0, z1] = f.floor, id = streetName(f);
+    const all = legs(f.id);
+    if (all[0] !== f) continue;
+    if (f.kind !== 'leg' && f.kind !== 'way' && f.y[0] === f.y[1]) {
+      courts.push({ id, name: f.name, y: f.y[0], poly: [[x0, z0], [x1, z0], [x1, z1], [x0, z1]] });
+    } else {
+      const sorted = [...all].sort((a, b) => a.floor[f.axis === 'x' ? 0 : 2] - b.floor[f.axis === 'x' ? 0 : 2]);
+      const path = [corner(sorted[0], 0), ...sorted.map((s) => corner(s, 1))];
+      roads.push({ id, name: f.name, path, wide: f.axis === 'x' ? z1 - z0 : x1 - x0 });
+    }
+  }
+  return { roads, courts };
+}
+function bounds(floors: Floor[]): PlaceDef['box'] {
+  // Integral boundaries also make the half-metre navigation grid stable across edits.
+  const x0 = Math.floor(Math.min(...floors.map((s) => s.floor[0]))), x1 = Math.ceil(Math.max(...floors.map((s) => s.floor[1])));
+  const z0 = Math.floor(Math.min(...floors.map((s) => s.floor[2]))), z1 = Math.ceil(Math.max(...floors.map((s) => s.floor[3])));
+  return {
+    min: [x0, Math.floor(Math.min(...floors.flatMap((s) => s.y))) - 1, z0],
+    max: [x1, Math.ceil(Math.max(...floors.map((s) => Math.max(...s.y) + s.h))), z1],
+  };
+}
+function definition(district: District): PlaceDef {
+  const { id, name, zh, first } = DISTRICTS[district], fs = FLOORS.filter((s) => s.district === district);
+  const spots: Record<string, P3> = {};
+  for (const a of POINTS) if (a.district === district) spots[role(a)] = a.at;
+  const at = district === 'square' ? point('spawn').at : onFloor(legs(first)[0]);
+  spots[id + ':way-in'] = at;
+  const build = (): Build => {
+    const b = new Build();
+    for (const f of fs) lay(b, f);
+    if (district === 'square') {
+      // The street kit is drawn separately. Only collisions and anchors belong here.
+      for (const box of STREET.boxes) b.parts.push({ ...box, ghost: true });
+      b.anchors.push(...STREET.anchors);
+    }
+    return b;
+  };
+  return { id, name, zh, box: bounds(fs), build, spawn: { at, yaw: 90 }, spots, ...roadsAndCourts(fs) };
+}
+export class StackCity extends HandCity {
+  readonly stack = true;
+  constructor() { super(ORDER.map(definition)); }
+  override streetAt(p: Vec): string | null {
+    const f = floorNear(p, 2.5);
+    return f ? streetName(f) : super.streetAt(p);
+  }
+  override at(p: Vec): PlaceDef | null {
+    const f = floorNear(p);
+    return f ? this.places[ORDER.indexOf(f.district)] : null;
+  }
+  override nameOf(w: string): string | null {
+    const a = POINTS.find((p) => role(p) === w);
+    return a?.name ?? super.nameOf(w);
+  }
+  /** Separate the street so the modelling kit sees one floor. */
+  drawBuilds() {
+    const road = new Build();
+    lay(road, legs('S1')[0]);
+    return [
+      { id: STREET_ID, parts: road.parts, walls: road.walls, marks: road.marks },
+      ...Array.from(this.builds, ([id, b]) => ({
+        id, parts: id === DISTRICTS.square.id ? b.parts.slice(1) : b.parts,
+        walls: b.walls, marks: b.marks,
+      })),
+    ];
+  }
+}
