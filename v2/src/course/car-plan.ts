@@ -6,19 +6,19 @@ import type { Vec } from '../core/hook';
 export const HALF = { x: 1.5, z: 4.5 } as const, WALL = 0.1;
 /** waist, the windows' heads, the ceiling */
 export const WAIST = 1.1, HEAD = 2.6, CEILING = 2.75;
-/** from the middle of one car to the middle of the next; the cars of the train, first to last, and which end of each the driver's cab is at */
-export const PITCH = 9.6;
+/** from the middle of a car to its coupling, and to the middle of the next; the cars of the train, first to last, and which end of each the driver's cab is at */
+export const COUPLING = 4.8, PITCH = 2 * COUPLING;
 export const CARS: readonly { cab: 1 | -1 | 0 }[] = [{ cab: 1 }, { cab: 0 }, { cab: -1 }];
 /** one in the middle of each side (0 at +x, 1 at -x): half its width, its height; its two leaves slide apart along the outside in so long (s) */
 export const DOOR = { half: 1, high: 2.1, slide: 0.8 } as const;
 /** where two cars meet: a round plate about the coupling, half of a canvas drum on each car, and the way through the end wall */
-export const COUPLING = 4.8, PLATE = 0.75, DRUM = 0.78, PORTAL = { clear: 0.55, wall: 0.7, high: 2.1 } as const;
+export const PLATE = 0.75, DRUM = 0.78, PORTAL = { clear: 0.55, wall: 0.7, high: 2.1 } as const;
 /** the driver's end of an end car: the partition, the seat; and how far the nose goes on outside */
 export const CAB = { from: 3.4, to: 4.5, seat: [0, 3.85], nose: 4.95 } as const;
 /** the window posts, along the side */
 export const POSTS_AT = [1.05, 2.75, 4.45] as const;
 /** a bench along the side: from its inner edge to its back, the seat's height, the back's, and the draught board at its door end with the post on it */
-export const BENCH = { in: 1, out: 1.4, from: 1.45, to: 4.2, beforeCab: 3.2, seat: 0.45, back: 0.95, board: [1.3, 1.36], boardOut: 1.45, pitch: 0.55, first: 1.75 } as const;
+export const BENCH = { in: 1, out: 1.4, from: 1.45, to: 4.2, beforeCab: CAB.from - 0.2, seat: 0.45, back: 0.95, board: [1.3, 1.36], boardOut: 1.45, pitch: 0.55, first: 1.75 } as const;
 export const POST = { x: 1, z: 1.33, thick: 0.06 } as const;
 /** straps hang from a rail over each row of knees: the rail, where along it, and the middle of a hanging ring */
 export const STRAPS = { x: 0.62, y: 2, from: 1.3, to: 4.3, beforeCab: 3.3, at: [1.7, 2.4, 3.1, 3.8], ring: 1.66, r: 0.07 } as const;

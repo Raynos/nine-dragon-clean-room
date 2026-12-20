@@ -33,6 +33,10 @@ export interface CarShape {
   boxes: BoxCol[]; doors: BoxCol[]; hx: number; hz: number;
   /** A roof to stand on. It is there only for a hero who is over it: whoever rides inside has the car as it is without one */
   lid?: BoxCol;
+  /** what only one car of the train has (its ends, a cab), car by car */
+  own?: readonly (readonly BoxCol[])[];
+  /** how long its doors take to slide open or shut (s). None: at once */
+  slide?: number;
 }
 export interface RideSpec {
   id: string;
@@ -115,6 +119,8 @@ export class Ride {
   readonly shut = new Set<string>();
   /** car doors and landing gates, as they are now */
   readonly doorOpen: boolean[][];
+  /** ... how far each car door has slid, 0 shut to 1 open. One may walk through from half way on */
+  readonly doorAt: number[][];
   readonly gateOpen: boolean[];
   /** the lids that are solid now */
   readonly lidOn: boolean[];
@@ -129,7 +135,9 @@ export class Ride {
   /** it waits: someone is in its way */
   held = 0;
   private readonly stopS: number[];
-  private readonly boxes: { b: BoxCol; shape: RAPIER.Cuboid; door: number }[];
+  /** car by car: what they share, the doors, the lid, and then their own */
+  private readonly boxes: { b: BoxCol; shape: RAPIER.Cuboid; door: number; r: number }[][];
+  private readonly lidAt: number;
   private readonly gateBodies: RAPIER.RigidBody[];
   private readonly vmax: number;
   private readonly accel: number;
@@ -152,17 +160,20 @@ export class Ride {
       if (n.off > 0.05) throw new Error(`ride ${spec.id}: stop ${st.id} is ${n.off.toFixed(2)} m off its track`);
       return n.s;
     });
-    this.boxes = [...spec.car.boxes.map((b) => ({ b, door: -1 })), ...spec.car.doors.map((b, door) => ({ b, door })), ...(spec.car.lid ? [{ b: spec.car.lid, door: LID }] : [])]
-      .map((x) => ({ ...x, shape: new RAPIER.Cuboid(x.b.hx, x.b.hy, x.b.hz) }));
+    this.lidAt = spec.car.boxes.length + spec.car.doors.length;
+    this.boxes = Array.from({ length: spec.cars ?? 1 }, (_, i) => [
+      ...spec.car.boxes.map((b) => ({ b, door: -1 })), ...spec.car.doors.map((b, door) => ({ b, door })), ...(spec.car.lid ? [{ b: spec.car.lid, door: LID }] : []), ...(spec.car.own?.[i] ?? []).map((b) => ({ b, door: -1 })),
+    ].map((x) => ({ ...x, shape: new RAPIER.Cuboid(x.b.hx, x.b.hy, x.b.hz), r: Math.hypot(x.b.hx, x.b.hy, x.b.hz) })));
     this.s = this.stopS[start];
     this.at = start;
     for (let i = 0; i < (spec.cars ?? 1); i++) {
       const pose = this.poseOf(i, this.s);
-      this.cars.push({ body: phys.platform(this.boxes.map((x) => x.b)), pose, prev: pose });
+      this.cars.push({ body: phys.platform(this.boxes[i].map((x) => x.b)), pose, prev: pose });
     }
     this.doorOpen = this.cars.map(() => spec.car.doors.map(() => false));
+    this.doorAt = this.cars.map(() => spec.car.doors.map(() => 0));
     this.lidOn = this.cars.map(() => false);
-    if (spec.car.lid) for (const c of this.cars) c.body.collider(this.boxes.length - 1).setEnabled(false);
+    if (spec.car.lid) for (const c of this.cars) c.body.collider(this.lidAt).setEnabled(false);
     this.gateBodies = spec.stops.map((st) => phys.addStatic(st.gates ?? []));
     this.gateOpen = spec.stops.map(() => false);
     for (const st of spec.stops) if (!st.street) this.reached.add(st.id);
@@ -270,7 +281,7 @@ export class Ride {
     const top = lid.y + lid.hy;
     this.cars.forEach((c, i) => {
       const y = near ? toCar(c.pose, h.pos).y : -1, on = y > (this.lidOn[i] ? top - 0.4 : top - 0.01);
-      if (on !== this.lidOn[i]) { this.lidOn[i] = on; c.body.collider(this.boxes.length - 1).setEnabled(on); }
+      if (on !== this.lidOn[i]) { this.lidOn[i] = on; c.body.collider(this.lidAt).setEnabled(on); }
     });
   }
   private think(h: Mover): void {
@@ -287,8 +298,8 @@ export class Ride {
         if (h.grounded) this.to = this.callFrom(h.pos);
       }
     }
-    // a lift goes with its doors shut; a train keeps time, and a door that someone stands in shuts later
-    if (this.to !== null && (this.spec.kind === 'rail' || this.allShut())) { this.at = null; this.v = 0; }
+    // it goes with its doors shut, as a machine does; only a car whose doors take no time keeps to the clock, and one that someone stands in shuts later
+    if (this.to !== null && ((this.spec.kind === 'rail' && !this.spec.car.slide) || this.allShut())) { this.at = null; this.v = 0; }
   }
   /** is the hero on the platform it stands at? */
   private waits(p: Vec): boolean { const { at } = this.spec.stops[this.at!]; return Math.abs(p.y - at.y) < 2 && Math.hypot(p.x - at.x, p.z - at.z) < PLATFORM; }
@@ -360,10 +371,13 @@ export class Ride {
     const free = h.st === 'move' || h.st === 'dodge' || h.st === 'stun';
     let now: number | null = null;
     if (near && free) {
-      if (h.grounded) now = this.under(h.pos);
+      // (a foot on a sill or between two plates can have nothing straight under it)
+      const on = h.grounded ? this.under(h.pos) : undefined;
+      if (on !== undefined) now = on;
       else if (was !== null) {
-        const l = toCar(this.cars[was].pose, h.pos), { hx, hz } = this.spec.car;
-        if (Math.abs(l.x) < hx + M.bodyRadius && Math.abs(l.z) < hz + M.bodyRadius && l.y > -0.5 && l.y < CABIN + (this.lidOn[was] ? this.spec.car.lid!.y : 0)) now = was;
+        // (in the air from one car to the next, the next has them)
+        const { hx, hz, lid, own } = this.spec.car, ends = (own ? this.spec.pitch! / 2 : hz) + M.bodyRadius, over = (i: number): boolean => { const l = toCar(this.cars[i].pose, h.pos); return Math.abs(l.x) < hx + M.bodyRadius && Math.abs(l.z) < ends && l.y > -0.5 && l.y < CABIN + (this.lidOn[i] ? lid!.y : 0); };
+        if (over(was)) now = was; else if (own) { const i = this.cars.findIndex((_, k) => over(k)); if (i >= 0) now = i; }
       }
     }
     this.aboard = now;
@@ -374,15 +388,15 @@ export class Ride {
     }
     if (now === null || this.at !== null) this.drift.x = this.drift.y = this.drift.z = 0;
   }
-  /** the car whose floor is right under these feet: the middle of them first, then their rim */
-  private under(p: Vec): number | null {
+  /** the car whose floor is right under these feet: the middle of them first, then their rim. Null: something else is; undefined: nothing */
+  private under(p: Vec): number | null | undefined {
     for (const [ox, oz] of [[0, 0], [0.25, 0], [-0.25, 0], [0, 0.25], [0, -0.25]]) {
       const hit = this.phys.cast(p.x + ox, p.y + 0.3, p.z + oz, 0, -1, 0, 0.3 + M.groundSnap, G_WORLD | G_PLATFORM);
       if (!hit) continue;
       const body = hit.collider.parent()?.handle, i = this.cars.findIndex((c) => c.body.handle === body);
       return i < 0 ? null : i;
     }
-    return null;
+    return undefined;
   }
 
   /** Move the cars `ds` on, and the hero as that asks. Null, with nothing moved, when they have nowhere to go. */
@@ -440,7 +454,9 @@ export class Ride {
       const c = { x: p.x, y: p.y + BODY_C, z: p.z };
       cars.forEach((pose, k) => {
         if (Math.hypot(pose.x - p.x, pose.z - p.z) > Math.hypot(this.spec.car.hx, this.spec.car.hz) + 1) return;
-        for (const { b, shape, door } of this.boxes) {
+        const l = toCar(pose, c);
+        for (const { b, shape, door, r } of this.boxes[k]) {
+          if (Math.hypot(l.x - b.x, l.y - b.y, l.z - b.z) > r + 1) continue;
           if (door === LID ? !this.lidOn[k] : door >= 0 && this.doorOpen[k]?.[door]) continue;
           const hit = whole.contactShape(c, up, shape, fromCar(pose, b), b.rot ? times(pose.rot, b.rot) : pose.rot, M.bodySkin);
           // anything but a floor keeps half a skin off, or the controller wrestles with it
@@ -456,7 +472,7 @@ export class Ride {
   }
 
   // ---------------------------------------------------------------- doors
-  private allShut(): boolean { return this.gateOpen.every((o) => !o) && this.doorOpen.every((car) => car.every((o) => !o)); }
+  private allShut(): boolean { return this.gateOpen.every((o) => !o) && this.doorAt.every((car) => car.every((k) => k === 0)); }
   private touches(h: Mover, b: BoxCol, pose?: Pose): boolean {
     const at = pose ? fromCar(pose, b) : b, rot = pose ? (b.rot ? times(pose.rot, b.rot) : pose.rot) : (b.rot ?? { x: 0, y: 0, z: 0, w: 1 });
     const whole = (Ride.whole ??= new RAPIER.Capsule(M.bodyHalfHeight, M.bodyRadius));
@@ -468,7 +484,7 @@ export class Ride {
     const welcome = here !== null && (this.isOpen(here) || this.aboard !== null); // (a shut stop still lets a rider off)
     // at a stop the car's door and the landing's gate wait together, or one would shut a body out and the other in
     if (!welcome && this.at !== null && this.gateOpen[this.at] && (this.spec.stops[this.at].gates ?? []).some((g) => this.touches(h, g))) return;
-    if (!welcome && this.at !== null && this.cars.some((car, c) => this.spec.car.doors.some((b, d) => this.doorOpen[c][d] && this.touches(h, b, car.pose)))) return;
+    if (!welcome && this.at !== null && !this.spec.car.slide && this.cars.some((car, c) => this.spec.car.doors.some((b, d) => this.doorOpen[c][d] && this.touches(h, b, car.pose)))) return;
     this.spec.stops.forEach((st, i) => {
       const want = welcome && i === here;
       if (want === this.gateOpen[i] || (!want && (st.gates ?? []).some((g) => this.touches(h, g)))) return;
@@ -478,18 +494,22 @@ export class Ride {
     });
     const open = here === null ? undefined : this.spec.stops[here].doors, first = this.spec.car.boxes.length;
     this.cars.forEach((car, c) => this.spec.car.doors.forEach((b, d) => {
-      const want = welcome && (!open || open.includes(d));
-      if (want === this.doorOpen[c][d]) return;
-      if (!want && this.touches(h, b, car.pose)) {
-        // whoever rides in a train's doorway is eased inside, or that door would stand open on the wrong side at the next stop
-        if (this.spec.kind === 'rail' && this.aboard === c) {
-          const l = toCar(car.pose, h.pos), dx = b.hx < b.hz ? -Math.sign(b.x) * EASE * DT : 0, dz = b.hx < b.hz ? 0 : -Math.sign(b.z) * EASE * DT;
+      const want = welcome && (!open || open.includes(d)), step = this.spec.car.slide ? DT / this.spec.car.slide : 1, was = this.doorAt[c][d];
+      if (was === (want ? 1 : 0)) return;
+      if (!want && this.doorOpen[c][d] && this.touches(h, b, car.pose)) {
+        // Whoever rides in a train's doorway is eased inside, or that door would stand open on the wrong side at the next stop; who stands before it, outside
+        if (this.spec.kind === 'rail' && (this.aboard === c || (this.spec.car.slide && this.aboard === null))) {
+          const l = toCar(car.pose, h.pos), by = (this.aboard === null ? -1 : 1) * EASE * DT, dx = b.hx < b.hz ? -Math.sign(b.x) * by : 0, dz = b.hx < b.hz ? 0 : -Math.sign(b.z) * by;
           h.carry(this.slide(h.pos, fromCar(car.pose, { x: l.x + dx, y: l.y, z: l.z + dz })), 0);
         }
+        // (and it slides back from them)
+        this.doorAt[c][d] = Math.min(1, was + step);
         return;
       }
-      this.doorOpen[c][d] = want;
-      car.body.collider(first + d).setEnabled(!want);
+      const now = (this.doorAt[c][d] = want ? Math.min(1, was + step) : Math.max(0, was - step)), through = now >= 0.5;
+      if (through === this.doorOpen[c][d]) return;
+      this.doorOpen[c][d] = through;
+      car.body.collider(first + d).setEnabled(!through);
     }));
   }
 }
