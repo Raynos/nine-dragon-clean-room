@@ -14,6 +14,7 @@ export const DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1], [1, 1], [-1, 1], [-1, -1]
 export interface FlatData { min: Vec; nx: number; nz: number; first: Uint32Array; y: Float32Array; drops: Uint32Array }
 
 const MAGIC = 0x4e44474e; // "NDGN"
+const DIAGONAL = PITCH * Math.SQRT2;
 /** heights are kept in centimetres over `min.y`; a column says only how many floors it has */
 export function pack(d: FlatData): ArrayBuffer {
   const n = d.y.length, cols = d.nx * d.nz, head = 32, pad = (v: number): number => (v + 3) & ~3;
@@ -133,7 +134,12 @@ export class FlatNav implements Nav {
       if (++looked > most) return null;
       let edge = 1;
       for (let k = 0; k < 8; k++) if (side[n * 8 + k] < 0) { edge = 1.6; break; } // keep a little off walls and edges
-      for (let k = 0; k < 8; k++) { const t = side[n * 8 + k]; if (t >= 0) reach(t, n, g[n] + Math.hypot(k < 4 ? PITCH : PITCH * Math.SQRT2, d.y[t] - d.y[n]) * edge, 0); }
+      for (let k = 0; k < 8; k++) {
+        const t = side[n * 8 + k];
+        if (t < 0) continue;
+        const across = k < 4 ? PITCH : DIAGONAL, rise = d.y[t] - d.y[n];
+        reach(t, n, g[n] + (rise === 0 ? across : Math.hypot(across, rise)) * edge, 0);
+      }
       for (let k = this.dropAt[n]; k < this.dropAt[n + 1]; k++) reach(this.dropTo[k], n, g[n] + 2 + d.y[n] - d.y[this.dropTo[k]], 1);
     }
     if (seen[e] !== run) return null;

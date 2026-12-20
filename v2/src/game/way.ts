@@ -172,7 +172,8 @@ export class Ways {
     // (a body at a roof's edge or against a wall stands off the walked floor: it looks from the nearest spot that is on it)
     const eye = nav.lineClear(h, h) ? h : nav.nearest(h, 2.5) ?? h;
     for (let again = 0; again < 2; again++) {
-      if (again || !this.trail || dist(this.trail.goal, goal) > 1.5) {
+      const replanned = again > 0 || !this.trail || dist(this.trail.goal, goal) > 1.5;
+      if (replanned) {
         // (through the whole city if it must be: once for a goal, and no foe waits for it)
         const way = nav.path(h, goal, Infinity);
         if (!way) { this.trail = null; return null; }
@@ -180,19 +181,21 @@ export class Ways {
         for (let k = way.length - 2; k >= 0; k--) { left[k] = left[k + 1] + dist(way[k], way[k + 1]); stairs[k] = stairs[k + 1] || (way[k + 1].drop ? way[k].y - way[k + 1].y > JUMP : this.stairs(way[k], way[k + 1], nav)); }
         this.trail = { goal: { ...goal }, way, left, stairs, lines: null, on: 0 };
       }
-      const { way, left, stairs, on } = this.trail;
+      const trail = this.trail!, { way, left, stairs, on } = trail;
       for (let k = way.length - 1; k >= on; k--) {
         // (an edge to step off: the foot of it, once they are at the edge)
         const p = way[k], d = dist(h, p), edge = p.drop && k > 0 && Math.hypot(h.x - way[k - 1].x, h.z - way[k - 1].z) < 1;
         if (!edge && !nav.lineClear(eye, p)) continue;
         // (at the corner itself: on to the next, which is in sight from it)
-        if (d < 0.8 && k + 1 < way.length) { this.trail.on = k + 1; return { at: way[k + 1], left: d + left[k], stairs: stairs[k] }; }
-        this.trail.on = k;
+        if (d < 0.8 && k + 1 < way.length) { trail.on = k + 1; return { at: way[k + 1], left: d + left[k], stairs: stairs[k] }; }
+        trail.on = k;
         const there = { left: d + left[k], stairs: stairs[k] || (!edge && this.stairs(h, p, nav)) };
         if (edge) return { at: p, ...there };
         const line = feel(eye, p, nav), to = Math.min(landing(line), AHEAD - 1);
         return { at: to < line.length - 1 ? line[to] : k === way.length - 1 ? goal : p, ...there };
       }
+      // A new trail already used this position and goal. A second search would return the same hidden corner.
+      if (replanned) break;
     }
     // (a way just found holds, though a line to its first corner grazes something: never the streets' way round instead)
     const { way, left, stairs } = this.trail!, d = dist(h, way[0]);

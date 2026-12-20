@@ -31,22 +31,29 @@ export class Heap {
   private a: [number, number][] = [];
   get size(): number { return this.a.length; }
   push(f: number, n: number): void {
-    const h = this.a;
+    const h = this.a, entry: [number, number] = [f, n];
     let c = h.length;
-    h.push([f, n]);
-    while (c > 0) { const p = (c - 1) >> 1; if (h[p][0] <= h[c][0]) break; [h[p], h[c]] = [h[c], h[p]]; c = p; }
+    while (c > 0) {
+      const p = (c - 1) >> 1;
+      if (h[p][0] <= f) break;
+      h[c] = h[p];
+      c = p;
+    }
+    h[c] = entry;
   }
   pop(): [number, number] {
     const h = this.a, top = h[0], last = h.pop()!;
     if (h.length) {
-      h[0] = last;
-      for (let p = 0; ;) {
+      let p = 0;
+      for (;;) {
         let c = 2 * p + 1;
         if (c >= h.length) break;
         if (c + 1 < h.length && h[c + 1][0] < h[c][0]) c++;
-        if (h[p][0] <= h[c][0]) break;
-        [h[p], h[c]] = [h[c], h[p]]; p = c;
+        if (last[0] <= h[c][0]) break;
+        h[p] = h[c];
+        p = c;
       }
+      h[p] = last;
     }
     return top;
   }
