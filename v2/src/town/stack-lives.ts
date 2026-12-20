@@ -118,7 +118,8 @@ function lives(d: District): PlaceLife {
       stop('alley-' + i, world([x, 0, z]), 'stand', z > -28 ? Math.PI : 0, { who: i % 3 === 0 ? 'porter' : i % 2 ? 'girl' : 'old man' });
     }
     lane('lunch', 'strollers', 12, world([-108, 0, -28.8]), world([-43, 0, -28.8]));
-    lane('parcel', 'porters', 5, world([-105, 0, -27.2]), world([-35, 0, -27.2]));
+    // The yokes turn at the stair mouth, beyond the lens behind the Courier.
+    lane('parcel', 'porters', 5, world([-99.5, 0, -27.2]), world([-35, 0, -27.2]));
     lane('temple-road', 'strollers', 8, world([-40, 0, -15]), world([37, 0, -15]));
     lane('gallery', 'strollers', 5, world([-47, 5, -45]), world([-5, 5, -45]));
     stop('temple', world([-6, 0, -28]), 'bow', 1.57);
