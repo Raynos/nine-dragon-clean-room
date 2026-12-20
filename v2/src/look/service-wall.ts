@@ -1,7 +1,7 @@
 // The skirting at the foot of a solid perimeter wall gives its inward normal.
 // Attach fittings to that face only, staying inside the kerb below head height.
 import { Matrix4, Vector3 } from 'three/webgpu';
-import { Geo, NX, NY, NZ, PX, PY, S } from './geo';
+import { Geo, NX, NY, NZ, PX, PY, PZ, S } from './geo';
 import type { Look } from './index';
 import type { KitChunk } from './kit';
 import type { PlacePart } from './place';
@@ -10,6 +10,56 @@ import { rng } from './rng';
 const sides = NX | PX | NZ;
 const back = NZ | NY;
 const panels = [0x24635b, 0x64382c, 0x374958, 0x62664b, 0x5a4838];
+
+// A trapped gully sits flush with the existing floor. Only the top of the
+// ironwork is drawn. The black bed shows through between the raised bars.
+function gully(g: Geo, anchor: number, phone: boolean) {
+  const top = NX | PX | NY | NZ | PZ;
+  g.at(anchor, 0.03, 0);
+  g.surf(S.rubber).hex(0x131919).box(0.91, 0.009, 0.29, 0, 0.003, 0.26, top);
+  g.surf(S.bareMetal).hex(0x71523c);
+  for (const k of [-1, 1]) {
+    g.box(0.9, 0.012, 0.021, 0, 0.009, 0.26 + k * 0.129, top);
+    g.box(0.064, 0.012, 0.239, k * 0.415, 0.009, 0.26, top);
+    if (!phone) g.hex(0xb69762).box(0.024, 0.009, 0.024, k * 0.415, 0.016, 0.26, top).hex(0x71523c);
+  }
+  const n = phone ? 10 : 15;
+  g.hex(0x4d534d);
+  for (let j = 0; j < n; j++) g.box(0.39 / n, 0.008, 0.24, ((j + 0.5) / n - 0.5) * 0.76, 0.011, 0.26, top);
+  g.box(0.77, 0.006, 0.019, 0, 0.008, 0.26, top);
+  g.hex(0x494840).surf(S.paintedMetal).cyl(0.073, 0.062, 0.32, phone ? 6 : 9, 0, 0.05, 0.117, 'y', false);
+  g.hex(0x815031).surf(S.bareMetal).cyl(0.081, 0.081, 0.035, phone ? 6 : 9, 0, 0.07, 0.117, 'y', false);
+  g.pop();
+}
+
+// A weatherproof motor, with the swept blades seen through a guard.
+// Keep it in the same kit batch as the slats and the plaster.
+function extractor(g: Geo, u: number, at: number, colour: number, phone: boolean) {
+  const n = phone ? 12 : 18;
+  g.at(u, at, 0);
+  g.surf(S.paintedMetal).hex(colour).box(1.45, 1.015, 0.3, 0, 0, 0.149, NZ);
+  g.hex(0x181d1b).surf(S.rubber).box(1.46, 0.035, 0.31, 0, -0.49, 0.156, NZ | NY);
+  g.hex(0xc0a980).surf(S.paintedMetal).box(1.56, 0.053, 0.38, 0, 0.53, 0.189, NZ);
+  g.hex(0x263534).box(0.281, 0.83, 0.029, 0.49, 0, 0.313, NZ);
+  for (let j = 0; j < 6; j++)
+    g.hex(j === 5 ? 0xe1a54c : 0x829287).box(0.23, j === 5 ? 0.094 : 0.048, 0.026, 0.49, -0.315 + j * 0.126, 0.339, back);
+  g.at(-0.145, 0, 0.30);
+  g.hex(0x141819).surf(S.rubber).cyl(0.462, 0.435, 0.038, n, 0, 0, 0, 'z');
+  g.hex(0x9f9884).surf(S.bareMetal).cyl(0.48, 0.443, 0.09, n, 0, 0, 0, 'z', false);
+  g.hex(0x768087);
+  for (let j = 0; j < 5; j++) {
+    g.at(0, 0, 0.052, 0, 0, j * 2 * Math.PI / 5);
+    g.quad(new Vector3(-0.048, 0.06, 0), new Vector3(0.046, 0.06, 0),
+      new Vector3(0.204, 0.326, 0.019), new Vector3(-0.021, 0.387, 0.004));
+    g.pop();
+  }
+  const bars = phone ? 3 : 5;
+  g.hex(0x363f40);
+  for (let j = 0; j < bars; j++) g.at(0, 0, 0, 0, 0, j * Math.PI / bars)
+    .box(0.022, 0.89, 0.023, 0, 0, 0.083, back).pop();
+  g.hex(0x8b6741).cyl(0.11, 0.082, 0.067, phone ? 6 : 10, 0, 0, 0.057, 'z');
+  g.pop().pop();
+}
 
 /** Assemble the fixed utility strip beside an existing run of wall.
  * A thin crown sits behind the services and receives their shadows. */
@@ -55,6 +105,7 @@ export function serviceWall(g: Geo, look: Look, chunk: KitChunk, p: PlacePart, s
     g.hex(0x393935).surf(S.bareMetal);
     for (let t = 0.47; t < top; t += 1.89) g.box(0.119, 0.066, 0.129, anchor, t, 0.064, NZ);
     if (hero) {
+      if (!sub) gully(g, anchor, phone);
       g.hex(0x222526).surf(S.rubber).cyl(0.026, 0.026, 2 * left, 5, -left, top + 0.139, 0.082, 'x', true);
       for (let u = -left + 0.55; u < left; u += 2.68) {
         g.hex(0x323835).surf(S.bareMetal).box(0.062, 0.31, 0.146, u, top + 0.075, 0.073, NZ);
@@ -78,6 +129,10 @@ export function serviceWall(g: Geo, look: Look, chunk: KitChunk, p: PlacePart, s
       }
       // Recessed ventilation slats, a metal hood and the conduit to the fan.
       const w = Math.min(width * 0.51, r.range(1.25, 2.31));
+      if (hero && at > 2.9 && (i + Math.round(x + z)) % 3 === 0) {
+        extractor(g, u, at, sub ? 0x766450 : yard ? 0x818777 : 0x647572, phone);
+        continue;
+      }
       g.hex(0x101619).surf(S.bareMetal).box(w, 0.88, 0.081, u, at, 0.04, NZ);
       g.hex(r.pick([0x586459, 0x534638, 0x495858, 0x575e64])).surf(S.paintedMetal);
       const n = phone ? 5 : 8;

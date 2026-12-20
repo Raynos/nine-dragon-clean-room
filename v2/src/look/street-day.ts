@@ -62,6 +62,39 @@ export function citySky(grid: Volume, solid: Uint8Array, sky: Float32Array, sun:
     sweep(x * 0.5, z * 0.5, 0.0625);
     sweep(x, z, 0.05);
   }
+  // Sky visible through a side opening under a roof. Read the sky fraction
+  // just computed, including the next bay out. Stop at half-cell walls, and
+  // add only the difference from overhead, so open courts keep their grade.
+  // Accumulate directly in the existing directional field before upload.
+  if (sun.k > 0) {
+    for (let z = 1; z < nz - 1; z++) for (let y = 0; y < ny; y++) {
+      let v = z * layer + nx * y + 1, h = (z * 2 + 1) * row + (y * 2 + 1) * ox + 3;
+      for (let x = 1; x < nx - 1; x++, v++, h += 2) {
+        const base = sky[v];
+        if (base < 0 || base >= 0.96) continue;
+        let w = 0, dx = 0, dz = 0;
+        for (let j = 0; j < 4; j++) {
+          const sign = j & 1 ? 1 : -1, step = j < 2 ? sign : sign * row;
+          const p = j < 2 ? sign : sign * layer;
+          if (solid[h + step] || sky[v + p] < 0) continue;
+          const edge = j < 2 ? x + sign : z + sign;
+          let opening = sky[v + p];
+          if (edge > 0 && edge < (j < 2 ? nx : nz) - 1 && !solid[h + step * 3]) {
+            opening = Math.max(opening, sky[v + p * 2] * 0.52);
+          }
+          if (opening <= base) continue;
+          const light = (opening - base) * sun.k * 0.88;
+          w += light;
+          if (j < 2) dx += sign * light;
+          else dz += sign * light;
+        }
+        if (w === 0) continue;
+        const c = v * 3, d = v * 4;
+        acc[c] += w * 0.49; acc[c + 1] += w * 0.73; acc[c + 2] += w;
+        dir[d] += dx * 0.85; dir[d + 1] += w * 0.28; dir[d + 2] += dz * 0.85; dir[d + 3] += w;
+      }
+    }
+  }
   // Floor bounce. A sunlit slab lights the first few metres above it, where
   // the lamps and interiors also contribute.
   for (let z = 0; z < nz; z++) for (let x = 0; x < nx; x++) {

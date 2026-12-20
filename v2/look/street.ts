@@ -48,6 +48,8 @@ export function streetCameras(tall: boolean, stack = false) {
       cam('street-notices', [-45, -6.45, -44.53], [-45.6, -6.54, -46.02], 56, 71),
       cam('street-kerb', [-82.75, 0.78, -54.58], [-85, 0.45, -55.93], 54),
       cam('street-yard-corner', [-85.41, 1.56, -50.31], [-91.78, 2.4, -55.91], 55),
+      cam('street-drain', [-76.9, 0.93, -54.8], [-74.93, 0.27, -55.8], 45),
+      cam('street-extractor', [-87.1, 2.31, -53.51], [-85.18, 3.35, -55.8], 44),
       cam('street-treads', [-15, 1.47, -34.52], [-10.9, 2.55, -42]),
       cam('street-station', [11, 6.72, 39], [48, 8, 39]),
       cam('street-market', [-93, 6.72, 14], [-58, 8, 14]),

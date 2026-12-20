@@ -139,13 +139,14 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const h2 = stacked ? tgap.mul(-0.0014).sub(smoothstep(0.32, 0.5, tgEdge).mul(tileFade).mul(0.0012)) : tgap.mul(-0.003);
 
   // 3 painted metal rusting from its edges and drips
-  const rust3 = smoothstep(stacked ? 0.74 : 0.62, stacked ? 0.93 : 0.82, rustSum).mul(kept);
+  const pitting = stacked ? rustSum.add(micro.r.sub(0.55).mul(0.71)).add(water.g.mul(0.14)) : rustSum;
+  const rust3 = smoothstep(stacked ? 0.74 : 0.62, stacked ? 0.93 : 0.82, pitting).mul(kept);
   const c3 = mix(base.mul(nB.g.mul(0.3).add(0.85)), rustCol, rust3).mul(float(1).sub(grime.mul(0.3)));
   const r3 = mix(float(0.32), float(0.85), rust3);
   const h3 = rust3.mul(nC.r).mul(0.002);
 
   // 4 bare metal
-  const rust4 = smoothstep(stacked ? 0.78 : 0.64, stacked ? 0.98 : 0.82, rustSum).mul(kept);
+  const rust4 = smoothstep(stacked ? 0.78 : 0.64, stacked ? 0.98 : 0.82, pitting).mul(kept);
   const c4 = mix(base.mul(nB.r.mul(0.4).add(0.8)), rustCol, rust4);
   const r4 = mix(float(0.36), float(0.8), rust4).add(nC.r.mul(0.1));
   const m4 = float(stacked ? 0.61 : 0.9).mul(float(1).sub(rust4));
@@ -341,7 +342,10 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
     const cement = any(S.concrete, S.stone, S.plaster);
     const hard = any(S.paintedMetal, S.bareMetal, S.lacquer, S.gold);
     const bevel = smoothstep(0, 0.012, edge).oneMinus().mul(hard);
-    const scuff = bevel.mul(micro.r.mul(0.45).add(0.1)).mul(nC.a);
+    const steel = any(S.paintedMetal, S.bareMetal);
+    const rubbed = steel.mul(grain.sub(0.5)).mul(float(1).sub(rust4)).mul(micro.r.mul(0.65).add(0.12));
+    const scuff = bevel.mul(micro.r.mul(0.5).add(0.16)).mul(nC.a)
+      .add(steel.mul(micro.b).mul(nC.r).mul(0.65)).min(1);
     const speck = micro.r.sub(0.5).mul(0.56).add(water.r.sub(0.5).mul(0.18)).add(nC.b.sub(0.5).mul(0.14));
     const face = wall.mul(cement).mul(step(1.7, min(fw, fh)));
     const broad = face.mul(smoothstep(2.4, 4, fw));
@@ -359,10 +363,14 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
     const foot = exp(fv.mul(-4)).mul(0.59).add(exp(fromTop.mul(-3.4)).mul(0.34));
     const sides = exp(min(fu, fw.sub(fu)).mul(-5)).mul(0.21);
     const dark = foot.add(sides).mul(face);
-    const grain = speck.mul(cement.add(hard.mul(0.6)));
-    albWet = mix(albWet.mul(grain.add(1)).mul(dark.oneMinus()).mul(stain.oneMinus()), vec3(0.37, 0.32, 0.25), scuff);
-    rough = mix(rough.add(grain.mul(0.38)).sub(streaks.mul(0.21)), float(0.18), bevel);
-    relief = height.add(micro.a.mul(0.00135).mul(cement)).sub(bevel.mul(0.0037)).sub(joint.mul(0.007)).sub(cracks.mul(0.0016));
+    const grit = speck.mul(cement.add(hard.mul(0.6))).add(rubbed.mul(0.24));
+    const glaze = is(S.tile).mul(tgap.oneMinus());
+    const calcium = glaze.mul(water.g.add(micro.b.mul(0.6))).mul(0.14);
+    albWet = mix(albWet.mul(grit.add(1)).mul(dark.oneMinus()).mul(stain.oneMinus()),
+      vec3(0.35, 0.32, 0.26), scuff.add(calcium));
+    rough = mix(rough.add(grit.mul(0.38)).sub(streaks.mul(0.21)).add(rubbed.mul(0.23)).add(calcium), float(0.145), bevel);
+    relief = height.add(micro.a.mul(0.00135).mul(cement)).sub(bevel.mul(0.0037)).sub(joint.mul(0.007)).sub(cracks.mul(0.0016))
+      .add(rubbed.mul(0.0008)).sub(scuff.mul(0.00065)).add(micro.a.mul(glaze).mul(0.00031));
   }
 
   // a bay's wall under what hangs over it: in its shadow as far down as the sun's height and the wall's turn to the
