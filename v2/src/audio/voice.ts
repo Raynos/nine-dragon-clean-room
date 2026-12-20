@@ -79,6 +79,7 @@ export class VoicePool {
   constructor(
     readonly cap: number,
     private readonly steal: 'oldest' | 'soonest',
+    private readonly protect?: (tag: string) => boolean,
   ) {}
 
   get count(): number {
@@ -96,6 +97,10 @@ export class VoicePool {
       let vi = 0;
       for (let i = 1; i < this.live.length; i++) {
         const a = this.live[i], b = this.live[vi];
+        if (this.protect) {
+          const keepA = this.protect(a.tag), keepB = this.protect(b.tag);
+          if (keepA !== keepB) { if (!keepA) vi = i; continue; }
+        }
         if (this.steal === 'oldest' ? a.start < b.start : a.end < b.end) vi = i;
       }
       const victim = this.live[vi];

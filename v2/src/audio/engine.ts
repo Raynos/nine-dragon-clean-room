@@ -105,7 +105,8 @@ export class AudioEngine {
 
   constructor(tier: keyof typeof LIMITS = 'desktop') {
     this.limits = LIMITS[tier];
-    this.sfx = new VoicePool(this.limits.sfx, 'oldest');
+    // A pile of footsteps or impacts should not cut off a warning in flight.
+    this.sfx = new VoicePool(this.limits.sfx, 'oldest', tag => tag.startsWith('tell_'));
   }
 
   get unlocked(): boolean {
@@ -133,6 +134,9 @@ export class AudioEngine {
         this.installGestureRecovery();
       }
       const ctx = this.ctx;
+      this.userSuspended = false;
+      if (ctx.state === 'running' && this.everRan) return Promise.resolve();
+      if (this.unlocking) return this.unlocking;
       // iOS: a silent buffer started inside the gesture fully unlocks output
       quiet(() => {
         const b = ctx.createBuffer(1, 1, ctx.sampleRate || 44100);
@@ -142,40 +146,24 @@ export class AudioEngine {
         s.start(0);
         s.onended = () => quiet(() => s.disconnect());
       });
-      this.userSuspended = false;
       if (ctx.state === 'running') {
         this.everRan = true;
         return Promise.resolve();
       }
-      if (this.unlocking) return this.unlocking;
-      this.unlocking = new Promise<void>((resolve) => {
-        const done = () => {
-          this.unlocking = null;
-          if (ctx.state === 'running') this.everRan = true;
-          resolve();
-        };
-        const timer = setTimeout(done, 1500);
-        let p: Promise<void> | undefined;
-        try {
-          p = ctx.resume();
-        } catch (e) {
-          report(e);
-        }
-        if (p && typeof p.then === 'function') {
-          p.then(
-            () => {
-              clearTimeout(timer);
-              done();
-            },
-            () => {
-              clearTimeout(timer);
-              done();
-            },
-          );
-        } else {
-          clearTimeout(timer);
-          done();
-        }
+      let resumed: Promise<void>;
+      try { resumed = ctx.resume(); }
+      catch (e) {
+        report(e);
+        return Promise.resolve();
+      }
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      this.unlocking = Promise.race([
+        Promise.resolve(resumed).catch(() => {}),
+        new Promise<void>(resolve => { timer = setTimeout(resolve, 1500); }),
+      ]).then(() => {
+        clearTimeout(timer);
+        this.unlocking = null;
+        if (ctx.state === 'running') this.everRan = true;
       });
       return this.unlocking;
     } catch (e) {
@@ -280,7 +268,7 @@ export class AudioEngine {
   play(id: SfxId, opts?: PlayOpts): void {
     try {
       const ctx = this.ready();
-      if (!ctx || this.muted || (ctx.state as string) !== 'running') return;
+      if (!ctx || this.muted || this.userSuspended || (ctx.state as string) !== 'running') return;
       const rec = RECIPES[id];
       if (!rec) return;
       const now = ctx.currentTime;
@@ -353,12 +341,12 @@ export class AudioEngine {
   speech(list: readonly Speaking[], running = true): void {
     try {
       const ctx = this.ready();
-      if (!ctx || !this.desk || (ctx.state as string) !== 'running') return;
+      if (!ctx || !this.desk || this.userSuspended || (ctx.state as string) !== 'running') return;
       const now = ctx.currentTime;
       this.desk.frame(list, running, now);
-      const is = this.desk.speaking;
+      const is = this.vol.speech > 0 ? this.desk.speaking : 0;
       if (is) this.spokeAt = now;
-      const under = is >= this.under || now - this.spokeAt > UNDER_HOLD ? is : this.under;
+      const under = this.vol.speech === 0 || is >= this.under || now - this.spokeAt > UNDER_HOLD ? is : this.under;
       if (under === this.under) return;
       const tc = under > this.under ? 0.07 : 0.45;
       this.under = under;
@@ -554,9 +542,9 @@ export class AudioEngine {
   /** call when the page is hidden */
   suspend(): void {
     try {
+      this.userSuspended = true;
       const ctx = this.ctx;
       if (!ctx) return;
-      this.userSuspended = true;
       const p = ctx.suspend();
       if (p && typeof p.catch === 'function') p.catch(() => {});
     } catch (e) {
@@ -567,9 +555,9 @@ export class AudioEngine {
   /** call when the page is shown again (iOS may still need a gesture; the next touch recovers it) */
   resume(): void {
     try {
+      this.userSuspended = false;
       const ctx = this.ctx;
       if (!ctx) return;
-      this.userSuspended = false;
       const p = ctx.resume();
       if (p && typeof p.catch === 'function') p.catch(() => {});
     } catch (e) {
@@ -581,7 +569,7 @@ export class AudioEngine {
   update(dt: number): void {
     try {
       const ctx = this.ready();
-      if (!ctx || (ctx.state as string) !== 'running') return;
+      if (!ctx || this.userSuspended || (ctx.state as string) !== 'running') return;
       this.everRan = true;
       const now = ctx.currentTime;
       const d = clamp(fin(dt, 1 / 60), 0, 0.5);
@@ -619,6 +607,7 @@ export const wantsSilence = (q: URLSearchParams, automated: boolean): boolean =>
 /** The page's side: sound starts at the first touch or key, and stops when the page is put away. */
 export function listenToPage(a: AudioEngine, doc: Document, win: Window): void {
   const first = () => {
+    if (doc.visibilityState === 'hidden') return;
     void a.unlock().then(() => { if (a.unlocked) for (const ev of GESTURES) doc.removeEventListener(ev, first, true); });
   };
   for (const ev of GESTURES) doc.addEventListener(ev, first, { capture: true, passive: true });
@@ -626,5 +615,5 @@ export function listenToPage(a: AudioEngine, doc: Document, win: Window): void {
   doc.addEventListener('visibilitychange', seen);
   // (Safari can put a page away, and bring it back from its cache, without the event above)
   win.addEventListener('pagehide', () => a.suspend());
-  win.addEventListener('pageshow', () => a.resume());
+  win.addEventListener('pageshow', seen);
 }

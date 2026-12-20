@@ -43,7 +43,7 @@ export class Teller {
     const s = this.now;
     if (!s) return [];
     const l = line(s.id);
-    return [{ key: `said/${s.n}`, buf: this.shelf.get(s.key)?.buf ?? null, t: s.t, at: typeof s.at === 'function' ? s.at() : s.at, main: l.kind === 'story', through: l.through, breaks: l.breaks }];
+    return [{ key: `said/${this.by}/${s.n}`, buf: this.shelf.get(s.key)?.buf ?? null, t: s.t, at: typeof s.at === 'function' ? s.at() : s.at, main: l.kind === 'story', through: l.through, breaks: l.breaks }];
   }
   /** The speaker's mouth now, into their face; returns HeroState's `talk`, for a line with no sound at all. `late`: AudioEngine.latency */
   mouth(face: FacePose, late = 0): number {

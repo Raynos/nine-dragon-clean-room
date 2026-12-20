@@ -126,6 +126,20 @@ describe('audio engine', () => {
     expect(count.live - base).toBeLessThan(5);
   });
 
+  it('keeps an active attack warning through a burst of ordinary effects', async () => {
+    const { SFX_IDS } = await import('../../src/audio/engine');
+    const { e, ctx } = await freshEngine('phone');
+    const { sfx } = e as unknown as { sfx: { live: { tag: string; killed: boolean }[] } };
+    e.play('tell_shot', { pos: { x: 0, y: 0, z: 7 } });
+    const warning = sfx.live[0];
+    expect(warning.tag).toBe('tell_shot');
+    ctx.currentTime += .02;
+    for (const id of SFX_IDS.filter(id => !id.startsWith('tell_')).slice(0, 20)) e.play(id);
+    expect(sfx.live).toContain(warning);
+    expect(warning.killed).toBe(false);
+    expect(e.stats().sfxVoices).toBe(16);
+  });
+
   it('runs every loop, then tears them down', async () => {
     const { LOOP_IDS } = await import('../../src/audio/engine');
     const { e, run } = await freshEngine();
@@ -357,6 +371,44 @@ describe('speech', () => {
     expect(gains.musicUnder.gain.target).toBe(1);
   });
 
+  it('keeps a story line and a street bark on their own playheads, including their first overlapping takes', async () => {
+    const { Shelf } = await import('../../src/audio/voices/shelf');
+    const { Teller } = await import('../../src/audio/voices/teller');
+    const { e, ctx, run } = await freshEngine();
+    const shelf = new Shelf({ clip: async () => new ArrayBuffer(4), track: async () => { throw Error('no track'); } }, async () => clip(4));
+    const story = new Teller(shelf), street = new Teller(shelf, 0, 'street');
+    story.say('ma.walk', here);
+    street.say('boy.tea', { x: 2, y: 0, z: -2 });
+    await new Promise(resolve => setTimeout(resolve));
+    const before = ctx.started.length;
+    const speech = () => e.speech([...story.speaking(), ...street.speaking()]);
+    speech();
+    run(.4, 1 / 60, () => { story.tick(1 / 60); street.tick(1 / 60); speech(); });
+    expect(e.stats().speech).toBe(2);
+    expect(ctx.started.length - before).toBe(2);
+    street.hush();
+    speech();
+    expect(e.stats().speech).toBe(1);
+    expect(ctx.started.length - before).toBe(2);
+  });
+
+  it('releases the other buses when the player mutes speech while keeping the line in sync', async () => {
+    const { e, ctx, run } = await freshEngine();
+    const mix = e as unknown as Record<'musicUnder' | 'ambUnder' | 'sfxUnder', { gain: { target: number | null } }>;
+    const buf = clip(2), main = true, key = 'talk';
+    const speak = (t: number) => e.speech([{ key, buf, main, t, at: here }]);
+    const before = ctx.started.length;
+    speak(0);
+    expect(mix.musicUnder.gain.target).toBe(.35);
+    e.setVolumes({ speech: 0 });
+    run(.25, 1 / 60, speak);
+    expect([mix.musicUnder.gain.target, mix.ambUnder.gain.target, mix.sfxUnder.gain.target]).toEqual([1, 1, 1]);
+    e.setVolumes({ speech: 1 });
+    run(.25, 1 / 60, speak);
+    expect(ctx.started.length - before).toBe(1);
+    expect(mix.musicUnder.gain.target).toBe(.35);
+  });
+
   it('a phone speaks three lines at once, the story first, then the nearest', async () => {
     const { e, ctx } = await freshEngine('phone');
     const talk = (key: string, z: number, main = false) => ({ key, buf: clip(5 + z), t: 0, at: { x: 0, y: 0, z: -z }, main });
@@ -413,8 +465,39 @@ describe('the page', () => {
     expect(ctx.state).toBe('running');
     w.fire('pagehide');
     expect(ctx.state).toBe('suspended');
+    d.visibilityState = 'hidden';
+    w.fire('pageshow');
+    expect(ctx.state).toBe('suspended');
+    d.visibilityState = 'visible';
     w.fire('pageshow');
     expect(ctx.state).toBe('running');
+  });
+
+  it('retries a failed initial context resume from the next genuine gesture', async () => {
+    const { AudioEngine, listenToPage, setErrorHook } = await import('../../src/audio/engine');
+    const d = doc(), w = doc();
+    class FirstResumeFails extends FakeCtx {
+      tries = 0;
+      override resume() {
+        if (!this.tries++) throw Error('audio device interrupted during unlock');
+        return super.resume();
+      }
+    }
+    g.AudioContext = FirstResumeFails;
+    made.ctx = null;
+    const e = new AudioEngine('phone');
+    const interrupted: unknown[] = [];
+    setErrorHook(e => interrupted.push(e));
+    listenToPage(e, d as unknown as Document, w as unknown as Window);
+    d.fire('touchend');
+    await Promise.resolve();
+    expect(e.unlocked).toBe(false);
+    d.fire('touchend');
+    await new Promise(resolve => setTimeout(resolve));
+    expect(e.unlocked).toBe(true);
+    expect((made.ctx! as FirstResumeFails).tries).toBe(2);
+    expect(interrupted).toEqual([expect.objectContaining({ message: 'audio device interrupted during unlock' })]);
+    setErrorHook(e => errors.push(String(e)));
   });
   it('is silent for anything automated', async () => {
     const { wantsSilence } = await import('../../src/audio/engine');
