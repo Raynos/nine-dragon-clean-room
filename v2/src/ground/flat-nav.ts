@@ -50,6 +50,8 @@ export class FlatNav implements Nav {
   private readonly gets: Set<number>[] = [];
   // the search's own scratch, kept between searches
   private readonly g: Float32Array;
+  /** Distance to the goal for nodes seen in this search. Keep the full precision of Math.hypot for heap order. */
+  private readonly heuristic: Float64Array;
   private readonly seen: Uint32Array;
   private readonly from: Int32Array;
   private readonly byDrop: Uint8Array;
@@ -67,7 +69,8 @@ export class FlatNav implements Nav {
     for (let i = 0; i < d.drops.length; i += 2) this.dropTo[at[d.drops[i]]++] = d.drops[i + 1];
     this.piece = new Int32Array(n).fill(-1);
     this.pieces();
-    this.g = new Float32Array(n); this.seen = new Uint32Array(n); this.from = new Int32Array(n); this.byDrop = new Uint8Array(n);
+    this.g = new Float32Array(n); this.heuristic = new Float64Array(n); this.seen = new Uint32Array(n);
+    this.from = new Int32Array(n); this.byDrop = new Uint8Array(n);
   }
   get size(): number { return this.d.y.length; }
 
@@ -117,20 +120,26 @@ export class FlatNav implements Nav {
   path(a: Vec, b: Vec, most = 60_000): Way[] | null {
     const s = this.nearestId(a, 2.5), e = this.nearestId(b, 2.5);
     if (s < 0 || e < 0 || !this.gets[this.piece[s]].has(this.piece[e])) return null;
-    const run = ++this.run, { g, seen, from, byDrop, d, side } = this, gx = this.x(e), gy = d.y[e], gz = this.z(e), heap = new Heap();
+    const run = ++this.run, { g, heuristic, seen, from, byDrop, d, side } = this, gx = this.x(e), gy = d.y[e], gz = this.z(e), heap = new Heap();
     const left = (n: number): number => Math.hypot(this.x(n) - gx, d.y[n] - gy, this.z(n) - gz);
     const reach = (t: number, n: number, c: number, drop: number): void => {
-      if (seen[t] === run && c >= g[t] - 1e-4) return;
-      seen[t] = run; g[t] = c; from[t] = n; byDrop[t] = drop;
-      heap.push(c + left(t), t);
+      if (seen[t] === run) {
+        if (c >= g[t] - 1e-4) return;
+      } else {
+        seen[t] = run;
+        heuristic[t] = left(t);
+      }
+      g[t] = c; from[t] = n; byDrop[t] = drop;
+      heap.push(c + heuristic[t], t);
     };
     g[s] = 0; seen[s] = run; from[s] = -1; byDrop[s] = 0;
-    heap.push(left(s), s);
+    heuristic[s] = left(s);
+    heap.push(heuristic[s], s);
     let looked = 0;
     while (heap.size) {
       const [f, n] = heap.pop();
       if (n === e) break;
-      if (f > g[n] + left(n) + 1e-3) continue; // an old entry
+      if (f > g[n] + heuristic[n] + 1e-3) continue; // an old entry
       if (++looked > most) return null;
       let edge = 1;
       for (let k = 0; k < 8; k++) if (side[n * 8 + k] < 0) { edge = 1.6; break; } // keep a little off walls and edges

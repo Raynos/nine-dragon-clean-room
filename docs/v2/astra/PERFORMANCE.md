@@ -108,6 +108,12 @@ The raw peak moved up during the launch transient. In a single Covered Road fram
 
 Both traversals had zero streaming waits and loaded up to 29 collision cells. The instrumented stream used 138–146 ms across 3,047 ticks, including about 6 ms across 24 collider installs. No measured streaming tick or install crossed 24 ms. Quest navigation used 1,428 ms over 36 searches in the baseline and accounted for most of the slow game ticks.
 
+## Navigation distance reuse
+
+The floor search now computes each visited node's distance to the goal once per search. It reuses the original full-precision value when a better route reaches the node and when the node leaves the queue. Across 14 alternating runs of seven cross-district searches, the median dropped from 211.9 ms to 182.8 ms and the waypoint coordinates and drops matched byte for byte. The additional scratch array occupies 1.28 MiB for the Stack's 168,369 sampled floor nodes.
+
+On the matched 294.3 m portrait run, both builds made 42 navigation searches. Search time fell from 1,629 ms to 1,443 ms, and the longest search dropped from 54.1 ms to 48.7 ms. Chrome reported 18 main-thread long tasks in the baseline and three with the cache. Submitted frame p99 dropped from 75.7 to 71.1 ms, and the worst gap fell from 85.1 to 77.1 ms. Both runs had 37 submitted gaps over 50 ms, zero streaming waits and no late shader links.
+
 ## Title from an ordinary save
 
 The startup probe pressed New game and Continue, held the opening skip on a fresh game and timed movement of at least 0.7 m. These Chrome WebGPU ranges came from the matched local baseline and geometry candidate builds, using ordinary desktop and emulated touch input.
