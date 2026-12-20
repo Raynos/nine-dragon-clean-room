@@ -9,7 +9,7 @@ import type { FacePose } from '../hero/anim/face';
 import type { Hero } from '../hero/hero';
 import type { HeroState } from '../hero/state';
 import { headsUrl } from '../heads/urls';
-import { NAMED } from '../hero/trades';
+import { NAMED, storyTier } from '../hero/trades';
 import { kites, Wings } from './air';
 import { Bikes } from './bikes';
 import { Birds } from './birds';
@@ -169,7 +169,7 @@ export class TownView {
     const { seed, dye } = this.is(f, true, null), age = f.age ?? 35, params = Object.fromEntries(Object.entries({ sex: f.sex, age, height: f.height }).filter(([, v]) => v !== undefined));
     // (who the story has drawn as themselves comes as drawn, in their own colours: hero/trades.ts)
     const named = (NAMED as Readonly<Record<string, (typeof NAMED)[keyof typeof NAMED] | undefined>>)[f.key];
-    const o: Order = named ? { key: f.key, seed: named.seed, tier: kitOf(this.tier), params: named.params as Order['params'], outfit: named.outfit, heads: headsUrl(this.tier, 'rest') } : { key: f.key, seed, tier: kitOf(this.tier), params, outfit: cut(seed, age, { hat: false }) }, m = await tailoring().make(o);
+    const o: Order = named ? { key: f.key, seed: named.seed, tier: storyTier(f.key, this.tier), params: named.params as Order['params'], outfit: named.outfit, heads: headsUrl(this.tier, 'rest') } : { key: f.key, seed, tier: kitOf(this.tier), params, outfit: cut(seed, age, { hat: false }) }, m = await tailoring().make(o);
     await this.turn();
     const b = this.body(o, m, null, []);
     if (!named) b.dye(dye);

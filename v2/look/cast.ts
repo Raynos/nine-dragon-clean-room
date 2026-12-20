@@ -3,6 +3,7 @@
 import * as THREE from 'three/webgpu';
 import { CAST } from '../hero/cast';
 import { create, type Hero } from '../src/hero/hero';
+import { NAMED, storyTier } from '../src/hero/trades';
 import type { FacePose } from '../src/hero/anim/face';
 import type { HeroState } from '../src/hero/state';
 import type { PlaceLook } from '../src/look/placed';
@@ -22,7 +23,7 @@ export function streetCast(place: PlaceLook, scene: THREE.Scene, q: URLSearchPar
     if (!role) throw new Error('No role ' + who);
     const phone = place.look.tier.name === 'phone';
     const hero = ['courier', 'grandpa', 'girl'].includes(who);
-    const tier = hero ? (phone ? 'heroPhone' : 'hero') : phone ? 'npcPhone' : 'npc';
+    const tier = hero ? (phone ? 'heroPhone' : 'hero') : who in NAMED ? storyTier(who, phone ? 'phone' : 'desktop') : phone ? 'npcPhone' : 'npc';
     const start = performance.now();
     const body = create(role.params, role.seed, tier, { outfit: role.outfit, oneBody: !hero });
     const born = performance.now() - start;

@@ -8,6 +8,7 @@ import { Geo, MAT, Skin, type Ring } from './geo';
 import { beltY, coatRing, prism, type Outfit, type RGB, type Wardrobe } from './garments';
 import { hold, type GangRole } from './gang';
 import { lerp, ss } from './rng';
+import type { Tier } from './params';
 
 const hex = (h: number): RGB => [h >> 16, (h >> 8) & 255, h & 255].map((v) => (v / 255) ** 2.2) as RGB;
 const UP = new Vector3(0, 1, 0);
@@ -311,7 +312,51 @@ const RAIL = hex(0x2a56b0), PIPING = hex(0xd23a2a), BRASS: RGB = [0.82, 0.6, 0.2
  *   and upright, calm as a good doctor and tired under it. A long coat the colour of drawing paper, big boots, her
  *   drawings in a tube across her back and a small lamp over her heart. Her hands are free: she reads walls with them.
  */
-export const NAMED: Readonly<Record<'seven' | 'pang' | 'ma', GangRole>> = {
+export const NAMED: Readonly<Record<'shan' | 'qiao' | 'mei' | 'ling' | 'seven' | 'pang' | 'ma', GangRole>> = {
+  // Shan runs messages between floors. Sleeves out of the way, brass fasteners,
+  // a faded bag and the light edge of a high collar against black hair.
+  shan: {
+    seed: 1283,
+    params: { sex: 0, age: 27, height: 1.76, build: -0.26, muscle: 0.54, skin: 0.38, legRatio: 0.26, headScale: 1.01,
+      face: { jawWidth: 0.25, chin: 0.21, cheek: 0.18, noseLen: -0.12, noseWidth: 0.13, noseBridge: 0.12, eyeSize: 0.67, eyeTilt: 0.25, eyeSpace: 0.08, lidFold: 0.55, lips: 0.16, mouthWidth: 0.38, brow: 0.23, browTilt: 0.24, fat: 0.06 } },
+    outfit: {
+      coat: { col: hex(0x27696a), sleeves: hex(0x27474c), trim: hex(0xb78b54), hem: 0.66, flare: 0.066, sleeve: 1.5, sash: hex(0x54382e), belt: hex(0x492a1c) },
+      trousers: hex(0x313743), boots: { col: hex(0x50392c), top: 1.35, sole: 0.021 }, bracers: null, scarf: null, hat: null, sword: false, hook: false,
+      hair: { col: [0.012, 0.009, 0.006], style: 'short' }, buttons: BRASS, satchel: hex(0x90522c),
+    },
+  },
+  // Qiao has broad shoulders and a long, closely fastened coat. The silver at
+  // his temples and the line of his eyebrows must read in the reverse shot.
+  qiao: {
+    seed: 1709,
+    params: { sex: 0, age: 52, height: 1.72, build: 0.36, muscle: 0.46, skin: 0.47, legRatio: -0.28, headScale: 1.035,
+      face: { jawWidth: 0.86, chin: 0.32, cheek: 0.6, noseLen: 0.54, noseWidth: 0.51, noseBridge: 0.45, eyeSize: -0.24, eyeTilt: -0.22, eyeSpace: -0.18, lidFold: 0.48, lips: -0.25, mouthWidth: -0.14, brow: 0.83, browTilt: -0.34, fat: 0.34 } },
+    outfit: {
+      coat: { col: hex(0x383b4b), trim: hex(0x887862), hem: 0.36, flare: 0.054, sleeve: 1.86, sash: null, belt: hex(0x392c26) },
+      trousers: hex(0x272730), boots: { col: hex(0x372823), top: 1.17, sole: 0.025 }, bracers: null, scarf: null, hat: null, sword: false, hook: false,
+      hair: { col: [0.044, 0.038, 0.033], style: 'short' }, buttons: [0.49, 0.4, 0.26],
+    },
+  },
+  mei: {
+    seed: 1857,
+    params: { sex: 1, age: 42, height: 1.61, build: 0.08, muscle: 0.32, skin: 0.33, legRatio: 0.06, headScale: 1.01,
+      face: { jawWidth: -0.35, chin: -0.36, cheek: 0.66, noseLen: -0.24, noseWidth: -0.48, noseBridge: 0.05, eyeSize: 0.31, eyeTilt: 0.57, eyeSpace: 0.1, lidFold: 0.23, lips: 0.26, mouthWidth: -0.12, brow: -0.4, browTilt: 0.37, fat: 0.14 } },
+    outfit: {
+      coat: { col: hex(0x893744), trim: hex(0xca9a63), hem: 0.57, flare: 0.072, sleeve: 1.38, sash: hex(0x542633), belt: null },
+      trousers: hex(0x2d2e37), boots: { col: hex(0x422922), top: 1.46, sole: 0.015 }, bracers: null, scarf: null, hat: null, sword: false, hook: false,
+      hair: { col: [0.025, 0.015, 0.012], style: 'bun' }, apron: { col: hex(0x51485a), edge: hex(0xf2cd89) },
+    },
+  },
+  ling: {
+    seed: 67,
+    params: { sex: 1, age: 19, height: 1.58, build: -0.47, muscle: 0.38, skin: 0.36, legRatio: 0.2, headScale: 1.025,
+      face: { jawWidth: -0.58, chin: -0.42, cheek: 0.1, noseLen: -0.51, noseWidth: -0.2, noseBridge: -0.5, eyeSize: 0.8, eyeTilt: 0.35, eyeSpace: 0.25, lidFold: 0.3, lips: 0.3, mouthWidth: -0.1, brow: -0.8, browTilt: 0.15, fat: 0.32 } },
+    outfit: {
+      coat: { col: hex(0xca8c28), trim: hex(0x78472d), hem: 0.69, flare: 0.074, sleeve: 1.72, sash: null, belt: hex(0x514437) },
+      trousers: hex(0x353541), boots: { col: hex(0x532719), top: 1.05, sole: 0.025 }, bracers: null, scarf: { col: hex(0x1c655e), tail: 0.3 }, hat: null, sword: false, hook: false,
+      hair: { col: [0.014, 0.012, 0.012], style: 'long' }, hood: hex(0xca8c28),
+    },
+  },
   ma: {
     seed: 929,
     params: { sex: 1, age: 54, height: 1.71, build: -0.35, muscle: 0.25, skin: 0.33, legRatio: 0.3, headScale: 1.0,
@@ -344,3 +389,10 @@ export const NAMED: Readonly<Record<'seven' | 'pang' | 'ma', GangRole>> = {
   },
 };
 export type NamedId = keyof typeof NAMED;
+
+/** The noodle-house exchange is filmed at arm's length, down to the hands.
+ * Use one continuous body for each principal from the walk through the cut. */
+export function storyTier(id: string, screen: 'phone' | 'desktop'): Tier {
+  const lead = id === 'shan' || id === 'qiao';
+  return screen === 'desktop' ? (lead ? 'hero' : 'heroPhone') : (lead ? 'heroPhone' : 'npc');
+}
