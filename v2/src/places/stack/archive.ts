@@ -14,6 +14,7 @@ export const ARCHIVE = {
   listener: at([17, -30, -74]),
   fragments: [at([12, -30, -75]), at([10, -30, -67]), at([7, -30, -75]), at([7, -30, -67])],
   entry: at([6.15, -38, -66]),
+  practice: at([5.1, -38, -68.15]),
   valve: at([7.5, -38, -66]),
   crank: at([9, -38, -68]),
   west: at([8.3, -36.2, -74]),

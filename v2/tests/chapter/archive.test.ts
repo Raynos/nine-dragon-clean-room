@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import type { ArchiveSave } from '../../src/chapter/archive';
+import { CHALLENGES } from '../../src/chapter/challenges';
 import type { Vec } from '../../src/core/hook';
 import { G_PLATFORM } from '../../src/core/physics';
 import { read, write } from '../../src/game/save';
@@ -146,4 +147,39 @@ it('replays the second water route for a hidden recording and fights a real divi
   drone.hit({ amount: 9000, poise: 3, knock: 0, heavy: true, dx: 0, dz: -1 });
   s.tick(10);
   expect(a.phase).toBe('records');
+}, 30000);
+
+it('runs the floodgate route out and back against the clock, with independent gate controls and practice', async () => {
+  const s = await start({ phase: 'complete', pairs: 3, crank: true, listening: false, replay: false, water: 'channel', choice: 'quiet' });
+  const { archive: a, challenges } = s.game.chapter!, coins = s.game.progress.save.coins;
+  s.game.log.raise('archive-files-returned');
+  place(s, ARCHIVE.valve);
+  use(s, 'Drain the east bay', 43);
+  until(s, 4, () => a.state.water === 'dry' && a.state.progress === 1);
+  expect(a.lap).toBeNull();
+  go(s, ARCHIVE.entry);
+  use(s, 'Start the floodgate lap');
+  expect(a.lap?.mode).toBe('timed');
+  go(s, ARCHIVE.valve);
+  use(s, 'Transfer water', 43);
+  until(s, 4, () => a.state.progress === 1);
+  const foot = { x: 7.62, y: ARCHIVE.entry.y, z: -68.65 };
+  for (const p of [foot, ARCHIVE.west, ARCHIVE.east, ARCHIVE.quiet]) go(s, p);
+  use(s, 'Isolate the drone');
+  go(s, ARCHIVE.ledger);
+  use(s, 'Copy the recovered housing list');
+  expect(challenges.best('ward')).toBeNull();
+  for (const p of [ARCHIVE.east, ARCHIVE.west, foot, ARCHIVE.entry]) go(s, p);
+  use(s, 'Return the copy to the dry passage');
+  expect(a.phase).toBe('complete');
+  expect(challenges.best('ward')).toBeGreaterThan(0);
+  expect(challenges.cosmetics[0]?.id).toBe('float-charm');
+  expect(s.game.progress.save.coins).toBe(coins + CHALLENGES.ward.coins);
+
+  go(s, ARCHIVE.practice);
+  use(s, 'Practice the floodgate lap');
+  expect(a.lap?.mode).toBe('practice');
+  const restored = await resume(s);
+  expect(restored.game.chapter!.archive.lap?.mode).toBe('practice');
+  expect(restored.game.chapter!.challenges.best('ward')).toBe(challenges.best('ward'));
 }, 30000);

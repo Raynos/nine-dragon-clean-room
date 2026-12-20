@@ -292,8 +292,8 @@ export class GameHud {
     const battery = g.chapter?.battery, reserve = !trip && !alarm && battery?.objective;
     const surge = g.chapter?.surge, relief = !trip && !alarm && !reserve && surge?.objective;
     const pump = g.chapter?.fishPump, fish = !trip && !alarm && !reserve && !relief && pump?.objective;
-    const surgical = g.chapter?.surgery.objective, windLap = g.chapter?.kite.lap;
-    const local = !power && !race?.next ? trip || windLap || alarm || reserve || relief || fish || surgical || (trainJob && request) || null : null;
+    const surgical = g.chapter?.surgery.objective, lap = g.chapter?.kite.lap ?? g.chapter?.archive.lap;
+    const local = !power && !race?.next ? trip || lap || alarm || reserve || relief || fish || surgical || (trainJob && request) || null : null;
     const work = race?.checkpoint ?? power?.target ?? local?.at ?? job?.at;
     let extra = '';
     const raid = g.log.step('the-engineer')?.goal.do === 'activity' && g.chapter?.defense.state;
@@ -312,7 +312,7 @@ export class GameHud {
         Math.round(Math.atan2(dx * v[0] + dz * v[2], -dx * v[8] - dz * v[10]) * 180 / Math.PI / 5) * 5;
       const tag = race?.next ? race.status === 'practice' ? 'Practice' : Math.max(0, LAUNDRY_LIMIT - race.time).toFixed(1) + ' s' : power ? Math.ceil(power.seconds) + ' s' : trip && trolley
         ? rings ? rings.mode === 'practice' ? 'Practice' : rings.remaining.toFixed(1) + ' s' : trolley.state.brake ? 'Braking' : (trolley.state.speed * 3.6).toFixed(0) + ' km/h'
-        : windLap ? windLap.mode === 'practice' ? 'Practice' : Math.ceil(windLap.remaining) + ' s'
+        : lap ? lap.mode === 'practice' ? 'Practice' : Math.ceil(lap.remaining) + ' s'
         : alarm && fire ? Math.ceil(fire.state.seconds) + ' s' : reserve && battery ? Math.ceil(battery.state.seconds) + ' s'
         : relief && surge ? Math.ceil(surge.state.seconds) + ' s'
         : fish && pump ? 'Air ' + Math.ceil(pump.state.oxygen*100) + '%' : local && (jam || dispatch) ? dispatch?.mode === 'practice' && !jam ? 'Practice' : Math.ceil((jam ?? dispatch)!.seconds) + ' s' : m + ' m';

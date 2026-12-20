@@ -4,6 +4,7 @@ import type { Game } from '../game/game';
 import { M } from '../metrics';
 import { ARCHIVE, ArchiveHardware, type ArchiveWater } from '../places/stack/archive';
 import type { Offer } from './chapter';
+import { CHALLENGES, type RunMode } from './challenges';
 
 const DRONE = 'flood-archive-drone';
 export const ARCHIVE_FLAGS = ['archive-files-returned', 'archive-echo'] as const;
@@ -25,6 +26,7 @@ export interface ArchiveSave {
   crank: boolean;
   water: ArchiveWater;
   replay: boolean;
+  loop?: boolean;
   choice?: Choice;
 }
 const fresh = (): ArchiveSave => ({ phase: 'idle', pairs: 0, listening: false, crank: false, water: 'flooded', replay: false });
@@ -38,6 +40,7 @@ export function readArchive(value: unknown): ArchiveSave {
   state.listening = state.phase === 'pair' && raw.listening === true;
   state.crank = raw.crank === true;
   state.replay = raw.replay === true;
+  if (state.replay && raw.loop === true && ['pump', 'open', 'fight', 'records', 'return'].includes(state.phase)) state.loop = true;
   if (raw.water === 'channel' || raw.water === 'dry') state.water = raw.water;
   if (raw.choice === 'quiet' || raw.choice === 'fight') state.choice = raw.choice;
   return state;
@@ -49,6 +52,7 @@ export class Archive {
   private readonly lift: Ride | undefined;
   private immersion = 0;
   private shaftOpen: boolean | null = null;
+  private run: { mode: RunMode; began: number } | null = null;
 
   constructor(private readonly g: Game) {
     this.save = g.save.archive = readArchive(g.save.archive);
@@ -56,6 +60,7 @@ export class Archive {
       this.save.phase = 'complete'; this.save.crank = true; this.save.water = 'channel';
     }
     this.hardware = new ArchiveHardware(g.fight.phys, this.save.water);
+    if (this.completed && this.save.loop) this.run = { mode: 'practice', began: g.save.seconds };
     this.lift = g.rides.rides.find((r) => r.spec.id === ARCHIVE.lift);
     this.sync();
   }
@@ -67,6 +72,10 @@ export class Archive {
   private get recordsOpen(): boolean { return this.save.water !== 'flooded'; }
   get completed(): boolean { return this.g.log.flag('archive-files-returned'); }
   get phase(): Phase { return this.save.phase; }
+  get lap() {
+    const run = this.run, next = run && this.objective;
+    return run && next ? { ...next, mode: run.mode, remaining: Math.max(0, CHALLENGES.ward.limit - (this.g.save.seconds - run.began)) } : null;
+  }
   private get clue(): (typeof tapes)[number] | null {
     return this.save.listening && this.save.pairs < pairing.length ? tapes[pairing[this.save.pairs]] : null;
   }
@@ -86,10 +95,10 @@ export class Archive {
       }
       case 'pump': return this.save.crank ? { at: ARCHIVE.valve, text: 'Set the reservoirs and float the filing bridge' }
         : { at: ARCHIVE.crank, text: 'Find the dry return crank down the west stair' };
-      case 'open': return { at: ARCHIVE.east, text: 'Cross to the records · Bypass or wake the archive drone' };
+      case 'open': return { at: ARCHIVE.east, text: this.run ? 'Cross on the raised float and isolate the drone' : 'Cross to the records · Bypass or wake the archive drone' };
       case 'fight': return { at: ARCHIVE.drone, text: 'Break the drone’s searchlight and recover the records' };
       case 'records': return { at: ARCHIVE.ledger, text: 'Recover the housing list' };
-      case 'return': return { at: ARCHIVE.wai, text: 'Bring the housing list up the dry stairs to Wai' };
+      case 'return': return this.run ? { at: ARCHIVE.entry, text: 'Return the copy to the dry passage' } : { at: ARCHIVE.wai, text: 'Bring the housing list up the dry stairs to Wai' };
       default: return null;
     }
   }
@@ -115,9 +124,36 @@ export class Archive {
   }
   tick(): void {
     this.sync();
+    const { hero, fight, save } = this.g, run = this.run;
+    if (run && Math.hypot(hero.pos.x - ARCHIVE.entry.x, hero.pos.z - ARCHIVE.entry.z) > 25) { this.run = null; this.save.loop = undefined; }
+    else if (run?.mode === 'timed' && (save.seconds - run.began > CHALLENGES.ward.limit || fight.fighter.down || fight.fighting)) this.stopClock();
     if (this.phase !== 'fight') return;
     this.armDrone();
     if (this.g.fight.dens.cleared(DRONE)) this.save.phase = 'records';
+  }
+
+  private startLap(mode: RunMode): void {
+    const { g } = this;
+    this.run = { mode, began: g.save.seconds };
+    g.fight.dens.remove(DRONE);
+    this.save = g.save.archive = { ...fresh(), phase: 'pump', pairs: pairing.length, crank: true, replay: true, loop: true };
+    this.sync();
+    g.say(mode === 'timed' ? `Floodgate lap · ${CHALLENGES.ward.limit} seconds · Cross the float and bring back the copy`
+      : 'Floodgate practice · Cross the float and bring back the copy', 5);
+  }
+  private stopClock(): void {
+    if (this.run?.mode !== 'timed') return;
+    this.run.mode = 'practice';
+    this.g.say('Floodgate clock ended · You can still operate the floodgate', 5);
+  }
+  private finishLap(): void {
+    const run = this.run, { g } = this;
+    if (!run) return;
+    const result = run.mode === 'timed' ? g.chapter!.challenges.complete('ward', g.save.seconds - run.began) : null;
+    this.run = null;
+    this.save.phase = 'complete';
+    this.save.loop = undefined;
+    g.say(result?.text ?? 'Floodgate practice complete', 5);
   }
   moved(): void {
     const { g } = this, { hero } = g;
@@ -144,9 +180,9 @@ export class Archive {
     if (s.phase === 'pair') this.pair(add);
     if (s.phase === 'pump') {
       if (!s.crank) add(ARCHIVE.crank, 1.18, 'Set the dry return crank', () => { s.crank = true; g.bark('diver.crank'); });
-      add(ARCHIVE.valve, 1.08, s.replay ? 'Drain the east bay' : 'Transfer water to the float chamber', () => {
+      add(ARCHIVE.valve, 1.08, s.replay && !this.run ? 'Drain the east bay' : 'Transfer water to the float chamber', () => {
         if (!s.crank) { g.say('Set the dry return crank before transferring water', 3); return; }
-        s.water = s.replay ? 'dry' : 'channel';
+        s.water = s.replay && !this.run ? 'dry' : 'channel';
         s.phase = 'open';
         this.sync();
         g.bark('diver.float');
@@ -155,6 +191,7 @@ export class Archive {
     if (s.phase === 'open' && this.hardware.settled) {
       add(ARCHIVE.quiet, 1.1, 'Isolate the drone’s power quietly', () => { s.choice = 'quiet'; s.phase = 'records'; });
       add(ARCHIVE.awaken, 1.02, 'Wake the archive survey drone', () => {
+        this.stopClock();
         s.choice = 'fight'; s.water = 'dry'; s.phase = 'fight'; this.sync(); this.armDrone(); g.bark('diver.light');
       });
     }
@@ -167,7 +204,8 @@ export class Archive {
       s.phase = 'return';
       g.bark('diver.list');
     });
-    if (s.phase === 'return') add(ARCHIVE.wai, 2.3, 'Bring the housing list to Wai', () => {
+    if (s.phase === 'return' && this.run) add(ARCHIVE.entry, 1.6, 'Return the copy to the dry passage', () => this.finishLap());
+    else if (s.phase === 'return') add(ARCHIVE.wai, 2.3, 'Bring the housing list to Wai', () => {
       s.phase = 'complete';
       if (!this.completed) {
         g.log.raise('archive-files-returned');
@@ -176,10 +214,18 @@ export class Archive {
         this.sync();
       }
     });
-    if (s.phase === 'complete') add(ARCHIVE.listener, 1.55, 'Run the dry recording trial', () => {
-      g.fight.dens.remove(DRONE);
-      this.save = g.save.archive = { ...fresh(), phase: 'pump', pairs: pairing.length, crank: true, replay: true };
-    });
+    if (s.phase === 'complete') {
+      add(ARCHIVE.listener, 1.55, 'Run the dry recording trial', () => {
+        g.fight.dens.remove(DRONE);
+        this.save = g.save.archive = { ...fresh(), phase: 'pump', pairs: pairing.length, crank: true, replay: true };
+      });
+      add(ARCHIVE.entry, 1.15, 'Start the floodgate lap', () => this.startLap('timed'));
+      add(ARCHIVE.practice, 1.3, 'Practice the floodgate lap', () => this.startLap('practice'));
+      if (this.hardware.settled) add(ARCHIVE.valve, 1.25, s.water === 'channel' ? 'Drain the east bay' : 'Float the filing bridge', () => {
+        s.water = s.water === 'channel' ? 'dry' : 'channel';
+        this.sync();
+      }, { hold: .65 });
+    }
   }
 
   private pair(add: Offer): void {
