@@ -9,6 +9,7 @@ import {
   cameraPosition, uniform, sqrt, screenCoordinate,
 } from './tsl';
 import { S } from './geo';
+import { weathering } from './weathering';
 import type { LampField } from './lamps';
 import type { LookTier } from './tier';
 import { DAY, type Day } from './day';
@@ -74,7 +75,11 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const nB = texture(ctx.noise, uvw.mul(0.37).add(seed.mul(7.31)));
   const nC = texture(ctx.noise, uvw.mul(2.9));
   const stacked = !!ctx.day.field;
-  const micro = texture(ctx.noise, vec2(uvw.x.add(uvw.y.mul(0.45)), uvw.y.sub(uvw.x.mul(0.45))).mul(8.6));
+  // Fine stone in a two metre patch, with larger water stains crossing it.
+  // Offset both in a much slower field so repeated bays do not repeat the wear.
+  const micro = stacked ? texture(weathering(), uvw.mul(0.53).add(nA.rg.mul(0.062)).add(seed))
+    : texture(ctx.noise, vec2(uvw.x.add(uvw.y.mul(0.45)), uvw.y.sub(uvw.x.mul(0.45))).mul(8.6));
+  const water = stacked ? texture(weathering(), uvw.mul(vec2(0.282, 0.105)).add(nA.gr.mul(0.037)).add(seed.mul(1.77))) : nB;
   // runs of water: wide and soft, a finer set inside them
   const dripTex = texture(ctx.noise, uvw.mul(vec2(0.31, 0.017)).add(seed)).r.mul(0.7).add(texture(ctx.noise, uvw.mul(vec2(1.9, 0.06)).add(0.5)).g.mul(0.42));
 
@@ -82,15 +87,16 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const edge = min(min(fu, fw.sub(fu)), min(fv, fh.sub(fv)));
   const fromTop = fh.sub(fv);
   // causes: water runs down from top edges, dirt splashes up from the bottom, damp sits in patches
-  const drip = wall.mul(smoothstep(0.56, 0.8, dripTex.add(nA.g.mul(0.2)))).mul(exp(fromTop.mul(-0.45)).mul(0.8).add(0.2));
+  const drip = wall.mul(smoothstep(0.56, 0.8, dripTex.add(nA.g.mul(0.2)))).mul(exp(fromTop.mul(-0.45)).mul(0.8).add(0.2))
+    .mul(stacked ? water.g.mul(0.83).add(0.32) : 1);
   const splash = wall.mul(exp(fv.mul(-2.6))).mul(nB.r.add(0.4));
   const patch = smoothstep(0.5, 0.85, nA.r);
   // the sunlit city is a kept one: a trace of dirt, a fleck of rust at an edge, no peeling (the undercity keeps it all)
   // (a stacked city by openness keeps nearly all of its dirt in the sun too: `clean` is how kept a wall is)
   const clean: N = ctx.day.field ? dayP.mul(0.2) : dayP;
   const kept = mix(float(1), float(0.06), clean);
-  const grime = clamp(drip.mul(0.8).add(splash.mul(0.5)).add(patch.mul(0.35)), 0, 1).mul(mix(float(1), float(0.1), clean));
-  const wear = stacked ? float(1).sub(smoothstep(0, 0.008, edge.sub(nC.a.mul(micro.g).mul(0.018)))) :
+  const grime = clamp(drip.mul(0.8).add(splash.mul(0.5)).add(patch.mul(stacked ? 0.23 : 0.35)), 0, 1).mul(mix(float(1), float(0.1), clean));
+  const wear = stacked ? float(1).sub(smoothstep(0, 0.008, edge.sub(nC.a.mul(micro.a).mul(0.015)))) :
     float(1).sub(smoothstep(0.0, 0.022, edge.sub(nC.a.mul(0.04))));
 
   const base = aCol.rgb.mul(mix(vec3(1), tint, tintable));
@@ -103,14 +109,16 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   let c0: N = base.mul(mix(nB.r.mul(0.44).add(0.78), nB.r.mul(0.16).add(0.92), clean)).mul(nC.r.mul(0.16).add(0.92));
   c0 = mix(c0, c0.mul(dirt), grime);
   c0 = mix(c0, base.mul(1.3), wear.mul(0.35));
-  const h0 = nC.r.mul(0.003).add(nB.r.mul(0.004)).sub(wear.mul(0.004));
+  const h0 = nC.r.mul(stacked ? 0.0016 : 0.003).add(nB.r.mul(0.004)).sub(wear.mul(0.004));
 
   // 1 painted plaster, peeling to the render under it
-  const peel = smoothstep(0.6, 0.66, nB.g.mul(0.55).add(nA.r.mul(0.35)).add(wear.mul(0.5)).add(nC.a.mul(0.15))).mul(float(1).sub(clean));
-  let c1: N = mix(base.mul(nB.r.mul(0.3).add(0.85)), mix(vec3(0.3, 0.29, 0.27), vec3(0.66, 0.63, 0.56), clean).mul(nC.r.mul(0.5).add(0.7)).mul(ctx.day.field ? 0.45 : 1), peel);
+  const peel = stacked ? smoothstep(0.77, 0.88, nB.g.mul(0.23).add(nA.r.mul(0.19)).add(micro.r.mul(0.36))
+    .add(water.g.mul(0.20)).add(micro.b.mul(0.36)).add(wear.mul(0.33)).add(grime.mul(0.37)).add(nC.a.mul(0.15))) :
+    smoothstep(0.6, 0.66, nB.g.mul(0.55).add(nA.r.mul(0.35)).add(wear.mul(0.5)).add(nC.a.mul(0.15))).mul(float(1).sub(clean));
+  let c1: N = mix(base.mul(nB.r.mul(stacked ? 0.15 : 0.3).add(stacked ? 0.925 : 0.85)), mix(vec3(0.3, 0.29, 0.27), vec3(0.66, 0.63, 0.56), clean).mul(nC.r.mul(0.5).add(0.7)).mul(stacked ? 0.60 : 1), peel);
   c1 = mix(c1, c1.mul(dirt), grime);
   const r1 = mix(float(0.7), float(0.9), peel);
-  const h1 = peel.mul(-0.003).add(nC.r.mul(0.002));
+  const h1 = peel.mul(stacked ? -0.0018 : -0.003).add(nC.r.mul(stacked ? 0.0009 : 0.002));
 
   // 2 glazed tile, some fallen
   const tg = uvw.mul(9.0);
@@ -316,11 +324,27 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
     const hard = any(S.paintedMetal, S.bareMetal, S.lacquer, S.gold);
     const bevel = smoothstep(0, 0.012, edge).oneMinus().mul(hard);
     const scuff = bevel.mul(micro.r.mul(0.45).add(0.1)).mul(nC.a);
-    const speck = micro.a.sub(0.45).mul(0.48).add(nC.b.sub(0.5).mul(0.24));
-    const dark = wall.mul(smoothstep(0.0, 0.55, fv).oneMinus()).mul(cement).mul(0.43);
-    albWet = mix(albWet.mul(speck.mul(cement).add(1)).mul(dark.oneMinus()), vec3(0.37, 0.32, 0.25), scuff);
-    rough = mix(rough.add(speck.mul(0.26)), float(0.18), bevel);
-    relief = height.add(micro.a.mul(0.0023).mul(cement)).sub(bevel.mul(0.0037));
+    const speck = micro.r.sub(0.5).mul(0.56).add(water.r.sub(0.5).mul(0.18)).add(nC.b.sub(0.5).mul(0.14));
+    const face = wall.mul(cement).mul(step(1.7, min(fw, fh)));
+    const broad = face.mul(smoothstep(2.4, 4, fw));
+    const aa = min(float(0.18), fwidth(fu).add(fwidth(fv)).mul(0.48));
+    // A storey is built in lifts. A shallow reveal and a narrow bright
+    // edge give the joint a lip, with a long stain below it after a shower.
+    const width = mix(float(1.85), float(3.25), is(S.plaster));
+    const u = fract(fu.div(width).add(key)).mul(width), v = fract(fv.div(3.5)).mul(3.5);
+    const dist = min(min(u, width.sub(u)), min(v, float(3.5).sub(v)));
+    const joint = broad.mul(smoothstep(0, aa.add(0.019), dist).oneMinus()).mul(smoothstep(0.13, 0.011, aa));
+    const lip = broad.mul(smoothstep(0.063, 0.024, v)).mul(smoothstep(0.13, 0.01, aa));
+    const streaks = water.g.mul(0.58).add(micro.g.mul(0.26)).mul(face).mul(exp(fromTop.mul(-0.71)).add(exp(v.sub(3.5).mul(0.88))).add(0.5));
+    const cracks = micro.b.mul(0.46).add(water.b.mul(nA.g).mul(0.55)).mul(cement);
+    const stain = streaks.mul(0.47).add(cracks).add(joint.mul(0.44)).sub(lip.mul(0.16)).clamp(-0.2, 0.85);
+    const foot = exp(fv.mul(-4)).mul(0.59).add(exp(fromTop.mul(-3.4)).mul(0.34));
+    const sides = exp(min(fu, fw.sub(fu)).mul(-5)).mul(0.21);
+    const dark = foot.add(sides).mul(face);
+    const grain = speck.mul(cement.add(hard.mul(0.6)));
+    albWet = mix(albWet.mul(grain.add(1)).mul(dark.oneMinus()).mul(stain.oneMinus()), vec3(0.37, 0.32, 0.25), scuff);
+    rough = mix(rough.add(grain.mul(0.38)).sub(streaks.mul(0.21)), float(0.18), bevel);
+    relief = height.add(micro.a.mul(0.00135).mul(cement)).sub(bevel.mul(0.0037)).sub(joint.mul(0.007)).sub(cracks.mul(0.0016));
   }
 
   // a bay's wall under what hangs over it: in its shadow as far down as the sun's height and the wall's turn to the

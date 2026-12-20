@@ -10,6 +10,7 @@ import { Geo, NX, NY, NZ, PX, PY, PZ, S, type SurfaceId } from './geo';
 import { KitBatch, type KitChunk } from './kit';
 import { rng } from './rng';
 import { frontRelief, pickFront } from './fronts';
+import { serviceWall } from './service-wall';
 import type { Look } from './index';
 import { MESH } from './surface';
 
@@ -215,8 +216,9 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; fla
   // a colour that is one of several is chosen by where the part stands, so a building is one paint from foot to roof
   const each = (p: PlacePart) => { const h = Math.sin(p.x * 12.9898 + p.y * 4.1 + p.z * 78.233) * 43758.5453; return h - Math.floor(h); };
   const here = (p: PlacePart, n: number) => { const h = Math.sin(Math.floor(p.x / 9) * 12.9898 + Math.floor(p.z / 9) * 78.233 + n * 3.7) * 43758.5453; return h - Math.floor(h); };
-  for (const p of input.parts) {
+  for (const [partNumber, p] of input.parts.entries()) {
     if (p.ghost || p.shade === 'folk' || p.home !== undefined || (p.mark !== undefined && drawn.has(p.mark)) || hid.has(p)) continue;
+    if (look.day.field && p.hy > 1.7) serviceWall(small, look, chunk, p, input.parts[partNumber + 1], each(p));
     const sh = SHADES[p.shade] ?? SHADES.mass, thin = Math.min(p.hx, p.hy, p.hz);
     let c: RGB = sh.pick ? sh.pick[Math.floor(here(p, sh.pick.length) * sh.pick.length)] : sh.c;
     let s: SurfaceId = sh.s;
