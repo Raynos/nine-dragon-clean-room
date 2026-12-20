@@ -41,6 +41,9 @@ export const DEEDS = {
   blade: '<path class="s" d="M24 1l4 6v23h-8V7zM13 30h22v4H13zM21.500 34h5v9h-5z"/><path class="m" d="M24 6v22"/><circle class="a" cx="24" cy="45" r="2.500"/>',
   swap: '<path class="l" d="M8 20A17 17 0 0 1 38 13M40 28A17 17 0 0 1 10 35"/><path class="s" d="M44 6v15H29zM4 42V27h15z"/>',
   reload: '<path class="l" d="M39 12A19 19 0 1 0 43 27"/><path class="s" d="M44 3v15H29z"/><path class="a" d="M27 14 17 26h6l-3 9 11-13h-6z"/>',
+  chase: '<path class="s" d="M8 42Q23 35 27 16L16 18 33 3 44 23 35 19Q31 40 8 42Z"/><path class="a" d="M4 33Q15 29 20 19Q19 31 4 33Z"/>',
+  slam: '<path class="s" d="M20 4H28V22L39 18 24 35 9 18 20 22Z"/><path class="a" d="M2 31 17 38 8 37 4 45 17 41 25 46 32 41 45 45 39 37 46 31 31 37 24 40 17 37Z"/>',
+  throw: '<path class="s" d="M5 32Q2 16 18 13L30 12V4L46 16 30 29V20L17 21Q5 23 5 32Z"/><path class="a" d="M7 33 13 25 22 27 26 36 18 44 8 42Z"/>',
   gale: '<path class="a" d="M3 20C10 8 27 3 44 9 29 8 14 12 3 20z"/><path class="s" d="M3 31C12 17 30 13 46 21 31 19 15 22 3 31z"/><path class="a" d="M6 42C14 29 30 25 45 33 31 31 17 34 6 42z"/>',
   swallow: '<path class="s" d="M3 9c10 1 17 5 21 11C29 11 36 6 46 5 41 11 37 18 33 25c1 5-1 8-4 10l2 11-7-8-9 4 4-10C10 27 5 19 3 9z"/><path class="m" d="M8 13c7 2 12 6 16 12M41 9c-6 4-11 9-14 15"/><circle class="a" cx="29" cy="27" r="2"/>',
   thunder: '<path class="s" d="M10 24V12a2.700 2.700 0 0 1 5.400 0V8a2.700 2.700 0 0 1 5.400 0V6a2.700 2.700 0 0 1 5.400 0v3a2.700 2.700 0 0 1 5.400 0v16l3-5c2-3 7-1 5 3l-7 15c-2 4-5 7-11 7-8 0-11.600-6-11.600-12z"/><path class="a" d="M25 17 15 30h7l-3 11 12-15h-7l4-9z"/>',
@@ -48,7 +51,7 @@ export const DEEDS = {
 } as const;
 export type DeedId = keyof typeof DEEDS;
 /** what a thumb's button is called now, and so which picture is on it */
-export const NAMED: Record<string, DeedId> = { Jump: 'jump', Dodge: 'dodge', Parry: 'parry', Hook: 'grapple', Cut: 'cut', Finish: 'cut', Counter: 'cut', Fire: 'fire', Sights: 'aim', Bow: 'bow', Blade: 'blade', Swap: 'swap' };
+export const NAMED: Record<string, DeedId> = { Jump: 'jump', Dodge: 'dodge', Parry: 'parry', Hook: 'grapple', Throw: 'throw', Cut: 'cut', Chase: 'chase', Slam: 'slam', Finish: 'cut', Counter: 'cut', Fire: 'fire', Sights: 'aim', Bow: 'bow', Blade: 'blade', Swap: 'swap' };
 export const deed = (id: DeedId): string => `<svg class="deed" viewBox="0 0 48 48" aria-hidden="true">${DEEDS[id]}</svg>`;
 
 // (every colour thing has the same ink round it, so they are one set)

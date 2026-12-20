@@ -3,7 +3,7 @@
 // Where each stands is ui/skin.css. A thumb has its own buttons (ui/touch.ts), so the bar's slots are a desk's alone.
 import { WEAPONS } from '../combat/data';
 import type { Fight } from '../combat/fight';
-import { keyName, type Deed } from '../core/keys';
+import { keyName, USUAL, type Deed } from '../core/keys';
 import type { Foe } from '../foes/foe';
 import { M } from '../metrics';
 import { deed, icon, type DeedId, type IconId } from '../ui/icons';
@@ -19,7 +19,7 @@ export interface Read { stagger?: number; broken?: boolean; rank?: 'common' | 'e
 /** a thing to do: its picture, its word, the key or the side of the mouse that does it, and which side of the health it is on */
 export interface Slot { id: string; icon: DeedId; name: string; side: 'left' | 'right'; deed?: string; mouse?: 'left' | 'right'; /** can it be done now? */ ready: boolean; /** it is on, or it is the moment for it */ lit?: boolean; count?: string; /** 1 to 0: how much of the wait is left */ wait?: number }
 
-const SKILL: Record<string, DeedId> = { gale: 'gale', swallow: 'swallow', thunder: 'thunder', dragon: 'dragon' };
+const SKILL: Record<string, DeedId> = { rise: 'swallow', reversal: 'gale', sweep: 'thunder', ultimate: 'dragon', gale: 'gale', swallow: 'swallow', thunder: 'thunder', dragon: 'dragon' };
 /** the buttons' side of it: the same for a thumb and for a key */
 export function skillsOf(f: Skilled): Slot[] {
   const out = (f.skills ?? []).map((s): Slot => ({ id: s.id, icon: SKILL[s.id] ?? 'heavy', name: s.name, side: 'left', deed: s.deed, ready: s.left <= 0, wait: s.cooldown > 0 ? Math.max(0, s.left / s.cooldown) : 0, count: s.left > 0 ? `${Math.ceil(s.left)}` : undefined }));
@@ -29,22 +29,22 @@ export function skillsOf(f: Skilled): Slot[] {
 
 /** what the bar shows now. Nothing that cannot be had yet: the bow comes with its level, the second blade with its own */
 export function slots(fight: Fight): Slot[] {
-  const f = fight.fighter, more = f as unknown as Skilled, h = fight.hero, up = h.stamina >= M.dodgeCost, bow = f.drawn === 'ranged', out: Slot[] = [];
+  const f = fight.fighter, h = fight.hero, up = h.stamina >= M.dodgeCost, bow = f.drawn === 'ranged', out: Slot[] = [];
   const cut = f.finish ? 'Finish' : f.counter > 0 ? 'Counter' : f.follow, grab = f.grab;
   if (bow) out.push(
     { id: 'fire', icon: 'fire', name: 'Shoot', side: 'left', mouse: 'left', ready: f.reloading <= 0 && f.ammo > 0, count: `${f.ammo}` },
     { id: 'aim', icon: 'aim', name: 'Aim', side: 'left', mouse: 'right', ready: true, lit: f.aiming },
     { id: 'reload', icon: 'reload', name: 'Load', side: 'left', deed: 'reload', ready: f.ammo < WEAPONS.crossbow.mag, lit: f.reloading > 0 },
   ); else out.push(
-    { id: 'attack', icon: 'cut', name: cut ?? 'Cut', side: 'left', mouse: 'left', ready: true, lit: !!cut },
+    { id: 'attack', icon: cut === 'Chase' ? 'chase' : cut === 'Slam' ? 'slam' : 'cut', name: cut ?? 'Cut', side: 'left', mouse: 'left', ready: true, lit: !!cut },
     { id: 'heavy', icon: 'heavy', name: 'Heavy', side: 'left', mouse: 'right', ready: up },
   );
-  if (!bow && more.counter !== undefined) out.push({ id: 'parry', icon: 'parry', name: 'Parry', side: 'left', deed: 'parry', ready: true });
-  out.push(...skillsOf(more));
+  if (!bow) out.push({ id: 'parry', icon: 'parry', name: 'Parry', side: 'left', deed: 'parry', ready: true });
+  out.push(...skillsOf(f));
   out.push(
     { id: 'dodge', icon: 'dodge', name: 'Dodge', side: 'right', deed: 'dodge', ready: up },
     { id: 'jump', icon: 'jump', name: 'Jump', side: 'right', deed: 'jump', ready: true },
-    { id: 'grapple', icon: 'grapple', name: grab ? 'Throw' : 'Hook', side: 'right', deed: 'grapple', ready: !!grab || h.hook !== null || f.hookFoe !== null, lit: !!grab || h.hook !== null },
+    { id: 'grapple', icon: grab ? 'throw' : 'grapple', name: grab ? 'Throw' : 'Hook', side: 'right', deed: 'grapple', ready: !!grab || h.hook !== null || f.hookFoe !== null, lit: !!grab || h.hook !== null },
   );
   if (f.has('crossbow')) out.push({ id: 'holster', icon: bow ? 'blade' : 'bow', name: bow ? 'Blade' : 'Bow', side: 'right', deed: 'holster', ready: true });
   if (f.has('butterfly') && !bow) out.push({ id: 'nextMelee', icon: 'swap', name: 'Swap', side: 'right', deed: 'nextMelee', ready: true });
@@ -82,9 +82,7 @@ export class Feed {
 
 const SCREENS: readonly (readonly [ScreenId, IconId, string, Deed])[] = [['bag', 'bag', 'Bag', 'bag'], ['character', 'character', 'Courier', 'character'], ['log', 'log', 'Log', 'log'], ['map', 'map', 'Map', 'map']];
 const MOUSE = (side: 'left' | 'right'): string => `<kbd class="mouse"><svg viewBox="0 0 18 24" role="img" aria-label="${side} mouse button"><path class="whole" d="M9 2C4 2 2 5 2 9v6c0 4 3 7 7 7s7-3 7-7V9c0-4-2-7-7-7z"/><path class="on" d="${side === 'left' ? 'M9 2C4 2 2 5 2 9v1h7z' : 'M9 2c5 0 7 3 7 7v1H9z'}"/><path d="M9 2C4 2 2 5 2 9v6c0 4 3 7 7 7s7-3 7-7V9c0-4-2-7-7-7zM2 10h14M9 2v8"/></svg></kbd>`;
-/** the keys of what the fight adds, until the player's own say (core/keys.ts) */
-const USUAL: Record<string, string> = { parry: 'KeyX', skill1: 'Digit2', skill2: 'Digit3', skill3: 'Digit4', ultimate: 'KeyZ' };
-const keyOf = (deed: string): string => (settings.keys as Record<string, string>)[deed] ?? USUAL[deed] ?? '';
+const keyOf = (deed: string): string => (settings.keys as Record<string, string>)[deed] ?? USUAL[deed as Deed] ?? '';
 
 export class DeskHud {
   private readonly bar = document.createElement('div');

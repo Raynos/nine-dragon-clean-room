@@ -5,10 +5,13 @@ import { USUAL, type Deed, type Keys } from './keys';
 
 export type Action =
   | 'jump' | 'dodge' | 'parry' | 'sprint' | 'attack' | 'heavy' | 'fire' | 'aim' | 'reload' | 'grapple' | 'interact'
-  | 'holster' | 'nextMelee' | 'nextRanged' | 'skill' | 'heal' | 'map' | 'menu' | 'bag' | 'quests';
+  | 'holster' | 'nextMelee' | 'nextRanged' | 'rise' | 'reversal' | 'sweep' | 'ultimate' | 'skill' | 'heal' | 'map' | 'menu' | 'bag' | 'quests';
 
 /** what each deed of the keys is to the game; the four ways to walk are read as they are held */
-const DOES: Partial<Record<Deed, Action>> = { jump: 'jump', dodge: 'dodge', parry: 'parry', attack: 'attack', aim: 'aim', grapple: 'grapple', interact: 'interact', holster: 'holster', nextMelee: 'nextMelee', reload: 'reload' };
+const DOES: Partial<Record<Deed, Action>> = { jump: 'jump', dodge: 'dodge', parry: 'parry', attack: 'attack', aim: 'aim', grapple: 'grapple', interact: 'interact', holster: 'holster', nextMelee: 'nextMelee',
+  nextRanged: 'nextRanged', reload: 'reload', rise: 'rise', reversal: 'reversal', sweep: 'sweep', ultimate: 'ultimate',
+};
+const PAD_SKILLS: readonly Action[] = ['rise', 'reversal', 'sweep', 'ultimate'];
 
 /** How far a drag of (dx, dy) CSS pixels turns the camera (rad): slow drags are precise, fast flicks turn far. */
 export function touchTurn(dx: number, dy: number, sens: number): { x: number; y: number } {
@@ -200,13 +203,17 @@ export class Input {
       if (Math.hypot(ax, ay) > 0.18) { x = ax; y = -ay; this.device = 'gamepad'; }
       const rx = p.axes[2] ?? 0, ry = p.axes[3] ?? 0;
       if (Math.hypot(rx, ry) > 0.14) { this.lookX += rx * 0.045; this.lookY += ry * 0.035; }
-      const map: [number, Action][] = [[0, 'jump'], [1, 'dodge'], [2, 'attack'], [3, 'heavy'], [4, 'grapple'], [5, 'holster'], [6, 'aim'], [7, 'fire'], [9, 'menu'], [8, 'map'], [12, 'heal'], [13, 'interact'], [14, 'nextMelee'], [15, 'nextRanged']];
+      const map: [number, Action][] = [[0, 'jump'], [1, 'dodge'], [2, 'attack'], [3, 'heavy'], [4, 'grapple'], [5, 'holster'], [6, this.rangedMode ? 'aim' : 'parry'], [7, 'fire'], [9, 'menu'], [8, 'map'], [12, 'heal'], [13, 'interact'], [14, 'nextMelee'], [15, 'nextRanged']];
       for (const [bi, a] of map) {
         const d = !!p.buttons[bi]?.pressed;
-        if (d !== (this.padHeld.get(bi) ?? false)) {
-          this.padHeld.set(bi, d);
-          this.set(a === 'attack' && this.rangedMode ? 'fire' : a, d);
-        }
+        const was = this.padHeld.get(bi);
+        // Hold the left stick button and tap a face button for a technique.
+        // Keep the binding from press to release, even across a weapon change.
+        if (d && !was) {
+          const action = bi < 4 && p.buttons[10]?.pressed ? PAD_SKILLS[bi] : a === 'attack' && this.rangedMode ? 'fire' : a;
+          this.padHeld.set(bi, action);
+          this.set(action, true);
+        } else if (!d && was) { this.padHeld.delete(bi); this.set(was, false); }
       }
       break;
     }
@@ -214,5 +221,5 @@ export class Input {
     this.move.y = this.blocked ? 0 : y;
     // sprint: shift held while moving (dodge fires on tap, see player)
   }
-  private padHeld = new Map<number, boolean>();
+  private padHeld = new Map<number, Action>();
 }

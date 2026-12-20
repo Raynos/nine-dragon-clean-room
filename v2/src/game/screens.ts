@@ -1,5 +1,6 @@
 // Four of the full screens, and what the pause is for: who the Courier is by now, what they have, what they can do, what
 // has been, and the settings. The frame round them is ui/screen.ts; the map is its own.
+import { SKILLS } from '../combat/skills';
 import { expectedTier, heroHp, levelScale, tierMul } from '../combat/balance';
 import { RULES, WEAPONS, type WeaponId } from '../combat/data';
 import { keyName } from '../core/keys';
@@ -43,7 +44,8 @@ const blow = (id: WeaponId, p: ProgressSave, gear: Gear): number => { const w = 
 /** what a level gives, in words */
 export const gives = (level: number): string => {
   const arm = ORDER.find((id) => WEAPONS[id].unlock === level), health = level > 1 ? `+${heroHp(level) - heroHp(level - 1)} health, harder cuts` : '';
-  return [arm ? `<b>${WEAPONS[arm].name}</b>` : '', health].filter(Boolean).join('<br>');
+  const skill = Object.values(SKILLS).find((x) => x.level === level);
+  return [skill?.name, arm ? `<b>${WEAPONS[arm].name}</b>` : '', health].filter(Boolean).join('<br>');
 };
 
 export function characterSheet(p: ProgressSave, drawn: WeaponId, thumbs: boolean, gear: Gear = newGear()): string {
@@ -98,6 +100,9 @@ const times = (n: number): string => `${Math.round((n - 1) * 100)}%`;
 const CAN: readonly Can[] = [
   { pic: 'cut', name: 'Cut', level: 1, what: 'Three in a row, and the third is the hardest.', keys: () => 'Left mouse', thumb: 'Tap the red button' },
   { pic: 'heavy', name: 'Heavy strike', level: 1, what: 'Slow, and it breaks a guard.', keys: () => 'Right mouse', thumb: 'Hold the red button' },
+  { pic: 'chase', name: 'Launch', level: 1, what: 'Hold a jian cut to lift an unarmoured foe. Cut to chase, then cut again to slam.', keys: () => 'Hold left mouse or press forward and right mouse', thumb: 'Hold Cut, release and tap twice' },
+  { pic: 'parry', name: 'Parry', level: 1, what: 'Turn a normal blow aside just before contact. Cut to counter. Dodge a heavy attack.', keys: key('parry'), thumb: 'Tap Parry just before contact' },
+  { pic: 'throw', name: 'Throw', level: 1, what: 'Hook a staggered foe up close and steer the throw into a wall. A broken foe can also be finished with Cut.', keys: key('grapple'), thumb: 'Steer and tap Throw' },
   { pic: 'dodge', name: 'Dodge', level: 1, what: `Go just before a blow lands: you get your breath back, and your next cut is ${times(RULES.slipMul)} harder.`, keys: key('dodge'), thumb: 'The running figure' },
   { pic: 'jump', name: 'Jump', level: 1, what: 'Press again in the air for a second jump, and hold to glide.', keys: key('jump'), thumb: 'The arrows up' },
   { pic: 'grapple', name: 'Hook', level: 1, what: 'Up to a hook in the wall, or it pulls a foe to you. A heavy one stays, and you go to him.', keys: key('grapple'), thumb: 'The hook, when it is lit' },
@@ -108,7 +113,7 @@ const CAN: readonly Can[] = [
 export function skillsSheet(level: number, skilled: Skilled, thumbs: boolean): string {
   const row = (pic: DeedId, name: string, what: string, how: string, later: number): string => `<li class="${later ? 'later' : ''}"><span class="tile">${deed(pic)}</span><div><h4>${name}</h4><p>${what}</p><small>${later ? `Yours at level ${later}` : how}</small></div></li>`;
   const won = [...(skilled.skills ?? []), ...(skilled.ultimate ? [skilled.ultimate] : [])], pics = new Map(skillsOf(skilled).map((s) => [s.id, s.icon]));
-  const own = won.map((s) => row(pics.get(s.id)!, s.name, s.what ?? '', thumbs ? 'Its own button' : keyName((settings.keys as Record<string, string>)[s.deed] ?? ''), (s.level ?? 1) > level ? s.level! : 0)).join('');
+  const own = won.map((s) => row(pics.get(s.id)!, s.name, s.what ?? '', thumbs ? 'Hold the weapon button and slide to this technique' : keyName((settings.keys as Record<string, string>)[s.deed] ?? ''), (s.level ?? 1) > level ? s.level! : 0)).join('');
   return `${own ? `<section><h3>Skills</h3><ul class="can">${own}</ul></section>` : ''}<section><h3>What you can do</h3><ul class="can">${CAN.map((c) => row(c.pic, c.name, c.what, thumbs ? c.thumb : c.keys(), c.level > level ? c.level : 0)).join('')}</ul></section>`;
 }
 
@@ -182,7 +187,7 @@ export function gameScreens(g: Game, desk: Desk): void {
       body.addEventListener('click', (e) => { const id = (e.target as HTMLElement).dataset.quest; if (id) { g.log.track(id); draw(); } });
     },
   });
-  addScreen({ id: 'skills', name: 'Skills', zh: '武功', icon: ICONS.skills, open(body) { body.innerHTML = skillsSheet(g.progress.save.level, g.fight.fighter as unknown as Skilled, touch()); } });
+  addScreen({ id: 'skills', name: 'Skills', zh: '武功', icon: ICONS.skills, open(body) { body.innerHTML = skillsSheet(g.progress.save.level, g.fight.fighter, touch()); } });
   let sheet: SettingsSheet | null = null;
   addScreen({
     id: 'settings', name: 'Settings', zh: '設定', icon: ICONS.settings,

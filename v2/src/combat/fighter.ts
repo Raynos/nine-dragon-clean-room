@@ -16,6 +16,7 @@ import { COUNTER, FINISHER, RULES, WEAPONS, type Melee, type Move, type Ranged, 
 import type { Hit, Tell } from './events';
 import type { Fight } from './fight';
 import { CHASE, FLIGHT, grabbable, launchable, LIFT, SPIKE, THROW } from './techniques';
+import { COOLDOWNS, SKILLS, TECHNIQUES, Techniques, type SkillId } from './skills';
 
 /** what a fight reads of the sticks and buttons: core/input.ts, or a bot */
 export interface FightControls {
@@ -29,6 +30,17 @@ const DT = M.tick;
 const rad = (deg: number) => (deg / 360) * TAU;
 
 export class Fighter {
+  private readonly arts = new Techniques();
+  readonly cooldowns = this.arts.left;
+  get skills() {
+    return COOLDOWNS.filter((id) => this.level >= SKILLS[id].level).map((id) => ({ ...SKILLS[id], left: this.cooldowns[id] }));
+  }
+  get ultimate() { return this.level < SKILLS.ultimate.level ? null : { ...SKILLS.ultimate, charge: this.arts.charge }; }
+  useSkill(id: SkillId): boolean {
+    if (!this.alive || this.fight.boss.holds || this.paired || !this.arts.ready(id, this.level)) return false;
+    this.arts.queue(id, RULES.buffer);
+    return true;
+  }
   hp: number;
   maxHp: number;
   melee: 'jian' | 'butterfly' = 'jian';
@@ -96,6 +108,7 @@ export class Fighter {
   // ---------------------------------------------------------------- before the Mover
   before(c: FightControls, look: Look): Controls {
     const h = this.hero;
+    this.arts.tick(DT);
     this.flinch -= DT; this.mercy -= DT; this.cool -= DT; this.hookCool -= DT; this.edge -= DT; this.landT -= DT; this.parrying -= DT; this.parryRest -= DT; this.counter -= DT; this.chainT += DT; this.quiet += DT;
     if (h.grounded) {
       if (this.airSwings) this.airTarget = null;
@@ -109,13 +122,16 @@ export class Fighter {
     if (!this.alive) return STILL;
 
     if (!this.paired) this.swap(c);
+    for (const id of TECHNIQUES) if (c.consume(id, RULES.buffer)) this.useSkill(id);
     const sy = Math.sin(look.yaw), cy = Math.cos(look.yaw), wx = -sy * c.move.y + cy * c.move.x, wz = -cy * c.move.y - sy * c.move.x;
     const stick = Math.hypot(wx, wz) > 0.3 ? Math.atan2(wx, wz) : null;
 
     if (this.plunge) this.tickPlunge();
     else if (this.free() && (h.st === 'move' || h.st === 'glide' || h.st === 'dive')) {
       this.sights = clamp(this.sights + (this.aiming ? DT : -DT) / RULES.aimTime, 0, 1);
-      if (this.drawn === 'ranged') this.tickRanged(c, look); else this.tickMelee(c, stick);
+      if (!this.startSkill(stick)) {
+        if (this.drawn === 'ranged') this.tickRanged(c, look); else this.tickMelee(c, stick);
+      }
     }
     const toward = this.drawn === 'ranged' && h.st !== 'glide' && h.st !== 'dive' ? 1 : 0;
     this.fp = clamp(this.fp + (toward ? DT : -DT) / RULES.drawTime, 0, 1);
@@ -165,22 +181,41 @@ export class Fighter {
   }
 
   // ---------------------------------------------------------------- weapons in hand
+  private draw(to: 'melee' | 'ranged'): void {
+    if (to === 'ranged' && !this.has('crossbow')) return;
+    this.drawn = to; this.act = null; this.chain = 0; this.aiming = false; this.charge = 0;
+    this.airTarget = null; this.queued = null;
+    this.fight.emit({ type: 'draw', weapon: this.weapon.id });
+  }
   private swap(c: FightControls): void {
-    const draw = (to: 'melee' | 'ranged') => {
-      if (to === 'ranged' && !this.has('crossbow')) return;
-      this.drawn = to; this.act = null; this.chain = 0; this.aiming = false; this.charge = 0;
-      this.airTarget = null; this.queued = null;
-      this.fight.emit({ type: 'draw', weapon: this.weapon.id });
-    };
-    if (c.consume('holster')) draw(this.drawn === 'melee' ? 'ranged' : 'melee');
-    if (c.consume('nextRanged') && this.drawn !== 'ranged') draw('ranged');
+    if (c.consume('holster')) this.draw(this.drawn === 'melee' ? 'ranged' : 'melee');
+    if (c.consume('nextRanged') && this.drawn !== 'ranged') this.draw('ranged');
     if (c.consume('nextMelee')) {
       if (this.drawn === 'melee' && this.has('butterfly')) this.melee = this.melee === 'jian' ? 'butterfly' : 'jian';
-      draw('melee');
+      this.draw('melee');
     }
   }
 
   // ---------------------------------------------------------------- melee
+  private startSkill(stick: number | null): boolean {
+    const id = this.arts.queued, h = this.hero;
+    if (!id || !h.grounded || h.st !== 'move' || this.parrying > 0 || this.paired || this.fight.boss.holds) return false;
+    if ((this.act && this.act.t < this.act.move.next) || !this.arts.ready(id, this.level)) return false;
+    const { move } = SKILLS[id], p = h.pos;
+    let chosen: Foe | null = null;
+    if (id === 'reversal') {
+      chosen = this.target(move.lunge, stick);
+      if (!chosen || !chosen.grounded || Math.abs(chosen.pos.y - p.y) > 0.6 || !this.fight.clear(this.eye, chosen.chest)) return false;
+      const x = chosen.pos.x - p.x, z = chosen.pos.z - p.z, d = Math.hypot(x, z);
+      if (d > move.lunge || !this.room(Math.atan2(x, z), d + move.through!)) return false;
+    }
+    if (this.drawn === 'ranged') this.draw('melee');
+    this.arts.spend(id);
+    this.airTarget = null; this.chain = 0; this.counter = 0;
+    this.swing(WEAPONS[this.melee], move, stick, chosen);
+    if (chosen) this.fight.emit({ type: 'reel', foe: chosen });
+    return true;
+  }
   /** In grappling range, a stagger or charging rush takes priority over an anchor behind it. */
   get grab(): Foe | null {
     if (!this.free() || this.drawn !== 'melee' || this.hero.st !== 'move' || !this.hero.grounded || this.paired || this.parrying > 0) return null;
@@ -280,7 +315,7 @@ export class Fighter {
     const f = chosen ?? this.target(Math.max(move.reach + move.lunge, move.reach * 0.55 + RULES.stepMost) + (move.lunge > RULES.stepMost - 1 ? RULES.reachOut : 0.6), stick);
     const yaw = f ? Math.atan2(f.pos.x - p.x, f.pos.z - p.z) : stick ?? h.facing;
     let lunge = stick === null ? 0.2 * move.lunge : 0.5 * move.lunge;
-    if (f) {
+    if (f && move.lunge > 0) {
       const d = Math.hypot(f.pos.x - p.x, f.pos.z - p.z);
       lunge = clamp(d - f.kind.radius - move.reach * 0.55, 0, Math.max(move.lunge, RULES.stepMost));
       if (move.through && this.room(yaw, d + move.through)) lunge = Math.min(d + move.through, move.lunge + move.through);
@@ -328,6 +363,7 @@ export class Fighter {
     this.fight.freeze(RULES.finishStop);
     this.fight.emit({ type: 'hit', hit: { foe: f, weapon: w, move: FINISHER.id, amount: r.amount, crit: true, behind: false, blocked: false, killed: r.killed, heavy: true, dx, dz, at: f.chest, stop: RULES.finishStop } });
     this.fight.emit({ type: 'finish', foe: f, killed: r.killed });
+    this.arts.credit('finish', this.level, 0.21);
     this.quiet = 0;
   }
   /** a blow on the raised blade */
@@ -339,6 +375,7 @@ export class Fighter {
     h.stamina = Math.min(M.staminaMax, h.stamina + RULES.parryStamina);
     this.fight.freeze(near ? RULES.parryStop : 2);
     this.fight.emit({ type: 'parry', tell, at, near });
+    this.arts.credit('parry', this.level, 0.2);
     if (tell.attack.strike === 'shot') this.fight.shots.fire({ by: 'hero', p: at, d, speed: 60, far: 40, r: 0.12, charged: false, onFoe: (f, to) => this.land(f, { weapon: 'crossbow', move: 'sent back', base: WEAPONS.jian.base, mul: 1.2, poise: 2, knock: 3, heavy: false, stop: 3, dx: x / l, dz: z / l, at: to }) });
     foe.turnedAside(near);
   }
@@ -357,7 +394,8 @@ export class Fighter {
     const { move } = a, live = move.wind + move.active;
     // the step in: done as the blade goes live; a cut that goes through keeps on until it is over
     const pair = this.paired;
-    const step = move.through ? live : pair ? RULES.pairStep : move.wind, pace = a.lunge / (step + a.late);
+    const reversing = move === SKILLS.reversal.move;
+    const step = move.through && !reversing ? live : pair ? RULES.pairStep : move.wind, pace = a.lunge / (step + a.late);
     if (pair) {
       // Close the actual remaining gap each tick, including the fractional last step and
       // any motion of the floor. Movement still goes through the Courier's capsule.
@@ -369,6 +407,7 @@ export class Fighter {
     else if (a.lunge && a.t < step) this.hero.drive(Math.sin(a.yaw) * pace, Math.cos(a.yaw) * pace);
     else if (a.lunge && a.t < step + DT) this.hero.drive(0, 0);
     if (!this.hero.grounded && a.t < live && !(move === SPIKE && a.hit.size)) this.hero.vel.y = Math.max(this.hero.vel.y, 0); // it hangs for the cut
+    if (reversing && a.t < move.wind && a.t + DT >= move.wind) a.yaw += Math.PI;
     a.t += DT;
     if (a.t >= move.wind && a.t < live + DT) {
       if (move.wide && a.hit.size === 0 && a.arc === move.arc) this.elbow(a);
@@ -421,7 +460,8 @@ export class Fighter {
       a.hit.add(f);
       const sharp = this.edge > 0 ? RULES.slipMul : 1;
       const l = d || 1, lift = move.lift && launchable(f) ? move.lift : 0;
-      const hit = this.land(f, { weapon: a.weapon, move: move.id, base: move === COUNTER ? WEAPONS.jian.base : w.base, mul: move.mul * sharp, sure: move === COUNTER, poise: move.poise, knock: move.knock, heavy: !!move.heavy, stop: a.hit.size === 1 ? move.stop : 0, dx: dx / l, dz: dz / l, at: f.chest });
+      const standard = move === COUNTER || TECHNIQUES.some((id) => SKILLS[id].move === move);
+      const hit = this.land(f, { weapon: a.weapon, move: move.id, base: standard ? WEAPONS.jian.base : w.base, mul: move.mul * sharp, sure: move === COUNTER, poise: move.poise, knock: move.knock, heavy: !!move.heavy, stop: a.hit.size === 1 ? move.stop : 0, dx: dx / l, dz: dz / l, at: f.chest });
       if (move === SPIKE) {
         f.hurl(0, 0, FLIGHT.fall);
         this.hero.drive(0, 0, FLIGHT.dive);
@@ -447,6 +487,10 @@ export class Fighter {
     const stop = !b.stop ? 0 : r.blocked ? RULES.stopBlock : Math.min(RULES.stopMax, b.stop + (r.killed ? RULES.stopKill : 0));
     const hit: Hit = { foe: f, weapon: b.weapon, move: b.move, amount: r.amount, crit, behind, blocked: r.blocked, killed: r.killed, heavy: b.heavy, dx: b.dx, dz: b.dz, at: b.at, stop };
     if (worn.breath && !r.blocked) this.hero.stamina = Math.min(M.staminaMax, this.hero.stamina + worn.breath);
+    if (b.stop && !r.blocked && b.move !== SKILLS.ultimate.move.id && b.move !== 'wall impact' && b.move !== 'sent back') {
+      const style = b.weapon === 'crossbow' ? 'shot' : b.heavy ? b.move : 'cut';
+      this.arts.credit(style, this.level);
+    }
     if (hit.stop) fight.freeze(hit.stop);
     fight.emit({ type: 'hit', hit });
     this.quiet = 0;
@@ -619,7 +663,7 @@ export class Fighter {
     if (!this.alive) return false;
     if (this.safe) {
       const slip = this.hero.dodging >= 0 && this.hero.dodging < RULES.slipWindow;
-      if (slip) { this.edge = RULES.slipTime; this.hero.stamina = Math.min(M.staminaMax, this.hero.stamina + RULES.slipStamina); }
+      if (slip) { this.edge = RULES.slipTime; this.arts.credit('dodge', this.level, 0.18); this.hero.stamina = Math.min(M.staminaMax, this.hero.stamina + RULES.slipStamina); }
       this.fight.emit({ type: 'evade', tell, slip });
       return false;
     }
@@ -661,6 +705,7 @@ export class Fighter {
   revive(share = 1): void {
     this.hp = Math.ceil(this.maxHp * share); this.alive = true; this.act = null; this.plunge = null; this.shove = null;
     this.airTarget = null; this.airSwings = 0; this.queued = null; this.held = false;
+    this.arts.clear();
     this.flinch = 0; this.mercy = 1; this.ammo = WEAPONS.crossbow.mag; this.reloading = 0; this.aiming = false; this.edge = 0;
   }
 }

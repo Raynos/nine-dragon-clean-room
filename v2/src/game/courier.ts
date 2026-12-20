@@ -22,6 +22,7 @@ const OUT = 4;
 const SWING: Record<string, HeroActionName> = {
   cut: 'slash1', 'back cut': 'slash2', thrust: 'slash3', 'draw cut': 'slash3',
   left: 'slash1', right: 'slash2', 'left again': 'slash1', scissor: 'slash3', 'slip cut': 'slash3',
+  'rising cut': 'slash2', 'hook reversal': 'backhand', 'lantern sweep': 'sweep', 'nine dragons': 'slam',
   launch: 'slash2', 'sky cut': 'slash1', 'sky fall': 'plunge', 'hook throw': 'shove',
 };
 
