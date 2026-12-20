@@ -44,6 +44,7 @@ export class Mover {
   jumps = 0;
   /** the anchor the next tap of the hook takes */
   hook: Anchor | null = null;
+  canHook?: (a: Anchor) => boolean;
   /** the anchor the hero hangs on now */
   zip: { a: Anchor; t: number; speed: number; stuck: number } | null = null;
   readonly cap: Capsule;
@@ -93,6 +94,7 @@ export class Mover {
   drive(x: number, z: number, y?: number): void { this.driven = { x, z, y }; }
   /** throws the line at `a`, as a tap on a marked anchor does */
   hookTo(a: Anchor): void {
+    if (this.canHook && !this.canHook(a)) return;
     this.zip = { a, t: 0, speed: M.zipSpeed, stuck: 0 };
     this.facing = Math.atan2(a.x - this.pos.x, a.z - this.pos.z);
     this.hook = null;
@@ -267,7 +269,7 @@ export class Mover {
     const eye = this.eye, cp = Math.cos(look.pitch);
     this.hook = pickAnchor(
       { eye, heading: this.facing, view: { x: -Math.sin(look.yaw) * cp, y: Math.sin(look.pitch), z: -Math.cos(look.yaw) * cp } },
-      [...this.place.anchors.near(eye, M.grappleRange), ...this.moreHooks(eye)], (a) => this.lineClear(eye, a), this.hook,
+      [...this.place.anchors.near(eye, M.grappleRange), ...this.moreHooks(eye)], (a) => (!this.canHook || this.canHook(a)) && this.lineClear(eye, a), this.hook,
     );
   }
   private lineClear(eye: Vec, a: Vec): boolean {

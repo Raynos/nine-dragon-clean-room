@@ -4,6 +4,7 @@
 // quests, and where they stood is a point only while that District is as it was, and a name after that.
 import { MEMORY } from '../chapter/chapter';
 import { CHAPTER } from '../chapter/campaign';
+import { CONNECTION_FLAGS, districtAt, districtOpen } from '../chapter/connections';
 import { heldPlan } from '../city/held';
 import type { Vec } from '../core/hook';
 import type { Nav } from '../foes/nav';
@@ -84,7 +85,7 @@ export function read(raw: string | null): Loaded | 'newer' | null {
     });
   }
   // (and what happened on the way, which is nobody's quest)
-  if (handCity()?.stack) for (const f of MEMORY) real.add(f);
+  if (handCity()?.stack) for (const f of [...MEMORY, ...CONNECTION_FLAGS]) real.add(f);
   for (const f of MOMENT_FLAGS) real.add(f);
   save.quests.flags = [...flags].filter((f) => real.has(f));
   save.quests.carry = [...carry] as GameSave['quests']['carry'];
@@ -103,7 +104,14 @@ export function read(raw: string | null): Loaded | 'newer' | null {
 /** solid ground for them to stand on: where they were, or the name of it */
 export function settleIn({ save, sure }: Loaded, nav: Nav): Vec {
   const was = save.spot.at, there = sure ? nav.nearest(was, 1.5) : null;
-  return there && Math.abs(there.y - was.y) < 1 ? there : groundOf(save.spot.on, nav);
+  const at = there && Math.abs(there.y - was.y) < 1 ? there : groundOf(save.spot.on, nav);
+  const district = handCity()?.stack ? districtAt(at) : undefined;
+  if (district && !districtOpen(district, save.quests.flags)) {
+    const home = groundOf(START, nav);
+    save.spot = { at: home, on: START };
+    return home;
+  }
+  return at;
 }
 
 type Shelf = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;

@@ -1,5 +1,6 @@
 // The game round the fight: the first slice from a fresh start to its last scene. No renderer and no page: the
 // tests and the bot play exactly this. The page (play.ts) feeds it the buttons, draws what it says, and saves it.
+import { Connections } from '../chapter/connections';
 import { Chapter } from '../chapter/chapter';
 import { CAST } from '../chapter/campaign';
 import type { Look, Mover } from '../actors/mover';
@@ -19,6 +20,7 @@ import { cellOf } from '../core/space';
 import { CityNav } from '../foes/city-nav';
 import { angDiff, Rng } from '../core/rng';
 import type { Nav } from '../foes/nav';
+import { DISTRICTS } from '../ground/atlas';
 import { M } from '../metrics';
 import { QuestLog, type Facts, type QuestEvent } from '../quests/log';
 import { PEOPLE, type PersonId } from '../quests/people';
@@ -91,6 +93,7 @@ export interface GameSetup { place: Place; hero: Mover; rides: Rides; /** the ol
 
 export class Game {
   readonly chapter: Chapter | null;
+  readonly connections: Connections | null;
   readonly fight: Fight;
   readonly dens: CityDens;
   readonly nav: Nav;
@@ -161,7 +164,9 @@ export class Game {
     this.strengthen();
     this.dens = new CityDens(this.fight, cols, this.nav, (q) => this.log.isDone(q));
     this.folk = new Folk(this.log, this.nav);
-    this.chapter = handCity()?.stack ? new Chapter(this) : null;
+    this.connections = handCity()?.stack ? new Connections(phys, this.rides, this.log.save.flags) : null;
+    if (this.connections) this.hero.canHook = (a) => !!a.take || this.connections!.allows(a.land);
+    this.chapter = this.connections ? new Chapter(this) : null;
     this.moments = new Moments(this, this.rides); this.passing = new Passing(this, this.rides);
     this.fight.on((e) => this.fought(e));
     this.log.on((e) => this.quested(e));
@@ -266,6 +271,11 @@ export class Game {
     // (a nudge out of a crease is nobody's news)
     if (this.rescue.tick(this.framed) && Math.hypot(this.hero.pos.x - x, this.hero.pos.y - y, this.hero.pos.z - z) > 2) this.say('Back on solid ground');
     this.offTop();
+    if (this.connections) {
+      this.connections.sync(this.log.save.flags);
+      const back = this.connections.enforce(this.hero, this.rescue.lastSafe ?? this.camps[this.camps.length - 1].at);
+      if (back) { this.rescue.placed(); this.say(back); }
+    }
     if (this.rides.news) { this.say(`Open now: ${this.rides.news}`); this.rides.news = null; }
   }
   /** the train whose roof they were on, and the platform it last stood at */
@@ -276,10 +286,11 @@ export class Game {
   private offTop(): void {
     const on = this.rides.carrying, h = this.hero, last = this.top;
     if (on?.onTop) {
+      const landing = on.at !== null && this.canLandAt(on, on.at) ? on.at : null;
       // (there are beams over the rail on the other ways: the driver goes with nobody up there but after the thief)
-      if (on.at !== null && !this.moments.roof?.goes && !this.fight.train.active) { on.dwell({ least: 2 }); if ((this.upT += M.tick) > 2.5) { this.upT = -9; this.say('Step down. The train waits for you'); } } else this.upT = 0;
+      if (landing !== null && !this.moments.roof?.goes && !this.fight.train.active) { on.dwell({ least: 2 }); if ((this.upT += M.tick) > 2.5) { this.upT = -9; this.say('Step down. The train waits for you'); } } else this.upT = 0;
       // (the platform they came from; once it stands at another, that one)
-      const i = on.at ?? (last?.r === on ? null : this.nearestStop(on)), place = i === null ? null : handCity()?.places.find((p) => p.name === on.spec.stops[i].id);
+      const i = landing ?? (last?.r === on ? null : this.nearestStop(on)), place = i === null ? null : handCity()?.places.find((p) => p.name === on.spec.stops[i].id);
       if (place) this.top = { r: on, at: this.at(known(`${place.id}:platform`) ? `${place.id}:platform` : `${place.id}:station`) };
       return;
     }
@@ -292,7 +303,18 @@ export class Game {
       // (in the tick they step off they still stand: it is ground only when it has held them a while)
     } else if (on || (this.stood = h.grounded ? this.stood + M.tick : 0) > 0.5) { this.top = null; this.stood = 0; }
   }
-  private nearestStop(r: Ride): number { const h = this.hero.pos, d = r.spec.stops.map(({ at }) => Math.hypot(at.x - h.x, at.z - h.z)); return d.indexOf(Math.min(...d)); }
+  private canUseStop(r: Ride, i: number): boolean { return !this.connections || r.spec.id !== LINE_ID || r.isOpen(i); }
+  private canLandAt(r: Ride, i: number): boolean { return this.canUseStop(r, i) || r.spec.stops[i].id === DISTRICTS.square.name; }
+  private nearestStop(r: Ride): number | null {
+    const h = this.hero.pos;
+    let best: number | null = null, far = Infinity;
+    for (const [i, { at }] of r.spec.stops.entries()) {
+      if (!this.canLandAt(r, i)) continue;
+      const d = Math.hypot(at.x - h.x, at.z - h.z);
+      if (d < far) { best = i; far = d; }
+    }
+    return best;
+  }
   /** the story has the floor: a box, a cutscene, a counter, or a line by the way. The street keeps quiet */
   get speaking(): boolean { return !!this.box || !!this.saying || this.framed || !!this.shop; }
   say(text: string, secs = 3): void { this.note = text; this.noteT = secs; this.emit({ type: 'note', text }); }
@@ -309,8 +331,13 @@ export class Game {
     };
   }
   private atStation(line: string, station: string): boolean {
+    const name = nameOf(station);
+    if (this.connections && line === LINE_ID) {
+      const train = this.rides.get(line), i = train.spec.stops.findIndex((s) => s.id === name);
+      if (i < 0 || !this.canUseStop(train, i)) return false;
+    }
     const r = this.rides.carrying;
-    if (r) return r.spec.id === line && r.at !== null && r.spec.stops[r.at].id === nameOf(station);
+    if (r) return r.spec.id === line && r.at !== null && r.spec.stops[r.at].id === name;
     const p = this.at(station), h = this.hero.pos;
     return this.hero.grounded && Math.hypot(p.x - h.x, p.z - h.z) < 9 && Math.abs(p.y - h.y) < 2.5;
   }
@@ -342,12 +369,12 @@ export class Game {
     // where they get off, for the camera: it holds until they are out, though the step is done as the doors open
     if (g?.do === 'ride') {
       const r = this.rides.get(g.line), there = handCity()?.places.find((p) => g.to.startsWith(`${p.id}:`))?.name, i = r.spec.stops.findIndex((s) => s.id === there);
-      r.off = i < 0 ? null : i; this.ridden = r;
+      r.off = i >= 0 && this.canUseStop(r, i) ? i : null; this.ridden = r;
     } else if (this.ridden && !this.riding) { this.ridden.off = null; this.ridden = null; this.waited = 0; }
     // (and at their stop he waits until they are out)
     else if (this.ridden && this.yourStop && (this.waited += M.tick) < WAITS) this.ridden.dwell({ least: 2 });
     if (g?.do !== 'ride' || !to) return;
-    const r = this.rides.get(g.line), name = this.stationFor(g).name, i = r.spec.stops.findIndex((s) => s.id === name);
+    const r = this.rides.get(g.line), name = this.stationFor(g)?.name, i = r.spec.stops.findIndex((s) => s.id === name);
     if (i < 0) return;
     // ... and for who is on the way to it, he does
     if (r.at === i && to.left < 120) r.dwell({ least: 3 });
@@ -355,13 +382,20 @@ export class Game {
     for (let before = 115; r.eta(i) > 14 && before < 420; before += 30) if (r.bring(i, before, this.hero.pos)) break;
     if (to.left < 14) this.trainIn = r.eta(i);
   }
-  /** the nearest platform of a ride's line */
-  private stationFor(g: { line: string; to: string }): { id: string; name: string } {
+  /** the nearest boarding platform of a ride's line */
+  private stationFor(g: { line: string; to: string }): { id: string; name: string } | null {
     const h = this.hero.pos, hand = handCity();
     // (on the platform itself, where a place says where that is)
-    const stops = hand ? this.rides.get(g.line).spec.stops.flatMap((s) => hand.places.filter((p) => p.name === s.id && !g.to.startsWith(p.id)).map((p) => ({ id: known(`${p.id}:platform`) ? `${p.id}:platform` : `${p.id}:station`, name: p.name }))) : oldPlan().PLAN.rides.filter((r) => r.id === g.line).flatMap((r) => r.stations).filter((s) => s.id !== g.to);
+    const r = this.rides.get(g.line);
+    const stops = hand ? r.spec.stops.flatMap((s, i) => {
+      if (!this.canUseStop(r, i)) return [];
+      const p = hand.places.find((p) => p.name === s.id && !g.to.startsWith(`${p.id}:`));
+      if (!p) return [];
+      const platform = `${p.id}:platform`;
+      return [{ id: known(platform) ? platform : `${p.id}:station`, name: p.name }];
+    }) : oldPlan().PLAN.rides.filter((r) => r.id === g.line).flatMap((r) => r.stations).filter((s) => s.id !== g.to);
     const far = (id: string): number => { const p = pointOf(id); return Math.hypot(p.x - h.x, (p.y - h.y) * 2, p.z - h.z); };
-    return stops.reduce((a, b) => (far(b.id) < far(a.id) ? b : a));
+    return stops.length ? stops.reduce((a, b) => (far(b.id) < far(a.id) ? b : a)) : null;
   }
   /** up again where they fell, and the fight goes on */
   private bun(): void {
@@ -715,7 +749,8 @@ export class Game {
       case 'scene': return g.at ? this.at(g.at) : null;
       case 'ride': {
         if (this.rides.carrying) return this.at(g.to);
-        return this.at(this.stationFor(g).id);
+        const station = this.stationFor(g);
+        return station ? this.at(station.id) : null;
       }
     }
   }

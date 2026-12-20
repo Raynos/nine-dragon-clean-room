@@ -64,7 +64,7 @@ const OUTWARD = 0.8, LIFT = 1.5, ARRIVES = 22;
 /** who stands this near to a train at its stop waits for it (m) */
 const PLATFORM = 30;
 /** what a save keeps of a ride */
-export interface RideState { reached: string[]; shut: string[]; at: string | null }
+export interface RideState { reached: string[]; shut: string[]; at: string | null; sealed?: string[] }
 
 export interface Pose extends Vec { yaw: number; rot: Quat }
 export interface Car { body: RAPIER.RigidBody; pose: Pose; prev: Pose }
@@ -117,6 +117,7 @@ export class Ride {
   to: number | null = null;
   readonly reached = new Set<string>();
   readonly shut = new Set<string>();
+  private readonly sealed = new Set<string>();
   /** car doors and landing gates, as they are now */
   readonly doorOpen: boolean[][];
   /** ... how far each car door has slid, 0 shut to 1 open. One may walk through from half way on */
@@ -182,14 +183,25 @@ export class Ride {
 
   // ---------------------------------------------------------------- what the story and the save say
   isOpen(i: number): boolean { const id = this.spec.stops[i].id; return this.reached.has(id) && !this.shut.has(id); }
-  /** the story shuts a stop, or every stop (no id), and opens it again. A car on its way still ends its run. */
-  setShut(shut: boolean, id?: string): void {
-    for (const st of this.spec.stops) if (id === undefined || st.id === id) { if (shut) this.shut.add(st.id); else this.shut.delete(st.id); }
+  /** A car on its way still ends its run. A sealed platform can't let a rider out. */
+  setShut(shut: boolean, id?: string, allowExit = true): void {
+    for (const st of this.spec.stops) {
+      if (id !== undefined && st.id !== id) continue;
+      if (shut) this.shut.add(st.id); else this.shut.delete(st.id);
+      if (shut && !allowExit) this.sealed.add(st.id); else this.sealed.delete(st.id);
+    }
   }
-  save(): RideState { return { reached: [...this.reached], shut: [...this.shut], at: this.spec.stops[this.at ?? this.to ?? 0].id }; }
+  save(): RideState {
+    const state: RideState = { reached: [...this.reached], shut: [...this.shut], at: this.spec.stops[this.at ?? this.to ?? 0].id };
+    if (this.sealed.size) state.sealed = [...this.sealed];
+    return state;
+  }
   load(s: RideState): void {
-    this.reached.clear(); this.shut.clear();
-    for (const st of this.spec.stops) { if (!st.street || s.reached.includes(st.id)) this.reached.add(st.id); if (s.shut.includes(st.id)) this.shut.add(st.id); }
+    this.reached.clear(); this.shut.clear(); this.sealed.clear();
+    for (const st of this.spec.stops) {
+      if (!st.street || s.reached.includes(st.id)) this.reached.add(st.id);
+      if (s.shut.includes(st.id)) this.setShut(true, st.id, !s.sealed?.includes(st.id));
+    }
     const i = this.spec.stops.findIndex((st) => st.id === s.at);
     if (i < 0) return;
     this.at = i; this.to = null; this.v = 0; this.s = this.stopS[i]; this.aboard = null; this.wait = this.held = 0; this.stayed = this.unasked = false;
@@ -221,8 +233,9 @@ export class Ride {
     return { yaw: this.over(yaw), lift: LIFT };
   }
   private over(yaw: number): number { return yaw + (this.sight > 0 ? Math.PI : 0) + (this.spec.view ?? 0) * this.sight * OUTWARD; }
-  /** seconds until a train opens its doors at stop `i`, about; 0 when it stands there */
+  /** seconds until a train opens its doors at stop `i`, about; 0 when it stands at an open stop */
   eta(i: number): number {
+    if (!this.isOpen(i)) return Infinity;
     if (this.at === i) return 0;
     if (!this.track.loop) {
       const run = (a: number, b: number): number => Math.abs(b - a) / this.vmax + this.vmax / this.accel;
@@ -481,7 +494,7 @@ export class Ride {
   /** doors stand open at a stop while nobody is sent on; none ever shuts on a body */
   private moveDoors(h: Mover): void {
     const here = this.to === null ? this.at : null;
-    const welcome = here !== null && (this.isOpen(here) || this.aboard !== null); // (a shut stop still lets a rider off)
+    const welcome = here !== null && (this.isOpen(here) || (this.aboard !== null && !this.sealed.has(this.spec.stops[here].id)));
     // at a stop the car's door and the landing's gate wait together, or one would shut a body out and the other in
     if (!welcome && this.at !== null && this.gateOpen[this.at] && (this.spec.stops[this.at].gates ?? []).some((g) => this.touches(h, g))) return;
     if (!welcome && this.at !== null && !this.spec.car.slide && this.cars.some((car, c) => this.spec.car.doors.some((b, d) => this.doorOpen[c][d] && this.touches(h, b, car.pose)))) return;
