@@ -78,7 +78,8 @@ export function read(raw: string | null): Loaded | 'newer' | null {
   const save = freshSave(), fresh = newProgress();
 
   const level = int(p.level, 1, TOP_LEVEL, fresh.level);
-  save.progress = { level, xp: level >= TOP_LEVEL ? 0 : int(p.xp, 0, NEXT[level - 1] - 1, 0), coins: int(p.coins, 0, Number.MAX_SAFE_INTEGER, 0), edge: int(p.edge, 0, EDGE.price.length, 0), lining: int(p.lining, 0, 3, 0), buns: int(p.buns, 0, POCKET, 0) };
+  const coinLimit = handCity()?.stack ? Number.MAX_SAFE_INTEGER : 99999;
+  save.progress = { level, xp: level >= TOP_LEVEL ? 0 : int(p.xp, 0, NEXT[level - 1] - 1, 0), coins: int(p.coins, 0, coinLimit, 0), edge: int(p.edge, 0, EDGE.price.length, 0), lining: int(p.lining, 0, 3, 0), buns: int(p.buns, 0, POCKET, 0) };
   const bankedXp = int(p.bankedXp, 0, Number.MAX_SAFE_INTEGER, 0);
   if (bankedXp > 0) save.progress.bankedXp = bankedXp;
 
