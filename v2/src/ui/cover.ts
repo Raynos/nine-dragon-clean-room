@@ -19,6 +19,8 @@ export interface Choice { name: string; under?: string; sure?: string; go: () =>
 
 class Cover {
   private full = 0;
+  private atMenu = false;
+  get choosing(): boolean { return this.atMenu && !this.playing && !this.lost; }
   /** play has begun */
   playing = false;
   /** the cover is up again in the middle of play */
@@ -32,7 +34,9 @@ class Cover {
     const next = part < 1 ? step : names[Math.min(names.length - 1, i + 1)], el = root();
     if (!el) return;
     el.querySelector<HTMLElement>('.bar i')!.style.transform = `scaleX(${to.toFixed(3)})`;
-    el.querySelector('.bar')!.setAttribute('aria-valuenow', String(Math.round(to * 100)));
+    const number = Math.round(to * 100);
+    el.querySelector('.bar')!.setAttribute('aria-valuenow', String(number));
+    el.querySelector('.percent')!.textContent = number + '%';
     el.querySelector('.say')!.textContent = STEPS[next][1];
   }
 
@@ -45,7 +49,10 @@ class Cover {
     document.dispatchEvent(new Event(READY));
     const el = root();
     if (!el || !choices.length) return this.begin(choices[0]);
+    this.atMenu = true;
     el.querySelector<HTMLElement>('.bar i')!.style.transform = 'scaleX(1)';
+    el.querySelector('.bar')!.setAttribute('aria-valuenow', '100');
+    el.querySelector('.percent')!.textContent = '100%';
     const list = el.querySelector<HTMLElement>('.choices')!;
     const button = (name: string, under: string, act: (b: HTMLButtonElement) => void, main = false): HTMLButtonElement => {
       const b = document.createElement('button');
@@ -83,7 +90,10 @@ class Cover {
     if (on === this.up || !this.playing) return;
     this.up = on;
     const el = root();
-    if (on && el) el.querySelector('.say')!.textContent = 'One moment';
+    if (on && el) {
+      el.querySelector('.say')!.textContent = 'One moment';
+      el.querySelector('.bar')!.removeAttribute('aria-valuenow');
+    }
     el?.classList.toggle('wait', on);
     el?.classList.toggle('gone', !on);
   }

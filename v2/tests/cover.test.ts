@@ -14,6 +14,10 @@ it('the title needs no script: its words, its bar and its picture are in the pag
   expect(body.indexOf('id="title"')).toBeLessThan(body.indexOf('type="module"'));
   expect(body).toContain('九龍城');
   expect(body).toContain('role="progressbar"');
+  expect(body).toContain('aria-valuenow="0"');
+  expect(body).toContain('class="percent"');
+  expect(body).toContain('class="route-tip"');
+  expect(body).toContain('site/field/lettering.svg');
   expect(html.length).toBeLessThan(16_000);
   expect(statSync(join(root, 'src/ui/title.webp')).size).toBeLessThan(200_000);
 });

@@ -46,7 +46,7 @@ import type { View } from '../render/view';
 import type { SceneLens } from '../scene/player';
 import { subtitles } from '../scene/subtitles';
 import type { Speaking } from '../audio/speech';
-import type { Choice } from '../ui/cover';
+import { cover, type Choice } from '../ui/cover';
 import type { ThumbKit } from '../ui/touch';
 import type { HandCity } from '../ground/city';
 import type { Nav } from '../foes/nav';
@@ -394,10 +394,29 @@ export class Play {
   }
   private dt = 0;
   private k = 0;
+  private titleSeconds = 0;
+  private readonly stillTitle = matchMedia('(prefers-reduced-motion: reduce)');
+  /** The opening road is already in memory. Only the eye moves, so the
+   * player can leave the title up without losing time with Shan. */
+  private titleLens(dt: number, aspect: number): SceneLens {
+    const h = this.s.hero.pos, tall = aspect < 1;
+    if (!this.stillTitle.matches) this.titleSeconds += Math.min(.05, dt);
+    const t = this.titleSeconds, sway = Math.sin(t * .225);
+    return {
+      eye: { x: h.x - (tall ? 5.32 : 4.14) - .28 * Math.cos(t * .19), y: h.y + 1.15 + .15 * sway,
+        z: h.z - (tall ? .13 : .27) + .11 * sway },
+      look: { yaw: -Math.PI / 2 + (tall ? 0 : .195) + .018 * sway, pitch: (tall ? .045 : .066) + .015 * Math.sin(.31 * t) },
+      fov: tall ? 58 : 51, roll: 0, heroShown: true,
+    };
+  }
   /** what the picture is taken through, after everything that moves the play camera */
   eye(dt: number, aspect: number, k: number): SceneLens {
     this.dt = dt; this.k = this.game.moments.k = k;
     const play = this.scenes.lens(dt, aspect, k), { pane } = this.portrait, lens = (this.seen = pane ? this.portrait.lens(innerWidth, innerHeight) : this.bossView.lens(dt, aspect) ?? play), { feet, eyes } = this.looked;
+    if (cover.choosing && this.game.chapter && !pane) {
+      const home = this.game.at(START), h = this.s.hero.pos;
+      if (Math.hypot(h.x - home.x, h.y - home.y, h.z - home.z) < .55) return this.seen = this.titleLens(dt, aspect);
+    }
     const panorama=this.game.chapter?.finds.lens(aspect);
     document.body.classList.toggle('overlook',!!panorama&&!pane);
     const frame=!pane&&!panorama&&!this.exposure?this.game.chapter?.kite.finder(aspect)??null:null;
@@ -526,7 +545,7 @@ export class Play {
     this.fightView.draw(this.game.fight.slowed(dt), cam);
     this.bossView.draw(this.paused ? 0 : this.game.fight.slowed(dt));
     this.lift.draw(this.game.time);
-    this.folk.draw(cam.eye, this.s.hero, this.posing);
+    this.folk.draw(cam.eye, this.s.hero, this.posing || cover.choosing);
     this.grow.draw(this.paused ? 0 : dt, this.s.hero.pos, cam.look.yaw); this.loot.draw(this.paused ? 0 : dt, this.s.hero.pos);
     if (this.game.chapter) this.feeder?.update(this.game.time, this.game.chapter.switchPuzzle.state, this.game.rides.get(SWITCH.liftId), this.k);
     this.power?.draw(cam.eye, this.game.time);
