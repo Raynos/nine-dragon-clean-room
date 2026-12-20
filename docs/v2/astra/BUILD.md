@@ -95,7 +95,7 @@ The speech package has 823 scripted lines with two recorded takes each and timin
 
 ## Reproduce
 
-All 2,933 tests in 199 files passed on a clean archive of `7d270a06`. The harness found recordings for all 823 lines. This includes both automated chapter routes and the ticket regression at Pang’s counter.
+All 2,970 tests in 205 files passed on a clean archive of `d127cc40`. The harness found recordings for all 823 lines. The suite includes both chapter routes, the kitchen switchboard, the vent pursuit and the [shelf and shutter camera checks](PHYSICS.md#beneath-the-shelves-on-eighteen-steps).
 
 From the repository root, use the existing pnpm install and the following checks. Browser captures require Chrome and Playwright. The individual reports give the route, revision, viewport and limitations of each measurement.
 

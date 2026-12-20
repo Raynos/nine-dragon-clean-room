@@ -69,6 +69,21 @@ The two camera-only contacts occurred on Eighteen Steps. Both lasted 0.25 game s
 
 All five pilot warnings came on the last mission. In the sample before each warning the player had covered 58–67 m. The guide treated the floor above a newly opened vent as a long walk and carried old distances across changes of destination. See the [follow-up with a fresh guide at each turn](NAVIGATION.md#the-chase-out-of-gauge-yard). This log preserves the earlier behaviour.
 
+### Beneath the shelves on Eighteen Steps
+
+The camera could start its sweep with the outside of its clearance sphere touching a shelf. That let the centre travel through the shelf. The same failure occurred at the rolling shutter on the escape. In `d127cc40` the camera keeps a smaller protected centre, slides the shoulder inwards and can drop below a low fitting. The Courier stays in frame for the portrait walk through the clinic at both 30 and 60 Hz.
+
+I replayed four short turns with the recorded feet, yaw and pitch. Each turn ran at three aspect ratios and three offsets along Z (0, +2.8 and −3.5 cm). The empty flat used a 50 cm combat rise. The table counts samples where the updated camera touched a camera-only obstacle, using a 4.5 cm sphere. These are controlled replays without shake.
+
+| Turn | Samples | Before | After |
+|---|---:|---:|---:|
+| Empty flat | 612 | 147 | 0 |
+| Rolling shutter | 927 | 166 | 0 |
+| Clinic | 729 | 0 | 0 |
+| Gate Hall | 666 | 0 | 0 |
+
+The camera also hid the Courier less often, from 681 to 228 of the 2,934 samples. Gate Hall still has a tight turn with 17 consecutive hidden samples in the worst offset. Three new checks in [the camera suite](../../../v2/tests/stack-camera.test.ts) fail on the old camera. All 18 checks pass with the fix.
+
 ## Reproduce
 
 Build and serve one production snapshot. The browser tool uses the game’s Stranger pilot from the opening frame. The driver supplies ordinary movement axes, the same action inputs as the game, and its usual camera controls. The journey lets dialogue lines finish, steers explicitly at boarding and broadcast prompts, and continues by train and on foot after the ending if it reaches the credits before 30 minutes. It runs until both the browser and the game clock have advanced by 1,800 seconds and the main story is complete.
