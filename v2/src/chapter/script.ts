@@ -372,3 +372,10 @@ export const ARCHIVE_LINES = {
   'diver.paper': ['diver', '[a smile] I know a man who can print it.'],
   'diver.ready': ['diver', '[reeling in a line] The lower room sounds different with the water out.'],
 } as const;
+export const RESERVE_LINES = {
+  'fong.battery': ['fong', '[breathing hard over the radio] One battery left. Give me the lights or the lift.'],
+  'fong.manual': ['fong', '[calmly, to keep a patient calm] Good. Now crank the theatre lights by hand.'],
+  'fong.brake': ['fong', '[machinery starting up] I can see. Get the brake off that lift!'],
+  'fong.restored': ['fong', '[holding back tears] There. Last bed’s up. Tell them we made it.'],
+  'fong.miss': ['fong', '[to a colleague] Bring up another battery. Use the stairs.'],
+} as const;
