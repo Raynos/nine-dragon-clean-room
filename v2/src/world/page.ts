@@ -46,6 +46,7 @@ import { plans, settlers } from '../town/plans';
 import groundFile from 'virtual:sunny.nav';
 import stackFile from 'virtual:stack.nav';
 import { StackCity } from '../ground/stack';
+import { archiveLift } from '../places/stack/archive';
 import { rackRide } from '../places/stack/rack';
 import { switchLift } from '../places/stack/switch-house';
 import { stackRail } from '../ground/stack-rail';
@@ -109,7 +110,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const spawn = begin?.spawn ?? startAt(q.get('at') ?? 'dragon-gate-square', PLAN!), name = q.get('story') ?? 'netsUp';
   const story = (was0 && name in was0.STORY ? name : 'netsUp') as keyof typeof STORY;
   const geo = { solids: [], anchors: [], updrafts: [], labels: [], spawn };
-  const place = new Place(phys), old = hand ? null : new CitySource(story), source: CellSource = hand ?? old!, rides = new Rides(phys, stack ? [stackRail(), switchLift(), rackRide()] : hand ? openRides(hand.places) : rideSpecs(PLAN!));
+  const place = new Place(phys), old = hand ? null : new CitySource(story), source: CellSource = hand ?? old!, rides = new Rides(phys, stack ? [stackRail(), switchLift(), rackRide(), archiveLift()] : hand ? openRides(hand.places) : rideSpecs(PLAN!));
   if (was0) for (const id of shutRides(was0.PLAN, was0.STORY[story])) rides.get(id).setShut(true);
   const view = new View(renderer, tier, geo, rides), look = old && new CityLook(view.scene, old);
   // ?dress=1: the look kit (look/city.ts) dresses cells as they stream, beside the grey mesh

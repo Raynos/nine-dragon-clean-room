@@ -7,6 +7,7 @@ import { Stranger } from '../../src/game/stranger';
 import { standOn } from '../../src/game/where';
 import type { GameSave } from '../../src/game/state';
 import { StackCity } from '../../src/ground/stack';
+import { archiveLift } from '../../src/places/stack/archive';
 import { rackRide } from '../../src/places/stack/rack';
 import { switchLift } from '../../src/places/stack/switch-house';
 import { stackRail } from '../../src/ground/stack-rail';
@@ -19,7 +20,7 @@ let bake: Promise<FlatNav> | undefined;
 export async function walk(seed = 'chapter', save?: GameSave) {
   standOn(city);
   const nav = await (bake ??= bakeGround(city).then((data) => new FlatNav(unpack(pack(data)))));
-  const phys = await Physics.create(), place = new Place(phys, city.geo), rides = new Rides(phys, [stackRail(), switchLift(), rackRide()]);
+  const phys = await Physics.create(), place = new Place(phys, city.geo), rides = new Rides(phys, [stackRail(), switchLift(), rackRide(), archiveLift()]);
   const start = save?.spot.at ?? city.geo.spawn;
   const hero = new Mover(place, { ...start, y: start.y + .1 });
   const game = new Game({ place, hero, rides, cols: nav, seed, save });
