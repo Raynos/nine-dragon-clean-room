@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T17:51:45.945829+00:00",
+  "updated": "2026-12-20T17:53:59.212414+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1332,10 +1332,10 @@
         "Dragon Vein"
       ],
       "priority": "P0",
-      "status": "planned",
-      "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "status": "prototype",
+      "type": "material maps",
+      "scope": "Mapped to sill runoff, rising damp and worn plaster material prototypes; test in actual Dragon Vein environment.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-weather-decals",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3044,10 +3044,10 @@
         "Pump Cathedral"
       ],
       "priority": "P2",
-      "status": "planned",
-      "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "status": "prototype",
+      "type": "shader effect",
+      "scope": "Mapped to wet-patch visual shader study; optional scene reflection; candidate requires actual scene and device validation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-vfx",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26333,9 +26333,120 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-weather-decals",
       "preview": null,
       "acceptance": "Editable source, source and map hashes, verified zero alpha edge and actual WebGL preview."
+    },
+    {
+      "id": "ultra-brass-rain-courtyard.rain-groove-ladle-rest",
+      "name": "rain groove ladle rest",
+      "pack": "Courtyard of Brass Rain: temple smallwares",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Temple Street",
+        "Dragon Gate Square",
+        "Pear Garden",
+        "Eighteen Steps",
+        "Cloud Terrace"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-brass-rain-courtyard",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-brass-rain-courtyard.lacquer-offering-cabinet",
+      "name": "lacquer offering cabinet",
+      "pack": "Courtyard of Brass Rain: temple smallwares",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Temple Street",
+        "Dragon Gate Square",
+        "Pear Garden",
+        "Eighteen Steps",
+        "Cloud Terrace"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-brass-rain-courtyard",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-brass-rain-courtyard.lotus-copper-incense-bowl",
+      "name": "lotus copper incense bowl",
+      "pack": "Courtyard of Brass Rain: temple smallwares",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Temple Street",
+        "Dragon Gate Square",
+        "Pear Garden",
+        "Eighteen Steps",
+        "Cloud Terrace"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-brass-rain-courtyard",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-brass-rain-courtyard.cloud-script-prayer-stand",
+      "name": "cloud script prayer stand",
+      "pack": "Courtyard of Brass Rain: temple smallwares",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Temple Street",
+        "Dragon Gate Square",
+        "Pear Garden",
+        "Eighteen Steps",
+        "Cloud Terrace"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-brass-rain-courtyard",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-brass-rain-courtyard.brass-rain-bracket-bell",
+      "name": "brass rain bracket bell",
+      "pack": "Courtyard of Brass Rain: temple smallwares",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Temple Street",
+        "Dragon Gate Square",
+        "Pear Garden",
+        "Eighteen Steps",
+        "Cloud Terrace"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-brass-rain-courtyard",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Courtyard of Brass Rain: temple smallwares",
+      "desc": "Five original near/mid decorative assets: carved ladle saddle, lacquer offering cabinet with real coin slot, chased bronze censer, curled printed prayer slip stand, hollow sculpted bronze bell. Ten deterministic native and Khronos validations, 25,502→12,240 triangles. Two authored spatial PBR atlases, corrected UV/roughness. Static.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-brass-rain-courtyard",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-brass-rain-courtyard-1.webp",
+      "morePreviews": [
+        "previews/ultra-brass-rain-courtyard-2.webp",
+        "previews/ultra-brass-rain-courtyard-3.webp"
+      ]
+    },
     {
       "name": "City weathering: four transparent material decals",
       "desc": "Original seeded 512px RGBA overlays with linear height maps: rain runoff, rising damp, exposed worn plaster, stair heel scuff. Actual Three.js preview; matched before/after camera changed 68,189 pixels; no browser page errors; byte-identical rebuild. Experimental material prototypes, not prop models or final game environment.",
@@ -26362,14 +26473,15 @@
     },
     {
       "name": "Blue Heron Laundry Court: rooftop wash-day props",
-      "desc": "Five original static props ×2 LOD: bamboo rack with split pins, swallow-stamped basin, formed patterned linens, actual woven hamper and open spoke reel. 92,972→36,524 triangles; ten native Blender/Khronos passes with aperture and rig-axis controls. One primitive each; estimated uncompressed texture residency 28.6 MiB near, 6.2 MiB mid; native device performance not tested.",
+      "desc": "V2 recommended: five static props ×2 LOD; corrected clothesline rack and drape. 92,596→37,574 triangles, ten native and Khronos validations; zero triangle intersections between independently imported rack and linens for both tiers. V1 remains historical, not recommended. One primitive each; device performance untested.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-heron-laundry",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/ultra-blue-heron-laundry-1.webp",
+      "preview": "previews/ultra-blue-heron-laundry-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-blue-heron-laundry-2.webp",
-        "previews/ultra-blue-heron-laundry-3.webp",
-        "previews/ultra-blue-heron-laundry-4.webp"
+        "previews/ultra-blue-heron-laundry-v2-2.webp",
+        "previews/ultra-blue-heron-laundry-v2-3.webp",
+        "previews/ultra-blue-heron-laundry-v2-4.webp",
+        "previews/ultra-blue-heron-laundry-v2-5.webp"
       ]
     },
     {
