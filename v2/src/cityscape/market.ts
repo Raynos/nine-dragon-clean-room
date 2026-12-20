@@ -12,6 +12,7 @@ import { BOTH, JADE, LINEN, STEEL, workshopMetal } from './hoist';
 import { Aerator } from './fish-pump';
 import { legends } from './plates';
 import { ivy } from './yard';
+import { silkMaterial, silkPanels } from './silk';
 import { ring } from './ring';
 import { barrows, foodDeck, gate, textiles } from './trades';
 
@@ -255,14 +256,18 @@ export class Market {
   constructor(scene: THREE.Scene, private phone: boolean) {
     this.group.name = 'West Market';
     this.group.position.y = SQUARE_Y;
-    const lit = new Geo(), paint = workshopMetal();
+    const lit = new Geo(), cloth = new Geo(), paint = workshopMetal();
     for (const build of [gate, ring, textiles, barrows, catchOfTheDay, (g: Geo) => foodDeck(g, lit, phone), (g: Geo) => aquarium(g, lit, phone)]) {
       const geo = new Geo();
       build(geo, phone);
+      if (build === textiles) silkPanels(cloth, geo, phone);
       const mesh = streetSet(geo.build(), paint);
       this.sections.push(mesh);
       this.group.add(mesh);
     }
+    const covers = streetSet(cloth.build(), silkMaterial(this.lamp.t, phone));
+    this.sections.push(covers);
+    this.group.add(covers);
     this.pump = new Aerator(paint, phone);
     this.group.add(this.pump.group);
     this.school = schools(phone, this.lamp);

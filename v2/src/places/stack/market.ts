@@ -186,8 +186,12 @@ function bolts(b: Build) {
       b.screen([x - .61, x + .61], [F + y + 2.52, F + y + 3.68], [z - 2.292, z + 2.292]);
     }
     if (i % 2 === 0) {
-      line(b, [-91.91, y + 3.919, z], [-84.51, y + 3.919, z], 3);
-      pendant(b, [-88.06, y + 4.07, z], 'warm', 0.43, 14, 5);
+      // Suspend both lights in the gap, clear of the bowed hem even at
+      // the middle of the lane. The short pendant hangs from its own pipe.
+      const wire = z + start + run + billow + .41;
+      b.box('metal', [left, left + width], [F + y + 4.469, F + y + 4.531], [wire - .031, wire + .031], { soft: true });
+      line(b, [left, y + 3.919, wire], [left + width, y + 3.919, wire], 3);
+      pendant(b, [-88, y + 4.07, wire], 'warm', 0.43, 14, 5);
     }
   }
   sign(b, Z(-84.36, -1), 47.56, 4.913, 'goldfish-steps', 0.701, 0.31);

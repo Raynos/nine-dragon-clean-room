@@ -30,5 +30,5 @@ export function canvasTop(roof: CanvasRoof, bounds: Bounds, dx: number, dz: numb
   }
   const u = (bounds.x + dx - SILK_SPAN.left) / SILK_SPAN.width;
   const v = (bounds.z + dz - SILK_SPAN.z(roof.bolt, u, 0)) / SILK_SPAN.run;
-  return v < 0 || v > 1 ? 0 : roof.base + SILK_SPAN.rise(roof.bolt, u, v);
+  return v < -1e-8 || v > 1 + 1e-8 ? 0 : roof.base + SILK_SPAN.rise(roof.bolt, u, v);
 }

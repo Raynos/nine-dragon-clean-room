@@ -1,6 +1,5 @@
 // Each piece of stock is drawn on a level shelf, including the stands on
 // the way down. Local +Z is the customer side of a stall.
-import { SILK_SPAN } from '../core/canvas-roof';
 import * as THREE from 'three/webgpu';
 import { Geo, S, V3 } from '../look/geo';
 import { BARROWS, BOLTS, DRUMS, POSTS, clothY, rampY } from '../places/stack/market';
@@ -12,24 +11,9 @@ const PI = Math.PI, NIGHT = 0x202a2b, BRASS = 0xb49148, BLACK = 0x34231f;
 const SILK = [0xcd5027, 0x347b80, 0xd3af7a, 0x9c212b, 0x334b6d, 0xf4bb50, 0x547b52, 0xe17758, 0x742c3f];
 const rand = (i: number) => { const n = Math.sin(i * 31.784 + 0.427) * 839.207; return n - Math.floor(n); };
 
-function shade(g: Geo, y: number, z: number, dye: number, phone: boolean) {
-  const thread = (u: number, v: number, out: THREE.Vector3) => {
-    out.set(SILK_SPAN.left + u * SILK_SPAN.width, y + SILK_SPAN.rise(z, u, v), SILK_SPAN.z(z, u, v));
-  };
-  g.hex(SILK[dye]).surf(S.cloth).grid(phone ? 8 : 14, phone ? 10 : 20, thread, 8, 3.7, true);
-  for (const v of [0, 1]) {
-    const hem = Array.from({ length: 15 }, (_, i) => {
-      const p = V3(0, 0, 0); thread(i / 14, v, p); return p;
-    });
-    g.hex(AMBER).tube(hem, 0.025, 4);
-  }
-  g.surf(S.concrete);
-}
-
 export function textiles(g: Geo, phone: boolean) {
   for (const [i, z] of BOLTS.entries()) {
     const y = clothY(z);
-    shade(g, y, z, [3, 4, 5, 1, 3, 6, 4, 7, 2][i], phone);
     for (const d of BOTH) {
       if (d < 0 && z > 47 && z < 55) continue;
       g.at(-88 - d * 3.31, y, z, d * PI / 2);

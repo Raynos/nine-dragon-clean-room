@@ -42,6 +42,9 @@ export function catchment(builds: readonly PlaceInput[]) {
     // Wide thin visibility stops stand for the fabric shop shades and train
     // canopies. Ignore invisible room bounds, handrails, wires and foliage.
     if (p.ghost && !p.canopy && !(p.veil && p.hy < .45 && Math.min(p.hx, p.hz) > .5)) continue;
+    // A lantern-line mark counts its lights with luminous cylinders.
+    // These placeholders can sit above the actual sagging paper bulbs.
+    if (p.mark !== undefined && p.shade === 'glow' && p.drum && p.soft) continue;
     if (p.hx < .14 || p.hz < .14 || p.shade === 'plant' || p.shade === 'folk') continue;
     const r = p.rot, m = r ? rotation.makeRotationFromQuaternion(q.set(r.x,r.y,r.z,r.w)).elements : null;
     const reach = (i: number) => Math.abs(m![i]) * p.hx + Math.abs(m![i+4]) * p.hy + Math.abs(m![i+8]) * p.hz;
