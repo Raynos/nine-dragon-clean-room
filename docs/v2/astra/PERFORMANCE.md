@@ -167,3 +167,29 @@ Both cold browser runs reached the title with 126 requests. Decoded JavaScript t
 | Chrome phone-tier WebGL2, 402×874 | 10.17 s / 11.03 s | 6.24 s / 7.08 s | 5.17 s / 5.78 s | 5.47 s / 6.03 s |
 
 Each profile has one cold and one warm sample per build on the same Mac in headless Chrome 157. The movement times include renderer and shader work. The byte and request counts are the direct delivery measurements. Repeat the timing comparison with the first Dead Drop checkpoint from the journey exporter, a fresh browser context for cold, and a fresh navigation in the same context for warm. Read `performance.now()` and resource timing at `nine-dragon:ready`, click Continue and sample when the Courier has moved 0.7 m. [Campaign save exporter](STABILITY.md)
+
+## Opening and video capture
+
+On one frozen production build, the first 32 seconds were run with an ordinary controller pilot. The recorded desktop pass additionally used the same 30 fps canvas stream, H.264 audio and video recorder, and 640 ms chunk transfers as the 1080p review recording. No screenshots were taken during these passes.
+
+| Profile | Submitted frames | Interval p50 / p95 / p99 | Worst interval | Gaps over 50 ms |
+|---|---:|---:|---:|---:|
+| Desktop WebGPU, 1920×1080 | 1,924 | 16.7 / 17.7 / 18.9 ms | 22.8 ms | 0 |
+| Same desktop with canvas recording | 1,883 | 16.7 / 19.9 / 21.0 ms | 194.6 ms | 8 |
+| Portrait phone-tier WebGL2, 402×874, DPR 2 | 963 | 33.4 / 37.6 / 39.7 ms | 40.4 ms | 0 |
+
+The same-build recorder reproduced the first large hitch near 7.1 seconds and seven 96–103 ms gaps about 3.44 seconds apart. Across the longer original recording, 68 of its 69 gaps over 50 ms were within 50 ms of an H.264 I-frame after aligning the audio clock and video presentation timestamps. The median distance was 10.7 ms. Its first 227 ms gap was the timing outlier, 125 ms from the nearest I-frame on that alignment. No post-start shader pipeline builds or WebGL2 links occurred in the three matched opening samples.
+
+The profile found a separate 125–136 ms audio unlock task immediately after the title, before the submitted-frame sample. About 101–117 ms of the sampled time was self time in the browser’s audio context setup. The clean passes therefore cover the opening after audio initialization. The direct-control startup probe includes the New game click, audio setup, the held opening skip and 0.7 m of actual movement.
+
+Two cold startup experiments preserved every warmup view and the final framebuffer size. Using a smaller drawing buffer behind the loading cover improved one pair and regressed the reverse pair on both backends. Submitting both existing mirror views before one shared WebGPU completion fence changed the two desktop title samples from 7.461–7.466 s to 7.330–7.575 s. Direct control took 9.442–9.547 s before and 9.492–9.724 s after. Both experiments were discarded. The renderer did the same warmups on the shipped path.
+
+```bash
+node v2/tools/bench-opening.mjs http://127.0.0.1:47840/ /tmp/opening-desktop.json --profile
+node v2/tools/bench-opening.mjs http://127.0.0.1:47840/ /tmp/opening-recorded.json --record --profile
+node v2/tools/bench-opening.mjs http://127.0.0.1:47840/ /tmp/opening-phone.json --phone --profile
+node v2/tools/bench-opening.mjs http://127.0.0.1:47840/ /tmp/opening-new-game.json --boot
+ffprobe -v error -select_streams v:0 -skip_frame nokey -show_entries frame=pts_time,pict_type -of csv=p=0 /tmp/opening-recorded.json.mp4
+```
+
+Set `PLAYWRIGHT_MODULE` when Playwright is installed outside the repository. The opening probe captures submitted frames, main-thread long tasks, any late shader builds, drawing-buffer dimensions and resource timing. `--boot --phone` uses the on-screen skip and the touch stick. To time Continue, pass an exported raw save as `OPENING_SAVE=/path/to/save.json` with `--boot`. Canvas recordings diagnose capture overhead. A physical device and independent display-frame capture are still needed for presentation and thermal limits.
