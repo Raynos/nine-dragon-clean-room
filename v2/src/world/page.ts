@@ -58,6 +58,27 @@ import { openRides } from './open-rides';
 import { rideSpecs, shutRides } from './rides';
 import { CitySource } from './source';
 
+type ReleasableBuffer = ArrayBuffer & { transferToFixedLength?(length: number): ArrayBuffer };
+
+/** A departing document may still own its scene as the replacement starts.
+ * Retire its vertex arrays once no renderer can read them. */
+function releasePhoneDrawing(scene: THREE.Scene): void {
+  if (!(ArrayBuffer.prototype as ReleasableBuffer).transferToFixedLength) return;
+  const release = (a?: ArrayBufferView): void => {
+    const b = a?.buffer as ReleasableBuffer | undefined;
+    if (!b?.byteLength) return;
+    try { b.transferToFixedLength?.(0); } catch { /* Some platforms own their buffers. */ }
+  };
+  scene.traverse(o => {
+    const g = (o as THREE.Mesh).geometry;
+    if (!g) return;
+    release(g.index?.array);
+    release((o as THREE.InstancedMesh).instanceMatrix?.array);
+    for (const a of Object.values(g.attributes)) release(a.array);
+    for (const list of Object.values(g.morphAttributes)) for (const a of list ?? []) release(a.array);
+  });
+}
+
 /** where `at` names, a little over the paving */
 export function startAt(at: string, PLAN: CityPlan): Vec {
   const n = at.split(',').map(Number);
@@ -227,7 +248,9 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     if (event.persisted) return;
     renderer.setAnimationLoop(null);
     renderer.onDeviceLost = onLost;
-    void renderer.dispose().catch(() => {});
+    void renderer.dispose().catch(() => {}).then(() => {
+      if (phone) releasePhoneDrawing(view.scene);
+    });
   });
   const own = { touch: input.touchSens, mouse: input.mouseSens };
   onSettings((s) => { input.touchSens = own.touch * s.turn; input.mouseSens = own.mouse * s.turn; input.invertY = s.invert; input.setKeys(s.keys); cam.shakes = s.shake; sound.audio.setVolumes(s); });
