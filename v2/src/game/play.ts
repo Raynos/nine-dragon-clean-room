@@ -500,7 +500,7 @@ export class Play {
     if (this.game.chapter) this.feeder?.update(this.game.time, this.game.chapter.switchPuzzle.state, this.game.rides.get(SWITCH.liftId), this.k);
     this.power?.draw(cam.eye, this.game.time);
     this.court?.update(cam.eye, this.game.time);
-    if (this.game.chapter) this.market?.update(cam.eye, this.game.time, this.game.chapter.market.open, this.game.chapter.market.blinds);
+    if (this.game.chapter) this.market?.update(cam.eye, this.game.time, this.game.chapter.market.open, this.game.chapter.market.blinds, this.game.chapter.fishPump.state);
     this.scales?.draw(cam.eye, this.game.time);
     this.kites?.draw(cam.eye, this.game.time);
     this.tenants?.draw(cam.eye, this.scenes.player.main);
