@@ -2,7 +2,7 @@
 // the way down. Local +Z is the customer side of a stall.
 import * as THREE from 'three/webgpu';
 import { Geo, S, V3 } from '../look/geo';
-import { BARROWS, BOLTS, clothY, rampY } from '../places/stack/market';
+import { BARROWS, BOLTS, POSTS, clothY, rampY } from '../places/stack/market';
 import { AMBER, BOTH, garment, JADE, LINEN, OXIDE, STEEL, TIMBER } from './hoist';
 import { ivy } from './yard';
 
@@ -142,4 +142,158 @@ export function barrows(g: Geo, phone: boolean) {
     if (i % 2) ivy(g, -1.83, 2.86, 0.589, 0.871, 0.91, phone);
     g.pop();
   }
+}
+
+// Glass benders' centre lines for 西市. Bend the long strokes around the
+// drum as well as the short ones so they do not run back into the metal.
+const letters = [
+  [[0.04, 0.944, 0.955, 0.944], [0.129, 0.041, 0.129, 0.681, 0.881, 0.681, 0.881, 0.041],
+    [0.148, 0.102, 0.859, 0.102], [0.403, 0.929, 0.403, 0.488, 0.364, 0.361, 0.241, 0.253],
+    [0.612, 0.931, 0.612, 0.431, 0.635, 0.372, 0.789, 0.372]],
+  [[0.466, 0.983, 0.551, 0.84], [0.038, 0.796, 0.962, 0.796], [0.51, 0.796, 0.51, 0.023],
+    [0.168, 0.184, 0.168, 0.586, 0.849, 0.586, 0.849, 0.209, 0.714, 0.209]],
+];
+
+function drum(g: Geo, cx: number, cy: number, cz: number, phone: boolean) {
+  // Suspended from a riveted channel, with a radial cage and chains.
+  g.at(cx, cy, cz);
+  g.hex(NIGHT).box(0.181, 0.427, 11.894, 0, 1.464);
+  g.hex(0x6c5950).box(0.571, 0.092, 11.894, 0, 1.209).box(0.57, 0.091, 11.894, 0, 1.712);
+  for (const d of BOTH) {
+    g.hex(OXIDE).cyl(0.14, 0.14, 11.61, 9, d * 0.41, 1.46, -5.805, 'z');
+    for (let j = -5; j <= 5; j++) g.hex(BRASS).cyl(0.166, 0.166, 0.07, 9, d * 0.41, 1.46, j, 'z');
+    for (const e of BOTH) g.hex(NIGHT).tube([V3(d * 0.119, 1.241, e * 1.08), V3(d * 0.823, 0.606, e * 1.216)], 0.029);
+  }
+  g.hex(0x15513e).cyl(1.574, 1.574, 1.331, 48, 0, -0.666);
+  g.hex(BRASS).cyl(1.31, 1.493, 0.128, 40, 0, -0.768);
+  g.hex(NIGHT).cyl(1.268, 1.227, 0.127, 36, 0, -0.798);
+  for (const d of BOTH) {
+    g.hex(BRASS).cyl(1.628, 1.628, 0.068, 48, 0, -0.034 + d * 0.658);
+    g.surf(S.emissive).color(0.046, 1.16, 0.533).cyl(1.592, 1.592, 0.018, 48, 0, d * 0.588, 0, 'y', false).surf(S.concrete);
+  }
+  for (let j = 0; j < 16; j++) {
+    g.at(0, 0, 0, j * PI / 8 + PI / 4);
+    g.hex(BRASS).box(0.051, 0.064, 1.344, 0, -0.81, 0.724);
+    g.hex(0x46352c).cyl(0.074, 0.074, 0.153, 7, 0, -0.896, 1.318);
+    g.surf(S.emissive).color(3.21, 1.651, 0.547).sphere(0.081, 0, -0.901, 1.318, 6, 4).surf(S.concrete);
+    if (j % 4 === 0) g.hex(BRASS).box(0.085, 1.27, 0.081, 0, 0, 1.578);
+    g.pop();
+  }
+  g.surf(S.emissive).color(0.542, 4.8, 2.12);
+  for (let side = 0; side < 4; side++) for (const [j, letter] of letters.entries()) {
+    for (const line of letter) {
+      const path: THREE.Vector3[] = [];
+      for (let i = 0; i + 2 < line.length; i += 2) {
+        const n = Math.max(1, Math.ceil(Math.abs(line[i + 2] - line[i]) * 5));
+        for (let k = i ? 1 : 0; k <= n; k++) {
+          const u = line[i] + (line[i + 2] - line[i]) * k / n;
+          const v = line[i + 1] + (line[i + 3] - line[i + 1]) * k / n;
+          const a = side * PI / 2 + (u + 1.143 * j - 1.07) * 0.629;
+          path.push(V3(Math.sin(a) * 1.631, (v - 0.5) * 1.029, Math.cos(a) * 1.631));
+        }
+      }
+      g.tube(path, 0.032, phone ? 5 : 7, true);
+    }
+  }
+  g.surf(S.concrete).pop();
+}
+
+function post(g: Geo, x: number, y: number, z: number, h: number) {
+  g.at(x, y, z);
+  g.hex(OXIDE).cyl(0.198, 0.179, h, 12);
+  g.hex(NIGHT).box(0.553, 0.416, 0.557, 0, 0.211);
+  g.hex(TIMBER).box(0.527, 0.213, 0.571, 0, h - 0.177);
+  for (const y of [0.414, 0.583, h - 0.738, h - 0.493]) g.hex(BRASS).cyl(0.238, 0.238, 0.093, 10, 0, y);
+  for (const d of BOTH) g.hex(0x7b241a).tube([V3(0, h - 0.893, 0), V3(d * 0.696, h - 0.124, 0)], 0.103, 4);
+  g.pop();
+}
+
+export function gate(g: Geo, phone: boolean) {
+  drum(g, -76.763, 9.427, 14.971, phone);
+  drum(g, -35.267, rampY(-35.267) + 5.172, 12.974, phone);
+  for (let i = 0; i < 6; i++) {
+    const x = -94.532 + 6.437 * i;
+    if (i < 5) {
+      g.hex(TIMBER).box(6.461, 0.321, 0.323, x + 3.218, 8.697, 11.28);
+      g.hex(AMBER).box(6.447, 0.046, 0.358, x + 3.218, 8.719, 11.28);
+    }
+    if (i % 2) ivy(g, x + 0.764, 9.013, 11.48, 1.748, 1.703, phone);
+  }
+  for (const [x, z, h] of POSTS) post(g, x, 5, z, h);
+  g.hex(0x702a1d).box(34.565, 0.478, 0.422, -75.164, 9.169, 19.671);
+  for (const offset of [0, 0.15, 0.34])
+    g.hex(offset ? NIGHT : BRASS).cyl(0.066, 0.066, 34.113, 7, -92.01, 8.973 - offset, 19.432, 'x');
+  for (const x of [-91.8, -84.46, -82.91, -77.261, -71.244, -69.721, -64.251, -58.821]) {
+    g.hex(BRASS).cyl(0.016, 0.016, 0.688, 5, x, 8.332, 19.119);
+    g.hex(OXIDE).cyl(0.204, 0.214, 0.613, 12, x, 7.719, 19.119);
+    g.surf(S.emissive).color(2.659, 0.449, 0.063).sphere(0.344, x, 8.032, 19.119, 12, 6).surf(S.concrete);
+  }
+  // A lacquer rail runs down beside the broken grating. The far side
+  // of the ramp stays open to the station across the canyon.
+  for (const y of [0.471, 0.873, 1.086]) {
+    g.hex(y === 1.086 ? OXIDE : BRASS).tube([V3(-58, y + 5, 8.09), V3(-20, y - 2, 8.09)], y === 1.086 ? 0.067 : 0.043);
+  }
+  for (let i = 0; i <= 14; i++) {
+    const x = -57.86 + 2.668 * i, y = rampY(x);
+    g.hex(STEEL).post(0.128, 1.17, 0.143, x, y, 8.083);
+    g.hex(BRASS).box(0.179, 0.106, 0.173, x, y + 1.088, 8.083);
+    if (!(i % 2)) g.surf(S.emissive).color(1.896, 0.723, 0.23).sphere(0.105, x, y + 1.202, 8.083, 7, 4).surf(S.concrete);
+  }
+}
+
+export function foodDeck(g: Geo, lit: Geo, phone: boolean) {
+  g.at(-19.539, -2, 28.435, PI / 2);
+  g.hex(0x276065).box(5.532, 0.98, 0.842, 0, 0.471);
+  g.hex(LINEN).box(5.586, 0.109, 0.901, 0, 0.996);
+  for (let j = -5; j <= 5; j++) {
+    g.hex(j % 2 ? JADE : STEEL).box(0.419, 0.68, 0.051, j * 0.491, 0.491, 0.413);
+    g.hex(BRASS).box(0.171, 0.056, 0.051, j * 0.491, 0.723, 0.452);
+  }
+  for (let j = -3; j <= 3; j++) {
+    const x = j * 0.787;
+    if (j % 2) {
+      g.hex(STEEL).lathe([[0.21, 0], [0.297, 0.103], [0.326, 0.429], [0.367, 0.473], [0.296, 0.498], [0.143, 0.511]], 14, x, 1.046);
+      g.hex(BLACK).cyl(0.084, 0.082, 0.107, 8, x, 1.547);
+      for (const d of BOTH) g.hex(BRASS).box(0.099, 0.061, 0.081, x + d * 0.336, 1.392);
+    } else for (let k = 0; k < 5; k++) {
+      g.hex(0xdba363).cyl(0.309, 0.31, 0.139, 12, x, 1.059 + 0.151 * k);
+      g.hex(0x835031).cyl(0.317, 0.319, 0.034, 12, x, 1.159 + 0.151 * k);
+    }
+  }
+  g.hex(STEEL).box(6.038, 0.083, 0.646, 0, 2.413, -0.055);
+  g.surf(S.emissive).color(3.171, 1.96, 0.703).box(5.906, 0.054, 0.067, 0, 2.366, 0.237).surf(S.concrete);
+  for (let j = -7; j <= 7; j++) {
+    const x = j * 0.37;
+    g.hex(j % 3 ? LINEN : JADE).cyl(0.123, 0.174, 0.292, 8, x, 2.459);
+    g.hex(BRASS).cyl(0.18, 0.182, 0.024, 8, x, 2.743);
+  }
+  for (const x of [-2.787, 2.787]) {
+    g.hex(OXIDE).post(0.12, 3.261, 0.123, x, 0.127, 0.462);
+    ivy(g, x, 3.263, 0.663, 1.123, 1.709, phone);
+  }
+  g.pop();
+  // Four tension lines and gold ribs pick up the enormous red drum in
+  // the canyon. Its skin and tassel belong to the street kit.
+  for (const [x, y, z] of [[-18.73, 6.57, 18.75], [-19.09, 7.183, 36.43], [10.67, 8.19, 31.68], [12.48, 10.63, 12.97]])
+    g.hex(NIGHT).tube([V3(x, y, z), V3(-5.59, 4.927, 23.9)], 0.043, 6);
+  g.hex(BRASS).cyl(0.337, 0.296, 0.279, 12, -5.59, 4.704, 23.9);
+  for (let j = 0; j < 12; j++) {
+    g.at(-5.59, 0, 23.9, j * PI / 6);
+    g.hex(BRASS).tube([V3(0, 4.917, 0.21), V3(0, 4.823, 1.416), V3(0, 4.491, 1.517)], 0.041);
+    g.pop();
+  }
+  // A double pilot above the stair down from the ice room. Ling turns
+  // it green once the freezer opens, visible from either approach.
+  g.at(-19.694, 1.436, 47, PI / 2);
+  g.hex(OXIDE).box(5.11, 0.279, 0.4, 0, 0.668);
+  g.hex(BRASS).box(5.16, 0.069, 0.446, 0, 0.573);
+  g.hex(0x264440).box(3.897, 1.088, 0.419);
+  for (const d of BOTH) {
+    g.hex(NIGHT).box(0.934, 0.997, 0.471, d * 2.425, 0.075);
+    g.hex(BRASS).cyl(0.398, 0.41, 0.319, 12, d * 2.425, 0.103, 0.071, 'z');
+    g.hex(NIGHT).cyl(0.171, 0.171, 0.298, 10, d * 2.425, 0.658, 0.064, 'z');
+    lit.surf(S.tile).color(0.166, 2.917, 1.518).sphere(0.33, -19.27, 1.539, 47 - d * 2.425, 10, 6, 1, 0.416);
+    lit.surf(S.paper).color(3.269, 0.098, 0.013).sphere(0.143, -19.33, 2.094, 47 - d * 2.425, 10, 6, 1, 0.414);
+  }
+  g.pop();
 }

@@ -5,12 +5,12 @@ import type { Vec } from '../core/hook';
 import { SQUARE_Y } from '../ground/atlas';
 import { Geo, S, V3, xform } from '../look/geo';
 import { abs, attribute, float, fract, min, mix, normalWorldGeometry, positionGeometry, sin, sqrt, step, uniform, vec3 } from '../look/tsl';
-import { GLASS, TANKS } from '../places/stack/market';
+import { BOATS, GLASS, TANKS } from '../places/stack/market';
 import { BOTH, JADE, LINEN, STEEL, workshopMetal } from './hoist';
 import { legends } from './plates';
 import { ivy } from './yard';
 import { ring } from './ring';
-import { barrows, textiles } from './trades';
+import { barrows, foodDeck, gate, textiles } from './trades';
 
 const PI = Math.PI, NIGHT = 0x202a2b, BRASS = 0xb49148, INK = 0x1e3035;
 const GILT = 0xfac859, RED = 0xb83a22, BLACK = 0x34231f;
@@ -140,22 +140,82 @@ function aquarium(g: Geo, lit: Geo, phone: boolean) {
   for (const z of [55.393, 56.599]) g.hex(NIGHT).cyl(0.019, 0.019, 1.83, 6, -61.91, 10.172, z);
 }
 
+
+function catchOfTheDay(g: Geo, phone: boolean) {
+  const scale = [0xb0c6b5, 0x74a2a1, 0xb6aaa1, 0xe6a576];
+  for (const [i, x] of BOATS.entries()) {
+    const y = -2 - (x + 20) * 0.2, d = x < -40 ? -1 : 1, z = 56 - 3.527 * d;
+    g.at(x, y, z, d < 0 ? PI : 0);
+    // Tin tubs packed on ice. Over the counter a corrugated service
+    // shutter, two curved rails and the monger's old green pan scale.
+    g.hex(i % 2 ? JADE : STEEL).box(5.739, 1.41, 0.827, 0, 0.067);
+    g.hex(LINEN).box(5.747, 0.173, 0.85, 0, 0.848);
+    g.hex(NIGHT).box(5.641, 3.147, 0.069, 0, 2.427, -0.393);
+    for (let k = 0; k < 15; k++)
+      g.hex(k % 4 ? 0x49716e : 0x3a615d).box(5.577, 0.177, 0.076, 0, 1.053 + 0.201 * k, -0.341);
+    for (const side of BOTH) {
+      g.hex(INK).post(0.139, 4.773, 0.161, side * 2.843, -0.612, -0.28);
+      g.hex(BRASS).box(0.085, 3.154, 0.044, side * 2.843, 2.51, -0.182);
+      g.hex(STEEL).tube([V3(side * 2.753, 2.319, -0.34), V3(side * 2.753, 3.231, 0.919), V3(side * 2.753, 3.46, 0.924)], 0.043);
+      if (i % 2) ivy(g, side * 2.485, 3.337, -0.198, 0.889, 1.94, phone);
+    }
+    g.at(0, 3.616, 0.371, 0, 0.186);
+    g.hex(i % 2 ? RED : JADE).box(6.246, 0.099, 1.471);
+    for (let j = -5; j <= 5; j++) g.hex(LINEN).box(0.152, 0.119, 1.472, j * 0.55);
+    g.hex(STEEL).box(6.252, 0.137, 0.11, 0, -0.047, 0.731);
+    g.surf(S.emissive).color(0.441, 1.731, 1.81).box(5.964, 0.036, 0.081, 0, -0.134, 0.711).surf(S.concrete);
+    g.pop();
+    for (let k = -2; k < 3; k++) {
+      const u = 1.094 * k;
+      if (k === (i % 2 ? -1 : 1)) {
+        g.hex(JADE).box(0.63, 0.099, 0.41, u, 0.98).cyl(0.199, 0.107, 0.611, 8, u, 1.018);
+        g.hex(BRASS).cyl(0.171, 0.388, 0.182, 10, u, 1.623);
+        g.hex(NIGHT).cyl(0.263, 0.263, 0.079, 14, u, 1.296, 0.172, 'z');
+        g.hex(LINEN).cyl(0.218, 0.218, 0.037, 14, u, 1.296, 0.24, 'z');
+        g.at(u, 1.296, 0.269, 0, 0, 0.369).hex(RED).box(0.026, 0.179, 0.044, 0, 0.062).pop();
+        continue;
+      }
+      g.hex(STEEL).box(0.991, 0.128, 0.783, u, 0.971);
+      g.hex(0xa0ced3).box(0.939, 0.084, 0.701, u, 1.039);
+      for (let j = -1; j <= 1; j++) {
+        g.at(u + 0.044 * rand(i + k * 9 + j), 1.107, j * 0.183, 0.251, PI / 2);
+        g.hex(scale[(i + j + 5) % 4]).sphere(0.078, 0.059, 0, 0, phone ? 6 : 9, 4, 1.07, 3.647, 0.744);
+        g.grid(1, 2, (u, v, p) => p.set(-0.157 - 0.233 * u, (2 * v - 1) * (0.027 + 0.092 * u), 0), 1, 1, true);
+        g.hex(NIGHT).sphere(0.023, 0.237, 0, -0.041, 5, 3);
+        g.pop();
+      }
+    }
+    for (let j = -10; j <= 10; j++) g.hex(STEEL).box(0.151, 0.386, 0.033, j * 0.246, 0.451, 0.419);
+    g.hex(INK).box(2.906, 0.77, 0.158, 0, 2.656, -0.201);
+    g.pop();
+  }
+}
+
 export class Market {
   readonly group = new THREE.Group();
   private readonly lamp = lights();
   private readonly school: THREE.Mesh;
+  private readonly sections: THREE.Mesh[] = [];
+  private readonly local = new THREE.Vector3();
   constructor(scene: THREE.Scene, private phone: boolean) {
     this.group.name = 'West Market';
     this.group.position.y = SQUARE_Y;
     const lit = new Geo(), paint = workshopMetal();
-    for (const build of [ring, textiles, barrows, (g: Geo) => aquarium(g, lit, phone)]) {
+    for (const build of [gate, ring, textiles, barrows, catchOfTheDay, (g: Geo) => foodDeck(g, lit, phone), (g: Geo) => aquarium(g, lit, phone)]) {
       const geo = new Geo();
       build(geo, phone);
-      this.group.add(new THREE.Mesh(geo.build(), paint));
+      const mesh = new THREE.Mesh(geo.build(), paint);
+      this.sections.push(mesh);
+      this.group.add(mesh);
     }
     this.school = schools(phone, this.lamp);
     this.group.add(new THREE.Mesh(lit.build(), this.lamp.m), this.school);
     legends(this.group, [
+      ...BOATS.map((x, i) => [
+        i % 2 ? '海鮮' : '鮮魚', i % 2 ? 'Seafood' : 'Fresh catch', x, 0.656 - (x + 20) * 0.2, x < -40 ? 59.625 : 52.375, 2.831, x < -40 ? PI : 0, i % 2 ? 'ink' : 'jade',
+      ] as const),
+      ['冰室', 'Ice room', -19.461, 1.436, 47, 3.823, PI / 2, 'wine'],
+      ['點心', 'Steamed buns', -19.007, -1.437, 28.435, 2.711, PI / 2, 'gold'],
       ['秤房', 'Weigh House', -53.626, -7.943, 11.129, 3.46, 0, 'wine'],
       ['西市', 'West Market', -42.503, -7.938, 32.249, 3.347, PI, 'jade'],
       ['金魚階', 'Goldfish Steps', -61.943, 8.836, 55.99, 3.689, -PI / 2, 'wine'],
@@ -165,7 +225,12 @@ export class Market {
   }
 
   update(eye: Vec, seconds: number, rescued = false, blinds = 0) {
-    this.group.visible = Math.hypot(eye.x + 53, eye.y - SQUARE_Y, eye.z - 35) < (this.phone ? 82 : 109);
+    this.local.set(eye.x, eye.y - SQUARE_Y, eye.z);
+    const reach = this.phone ? 43 : 62;
+    this.group.visible = this.sections.reduce((any, section) => {
+      section.visible = section.geometry.boundingBox!.distanceToPoint(this.local) < reach;
+      return any || section.visible;
+    }, false);
     if (!this.group.visible) return;
     this.school.visible = Math.hypot(eye.x + 46, eye.y - SQUARE_Y - 4, eye.z - 56) < (this.phone ? 34 : 48);
     this.lamp.t.value = seconds;

@@ -22,6 +22,11 @@ export const GLASS = [
 // awning at each change in grade. Leave the way beside the rail open.
 export const BARROWS = [-54.92, -49.3, -43.68, -38.06, -32.44, -26.82];
 export const BOLTS = [23.73, 28.97, 34.21, 39.45, 44.69, 50.94, 58.24, 63.48, 68.72];
+export const POSTS = [
+  ...Array.from({ length: 6 }, (_, i) => [-94.532 + 6.437 * i, 11.313, 3.884]),
+  ...[-92.13, -84.01, -70.89, -58.31].map(x => [x, 19.71, 4.197]),
+];
+export const BOATS = [-56.84, -50.178, -43.516, -36.721, -30.059, -23.397];
 export const clothY = (z: number) => z < 50 ? 5 - (z - 20) / 10 : z < 55 ? 2 : 2 - 2 * (z - 55) / 17;
 export const rampY = (x: number) => 5 - 7 * (x + 58) / 38;
 
@@ -29,6 +34,7 @@ function gate(b: Build) {
   // At the fork a player can see the cloth signs and the ramp drum from
   // the same spot. The bounty board on the south wall stays accessible.
   const front = X(11.18, 1);
+  for (const [x, z, h] of POSTS) b.drum('red', x, [F + 5, F + 5 + h], z, 0.229, { ghost: true });
   for (let i = 0; i < 5; i++) {
     const x = -91.32 + 6.437 * i;
     shop(b, front, x, 5, 6.385, (['produce', 'radio', 'noodles', 'tea', 'laundry'] as const)[i], 3.04);
@@ -80,6 +86,7 @@ function food(b: Build) {
   // trade anchor and the approach from the stairs at z=47.
   awning(b, Z(-19.94, 1), 28.42, 1.86, 6.369, 1, 3.98);
   pipes(b, Z(-19.99, 1), 25.37, 31.771, -2, 3.61);
+  b.box('wood', [-19.99, -19.089], [F - 2, F - 0.952], [25.641, 31.229], { ghost: true });
   flats(b, Z(-20.06, 1), [18.14, 44.38], 2.14, ['wCLXwBP','BLCwwBT','BwCCTwB'], 413);
   for (const z of [24.36, 35.46, 41.84]) b.pot(-16.04, F - 2, z, 0.844);
   const at = world([-5.59, 2.13, 23.9]);
@@ -88,6 +95,10 @@ function food(b: Build) {
 }
 
 function tanks(b: Build) {
+  for (const x of BOATS) {
+    const y = -2 - (x + 20) * 0.2, z = x < -40 ? 59.527 : 52.473;
+    b.box('metal', [x - 2.873, x + 2.873], [F + y - 0.627, F + y + 0.969], [z - 0.425, z + 0.425], { ghost: true });
+  }
   for (const [x, y, z, w, d] of GLASS) {
     b.box('metal', [x - w / 2, x + w / 2], [F + y - 0.76, F + y + 3.31], [z - 0.789, z + 0.789], { ghost: true });
     awning(b, X(z - d * 0.766, d), x, y + 4.05, w, d === 1 ? 1 : 3, 2.351);
