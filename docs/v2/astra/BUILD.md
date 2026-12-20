@@ -16,7 +16,7 @@
 
 These are estimates of production work. Recent changes include the route back from Gauge Yard, the camera under the market silk and the lighting cost of a street blackout. The hard counts come from the build and its checks. Six of 31 districts are playable. No PS5 comparison, independent score or hardware pass is implied.
 
-The story budget is about an hour with room to listen and look around. The [continuous controller run](PHYSICS.md) reached the end in 26 minutes 30 seconds of game time. It knew the route. Judge the length from a new player’s run before changing payouts, inserting fights or shortening conversations.
+The story budget is about an hour with room to listen and look around. The [desktop controller run](PHYSICS.md#1440--900-desktop-with-sound) reached the end in 26 minutes 14 seconds of game time. It knew the route. Judge the length from a new player’s run before changing payouts, inserting fights or shortening conversations.
 
 ## Play the district two ways
 
@@ -47,6 +47,14 @@ At Through-Tower Station, show Pang the ticket. Come back to ask about the Night
 At Eighteen Steps, turn around behind the shoe counter. Look past the handwheel to the street. A customer should be able to see the two boots Fei is working on. Take the first flight down and look back for the barber’s rotating pole. [Compare the previous shopfronts](https://nine-dragon-field-notes.raynos.chatgpt.site/#shoemaker).
 
 ![A view across Fei’s worktop to the lane, between the boot lasts and handwheel.](photos/fei.webp)
+
+## A call in the kitchen
+
+Fei’s recording at Herbalists’ Court sends you to the old switchboard. At the edge of the shared kitchen, listen for the double ring. Follow the amber light behind the bamboo steamers. The diver’s phone is still on its bracket. The lead coming out of the top feeds the six sockets on the right.
+
+![The salvaged payphone and its three pairs of numbered jacks above the Ward receiver.](photos/ward-line.webp)
+
+[Try the tuning dial and hear Wai](https://nine-dragon-field-notes.raynos.chatgpt.site/#switchboard) or [check the full in-game route](AUDIO.md#still-ringing). The journal uses the two first takes and the same five signal levels. In the game, recording earns eight coins. Leave and come back. The light stays green, the needle stays on the station and Wai will repeat the address.
 
 ## Sixty metres below the Square
 
