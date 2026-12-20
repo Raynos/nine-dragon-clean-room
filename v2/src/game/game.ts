@@ -717,6 +717,14 @@ export class Game {
     if (step.goal.do === 'fight') this.dens.need(step.goal.den);
   }
   private quested(e: QuestEvent): void {
+    if (e.type === 'quest_done') {
+      const xp = this.chapter ? chapterCompletionXp(this.log.quests, e.quest.id, this.progress.totalXp) : e.quest.xp;
+      if (this.chapter) (this.log.save.paidXp ??= {})[e.quest.id] = xp;
+      this.emit(e);
+      this.win(e.quest.coins);
+      this.gain(xp);
+      return;
+    }
     this.emit(e);
     if (e.type === 'step') { this.prepare(e.step); this.queue.push(...(e.step.start ?? [])); }
     if (e.type === 'step_done') {
@@ -725,7 +733,6 @@ export class Game {
       const g = e.step.goal, won = g.do === 'go' && !!g.race && !this.fight.dens.of(g.at).some((f) => f.first);
       if (e.brisk || won) { this.win(15); this.say('First down the stairs'); }
     }
-    if (e.type === 'quest_done') { this.win(e.quest.coins); this.gain(this.chapter ? chapterCompletionXp(this.log.quests, e.quest.id, this.progress.totalXp) : e.quest.xp); }
     if (e.type === 'scene') this.scene(e.id, e.quest, e.step);
   }
   private scene(id: SceneId, _quest: Quest, step: Step): void {

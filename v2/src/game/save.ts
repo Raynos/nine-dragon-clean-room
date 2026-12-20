@@ -117,6 +117,13 @@ export function read(raw: string | null): Loaded | 'newer' | null {
   if (handCity()?.stack) {
     save.switch = readSwitch(s.switch, flags.has('switch-lit'));
     save.laundryBest = readLaundryBest(s.laundryBest);
+    const paid = bag(q.paidXp);
+    for (const quest of CHAPTER) {
+      const xp = paid[quest.id];
+      if (save.quests.done.includes(quest.id) && typeof xp === 'number' && Number.isSafeInteger(xp) && xp >= 0) {
+        (save.quests.paidXp ??= {})[quest.id] = xp;
+      }
+    }
   }
   save.quests.carry = [...carry] as GameSave['quests']['carry'];
   save.quests.tracked = typeof q.tracked === 'string' && q.tracked in save.quests.on ? q.tracked : null;

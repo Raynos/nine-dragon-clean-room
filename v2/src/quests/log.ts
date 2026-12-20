@@ -14,6 +14,8 @@ export interface QuestSave {
   carry: Item[];
   /** the one on the screen */
   tracked: string | null;
+  /** XP paid for completing a chapter mission, apart from its step awards */
+  paidXp?: Record<string, number>;
 }
 export const noQuests = (): QuestSave => ({ on: {}, done: [], flags: [], carry: [], tracked: null });
 

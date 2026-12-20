@@ -6,6 +6,7 @@ import { placeWave, storyWave } from '../../src/chapter/encounters';
 import { asks, canDiscard, claim, lookOf, newGear, readGear, ROOM, salvage, slotOf, stow, UNIQUE_REWARDS, wear, wornOf, type Gear, type RewardId } from '../../src/game/items';
 import { MIN_XP, newProgress, Progress } from '../../src/game/progress';
 import { read, write } from '../../src/game/save';
+import { testSave } from '../../src/game/state';
 import { buy, WARES } from '../../src/game/shop';
 import type { Quest } from '../../src/quests/types';
 import { walk } from './walk';
@@ -169,6 +170,35 @@ describe('minimum mission XP', () => {
       expect(direct.save.level).toBe(Math.min(Math.max(i + 1, 2), 6));
     }
   });
+
+  it.each([{ level: 2, xp: 80, completion: 109 }, { level: 3, xp: 20, completion: 52 }])(
+    'keeps the actual $completion XP completion grant for a level $level route', async ({ level, xp, completion }) => {
+      await walk('read chapter quests');
+      const mission = MAIN.find(q => q.id === 'red-pole')!, save = testSave(mission.id)!;
+      save.quests.on[mission.id] = mission.steps.length - 2;
+      Object.assign(save.progress, { level, xp });
+      const { game } = await walk('finish the Market mission', save);
+      const old = read(write(game.kept()));
+      if (!old || old === 'newer') throw new Error('The old quest save did not load');
+      expect(old.save.quests.paidXp).toBeUndefined();
+      const heard: number[] = [];
+      game.on(event => {
+        if (event.type === 'xp') heard.push(event.n);
+        if (event.type === 'quest_done') expect(game.log.save.paidXp?.[mission.id]).toBe(completion);
+      });
+      game.log.used(mission, mission.steps.at(-2)!);
+      game.log.talked(mission, mission.steps.at(-1)!);
+      expect(heard).toEqual([21, completion]);
+      expect(game.log.isDone(mission.id)).toBe(true);
+      expect(game.log.save.paidXp).toEqual({ [mission.id]: completion });
+
+      const edited = JSON.parse(write(game.kept()));
+      Object.assign(edited.state.quests.paidXp, { 'dead-drop': 0, 'price-on-your-arm': 1.5, 'the-surgeon': 80, stale: 600 });
+      const loaded = read(JSON.stringify(edited));
+      if (!loaded || loaded === 'newer') throw new Error('The saved awards did not load');
+      expect(loaded.save.quests.paidXp).toEqual({ 'dead-drop': 0, [mission.id]: completion });
+    },
+  );
 });
 
 it.each(['city', 'quiet', 'rare road'])('keeps the story roster fixed and preserves a repeatable camp’s XP on seed %s', async (seed) => {
