@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T21:43:54.206616+00:00",
+  "updated": "2026-12-20T21:45:51.667408+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -7329,10 +7329,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/balcony-access",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinnabar-switchback-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/balcony-access"
+      ]
     },
     {
       "id": "street-architecture.overhead-pedestrian-bridge",
@@ -27027,6 +27030,16 @@
   ],
   "packs": [
     {
+      "name": "Cinnabar Court · two-flight fire escape V2",
+      "desc": "Existing balcony-access fire escape reauthored while preserving 16 step elevations, three landing heights, six wall sockets and all 57 matched walking-height probes. Two actual 48,854 / 25,270 triangle GLBs, 18 primitives per tier; 128 actual tread perforations and 1,152 off-center controls each, 134 additional assembled controls, 10 earlier headspace obstructions absent. Native source deterministic, Khronos clean. Static art, not real-world fire escape certification or game navigation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinnabar-switchback-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-cinnabar-switchback-v2-1.webp",
+      "morePreviews": []
+    },
+    {
       "name": "Step Drain 18 · wall drainage V2",
       "desc": "Existing Eighteen Steps wall drain rebuilt as real recessed continuous stepped channel profiles and three open cast grates/wells. Same 9+9 stair pitch, old trough centers and grate placements; two actual 19,028 / 8,084 triangle GLBs, 6 / 5 draws. 36 native 90mm trough-depth samples per tier, 30/21 open grate probes to 113.5mm recessed bottom and 33/24 solid rib checks. Zero Khronos issues and byte-identical rebuild. Original substrate must be cut in integration; cutaway proof is not gameplay plumbing.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-step-drain18-v2",
@@ -27034,7 +27047,10 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-step-drain18-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-step-drain18-v2-2.webp",
+        "previews/ultra-step-drain18-v2-3.webp"
+      ]
     },
     {
       "name": "Hall of Listening Rain · temple door panels V2",
@@ -27045,7 +27061,9 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-listening-rain-temple-doors-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-listening-rain-temple-doors-v2-2.webp"
+        "previews/ultra-listening-rain-temple-doors-v2-2.webp",
+        "previews/ultra-listening-rain-temple-doors-v2-3.webp",
+        "previews/ultra-listening-rain-temple-doors-v2-4.webp"
       ]
     },
     {
@@ -27086,7 +27104,8 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-three-crowns-civic-manifold-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-three-crowns-civic-manifold-v2-2.webp"
+        "previews/ultra-three-crowns-civic-manifold-v2-2.webp",
+        "previews/ultra-three-crowns-civic-manifold-v2-3.webp"
       ]
     },
     {
