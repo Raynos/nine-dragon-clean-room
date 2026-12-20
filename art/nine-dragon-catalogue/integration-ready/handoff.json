@@ -1,0 +1,397 @@
+{
+  "version": 1,
+  "repository": "Raynos/nine-dragon-clean-room",
+  "sourceCommit": "a970cf39eb0acc9dfb9bbd8d6ee929d530f91d0e",
+  "attestation": "Static integration candidates, not native-game, physics, GPU timing or device tested. LOD1 semantic tier only; no runtime LOD switching in these outputs.",
+  "candidates": [
+    {
+      "id": "ND_Payphone",
+      "sourcePack": "payphone-alcove",
+      "inputName": "payphone-single-v11-lod1.glb",
+      "inputSHA256": "ca251f8bcba91572f7b127d7bd9aa62a779b0ed8624308fbaff801502000d9c1",
+      "inputRelativeToRecipe": "payphone-single-v11-lod1.glb",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/a970cf39eb0acc9dfb9bbd8d6ee929d530f91d0e/art/nine-dragon-catalogue/packs/payphone-alcove/payphone-alcove-v11-source.zip",
+      "sourceArchiveSHA256": "ade2f015b34cf7a8d916e52eb79bbe340b53dbb3f3466c969e2137f4110a47d2",
+      "sourceGitBlob": "554c19646bb3a42c869e90066e3aa52309fa24b6",
+      "anchor": "rear-wall center; +Z into lane, suggested mount height 1.49 m",
+      "lod": 1,
+      "outputName": "ND_Payphone_LOD1.glb",
+      "inputEvidence": {
+        "directPinnedModel": "https://github.com/Raynos/nine-dragon-clean-room/blob/a970cf39eb0acc9dfb9bbd8d6ee929d530f91d0e/art/nine-dragon-catalogue/packs/payphone-alcove/payphone-single-v11-lod1.glb",
+        "gitBlob": "897e5e84754ff065bd40cbd9797a9e489c9d95ab"
+      },
+      "attachmentCheck": {
+        "measure": "min",
+        "axis": 2,
+        "expectedMeters": 0,
+        "toleranceMeters": 0.025
+      },
+      "outputSHA256": "963302b68083a74e5311990d278b9f35a96b1ebc909776ebd2b5da2aae1707b0",
+      "bytes": 563256,
+      "measurements": {
+        "nodes": 13,
+        "drawPrimitives": 12,
+        "triangles": 3241,
+        "degenerateTriangles": 0,
+        "materials": 12,
+        "images": 7,
+        "mipRGBA8BytesPerImageSum": 7580308,
+        "maxImageEdgePx": 512,
+        "roots": 1,
+        "worldBoundsMeters": [
+          [
+            -0.235,
+            -0.54659,
+            0.0025
+          ],
+          [
+            0.27251,
+            0.81901,
+            0.40979
+          ]
+        ]
+      },
+      "policy": {
+        "maxTriangles": 12000,
+        "maxDrawPrimitives": 24,
+        "maxRGBA8MipBytes": 16777216,
+        "maxDegenerateTriangles": 0
+      }
+    },
+    {
+      "id": "ND_BarberChair",
+      "sourcePack": "canonical-furniture-v2",
+      "inputName": "barber-chair-lod1.glb",
+      "inputSHA256": "94c02d99495becb0665a29ed44a7bd0a03af87f82af964b6d49db8c76ee5e9be",
+      "inputRelativeToRecipe": "barber-chair-lod1.glb",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/a970cf39eb0acc9dfb9bbd8d6ee929d530f91d0e/art/nine-dragon-catalogue/packs/canonical-furniture-v2/canonical-furniture-v2-source.zip",
+      "sourceArchiveSHA256": "05412b196bff21d1ba25276723e70ffa11521204070ccefd85234372bf23483a",
+      "sourceGitBlob": "c2ec1e4a2b3bdec82979fb7addbc1f62c605b3d2",
+      "anchor": "floor center of base plate; seated facing -Z",
+      "lod": 1,
+      "outputName": "ND_BarberChair_LOD1.glb",
+      "inputEvidence": {
+        "directPinnedModel": "https://github.com/Raynos/nine-dragon-clean-room/blob/a970cf39eb0acc9dfb9bbd8d6ee929d530f91d0e/art/nine-dragon-catalogue/packs/canonical-furniture-v2/barber-chair-lod1.glb",
+        "gitBlob": "156b79c18c80f5a5f1fd87b262c2f86e4e9c1e7e"
+      },
+      "attachmentCheck": {
+        "measure": "min",
+        "axis": 1,
+        "expectedMeters": 0,
+        "toleranceMeters": 0.01
+      },
+      "outputSHA256": "cbe20d711278b55762ad7a3bc8ade5257c685377d653950f69181b6e4f4ae54e",
+      "bytes": 389076,
+      "measurements": {
+        "nodes": 8,
+        "drawPrimitives": 5,
+        "triangles": 2784,
+        "degenerateTriangles": 0,
+        "materials": 5,
+        "images": 4,
+        "mipRGBA8BytesPerImageSum": 5592400,
+        "maxImageEdgePx": 512,
+        "roots": 1,
+        "worldBoundsMeters": [
+          [
+            -0.3975,
+            -0.0,
+            -0.665
+          ],
+          [
+            0.4157,
+            1.3725,
+            0.3775
+          ]
+        ]
+      },
+      "policy": {
+        "maxTriangles": 12000,
+        "maxDrawPrimitives": 24,
+        "maxRGBA8MipBytes": 16777216,
+        "maxDegenerateTriangles": 0
+      }
+    },
+    {
+      "id": "ND_PorcelainTeapot",
+      "sourcePack": "ceramics-v1",
+      "inputName": "porcelain-teapot.glb",
+      "inputSHA256": "f001922b63a1abe8fb75332f846fd538b0796bafb6d1c5e943dda0756bc026ef",
+      "inputRelativeToRecipe": "lod1/porcelain-teapot.glb",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/a970cf39eb0acc9dfb9bbd8d6ee929d530f91d0e/art/nine-dragon-catalogue/packs/ceramics-v1/ceramic-collection-b-source.zip",
+      "sourceArchiveSHA256": "de2267bce7dc27dd4c5c32cd5bd110ccf6d69f582996ebc69a2f5c35974fb707",
+      "sourceGitBlob": "6144344e569a0447e0cff1137ec69feafc5b3702",
+      "anchor": "tabletop contact of foot ring",
+      "lod": 1,
+      "outputName": "ND_PorcelainTeapot_LOD1.glb",
+      "inputEvidence": {
+        "hashRecordedInPinnedRecipe": [
+          "proof.json"
+        ],
+        "method": "pinned recipe standalone export locally hashed, not a published individual model"
+      },
+      "attachmentCheck": {
+        "measure": "min",
+        "axis": 1,
+        "expectedMeters": 0,
+        "toleranceMeters": 0.01
+      },
+      "outputSHA256": "c6e5bb731b83e4dcc21c1b25a293f214a9a9ba2abf045b542fffb56048dd33e5",
+      "bytes": 265732,
+      "measurements": {
+        "nodes": 6,
+        "drawPrimitives": 6,
+        "triangles": 3302,
+        "degenerateTriangles": 0,
+        "materials": 2,
+        "images": 2,
+        "mipRGBA8BytesPerImageSum": 1572848,
+        "maxImageEdgePx": 384,
+        "roots": 1,
+        "worldBoundsMeters": [
+          [
+            -0.21077,
+            0.0,
+            -0.10898
+          ],
+          [
+            0.157,
+            0.214,
+            0.10902
+          ]
+        ]
+      },
+      "policy": {
+        "maxTriangles": 12000,
+        "maxDrawPrimitives": 24,
+        "maxRGBA8MipBytes": 16777216,
+        "maxDegenerateTriangles": 0
+      }
+    },
+    {
+      "id": "ND_WingKeeSign",
+      "sourcePack": "shop-signs-v2",
+      "inputName": "wing-kee-barber.glb",
+      "inputSHA256": "bcc39beea077aa4d33b00c6d9eafdbad95a36290241b757f2730da476b637e75",
+      "inputRelativeToRecipe": "glbs-lod1/wing-kee-barber.glb",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/a970cf39eb0acc9dfb9bbd8d6ee929d530f91d0e/art/nine-dragon-catalogue/packs/shop-signs-v2/shop-signs-v21-source.zip",
+      "sourceArchiveSHA256": "c06c263c2886eecbd9260127ddc76e6e48d0bbd0f30d8e996665493744af6b0a",
+      "sourceGitBlob": "7e279fca899e9eade5430e7817a1834d02b79380",
+      "anchor": "panel center; +Z normal, hang from rear brackets",
+      "lod": 1,
+      "outputName": "ND_WingKeeSign_LOD1.glb",
+      "inputEvidence": {
+        "hashRecordedInPinnedRecipe": [],
+        "method": "pinned recipe standalone export locally hashed, not a published individual model"
+      },
+      "attachmentCheck": {
+        "measure": "aabb-mid",
+        "axis": 1,
+        "expectedMeters": 0,
+        "toleranceMeters": 0.1
+      },
+      "outputSHA256": "d00f8d12bd88ae29e517898cb238f2e73b982118145df08f0481a2c5857a321e",
+      "bytes": 38228,
+      "measurements": {
+        "nodes": 10,
+        "drawPrimitives": 8,
+        "triangles": 86,
+        "degenerateTriangles": 0,
+        "materials": 3,
+        "images": 2,
+        "mipRGBA8BytesPerImageSum": 1398104,
+        "maxImageEdgePx": 512,
+        "roots": 1,
+        "worldBoundsMeters": [
+          [
+            -0.65,
+            -0.325,
+            -0.068
+          ],
+          [
+            0.65,
+            0.325,
+            0.0275
+          ]
+        ]
+      },
+      "policy": {
+        "maxTriangles": 12000,
+        "maxDrawPrimitives": 24,
+        "maxRGBA8MipBytes": 16777216,
+        "maxDegenerateTriangles": 0
+      }
+    },
+    {
+      "id": "ND_MerchantBalance",
+      "sourcePack": "merchant-tools",
+      "inputName": "02_two_pan_merchant_balance-lod1.glb",
+      "inputSHA256": "7a346fb5762f82ca03e402fc7b2f3f73af0284215cdfc016679c55022c117a02",
+      "inputRelativeToRecipe": "assets/02_two_pan_merchant_balance-lod1.glb",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/a970cf39eb0acc9dfb9bbd8d6ee929d530f91d0e/art/nine-dragon-catalogue/packs/merchant-tools/merchant-tools-source.zip",
+      "sourceArchiveSHA256": "60d55100d1536800004ff54f2dd6f3d2d1ed11f067659325659cb1c1676ccd9c",
+      "sourceGitBlob": "9ca49278b3ad488102851a1901422d5d7f599fd8",
+      "anchor": "counter contact; Y up, +Z front",
+      "lod": 1,
+      "outputName": "ND_MerchantBalance_LOD1.glb",
+      "inputEvidence": {
+        "hashRecordedInPinnedRecipe": [
+          "glb-verification.json"
+        ],
+        "method": "pinned recipe standalone export locally hashed, not a published individual model"
+      },
+      "attachmentCheck": {
+        "measure": "min",
+        "axis": 1,
+        "expectedMeters": 0,
+        "toleranceMeters": 0.01
+      },
+      "outputSHA256": "a333859badc04bb2e3131bccf7047ed227d7e638a2cb59b6cfd55c6b7d24734a",
+      "bytes": 109464,
+      "measurements": {
+        "nodes": 3,
+        "drawPrimitives": 2,
+        "triangles": 1448,
+        "degenerateTriangles": 0,
+        "materials": 2,
+        "images": 2,
+        "mipRGBA8BytesPerImageSum": 2796200,
+        "maxImageEdgePx": 512,
+        "roots": 1,
+        "worldBoundsMeters": [
+          [
+            -0.365,
+            0.0,
+            -0.125
+          ],
+          [
+            0.365,
+            0.486,
+            0.125
+          ]
+        ]
+      },
+      "policy": {
+        "maxTriangles": 12000,
+        "maxDrawPrimitives": 24,
+        "maxRGBA8MipBytes": 16777216,
+        "maxDegenerateTriangles": 0
+      }
+    },
+    {
+      "id": "ND_PrintshopPress",
+      "sourcePack": "print-stationery",
+      "inputName": "PS01_antique_letterpress_exterior.glb",
+      "inputSHA256": "593a2834beff2e6fe1c6e5dabbd1081936fcd3c3f80465581112532f12a2e9c8",
+      "inputRelativeToRecipe": "modules-LOD1/PS01_antique_letterpress_exterior.glb",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/a970cf39eb0acc9dfb9bbd8d6ee929d530f91d0e/art/nine-dragon-catalogue/packs/print-stationery/PrintStationery-V1.1-source-recipe.zip",
+      "sourceArchiveSHA256": "4d1ea4d3553e0c1cba6f5dce3c030dfc13b43387384f2cfcaeb262d546943c9d",
+      "sourceGitBlob": "023f77c9b0d17207dceaaef518ffa8c67e411376",
+      "anchor": "floor contact in module local coordinates",
+      "lod": 1,
+      "outputName": "ND_PrintshopPress_LOD1.glb",
+      "inputEvidence": {
+        "hashRecordedInPinnedRecipe": [
+          "module-export-manifest-LOD1.json"
+        ],
+        "method": "pinned recipe standalone export locally hashed, not a published individual model"
+      },
+      "removeShowroomTranslation": [
+        -2.5,
+        0.0,
+        -1.0800000429153442
+      ],
+      "attachmentCheck": {
+        "measure": "min",
+        "axis": 1,
+        "expectedMeters": 0,
+        "toleranceMeters": 0.01
+      },
+      "outputSHA256": "622e82ecc2554aca84dfc8b611e33d42ca845037c6ba9d85c254b5db79ceb430",
+      "bytes": 244192,
+      "measurements": {
+        "nodes": 10,
+        "drawPrimitives": 8,
+        "triangles": 1404,
+        "degenerateTriangles": 0,
+        "materials": 8,
+        "images": 17,
+        "mipRGBA8BytesPerImageSum": 8725304,
+        "maxImageEdgePx": 320,
+        "roots": 1,
+        "worldBoundsMeters": [
+          [
+            -0.625,
+            0.0,
+            -0.4
+          ],
+          [
+            1.04332,
+            1.58,
+            0.625
+          ]
+        ]
+      },
+      "policy": {
+        "maxTriangles": 12000,
+        "maxDrawPrimitives": 24,
+        "maxRGBA8MipBytes": 16777216,
+        "maxDegenerateTriangles": 0
+      }
+    },
+    {
+      "id": "ND_TeaStool",
+      "sourcePack": "canonical-furniture-v2",
+      "inputName": "social-stool-lod1.glb",
+      "inputSHA256": "20e43ba3e1abef264d4dbf9fad641a2665def4b0308535ead8c8874b246f8563",
+      "inputRelativeToRecipe": "social-stool-lod1.glb",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/a970cf39eb0acc9dfb9bbd8d6ee929d530f91d0e/art/nine-dragon-catalogue/packs/canonical-furniture-v2/canonical-furniture-v2-source.zip",
+      "sourceArchiveSHA256": "05412b196bff21d1ba25276723e70ffa11521204070ccefd85234372bf23483a",
+      "sourceGitBlob": "c2ec1e4a2b3bdec82979fb7addbc1f62c605b3d2",
+      "anchor": "floor center of legs; seat 0.441 m high",
+      "lod": 1,
+      "outputName": "ND_TeaStool_LOD1.glb",
+      "inputEvidence": {
+        "directPinnedModel": "https://github.com/Raynos/nine-dragon-clean-room/blob/a970cf39eb0acc9dfb9bbd8d6ee929d530f91d0e/art/nine-dragon-catalogue/packs/canonical-furniture-v2/social-stool-lod1.glb",
+        "gitBlob": "14a68969b474c4ee0b807e95e3a23b2dabe8d8c8"
+      },
+      "attachmentCheck": {
+        "measure": "min",
+        "axis": 1,
+        "expectedMeters": 0,
+        "toleranceMeters": 0.01
+      },
+      "outputSHA256": "683fbadb2567e78b76fdb0dbca19557844d5a57244a55dac9f9e31e5d7597b22",
+      "bytes": 158308,
+      "measurements": {
+        "nodes": 5,
+        "drawPrimitives": 3,
+        "triangles": 510,
+        "degenerateTriangles": 0,
+        "materials": 3,
+        "images": 2,
+        "mipRGBA8BytesPerImageSum": 2796200,
+        "maxImageEdgePx": 512,
+        "roots": 1,
+        "worldBoundsMeters": [
+          [
+            -0.17719,
+            0.00014,
+            -0.17719
+          ],
+          [
+            0.17719,
+            0.4408,
+            0.17719
+          ]
+        ]
+      },
+      "policy": {
+        "maxTriangles": 12000,
+        "maxDrawPrimitives": 24,
+        "maxRGBA8MipBytes": 16777216,
+        "maxDegenerateTriangles": 0
+      }
+    }
+  ]
+}

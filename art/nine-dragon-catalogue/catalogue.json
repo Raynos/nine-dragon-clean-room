@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T16:00:00Z",
+  "updated": "2026-12-20T16:04:00Z",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -18510,9 +18510,163 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "spire-observatory.fixed-decorative-brass-viewing-scope",
+      "name": "fixed decorative brass viewing scope",
+      "pack": "Spire Foot summit observatory R1B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Spire Foot"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/spire-observatory",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "spire-observatory.armillary-ring-sculpture",
+      "name": "armillary ring sculpture",
+      "pack": "Spire Foot summit observatory R1B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Spire Foot"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/spire-observatory",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "spire-observatory.elliptical-lookout-pavilion",
+      "name": "elliptical lookout pavilion",
+      "pack": "Spire Foot summit observatory R1B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Spire Foot"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/spire-observatory",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "spire-observatory.star-chart-plinth",
+      "name": "star chart plinth",
+      "pack": "Spire Foot summit observatory R1B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Spire Foot"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/spire-observatory",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "spire-observatory.weather-vane",
+      "name": "weather vane",
+      "pack": "Spire Foot summit observatory R1B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Spire Foot"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/spire-observatory",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "spire-observatory.carved-stone-parapet",
+      "name": "carved stone parapet",
+      "pack": "Spire Foot summit observatory R1B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Spire Foot"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/spire-observatory",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "spire-observatory.memorial-pillar",
+      "name": "memorial pillar",
+      "pack": "Spire Foot summit observatory R1B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Spire Foot"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/spire-observatory",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "spire-observatory.observation-terrace-bench",
+      "name": "observation terrace bench",
+      "pack": "Spire Foot summit observatory R1B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Spire Foot"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/spire-observatory",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "spire-observatory.summit-route-board",
+      "name": "summit route board",
+      "pack": "Spire Foot summit observatory R1B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Spire Foot"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/spire-observatory",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Spire Foot summit observatory R1B",
+      "desc": "9 original observation terrace decorative assets; 40,314/20,814 tris near/mid. Fixed intended blue glass lens with 10/10 first-hit material probes, 16/16 unrelated module bytes unchanged. Two actual corrected near shots; skyline context sparse/stylized, no viewing mechanics.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/spire-observatory",
+      "status": "prototype / source checkpoint",
+      "preview": "previews/spire-r1b-summit.jpg",
+      "morePreviews": [
+        "previews/spire-r1b-scope.jpg"
+      ]
+    },
     {
       "name": "Kite Village maker and festival props",
       "desc": "10 original static craft/display forms including bowed sail and bamboo skeleton for five distinct kite silhouettes. 51,879→9,277 tris (82% down), matched pivots and 45 separate stage bounds. Actual near native images; decorative textiles, not physically flying kites.",
