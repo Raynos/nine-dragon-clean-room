@@ -8,6 +8,7 @@ import { FLOORS, onFloor } from '../src/ground/atlas';
 import { SORTER, YARD } from '../src/places/stack/yard-fight';
 import { HANGERS, REVERSE } from '../src/places/stack/station-signs';
 import { ARCH, SHED } from '../src/places/stack/trestle';
+import { bays, shopWall, tenancy } from '../src/ground/shop-fronts';
 import { STREET } from '../src/ground/stack';
 import { shopApron, soupSign, STAIR_BEND, STAIR_LIGHTS, STAIR_MAIN, TEA_BLADE } from '../src/look/street-plan';
 import { stackRail } from '../src/ground/stack-rail';
@@ -431,4 +432,44 @@ it('keeps the high shoulder below the freight awning on the approach to Seven’
   }
   expect(clipped.length,JSON.stringify(clipped.slice(0,2))).toBe(0);
   expect(phys.cast(-77,252,-38.55,0,1,0,2,G_WORLD)).toBeNull();
+});
+
+it('tracks the Courier below the roller across the six active districts',()=>{
+  const {phys,city}=world;
+  const blocked:unknown[]=[];
+  let count=0;
+  for(const [key,{parts}] of city.builds){
+    for(let i=0;i<parts.length-1;i++) {
+      const wall=shopWall(parts[i],parts[i+1]); if(!wall) continue;
+      const {x,y,z,yaw,width,h}=wall, p=tenancy(x,y,z);
+      if(!p)continue;
+      const row=bays(p,width,h), nx=Math.round(Math.sin(yaw)), nz=Math.round(Math.cos(yaw));
+      for(let j=0;j<row.count;j++) {
+        const hood=row.hood(j); if(!hood)continue;
+        const cx=x+hood.centre*nz,cz=z-hood.centre*nx, floor=y+hood.y-.128;
+        for(const d of [1.23,1.77,2.41]) for(const ratio of aspect) {
+          const feet={x:cx+nx*d,y:y+.028,z:cz+nz*d}, head=y+1.61;
+          const hit=phys.cast(feet.x,y+.15,feet.z,0,-1,0,.24,G_WORLD);
+          if(!hit || Math.abs(hit.t-.15)>.08 || phys.holds(.317,{...feet,y:y+1.4},G_WORLD)) continue;
+          const camera=new SpringCamera(phys); camera.shot.rise=.7;
+          for(let n=0;n<43;n++){
+            camera.yaw=yaw+Math.PI-.67+n*.033;
+            camera.pitch=-.26-.85*Math.sin(n*Math.PI/42);
+            camera.update(1/30,feet,ratio,undefined,{x:0,y:1});
+            const e=camera.eye, dy=e.y-head;
+            const off=(e.x-cx)*nx+(e.z-cz)*nz,side=(e.x-cx)*nz-(e.z-cz)*nx;
+            count++;
+            if(e.y<floor) continue;
+            // Trace the sight line to the Courier through the face and
+            // lower edge of the projecting steel lip.
+            const t=Math.min(1,(floor+.177-head)/dy);
+            if(d+(off-d)*t>.955 || d+(off-d)*(floor-head)/dy<.855 || Math.abs(side*t)>hood.width/2+.18)continue;
+            if(blocked.length<4)blocked.push({key,feet,n,ratio,eye:{...e}});
+          }
+        }
+      }
+    }
+  }
+  expect(count).toBeGreaterThan(27000);
+  expect(blocked).toEqual([]);
 });

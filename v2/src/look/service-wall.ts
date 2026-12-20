@@ -6,7 +6,8 @@ import type { Look } from './index';
 import type { KitChunk } from './kit';
 import type { PlacePart } from './place';
 import { rng } from './rng';
-import { tenancy, workroom } from '../cityscape/workrooms';
+import { workroom } from '../cityscape/workrooms';
+import { shopWall, tenancy } from '../ground/shop-fronts';
 
 const sides = NX | PX | NZ;
 const back = NZ | NY;
@@ -65,12 +66,9 @@ function extractor(g: Geo, u: number, at: number, colour: number, phone: boolean
 /** Assemble the fixed utility strip beside an existing run of wall.
  * A thin crown sits behind the services and receives their shadows. */
 export function serviceWall(g: Geo, look: Look, chunk: KitChunk, p: PlacePart, skirt: PlacePart | undefined, seed: number) {
-  if (p.rot || p.soft || p.hy < 1.72 || Math.abs(Math.min(p.hx, p.hz) - 0.105) > 0.003 || skirt?.shade !== 'trim') return;
-  const dx = skirt.x - p.x, dz = skirt.z - p.z, len = Math.hypot(dx, dz);
-  if (len < 0.1 || len > 0.2) return;
-  const yaw = Math.atan2(dx, dz), x = p.x + dx * 0.105 / len, z = p.z + dz * 0.105 / len;
-  const y = p.y - p.hy + 0.3, width = Math.max(p.hx, p.hz) * 2 - 0.08, h = p.hy * 2 - 0.3;
-  if (width < 2.55) return;
+  const wall=shopWall(p,skirt);
+  if(!wall) return;
+  const {x,y,z,width,h,yaw}=wall;
   const phone = look.tier.name === 'phone', r = rng(Math.floor(seed * 100003));
   const yard = x < -73 && x > -93 && z < -37 && z > -57 && Math.abs(y - 250) < 0.4;
   const sub = x < -39 && x > -58 && z < -23 && z > -47 && Math.abs(y - 242) < 0.4;
@@ -93,7 +91,7 @@ export function serviceWall(g: Geo, look: Look, chunk: KitChunk, p: PlacePart, s
   const lease = tenancy(x,y,z);
   if (lease) {
     if (hero && width > 5.2 && !sub) gully(g, width / 2 - .71, phone);
-    workroom(g, look, chunk, { x, y, z, yaw, width, h }, lease, Math.floor(seed * 100003));
+    workroom(g, look, chunk, wall, lease, Math.floor(seed * 100003));
     g.pop();
     return;
   }

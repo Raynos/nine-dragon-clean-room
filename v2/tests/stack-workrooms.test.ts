@@ -6,7 +6,7 @@ import { BACKROOMS } from '../src/places/stack/backrooms';
 import { StackCity } from '../src/ground/stack';
 import { RUNS } from '../src/ground/edges';
 import { legs } from '../src/ground/atlas';
-import { Geo } from '../src/look/geo';
+import { Geo, S } from '../src/look/geo';
 import { SIGNS } from '../src/look/signs';
 import type { Look } from '../src/look';
 import type { KitChunk } from '../src/look/kit';
@@ -152,4 +152,31 @@ it('shows all four station names in order along the western platform wall', () =
   const lease=tenancy(24,261,16.695)!;
   workroom(new Geo(),view,kit,{x:24,y:261,z:16.695,yaw:Math.PI,width:11.92,h:4.92},lease,882);
   expect(labels).toEqual(['station','square','west-market','steps-stop']);
+});
+
+it('keeps the corners of the drawn corrugated awnings inside the camera stops',()=>{
+  // Read the top faces back from the meshes. This catches the wrong
+  // shoulder, swapped axes and a deep lip even when rendering is off.
+  const blocks=new StackCity().geo.veils!.filter(b=>b.fixed && !b.rot);
+  const byArea:Record<string,number>={}, uncovered:string[]=[];
+  const normal={west:[1,0],east:[-1,0],north:[0,1],south:[0,-1]};
+  for(const {floor,side,from:a,to:b,open} of RUNS){
+    if(open || a[1]!==b[1])continue;
+    const [nx,nz]=normal[side],x=(a[0]+b[0])/2+nx*.022,y=a[1],z=(a[2]+b[2])/2+nz*.022;
+    const lease=tenancy(x,y,z), width=Math.hypot(b[0]-a[0],b[2]-a[2])-.08;
+    if(!lease || width<2.55)continue;
+    const block=legs(floor)[0], h=Math.min(block.h-.08,6);
+    const g=new Geo();
+    workroom(g,look(false),kit,{x,y,z,width,yaw:0,h},lease,99);
+    for(let i=0;i<g.vertexCount;i++){
+      const j=i*3;
+      if(g.col[4*i+3]!==S.corrugated || g.nor[j+1]<.96 || g.nor[j+1]>.97) continue;
+      const u=g.pos[j],d=g.pos[j+2],px=x+nz*u+nx*d,py=y+g.pos[j+1],pz=z-nx*u+nz*d;
+      byArea[block.district]=(byArea[block.district]??0)+.25;
+      if(!blocks.some(s=>Math.abs(s.x-px)<=s.hx && Math.abs(s.y-py)<=s.hy && Math.abs(s.z-pz)<=s.hz))
+        uncovered.push([floor,side,px,py,pz].join('/'));
+    }
+  }
+  expect(byArea).toEqual({square:9,station:30,steps:16,market:4,ward:14,vein:6});
+  expect(uncovered.length,JSON.stringify(uncovered.slice(0,3))).toBe(0);
 });

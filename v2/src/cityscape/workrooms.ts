@@ -8,7 +8,9 @@ import { rng, type Rng } from '../look/rng';
 import { RAIL } from '../ground/atlas';
 import { concourse } from './concourse';
 import { depots } from './depots';
-import { fitting, laundrette, manifold, pantry, paperGoods, type Fitting } from './wall-fittings';
+import { fitting, laundrette, manifold, pantry, paperGoods } from './wall-fittings';
+import { bays, specialist, type Lease, type Wall } from '../ground/shop-fronts';
+export { tenancy, WORKROOMS, type Wall } from '../ground/shop-fronts';
 
 const STEEL = 0x5c6464, IRON = 0x383933, DARK = 0x181e20, WOOD = 0x734627, PAPER = 0xe8cca3;
 const CREAM = 0xd2c195, OXIDE = 0x903d28, JADE = 0x276654, BRASS = 0xb48639;
@@ -211,60 +213,6 @@ function television(g:Geo,r:Rng,w:number,phone:boolean) {
   }
 }
 
-type Trade = Fitting | 'wash' | 'tea' | 'station' | 'lockers' | 'freight' | 'rest' | 'freight-door' | 'radio' | 'pantry' | 'family' | 'paper' | 'route';
-type Lease = readonly [x:number,y:number,z:number,trade:Trade,board?:string];
-// A centre lies on the surveyed wall and is independent of its paint.
-// Keep the mechanic's upstairs shutter, the open room behind the station
-// clock and the armoured news displays off this list.
-export const WORKROOMS: readonly Lease[] = [
-  [-52,0,-17,'radio','radio-repair'],
-  [-46,5,-48,'tea','tea'], [-6,5,-48,'tea','cafe'], [-50,5,-45,'tea'],
-  [-40,-8,-17,'lockers'], [-14,-8,-22.5,'freight'], [-27,-8,-30,'freight-door','goods-yard'],
-  [-92,0,-43.5,'freight'], [-74,0,-47.5,'lockers'],
-  [-89,0,-38,'lockers'], [-77,0,-38,'freight-door'],
-  [-109,7,-47.5,'wash','laundry'], [-107,7,-53,'lockers'], [-107,7,-42,'tea'],
-  [-105,7,-47.5,'rest'], [-92,14,-40,'station','laundry'],
-  [18,0,5,'station','train-street'], [18,0,16.5,'station'], [28,5,34,'station','tickets'],
-  [22,5,31.5,'station','tickets'], [20,5,26,'lockers'], [38,11,25.5,'station'],
-  [36,11,29,'station','trains'], [34,11,24,'lockers'],
-  [24,11,16.8,'route'], [32,11,22,'lockers'], [20,0,14,'station','train-street'],
-  [62,5,69,'freight-door','freight'], [80,5,74,'lockers'], [76,5,60,'station'], [71,5,78,'freight-door','carter'],
-  [64,16,15,'station'], [82,16,18,'rest','inn'], [74,16,10,'tea','teahouse'],
-  [22,-7,7,'lockers'], [40,-7,-1.5,'freight-door','hardware'], [32.5,-7,-8,'freight'],
-  [31,-7,10,'station','trains'],
-  [98,5,44,'lockers'], [114,5,39,'station','electric'], [106,5,30,'freight'], [106,5,48,'freight-door'],
-  // West Market. Keep the cloth racks and the food stalls on the street
-  // side of their walls. Refrigerated storage backs up to the fish stairs.
-  [-60,-12,61,'freight-door','freight'], [-42,-12,58,'ice'], [-51,-12,70,'winch','hardware'],
-  [-86,-4,-11,'lockers'], [-86,-4,0,'winch'], [-77,-4,4,'freight-door','hardware'],
-  [-108,-4,-5,'ice','seafood'], [-90,-4,0,'lockers'], [-90,-4,-11,'pump'],
-  [-99,-4,-14,'pump'], [-99,-4,4,'ice'],
-  // Eighteen Steps. The wheel shop looks across the funicular brake.
-  [-20,-10,78,'rest'], [-1,-10,78,'tea','cakes'], [-18,-10,62,'rest'],
-  [-24,-2,68,'tea'], [-6,-2,80.5,'lockers'], [-15,-2,86,'rest','inn'],
-  [-6,-10,83,'paper'], [6,-10,104,'paper'], [-18,-10,88,'pantry'],
-  [14,-14.5,83,'station'], [32,-14.5,87,'winch','electric'], [23,-14.5,96,'freight-door'],
-  [-60,-5,101.75,'pump'], [-44,-5,94,'lockers'], [-52,-5,90,'pump'], [-52,-5,106,'freight'],
-  [86,-20,70,'pump','transformer'], [77,-20,62,'winch'], [77,-20,78,'freight-door'],
-  // Upper ward. Cloth screens and sidelight over the alley bunks.
-  [0,-30,-31,'rest'], [18,-30,-36,'bunks','tolet'], [6,-30,-44,'rest'],
-  [-14,-30,-41,'pantry'], [-14,-30,-31,'pantry'], [-26.5,-30,-28,'rest'],
-  [-7,-30,-38,'rest','hot-soup'], [-7,-30,-34,'pantry'],
-  [56,-20,-30,'rest','laundry'], [72,-20,-30,'pump'], [65.5,-20,-20,'lockers'],
-  [86,-20,2,'bunks','tolet'], [78,-20,-6,'rest'], [78,-20,10,'bunks'],
-  // Vein. Keep the three pressure valves and the stair into the family
-  // crawlway unobstructed. All of these fittings are behind the machines.
-  [-72,-44,43,'pump'], [-54,-44,47,'heat'], [-59.5,-44,34,'lockers'], [-63,-44,52,'pump','oil'],
-  [-50,-37,-36,'bunks'], [-50,-37,-26,'rest'], [-47,-37,-23,'lockers'],
-  [-37,-37,-23,'tea'], [-42,-37,-39,'family'],
-  [78,-60,52.5,'pump'], [70,-60,44,'winch'], [75,-60,61,'pump'],
-  [10,-60,79,'heat'], [28,-60,79,'heat'], [19,-60,88,'freight-door','gas'],
-  [32,-60,42,'heat','dragon-vein'], [3,-60,64,'winch'], [35,-60,64,'pump'],
-];
-const key=(x:number,y:number,z:number)=>Math.round(x*4)+'/'+Math.round(y*4)+'/'+Math.round(z*4);
-const sites=new Map(WORKROOMS.map(room=>[key(room[0],room[1],room[2]),room]));
-export const tenancy=(x:number,y:number,z:number)=>sites.get(key(x,y-250,z));
-
 function locker(g:Geo,r:Rng,w:number,phone:boolean) {
   const k=Math.max(3,Math.round(w/.734)), dx=w/k;
   g.hex(DARK).surf(S.rubber).box(w,1.986,.068,0,.99,.043,NZ);
@@ -333,10 +281,6 @@ function teller(g: Geo, w: number, phone: boolean, n: number) {
     .box(w*.676,.071,.133,0,2.917,.298,NZ);
 }
 
-export interface Wall {
-  x:number; y:number; z:number; width:number; yaw:number; h:number;
-}
-
 // Western platform. The route is read in running order from the terminal.
 // The lit double ring says which platform the reader is standing on.
 function routeBoard(g:Geo,look:Look,chunk:KitChunk,wall:Wall,r:Rng) {
@@ -378,14 +322,21 @@ export function workroom(g:Geo,look:Look,chunk:KitChunk,wall:Wall,lease:Lease,se
     }
     return;
   }
+  const {count:n,span,hood:canopy,high,industrial}=bays(lease,w,h);
+  function awningAt(i:number,colour:number) {
+    const roof=canopy(i);
+    if(!roof)return false;
+    hood(g,roof.width,roof.y,colour);
+    return true;
+  }
   if (trade==='paper') {
-    const n=Math.round(w/4.89),dx=w/n;
+    const dx=span;
     for (let i=0;i<n;i++) {
       g.at((i+.5)*dx-w*.5,0,0);
       if(i%3===0) paperGoods(g,dx-.416,r,phone);
       else if(i%3===1) {
         g.at(0,1.112,0);glass(g,r,dx-.628,1.812,phone,true);g.pop();
-        hood(g,dx-.592,3.16,OXIDE);
+        awningAt(i,OXIDE);
       } else {
         g.at(0,.339,0);sleeve(g,r,dx-.621,2.641,r.pick(ink));g.pop();
       }
@@ -395,22 +346,20 @@ export function workroom(g:Geo,look:Look,chunk:KitChunk,wall:Wall,lease:Lease,se
   }
   if (trade==='pantry'||trade==='family') {
     // The borrowed-heat tap and its awning occupy the central bay.
-    const n=trade==='family'?3:Math.round(w/6), dx=w/n;
+    const dx=span;
     for (let i=0;i<n;i++) {
       if (trade==='family' && i===1) continue;
       g.at((i+.5)*dx-w*.5,0,0);
       if (i===0 && n>1) {
         g.at(0,1.179,0);glass(g,r,dx-.791,1.526,phone,true);g.pop();
-        hood(g,dx-.567,3.182,JADE);
+        awningAt(i,JADE);
       } else pantry(g,r,dx-.638,phone);
       g.pop();
     }
     return;
   }
-  const special=trade==='ice'||trade==='heat'||trade==='pump'||trade==='winch'||trade==='bunks';
-  const closed=trade==='freight-door', industrial=special||closed||trade==='freight'||trade==='lockers';
-  const n=Math.max(1,Math.round(w/(special?5.96:industrial?5.24:4.83))),span=w/n;
-  const tint=r.pick(ink), high=h>5.3;
+  const special=specialist(trade), closed=trade==='freight-door';
+  const tint=r.pick(ink);
   const boardAt=Math.floor(n/2);
   for(let i=0;i<n;i++) {
     const u=(i+.5)*span-w*.5;
@@ -442,12 +391,12 @@ export function workroom(g:Geo,look:Look,chunk:KitChunk,wall:Wall,lease:Lease,se
         g.at(0,3.944,0);
         glass(g,r,span-.883,1.05,true,!industrial&&i%2===0);g.pop();
       }
-      if(!industrial || (i===0 && !special)) hood(g,span-.409,3.648,i%2===0?tint:JADE);
-      else if(special) {
+      const covered=awningAt(i,i%2===0?tint:JADE);
+      if(!covered && special) {
         g.hex(IRON).surf(S.bareMetal).box(span-.061,.182,.63,0,3.739,.301,NZ);
         g.color(1.33,1.37,1.14).surf(S.emissive).box(1.427,.081,.094,0,3.608,.521,TOP);
       }
-      else {
+      else if(!covered) {
         g.hex(IRON).surf(S.bareMetal).box(span-.248,.128,.38,0,3.42,.177,NZ);
         g.color(1.77,1.66,1.164).surf(S.emissive).box(1.575,.076,.102,0,3.323,.288,TOP);
       }

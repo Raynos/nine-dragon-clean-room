@@ -12,11 +12,7 @@ export function teaLock(physics: Physics, unlocked: boolean): () => void {
   return open;
 }
 export function storeroom(b: Build): void {
-  // The roller on the freight wall has a projecting corrugated hood.
-  // Catch a raised shoulder below the hood and its two iron stays.
-  b.screen([-80,-74],[F+3.504,F+3.979],[-39,-37.982],true);
-  for(const x of [-79.27,-74.73])
-    b.screen([x-.077,x+.077],[F+3.107,F+3.56],[-38.78,-37.981]);
+  // The shutter guides and sign project over the entrance.
   b.screen([-74.55,-74.06],[F+2.52,F+3.81],[-40.74,-38.2],true);
   // The tea labels hang from the forward edge of the shelf.
   b.screen([-72.658,-71.537],[F+1.89,F+2.32],[-36.27,-35.52]);

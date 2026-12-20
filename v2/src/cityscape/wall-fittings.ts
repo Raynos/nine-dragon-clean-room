@@ -3,7 +3,8 @@
 import { Geo, S, NX, NZ, PX, V3 } from '../look/geo';
 import type { Rng } from '../look/rng';
 
-export type Fitting = 'ice' | 'winch' | 'heat' | 'pump' | 'bunks';
+import type { Fitting } from '../ground/shop-fronts';
+export type { Fitting } from '../ground/shop-fronts';
 const IRON=0x333531, INK=0x171c1f, MOSS=0x296656, YELLOW=0xcd9033, COPPER=0x9e5431;
 const TIN=0xb8b5a4, TILE=0x548782, PAPER=0xe8d3a7, DARK=0x293f44, WINE=0x902d21, STEEL=0x77786d;
 const BOTH=[-1,1], END=NX|PX|NZ, TAU=2*Math.PI;
