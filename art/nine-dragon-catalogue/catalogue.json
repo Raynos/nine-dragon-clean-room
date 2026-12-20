@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T20:54:04.141094+00:00",
+  "updated": "2026-12-20T20:55:40.084698+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -7188,10 +7188,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "audit related native kit; remaster or extend; first-pass authored prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/street-facade",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sewn-street-awnings-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/street-facade"
+      ]
     },
     {
       "id": "street-architecture.awning-support-rods",
@@ -26907,6 +26910,19 @@
   ],
   "packs": [
     {
+      "name": "Three sewn market awnings V2 · tea, books and repair",
+      "desc": "One existing exterior fabric-awning target revised with three independently shaped original fabric cuts. True sag, folded selvage, raised sewn seams, actual hinged mounting rods, differently scalloped pelmets and upright bilingual print. Six validated near/mid GLBs (three variants, not six unique rows). Seven native cover rays per GLB, no cloth physics or game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sewn-street-awnings-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 6,
+      "preview": "previews/ultra-sewn-street-awnings-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sewn-street-awnings-v2-2.webp",
+        "previews/ultra-sewn-street-awnings-v2-3.webp"
+      ]
+    },
+    {
       "name": "Through-Tower · split-flap departures timetable V2",
       "desc": "One existing timetable target now a legible original mechanical board: eighty printed flap halves, forty recessed hinge cells, nine actual rear vent holes and five bilingual departure rows. Two native near/mid GLBs, 9 material slots, measured native controls and byte-identical source rebuild. Static times, no transit gameplay.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-departures-v2",
@@ -26915,7 +26931,8 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-through-tower-departures-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-through-tower-departures-v2-2.webp"
+        "previews/ultra-through-tower-departures-v2-2.webp",
+        "previews/ultra-through-tower-departures-v2-3.webp"
       ]
     },
     {
@@ -26927,7 +26944,9 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-south-court-kiln-jars-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-south-court-kiln-jars-v2-2.webp"
+        "previews/ultra-south-court-kiln-jars-v2-2.webp",
+        "previews/ultra-south-court-kiln-jars-v2-3.webp",
+        "previews/ultra-south-court-kiln-jars-v2-4.webp"
       ]
     },
     {
