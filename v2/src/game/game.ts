@@ -645,7 +645,7 @@ export class Game {
   private shut(): void { if (this.box?.scene) this.log.sceneOff(this.box.scene); if (this.box) this.hush?.(); this.box = null; }
 
   private speak(): void {
-    if (this.box || this.held || this.framed) return;
+    if (this.box || this.held && !this.saying || this.framed) return;
     if (this.shop) {
       // The customer hears the shopkeeper over the open counter. Street
       // chatter waits until they step away.
@@ -702,6 +702,13 @@ export class Game {
   hushPartner(): void {
     this.queue = this.queue.filter((l) => !l.startsWith('shan.') && !l.startsWith('qiao.') && !l.startsWith('you.'));
     if (this.saying && ['shan', 'qiao'].includes(this.saying.who)) { this.saying = null; this.hush?.(); this.sayT = 0; }
+  }
+  /** The listener has requested this tape. Finish the line in progress and
+   * give the whole tape priority over incidental chatter, retaining both. */
+  recording(lines: readonly LineRef[]): void {
+    if (!lines.length) return;
+    this.queue.unshift(...lines);
+    if (!this.saying && !this.box && !this.framed && !this.shop) this.speakLine(this.queue.shift());
   }
   bark(id: LineRef, now = false): void {
     if (!now) { this.queue.push(id); return; }

@@ -108,6 +108,7 @@ export const SIGNS: SignSpec[] = [
   { id: 'night-market', text: '夜市', en: 'Night Market', gloss: 'night market (at the head of the stair down to it)', style: 'paint', fg: '#f3cf62', bg: '#8a1711', font: 'kai' },
   { id: 'goldfish-steps', text: '金魚階', en: 'Goldfish Steps', gloss: 'Goldfish Steps (at the foot of them)', style: 'paint', fg: '#fff4d8', bg: '#c2470c', font: 'kai' },
   { id: 'kites', text: '紙鳶', en: 'Kites', gloss: 'paper kites (on the kite-seller’s wall)', style: 'paint', fg: '#f3ecd2', bg: '#1f4a6b', font: 'kai' },
+  { id: 'chalk-31', text: '31', gloss: 'Covered Road, the tailor named on the eviction tape', style: 'paint', fg: '#f4f2ea', bg: '#2b2422' },
   { id: 'chalk-208', text: '208', gloss: 'a number in chalk on a door that has been counted', style: 'paint', fg: '#f4f2ea', bg: '#2b2422' },
   { id: 'chalk-163', text: '163', gloss: 'a number in chalk on a door that has been counted', style: 'paint', fg: '#f4f2ea', bg: '#2b2422' },
   { id: 'chalk-121', text: '121', gloss: 'a number in chalk on a door that has been counted', style: 'paint', fg: '#f4f2ea', bg: '#2b2422' },

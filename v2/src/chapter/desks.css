@@ -49,3 +49,9 @@
   #screen .mhz { font-size:26px; }
   #screen.local .tuning { margin-bottom:6px; }
 }
+
+#screen.local .circular { display:flex; gap:12px; align-items:center; justify-content:space-between; padding:9px 14px; margin-top:12px; border-left:3px solid #dc674c; background:#763d302d; }
+#screen.local .circular b { color:#fac884; }
+#screen.local .circular p { font-size:14px; line-height:1.4; color:#f4e8d0; margin:3px 0 0; }
+#screen.local .circular button { flex:none; min-height:44px; padding:0 18px; font-weight:700; }
+@media(max-width:480px){ #screen.local .circular { flex-wrap:wrap; } }

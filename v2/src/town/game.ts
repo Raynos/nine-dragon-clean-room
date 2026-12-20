@@ -1,5 +1,6 @@
 // What the street needs from the game, and the quests' own people as the street's view draws them. The game gives itself
 // and nothing more; only what is read here is asked for, so neither has to know the other.
+import { SQUARE_Y } from '../ground/atlas';
 import { onStall, STALLS } from '../places/stack/counters';
 import { line } from '../audio/voices/lines';
 import type { Teller } from '../audio/voices/teller';
@@ -19,7 +20,7 @@ export interface Story {
   /** people of something that happens on the way (game/moments.ts) */
   moments?: { people: readonly Passer[]; /** ground of theirs that the street keeps out of */ rings?: readonly Ball[] };
   folk: { bodies: readonly { person: { id: string }; pos: Vec; facing: number; walking: boolean }[] };
-  log: { isDone(quest: string): boolean; tracked(): { step: { goal: { do: string } } } | null };
+  log: { flag?(key:string):boolean; isDone(quest: string): boolean; tracked(): { step: { goal: { do: string } } } | null };
   target(): { at: Vec } | null;
   /** somebody in the story speaks, or a choice is open */
   speaking?: boolean;
@@ -33,6 +34,16 @@ export interface Passer { person: { id: string }; pos: Vec; facing: number; walk
 const CLERKS: Passer[] = STALLS.map(s=>({
   person:{id:s.id+'-apprentice'}, pos:onStall(s,-.54,-s.apron), facing:s.yaw,
   sex:s.sex, age:s.age, plain:true, walking:false, job:'sell',
+}));
+// On the broadcast branch the tenants come to check their numbers. Leave
+// the middle of the aisle open for a player bringing an escort home.
+const READERS:Passer[]=[
+  [-50.51,-38.829,51,1],[-49.616,-38.951,29,0],[-48.319,-36.66,68,0],
+  [-47.457,-36.031,43,1],[-47.359,-38.766,22,1],
+].map(([x,z,age,sex],i)=>({
+  person:{id:'covered-road-reader-'+i},pos:{x,y:SQUARE_Y,z},age,sex,
+  facing:Math.atan2(-51.19-x,-37.65-z),job:i===0?'point':i===3?'parcel':'watch',
+  walking:false,plain:true,look:{x:-51.19,y:SQUARE_Y+1.64,z:-37.65},
 }));
 /** the part of actors/mover.ts */
 export interface Walker { pos: Vec; vel: Vec; grounded: boolean }
@@ -108,6 +119,9 @@ export function cast(g: Story, hero: Pick<Walker, 'pos'>, teller: Pick<Teller, '
   if (g.chapter) for (const helper of CLERKS) {
     const p = helper.pos;
     if (Math.abs(p.y-h.y)<25 && (p.x-h.x)**2+(p.z-h.z)**2 < 48**2) all.push(helper);
+  }
+  if (g.chapter && Math.abs(h.y-SQUARE_Y)<19 && (h.x+50)**2+(h.z+37)**2<45**2 && g.log.flag?.('broadcast')) {
+    all.push(...READERS);
   }
   const passenger = g.chapter?.station?.passenger;
   if (passenger && !all.some((p) => p.person.id === 'tenant') && !g.chapter?.staged.has('tenant')) {

@@ -163,7 +163,7 @@ export function streetShop(look: Look, chunk: KitChunk, s: ShopSpace, Y: number,
   }
   if (id === 'mei') {
     // Mei's painted-over notice is still visible at the foot of the rolled shutter.
-    word('chalk-208', -width / 2 + 0.58, 1.69, 0.19, 0.26);
+    word('chalk-31', -width / 2 + 0.58, 1.69, 0.19, 0.26);
     g.hex(0x9a3929).surf(S.paintedMetal).box(1.15, 2.78, 0.07, -width / 2 + 0.75, 1.39, -0.02);
     for (let i = 0; i < 19; i++) g.hex(0x743427).box(1.14, 0.018, 0.04, -width / 2 + 0.75, i * 0.145 + 0.08, 0.027);
   }

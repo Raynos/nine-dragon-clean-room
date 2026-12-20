@@ -82,6 +82,7 @@ import { DispatchView } from '../cityscape/dispatch';
 import { YardFight } from '../cityscape/yard-fight';
 import { Court } from '../cityscape/court';
 import { Keepsakes } from '../cityscape/keepsakes';
+import { Bulletins } from '../cityscape/bulletins';
 import { Stores } from '../cityscape/stores';
 import { Rack } from '../cityscape/rack';
 import { SWITCH } from '../places/stack/switch-house';
@@ -204,6 +205,7 @@ export class Play {
   private readonly dispatch: DispatchView | null;
   private readonly yard: YardFight | null;
   private readonly keepsakes: Keepsakes | null;
+  private readonly bulletins: Bulletins | null;
   private readonly stores: Stores | null;
   private readonly laundry: Rack | null;
   private readonly feeder: SwitchHouse | null;
@@ -279,6 +281,7 @@ export class Play {
     this.dispatch = this.game.chapter && new DispatchView(scene, this.game.chapter.station);
     this.keepsakes = this.game.chapter && new Keepsakes(scene, this.game.chapter,
       (id,pos,pitch,volume)=>s.sound.audio.play(id,{pos,pitch,volume}),s.lights?.look.lamps);
+    this.bulletins = this.game.chapter && new Bulletins(scene, s.view, this.game.chapter, this.scenes.player);
     this.stores = this.game.chapter && new Stores(scene, phone, this.game.chapter);
     this.laundry = this.game.chapter && new Rack(scene, phone);
     this.feeder = this.game.chapter && new SwitchHouse(scene, phone);
@@ -542,6 +545,7 @@ export class Play {
     this.dispatch?.draw(cam.eye);
     this.yard?.update(cam.eye, this.game.time, this.game.log.step('price-on-your-arm')?.goal.do === 'fight', this.game.log.flag('nine-forty'), this.game.log.flag('station-footbridge'), this.game.chapter?.station.phase === 'choose');
     this.keepsakes?.draw(cam.eye, this.game.time);
+    this.bulletins?.update(cam.eye);
     this.stores?.update(cam.eye, this.game.time, this.paused ? 0 : dt);
     this.laundry?.update(this.game.time, this.game.rides.get(RACK.id), this.game.log.flag('ladder'), this.k);
     this.shutters?.draw(this.paused ? 0 : dt, cam.eye);

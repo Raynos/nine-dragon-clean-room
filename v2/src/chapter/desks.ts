@@ -4,6 +4,7 @@ import { ICONS } from '../ui/icons';
 import { addScreen, closeScreen, openScreen, screenOn } from '../ui/screen';
 import { settings } from '../ui/settings';
 import type { Chapter } from './chapter';
+import { postings } from './relay';
 import { MHZ } from './receiver';
 import './desks.css';
 
@@ -77,6 +78,7 @@ export function desks(c: Chapter, audio: AudioEngine): void {
       const d = jobs.board;
       if (!d) return;
       let confirm = false;
+      const bulletins = postings(c.g.log,d);
       const draw = () => {
         const active = jobs.current;
         const pending = active && active.phase === 'return';
@@ -94,6 +96,8 @@ export function desks(c: Chapter, audio: AudioEngine): void {
               : confirm ? '<button data-act="abandon">Give up job</button><button data-act="keep">Keep job</button>'
               : '<button data-act="ask">Cancel job</button>'}</div>`
            : '<p class="job-tip">Take one job at a time. Return here for payment.</p>'}
+          ${bulletins.map((n,i)=>`<aside class="circular"><div><b>${n.title}</b><p>${n.text}</p></div>
+            <button data-listen="${i}" aria-label="Listen to ${n.title}">Listen</button></aside>`).join('')}
           <div class="postings">${appointments}</div></div>`;
       };
       draw();
@@ -101,6 +105,11 @@ export function desks(c: Chapter, audio: AudioEngine): void {
         const b = (e.target as Element).closest('button');
         if (!b || b.disabled) return;
         const { act, job } = b.dataset;
+        if (b.dataset.listen) {
+          const message=bulletins[Number(b.dataset.listen)];
+          if (message) { closeScreen(); c.g.recording(message.lines); }
+          return;
+        }
         if (job && jobs.accept(job)) { audio.play('quest_accept'); closeScreen(); return; }
         if (act === 'claim' && jobs.claim()) audio.play('cash');
         if (act === 'abandon' && confirm) jobs.abandon();
