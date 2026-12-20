@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T16:57:35.984150+00:00",
+  "updated": "2026-12-20T17:04:54.273879+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -22744,9 +22744,558 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloudstep-roof-exchange",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-kiln-weather.kiln-watch",
+      "name": "kiln watch",
+      "pack": "Kiln Weather: glazed roof ceramics",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Temple Street",
+        "Rooftop Town",
+        "Cloud Terrace",
+        "Spire Foot",
+        "Rain Works"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-weather",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-kiln-weather.bellflower-chain",
+      "name": "bellflower chain",
+      "pack": "Kiln Weather: glazed roof ceramics",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Temple Street",
+        "Rooftop Town",
+        "Cloud Terrace",
+        "Spire Foot",
+        "Rain Works"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-weather",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-kiln-weather.cloud-tail",
+      "name": "cloud tail",
+      "pack": "Kiln Weather: glazed roof ceramics",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Temple Street",
+        "Rooftop Town",
+        "Cloud Terrace",
+        "Spire Foot",
+        "Rain Works"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-weather",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-kiln-weather.lotus-stamp",
+      "name": "lotus stamp",
+      "pack": "Kiln Weather: glazed roof ceramics",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Temple Street",
+        "Rooftop Town",
+        "Cloud Terrace",
+        "Spire Foot",
+        "Rain Works"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-weather",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-kiln-weather.eave-pan-field",
+      "name": "eave pan field",
+      "pack": "Kiln Weather: glazed roof ceramics",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Temple Street",
+        "Rooftop Town",
+        "Cloud Terrace",
+        "Spire Foot",
+        "Rain Works"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-weather",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-mercer-court-textiles.tied-winter-quilts",
+      "name": "tied winter quilts",
+      "pack": "Mercer Court: patterned textile goods",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "West Market",
+        "Pear Garden",
+        "Studio Nine",
+        "Black Lotus"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mercer-court-textiles",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-mercer-court-textiles.button-merchant-tray",
+      "name": "button merchant tray",
+      "pack": "Mercer Court: patterned textile goods",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "West Market",
+        "Pear Garden",
+        "Studio Nine",
+        "Black Lotus"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mercer-court-textiles",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-mercer-court-textiles.crane-court-banner",
+      "name": "crane court banner",
+      "pack": "Mercer Court: patterned textile goods",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "West Market",
+        "Pear Garden",
+        "Studio Nine",
+        "Black Lotus"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mercer-court-textiles",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-mercer-court-textiles.double-selvedge-mats",
+      "name": "double selvedge mats",
+      "pack": "Mercer Court: patterned textile goods",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "West Market",
+        "Pear Garden",
+        "Studio Nine",
+        "Black Lotus"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mercer-court-textiles",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-mercer-court-textiles.bolt-trestle",
+      "name": "bolt trestle",
+      "pack": "Mercer Court: patterned textile goods",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "West Market",
+        "Pear Garden",
+        "Studio Nine",
+        "Black Lotus"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mercer-court-textiles",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-morning-archive.cloud-boss-suspended-bell",
+      "name": "cloud boss suspended bell",
+      "pack": "Morning Archive: courtyard art",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Temple Street",
+        "Pear Garden",
+        "Fort Ward",
+        "Cloud Terrace"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-archive",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-morning-archive.celadon-narcissus-vessel",
+      "name": "celadon narcissus vessel",
+      "pack": "Morning Archive: courtyard art",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Temple Street",
+        "Pear Garden",
+        "Fort Ward",
+        "Cloud Terrace"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-archive",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-morning-archive.river-and-moon-banner",
+      "name": "river and moon banner",
+      "pack": "Morning Archive: courtyard art",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Temple Street",
+        "Pear Garden",
+        "Fort Ward",
+        "Cloud Terrace"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-archive",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-morning-archive.willow-boat-incense-tray",
+      "name": "willow boat incense tray",
+      "pack": "Morning Archive: courtyard art",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Temple Street",
+        "Pear Garden",
+        "Fort Ward",
+        "Cloud Terrace"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-archive",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-morning-archive.rain-kite-offertory-platform",
+      "name": "rain kite offertory platform",
+      "pack": "Morning Archive: courtyard art",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Temple Street",
+        "Pear Garden",
+        "Fort Ward",
+        "Cloud Terrace"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-archive",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-stair-landing-goods.grille",
+      "name": "grille",
+      "pack": "Landing Goods: compact stair fixtures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "Hanging Wall",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Rooftop Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-stair-landing-goods",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-stair-landing-goods.tiles",
+      "name": "tiles",
+      "pack": "Landing Goods: compact stair fixtures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "Hanging Wall",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Rooftop Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-stair-landing-goods",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-stair-landing-goods.trays",
+      "name": "trays",
+      "pack": "Landing Goods: compact stair fixtures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "Hanging Wall",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Rooftop Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-stair-landing-goods",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-stair-landing-goods.bench",
+      "name": "bench",
+      "pack": "Landing Goods: compact stair fixtures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "Hanging Wall",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Rooftop Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-stair-landing-goods",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-stair-landing-goods.shelf",
+      "name": "shelf",
+      "pack": "Landing Goods: compact stair fixtures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "Hanging Wall",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Rooftop Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-stair-landing-goods",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-crane-court-lobby.diamond-weave-screen",
+      "name": "diamond weave screen",
+      "pack": "Crane Court: lift lobby art fixtures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Through-Tower Station",
+        "Hanging Wall",
+        "Sky Docks",
+        "Visor Barracks",
+        "Glass Market"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crane-court-lobby",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-crane-court-lobby.double-rib-court-handrail",
+      "name": "double rib court handrail",
+      "pack": "Crane Court: lift lobby art fixtures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Through-Tower Station",
+        "Hanging Wall",
+        "Sky Docks",
+        "Visor Barracks",
+        "Glass Market"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crane-court-lobby",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-crane-court-lobby.five-petals-indicator",
+      "name": "five petals indicator",
+      "pack": "Crane Court: lift lobby art fixtures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Through-Tower Station",
+        "Hanging Wall",
+        "Sky Docks",
+        "Visor Barracks",
+        "Glass Market"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crane-court-lobby",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-crane-court-lobby.kingfisher-call-medallion",
+      "name": "kingfisher call medallion",
+      "pack": "Crane Court: lift lobby art fixtures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Through-Tower Station",
+        "Hanging Wall",
+        "Sky Docks",
+        "Visor Barracks",
+        "Glass Market"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crane-court-lobby",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-crane-court-lobby.crane-court-surround",
+      "name": "crane court surround",
+      "pack": "Crane Court: lift lobby art fixtures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Through-Tower Station",
+        "Hanging Wall",
+        "Sky Docks",
+        "Visor Barracks",
+        "Glass Market"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crane-court-lobby",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Crane Court: lift lobby art fixtures",
+      "desc": "Five original nonfunctional decorative lobby assets ×2 LOD, 22,200→12,328 triangles, actual perforated gate, stepped door surround, molded call casting, porcelain indicator and ferruled handrail. Ten native imports and Khronos 0 errors/warnings; silhouette IoU 0.982–1.000 across tested front and oblique. Static no lift logic.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crane-court-lobby",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-crane-court-lobby-1.webp",
+      "morePreviews": [
+        "previews/ultra-crane-court-lobby-2.webp",
+        "previews/ultra-crane-court-lobby-3.webp"
+      ]
+    },
+    {
+      "name": "Landing Goods: compact stair fixtures",
+      "desc": "Five original stair landing objects ×2 LOD. 23,662→8,596 triangles; real vent openings with 931/3,024 rays pass and 2,093 blocked, all ten native imports and zero validator issues. Original oak grain, celadon glaze, cast metal. Actual imported study images.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-stair-landing-goods",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-stair-landing-goods-1.webp",
+      "morePreviews": [
+        "previews/ultra-stair-landing-goods-2.webp"
+      ]
+    },
+    {
+      "name": "Morning Archive: courtyard art",
+      "desc": "Five original decorative courtyard pieces ×2 LOD, hollow bronze bell, draped banner, carved celadon flower vessel, boat-shaped tray and scalloped wood platform. All ten actual native imports and Khronos zero warnings/errors; 99.28–99.99% silhouette overlap across 15 matched projections. Actual 3D staged photos.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-archive",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-morning-archive-1.webp",
+      "morePreviews": [
+        "previews/ultra-morning-archive-2.webp"
+      ]
+    },
+    {
+      "name": "Mercer Court: patterned textile goods",
+      "desc": "Five original tailor-stall assets ×2 LOD, embroidered crane banner, brocade rolls, tied quilt bundle, physically pierced buttons and beads, tied silk-bolt trestle. All ten one-draw GLBs native reimported and Khronos verified. Worst silhouette IoU 97.848% across five matched views, 2 actual studio overlap tests zero intersections. True imported labeled renders.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mercer-court-textiles",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-mercer-court-textiles-1.webp",
+      "morePreviews": [
+        "previews/ultra-mercer-court-textiles-2.webp",
+        "previews/ultra-mercer-court-textiles-3.webp"
+      ]
+    },
+    {
+      "name": "Kiln Weather: glazed roof ceramics",
+      "desc": "Five original near/mid roof and eave ornaments, ten native reimports, Khronos zero errors/warnings, no degenerate geometry. Real curved tile overlap, sculpted lotus ends, kiln crazing, matching roughness, hanging cups with visible bridles. Verified lateral repeat pitch 1.112 m and 87 mm overlap; placement recipe; actual proof of two modules and eight installed caps on presentation stage.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-weather",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-kiln-weather-1.webp",
+      "morePreviews": [
+        "previews/ultra-kiln-weather-2.webp",
+        "previews/ultra-kiln-weather-3.webp",
+        "previews/ultra-kiln-weather-4.webp"
+      ]
+    },
     {
       "name": "Cloudstep Roof Exchange",
       "desc": "Five original static kiosk details ×2 LOD: slatted counter, decorative bell and receipt tray, tailored freight cloth, caged desk fan and hanging trade flag. 31,944→15,400 tris; all ten independent GLBs Blender reimported, no tiny/degenerate tris, Khronos zero errors or warnings. Actual Three.js captures, no functional machinery.",
