@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T21:40:34.394779+00:00",
+  "updated": "2026-12-20T21:42:11.379817+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1267,10 +1267,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-three-crowns-civic-manifold-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein"
+      ]
     },
     {
       "id": "dragon-vein.service-tunnel-arch",
@@ -6266,10 +6269,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; first-pass authored prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/worker-flat",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-pennant-quilt-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/worker-flat"
+      ]
     },
     {
       "id": "micro-apartments.rumpled-duvet",
@@ -11274,10 +11280,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/communal-kitchen",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-communal-first-light-stockpot-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/communal-kitchen"
+      ]
     },
     {
       "id": "communal-kitchen.concave-wok-and-open-ring",
@@ -27012,6 +27021,38 @@
   ],
   "packs": [
     {
+      "name": "Tide Pennant · folded work quilt V2",
+      "desc": "Existing micro apartment folded quilt revised with real four-leaf folded bedding, pieceworked indigo top, exposed checked lining, visible diagonal batting ridge and turned loose corner. Two native 50,992 / 15,744 triangle GLBs, three draws and 61/63 native eight-surface samples each, zero Khronos diagnostics, deterministic rebuild. Folded static fabric, no drape simulation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-pennant-quilt-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-tide-pennant-quilt-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-tide-pennant-quilt-v2-2.webp"
+      ]
+    },
+    {
+      "name": "First Light · communal soup service V2",
+      "desc": "Existing shared kitchen stockpot and trolley remastered with four separable parts, actual 294.5mm hollow pot cavity, wheel apertures, curved lifting grips and real cart. Two native 36,726 / 15,620 triangle GLBs with 20 wheel controls, grips and neighboring mesh clear; zero validator errors/warnings, byte-identical rebuild. Original small steam pot retained separately in context.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-communal-first-light-stockpot-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-communal-first-light-stockpot-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Three Crowns · civic valve manifold V2",
+      "desc": "Existing Dragon Vein pipe manifold revised into three genuinely distinct cast bodies, hollow flanged ends, swept spoke wheels and original ceramic branch tile IDs. Two actual 42,226 / 17,824 triangle GLBs; native 8 bore + 13 spoke openings and 21 solid controls per tier, three separate visual crown turn tracks. Zero validator errors/warnings, deterministic re-export. Art only, no hydraulic/engineering functionality.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-three-crowns-civic-manifold-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-three-crowns-civic-manifold-v2-1.webp",
+      "morePreviews": []
+    },
+    {
       "name": "Rain Reed · perforated transit bench V2",
       "desc": "Existing transit shelter bench revised into two individually curved punched shells with 236 genuine perforations, shaped walnut handholds and maker plate. Two actual 34,608 / 18,560 triangle GLBs; 236 open plus 236 neighboring solid controls each tier; exact old foot centers and footprint. Byte-identical rebuild, zero Khronos issues. Static standalone art.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-reed-bench-v2",
@@ -27019,7 +27060,10 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-rain-reed-bench-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-rain-reed-bench-v2-2.webp",
+        "previews/ultra-rain-reed-bench-v2-3.webp"
+      ]
     },
     {
       "name": "Rainwell L-07 · utility ladder V2.1",
