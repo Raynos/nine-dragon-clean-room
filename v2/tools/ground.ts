@@ -11,7 +11,18 @@ const files = (dir: string): string[] => readdirSync(join(V2, dir), { withFileTy
 const FILES = { 'stack.nav': 'bakeStack', 'sunny.nav': 'bakeSunny', 'sunny.day': 'bakeShade' } as const;
 type Name = keyof typeof FILES;
 
-export async function groundFile(name: Name): Promise<Buffer> {
+// Vite loads the two city assets in parallel, each in an independent
+// runner. Their Rapier module is shared but their Physics singletons are
+// not. Let the first runner bring up the Wasm module before the next.
+let ready = Promise.resolve();
+export function groundFile(name: Name): Promise<Buffer> {
+  if (name === 'sunny.day') return bake(name);
+  const result = ready.then(() => bake(name));
+  ready = result.then(() => {}, () => {});
+  return result;
+}
+
+async function bake(name: Name): Promise<Buffer> {
   const h = createHash('sha256');
   for (const f of [...files('src/places'), ...files('src/ground'), join(V2, 'src/look/street-plan.ts'), join(V2, '../docs/v2/stack-plan.data.mjs'), join(V2, '../docs/v2/stack-plan.slice.mjs'), join(V2, '../docs/v2/stack-plan.model.mjs'), join(V2, '../docs/v2/stack/geometry.json'), join(V2, 'src/metrics.ts'), join(V2, 'src/core/physics.ts'), join(V2, '../docs/v2/city-plan.json')]) h.update(readFileSync(f));
   const kept = join(KEEP, `${h.digest('hex').slice(0, 16)}-${name}`);

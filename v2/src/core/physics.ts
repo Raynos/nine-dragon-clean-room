@@ -30,6 +30,9 @@ export interface Capsule { body: RAPIER.RigidBody; collider: RAPIER.Collider; ha
 const rad = (deg: number) => (deg * Math.PI) / 180;
 const NO_TURN: Quat = { x: 0, y: 0, z: 0, w: 1 };
 
+// Concurrent init calls can each install a different Wasm instance. Objects
+// allocated in the first instance must never be freed through the second.
+let ready: ReturnType<typeof RAPIER.init> | undefined;
 export class Physics {
   world!: RAPIER.World;
   cc!: RAPIER.KinematicCharacterController;
@@ -40,7 +43,7 @@ export class Physics {
   private balls = new Map<number, RAPIER.Ball>();
 
   static async create(): Promise<Physics> {
-    await RAPIER.init();
+    await (ready ??= RAPIER.init().catch(error => { ready = undefined; throw error; }));
     const p = new Physics();
     p.world = new RAPIER.World({ x: 0, y: -30, z: 0 });
     p.world.timestep = M.tick;
