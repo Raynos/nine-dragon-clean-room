@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T15:44:00Z",
+  "updated": "2026-12-20T15:45:00Z",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -15335,9 +15335,191 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/laundromat",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "window-panes.half-open-aluminium-sliding-window",
+      "name": "half-open aluminium sliding window",
+      "pack": "Window and glazing variants V2",
+      "category": "Street architecture",
+      "districts": [
+        "Glass Market",
+        "Studio Nine",
+        "Taiping Ward",
+        "Hanging Wall"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/window-panes",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "window-panes.timber-sash-and-opaque-curtain",
+      "name": "timber sash and opaque curtain",
+      "pack": "Window and glazing variants V2",
+      "category": "Street architecture",
+      "districts": [
+        "Glass Market",
+        "Studio Nine",
+        "Taiping Ward",
+        "Hanging Wall"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/window-panes",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "window-panes.angled-casement",
+      "name": "angled casement",
+      "pack": "Window and glazing variants V2",
+      "category": "Street architecture",
+      "districts": [
+        "Glass Market",
+        "Studio Nine",
+        "Taiping Ward",
+        "Hanging Wall"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/window-panes",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "window-panes.frosted-bathroom-awning",
+      "name": "frosted bathroom awning",
+      "pack": "Window and glazing variants V2",
+      "category": "Street architecture",
+      "districts": [
+        "Glass Market",
+        "Studio Nine",
+        "Taiping Ward",
+        "Hanging Wall"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/window-panes",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "window-panes.jalousie-louver-window",
+      "name": "jalousie louver window",
+      "pack": "Window and glazing variants V2",
+      "category": "Street architecture",
+      "districts": [
+        "Glass Market",
+        "Studio Nine",
+        "Taiping Ward",
+        "Hanging Wall"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/window-panes",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "window-panes.caged-balcony-sliding-door",
+      "name": "caged balcony sliding door",
+      "pack": "Window and glazing variants V2",
+      "category": "Street architecture",
+      "districts": [
+        "Glass Market",
+        "Studio Nine",
+        "Taiping Ward",
+        "Hanging Wall"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/window-panes",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "window-panes.clear-shop-window-with-display",
+      "name": "clear shop window with display",
+      "pack": "Window and glazing variants V2",
+      "category": "Street architecture",
+      "districts": [
+        "Glass Market",
+        "Studio Nine",
+        "Taiping Ward",
+        "Hanging Wall"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/window-panes",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "window-panes.arched-masonry-sash",
+      "name": "arched masonry sash",
+      "pack": "Window and glazing variants V2",
+      "category": "Street architecture",
+      "districts": [
+        "Glass Market",
+        "Studio Nine",
+        "Taiping Ward",
+        "Hanging Wall"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/window-panes",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "window-panes.hinged-transom",
+      "name": "hinged transom",
+      "pack": "Window and glazing variants V2",
+      "category": "Street architecture",
+      "districts": [
+        "Glass Market",
+        "Studio Nine",
+        "Taiping Ward",
+        "Hanging Wall"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/window-panes",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Window and glazing variants V2",
+      "desc": "9 distinct assemblies with actual open apertures, clear and frosted glazing, opaque curtains, sliding/casement/transom frames and arch masonry. 14,432/5,946/4,588 tris across three tiers; actual aperture ray tests and equal envelopes; near preview only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/window-panes",
+      "status": "prototype / source checkpoint",
+      "preview": "previews/window-panes-facade.jpg",
+      "morePreviews": [
+        "previews/window-panes-residential.jpg",
+        "previews/window-panes-shop.jpg"
+      ]
+    },
     {
       "name": "Public laundromat R1B",
       "desc": "8 independent modules ×2 LOD, 50,980/23,964 triangles; genuine 0.332m deep drum aperture with 18/18 ray checks, rounded cloth shirts, open lattice basket and fixed cabinet geometry. Near reviewed, no appliance operation.",
