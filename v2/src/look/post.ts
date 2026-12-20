@@ -45,6 +45,9 @@ export function makePost(renderer: THREE.WebGPURenderer, scene: THREE.Scene, cam
   const focus = uniform(0);
   // tight and high (bible 10.5): neon and lamps glow, lit walls do not
   const B = { strength: 0.3, radius: 0.62, threshold: 1.1 };
+  // compileAsync allocates the pass before PassNode.setup switches reversed
+  // depth to FloatType. Give it the same format as the temporal history now.
+  const depthTarget = renderer.reversedDepthBuffer ? { depthTexture: new THREE.DepthTexture(1, 1, THREE.FloatType) } : {};
   let bloomNode: N;
   let mainPass: N = null;
   let hdr: N;
@@ -75,7 +78,7 @@ export function makePost(renderer: THREE.WebGPURenderer, scene: THREE.Scene, cam
   };
 
   if (tier.traa) {
-    const scenePass = pass(scene, camera);
+    const scenePass = pass(scene, camera, depthTarget);
     mainPass = scenePass;
     const outs: Record<string, N> = { output, velocity };
     if (tier.gtao) outs.normal = packNormalToRGB(normalView);
@@ -108,7 +111,7 @@ export function makePost(renderer: THREE.WebGPURenderer, scene: THREE.Scene, cam
     bloomNode = bloom(aa, B.strength, B.radius, B.threshold);
     hdr = portrait(aa.getTextureNode(), scenePass).add(bloomNode);
   } else {
-    const scenePass = pass(scene, camera, { samples: tier.msaa });
+    const scenePass = pass(scene, camera, { samples: tier.msaa, ...depthTarget });
     mainPass = scenePass;
     const beauty = scenePass.getTextureNode('output');
     bloomNode = bloom(beauty, B.strength, B.radius, B.threshold);
