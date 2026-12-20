@@ -29,9 +29,13 @@ const distance = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z)
 export interface CarriageSeat extends Seat { car: number; index: number }
 
 const BENCHES = CARS.map(({ cab }, car) => seats(cab).map((seat, index) => ({ ...seat, car, index })));
-/** The first seat on each of two different benches of every car is occupied. */
-export const PASSENGER_SEATS: readonly (readonly CarriageSeat[])[] = BENCHES.map((options) =>
-  options.filter((seat, index) => (seat.bench === 1 || seat.bench === 2) && options[index - 1]?.bench !== seat.bench));
+/** Two regulars per car. In the last car they face each other towards
+ * the gangway. Leave Shan's window seat and the inspection hatch empty,
+ * including during ordinary play before and after the broadcast. */
+export const PASSENGER_SEATS: readonly (readonly CarriageSeat[])[] = BENCHES.map((options,car) => {
+  if (car === REAR) return options.filter(s => (s.bench === 0 || s.bench === 2) && s.at.z === BENCH.first + BENCH.pitch * 2);
+  return options.filter((s,i) => (s.bench === 1 || s.bench === 2) && options[i-1]?.bench !== s.bench);
+});
 const PLAYER_SEATS = BENCHES.map((options, car) => options.filter((seat) => !PASSENGER_SEATS[car].includes(seat)));
 
 export class Carriage {

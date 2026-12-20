@@ -171,6 +171,8 @@ it('sits, stands, and walks away from a bench while the free-play train keeps mo
   const seat = carriage.seat;
   expect(PASSENGER_SEATS.map((reserved) => new Set(reserved.map((p) => p.bench)).size)).toEqual([2, 2, 2]);
   expect(PASSENGER_SEATS[rear]).not.toContain(seat);
+  expect(PASSENGER_SEATS[rear]).toHaveLength(2);
+  expect(PASSENGER_SEATS[rear].every(s => s.at.z > 2.6)).toBe(true);
   until(s, 18, () => rail.v > 3);
   expect(carriage.seat).toBe(seat);
   expect(s.game.prompt?.text).toBe('Stand up');
