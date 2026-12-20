@@ -526,3 +526,42 @@ it('keeps the Courier in view beneath sloped window awnings in either turn direc
   expect(frames).toBeGreaterThan(10000);
   expect(failures).toEqual([]);
 });
+
+it.each([30, 60])('keeps a walking turn under Gate Hall and past the Vein cabinet at %i Hz', fps => {
+  const { phys } = world;
+  // Body and camera samples at 100 ms intervals. The Gate Hall route passes under
+  // a diagonal stair. The cabinet catches a wide shoulder after a turn.
+  const turns = [
+    { place: 'hall', y: 250.014, points: [
+      [-14.24,-54.066,-4.344,-.16], [-14.828,-53.839,-4.344,-.157],
+      [-15.383,-53.591,-4.344,-.154], [-15.383,-53.591,-4.353,-.154],
+      [-15.54,-53.49,-4.277,-.153], [-15.975,-53.229,-4.224,-.151],
+      [-16.487,-52.921,-4.197,-.148], [-17.019,-52.601,-4.184,-.146],
+      [-17.557,-52.278,-4.177,-.144], [-18.098,-51.958,-4.183,-.141],
+      [-18.644,-51.642,-4.187,-.139], [-19.19,-51.329,-4.19,-.137],
+      [-19.736,-51.015,-4.191,-.136],
+    ] },
+    { place: 'cabinet', y: 190.002, points: [
+      [40,48,3.508,-.239], [40,48,3.508,-.241], [39.6,48,2.44,-.244],
+      [39.04,48,2.03,-.247], [38.56,48,1.935,-.201], [38.438,48,1.935,-.156],
+      [38.414,48,1.935,-.14], [38.409,48,1.935,-.134], [38.408,48,1.935,-.131],
+    ] },
+  ];
+  for (const {place, y, points} of turns) for (const ratio of aspect) for (const shift of [-.035, 0, .028]) {
+    const camera = new SpringCamera(phys), frames = fps / 10;
+    for (let n = -fps; n < (points.length - 1) * frames; n++) {
+      const i = Math.floor(Math.max(n,0)/frames), t = Math.max(n,0)/frames - i;
+      const [x,z,yaw,pitch] = points[i].map((v,j) => v + (points[i+1][j] - v) * t);
+      const feet = {x,y,z:z+shift};
+      camera.yaw = yaw;
+      camera.pitch = pitch;
+      camera.update(1/fps, feet, ratio, undefined, {x:0,y:1});
+      if (n < 0) continue;
+      const label = [place, ratio, shift, n].join('/');
+      expect(camera.yaw,label).toBe(yaw);
+      expect(camera.pitch,label).toBe(pitch);
+      expect(camera.heroShown,label).toBe(true);
+      expect(phys.holds(.045,camera.eye,G_WORLD | G_PLATFORM | G_VEIL | G_SHELL), label).toBe(false);
+    }
+  }
+});

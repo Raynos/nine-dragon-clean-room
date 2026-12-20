@@ -118,9 +118,13 @@ export class SpringCamera {
     const reach = Math.max(.48, side);
     if (!side && (dt === undefined || this.side === 0) &&
       !this.phys.holds(reach + M.lensRadius, p, G_WORLD | G_PLATFORM | G_SHELL | G_VEIL)) return 0;
-    let right = this.sweep(p, rx, 0, rz, reach);
-    if (right === reach && side === reach && (dt === undefined || this.side >= 0))
-      return dt === undefined ? side : Math.min(right, damp(this.side, side, M.boomOut, dt));
+    // In landscape the lens rides over the right shoulder. Feel one body
+    // radius beyond that shoulder so it can tuck in before a corner hits
+    // the boom. The portrait view starts centred.
+    const margin = tall ? 0 : M.bodyRadius;
+    let right = this.sweep(p, rx, 0, rz, reach + margin);
+    if (right === reach + margin && side === reach && (dt === undefined || this.side >= 0))
+      return dt === undefined ? side : Math.min(side, damp(this.side, side, M.boomOut, dt));
     let left = this.sweep(p, -rx, 0, -rz, reach);
 
     // A pendant at shoulder height can pinch both sides. Try a little
@@ -129,15 +133,32 @@ export class SpringCamera {
     if (room < M.lensRadius && p.y > floor + NECK + .15) {
       const high = p.y;
       p.y -= Math.min(high - floor - NECK, M.lensRadius - room);
-      const r = this.sweep(p, rx, 0, rz, reach), l = this.sweep(p, -rx, 0, -rz, reach);
+      const r = this.sweep(p, rx, 0, rz, reach + margin), l = this.sweep(p, -rx, 0, -rz, reach);
       if (Math.max(r, l) > room + .14) { right = r; left = l; }
       else p.y = high;
     }
-    const target = clamp(Math.min(side, right) + right - left, -left, right);
+    const target = clamp(Math.min(side, right) + right - left - margin, -left, Math.min(reach, right));
     if (dt === undefined) return target;
-    const offset = clamp(damp(this.side, target, M.boomOut, dt), -left, right);
+    const rate = !tall && target < this.side ? 2 * M.boomOut : M.boomOut;
+    const offset = clamp(damp(this.side, target, rate, dt), -left, right);
     return Math.abs(offset) < .001 ? 0 : offset;
   }
+
+  // The back of the camera rises when the player looks down. Probe above
+  // the requested height as well, so a sloping ceiling lowers the shoulder
+  // before the spring arm hits it. The chest is on the same capsule axis.
+  private liftPoint(p: Vec, feet: Vec, pivot: number, pitch: number): void {
+    // Only duck for a downward view the player asked for. The automatic
+    // pitch adjustment can otherwise lower the shoulder while looking up.
+    const down = -Math.max(pitch, this.pitch + this.shot.tilt);
+    const lean = this.riding || this.aims || this.placed ? 0 : clamp(down / .12, 0, 1);
+    const base = NECK - M.bodyRadius * lean;
+    const room = lerp(UNDER, 2 * M.bodyRadius, lean);
+    p.x = feet.x; p.y = feet.y + Math.min(base, pivot); p.z = feet.z;
+    const up = Math.max(0, pivot - base);
+    p.y += Math.min(up, this.sweep(p, 0, 1, 0, up + room * lean, room));
+  }
+
   private pivot(tall: boolean, rise = this.shot.rise): number { return (tall ? M.pivotTall : M.pivotWide) + rise + this.lift; }
   private boomAt(pitch: number, tall: boolean): number { return (tall ? M.boomTall : M.boomWide) * (1 + clamp(-pitch, -0.9, 1) * 0.28) * this.shot.boom; }
   /** the whole boom at this window shape, as the player has it pitched */
@@ -145,8 +166,7 @@ export class SpringCamera {
   /** Where the lens would come to rest, turned this way: the same legs as update(), with no easing and no shake. */
   probe(feet: Vec, aspect: number, yaw: number, pitch: number, out: Vec, rise = this.shot.rise): number {
     const tall = aspect < 1, pivot = this.pivot(tall, rise), cp = Math.cos(pitch), boom = this.boomAt(pitch, tall);
-    out.x = feet.x; out.y = feet.y + Math.min(NECK, pivot); out.z = feet.z;
-    out.y += this.sweep(out, 0, 1, 0, pivot - NECK, UNDER);
+    this.liftPoint(out, feet, pivot, pitch);
     const rx = Math.cos(yaw), rz = -Math.sin(yaw), side = this.slide(out, feet.y, rx, rz, tall);
     out.x += rx * side; out.z += rz * side;
     const bx = Math.sin(yaw) * cp, by = -Math.sin(pitch), bz = Math.cos(yaw) * cp, free = this.sweep(out, bx, by, bz, boom);
@@ -231,8 +251,7 @@ export class SpringCamera {
 
     // up to the look point, then out to the shoulder: in at once, out with ease
     const e = this.eye;
-    e.x = feet.x; e.y = feet.y + Math.min(NECK, pivot); e.z = feet.z;
-    e.y += this.sweep(e, 0, 1, 0, pivot - NECK, UNDER);
+    this.liftPoint(e, feet, pivot, pitch);
     this.side = this.slide(e, feet.y, rx, rz, tall, dt);
     Object.assign(this.hub, e);
     e.x += rx * this.side; e.z += rz * this.side;
