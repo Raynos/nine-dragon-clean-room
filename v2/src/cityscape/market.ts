@@ -4,11 +4,12 @@ import * as THREE from 'three/webgpu';
 import type { Vec } from '../core/hook';
 import { SQUARE_Y } from '../ground/atlas';
 import { Geo, S, V3, xform } from '../look/geo';
-import { abs, attribute, float, fract, min, mix, normalWorldGeometry, positionGeometry, sin, smoothstep, sqrt, step, uniform, vec3 } from '../look/tsl';
+import { abs, attribute, float, fract, min, mix, normalWorldGeometry, positionGeometry, sin, sqrt, step, uniform, vec3 } from '../look/tsl';
 import { GLASS, TANKS } from '../places/stack/market';
 import { BOTH, JADE, LINEN, STEEL, workshopMetal } from './hoist';
 import { legends } from './plates';
 import { ivy } from './yard';
+import { barrows, textiles } from './trades';
 
 const PI = Math.PI, NIGHT = 0x202a2b, BRASS = 0xb49148, INK = 0x1e3035;
 const GILT = 0xfac859, RED = 0xb83a22, BLACK = 0x34231f;
@@ -145,10 +146,14 @@ export class Market {
   constructor(scene: THREE.Scene, private phone: boolean) {
     this.group.name = 'West Market';
     this.group.position.y = SQUARE_Y;
-    const g = new Geo(), lit = new Geo();
-    aquarium(g, lit, phone);
+    const lit = new Geo(), paint = workshopMetal();
+    for (const build of [textiles, barrows, (g: Geo) => aquarium(g, lit, phone)]) {
+      const geo = new Geo();
+      build(geo, phone);
+      this.group.add(new THREE.Mesh(geo.build(), paint));
+    }
     this.school = schools(phone, this.lamp);
-    this.group.add(new THREE.Mesh(g.build(), workshopMetal()), new THREE.Mesh(lit.build(), this.lamp.m), this.school);
+    this.group.add(new THREE.Mesh(lit.build(), this.lamp.m), this.school);
     legends(this.group, [
       ['金魚街', 'Goldfish Steps', -61.943, 8.836, 55.99, 3.689, -PI / 2, 'wine'],
       ['金魚街', 'Goldfish Steps', -61.886, 8.836, 55.99, 3.689, PI / 2, 'wine'],

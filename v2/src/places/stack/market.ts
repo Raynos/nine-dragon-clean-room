@@ -31,7 +31,7 @@ function gate(b: Build) {
   const front = X(11.18, 1);
   for (let i = 0; i < 5; i++) {
     const x = -91.32 + 6.437 * i;
-    shop(b, front, x, 5, 6.385, (['produce', 'radio', 'noodles', 'tea', 'laundry'] as const)[i], 2.98);
+    shop(b, front, x, 5, 6.385, (['produce', 'radio', 'noodles', 'tea', 'laundry'] as const)[i], 3.04);
     awning(b, front, x, 8.49, 6.31, i, 1.51);
     pendant(b, [x + 1.92, 8.11, 11.97], i % 2 ? 'amber' : 'warm', 0.42, 14, 5);
   }
@@ -39,7 +39,7 @@ function gate(b: Build) {
   flats(b, X(8.06, 1), [-94.84, -63.04], 8.81, ['BCLwBTXC','CwBwwBPL'], 212);
   flats(b, X(19.94, -1), [-83.87, -58.1], 9.07, ['wBXLwPw','CBDCLwT'], 262);
   for (const [x, id] of [[-92.27, 'west-market'], [-77.19, 'wonton'], [-64.83, 'teahouse-neon']] as const)
-    sign(b, X(11.21, 1), x, 7.19, id, 2.79, 0.28);
+    sign(b, X(11.21, 1), x, 7.19, id, id === 'west-market' ? 0.79 : 2.79, 0.28);
   line(b, [-94.67, 9.02, 12.11], [-62.16, 9.02, 12.11], 11);
   line(b, [-84.13, 9.69, 19.54], [-60.57, 9.69, 18.17], 1.17, false);
 }
@@ -50,7 +50,7 @@ function fruit(b: Build) {
     b.box('wood', [x - 2.593, x + 2.593], [F + y - 0.51, F + y + 1.14], [16.29, 17.94], { ghost: true });
     awning(b, X(17.89, -1), x, y + 3.84, 5.53, i, 2.94);
     pendant(b, [x - 0.78, y + 3.479, 15.718], 'amber', 0.37, 12, 4);
-    sign(b, X(17.87, -1), x - 2.49, y + 2.76, ['wonton','goldsmith','herbalist'][i % 3], 2.97, 0.29);
+    sign(b, X(17.87, -1), x - 2.49, y + 2.76, ['wonton','goldsmith','herbalist'][i % 3], i % 3 === 2 ? 0.667 : 2.97, 0.29);
     if (i % 2 === 0) b.pot(x + 2.41, F + rampY(x + 2.41), 15.86, 0.856);
   }
   for (const x of [-55.5, -44.26, -33.02, -22.43]) {
@@ -65,21 +65,21 @@ function fruit(b: Build) {
 
 function food(b: Build) {
   const west = Z(-16.95, 1);
-  for (const [i, z] of [21.73, 37.22, 42.11].entries()) {
-    shop(b, west, z, -2, i === 0 ? 6.47 : 4.586, i === 1 ? 'tea' : 'noodles', 2.96);
-    awning(b, west, z, 1.495, i === 0 ? 6.39 : 4.49, i + 1, 1.936);
+  for (const [i, z] of [21.73, 34.936, 41.286].entries()) {
+    shop(b, west, z, -2, i === 0 ? 6.47 : 6.188, i === 1 ? 'tea' : 'noodles', 3.031);
+    awning(b, west, z, 1.495, i === 0 ? 6.39 : 6.11, i + 1, 1.936);
     pendant(b, [-15.926, 1.165, z + 0.83], 'amber', 0.409, 13, 4.5);
   }
   for (const z of [20.5, 34.23, 42.15]) supper(b, -11.68, -2, z, 0.518);
   sign(b, Z(-16.93, 1), 22.71, 0.08, 'wonton', 3.206, 0.53);
   sign(b, Z(-16.93, 1), 39.23, 0.29, 'teahouse-neon', 2.617, 0.42);
-  sign(b, Z(-19.67, 1), 26.07, -0.59, 'west-market', 2.67);
+  sign(b, Z(-19.67, 1), 26.07, -0.59, 'west-market', 0.821);
   line(b, [-11.02, 2.66, 13.89], [-11.02, 2.66, 42.07], 9);
   line(b, [-17.34, 4.04, 18.4], [-16.91, 4.04, 44.14], 1.17, false);
   // Recess the merchant far enough to leave room for a person at the
   // trade anchor and the approach from the stairs at z=47.
-  awning(b, Z(-19.94, 1), 29.83, 1.86, 8.29, 1, 3.98);
-  pipes(b, Z(-19.99, 1), 25.73, 34.39, -2, 3.61);
+  awning(b, Z(-19.94, 1), 28.42, 1.86, 6.369, 1, 3.98);
+  pipes(b, Z(-19.99, 1), 25.37, 31.771, -2, 3.61);
   flats(b, Z(-20.06, 1), [18.14, 44.38], 2.14, ['wCLXwBP','BLCwwBT','BwCCTwB'], 413);
   for (const z of [24.36, 35.46, 41.84]) b.pot(-16.04, F - 2, z, 0.844);
   const at = world([-5.59, 2.13, 23.9]);
@@ -96,8 +96,7 @@ function tanks(b: Build) {
     const y = -2 - (x + 20) * 0.2;
     line(b, [x, y + 5.17, 52.239], [x, y + 5.17, 59.752], i === 1 ? 1.29 : 3, i !== 1);
   }
-  sign(b, X(59.88, -1), -22.41, 0.871, 'goldfish-steps', 2.74, 0.471);
-  sign(b, X(52.08, 1), -59.33, 8.17, 'goldfish-steps', 2.91, 0.429);
+  sign(b, X(59.88, -1), -22.41, 0.871, 'goldfish-steps', 0.754, 0.471);
   // Leave the radio corner, the fishmonger and the two stair landings open.
   stall(b, X(48.09, 1), -72.69, 6, 3, 5.18);
   stall(b, X(48.08, 1), -62.48, 6, 1, 4.45);
@@ -116,8 +115,8 @@ function bolts(b: Build) {
       pendant(b, [-88.06, y + 4.07, z], 'warm', 0.43, 14, 5);
     }
   }
-  sign(b, Z(-84.36, -1), 47.56, 3.872, 'goldfish-steps', 2.63, 0.31);
-  sign(b, Z(-91.67, 1), 25.38, 6.24, 'west-market', 2.64);
+  sign(b, Z(-84.36, -1), 47.56, 4.913, 'goldfish-steps', 0.701, 0.31);
+  sign(b, Z(-91.67, 1), 25.38, 7.527, 'west-market', 0.763);
 }
 
 export const RING = [
@@ -162,7 +161,7 @@ function hall(b: Build) {
     for (const z of [14.71, 21.435, 27.34]) pendant(b, [x, -7.86, z], 'amber', 0.71, 21, 6);
   }
   line(b, [-60.681, -5.18, 33.025], [-35.51, -5.18, 33.025], 10);
-  sign(b, X(35.771, -1), -39.022, -9.253, 'night-market', 3.817);
+  sign(b, X(35.771, -1), -39.022, -9.253, 'night-market', 0.87);
   pipes(b, X(35.91, -1), -61.3, -46.14, -11.95, 4.015);
 }
 
