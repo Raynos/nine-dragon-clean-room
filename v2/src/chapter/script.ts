@@ -248,3 +248,19 @@ export const RED_POLE_LINES = {
   'ling.fish': ['ling', '[a little wistful] Somebody ought to feed those fish.'],
   'pole.return': ['pole', '[straining to open the gate] Twice. You remembered. Go!'],
 } as const;
+
+export const KITE_LINES = {
+  'ho.weather': ['ho', '[watching the sky] Feel that? Two winds. This one brings dust from the baths.'],
+  'you.flight': ['courier', '[turning over a scrap of paper] Who buys a map of the wind?'],
+  'ho.sellers': ['ho', '[surprised into a laugh] A smuggler. Or a man flying a kite. Here.'],
+  'ho.kite': ['ho', '[a little proud] Fly the line from my roof. Let the camera look down.'],
+  'ho.balance': ['ho', '[teaching] Four weights. The long arm pulls twice as hard.'],
+  'ho.wind': ['ho', '[calling from below] Open your umbrella where the painted silk lifts!'],
+  'ho.photo': ['ho', '[over the radio] That’s it! Even got the little red light on the back.'],
+  'ho.spool': ['ho', '[offering a gift] Keep the spool. Run that silk through your hook.'],
+  'ho.again': ['ho', '[wry] Wind’s turned. Go on. Get me another picture.'],
+  'ho.rest': ['ho', '[looking up through a canopy] I used to have an apprentice. You’ve met her.'],
+  'ho.late': ['ho', '[quietly encouraging] Breathe. Wait for the car to come out of the shadow.'],
+  'ho.hand': ['ho', '[answering a customer] Red silk, left hand. Green silk, right hand.'],
+} as const;
+
