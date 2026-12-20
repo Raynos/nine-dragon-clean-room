@@ -9,7 +9,17 @@ function windows(b: Build, f: Face, low: number, high: number) {
   const mid = (low + high) / 2;
   b.on(f, 'wood', [low, high], [F, F + 1.1], [.04, .19]);
   b.on(f, 'trim', [low - .07, high + .07], [F + 1.09, F + 1.16], [.05, .49]);
-  b.on(f, 'cold', [low, high], [F + 1.16, F + 4.3], [.04, .11], { soft: true });
+  b.on(f, 'mint', [low, high], [F + 1.16, F + 4.3], [.04, .11], { soft: true });
+  b.on(f, 'pale', [low, high], [F + 3.18, F + 4.27], [.11, .13], { soft: true });
+  for (let u = low; u < high - .34; u += .22) {
+    const h = F + 1.42 + .41 * Math.sin(u * 2.2);
+    b.on(f, 'trim', [u, u + .21], [F + 1.15, h + .39], [.115, .132], { soft: true });
+  }
+  // The upper slats catch stripes of reflected sky, leaving the face in front legible.
+  for (let i = 0; i < 6; i++) {
+    const y = F + 3.32 + i * .16;
+    b.on(f, 'wood', [low, high], [y, y + .046], [.13, .23], { soft: true });
+  }
   for (let i = 0; i <= 6; i++) {
     const x = low + (high - low) * i / 6;
     b.on(f, 'dark', [x - .037, x + .037], [F + 1.16, F + 4.3], [.09, .2], { soft: true });
@@ -90,7 +100,7 @@ export function noodleHouse(b: Build) {
     }
     b.box('dark', [x - .14, x + .14], [F + 5.75, F + 6.51], [-71.9, -48.1]);
   }
-  for (const x of [-38.06, -30.18, -22.3, -14.42]) shop(b, X(-68.31, 1), x, 0, 7.67, x < -35 ? 'tea' : 'noodles');
+  for (const x of [-38.06, -30.18, -22.3, -14.42]) shop(b, X(-68.31, 1), x, 0, 7.67, x < -35 ? 'tea' : x < -26 ? 'noodles' : x < -19 ? 'produce' : 'tea');
   for (const z of [-71.48, -65.68, -59.91]) windows(b, Z(-41.95, 1), z, z + 5.06);
   windows(b, Z(-10.03, -1), -71.56, -66.49);
   windows(b, Z(-10.03, -1), -53.61, -48.5);
@@ -98,7 +108,10 @@ export function noodleHouse(b: Build) {
   for (const x of [-38, -32.77, -27.15, -21.64, -13]) {
     for (const z of [-64.36, -58.2, -54.32]) {
       if (x > -20 && z > -58 || x === -27.15 && z === -54.32) continue;
-      supper(b, x, 0, z, x === -27.15 ? .74 : .61);
+      if (x === -27.15 && z === -58.2) {
+        b.table(x, F, z, .74);
+        piece(b, 'street-meal', [x, F, z], 0, [1.5, 1, 1.5]);
+      } else supper(b, x, 0, z, .61);
     }
   }
   line(b, [-35.24, 4.78, -54.12], [-20.4, 4.78, -54.12], 6);

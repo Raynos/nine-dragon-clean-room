@@ -64,7 +64,7 @@ export class DeliveryProps {
     else {
       if (this.parcel.parent !== this.scene) this.scene.add(this.parcel);
       const u = clamp(hand * .61);
-      this.parcel.position.set(-27.05, F + .822, -57.85 - u * .36);
+      this.parcel.position.set(-27.1, F + .83, -58.09 - u * .16);
       this.parcel.rotation.set(0, -.17 + .31 * u, 0);
       this.signal.color.setHex(shot > -.29 ? 0xff5418 : 0x23e5c1);
     }

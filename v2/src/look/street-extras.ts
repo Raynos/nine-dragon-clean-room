@@ -2,6 +2,7 @@
 // Build supplies every room's shell and collision. This adds the visible fit-out.
 import { Geo, S, V3, xform, type KitChunk, type Look } from './index';
 import type { PlaceMark } from './place';
+import { meal } from './dining';
 import { blade, waterMain } from './street-fronts';
 import { awning, pendant, streetShop } from './street-shops';
 import type { Trade } from './street-plan';
@@ -16,6 +17,7 @@ export function streetExtras(look: Look, chunk: KitChunk, mark: PlaceMark): bool
   const g = new Geo(), origin = xform(x, y, z, yaw);
   let detail = false;
   switch (mark.kind) {
+    case 'street-meal': meal(g, x, y, z); detail = true; break;
     case 'street-lamp': {
       // At the globe. Size [power, reach, drop from ceiling].
       const cool = id === 'cool';
