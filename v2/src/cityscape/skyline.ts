@@ -11,6 +11,7 @@ import { paint } from './paint';
 import { bays, details, type DistrictDetail } from './relief';
 import { landmarks } from './landmarks';
 import { highStreet, liftHeight } from './high-street';
+import { highPort, movePort } from './high-port';
 
 const finishes = [0xffefd6, 0xe7e4dc, 0xca9a87, 0x8dbfc1, 0xc4b8a0, 0xffefa8, 0xe8f1ee, 0xcbc3b9].map((c) => new THREE.Color(c));
 const amber = new THREE.Color(0xbc8261), copper = new THREE.Color(0xdb7649);
@@ -118,6 +119,7 @@ export class Skyline {
   private readonly pieces: DistrictDetail[];
   private readonly range: number;
   private readonly street: ReturnType<typeof highStreet>;
+  private readonly port: ReturnType<typeof highPort>;
   private readonly marks: ReturnType<typeof landmarks>;
   private readonly eye = new THREE.Vector3();
 
@@ -158,6 +160,8 @@ export class Skyline {
     }
     this.street = highStreet(trim, phone);
     this.group.add(this.street.fixed, this.street.lift);
+    this.port = highPort(trim, phone);
+    this.group.add(this.port.fixed, this.port.car, this.port.line, this.port.crate);
     this.marks = landmarks(inside, trim, phone, look?.atlas);
     this.group.add(this.marks.marks, this.marks.fan, this.marks.skyline);
     if (this.marks.signs) this.group.add(this.marks.signs);
@@ -173,6 +177,7 @@ export class Skyline {
     for (const mesh of this.back) mesh.visible = enclosed;
     for (const p of this.pieces) p.mesh.visible = p.box.distanceToPoint(this.eye) < this.range;
     this.street.lift.position.set(-56.35, liftHeight(seconds), -26.16);
+    movePort(this.port, seconds);
     this.marks.fan.visible = this.eye.distanceToSquared(this.marks.fan.position) < 130 ** 2;
     this.marks.fan.rotation.z = -seconds * 0.78;
     this.outside.visible = eye.x < -190 || eye.x > 310 || eye.z < -295 || eye.z > 205 || eye.y < 0;

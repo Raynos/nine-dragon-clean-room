@@ -5,6 +5,28 @@ import { highStreet, liftHeight } from '../src/cityscape/high-street';
 import { platform } from '../src/cityscape/viaduct';
 import { PLATFORMS } from '../src/ground/stack-rail';
 import { KITE } from '../src/places/stack/kite';
+import { highPort, movePort } from '../src/cityscape/high-port';
+
+it('lands the lifted crate on both hatches with a clear traverse', () => {
+  const skin = new Skin(), day = new THREE.MeshBasicMaterial({side: THREE.DoubleSide});
+  const port = highPort(day, false), { car, line, crate, fixed } = port;
+  const bounds = new THREE.Box3(), cast = new THREE.Raycaster();
+  for (let i = 0; i <= 420; i++) {
+    movePort(port, i / 10);
+    expect(line.position.equals(car.position)).toBe(true);
+    expect(line.position.y - line.scale.y).toBeCloseTo(crate.position.y);
+    bounds.setFromObject(crate);
+    const {x,y,z} = crate.position;
+    if (i === 0 || i === 210 || i === 420) {
+      cast.set(new THREE.Vector3(x, y, z), new THREE.Vector3(0,-1,0));
+      const deck = cast.intersectObject(fixed)[0];
+      expect(deck.point.y).toBeCloseTo(bounds.min.y);
+      expect(skin.inside(x, i === 210 ? 299.9 : 319.9, z)).toBe(true);
+    } else if (z > -57.14 + .001 && z < -42.45 - .001) {
+      expect(bounds.min.y).toBeGreaterThan(332);
+    }
+  }
+});
 
 it('keeps the whole bend in sight from the roof, the shutter and the second kite', () => {
   const skin = new Skin();
