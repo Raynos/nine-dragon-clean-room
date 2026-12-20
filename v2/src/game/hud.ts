@@ -139,7 +139,7 @@ export class GameHud {
       if (near(seven) && !g.wants('seven')) out.push({ kind: 'shop', at: seven });
       const station = g.chapter.station;
       if (g.connections?.isOpen('station') && near(station.dispatchDesk)) out.push({ kind: 'board', at: station.dispatchDesk });
-      const at = laundry.race.checkpoint ?? g.chapter.trolley.objective?.at ?? g.chapter.stepsFire.objective?.at ?? g.chapter.surge.objective?.at ?? g.chapter.battery.objective?.at ?? g.chapter.surgery.objective?.at ?? station.objective?.at ?? g.chapter.blackout.state.target ?? contracts.current?.at;
+      const at = laundry.race.checkpoint ?? g.chapter.trolley.objective?.at ?? g.chapter.stepsFire.objective?.at ?? g.chapter.fishPump.objective?.at ?? g.chapter.surge.objective?.at ?? g.chapter.battery.objective?.at ?? g.chapter.surgery.objective?.at ?? station.objective?.at ?? g.chapter.blackout.state.target ?? contracts.current?.at;
       if (at && near(at)) out.push({ kind: 'errand', at });
     }
     const wanted = new Set(g.log.live().map(({ step: { goal } }) => (goal.do === 'talk' || goal.do === 'shop' ? goal.to : null)));
@@ -274,8 +274,9 @@ export class GameHud {
     const trip = trolley?.objective, alarm = !trip && fire?.objective;
     const battery = g.chapter?.battery, reserve = !trip && !alarm && battery?.objective;
     const surge = g.chapter?.surge, relief = !trip && !alarm && !reserve && surge?.objective;
+    const pump = g.chapter?.fishPump, fish = !trip && !alarm && !reserve && !relief && pump?.objective;
     const surgical = g.chapter?.surgery.objective;
-    const local = !power && !race?.next ? trip || alarm || reserve || relief || surgical || (trainJob && request) || null : null;
+    const local = !power && !race?.next ? trip || alarm || reserve || relief || fish || surgical || (trainJob && request) || null : null;
     const work = race?.checkpoint ?? power?.target ?? local?.at ?? job?.at;
     let extra = '';
     const raid = g.log.step('the-engineer')?.goal.do === 'activity' && g.chapter?.defense.state;
@@ -286,7 +287,7 @@ export class GameHud {
     } else if (power && (!power.target || power.phase === 'defend')) {
       const risk = Math.round(100 * Math.max(...power.danger, 0));
       extra = `<small class="errand"><strong>${Math.ceil(power.seconds)} s</strong> ${power.text}${risk > 0 ? ' · Danger ' + risk + '%' : ''}</small>`;
-    } else if (work && (trip || surgical || !g.fight.fighting) && !g.box && !g.framed) {
+    } else if (work && (trip || surgical || fish || !g.fight.fighting) && !g.box && !g.framed) {
       const me = g.hero.pos, dx = work.x - me.x, dz = work.z - me.z, dy = Math.round(work.y - me.y);
       const m = Math.round(Math.hypot(dx, dz, dy));
       // Convert the world vector to the camera's horizontal right and forward axes.
@@ -295,7 +296,8 @@ export class GameHud {
       const tag = race?.next ? race.status === 'practice' ? 'Practice' : Math.max(0, LAUNDRY_LIMIT - race.time).toFixed(1) + ' s' : power ? Math.ceil(power.seconds) + ' s' : trip && trolley
         ? trolley.state.brake ? 'Braking' : (trolley.state.speed * 3.6).toFixed(0) + ' km/h'
         : alarm && fire ? Math.ceil(fire.state.seconds) + ' s' : reserve && battery ? Math.ceil(battery.state.seconds) + ' s'
-        : relief && surge ? Math.ceil(surge.state.seconds) + ' s' : local && (jam || dispatch) ? Math.ceil((jam ?? dispatch)!.seconds) + ' s' : m + ' m';
+        : relief && surge ? Math.ceil(surge.state.seconds) + ' s'
+        : fish && pump ? 'Air ' + Math.ceil(pump.state.oxygen*100) + '%' : local && (jam || dispatch) ? Math.ceil((jam ?? dispatch)!.seconds) + ' s' : m + ' m';
       const level = Math.abs(dy) > 2 ? (dy < 0 ? ' ↓' : ' ↑') : '';
       extra = `<small class="errand"><i style="transform:rotate(${heading}deg)">↑</i><strong>${tag}${level}</strong> ${race?.next ?? power?.text ?? local?.text ?? job!.text}</small>`;
     }

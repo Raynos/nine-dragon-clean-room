@@ -1310,5 +1310,15 @@
  "you.whole-day.1": "06d12733",
  "you.whole-day.2": "5dae6d3f",
  "seven.bowls.1": "8343a5bf",
- "seven.bowls.2": "a2752384"
+ "seven.bowls.2": "a2752384",
+ "ho.pump.1": "a9965bc3",
+ "ho.pump.2": "f10cd9fb",
+ "ho.pump-ready.1": "54afe4a8",
+ "ho.pump-ready.2": "c406e894",
+ "ho.pump-crew.1": "3533884c",
+ "ho.pump-crew.2": "582e69f1",
+ "ho.pump-miss.1": "62209c70",
+ "ho.pump-miss.2": "53c1348f",
+ "ho.pump-lean.1": "0b6b9502",
+ "ho.pump-lean.2": "2a42f1be"
 }

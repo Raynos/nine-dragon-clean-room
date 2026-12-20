@@ -508,3 +508,10 @@ export const FINAL_LINES = {
   'you.whole-day': ['courier', '[a long breath, then a small laugh] We were going to find out.'],
   'seven.bowls': ['seven', '[through a half-open transmitter, back at the counter] Two bowls on the side. Still warm.'],
 } as const;
+export const PUMP_LINES = {
+  'ho.pump': ['ho', '[calling down from the shop] Bubbles have stopped! Look at the needle on that pump!'],
+  'ho.pump-ready': ['ho', '[relieved] There they go. Look, even the little one!'],
+  'ho.pump-crew': ['ho', '[laughing] Pump’s back on. You should see those boys run.'],
+  'ho.pump-miss': ['ho', '[in a hurry] Bring the bowls over. We can save a few.'],
+  'ho.pump-lean': ['ho', '[speaking fast, grabbing a wrench] Keep the Carp off me. I’ll do the valves!'],
+} as const;

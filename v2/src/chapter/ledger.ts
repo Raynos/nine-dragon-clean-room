@@ -45,6 +45,8 @@ export function streetLog(c: Chapter): string {
     : 'Switch House · Follow the double flash under the goods yard. Divert the feeder to the lift.');
   if (g.log.flag('archive-files-returned')) notes.push('Flood Archive · Door open to the pipe lift. Lower the water again at the listening desk.');
   if (g.log.flag('archive-echo')) notes.push('Recovered call · A Visor ordered the lifts stopped before declaring the building empty.');
+  if (g.log.flag('fish-valves')) notes.push('Goldfish Steps · Read the pressure gauge before turning the two valves. Prime last.');
+  if (g.log.flag('fish-crew')) notes.push('Goldfish Steps · You held off the Carp while Ho got the bubbles going again.');
   if (g.log.flag('heat-crawlway')) notes.push('Return line · Both grilles behind the gauges are open.');
   if (g.log.flag('surge-saved')) notes.push('Gauge Yard · The workers held the valves while you took the steam up to the relief wheel.');
   if (g.log.flag('surge-rerouted')) notes.push('Gauge Yard · The next leak will come through a different set of pipes.');

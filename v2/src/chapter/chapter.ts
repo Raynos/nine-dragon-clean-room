@@ -5,6 +5,7 @@ import type { Step } from '../quests/types';
 import { RACK, rackHook } from '../places/stack/rack';
 import { Airwaves, SIGNAL_FLAGS } from './receiver';
 import { Shoes, SHOE_FLAGS } from './shoes';
+import { FishPump, FISH_PUMP_FLAGS } from './fish-pump';
 import { Escape, ESCAPE_FLAGS } from './escape';
 import { YardDefense, DEFENSE_FLAGS } from './defense';
 import { Heat, Surge, HEAT_FLAGS } from './heat';
@@ -29,7 +30,7 @@ import { COLLECTOR, THREAD, squareCamps, storyWave } from './encounters';
 
 export type Offer = (at: Vec, reach: number, label: string, action: () => void,
   options?: { small?: boolean; hold?: number }) => void;
-export const MEMORY = [...ESCAPE_FLAGS, ...DEFENSE_FLAGS, ...HEAT_FLAGS, ...HAWK_FLAGS, ...BATTERY_FLAGS, ...SHOE_FLAGS, ...ARCHIVE_FLAGS, ...SURGERY_FLAGS, ...TROLLEY_FLAGS, 'brace', ...STEPS_FIRE_FLAGS, ...KITE_FLAGS, ...POLE_FLAGS, ...STATION_FLAGS, ...HUNT_FLAGS, ...FIND_FLAGS, ...SIGNAL_FLAGS, 'mei-safe', 'shan-fm', 'shan-roof', 'shan-climb', 'shan-seven', 'shan-wrist',
+export const MEMORY = [...FISH_PUMP_FLAGS, ...ESCAPE_FLAGS, ...DEFENSE_FLAGS, ...HEAT_FLAGS, ...HAWK_FLAGS, ...BATTERY_FLAGS, ...SHOE_FLAGS, ...ARCHIVE_FLAGS, ...SURGERY_FLAGS, ...TROLLEY_FLAGS, 'brace', ...STEPS_FIRE_FLAGS, ...KITE_FLAGS, ...POLE_FLAGS, ...STATION_FLAGS, ...HUNT_FLAGS, ...FIND_FLAGS, ...SIGNAL_FLAGS, 'mei-safe', 'shan-fm', 'shan-roof', 'shan-climb', 'shan-seven', 'shan-wrist',
   'thread-seen', 'thread-grip', 'switch-lit', 'ladder', 'heard-collector', 'price-wave-one', 'price-wave-two'] as const;
 
 /** One instance belongs to one save. Absolutely no wall-clock timers. */
@@ -38,6 +39,7 @@ export class Chapter {
   staged = new Map<string, import('../scene/score').ActorPose & { talk: number }>();
   readonly shan: Partner;
   readonly shoes: Shoes;
+  readonly fishPump: FishPump;
   readonly escape: Escape;
   readonly defense: YardDefense;
   readonly heat: Heat;
@@ -68,6 +70,7 @@ export class Chapter {
     squareCamps(g);
     this.kite = new Kite(g);
     this.shoes = new Shoes(g);
+    this.fishPump = new FishPump(g);
     this.escape = new Escape(g);
     this.defense = new YardDefense(g);
     this.heat = new Heat(g);
@@ -147,6 +150,7 @@ export class Chapter {
     }
     this.stepsFire.tick();
     this.market.tick();
+    this.fishPump.tick();
     this.blackout.tick();
     this.hunts.tick();
     if (g.framed) return;
@@ -183,6 +187,7 @@ export class Chapter {
     this.battery.offer(add);
     this.stepsFire.offer(add);
     this.market.offer(add);
+    this.fishPump.offer(add);
     this.blackout.offer(add);
     this.finds.offer(add);
     this.contracts.offer(add);
