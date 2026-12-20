@@ -20,7 +20,7 @@ export function support(id: string, seed: number, age: number, screen: TownTier,
       outfit.buttons = PEARL;
       break;
     case 'guard':
-      outfit.hair.cut = 'parted';
+      outfit.hair.cut = 'brushed';
       outfit.buttons = OLD_BRASS;
       break;
     case 'boy':
