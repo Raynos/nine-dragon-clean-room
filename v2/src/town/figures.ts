@@ -57,7 +57,7 @@ function material(first: THREE.DataTexture): THREE.Material {
   m.normalNode = transformNormalToView(normalize(turn(vec3(r0.xyz.dot(n), r1.xyz.dot(n), r2.xyz.dot(n))))).toVarying();
   const own = float(1).sub(dye.x).sub(dye.y).sub(dye.z).max(0);
   m.colorNode = (attribute('color', 'vec3') as any).mul(own).add((attribute('iCoat', 'vec3') as any).mul(dye.x)).add((attribute('iTrim', 'vec3') as any).mul(dye.y)).add((attribute('iLegs', 'vec3') as any).mul(dye.z)).toVarying();
-  return givesWay(m);
+  return givesWay(m, 'figure');
 }
 
 /** what somebody does, as a clip */

@@ -50,7 +50,7 @@ export class Body {
     anim.update = (dt, st, ground) => { walk(dt, st, ground); this.labour(dt); };
     for (const p of props) {
       if (!things.has(p)) things.set(p, PROPS[p].make());
-      const mesh = new THREE.Mesh(things.get(p), (wood ??= givesWay(new THREE.MeshStandardNodeMaterial({ roughness: 0.8, vertexColors: true }))));
+      const mesh = new THREE.Mesh(things.get(p), (wood ??= givesWay(new THREE.MeshStandardNodeMaterial({ roughness: 0.8, vertexColors: true }), 'body')));
       mesh.visible = false; mesh.castShadow = true; mesh.frustumCulled = false;
       hero.group.add(mesh); this.held.push({ p, mesh });
     }

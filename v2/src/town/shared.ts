@@ -37,7 +37,7 @@ export class Shared {
       const m = o.material as THREE.Material;
       if (key === 'body' || key === 'cloth') tailorLight(m);
       if (key === 'cloth' && gpu) gpu.normalRow.onObjectUpdate(({ object }) => object ? of(object).normalRow : gpu.rows);
-      this.worn.set(key, givesWay(m));
+      this.worn.set(key, givesWay(m, 'body'));
       if (key === 'shade') continue;
       this.soaks.push(u.wet as unknown as { value: number }); u.wet.value = this.soaked;
       const own = u as unknown as Record<'age' | 'skinWet', Asked>;
