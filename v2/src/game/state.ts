@@ -10,6 +10,7 @@ import type { BatterySave } from '../chapter/battery';
 import type { ArchiveSave } from '../chapter/archive';
 import type { KiteSave } from '../chapter/kite';
 import type { StationSave } from '../chapter/station';
+import type { BestiarySave } from '../chapter/bestiary';
 import type { HuntSave } from '../chapter/hunts';
 import type { BlackoutSave } from '../chapter/blackout';
 import type { ContractSave } from '../chapter/contracts';
@@ -40,6 +41,7 @@ export interface GameSave {
   contracts?: ContractSave;
   blackout?: BlackoutSave;
   hunts?: HuntSave;
+  bestiary?: BestiarySave;
   station?: StationSave;
   fishPump?: FishPumpSave;
   escape?: EscapeSave;

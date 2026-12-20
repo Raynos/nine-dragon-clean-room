@@ -88,6 +88,8 @@ async function play(s: Play, opposite = false, keeper?: Keeper): Promise<Play> {
     defense: game.chapter!.defense.state, escape: game.chapter!.escape.state, rail: { at: rides.get('monorail').at, to: rides.get('monorail').to },
     foes: game.fight.foes.filter((f) => f.awake && f.alive).map((f) => ({ id: f.kind.id, pos: f.pos, hp: f.hp })) })).toEqual(QUESTS);
   expect(game.progress.save.level).toBe(6);
+  const book = game.bestiary!.entries;
+  for (const id of ['boss:iron-han', 'boss:red-mask', 'boss:neon-hawk']) expect(book.find((e) => e.id === id)?.defeated, id).toBe(1);
   expect(game.log.flag('mask-cracked')).toBe(true);
   expect(game.log.flag(opposite ? 'escape-evacuated' : 'escape-seal')).toBe(true);
   expect(game.log.flag('order-broadcast')).toBe(true);

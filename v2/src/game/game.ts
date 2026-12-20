@@ -38,6 +38,7 @@ import { Ways } from './way';
 import type { Foe } from '../foes/foe';
 import { buyChapterItem, chapterCompletionXp, chapterStock, grantReward, type ChapterSeller } from '../chapter/economy';
 import { districtShop, VENDORS } from '../chapter/vendors';
+import { Bestiary } from '../chapter/bestiary';
 import { asks, canDiscard, claim, salvage, type RewardId, drop, PART, price, rework, roll, ROOM, SLOTS, stow, titleOf, wear, wornOf, type Item, type Rank, type Slot } from './items';
 import { buy, LINING, SELLERS, WARES, type WareId } from './shop';
 import { groundOf, handCity, known, nameOf, pointOf } from './where';
@@ -97,6 +98,7 @@ export interface GameSetup { place: Place; hero: Mover; rides: Rides; /** the ol
 
 export class Game {
   readonly chapter: Chapter | null;
+  readonly bestiary: Bestiary | null;
   readonly connections: Connections | null;
   readonly fight: Fight;
   readonly dens: CityDens;
@@ -173,6 +175,7 @@ export class Game {
     this.connections = stack ? new Connections(phys, this.rides, this.log.save.flags) : null;
     if (this.connections) this.hero.canHook = (a) => !!a.take || this.connections!.allows(a.land);
     this.chapter = this.connections ? new Chapter(this) : null;
+    this.bestiary = this.chapter ? new Bestiary(this) : null;
     this.moments = new Moments(this, this.rides); this.passing = new Passing(this, this.rides);
     this.fight.on((e) => this.fought(e));
     this.log.on((e) => this.quested(e));
@@ -281,6 +284,7 @@ export class Game {
     if (!this.chapter) this.dens.tick();
     this.folk.tick(this.hero.pos, this.fight.foes.filter((f) => f.alive && f.awake).map((f) => f.pos));
     this.chapter?.tick(look);
+    this.bestiary?.tick();
     this.moments.tick();
     this.passing.tick();
     this.speak();

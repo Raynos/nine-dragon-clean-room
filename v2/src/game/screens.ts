@@ -11,6 +11,7 @@ import { settings, settingsIn, type SettingsSheet } from '../ui/settings';
 import { skillsOf, type Skilled } from './desk-hud';
 import type { Game } from './game';
 import { actions, byId, card, claimSheet, gridSheet, slotsSheet, sorted } from './bag';
+import { bestiarySheet } from './bestiary-sheet';
 import type { Pane } from './portrait';
 import { newGear, wornOf, type Gear } from './items';
 import { EDGE, NEXT, TOP_LEVEL, type ProgressSave } from './progress';
@@ -211,10 +212,30 @@ export function gameScreens(g: Game, desk: Desk): void {
   addScreen({
     id: 'log', name: 'Log', zh: '日誌', icon: ICONS.log, key: 'log',
     open(body) {
-      const draw = (): void => { body.innerHTML = logSheet(g); };
+      let bestiary = false, foe: string | null = null;
+      const draw = (): void => {
+        const listY = body.querySelector('.foe-index')?.scrollTop ?? 0;
+        const tabs = g.bestiary ? `<div class="journal-nav" role="group" aria-label="Journal pages"><button data-journal="log" aria-pressed="${!bestiary}">Log</button><button data-journal="bestiary" aria-pressed="${bestiary}">Bestiary</button></div>` : '';
+        body.innerHTML = tabs + (bestiary && g.bestiary ? bestiarySheet(g.bestiary.entries, foe) : logSheet(g));
+        const list = body.querySelector('.foe-index');
+        if (list) list.scrollTop = listY;
+      };
       draw();
       body.addEventListener('click', (e) => {
-        const { quest, tape } = (e.target as HTMLElement).dataset;
+        const button = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+        if (!button) return;
+        const { quest, tape, journal, enemy } = button.dataset;
+        if (journal) {
+          bestiary = journal === 'bestiary';
+          draw();
+          body.scrollTop = 0;
+          if (!touch()) body.querySelector<HTMLButtonElement>(`[data-journal="${journal}"]`)?.focus();
+        }
+        if (enemy) {
+          foe = enemy;
+          draw();
+          if (!touch()) body.querySelector<HTMLButtonElement>(`.foe-index [data-enemy="${enemy}"]`)?.focus({ preventScroll: true });
+        }
         if (quest) { g.log.track(quest); draw(); }
         if (tape && g.chapter) { closeScreen(); replay(g.chapter, tape); }
       });

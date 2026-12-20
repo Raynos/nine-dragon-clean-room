@@ -109,7 +109,7 @@ export const VARIANTS = {
     ],
   },
   pale_sister: {
-    kind: 'painted_knife', name: 'Pale Sister', zh: '白衣姊', rare: true, reward: 'lens',
+    kind: 'painted_knife', name: 'Pale Sister', zh: '白衣姊', rare: true, reward: 'sister-lens',
     asks: 'Break the mirror drone that lights her flank. Its broken link leaves her exposed.',
     hp: 3.6, poise: 5, speed: 5.65, keep: 3.2, tint: 0xe0d0f9,
     attacks: [

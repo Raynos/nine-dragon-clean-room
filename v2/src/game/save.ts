@@ -10,6 +10,7 @@ import { readEscape } from '../chapter/escape';
 import { readDefense } from '../chapter/defense';
 import { readHeat, readSurge } from '../chapter/heat';
 import { readBattery } from '../chapter/battery';
+import { readBestiary } from '../chapter/bestiary';
 import { readArchive } from '../chapter/archive';
 import { readKite } from '../chapter/kite';
 import { readStation } from '../chapter/station';
@@ -82,7 +83,10 @@ export function read(raw: string | null): Loaded | 'newer' | null {
 
   save.seconds = num(s.seconds, 0, 1e9, 0);
   save.gear = readGear(s.gear, save.seconds);
-  if (handCity()?.stack) save.weapons = readWeapons(s.weapons, level, true);
+  if (handCity()?.stack) {
+    save.weapons = readWeapons(s.weapons, level, true);
+    save.bestiary = readBestiary(s.bestiary, save.seconds);
+  }
 
   save.quests.done = strings(q.done).filter((id) => all().some((x) => x.id === id));
   const flags = new Set(strings(q.flags)), real = new Set<string>(), carry = new Set<string>();

@@ -110,7 +110,7 @@ export function readHunts(value: unknown, seconds: number): HuntSave {
 
 interface Visit { round: number; site: number; at: Vec; bypass: Vec | null }
 interface Post { id: string; name: string; level: number; at: Vec; entrance: Vec; elite: boolean }
-interface Report { id: string; name: string; counter: string; district: District; sightings: string[]; rewarded: boolean }
+interface Report { id: RewardId; name: string; counter: string; district: District; sightings: string[]; rewarded: boolean }
 
 const clock = (d: District, seconds: number) => seconds + ORDER.indexOf(d) * 13;
 const windowAt = (d: District, seconds: number) => {

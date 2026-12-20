@@ -46,6 +46,27 @@
 #screen .steps { display: flex; gap: 4px; margin-top: 8px; } #screen .steps i { flex: 1; height: 7px; background: var(--steel-2); border-radius: 4px; } #screen .steps .done { background: var(--neon); } #screen .steps .now { background: var(--gilt); }
 #screen .been li { position: relative; padding: 0 0 14px 24px; border-left: 2px solid var(--steel-2); margin-left: 7px; } #screen .been li:last-child { border-color: transparent; }
 #screen .been li::before { content: ''; position: absolute; left: -8px; top: 5px; width: 10px; height: 10px; background: var(--cinnabar); border: 2px solid var(--sheet); border-radius: 50%; }
+#screen .journal-nav { display: flex; width: min(100%, 820px); margin: 0 auto 14px; gap: 6px; }
+#screen .journal-nav [aria-pressed=true], #screen .foe-index [aria-pressed=true] { border-color: var(--gilt); background: var(--plate); }
+#screen .bestiary { display: grid; grid-template-columns: minmax(160px, 1fr) minmax(0, 2fr); gap: 14px; }
+#screen .bestiary :is(.foe-index, .foe-entry) { min-width: 0; }
+#screen .body .foe-index { display: grid; align-content: start; gap: 5px; max-height: 68dvh; overflow: auto; overscroll-behavior: contain; padding: 2px; }
+#screen .body .foe-index button { display: flex; align-items: center; gap: 9px; width: 100%; text-align: left; padding: 5px; }
+#screen .foe-badge { display: grid; place-items: center; flex: none; width: 42px; aspect-ratio: 1; color: var(--foe-ink); background: radial-gradient(color-mix(in srgb, var(--foe-ink) 22%, #20292c), #101619); border: 1px solid var(--steel-2); border-radius: 4px; }
+#screen .foe-badge svg { width: 70%; height: 70%; stroke: none; fill: currentColor; }
+#screen .foe-entry { align-self: start; padding: 13px; background: var(--sheet-2); border: 1px solid var(--steel-2); border-radius: 5px; }
+#screen .foe-name { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+#screen .foe-name h3 { margin: 0; padding: 0; border: 0; }
+#screen .foe-name h3 span { color: var(--dim); font-family: var(--han); }
+#screen .foe-entry dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; }
+#screen .foe-entry dt { color: var(--dim); }
+#screen .foe-kin { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 13px; }
+#screen .foe-kin h4 { flex: 0 0 100%; }
+@media (max-width: 600px) {
+  #screen .bestiary { display: flex; flex-direction: column; gap: 8px; }
+  #screen .body .foe-index { max-height: 30dvh; }
+  #screen .foe-entry { align-self: stretch; }
+}
 
 /* ---- the settings, with what else the pause is for */
 #screen .settings :is([aria-pressed=true], .waits) { color: #14191b; background: linear-gradient(#ffe2a0, var(--gilt)); border-color: var(--gilt); }
