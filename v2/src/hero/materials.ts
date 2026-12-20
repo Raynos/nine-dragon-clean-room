@@ -14,10 +14,10 @@ import type { ClothGPU } from './cloth';
 const T = {
   layer:   [LAYER.cloth, LAYER.wool, LAYER.leather, LAYER.straw, LAYER.metal, LAYER.skin, LAYER.rough, LAYER.hair, LAYER.rough, LAYER.rough, LAYER.skin],
   tiles:   [26,   11,   9,    11.5, 14,   20,   1,    15,   10,   1,    20],
-  rough:   [0.86, 0.96, 0.52, 0.72, 0.3,  0.6,  0.16, 0.62, 0.85, 0.4,  0.58],
+  rough:   [0.86, 0.96, 0.52, 0.72, 0.3,  0.51, 0.13, 0.54, 0.85, 0.4,  0.43],
   roughV:  [0.1,  0.05, 0.3,  0.2,  0.25, 0.14, 0,    0.25, 0.1,  0,    0.14],
   metal:   [0,    0,    0,    0,    1,    0,    0,    0,    0,    0,    0],
-  bump:    [0.7,  1.1,  0.8,  1.2,  0.35, 0.5,  0,    0.9,  0.6,  0,    0.55],
+  bump:    [0.64, 0.78, 0.7,  0.94, 0.35, 0.28, 0,    0.68, 0.6,  0,    0.17],
   sheen:   [0.2,  0.3,  0,    0.12, 0,    0.22, 0,    0.15, 0,    0,    0.22],
   colV:    [0.16, 0.24, 0.3,  0.55, 0.12, 0.05, 0,    0.35, 0.12, 0,    0.05],
   cavity:  [0.3,  0.55, 0.5,  0.6,  0.2,  0.12, 0,    0.5,  0.3,  0,    0.12],
@@ -139,7 +139,7 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
     const luma: any = dot(base, vec3(0.2126, 0.7152, 0.0722)).max(1e-4);
     base = mix(base, base.mul(max(float(1), float(CLOTH_FLOOR).div(luma)).min(2)), isCloth);
   }
-  if (o.face) base = mix(base, base.mul(texture(o.face, attribute('uv1', 'vec2')).rgb), isFace);
+  if (o.face) base = mix(base, base.mul(texture(o.face, attribute('uv1', 'vec2')).rgb).mul(vec3(0.89, 0.84, 0.79)), isFace);
   base = mix(base, base.mul(skinTint), isSkin);
   base = mix(base, base.mul(1.25).add(vec3(0.016, 0.014, 0.011)), wear.mul(0.55));
   base = base.mul(foldH.oneMinus().mul(foldK).mul(0.1).oneMinus());
@@ -194,6 +194,17 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
   m.sheenNode = sheenCol.mul(tab('sheen')).mul(rain.mul(0.7).oneMinus());
   m.sheenRoughnessNode = mix(float(0.5), float(0.75), isSkin);
   m.emissiveNode = glowColor.mul(glow).mul(isGlow).mul(8).add(vc.rgb.mul(isGlow).mul(NEON.mul(FLARE - SHINE).add(SHINE))).add(LIT).mul(here);
+  if (o.face) {
+    // Reflection of a high window and small warm counter-light on the cornea.
+    // These move across the eye with its normal and are covered by the lids.
+    const eye: any = smoothstep(5.5, 5.9, matF).mul(smoothstep(6.5, 6.1, matF));
+    const glint = (x: number, y: number, w: number, h: number) => {
+      const p: any = Nf.xy.sub(vec2(x, y)).div(vec2(w, h));
+      return smoothstep(1, 0.12, dot(p, p));
+    };
+    const sky = glint(-0.184, 0.188, 0.095, 0.071), warm = glint(0.224, 0.09, 0.042, 0.036);
+    m.emissiveNode = (m.emissiveNode as any).add(vec3(1.6, 1.7, 1.8).mul(sky).add(vec3(0.72, 0.45, 0.21).mul(warm)).mul(eye).mul(here));
+  }
   void vec2; void vec3;
   return { material: m, uniforms: { wet, glow, glowColor, age, skinWet, hairBody } as unknown as HeroUniforms };
 }

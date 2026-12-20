@@ -74,17 +74,20 @@ function sculpt(p: BodyParams, ex: number, ey: number, ez: number, R: number, yM
   return (x: number, y: number, z: number): number => {
     const ax = Math.abs(x);
     let d = ell(x, y, z, 0, 0.076, -0.006, 0.079, 0.088, 0.0985);                                   // cranium
-    d = smin(d, ell(x, y, z, 0, 0.026, 0.03, 0.059 + 0.004 * fat, 0.058, 0.066), 0.024);                 // mid face
-    d = smin(d, ell(x, y, z, 0, -0.03, 0.036, (0.039 + 0.004 * Math.max(0, fat)) * jw, 0.04, 0.054), 0.02);                      // jaw
-    d = smin(d, sph(x, y, z, 0, -0.05 - 0.004 * F.chin, 0.073 + 0.004 * F.chin, 0.0175 + 0.002 * F.chin), 0.018); // chin
-    d = smin(d, sph(ax, y, z, 0.037 * jw, -0.031, 0.008, 0.0095), 0.016);                               // jaw angle
-    const nk = 0.0555 - 0.006 * p.sex + 0.004 * p.build + 0.003 * p.muscle;
+    d = smin(d, ell(x, y, z, 0, 0.025, 0.03, 0.064 + 0.003 * fat, 0.06, 0.063), 0.026);
+    // The mandible runs downhill from the ear. Its front is a broad mental
+    // eminence with two corners, its back a much narrower angle under the masseter.
+    const mandible = y + 0.32 * (z - 0.032);
+    d = smin(d, ell(x, mandible, z, 0, -0.018, 0.032, (0.051 + 0.004 * fat) * jw, 0.039, 0.058), 0.021);
+    d = smin(d, ell(x, y, z, 0, -0.043 - 0.0028 * F.chin, 0.061 + 0.002 * F.chin, 0.028 * jw, 0.0215 + 0.0016 * F.chin, 0.029), 0.018);
+    d = smin(d, ell(ax, y, z, 0.043 * jw, -0.01, 0.008, 0.012, 0.028, 0.026), 0.016);
+    const nk = 0.049 - 0.006 * p.sex + 0.004 * p.build + 0.003 * p.muscle;
     d = smin(d, cone(x, y, z, 0, -0.24, -0.036, 0, -0.022, -0.018, nk + 0.004, nk - 0.002), 0.022);             // neck
     d = smin(d, sph(x, y, z, 0, -0.092, 0.026, 0.006 + 0.007 * sexM), 0.016);                         // larynx
     // the cheekbone: its front under the eye's outer half, and the arch that runs back from it to the ear, where a face is widest
-    d = smin(d, sph(ax, y, z, 0.041 + 0.002 * F.cheek, 0.03, 0.057, 0.0165 + 0.0025 * F.cheek), 0.02);
-    d = smin(d, cone(ax, y, z, 0.047, 0.033, 0.05, 0.0605, 0.037, 0.01, 0.0085 + 0.001 * F.cheek, 0.0075), 0.014);
-    d = smin(d, sph(ax, y, z, 0.032, -0.012 - 0.008 * old, 0.051, 0.0115 + 0.009 * Math.max(-0.6, fat) + 0.0035 * old), 0.022); // cheek, jowl
+    d = smin(d, ell(ax, y, z, 0.038 + 0.002 * F.cheek, 0.026, 0.055, 0.02, 0.023, 0.021 + 0.002 * F.cheek), 0.018);
+    d = smin(d, cone(ax, y, z, 0.047, 0.029, 0.042, 0.059, 0.035, 0.009, 0.01 + 0.001 * F.cheek, 0.009), 0.02);
+    d = smin(d, ell(ax, y, z, 0.031, 0.001 - 0.011 * old, 0.049, 0.022 + 0.005 * fat, 0.036 + 0.003 * old, 0.025 + 0.004 * fat), 0.024);
     d = smin(d, cone(ax, y, z, 0.006, 0.0755, 0.083 - 0.003 * p.sex, 0.047, 0.0725, 0.068, 0.0125 + 0.0025 * F.brow - 0.002 * p.sex, 0.011 + 0.002 * F.brow), 0.014); // brow ridge
     d = smin(d, ell(x, y, z, 0, yM + 0.002, 0.066, 0.033, 0.03, 0.031), 0.02);                            // muzzle
     // eye sockets, then the lids as a shell on the eyeball
@@ -92,10 +95,10 @@ function sculpt(p: BodyParams, ex: number, ey: number, ez: number, R: number, yM
     d = smin(d, sph(ax, y, z, ex, ey, ez, R + 0.0013), 0.005);
     d = smin(d, sph(ax, y, z, ex, ey - 0.012 - 0.002 * old, ez + 0.006, 0.006 + 0.004 * old), 0.012); // under-eye
     // nose
-    d = smin(d, cone(x, y, z, 0, 0.062, 0.083 + 0.004 * F.noseBridge, 0, 0.021 - 0.004 * nl, 0.103 + 0.004 * nl + 0.003 * F.noseBridge, 0.0052, 0.0068), 0.01);
-    d = smin(d, sph(x, y, z, 0, 0.0135 - 0.005 * nl, 0.1078 + 0.005 * nl, 0.009), 0.008);
-    d = smin(d, sph(ax, y, z, 0.0122 + 0.0028 * F.noseWidth, 0.01 - 0.004 * nl, 0.0985, 0.007), 0.006);
-    d = smax(d, -sph(ax, y, z, 0.007 + 0.001 * F.noseWidth, 0.0025 - 0.004 * nl, 0.1035, 0.0038), 0.003); // nostril
+    d = smin(d, cone(x, y, z, 0, 0.064, 0.085 + 0.003 * F.noseBridge, 0, 0.021 - 0.0035 * nl, 0.100 + 0.003 * nl + 0.002 * F.noseBridge, 0.006, 0.0085), 0.014);
+    d = smin(d, ell(x, y, z, 0, 0.014 - 0.003 * nl, 0.1028 + 0.004 * nl, 0.0095, 0.0105, 0.0115), 0.009);
+    d = smin(d, ell(ax, y, z, 0.0117 + 0.0023 * F.noseWidth, 0.01 - 0.003 * nl, 0.096, 0.0065, 0.0069, 0.0086), 0.0085);
+    d = smax(d, -sph(ax, y, z, 0.007 + 0.001 * F.noseWidth, 0.0025 - 0.003 * nl, 0.1035, 0.0037), 0.004);
     // lips
     d = smin(d, ell(x, y, z, 0, yM + 0.0046 * lipT, zL - 0.0085, mw * 0.95, 0.0046 * lipT, 0.0085), 0.005);
     d = smin(d, ell(x, y, z, 0, yM - 0.0058 * lipT, zL - 0.0105, mw * 0.82, 0.0058 * lipT, 0.009), 0.005);
@@ -106,9 +109,9 @@ function sculpt(p: BodyParams, ex: number, ey: number, ez: number, R: number, yM
     if (front > 0) {
       let m = 0;
       // the hollow under the cheekbone, running down toward the corner of the mouth: deep on a lean face
-      m += (0.0011 + 0.0021 * lean) * gauss((ax - 0.05 + 0.45 * (y + 0.004)) / 0.013, (y + 0.004) / 0.02, (z - 0.05) / 0.03);
+      m += (0.0005 + 0.0011 * lean) * gauss((ax - 0.05 + 0.45 * (y + 0.004)) / 0.016, (y + 0.004) / 0.022, (z - 0.05) / 0.03);
       // the cheekbone's own edge over it
-      m -= 0.001 * (0.6 + 0.4 * F.cheek) * gauss((ax - 0.05) / 0.013, (y - 0.033) / 0.008, (z - 0.05) / 0.022);
+      m -= 0.0006 * (0.6 + 0.4 * F.cheek) * gauss((ax - 0.05) / 0.017, (y - 0.033) / 0.012, (z - 0.05) / 0.022);
       // the temple
       m += 0.0016 * gauss((ax - 0.067) / 0.011, (y - 0.066) / 0.016, (z - 0.036) / 0.024);
       // the groove between the lower lip and the chin
@@ -169,8 +172,8 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
   };
 
   // ---- columns: dense on the face, sparse behind
-  const nu = Math.max(24, Math.round(72 * q / 2) * 2);
-  const thetaOf = (j: number) => { const t = (2 * j) / nu - 1; return Math.PI * (0.42 * t + 0.58 * t * t * t); };
+  const nu = Math.max(24, Math.round((q >= 0.6 ? 86 : 72) * q / 2) * 2);
+  const thetaOf = (j: number) => { const t = (2 * j) / nu - 1; return Math.PI * (0.365 * t + 0.635 * t * t * t); };
   const nearest = (theta: number) => { let b = 0, bd = 9; for (let j = 0; j <= nu; j++) { const d = Math.abs(thetaOf(j) - theta); if (d < bd) { bd = d; b = j; } } return b; };
   // eye and mouth corners fall on columns
   const rEye = Math.hypot(ex, ez + R - ZC), thE = Math.atan2(ex, ez + R - ZC), aE = (0.0138 * (1 + 0.1 * F.eyeSize)) / rEye;
@@ -181,7 +184,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
   if (jM - nu / 2 < 2) jM = nu / 2 + 2;
   const mwCol = Math.sin(thetaOf(jM)) * (zL - 0.012 - ZC) / Math.cos(thetaOf(jM)); // the half width the grid really has
   const young = ss(22, 12, p.age);
-  const hU = 0.0053 * (1 + 0.22 * F.eyeSize + 0.12 * young) * (1 - 0.2 * old), hL = 0.0046 * (1 + 0.12 * F.eyeSize + 0.06 * young), bandU = 0.017, bandL = 0.012;
+  const hU = 0.0061 * (1 + 0.18 * F.eyeSize + 0.06 * young) * (1 - 0.16 * old), hL = 0.0049 * (1 + 0.08 * F.eyeSize), bandU = 0.017, bandL = 0.012;
   /** Eye opening at a column: 0..1 across the eye, or -1 outside it. */
   const eyeT = (j: number) => { const jj = j > nu / 2 ? j : nu - j; return jj > jIn && jj < jOut ? (thetaOf(jj) - thIn) / (thOut - thIn) : -1; };
   const lidU = (t: number) => hU * Math.pow(Math.sin(Math.PI * Math.pow(t, 0.85)), 0.8);
@@ -228,7 +231,21 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
           void above;
         }
       }
+      // A shallow Cupid's bow on the seam, carried by both lips.
+      if (Math.abs(Y - yM) < 0.014 && Math.abs(theta) < 0.32) {
+        const u = Math.abs(theta) / 0.25;
+        Y += (0.0016 * Math.exp(-Math.pow((u - 0.35) / 0.24, 2)) - 0.0005 * Math.cos(4 * u)) *
+          ss(1.19, 0.84, u) * ss(0.014, 0, Math.abs(Y - yM));
+      }
       cast(theta, Y, P);
+      // Blended skinning moves points along chords. Where a point follows
+      // only part of the lid's arc, roll the fold out over the cornea so a
+      // full blink never leaves the pupil shining through the skin.
+      if (lid > 0) {
+        const dx = Math.abs(P.x) - ex, dy = P.y - ey;
+        const fold = 4 * lid * (1 - lid), clearance = R + 0.0018 + fold * 0.00165;
+        P.z = Math.max(P.z, ez + Math.sqrt(Math.max(0, clearance * clearance - dx * dx - dy * dy)));
+      }
       const x = P.x, y = P.y, z = P.z;
       weights(x, y, z, i, j, lid, sk);
       // colour: lips by the sculpt's own lip shapes; a touch of blood in cheeks, nose and ears
@@ -313,14 +330,14 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
   // ---- eyeballs: the pole looks forward; rings set pupil, iris, the dark ring round it and the white
   for (const sd of ['L', 'R'] as const) {
     const m0 = g.mark(), bone = id['eye' + sd], c = rig.restPos[bone], rr = R * hk;
-    const rings = [0, 0.1, 0.2, 0.23, 0.31, 0.42, 0.5, 0.535, 0.6, 0.8, 1.1, 1.5, 2.0], nuE = Math.max(10, Math.round(18 * q));
+    const rings = [0, 0.09, 0.159, 0.183, 0.26, 0.35, 0.43, 0.47, 0.501, 0.555, 0.74, 1.04, 1.5, 2.0], nuE = Math.max(10, Math.round(20 * q));
     const iris = [0.11 + 0.06 * (1 - p.skin), 0.05 + 0.04 * (1 - p.skin), 0.025];
     const ringCol = (a: number, k: number): number[] => {
-      if (a <= 0.2) return [0.003, 0.003, 0.004, 1];
+      if (a <= 0.16) return [0.001, 0.001, 0.002, 1];
       // a brown eye at night is nearly black, with a little colour toward its rim
-      if (a <= 0.5) { const t = (a - 0.2) / 0.3, s = 0.75 + 0.5 * ((k * 7919) % 5) / 5; return [iris[0] * (0.12 + 0.5 * t) * s, iris[1] * (0.12 + 0.5 * t) * s, iris[2] * (0.2 + 0.5 * t), 1]; }
-      if (a <= 0.54) return [0.03, 0.02, 0.016, 1];
-      const t = ss(0.6, 2, a); return [0.34 - 0.12 * t, 0.32 - 0.15 * t, 0.3 - 0.15 * t, 1];
+      if (a <= 0.43) { const t = (a - 0.18) / 0.25, s = 0.68 + 0.7 * ((k * 7919) % 5) / 5; return [iris[0] * (0.4 + 0.42 * t) * s, iris[1] * (0.32 + 0.38 * t) * s, iris[2] * (0.32 + 0.58 * t), 1]; }
+      if (a <= 0.51) return [0.013, 0.007, 0.006, 1];
+      const t = ss(0.56, 1.5, a); return [0.285 - 0.085 * t, 0.26 - 0.15 * t, 0.24 - 0.14 * t, 1];
     };
     sk.one(bone);
     const b0 = g.verts;
@@ -328,7 +345,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
       for (let k = 0; k <= nuE; k++) {
         const ph = (k / nuE) * Math.PI * 2, bulge = 1 + 0.045 * ss(0.56, 0.3, a); // the cornea stands proud of the ball
         P.set(Math.sin(a) * Math.cos(ph) * rr * bulge, Math.sin(a) * Math.sin(ph) * rr * bulge, Math.cos(a) * rr * bulge).add(c);
-        g.vert(P, sk, 0, 0, MAT.eye, ringCol(a, k)); lipSide.push(0); lidW.push(0);
+        g.vert(P, sk, 0, 0, MAT.eye, ringCol(a, k), Math.sin(a) * Math.cos(ph), Math.sin(a) * Math.sin(ph)); lipSide.push(0); lidW.push(0);
       }
     });
     for (let i = 0; i < rings.length - 1; i++) for (let k = 0; k < nuE; k++) { const a = b0 + i * (nuE + 1) + k; g.quad(a, a + nuE + 1, a + nuE + 2, a + 1); }
@@ -515,7 +532,8 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
         const want = o.lift0 + o.lift1 * ((k + 1) / o.nseg), dd = Math.min(sdf(pt.x, pt.y, pt.z), ell(Math.abs(pt.x), pt.y, pt.z, 0.083, 0.039, -0.014, 0.011, 0.034, 0.02));
         grad(pt.x, pt.y, pt.z, n);
         // out of the head always; back down onto it while the lock is still lying on the scalp
-        pt.addScaledVector(n, dd < want ? want - dd : (want - dd) * 0.75 * (1 - gk));
+        pt.addScaledVector(n, dd < want ? Math.min(0.009, want - dd) : (want - dd) * 0.75 * (1 - gk));
+        if (style !== 'long') pt.x = clamp(pt.x, -0.089, 0.089);
       }
       cardNo++;
       const b0 = g.verts, w = na + 1, tone = o.shade;
@@ -523,7 +541,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
         const t = k / o.nseg;
         tk.subVectors(pts[Math.min(o.nseg, k + 1)], pts[Math.max(0, k - 1)]).normalize();
         side.crossVectors(tk, nrm[k]).normalize();
-        const wk = o.width * (0.8 + 0.35 * t);
+        const wk = o.width * (0.87 + 0.1 * t) * (1 - 0.55 * ss(0.62, 1, t));
         for (let a = 0; a <= na; a++) {
           const x = a / na - 0.5;
           pk.copy(pts[k]).addScaledVector(side, x * wk).addScaledVector(nrm[k], (0.25 - x * x) * wk * 0.5);
@@ -561,7 +579,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
             flow: (pt, out) => { out.set(0.25 * Math.sign(pt.x) * ss(0.02, 0.06, Math.abs(pt.x)), -1, 0.55); } });
           else lock(theta, Y, { len: (py0 + 0.07 + 0.02 * r()) * 1.02 + 0.03 * ss(0.12, 0.17, py0), width, nseg: q >= 0.9 ? 7 : 5, grav: 0.8, lift0: 0.0025, lift1: 0.006 + 0.004 * r(), shade,
             flow: (pt, out) => { const top = ss(0.13, 0.17, pt.y); out.set(Math.sign(pt.x || sgn) * (0.9 * top + 0.08), -1, -0.12 * top); } });
-        } else if (old) {
+        } else if (old || (p.age > 43 && !p.sex)) {
           // combed straight back, what is left of it
           // thin on top, still a fringe of it round the sides and the back
           const top = ss(0.25, 0.6, s) * ss(2.3, 1.2, a);
