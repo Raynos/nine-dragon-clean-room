@@ -37,6 +37,8 @@ export interface Live {
   aspect: number;
   /** the scene's floor in the world: the origin's, going along with a car */
   base: P3 & { yaw: number };
+  /** Rise per world metre under an upright lens or actor on a moving deck. */
+  grade?: { x: number; z: number };
   /** where the player's character is, when the scene does not move them */
   hero: { pos: P3; facing: number; vel: P3 };
   /** the ground's height under a point near it */
@@ -169,7 +171,9 @@ export class Score {
   // ---------------------------------------------------------------- the actors
   private world(p: P3, live: Live): P3 {
     const { base } = live, s = Math.sin(base.yaw), c = Math.cos(base.yaw);
-    return { x: base.x + p.x * c + p.z * s, y: base.y + p.y, z: base.z - p.x * s + p.z * c };
+    const dx = p.x * c + p.z * s, dz = -p.x * s + p.z * c;
+    const rise = live.grade ? dx * live.grade.x + dz * live.grade.z : 0;
+    return { x: base.x + dx, y: base.y + p.y + rise, z: base.z + dz };
   }
   private stand(who: string, t: number, live: Live): { pos: P3; v: number } {
     const w = this.ways.get(who);
@@ -209,7 +213,7 @@ export class Score {
     // along the ground it walks on, up a stair too
     const on2 = v > 0 ? this.stand(who, t + 0.05, live).pos : pos;
     return {
-      on: this.data.aboard ? live.base : undefined,
+      on: this.data.aboard ? { ...live.base, y: pos.y } : undefined,
       pos, facing, vel: { x: (on2.x - pos.x) / 0.05, y: (on2.y - pos.y) / 0.05, z: (on2.z - pos.z) / 0.05 },
       lookAt: on(look?.at), gaze: on(look?.eyes === undefined ? look?.at : look.eyes),
       action: act && (act.for === undefined || t < act.t + act.for) ? { name: act.name, t: t - act.t, for: act.for } : null,

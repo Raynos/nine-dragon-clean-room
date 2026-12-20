@@ -17,6 +17,7 @@ import type { Shelf, TakeKey } from '../audio/voices/shelf';
 import { G_PLATFORM, G_WORLD, type Physics } from '../core/physics';
 import { clamp, hashStr } from '../core/rng';
 import { drawn, type Rides } from '../core/rides';
+import { deckSlope } from './deck';
 import { findOpenGround } from '../core/safe-ground';
 import { M } from '../metrics';
 import type { P3, SceneData, SceneKind, Shot } from './data';
@@ -160,8 +161,12 @@ export class ScenePlayer {
     return null;
   }
   private start(data: SceneData): Run {
-    const { base, floor } = this.place(data), s = Math.sin(base.yaw), c = Math.cos(base.yaw);
-    const ground = (p: P3) => floor({ x: base.x + p.x * c + p.z * s, y: base.y + p.y, z: base.z - p.x * s + p.z * c }) - base.y;
+    const { base, floor, grade } = this.place(data), s = Math.sin(base.yaw), c = Math.cos(base.yaw);
+    const ground = (p: P3) => {
+      const dx = p.x * c + p.z * s, dz = -p.x * s + p.z * c;
+      const deck = base.y + (grade ? dx * grade.x + dz * grade.z : 0);
+      return floor({ x: base.x + dx, y: deck + p.y, z: base.z + dz }) - deck;
+    };
     const run = new Run(new Score(onGround(data, ground), { take: (l) => this.take(l), length: lengthOf, words: wordsOf }));
     for (const l of run.score.lines) { const id = l.key.slice(0, l.key.lastIndexOf('.')) as LineId; this.plays[id] = (this.plays[id] ?? 0) + 1; }
     for (const s of data.sets ?? []) {
@@ -270,15 +275,18 @@ export class ScenePlayer {
 
   // ---------------------------------------------------------------- the hero
   /** the scene's floor in the world, now */
-  private place(data: SceneData, k?: number): { base: Live['base']; floor(p: P3): number } {
+  private place(data: SceneData, k?: number): { base: Live['base']; grade?: Live['grade']; floor(p: P3): number } {
     const { rides, phys } = this.w, { origin, aboard } = data, o = origin ?? { x: 0, y: 0, z: 0 };
     let base = { x: o.x, y: o.y, z: o.z, yaw: origin?.yaw ?? 0 };
+    let grade: Live['grade'];
     if (aboard) {
       const car = rides.get(aboard.ride).cars[aboard.car];
+      grade = deckSlope(car, k);
       const c = k === undefined ? car.pose : drawn(car, k), s = Math.sin(c.yaw), cos = Math.cos(c.yaw);
-      base = { x: c.x + o.x * cos + o.z * s, y: c.y + o.y, z: c.z - o.x * s + o.z * cos, yaw: base.yaw + c.yaw };
+      const dx = o.x * cos + o.z * s, dz = -o.x * s + o.z * cos;
+      base = { x: c.x + dx, y: c.y + o.y + grade.x * dx + grade.z * dz, z: c.z + dz, yaw: base.yaw + c.yaw };
     }
-    return { base, floor: (p) => floorUnder(phys, p, data.climbs) };
+    return { base, grade, floor: (p) => floorUnder(phys, p, data.climbs) };
   }
   private live(run: Run, k?: number): Live {
     const { hero } = this.w;
@@ -356,7 +364,7 @@ export class ScenePlayer {
     const run = this.main;
     if (!run || !this.framed) return null;
     const t = this.drawn(run, k), i = run.score.shotAt(t);
-    return { i, shot: run.score.shot(i, this.aspect) as unknown as Shot, centre: run.score.lens(t, this.live(run)).centre };
+    return { i, shot: run.score.shot(i, this.aspect) as unknown as Shot, centre: run.score.lens(t, this.live(run, k)).centre };
   }
   private lean(run: Run, play: Pose, dt: number): Pose {
     const l = run.score.lean(run.t, this.live(run)), { cam, hero } = this.w;
