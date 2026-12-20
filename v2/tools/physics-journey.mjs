@@ -10,6 +10,10 @@ const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODUL
 const seconds = Number(process.env.PHYSICS_SECONDS || 1800);
 if (!Number.isFinite(seconds) || seconds <= 0) throw Error('PHYSICS_SECONDS must be a positive duration');
 const phone = process.env.PHYSICS_PHONE === '1';
+const audio = process.env.PHYSICS_AUDIO === '1';
+const viewport = phone
+  ? (process.env.PHYSICS_LANDSCAPE === '1' ? { width: 874, height: 402 } : { width: 402, height: 874 })
+  : { width: 1440, height: 900 };
 mkdirSync(out, { recursive: true });
 const frames = join(out, 'frames.jsonl'), ticks = join(out, 'ticks.jsonl');
 writeFileSync(frames, '');
@@ -23,6 +27,7 @@ function audit(opposite) {
   const t = window.__physicsJourney = { frames: [], steps: [], jams: [], detours: [], key: '', when: 0, over: false };
   const groups = n => ((0xffff << 16) | n) >>> 0;
   const street = groups(1), platform = groups(16), enemy = groups(4);
+  const veil = groups(32), shell = groups(64);
   const identity = { x: 0, y: 0, z: 0, w: 1 };
   const body = new hero.cap.collider.shape.constructor(hero.cap.halfH, hero.cap.radius - .04);
   const eyeBall = phys.ball(.045), center = { x: 0, y: 0, z: 0 };
@@ -44,11 +49,11 @@ function audit(opposite) {
     }
     return 1;
   }
-  let camera = null, lastFrame = performance.now(), jam = null, phase = '';
+  let camera = null, lens = null, lastFrame = performance.now(), jam = null, phase = '';
   const lastBody = { ...hero.pos, time: g.time, slow: false };
   const aim = play.eye.bind(play), after = play.after.bind(play);
   const fmt = (v, n = 3) => +v.toFixed(n);
-  play.eye = (...args) => { const lens = aim(...args); camera = lens.eye; return lens; };
+  play.eye = (...args) => { lens = aim(...args); camera = lens.eye; return lens; };
   play.after = dt => {
     after(dt);
     if (!camera) return;
@@ -67,10 +72,16 @@ function audit(opposite) {
     const slow = moving && (elapsed > 0 ? Math.hypot(p.x - lastBody.x, p.y - lastBody.y, p.z - lastBody.z) < .18 * elapsed : lastBody.slow);
     if (slow && !jam) jam = { t: g.time, at: { ...p }, step: t.key };
     if (!slow && jam) { if (g.time - jam.t >= .2) t.jams.push({ ...jam, until: g.time }); jam = null; }
+    // Renderer counters are valid here, just after the production draw.
+    // Preserve the first 24 columns for earlier physics reports.
+    const { render } = w.renderer.info;
+    const stops = +!!hit(camera, eyeBall, veil) | (+!!hit(camera, eyeBall, shell) << 1);
     t.frames.push([fmt(g.time), fmt(now, 1), fmt(now - lastFrame, 1), fmt(p.x), fmt(p.y), fmt(p.z),
       fmt(camera.x), fmt(camera.y), fmt(camera.z), bodies, +staticEye, train, +g.framed, +g.riding,
       +hero.grounded, +play.paused, +g.fight.fighting, +!!g.box, +moving, +slow, hero.st,
-      +g.fight.frozen, g.fight.fighter.act?.move.id ?? '', fmt(Math.hypot(hero.push.x, hero.push.z))]);
+      +g.fight.frozen, g.fight.fighter.act?.move.id ?? '', fmt(Math.hypot(hero.push.x, hero.push.z)),
+      render.drawCalls, render.triangles, fmt(lens.look.yaw), fmt(lens.look.pitch), +lens.heroShown,
+      g.street, stops, w.renderer.domElement.width, w.renderer.domElement.height]);
     Object.assign(lastBody, p, { time: g.time, slow });
     lastFrame = now;
   };
@@ -149,13 +160,28 @@ function audit(opposite) {
 const url = new URL(base);
 for (const [key, value] of Object.entries({ city: '1', stack: '1', dev: '0', bot: '1', go: '1', tier: phone ? 'phone' : 'desktop' })) url.searchParams.set(key, value);
 if (phone) { url.searchParams.set('touch', '1'); url.searchParams.set('gl', '1'); }
-const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--enable-unsafe-webgpu', '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding'] });
+const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--enable-unsafe-webgpu', ...(audio ? ['--autoplay-policy=no-user-gesture-required'] : []), '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding'] });
 const errors = [];
 try {
-  const page = await browser.newPage({ viewport: phone ? { width: 402, height: 874 } : { width: 1280, height: 720 }, hasTouch: phone });
+  const page = await browser.newPage({ viewport, hasTouch: phone, deviceScaleFactor: 1 });
   page.on('pageerror', e => errors.push(e.stack || String(e)));
   await page.goto(url.href, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.waitForFunction(() => window.__city?.play?.bot && window.__city.play.game.time > .1, null, { timeout: 90000 });
+  const environment = await page.evaluate(async enable => {
+    const w = window.__city, sound = w.sound.audio;
+    if (enable) {
+      sound.setMuted(false);
+      await sound.unlock();
+      if (!sound.unlocked) throw Error('Audio failed to unlock');
+    }
+    return { backend: w.renderer.backend.isWebGLBackend ? 'WebGL2' : 'WebGPU',
+      entry: document.querySelector('script[type="module"][src]')?.src,
+      audioState: sound.stats().state, timeToPilot: performance.now() };
+  }, audio);
+  writeFileSync(join(out, 'environment.json'), JSON.stringify({
+    ...environment, url: url.href, window: viewport, browser: browser.version(), audio, phone,
+    choice: process.env.PHYSICS_OTHER === '1' ? 'alternate' : 'default',
+  }, null, 2));
   await page.evaluate(audit, process.env.PHYSICS_OTHER === '1');
   let key = '', last = -100;
   for (;;) {
@@ -164,8 +190,12 @@ try {
       const w = window.__city, g = w.play.game, t = window.__physicsJourney;
       return { frames: t.frames.splice(0), elapsed: (performance.now() - t.begin) / 1000, played: g.time - t.firstTick,
         key: t.key, over: t.over, down: g.downs, pos: { ...g.hero.pos }, street: g.street,
+        audio: w.sound.audio.stats(), heap: performance.memory?.usedJSHeapSize,
+        textures: w.renderer.info.memory?.textures, geometry: w.renderer.info.memory?.geometries,
         paused: w.play.paused, rescue: g.rescue.last, jams: t.jams.length, lost: w.play.bot.lost.length };
     });
+    if (audio && sample.audio.state !== 'running' && !sample.paused)
+      errors.push('Audio ' + sample.audio.state + ' during ' + sample.key);
     if (sample.frames.length) appendFileSync(frames, sample.frames.map(row => JSON.stringify(row)).join('\n') + '\n');
     delete sample.frames;
     appendFileSync(ticks, JSON.stringify(sample) + '\n');

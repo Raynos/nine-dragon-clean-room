@@ -27,16 +27,23 @@ pnpm exec vite build --config v2/vite.config.ts --bypass-lock --outDir /tmp/nd-p
 pnpm exec vite preview --config v2/vite.config.ts --bypass-lock --outDir /tmp/nd-physics-production --host 127.0.0.1 --port 47863 --strictPort
 ```
 
-In another shell, use a Playwright installation with Chrome. Set `PLAYWRIGHT_MODULE` to the installation path when Playwright is outside the repository. Use an empty output directory per run. Set `PHYSICS_OTHER=1` to drive the opposite choices or `PHYSICS_PHONE=1` for the phone-tier WebGL2 renderer.
+In another shell, use a Playwright installation with Chrome. Set `PLAYWRIGHT_MODULE` to the installation path when Playwright is outside the repository. Use an empty output directory per run. The default new run uses 1440×900. Set `PHYSICS_OTHER=1` to drive the opposite choices. Set `PHYSICS_AUDIO=1` to unlock the mixer and report any suspension during play. The phone switch selects the 402×874 WebGL2 touch layout on this computer. Add `PHYSICS_LANDSCAPE=1` for 874×402. The driver exercises the controller in both runs. Touch gestures and phone hardware need separate checks.
 
 ```bash
-node v2/tools/physics-journey.mjs http://127.0.0.1:47863/ /tmp/nd-physics-route
+PHYSICS_AUDIO=1 node v2/tools/physics-journey.mjs http://127.0.0.1:47863/ /tmp/nd-physics-route
+PHYSICS_AUDIO=1 PHYSICS_PHONE=1 PHYSICS_OTHER=1 node v2/tools/physics-journey.mjs \
+  http://127.0.0.1:47863/ /tmp/nd-physics-phone
+node v2/tools/physics-journey-report.mjs /tmp/nd-physics-phone > /tmp/nd-physics-phone.json
 node v2/tools/physics-journey-report.mjs /tmp/nd-physics-route > /tmp/nd-physics-report.json
 pnpm v2:test tests/stack-rail-art.test.ts tests/chapter/broadcast-lens.test.ts \
   tests/physics.test.ts tests/never-stuck.test.ts --maxWorkers=1
 ```
 
 ## Reading the evidence
+
+- New captures record the browser, backend, viewport, bundle and choices in `environment.json`. The report breaks down render callback intervals, draw calls, submitted triangles and buffer size by district and activity. The most expensive frames include the eye and feet for inspection. The phone target requires **both** fewer than 250 draws and fewer than one million triangles per frame. The two failure counts overlap. Callback intervals include the diagnostic probes and are distinct from display timing and GPU time.
+- Sound, heap size and live geometry and texture counts are sampled with each progress update. A running audio context with active voices checks playback scheduling. Listen for poor mix, missing endings and false mouth movements on a separate pass. The heap is an approximate browser counter and excludes graphics memory.
+- The lens check separately flags cloth and shutter volumes and fixed camera stops. A hidden Courier counts only while the driver is trying to walk on level ground outside combat, dialogue, films and rides.
 
 - Each rendered frame records the feet, the selected lens, action state and physics queries. The body check narrows the Courier’s actual capsule by 4 cm and lifts it by 6 cm, matching the safe-ground clearance test. Fixed world, moving platforms and foe capsules have independent counts. These are collider contacts. The test samples the player’s capsule and the selected lens, while authored meshes, cloth and the residents’ visual poses need visual inspection.
 - The selected lens is probed after the train art has updated. A 4.5 cm lens probe reports static solids, ordinary platform solids, train walls or partitions culled in that car’s draw call, and the cabin bench movement envelopes separately. The platform query uses the physics pose while the picture interpolates the moving cars. Contact at a cut-away collider and an opaque wall in the rendered frame are distinct observations.
