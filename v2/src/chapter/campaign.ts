@@ -59,6 +59,11 @@ export const CARBON: ChapterLine[] = ['fong.after','you.count','fong.paper','lin
 export const SIGHT: ChapterLine[] = ['you.fins','hawk.table','you.window-seat','hawk.agree','you.counted','hawk.dumplings','ling.move'];
 export const WIRE: ChapterLine[] = ['you.who','hawk.ma','ling.name','hawk.client','you.wrong','hawk.coat','you.blue','hawk.chose'];
 
+export const ORDER: ChapterLine[] = [
+  'ma.cuff','ling.seal','you.weight','ma.pass','ma.ride','you.moved','ma.chalk','ling.pier','ma.welds','ling.two-welds',
+  'ma.shear','you.lifts','ma.load','ling.unlock','ma.sign','ma.early','ling.order','visor.silence',
+];
+
 export const MAIN: Quest[] = [{
   id: 'dead-drop', name: 'Dead Drop', district: 'dragon-gate-square', level: 1, main: true, xp: 30, coins: 36,
   steps: [
@@ -140,6 +145,20 @@ export const MAIN: Quest[] = [{
       choose: [{ say: 'you.leave-hawk', then: ['hawk.witness'], flag: 'hawk-spared' },
         { say: 'you.end-hawk', then: ['ling.captured'], flag: 'hawk-finished' }],
     }] }, cast: { ling: vein('wire') }, flag: 'hawk-answered', end: ['ling.below'] },
+  ],
+}, {
+  id: 'the-engineer', name: 'The Engineer', district: 'dragon-vein', level: 6, main: true, after: ['hawk'], xp: 48, coins: 120,
+  steps: [
+    { text: 'Follow Ling down to the yellow gantry', goal: { do: 'go', at: vein('ma'), near: 7.2 },
+      start: ['ling.yard'], cast: { ling: vein('signatory') }, call: { m: 16, say: 'ma.calm' } },
+    { text: 'Confront Chief Engineer Ma', goal: { do: 'talk', to: 'ma', say: [
+      { if: 'hawk-spared', say: ['ling.hawk-live','hawk.signed'], or: ['ling.playback','hawk.ma'] }, 'ma.admit', 'you.his-name', 'ma.shan',
+    ] }, flag: 'ma-confessed' },
+    { text: 'Open the case with Ma', goal: { do: 'scene', at: vein('ma'), id: 'last-tuesday', say: ORDER }, flag: 'charge-fired' },
+    { text: 'Hold Gauge Yard while Ling copies the order', goal: { do: 'activity', id: 'gauge-copy', until: 'gauge-held' },
+      cast: { ling: vein('copier') } },
+    { text: 'Check the copy with Ling', goal: { do: 'talk', to: 'ling', say: ['you.where-ma','ling.cage','ling.west','tenant.gate'] },
+      flag: 'order-copied' },
   ],
 }];
 export const SIDES: Quest[] = [{

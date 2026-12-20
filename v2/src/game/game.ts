@@ -181,7 +181,7 @@ export class Game {
   kept(): GameSave {
     this.save.lifts = this.rides.rides.flatMap((r) => r.spec.stops.filter((st) => st.street && r.reached.has(st.id)).map((st) => st.id));
     this.chapter?.switchPuzzle.keepSpot();
-    const spot = this.chapter?.hawk.checkpoint;
+    const spot = this.chapter?.defense.checkpoint ?? this.chapter?.hawk.checkpoint;
     return spot ? { ...this.save, spot: { on: spot.on, at: { ...spot.at } } } : this.save;
   }
   on(f: (e: GameEvent) => void): void { this.ears.push(f); }
@@ -454,7 +454,7 @@ export class Game {
   }
   private getUp(): void {
     this.downFor = 0;
-    this.fight.revive(this.chapter?.hawk.checkpoint?.at ?? this.wakeAt(this.hero.pos));
+    this.fight.revive(this.chapter?.defense.checkpoint?.at ?? this.chapter?.hawk.checkpoint?.at ?? this.wakeAt(this.hero.pos));
     this.rescue.placed();
     this.emit({ type: 'up' });
   }
@@ -523,6 +523,7 @@ export class Game {
       return this.pickPrompt(c, found);
     }
     this.chapter?.surgery.offer(offer);
+    this.chapter?.defense.offer(offer);
     this.chapter?.hawk.offer(offer);
     this.chapter?.archive.offer(offer);
     this.chapter?.switchPuzzle.offer(offer);

@@ -2,6 +2,7 @@ import type { Chapter } from './chapter';
 import { MHZ, RECEIVERS } from './receiver';
 
 const AFTER: Record<string, string> = {
+  'the-engineer': 'The pier opens under a passing train. Ma signed the order to drop one ring and save the other eight. The first charge fired early. Ling copied the order under fire.',
   'dead-drop': 'Qiao’s signature, a boy in a vacant flat, and a shot through the window. Shan put you under the table. Five years’ rent for the arm that carries the case.',
   'eighteen-down': 'The Visors ordered everyone out. Nine hundred on the first door, six hundred on the next. A bowl of soup still warm.',
   'the-surgeon': 'Fong saved the hand. The carbon sheet in the lining gave the numbers a unit and the homes a deadline. Ling recognised her own address.',

@@ -11,7 +11,7 @@ import type { LineId } from '../audio/voices/lines';
 export type LineRef = QuestLineId | SideLineId | LineId | import('../chapter/dialogue').ChapterLine;
 /** the things a courier can be given to carry */
 export type Item = 'crowbar' | 'lantern' | 'kitten' | 'dumplings' | 'shoes';
-export type SceneId = 'arrival' | 'dont-go-up-there' | 'plumb-line' | 'lift-sticks' | 'the-table' | 'seven-sleeve' | 'carriage-three' | 'the-negative' | 'shutters-down' | 'under-the-scales' | 'the-key-bowl' | 'wet-paint' | 'operating-light' | 'a-sheet-of-carbon' | 'window-seat' | 'on-the-wire';
+export type SceneId = 'arrival' | 'dont-go-up-there' | 'plumb-line' | 'lift-sticks' | 'the-table' | 'seven-sleeve' | 'carriage-three' | 'the-negative' | 'shutters-down' | 'under-the-scales' | 'the-key-bowl' | 'wet-paint' | 'operating-light' | 'a-sheet-of-carbon' | 'window-seat' | 'on-the-wire' | 'last-tuesday';
 export type Move = 'hook' | 'dodge' | 'double jump' | 'sprint' | 'glide' | 'climb' | 'drop' | 'ride';
 
 /** one thing the Courier may answer, and what comes of it */
@@ -33,7 +33,7 @@ export type Goal =
   | { do: 'carry'; to: Where; verb: string }
   /** by that line to that station; walking there is as good */
   /** A physical activity that can be resumed in the world until its outcome is recorded. */
-  | { do: 'activity'; id: 'last-passenger' | 'food-deck' | 'kite' | 'voices-below' | 'empty-shoes' | 'borrowed-heat'; until: string }
+  | { do: 'activity'; id: 'last-passenger' | 'food-deck' | 'kite' | 'voices-below' | 'empty-shoes' | 'borrowed-heat' | 'gauge-copy'; until: string }
   | { do: 'carriage'; at: 'board' | 'fight' | 'cab' }
   | { do: 'ride'; line: 'monorail' | 'throat-lift'; to: string }
   /** throw the hook, anywhere, and land */

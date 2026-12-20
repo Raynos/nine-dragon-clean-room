@@ -183,6 +183,7 @@ export class GameHud {
       ['empty-shoes', g.log.flag('claim-cart') ? 'A lantern cart returned to its owners' : 'A family slipped out through a hidden workshop'],
       ['the-surgeon', 'The weight of every home, in carbon'],
       ['borrowed-heat', g.log.flag('heat-balanced') ? 'The nursery warm and a kettle singing upstairs' : 'A borrowed heater on Warm Row'],
+      ['the-engineer', 'Two welds left on the pier and a signature on the order'],
       ['hawk', g.log.flag('hawk-spared') ? 'The man behind the sight, ready to testify' : 'The last words on Ling’s recording'],
       ['voices-below', g.log.flag('archive-ward') ? 'Two beds under the sisters’ names' : 'A page of the register in every home'],
     ] : SEEN;
@@ -265,7 +266,12 @@ export class GameHud {
     const local = !power && !race?.next ? trip || alarm || reserve || relief || surgical || (trainJob && request) || null : null;
     const work = race?.checkpoint ?? power?.target ?? local?.at ?? job?.at;
     let extra = '';
-    if (power && (!power.target || power.phase === 'defend')) {
+    const raid = g.log.step('the-engineer')?.goal.do === 'activity' && g.chapter?.defense.state;
+    if (raid && (raid.phase === 'fighting' || raid.phase === 'warning') && !g.framed) {
+      const s = raid, lanes = s.incoming.map(i => i.lane).join(' + ');
+      const warning = s.interrupted ? 'Cable hit' : lanes ? 'From the ' + lanes : 'Wave ' + s.wave + '/3';
+      extra = `<small class="errand"><strong>${warning}</strong> Copy ${Math.round(s.copy * 100)}% · Reader ${Math.ceil(s.integrity * 100)}%</small>`;
+    } else if (power && (!power.target || power.phase === 'defend')) {
       const risk = Math.round(100 * Math.max(...power.danger, 0));
       extra = `<small class="errand"><strong>${Math.ceil(power.seconds)} s</strong> ${power.text}${risk > 0 ? ' · Danger ' + risk + '%' : ''}</small>`;
     } else if (work && (trip || surgical || !g.fight.fighting) && !g.box && !g.framed) {

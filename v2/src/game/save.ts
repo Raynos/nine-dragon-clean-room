@@ -5,6 +5,7 @@
 import { MEMORY } from '../chapter/chapter';
 import { readTrolley } from '../chapter/trolley';
 import { readStepsFire } from '../chapter/steps-fire';
+import { readDefense } from '../chapter/defense';
 import { readHeat, readSurge } from '../chapter/heat';
 import { readBattery } from '../chapter/battery';
 import { readArchive } from '../chapter/archive';
@@ -112,6 +113,7 @@ export function read(raw: string | null): Loaded | 'newer' | null {
   save.lifts = strings(s.lifts);
   save.seconds = num(s.seconds, 0, 1e9, 0);
   if (handCity()?.stack && s.contracts) save.contracts = readContracts(s.contracts, save.seconds);
+  if (handCity()?.stack && s.defense) save.defense = readDefense(s.defense);
   if (handCity()?.stack && s.heat) save.heat = readHeat(s.heat);
   if (handCity()?.stack && s.surge) save.surge = readSurge(s.surge, save.seconds);
   if (handCity()?.stack && s.battery) save.battery = readBattery(s.battery, save.seconds);
