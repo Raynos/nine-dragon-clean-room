@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T17:58:35.892840+00:00",
+  "updated": "2026-12-20T18:00:47.306551+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -26733,9 +26733,119 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-silver-rill-canal",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-silverfin-market.rain-slat-display-stand",
+      "name": "rain slat display stand",
+      "pack": "Silverfin Morning Market: fishmonger display",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Taiping Ward",
+        "Rain Works",
+        "Eighteen Steps",
+        "Sky Docks"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-silverfin-market",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-silverfin-market.silver-bream-enamel-trays",
+      "name": "silver bream enamel trays",
+      "pack": "Silverfin Morning Market: fishmonger display",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Taiping Ward",
+        "Rain Works",
+        "Eighteen Steps",
+        "Sky Docks"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-silverfin-market",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-silverfin-market.split-reed-haul-basket",
+      "name": "split reed haul basket",
+      "pack": "Silverfin Morning Market: fishmonger display",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Taiping Ward",
+        "Rain Works",
+        "Eighteen Steps",
+        "Sky Docks"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-silverfin-market",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-silverfin-market.seafoam-crushed-ice-crock",
+      "name": "seafoam crushed ice crock",
+      "pack": "Silverfin Morning Market: fishmonger display",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Taiping Ward",
+        "Rain Works",
+        "Eighteen Steps",
+        "Sky Docks"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-silverfin-market",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-silverfin-market.silverfin-chalk-price-board",
+      "name": "silverfin chalk price board",
+      "pack": "Silverfin Morning Market: fishmonger display",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Taiping Ward",
+        "Rain Works",
+        "Eighteen Steps",
+        "Sky Docks"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-silverfin-market",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Silverfin Morning Market: fishmonger display",
+      "desc": "Five original wet market props ×2 LOD: true slatted stand, two sculpted edible fish in enamel trays, actual woven basket, glazed ice crock and illustrated price board. 68,946→19,078 triangles; all ten deterministic native/Khronos passes; fish contact within 0.31 mm; real slot and basket openings. Static decorative food props.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-silverfin-market",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-silverfin-market-1.webp",
+      "morePreviews": [
+        "previews/ultra-silverfin-market-2.webp"
+      ]
+    },
     {
       "name": "Verdigris Gallery: Dragon Vein canonical tunnel kit",
       "desc": "Five exact pending Dragon Vein level 5–6 catalogue targets now have original near/mid geometry. Ten deterministic GLBs, 67,232→22,560 triangles total; all native and Khronos checks plus 78 actual geometry aperture/solid controls. Standalone tunnel components, no game integration or functional engineering.",
