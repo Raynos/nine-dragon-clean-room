@@ -57,6 +57,8 @@ export class Hero {
   private armedShown: boolean | null = null;
   private rest = idleState();
   private st: HeroState = idleState();
+  /** For the renderer, at the same instant as the current bones. */
+  get grounded(): boolean { return this.st.grounded; }
   private visY = NaN;
   private caps: { cap: Capsule; a: THREE.Bone; b: THREE.Bone; offA?: THREE.Vector3; offB?: THREE.Vector3 }[] = [];
   private frames = new Map<number, Frame>();

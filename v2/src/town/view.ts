@@ -20,7 +20,7 @@ import { cut, dyeOf, type Dye, type RGB } from './clothes';
 import type { Live } from './crowd';
 import { Figures, clipOf } from './figures';
 import { GEAR, LOOP, SEAT, rides, ROUNDS, type Job } from './jobs';
-import { inLight, shadows, type Sunlight } from './light';
+import { inLight, shadows, type Shadows, type Sunlight } from './light';
 import { Lion } from './lion';
 import { LOOKS, like, likest, lookOf, type LookId, type LookSpec } from './looks';
 import { furniture, type Piece } from './props';
@@ -81,13 +81,15 @@ interface Shown { pos: Vec; on?: Figure['on'] | null; facing: number; vel: Vec; 
 interface One { f: Figure; look: LookId; dye: Dye; seed: number; ours: boolean; near: number; far: number }
 const FIGURE = 1.72, STILL: Vec = { x: 0, y: 0, z: 0 };
 /** soft shadows at most: people, and pigeons on the ground */
-const SHADES = 260;
+const SHADES = 320;
 /** farther than this from its lanes a place's drones are not drawn (m) */
 const FLIES = 110;
 const FRAMES: readonly RGB[] = [0x2f6fc0, 0x1f8a5a, 0xc22c22, 0x23232a, 0xe0b030].map((c) => new THREE.Color(c).toArray() as RGB);
 
 export class TownView {
   readonly group = new THREE.Group();
+  /** The playable courier shares the residents' contact-shadow pass. */
+  courier: Hero | null = null;
   /** ms the last body held the frame while it was put together, and the most any did */
   made = 0; slowest = 0;
   /** how many bodies there are, and how many figures and bodies were drawn last */
@@ -106,7 +108,7 @@ export class TownView {
   private readonly shown = new Map<string, Shown>();
   private readonly who = new Map<string, Pick<One, 'look' | 'dye' | 'seed'>>();
   private readonly tall = new Map<string, number>();
-  private readonly shade: THREE.InstancedMesh;
+  private readonly shade: Shadows;
   private readonly bikes = new Bikes();
   private readonly m = new THREE.Matrix4();
   private readonly q = new THREE.Quaternion();
@@ -267,7 +269,8 @@ export class TownView {
     // ---- everybody, where they are now
     for (const f of this.figures.values()) f.begin();
     this.bikes.begin();
-    let n = 0, bodies = 0, figures = 0;
+    this.shade.begin();
+    let n = this.courier ? this.shade.feet(0, this.courier, true) : 0, bodies = 0, figures = 0;
     for (const x of all) {
       const { f, far } = x, s = this.place(f, dt), b = got.get(f.key), look = x.look, kit = this.figures.get(look) ?? this.figures.values().next().value;
       const clip = clipOf({ pace: f.pace, job: f.job, nod: f.action?.name === 'nod' }), riding = rides(f.job), tall = riding ? 1 : x.ours ? 0.97 + 0.06 * hash2(x.seed, 5) : (f.height ?? LOOKS[look as 'child'].height ?? 1.7) / (kit?.tall ?? FIGURE);
@@ -286,6 +289,7 @@ export class TownView {
       }
       this.tall.set(f.key, tall * (kit?.tall ?? FIGURE));
       if (n < SHADES) this.shade.setMatrixAt(n++, this.m.compose(this.p.set(s.pos.x, s.pos.y, s.pos.z), this.q.identity(), this.s.setScalar(tall)));
+      if (b && !riding && far < 13 && b.age > 1) n = this.shade.feet(n, b.hero);
     }
     for (const l of this.lions) if ((l.mesh.visible = gap(l.where, eye) < FAR && this.inSight(l.where, 2.5))) l.draw(dt, yoursAt ?? eye, 0.6);
     for (const k of this.sails) k.userData.time.value += dt;
@@ -298,7 +302,7 @@ export class TownView {
     this.bikes.end();
     const used = new Set(got.values());
     for (const b of [...this.pool, ...this.own.values()]) if (!used.has(b)) this.show(b, false);
-    this.shade.count = n; this.shade.instanceMatrix.needsUpdate = true;
+    this.shade.end(n);
     this.seen.bodies = bodies; this.seen.figures = figures;
   }
 

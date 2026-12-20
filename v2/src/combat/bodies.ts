@@ -5,7 +5,7 @@
 // before. A body reads the fight and keeps nothing the fight does not know, but one thing: somebody killed lies where he
 // fell a little longer than the fight remembers him.
 import * as THREE from 'three/webgpu';
-import { color, smoothstep, uv } from 'three/tsl';
+import { Shadows } from '../town/light';
 import type { Vec } from '../core/hook';
 import { FOES } from '../foes/data';
 import type { Foe } from '../foes/foe';
@@ -222,7 +222,7 @@ export class FoeBodies {
   private readonly lend = new Lending<Foe, FoeBody>(() => this.all);
   private readonly hands = { give: (b: FoeBody, f: Foe): void => b.give(f), free: (b: FoeBody): void => b.free(), lie: (b: FoeBody): void => { b.lain = 0; } };
   private readonly seen = (p: Vec): boolean => this.inSight(p);
-  private readonly shade: THREE.InstancedMesh;
+  private readonly shade: Shadows;
   private readonly m = new THREE.Matrix4();
   private readonly frustum = new THREE.Frustum();
   private readonly ball = new THREE.Sphere();
@@ -232,11 +232,9 @@ export class FoeBodies {
   /** `shared`: the street's shaders, if there is a street: then a foe's body needs none of its own */
   constructor(private readonly scene: THREE.Scene, private readonly camera: THREE.Camera, private readonly tier: 'phone' | 'desktop', private readonly shared: Shared = new Shared()) {
     // a soft shade under each, as the street's people have: a phone gives them no other shadow
-    const soft = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
-    soft.colorNode = color(0x2a2a33); soft.opacityNode = smoothstep(1, 0.2, uv().sub(0.5).length().mul(2)).mul(0.5);
     const most = Object.values(POOL).reduce((a, b) => a + b, 0);
-    this.shade = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.3, 1.3).rotateX(-Math.PI / 2).translate(0, 0.03, 0), soft, most);
-    this.shade.count = 0; this.shade.frustumCulled = false; this.shade.name = 'foe shade';
+    this.shade = new Shadows(3 * most, null);
+    this.shade.name = 'foe shade';
     if (tier === 'phone') this.shade.layers.set(LAYER_SMALL);
     scene.add(this.shade);
     this.ready = this.make();
@@ -296,10 +294,13 @@ export class FoeBodies {
   end(dt: number): void {
     for (const b of this.all) if (b.lain >= 0 && !b.lie(dt)) { this.lend.drop(b); b.free(); }
     let n = 0;
+    this.shade.begin();
     for (const b of this.all) {
       const g = b.hero.group;
-      if (g.visible) this.shade.setMatrixAt(n++, this.m.makeScale(g.scale.x, 1, g.scale.x).setPosition(b.st.pos.x, b.st.pos.y, b.st.pos.z));
+      if (!g.visible || !b.st.grounded) continue;
+      this.shade.setMatrixAt(n++, this.m.makeScale(g.scale.x, 1, g.scale.x).setPosition(b.st.pos.x, b.st.pos.y, b.st.pos.z));
+      if (g.position.distanceToSquared(this.camera.position) < 169) n = this.shade.feet(n, b.hero);
     }
-    this.shade.count = n; this.shade.instanceMatrix.needsUpdate = true;
+    this.shade.end(n);
   }
 }
