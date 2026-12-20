@@ -10,6 +10,7 @@
 // skirt rode the thighs and knew where the seat was, the same moves gave 77
 // to 88 mm of body through the cloth and cloth pulled to three times its
 // length (heroPhone): this test fails on that code.
+import * as THREE from 'three/webgpu';
 import { describe, expect, it } from 'vitest';
 import { create, type Hero } from '../../src/hero/hero';
 import type { Tier } from '../../src/hero/params';
@@ -17,6 +18,7 @@ import { idleState, type HeroState } from '../../src/hero/state';
 import { CAST } from '../../hero/cast';
 import { Driver, type Scenario } from '../../hero/driver';
 import { ground } from '../../hero/stage';
+import { Shared } from '../../src/town/shared';
 
 const GAITS: Scenario[] = ['idle', 'walk', 'run', 'sprint', 'startstop', 'turn', 'circle', 'ramp', 'stairs', 'dodge', 'jump'];
 const DT = 1 / 60;
@@ -24,6 +26,25 @@ const DT = 1 / 60;
 interface Worst { pin: number; row: number; side: number; long: number; inside: number }
 const worst = (): Worst => ({ pin: 0, row: 0, side: 0, long: 0, inside: 0 });
 const KEYS = Object.keys(worst()) as (keyof Worst)[];
+
+it('uses one resident cloth material for different sheets and reads each sheet’s normal rows', () => {
+  const { params, seed, outfit } = CAST.girl, face = new THREE.Texture();
+  const scarf = create(params, seed, 'npc', { outfit, face });
+  const coat = create(params, seed, 'npc', { outfit: { ...outfit, scarf: null }, face });
+  const slots = [scarf, coat].map((h) => h.meshes.find((m): m is THREE.Mesh => m instanceof THREE.Mesh && m.name === 'cloth')!);
+  expect(scarf.clothGPU!.rows).not.toBe(coat.clothGPU!.rows);
+  const shared = new Shared();
+  shared.dress(scarf, face);
+  shared.dress(coat, face);
+  expect(slots[0].material).toBe(slots[1].material);
+
+  const offset = scarf.clothGPU!.normalRow, frame = new THREE.NodeFrame();
+  for (const [i, body] of [coat, scarf].entries()) {
+    frame.object = slots[1 - i];
+    offset.update(frame);
+    expect(offset.value).toBe(body.clothGPU!.rows);
+  }
+});
 
 /** Measure the skirt as it is now and keep the worst of each thing. */
 function look(h: Hero, w: Worst) {

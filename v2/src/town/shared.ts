@@ -10,7 +10,7 @@ import type { LookId } from './looks';
 import { tailorLight, threads } from './stitching';
 
 /** what the shared shaders read from a mesh */
-interface Mine { threads: THREE.Vector4; age: number; skinWet: number; sheet: THREE.Texture | null; face: THREE.Texture | null }
+interface Mine { threads: THREE.Vector4; age: number; skinWet: number; normalRow: number; sheet: THREE.Texture | null; face: THREE.Texture | null }
 /** a node whose value can be asked for anew for every mesh drawn */
 interface Asked { value: unknown; isNode?: boolean; onObjectUpdate(f: (frame: { object: THREE.Object3D }) => unknown): unknown; traverse(f: (n: Asked) => void): void }
 const of = (o: THREE.Object3D): Mine => o.userData.mine as Mine;
@@ -27,16 +27,16 @@ export class Shared {
   dress(h: Hero, face: THREE.Texture, look: LookId | null = null): void {
     const gpu = h.clothGPU, sheet = gpu?.tex ?? null, fibre = threads(look);
     for (const o of h.meshes as THREE.Mesh[]) {
-      // (how long a sheet is, is written into its shader)
-      const key = o.name === 'skin' || o.name === 'gear' ? 'body' : o.name === 'head' ? 'head' : o.name === 'eyeShade' ? 'shade' : o.name === 'cloth' && gpu ? `cloth ${gpu.cols} ${gpu.rows}` : null;
+      const key = o.name === 'skin' || o.name === 'gear' ? 'body' : o.name === 'head' ? 'head' : o.name === 'eyeShade' ? 'shade' : o.name === 'cloth' && gpu ? 'cloth' : null;
       if (!key) continue;
       // (create() makes them in this order: the body's, the head's, the cloth's)
       const u = h.uniforms[key === 'body' || key === 'shade' ? 0 : key === 'head' ? 1 : h.uniforms.length - 1];
-      o.userData.mine = { threads: fibre, age: u.age.value, skinWet: u.skinWet.value, sheet, face } satisfies Mine;
+      o.userData.mine = { threads: fibre, age: u.age.value, skinWet: u.skinWet.value, normalRow: gpu?.rows ?? 0, sheet, face } satisfies Mine;
       const had = this.worn.get(key);
       if (had) { o.material = had; continue; }
       const m = o.material as THREE.Material;
-      if (key === 'body' || o.name === 'cloth') tailorLight(m);
+      if (key === 'body' || key === 'cloth') tailorLight(m);
+      if (key === 'cloth' && gpu) gpu.normalRow.onObjectUpdate(({ object }) => object ? of(object).normalRow : gpu.rows);
       this.worn.set(key, givesWay(m));
       if (key === 'shade') continue;
       this.soaks.push(u.wet as unknown as { value: number }); u.wet.value = this.soaked;

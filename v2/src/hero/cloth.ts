@@ -2,7 +2,7 @@
 // texture; the mesh is far denser than the grid and is placed by the vertex
 // shader, with thickness, pleats and fringe riding on the simulated sheet.
 import * as THREE from 'three/webgpu';
-import { attribute, floor, int, ivec2, mix, normalize, textureLoad, varying, vec3 } from 'three/tsl';
+import { attribute, floor, int, ivec2, mix, normalize, textureLoad, uniform, varying, vec3 } from 'three/tsl';
 import type { Patch } from './clothsim';
 
 export interface SheetOpts {
@@ -116,16 +116,19 @@ export class ClothGPU {
   readonly tex: THREE.DataTexture;
   readonly positionNode: any;
   readonly normalNode: any;
+  readonly normalRow = uniform(0, 'int');
   constructor(readonly cols: number, readonly rows: number) {
     this.data = new Float32Array(cols * rows * 2 * 4);
     this.tex = new THREE.DataTexture(this.data, cols, rows * 2, THREE.RGBAFormat, THREE.FloatType);
     this.tex.minFilter = this.tex.magFilter = THREE.NearestFilter;
     this.tex.needsUpdate = true;
+    this.normalRow.value = rows;
     const a = attribute('aCloth', 'vec4'), s = attribute('aSlope', 'vec3');
     const c0 = floor(a.x), r0 = floor(a.y), fx = a.x.sub(c0), fy = a.y.sub(r0), ic = int(c0), ir = int(r0);
-    const L = (dc: number, dr: number) => textureLoad(this.tex, ivec2(ic.add(dc), ir.add(dr))).xyz;
+    const L = (dc: number, dr: number, row = ir) => textureLoad(this.tex, ivec2(ic.add(dc), row.add(dr))).xyz;
     const p00 = L(0, 0), p10 = L(1, 0), p01 = L(0, 1), p11 = L(1, 1);
-    const n = normalize(mix(mix(L(0, rows), L(1, rows), fx), mix(L(0, rows + 1), L(1, rows + 1), fx), fy));
+    const nr = int(ir.add(this.normalRow));
+    const n = normalize(mix(mix(L(0, 0, nr), L(1, 0, nr), fx), mix(L(0, 1, nr), L(1, 1, nr), fx), fy));
     const tu = normalize(mix(p10.sub(p00), p11.sub(p01), fy)), tv = normalize(mix(p01.sub(p00), p11.sub(p10), fx));
     const pos = mix(mix(p00, p10, fx), mix(p01, p11, fx), fy);
     this.positionNode = pos.add(n.mul(a.z)).add(tv.mul(a.w));
