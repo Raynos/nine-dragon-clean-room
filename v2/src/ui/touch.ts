@@ -1,17 +1,26 @@
 // The touch controls on the page: one layer that takes every finger, and discs of dark glass in a steel rim with a
 // picture on each that show where things are. Where they lie and what a finger means is thumbs.ts.
 import type { Input } from '../core/input';
-import { deed, NAMED } from './icons';
+import type { SkillId } from '../combat/skills';
+import { deed, NAMED, type DeedId } from './icons';
 import { onSettings, settings } from './settings';
-import { ALWAYS, STICK_R, SPRINT_R, Thumbs, thumbLayout, type Insets, type ThumbAction } from './thumbs';
+import { ALWAYS, STICK_R, SPRINT_R, TechniqueGesture, Thumbs, thumbLayout, type Insets, type ThumbAction } from './thumbs';
 import './skin.css';
+import './techniques.css';
 
 const NAMES: Record<ThumbAction, string> = {
   jump: 'Jump', dodge: 'Dodge', parry: 'Parry', grapple: 'Hook', attack: 'Cut', fire: 'Fire', aim: 'Sights', holster: 'Bow', nextMelee: 'Swap',
 };
 
 /** what the buttons are now (combat/kit.ts) */
-export interface ThumbKit { shown: readonly ThumbAction[]; names?: Partial<Record<ThumbAction, string>>; lit?: readonly ThumbAction[] }
+interface TechniqueButton { id: SkillId; name: string; wait: number; count: string }
+const ICON: Record<SkillId, DeedId> = { rise: 'swallow', reversal: 'gale', sweep: 'thunder', ultimate: 'dragon' };
+export interface ThumbKit {
+  shown: readonly ThumbAction[];
+  names?: Partial<Record<ThumbAction, string>>;
+  lit?: readonly ThumbAction[];
+  skills?: readonly TechniqueButton[];
+}
 
 /** the safe area as the style sheet has it (--safe-*: the phone's own insets) */
 function safeArea(): Insets {
@@ -40,6 +49,15 @@ export function touchControls(input: Input, show: boolean): (marked: boolean, ki
   };
   const ring = disc('ring'), far = disc('ring far'), knob = disc('knob');
   const buttons = (Object.keys(NAMES) as ThumbAction[]).map((a) => ({ a, el: disc(`button ${a}`) }));
+  let skills: readonly TechniqueButton[] = [], gesture: TechniqueGesture | null = null;
+  const wheel = (Object.keys(ICON) as SkillId[]).map((id) => {
+    const el = disc('button technique');
+    el.innerHTML = deed(ICON[id]) + '<i></i><b></b>';
+    el.style.display = 'none';
+    return { el, count: el.querySelector('b')! };
+  });
+  const label = disc('technique-name');
+  label.style.display = 'none';
   // (what is there is the draw's to say: until then, nothing)
   for (const b of buttons) b.el.style.display = 'none';
   document.body.append(layer);
@@ -51,6 +69,7 @@ export function touchControls(input: Input, show: boolean): (marked: boolean, ki
     el.style.transform = `translate(${x - r}px, ${y - r}px)`;
   };
   const place = () => {
+    gesture = null;
     thumbs.resize(layout());
     for (const { a, el } of buttons) { const b = thumbs.layout.buttons[a]; put(el, b.x, b.y, b.r); }
   };
@@ -70,13 +89,32 @@ export function touchControls(input: Input, show: boolean): (marked: boolean, ki
   layer.addEventListener('pointerdown', (e) => {
     if (e.pointerType === 'mouse') return;
     e.preventDefault();
+    const b = thumbs.layout.buttons.holster;
+    if (!input.blocked && !gesture && skills.length && Math.hypot(e.clientX - b.x, e.clientY - b.y) <= b.r + 4) {
+      gesture = new TechniqueGesture(e.pointerId, thumbs.layout, e.clientX, e.clientY, performance.now());
+      return;
+    }
+    if (gesture?.open(performance.now())) return;
     thumbs.down(e.pointerId, e.clientX, e.clientY);
   });
-  layer.addEventListener('pointermove', (e) => thumbs.move(e.pointerId, e.clientX, e.clientY));
-  for (const end of ['pointerup', 'pointercancel'] as const) addEventListener(end, (e) => thumbs.up(e.pointerId));
+  layer.addEventListener('pointermove', (e) => {
+    if (gesture?.id === e.pointerId) gesture.move(e.clientX, e.clientY);
+    else thumbs.move(e.pointerId, e.clientX, e.clientY);
+  });
+  for (const end of ['pointerup', 'pointercancel'] as const) addEventListener(end, (e) => {
+    if (gesture?.id !== e.pointerId) return thumbs.up(e.pointerId);
+    const hand = gesture;
+    gesture = null;
+    if (end === 'pointercancel' || input.blocked) return;
+    hand.move(e.clientX, e.clientY);
+    if (!hand.open(performance.now())) return input.tap('holster');
+    const pick = skills[hand.selected];
+    if (pick && pick.wait <= 0) input.tap(pick.id);
+  });
   // a finger the page never sees lift (a call, the app switcher) must not stay down
-  addEventListener('blur', () => thumbs.releaseAll());
-  document.addEventListener('visibilitychange', () => thumbs.releaseAll());
+  const release = () => { gesture = null; thumbs.releaseAll(); };
+  addEventListener('blur', release);
+  document.addEventListener('visibilitychange', release);
   // Safari's own ideas for fingers: back from the edge, zoom, the long-press menu, text marks
   for (const ev of ['touchstart', 'touchmove', 'contextmenu'] as const) layer.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
   for (const ev of ['gesturestart', 'dblclick']) document.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
@@ -85,16 +123,40 @@ export function touchControls(input: Input, show: boolean): (marked: boolean, ki
     const shown = kit?.shown ?? ALWAYS;
     if (shown !== thumbs.shown) thumbs.show(shown);
     if (!document.body.classList.contains('touch')) return;
+    skills = shown.includes('holster') ? kit?.skills ?? [] : [];
+    if (!skills.length || input.blocked) gesture = null;
+    const open = gesture?.open(performance.now()), pick = gesture?.selected ?? -1;
+    for (let i = 0; i < wheel.length; i++) {
+      const { el, count } = wheel[i], skill = skills[i];
+      el.style.display = open && skill ? '' : 'none';
+      if (!gesture || !open || !skill) continue;
+      const d = gesture.discs[i];
+      put(el, d.x, d.y, d.r);
+      el.setAttribute('aria-label', skill.name);
+      el.classList.toggle('on', pick === i && skill.wait <= 0);
+      el.style.setProperty('--wait', String(skill.wait));
+      count.textContent = skill.count;
+    }
+    label.style.display = open ? '' : 'none';
+    if (open && gesture) {
+      const d = gesture.discs[0];
+      label.style.transform = `translate(calc(${d.x}px - 50%), ${d.y - 60}px)`;
+      label.textContent = skills[pick]?.name ?? 'Slide to use';
+    }
     put(ring, thumbs.base.x, thumbs.base.y, STICK_R);
     put(far, thumbs.base.x, thumbs.base.y, SPRINT_R);
     put(knob, thumbs.base.x + thumbs.knob.x, thumbs.base.y + thumbs.knob.y, 24);
     far.classList.toggle('on', thumbs.sprint);
     for (const { a, el } of buttons) {
-      const there = shown.includes(a), name = kit?.names?.[a] ?? NAMES[a];
+      const there = shown.includes(a) && (!open || a === 'holster'), name = kit?.names?.[a] ?? NAMES[a];
       el.style.display = there ? '' : 'none';
       if (!there) continue;
       if (el.dataset.name !== name) { el.dataset.name = name; el.setAttribute('aria-label', name); el.innerHTML = deed(NAMED[name]); }
-      el.classList.toggle('on', thumbs.uses(a) || !!kit?.lit?.includes(a));
+      el.classList.toggle('on', thumbs.uses(a) || !!kit?.lit?.includes(a) || (a === 'holster' && !!gesture));
+      if (a === 'holster') {
+        el.classList.toggle('techniques', skills.length > 0);
+        el.classList.toggle('charged', skills.some((s) => s.id === 'ultimate' && s.wait === 0));
+      }
       if (a === 'grapple') el.classList.toggle('ready', marked);
     }
   };

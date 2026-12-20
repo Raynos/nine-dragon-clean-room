@@ -1,0 +1,31 @@
+#touch .button.techniques::after {
+  content: '✦';
+  position: absolute;
+  inset: -5px auto auto -5px;
+  width: 19px;
+  height: 19px;
+  border: 1px solid var(--gilt);
+  border-radius: 50%;
+  background: #151c21;
+  color: var(--gilt);
+  font: 700 16px/19px var(--cond);
+  text-align: center;
+}
+body.left #touch .button.techniques::after { left: auto; right: -5px; }
+#touch .button.techniques.charged::after { color: #4f1406; background: var(--gilt); box-shadow: 0 0 10px #ffc56f; }
+#touch .button.technique { background: #101a20f7; border-color: var(--gilt) !important; }
+#touch .button.technique.on { background: var(--neon); border-color: white !important; }
+#touch .technique i { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(#02070beb calc(var(--wait) * 360deg), transparent 0); }
+#touch .technique b { position: absolute; color: #ffe6ad; font: bold 18px/1 var(--cond); text-shadow: 0 1px 3px black, 1px 1px 1px black; }
+#touch .technique-name {
+  width: max-content;
+  border-radius: 6px;
+  padding: 3px 10px;
+  font: bold 16px/1.25 var(--cond);
+  color: var(--text);
+  background: #071217ed;
+  border: 1px solid #bea46a;
+}
+#game .slot:is([data-slot=rise], [data-slot=reversal], [data-slot=sweep]) .deed { --light: var(--neon); }
+#game .slot[data-slot=ultimate]::after { background: radial-gradient(circle at 50% 25%, #8e2417, #2a0906 80%); }
+#game .slot[data-slot=ultimate].lit::after { background: radial-gradient(circle at 50% 25%, #fccc67, #93231e); }

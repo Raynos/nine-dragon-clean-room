@@ -5,7 +5,7 @@
 export type ThumbAction = 'jump' | 'dodge' | 'parry' | 'grapple' | 'attack' | 'fire' | 'aim' | 'holster' | 'nextMelee';
 export const ALWAYS: readonly ThumbAction[] = ['jump', 'dodge', 'grapple'];
 /** never more than this many on the screen */
-export const MOST = 11;
+export const MOST = 7;
 /** where the thumbs' wishes go (core/input.ts) */
 export interface ThumbSink {
   setTouchMove(x: number, y: number, active: boolean): void;
@@ -22,6 +22,39 @@ export interface ThumbLayout {
   /** where the stick waits */
   rest: Disc;
   buttons: Record<ThumbAction, Disc>;
+}
+
+/** A tap still switches weapons. A hold or slide opens the techniques inward.
+ * The same direction always selects the same technique as more are unlocked. */
+export function techniqueDiscs(layout: ThumbLayout): Disc[] {
+  const b = layout.buttons.holster, to = layout.left ? 1 : -1;
+  return [[37, -83], [86, -31], [86, 31], [37, 83]].map(([dx, dy]) => ({ x: b.x + to * dx, y: b.y + dy, r: 26 }));
+}
+
+export class TechniqueGesture {
+  private moving = false;
+  private x: number;
+  private y: number;
+  readonly discs: Disc[];
+  constructor(readonly id: number, private layout: ThumbLayout, private x0: number, private y0: number, private start: number) {
+    this.x = x0; this.y = y0;
+    this.discs = techniqueDiscs(layout);
+  }
+  move(x: number, y: number): void {
+    this.x = x; this.y = y;
+    if (Math.hypot(x - this.x0, y - this.y0) >= 21) this.moving = true;
+  }
+  open(now: number): boolean { return this.moving || now - this.start >= 190; }
+  get selected(): number {
+    const b = this.layout.buttons.holster;
+    if (Math.hypot(this.x - b.x, this.y - b.y) <= b.r + 8) return -1;
+    let index = -1, distance = 43;
+    this.discs.forEach((d, i) => {
+      const away = Math.hypot(d.x - this.x, d.y - this.y);
+      if (away < distance) { index = i; distance = away; }
+    });
+    return index;
+  }
 }
 
 /** thumb travel (px) for a full run */

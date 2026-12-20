@@ -11,7 +11,10 @@ export class Kit {
   constructor(private readonly fight: Fight) {}
   now(): ThumbKit {
     const f = this.fight.fighter;
-    if (f.drawn === 'ranged') return { shown: BOW, names: { holster: 'Blade' }, lit: f.aiming ? ['aim'] : undefined };
+    const skills = f.skills.map((s) => ({ id: s.id, name: s.name, wait: s.left / s.cooldown, count: s.left > 0 ? String(Math.ceil(s.left)) : '' }));
+    const u = f.ultimate;
+    if (u) skills.push({ id: u.id, name: u.name, wait: 1 - u.charge, count: u.charge < 1 ? String(Math.floor(u.charge * 100)) + '%' : '' });
+    if (f.drawn === 'ranged') return { shown: BOW, names: { holster: 'Blade' }, lit: f.aiming ? ['aim'] : undefined, skills };
     const grab = f.grab, cut = f.finish ? 'Finish' : f.counter > 0 ? 'Counter' : f.follow;
     const lit: ThumbAction[] = [];
     if (cut) lit.push('attack');
@@ -19,7 +22,7 @@ export class Kit {
     return {
       shown: f.has('butterfly') ? BLADES_BOW : f.has('crossbow') ? BLADE_BOW : BLADE,
       names: { holster: 'Bow', nextMelee: 'Swap', attack: cut ?? 'Cut', grapple: grab ? 'Throw' : 'Hook' },
-      lit,
+      lit, skills,
     };
   }
 }
