@@ -34,6 +34,26 @@ describe('Tower Yard', () => {
   });
 
 
+  it('vaults from the west stair onto the actual Inner Balconies lip', async () => {
+    const place = await yard();
+    const bot = new Bot(place, { x: 74.5, y: 260.37, z: 28.94 }, 0);
+    const h = bot.hero;
+    const eye = h.eye;
+    const target = place.anchors.near(eye, 20).find((p) => Math.abs(p.x - 73) < 0.01 && Math.abs(p.z - 26.16) < 0.01);
+    expect(target).toBeDefined();
+    const a = target!;
+    bot.look.yaw = Math.atan2(eye.x - a.x, eye.z - a.z);
+    bot.look.pitch = Math.atan2(a.y - eye.y, Math.hypot(eye.x - a.x, eye.z - a.z));
+    bot.stick(-0.43, -0.87);
+    bot.run(0.19);
+    bot.stick(0, 0);
+    expect(h.hook?.id).toBe(a.id);
+    bot.pad.tap('grapple');
+    bot.run(2);
+    expect(h.pos.y, JSON.stringify(h.pos)).toBeCloseTo(266, 1);
+    expect(h.pos.z).toBeLessThan(25.98);
+  });
+
   it('links both stairs to a single usable fighting roof', async () => {
     const place = await yard();
     const bot = new Bot(place, { x: 63.31, y: 255.08, z: 28 });

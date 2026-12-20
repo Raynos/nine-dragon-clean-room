@@ -7,7 +7,7 @@ import { Geo, S, V3 } from '../look/geo';
 import { bakeNoise } from '../look/noise';
 import { abs, attribute, float, min, mix, normalWorldGeometry, positionGeometry, smoothstep, step, texture, uniform, vec2, vec3 } from '../look/tsl';
 import { SCRAP, YARD } from '../places/stack/yard-fight';
-import { AMBER, BOTH, CIRCLE } from './hoist';
+import { AMBER, BOTH } from './hoist';
 import { crate, hookEye, ivy } from './yard';
 import { legends } from './plates';
 
@@ -19,14 +19,14 @@ function paint() {
   const marks = bakeNoise(), m = new THREE.MeshStandardNodeMaterial();
   const active = uniform(0), sent = uniform(0);
   const col = attribute('aCol', 'vec4'), face = attribute('aFace', 'vec4'), p = positionGeometry;
-  const bands = texture(marks, vec2(p.x.add(p.z).mul(0.26), p.y.mul(0.042).add(p.z.mul(0.058))));
+  const bands = texture(marks, vec2(p.x.add(p.z).mul(0.26), p.y.mul(0.132).add(p.z.mul(0.058))));
   const spots = texture(marks, vec2(p.x.add(p.y).mul(0.58), p.z.add(p.y.mul(0.41)).mul(0.64)));
   const rim = min(face.xy, face.zw.sub(face.xy));
   const lip = float(1).sub(smoothstep(0.007, 0.047, min(rim.x, rim.y)));
   const chips = lip.mul(smoothstep(0.25, 0.76, spots.a));
   const patina = smoothstep(0.57, 0.73, bands.g.mul(0.8).add(spots.b.mul(0.2)));
-  const finish = col.rgb.mul(spots.r.mul(0.78).add(0.66).mul(bands.r.mul(0.58).add(0.66)));
-  const oxides = mix(finish, vec3(0.19, 0.069, 0.028), patina.mul(0.61));
+  const finish = col.rgb.mul(spots.r.mul(0.49).add(0.71).mul(bands.r.mul(0.48).add(0.73)));
+  const oxides = mix(finish, vec3(0.19, 0.069, 0.028), patina.mul(0.398));
   const worn = mix(oxides, vec3(0.52, 0.408, 0.27), chips.mul(0.67));
   const is = (code: number) => float(1).sub(step(0.4, abs(col.w.sub(code))));
   const lights = is(S.emissive).add(is(S.rubber).mul(active)).add(is(S.gold).mul(sent));
@@ -180,6 +180,192 @@ function dispatch(g: Geo) {
     V3(74.44, 0.091, 47.85), V3(74.49, 0.588, 47.85)], 0.046, 5);
 }
 
+function scales(g: Geo) {
+  g.at(75, 0, 41);
+  g.hex(NIGHT).box(6.89, 0.038, 4.48, 0, -0.004);
+  for (let i = -4; i <= 4; i++) {
+    g.hex(i % 2 ? STEEL : 0x645f52).box(0.657, 0.024, 3.81, i * 0.673, 0.012);
+    for (const d of BOTH) g.hex(NIGHT).cyl(0.043, 0.043, 0.018, 5, i * 0.673, 0.017, d * 1.76);
+  }
+  for (const d of BOTH) {
+    g.hex(AMBER).box(6.57, 0.026, 0.081, 0, 0.009, d * 1.973);
+    g.hex(STEEL).box(0.119, 0.026, 4.31, d * 3.345, 0.009);
+    for (let i = -11; i <= 11; i++) g.at(i * 0.28, 0.019, d * 2.119, d * 0.39)
+      .hex(AMBER).box(0.131, 0.011, 0.16).pop();
+    for (let i = 0; i < 9; i++) g.hex(BARE).box(0.67, 0.015, 0.087, -12.41 + i * 0.996, 0.007, d * 2.09);
+  }
+  g.pop();
+  for (const d of BOTH) {
+    g.hex(GRIP).box(6.38, 0.044, 0.307, 74.57, -0.004, 44.06 + d * 0.22);
+    for (let i = 0; i < 19; i++) g.hex(RAIL).box(0.08, 0.012, 0.287, 71.53 + i * 0.34, 0.021, 44.06 + d * 0.22);
+  }
+}
+
+function portals(g: Geo) {
+  for (const [x, z, yaw, w] of [[62.14, 39, Math.PI / 2, 8], [91.86, 37, -Math.PI / 2, 6],
+      [69, 53.85, Math.PI, 6], [84, 53.85, Math.PI, 4]]) {
+    g.at(x, 0, z, yaw);
+    g.hex(STEEL).box(w + 1.278, 1.039, 0.407, 0, 4.681, 0);
+    g.hex(GRIP).box(w + 1.378, 0.135, 0.57, 0, 5.26, 0.109);
+    g.hex(RED).box(w + 0.667, 0.11, 0.471, 0, 4.195);
+    g.hex(NIGHT).box(w * 0.71, 0.153, 0.547, 0, 4.038, 0.014);
+    g.surf(S.emissive).color(1.27, 1.85, 1.56).box(w * 0.69, 0.169, 0.212, 0, 4.031, 0.182).surf(S.concrete);
+    for (const d of BOTH) {
+      const u = d * (w / 2 + 0.238);
+      g.hex(JADE).post(0.407, 4.59, 0.42, u);
+      g.hex(NIGHT).post(0.496, 0.519, 0.481, u);
+      for (const y of [0.695, 1.075, 3.811]) g.hex(OCHRE).box(0.426, 0.173, 0.438, u, y, 0);
+      g.hex(OIL).cyl(0.213, 0.217, 0.112, 10, u, 4.537, 0.205, 'z');
+      g.surf(S.rubber).color(2.82, 0.17, 0.039).cyl(0.143, 0.142, 0.083, 10, u, 4.537, 0.308, 'z').surf(S.concrete);
+      for (let i = -2; i <= 2; i++) g.hex(RAIL).cyl(0.051, 0.054, 0.059, 6, u, 2.763 + i * 0.257, 0.214, 'z');
+    }
+    g.pop();
+  }
+}
+
+function truss(g: Geo) {
+  // A service gantry straddles the weighing floor. The trolley and its
+  // hanging block move along the lower tracks, never across a stair.
+  g.at(77, 10.26, 38.38);
+  for (const d of BOTH) {
+    g.hex(RAIL).box(29.63, 0.347, 0.22, 0, 0.14, d * 1.147);
+    g.hex(OIL).box(29.78, 0.137, 0.378, 0, 0.379, d * 1.145);
+    for (const h of [-0.09, 1.53]) g.hex(OCHRE).box(29.68, 0.126, 0.296, 0, h, d * 1.147);
+    for (let i = -8; i < 8; i++) {
+      const x = 1.835 * i, z = d * 1.147;
+      g.hex(STEEL).post(0.157, 1.21, 0.179, x, 0.368, z);
+      g.hex(i % 3 ? STEEL : JADE).tube([V3(x, i % 2 ? 0.42 : 1.47, z),
+        V3(x + 1.83, i % 2 ? 1.47 : 0.42, z)], 0.093, 4);
+      g.hex(BRASS).box(0.276, 0.27, 0.273, x, 0.156, z);
+      if (d > 0) g.hex(NIGHT).box(0.386, 0.108, 2.25, x, 0.247);
+    }
+    for (let i = -8; i <= 8; i++) g.hex(AMBER).post(0.054, 1.08, 0.054, i * 1.808, 1.57, d * 1.086);
+    for (const h of [2.061, 2.648]) g.hex(AMBER).box(29.63, 0.06, 0.053, 0, h, d * 1.086);
+    // The two supports carry the load into the side walls above the gates.
+    const u = d * 14.46;
+    for (const r of BOTH) {
+      g.hex(STEEL).post(0.328, 4.754, 0.318, u, -4.591, r * 1.109);
+      g.hex(BRASS).tube([V3(u, -2.43, r * 1.109), V3(u - d * 2.51, 0, r * 1.109)], 0.16, 4);
+      g.hex(RED).box(0.743, 0.346, 0.753, u, -3.819, r * 1.109);
+    }
+    g.hex(STEEL).box(1.347, 0.461, 3.07, u, -4.499);
+    g.hex(NIGHT).box(0.135, 0.099, 2.318, 9.39 * d, -0.052);
+  }
+  g.hex(GRIP).box(29.611, 0.144, 2.104, 0, 1.524);
+  g.hex(STEEL).box(3.036, 0.212, 2.33, 0, 0.217);
+  g.hex(GRIP).box(6.42, 1.57, 0.226, 0, 0.821, -1.245);
+  g.hex(RED).box(6.21, 1.504, 0.223, 0, 0.821, 1.245);
+  g.pop();
+}
+
+function trolley() {
+  const g = new Geo();
+  g.hex(NIGHT).box(2.638, 0.383, 2.172);
+  for (const d of BOTH) {
+    g.hex(OCHRE).box(2.584, 0.368, 0.156, 0, -0.137, 1.104 * d);
+    for (const a of BOTH) g.hex(STEEL).cyl(0.216, 0.215, 0.312, 10, a * 0.873, 0.211, 1.143 * d - 0.161, 'z');
+    g.hex(OIL).cyl(0.259, 0.259, 1.434, 12, -0.717, -0.447, 0.623 * d, 'x');
+    for (let j = -1; j <= 1; j++) g.hex(NIGHT).cyl(0.283, 0.281, 0.073, 12, 0.609 * j, -0.447, d * 0.623, 'x');
+    g.surf(S.rubber).color(2.78, 0.17, 0.069).box(0.246, 0.193, 0.207, d * 0.973, -0.331, 1.096).surf(S.concrete);
+  }
+  return g;
+}
+
+function tackle() {
+  const g = new Geo();
+  for (const d of BOTH) for (const a of BOTH) g.hex(GRIP).tube([V3(0.548 * d, 0, a * 0.619),
+    V3(0.361 * d, -2.739, a * 0.219)], 0.032, 5);
+  g.hex(OCHRE).box(0.902, 0.58, 0.558, 0, -2.953);
+  for (const d of BOTH) g.hex(NIGHT).at(0.211 * d, -2.953, 0, 0, 0, 0.446).box(0.184, 0.554, 0.565).pop();
+  const path = [V3(0, -3.24, 0), V3(0, -3.392, 0)];
+  for (let i = 0; i < 10; i++) {
+    const a = -0.408 + i * 0.561;
+    path.push(V3(-0.248 * Math.sin(a), -3.711 + 0.258 * Math.cos(a), 0));
+  }
+  g.hex(STEEL).tube(path, 0.078, 7);
+  return g;
+}
+
+function gantryHook(g: Geo) {
+  // The balcony's generated hook is already live. Put the crane eye on
+  // that exact rail lip and support it from the bracket below the slab.
+  hookEye(g, 73, 12.18, 26.16);
+  g.at(73, 10.96, 26.04);
+  for (const d of BOTH) {
+    g.hex(OCHRE).box(0.137, 1.97, 0.178, d * 1.57, 0.049);
+    g.hex(RED).tube([V3(d * 1.57, -1.78, 0.006), V3(d * 1.57, -0.123, 0.636)], 0.084, 4);
+    g.hex(STEEL).box(0.191, 0.175, 0.812, d * 1.57, -0.128, 0.261);
+  }
+  g.hex(STEEL).box(16.27, 0.33, 0.367, 0, -0.147, 0.194);
+  g.hex(OCHRE).box(3.94, 0.331, 0.127, 0, -0.128, 0.414);
+  for (let i = -4; i <= 4; i++) g.at(i * 0.422, -0.135, 0.479, 0, 0, 0.54).hex(NIGHT).box(0.164, 0.251, 0.067).pop();
+  g.hex(BRASS).box(0.178, 1.16, 0.103, 0, 0.412, 0.076);
+  g.surf(S.emissive).color(1.68, 2.09, 1.72).box(2.67, 0.082, 0.129, 0, -0.335, 0.401).surf(S.concrete);
+  g.pop();
+}
+
+function screens(g: Geo, phone: boolean) {
+  // Curved duct elbows run past the old lift grilles. Keep every intake
+  // against a continuous wall, away from the four working entrances.
+  for (const [x, z, yaw] of [[62.15, 50.79, Math.PI / 2], [91.82, 47.4, -Math.PI / 2],
+      [91.82, 29.58, -Math.PI / 2], [65.51, 26.13, 0], [77, 53.89, Math.PI]]) {
+    g.at(x, 0, z, yaw);
+    g.hex(STEEL).post(4.63, 4.21, 0.133, 0, 0.18);
+    g.hex(NIGHT).box(4.24, 3.26, 0.071, 0, 2.22, 0.078);
+    for (let i = 0; i < 13; i++) g.at(0, 0.814 + i * 0.241, 0.131, 0, 0.338)
+      .hex(i % 3 ? STEEL : RAIL).box(4.16, 0.158, 0.061).pop();
+    for (const d of BOTH) {
+      g.hex(STEEL).box(0.07, 3.219, 0.052, d * 1.211, 2.212, 0.216);
+      g.hex(OIL).tube([V3(d * 2.617, 0.108, 0.094), V3(d * 2.617, 4.739, 0.093),
+        V3(d * 2.347, 4.967, 0.096), V3(0, 4.967, 0.096)], 0.148, 7);
+      for (let i = 0; i < 4; i++) g.hex(BRASS).cyl(0.189, 0.19, 0.092, 7, d * 2.614, i * 1.291 + 0.703, 0.096);
+    }
+    g.hex(STEEL).box(2.21, 0.38, 0.361, 0, 4.323, 0.173);
+    g.surf(S.emissive).color(1.622, 1.884, 1.41).box(1.926, 0.147, 0.093, 0, 4.322, 0.344).surf(S.concrete);
+    g.pop();
+  }
+  for (let i = 0; i < 3; i++) {
+    const y = 1.28 + i * 0.439;
+    g.hex([RED, OIL, JADE][i]).tube([V3(76.711, y, 26.248), V3(86.22, y, 26.251),
+      V3(86.72 + i * 0.45, y + 0.49, 26.255), V3(86.72 + i * 0.45, 4.81, 26.255)], 0.129, 7);
+  }
+  for (const x of [78.32, 81.07, 83.74]) g.hex(RAIL).box(0.093, 1.93, 0.181, x, 1.674, 26.419);
+  ivy(g, 63.032, 7.429, 44.916, 2.76, 2.494, phone, Math.PI / 2);
+  ivy(g, 91.174, 7.995, 32.014, 2.618, 2.85, phone, -Math.PI / 2);
+  ivy(g, 80.761, 6.773, 53.452, 2.456, 2.461, phone, Math.PI);
+  ivy(g, 68.321, 10.973, 26.271, 1.617, 3.045, phone);
+}
+
+function skylight(g: Geo) {
+  // Old wired glass under the cross-tower. Leave a deep rim of dark
+  // services outside the translucent panes. Several have been patched.
+  g.at(77, 29.38, 40);
+  for (let i = -4; i <= 4; i++) {
+    const x = i * 2.814;
+    g.hex(STEEL).box(0.137, 0.42, 27.8, x, -0.114);
+    if (i >= 4) continue;
+    for (let j = -4; j < 4; j++) {
+      const z = (j + 0.5) * 2.583;
+      if (i === 2 && j === -2 || i === -3 && j === 3 || i === 0 && j === 3) g.hex(OIL);
+      else {
+        const t = 0.81 + 0.33 * Math.sin(i * 4.25 + j * 2.819);
+        g.surf(S.emissive).color(t * 0.822, t * 1.054, t * 1.261);
+      }
+      g.box(2.778, 0.053, 2.514, x + 1.418, -0.037, z).surf(S.concrete);
+    }
+    for (const dx of [0.927, 1.872]) g.hex(RAIL).box(0.046, 0.121, 20.716, x + dx, -0.117);
+  }
+  for (let i = -4; i <= 4; i++) {
+    const z = i * 2.583;
+    g.hex(STEEL).box(29.41, 0.283, 0.127, 0, -0.357, z);
+    if (i % 2) continue;
+    g.hex(RAIL).box(29.41, 0.278, 0.135, 0, -2.55, z);
+    for (let j = -6; j < 6; j++) g.hex(OIL).tube([V3(j * 2.346, j % 2 ? -0.325 : -2.6, z),
+      V3((j + 1) * 2.346, j % 2 ? -2.6 : -0.325, z)], 0.087, 4);
+  }
+  g.pop();
+}
+
 function control() {
   const g = new Geo();
   g.hex(BRASS).cyl(0.094, 0.092, 0.287, 8, -0.144, 0, 0, 'x');
@@ -192,6 +378,8 @@ export class YardFight {
   readonly group = new THREE.Group();
   private readonly ink = paint();
   private readonly arm: THREE.Mesh;
+  private readonly trolley: THREE.Mesh;
+  private readonly block: THREE.Mesh;
 
   private part(g: Geo, name: string, x = 0, y = 0, z = 0) {
     const mesh = new THREE.Mesh(g.build(), this.ink.m);
@@ -206,11 +394,27 @@ export class YardFight {
     cabin(body, phone);
     dispatch(body);
     loadingRoof(body);
+    scales(body);
+    portals(body);
+    const overhead = new Geo();
+    truss(overhead);
+    gantryHook(overhead);
+    screens(overhead, phone);
+    skylight(overhead);
+    this.part(overhead, 'Weighing gantry');
+    this.trolley = this.part(trolley(), 'Chain winch', 0, 9.87, 38.38);
+    this.block = this.part(tackle(), 'Travelling hook', 0, 9.451, 38.38);
     for (const [x, z, n] of SCRAP) for (let i = 0; i < n; i++) crate(body, x, 0.964 * i, z, i === 0);
     this.part(body, 'Salvage coach');
     this.arm = this.part(control(), 'Dispatch handle', 71.97, 1.222, 45.238);
     legends(this.group, [
       ['屋頂通道', 'Roof walk', 89.69, 4.49, 32.799, 2.21, 0, 'gold'],
+      ['穿樓站', 'Through-Tower Station', 77, 11.081, 39.762, 5.88, 0, 'wine'],
+      ['載重五噸', '5 tonne limit', 77, 11.081, 37.003, 5.9, Math.PI, 'gold'],
+      ['大堂', 'Concourse', 62.362, 4.682, 39, 3.91, Math.PI / 2, 'jade'],
+      ['過磅處', 'Weighing Yard', 91.652, 4.682, 37, 3.912, -Math.PI / 2, 'wine'],
+      ['南閘', 'South Gate', 69, 4.682, 53.628, 3.841, Math.PI, 'jade'],
+      ['南閘', 'South Gate', 84, 4.682, 53.628, 3.55, Math.PI, 'jade'],
       ['調度', 'Dispatch', 71.97, 1.595, 45.364, 1.221, Math.PI, 'gold'],
       ['修車段', 'Car Works', 77.05, 3.569, 47.933, 1.24, Math.PI, 'wine'],
     ]);
@@ -224,6 +428,11 @@ export class YardFight {
     if (!this.group.visible) return;
     this.ink.active.value = active ? 1.27 + 0.83 * Math.sin(seconds * 7.75) : dispatched ? 0.032 : 0.43;
     this.ink.sent.value = dispatched ? 1.05 : 0;
-    this.arm.rotation.x = dispatched ? -0.953 : 0.939;
+    // Driven from one phase so a swinging load trails the acceleration.
+    const phase = seconds * 0.29, swing = Math.sin(phase);
+    this.block.position.x = this.trolley.position.x = 77 + 8.8 * swing;
+    this.block.rotation.z = 0.077 * swing + 0.018 * Math.sin(1.654 * seconds);
+    this.block.rotation.y = 0.27 * Math.sin(0.641 * seconds);
+    this.arm.rotation.x = dispatched ? 0.038 : -0.951;
   }
 }
