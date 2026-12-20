@@ -27061,13 +27061,16 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-cloud-loom-crossing-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-cloud-loom-crossing-v2-2.webp",
+        "previews/ultra-cloud-loom-crossing-v2-3.webp"
+      ]
     },
     {
-      "name": "Kingfisher Court · balcony soffit V2",
-      "desc": "Existing balcony underside reauthored within actual upper-deck context: four true 32mm coffer pockets, continuous 24mm negative drip groove, two open curved castings, 19 individual ceramic fascia tiles and five original bird/reed prints. Two actual 9,752 / 5,008 triangle GLBs, 28/28 old deck elevations and 8/8 anchors retained, 14 open rays, 10 rim and 20 seat controls. Deterministic, zero validator diagnostics. Standalone visual art, not structural certification.",
+      "name": "Kingfisher Court · balcony soffit V2.1",
+      "desc": "Existing balcony underside revised with 4 actual 32mm coffers, 24mm negative drip recess, two curved open castings and 19 separately modeled ceramic tiles. Corrected V2.1 recesses formerly coplanar side-return backing by 3.2mm in all 126 local checks per tier; all 12 grout controls hit backing only. 28/28 deck heights and 8 original anchor positions retained; 9,832 / 5,088 triangle models, zero validator issues. Earlier V2 proof shows original prototype until revised renders replace it. Historical first revision retained; use V2.1 files.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-balcony-soffit-v2",
-      "status": "V2 revision / existing target, earlier source preserved",
+      "status": "V2.1 corrected revision / new proof underway",
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-kingfisher-balcony-soffit-v2-1.webp",
@@ -27114,7 +27117,8 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-west-market-rain-pavilion-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-west-market-rain-pavilion-v2-2.webp"
+        "previews/ultra-west-market-rain-pavilion-v2-2.webp",
+        "previews/ultra-west-market-rain-pavilion-v2-3.webp"
       ]
     },
     {
@@ -31194,7 +31198,7 @@
     {
       "name": "Four-storey vertical court · reuse proof",
       "desc": "32 true near/mid facade placements with nine wall AC units, two transit benches and two planter sets: 45 real exported placements across nine immutable source members. Separate native stage with real depth, repeating grid and props; no gameplay or new model count. Still needs more scene dressing, less repetition and real game lighting.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/verification-scenes/court-staged-reuse-v2-source.zip",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/1c7fd26ab93c79f03983858b1f515899b5c8cc96/art/nine-dragon-catalogue/verification-scenes/court-staged-reuse-v2-source.zip",
       "previews": [
         {
           "path": "previews/nine-four-storey-court-reuse.webp",
