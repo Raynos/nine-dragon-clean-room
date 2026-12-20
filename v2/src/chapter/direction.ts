@@ -1,6 +1,7 @@
 // Camera coordinates in metres. Cut on recorded words so a different take
 // or a longer breath never advances an actor into the next exchange.
 import type { SceneData } from '../scene/data';
+import type { Contact } from '../hero/state';
 import type { SceneId } from '../quests/types';
 import { SQUARE_Y } from '../ground/atlas';
 import { DEBT, INSPECTION, TABLE } from './campaign';
@@ -13,6 +14,22 @@ import { NEGATIVE_CUT, SHUTTERS_CUT, UNDER_SCALES } from './pole-scenes';
 export { close, dialogue, track } from './shots';
 
 const launch = { x: -104, y: SQUARE_Y, z: -28.5 };
+const towel: Point = [12.26, 9.57, -3.05];
+/** Continue the actor's shoulder gesture into the wrist. Time is relative
+ * to the first word. Leave the hand free again during the towel insert. */
+export function pointAtTowel(t: number): Contact | undefined {
+  const reach = Math.max(0, Math.min(1, (t + .54) * 1.48, (2.43 - t) * 1.41));
+  if (!reach) return;
+  const x = 2.223, y = 1.802 + .017 * Math.sin(t * 3.21), z = .726 - .014 * Math.sin(t * 2.14);
+  return {
+    weight: reach * reach * (3 - 2 * reach), steady: .54,
+    left: {
+      x: launch.x + x, y: launch.y + y, z: launch.z + z,
+      palm: { fingers: [towel[0] - x, towel[1] - y, towel[2] - z], back: [-.16, .7, .81] },
+      elbow: [-.19, -.74, -.71], curl: .16 + .12 * Math.min(1, Math.max(0, t)),
+    },
+  };
+}
 export const ARRIVAL_SPEECH = ['shan.window', 'you.window', 'shan.strike', 'shan.late'] as const;
 export const ARRIVAL: SceneData = {
   id: 'arrival', kind: 'framed', origin: launch, length: 'shan.late$+2.4',
@@ -20,27 +37,35 @@ export const ARRIVAL: SceneData = {
     courier: { role: 'courier', at: [0, 0], facing: Math.PI / 2 },
     shan: { at: [1.74, -2.03], facing: .11, height: 1.76 },
   },
-  moves: { shan: [{ t: 1, to: [1.88, 1.1], speed: 1.39 }, { t: 'shan.late', to: [2.15, 1.25], speed: .45 }] },
+  moves: { shan: [{ t: 1, to: [1.88, 1.1], speed: 1.39 }, { t: 'shan.late#10', to: [2.15, 1.25], speed: .45 }] },
   lines: dialogue(ARRIVAL_SPEECH, 7.1, { 'you.window': .87, 'shan.strike': .59, 'shan.late': 1.35 }),
   turns: {
-    shan: [{ t: 2.52, to: 'courier:feet' }, { t: 6.12, to: [12.26, 9.57, -3.05] }, { t: 'you.window', to: 'courier:feet' }, { t: 'shan.late#7', to: [57, 1, 0] }],
+    shan: [{ t: 2.52, to: 'courier:feet' }, { t: 6.12, to: towel }, { t: 'you.window', to: 'courier:feet' }, { t: 'shan.late#8', to: [4.58, 1, 2.6] }, { t: 'shan.late#12', to: [57, 1, 0] }],
   },
   looks: {
-    courier: [{ t: .7, at: 'shan:eyes' }, { t: 6.75, at: [12.26, 9.57, -3.05] }, { t: 'shan.strike#7', at: 'shan:eyes' }, { t: 'shan.late$', at: null }],
-    shan: [{ t: 1.85, at: 'courier:eyes' }, { t: 5.98, at: [12.26, 9.57, -3.05] }, { t: 'you.window', at: 'courier:eyes' }, { t: 'shan.late#10', at: null }],
+    courier: [{ t: .7, at: 'shan:eyes' }, { t: 7.31, at: towel }, { t: 'you.window#2', at: 'shan:eyes' }, { t: 'shan.late#10', at: [57, 1.5, 0] }, { t: 'shan.late$', at: null }],
+    shan: [{ t: 1.85, at: 'courier:eyes' }, { t: 5.98, at: towel }, { t: 'you.window-.18', at: 'courier:eyes' }, { t: 'shan.late#7', at: [57, 1.47, 0] }, { t: 'shan.late$', at: null }],
   },
-  gestures: { shan: [{ t: 'shan.window-.3', name: 'pointUp' }, { t: 'shan.strike#3', name: 'tilt' }, { t: 'shan.late#5', name: 'beckon' }], courier: [{ t: 'you.window', name: 'nod' }] },
-  faces: { shan: [{ t: .6, pose: { smile: .46 } }, { t: 'shan.strike', pose: { smileR: .8, squint: .31 } }], courier: [{ t: 6.3, pose: { smile: .35, browUp: .29 } }] },
+  gestures: { shan: [{ t: 'shan.window-.6', name: 'pointUp' }, { t: 'shan.strike#3', name: 'tilt' }, { t: 'shan.late#5', name: 'beckon' }], courier: [{ t: 'you.window', name: 'nod' }] },
+  faces: {
+    shan: [{ t: .6, pose: { smile: .36 } }, { t: 'shan.window-.43', pose: { browUpL: .39, smile: .27, squint: .24 } },
+      { t: 'you.window', pose: { smile: .53 } }, { t: 'shan.strike', pose: { smileR: .64, squint: .3 } },
+      { t: 'shan.strike#9', pose: { browSad: .39, smile: .12 } }, { t: 'shan.strike#15', pose: { smile: .57, browUpL: .24 } },
+      { t: 'shan.late', pose: { smileR: .35, smile: .23 } }],
+    courier: [{ t: 6.3, pose: { browUp: .21 } }, { t: 'you.window-.32', pose: { smile: .24, browUpL: .39 } },
+      { t: 'you.window#2', pose: { smile: .49, squint: .34 } }, { t: 'shan.strike#9', pose: { smile: .23 } }],
+  },
   shots: [
-    track(0, 'The crossing in a puddle', [1.77, .15, -.76], [.44, .39, -2.2], [.82, .21, -2.53], 41, 54),
-    track(2.26, 'Look up through the wash', [6.95, 4.4, .1], [-1, .78, -1.57], [1.92, 1.14, -.78], 65, 73),
-    track(4.45, 'Freight high over the counter', [17, 13, .01], [1.23, 2.76, .46], [4.56, 4.31, 1.8], 50, 62),
-    close('shan.window-.4', 'Someone to walk with', 'shan', -49, -7),
-    track('shan.window#4', 'The towel stayed', [12.26, 9.57, -3.05], [8.2, 5.26, 3.1], [8.9, 5.03, 3.1], 34, 49),
-    close('you.window-.2', 'Still there', 'courier', 61),
-    close('shan.strike-.1', 'Three nights', 'shan', -126, -5, .81),
-    { t: 'shan.late-.46', name: 'The long way', frame: ['shan:top', 'courier:top', 'shan:hips'], az: -48, el: 4, fov: 40, orbit: -27, fill: .8, tall: { fov: 48, fill: .86 } },
-    { t: 'shan.late$-.49', name: 'Your street', frame: ['courier:chest'], from: [-2, 1.84, -.6], to: [-3, 2.15, 0], az: -90, el: 4, fov: 48, follow: { who: 'courier', into: [.1, 2.45] } },
+    track(0, 'The crossing in a puddle', [2.73, .139, -.627], [.14, .148, -.95], [.55, .105, -.49], 42, 58),
+    track(2.26, 'Look up through the wash', [5.75, 2.95, .37], [-3.17, .486, -.41], [-1.84, 1.183, -.083], 66, 78),
+    track(4.45, 'Above the bridge', [11.51, 23, -.61], [6.32, 7.46, .25], [8.45, 8.71, 1.1], 74, 82),
+    track('shan.window-.4', 'Someone to walk with', [1.989, 1.602, 1.01], [3.478, 1.346, -.115], [3.14, 1.317, -.207], 34, 46),
+    track('shan.window#4', 'The towel stayed', towel, [8.2, 5.26, 3.1], [8.9, 5.03, 3.1], 34, 49),
+    track('you.window-.2', 'Still there', [.036, 1.566, .01], [1.63, 1.262, .365], [1.302, 1.313, .391], 27, 36),
+    track('shan.strike-.1', 'Three nights', [1.861, 1.542, 1.073], [.207, 1.449, .69], [.544, 1.454, .612], 28, 36),
+    track('shan.late-.46', 'The long way', [1.566, 1.376, .874], [-1.118, 1.607, -1.312], [-.795, 1.519, -.984], 40, 52),
+    { t: 'shan.late$-.49', name: 'Your street', frame: [[4.2, 1.89, .51]], from: [-2.672, 2.05, -.135], to: [-3.23, 2.114, -.082],
+      az: -90, el: 4, fov: 53, tall: { fov: 69 }, follow: { who: 'courier', into: [.1, 2.45] } },
   ],
 };
 

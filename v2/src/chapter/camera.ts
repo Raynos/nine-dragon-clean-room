@@ -11,7 +11,7 @@ import type { Vec } from '../core/hook';
 import type { ActorPose } from '../scene/score';
 import { scenePage, type ScenePage } from '../scene/page';
 import { ScenePlayer, type SceneLens } from '../scene/player';
-import { ARRIVAL, ARRIVAL_SPEECH, FILMS, LUNCH, SLEEVE, CHECK } from './direction';
+import { ARRIVAL, ARRIVAL_SPEECH, pointAtTowel, FILMS, LUNCH, SLEEVE, CHECK } from './direction';
 import { EVICTION, MARKS, KNIFE, SHEET } from './ward-scenes';
 import { Negative } from './negative';
 import { EndingProps, endingHands } from './ending-hands';
@@ -132,6 +132,7 @@ export class ChapterScenes {
       g.chapter!.staged = now;
       const t = run.t;
       if (run.data.id === 'the-wheel' || run.data.id === 'the-last-car') endingHands(t, run.score, now, this.ending, g.rides, k);
+      if (run.data.id === 'arrival') now.get('shan')!.contact = pointAtTowel(t - run.score.lines[0].t);
       if (this.id) handoff(this.id, t, run.score, now);
       const speaker = run.score.lines.find((l) => t >= l.t - .1 && t <= l.end + .12)?.who;
       const actor = speaker && speaker !== 'courier' ? this.s.town?.view.actor(speaker) : this.courier;
