@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T18:56:38.692082+00:00",
+  "updated": "2026-12-20T18:58:02.319425+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -3524,10 +3524,10 @@
         "Hanging Wall"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-swallow-line",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3652,10 +3652,10 @@
         "Hanging Wall"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-swallow-line",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3668,10 +3668,10 @@
         "Cable Cross"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "animated-capable",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-swallow-line",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3684,10 +3684,10 @@
         "Cable Cross"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-swallow-line",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3700,10 +3700,10 @@
         "Cable Cross"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-swallow-line",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3716,10 +3716,10 @@
         "Cable Cross"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "animated-capable",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-waiting-line",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3764,10 +3764,10 @@
         "Cable Cross"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-waiting-line",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3780,10 +3780,10 @@
         "Cable Cross"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-waiting-line",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3796,10 +3796,10 @@
         "Cable Cross"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-waiting-line",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3828,10 +3828,10 @@
         "Cable Cross"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "animated-capable",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-waiting-line",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26852,6 +26852,27 @@
     }
   ],
   "packs": [
+    {
+      "name": "Waiting Line: canonical Cable Cross platform fittings",
+      "desc": "Five exact Cable Cross L13 models: fictional pulley housing, waiting shelter with enamel route art, trolley, actual open scroll railing and upholstered gondola bench. Ten deterministic native GLBs, 46,890→18,472 triangles, 36 real geometry controls, zero Khronos issues/degenerate faces. Static game art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-waiting-line",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-cable-waiting-line-1.webp",
+      "morePreviews": [
+        "previews/ultra-cable-waiting-line-2.webp"
+      ]
+    },
+    {
+      "name": "Jade Swallow Line: Hanging Wall and Cable Cross canonical kit",
+      "desc": "Five exact remaining Hanging Wall and early Cable Cross models: decorative rope-access frame, support truss, actual glazed gondola with two burgundy benches and raised route 09, fictional grip enclosure and boarding platform. Ten deterministic native GLBs, 76 actual geometric probes, zero degenerate tris/Khronos issues. Fixed glass, end door and attachment details. Static game art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-swallow-line",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-jade-swallow-line-1.webp",
+      "morePreviews": [
+        "previews/ultra-jade-swallow-line-2.webp",
+        "previews/ultra-jade-swallow-line-3.webp"
+      ]
+    },
     {
       "name": "Roof & Water Goods: vendor cart, jug rack and basin",
       "desc": "Three exact canonical Roof and Water Tower Village assets: patterned cart with fitted axle supports/wheels, six hollow glazed ceramic jugs on actual slat rack, fluted recessed wash basin with ornamental bronze spout. Six byte-identical native GLBs, 20 geometric checks, zero degenerate triangles and Khronos 0/0/0. 49,170→28,002 triangles total. Static actual art, no water or wheel physics.",
