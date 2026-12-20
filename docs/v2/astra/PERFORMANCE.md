@@ -1,0 +1,71 @@
+# Stack performance
+
+The playable route starts at the Covered Road with the six districts unlocked. It walks to the clock and Through-Tower Station, goes through the hall and boards the monorail to West Market. From the fish stalls it takes the Eighteen Steps descent, visits the Taiping Ward clinic and continues through the valve floor and red main to Gauge Yard. The pilot supplies the game's ordinary movement, camera and action inputs. Loading, residents, rendering, weather, combat and collisions run in the production game.
+
+The continuous story tests exercise quest progression and choice recovery. The timed route instead keeps the same unlocked free-roam world and measures movement, moving platforms and changes of elevation without waiting at every story scene.
+
+## Reproduce
+
+Build from the repository root, using a separate directory for each source revision.
+
+```sh
+stack_perf_dir=$(mktemp -d /tmp/nine-dragon-perf.XXXXXX)
+pnpm exec vite build --config v2/vite.config.ts --outDir "$stack_perf_dir"
+pnpm exec vite preview --config v2/vite.config.ts --outDir "$stack_perf_dir" --host 127.0.0.1 --port 47840
+```
+
+Run the two profiles sequentially. `CHROME_BIN` can select a different Chrome executable.
+
+```sh
+node v2/tools/bench.mjs http://127.0.0.1:47840/ --stack --desktop --out /tmp/stack-webgpu.json
+node v2/tools/bench.mjs http://127.0.0.1:47840/ --stack --gl --out /tmp/stack-webgl2.json
+```
+
+The desktop profile uses 1440 × 900 at device pixel ratio 1. The portrait phone profile uses 402 × 874 at pixel ratio 2 and forces Three's WebGL2 backend. Chrome runs locally at normal CPU speed. Use `--w 874 --h 402` to measure landscape, `--laps 2` for a return and another circuit, `--profile` to attribute long frames to CPU call stacks, and `--passes` to sample the objects submitted in each camera layer. Run visual captures separately so screenshot readback stays outside the frame sample.
+
+The logs distinguish browser animation callbacks from frames submitted by the game. Draw-call and triangle counters come from Three's renderer for each submitted frame. Draw CPU includes issuing rendering work. The upload counters count API calls. Heap snapshots come from Chrome. Three reports live geometry and texture counts and estimates their allocated bytes. The route logs planner calls separately so they can be matched to any benchmark-induced hitches.
+
+The target is 60 FPS on desktop and 30 FPS, fewer than 250 draws and fewer than one million triangles on phone. The acceptance run also requires zero frames over 50 ms after loading. Actual display presentation, GPU frame time, exact graphics memory and active clustered lights are unknown in this Chrome experiment. Phone-sized Chrome measures the fallback's behavior. The device review still needs a physical iPhone 17 Pro in Safari. [Graphics Maxx](GRAPHICS-MAXX.md)
+
+## Six-district run
+
+The local production build was based on `a012c8d`. Both profiles reached Gauge Yard from the Covered Road with no downs. The desktop route covered 1,477 m and spent 34.7 simulation seconds aboard the monorail. The phone route covered 1,486 m and spent 37.6 simulation seconds aboard. Each traversed up to 29 loaded collision cells. Neither waited for collision to stream.
+
+| | Desktop WebGPU | Portrait WebGL2 |
+|---|---:|---:|
+| Ready from navigation, unlocked save | 8.2 s | 26.8 s |
+| Route duration | 330 s | 313 s |
+| Frames submitted | 19,631 | 9,348 |
+| Frame interval p50 / p95 / p99 | 16.6 / 20.7 / 23.2 ms | 33.3 / 37.6 / 40.7 ms |
+| Frames over 50 ms / worst | 56 / 131.1 ms | 69 / 111.8 ms |
+| Draw CPU p95 | 8.9 ms | 6.8 ms |
+| Draw calls p95 / peak | 337 / 387 | 212 / 301 |
+| Triangles p95 / peak | 2.30M / 2.76M | 0.985M / 1.39M |
+| Three allocation estimate, start → finish | 923 → 954 MB | 629 → 638 MB |
+| Chrome heap used, start → finish | 451 → 404 MB | 342 → 313 MB |
+| Pipeline builds or GL links after startup | 1 | 1 |
+
+The browser sessions shared the Mac with other graphics work. Frame gaps include that contention. Both profiles crossed the 50 ms threshold, and individual phone frames exceeded both geometry budgets. Three added 38 geometries and 16 textures on desktop, and 29 geometries and 12 textures on phone. This single traversal leaves the renderer's memory plateau unverified. A two-circuit rehearsal of the route completed on the physics controller in about 959 simulation seconds.
+
+The early desktop camera-pass sample attributed about 475,000 triangles per frame to static kit meshes and 261,000 to instanced kit meshes in the main layer. Together their shadow and reflection layers added about 393,000. The draw chain accounted for roughly 1.1 s of the 3.2 s of CPU samples that lined up with long animation gaps. Game ticks accounted for about 0.55 s. The longest route planning call during either run was 13.3 ms. Both runs linked a program during the final Gauge Yard descent. The desktop recorded `renderPipeline_MeshPhysicalNodeMaterial_1042` at that point.
+
+Use `--stack --desktop --passes --focus gauge` for the last descent by itself. That starts from the authentic V4 save point and warms the nearby residents before moving. Use the whole route with `--passes` to diagnose a shader that only links when a previously distant resident first appears. On the full route, the instrumented link came from a resident's cloth mesh in the main layer at eye position approximately [10.5, 191.8, 52.7]. The corresponding frame gap was 152.5 ms.
+
+## Street batch uploads
+
+The matching first four route legs from the Covered Road to the Station platform each covered 294.4 m. Reusing the unchanged prefix of visible instances took scheduled upload ranges from 66.0 MB to 46.9 MB, a 29% reduction. The draw CPU p95 was 9.7 ms on the original and 8.9 ms with the change. Frame interval p95 was 21.9 and 22.0 ms, with 32 and 35 frames over 50 ms. This proves lower batch upload volume. The frame timing samples leave the effect on hitches unresolved.
+
+For this comparison use the same production build and tool command on each revision with `--stack --desktop --passes --legs 4`. Read `instanceBuffers` in the JSON. The count includes the byte ranges scheduled for transfer. Several changes before the same draw can be merged by the renderer.
+
+The matched portrait WebGL2 approach used `--stack --gl --passes --legs 4`. The renderer's water plane already clips fully submerged static spans. Applying that test before submission reduced sampled static mirror triangles from 52,444 to 46,071 per frame. Peak total triangles fell from 1.525M to 1.469M and peak draws from 300 to 299. The main pass still exceeded the phone peak budgets.
+
+## Title from an ordinary save
+
+The startup probe pressed New game and Continue, held the opening skip on a fresh game and timed movement of at least 0.7 m. These Chrome WebGPU ranges came from the matched local baseline and geometry candidate builds, using ordinary desktop and emulated touch input.
+
+| Profile | Cold title / first movement | Warm title / first movement |
+|---|---|---|
+| Desktop | 6.8–9.1 s / 9.5–11.2 s | 7.2–8.8 s / 8.1–9.7 s |
+| Phone-sized Chrome | 5.0–6.9 s / 7.3–9.4 s | 5.1–5.5 s / 5.8–6.3 s |
+
+The startup trace found the main-thread shader and render work dominated readiness. Overlapping the opening fetch with renderer initialization and staging colliders during dressing failed to produce a repeatable improvement in reversed runs. That experiment was removed. The retained normal-matrix cache reduced the median time for 330,000 generated mesh vertices from 21.8 ms to 20.8 ms, with identical positions, normals, colors, face coordinates and indices.
