@@ -4,7 +4,7 @@ import { expect, it } from 'vitest';
 import { SpringCamera } from '../../src/actors/camera';
 import RAPIER from '@dimforge/rapier3d-compat';
 import type { Vec } from '../../src/core/hook';
-import { G_PLATFORM, G_VEIL, G_WORLD } from '../../src/core/physics';
+import { G_PLATFORM, G_VEIL, G_WORLD, Physics } from '../../src/core/physics';
 import { Folk } from '../../src/game/folk';
 import { testSave } from '../../src/game/state';
 import { APART, FACE, OPENS, TalkLens, spot, type Pose, type Talk, type View } from '../../src/game/talk-lens';
@@ -75,3 +75,55 @@ it('cuts no oftener than it may, opens and chooses on both, and gives the camera
   // one line and no more is not worth a cut
   run(5, { speaks: 'who', choices: false, brief: true }); expect(lens.cuts).toBe(0);
 }, 120000);
+
+it('holds the listening portrait through a choice and the first reply on every screen', async () => {
+  const phys = await Physics.create();
+  const h = { x: -104, y: 250.03, z: -28.5 },
+    a = { x: -103.25, y: 250.03, z: -27.05 };
+  const bad: string[] = [];
+  for (const [name, width, height] of SIZES)
+    for (const pace of [0.27, 0.34, 0.395, 0.44, 0.53, 0.77, 0.91, 1.28, 2.18, 2.69, 4.6]) {
+      const cam = new SpringCamera(phys),
+        lens = new TalkLens(phys),
+        aspect = width / height;
+      const talk: Talk = {
+        id: 'shan',
+        others: [],
+        choices: false,
+        brief: false,
+        speaks: 'who',
+        who: { feet: a, eyes: eyes(a, h, 1.63) },
+        hero: { feet: h, eyes: eyes(h, a, 1.6) },
+      };
+      const show = (seconds: number) => {
+        for (let i = 0; i < seconds * 30; i++) {
+          cam.update(1 / 30, h, aspect);
+          lens.update(1 / 30, talk, cam, aspect);
+        }
+      };
+      for (const [i, who] of ['who', 'hero', 'who', 'hero', 'who', 'hero', 'who', 'who', 'hero', 'who', 'hero', 'who'].entries()) {
+        talk.speaks = who === 'who' ? 'who' : 'hero';
+        talk.reaction = i >= 10;
+        show(pace);
+      }
+      talk.choices = true;
+      show(0.35);
+      const cuts = lens.cuts;
+      if (lens.view !== 'who') bad.push(name + ' at ' + pace + ' = ' + lens.view);
+      show(4);
+      expect(lens.view).toBe('who');
+      const p = { eye: cam.eye, yaw: cam.look.yaw, pitch: cam.look.pitch, fov: cam.fov };
+      const eye = spot(p, talk.who.eyes, aspect),
+        chin = spot(p, { ...talk.who.eyes, y: talk.who.eyes.y - 0.128 }, aspect);
+      expect(Math.abs(eye.x)).toBeLessThan(0.23);
+      expect(eye.y).toBeGreaterThan(0.31);
+      expect(chin.y).toBeGreaterThan(-0.15);
+      talk.choices = false;
+      talk.speaks = 'hero';
+      show(0.8);
+      if (lens.cuts !== cuts) bad.push(name + ' at ' + pace + ' changed');
+      expect(lens.view).toBe('who');
+    }
+  phys.world.free();
+  expect(bad).toEqual([]);
+}, 30000);

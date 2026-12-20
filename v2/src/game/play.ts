@@ -529,6 +529,8 @@ export class Play {
     for (const o of this.s.town?.crowd.awake ?? []) if (by(o.pos, feet)) others.push(o.pos);
     const said = b.now?.who;
     return {
+      // Hear the reply across Shan's face before cutting back to the Courier.
+      reaction: b.now?.id === 'you.sunrise' || b.now?.id === 'shan.door' || b.now?.id === 'you.nothing' || b.now?.id === 'you.fishing',
       id: b.who, others, choices: !!b.choices, brief: this.lone, speaks: said === 'courier' ? 'hero' : said === b.who ? 'who' : null,
       who: { feet: p.pos, eyes: eyes(p.pos, p.facing, this.crown(b.who), tallOf(b.who, !!this.game.chapter) ?? 1.7) }, hero: { feet, eyes: eyes(feet, hero.facing, crownOf(this.courier), 1.74) },
     };

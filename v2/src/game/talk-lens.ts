@@ -1,5 +1,5 @@
-// The pictures of a talk. It opens on both people; then it cuts to whoever speaks, close enough that the face can act, from
-// beside the other one's shoulder; the Courier's own lines the other way round; and back to both for a choice. A cut and
+// Open on both people, then cut over a shoulder to the speaker's face.
+// Choices show both unless a reaction is held across the question. A cut and
 // never a swing, no two of them soon after each other, and always from the same side of the line between the two. A picture
 // is taken only from where nothing solid and nobody stands in it: where there is no such place it stays on both, and where
 // there is none for both the plain camera has the talk (talk-cam.ts).
@@ -18,6 +18,8 @@ export interface Talk {
   speaks: 'who' | 'hero' | null;
   /** which person it is, and whether there is something to choose */
   id: unknown; choices: boolean;
+  /** Stay on the listener while a reply is being considered. */
+  reaction?: boolean;
   /** one line and no more: not worth a cut */
   brief: boolean;
   /** everybody else who stands about */
@@ -28,7 +30,7 @@ export type View = 'both' | 'who' | 'hero';
 
 /** the lens of both is so much narrower than the one on foot */
 const NARROW = 0.62;
-/** s between two cuts at least, and before the first */
+/** Minimum seconds between ordinary reverse cuts and before an opening or prompted portrait. */
 export const APART = 2.5, OPENS = 1.2;
 /** chin to brow (m), and how much of the picture's height it fills on a phone upright, on a phone on its side, on a desktop */
 export const FACE = 0.2;
@@ -71,6 +73,9 @@ export class TalkLens {
   private side = 0;
   private from: Pose | null = null;
   private gone = 0;
+  private reacting = false;
+  private push = 0;
+  private lastZoom = 1;
   private stood: { who: Vec; hero: Vec } | null = null;
   private none = new Set<string>();
   constructor(private readonly phys: Physics) {}
@@ -82,12 +87,21 @@ export class TalkLens {
     const foot: Pose = { eye: { ...cam.eye }, yaw: cam.look.yaw, pitch: cam.look.pitch, fov: cam.fov };
     if (!talk) return this.leave(dt, cam, foot);
     const first = !this.stood, key = (v: View): string => (v === 'hero' ? v : `${v} ${String(talk.id)}`);
-    if (first) { this.t = 0; this.cutAt = -Infinity; this.cuts = 0; this.side = 0; this.none.clear(); }
+    if (first) { this.t = 0; this.cutAt = -Infinity; this.cuts = 0; this.side = 0; this.none.clear(); this.push = 0; this.reacting = false; }
     this.t += dt; this.gone = 0;
     const moved = !first && Math.max(this.who === talk.id ? far(this.stood!.who, talk.who.feet) : 0, far(this.stood!.hero, talk.hero.feet)) > MOVED;
     if (moved) this.none.clear();
-    let to: View = first || talk.choices || talk.brief || !talk.speaks || this.none.has(key(talk.speaks)) ? 'both' : talk.speaks;
-    if (first || (this.t - this.cutAt >= APART && this.t >= OPENS && (moved || key(to) !== this.shown))) {
+    // A portrait holds across a question and its choices, even if the
+    // Courier spoke last. Give a previously obstructed angle one fresh
+    // search when the question starts. A player who advanced past the
+    // question may reach the choice before the ordinary reverse cut. Give
+    // that prompt the same minimum settling time as an opening shot.
+    if (talk.reaction && !this.reacting) this.none.delete(key('who'));
+    this.reacting = !!talk.reaction;
+    const speaker = this.reacting ? 'who' : talk.speaks;
+    let to: View = first || (talk.choices && !this.reacting) || talk.brief || !speaker || this.none.has(key(speaker)) ? 'both' : speaker;
+    const wait = this.reacting && talk.choices && to === 'who' && this.view !== 'who' ? OPENS : APART;
+    if (first || (this.t - this.cutAt >= wait && this.t >= OPENS && (moved || key(to) !== this.shown))) {
       let p = this.plan(to, talk, aspect);
       // (no place for the face alone: both of them, then)
       if (!p && to !== 'both') { this.none.add(key(to)); to = 'both'; p = !moved && key(to) === this.shown ? this.pose : this.plan(to, talk, aspect); }
@@ -100,14 +114,25 @@ export class TalkLens {
     if (!this.pose) return;
     const k = this.from ? smooth(0, 1, Math.min(1, this.t / GLIDE)) : 1;
     if (k >= 1) this.from = null;
-    this.put(cam, this.from ? blend(this.from, this.pose, k) : this.pose, this.view === 'both' ? 1 : 1 - CREEP * Math.min(1, (this.t - this.cutAt) / CREEPS));
+    // Ease in during the question. Keep the face in the top third, clear
+    // of the reply buttons on a portrait phone. Release on the reverse cut.
+    if (this.view !== 'who') this.push = 0;
+    else this.push += ((this.reacting ? 1 : 0) - this.push) * (1 - Math.exp(-3.8 * dt));
+    const zoom = this.view === 'both' ? 1 : 1 - CREEP * Math.min(1, (this.t - this.cutAt) / CREEPS);
+    this.lastZoom = zoom * (1 - 0.215 * this.push);
+    this.put(cam, this.from ? blend(this.from, this.pose, k) : this.pose, this.lastZoom);
     // the camera on foot waits behind the hero, looking at whoever it is
     cam.yaw += angDiff(cam.yaw, Math.atan2(talk.hero.feet.x - talk.who.feet.x, talk.hero.feet.z - talk.who.feet.z)) * (1 - Math.exp(-5 * dt));
   }
   /** the talk is over: back to the camera on foot, along a free way or at once */
   private leave(dt: number, cam: SpringCamera, foot: Pose): void {
     if (!this.pose) { this.stood = null; return; }
-    if (this.stood) { this.stood = null; this.gone = 0; if (!this.free(this.pose.eye, foot.eye)) { this.pose = null; return; } }
+    if (this.stood) {
+      this.stood = null; this.gone = 0;
+      if (!this.free(this.pose.eye, foot.eye)) { this.pose = null; return; }
+      // Start the return at the lens angle the player last saw.
+      this.pose = { ...this.pose, fov: this.pose.fov * this.lastZoom };
+    }
     if ((this.gone += dt) >= GLIDE) { this.pose = null; return; }
     this.put(cam, blend(this.pose, foot, smooth(0, 1, this.gone / GLIDE)), 1);
   }
