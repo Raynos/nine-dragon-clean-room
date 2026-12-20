@@ -1,10 +1,11 @@
 import { expect, it } from 'vitest';
 import { CONNECTION_FLAGS } from '../../src/chapter/connections';
+import { readHunts } from '../../src/chapter/hunts';
 import type { Vec } from '../../src/core/hook';
 import { read, write } from '../../src/game/save';
 import { freshSave } from '../../src/game/state';
 import { districtAt } from '../../src/chapter/connections';
-import { floorNear, GATES, ORDER, point, role } from '../../src/ground/atlas';
+import { floorNear, GATES, ORDER, point, POINTS, role } from '../../src/ground/atlas';
 import { vec } from '../../src/ground/city';
 import { walk } from './walk';
 
@@ -111,6 +112,45 @@ it('keeps a camp cleared through reload and refills from its entrance only when 
   expect(returned.some((f) => !!f.race || distance(f.home, f.pos) > 1)).toBe(true);
 }, 30000);
 
+it('preserves a partially cleared camp and finishes its cooldown even when saved on the kill frame', async () => {
+  const s = await start(), id = 'station-den-1', at = anchor(s, id), { dens } = s.game.fight;
+  place(s, at);
+  const [beaten, ...remaining] = dens.of(id);
+  expect(remaining).toHaveLength(2);
+  const places = remaining.map((f) => f.place);
+  beaten.hit(strike);
+  const coins = s.game.progress.save.coins;
+  expect(s.game.save.hunts?.partial[id].missing).toEqual([beaten.place]);
+
+  const next = await restored(s), resumed = next.game.fight.dens;
+  place(next, at);
+  expect(resumed.of(id).map((f) => f.place)).toEqual(places);
+  expect(next.game.progress.save.coins).toBe(coins);
+  for (const f of resumed.of(id)) f.hit(strike);
+  expect(next.game.save.hunts?.partial[id]).toBeUndefined();
+
+  const last = await restored(next);
+  place(last, at);
+  expect(last.game.fight.dens.cleared(id)).toBe(true);
+  expect(last.game.fight.dens.of(id)).toHaveLength(0);
+  expect(last.game.fight.dens.returnIn(id)).toBeGreaterThan(60);
+}, 30000);
+
+it('reads older camp saves and accepts only unexpired partial rosters of known camps', () => {
+  const returnAt = { 'station-den-3': 140 };
+  expect(readHunts({ returnAt }, 100)).toEqual({ returnAt, partial: {}, defeated: {} });
+  const partial = {
+    'station-den-1': { missing: [1, 1, -1, 2.3, 6, '0'], replaceAt: 500 },
+    'station-den-2': { missing: [0], replaceAt: 99 },
+    'station-den-3': { missing: [0], replaceAt: 130 },
+    'station-elite': { missing: [0], replaceAt: 130 },
+    'unknown-den-1': { missing: [0], replaceAt: 130 },
+  };
+  expect(readHunts({ returnAt, partial }, 100).partial).toEqual({
+    'station-den-1': { missing: [1], replaceAt: 190 },
+  });
+});
+
 it('reports the actual visit, records a sighting, and awards the Blue Rupture gear through the bypass encounter', async () => {
   const s = await start(62), { game } = s, { hunts } = game.chapter!, { dens } = game.fight;
   expect(hunts.report('vein')).toContain(point('vein-rare-2').name);
@@ -213,5 +253,39 @@ it('records and pays the other four named sightings in their own districts', asy
     s.tick(8);
     expect(s.game.save.gear.rewards, id).toContain(id);
     expect(hunts.reports.find((r) => r.id === id)?.rewarded).toBe(true);
+  }
+}, 30000);
+
+it('finds each named visitor at every advertised site and can use the local devices there', async () => {
+  const s = await start(), { game } = s, { dens } = game.fight, { hunts } = game.chapter!;
+  const ids = ['red-thread', 'night-porter', 'glass-eel', 'bell-runner', 'pale-sister', 'blue-rupture'];
+  let round = 0;
+  for (const [districtIndex, district] of ORDER.entries()) {
+    const id = ids[districtIndex], sites = POINTS.filter((p) => p.kind === 'rare' && p.district === district);
+    expect(sites.length, district).toBeGreaterThan(1);
+    for (const [siteIndex, p] of sites.entries()) {
+      while (++round % sites.length !== siteIndex) { /* advance to this visitor's round */ }
+      game.save.seconds = round * 120 + 1 - districtIndex * 13;
+      const at = anchor(s, p.id);
+      expect(districtAt(at), p.id).toBe(district);
+      expect(s.nav.nearest(at, .8), p.id).toBeTruthy();
+      place(s, at);
+      const foe = dens.of(id)[0];
+      expect(foe?.rank, p.id).toBe('rare');
+      expect(distance(foe.home, at), p.id).toBeLessThan(1);
+      expect(hunts.report(district), p.id).toContain(p.name);
+      expect(hunts.reports.find((r) => r.id === id)?.sightings, p.id).toContain(p.name);
+      expect(game.prompt?.text, p.id).toContain(foe.name);
+      if (district === 'vein') {
+        const bypass = hunts.bypass;
+        expect(bypass && s.nav.lineClear(foe.home, bypass), p.id).toBeTruthy();
+      }
+      if (district === 'ward') {
+        dens.engage(id);
+        expect(foe.mirror?.alive, p.id).toBe(true);
+      }
+      foe.hit(strike);
+      s.tick(8);
+    }
   }
 }, 30000);

@@ -60,16 +60,44 @@ export class Dens {
     d.foes = []; d.in = false; d.clearedAt = this.fight.time; d.dead.clear(); d.left.clear();
     d.den = { ...d.den, once: true };
   }
-  /** A cleared camp saved on disk retains its cooldown and entrance. */
-  restore(id: string, remaining: number): void {
+  /** A saved camp retains its cooldown and the posts that are already empty. */
+  restore(id: string, remaining: number, missing: readonly number[] = []): void {
     const d = this.live.get(id);
     if (!d || d.in || d.den.once) return;
-    d.clearedAt = this.fight.time + remaining - (d.den.respawn ?? FOES.respawn);
-    d.first = false;
+    const since = this.fight.time + remaining - (d.den.respawn ?? FOES.respawn);
+    if (missing.length) {
+      d.dead = new Set(missing);
+      d.deadAt = since;
+    } else {
+      d.clearedAt = since;
+      d.first = false;
+    }
   }
   returnIn(id: string): number | null {
     const d = this.live.get(id);
     return d && !d.in && d.clearedAt > -Infinity ? Math.max(0, d.clearedAt + (d.den.respawn ?? FOES.respawn) - this.fight.time) : null;
+  }
+  /** Capture a hunting foe on the kill frame, before a save or streaming tick. */
+  noteReinforcementDefeat(foe: Foe): boolean {
+    const d = this.live.get(foe.den);
+    if (!d?.den.reinforce || foe.place < 0) return false;
+    this.remember(d, foe.place);
+    return true;
+  }
+  reinforcementState(id: string): { remaining: number; missing?: number[] } | null {
+    const d = this.live.get(id);
+    if (!d?.den.reinforce) return null;
+    const ready = this.returnIn(id);
+    if (ready !== null) return { remaining: ready };
+    if (!d.dead.size) return null;
+    const remaining = Math.max(0, d.deadAt + (d.den.respawn ?? FOES.respawn) - this.fight.time);
+    if (d.dead.size === d.den.foes.length) return { remaining };
+    return remaining > 0 ? { remaining, missing: [...d.dead] } : null;
+  }
+  private remember(d: Camp, place: number): void {
+    if (d.dead.has(place)) return;
+    d.dead.add(place);
+    d.deadAt = this.fight.time;
   }
   /** A distant work board can dispatch the next wave. Streaming and the
    * ordinary checks around an entrance still decide when it can appear. */
@@ -94,7 +122,7 @@ export class Dens {
       else if (d.in && !d.foes.some((x) => x.yielded) &&
           ((far > FOES.spawnTo && !d.foes.some((x) => x.awake)) || !d.foes.every((x) => f.ready(x.pos)))) this.empty(d);
       if (!d.in) continue;
-      d.foes = d.foes.filter((x) => { if (!x.alive && x.place >= 0) { d.dead.add(x.place); d.deadAt = f.time; } return x.alive; });
+      d.foes = d.foes.filter((x) => { if (!x.alive && x.place >= 0) this.remember(d, x.place); return x.alive; });
       if (!d.foes.length) { d.in = false; d.clearedAt = f.time; d.dead.clear(); d.left.clear(); continue; }
       if (!d.den.passive && far === 0 && !f.fighter.down) this.wake(d);
     }
@@ -161,7 +189,7 @@ export class Dens {
   /** back home after a chase: the friend of a call goes his own way */
   settle(foe: Foe): void { if (!foe.friend) return; const d = this.live.get(foe.den); if (d) d.foes = d.foes.filter((x) => x !== foe); this.fight.remove(foe); }
   /** the hero fell: whoever still lives is back where they were, whole; whoever was beaten stays beaten */
-  reset(): void { for (const d of this.live.values()) { for (const x of d.foes) if (!x.alive && x.place >= 0) { d.dead.add(x.place); d.deadAt = this.fight.time; } this.empty(d); d.left.clear(); } }
+  reset(): void { for (const d of this.live.values()) { for (const x of d.foes) if (!x.alive && x.place >= 0) this.remember(d, x.place); this.empty(d); d.left.clear(); } }
   /** sent here for a fight that has to be fought */
   keeps(id: string): boolean { return !!this.live.get(id)?.den.once; }
   jets(id: string): readonly Vec[] { return this.live.get(id)?.den.jets ?? []; }

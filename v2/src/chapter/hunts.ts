@@ -77,7 +77,10 @@ const GROUNDS: Record<District, Ground> = {
     elite: 'pressure_chief', rare: { id: 'blue-rupture', variant: 'blue_rupture', sites: 3 }, resident: 'ma',
   },
 };
-const IDS = ORDER.flatMap((district) => [`${district}-den-1`, `${district}-den-2`, `${district}-den-3`, `${district}-elite`]);
+const ROSTERS = new Map(ORDER.flatMap((district) => [
+  ...GROUNDS[district].camps.map(({ guards }, i) => [`${district}-den-${i + 1}`, guards.length] as const),
+  [`${district}-elite`, 1] as const,
+]));
 const RETURN = [65, 75, 85];
 const ROUND = 120, VISIT = 65;
 const range = (sites: number) => Array.from({ length: sites }, (_, i) => i);
@@ -90,15 +93,28 @@ export const HUNT_FLAGS: readonly string[] = ORDER.flatMap((d) => range(GROUNDS[
 export interface HuntSave {
   /** Earliest game time at which a cleared camp can return. */
   returnAt: Record<string, number>;
+  /** Empty posts in unfinished camps, until their replacements can arrive. */
+  partial: Record<string, { missing: number[]; replaceAt: number }>;
   /** Visitors that fell stay away for the rest of their round. */
   defeated: Record<string, number>;
 }
 export function readHunts(value: unknown, seconds: number): HuntSave {
   const returnAt: Record<string, number> = {};
   const raw = value && typeof value === 'object' && 'returnAt' in value ? value.returnAt : null;
-  if (raw && typeof raw === 'object') for (const id of IDS) {
+  if (raw && typeof raw === 'object') for (const id of ROSTERS.keys()) {
     const when = (raw as Record<string, unknown>)[id];
     if (typeof when === 'number' && Number.isFinite(when) && when >= 0) returnAt[id] = Math.min(when, seconds + 90);
+  }
+  const partial: HuntSave['partial'] = {};
+  const leftovers = value && typeof value === 'object' && 'partial' in value ? value.partial : null;
+  if (leftovers && typeof leftovers === 'object') for (const [id, size] of ROSTERS) {
+    if (returnAt[id] !== undefined) continue;
+    const camp = (leftovers as Record<string, unknown>)[id];
+    if (!camp || typeof camp !== 'object' || !('missing' in camp) || !('replaceAt' in camp)) continue;
+    const { missing, replaceAt } = camp;
+    if (!Array.isArray(missing) || typeof replaceAt !== 'number' || !Number.isFinite(replaceAt) || replaceAt <= seconds) continue;
+    const posts = [...new Set(missing.filter((i): i is number => typeof i === 'number' && Number.isInteger(i) && i >= 0 && i < size))];
+    if (posts.length && posts.length < size) partial[id] = { missing: posts, replaceAt: Math.min(replaceAt, seconds + 90) };
   }
   const defeated: Record<string, number> = {};
   const visitors = value && typeof value === 'object' && 'defeated' in value ? value.defeated : null;
@@ -106,7 +122,7 @@ export function readHunts(value: unknown, seconds: number): HuntSave {
     const id = GROUNDS[district].rare.id, round = (visitors as Record<string, unknown>)[id];
     if (typeof round === 'number' && Number.isInteger(round) && round >= 0 && round <= windowAt(district, seconds).round) defeated[id] = round;
   }
-  return { returnAt, defeated };
+  return { returnAt, partial, defeated };
 }
 
 interface Visit { round: number; site: number; at: Vec; bypass: Vec | null }
@@ -148,14 +164,17 @@ export class Hunts {
   entrance(id: string): Vec | null { return this.posts.find((p) => p.id === id)?.entrance ?? null; }
 
   tick(): void {
-    const { g } = this, { dens } = g.fight;
     this.openGrounds();
-    for (const id of IDS) {
-      const left = dens.returnIn(id);
-      if (left !== null) this.save.returnAt[id] = g.save.seconds + left;
-      else if (dens.has(id)) delete this.save.returnAt[id];
-    }
+    for (const { id } of this.posts) this.keepCamp(id);
     for (const d of ORDER) if (this.districts.has(d)) this.visit(d);
+  }
+
+  private keepCamp(id: string): void {
+    const { save, g } = this, state = g.fight.dens.reinforcementState(id);
+    if (state && !state.missing) save.returnAt[id] = g.save.seconds + state.remaining;
+    else delete save.returnAt[id];
+    if (state?.missing) save.partial[id] = { missing: state.missing, replaceAt: g.save.seconds + state.remaining };
+    else delete save.partial[id];
   }
 
   /** Current information for the resident, with the last visit recorded separately in the log. */
@@ -195,8 +214,7 @@ export class Hunts {
       });
       const afterMa = d === 'vein' && g.log.flag('charge-fired');
       const who = afterMa ? 'chow' : resident, { pos } = g.folk.of(who);
-      if (Math.hypot(pos.x - h.x, pos.z - h.z) > 4.1 || Math.abs(pos.y - h.y) > 1.8 || districtAt(pos) !== d ||
-          !fight.clear(fighter.eye, { ...pos, y: pos.y + 1.5 })) continue;
+      if (Math.hypot(pos.x - h.x, pos.z - h.z) > 4.1 || Math.abs(pos.y - h.y) > 1.8 || districtAt(pos) !== d) continue;
       // Leave room to ask just past the story conversation and shop counter.
       add(pos, 4.1, afterMa ? `Ask Chow about ${name}` : `Ask about ${name}`,
         () => g.say(this.report(d), 5), { small: true });
@@ -208,9 +226,14 @@ export class Hunts {
       if (this.districts.has(district) || !districtOpen(district, this.g.log.save.flags)) continue;
       this.districts.add(district);
       this.putGround(district);
-      for (const id of IDS.filter((key) => key.startsWith(district + '-'))) {
+      for (const id of ROSTERS.keys()) {
+        if (!id.startsWith(district + '-')) continue;
         const at = this.save.returnAt[id];
+        const partial = this.save.partial[id];
         if (at !== undefined) this.g.fight.dens.restore(id, Math.max(0, at - this.g.save.seconds));
+        else if (partial && partial.replaceAt > this.g.save.seconds) {
+          this.g.fight.dens.restore(id, partial.replaceAt - this.g.save.seconds, partial.missing);
+        }
       }
     }
   }
@@ -283,6 +306,10 @@ export class Hunts {
 
   private fought(e: FightEvent): void {
     if (e.type !== 'kill') return;
+    if (this.g.fight.dens.noteReinforcementDefeat(e.foe)) {
+      this.keepCamp(e.foe.den);
+      return;
+    }
     for (const d of ORDER) {
       const { id, variant } = GROUNDS[d].rare, v = this.visits.get(d);
       if (!v || e.foe.den !== id || e.foe.variant !== variant) continue;
