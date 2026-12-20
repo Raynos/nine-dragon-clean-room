@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T17:19:04.223026+00:00",
+  "updated": "2026-12-20T17:20:59.010455+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -24009,9 +24009,443 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-service-alley-wear",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-lastmaker-tools.curled-swatch-library",
+      "name": "curled swatch library",
+      "pack": "Lastmaker Counter: cobbler craft",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Eighteen Steps"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lastmaker-tools",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-lastmaker-tools.lastmakers-pair",
+      "name": "lastmakers pair",
+      "pack": "Lastmaker Counter: cobbler craft",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Eighteen Steps"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lastmaker-tools",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-lastmaker-tools.numbered-linen-tape",
+      "name": "numbered linen tape",
+      "pack": "Lastmaker Counter: cobbler craft",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Eighteen Steps"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lastmaker-tools",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-lastmaker-tools.rolled-copper-eyelet-tray",
+      "name": "rolled copper eyelet tray",
+      "pack": "Lastmaker Counter: cobbler craft",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Eighteen Steps"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lastmaker-tools",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-lastmaker-tools.three-windings-spool-stand",
+      "name": "three windings spool stand",
+      "pack": "Lastmaker Counter: cobbler craft",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Eighteen Steps"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lastmaker-tools",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-rain-ferry-dry-goods.nine-ferries-carton",
+      "name": "nine ferries carton",
+      "pack": "Rain Ferry Dry Goods: storefront containers",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Pear Garden",
+        "Taiping Ward",
+        "Rooftop Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-ferry-dry-goods",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-rain-ferry-dry-goods.scallop-enamel-holder",
+      "name": "scallop enamel holder",
+      "pack": "Rain Ferry Dry Goods: storefront containers",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Pear Garden",
+        "Taiping Ward",
+        "Rooftop Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-ferry-dry-goods",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-rain-ferry-dry-goods.stacked-lacquer-trays",
+      "name": "stacked lacquer trays",
+      "pack": "Rain Ferry Dry Goods: storefront containers",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Pear Garden",
+        "Taiping Ward",
+        "Rooftop Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-ferry-dry-goods",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-rain-ferry-dry-goods.tide-heron-tin",
+      "name": "tide heron tin",
+      "pack": "Rain Ferry Dry Goods: storefront containers",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Pear Garden",
+        "Taiping Ward",
+        "Rooftop Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-ferry-dry-goods",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-rain-ferry-dry-goods.two-bottle-wire-carrier",
+      "name": "two bottle wire carrier",
+      "pack": "Rain Ferry Dry Goods: storefront containers",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Pear Garden",
+        "Taiping Ward",
+        "Rooftop Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-ferry-dry-goods",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-windward-market-decor.01-copper-wind-bell",
+      "name": "01 copper wind bell",
+      "pack": "Windward Market: hanging ornaments",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Temple Street",
+        "West Market",
+        "Tea Terraces",
+        "Kite Village",
+        "Cloud Terrace"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windward-market-decor",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-windward-market-decor.02-flight-stitch-pennant",
+      "name": "02 flight stitch pennant",
+      "pack": "Windward Market: hanging ornaments",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Temple Street",
+        "West Market",
+        "Tea Terraces",
+        "Kite Village",
+        "Cloud Terrace"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windward-market-decor",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-windward-market-decor.03-twin-bay-lantern",
+      "name": "03 twin bay lantern",
+      "pack": "Windward Market: hanging ornaments",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Temple Street",
+        "West Market",
+        "Tea Terraces",
+        "Kite Village",
+        "Cloud Terrace"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windward-market-decor",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-windward-market-decor.04-glaze-sample-chain",
+      "name": "04 glaze sample chain",
+      "pack": "Windward Market: hanging ornaments",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Temple Street",
+        "West Market",
+        "Tea Terraces",
+        "Kite Village",
+        "Cloud Terrace"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windward-market-decor",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-windward-market-decor.05-pierced-lattice-plaque",
+      "name": "05 pierced lattice plaque",
+      "pack": "Windward Market: hanging ornaments",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Temple Street",
+        "West Market",
+        "Tea Terraces",
+        "Kite Village",
+        "Cloud Terrace"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windward-market-decor",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-night-stair-books.foldaway-bamboo-reading-easel",
+      "name": "foldaway bamboo reading easel",
+      "pack": "Night Stair Books: literary and writing objects",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Sparrow Town",
+        "West Market",
+        "Studio Nine",
+        "Pear Garden"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-stair-books",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-night-stair-books.mist-ridge-brass-bookends",
+      "name": "mist ridge brass bookends",
+      "pack": "Night Stair Books: literary and writing objects",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Sparrow Town",
+        "West Market",
+        "Studio Nine",
+        "Pear Garden"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-stair-books",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-night-stair-books.night-stair-clothbound-trio",
+      "name": "night stair clothbound trio",
+      "pack": "Night Stair Books: literary and writing objects",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Sparrow Town",
+        "West Market",
+        "Studio Nine",
+        "Pear Garden"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-stair-books",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-night-stair-books.scholars-shale-and-brush",
+      "name": "scholars shale and brush",
+      "pack": "Night Stair Books: literary and writing objects",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Sparrow Town",
+        "West Market",
+        "Studio Nine",
+        "Pear Garden"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-stair-books",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-night-stair-books.upper-stair-evening-bundle",
+      "name": "upper stair evening bundle",
+      "pack": "Night Stair Books: literary and writing objects",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Sparrow Town",
+        "West Market",
+        "Studio Nine",
+        "Pear Garden"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-stair-books",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Night Stair Books: literary and writing objects",
+      "desc": "Five original bookstore props ×2 LOD including uniquely bound book trio, folded illustrated fictional newspaper, bamboo easel, open brass mountain bookends, stone writing well and brush. 29,636→10,178 triangles, ten native Blender imports and zero validator errors/warnings or tiny faces. Actual imported material detail.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-stair-books",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-night-stair-books-1.webp",
+      "morePreviews": [
+        "previews/ultra-night-stair-books-2.webp",
+        "previews/ultra-night-stair-books-3.webp"
+      ]
+    },
+    {
+      "name": "Windward Market: hanging ornaments",
+      "desc": "Five original decorative hanging designs ×2 LOD. 44,174→21,576 triangles, all ten native reimport, Khronos zero errors/warnings/infos, byte-identical rebuild and eight clear-ray/eight solid controls per tier on pierced plaque. Real wood, bronze, cloth and glaze. Three actual 1440×900 previews.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windward-market-decor",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-windward-market-decor-1.webp",
+      "morePreviews": [
+        "previews/ultra-windward-market-decor-2.webp",
+        "previews/ultra-windward-market-decor-3.webp"
+      ]
+    },
+    {
+      "name": "Rain Ferry Dry Goods: storefront containers",
+      "desc": "Five original dry-goods objects ×2 LOD with realistic packaging and shaped surfaces. Original fictional packaging illustrations, embossed biscuit tin, bottle carrier, nested lacquer trays and curved enamel holder. 34,128→13,564 triangles, ten native reimports and validator zero warnings/errors. Actual imported stage, no gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-ferry-dry-goods",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-rain-ferry-dry-goods-1.webp",
+      "morePreviews": [
+        "previews/ultra-rain-ferry-dry-goods-2.webp",
+        "previews/ultra-rain-ferry-dry-goods-3.webp"
+      ]
+    },
+    {
+      "name": "Lastmaker Counter: cobbler craft",
+      "desc": "Five original independent shop props ×2 LOD, actual shoe-last forms, rolled copper eyelets with true open holes, wound thread, numbered linen tape and carved curled swatches. 67,684→25,746 triangles, 10/10 Blender imports, Khronos zero errors/warnings. Three actual labeled close-up proofs; decorative static art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lastmaker-tools",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-lastmaker-tools-1.webp",
+      "morePreviews": [
+        "previews/ultra-lastmaker-tools-2.webp",
+        "previews/ultra-lastmaker-tools-3.webp"
+      ]
+    },
     {
       "name": "Service Alley Street Wear: credited CC0 adaptation",
       "desc": "Five credited Poly Haven CC0 urban models: rusted trash can (GurJas Studios), tyre and decorative barrel stove (MP), utility box (James Ray Cock), dustpan (Balen). Rust can selected independently from upstream side-by-side variants; original named lid/handles, weathered PBR, exact checksum lock and metric ground roots. 30,228→12,688 triangles, ten independent native imports, actual near Three.js photos. Nonfunctional art, not original Nine Dragon sculptures.",
