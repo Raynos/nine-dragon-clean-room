@@ -85,3 +85,6 @@ body.held :is(#game, #touch, #arena, #stops, #scene) { visibility: hidden; } bod
   #screen .item-actions { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
   #screen .body .card .item-actions button { font-size: 14px; white-space: nowrap; }
 }
+#screen .train-print a { display: inline-block; padding: 9px 9px 12px; background: #eee6d6; color: #251f1b; text-decoration: none; font-weight: 700; }
+#screen .train-print img { display: block; width: min(100%, 520px); max-height: 48vh; object-fit: contain; margin-bottom: 8px; background: #191c1c; }
+#screen .train-print a:is(:focus-visible,:hover) { box-shadow: 0 0 0 3px var(--neon); }

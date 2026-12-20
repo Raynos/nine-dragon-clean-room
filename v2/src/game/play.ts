@@ -64,6 +64,9 @@ import { desks, openDesk } from '../chapter/desks';
 import { dressCourier } from '../hero/equipment';
 import { RACK } from '../places/stack/rack';
 import { StreetPower } from '../cityscape/power';
+import type { KitePhoto } from '../chapter/kite';
+import { WindLine } from '../cityscape/kite';
+import { Steps } from '../cityscape/steps';
 import { Market } from '../cityscape/market';
 import { DispatchView } from '../cityscape/dispatch';
 import { YardFight } from '../cityscape/yard-fight';
@@ -155,6 +158,9 @@ export class Play {
   private readonly power: StreetPower | null;
   private readonly court: Court | null;
   private readonly scales: Scales | null;
+  private readonly steps: Steps | null;
+  private exposure: KitePhoto | null = null;
+  private readonly kites: WindLine | null;
   private readonly market: Market | null;
   private readonly dispatch: DispatchView | null;
   private readonly yard: YardFight | null;
@@ -170,7 +176,12 @@ export class Play {
     const { cam, hero, scene, camera, input } = s;
     this.ahead = 'plan' in s.begin.cols ? new Ahead(s.begin.cols) : null;
     this.game = new Game({ place: s.place, hero, rides: s.rides, cols: s.begin.cols, save: s.begin.save });
-    if (this.game.chapter) this.game.chapter.kite.onAim = aim => { cam.yaw = aim.yaw; cam.pitch = aim.pitch; };
+    if (this.game.chapter) {
+      const { kite } = this.game.chapter;
+      kite.print = this.game.save.kite?.photos ? s.begin.keeper?.print ?? null : null;
+      kite.onAim = aim => { cam.yaw = aim.yaw; cam.pitch = aim.pitch; };
+      kite.onPhoto = shot => { this.exposure = shot; };
+    }
     const { fight } = this.game;
     this.framing = new Framing(cam, fight); this.talk = new TalkCam(cam, s.place.phys); this.close = new TalkLens(s.place.phys); this.aim = new AimHelp(cam, fight); this.kit = new Kit(fight);
     this.fightView = new FightView(scene, camera, fight, { wet: [] }, { tier: s.phone ? 'phone' : 'desktop', shared: s.town?.view.shared });
@@ -202,6 +213,8 @@ export class Play {
     this.yard = this.game.chapter && new YardFight(scene, phone);
     this.scales = this.game.chapter && new Scales(scene, this.game.chapter.market);
     this.market = this.game.chapter && new Market(scene, phone);
+    this.steps = this.game.chapter && new Steps(scene, phone);
+    this.kites = this.game.chapter && new WindLine(scene, this.game.chapter.kite);
     this.dispatch = this.game.chapter && new DispatchView(scene, this.game.chapter.station);
     this.stores = this.game.chapter && new Stores(scene, phone, this.game.chapter);
     this.laundry = this.game.chapter && new Rack(scene, phone);
@@ -293,6 +306,13 @@ export class Play {
   eye(dt: number, aspect: number, k: number): SceneLens {
     this.dt = dt; this.k = this.game.moments.k = k;
     const play = this.scenes.lens(dt, aspect, k), { pane } = this.portrait, lens = (this.seen = pane ? this.portrait.lens(innerWidth, innerHeight) : this.bossView.lens(dt, aspect) ?? play), { feet, eyes } = this.looked;
+    if (this.exposure) {
+      const { from, subject } = this.exposure;
+      const dx = subject.x - from.x, dy = subject.y - from.y, dz = subject.z - from.z;
+      this.seen = { eye: from, look: { yaw: Math.atan2(-dx, -dz), pitch: Math.atan2(dy, Math.hypot(dx, dz)) },
+        roll: 0, fov: aspect < 1 ? 49 : 36, heroShown: false };
+      return this.seen;
+    }
     // whoever stands before the hero, or before the one who speaks to them, gives way; a foe not altogether
     clearWay(lens.eye, (this.game.framed || this.game.fight.boss.holds) && !pane ? lens.eye : (pane ? null : eyes) ?? { x: feet.x, y: feet.y + 1.15, z: feet.z }, this.game.framed ? 1 : this.game.fight.fighting ? 0.45 : 0);
     return lens;
@@ -412,6 +432,9 @@ export class Play {
     this.court?.update(cam.eye, this.game.time);
     if (this.game.chapter) this.market?.update(cam.eye, this.game.time, this.game.chapter.market.open, this.game.chapter.market.blinds);
     this.scales?.draw(cam.eye, this.game.time);
+    this.kites?.draw(cam.eye, this.game.time);
+    this.s.view.silk = this.game.chapter?.kite.completed ?? false;
+    if (this.game.chapter) this.steps?.update(cam.eye, this.game.time, this.game.chapter.trolley.state, this.game.chapter.stepsFire.state);
     this.dispatch?.draw(cam.eye);
     this.yard?.update(cam.eye, this.game.time, this.game.log.step('price-on-your-arm')?.goal.do === 'fight', this.game.log.flag('nine-forty'), this.game.log.flag('station-footbridge'), this.game.chapter?.station.phase === 'choose');
     this.stores?.update(cam.eye, this.game.time, this.paused ? 0 : dt);
@@ -419,8 +442,29 @@ export class Play {
     this.shutters?.draw(this.paused ? 0 : dt, cam.eye);
     this.moments.draw(this.paused ? 0 : dt, this.s.hero);
   }
+  /** Copy the rendered city before the browser presents and clears the frame.
+   * No HUD or phone controls appear in the print. Keep storage separate from
+   * the frequent writes to the ordinary save. */
+  private develop(): void {
+    this.exposure = null;
+    const { keeper } = this.s.begin, { kite } = this.game.chapter!;
+    try {
+      const src = this.s.view.renderer.domElement, photo = document.createElement('canvas');
+      const shrink = Math.min(1, 960 / Math.max(src.width, src.height));
+      photo.width = Math.round(src.width * shrink); photo.height = Math.round(src.height * shrink);
+      const ctx = photo.getContext('2d')!;
+      ctx.drawImage(src, 0, 0, photo.width, photo.height);
+      const jpeg = photo.toDataURL('image/jpeg', .87);
+      if (!jpeg.startsWith('data:image/jpeg;base64,')) throw Error('No print');
+      kite.print = jpeg;
+      const temporary = keeper && !keeper.expose(jpeg);
+      this.game.say(temporary ? 'Photo in journal · Download before closing' : 'Train photograph · Saved in your journal', 4);
+      this.dirty = true;
+    } catch { this.game.say('The shutter worked, but the print failed. Mr Ho will still pay.', 5); }
+  }
   /** with the camera where the picture was taken */
   after(dt: number): void {
+    if (this.exposure) this.develop();
     const { cam } = this.s;
     this.fightHud.draw(dt, cam);
     if (this.game.chapter) openDesk(this.game.chapter);

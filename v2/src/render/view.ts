@@ -100,6 +100,8 @@ export class View {
   private capsule: THREE.Object3D[] = [];
   private umbrella: THREE.Mesh;
   private rope: THREE.Mesh;
+  silk = false;
+  private silkThread = new THREE.MeshStandardNodeMaterial({ color: 0xe3371f, emissive: 0xff4b18, emissiveIntensity: 1.25 });
   private marks: { a: Anchor; mesh: THREE.Mesh }[];
   private cars: { g: THREE.Group; doors: THREE.Mesh[]; roof?: THREE.Mesh; walls?: THREE.Mesh[] }[][];
   readonly lines: ReturnType<typeof stackLine>[];
@@ -249,6 +251,8 @@ export class View {
     }
     this.rope.visible = hero.zip !== null;
     if (hero.zip) {
+      this.rope.material = this.silk ? this.silkThread : this.marked;
+      this.rope.scale.x = this.rope.scale.z = this.silk ? 1.84 : 1;
       const from = new THREE.Vector3(feet.x, feet.y + M.grappleFrom, feet.z), to = new THREE.Vector3().copy(hero.zip.a);
       to.lerpVectors(from, to, Math.min(1, hero.zip.t / M.grappleWindup));
       this.rope.position.addVectors(from, to).multiplyScalar(0.5);

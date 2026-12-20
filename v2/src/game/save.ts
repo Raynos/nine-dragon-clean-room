@@ -163,9 +163,20 @@ export class Keeper {
     try { this.shelf.setItem(this.key, write(s)); return true; } catch { return false; }
   }
   tick(dt: number, s: () => GameSave): void { if ((this.t += dt) >= EVERY) this.keep(s()); }
+  /** One optional JPEG per slot. A full or private shelf must not undo a quest. */
+  get print(): string | null {
+    try {
+      const data = this.shelf?.getItem(this.key + '.print');
+      return data && data.length < 610000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(data) ? data : null;
+    } catch { return null; }
+  }
+  expose(jpeg: string): boolean {
+    if (this.shut || !this.shelf || jpeg.length >= 610000) return false;
+    try { this.shelf.setItem(this.key + '.print', jpeg); return true; } catch { return false; }
+  }
   /** for a new game. `last`: this page writes no more, it is about to go */
   forget(last = false): void {
     if (last) this.shut = true;
-    try { this.shelf?.removeItem(this.key); } catch { /* nothing to forget */ }
+    try { this.shelf?.removeItem(this.key); this.shelf?.removeItem(this.key + '.print'); } catch { /* nothing to forget */ }
   }
 }

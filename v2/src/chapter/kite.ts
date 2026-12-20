@@ -49,6 +49,9 @@ export class Kite {
   private save: KiteSave;
   private readonly rig: KiteCanopy;
   private readonly rail;
+  /** Last developed print. The save owns the count, not the image bytes. */
+  print: string | null = null;
+  armed = false;
   onPhoto?: (photo: KitePhoto) => void;
   onAim?: (look: Look) => void;
 
@@ -84,11 +87,21 @@ export class Kite {
     if (!this.open) return null;
     const s = this.save, { pos } = this.g.hero;
     switch (s.phase) {
-      case 'balance': return { at: KITE.latch, text: 'Balance both loaded pans, then latch the canopy' };
+      case 'balance': {
+        const { left, right, balanced } = this.state.pans;
+        return { at: s.held === null && s.weights.includes('rack') ? KITE.rack : KITE.latch,
+          text: balanced ? 'Even at ' + left + ' · Latch the balance' :
+            (s.held !== null ? 'Carrying ' + masses[s.held] + ' · ' : '') + 'Short arm ' + left + ' · Long arm ' + right };
+      }
       case 'climb': return distance(pos, KITE.canopy) < 8 || pos.y < KITE.canopy.y + 1
         ? { at: KITE.canopy, text: 'Find the raised canopy and open your umbrella in the draft' }
         : { at: KITE.land, text: 'Ride the draft or climb the scaffold to Siu’s Roof' };
-      case 'photo': return { at: KITE.roof, text: 'Trim the wind line and frame the moving train' };
+      case 'photo': {
+        if (this.armed) return { at: KITE.roof, text: 'Shutter armed · Keep the line steady on the roof' };
+        const desired = windAt(this.g.save.seconds);
+        return s.trim !== desired ? { at: KITE.line, text: 'Wind wants ' + trimNames[desired] + ' · Line is ' + trimNames[s.trim] }
+          : { at: KITE.roof, text: this.photoTarget ? 'Frame the train and release the shutter' : 'Hold the line · Wait for a moving train' };
+      }
       case 'return': return s.touchedDown ? { at: KITE.ho, text: 'Return to Mr. Ho for the spool' }
         : { at: pos.y > KITE.roof.y - 4 ? KITE.returnLip : KITE.canopy, text: 'Glide back to the canopy or take the scaffold down' };
       default: return null;
@@ -113,13 +126,23 @@ export class Kite {
   }
   tick(): void {
     this.rig.tick(this.raised, this.returning);
+    if (this.armed) {
+      if (!this.atRoof || this.phase !== 'photo' || this.g.fight.fighter.down) this.armed = false;
+      else {
+        const shot = this.picture();
+        if (shot && shot.subject.x > 2 && shot.subject.x < 12) this.develop(shot);
+        else if (this.rail.at !== null && this.rail.to === null && this.rail.aboard === null) {
+          this.rail.send(this.rail.spec.stops[this.rail.at === 0 ? 1 : 0].id);
+        }
+      }
+    }
     const h = this.g.hero, s = this.save;
     if (s.phase === 'climb' && h.grounded && this.atRoof) {
       s.phase = 'photo';
       this.g.bark('ho.wind');
     }
-    if (s.phase === 'return' && h.grounded && Math.abs(h.pos.y - KITE.canopy.y) < 1.25 &&
-        (distance(h.pos, KITE.canopy) < 7 || distance(h.pos, KITE.ho) < 5)) s.touchedDown = true;
+    if (s.phase === 'return' && h.grounded && (distance(h.pos, KITE.ho) < 5 ||
+        Math.abs(h.pos.y - KITE.canopy.y) < 1.25 && distance(h.pos, KITE.canopy) < 7)) s.touchedDown = true;
   }
 
   private weightAt(i: number): Vec {
@@ -128,9 +151,10 @@ export class Kite {
       ? { ...p, x: p.x + (i % 2) * .84, z: p.z + (i < 2 ? -.9 : .9) }
       : { ...p, x: p.x + (i % 2 ? .51 : -.51), z: p.z + (i < 2 ? -.66 : .66) };
   }
-  private get photoOrigin(): Vec {
+  /** The lens is on the kite line above the operator, clear of the parapet. */
+  get photoOrigin(): Vec {
     const p = this.g.hero.pos;
-    return { ...p, y: p.y + 1.65 };
+    return { ...p, y: p.y + 2.65 };
   }
   private facing(from: Vec, to: Vec, { yaw, pitch }: Look): number {
     const x = to.x - from.x, y = to.y - from.y, z = to.z - from.z;
@@ -138,13 +162,13 @@ export class Kite {
   }
   private picture(): KitePhoto | null {
     if (this.phase !== 'photo' || !this.atRoof || this.rail.at !== null || this.rail.v < 1.3) return null;
-    const { fight } = this.g, from = this.photoOrigin, { yaw, pitch } = fight.look;
+    const { fight } = this.g, from = KITE.sky, { yaw, pitch } = fight.look;
     let best: KitePhoto | null = null, score = -Infinity;
     for (const [car, { pose }] of this.rail.cars.entries()) {
-      const subject = { x: pose.x, y: pose.y + 1.8, z: pose.z }, d = distance(subject, from);
-      if (d > 135) continue;
+      if (pose.x < -6 || pose.x > 16 || Math.abs(pose.z - 5) > 11) continue;
+      const subject = { x: pose.x, y: pose.y + 2.98, z: pose.z }, d = distance(subject, from);
       const x = (subject.x - from.x) / d, y = (subject.y - from.y) / d, z = (subject.z - from.z) / d;
-      const dot = this.facing(from, subject, fight.look);
+      const dot = -Math.abs(subject.x - 6);
       if (dot <= score || fight.phys.cast(from.x, from.y, from.z, x, y, z, d - 1.4, G_WORLD)) continue;
       best = { from, subject, yaw, pitch, time: this.g.save.seconds, car }; score = dot;
     }
@@ -153,8 +177,19 @@ export class Kite {
   private takePhoto(): void {
     const { g } = this, s = this.save, photo = this.picture();
     if (s.trim !== windAt(g.save.seconds)) { g.say('Steady the wind line before taking the photo', 3); return; }
-    if (!photo) { g.say('Wait for the train to pass beneath the roof', 3); return; }
-    if (this.facing(photo.from, photo.subject, photo) < Math.cos(Math.PI / 9)) { g.say('Look down toward the passing train', 3); return; }
+    if (this.facing(this.photoOrigin, photo?.subject ?? KITE.frame, g.fight.look) < Math.cos(Math.PI / 9)) {
+      g.say('Look down toward the passing train', 3); return;
+    }
+    if (!photo) {
+      this.armed = true;
+      g.say('Shutter armed · Ho’s second kite will catch the train at the bend', 4);
+      return;
+    }
+    this.develop(photo);
+  }
+  private develop(photo: KitePhoto) {
+    const { g } = this, s = this.save;
+    this.armed = false;
     s.photos = Math.min(999, s.photos + 1);
     s.phase = 'return'; s.touchedDown = false;
     g.log.raise('kite-photo');
@@ -183,6 +218,10 @@ export class Kite {
         g.say('Canopy raised · Follow the draft at the kite scaffold', 4);
       });
     } else if (s.phase === 'photo') {
+      if (this.armed) {
+        add(KITE.roof, padRange, 'Disarm the shutter', () => { this.armed = false; });
+        return;
+      }
       add(KITE.line, 1.35, `Adjust the wind line · ${trimNames[s.trim]}`, () => {
         s.trim = ((s.trim + 1) % 3) as Trim;
         const trim = trimNames[s.trim], desired = trimNames[windAt(g.save.seconds)];

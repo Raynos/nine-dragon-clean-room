@@ -130,3 +130,20 @@ describe('a game left and taken up again', () => {
     expect(g.downs).toBe(0);
   }, 90000);
 });
+it('keeps a developed kite photograph beside its own save and discards malformed prints', () => {
+  const s = shelf(), slot = new Keeper(s,'stack'), other = new Keeper(s,'legacy');
+  const jpeg = 'data:image/jpeg;base64,/9j/4AAQ';
+  expect(slot.expose(jpeg)).toBe(true);
+  expect(other.print).toBeNull();
+  expect(slot.print).toBe(jpeg);
+  slot.keep(freshSave());
+  expect(s.m.get('stack')).not.toContain(jpeg);
+  s.setItem('stack.print', jpeg + '" onclick="bad');
+  expect(slot.print).toBeNull();
+  expect(slot.expose(jpeg + 'x'.repeat(610000))).toBe(false);
+  slot.expose(jpeg);
+  slot.forget(true);
+  expect(slot.print).toBeNull();
+  expect(slot.expose(jpeg)).toBe(false);
+  expect(new Keeper(null).expose(jpeg)).toBe(false);
+});

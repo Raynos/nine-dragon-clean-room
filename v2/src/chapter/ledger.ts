@@ -44,12 +44,14 @@ export function streetLog(c: Chapter): string {
   if (g.log.flag('station-footbridge')) notes.push('Tower Yard · The service bridge beside the platform is open.');
   if (g.save.station?.dispatchBest) notes.push('Parcel dispatch · ' + g.save.station.dispatchBest + '/3 crates loaded on your best run.');
   if (g.log.flag('kite-spool')) notes.push('Goldfish Landing · Ho’s silk is on your hook.');
+  const print = c.kite.print;
   const saved = signals.saved;
   const title = `Inspection tapes · ${saved.length}/${RECEIVERS.length}`;
   const tapes = saved.map((r) => `<li><h4>${r.title}</h4><p>${r.clue}</p><small>${r.place} · ${MHZ(r.frequency)} MHz</small><button data-tape="${r.district}">Listen</button></li>`);
   if (g.log.flag('radio-families')) tapes.push('<li><h4>Occupied</h4><p>Six streets speaking through the train aerial.</p><button data-tape="train">Listen</button></li>');
   else if (saved.length === RECEIVERS.length) tapes.push('<li><h4>One last connection</h4><p>Find the aerial by the last seat in carriage three while the train is moving.</p></li>');
   return `${job ? `<section class="now"><h3>Work board</h3><ul><li><h4>${job.contract.title}</h4><p>${job.text}</p><small>${job.contract.coins} coins · ${job.contract.route}</small></li></ul></section>` : ''}
+    ${print ? `<section class="train-print"><h3>Siu’s Roof · Exposure ${g.save.kite?.photos}</h3><a href="${print}" download="nine-dragon-train.jpg"><img alt="Your photograph of the monorail" src="${print}"><span>Save photograph ↓</span></a></section>` : ''}
     ${sightings.length ? `<section class="been"><h3>Rare sightings</h3><ul>${sightings.join('')}</ul></section>` : ''}
     ${notes.length ? `<section class="been"><h3>Around the city</h3><ul>${notes.map((n) => '<li><p>' + n + '</p></li>').join('')}</ul></section>` : ''}
     ${tapes.length ? `<section class="been tapes"><h3>${title}</h3><ul>${tapes.join('')}</ul></section>` : ''}`;
