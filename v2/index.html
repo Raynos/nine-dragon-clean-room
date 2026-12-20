@@ -113,10 +113,33 @@
       });
     }
     if (q.get('dev') === '1') c.add('dev');
-    // a script that never comes (a new build took its place, or the line dropped): say so, and offer another try
+    // A Pages deployment may replace a hashed file while the previous
+    // index is cached. Fetch one fresh index before offering manual help.
+    // The retry travels with this navigation, even with storage disabled.
+    var retried = q.has('_ndBoot'), leaving = false;
+    if (retried) {
+      var original = new URL(location.href);
+      original.searchParams.delete('_ndBoot');
+      try { history.replaceState(history.state, '', original); } catch (_) {}
+    }
+    function recover(t) {
+      if (leaving) return true;
+      if (retried || !t || t.classList.contains('ready') || t.classList.contains('gone') ||
+          document.body.classList.contains('playing') || navigator.onLine === false) return false;
+      var fresh = new URL(location.href);
+      fresh.searchParams.set('_ndBoot', String(Date.now()));
+      leaving = true;
+      t.querySelector('.say').textContent = 'Reconnecting to the city';
+      setTimeout(function () { location.replace(fresh); }, 450);
+      return true;
+    }
+    document.addEventListener('nine-dragon:missing-script', function (e) {
+      if (recover(document.getElementById('title'))) e.preventDefault();
+    });
     addEventListener('error', function (e) {
       var t = document.getElementById('title');
-      if (!t || !e.target || e.target.tagName !== 'SCRIPT' || t.classList.contains('ready')) return;
+      if (!t || !e.target || e.target.tagName !== 'SCRIPT' || e.target.type !== 'module' ||
+          t.classList.contains('ready') || t.classList.contains('gone') || recover(t)) return;
       t.querySelector('.say').textContent = 'The city did not arrive. Check your connection.';
       t.querySelector('.choices').innerHTML = '<button class="main" onclick="location.reload()">Try again</button>';
       t.classList.add('ready', 'failed');

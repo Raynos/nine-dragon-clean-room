@@ -34,6 +34,16 @@ describe('fetching the takes', () => {
     expect(fetch).toHaveBeenCalledTimes(1);
   });
 
+  it('asks again after a 503 on a spoken line and retains its exact take', async () => {
+    const fetch = vi.fn<typeof globalThis.fetch>().mockResolvedValueOnce(new Response(null, { status:503 }))
+      .mockResolvedValueOnce(new Response(new Uint8Array([7, 5, 6])));
+    vi.stubGlobal('fetch', fetch);
+    expect(new Uint8Array(await files.clip('shan.secret.1',new AbortController().signal))).toEqual(new Uint8Array([7, 5, 6]));
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(fetch.mock.calls[1][0]).toBe(fetch.mock.calls[0][0]);
+    expect(fetch.mock.calls[1][1]?.cache).toBe('reload');
+  });
+
   it('retires a stalled transfer and retries the voice file', async () => {
     vi.useFakeTimers();
     const fetch = vi.fn<typeof globalThis.fetch>().mockImplementationOnce((_, init) => new Promise((_, reject) => {

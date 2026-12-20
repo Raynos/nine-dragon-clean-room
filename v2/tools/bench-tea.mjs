@@ -35,7 +35,8 @@ try {
     const arrive = async (x,z,label) => {
       const start=await page.evaluate(({x,z})=>{
         const w=window.__city;
-        w.hero.teleport({x,y:250.11,z},-2.68);
+        // Mover uses body yaw (+Z). Stand facing the board as Shan arrives.
+        w.hero.teleport({x,y:250.11,z},.46);
         return w.play.game.time;
       },{x,z});
       await page.waitForFunction(({start,label})=>{
@@ -76,10 +77,15 @@ try {
         assert.deepEqual(visit.start,result.visits[0].end);
         await arrive(-64.9,-39.35,'Replay');
       }
-      await page.waitForFunction(()=>window.__city.play.game.prompt?.text.includes('endgames'));
+      const seated=await page.evaluate(()=>window.__city.play.game.time);
+      await page.waitForFunction(({seated,returning})=>{
+        const { game,stores }=window.__city.play;
+        return game.time>seated+1.3 && game.prompt?.text.includes('endgames') && stores.tea?.tops.visible &&
+          stores.counter?.mask===(returning ? 7 : 0);
+      },{seated,returning},{timeout:15000});
       await use();
       await page.locator('.qi-board').waitFor();
-      await page.waitForFunction(()=>[...document.images].every(i=>i.complete));
+      assert.equal(new Set(result.plates).size,2);
       await capture(returning?'return':'start');
       const pocket=await state();
       if (!returning) {
@@ -116,7 +122,10 @@ try {
       await page.waitForTimeout(240);
       await shot(returning?'returned-book':'book');
       await click(page.locator('#screen .shut'));
-      await page.waitForFunction(()=>!window.__city.play.paused);
+      await page.waitForFunction(()=>{
+        const { paused,stores }=window.__city.play;
+        return !paused && stores.counter?.mask===7 && stores.tea?.current===0;
+      });
       visit.end=await state();
       await page.evaluate(()=>window.dispatchEvent(new Event('pagehide')));
     } catch (e) {

@@ -30,7 +30,12 @@ const city = !on('arena') && !q.has('place') && (on('city') || (
 // the old city's builder reads its plan while the engines are still on their way
 if (city) { if (on('old')) wake(); cover.step('script'); }
 (q.has('place') ? import('./places/page').then((m) => m.bootPlace(tier, q)) : on('arena') ? import('./combat/page').then((m) => m.bootArena(tier, q)) : city ? import('./world/page').then((m) => m.bootCity(tier, q)) : import('./course/page').then((m) => m.bootCourse(tier, q))).catch((e) => {
-  cover.fail(String(e?.message ?? e));
-  tag.textContent = `could not start: ${e?.message ?? e}`;
+  // Limit recovery to downloading an application module. A renderer or
+  // gameplay error needs the original diagnostic and must never replay.
+  const message = String(e?.message ?? e);
+  const transfer = /failed to fetch dynamically imported module|importing a module script failed|error loading dynamically imported module|unable to preload CSS/i.test(message);
+  if (transfer && !document.dispatchEvent(new Event('nine-dragon:missing-script', { cancelable:true }))) return;
+  cover.fail(transfer ? 'Check your connection and try again.' : message);
+  tag.textContent = `could not start: ${message}`;
   throw e;
 });
