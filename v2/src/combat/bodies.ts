@@ -58,7 +58,11 @@ const FACES = {
   hurt: { shut: 0.8, browSad: 0.7, jaw: 0.5, wide: 0.5 }, down: { shut: 0.6, browSad: 0.6, jaw: 0.4 }, dead: { shut: 1, jaw: 0.35 }, fight: { browDown: 0.55, squint: 0.2 },
 } satisfies Record<string, FacePose>;
 /** which clip a blow is (hero/anim/clips.ts); what is not here is a chop, or from a gun's owner a swing of the gun */
-const CLIP: Record<string, HeroActionName> = { thread: 'cast', silk_step: 'plunge', toll_rush: 'shove', live_rail: 'thrust', discharge: 'slam', chop: 'chop', run_chop: 'chop', toll: 'aim', whip: 'club', shove: 'shove', whistle: 'whistle', hook: 'haymaker', backhand: 'backhand', slam: 'slam', slash: 'sweep', lunge: 'thrust', drop: 'plunge', burst: 'aim', butt: 'club' };
+const CLIP: Record<string, HeroActionName> = {
+  shield_train: 'shove', trolley: 'whistle', feint: 'cleave', ripple: 'cast', shield_line: 'shove',
+  bell: 'plunge', ward_drop: 'plunge', fog: 'halt', staff: 'sweep', mirror_step: 'thrust',
+  vent: 'slam', freeze: 'aim', grenade: 'cast', scope: 'aim',
+  thread: 'cast', silk_step: 'plunge', toll_rush: 'shove', live_rail: 'thrust', discharge: 'slam', chop: 'chop', run_chop: 'chop', toll: 'aim', whip: 'club', shove: 'shove', whistle: 'whistle', hook: 'haymaker', backhand: 'backhand', slam: 'slam', slash: 'sweep', lunge: 'thrust', drop: 'plunge', burst: 'aim', butt: 'club' };
 /** a kind's own names for its blows, where another kind means something else by the same name */
 const CLIP_OF: Partial<Record<GangKind, Record<string, HeroActionName>>> = {
   hopper: { claw: 'claw' },

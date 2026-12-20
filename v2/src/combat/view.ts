@@ -13,6 +13,7 @@ import { crossbow } from '../look/props';
 import type { Shared } from '../town/shared';
 import type { Arena } from './arena';
 import { FoeBodies, type FoeBody } from './bodies';
+import { Devices } from './devices';
 import type { Tell } from './events';
 import type { Fight } from './fight';
 
@@ -86,6 +87,7 @@ const FLASH = new THREE.Color(HIT_FLASH.color);
 interface Mark { base: THREE.Mesh; fill: THREE.Mesh; /** dark, light; and both again, wider, for when it is locked */ edges: THREE.Mesh[] }
 
 export class FightView {
+  private readonly devices: Devices;
   private bodies = new Map<Foe, Body>();
   private marks = new Map<Tell, Mark>();
   private shapes = new Map<string, THREE.BufferGeometry>();
@@ -117,6 +119,7 @@ export class FightView {
 
   /** `people`: give the foes that have them real bodies, of this tier, in the street's shaders if there is a street */
   constructor(private scene: THREE.Scene, private camera: THREE.PerspectiveCamera, private fight: Fight, arena: Pick<Arena, 'wet'>, people?: { tier: 'phone' | 'desktop'; shared?: Shared }) {
+    this.devices = new Devices(scene);
     this.people = people ? new FoeBodies(scene, camera, people.tier, people.shared) : null;
     // stripes 30 cm wide, the same way everywhere
     this.striped.opacityNode = step(float(0.5), fract(positionWorld.x.add(positionWorld.z).mul(1.2))).mul(0.42).add(0.2);
@@ -249,8 +252,8 @@ export class FightView {
     // a kind that has bodies is a person or is not drawn: a stand-in only for somebody in the fight whom no body could be
     // found for, so that nothing unseen ever strikes
     const person = !!this.people?.has(k.id), real = (b.real = this.people?.of(f) ?? null), top = real ? real.tall * (f.rare ? 1.08 : 1) : k.height;
-    b.group.visible = !person || !!real || f.awake;
-    b.lean.visible = !real;
+    b.group.visible = !person || !!real || f.awake || f.variant === 'drone';
+    b.lean.visible = !real && f.variant !== 'drone';
     if (!b.group.visible) return;
     b.bar.position.y = top + (real ? 0.3 : 0.35); b.bang.position.y = top + (real ? 0.77 : 0.82);
     if (real && this.people) {
@@ -350,11 +353,12 @@ export class FightView {
   /** what to add to the scene this frame; the caller has set the camera */
   draw(dt: number, cam: SpringCamera): void {
     const { fight } = this, { fighter, hero } = fight;
-    this.people?.begin(fight.time, fight.foes, fight.hero.pos, this.camera.position);
+    this.people?.begin(fight.time, fight.foes.filter((f) => f.variant !== 'drone'), fight.hero.pos, this.camera.position);
     for (const f of fight.foes) { let b = this.bodies.get(f); if (!b) this.bodies.set(f, (b = this.lend(f))); this.drawFoe(f, b, dt); }
     for (const [f, b] of this.bodies) if (!fight.foes.includes(f)) { this.scene.remove(b.group); this.bodies.delete(f); this.flash.delete(f); leave(this.spare.bodies, bodyKey(f), b); }
     this.people?.end(dt);
     const tells = new Set(fight.foes.flatMap((f) => (f.act && !f.sparring ? [f.act.tell] : [])));
+    this.devices.draw(fight.foes, tells, fight.time);
     for (const t of tells) this.drawTell(t);
     for (const [t, m] of this.marks) if (!tells.has(t)) { this.scene.remove(m.base, m.fill, ...m.edges); this.marks.delete(t); leave(this.spare.marks, markKey(t), m); }
 
