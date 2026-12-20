@@ -179,7 +179,14 @@ it.each([3, 6])('counts the pump crew, the Car Deck camp and their shots in one 
     }
     if (level === 3 && fight.fighter.hp < fight.fighter.maxHp * .34 && fight.director.tells.some(t =>
       !t.done && !t.struck && t.attack.strike !== 'shot' && t.strikeAt - fight.time <= .1)) s.hand.tap('dodge');
+    // Turn away as a wind-up finishes. Depending on how the gang circles,
+    // following the gunner can otherwise put every attacker in view.
+    const swing = counts.hidden === Infinity && fight.director.tells.find(t =>
+      t.locked && !t.struck && !t.done && t.attack.strike === 'arc' && t.strikeAt - fight.time <= .05);
+    const bearing = s.look.yaw;
+    if (swing) s.look.yaw = Math.atan2(swing.foe.pos.x - s.hero.pos.x, swing.foe.pos.z - s.hero.pos.z);
     s.tick();
+    s.look.yaw = bearing;
     const claiming = new Set(fight.foes.filter((f) => f.act && !f.act.over && f.awake));
     for (const shot of fight.shots.live) if (shot.by !== 'hero') {
       claiming.add(shot.by);

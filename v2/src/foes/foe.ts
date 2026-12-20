@@ -420,6 +420,9 @@ export class Foe {
     this.pickAttack(true);
   }
 
+  // Pursuit must continue anywhere a ground strike is still out of reach.
+  private onLevel(): boolean { return Math.abs(this.pos.y - this.fight.heroGround.y) < 1.3; }
+
   private tickFight(): void {
     const f = this.fight, hero = f.hero, g = f.heroGround;
     if (f.fighter.down) { this.awake = false; return this.goHome(); }
@@ -442,28 +445,37 @@ export class Foe {
     }
     if (this.kind.brain === 'fetch' && !this.fetched && !this.raid) return this.fetch();
 
-    const d = flat(this.pos, g), level = Math.abs(this.pos.y - g.y) < 1.4;
+    const d = flat(this.pos, g), level = this.onLevel();
     const sees = this.sees();
     const asked = this.pickAttack(false);
     if (this.post) return;
 
     // where it wants to stand: at its own distance; while two others attack, a step further back
     const ranged = this.kind.brain !== 'brawl';
-    const keep = this.kind.keep + (asked || ranged ? 0 : this.fight.director.attackers >= FOES.slots ? 2 : 0.7);
+    const busy = f.director.attackers;
+    const duel = !ranged && !this.boss && !f.foes.some(o => o !== this && o.awake && o.alive);
+    const keep = this.kind.keep + (asked || ranged ? 0 : busy >= FOES.slots ? 2 : 0.7);
     const inPlace = level || ranged ? sees : false;
-    if (!inPlace || d > keep + 0.5) {
+    // A circle can lie entirely between two attacks (2.5–3 m for a cleaver).
+    // Step into reach of a ready opener. Preserve space while others swing
+    // and leave ranged attackers and scripted boss positioning alone.
+    const close = duel && this.stT >= .25 && !asked && !busy && d <= keep + .5 &&
+      this.attacks.some(a => a.strike === 'arc' && !a.chained && !a.routed && a.from[0] === 0 &&
+        d > a.from[1] && this.ready(a));
+    if (!inPlace || d > keep + 0.5 || close) {
       const found = this.follow(g, this.speed * (d > keep + 2 || !inPlace ? 1 : 0.7));
       if (!found && sees && this.throws(g)) this.noWay = 0; // it can fight from here
     }
     else {
       this.way = null; this.noWay = 0;
+      if (duel) this.wayT = 0;
       if (d < keep - 1 && d > 0.01) this.steer((this.pos.x - g.x) / d, (this.pos.z - g.z) / d, this.speed * 0.6);
-      else this.circle(g, d);
+      else if (!duel || !asked || !f.inView(this)) this.circle(g, d, duel);
     }
   }
 
-  /** round the hero, by choice toward where the camera can see it; out of the picture, that way and at a walk that gets there */
-  private circle(g: Vec, d: number): void {
+  /** A pack spreads around the flanks. A lone fighter comes into view to square up. */
+  private circle(g: Vec, d: number, duel: boolean): void {
     const f = this.fight, out = this.kind.brain !== 'support' && !f.inView(this);
     this.strafeT -= DT;
     if (out && !this.wasOut) this.strafeT = 0;
@@ -471,7 +483,8 @@ export class Foe {
     if (this.strafeT <= 0) {
       this.strafeT = f.rng.range(1.2, 2.8);
       const off = angDiff(Math.atan2(-Math.sin(f.look.yaw), -Math.cos(f.look.yaw)), Math.atan2(this.pos.x - g.x, this.pos.z - g.z));
-      this.strafe = out || f.rng.chance(0.7) ? (off > 0 ? 1 : -1) : f.rng.sign();
+      const flank = off > 0 ? 1 : -1;
+      this.strafe = duel && out ? -flank : out || f.rng.chance(0.7) ? flank : f.rng.sign();
     }
     if (d < 0.01) return;
     const x = (g.x - this.pos.x) / d, z = (g.z - this.pos.z) / d;
@@ -560,7 +573,7 @@ export class Foe {
   /** asks for the first attack that fits; true when one does */
   private pickAttack(perched: boolean): boolean {
     const f = this.fight, h = f.hero.pos, d = flat(this.pos, h), d3 = Math.hypot(d, h.y - this.pos.y);
-    const level = Math.abs(f.heroGround.y - this.pos.y) < 1.3 && Math.abs(h.y - this.pos.y) < 3.5;
+    const level = this.onLevel() && Math.abs(h.y - this.pos.y) < 3.5;
     if (this.stT < 0.25) return false;
     for (const a of this.attacks) {
       if (a.chained || a.strike === 'call' || (a.routed && f.time > this.routedUntil) || !this.ready(a)) continue;

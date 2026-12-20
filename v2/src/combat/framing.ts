@@ -127,13 +127,16 @@ export class Framing {
   private plan(foe: Foe, feet: Vec, aspect: number, free: boolean): void {
     const { cam, also } = this, will = this.soon(foe), to = Math.atan2(feet.x - will.x, feet.z - will.z), near = Math.hypot(feet.x - foe.pos.x, feet.z - foe.pos.z);
     let best = -Infinity, yaw = cam.yaw, tilt = this.wantTilt, side = 0, over = 0, longest = 0;
-    const now = cam.shot.boom;
+    const now = cam.shot.boom, fightAngle = this.fight.halfView * .7;
     const look = (y: number, s: number, up = 0) => {
       cam.shot.boom = up ? FRAME.overBoom : this.boom;
+      // In a duel the attacker can fill the lens from behind the Courier.
+      // Value a clear attack line, as well as the number of body points visible.
+      const reverse = also || near < .6 ? 0 : Math.max(0, Math.abs(angDiff(y, to)) - fightAngle) * .35;
       for (const t of up ? FRAME.overTilt : FRAME.tilt) {
         const pitch = clamp(Math.max(cam.pitch + t, this.floor(up)), -1.35, 1.3), arm = cam.probe(feet, aspect, y, pitch, this.eye, FRAME.rise + up + this.lift), whole = cam.boom(aspect);
         if (!up) longest = Math.max(longest, arm * whole);
-        const score = this.shows(foe, feet, aspect, y, pitch) - FRAME.lostCost * this.lost(feet, aspect, y, pitch) + (also ? FRAME.second * this.shows(also, feet, aspect, y, pitch) : 0) - FRAME.turnCost * Math.abs(angDiff(cam.yaw, y)) - FRAME.tiltCost * Math.abs(t - FRAME.level) - FRAME.shortCost * (up ? 0.5 : 1 - arm) - this.crowds(feet, aspect, pitch) - FRAME.overCost * up
+        const score = this.shows(foe, feet, aspect, y, pitch) - reverse - FRAME.lostCost * this.lost(feet, aspect, y, pitch) + (also ? FRAME.second * this.shows(also, feet, aspect, y, pitch) : 0) - FRAME.turnCost * Math.abs(angDiff(cam.yaw, y)) - FRAME.tiltCost * Math.abs(t - FRAME.level) - FRAME.shortCost * (up ? 0.5 : 1 - arm) - this.crowds(feet, aspect, pitch) - FRAME.overCost * up
           + (s !== 0 && s === this.side ? FRAME.hold : 0) + (t === this.wantTilt ? FRAME.hold / 2 : 0) + (up && up === this.wantOver ? FRAME.hold : 0);
         if (score > best) { best = score; yaw = y; tilt = t; side = s; over = up; }
       }

@@ -6,8 +6,16 @@ The West Market test starts the authored fish-pump confrontation through its nor
 
 | Player level | Ticks with both groups awake | Ticks with both groups attacking | Peak attackers | Ticks with a hostile shot | Hits | Shortest offscreen warning | Shortest costly warning |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 649 | 0 | 1 | 10 | 5 | 0.800 s | 1.200 s |
-| 6 | 433 | 25 | 2 | 26 | 6 | 0.800 s | 1.200 s |
+| 3 | 649 | 0 | 1 | 10 | 5 | 1.200 s | 1.200 s |
+| 6 | 591 | 13 | 2 | 37 | 5 | 1.450 s | 1.200 s |
+
+After the duel changes, the level-three camera happened to see every damaging strike. To keep checking the offscreen warning, this run turns away for the end of a locked swing before returning to the gunner. Both groups must still contribute, projectiles count until they land, and the original timing and overlap requirements apply.
+
+### A cleaver on Covered Road
+
+A player holding still could leave the fighter walking in a circle for at least eleven seconds. The short chop reaches from 0–2.5 m, the run starts at 3 m and the fighter used to orbit between them. The stair also exposed a difference between the maximum height for circling and for striking. One opponent now closes the gap and steps into view. Groups continue to use the flanks. The idle camera values an unobstructed line to the opponent even when the attacker is between the hero and the eye. Turning the camera by hand keeps priority.
+
+The [distance tests](../../../v2/tests/combat/reach.test.ts) cover both sides, three gaps and the longer chop. The [street tests](../../../v2/tests/chapter/street-duels.test.ts) reproduce four starting places using real Square ground. All four reached a stationary target inside six seconds, without a rescue. The human test is whether the incoming attack is as legible on a small screen when you are moving.
 
 The Hawk stress test uses his authored first-phase moves, a visor gunner and a reinforcement actually called by a runner. The peak was two attackers, including 29 ticks with Hawk and an add attacking together. The 300-second mixed crowd and 600-second arena soak also passed. Across the soak, 52 hits and eight defeats occurred. The shortest warning was 0.600 s. Sampled contacts stayed inside the warning geometry within the test’s 0.15 m tolerance.
 
