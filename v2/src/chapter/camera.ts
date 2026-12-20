@@ -14,6 +14,7 @@ import { ScenePlayer, type SceneLens } from '../scene/player';
 import { ARRIVAL, ARRIVAL_SPEECH, FILMS, LUNCH, SLEEVE, CHECK } from './direction';
 import { EVICTION, MARKS, KNIFE, SHEET } from './ward-scenes';
 import { Negative } from './negative';
+import { WINDOW_SEAT, ON_THE_WIRE } from './hawk-scenes';
 import { NEGATIVE_CUT, SHUTTERS_CUT, UNDER_SCALES } from './pole-scenes';
 import { handoff } from './stair-hands';
 import { DeliveryProps } from './delivery';
@@ -56,12 +57,13 @@ export class ChapterScenes {
     else if (!game.log.flag('steps-open')) this.player.prime([NEGATIVE_CUT, SHUTTERS_CUT, UNDER_SCALES]);
     else if (!game.log.flag('ward-open')) this.player.prime([EVICTION, MARKS]);
     else if (!game.log.flag('vein-open')) this.player.prime([KNIFE, SHEET]);
+    else if (!game.log.flag('hawk-answered')) this.player.prime([WINDOW_SEAT, ON_THE_WIRE]);
   }
 
   private go(id: SceneId): boolean {
     const scene = FILMS[id];
     if (!scene || this.player.play(scene, true)) return false;
-    if (id === 'under-the-scales') this.game.fight.boss.hideVerdict(true);
+    if (id === 'under-the-scales' || id === 'on-the-wire') this.game.fight.boss.hideVerdict(true);
     this.id = id;
     this.game.framed = true;
     this.game.hushStreet();
@@ -101,7 +103,8 @@ export class ChapterScenes {
       if (seen && id === 'carriage-three') p.prime([NEGATIVE_CUT, SHUTTERS_CUT, UNDER_SCALES]);
       if (seen && id === 'under-the-scales') p.prime([EVICTION, MARKS]);
       if (seen && id === 'wet-paint') p.prime([KNIFE, SHEET]);
-      if (id === 'under-the-scales') g.fight.boss.hideVerdict(false);
+      if (seen && id === 'a-sheet-of-carbon') p.prime([WINDOW_SEAT, ON_THE_WIRE]);
+      if (id === 'under-the-scales' || id === 'on-the-wire') g.fight.boss.hideVerdict(false);
     }
   }
   crown(_id: PersonId): null { return null; }
@@ -226,6 +229,12 @@ export class ChapterScenes {
             hero.contact = { weight, right: { ...touch(grips.courier, [-.17, -.12, -1], [.95, .28, -.14]), pinch: true },
               left: point(-.15, .91, .98), lean: .16, curl: .83 };
           }
+        }
+        if (run.data.id === 'on-the-wire') {
+          const hawk = now.get('hawk')!;
+          const take = run.score.lines.find(l => l.id === 'hawk.ma')!.t;
+          if (t < take - .68) hawk.low = true;
+          else hawk.contact = { weight: 1, bow: .14 + .19 * Math.max(0, 1 - (t - take + .68)), curl: .27 };
         }
         if (run.data.id === 'under-the-scales') {
           const pole = now.get('pole')!;

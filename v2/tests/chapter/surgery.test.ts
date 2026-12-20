@@ -107,7 +107,10 @@ it('distinguishes an ordinary parry from a precise mask break and restores that 
   expect(resumed.hit(blow).killed).toBe(true);
   next.tick();
   expect(next.game.fight.dens.cleared(SURGERY_DEN)).toBe(true);
-  expect(next.game.chapter!.surgery.phase).toBe('cleared');
+  const after = next.game.chapter!.surgery.state;
+  expect(after.phase).toBe('cleared');
+  expect(after.blackout).toBe(false);
+  expect(after.beams.some(beam => beam.on)).toBe(false);
   expect(next.game.log.flag('surgery-mask-beaten')).toBe(true);
 }, 30000);
 

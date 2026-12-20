@@ -6,6 +6,7 @@ import { SQUARE_Y } from '../ground/atlas';
 import { DEBT, INSPECTION, TABLE } from './campaign';
 import { close, dialogue, track, type Point } from './shots';
 import { EVICTION, MARKS, KNIFE, SHEET } from './ward-scenes';
+import { WINDOW_SEAT, ON_THE_WIRE } from './hawk-scenes';
 import { NEGATIVE_CUT, SHUTTERS_CUT, UNDER_SCALES } from './pole-scenes';
 export { close, dialogue, track } from './shots';
 
@@ -223,6 +224,7 @@ export const CHECK: SceneData = {
   ],
 };
 export const FILMS: Partial<Record<SceneId, SceneData>> = {
+  'window-seat': WINDOW_SEAT, 'on-the-wire': ON_THE_WIRE,
   'the-key-bowl': EVICTION, 'wet-paint': MARKS, 'operating-light': KNIFE, 'a-sheet-of-carbon': SHEET,
   'the-negative': NEGATIVE_CUT, 'shutters-down': SHUTTERS_CUT, 'under-the-scales': UNDER_SCALES,
   arrival: ARRIVAL, 'the-table': LUNCH, 'seven-sleeve': SLEEVE, 'carriage-three': CHECK,

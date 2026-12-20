@@ -57,11 +57,11 @@ export class Surgery {
   get state() {
     const phase = this.phase, elapsed = this.elapsed, sweep = this.sweep;
     const lamps = lanes.map((l, i) => ({ name: l.name, at: l.reset, lit: this.lampLit(i) }));
-    const blackout = phase !== 'idle' && phase !== 'emergency' && lamps.some((l) => !l.lit);
+    const blackout = (phase === 'blackout' || phase === 'revealed') && lamps.some((l) => !l.lit);
     const beams = lanes.map((l, i) => {
       const focus = { ...l.flank, x: l.flank.x + 2.15 * Math.sin(elapsed * 1.95) };
       const fixed = lamps[i].lit;
-      return { from: l.from, to: fixed ? l.flank : focus, fixed, on: phase !== 'idle' && (fixed || sweep === i) };
+      return { from: l.from, to: fixed ? l.flank : focus, fixed, on: phase !== 'idle' && phase !== 'cleared' && (fixed || sweep === i) };
     });
     return { phase, blackout, lamps, beams,
       mask: this.fighter ? { at: { ...this.fighter.pos }, facing: this.fighter.facing, cracked: this.fighter.maskCracked,

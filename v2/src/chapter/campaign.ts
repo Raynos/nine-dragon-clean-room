@@ -56,6 +56,9 @@ export const NUMBERS: ChapterLine[] = ['ling.marks','you.rent','ling.alike','you
 export const SCALPEL: ChapterLine[] = ['fong.pulse','fong.burn','ling.pulse','fong.knife','you.left','fong.light','ling.switch','mask.hello'];
 export const CARBON: ChapterLine[] = ['fong.after','you.count','fong.paper','ling.ink','you.nine','fong.kilos','ling.stamp','you.time','ling.alarm'];
 
+export const SIGHT: ChapterLine[] = ['you.fins','hawk.table','you.window-seat','hawk.agree','you.counted','hawk.dumplings','ling.move'];
+export const WIRE: ChapterLine[] = ['you.who','hawk.ma','ling.name','hawk.client','you.wrong','hawk.coat','you.blue','hawk.chose'];
+
 export const MAIN: Quest[] = [{
   id: 'dead-drop', name: 'Dead Drop', district: 'dragon-gate-square', level: 1, main: true, xp: 30, coins: 36,
   steps: [
@@ -130,9 +133,9 @@ export const MAIN: Quest[] = [{
   id: 'hawk', name: 'Hawk', district: 'dragon-vein', level: 5, main: true, after: ['the-surgeon'], xp: 92, coins: 118,
   steps: [
     { ...fight('Break the line of spotters in the valve house', vein('valve-house'), 61), start: ['ling.roster'] },
-    { text: 'Find Hawk above the pipe works', goal: { do: 'go', at: vein('works'), near: 5 }, start: ['ling.works'], xp: 18 },
+    { text: 'Find Hawk above the pipe works', goal: { do: 'scene', at: vein('works'), id: 'window-seat', say: SIGHT }, start: ['ling.works'], xp: 18 },
     { ...fight('Follow Hawk onto the red main', vein('hawk'), 130) },
-    { text: 'Get Hawk’s answer on the wire', goal: { do: 'use', at: vein('red-pipe'), verb: 'Open Ling’s channel' }, flag: 'hawk-names-ma' },
+    { text: 'Get Hawk’s answer on the wire', goal: { do: 'scene', at: vein('red-pipe'), id: 'on-the-wire', say: WIRE }, flag: 'hawk-names-ma' },
     { text: 'Decide what happens to the shooter', goal: { do: 'talk', to: 'ling', say: [{
       choose: [{ say: 'you.leave-hawk', then: ['hawk.witness'], flag: 'hawk-spared' },
         { say: 'you.end-hawk', then: ['ling.captured'], flag: 'hawk-finished' }],
