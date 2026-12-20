@@ -292,7 +292,7 @@ export class GameHud {
     const battery = g.chapter?.battery, reserve = !trip && !alarm && battery?.objective;
     const surge = g.chapter?.surge, relief = !trip && !alarm && !reserve && surge?.objective;
     const pump = g.chapter?.fishPump, fish = !trip && !alarm && !reserve && !relief && pump?.objective;
-    const surgical = g.chapter?.surgery.objective, lap = g.chapter?.kite.lap ?? g.chapter?.archive.lap;
+    const surgical = g.chapter?.surgery.objective, lap = g.chapter?.kite.lap ?? g.chapter?.archive.lap ?? g.chapter?.vents.lap;
     const local = !power && !race?.next ? trip || lap || alarm || reserve || relief || fish || surgical || (trainJob && request) || null : null;
     const work = race?.checkpoint ?? power?.target ?? local?.at ?? job?.at;
     let extra = '';

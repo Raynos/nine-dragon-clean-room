@@ -28,6 +28,7 @@ import { SwitchPuzzle } from './switch';
 import { Partner } from './shan';
 import { districtShops } from './vendors';
 import { Challenges } from './challenges';
+import { SteamClimb } from './steam';
 import { COLLECTOR, squareShutter, storyWave } from './encounters';
 
 export type Offer = (at: Vec, reach: number, label: string, action: () => void,
@@ -46,6 +47,7 @@ export class Chapter {
   readonly defense: YardDefense;
   readonly heat: Heat;
   readonly surge: Surge;
+  readonly vents: SteamClimb;
   readonly battery: Battery;
   readonly archive: Archive;
   readonly hawk: Hawk;
@@ -79,6 +81,7 @@ export class Chapter {
     this.defense = new YardDefense(g);
     this.heat = new Heat(g);
     this.surge = new Surge(g);
+    this.vents = new SteamClimb(g);
     this.battery = new Battery(g);
     this.archive = new Archive(g);
     this.hawk = new Hawk(g);
@@ -144,6 +147,7 @@ export class Chapter {
     this.escape.tick();
     this.defense.tick();
     this.surge.tick();
+    this.vents.tick();
     this.battery.tick();
     this.shoes.tick();
     if (log.flag('brake-strap') && !this.trolley.repaired) this.trolley.repair();
@@ -181,6 +185,7 @@ export class Chapter {
     this.trolley.offer(add);
     this.heat.offer(add);
     this.surge.offer(add);
+    this.vents.offer(add);
     this.battery.offer(add);
     this.stepsFire.offer(add);
     this.market.offer(add);

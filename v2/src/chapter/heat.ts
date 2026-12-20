@@ -155,7 +155,7 @@ export class Surge {
       this.draft(r.vented);
       return;
     }
-    if (!g.connections?.isOpen('vein') || g.riding || this.now < this.save.next || dist(g.hero.pos, PRESSURE.yard) > 17) return;
+    if (!g.connections?.isOpen('vein') || g.chapter?.vents.active || g.riding || this.now < this.save.next || dist(g.hero.pos, PRESSURE.yard) > 17) return;
     this.save.run = { until: this.now + (g.log.flag('heat-balanced') ? FAMILY : LIMIT), vented: false };
     g.bark('chow.surge');
   }

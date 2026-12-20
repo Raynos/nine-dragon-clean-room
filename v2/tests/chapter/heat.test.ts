@@ -4,12 +4,14 @@ import { read, write } from '../../src/game/save';
 import { freshSave } from '../../src/game/state';
 import { M } from '../../src/metrics';
 import { HEAT, PRESSURE } from '../../src/places/stack/heat';
+import { STEAM_CLIMB } from '../../src/chapter/steam';
+import { CHALLENGES } from '../../src/chapter/challenges';
 import { walk } from './walk';
 
 type Play = Awaited<ReturnType<typeof walk>>;
 const dist = (p: Vec, q: Vec) => Math.hypot(p.x - q.x, p.y - q.y, p.z - q.z);
 
-async function start(what: 'heat' | 'surge', route: 0 | 1 = 0, balanced = false) {
+async function start(what: 'heat' | 'surge' | 'steam', route: 0 | 1 = 0, balanced = false, steamSurge = 126) {
   const fixture = await walk('Vein events'), save = freshSave();
   save.quests.done.push('dead-drop', 'price-on-your-arm', 'red-pole', 'eighteen-down', 'the-surgeon', 'hawk', 'the-engineer', 'forty-thousand');
   save.quests.flags.push('bounty', 'market-open', 'steps-open', 'ward-open', 'vein-open');
@@ -23,7 +25,7 @@ async function start(what: 'heat' | 'surge', route: 0 | 1 = 0, balanced = false)
     save.spot = { at: HEAT.trace, on: 'dragon-vein:return-line' };
   } else {
     save.spot = { at: PRESSURE.routes[route].at, on: 'dragon-vein/V5' };
-    save.surge = { next: 0, route };
+    save.surge = { next: what === 'steam' ? steamSurge : 0, route };
   }
   const s = await walk(`Vein ${what}`, save);
   s.tick(12);
@@ -164,3 +166,54 @@ it('removes steam on timeout and puts the crew on the other vent for each retry'
   expect(surge.state.phase).toBe('warning');
   expect(surge.state.vent).toEqual(PRESSURE.routes[1].at);
 });
+
+it.each([0, 1] as const)('takes the real steam ascent through vent %s and records the upper wheel', async (route) => {
+  const s = await start('steam', route), { challenges, vents, surge } = s.game.chapter!, x = PRESSURE.routes[route];
+  const coins = s.game.progress.save.coins;
+  place(s, STEAM_CLIMB.timed);
+  use(s, 'Start the steam ascent');
+  expect(vents.state.mode).toBe('timed');
+  expect(vents.state.jets.every(j => j.on)).toBe(true);
+  place(s, x.at);
+  s.look.yaw = route ? -Math.PI / 2 : 0;
+  s.hand.press('jump');
+  until(s, 1.65, () => s.hero.st === 'glide');
+  s.hand.release('jump');
+  until(s, 10, () => s.hero.pos.y > 215 && Math.hypot(s.hero.pos.x - x.landing.x, s.hero.pos.z - x.landing.z) < 1.4);
+  s.hand.tap('jump');
+  until(s, 1.65, () => s.hero.grounded);
+  expect(vents.state.route).toBe(route);
+  expect(surge.state.phase).toBe('idle');
+  expect(challenges.best('vein')).toBeNull();
+
+  s.look.yaw = 0;
+  until(s, 4, () => {
+    const p = s.hero.pos, dx = x.wheel.x - p.x, dz = x.wheel.z - p.z;
+    s.hand.move.x = Math.max(-.62, Math.min(.62, dx));
+    s.hand.move.y = Math.max(-.62, Math.min(.62, -dz));
+    return dist(s.hero.pos, x.wheel) < 1;
+  });
+  s.hand.move.x = s.hand.move.y = 0;
+  use(s, 'Touch the upper pressure wheel', 24);
+  expect(vents.state.mode).toBe('idle');
+  expect(challenges.best('vein')).toBeGreaterThan(0);
+  expect(challenges.cosmetics[0]?.id).toBe('steam-streamer');
+  expect(s.game.progress.save.coins).toBe(coins + CHALLENGES.vein.coins);
+}, 30000);
+
+it('works as open practice and cannot award a time after the steam clock runs out', async () => {
+  const s = await start('steam', 0, false, 130), { vents, challenges } = s.game.chapter!;
+  const at = PRESSURE.routes[0].at;
+  use(s, 'Open the north steam vent', 36);
+  expect(vents.state.mode).toBe('free');
+  expect(s.place.updraft(at)).toBeGreaterThan(0);
+  use(s, 'Close the steam vent');
+  expect(s.place.updraft(at)).toBe(0);
+  place(s, STEAM_CLIMB.timed);
+  use(s, 'Start the steam ascent');
+  s.game.save.seconds += CHALLENGES.vein.limit + 2;
+  s.tick(2);
+  expect(vents.state.mode).toBe('practice');
+  expect(s.place.updraft(at)).toBeGreaterThan(0);
+  expect(challenges.best('vein')).toBeNull();
+}, 30000);
