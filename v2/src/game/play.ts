@@ -254,7 +254,8 @@ export class Play {
     this.steps = this.game.chapter && new Steps(scene, phone);
     this.hawkSight = this.game.chapter && new HawkSight(scene, this.game.chapter, body.bones[body.rig.id.chest], s.lights?.look.lamps);
     this.fightView.hawkHasSight = !!this.hawkSight;
-    this.gauges = this.game.chapter && new GaugeYard(scene, this.game.chapter, s.lights?.look.lamps);
+    this.gauges = this.game.chapter && new GaugeYard(scene, this.game.chapter, s.lights?.look.lamps,
+      (cue,pos,pitch) => s.sound.audio.play(cue,{pos,pitch,volume:1.16}));
     this.evacuation = this.game.chapter && new Evacuation(scene, phone);
     this.clinic = this.game.chapter && new SurgeryLights(scene, this.game.chapter.surgery, s.lights?.look.lamps);
     this.theatre = this.game.chapter && new Theatre(scene, this.game.chapter, s.lights?.look.lamps);
@@ -517,10 +518,13 @@ export class Play {
     this.s.view.silk = this.game.chapter?.kite.completed ?? false;
     if (this.game.chapter) {
       const { archive, battery, stepsFire, trolley, surgery } = this.game.chapter;
-      this.evacuation?.update(cam.eye, this.game.time, this.game.chapter.escape.state);
+      const escape=this.game.chapter.escape.state;
+      this.evacuation?.update(cam.eye, this.game.time, escape);
       this.steps?.update(cam.eye, this.game.time, trolley.state, stepsFire.state);
       const { hawk, heat, surge } = this.game.chapter;
-      this.vein?.update(cam.eye, this.game.time, hawk.state, heat.state, surge.state);
+      this.vein?.update(cam.eye, this.game.time, hawk.state, heat.state, surge.state,
+        escape.vent ? 1 : escape.phase==='vein' && escape.branch==='pursue' && !escape.seal ? .156 : 0,
+        this.game.chapter.defense.state.defenses[1].cooldown);
       this.archive?.update(cam.eye, this.game.time, archive.state);
       this.ward?.update(cam.eye, this.game.time, surgery.state.blackout, battery.state);
     }

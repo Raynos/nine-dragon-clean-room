@@ -5,15 +5,16 @@ import type { Hawk } from '../chapter/hawk';
 import { Geo, S, V3 } from '../look/geo';
 import { abs, attribute, cameraPosition, cameraViewMatrix, dot, float, fract, length, mix, positionGeometry, sin, smoothstep, step, texture, uniform, vec2, vec3, vec4 } from '../look/tsl';
 import { HAWK_ARENA as A } from '../places/stack/hawk';
+import { GAUGE } from '../places/stack/defense';
 import { PRESSURE } from '../places/stack/heat';
 import { PRACTICE } from '../places/stack/vein';
 import { AMBER, BOTH, CIRCLE, JADE, STEEL } from './hoist';
 import type { SurgeState } from './pressure';
 
-const OUTLETS = [A.riser,A.duelVent,...A.pipeVents,...PRESSURE.routes.map(r => r.at),PRACTICE];
-const HEIGHTS = [12.5,5,5,5,29.5,29.5,12.08];
-const RADII = [1.391,1.169,1.169,1.169,1.506,1.506,1.414];
-const PULSE = [0,1,2,3,4,5,6] as const;
+const OUTLETS = [A.riser,A.duelVent,...A.pipeVents,...PRESSURE.routes.map(r => r.at),PRACTICE,GAUGE.blow];
+const HEIGHTS = [12.5,5,5,5,29.5,29.5,12.08,4.47];
+const RADII = [1.391,1.169,1.169,1.169,1.506,1.506,1.414,.85];
+const PULSE = [0,1,2,3,4,5,6,7] as const;
 export type HawkState = Hawk['state'];
 
 function jets(noise: THREE.Texture, phone: boolean) {
@@ -99,12 +100,16 @@ export class Plumes {
     steam.renderOrder = 2;
     this.group.add(new THREE.Mesh(iron.build(),paint),new THREE.Mesh(flags.build(),this.jets.ribbon),steam);
   }
-  update(seconds:number,hawk:HawkState,surge:SurgeState) {
+  update(seconds:number,hawk:HawkState,surge:SurgeState,pursuit=0,purge=0) {
     this.jets.time.value = seconds;
     for (const [i,v] of hawk.vents.entries()) {
       this.jets.amount[i].value = v.phase === 'blow' ? 1 : v.phase === 'hiss' ? .146+.032*Math.sin(seconds*18.2) : 0;
     }
     for (const i of [0,1]) this.jets.amount[4+i].value = i !== surge.route ? 0 : surge.draft ? 1 : surge.phase === 'warning' ? .138 : 0;
+    // The pursuit borrows the north mouth even if the optional surge
+    // event is idle. Warn at the grating before the full column goes up.
+    if(pursuit) this.jets.amount[4].value=Math.max(this.jets.amount[4].value,pursuit);
+    this.jets.amount[7].value=Math.min(1,Math.max(0,(purge-14.42)*.8));
     this.jets.amount[6].value = .986 + .013*Math.sin(seconds*3.917);
   }
 }

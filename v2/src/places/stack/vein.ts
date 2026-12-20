@@ -1,5 +1,6 @@
 // Dragon Vein. The Works sight breaks are real solid pipe packs. Keep
 // these clear of the outside stair and the plume at the gallery opening.
+import { yardBoundaries } from './defense';
 import { SQUARE_Y as F } from '../../ground/atlas';
 import { awning, flats, line, pendant, pipes, shop, sign, supper, X, Z } from './streets';
 import { ESCAPE } from './escape';
@@ -28,6 +29,7 @@ function heatWorks(b: Build) {
 }
 
 export function vein(b: Build) {
+  yardBoundaries(b);
   b.updrafts.push({ ...PRACTICE, y0: PRACTICE.y - .1, y1: F - 31.92, r: 1.647, lift: 7.2, keeps: 3.3 });
   const { x, y, z } = ESCAPE.clutch;
   b.box('metal', [x - .62, x + .62], [y, y + 2.17], [z - .38, z + .38], { ghost: true });

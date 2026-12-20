@@ -3,6 +3,7 @@ import type { Chapter } from '../chapter/chapter';
 import type { ScenePlayer } from '../scene/player';
 import type { Vec } from '../core/hook';
 import type { LampField } from '../look/lamps';
+import { emergencySeal, reliefGong } from './emergency';
 import { GAUGE } from '../places/stack/defense';
 import { faultPier } from './pier';
 import { copyDesk } from './copy-desk';
@@ -76,12 +77,19 @@ export class GaugeYard {
   private readonly desk=copyDesk();
   private readonly pier=faultPier();
   private readonly east=shutter();
+  private readonly gong=reliefGong();
+  private readonly seal;
+  private presented=false;
+  private readonly previous=[0,0,0];
   private readonly controls=[release('RELIEF',GAUGE.manual,0),release('PURGE',GAUGE.pressure,1),release('SHUTTER',GAUGE.power,2)];
   private readonly flash;
-  constructor(scene:T.Scene, private chapter:Chapter,field?:LampField){
+  constructor(scene:T.Scene, private chapter:Chapter,field?:LampField,
+      private play?:(cue:'gong'|'lever'|'wind_rush'|'door'|'seal_relight',at:Vec,pitch:number)=>void){
     this.root.name='Gauge Yard • lower ring';
-    this.pier.root.position.set(46,y,48);
-    this.desk.root.position.set(38,y,46.989);
+    this.pier.root.position.copy(GAUGE.pier);
+    this.desk.root.position.copy(GAUGE.desk);
+    this.seal=emergencySeal(field);
+    this.root.add(this.gong.root,this.seal.root);
     this.root.add(this.pier.root,this.desk.root,this.east.root,...this.controls.map(c=>c.root));
     scene.add(this.root);
     this.flash=field?.add({x:46,y:y+3.1,z:50,r:1,g:.25,b:.028,power:0,radius:11});
@@ -103,6 +111,21 @@ export class GaugeYard {
     if(this.flash)this.flash.power=blast>=0?64*Math.exp(-blast*2.89)*(1+.21*Math.sin(blast*13)):0;
     this.desk.update(g.time,s.phase==='copied'||g.log.flag('order-copied')?1:s.copy,live,s.interrupted||s.phase==='retry');
     this.east.close(s.shutter);
-    for(const [i,c] of s.defenses.entries())this.controls[i].update(c.available,c.cooldown);
+    const e=this.chapter.escape.state;
+    const waiting=e.phase==='vein'&&e.branch==='pursue'&&!e.seal;
+    if(this.presented&&e.seal)this.play?.('seal_relight',this.seal.root.position,1.268);
+    this.presented=waiting;
+    this.seal.update(g.time,waiting,e.seal);
+    this.gong.strike(s.defenses[0].cooldown);
+    for(const [i,c] of s.defenses.entries()){
+      this.controls[i].update(c.available,c.cooldown);
+      if (c.cooldown>this.previous[i]) {
+        this.play?.('lever',c.at,i===0?.85:1.1);
+        if(i===0)this.play?.('gong',c.at,.79);
+        if(i===1)this.play?.('wind_rush',GAUGE.blow,.51);
+        if(i===2)this.play?.('door',GAUGE.shutter,.47);
+      }
+      this.previous[i]=c.cooldown;
+    }
   }
 }
