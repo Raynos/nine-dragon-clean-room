@@ -679,7 +679,18 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
     lidClose: Math.asin(clamp(hU / (R + 0.0013), 0, 0.95)) + Math.asin(clamp(hL / (R + 0.0013), 0, 0.95)) + 0.06,
     lidUp: edge(eyeRow + 1, jIn, jOut), lidLow: edge(eyeRow, jIn, jOut), lipLine: edge(mouthRow, nu - jM, jM),
     sdf,
-    uvOf: (x, y) => { let z = 0.16; for (let i = 0; i < 40; i++) { const d = sdf(x, y, z); if (d < 5e-5) break; z -= d * 0.9; } return [uvU(Math.atan2(x, z - ZC)), uvV(y)]; },
+    uvOf: (x, y) => {
+      // A brush can extend past the jaw. Stop at the meridian on a miss:
+      // marching on into empty space would wrap that paint round the skull
+      // and make the worker's interpolated UVs jump at the silhouette.
+      let z = 0.16;
+      for (let i = 0; i < 40 && z > ZC; i++) {
+        const d = sdf(x, y, z);
+        if (d < 5e-5) break;
+        z -= d * 0.9;
+      }
+      return [uvU(Math.atan2(x, Math.max(0, z - ZC))), uvV(y)];
+    },
     uvAt: uvAtSkin,
     hairline, thin,
   };
