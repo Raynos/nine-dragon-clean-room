@@ -55,6 +55,16 @@ export const HAND = {
   rad: [0.0105, 0.0088, 0.009, 0.0085, 0.0075],
 };
 
+/** All five digits have their own rest geometry, even if several share the
+ * same curling bones on a resident. */
+export function fingerRest(f: number, sx: number, hs: number, wrist: Vector3, hand: Quaternion) {
+  const world = (v: number[]) => new Vector3(v[0] * sx, v[1], v[2]).applyQuaternion(hand);
+  const pos = world(HAND.knuckle[f]).multiplyScalar(hs).add(wrist);
+  const d = world(HAND.dir[f]).normalize();
+  const q = basis(d, world(f === 0 ? [0.7, 0, 0.7] : [0, 0, 1]));
+  return { pos, q, d };
+}
+
 export function buildRig(p: BodyParams, sole = 0, fullFingers = true): Rig {
   const H = p.height, s = H / 1.75;
   const k = 1 + 0.035 * p.legRatio;
@@ -102,15 +112,11 @@ export function buildRig(p: BodyParams, sole = 0, fullFingers = true): Rig {
     const hq = basis(dF, V(sx, 1, 0));
     add('hand' + sd, 'fore' + sd, wr, hq);
     const hs = hand / 0.189;
-    const toWorld = (c: number[]) => V(c[0] * sx, c[1], c[2]).multiplyScalar(hs).applyQuaternion(hq).add(wr);
-    const dirWorld = (c: number[]) => V(c[0] * sx, c[1], c[2]).normalize().applyQuaternion(hq);
     for (let f = 0; f < 5; f++) {
       if (!fullFingers && f !== 0 && f !== 2) continue;
       const nk = fullFingers ? 3 : 2;
-      let pos = toWorld(HAND.knuckle[f]);
-      const d = dirWorld(HAND.dir[f]);
-      const zh = f === 0 ? dirWorld([0.7, 0, 0.7]) : dirWorld([0, 0, 1]);
-      const q = basis(d, zh);
+      const digit = fingerRest(f, sx, hs, wr, hq), { q, d } = digit;
+      let pos = digit.pos;
       for (let j = 0; j < nk; j++) {
         add(FINGERS[f] + sd + (j + 1), j === 0 ? 'hand' + sd : FINGERS[f] + sd + j, pos, q);
         pos = pos.clone().addScaledVector(d, HAND.len[f][j] * hs);

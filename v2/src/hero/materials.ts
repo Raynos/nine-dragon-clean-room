@@ -153,6 +153,7 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
     base = base.add(vec3(0.076, 0.037, 0.009).mul(inner).add(base.mul(rays).mul(smoothstep(0.09, 0.024, fwidth(r)))).mul(iris));
   }
   base = mix(base, base.mul(skinTint), isSkin);
+  let nail: any = float(0);
   if (!o.face && !o.cloth) {
     // The second UV set on the collar, placket and bag strap measures a run
     // of actual stitches. Fade the thread before it becomes subpixel noise.
@@ -162,6 +163,16 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
     const ink = smoothstep(edgeAA.add(0.039), float(0.032).sub(edgeAA), edge)
       .mul(smoothstep(0.45, 0.23, seam.y.fract().sub(0.5).abs())).mul(smoothstep(0.88, 0.23, fwidth(seam.y)));
     base = mix(base, base.mul(1.6).add(vec3(0.09, 0.07, 0.044)), ink);
+    // The negative half of this UV set belongs to the fingers. A shallow
+    // oval at the tip catches the light, with a fine rim and a darker fold.
+    const digit = smoothstep(-0.6, -0.9, seam.x).mul(isSkin);
+    const bed = seam.y.sub(0.338).mul(3.96);
+    const oval = seam.x.add(3).mul(2.86).add(bed.mul(bed));
+    const fade = smoothstep(0.25, 0.04, fwidth(seam.y)).mul(digit);
+    nail = smoothstep(1.07, 0.78, oval).mul(fade);
+    const fold = smoothstep(1.39, 1.03, oval).mul(fade).sub(nail);
+    const rim = smoothstep(0.18, 0.102, seam.y);
+    base = mix(base.mul(fold.mul(-0.25).add(1)), base.mul(vec3(1.07, 1.05, 1.14)).add(vec3(0.038, 0.013, 0.015)).add(rim.mul(0.133)), nail);
   }
   base = mix(base, base.mul(1.25).add(vec3(0.016, 0.014, 0.011)), wear.mul(0.55));
   base = base.mul(foldH.oneMinus().mul(foldK).mul(0.1).oneMinus());
@@ -211,7 +222,7 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
   // pores and patches break the shine up; a hollow is duller than a ridge; old skin is drier
   const skinR = mottle.mul(0.09).add(fine.mul(0.07)).add(age.mul(0.1)).add(vc.a.oneMinus().mul(0.25));
   const r0 = tab('rough').add(d.a.sub(0.5).mul(tab('roughV'))).add(d.b.oneMinus().mul(0.12)).add(skinR.mul(isSkin));
-  m.roughnessNode = mix(float(1), mix(r0, tab('wetRough'), rain).clamp(0.03, 1), inside);
+  m.roughnessNode = mix(float(1), mix(mix(r0, float(0.31), nail), tab('wetRough'), rain).clamp(0.03, 1), inside);
   m.metalnessNode = tab('metal');
   m.normalNode = Nf;
   // on skin the sheen stands in for light that gets under it: warm, and widest where the light only grazes

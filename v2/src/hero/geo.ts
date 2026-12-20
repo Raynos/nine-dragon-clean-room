@@ -46,7 +46,7 @@ export interface TubeOpts {
   cap0?: boolean; cap1?: boolean;
   uScale?: number;
   /** Second UV set, for a part with its own painted map. */
-  uv1?: (p: Vector3, out: number[]) => void;
+  uv1?: (p: Vector3, out: number[], ring: Ring, angle: number) => void;
 }
 
 const _p = new Vector3(), _sk = new Skin(), _col = [1, 1, 1, 1], _uv1 = [0, 0];
@@ -102,7 +102,7 @@ export class Geo {
       this.ringPoint(r, a, o.disp ? o.disp(r, i, a) : 0, _p);
       _sk.clear(); o.skin(r, i, a, _p, _sk);
       _col[0] = _col[1] = _col[2] = _col[3] = 1; o.col?.(r, i, a, _col);
-      _uv1[0] = _uv1[1] = 0; o.uv1?.(_p, _uv1);
+      _uv1[0] = _uv1[1] = 0; o.uv1?.(_p, _uv1, r, a);
       const circ = Math.PI * (r.rx + r.rz);
       return this.vert(_p, _sk, (j / nu - 0.5) * circ * us, r.v * us, o.mat, _col, _uv1[0], _uv1[1]);
     });
@@ -110,7 +110,7 @@ export class Geo {
       const r = rings[ri], row = base + ri * (nu + 1);
       _sk.clear(); o.skin(r, ri, 0, r.c, _sk);
       _col[0] = _col[1] = _col[2] = _col[3] = 1; o.col?.(r, ri, 0, _col);
-      _uv1[0] = _uv1[1] = 0; o.uv1?.(r.c, _uv1);
+      _uv1[0] = _uv1[1] = 0; o.uv1?.(r.c, _uv1, r, Math.PI);
       const c = this.vert(r.c, _sk, 0, r.v * us, o.mat, _col, _uv1[0], _uv1[1]);
       for (let j = 0; j < nu; j++) flip ? this.tri(c, row + j + 1, row + j) : this.tri(c, row + j, row + j + 1);
     };
