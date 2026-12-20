@@ -25,7 +25,7 @@ The desktop profile uses 1440 × 900 at device pixel ratio 1. The portrait phone
 
 The logs distinguish browser animation callbacks from frames submitted by the game. Draw-call and triangle counters come from Three's renderer for each submitted frame. Draw CPU includes issuing rendering work. The upload counters count API calls. Heap snapshots come from Chrome. Three reports live geometry and texture counts and estimates their allocated bytes. The route logs planner calls separately so they can be matched to any benchmark-induced hitches.
 
-The target is 60 FPS on desktop and 30 FPS, fewer than 250 draws and fewer than one million triangles on phone. The acceptance run also requires zero frames over 50 ms after loading. Actual display presentation, GPU frame time, exact graphics memory and active clustered lights are unknown in this Chrome experiment. Phone-sized Chrome measures the fallback's behavior. The device review still needs a physical iPhone 17 Pro in Safari. [Graphics Maxx](GRAPHICS-MAXX.md)
+The target is 60 FPS on desktop and 30 FPS, fewer than 250 draws and fewer than one million triangles on phone. The acceptance run also requires zero frames over 50 ms after loading. `--accept` makes the post-load gap and phone geometry budgets fail the command. Actual display presentation, GPU frame time, exact graphics memory and active clustered lights are unknown in this Chrome experiment. Phone-sized Chrome measures the fallback's behavior. The device review still needs a physical iPhone 17 Pro in Safari. [Graphics Maxx](GRAPHICS-MAXX.md)
 
 ## Six-district run
 
@@ -51,6 +51,12 @@ The early desktop camera-pass sample attributed about 475,000 triangles per fram
 
 Use `--stack --desktop --passes --focus gauge` for the last descent by itself. That starts from the authentic V4 save point and warms the nearby residents before moving. Use the whole route with `--passes` to diagnose a shader that only links when a previously distant resident first appears. On the full route, the instrumented link came from a resident's cloth mesh in the main layer at eye position approximately [10.5, 191.8, 52.7]. The corresponding frame gap was 152.5 ms.
 
+## Gauge Yard shader follow-up
+
+Residents now share the cloth shader across particle sheet sizes. Each body supplies its own particle texture, normal-row offset and weave. Both full traversals on the later production snapshot based on `06b98aa5` completed with zero pipeline builds or GL links after startup. The worst frame on the Gauge Yard leg was 30.2 ms on WebGPU and 48.0 ms on WebGL2. The earlier comparable descent had reached 152.5 ms on instrumented WebGPU and 103.7 ms on portrait WebGL2.
+
+The full reruns still counted 56 desktop and 69 phone frame gaps over 50 ms, primarily in the early districts. The later scene also reached 1.07M triangles at phone p95, compared with 0.985M on the older scene. The matched mirror-only comparison below isolates the graphics savings from changes to the city between these full traversals.
+
 ## Street batch uploads
 
 The matching first four route legs from the Covered Road to the Station platform each covered 294.4 m. Reusing the unchanged prefix of visible instances took scheduled upload ranges from 66.0 MB to 46.9 MB, a 29% reduction. The draw CPU p95 was 9.7 ms on the original and 8.9 ms with the change. Frame interval p95 was 21.9 and 22.0 ms, with 32 and 35 frames over 50 ms. This proves lower batch upload volume. The frame timing samples leave the effect on hitches unresolved.
@@ -58,6 +64,14 @@ The matching first four route legs from the Covered Road to the Station platform
 For this comparison use the same production build and tool command on each revision with `--stack --desktop --passes --legs 4`. Read `instanceBuffers` in the JSON. The count includes the byte ranges scheduled for transfer. Several changes before the same draw can be merged by the renderer.
 
 The matched portrait WebGL2 approach used `--stack --gl --passes --legs 4`. The renderer's water plane already clips fully submerged static spans. Applying that test before submission reduced sampled static mirror triangles from 52,444 to 46,071 per frame. Peak total triangles fell from 1.525M to 1.469M and peak draws from 300 to 299. The main pass still exceeded the phone peak budgets.
+
+## Navigation hitches
+
+In the original full routes, 55 of the 56 desktop frame gaps and 55 of the 69 phone gaps above 50 ms overlapped a main-thread long task. The gaps recur at similar route times on both backends. The sampled desktop CPU trace spent about 360 ms inside quest navigation during the slow frames, in addition to render work. The benchmark's own pilot paths are instrumented separately.
+
+Preserving the heap's tie order while moving each queued entry directly, and using the exact horizontal cost on level ground, reduced the median time for seven cross-district searches from 447.3 ms to 355.9 ms across 14 alternating runs. The returned waypoint coordinates and drops were byte-identical. The guide also reuses the first hidden corner when it just searched from the same position and goal.
+
+On the matched 294 m portrait WebGL2 approach, normal quest navigation made 32 searches instead of 38 and used 1,430 ms of search time instead of 1,980 ms. The pilot's four searches totaled 5–6 ms on either build. Main-thread long tasks fell from 37 to 21, and drawn gaps above 50 ms fell from 37 to 31. Frame interval p99 fell from 85.4 to 77.9 ms. P95 stayed near 38 ms. Peak geometry and the remaining frame gaps still exceed the acceptance budgets.
 
 ## Title from an ordinary save
 

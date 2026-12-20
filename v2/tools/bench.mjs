@@ -294,13 +294,19 @@ try {
       const values = frames.map((f) => f[n]).sort((a, b) => a - b);
       return values[Math.floor(p * (values.length - 1))];
     };
-    console.log(`${b.backend} · drew ${frames.length} frames · intervals p50/p95/p99 ${[.5, .95, .99].map((p) => percent(1, p)?.toFixed(1)).join('/')} ms · ${frames.filter((f) => f[1] > 50).length} over 50 ms`);
+    const lateFrames = frames.filter((f) => f[1] > 50).length;
+    console.log(`${b.backend} · drew ${frames.length} frames · intervals p50/p95/p99 ${[.5, .95, .99].map((p) => percent(1, p)?.toFixed(1)).join('/')} ms · ${lateFrames} over 50 ms`);
     console.log(`draw CPU p95 ${percent(2, .95)?.toFixed(1)} ms · p95 ${percent(3, .95)} draw calls · p95 ${percent(4, .95)} triangles`);
     console.log(`route ${b.route.done ? 'complete' : 'incomplete'} · ${b.route.metres.toFixed(1)} m · ${b.route.trainSeconds.toFixed(1)} s aboard`);
     if (b.route.error) console.error(JSON.stringify(b.route.error));
     const expected = address.searchParams.get('gl') === '1' ? 'WebGL2' : 'WebGPU';
     if (b.backend !== expected) console.error(`Expected ${expected}, received ${b.backend}`);
     if (b.route.error || !b.route.done || b.backend !== expected || errors.length) process.exitCode = 1;
+    const overPhoneBudget = phone && frames.some((f) => f[3] >= 250 || f[4] >= 1_000_000);
+    if (has('accept') && (lateFrames || overPhoneBudget || !frames.length)) {
+      console.error('The measured route exceeded its frame or phone geometry budget.');
+      process.exitCode = 1;
+    }
   }
   if (out) writeFileSync(out, JSON.stringify({ started, ready: b.ready, backend: b.backend, play, frames, pipes: b.pipes,
     mods: b.mods.length, long: b.long, errors, route: b.route, paths: b.paths, memory, cost: b.cost, slowCosts: b.slowCosts, uploads: b.uploads,
