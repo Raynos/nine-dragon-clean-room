@@ -1,5 +1,15 @@
 # Production save and restart audit
 
+## First download on GitHub Pages
+
+One public run stopped on a failed dynamic import. The same game file returned 200 on a later request. A fresh entry document can also avoid an old cached index pointing at an expired filename. The cause of that individual failure is unconfirmed.
+
+The title now asks once for a fresh document on a missing startup module. It keeps the route and fragment, removes the temporary marker from the address and leaves saved data alone. A continuing outage leaves a visible **Try again**. A code error keeps its original message. Once play begins the recovery path cannot navigate away.
+
+`node v2/tools/bench-boot.mjs "$URL"` uses an isolated browser for each case. With the production preview it passed temporary and persistent HTTP 503 responses for both the entry script and the imported city module, plus an application error. The two temporary failures reached play with two document requests each. Permanent failures stopped at two requests. An application error stopped at one. The test also checks the address and issues a late failure signal during play.
+
+The voice loader retries a failed request independently. [Audio tests](../../../v2/tests/audio/voices.test.ts) cover a 503 during Shan’s whisper, a stalled take, a missed mouth track and cancellation. The second request keeps the same take. A voice transfer cannot restart the city.
+
 ## December 20, 2026 run
 
 Chrome 157.0.8103.79 on macOS loaded the production build with entry `index-CI2z22S6.js` and navigation `stack-BJzthwxc.nav`. All 56 primary campaign checkpoints resumed with the same objective, solid footing and working movement. Every mission included a real Chrome restart using the same on-disk profile. The largest displacement from an original checkpoint to the restored point was 0.34 m in Gate Hall. Restored full health ranged from 100 to 184 HP across the campaign.

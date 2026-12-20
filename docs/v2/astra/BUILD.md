@@ -26,6 +26,26 @@ The story budget is about an hour with room to listen and look around. The [desk
 
 ![A shower reaches Dragon Gate Square at the edge of the covered street.](photos/shower.jpg)
 
+## Behind the second latch
+
+Before meeting Qiao, look behind the signs at Seven’s tea hatch. Untie the green cord. The key opens a blue door behind the goods yard. The first time you pour a cup, listen for who finds the good tea. Shan whispers if he’s with you. The Courier gets a different recording if you find the room later on your own.
+
+![Bamboo steamers, a kettle and three blank score slips behind the lacquer table.](photos/tea-room.webp)
+
+Sit down for one move of xiangqi. Choose a red piece to see where it can go. If the black general can escape, a cross marks the way out. Play in any order. The three first wins pay 3, 4 and 5 coins. Each leaves a mark on the wall and the third adds a red horse to the delivery book. You can walk out in the middle and come back to the next unsolved position.
+
+![The legal landings of the red horse on Seven’s third board.](photos/horse.webp)
+
+[Play the three positions and hear both readings](https://nine-dragon-field-notes.raynos.chatgpt.site/#sevens-table) in the journal. Its practice record is separate from the game. For the route and save checks, see [The Square before lunch](EXPLORATION.md).
+
+## Two sides of a claim slip
+
+Look for the red tag on the bell keeper’s tin. Open **Log → Finds** and turn the tin. The names on its slip belong to divers. Following the clue means going below the Square. Each of the six districts has a different pair of objects.
+
+![The bell keeper’s tin in the open Log with its optional clue.](photos/bell.webp)
+
+[Turn all twelve finds](https://nine-dragon-field-notes.raynos.chatgpt.site/#red-tags) or compare the old boxes and their replacements at the same camera angles. In the game, the page appears only after you collect your first object. The two finds in each district are optional and opening a clue adds no map pin.
+
 ## A walk through the market
 
 From the fish stalls, follow the stair under the gold fish. Two tailors work on opposite sides of Cloth Way. Watch the handwheel on the left and the chalk and shears across the aisle. A porter takes the same stair you did. Let someone pass and follow them back to the market. The detail to look for is whether you can tell where people are going and what they do when they get there.
