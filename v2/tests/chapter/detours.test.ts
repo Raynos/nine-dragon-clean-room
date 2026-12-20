@@ -2,6 +2,7 @@ import { expect,it,describe } from 'vitest';
 import { Skin } from '../../src/cityscape/faces';
 import { walk } from './walk';
 import { CACHES } from '../../src/chapter/finds';
+import { byDiscovery } from '../../src/chapter/red-tags';
 import { OUTLOOKS } from '../../src/chapter/outlooks';
 import { BACKROOMS, insideRoom, local } from '../../src/places/stack/backrooms';
 import type { Vec } from '../../src/core/hook';
@@ -60,6 +61,7 @@ describe('A place to stop in every district',()=>{
     const next=await reload(s);
     expect(next.game.chapter?.finds.survey).toContain(view.place+' · 2/2 caches · '+view.name);
     expect(next.game.save.gear.parts).toBe(parts);
+    expect(byDiscovery(next.game.log.save.flags)).toEqual(tins.slice().reverse());
     for(const c of tins){
       spot(next,c.at);
       expect(next.game.prompt?.text??'').not.toMatch(/Open ·/);

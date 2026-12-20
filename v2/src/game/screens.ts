@@ -26,6 +26,7 @@ import { blow, totals } from './loadout';
 import './screens.css';
 import './outfit.css';
 import { bookSheet, leaf, masthead } from './delivery-book';
+import { openFinds } from './find-book';
 
 /** what the screens ask of the game beside its facts */
 export interface Desk {
@@ -287,12 +288,16 @@ export function gameScreens(g: Game, desk: Desk): void {
         }
         const count = g.chapter && unreadCount(g);
         const tab = (id: string, name: string) => `<button data-journal="${id}" aria-pressed="${page === id}">${name}</button>`;
+        const finds = g.chapter && g.chapter.finds.collected > 0;
         const tabs = g.bestiary || g.chapter
-          ? `<div class="journal-nav" role="group" aria-label="Journal pages">${tab('log','Log')}${g.chapter ? tab('book','Delivery book') : ''}${g.chapter ? tab('calls','Radio' + (count ? ' · ' + count : '')) : ''}${g.bestiary ? tab('bestiary','Bestiary') : ''}</div>` : '';
+          ? `<div class="journal-nav" role="group" aria-label="Journal pages">${tab('log','Log')}${g.chapter ? tab('book', finds ? '<span>Delivery </span>book' : 'Delivery book') : ''}${g.chapter ? tab('calls','Radio' + (count ? ' · ' + count : '')) : ''}${finds ? tab('finds','Finds') : ''}${g.bestiary ? tab('bestiary','Bestiary') : ''}</div>` : '';
         const content = page === 'calls' && caller ? callSheet(g,caller)
           : page === 'bestiary' && g.bestiary ? bestiarySheet(g.bestiary.entries, foe)
+          : page === 'finds' && finds ? '<section class="find-book" aria-label="Found objects"></section>'
           : page === 'book' && g.chapter ? bookSheet(g.chapter) : logSheet(g);
         body.innerHTML = g.chapter ? `<div class="ledger">${tabs}${content}</div>` : tabs + content;
+        const book = body.querySelector<HTMLElement>('.find-book');
+        if (book) openFinds(book, g.log.save.flags);
         const list = body.querySelector('.foe-index');
         if (list) list.scrollTop = listY;
         const station = body.querySelector<HTMLElement>('.callers [aria-pressed=true]');

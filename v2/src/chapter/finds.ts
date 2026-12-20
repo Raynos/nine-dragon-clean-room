@@ -58,7 +58,7 @@ export class Finds {
     for (const c of CACHES) if (!log.flag(c.id)) add(c.at, 1.8, 'Open · ' + c.title, () => {
       if (log.flag(c.id)) return;
       log.raise(c.id); g.earn(c.coins); g.save.gear.parts += c.parts;
-      g.say(`${c.title} · ${c.coins} coins and ${c.parts} parts · ${c.place} ${CACHES.filter(t=>t.place===c.place&&log.flag(t.id)).length}/2`, 4.5);
+      g.say(`${c.title} · ${c.coins} coins and ${c.parts} parts · ${c.place} ${CACHES.filter(t=>t.place===c.place&&log.flag(t.id)).length}/2 · Log › Finds`, 5);
     });
     for (const view of OUTLOOKS) {
       const found=log.flag(view.id);
