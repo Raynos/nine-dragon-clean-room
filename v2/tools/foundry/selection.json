@@ -133,5 +133,41 @@
     "width": 320,
     "detail": 152,
     "retain": 0.26
+  },
+  "steps-seat": {
+    "ref": "f6e524498c3597d5884dc56838356439a6eb2f50",
+    "target": "eighteen-steps.street-cobbler-stool",
+    "member": "packs/ultra-needle-and-elm-cobbler-seat-v2/needle-elm-cobbler-seat-v2-runtime.zip!models/eighteen-steps.street-cobbler-stool-mid.glb",
+    "sha256": "6fe9bbbfc582eb2ff49d01fd2484d41afc186275a00077153d910253947c4174",
+    "width": 320,
+    "detail": 124,
+    "retain": 0.238
+  },
+  "steps-flowers": {
+    "ref": "f6e524498c3597d5884dc56838356439a6eb2f50",
+    "target": "eighteen-steps.hanging-flower-basket",
+    "member": "packs/ultra-rainward-eighteen-steps/eighteen-steps-rainward-game-kit.zip!models/hanging-flower-basket-mid.glb",
+    "sha256": "c32135b967fff633d554eec89d64c0ff6bd22be9ef3e918c4ea96418b945d2cf",
+    "width": 384,
+    "detail": 125,
+    "retain": 0.3
+  },
+  "steps-spout": {
+    "ref": "f6e524498c3597d5884dc56838356439a6eb2f50",
+    "target": "eighteen-steps.corner-water-spout",
+    "member": "packs/ultra-rainward-eighteen-steps/eighteen-steps-rainward-game-kit.zip!models/corner-water-spout-mid.glb",
+    "sha256": "084ef44d6edb8e49b3559f6a514ee03c2d693ea2f6b0a413df93b9bfa2a8e113",
+    "width": 384,
+    "detail": 148,
+    "retain": 0.29
+  },
+  "steps-altar": {
+    "ref": "f6e524498c3597d5884dc56838356439a6eb2f50",
+    "target": "eighteen-steps.step-side-altars",
+    "member": "packs/ultra-rainward-eighteen-steps/eighteen-steps-rainward-game-kit.zip!models/step-side-altars-mid.glb",
+    "sha256": "0173bf8ff4c950f0fca5d974276ead7b12f783a3f2df31f8195c7314e0c71e42",
+    "width": 448,
+    "detail": 154,
+    "retain": 0.39
   }
 }

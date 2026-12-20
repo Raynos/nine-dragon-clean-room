@@ -10,11 +10,13 @@ import { workshopMetal } from './hoist';
 import { FAN, fanRotor, underpass } from './bridge-house';
 import { POLE, sleeve } from './barber';
 import { StairFire } from './stair-fire';
+import { Landings } from './landings';
 import { Freight, grade } from './trolley';
 
 export class Steps {
   readonly group = new THREE.Group();
   private readonly freight: Freight;
+  private readonly landings: Landings;
   private readonly emergency: StairFire;
   private readonly rotor: THREE.Mesh;
   private readonly pole: THREE.Mesh;
@@ -27,6 +29,7 @@ export class Steps {
     const town = new THREE.Group();
     town.position.y = SQUARE_Y;
     signs(town);
+    this.landings = new Landings(town,material,phone);
     // Use one spatially clipped batch for the rails and arches.
     // The grade follows the mover in world space; the rest is local.
     grade(track.at(0, -SQUARE_Y, 0), phone);
@@ -52,8 +55,11 @@ export class Steps {
     scene.add(this.group);
   }
 
+  detachDetails(): void { this.landings.release(); }
+
   update(eye: Vec, seconds: number, trolley: Trolley['state'], fire: StepsFire['state']) {
     this.group.visible = Math.abs(eye.z - 82) < (this.phone ? 67 : 92) && Math.abs(eye.y - 240) < 71;
+    this.landings.update(eye,seconds);
     if (!this.group.visible) return;
     this.rotor.rotation.y = seconds * 1.772;
     this.pole.rotation.y = seconds * 1.58;

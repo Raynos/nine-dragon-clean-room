@@ -201,6 +201,23 @@ function paperBench(g: Geo, phone: boolean) {
   g.pop();
 }
 
+// Each blade grows from the soil. Sparse floating sprays read as loose
+// paper in front of bright windows, especially on the lower phone tier.
+function windowBox(g: Geo, x: number, seed: number, phone: boolean) {
+  g.hex(0x453227).box(.536,.023,.266,x,1.072,.326);
+  for (let i=0; i<(phone?10:17); i++) {
+    const t = seed*.657+i*2.4, a = Math.cos(t), b = Math.sin(t);
+    const dx = x + .132*Math.sin(i*8.2+seed), dz = .317+.077*Math.cos(1.98*i);
+    const h = .083 + .153*(.5+.5*Math.sin(t*1.732));
+    g.hex([0x2c5031,0x657733,0x3a643c,0x497248][(seed+i)%4]);
+    g.grid(1,3,(u,v,p) => {
+      const wing = (u-.5)*(.003+.063*Math.sin(v*PI));
+      const dr = v*(.075+.153*h);
+      p.set(dx+b*wing+a*dr,1.075+h*Math.sin(v*1.85),dz-a*wing+b*dr);
+    },.064,h,true);
+  }
+}
+
 export function terraces(g: Geo, phone: boolean) {
   paperBench(g, phone);
   herbalists(g, phone);
@@ -236,9 +253,9 @@ export function terraces(g: Geo, phone: boolean) {
         for (let k = -2; k <= 2; k++) {
           const u = k * .624;
           g.hex(j % 2 ? OLD : GREEN).post(.574, .16, .304, u, .914, .314);
-          g.hex(GREEN).leaves(.242, u, 1.211, .333, phone ? 6 : 12, .178, 1.124, 41 * j + 37 * n + k);
+          windowBox(g, u, 41*j + 37*n + k + 3, phone);
         }
-        if (!phone) ivy(g, 1.418, 3.085, .37, .819, 1.041, false);
+        if (!phone && (j+n)%2 === 0) ivy(g, 1.518, 3.085, .389, .563, 1.041, false);
       }
       if ((j + n) % 4 === 1) {
         g.hex(STEEL).cyl(.031, .031, .754, 6, -.808, 2.092, .417);

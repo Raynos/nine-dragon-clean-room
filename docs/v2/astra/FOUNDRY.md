@@ -92,6 +92,22 @@ Skip the matching near versions. The aisle loses the extra small detail and bene
 
 **Cost and checks** · The five original compact conversions took 242,444 bytes. After comparing full and reduced triangle counts from the same cameras, the final five total 125,204 bytes. The street requests the three food models and two tea models separately. A new phone game requested none of these during its title or on entering the opening scene. Once in control, walks within 11.7 m of a counter start fetching its contents. The detailed models take over at 6.7 m on a phone and 10 m on a desktop. The elevated chilies get one extra metre. Recheck with all `.ndp` requests blocked as well as with the camera on the seller.
 
+## Eighteen Steps · follow the trolley downhill
+
+| Before | After |
+| --- | --- |
+| [Fei’s work space](photos/foundry/steps-before.jpg) · [Phone](photos/foundry/steps-before-phone.jpg) | [Stool beneath the drawers](photos/foundry/steps-after.jpg) · [Phone](photos/foundry/steps-after-phone.jpg) |
+| [Upper landing](photos/foundry/steps-1-before.jpg) · [Phone](photos/foundry/steps-1-before-phone.jpg) | [Roadside shrine](photos/foundry/steps-1-after.jpg) · [Phone](photos/foundry/steps-1-after-phone.jpg) |
+| [Barber’s neighbour](photos/foundry/steps-2-before.jpg) · [Phone](photos/foundry/steps-2-before-phone.jpg) | [Suspended flowers](photos/foundry/steps-2-after.jpg) · [Phone](photos/foundry/steps-2-after-phone.jpg) |
+| [Waterworks](photos/foundry/steps-3-before.jpg) · [Phone](photos/foundry/steps-3-before-phone.jpg) | [Drain](photos/foundry/steps-3-after.jpg) · [Phone](photos/foundry/steps-3-after-phone.jpg) |
+| [South column](photos/foundry/steps-4-before.jpg) · [Phone](photos/foundry/steps-4-before-phone.jpg) | [Bronze outlet](photos/foundry/steps-4-after.jpg) · [Phone](photos/foundry/steps-4-after-phone.jpg) |
+
+**Use** the mid cobbler stool, step-side altar, hanging flowers and corner outlet. The apron faces the player without blocking Fei's turn. The shrine stands on a level slab beneath the warning notice. The first pass put the stool's shadow below the wet paving. Its feet now meet the 30 mm overlay. Four hooks take their height from the grade at each lintel. Lower sill plants now grow from the soil.
+
+**Keep** the existing trolley, lever, fire buckets, key bowl, barber pole and angled rail runs. The altar is a landmark with no interaction prompt. A dry bronze outlet on its own looked ornamental. The final version leaks into a flush grate with a falling highlight and an expanding ring. A cap, arc and drain remain visible if the detailed outlet cannot load. The matched long channel sections in the art pack need separate transforms before they can follow the grade here.
+
+**Cost and checks** · Four local props total 127,469 bytes after baking, from 1,363,636 source bytes. Near detail reaches 8 m on phones, 13 m on desktop and 2 m farther for the shrine. [Clearance tests](../../../v2/tests/render/landings.test.ts) unpack the shipping meshes and check drawer clearance, flat ground, the tower post and the trajectory to the grate.
+
 ## Updating an accepted prop
 
 1. Fetch `origin/art` and record its full commit. Compare the new asset, its variants, its placement contract and our previous reason for keeping or declining it.

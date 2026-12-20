@@ -1,6 +1,6 @@
 # The first 40 metres · A realism pass for Covered Road
 
-20 December 2026 · [Graphics Maxx](GRAPHICS-MAXX.md#the-first-40-metres) · [Levels 1–6](LEVELS-1-6.md) · **First comparison built · remaining studies proposed**
+20 December 2026 · [Graphics Maxx](GRAPHICS-MAXX.md#the-first-40-metres) · [Levels 1–6](LEVELS-1-6.md) · **Towel and lighting comparison built · Waterworks outlet trial built · other studies proposed**
 
 **Make the player look up, choose a window and find the way there.** Start with the reflection of a red sign on a wet slab. A gust pulls the steam aside. Laundry lifts and a bridge comes into view. Shan points out the blue towel. Even if the player takes the stairs before he speaks, they can see the towel from the opposite landing and the same shop through the rail below. That connection is the point of the extra realism.
 
@@ -46,5 +46,7 @@ Start at [Shan’s opening mark](../../../v2/src/chapter/direction.ts) and follo
 **Start with the towel, the drain and one passing train.** Capture each change alone against the same save, sun, rain, time, camera and crowd. Include a close view, the reverse view and a continuous 20-second walk with a turn. Ask a fresh viewer which window Shan meant, where the water came from and what moved overhead. If both versions read equally well, keep the cheaper one. Save a losing comparison with the reason.
 
 Use the [existing review and performance rules](GRAPHICS-MAXX.md#review-loop). Record desktop WebGPU, phone portrait and landscape, then a sustained physical phone run. Watch first contact, first shower, a fight and the return trip. Compare frame intervals, draws, triangles and texture memory. Protect the 60/30 fps targets, the phone limits of 250 draws and one million triangles, and the 50 ms hitch check. Prefer the existing lamp pool, one shared mirror and fewer distant effects on phone. Keep face light, threat warnings and route cues.
+
+**Waterworks trial** · The [south post beside the return lever](FOUNDRY.md#eighteen-steps--follow-the-trolley-downhill) now feeds a drain. Look up from the moving ring to find the leak. A fixed-position highlight originally made the water read as a pale metal rod. The revised arc thins as it falls, lets the post show through and carries a moving glint into the grate. This is one local plumbing effect. Rain running along a paving seam on Covered Road and foot ripples are still separate work.
 
 Only spread a successful technique to a place with a reason for it. Test wet glass beside the West Market scale, runoff down Eighteen Steps, one task lamp on a Ward instrument tray and steam crossing the Vein’s brass gauge. Hold levels 7–20 for Jake’s playtest.
