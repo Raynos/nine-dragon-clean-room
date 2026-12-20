@@ -7,6 +7,7 @@ import { Airwaves, SIGNAL_FLAGS } from './receiver';
 import { Blackout } from './blackout';
 import { Finds, FIND_FLAGS } from './finds';
 import { Laundry } from './laundry';
+import { Carriage } from './carriage';
 import { Contracts } from './contracts';
 import { SwitchPuzzle } from './switch';
 import { Partner } from './shan';
@@ -15,7 +16,7 @@ import { COLLECTOR, THREAD, squareCamps, storyWave } from './encounters';
 export type Offer = (at: Vec, reach: number, label: string, action: () => void,
   options?: { small?: boolean; hold?: number }) => void;
 export const MEMORY = [...FIND_FLAGS, ...SIGNAL_FLAGS, 'mei-safe', 'shan-fm', 'shan-roof', 'shan-climb', 'shan-seven', 'shan-wrist',
-  'thread-seen', 'thread-grip', 'switch-lit', 'ladder', 'heard-collector'] as const;
+  'thread-seen', 'thread-grip', 'switch-lit', 'ladder', 'heard-collector', 'price-wave-one', 'price-wave-two'] as const;
 
 /** One instance belongs to one save. Absolutely no wall-clock timers. */
 export class Chapter {
@@ -25,6 +26,7 @@ export class Chapter {
   readonly blackout: Blackout;
   readonly finds: Finds;
   readonly signals: Airwaves;
+  readonly carriage: Carriage;
   readonly contracts: Contracts;
   readonly laundry: Laundry;
   readonly switchPuzzle: SwitchPuzzle;
@@ -33,6 +35,7 @@ export class Chapter {
     const rack = g.rides.get(RACK.id);
     if (rack) rackHook(g.hero, rack);
     squareCamps(g);
+    this.carriage = new Carriage(g);
     this.contracts = new Contracts(g);
     this.finds = new Finds(g);
     this.blackout = new Blackout(g);
@@ -48,6 +51,7 @@ export class Chapter {
   }
   tick(look: Look): void {
     const { g } = this, { log, fight, hero } = g;
+    this.carriage.tick();
     this.blackout.tick();
     if (g.framed) return;
     this.shan.tick(look);
@@ -91,7 +95,8 @@ export class Chapter {
       }, { small: true });
     }
     const seven = g.folk.of('seven');
-    if (!g.wants('seven')) add(seven.pos, 2.9, 'Trade with Auntie Seven', () => g.visit('seven'));
+    const ask = g.log.step('price-on-your-arm')?.goal;
+    if (!(ask?.do === 'use' && ask.at === 'dragon-gate-square:seven') && !g.wants('seven')) add(seven.pos, 2.9, 'Trade with Auntie Seven', () => g.visit('seven'));
     add(g.at('dragon-gate-square:square-shop'), 2.8, 'Browse the workshop', () => g.visit('smith'));
     const c = g.fight.dens.of(COLLECTOR)[0];
     if (c && c.alive && !c.awake) add(c.pos, 3.1, 'Intervene at the shutter', () => g.fight.dens.engage(COLLECTOR));

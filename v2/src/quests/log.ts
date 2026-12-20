@@ -30,6 +30,7 @@ export interface Facts {
   /** when the hook last brought the hero up on to something */
   hooked: number;
   /** at this station, by train, lift or on foot */
+  inspectionReady?: boolean;
   atStation(line: string, station: string): boolean;
 }
 export type QuestEvent =
@@ -135,6 +136,7 @@ export class QuestLog {
       const g = step.goal;
       if (!this.began.has(quest.id)) this.began.set(quest.id, f.time); // (a game that was loaded)
       if (g.do === 'scene') {
+        if (g.id === 'carriage-three' && !f.inspectionReady) continue;
         if (!this.asked.has(quest.id) && (!g.at || f.near(g.at, 4.5)) && f.grounded && !f.fighting) { this.asked.add(quest.id); this.emit({ type: 'scene', id: g.id, quest, step }); }
       } else if (this.holds(quest, g, f)) this.finish(quest);
     }
@@ -159,6 +161,8 @@ export class QuestLog {
     if (!(q.id in this.save.on) && this.open(q) && q.steps[0] === step) { this.start(q.id); if (this.people === PEOPLE) this.track(q.id); }
     if (this.is(q, step) && step.goal.do === 'talk') this.finish(q);
   }
+  /** The ticket, attackers and cab switch are on moving cars. */
+  carriage(q: Quest, step: Step): void { if (this.is(q, step) && step.goal.do === 'carriage') this.finish(q); }
   /** they looked at what is for sale and went on */
   shopped(who: PersonId): void { for (const { quest, step, begun } of this.live()) if (begun && step.goal.do === 'shop' && step.goal.to === who) this.finish(quest); }
   used(q: Quest, step: Step): void { if (this.is(q, step) && (step.goal.do === 'use' || step.goal.do === 'carry')) this.finish(q); }

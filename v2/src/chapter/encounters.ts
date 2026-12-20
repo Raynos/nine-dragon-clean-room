@@ -12,6 +12,9 @@ interface Wave {
   width?: number; depth?: number; radius?: number;
 }
 const WAVES: Record<string, Wave> = {
+  'through-tower-station:yard-scales': { name: 'The weighing floor', level: 2, guards: ['cleaver_boy','cleaver_boy','toll_shooter'], width: 8, depth: 7, radius: 4.1 },
+  'through-tower-station:yard-stair': { name: 'Haulage gang', level: 2, guards: ['rope_dart','cleaver_boy','cleaver_boy'], width: 6, depth: 5.7, radius: 3.2 },
+  'through-tower-station:yard-roof': { name: 'Over the scales', level: 2, guards: ['toll_shooter','rope_dart','cleaver_boy'], width: 6, depth: 4.4, radius: 3.2 },
   'dragon-gate-square:tables': { name: 'The front tables', level: 1, guards: ['cleaver_boy', 'cleaver_boy'], radius: 5 },
   'dragon-gate-square:back-door': { name: 'Kitchen door', level: 1, guards: ['cleaver_boy', 'toll_shooter', 'cleaver_boy'], radius: 4.7, width: 14 },
   'dragon-gate-square:escape': { name: 'The old pigeon run', level: 1, guards: ['cleaver_boy', 'toll_shooter', 'cleaver_boy'], radius: 3.2 },

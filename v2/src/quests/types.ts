@@ -11,7 +11,7 @@ import type { LineId } from '../audio/voices/lines';
 export type LineRef = QuestLineId | SideLineId | LineId | import('../chapter/dialogue').ChapterLine;
 /** the things a courier can be given to carry */
 export type Item = 'crowbar' | 'lantern' | 'kitten' | 'dumplings' | 'shoes';
-export type SceneId = 'arrival' | 'dont-go-up-there' | 'plumb-line' | 'lift-sticks' | 'the-table';
+export type SceneId = 'arrival' | 'dont-go-up-there' | 'plumb-line' | 'lift-sticks' | 'the-table' | 'seven-sleeve' | 'carriage-three';
 export type Move = 'hook' | 'dodge' | 'double jump' | 'sprint' | 'glide' | 'climb' | 'drop' | 'ride';
 
 /** one thing the Courier may answer, and what comes of it */
@@ -32,6 +32,7 @@ export type Goal =
   /** bring what is in your hands */
   | { do: 'carry'; to: Where; verb: string }
   /** by that line to that station; walking there is as good */
+  | { do: 'carriage'; at: 'board' | 'fight' | 'cab' }
   | { do: 'ride'; line: 'monorail' | 'throat-lift'; to: string }
   /** throw the hook, anywhere, and land */
   | { do: 'hook' }

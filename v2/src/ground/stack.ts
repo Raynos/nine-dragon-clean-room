@@ -7,6 +7,7 @@ import type { Court, PlaceDef, Road } from '../places/types';
 import { HandCity } from './city';
 import { SWITCH, switchHouse } from '../places/stack/switch-house';
 import { court } from '../places/stack/court';
+import { yardFight } from '../places/stack/yard-fight';
 import { storeroom } from '../places/stack/storeroom';
 import { goodsYard } from '../places/stack/rack';
 import { square } from '../places/stack/square';
@@ -77,11 +78,18 @@ function definition(district: District): PlaceDef {
     spots[id + ':back-door'] = [-17, SQUARE_Y, -62];
     spots[id + ':escape'] = [-19, SQUARE_Y + 12, -58];
   }
+  if (district === 'station') {
+    spots[id + ':yard-gate'] = [69, SQUARE_Y + 5, 37];
+    spots[id + ':yard-scales'] = [75, SQUARE_Y + 5, 41];
+    spots[id + ':yard-stair'] = [86, SQUARE_Y + 5, 42];
+    spots[id + ':yard-roof'] = [85, SQUARE_Y + 10, 30];
+  }
   const build = (): Build => {
     const b = new Build();
     for (const f of fs) lay(b, f);
     buildPlatform(b, district);
     enclose(b, district);
+    if (district === 'station') yardFight(b);
     if (district === 'square') {
       // The street kit is drawn separately. Only collisions and anchors belong here.
       for (const box of STREET.boxes) b.parts.push({ ...box, ghost: true });

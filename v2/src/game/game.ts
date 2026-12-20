@@ -355,6 +355,7 @@ export class Game {
       high: (at) => { const p = this.at(at); return h.y > p.y - 1.2 && Math.hypot(p.x - h.x, p.z - h.z) < 45; },
       hooked: this.hookedAt,
       cleared: (den) => this.fight.dens.cleared(den),
+      inspectionReady: this.chapter?.carriage.readyForInspection,
       atStation: (line, station) => this.atStation(line, station),
     };
   }
@@ -517,6 +518,7 @@ export class Game {
     };
     this.chapter?.switchPuzzle.offer(offer);
     this.chapter?.laundry.offer(offer);
+    this.chapter?.carriage.offer(offer);
     if (this.rides.carrying) this.chapter?.signals.aboard(offer);
     if (restricted) return this.pickPrompt(c, found);
     this.chapter?.offer(offer);
@@ -791,7 +793,9 @@ export class Game {
       case 'carry': return this.at(g.to);
       case 'talk': case 'shop': return this.folk.of(g.to).pos;
       case 'fight': { const b = this.fight.dens.box(g.den); return b && { x: (b.min.x + b.max.x) / 2, y: b.min.y + 1.5, z: (b.min.z + b.max.z) / 2 }; }
-      case 'scene': return g.at ? this.at(g.at) : null;
+      case 'carriage': return this.chapter?.carriage.aim ?? this.at('through-tower-station:platform');
+      case 'scene': if (g.id === 'carriage-three') return this.chapter?.carriage.aim ?? null;
+        return g.at ? this.at(g.at) : null;
       case 'ride': {
         if (this.rides.carrying) return this.at(g.to);
         const station = this.stationFor(g);

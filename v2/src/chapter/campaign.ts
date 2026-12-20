@@ -29,6 +29,14 @@ const square = (id: string): Where => 'dragon-gate-square:' + id as Where;
 function fight(text: string, den: Where, xp: number): Step {
   return { text, goal: { do: 'fight', den }, xp };
 }
+export const DEBT: ChapterLine[] = [
+  'seven.sleeve','you.seven','seven.know','you.seven-pay','seven.debt',
+  'seven.girl','seven.coat','seven.chit','you.why','seven.deal',
+];
+export const INSPECTION: ChapterLine[] = [
+  'guard.car','tenant.cover','you.price','tenant.fare','tenant.girl','tenant.window','guard.second','tenant.duck',
+];
+const station = (id: string): Where => 'through-tower-station:' + id as Where;
 export const MAIN: Quest[] = [{
   id: 'dead-drop', name: 'Dead Drop', district: 'dragon-gate-square', level: 1, main: true, xp: 30, coins: 36,
   steps: [
@@ -41,6 +49,23 @@ export const MAIN: Quest[] = [{
     { text: 'Get out through the kitchen', goal: { do: 'go', at: square('kitchen'), near: 3 }, start: ['seven.kitchen'] },
     { text: 'Reach the roof over the noodle house', goal: { do: 'go', at: square('escape'), near: 5 }, start: ['seven.rail'] },
     { ...fight('Clear the rooftop ambush', square('escape'), 16), end: ['guard.reward', 'seven.find'], flag: 'bounty' },
+  ],
+}, {
+  id: 'price-on-your-arm', name: 'Price on Your Arm', district: 'through-tower-station', level: 1, main: true, after: ['dead-drop'], xp: 25, coins: 45,
+  steps: [
+    { text: 'Find Seven at the tea hatch', goal: { do: 'use', at: square('seven'), verb: 'Show Seven the case' } },
+    { text: 'Hide the light on your arm', goal: { do: 'scene', at: square('seven'), id: 'seven-sleeve', say: DEBT }, flag: 'seven-debt', xp: 14 },
+    { text: 'Reach Through-Tower Station', goal: { do: 'ride', line: 'monorail', to: station('platform') }, start: ['seven.yard'] },
+    { text: 'Enter Tower Yard through the concourse', goal: { do: 'go', at: station('yard-gate'), near: 5 }, xp: 16 },
+    { ...fight('Drive the Carp off the scales', station('yard-scales'), 14), start: ['boy.first','seven.bolt'] },
+    { ...fight('Break the line on the yard stair', station('yard-stair'), 14), start: ['boy.stair'] },
+    { ...fight('Take the loading roof', station('yard-roof'), 17), start: ['boy.roof'], end: ['seven.track'] },
+    { text: 'Show Pang the ticket on the platform', goal: { do: 'talk', to: 'pang', say: ['pang.time','you.ticket','pang.punch','pang.letter'] }, flag: 'nine-forty', xp: 10 },
+    { text: 'Board the 9:40 · Carriage three', goal: { do: 'carriage', at: 'board' } },
+    { text: 'Find cover in carriage three', goal: { do: 'scene', id: 'carriage-three', say: INSPECTION }, flag: 'fare-paid' },
+    { text: 'Fight through the train', goal: { do: 'carriage', at: 'fight' }, xp: 26 },
+    { text: 'Reach the front cab', goal: { do: 'carriage', at: 'cab' }, flag: 'market-open', end: ['pang.market'] },
+    { text: 'Ride on to West Market', goal: { do: 'ride', line: 'monorail', to: 'west-market:platform' } },
   ],
 }];
 export const SIDES: Quest[] = [{
