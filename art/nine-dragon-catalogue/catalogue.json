@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T18:26:25.275429+00:00",
+  "updated": "2026-12-20T18:28:22.064850+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1940,10 +1940,10 @@
         "Sparrow Town"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-arcade",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -1956,10 +1956,10 @@
         "Sparrow Town"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-arcade",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -1972,10 +1972,10 @@
         "Sparrow Town"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "animated-capable",
-      "scope": "audit existing forms; remaster or extend",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-arcade",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -1988,10 +1988,10 @@
         "Sparrow Town"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-arcade",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -2004,10 +2004,10 @@
         "Sparrow Town"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-arcade",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -2324,10 +2324,10 @@
         "Black Lotus"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-first-sitting",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -2340,10 +2340,10 @@
         "Black Lotus"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-first-sitting",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -2356,10 +2356,10 @@
         "Black Lotus"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-first-sitting",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -2372,10 +2372,10 @@
         "Black Lotus"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-first-sitting",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -2388,10 +2388,10 @@
         "Black Lotus"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-first-sitting",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26853,12 +26853,34 @@
   ],
   "packs": [
     {
+      "name": "Night Lotus: Black Lotus canonical tea room",
+      "desc": "Five exact Black Lotus L9 targets: lotus-petal lantern, upholstered tea booth, brass-inlaid lacquer cabinet, open arched lattice divider and hollow-spouted tea service. Ten deterministic native and Khronos 0/0/0, 160,764→44,506 triangles, 26 actual geometry controls, corrected petals and fitted shelf. Use mid tier for repeats, static art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-first-sitting",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-black-lotus-first-sitting-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Sparrow Town Arcade: five canonical neighborhood assets",
+      "desc": "Five exact Sparrow Town L8 targets: real open stacked birdcages, tambour cabinet, terry-cloth pulley fixture, three-hole pigeon loft and scalloped seed stall. 74,662→24,400 triangles, ten deterministic native and Khronos 0/0/0, 68 solid/air controls, corrected canopy/towel protrusions. Static art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-arcade",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-sparrow-arcade-1.webp",
+      "morePreviews": [
+        "previews/ultra-sparrow-arcade-2.webp",
+        "previews/ultra-sparrow-arcade-3.webp"
+      ]
+    },
+    {
       "name": "Canal Vows: last canal and temple canonical gaps",
       "desc": "Five exact cross-district canonical targets: static service winch casing, low clearance duct, decorative drain valve cover, original printed hanging temple cloth and votive plaque rack. 56,466→21,430 tris, ten deterministic native and Khronos clean imports plus 62 actual aperture/solid controls. Corrected suspension and feet; static fictional art only.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-canal-vows",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-canal-vows-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-canal-vows-2.webp",
+        "previews/ultra-canal-vows-3.webp"
+      ]
     },
     {
       "name": "Cloud Pearl Temple: canonical entrance and sanctuary",
