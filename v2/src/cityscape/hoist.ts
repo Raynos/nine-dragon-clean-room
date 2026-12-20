@@ -20,22 +20,46 @@ export function workshopMetal(): THREE.MeshStandardNodeMaterial {
   m.name = 'Derrick enamel, polished edges and canvas';
   m.colorNode = col;
   m.roughnessNode = cloth.mul(0.54).add(0.36);
-  m.metalnessNode = float(1).sub(cloth).mul(0.34);
-  m.emissiveNode = col.mul(normalWorldGeometry.y.mul(0.09).add(0.31)).add(c.rgb.mul(lamp));
+  m.metalnessNode = float(1).sub(cloth).mul(0.29);
+  m.emissiveNode = col.mul(normalWorldGeometry.y.mul(0.09).add(0.31).sub(cloth.mul(0.09))).add(c.rgb.mul(lamp));
   return m;
 }
 
 // Clothes hang about the clips, retaining a rolled hem. Alternating lengths
 // keep the laundry lines readable both from the yard and from the roof.
 export function garment(g: Geo, x: number, y: number, z: number, width: number, h: number, paint: number, shirt = false) {
-  g.at(x, y, z, 0, 0.055);
-  g.surf(S.cloth).hex(paint).box(width, h, 0.029, 0, -h / 2);
-  if (shirt) for (const d of BOTH) {
-    g.at(d * width * 0.56, -h * 0.2, 0, 0, 0.08, d * 0.56).box(0.22, h * 0.42, 0.041).pop();
+  const seed = z * 3.73 + y * 0.77 - x, bias = Math.sin(seed);
+  g.at(x, y, z, bias * 0.069, 0.059 - bias * 0.09);
+  const n = 12, folds = (u: number, v: number) => Math.sin(u * CIRCLE * 2.9 + seed + v * 0.43) * 0.052 +
+    Math.sin(u * CIRCLE * 4.74 + v * 1.1) * 0.019;
+  function point(u: number, v: number, out: THREE.Vector3) {
+    const sleeve = shirt ? (v <= 0.125 ? v * 2.28 : v < 0.31 ? 0.228 : 0) : 0;
+    const sag = Math.cos((u - 0.5) * Math.PI * 1.21);
+    const neck = shirt ? Math.max(0, 1 - Math.abs(u - 0.5) * 5.7) * 0.084 : 0;
+    const wave = folds(u, v);
+    out.set((u - 0.5) * (width * (0.9 + v * 0.12) + sleeve) + bias * v * 0.048,
+      -h * v - (1 - v) * (sag * 0.038 + neck) + v * (wave * 0.46 + 0.064 * u * bias),
+      (0.37 + v * 0.96) * wave + Math.sin(v * Math.PI) * (0.105 + bias * 0.044));
   }
-  g.hex(LINEN).box(width, 0.052, 0.032, 0, -h + 0.099);
-  g.surf(S.concrete).hex(TIMBER);
-  for (const d of BOTH) g.box(0.037, 0.13, 0.054, d * width * 0.37, -0.025, 0);
+  const start = g.col.length;
+  g.surf(S.cloth).hex(paint).grid(n, 8, point, width, h, true);
+  // Dye bleaches on the crests and darkens under each fold. The hem
+  // curves round with the cloth, including the back seen while riding.
+  for (let i = start; i < g.col.length; i += 4) {
+    const node = (i - start) / 4, u = (node % (n + 1)) / n;
+    const v = (Math.floor(node / (n + 1)) % 9) / 8;
+    const faded = 0.85 + folds(u, v) * 3.39 + v * 0.159 + bias * 0.066;
+    for (let c = 0; c < 3; c++) g.col[i + c] *= faded;
+  }
+  g.hex(LINEN).grid(n, 1, (u, v, out) => {
+    point(u, 0.909 + v * 0.039, out); out.z += 0.011;
+  }, width, h * 0.039, true);
+  g.surf(S.concrete);
+  for (const d of BOTH) {
+    g.at(d * width * 0.355, -0.007, 0, 0, d * 0.23, d * 0.1);
+    g.hex(0xc89865).box(0.043, 0.153, 0.086);
+    g.hex(STEEL).box(0.048, 0.031, 0.097).pop();
+  }
   g.pop();
 }
 

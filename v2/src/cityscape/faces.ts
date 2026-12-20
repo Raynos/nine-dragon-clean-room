@@ -36,6 +36,25 @@ export class Skin {
         for (let y = (min[1] + SQUARE_Y) / pitch; y < (max[1] + SQUARE_Y) / pitch; y++)
           this.solid.fill(1, index(l, y, z), index(r, y, z));
     }
+    // The clock face and glazed canopy rise above Clock Yard's ceiling
+    // reservation. Open the roof over that part of the yard.
+    for (let x = 15; x < 35; x += pitch) for (let z = -40; z < -20; z += pitch) {
+      for (let y = 10; y < 25; y += pitch)
+        this.solid[index((x - base[0]) / pitch, (y + SQUARE_Y) / pitch, (z - base[2]) / pitch)] = 0;
+    }
+    // The released end of the Kite stair looks back diagonally towards
+    // the two bright light wells over Covered Road. Step the upper blocks
+    // out of that sightline without removing any playable floor or rail.
+    for (let i = 0; i < size; i++) {
+      const x = base[0] + pitch * (i + 0.5), t = (55 - x) / 127;
+      if (t <= 0 || t > 1) continue;
+      const z = -51.8 + 22 * t, w = 6 + 13 * t;
+      for (let k = Math.floor((z - w - base[2]) / pitch); k <= Math.floor((z + w - base[2]) / pitch); k++) {
+        const low = Math.floor((SQUARE_Y + 7 + 15 * t) / pitch);
+        const high = Math.ceil((SQUARE_Y + 23 + 86 * t) / pitch);
+        for (let j = low; j < high; j++) this.solid[index(i, j, k)] = 0;
+      }
+    }
   }
 
   // Estimate direct light and sky bounce at the corners of a patch. Sample
