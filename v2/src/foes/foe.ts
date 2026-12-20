@@ -160,8 +160,11 @@ export class Foe {
   private want = { x: 0, z: 0, speed: 0 };
   private readonly out: Vec = { x: 0, y: 0, z: 0 };
 
-  constructor(readonly fight: Fight, readonly id: number, kind: KindId, readonly level: number, at: Vec, o: { variant?: VariantId; facing?: number; perch?: boolean; rare?: boolean; den?: string; nav?: Nav; /** he is somebody: combat/boss.ts */ boss?: boolean } = {}) {
+  private readonly committed: boolean;
+
+  constructor(readonly fight: Fight, readonly id: number, kind: KindId, readonly level: number, at: Vec, o: { variant?: VariantId; facing?: number; perch?: boolean; rare?: boolean; den?: string; nav?: Nav; /** The encounter owns retreat and retry. */ committed?: boolean; /** he is somebody: combat/boss.ts */ boss?: boolean } = {}) {
     this.variant = o.variant;
+    this.committed = o.committed ?? false;
     const base = o.variant ? variantKind(o.variant) : KINDS[kind];
     this.boss = o.boss ? bossPlan(kind, o.den) : null;
     const r = o.rare && !this.boss ? base.rare : undefined;
@@ -514,7 +517,7 @@ export class Foe {
     const h = this.fight.hero.pos;
     // who was sent for this fight goes after the hero as far as it takes, and waits a while where no foot can follow;
     // nobody else turns round either while there are blows
-    if (this.boss || this.raid) return false;
+    if (this.boss || this.raid || this.committed) return false;
     const sent = this.fight.dens.keeps(this.den), fresh = this.fight.time - this.hurtAt < FOES.hot;
     const gone = h.y - this.pos.y > FOES.loseUp || Math.hypot(h.x - this.pos.x, h.y - this.pos.y, h.z - this.pos.z) > FOES.loseFar;
     // up on a perch it cannot come after anybody: out of its sight is gone, and a lookout with nobody left to tell goes quiet.
@@ -547,7 +550,9 @@ export class Foe {
   damageOf(a: Attack): number { return a.mul > 0 ? foeHit(this.level, this.fight.fighter.level, this.harm(a)) : 0; }
   private windOf(a: Attack): number {
     const { warning } = FOES, seen = this.fight.inView(this);
-    const wind = seen ? a.wind : Math.max(a.wind + FOES.unseen, warning.unseen);
+    // A player can turn after a visible wind-up begins. The shortest tell
+    // must still carry its full blind-side warning by the time it can hit.
+    const wind = Math.max(seen ? a.wind : a.wind + FOES.unseen, warning.unseen);
     return this.damageOf(a) > this.fight.fighter.maxHp * warning.share ? Math.max(wind, warning.costly) : wind;
   }
   private ready(a: Attack): boolean { return (this.cds.get(a.id) ?? 0) <= 0; }

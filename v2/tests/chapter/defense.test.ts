@@ -153,6 +153,20 @@ it('can parry the visible saboteur and can spend earlier repairs on working defe
   expect(d.state.defenses.find((v) => v.id === 'pressure')?.cooldown).toBeGreaterThan(16);
 }, 30000);
 
+it('keeps the west guard in the defense when the player uses the far side of the yard', async () => {
+  const s = await start(), { game } = s;
+  use(s, 'Connect Ling’s copier', 38);
+  place(s, { x: 53.5, y: GAUGE.start.y, z: 51 });
+  const retreats: string[] = [];
+  game.fight.on((e) => { if (e.type === 'give_up' && e.foe.den === DEFENSE_DEN) retreats.push(e.foe.kind.id); });
+  until(s, 6, () => all(s).length === 3);
+  const west = all(s).find((f) => f.kind.id === 'visor_blade')!;
+  for (let i = 0; i < 480; i++) { game.fight.fighter.hp = game.fight.fighter.maxHp; s.tick(); }
+  expect(west.awake).toBe(true);
+  expect(retreats).toEqual([]);
+  expect(game.chapter!.defense.state.phase).toBe('fighting');
+}, 30000);
+
 it('lets an unchallenged saboteur break the copier and resets only the contested wave', async () => {
   const s = await start(), { game } = s, d = game.chapter!.defense;
   use(s, 'Connect Ling’s copier', 38);

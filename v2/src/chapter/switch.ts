@@ -82,12 +82,13 @@ export class SwitchPuzzle {
       charged: !isolated && !!this.pulse && this.g.fight.time < this.pulse.until,
       shortcut: this.powered || this.g.log.flag('fuse-door'),
       braked: vent || this.run.brake > 0,
-      warning: !isolated && !!this.warning && !this.warning.cancelled,
+      warning: !isolated && !!this.warning && !this.warning.done && !this.warning.foe.gone,
     };
   }
 
   private sync(): void {
     const { lift, vent } = this.state;
+    if (vent) this.stopPulse();
     this.gate(vent);
     this.lift?.setShut(!lift, SWITCH.liftStops[1]);
     this.g.save.switch = this.run;
@@ -113,6 +114,7 @@ export class SwitchPuzzle {
       run.crossing = false;
       g.say('Walk back round the fan fence to the lift. The brake resets at the gallery.');
     }
+    if (this.pulse && (fight.fighter.down || fight.time >= this.pulse.until || this.pulse.tell.foe.gone)) this.stopPulse();
     const { rail } = SWITCH;
     if (this.state.charged && this.pulse && hero.grounded && Math.abs(p.y - floor) < .35 &&
       p.x >= rail.x[0] && p.x <= rail.x[1] && p.z >= rail.z[0] && p.z <= rail.z[1]) {
@@ -237,15 +239,23 @@ export class SwitchPuzzle {
 
   private ground(): void {
     this.counter = this.g.fight.time + 6;
-    this.pulse = this.warning = undefined;
+    this.stopPulse();
+    this.warning = undefined;
     this.g.say('Rail grounded for six seconds · Close in from the side.');
+  }
+
+  private stopPulse(): void {
+    if (!this.pulse) return;
+    this.pulse.tell.lingering = false;
+    this.pulse = undefined;
   }
 
   private fought(e: FightEvent): void {
     const { g } = this;
     if (e.type === 'kill' && e.foe.den === BREAKER) {
       g.log.raise('switch-sun-down');
-      this.pulse = this.warning = undefined;
+      this.stopPulse();
+      this.warning = undefined;
       g.say('Dimming Sun is down · Restore power at the ground breaker.', 5);
     }
     if ((e.type !== 'tell' && e.type !== 'tell_off' && e.type !== 'strike') || e.tell.foe.den !== BREAKER || e.tell.attack.id !== 'live_rail') return;
@@ -258,6 +268,8 @@ export class SwitchPuzzle {
         g.say('Dimming Sun is charging the copper · Step off the rail or ground it.', 4);
       } else {
         this.warning = undefined;
+        this.stopPulse();
+        e.tell.lingering = true;
         this.pulse = { tell: e.tell, until: g.fight.time + PULSE };
       }
     }

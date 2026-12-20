@@ -191,7 +191,7 @@ export class YardDefense {
     const hasSpace = (p: Vec) => dist(p, g.hero.pos) > 2.5 && this.wave.every((f) => !f.alive || dist(p, f.pos) > 1.4);
     const spawn = options.map((p) => g.nav.nearest(p, 1)).find((p) => p && Math.abs(p.y - at.y) < .75 && g.fight.ready(p) && hasSpace(p));
     if (!spawn) { this.interval = .35; return; }
-    const foe = g.fight.spawn(plan.kind, this.save.wave === 2 ? 6 : 5, spawn, { den: DEFENSE_DEN });
+    const foe = g.fight.spawn(plan.kind, this.save.wave === 2 ? 6 : 5, spawn, { den: DEFENSE_DEN, committed: true });
     foe.rewarded = !!(this.save.paid & (1 << this.wave.length));
     if (plan.raid) foe.raidTarget(GAUGE.target, SABOTAGE);
     foe.wake();

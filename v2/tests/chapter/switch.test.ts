@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Bot, ORDINARY } from '../../src/combat/bot';
+import { tellLive } from '../../src/combat/events';
 import { BREAKER } from '../../src/chapter/encounters';
 import { VARIANTS } from '../../src/foes/variants';
 import { read, settleIn, write } from '../../src/game/save';
@@ -157,15 +158,22 @@ describe('Switch House', () => {
     const charge = VARIANTS.dimming_sun.attacks.find((a) => a.id === 'live_rail')!;
     const hp = fight.fighter.hp;
     sun.begin(charge, fight.time + charge.wind);
+    const tell = sun.act!.tell;
     expect(state(w)).toMatchObject({ warning: true, charged: false });
     for (let i = 0; i < 95 && !state(w).charged; i++) w.tick();
     expect(state(w)).toMatchObject({ warning: false, charged: true });
     expect(fight.fighter.hp).toBeLessThan(hp);
 
+    for (let i = 0; i < 140 && !tell.done; i++) w.tick();
+    expect(tell.done).toBe(true);
+    expect(state(w).charged).toBe(true);
+    expect(tellLive(tell)).toBe(true);
+    expect(fight.director.attackers).toBe(1);
     move(w, SWITCH.groundBreaker);
     sun.begin(charge, fight.time + charge.wind);
     use(w, 'Ground the live rail');
     expect(state(w)).toMatchObject({ warning: false, charged: false, isolated: true });
+    expect(tellLive(tell)).toBe(false);
   });
 
   it('keeps residential power and the shortcut through an abandoned or reloaded switch test', async () => {

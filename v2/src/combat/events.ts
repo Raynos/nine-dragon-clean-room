@@ -29,9 +29,11 @@ export interface Tell {
   done: boolean;
   /** bullets still in the air */
   flying: number;
+  /** An authored floor hazard is still dangerous after the weapon recovers. */
+  lingering?: boolean;
 }
 /** does it still hold an attacker's place? */
-export const tellLive = (t: Tell): boolean => !t.done || t.flying > 0;
+export const tellLive = (t: Tell): boolean => !t.done || t.flying > 0 || t.lingering === true;
 
 export type Cause = 'hero' | 'fall' | 'talisman' | 'lost';
 export interface Hit {
