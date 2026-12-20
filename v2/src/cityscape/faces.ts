@@ -42,6 +42,17 @@ export class Skin {
       for (let y = 10; y < 25; y += pitch)
         this.solid[index((x - base[0]) / pitch, (y + SQUARE_Y) / pitch, (z - base[2]) / pitch)] = 0;
     }
+    // The updraft runs beside the scaffold, clear of its alternating
+    // landings. From Siu's roof a stepped light well frames the moving
+    // train between the crossing and Through-Tower Station.
+    for (let y = 10; y < 95; y += pitch) {
+      const t = Math.min(1, Math.max(0, (81.6 - y - pitch / 2) / 68.6));
+      for (let x = 20; x < 85; x += pitch) for (let z = -60; z < 15; z += pitch) {
+        const draft = x >= 60 && x < 70 && z >= -55 && z < -50;
+        const view = x + pitch > 67 - 45 * t && x < 77 - 12 * t && Math.abs(z + pitch / 2 + 54.57 - 59.57 * t) < 8;
+        if (draft || view) this.solid[index((x - base[0]) / pitch, (y + SQUARE_Y) / pitch, (z - base[2]) / pitch)] = 0;
+      }
+    }
     // The released end of the Kite stair looks back diagonally towards
     // the two bright light wells over Covered Road. Step the upper blocks
     // out of that sightline without removing any playable floor or rail.
