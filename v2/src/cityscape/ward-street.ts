@@ -105,3 +105,76 @@ export function dentistry(g: Geo, lamp: Geo, curtain: Geo, phone: boolean) {
     g.pop(); lamp.pop();
   }
 }
+
+// The same counter and stockpot carry the physical stall, bowl sign and
+// steam emitter in the city build. Ho hangs his menus on the bamboo frame.
+export function kitchen(g: Geo, lamp: Geo, phone: boolean) {
+  const { x, z, w, d } = KITCHEN;
+  g.at(x, -30, z); lamp.at(x, -30, z).surf(S.gold);
+  for (const h of BOTH) for (const s of BOTH) {
+    const u = h * (w / 2 - .162), t = s * (d / 2 - .159);
+    g.hex(RED).cyl(.127, .116, 3.264, 9, u, 0, t);
+    for (const y of [.04, 1.141, 2.873, 3.093]) g.hex(BRASS).cyl(.142, .142, .083, 9, u, y, t);
+    g.hex(STEEL).tube([V3(u, 3.198, t), V3(h * 1.476, 10.488, s * .781),
+      V3(h * 3.348, 11.732, s * 2.053), V3(h > 0 ? 8.664 : -11.112, 13.186, s * 3.541)], .025, 5);
+    g.hex(BRASS).tube([V3(u, 2.384, t), V3(u - h * .799, 3.183, t)], .042, 6);
+  }
+  for (const s of BOTH) {
+    g.hex(OAK).box(7.128, .208, .232, 0, 3.152, s * 1.829);
+    g.hex(BRASS).box(7.151, .046, .256, 0, 3.237, s * 1.829);
+    g.hex(TIMBER).box(.186, .164, 4.071, s * 3.24, 3.158, 0);
+    g.hex(BRASS).tube([V3(s * 3.455, 3.298, 1.884), V3(s * 3.455, 3.981, 0),
+      V3(s * 3.455, 3.298, -1.884)], .046, 7);
+    for (let j = -5; j <= 5; j++) {
+      g.hex(j % 2 ? ROSE : LINEN).surf(S.cloth).grid(5, 6, (u,v,out) =>
+        out.set(.648 * (j + u - .5), 4.062 - .771 * v - .031 * Math.sin(u * PI)
+          - .075 * Math.sin(v * PI), s * 2.061 * v), .648, 2.2, true);
+      if (s > 0) g.grid(5, 2, (u,v,out) => out.set(.648 * (j + u - .5),
+        3.306 - (.194 + .052 * Math.sin(u * PI)) * v, 2.064 + .025 * Math.sin(u * CIRCLE)), .648, .254, true);
+    }
+    g.surf(S.bareMetal).hex(STEEL).cyl(.143, .131, .084, 8, s * 1.424, 3.017, .818);
+    lamp.color(3.171, 1.651, .467).sphere(.143, s * 1.424, 2.972, .818, 8, 5, .85);
+    for (let j = 0; j < 5; j++) {
+      const u = s * (1.994 + .221 * j);
+      g.hex(j === 1 ? RED : LINEN).post(.197, .741, .037, u, 2.193, 1.831);
+      for (let n = 0; n < 5; n++) g.hex(j === 1 ? LINEN : DARK).box(n % 2 ? .073 : .108, .072, .011, u, 2.838 - n * .107, 1.854);
+      g.hex(BRASS).cyl(.014, .014, .173, 5, u, 2.912, 1.832);
+    }
+  }
+  g.hex(OAK).post(6.624, .923, .827, 0, 0, 1.306);
+  for (let j = -6; j <= 6; j++) {
+    g.hex(j % 2 ? TIMBER : 0x906138).post(.463, .688, .069, j * .496, .111, 1.737);
+    g.hex(BRASS).box(.138, .036, .051, j * .496, .699, 1.782);
+  }
+  g.hex(LINEN).box(6.711, .076, .891, 0, .938, 1.319);
+  g.hex(STEEL).lathe([[.772, 0], [.879, .316], [.886, 1.146], [.92, 1.198], [.89, 1.219], [.842, 1.219], [.831, 1.121]], 24, -.726, 0, -.451);
+  g.hex(0xbb7727).cyl(.842, .84, .031, 24, -.726, 1.099, -.451);
+  for (let i = 0; i < 9; i++) {
+    const u = -2.842 + i * .697, t = 1.146 + .158 * Math.sin(i * 3.71);
+    if (i === 3 || i === 7) {
+      g.hex(RED).cyl(.094, .127, .174, 9, u, .983, t);
+      for (let j = -4; j <= 4; j++) g.hex(TIMBER).tube([V3(u, 1.021, t), V3(u + j * .041, 1.456 - .039 * Math.cos(i + j), t + .048 * Math.sin(j))], .012, 4);
+    } else if (i === 2 || i === 4) {
+      for (const s of BOTH) {
+        g.hex(s === 1 ? RED : JADE).cyl(.079, .079, .211, 9, u + s * .099, .984, t);
+        g.hex(LINEN).cyl(.079, .024, .063, 8, u + s * .099, 1.195, t);
+      }
+    } else {
+      const n = i % 3 === 0 ? 4 : 1;
+      for (let j = 0; j < n; j++) {
+        const y = .982 + j * .066;
+        g.hex(WHITE).lathe([[.113, 0], [.132, .035], [.222, .124], [.239, .211], [.212, .211], [.18, .139], [.094, .061]], 11, u, y, t);
+        g.hex(JADE).cyl(.235, .241, .016, 11, u, y + .183, t);
+      }
+      if (n > 1) continue;
+      g.hex(0xc59839).cyl(.203, .205, .025, 10, u, 1.134, t);
+      for (let j = -2; j <= 2; j++) g.hex(j === 0 ? 0x84984b : LINEN).sphere(.043, u + j * .056,
+        1.161, t + Math.cos(j * 3.877) * .063, 7, 4, .674);
+    }
+  }
+  if (!phone) {
+    for (let j = 0; j < 3; j++) garment(g, -2.432 + .634 * j, 2.834, -1.754, .594, 1.239, j % 2 ? MINT : LINEN);
+    ivy(g, 3.229, 3.314, -1.781, 1.047, 1.791, phone);
+  }
+  g.pop(); lamp.pop();
+}
