@@ -578,7 +578,7 @@ export class Game {
     if (!districtShop(this, seller)) return;
     const vendor = VENDORS[seller], stock = chapterStock(this.save.gear, this.progress.save.level, this.log.save.flags, seller, this.save.seconds);
     this.trade(vendor.who, vendor.name, vendor.wares, stock, vendor.work);
-    if (vendor.greeting) this.bark(vendor.greeting, true);
+    if (vendor.greeting) this.speakLine(vendor.greeting);
   }
   private trade(who: PersonId | null, name: string, wares: readonly WareId[], stock = who ? null : this.stock, work: readonly Slot[] = stock ? SLOTS : []): void {
     this.shop = { who, name, wares, stock, work };
@@ -645,10 +645,18 @@ export class Game {
   private shut(): void { if (this.box?.scene) this.log.sceneOff(this.box.scene); if (this.box) this.hush?.(); this.box = null; }
 
   private speak(): void {
-    if (this.box || this.held || this.framed || this.shop) return;
+    if (this.box || this.held || this.framed) return;
+    if (this.shop) {
+      // The customer hears the shopkeeper over the open counter. Street
+      // chatter waits until they step away.
+      if (this.saying && (this.sayT -= M.tick) <= 0) this.saying = null;
+      return;
+    }
     this.calls();
     if (this.saying && (this.sayT -= M.tick) > 0) return;
-    const l = this.queue.shift();
+    this.speakLine(this.queue.shift());
+  }
+  private speakLine(l?:LineRef):void {
     this.saying = l ? words(l) : null;
     if (!this.saying) return;
     this.sayT = this.voice ? Math.max(1.5, this.voice(this.saying) + 0.35) : this.saying.secs;

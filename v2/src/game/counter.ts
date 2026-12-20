@@ -61,12 +61,19 @@ export class Counter {
       document.body.classList.toggle('away', !!shop); this.root.classList.toggle('on', !!shop);
     }
     if (!shop) return false;
+    const line=this.g.saying?.who===shop.who ? this.g.saying?.text : '';
     this.rows = this.goods();
-    const p = this.g.progress.save, { parts } = this.g.save.gear, now = JSON.stringify([this.side, touch, p.coins, parts, this.rows]);
+    const p = this.g.progress.save, { parts } = this.g.save.gear, now = JSON.stringify([this.side, touch, p.coins, parts, line, this.rows]);
     if (now === this.drawn) return true;
     this.drawn = now;
     const at = this.list.contains(document.activeElement) ? [...this.list.children].indexOf(document.activeElement!) : -1;
     this.head.innerHTML = `<b>${shop.name}</b><span>${picture('coins')}${p.coins} coins${parts ? `${picture('parts')}${parts}` : ''}</span>`;
+    if(line) {
+      const saying=document.createElement('small');
+      saying.textContent=line;
+      saying.className='greeting';
+      this.head.append(saying);
+    }
     for (const b of this.tabs.children) b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.side === this.side));
     this.list.classList.toggle('few', this.rows.length < 4);
     this.list.innerHTML = this.rows.map((r, i) => `<button data-i="${i}"${r.may ? '' : ' disabled'}${r.grade ? ` style="--grade:${r.grade}"` : ''}>${picture(r.pic)}<span>${!touch && i < 9 ? `<kbd>${i + 1}</kbd>` : ''}${r.name}</span><small>${r.what}</small><em>${r.does}</em><span class="cost">${r.cost}</span></button>`).join('') || (this.side === 'buy' ? '<p>Sold out. Check back after a few minutes.</p>' : '<p>You have nothing to sell yet.</p>');

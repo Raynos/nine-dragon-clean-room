@@ -35,6 +35,7 @@ it('puts a usable counter in each open district and uses the same places as the 
     expect(g.prompt?.text, seller).toContain(mark!.name);
     s.hand.tap('interact'); s.tick();
     expect(g.shop?.who).toBe(seller);
+    expect(g.saying?.id).toBe(VENDORS[seller].greeting);
     expect(g.shop?.work).toEqual(VENDORS[seller].work);
     const stock = g.shop!.stock!;
     expect(stock.length).toBeGreaterThanOrEqual(2);
