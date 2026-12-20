@@ -4446,18 +4446,19 @@
     {
       "id": "kite-village.diamond-kite",
       "name": "diamond kite",
-      "pack": "Kite Village",
+      "pack": "Kite Village maker and festival props",
       "category": "District signature",
       "districts": [
         "Kite Village"
       ],
-      "priority": "P2",
+      "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-produce",
+      "scope": "Standalone prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "alternateSource": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-produce"
     },
     {
       "id": "kite-village.fabric-kite-tail",
@@ -18363,22 +18364,6 @@
       "type": "static/modular",
       "scope": "Standalone source prototype, not approved quality",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/throats-foot-transit",
-      "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
-    },
-    {
-      "id": "kite-village.diamond-kite",
-      "name": "diamond kite",
-      "pack": "Kite Village maker and festival props",
-      "category": "Workshop & service",
-      "districts": [
-        "Kite Village"
-      ],
-      "priority": "P1",
-      "status": "prototype",
-      "type": "static/modular",
-      "scope": "Standalone prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
     },
