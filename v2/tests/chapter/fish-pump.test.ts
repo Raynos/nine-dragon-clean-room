@@ -107,6 +107,45 @@ it('lets the owners restore the pumps when the player clears their attackers', a
   expect(s.game.log.flag('fish-valves')).toBe(false);
 });
 
+it('keeps each defeated attacker and pays the alarm only once across repeated Continue', async () => {
+  const s = await start(), p = s.game.chapter!.fishPump;
+  const crew = ({ game }: Play) => game.fight.foes.filter(f => f.alive && f.den === PUMP_CREW);
+  const restore = async ({ game }: Play) => {
+    const save = read(write(game.kept()));
+    if (!save || save === 'newer') throw Error('could not reopen the fish pump alarm');
+    return walk('Continue at the pump', save.save);
+  };
+  go(s, FISH_PUMP.gang);
+  use(s, 'Confront the Carp leaning on the fishmongers');
+  expect(crew(s)).toHaveLength(3);
+  const blow = { amount: 9000, poise: 4, knock: 0, heavy: true, dx: 0, dz: -1 };
+  crew(s)[1].hit(blow);
+  expect(s.game.save.fishPump?.run?.cleared).toBe(2);
+  expect(p.state.outcome).toBeNull();
+
+  // Save at the gang because the test isolates reward recovery from route traversal.
+  s.game.save.spot = { at: FISH_PUMP.gang, on: 'west-market/K4' };
+  const back = await restore(s);
+  until(back, 2, () => crew(back).length > 0);
+  expect(crew(back).map(f => f.kind.id)).toEqual(['cleaver_boy', 'toll_shooter']);
+  const oldCoins = back.game.progress.save.coins;
+  for (const f of crew(back)) f.hit(blow);
+  expect(back.game.progress.save.coins).toBeGreaterThan(oldCoins);
+  const paidCrew = back.game.progress.save.coins;
+  expect(back.game.save.fishPump?.run?.cleared).toBe(7);
+  expect(back.game.log.flag('fish-crew')).toBe(false);
+
+  const last = await restore(back);
+  last.tick(10);
+  expect(crew(last)).toHaveLength(0);
+  expect(last.game.progress.save.coins).toBe(paidCrew + 7);
+  expect(last.game.chapter!.fishPump.state.outcome).toBe('crew');
+  const again = await restore(last);
+  again.tick(10);
+  expect(again.game.progress.save.coins).toBe(paidCrew + 7);
+  expect(again.game.save.fishPump?.cycle).toBe(1);
+});
+
 it.each([3, 6])('counts the pump crew, the Car Deck camp and their shots in one attack budget at level %d', async (level) => {
   const s = await start(), { game } = s, { fight } = game;
   fight.fighter.grow(level, fight.fighter.tier);
@@ -138,6 +177,8 @@ it.each([3, 6])('counts the pump crew, the Car Deck camp and their shots in one 
       const visible = fight.foes.find((f) => f.awake && f.alive && f.kind.id === 'toll_shooter');
       if (visible) s.look.yaw = Math.atan2(s.hero.pos.x - visible.pos.x, s.hero.pos.z - visible.pos.z);
     }
+    if (level === 3 && fight.fighter.hp < fight.fighter.maxHp * .34 && fight.director.tells.some(t =>
+      !t.done && !t.struck && t.attack.strike !== 'shot' && t.strikeAt - fight.time <= .1)) s.hand.tap('dodge');
     s.tick();
     const claiming = new Set(fight.foes.filter((f) => f.act && !f.act.over && f.awake));
     for (const shot of fight.shots.live) if (shot.by !== 'hero') {
@@ -150,6 +191,7 @@ it.each([3, 6])('counts the pump crew, the Car Deck camp and their shots in one 
     expect(fight.director.tells.filter(tellLive).every((t) => t.foe.awake || t.flying > 0)).toBe(true);
     if (fight.foes.some((f) => f.awake && f.den === PUMP_CREW) && fight.foes.some((f) => f.awake && f.den === camp)) counts.overlap++;
   }
+  console.info('pump overlap', { level, ...counts, sources: [...sources] });
   expect(counts.overlap).toBeGreaterThan(60);
   expect(counts.flight).toBeGreaterThan(0);
   expect(counts.most).toBe(level <= 3 ? 1 : 2);
@@ -161,7 +203,6 @@ it.each([3, 6])('counts the pump crew, the Car Deck camp and their shots in one 
   expect(counts.hidden).toBeGreaterThanOrEqual(.6 - 1e-6);
   expect(counts.costly).toBeLessThan(Infinity);
   expect(counts.costly).toBeGreaterThanOrEqual(1.2 - 1e-6);
-  console.info('pump overlap', { level, ...counts, sources: [...sources] });
 }, 30_000);
 
 it('cleans up a missed pump run and restarts with a different valve sequence', async () => {

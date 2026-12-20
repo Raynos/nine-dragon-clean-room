@@ -11,7 +11,7 @@ export const PUMP_CREW = 'west-market:pump-crew';
 type Valve = keyof typeof FISH_PUMP.valves;
 type Source = 'intake' | 'outlet';
 type Outcome = 'valves' | 'crew' | 'missed';
-type Work = { until: number; window: number; first: Source; read: boolean; stage: number; fighting: boolean };
+type Work = { until: number; window: number; first: Source; read: boolean; stage: number; fighting: boolean; cleared?: number };
 export interface FishPumpSave { next: number; cycle: number; last?: Outcome; run?: Work }
 
 const FIRST = 95, CYCLE = 170, WINDOW = 66, ASSIST = 79, CLEAR = 74;
@@ -19,6 +19,7 @@ const MAX = 96;
 const order = (first: Source): readonly Valve[] => first === 'intake' ? ['intake', 'outlet', 'prime'] : ['outlet', 'intake', 'prime'];
 const names = { intake: 'intake', outlet: 'return valve', prime: 'primer' } as const;
 const kinds: readonly KindId[] = ['cleaver_boy', 'red_pole', 'toll_shooter'];
+const ALL_CREW = (1 << kinds.length) - 1;
 const dist = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 const finite = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x);
 
@@ -35,13 +36,23 @@ export function readFishPump(value: unknown, seconds: number): FishPumpSave {
   const read = r.read === true;
   const stage = read && finite(r.stage) ? Math.max(0, Math.min(2, Math.floor(r.stage))) : 0;
   s.run = { until: Math.min(r.until, seconds + window), window, first: r.first, read, stage, fighting: r.fighting === true };
+  const cleared = r.cleared;
+  if (s.run.fighting && finite(cleared) && Number.isInteger(cleared) && cleared > 0 && cleared <= ALL_CREW) s.run.cleared = cleared;
   return s;
 }
 
 export class FishPump {
   private readonly save: FishPumpSave;
   private crew: Foe[] = [];
-  constructor(private readonly g: Game) { this.save = g.save.fishPump = readFishPump(g.save.fishPump, g.save.seconds); }
+  constructor(private readonly g: Game) {
+    this.save = g.save.fishPump = readFishPump(g.save.fishPump, g.save.seconds);
+    g.fight.on((e) => {
+      const run = this.save.run;
+      if (run?.fighting && e.type === 'kill' && e.foe.den === PUMP_CREW && this.crew.includes(e.foe)) {
+        run.cleared = (run.cleared ?? 0) | (1 << e.foe.place);
+      }
+    });
+  }
   private get now(): number { return this.g.save.seconds; }
   private get assisted(): boolean { return this.g.log.flag('market-quiet') || this.g.log.flag('han-spared'); }
   private get reserved(): boolean {
@@ -73,6 +84,7 @@ export class FishPump {
 
   tick(): void {
     const { g } = this, r = this.save.run;
+    if (r?.cleared === ALL_CREW && this.now < r.until && !this.reserved) { this.end('crew'); return; }
     if (r && g.fight.fighter.down) { this.end('missed'); return; }
     if (this.reserved || this.otherFight) {
       if (r) r.until += M.tick;
@@ -82,8 +94,7 @@ export class FishPump {
     if (r) {
       if (this.now >= r.until) { this.end('missed'); return; }
       if (r.fighting) {
-        if (!this.crew.length && dist(g.hero.pos, FISH_PUMP.gang) < 12) this.spawnCrew();
-        if (this.crew.length && this.crew.every((f) => !f.alive)) this.end('crew');
+        if (!this.crew.length && dist(g.hero.pos, FISH_PUMP.gang) < 12) this.spawnCrew(r.cleared ?? 0);
       }
       return;
     }
@@ -128,18 +139,20 @@ export class FishPump {
     r.stage++;
     if (r.stage === 3) this.end('valves');
   }
-  private spawnCrew(): void {
+  private spawnCrew(cleared: number): void {
     const { g } = this;
-    const spots: Vec[] = [];
-    for (const p of FISH_PUMP.crew) {
+    const spots: { at: Vec; index: number }[] = [];
+    for (const [index, p] of FISH_PUMP.crew.entries()) {
+      if (cleared & (1 << index)) continue;
       const patch = [p, { ...p, z: p.z - 1.1 }, { ...p, z: p.z + 1.1 }, { ...p, x: p.x + 1.4 }];
       const at = patch.map((q) => g.nav.nearest(q, .8)).find((q) => q && g.fight.ready(q) &&
-        dist(q, g.hero.pos) > 1.45 && spots.every((s) => dist(s, q) > 1.3));
+        dist(q, g.hero.pos) > 1.45 && spots.every((s) => dist(s.at, q) > 1.3));
       if (!at) return;
-      spots.push(at);
+      spots.push({ at, index });
     }
-    this.crew = spots.map((p, i) => {
-      const f = g.fight.spawn(kinds[i], 3, p, { den: PUMP_CREW });
+    this.crew = spots.map(({ at, index }) => {
+      const f = g.fight.spawn(kinds[index], 3, at, { den: PUMP_CREW });
+      f.place = index;
       f.wake();
       return f;
     });

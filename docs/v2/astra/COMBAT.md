@@ -6,8 +6,8 @@ The West Market test starts the authored fish-pump confrontation through its nor
 
 | Player level | Ticks with both groups awake | Ticks with both groups attacking | Peak attackers | Ticks with a hostile shot | Hits | Shortest offscreen warning | Shortest costly warning |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 500 | 0 | 1 | 25 | 4 | 0.800 s | 1.200 s |
-| 6 | 432 | 25 | 2 | 25 | 6 | 0.800 s | 1.200 s |
+| 3 | 649 | 0 | 1 | 10 | 5 | 0.800 s | 1.200 s |
+| 6 | 433 | 25 | 2 | 26 | 6 | 0.800 s | 1.200 s |
 
 The Hawk stress test uses his authored first-phase moves, a visor gunner and a reinforcement actually called by a runner. The peak was two attackers, including 29 ticks with Hawk and an add attacking together. The 300-second mixed crowd and 600-second arena soak also passed. Across the soak, 52 hits and eight defeats occurred. The shortest warning was 0.600 s. Sampled contacts stayed inside the warning geometry within the test’s 0.15 m tolerance.
 
