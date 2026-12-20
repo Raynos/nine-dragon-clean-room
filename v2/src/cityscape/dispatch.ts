@@ -7,7 +7,8 @@ import { SORTER } from '../places/stack/yard-fight';
 import { Geo } from '../look/geo';
 import { lettering, metalwork } from './fixtures';
 
-const { height, panel, pitch, depth } = SORTER;
+const { height, panel, pitch, depth, travel, loadFrom, loadUntil } = SORTER;
+const faceWidth = 6.06;
 const brass = 0xb78643, worn = 0x4d6260, green = 0x146056, iron = 0x253033;
 const enamel = () => new T.MeshStandardMaterial({ roughness: .56, metalness: .22, vertexColors: true });
 const INK = { Amber: '#ffae48', Blue: '#74c6ff', Jade: '#61ebac' };
@@ -38,8 +39,52 @@ function control(text: string, zh: string, at: Vec, side: number) {
   return { lamp, group };
 }
 
+type Manifest = NonNullable<Station['dispatch']>;
+
+/** A packed tea chest waits on a chain lift in the console. The brass
+ * retaining lips hide the transfer below the top of the machine. */
+function teaChest() {
+  const g = new Geo(), box = new T.Group();
+  g.hex(0x854727).box(1.153,.622,.556,0,.311,0);
+  for (let i=0; i<4; i++) {
+    g.hex(i%2 ? 0xb27043 : 0xc88652).box(1.154,.141,.578,0,.087+i*.15,0);
+    g.hex(i%2 ? 0xb06b39 : 0xe29a58).box(.277,.044,.575,(i-1.5)*.286,.616,0);
+  }
+  for (const side of [-1,1]) {
+    g.hex(iron).box(.049,.658,.598,side*.364,.329,0);
+    g.hex(brass).box(.099,.075,.049,side*.364,.197,.302);
+    g.hex(0xd99955).box(.076,.627,.599,side*.534,.315,0);
+    g.hex(0x814620).box(.056,.106,.237,side*.574,.416,0);
+    g.hex(brass).box(.038,.044,.196,side*.604,.416,0);
+  }
+  const ticket = lettering(384,256,()=>{});
+  const face = new T.Mesh(new T.PlaneGeometry(.624,.439),ticket);
+  face.position.set(0,.327,.293);
+  box.add(metalwork(g,enamel()),face);
+  const c=(ticket.map!.image as HTMLCanvasElement).getContext('2d')!;
+  let since = -1, shown: Manifest['crate'] | null = null;
+  function present(job: Manifest | null) {
+    box.visible=!!job;
+    if(!job){ shown=null; return; }
+    if (shown !== job.crate) {
+      since=job.elapsed;
+      shown=job.crate;
+      c.fillStyle=INK[shown.color]; c.fillRect(0,0,384,256);
+      c.fillStyle='#172426'; c.textAlign='center';
+      c.font='bold 156px sans-serif'; c.fillText(shown.glyph,192,151);
+      c.font='bold 43px sans-serif'; c.fillText(shown.color.toUpperCase(),192,220);
+      c.lineWidth=6; c.strokeStyle='#172426'; c.strokeRect(12,12,360,232);
+      ticket.map!.needsUpdate=true;
+    }
+    const u = Math.min(1,Math.max(0,(job.elapsed-since)/.44));
+    box.position.set(.03,1.172+.719*u*u*(3-2*u),.03);
+  }
+  return { box, present };
+}
+
 export class DispatchView {
   private readonly board = new T.Group();
+  private readonly crate = teaChest();
   private readonly shunts: T.Group[] = [];
   private readonly panels;
   private last = '';
@@ -53,7 +98,13 @@ export class DispatchView {
     this.board.position.set(a.x, a.y, a.z + panel);
     this.board.rotation.y = Math.PI;
     scene.add(this.board, ...this.panels.map(p => p.group));
+    this.board.add(this.crate.box);
     const g = new Geo();
+    g.hex(iron).box(1.297,.038,.635,.03,1.879,.03);
+    for(const d of [-1,1]) {
+      g.hex(brass).box(.06,.116,.67,.03+d*.641,1.925,.03);
+      g.hex(worn).box(1.277,.067,.033,.03,1.904,.03+d*.324);
+    }
     g.hex(iron).box(6.28, 1.93, .26, 0, height, 0);
     g.hex(brass).box(6.17, 1.83, .038, 0, height, .134);
     const top = height + .96;
@@ -62,7 +113,7 @@ export class DispatchView {
       for (const y of [.21, 1.76, height - .93, top - .04]) g.hex(brass).cyl(.1, .1, .078, 10, s * 2.79, y, 0);
       g.hex(worn).box(6.46, .07, .5, 0, height + .95 * s, .03);
     }
-    const face = new T.Mesh(new T.PlaneGeometry(6.06, 1.756), this.print);
+    const face = new T.Mesh(new T.PlaneGeometry(faceWidth, 1.756), this.print);
     face.position.set(0, height, .162);
     this.board.add(face);
     const back = new T.Mesh(new T.PlaneGeometry(5.99, 1.72), lettering(1024, 280, c => {
@@ -97,11 +148,12 @@ export class DispatchView {
     this.board.visible = close(eye, this.board.position, 76);
     if (!this.board.visible) return;
     const game = s.dispatch;
+    this.crate.present(game);
     const clock = game && (game.mode === 'practice' ? 'PRACTICE' : Math.ceil(game.seconds) + ' s');
     const key = game ? [game.moved, clock, game.crate.color, game.crate.symbol, ...game.cars.map(c => +c.loading)].join('/') : 'off';
     for (const [i, m] of this.shunts.entries()) {
       m.visible = !!game;
-      if (game) m.position.set((i - 1) * pitch + (game.cars[i].progress - .5) * 1.35, height - .576, .223);
+      if (game) m.position.set((i - 1) * pitch + (game.cars[i].progress - .5) * travel, height - .576, .223);
     }
     if (key === this.last) return;
     this.last = key;
@@ -113,12 +165,20 @@ export class DispatchView {
     c.fillStyle = '#925f3c'; c.fillRect(27, 92, 1098, 5);
     this.markers.forEach(({ mat, ctx }, i) => {
       const car = game?.cars[i], col = car ? INK[car.code.color] : '#ebd8a9';
-      const x = 188 + 388 * i;
+      const pixels = c.canvas.width / faceWidth;
+      const x = c.canvas.width / 2 + (i - 1) * pitch * pixels;
       c.fillStyle = car?.loading ? '#15524c' : '#273030'; c.fillRect(x - 165, 109, 330, 250);
       c.fillStyle = col; c.font = 'bold 46px sans-serif';
       c.fillText(car ? car.code.glyph + '  ' + car.code.color : 'BAY 0' + (i + 1), x, 174);
       c.font = 'bold 34px sans-serif';
-      c.fillText(car ? car.loading ? 'LOAD NOW' : 'WAIT' : ['Match the stamp', 'Step on a bay', 'Time the load'][i], x, 226);
+      c.fillText(car ? car.loading ? 'LOAD NOW' : 'WAIT' : ['Match the stamp', 'Stand on the bay', 'Wait for LOAD'][i], x, 226);
+      if (car) {
+        // Match the loading stripe to the carriage's two timing edges.
+        const span = travel * pixels;
+        c.fillStyle='#111b1f'; c.fillRect(x-span*.5,252,span,93);
+        c.fillStyle=car.loading?'#f6d599':'#77694d';
+        c.fillRect(x+span*(loadFrom-.5),252,span*(loadUntil-loadFrom),93);
+      }
       ctx.fillStyle = '#202725'; ctx.fillRect(0, 0, 320, 256);
       ctx.strokeStyle = col; ctx.lineWidth = car?.loading ? 24 : 7; ctx.strokeRect(12, 12, 296, 232);
       ctx.font = 'bold 167px sans-serif'; ctx.fillStyle = col; ctx.textAlign = 'center';

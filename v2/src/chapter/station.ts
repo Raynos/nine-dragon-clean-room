@@ -146,14 +146,14 @@ export class Station {
     const target = (r.serial + r.moved) % 3, crate = codes[(r.serial + 2 * r.moved) % codes.length];
     const decoys = [codes.find((c) => c !== crate && c.color === crate.color)!, codes.find((c) => c !== crate && c.symbol === crate.symbol)!];
     const elapsed = this.now - r.began;
-    return { crate, moved: r.moved, mode: r.mode, seconds: Math.max(0, DISPATCH_TIME - elapsed), best: this.save.dispatchBest,
+    return { crate, moved: r.moved, mode: r.mode, elapsed, seconds: Math.max(0, DISPATCH_TIME - elapsed), best: this.save.dispatchBest,
       bestTime: this.g.chapter?.challenges.best('station') ?? null,
       cars: [0, 1, 2].map((index) => {
         const progress = ((elapsed + 3 * index) % 9) / 9;
         const code = index === target ? crate : decoys[(index - target + 2) % 3];
         // Bay one is on the left facing the register from the scales.
         const at = { ...this.dispatchDesk, x: this.dispatchDesk.x + (1 - index) * SORTER.pitch, z: this.dispatchDesk.z - SORTER.depth };
-        return { index, code, at, progress, loading: progress >= 0.2 && progress <= 0.68 };
+        return { index, code, at, progress, loading: progress >= SORTER.loadFrom && progress <= SORTER.loadUntil };
       }) };
   }
   get objective(): { at: Vec; text: string } | null {
@@ -227,7 +227,6 @@ export class Station {
   private startDispatch(mode: RunMode): void {
     this.run = { mode, began: this.now, moved: 0, serial: this.serial++ };
     this.g.bark('pang.dispatch');
-    this.g.say('Step on the matching stamp. Wait for LOAD.', 2.65);
   }
 
   offer(add: Offer): void {

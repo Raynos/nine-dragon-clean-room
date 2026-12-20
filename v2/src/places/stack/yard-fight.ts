@@ -14,7 +14,10 @@ export const YARD = {
 
 /** Measured from the front of Dispatch. The register faces north over
  * the weighing platform. Leave the narrow coach aisle for the workshop. */
-export const SORTER = { height: 3.87, panel: 1.77, pitch: 2.1, depth: 3 } as const;
+export const SORTER = {
+  height: 3.87, panel: 1.77, pitch: 2.1, depth: 3,
+  travel: 1.35, loadFrom: .2, loadUntil: .68,
+} as const;
 
 export const SCRAP = [
   [63.21, 46.63, 2], [64.56, 46.64, 1], [63.2, 47.89, 1],

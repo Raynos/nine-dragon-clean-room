@@ -62,7 +62,9 @@
   body:not(.touch) #game .deeds {--slot:clamp(49px,4.03vw,61px);--orb:clamp(94px,11.5vh,114px);column-gap:13px}
   #game .orb p{inset:30% 0 auto} #game .orb p b{font-size:26px}
   #game .slot .deed{width:31px;height:31px}
-  body:not(.touch) #game .low{bottom:calc(var(--safe-bottom) + clamp(143px,17.5vh,165px));left:50%;right:auto;align-items:center;max-width:min(680px,60vw);width:max-content;transform:translateX(-50%)}
+  /* A transform here would anchor fixed rewards and notes to the
+     subtitle box, painting over the very line they accompany. */
+  body:not(.touch) #game .low{bottom:calc(var(--safe-bottom) + clamp(143px,17.5vh,165px));left:0;right:0;margin-inline:auto;align-items:center;max-width:min(680px,60vw);width:max-content}
 }
 @media(min-width:900px) and (max-width:1220px) {
   #game .wing{gap:3px} #game .slot .deed{width:27px;height:27px}
