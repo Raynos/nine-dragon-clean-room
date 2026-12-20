@@ -1,5 +1,5 @@
-// Group a district's triangles into cells once. Shared passes take slices of
-// the original index. Opaque phone trim visible only to the eye can compact it.
+// Group a district's triangles into cells once. On the phone, the eye and
+// the wet street can use different ranges of one compacted index.
 import * as THREE from 'three/webgpu';
 import { StreetDetail } from './detail';
 
@@ -73,7 +73,7 @@ export class StreetRanges {
   private readonly wet = { start: 0, end: Infinity };
   private readonly tail = { start: 0, end: Infinity };
 
-  constructor(private readonly mesh: THREE.Mesh, private readonly shadow: number, private readonly mirror: number, splitDetail: boolean | 'stream' = false) {
+  constructor(private readonly mesh: THREE.Mesh, private readonly shadow: number, private readonly mirror: number, phone = false) {
     const geo = mesh.geometry;
     this.mask = mesh.layers.mask;
     if (!geo.index || geo.index.count < MIN_INDICES || Array.isArray(mesh.material) || mesh.material.transparent) {
@@ -82,9 +82,17 @@ export class StreetRanges {
       return;
     }
     this.cells = spans(mesh);
-    if (splitDetail === 'stream' && !(this.mask & (shadow | mirror)) && mesh.material.side === THREE.FrontSide
-        && !mesh.userData.veil && geo.index.count >= MIN_DETAIL_GAP) {
-      this.detail = new StreetDetail(mesh, this.cells);
+    if (phone
+        && !(this.mask & shadow) && mesh.material.side === THREE.FrontSide && !mesh.userData.veil
+        && geo.index.count >= MIN_DETAIL_GAP) {
+      const detail = this.detail = new StreetDetail(mesh, this.cells);
+      if (this.mask & mirror) {
+        mesh.onBeforeRender = (_renderer, _scene, camera) => {
+          const r = camera.layers.mask === mirror ? detail.wet : detail.eye;
+          if (detail.count && r.start < r.end) geo.setDrawRange(r.start, r.end - r.start);
+        };
+        mesh.onAfterRender = () => geo.setDrawRange(0, detail.count || Infinity);
+      }
       return;
     }
     mesh.onBeforeRender = (_renderer, _scene, camera) => {
@@ -93,7 +101,7 @@ export class StreetRanges {
     };
     // The cached distant shadow uses a stand-in sharing the complete geometry.
     mesh.onAfterRender = () => geo.setDrawRange(0, Infinity);
-    if (splitDetail && geo.index.count >= MIN_DETAIL_GAP * 3) {
+    if (phone && !(this.mask & (shadow | mirror)) && geo.index.count >= MIN_DETAIL_GAP * 3) {
       // Same geometry and transform. This is only for details in the main phone pass.
       const tail = this.detailTail = new THREE.Mesh(geo, mesh.material).copy(mesh, false);
       tail.visible = false;
@@ -125,12 +133,14 @@ export class StreetRanges {
     return true;
   }
 
-  update(eye: THREE.Frustum, sun: THREE.Frustum | null, wet: THREE.Frustum | null, mirrorFloor?: number, origin?: THREE.Vector3): void {
+  update(eye: THREE.Frustum, sun: THREE.Frustum | null, wet: THREE.Frustum | null, mirrorFloor?: number, origin?: THREE.Vector3, reflected?: THREE.Vector3): void {
     if (this.detail) {
-      const count = this.detail.update(eye, origin);
+      const count = this.detail.update(eye, origin, this.mask & this.mirror ? wet : null, reflected, mirrorFloor);
+      const { eye: view, wet: reflection } = this.detail;
       this.mesh.geometry.setDrawRange(0, count);
-      this.mesh.visible = count > 0;
-      this.mesh.layers.mask = count ? this.mask : 0;
+      const shown = (view.start < view.end ? this.mask & ~this.mirror : 0) | (reflection.start < reflection.end ? this.mirror : 0);
+      this.mesh.visible = !!shown;
+      this.mesh.layers.mask = shown;
       return;
     }
     let shown = 0;

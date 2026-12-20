@@ -64,24 +64,37 @@ try {
     post.render = function () {
       if (w.hero.pos.x < thresholds[0]) return draw.call(this);
       try {
-        const ranges = placement.lots.filter(l => l.statics?.visible).flatMap(l => l.ranges ?? []).filter(r => r.detail);
+        const lots = placement.lots.filter(l => l.statics?.visible);
+        const ranges = lots.flatMap(l => l.ranges ?? []).filter(r => r.detail);
+        const mirror = new Set(lots.filter(l => l.mirror).flatMap(l => l.ranges ?? []));
         if (!ranges.length) throw Error('No phone detail meshes on this route');
         thresholds.shift();
         const before = capture();
         const saved = ranges.map(r => ({
           mask: r.mesh.layers.mask, count: r.mesh.geometry.drawRange.count,
+          before: r.mesh.onBeforeRender, after: r.mesh.onAfterRender,
           values: r.mesh.geometry.index.array.slice(0, r.mesh.geometry.drawRange.count),
         }));
-        for (const r of ranges) renderAll(r.mesh, r.mask, r.detail.source, r.detail.source.length);
+        for (const r of ranges) {
+          // Disable both range selectors during the reference frame. A distant
+          // block excluded by the game's normal mirror radius stays excluded.
+          r.mesh.onBeforeRender = r.mesh.onAfterRender = () => {};
+          renderAll(r.mesh, mirror.has(r) ? r.mask : r.mask & ~r.mirror, r.detail.source, r.detail.source.length);
+        }
         const original = capture();
-        for (const [k, r] of ranges.entries()) renderAll(r.mesh, saved[k].mask, saved[k].values, saved[k].count);
+        for (const [k, r] of ranges.entries()) {
+          r.mesh.onBeforeRender = saved[k].before;
+          r.mesh.onAfterRender = saved[k].after;
+          renderAll(r.mesh, saved[k].mask, saved[k].values, saved[k].count);
+        }
         const repeat = capture();
         // Pixel equality requires a nonempty frame, including lit street detail.
         let lit = 0;
         for (let i = 0; i < before.data.length; i += 4) if (before.data[i + 1] > 32) lit++;
         const costs = ({ drawCalls, triangles }) => [drawCalls, triangles];
         frames.push({ feet: { ...w.hero.pos }, eye: { ...w.cam.eye }, width: canvas.width, height: canvas.height,
-          lit, sets: ranges.length, packed: costs(before), full: costs(original), control: costs(repeat),
+          lit, sets: ranges.length, reflected: ranges.filter(r => (r.mask & r.mirror) && mirror.has(r)).length,
+          packed: costs(before), full: costs(original), control: costs(repeat),
           fullDiff: difference(before.data, original.data), controlDiff: difference(before.data, repeat.data),
           picture: copy.toDataURL('image/jpeg', .9) });
         if (!thresholds.length) { post.render = draw; resolve(frames); }

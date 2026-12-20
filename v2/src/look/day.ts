@@ -6,6 +6,7 @@
 // Two measures of "how much day": `k` is the hero's (exposure, sun, sky and haze are one per
 // frame), `at(p)` is a surface's own (a lamp deep in a well still glows while the roofs are in sun).
 import * as THREE from 'three/webgpu';
+import { shadowGeometry } from './detail';
 import {
   abs, atan, attribute, cameraPosition, clamp, dot, exp, float, length, max, min, mix, normalWorldGeometry, normalize, positionWorld, pow, smoothstep, step,
   texture, uniform, uv, vec2, vec3, vec4,
@@ -388,7 +389,7 @@ export class Day {
     if (this.twins.has(src)) return;
     // (an instanced mesh's twin shares its places too)
     const inst = src as THREE.InstancedMesh;
-    const m = inst.isInstancedMesh ? new THREE.InstancedMesh(src.geometry, this.farMat, inst.count) : new THREE.Mesh(src.geometry, this.farMat);
+    const m = inst.isInstancedMesh ? new THREE.InstancedMesh(src.geometry, this.farMat, inst.count) : new THREE.Mesh(shadowGeometry(src.geometry), this.farMat);
     if (inst.isInstancedMesh) (m as THREE.InstancedMesh).instanceMatrix = inst.instanceMatrix;
     m.matrixAutoUpdate = false;
     m.matrix.copy(src.matrixWorld);

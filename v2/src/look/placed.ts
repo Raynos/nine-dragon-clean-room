@@ -10,7 +10,7 @@ import { create as createBody, type Hero as Body } from '../hero/hero';
 import { COURIER } from '../hero/params';
 import { createLook, xform, type KitChunk, type Look } from './index';
 import { Geo, S } from './geo';
-import { KitBatch, LAYER_SMALL } from './kit';
+import { KitBatch } from './kit';
 import { StreetRanges } from './ranges';
 import { OPEN, applyLight } from './day';
 import { rimLine, rimPath, rimTrains } from './rim';
@@ -391,7 +391,7 @@ export class PlaceLook {
       const tails: { mesh: THREE.Mesh; parent: THREE.Object3D }[] = [];
       l.statics?.traverse(o => {
         if (!(o instanceof THREE.Mesh)) return;
-        const range = new StreetRanges(o, 1 << SHADOW, 1 << MIRROR, phone && o.layers.mask === (1 << LAYER_SMALL) ? 'stream' : false);
+        const range = new StreetRanges(o, 1 << SHADOW, 1 << MIRROR, phone);
         (l.ranges ??= []).push(range);
         if (range.detailTail && o.parent) tails.push({ mesh: range.detailTail, parent: o.parent });
       });
@@ -538,6 +538,7 @@ export class PlaceLook {
     const shadow = shadows ? sun.shadow.getFrustum() : null;
     const mirrorY = this.look.ground.target.position.y;
     const flip = PlaceLook.flip.makeScale(1, -1, 1).setPosition(0, mirrorY * 2, 0);
+    const reflected = origin && PlaceLook.reflection.copy(origin).applyMatrix4(flip);
     const wet = PlaceLook.mirror.setFromProjectionMatrix(PlaceLook.m4.multiply(flip), cam.coordinateSystem, cam.reversedDepth);
     // The reflected frustum above lacks the oblique near plane the renderer puts at the water surface.
     const mirrorFloor = !cam.reversedDepth && cam.position.y > mirrorY + .1 ? mirrorY : undefined;
@@ -557,7 +558,7 @@ export class PlaceLook {
         if (l.ranges) {
           l.mirror = mirror;
           if (l.statics.visible) for (const range of l.ranges) range.update(f, shadow,
-            mirror && (!l.statics.userData.low || y0 < this.groundY - 8) ? wet : null, mirrorFloor, origin);
+            mirror && (!l.statics.userData.low || y0 < this.groundY - 8) ? wet : null, mirrorFloor, origin, reflected);
         } else if (mirror !== l.mirror) { l.mirror = mirror; l.statics.traverse((o) => { if (o.layers.mask & 1 && !o.userData.low) { if (mirror) o.layers.enable(MIRROR); else o.layers.disable(MIRROR); } }); }
       }
       if (now - l.seen < 1000) key += i + (l.near ? ',' : 'f,');
@@ -575,6 +576,7 @@ export class PlaceLook {
   private static m4 = new THREE.Matrix4();
   private static box = new THREE.Box3();
   private static eye = new THREE.Vector3();
+  private static reflection = new THREE.Vector3();
 
   /** One frame, in place of the page's own. */
   frame(fixedTime?: number): void {

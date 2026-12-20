@@ -35,6 +35,8 @@ it('skips a large hidden interval in phone details without changing the two visi
   const aim = () => frustum.setFromProjectionMatrix(
     camera.projectionMatrix.clone().multiply(camera.matrixWorldInverse), camera.coordinateSystem);
   const material = new THREE.MeshBasicMaterial(), mesh = new THREE.Mesh(geo.build(), material);
+  // Cloth and double-sided fittings need both faces and the two-range fallback.
+  material.side = THREE.DoubleSide;
   mesh.layers.set(1);
   const ranges = new StreetRanges(mesh, 1 << 4, 1 << 3, true), tail = ranges.detailTail!;
   const draw = (o: THREE.Mesh) => {

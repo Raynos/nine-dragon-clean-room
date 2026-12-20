@@ -318,3 +318,22 @@ The two 294 m portrait WebGL2 approaches used the route cache. The second includ
 | Frame intervals above 50 ms | 2 | 5 |
 
 The new approach built no shader pipelines during play. The remaining peaks include the façades in the main and reflected street views.
+
+## Faces seen in the puddles
+
+The phone now tests the view from below the water as well as the view from the street. Opaque street fixtures keep the faces needed by either view, in the original order. Each view can skip a different stretch at either end. The sun sees the whole building even when the camera turns away. The two views share one set of vertices. The intact index for shadows increased the browser’s index buffer counter by about 2 MB.
+
+At six points on the walk from the Covered Road, both orientations showed three groups of reflected scenery in the test. We drew each frame again with the complete original geometry, then once more with the packed indices. No pixels changed in the twelve comparisons or their repeats. The full geometry submitted an extra 652,636–866,581 triangles in portrait and 433,371–821,146 in landscape.
+
+| Same 294 m walk, 1,506 phone frames each | Grouped train | With reflected geometry packed |
+|---|---:|---:|
+| Mean triangles | 592,533 | 527,438 |
+| p95 triangles | 1,116,597 | 994,504 |
+| Frames at or over one million | 204 | 70 |
+| Frames at or over 250 draws | 216 | 216 |
+| Frames over either limit | 221 | 218 |
+| Main thread draw time at p95 | 6.6 ms | 7.6 ms |
+| p99 interval | 43.7 ms | 42.3 ms |
+| Intervals above 50 ms | 5 | 2 |
+
+These runs used the grouped train trial on `4713be6f` and the renderer trial on `ff84b584`. An intermediate trial on the earlier scene with both views packed gave the same 70 geometry misses and 218 combined misses, with 7.6 ms at p95 for drawing. The CPU spends more time deciding which geometry to send. The remaining problem on this walk is how often the renderer has to issue separate draws.

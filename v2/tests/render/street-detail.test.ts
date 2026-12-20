@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import * as THREE from 'three/webgpu';
 import { Geo } from '../../src/look/geo';
+import { shadowGeometry } from '../../src/look/detail';
 import { StreetRanges } from '../../src/look/ranges';
 
 const light = 1 << 4, mirror = 1 << 3;
@@ -27,12 +28,12 @@ function lens(x: number, y: number, z: number, target: number) {
   camera.updateMatrixWorld();
   const frustum = new THREE.Frustum().setFromProjectionMatrix(
     camera.projectionMatrix.clone().multiply(camera.matrixWorldInverse), camera.coordinateSystem);
-  return { frustum, origin: camera.position };
+  return { camera, frustum, origin: camera.position };
 }
 
 it('keeps the visible winding of every front face and the order of overlapping street props through cuts', () => {
   const mesh = build(), geo = mesh.geometry, index = geo.index!;
-  const detail = new StreetRanges(mesh, light, mirror, 'stream');
+  const detail = new StreetRanges(mesh, light, mirror, true);
   const original = index.array.slice(), p = geo.getAttribute('position');
   const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), box = new THREE.Box3();
   const normal = new THREE.Vector3(), toEye = new THREE.Vector3();
@@ -77,19 +78,75 @@ it('keeps the visible winding of every front face and the order of overlapping s
   expect(seen).toBeGreaterThan(5000);
 });
 
-it('leaves shared shadows, reflected geometry, double-sided and transparent materials untouched', () => {
-  for (const kind of ['mirror', 'shadow', 'both', 'veil', 'glass']) {
+it('leaves shared shadows, veils, double-sided and transparent materials untouched', () => {
+  for (const kind of ['shadow', 'both', 'veil', 'glass']) {
     const mesh = build();
-    if (kind === 'mirror') mesh.layers.mask |= mirror;
     if (kind === 'shadow') mesh.layers.mask |= light;
     if (kind === 'both') mesh.material.side = THREE.DoubleSide;
     if (kind === 'veil') mesh.userData.veil = true;
     if (kind === 'glass') mesh.material.transparent = true;
-    const detail = new StreetRanges(mesh, light, mirror, 'stream');
+    const detail = new StreetRanges(mesh, light, mirror, true);
     const index = mesh.geometry.index!, version = index.version, source = index.array.slice();
     const { frustum, origin } = lens(22, 4, 18, -12);
     detail.update(frustum, frustum, frustum, 245, origin);
     expect(index.version).toBe(version);
     expect(index.array).toEqual(source);
   }
+});
+
+it('keeps both views of a street in one buffer and preserves every original face for the far sun', () => {
+  const mesh = build();
+  mesh.layers.mask = 1 | mirror;
+  const detail = new StreetRanges(mesh, light, mirror, true);
+  const geo = mesh.geometry, original = geo.index!.array.slice(), p = geo.getAttribute('position');
+  const inverse = mesh.matrixWorld.clone().invert();
+  const checks = [
+    [lens(10, 10, 23, -5), lens(10, -10, 23, -5)],
+    [lens(22, 4, 16, 3), lens(-24, -5, -19, -7)],
+    [lens(115, 3, 2, 200), lens(-23, -2, -15, 0)],
+    [lens(-32, -4, -19, 16), lens(0, 18, 20, 4)],
+  ];
+  let seen = 0, distinct = 0;
+  for(const [main, wet] of checks){
+    wet.camera.layers.mask = mirror;
+    detail.update(main.frustum,null,wet.frustum,250,main.origin,wet.origin);
+    const full = geo.drawRange.count, index = geo.index!.array;
+    expect(full).toBeLessThan(original.length);
+    for (const pass of [wet,main]) {
+      const {camera, frustum, origin} = pass;
+      const local = origin.clone().applyMatrix4(inverse);
+      const shown = (mesh.layers.mask & camera.layers.mask)!==0;
+      mesh.onBeforeRender(null!,null!,camera,geo,mesh.material,null!);
+      const {start,count}=geo.drawRange;
+      const end = shown ? start+count : 0;
+      if (shown && count < full) distinct++;
+      let cursor = shown ? start : 0;
+      const verts = [new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()];
+      const normal = new THREE.Vector3(), toEye = new THREE.Vector3(), box = new THREE.Box3();
+      for (let i=0; i<original.length; i+=3) {
+        if (cursor<end && original[i]===index[cursor] && original[i+1]===index[cursor+1] && original[i+2]===index[cursor+2]) {
+          cursor+=3;
+          seen++;
+          continue;
+        }
+        for(let j=0;j<3;j++) verts[j].fromBufferAttribute(p,original[i+j]);
+        THREE.Triangle.getNormal(verts[0],verts[1],verts[2],normal);
+        if(normal.dot(toEye.copy(local).sub(verts[0])) <= 1e-7) continue;
+        box.setFromPoints(verts).applyMatrix4(mesh.matrixWorld);
+        if(pass === wet && box.max.y < 250) continue;
+        if(frustum.intersectsBox(box)) throw Error('Lost '+(pass===wet?'reflection':'main')+' triangle '+i/3);
+      }
+      expect(cursor).toBe(end);
+      mesh.onAfterRender(null!,null!,camera,geo,mesh.material,null!);
+      expect(geo.drawRange.count).toBe(full);
+    }
+    const sun=shadowGeometry(geo);
+    expect(sun.index!.array).toEqual(original);
+    expect(sun.getAttribute('position')).toBe(p);
+    expect(sun.index!.array).not.toBe(index);
+  }
+  expect(seen).toBeGreaterThan(5000);
+  expect(distinct).toBeGreaterThan(0);
+  detail.update(checks[1][0].frustum,null,null,undefined,checks[1][0].origin);
+  expect(mesh.layers.mask & mirror).toBe(0);
 });
