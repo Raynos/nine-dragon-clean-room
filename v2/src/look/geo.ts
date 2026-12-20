@@ -42,6 +42,8 @@ export class Geo {
   private stack: THREE.Matrix4[] = [];
   private m = new THREE.Matrix4();
   private ident = true;
+  private normal: THREE.Matrix3 | null = null;
+  private normalDirty = true;
 
   get vertexCount() { return this.pos.length / 3; }
   get triangleCount() { return this.idx.length / 3; }
@@ -59,6 +61,7 @@ export class Geo {
     this.stack.push(this.m.clone());
     this.m.multiply(m);
     this.ident = false;
+    this.normalDirty = true;
     return this;
   }
   /** Push a translation, then a Y rotation, then optional X and Z rotations. */
@@ -69,7 +72,17 @@ export class Geo {
   pop(): this {
     this.m.copy(this.stack.pop()!);
     this.ident = this.stack.length === 0;
+    this.normalDirty = true;
     return this;
+  }
+
+  private normalMatrix(): THREE.Matrix3 {
+    const normal = this.normal ??= new THREE.Matrix3();
+    if (this.normalDirty) {
+      normal.getNormalMatrix(this.m);
+      this.normalDirty = false;
+    }
+    return normal;
   }
 
   private vert(p: THREE.Vector3, n: THREE.Vector3, u: number, v: number, w: number, h: number): number {
@@ -79,8 +92,7 @@ export class Geo {
       this.nor.push(n.x, n.y, n.z);
     } else {
       _a.copy(p).applyMatrix4(this.m);
-      _nm.getNormalMatrix(this.m);
-      _b.copy(n).applyMatrix3(_nm).normalize();
+      _b.copy(n).applyMatrix3(this.normalMatrix()).normalize();
       this.pos.push(_a.x, _a.y, _a.z);
       this.nor.push(_b.x, _b.y, _b.z);
     }
@@ -91,8 +103,7 @@ export class Geo {
 
   /** A flat quad, counter-clockwise from its front: a bottom-left, b bottom-right, c top-right, d top-left. */
   quad(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, d: THREE.Vector3, w?: number, h?: number): this {
-    _n.copy(_b.copy(b).sub(a)).cross(_c.copy(d).sub(a)).normalize();
-    const n = _n.clone();
+    const n = _n.copy(_b.copy(b).sub(a)).cross(_c.copy(d).sub(a)).normalize();
     const W = w ?? a.distanceTo(b), H = h ?? a.distanceTo(d);
     const i0 = this.vert(a, n, 0, 0, W, H);
     this.vert(b, n, W, 0, W, H);
@@ -104,8 +115,7 @@ export class Geo {
 
   /** A quad with its own face coordinates: fa..fd are [u, v] in metres on a face W by H. */
   quadF(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, d: THREE.Vector3, fa: [number, number], fb: [number, number], fc: [number, number], fd: [number, number], W: number, H: number): this {
-    _n.copy(_b.copy(b).sub(a)).cross(_c.copy(d).sub(a)).normalize();
-    const n = _n.clone();
+    const n = _n.copy(_b.copy(b).sub(a)).cross(_c.copy(d).sub(a)).normalize();
     const i0 = this.vert(a, n, fa[0], fa[1], W, H);
     this.vert(b, n, fb[0], fb[1], W, H);
     this.vert(c, n, fc[0], fc[1], W, H);
@@ -252,7 +262,7 @@ export class Geo {
           // ring vertices are already in world space of the builder: copy them raw
           const i = this.pos.length / 3;
           this.pos.push(p.x, p.y, p.z);
-          const nn = this.ident ? dir : _b.copy(dir).applyMatrix3(_nm.getNormalMatrix(this.m)).normalize();
+          const nn = this.ident ? dir : _b.copy(dir).applyMatrix3(this.normalMatrix()).normalize();
           this.nor.push(nn.x, nn.y, nn.z);
           this.col.push(this.r, this.g, this.b, this.s);
           this.face.push(r, r, 2 * r, 2 * r);
@@ -415,15 +425,14 @@ export class Geo {
   add(o: Geo, m?: THREE.Matrix4): this {
     const base = this.pos.length / 3;
     const full = m ? this.m.clone().multiply(m) : this.m;
-    const id = !m && this.ident;
-    _nm.getNormalMatrix(full);
+    const normal = m ? _nm.getNormalMatrix(full) : this.ident ? null : this.normalMatrix();
     for (let i = 0; i < o.pos.length; i += 3) {
-      if (id) {
+      if (!normal) {
         this.pos.push(o.pos[i], o.pos[i + 1], o.pos[i + 2]);
         this.nor.push(o.nor[i], o.nor[i + 1], o.nor[i + 2]);
       } else {
         _a.set(o.pos[i], o.pos[i + 1], o.pos[i + 2]).applyMatrix4(full);
-        _b.set(o.nor[i], o.nor[i + 1], o.nor[i + 2]).applyMatrix3(_nm).normalize();
+        _b.set(o.nor[i], o.nor[i + 1], o.nor[i + 2]).applyMatrix3(normal).normalize();
         this.pos.push(_a.x, _a.y, _a.z);
         this.nor.push(_b.x, _b.y, _b.z);
       }
