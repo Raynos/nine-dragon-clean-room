@@ -55,6 +55,10 @@ export const EVICTION: SceneData = {
 export const MARKS: SceneData = {
   id: 'wet-paint', kind:'framed', origin:{x:59,y:Y-20,z:76.2}, length:'ling.blue$+1.18', brave:true,
   cast: { ling:{at:[.62,.51], facing: -.45, height:1.58},courier:{role:'courier',at:[-.72,-.28],facing:.47} },
+  moves: { courier: [
+    { t: 'ling.alike$-1.42', to: [-.429,.219], speed: 1.32 },
+    { t: 'you.heat$-1.05', to: [-.72,-.28], speed: 1.49 },
+  ] },
   lines: dialogue(NUMBERS,.67,{'you.rent':.68,'you.heat':1.4,'ling.blue':1.4}),
   looks: {
     ling: [{t:0,at:[0,2.24,1.4]},{t:'you.rent',at:'courier:eyes'},{t:'ling.alike#4',at:[0,2.24,1.4]},{t:'you.heat',at:[-.28,.16,.79]}],
@@ -76,7 +80,7 @@ export const MARKS: SceneData = {
 const clinic = {x:42,y:Y-30,z:-57};
 const patient = { role: 'courier', at: [-.21,.54] as const, facing: -2.94 };
 const fong = { at: [-.36,-.59] as const, facing: .22, height: 1.66 };
-const ling = { at: [1.06,-.02] as const, facing: -1.42, height: 1.58 };
+const ling = { at: [1.017,-.02] as const, facing: -1.42, height: 1.58 };
 const wrist:Point=[-.09,1.036,.046], lamp:Point=[-.18,2.09,-.19];
 export const KNIFE: SceneData = {
   id:'operating-light', kind:'framed', origin:clinic, length:'mask.hello$+.94', brave:true,
@@ -99,9 +103,9 @@ export const KNIFE: SceneData = {
     track(0,'Clamp',wrist,[-1.09,1.63,.07],[-.97,1.44,.15],35,48),
     close('fong.pulse#3','Make a fist','fong',39),
     track('fong.pulse#6','The fuse',wrist,[.57,1.51,-.21],[.48,1.24,-.19],28,41),
-    track('fong.burn#4','The patient',[-.23,1.6,.48],[.59,1.25,-.48],[.51,1.23,-.44],31,43),
+    track('fong.burn#4','The patient',[-.234,1.23,.354],[.64,1.02,-.39],[.58,1.04,-.33],31,43),
     track('ling.pulse-.31','Careful',[1.01,1.432,-.02],[-.02,1.38,.19],[.11,1.47,.23],31,44),
-    track('fong.knife-.34','Risk',[-.36,1.531,-.55],[.42,1.4,.34],[.28,1.43,.24],29,44),
+    track('fong.knife-.34','Risk',[-.183,1.299,-.216],[.61,1.15,.37],[.54,1.19,.31],29,44),
     track('you.left-.42','How much',[-.22,1.57,.49],[-1.02,1.36,-.62],[-.97,1.34,-.49],29,38),
     track('fong.light-.79','Power failure',lamp,[.39,1.13,.53],[.51,1.18,.57],36,54),
     track('fong.light$+.06','Switch',[1.34,1.34,-.47],[.36,1.64,.18],[.48,1.58,.31],39,52),
@@ -127,12 +131,12 @@ export const SHEET: SceneData = {
   shots:[
     track(0,'The emergency lamp',[.19,1.34,-.01],[-1.87,1.93,.26],[-1.66,1.7,.26],49,67),
     track('you.count-.14','All there',wrist,[.74,1.32,.22],[.58,1.24,.11],32,43),
-    track('fong.paper-.4','The lining',[-.31,1.51,-.53],[.42,1.23,.37],[.26,1.28,.34],32,48),
+    track('fong.paper-.4','The lining',[-.188,1.315,-.208],[.61,1.15,.355],[.51,1.23,.367],32,48),
     track('ling.ink-.3','Wrong way round',[.95,1.37,-.04],[-.15,1.56,.3],[-.08,1.49,.28],35,53),
     track('you.nine-.67','Nine hundred',print,[.39,1.57,.57],[.26,1.51,.44],31,42),
     track('fong.kilos-.51','Weight',[-.37,1.51,-.51],[-.84,1.54,.59],[-.82,1.56,.52],31,43),
     track('ling.stamp-.25','Her address',[.306,1.272,-.075],[.235,1.4,.45],[.235,1.39,.38],29,44),
-    track('you.time-.52','Question',[-.21,1.6,.48],[.54,1.29,-.49],[.49,1.28,-.45],31,43),
+    track('you.time-.52','Question',[-.234,1.23,.354],[.61,1.07,-.44],[.58,1.01,-.39],31,43),
     track('ling.alarm-.98','Tonight',[1.01,1.46,-.03],[.11,1.46,.18],[.24,1.46,.18],29,41),
   ],
 };
