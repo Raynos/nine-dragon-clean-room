@@ -4,7 +4,7 @@ import { lengthOf, wordsOf } from '../../src/audio/voices/files';
 import { endingHands } from '../../src/chapter/ending-hands';
 import { BROADCASTS, THE_WHEEL } from '../../src/chapter/ending-scenes';
 import { drawn, type Rides } from '../../src/core/rides';
-import { HALF, WALL } from '../../src/course/car-plan';
+import { HALF, STRAPS, WALL } from '../../src/course/car-plan';
 import { create } from '../../src/hero/hero';
 import { COURIER } from '../../src/hero/params';
 import { Score } from '../../src/scene/score';
@@ -23,7 +23,7 @@ function stage(data: SceneData, take: number) {
     endingHands(t, score, cast, null, rides, 1);
     return (who: string) => cast.get(who)!;
   };
-  return { at, base, score, line: (key: string) => score.lines.find(l => l.id === key)! };
+  return { at, base, live, score, line: (key: string) => score.lines.find(l => l.id === key)! };
 }
 
 it.each([1,2])('grips the stolen copy and passes the microphone on both routes (take %s)', take => {
@@ -46,6 +46,21 @@ it.each([1,2])('grips the stolen copy and passes the microphone on both routes (
     expect(taps[1].t).toBeCloseTo(line('you.two-taps').t - 1.36);
     for (const tap of taps) expect(score.shots[score.shotAt(tap.t)].name).toBe('Two taps');
     expect(at(line('ling.tomorrow').t)('courier').contact).toBeUndefined();
+  }
+});
+
+it.each([1,2])('steps back inside the overhead grips and keeps the narrow two-shot clear (take %i)', take => {
+  for (const film of BROADCASTS) {
+    const { at, base, live, score, line } = stage(film, take);
+    const side = (p: {x:number; z:number}) => (p.x-base.x) * Math.cos(base.yaw) - (p.z-base.z) * Math.sin(base.yaw);
+    expect(side(at(line('you.two-taps').t-1.66)('courier').pos)).toBeGreaterThan(STRAPS.x);
+    for (const shot of score.shots.filter(s => s.name === 'The whole day' || s.name === 'Still warm')) {
+      for (const t of [shot.t+.02, shot.end-.02]) {
+        expect(side(at(t)('courier').pos)).toBeLessThan(STRAPS.x-.08);
+        const lens = score.lens(t, { ...live, aspect: 402/874 });
+        expect(Math.abs(side(lens.eye))).toBeLessThan(STRAPS.x-.08);
+      }
+    }
   }
 });
 

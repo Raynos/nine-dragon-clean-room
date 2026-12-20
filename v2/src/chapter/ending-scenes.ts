@@ -54,8 +54,8 @@ const upright: Readonly<Record<string, NonNullable<Shot['tall']>>> = {
   'Two taps': { frame:[[1.371,1.393,-2.045]],fov:51 },
   'A saved seat': { frame:[[.908,1.538,-2.127]],from:[1.386,1.322,-1.081],to:[1.356,1.361,-1.11],fov:61 },
   'Tomorrow': { frame:[[-.16,1.419,-1.106]],from:[.477,1.448,-2.041],to:[.369,1.448,-1.946],fov:56 },
-  'The whole day': { frame:[[.669,1.542,-2.087]],from:[-.372,1.321,-1.226],to:[-.301,1.314,-1.371],fov:48 },
-  'Still warm': { frame:[[.222,1.412,-1.635]],from:[-.817,1.296,-3.287],to:[-.842,1.406,-3.454],fov:95 },
+  'The whole day': { frame:[[.409,1.542,-1.997]],from:[-.49,1.321,-1.119],to:[-.421,1.314,-1.244],fov:48 },
+  'Still warm': { frame:[[.223,1.161,-1.574]],from:[-.411,1.315,-3.562],to:[-.38,1.422,-3.656],fov:84 },
 };
 function portrait(shot: Shot): Shot {
   return upright[shot.name] ? { ...shot, tall:upright[shot.name] } : shot;
@@ -106,7 +106,8 @@ function ending(pursuit:boolean, spared:boolean):SceneData{
         boy:[{t:1.331,to:[-.39,1.938] as const,speed:.987}],
         tenant:[{t:1.426,to:[.07,1.27] as const,speed:.396}],
       }:{}),
-      courier:[{t:proof+'-.39',to:[.776,-2.184],speed:1.11}],
+      // Turn away from the window and step inside the strap rail for the reply.
+      courier:[{t:proof+'-.39',to:[.776,-2.184],speed:1.11},{t:'ling.tomorrow+.36',to:[.516,-2.093],speed:.53}],
       ling:[{t:'you.record-.36',to:[-.249,-1.079],speed:.99}],
     },
     turns:{
@@ -141,8 +142,8 @@ function ending(pursuit:boolean, spared:boolean):SceneData{
       track('you.two-taps-2.37','Two taps',glass,[.91,1.495,-1.647],[1.023,1.423,-1.667],32,46),
       track('you.two-taps-.46','A saved seat',[.807,1.559,-2.139],[1.348,1.373,-1.413],[1.357,1.402,-1.51],43,57),
       track('ling.tomorrow-.33','Tomorrow',[-.201,1.428,-1.169],[.514,1.458,-1.86],[.402,1.434,-1.791],29,45),
-      track('you.whole-day-1.31','The whole day',[.698,1.549,-2.063],[-.314,1.341,-1.315],[-.218,1.414,-1.417],29,41),
-      track('seven.bowls-1.13','Still warm',[.231,1.406,-1.629],[-.939,1.287,-2.736],[-1.201,1.376,-2.686],46,85),
+      track('you.whole-day-1.31','The whole day',[.439,1.551,-1.989],[-.442,1.358,-1.178],[-.346,1.426,-1.267],29,41),
+      track('seven.bowls-1.13','Still warm',[.104,1.406,-1.586],[-.939,1.287,-2.736],[-1.201,1.376,-2.686],46,85),
     ].map(portrait),
   };
 }
