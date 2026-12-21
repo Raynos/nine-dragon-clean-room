@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T06:41:27.378686+00:00",
+  "updated": "2026-12-21T06:42:42.907129+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -20301,10 +20301,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material",
-      "scope": "Standalone source candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/bathhouse-materials",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-saltmark-bathhouse-transfers-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/bathhouse-materials"
+      ]
     },
     {
       "id": "bathhouse-materials.two-basin-washstand-contextual-fixture",
@@ -28343,6 +28346,21 @@
     }
   ],
   "packs": [
+    {
+      "name": "Saltmark • localized bathhouse wear",
+      "desc": "Original three decal quads, 6 triangles and receiver geometry retained. Three color/alpha, normal and ORM carrier tiers: gasket witness, metallic scrape and mineral runoff. Native substrate placement checked.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-saltmark-bathhouse-transfers-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 3,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-saltmark-bathhouse-transfers-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-saltmark-bathhouse-transfers-v2-2.webp",
+        "previews/ultra-saltmark-bathhouse-transfers-v2-3.webp"
+      ]
+    },
     {
       "name": "Red Kiln • decorative alley stove",
       "desc": "Credited MP / Poly Haven CC0 barrel base retained. New openwork exterior crown, oxblood cladding, fictional bilingual cartouche and brass trim. Original envelope and native apertures verified; unlit decorative static prop.",
