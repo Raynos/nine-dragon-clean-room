@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T07:38:54.248562+00:00",
+  "updated": "2026-12-21T07:40:56.194370+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -20975,10 +20975,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-market-food",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-reed-cove-jiaozi-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-market-food"
+      ]
     },
     {
       "id": "ultra-market-food.hanging-dried-chenpi",
@@ -28005,10 +28008,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-brass-rain-courtyard",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinnabar-cloud-court-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-brass-rain-courtyard"
+      ]
     },
     {
       "id": "ultra-brass-rain-courtyard.lacquer-offering-cabinet",
@@ -28025,10 +28031,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-brass-rain-courtyard",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinnabar-cloud-court-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-brass-rain-courtyard"
+      ]
     },
     {
       "id": "ultra-brass-rain-courtyard.lotus-copper-incense-bowl",
@@ -28045,10 +28054,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-brass-rain-courtyard",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinnabar-cloud-court-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-brass-rain-courtyard"
+      ]
     },
     {
       "id": "ultra-brass-rain-courtyard.cloud-script-prayer-stand",
@@ -28065,10 +28077,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-brass-rain-courtyard",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinnabar-cloud-court-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-brass-rain-courtyard"
+      ]
     },
     {
       "id": "ultra-brass-rain-courtyard.brass-rain-bracket-bell",
@@ -28085,10 +28100,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-brass-rain-courtyard",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinnabar-cloud-court-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-brass-rain-courtyard"
+      ]
     },
     {
       "id": "ultra-first-rain-stairworks.jade-rill-quarter-step",
@@ -28538,6 +28556,39 @@
     }
   ],
   "packs": [
+    {
+      "name": "Reed Cove • pleated jiaozi platter",
+      "desc": "Five closed seared dumplings and hand-painted celadon dish, distinct liftable native objects. Zero same-mesh and inter-part crossings in full BVH on all tiers. Original centers and footprint retained.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-reed-cove-jiaozi-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-reed-cove-jiaozi-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-reed-cove-jiaozi-v2-2.webp",
+        "previews/ultra-reed-cove-jiaozi-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Cinnabar Cloud • courtyard of Brass Rain",
+      "desc": "Five native remasters with original near/mid placement, geometric floral brass ornament, differentiated lacquer, paper, hammered copper and stone. Actual hollow bell, 74.5 mm cabinet slit, genuine tag gaps and 105.66 mm bowl recess; all 15 reimported and rebuilt byte-identically.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinnabar-cloud-court-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 15,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cinnabar-cloud-court-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cinnabar-cloud-court-v2-2.webp",
+        "previews/ultra-cinnabar-cloud-court-v2-3.webp",
+        "previews/ultra-cinnabar-cloud-court-v2-4.webp",
+        "previews/ultra-cinnabar-cloud-court-v2-5.webp",
+        "previews/ultra-cinnabar-cloud-court-v2-6.webp"
+      ]
+    },
     {
       "name": "Three Hills Orchard • woven apple basket",
       "desc": "Nine closed apples with recessed stem wells and blossom cups; separate fruit extraction verified for all 27 tier meshes, donor woven tray preserved. Native three-way West Market test.",
