@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T07:01:38.159903+00:00",
+  "updated": "2026-12-21T07:03:39.165963+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -20431,10 +20431,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-horology",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-loupe-inspection-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-horology"
+      ]
     },
     {
       "id": "ghost-kiosk-hero.vintage-teal-ticket-kiosk-hero",
@@ -20795,10 +20798,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-terrace-botanica",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-bell-bamboo-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-terrace-botanica"
+      ]
     },
     {
       "id": "ultra-terrace-botanica.azalea-trough",
@@ -28412,6 +28418,37 @@
     }
   ],
   "packs": [
+    {
+      "name": "Amber Loupe • brass inspection lens",
+      "desc": "Original inspection stand envelope, clear curved glass, new knurled collar, exterior thumb adjuster and retaining ring. Actual central glass and rim probes. Static decorative, no optical magnification simulation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-loupe-inspection-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-amber-loupe-inspection-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-amber-loupe-inspection-v2-2.webp",
+        "previews/ultra-amber-loupe-inspection-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Rain Bell • courtyard bamboo",
+      "desc": "Eight original floor sockets, genuine connected leaf geometry, 80 rolled nodes, layered shoots. Optional 4.8s breeze clip with lower 300mm fixed, native reimport.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-bell-bamboo-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-rain-bell-bamboo-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rain-bell-bamboo-v2-2.webp",
+        "previews/ultra-rain-bell-bamboo-v2-3.webp",
+        "previews/ultra-rain-bell-bamboo-v2-4.webp"
+      ]
+    },
     {
       "name": "Carmine Cloud • flowering azalea trough",
       "desc": "Original native trough geometry and placement preserved. 56 real hollow five-lobed blossoms, buds, 648 separately folded leaves near. Native angle-matched flower apertures and same terrace placement checked.",
