@@ -1,7 +1,7 @@
 // The walked stack. Presentation, story, navigation and physics read the same
 // surfaces. Colliders are baked before shipping rather than sampling on a phone.
 import type { Vec } from '../core/hook';
-import { coveredRoadAt, shopApron, soupSign, STAIR_BEND, STAIR_LIGHTS, STAIR_MAIN, STREET_ID, TEA_BLADE } from '../look/street-plan';
+import { coveredRoadAt, repairLedge, shopApron, soupSign, STAIR_BEND, STAIR_LIGHTS, STAIR_MAIN, STREET_ID, TEA_BLADE } from '../look/street-plan';
 import { Build, type P3, type Span } from '../places/build';
 import type { Court, PlaceDef, Road } from '../places/types';
 import { shopHoods, windowAwnings } from './shop-fronts';
@@ -167,6 +167,9 @@ function definition(district: District): PlaceDef {
             [y + sign.y - sign.height / 2, y + sign.top], [front - .09, front + .09]);
         }
       }
+      const ledge = repairLedge(STREET.shops.find(s=>s.id==='radio')!);
+      b.screen([ledge.x,ledge.x+ledge.depth], [ledge.y,ledge.y+.627],
+        [ledge.z-ledge.half,ledge.z-.053]);
       // The player's shoulder passes within a hand's breadth of these
       // fittings while ascending past the radio shop.
       const base=SQUARE_Y;

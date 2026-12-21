@@ -58,6 +58,10 @@ export interface StreetShop extends Vec {
   counter: Vec;
   operator: Vec;
 }
+// Keep the ledge, its collision and the close prop anchors on the same mark.
+export const repairLedge = (s: StreetShop) => ({
+  x: s.x-s.width/2+.18, z: s.wall+1.097, y: s.y+.984, depth: .509, half: .649,
+});
 function shop(id: Trade, x: number, out: 1 | -1, width: number, y = 0, depth = 3.7): StreetShop {
   const wall = out === 1 ? STREET.left : STREET.right;
   const overhang = id === 'noodles' ? 1.13 : 0;
@@ -110,6 +114,10 @@ function road(): StreetPlan {
     box('shop', 'trim', a, b, y + 2.82, y + 3.27, wall, wall - 0.25 * out);
     if (s.id !== 'noodles') box('shop', 'slab', a, b, y + 3.27, y + 3.5, wall, back);
     box('counter', 'wood', c.x - width / 2 + 2.0, c.x + width / 2 - 2.0, y, c.y, c.z - 0.37, c.z + 0.37);
+    if (s.id === 'radio') {
+      const ledge = repairLedge(s);
+      box('stock','wood',ledge.x,ledge.x+ledge.depth,ledge.y-.058,ledge.y,ledge.z-ledge.half,ledge.z+ledge.half);
+    }
     box('stock', 'wood', a + 0.24, b - 0.24, y, y + 0.87, back + 0.18 * out, back + 0.86 * out);
   }
   // The slit behind the left stair is a second flight, open to the gallery.

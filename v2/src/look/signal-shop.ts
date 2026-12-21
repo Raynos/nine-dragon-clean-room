@@ -219,14 +219,19 @@ function ends(g:Geo,w:number,phone:boolean) {
       g.hex(RED).surf(S.rubber).tube([V3(-.103,1.643,.149),V3(.071,1.508,.167),
         V3(.266,1.498,.155),V3(.337,1.591,.146)],.01,4);
     }
-    g.hex(TIN).surf(S.paintedMetal).box(.522,.833,.082,s*.909,1.922,.098);
-    for(let j=0;j<3;j++){
-      const x=s*.909+(j-1)*.143;
-      g.hex(INK).surf(S.rubber).box(.113,.496,.052,x,1.837,.151);
-      g.hex(j===1?RED:BONE).surf(S.lacquer).box(.117,.137,.058,x,1.71+j*.115,.164);
+    if(s===1) {
+      // An enamel backplate for the dry shelf tools. Keep the fuse box on the other wall.
+      g.hex(JADE).surf(S.paintedMetal).box(.797,.637,.031,1.018,1.914,.084);
+    } else {
+      g.hex(TIN).surf(S.paintedMetal).box(.522,.833,.082,s*.909,1.922,.098);
+      for(let j=0;j<3;j++){
+        const x=s*.909+(j-1)*.143;
+        g.hex(INK).surf(S.rubber).box(.113,.496,.052,x,1.837,.151);
+        g.hex(j===1?RED:BONE).surf(S.lacquer).box(.117,.137,.058,x,1.71+j*.115,.164);
+      }
+      g.hex(LEAD).box(.412,.153,.04,s*.909,2.199,.152,NZ);
+      g.color(1.541,.373,.046).surf(S.emissive).box(.059,.063,.032,s*.815,2.202,.171);
     }
-    g.hex(LEAD).box(.412,.153,.04,s*.909,2.199,.152,NZ);
-    g.color(1.541,.373,.046).surf(S.emissive).box(.059,.063,.032,s*.815,2.202,.171);
     for(let k=0;k<6;k++){
       const x=-s*.914+(k%3-1)*.196,y=k<3?1.667:2.158;
       g.at(x,y,.088,0,0,Math.sin(k*17)*.096);

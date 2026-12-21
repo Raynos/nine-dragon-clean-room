@@ -7,6 +7,7 @@ import { Geo } from '../look/geo';
 import { COVERED_ROAD } from '../look/street-plan';
 import { attribute } from '../look/tsl';
 import { Prop, type Site } from './foundry';
+import { repairShelf } from './repair-shelf';
 import { AwningDrain } from './awning-drain';
 import type { PavingWater } from '../look/runoff';
 import { workshopMetal } from './hoist';
@@ -86,6 +87,7 @@ export class CounterStock {
         [tea.x-.79,tea.y,tea.z+.135,-.239,1.38]],reach,[jar.build(),paint]),
       new Prop(this.group,'Tea for two',service,[[tea.x+.608,tea.y,tea.z+.053,-.076,.996]],reach,[tray.build(),paint]),
     ];
+    this.props.push(...repairShelf(this.group,paint,ties,phone));
     this.drain = new AwningDrain(this.group,paint,ties,this.props,reach);
     this.group.add(new T.Mesh(ties.build(),paint),shade());
     scene.add(this.group);

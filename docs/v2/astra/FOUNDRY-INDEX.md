@@ -15,9 +15,9 @@
 | Targets linked to packs with pinned portable files | 1,097 |
 | Targets linked to packs with pinned portable GLBs | 1,080 |
 | Targets linked to packs with source or other handoff only | 438 |
-| Targets with a recorded choice | 87 |
-| Targets marked Unreviewed | 1,448 |
-| Compact models selected for the game | 27 |
+| Targets with a recorded choice | 92 |
+| Targets marked Unreviewed | 1,443 |
+| Compact models selected for the game | 30 |
 
 The GLB count uses the handoff's pinned portable files, including each occurrence in a ZIP. It counts filenames, so previews, variants, bundled scenes and pinned overrides can each contribute entries. Grouping by pack and basename strips common distance and platform tags. Different objects can share a name, and related parts can have different names. A target's link only establishes availability for its whole kit. Inspect the specific object and its placement before use.
 
@@ -29,7 +29,7 @@ Of 72 district signatures, 63 point to a pack with a pinned portable file.
 
 **Use** means an individual model is in the game. **Keep** preserves the current design. **Next** names a worthwhile in-game comparison. **Hold** identifies a specific obstacle. **Source** means there is no current portable model in the handoff. **Unreviewed** marks a target without a recorded choice. Only the illustrated comparisons document an in-game review.
 
-This pass places 14 signatures and 12 shared pieces in the game. It keeps the existing design for 23, nominates 9 for camera comparisons, holds 17 for specific changes and flags 9 for source review. The older chessboard, telephone and night desk have separate adaptations.
+This pass places 14 signatures and 15 shared pieces in the game. It keeps the existing design for 23, nominates 9 for camera comparisons, holds 17 for specific changes and flags 9 for source review. The older chessboard, telephone and night desk have separate adaptations.
 
 ## Dragon Gate Square
 
@@ -152,5 +152,10 @@ This pass places 14 signatures and 12 shared pieces in the game. It keeps the ex
 | [Riveted rooftop cowl](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-roof-trades) | Use | Use over the service wall beside the hot soup sign. Lower the bright metal and seat it against the wall. Preserve the working hood over the cook. |
 | [Roof drainage scupper](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-rooftop-tide-stripe) | Keep | Its tall back plate belongs on a parapet. It would cut into the striped canvas at the noodle shop. |
 | [Silver rill grate](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-silver-rill-canal) | Keep | The long stone surround reads as a raised curb at the shop entrance. Reserve the oxidized frame for an exposed canal. |
+| [Oscillating fan](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-jade-swallow-oscillating-fan-v2) | Use | Use the Jade Swallow head sweep and independent rotor on the west ledge. Its full 9.6 s source loop and brass guard survive the reduction. Keep the supply cable anchored in the base. |
+| [Hand tool pegboard](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-market-workshop-canonical) | Use | Mount above the fan. Low placement between drawers hid the tools. Leave space for the blue cable at the left edge of the panel. |
+| [Shop receipt book](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-south-ward-repair) | Use | The open receipt book and pencil distinguish a repair counter from a radio showroom. Let the operator keep both hands on the circuit board. |
+| [Table fan](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-cloudstep-roof-exchange) | Keep | At full scale the taller cage would intersect the tools. The Jade Swallow fits below them and includes both motion tracks. |
+| [Workshop fan](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-swallow-works) | Keep | The orange blades are clear but the workshop export lacks separate sweeping and spinning tracks. Prefer the Jade Swallow for a working appliance. |
 
 Update the [decision list](../../../v2/tools/foundry/decisions.json) and regenerate with `python3 v2/tools/foundry/review.py --write`. Run without arguments after fetching art to compare new versions and show previous choices. Use `--counts --from-ref <earlier-pin> --ref <later-pin>` to compare deliveries.

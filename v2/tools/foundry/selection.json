@@ -372,5 +372,71 @@
       6
     ],
     "albedo": 0.51
+  },
+  "radio-fan": {
+    "ref": "f6e524498c3597d5884dc56838356439a6eb2f50",
+    "target": "micro-apartments.oscillating-fan",
+    "member": "packs/ultra-jade-swallow-oscillating-fan-v2/game-kit.zip!runtime/jade-swallow-fan-mid.glb",
+    "sha256": "6de6c656fe4aade75947ef68ec09372bb10797d7371580a88178c7b60913ea9d",
+    "loop": "Swallow_Slow_Sweep",
+    "retain": 0.32,
+    "width": 384,
+    "detail": 104,
+    "sizes": {
+      "6": 98,
+      "10": 143
+    },
+    "faceted": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "radio-ledger": {
+    "ref": "f6e524498c3597d5884dc56838356439a6eb2f50",
+    "target": "workshop-service.shop-receipt-book",
+    "member": "packs/ultra-south-ward-repair/workshop-service-south-ward-runtime.zip!models/workshop-service.shop-receipt-book.mid.glb",
+    "sha256": "abfaf52e86f0c5e06a689ee7ea16ea08c1630aca1354610ddb732ef5ab0e7a60",
+    "retain": 0.67,
+    "detail": 99,
+    "width": 384,
+    "sizes": {
+      "3": 130,
+      "4": 130
+    },
+    "albedo": 0.672
+  },
+  "radio-tools": {
+    "ref": "f6e524498c3597d5884dc56838356439a6eb2f50",
+    "target": "workshop-service.hand-tool-pegboard",
+    "member": "packs/ultra-market-workshop-canonical/market-workshop-canonical-runtime.zip!models/workshop-service.hand-tool-pegboard-mid.glb",
+    "sha256": "ab19cb4db04756b22e29c525eb4ac7a05d00011aa02a213b8c6bb3525729e6ed",
+    "retain": 0.29,
+    "width": 256,
+    "detail": 122,
+    "faceted": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "albedo": 0.72
   }
 }

@@ -165,6 +165,20 @@ Three mid-distance models take 64,427 bytes on approach. The gutter comes from T
 
 The [shower study](REALISM.md#the-noodle-shop-in-a-shower) compares wet and dry cameras. In the four phone views above the replacement added two or three draws. The widest separate view down the street reached 237 draws and 1,004,079 triangles, just over the phone triangle target. The subsequent [visibility check](PHONE-STARTUP.md#covered-road-after-the-first-step) brought a new capture at that camera to 833,186 with the same pixels. The cameras share a save, weather, position and lens. Cat and resident timing varies.
 
+## Covered Road · the repair shelf
+
+| Earlier | In play |
+| --- | --- |
+| ![Fuse panel near the entrance](photos/foundry/swallow-before.jpg) | ![An oscillating fan, tools and a ticket book by the side aisle](photos/foundry/swallow-after.jpg) |
+| ![The view across from the noodle shop](photos/foundry/swallow-1-before.jpg) | ![The new shelf leaves the repair bench clear](photos/foundry/swallow-1-after.jpg) |
+| Phone [tools](photos/foundry/swallow-before-phone.jpg) · [street](photos/foundry/swallow-1-before-phone.jpg) · [low](photos/foundry/swallow-2-before-phone.jpg) | Phone [tools](photos/foundry/swallow-after-phone.jpg) · [street](photos/foundry/swallow-1-after-phone.jpg) · [low](photos/foundry/swallow-2-after-phone.jpg) · [failed downloads](photos/foundry/swallow-fallback.jpg) |
+
+The Jade Swallow is the first moving model through this loader. Preserve the `Swallow_Slow_Sweep` take, pedestal, neck pivot and blade axle. The workshop fan has attractive orange blades but lacks both tracks. The taller rooftop model reaches into the tools. The ticket book marks the pickup side of the business, away from the circuit board in the operator’s hands. We tried the pegboard below the coiled leads and lost the spanners behind the drawers. The final position takes the place of a duplicate panel above the fan. The opposite fuse box remains.
+
+The three files total 115,162 bytes. The close phone view went from 51 to 57 draws, 96,279 to 110,715 triangles. Blocking downloads kept the simpler blades, tickets, tools and solid shelf in place. The [animation](../../../v2/src/cityscape/prop-motion.ts) shares one set of buffers and an atlas for all three parts. The [rig checks](../../../v2/tests/render/foundry.test.ts) cover the 9.6 second loop, ±21° sweep, independent blade travel, axle alignment, source ranges and clear aisle.
+
+For another articulated delivery, pin a named `loop` in the selection and use one site per moving model. This path accepts rigid parts with evenly spaced quaternion keys, translation-only bind poses at pivots, a fixed base and contiguous joint ranges. The offline baker rejects unsupported animation. Continue to use the character pipeline for skinned actors.
+
 ## Updating an accepted prop
 
 1. Fetch `origin/art` and record its full commit. Compare the new asset, its variants, its placement contract and our previous reason for keeping or declining it.

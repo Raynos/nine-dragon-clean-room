@@ -348,6 +348,26 @@
     "ultra-silver-rill-canal.silver-rill-grate": [
       "Keep",
       "The long stone surround reads as a raised curb at the shop entrance. Reserve the oxidized frame for an exposed canal."
+    ],
+    "micro-apartments.oscillating-fan": [
+      "Use",
+      "Use the Jade Swallow head sweep and independent rotor on the west ledge. Its full 9.6 s source loop and brass guard survive the reduction. Keep the supply cable anchored in the base."
+    ],
+    "workshop-service.hand-tool-pegboard": [
+      "Use",
+      "Mount above the fan. Low placement between drawers hid the tools. Leave space for the blue cable at the left edge of the panel."
+    ],
+    "workshop-service.shop-receipt-book": [
+      "Use",
+      "The open receipt book and pencil distinguish a repair counter from a radio showroom. Let the operator keep both hands on the circuit board."
+    ],
+    "ultra-cloudstep-roof-exchange.table-fan": [
+      "Keep",
+      "At full scale the taller cage would intersect the tools. The Jade Swallow fits below them and includes both motion tracks."
+    ],
+    "workshop-service.workshop-fan": [
+      "Keep",
+      "The orange blades are clear but the workshop export lacks separate sweeping and spinning tracks. Prefer the Jade Swallow for a working appliance."
     ]
   }
 }

@@ -1,6 +1,7 @@
 // Optional close views. The street keeps a cheap silhouette until the model
 // and lettering are both usable, including on a slow connection or old tab.
 import * as T from 'three/webgpu';
+import { propMotion, readMotion } from './prop-motion';
 import type { Vec } from '../core/hook';
 import { attribute, normalWorldGeometry, texture, uv } from '../look/tsl';
 
@@ -9,10 +10,11 @@ const HEADER = 40, VERTEX = 19;
 /** See tools/foundry/bake.py. The texture follows the delta-coded indices. */
 export function unpackProp(bytes: ArrayBuffer) {
   const h = new DataView(bytes);
-  if (bytes.byteLength < HEADER || h.getUint32(0) !== 0x4e445031) throw Error('Unknown street model');
+  const moving = bytes.byteLength >= HEADER && h.getUint32(0) === 0x4e445032;
+  if (bytes.byteLength < HEADER || (!moving && h.getUint32(0) !== 0x4e445031)) throw Error('Unknown street model');
   const n = h.getUint32(4, true), count = h.getUint32(8, true), pixels = h.getUint32(36, true);
   const end = HEADER + n * VERTEX + count * 2;
-  if (!n || n > 65535 || !count || count % 3 || !pixels || end + pixels !== bytes.byteLength)
+  if (!n || n > 65535 || !count || count % 3 || !pixels || (moving ? end + pixels >= bytes.byteLength : end + pixels !== bytes.byteLength))
     throw Error('Incomplete street model');
   const p = new Float32Array(n * 3), normal = new Float32Array(n * 3);
   const low = new Float32Array(bytes, 12, 3), size = new Float32Array(bytes, 24, 3);
@@ -40,14 +42,15 @@ export function unpackProp(bytes: ArrayBuffer) {
   geometry.setAttribute('finish', new T.BufferAttribute(finish.slice(), 2, true));
   geometry.setIndex(new T.BufferAttribute(indices, 1));
   geometry.computeBoundingSphere();
-  return { geometry, image: new Blob([new Uint8Array(bytes, end)], { type: 'image/webp' }) };
+  const tracks = moving ? readMotion(new Uint8Array(bytes,end+pixels),count) : undefined;
+  return { geometry, tracks, image: new Blob([new Uint8Array(bytes, end,pixels)], { type: 'image/webp' }) };
 }
 
 async function fetchProp(url: string, signal: AbortSignal) {
   const response = await fetch(url, { signal });
   if (!response.ok || !response.body) throw Error(`Street model unavailable (${response.status})`);
   const raw = await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-  const { geometry, image } = unpackProp(raw);
+  const { geometry, image, tracks } = unpackProp(raw);
   const bitmap = await createImageBitmap(image, { colorSpaceConversion: 'none' });
   const map = new T.Texture(bitmap);
   map.colorSpace = T.SRGBColorSpace;
@@ -63,7 +66,7 @@ async function fetchProp(url: string, signal: AbortSignal) {
   material.roughnessNode = finish.x;
   material.metalnessNode = finish.y;
   material.emissiveNode = base.mul(normalWorldGeometry.y.mul(.075).add(.24).add(paint.w.mul(4)));
-  return { geometry, material, dispose() {
+  return { geometry, material, tracks, dispose() {
     geometry.dispose(); material.dispose(); map.dispose(); bitmap.close();
   } };
 }
@@ -109,6 +112,7 @@ export class Prop {
   private request?: AbortController;
   private mesh?: T.Mesh;
   private dispose?: () => void;
+  private motion?: ReturnType<typeof propMotion>;
   private failed = false;
   private last = -Infinity;
   private readonly fallback?: T.Mesh;
@@ -116,7 +120,7 @@ export class Prop {
   private transforms?: Float32Array;
   constructor(private readonly parent: T.Group, private readonly name: string,
     private readonly url: string, private readonly sites: readonly Site[],
-    private readonly reach: number, silhouette?: Silhouette) {
+    private readonly reach: number, silhouette?: Silhouette, private readonly lead = 5) {
     this.near = new Uint8Array(sites.length);
     if (silhouette) {
       this.fallback = copies(silhouette[0], silhouette[1], sites);
@@ -135,7 +139,7 @@ export class Prop {
       const near = squared < reach * reach ? 1 : 0;
       if (this.near[i] !== near) { changed = true; this.near[i] = near; }
     }
-    if (nearest < (this.reach + 5)**2) {
+    if (nearest < (this.reach + this.lead)**2) {
       this.last = time;
       if (!this.mesh && !this.request && !this.failed && typeof createImageBitmap === 'function') {
         this.request = new AbortController();
@@ -146,18 +150,21 @@ export class Prop {
       show(this.mesh, this.transforms, this.near);
       if (this.fallback) show(this.fallback, this.transforms, this.near, 0);
     }
+    if (this.motion && this.mesh?.visible) this.motion.update(time);
   }
 
   private async bring(request: AbortController): Promise<void> {
     try {
-      const { geometry, material, dispose } = await fetchProp(this.url, request.signal);
+      const { geometry, material, tracks, dispose } = await fetchProp(this.url, request.signal);
       if (request.signal.aborted) { dispose(); return; }
+      if (tracks && this.sites.length !== 1) { dispose(); throw Error('A moving prop needs one site'); }
       const mesh = copies(geometry, material, this.sites);
       if (mesh instanceof T.InstancedMesh) this.transforms = Float32Array.from(mesh.instanceMatrix.array);
       // Force a fresh split at the current eye on the next update.
       this.near.fill(2);
       mesh.name = 'Foundry • ' + this.name;
       mesh.visible = false;
+      if (tracks) this.motion = propMotion(mesh,tracks);
       this.dispose = dispose;
       this.mesh = mesh;
       this.parent.add(mesh);
@@ -176,6 +183,8 @@ export class Prop {
     this.request = undefined;
     this.mesh?.removeFromParent();
     if (this.mesh instanceof T.InstancedMesh) this.mesh.dispose();
+    this.motion?.dispose();
+    this.motion = undefined;
     this.dispose?.();
     this.mesh = undefined;
     this.dispose = undefined;

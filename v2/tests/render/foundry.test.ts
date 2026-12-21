@@ -9,6 +9,9 @@ import { BURNER, court, JARS } from '../../src/places/stack/court';
 import { CARP, TIDE } from '../../src/cityscape/court-furniture';
 import { DISPENSARY, PHARMACY } from '../../src/cityscape/pharmacy';
 import { REPAIRS } from '../../src/cityscape/ward-dentist';
+import { propMotion, readMotion } from '../../src/cityscape/prop-motion';
+import { SWALLOW, BOOK, BOARD } from '../../src/cityscape/repair-shelf';
+import { COVERED_ROAD, repairLedge } from '../../src/look/street-plan';
 import { Prop, unpackProp } from '../../src/cityscape/foundry';
 
 const models = join(import.meta.dirname, '../../src/cityscape/foundry');
@@ -129,4 +132,48 @@ it('pairs every replacement in the court with a real seat, jar or offering surfa
   expect(y - (surface.y + surface.hy - SQUARE_Y)).toBeCloseTo(.02);
   expect(TIDE[1]).toBeGreaterThan(.90);
   expect(Math.abs(TIDE[2]-CARP[0][2])).toBeLessThan(.05);
+});
+
+it('keeps the Jade Swallow blade axle on its head and the pedestal still through one source loop', () => {
+  const {geometry,tracks} = unpackProp(payload('radio-fan'));
+  expect(tracks?.map(p=>p.parent)).toEqual([0,1]);
+  const motor = new T.Mesh(geometry,new T.MeshStandardMaterial());
+  const motion = propMotion(motor,tracks!);
+  const head = motor.children[0] as T.Mesh, rotor = head.children[0] as T.Mesh;
+  expect(head.geometry.index).toBe(geometry.index);
+  expect(rotor.geometry.getAttribute('position')).toBe(geometry.getAttribute('position'));
+  const ranges = [motor,head,rotor].map(m=>m.geometry.drawRange);
+  let end = 0;
+  for (const r of ranges) { expect(r.start).toBe(end); end+=r.count; }
+  expect(end).toBe(geometry.index!.count);
+  const [first,blade] = tracks!;
+  const origin = new T.Vector3().fromArray(first.pivot), axle = new T.Vector3().fromArray(blade.pivot);
+  for (const time of [0,.1,1.3,2.4,4.8,7.2,8.79,first.period]) {
+    motion.update(time);
+    motor.updateMatrixWorld();
+    expect(motor.matrix.equals(new T.Matrix4())).toBe(true);
+    expect(head.localToWorld(origin.clone()).distanceTo(origin)).toBeLessThan(1e-6);
+    expect(rotor.localToWorld(axle.clone()).distanceTo(head.localToWorld(axle.clone()))).toBeLessThan(1e-6);
+    if (time===.1) expect(rotor.rotation.z).toBeCloseTo(Math.PI/8,5);
+    if (time===2.4) expect(head.rotation.y).toBeCloseTo(21*Math.PI/180,4);
+    if (time===7.2) expect(head.rotation.y).toBeCloseTo(-21*Math.PI/180,4);
+  }
+  expect(Math.abs(head.rotation.y)+Math.abs(rotor.rotation.z)).toBeLessThan(.00001);
+  motion.dispose();
+  const draft = { ...first, parent:1 };
+  expect(()=>readMotion(new TextEncoder().encode(JSON.stringify([draft])),geometry.index!.count)).toThrow(/joint/);
+});
+
+it('supports the fan and the book on a physical shelf and leaves the repair aisle open', () => {
+  const shop = COVERED_ROAD.shops.find(s=>s.id==='radio')!;
+  const {x,y,z,half,depth} = repairLedge(shop);
+  expect(COVERED_ROAD.boxes.some(b=>b.kind==='stock' && Math.abs(b.y+b.hy-y)<1e-6 && b.z===z)).toBe(true);
+  expect(shop.counter.x-(shop.width/2-2)-(x+depth)).toBeGreaterThan(1.8);
+  for (const [px,py,pz] of [SWALLOW,BOOK]) {
+    expect(py).toBe(y);
+    expect(Math.abs(pz-z)).toBeLessThan(half-.18);
+    expect(px-x).toBeGreaterThan(.18);
+    expect(px-x).toBeLessThan(depth-.18);
+  }
+  expect(SWALLOW[1]+SWALLOW[4]!*.511).toBeLessThan(BOARD[1]);
 });

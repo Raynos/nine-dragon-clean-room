@@ -1,4 +1,4 @@
-"""Bake selected static Foundry props. Needs Node and locked dev dependencies when reducing triangles.
+"""Bake selected static and rigidly animated Foundry props. Needs Node and locked dev dependencies when reducing triangles.
 
 uv run --with numpy==2.5.5 --with pillow==13.0.0 v2/tools/foundry/bake.py [name ...]
 The game serves only the resulting compact meshes from main. Read the exact
@@ -56,8 +56,10 @@ class Model:
             raise ValueError("Expected glTF 2 binary")
         self.g = json.loads(raw[20:20+n])
         self.binary = memoryview(raw)[28+n:]
-        if self.g.get("skins") or self.g.get("animations") or self.g.get("extensionsRequired"):
-            raise ValueError("This baker handles uncompressed static props only")
+        self.tracks = []
+        self.bindings = []
+        if self.g.get("skins") or self.g.get("extensionsRequired"):
+            raise ValueError("Expected uncompressed rigid props")
 
     def data(self, item):
         view = self.g["bufferViews"][item["bufferView"]]
@@ -85,7 +87,26 @@ class Model:
     def pieces(self, spec):
         g = self.g
 
-        def visit(index, parent):
+        curves = {}
+        if g.get("animations") or "loop" in spec:
+            clip, = [a for a in g.get("animations", []) if a["name"] == spec.get("loop")]
+            for channel in clip["channels"]:
+                node = channel["target"]["node"]
+                sampler = clip["samplers"][channel["sampler"]]
+                if (channel["target"]["path"] != "rotation" or node in curves or
+                        sampler.get("interpolation", "LINEAR") != "LINEAR"):
+                    raise ValueError("Only one linear rotation track per pivot is supported")
+                times = self.attribute(sampler["input"]).ravel()
+                q = self.attribute(sampler["output"])
+                if (q.shape != (len(times), 4) or len(times) < 2 or not np.isfinite(q).all() or
+                        times[0] != 0 or times[-1] <= 0 or not np.all(np.diff(times) > 0) or
+                        not np.allclose(times, np.linspace(0, times[-1], len(times)), atol=1e-5) or
+                        not np.allclose(np.linalg.norm(q, axis=1), 1, atol=1e-5) or
+                        abs(q[0] @ q[-1]) < .99999):
+                    raise ValueError("Expected a continuous, evenly sampled loop")
+                curves[node] = (float(times[-1]), q.astype(float).round(7).ravel().tolist())
+
+        def visit(index, parent, part=0):
             node = g["nodes"][index]
             matrix = parent @ transform(node)
             angle = spec.get("rotateZ", {}).get(str(index))
@@ -94,6 +115,12 @@ class Model:
                 matrix = matrix @ transform({"rotation": [0, 0, np.sin(half), np.cos(half)]})
             if index in spec.get("excludeNodes", []):
                 return
+            if index in curves:
+                if not np.allclose(matrix[:3, :3], np.eye(3)):
+                    raise ValueError("Review non-translation rest pose on animated pivot")
+                period, keys = curves.pop(index)
+                self.tracks.append(dict(pivot=matrix[:3, 3], parent=part, period=period, keys=keys))
+                part = len(self.tracks)
             if "mesh" in node:
                 for p in g["meshes"][node["mesh"]]["primitives"]:
                     if p.get("mode", 4) != 4 or p.get("targets"):
@@ -134,12 +161,15 @@ class Model:
                         finish *= np.asarray(image)[v, u, 1:] / 255
                     glow = max(material.get("emissiveFactor", [0]))
                     glow = spec.get("glow", {}).get(str(m), glow)
+                    self.bindings.append(part)
                     yield m, points, normals, uv, colour, finish, glow, faces
             for child in node.get("children", []):
-                yield from visit(child, matrix)
+                yield from visit(child, matrix, part)
 
         for node in g["scenes"][g.get("scene", 0)]["nodes"]:
             yield from visit(node, np.eye(4))
+        if curves:
+            raise ValueError("A selected joint was skipped")
 
 
 def reduce_detail(parts, fraction, faceted):
@@ -269,11 +299,23 @@ def bake(spec):
     faces = order.argsort()[inverse.ravel()[np.concatenate(indices)]]
     valid = (faces[:, 0] != faces[:, 1]) & (faces[:, 1] != faces[:, 2]) & (faces[:, 2] != faces[:, 0])
     ix = faces[valid].ravel()
-    payload = struct.pack("<4sII6fI", b"NDP1", n, len(ix), *minimum, *size, len(image))
+    # Each joint covers one contiguous draw from the shared index. Store
+    # the pivot in the same normalized, floor-relative space as its mesh.
+    motion = b""
+    if model.tracks:
+        if model.bindings != sorted(model.bindings) or set(model.bindings) != set(range(1+len(model.tracks))):
+            raise ValueError("Animated meshes need one fixed base and contiguous joint ranges")
+        ends = np.cumsum([len(a) for a in indices])
+        offsets = np.cumsum(valid) * 3
+        for k, track in enumerate(model.tracks, 1):
+            track["start"] = int(offsets[ends[model.bindings.index(k)-1]-1])
+            track["pivot"] = (track["pivot"]-lo+minimum).round(7).tolist()
+        motion = json.dumps(model.tracks, separators=(",", ":"), allow_nan=False).encode()
+    payload = struct.pack("<4sII6fI", b"NDP2" if motion else b"NDP1", n, len(ix), *minimum, *size, len(image))
     payload += wide[first, :3].tobytes() + wide[first, 3:].tobytes()
     payload += normal[first].tobytes() + tint[first, :4].tobytes() + tint[first, 4:].tobytes()
     payload += np.diff(ix, prepend=0).astype("<u2").tobytes()
-    payload += image
+    payload += image + motion
     result = gzip.compress(payload, compresslevel=9, mtime=0)
     print(f"{len(raw):,} -> {len(result):,} B, {n} vertices, {len(ix)//3} tris, {dimensions}, {size.round(3)}")
     return result
