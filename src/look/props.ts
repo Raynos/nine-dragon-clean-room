@@ -99,63 +99,94 @@ export function hungLantern(): THREE.Mesh {
   return mesh(g);
 }
 
-/**
- * The arc crossbow from behind it, and the hands that hold it: a tiller of dark lacquered wood with cinnabar let into
- * its sides and gilt bands across it; a bolt in its groove; a steel bow bound on with cord; a string that is a line of
- * cold light, and a ring of it at the nose; the right hand on the grip and the left under the fore-end, in the Courier's
- * blue sleeves and leather bracers. The lens looks along -z; the origin is the tiller's middle.
- */
+/** The first-person bow and both hands share a draw. In the lens frame
+ * the bolt travels down -Z and the stock runs back towards the shoulder. */
 export function crossbow(dress: { stock?: number; accent?: number; coat?: number; cuff?: number; type?: 'company' | 'tram' | 'arc' } = {}): THREE.Mesh {
-  const g = new Geo(), SKIN = 0xb98a66, COAT = dress.coat ?? 0x1e2c58, HIDE = 0x4a2c1a;
-  const light = dress.accent === undefined ? new THREE.Color(0.45, 1.1, 1.7) : new THREE.Color(dress.accent).multiplyScalar(1.65);
-  const COLD: [number, number, number] = [light.r, light.g, light.b];
-  // the tiller: a long stock, deeper at the butt, a groove for the bolt along its top
-  g.hex(0x241610).surf(S.lacquer).box(0.05, 0.06, 0.52, 0, 0, -0.1).box(0.046, 0.085, 0.16, 0, -0.02, 0.2);
-  g.hex(INK).box(0.012, 0.004, 0.36, 0, 0.032, -0.17);
-  // (nothing stands higher than the bolt: the eye looks along it)
-  // cinnabar panels let into its sides, gilt bands across it, the nut that holds the string
-  g.hex(dress.stock ?? CINNABAR);
-  for (const s of [-1, 1]) g.box(0.004, 0.034, 0.3, s * 0.026, 0, -0.14, PY | NY);
-  g.hex(dress.accent ?? GILT).surf(S.gold).box(0.054, 0.064, 0.012, 0, 0, -0.32).box(0.054, 0.064, 0.01, 0, 0, 0.04).cyl(0.012, 0.012, 0.03, 8, -0.015, 0.03, -0.1, 'x', true);
-  // the bolt in its groove: a bamboo shaft, a steel head, cold at its point
-  g.hex(BAMBOO).surf(S.timber).cyl(0.0045, 0.0045, 0.26, 5, 0, 0.037, -0.36, 'z', false);
-  g.hex(0x3c4046).surf(S.bareMetal).cyl(0.002, 0.007, 0.035, 5, 0, 0.037, -0.395, 'z', false);
-  g.color(0.5, 1.2, 1.8).surf(S.emissive).cyl(0.0005, 0.003, 0.012, 4, 0, 0.037, -0.405, 'z', false);
-  // the bow: steel, recurved, bound to the nose with cord
-  g.hex(0x3c4046).surf(S.bareMetal).tube([V3(-0.27, 0.012, -0.235), V3(-0.22, 0.012, -0.27), V3(-0.12, 0.012, -0.315), V3(0, 0.012, -0.33), V3(0.12, 0.012, -0.315), V3(0.22, 0.012, -0.27), V3(0.27, 0.012, -0.235)], 0.011, 6, true);
-  g.hex(0x6b5a3a).surf(S.cloth).cyl(0.034, 0.034, 0.05, 7, 0, -0.012, -0.35, 'z', false);
-  // the string and the ring at the nose: cold light
-  g.color(...COLD).surf(S.emissive).tube([V3(-0.268, 0.014, -0.235), V3(0, 0.036, -0.1), V3(0.268, 0.014, -0.235)], 0.0018, 4);
-  g.cyl(0.03, 0.03, 0.006, 10, 0, 0.012, -0.372, 'z', false);
-  // The attachments stay clear of the sight line along the bolt.
-  if (dress.type) for (const side of [-1, 1]) {
-    const x = side * 0.043;
-    if (dress.type === 'tram') {
-      g.hex(0x4b2e1d).surf(S.timber).cyl(0.021, 0.021, 0.093, 10, x, 0.002, -0.224, 'z', true);
-      for (let i = 0; i < 6; i++) g.hex(dress.accent ?? GILT).surf(S.gold).cyl(0.023, 0.023, 0.005, 10, x, 0.002, -0.22 + i * 0.015, 'z', false);
-    } else {
-      g.hex(dress.stock ?? INK).surf(S.bareMetal).box(0.036, 0.044, 0.21, x, 0.006, -0.125);
-      g.hex(0x2a2521).box(0.023, 0.009, 0.177, x, 0.028, -0.125);
-      if (dress.type === 'arc') {
-        for (let i = 0; i < 8; i++) g.color(...COLD).surf(S.emissive).cyl(0.014, 0.014, 0.008, 9, x, 0.022, -0.2 + 0.019 * i, 'z', true);
-      } else g.hex(dress.accent ?? GILT).surf(S.gold).box(0.009, 0.003, 0.144, x, 0.033, -0.125);
+  const g = new Geo(), hide = 0x43271f, brass = 0xc9974b, steel = 0x47545d;
+  const trim = dress.accent ?? GILT, enamel = dress.stock ?? CINNABAR;
+  const light = dress.accent === undefined ? new THREE.Color(.38, 1.05, 1.65) : new THREE.Color(trim).multiplyScalar(1.4);
+  const glow = () => g.color(light.r, light.g, light.b).surf(S.emissive);
+  // Chamfered walnut tiller, with the receiver let into its upper edges.
+  g.hex(0x4b2418).surf(S.timber).box(.052, .047, .523, 0, -.003, -.095);
+  g.hex(0x2e1b18).surf(S.lacquer).box(.046, .07, .22, 0, -.019, .153);
+  g.hex(INK).surf(S.bareMetal).box(.036, .01, .44, 0, .024, -.134);
+  for (const side of [-1, 1]) {
+    const x = side * .024;
+    g.hex(0x682f1c).surf(S.lacquer).cyl(.009, .011, .47, 10, x, .017, -.355, 'z');
+    g.hex(steel).surf(S.bareMetal).cyl(.005, .005, .39, 10, side * .012, .029, -.36, 'z');
+    g.hex(brass).surf(S.gold).box(.0025, .002, .42, x, .028, -.14);
+    g.hex(enamel).surf(S.lacquer).box(.009, .02, .41, side * .028, .003, -.137);
+    // Each drum sits below the path of the string. The gear colour is
+    // enamel between seams rather than a solid luminous block.
+    const drumX = side * .043;
+    const n = dress.type === 'arc' ? 7 : dress.type === 'tram' ? 5 : 3;
+    g.hex(dress.type === 'tram' ? hide : 0x253138).surf(S.bareMetal).cyl(.016, .017, .167, 12, drumX, .006, -.245, 'z');
+    g.hex(steel).cyl(.017, .009, .018, 12, drumX, .006, -.078, 'z');
+    for (let i = 0; i <= n; i++) {
+      const z = -.245 + i * .16 / n;
+      g.hex(i === 0 || i === n ? brass : trim).surf(S.gold).cyl(.018, .018, .005, 12, drumX, .006, z, 'z');
     }
+    if (dress.type === 'arc') glow().box(.003, .003, .15, drumX, .023, -.161);
+    else g.hex(enamel).surf(S.lacquer).box(.008, .003, .15, drumX, .023, -.161);
+    // Laminate and narrow polished back follow the same recurved limb.
+    const limb = (y: number) => [
+      V3(side * .026, y, -.335), V3(side * .095, y + .008, -.324),
+      V3(side * .167, y + .012, -.304), V3(side * .223, y + .007, -.275),
+      V3(side * .261, y, -.242), V3(side * .28, y + .003, -.247)
+    ];
+    g.hex(0x182127).surf(S.bareMetal).tube(limb(.01), .011, 10, true);
+    g.hex(0x758389).tube(limb(.019), .0045, 8, true);
+    const band = (x: number, y: number, z: number, r: number, w: number) => {
+      g.cyl(r, r, w, 10, side * x - w / 2, y, z, 'x');
+    };
+    g.hex(brass).surf(S.gold);
+    band(.043, .014, -.333, .019, .021);
+    band(.105, .02, -.322, .015, .006);
+    band(.269, .014, -.244, .015, .012);
+    for (let i = 0; i < 7; i++) {
+      const x = .053 + i * .006;
+      g.hex(i % 3 ? 0x6d1a15 : enamel).surf(S.cloth);
+      band(x, .016, -.334 + (x - .03) * .16, .016, .0056);
+    }
+    g.hex(0xc5bba4).surf(S.cloth).tube([V3(side * .268, .017, -.24), V3(side * .035, .033, -.109)], .0016, 5);
+    glow().tube([V3(side * .036, .033, -.11), V3(0, .037, -.09)], .0017, 5);
+    // Two ears guide the sight. Leave the centre open in aim.
+    g.hex(0x253239).surf(S.bareMetal).cyl(.005, .003, .023, 8, side * .021, .026, -.333);
+    glow().sphere(.0025, side * .021, .049, -.333, 8, 4);
+    // Riveted latch cheeks and the brass axle of the rolling nut.
+    g.hex(0x29343a).surf(S.bareMetal).box(.013, .014, .063, side * .021, .032, -.065);
+    for (const z of [-.088, -.046]) g.hex(brass).surf(S.gold).cyl(.0034, .003, .002, 8, side * .021, .039, z);
   }
-  // the grip and its guard
-  g.hex(0x241610).surf(S.lacquer).box(0.038, 0.12, 0.05, 0, -0.085, 0.08);
-  g.hex(GILT).surf(S.gold).tube([V3(0, -0.03, -0.02), V3(0, -0.075, -0.01), V3(0, -0.085, 0.05)], 0.004, 4);
-  // the right hand on the grip: fingers round it, the thumb over, the wrist in its bracer, the sleeve behind
-  const hand = (side: number, x: number, y: number, z: number, ax: number, ay: number, az: number): void => {
-    g.hex(SKIN).surf(S.cloth).sphere(0.043, x, y, z, 8, 5, 0.9, 1, 1.12);
-    for (let i = 0; i < 4; i++) g.sphere(0.014, x - side * 0.034, y + 0.03 - i * 0.02, z - 0.012 + i * 0.004, 5, 3, 0.85, 1.3, 1);
-    g.sphere(0.016, x + side * 0.012, y + 0.04, z - 0.03, 5, 3, 0.8, 1, 1.6);
-    const wx = x + ax * 0.06, wy = y + ay * 0.06, wz = z + az * 0.06;
-    g.hex(HIDE).surf(S.cloth).tube([V3(wx, wy, wz), V3(x + ax * 0.2, y + ay * 0.2, z + az * 0.2)], 0.04, 8, true);
-    g.hex(GILT).surf(S.gold).tube([V3(x + ax * 0.075, y + ay * 0.075, z + az * 0.075), V3(x + ax * 0.09, y + ay * 0.09, z + az * 0.09)], 0.042, 8);
-    g.hex(COAT).surf(S.cloth).tube([V3(x + ax * 0.19, y + ay * 0.19, z + az * 0.19), V3(x + ax * 0.34, y + ay * 0.34, z + az * 0.34), V3(x + ax * 0.75, y + ay * 0.75, z + az * 0.75)], 0.062, 8);
-    g.hex(dress.cuff ?? 0x8f1a10).tube([V3(x + ax * 0.185, y + ay * 0.185, z + az * 0.185), V3(x + ax * 0.2, y + ay * 0.2, z + az * 0.2)], 0.064, 8);
-  };
-  hand(-1, 0.012, -0.085, 0.082, 0.42, -0.6, 0.68);
-  hand(1, -0.018, -0.058, -0.2, -0.62, -0.5, 0.6);
+  g.hex(brass).surf(S.gold).cyl(.007, .007, .062, 12, -.031, .031, -.027, 'x');
+  g.hex(0x292022).surf(S.lacquer).cyl(.009, .009, .028, 10, -.014, .031, -.027, 'x');
+  // The bolt, steel broadhead, and feather binding in the exposed channel.
+  g.hex(BAMBOO).surf(S.timber).cyl(.004, .004, .283, 9, 0, .036, -.37, 'z');
+  g.hex(steel).surf(S.bareMetal).cyl(.001, .008, .038, 7, 0, .036, -.408, 'z');
+  for (let i = 0; i < 4; i++) g.hex(CINNABAR).surf(S.cloth).cyl(.005, .005, .006, 9, 0, .036, -.146 + i * .009, 'z');
+  glow().cyl(.001, .003, .012, 6, 0, .036, -.415, 'z');
+  g.hex(0x241610).surf(S.lacquer).box(.038, .12, .05, 0, -.085, .08);
+  g.hex(GILT).surf(S.gold).tube([V3(0, -.03, -.02), V3(0, -.075, -.01), V3(0, -.085, .05)], .004, 6);
+
+  // A fingerless glove wraps around the side of the grip. The support
+  // thumb rests against the stock, clear of the path of the bowstring.
+  function hand(side: number, x: number, y: number, z: number, ax: number, ay: number, az: number) {
+    const wrist = (t: number) => V3(x + ax * t, y + ay * t, z + az * t);
+    g.hex(hide).surf(S.cloth).sphere(.044, x, y, z, 12, 7, .94, .87, 1.15);
+    for (let i = 0; i < 4; i++) {
+      const fy = y + .023 - i * .016, fx = x - side * .029;
+      g.hex(0xa96749).surf(S.cloth).tube([V3(fx, fy, z), V3(fx - side * .006, fy, z - .025),
+        V3(fx - side * .023, fy, z - .034)], .0087, 7, true);
+    }
+    const tx = x + side * .017;
+    g.hex(0xbb7953).tube([V3(x + side * .023, y, z + .015), V3(tx, y + .024, z - .009),
+      V3(tx, y + .032, z - .042)], .013, 9);
+    g.sphere(.013, tx, y + .032, z - .042, 9, 5);
+    g.hex(hide).tube([wrist(.018), wrist(.196)], .039, 10, true);
+    for (const t of [.064, .079, .16]) g.hex(brass).surf(S.gold).tube([wrist(t), wrist(t + .007)], .041, 10);
+    g.hex(dress.coat ?? 0x1e2c58).surf(S.cloth).tube([wrist(.183), wrist(.35), wrist(.75)], .062, 10, true);
+    g.hex(dress.cuff ?? CINNABAR).tube([wrist(.182), wrist(.202)], .064, 10);
+  }
+  hand(1, .025, -.08, .078, .42, -.6, .68);
+  hand(-1, -.033, -.052, -.244, -.62, -.5, .6);
   return mesh(g);
 }

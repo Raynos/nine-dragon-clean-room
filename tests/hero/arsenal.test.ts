@@ -9,6 +9,7 @@ import type { HeroState } from '../../src/hero/state';
 import { LongGun } from '../../src/hero/weapons/guns';
 import { GUANDAO_TIP } from '../../src/hero/weapons/polearm';
 import { Rack, drawnBlade } from '../../src/hero/weapons/rack';
+import { crossbow } from '../../src/look/props';
 import { ring } from '../combat/ring';
 
 const dt = 1 / 60;
@@ -94,6 +95,44 @@ it('removes first person arms during dialogue and restores the selected weapon a
       expect(f.fp).toBe(1);
     }
   }
+});
+
+it('fits all three bow mechanisms and both hands in a single first-person mesh', () => {
+  for (const type of ['tram', 'arc', 'company'] as const) {
+    const bow = crossbow({ type });
+    expect(bow.children).toHaveLength(0);
+    const g = bow.geometry;
+    expect(g.getIndex()!.count / 3).toBeLessThan(6000);
+    expect(g.getAttribute('position').array.every(Number.isFinite)).toBe(true);
+    g.computeBoundingBox();
+    expect(g.boundingBox!.min.x).toBeLessThan(-.26);
+    expect(g.boundingBox!.max.x).toBeGreaterThan(.26);
+    g.dispose();
+  }
+});
+
+it('returns the bow to the sight line after firing and rolling it to reload', async () => {
+  const { fight, fighter: f } = await ring({ level: 6, stackKit: true });
+  const arms = new Group(), bow = crossbow(), o = new Ordnance(arms, bow), cam = new SpringCamera(fight.phys);
+  arms.add(bow);
+  f.drawn = 'ranged';
+  f.ranged = 'crossbow';
+  f.sights = f.fp = 1;
+  const draw = () => o.draw(dt, f, cam, []);
+  draw();
+  const raised = arms.position.clone(), pitch = bow.rotation.x;
+  o.record({ type: 'fire', weapon: 'crossbow', charged: true, from: cam.eye, to: new Vector3(1, 2, 3) });
+  draw();
+  expect(bow.rotation.x).toBeGreaterThan(pitch);
+  f.reloading = WEAPONS.crossbow.reload / 2;
+  draw();
+  expect(bow.rotation.z).toBeLessThan(-.4);
+  f.reloading = 0;
+  for (let i = 0; i < 60; ++i) draw();
+  expect(bow.rotation.x).toBeCloseTo(pitch, 5);
+  expect(bow.rotation.z).toBeCloseTo(0);
+  expect(arms.position.distanceTo(raised)).toBeLessThan(.00001);
+  bow.geometry.dispose();
 });
 
 it('keeps the two sights on the optical axis through a tilted camera and rolls the support hand on a reload', async () => {

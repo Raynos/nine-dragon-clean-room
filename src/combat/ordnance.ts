@@ -73,7 +73,10 @@ export class Ordnance {
   }
 
   record(event: Extract<FightEvent, { type: 'fire' | 'blast' }>) {
-    if (event.weapon === 'crossbow') return;
+    if (event.weapon === 'crossbow') {
+      if (event.type === 'fire') this.kick = event.charged ? .92 : .52;
+      return;
+    }
     const rail = event.weapon === 'rail-rifle',
       blast = event.type === 'blast';
     const from = blast ? new T.Vector3().copy(event.at) : this.armed === event.weapon ? this.muzzle.clone() : new T.Vector3().copy(event.from);
@@ -304,7 +307,15 @@ export class Ordnance {
       const { position, quaternion } = this.arms;
       quaternion.setFromEuler(euler.set(cam.look.pitch, cam.look.yaw, cam.roll, 'YXZ'));
       if (!gun) {
-        v.set(0.17 * (1 - s), -0.2 + 0.075 * s + lift - (f.reloading > 0 ? 0.12 : 0), -0.42);
+        // Roll the latch into reach during the reload. Keep the bolt on
+        // the centreline when sighted, including through camera recoil.
+        const reload = Math.sin(Math.PI * f.reloading / WEAPONS.crossbow.reload);
+        const low = 1 - s, kick = this.kick;
+        v.set(.154 * low + .042 * reload,
+          -.183 + .085 * s + lift - .063 * reload + .007 * kick,
+          -.446 + .04 * s + .024 * kick);
+        this.handBow.rotation.set(.032 + .038 * kick - .12 * reload,
+          .088 * low + .18 * reload, -.079 * low - .62 * reload, 'YXZ');
       } else {
         const arm = (this.guns[gun] ??= new LongGun(gun, true, this.coat));
         if (!arm.parent) this.arms.add(arm);

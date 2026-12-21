@@ -107,30 +107,55 @@ function visor(w: Wardrobe, p: Forge) {
     );
     for (let i = 0; i < 3; i++) p.box([0, -0.01 - i * 0.013, 0.153], 0.031 - i * 0.004, 0.004, 0.009, INK);
   }
+  if (leader) {
+    // The hood turns under the lip of the helmet while the breastplate
+    // stays on the rib cage. Keep both clear of the chin when he nods.
+    p.on('neck');
+    p.rod([0, -.052, 0], [0, .087, 0], .101, INK, 14, MAT.cloth, .084);
+    p.rod([0, .008, 0], [0, .022, 0], .101, LEAD, 14, MAT.metal, .099);
+  }
   p.on('chest');
-  // Overlapping armour, with the high strap buckles carried by the chest
-  // and the curved cap carried by the upper arm underneath it.
+  // The straps follow the torso while the articulated caps turn with the arms.
   const z = leader || rifle ? 0.172 : 0.136;
   for (const sign of signs) {
     p.rod([sign * 0.137, 0.201, 0.075], [sign * 0.115, -0.047, z - 0.036], 0.04, INK, 4, MAT.leather);
-    p.box([sign * 0.126, 0.124, z - 0.037], 0.067, 0.053, 0.036, steel);
-    p.box([sign * 0.126, 0.123, z - 0.016], 0.037, 0.027, 0.014, INK);
+    if (!leader) {
+      p.box([sign * 0.126, 0.124, z - 0.037], 0.067, 0.053, 0.036, steel);
+      p.box([sign * 0.126, 0.123, z - 0.016], 0.037, 0.027, 0.014, INK);
+    }
     p.on(sign > 0 ? 'armL' : 'armR');
-    p.plate(
-      [
-        [-0.082, 0.094, 0.105, sign * 0.057, 0],
-        [0.016, 0.118, 0.124, sign * 0.042, 0],
-        [0.102, 0.063, 0.061, sign * 0.012, -0.005],
-      ],
-      leader ? IRON : steel
-    );
-    p.rod([sign * 0.121, -0.025, 0.09], [sign * 0.021, 0.013, 0.123], 0.012, leader ? SILVER : STEEL, 4);
+    p.shell([
+      [-.082, .091, .099, sign * .044],
+      [-.063, .108, .114, sign * .044],
+      [.012, .112, .119, sign * .035],
+      [.071, .084, .09, sign * .022],
+      [.096, .045, .051, sign * .01],
+    ], leader ? IRON : steel);
+    if (leader) {
+      p.shell([[-.069,.104,.111,sign*.044],[-.055,.112,.118,sign*.044]], LEAD);
+      p.rod([sign*.145,-.027,0], [sign*.155,-.027,0], .026, BRASS, 8);
+      p.rod([sign*.155,-.027,0], [sign*.16,-.027,0], .015, INK, 6);
+    } else {
+      p.rod([sign * .087, -.025, .11], [sign * .021, .013, .119], .008, STEEL, 4);
+    }
     p.forearm(sign > 0 ? 'L' : 'R');
     p.collar(0.21, 0.034, 0.066, IRON);
     p.collar(0.184, 0.017, 0.07, steel);
     p.on('chest');
   }
-  for (let i = 0; i < 3; i++) {
+  if (leader) {
+    // A single swept keel with folded wings, echoing the crest on the visor.
+    const edge = [...w.out.faceplate!.glow, 1];
+    p.plate([[-.076,.009,.009,0,.142],[.071,.067,.028,0,.167],[.165,.016,.012,0,.142]], IRON);
+    for (const s of signs) {
+      p.plate([[-.042,.006,.012,s*.028,.153],[.096,.068,.022,s*.077,.158],
+        [.163,.051,.018,s*.106,.129],[.196,.009,.008,s*.139,.102]], LEAD);
+      p.rod([s*.013,.051,.194], [s*.144,.162,.148], .015, INK, 5, MAT.metal, .01);
+      p.rod([s*.013,.052,.206], [s*.144,.163,.156], .004, edge, 5, MAT.glow, .002);
+      p.rod([s*.04,.011,.178], [s*.136,.098,.18], .007, IRON, 5, MAT.metal, .004);
+    }
+    p.plate([[-.015,.002,.003,0,.171],[.075,.019,.011,0,.198],[.131,.004,.006,0,.174]], BRASS);
+  } else for (let i = 0; i < 3; i++) {
     const y = 0.081 - i * 0.064;
     p.plate(
       [
@@ -152,7 +177,8 @@ function visor(w: Wardrobe, p: Forge) {
     p.on('chest');
     for (const s of signs) {
       p.rod([s * 0.124, 0.059, -0.104], [s * 0.202, 0.206, -0.18], 0.099, IRON, 7);
-      p.rod([s * 0.204, 0.16, -0.16], [s * 0.343, 0.212, -0.254], 0.071, steel, 6);
+      p.rod([s * .204, .16, -.16], [s * .313, .205, -.234], .062, INK, 8, MAT.metal, .038);
+      p.rod([s * .282, .192, -.213], [s * .299, .199, -.225], .049, LEAD, 8, MAT.metal, .046);
     }
   }
 }
