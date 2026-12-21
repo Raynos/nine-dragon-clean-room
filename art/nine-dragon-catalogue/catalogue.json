@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T02:55:45.703333+00:00",
+  "updated": "2026-12-21T02:56:55.048952+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -6808,10 +6808,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; first-pass authored prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/worker-flat",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-twin-swallows-teacups-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/worker-flat"
+      ]
     },
     {
       "id": "micro-apartments.rice-cooker",
@@ -6957,10 +6960,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; first-pass authored prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/worker-flat",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-ferry-kitchen-tiles-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/worker-flat"
+      ]
     },
     {
       "id": "micro-apartments.apartment-exterior-window-bay",
@@ -27635,6 +27641,33 @@
     }
   ],
   "packs": [
+    {
+      "name": "Blue Ferry kitchen tile backsplash V2",
+      "desc": "Actual worker-flat backsplash fit: 72 individually crowned ceramic tiles, original cobalt ferry illustration and 126 real 3.5mm joints near/mid; 13,760 other kitchen triangles retained. Native Blender verified 72 fronts, actual GLBs 23,061/4,332/14 tris, 2 draws, far baked normal. Native matched context; no game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-ferry-kitchen-tiles-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-blue-ferry-kitchen-tiles-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-blue-ferry-kitchen-tiles-v2-2.webp",
+        "previews/ultra-blue-ferry-kitchen-tiles-v2-3.webp",
+        "previews/ultra-blue-ferry-kitchen-tiles-v2-4.webp"
+      ]
+    },
+    {
+      "name": "Reed Ferry breakfast porcelain cups V2",
+      "desc": "Two real hollow cups with 3mm walls, 74mm wells, cobalt boat/reed wrap, fluted celadon and independently removable tea. Original 140mm pitch; native exact counter fit eliminates old 10mm hover with 0.06mm clearance, zero overlaps. 15,704/8,896/2,760 tris, three node draws.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-twin-swallows-teacups-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-twin-swallows-teacups-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-twin-swallows-teacups-v2-2.webp",
+        "previews/ultra-twin-swallows-teacups-v2-3.webp"
+      ]
+    },
     {
       "name": "Dragon Vein mineral runoff and damp residue V2",
       "desc": "One existing material target, three original metric transparent overlays: lime runoff, mineral/moss tide bloom, pipe oxide. 512px RGBA + ORM + normal + optional 16-bit height. Alpha edges zero; exact bound PNG payloads, opaque wall attribute/index bytes identical on vs off. Native GLES normal/roughness proof on dedicated test wall. One optional carrier, no new model GLB count.",
