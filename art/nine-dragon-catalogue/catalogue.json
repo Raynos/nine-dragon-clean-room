@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T08:16:07.275732+00:00",
+  "updated": "2026-12-21T08:19:24.013371+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -25634,10 +25634,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-quay-miniatures",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-three-rains-pagoda-v3",
       "preview": "previews/ultra-lantern-quay-tiered-rain-pagoda.webp",
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-quay-miniatures"
+      ]
     },
     {
       "id": "cc0-service-alley-wear.metal-trash-can",
@@ -28718,6 +28721,21 @@
     }
   ],
   "packs": [
+    {
+      "name": "Three Rains • tiered rain pagoda",
+      "desc": "Real open miniature galleries, independently liftable four-tenon glazed crown, actual fitted sleeves and unchanged original floor contacts, 141 native motion frames without tested collisions.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-three-rains-pagoda-v3",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-three-rains-pagoda-v3-1.webp",
+      "morePreviews": [
+        "previews/ultra-three-rains-pagoda-v3-2.webp",
+        "previews/ultra-three-rains-pagoda-v3-3.webp"
+      ]
+    },
     {
       "name": "Finch Ward • scenic enamel cabinet",
       "desc": "Actual hollow scenic access cabinet and opening leaf, six real open vents per tier, 229.9 mm native cavity, 78-degree optional door clip with 21 sampled collision-clear poses. No operational electrical design.",
