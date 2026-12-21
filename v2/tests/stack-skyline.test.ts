@@ -9,7 +9,7 @@ import { highStreet, liftHeight } from '../src/cityscape/high-street';
 import { platform } from '../src/cityscape/viaduct';
 import { PLATFORMS } from '../src/ground/stack-rail';
 import { KITE } from '../src/places/stack/kite';
-import { highPort, movePort } from '../src/cityscape/high-port';
+import { highPort, movePort, PORT_ROOFS } from '../src/cityscape/high-port';
 import { Geo } from '../src/look/geo';
 import { kiteVillage } from '../src/cityscape/kite-village';
 
@@ -40,6 +40,21 @@ it('keeps the workshops beyond the rail and the banners above the working yard',
         throw new Error(`unexpected obstacle at ${x}, ${y}, ${z}`);
     }
   }
+});
+
+it('seats every roof workshop, cistern and planter on an exposed part of a terrace', () => {
+  const skin = new Skin();
+  const check = (w: number, d: number, [x,y,z,angle = 0]: readonly number[]) => {
+    const side = Math.abs(angle) === Math.PI/2;
+    for (const a of [-1,0,1]) for (const b of [-1,0,1]) {
+      const u = x + a * (side ? d : w), v = z + b * (side ? w : d);
+      expect(skin.inside(u, y-.01, v), 'footing ' + [u,y,v]).toBe(true);
+      expect(skin.inside(u, y+.01, v), 'buried ' + [u,y,v]).toBe(false);
+    }
+  };
+  PORT_ROOFS.sunHouse.forEach(p => check(3.7,1.62,p));
+  PORT_ROOFS.cistern.forEach(p => check(1.15,1.15,p));
+  PORT_ROOFS.marketGarden.forEach(p => check(3.235,.57,p));
 });
 
 it('lands the lifted crate on both hatches with a clear traverse', () => {

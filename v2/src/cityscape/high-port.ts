@@ -211,24 +211,30 @@ function marketGarden(g: Geo, r: Rng, x: number, y: number, z: number, yaw: numb
   g.pop();
 }
 
+const west = -Math.PI / 2, north = Math.PI;
+export const PORT_ROOFS = {
+  sunHouse: [
+    [72, 320, -24, north], [57, 320, -12, north], [30, 315, -42.24, north],
+    [68, 350, -85, 0], [95, 350, -30, west], [17, 325, -39, -west],
+    [33, 300, 4.6, -west], [78, 310, -53.03, 0],
+  ],
+  cistern: [
+    [56.5,320,-65.5], [53.5,320,-3], [61,320,4], [79.5,320,-26],
+    [63,350,-88], [95,350,-38], [16,325,-32], [56.8,305,-47.56],
+  ],
+  marketGarden: [
+    [72,320,-29.4,north], [30,315,-49.4,north], [78,350,-80.61,0],
+    [81.56,320,-29.4,north], [64.39,320,-10,-west], [21.5,325,-44.4,north],
+  ],
+} as const;
+
 function rooftops(g: Geo, phone: boolean) {
-  const west = -Math.PI / 2, north = Math.PI;
   // Freestanding buildings sit on individual terrace faces. Leave the
   // north stair, the downwind ride and the shutter's view unobstructed.
   const r = rng(11348);
-  for (const [x, y, z, a] of [
-    [72, 320, -24, north], [57, 320, -12, north], [35, 315, -31.93, north],
-    [68, 350, -85, 0], [95, 350, -30, west], [17, 325, -39, -west],
-    [33, 300, 4.6, -west], [78, 310, -53.03, 0],
-  ]) sunHouse(g, r, x, y, z, a, phone);
-  for (const [x,y,z] of [
-    [56.5,320,-65.5], [53.5,320,-3], [61,320,4], [79.5,320,-26],
-    [63,350,-88], [95,350,-38], [16,325,-32], [56.8,305,-47.56],
-  ]) cistern(g,x,y,z,r,phone);
-  for (const [x,y,z,a] of [
-    [72,320,-29.4,north], [45,305,-14.4,north], [78,350,-80.61,0],
-    [81.56,320,-29.4,north], [64.39,320,-10,-west], [21.5,325,-44.4,north],
-  ]) marketGarden(g,r,x,y,z,a,phone);
+  for (const [x, y, z, a] of PORT_ROOFS.sunHouse) sunHouse(g, r, x, y, z, a, phone);
+  for (const [x,y,z] of PORT_ROOFS.cistern) cistern(g,x,y,z,r,phone);
+  for (const [x,y,z,a] of PORT_ROOFS.marketGarden) marketGarden(g,r,x,y,z,a,phone);
 }
 
 export function highPort(material: THREE.Material, phone: boolean) {

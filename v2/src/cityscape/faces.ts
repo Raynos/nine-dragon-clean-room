@@ -138,6 +138,32 @@ export class Skin {
     fill(-110, -90, 50, 60, 340, 380);
     fill(-110, -95, 50, 60, 380, 440);
     fill(-110, -100, 50, 60, 440, 460);
+    // Keep the hill under Dyer's Walk. These continuous cores fit behind
+    // Clock Yard, outside the east roof run and at the back of the platform.
+    // The returns above them stop short of Siu's sightline down to the bend.
+    fill(20,35,-50,-40,210,315);
+    fill(20,25,-50,-40,315,325);
+    fill(15,20,-50,-40,265,325);
+    fill(15,35,-40,-35,275,315);
+    fill(15,25,-40,-35,315,325);
+    fill(15,25,-35,-30,280,325);
+    fill(70,80,-20,-10,205,320);
+    fill(70,80,-25,-20,275,320);
+    fill(70,80,-30,-25,290,320);
+    fill(65,70,-30,-5,295,320);
+    fill(60,65,-20,5,300,320);
+    fill(55,60,-20,5,305,320);
+    fill(50,55,-20,5,310,320);
+
+    // The train enters the station below the tank house. The block steps
+    // across the track from the back wall, keeping both platforms open.
+    fill(20,30,20,25,185,300);
+    fill(20,30,15,20,270,300);
+    fill(20,35,10,15,275,300);
+    fill(20,40,5,10,280,300);
+    fill(25,45,0,5,285,300);
+    fill(40,45,5,10,285,305);
+    fill(40,50,-5,0,290,305);
     this.seat();
   }
 
