@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T07:26:57.059074+00:00",
+  "updated": "2026-12-21T07:32:26.989180+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -20894,10 +20894,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-market-food",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-heart-napa-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-market-food"
+      ]
     },
     {
       "id": "ultra-market-food.hero-bok-choy",
@@ -20912,10 +20915,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-market-food",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-spoon-bok-choy-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-market-food"
+      ]
     },
     {
       "id": "ultra-market-food.orchard-apples-in-woven-basket",
@@ -21833,10 +21839,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-threshold-hardware",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-juniper-guardian-knocker-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-threshold-hardware"
+      ]
     },
     {
       "id": "ultra-threshold-hardware.kowloon-lane-plaque",
@@ -21961,10 +21970,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ornament-workshop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-seven-tides-carp-plaque-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ornament-workshop"
+      ]
     },
     {
       "id": "ultra-ornament-workshop.lotus-fanlight",
@@ -27625,10 +27637,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hallway-memory",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-firefly-reed-lamp-v3",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hallway-memory"
+      ]
     },
     {
       "id": "ultra-hallway-memory.lotus-tide-catchall",
@@ -27645,10 +27660,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hallway-memory",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-lotus-tide-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hallway-memory"
+      ]
     },
     {
       "id": "ultra-hallway-memory.mountain-and-plum-vases",
@@ -28490,6 +28508,96 @@
     }
   ],
   "packs": [
+    {
+      "name": "Jade Spoon • bok choy",
+      "desc": "Rebuilt stalk and leaf volumes, three independent validated exports, matched real native rendering and deterministic source.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-spoon-bok-choy-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-jade-spoon-bok-choy-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-jade-spoon-bok-choy-v2-2.webp",
+        "previews/ultra-jade-spoon-bok-choy-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Seven Tides • carved carp plaque",
+      "desc": "Curved ceramic relief with 69 physically carved scale strikes and cut fin rays; donor frame and wall contact preserved. Actual untextured native proof.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-seven-tides-carp-plaque-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-seven-tides-carp-plaque-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-seven-tides-carp-plaque-v2-2.webp",
+        "previews/ultra-seven-tides-carp-plaque-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Kingfisher Kiln • lotus tide catchall",
+      "desc": "Actual recessed eight-lobed glazed basin with gold rim, original brush painting and three clay feet. Three native reimports, exact near contact.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-lotus-tide-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-kingfisher-lotus-tide-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-kingfisher-lotus-tide-v2-2.webp",
+        "previews/ultra-kingfisher-lotus-tide-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Firefly Reed • ginkgo silk lamp",
+      "desc": "Actual native on/off mesh scenes with cut-ink silk emission, optional warm spot and moving jade bead chain. 144 motion samples with zero intersections.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-firefly-reed-lamp-v3",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-firefly-reed-lamp-v3-1.webp",
+      "morePreviews": [
+        "previews/ultra-firefly-reed-lamp-v3-2.webp",
+        "previews/ultra-firefly-reed-lamp-v3-3.webp"
+      ]
+    },
+    {
+      "name": "Jade Heart • napa cabbage",
+      "desc": "Closed double-skinned leaves, native pinholes, separate lettuce veining and matched market counter proof. Exact stock anchors.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-heart-napa-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-jade-heart-napa-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-jade-heart-napa-v2-2.webp",
+        "previews/ultra-jade-heart-napa-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Juniper Guardian • plum-and-jade knocker",
+      "desc": "Sculpted original relief hardware with independent ring pivot, matched placement, actual open and solid ray checks.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-juniper-guardian-knocker-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-juniper-guardian-knocker-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-juniper-guardian-knocker-v2-2.webp",
+        "previews/ultra-juniper-guardian-knocker-v2-3.webp"
+      ]
+    },
     {
       "name": "Mistgate Atelier • cloud window keepsake",
       "desc": "True four-depth miniature with projecting pine, carved bridge, ferry, rosewood rebate and pierced scrollwork. Native depth and aperture probes, exact original near bounds.",
