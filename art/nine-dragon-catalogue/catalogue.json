@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T02:27:10.180686+00:00",
+  "updated": "2026-12-21T02:29:20.639296+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -7932,10 +7932,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-courtyard-sundries",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-lane-tarp-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-courtyard-sundries"
+      ]
     },
     {
       "id": "street-clutter.plastic-stool",
@@ -7948,10 +7951,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-seating-and-rain",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-persimmon-yard-stool-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-seating-and-rain"
+      ]
     },
     {
       "id": "street-clutter.folding-street-chair",
@@ -8218,10 +8224,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ward-notes-lunch-counter",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moonbridge-takeaway-bowl-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ward-notes-lunch-counter"
+      ]
     },
     {
       "id": "street-clutter.glass-bottle",
@@ -27518,6 +27527,40 @@
     }
   ],
   "packs": [
+    {
+      "name": "Moonbridge dumpling takeaway bowl V2",
+      "desc": "Actual open paper bowl with rolled rim and original illustrated roofed bridge wrap. 75.8mm measured rim-to-floor depth, complete native sidewalls. 6,140/1,564/544 tris, one draw.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moonbridge-takeaway-bowl-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-moonbridge-takeaway-bowl-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Persimmon Yard molded plastic stool V2",
+      "desc": "Original 0.41773m crown, bounding planes within 0.4mm. Genuine carry slot, four open skirt arches, integral ribs. Near/mid/far 22,122/7,546/1,120 tris and ONE draw. Native visual cloth-free comparison.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-persimmon-yard-stool-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-persimmon-yard-stool-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-persimmon-yard-stool-v2-2.webp"
+      ]
+    },
+    {
+      "name": "Lantern Lane unfurling market rain fly V2",
+      "desc": "Exact Courtyard Sundries tarp donor. Actual skinned 3.4s unfurl from 0.40m roll to 2.56m, fixed front. 43 sampled poses, zero non-neighbor intersections and six true eyelet controls. Far rigid snapshot, one draw each tier.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-lane-tarp-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-lantern-lane-tarp-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-lantern-lane-tarp-v2-2.webp"
+      ]
+    },
     {
       "name": "Rain Quay delivery parcel rack V2",
       "desc": "Original Dragon Gate shelving with seven distinct cargos and braced open-slatted rack. Four feet, 16 edges, 78 shelf-height samples exactly match native original; 36 real slat openings and 15 receiving-bay rays. 23,968/10,488/3,164 tris; optional empty variant from source. Original square context.",
