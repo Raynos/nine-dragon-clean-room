@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T08:37:50.519906+00:00",
+  "updated": "2026-12-21T08:44:31.965759+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -22315,10 +22315,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-print-bench",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moongate-stationery-packet-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-print-bench"
+      ]
     },
     {
       "id": "ultra-old-street-print-bench.stab-bound-pattern-manual",
@@ -22335,10 +22338,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-print-bench",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-reed-printer-manual-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-print-bench"
+      ]
     },
     {
       "id": "ultra-municipal-light-works.kowloon-flute",
@@ -22355,10 +22361,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-municipal-light-works",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-moth-fluted-pendant-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-municipal-light-works"
+      ]
     },
     {
       "id": "ultra-municipal-light-works.dai-pai-enamel",
@@ -22395,10 +22404,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-municipal-light-works",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-vesper-twin-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-municipal-light-works"
+      ]
     },
     {
       "id": "ultra-municipal-light-works.landing-prism",
@@ -22435,10 +22447,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-municipal-light-works",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-gilt-nib-ledger-lamp-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-municipal-light-works"
+      ]
     },
     {
       "id": "ultra-dawn-shift.enamel-yard-pump",
@@ -24468,10 +24483,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloudstep-roof-exchange",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bronze-swift-bell-v3",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloudstep-roof-exchange"
+      ]
     },
     {
       "id": "ultra-cloudstep-roof-exchange.draped-freight",
@@ -28826,6 +28844,96 @@
     }
   ],
   "packs": [
+    {
+      "name": "Pearl Moth • fluted opal pendant",
+      "desc": "Pressed double-wall glass with real 24/20/8 flutes, thin relief moths, pierced fitter openings and solid controls, separate native off/glow variants. Original mounting and all tier bounds exact.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-moth-fluted-pendant-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pearl-moth-fluted-pendant-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pearl-moth-fluted-pendant-v2-2.webp",
+        "previews/ultra-pearl-moth-fluted-pendant-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Bronze Swift • counter bell and receipts",
+      "desc": "Six native components; original seat heights, clearly raised swift wings, hollow dome and collar, verified 10mm plunger and 60mm voucher lift. Three geometry tiers and true aperture/pose proofs.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bronze-swift-bell-v3",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-bronze-swift-bell-v3-1.webp",
+      "morePreviews": [
+        "previews/ultra-bronze-swift-bell-v3-2.webp",
+        "previews/ultra-bronze-swift-bell-v3-3.webp"
+      ]
+    },
+    {
+      "name": "Gilt Nib • brass ledger lamp",
+      "desc": "True 71–73mm inside bell, ornamental flared reflector, retained stays and original neutral bounding faces within .33mm across tiers. Three draws; static scenic attachment, not electrical engineering.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-gilt-nib-ledger-lamp-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-gilt-nib-ledger-lamp-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-gilt-nib-ledger-lamp-v2-2.webp",
+        "previews/ultra-gilt-nib-ledger-lamp-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Blue Vesper • paired municipal luminaire",
+      "desc": "Separate frosted emission materials, true 42.68mm gap between tubes, dished reflector beds, ceramic seats and two through mounting slots. Original ceiling envelope. Scenic only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-vesper-twin-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-blue-vesper-twin-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-blue-vesper-twin-v2-2.webp",
+        "previews/ultra-blue-vesper-twin-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Reed Printer IV • stitched pattern manual",
+      "desc": "Five actual drilled through-stations, 12 paper sections, original bilingual illustrated ink plates and visible binding thread. Original bounds, 245 aperture and 40 solid-control probes per tier; 3 reproducible GLBs.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-reed-printer-manual-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-reed-printer-manual-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-reed-printer-manual-v2-2.webp",
+        "previews/ultra-reed-printer-manual-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Moon Gate Letterpress • stationery packet",
+      "desc": "Three envelopes and nine folded enclosures, recessed native wax impression and real silk, matching original footprint. 48,476/19,476/7,100 triangles, three reproducible GLBs, six draws each.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moongate-stationery-packet-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-moongate-stationery-packet-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-moongate-stationery-packet-v2-2.webp",
+        "previews/ultra-moongate-stationery-packet-v2-3.webp"
+      ]
+    },
     {
       "name": "Tern House • harbour account ledgers",
       "desc": "Three separately movable, original bilingual illustrated bindings with deckled gatherings, convex titled spines and physical case joints. 34/24/13 actual bound section counts; original stack bounds preserved.",
