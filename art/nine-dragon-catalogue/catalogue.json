@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T02:33:13.056117+00:00",
+  "updated": "2026-12-21T02:36:58.802232+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -7868,10 +7868,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/street-clutter",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rook-quay-freight-crate",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/street-clutter"
+      ]
     },
     {
       "id": "street-clutter.plastic-produce-bin",
@@ -7998,10 +8001,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-seating-and-rain",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-stand-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-seating-and-rain"
+      ]
     },
     {
       "id": "street-clutter.folded-parasol",
@@ -8198,10 +8204,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ward-notes-lunch-counter",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-clutter-pastewall-flyers-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ward-notes-lunch-counter"
+      ]
     },
     {
       "id": "street-clutter.metal-food-tray",
@@ -13000,10 +13009,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target; first pass, not approved final art",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/bookshop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-passing-waters-open-almanac-v2",
       "preview": null,
-      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes."
+      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/bookshop"
+      ]
     },
     {
       "id": "bookshop.mechanical-checkout-register",
@@ -27542,6 +27554,57 @@
     }
   ],
   "packs": [
+    {
+      "name": "Rook Quay porcelain freight chest",
+      "desc": "New reusable crate for existing catalogue target, compatible with exact original CL02 trolley, not an old crate replacement. Sea-green stiles, shaped carrying grips and lift-off lid; 14,128/4,552/1,408 tris four draws, 34 poses checked per tier.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rook-quay-freight-crate",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-rook-quay-freight-crate-1.webp",
+      "morePreviews": [
+        "previews/ultra-rook-quay-freight-crate-2.webp",
+        "previews/ultra-rook-quay-freight-crate-3.webp"
+      ]
+    },
+    {
+      "name": "Night Ferries street poster and flyer cluster V2",
+      "desc": "Original painted typography and torn paper layers. Actual native near/mid silhouettes 99.2%/98.8% overlap with embedded two-triangle masked far quad.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-clutter-pastewall-flyers-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-clutter-pastewall-flyers-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-clutter-pastewall-flyers-v2-2.webp"
+      ]
+    },
+    {
+      "name": "Passing Waters curved almanac and animated leaf V2",
+      "desc": "Actual open book with 1.48s leaf turn, 4,966/1,332/356 tris. Blender playback and 89 samples verify each LOD; far retains at least 95.1% arc length. No gameplay hook.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-passing-waters-open-almanac-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-passing-waters-open-almanac-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-passing-waters-open-almanac-v2-2.webp",
+        "previews/ultra-passing-waters-open-almanac-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Kingfisher Court umbrella stand V2",
+      "desc": "True 12 apertures, 8 drain holes and 4 plinth exits; 25,404/13,180/3,256 tris, one draw per LOD. Native geometry and original projection mounts checked.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-stand-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-kingfisher-stand-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-kingfisher-stand-v2-2.webp",
+        "previews/ultra-kingfisher-stand-v2-3.webp"
+      ]
+    },
     {
       "name": "Twin River fish-yard decorative pump manifold V2",
       "desc": "Exact original aquarium scene, original eight skid and nine backplate samples. Real open mounts and decorative fan slots. 16,820/9,292/3,758 tris, 8/3/3 material batches, three verified native LODs. Decorative art, no real pump engineering.",
