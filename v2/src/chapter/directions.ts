@@ -7,7 +7,7 @@ import { DISTRICTS, ORDER, SQUARE_Y, floorNear, type District } from '../ground/
 import { vec } from '../ground/city';
 import { PLATFORMS } from '../ground/stack-rail';
 import { CHALLENGES } from './challenges';
-import { districtAt, lockReason, type ConnectionDoor } from './connections';
+import { districtAt, type ConnectionDoor } from './connections';
 import { RECEIVERS } from './receiver';
 import { VENDORS, districtShops } from './vendors';
 import type { ContractTarget } from './contracts';
@@ -145,8 +145,6 @@ export class Directions {
     const h = hero.pos;
     if (rides.carrying?.spec.kind === 'rail') return {target: null, reason: 'Step off the train to continue the contract.'};
     if (!connections || this.aboard || !hero.grounded) return {target: null, reason: 'Step onto solid ground to continue the contract.'};
-    const district = districtAt(job.at) ?? job.contract.district;
-    if (district !== 'square' && !connections.isOpen(district)) return {target: null, reason: lockReason(district)};
     const gates = connections.closed;
     const key = [job.contract.id, job.phase, job.text, ...gates.map(gate => gate.id)].join('/');
     const old = this.workPlan?.key === key ? this.workPlan : null;

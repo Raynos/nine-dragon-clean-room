@@ -217,7 +217,7 @@ describe('work boards', () => {
     expect(restored.game.directions.work?.contract.id).toBe('square-recover');
   });
 
-  it('withholds the walking route if the work district closes while its job remains selected', async () => {
+  it('keeps directions to accepted work when train service closes', async () => {
     const w = await unlocked('station'), { game } = w;
     use(w, 'Read the work board');
     expect(jobs(w).accept('station-recover')).toBe(true);
@@ -225,9 +225,9 @@ describe('work boards', () => {
     expect(game.directions.target()).not.toBeNull();
     game.connections!.sync([]);
     expect(jobs(w).tracked).toBe(true);
-    expect(game.directions.workReason).toContain('station');
-    expect(game.directions.target()).toBeNull();
-    expect(game.directions.route()).toBeNull();
+    expect(game.directions.workReason).toBeNull();
+    expect(game.directions.target()).not.toBeNull();
+    expect(game.directions.route()).not.toBeNull();
   });
 
   it('reports a fully cleared Underdeck camp, and can hunt a fresh Toll Collector after an earlier kill', async () => {
