@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T06:28:03.777239+00:00",
+  "updated": "2026-12-21T06:31:56.550363+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -20211,10 +20211,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material",
-      "scope": "Standalone source candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/bathhouse-materials",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-porcelain-celadon-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/bathhouse-materials"
+      ]
     },
     {
       "id": "bathhouse-materials.jade-bath-tile-pbr",
@@ -20409,10 +20412,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-kiosk-hero",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-echo-seven-ticket-kiosk-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-kiosk-hero"
+      ]
     },
     {
       "id": "ghost-kiosk-hero.cream-sloped-screen-terminal-hero",
@@ -20426,10 +20432,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-kiosk-hero",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-saffron-line-terminal-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-kiosk-hero"
+      ]
     },
     {
       "id": "ultra-textile-materials.garnet-zari-figured-brocade",
@@ -24724,10 +24733,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-upper-walk-furniture",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-vermillion-cloud-console-v3",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-upper-walk-furniture"
+      ]
     },
     {
       "id": "cc0-upper-walk-furniture.chinese-sofa",
@@ -28310,6 +28322,66 @@
     }
   ],
   "packs": [
+    {
+      "name": "Vermilion Cloud • Chinese console table",
+      "desc": "Credited Poly Haven CC0 cabinetmaker base by Kirill Sannikov; removable shell-inlaid lacquer writing surface, fitted felt soles and independently animated lift bows. Original scale, native support plane and motion sweeps verified.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-vermillion-cloud-console-v3",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-vermillion-cloud-console-v3-1.webp",
+      "morePreviews": [
+        "previews/ultra-vermillion-cloud-console-v3-2.webp",
+        "previews/ultra-vermillion-cloud-console-v3-3.webp"
+      ]
+    },
+    {
+      "name": "Echo Seven • teal ticket kiosk",
+      "desc": "Native retro ticket kiosk with curved CRT and original bilingual route artwork, ticket throat, actual louver apertures. Exact donor footprint and placement.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-echo-seven-ticket-kiosk-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-echo-seven-ticket-kiosk-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-echo-seven-ticket-kiosk-v2-2.webp",
+        "previews/ultra-echo-seven-ticket-kiosk-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Saffron Line • cream terminal",
+      "desc": "Vintage terminal with recessed curved display, actual grille perforations and return openings. Native placement and adjacent original kiosk separation verified.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-saffron-line-terminal-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-saffron-line-terminal-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-saffron-line-terminal-v2-2.webp",
+        "previews/ultra-saffron-line-terminal-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Rain Porcelain • celadon enamel PBR",
+      "desc": "One native enamel material with per-pixel clearcoat, localized aged finish and three texture carrier LODs. Exact 3,976 receiver triangles, 20,030 neighbors and original dimensions preserved.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-porcelain-celadon-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 3,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-rain-porcelain-celadon-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rain-porcelain-celadon-v2-2.webp",
+        "previews/ultra-rain-porcelain-celadon-v2-3.webp"
+      ]
+    },
     {
       "name": "Sea Glass • bathroom mirror and shelf",
       "desc": "Glazed mirror, dish and dispenser; 9/9 static shelf/basin LOD pairings clear. True open tray apertures, rather than painted-on holes. Reflective rendering depends on engine.",
