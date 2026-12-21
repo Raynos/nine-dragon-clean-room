@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T04:20:18.211166+00:00",
+  "updated": "2026-12-21T04:22:24.871927+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -8663,10 +8663,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "audit related native kit; remaster or extend; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/noodle-stall",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-current-noodle-bowl-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/noodle-stall"
+      ]
     },
     {
       "id": "markets-food.chopsticks-set",
@@ -8812,10 +8815,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-steam-alley-food",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-bell-steamer-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-steam-alley-food"
+      ]
     },
     {
       "id": "markets-food.dumpling-tray",
@@ -9158,10 +9164,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-kitchen",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-reed-prep-counter-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-kitchen"
+      ]
     },
     {
       "id": "markets-food.plate-stack",
@@ -9327,10 +9336,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-market-workshop-canonical",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ginkgo-ticking-bag-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-market-workshop-canonical"
+      ]
     },
     {
       "id": "markets-food.market-stall-shelf",
@@ -27734,6 +27746,58 @@
     }
   ],
   "packs": [
+    {
+      "name": "Pearl Reed food prep counter V2",
+      "desc": "Four-sided flared joinery, original kingfisher backsplash tiles, end-grain block, radish and cut slices, stitched indigo drape and slatted crate. 32670/19352/6800 triangles 10 draws; feet, board seats, ribs, slats, open gaps and rail ends checked each tier against original native donor.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-reed-prep-counter-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-pearl-reed-prep-counter-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pearl-reed-prep-counter-v2-2.webp",
+        "previews/ultra-pearl-reed-prep-counter-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Blue Current noodle serving bowl V2",
+      "desc": "238mm true curved bowl, original cobalt glaze, curved wheat strands, layered marbled pork, eggs and actual sliced scallion rings. Selected 4862 exact first-bowl donor triangles, 60310 retained, zero foot offset and ≤8.36mm crest delta. 46510/12628/4744 triangles, 10 draws, direct GLB raster and 9 top rays each tier. Static stylized art, no gameplay test.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-current-noodle-bowl-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-blue-current-noodle-bowl-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-blue-current-noodle-bowl-v2-2.webp",
+        "previews/ultra-blue-current-noodle-bowl-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Ginkgo Threadhouse cloth produce bag V2",
+      "desc": "Mesh-made indigo resist pattern, shaped lined opening, persimmon stitch repair, two fitted drawcord loops. Exact near donor bounds; 30386/14722/6842 triangles two draws. 33/35 floor probes open through mouth (two correct cloth lip hits), 16/16 inner wall controls. Native Blender import and deterministic.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ginkgo-ticking-bag-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-ginkgo-ticking-bag-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-ginkgo-ticking-bag-v2-2.webp",
+        "previews/ultra-ginkgo-ticking-bag-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Morning Bell bamboo steamer stack V2",
+      "desc": "Three named steamer tiers, chevron woven lid, open cane handle, detachable rest. Exact Steam Alley donor 42994 triangles, 1.02mm envelope delta; 72 nesting checks per tier zero sampled gap, real perforations. 52356/25700/11624 triangles, five draws; verified three source rebuilds.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-bell-steamer-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-morning-bell-steamer-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-morning-bell-steamer-v2-2.webp",
+        "previews/ultra-morning-bell-steamer-v2-3.webp"
+      ]
+    },
     {
       "name": "Heron Moon ceramic water pitcher V2",
       "desc": "Original wraparound willow marsh with two egret poses and oxide sun, subtly fluted thrown body, pulled pouring lip, true interior, graspable loop. 24384/9716/3952 tris five draws. 10 grasp and 9 inside-floor native probes per tier, max 1.01mm donor envelope delta.",
