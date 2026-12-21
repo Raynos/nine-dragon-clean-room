@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T06:53:57.414490+00:00",
+  "updated": "2026-12-21T06:58:47.989695+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -20171,10 +20171,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-shopfronts",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-prawn-moon-noodle-hatch-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-shopfronts"
+      ]
     },
     {
       "id": "ultra-shopfronts.yu-wah-residential-service-bay",
@@ -20190,10 +20193,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-shopfronts",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-yu-wah-mail-court-v3",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-shopfronts"
+      ]
     },
     {
       "id": "bathhouse-materials.capillary-concrete-pbr",
@@ -20745,10 +20751,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-terrace-botanica",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-green-eaves-ivy-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-terrace-botanica"
+      ]
     },
     {
       "id": "ultra-terrace-botanica.jade-aspidistra-ceramic-pot",
@@ -20764,10 +20773,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-terrace-botanica",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-riverglass-jade-aspidistra-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-terrace-botanica"
+      ]
     },
     {
       "id": "ultra-terrace-botanica.courtyard-bamboo-clump",
@@ -28397,6 +28409,68 @@
     }
   ],
   "packs": [
+    {
+      "name": "Green Eaves • hanging ivy remaster",
+      "desc": "Nine original eaves stems preserved; 144 individually shaped near leaf blades, physical lobed edge and vein ribs, original procedural maps and two draws. All three native visual envelopes fit the original.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-green-eaves-ivy-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-green-eaves-ivy-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-green-eaves-ivy-v2-2.webp",
+        "previews/ultra-green-eaves-ivy-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Riverglass • jade aspidistra ceramic pot",
+      "desc": "Native shaped 38/29/19 leaves, cast glazed rim, drainage bore and recess, original standing envelope within 1.4 mm. Standalone potted plant remaster.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-riverglass-jade-aspidistra-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-riverglass-jade-aspidistra-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-riverglass-jade-aspidistra-v2-2.webp",
+        "previews/ultra-riverglass-jade-aspidistra-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Yu Wah Mail Court • residential service bay",
+      "desc": "Twelve pigeonholes, ribbed-glass independently animated casements, glazed dado and zinc canopy. Exact original approach and door clearance, 78 native sweep samples.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-yu-wah-mail-court-v3",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-yu-wah-mail-court-v3-1.webp",
+      "morePreviews": [
+        "previews/ultra-yu-wah-mail-court-v3-2.webp",
+        "previews/ultra-yu-wah-mail-court-v3-3.webp",
+        "previews/ultra-yu-wah-mail-court-v3-4.webp"
+      ]
+    },
+    {
+      "name": "Prawn Moon • Shing Kee noodle hatch",
+      "desc": "Authentic tiled noodle hatch and real serving bowls, linen, raised lettering, five-mm glazing. Exact original footprint and opening rays preserved.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-prawn-moon-noodle-hatch-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-prawn-moon-noodle-hatch-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-prawn-moon-noodle-hatch-v2-2.webp",
+        "previews/ultra-prawn-moon-noodle-hatch-v2-3.webp",
+        "previews/ultra-prawn-moon-noodle-hatch-v2-4.webp"
+      ]
+    },
     {
       "name": "Wing Kee • provision row",
       "desc": "Original four-bay placement and footprint retained; actual raised gold Traditional Chinese strokes, scalloped canvas awning, six stocked bins and scale. One material draw per tier, native openings and awning checked.",
