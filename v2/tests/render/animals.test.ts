@@ -3,7 +3,7 @@ import { expect, it } from 'vitest';
 import { CatCoat } from '../../src/town/animals/coat';
 import { gap, path, paving, type Street } from '../../src/town/animals/footing';
 import { HOMES } from '../../src/town/animals/homes';
-import { StreetCat } from '../../src/town/animals/prowl';
+import { StreetCat, crossesDrip } from '../../src/town/animals/prowl';
 import { CatRig, LINK } from '../../src/town/animals/rig';
 
 const zero = { x: 0, y: 0, z: 0 },
@@ -111,4 +111,21 @@ it.each([false, true])('keeps every hock and pad attached through the stride (sm
       expect(rig.bones[l.paw].position.y).toBeGreaterThanOrEqual(0.019);
     }
   }
+});
+
+it('walks round the running gutter and keeps the escape route if the dry path is blocked', () => {
+  const a=HOMES[0], across={...a,x:a.x+1.08}, dry={...a,x:a.x-2.06};
+  const road:Street={...floor,cast:(_x,y,_z,_a,_b,_c,far)=> y>=a.y && y-a.y<=far ? {t:y-a.y,ny:1}:null};
+  expect(crossesDrip(a,across,1)).toBe(true);
+  expect(crossesDrip(a,dry,1)).toBe(false);
+  expect(crossesDrip(a,across,0)).toBe(false);
+  expect(crossesDrip({...a,y:253},{...across,y:253},1)).toBe(false);
+  const walk=(rain:number,free:boolean) => {
+    const cat=new StreetCat(a,free?[a,across,dry]:[a,across],road);
+    for(let i=0;i<280;i++) cat.tick(1/60,away,zero,[],[],rain);
+    return cat.pos.x;
+  };
+  expect(walk(0,true)).toBeGreaterThan(a.x);
+  expect(walk(1,true)).toBeLessThan(a.x);
+  expect(walk(1,false)).toBeGreaterThan(a.x);
 });

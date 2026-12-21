@@ -29,6 +29,8 @@ export const PIGEON_ARCADE = {
   piers: [-35.73, -21.26], depth: .64, span: 2.74,
 } as const;
 /** Centre of the blue towel in the third window above the road. */
+// Shared by the physical strainer, droplets, wet paving and street animals.
+export const OUTLET = { x: -100.27, z: -30.6, y: 2.491, floor: .03, run: 1.428 } as const;
 export const BLUE_TOWEL = { x: -91.74, y: 9.57, z: -31.55 } as const;
 export const STREET_DOORS = [
   { id: 's4', x0: -86, x1: -80, z: STREET.left },

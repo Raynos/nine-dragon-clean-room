@@ -18,6 +18,7 @@ export class AlleyCats {
   readonly mesh: SkinnedMesh;
   private readonly local = new Map<Home, StreetCat | null>();
   current: StreetCat | null = null;
+  rain = 0;
 
   constructor(
     private readonly city: Street,
@@ -74,7 +75,7 @@ export class AlleyCats {
     const c = (this.current = this.local.get(h) ?? null);
     if (!c) return null;
     // Substep a thin phone frame so a footfall never strides over the takeoff.
-    for (let rest = Math.min(dt, 0.1); rest > 1e-5; rest -= 1 / 60) c.tick(Math.min(rest, 1 / 60), hero, vel, danger, people);
+    for (let rest = Math.min(dt, 0.1); rest > 1e-5; rest -= 1 / 60) c.tick(Math.min(rest, 1 / 60), hero, vel, danger, people, this.rain);
     // Keep moving when behind us, so a quick turn finds the animal midway
     // through the same stride. Only skin, recolour and draw it inside the lens.
     if (near(c.pos, eye) < 0.45 || !this.inSight(c.pos)) return null;

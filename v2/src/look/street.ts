@@ -13,12 +13,14 @@ import { streetSteel } from './street-steel';
 import { streetFronts } from './street-fronts';
 import { streetShop } from './street-shops';
 import { playback } from './signal-shop';
+import type { Vec } from '../core/hook';
+import { streetWind, type ClothSection } from './street-wind';
 import { deliveryGate } from './loading-gate';
 
 export interface StreetScene {
   group: THREE.Group;
   bounds: THREE.Box3;
-  update(time: number): void;
+  update(time: number, eye: Vec): void;
 }
 
 export function dressStreet(look: Look, chunk: KitChunk, y: number): StreetScene {
@@ -49,16 +51,23 @@ export function dressStreet(look: Look, chunk: KitChunk, y: number): StreetScene
   streetReturns(detail,look,chunk,y);
   streetFronts(look, chunk, g, detail, cloth, y);
   streetCases(look, chunk, detail, y);
-  for (const shop of COVERED_ROAD.shops) streetShop(look, chunk, {
-    ...shop, kitchen: shop.id === 'noodles', teaService: shop.id === 'tea',
-    counterX: (shop.counter.x - shop.x) * shop.out, counterZ: (shop.counter.z - shop.wall) * shop.out,
-  }, y, detail, cloth);
+  const sections: ClothSection[] = [{end:cloth.vertexCount}];
+  for (const shop of COVERED_ROAD.shops) {
+    streetShop(look, chunk, {
+      ...shop, kitchen: shop.id === 'noodles', teaService: shop.id === 'tea',
+      counterX: (shop.counter.x - shop.x) * shop.out, counterZ: (shop.counter.z - shop.wall) * shop.out,
+    }, y, detail, cloth);
+    sections.push({end:cloth.vertexCount,shop});
+  }
   const run = freight(look, chunk, g, detail, y, group), tape = playback(look,group);
-  const update = (t:number) => {run(t);tape(t);};
-  update(0);
+  let wind: ReturnType<typeof streetWind> | undefined;
+  const update = (t:number,eye:Vec) => {run(t);tape(t);wind?.(t,eye);};
+  run(0); tape(0);
   chunk.addGeo(g, floors);
   chunk.addGeo(detail, floors, 0.32, [1, 1, 1], 'kit', true);
-  chunk.addGeo(cloth, floors, 0.15, [1, 1, 1], 'kit', 'veil');
+  chunk.addGeo(cloth, floors, 0.15, [1, 1, 1], 'kit', 'veil', (p,i) => {
+    wind=streetWind(p,i,sections,y,look.tier.name==='phone');
+  });
   return { group, bounds, update };
 }
 

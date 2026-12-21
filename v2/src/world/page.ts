@@ -336,6 +336,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     stream.tick(hero.pos, hero.vel);
     if (stream.holds(hero.pos, hero.vel) || cover.up) { rides.still(); phys.step(); return; }
     if (showers && autoRain) showers.amount.value = sound.wet = rainfall(play?.game.time ?? time);
+    if (town?.view.cats && showers) town.view.cats.rain = showers.amount.value;
     if (play) { play.tick(); town?.tick(street(play.game, hero)); turn.now += play.game.turned; if (Math.hypot(hero.pos.x - was.x, hero.pos.y - was.y, hero.pos.z - was.z) > 3) Object.assign(was, hero.pos); return; }
     hero.tick(input, cam);
     turn.now += rides.tick(hero);

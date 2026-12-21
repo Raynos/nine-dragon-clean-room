@@ -6,7 +6,8 @@ import type { Vec } from '../core/hook';
 import { SQUARE_Y } from '../ground/atlas';
 import { Fn, abs, clamp, dot, float, length, max, mix, smoothstep, uniform, vec2, vec4 } from './tsl';
 
-export const OUTLET = { x: -100.27, z: -30.6, y: 2.491, floor: .03, run: 1.428 } as const;
+import { OUTLET } from './street-plan';
+export { OUTLET };
 export const FALL = Math.sqrt(2 * (OUTLET.y - OUTLET.floor) / 9.81);
 export const BEAT = FALL / 2;
 const LIFE = .49;

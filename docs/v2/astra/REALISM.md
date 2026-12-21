@@ -26,6 +26,19 @@ These are fixed in-game comparisons with a dry street setting, a desktop WebGPU 
 
 The art branch also supplies a fringed green heron towel. Keep that one for a different home. The blue-striped laundry is a spoken clue. Changing its identity to use a more intricate model would weaken the scene.
 
+## A gust from the laundry
+
+| At rest | In the gust |
+|---|---|
+| ![The blue towel hanging from two pegs](photos/foundry/gust-before.jpg) | ![The lower edge lifts away from the window](photos/foundry/gust-after.jpg) |
+| [Fold](photos/foundry/gust-1-before.jpg) · [Stair](photos/foundry/gust-2-before.jpg) · [Phone](photos/foundry/gust-before-phone.jpg) | [Fold](photos/foundry/gust-1-after.jpg) · [Stair](photos/foundry/gust-2-after.jpg) · [Phone](photos/foundry/gust-after-phone.jpg) |
+
+Watch the hanging edge above the laundry, then look up to the left of the white towel. A gust reaches the blue stripes about 1.6 seconds later. The pegs, poles and roof stay put. The [cloth update](../../../v2/src/look/street-wind.ts) moves the loose ends within their existing draw, then stops updating the buffer in the lull. Free play keeps the camera. The images sample the two phases of the same build.
+
+In a shower, watch the ginger cat by the food stall. It prefers a dry route round the drip. It can still cross water to escape or if the alternative is blocked. It checks the actual walking surface, including any shutter that has moved. The [animal](../../../v2/tests/render/animals.test.ts) and [cloth](../../../v2/tests/render/street-wind.test.ts) checks cover both changes.
+
+With the gusts enabled, the [visibility replay](../../../v2/tools/bench-detail.mjs) matched the full-detail reference and repeated control on all twelve phone views. The highest triangle count was 891,970. The most expensive view by draw count used 243 calls.
+
 ## The noodle shop in a shower
 
 | After the shower | Rain falling |

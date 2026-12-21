@@ -1,4 +1,6 @@
 import type { Vec } from '../../core/hook';
+import { SQUARE_Y } from '../../ground/atlas';
+import { OUTLET } from '../../look/street-plan';
 import { angDiff, hash2, hashStr } from '../../core/rng';
 import { clamp, gap, path, smooth, type Path, type Street } from './footing';
 import type { Home } from './homes';
@@ -6,6 +8,15 @@ import type { Home } from './homes';
 export type Neighbourhood = readonly { f: { pos: Vec } }[];
 export type Mood = 'sit' | 'listen' | 'stalk' | 'bolt' | 'jump' | 'land';
 const heading = (a: Vec, b: Vec) => Math.atan2(b.x - a.x, b.z - a.z);
+
+// Prefer a dry route past the falling water. Only rank existing paths,
+// including an escape through the puddle if it is the one safe way out.
+export function crossesDrip(a:Vec,b:Vec,rain:number) {
+  if(rain<=.01 || Math.abs(a.y-SQUARE_Y)>.18 || Math.abs(b.y-SQUARE_Y)>.18) return false;
+  const x=OUTLET.x-a.x, z=OUTLET.z-a.z, dx=b.x-a.x, dz=b.z-a.z;
+  const f=clamp((x*dx+z*dz)/Math.max(.0001,dx*dx+dz*dz));
+  return Math.hypot(x-f*dx,z-f*dz)<.31+.167*rain;
+}
 
 function cost(a: Vec, b: Vec) {
   return Math.abs(a.y - b.y) < 1.2 ? gap(a, b) : Infinity;
@@ -64,7 +75,7 @@ export class StreetCat {
     return null;
   }
 
-  private choose(from: Vec | null, people: Neighbourhood) {
+  private choose(from: Vec | null, people: Neighbourhood, rain:number) {
     const i = ++this.moves,
       a = { ...this.pos };
     const choices = this.spots
@@ -74,6 +85,7 @@ export class StreetCat {
         if (from) score += (gap(p, from) - gap(a, from)) * 1.55 + (p.y > a.y + 0.12 ? 5.8 : 0) - Math.abs(d - 2.63) * 0.48;
         else score += (gap(a, this.home) > 1.3 ? d - gap(p, this.home) * 1.6 : p.y > a.y + 0.12 ? 2.1 : 0) - Math.abs(d - 1.08) * 0.65;
         for (const { f } of people) if (cost(p, f.pos) < 0.67) score -= 5;
+        if (!from && crossesDrip(a,p,rain)) score -= 4;
         return { p, score, d };
       })
       .filter(({ d, p }) => d > 0.4 && d < 4.65 && (!from || gap(p, from) > gap(a, from) + 0.31))
@@ -93,7 +105,7 @@ export class StreetCat {
     this.due = this.time + 0.68;
   }
 
-  tick(dt: number, hero: Vec, vel: Vec, danger: readonly Vec[], people: Neighbourhood) {
+  tick(dt: number, hero: Vec, vel: Vec, danger: readonly Vec[], people: Neighbourhood, rain=0) {
     if (dt <= 0) return;
     this.time += dt;
     const t = this.time;
@@ -109,10 +121,10 @@ export class StreetCat {
     this.tuck = 0;
     this.tilt = 0;
     if (alarm && this.inspect < t && (!this.way || (!this.alarm && !this.way.seconds))) {
-      this.choose(alarm, people);
+      this.choose(alarm, people, rain);
       this.inspect = t + 0.61;
     }
-    if (!this.way && !alarm && t > this.due) this.choose(null, people);
+    if (!this.way && !alarm && t > this.due) this.choose(null, people, rain);
     const w = this.way;
     let advance = 0,
       turn = 0;

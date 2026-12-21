@@ -724,7 +724,7 @@ export class PlaceLook {
       }
     }
     this.look.day.far(this.page.renderer, this.heroAt, this.blocks, this.veils);
-    this.street?.update(t);
+    this.street?.update(t, this.page.view.camera.position);
     this.trains?.(t);
     for (const g of this.turning) { g.rotation.y = t * 0.16; g.updateMatrixWorld(true); }
     this.see(now);

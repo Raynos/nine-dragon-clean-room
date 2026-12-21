@@ -133,9 +133,11 @@ export class Kit {
   chunk(): KitChunk { return new KitChunk(this); }
 }
 
+type PositionBinding = (positions: THREE.BufferAttribute, first: number) => void;
+
 export class KitChunk {
   readonly buckets = new Map<Built, Bucket>();
-  private statics = new Map<string, { geo: Geo | PackedGeo; seed: number[]; tint: number[]; small: boolean; veil: boolean }>();
+  private statics = new Map<string, { geo: Geo | PackedGeo; seed: number[]; tint: number[]; small: boolean; veil: boolean; bind?: ((p:THREE.BufferAttribute)=>void)[] }>();
   triangles = 0;
   instances = 0;
   constructor(readonly kit: Kit) {}
@@ -184,7 +186,7 @@ export class KitChunk {
    * shadows; 'veil' is a cloth roof, a mesh of its own (`userData.veil`) that throws no shadow of the usual kind:
    * the day lets part of the sun through it (day.ts).
    */
-  addGeo(geo: Geo, m?: THREE.Matrix4, seed = 0, tint: [number, number, number] = [1, 1, 1], mat = 'kit', small: boolean | 'veil' = false): void {
+  addGeo(geo: Geo, m?: THREE.Matrix4, seed = 0, tint: [number, number, number] = [1, 1, 1], mat = 'kit', small: boolean | 'veil' = false, bind?: PositionBinding): void {
     const key = `${mat}:${small === 'veil' ? 2 : small ? 1 : 0}`;
     let s = this.statics.get(key);
     if (!s) {
@@ -194,6 +196,9 @@ export class KitChunk {
     }
     const n0 = s.geo.vertexCount;
     s.geo.add(geo, m);
+    // A local moving part can keep its range in the shared draw. Resolve
+    // after packing so a resize never leaves a stale position buffer.
+    if (bind) (s.bind ??= []).push(p => bind(p,n0));
     const n = s.geo.vertexCount;
     s.seed.length = n;
     s.seed.fill(seed, n0);
@@ -257,6 +262,7 @@ export class KitChunk {
     for (const [key, s] of this.statics) {
       const mat = key.split(':')[0];
       const geo = s.geo instanceof PackedGeo ? s.geo.build(this.kit.nativeHalf) : s.geo.build();
+      if (s.bind) for (const bind of s.bind) bind(geo.getAttribute('position') as THREE.BufferAttribute);
       geo.setAttribute('aSeed', staticAttribute(s.seed, 1, compact));
       geo.setAttribute('aTint', staticAttribute(s.tint, 3, compact));
       const material = this.kit.materials[mat];
