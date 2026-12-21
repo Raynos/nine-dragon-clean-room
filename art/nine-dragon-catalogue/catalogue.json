@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T01:54:46.354516+00:00",
+  "updated": "2026-12-21T01:56:46.806766+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -7996,10 +7996,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/street-clutter",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-straw-broom-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/street-clutter"
+      ]
     },
     {
       "id": "street-clutter.dustpan",
@@ -27411,6 +27414,16 @@
   ],
   "packs": [
     {
+      "name": "Willow Straw cleaning broom V2",
+      "desc": "CL07 original broom slot: curved fiber clusters, double wrapped bindings, oxidized socket, tapered wood handle. 7,308/2,624 tris, 5/4 draws and 365KB mid. Six native handle and twenty head checks per tier; original bucket and mop untouched.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-straw-broom-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-willow-straw-broom-v2-1.webp",
+      "morePreviews": []
+    },
+    {
       "name": "Moonbridge 04 ceiling laundry frame V2",
       "desc": "Original 1.66×0.928m ceiling frame, four ceiling and ten clothes-rail contacts. 176 per-tier bore rays and 9 pierced yoke sightlines. 8,776/2,940 tris, 8 draws. Clothing/basket untouched.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moonbridge-laundry-v2",
@@ -27432,7 +27445,9 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-moon-reed-domestic-slider-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-moon-reed-domestic-slider-v2-2.webp"
+      ]
     },
     {
       "name": "Reed Moon roll-top bedside cabinet V2",
@@ -33147,6 +33162,17 @@
         {
           "path": "previews/nine-dragon-vein-utility-service.webp",
           "label": "Actual open service hatch beside ceramic arch"
+        }
+      ]
+    },
+    {
+      "name": "Worker flat · bedside modular proof",
+      "desc": "Three actual standalone medium GLBs reimported together: Blue Ferry folding cot, Reed Moon roll-top nightstand and Morrow adjustable reading lamp on the unchanged 434mm tabletop. Exact hashes, animation frames, relative placements, 61mm cot/table clearance and source recipe recorded. No gameplay integration, no new model or target count.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/verification-scenes/bedside-assembly-recipe.zip",
+      "previews": [
+        {
+          "path": "previews/worker-flat-reed-moon-assembly.webp",
+          "label": "Native mid GLBs · cot, open nightstand and working lamp"
         }
       ]
     }
