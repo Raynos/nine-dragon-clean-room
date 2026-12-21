@@ -8,7 +8,7 @@ import {
   pass, mrt, output, velocity, normalView, packNormalToRGB, unpackRGBToNormal, sample, renderOutput, vec3, vec4, float, uniform,
   screenUV, mix, smoothstep, dot, max, length, hash, luminance, Fn, vec2,
 } from './tsl';
-import { If, screenSize } from 'three/tsl';
+import { If, rtt, screenSize } from 'three/tsl';
 import { ao } from 'three/addons/tsl/display/GTAONode.js';
 import { traa } from 'three/addons/tsl/display/TRAANode.js';
 import { bloom } from 'three/addons/tsl/display/BloomNode.js';
@@ -167,7 +167,8 @@ export function makePost(renderer: THREE.WebGPURenderer, scene: THREE.Scene, cam
     ldr = vec4(c3.clamp(0, 1), 1);
   }
   ldr = vec4(ldr.rgb.mul(vig), 1);
-  pipeline.outputNode = tier.traa ? ldr : fxaa(ldr);
+  // The graded FXAA input is a single full-screen quad. It only needs colour.
+  pipeline.outputNode = tier.traa ? ldr : fxaa(rtt(ldr, null, null, { depthBuffer: false }));
   void hash;
 
   return {
