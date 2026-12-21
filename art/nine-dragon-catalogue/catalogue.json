@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T01:48:43.412113+00:00",
+  "updated": "2026-12-21T01:50:26.371744+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -9657,10 +9657,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-bay-cable-rack-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein"
+      ]
     },
     {
       "id": "utilities-infrastructure.telephone-line",
@@ -27390,14 +27393,28 @@
   ],
   "packs": [
     {
-      "name": "Black Heron No. 07 boot wax V2",
-      "desc": "Lift-off nested stamped cap, brush scoop and hand-drawn heron label. Real 2.5mm seating clearance verified in both tiers; original stock tin at same bench position. 50,244/16,532 inspection tris, crowd LOD separate.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-heron-wax-v2",
+      "name": "Willow Bay Rack 24 V2",
+      "desc": "Original 3.05m rack and ten jacket end-centres retained; 855 probes per tier reduce old 24.6–43.7mm gaps to 0.13–0.30mm. 36 real rail slots; native rack over Heron cabinets. 40,338/21,586 tris. Decorative utility asset.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-bay-cable-rack-v2",
       "status": "V2 revision / existing target, earlier source preserved",
       "metricMode": "revision",
       "actualGLBCount": 2,
+      "preview": "previews/ultra-willow-bay-cable-rack-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-willow-bay-cable-rack-v2-2.webp"
+      ]
+    },
+    {
+      "name": "Black Heron No. 07 boot wax V2",
+      "desc": "Lift-off nested stamped cap, brush scoop and hand-drawn heron label. Real 2.5mm seating clearance verified in both tiers; original stock tin at same bench position. 50,244/16,532 inspection tris, crowd LOD separate. Optional 704-triangle closed stock LOD, one material draw, separate runtime and source archives.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-heron-wax-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
       "preview": "previews/ultra-black-heron-wax-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-black-heron-wax-v2-2.webp"
+      ]
     },
     {
       "name": "Cloud Lion carved corner spout V2",
@@ -27408,7 +27425,9 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-cloud-lion-spout-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-cloud-lion-spout-v2-2.webp"
+        "previews/ultra-cloud-lion-spout-v2-2.webp",
+        "previews/ultra-cloud-lion-spout-v2-3.webp",
+        "previews/ultra-cloud-lion-spout-v2-4.webp"
       ]
     },
     {
@@ -27431,7 +27450,11 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-river-eye-stairs-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-river-eye-stairs-v2-2.webp",
+        "previews/ultra-river-eye-stairs-v2-3.webp",
+        "previews/ultra-river-eye-stairs-v2-4.webp"
+      ]
     },
     {
       "name": "Goldfinch Lane 83 porcelain door buzzer V2",
@@ -27441,7 +27464,9 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-goldfinch-buzzer-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-goldfinch-buzzer-v2-2.webp"
+      ]
     },
     {
       "name": "Heron Exchange exterior junction bank V2",
@@ -27452,7 +27477,8 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-heron-exchange-junction-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-heron-exchange-junction-v2-2.webp"
+        "previews/ultra-heron-exchange-junction-v2-2.webp",
+        "previews/ultra-heron-exchange-junction-v2-3.webp"
       ]
     },
     {
