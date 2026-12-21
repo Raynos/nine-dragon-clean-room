@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T00:57:26.716337+00:00",
+  "updated": "2026-12-21T01:00:08.071933+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -960,10 +960,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainward-eighteen-steps",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-two-swallows-step-altar-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainward-eighteen-steps"
+      ]
     },
     {
       "id": "eighteen-steps.overhead-shop-awning",
@@ -7239,10 +7242,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-swallow-works",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mistral-vent-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-swallow-works"
+      ]
     },
     {
       "id": "street-architecture.external-ac-unit",
@@ -12030,10 +12036,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered authored production target, first-pass prototype",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tailor",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-bank-dressmaker-form-v2",
       "preview": null,
-      "acceptance": "Editable source, metric bounds, actual rendered evidence, LOD and placement guidance."
+      "acceptance": "Editable source, metric bounds, actual rendered evidence, LOD and placement guidance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tailor"
+      ]
     },
     {
       "id": "tailor.draped-clothing-merchant-rack",
@@ -27216,6 +27225,40 @@
   ],
   "packs": [
     {
+      "name": "South Bank · linen dressmaker form V2",
+      "desc": "Existing neutral fitting-bust prop reauthored with eight fitted linen gores, actual cap welts and neck/shoulder seams, fitted graduation tape and three-way pierced cast stand. Native height 1.68m, all three original footprint contacts preserved, measured 307mm waist/436mm hip. Near 58,636/mid 17,166 tris, 14 primitives, byte-identical source and clean Khronos errors/warnings. Standalone tailor shop art, not a human character rig.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-bank-dressmaker-form-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-south-bank-dressmaker-form-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Mistral 08 · folded louver vent V2",
+      "desc": "Existing Swallow Works 28-hole grille reauthored with actual 2×6 folded louvers, real rear expanded-metal screen and 44mm duct depth. Both native tiers exactly preserve 716×319×44mm envelope and four mount screws, 2,994/9,202 near ray paths clear complete assembly and 36/36 blade controls hit. Near 6,362/mid 3,090 triangles, both clean Khronos and native nondegenerate checks. Standalone art, no ventilation performance specification.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mistral-vent-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-mistral-vent-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-mistral-vent-v2-2.webp"
+      ]
+    },
+    {
+      "name": "Two Swallows · step-side altar V2",
+      "desc": "Existing Eighteen Steps street altar remastered at original 0.90m scale and two foot locations, open lower bay, two original carved perched ceramic swallows, 120 physically lapped celadon tile sections, warm joinery, open lattice and 37.7mm hollow porcelain basin. 6/6 course-join overlaps, 15/15 clear lattice rays. Near 30,784/mid 17,550 tris, five nodes, 29 draws and 10 maps per tier, exact source rebuild and zero Khronos issues. Original fictional offering fixture, no game interaction.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-two-swallows-step-altar-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-two-swallows-step-altar-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-two-swallows-step-altar-v2-2.webp"
+      ]
+    },
+    {
       "name": "Moon Gate · folding dining table V2",
       "desc": "Existing family-lounge round folding table reauthored with two drop leaves and two swing gates at separate functional origins, folded form from 900mm to 433mm. Both tiers nine height samples exactly match original 797.5mm and gate support pads contact leaf undersides; 9,694 original chair/food/context triangles retained. Near 19,898/mid 10,298 tris, 31 primitives each, byte-identical rebuild and zero validator errors/warnings. One original target, native fitted scene only.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-gate-folding-table-v2",
@@ -27223,7 +27266,9 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-moon-gate-folding-table-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-moon-gate-folding-table-v2-2.webp"
+      ]
     },
     {
       "name": "Night Ferry · animated twin-bell alarm V2",
@@ -27234,7 +27279,8 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-night-ferry-alarm-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-night-ferry-alarm-v2-2.webp"
+        "previews/ultra-night-ferry-alarm-v2-2.webp",
+        "previews/ultra-night-ferry-alarm-v2-3.webp"
       ]
     },
     {
@@ -32145,6 +32191,21 @@
         {
           "path": "previews/nine-three-bridges-walking.webp",
           "label": "Real imported glass connector / eye-level"
+        }
+      ]
+    },
+    {
+      "name": "Dragon Vein utility gallery · exact modular fit proof",
+      "desc": "Ten native placements of five exact immutable GLB variants: glazing-lined arches, two coupled pipes, one corrected articulated hatch, one masonry culvert mouth and three serial sleeve sections. Actual native assembled mesh testing: 56/56 utility corridor line rays and 35/35 culvert bore rays clear. Context materials and props excluded; art-only cutaway proof, no gameplay/physics or additional pack count.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/verification-scenes/dragon-vein-utility-assembly-source.zip",
+      "previews": [
+        {
+          "path": "previews/nine-dragon-vein-utility-gallery.webp",
+          "label": "Native utility gallery · three arches and serial drainage sleeves"
+        },
+        {
+          "path": "previews/nine-dragon-vein-utility-service.webp",
+          "label": "Actual open service hatch beside ceramic arch"
         }
       ]
     }
