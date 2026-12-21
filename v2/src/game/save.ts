@@ -18,7 +18,7 @@ import { readStation } from '../chapter/station';
 import { readHunts } from '../chapter/hunts';
 import { readBlackout } from '../chapter/blackout';
 import { CHAPTER } from '../chapter/campaign';
-import { CONNECTION_FLAGS, districtAt, districtOpen } from '../chapter/connections';
+import { CONNECTION_FLAGS } from '../chapter/connections';
 import { readContracts } from '../chapter/contracts';
 import { LAUNDRY_FLAGS, readLaundryBest } from '../chapter/laundry';
 import { readSwitch, SWITCH_FLAGS } from '../chapter/switch';
@@ -156,12 +156,7 @@ export function read(raw: string | null): Loaded | 'newer' | null {
 export function settleIn({ save, sure }: Loaded, nav: Nav): Vec {
   const was = save.spot.at, there = sure ? nav.nearest(was, 1.5) : null;
   const at = there && Math.abs(there.y - was.y) < 1 ? there : groundOf(save.spot.on, nav);
-  const district = handCity()?.stack ? districtAt(at) : undefined;
-  if (district && !districtOpen(district, save.quests.flags)) {
-    const home = groundOf(START, nav);
-    save.spot = { at: home, on: START };
-    return home;
-  }
+  // A safe landing can precede the story in any district.
   return at;
 }
 

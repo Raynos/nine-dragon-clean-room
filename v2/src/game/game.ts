@@ -189,7 +189,6 @@ export class Game {
     this.dens = new CityDens(this.fight, cols, this.nav, (q) => this.log.isDone(q));
     this.folk = new Folk(this.log, this.nav);
     this.connections = stack ? new Connections(phys, this.rides, this.log.save.flags) : null;
-    if (this.connections) this.hero.canHook = (a) => !!a.take || this.connections!.allows(a.land);
     this.chapter = this.connections ? new Chapter(this) : null;
     this.bestiary = this.chapter ? new Bestiary(this) : null;
     this.moments = new Moments(this, this.rides); this.passing = new Passing(this, this.rides);
@@ -348,11 +347,7 @@ export class Game {
     // (a nudge out of a crease is nobody's news)
     if (this.rescue.tick(this.framed) && Math.hypot(this.hero.pos.x - x, this.hero.pos.y - y, this.hero.pos.z - z) > 2) this.say('Back on solid ground');
     this.offTop();
-    if (this.connections) {
-      this.connections.sync(this.log.save.flags);
-      const back = this.connections.enforce(this.hero, this.rescue.lastSafe ?? this.camps[this.camps.length - 1].at);
-      if (back) { this.rescue.placed(); this.say(back); }
-    }
+    this.connections?.sync(this.log.save.flags);
     if (this.rides.news) { this.say(`Open now: ${this.rides.news}`); this.rides.news = null; }
   }
   /** the train whose roof they were on, and the platform it last stood at */
@@ -390,7 +385,7 @@ export class Game {
       const hit = phys.cast(x, pos.y + .15, z, 0, -1, 0, RAIL_DROP, G_WORLD);
       if (!hit || hit.ny < .6) continue;
       const y = pos.y + .15 - hit.t;
-      if (this.connections?.allows({ x, y, z }) && isOpenGround(phys, x, y, z)) return true;
+      if (isOpenGround(phys, x, y, z)) return true;
     }
     return false;
   }

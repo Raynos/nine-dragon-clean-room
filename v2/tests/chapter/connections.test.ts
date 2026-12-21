@@ -9,17 +9,13 @@ import { PLATFORMS } from '../../src/ground/stack-rail';
 import { walk } from './walk';
 
 describe('district connections', () => {
-  it('walks up to the station barrier, through it after the escape, and back to the Square', async () => {
+  it('walks to the station and back before train service starts', async () => {
     const { game, hero, hand, look, tick } = await walk('station door');
     hero.teleport({ x: 13, y: 250.1, z: -14 });
     look.yaw = 0;
     hand.move.y = -1;
     tick(90);
-    expect(hero.pos.z).toBeGreaterThan(-11);
-    expect(hero.pos.z).toBeLessThan(-10);
-    expect(districtAt(hero.pos)).toBe('square');
-
-    game.log.raise('bounty');
+    expect(game.log.flag('bounty')).toBe(false);
     tick(90);
     expect(hero.pos.z).toBeGreaterThan(-6);
     expect(districtAt(hero.pos)).toBe('station');
@@ -28,10 +24,11 @@ describe('district connections', () => {
     expect(districtAt(hero.pos)).toBe('square');
   });
 
-  it('uses all cross-district apertures and opens only the current and earlier districts and stops', async () => {
+  it('opens every walking crossing immediately while jobs and stops follow the campaign', async () => {
     const { game, rides, phys, tick } = await walk('all joins');
     const connections = game.connections!, ride = rides.get('monorail');
-    expect(connections.doors).toHaveLength(1 + GATES.filter((g) => legs(g.from)[0].district !== legs(g.to)[0].district).length);
+    expect(connections.doors.map(d => d.id)).toEqual(['square:platform']);
+    expect(connections.crossings).toHaveLength(GATES.filter((g) => legs(g.from)[0].district !== legs(g.to)[0].district).length);
     for (let i = 0; i < ORDER.length; i++) {
       if (i) game.log.raise(CONNECTION_FLAGS[i - 1]);
       tick(2);
@@ -104,20 +101,44 @@ describe('district connections', () => {
     }
   });
 
-  it('recovers a drop beyond the barrier and checks older save positions against their flags', async () => {
+  it('lets a courier land in Eighteen Steps before Iron Han and walk back out without advancing the story', async () => {
+    const { game, hero, tick, nav } = await walk('early descent');
+    tick(25);
+    const before = game.log.tracked()!.step.text;
+    const f = legs('E3')[0], at = vec(onFloor(f, .68, .58));
+    hero.teleport({ ...at, y: at.y + 5.5 });
+    tick(150);
+    expect(hero.grounded).toBe(true);
+    expect(districtAt(hero.pos)).toBe('steps');
+    expect(hero.pos.y).toBeCloseTo(at.y, 0);
+    expect(game.log.flag('steps-open')).toBe(false);
+    expect(game.log.tracked()?.step.text).toBe(before);
+    expect(game.connections!.closed.map(d=>d.id)).toEqual(['square:platform']);
+    const back = game.directions.preview({kind:'street', name:'Covered Road', at:vec(onFloor(legs('S1')[0])), district:'square'});
+    expect(back.path,back.reason).toBeTruthy();
+    expect(back.path!.ways.line(hero.pos,nav)!.length).toBeGreaterThan(1);
+  });
+
+  it('keeps a safe landing on an early visit, including after reloading it without story flags', async () => {
     const { game, hero, nav, tick } = await walk('landing');
     const market = vec(onFloor(legs('K1')[0]));
     hero.teleport({ ...market, y: market.y + 4 });
     tick(120);
-    expect(districtAt(hero.pos)).toBe('square');
-    expect(game.save.spot.on.startsWith(DISTRICTS.square.id)).toBe(true);
+    expect(hero.grounded).toBe(true);
+    expect(districtAt(hero.pos)).toBe('market');
+    expect(game.connections!.isOpen('market')).toBe(false);
 
     const save = freshSave(), on = DISTRICTS.market.id + ':way-in';
     save.spot = { at: market, on };
     const locked = read(write(save));
     if (!locked || locked === 'newer') throw Error('unreadable save');
-    expect(districtAt(settleIn(locked, nav))).toBe('square');
-    expect(locked.save.spot.on).toBe('dragon-gate-square:way-in');
+    expect(districtAt(settleIn(locked, nav))).toBe('market');
+    expect(locked.save.spot.on).toBe(on);
+    const early = await walk('landing', locked.save);
+    early.tick(60);
+    expect(districtAt(early.hero.pos)).toBe('market');
+    expect(early.game.connections!.isOpen('market')).toBe(false);
+    expect(early.rides.get('monorail').isOpen(PLATFORMS.findIndex(p => p.district === 'market'))).toBe(false);
 
     save.quests.flags.push('bounty', 'market-open');
     const opened = read(write(save));

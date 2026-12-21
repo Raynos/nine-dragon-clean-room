@@ -95,29 +95,26 @@ export class Directions {
     if (!c || !links) return [];
     const out: Site[] = [];
     for (const district of ORDER) {
+      const rail = PLATFORMS.find(p => p.district === district);
+      if (rail) out.push({kind:'rail', name:'Train platform', district, at:vec(rail.wait),
+        detail:links.isOpen(district === 'square' ? 'station' : district) ? 'Wait by the stripe.' : 'Service suspended.'});
       if (!links.isOpen(district)) continue;
       out.push({ kind:'board', name:'Work board', district, at:c.contracts.boardAt(district) });
       const start = c.challenges.start(district);
       if (start) out.push({kind:'trial', name:CHALLENGES[district].name, district, at:start.timed});
-      const rail = PLATFORMS.find(p => p.district === district);
-      if (rail) out.push({kind:'rail', name:'Train platform', district, at:vec(rail.wait),
-        detail:links.isOpen('station') ? 'Wait by the stripe.' : 'Service suspended.'});
     }
     for (const r of RECEIVERS) if (links.isOpen(r.district) && !c.signals.has(r))
       out.push({kind:'radio', name:r.place+' radio', at:r.at, district:r.district});
     for (const {id,name,at} of districtShops(this.g)) out.push({kind:'shop',name,at,district:VENDORS[id].district});
     const job = c.contracts.current;
     if (job) out.push({kind:'work', name:job.text, at:job.at, district:districtAt(job.at) ?? job.contract.district});
-    for (const gate of links.doors) {
-      if (gate.id === 'square:platform') continue;
+    for (const gate of links.crossings) {
       for (const district of [gate.from, gate.to]) {
-        if (!links.isOpen(district)) continue;
         const other = district === gate.from ? gate.to : gate.from;
-        const isOpen = links.isOpen(other);
         // Adjacent strips of one bridge can span several baked floors.
         if (out.some(s => s.district === district && s.name === DISTRICTS[other].name && distance(s.at,gate.at)<8)) continue;
-        out.push({kind:isOpen?'crossing':'locked', district, name:DISTRICTS[other].name, at:gate.at,
-          detail:isOpen ? floorNear(gate.at)?.name : gate.reason});
+        out.push({kind:'crossing', district, name:DISTRICTS[other].name, at:gate.at,
+          detail:floorNear(gate.at)?.name});
       }
     }
     return out;
@@ -126,11 +123,10 @@ export class Directions {
   preview(site: Site): Preview {
     const {hero, nav, connections} = this.g;
     if (site.kind === 'locked') return {reason:site.detail!};
-    if (site.district !== 'square' && !connections?.isOpen(site.district)) return {reason:lockReason(site.district)};
     if (this.exclusive) return {reason:'Finish the evacuation to plot a detour.'};
     if (this.aboard || !hero.grounded) return {reason:'Step onto solid ground to plot a walk.'};
     const at = nav.nearest(site.at, 2.5);
-    if (!at || !connections?.allows(at)) return {reason:'Choose a spot on an open street.'};
+    if (!at || !connections) return {reason:'Choose a spot on an open street.'};
     if (distance(at, hero.pos) < 2.3) return {reason:'You’re here.'};
     const ways = new Ways();
     const target = this.aim(at, ways);
@@ -158,12 +154,10 @@ export class Directions {
 
     const ways = old?.ways ?? new Ways(), at = nav.nearest(job.at, 2.5);
     let route: WorkRoute = {target: null, reason: 'No walking route to this contract objective.'};
-    if (at && connections.allows(at)) {
+    if (at) {
       const target = this.aim(at, ways), walk = ways.line(h, nav);
       if (walk?.length) {
-        const gate = blocked(walk, gates), shut = walk.find(p => !connections.allows(p));
-        const beyond = shut && districtAt(shut);
-        const reason = gate?.reason ?? (beyond && beyond !== 'square' ? lockReason(beyond) : null);
+        const reason = blocked(walk, gates)?.reason;
         route = reason ? {target: null, reason} : {target, walk};
       }
     }

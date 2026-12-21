@@ -207,15 +207,14 @@ it('can reach the Square workshop and use the unlocked street exit on foot', asy
   expect(s.game.shop?.name).toBe('Square workshop');
   expect(s.game.buy('edge')).toBe(true);
   s.game.leave();
-  const door = s.game.connections!.closed.find(d => d.from === 'square' && d.to === 'station' && d.id !== 'square:platform')!;
+  const door = s.game.connections!.crossings.find(d => d.from === 'square' && d.to === 'station')!;
   const ends = [-1.55, 1.55].map(offset => ({ ...door.at, [door.axis]: door.at[door.axis] + offset }));
   const from = ends.find(e => districtAt(e) === 'square')!, to = ends.find(e => e !== from)!;
   s.look.yaw = Math.atan2(from.x - door.at.x, from.z - door.at.z);
   at(s, from);
   s.tick(36);
-  expect(s.game.prompt?.text).toBe(door.destination + ' · Closed');
-  s.game.log.raise('bounty');
-  s.tick(4);
+  expect(s.game.prompt?.text).not.toBe(door.destination + ' · Closed');
+  expect(s.game.log.flag('bounty')).toBe(false);
   approach(s, to);
   expect(districtAt(s.hero.pos)).toBe('station');
   expect(s.game.riding).toBe(false);

@@ -15,7 +15,8 @@ describe('the courier’s map', () => {
     tick(15);
     const story = g.log.tracked(), next = g.target()!.at;
     const chart = g.directions, places = chart.sites();
-    expect(places.every(p=>p.district === 'square')).toBe(true);
+    expect(new Set(places.map(p=>p.district))).toEqual(new Set(ORDER));
+    expect(places.filter(p=>!['crossing','rail'].includes(p.kind)).every(p=>p.district==='square')).toBe(true);
     const radio = places.find(s=>s.kind==='radio')!;
     const result = chart.preview(radio);
     expect(result.reason).toBeUndefined();
@@ -33,16 +34,21 @@ describe('the courier’s map', () => {
     expect(chart.active).toBeNull();
     expect(chart.target()!.at).toEqual(next);
   });
-  it('handles a closed crossing even with both walk samples outside the gate', async () => {
+  it('marks all pedestrian links open and distinguishes a suspended train from a closed street', async () => {
     const {game:g,tick} = await walk('gate map');
     tick(15);
-    const locked = g.directions.sites().find(s=>s.kind==='locked' && s.name==='Through-Tower Station')!;
-    expect(g.directions.preview(locked).reason).toContain('station');
+    const places = g.directions.sites();
+    const station = places.find(s=>s.kind==='crossing' && s.name==='Through-Tower Station')!;
+    expect(g.directions.preview(station).path).toBeTruthy();
+    expect(places.filter(s=>s.kind==='locked')).toHaveLength(0);
+    expect(places.filter(s=>s.kind==='rail').map(s=>s.detail)).toEqual(Array(4).fill('Service suspended.'));
     const walkLine=[{x:13,y:250,z:-14},{x:13,y:250,z:-6}];
-    expect(blocked(walkLine,g.connections!.closed)?.to).toBe('station');
-    g.log.raise('bounty'); tick(3);
     expect(blocked(walkLine,g.connections!.closed)).toBeUndefined();
-    expect(g.directions.sites().some(s=>s.kind==='crossing' && s.name===locked.name)).toBe(true);
+    const {at,axis} = g.connections!.closed[0];
+    const throughGate=[-2,2].map(n=>({...at,[axis]:at[axis]+n}));
+    expect(blocked(throughGate,g.connections!.closed)?.id).toBe('square:platform');
+    g.log.raise('bounty'); tick(3);
+    expect(blocked(throughGate,g.connections!.closed)).toBeUndefined();
   });
   it('offers a real walking route to all six work boards and all four platforms after the line opens', async () => {
     const {game:g,tick}=await walk('district atlas');

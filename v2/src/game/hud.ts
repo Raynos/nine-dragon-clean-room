@@ -154,7 +154,6 @@ export class GameHud {
       for (const r of RECEIVERS) if (!signals.has(r) && near(r.at) && g.connections!.isOpen(r.district)) out.push({ kind: 'radio', at: r.at });
       for (const { at } of districtShops(g)) if (near(at)) out.push({ kind: 'shop', at });
       for (const p of PLATFORMS) {
-        if (!g.connections!.isOpen(p.district)) continue;
         const at = vec(p.wait);
         if (near(at)) out.push({ kind: 'rail', at });
       }

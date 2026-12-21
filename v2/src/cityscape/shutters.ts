@@ -12,7 +12,7 @@ function notice(d: ConnectionDoor) {
     c.strokeStyle = '#dcbc6c'; c.lineWidth = 3; c.strokeRect(12, 12, 744, 192);
     c.textBaseline = 'middle';
     c.fillStyle = '#ffe8a6'; c.font = '700 77px sans-serif';
-    c.fillText(DISTRICTS[d.to].zh, 34, 76, 300);
+    c.fillText(d.id === 'square:platform' ? '列車服務' : DISTRICTS[d.to].zh, 34, 76, 300);
     c.textAlign = 'right'; c.font = '700 36px sans-serif';
     c.fillText(d.destination, 725, 58, 361);
     c.font = '700 26px sans-serif'; c.fillStyle = '#fff0dd';

@@ -112,7 +112,6 @@ export function chartScreen(ahead:Ahead,game:Game): Screen {
     const detail=reason || (route?Math.round(route.target.left)+' m on foot':pin&&paused?pin.site.name+' · '+paused:words?.far) || '';
     const menu=el('.places');
     const top=menu.scrollTop;
-    const isOpen=chart.open.has(d);
     el('.atlas-district').innerHTML='<span lang="zh-Hant">'+DISTRICTS[d].zh+'</span><strong>'+districtName(d)+'</strong>';
     el('.cut-name').innerHTML='<b>'+SECTIONS[i].name+'</b> <span>'+HEIGHTS[i]+'</span>';
     for(const [cmd,off] of [['up',-1],['down',1]] as const) {
@@ -120,12 +119,11 @@ export function chartScreen(ahead:Ahead,game:Game): Screen {
     }
     const rows=sites.map((s,index)=>({s,index})).filter(({s})=>s.district===d);
     const group=(crossings:boolean)=>rows.filter(({s})=>['crossing','locked'].includes(s.kind)===crossings).map(({s,index})=>{
-      const info=s.kind==='locked'?('Shut · '+(floorNear(s.at)?.name??'Gate')):s.kind==='crossing'?s.detail||'Open':SIGNS[s.kind][0];
+      const info=s.kind==='locked'?('Shut · '+(floorNear(s.at)?.name??'Gate')):s.kind==='crossing'||s.kind==='rail'?s.detail||'Open':SIGNS[s.kind][0];
       return '<button data-site="'+index+'" aria-pressed="'+(s===choice)+'" style="--tint:'+tint(s.kind)+'"><i>'+symbol(s.kind)+'</i><span>'+mark(s.name)+'<small>'+mark(info)+' · '+elevation(s.at.y)+'</small></span></button>';
     }).join('');
     const connections=group(true);
-    menu.innerHTML=isOpen?'<h4>Places</h4>'+group(false)+(connections?'<h4>Crossings</h4>'+connections:''):
-      '<h4>District closed</h4><p>'+mark(lockReason(d as Exclude<District,'square'>))+'</p>';
+    menu.innerHTML='<h4>Places</h4>'+group(false)+(connections?'<h4>Crossings</h4>'+connections:'');
     menu.scrollTop=top;
     const turns=changes(walk.map(vec));
     const levels=[...new Set([section(chart.me.at[1]),...turns.map(t=>t.to)])];
@@ -219,7 +217,7 @@ export function chartScreen(ahead:Ahead,game:Game): Screen {
       root=body;
       const sheet=citySheet(ahead);
       if(!sheet){body.textContent='No street plan available.';return;}
-      chart={atlas:sheet.atlas, floors:plans(sheet.atlas), open:new Set(ORDER.filter(d=>game.connections!.isOpen(d))),
+      chart={atlas:sheet.atlas, floors:plans(sheet.atlas), open:new Set(ORDER),
         me:ahead.me(),sites:dir.sites(),district:'square',layer:3,choice:null,goal:null,walk:[],ride:[]};
       body.classList.add('chart');
       body.innerHTML='<section class="directory"><div class="chart-city">Nine Dragon City <i>九龍城</i></div>'+

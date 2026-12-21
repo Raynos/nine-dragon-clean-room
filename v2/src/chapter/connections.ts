@@ -1,17 +1,14 @@
-import type { Mover } from '../actors/mover';
 import type { Vec } from '../core/hook';
 import type { BoxCol, Physics } from '../core/physics';
 import type { Rides } from '../core/rides';
-import { isOpenGround } from '../core/safe-ground';
 import { insideRoom } from '../places/stack/backrooms';
-import { DISTRICTS, GATES, ORDER, floorNear, legs, point, type District } from '../ground/atlas';
+import { DISTRICTS, GATES, ORDER, floorNear, legs, type District } from '../ground/atlas';
 import { vec } from '../ground/city';
 import { PLATFORMS } from '../ground/stack-rail';
-import { M } from '../metrics';
 
 export const CONNECTION_FLAGS = ['bounty', 'market-open', 'steps-open', 'ward-open', 'vein-open'] as const;
 const REASONS = {
-  station: 'Finish the rooftop escape to reopen the station.',
+  station: 'Finish the rooftop escape to restart train service.',
   market: 'Get Pang to reopen the Market stop.',
   steps: 'Settle the fight with Iron Han to open Eighteen Steps.',
   ward: 'Follow the weight marks from Eighteen Steps to the clinic.',
@@ -41,7 +38,7 @@ export interface ConnectionDoor {
 
 function door(id: string, at: Vec, axis: 'x' | 'z', width: number, height: number, from: District, to: LockedDistrict): ConnectionDoor {
   const bounds = { ...at, y: at.y + height / 2 - .04, hx: axis === 'x' ? .16 : width / 2, hy: height / 2 + .04, hz: axis === 'z' ? .16 : width / 2 };
-  return { id, at, bounds, axis, from, to, destination: DISTRICTS[to].name, reason: lockReason(to) };
+  return { id, at, bounds, axis, from, to, destination: id === 'square:platform' ? 'Train service' : DISTRICTS[to].name, reason: lockReason(to) };
 }
 
 const WALK_DOORS = GATES.flatMap((g) => {
@@ -54,16 +51,17 @@ const square = PLATFORMS.find((p) => p.district === 'square')!;
 const [west, east, north, south] = square.floor.floor;
 const PLATFORM_DOOR = door('square:platform', vec(square.towards(square.edge)), square.sideX ? 'x' : 'z',
   square.sideX ? south - north : east - west, 3.2, 'square', 'station');
-const HOME = vec(point('spawn').at);
 
-/** The walked joins and the train read the same progression on every visit. */
+/** Streets connect all districts from the start. Progress only controls
+ * story events, services and the actual gate at the train platform. */
 export class Connections {
-  readonly doors: readonly ConnectionDoor[] = [...WALK_DOORS, PLATFORM_DOOR];
+  readonly crossings: readonly ConnectionDoor[] = WALK_DOORS;
+  readonly doors: readonly ConnectionDoor[] = [PLATFORM_DOOR];
   private readonly bodies = new Map<string, ReturnType<Physics['addStatic']>>();
   private readonly train;
   private stage = -1;
 
-  constructor(private readonly phys: Physics, private readonly rides: Rides, flags: readonly string[]) {
+  constructor(private readonly phys: Physics, rides: Rides, flags: readonly string[]) {
     this.train = rides.rides.find((r) => r.spec.id === 'monorail');
     const first = DISTRICTS.square.name;
     // The Square platform is accessible, and there is a train to look at while the line is closed.
@@ -72,8 +70,8 @@ export class Connections {
     phys.step();
   }
 
+  /** Story and service availability, independent of walking access. */
   isOpen(district: District): boolean { return rank(district) <= this.stage; }
-  allows(p: Vec): boolean { const district = districtAt(p); return !district || this.isOpen(district); }
   get closed(): readonly ConnectionDoor[] { return this.doors.filter((d) => !this.isOpen(d.to)); }
 
   sync(flags: readonly string[]): void {
@@ -90,15 +88,5 @@ export class Connections {
       const district = p.district === 'square' ? 'station' : p.district;
       this.train?.setShut(!this.isOpen(district), DISTRICTS[p.district].name, false);
     }
-  }
-
-  /** A missed hook or a glide can land beyond a doorway, so check the landing before it becomes a checkpoint. */
-  enforce(hero: Mover, fallback: Vec): string | null {
-    if (!hero.grounded || this.rides.carrying) return null;
-    const district = districtAt(hero.pos);
-    if (!district || district === 'square' || this.isOpen(district)) return null;
-    const back = this.allows(fallback) && isOpenGround(this.phys, fallback.x, fallback.y, fallback.z) ? fallback : HOME;
-    hero.teleport({ ...back, y: back.y + M.bodySkin });
-    return lockReason(district);
   }
 }
