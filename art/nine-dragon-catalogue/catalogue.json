@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T01:05:50.854599+00:00",
+  "updated": "2026-12-21T01:09:42.826278+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -6448,10 +6448,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; first-pass authored prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/worker-flat",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-wing-reading-stool-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/worker-flat"
+      ]
     },
     {
       "id": "micro-apartments.desk-lamp",
@@ -7445,10 +7448,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-east-crossing-ward",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-causeway-road-barrier-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-east-crossing-ward"
+      ]
     },
     {
       "id": "street-architecture.concrete-retaining-wall",
@@ -12292,10 +12298,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target, first-pass prototype",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/parked-transport",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-kiln-delivery-tricycle-v2",
       "preview": null,
-      "acceptance": "Editable source, metric bounds, actual rendered evidence, LOD and placement guidance."
+      "acceptance": "Editable source, metric bounds, actual rendered evidence, LOD and placement guidance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/parked-transport"
+      ]
     },
     {
       "id": "parked-transport.parked-utility-scooter",
@@ -27245,6 +27254,41 @@
     }
   ],
   "packs": [
+    {
+      "name": "Plum Kiln · porcelain delivery cargo tricycle V2",
+      "desc": "Existing cargo trike remastered with real crossed spokes, removable cargo of 12 hollow modeled rice bowls and two tall ewers, painted trade identity and preserved original 1.29m wheelbase, .86m rear track, 620mm loading deck. Both tiers 96/96 individual spoke controls and 304–320/360 clear gap rays per wheel, three actual old tread contacts and 18 deck heights maintained. Near 55,904/mid 24,722 tris, exact rebuild and clean Khronos. One static game art target, no driving/vehicle simulation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-kiln-delivery-tricycle-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-plum-kiln-delivery-tricycle-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Heron Wing · woven reading stool V2",
+      "desc": "Exact old worker-flat stool isolated and reauthored with actual crossed, over-under woven cane seat, open gaps, splayed worn wooden joinery and preserved mounting. Near native samples 710 open/971 solid confirm actual woven shape, not opacity texture. One draw per GLB, clean Khronos 0/0/0. Real original study module context and matched comparison, other desk/radio/fan preserved. Art candidate, no seating simulation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-wing-reading-stool-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-heron-wing-reading-stool-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-heron-wing-reading-stool-v2-2.webp"
+      ]
+    },
+    {
+      "name": "Causeway 09 · cast road barrier V2",
+      "desc": "Existing 1.5m pitch barrier reauthored with actual cast wear and edge chips, modeled fork pockets and lift eyes, bilingual plaque, weathered road stripes and distinct front/rear retroreflector prisms. Original +2mm seated root; both tiers 24 clear through-pocket rays and 12 clear lift-eye rays. 10,010/7,054 tris, 21 draws, seven maps, source rebuild byte-identical and no Khronos findings. Static fictional game art, no road engineering claim.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-causeway-road-barrier-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-causeway-road-barrier-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-causeway-road-barrier-v2-2.webp",
+        "previews/ultra-causeway-road-barrier-v2-3.webp"
+      ]
+    },
     {
       "name": "East Tide W17 · hinged service register hatch V2",
       "desc": "Existing Red Camellia sealed-back static wall panel replaced by genuine stationary decorative meter case and separately moving 108° enameled/glazed leaf; no operational utility. Native old closed bounds retained, all 56 access rays blocked closed then free of leaf open, stationary components hold across 9 sampled poses and no detected nonhinge crossings. Near 10,386/mid 5,470 triangles, independent exact rebuild and zero Khronos issues. Standalone art, not game interaction.",
