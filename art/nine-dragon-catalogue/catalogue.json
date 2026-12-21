@@ -27243,7 +27243,8 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-mistral-vent-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-mistral-vent-v2-2.webp"
+        "previews/ultra-mistral-vent-v2-2.webp",
+        "previews/ultra-mistral-vent-v2-3.webp"
       ]
     },
     {
@@ -27255,7 +27256,8 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-two-swallows-step-altar-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-two-swallows-step-altar-v2-2.webp"
+        "previews/ultra-two-swallows-step-altar-v2-2.webp",
+        "previews/ultra-two-swallows-step-altar-v2-3.webp"
       ]
     },
     {
@@ -32197,7 +32199,7 @@
     {
       "name": "Dragon Vein utility gallery · exact modular fit proof",
       "desc": "Ten native placements of five exact immutable GLB variants: glazing-lined arches, two coupled pipes, one corrected articulated hatch, one masonry culvert mouth and three serial sleeve sections. Actual native assembled mesh testing: 56/56 utility corridor line rays and 35/35 culvert bore rays clear. Context materials and props excluded; art-only cutaway proof, no gameplay/physics or additional pack count.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/verification-scenes/dragon-vein-utility-assembly-source.zip",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/8a2d684a33a1a73fc12aac4c4ecd8660fea32a1d/art/nine-dragon-catalogue/verification-scenes/dragon-vein-utility-assembly-source.zip",
       "previews": [
         {
           "path": "previews/nine-dragon-vein-utility-gallery.webp",
