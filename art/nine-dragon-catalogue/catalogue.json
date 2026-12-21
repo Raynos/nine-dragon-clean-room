@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T05:08:31.580897+00:00",
+  "updated": "2026-12-21T05:10:29.578564+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -10199,10 +10199,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-swallow-exchange-utilities",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-oriole-throat-air-vent-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-swallow-exchange-utilities"
+      ]
     },
     {
       "id": "utilities-infrastructure.roof-tank",
@@ -10326,10 +10329,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-conduit-lane",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-snail-grate-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-conduit-lane"
+      ]
     },
     {
       "id": "utilities-infrastructure.service-catwalk",
@@ -27902,6 +27908,32 @@
     }
   ],
   "packs": [
+    {
+      "name": "Moon Snail floor grate V2",
+      "desc": "600mm original footprint with genuine 14-fork cast vanes, three stays and twelve corner slots. 175mm lifted casting, 84 clear/84 solid probes plus 24 corner probes each LOD, zero binding in 65 lift samples. 22912/11044/6212 triangles, three draws.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-snail-grate-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-moon-snail-grate-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-moon-snail-grate-v2-2.webp",
+        "previews/ultra-moon-snail-grate-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Oriole Throat air vent V2",
+      "desc": "Exact Swallow Exchange fit and four anchors; physical bird guard and gore return, 448 wall probes, 64 clear+64 solid controls, 82.7% mouth aperture, 12 wall contacts. 54034/27164/11978 triangles, one draw each.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-oriole-throat-air-vent-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-oriole-throat-air-vent-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-oriole-throat-air-vent-v2-2.webp",
+        "previews/ultra-oriole-throat-air-vent-v2-3.webp"
+      ]
+    },
     {
       "name": "Pearl Loom hinged pipe insulation sleeve V2",
       "desc": "860mm repeat, three independent toggles precede 49 degree hinge swing. 31048/13368/8452 triangles, five draws; sampled real exported triangle clearance for 128mm fixture 1.939/1.801/1.449mm, 96 axial probes and 64 solid controls each. Not functional engineering.",
