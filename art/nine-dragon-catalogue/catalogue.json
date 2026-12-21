@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T02:36:58.802232+00:00",
+  "updated": "2026-12-21T02:38:18.793187+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -784,10 +784,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/noodle-stall",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-braid-steamer-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/noodle-stall"
+      ]
     },
     {
       "id": "west-market.produce-sloped-crate",
@@ -8020,10 +8023,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-seating-and-rain",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moonmoth-parasol-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-seating-and-rain"
+      ]
     },
     {
       "id": "street-clutter.street-trash-receptacle",
@@ -8261,10 +8267,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ward-notes-lunch-counter",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-clutter-estuary-return-bottle-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ward-notes-lunch-counter"
+      ]
     },
     {
       "id": "street-clutter.plastic-bottle",
@@ -8277,10 +8286,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-return-yard",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-spring-return-bottle-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-return-yard"
+      ]
     },
     {
       "id": "street-clutter.water-jug",
@@ -27554,6 +27566,57 @@
     }
   ],
   "packs": [
+    {
+      "name": "Cloud Braid cane steamer basket assembly V2",
+      "desc": "Three nested woven baskets, physically interlocking shoulders, propped lid and five pleated dumplings. Actual West Market stall placement, all tiers clear kettle and preserve 177,352 donor triangles. 24,696/9,746/2,338 tris, 6/3/3 draws; 24 contacts, 24 open/30 slat/36 wall controls per tier.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-braid-steamer-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-cloud-braid-steamer-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cloud-braid-steamer-v2-2.webp",
+        "previews/ultra-cloud-braid-steamer-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Estuary jade plum glass returns V2",
+      "desc": "Corrected three native LODs with 13 player-side pigment checks per tier; 6,928/1,728/696 tris. Far artwork mapped directly to opaque shell, corrected stripe defect.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-clutter-estuary-return-bottle-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-clutter-estuary-return-bottle-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-clutter-estuary-return-bottle-v2-2.webp"
+      ]
+    },
+    {
+      "name": "Moon Moth gathered folded parasol V2",
+      "desc": "19,560/7,714/1,978 tris one draw each, 11 cloth crests, original bounds. Corrected actual Kingfisher holder contact with zero pair intersections and 0.2mm clearance at floor. Actual native paired scene.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moonmoth-parasol-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-moonmoth-parasol-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-moonmoth-parasol-v2-2.webp",
+        "previews/ultra-moonmoth-parasol-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Jade Spring empty PET bottle V2",
+      "desc": "Exact Return Yard donor: hollow molded body and loose cap, original envelope within 0.46mm, 40 interior wall rays per tier; 9,252/4,336/768 tris, 3/3/1 draws. Far label integrated into opaque shell. Native preview uses alpha approximation, transmission engine proof pending.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-spring-return-bottle-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-jade-spring-return-bottle-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-jade-spring-return-bottle-v2-2.webp",
+        "previews/ultra-jade-spring-return-bottle-v2-3.webp"
+      ]
+    },
     {
       "name": "Rook Quay porcelain freight chest",
       "desc": "New reusable crate for existing catalogue target, compatible with exact original CL02 trolley, not an old crate replacement. Sea-green stiles, shaped carrying grips and lift-off lid; 14,128/4,552/1,408 tris four draws, 34 poses checked per tier.",
