@@ -11,6 +11,8 @@ export const BACKROOMS = [
   { id:'mint', district:'vein', floor:'V3', side:'south', x:-55, z:20, h:-44, dx:0, dz:1, width:2.81, depth:5.54, door:1.05, finish:'dark', title:'A Garden Under Nine Rings' },
 ] as const;
 
+export const ROOM_SHELL = { base: -.24, ceiling: 3.59, top: 3.81 } as const;
+
 export type Room = typeof BACKROOMS[number];
 export function local(r:Room,x:number,depth:number,height=0){
   return {x:r.x-r.dz*x+r.dx*depth,y:SQUARE_Y+r.h+height,z:r.z+r.dx*x+r.dz*depth};
@@ -32,11 +34,11 @@ export function backrooms(b:Build,district:string){
       b.box(shade,[p.x-a,p.x+a],[p.y+y0,p.y+y1],[p.z-c,p.z+c],{ghost});
     };
     const w=r.width,d=r.depth;
-    box(r.id==='wish'?'wood':'room',0,d/2,2*w,d,-.24,0);
-    box('dark',0,d/2,2*w,d,3.59,3.81);
-    box(r.finish,0,d-.083,2*w,.166,0,3.59);
+    box(r.id==='wish'?'wood':'room',0,d/2,2*w,d,ROOM_SHELL.base,0);
+    box('dark',0,d/2,2*w,d,ROOM_SHELL.ceiling,ROOM_SHELL.top);
+    box(r.finish,0,d-.083,2*w,.166,0,ROOM_SHELL.ceiling);
     for(const s of [-1,1]){
-      box(r.finish,s*(w-.083),d/2,.166,d,0,3.59);
+      box(r.finish,s*(w-.083),d/2,.166,d,0,ROOM_SHELL.ceiling);
       box('trim',s*(r.door+.03),.11,.115,.286,0,2.65);
       box('trim',s*(w-.18),d/2,.05,d,.1,.245);
       box('trim',s*(w-.18),d/2,.05,d,2.95,3.11);

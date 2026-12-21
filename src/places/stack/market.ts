@@ -4,6 +4,7 @@
 import { SILK_SPAN } from '../../core/canvas-roof';
 import { SQUARE_Y as F, world } from '../../ground/atlas';
 import type { Build } from '../build';
+import { BACKROOMS, ROOM_SHELL } from './backrooms';
 import { FISH_PUMP } from './fish-pump';
 import { awning, flats, line, pendant, pipes, shop, sign, stall, supper, X, Z } from './streets';
 
@@ -91,7 +92,8 @@ function gate(b: Build) {
 // fruit ramp (248–255). The hall needs both its ground-level aisle and
 // the running balcony 4.5 m above it. Keep a continuous clear span here.
 function rampBuilding(b: Build) {
-  const left = -61.92, east = -10.33, bend = -34;
+  const darkroom = BACKROOMS.find(r => r.id === 'print')!;
+  const left = -61.92, east = -10.33, bend = darkroom.x;
   const soffit = F - 32.1, ringCeiling = F - 3.12;
   // The outer frame stands at the walls of the valve room. The gap
   // between the gates and the two works entrances stays clear.
@@ -104,7 +106,13 @@ function rampBuilding(b: Build) {
   // The west block carries the fighting ring, the east one the stalls.
   // Leave the open approach from the valve catwalk on the east.
   b.box('slab', [left, bend], [soffit, F-12.34], [9.62, 21.94]);
-  b.box('slab', [bend, east], [soffit, ringCeiling], [9.62, 21.94]);
+  // The photographer's darkroom opens east off the ring. Seat its
+  // floor on the podium and carry the ramp over the room's own ceiling.
+  const back = bend + darkroom.depth, floor = F + darkroom.h;
+  b.box('slab', [back, east], [soffit, ringCeiling], [9.62, 21.94]);
+  b.box('slab', [bend, back], [soffit, ringCeiling], [darkroom.z + darkroom.width, 21.94]);
+  b.box('slab', [bend, back], [soffit, floor + ROOM_SHELL.base], [9.62, darkroom.z + darkroom.width]);
+  b.box('slab', [bend, back], [floor + ROOM_SHELL.top, ringCeiling], [9.62, darkroom.z + darkroom.width]);
   flats(b, X(9.38, -1), [left, bend], -31.95,
     ['wCwLLXCw', 'CBwPwBCL', 'TLwCXCTw', 'wCXBPwLw', 'wLLPwLCX'], 1346, 3.8, .34);
   flats(b, X(9.38, -1), [bend, east], -31.95,
