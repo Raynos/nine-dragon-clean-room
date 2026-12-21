@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T04:42:04.971863+00:00",
+  "updated": "2026-12-21T04:43:06.987892+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -9439,10 +9439,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-market-workshop-canonical",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-heron-vise-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-market-workshop-canonical"
+      ]
     },
     {
       "id": "workshop-service.component-cabinet",
@@ -9506,10 +9509,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-ward-repair",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-three-swifts-tool-stand-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-ward-repair"
+      ]
     },
     {
       "id": "workshop-service.wrench-peg-rack",
@@ -9669,10 +9675,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-ward-repair",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lotus-dial-receipt-book-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-ward-repair"
+      ]
     },
     {
       "id": "workshop-service.repair-stool",
@@ -27785,6 +27794,45 @@
     }
   ],
   "packs": [
+    {
+      "name": "Three Swifts precision pliers display V2",
+      "desc": "Three differently shaped snipe, parallel-tooth and round-nose pairs; sculpted herringbone grips, brass mechanics and original engraved cards. 30348/15896/8368 triangles eleven draws. Native jaw/tooth gaps, open grips, side cheeks, pivot and four foot controls; freshly rendered rebuilt GLBs against exact old South Ward donor.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-three-swifts-tool-stand-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-three-swifts-tool-stand-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-three-swifts-tool-stand-v2-2.webp",
+        "previews/ultra-three-swifts-tool-stand-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Lotus Dial repair receipt book V2",
+      "desc": "Original bilingual job 04817 matching carbon counterfoil, turned page, cloth binding and guarded pencil. Exact 184×160×48mm donor envelope. 32 genuine tear holes + 32 adjacent paper and 32 backing controls per tier, 26.8mm turned leaf clearance. 10146/6052/3558 triangles nine draws; exact recovered GLBs.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lotus-dial-receipt-book-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-lotus-dial-receipt-book-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-lotus-dial-receipt-book-v2-2.webp",
+        "previews/ultra-lotus-dial-receipt-book-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Blue Heron animated desk vise V2",
+      "desc": "Rounded cast shoulders and foot, moving jaw, exact old fixture. 10000/6856/3652 triangles 3 draws; actual 5.18s clip with 39 poses, four candidate pairs clear each, 15 face probes/pose, gap 23.78–83.78mm, 20 bolt holes/controls and 99 support samples. All GLBs rebuilt byte-identically after reset.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-heron-vise-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-blue-heron-vise-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-blue-heron-vise-v2-2.webp",
+        "previews/ultra-blue-heron-vise-v2-3.webp"
+      ]
+    },
     {
       "name": "Jade Rail No. 4 tool pegboard V2",
       "desc": "Original indexed jade board, brass/walnut corner, five separate tools and detachable hook bank. Rebuilt 36522/25050/3814 tris seven nodes/one atlas; 195 physical openings near/mid, 15 far. 2025 actual aperture rays and 405 controls, existing ten shanks ≥1.688mm conservative clearance; new native proof of recovered GLBs.",
