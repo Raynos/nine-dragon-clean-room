@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T09:22:16.111917+00:00",
+  "updated": "2026-12-21T09:24:45.229215+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -25997,10 +25997,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lastmaker-tools",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-redfin-linen-measure-v3",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lastmaker-tools"
+      ]
     },
     {
       "id": "ultra-lastmaker-tools.rolled-copper-eyelet-tray",
@@ -26546,10 +26549,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jadefold-supper-house",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-magnolia-drop-tea-shade-v2",
       "preview": "previews/ultra-jadefold-supper-house-hammered-tea-shade.webp",
-      "acceptance": "Editable metric source, actual visual proof, map/LOD tests, attribution/provenance."
+      "acceptance": "Editable metric source, actual visual proof, map/LOD tests, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jadefold-supper-house"
+      ]
     },
     {
       "id": "ultra-jadefold-supper-house.sea-fan-celadon",
@@ -27751,10 +27757,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cassia-house-joinery",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cassia-rain-thread-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cassia-house-joinery"
+      ]
     },
     {
       "id": "ultra-cassia-house-joinery.cashflower-sliding-lattice",
@@ -27771,10 +27780,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cassia-house-joinery",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cassia-rain-thread-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cassia-house-joinery"
+      ]
     },
     {
       "id": "ultra-cassia-house-joinery.honey-wax-drip-sill",
@@ -27791,10 +27803,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cassia-house-joinery",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cassia-rain-thread-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cassia-house-joinery"
+      ]
     },
     {
       "id": "ultra-cassia-house-joinery.swallowtail-screen-latch",
@@ -27811,10 +27826,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cassia-house-joinery",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cassia-rain-thread-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cassia-house-joinery"
+      ]
     },
     {
       "id": "ultra-cassia-house-joinery.cassia-scallop-rainhood",
@@ -27831,10 +27849,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cassia-house-joinery",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cassia-rain-thread-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cassia-house-joinery"
+      ]
     },
     {
       "id": "ultra-quiet-swallow-lantern.folding-shade-display",
@@ -28952,6 +28973,53 @@
     }
   ],
   "packs": [
+    {
+      "name": "Cassia Rain Thread • animated joinery",
+      "desc": "Five original measured joinery props, twelve separate native animated louver slats with 15° opening and return. Actual scene 40–56.8mm blade gaps and 61 sampled positions per tier, preserved original neutral mounts and open ray controls; original lattice, drip sill, canopy and decorative latch remastered with true PBR normal/tangent space. 15 byte-identical native GLBs with clean import.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cassia-rain-thread-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 15,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cassia-rain-thread-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cassia-rain-thread-v2-2.webp",
+        "previews/ultra-cassia-rain-thread-v2-3.webp",
+        "previews/ultra-cassia-rain-thread-v2-4.webp"
+      ]
+    },
+    {
+      "name": "Magnolia Drop • hammered tea shade",
+      "desc": "Spun/hollow copper shade with actual magnolia leaf repoussé relief 2.69–3.32mm, open 83–87mm clearance, independent native unlit/lit opal variants, original fixture mounts.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-magnolia-drop-tea-shade-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-magnolia-drop-tea-shade-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-magnolia-drop-tea-shade-v2-2.webp",
+        "previews/ultra-magnolia-drop-tea-shade-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Redfin • numbered linen measuring tape",
+      "desc": "Real curved 75.3cm ribbon with readable uninterrupted 00–75 cm scale, sewn closed folds, crimped caps and fitted five contact witnesses. Native three detail levels, original donor envelope within .2mm.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-redfin-linen-measure-v3",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-redfin-linen-measure-v3-1.webp",
+      "morePreviews": [
+        "previews/ultra-redfin-linen-measure-v3-2.webp",
+        "previews/ultra-redfin-linen-measure-v3-3.webp",
+        "previews/ultra-redfin-linen-measure-v3-assembly.webp"
+      ]
+    },
     {
       "name": "Jadefall • Sea Fan glazed sconce",
       "desc": "Real closed molded scallop ceramic shell with 18.5mm flute relief, 470 native thickness probes, formed wall-side fitting and exact original envelope/datum. Decorative unlit art, no gameplay.",
