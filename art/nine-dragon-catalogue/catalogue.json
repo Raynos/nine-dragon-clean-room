@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T08:31:20.064253+00:00",
+  "updated": "2026-12-21T08:33:57.710397+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -22989,10 +22989,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-wash-house",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloudline-fold-seam-pail-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-wash-house"
+      ]
     },
     {
       "id": "ultra-old-street-metal-closures.jade-corrugated-roller",
@@ -25660,10 +25663,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-quay-miniatures",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cardinal-pair-silk-knot-v2",
       "preview": "previews/ultra-lantern-quay-double-coin-silk-knot.webp",
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-quay-miniatures"
+      ]
     },
     {
       "id": "ultra-lantern-quay-miniatures.painted-eelgrass-toy-boat",
@@ -28790,6 +28796,36 @@
     }
   ],
   "packs": [
+    {
+      "name": "Cloudline • fold-seam wash pail",
+      "desc": "Actual 269.6–270.5 mm hollow metal vessel, formed seam, independently hinged handle, 21 native collision-clear pose/LOD tests and original seat/pins.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloudline-fold-seam-pail-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cloudline-fold-seam-pail-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cloudline-fold-seam-pail-v2-2.webp",
+        "previews/ultra-cloudline-fold-seam-pail-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Cardinal Pair • double coin silk ornament",
+      "desc": "Actual 25 alternating weave crossings, two pierced brass charms, 88 distinct tassel threads in near tier and original suspension eye. Independent native proof and byte-identical source.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cardinal-pair-silk-knot-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cardinal-pair-silk-knot-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cardinal-pair-silk-knot-v2-2.webp",
+        "previews/ultra-cardinal-pair-silk-knot-v2-3.webp"
+      ]
+    },
     {
       "name": "Willow Spindle • courtyard folding rack",
       "desc": "Real through drilled legs and copper pins, flat tenoned laths and three towel bars; separate closed cloth panels with no tested cloth/frame crossings. Original footprint, no dynamic cloth simulation.",
