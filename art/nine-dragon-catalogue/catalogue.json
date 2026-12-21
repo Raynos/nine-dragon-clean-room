@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T06:44:36.115726+00:00",
+  "updated": "2026-12-21T06:47:42.569467+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -20345,10 +20345,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fort-guardian",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinnabar-court-guardian-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fort-guardian"
+      ]
     },
     {
       "id": "ultra-horology.walnut-regulator-clock",
@@ -20547,10 +20550,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/xiangqi-tabletop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-river-xiangqi-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/xiangqi-tabletop"
+      ]
     },
     {
       "id": "xiangqi-tabletop.engraved-wooden-red-and-black-men",
@@ -20565,10 +20571,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/xiangqi-tabletop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-river-xiangqi-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/xiangqi-tabletop"
+      ]
     },
     {
       "id": "xiangqi-tabletop.stitched-indigo-storage-case",
@@ -20583,10 +20592,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/xiangqi-tabletop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-river-xiangqi-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/xiangqi-tabletop"
+      ]
     },
     {
       "id": "ultra-draped-fabrics.indigo-gathered-curtain-pair",
@@ -28349,6 +28361,36 @@
     }
   ],
   "packs": [
+    {
+      "name": "Jade River • Xiangqi tabletop set",
+      "desc": "Three independently loadable groups, board, fourteen master shapes with 32 named playing men, indigo case. Actual near glyph incisions, continuous zipper, oiled wood texture carriers and source. Original tabletop arrangement preserved.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-river-xiangqi-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 9,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-jade-river-xiangqi-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-jade-river-xiangqi-v2-2.webp",
+        "previews/ultra-jade-river-xiangqi-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Cinnabar Court • Eastern Terrace stone guardian",
+      "desc": "Original stone sculpture preserved; new fitted mane relief, aged gilt collar, woven ribbons, genuine hollow bell and twin-koi friezes. Exact donor geometry and footprint.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinnabar-court-guardian-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cinnabar-court-guardian-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cinnabar-court-guardian-v2-2.webp",
+        "previews/ultra-cinnabar-court-guardian-v2-3.webp"
+      ]
+    },
     {
       "name": "Moonwell • antique ceramic vase with optional quince",
       "desc": "Original credited James Ray Cock / Poly Haven CC0 vase and PBR retained; new cane cradle, seven-bore bronze stem holder, optional winter quince arrangement separated in glTF scene. Same original vessel; independent native fit.",
