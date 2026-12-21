@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T06:17:30.480095+00:00",
+  "updated": "2026-12-21T06:20:44.798657+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -12578,10 +12578,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sanitary",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lotus-vitreous-basin-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sanitary"
+      ]
     },
     {
       "id": "sanitary.recessed-enamel-shower-tray",
@@ -13613,10 +13616,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target; first pass, not approved final art",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/clockmaker",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-twin-hours-wall-clocks-v2",
       "preview": null,
-      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes."
+      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/clockmaker"
+      ]
     },
     {
       "id": "clockmaker.octagonal-brass-and-walnut-clock",
@@ -13630,10 +13636,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target; first pass, not approved final art",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/clockmaker",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-twin-hours-wall-clocks-v2",
       "preview": null,
-      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes."
+      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/clockmaker"
+      ]
     },
     {
       "id": "clockmaker.arched-mantel-clock",
@@ -28268,6 +28277,36 @@
     }
   ],
   "packs": [
+    {
+      "name": "Twin Hours municipal and walnut/brass wall clocks V2",
+      "desc": "Two distinct fitted original wall clocks; 6 native LOD GLBs. Exact V2 donor old 2534/1798 tris; new 12780/6668/2768 and 14236/7292/2552. Actual glass crystal and separate physical dial & hand nodes; 12 rotations each, minimum 1.859mm clearance. Original mounting positions preserved; both deterministic and clean validator.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-twin-hours-wall-clocks-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 6,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-twin-hours-wall-clocks-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-twin-hours-wall-clocks-v2-2.webp",
+        "previews/ultra-twin-hours-wall-clocks-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Lotus vitreous recessed washbasin V2",
+      "desc": "Exact R1 source 20-piece basin subset; original 36 companion shelf bracket clashes corrected to zero by slimming splashback 7.5mm at top. Genuine open deep molded bowl, eight real strainer apertures, three nozzle and five trap opening probes per tier. 13764/7348/4628 tris, original mount and companion preserved, native validator 0/0/0. Inert art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lotus-vitreous-basin-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-lotus-vitreous-basin-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-lotus-vitreous-basin-v2-2.webp",
+        "previews/ultra-lotus-vitreous-basin-v2-3.webp"
+      ]
+    },
     {
       "name": "Amber Moth glass counter display case V2",
       "desc": "Original exact external envelope within .001mm and seven watertight panes; added rear shelf clears existing jars by 22mm and original pouches by 56mm. Native seven-group unchanged fixture 46024 triangles. 8166/6702/1802 model tris, 3/3 deterministic clean; matched optical-v-solid and actual WebGL2 native renders, no game integration.",
