@@ -1,0 +1,67 @@
+{
+  "title": "Reed Shuttle 07 / five-rail airer",
+  "canonical": [
+    "micro-apartments.clothes-drying-rack"
+  ],
+  "designs": 1,
+  "newlyLinkedRows": 0,
+  "archives": [
+    {
+      "file": "game-kit.zip",
+      "bytes": 572658,
+      "sha256": "87d0f606cc7b695e04e69b17ec6123b2cb93adc13e536f6b17d891a590aabb10"
+    },
+    {
+      "file": "editable-source.zip",
+      "bytes": 35985,
+      "sha256": "6e7b59376427a7192804aca3f1f52e9e412fbcde4639c9fa319cd998a12cb37c"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "proofs/reed-shuttle-01.jpg",
+      "bytes": 182741,
+      "sha256": "9a9a480ac9c8d0c207195713c79046139acb51694cf099ca4984c769b7172016",
+      "pixels": [
+        1024,
+        774
+      ]
+    },
+    {
+      "file": "proofs/reed-shuttle-02.jpg",
+      "bytes": 86426,
+      "sha256": "7bba021d238c78e437151e568b5d3c25b676de954d15b8dfb214578c95891dda",
+      "pixels": [
+        1024,
+        774
+      ]
+    },
+    {
+      "file": "proofs/reed-shuttle-03.jpg",
+      "bytes": 255128,
+      "sha256": "43ae13200c969a0b9abb7ce953c8d4a25ab6eed20d0c993e0f93ce23dcc27cbf",
+      "pixels": [
+        1412,
+        567
+      ]
+    },
+    {
+      "file": "proofs/reed-shuttle-04.jpg",
+      "bytes": 217108,
+      "sha256": "aef37069ff38234a011de58f974a879a2912443e5ca343b9c69b6cdd3319c6c4",
+      "pixels": [
+        1412,
+        567
+      ]
+    },
+    {
+      "file": "proofs/reed-shuttle-05.jpg",
+      "bytes": 215557,
+      "sha256": "87f7ae2c5740937bc106ea9957c5cc56f7c44b2940015fb3ad82b9a9e0f72473",
+      "pixels": [
+        1024,
+        774
+      ]
+    }
+  ]
+}
