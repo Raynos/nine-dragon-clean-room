@@ -19,8 +19,8 @@ import { headsUrl } from '../heads/urls';
 import { BLOW } from '../hero/anim/animator';
 import { finisherOf, setPiece } from '../hero/anim/clips';
 import type { FallWay, HeroActionName, HeroState } from '../hero/state';
-import { Shapes, Shared } from '../town/shared';
-import { headOf, type Made, type Order } from '../town/tailor';
+import { headOf, Shapes, Shared } from '../town/shared';
+import type { Made, Order } from '../town/tailor';
 import { Lending } from './lend';
 import { kitOf, tailoring } from '../town/tailoring';
 

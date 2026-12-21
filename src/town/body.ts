@@ -9,8 +9,8 @@ import { armRoom, dyed, mannerOf, type Dye } from './clothes';
 import { Doll, LOOP, modeOf, work, type Job } from './jobs';
 import type { LookId } from './looks';
 import { PROPS, usedBy, type Prop } from './props';
-import { Shapes, Shared } from './shared';
-import { headOf, type Made, type Order } from './tailor';
+import { headOf, Shapes, Shared } from './shared';
+import type { Made, Order } from './tailor';
 
 /** s from one job to the next */
 const TURN = 0.45;

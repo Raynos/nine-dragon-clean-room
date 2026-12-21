@@ -4,10 +4,23 @@
 // read from whoever is being drawn. A head's face shapes would be part of its shader too, so they are put into its points
 // here instead (Shapes). Nothing of the look changes, and the hero kit knows nothing of it.
 import * as THREE from 'three/webgpu';
+import { Geo } from '../hero/geo';
+import type { HeadBuild, HeadMarks } from '../hero/head';
+import type { Made } from './tailor';
 import type { Hero } from '../hero/hero';
 import { givesWay } from './clearing';
 import type { LookId } from './looks';
 import { tailorLight, threads } from './stitching';
+
+// Restore the methods lost in the worker transfer. Keep the generator behind the worker fallback.
+export function headOf({ head }: Made): HeadBuild {
+  const { geo, shade, morphs, normals, marks, verts } = head;
+  return {
+    geo: Object.assign(new Geo(), geo),
+    shade: shade && Object.assign(new Geo(), shade),
+    morphs, morphNormals: normals ?? null, marks: marks as HeadMarks, verts,
+  };
+}
 
 /** what the shared shaders read from a mesh */
 interface Mine { threads: THREE.Vector4; age: number; skinWet: number; normalRow: number; sheet: THREE.Texture | null; face: THREE.Texture | null }

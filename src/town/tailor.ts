@@ -10,7 +10,7 @@ import { faceTexture } from '../hero/facetex';
 import * as wear from '../hero/garments';
 import { Geo, Skin } from '../hero/geo';
 import { workwear } from '../hero/workwear';
-import { buildHead, type HeadBuild, type HeadMarks } from '../hero/head';
+import { buildHead, type HeadMarks } from '../hero/head';
 import { resolveParams, TIERS, type BodyParams, type Tier } from '../hero/params';
 import type { Who } from '../heads/file';
 import { buildRig, sockets, type Rig } from '../hero/skeleton';
@@ -34,8 +34,6 @@ export function tailor(o: Order): Made {
   return { key: o.key, head: { geo: cutOf(h.geo), shade: h.shade && cutOf(h.shade), morphs: h.morphs, normals: h.morphNormals, marks, verts: h.verts }, face: cv?.transferToImageBitmap?.() ?? null, figure: o.figure ? cutFigure(p, rig, o, h.marks.lidClose) : null };
 }
 const cutOf = (g: Geo): Cut => ({ pos: g.pos, nrm: g.nrm, uv: g.uv, uv1: g.uv1, col: g.col, si: g.si, sw: g.sw, mat: g.mat, idx: g.idx });
-/** what create() takes */
-export function headOf(m: Made): HeadBuild { const { geo, shade, morphs, normals, marks, verts } = m.head, g = (c: Cut): Geo => Object.assign(new Geo(), c); return { geo: g(geo), shade: shade && g(shade), morphs, morphNormals: normals ?? null, marks: marks as HeadMarks, verts }; }
 
 function cutFigure(p: BodyParams, rig: Rig, o: Order, lidClose: number): Figure {
   const bones = reduced(rig.names);

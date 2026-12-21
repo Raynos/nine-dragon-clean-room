@@ -12,6 +12,7 @@
 - Moved the city drawing, growth, measurement and capture scripts into [tools/city](../tools/city/). Regenerated nine drawings and measured 95 routes in a scratch copy. The [prototype board](archive/README.md#earlier-progress-board) is archived with its original plan.
 - Tested a clean source export with the frozen lockfile, root and viewer typechecks, the game build and the complete guide build. The guide shows `Local build` when Git history is unavailable.
 - Grouped 26 scripts and helpers under [benchmarks, captures and playtests](../tools/README.md). Updated the active reports and command examples to match. Archived reports retain their historical paths.
+- Moved head reconstruction into [shared character rendering](../src/town/shared.ts). In production Chrome the opening used the character worker. Blocking `tailor-worker-*.js` on a fresh visit loaded the main-thread generator on demand. Both runs reached the square and accepted movement without page errors.
 
 ## What was in the tree
 
