@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T05:11:50.404416+00:00",
+  "updated": "2026-12-21T05:12:32.836704+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -10354,10 +10354,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-utility-luminaires",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-span-service-catwalk-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-utility-luminaires"
+      ]
     },
     {
       "id": "utilities-infrastructure.inspection-ladder",
@@ -10488,10 +10491,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-number-utility",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-koi-water-meter-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-number-utility"
+      ]
     },
     {
       "id": "utilities-infrastructure.disabled-utility-cabinet",
@@ -27914,6 +27920,32 @@
     }
   ],
   "packs": [
+    {
+      "name": "Willow Span service catwalk V2",
+      "desc": "Exact 2m module, four open removable grating cassettes, hollow rails, drain kickplate and original mount. 55826/16798/9090 triangles six draws, near 352 open/704 solid deck tests; 64 rail probes, 26 datum and 6 fixing checks per tier. Separate 12-tri collider 72 checks. Four deterministic GLBs.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-span-service-catwalk-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 4,
+      "preview": "previews/ultra-willow-span-service-catwalk-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-willow-span-service-catwalk-v2-2.webp",
+        "previews/ultra-willow-span-service-catwalk-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Tide Koi water meter box V2",
+      "desc": "Exact 372×326 mm original envelope, four rolled digit wheels behind physically bowed crystal, measured 4.64mm curvature and 12.59mm optical face gap. 13438/8354/5094 triangles, native validation and deterministic builds. Decorative artwork.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-koi-water-meter-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-tide-koi-water-meter-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-tide-koi-water-meter-v2-2.webp",
+        "previews/ultra-tide-koi-water-meter-v2-3.webp"
+      ]
+    },
     {
       "name": "Jade Dragon P-14 pressure dial housing V2",
       "desc": "Exact native donor pivot and 1270 old triangles replaced, adjacent manifold surfaces retained. Curved 2.5mm lens and actual needle sweep 42 degrees, 15 depth and thickness probes per LOD. 3714/2418/1490 triangles, three draws. GLTF validator zero errors and warnings. Decorative gauge only; glass transmission proof is noisy and device rendering untested.",
