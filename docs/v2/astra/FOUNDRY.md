@@ -4,6 +4,19 @@ Use this log to choose the next replacement. The first test is the object in the
 
 [Game](https://raynos.github.io/nine-dragon-clean-room/play/) · [Runtime selections](../../../v2/tools/foundry/selection.json) · [Rendering goals](GRAPHICS-MAXX.md) · [Tokyo light and material studies](REALISM.md)
 
+## What Dot built
+
+A **target** is one brief, such as the lantern arch, a particular coat or a surface treatment. **Packs** collect the work. The artist can deliver a replacement for an existing brief without creating a new target. A **GLB** is a file. One object often has two, detailed for close inspection and lighter for a view from across the street. Some GLBs are swatches, revisions or a whole scene. A working example in the catalogue shows the artist's scene. Only the comparisons below show the result in the game.
+
+| Git snapshot | Targets | Packs | Packs containing a portable GLB | Portable GLB entries | Estimated groups by name |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [0f69638](https://github.com/Raynos/nine-dragon-clean-room/tree/0f69638/art/nine-dragon-catalogue) | 1,535 | 294 | 220 | 1,774 | 933 |
+| [f6e52449](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e52449/art/nine-dragon-catalogue) | 1,535 | 380 | 306 | 1,956 | 1,024 |
+
+Dot reported 117 model files plus 15 material previews **in one hour** at the earlier snapshot. The table counts entire deliveries from Git. The last column groups filenames in a pack after removing common distance and platform labels. The archive sometimes has several versions of a single idea. That estimate cannot tell us how many finished objects are ready for an in-game camera.
+
+The [target inventory](FOUNDRY-TARGETS.csv) gives each brief its current source, pack availability and decision. At the second snapshot 1,080 briefs link to a kit containing a GLB, 17 to another portable delivery and 438 to source or other files. **Unreviewed** leaves a brief open for a future pass. The [live review counts](FOUNDRY-INDEX.md) distinguish actual choices from inventory.
+
 ## What to check when more art arrives
 
 Start with the [72 district decisions](FOUNDRY-INDEX.md) or filter the [pack inventory](FOUNDRY-PACKS.csv) by name, tree or selection. The inventory covers every folder at the review pin. Decisions describe individual objects. A shared pack can contribute one good piece and contain a dozen that have never been tested in the game.
@@ -11,10 +24,11 @@ Start with the [72 district decisions](FOUNDRY-INDEX.md) or filter the [pack inv
 ```sh
 git fetch --no-tags origin art:refs/remotes/origin/art
 python3 v2/tools/foundry/review.py
+python3 v2/tools/foundry/review.py --counts --from-ref 0f69638 --ref f6e52449
 python3 v2/tools/foundry/review.py --check
 ```
 
-The first command after the fetch compares the current art tip with the review pin. It prints target replacements, new portable versions, other folder edits and any missing or stale handoff details alongside the previous decision. The last command checks the reviewed snapshot, its pack hashes, selected runtime archives and both reports. Run these in a checkout with the art history. No branch change, raw archive merge or execution of artist code is involved.
+The first command after the fetch compares the current art tip with the review pin. It prints target replacements, new portable versions, other folder edits and any missing or stale handoff details alongside the previous decision. The last command checks the reviewed snapshot, its pack hashes, selected runtime archives and all three generated reports. Run these in a checkout with the art history. No branch change, raw archive merge or execution of artist code is involved.
 
 **20 December · [f6e52449](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue)** · 380 packs and 2,068 embedded GLB entries including historical material. The handoff pins 1,956 GLB entries in portable deliveries. A further 24 are inside source archives and 88 are outside that portable or source selection. Across the tree there are 2,035 unique GLBs by byte content. The thumbnail pass loaded 2,033 unchanged. A thumbnail proves the loader can display a file. It says little about a camera in motion or the fit to a character’s hand.
 
