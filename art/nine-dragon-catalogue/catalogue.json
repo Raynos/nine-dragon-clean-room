@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T02:32:33.682501+00:00",
+  "updated": "2026-12-21T02:33:13.056117+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -689,10 +689,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "animated-capable",
-      "scope": "proposed distinct asset; first-pass authored prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/west-market",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-twin-river-pump-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/west-market"
+      ]
     },
     {
       "id": "west-market.wet-market-weighing-scale",
@@ -27539,6 +27542,19 @@
     }
   ],
   "packs": [
+    {
+      "name": "Twin River fish-yard decorative pump manifold V2",
+      "desc": "Exact original aquarium scene, original eight skid and nine backplate samples. Real open mounts and decorative fan slots. 16,820/9,292/3,758 tris, 8/3/3 material batches, three verified native LODs. Decorative art, no real pump engineering.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-twin-river-pump-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-twin-river-pump-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-twin-river-pump-v2-2.webp",
+        "previews/ultra-twin-river-pump-v2-3.webp"
+      ]
+    },
     {
       "name": "Swallow Court nested storage baskets V2",
       "desc": "Purpose-built fit extension to original shop stockroom, not a false old-model replacement. Actual original open shelf socket, scanned 166,708 donor triangles. Three independently removable nested baskets; per-instance 22,590/6,538/1,398 tris, 3 draws complete stack. 29 native unnest poses per tier, zero intersections.",
