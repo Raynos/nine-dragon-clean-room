@@ -140,11 +140,11 @@ pnpm exec vite preview --config vite.config.ts --bypass-lock --outDir /tmp/nd-ph
 In another shell, use a Playwright installation with Chrome. Set `PLAYWRIGHT_MODULE` to the installation path when Playwright is outside the repository. Use an empty output directory per run. The default new run uses 1440×900. Set `PHYSICS_OTHER=1` to drive the opposite choices. Set `PHYSICS_AUDIO=1` to unlock the mixer and report any suspension during play. The phone switch selects the 402×874 WebGL2 touch layout on this computer. Add `PHYSICS_LANDSCAPE=1` for 874×402. The driver exercises the controller in both runs. Touch gestures and phone hardware need separate checks.
 
 ```bash
-PHYSICS_AUDIO=1 node tools/physics-journey.mjs http://127.0.0.1:47863/ /tmp/nd-physics-route
-PHYSICS_AUDIO=1 PHYSICS_PHONE=1 PHYSICS_OTHER=1 node tools/physics-journey.mjs \
+PHYSICS_AUDIO=1 node tools/playtest/physics-journey.mjs http://127.0.0.1:47863/ /tmp/nd-physics-route
+PHYSICS_AUDIO=1 PHYSICS_PHONE=1 PHYSICS_OTHER=1 node tools/playtest/physics-journey.mjs \
   http://127.0.0.1:47863/ /tmp/nd-physics-phone
-node tools/physics-journey-report.mjs /tmp/nd-physics-phone > /tmp/nd-physics-phone.json
-node tools/physics-journey-report.mjs /tmp/nd-physics-route > /tmp/nd-physics-report.json
+node tools/playtest/physics-journey-report.mjs /tmp/nd-physics-phone > /tmp/nd-physics-phone.json
+node tools/playtest/physics-journey-report.mjs /tmp/nd-physics-route > /tmp/nd-physics-report.json
 pnpm test tests/stack-rail-art.test.ts tests/chapter/broadcast-lens.test.ts \
   tests/physics.test.ts tests/never-stuck.test.ts --maxWorkers=1
 ```

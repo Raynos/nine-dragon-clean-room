@@ -1,5 +1,5 @@
 // Matched lens on the ordinary street plane and on the active lower level.
-// PLAYWRIGHT_MODULE=/path/to/playwright node tools/bench-paving.mjs <game URL> <output folder> [--day|--night]
+// PLAYWRIGHT_MODULE=/path/to/playwright node tools/bench/paving.mjs <game URL> <output folder> [--day|--night]
 import assert from 'node:assert/strict';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';

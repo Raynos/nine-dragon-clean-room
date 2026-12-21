@@ -1,4 +1,4 @@
-// PLAYWRIGHT_MODULE=/path/to/playwright node tools/bench-phone.mjs URL output.json [--gpu|--webkit] [--landscape|--viewport=360x780] [--throttle] [--cold-only] [--graphics] [--profile]
+// PLAYWRIGHT_MODULE=/path/to/playwright node tools/bench/phone.mjs URL output.json [--gpu|--webkit] [--landscape|--viewport=360x780] [--throttle] [--cold-only] [--graphics] [--profile]
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';

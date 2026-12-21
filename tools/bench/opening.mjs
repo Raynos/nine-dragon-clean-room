@@ -1,5 +1,5 @@
 // Measure the same unskipped production opening with or without canvas capture.
-// PLAYWRIGHT_MODULE=/path/to/playwright node tools/bench-opening.mjs <url> <result.json> [--phone] [--record] [--profile] [--boot]
+// PLAYWRIGHT_MODULE=/path/to/playwright node tools/bench/opening.mjs <url> <result.json> [--phone] [--record] [--profile] [--boot]
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 

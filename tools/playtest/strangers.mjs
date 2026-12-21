@@ -1,5 +1,5 @@
 // The strangers' test, its pictures: can somebody who has never been here tell which way to go, with no marker on the screen?
-//   node tools/strangers.mjs <page> <out> [+m] [quest ...]     page: a dev server's address; out: a folder
+//   node tools/playtest/strangers.mjs <page> <out> [+m] [quest ...]     page: a dev server's address; out: a folder
 // +7: every spot 7 m further along its walk than it would be, for viewers who are to see other pictures than the last.
 // For each walk of a quest it stops where the walk begins, at every turn of it and every 40 m between, hides the marker, the box
 // and the hero, and takes four square pictures at head height that go once round: A to D, each to the right of the last. Which
@@ -9,7 +9,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 
 const [page, out, ...rest] = process.argv.slice(2), only = rest.filter((a) => !a.startsWith('+')), ALONG = Number(rest.find((a) => a.startsWith('+')) ?? 0), quests = only.length ? only : ['covered-road', 'doors-that-stick', 'every-lantern-leans', 'the-nineteenth-step', 'weighing-the-kitchen'];
-if (!page || !out) { console.error('node tools/strangers.mjs <page> <out> [quest ...]'); process.exit(1); }
+if (!page || !out) { console.error('node tools/playtest/strangers.mjs <page> <out> [quest ...]'); process.exit(1); }
 const ab = (...a) => execFileSync('agent-browser', a, { encoding: 'utf8', maxBuffer: 1 << 26, env: { ...process.env, AGENT_BROWSER_SESSION: process.env.AGENT_BROWSER_SESSION ?? 'v2-strangers' } }).trim();
 const run = (js) => { const r = ab('eval', js); try { return JSON.parse(JSON.parse(r)); } catch { try { return JSON.parse(r); } catch { throw new Error(r.slice(0, 600)); } } };
 const sleep = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);

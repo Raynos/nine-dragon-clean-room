@@ -1,4 +1,4 @@
-// PLAYWRIGHT_MODULE=/path/to/playwright node tools/bench-tea.mjs URL OUT [--portrait|--landscape|--compact]
+// PLAYWRIGHT_MODULE=/path/to/playwright node tools/bench/tea.mjs URL OUT [--portrait|--landscape|--compact]
 // Place a fresh courier by each stop. Use real controls, then revisit the room from a saved game.
 import assert from 'node:assert/strict';
 import { mkdirSync, writeFileSync } from 'node:fs';

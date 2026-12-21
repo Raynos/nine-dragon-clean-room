@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 // Run the fixed look loop against tools/look/vite.config.ts, using a fresh headless
 // Chrome profile. PLAYWRIGHT_PATH may point to a separate Playwright installation.
-//   node tools/street-capture.mjs --tag=road-a --views=street,street-back
+//   node tools/capture/street-capture.mjs --tag=road-a --views=street,street-back
 import { createRequire } from 'node:module';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { homedir } from 'node:os';
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright');
 const opts = Object.fromEntries(process.argv.slice(2).map(s => s.replace(/^--/, '').split('=')));
-const stand = opts.stand || 'street', tag = opts.tag || 's1', base = opts.url || 'http://127.0.0.1:47439/';
+const stand = opts.stand || 'street', tag = opts.tag || 's1', base = opts.url || 'http://127.0.0.1:47341/';
 const out = opts.out || join(homedir(), '.cache', 'nine-dragon-look', 'street');
 const tiers = (opts.tiers || 'desktop,phone').split(',');
 mkdirSync(out, { recursive: true });

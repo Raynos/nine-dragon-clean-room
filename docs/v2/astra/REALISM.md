@@ -37,7 +37,7 @@ Watch the hanging edge above the laundry, then look up to the left of the white 
 
 In a shower, watch the ginger cat by the food stall. It prefers a dry route round the drip. It can still cross water to escape or if the alternative is blocked. It checks the actual walking surface, including any shutter that has moved. The [animal](../../../tests/render/animals.test.ts) and [cloth](../../../tests/render/street-wind.test.ts) checks cover both changes.
 
-With the gusts enabled, the [visibility replay](../../../tools/bench-detail.mjs) matched the full-detail reference and repeated control on all twelve phone views. The highest triangle count was 891,970. The most expensive view by draw count used 243 calls.
+With the gusts enabled, the [visibility replay](../../../tools/bench/detail.mjs) matched the full-detail reference and repeated control on all twelve phone views. The highest triangle count was 891,970. The most expensive view by draw count used 243 calls.
 
 ## Where a hand turns on the stair
 

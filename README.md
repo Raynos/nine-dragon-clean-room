@@ -27,4 +27,4 @@ Use Node 24 and pnpm 10. Install with `pnpm install --frozen-lockfile`, run `pnp
 | `pnpm preview` | Serve the production game locally |
 | `pnpm site` | Build the public guide, game under `play/` and graphics study under `look/` in `dist-site/` |
 
-The game starts at [src/main.ts](src/main.ts). Tests live in [tests/](tests/), build and review tools in [tools/](tools/), recorded dialogue in [voices/](voices/) and the guide in [site/](site/). The [deployment workflow](.github/workflows/pages.yml) builds the same game. Local save names still include `v2` so existing players can continue.
+The game starts at [src/main.ts](src/main.ts). Tests live in [tests/](tests/), build and review tools in [tools/](tools/README.md), recorded dialogue in [voices/](voices/) and the guide in [site/](site/). The [deployment workflow](.github/workflows/pages.yml) builds the same game. Local save names still include `v2` so existing players can continue.

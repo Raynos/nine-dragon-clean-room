@@ -1,4 +1,4 @@
-// PLAYWRIGHT_MODULE=/path/to/playwright node tools/square-exploration.mjs <production URL> <report.json> [--walk-skip] [--opening-only | --table-only | --tea [--sit-now] | roof-save.json]
+// PLAYWRIGHT_MODULE=/path/to/playwright node tools/playtest/square-exploration.mjs <production URL> <report.json> [--walk-skip] [--opening-only | --table-only | --tea [--sit-now] | roof-save.json]
 // Set SQUARE_SAVE to export the real in-browser rooftop checkpoint from a fresh visit.
 import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';

@@ -1,5 +1,5 @@
 // Replay one trip to the parcel register in Chrome. Start at the desk on a fresh chapter fixture.
-// PLAYWRIGHT_MODULE=/path/to/playwright node tools/bench-dispatch.mjs <game URL> <output> [--portrait|--landscape] [--practice]
+// PLAYWRIGHT_MODULE=/path/to/playwright node tools/bench/dispatch.mjs <game URL> <output> [--portrait|--landscape] [--practice]
 import assert from 'node:assert/strict';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';

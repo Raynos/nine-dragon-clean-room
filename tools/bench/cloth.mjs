@@ -1,5 +1,5 @@
 // Repeatable round trip with the real spring, actor pool, controls and HUD.
-// PLAYWRIGHT_MODULE=/path/to/playwright node tools/bench-cloth.mjs <url> <file.json> [--phone]
+// PLAYWRIGHT_MODULE=/path/to/playwright node tools/bench/cloth.mjs <url> <file.json> [--phone]
 import { writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 

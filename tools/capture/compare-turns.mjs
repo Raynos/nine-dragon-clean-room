@@ -1,4 +1,4 @@
-// node tools/compare-turns.mjs <before.jsonl> <after.jsonl>
+// node tools/capture/compare-turns.mjs <before.jsonl> <after.jsonl>
 // Only compare like views. The fast survey alone does not hold the spring,
 // so a pair of independent runs at the same seed won't meet this test.
 import { readFileSync } from 'node:fs';

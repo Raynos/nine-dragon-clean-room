@@ -1,4 +1,4 @@
-// node tools/physics-journey-report.mjs <physics-journey output directory>
+// node tools/playtest/physics-journey-report.mjs <physics-journey output directory>
 import { createReadStream, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';

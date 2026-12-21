@@ -1,4 +1,4 @@
-// PLAYWRIGHT_MODULE=/path/to/playwright node tools/bench-boot.mjs PREVIEW_URL
+// PLAYWRIGHT_MODULE=/path/to/playwright node tools/bench/boot.mjs PREVIEW_URL
 // Start the production build in disposable tabs. Simulate the CDN responses
 // in the browser only. No files are removed from the server.
 import assert from 'node:assert/strict';

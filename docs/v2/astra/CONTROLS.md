@@ -69,14 +69,14 @@ Use the save exporter and frozen production build from the [save audit](STABILIT
 
 ```bash
 export PLAYWRIGHT_MODULE=/path/to/playwright
-node tools/bench-dispatch.mjs http://127.0.0.1:47858/ /tmp/dispatch-keys
-node tools/bench-dispatch.mjs http://127.0.0.1:47858/ /tmp/dispatch-tall --portrait
-node tools/bench-dispatch.mjs http://127.0.0.1:47858/ /tmp/dispatch-wide --landscape
-node tools/bench-dispatch.mjs http://127.0.0.1:47858/ /tmp/dispatch-practice --portrait --practice
-node tools/controls-browser.mjs http://127.0.0.1:47858/ /tmp/nd-qa-save.open-gates.json /tmp/controls-desktop.json
-node tools/controls-browser.mjs http://127.0.0.1:47858/ /tmp/nd-qa-save.open-gates.json /tmp/controls-phone.json --phone
-node tools/controls-browser.mjs http://127.0.0.1:47858/ /tmp/nd-qa-save.open-gates.json /tmp/controls-roof.json --roof-only
-node tools/controls-browser.mjs http://127.0.0.1:47858/ /tmp/nd-qa-save.open-gates.json /tmp/controls-rack.json --phone --rack-only
+node tools/bench/dispatch.mjs http://127.0.0.1:47858/ /tmp/dispatch-keys
+node tools/bench/dispatch.mjs http://127.0.0.1:47858/ /tmp/dispatch-tall --portrait
+node tools/bench/dispatch.mjs http://127.0.0.1:47858/ /tmp/dispatch-wide --landscape
+node tools/bench/dispatch.mjs http://127.0.0.1:47858/ /tmp/dispatch-practice --portrait --practice
+node tools/playtest/controls-browser.mjs http://127.0.0.1:47858/ /tmp/nd-qa-save.open-gates.json /tmp/controls-desktop.json
+node tools/playtest/controls-browser.mjs http://127.0.0.1:47858/ /tmp/nd-qa-save.open-gates.json /tmp/controls-phone.json --phone
+node tools/playtest/controls-browser.mjs http://127.0.0.1:47858/ /tmp/nd-qa-save.open-gates.json /tmp/controls-roof.json --roof-only
+node tools/playtest/controls-browser.mjs http://127.0.0.1:47858/ /tmp/nd-qa-save.open-gates.json /tmp/controls-rack.json --phone --rack-only
 pnpm test tests/input.test.ts tests/combat/touch.test.ts tests/combat/lens.test.ts tests/chapter/ride-exit.test.ts tests/chapter/carriage.test.ts tests/chapter/ending.test.ts tests/chapter/escape.test.ts tests/stack-rail-art.test.ts --maxWorkers=2
 ```
 

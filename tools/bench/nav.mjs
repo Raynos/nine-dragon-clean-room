@@ -1,8 +1,8 @@
 // Drive the real Stack controller without a renderer and replay its exact path queries.
-// node tools/bench-nav.mjs <report.json> [<baseline flat-nav.ts>] [legs] [desktop]
+// node tools/bench/nav.mjs <report.json> [<baseline flat-nav.ts>] [legs] [desktop]
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
-import { driveStack, openStackSave } from './bench-stack.mjs';
+import { driveStack, openStackSave } from './stack.mjs';
 
 const [, , report, baselinePath, count = '4', device] = process.argv;
 const legs = Number(count), mobile = device !== 'desktop';

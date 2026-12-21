@@ -1,5 +1,5 @@
 // Production Chrome proof using CDP touch and ordinary keyboard/mouse events.
-// PLAYWRIGHT_MODULE=/path/to/playwright node tools/controls-browser.mjs <url> <journey-saves.json> <report.json> [--phone] [--aim-only] [--train-only]
+// PLAYWRIGHT_MODULE=/path/to/playwright node tools/playtest/controls-browser.mjs <url> <journey-saves.json> <report.json> [--phone] [--aim-only] [--train-only]
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';

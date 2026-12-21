@@ -387,7 +387,7 @@ its own is `?place=dragon-gate-square&dress=1`.
 | Heart, facing the temple   | 89    | 0.57M     |
 | Heart, facing north        | 106   | 0.66M     |
 
-Bench (`tools/bench.mjs`, 60 s, processor slowed 4 times): the look
+Bench (`tools/bench/run.mjs`, 60 s, processor slowed 4 times): the look
 builds no pipeline in play. What is left is the street's own things at
 first sight (a lion, figures, furniture, each person's materials): one
 pipeline and four frames over 50 ms, against none in plain shades, where
@@ -613,9 +613,9 @@ What the stand proved, and where it lives:
   twice the city's against the shade, warm (1, 0.8, 0.55); haze 0.013 a
   metre; field gain 0.75 (phone 1.0).
 
-Brightness is measured, not judged by eye: `node tools/grey.mjs a.png`
+Brightness is measured, not judged by eye: `node tools/capture/grey.mjs a.png`
 (mean grey 31 to 42 %, 3 to 15 % of the frame under 15 % grey, the band of
-the sixty day paintings); `tools/bench.mjs` prints it after its timed play.
+the sixty day paintings); `tools/bench/run.mjs` prints it after its timed play.
 
 | frame            | mean grey | under 15 % | draws | triangles |
 |------------------|-----------|------------|-------|-----------|

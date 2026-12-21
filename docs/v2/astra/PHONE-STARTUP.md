@@ -138,11 +138,11 @@ python3 -m http.server 47725 --bind 127.0.0.1 --directory /tmp/nd-phone-preview
 Run each profile sequentially with a Playwright installation available through `PLAYWRIGHT_MODULE` or the current Node module resolution.
 
 ```sh
-node tools/bench-phone.mjs http://127.0.0.1:47725/ /tmp/phone-gl.json
-node tools/bench-phone.mjs http://127.0.0.1:47725/ /tmp/phone-gpu.json --gpu --graphics
-node tools/bench-phone.mjs http://127.0.0.1:47725/ /tmp/phone-landscape.json --landscape --throttle
-node tools/bench-phone.mjs http://127.0.0.1:47725/ /tmp/phone-small.json --viewport=360x780 --throttle
-node tools/bench-phone.mjs http://127.0.0.1:47725/ /tmp/phone-webkit.json --webkit
+node tools/bench/phone.mjs http://127.0.0.1:47725/ /tmp/phone-gl.json
+node tools/bench/phone.mjs http://127.0.0.1:47725/ /tmp/phone-gpu.json --gpu --graphics
+node tools/bench/phone.mjs http://127.0.0.1:47725/ /tmp/phone-landscape.json --landscape --throttle
+node tools/bench/phone.mjs http://127.0.0.1:47725/ /tmp/phone-small.json --viewport=360x780 --throttle
+node tools/bench/phone.mjs http://127.0.0.1:47725/ /tmp/phone-webkit.json --webkit
 ```
 
 The JSON contains absolute phase times, drawn-frame times, opening shots and audio playback, resource timing from the main page and active workers, Chrome heap and process samples, and Three's end-of-run memory counters. `--graphics` records WebGPU texture descriptors, and `--profile` records Chrome's sampled CPU and allocation profiles from navigation to the menu. WebKit runs the same story checks, with keyboard movement for the final probe because the Chrome touch-injection protocol is unavailable. Use repeated fresh-browser runs to establish a stable time and memory range.
@@ -161,7 +161,7 @@ Waiting for a program query used to stop the timer and block the cover. The city
 
 The last run played all nine opening shots, with all four voice keys live. A native drag moved the courier from x = −104 to −92.7 m. Native refresh reached Continue in 5.82 s. The sampler saw a peak of 1,692 MiB in the WebContent process and 664 MiB in the GPU process over 115 seconds. These are separate process RSS measurements on a Mac. They can share pages and do not measure the phone's kill threshold. The cold start and memory goals remain open.
 
-To reproduce, build with `pnpm build`, pass the production output directory to [bench-safari.mjs](../../../tools/bench-safari.mjs), then open the printed loopback URL in Simulator. Add `?drivers=1` to time calls. Use New Game, wait for control, move, refresh and choose Continue. Check the JSON lines for errors, long gaps, voice playback, control and the second menu. The test server adds the observer only to its local response. No player data leaves the machine.
+To reproduce, build with `pnpm build`, pass the production output directory to [the Safari benchmark](../../../tools/bench/safari.mjs), then open the printed loopback URL in Simulator. Add `?drivers=1` to time calls. Use New Game, wait for control, move, refresh and choose Continue. Check the JSON lines for errors, long gaps, voice playback, control and the second menu. The test server adds the observer only to its local response. No player data leaves the machine.
 
 ## Resident memory after the shader queue
 
@@ -188,9 +188,9 @@ A stationary WebGL2 comparison at 844 × 390 toggled just this check, then resto
 | Tailor, facing the Square | 1,090,654 | 749,906 | 0 |
 | Running east under the stairs | 1,271,621 | 881,084 | 0 |
 
-[bench-detail](../../../tools/bench-detail.mjs) now restores the hidden batches of repeated fixtures as well as all the compacted district triangles and the hidden Switch House machinery for its reference image. On a fresh local production build with rain, the six portrait captures peaked at 794,588 triangles and 234 draws. The six landscape captures peaked at 906,144 triangles and 243 draws. All twelve matched the reference and repeated control pixel for pixel. The full reference includes older optimizations switched off as well. Its counts cannot measure the gain from this patch alone.
+[bench-detail](../../../tools/bench/detail.mjs) now restores the hidden batches of repeated fixtures as well as all the compacted district triangles and the hidden Switch House machinery for its reference image. On a fresh local production build with rain, the six portrait captures peaked at 794,588 triangles and 234 draws. The six landscape captures peaked at 906,144 triangles and 243 draws. All twelve matched the reference and repeated control pixel for pixel. The full reference includes older optimizations switched off as well. Its counts cannot measure the gain from this patch alone.
 
 ```sh
-node tools/bench-detail.mjs 'http://127.0.0.1:4173/?rain=1' /tmp/nd-portrait
-node tools/bench-detail.mjs 'http://127.0.0.1:4173/?rain=1' /tmp/nd-landscape --landscape
+node tools/bench/detail.mjs 'http://127.0.0.1:4173/?rain=1' /tmp/nd-portrait
+node tools/bench/detail.mjs 'http://127.0.0.1:4173/?rain=1' /tmp/nd-landscape --landscape
 ```

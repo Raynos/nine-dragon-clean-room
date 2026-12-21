@@ -2,7 +2,7 @@
 //
 // three.js throws a shader away when the last mesh using it is disposed. The city's meshes come and go with the hero, so
 // the same seventy shaders were built again every time a street was dressed: 280 builds in 40 s of play, each holding
-// the frame. There are few different ones (tools/bench.mjs counts them), so keeping them costs little.
+// the frame. There are few different ones (tools/bench/run.mjs counts them), so keeping them costs little.
 // This reaches inside three.js 0.187: tests/render/keep.test.ts fails if an upgrade moves the parts it needs.
 import type * as THREE from 'three/webgpu';
 

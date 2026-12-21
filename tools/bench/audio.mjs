@@ -1,5 +1,5 @@
 // Record the production mixer in isolation and verify the game's page-life audio.
-// PLAYWRIGHT_MODULE=/path/to/playwright node tools/bench-audio.mjs <url> <output-prefix> [--phone]
+// PLAYWRIGHT_MODULE=/path/to/playwright node tools/bench/audio.mjs <url> <output-prefix> [--phone]
 import { spawnSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';

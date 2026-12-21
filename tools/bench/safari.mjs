@@ -1,6 +1,6 @@
 // Serve a local production build to iOS Simulator. No app code or file on
 // disk is changed. Use an isolated simulator and tap the actual menu button.
-// node tools/bench-safari.mjs <built play directory> [port]
+// node tools/bench/safari.mjs <built play directory> [port]
 // xcrun simctl openurl <simulator-id> 'http://127.0.0.1:47680/?drivers=1'
 // Drop ?drivers=1 for an uninstrumented renderer. Each stdout line is a
 // batch of [ms since navigation, event, ...details]. Frames count RAF

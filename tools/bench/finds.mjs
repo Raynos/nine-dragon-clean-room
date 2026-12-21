@@ -1,10 +1,10 @@
-// PLAYWRIGHT_MODULE=/path/to/playwright node tools/bench-finds.mjs URL OUT [--portrait|--landscape]
+// PLAYWRIGHT_MODULE=/path/to/playwright node tools/bench/finds.mjs URL OUT [--portrait|--landscape]
 // Move to each pickup, use the ordinary controls, then open a new tab on the actual save.
 import assert from 'node:assert/strict';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
-import { openStackSave } from './bench-stack.mjs';
+import { openStackSave } from './stack.mjs';
 
 const [, , base, dir, layout = 'desktop'] = process.argv;
 const portrait = layout === '--portrait', phone = portrait || layout === '--landscape';

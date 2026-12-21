@@ -11,6 +11,7 @@
 - Kept local audio notes and the two independent Sites repositories outside this checkout’s tracked content.
 - Moved the city drawing, growth, measurement and capture scripts into [tools/city](../tools/city/). Regenerated nine drawings and measured 95 routes in a scratch copy. The [prototype board](archive/README.md#earlier-progress-board) is archived with its original plan.
 - Tested a clean source export with the frozen lockfile, root and viewer typechecks, the game build and the complete guide build. The guide shows `Local build` when Git history is unavailable.
+- Grouped 26 scripts and helpers under [benchmarks, captures and playtests](../tools/README.md). Updated the active reports and command examples to match. Archived reports retain their historical paths.
 
 ## What was in the tree
 

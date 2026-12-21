@@ -1,5 +1,5 @@
 // Chrome save and restart audit for the production Stack.
-// node tools/save-browser.mjs <production URL> <CHAPTER_SAVE_REPORT prefix> <report.jsonl>
+// node tools/playtest/save-browser.mjs <production URL> <CHAPTER_SAVE_REPORT prefix> <report.jsonl>
 import { deepStrictEqual, ok } from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { appendFileSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';

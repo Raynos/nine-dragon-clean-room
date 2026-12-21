@@ -39,7 +39,7 @@ Use the production build and exported open-gates save from the [save audit](STAB
 `--board-only` isolates the recovery job. `NAVIGATION_IMAGES=/tmp/navigation-images` saves work-board and clock-shop screenshots.
 
 ```bash
-PLAYWRIGHT_MODULE=/path/to/playwright node tools/navigation-browser.mjs \
+PLAYWRIGHT_MODULE=/path/to/playwright node tools/playtest/navigation-browser.mjs \
   http://127.0.0.1:47858/ /tmp/nd-qa-save.open-gates.json /tmp/navigation.json
 pnpm test tests/chapter/navigation.test.ts tests/chapter/directions.test.ts \
   tests/chapter/contracts.test.ts tests/chapter/hunts.test.ts \

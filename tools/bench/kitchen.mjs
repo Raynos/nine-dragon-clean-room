@@ -1,10 +1,10 @@
-// PLAYWRIGHT_MODULE=/path/to/playwright node tools/bench-kitchen.mjs URL OUT [--portrait|--landscape]
+// PLAYWRIGHT_MODULE=/path/to/playwright node tools/bench/kitchen.mjs URL OUT [--portrait|--landscape]
 // Make one visit with an open map, then return in a fresh tab with the actual save.
 import assert from 'node:assert/strict';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
-import { openStackSave } from './bench-stack.mjs';
+import { openStackSave } from './stack.mjs';
 
 const [, , base, dir, layout = 'desktop'] = process.argv;
 const portrait = layout === '--portrait', phone = portrait || layout === '--landscape';

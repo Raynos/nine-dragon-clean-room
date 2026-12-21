@@ -2,12 +2,12 @@
 // triangle in its original order including the covered machinery and all
 // instanced fixtures from the active neighbourhoods, then the
 // packed index again at the same time.
-// PLAYWRIGHT_MODULE=/path/to/playwright node tools/bench-detail.mjs <game URL> <output folder> [--landscape]
+// PLAYWRIGHT_MODULE=/path/to/playwright node tools/bench/detail.mjs <game URL> <output folder> [--landscape]
 import assert from 'node:assert/strict';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
-import { openStackSave, driveStack } from './bench-stack.mjs';
+import { openStackSave, driveStack } from './stack.mjs';
 
 const [, , base, dir] = process.argv;
 if (!base || !dir) throw Error('Expected game URL and output directory');

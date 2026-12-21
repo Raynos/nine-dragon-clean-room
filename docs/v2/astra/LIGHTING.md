@@ -15,15 +15,15 @@ Top to bottom, compare the steam by the Market sign, the edge of the Ward unifor
 | 1440 × 900 WebGPU | 347 → 563 / 600 | 240 → 377 / 400 | 166 → 374 / 600 | 37.44% | 9.40% |
 | 402 × 874 WebGL2 phone tier | 331 → 520 / 600 | 240 → 351 / 400 | 162 → 331 / 600 | 37.29% | 9.48% |
 
-[Grey](../../../tools/grey.mjs) checks both mean grey of 31–42% and 3–15% of pixels below 15% grey. The tighter count uses 32–39% and 5–12%. Of the 80 portrait misses, 43 have too much shadow and 37 too little. All 600 portrait means fell within range. Play on a physical phone still needs a separate check. A picture of a wall can pass this test.
+[Grey](../../../tools/capture/grey.mjs) checks both mean grey of 31–42% and 3–15% of pixels below 15% grey. The tighter count uses 32–39% and 5–12%. Of the 80 portrait misses, 43 have too much shadow and 37 too little. All 600 portrait means fell within range. Play on a physical phone still needs a separate check. A picture of a wall can pass this test.
 
 **Reproduce.** Freeze the same game around `ae4f3e95`. Swap only `src/look/{meter,post}.ts` between the first meter (`b04a0f48`) and this version. In each tier use one reference file for both passes. Record 16 sites per district and four on the train. At each site inspect four bearings, up and down. For portrait add `--tier=phone --gl=1` to all captures and change the settle count to 28. The local evidence folder `04-light` holds the originals, the two reference lists, intermediate meters and complete JSON reports.
 
 ```sh
-node tools/turns.mjs --url="$GAME" --out=/tmp/ref --seed=94236
-node tools/turns.mjs --url="$FIRST" --out=/tmp/a --seed=94236 --replay=/tmp/ref/results-0.jsonl --settle=36
-node tools/turns.mjs --url="$CURRENT" --out=/tmp/f --seed=94236 --replay=/tmp/ref/results-0.jsonl --settle=36
-node tools/compare-turns.mjs /tmp/a/results-0.jsonl /tmp/f/results-0.jsonl
+node tools/capture/turns.mjs --url="$GAME" --out=/tmp/ref --seed=94236
+node tools/capture/turns.mjs --url="$FIRST" --out=/tmp/a --seed=94236 --replay=/tmp/ref/results-0.jsonl --settle=36
+node tools/capture/turns.mjs --url="$CURRENT" --out=/tmp/f --seed=94236 --replay=/tmp/ref/results-0.jsonl --settle=36
+node tools/capture/compare-turns.mjs /tmp/a/results-0.jsonl /tmp/f/results-0.jsonl
 ```
 
 A fresh survey exercises the camera, while replay fixes the lens. Zero camera points classified inside a solid on the paired test. Manual inspection found obstructed Market and Archive views. The awnings and stair landing have separate fixes (`8d8c3463`, `f2735d33`). Do a fresh walk after changing collision or moving a building.
@@ -40,7 +40,7 @@ Chrome updates the render clock on every display refresh. At half rate the phone
 | Mean alone in range | 515 / 600 | 594 / 600 |
 | Too much / too little shadow | 131 / 37 | 74 / 32 |
 
-Build `f7dec192` twice, changing only [meter.ts](../../../src/look/meter.ts). Run `node tools/turns.mjs --url="$GAME" --out="$FRESH_DIR" --seed=94236 --tier=phone --gl=1` against each. These turns use a moving camera spring. The two runs share the same sites and requested directions, and the lens can settle differently. 121 views came into range and 13 fell out. Neither run detected an embedded camera. Keep this measure separate from the fixed-lens table above. See the local `09-performance/turns-iris-*` images, raw readings and frame traces.
+Build `f7dec192` twice, changing only [meter.ts](../../../src/look/meter.ts). Run `node tools/capture/turns.mjs --url="$GAME" --out="$FRESH_DIR" --seed=94236 --tier=phone --gl=1` against each. These turns use a moving camera spring. The two runs share the same sites and requested directions, and the lens can settle differently. 121 views came into range and 13 fell out. Neither run detected an embedded camera. Keep this measure separate from the fixed-lens table above. See the local `09-performance/turns-iris-*` images, raw readings and frame traces.
 
 ### G6 · A readable exchange
 
@@ -80,7 +80,7 @@ A WebGPU test in Chrome on a Mac at 1320×780 held each lens in turn. The contro
 The long view from Valve Floor costs an extra 358,304 triangles. Watch the lower landings in motion. The switch follows the closest deck within twelve metres, with two metres of grace to stop the reflection alternating between levels on an edge.
 
 ```sh
-node tools/bench-paving.mjs http://127.0.0.1:47840/ /tmp/paving
-node tools/bench-paving.mjs http://127.0.0.1:47840/ /tmp/paving-light --day
-node tools/bench-paving.mjs http://127.0.0.1:47840/ /tmp/paving-dark --night
+node tools/bench/paving.mjs http://127.0.0.1:47840/ /tmp/paving
+node tools/bench/paving.mjs http://127.0.0.1:47840/ /tmp/paving-light --day
+node tools/bench/paving.mjs http://127.0.0.1:47840/ /tmp/paving-dark --night
 ```

@@ -4,13 +4,13 @@
 // and hazards so the same eye can turn six ways without starting a fight.
 // Compare lighting against an earlier survey with --replay=/tmp/turns/results-0.jsonl.
 // Replays hold the recorded lens, so only a fresh survey tests the spring arm.
-// PLAYWRIGHT_PATH=/path/to/playwright node tools/turns.mjs --url=http://127.0.0.1:4173/ --out=/tmp/turns
+// PLAYWRIGHT_PATH=/path/to/playwright node tools/capture/turns.mjs --url=http://127.0.0.1:4173/ --out=/tmp/turns
 import { createRequire } from 'node:module';
 import { mkdirSync, appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { homedir } from 'node:os';
-import { SLICE } from '../docs/v2/stack-plan.slice.mjs';
+import { SLICE } from '../../docs/v2/stack-plan.slice.mjs';
 import { grey } from './grey.mjs';
 
 const streets=['square','station','market','steps','ward','vein'];

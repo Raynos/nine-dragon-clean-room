@@ -251,7 +251,7 @@ checks attacks and telegraphs. Match its timings against visible warnings
 in the actual overlapping encounters. The [thumb tests](../../../tests/thumbs.test.ts)
 measure hit areas and synthetic fingers. Add final combat states and play
 on the device. The [brightness tool](../../../tools/paint/brightness.py)
-needs the whole sample, including bad angles. The [bench](../../../tools/bench.mjs)
+needs the whole sample, including bad angles. The [bench](../../../tools/bench/run.mjs)
 forces mobile touch and muted Chrome. It records browser animation callback
 gaps. A wider window there cannot establish desktop controls, rendered
 phone frames or audio quality.

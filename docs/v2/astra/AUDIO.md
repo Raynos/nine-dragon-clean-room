@@ -33,17 +33,17 @@ The phone mesh comes from Foundry’s `ND_Payphone_LOD1.glb` at art commit `2d49
 Use a disposable browser context. Each run creates its own test save and writes screenshots and a JSON record.
 
 ```sh
-PLAYWRIGHT_MODULE=/path/to/playwright node tools/bench-kitchen.mjs http://127.0.0.1:47840/ /tmp/ward-desk
-PLAYWRIGHT_MODULE=/path/to/playwright node tools/bench-kitchen.mjs http://127.0.0.1:47840/ /tmp/ward-tall --portrait
-PLAYWRIGHT_MODULE=/path/to/playwright node tools/bench-kitchen.mjs http://127.0.0.1:47840/ /tmp/ward-wide --landscape
+PLAYWRIGHT_MODULE=/path/to/playwright node tools/bench/kitchen.mjs http://127.0.0.1:47840/ /tmp/ward-desk
+PLAYWRIGHT_MODULE=/path/to/playwright node tools/bench/kitchen.mjs http://127.0.0.1:47840/ /tmp/ward-tall --portrait
+PLAYWRIGHT_MODULE=/path/to/playwright node tools/bench/kitchen.mjs http://127.0.0.1:47840/ /tmp/ward-wide --landscape
 ```
 
 ## Reproduce
 
 ```bash
 pnpm test tests/audio tests/scene tests/frames.test.ts --maxWorkers=2
-node tools/bench-audio.mjs http://127.0.0.1:47840/ /tmp/stack-audio-desktop
-node tools/bench-audio.mjs http://127.0.0.1:47840/ /tmp/stack-audio-phone --phone
+node tools/bench/audio.mjs http://127.0.0.1:47840/ /tmp/stack-audio-desktop
+node tools/bench/audio.mjs http://127.0.0.1:47840/ /tmp/stack-audio-phone --phone
 ```
 
 Serve a production build as in the performance guide. Supply Playwright through `PLAYWRIGHT_MODULE` when it is installed outside the repo and make FFmpeg available to decode the recorded samples. Each run writes the audio and a JSON report with segment measurements, clip lengths and trusted lifecycle events. [Production build and startup probe](PERFORMANCE.md)

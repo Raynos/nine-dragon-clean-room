@@ -17,8 +17,8 @@ pnpm exec vite preview --config vite.config.ts --outDir "$stack_perf_dir" --host
 Run the two profiles sequentially. `CHROME_BIN` can select a different Chrome executable.
 
 ```sh
-node tools/bench.mjs http://127.0.0.1:47840/ --stack --desktop --out /tmp/stack-webgpu.json
-node tools/bench.mjs http://127.0.0.1:47840/ --stack --gl --out /tmp/stack-webgl2.json
+node tools/bench/run.mjs http://127.0.0.1:47840/ --stack --desktop --out /tmp/stack-webgpu.json
+node tools/bench/run.mjs http://127.0.0.1:47840/ --stack --gl --out /tmp/stack-webgl2.json
 ```
 
 The desktop profile uses 1440 × 900 at device pixel ratio 1. The portrait phone profile uses 402 × 874 at pixel ratio 2 and forces Three's WebGL2 backend. Chrome runs locally at normal CPU speed. Use `--w 874 --h 402` to measure landscape, `--laps 2` for a return and another circuit, `--profile` to attribute long frames to CPU call stacks, and `--passes` to sample the objects submitted in each camera layer. Run visual captures separately so screenshot readback stays outside the frame sample.
@@ -136,8 +136,8 @@ To replay the exact paths without a renderer, run the following from the reposit
 
 ```sh
 git show 9c5cf789:src/ground/flat-nav.ts > /tmp/stack-nav-before.ts
-node tools/bench-nav.mjs /tmp/stack-nav-phone.json /tmp/stack-nav-before.ts 4
-node tools/bench-nav.mjs /tmp/stack-nav-desktop.json /tmp/stack-nav-before.ts 0 desktop
+node tools/bench/nav.mjs /tmp/stack-nav-phone.json /tmp/stack-nav-before.ts 4
+node tools/bench/nav.mjs /tmp/stack-nav-desktop.json /tmp/stack-nav-before.ts 0 desktop
 ```
 
 ## Title from an ordinary save
@@ -185,10 +185,10 @@ The profile found a separate 125–136 ms audio unlock task immediately after th
 Two cold startup experiments preserved every warmup view and the final framebuffer size. Using a smaller drawing buffer behind the loading cover improved one pair and regressed the reverse pair on both backends. Submitting both existing mirror views before one shared WebGPU completion fence changed the two desktop title samples from 7.461–7.466 s to 7.330–7.575 s. Direct control took 9.442–9.547 s before and 9.492–9.724 s after. Both experiments were discarded. The renderer did the same warmups on the shipped path.
 
 ```bash
-node tools/bench-opening.mjs http://127.0.0.1:47840/ /tmp/opening-desktop.json --profile
-node tools/bench-opening.mjs http://127.0.0.1:47840/ /tmp/opening-recorded.json --record --profile
-node tools/bench-opening.mjs http://127.0.0.1:47840/ /tmp/opening-phone.json --phone --profile
-node tools/bench-opening.mjs http://127.0.0.1:47840/ /tmp/opening-new-game.json --boot
+node tools/bench/opening.mjs http://127.0.0.1:47840/ /tmp/opening-desktop.json --profile
+node tools/bench/opening.mjs http://127.0.0.1:47840/ /tmp/opening-recorded.json --record --profile
+node tools/bench/opening.mjs http://127.0.0.1:47840/ /tmp/opening-phone.json --phone --profile
+node tools/bench/opening.mjs http://127.0.0.1:47840/ /tmp/opening-new-game.json --boot
 ffprobe -v error -select_streams v:0 -skip_frame nokey -show_entries frame=pts_time,pict_type -of csv=p=0 /tmp/opening-recorded.json.mp4
 ```
 
@@ -205,7 +205,7 @@ A player walking the lane between the fish stair and the cuttings used to pass t
 | Portrait out | 130 → 142 | 369,757 → 401,505 | 36.5 → 38.8 |
 | Portrait back | 204 → 219 | 730,951 → 775,452 | 35.2 → 37.7 |
 
-Reproduce with `node tools/bench-cloth.mjs <game-url> /tmp/cloth.json` and repeat with `--phone` and a different output file. As elsewhere, set PLAYWRIGHT_MODULE if Playwright lives outside the project. Both tiers used Chrome on the same Mac. Desktop ran WebGPU at 1440 × 900. Portrait used the touch interface, WebGL2 and 402 × 874. The game starts at Red Pole, moves the Courier to the foot of the lane and uses the walk key and camera turn. The HUD, camera spring and residents remain live. The measured section runs from z = 21 to 64 in both directions, with resident counts at 33 and 39. The turn and start fall outside the sample.
+Reproduce with `node tools/bench/cloth.mjs <game-url> /tmp/cloth.json` and repeat with `--phone` and a different output file. As elsewhere, set PLAYWRIGHT_MODULE if Playwright lives outside the project. Both tiers used Chrome on the same Mac. Desktop ran WebGPU at 1440 × 900. Portrait used the touch interface, WebGL2 and 402 × 874. The game starts at Red Pole, moves the Courier to the foot of the lane and uses the walk key and camera turn. The HUD, camera spring and residents remain live. The measured section runs from z = 21 to 64 in both directions, with resident counts at 33 and 39. The turn and start fall outside the sample.
 
 The earlier build used 6d923e7e with the same awning and soup board fixes as the revised build at 5f4fa7e3. Runs went in the order earlier desktop, revised desktop, revised portrait and earlier portrait. No measured interval exceeded 50 ms in these four runs. The return leg costs more because of what comes into view looking back towards the fish stalls. Retest this direction on a phone.
 
@@ -259,10 +259,10 @@ The portrait and landscape versions of the game can skip the back of an opaque f
 Looking back towards the fish stair now takes 17% fewer triangles. Neither Cloth Way pass recorded a gap over 50 ms. The approach still fails both limits. Some CPU cost moved into deciding what to draw, and normal quest navigation repeatedly held the game tick. Keep the CPU and frame results beside the geometry counts.
 
 ```sh
-node tools/bench-detail.mjs http://127.0.0.1:47840/ /tmp/check-portrait
-node tools/bench-detail.mjs http://127.0.0.1:47840/ /tmp/check-wide --landscape
-node tools/bench.mjs http://127.0.0.1:47840/ --stack --gl --passes --legs 4 --out /tmp/approach.json
-node tools/bench-cloth.mjs http://127.0.0.1:47840/ /tmp/cloth-return.json --phone
+node tools/bench/detail.mjs http://127.0.0.1:47840/ /tmp/check-portrait
+node tools/bench/detail.mjs http://127.0.0.1:47840/ /tmp/check-wide --landscape
+node tools/bench/run.mjs http://127.0.0.1:47840/ --stack --gl --passes --legs 4 --out /tmp/approach.json
+node tools/bench/cloth.mjs http://127.0.0.1:47840/ /tmp/cloth-return.json --phone
 ```
 
 ## The route below the platform
@@ -372,7 +372,7 @@ On the roofs the opposite problem was the number of variations. There were one t
 
 The first column is the lighting trial that became `e9535412`, the second includes `40b239ef`, the last adds the deck test. In all three runs the instrumented browser counted each object at 800 ms intervals. The p95 count fits both limits in the third run. Individual frames still reached 268 calls and 1.10M triangles. Chrome on a Mac cannot settle performance on an actual handset.
 
-The [image check](../../../tools/bench-detail.mjs) submitted 2–9 covered parts again along with the complete street indices. At each of six positions, both portrait and landscape at DPR 2 matched the reference and repeat exactly. These 12 comparisons exercise the floor check and index selection. The rooftop packing uses the same path in both submissions.
+The [image check](../../../tools/bench/detail.mjs) submitted 2–9 covered parts again along with the complete street indices. At each of six positions, both portrait and landscape at DPR 2 matched the reference and repeat exactly. These 12 comparisons exercise the floor check and index selection. The rooftop packing uses the same path in both submissions.
 
 ## Desktop with sound
 

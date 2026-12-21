@@ -1,4 +1,4 @@
-// PLAYWRIGHT_MODULE=/path/to/playwright node tools/navigation-browser.mjs <production URL> <journey-saves.json> <report.json> [--board-only]
+// PLAYWRIGHT_MODULE=/path/to/playwright node tools/playtest/navigation-browser.mjs <production URL> <journey-saves.json> <report.json> [--board-only]
 import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';

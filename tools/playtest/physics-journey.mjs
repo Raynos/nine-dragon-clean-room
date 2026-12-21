@@ -1,5 +1,5 @@
 // A real-time browser walk through Dead Drop and the streets after its ending.
-// PLAYWRIGHT_MODULE=/path/to/playwright node tools/physics-journey.mjs <production URL> <output directory>
+// PLAYWRIGHT_MODULE=/path/to/playwright node tools/playtest/physics-journey.mjs <production URL> <output directory>
 import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';

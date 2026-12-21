@@ -1,5 +1,5 @@
 // The brightness check: is a frame as light as the day paintings are?
-//   node tools/grey.mjs <picture.png>...
+//   node tools/capture/grey.mjs <picture.png>...
 // Two numbers of a frame, both of its grey (0.299 R + 0.587 G + 0.114 B of the picture as shown, 0 to 255):
 //   mean grey, as a share of white: wanted 31 to 42 %
 //   the share of the frame under 15 % grey ("nearly black"): wanted 3 to 15 %

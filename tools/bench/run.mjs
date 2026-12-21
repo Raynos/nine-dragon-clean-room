@@ -1,15 +1,15 @@
 // How the game really runs: plays it with the bot in Chrome at phone size on a slowed processor, and says where every
 // slow frame went. A Mac's graphics chip is far faster than a phone's, so this finds hitches in our code, loading and
 // shader building; it says nothing about the phone's own drawing speed.
-//   node tools/bench.mjs <url> [--slow 4] [--secs 60] [--w 402] [--h 874] [--net] [--out file.json] [--shot dir] [--grey]
+//   node tools/bench/run.mjs <url> [--slow 4] [--secs 60] [--w 402] [--h 874] [--net] [--out file.json] [--shot dir] [--grey]
 //   Add --stack to walk the playable Stack, with --desktop, --gl, --laps 2, or --profile as needed.
 // For readable names, give it a build made with `vite build --minify false`.
 import { spawn } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
-import { grey, greyLine } from './grey.mjs';
+import { grey, greyLine } from '../capture/grey.mjs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { driveStack, openStackSave } from './bench-stack.mjs';
+import { driveStack, openStackSave } from './stack.mjs';
 
 const has = (k) => process.argv.includes(`--${k}`);
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i < 0 ? d : Number(process.argv[i + 1]) || process.argv[i + 1]; };
@@ -217,7 +217,7 @@ try {
   started = await run('window.__bench.started') || started;
   if (route) await run(`(${driveStack.toString()})(window.__city, window.__bench, ${laps}, ${phone}, ${legs}, ${JSON.stringify(focus)})`);
   const every = Math.max(1, Math.round(secs / 12));
-  // brightness (tools/grey.mjs): three frames once the timed play is over, so the measure costs the timing nothing;
+  // brightness (tools/capture/grey.mjs): three frames once the timed play is over, so the measure costs the timing nothing;
   // with --grey also one at each step of the play (a screenshot holds a frame: do not read frame times off such a run)
   const greys = [], look = async (n) => { const r = await send('Page.captureScreenshot', { format: 'png' }); greys.push([n, grey(Buffer.from(r.data, 'base64'))]); };
   const memory = [];

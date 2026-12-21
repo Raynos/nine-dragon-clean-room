@@ -1,4 +1,4 @@
-// Playable Stack route for bench.mjs. The browser gets an unlocked save, then the pilot uses the same stick and actions as the HUD.
+// Playable Stack route for run.mjs. The browser gets an unlocked save, then the pilot uses the same stick and actions as the HUD.
 export function openStackSave(spot = 'dragon-gate-square:way-in') {
   localStorage.setItem('nine-dragon.v2.dead-drop', JSON.stringify({
     v: 1,

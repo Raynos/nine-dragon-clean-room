@@ -3,7 +3,7 @@
 import type { Quest } from './types';
 
 // The box names what can be seen from where it is given, or what the last line pointed at: strangers with no marker on
-// the screen go by it (tools/strangers.mjs). Boards in the streets carry the same words.
+// the screen go by it (tools/playtest/strangers.mjs). Boards in the streets carry the same words.
 
 export const MAIN: readonly Quest[] = [
   {
