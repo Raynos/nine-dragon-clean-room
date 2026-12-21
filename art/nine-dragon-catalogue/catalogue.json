@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T08:51:38.457773+00:00",
+  "updated": "2026-12-21T08:52:51.642411+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -23638,10 +23638,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-aviary-trades",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kinglet-court-pavilion-feeder-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-aviary-trades"
+      ]
     },
     {
       "id": "ultra-aviary-trades.willow-arch-songbird-cage",
@@ -24530,10 +24533,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloudstep-roof-exchange",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moonwake-freight-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloudstep-roof-exchange"
+      ]
     },
     {
       "id": "ultra-cloudstep-roof-exchange.table-fan",
@@ -28144,10 +28150,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-steam-tea",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-osprey-copper-kettle-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-steam-tea"
+      ]
     },
     {
       "id": "ultra-amber-steam-tea.willow-steamer-and-buns",
@@ -28874,6 +28883,51 @@
     }
   ],
   "packs": [
+    {
+      "name": "Kinglet Court • pavilion feeder",
+      "desc": "240 individual roof tiles and 56 hip caps close, turned columns, cloud brackets, deeply recessed painted porcelain dish. Original bounds within .021mm, 36 open-bay rays and 12 solid post controls, 3 reproducible native tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kinglet-court-pavilion-feeder-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-kinglet-court-pavilion-feeder-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-kinglet-court-pavilion-feeder-v2-2.webp",
+        "previews/ultra-kinglet-court-pavilion-feeder-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Osprey Copper • kettle",
+      "desc": "Original body and bounds, actual open formed spout and independent lid, curved interior opening ray probes, continuous cane binding and clear handle. 29,492/10,984/4,644 triangles; scenic geometry only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-osprey-copper-kettle-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-osprey-copper-kettle-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-osprey-copper-kettle-v2-2.webp",
+        "previews/ultra-osprey-copper-kettle-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Moonwake 07 • wrapped rooftop freight",
+      "desc": "Two closed manifold cloths per level, exact original crate and rail bounds, actual sewn printed junk wrapper, zero intersections across 872,000 sampled rail contacts. Native near/mid/far.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moonwake-freight-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-moonwake-freight-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-moonwake-freight-v2-2.webp",
+        "previews/ultra-moonwake-freight-v2-3.webp"
+      ]
+    },
     {
       "name": "Kitepost • shaded trade flag",
       "desc": "Original detailed kestrel and dockfront design, independently legible reverse merchant route, six physically thick canopy gores, three sewn loops over original spar, 644 authored near stitches. Verified static geometry and exact mounting.",
