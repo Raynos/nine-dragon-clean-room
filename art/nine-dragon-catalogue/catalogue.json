@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T07:55:30.089672+00:00",
+  "updated": "2026-12-21T07:56:41.266552+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -22714,10 +22714,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-gate-food-service",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bamboo-rain-teapot-v3",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-gate-food-service"
+      ]
     },
     {
       "id": "ultra-rain-gate-food-service.iron-red-chili-crock",
@@ -28637,6 +28640,21 @@
     }
   ],
   "packs": [
+    {
+      "name": "Heron Under Pears • cane-arch teapot",
+      "desc": "Original painted pear/heron/pavilion ceramic, genuinely open spout joining hollow vessel; 27 unobstructed traversal checks, native steam aperture and 162 collision-free lid frames. Exact near bounds and 108 matched bearing rays.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bamboo-rain-teapot-v3",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-bamboo-rain-teapot-v3-1.webp",
+      "morePreviews": [
+        "previews/ultra-bamboo-rain-teapot-v3-2.webp",
+        "previews/ultra-bamboo-rain-teapot-v3-3.webp"
+      ]
+    },
     {
       "name": "Mandarin Thread • dried chenpi",
       "desc": "Five through-bored slices, three actual curled peel cups, two threaded cords and three dry herb sprigs. Original bight height retained; native part intersections and attachment holes checked across all tiers.",
