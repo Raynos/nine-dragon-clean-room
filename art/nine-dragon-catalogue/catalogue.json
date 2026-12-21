@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T04:58:26.614450+00:00",
+  "updated": "2026-12-21T05:00:22.498412+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -9955,10 +9955,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-stockroom",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-gate-storage-trolley-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-stockroom"
+      ]
     },
     {
       "id": "workshop-service.repair-shop-signage",
@@ -9990,10 +9993,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-utility-service-elevation",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-white-heron-drain-riser-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-utility-service-elevation"
+      ]
     },
     {
       "id": "utilities-infrastructure.cast-iron-pipe-elbow",
@@ -10207,10 +10213,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-conduit-lane",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-carp-downspout-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-conduit-lane"
+      ]
     },
     {
       "id": "utilities-infrastructure.water-shutoff-valve-casing",
@@ -27863,6 +27872,45 @@
     }
   ],
   "packs": [
+    {
+      "name": "Moon Gate freight hand trolley V2",
+      "desc": "Original stockroom V2.1 source-reconstructed exact working hand truck portion (2948 original target triangles, 4544 distinct parcels/cardboard/broom triangles retained). Four pierced toe slots, seven open spoke bays per wheel, herringbone tyres, original axle tips/toe datum and native floor contact. 34492/19552/10636 triangles eight draws. Static art, no physics-certified load.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-gate-storage-trolley-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-moon-gate-storage-trolley-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-moon-gate-storage-trolley-v2-2.webp",
+        "previews/ultra-moon-gate-storage-trolley-v2-3.webp"
+      ]
+    },
+    {
+      "name": "White Heron PVC drain riser V2",
+      "desc": "Original 1.2m stack, 65mm jog, 96.4mm nominal open sockets and four mounts at exact 140mm original wall plane. 40 native swept clearance + 24 radial intercepts/tier; 16492/10396/6084 triangles 3 draws, actual donor and installation review fixture. Decorative art, not plumbing certification.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-white-heron-drain-riser-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-white-heron-drain-riser-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-white-heron-drain-riser-v2-2.webp",
+        "previews/ultra-white-heron-drain-riser-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Cloud Carp rain downspout V2",
+      "desc": "Original pottery carp on ceramic rainhead, hollow copper pipe and shoe, lift-out copper leaf catcher with handles. Exact old door, 2.4m lip and .34m outlet retained, six original wall bolts; 24 lift positions/tier clear, paired 16/12/8 aperture controls and original door collision zero. 35576/12490/6462 triangles three draws. Decorative game asset only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-carp-downspout-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-cloud-carp-downspout-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cloud-carp-downspout-v2-2.webp",
+        "previews/ultra-cloud-carp-downspout-v2-3.webp"
+      ]
+    },
     {
       "name": "Rain Finch W.06 stockroom wall cabinet",
       "desc": "Compatible original additive cabinet in actual empty v2.1 stockroom rear-wall bay. Original 93 props untouched, 36 measured wall contacts each tier, 13 door-angle tests with ≥79mm fan/86mm sliding door/154.5mm shelf/170.7mm desk clearance. Native 48-degree cabinet opening clip, 54642/24134/11130 triangles 2 draws. No false donor replacement.",
