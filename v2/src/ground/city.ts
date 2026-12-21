@@ -25,12 +25,15 @@ export class HandCity implements CellSource {
   readonly stack: boolean = false;
   readonly builds = new Map<string, Build>();
   readonly geo: PlaceGeo;
+  /** Only surveyed streets belong on the route map. Background buildings
+   * physically catch a fall, but their roofs are outside the public paths. */
+  readonly streets: PlaceGeo;
   readonly cells: Map<CellId, CellData>;
   readonly roads: readonly Road[];
   readonly courts: readonly Court[];
   private readonly spots = new Map<string, P3>();
 
-  constructor(readonly places: readonly PlaceDef[], veils: PlaceGeo['veils'] = []) {
+  constructor(readonly places: readonly PlaceDef[], veils: PlaceGeo['veils'] = [], solids: PlaceGeo['solids'] = []) {
     const geo: PlaceGeo = { solids: [], veils: veils.slice(), anchors: [], updrafts: [], labels: [], spawn: vec(places[0].spawn.at) };
     for (const p of places) {
       const b = p.build();
@@ -43,8 +46,9 @@ export class HandCity implements CellSource {
       geo.anchors.push(...g.anchors); geo.updrafts.push(...g.updrafts);
       for (const [role, at] of Object.entries(p.spots)) { if (this.spots.has(role)) throw new Error(`two places for ${role}`); this.spots.set(role, at); }
     }
-    this.geo = geo;
-    this.cells = cutPlace(geo);
+    this.streets = geo;
+    this.geo = solids.length ? { ...geo, solids: geo.solids.concat(solids) } : geo;
+    this.cells = cutPlace(this.geo);
     this.roads = places.flatMap((p) => p.roads);
     this.courts = places.flatMap((p) => p.courts);
   }

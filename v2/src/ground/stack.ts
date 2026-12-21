@@ -22,7 +22,7 @@ import { goodsYard } from '../places/stack/rack';
 import { square } from '../places/stack/square';
 import { enclose, paving } from './edges';
 import { buildPlatform, PLATFORMS } from './stack-rail';
-import { stackShell } from './stack-shell';
+import { stackMass, stackShell } from './stack-shell';
 import {
   DISTRICTS, FLOORS, ORDER, POINTS, SQUARE_Y, floorNear, legs, onFloor, point, role, streetName,
   type District, type Floor,
@@ -196,7 +196,7 @@ function definition(district: District): PlaceDef {
 }
 export class StackCity extends HandCity {
   override readonly stack = true;
-  constructor() { super(ORDER.map(definition), stackShell()); }
+  constructor() { super(ORDER.map(definition), stackShell(), stackMass()); }
   override streetAt(p: Vec): string | null {
     const room=insideRoom(p);
     if(room)return room.title;

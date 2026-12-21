@@ -56,6 +56,8 @@ export function along(f: Face, a: number, b: number, d = 0): Triple {
 
 export class Skin {
   static readonly pitch = pitch;
+  static readonly origin: readonly number[] = base;
+  static readonly side = size * pitch;
   private solid = new Uint8Array(size ** 3);
 
   constructor() {

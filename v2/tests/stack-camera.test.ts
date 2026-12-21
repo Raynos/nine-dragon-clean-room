@@ -24,6 +24,22 @@ let world: Awaited<ReturnType<typeof walk>>;
 beforeAll(async () => { world = await walk('spring'); }, 30000);
 const aspect = [1440 / 900, 844 / 390, 402 / 874];
 const skin = new Skin();
+
+it('the cut apartment mass catches the Courier even in the gaps below the streets', () => {
+  const { hero, tick, phys } = world;
+  const saved = { ...hero.pos };
+  try {
+    for (const [x, y, z] of [[-32.5, 190, -2.5], [-47.5, 200, 12.5]]) {
+      expect(skin.inside(x, y - .1, z)).toBe(true);
+      expect(skin.inside(x, y + .1, z)).toBe(false);
+      expect(phys.cast(x, y + 2, z, 0, -1, 0, 3, G_WORLD)?.t).toBeCloseTo(2, 3);
+      hero.teleport({ x, y: y + 2, z });
+      tick(45);
+      expect(hero.grounded).toBe(true);
+      expect(hero.pos.y).toBeCloseTo(y, 1);
+    }
+  } finally { hero.teleport(saved); }
+});
 const out = { x: 0, y: 0, z: 0 };
 
 it('places the eye over the Archive stairs and routes both dry walks above the water', () => {
