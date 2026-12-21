@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T08:03:59.722398+00:00",
+  "updated": "2026-12-21T08:08:33.569107+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -22678,10 +22678,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-yunling-counterware",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-golden-vein-tray-v3",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-yunling-counterware"
+      ]
     },
     {
       "id": "ultra-yunling-counterware.yunling-amber-pair",
@@ -28673,6 +28676,21 @@
     }
   ],
   "packs": [
+    {
+      "name": "Golden Vein • woven botanical tray",
+      "desc": "Real crossed reeds and 560 new unobstructed floor aperture tests, separate liftable botanical bundle. Original seating within .01 mm and verified native motion.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-golden-vein-tray-v3",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-golden-vein-tray-v3-1.webp",
+      "morePreviews": [
+        "previews/ultra-golden-vein-tray-v3-2.webp",
+        "previews/ultra-golden-vein-tray-v3-3.webp"
+      ]
+    },
     {
       "name": "Golden Reed • open-top siu mai steamer",
       "desc": "Four independently movable open-top pork/prawn servings, actual mince and roe, 34 vented bamboo slats, 25 clear deck rays and 25 solid controls. Original placement and 44 mm native serving lift.",
