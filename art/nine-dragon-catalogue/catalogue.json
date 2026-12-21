@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T06:50:14.980281+00:00",
+  "updated": "2026-12-21T06:53:57.414490+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -20127,10 +20127,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-shopfronts",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wing-kee-provision-row-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-shopfronts"
+      ]
     },
     {
       "id": "ultra-shopfronts.sunbeam-streamline-cafe-facade",
@@ -20503,10 +20506,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-textile-materials",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-reedhouse-washed-flax-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-textile-materials"
+      ]
     },
     {
       "id": "ultra-textile-materials.harbour-indigo-twill-canvas",
@@ -20522,10 +20528,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-textile-materials",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-salt-ferry-indigo-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-textile-materials"
+      ]
     },
     {
       "id": "ultra-textile-materials.plum-branch-swallow-printed-silk",
@@ -20541,10 +20550,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-textile-materials",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spring-post-swallow-silk-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-textile-materials"
+      ]
     },
     {
       "id": "xiangqi-tabletop.foldable-hardwood-xiangqi-board",
@@ -28385,6 +28397,66 @@
     }
   ],
   "packs": [
+    {
+      "name": "Wing Kee • provision row",
+      "desc": "Original four-bay placement and footprint retained; actual raised gold Traditional Chinese strokes, scalloped canvas awning, six stocked bins and scale. One material draw per tier, native openings and awning checked.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wing-kee-provision-row-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-wing-kee-provision-row-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-wing-kee-provision-row-v2-2.webp",
+        "previews/ultra-wing-kee-provision-row-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Salt Ferry • indigo twill canvas",
+      "desc": "Original 128×120 mm repeat and 28-triangle material carrier; two selectable finishes, spun ply and optional raised cotton darn. Native six-state reimport and three distance tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-salt-ferry-indigo-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 3,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-salt-ferry-indigo-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-salt-ferry-indigo-v2-2.webp",
+        "previews/ultra-salt-ferry-indigo-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Spring Post • plum and swallow silk",
+      "desc": "Original 250 mm silk repeat. Two individually drawn swallows and twenty-two plum flowers over a fine woven silk normal map. Native carrier tiers and source.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spring-post-swallow-silk-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 3,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-spring-post-swallow-silk-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-spring-post-swallow-silk-v2-2.webp",
+        "previews/ultra-spring-post-swallow-silk-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Reedhouse • washed flax linen",
+      "desc": "Original 112×104 mm repeat and coupon geometry; individual interlaced yarn spin and slubs. Three embedded texture tiers and actual original linen blanket receiver photographed.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-reedhouse-washed-flax-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 3,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-reedhouse-washed-flax-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-reedhouse-washed-flax-v2-2.webp",
+        "previews/ultra-reedhouse-washed-flax-v2-3.webp"
+      ]
+    },
     {
       "name": "Amber Sunbeam • Streamline café facade",
       "desc": "Original footprint and opening retained. Real embossed gilded bilingual sign, relief bands, tiled backbar, shelf full of porcelain and coffee tins, hollow cups. Three native tiers and exact AABB/opening probe tests.",
