@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T06:31:56.550363+00:00",
+  "updated": "2026-12-21T06:34:39.020905+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -24713,10 +24713,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-upper-walk-furniture",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-orchid-archive-cabinet-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-upper-walk-furniture"
+      ]
     },
     {
       "id": "cc0-upper-walk-furniture.chinese-console-table",
@@ -28322,6 +28325,22 @@
     }
   ],
   "packs": [
+    {
+      "name": "Orchid Archive • Chinese cabinet",
+      "desc": "Credited Kirill Sannikov / Poly Haven CC0 cabinet retained. Four fitted tea-service groups, independent doors and drawers, portable rig clips and new far tier. Near/mid original maps and geometry byte-preserved.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-orchid-archive-cabinet-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-orchid-archive-cabinet-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-orchid-archive-cabinet-v2-2.webp",
+        "previews/ultra-orchid-archive-cabinet-v2-3.webp",
+        "previews/ultra-orchid-archive-cabinet-v2-4.webp"
+      ]
+    },
     {
       "name": "Vermilion Cloud • Chinese console table",
       "desc": "Credited Poly Haven CC0 cabinetmaker base by Kirill Sannikov; removable shell-inlaid lacquer writing surface, fitted felt soles and independently animated lift bows. Original scale, native support plane and motion sweeps verified.",
