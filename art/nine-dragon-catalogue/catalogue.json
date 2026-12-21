@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T02:29:20.639296+00:00",
+  "updated": "2026-12-21T02:30:49.888980+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -797,10 +797,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-produce",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mountain-fruit-crate-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-produce"
+      ]
     },
     {
       "id": "west-market.market-cash-drawer",
@@ -8307,10 +8310,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-return-yard",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-return-yard-rolls-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-return-yard"
+      ]
     },
     {
       "id": "street-clutter.broken-tile-debris",
@@ -12946,10 +12952,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target; first pass, not approved final art",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/bookshop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-leaf-bookshop-v2",
       "preview": null,
-      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes."
+      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/bookshop"
+      ]
     },
     {
       "id": "bookshop.angled-book-and-magazine-display",
@@ -27528,6 +27537,44 @@
   ],
   "packs": [
     {
+      "name": "Mountain Fruit sloped market crate rack V2",
+      "desc": "Original six produce baskets, deck planes and scale retained. 90 exact basket contact probes per LOD, eight handle openings and solid controls. 12,670/6,838/3,146 tris, 6/4/4 draws. Native original West Market views.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mountain-fruit-crate-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-mountain-fruit-crate-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-mountain-fruit-crate-v2-2.webp",
+        "previews/ultra-mountain-fruit-crate-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Lantern Leaf loaded modular bookshop shelf V2",
+      "desc": "496 actual book silhouettes across both original case walls, 22 face-out titles and 48 original binding designs. 72 unchanged shelf heights and all 30 deep-backing rays; 45,202/17,090/4,236 tris, one draw each. Native original store views.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-leaf-bookshop-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-lantern-leaf-bookshop-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-lantern-leaf-bookshop-v2-2.webp",
+        "previews/ultra-lantern-leaf-bookshop-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Return Yard six wound kraft cores V2",
+      "desc": "Six original 3/2/1 tube axes, separate inner and outer paper liners and genuine corrugation gaps, ragged cut lips, original printed wraps. 108 full-length bore rays each, envelope within 2.7mm. 14,376/6,850/1,210 tris, far 75KB/3 draws.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-return-yard-rolls-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-return-yard-rolls-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-return-yard-rolls-v2-2.webp"
+      ]
+    },
+    {
       "name": "Moonbridge dumpling takeaway bowl V2",
       "desc": "Actual open paper bowl with rolled rim and original illustrated roofed bridge wrap. 75.8mm measured rim-to-floor depth, complete native sidewalls. 6,140/1,564/544 tris, one draw.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moonbridge-takeaway-bowl-v2",
@@ -27535,7 +27582,9 @@
       "metricMode": "revision",
       "actualGLBCount": 3,
       "preview": "previews/ultra-moonbridge-takeaway-bowl-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-moonbridge-takeaway-bowl-v2-2.webp"
+      ]
     },
     {
       "name": "Persimmon Yard molded plastic stool V2",
@@ -27546,7 +27595,10 @@
       "actualGLBCount": 3,
       "preview": "previews/ultra-persimmon-yard-stool-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-persimmon-yard-stool-v2-2.webp"
+        "previews/ultra-persimmon-yard-stool-v2-2.webp",
+        "previews/ultra-persimmon-yard-stool-v2-3.webp",
+        "previews/ultra-persimmon-yard-stool-v2-4.webp",
+        "previews/ultra-persimmon-yard-stool-v2-5.webp"
       ]
     },
     {
