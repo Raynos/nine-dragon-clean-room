@@ -20,6 +20,7 @@ import { counters } from '../places/stack/counters';
 import { storeroom } from '../places/stack/storeroom';
 import { goodsYard } from '../places/stack/rack';
 import { square } from '../places/stack/square';
+import { channelWalls } from './channel';
 import { enclose, paving } from './edges';
 import { buildPlatform, PLATFORMS } from './stack-rail';
 import { stackMass, stackShell } from './stack-shell';
@@ -141,7 +142,10 @@ function definition(district: District): PlaceDef {
     if (district === 'market') market(b);
     if (district === 'steps') steps(b);
     if (district === 'ward') ward(b);
-    if (district === 'vein') vein(b);
+    if (district === 'vein') {
+      vein(b);
+      channelWalls(b);
+    }
     if (district === 'square') {
       // The street kit is drawn separately. Only collisions and anchors belong here.
       for (const box of STREET.boxes) b.parts.push({ ...box, ghost: true });

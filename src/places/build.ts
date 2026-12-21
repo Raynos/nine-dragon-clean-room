@@ -85,13 +85,7 @@ export class Build {
   drum(shade: Shade, x: number, y: Span, z: number, r: number, how: How = {}): void { this.box(shade, [x - r, x + r], y, [z - r, z + r], { drum: true, ...how }); }
   /** a level floor with holes in it; its top is at `y` */
   plate(shade: Shade, x: Span, y: number, z: Span, thick: number, holes: readonly (readonly [Span, Span])[] = []): void {
-    let rects: [Span, Span][] = [[x, z]];
-    for (const [hx, hz] of holes) rects = rects.flatMap(([a, c]) => {
-      const x0 = Math.max(a[0], hx[0]), x1 = Math.min(a[1], hx[1]), z0 = Math.max(c[0], hz[0]), z1 = Math.min(c[1], hz[1]);
-      if (x0 >= x1 || z0 >= z1) return [[a, c]] as [Span, Span][];
-      return ([[[a[0], x0], c], [[x1, a[1]], c], [[x0, x1], [c[0], z0]], [[x0, x1], [z1, c[1]]]] as [Span, Span][]).filter(([p, q]) => p[1] - p[0] > 1e-6 && q[1] - q[0] > 1e-6);
-    });
-    for (const [a, c] of rects) this.box(shade, a, [y - thick, y], c);
+    for (const [a, c] of platePanels(x, z, holes)) this.box(shade, a, [y - thick, y], c);
   }
   /** a sloped floor between two heights, along x or z */
   ramp(along: 'x' | 'z', from: number, to: number, y0: number, y1: number, side: Span, thick = 0.5, shade: Shade = 'floor'): void {
@@ -333,4 +327,15 @@ export class Build {
     return { solids, veils, anchors: this.anchors, updrafts: this.updrafts, labels: [], spawn };
   }
   get chance(): Rng { return this.rng; }
+}
+
+/** Keep openings in the paving, collision and underside in register. */
+export function platePanels(x: Span, z: Span, holes: readonly (readonly [Span, Span])[]): [Span, Span][] {
+  let rects: [Span, Span][] = [[x, z]];
+  for (const [hx, hz] of holes) rects = rects.flatMap(([a, c]) => {
+    const x0 = Math.max(a[0], hx[0]), x1 = Math.min(a[1], hx[1]), z0 = Math.max(c[0], hz[0]), z1 = Math.min(c[1], hz[1]);
+    if (x0 >= x1 || z0 >= z1) return [[a, c]] as [Span, Span][];
+    return ([[[a[0], x0], c], [[x1, a[1]], c], [[x0, x1], [c[0], z0]], [[x0, x1], [z1, c[1]]]] as [Span, Span][]).filter(([p, q]) => p[1] - p[0] > 1e-6 && q[1] - q[0] > 1e-6);
+  });
+  return rects;
 }

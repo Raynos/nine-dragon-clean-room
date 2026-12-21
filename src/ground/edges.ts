@@ -3,10 +3,11 @@
 // landing zones underneath it, so build it once and keep the individual hooks.
 import { Build, type P3, type Shade, type Span } from '../places/build';
 import { SKY_BRIDGES } from '../look/street-plan';
-import { EDGES, GRATES, SQUARE_Y, height, legs, type Edge, type Floor, type District } from './atlas';
+import { EDGES, pavingHoles, SQUARE_Y, height, legs, type Edge, type Floor, type District } from './atlas';
 import { BACKROOMS } from '../places/stack/backrooms';
 import { inspectionRadio } from '../places/stack/receivers';
 import { crossingPiers } from '../places/stack/trestle';
+import { facesCore } from './channel';
 import { PLATFORMS } from './stack-rail';
 
 const outward = { west: [-1, 0], east: [1, 0], north: [0, -1], south: [0, 1] } as const;
@@ -23,6 +24,7 @@ function perimeter(): Edge[] {
     if (PLATFORMS.some((p) => p.floor.id === edge.floor && dx === -p.sideX && dz === -p.sideZ)) continue;
     const last = runs.at(-1);
     if (last && last.floor === edge.floor && last.side === edge.side && last.open === edge.open &&
+        facesCore(last) === facesCore(edge) &&
         last.to.every((v, i) => Math.abs(v - edge.from[i]) < .002) &&
         last.from[1] === last.to[1] && edge.from[1] === edge.to[1]) {
       last.to = edge.to;
@@ -34,8 +36,7 @@ function perimeter(): Edge[] {
 export const RUNS = perimeter();
 
 export function paving(b: Build, f: Floor, x: Span, z: Span, y: number, shade: Shade) {
-  const holes = GRATES.filter((g) => g.floor === f.id).map(({ at: [x, , z], size: [w, d] }) =>
-    [[x - w / 2, x + w / 2], [z - d / 2, z + d / 2]] as const);
+  const holes = pavingHoles(f);
   b.plate(shade, x, y, z, .4, holes);
   for (const [[a, c], [j, k]] of holes) {
     b.box('metal', [a, c], [y - .18, y], [j, k], { ghost: true });
@@ -61,7 +62,7 @@ export function enclose(b: Build, district: District) {
   }
   for (const [i, edge] of RUNS.entries()) {
     const f = legs(edge.floor)[0];
-    if (f.district !== district) continue;
+    if (f.district !== district || facesCore(edge)) continue;
     const { from, to, side } = edge, [dx, dz] = outward[side], n = length(from, to);
     if (n < .03) continue;
     // The gallery is open to the noodle room over the ground-floor doors.

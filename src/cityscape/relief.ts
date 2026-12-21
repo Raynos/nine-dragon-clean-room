@@ -4,6 +4,7 @@
 import * as THREE from 'three/webgpu';
 import { Geo, S, NX, NZ, PX, PY } from '../look/geo';
 import { hash3, rng, type Rng } from '../look/rng';
+import { substructure } from './structure';
 import { streetSet } from '../look/ranges';
 import { along, type Face } from './faces';
 
@@ -183,6 +184,7 @@ export function framing(faces: Face[], material: THREE.Material, phone: boolean)
     else if (!f.n[1] && f.w >= 10 && f.h >= 15 && f.at[1] + f.h > 333)
       gallery(g, f, rng(hash3(...f.at) * 1e4), phone);
   }
+  substructure(g, phone);
   const mesh = streetSet(g.build(), material);
   mesh.name = 'High galleries and overhead mains';
   mesh.matrixAutoUpdate = false;

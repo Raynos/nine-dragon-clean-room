@@ -48,6 +48,10 @@ export const FLOORS = SLICE.floors.map((s): Floor => ({
 export const STACK_FALL_Y = Math.min(...FLOORS.flatMap(f => f.y)) - 1.8;
 export const EDGES = SLICE.edges.map((e): Edge => ({ ...e, from: world(e.from), to: world(e.to), at: e.at && world(e.at) }));
 export const GRATES = SLICE.grates.map((e) => ({ ...e, at: world(e.at) }));
+export function pavingHoles(f: Floor) {
+  return GRATES.filter((g) => g.floor === f.id).map(({ at: [x, , z], size: [w, d] }) =>
+    [[x - w / 2, x + w / 2], [z - d / 2, z + d / 2]] as const);
+}
 export const GATES = SLICE.gates.map((g) => ({ ...g, at: world(g.at) }));
 export const POINTS = SLICE.anchors.map((a) => ({ ...a, at: world(a.at) }));
 export const RAIL = { ...SLICE.rail, line: SLICE.rail.line.map(world) };

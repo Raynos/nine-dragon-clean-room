@@ -25,6 +25,22 @@ beforeAll(async () => { world = await walk('spring'); }, 30000);
 const aspect = [1440 / 900, 844 / 390, 402 / 874];
 const skin = new Skin();
 
+it('grounds the laundry and valve decks without closing the shaft or the channel under the stairs', () => {
+  const { phys } = world;
+  const east = (x: number, y: number, z: number, length: number) =>
+    phys.cast(x, y, z, 1, 0, 0, length, G_WORLD);
+  // Both elevations must meet the same side of the service building.
+  for (const [west, z, floor] of [[-39, 0, 210], [-23, 0, 220], [-3, 3, 220]]) {
+    for (const y of [197.3, floor + 1.3]) {
+      expect(east(west - 1.6, y, z, 2)?.t, [west, y, z].join()).toBeCloseTo(1.6, 2);
+    }
+  }
+  // The open slot beside the laundry is a deliberate way down.
+  expect(phys.cast(-15.5, 222, -7, 0, -1, 0, 30, G_WORLD)?.t).toBeCloseTo(26, 2);
+  for (const y of [190.3, 191.8, 192.8]) expect(east(-61.7, y, 6, 17)).toBeNull();
+  for (const z of [-6.5, -5]) expect(east(-61, 197, z, 67)).toBeNull();
+});
+
 it('the cut apartment mass catches the Courier even in the gaps below the streets', () => {
   const { hero, tick, phys } = world;
   const saved = { ...hero.pos };

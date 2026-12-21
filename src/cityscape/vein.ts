@@ -231,6 +231,10 @@ export class Vein {
     this.group.add(this.vents.group,this.controls.group);
     legends(this.group,[
       ...channelSigns,
+      ['洗衣房','Wash House',-23.192,F-26.604,0,3.14,-PI/2,'jade'],
+      ['配電室','Switch Room',-3.194,F-26.604,3,3.24,-PI/2,'wine'],
+      ['熱水','Hot Water',-39.189,LO+7.62,-.5,3.34,-PI/2,'gold'],
+      ['泵房','Pump House',-33.812,LO-6.438,-.5,3.38,PI/2,'ink'],
       ...bendSigns,
       ['龍脈','Dragon Vein',-23.071,F-25.783,-14.5,6.39,PI/2,'wine'],
       ['太平坊','Taiping Ward',-23.789,F-25.783,-14.5,6.39,-PI/2,'jade'],
