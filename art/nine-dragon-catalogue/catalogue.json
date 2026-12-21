@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T02:46:29.624503+00:00",
+  "updated": "2026-12-21T02:48:37.050278+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1164,10 +1164,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset; first-pass authored prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/taiping-clinic",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-shell-cabinet-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/taiping-clinic"
+      ]
     },
     {
       "id": "taiping-ward.instrument-trolley",
@@ -8508,10 +8511,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-market-service",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainline-eight-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-market-service"
+      ]
     },
     {
       "id": "street-clutter.stacked-newspapers",
@@ -27596,6 +27602,32 @@
     }
   ],
   "packs": [
+    {
+      "name": "Pearl Shell clinic cabinet set dressing V2",
+      "desc": "Independent floor and countertop sockets preserved. 12,212/6,100/2,680 tris, 17/12/8 draws. 12 tray-height and eight floor checks, 20 genuine drawer-recess and 12 vent probes; rear lead clear 2.13mm after correction. Decorative prop only; no medical functionality or game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-shell-cabinet-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-pearl-shell-cabinet-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pearl-shell-cabinet-v2-2.webp",
+        "previews/ultra-pearl-shell-cabinet-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Rainline Eight pocket commuter umbrella V2",
+      "desc": "Different from the long Moon Moth: eight gathered reverse pleats, open wrist loop and genuine layered nylon. Original metric envelope within 1um; corrective strap clearance verified using 192 probes per tier. Actual two-pack stool fit 0 crossings and 0.06mm above contact. 18,528/8,038/1,914 tris, one draw per tier.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainline-eight-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-rainline-eight-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rainline-eight-v2-2.webp",
+        "previews/ultra-rainline-eight-v2-3.webp"
+      ]
+    },
     {
       "name": "Crane and Reed apartment wardrobe V2",
       "desc": "Exact Court No 7 flat. Woven sliding cane and illustrated lacquer, 5.4s two-door and two-drawer animation; 9 native moving pose checks with zero component crossings, 4 foot contacts and clearance to bunk/study/kitchen. 37,870/19,572/2,808 tris, 6/6/1 draws; 560/225/44 hole/solid ray pairs.",
