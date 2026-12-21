@@ -5,6 +5,7 @@ import type { Build, P3 } from '../build';
 
 export const TRESTLE = {
   x:6.26, half:.563, foot:-.86, foundation:[11.29,-5.26],
+  gallery: { west: -21.39, east: 6.972, y: 15.12 },
   homes:[20.91,24.09], bridge:[29.38,32.62],
 } as const;
 
@@ -74,6 +75,7 @@ export function crossingPiers(b:Build) {
   b.screen([bents[0],56],[deck+5.26,deck+5.92],[33.76,34.38]);
   b.screen([55.48,55.93],[deck+3.11,deck+4.88],[36.04,42.02]);
   const {x,half,foot,foundation:[u,v],homes,bridge}=TRESTLE;
+  lanternDeck(b);
   for (const zs of [homes,bridge]) {
     const top=zs===homes?15:13.6;
     for(const z of zs) {
@@ -84,4 +86,20 @@ export function crossingPiers(b:Build) {
       b.box('metal',[x-.86,x+.86],[Y+foot,Y+top],[z-.8,z+.8],{soft:true,ghost:true,veil:true});
     }
   }
+}
+
+function lanternDeck(b: Build) {
+  const {homes} = TRESTLE;
+  // The maintenance gallery spans the lantern well. The west bearings
+  // sit on the market building, the east ones on the Train Street piers.
+  const {west, east, y} = TRESTLE.gallery;
+  const n = homes[0] - .21, s = homes[1] + .21;
+  b.box('metal', [west-.49,east],[Y+y-.23,Y+y],[n,s],{ghost:true});
+  for (const z of homes) {
+    b.rail([west-.4,Y+y,z],[east-.16,Y+y,z],{shade:'metal',high:1.07,gap:2.63});
+    b.box('metal',[west,east],[Y+y-1.47,Y+y-.18],[z-.16,z+.16],{ghost:true});
+    b.box('slab',[west-.49,west+.49],[Y+12.74,Y+y-.16],[z-.46,z+.46],{ghost:true});
+  }
+  b.rail([east-.16,Y+y,homes[0]],[east-.16,Y+y,homes[1]],{shade:'metal',high:1.07});
+  b.hook('lantern-gallery',[east+.04,Y+y+1.17,22.5],[east-1.03,Y+y,22.5]);
 }

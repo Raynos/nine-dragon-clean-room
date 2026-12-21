@@ -1,5 +1,5 @@
 // Three different loads over Train Street. Step the concrete piers down as
-// the apartments give way to the red crossing, then follow the stair all
+// the lantern gallery gives way to the red crossing, then follow the stair all
 // the way down to its bearing on the concourse.
 import { Geo, S, V3, PY } from '../look/geo';
 import type { Look } from '../look';
@@ -82,35 +82,28 @@ function span(g:Geo,length:number,h:number,bays:number,paint:number,phone:boolea
   g.hex(IRON).box(.124,h,.281,length-.064,-h*.5,0);
 }
 
-function apartments(g:Geo,phone:boolean) {
+function lanternGallery(g:Geo,phone:boolean) {
+  // A single continuous span between two pairs of bearings. The top
+  // flange is a walkable inspection deck for the lantern and pipes.
+  const {west,east,y}=TRESTLE.gallery;
+  const length=east-west, mid=(west+east)/2;
   for(const z of homes) {
-    g.at(-10.61,15.062,z);
-    span(g,17.582,1.353,10,JADE,phone);
-    g.hex(STEEL).surf(S.paintedMetal).box(17.58,.207,1.447,8.79,-.067,0);
-    g.hex(IRON).box(1.973,.26,1.52,16.339,-1.305,0);
+    g.at(west,y-.15,z);
+    span(g,length,1.29,16,JADE,phone);
     g.pop();
+    g.hex(SILT).surf(S.concrete).post(.98,1.64,.92,west,12.74,z);
+    g.hex(IRON).surf(S.paintedMetal).box(1.304,.22,1.152,west,13.58,z);
+    g.hex(IRON).box(1.973,.26,.81,PX0,13.656,z);
   }
-  // Outriggers under the second row of homes, looking straight out onto
-  // the bend in the train. Leave the open drop between the two piers.
-  for(const x of [-8.84,-4.85,-.86,3.13]) {
-    g.hex(IRON).surf(S.paintedMetal).box(.525,.314,4.857,x,14.813,22.445);
-    g.hex(JADE).box(.651,.379,4.848,x,19.884,17.501);
-    for(const d of BOTH) {
-      g.hex(OXIDE).tube([V3(x+d*.217,14.421,20.884),V3(x+d*.217,19.815,15.827)],.18,4);
-      g.hex(STEEL).tube([V3(x+d*.217,17.389,18.119),V3(x+d*.217,19.806,19.592)],.134,4);
-    }
-    g.hex(IRON).box(.772,.26,.864,x,19.618,15.912);
+  g.hex(STEEL).box(length+.49,.213,3.6,mid-.245,y-.1065,22.5);
+  for(const z of [21.625,22.5,23.375]) {
+    g.hex(z===22.5 ? OXIDE : IRON).cyl(.156,.156,length-.55,8,west+.11,y-.664,z,'x');
   }
-  for(const z of [15.877,19.513]) {
-    g.hex(STEEL).surf(S.paintedMetal).box(15.457,.225,.324,-2.739,19.599,z);
-    g.hex(BRASS).box(15.431,.064,.341,-2.739,19.472,z);
-  }
-  for(const z of [21.674,22.66,23.47]) {
-    g.hex(z===22.66?OXIDE:IRON).surf(S.paintedMetal).cyl(.157,.157,15.241,6,-10.212,14.455,z,'x',false);
-  }
-  for(const x of [-6.774,-2.73,1.355]) {
-    g.hex(IRON).surf(S.paintedMetal).box(.137,.261,3.207,x,14.293,22.503);
-    g.color(1.7,1.412,.892).surf(S.emissive).box(.144,.067,1.329,x,14.141,22.502);
+  for(let i=0;i<10;i++) {
+    const x=west+length*(i+.5)/10;
+    g.hex(IRON).box(.169,.213,3.245,x,y-.883,22.5);
+    if(i%2===0)g.surf(S.emissive).color(1.7,1.412,.892).box(.144,.067,1.329,x,y-1.016,22.5).surf(S.paintedMetal);
+    if(!phone)g.hex(INK).box(.045,.009,3.55,x,y,22.5);
   }
 }
 
@@ -217,7 +210,7 @@ export function towerCrossing(g:Geo,look:Look) {
   g.at(0,Y,0);
   for(const z of homes)pier(g,look,z,15,phone);
   for(const z of bridge)pier(g,look,z,13.6,phone);
-  apartments(g,phone);
+  lanternGallery(g,phone);
   roofBridge(g,phone);
   stairs(g,look,phone);
   platform(g,phone);

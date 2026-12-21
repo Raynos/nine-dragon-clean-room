@@ -87,6 +87,40 @@ function gate(b: Build) {
   line(b, [-84.13, 9.69, 19.54], [-60.57, 9.69, 18.17], 1.17, false);
 }
 
+// Section from Valve Floor (206) through the ring hall (238) to the
+// fruit ramp (248–255). The hall needs both its ground-level aisle and
+// the running balcony 4.5 m above it. Keep a continuous clear span here.
+function rampBuilding(b: Build) {
+  const left = -61.92, east = -10.33, bend = -34;
+  const soffit = F - 32.1, ringCeiling = F - 3.12;
+  // The outer frame stands at the walls of the valve room. The gap
+  // between the gates and the two works entrances stays clear.
+  for (const x of [-60.91, -52.17, -43.65, -34.4, -26.22, -17.85, -11.15]) {
+    b.box('dark', [x-.39, x+.39], [F-44.55, soffit], [8.05, 8.84]);
+    b.box('slab', [x-.49, x+.49], [soffit-.76, soffit+.07], [8.02, 20.31]);
+    if (x < -31 || x > -21)
+      b.box('wall', [x-.37, x+.37], [F-44.54, soffit], [19.91, 20.54]);
+  }
+  // The west block carries the fighting ring, the east one the stalls.
+  // Leave the open approach from the valve catwalk on the east.
+  b.box('slab', [left, bend], [soffit, F-12.34], [9.62, 21.94]);
+  b.box('slab', [bend, east], [soffit, ringCeiling], [9.62, 21.94]);
+  flats(b, X(9.38, -1), [left, bend], -31.95,
+    ['wCwLLXCw', 'CBwPwBCL', 'TLwCXCTw', 'wCXBPwLw', 'wLLPwLCX'], 1346, 3.8, .34);
+  flats(b, X(9.38, -1), [bend, east], -31.95,
+    ['wwBXLC', 'LPCCXw', 'BXLCwC', 'CTLLCX', 'XLwCXP', 'wBPXLC', 'wTLCTC', 'LCwTCw'], 1347, 3.55, .34);
+  flats(b, Z(-10.14, 1), [9.16, 19.62], -32.02,
+    ['wLC','XTw','BXC','wLC','CwX','LwT','XwC','TCL'], 1348, 3.56, .39);
+  // Increase the spandrel depth uphill. Each one-metre panel ends
+  // beneath the downhill edge of the paving, clear of the walking plane.
+  b.box('slab', [-58, bend], [ringCeiling-.41, ringCeiling], [8.09, 21.87]);
+  for (let x = -58; x < -20; x++) {
+    const top = F + rampY(x+1) - .348;
+    b.box('wall', [x, x+1], [ringCeiling-.03,top], [8.16,18.27]);
+  }
+  b.box('slab', [-20, east], [ringCeiling-.03, F-2.36], [8.16, 21.74]);
+}
+
 function fruit(b: Build) {
   for (const [i, x] of BARROWS.entries()) {
     const y = rampY(x);
@@ -100,10 +134,17 @@ function fruit(b: Build) {
     const y = rampY(x);
     line(b, [x, y + 5.41, 8.24], [x, y + 5.41, 17.89], 4);
   }
-  // Upper storeys beyond the fruit awnings. End the back plate before
-  // Food Deck begins and leave the bridge side of the road free.
-  for (const [i, x] of [-58, -39.6].entries())
-    flats(b, X(18.17, -1), [x, x + 18.32], rampY(x) + 6.13, ['wCwBP','BLCwB','PwBDw'], 343 + i);
+  // Two stepped shop houses. The lowest bay is the wall behind the
+  // fruit stalls. Neither has a door opening into space above the ramp.
+  for (const [i, x] of [-58, -39.6].entries()) {
+    const base = rampY(x) - 4.52;
+    const end = i ? -20.54 : -39.6;
+    flats(b, X(18.17, -1), [x, end], base,
+      ['wCwBP','BLCwB','PwBCw','LCwBw','wCCwL','#####'], 343 + i, 3.55, 3.66);
+    // Bear on the roof of the ring hall. Its balcony is at 242.5.
+    b.box('slab', [x, end], [F - 3.12, F + base], [18.16, 21.84]);
+    b.box('trim', [x, end], [F + base - .24, F + base + .095], [17.986, 21.97]);
+  }
 }
 
 // Cross members over Food Deck. No upright in the mouth of the steps at
@@ -141,7 +182,11 @@ function food(b: Build) {
   awning(b, Z(-19.94, 1), 28.42, 1.86, 6.369, 1, 3.98);
   pipes(b, Z(-19.99, 1), 25.37, 31.771, -2, 3.61);
   b.box('wood', [-19.99, -19.089], [F - 2, F - 0.952], [25.641, 31.229], { ghost: true });
-  flats(b, Z(-20.06, 1), [18.14, 44.38], 2.14, ['wCLXwBP','BLCwwBT','BwCCTwB'], 413);
+  // Return the frontage along Food Deck. The stair to the Open Middle
+  // starts beyond z=44.5. Leave its full width below the overhanging eave.
+  flats(b, Z(-20.06, 1), [18.14, 44.38], -2,
+    ['wCLXwBP','BLCwwBT','BwCCTwB','#######'], 413, 3.7);
+  b.box('wall', [-22.86, -20.06], [F - 3.12, F - 2], [18.14, 44.38]);
   for (const z of [24.36, 35.46, 41.84]) b.pot(-16.04, F - 2, z, 0.844);
   const at = world([-5.59, 2.13, 23.9]);
   b.mark({ kind: 'great-lantern', at, yaw: 0, size: [5.73, 5.32, 5.73] }, () =>
@@ -267,6 +312,7 @@ export function market(b: Build) {
     b.on(face, 'cloth', span, [F + 83.31, F + 84.18], [.16, 3.12], screen);
   }
   gate(b);
+  rampBuilding(b);
   fruit(b);
   food(b);
   tanks(b);

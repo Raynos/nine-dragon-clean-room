@@ -25,6 +25,20 @@ beforeAll(async () => { world = await walk('spring'); }, 30000);
 const aspect = [1440 / 900, 844 / 390, 402 / 874];
 const skin = new Skin();
 
+it('grounds both market frontages and lets the Courier land on the lantern gallery', () => {
+  const { phys } = world;
+  for (const x of [-52, -32]) {
+    for (const y of [249.5, 256, 263]) {
+      expect(phys.cast(x, y, 17.5, 0, 0, 1, 1.35, G_WORLD), [x, y].join()).not.toBeNull();
+    }
+  }
+  // No remaining gap over the Food Deck. The actual carrying beams
+  // stay above eye level in the stalls, and the roof has a solid top.
+  for (const x of [-19, -11, 0, 5]) {
+    expect(phys.cast(x, 267, 22.5, 0, -1, 0, 4, G_WORLD)?.t).toBeCloseTo(1.88, 2);
+  }
+});
+
 it('grounds the laundry and valve decks without closing the shaft or the channel under the stairs', () => {
   const { phys } = world;
   const east = (x: number, y: number, z: number, length: number) =>
