@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T05:17:43.041032+00:00",
+  "updated": "2026-12-21T05:19:13.750289+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -12816,10 +12816,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target, first-pass prototype",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hvac",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinnabar-crane-wall-fan-v2",
       "preview": null,
-      "acceptance": "Editable source, metric bounds, actual rendered evidence, LOD and placement guidance."
+      "acceptance": "Editable source, metric bounds, actual rendered evidence, LOD and placement guidance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hvac"
+      ]
     },
     {
       "id": "hvac.angled-metal-exhaust-hood",
@@ -27944,6 +27947,19 @@
     }
   ],
   "packs": [
+    {
+      "name": "Cinnabar Crane louvered wall fan V2",
+      "desc": "Original 715×670×306.5mm housing, four twisted mint vanes, independent correctly aligned rotor and genuine shutters. 25534/14222/1867 tris, 12/12/10 draws. 147/147/171 open front-to-rear rays out of 548 vs donor zero; zero blade contacts across 24 sampled rotor angles. Deterministic source.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinnabar-crane-wall-fan-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-cinnabar-crane-wall-fan-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cinnabar-crane-wall-fan-v2-2.webp",
+        "previews/ultra-cinnabar-crane-wall-fan-v2-3.webp"
+      ]
+    },
     {
       "name": "Copper Swallow 90-degree ventilation duct V2",
       "desc": "Exact old centerline and .36×.29m section with physically open ends, bent double wall 4mm, formed seams, locking flange and upright enamel label. Corrected penetrating mount rods. 2502/1990/1782 triangles, one draw; 48 clear and 32 solid probes each LOD, validator clean. Not an airflow or engineering model.",
