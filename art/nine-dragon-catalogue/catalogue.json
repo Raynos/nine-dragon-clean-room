@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T04:24:55.995420+00:00",
+  "updated": "2026-12-21T04:28:39.142803+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -8834,10 +8834,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-steam-alley-food",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-comb-dumpling-tray-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-steam-alley-food"
+      ]
     },
     {
       "id": "markets-food.vegetable-basket",
@@ -9021,10 +9024,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; first-pass authored prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/west-market",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-red-tide-slab-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/west-market"
+      ]
     },
     {
       "id": "markets-food.ice-scoop",
@@ -9224,10 +9230,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/noodle-stall",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dragon-lane-vendor-cart-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/noodle-stall"
+      ]
     },
     {
       "id": "markets-food.soup-stock-pot",
@@ -9278,10 +9287,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "audit related native kit; remaster or extend; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-cafe",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-thermos-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-cafe"
+      ]
     },
     {
       "id": "markets-food.mesh-food-cover",
@@ -9294,10 +9306,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-market-workshop-canonical",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-silver-reed-food-cover-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-market-workshop-canonical"
+      ]
     },
     {
       "id": "markets-food.market-price-tag-clip",
@@ -27761,6 +27776,72 @@
     }
   ],
   "packs": [
+    {
+      "name": "Jade Comb har gow dumpling tray V2",
+      "desc": "Six sculpted removable shrimp dumplings with individual wrapper pinches, original burgundy/jade lacquer tray, brass bows, ginger, leaves and scallion curls. Exact two anchors, 3800 ray pairs/tier and 6 food seats within .016mm, genuine handle openings. 61564/29226/11352 triangles nine draws.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-comb-dumpling-tray-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-jade-comb-dumpling-tray-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-jade-comb-dumpling-tray-v2-2.webp",
+        "previews/ultra-jade-comb-dumpling-tray-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Kingfisher enamel tea thermos",
+      "desc": "Compatible added flask on exact original tea service (no original thermos to replace). Original illustrated enamel, detachable hollow cup and stopper, 9410 host triangles unchanged. 26204/13572/5545 tris two draws. 224 seat probes each tier, ≥33.5mm to existing service, 192 neck/rim checks.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-thermos-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-kingfisher-thermos-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-kingfisher-thermos-v2-2.webp",
+        "previews/ultra-kingfisher-thermos-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Silver Reed mesh food cover V2",
+      "desc": "Real hex through-screen gores (13860 complete near cells), brass ribs, original wave enamel apron and hinged rattan handle. 192656/30990/5310 actual displayed triangles with 14 instances; use near for inspection only. 1.57–3.47mm actual near clear spans; native original platter fit, no opaque dome.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-silver-reed-food-cover-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-silver-reed-food-cover-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-silver-reed-food-cover-v2-2.webp",
+        "previews/ultra-silver-reed-food-cover-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Red Tide fish display slab V2",
+      "desc": "Removable sloped wet stone slab with coral rockfish, two actual scallops and 43 ice chips. Fits existing WM04 left pan only; remove exact old left stock (3909 triangles) while retaining both pans/right stock/scale. All four parts tested zero prepared-host collisions and all six pairwise clear; 25 drain and 25 controls, 20 pad seats. 16504/7790/3999 tris four draws.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-red-tide-slab-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-red-tide-slab-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-red-tide-slab-v2-2.webp",
+        "previews/ultra-red-tide-slab-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Dragon Lane rolling kitchen chassis V2",
+      "desc": "Actual original chassis six nodes replaced; all original adjacent kitchen components retained. Four original axle centers, 15 worktop contact rays, 18 recessed vent open rays and 6 solid controls each tier. Envelope delta ≤1.5mm. 53058/15410/11362 triangles seven draws. Native six-component mid-LOD assembly proof; no gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dragon-lane-vendor-cart-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-dragon-lane-vendor-cart-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-dragon-lane-vendor-cart-v2-2.webp",
+        "previews/ultra-dragon-lane-vendor-cart-v2-3.webp",
+        "previews/ultra-dragon-lane-vendor-cart-v2-4.webp"
+      ]
+    },
     {
       "name": "Twin Tide hanging wok rack V2",
       "desc": "Two seasoned carbon-blue and planished copper bowls, turned teak/oxblood frame, open S-hangers, original enamel maker mark. 44726/18230/8742 triangles 9 draws. 30 concavity, 8 open ear and 4 foot controls per tier; ear-hook ≤0.49mm, hook-rail ≤1.05mm.",
