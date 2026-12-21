@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T04:13:17.653195+00:00",
+  "updated": "2026-12-21T04:15:00.538134+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -8679,10 +8679,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/noodle-stall",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-red-reed-chopsticks-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/noodle-stall"
+      ]
     },
     {
       "id": "markets-food.condiment-tray",
@@ -8695,10 +8698,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/noodle-stall",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-peony-bridge-condiment-tray-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/noodle-stall"
+      ]
     },
     {
       "id": "markets-food.soy-sauce-cruet",
@@ -8838,10 +8844,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-produce",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ink-ferry-aubergines-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-produce"
+      ]
     },
     {
       "id": "markets-food.leafy-greens-display",
@@ -8927,10 +8936,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-produce",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-gold-quay-citrus-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-produce"
+      ]
     },
     {
       "id": "markets-food.pear-basket",
@@ -9121,10 +9133,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-kitchen",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-chrysanthemum-sieve-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-kitchen"
+      ]
     },
     {
       "id": "markets-food.food-prep-counter",
@@ -27701,6 +27716,71 @@
     }
   ],
   "packs": [
+    {
+      "name": "Ink Ferry aubergine basket V2",
+      "desc": "Nine gravity-fitted aubergines and one cut fruit, varied skin/calyces, real open cane weave, original bilingual merchant tag. Exact old rack socket. 37695/12348/6082 tris one draw; 336 wall rays per tier, near 93 empty/243 solid; zero degenerate triangles, reproducible GLBs.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ink-ferry-aubergines-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-ink-ferry-aubergines-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-ink-ferry-aubergines-v2-2.webp",
+        "previews/ultra-ink-ferry-aubergines-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Blue Chrysanthemum enamel colander V2",
+      "desc": "Cream/cobalt scalloped enamel, 96 genuine petal drain openings near/mid and 48 far, original enamel chrysanthemum and willow grip. 22968/11336/5280 triangles six draws; 24 clearance plus 24 solid controls each tier, old near 30624 triangles.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-chrysanthemum-sieve-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-blue-chrysanthemum-sieve-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-blue-chrysanthemum-sieve-v2-2.webp",
+        "previews/ultra-blue-chrysanthemum-sieve-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Peony Bridge condiment tray V2",
+      "desc": "Original noodle-stall shelf remade as plum lacquered bridge tray with shell flowers and carved receiver nests. 3056 neighboring triangles retained. 128 native seat probes at .102–.297mm and 18 through/9 solid controls per tier; 27628/9882/3044 triangles, one draw.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-peony-bridge-condiment-tray-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-peony-bridge-condiment-tray-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-peony-bridge-condiment-tray-v2-2.webp",
+        "previews/ultra-peony-bridge-condiment-tray-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Gold Quay satsuma auction case V2",
+      "desc": "31 whole modeled mandarins and one cut ten-segment specimen, calyx, lifting cords, open slats and original bilingual price lithograph. Native original rack supports 54 per tier and all 496 peel pairs; 29508/10728/4420 triangles, 2 draws.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-gold-quay-citrus-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-gold-quay-citrus-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-gold-quay-citrus-v2-2.webp",
+        "previews/ultra-gold-quay-citrus-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Red Reed lacquered bamboo pair V2",
+      "desc": "Original pair, metric donor socket, tapered rounded-square grip, red lacquer and original gilded rice-leaf motif. 2400/1200/160 triangles, one draw; 30 vertical surface probes and ≤2.64mm donor envelope delta each tier. Static original food context, physics not tested. Actual native triangle raster proof.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-red-reed-chopsticks-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-red-reed-chopsticks-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-red-reed-chopsticks-v2-2.webp",
+        "previews/ultra-red-reed-chopsticks-v2-3.webp"
+      ]
+    },
     {
       "name": "Lotus Court carp tea-cup set V2",
       "desc": "Two distinct original carp underglaze cups, two scalloped saucers, removable amber pour. 25700/13048/5292 triangles; five removable nodes, shared PBR atlas. Corrected 2.5mm floating saucer, 32 native seat rays/tier, 40.55mm drinking well and 3010 retained neighbor triangles.",
