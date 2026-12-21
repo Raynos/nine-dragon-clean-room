@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T22:52:12.604216+00:00",
+  "updated": "2026-12-20T22:55:36.039830+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -11913,10 +11913,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered authored production target, first-pass prototype",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/apothecary",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-gate-ginkgo-jar-v2",
       "preview": null,
-      "acceptance": "Editable source, metric bounds, actual rendered evidence, LOD and placement guidance."
+      "acceptance": "Editable source, metric bounds, actual rendered evidence, LOD and placement guidance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/apothecary"
+      ]
     },
     {
       "id": "apothecary.glass-counter-display-case",
@@ -27195,6 +27198,16 @@
   ],
   "packs": [
     {
+      "name": "South Gate · underglaze apothecary jar V2",
+      "desc": "Existing westernmost apothecary jar replaced only, 5,524 original neighboring triangles preserved. Actual 179.4mm hollow cavity, removable fitted lid with 1.206mm radial clearance, pierced shoulder lugs, six original ginkgo-and-swallowtail underglaze panels and separate glaze roughness. Near 35,416/mid 16,788 tris, 14 draws, repeat deterministic and Khronos zero errors/warnings. Native old cabinet context, actual foot contact to original felt. No game interaction claim.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-gate-ginkgo-jar-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-south-gate-ginkgo-jar-v2-1.webp",
+      "morePreviews": []
+    },
+    {
       "name": "Moon Jar · animated domestic family cupboard V2",
       "desc": "Existing open family cupboard isolated at 2,504 old triangles without cutting the adjoining media console. New glazed hutch with original kingfisher/plum plates and reed jar, true pierced diamond side fretwork, two independently hinged lower doors and genuine 1.2s glTF opening clip. Native imported pose measured 62°/66°, zero pivot drift in both tiers, an open ray reaches stocked shelves. Near 73,576/mid 32,626 tris, six named nodes and two materials, repeat exact and Khronos zero diagnostics. One item; no game interaction claim.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-jar-family-cupboard-v2",
@@ -27204,7 +27217,9 @@
       "preview": "previews/ultra-moon-jar-family-cupboard-v2-1.webp",
       "morePreviews": [
         "previews/ultra-moon-jar-family-cupboard-v2-2.webp",
-        "previews/ultra-moon-jar-family-cupboard-v2-3.webp"
+        "previews/ultra-moon-jar-family-cupboard-v2-3.webp",
+        "previews/ultra-moon-jar-family-cupboard-v2-4.webp",
+        "previews/ultra-moon-jar-family-cupboard-v2-5.webp"
       ]
     },
     {
@@ -27216,7 +27231,8 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-kingfisher-court-balcony-grille-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-kingfisher-court-balcony-grille-v2-2.webp"
+        "previews/ultra-kingfisher-court-balcony-grille-v2-2.webp",
+        "previews/ultra-kingfisher-court-balcony-grille-v2-3.webp"
       ]
     },
     {
@@ -27245,7 +27261,8 @@
         "previews/ultra-tide-mark-retaining-wall-v2-3.webp",
         "previews/ultra-tide-mark-retaining-wall-v2-4.webp",
         "previews/ultra-tide-mark-retaining-wall-v2-5.webp",
-        "previews/ultra-tide-mark-retaining-wall-v2-6.webp"
+        "previews/ultra-tide-mark-retaining-wall-v2-6.webp",
+        "previews/ultra-tide-mark-retaining-wall-v2-7.webp"
       ]
     },
     {
@@ -27265,16 +27282,17 @@
     },
     {
       "name": "Tamarind Post · parked utility scooter V2",
-      "desc": "Existing parked utility scooter remastered into a curved pressed-body delivery scooter with real wire spoke wheels, stitched rain protection, rear carrier and original ground contacts retained within 0.05mm. Both tiers 21/21 spoke controls and 21/21 clear through-rays, twelve footwell samples clear and guard margins 47–49mm. 34,156/17,090 tris, 12 draws, nine embedded maps. Byte-identical source rebuild; zero Khronos errors/warnings, infos for NPOT maps. Static art only; no driving simulation.",
+      "desc": "Existing parked utility scooter remastered into a curved pressed-body delivery scooter with real wire spoke wheels, stitched rain protection, rear carrier and original ground contacts retained within 0.05mm. Both tiers 21/21 spoke controls and 21/21 clear through-rays, twelve footwell samples clear and guard margins 47–49mm. 34,264/17,198 tris, 12 draws, nine embedded maps. Byte-identical source rebuild; zero Khronos errors/warnings, infos for NPOT maps. Static art only; no driving simulation. V2.1 raises gauge so all 15 seated-eye probes hit its actual face before any shell geometry. Use cockpit revision ZIPs.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tamarind-post-scooter-v2",
-      "status": "V2 revision / existing target, earlier source preserved",
+      "status": "V2.1 rider gauge correction / earlier source preserved",
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-tamarind-post-scooter-v2-1.webp",
       "morePreviews": [
         "previews/ultra-tamarind-post-scooter-v2-2.webp",
         "previews/ultra-tamarind-post-scooter-v2-3.webp",
-        "previews/ultra-tamarind-post-scooter-v2-4.webp"
+        "previews/ultra-tamarind-post-scooter-v2-4.webp",
+        "previews/ultra-tamarind-post-scooter-v2-5.webp"
       ]
     },
     {
