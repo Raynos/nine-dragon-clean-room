@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T22:55:36.039830+00:00",
+  "updated": "2026-12-21T00:55:46.480006+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1043,10 +1043,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainward-eighteen-steps",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-fuchsia-basket-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainward-eighteen-steps"
+      ]
     },
     {
       "id": "eighteen-steps.stone-retaining-buttress",
@@ -7367,10 +7370,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-east-crossing-ward",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-twin-current-drain-grate-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-east-crossing-ward"
+      ]
     },
     {
       "id": "street-architecture.fire-escape-module",
@@ -9890,10 +9896,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-number-utility",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lamplight-rain-puddle-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-number-utility"
+      ]
     },
     {
       "id": "people-wardrobe.adult-commuter-civilian-rig",
@@ -27197,6 +27206,42 @@
     }
   ],
   "packs": [
+    {
+      "name": "Twin Current · braced koi storm drain grate V2",
+      "desc": "Existing East Crossing 600×460×55.24mm bed retained, two opposing openwork koi integrated into physical casting. Corrected cast web connects all 12 scale arcs with 18.1mm measured overlap per tier; 1,348/1,345 of 2,370 sample paths fully open; both pupil holes, 12 old seats, all four prior solid/open witness points preserved. 22,042/10,634 tris, three draws; exact source rebuild and native/Khronos clean. Static art, no drainage simulation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-twin-current-drain-grate-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-twin-current-drain-grate-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-twin-current-drain-grate-v2-2.webp",
+        "previews/ultra-twin-current-drain-grate-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Lamplight · animated rain puddle V2",
+      "desc": "Existing flat utility rain decal replaced with an actual 1.84s loop and seven sparse spatial ripple morphs at four rain sites. Same 2×1.38m footprint and +1mm rest datum, portable alpha PBR with no baked scenery; 8,640/2,240 tris, one draw per tier. Native ten-frame tests preserve rim/XY and return to rest; 1,033/265 moving vertices and 6.86°/4.28° tilt; clean validator. Standalone animation proof, not actual game reflections or water physics.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lamplight-rain-puddle-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-lamplight-rain-puddle-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-lamplight-rain-puddle-v2-2.webp",
+        "previews/ultra-lamplight-rain-puddle-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Lantern Fuchsia · hanging flower basket V2",
+      "desc": "Existing Eighteen Steps hanging basket rebuilt as 42 independently sculpted open blooms, 14 buds, 408 near/364 mid serrate leaves, branches, actual plaited willow bowl and bronze hanger, original hanging eye retained. Additional trailing clearance 0.154m below prior datum. 82,020/36,426 tris, 26 draws, five original maps; archived source rebuild exact, zero Khronos messages and native checks. One existing asset; no plant simulation or game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-fuchsia-basket-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-lantern-fuchsia-basket-v2-1.webp",
+      "morePreviews": []
+    },
     {
       "name": "South Gate · underglaze apothecary jar V2",
       "desc": "Existing westernmost apothecary jar replaced only, 5,524 original neighboring triangles preserved. Actual 179.4mm hollow cavity, removable fitted lid with 1.206mm radial clearance, pierced shoulder lugs, six original ginkgo-and-swallowtail underglaze panels and separate glaze roughness. Near 35,416/mid 16,788 tris, 14 draws, repeat deterministic and Khronos zero errors/warnings. Native old cabinet context, actual foot contact to original felt. No game interaction claim.",
