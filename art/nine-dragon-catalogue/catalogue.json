@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T01:53:40.507504+00:00",
+  "updated": "2026-12-21T01:54:46.354516+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1261,10 +1261,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shared-landing",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moonbridge-laundry-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shared-landing"
+      ]
     },
     {
       "id": "taiping-ward.evacuation-lift-cabin",
@@ -6459,10 +6462,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-room-four-apartment",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-reed-moon-bedside-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-room-four-apartment"
+      ]
     },
     {
       "id": "micro-apartments.stool",
@@ -13080,10 +13086,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target; first pass, not approved final art",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/entrance-modules",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-reed-domestic-slider-v2",
       "preview": null,
-      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes."
+      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/entrance-modules"
+      ]
     },
     {
       "id": "entrance-modules.frosted-bathroom-door",
@@ -27401,6 +27410,42 @@
     }
   ],
   "packs": [
+    {
+      "name": "Moonbridge 04 ceiling laundry frame V2",
+      "desc": "Original 1.66×0.928m ceiling frame, four ceiling and ten clothes-rail contacts. 176 per-tier bore rays and 9 pierced yoke sightlines. 8,776/2,940 tris, 8 draws. Clothing/basket untouched.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moonbridge-laundry-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-moonbridge-laundry-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-moonbridge-laundry-v2-2.webp",
+        "previews/ultra-moonbridge-laundry-v2-3.webp",
+        "previews/ultra-moonbridge-laundry-v2-4.webp"
+      ]
+    },
+    {
+      "name": "Moon Reed C07 domestic glass slider V2",
+      "desc": "Preserved original 1.92m casing and track offsets. Two independently animated leaf clips, 855mm movement, 822 closed rays stop and 416 open rays pass. 9,118/3,814 tris.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-reed-domestic-slider-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-moon-reed-domestic-slider-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Reed Moon roll-top bedside cabinet V2",
+      "desc": "16 rigid-skinned slats reveal cup and letter. Original 434mm support height; 16 native motion poses and 240 adjacent slat-pair checks per LOD, zero intersections after correction. 12,286/3,602 tris and two draws.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-reed-moon-bedside-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-reed-moon-bedside-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-reed-moon-bedside-v2-2.webp"
+      ]
+    },
     {
       "name": "Harbour Peonies wrapped bouquet V2",
       "desc": "Four layered open flowers and one wine/blush bud, individually branching leaves, actual folded paper and cut stems. Near 16,223 tris; mid 3,021 and one draw. Actual original left flower stall only; neighbors retained.",
