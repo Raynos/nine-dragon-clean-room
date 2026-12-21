@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T01:19:52.873326+00:00",
+  "updated": "2026-12-21T01:21:36.040222+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1497,10 +1497,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-understreet-supply",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-iron-heron-rescue-hoist-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-understreet-supply"
+      ]
     },
     {
       "id": "pear-garden.pear-tree-canopy",
@@ -7002,10 +7005,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-modular-city-shell",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-iron-terrace-brickwall-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-modular-city-shell"
+      ]
     },
     {
       "id": "street-architecture.painted-plaster-wall",
@@ -7101,10 +7107,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-ground-surfaces",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-run-stone-paving-v21",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-ground-surfaces"
+      ]
     },
     {
       "id": "street-architecture.metal-stair-flight",
@@ -11733,10 +11742,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rail-carriage",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-heron-seat-bank-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rail-carriage"
+      ]
     },
     {
       "id": "rail-carriage.overhead-rail-and-loop-straps",
@@ -27284,6 +27296,55 @@
     }
   ],
   "packs": [
+    {
+      "name": "Night Heron · fitted six-seat commuter bank V2",
+      "desc": "Existing seat bank rebuilt with six actual original-carriage seat positions, original petrol-blue heron moquette, one orange priority seat, woven pile normal maps and 24 fasteners. Native zero mesh intersections against actual old walls, rails, doors, partitions and racks; all six original floor contacts exact, 180 aisle probes clear with 1.36m tested aisle, seat height within 2.2mm old. Near 47,650/mid 15,180 tris, exact cold source rebuild, clean validator. One static art fixture in old carriage context, not gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-heron-seat-bank-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-night-heron-seat-bank-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Willow Run · irregular stone flag paving V2.1",
+      "desc": "Existing 1.80m square stone paving remastered with 40 hand-split gray-green flags, genuinely wavy 11-segment fractures 2.2–6.2mm wide, real grit/moss recesses and original 81mm grade. 40 through-gap and 80 solid-flank controls, 267 matching near/mid border vertices. Near 16,262/mid 8,758 tris, 21 draws; pristine deterministic reimport/build, no validator issues. V2.1 natural fracture iterate is the recommended candidate. Static art and seam testing, not game physics.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-run-stone-paving-v21",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-willow-run-stone-paving-v21-1.webp",
+      "morePreviews": [
+        "previews/ultra-willow-run-stone-paving-v21-2.webp",
+        "previews/ultra-willow-run-stone-paving-v21-3.webp"
+      ]
+    },
+    {
+      "name": "Iron Terrace · clay masonry wall V2",
+      "desc": "Existing 1.20×2.80m modular brick wall already had physical near bricks, but mid was a flat atlas. Both new tiers use actually modeled chipped individual clay blocks, recessed mortar and 16 original PBR atlas tiles with valid explicit tangents. Near 8,412/mid 6,664 tris, two draws: near halves old triangle budget, mid geometry costs more to remove flat seam. Native 84 relief checks per tier, 56 cross-tier seam samples within 2.58mm, exact footprint. Source reproducible, 0 Khronos diagnostics. No game LOD/performance claim.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-iron-terrace-brickwall-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-iron-terrace-brickwall-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-iron-terrace-brickwall-v2-2.webp",
+        "previews/ultra-iron-terrace-brickwall-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Iron Heron · retired decorative rescue hoist V2",
+      "desc": "Existing retired gantry already had open truss, visible rope coil and wheel. Revisions preserve exact original rest envelope and feet, add separately named drum/line/blunt hook nodes, original retired identity plaque and separate decorative gear rim. Actual 2s glTF decorative clip: 13 native frames each tier, hook visually moves 0.20m and returns with zero rope-tip gap measured. Near 13,174/mid 6,230 tris, 18 draws, deterministic rebuild, zero Khronos diagnostics. Pure fictional scene art and unloaded animation, not a real lifting mechanism or game physics.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-iron-heron-rescue-hoist-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-iron-heron-rescue-hoist-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-iron-heron-rescue-hoist-v2-2.webp",
+        "previews/ultra-iron-heron-rescue-hoist-v2-3.webp"
+      ]
+    },
     {
       "name": "Twin Carp · glazed masonry lintel V2",
       "desc": "Existing brick lintel keeps original 1.611m×0.25m bearings and open soffit crown. New 17 hand-fired brick units, 29 glazed tiles and actual twin sculpted carp relief; near relief depth 8.29–11.41mm, native six mortar controls 10.93–13.83mm recessed. 13,868/4,896 triangles, 0 validator messages and native zero-area defects; exact rebuild. One architectural fixture, no gameplay or engineering claim.",
