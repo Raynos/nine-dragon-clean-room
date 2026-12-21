@@ -174,3 +174,23 @@ A separate Chrome WebGL2 capture before these changes measured about 173 MiB of 
 A local Chrome WebGL2 run with all three changes and the Square art at `86021d5a` reached the menu in 2.82 s cold and 2.83 s after refresh. It played all nine Arrival shots and confirmed all four voice cues and both touch checks. Cold and refresh peaks were 198 and 308 MiB of JavaScript backing storage, 1,226 and 1,502 MiB of renderer RSS, and 384 and 388 MiB of GPU-process RSS. This is a full-run observation at 402 × 874 and DPR 3. The paired attribute test isolates a storage change. The full-run peaks include concurrent browser allocation and collection, and do not isolate the contribution of an individual change.
 
 An experimental WebGL2 probe released 22.3 MiB of CPU copies of already uploaded static surface attributes. Positions and indices stayed live. It preserved a same-frame readback and completed Arrival. The engine must be able to upload those attributes again if it replaces their GPU buffers. The game keeps these CPU arrays until that ownership and recovery path can be checked.
+
+## Covered Road after the first step
+
+The [phone visibility pass](../../../v2/src/look/covered-walls.ts) now uses the actual shop boxes, street walls and active paving panels. Only a block that fits completely behind one solid face can disappear. Open stairwells, doors, grates and the train bore stay open. The virtual camera below the wet paving retains its own visibility. The [corner tests](../../../v2/tests/render/covered-walls.test.ts) cast rays against the original meshes’ boxes and repeat the test around a gap in the floor.
+
+A stationary WebGL2 comparison at 844 × 390 toggled just this check, then restored it. All 23 camera triples matched exactly, including the view from the stair and the reverse route. The high count among these captures was 250 draws. The camera over the last row has little draw-call headroom. On the wide shot the CPU time in the visibility step rose from about 0.94 to 1.46 ms in one short desktop sample. The saving is GPU geometry work. These counts say nothing about the device memory ceiling or a sustained frame rate.
+
+| Camera | Existing visibility | With walls and paving | Pixels changed |
+| --- | ---: | ---: | ---: |
+| Noodle counter, looking down the street | 999,483 | 833,186 | 0 |
+| Low angle on the reflected signs | 722,938 | 639,398 | 0 |
+| Tailor, facing the Square | 1,090,654 | 749,906 | 0 |
+| Running east under the stairs | 1,271,621 | 881,084 | 0 |
+
+[bench-detail](../../../v2/tools/bench-detail.mjs) now restores the hidden batches of repeated fixtures as well as all the compacted district triangles and the hidden Switch House machinery for its reference image. On a fresh local production build with rain, the six portrait captures peaked at 794,588 triangles and 234 draws. The six landscape captures peaked at 906,144 triangles and 243 draws. All twelve matched the reference and repeated control pixel for pixel. The full reference includes older optimizations switched off as well. Its counts cannot measure the gain from this patch alone.
+
+```sh
+node v2/tools/bench-detail.mjs 'http://127.0.0.1:4173/?rain=1' /tmp/nd-portrait
+node v2/tools/bench-detail.mjs 'http://127.0.0.1:4173/?rain=1' /tmp/nd-landscape --landscape
+```

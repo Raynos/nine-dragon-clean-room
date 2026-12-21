@@ -1,6 +1,7 @@
 // Pack opaque phone scenery in authored order. The player and the reflection
 // have separate ranges in this buffer. The distant sun always uses the source.
 import * as THREE from 'three/webgpu';
+import type { CoveredWalls } from './covered-walls';
 
 // The distant shadow is rendered infrequently and may be drawn just after a
 // camera cut. Let it share the vertex attributes, never a camera's clipped index.
@@ -89,7 +90,7 @@ export class StreetDetail {
   }
 
   update(frustum: THREE.Frustum, eye?: THREE.Vector3, mirror?: THREE.Frustum | null,
-      reflected?: THREE.Vector3, floor = -Infinity): number {
+      reflected?: THREE.Vector3, floor = -Infinity, walls?: CoveredWalls): number {
     const p = eye && this.localEye.copy(eye).applyMatrix4(this.inverse);
     const q = mirror && reflected && this.localWet.copy(reflected).applyMatrix4(this.inverse);
     this.eye.start = this.wet.start = Infinity;
@@ -101,14 +102,14 @@ export class StreetDetail {
     // cell before touching its individual blocks. A hidden cell's old offsets
     // may have been overwritten in the meantime, even if the eye returns.
     for (const cell of this.cells) {
-      const mainView = frustum.intersectsBox(cell.box);
+      const mainView = frustum.intersectsBox(cell.box) && !walls?.hidden(cell.box);
       const mirrorView = mirror && cell.box.max.y >= floor && mirror.intersectsBox(cell.box);
       const cached = cell.active;
       cell.active = !!(mainView || mirrorView);
       if (!cell.active) continue;
       for (let k = cell.first; k < cell.end; k++) {
         const block = this.blocks[k];
-        const main = mainView && frustum.intersectsBox(block.world)
+        const main = mainView && frustum.intersectsBox(block.world) && !walls?.hidden(block.world)
           ? (p ? facing(block.local, p) & block.directions : block.directions) : 0;
         const wet = mirrorView && block.world.max.y >= floor && mirror.intersectsBox(block.world)
           ? (q ? facing(block.local, q) & block.directions : block.directions) : 0;

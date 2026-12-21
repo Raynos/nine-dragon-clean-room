@@ -1,6 +1,7 @@
 // Group a district's triangles into cells once. On the phone, the eye and
 // the wet street can use different ranges of one compacted index.
 import * as THREE from 'three/webgpu';
+import type { CoveredWalls } from './covered-walls';
 import { StreetDetail } from './detail';
 
 const MIN_INDICES = 3900 * 3;
@@ -52,11 +53,11 @@ function spans(mesh: THREE.Mesh): Span[] {
   });
 }
 
-function take(cells: Span[], f: THREE.Frustum, into: Slice, minimumY = -Infinity): boolean {
+function take(cells: Span[], f: THREE.Frustum, into: Slice, minimumY = -Infinity, walls?: CoveredWalls): boolean {
   let a = 0, b = cells.length - 1;
-  while (a <= b && (cells[a].box.max.y < minimumY || !f.intersectsBox(cells[a].box))) a++;
+  while (a <= b && (cells[a].box.max.y < minimumY || !f.intersectsBox(cells[a].box) || walls?.hidden(cells[a].box))) a++;
   if (a > b) return false;
-  while (b > a && (cells[b].box.max.y < minimumY || !f.intersectsBox(cells[b].box))) b--;
+  while (b > a && (cells[b].box.max.y < minimumY || !f.intersectsBox(cells[b].box) || walls?.hidden(cells[b].box))) b--;
   into.start = cells[a].start;
   into.end = cells[b].end;
   return true;
@@ -133,9 +134,9 @@ export class StreetRanges {
     return true;
   }
 
-  update(eye: THREE.Frustum, sun: THREE.Frustum | null, wet: THREE.Frustum | null, mirrorFloor?: number, origin?: THREE.Vector3, reflected?: THREE.Vector3): void {
+  update(eye: THREE.Frustum, sun: THREE.Frustum | null, wet: THREE.Frustum | null, mirrorFloor?: number, origin?: THREE.Vector3, reflected?: THREE.Vector3, walls?: CoveredWalls): void {
     if (this.detail) {
-      const count = this.detail.update(eye, origin, this.mask & this.mirror ? wet : null, reflected, mirrorFloor);
+      const count = this.detail.update(eye, origin, this.mask & this.mirror ? wet : null, reflected, mirrorFloor, walls);
       const { eye: view, wet: reflection } = this.detail;
       this.mesh.geometry.setDrawRange(0, count);
       const shown = (view.start < view.end ? this.mask & ~this.mirror : 0) | (reflection.start < reflection.end ? this.mirror : 0);
@@ -144,7 +145,7 @@ export class StreetRanges {
       return;
     }
     let shown = 0;
-    const main = take(this.cells, eye, this.eye);
+    const main = take(this.cells, eye, this.eye, -Infinity, walls);
     if (main) shown |= this.mask & ~(this.shadow | this.mirror);
     if (this.detailTail) {
       const split = main && this.split(eye);

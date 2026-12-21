@@ -24,6 +24,7 @@ import { bountyWall, lanternString, paifang, temple } from './sets';
 import { bench, booth, clockTower, daySign, dragonPost, giantTooth, greatLantern, handCart, noodleBowl, portal, postClock, railBeam, railPier, teaStall, tree, turningSign } from './pieces';
 import { makeShellMaterial } from './shell';
 import { shopFit, TRADES } from './wares';
+import { CoveredWalls } from './covered-walls';
 import { STREET_ID } from './street-plan';
 import { Paving, PAVING_MIRROR as MIRROR } from './paving';
 import { streetExtras } from './street-extras';
@@ -259,6 +260,7 @@ export class PlaceLook {
   private blocks: THREE.Mesh[] = [];
   /** cloth roofs: they throw a shadow the sun comes partly through */
   private veils: THREE.Mesh[] = [];
+  private walls?: CoveredWalls;
   private groundY = 0;
   private paving?: Paving;
   private street: StreetScene | null = null;
@@ -371,6 +373,7 @@ export class PlaceLook {
     lap('far');
     scene.add(me.group);
     const paving = me.paving = new Paving(p.builds, groundY, look.opts.footprints);
+    if (road && phone) me.walls = new CoveredWalls(groundY, paving.panels);
     if (paving.geometry.index!.count) {
       const ground = new THREE.Mesh(paving.geometry, look.materials.ground), gm: any = look.materials.ground;
       gm.polygonOffset = true; gm.polygonOffsetFactor = -2; gm.polygonOffsetUnits = -2;
@@ -642,6 +645,7 @@ export class PlaceLook {
     const f = PlaceLook.frustum.setFromProjectionMatrix(PlaceLook.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse), cam.coordinateSystem, cam.reversedDepth);
     const origin = cam.isPerspectiveCamera ? PlaceLook.eye.setFromMatrixPosition(cam.matrixWorld) : undefined;
     const under = PlaceLook.box, y0 = this.paving?.follow(this.heroAt) ?? this.groundY;
+    const walls = origin && y0 === this.groundY ? this.walls?.view(origin, cam.near, f) : undefined;
     this.look.ground.target.position.y = y0 + .03;
     const sun = this.page.view.sun;
     const shadows = this.street && !this.phone;
@@ -669,7 +673,7 @@ export class PlaceLook {
         if (l.ranges) {
           l.mirror = mirror;
           if (l.statics.visible) for (const range of l.ranges) range.update(f, shadow,
-            mirror && (!l.statics.userData.low || y0 < this.groundY - 8) ? wet : null, mirrorFloor, origin, reflected);
+            mirror && (!l.statics.userData.low || y0 < this.groundY - 8) ? wet : null, mirrorFloor, origin, reflected, walls);
         } else if (mirror !== l.mirror) { l.mirror = mirror; l.statics.traverse((o) => { if (o.layers.mask & 1 && !o.userData.low) { if (mirror) o.layers.enable(MIRROR); else o.layers.disable(MIRROR); } }); }
       }
       if (now - l.seen < 1000) key += i + (l.near ? ',' : 'f,');
@@ -678,7 +682,7 @@ export class PlaceLook {
       this.shown = key;
       this.batch.set(this.lots.filter((l) => now - l.seen < 1000).map((l) => (l.near || !l.flat ? l.chunk : l.flat)));
     }
-    if (this.street) this.batch.cull(f, shadow, now);
+    if (this.street) this.batch.cull(f, shadow, now, walls);
     this.reflected?.cull(wet, null, now);
   }
   private static mirror = new THREE.Frustum();

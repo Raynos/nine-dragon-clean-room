@@ -1,5 +1,6 @@
 // Compare three real submissions of one frame. Draw the packed index, then every
-// triangle in its original order including the covered machinery, then the
+// triangle in its original order including the covered machinery and all
+// instanced fixtures from the active neighbourhoods, then the
 // packed index again at the same time.
 // PLAYWRIGHT_MODULE=/path/to/playwright node v2/tools/bench-detail.mjs <game URL> <output folder> [--landscape]
 import assert from 'node:assert/strict';
@@ -84,7 +85,22 @@ try {
         }
         const hidden = w.play.feeder.group.children.filter(m => !m.visible);
         for (const piece of hidden) piece.visible = true;
+        // The active batch has its own visibility cache. Resubmit the
+        // original bucket order even where a shop or the paving hid it.
+        const batch = placement.batch, groups = [];
+        for (const part of batch.parts.values()) {
+          if (!part.cells) continue;
+          const skipped = part.cells.filter(c => !c.visible);
+          if (!skipped.length) continue;
+          groups.push({ part, skipped });
+          for (const cell of skipped) cell.visible = true;
+          batch.write(part.mesh, part.cells);
+        }
         const original = capture();
+        for (const { part, skipped } of groups) {
+          for (const cell of skipped) cell.visible = false;
+          batch.write(part.mesh, part.cells);
+        }
         for (const piece of hidden) piece.visible = false;
         for (const [k, r] of ranges.entries()) {
           r.mesh.onBeforeRender = saved[k].before;
@@ -97,7 +113,7 @@ try {
         for (let i = 0; i < before.data.length; i += 4) if (before.data[i + 1] > 32) lit++;
         const costs = ({ drawCalls, triangles }) => [drawCalls, triangles];
         frames.push({ feet: { ...w.hero.pos }, eye: { ...w.cam.eye }, width: canvas.width, height: canvas.height,
-          lit, sets: ranges.length, reflected: ranges.filter(r => (r.mask & r.mirror) && mirror.has(r)).length,
+          lit, sets: ranges.length, batches: groups.length, reflected: ranges.filter(r => (r.mask & r.mirror) && mirror.has(r)).length,
           covered: hidden.map(m => m.name), packed: costs(before), full: costs(original), control: costs(repeat),
           fullDiff: difference(before.data, original.data), controlDiff: difference(before.data, repeat.data),
           picture: copy.toDataURL('image/jpeg', .9) });
@@ -118,6 +134,7 @@ try {
   assert.deepEqual(errors, []);
   assert.ok(report.some(f => f.covered.length > 0), 'walk must exercise the Switch House roof');
   for (const f of report) {
+    assert.ok(f.batches > 0, 'the full frame must exercise the street fixture batches');
     assert.ok(f.lit > f.width * f.height * .02);
     assert.ok(f.full[1] - f.packed[1] > 10000, 'control must submit the hidden triangles');
     assert.equal(f.controlDiff.changed, 0);

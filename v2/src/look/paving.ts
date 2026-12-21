@@ -22,6 +22,7 @@ export class Paving {
   readonly geometry = new THREE.BufferGeometry();
   private readonly decks: Deck[] = [];
   private active?: Deck;
+  get panels(): readonly PlacePart[] { return this.active?.panels ?? []; }
   get height(): number { return this.active?.y ?? this.home; }
   constructor(builds: readonly PlaceInput[], private readonly home: number, private readonly contact?: Footprints) {
     const pos: number[] = [], idx: number[] = [];

@@ -163,7 +163,7 @@ The five compressed files total 325,229 bytes. Each streams on approach with a l
 
 Three mid-distance models take 64,427 bytes on approach. The gutter comes from Throat’s Foot. Its strainer is 54 cm right of centre, exactly over the nozzle. Preserve that when updating the mesh. The alternative rooftop scupper’s tall back would run through the awning. The long Silver Rill grate looks like a step here. The small street drain sits 21 mm proud with a dark bed. The thin first attempt left paving visible between its slats. Lowering the cowl’s albedo lets the restaurant sign and lantern stay bright. The stove keeps its own hot hood inside.
 
-The [shower study](REALISM.md#the-noodle-shop-in-a-shower) compares wet and dry cameras. In the four phone views above the replacement added two or three draws. The widest separate view down the street reached 237 draws and 1,004,079 triangles, just over the phone triangle target. The cameras share a save, weather, position and lens. Cat and resident timing varies.
+The [shower study](REALISM.md#the-noodle-shop-in-a-shower) compares wet and dry cameras. In the four phone views above the replacement added two or three draws. The widest separate view down the street reached 237 draws and 1,004,079 triangles, just over the phone triangle target. The subsequent [visibility check](PHONE-STARTUP.md#covered-road-after-the-first-step) brought a new capture at that camera to 833,186 with the same pixels. The cameras share a save, weather, position and lens. Cat and resident timing varies.
 
 ## Updating an accepted prop
 

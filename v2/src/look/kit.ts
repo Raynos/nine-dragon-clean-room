@@ -5,6 +5,7 @@
 // mesh per chunk.
 import * as THREE from 'three/webgpu';
 import { Geo, PackedGeo } from './geo';
+import type { CoveredWalls } from './covered-walls';
 import type { Lamp } from './lamps';
 import type { LookTier } from './tier';
 
@@ -363,7 +364,7 @@ export class KitBatch {
   }
 
   /** The street's normal kit parts have no mirror layer. Glass and signs stay whole. */
-  cull(eye: THREE.Frustum, sun: THREE.Frustum | null, now: number): void {
+  cull(eye: THREE.Frustum, sun: THREE.Frustum | null, now: number, walls?: CoveredWalls): void {
     // On a narrow phone even a handful of small fixtures in opposite streets
     // can span the frustum while none of the individual fixtures are in view.
     const phone = this.kit.tier.name === 'phone';
@@ -372,7 +373,7 @@ export class KitBatch {
       let changed = !p.cells;
       const cells = p.cells ??= p.from.flatMap(b => neighbours(b, this.neighbourhoods, phone ? 5 : 10));
       for (const c of cells) {
-        if (eye.intersectsBox(c.box!) || (sun && p.mesh.castShadow && sun.intersectsBox(c.box!))) c.seen = now;
+        if ((eye.intersectsBox(c.box!) && !walls?.hidden(c.box!)) || (sun && p.mesh.castShadow && sun.intersectsBox(c.box!))) c.seen = now;
         const visible = now - c.seen < 220;
         if (visible !== c.visible) { c.visible = visible; changed = true; }
       }
