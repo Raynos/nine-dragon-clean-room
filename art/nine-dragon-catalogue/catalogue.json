@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T06:22:45.142344+00:00",
+  "updated": "2026-12-21T06:23:58.917546+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -12561,10 +12561,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sanitary",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-kiln-cistern-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sanitary"
+      ]
     },
     {
       "id": "sanitary.recessed-washbasin",
@@ -13059,10 +13062,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target, first-pass prototype",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/parked-transport",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-half-moon-commuter-v2",
       "preview": null,
-      "acceptance": "Editable source, metric bounds, actual rendered evidence, LOD and placement guidance."
+      "acceptance": "Editable source, metric bounds, actual rendered evidence, LOD and placement guidance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/parked-transport"
+      ]
     },
     {
       "id": "parked-transport.parked-delivery-cargo-tricycle",
@@ -28280,6 +28286,37 @@
     }
   ],
   "packs": [
+    {
+      "name": "Half Moon parked commuter bicycle V2",
+      "desc": "Exact V2 original bicycle baseline 44820 tris; new original 82162/45288/11857 tris eleven draws. 692mm wheels and kickstand contact, 1.11m wheelbase. Native real spokes, basket apertures and 114 chain pitches/228 plates; independent determinant checks, matched donor and multiple detail photos. Static art, not rideable.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-half-moon-commuter-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-half-moon-commuter-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-half-moon-commuter-v2-2.webp",
+        "previews/ultra-half-moon-commuter-v2-3.webp",
+        "previews/ultra-half-moon-commuter-v2-4.webp"
+      ]
+    },
+    {
+      "name": "Willow Kiln Western cistern toilet V2",
+      "desc": "Exact original closed envelope <.001mm, physical open throat and actual pivoted independent lid/ring clips, flanged foot and stamped celadon. 18460/12556/7748 tris five draws; 72 clear seat, 24 throat rays and paired solid controls, 42 sampled poses each LOD zero triangle intersections. Native deterministic validator clean, decorative static art and motion tests, no plumbing.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-kiln-cistern-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-willow-kiln-cistern-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-willow-kiln-cistern-v2-2.webp",
+        "previews/ultra-willow-kiln-cistern-v2-3.webp"
+      ]
+    },
     {
       "name": "Tide Shell recessed enamel shower tray V2",
       "desc": "Exact original .860m square and .137m raised lip, measured 85.16–85.19mm native recessed floor. Rounded vitreous shell, original 12 molded tread stations, physically open grate: 12 aperture plus 12 solid controls per tier, zero companion shower intersections. 8712/7304/5800 native tris, two draws, clean validation. Original riser/mixer unchanged; no plumbing/game integration.",
