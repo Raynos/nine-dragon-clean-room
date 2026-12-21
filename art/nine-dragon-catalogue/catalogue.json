@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T07:50:34.242669+00:00",
+  "updated": "2026-12-21T07:53:22.136993+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -22039,10 +22039,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ornament-workshop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-nine-springs-coin-screen-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ornament-workshop"
+      ]
     },
     {
       "id": "ultra-ornament-workshop.guardian-apron-threshold",
@@ -25999,10 +26002,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-stair-books",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ink-tide-clothbound-trio-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-stair-books"
+      ]
     },
     {
       "id": "ultra-night-stair-books.scholars-shale-and-brush",
@@ -26042,10 +26048,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-stair-books",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-nightpost-evening-bundle-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-stair-books"
+      ]
     },
     {
       "id": "ultra-cooks-shelf.cedar-rice-tub",
@@ -28610,6 +28619,51 @@
     }
   ],
   "packs": [
+    {
+      "name": "Nine Springs • pierced coin screen",
+      "desc": "Nine distinct cast gate marks and reverse dies, 137 native clear rays and 40 solid controls per tier; original 720 frame/rail/keeper triangles and dimensions preserved. Local contour art with OFL attribution.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-nine-springs-coin-screen-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-nine-springs-coin-screen-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-nine-springs-coin-screen-v2-2.webp",
+        "previews/ultra-nine-springs-coin-screen-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Nightpost Press • evening newspaper bundle",
+      "desc": "Original bilingual city newspaper, manually constructed funicular woodcut, physically folded signatures, pierced dispatch tag and encircling flax ties. Actual native layered ray samples and exact near bounds.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-nightpost-evening-bundle-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-nightpost-evening-bundle-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-nightpost-evening-bundle-v2-2.webp",
+        "previews/ultra-nightpost-evening-bundle-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Ink Tide Press • clothbound trio",
+      "desc": "Three separately authored book illustrations, independently movable volumes and modeled folded signatures. Original book pivots preserved, verified native rebuild.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ink-tide-clothbound-trio-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-ink-tide-clothbound-trio-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-ink-tide-clothbound-trio-v2-2.webp",
+        "previews/ultra-ink-tide-clothbound-trio-v2-3.webp"
+      ]
+    },
     {
       "name": "Split Peak • Mist Ridge brass bookends",
       "desc": "Paired pierced bronze bookends, actual fitting to three original books over donor feet. 90 through rays, 72 solid controls, zero slide triangle collisions; same bounds to 0.0001 mm.",
