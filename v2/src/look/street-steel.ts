@@ -3,15 +3,53 @@ import { Geo, S, V3, xform, type Look, type KitChunk } from './index';
 import { COVERED_ROAD, STAIR_LIGHTS, STREET_DOORS, stairFlight, type StreetBox, type StreetStair } from './street-plan';
 import { pendant } from './street-shops';
 
+const STAIR_MAIN_X=COVERED_ROAD.stairs[0].x0;
 const GUNMETAL = 0x4b4740, RED = 0x902617, BRASS = 0xc39c63;
+
+// The upper side is worn where people turn or reach for the handrail.
+// Tint the existing tube rings. No transparent wear layer or texture.
+export function handrail(g: Geo, a: THREE.Vector3, b: THREE.Vector3, phone: boolean) {
+  const length=a.distanceTo(b), dir=b.clone().sub(a).normalize();
+  const at=(metres:number)=>a.clone().addScaledVector(dir,metres);
+  const sides=phone?8:12, start=g.vertexCount;
+  const rings=[0,.095,.144,.186,.289,.319,.426,.563,.601];
+  const offsets=[...rings,...rings.map(m=>length-m).reverse()];
+  g.hex(RED).surf(S.paintedMetal).tube(offsets.map(at),.04,sides);
+  for (let i=0;i<offsets.length;i++) {
+    const d=Math.min(offsets[i],length-offsets[i]);
+    if (d<.1 || d>.57) continue;
+    for (let j=0;j<=sides;j++) {
+      const top=Math.cos(j*2*Math.PI/sides);
+      if(top<.17) continue;
+      const contact=(1-Math.abs(d-.284)*3.75)*top;
+      const scratch=.283*Math.sin(a.x*9.32+a.z+d*71+(j%sides)*4.71);
+      const worn=Math.max(0,Math.min(1,(contact+scratch-.17)*1.73));
+      const off=4*(start+i*(sides+1)+j);
+      g.col[off]+=(.313-g.col[off])*worn;
+      g.col[off+1]+=(.174-g.col[off+1])*worn;
+      g.col[off+2]+=(.082-g.col[off+2])*worn;
+    }
+  }
+  for (const sign of [1,-1]) {
+    const cap=(d:number)=>at(sign===1 ? d : length-d);
+    g.hex(0x48372b).surf(S.bareMetal).tube([cap(-.012),cap(.102)],.047,sides,true);
+    g.hex(0xb6874d).tube([cap(-.015),cap(.012)],.049,sides,true);
+    g.hex(0xd09b4e).tube([cap(.078),cap(.088)],.048,sides);
+    // The slope would expose a small gap above the square post without the saddle.
+    const p=cap(0);
+    g.hex(0x735439).cyl(.044,.044,.071,sides,p.x,p.y-.072,p.z);
+  }
+}
 
 function rail(g: Geo, a: THREE.Vector3, b: THREE.Vector3, phone: boolean): void {
   const rise = (t: number, h: number) => a.clone().lerp(b, t).add(V3(0, h, 0));
   const metres = a.distanceTo(b), sections = Math.max(1, Math.ceil(metres / 1.21));
-  for (const h of [0.09, 0.48, 0.96]) {
-    g.hex(h === 0.96 ? RED : GUNMETAL).surf(h === 0.96 ? S.paintedMetal : S.bareMetal)
-      .tube([rise(0, h), rise(1, h)], h === 0.96 ? 0.04 : 0.023, 6, true);
-  }
+  for (const h of [.09,.48]) g.hex(GUNMETAL).surf(S.bareMetal).tube([rise(0,h),rise(1,h)],.023,6,true);
+  // The radio stair and the upper elbow where the walk turns to the wash.
+  const turn=a.x===STAIR_MAIN_X || (a.y===6.5 && a.z<=-30.95 && a.x< -89);
+  const worn=turn && metres>1.25;
+  if(worn) handrail(g,rise(0,.96),rise(1,.96),phone);
+  else g.hex(RED).surf(S.paintedMetal).tube([rise(0,.96),rise(1,.96)],.04,6,true);
   const n = sections * (phone ? 3 : 4);
   for (let i = 0; i <= n; i++) {
     const main = i % (n / sections) === 0, p = rise(i / n, 0);
@@ -22,6 +60,27 @@ function rail(g: Geo, a: THREE.Vector3, b: THREE.Vector3, phone: boolean): void 
       g.hex(BRASS).surf(S.gold).cyl(0.045, 0.045, 0.065, 6, p.x, p.y + 0.86, p.z, 'y', false);
     }
   }
+}
+
+// The tread rests on a shoe just above the stone. Chips collect along
+// its return, outside the walking line, on the exposed side only.
+function footplate(g: Geo, p: THREE.Vector3, phone: boolean) {
+  const exposed = p.z<-25;
+  g.at(p.x,p.y,p.z);
+  g.hex(0x47382b).surf(S.bareMetal).box(.249,.037,.168,.033,.041,0);
+  g.hex(0x8e5432).box(.131,.088,.103,0,.094,0);
+  for(const u of [-.043,.107])for(const side of [-1,1]){
+    g.hex(0x3d3025).cyl(.019,.019,.007,6,u,.059,side*.061);
+    g.hex(0xbf9763).cyl(.013,.013,.015,6,u,.063,side*.061);
+  }
+  if(exposed) for(let i=0;i<(phone?11:22);i++){
+    const size=.004+.012*(Math.sin(i*4.2)**2);
+    g.at(.063+Math.sin(i*4.886)*.147,.031,-.091-.052*Math.sin(i*2.94)**2,i*2.462);
+    g.hex([0x554c3e,0x706358,0x928171,0x433d39][i%4]).surf(S.stone)
+      .cyl(size,size*.61,size*.837,i%2?3:4);
+    g.pop();
+  }
+  g.pop();
 }
 
 function flight(g: Geo, s: StreetStair, phone: boolean): void {
@@ -40,6 +99,7 @@ function flight(g: Geo, s: StreetStair, phone: boolean): void {
   for (const w of [s.z0 + 0.052, s.z1 - 0.052]) {
     const p = V3(s.x0, s.y0, w), q = V3(s.x1, s.y1, w);
     rail(g, p, q, phone);
+    if(s.x0===STAIR_MAIN_X) footplate(g,p,phone);
     const lower = V3(0, -0.198, 0);
     g.hex(0x68251b).surf(S.paintedMetal).tube([p.add(lower), q.add(lower)], 0.116, 5);
   }

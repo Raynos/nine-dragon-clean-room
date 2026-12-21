@@ -10,6 +10,7 @@ import { loftBeams } from '../../src/look/street-soffit';
 import { cage } from '../../src/look/loading-gate';
 import { kitchen, kitchenEnds } from '../../src/look/street-kitchen';
 import { repairShop } from '../../src/look/signal-shop';
+import { handrail } from '../../src/look/street-steel';
 import { WASH_SIGN } from '../../src/look/street-fronts';
 import { BLUE_TOWEL, COVERED_ROAD, STREET } from '../../src/look/street-plan';
 
@@ -109,5 +110,25 @@ it('clears the blue towel from both ends of the shot, the street and the stair r
       const aim = V3(BLUE_TOWEL.x, BLUE_TOWEL.y+dy, BLUE_TOWEL.z+dz);
       expect(new Ray(eye,aim.sub(eye).normalize()).intersectsBox(panel)).toBe(false);
     }
+  }
+});
+
+it('wears only the grip at the ends of the handrail and keeps the underside painted',()=>{
+  for(const phone of [true,false]) {
+    const g=new Geo(), sides=phone?8:12;
+    const a=V3(-102.2,.96,-25.998), b=V3(-96.6,4.46,-25.998);
+    handrail(g,a,b,phone);
+    const green=(i:number,j:number)=>g.col[4*(i*(sides+1)+j)+1];
+    const paint=green(0,0);
+    // The two vertices along the join of the tube share the same wear.
+    for(let i=0;i<18;i++){
+      expect(green(i,sides)).toBeCloseTo(green(i,0),6);
+      expect(green(i,sides/2)).toBeCloseTo(paint,6);
+    }
+    expect(green(4,0)).toBeGreaterThan(paint);
+    expect(green(13,0)).toBeGreaterThan(paint);
+    expect(green(8,0)).toBeCloseTo(paint);
+    expect(g.pos.every(Number.isFinite)).toBe(true);
+    expect(g.triangleCount).toBeLessThan(phone?560:820);
   }
 });

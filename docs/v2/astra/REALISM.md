@@ -39,6 +39,17 @@ In a shower, watch the ginger cat by the food stall. It prefers a dry route roun
 
 With the gusts enabled, the [visibility replay](../../../v2/tools/bench-detail.mjs) matched the full-detail reference and repeated control on all twelve phone views. The highest triangle count was 891,970. The most expensive view by draw count used 243 calls.
 
+## Where a hand turns on the stair
+
+The red rail by the radio shop has lost its lacquer at hand height. Follow it to the landing under the laundry and the same strip of exposed metal turns the corner. The lower bars still hold their paint. At the foot of the flight two bolts seat the post in a plate and grit collects against its sheltered edge. The [steelwork](../../../v2/src/look/street-steel.ts) shares the street’s existing geometry batch.
+
+| View | Desktop | Phone layout |
+|---|---|---|
+| Radio stair | [Before](photos/foundry/grip-before.jpg) · [After](photos/foundry/grip-after.jpg) | [Before](photos/foundry/grip-before-phone.jpg) · [After](photos/foundry/grip-after-phone.jpg) |
+| First post | [Before](photos/foundry/grip-1-before.jpg) · [After](photos/foundry/grip-1-after.jpg) | [Before](photos/foundry/grip-1-before-phone.jpg) · [After](photos/foundry/grip-1-after-phone.jpg) |
+| Upper landing | [Before](photos/foundry/grip-2-before.jpg) · [After](photos/foundry/grip-2-after.jpg) | [Before](photos/foundry/grip-2-before-phone.jpg) · [After](photos/foundry/grip-2-after-phone.jpg) |
+| Looking back | [Before](photos/foundry/grip-3-before.jpg) · [After](photos/foundry/grip-3-after.jpg) | [Before](photos/foundry/grip-3-before-phone.jpg) · [After](photos/foundry/grip-3-after-phone.jpg) |
+
 ## The noodle shop in a shower
 
 | After the shower | Rain falling |
