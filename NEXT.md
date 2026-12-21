@@ -4,12 +4,23 @@
 
 **The biggest problem from the playtest is the city as a whole.** Keep the pockets of life that already work. A walk through an alley feels convincing in isolation. Looking across the next three streets, down from a train or up from below the steps gives away how they were put together. The goal is a Chongqing-like hill city where the high street on one side of a block is a roof on the other side. The player should be able to reason about how the street reaches the next district just by looking.
 
+## Where the last pass ended
+
+Start with the [six matched city views](docs/v2/astra/CITY-STRUCTURE.md) and the [three gameplay comparisons](docs/v2/astra/BUILD.md#after-the-player-review). The broad changes are in the game. The next test is a real crossing of the city, especially from Bridge House back towards the lantern well. The last player saw the earlier versions. Keep the current changes open for their judgement.
+
+- The final apartment survey found 762,600 occupied cells in one connected volume. Before the first support pass there were 12 separate components and 1,304 cells that failed the bearing rule. The test says nothing about whether a room over a long alley makes sense. Look straight across and then turn round underneath.
+- [Taiping and Dragon Vein](src/ground/channel.ts) now share service buildings. Follow their faces down from 220 to the channel at 196. The [street structure](src/cityscape/structure.ts) supplies the soffits and beams. A real drop at X −15.5, Z −7 remains open. The high kite scaffold has its own structure.
+- At the market, the photographer's hidden room sits inside the new ramp support. The first infill blocked its threshold at X −34, Y 238, Z 12. The [fix](src/places/stack/market.ts) uses the room's actual footprint and [slab heights](src/places/stack/backrooms.ts). Both the navigation and detour suites now walk in and use the fixtures again. Treat every room as a three-dimensional reservation when changing the mass.
+- The independent V1 game is recoverable with its own lockfile using [the archive instructions](project/archive/README.md). Stay at the root to work on Dead Drop. The [structure audit](project/STRUCTURE-AUDIT.md) explains what moved and which old tools still have users.
+- [The local lighting change](src/look/placed.ts) follows the hero's distance from the theatre walls and the state of Red Mask’s circuit. Test a victory, a death, an early exit through the clinic and a return in rain. Both renderers were checked during the fight and on exiting while the blackout was still active.
+- [Hawk’s outfit](src/hero/livery.ts) and [the Ma shot](src/chapter/hawk-scenes.ts) received a close-up pass. The [first-person bow](src/look/props.ts) now rolls through reload and recoils on fire. A press toggles aim. Look at queued attacks during a camera transition, plus the grips seen from outside the Courier. The held-hand report is the biggest remaining uncertainty in that sequence.
+
 ## Read in this order
 
 1. [City Megabuild](docs/v2/astra/CITY-MEGABUILD.md) is the current V2 master plan. It sits under the original [zone brief](ZONE-DESCRIPTION.md). The document named MASTER-PLAN in [the archive](project/archive/README.md) preserves older district research.
 2. [Levels 1–6](docs/v2/astra/LEVELS-1-6.md) defines the scope of Dead Drop. Stay with the current six districts until the player accepts the slice. Leave levels 7–20 in planning.
 3. [Graphics Maxx](docs/v2/astra/GRAPHICS-MAXX.md) is the rendering plan. The [Tokyo art study](docs/v2/astra/REALISM.md#what-the-comparison-actually-shows) links [the original tweet](https://x.com/semichenkko/status/2134451442706497834). Motion, believable scale and what the light touches matter as much as a still.
-4. [Build evidence](docs/v2/astra/BUILD.md) describes what the previous build did. [Review matrix](docs/v2/astra/REVIEW-MATRIX.md) lists checks. The player has since seen missing structure, a long fall, broken weapon poses and flat lighting. Keep these issues open until visually checked in the game.
+4. [Build evidence](docs/v2/astra/BUILD.md) describes what the previous build did. [Review matrix](docs/v2/astra/REVIEW-MATRIX.md) lists checks. The current article includes the changes prompted by the player’s reports of missing structure, broken weapon poses and flat lighting.
 5. [Project status](project/README.md) links the remaining subplans and [structure audit](project/STRUCTURE-AUDIT.md). The [V1 task list](project/archive/v1/NEXT.md) belongs to the earlier game.
 
 ## Getting a trustworthy build
@@ -26,6 +37,7 @@ Open [the dev server](http://localhost:47329/). To review the production layout,
 ~~~sh
 pnpm typecheck
 pnpm test tests/ground/stack.test.ts tests/stack-camera.test.ts tests/stack-skyline.test.ts tests/stack-rail-art.test.ts --maxWorkers 2
+pnpm test tests/chapter/navigation.test.ts tests/chapter/detours.test.ts tests/chapter/surgery.test.ts --maxWorkers 2
 pnpm test tests/chapter/connections.test.ts tests/chapter/carriage.test.ts tests/chapter/recovery.test.ts tests/hero/arsenal.test.ts --maxWorkers 2
 pnpm test --maxWorkers 2 --hookTimeout 50000
 pnpm build
@@ -51,9 +63,9 @@ The coordinates below are in metres in the running game. X increases east, Z sou
 |---|---|---|
 | Dragon Gate Square | Leave the covered street, look over the red railing and turn back underneath it. Follow the track at platform height and from below. | Station bearings line up with piers or buildings. Keep the line of sight from Siu’s roof to the train. The market across the gap has a plausible base. |
 | Through-Tower Station | Walk the concourse to the train and look back from the bend and the street below. | The train passes through deliberate openings. Towers continue down to occupied floors. Check the roof fixtures at all four corners. |
-| West Market | Follow K2 from X −58 to −20 at Z 8–18, descending from 255 to 248. Look behind the fruit stalls and from across the tracks. | Homes and doors meet a terrace or balcony. The street below has enough headroom. Remove any orphan truss left when a building was cut back. |
+| West Market | Follow K2 from X −58 to −20 at Z 8–18, descending from 255 to 248. Look behind the fruit stalls and from across the tracks. | Homes and doors meet a terrace or balcony. The street below has enough headroom. Follow the gallery to its bearings and check that it is reachable by hook. |
 | Eighteen Steps | Trace the rise in both directions, leave via a roof and turn around to see the return flights. | Stringers follow the treads, landings have bearings and handrails agree with the walkable edges. Keep the optional hook targets clear. |
-| Taiping Ward | Descend a15 east from (−45, 224, −3) through a12 to a8 and d1 at 220. Turn north onto W3. Look back at a13. | Each drop has a reason. Group the deck into a convincing street. See which openings serve stairs, flight or daylight before filling them. Check the camera from below a6 at 210. |
+| Taiping Ward | Descend a15 east from (−45, 224, −3) through a12 to a8 and d1 at 220. Turn north onto W3. Look back at a13. | Each drop has a reason. Group the deck into a convincing street. See which openings serve stairs, flight or daylight before filling them. Check the camera below a6, which is at 210. |
 | Dragon Vein | Start at f1 (−34, 196, −1). Look west to f3, then east and up. Walk f2 down towards Z 42 and look north from below V3. | Grounded stair flights, a plausible structure below Laundry Deck and a clean route under it. The underside of an elevated street should never read as upside-down tiled paving. |
 
 ### Review each intervention

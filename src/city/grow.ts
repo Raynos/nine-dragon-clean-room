@@ -1,6 +1,6 @@
 /**
  * Fills blank Mass with back lanes: seeded routes that leave one street, thread the solid between Districts,
- * keep clear of everything already there, and come out on another street or over a Well. Run by grow.mjs, which
+ * keep clear of everything already there, and come out on another street or over a Well. Run by tools/city/grow.mjs, which
  * writes strata/back-lanes.ts. That file is plan data like the rest: edit it by hand, or grow it again.
  */
 import { Rng } from '../core/rng';

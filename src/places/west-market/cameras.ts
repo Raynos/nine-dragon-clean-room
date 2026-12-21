@@ -1,5 +1,5 @@
 // The pictures of West Market, in the order you walk it. The hero stands where a player would; the eye is a little
-// behind, at head height. node src/places/shots.mjs --place=west-market writes them all.
+// behind, at head height. node tools/city/shots.mjs --place=west-market writes them all.
 import type { Shot } from '../taiping-ward/cameras';
 export const SHOTS: Record<string, Shot> = {
   '01-arcade-mouth': { hero: [-6, 262, 26.6], heading: 257, eye: [0.4, 264.2, 25.1], look: [-60, 266.4, 39.6], fov: 62 },

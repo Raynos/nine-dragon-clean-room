@@ -1,8 +1,8 @@
-// Prints how much of a maze each District is: node src/city/measure.mjs. The numbers are explained in measure.ts.
+// Prints how much of a maze each District is: node tools/city/measure.mjs. The numbers are explained in measure.ts.
 import { join } from 'node:path';
 import { createServer } from 'vite';
 
-const here = import.meta.dirname;
+const here = join(import.meta.dirname, '../../src/city');
 const vite = await createServer({ root: join(here, '..'), configFile: false, logLevel: 'error', cacheDir: join(here, '../../.vite/draw'), server: { middlewareMode: true, hmr: false, ws: false }, optimizeDeps: { noDiscovery: true } });
 try {
   const { PLAN } = await vite.ssrLoadModule('/city/plan.ts');

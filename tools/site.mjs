@@ -1,6 +1,6 @@
 // The public site: a start page, the game under play/ and the graphics proof under look/.
 //   node tools/site.mjs <out dir>      (.github/workflows/pages.yml runs it on every push to main)
-import { execFileSync, spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { fieldGuide } from './field-guide.mjs';
 import { join, resolve } from 'node:path';
@@ -17,6 +17,7 @@ const build = (config, dir) => run([vite, 'build', '--config', config, '--outDir
 
 mkdirSync(out, { recursive: true });
 await Promise.all([build('vite.config.ts', 'play'), build('tools/look/vite.config.ts', 'look')]);
-const git = (...a) => execFileSync('git', a, { cwd: root, encoding: 'utf8' }).trim();
-const stamp = `Build ${git('rev-parse', '--short', 'HEAD')}, ${git('log', '-1', '--format=%cd', '--date=format:%d %B %Y, %H:%M')}`;
-fieldGuide(out, stamp);
+// A source archive can still build the guide without the repository history.
+const revision = spawnSync('git', ['log', '-1', '--format=Build %h, %cd', '--date=format:%d %B %Y, %H:%M'],
+  { cwd: root, encoding: 'utf8' });
+fieldGuide(out, revision.stdout?.trim() || 'Local build');

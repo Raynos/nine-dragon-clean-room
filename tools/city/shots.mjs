@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Writes a place's fixed pictures, 1600x1000, nothing on the screen but the place:
-//   node src/places/shots.mjs [--place=taiping-ward] [--only=03,10] [--out=<dir>] [--url=http://localhost:47329/]
+//   node tools/city/shots.mjs [--place=taiping-ward] [--only=03,10] [--out=<dir>] [--url=http://localhost:47329/]
 // Needs the dev server and agent-browser. The default folder is docs/mockups/slice/<place>/grey.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
@@ -12,7 +12,7 @@ const ab = (...a) => execFileSync('agent-browser', ['--session', 'nine-dragon-ci
 const ev = (js) => { const line = ab('eval', js).split('\n').pop(); try { return JSON.parse(JSON.parse(line)); } catch { try { return JSON.parse(line); } catch { return line; } } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 mkdirSync(out, { recursive: true });
-const { SHOTS } = await import(new URL(`./${place}/cameras.ts`, import.meta.url));
+const { SHOTS } = await import(new URL(`../../src/places/${place}/cameras.ts`, import.meta.url));
 ab('set', 'viewport', '1600', '1000', '1');
 let dark = null;
 for (const [id, shot] of Object.entries(SHOTS)) {

@@ -1,4 +1,4 @@
-// The fixed pictures of the Covered Road and the Square. node src/places/shots.mjs --place=dragon-gate-square
+// The fixed pictures of the Covered Road and the Square. node tools/city/shots.mjs --place=dragon-gate-square
 import type { Shot } from '../taiping-ward/cameras';
 
 // (loaded by plain node too, so it repeats two numbers of plan.ts: the heart, and the street's slope)

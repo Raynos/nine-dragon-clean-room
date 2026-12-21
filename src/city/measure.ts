@@ -1,6 +1,6 @@
 /**
  * How much of a maze is each District? Counted from the plan's own lines, so a new plan can be held against an
- * old one: node src/city/measure.mjs. What each number means is said beside it.
+ * old one: node tools/city/measure.mjs. What each number means is said beside it.
  */
 import { centroid, distXZ, inPoly, minWidth, polyDist, samplePath } from './geom';
 import { CityQuery } from './query';

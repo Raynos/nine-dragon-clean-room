@@ -1,5 +1,5 @@
 // The pictures of Train Street and the Station, in the order you walk it. The hero stands where a player would; the eye
-// is a little behind, at head height. node src/places/shots.mjs --place=through-tower-station writes them all.
+// is a little behind, at head height. node tools/city/shots.mjs --place=through-tower-station writes them all.
 import type { Shot } from '../taiping-ward/cameras';
 export const SHOTS: Record<string, Shot> = {
   '01-square-end': { hero: [29, 262, -53], heading: 0, eye: [30, 263.9, -47.5], look: [31, 268.5, -160], fov: 58 },

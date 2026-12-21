@@ -1,5 +1,5 @@
 // The pictures of Dragon Vein, in the order the quests walk it: in from Taiping, down the street, up the pipe, back to
-// the Dial, and out to the sky. node src/places/shots.mjs --place=dragon-vein writes them all.
+// the Dial, and out to the sky. node tools/city/shots.mjs --place=dragon-vein writes them all.
 import type { Shot } from '../taiping-ward/cameras';
 export const SHOTS: Record<string, Shot> = {
   '01-from-taiping': { hero: [-113, 187, 26], heading: 0, eye: [-111.4, 189.8, 31.4], look: [-116, 193.4, -10], fov: 64 },

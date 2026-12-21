@@ -1,13 +1,13 @@
 // Builds the one progress page: data.mjs goes into page.html, and the District mockups are copied beside it.
-//   node docs/board/build.mjs <folder to publish from>
+//   node project/archive/v2/board/build.mjs <folder to publish from>
 // Other pictures (p/, n/, m/) are put in that folder by hand; the build stops if the page names one that is missing.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import * as data from './data.mjs';
 
 const to = process.argv[2];
-if (!to) throw new Error('usage: node docs/board/build.mjs <folder to publish from>');
-const mock = join(import.meta.dirname, '../mockups/day');
+if (!to) throw new Error('usage: node project/archive/v2/board/build.mjs <folder to publish from>');
+const mock = join(import.meta.dirname, '../../../../docs/mockups/day');
 mkdirSync(join(to, 'c'), { recursive: true });
 
 const districts = data.districts.map((d) => {
@@ -53,9 +53,9 @@ const plan = (id, file) => {
   return { id, title: /^# (.+)/.exec(top)[1], lead: blocks(top.replace(/^# .+\n/, '')), parts: parts.map((p) => { const n = p.indexOf('\n'); return [inline(p.slice(0, n).replace(/^\d+\. /, '')), blocks(p.slice(n))]; }) };
 };
 const plans = [
-  plan('square', '../v2/SQUARE-ONE.md'),
-  plan('story', '../v2/DEAD-DROP.md'),
-  plan('master', '../../project/archive/v2/MASTER-PLAN.md'),
+  plan('square', '../../../../docs/v2/SQUARE-ONE.md'),
+  plan('story', '../../../../docs/v2/DEAD-DROP.md'),
+  plan('master', '../MASTER-PLAN.md'),
 ];
 const all = { ...data, districts, plans };
 const json = JSON.stringify(all).replaceAll('<', '\\u003c');

@@ -1,4 +1,4 @@
-/** Back lanes and courts in the Mass between and inside the Districts. Grown by ../grow.mjs, then edited by hand. */
+/** Back lanes and courts in the Mass between and inside the Districts. Grown by tools/city/grow.mjs, then edited by hand. */
 import type { Grown } from '../grow';
 
 export const BACK: Grown = {

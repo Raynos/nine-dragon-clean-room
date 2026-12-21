@@ -66,7 +66,7 @@ From the controller on the real colliders. The game's movement numbers are in
 
 ## The plan as it is, in numbers
 
-`node src/city/measure.mjs` prints both tables for any plan. Lengths come
+`node tools/city/measure.mjs` prints both tables for any plan. Lengths come
 from street centre lines; `measure.ts` says how each number is counted.
 
 - **St**: streets drawn + back lanes grown. **Dead**: street ends that meet

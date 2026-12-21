@@ -1,5 +1,5 @@
 // The pictures of Taiping Ward, in the order it is walked. The hero stands where the player would; the eye is a little
-// behind. node src/places/shots.mjs --place=taiping-ward writes them all.
+// behind. node tools/city/shots.mjs --place=taiping-ward writes them all.
 import type { P3 } from '../build';
 export interface Shot { hero: P3; /** degrees, 0 north, 90 east */ heading: number; eye: P3; look: P3; fov?: number; /** the lamps are out */ dark?: boolean; /** where somebody waits, with a green visor */ foes?: readonly P3[] }
 export const SHOTS: Record<string, Shot> = {

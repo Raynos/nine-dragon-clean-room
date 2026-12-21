@@ -5,6 +5,7 @@
 | Tokyo art reference | [Semichenko’s tweet](https://x.com/semichenkko/status/2134451442706497834) · [What we took from the clip for Covered Road](v2/astra/REALISM.md#what-the-comparison-actually-shows) |
 | City master plan | [City Megabuild](v2/astra/CITY-MEGABUILD.md) covers the whole city and levels 1–20. |
 | Levels 1–6 | [Dead Drop](v2/astra/LEVELS-1-6.md) covers the six playable districts, missions, fights and rewards. |
+| City rebuild | [Six before-and-after views](v2/astra/CITY-STRUCTURE.md) show the skyline, rail, market and streets above Dragon Vein. [Fight and camera comparisons](v2/astra/BUILD.md#after-the-player-review) cover Red Mask, Hawk and the bow. |
 | Current status | [Build and test results](v2/astra/BUILD.md) show what’s playable, what still needs work and what needs a device test. |
 
 [Project overview](../project/README.md) · [Play Dead Drop](https://raynos.github.io/nine-dragon-clean-room/play/) · [Walk the districts](https://raynos.github.io/nine-dragon-clean-room/)

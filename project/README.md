@@ -10,6 +10,7 @@ Updated 21 December 2026 UTC after the first player review. **Keep working on th
 |---|---|---|
 | Entire city, long-term progression, district order | [City Megabuild](../docs/v2/astra/CITY-MEGABUILD.md) | **Master plan.** Six districts playable. The other 25 are future work. |
 | The chapter in production | [Levels 1–6](../docs/v2/astra/LEVELS-1-6.md) | **Playable, under review.** Eight main missions, both endings, three major bosses, six district stories, 24 contracts and two optional dungeons. |
+| Street supports, crossings and long views | [City structure](../docs/v2/astra/CITY-STRUCTURE.md) | **Under review.** Six paired views, district decisions, camera positions and the next inspection route. |
 | How the game should look and move | [Graphics Maxx](../docs/v2/astra/GRAPHICS-MAXX.md) | **Active.** Street views, combat close-ups, motion and phone performance need another pass. |
 | Tokyo street reference | [Realism study](../docs/v2/astra/REALISM.md) and [Semichenko’s original clip](https://x.com/semichenkko/status/2134451442706497834) | **Reference.** Compare continuous movement and light travelling across different materials. |
 | Model choices and replacements | [Foundry](../docs/v2/astra/FOUNDRY.md) and [catalog](../docs/v2/astra/FOUNDRY-INDEX.md) | **Active.** Check [runtime selection](../tools/foundry/selection.json) before assuming a model is in the game. |

@@ -1,4 +1,4 @@
-// Grows the back lanes again and writes strata/back-lanes.ts: node src/city/grow.mjs <seed>
+// Grows the back lanes again and writes strata/back-lanes.ts: node tools/city/grow.mjs <seed>
 // The lanes stand as they are now: growing them again moves walls in every District, dressed ones too. (Last seed: 2)
 // It throws away hand edits in that file; move what you want to keep into its District's own file first.
 import { writeFileSync } from 'node:fs';
@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { createServer } from 'vite';
 
 if (!process.argv[2]) throw new Error('This moves walls all over the city. Give a seed if you mean it.');
-const here = import.meta.dirname;
+const here = join(import.meta.dirname, '../../src/city');
 const vite = await createServer({ root: join(here, '..'), configFile: false, logLevel: 'error', cacheDir: join(here, '../../.vite/draw'), server: { middlewareMode: true, hmr: false, ws: false }, optimizeDeps: { noDiscovery: true } });
 try {
   const { BARE } = await vite.ssrLoadModule('/city/plan.ts');
@@ -14,7 +14,7 @@ try {
   const g = grow(BARE, process.argv[2]);
   const row = (o) => `      ${JSON.stringify(o)},`;
   const part = (m) => Object.entries(m).map(([d, l]) => `    '${d}': [\n${l.map(row).join('\n')}\n    ],`).join('\n');
-  writeFileSync(join(here, 'strata/back-lanes.ts'), `/** Back lanes and courts in the Mass between and inside the Districts. Grown by ../grow.mjs, then edited by hand. */
+  writeFileSync(join(here, 'strata/back-lanes.ts'), `/** Back lanes and courts in the Mass between and inside the Districts. Grown by tools/city/grow.mjs, then edited by hand. */
 import type { Grown } from '../grow';
 
 export const BACK: Grown = {

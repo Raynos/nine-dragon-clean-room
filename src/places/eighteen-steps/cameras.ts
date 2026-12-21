@@ -1,5 +1,5 @@
 // The pictures of Eighteen Steps, in the order it is walked, then back up. The hero stands where the player would; the
-// eye is a little behind. node src/places/shots.mjs --place=eighteen-steps writes them all.
+// eye is a little behind. node tools/city/shots.mjs --place=eighteen-steps writes them all.
 import type { Shot } from '../taiping-ward/cameras';
 export const SHOTS: Record<string, Shot> = {
   '01-off-the-train': { hero: [-41.4, 265, 236.8], heading: 0, eye: [-39.4, 268.4, 241.6], look: [-40.2, 247, 190], fov: 64 },

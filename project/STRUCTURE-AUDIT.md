@@ -9,6 +9,8 @@
 - Removed seven unreachable modules and three unused font packages. Moved the cast used by the game into [src/hero](../src/hero/) and the standalone viewers into [tools](../tools/). [The guide](../tools/field-guide.mjs) now reads the [shared credits](../src/credits.ts).
 - Removed two redundant JPEGs after checking the six guide inputs and byte equality. Their originals are [the tower opening](../docs/mockups/day/through-tower-station/07-hole-from-below.jpg) and [the stair looking up](../docs/mockups/day/eighteen-steps/08-look-back-up.jpg). Together the duplicate files used 1,199,082 bytes.
 - Kept local audio notes and the two independent Sites repositories outside this checkout’s tracked content.
+- Moved the city drawing, growth, measurement and capture scripts into [tools/city](../tools/city/). Regenerated nine drawings and measured 95 routes in a scratch copy. The [prototype board](archive/README.md#earlier-progress-board) is archived with its original plan.
+- Tested a clean source export with the frozen lockfile, root and viewer typechecks, the game build and the complete guide build. The guide shows `Local build` when Git history is unavailable.
 
 ## What was in the tree
 

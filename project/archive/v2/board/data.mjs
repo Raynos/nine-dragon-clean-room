@@ -1,4 +1,4 @@
-// Everything the progress page says. Edit this, then run docs/board/build.mjs.
+// Everything the progress page says. Edit this, then run project/archive/v2/board/build.mjs.
 // Picture paths are inside the published page; build.mjs lists where the new ones come from.
 const SITE = 'https://raynos.github.io/nine-dragon-clean-room/';
 

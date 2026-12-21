@@ -10,6 +10,7 @@ Nine Dragon City is a single-player action RPG about a courier in a vertical cit
 |---|---|
 | V2 master plan | [City Megabuild](docs/v2/astra/CITY-MEGABUILD.md) |
 | The playable chapter | [Levels 1–6](docs/v2/astra/LEVELS-1-6.md) · [Build evidence](docs/v2/astra/BUILD.md) |
+| The city rebuild | [Street sections and before-and-after views](docs/v2/astra/CITY-STRUCTURE.md) · [Fight and camera comparisons](docs/v2/astra/BUILD.md#after-the-player-review) |
 | The art direction | [Graphics Maxx](docs/v2/astra/GRAPHICS-MAXX.md) · [Tokyo comparison and original clip](docs/v2/astra/REALISM.md#what-the-comparison-actually-shows) |
 | The original brief | [Zone description](ZONE-DESCRIPTION.md) · [Glossary](GLOSSARY.md) |
 | Older work | [Archive and V1 recovery](project/archive/README.md) |

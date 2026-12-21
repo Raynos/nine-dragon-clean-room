@@ -1,8 +1,36 @@
 # Dead Drop · Playable build
 
-20 December 2026 · [Play](https://raynos.github.io/nine-dragon-clean-room/play/) · [Field guide and city section](https://raynos.github.io/nine-dragon-clean-room/) · [Playtest journal](https://nine-dragon-field-notes.raynos.chatgpt.site/) · [Film](https://raynos.github.io/nine-dragon-clean-room/field/a-day-off.mp4)
+21 December 2026 · [Play](https://raynos.github.io/nine-dragon-clean-room/play/) · [Field guide and city section](https://raynos.github.io/nine-dragon-clean-room/) · [Playtest journal](https://nine-dragon-field-notes.raynos.chatgpt.site/) · [Film](https://raynos.github.io/nine-dragon-clean-room/field/a-day-off.mp4)
 
-**After the December playtest.** [Project status](../../../project/README.md) and [next session](../../../NEXT.md) track the city rebuild, combat and camera corrections. The results below record earlier builds. Public traversal is now open across the six playable districts. Quests still govern the train and story.
+**Current scope.** [Project status](../../../project/README.md) and [next session](../../../NEXT.md) track the city rebuild. Public traversal is open across the six playable districts. Quests still govern the train and story.
+
+## After the player review
+
+All 3,090 tests in 217 files passed at `e7ff9245`. The first run caught two blocked approaches to the West Market darkroom. The revised ramp support leaves both paths clear.
+
+See the [city section and six comparisons](CITY-STRUCTURE.md) for the station, apartments, market and streets above Dragon Vein. These additional captures come from the game in Chrome. They use test saves and controlled camera or input sequences. The desktop game and mobile WebGL layout both ran on the development machine.
+
+**Red Mask.** During the power cut, the metering, overhead light and sky fill now drop together. Follow the marks on the floor, the remaining lamp and the switches. On leaving the room at the same height with the fight still active, the sun returned from 0.28 to 5.12 and the fill from 0.61 to 1.34 in the daytime desktop check. The [room boundary test](../../../tests/chapter/surgery.test.ts) also checks the levels above and below.
+
+| Earlier | Revised |
+| --- | --- |
+| ![Earlier operating theatre during the power cut](photos/city/light-before.webp) | ![Revised operating theatre during the power cut](photos/city/light-after.webp) |
+
+**Neon Hawk.** On the Wire now frames the helmet and breastplate together when Hawk names Ma. The new collar moves with the neck and the shoulder caps follow the arms. The check began in crossbow view, played the Courier and Hawk shots, skipped with Enter and returned to ranged play. The test covers the extra first-person arms and sight that could stay onscreen during dialogue. The original stuck hand while moving still needs an exact input sequence.
+
+| Earlier | Revised |
+| --- | --- |
+| ![Earlier Neon Hawk close-up in On the Wire](photos/city/hawk-before.webp) | ![Revised Neon Hawk close-up in On the Wire](photos/city/hawk-after.webp) |
+
+**Crossbow.** The stock, binding, latch and gloves share one mesh. The sight and string stay clear of the aiming mark. The [arsenal tests](../../../tests/hero/arsenal.test.ts) exercise all three variants, camera handoff, recoil and return from reload. The captures below show the same sighted stance.
+
+| Earlier | Revised |
+| --- | --- |
+| ![Earlier sighted crossbow in Dragon Vein](photos/city/bow-before.webp) | ![Revised sighted crossbow in Dragon Vein](photos/city/bow-after.webp) |
+
+## Earlier chapter evidence
+
+The following walkthrough and measurements describe the builds named in each section.
 
 **Start in Dragon Gate Square.** Take the red stairs before lunch. Find the rooftop set, turn the dial to 95.6 and listen. Stay for Shan’s answer. When you’re ready to start the delivery, return to Qiao. The route is yours from the first movement input. If you want to see how the city introduces itself, wait through the opening.
 

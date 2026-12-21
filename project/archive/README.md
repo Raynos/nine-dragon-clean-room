@@ -13,6 +13,10 @@ These records describe the builds and branches their authors saw at the time. So
 | [Sunny City](v2/SLICE-1-PLAN.md) · [First slice review](v2/reviews/r1-first-slice.md) | The original quality targets and the playtest at `3af762f`. |
 | [Story pitches](v2/STORY-PITCHES.md) · [Quests](v2/QUESTS.md) · [First ten minutes](v2/FIRST-TEN.md) | Story alternatives and the opening before Dead Drop. |
 
+## Earlier progress board
+
+The [old board](v2/board/) records the first district studies and prototype milestones. Its “now” and “next” labels refer to that period. The [generator](v2/board/build.mjs) reads the archived master plan and the six sets of ten concept paintings. Rebuilding that separate page also needs its 82 externally supplied media files. The current game and guide build independently.
+
 ## Development history
 
 - [V2 development log](v2/V2-PLAN.md) · [December 19 handoff](v2/HANDOFF.md) · [Integration history](../../docs/v2/astra/RECOVERY.md)

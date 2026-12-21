@@ -1,11 +1,11 @@
-// Writes the plan's drawings as SVG: node src/city/draw.mjs [folder]
+// Writes the plan's drawings as SVG: node tools/city/draw.mjs [folder]
 // For PNGs: rsvg-convert -w 1400 x.svg -o x.png
 // Default folder: .vite/drawings. Prints how the cube is shared out.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { createServer } from 'vite';
 
-const here = import.meta.dirname;
+const here = join(import.meta.dirname, '../../src/city');
 const out = resolve(process.argv[2] ?? join(here, '../../.vite/drawings'));
 const vite = await createServer({ root: here, configFile: false, logLevel: 'error', cacheDir: join(here, '../../.vite/draw'), server: { middlewareMode: true, hmr: false, ws: false }, optimizeDeps: { noDiscovery: true } });
 try {
