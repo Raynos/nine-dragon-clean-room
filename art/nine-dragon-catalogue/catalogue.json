@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T01:50:26.371744+00:00",
+  "updated": "2026-12-21T01:52:41.187916+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -899,10 +899,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainward-eighteen-steps",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moonwake-landing-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainward-eighteen-steps"
+      ]
     },
     {
       "id": "eighteen-steps.steep-handrail",
@@ -7792,10 +7795,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/street-clutter",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-delivery-carton-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/street-clutter"
+      ]
     },
     {
       "id": "street-clutter.wooden-freight-crate",
@@ -27393,6 +27399,26 @@
   ],
   "packs": [
     {
+      "name": "Moonwake curved stair landing V2",
+      "desc": "Native 3-tier geometry 18,464/4,912/1,516 tris; all 20 original join datums match. 91 old walking points within 2.283mm, real 34mm rain comb recesses. Actual two-donor mating proof archive: 60 gaps and tread deltas 0.0mm.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moonwake-landing-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-moonwake-landing-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Sparrow Delivery kraft carton V2",
+      "desc": "Exact lower-right unstrapped CL03 box, real folded lid/packing tape, printed fictional label, corner scoring. 1,926/382 tris, 4/3 draws; all 30 support rays per tier stay below the original upper carton datum.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-delivery-carton-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-sparrow-delivery-carton-v2-1.webp",
+      "morePreviews": []
+    },
+    {
       "name": "Willow Bay Rack 24 V2",
       "desc": "Original 3.05m rack and ten jacket end-centres retained; 855 probes per tier reduce old 24.6–43.7mm gaps to 0.13–0.30mm. 36 real rail slots; native rack over Heron cabinets. 40,338/21,586 tris. Decorative utility asset.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-bay-cable-rack-v2",
@@ -27401,7 +27427,8 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-willow-bay-cable-rack-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-willow-bay-cable-rack-v2-2.webp"
+        "previews/ultra-willow-bay-cable-rack-v2-2.webp",
+        "previews/ultra-willow-bay-cable-rack-v2-3.webp"
       ]
     },
     {
@@ -27413,7 +27440,8 @@
       "actualGLBCount": 3,
       "preview": "previews/ultra-black-heron-wax-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-black-heron-wax-v2-2.webp"
+        "previews/ultra-black-heron-wax-v2-2.webp",
+        "previews/ultra-black-heron-wax-v2-3.webp"
       ]
     },
     {
@@ -27465,7 +27493,8 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-goldfinch-buzzer-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-goldfinch-buzzer-v2-2.webp"
+        "previews/ultra-goldfinch-buzzer-v2-2.webp",
+        "previews/ultra-goldfinch-buzzer-v2-3.webp"
       ]
     },
     {
