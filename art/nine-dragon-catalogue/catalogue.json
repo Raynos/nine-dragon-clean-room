@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T04:57:04.353133+00:00",
+  "updated": "2026-12-21T04:58:26.614450+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -9898,10 +9898,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-swallow-works",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-indigo-swallow-work-apron-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-swallow-works"
+      ]
     },
     {
       "id": "workshop-service.workshop-fan",
@@ -9933,10 +9936,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-stockroom",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-finch-wall-cabinet-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-stockroom"
+      ]
     },
     {
       "id": "workshop-service.small-storage-trolley",
@@ -27857,6 +27863,32 @@
     }
   ],
   "packs": [
+    {
+      "name": "Rain Finch W.06 stockroom wall cabinet",
+      "desc": "Compatible original additive cabinet in actual empty v2.1 stockroom rear-wall bay. Original 93 props untouched, 36 measured wall contacts each tier, 13 door-angle tests with ≥79mm fan/86mm sliding door/154.5mm shelf/170.7mm desk clearance. Native 48-degree cabinet opening clip, 54642/24134/11130 triangles 2 draws. No false donor replacement.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-finch-wall-cabinet-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-rain-finch-wall-cabinet-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rain-finch-wall-cabinet-v2-2.webp",
+        "previews/ultra-rain-finch-wall-cabinet-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Indigo Swallow cobbler's work apron V2",
+      "desc": "Exact Swallow Works hanging apron, distinct from butcher apron. Three sewn bays, actual chalk/pencil, brass strap slider, minimum lower pouch free depth 9.2mm across tiers. Actual 3.2s native waist-tie morph moves 22mm while roots stay stationary; 50754/21938/7038 triangles four draws. Not a skinned wearable.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-indigo-swallow-work-apron-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-indigo-swallow-work-apron-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-indigo-swallow-work-apron-v2-2.webp",
+        "previews/ultra-indigo-swallow-work-apron-v2-3.webp"
+      ]
+    },
     {
       "name": "Cloud Cypress garment rack V2",
       "desc": "Remodeled forked cypress frame, genuine bronze openwork, seven-slat shelf and original plaque. All 36766 near original garment/hanger triangles retained byte-identical position, normals, UV and texture, 3692 older frame triangles replaced. 67702/31232/21604 triangles, 24 draws loaded; three removable hanger pivots, 18 native rail probes/tier <.001 mm, six open and seven solid shelf controls. No humanoids.",
