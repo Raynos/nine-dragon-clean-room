@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T08:28:09.706003+00:00",
+  "updated": "2026-12-21T08:31:20.064253+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -22900,10 +22900,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-wash-house",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-spindle-rack-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-wash-house"
+      ]
     },
     {
       "id": "ultra-rooftop-wash-house.plum-enamel-washbowl",
@@ -22920,10 +22923,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-wash-house",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-winter-plum-washbowl-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-wash-house"
+      ]
     },
     {
       "id": "ultra-rooftop-wash-house.rattan-peg-trug",
@@ -22940,10 +22946,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-wash-house",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-post-peg-trug-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-wash-house"
+      ]
     },
     {
       "id": "ultra-rooftop-wash-house.selvage-linen-stack",
@@ -28781,6 +28790,51 @@
     }
   ],
   "packs": [
+    {
+      "name": "Willow Spindle • courtyard folding rack",
+      "desc": "Real through drilled legs and copper pins, flat tenoned laths and three towel bars; separate closed cloth panels with no tested cloth/frame crossings. Original footprint, no dynamic cloth simulation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-spindle-rack-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-willow-spindle-rack-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-willow-spindle-rack-v2-2.webp",
+        "previews/ultra-willow-spindle-rack-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Winter Plum • enamel washbowl",
+      "desc": "Hand-illustrated claret and celadon basin, fitted closed zinc washboard with 15 waves and real handhold. Original pewter bearing triangles retained, four shoe contacts within 0.010 mm.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-winter-plum-washbowl-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-winter-plum-washbowl-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-winter-plum-washbowl-v2-2.webp",
+        "previews/ultra-winter-plum-washbowl-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Willow Post • rattan peg trug",
+      "desc": "Seven individually removable pegs and two clip rails; genuine opposing weave, 8 native open wall rays, 9 clear handles and 21 clear peg pair tests.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-post-peg-trug-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-willow-post-peg-trug-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-willow-post-peg-trug-v2-2.webp",
+        "previews/ultra-willow-post-peg-trug-v2-3.webp"
+      ]
+    },
     {
       "name": "Vermillion Egrets • tea seal",
       "desc": "Actual mirrored relief face, independent moving die and genuine counterprint constructed from 9,724 native contact triangles. Matched 94.35% near contact mask, fitted twin-pin mechanism; original miniature placement.",
