@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T01:09:42.826278+00:00",
+  "updated": "2026-12-21T01:12:25.886676+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -7324,10 +7324,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-stair-architecture",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rill-sheet-metal-eave-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-stair-architecture"
+      ]
     },
     {
       "id": "street-architecture.corrugated-roof-sheet",
@@ -12849,10 +12852,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target; first pass, not approved final art",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/clockmaker",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crescent-quay-mantel-v2",
       "preview": null,
-      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes."
+      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/clockmaker"
+      ]
     },
     {
       "id": "clockmaker.ornamental-pocket-watch-cases",
@@ -27254,6 +27260,28 @@
     }
   ],
   "packs": [
+    {
+      "name": "Rill 041 · formed sheet-metal eave V2",
+      "desc": "Existing South Stair 1.2×0.43m repeat and old mount/brackets preserved. New real folded copper mouth and underside gutter, shaped spout/edge return, layered support, exact repeat profiles. Native both tiers 49/49 through mouth/spout probes, 32 solid radial controls. Near 7,302/mid 3,590 triangles; zero Khronos errors/warnings/infos; native direct comparison. Static architectural art, no hydraulic performance or game integration claim.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rill-sheet-metal-eave-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-rill-sheet-metal-eave-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rill-sheet-metal-eave-v2-2.webp"
+      ]
+    },
+    {
+      "name": "Crescent Quay · arched mantel clock V2",
+      "desc": "Existing mantel clock reauthored as layered walnut curved case with separate 07:24 hour/minute hands and seconds, 1.1mm domed hinged crystal and original readable dial art. Hand clearances at least 6.82mm; old cabinet envelope within 0.39mm, all 22 original other shop roots remain. Near 34,037/mid 12,413 tris, both deterministic and zero Khronos errors/warnings. Original shop native context. One standalone asset revision, no functional timekeeping claim.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crescent-quay-mantel-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-crescent-quay-mantel-v2-1.webp",
+      "morePreviews": []
+    },
     {
       "name": "Plum Kiln · porcelain delivery cargo tricycle V2",
       "desc": "Existing cargo trike remastered with real crossed spokes, removable cargo of 12 hollow modeled rice bowls and two tall ewers, painted trade identity and preserved original 1.29m wheelbase, .86m rear track, 620mm loading deck. Both tiers 96/96 individual spoke controls and 304–320/360 clear gap rays per wheel, three actual old tread contacts and 18 deck heights maintained. Near 55,904/mid 24,722 tris, exact rebuild and clean Khronos. One static game art target, no driving/vehicle simulation.",
