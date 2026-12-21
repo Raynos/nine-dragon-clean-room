@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T02:15:19.206533+00:00",
+  "updated": "2026-12-21T02:17:59.815422+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1257,10 +1257,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shared-landing",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-seven-bowls-range-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shared-landing"
+      ]
     },
     {
       "id": "taiping-ward.apartment-laundry-frame",
@@ -8064,10 +8067,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/street-clutter",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-reed-mop-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/street-clutter"
+      ]
     },
     {
       "id": "street-clutter.garbage-cart",
@@ -8118,10 +8124,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/street-clutter",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-mullet-cart-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/street-clutter"
+      ]
     },
     {
       "id": "street-clutter.public-notice-board",
@@ -27474,6 +27483,45 @@
   ],
   "packs": [
     {
+      "name": "Seven Bowls resident communal kitchenette V2",
+      "desc": "Original V3.1 landing retained, including 11,816 stock triangles, appliances/rack and cookware. New terrazzo, 50-tile swallow mural, enclosure. 80 exact top points, 12 recess casts, 45 tile grout checks. 13,258/7,854 tris.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-seven-bowls-range-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-seven-bowls-range-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-seven-bowls-range-v2-2.webp",
+        "previews/ultra-seven-bowls-range-v2-3.webp",
+        "previews/ultra-seven-bowls-range-v2-4.webp"
+      ]
+    },
+    {
+      "name": "Blue Mullet delivery trolley V2",
+      "desc": "Seven modeled load boards, four shaped castor housings with open spokes, worn depot sign and tied cord. Original CL02 root and load height. Near/mid/far 20,442/8,112/3,676 tris, four draws.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-mullet-cart-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-blue-mullet-cart-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-blue-mullet-cart-v2-2.webp"
+      ]
+    },
+    {
+      "name": "Blue Reed cotton cleaning mop V2",
+      "desc": "Curved, capped and frayed cotton bundles on original leaning CL07 pole, actual cinch. Seven native shaft and 16 crown rays each. 21,068/4,460/892 tris near/mid/far, far three draws. Original bucket/broom untouched.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-reed-mop-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-blue-reed-mop-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-blue-reed-mop-v2-2.webp",
+        "previews/ultra-blue-reed-mop-v2-3.webp"
+      ]
+    },
+    {
       "name": "Narrow Steps fold-handle wash pail V2",
       "desc": "Worn amber/indigo pail with pouring lip, interior scale and folding bail; 118 native pose checks clear. Measured inner 12L volume near 11.992L and mid 11.935L. Two draws, mid 235KB.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-narrow-steps-wash-pail-v2",
@@ -27517,7 +27565,10 @@
       "metricMode": "revision",
       "actualGLBCount": 3,
       "preview": "previews/ultra-tide-meridian-regulator-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-tide-meridian-regulator-v2-2.webp",
+        "previews/ultra-tide-meridian-regulator-v2-3.webp"
+      ]
     },
     {
       "name": "Magpie House family sewing tin V2",
