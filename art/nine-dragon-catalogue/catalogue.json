@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T08:23:07.039860+00:00",
+  "updated": "2026-12-21T08:28:09.706003+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -21236,10 +21236,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-paving",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-lantern-paving-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-paving"
+      ]
     },
     {
       "id": "ultra-street-paving.bullnose-granite-stair",
@@ -21255,10 +21258,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-paving",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-lantern-paving-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-paving"
+      ]
     },
     {
       "id": "ultra-street-paving.porcelain-shop-threshold",
@@ -21274,10 +21280,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-paving",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-lantern-paving-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-paving"
+      ]
     },
     {
       "id": "ultra-street-paving.gully-water-and-grate",
@@ -21293,10 +21302,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-paving",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-lantern-paving-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-paving"
+      ]
     },
     {
       "id": "ultra-street-paving.herringbone-road-repair",
@@ -21312,10 +21324,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-paving",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-lantern-paving-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-paving"
+      ]
     },
     {
       "id": "ultra-street-paving.ochre-tactile-ramp",
@@ -21331,10 +21346,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-paving",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-lantern-paving-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-paving"
+      ]
     },
     {
       "id": "ultra-after-closing-signs.mountain-moon-swept-tube-sign",
@@ -24219,10 +24237,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-vessels",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-beck-pour-basin-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-vessels"
+      ]
     },
     {
       "id": "ultra-rainworks-vessels.lotus-eye-cistern-cover",
@@ -24239,10 +24260,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-vessels",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eight-tides-lotus-eye-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-vessels"
+      ]
     },
     {
       "id": "ultra-rainworks-vessels.oxide-seam-barrel",
@@ -25581,10 +25605,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-quay-miniatures",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-vermillion-egret-seal-v3",
       "preview": "previews/ultra-lantern-quay-two-egrets-tea-seal.webp",
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-quay-miniatures"
+      ]
     },
     {
       "id": "ultra-lantern-quay-miniatures.cloud-ribbon-porcelain-dragon",
@@ -25601,10 +25628,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-quay-miniatures",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-cloud-dragon-v4",
       "preview": "previews/ultra-lantern-quay-cloud-ribbon-porcelain-dragon.webp",
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-quay-miniatures"
+      ]
     },
     {
       "id": "ultra-lantern-quay-miniatures.double-coin-silk-knot",
@@ -28751,6 +28781,84 @@
     }
   ],
   "packs": [
+    {
+      "name": "Vermillion Egrets • tea seal",
+      "desc": "Actual mirrored relief face, independent moving die and genuine counterprint constructed from 9,724 native contact triangles. Matched 94.35% near contact mask, fitted twin-pin mechanism; original miniature placement.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-vermillion-egret-seal-v3",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-vermillion-egret-seal-v3-1.webp",
+      "morePreviews": [
+        "previews/ultra-vermillion-egret-seal-v3-2.webp",
+        "previews/ultra-vermillion-egret-seal-v3-3.webp"
+      ]
+    },
+    {
+      "name": "Pearl Cloud • porcelain dragon V4",
+      "desc": "Native overlapping curved scales corrected from V3 visible gaps, matched flank ray coverage 2,000/2,000 near/mid and 1,999/2,000 far; real open muzzle and independently liftable pearl. Original scale maintained.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-cloud-dragon-v4",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pearl-cloud-dragon-v4-1.webp",
+      "morePreviews": [
+        "previews/ultra-pearl-cloud-dragon-v4-2.webp",
+        "previews/ultra-pearl-cloud-dragon-v4-3.webp"
+      ]
+    },
+    {
+      "name": "Jade Lantern • modular pavement works",
+      "desc": "Six native paving remasters with physically varied crystalline stone, glaze crazing micro-normals, real tread wear and rounded tactile domes. Eighteen validated GLBs, original bounds within 0.01 mm, native grate and tread probes, actual twelve-instance street assembly.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-lantern-paving-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 18,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-jade-lantern-paving-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-jade-lantern-paving-v2-2.webp",
+        "previews/ultra-jade-lantern-paving-v2-3.webp",
+        "previews/ultra-jade-lantern-paving-v2-4.webp",
+        "previews/ultra-jade-lantern-paving-v2-5.webp",
+        "previews/ultra-jade-lantern-paving-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Eight Tides Foundry • lotus cover",
+      "desc": "Pierced bronze casting with enamel leaves, jade cabochon and four stone supports. 32 actual clear rays + 16 solid controls; 12 exact historical foot-bearing comparisons. Scenic only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eight-tides-lotus-eye-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-eight-tides-lotus-eye-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-eight-tides-lotus-eye-v2-2.webp",
+        "previews/ultra-eight-tides-lotus-eye-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Heron Beck • egret pour basin",
+      "desc": "Actual 207 mm deep concave tinned basin, original 209.3 mm forelip and 544.714 mm reach. Engraved heron seal and chased tin friezes, native wall and surface probes across tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-beck-pour-basin-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-heron-beck-pour-basin-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-heron-beck-pour-basin-v2-2.webp",
+        "previews/ultra-heron-beck-pour-basin-v2-3.webp"
+      ]
+    },
     {
       "name": "Copper Leaf • oxide seam barrel",
       "desc": "Actual 858 mm deep hollow barrel, 28 individually closed solids, four real openings threaded with separate D-rings, original 662×910 mm envelope and 17 exact contacts. Scenic object only.",
