@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T01:31:13.836344+00:00",
+  "updated": "2026-12-21T01:34:04.042263+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -6912,10 +6912,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-court-seven-apartment",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-court-seven-entry-bench-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-court-seven-apartment"
+      ]
     },
     {
       "id": "micro-apartments.slippers",
@@ -7049,10 +7052,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-modular-city-shell",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-worn-pillar-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-modular-city-shell"
+      ]
     },
     {
       "id": "street-architecture.scuffed-tile-floor",
@@ -7585,10 +7591,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wui-yee-architecture",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ginger-lane-plaster-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wui-yee-architecture"
+      ]
     },
     {
       "id": "street-architecture.brick-lintel",
@@ -26330,10 +26339,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-quiet-swallow-lantern",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-quiet-swallow-tidefold-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-quiet-swallow-lantern"
+      ]
     },
     {
       "id": "ultra-quiet-swallow-lantern.bare-lantern-form",
@@ -27324,6 +27336,55 @@
   ],
   "packs": [
     {
+      "name": "Tidefold paper library V2",
+      "desc": "Open folded lantern sample sleeves, three woodblock prints, shaped risers and spindle controls. 12,846/6,082 tris; 920 fold-profile checks and 24 axial clearance rays each tier.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-quiet-swallow-tidefold-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-quiet-swallow-tidefold-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Tide Worn formed concrete pillar V2",
+      "desc": "Formwork seam shading, chipped corners, mineral wash and rub-worn ochre warning band. 16,136/4,664 tris, original mount coordinates, 168 native radial tests each. Inert art asset.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-worn-pillar-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-tide-worn-pillar-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-tide-worn-pillar-v2-2.webp",
+        "previews/ultra-tide-worn-pillar-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Ginger Lane exposed masonry V2",
+      "desc": "Layered chipped limestone and clay, 5 real fissures 8–11 mm and 6 clay gouges 9–14 mm. Exact per-tier bounds and rear plane. 14,686/8,174 tris, native before/after and geometry macro.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ginger-lane-plaster-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-ginger-lane-plaster-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-ginger-lane-plaster-v2-2.webp",
+        "previews/ultra-ginger-lane-plaster-v2-3.webp",
+        "previews/ultra-ginger-lane-plaster-v2-4.webp"
+      ]
+    },
+    {
+      "name": "Court Seven entry bench V2",
+      "desc": "Brocade seat, bentwood handles, sewn slippers, real 210 mm animated pull-out shoe-care tray. Original footprint and sockets preserved, native ray tests. 33,306/14,710 tris.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-court-seven-entry-bench-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-court-seven-entry-bench-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-court-seven-entry-bench-v2-2.webp"
+      ]
+    },
+    {
       "name": "Snow Plum refrigerated counter V2",
       "desc": "Six removable pans, curved glazing, open rear and ventilation geometry. 24/24 support contacts and 15/15 native badge sightlines. 34,388/19,418 tris; original floor anchors.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-snow-plum-counter-v2",
@@ -27333,7 +27394,8 @@
       "preview": "previews/ultra-snow-plum-counter-v2-1.webp",
       "morePreviews": [
         "previews/ultra-snow-plum-counter-v2-2.webp",
-        "previews/ultra-snow-plum-counter-v2-3.webp"
+        "previews/ultra-snow-plum-counter-v2-3.webp",
+        "previews/ultra-snow-plum-counter-v2-4.webp"
       ]
     },
     {
