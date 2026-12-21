@@ -1,7 +1,12 @@
 # Nine Dragon City · the stack plan
 
-[City Megabuild](astra/CITY-MEGABUILD.md) · [Levels 1–6](astra/LEVELS-1-6.md)
-· [Graphics Maxx](astra/GRAPHICS-MAXX.md)
+> **State:** in progress, 2026-12-21: 353 floor rectangles in six districts.
+> The next check is an unmarked walk through the intersections.
+
+[All plans](../README.md)
+· [City Megabuild](2026-12-19-astra-city-megabuild-master-PLAN.md)
+· [Levels 1–6](2026-12-19-astra-levels-1-6-PLAN.md)
+· [Graphics Maxx](2026-12-19-astra-graphics-maxx-PLAN.md)
 
 Walk east from the Covered Road into Dragon Gate Square. The opposite street
 is a storey below. At the market ramp the canyon turns south, then east again
@@ -12,6 +17,22 @@ The six starting districts and the surrounding city share one coordinate
 model. The three starter reservations cover Square, Station and Market. The
 first three lower reservations continue the playable route through Steps, Ward
 and Vein. The other twenty-five preserve space for later content.
+
+## Progress
+
+| Row | Work | State |
+| --- | --- | --- |
+| ST1 | Check the six districts against the 31 reservations | Done |
+| ST2 | Generate the section, plans and route tables | Done |
+| ST3 | Check the drop samples against the 25 m limit | Done |
+| ST4 | Test ten turns without markers with a new player | Open |
+| ST5 | Check the marked routes at stacked doors after a reload | Open |
+
+Sections 1 and 2 record the offline checks. For ST4 aim for nine correct
+turns. For ST5 compare the stair on the map to the street and test the
+reverse route.
+Keep the [street inspection](2026-12-21-codex-city-structure-PLAN.md)
+with its matched views.
 
 ## 1. Checked layout
 
@@ -54,9 +75,9 @@ Read the rows cumulatively. Every piece assigned to the Square must be
 reachable from S1 before the Station opens. Later gates cannot be used to
 prove the earlier districts connected.
 
-![The three reaches in section](stack/1-side.png)
+![The three reaches in section](../../v2/stack/1-side.png)
 
-![The six places in plan](stack/2-top.png)
+![The six places in plan](../../v2/stack/2-top.png)
 
 ### Coordinates and source files
 
@@ -70,11 +91,11 @@ The centre of the West Reach runs from (−62, −1) to (−1, −1) in plan. Th
 Middle Reach turns to (−1, 53), then the East Reach runs to (56, 53). Gauge
 Yard lies at y = −60. No empty column spans the city.
 
-- [Authored geometry and routes](stack-plan.data.mjs)
-- [Slope segments, named anchors and gates](stack-plan.model.mjs)
-- [Play surfaces, edge spans, landing targets and mass](stack-plan.slice.mjs)
-- [Checked reservations](city-plan.json) in the `stack` field
-- [Original fault inventory](astra/RECOVERY.md) for historical context
+- [Authored geometry and routes](../../v2/stack-plan.data.mjs)
+- [Slope segments, named anchors and gates](../../v2/stack-plan.model.mjs)
+- [Floors, edges, landings and mass](../../v2/stack-plan.slice.mjs)
+- [Checked reservations](../../v2/city-plan.json) in the `stack` field
+- [Original fault inventory](../../v2/astra/RECOVERY.md) for historical context
 
 After editing the source, rebuild the geometry, drawings and tables from the
 repository root. The drawing tool also needs rsvg-convert.
@@ -95,9 +116,9 @@ node docs/v2/stack-plan.tables.mjs --check
 
 ## 2. City reservations
 
-![Upper, starter and lower space](stack/9-city-balance.png)
+![Upper, starter and lower space](../../v2/stack/9-city-balance.png)
 
-![District names and adjacency](stack/10-city-rows.png)
+![District names and adjacency](../../v2/stack/10-city-rows.png)
 
 <!-- table:sums -->
 
@@ -362,7 +383,7 @@ The Covered Road is a 60 m street. The Goods Yard leads to the fuse cupboard
 stair and the Switch House below it. The two elevated lift landings and the
 vent route are built inside the reserved feeder vault and breaker hall.
 
-![Dragon Gate Square by level](stack/3-square.png)
+![Dragon Gate Square by level](../../v2/stack/3-square.png)
 
 <!-- table:legs-square -->
 
@@ -450,7 +471,7 @@ vent route are built inside the reserved feeder vault and breaker hall.
 Train Street climbs to a concourse at +5 m. Take the next stair up to the +11
 m platform or cross into the Tower Yard.
 
-![Through-Tower Station by level](stack/4-station.png)
+![Through-Tower Station by level](../../v2/stack/4-station.png)
 
 <!-- table:legs-station -->
 
@@ -513,7 +534,7 @@ m platform or cross into the Tower Yard.
 Food Deck and the ramp face the Square across the West Reach. Cloth Way turns
 the route towards the main staircase.
 
-![West Market by level](stack/5-market.png)
+![West Market by level](../../v2/stack/5-market.png)
 
 <!-- table:legs-market -->
 
@@ -580,7 +601,7 @@ the route towards the main staircase.
 The stair descends in two runs broken by landings. The chase route has
 separate start, turn and finish anchors.
 
-![Eighteen Steps by level](stack/6-steps.png)
+![Eighteen Steps by level](../../v2/stack/6-steps.png)
 
 <!-- table:legs-steps -->
 
@@ -628,7 +649,7 @@ separate start, turn and finish anchors.
 
 | ID           | Use      | Floor | x, y, z        |
 |--------------|----------|-------|----------------|
-| fei          | resident | E2    | -44, -4.5, 77  |
+| fei          | resident | E1    | -86, 0, 85.8   |
 | chase-1      | chase    | E1    | -80, 0, 79     |
 | chase-2      | chase    | E2    | -46, -4.5, 79  |
 | chase-3      | chase    | E2    | -28, -9.31, 76 |
@@ -651,7 +672,7 @@ separate start, turn and finish anchors.
 Look out across the occupied decks from the clinic level. The lower route
 returns towards the works under the first crossing.
 
-![Taiping Ward by level](stack/7-ward.png)
+![Taiping Ward by level](../../v2/stack/7-ward.png)
 
 <!-- table:legs-ward -->
 
@@ -695,21 +716,21 @@ returns towards the works under the first crossing.
 
 <!-- table:anchors-ward -->
 
-| ID            | Use      | Floor     | x, y, z       |
-|---------------|----------|-----------|---------------|
-| flood-archive | dungeon  | W-archive | 18, -30, -71  |
-| crank         | puzzle   | W-records | 9, -38, -68   |
-| clinic        | story    | W-hall    | 42, -30, -57  |
-| red-mask      | boss     | W-hall    | 42, -30, -70  |
-| battery       | activity | W-y       | 44, -30, 5    |
-| ward-board    | board    | W1        | 54, -20, 40   |
-| ward-shop     | shop     | W-y       | 37, -30, 0    |
-| ward-rare-1   | rare     | w9        | 57, -20, -10  |
-| ward-rare-2   | rare     | W3        | -20, -30, -17 |
-| ward-den-1    | den      | W-a       | 9, -30, -36   |
-| ward-den-2    | den      | W-b       | -23, -30, -36 |
-| ward-den-3    | den      | W-c       | 64, -20, -30  |
-| ward-elite    | elite    | W-e       | 78, -20, 2    |
+| ID            | Use      | Floor     | x, y, z            |
+|---------------|----------|-----------|--------------------|
+| flood-archive | dungeon  | W-archive | 18, -30, -71       |
+| crank         | puzzle   | W-records | 9, -38, -68        |
+| clinic        | story    | W-hall    | 41.64, -30, -57.84 |
+| red-mask      | boss     | W-hall    | 42, -30, -70       |
+| battery       | activity | W-y       | 44, -30, 5         |
+| ward-board    | board    | W1        | 54, -20, 40        |
+| ward-shop     | shop     | W-y       | 37, -30, 0         |
+| ward-rare-1   | rare     | w9        | 57, -20, -10       |
+| ward-rare-2   | rare     | W3        | -20, -30, -17      |
+| ward-den-1    | den      | W-a       | 9, -30, -36        |
+| ward-den-2    | den      | W-b       | -23, -30, -36      |
+| ward-den-3    | den      | W-c       | 64, -20, -30       |
+| ward-elite    | elite    | W-e       | 78, -20, 2         |
 
 <!-- /table -->
 
@@ -718,7 +739,7 @@ returns towards the works under the first crossing.
 The final reach opens onto Gauge Yard. Its floor sits below the first street
 by 60 m, reached by successive descents.
 
-![Dragon Vein by level](stack/8-vein.png)
+![Dragon Vein by level](../../v2/stack/8-vein.png)
 
 <!-- table:legs-vein -->
 
@@ -762,21 +783,21 @@ by 60 m, reached by successive descents.
 
 <!-- table:anchors-vein -->
 
-| ID          | Use      | Floor  | x, y, z       |
-|-------------|----------|--------|---------------|
-| hawk        | boss     | V-hall | -30, -44, 34  |
-| joint       | story    | V4     | 42, -35, 53   |
-| ma          | story    | V5     | 46, -60, 53   |
-| return-line | activity | V3     | -43, -44, 14  |
-| vein-board  | board    | V2     | -70, -44, 16  |
-| vein-shop   | shop     | V3     | -13, -44, 18  |
-| vein-rare-1 | rare     | V-c    | 75, -60, 48   |
-| vein-rare-2 | rare     | V-a    | -69, -44, 48  |
-| vein-rare-3 | rare     | V4     | 42, -35, 52   |
-| vein-den-1  | den      | V-a    | -63, -44, 43  |
-| vein-den-2  | den      | V-b    | -42, -37, -31 |
-| vein-den-3  | den      | V-c    | 70, -60, 52.5 |
-| vein-elite  | elite    | V-e    | 19, -60, 79   |
+| ID          | Use      | Floor  | x, y, z          |
+|-------------|----------|--------|------------------|
+| hawk        | boss     | V-hall | -30, -44, 34     |
+| joint       | story    | V4     | 42, -35, 53      |
+| ma          | story    | V5     | 46, -60, 48      |
+| return-line | activity | V3     | -46.8, -44, 16.5 |
+| vein-board  | board    | V2     | -70, -44, 16     |
+| vein-shop   | shop     | V3     | -13, -44, 18     |
+| vein-rare-1 | rare     | V-c    | 75, -60, 48      |
+| vein-rare-2 | rare     | V-a    | -69, -44, 48     |
+| vein-rare-3 | rare     | V4     | 42, -35, 52      |
+| vein-den-1  | den      | V-a    | -63, -44, 43     |
+| vein-den-2  | den      | V-b    | -42, -37, -31    |
+| vein-den-3  | den      | V-c    | 70, -60, 52.5    |
+| vein-elite  | elite    | V-e    | 19, -60, 79      |
 
 <!-- /table -->
 

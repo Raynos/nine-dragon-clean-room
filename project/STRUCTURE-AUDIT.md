@@ -5,7 +5,7 @@
 ## Result
 
 - [Game](../src/), [tests](../tests/), [tools](../tools/), [guide](../site/) and [voice takes](../voices/) each have one home. The game and Pages build share the root entry. The former `v2` script names are aliases, and saved games keep their keys.
-- [Project status](README.md) tracks active work. [Documentation](../docs/README.md) points to current design and engineering evidence. [The archive](archive/README.md) includes the V1 recovery command and retired design work. The remaining `docs/v2` contains live geometry inputs as well as plans.
+- [Project status](README.md) links to the [master and six work plans](../docs/plans/README.md). Each plan carries its own progress. The remaining `docs/v2` contains live geometry inputs, design references and measured results. [The archive](archive/README.md) includes the V1 recovery command and retired design work.
 - Removed seven unreachable modules and three unused font packages. Moved the cast used by the game into [src/hero](../src/hero/) and the standalone viewers into [tools](../tools/). [The guide](../tools/field-guide.mjs) now reads the [shared credits](../src/credits.ts).
 - Removed two redundant JPEGs after checking the six guide inputs and byte equality. Their originals are [the tower opening](../docs/mockups/day/through-tower-station/07-hole-from-below.jpg) and [the stair looking up](../docs/mockups/day/eighteen-steps/08-look-back-up.jpg). Together the duplicate files used 1,199,082 bytes.
 - Kept local audio notes and the two independent Sites repositories outside this checkout’s tracked content.
@@ -34,7 +34,7 @@ The default scripts built V1 and served it on port 47319. Pages built V2, served
 - `src/credits.ts` contained attribution text with no importer. The guide footer used different wording.
 - Font generation uses only `noto-serif-tc` and `lxgw-wenkai-tc` from Fontsource. The other three font packages belonged to V1. Foundry reduction uses `meshoptimizer`.
 - All 41 Foundry meshes matched the selection list. All 1,646 recording names matched the stamps, timing keys and mouth tracks. Four duplicate demo clips have explicit lookup precedence in `files.ts`.
-- The 18 generated city drawings occupy 4.45 MB. The drawings and generator stay together. The canyon comparisons in `GRAPHICS-MAXX.md` remain in use.
+- The 18 generated city drawings occupy 4.45 MB. The drawings and generator stay together. The canyon comparisons in [Graphics Maxx](../docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-graphics-maxx-PLAN.md) remain in use.
 
 ## Risks and checks for a single game root
 

@@ -33,4 +33,4 @@ CHAPTER_SEED=city CHAPTER_ECONOMY=/tmp/stack-levels pnpm test tests/chapter/jour
 pnpm test tests/chapter/economy.test.ts tests/chapter/defense.test.ts tests/chapter/hawk.test.ts --maxWorkers=1
 ```
 
-The first command writes `/tmp/stack-levels.pursue-ma.json` and `/tmp/stack-levels.open-gates.json` with entry and exit wallets, earned gear, XP per den, unlock steps and downs. Omit `CHAPTER_SEED` for the `quiet` test seed. A timed first-to-tenth clear comparison and a human playthrough remain manual review work. [Level and economy targets](LEVELS-1-6.md) · [Progression review criteria](REVIEW-MATRIX.md)
+The first command writes `/tmp/stack-levels.pursue-ma.json` and `/tmp/stack-levels.open-gates.json` with entry and exit wallets, earned gear, XP per den, unlock steps and downs. Omit `CHAPTER_SEED` for the `quiet` test seed. A timed first-to-tenth clear comparison and a human playthrough remain manual review work. [Level and economy targets](../../plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-levels-1-6-PLAN.md) · [Progression review criteria](REVIEW-MATRIX.md)

@@ -1,6 +1,6 @@
 # Daylight and the counter in Covered Road
 
-20 December 2026 · [Graphics Maxx](GRAPHICS-MAXX.md) · [Review sheet](REVIEW-MATRIX.md)
+20 December 2026 · [Graphics Maxx](../../plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-graphics-maxx-PLAN.md) · [Review sheet](REVIEW-MATRIX.md)
 
 ### G3 · Turning from a roof to a shop
 

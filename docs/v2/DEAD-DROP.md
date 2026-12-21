@@ -1,6 +1,6 @@
 # Dead Drop: the main story of levels 1 to 6, and the MMO round it
 
-> **Current V2 plans** · [City Megabuild](astra/CITY-MEGABUILD.md) · [Levels 1–6](astra/LEVELS-1-6.md) · [Graphics Maxx](astra/GRAPHICS-MAXX.md)
+> **Current V2 plans** · [City Megabuild](../plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-city-megabuild-master-PLAN.md) · [Levels 1–6](../plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-levels-1-6-PLAN.md) · [Graphics Maxx](../plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-graphics-maxx-PLAN.md)
 >
 > Story pitch. The fight timer and XP split below are superseded.
 

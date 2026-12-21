@@ -2,13 +2,13 @@
 
 21 December 2026 · [Play](https://raynos.github.io/nine-dragon-clean-room/play/) · [Field guide and city section](https://raynos.github.io/nine-dragon-clean-room/) · [Playtest journal](https://nine-dragon-field-notes.raynos.chatgpt.site/) · [Film](https://raynos.github.io/nine-dragon-clean-room/field/a-day-off.mp4)
 
-**Current scope.** [Project status](../../../project/README.md) and [next session](../../../NEXT.md) track the city rebuild. Public traversal is open across the six playable districts. Quests still govern the train and story.
+**Current scope.** The [plans and progress tables](../../plans/README.md) track the city rebuild. [Next session](../../../NEXT.md) gives the route to walk. Public traversal is open across the six playable districts. Quests still govern the train and story.
 
 ## After the player review
 
 All 3,090 tests in 217 files passed at `e7ff9245`. The first run caught two blocked approaches to the West Market darkroom. The revised ramp support leaves both paths clear.
 
-See the [city section and six comparisons](CITY-STRUCTURE.md) for the station, apartments, market and streets above Dragon Vein. These additional captures come from the game in Chrome. They use test saves and controlled camera or input sequences. The desktop game and mobile WebGL layout both ran on the development machine.
+See the [city section and six comparisons](../../plans/NINE-DRAGON-CITY-SAGA/2026-12-21-codex-city-structure-PLAN.md) for the station, apartments, market and streets above Dragon Vein. These additional captures come from the game in Chrome. They use test saves and controlled camera or input sequences. The desktop game and mobile WebGL layout both ran on the development machine.
 
 **Red Mask.** During the power cut, the metering, overhead light and sky fill now drop together. Follow the marks on the floor, the remaining lamp and the switches. On leaving the room at the same height with the fight still active, the sun returned from 0.28 to 5.12 and the fill from 0.61 to 1.34 in the daytime desktop check. The [room boundary test](../../../tests/chapter/surgery.test.ts) also checks the levels above and below.
 
@@ -40,9 +40,9 @@ The following walkthrough and measurements describe the builds named in each sec
 
 | Plan | Built today | Further work |
 |---|---|---|
-| [Levels 1–6](LEVELS-1-6.md) | All eight main missions through both endings, six district stories, 24 contracts, two optional dungeons, three major bosses and return play. The chapter has 823 scripted voice lines. Story XP covers level six without grinding. | Polish the opening street, touch controls and the hardest camera turns. Check for interruptions and mistimed lines on a fresh run. |
-| [City megabuild](CITY-MEGABUILD.md) | Six of 31 districts have playable quests. The full section establishes the skyline and 25 planned crossings. | Keep levels 7–20 on hold until Jake plays the slice. The other 25 districts still need authored routes, inhabitants and encounters. |
-| [Graphics Maxx](GRAPHICS-MAXX.md) | Occupied shops, train interiors, resident faces, changing light, [rain and shelter](REALISM.md) and [new Foundry props](FOUNDRY.md#what-dot-built). | Improve material wear and motion at walking distance. Reduce [phone startup time and peak memory](PHONE-STARTUP.md). |
+| [Levels 1–6](../../plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-levels-1-6-PLAN.md) | All eight main missions through both endings, six district stories, 24 contracts, two optional dungeons, three major bosses and return play. The chapter has 823 scripted voice lines. Story XP covers level six without grinding. | Polish the opening street, touch controls and the hardest camera turns. Check for interruptions and mistimed lines on a fresh run. |
+| [City megabuild](../../plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-city-megabuild-master-PLAN.md) | Six of 31 districts have playable quests. The full section establishes the skyline and 25 planned crossings. | Keep levels 7–20 on hold until Jake plays the slice. The other 25 districts still need authored routes, inhabitants and encounters. |
+| [Graphics Maxx](../../plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-graphics-maxx-PLAN.md) | Occupied shops, train interiors, resident faces, changing light, [rain and shelter](../../plans/NINE-DRAGON-CITY-SAGA/2026-12-20-codex-covered-road-realism-PLAN.md) and [new Foundry props](../../plans/NINE-DRAGON-CITY-SAGA/2026-12-20-codex-foundry-PLAN.md#what-dot-built). | Improve material wear and motion at walking distance. Reduce [phone startup time and peak memory](PHONE-STARTUP.md). |
 
 **Ready for a first playtest.** The table counts implemented content. Playtesting and device validation have a separate job. A fresh player can tell us whether the route feels rushed or hard to read. The iOS Simulator ran the opening, a walk and a saved refresh. A sustained run on the affected iPhone is still needed to judge whether the browser reload is fixed.
 

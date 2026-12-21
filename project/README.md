@@ -1,6 +1,6 @@
 # Nine Dragon City · Project status
 
-**[V2 master plan](../docs/v2/astra/CITY-MEGABUILD.md)** · [Next session](../NEXT.md) · [Documentation](../docs/README.md) · [Archive](archive/README.md)
+**[V2 master plan](../docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-city-megabuild-master-PLAN.md)** · [Plans and progress](../docs/plans/README.md) · [Next session](../NEXT.md) · [Documentation](../docs/README.md) · [Archive](archive/README.md)
 
 Updated 21 December 2026 UTC after the first player review. **Keep working on the six playable districts.** The chapter can be played through. The city, fights, camera and rendering still need work before expanding to levels 7–20.
 
@@ -8,13 +8,13 @@ Updated 21 December 2026 UTC after the first player review. **Keep working on th
 
 | Scope | Plan | Status |
 |---|---|---|
-| Entire city, long-term progression, district order | [City Megabuild](../docs/v2/astra/CITY-MEGABUILD.md) | **Master plan.** Six districts playable. The other 25 are future work. |
-| The chapter in production | [Levels 1–6](../docs/v2/astra/LEVELS-1-6.md) | **Playable, under review.** Eight main missions, both endings, three major bosses, six district stories, 24 contracts and two optional dungeons. |
-| Street supports, crossings and long views | [City structure](../docs/v2/astra/CITY-STRUCTURE.md) | **Under review.** Six paired views, district decisions, camera positions and the next inspection route. |
-| How the game should look and move | [Graphics Maxx](../docs/v2/astra/GRAPHICS-MAXX.md) | **Active.** Street views, combat close-ups, motion and phone performance need another pass. |
-| Tokyo street reference | [Realism study](../docs/v2/astra/REALISM.md) and [Semichenko’s original clip](https://x.com/semichenkko/status/2134451442706497834) | **Reference.** Compare continuous movement and light travelling across different materials. |
-| Model choices and replacements | [Foundry](../docs/v2/astra/FOUNDRY.md) and [catalog](../docs/v2/astra/FOUNDRY-INDEX.md) | **Active.** Check [runtime selection](../tools/foundry/selection.json) before assuming a model is in the game. |
-| Routes, vertical clearances, points and platforms | [Street layout](../docs/v2/STACK-PLAN.md) and [data](../docs/v2/stack-plan.data.mjs) | **Built, being revised.** Adjacent routes need to look plausible from above, below and across the city. |
+| Entire city, long-term progression, district order | [City Megabuild](../docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-city-megabuild-master-PLAN.md) | **Master plan.** Six districts playable. The other 25 are future work. |
+| The chapter in production | [Levels 1–6](../docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-levels-1-6-PLAN.md) | **Playable, under review.** Eight main missions, both endings, three major bosses, six district stories, 24 contracts and two optional dungeons. |
+| Street supports, crossings and long views | [City structure](../docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-21-codex-city-structure-PLAN.md) | **Under review.** Six paired views, district decisions, camera positions and the next inspection route. |
+| How the game should look and move | [Graphics Maxx](../docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-graphics-maxx-PLAN.md) | **Active.** Street views, combat close-ups, motion and phone performance need another pass. |
+| Covered Road and the Tokyo reference | [Realism plan](../docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-20-codex-covered-road-realism-PLAN.md) and [Semichenko’s original clip](https://x.com/semichenkko/status/2134451442706497834) | **Active.** Compare continuous movement and light travelling across different materials. |
+| Model choices and replacements | [Foundry](../docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-20-codex-foundry-PLAN.md) and [catalog](../docs/v2/astra/FOUNDRY-INDEX.md) | **Active.** Check [runtime selection](../tools/foundry/selection.json) before assuming a model is in the game. |
+| Routes, vertical clearances, points and platforms | [Street layout](../docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-19-opus-stack-PLAN.md) and [data](../docs/v2/stack-plan.data.mjs) | **Built, being revised.** Adjacent routes need to look plausible from above, below and across the city. |
 | Test evidence | [Build](../docs/v2/astra/BUILD.md) and [review matrix](../docs/v2/astra/REVIEW-MATRIX.md) | **Evidence.** Results apply to the build, route and device tested. |
 | Current work and checks to repeat | [NEXT.md](../NEXT.md) | **Live queue.** Start with the city. |
 
@@ -35,4 +35,4 @@ Updated 21 December 2026 UTC after the first player review. **Keep working on th
 
 ## How to keep the tree readable
 
-Code, tests and build tools have one home at the repository root. The [structure audit](STRUCTURE-AUDIT.md) records the old layout and reasons for retiring it. Keep ongoing decisions and status in this directory, next actions in [NEXT.md](../NEXT.md), and design references or measured results in [docs/](../docs/README.md). Move superseded documents and dated captures into [archive/](archive/README.md). Check live links and build inputs before moving data files.
+The [structure audit](STRUCTURE-AUDIT.md) records the old layout and reasons for retiring it. Keep project decisions here, work rows and their evidence links in [the plans](../docs/plans/README.md), and the next session’s starting point in [NEXT.md](../NEXT.md). Design references and measured results live in [docs/](../docs/README.md). Move superseded documents and dated captures into [archive/](archive/README.md). Check live links and build inputs before moving data files.

@@ -113,7 +113,7 @@ that you can start with:
 
 ## The first slice
 
-[Levels 1–6](docs/v2/astra/LEVELS-1-6.md) begin with the Courier and Shan
+[Levels 1–6](docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-levels-1-6-PLAN.md) begin with the Courier and Shan
 in Dragon Gate Square. Open the entire district. Visit a shop, help a
 resident, ride a laundry counterweight or find a neighbourhood dungeon
 before lunch. Shan catches up. The meeting waits at the noodle counter.

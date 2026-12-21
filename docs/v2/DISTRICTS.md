@@ -1,8 +1,8 @@
 # Nine Dragon City V2: Districts and foe families
 
-**Use this draft for ideas, foes and people.** See the [city plan](astra/CITY-MEGABUILD.md)
+**Use this draft for ideas, foes and people.** See the [city plan](../plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-city-megabuild-master-PLAN.md)
 for the current scope, the [original district register](../../project/archive/v2/MASTER-PLAN.md#3-the-city)
-for all 31 names and [Levels 1–6](astra/LEVELS-1-6.md) for the story.
+for all 31 names and [Levels 1–6](../plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-levels-1-6-PLAN.md) for the story.
 
 
 A draft for Jake to prune ([development log, section 8](../../project/archive/v2/V2-PLAN.md#8-open-decisions-for-jake), items 1 and 2). Written

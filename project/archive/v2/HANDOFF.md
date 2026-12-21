@@ -2,7 +2,7 @@
 
 [Playable levels 1–6 and current checks](../../../docs/v2/astra/BUILD.md) · [Recovery and remote branch history](../../../docs/v2/astra/RECOVERY.md)
 
-> **Current V2 plans** · [City Megabuild](../../../docs/v2/astra/CITY-MEGABUILD.md) · [Levels 1–6](../../../docs/v2/astra/LEVELS-1-6.md) · [Graphics Maxx](../../../docs/v2/astra/GRAPHICS-MAXX.md)
+> **Current V2 plans** · [City Megabuild](../../../docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-city-megabuild-master-PLAN.md) · [Levels 1–6](../../../docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-levels-1-6-PLAN.md) · [Graphics Maxx](../../../docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-graphics-maxx-PLAN.md)
 >
 > Historical record. Branch status below predates local integration.
 
@@ -77,7 +77,7 @@ Not looked at yet: the Parry picture, the bow and swap buttons on a wide
 phone, coins behind the counter. Gear does not show on the body. Next: the
 contract board, street events, skill buttons.
 
-**wip/stack-plan.** [`STACK-PLAN.md`](../../../docs/v2/STACK-PLAN.md), its pictures and [`city-plan.json`](../../../docs/v2/city-plan.json)
+**wip/stack-plan.** [`STACK-PLAN.md`](../../../docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-19-opus-stack-PLAN.md), its pictures and [`city-plan.json`](../../../docs/v2/city-plan.json)
 there still show the OLD plan with a well in the middle. Do not show or
 build them. Only `docs/v2/stack-plan.data.mjs` and the checker have the new
 canyon. Many of the faults read so far are one fault repeated for each
@@ -116,7 +116,7 @@ cost needs a look too. Jake sees it when it is an honest 7.
 5. **The Square and the Station in grey**, from the plan. Walk them. Give
    pictures to fresh viewers with no marker: 9 of 10 turns right.
 6. **Paint over real grey screenshots**, for the 18 places whose painting
-   no longer fits the plan ([`STACK-PLAN.md`](../../../docs/v2/STACK-PLAN.md), section 8; check the list
+   no longer fits the plan ([`STACK-PLAN.md`](../../../docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-19-opus-stack-PLAN.md), section 8; check the list
    again once the plan is done).
 7. **Mission 1, whole:** street, people, the killing at the noodle counter
    as a played scene, the fight, voices, HUD. To 9 before mission 2 starts.

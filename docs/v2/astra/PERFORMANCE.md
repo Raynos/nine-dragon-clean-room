@@ -25,7 +25,7 @@ The desktop profile uses 1440 × 900 at device pixel ratio 1. The portrait phone
 
 The logs distinguish browser animation callbacks from frames submitted by the game. Draw-call and triangle counters come from Three's renderer for each submitted frame. Draw CPU includes issuing rendering work. The upload counters count API calls. Heap snapshots come from Chrome. Three reports live geometry and texture counts and estimates their allocated bytes. The route logs planner calls separately so they can be matched to any benchmark-induced hitches.
 
-The target is 60 FPS on desktop and 30 FPS, fewer than 250 draws and fewer than one million triangles on phone. The acceptance run also requires zero frames over 50 ms after loading. `--accept` makes the post-load gap and phone geometry budgets fail the command. Actual display presentation, GPU frame time, exact graphics memory and active clustered lights are unknown in this Chrome experiment. Phone-sized Chrome measures the fallback's behavior. The device review still needs a physical iPhone 17 Pro in Safari. [Graphics Maxx](GRAPHICS-MAXX.md)
+The target is 60 FPS on desktop and 30 FPS, fewer than 250 draws and fewer than one million triangles on phone. The acceptance run also requires zero frames over 50 ms after loading. `--accept` makes the post-load gap and phone geometry budgets fail the command. Actual display presentation, GPU frame time, exact graphics memory and active clustered lights are unknown in this Chrome experiment. Phone-sized Chrome measures the fallback's behavior. The device review still needs a physical iPhone 17 Pro in Safari. [Graphics Maxx](../../plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-graphics-maxx-PLAN.md)
 
 ## Six-district run
 

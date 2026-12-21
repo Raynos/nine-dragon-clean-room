@@ -1,4 +1,4 @@
-// The slice as one stack on a canyon: six places along it, in its walls and on its bridges (STACK-PLAN.md). Numbers only.
+// The slice as one stack on a canyon: six places along it, in its walls and on its bridges. See the stack plan in docs/plans.
 // Metres. y 0 is the floor of Dragon Gate Square. The site is built straight on x and z, turned to the sun: +x is compass
 // bearing 65, +z bearing 155. A volume is open space cut out of a city that is solid: what is not listed here is houses.
 

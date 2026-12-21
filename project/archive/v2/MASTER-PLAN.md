@@ -2,7 +2,7 @@
 
 [Current playable build and open work](../../../docs/v2/astra/BUILD.md)
 
-> **Current V2 plans** · [City Megabuild](../../../docs/v2/astra/CITY-MEGABUILD.md) · [Levels 1–6](../../../docs/v2/astra/LEVELS-1-6.md) · [Graphics Maxx](../../../docs/v2/astra/GRAPHICS-MAXX.md)
+> **Current V2 plans** · [City Megabuild](../../../docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-city-megabuild-master-PLAN.md) · [Levels 1–6](../../../docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-levels-1-6-PLAN.md) · [Graphics Maxx](../../../docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-graphics-maxx-PLAN.md)
 >
 > Earlier plan. Keep the district register.
 

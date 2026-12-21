@@ -199,7 +199,8 @@ def documents(snapshot, decisions, selected):
     url = TREE + ref + "/" + ROOT
     rows = [
         "# Foundry review by location", "",
-        f"[Art {ref[:8]}]({url}) · [Visual comparisons](FOUNDRY.md) · [All targets](FOUNDRY-TARGETS.csv) · [All packs](FOUNDRY-PACKS.csv) · "
+        f"[Art {ref[:8]}]({url}) · [Visual comparisons](../../plans/NINE-DRAGON-CITY-SAGA/2026-12-20-codex-foundry-PLAN.md) · "
+        "[All targets](FOUNDRY-TARGETS.csv) · [All packs](FOUNDRY-PACKS.csv) · "
         "[Exact selections](../../../tools/foundry/selection.json)", "",
         "## What the handoff contains", "",
         "| Measure | Count |", "| --- | ---: |",

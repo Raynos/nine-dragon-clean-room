@@ -1,0 +1,26 @@
+# Nine Dragon City plans
+
+**[V2 master plan · City Megabuild](NINE-DRAGON-CITY-SAGA/2026-12-19-astra-city-megabuild-master-PLAN.md)** sets the district order and the scope of levels 1–20. Keep work on the opening six districts until the level-six playtest. Start with the walk from Bridge House back to the lantern well.
+
+Each link opens the progress table inside the full plan. The evidence and next check sit beside the work they describe.
+
+| Plan | Rows | What it covers |
+| --- | --- | --- |
+| [City structure](NINE-DRAGON-CITY-SAGA/2026-12-21-codex-city-structure-PLAN.md#progress) | CS | Streets seen from above and below, stations, support walls and the next inspection route |
+| [Street layout](NINE-DRAGON-CITY-SAGA/2026-12-19-opus-stack-PLAN.md#progress) | ST | District elevations, stairs, openings, landings and generated plans |
+| [Dead Drop · Levels 1–6](NINE-DRAGON-CITY-SAGA/2026-12-19-astra-levels-1-6-PLAN.md#progress) | DD | The chapter, contracts, train encounter, combat, dialogue and player review |
+| [Graphics Maxx](NINE-DRAGON-CITY-SAGA/2026-12-19-astra-graphics-maxx-PLAN.md#progress) | GX | Light, motion, character close-ups and phone performance |
+| [Covered Road realism](NINE-DRAGON-CITY-SAGA/2026-12-20-codex-covered-road-realism-PLAN.md#progress) | CR | The [Tokyo comparison](NINE-DRAGON-CITY-SAGA/2026-12-20-codex-covered-road-realism-PLAN.md#what-the-comparison-actually-shows), rain, handrails, train light and the return walk |
+| [Foundry](NINE-DRAGON-CITY-SAGA/2026-12-20-codex-foundry-PLAN.md#progress) | FA | Asset decisions, models in play and candidates for comparison |
+
+## Updating progress
+
+Update the dated **State** at the top of the plan and the matching row in **Progress**. Keep its ID stable. Put `Done` in the state column when the named result has evidence. Leave playtests open until they happen. The counts describe individual tasks of different sizes. They do not estimate how much of the game is finished.
+
+Herdr reads the `*-PLAN.md` files directly inside `NINE-DRAGON-CITY-SAGA/`. The single `*-master-PLAN.md` gets its counts from the member plans. Keep the master free of work rows. On a machine with the dotfiles checkout, run this from the game root to inspect the grouping and open rows.
+
+```sh
+V=1 node ~/projects/dotfiles/.config/herdr-app/mods/plans/test.mjs "$PWD"
+```
+
+[Next session](../../NEXT.md) · [Build evidence](../v2/astra/BUILD.md) · [Project status](../../project/README.md) · [Documentation](../README.md) · [Earlier plans](../../project/archive/README.md)

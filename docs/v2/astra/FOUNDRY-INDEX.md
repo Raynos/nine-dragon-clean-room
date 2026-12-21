@@ -1,6 +1,6 @@
 # Foundry review by location
 
-[Art f6e52449](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/) · [Visual comparisons](FOUNDRY.md) · [All targets](FOUNDRY-TARGETS.csv) · [All packs](FOUNDRY-PACKS.csv) · [Exact selections](../../../tools/foundry/selection.json)
+[Art f6e52449](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/) · [Visual comparisons](../../plans/NINE-DRAGON-CITY-SAGA/2026-12-20-codex-foundry-PLAN.md) · [All targets](FOUNDRY-TARGETS.csv) · [All packs](FOUNDRY-PACKS.csv) · [Exact selections](../../../tools/foundry/selection.json)
 
 ## What the handoff contains
 

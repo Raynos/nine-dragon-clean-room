@@ -1,12 +1,14 @@
 # Next session · Nine Dragon City
 
-21 December 2026 UTC · [Project status](project/README.md) · [Docs index](docs/README.md) · [Play](https://raynos.github.io/nine-dragon-clean-room/play/) · [Field notes](https://nine-dragon-field-notes.raynos.chatgpt.site/)
+21 December 2026 UTC · [Plans and progress](docs/plans/README.md) · [Project status](project/README.md) · [Docs index](docs/README.md) · [Play](https://raynos.github.io/nine-dragon-clean-room/play/) · [Field notes](https://nine-dragon-field-notes.raynos.chatgpt.site/)
 
 **The biggest problem from the playtest is the city as a whole.** Keep the pockets of life that already work. A walk through an alley feels convincing in isolation. Looking across the next three streets, down from a train or up from below the steps gives away how they were put together. The goal is a Chongqing-like hill city where the high street on one side of a block is a roof on the other side. The player should be able to reason about how the street reaches the next district just by looking.
 
 ## Where the last pass ended
 
-Start with the [six matched city views](docs/v2/astra/CITY-STRUCTURE.md) and the [three gameplay comparisons](docs/v2/astra/BUILD.md#after-the-player-review). The broad changes are in the game. The next test is a real crossing of the city, especially from Bridge House back towards the lantern well. The last player saw the earlier versions. Keep the current changes open for their judgement.
+Resume with [CS5 at Bridge House](docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-21-codex-city-structure-PLAN.md#progress). Update the work row and its evidence in the plan. The [plan index](docs/plans/README.md#updating-progress) explains how to check the same rows in Herdr.
+
+Start with the [six matched city views](docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-21-codex-city-structure-PLAN.md) and the [three gameplay comparisons](docs/v2/astra/BUILD.md#after-the-player-review). The broad changes are in the game. The next test is a real crossing of the city, especially from Bridge House back towards the lantern well. The last player saw the earlier versions. Keep the current changes open for their judgement.
 
 - The final apartment survey found 762,600 occupied cells in one connected volume. Before the first support pass there were 12 separate components and 1,304 cells that failed the bearing rule. The test says nothing about whether a room over a long alley makes sense. Look straight across and then turn round underneath.
 - [Taiping and Dragon Vein](src/ground/channel.ts) now share service buildings. Follow their faces down from 220 to the channel at 196. The [street structure](src/cityscape/structure.ts) supplies the soffits and beams. A real drop at X −15.5, Z −7 remains open. The high kite scaffold has its own structure.
@@ -17,9 +19,9 @@ Start with the [six matched city views](docs/v2/astra/CITY-STRUCTURE.md) and the
 
 ## Read in this order
 
-1. [City Megabuild](docs/v2/astra/CITY-MEGABUILD.md) is the current V2 master plan. It sits under the original [zone brief](ZONE-DESCRIPTION.md). The document named MASTER-PLAN in [the archive](project/archive/README.md) preserves older district research.
-2. [Levels 1–6](docs/v2/astra/LEVELS-1-6.md) defines the scope of Dead Drop. Stay with the current six districts until the player accepts the slice. Leave levels 7–20 in planning.
-3. [Graphics Maxx](docs/v2/astra/GRAPHICS-MAXX.md) is the rendering plan. The [Tokyo art study](docs/v2/astra/REALISM.md#what-the-comparison-actually-shows) links [the original tweet](https://x.com/semichenkko/status/2134451442706497834). Motion, believable scale and what the light touches matter as much as a still.
+1. [City Megabuild](docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-city-megabuild-master-PLAN.md) is the current V2 master plan. It sits under the original [zone brief](ZONE-DESCRIPTION.md). The document named MASTER-PLAN in [the archive](project/archive/README.md) preserves older district research.
+2. [Levels 1–6](docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-levels-1-6-PLAN.md) defines the scope of Dead Drop. Stay with the current six districts until the player accepts the slice. Leave levels 7–20 in planning.
+3. [Graphics Maxx](docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-graphics-maxx-PLAN.md) is the rendering plan. The [Tokyo art study](docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-20-codex-covered-road-realism-PLAN.md#what-the-comparison-actually-shows) links [the original tweet](https://x.com/semichenkko/status/2134451442706497834). Motion, believable scale and what the light touches matter as much as a still.
 4. [Build evidence](docs/v2/astra/BUILD.md) describes what the previous build did. [Review matrix](docs/v2/astra/REVIEW-MATRIX.md) lists checks. The current article includes the changes prompted by the player’s reports of missing structure, broken weapon poses and flat lighting.
 5. [Project status](project/README.md) links the remaining subplans and [structure audit](project/STRUCTURE-AUDIT.md). The [V1 task list](project/archive/v1/NEXT.md) belongs to the earlier game.
 
@@ -50,7 +52,7 @@ The Vite plugins generate the route map, portrait heads and dialogue envelopes. 
 
 ### The two layers to inspect together
 
-- The [physical section](docs/v2/STACK-PLAN.md), its [authored rectangles](docs/v2/stack-plan.data.mjs) and [derived slice](docs/v2/stack-plan.slice.mjs) describe 353 pieces of traversable ground. In these files, height zero means Dragon Gate Square. [The atlas](src/ground/atlas.ts) adds 250 metres. Runtime cameras and collision use the resulting world heights.
+- The [physical section](docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-19-opus-stack-PLAN.md), its [authored rectangles](docs/v2/stack-plan.data.mjs) and [derived slice](docs/v2/stack-plan.slice.mjs) describe 353 pieces of traversable ground. In these files, height zero means Dragon Gate Square. [The atlas](src/ground/atlas.ts) adds 250 metres. Runtime cameras and collision use the resulting world heights.
 - [Street construction](src/ground/stack.ts), [edge decisions](src/ground/edges.ts) and [Build](src/places/build.ts) produce paving, rails, grates, ramps, individual treads and smooth collision. District details live in [src/places/stack/](src/places/stack/).
 - [The skyline](src/cityscape/faces.ts) is carved out of five-metre cells. [Relief](src/cityscape/relief.ts) adds galleries, services and framing. [Skyline](src/cityscape/skyline.ts) draws that material separately from street paving. [The physical shell](src/ground/stack-shell.ts) shares the occupied cells. Its camera reserve extends below hanging fixtures. Avoid treating that extra clearance as a landing.
 - A single connected mass can still have an implausible overhang. A route that passes the controller suite can still look like a stack of floating platforms. Inspect both on every revision.
@@ -96,7 +98,7 @@ The coordinates below are in metres in the running game. X increases east, Z sou
 
 ## Art, sound and devices
 
-- The [Foundry ledger](docs/v2/astra/FOUNDRY.md) and [exact selections](tools/foundry/selection.json) distinguish delivered models from the models used at runtime. The separate art branch is an ongoing source of work. Review it before integration. Keep attribution and the phone tier intact.
+- The [Foundry ledger](docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-20-codex-foundry-PLAN.md) and [exact selections](tools/foundry/selection.json) distinguish delivered models from the models used at runtime. The separate art branch is an ongoing source of work. Review it before integration. Keep attribution and the phone tier intact.
 - Audio should stay silent through loading and the menu. Check New Game, Continue, skip, rain and nearby speech. Each of 823 scripted lines has two recordings. Compare stamps, mouth tracks, built voice files and actual playback after any edit.
 - The [phone startup report](docs/v2/astra/PHONE-STARTUP.md) separates a phone-shaped browser, the iOS Simulator and a real phone. The major speed and memory goal remains open. Measure cold first movement, pause hitches, reload, renderer and GPU memory separately. Use a real device to establish stability.
 - Capture meaningful deltas in the [field notes](https://nine-dragon-field-notes.raynos.chatgpt.site/) with the same camera, aspect ratio, light and play state. Keep evidence of regressions as well as successful views.

@@ -1,5 +1,5 @@
 // Checks docs/v2/stack-plan.data.mjs, the slice as one stack, and works out what can be worked out.
-//   node docs/v2/stack-plan.check.mjs          faults, then the tables of STACK-PLAN.md
+//   node docs/v2/stack-plan.check.mjs          faults, then the stack plan tables
 // How: the city is a solid block of 1 m cells, and every street, room and stair is cut out of it. Then it is walked cell by
 // cell (no step over 1 m), looked through (from the eye to each landmark) and lit (a ray from every metre of floor to the sun).
 // Faults: an open drop of more than 25 m, or one that lands where no way up is in sight; a canyon whose two ends are seen at once;

@@ -1,6 +1,6 @@
 # Nine Dragon City archive
 
-For the current [city plan](../../docs/v2/astra/CITY-MEGABUILD.md), [levels 1–6](../../docs/v2/astra/LEVELS-1-6.md) and [build status](../../docs/v2/astra/BUILD.md), see the [docs index](../../docs/README.md).
+For the current [city plan](../../docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-city-megabuild-master-PLAN.md), [levels 1–6](../../docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-levels-1-6-PLAN.md) and [build status](../../docs/v2/astra/BUILD.md), see the [docs index](../../docs/README.md).
 
 These records describe the builds and branches their authors saw at the time. Some paths and commands refer to those earlier checkouts.
 

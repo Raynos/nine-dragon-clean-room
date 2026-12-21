@@ -1,8 +1,24 @@
 # Nine Dragon Foundry decisions
 
+> **State:** in progress, 2026-12-21: The pinned handoff has 106 recorded choices and 41 runtime models. Seven district objects still need camera comparisons.
+
 Use this log to choose the next replacement. The first test is the object in the street, at walking distance, in a phone layout as well as a close camera. A good portfolio render can still be the wrong object for a moving platform, a clue or a doorway.
 
-[Game](https://raynos.github.io/nine-dragon-clean-room/play/) · [Runtime selections](../../../tools/foundry/selection.json) · [Rendering goals](GRAPHICS-MAXX.md) · [Tokyo light and material studies](REALISM.md)
+[All plans](../README.md) · [Game](https://raynos.github.io/nine-dragon-clean-room/play/) · [Runtime selections](../../../tools/foundry/selection.json) · [Rendering goals](2026-12-19-astra-graphics-maxx-PLAN.md) · [Tokyo light and material studies](2026-12-20-codex-covered-road-realism-PLAN.md)
+
+## Progress
+
+| Row | Work | State | Evidence or next check |
+| --- | --- | --- | --- |
+| FA1 | Index the pinned handoff and record all 72 district decisions | Done | [District decisions](../../v2/astra/FOUNDRY-INDEX.md#levels-16-review) and [target inventory](../../v2/astra/FOUNDRY-TARGETS.csv) at `f6e52449` |
+| FA2 | Integrate the 41 selected models across 40 briefs | Done | [Selections](../../../tools/foundry/selection.json) and [clearance tests](../../../tests/render/foundry.test.ts) |
+| FA3 | Compare the delivery rack in the Square | Open | Recess the shelf near the courier. Check whether parcels look like quest drops. |
+| FA4 | Fit the fish crate under the loading awning | Open | Keep search and delivery props distinguishable in West Market. |
+| FA5 | Test the noodle stove against the cook’s reach | Open | Match worktop, pot and steam height on the food deck. |
+| FA6 | Compare the weigh house tills | Open | Check whether an open cash drawer implies a reward. |
+| FA7 | Test the refrigerated display in the ice room | Open | Check door swing and visibility through the glass. |
+| FA8 | Fit a named shop door at Eighteen Steps | Open | Find a matching closed shop without an entrance trigger. |
+| FA9 | Check the service arch in Dragon Vein | Open | Test headroom, the camera and the hook at one opening before repeating it. |
 
 ## What Dot built
 
@@ -15,11 +31,11 @@ A **target** is one brief, such as the lantern arch, a particular coat or a surf
 
 Dot reported 117 model files plus 15 material previews **in one hour** at the earlier snapshot. The table counts entire deliveries from Git. The last column groups filenames in a pack after removing common distance and platform labels. The archive sometimes has several versions of a single idea. That estimate cannot tell us how many finished objects are ready for an in-game camera.
 
-The [target inventory](FOUNDRY-TARGETS.csv) gives each brief its current source, pack availability and decision. At the second snapshot 1,080 briefs link to a kit containing a GLB, 17 to another portable delivery and 438 to source or other files. **Unreviewed** leaves a brief open for a future pass. The [live review counts](FOUNDRY-INDEX.md) distinguish actual choices from inventory.
+The [target inventory](../../v2/astra/FOUNDRY-TARGETS.csv) gives each brief its current source, pack availability and decision. At the second snapshot 1,080 briefs link to a kit containing a GLB, 17 to another portable delivery and 438 to source or other files. **Unreviewed** leaves a brief open for a future pass. The [live review counts](../../v2/astra/FOUNDRY-INDEX.md) distinguish actual choices from inventory.
 
 ## What to check when more art arrives
 
-Start with the [72 district decisions](FOUNDRY-INDEX.md) or filter the [pack inventory](FOUNDRY-PACKS.csv) by name, tree or selection. The inventory covers every folder at the review pin. Decisions describe individual objects. A shared pack can contribute one good piece and contain a dozen that have never been tested in the game.
+Start with the [72 district decisions](../../v2/astra/FOUNDRY-INDEX.md) or filter the [pack inventory](../../v2/astra/FOUNDRY-PACKS.csv) by name, tree or selection. The inventory covers every folder at the review pin. Decisions describe individual objects. A shared pack can contribute one good piece and contain a dozen that have never been tested in the game.
 
 ```sh
 git fetch --no-tags origin art:refs/remotes/origin/art
@@ -46,8 +62,8 @@ The first six districts each have twelve signature targets. At this pin, 64 of t
 
 | Before | Selected mid model |
 | --- | --- |
-| ![Plain brass pan and a blank dial on the old counter](photos/foundry/scale-before.jpg) | ![Enamel case with individual feet, printed metric dial and brushed steel pan](photos/foundry/scale-after.jpg) |
-| [Phone view before](photos/foundry/scale-phone-before.jpg) | [Phone view after](photos/foundry/scale-phone-after.jpg) |
+| ![Plain brass pan and a blank dial on the old counter](../../v2/astra/photos/foundry/scale-before.jpg) | ![Enamel case with individual feet, printed metric dial and brushed steel pan](../../v2/astra/photos/foundry/scale-after.jpg) |
+| [Phone view before](../../v2/astra/photos/foundry/scale-phone-before.jpg) | [Phone view after](../../v2/astra/photos/foundry/scale-phone-after.jpg) |
 
 **Use** the mid model from `ultra-west-market-weighing-scale-v2` at the six fish counters. You can read the unit, capacity, Chinese and English place name, and individual ticks. The light separates the steel rim from the chipped green body. Match the established oversized hardware at 1.84 times the source size and face the service aisle on both banks. Keep the old scale as the distant and failed-download silhouette.
 
@@ -61,9 +77,9 @@ The first six districts each have twelve signature targets. At this pin, 64 of t
 
 | Before | Six stalls after delivery |
 | --- | --- |
-| ![Three identical fish on square blue blocks](photos/foundry/fish-before.jpg) | ![Bream on enamel dishes, an ice crock and chalk prices](photos/foundry/fish-after.jpg) |
-| ![The old row from uphill](photos/foundry/fish-1-before.jpg) | ![A basket on the end and different orders on each counter](photos/foundry/fish-1-after.jpg) |
-| [Counter on phone](photos/foundry/fish-before-phone.jpg) · [Approach on phone](photos/foundry/fish-1-before-phone.jpg) | [Counter on phone](photos/foundry/fish-after-phone.jpg) · [Approach on phone](photos/foundry/fish-1-after-phone.jpg) |
+| ![Three identical fish on square blue blocks](../../v2/astra/photos/foundry/fish-before.jpg) | ![Bream on enamel dishes, an ice crock and chalk prices](../../v2/astra/photos/foundry/fish-after.jpg) |
+| ![The old row from uphill](../../v2/astra/photos/foundry/fish-1-before.jpg) | ![A basket on the end and different orders on each counter](../../v2/astra/photos/foundry/fish-1-after.jpg) |
+| [Counter on phone](../../v2/astra/photos/foundry/fish-before-phone.jpg) · [Approach on phone](../../v2/astra/photos/foundry/fish-1-before-phone.jpg) | [Counter on phone](../../v2/astra/photos/foundry/fish-after-phone.jpg) · [Approach on phone](../../v2/astra/photos/foundry/fish-1-after-phone.jpg) |
 
 The upgrade is easier to see from halfway up the hill. A shopkeeper has left the empty scale at zero. The plates nest, ice catches the sun and a brass nail supports a board that someone could change tomorrow. The shutter darkens beneath the signs and close to the worktop. Those shadows are baked into the slats and counter. No extra lights run for them.
 
@@ -80,15 +96,15 @@ Skip the matching near versions. The aisle loses the extra small detail and bene
 
 | Before | After |
 | --- | --- |
-| ![Closed shutter and the edge of the repair shop](photos/foundry/platform-before.jpg) | ![Three molded seats and a lit drinks cabinet](photos/foundry/platform-after.jpg) |
-| ![Walking towards the ticket windows](photos/foundry/platform-1-before.jpg) | ![The waiting bay stays off the painted route](photos/foundry/platform-1-after.jpg) |
-| [Phone approach](photos/foundry/platform-1-before-phone.jpg) · [Front](photos/foundry/platform-before-phone.jpg) | [Phone approach](photos/foundry/platform-1-after-phone.jpg) · [Front](photos/foundry/platform-after-phone.jpg) · [Labels](photos/foundry/platform-2-after-phone.jpg) |
+| ![Closed shutter and the edge of the repair shop](../../v2/astra/photos/foundry/platform-before.jpg) | ![Three molded seats and a lit drinks cabinet](../../v2/astra/photos/foundry/platform-after.jpg) |
+| ![Walking towards the ticket windows](../../v2/astra/photos/foundry/platform-1-before.jpg) | ![The waiting bay stays off the painted route](../../v2/astra/photos/foundry/platform-1-after.jpg) |
+| [Phone approach](../../v2/astra/photos/foundry/platform-1-before-phone.jpg) · [Front](../../v2/astra/photos/foundry/platform-before-phone.jpg) | [Phone approach](../../v2/astra/photos/foundry/platform-1-after-phone.jpg) · [Front](../../v2/astra/photos/foundry/platform-after-phone.jpg) · [Labels](../../v2/astra/photos/foundry/platform-2-after-phone.jpg) |
 
 **Use** the mid Heron Soda Works cabinet and Tide Shell three-seat bench against the closed shutter between the shortcut and the clock shop. The original cabinet's twelve different bottles, coin controls, Chinese labels and side graphic survive at street distance. The amber seat ties the cool cabinet to the brass frames. The legs and cabinet cast soft contact shadows on this deck only. A cool pool extends from the light box onto the concourse.
 
 **Change the placement.** The bench is catalogued for a carriage. The carriage has its own row, seated riders and moving doors. Keep those intact. The same seat mold in the transfer hall suggests a common transit operator. The machine and seats are scenery. The bench is a real landing. The drinks are not a new shop.
 
-**Pass over** the near variants. A single transparent pane replaces the source glass so the [printed labels](photos/foundry/platform-2-after.jpg) remain visible. The first light gave the upper shelf a white hotspot. The final pool uses a lower intensity and slightly rougher glass. Keep the existing ticket windows, fare signs and pendulum display.
+**Pass over** the near variants. A single transparent pane replaces the source glass so the [printed labels](../../v2/astra/photos/foundry/platform-2-after.jpg) remain visible. The first light gave the upper shelf a white hotspot. The final pool uses a lower intensity and slightly rougher glass. Keep the existing ticket windows, fare signs and pendulum display.
 
 **Cost and checks** · The cabinet fell from 901,184 to 59,786 bytes and the bench from 514,508 to 68,078. The cabinet has 7,160 triangles, the seats 8,824. Both replace small silhouettes within 11 m on phones and 17 m on desktop. The [navigation check](../../../tests/ground/stack.test.ts) tests the entire passenger lane and all three turns off it in the shipping format. The cabinet blocks movement independently of the art request.
 
@@ -96,9 +112,9 @@ Skip the matching near versions. The aisle loses the extra small detail and bene
 
 | Before | After |
 | --- | --- |
-| [Steamer and bowl](photos/foundry/counter-before.jpg) · [Phone](photos/foundry/counter-before-phone.jpg) | [Bamboo and broth](photos/foundry/counter-after.jpg) · [Phone](photos/foundry/counter-after-phone.jpg) |
-| [Tea counter](photos/foundry/counter-1-before.jpg) · [Phone](photos/foundry/counter-1-before-phone.jpg) | [Customer tray](photos/foundry/counter-1-after.jpg) · [Phone](photos/foundry/counter-1-after-phone.jpg) |
-| [Service window](photos/foundry/counter-2-before.jpg) · [Phone](photos/foundry/counter-2-before-phone.jpg) | [Lunch rush](photos/foundry/counter-2-after.jpg) · [Phone](photos/foundry/counter-2-after-phone.jpg) |
+| [Steamer and bowl](../../v2/astra/photos/foundry/counter-before.jpg) · [Phone](../../v2/astra/photos/foundry/counter-before-phone.jpg) | [Bamboo and broth](../../v2/astra/photos/foundry/counter-after.jpg) · [Phone](../../v2/astra/photos/foundry/counter-after-phone.jpg) |
+| [Tea counter](../../v2/astra/photos/foundry/counter-1-before.jpg) · [Phone](../../v2/astra/photos/foundry/counter-1-before-phone.jpg) | [Customer tray](../../v2/astra/photos/foundry/counter-1-after.jpg) · [Phone](../../v2/astra/photos/foundry/counter-1-after-phone.jpg) |
+| [Service window](../../v2/astra/photos/foundry/counter-2-before.jpg) · [Phone](../../v2/astra/photos/foundry/counter-2-before-phone.jpg) | [Lunch rush](../../v2/astra/photos/foundry/counter-2-after.jpg) · [Phone](../../v2/astra/photos/foundry/counter-2-after-phone.jpg) |
 
 **Use** the Willow steamer lid and buns, Watergate bowl and three hanging chili bunches at the noodle counter. The previous empty blue-striped bowl looked unfinished from the street. The lower bamboo tiers now take their diameter and bands from the open basket above. At the tea house, use a pair of Mist Leaf tins and the Black Lotus tray. The maker's label, open handle and two filled cups read at player height.
 
@@ -110,11 +126,11 @@ Skip the matching near versions. The aisle loses the extra small detail and bene
 
 | Before | After |
 | --- | --- |
-| [Fei’s work space](photos/foundry/steps-before.jpg) · [Phone](photos/foundry/steps-before-phone.jpg) | [Stool beneath the drawers](photos/foundry/steps-after.jpg) · [Phone](photos/foundry/steps-after-phone.jpg) |
-| [Upper landing](photos/foundry/steps-1-before.jpg) · [Phone](photos/foundry/steps-1-before-phone.jpg) | [Roadside shrine](photos/foundry/steps-1-after.jpg) · [Phone](photos/foundry/steps-1-after-phone.jpg) |
-| [Barber’s neighbour](photos/foundry/steps-2-before.jpg) · [Phone](photos/foundry/steps-2-before-phone.jpg) | [Suspended flowers](photos/foundry/steps-2-after.jpg) · [Phone](photos/foundry/steps-2-after-phone.jpg) |
-| [Waterworks](photos/foundry/steps-3-before.jpg) · [Phone](photos/foundry/steps-3-before-phone.jpg) | [Drain](photos/foundry/steps-3-after.jpg) · [Phone](photos/foundry/steps-3-after-phone.jpg) |
-| [South column](photos/foundry/steps-4-before.jpg) · [Phone](photos/foundry/steps-4-before-phone.jpg) | [Bronze outlet](photos/foundry/steps-4-after.jpg) · [Phone](photos/foundry/steps-4-after-phone.jpg) |
+| [Fei’s work space](../../v2/astra/photos/foundry/steps-before.jpg) · [Phone](../../v2/astra/photos/foundry/steps-before-phone.jpg) | [Stool beneath the drawers](../../v2/astra/photos/foundry/steps-after.jpg) · [Phone](../../v2/astra/photos/foundry/steps-after-phone.jpg) |
+| [Upper landing](../../v2/astra/photos/foundry/steps-1-before.jpg) · [Phone](../../v2/astra/photos/foundry/steps-1-before-phone.jpg) | [Roadside shrine](../../v2/astra/photos/foundry/steps-1-after.jpg) · [Phone](../../v2/astra/photos/foundry/steps-1-after-phone.jpg) |
+| [Barber’s neighbour](../../v2/astra/photos/foundry/steps-2-before.jpg) · [Phone](../../v2/astra/photos/foundry/steps-2-before-phone.jpg) | [Suspended flowers](../../v2/astra/photos/foundry/steps-2-after.jpg) · [Phone](../../v2/astra/photos/foundry/steps-2-after-phone.jpg) |
+| [Waterworks](../../v2/astra/photos/foundry/steps-3-before.jpg) · [Phone](../../v2/astra/photos/foundry/steps-3-before-phone.jpg) | [Drain](../../v2/astra/photos/foundry/steps-3-after.jpg) · [Phone](../../v2/astra/photos/foundry/steps-3-after-phone.jpg) |
+| [South column](../../v2/astra/photos/foundry/steps-4-before.jpg) · [Phone](../../v2/astra/photos/foundry/steps-4-before-phone.jpg) | [Bronze outlet](../../v2/astra/photos/foundry/steps-4-after.jpg) · [Phone](../../v2/astra/photos/foundry/steps-4-after-phone.jpg) |
 
 **Use** the mid cobbler stool, step-side altar, hanging flowers and corner outlet. The apron faces the player without blocking Fei's turn. The shrine stands on a level slab beneath the warning notice. The first pass put the stool's shadow below the wet paving. Its feet now meet the 30 mm overlay. Four hooks take their height from the grade at each lintel. Lower sill plants now grow from the soil.
 
@@ -126,13 +142,13 @@ Skip the matching near versions. The aisle loses the extra small detail and bene
 
 | Before | After |
 | --- | --- |
-| [Repeated treatment bay](photos/foundry/pharmacy-before.jpg) · [Phone](photos/foundry/pharmacy-before-phone.jpg) | [Dispensary](photos/foundry/pharmacy-after.jpg) · [Phone](photos/foundry/pharmacy-after-phone.jpg) |
-| [Chair](photos/foundry/pharmacy-1-before.jpg) · [Phone](photos/foundry/pharmacy-1-before-phone.jpg) | [Waiting bench and trolley](photos/foundry/pharmacy-1-after.jpg) · [Phone](photos/foundry/pharmacy-1-after-phone.jpg) |
-| [Old shelf](photos/foundry/pharmacy-2-before.jpg) · [Phone](photos/foundry/pharmacy-2-before-phone.jpg) | [Prescription cartons](photos/foundry/pharmacy-2-after.jpg) · [Phone](photos/foundry/pharmacy-2-after-phone.jpg) |
+| [Repeated treatment bay](../../v2/astra/photos/foundry/pharmacy-before.jpg) · [Phone](../../v2/astra/photos/foundry/pharmacy-before-phone.jpg) | [Dispensary](../../v2/astra/photos/foundry/pharmacy-after.jpg) · [Phone](../../v2/astra/photos/foundry/pharmacy-after-phone.jpg) |
+| [Chair](../../v2/astra/photos/foundry/pharmacy-1-before.jpg) · [Phone](../../v2/astra/photos/foundry/pharmacy-1-before-phone.jpg) | [Waiting bench and trolley](../../v2/astra/photos/foundry/pharmacy-1-after.jpg) · [Phone](../../v2/astra/photos/foundry/pharmacy-1-after-phone.jpg) |
+| [Old shelf](../../v2/astra/photos/foundry/pharmacy-2-before.jpg) · [Phone](../../v2/astra/photos/foundry/pharmacy-2-before-phone.jpg) | [Prescription cartons](../../v2/astra/photos/foundry/pharmacy-2-after.jpg) · [Phone](../../v2/astra/photos/foundry/pharmacy-2-after-phone.jpg) |
 
 **Use** the patient queue bench, enamel trolley and paired medicine shelves in the fifth bay. A neon pharmacy sign used to lead to another empty dental chair. It now leads to a waiting area with laminated seats, sealed supplies, a tray and folded towels. The task lamp lights the right-hand side. Its power follows the blackout and the moving blind.
 
-**Keep** the occupied dental examination, the two fitted worktops and the active medicine cabinet in surgery. These three props stay behind the shop window. All four wheels stand on the raised shop floor. The window stays closed to traffic. [Blackout](photos/foundry/pharmacy-blind.jpg) and [missing art](photos/foundry/pharmacy-fallback.jpg) were both forced in phone layout. The blind closed and reopened. The registered lamp power went from 1.98 to zero and back to 1.98 in both tests.
+**Keep** the occupied dental examination, the two fitted worktops and the active medicine cabinet in surgery. These three props stay behind the shop window. All four wheels stand on the raised shop floor. The window stays closed to traffic. [Blackout](../../v2/astra/photos/foundry/pharmacy-blind.jpg) and [missing art](../../v2/astra/photos/foundry/pharmacy-fallback.jpg) were both forced in phone layout. The blind closed and reopened. The registered lamp power went from 1.98 to zero and back to 1.98 in both tests.
 
 **Cost and checks** · Three downloads total 110,172 bytes. In the trolley trial, [allowing simplification across hard edges](../../../tools/foundry/reduce.mjs) on ten materials brought 9,866 triangles down to 4,206. Printed material 6 stays strict. Compare the bottle label, drawer faces and wheel spokes if the artist changes the materials or their order. The [clearance test](../../../tests/render/foundry.test.ts) checks the assembled models against each other and the curtain.
 
@@ -142,10 +158,10 @@ On the way to the clock shop, look for the jade dragon above a bench. Its plinth
 
 | Earlier | In game |
 | --- | --- |
-| ![The flat wall and an angular planter at the tea bench](photos/foundry/court-before.jpg) | ![Tide Listener relief and the flowering jar at Clock Yard](photos/foundry/court-after.jpg) |
-| ![Bench legs and a faceted shrub in Lift Hall](photos/foundry/court-1-before.jpg) | ![Twin Carp castings and the egret jar with fruit](photos/foundry/court-1-after.jpg) |
-| ![The previous bowl on a plain rectangular altar](photos/foundry/court-2-before.jpg) | ![Twin River censer, offering chest and incense smoke](photos/foundry/court-2-after.jpg) |
-| Phone [Clock Yard](photos/foundry/court-before-phone.jpg) · [Lift Hall](photos/foundry/court-1-before-phone.jpg) · [offering](photos/foundry/court-2-before-phone.jpg) | Phone [Clock Yard](photos/foundry/court-after-phone.jpg) · [Lift Hall](photos/foundry/court-1-after-phone.jpg) · [offering](photos/foundry/court-2-after-phone.jpg) |
+| ![The flat wall and an angular planter at the tea bench](../../v2/astra/photos/foundry/court-before.jpg) | ![Tide Listener relief and the flowering jar at Clock Yard](../../v2/astra/photos/foundry/court-after.jpg) |
+| ![Bench legs and a faceted shrub in Lift Hall](../../v2/astra/photos/foundry/court-1-before.jpg) | ![Twin Carp castings and the egret jar with fruit](../../v2/astra/photos/foundry/court-1-after.jpg) |
+| ![The previous bowl on a plain rectangular altar](../../v2/astra/photos/foundry/court-2-before.jpg) | ![Twin River censer, offering chest and incense smoke](../../v2/astra/photos/foundry/court-2-after.jpg) |
+| Phone [Clock Yard](../../v2/astra/photos/foundry/court-before-phone.jpg) · [Lift Hall](../../v2/astra/photos/foundry/court-1-before-phone.jpg) · [offering](../../v2/astra/photos/foundry/court-2-before-phone.jpg) | Phone [Clock Yard](../../v2/astra/photos/foundry/court-after-phone.jpg) · [Lift Hall](../../v2/astra/photos/foundry/court-1-after-phone.jpg) · [offering](../../v2/astra/photos/foundry/court-2-after-phone.jpg) |
 
 Four briefs produce five close models. The jars share a source and have separate roots. They load independently, with the orientation of each painting set for its wall. We dimmed the white glaze after the first noon comparison and restored contact below the small feet. The bench anchor is 456 mm high. With the paving and scale adjustment its seat is within 2 mm of the original collision. The dragon stays away from the shrine entrance, couplets, crossing and hanging prayers. The smaller rooftop benches keep their original outline.
 
@@ -155,23 +171,23 @@ The five compressed files total 325,229 bytes. Each streams on approach with a l
 
 | Earlier | In play |
 | --- | --- |
-| ![Blank wall at the end of the shop](photos/foundry/runoff-before.jpg) | ![Zinc hood over the service wall and tin gutter on the last stripe](photos/foundry/runoff-after.jpg) |
-| ![Front of the awning beside the lantern](photos/foundry/runoff-1-before.jpg) | ![Strainer and brass collar above the paving joint](photos/foundry/runoff-1-after.jpg) |
-| ![The row of slabs leaving the shop](photos/foundry/runoff-2-before.jpg) | ![The pool and damp seam lead to a recessed drain](photos/foundry/runoff-2-after.jpg) |
-| ![Earlier low reverse view](photos/foundry/runoff-3-before.jpg) | ![A ripple breaks reflected light beside the cat](photos/foundry/runoff-3-after.jpg) |
-| Phone [wall](photos/foundry/runoff-before-phone.jpg) · [lip](photos/foundry/runoff-1-before-phone.jpg) · [slabs](photos/foundry/runoff-2-before-phone.jpg) · [low](photos/foundry/runoff-3-before-phone.jpg) | Phone [wall](photos/foundry/runoff-after-phone.jpg) · [lip](photos/foundry/runoff-1-after-phone.jpg) · [slabs](photos/foundry/runoff-2-after-phone.jpg) · [low](photos/foundry/runoff-3-after-phone.jpg) |
+| ![Blank wall at the end of the shop](../../v2/astra/photos/foundry/runoff-before.jpg) | ![Zinc hood over the service wall and tin gutter on the last stripe](../../v2/astra/photos/foundry/runoff-after.jpg) |
+| ![Front of the awning beside the lantern](../../v2/astra/photos/foundry/runoff-1-before.jpg) | ![Strainer and brass collar above the paving joint](../../v2/astra/photos/foundry/runoff-1-after.jpg) |
+| ![The row of slabs leaving the shop](../../v2/astra/photos/foundry/runoff-2-before.jpg) | ![The pool and damp seam lead to a recessed drain](../../v2/astra/photos/foundry/runoff-2-after.jpg) |
+| ![Earlier low reverse view](../../v2/astra/photos/foundry/runoff-3-before.jpg) | ![A ripple breaks reflected light beside the cat](../../v2/astra/photos/foundry/runoff-3-after.jpg) |
+| Phone [wall](../../v2/astra/photos/foundry/runoff-before-phone.jpg) · [lip](../../v2/astra/photos/foundry/runoff-1-before-phone.jpg) · [slabs](../../v2/astra/photos/foundry/runoff-2-before-phone.jpg) · [low](../../v2/astra/photos/foundry/runoff-3-before-phone.jpg) | Phone [wall](../../v2/astra/photos/foundry/runoff-after-phone.jpg) · [lip](../../v2/astra/photos/foundry/runoff-1-after-phone.jpg) · [slabs](../../v2/astra/photos/foundry/runoff-2-after-phone.jpg) · [low](../../v2/astra/photos/foundry/runoff-3-after-phone.jpg) |
 
 Three mid-distance models take 64,427 bytes on approach. The gutter comes from Throat’s Foot. Its strainer is 54 cm right of centre, exactly over the nozzle. Preserve that when updating the mesh. The alternative rooftop scupper’s tall back would run through the awning. The long Silver Rill grate looks like a step here. The small street drain sits 21 mm proud with a dark bed. The thin first attempt left paving visible between its slats. Lowering the cowl’s albedo lets the restaurant sign and lantern stay bright. The stove keeps its own hot hood inside.
 
-The [shower study](REALISM.md#the-noodle-shop-in-a-shower) compares wet and dry cameras. In the four phone views above the replacement added two or three draws. The widest separate view down the street reached 237 draws and 1,004,079 triangles, just over the phone triangle target. The subsequent [visibility check](PHONE-STARTUP.md#covered-road-after-the-first-step) brought a new capture at that camera to 833,186 with the same pixels. The cameras share a save, weather, position and lens. Cat and resident timing varies.
+The [shower study](2026-12-20-codex-covered-road-realism-PLAN.md#the-noodle-shop-in-a-shower) compares wet and dry cameras. In the four phone views above the replacement added two or three draws. The widest separate view down the street reached 237 draws and 1,004,079 triangles, just over the phone triangle target. The subsequent [visibility check](../../v2/astra/PHONE-STARTUP.md#covered-road-after-the-first-step) brought a new capture at that camera to 833,186 with the same pixels. The cameras share a save, weather, position and lens. Cat and resident timing varies.
 
 ## Covered Road · the repair shelf
 
 | Earlier | In play |
 | --- | --- |
-| ![Fuse panel near the entrance](photos/foundry/swallow-before.jpg) | ![An oscillating fan, tools and a ticket book by the side aisle](photos/foundry/swallow-after.jpg) |
-| ![The view across from the noodle shop](photos/foundry/swallow-1-before.jpg) | ![The new shelf leaves the repair bench clear](photos/foundry/swallow-1-after.jpg) |
-| Phone [tools](photos/foundry/swallow-before-phone.jpg) · [street](photos/foundry/swallow-1-before-phone.jpg) · [low](photos/foundry/swallow-2-before-phone.jpg) | Phone [tools](photos/foundry/swallow-after-phone.jpg) · [street](photos/foundry/swallow-1-after-phone.jpg) · [low](photos/foundry/swallow-2-after-phone.jpg) · [failed downloads](photos/foundry/swallow-fallback.jpg) |
+| ![Fuse panel near the entrance](../../v2/astra/photos/foundry/swallow-before.jpg) | ![An oscillating fan, tools and a ticket book by the side aisle](../../v2/astra/photos/foundry/swallow-after.jpg) |
+| ![The view across from the noodle shop](../../v2/astra/photos/foundry/swallow-1-before.jpg) | ![The new shelf leaves the repair bench clear](../../v2/astra/photos/foundry/swallow-1-after.jpg) |
+| Phone [tools](../../v2/astra/photos/foundry/swallow-before-phone.jpg) · [street](../../v2/astra/photos/foundry/swallow-1-before-phone.jpg) · [low](../../v2/astra/photos/foundry/swallow-2-before-phone.jpg) | Phone [tools](../../v2/astra/photos/foundry/swallow-after-phone.jpg) · [street](../../v2/astra/photos/foundry/swallow-1-after-phone.jpg) · [low](../../v2/astra/photos/foundry/swallow-2-after-phone.jpg) · [failed downloads](../../v2/astra/photos/foundry/swallow-fallback.jpg) |
 
 The Jade Swallow is the first moving model through this loader. Preserve the `Swallow_Slow_Sweep` take, pedestal, neck pivot and blade axle. The workshop fan has attractive orange blades but lacks both tracks. The taller rooftop model reaches into the tools. The ticket book marks the pickup side of the business, away from the circuit board in the operator’s hands. We tried the pegboard below the coiled leads and lost the spanners behind the drawers. The final position takes the place of a duplicate panel above the fan. The opposite fuse box remains.
 
@@ -183,15 +199,15 @@ For another articulated delivery, pin a named `loop` in the selection and use on
 
 | Before | After |
 | --- | --- |
-| ![Identical louvres along the passage](photos/foundry/kiln-before.jpg) | ![Forced draught and two inspection lamps](photos/foundry/kiln-after.jpg) |
-| ![Copper lines above the door](photos/foundry/kiln-1-before.jpg) | ![A bracket supports the short marked coupling](photos/foundry/kiln-1-after.jpg) |
-| [Passage](photos/foundry/kiln-2-before.jpg) · [Phone](photos/foundry/kiln-before-phone.jpg) | [Passage](photos/foundry/kiln-2-after.jpg) · [Phone](photos/foundry/kiln-after-phone.jpg) · [Downloads blocked](photos/foundry/kiln-fallback.jpg) |
+| ![Identical louvres along the passage](../../v2/astra/photos/foundry/kiln-before.jpg) | ![Forced draught and two inspection lamps](../../v2/astra/photos/foundry/kiln-after.jpg) |
+| ![Copper lines above the door](../../v2/astra/photos/foundry/kiln-1-before.jpg) | ![A bracket supports the short marked coupling](../../v2/astra/photos/foundry/kiln-1-after.jpg) |
+| [Passage](../../v2/astra/photos/foundry/kiln-2-before.jpg) · [Phone](../../v2/astra/photos/foundry/kiln-before-phone.jpg) | [Passage](../../v2/astra/photos/foundry/kiln-2-after.jpg) · [Phone](../../v2/astra/photos/foundry/kiln-after-phone.jpg) · [Downloads blocked](../../v2/astra/photos/foundry/kiln-fallback.jpg) |
 
 **Use** three pieces at one working bay. The condensate line needs a shelf at the level of the two feet, with its elbows behind the brass guards. The two inspection heads keep their original `Inspection_Aim` tracks. The upper light casts a warm pool on the post. Keep the lamp pair together here. Their cable and base plates barely clear the centre rail.
 
 The export for the industrial fan has a distinct impeller material in the same mesh as the housing. The bake gives that material one turn every 1.84 seconds on the measured shaft. It leaves the wire guard still. The off-centre blade tips stay inside the rim through the turn. Future versions should export the impeller as a child on that axis. The [geometry test](../../../tests/render/foundry.test.ts) checks both hinges, rotation, blade radius and clear passage for every sample.
 
-**Keep** the live Pipe Gate needle. Neither the three blank gauges from Pump Cathedral nor the three valve wheels from Three Crowns can take its place. The [bleed at the rim](REALISM.md#dragon-vein--the-pressure-line) follows the pressure the player actually changed.
+**Keep** the live Pipe Gate needle. Neither the three blank gauges from Pump Cathedral nor the three valve wheels from Three Crowns can take its place. The [bleed at the rim](2026-12-20-codex-covered-road-realism-PLAN.md#dragon-vein--the-pressure-line) follows the pressure the player actually changed.
 
 The three downloads total 152,893 bytes, requested only near this bay. In a matched landscape WebGL2 pass, looking up from the end of the return shelf cost 937,124 triangles in 186 calls before and 956,605 in 192 after. Turning on the spot toward the fan cost 593,441 in 147 before and 612,722 in 153 after. The earlier approach had fewer surrounding buildings in memory and undercounted this corner. Check it again after changing visibility or adding a second bank.
 
@@ -199,10 +215,10 @@ The three downloads total 152,893 bytes, requested only near this bay. In a matc
 
 | Before | After |
 | --- | --- |
-| ![Two blank bills under the lease](photos/foundry/print-before.jpg) | ![Mending, Terrace Music and Black Lotus](photos/foundry/print-after.jpg) |
-| ![Red tabs on a teal shutter](photos/foundry/print-1-before.jpg) | ![Spring tea, lanterns and the morning market](photos/foundry/print-1-after.jpg) |
-| ![The old slips on the mail wall](photos/foundry/print-2-before.jpg) | ![Community notices and the Nine Dragon Morning](photos/foundry/print-2-after.jpg) |
-| [Street](photos/foundry/print-3-before.jpg) · [Phone](photos/foundry/print-before-phone.jpg) | [Street](photos/foundry/print-3-after.jpg) · [Phone](photos/foundry/print-after-phone.jpg) · [Mail wall](photos/foundry/print-2-after-phone.jpg) |
+| ![Two blank bills under the lease](../../v2/astra/photos/foundry/print-before.jpg) | ![Mending, Terrace Music and Black Lotus](../../v2/astra/photos/foundry/print-after.jpg) |
+| ![Red tabs on a teal shutter](../../v2/astra/photos/foundry/print-1-before.jpg) | ![Spring tea, lanterns and the morning market](../../v2/astra/photos/foundry/print-1-after.jpg) |
+| ![The old slips on the mail wall](../../v2/astra/photos/foundry/print-2-before.jpg) | ![Community notices and the Nine Dragon Morning](../../v2/astra/photos/foundry/print-2-after.jpg) |
+| [Street](../../v2/astra/photos/foundry/print-3-before.jpg) · [Phone](../../v2/astra/photos/foundry/print-before-phone.jpg) | [Street](../../v2/astra/photos/foundry/print-3-after.jpg) · [Phone](../../v2/astra/photos/foundry/print-after-phone.jpg) · [Mail wall](../../v2/astra/photos/foundry/print-2-after-phone.jpg) |
 
 **Use** eight individual sheets from Wall Stories. The first three go with the tailor and the roof above. The other shutter advertises food and markets. The newspaper goes beside the residents’ board. In the first test the missing-person sign obscured it, and the simple paper showed through the curl. The [revised positions](../../../src/look/street-notices.ts) keep all eight clear of the signs and their own backings.
 

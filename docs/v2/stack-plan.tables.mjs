@@ -1,4 +1,4 @@
-// Fill the generated references in STACK-PLAN.md from the checker.
+// Fill the marked sections in the stack plan. Its progress rows are hand-written.
 // --check is read-only. Missing, duplicate, unused or oversized tables fail.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { CITY, LEAPS, LEGS, PLACES, POCKETS, ROOMS, SHOTS, VIEWS } from './stack-plan.data.mjs';
@@ -106,7 +106,7 @@ T.shots = Object.entries(Object.groupBy(SHOTS, ([s]) => s.split('/')[0])).map(([
 T.shotsum = wrap(SHOTS.filter((s) => s[4]).length + ' of the ' + SHOTS.length +
   ' art references carry a redraw note in the source. The flag records a change of composition. Visual approval requires a game capture.', false);
 
-const file = new URL('./STACK-PLAN.md', import.meta.url);
+const file = new URL('../plans/NINE-DRAGON-CITY-SAGA/2026-12-19-opus-stack-PLAN.md', import.meta.url);
 const before = readFileSync(file, 'utf8'), used = new Set();
 const output = before.replace(/<!-- table:([\w-]+) -->[\s\S]*?<!-- \/table -->/g, (_, key) => {
   if (!T[key]) throw new Error('Unknown table ' + key);
@@ -118,6 +118,6 @@ for (const key of Object.keys(T)) if (!used.has(key)) throw new Error('Missing t
 for (const [i, line] of output.split('\n').entries()) if (line.length > 80 && !line.startsWith('!['))
   throw new Error('Wide line ' + (i + 1) + ' at ' + line);
 if (process.argv.includes('--check')) {
-  if (output !== before) throw new Error('STACK-PLAN.md is stale');
+  if (output !== before) throw new Error(`${file.pathname} is stale`);
 } else writeFileSync(file, output);
 console.log(used.size + ' stack plan sections ' + (process.argv.includes('--check') ? 'current' : 'generated'));
