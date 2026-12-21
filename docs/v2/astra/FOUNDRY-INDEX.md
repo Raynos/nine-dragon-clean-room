@@ -1,10 +1,33 @@
 # Foundry review by location
 
-[Art f6e52449](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/) · [Visual comparisons](FOUNDRY.md) · [All packs](FOUNDRY-PACKS.csv) · [Exact selections](../../../v2/tools/foundry/selection.json)
+[Art f6e52449](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/) · [Visual comparisons](FOUNDRY.md) · [All targets](FOUNDRY-TARGETS.csv) · [All packs](FOUNDRY-PACKS.csv) · [Exact selections](../../../v2/tools/foundry/selection.json)
 
-The catalogue has 1,535 targets across 380 packs. Of 72 district signatures, 63 point to a pack with a pinned portable file. A portable pack can include many objects or a complete display. Inspect the root before placing anything.
+## What the handoff contains
 
-**Use** means an individual model is in the game. **Keep** preserves the current design. **Next** names a worthwhile in-game comparison. **Hold** identifies a specific obstacle. **Source** means there is no current portable model in the handoff. Only the illustrated comparisons document an in-game review.
+| Measure | Count |
+| --- | ---: |
+| Catalogue targets | 1,535 |
+| Indexed packs | 380 |
+| Packs with pinned portable files | 310 |
+| Packs with pinned portable GLBs | 306 |
+| GLB entries in pinned portable deliveries | 1,956 |
+| Estimated groups by pack and normalized basename | 1,024 |
+| Targets linked to packs with pinned portable files | 1,097 |
+| Targets linked to packs with pinned portable GLBs | 1,080 |
+| Targets linked to packs with source or other handoff only | 438 |
+| Targets with a recorded choice | 82 |
+| Targets marked Unreviewed | 1,453 |
+| Compact models selected for the game | 19 |
+
+The GLB count uses the handoff's pinned portable files, including each occurrence in a ZIP. It counts filenames, so previews, variants, bundled scenes and pinned overrides can each contribute entries. Grouping by pack and basename strips common distance and platform tags. Different objects can share a name, and related parts can have different names. A target's link only establishes availability for its whole kit. Inspect the specific object and its placement before use.
+
+The artist’s hourly report tracks production activity. The counts above cover one pinned handoff.
+
+## Levels 1–6 review
+
+Of 72 district signatures, 63 point to a pack with a pinned portable file.
+
+**Use** means an individual model is in the game. **Keep** preserves the current design. **Next** names a worthwhile in-game comparison. **Hold** identifies a specific obstacle. **Source** means there is no current portable model in the handoff. **Unreviewed** marks a target without a recorded choice. Only the illustrated comparisons document an in-game review.
 
 This pass places 10 signatures and 9 shared pieces in the game. It keeps the existing design for 23, nominates 13 for camera comparisons, holds 17 for specific changes and flags 9 for source review. The older chessboard, telephone and night desk have separate adaptations.
 
@@ -125,4 +148,4 @@ This pass places 10 signatures and 9 shared pieces in the game. It keeps the exi
 | [Tea set tray](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-black-lotus-first-sitting) | Use | The celadon pot and pair of cups make sense as a prepared order on the right of Auntie Seven. Keep her working set for the pour. |
 | [Mist leaf tea caddy](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-amber-steam-tea) | Use | Use two green labelled tins in place of the yellow box. Their labels face customers. Both clear the scale and the seller’s moving arm. |
 
-Update the [decision list](../../../v2/tools/foundry/decisions.json) and regenerate with `python3 v2/tools/foundry/review.py --write`. Run without arguments after fetching art to compare new versions.
+Update the [decision list](../../../v2/tools/foundry/decisions.json) and regenerate with `python3 v2/tools/foundry/review.py --write`. Run without arguments after fetching art to compare new versions and show previous choices. Use `--counts --from-ref <earlier-pin> --ref <later-pin>` to compare deliveries.

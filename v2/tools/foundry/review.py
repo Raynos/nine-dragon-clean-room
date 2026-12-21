@@ -4,16 +4,19 @@ from __future__ import annotations
 import argparse
 from collections import Counter, defaultdict
 from csv import writer
-from io import StringIO
+from io import BytesIO, StringIO
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+import re
 import subprocess
+from zipfile import BadZipFile, ZipFile
 
 HERE = Path(__file__).resolve().parent
 REPORT = HERE.parents[2] / "docs/v2/astra"
 ROOT = "art/nine-dragon-catalogue/"
 TREE = "https://github.com/Raynos/nine-dragon-clean-room/tree/"
 PORTABLE = {"portable_glb", "portable_bundle"}
+TIER = re.compile(r"(?:^|[._\s-])(?:lod[._\s-]?[0-3]|near|mid|low|hero|far|high|mobile|desktop)(?=$|[._\s-])")
 
 
 def git(*args):
@@ -22,6 +25,13 @@ def git(*args):
 
 def read(ref, path):
     return json.loads(git("show", ref + ":" + ROOT + path))
+
+
+def tree(ref, mode):
+    listing = git("ls-tree", "--full-tree", "-z", mode, ref + ":" + ROOT + "packs")
+    for row in filter(None, listing.split("\0")):
+        meta, path = row.split("\t", 1)
+        yield path, meta.split()[-1]
 
 
 def pack(asset):
@@ -39,17 +49,11 @@ class Snapshot:
         self.by_pack = defaultdict(list)
         for key, target in self.targets.items():
             self.by_pack[pack(target)].append(key)
-        self.trees = {}
-        for row in git("ls-tree", "--full-tree", "-d", self.ref + ":" + ROOT + "packs").splitlines():
-            meta, folder = row.split("\t", 1)
-            self.trees[folder] = meta.split()[-1]
+        self.trees = dict(tree(self.ref, "-d"))
         self.missing = set(self.by_pack) - set(self.packs)
         # A producer can publish a new folder before updating the index.
         # Compare actual blobs so those changes surface even between handoffs.
-        blobs = {}
-        for row in git("ls-tree", "--full-tree", "-r", self.ref + ":" + ROOT + "packs").splitlines():
-            meta, path = row.split("\t", 1)
-            blobs[ROOT + "packs/" + path] = meta.split()[-1]
+        blobs = {ROOT + "packs/" + path: blob for path, blob in tree(self.ref, "-r")}
         self.pins = {}
         self.stale = set()
         for slug, record in self.packs.items():
@@ -61,6 +65,79 @@ class Snapshot:
     def signatures(self):
         return [a for a in self.targets.values() if a["category"] == "District signature"
                 and set(a["districts"]).intersection(self.districts)]
+
+    def check_handoff(self):
+        incomplete = self.stale | self.missing | (self.trees.keys() ^ self.packs.keys())
+        if incomplete:
+            raise SystemExit(f"Incomplete handoff at {self.ref[:8]}: {', '.join(sorted(incomplete))}")
+
+
+def zip_glbs(raw):
+    with ZipFile(BytesIO(raw)) as archive:
+        for entry in archive.infolist():
+            if entry.is_dir():
+                continue
+            member = PurePosixPath(entry.filename)
+            if member.suffix.lower() == ".glb":
+                yield member
+            elif member.suffix.lower() == ".zip":
+                yield from zip_glbs(archive.read(entry))
+
+
+def portable_inventory(snapshot):
+    """Count each GLB occurrence, including identically named entries from different archives."""
+    snapshot.check_handoff()
+    inventory = {}
+    with subprocess.Popen(["git", "cat-file", "--batch"], cwd=HERE,
+                          stdin=subprocess.PIPE, stdout=subprocess.PIPE) as batch:
+        for slug, files in snapshot.pins.items():
+            members = []
+            for path, blob in files.items():
+                artifact = PurePosixPath(path)
+                if artifact.suffix.lower() == ".glb":
+                    members.append(artifact)
+                    continue
+                if artifact.suffix.lower() != ".zip":
+                    raise SystemExit(f"Unknown portable format: {path}")
+                batch.stdin.write(blob.encode("ascii") + b"\n")
+                batch.stdin.flush()
+                header = batch.stdout.readline().split()
+                if len(header) != 3 or header[:2] != [blob.encode("ascii"), b"blob"]:
+                    raise SystemExit(f"Cannot read pinned blob for {path}")
+                size = int(header[2])
+                raw = batch.stdout.read(size)
+                if len(raw) != size or batch.stdout.read(1) != b"\n":
+                    raise SystemExit(f"Incomplete pinned blob for {path}")
+                try:
+                    members.extend(zip_glbs(raw))
+                except BadZipFile as err:
+                    raise SystemExit(f"Invalid ZIP for {path}: {err}") from err
+            groups = {TIER.sub("", member.stem.lower()).strip("._- ") for member in members}
+            inventory[slug] = (len(members), len(groups))
+        batch.stdin.close()
+        if batch.wait() != 0:
+            raise SystemExit("Git could not read the pinned handoff")
+    return inventory
+
+
+def counts(snapshot, inventory):
+    portable_targets = sum(len(snapshot.by_pack.get(slug, ())) for slug, files in snapshot.pins.items() if files)
+    glb_targets = sum(len(snapshot.by_pack.get(slug, ())) for slug, (entries, _) in inventory.items() if entries)
+    return {
+        "Catalogue targets": len(snapshot.targets),
+        "Indexed packs": len(snapshot.packs),
+        "Packs with pinned portable files": sum(bool(files) for files in snapshot.pins.values()),
+        "Packs with pinned portable GLBs": sum(bool(entries) for entries, _ in inventory.values()),
+        "GLB entries in pinned portable deliveries": sum(entries for entries, _ in inventory.values()),
+        "Estimated groups by pack and normalized basename": sum(groups for _, groups in inventory.values()),
+        "Targets linked to packs with pinned portable files": portable_targets,
+        "Targets linked to packs with pinned portable GLBs": glb_targets,
+        "Targets linked to packs with source or other handoff only": len(snapshot.targets) - portable_targets,
+    }
+
+
+def decision(decisions, key):
+    return decisions.get(key, ("Unreviewed", ""))
 
 
 def changes(old, new, decisions):
@@ -80,7 +157,7 @@ def changes(old, new, decisions):
         else:
             continue
         count[kind] += 1
-        previous = " · ".join(decisions.get(key, ["Unreviewed"]))
+        previous = " · ".join(filter(None, decision(decisions, key)))
         print(f"{kind} | {key} | {a} -> {b} | {previous}")
     for slug in sorted((new.trees.keys() | old.trees.keys()) - new.by_pack.keys() - old.by_pack.keys()):
         if new.trees.get(slug) != old.trees.get(slug):
@@ -92,8 +169,7 @@ def changes(old, new, decisions):
 
 
 def documents(snapshot, decisions, selected):
-    if snapshot.stale or snapshot.missing:
-        raise SystemExit(f"Review pin has incomplete handoff data: {snapshot.stale | snapshot.missing}")
+    inventory = portable_inventory(snapshot)
     signature = snapshot.signatures()
     required = {a["id"] for a in signature}
     active = {s["target"] for s in selected.values()}
@@ -114,19 +190,35 @@ def documents(snapshot, decisions, selected):
         if k in required and (state == "Source") == bool(snapshot.pins[pack(snapshot.targets[k])]):
             raise SystemExit(f"Portable status changed for {k}")
 
+    totals = counts(snapshot, inventory)
     stats = Counter(decisions[a["id"]][0] for a in signature)
+    selection_names = defaultdict(list)
+    for name, spec in selected.items():
+        selection_names[spec["target"]].append(name)
     ref = snapshot.ref
     url = TREE + ref + "/" + ROOT
     rows = [
         "# Foundry review by location", "",
-        f"[Art {ref[:8]}]({url}) · [Visual comparisons](FOUNDRY.md) · [All packs](FOUNDRY-PACKS.csv) · "
+        f"[Art {ref[:8]}]({url}) · [Visual comparisons](FOUNDRY.md) · [All targets](FOUNDRY-TARGETS.csv) · [All packs](FOUNDRY-PACKS.csv) · "
         "[Exact selections](../../../v2/tools/foundry/selection.json)", "",
-        f"The catalogue has {len(snapshot.targets):,} targets across {len(snapshot.packs)} packs. "
-        f"Of {len(signature)} district signatures, {len(signature) - stats['Source']} point to a pack with a pinned portable file. "
-        "A portable pack can include many objects or a complete display. Inspect the root before placing anything.", "",
+        "## What the handoff contains", "",
+        "| Measure | Count |", "| --- | ---: |",
+        *[f"| {label} | {value:,} |" for label, value in totals.items()],
+        f"| Targets with a recorded choice | {len(decisions):,} |",
+        f"| Targets marked Unreviewed | {len(snapshot.targets) - len(decisions):,} |",
+        f"| Compact models selected for the game | {len(selected):,} |", "",
+        "The GLB count uses the handoff's pinned portable files, including each occurrence in a ZIP. "
+        "It counts filenames, so previews, variants, bundled scenes and pinned overrides can each contribute entries. "
+        "Grouping by pack and basename strips common distance and platform tags. "
+        "Different objects can share a name, and related parts can have different names. "
+        "A target's link only establishes availability for its whole kit. Inspect the specific object and its placement before use.", "",
+        "The artist’s hourly report tracks production activity. The counts above cover one pinned handoff.", "",
+        "## Levels 1–6 review", "",
+        f"Of {len(signature)} district signatures, {len(signature) - stats['Source']} point to a pack with a pinned portable file.", "",
         "**Use** means an individual model is in the game. **Keep** preserves the current design. "
         "**Next** names a worthwhile in-game comparison. **Hold** identifies a specific obstacle. "
-        "**Source** means there is no current portable model in the handoff. Only the illustrated comparisons document an in-game review.", "",
+        "**Source** means there is no current portable model in the handoff. **Unreviewed** marks a target without a recorded choice. "
+        "Only the illustrated comparisons document an in-game review.", "",
         f"This pass places {stats['Use']} signatures and {len(active-required)} shared pieces in the game. "
         f"It keeps the existing design for {stats['Keep']}, nominates {stats['Next']} for camera comparisons, "
         f"holds {stats['Hold']} for specific changes and flags {stats['Source']} for source review. "
@@ -141,14 +233,17 @@ def documents(snapshot, decisions, selected):
             rows.append(f"| [{a['name'].capitalize()}]({url}packs/{pack(a)}) | {state} | {why} |")
         rows.append("")
     rows.extend(["Update the [decision list](../../../v2/tools/foundry/decisions.json) and regenerate with "
-                 "`python3 v2/tools/foundry/review.py --write`. Run without arguments after fetching art to compare new versions.", ""])
+                 "`python3 v2/tools/foundry/review.py --write`. Run without arguments after fetching art to compare new versions "
+                 "and show previous choices. Use `--counts --from-ref <earlier-pin> --ref <later-pin>` to compare deliveries.", ""])
     out = StringIO()
     csv = writer(out, lineterminator="\n")
-    csv.writerow(["pack", "tree", "portable files", "signature targets", "selected models", "scope", "source"])
+    csv.writerow(["pack", "tree", "portable files", "GLB entries", "estimated GLB name groups", "catalogue targets",
+                  "signature targets", "selected models", "scope", "source"])
     for slug in sorted(snapshot.packs):
-        ids = set(snapshot.by_pack[slug])
-        present = [name for name, spec in selected.items() if spec["target"] in ids]
+        ids = set(snapshot.by_pack.get(slug, ()))
+        present = [name for key in sorted(ids) for name in selection_names.get(key, [])]
         review = [k for k in sorted(ids) if k in required]
+        entries, groups = inventory[slug]
         if present:
             scope = "selected pieces"
         elif review:
@@ -162,9 +257,20 @@ def documents(snapshot, decisions, selected):
             scope = "shared inventory"
         else:
             scope = "later district"
-        csv.writerow([slug, snapshot.trees[slug], len(snapshot.pins[slug]), " / ".join(review),
+        csv.writerow([slug, snapshot.trees[slug], len(snapshot.pins[slug]), entries, groups, len(ids), " / ".join(review),
                       " / ".join(present), scope, url + "packs/" + slug])
-    return {"FOUNDRY-INDEX.md": "\n".join(rows), "FOUNDRY-PACKS.csv": out.getvalue()}
+
+    targets = StringIO()
+    csv = writer(targets, lineterminator="\n")
+    csv.writerow(["target ID", "name", "category", "districts", "priority", "type", "pack", "delivery mode",
+                  "portable files in pack", "GLB entries in pack", "decision", "reason", "selected models", "source"])
+    for key, target in sorted(snapshot.targets.items()):
+        slug = pack(target)
+        state, why = decision(decisions, key)
+        csv.writerow([key, target["name"], target["category"], " / ".join(target["districts"]), target["priority"], target["type"],
+                      slug, snapshot.packs[slug]["deliveryMode"], len(snapshot.pins[slug]), inventory[slug][0],
+                      state, why, " / ".join(selection_names.get(key, [])), url + "packs/" + slug])
+    return {"FOUNDRY-INDEX.md": "\n".join(rows), "FOUNDRY-PACKS.csv": out.getvalue(), "FOUNDRY-TARGETS.csv": targets.getvalue()}
 
 
 def main():
@@ -174,7 +280,16 @@ def main():
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--write", action="store_true", help="regenerate reports for the reviewed pin only")
     modes.add_argument("--check", action="store_true", help="verify the reviewed pin, selections and reports")
+    modes.add_argument("--counts", action="store_true", help="count pinned portable deliveries for --ref and optionally --from-ref")
     args = parser.parse_args()
+    if args.counts:
+        refs = [args.from_ref, args.ref] if args.from_ref else [args.ref]
+        for ref in refs:
+            snapshot = Snapshot(ref)
+            print(f"Art {snapshot.ref[:8]}")
+            for label, value in counts(snapshot, portable_inventory(snapshot)).items():
+                print(f"{value:>6,}  {label}")
+        return
     ledger = json.loads((HERE / "decisions.json").read_text())
     if not args.write and not args.check:
         changes(Snapshot(args.from_ref or ledger["reviewed"]), Snapshot(args.ref), ledger["decisions"])
@@ -184,8 +299,8 @@ def main():
         path = REPORT / name
         if args.write:
             path.write_text(data, encoding="utf-8")
-        elif path.read_text(encoding="utf-8") != data:
-            raise SystemExit(f"Stale {name}")
+        elif not path.is_file() or path.read_text(encoding="utf-8") != data:
+            raise SystemExit(f"Stale or missing {name}. Regenerate with --write.")
         print(name, "OK")
 
 
