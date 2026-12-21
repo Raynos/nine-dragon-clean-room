@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T02:22:44.858687+00:00",
+  "updated": "2026-12-21T02:24:17.699678+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -7910,10 +7910,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-stockroom",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-reed-wharf-jute-sack-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-stockroom"
+      ]
     },
     {
       "id": "street-clutter.rolled-tarp",
@@ -7958,10 +7961,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-seating-and-rain",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-heron-folding-chair-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-seating-and-rain"
+      ]
     },
     {
       "id": "street-clutter.umbrella-stand",
@@ -27504,6 +27510,30 @@
   ],
   "packs": [
     {
+      "name": "Night Heron folding street chair V2",
+      "desc": "Literal woven seat with 90 open windows, bent frame and original café crest, exact original height/footprint and four feet. 20,252/7,580/2,602 tris, four draws; native matched lens.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-heron-folding-chair-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-night-heron-folding-chair-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-night-heron-folding-chair-v2-2.webp"
+      ]
+    },
+    {
+      "name": "Reed Wharf jute rice sack V2",
+      "desc": "Original stockroom floor socket, genuine gathered neck cavity, woven tangent normals, mill lot ticket, knot/tassels and darn. Near/mid/far 21,838/4,572/972 tris, one draw each. Native exact donor comparison.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-reed-wharf-jute-sack-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-reed-wharf-jute-sack-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-reed-wharf-jute-sack-v2-2.webp"
+      ]
+    },
+    {
       "name": "Cloud Finch 06 rail luggage rack V2",
       "desc": "Actual replacement module with two slatted timber racks, retained original advert/map panels. 54 clear slat gaps, twelve open cradles, 135 aisle clearance rays and 36 original panel depths. 11,036/3,988/928 tris, four draws including signs. Native original carriage view.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-finch-carriage-rack-v2",
@@ -27511,7 +27541,10 @@
       "metricMode": "revision",
       "actualGLBCount": 3,
       "preview": "previews/ultra-cloud-finch-carriage-rack-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-cloud-finch-carriage-rack-v2-review-2.webp",
+        "previews/ultra-cloud-finch-carriage-rack-v2-review-3.webp"
+      ]
     },
     {
       "name": "Swallow Quay public notice exchange V2",
@@ -27655,7 +27688,8 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-swiftcup-roof-turbine-v2-3.webp",
       "morePreviews": [
-        "previews/ultra-swiftcup-roof-turbine-v2-2.webp"
+        "previews/ultra-swiftcup-roof-turbine-v2-2.webp",
+        "previews/ultra-swiftcup-roof-turbine-v2-review-3.webp"
       ]
     },
     {
