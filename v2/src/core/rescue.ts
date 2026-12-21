@@ -15,7 +15,7 @@ const SAFE_LEAVE = 0.5;
 const AGAIN = 2;
 
 export class Rescue {
-  readonly watch = new StuckWatch();
+  readonly watch: StuckWatch;
   readonly trap = new TrapWatch();
   /** the last open, still ground the hero stood on and walked off */
   lastSafe: Vec | null = null;
@@ -27,7 +27,10 @@ export class Rescue {
   private jumps = 0;
 
   /** `respawn`: the checkpoint, when nothing better is known */
-  constructor(private hero: Mover, private respawn: () => Vec) { this.placed(); }
+  constructor(private hero: Mover, private respawn: () => Vec, bottom?: number) {
+    this.watch = new StuckWatch(bottom);
+    this.placed();
+  }
 
   /** the hero was put somewhere on purpose: what was safe belongs to the old place */
   placed(): void {

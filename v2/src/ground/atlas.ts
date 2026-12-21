@@ -43,6 +43,9 @@ export const FLOORS = SLICE.floors.map((s): Floor => ({
   ...s, y: [s.y[0] + SQUARE_Y, s.y[1] + SQUARE_Y],
   mark: s.mark && [s.mark[0], s.mark[1], s.mark[2] + SQUARE_Y, s.mark[3]],
 }));
+// A missed landing has left the slice once even the lowest paving is
+// overhead. The unbuilt lower city extends much farther down.
+export const STACK_FALL_Y = Math.min(...FLOORS.flatMap(f => f.y)) - 1.8;
 export const EDGES = SLICE.edges.map((e): Edge => ({ ...e, from: world(e.from), to: world(e.to), at: e.at && world(e.at) }));
 export const GRATES = SLICE.grates.map((e) => ({ ...e, at: world(e.at) }));
 export const GATES = SLICE.gates.map((g) => ({ ...g, at: world(g.at) }));

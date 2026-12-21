@@ -4,7 +4,7 @@ import { HAWK_DEN } from '../../src/chapter/hawk';
 import { HAN } from '../../src/chapter/market';
 import { SURGERY_DEN } from '../../src/chapter/surgery';
 import { G_WORLD } from '../../src/core/physics';
-import { KILL_Y } from '../../src/core/safe-ground';
+import { STACK_FALL_Y } from '../../src/ground/atlas';
 import type { Foe } from '../../src/foes/foe';
 import { Keeper, read, settleIn, write } from '../../src/game/save';
 import { testSave } from '../../src/game/state';
@@ -113,14 +113,16 @@ it('keeps the last floor when leaving during a fall and recovers the running gam
   expect(game.rescue.lastSafe).toBeTruthy();
   game.earn(17);
   // Start the fall just above the void so the real controller reaches its rescue trigger.
-  hero.teleport({ ...from, y: KILL_Y + .25 });
+  expect(STACK_FALL_Y).toBeGreaterThan(187);
+  expect(STACK_FALL_Y).toBeLessThan(190);
+  hero.teleport({ ...from, y: STACK_FALL_Y + .25 });
   const back = await restore(run, shelf());
   back.tick(18);
   expect(back.hero.grounded).toBe(true);
   expect(back.hero.pos.y).toBeCloseTo(from.y, 0);
   expect(back.game.save.progress.coins).toBe(17);
   expect(back.game.log.tracked()?.step).toBe(game.log.tracked()?.step);
-  for (let i = 0; i < 180 && !game.rescue.last; i++) run.tick();
+  for (let i = 0; i < 30 && !game.rescue.last; i++) run.tick();
   expect(game.rescue.last).toMatchObject({ kind: 'fallen', via: 'safe' });
   run.tick(12);
   expect(hero.grounded).toBe(true);

@@ -24,7 +24,7 @@ import { cellOf } from '../core/space';
 import { CityNav } from '../foes/city-nav';
 import { angDiff, Rng } from '../core/rng';
 import type { Nav } from '../foes/nav';
-import { DISTRICTS } from '../ground/atlas';
+import { DISTRICTS, STACK_FALL_Y } from '../ground/atlas';
 import { M } from '../metrics';
 import { QuestLog, type Facts, type QuestEvent } from '../quests/log';
 import { PEOPLE, type PersonId } from '../quests/people';
@@ -180,7 +180,7 @@ export class Game {
     this.log = new QuestLog(built(), this.save.quests, stack ? CAST : PEOPLE);
     this.camps = [{ ...this.save.spot, at: { ...this.save.spot.at } }];
     this.street = this.save.spot.on;
-    this.rescue = new Rescue(s.hero, () => this.camps[this.camps.length - 1].at);
+    this.rescue = new Rescue(s.hero, () => this.camps[this.camps.length - 1].at, stack ? STACK_FALL_Y : undefined);
     const { phys } = s.place, ready = (p: Vec): boolean => phys.hasCell(cellOf(p.x, p.y, p.z)) && phys.hasCell(cellOf(p.x, Math.max(0, p.y - 2), p.z));
     this.fight = new Fight({ place: s.place, hero: s.hero, nav: this.nav, level: this.progress.save.level, tier: this.tier(), stackKit: stack, seed: s.seed ?? 'city', ready, moved: () => this.moved() });
     if (stack) this.fight.fighter.restoreWeapons(this.save.weapons);

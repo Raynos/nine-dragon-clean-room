@@ -211,6 +211,7 @@ const STILL_M = 0.06;
  * Standing still on the ground, or pushing into a wall while grounded, is never stuck.
  */
 export class StuckWatch {
+  constructor(private readonly bottom = KILL_Y) {}
   private buriedT = 0;
   private stillT = 0;
   private outT = 0;
@@ -225,7 +226,7 @@ export class StuckWatch {
   update(dt: number, s: StuckSample): StuckKind | null {
     if (![s.x, s.y, s.z, s.vx, s.vy, s.vz].every(fin)) { this.reset(); return 'nan'; }
     if (s.exempt) { this.reset(); return null; }
-    if (s.y < KILL_Y) { this.reset(); return 'fallen'; }
+    if (s.y < this.bottom) { this.reset(); return 'fallen'; }
     // past the cube's walls (a little slack: the Courier may stand right at the edge), or above the sky
     if (Math.abs(s.x) > CUBE_HALF + 1.5 || Math.abs(s.z) > CUBE_HALF + 1.5 || s.y > TOP_Y) {
       this.outT += dt;
