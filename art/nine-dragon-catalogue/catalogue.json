@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T06:08:18.153227+00:00",
+  "updated": "2026-12-21T06:12:19.050558+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -12086,10 +12086,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/communal-kitchen",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-white-crane-double-sink-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/communal-kitchen"
+      ]
     },
     {
       "id": "communal-kitchen.warming-cabinet-with-transparent-door",
@@ -12163,10 +12166,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/communal-kitchen",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-wok-canopy-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/communal-kitchen"
+      ]
     },
     {
       "id": "traditional-roof.jade-hipped-tile-roof",
@@ -13264,10 +13270,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target; first pass, not approved final art",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/flower-vendor",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-frosted-september-bouquet-v2",
       "preview": null,
-      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes."
+      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/flower-vendor"
+      ]
     },
     {
       "id": "flower-vendor.lotus-offering-basket",
@@ -28229,6 +28238,51 @@
     }
   ],
   "packs": [
+    {
+      "name": "Blue Wok sloped exhaust canopy V2",
+      "desc": "Exact original 21 canopy components and original 21 cooker components unchanged; metric socket/extents. Twin genuine S-vane filter cassettes, rolled steel rim and radial folds; 12579/6609/3593 tris, 3 draws; 30 filter aperture/36 solid, 25 bore/24 annulus controls and zero cooker clashes each. Decorative art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-wok-canopy-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-blue-wok-canopy-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-blue-wok-canopy-v2-2.webp",
+        "previews/ultra-blue-wok-canopy-v2-3.webp"
+      ]
+    },
+    {
+      "name": "White Crane double-deep stainless sink V2",
+      "desc": "Exact original native sink, 1.238m span and .864m deck, preserve 151mm prep bench gap. Two removable pierced strainer baskets, real drain and faucet bores, actual exposed U-traps. 43948/27004/12864 tris, four draws; 120/108/96 aperture rays and 40/36/32 solids; 14+14 socket controls per tier. Inert art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-white-crane-double-sink-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-white-crane-double-sink-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-white-crane-double-sink-v2-2.webp",
+        "previews/ultra-white-crane-double-sink-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Frosted September florist chrysanthemum bouquet V2",
+      "desc": "Exact middle FV02 V1 pail bouquet selection, original mauve/purple palette and bounds. Five tilted crowns, four buds, 876 separately modeled ray surfaces, 225 open disc tubes, nine stem branches and 20 lobed leaves plus paper tally/wrap. 72054/20532/8706 tris; native clean and deterministic.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-frosted-september-bouquet-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-frosted-september-bouquet-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-frosted-september-bouquet-v2-2.webp",
+        "previews/ultra-frosted-september-bouquet-v2-3.webp"
+      ]
+    },
     {
       "name": "Willow Quay mounted illustrated editions V2",
       "desc": "Four distinct original 280×420mm wall props: cedar menu slats, quarter-fold native newspaper with 17.92mm curl, book-arcade poster and thread loops, botanical lily with four physical photo corners. Twelve deterministic native GLBs, original mounting positions and exact source comparisons, validator clean.",
