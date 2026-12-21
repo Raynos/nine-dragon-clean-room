@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T05:20:57.087662+00:00",
+  "updated": "2026-12-21T05:23:07.483846+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -13591,10 +13591,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target; first pass, not approved final art",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/entrance-modules",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-three-moons-jade-grille-v2",
       "preview": null,
-      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes."
+      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/entrance-modules"
+      ]
     },
     {
       "id": "entrance-modules.double-teak-storefront-door",
@@ -27953,6 +27956,19 @@
     }
   ],
   "packs": [
+    {
+      "name": "Three Moons Court jade security grille V2",
+      "desc": "Original 1.08×2.22m module, three exact hinge centers; triple pierced moons, forged leaf scrolls and bilingual kickplate. 94-degree opening with ≥862.76mm clear gap, 39 actual GLB swing samples, 48 open/48 solid and 30 hinge controls. 39492/23584/7150 triangles, two draws. Deterministic validator clean.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-three-moons-jade-grille-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-three-moons-jade-grille-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-three-moons-jade-grille-v2-2.webp",
+        "previews/ultra-three-moons-jade-grille-v2-3.webp"
+      ]
+    },
     {
       "name": "Kingfisher Loom exterior cable assembly V2",
       "desc": "Four original separated cable paths, 2.55m end spacing, fifteen independently stranded copper crowns near/mid; 92 center stations and 184 paired diameter checks each tier. 40746/22874/2994 triangles, deterministic native GLBs, validator clean. Inert decorative model.",
