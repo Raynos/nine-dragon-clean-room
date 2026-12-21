@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T05:03:54.635683+00:00",
+  "updated": "2026-12-21T05:08:31.580897+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -10088,10 +10088,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-utility-service-elevation",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-star-river-electrical-meter-cabinet-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-utility-service-elevation"
+      ]
     },
     {
       "id": "utilities-infrastructure.cable-rack",
@@ -10123,10 +10126,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-swallow-exchange-utilities",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-copper-swift-telephone-line-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-swallow-exchange-utilities"
+      ]
     },
     {
       "id": "utilities-infrastructure.utility-pole",
@@ -10139,10 +10145,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-swallow-exchange-utilities",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-finch-utility-pole-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-swallow-exchange-utilities"
+      ]
     },
     {
       "id": "utilities-infrastructure.power-cable-span",
@@ -10244,10 +10253,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-conduit-lane",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-ward-casing-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-conduit-lane"
+      ]
     },
     {
       "id": "utilities-infrastructure.pressure-dial-housing",
@@ -10276,10 +10288,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-conduit-lane",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-loom-insulation-sleeve-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-conduit-lane"
+      ]
     },
     {
       "id": "utilities-infrastructure.vented-utility-door",
@@ -10292,10 +10307,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-conduit-lane",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-lily-utility-door-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-conduit-lane"
+      ]
     },
     {
       "id": "utilities-infrastructure.floor-grate",
@@ -27884,6 +27902,84 @@
     }
   ],
   "packs": [
+    {
+      "name": "Pearl Loom hinged pipe insulation sleeve V2",
+      "desc": "860mm repeat, three independent toggles precede 49 degree hinge swing. 31048/13368/8452 triangles, five draws; sampled real exported triangle clearance for 128mm fixture 1.939/1.801/1.449mm, 96 axial probes and 64 solid controls each. Not functional engineering.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-loom-insulation-sleeve-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-pearl-loom-insulation-sleeve-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pearl-loom-insulation-sleeve-v2-2.webp",
+        "previews/ultra-pearl-loom-insulation-sleeve-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Rain Lily B/04 vented utility door V2",
+      "desc": "Original 1.009 × 2.0975m opening; independent moving leaf and 12 open louvers, 55 paired aperture and solid tests per tier. 23710/13582/6708 triangles; 11/11/10 draws; deterministic source.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-lily-utility-door-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-rain-lily-utility-door-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rain-lily-utility-door-v2-2.webp",
+        "previews/ultra-rain-lily-utility-door-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Cloud Finch utility pole V2",
+      "desc": "Exact line seats and 5.084m tip, 12 actual open panel tests; 35266/21682/13242 tris, all validators clean and byte-identical rebuild.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-finch-utility-pole-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-cloud-finch-utility-pole-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cloud-finch-utility-pole-v2-2.webp",
+        "previews/ultra-cloud-finch-utility-pole-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Copper Swift telephone line V2",
+      "desc": "Original 9.6m span, 690mm sag; 35 native samples per LOD, pierced sign and separate attachment ring; 14282/8482/3000 triangles, three draws. Original poles shown unchanged.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-copper-swift-telephone-line-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-copper-swift-telephone-line-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-copper-swift-telephone-line-v2-2.webp",
+        "previews/ultra-copper-swift-telephone-line-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Kingfisher ward water shutoff valve casing V2",
+      "desc": "Original envelope, 93.6 degree door motion, 73 samples per tier, 36 paired portal rays and 36 louver controls; 12572/7888/4492 triangles, 3 draws. Original host sleeve offset 300mm in both matched views; decorative artwork only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-ward-casing-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-kingfisher-ward-casing-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-kingfisher-ward-casing-v2-2.webp",
+        "previews/ultra-kingfisher-ward-casing-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Star River electrical meter cabinet V2",
+      "desc": "Exact original housing, physical numeral wheels and porcelain dials behind glass; 11849/7467/5013 triangles, 13 draws, 12 open/12 solid probes, five native imports and validator clean.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-star-river-electrical-meter-cabinet-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-star-river-electrical-meter-cabinet-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-star-river-electrical-meter-cabinet-v2-2.webp",
+        "previews/ultra-star-river-electrical-meter-cabinet-v2-3.webp"
+      ]
+    },
     {
       "name": "Reed Key Ward 14 pipe clamp V2",
       "desc": "Original bare 116mm bore, both ±22mm axial sockets and original anchors retained. Separate optional seam-keyed reducer fits actual 104mm PVC including raised molding seam, 452 verified radius probes/tier and .368–2.071mm radial gap. Clamp 22484/13354/7972 triangles plus reducer 4724/3252/2228 triangles; six real component exports across tiers. Decorative art only.",
