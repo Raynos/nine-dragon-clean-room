@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T08:57:39.091129+00:00",
+  "updated": "2026-12-21T09:00:07.812383+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -28125,10 +28125,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-steam-tea",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-mist-leaf-caddy-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-steam-tea"
+      ]
     },
     {
       "id": "ultra-amber-steam-tea.locust-slotted-tea-board",
@@ -28145,10 +28148,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-steam-tea",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-field-cricket-tea-board-v3.1",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-steam-tea"
+      ]
     },
     {
       "id": "ultra-amber-steam-tea.arc-grip-copper-kettle",
@@ -28211,10 +28217,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-steam-tea",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-river-koi-counter-towel-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-steam-tea"
+      ]
     },
     {
       "id": "ultra-city-weather-decals.sill-runoff",
@@ -28901,6 +28910,51 @@
     }
   ],
   "packs": [
+    {
+      "name": "River Koi • folded counter linen",
+      "desc": "Original hanging towel with actual folded panels separated 10.8–14.7mm, brass ring clearance 0.56–0.59mm, original wall seat/bounds, physical hem and original jacquard. Three tiers; static art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-river-koi-counter-towel-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-river-koi-counter-towel-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-river-koi-counter-towel-v2-2.webp",
+        "previews/ultra-river-koi-counter-towel-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Kingfisher Kiln • mist-leaf caddy",
+      "desc": "Real 195.6mm open chamber and movable lid replacing original solid top, fine original painted kingfisher tea hillside, raised shoulder/lid leaves and verified stopper clearance. Original all-tier bounds and foot.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-mist-leaf-caddy-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-kingfisher-mist-leaf-caddy-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-kingfisher-mist-leaf-caddy-v2-2.webp",
+        "previews/ultra-kingfisher-mist-leaf-caddy-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Field Cricket • removable tea grate",
+      "desc": "17 actual slats and 80 open drainage rays, removable grate lifts 45mm clear, 4 turned pins with actual drilled sockets; native 97 clear motion poses per tier. Corrected visible maker plaque and exact donor heights.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-field-cricket-tea-board-v3.1",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-field-cricket-tea-board-v3.1-1.webp",
+      "morePreviews": [
+        "previews/ultra-field-cricket-tea-board-v3.1-2.webp",
+        "previews/ultra-field-cricket-tea-board-v3.1-3.webp"
+      ]
+    },
     {
       "name": "Jade Pearl Temple • sacred architecture",
       "desc": "Five original Temple Street assets refined with physical beam fret, medallions, glazed tile-end and ceramic relief details; new embedded normal maps and explicit tangent spaces; identical near/mid placement, new far tiers within 8.1mm. 15 reproducible GLB files and all native import aperture/control tests. Studio proof not installed gameplay.",
