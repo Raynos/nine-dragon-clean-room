@@ -195,6 +195,23 @@ The export for the industrial fan has a distinct impeller material in the same m
 
 The three downloads total 152,893 bytes, requested only near this bay. In a matched landscape WebGL2 pass, looking up from the end of the return shelf cost 937,124 triangles in 186 calls before and 956,605 in 192 after. Turning on the spot toward the fan cost 593,441 in 147 before and 612,722 in 153 after. The earlier approach had fewer surrounding buildings in memory and undercounted this corner. Check it again after changing visibility or adding a second bank.
 
+## Covered Road · what’s on tonight
+
+| Before | After |
+| --- | --- |
+| ![Two blank bills under the lease](photos/foundry/print-before.jpg) | ![Mending, Terrace Music and Black Lotus](photos/foundry/print-after.jpg) |
+| ![Red tabs on a teal shutter](photos/foundry/print-1-before.jpg) | ![Spring tea, lanterns and the morning market](photos/foundry/print-1-after.jpg) |
+| ![The old slips on the mail wall](photos/foundry/print-2-before.jpg) | ![Community notices and the Nine Dragon Morning](photos/foundry/print-2-after.jpg) |
+| [Street](photos/foundry/print-3-before.jpg) · [Phone](photos/foundry/print-before-phone.jpg) | [Street](photos/foundry/print-3-after.jpg) · [Phone](photos/foundry/print-after-phone.jpg) · [Mail wall](photos/foundry/print-2-after-phone.jpg) |
+
+**Use** eight individual sheets from Wall Stories. The first three go with the tailor and the roof above. The other shutter advertises food and markets. The newspaper goes beside the residents’ board. In the first test the missing-person sign obscured it, and the simple paper showed through the curl. The [revised positions](../../../v2/src/look/street-notices.ts) keep all eight clear of the signs and their own backings.
+
+Each file keeps its printed artwork, tacks and uneven surface. Six get a rolled lower corner with the ink following the arc. The masks clip less than 0.3% of each source print. We keep those edge nicks as dark ink on opaque stock. Check the lettering at shoulder height before accepting another finish. Tiny type should stay out of the quest instructions.
+
+**Keep** the purchase menu and property clues in the game. The price list and dated claim ticket from the same pack could promise interactions the wall cannot provide. The separate six-flyer sheet has a much larger cutout mask, with scheduled events and services. It needs a matching venue.
+
+Together the eight files cost 115,665 bytes. Each close sheet uses 180 triangles. Requests start within 7.5 m in the phone layout and 10.4 m on desktop, after the opening. At a distance the original street draw supplies the coloured backing and header. The [clearance test](../../../v2/tests/render/foundry.test.ts) uses the decoded vertices, scale and measured depth of each curl.
+
 ## Updating an accepted prop
 
 1. Fetch `origin/art` and record its full commit. Compare the new asset, its variants, its placement contract and our previous reason for keeping or declining it.

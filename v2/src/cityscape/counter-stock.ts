@@ -4,9 +4,18 @@ import * as T from 'three/webgpu';
 import type { Vec } from '../core/hook';
 import { SQUARE_Y } from '../ground/atlas';
 import { Geo } from '../look/geo';
-import { COVERED_ROAD } from '../look/street-plan';
+import { COVERED_ROAD, STREET } from '../look/street-plan';
 import { attribute } from '../look/tsl';
 import { Prop, type Site } from './foundry';
+import { NOTICES } from '../look/street-notices';
+import operaPrint from './foundry/print-opera.ndp?url&no-inline';
+import roofPrint from './foundry/print-roof.ndp?url&no-inline';
+import meiPrint from './foundry/print-mei.ndp?url&no-inline';
+import nightPrint from './foundry/print-night.ndp?url&no-inline';
+import dawnPrint from './foundry/print-dawn.ndp?url&no-inline';
+import paperPrint from './foundry/print-paper.ndp?url&no-inline';
+import boardPrint from './foundry/print-board.ndp?url&no-inline';
+import teaPrint from './foundry/print-tea.ndp?url&no-inline';
 import { repairShelf } from './repair-shelf';
 import { AwningDrain } from './awning-drain';
 import type { PavingWater } from '../look/runoff';
@@ -87,6 +96,12 @@ export class CounterStock {
         [tea.x-.79,tea.y,tea.z+.135,-.239,1.38]],reach,[jar.build(),paint]),
       new Prop(this.group,'Tea for two',service,[[tea.x+.608,tea.y,tea.z+.053,-.076,.996]],reach,[tray.build(),paint]),
     ];
+    const prints = {opera:operaPrint,roof:roofPrint,mei:meiPrint,night:nightPrint,
+      dawn:dawnPrint,paper:paperPrint,board:boardPrint,tea:teaPrint};
+    for (const [key,x,y,d,k] of NOTICES) {
+      const site: Site=[x,y,STREET.right-d,Math.PI,k];
+      this.props.push(new Prop(this.group,'Notice • '+key,prints[key],[site],phone?5.1:8,undefined,2.4));
+    }
     this.props.push(...repairShelf(this.group,paint,ties,phone));
     this.drain = new AwningDrain(this.group,paint,ties,this.props,reach);
     this.group.add(new T.Mesh(ties.build(),paint),shade());

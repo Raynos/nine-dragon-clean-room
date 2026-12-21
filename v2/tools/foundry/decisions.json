@@ -372,6 +372,58 @@
     "pump-cathedral.pressure-gauge-bank": [
       "Keep",
       "The existing brass needle follows pressure and the coloured bands at Pipe Gate. Three little unconnected gauges would obscure that feedback. Revisit this panel at a smaller powered control desk."
+    ],
+    "ultra-wall-stories.black-lotus-theatre-poster": [
+      "Use",
+      "Put the Black Lotus theatre mask on the repair shutter. The curl follows the lower outside corner. The lease sign remains fully visible."
+    ],
+    "ultra-wall-stories.terrace-music-poster": [
+      "Use",
+      "Pair the strings with the theatre mask. Music belongs near the stair that leads up to the tapes. Keep an air gap between the papers."
+    ],
+    "ultra-wall-stories.tailor-and-mending-poster": [
+      "Use",
+      "The scissors advertise the mending shop across the street. Use the narrow print by the shoe repair sign, clear of its border."
+    ],
+    "ultra-wall-stories.night-lantern-market-poster": [
+      "Use",
+      "Pair the lantern market with the morning trade on the teal shutter. Purple stays legible in reflected red light."
+    ],
+    "ultra-wall-stories.dawn-market-poster": [
+      "Use",
+      "Use the basket across from the market approach. Keep the top clear of the following shutter rib and its bottom clear of the lock."
+    ],
+    "ultra-wall-stories.spring-tea-fair-poster": [
+      "Use",
+      "The tea fair illustration makes sense on the same shutter as the two markets. No extra currency or order prompts."
+    ],
+    "ultra-wall-stories.community-board-notice": [
+      "Use",
+      "Use the community post beside the newspaper. Move both two slots left to leave the existing missing-person sign legible."
+    ],
+    "ultra-wall-stories.nine-dragon-morning-newspaper-poster": [
+      "Use",
+      "Keep this beside the notice on the mail wall. Its narrow ruled columns help the small sheet read as a newspaper."
+    ],
+    "ultra-wall-stories.tea-and-snacks-menu": [
+      "Keep",
+      "A list of numbered prices can be mistaken for a purchase option. Keep the existing shop menu and use the tea fair as street advertising."
+    ],
+    "ultra-wall-stories.lost-property-notice": [
+      "Hold",
+      "A dated claim ticket would compete with the playable lost property tags. Reserve it for a future board with the right clue."
+    ],
+    "street-clutter.flyer-decal-cluster": [
+      "Hold",
+      "The six prearranged ads carry specific times and services. They need a matching venue. Preserve the cuts in the larger atlas before using it."
+    ],
+    "street-clutter.public-notice-board": [
+      "Keep",
+      "The case projects into the clear lane near the shutter and duplicates the same ads. Let the existing walls do this job."
+    ],
+    "ghost-station.station-debris-pack": [
+      "Keep",
+      "The abandoned pile would put broken brick and timber across a busy flight. Use small grit only behind the post."
     ]
   }
 }

@@ -12,6 +12,7 @@ import { REPAIRS } from '../../src/cityscape/ward-dentist';
 import { propMotion, readMotion } from '../../src/cityscape/prop-motion';
 import { FITTINGS } from '../../src/cityscape/kiln';
 import { ROW } from '../../src/places/stack/heat-network';
+import { NOTICES } from '../../src/look/street-notices';
 import { SWALLOW, BOOK, BOARD } from '../../src/cityscape/repair-shelf';
 import { COVERED_ROAD, repairLedge } from '../../src/look/street-plan';
 import { Prop, unpackProp } from '../../src/cityscape/foundry';
@@ -218,4 +219,22 @@ it('keeps both inspection heads on their hinges and the impeller inside its cage
     geometry.dispose();
     base.material.dispose();
   }
+});
+
+it('pins every print outside its paper backing and clear of the two existing street signs', () => {
+  const prints = NOTICES.map(([key,x,y,d,k]) => {
+    const {geometry} = unpackProp(payload('print-'+key));
+    geometry.computeBoundingBox();
+    const box=geometry.boundingBox!;
+    const u=box.max.x*k;
+    const paper=key==='paper' || key==='board';
+    expect(d+k*box.min.z).toBeGreaterThan(paper ? .114 : .079);
+    expect(d+k*box.max.z).toBeLessThan(.17);
+    expect(x+u < -94.63 || x-u > -94.33).toBe(true);
+    if(paper) expect(x-u).toBeGreaterThan(-83.125);
+    const hull=new T.Box3(new T.Vector3(x-u,y,0),new T.Vector3(x+u,y+box.max.y*k,1));
+    geometry.dispose();
+    return hull;
+  });
+  for(let i=0;i<prints.length;i++) for(let j=0;j<i;j++) expect(prints[i].intersectsBox(prints[j])).toBe(false);
 });

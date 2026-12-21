@@ -5,6 +5,7 @@ import { Geo, NZ, NY, NX, PX, PY, S, V3, xform } from './geo';
 import type { Look } from './index';
 import type { KitChunk } from './kit';
 import { STREET } from './street-plan';
+import { NOTICES } from './street-notices';
 import { rng } from './rng';
 
 type Kind = 'meters' | 'mail' | 'hardware' | 'cakes' | 'cobbler' | 'rice' | 'incense';
@@ -87,12 +88,12 @@ function mail(g:Geo,w:number,paint:number,phone:boolean) {
     if(!phone) g.surf(S.bareMetal).hex(brass).cyl(.019,.019,.021,7,u+.125,v-.045,.095,'z');
   }
   g.hex(iron).surf(S.bareMetal).box(w,.067,.156,0,2.19,.078,NZ);
-  for(let j=0;j<(w>3?3:1);j++)bill(g,w*-.345+j*.258,1.71+(j%2)*.067,.106,j*.052-.071,phone);
+  if (w<4) for(let j=0;j<(w>3?3:1);j++) bill(g,w*-.345+j*.258,1.71+(j%2)*.067,.106,j*.052-.071,phone);
 }
 
 // A street-facing display, with the turnover shutter locked beside it.
 // The little brass padlock and the steel shoe on the ground are deliberate.
-function closed(g:Geo,w:number,paint:number,phone:boolean) {
+function closed(g:Geo,w:number,paint:number,phone:boolean,posted:boolean) {
   g.surf(S.corrugated).hex(paint).box(w,2.63,.032,0,1.32,.029,NZ);
   const n=phone?13:23;
   g.surf(S.bareMetal).hex(0x42372b);
@@ -102,6 +103,7 @@ function closed(g:Geo,w:number,paint:number,phone:boolean) {
   g.hex(0x736959).box(.098,.306,.04,0,.173,.116,NZ);
   g.hex(brass).surf(S.bareMetal).box(.126,.091,.044,0,.209,.143,NZ);
   if(!phone)g.hex(0x7e7560).tube([V3(-.039,.225,.143),V3(-.037,.301,.143),V3(.037,.301,.143),V3(.039,.225,.143)],.011,6);
+  if (posted) return;
   bill(g,-.15,.924,.081,-.083,phone);
   if(w>1.55)bill(g,.035,1.04,.086,.115,phone);
 }
@@ -171,6 +173,17 @@ export function streetCases(look:Pick<Look,'sign'|'tier'>,chunk:KitChunk,g:Geo,Y
       look.sign(chunk,id,xform(x+out*a,Y+y,z+out*depth,yaw),h,{depth:.021});
     };
     g.at(x,0,z,yaw);
+    // Small silhouettes keep the same colour and placement from the
+    // far stairs and under a slow connection. The print sits over them.
+    if (out<0) for(const [,px,py,,size,ink] of NOTICES) {
+      if(px<lo || px>hi) continue;
+      g.at(x-px,py,kind==='mail' ? .116 : .081);
+      g.surf(S.paper).hex(0x774937).rectZ(-.122*size,.016,.122*size,.408*size,-.004);
+      g.hex(bone).rectZ(-.116*size,.028,.116*size,.395*size,-.003);
+      g.hex(ink).rectZ(-.106*size,.307*size,.106*size,.392*size,-.002);
+      for(const k of [-1,0,1])g.hex(ink).rectZ(-.078*size,.152*size+k*.037,.065*size,.165*size+k*.037,-.002);
+      g.pop();
+    }
     // Keep the fascia under the stair landing, not in the flight above it.
     const top=kind==='cobbler'?3.137:3.42;
     g.surf(S.plaster).hex(0x736859).box(w,top-.125,.024,0,top/2,.014,NZ);
@@ -189,7 +202,7 @@ export function streetCases(look:Pick<Look,'sign'|'tier'>,chunk:KitChunk,g:Geo,Y
       if(shop){
         g.at(.69,0,0);display(g,width,kind==='cakes',phone);g.pop();
       }
-      g.at(-width/2,0,0);closed(g,w-width,paint,phone);g.pop();
+      g.at(-width/2,0,0);closed(g,w-width,paint,phone,kind==='cobbler'||kind==='rice');g.pop();
       g.hex(iron).surf(S.bareMetal).box(w,top-2.63,.082,0,(top+2.63)/2,.055,NZ);
       g.hex(paint).surf(S.paintedMetal).box(w-.13,top-2.749,.025,0,(top+2.63)/2,.105,NZ);
       for(const k of [-1,1])g.surf(S.bareMetal).hex(brass).box(w-.12,.021,.024,0,k*((top-2.63)/2-.064)+(top+2.63)/2,.126,flat);

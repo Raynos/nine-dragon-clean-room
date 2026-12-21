@@ -139,6 +139,19 @@ class Model:
                     points = points @ basis.T + matrix[:3, 3]
                     normals = normals @ np.linalg.inv(basis)
                     normals /= np.maximum(np.linalg.norm(normals, axis=1, keepdims=True), 1e-8)
+                    if "curl" in spec and material["name"].startswith("poster_"):
+                        # Roll just one bottom corner around a diagonal axis.
+                        # Arc length stays fixed, so the ink follows the paper.
+                        axis = np.array([.6 * np.sign(spec["curl"]), -.8])
+                        distance = points[:, :2] @ axis
+                        length = np.maximum(0, distance - distance.max() + abs(spec["curl"]))
+                        angle = length / .129
+                        sn, cs = np.sin(angle), np.cos(angle)
+                        points[:, :2] += np.outer(.129 * sn - length, axis)
+                        points[:, 2] += .129 * (1 - cs)
+                        plane = normals[:, :2] @ axis
+                        normals[:, :2] += np.outer(plane * (cs - 1) - normals[:, 2] * sn, axis)
+                        normals[:, 2] = plane * sn + normals[:, 2] * cs
                     if np.linalg.det(basis) < 0:
                         faces = faces[:, ::-1]
                     pbr = material["pbrMetallicRoughness"]

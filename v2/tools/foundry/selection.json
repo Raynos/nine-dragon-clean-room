@@ -517,5 +517,139 @@
       12
     ],
     "loop": "Inspection_Aim"
+  },
+  "print-opera": {
+    "ref": "f6e524498c3597d5884dc56838356439a6eb2f50",
+    "target": "ultra-wall-stories.black-lotus-theatre-poster",
+    "member": "packs/ultra-wall-stories/wall-stories-medium-assets.zip!lod1/opera-night.glb",
+    "sha256": "1be01466a392425b29f6e64e80f677560e2f88539fc4de30daed7f3f06a23b2d",
+    "width": 304,
+    "detail": 414,
+    "quality": 91,
+    "opaque": [
+      1
+    ],
+    "albedo": 0.76,
+    "rotateZ": {
+      "3": -5.2
+    },
+    "curl": 0.094
+  },
+  "print-roof": {
+    "ref": "f6e524498c3597d5884dc56838356439a6eb2f50",
+    "target": "ultra-wall-stories.terrace-music-poster",
+    "member": "packs/ultra-wall-stories/wall-stories-medium-assets.zip!lod1/terrace-music.glb",
+    "sha256": "124f5c44a13246141bf2e2fbf76d0afb9b845618bfcc8b949c56e99eb3a709fe",
+    "width": 304,
+    "detail": 414,
+    "quality": 91,
+    "opaque": [
+      1
+    ],
+    "albedo": 0.76,
+    "rotateZ": {
+      "3": 2.32
+    },
+    "curl": -0.068
+  },
+  "print-night": {
+    "ref": "f6e524498c3597d5884dc56838356439a6eb2f50",
+    "target": "ultra-wall-stories.night-lantern-market-poster",
+    "member": "packs/ultra-wall-stories/wall-stories-medium-assets.zip!lod1/night-lanterns.glb",
+    "sha256": "3c225591a22a58faf9418aa1f277b4e9572a11da2d942c03cf820c3b6e25ce2b",
+    "width": 304,
+    "detail": 414,
+    "quality": 91,
+    "opaque": [
+      1
+    ],
+    "albedo": 0.76,
+    "rotateZ": {
+      "3": -3.61
+    },
+    "curl": -0.101
+  },
+  "print-dawn": {
+    "ref": "f6e524498c3597d5884dc56838356439a6eb2f50",
+    "target": "ultra-wall-stories.dawn-market-poster",
+    "member": "packs/ultra-wall-stories/wall-stories-medium-assets.zip!lod1/morning-market.glb",
+    "sha256": "26317f9291485e04d90e99a4a17d50ba4eb675b6f5ec1a05ed0852870b05a908",
+    "width": 304,
+    "detail": 414,
+    "quality": 91,
+    "opaque": [
+      1
+    ],
+    "albedo": 0.76,
+    "rotateZ": {
+      "3": 3.8
+    },
+    "curl": 0.06
+  },
+  "print-board": {
+    "ref": "f6e524498c3597d5884dc56838356439a6eb2f50",
+    "target": "ultra-wall-stories.community-board-notice",
+    "member": "packs/ultra-wall-stories/wall-stories-medium-assets.zip!lod1/community-notice.glb",
+    "sha256": "b1e0b23fce7d59d90750f0b79e9cf25f40ca6a1e197fd4ffda558f5335d087f1",
+    "width": 304,
+    "detail": 414,
+    "quality": 91,
+    "opaque": [
+      0
+    ],
+    "albedo": 0.76,
+    "rotateZ": {
+      "3": -2.97
+    }
+  },
+  "print-paper": {
+    "ref": "f6e524498c3597d5884dc56838356439a6eb2f50",
+    "target": "ultra-wall-stories.nine-dragon-morning-newspaper-poster",
+    "member": "packs/ultra-wall-stories/wall-stories-medium-assets.zip!lod1/newspaper-front.glb",
+    "sha256": "b5e6e4d46126c00c6d5063022a3586279085ed7fbc4eeb646fa0cfd6f4fe0460",
+    "width": 304,
+    "detail": 414,
+    "quality": 91,
+    "opaque": [
+      1
+    ],
+    "albedo": 0.76,
+    "rotateZ": {
+      "3": 2.27
+    },
+    "curl": 0.065
+  },
+  "print-mei": {
+    "ref": "f6e524498c3597d5884dc56838356439a6eb2f50",
+    "target": "ultra-wall-stories.tailor-and-mending-poster",
+    "member": "packs/ultra-wall-stories/wall-stories-medium-assets.zip!lod1/tailor-sewing.glb",
+    "sha256": "8a27ab2e9aaa81197131deaa2825e79f59574fc8223f216d0ee591269f917aad",
+    "width": 304,
+    "detail": 414,
+    "quality": 91,
+    "opaque": [
+      1
+    ],
+    "albedo": 0.76,
+    "rotateZ": {
+      "3": -0.83
+    },
+    "curl": -0.073
+  },
+  "print-tea": {
+    "ref": "f6e524498c3597d5884dc56838356439a6eb2f50",
+    "target": "ultra-wall-stories.spring-tea-fair-poster",
+    "member": "packs/ultra-wall-stories/wall-stories-medium-assets.zip!lod1/tea-festival.glb",
+    "sha256": "d4ceadd90253e7ddc5e31f2ccd2fe1d5cf768d82270964c8ca5f99925bccae36",
+    "width": 304,
+    "detail": 414,
+    "quality": 91,
+    "opaque": [
+      1
+    ],
+    "albedo": 0.76,
+    "rotateZ": {
+      "3": 1.24
+    }
   }
 }

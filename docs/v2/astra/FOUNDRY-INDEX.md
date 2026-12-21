@@ -15,9 +15,9 @@
 | Targets linked to packs with pinned portable files | 1,097 |
 | Targets linked to packs with pinned portable GLBs | 1,080 |
 | Targets linked to packs with source or other handoff only | 438 |
-| Targets with a recorded choice | 93 |
-| Targets marked Unreviewed | 1,442 |
-| Compact models selected for the game | 33 |
+| Targets with a recorded choice | 106 |
+| Targets marked Unreviewed | 1,429 |
+| Compact models selected for the game | 41 |
 
 The GLB count uses the handoff's pinned portable files, including each occurrence in a ZIP. It counts filenames, so previews, variants, bundled scenes and pinned overrides can each contribute entries. Grouping by pack and basename strips common distance and platform tags. Different objects can share a name, and related parts can have different names. A target's link only establishes availability for its whole kit. Inspect the specific object and its placement before use.
 
@@ -29,7 +29,7 @@ Of 72 district signatures, 63 point to a pack with a pinned portable file.
 
 **Use** means an individual model is in the game. **Keep** preserves the current design. **Next** names a worthwhile in-game comparison. **Hold** identifies a specific obstacle. **Source** means there is no current portable model in the handoff. **Unreviewed** marks a target without a recorded choice. Only the illustrated comparisons document an in-game review.
 
-The 33 selected models cover 32 briefs, including 17 district signatures and 15 shared targets. One brief can supply several models, such as the egret and camellia planters. The following counts cover district signatures. The review keeps the existing design for 23, nominates 7 for camera comparisons, holds 16 for specific changes and flags 9 for source review. The older chessboard, telephone and night desk have separate adaptations.
+The 41 selected models cover 40 briefs, including 17 district signatures and 23 shared targets. One brief can supply several models, such as the egret and camellia planters. The following counts cover district signatures. The review keeps the existing design for 23, nominates 7 for camera comparisons, holds 16 for specific changes and flags 9 for source review. The older chessboard, telephone and night desk have separate adaptations.
 
 ## Dragon Gate Square
 
@@ -158,5 +158,18 @@ The 33 selected models cover 32 briefs, including 17 district signatures and 15 
 | [Table fan](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-cloudstep-roof-exchange) | Keep | At full scale the taller cage would intersect the tools. The Jade Swallow fits below them and includes both motion tracks. |
 | [Workshop fan](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-swallow-works) | Keep | The orange blades are clear but the workshop export lacks separate sweeping and spinning tracks. Prefer the Jade Swallow for a working appliance. |
 | [Pressure gauge bank](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-tide-registry) | Keep | The existing brass needle follows pressure and the coloured bands at Pipe Gate. Three little unconnected gauges would obscure that feedback. Revisit this panel at a smaller powered control desk. |
+| [Black lotus theatre poster](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-wall-stories) | Use | Put the Black Lotus theatre mask on the repair shutter. The curl follows the lower outside corner. The lease sign remains fully visible. |
+| [Terrace music poster](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-wall-stories) | Use | Pair the strings with the theatre mask. Music belongs near the stair that leads up to the tapes. Keep an air gap between the papers. |
+| [Tailor and mending poster](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-wall-stories) | Use | The scissors advertise the mending shop across the street. Use the narrow print by the shoe repair sign, clear of its border. |
+| [Night lantern market poster](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-wall-stories) | Use | Pair the lantern market with the morning trade on the teal shutter. Purple stays legible in reflected red light. |
+| [Dawn market poster](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-wall-stories) | Use | Use the basket across from the market approach. Keep the top clear of the following shutter rib and its bottom clear of the lock. |
+| [Spring tea fair poster](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-wall-stories) | Use | The tea fair illustration makes sense on the same shutter as the two markets. No extra currency or order prompts. |
+| [Community board notice](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-wall-stories) | Use | Use the community post beside the newspaper. Move both two slots left to leave the existing missing-person sign legible. |
+| [Nine dragon morning newspaper poster](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-wall-stories) | Use | Keep this beside the notice on the mail wall. Its narrow ruled columns help the small sheet read as a newspaper. |
+| [Tea and snacks menu](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-wall-stories) | Keep | A list of numbered prices can be mistaken for a purchase option. Keep the existing shop menu and use the tea fair as street advertising. |
+| [Lost property notice](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-wall-stories) | Hold | A dated claim ticket would compete with the playable lost property tags. Reserve it for a future board with the right clue. |
+| [Flyer decal cluster](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-ward-notes-lunch-counter) | Hold | The six prearranged ads carry specific times and services. They need a matching venue. Preserve the cuts in the larger atlas before using it. |
+| [Public notice board](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-ward-notes-lunch-counter) | Keep | The case projects into the clear lane near the shutter and duplicates the same ads. Let the existing walls do this job. |
+| [Station debris pack](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-fallow-signal) | Keep | The abandoned pile would put broken brick and timber across a busy flight. Use small grit only behind the post. |
 
 Update the [decision list](../../../v2/tools/foundry/decisions.json) and regenerate with `python3 v2/tools/foundry/review.py --write`. Run without arguments after fetching art to compare new versions and show previous choices. Use `--counts --from-ref <earlier-pin> --ref <later-pin>` to compare deliveries.
