@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T07:43:11.790817+00:00",
+  "updated": "2026-12-21T07:45:07.422720+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -21825,10 +21825,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-threshold-hardware",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lotus-ferry-loop-pull-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-threshold-hardware"
+      ]
     },
     {
       "id": "ultra-threshold-hardware.lion-mask-knocker",
@@ -25944,10 +25947,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-stair-books",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moss-ray-reading-easel-v3",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-stair-books"
+      ]
     },
     {
       "id": "ultra-night-stair-books.mist-ridge-brass-bookends",
@@ -26004,10 +26010,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-stair-books",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-reedbank-shale-brush-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-stair-books"
+      ]
     },
     {
       "id": "ultra-night-stair-books.upper-stair-evening-bundle",
@@ -28244,10 +28253,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-abacus-pawn",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-jade-pawn-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-abacus-pawn"
+      ]
     },
     {
       "id": "ultra-jade-abacus-pawn.kingfisher-ring-tray",
@@ -28264,10 +28276,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-abacus-pawn",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-jade-pawn-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-abacus-pawn"
+      ]
     },
     {
       "id": "ultra-jade-abacus-pawn.reed-beam-desk-balance",
@@ -28284,10 +28299,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-abacus-pawn",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-jade-pawn-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-abacus-pawn"
+      ]
     },
     {
       "id": "ultra-jade-abacus-pawn.peony-lacquer-caskets",
@@ -28304,10 +28322,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-abacus-pawn",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-jade-pawn-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-abacus-pawn"
+      ]
     },
     {
       "id": "ultra-jade-abacus-pawn.fanlight-wall-cabinet",
@@ -28324,10 +28345,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-abacus-pawn",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-jade-pawn-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-abacus-pawn"
+      ]
     },
     {
       "id": "ultra-silver-rill-canal.silver-rill-grate",
@@ -28562,6 +28586,69 @@
     }
   ],
   "packs": [
+    {
+      "name": "Reedbank • scholar inkstone and brush",
+      "desc": "Integral violet-shale grind slope and wet reservoir, actual tapered ribbon fibers and silk eye, independent brush lift. 9.34–9.48 mm dip, original near bounds and all lower-tier fit checked.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-reedbank-shale-brush-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-reedbank-shale-brush-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-reedbank-shale-brush-v2-2.webp",
+        "previews/ultra-reedbank-shale-brush-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Moss Ray • folding bamboo reading easel",
+      "desc": "Genuine fold geometry with separately fitted illustrated pocket atlas. 168 native motion samples clear, preserved original width and 36 sole probes; static mounted guide and optional animation clips.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moss-ray-reading-easel-v3",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-moss-ray-reading-easel-v3-1.webp",
+      "morePreviews": [
+        "previews/ultra-moss-ray-reading-easel-v3-2.webp",
+        "previews/ultra-moss-ray-reading-easel-v3-3.webp"
+      ]
+    },
+    {
+      "name": "Lotus Ferry • suspended seedpod pull",
+      "desc": "Native open sleeve, four individually shaped seeds and three deeply recessed cups. Ring sweep tested at 0, 15 and 35 degrees, no fixed-vs-ring triangle intersections; original near/mid external envelope.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lotus-ferry-loop-pull-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-lotus-ferry-loop-pull-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-lotus-ferry-loop-pull-v2-2.webp",
+        "previews/ultra-lotus-ferry-loop-pull-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Moon Jade • pawnbroker collection",
+      "desc": "Five original display and counter furnishings, raised brass detail, chased lacquer florals, real open rings and bowed glass, distinct low texture tiers. All 15 GLBs validated, exact predecessor envelopes, native optical and handle ray checks.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-jade-pawn-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 15,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-moon-jade-pawn-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-moon-jade-pawn-v2-2.webp",
+        "previews/ultra-moon-jade-pawn-v2-3.webp",
+        "previews/ultra-moon-jade-pawn-v2-4.webp",
+        "previews/ultra-moon-jade-pawn-v2-5.webp",
+        "previews/ultra-moon-jade-pawn-v2-6.webp"
+      ]
+    },
     {
       "name": "Rainwatch • guardian threshold",
       "desc": "Three original slabs and contacts preserved; sculpted stone mane curls, cut facial relief, mouth and rain-cloud apron. Native relief depth 40–41.5 mm and exact original extent.",
