@@ -109,6 +109,7 @@ export class Look {
     if (opts.byOpenness) this.day.field = this.lamps;
     this.ctx = { tier: this.tier, noise, lamps: this.lamps, day: this.day, time: this.time, wet: this.wet, isGL: this.isGL, salt: opts.salt, showers: opts.showers };
     this.atlas = new SignAtlas();
+    if (base.name === 'phone' && opts.byOpenness) this.atlas.releaseCanvasAfterUpload();
     this.ground = makeWetGround(this.ctx, opts.groundY ?? 0, opts.footprints);
     scene.add(this.ground.target);
     this.materials = {
