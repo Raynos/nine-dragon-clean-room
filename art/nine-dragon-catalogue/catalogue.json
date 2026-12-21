@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T08:52:51.642411+00:00",
+  "updated": "2026-12-21T08:55:19.381693+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -28173,10 +28173,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-steam-tea",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willowfold-steamer-bao-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-steam-tea"
+      ]
     },
     {
       "id": "ultra-amber-steam-tea.river-wave-counter-towel",
@@ -28884,6 +28887,21 @@
   ],
   "packs": [
     {
+      "name": "Willow Fold • steamer and bao",
+      "desc": "Four individually sculpted pleated bao, alternating real bamboo weave and liner contact within .04mm; removable 64-degree lid with 80mm lift, original bounds. 45 alternating crossings and 45 open rays per tier.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willowfold-steamer-bao-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-willowfold-steamer-bao-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-willowfold-steamer-bao-v2-2.webp",
+        "previews/ultra-willowfold-steamer-bao-v2-3.webp"
+      ]
+    },
+    {
       "name": "Kinglet Court • pavilion feeder",
       "desc": "240 individual roof tiles and 56 hip caps close, turned columns, cloud brackets, deeply recessed painted porcelain dish. Original bounds within .021mm, 36 open-bay rays and 12 solid post controls, 3 reproducible native tiers.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kinglet-court-pavilion-feeder-v2",
@@ -28925,7 +28943,8 @@
       "preview": "previews/ultra-moonwake-freight-v2-1.webp",
       "morePreviews": [
         "previews/ultra-moonwake-freight-v2-2.webp",
-        "previews/ultra-moonwake-freight-v2-3.webp"
+        "previews/ultra-moonwake-freight-v2-3.webp",
+        "previews/ultra-moonwake-freight-v2-assembly.webp"
       ]
     },
     {
@@ -29000,7 +29019,8 @@
       "preview": "previews/ultra-kingfisher-eave-sconce-v2-1.webp",
       "morePreviews": [
         "previews/ultra-kingfisher-eave-sconce-v2-2.webp",
-        "previews/ultra-kingfisher-eave-sconce-v2-3.webp"
+        "previews/ultra-kingfisher-eave-sconce-v2-3.webp",
+        "previews/ultra-kingfisher-eave-sconce-v2-assembly.webp"
       ]
     },
     {
@@ -29090,7 +29110,8 @@
       "preview": "previews/ultra-reed-printer-manual-v2-1.webp",
       "morePreviews": [
         "previews/ultra-reed-printer-manual-v2-2.webp",
-        "previews/ultra-reed-printer-manual-v2-3.webp"
+        "previews/ultra-reed-printer-manual-v2-3.webp",
+        "previews/ultra-reed-printer-manual-v2-assembly.webp"
       ]
     },
     {
