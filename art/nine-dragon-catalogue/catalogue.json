@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T04:09:40.974637+00:00",
+  "updated": "2026-12-21T04:11:17.067395+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -8784,10 +8784,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "audit related native kit; remaster or extend; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-cafe",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lotus-rain-strainer",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-cafe"
+      ]
     },
     {
       "id": "markets-food.steamer-stack",
@@ -8883,10 +8886,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-steam-alley-food",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-market-lacquer-flame-chili-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-steam-alley-food"
+      ]
     },
     {
       "id": "markets-food.carrot-crate",
@@ -9039,10 +9045,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-cafe",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-hare-tea-menu-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-cafe"
+      ]
     },
     {
       "id": "markets-food.cutting-board",
@@ -27686,6 +27695,45 @@
     }
   ],
   "packs": [
+    {
+      "name": "Lotus Rain tea strainer",
+      "desc": "Compatible new native mesh on previously linked target, not an original donor replacement. Woven filter fits original 72mm celadon cup, 27 aperture and 27 solid controls, all 13104 donor triangles retained, 0.033–0.247mm support gap and ≥2.54mm above tea. 34094/10904/3784 triangles, one draw.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lotus-rain-strainer",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-lotus-rain-strainer-1.webp",
+      "morePreviews": [
+        "previews/ultra-lotus-rain-strainer-2.webp",
+        "previews/ultra-lotus-rain-strainer-3.webp"
+      ]
+    },
+    {
+      "name": "Moon Hare tea menu stand V2",
+      "desc": "Original tea/brewing print fronts, modeled walnut crown, hinge sleeves and textile straps. Exact original footprint within 0.258mm, six triangles replaced with all 7204 adjacent triangles hash-identical. 5684/2196/1276 triangles, one draw; 8 native rays per tier.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-hare-tea-menu-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-moon-hare-tea-menu-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-moon-hare-tea-menu-v2-2.webp",
+        "previews/ultra-moon-hare-tea-menu-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Lacquer Flame cured chili bunch V2",
+      "desc": "Seventeen curled and differently textured peppers; split pepper exposes seeds, double-wound open hanger. Exact original hook and envelope, nine solid/open scans, ≥33mm free space. 22,694/9,596/3,258 triangles; one draw, three tested GLBs.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-market-lacquer-flame-chili-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-market-lacquer-flame-chili-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-market-lacquer-flame-chili-v2-2.webp",
+        "previews/ultra-market-lacquer-flame-chili-v2-3.webp"
+      ]
+    },
     {
       "name": "First Light carrot crate V2",
       "desc": "34 individually shaped roots, taper and foliage, original rack fit. 24,434/11,472/3,654 tris, two draws. 561 pair checks, 63 support samples and 30 handle rays clear each tier; static fit, no leaf physics.",
