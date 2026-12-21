@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T08:19:24.013371+00:00",
+  "updated": "2026-12-21T08:23:07.039860+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -21170,10 +21170,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-roof-trades",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-sparrow-cistern-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-roof-trades"
+      ]
     },
     {
       "id": "ultra-roof-trades.industrial-fan-housing",
@@ -23577,10 +23580,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-dispatch",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-iron-lantern-dispatch-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-dispatch"
+      ]
     },
     {
       "id": "ultra-through-tower-dispatch.dispatch-parcel-tie",
@@ -23596,10 +23602,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-dispatch",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-iron-lantern-dispatch-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-dispatch"
+      ]
     },
     {
       "id": "ultra-through-tower-dispatch.iron-scroll-station-bench",
@@ -23615,10 +23624,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-dispatch",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-iron-lantern-dispatch-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-dispatch"
+      ]
     },
     {
       "id": "ultra-through-tower-dispatch.northbound-timetable",
@@ -23634,10 +23646,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-dispatch",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-iron-lantern-dispatch-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-dispatch"
+      ]
     },
     {
       "id": "ultra-through-tower-dispatch.platform-six-enamel",
@@ -23653,10 +23668,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-dispatch",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-iron-lantern-dispatch-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-dispatch"
+      ]
     },
     {
       "id": "ultra-through-tower-dispatch.rail-post-canvas-sack",
@@ -23672,10 +23690,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-dispatch",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-iron-lantern-dispatch-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-dispatch"
+      ]
     },
     {
       "id": "ultra-skycourt-horticulture.cloud-pine-tray",
@@ -24152,10 +24173,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-vessels",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-heron-shoulder-jar-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-vessels"
+      ]
     },
     {
       "id": "ultra-rainworks-vessels.cross-sling-cedar-bucket",
@@ -24172,10 +24196,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-vessels",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sedge-ferry-cedar-bucket-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-vessels"
+      ]
     },
     {
       "id": "ultra-rainworks-vessels.egret-pour-basin",
@@ -24232,10 +24259,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-vessels",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-copper-leaf-rain-barrel-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-vessels"
+      ]
     },
     {
       "id": "ultra-pearl-court.fold-club-lantern-cradle",
@@ -28721,6 +28751,85 @@
     }
   ],
   "packs": [
+    {
+      "name": "Copper Leaf • oxide seam barrel",
+      "desc": "Actual 858 mm deep hollow barrel, 28 individually closed solids, four real openings threaded with separate D-rings, original 662×910 mm envelope and 17 exact contacts. Scenic object only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-copper-leaf-rain-barrel-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-copper-leaf-rain-barrel-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-copper-leaf-rain-barrel-v2-2.webp",
+        "previews/ultra-copper-leaf-rain-barrel-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Sedge Ferry • cedar sling bucket",
+      "desc": "Eighteen independent cedar staves, tongued floor, actual braided sling and bronze eye insert, 24 clear interior probes, original crossing contact and envelope retained.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sedge-ferry-cedar-bucket-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sedge-ferry-cedar-bucket-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sedge-ferry-cedar-bucket-v2-2.webp",
+        "previews/ultra-sedge-ferry-cedar-bucket-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Rain Sparrow • scenic rooftop cistern",
+      "desc": "Corrugated scenic cistern with removable crown, true native hollow shell and original meter-square fitting. Native opening/control rays and exact original footing; no functional water engineering.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-sparrow-cistern-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-rain-sparrow-cistern-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rain-sparrow-cistern-v2-2.webp",
+        "previews/ultra-rain-sparrow-cistern-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Cloud Heron Kiln • shoulder jar",
+      "desc": "Original slip-painted heron motifs, eighteen sculpted lappets, twin pulled handles, true open 777 mm deep vessel. Six clear handle and six solid controls across tiers, original placement within .004 mm.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-heron-shoulder-jar-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cloud-heron-shoulder-jar-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cloud-heron-shoulder-jar-v2-2.webp",
+        "previews/ultra-cloud-heron-shoulder-jar-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Iron Lantern • Through-Tower Dispatch",
+      "desc": "Six native station fixtures with real decorative 49 mm ticket recess, true slat gaps, seam stitches, cast brass hardware, retained original fictional graphics. 18 GLBs validated, original near/medium fits and far bounds normalized.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-iron-lantern-dispatch-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 18,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-iron-lantern-dispatch-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-iron-lantern-dispatch-v2-2.webp",
+        "previews/ultra-iron-lantern-dispatch-v2-3.webp",
+        "previews/ultra-iron-lantern-dispatch-v2-4.webp",
+        "previews/ultra-iron-lantern-dispatch-v2-5.webp",
+        "previews/ultra-iron-lantern-dispatch-v2-6.webp",
+        "previews/ultra-iron-lantern-dispatch-v2-7.webp"
+      ]
+    },
     {
       "name": "Three Rains • tiered rain pagoda",
       "desc": "Real open miniature galleries, independently liftable four-tenon glazed crown, actual fitted sleeves and unchanged original floor contacts, 141 native motion frames without tested collisions.",
