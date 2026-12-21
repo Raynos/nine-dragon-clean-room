@@ -1,6 +1,6 @@
 # The first 40 metres · A realism pass for Covered Road
 
-20 December 2026 · [Graphics Maxx](GRAPHICS-MAXX.md#the-first-40-metres) · [Levels 1–6](LEVELS-1-6.md) · **Built so far · towel and window light, Waterworks, temple offerings and Through-Tower Station**
+20 December 2026 · [Graphics Maxx](GRAPHICS-MAXX.md#the-first-40-metres) · [Levels 1–6](LEVELS-1-6.md) · **Built so far · towel and window light, noodle shop drainage, Waterworks, temple offerings and Through-Tower Station**
 
 **Make the player look up, choose a window and find the way there.** Start with the reflection of a red sign on a wet slab. A gust pulls the steam aside. Laundry lifts and a bridge comes into view. Shan points out the blue towel. Even if the player takes the stairs before he speaks, they can see the towel from the opposite landing and the same shop through the rail below. That connection is the point of the extra realism.
 
@@ -25,6 +25,17 @@ Shan points out which window to look for. From the rail, the big red sign hid th
 These are fixed in-game comparisons with a dry street setting, a desktop WebGPU view and a landscape WebGL2 phone layout. The [visibility check](../../../v2/tests/render/covered-road.test.ts) casts rays across the cloth from the two camera endpoints, the street and the rail. The [opening checks](../../../v2/tests/chapter/arrival.test.ts) cover both performances and three frame shapes.
 
 The art branch also supplies a fringed green heron towel. Keep that one for a different home. The blue-striped laundry is a spoken clue. Changing its identity to use a more intricate model would weaken the scene.
+
+## The noodle shop in a shower
+
+| After the shower | Rain falling |
+| --- | --- |
+| ![The seam beside Shan without new water](photos/foundry/showers-before.jpg) | ![The dark wet edge and the ring under the lip](photos/foundry/showers-after.jpg) |
+| [WebGL2 phone](photos/foundry/showers-before-phone.jpg) | [WebGL2 phone](photos/foundry/showers-after-phone.jpg) |
+
+Stand by the lantern and look down at the slab at the end of the awning. Water leaves the [strainer](FOUNDRY.md#covered-road--the-shop-in-a-shower), gathers under it and follows the joint for 1.43 m. The shop side stays drier. Looking back from the drain catches the shop reflection across the crest of a ring. If it stops raining, the drops stop and the wet patches already in the stone stay.
+
+The [paving](../../../v2/src/look/runoff.ts) takes the last planted toe from the courier animation. A step bends the existing reflection on that level for 0.49 seconds. A still foot does nothing. The [drip and crown](../../../v2/src/cityscape/awning-drain.ts) share one small draw in the rain and the impact clock drives the reflection. The [checks](../../../v2/tests/render/runoff.test.ts) cover the lip, flight, contact, pause, elevation and second landing. Chrome on WebGPU and the landscape WebGL2 phone layout each recorded seven contacts in a short crossing and a settled surface after stopping. The dry trace drew no droplets.
 
 ## Through-Tower Station · what moved behind you?
 
@@ -60,6 +71,6 @@ Start at [Shan’s opening mark](../../../v2/src/chapter/direction.ts) and follo
 
 Use the [existing review and performance rules](GRAPHICS-MAXX.md#review-loop). Record desktop WebGPU, phone portrait and landscape, then a sustained physical phone run. Watch first contact, first shower, a fight and the return trip. Compare frame intervals, draws, triangles and texture memory. Protect the 60/30 fps targets, the phone limits of 250 draws and one million triangles, and the 50 ms hitch check. Prefer the existing lamp pool, one shared mirror and fewer distant effects on phone. Keep face light, threat warnings and route cues.
 
-**Waterworks trial** · The [south post beside the return lever](FOUNDRY.md#eighteen-steps--follow-the-trolley-downhill) now feeds a drain. Look up from the moving ring to find the leak. A fixed-position highlight originally made the water read as a pale metal rod. The revised arc thins as it falls, lets the post show through and carries a moving glint into the grate. This is one local plumbing effect. Rain running along a paving seam on Covered Road and foot ripples are still separate work.
+**Waterworks trial** · The [south post beside the return lever](FOUNDRY.md#eighteen-steps--follow-the-trolley-downhill) now feeds a drain. Look up from the moving ring to find the leak. A fixed-position highlight originally made the water read as a pale metal rod. The revised arc thins as it falls, lets the post show through and carries a moving glint into the grate. This is one local plumbing effect. Covered Road now shares the ground reflection with the shop drainage and footsteps.
 
 Only spread a successful technique to a place with a reason for it. Test wet glass beside the West Market scale, runoff down Eighteen Steps, one task lamp on a Ward instrument tray and steam crossing the Vein’s brass gauge. Hold levels 7–20 for Jake’s playtest.

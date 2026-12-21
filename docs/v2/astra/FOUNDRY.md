@@ -151,6 +151,20 @@ Four briefs produce five close models. The jars share a source and have separate
 
 The five compressed files total 325,229 bytes. Each streams on approach with a local silhouette in reserve. In the fixed landscape WebGL2 phone views, Clock Yard drew 215 calls and 823k triangles, Lift Hall 143 and 312k, and the offering 127 and 335k. These counts describe individual views. See [placement](../../../v2/src/cityscape/court-furniture.ts) and [checks](../../../v2/tests/render/foundry.test.ts).
 
+## Covered Road · the shop in a shower
+
+| Earlier | In play |
+| --- | --- |
+| ![Blank wall at the end of the shop](photos/foundry/runoff-before.jpg) | ![Zinc hood over the service wall and tin gutter on the last stripe](photos/foundry/runoff-after.jpg) |
+| ![Front of the awning beside the lantern](photos/foundry/runoff-1-before.jpg) | ![Strainer and brass collar above the paving joint](photos/foundry/runoff-1-after.jpg) |
+| ![The row of slabs leaving the shop](photos/foundry/runoff-2-before.jpg) | ![The pool and damp seam lead to a recessed drain](photos/foundry/runoff-2-after.jpg) |
+| ![Earlier low reverse view](photos/foundry/runoff-3-before.jpg) | ![A ripple breaks reflected light beside the cat](photos/foundry/runoff-3-after.jpg) |
+| Phone [wall](photos/foundry/runoff-before-phone.jpg) · [lip](photos/foundry/runoff-1-before-phone.jpg) · [slabs](photos/foundry/runoff-2-before-phone.jpg) · [low](photos/foundry/runoff-3-before-phone.jpg) | Phone [wall](photos/foundry/runoff-after-phone.jpg) · [lip](photos/foundry/runoff-1-after-phone.jpg) · [slabs](photos/foundry/runoff-2-after-phone.jpg) · [low](photos/foundry/runoff-3-after-phone.jpg) |
+
+Three mid-distance models take 64,427 bytes on approach. The gutter comes from Throat’s Foot. Its strainer is 54 cm right of centre, exactly over the nozzle. Preserve that when updating the mesh. The alternative rooftop scupper’s tall back would run through the awning. The long Silver Rill grate looks like a step here. The small street drain sits 21 mm proud with a dark bed. The thin first attempt left paving visible between its slats. Lowering the cowl’s albedo lets the restaurant sign and lantern stay bright. The stove keeps its own hot hood inside.
+
+The [shower study](REALISM.md#the-noodle-shop-in-a-shower) compares wet and dry cameras. In the four phone views above the replacement added two or three draws. The widest separate view down the street reached 237 draws and 1,004,079 triangles, just over the phone triangle target. The cameras share a save, weather, position and lens. Cat and resident timing varies.
+
 ## Updating an accepted prop
 
 1. Fetch `origin/art` and record its full commit. Compare the new asset, its variants, its placement contract and our previous reason for keeping or declining it.

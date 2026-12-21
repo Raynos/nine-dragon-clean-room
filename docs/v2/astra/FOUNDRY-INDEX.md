@@ -15,9 +15,9 @@
 | Targets linked to packs with pinned portable files | 1,097 |
 | Targets linked to packs with pinned portable GLBs | 1,080 |
 | Targets linked to packs with source or other handoff only | 438 |
-| Targets with a recorded choice | 82 |
-| Targets marked Unreviewed | 1,453 |
-| Compact models selected for the game | 24 |
+| Targets with a recorded choice | 87 |
+| Targets marked Unreviewed | 1,448 |
+| Compact models selected for the game | 27 |
 
 The GLB count uses the handoff's pinned portable files, including each occurrence in a ZIP. It counts filenames, so previews, variants, bundled scenes and pinned overrides can each contribute entries. Grouping by pack and basename strips common distance and platform tags. Different objects can share a name, and related parts can have different names. A target's link only establishes availability for its whole kit. Inspect the specific object and its placement before use.
 
@@ -29,7 +29,7 @@ Of 72 district signatures, 63 point to a pack with a pinned portable file.
 
 **Use** means an individual model is in the game. **Keep** preserves the current design. **Next** names a worthwhile in-game comparison. **Hold** identifies a specific obstacle. **Source** means there is no current portable model in the handoff. **Unreviewed** marks a target without a recorded choice. Only the illustrated comparisons document an in-game review.
 
-This pass places 14 signatures and 9 shared pieces in the game. It keeps the existing design for 23, nominates 9 for camera comparisons, holds 17 for specific changes and flags 9 for source review. The older chessboard, telephone and night desk have separate adaptations.
+This pass places 14 signatures and 12 shared pieces in the game. It keeps the existing design for 23, nominates 9 for camera comparisons, holds 17 for specific changes and flags 9 for source review. The older chessboard, telephone and night desk have separate adaptations.
 
 ## Dragon Gate Square
 
@@ -147,5 +147,10 @@ This pass places 14 signatures and 9 shared pieces in the game. It keeps the exi
 | [Chili bunch](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-steam-alley-food) | Use | Three red bunches hang from their own strings on the two edges of the shop. Leave the sign and central pan rail clear. |
 | [Tea set tray](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-black-lotus-first-sitting) | Use | The celadon pot and pair of cups make sense as a prepared order on the right of Auntie Seven. Keep her working set for the pour. |
 | [Mist leaf tea caddy](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-amber-steam-tea) | Use | Use two green labelled tins in place of the yellow box. Their labels face customers. Both clear the scale and the seller’s moving arm. |
+| [Drip gutter](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-bellmouth-works) | Use | The strainer sits over the running joint at the noodle shop. The tin straps and lip read from the opposite steps. Keep the 54 cm offset to the outlet. |
+| [Storm drain grate](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-east-crossing-ward) | Use | The curved slots and worn rim line up with the paving. Sink the body into a dark pocket to block the stone inside the slots. |
+| [Riveted rooftop cowl](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-roof-trades) | Use | Use over the service wall beside the hot soup sign. Lower the bright metal and seat it against the wall. Preserve the working hood over the cook. |
+| [Roof drainage scupper](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-rooftop-tide-stripe) | Keep | Its tall back plate belongs on a parapet. It would cut into the striped canvas at the noodle shop. |
+| [Silver rill grate](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-silver-rill-canal) | Keep | The long stone surround reads as a raised curb at the shop entrance. Reserve the oxidized frame for an exposed canal. |
 
 Update the [decision list](../../../v2/tools/foundry/decisions.json) and regenerate with `python3 v2/tools/foundry/review.py --write`. Run without arguments after fetching art to compare new versions and show previous choices. Use `--counts --from-ref <earlier-pin> --ref <later-pin>` to compare deliveries.

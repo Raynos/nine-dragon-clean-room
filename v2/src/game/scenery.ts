@@ -65,7 +65,7 @@ export async function scenery(stage: Stage, report: Report) {
     // the simple stack is already visible before its close view arrives.
     if (exploring || counters.view) {
       counters.update(eye, time);
-      if (exploring) counters.view?.update(eye,time);
+      counters.view?.update(eye, time, lights?.look.ctx.showers?.amount.value, lights?.look.ground.water, exploring);
     }
     waiting.update(eye, time);
     waiting.view?.update(eye, time);

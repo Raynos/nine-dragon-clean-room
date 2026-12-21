@@ -10,6 +10,7 @@ import { fwidth, log2, mod, uniform, screenCoordinate,
 } from './tsl';
 import type { LookCtx } from './surface';
 import type { Footprints } from './footprints';
+import { PavingWater, ripples } from './runoff';
 import { weathering } from './weathering';
 
 type N = any;
@@ -20,6 +21,7 @@ export interface WetGround {
   plate: any;
   /** add to the scene; its y is the mirror plane */
   target: THREE.Object3D;
+  water: PavingWater;
   reflection: N;
 }
 
@@ -78,7 +80,10 @@ export function makeWetGround(ctx: LookCtx, y = 0, contacts?: Footprints): WetGr
   // (by day, after the shower: more of it stands in water than under the night's steady rain, which runs off)
   // (by openness the stone is the day's wherever it lies: half dry, dark, water only in its dips)
   const dayG: N = byOpen ? ctx.day.k : ctx.day.at(P);
-  const dip = byOpen ? smoothstep(0.58, 0.67, low.add(nC.r.sub(0.5).mul(0.15)).add(sh2.sub(0.5).mul(0.09))) : smoothstep(mix(float(0.6), float(0.5), dayG), mix(float(0.66), float(0.57), dayG), low);
+  const water = new PavingWater();
+  const disturbance = byOpen && ctx.showers ? ripples(P, nC.r, water) : null;
+  const depressions = byOpen ? smoothstep(0.58, 0.67, low.add(nC.r.sub(0.5).mul(0.15)).add(sh2.sub(0.5).mul(0.09))) : smoothstep(mix(float(0.6), float(0.5), dayG), mix(float(0.66), float(0.57), dayG), low);
+  const dip = disturbance ? max(depressions.mul(disturbance.w.oneMinus()),disturbance.z) : depressions;
   const inJoint = float(1).sub(smoothstep(0.006, 0.03, jd)).mul(byOpen ? 0.55 : 1);
   // the gangway: steel chequer plate, in sheets 1.2 by 2.4 m
   const inPlate = step(plate.x, p.x).mul(step(p.x, plate.z)).mul(step(plate.y, p.y)).mul(step(p.y, plate.w));
@@ -94,7 +99,9 @@ export function makeWetGround(ctx: LookCtx, y = 0, contacts?: Footprints): WetGr
   const pud = mix(max(dip, inJoint.mul(0.85)), dip.mul(0.5), inPlate).mul(ctx.wet);
   // at night it rains and all of it is wet; by day the shower has passed: water in the dips, damp round them, dry stone between
   // (by openness: dry stone, and damp only in a wide ring round each pool)
-  const damp = mix(smoothstep(0.3, 0.6, low).mul(0.4).add(0.6), byOpen ? smoothstep(0.31, 0.64, low).mul(0.63).add(0.36) : smoothstep(0.2, 0.46, low).mul(0.65).add(0.35), dayG).mul(ctx.wet);
+  const moisture = mix(smoothstep(0.3, 0.6, low).mul(0.4).add(0.6), byOpen ? smoothstep(0.31, 0.64, low).mul(0.63).add(0.36) : smoothstep(0.2, 0.46, low).mul(0.65).add(0.35), dayG).mul(ctx.wet);
+
+  const damp = disturbance ? max(moisture.mul(disturbance.w.mul(-.79).add(1)),disturbance.z.mul(ctx.wet)) : moisture;
 
   // every slab its own stone: you can count them
   // by lamp the slabs differ a great deal, dark and wet; in the sun they are one warm pale stone, a slab a shade from the next
@@ -119,6 +126,8 @@ export function makeWetGround(ctx: LookCtx, y = 0, contacts?: Footprints): WetGr
   const roofed = float(1).sub(ctx.day.openAt(P, vec3(0, 1, 0))).mul(dayG);
   alb = alb.mul(mix(float(1), mix(float(0.55), float(byOpen ? 0.62 : 0.46), dayG), damp.mul(mix(float(1), float(0.15), roofed)))).mul(mix(float(1), float(0.6), dip));
 
+  if (disturbance) alb = alb.mul(disturbance.z.mul(-.41).add(1));
+
   // normal in world x, z: each slab lies at its own small tilt, so each throws the mirror its own way;
   // nothing swirls. Fine grain only close to; rings where water stands.
   const tilt = vec2(sh.sub(0.5), sh2.sub(0.5)).mul(0.045);
@@ -136,6 +145,7 @@ export function makeWetGround(ctx: LookCtx, y = 0, contacts?: Footprints): WetGr
     const gritN = grit.ra.sub(0.5).mul(0.087).mul(gFade);
     nxz = nxz.add(slope.mul(chip).add(gritN).mul(pud.mul(-0.87).add(1)));
   }
+  if (disturbance) nxz = nxz.add(disturbance.xy.mul(pud).mul(gFade));
   const Nw = normalize(vec3(nxz.x, 1, nxz.y));
 
   // (by openness the dry stone is matt: the low sun must not glare white off the whole street)
@@ -196,5 +206,5 @@ export function makeWetGround(ctx: LookCtx, y = 0, contacts?: Footprints): WetGr
   (mat as N).receivedShadowNode = ctx.day.received;
 
   void normalView;
-  return { material: mat, target: reflection.target, reflection, plate };
+  return { material: mat, water, target: reflection.target, reflection, plate };
 }

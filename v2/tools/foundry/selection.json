@@ -324,5 +324,53 @@
       8
     ],
     "albedo": 0.92
+  },
+  "road-gutter": {
+    "ref": "f6e524498c3597d5884dc56838356439a6eb2f50",
+    "target": "throats-foot.drip-gutter",
+    "member": "packs/ultra-bellmouth-works/bellmouth-works-runtime.zip!models/drip-gutter-mid.glb",
+    "sha256": "41fd61705fa14cceab597aa5a4d790ee04856a9ca9cacf2e426c4d145eb88f7e",
+    "retain": 0.58,
+    "width": 384,
+    "detail": 126,
+    "faceted": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "road-drain": {
+    "ref": "f6e524498c3597d5884dc56838356439a6eb2f50",
+    "target": "street-architecture.storm-drain-grate",
+    "member": "packs/ultra-east-crossing-ward/street-architecture-canonical-b-runtime.zip!models/street-architecture.storm-drain-grate-mid.glb",
+    "sha256": "e8a04f8fa814d39c9a9586d228056baa39bc3210b563508962c0b31e1fff9c2b",
+    "retain": 0.54,
+    "width": 256,
+    "detail": 200,
+    "faceted": [
+      1
+    ],
+    "albedo": 0.74
+  },
+  "road-cowl": {
+    "ref": "f6e524498c3597d5884dc56838356439a6eb2f50",
+    "target": "ultra-roof-trades.riveted-rooftop-cowl",
+    "member": "packs/ultra-roof-trades/Roof-Trades-R2-Game-Kit.zip!ts09-exhaust-cowl-mid.glb",
+    "sha256": "45aa586f19ef0900b23467119da9bf90bc1c0dc4d03ca73c59d197c05eda88aa",
+    "retain": 0.84,
+    "width": 448,
+    "detail": 160,
+    "faceted": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "albedo": 0.51
   }
 }

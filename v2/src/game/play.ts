@@ -444,6 +444,9 @@ export class Play {
     const { portrait: p, body } = this, on = p.pane !== null;
     body.posed = on ? p.facing : null;
     body.draw(this.paused && !on ? 0 : on ? this.dt : this.game.fight.slowed(this.dt), on ? p.feet : feet, acted, k, on ? null : this.game.chapter?.carriage.seat);
+    const { anim, rig } = this.courier;
+    this.s.lights?.look.ground.water.step(this.game.time, anim.feet, rig.restPos[rig.id.toeL].y,
+      !on && !this.game.framed && this.courier.group.visible && !!this.courier.ground);
     if (this.scenes.player.main?.data.id === 'carriage-three') takeElbow(this.game.chapter?.staged.get('tenant'), body.body);
   }
   speaking(): Speaking[] { return this.scenes.player.speaking(); }

@@ -7,6 +7,8 @@ import { Geo } from '../look/geo';
 import { COVERED_ROAD } from '../look/street-plan';
 import { attribute } from '../look/tsl';
 import { Prop, type Site } from './foundry';
+import { AwningDrain } from './awning-drain';
+import type { PavingWater } from '../look/runoff';
 import { workshopMetal } from './hoist';
 import bamboo from './foundry/street-buns.ndp?url&no-inline';
 import soup from './foundry/street-noodles.ndp?url&no-inline';
@@ -39,6 +41,7 @@ function shade() {
       g.col[(start + j*(n+1) + i)*4] = alpha*Math.min(1,i,j,n-i,m-j);
     }
   }
+  AwningDrain.residue(g);
   const material = new T.MeshBasicNodeMaterial({color:0x291809,transparent:true,depthWrite:false});
   material.opacityNode = attribute('aCol','vec4').x;
   return new T.Mesh(g.build(),material);
@@ -47,6 +50,7 @@ function shade() {
 export class CounterStock {
   readonly group = new T.Group();
   private readonly props: Prop[];
+  private readonly drain: AwningDrain;
   private readonly local = new T.Vector3();
 
   constructor(scene: T.Scene, phone: boolean) {
@@ -82,13 +86,15 @@ export class CounterStock {
         [tea.x-.79,tea.y,tea.z+.135,-.239,1.38]],reach,[jar.build(),paint]),
       new Prop(this.group,'Tea for two',service,[[tea.x+.608,tea.y,tea.z+.053,-.076,.996]],reach,[tray.build(),paint]),
     ];
+    this.drain = new AwningDrain(this.group,paint,ties,this.props,reach);
     this.group.add(new T.Mesh(ties.build(),paint),shade());
     scene.add(this.group);
   }
 
-  update(eye: Vec, time: number): void {
+  update(eye: Vec, time: number, rain = 0, water?: PavingWater, explore = true): void {
     this.local.set(eye.x,eye.y-SQUARE_Y,eye.z);
-    for (const prop of this.props) prop.update(this.local,time);
+    this.drain.update(this.local,time,rain,water);
+    if (explore) for (const prop of this.props) prop.update(this.local,time);
   }
   detachDetails(): void { for (const prop of this.props) prop.release(); }
 }
