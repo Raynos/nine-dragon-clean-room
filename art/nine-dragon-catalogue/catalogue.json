@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T01:04:51.589391+00:00",
+  "updated": "2026-12-21T01:05:50.854599+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -569,10 +569,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype; independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-line-station",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-shale-line-track-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-line-station"
+      ]
     },
     {
       "id": "through-tower-station.rail-signal",
@@ -7671,10 +7674,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-red-camellia-shell-and-materials",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-east-tide-register-hatch-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-red-camellia-shell-and-materials"
+      ]
     },
     {
       "id": "street-clutter.cardboard-delivery-box",
@@ -12066,10 +12072,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered authored production target, first-pass prototype",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tailor",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ferry-shift-clothing-rack-v2",
       "preview": null,
-      "acceptance": "Editable source, metric bounds, actual rendered evidence, LOD and placement guidance."
+      "acceptance": "Editable source, metric bounds, actual rendered evidence, LOD and placement guidance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tailor"
+      ]
     },
     {
       "id": "tailor.rolled-patterned-fabric-bolts",
@@ -27236,6 +27245,38 @@
     }
   ],
   "packs": [
+    {
+      "name": "East Tide W17 · hinged service register hatch V2",
+      "desc": "Existing Red Camellia sealed-back static wall panel replaced by genuine stationary decorative meter case and separately moving 108° enameled/glazed leaf; no operational utility. Native old closed bounds retained, all 56 access rays blocked closed then free of leaf open, stationary components hold across 9 sampled poses and no detected nonhinge crossings. Near 10,386/mid 5,470 triangles, independent exact rebuild and zero Khronos issues. Standalone art, not game interaction.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-east-tide-register-hatch-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-east-tide-register-hatch-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-east-tide-register-hatch-v2-2.webp"
+      ]
+    },
+    {
+      "name": "Shale Line · four-metre track ballast kit V2",
+      "desc": "Existing station track module rebuilt with original angular ballast stones, proper chipped sleepers/fasteners and rolled rail crown, same 4m pitch and wheel datum. Exact seams across both tiers via 30 bed and 54 rail section points; 42 wheel probes per tier hit 0.4055m, centers ±0.67m, all nonrail shapes at least 105.1mm below tread. 55,804/20,808 triangles, 26/24 draws, 12 embedded maps each, one original target; exact rebuild and zero Khronos issues. Static game art, no railway operation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-shale-line-track-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-shale-line-track-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Ferry Shift · draped clothing merchant rack V2",
+      "desc": "Existing tailor garment rack rebuilt as three individually shaped original garments: indigo sashiko crossover coat with ties, clay work jacket and real pockets, split twill trousers with two-jaw clips. All 312 original rail/stand triangles retained at prior socket. 11 opening rays and eight adjacent cloth controls passed per tier; near 90,876/mid 26,784 tris, exact rebuild and zero Khronos errors/warnings. One model target, not wearable or cloth dynamics proof.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ferry-shift-clothing-rack-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-ferry-shift-clothing-rack-v2-1.webp",
+      "morePreviews": []
+    },
     {
       "name": "Twin Carp · compact kitchenette sink V2",
       "desc": "Existing worker-flat dark shallow sink isolated as 1,116 original triangles in six components. Actual new hollow rolled celadon basin, 153mm native depth, 12 open strainer slots with solid adjacent controls, ceramic fittings, cast tap and native glTF basket lift. Temporary installed counter copy matches original tile joints and neighboring items; required counter cutout documented, no gameplay change. Near 37,912/mid 15,912 tris, three draws each, deterministic rebuild and zero validator notices.",
