@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T02:44:32.820590+00:00",
+  "updated": "2026-12-21T02:46:29.624503+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -6866,10 +6866,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-court-seven-apartment",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crane-reed-wardrobe-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-court-seven-apartment"
+      ]
     },
     {
       "id": "micro-apartments.clothes-drying-rack",
@@ -8486,10 +8489,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-market-service",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-clutter-spring-tide-jar-crate-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-market-service"
+      ]
     },
     {
       "id": "street-clutter.folded-umbrella",
@@ -8537,10 +8543,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-market-service",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-clutter-kumquat-market-bag-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-market-service"
+      ]
     },
     {
       "id": "street-clutter.work-glove-pair",
@@ -8553,10 +8562,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-low-walk-maintenance",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-copperleaf-work-gloves-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-low-walk-maintenance"
+      ]
     },
     {
       "id": "street-clutter.parcel-tied-with-string",
@@ -19551,10 +19563,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material",
-      "scope": "Standalone source candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/bathhouse-materials",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-kiln-bath-tile-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/bathhouse-materials"
+      ]
     },
     {
       "id": "bathhouse-materials.aged-zinc-spangle-pbr",
@@ -27581,6 +27596,69 @@
     }
   ],
   "packs": [
+    {
+      "name": "Crane and Reed apartment wardrobe V2",
+      "desc": "Exact Court No 7 flat. Woven sliding cane and illustrated lacquer, 5.4s two-door and two-drawer animation; 9 native moving pose checks with zero component crossings, 4 foot contacts and clearance to bunk/study/kitchen. 37,870/19,572/2,808 tris, 6/6/1 draws; 560/225/44 hole/solid ray pairs.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crane-reed-wardrobe-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-crane-reed-wardrobe-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-crane-reed-wardrobe-v2-2.webp",
+        "previews/ultra-crane-reed-wardrobe-v2-3.webp",
+        "previews/ultra-crane-reed-wardrobe-v2-4.webp"
+      ]
+    },
+    {
+      "name": "Kingfisher Kiln jade bath tile material V2",
+      "desc": "Exact 608mm repeat and 152x76mm brick bond, two original underglaze birds in 32 tiles. Three PBR maps and optional 16-bit height, 1K/512; native retarget of 188 backsplash triangles, all 24,006 room triangles preserved. One material revision; no newly authored mesh GLBs.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-kiln-bath-tile-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 0,
+      "preview": "previews/ultra-kingfisher-kiln-bath-tile-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-kingfisher-kiln-bath-tile-v2-2.webp",
+        "previews/ultra-kingfisher-kiln-bath-tile-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Copperleaf split-leather work gloves V2",
+      "desc": "Two continuous five-finger static shells, woven drill, cuff lining, curved guards and label. 31,308/7,272/1,988 tris, two draw calls. Native true finger gaps, separate thumbs, wrist openings, no glove pair overlap, exact original bounds. Not wearable rigs.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-copperleaf-work-gloves-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-copperleaf-work-gloves-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-copperleaf-work-gloves-v2-2.webp"
+      ]
+    },
+    {
+      "name": "Kam Kat citrus market bag V2",
+      "desc": "Original die-cut handled film body with asymmetrical gusset and hand-printed artwork. 14,240/5,224/840 tris, one draw per tier; 9 handle rays per grip, four solid controls, three mouth rays. Native near/mid manifold; native GLES proof labels omitted transmission.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-clutter-kumquat-market-bag-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-clutter-kumquat-market-bag-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-clutter-kumquat-market-bag-v2-2.webp"
+      ]
+    },
+    {
+      "name": "Spring Tide molded glass returns crate V2",
+      "desc": "Five differentiated genuinely empty jars, one clear sixth cell, exact original donor extents, 15 neck-to-floor rays, both handholds and solid controls. 14,760/5,424/1,392 tris, 2/2/1 draws. Blender Cycles and GLES native proof with tint approximation indicated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-clutter-spring-tide-jar-crate-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-clutter-spring-tide-jar-crate-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-clutter-spring-tide-jar-crate-v2-2.webp"
+      ]
+    },
     {
       "name": "Copperfin canalside cable coil V2",
       "desc": "Original 12¼-turn braided coil, bound mids, ferrule caps and pierced/corded ferry tag. 17,468/7,552/2,624 tris one draw per tier; exact donor mount. Actual Blue Mullet trolley deck proof zero triangle crossings, 0.10mm nearest clearance among 1,139 bottom samples.",

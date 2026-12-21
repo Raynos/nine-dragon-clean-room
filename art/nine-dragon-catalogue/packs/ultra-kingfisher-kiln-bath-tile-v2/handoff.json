@@ -1,0 +1,69 @@
+{
+  "title": "Kingfisher Kiln / jade wash tile",
+  "canonical": [
+    "bathhouse-materials.jade-bath-tile-pbr"
+  ],
+  "designs": 1,
+  "materialVariants": 1,
+  "actualGLBCount": 0,
+  "newlyLinkedRows": 0,
+  "archives": [
+    {
+      "file": "game-kit.zip",
+      "bytes": 3278303,
+      "sha256": "65f3815fff1db8a0d44c84cce1b7a39afd902c9914ffa57239ed1725ceb28d93"
+    },
+    {
+      "file": "editable-source.zip",
+      "bytes": 25077,
+      "sha256": "045bd1831f3cd6229d5d118f9ad17a72afbbff21a4bb88ed73e2b3eb0d8560c3"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "proofs/kingfisher-kiln-01.jpg",
+      "bytes": 212042,
+      "sha256": "6133f8ebc7e4a66c26d2188db983e14c8d7b7896ad5cf997020aa42a5113dace",
+      "pixels": [
+        1024,
+        776
+      ]
+    },
+    {
+      "file": "proofs/kingfisher-kiln-02.jpg",
+      "bytes": 97283,
+      "sha256": "01468b3e27e4020b6cae0aaa14e4eea2aeef924552da92afc805c86569f6f7fb",
+      "pixels": [
+        1024,
+        776
+      ]
+    },
+    {
+      "file": "proofs/kingfisher-kiln-03.jpg",
+      "bytes": 256536,
+      "sha256": "cef80f6d43dccd2f79144d58d070c44bb2574061e35f8f945363f8b54205f2aa",
+      "pixels": [
+        1432,
+        575
+      ]
+    },
+    {
+      "file": "proofs/kingfisher-kiln-04.jpg",
+      "bytes": 119306,
+      "sha256": "8f0dda89bcd017fd4fe3c2223a06d9f78d63e6bf03adcabe660d5b8675d7c526",
+      "pixels": [
+        1432,
+        575
+      ]
+    },
+    {
+      "file": "proofs/kingfisher-kiln-05.jpg",
+      "bytes": 117529,
+      "sha256": "869742aa6e0750f0b85062fbf6a2ce1d4fcd79ee12ee0b269953acffbbdef713",
+      "pixels": [
+        1432,
+        575
+      ]
+    }
+  ]
+}
