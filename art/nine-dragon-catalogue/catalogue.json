@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T01:03:07.652426+00:00",
+  "updated": "2026-12-21T01:04:51.589391+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -6649,10 +6649,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; first-pass authored prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/worker-flat",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-twin-carp-kitchenette-sink-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/worker-flat"
+      ]
     },
     {
       "id": "micro-apartments.gas-style-stove-prop",
@@ -27233,6 +27236,16 @@
     }
   ],
   "packs": [
+    {
+      "name": "Twin Carp · compact kitchenette sink V2",
+      "desc": "Existing worker-flat dark shallow sink isolated as 1,116 original triangles in six components. Actual new hollow rolled celadon basin, 153mm native depth, 12 open strainer slots with solid adjacent controls, ceramic fittings, cast tap and native glTF basket lift. Temporary installed counter copy matches original tile joints and neighboring items; required counter cutout documented, no gameplay change. Near 37,912/mid 15,912 tris, three draws each, deterministic rebuild and zero validator notices.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-twin-carp-kitchenette-sink-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-twin-carp-kitchenette-sink-v2-1.webp",
+      "morePreviews": []
+    },
     {
       "name": "Heron Nightwatch · station rail signal V2",
       "desc": "Existing rail signal remastered as original curved cast body, distinct thickened visors and actual amber/oxblood optical lenses; original bolt pattern and both lamp heights preserved. Native triangle counts near 29,378/mid 14,480, 29 draws, 10 embedded maps, zero Khronos diagnostics. Static fictional game art, no operational signaling functionality or integration.",
