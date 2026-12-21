@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T03:01:18.094829+00:00",
+  "updated": "2026-12-21T03:03:10.282776+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -8727,10 +8727,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-market-service",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-red-oriole-chili-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-market-service"
+      ]
     },
     {
       "id": "markets-food.tea-canister",
@@ -8935,10 +8938,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-steam-alley-food",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-market-cloudcap-tray-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-steam-alley-food"
+      ]
     },
     {
       "id": "markets-food.dried-seafood-basket",
@@ -27659,6 +27665,30 @@
     }
   ],
   "packs": [
+    {
+      "name": "Red Oriole chili crisp jar V2",
+      "desc": "Exact donor bounds, original printed wrap, real pepper rings/seeds/onion, double shell and 2s lacquer-cap animation. Native 27 poses per tier zero crossings; 24,425/9,351/4,145 tris. Native CPU photo approximates glass; game transmission not certified.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-red-oriole-chili-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-red-oriole-chili-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-red-oriole-chili-v2-2.webp"
+      ]
+    },
+    {
+      "name": "Cloudcap Dry Goods flower-shiitake tray V2",
+      "desc": "Eleven hand-turned caps, six branched crack/crown textures, four flipped real gill folds, curved stock tag. Native 26/28 gill crests near/mid, 74/75/20 weave apertures and 33 paper first-hit rays each tier. Same donor anchors; 41,522/16,984/3,007 tris one draw (old 65,176/seven draws).",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-market-cloudcap-tray-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-market-cloudcap-tray-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-market-cloudcap-tray-v2-2.webp"
+      ]
+    },
     {
       "name": "Porcelain Swallow decorative kitchen stove V2",
       "desc": "Static visual set dressing, no operation or fuel systems. Exact 624mm donor width, original anchors and foot contact, depth within .043mm. Genuine dished enamel and decorative open castings, 24 native gap checks per tier. 13,782/4,962/2,782 tris, 10/7/5 draws; verified reimports and direct native mesh checks. No gameplay.",
