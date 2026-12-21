@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T06:14:02.013675+00:00",
+  "updated": "2026-12-21T06:15:21.052561+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -12541,10 +12541,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sanitary",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-orchid-kiln-squat-pan-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sanitary"
+      ]
     },
     {
       "id": "sanitary.western-cistern-toilet-model",
@@ -21538,10 +21541,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wall-stories",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crown-spindle-wall-stories-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wall-stories"
+      ]
     },
     {
       "id": "ultra-wall-stories.spire-lookout-guide",
@@ -21560,10 +21566,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wall-stories",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crown-spindle-wall-stories-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wall-stories"
+      ]
     },
     {
       "id": "ultra-wall-stories.tailor-and-mending-poster",
@@ -21582,10 +21591,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wall-stories",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crown-spindle-wall-stories-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wall-stories"
+      ]
     },
     {
       "id": "ultra-wall-stories.barber-shop-poster",
@@ -21604,10 +21616,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wall-stories",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crown-spindle-wall-stories-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wall-stories"
+      ]
     },
     {
       "id": "ultra-threshold-hardware.lotus-loop-pull",
@@ -28247,6 +28262,37 @@
     }
   ],
   "packs": [
+    {
+      "name": "Orchid Kiln No.07 vitreous squat pan V2",
+      "desc": "Exact original 01_Squat_pan donor 3188 tris. Genuine deep vitreous bowl, cast recessed rim, willow transfer and raised toes; removable strainer 13/11/9 open holes, 60/52/44 clear and 12/10/8 solid controls. Original divider gap 57.5mm. 33030/18754/8018 tris four draws, verified deterministic and native validator clean. Static art, no plumbing.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-orchid-kiln-squat-pan-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-orchid-kiln-squat-pan-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-orchid-kiln-squat-pan-v2-2.webp",
+        "previews/ultra-orchid-kiln-squat-pan-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Crown & Spindle wall posters V2",
+      "desc": "Four original distinct physical 280×420mm wall props with native geometry: bicycle repair crossed-spoke illustration, folded spire guide, tailor cloth swatches, barber chair and pole mounts. Twelve native tiers; real two spring clamps/levers, 7.88mm fold crest, layered pinked samples and twin pole mount. Exact four donor matches and 12/12 reproducible validator clean.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crown-spindle-wall-stories-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 12,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-crown-spindle-wall-stories-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-crown-spindle-wall-stories-v2-2.webp",
+        "previews/ultra-crown-spindle-wall-stories-v2-3.webp",
+        "previews/ultra-crown-spindle-wall-stories-v2-4.webp"
+      ]
+    },
     {
       "name": "Plum Needle tailor cutting and pattern table V2",
       "desc": "Exact V2.1 TL05 donor, turned timber, three actual drafted patterns, jacquard overhang, fitted drawer, shears/tape/pins. Native 44434/14540/8025 triangles, eight material sections; nine drawer rays and true open grips, original tabletop pattern clearance 1.75–3.37mm. Reproducible native validators clean.",
