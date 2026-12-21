@@ -71,6 +71,7 @@ import { printFov, type KitePhoto } from '../chapter/kite';
 import { WindLine } from '../cityscape/kite';
 import { HawkSight } from '../cityscape/hawk-sight';
 import { GaugeYard } from '../cityscape/gauge-yard';
+import { theatreInterior } from '../places/stack/theatre';
 import { SurgeryLights } from '../cityscape/surgery-lights';
 import { Theatre } from '../cityscape/theatre';
 import { Tenants } from '../cityscape/tenants';
@@ -610,7 +611,18 @@ export class Play {
         this.game.chapter.defense.state.defenses[1].cooldown,
         this.game.chapter.vents.active ? this.game.chapter.vents.state.jets : undefined);
       this.archive?.update(cam.eye, this.game.time, archive.state);
-      this.ward?.update(cam.eye, this.game.time, surgery.state.blackout, battery.state);
+      const room = surgery.state;
+      this.ward?.update(cam.eye, this.game.time, room.blackout, battery.state);
+      const lights = this.s.lights;
+      if (lights) {
+        const inside = theatreInterior(this.s.hero.pos);
+        const outage = room.blackout ? 1 : room.phase === 'emergency' ? .56 : 0;
+        lights.inTheatre = inside;
+        // A short drop as the circuit trips, a slower return as the eyes adjust.
+        const target = outage * inside;
+        const response = target > lights.theatreShade ? 12 : 7;
+        lights.theatreShade += (target - lights.theatreShade) * (1 - Math.exp(-response * dt));
+      }
     }
     this.startLines?.update(cam.eye);
     this.dispatch?.draw(cam.eye);

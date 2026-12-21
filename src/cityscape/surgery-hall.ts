@@ -111,6 +111,7 @@ export function surgeryHall(){
     }
   }
   gallery(g,glass,42,-79.634,0,27.16);
+  gallery(g,glass,42,-52.366,Math.PI,27.16);
   cabinets.forEach(([x,z,yaw],i)=>medicine(g,x,z,yaw,i));
   for(let i=0;i<5;i++){
     const z=-77+i*5.42;

@@ -5,6 +5,7 @@ import type { Vec } from '../../src/core/hook';
 import type { Foe } from '../../src/foes/foe';
 import { read, write } from '../../src/game/save';
 import { freshSave } from '../../src/game/state';
+import { theatreInterior, breakers } from '../../src/places/stack/theatre';
 import { M } from '../../src/metrics';
 import { walk } from './walk';
 
@@ -12,6 +13,17 @@ type Play = Awaited<ReturnType<typeof walk>>;
 const id = 'the-surgeon';
 const range = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 const blow = { amount: 9000, poise: 4, knock: 0, heavy: true, dx: 0, dz: -1 };
+it('fades the outage at the doors and leaves the levels above and below lit', () => {
+  const at = (x: number, z: number, y = 220) => theatreInterior({ x, z, y });
+  expect(at(42, -66)).toBe(1);
+  for (const [x, z] of breakers) expect(at(x, z)).toBeGreaterThan(.98);
+  expect(at(42, -53.25)).toBeCloseTo(.5);
+  expect(at(42, -52)).toBe(0);
+  expect(at(27, -66)).toBe(0);
+  expect(at(42, -66, 228)).toBe(0);
+  expect(at(42, -66, 215)).toBe(0);
+});
+
 async function start() {
   const fixture = await walk('surgery plan'), save = freshSave(), quest = fixture.game.log.get(id);
   save.quests.done.push('dead-drop', 'price-on-your-arm', 'red-pole', 'eighteen-down');

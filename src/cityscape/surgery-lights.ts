@@ -81,7 +81,9 @@ function surgicalLight(k:number, tex:ReturnType<typeof textures>,field?:LampFiel
   const aim=new T.Vector3(),pool=new T.Mesh(new T.PlaneGeometry(1,1).rotateX(-Math.PI/2),luminous(tex.pool,0xffefd0));
   // Open cone fades before reaching into the eyes of the near camera.
   const air=new T.Mesh(new T.CylinderGeometry(.272,2.12,1,22,1,true).translate(0,-.5,0),luminous(tex.air,0xfff0c7));
-  air.material.opacity=.12;
+  // Keep the cone and reflection legible when the overheads cut out.
+  pool.material.color.setRGB(2.41,2.08,1.53);
+  air.material.opacity=.189;
   socket.add(air);
   const wire=new Geo();
   const a=new T.Vector3(x,Y+.098,z), b=new T.Vector3(origin.x,Y+.034,origin.z);
@@ -103,8 +105,8 @@ function surgicalLight(k:number, tex:ReturnType<typeof textures>,field?:LampFiel
     pool.scale.set(5.275,1,5.34*length/4);
     pool.rotation.y=Math.atan2(aim.x,aim.z);
     pool.material.opacity=intensity;
-    if(glow){glow.x=to.x;glow.z=to.z;glow.power=on?14*intensity:0;}
-    if(stop)stop.power=live&&!fixed?(alert?4.28:1.35):0;
+    if(glow){glow.x=to.x;glow.z=to.z;glow.power=on?(live?52:14)*intensity:0;}
+    if(stop)stop.power=live&&!fixed?(alert?11.8:4.65):0;
   }};
 }
 
@@ -122,6 +124,7 @@ export class SurgeryLights {
     this.marks=Array.from({length:5},()=>{
       const print=new T.Mesh(new T.PlaneGeometry(.61,.699).rotateX(-Math.PI/2),luminous(tex.slip,0xffac73));
       const gloss=new T.Mesh(new T.PlaneGeometry(1,1).rotateX(-Math.PI/2),luminous(tex.pool,0xff6527));
+      print.material.color.setRGB(3.44,1.76,.47);
       this.group.add(print,gloss);
       return {print,gloss,at:-Infinity};
     });

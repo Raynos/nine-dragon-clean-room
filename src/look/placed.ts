@@ -248,6 +248,8 @@ export class PlaceLook {
   stats = { draws: 0, tris: 0 };
   /** 0..1, set by whoever shows the Courier close (a character screen): people are lit by the sky as on a day in shade, however deep the place. A number: no shader is built. */
   portrait = 0;
+  inTheatre = 0;
+  theatreShade = 0;
   count = { parts: 0, bays: 0, marks: 0, triangles: 0, draws: 0, far: 0, ms: 0 };
   /** where the time before play went, in ms, by step */
   times: Record<string, number> = {};
@@ -610,6 +612,21 @@ export class PlaceLook {
         showers.follow();
         page.view.sun.intensity *= 1 - .62 * rain;
         look.day.sunColor.value.multiplyScalar(1 - .62 * rain);
+      }
+    }
+    if (this.inTheatre > .38) look.air.rain.visible = look.air.splashes.visible = false;
+    // applyLight and adaptStreet restore these values at the start of
+    // each frame. Don't let street metering brighten the room again.
+    const shade = this.theatreShade * (1 - this.portrait);
+    if (shade > .001) {
+      page.view.sun.intensity *= 1 - .945 * shade;
+      look.day.sunColor.value.multiplyScalar(1 - .945 * shade);
+      page.view.fill.intensity *= 1 - .54 * shade;
+      page.view.scene.environmentIntensity *= 1 - .64 * shade;
+      if (look.post) {
+        look.post.exposure.value *= 1 - .565 * shade;
+        if (this.street) look.post.metering.value *= 1 - shade;
+        look.post.vignette.value += .125 * shade;
       }
     }
     look.lamps.out = !this.street && look.day.k.value > 0.985;
