@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T01:37:23.056550+00:00",
+  "updated": "2026-12-21T01:40:03.618550+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1023,10 +1023,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/eighteen-steps",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-stepline-saddle-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/eighteen-steps"
+      ]
     },
     {
       "id": "eighteen-steps.corner-water-spout",
@@ -7185,10 +7188,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "audit related native kit; remaster or extend; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/eighteen-steps",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ginkgo-return-wall-rail-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/eighteen-steps"
+      ]
     },
     {
       "id": "street-architecture.balcony-grille",
@@ -9726,10 +9732,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/water-tower",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-roof-tank-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/water-tower"
+      ]
     },
     {
       "id": "utilities-infrastructure.rain-downspout",
@@ -9902,10 +9911,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-utility-luminaires",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cicada-pendant-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-utility-luminaires"
+      ]
     },
     {
       "id": "utilities-infrastructure.street-lamp",
@@ -27347,6 +27359,54 @@
     }
   ],
   "packs": [
+    {
+      "name": "Kingfisher Roof 09 horizontal reservoir V2",
+      "desc": "Exact original two feet and outlet/hatch; new shaped saddles check 0.20mm contact across 54 samples each LOD. Four pierced cheek plates. 64,820/24,616 tris; original five neighboring roof modules retained in native preview.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-roof-tank-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-kingfisher-roof-tank-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Cicada Works No. 7 industrial pendant V2",
+      "desc": "Green folded enamel, eight openings, real prismatic opal glass and wire guard; 32,534/12,900 tris, five editable nodes. 150 native glass relief samples and clear suspension eye.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cicada-pendant-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-cicada-pendant-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Stepline 18 conduit hanger V2",
+      "desc": "Same fifth stair Cobbler Lane pipe path and 80x70mm original mount; 47/43 original geometry overlaps to zero in both variants. 576 clearance rays and 142 open slots per tier; 4,504/2,204 tris.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-stepline-saddle-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-stepline-saddle-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-stepline-saddle-v2-2.webp",
+        "previews/ultra-stepline-saddle-v2-3.webp",
+        "previews/ultra-stepline-saddle-v2-4.webp"
+      ]
+    },
+    {
+      "name": "Ginkgo Return wall rail V2",
+      "desc": "An original matched-mount extension from the Crane Court double-rib wall rail peer, not the unrelated floor guard. Walnut grips and pierced bronze leaf corbels; original four contacts and sockets retained. 25,492/5,748 tris.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ginkgo-return-wall-rail-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-ginkgo-return-wall-rail-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-ginkgo-return-wall-rail-v2-2.webp",
+        "previews/ultra-ginkgo-return-wall-rail-v2-3.webp",
+        "previews/ultra-ginkgo-return-wall-rail-v2-4.webp"
+      ]
+    },
     {
       "name": "Swallowtail awning support rods V2",
       "desc": "Original awning fabric and front rail unchanged. Two instances of a cast bracket, 12,618/3,990 unique triangles; original six mount positions and cutout rays verified.",
