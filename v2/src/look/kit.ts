@@ -62,6 +62,14 @@ export interface AddOpts {
 interface Built { geo: THREE.BufferGeometry; mat: string; local: THREE.Matrix4 | null; data: [number, number, number, number]; small: boolean; tris: number }
 interface Bucket { part: Built; m: number[]; seed: number[]; tint: number[]; data: number[]; /** set when it is packed (KitBatch) */ box?: THREE.Box3; visible?: boolean }
 
+function staticAttribute(values: number[], width: number, compact: boolean): THREE.BufferAttribute {
+  if (compact && values.length > width && values.every((value, i) => value === values[i % width])) {
+    // A draw with no instancing still reads element zero of this attribute.
+    return new THREE.InstancedBufferAttribute(new Float32Array(values.slice(0, width)), width);
+  }
+  return new THREE.BufferAttribute(new Float32Array(values), width);
+}
+
 /** Layer 0 draws everywhere; layer 1 is skipped by the reflection camera. */
 export const LAYER_SMALL = 1;
 
@@ -244,11 +252,12 @@ export class KitChunk {
    * source lists once the typed buffers exist. */
   buildStatics(): THREE.Group {
     const group = new THREE.Group();
+    const compact = this.kit.tier.name === 'phone' && this.kit.backend === 'webgl';
     for (const [key, s] of this.statics) {
       const mat = key.split(':')[0];
       const geo = s.geo instanceof PackedGeo ? s.geo.build(this.kit.nativeHalf) : s.geo.build();
-      geo.setAttribute('aSeed', new THREE.BufferAttribute(new Float32Array(s.seed), 1));
-      geo.setAttribute('aTint', new THREE.BufferAttribute(new Float32Array(s.tint), 3));
+      geo.setAttribute('aSeed', staticAttribute(s.seed, 1, compact));
+      geo.setAttribute('aTint', staticAttribute(s.tint, 3, compact));
       const material = this.kit.materials[mat];
       if (!material) throw new Error(`look kit: no material "${mat}"`);
       const mesh = new THREE.Mesh(geo, material);
