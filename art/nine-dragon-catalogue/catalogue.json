@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T02:08:12.294283+00:00",
+  "updated": "2026-12-21T02:10:28.824965+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -994,10 +994,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/eighteen-steps",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lastmakers-sail-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/eighteen-steps"
+      ]
     },
     {
       "id": "eighteen-steps.street-cobbler-stool",
@@ -8084,10 +8087,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/street-clutter",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-red-kestrel-handtruck-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/street-clutter"
+      ]
     },
     {
       "id": "street-clutter.push-trolley",
@@ -11539,10 +11545,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/communal-kitchen",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-line-cabinet-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/communal-kitchen"
+      ]
     },
     {
       "id": "communal-kitchen.hollow-soup-pot-and-trolley",
@@ -27444,6 +27453,42 @@
   ],
   "packs": [
     {
+      "name": "Red Kestrel parcel hand-truck V2",
+      "desc": "Original CL01 root, axle/toe orientation, new depot enamel, actual pierced toe, dished spoked wheels, strap and worn wood battens. 20 toe holes, 40 spoke windows, 18 solid controls per tier. 22,446/8,426/2,844 tris and 4 draws.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-red-kestrel-handtruck-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-red-kestrel-handtruck-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Pearl Line communal warming cabinet V2",
+      "desc": "Real glazed twin swing leaves, original serving fixture socket, nine genuine hollow compartments and ten vents. Doors open 68° and stocked trays visible in native photos. Near/mid 15,028/3,476 tris, decorative serving cabinet.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-line-cabinet-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-pearl-line-cabinet-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pearl-line-cabinet-v2-2.webp",
+        "previews/ultra-pearl-line-cabinet-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Lastmaker’s Sail cobbler canopy V2",
+      "desc": "Actual original shop canopy remaster, matched floor posts, tube endpoints, original signage and ten fabric stripes. Original cloth overlapped 40/64 samples /184 triangle pairs; now zero. Native GLB raster proof from preserved shop, 26,860/7,462 tris.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lastmakers-sail-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-lastmakers-sail-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-lastmakers-sail-v2-2.webp",
+        "previews/ultra-lastmakers-sail-v2-3.webp"
+      ]
+    },
+    {
       "name": "Lotus Window stacked kitchen hatch V2",
       "desc": "Two actual open serving apertures, interlocking shutter and form-shaped shelf. 81/81 clear opening rays, 32 solid controls, 24 original shelf datums. 7,378/4,590/1,208 tris, 95KB far. Native software z-buffer render and Blender reimport QA.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lotus-window-hatch-v2",
@@ -27452,7 +27497,9 @@
       "actualGLBCount": 3,
       "preview": "previews/ultra-lotus-window-hatch-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-lotus-window-hatch-v2-2.webp"
+        "previews/ultra-lotus-window-hatch-v2-2.webp",
+        "previews/ultra-lotus-window-hatch-v2-3.webp",
+        "previews/ultra-lotus-window-hatch-v2-4.webp"
       ]
     },
     {
@@ -27505,7 +27552,8 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-night-passage-watch-cases-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-night-passage-watch-cases-v2-2.webp"
+        "previews/ultra-night-passage-watch-cases-v2-2.webp",
+        "previews/ultra-night-passage-watch-cases-v2-3.webp"
       ]
     },
     {
