@@ -6,7 +6,7 @@ import type { Look } from '../look';
 import { hash3 } from '../look/rng';
 import { attribute, cameraPosition, dot, exp, float, fract, length, max, min, mix, normalWorldGeometry, positionWorld, smoothstep, step, texture, uniform, uv, vec2, vec3 } from '../look/tsl';
 import { bakeNoise } from '../look/noise';
-import { Skin, along, type Face } from './faces';
+import { citySkin, along, type Skin, type Face } from './faces';
 import { paint } from './paint';
 import { bays, details, framing, type DistrictDetail } from './relief';
 import { landmarks } from './landmarks';
@@ -124,7 +124,7 @@ export class Skyline {
   private readonly eye = new THREE.Vector3();
 
   constructor(scene: THREE.Scene, phone: boolean, look?: Pick<Look, 'atlas' | 'ctx'>) {
-    const begin = performance.now(), skin = new Skin();
+    const begin = performance.now(), skin = citySkin();
     this.skin = skin;
     const flats = new Plates(), decks = new Plates(), facade = new Plates(), inside: Face[] = [];
     skin.each((f) => {

@@ -112,6 +112,16 @@ function warmRow(b: Build) {
   // Leave the family and the fight in the centre of the room.
   flats(b,Z(-34.071,-1),[-38.792,-23.228],-36.963,['CTwB','XPwL','LBPT'],1212,3.448,.787);
   flats(b,X(-38.901,1),[-49.781,-34.236],-32.759,['TBLP','XLPB','wwBC'],1213,3.488,.612);
+  // A gallery cantilevered from the eastern flats shades the family
+  // table. Leave open sky over the red main and its inspection valve.
+  const sill = F - 31.37;
+  b.box('slab', [-40.48, -33.98], [sill, sill + .28], [-38.76, -23.14]);
+  b.box('dark', [-40.56, -40.24], [sill - .41, sill + .09], [-38.76, -23.14], { soft:true, veil:true });
+  for (const z of [-38.42, -34.62, -30.9, -27.17, -23.46]) {
+    b.box('metal', [-40.46, -34], [sill - .22, sill], [z - .08, z + .08], { soft:true, veil:true });
+    b.beam('red', [-34, sill - 1.82, z], [-38.28, sill - .17, z], .14, .18, { soft:true, veil:true });
+    b.box('warm', [-39.39, -38.46], [sill - .29, sill - .22], [z - .057, z + .057], { soft:true });
+  }
   supper(b,-47.849,-37,-36.569);
   supper(b,-36.337,-37,-25.384);
   awning(b,X(-38.796,1),-42.12,-33.367,6.829,0,2.32);

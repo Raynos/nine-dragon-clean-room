@@ -5,6 +5,7 @@ import * as THREE from 'three/webgpu';
 import { Ride } from '../src/core/rides';
 import { Track } from '../src/core/track';
 import { CARS, DOOR, HALF, PITCH } from '../src/course/car-plan';
+import { Skin } from '../src/cityscape/faces';
 import { hoist } from '../src/cityscape/hoist';
 import { platformLight, HOOD } from '../src/cityscape/platform-light';
 import { Carriage } from '../src/cityscape/train';
@@ -74,7 +75,24 @@ describe('the through train as drawn', () => {
     expect(hangers.length).toBeGreaterThan(0);
     const chain = [0, ...piers.map((p) => p.s), ...hangers.map((p) => p.s), track.length].sort((a, b) => a - b);
     expect(Math.max(...chain.slice(1).map((s, i) => s - chain[i]))).toBeLessThan(30);
+    const skin = new Skin();
+    expect(piers.filter(p => p.street?.id === 'S2' && p.street.z < -17)).toHaveLength(3);
+    for (const {s, base, street} of piers) {
+      const p = track.at(s);
+      if (street) {
+        const f = FLOORS.find(f => f.id === street.id)!;
+        const [a,b,c,d] = f.floor;
+        expect(Math.min(street.x-a, b-street.x, street.z-c, d-street.z)).toBeGreaterThanOrEqual(.52);
+        expect(base).toBeCloseTo(height(f, street.x, street.z));
+        expect(street.cap + .4).toBeGreaterThan(p.y - 1.87);
+      } else {
+        for (const i of [-1,1]) for (const j of [-1,1])
+          expect(skin.inside(p.x+i, base-.01, p.z+j)).toBe(true);
+      }
+    }
     for (const h of hangers) {
+      for (const i of [-.85,.85]) for (const j of [-.85,.85])
+        expect(skin.inside(h.x+i, h.top+.01, h.z+j)).toBe(true);
       const p = track.at(h.s);
       expect(h.top).toBeGreaterThan(p.y + 4.5);
       expect(Math.hypot(h.x - p.x, h.z - p.z)).toBeCloseTo(4.35);

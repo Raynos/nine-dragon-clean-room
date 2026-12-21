@@ -1,10 +1,10 @@
 import { CARS, HALF, PITCH } from '../course/car-plan';
 import { CARRIAGE } from '../course/cars';
 import type { RideSpec } from '../core/rides';
-import type { Track } from '../core/track';
+import { Track } from '../core/track';
 import type { Build, P3 } from '../places/build';
-import { SLICE } from '../../../docs/v2/stack-plan.slice.mjs';
-import { DISTRICTS, FLOORS, RAIL, SQUARE_Y, height, legs, type District } from './atlas';
+import { citySkin, Skin } from '../cityscape/faces';
+import { DISTRICTS, FLOORS, RAIL, height, legs, type District } from './atlas';
 import { vec } from './city';
 
 // The near edge of the platform determines which side of the car opens.
@@ -32,7 +32,29 @@ export const PLATFORMS = RAIL.stops.map(([district, x, z]) => {
     name: DISTRICTS[district].name, zh: DISTRICTS[district].zh };
 });
 
+// The open part of the line runs above public space. Carry its turns
+// from the edges of the actual halls, and share the Square piers with
+// the station deck. Coordinates are the centres of the street footings.
+const supports: [string, number, number][] = [
+  ['T-c', 37.44, 9.39], ['T1', 17.42, 5.06],
+  ['S4', .45, -10.61], ['S2', -20.56, -17.81], ['S2', -32.18, -17.81],
+  ['S2', -43.83, -17.81], ['S2', -51.28, -15.37], ['K-b', -70.44, -13.38],
+];
+function streetPiers(track: Track) {
+  return supports.map(([id, x, z]) => {
+    const floor = legs(id)[0], base = height(floor, x, z);
+    const s = track.nearest({ x, y: base, z }).s, p = track.at(s);
+    return { id, district: floor.district, x, base, z, s, cap: p.y - 2.11 };
+  });
+}
+
+let route: Track | undefined;
 export function buildPlatform(b: Build, district: District): void {
+  for (const { district: home, x, base, z, cap } of streetPiers(route ??= new Track(RAIL.line.map(vec), false, 10))) {
+    if (district !== home) continue;
+    b.box('slab', [x - .51, x + .51], [base, cap], [z - .51, z + .51], { ghost:true });
+    b.screen([x - .67, x + .67], [base, cap + .22], [z - .67, z + .67]);
+  }
   const p = PLATFORMS.find((s) => s.district === district);
   if (!p) return;
   const { at: [x, y, z], sideX: u, sideZ: v, edge, towards } = p;
@@ -67,16 +89,24 @@ export function buildPlatform(b: Build, district: District): void {
 }
 
 // Piers stand on a solid tenement, never on a route or a landing.
+// The occupancy plan predates the roof terraces and sight lines. Test
+// the actual face under all four corners of the shoe or anchor plate.
+function masonry(x: number, y: number, z: number, r: number): boolean {
+  const a = citySkin();
+  return a.inside(x - r, y, z - r) && a.inside(x - r, y, z + r)
+    && a.inside(x + r, y, z - r) && a.inside(x + r, y, z + r);
+}
+
 export function pierSites(track: Track) {
-  const sites: { s: number; base: number }[] = [];
+  const fixed = streetPiers(track);
+  const sites: { s: number; base: number; street?: (typeof fixed)[number] }[] =
+    fixed.map(street => ({ s: street.s, base: street.base, street }));
   for (let s = 3; s < track.length - 2; s += 2) {
+    if (sites.some(p => Math.abs(p.s - s) < (p.street ? 10 : 14))) continue;
     const { x, y, z } = track.at(s);
     let base = -Infinity;
-    for (const b of SLICE.mass) {
-      const top = b.max[1] + SQUARE_Y;
-      if (top > y - 3 || top <= base || top < y - 36) continue;
-      if (x - 0.86 < b.min[0] || x + 0.86 > b.max[0] || z - 0.86 < b.min[2] || z + 0.86 > b.max[2]) continue;
-      base = top;
+    for (let top = Math.floor((y - 3) / Skin.pitch) * Skin.pitch; top >= y - 36; top -= Skin.pitch) {
+      if (masonry(x, top - .01, z, 1.06)) { base = top; break; }
     }
     if (!Number.isFinite(base)) continue;
     const occupied = FLOORS.some((f) => {
@@ -84,9 +114,9 @@ export function pierSites(track: Track) {
       return x + 1.55 > x0 && x - 1.55 < x1 && z + 1.55 > z0 && z - 1.55 < z1 &&
         Math.min(...f.y) - 0.45 < y - 1 && Math.max(...f.y) + f.h > base;
     });
-    if (!occupied) { sites.push({ s, base }); s += 12; }
+    if (!occupied) sites.push({ s, base });
   }
-  return sites;
+  return sites.sort((a,b) => a.s - b.s);
 }
 
 // Support a long span over occupied floors from above. The riser is offset
@@ -96,16 +126,15 @@ export function bearings(track: Track) {
   const piers = pierSites(track);
   const hangers: { s: number; side: number; x: number; z: number; top: number }[] = [];
   for (let i = 1; i < piers.length; i++) {
-    const from = piers[i - 1].s, gap = piers[i].s - from, count = Math.ceil(gap / 21);
+    const from = piers[i - 1].s, gap = piers[i].s - from, count = Math.ceil(gap / 28);
     for (let j = 1; j < count; j++) {
       let best: (typeof hangers)[number] | null = null, cost = Infinity;
       for (let ds = -5; ds <= 5; ds += 1) for (const side of [1, -1]) {
         const s = from + j * gap / count + ds, p = track.at(s);
         const scale = side * 4.35 / Math.hypot(p.dx, p.dz), x = p.x + scale * p.dz, z = p.z - scale * p.dx;
         let top = Infinity;
-        for (const { min, max } of SLICE.mass) {
-          if (x < min[0] || x > max[0] || z < min[2] || z > max[2] || max[1] + SQUARE_Y < p.y) continue;
-          top = Math.min(top, min[1] + SQUARE_Y);
+        for (let h = Math.ceil(p.y / Skin.pitch) * Skin.pitch; h < p.y + 65; h += Skin.pitch) {
+          if (masonry(x, h + .01, z, .85)) { top = h; break; }
         }
         for (const f of FLOORS) {
           const [x0, x1, z0, z1] = f.floor;
@@ -114,7 +143,9 @@ export function bearings(track: Track) {
           const y = height(f, x, z);
           if (y > p.y - 6 && y < p.y - 1) { top = -Infinity; break; }
           if (x < x0 - 0.47 || x > x1 + 0.47 || z < z0 - 0.47 || z > z1 + 0.47 || y <= p.y - 6) continue;
-          top = Math.min(top, y - 0.18);
+          if (x < x0 + .65 || x > x1 - .65 || z < z0 + .65 || z > z1 - .65 || f.y[0] !== f.y[1]) {
+            if (y < top) { top = -Infinity; break; }
+          } else top = Math.min(top, y - .18);
         }
         const length = top - p.y, score = length + Math.abs(ds) * 5;
         if (length > 4.5 && length < 65 && score < cost) {

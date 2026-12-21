@@ -117,6 +117,46 @@ export class Skin {
         for (let j = low; j < high; j++) this.solid[index(i, j, k)] = 0;
       }
     }
+
+    // The light wells cut straight through three residential blocks. Give
+    // the west one a full-depth return, move the upper east wing back to
+    // the noodle-house roofline and seat the market pair on the same podium.
+    // These are all above the highest playable walk. Leave the street,
+    // rail and flight reservations below them untouched.
+    const fill = (x: number, X: number, z: number, Z: number, y: number, Y: number, solid = 1) => {
+      const left = (x - base[0]) / pitch, right = (X - base[0]) / pitch;
+      for (let k = (z - base[2]) / pitch; k < (Z - base[2]) / pitch; k++)
+        for (let j = y / pitch; j < Y / pitch; j++)
+          this.solid.fill(solid, index(left, j, k), index(right, j, k));
+    };
+    fill(-60, -45, -50, -40, 350, 425);
+    fill(-60, -50, -40, -35, 365, 440);
+    fill(-35, -15, -45, -35, 370, 435, 0);
+    fill(-35, -20, -60, -50, 325, 410);
+    fill(-35, -25, -60, -50, 410, 435);
+    fill(-35, -25, -50, -45, 345, 395);
+    fill(-110, -90, 50, 60, 340, 380);
+    fill(-110, -95, 50, 60, 380, 440);
+    fill(-110, -100, 50, 60, 440, 460);
+    this.seat();
+  }
+
+  // Work from the bottom up, after every subtraction. A cell can bear on
+  // the storey below or project one bay from a wall bearing at that level.
+  // It cannot hang from above, lean on a corner or extend another projection.
+  private seat(): void {
+    const a = this.solid;
+    const bearing = (i: number) => a[i] && a[i - size];
+    const row = size * size;
+    for (let y = 1; y < size; y++) for (let z = 0; z < size; z++) {
+      let i = index(0, y, z);
+      for (let x = 0; x < size; x++, i++) {
+        if (!a[i] || a[i - size]) continue;
+        if (x && bearing(i - 1) || x + 1 < size && bearing(i + 1)
+          || z && bearing(i - row) || z + 1 < size && bearing(i + row)) continue;
+        a[i] = 0;
+      }
+    }
   }
 
   // A third-person lens can slip behind a facade during a long fall or
@@ -183,3 +223,8 @@ export class Skin {
     }
   }
 }
+
+// Rail bearings, the camera shell and the renderer must all see the same
+// openings. The survey is immutable once the last light well is cut.
+let built: Skin | undefined;
+export const citySkin = (): Skin => built ??= new Skin();

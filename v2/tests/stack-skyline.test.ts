@@ -13,6 +13,23 @@ import { highPort, movePort } from '../src/cityscape/high-port';
 import { Geo } from '../src/look/geo';
 import { kiteVillage } from '../src/cityscape/kite-village';
 
+it('supports the occupied storeys after carving the light wells, courts and train line', () => {
+  const skin = new Skin(), m = Skin.pitch;
+  let occupied = 0;
+  for (let y = m/2; y < 500; y += m) for (let x = -190+m/2; x < 310; x += m) for (let z = -295+m/2; z < 205; z += m) {
+    if (!skin.inside(x, y, z)) continue;
+    occupied++;
+    if (y < m || skin.inside(x, y-m, z)) continue;
+    const wall = (a: number, b: number) => skin.inside(a, y, b) && skin.inside(a, y-m, b);
+    if (!wall(x-m,z) && !wall(x+m,z) && !wall(x,z-m) && !wall(x,z+m))
+      throw new Error('Unsupported storey at ' + [x,y,z]);
+  }
+  expect(occupied).toBeGreaterThan(730000);
+  expect(skin.inside(-27.5,407,-42.5)).toBe(false);
+  expect(skin.inside(-102.5,455,52.5)).toBe(true);
+  expect(skin.inside(-32.5,430,-52.5)).toBe(true);
+});
+
 it('keeps the workshops beyond the rail and the banners above the working yard', () => {
   for (const phone of [true, false]) {
     const g = new Geo();

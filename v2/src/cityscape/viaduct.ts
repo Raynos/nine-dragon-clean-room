@@ -55,8 +55,40 @@ export function viaduct(spec: StackRailSpec, track: Track) {
   }
   // The shoulders are wider than the stem. All the feet were selected
   // against occupied mass and kept clear of the traversable world above.
-  for (const { s, base } of piers) {
+  for (const { s, base, street } of piers) {
     const p = track.at(s), h = p.y - 1.63 - base;
+    if (street) {
+      const { x, z, cap } = street;
+      const span = Math.hypot(p.x-x, p.z-z), rise = cap - base;
+      const deck = street.id === 'S2' && z < -17;
+      // Shoes sit square on the street. The crosshead alone turns to
+      // follow the bend, so it meets the underside of the guideway.
+      g.at(x, base, z);
+      g.hex(cement).post(.96, rise, .96);
+      g.hex(IRON).post(1.04, .36, 1.04);
+      g.hex(WINE).post(1.02, .26, 1.02, 0, .36);
+      g.hex(GOLD).post(1.024, .042, 1.024, 0, .62);
+      for (const y of [1.38, rise-1.37]) g.hex(IRON).post(.99, .11, .99, 0, y);
+      // The same three cores carry the square platform above the beam.
+      if (deck) {
+        g.hex(cement).post(1.24, 1.8, 1.24, 0, rise-.16);
+        g.hex(IRON).box(1.72, .4, 4.78, 0, rise + 1.53, -.34);
+      }
+      g.at(0, rise, 0, Math.atan2(z-p.z, p.x-x));
+      g.hex(IRON).box(span+1.28, .61, .99, span/2);
+      g.hex(WINE).box(span+1.42, .15, 1.14, span/2, -.32);
+      g.hex(0x716555).box(1.28, .18, 1.05, span, .31);
+      if (span > 1.6) {
+        const run = span * .79, lift = run * .63;
+        for (const side of [-1, 1]) {
+          g.at(0, -lift - .27, side * .31, 0, 0, Math.atan2(lift, run));
+          g.hex(RED).box(Math.hypot(run, lift), .36, .22, Math.hypot(run, lift)/2);
+          g.pop();
+        }
+      }
+      g.pop().pop();
+      continue;
+    }
     g.at(p.x, base, p.z, Math.atan2(p.dx, p.dz));
     g.hex(cement).post(1.16, h, 1.02);
     g.hex(0x53473d).post(1.52, 0.92, 1.46);

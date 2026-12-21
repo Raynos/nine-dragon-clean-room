@@ -139,6 +139,17 @@ function landing(b: Build) {
   line(b, [-19.74, -4.281, 77.316], [2.636, -4.281, 75.167], 7);
   // E-a is the walkable upper storey, reached from both Food Deck
   // and the bypass. Leave its east lip free for the umbrella jump.
+  // A zinc market roof on the west wall. The short return bears on the
+  // north jamb. Keep the courtyard tree and the east jump in the open.
+  const top = F + 3.6;
+  b.box('metal', [-24.14, -14.28], [top, top + .21], [61.96, 73.91]);
+  b.box('slab', [-24.14, -23.84], [F + 2.83, top], [62, 73.91]);
+  for (const z of [62.18, 65.95, 69.72, 73.5]) {
+    b.box('red', [-24.08, -14.31], [top - .32, top + .02], [z - .11, z + .11], { soft:true, veil:true });
+    b.beam('metal', [-24, F + 1.57, z], [-18.43, top - .19, z], .18, .24, { soft:true, veil:true });
+    b.box('tube', [-20.8, -17.96], [top - .4, top - .31], [z - .05, z + .05], { soft:true });
+  }
+  b.box('red', [-14.49, -14.26], [top - .4, top + .11], [61.96, 73.91], { soft:true, veil:true });
   shop(b, X(82.896, -1), -11.368, -2, 7.43, 'tea', 3.041);
   awning(b, X(82.896, -1), -11.368, 1.547, 7.416, 1, 2.071);
   supper(b, -10.911, -2, 79.438, 0.548);

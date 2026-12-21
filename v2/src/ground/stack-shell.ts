@@ -1,6 +1,6 @@
 // Mesh and camera share the cut skyline, including the light wells,
 // the kite launch and the rooms cut into the first layer of housing.
-import { Skin } from '../cityscape/faces';
+import { citySkin, Skin } from '../cityscape/faces';
 import type { Veil } from '../core/physics';
 import { FLOORS, RAIL } from './atlas';
 
@@ -14,7 +14,7 @@ export function stackShell(): Veil[] {
     const [x, y, z] = RAIL.line[i], [a, b, c] = RAIL.line[i - 1];
     near.push([Math.min(x, a), Math.max(x, a), Math.min(z, c), Math.max(z, c), Math.min(y, b), Math.max(y, b) + 5]);
   }
-  const skin = new Skin(), m = Skin.pitch;
+  const skin = citySkin(), m = Skin.pitch;
   const lo = (v: number) => Math.floor((v - 9) / m), hi = (v: number) => Math.ceil((v + 9) / m);
   const axis = (i: number) => [Math.min(...near.map(b => lo(b[i]))), Math.max(...near.map(b => hi(b[i + 1])))];
   const [l, r] = axis(0), [n, s] = axis(2), [bottom, top] = axis(4);
