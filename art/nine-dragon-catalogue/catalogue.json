@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T04:48:47.624316+00:00",
+  "updated": "2026-12-21T04:50:36.900208+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -9537,10 +9537,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-ward-repair",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lionfish-works-wrench-rack-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-ward-repair"
+      ]
     },
     {
       "id": "workshop-service.radio-receiver-chassis",
@@ -9588,10 +9591,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-ward-repair",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-orchid-hour-magnifier-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-ward-repair"
+      ]
     },
     {
       "id": "workshop-service.desk-task-lamp",
@@ -9776,10 +9782,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-nine-reeds-atelier",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-magpie-moon-shears-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-nine-reeds-atelier"
+      ]
     },
     {
       "id": "workshop-service.tailor-tape",
@@ -27818,6 +27827,45 @@
     }
   ],
   "packs": [
+    {
+      "name": "Orchid Hour optical bench magnifier V2",
+      "desc": "Biconvex transparent glass, original inspection card, pierced clock wheels and open support links. Actual native Cycles through-lens proof, 32 thickness rays, 6 rim/4 open controls, 6 arm slots, 8 gear-spoke windows and four grounded feet per tier. 19230/10714/5618 tris 8 draws, deterministic validation and native imports.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-orchid-hour-magnifier-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-orchid-hour-magnifier-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-orchid-hour-magnifier-v2-2.webp",
+        "previews/ultra-orchid-hour-magnifier-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Magpie Moon fabric shears display V2",
+      "desc": "Twin lacquered pearl-inset grips, engraved steel, enamel magpie moon and original jacquard display rest. 28201/11880/5891 tris three draws, real grip openings 10 negative/20 positive controls per tier, original mat supports 105 checks and .22mm clearance; no collisions with matched new tape and original mat.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-magpie-moon-shears-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-magpie-moon-shears-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-magpie-moon-shears-v2-2.webp",
+        "previews/ultra-magpie-moon-shears-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Lionfish Works metric wrench rack V2",
+      "desc": "Five independently removable 8/10/12/14/17mm broached 12-point combination wrenches. 12 measured jaw sections/tier, 28 rail holes+56 controls; native peg seat .002–.005mm. 22760/13168/6750 tris 6 draws, actual 2.95s pickup clip. Exact distinct South Ward donor.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lionfish-works-wrench-rack-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-lionfish-works-wrench-rack-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-lionfish-works-wrench-rack-v2-2.webp",
+        "previews/ultra-lionfish-works-wrench-rack-v2-3.webp"
+      ]
+    },
     {
       "name": "Twin Koi divided repair parts tray V2",
       "desc": "Original divided enamel tray, eleven individually seated machine screws, five truly bored brass nuts. All 120 hardware pairs clear; actual original neighbor work order, cloth and pencil retained. 19322/11466/5260 triangles three draws; deterministic Blender reimport and zero Khronos issues. Native static counter proof.",
