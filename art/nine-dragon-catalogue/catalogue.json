@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T01:42:55.022282+00:00",
+  "updated": "2026-12-21T01:45:06.725813+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1077,10 +1077,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainward-eighteen-steps",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-reed-mark-buttress-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainward-eighteen-steps"
+      ]
     },
     {
       "id": "taiping-ward.dentist-chair",
@@ -6409,10 +6412,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-room-four-apartment",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-ferry-cot-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-room-four-apartment"
+      ]
     },
     {
       "id": "micro-apartments.small-desk",
@@ -27365,6 +27371,31 @@
     }
   ],
   "packs": [
+    {
+      "name": "Reed Mark granite retaining buttress V2",
+      "desc": "Battered masonry, historic register relief, actual through drains; 18 original datum samples match, 25 drains clear and original tie eyes fit. 9,370/4,202 tris; decorative visual asset.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-reed-mark-buttress-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-reed-mark-buttress-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-reed-mark-buttress-v2-2.webp",
+        "previews/ultra-reed-mark-buttress-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Blue Ferry folding apartment cot V2",
+      "desc": "Original 1.974×0.742×0.427m open envelope. Actual 2.77s fold clip stows to 245mm; native 68-frame floor checks and 14 cloth/frame intersection controls each. 41,870/17,962 tris.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-ferry-cot-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-blue-ferry-cot-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-blue-ferry-cot-v2-2.webp"
+      ]
+    },
     {
       "name": "Evening Ferry repair bench oxford V2",
       "desc": "Real stitched vamp/wing, ten genuine eyelets, 36/20 brogue holes, separate tongue, collar and laces. Original 7,812-triangle donor shoe replaced only on actual bench in native proof. Static bench shoe, 33,696/12,048 tris.",
