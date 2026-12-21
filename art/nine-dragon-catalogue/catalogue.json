@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T05:57:12.252262+00:00",
+  "updated": "2026-12-21T05:58:20.732492+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -14130,10 +14130,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material/FX",
-      "scope": "Actual authored RGBA decal; texture asset not scene proof",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-decals",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tamarind-yard-decals-v2",
       "preview": null,
-      "acceptance": "Source atlas, measured placement hint and alpha validation. Apply only to logically localized surfaces."
+      "acceptance": "Source atlas, measured placement hint and alpha validation. Apply only to logically localized surfaces.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-decals"
+      ]
     },
     {
       "id": "urban-decals.chalk-inspection-ticks",
@@ -14146,10 +14149,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material/FX",
-      "scope": "Actual authored RGBA decal; texture asset not scene proof",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-decals",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tamarind-yard-decals-v2",
       "preview": null,
-      "acceptance": "Source atlas, measured placement hint and alpha validation. Apply only to logically localized surfaces."
+      "acceptance": "Source atlas, measured placement hint and alpha validation. Apply only to logically localized surfaces.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-decals"
+      ]
     },
     {
       "id": "urban-decals.concrete-aggregate-chips",
@@ -14162,10 +14168,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material/FX",
-      "scope": "Actual authored RGBA decal; texture asset not scene proof",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-decals",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tamarind-yard-decals-v2",
       "preview": null,
-      "acceptance": "Source atlas, measured placement hint and alpha validation. Apply only to logically localized surfaces."
+      "acceptance": "Source atlas, measured placement hint and alpha validation. Apply only to logically localized surfaces.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-decals"
+      ]
     },
     {
       "id": "urban-decals.worn-wheel-track",
@@ -14178,10 +14187,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material/FX",
-      "scope": "Actual authored RGBA decal; texture asset not scene proof",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-decals",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tamarind-yard-decals-v2",
       "preview": null,
-      "acceptance": "Source atlas, measured placement hint and alpha validation. Apply only to logically localized surfaces."
+      "acceptance": "Source atlas, measured placement hint and alpha validation. Apply only to logically localized surfaces.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-decals"
+      ]
     },
     {
       "id": "urban-labels.community-notice",
@@ -14270,10 +14282,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material/FX",
-      "scope": "Original fictional text and typographic RGBA asset, not a model",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-labels",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-quay-letterpress-v2",
       "preview": null,
-      "acceptance": "Original source, atlas alpha, legible near view, correct surface aspect/scale."
+      "acceptance": "Original source, atlas alpha, legible near view, correct surface aspect/scale.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-labels"
+      ]
     },
     {
       "id": "urban-labels.repair-tag",
@@ -14286,10 +14301,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material/FX",
-      "scope": "Original fictional text and typographic RGBA asset, not a model",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-labels",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-quay-letterpress-v2",
       "preview": null,
-      "acceptance": "Original source, atlas alpha, legible near view, correct surface aspect/scale."
+      "acceptance": "Original source, atlas alpha, legible near view, correct surface aspect/scale.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-labels"
+      ]
     },
     {
       "id": "urban-labels.laundry",
@@ -14302,10 +14320,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material/FX",
-      "scope": "Original fictional text and typographic RGBA asset, not a model",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-labels",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-quay-letterpress-v2",
       "preview": null,
-      "acceptance": "Original source, atlas alpha, legible near view, correct surface aspect/scale."
+      "acceptance": "Original source, atlas alpha, legible near view, correct surface aspect/scale.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-labels"
+      ]
     },
     {
       "id": "urban-labels.market-price",
@@ -14318,10 +14339,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material/FX",
-      "scope": "Original fictional text and typographic RGBA asset, not a model",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-labels",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-quay-letterpress-v2",
       "preview": null,
-      "acceptance": "Original source, atlas alpha, legible near view, correct surface aspect/scale."
+      "acceptance": "Original source, atlas alpha, legible near view, correct surface aspect/scale.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-labels"
+      ]
     },
     {
       "id": "urban-labels.market-pickup",
@@ -28157,6 +28181,36 @@
     }
   ],
   "packs": [
+    {
+      "name": "Quay Letterpress traditional local labels V2",
+      "desc": "Four existing label rows, eight native straight-alpha/PBR carriers, zero new models. Distinct rent notice, repair tag, laundry placard and market price at exact 240×350/130×200/240×300/130×160mm dimensions. Actual workshop aperture and punched laundry screw holes, physical-scale receiver and matched source photos. 8 deterministic validated imports.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-quay-letterpress-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 8,
+      "materialCarrierGLBs": 8,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-quay-letterpress-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-quay-letterpress-v2-2.webp",
+        "previews/ultra-quay-letterpress-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Tamarind Yard mineral, chalk, aggregate and wheel wear V2",
+      "desc": "Four existing decals, eight native sample carriers and 24 PBR maps, zero new models. Exact 16-cell original atlas recovered, physical original dimensions and 18 tread pulses per 1.40m. Mineral arc clear centre, three chalk inspection ticks and aggregate spalls; coverage centroid ≤0.34% drift. 32 files byte-identical replay, all 8 native reimports and Khronos zero errors/warnings.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tamarind-yard-decals-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 8,
+      "materialCarrierGLBs": 8,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-tamarind-yard-decals-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-tamarind-yard-decals-v2-2.webp",
+        "previews/ultra-tamarind-yard-decals-v2-3.webp"
+      ]
+    },
     {
       "name": "Four Counterfoils local labels V2",
       "desc": "Four existing municipal/commercial labels, eight native alpha/PBR carriers, zero prop models. Exact scales 22×32,10×13,14×18,18×22cm. Jasmine graphic wraps actual 53mm-radius caddy; receipt lower edge curves 6mm. Four exact source crops verified; deterministic glTFs no errors/warnings, NPOT informational notices. Actual applied receiver photos.",
