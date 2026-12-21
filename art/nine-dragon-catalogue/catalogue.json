@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T07:45:07.422720+00:00",
+  "updated": "2026-12-21T07:47:44.563305+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -20957,10 +20957,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-market-food",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-six-fold-kitchen-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-market-food"
+      ]
     },
     {
       "id": "ultra-market-food.pleated-jiaozi-platter",
@@ -22012,10 +22015,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ornament-workshop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sixth-moon-lotus-fanlight-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ornament-workshop"
+      ]
     },
     {
       "id": "ultra-ornament-workshop.pierced-coin-screen",
@@ -28586,6 +28592,36 @@
     }
   ],
   "packs": [
+    {
+      "name": "Six Fold Kitchen • bamboo bao steamer",
+      "desc": "Six individually folded closed bao with two genuinely recessed char siu cavities, actual filling visible on 49/49 samples. Original cane basket retained, native separately liftable servings tested across all three tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-six-fold-kitchen-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-six-fold-kitchen-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-six-fold-kitchen-v2-2.webp",
+        "previews/ultra-six-fold-kitchen-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Sixth Moon • pierced lotus transom",
+      "desc": "Seven real open vaulted lotus buds, jade petals, shell inlay and bronze seed pod. Twenty sight rays and seven solid controls per tier; original paired arches and sill preserved.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sixth-moon-lotus-fanlight-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sixth-moon-lotus-fanlight-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sixth-moon-lotus-fanlight-v2-2.webp",
+        "previews/ultra-sixth-moon-lotus-fanlight-v2-3.webp"
+      ]
+    },
     {
       "name": "Reedbank • scholar inkstone and brush",
       "desc": "Integral violet-shale grind slope and wet reservoir, actual tapered ribbon fibers and silk eye, independent brush lift. 9.34–9.48 mm dip, original near bounds and all lower-tier fit checked.",
