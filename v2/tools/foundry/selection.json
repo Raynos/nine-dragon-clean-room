@@ -438,5 +438,84 @@
       11
     ],
     "albedo": 0.72
+  },
+  "kiln-draft": {
+    "ref": "f6e524498c3597d5884dc56838356439a6eb2f50",
+    "target": "dragon-vein.industrial-fan-grille",
+    "member": "packs/ultra-dragon-vein-extractor-v2/dragon-vein-extractor-v2-runtime.zip!models/dragon-vein.industrial-fan-grille.mid.glb",
+    "sha256": "2c1ce74b311019df7c89db26919fee9bb4992249c9307b0ee0f3e8f9e3333f42",
+    "width": 448,
+    "detail": 120,
+    "sizes": {
+      "0": 256,
+      "8": 140
+    },
+    "retain": 0.263,
+    "faceted": [
+      1,
+      2,
+      3,
+      4,
+      7
+    ],
+    "rotor": {
+      "material": 1,
+      "pivot": [
+        -0.03,
+        1.7,
+        -0.19
+      ],
+      "period": 1.84
+    }
+  },
+  "kiln-return": {
+    "ref": "f6e524498c3597d5884dc56838356439a6eb2f50",
+    "target": "dragon-vein.condensate-pipe",
+    "member": "packs/ultra-verdant-flow-condensate-v2/verdant-flow-condensate-v2-runtime.zip!models/condensate-pipe-mid.glb",
+    "sha256": "27475bdb38c62a086c1d8e56670df101d7ada7641a4589a209cd85d80730bc4a",
+    "width": 512,
+    "detail": 94,
+    "sizes": {
+      "0": 256,
+      "6": 132,
+      "7": 155
+    },
+    "retain": 0.22,
+    "faceted": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "kiln-light": {
+    "ref": "f6e524498c3597d5884dc56838356439a6eb2f50",
+    "target": "dragon-vein.maintenance-work-light",
+    "member": "packs/ultra-ward-lantern05-worklight-v2/game-kit.zip!runtime/ward-lantern-mid.glb",
+    "sha256": "0104bdc58eb270b7c78811e3dcd6867a88ea7ea87e3bc00deae319012500e1d4",
+    "width": 320,
+    "detail": 70,
+    "glow": {
+      "8": 1.03,
+      "9": 0.39,
+      "11": 0.9
+    },
+    "retain": 0.098,
+    "faceted": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "loop": "Inspection_Aim"
   }
 }

@@ -219,8 +219,11 @@ def documents(snapshot, decisions, selected):
         "**Next** names a worthwhile in-game comparison. **Hold** identifies a specific obstacle. "
         "**Source** means there is no current portable model in the handoff. **Unreviewed** marks a target without a recorded choice. "
         "Only the illustrated comparisons document an in-game review.", "",
-        f"This pass places {stats['Use']} signatures and {len(active-required)} shared pieces in the game. "
-        f"It keeps the existing design for {stats['Keep']}, nominates {stats['Next']} for camera comparisons, "
+        f"The {len(selected)} selected models cover {len(active)} briefs, including "
+        f"{stats['Use']} district signatures and {len(active-required)} shared targets. "
+        "One brief can supply several models, such as the egret and camellia planters. "
+        "The following counts cover district signatures. "
+        f"The review keeps the existing design for {stats['Keep']}, nominates {stats['Next']} for camera comparisons, "
         f"holds {stats['Hold']} for specific changes and flags {stats['Source']} for source review. "
         "The older chessboard, telephone and night desk have separate adaptations.", "",
     ]

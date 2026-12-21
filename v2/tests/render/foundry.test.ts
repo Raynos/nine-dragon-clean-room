@@ -10,6 +10,8 @@ import { CARP, TIDE } from '../../src/cityscape/court-furniture';
 import { DISPENSARY, PHARMACY } from '../../src/cityscape/pharmacy';
 import { REPAIRS } from '../../src/cityscape/ward-dentist';
 import { propMotion, readMotion } from '../../src/cityscape/prop-motion';
+import { FITTINGS } from '../../src/cityscape/kiln';
+import { ROW } from '../../src/places/stack/heat-network';
 import { SWALLOW, BOOK, BOARD } from '../../src/cityscape/repair-shelf';
 import { COVERED_ROAD, repairLedge } from '../../src/look/street-plan';
 import { Prop, unpackProp } from '../../src/cityscape/foundry';
@@ -176,4 +178,44 @@ it('supports the fan and the book on a physical shelf and leaves the repair aisl
     expect(px-x).toBeLessThan(depth-.18);
   }
   expect(SWALLOW[1]+SWALLOW[4]!*.511).toBeLessThan(BOARD[1]);
+});
+
+it('keeps both inspection heads on their hinges and the impeller inside its cage', () => {
+  for (const [file,site,count] of [
+    ['kiln-draft',FITTINGS.fan,1], ['kiln-light',FITTINGS.lamp,2], ['kiln-return',FITTINGS.pipe,0],
+  ] as const) {
+    const {geometry,tracks} = unpackProp(payload(file));
+    const base = new T.Mesh(geometry,new T.MeshStandardMaterial());
+    base.position.set(site[0],site[1],site[2]);
+    base.rotation.y=site[3];
+    base.scale.setScalar(site[4]??1);
+    const motion = tracks && propMotion(base,tracks);
+    expect(base.children).toHaveLength(count);
+    const point=new T.Vector3(), shaft=new T.Vector3();
+    for (const q of [0,.125,.25,.5,.75,.98,1]) {
+      motion?.update(tracks![0].period*q);
+      base.updateMatrixWorld();
+      const bounds = new T.Box3().setFromObject(base,true);
+      expect(bounds.min.x > -65.5 || bounds.min.y>ROW+2.792).toBe(true);
+      for(const [i,head] of base.children.entries()) {
+        shaft.fromArray(tracks![i].pivot);
+        expect(head.localToWorld(shaft.clone()).distanceTo(base.localToWorld(shaft))).toBeLessThan(1e-5);
+      }
+      if(file==='kiln-draft') {
+        const blade=base.children[0], centre=new T.Vector3().fromArray(tracks![0].pivot);
+        if(q===.25) expect(blade.rotation.z).toBeCloseTo(Math.PI/2,5);
+        let maxRadius=0;
+        for(let i=tracks![0].start;i<geometry.index!.count;i++) {
+          point.fromBufferAttribute(geometry.getAttribute('position'),geometry.index!.getX(i));
+          point.applyMatrix4(blade.matrix).sub(centre);
+          maxRadius=Math.max(maxRadius,Math.hypot(point.x,point.y));
+        }
+        expect(maxRadius).toBeLessThan(.249);
+        expect(maxRadius).toBeGreaterThan(.23);
+      }
+    }
+    motion?.dispose();
+    geometry.dispose();
+    base.material.dispose();
+  }
 });

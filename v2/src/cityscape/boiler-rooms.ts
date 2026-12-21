@@ -4,6 +4,7 @@ import { Geo, S, V3 } from '../look/geo';
 import { SQUARE_Y } from '../ground/atlas';
 import { WORKS_DRUMS } from '../places/stack/vein';
 import { ROW } from '../places/stack/heat-network';
+import { KILN, FITTINGS } from './kiln';
 import { BOTH } from './hoist';
 
 const INK=0x241e1a, IRON=0x42413b, COPPER=0xb7743f, JADE=0x24574f;
@@ -74,7 +75,7 @@ function collectors(g:Geo, phone:boolean) {
   }
 }
 
-const kilns = [22.84,26.918,31.062];
+const kilns = [22.84,KILN,31.062];
 function hearth(g:Geo, phone:boolean) {
   // The furnace bricks stay sunk in the wall. The firebox has a second
   // face just behind the iron bars. Inspection slots leak the same light.
@@ -111,13 +112,29 @@ function passage(g:Geo, phone:boolean) {
     hearth(g,phone);
     g.pop();
     g.at(-65.017,y,z,-Math.PI/2);
-    g.hex(JADE).surf(S.paintedMetal).box(3.929,3.861,.105,0,1.916,.015);
+    g.hex(JADE).surf(S.paintedMetal).box(3.929,3.861,.105,0,1.916,z===KILN?-.405:.015);
+    if(z===KILN){
+      // The fan sits inside a recess, leaving the centre rail for the lamps.
+      g.hex(IRON).box(.319,3.865,.374,0,1.918,-.026);
+      g.hex(INK).box(3.924,.862,.425,0,3.427,-.175);
+      g.hex(COPPER).box(.055,2.6,.137,.174,1.624,.026);
+    }
     for(const d of BOTH) {
       const x=d*.979;
-      g.hex(INK).box(1.831,2.698,.113,x,1.631,.054);
-      g.hex(IRON).box(1.759,2.586,.137,x,1.629,.058);
-      g.hex(RED).box(1.681,1.138,.146,x,2.282,.063);
-      for(let i=-3; i<=3; i++) g.hex(INK).box(1.467,.069,.087,x,2.261+i*.131,.134);
+      if(z===KILN && d<0) {
+        g.hex(INK).box(1.831,2.7,.123,x,1.631,-.334);
+        g.hex(IRON).box(1.759,1.398,.141,x,1.034,.058);
+        g.hex(RED).box(1.752,.178,.146,x,2.854,.063);
+        for (const side of BOTH) {
+          g.hex(RED).box(.376,1.044,.146,x+side*.69,2.255,.063);
+          g.hex(COPPER).box(.044,1.024,.169,x+side*.52,2.255,.063);
+        }
+      } else {
+        g.hex(INK).box(1.831,2.698,.113,x,1.631,.054);
+        g.hex(IRON).box(1.759,2.586,.137,x,1.629,.058);
+        g.hex(RED).box(1.681,1.138,.146,x,2.282,.063);
+        for(let i=-3; i<=3; i++) g.hex(INK).box(1.467,.069,.087,x,2.261+i*.131,.134);
+      }
       g.hex(COPPER).box(.392,.116,.094,x+d*.516,1.492,.107);
       g.hex(IRON).box(.217,3.97,.177,d*1.963,1.966,.039);
       g.hex(COPPER).box(.113,3.97,.191,d*1.967,1.966,.052);
@@ -132,6 +149,17 @@ function passage(g:Geo, phone:boolean) {
     // Joint rings on the return pipe going into the condenser.
     g.hex(INK).cyl(.476,.476,.268,phone?8:12,-70.404,y+4.047,z,'z');
     g.hex(COPPER).cyl(.484,.484,.091,phone?8:12,-70.404,y+4.047,z+.087,'z');
+  }
+  // Both tails turn back into the wall above the clear passage. The
+  // coupling is bolted down to a shelf with two diagonal braces.
+  const [x,h,mid] = FITTINGS.pipe;
+  g.hex(IRON).surf(S.paintedMetal).box(.493,.067,1.813,x,h-.034,mid);
+  for(const side of BOTH) {
+    const z=mid+side*.631;
+    g.hex(IRON).box(1.307,.067,.12,x+.616,h-.049,z);
+    g.hex(COPPER).tube([V3(x+.201,h-.041,z),V3(x+1.052,h+.544,z)],.054,5);
+    g.hex(JADE).tube([V3(x,h+.358,mid+.828*side),V3(x,h+.358,mid+1.209*side),
+      V3(x+.147,h+.358,mid+1.411*side),V3(x+.479,h+.358,mid+1.435*side)],.135,8);
   }
   for (const d of BOTH) {
     g.hex(IRON).cyl(.134,.134,14.064,7,-65.381,y+3.422+.141*d,19.992,'z',true);

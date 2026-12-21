@@ -8,14 +8,20 @@ import { HAWK_ARENA as A } from '../places/stack/hawk';
 import { GAUGE } from '../places/stack/defense';
 import { PRESSURE } from '../places/stack/heat';
 import { PRACTICE } from '../places/stack/vein';
+import { BLEED } from './heat-network';
 import { AMBER, BOTH, CIRCLE, JADE, STEEL } from './hoist';
 import type { OpenVents, SurgeState } from './pressure';
 
 const OUTLETS = [A.riser,A.duelVent,...A.pipeVents,...PRESSURE.routes.map(r => r.at),PRACTICE,GAUGE.blow];
 const HEIGHTS = [12.5,5,5,5,29.5,29.5,12.08,4.47];
 const RADII = [1.391,1.169,1.169,1.169,1.506,1.506,1.414,.85];
-const PULSE = [0,1,2,3,4,5,6,7] as const;
+const PULSE = [0,1,2,3,4,5,6,7,8] as const;
 export type HawkState = Hawk['state'];
+
+/** The pressure that moves the hand also changes the height of the bleed. */
+export function bleedHeight(needle:number) {
+  return Math.max(.4,Math.min(1,.539-needle*.231));
+}
 
 function jets(noise: THREE.Texture, phone: boolean) {
   const time = uniform(0), amount = PULSE.map(() => uniform(0));
@@ -27,8 +33,14 @@ function jets(noise: THREE.Texture, phone: boolean) {
   // basis for the corner offset so the vent can be seen straight down
   // or up from an umbrella without revealing intersecting flat cards.
   const q = fract(time.mul(c.b.mul(.123).add(.294)).add(c.r)), wakeAngle = q.mul(4.727).add(c.r.mul(6.427));
-  const altitude = q.mul(h).mul(active), drift = q.mul(.524).add(.148);
-  const centre = p.sub(vec3(f.x.sub(.5),f.y.sub(.5),0)).add(vec3(sin(wakeAngle).mul(drift),altitude,sin(wakeAngle.add(2.146)).mul(drift)));
+  // The small brass outlet exhausts along the rim. Give it no lift
+  // marker and keep the same plume material, vertex basis and draw.
+  const relief = step(7.5,c.w);
+  const altitude = q.mul(h).mul(active), drift = mix(q.mul(.524).add(.148),q.mul(.153),relief);
+  const curl = q.mul(q).mul(relief);
+  const centre = p.sub(vec3(f.x.sub(.5),f.y.sub(.5),0))
+    .add(vec3(sin(wakeAngle).mul(drift).add(curl.mul(.196)),altitude,
+      sin(wakeAngle.add(2.146)).mul(drift).sub(curl.mul(.743))));
   const horizontal = cameraViewMatrix.mul(vec4(1,0,0,0)).xy;
   const vertical = cameraViewMatrix.mul(vec4(0,1,0,0)).xy;
   const depth = cameraViewMatrix.mul(vec4(0,0,1,0)).xy;
@@ -41,7 +53,8 @@ function jets(noise: THREE.Texture, phone: boolean) {
   const fade = float(1).sub(smoothstep(.054,.497,length(f.xy.sub(.5))));
   const alpha = float(1).sub(smoothstep(.517,.986,q)).mul(smoothstep(0,.094,q)).mul(fade)
     .mul(foam).mul(smoothstep(.008,.16,active)).mul(smoothstep(.087,.843,length(centre.sub(cameraPosition))));
-  mist.colorNode = mix(vec3(.613,.641,.636),vec3(1.137,1.471,1.477),cloud.r);
+  const steam = mix(vec3(.613,.641,.636),vec3(1.137,1.471,1.477),cloud.r);
+  mist.colorNode = mix(steam,steam.mul(vec3(1.41,.953,.609)),relief.mul(float(1).sub(q)));
   mist.opacityNode = alpha.mul(phone ? .391:.274);
   mist.name = 'Steam • pressure and bleed';
   // A narrow strip pinned at its foot. Its free tip rises in the jet
@@ -96,11 +109,15 @@ export class Plumes {
           .grid(1,1,(u,v,o) => o.set(p.x+Math.sin(angle)*gap+u-.5,p.y+.052+v-.5,p.z+Math.cos(angle)*gap),1,1);
       }
     }
+    for (let j=0;j<(phone?9:14);j++) {
+      haze.surf(8).color(j*.61803399,1.817,.301+.081*Math.sin(j*2.47))
+        .grid(1,1,(u,v,o)=>o.set(BLEED.x+u-.5,BLEED.y+v-.5,BLEED.z),1,1);
+    }
     const steam = new THREE.Mesh(haze.build(),this.jets.mist);
     steam.renderOrder = 2;
     this.group.add(new THREE.Mesh(iron.build(),paint),new THREE.Mesh(flags.build(),this.jets.ribbon),steam);
   }
-  update(seconds:number,hawk:HawkState,surge:SurgeState,pursuit=0,purge=0,vents?:OpenVents) {
+  update(seconds:number,hawk:HawkState,surge:SurgeState,pursuit=0,purge=0,vents?:OpenVents,needle=0) {
     this.jets.time.value = seconds;
     for (const [i,v] of hawk.vents.entries()) {
       this.jets.amount[i].value = v.phase === 'blow' ? 1 : v.phase === 'hiss' ? .146+.032*Math.sin(seconds*18.2) : 0;
@@ -109,6 +126,7 @@ export class Plumes {
     // The pursuit borrows the north mouth even if the optional surge
     // event is idle. Warn at the grating before the full column goes up.
     if(pursuit) this.jets.amount[4].value=Math.max(this.jets.amount[4].value,pursuit);
+    this.jets.amount[8].value = bleedHeight(needle);
     this.jets.amount[7].value=Math.min(1,Math.max(0,(purge-14.42)*.8));
     this.jets.amount[6].value = .986 + .013*Math.sin(seconds*3.917);
   }

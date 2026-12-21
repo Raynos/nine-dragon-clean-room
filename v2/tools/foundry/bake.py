@@ -260,6 +260,20 @@ def bake(spec):
     raw = source(spec)
     model = Model(raw)
     parts = list(model.pieces(spec))
+    if spin := spec.get("rotor"):
+        # Some exports combine a stationary guard and a distinct impeller
+        # material in one node. Keep the guard still. Express the rotation
+        # using the same rigid joint format as an authored clip.
+        if model.tracks or spin["period"] <= 0:
+            raise ValueError("Expected one stationary base and a free rotor")
+        pivot = np.array(spin["pivot"], dtype=float)
+        turn = np.linspace(0, np.pi, 5)
+        zeros = np.zeros_like(turn)
+        keys = np.column_stack((zeros, zeros, np.sin(turn), np.cos(turn)))
+        parts.sort(key=lambda p: p[0] == spin["material"])
+        model.bindings = [int(p[0] == spin["material"]) for p in parts]
+        model.tracks.append(dict(parent=0, pivot=pivot, period=spin["period"],
+                                 keys=keys.round(7).ravel().tolist()))
     if "retain" in spec:
         parts = list(reduce_detail(parts, spec["retain"], spec.get("faceted", [])))
     place, image, dimensions = atlas(model, parts, spec)

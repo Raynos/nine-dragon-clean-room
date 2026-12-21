@@ -78,6 +78,10 @@ function header(g: Geo, phone: boolean) {
   }
 }
 
+// The relief mouth is on the lower rim, outside the red ticks and
+// the swept needle. The wisp and the metal tube share the same lip.
+export const BLEED = {x:GAUGE.x+1.048, y:GAUGE.y-1.346, z:GAUGE.z+1.299};
+
 function dial(g:Geo, phone:boolean) {
   const {x,y,z,r} = GAUGE;
   const n = phone ? 22 : 43;
@@ -117,6 +121,15 @@ function dial(g:Geo, phone:boolean) {
   for (let i=-2; i<=2; i++)
     g.hex(BONE).box(i===0?.247:.083,.146,.023,i*.194,0,.028);
   g.pop().pop();
+
+  const lip = BLEED;
+  g.hex(BRONZE).surf(S.bareMetal).tube([
+    V3(x+.217,y-1.06,z+1.143), V3(x+.576,y-1.348,z+1.37),
+    V3(x+.643,y-1.521,z+1.423),V3(lip.x-.129,lip.y-.235,lip.z),
+    V3(lip.x,lip.y-.174,lip.z),V3(lip.x,lip.y-.027,lip.z)],.073,8);
+  g.hex(PLUM).cyl(.121,.114,.089,8,lip.x,lip.y-.131,lip.z);
+  g.hex(BRASS).cyl(.101,.103,.057,12,lip.x,lip.y-.057,lip.z);
+  g.hex(DARK).cyl(.069,.069,.009,10,lip.x,lip.y-.006,lip.z);
 }
 
 // The three small supply lines keep their original colours through both
@@ -194,6 +207,7 @@ export function heatLamps(look: Look) {
     lamp(-66.724,ROW+3.639,z,WARM,6.83,4.215);
   for(const z of [13.124,18.429,23.367,28.529,32.663])
     lamp(-69.412,ROW+3.674,z,EMBER,13.23,6.4);
+  lamp(-65.763,ROW+2.331,26.918,[1,.836,.568],2.376,2.48);
   lamp(-9.723,ROW+4.871,10.271,BLUE,17.65);
 }
 

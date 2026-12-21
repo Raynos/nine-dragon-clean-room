@@ -179,6 +179,22 @@ The three files total 115,162 bytes. The close phone view went from 51 to 57 dra
 
 For another articulated delivery, pin a named `loop` in the selection and use one site per moving model. This path accepts rigid parts with evenly spaced quaternion keys, translation-only bind poses at pivots, a fixed base and contiguous joint ranges. The offline baker rejects unsupported animation. Continue to use the character pipeline for skinned actors.
 
+## Dragon Vein · the middle furnace
+
+| Before | After |
+| --- | --- |
+| ![Identical louvres along the passage](photos/foundry/kiln-before.jpg) | ![Forced draught and two inspection lamps](photos/foundry/kiln-after.jpg) |
+| ![Copper lines above the door](photos/foundry/kiln-1-before.jpg) | ![A bracket supports the short marked coupling](photos/foundry/kiln-1-after.jpg) |
+| [Passage](photos/foundry/kiln-2-before.jpg) · [Phone](photos/foundry/kiln-before-phone.jpg) | [Passage](photos/foundry/kiln-2-after.jpg) · [Phone](photos/foundry/kiln-after-phone.jpg) · [Downloads blocked](photos/foundry/kiln-fallback.jpg) |
+
+**Use** three pieces at one working bay. The condensate line needs a shelf at the level of the two feet, with its elbows behind the brass guards. The two inspection heads keep their original `Inspection_Aim` tracks. The upper light casts a warm pool on the post. Keep the lamp pair together here. Their cable and base plates barely clear the centre rail.
+
+The export for the industrial fan has a distinct impeller material in the same mesh as the housing. The bake gives that material one turn every 1.84 seconds on the measured shaft. It leaves the wire guard still. The off-centre blade tips stay inside the rim through the turn. Future versions should export the impeller as a child on that axis. The [geometry test](../../../v2/tests/render/foundry.test.ts) checks both hinges, rotation, blade radius and clear passage for every sample.
+
+**Keep** the live Pipe Gate needle. Neither the three blank gauges from Pump Cathedral nor the three valve wheels from Three Crowns can take its place. The [bleed at the rim](REALISM.md#dragon-vein--the-pressure-line) follows the pressure the player actually changed.
+
+The three downloads total 152,893 bytes, requested only near this bay. In a matched landscape WebGL2 pass, looking up from the end of the return shelf cost 937,124 triangles in 186 calls before and 956,605 in 192 after. Turning on the spot toward the fan cost 593,441 in 147 before and 612,722 in 153 after. The earlier approach had fewer surrounding buildings in memory and undercounted this corner. Check it again after changing visibility or adding a second bank.
+
 ## Updating an accepted prop
 
 1. Fetch `origin/art` and record its full commit. Compare the new asset, its variants, its placement contract and our previous reason for keeping or declining it.

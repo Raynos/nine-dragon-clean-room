@@ -1,6 +1,6 @@
 # The first 40 metres · A realism pass for Covered Road
 
-20 December 2026 · [Graphics Maxx](GRAPHICS-MAXX.md#the-first-40-metres) · [Levels 1–6](LEVELS-1-6.md) · **Built so far · towel and window light, noodle shop drainage, Waterworks, temple offerings and Through-Tower Station**
+20 December 2026 · [Graphics Maxx](GRAPHICS-MAXX.md#the-first-40-metres) · [Levels 1–6](LEVELS-1-6.md) · **Built so far · towel and window light, noodle shop drainage, Waterworks, temple offerings, Through-Tower Station and Dragon Vein**
 
 **Make the player look up, choose a window and find the way there.** Start with the reflection of a red sign on a wet slab. A gust pulls the steam aside. Laundry lifts and a bridge comes into view. Shan points out the blue towel. Even if the player takes the stairs before he speaks, they can see the towel from the opposite landing and the same shop through the rail below. That connection is the point of the extra realism.
 
@@ -49,6 +49,18 @@ The middle carriage has a warm strip above its door. Watch the yellow line, then
 | Phone [edge](photos/foundry/sweep-before-phone.jpg) · [coat](photos/foundry/sweep-1-before-phone.jpg) · [pillar](photos/foundry/sweep-2-before-phone.jpg) | Phone [edge](photos/foundry/sweep-after-phone.jpg) · [coat](photos/foundry/sweep-1-after-phone.jpg) · [pillar](photos/foundry/sweep-2-after-phone.jpg) |
 
 Each comparison places the rendered cars at the same distance along the track for both captures. Passing residents can differ. The [source](../../../v2/src/cityscape/platform-light.ts) follows the interpolated carriage bearing. The first trial bleached the destination board and left the passenger in shade. Moving the pool outward under the hood corrected both. It borrows one existing lamp while near the platform, leaving the speaker's lights available. The far stripe is an approximation on the railway material. No light is written into the static street bake. The phone boarding view gained 96 triangles with the same draw count. [Checks](../../../v2/tests/stack-rail-art.test.ts) cover the shared bearings in both directions, stopping, range and the original car geometry.
+
+## Dragon Vein · the pressure line
+
+| Before | After |
+| --- | --- |
+| ![The brass face at Pipe Gate](photos/foundry/kiln-3-before.jpg) | ![A narrow curl of steam skims the lower lip](photos/foundry/kiln-3-after.jpg) |
+| ![The old streaks crossed both furnace and walls](photos/foundry/kiln-4-before.jpg) | ![Pitting follows the bars and the edges of the hatch](photos/foundry/kiln-4-after.jpg) |
+| [Gauge on a phone layout](photos/foundry/kiln-3-before-phone.jpg) | [Gauge on a phone layout](photos/foundry/kiln-3-after-phone.jpg) |
+
+The little pipe on the lower rim draws steam into the light from the face. The plume grows as the needle turns towards red and falls when the family branch is balanced. The last few wisps cross the brass but leave the hub and the warning marks clear. It uses the [existing vent draw](../../../v2/src/cityscape/plumes.ts) with no lift effect or warning marker. The other side of the passage holds [the new fan and inspection lights](FOUNDRY.md#dragon-vein--the-middle-furnace).
+
+The stripe across the old metal came from reading directional drip noise at an angle for corrosion. The shader now takes pits from the fine grain and uses drips only in the vertical projection. The same two texture reads cover the dial casing, boiler bars and return pipes.
 
 ## One route for every comparison
 

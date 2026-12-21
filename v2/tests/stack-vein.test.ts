@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import { Box3, Triangle, Vector3 } from 'three/webgpu';
 import { dialAngle, heatNetwork } from '../src/cityscape/heat-network';
+import { bleedHeight } from '../src/cityscape/plumes';
 import { boilerRooms } from '../src/cityscape/boiler-rooms';
 import { mainBridge } from '../src/cityscape/main-bridge';
 import { PUMP, pumpFrame, stroke } from '../src/cityscape/return-pump';
@@ -92,6 +93,10 @@ it('takes the district dial into the red before the surge, then settles accordin
     const cut = dialAngle(seconds,{branch:'cut'},{phase:'idle'});
     const warn = dialAngle(seconds,{branch:'cut'},{phase:'warning'});
     const high = dialAngle(seconds,{branch:null},{phase:'active'});
+    expect(bleedHeight(safe)).toBeLessThan(bleedHeight(cut));
+    expect(bleedHeight(cut)).toBeLessThan(bleedHeight(warn));
+    expect(bleedHeight(warn)).toBeLessThan(bleedHeight(high));
+    expect(bleedHeight(high)).toBeLessThanOrEqual(1);
     expect(safe).toBeGreaterThan(cut);
     expect(cut).toBeGreaterThan(warn);
     expect(warn).toBeGreaterThan(high);

@@ -21,6 +21,7 @@ import { bendSigns, flight, floodWall } from './flood-wall';
 import { boilerRooms, drumFittings } from './boiler-rooms';
 import { pumpFrame, ReturnPump } from './return-pump';
 import { mainBridge } from './main-bridge';
+import { kilnDetails } from './kiln';
 import { hookEye, ivy } from './yard';
 
 const PI = Math.PI, RED = 0xae2e1b, BRASS = 0xb48849, INK = 0x272628, RUST = 0x6b3925;
@@ -30,13 +31,16 @@ function enamel(noise:THREE.Texture) {
   const m = new THREE.MeshStandardNodeMaterial(), p = positionGeometry, c = attribute('aCol','vec4');
   const f = attribute('aFace','vec4'), edge = min(f.xy,f.zw.sub(f.xy)), beat = uniform(0);
   const bands = texture(noise,vec2(p.x.add(p.z.mul(.92)).mul(.274),p.y.mul(.072).add(p.z.mul(.049))));
-  const grain = texture(noise,vec2(p.z.add(p.y.mul(.69)).mul(.58),p.x.add(p.y.mul(.33)).mul(.53)));
+  // The blue noise channel contains long streaks. Only sample it in
+  // the gravity-aligned projection. Keep chips local to rims and seams.
+  const grain = texture(noise,vec2(p.z.sub(p.x.mul(.81)).mul(.749),p.y.add(p.x.mul(.213)).mul(.614)));
   const rim = float(1).sub(smoothstep(.003,.049,min(edge.x,edge.y)));
-  const corrosion = smoothstep(.439,.803,bands.g.mul(.736).add(grain.b.mul(.451)));
-  const scars = rim.mul(smoothstep(.21,.674,grain.a));
-  const finish = mix(c.rgb,vec3(.164,.049,.021),corrosion.mul(.727)).mul(grain.g.mul(.39).add(.816))
-    .mul(bands.b.mul(.726).add(.627));
-  const brass = mix(finish,vec3(.432,.287,.149),scars.mul(.701));
+  const corrosion = smoothstep(.564,.886,bands.g.mul(.43).add(grain.r.mul(.297))
+    .add(bands.b.mul(.249)).add(rim.mul(.163)));
+  const scars = rim.mul(smoothstep(.507,.839,grain.a));
+  const finish = mix(c.rgb,vec3(.157,.043,.017),corrosion.mul(.785)).mul(grain.r.mul(.209).add(.917))
+    .mul(bands.b.mul(.271).add(.872));
+  const brass = mix(finish,vec3(.432,.287,.149),scars.mul(.579));
   const is = (k:number) => float(1).sub(step(.4,abs(c.w.sub(k))));
   m.name = 'Dragon Vein • oxidized pressure vessels';
   m.colorNode = brass;
@@ -195,6 +199,7 @@ export class Vein {
   private readonly vents: Plumes;
   private readonly controls: Pressure;
   private readonly needle: THREE.Mesh;
+  private readonly fittings;
   private readonly pump: ReturnPump;
   private readonly receiver: YardMeter;
   constructor(scene:THREE.Scene, private readonly phone:boolean, noise: THREE.Texture = bakeNoise()) {
@@ -220,6 +225,7 @@ export class Vein {
     // Put the fixed pipes, gauge hand and working crank in the wet apron.
     // Keep the warning graphics, steam and placards out of the reflected pass.
     if (!phone) this.group.traverse(o => { if (o instanceof THREE.Mesh) o.layers.enable(PAVING_MIRROR); });
+    this.fittings = kilnDetails(this.group,this.iron.m,phone);
     this.vents = new Plumes(this.iron.m,noise,phone);
     this.controls = new Pressure(this.iron.m,phone);
     this.group.add(this.vents.group,this.controls.group);
@@ -237,9 +243,11 @@ export class Vein {
     ]);
     scene.add(this.group);
   }
+  detachDetails() { for (const prop of this.fittings) prop.release(); }
   update(eye:Vec,seconds:number,hawk:HawkState,heat:HeatState,surge:SurgeState,pursuit=0,purge=0,vents?:OpenVents) {
     this.group.visible = eye.y < (this.phone ? 244:258) && eye.x < 96 && eye.z > -81 && eye.z < 124 &&
       !(eye.x < -76 && eye.z < -21 && eye.y > 242);
+    for (const prop of this.fittings) prop.update(eye,seconds);
     if (!this.group.visible) return;
     this.iron.beat.value = heat.branch==='cut' ? .012 : .731+.52*Math.sin(seconds*6.149);
     this.iron.pulse.value = seconds * 3.257;
@@ -247,7 +255,7 @@ export class Vein {
     this.needle.rotation.z = dialAngle(seconds,heat,surge);
     this.receiver.update(this.needle.rotation.z,purge);
     this.pump.update(eye,seconds);
-    this.vents.update(seconds,hawk,surge,pursuit,purge,vents);
+    this.vents.update(seconds,hawk,surge,pursuit,purge,vents,this.needle.rotation.z);
     this.controls.update(seconds,heat,surge,vents);
   }
 }

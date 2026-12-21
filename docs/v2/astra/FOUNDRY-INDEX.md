@@ -15,9 +15,9 @@
 | Targets linked to packs with pinned portable files | 1,097 |
 | Targets linked to packs with pinned portable GLBs | 1,080 |
 | Targets linked to packs with source or other handoff only | 438 |
-| Targets with a recorded choice | 92 |
-| Targets marked Unreviewed | 1,443 |
-| Compact models selected for the game | 30 |
+| Targets with a recorded choice | 93 |
+| Targets marked Unreviewed | 1,442 |
+| Compact models selected for the game | 33 |
 
 The GLB count uses the handoff's pinned portable files, including each occurrence in a ZIP. It counts filenames, so previews, variants, bundled scenes and pinned overrides can each contribute entries. Grouping by pack and basename strips common distance and platform tags. Different objects can share a name, and related parts can have different names. A target's link only establishes availability for its whole kit. Inspect the specific object and its placement before use.
 
@@ -29,7 +29,7 @@ Of 72 district signatures, 63 point to a pack with a pinned portable file.
 
 **Use** means an individual model is in the game. **Keep** preserves the current design. **Next** names a worthwhile in-game comparison. **Hold** identifies a specific obstacle. **Source** means there is no current portable model in the handoff. **Unreviewed** marks a target without a recorded choice. Only the illustrated comparisons document an in-game review.
 
-This pass places 14 signatures and 15 shared pieces in the game. It keeps the existing design for 23, nominates 9 for camera comparisons, holds 17 for specific changes and flags 9 for source review. The older chessboard, telephone and night desk have separate adaptations.
+The 33 selected models cover 32 briefs, including 17 district signatures and 15 shared targets. One brief can supply several models, such as the egret and camellia planters. The following counts cover district signatures. The review keeps the existing design for 23, nominates 7 for camera comparisons, holds 16 for specific changes and flags 9 for source review. The older chessboard, telephone and night desk have separate adaptations.
 
 ## Dragon Gate Square
 
@@ -123,12 +123,12 @@ This pass places 14 signatures and 15 shared pieces in the game. It keeps the ex
 | [Pipe valve manifold](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-three-crowns-civic-manifold-v2) | Hold | Three Crowns has excellent wheel shapes. A red or yellow wheel must correspond to an actual valve, with the same axis and state. |
 | [Service tunnel arch](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-jade-gate-service-arch-v2) | Next | Test the arch at one matching service opening with headroom, hook and camera checks before repeating it. |
 | [Grated maintenance landing](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-vein-four-inspection-landing-v2) | Keep | The live landings are walkable and cut to the maintenance route. The new grate puts rails across the open sides. |
-| [Condensate pipe](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-verdant-flow-condensate-v2) | Next | Use one condensation coupling on a matching overhead feed. Align the flanges and avoid the rescue sightline. |
+| [Condensate pipe](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-verdant-flow-condensate-v2) | Use | Use the short marked condensate pipe on the bolted shelf above the fan. Both ends meet local elbows. Its small bore suits this spur rather than the main supply. |
 | [Large drain culvert](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-mudskipper-culvert-v2) | Hold | Mudskipper includes mouth and sleeve pieces. Check tunnel radius, floor, access and water height together. |
 | [Inspection hatch](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-sluice-inspection-hatch-v2) | Hold | Check the corrected side seal, then bind the animated panel to a moving hinge and open-state collision. |
-| [Industrial fan grille](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-dragon-vein-extractor-v2) | Hold | The orange impeller needs a separate spinning rotor and stationary guard. Align the pivot and wind direction. |
+| [Industrial fan grille](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-dragon-vein-extractor-v2) | Use | The housing, bolt ring and guard stay fixed. We isolated the blade material on its measured axle and added rotation in the bake. The fan belongs in the recessed service door, below the return. |
 | [Walkway cage railing](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-verdigris-dragon-vein) | Keep | The cage already runs continuously around corners, drops and ladders. A repeated panel would close required gaps. |
-| [Maintenance work light](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-ward-lantern05-worklight-v2) | Next | A protected lamp cage is worth trying at one existing light. Select a single fixture and move its actual light source with it. |
+| [Maintenance work light](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-ward-lantern05-worklight-v2) | Use | Use the two inspection lights at the centre rail. Both authored lamp joints pivot on their cradles, with warm spill at the top cage. Keep clear of the adjacent blade guard. |
 | [Cable tray crossing](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-drawbridge05-cable-crossing-v2) | Hold | The new cable tray needs two support points and a continuous run of cable. Fit only across a measured span. |
 | [Water residue decal kit](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-city-weather-decals) | Source | Keep moisture driven by the real water line and leaks. The supplied surface recipe needs a separate material review. |
 | [Rescue hoist](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-understreet-supply) | Keep | The model includes its own boom, winch and hook. Any new hoist must keep the handwheel, line and endpoint in step with the rescue. |
@@ -157,5 +157,6 @@ This pass places 14 signatures and 15 shared pieces in the game. It keeps the ex
 | [Shop receipt book](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-south-ward-repair) | Use | The open receipt book and pencil distinguish a repair counter from a radio showroom. Let the operator keep both hands on the circuit board. |
 | [Table fan](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-cloudstep-roof-exchange) | Keep | At full scale the taller cage would intersect the tools. The Jade Swallow fits below them and includes both motion tracks. |
 | [Workshop fan](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-swallow-works) | Keep | The orange blades are clear but the workshop export lacks separate sweeping and spinning tracks. Prefer the Jade Swallow for a working appliance. |
+| [Pressure gauge bank](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-tide-registry) | Keep | The existing brass needle follows pressure and the coloured bands at Pipe Gate. Three little unconnected gauges would obscure that feedback. Revisit this panel at a smaller powered control desk. |
 
 Update the [decision list](../../../v2/tools/foundry/decisions.json) and regenerate with `python3 v2/tools/foundry/review.py --write`. Run without arguments after fetching art to compare new versions and show previous choices. Use `--counts --from-ref <earlier-pin> --ref <later-pin>` to compare deliveries.
