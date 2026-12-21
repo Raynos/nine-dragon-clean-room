@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T00:55:46.480006+00:00",
+  "updated": "2026-12-21T00:57:26.716337+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -6506,10 +6506,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-apartment-memories",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-ferry-alarm-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-apartment-memories"
+      ]
     },
     {
       "id": "micro-apartments.laundry-basin",
@@ -7634,10 +7637,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-red-camellia-shell-and-materials",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-camellia-court-apartment-door-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-red-camellia-shell-and-materials"
+      ]
     },
     {
       "id": "street-architecture.service-hatch",
@@ -11581,10 +11587,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/family-lounge",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-gate-folding-table-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/family-lounge"
+      ]
     },
     {
       "id": "family-lounge.crt-television-and-media-console",
@@ -27207,6 +27216,40 @@
   ],
   "packs": [
     {
+      "name": "Moon Gate · folding dining table V2",
+      "desc": "Existing family-lounge round folding table reauthored with two drop leaves and two swing gates at separate functional origins, folded form from 900mm to 433mm. Both tiers nine height samples exactly match original 797.5mm and gate support pads contact leaf undersides; 9,694 original chair/food/context triangles retained. Near 19,898/mid 10,298 tris, 31 primitives each, byte-identical rebuild and zero validator errors/warnings. One original target, native fitted scene only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-gate-folding-table-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-moon-gate-folding-table-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Night Ferry · animated twin-bell alarm V2",
+      "desc": "Existing bedside alarm remastered into a proper layered enamel twin-bell clock, original tide/bird illustrated dial, independently rooted hands, real hollow bells and copper counterweight. Exact old prior assets byte matched; near 35,186/mid 13,592 triangles, 5 named nodes/draws, zero Khronos issues. Native bell depth 21.79mm; actual second hand turns 90° at 15s with zero measured pivot drift. No gameplay or timekeeping claim.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-ferry-alarm-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-night-ferry-alarm-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-night-ferry-alarm-v2-2.webp"
+      ]
+    },
+    {
+      "name": "Red Camellia Court 08 · articulated apartment entry V2",
+      "desc": "Existing opaque closed apartment entry reauthored with separate real moving leaf and two-sided transparent fanlight, exact original 1.182×2.25m casing. Native R1 blocked 180/180 glazing samples; new 154/180 near, 159/180 mid clear both directions, remaining rays hit metal camellia. 65 sampled frames per tier, zero jamb/leaf overlaps; 336/336 blocked closed and clear open. Actual eight-second 100° clip, 34,526/9,762 tris, zero Khronos errors/warnings. Standalone art only, no game interaction claim.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-camellia-court-apartment-door-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-camellia-court-apartment-door-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-camellia-court-apartment-door-v2-2.webp"
+      ]
+    },
+    {
       "name": "Twin Current · braced koi storm drain grate V2",
       "desc": "Existing East Crossing 600×460×55.24mm bed retained, two opposing openwork koi integrated into physical casting. Corrected cast web connects all 12 scale arcs with 18.1mm measured overlap per tier; 1,348/1,345 of 2,370 sample paths fully open; both pupil holes, 12 old seats, all four prior solid/open witness points preserved. 22,042/10,634 tris, three draws; exact source rebuild and native/Khronos clean. Static art, no drainage simulation.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-twin-current-drain-grate-v2",
@@ -27216,7 +27259,8 @@
       "preview": "previews/ultra-twin-current-drain-grate-v2-1.webp",
       "morePreviews": [
         "previews/ultra-twin-current-drain-grate-v2-2.webp",
-        "previews/ultra-twin-current-drain-grate-v2-3.webp"
+        "previews/ultra-twin-current-drain-grate-v2-3.webp",
+        "previews/ultra-twin-current-drain-grate-v2-4.webp"
       ]
     },
     {
@@ -27240,7 +27284,10 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-lantern-fuchsia-basket-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-lantern-fuchsia-basket-v2-2.webp",
+        "previews/ultra-lantern-fuchsia-basket-v2-3.webp"
+      ]
     },
     {
       "name": "South Gate · underglaze apothecary jar V2",
@@ -27250,7 +27297,10 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-south-gate-ginkgo-jar-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-south-gate-ginkgo-jar-v2-2.webp",
+        "previews/ultra-south-gate-ginkgo-jar-v2-3.webp"
+      ]
     },
     {
       "name": "Moon Jar · animated domestic family cupboard V2",
@@ -27337,7 +27387,8 @@
         "previews/ultra-tamarind-post-scooter-v2-2.webp",
         "previews/ultra-tamarind-post-scooter-v2-3.webp",
         "previews/ultra-tamarind-post-scooter-v2-4.webp",
-        "previews/ultra-tamarind-post-scooter-v2-5.webp"
+        "previews/ultra-tamarind-post-scooter-v2-5.webp",
+        "previews/ultra-tamarind-post-scooter-v2-6.webp"
       ]
     },
     {
@@ -27404,7 +27455,8 @@
       "preview": "previews/ultra-harbour-loom-fabric-bolts-v2-1.webp",
       "morePreviews": [
         "previews/ultra-harbour-loom-fabric-bolts-v2-2.webp",
-        "previews/ultra-harbour-loom-fabric-bolts-v2-3.webp"
+        "previews/ultra-harbour-loom-fabric-bolts-v2-3.webp",
+        "previews/ultra-harbour-loom-fabric-bolts-v2-4.webp"
       ]
     },
     {
@@ -27474,7 +27526,8 @@
       "preview": "previews/ultra-ferry-day-family-keepsake-v2-1.webp",
       "morePreviews": [
         "previews/ultra-ferry-day-family-keepsake-v2-2.webp",
-        "previews/ultra-ferry-day-family-keepsake-v2-3.webp"
+        "previews/ultra-ferry-day-family-keepsake-v2-3.webp",
+        "previews/ultra-ferry-day-family-keepsake-v2-4.webp"
       ]
     },
     {
