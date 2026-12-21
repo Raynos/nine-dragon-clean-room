@@ -8,6 +8,7 @@ import {
   BENCH, BOARD, CAB, CARS, CEILING, COUPLING, DOOR, DRUM, HALF, HEAD, LEVERS, PLATE, PORTAL, POST, POSTS_AT, STRAPS, WAIST, WALL,
   benches, straps,
 } from '../course/car-plan';
+import { HOOD } from './platform-light';
 import { Geo, S, V3 } from '../look/geo';
 import { BADGE, DASH, GOLD, GRIP, IRON, IVORY, JADE, NEXT, RED, RUBBER, SILVER, WINE, plaque } from './livery';
 
@@ -217,6 +218,13 @@ function sidewall(side: 1 | -1, index: number) {
   }
   g.hex(SILVER).box(2 * Z, CEILING - HEAD, WALL, 0, (HEAD + CEILING) / 2, 0);
   g.hex(IVORY).box(DOOR.half * 2, HEAD - DOOR.high, WALL, 0, (DOOR.high + HEAD) / 2, 0);
+  if (index === 1 && side === 1) {
+    const lip = HOOD.out - X + WALL/2;
+    g.hex(WINE).box(1.94,.117,lip,0,HOOD.y+.016,lip/2);
+    g.hex(GOLD).box(1.88,.017,.031,0,HOOD.y+.065,lip);
+    g.surf(S.emissive).color(3.7,2.13,.69).box(1.776,.05,.081,0,HOOD.y-.021,lip-.026).surf(S.concrete);
+    for (const dx of [-.857,-.46,0,.46,.857]) g.hex(IRON).box(.022,.091,.065,dx,HOOD.y,lip);
+  }
   // Outward-facing illuminated destination, inside-facing line diagram.
   g.hex(GRIP).box(1.8, 0.42, 0.13, 0, 2.36, 0);
   g.at(0, 2.36, 0.073);

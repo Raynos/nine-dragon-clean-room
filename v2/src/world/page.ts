@@ -210,8 +210,10 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const sound = new PageSound(q, tier.name, { where: hand ? ears(hand, showers?.at.bind(showers)) : where!, phys });
   if (hand && !q.has('rain')) sound.wet = 0;
   const autoRain = !q.has('rain') && !q.has('day');
+  const train = view.lines.find(line => line);
+  if (stack && day && 'look' in day) day.look.lamps.passing = train?.lamp;
   if (showers) {
-    showers.cars = view.lines.find(line => line)?.cars;
+    showers.cars = train?.cars;
     showers.amount.value = sound.wet;
   }
   // the street's people. In the game they know its foes, its folk and its quests (town/game.ts)
@@ -226,7 +228,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   bootGround = false;
   await groundReady;
   if (town && play?.game.chapter) play.game.chapter.shan.traffic = town.crowd.awake;
-  const leadCar = view.lines.find(line => line)?.cars[0];
+  const leadCar = train?.cars[0];
   const subs = town && !play ? scenePage(NO_SCENES, () => town.said()) : null, folk = (k = 1) => {
     if (!play) return [];
     const all = cast(play.game, hero, sound.teller, sound.audio.latency, play.sight);

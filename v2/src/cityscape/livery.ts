@@ -4,7 +4,7 @@
 import * as THREE from 'three/webgpu';
 import { Geo, S } from '../look/geo';
 import { bakeNoise } from '../look/noise';
-import { attribute, float, max, min, mix, normalWorldGeometry, positionGeometry, smoothstep, step, texture, uniform, vec2, vec3 } from '../look/tsl';
+import { abs, positionWorld, attribute, float, max, min, mix, normalWorldGeometry, positionGeometry, smoothstep, step, texture, uniform, vec2, vec3 } from '../look/tsl';
 import type { StackRailSpec } from '../ground/stack-rail';
 
 export const RED = 0xb4241b, WINE = 0x651813, GOLD = 0xd79a35, SILVER = 0xb5b2a7, IVORY = 0xe6dcbd;
@@ -88,7 +88,7 @@ export function plaque(g: Geo, tile: number, w: number, h: number, gain = 1, map
   }
 }
 
-export function railPaint(stops: Stops) {
+export function railPaint(stops: Stops, beam?: THREE.Vector3) {
   const marks = bakeNoise(), labels = atlas(stops), stop = uniform(0);
   const m = new THREE.MeshStandardNodeMaterial();
   const c = attribute('aCol', 'vec4'), face = attribute('aFace', 'vec4'), p = positionGeometry;
@@ -110,6 +110,19 @@ export function railPaint(stops: Stops) {
   m.metalnessNode = mix(0.19, 0.5, wear);
   m.roughnessNode = rust.r.mul(0.44).add(0.22);
   const bounce = normalWorldGeometry.y.mul(0.11).add(0.19).add(cabin.mul(0.29));
-  m.emissiveNode = paint.mul(bounce).add(c.rgb.mul(bright)).add(ink.mul(label));
+  let lit = paint.mul(bounce).add(c.rgb.mul(bright)).add(ink.mul(label));
+  const platform = stops.find(s => s.district === 'station');
+  if (beam && platform) {
+    // Catch the narrow end of the beam only on the track-facing side of
+    // the canopy supports. The concourse behind them stays dark.
+    const ray = uniform(beam), rear = platform.towards(platform.edge + platform.canopy.width)[2];
+    const dx = abs(positionWorld.x.sub(ray.x).sub(.52));
+    const stripe = float(1).sub(smoothstep(.25,1.67,dx)).mul(ray.z);
+    const under = float(1).sub(smoothstep(.36,1.88,abs(positionWorld.y.sub(ray.y).add(.49))));
+    const face = smoothstep(.1,.77,normalWorldGeometry.z.negate()).mul(step(rear-.09,positionWorld.z))
+      .mul(float(1).sub(step(rear+.16,positionWorld.z)));
+    lit = lit.add(paint.mul(vec3(1.86,1.07,.41)).mul(under).mul(stripe).mul(face));
+  }
+  m.emissiveNode = lit;
   return { material: m, stop };
 }

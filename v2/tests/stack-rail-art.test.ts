@@ -6,6 +6,7 @@ import { Ride } from '../src/core/rides';
 import { Track } from '../src/core/track';
 import { CARS, DOOR, HALF, PITCH } from '../src/course/car-plan';
 import { hoist } from '../src/cityscape/hoist';
+import { platformLight, HOOD } from '../src/cityscape/platform-light';
 import { Carriage } from '../src/cityscape/train';
 import { platform, viaduct } from '../src/cityscape/viaduct';
 import { FLOORS, height } from '../src/ground/atlas';
@@ -18,6 +19,35 @@ import { M } from '../src/metrics';
 const spec = stackRail(), track = new Track(spec.corners, false, spec.radius);
 
 describe('the through train as drawn', () => {
+  it('keeps the light under the middle door on approach, at rest and in reverse', () => {
+    const p = spec.platforms.find(p => p.district === 'station')!;
+    const lamp = platformLight(p);
+    const car = new THREE.Group(), eye = {x:p.wait[0],y:p.wait[1]+1.6,z:p.wait[2]};
+    const at = track.nearest({x:p.at[0],y:p.at[1],z:p.at[2]}).s;
+    const follow = (offset: number) => {
+      const pt = track.at(at + offset);
+      car.position.set(pt.x,pt.y,pt.z);
+      car.rotation.y = Math.atan2(pt.dx,pt.dz);
+      lamp.follow(car,eye);
+      return [lamp.lamp.x,lamp.lamp.y,lamp.lamp.z,lamp.lamp.power];
+    };
+    const a = follow(5), b = follow(0);
+    expect(lamp.beam.y).toBeCloseTo(p.at[1]+HOOD.y);
+    expect(b[0]).toBeCloseTo(p.at[0]);
+    expect(b[2]).toBeGreaterThan(p.at[2]+p.edge);
+    expect(b[2]+lamp.lamp.radius).toBeLessThan(p.at[2]+p.edge+p.canopy.width);
+    expect(b[3]).toBeGreaterThan(0);
+    expect(follow(0)).toEqual(b);
+    expect(follow(5)).toEqual(a);
+    expect(a[0]).toBeCloseTo(b[0]-5);
+    follow(26);
+    expect(lamp.lamp.power).toBe(0);
+    expect(lamp.beam.z).toBe(0);
+    follow(0);
+    lamp.follow(car,{x:-104,y:251,z:-28.5});
+    expect(lamp.lamp.power).toBe(0);
+  });
+
   it('keeps the platform faces on the correct side at the real curved stops', () => {
     expect(spec.platforms).toHaveLength(4);
     for (const [i, p] of spec.platforms.entries()) {

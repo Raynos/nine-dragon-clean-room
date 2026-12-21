@@ -1,6 +1,6 @@
 # The first 40 metres · A realism pass for Covered Road
 
-20 December 2026 · [Graphics Maxx](GRAPHICS-MAXX.md#the-first-40-metres) · [Levels 1–6](LEVELS-1-6.md) · **Towel and lighting comparison built · Waterworks outlet trial built · other studies proposed**
+20 December 2026 · [Graphics Maxx](GRAPHICS-MAXX.md#the-first-40-metres) · [Levels 1–6](LEVELS-1-6.md) · **Built so far · towel and window light, Waterworks, temple offerings and Through-Tower Station**
 
 **Make the player look up, choose a window and find the way there.** Start with the reflection of a red sign on a wet slab. A gust pulls the steam aside. Laundry lifts and a bridge comes into view. Shan points out the blue towel. Even if the player takes the stairs before he speaks, they can see the towel from the opposite landing and the same shop through the rail below. That connection is the point of the extra realism.
 
@@ -25,6 +25,19 @@ Shan points out which window to look for. From the rail, the big red sign hid th
 These are fixed in-game comparisons with a dry street setting, a desktop WebGPU view and a landscape WebGL2 phone layout. The [visibility check](../../../v2/tests/render/covered-road.test.ts) casts rays across the cloth from the two camera endpoints, the street and the rail. The [opening checks](../../../v2/tests/chapter/arrival.test.ts) cover both performances and three frame shapes.
 
 The art branch also supplies a fringed green heron towel. Keep that one for a different home. The blue-striped laundry is a spoken clue. Changing its identity to use a more intricate model would weaken the scene.
+
+## Through-Tower Station · what moved behind you?
+
+The middle carriage has a warm strip above its door. Watch the yellow line, then Siu Ling’s raincoat. Even while facing the exit you can see the carriage draw level. A narrow stripe catches the maintenance pillar across the bearing. It ends on the track-facing surface. The train can sit, reverse and pass the same marks again. There is no independent timer.
+
+| Earlier | With the centre door alongside |
+| --- | --- |
+| ![Earlier carriage and boarding paint](photos/foundry/sweep-before.jpg) | ![Lamp hood above the door and a warm pool at the edge](photos/foundry/sweep-after.jpg) |
+| ![Siu Ling seen from the tracks](photos/foundry/sweep-1-before.jpg) | ![Gold fabric catches light from the arriving train](photos/foundry/sweep-1-after.jpg) |
+| ![Maintenance pillar across from the door](photos/foundry/sweep-2-before.jpg) | ![The narrow edge of the light on the pillar](photos/foundry/sweep-2-after.jpg) |
+| Phone [edge](photos/foundry/sweep-before-phone.jpg) · [coat](photos/foundry/sweep-1-before-phone.jpg) · [pillar](photos/foundry/sweep-2-before-phone.jpg) | Phone [edge](photos/foundry/sweep-after-phone.jpg) · [coat](photos/foundry/sweep-1-after-phone.jpg) · [pillar](photos/foundry/sweep-2-after-phone.jpg) |
+
+Each comparison places the rendered cars at the same distance along the track for both captures. Passing residents can differ. The [source](../../../v2/src/cityscape/platform-light.ts) follows the interpolated carriage bearing. The first trial bleached the destination board and left the passenger in shade. Moving the pool outward under the hood corrected both. It borrows one existing lamp while near the platform, leaving the speaker's lights available. The far stripe is an approximation on the railway material. No light is written into the static street bake. The phone boarding view gained 96 triangles with the same draw count. [Checks](../../../v2/tests/stack-rail-art.test.ts) cover the shared bearings in both directions, stopping, range and the original car geometry.
 
 ## One route for every comparison
 

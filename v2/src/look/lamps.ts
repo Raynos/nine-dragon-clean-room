@@ -114,6 +114,8 @@ export class LampField {
     return o.color.mul(o.gain).mul(exp(depth.div(o.falloff).negate())).mul(mix(o.bounce, float(1), shaft)).mul(n.y.mul(0.5).add(0.6));
   }
   private pool: THREE.PointLight[] = [];
+  /** A moving practical light can borrow a slot. Never bake it into the street. */
+  passing?: Lamp;
   private scored: { l: Lamp; s: number }[] = [];
 
   constructor(min: THREE.Vector3, max: THREE.Vector3, cell = 1, private readonly keepBakeScratch = true) {
@@ -523,7 +525,7 @@ export class LampField {
   /** Give the pool to the lamps that matter most from this camera. Lights fade out before they are re-used. */
   assign(camera: THREE.Camera, time = 0): void {
     const held = this.actor.filter(a => a.on);
-    const n = this.pool.length - held.length;
+    let n = this.pool.length - held.length;
     held.forEach((a, i) => {
       const p = this.pool[n + i], v = a.at.value as THREE.Vector3, col = a.color.value as THREE.Color, pk = Math.max(col.r, col.g, col.b, 1e-4);
       if (!p) return;
@@ -532,6 +534,14 @@ export class LampField {
       p.distance = a.radius.value;
       p.intensity = pk;
     });
+    const lamp = this.passing;
+    if (n > 0 && lamp && lamp.power > .002 && !this.out) {
+      const p = this.pool[--n];
+      p.position.set(lamp.x,lamp.y,lamp.z);
+      p.color.setRGB(lamp.r,lamp.g,lamp.b);
+      p.distance = lamp.radius;
+      p.intensity = lamp.power;
+    }
     if (n <= 0) return;
     const c = camera.position;
     const f = new THREE.Vector3();
