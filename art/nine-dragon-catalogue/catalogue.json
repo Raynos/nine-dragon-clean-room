@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T06:23:58.917546+00:00",
+  "updated": "2026-12-21T06:26:27.364750+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -12470,10 +12470,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rail-carriage",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-carriage-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rail-carriage"
+      ]
     },
     {
       "id": "rail-carriage.slatted-luggage-rack",
@@ -12524,10 +12527,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rail-carriage",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-carriage-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rail-carriage"
+      ]
     },
     {
       "id": "sanitary.ceramic-squat-toilet-model",
@@ -13705,10 +13711,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target; first pass, not approved final art",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/clockmaker",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-meridian-bench-v3",
       "preview": null,
-      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes."
+      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/clockmaker"
+      ]
     },
     {
       "id": "clockmaker.sloped-watch-display-case",
@@ -13722,10 +13731,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target; first pass, not approved final art",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/clockmaker",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-meridian-watch-display-v2",
       "preview": null,
-      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes."
+      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/clockmaker"
+      ]
     },
     {
       "id": "entrance-modules.jade-security-grille-entrance",
@@ -28286,6 +28298,51 @@
     }
   ],
   "packs": [
+    {
+      "name": "Kingfisher Line • carriage fittings",
+      "desc": "Bilingual route map with 4 mm antiglare shield and glazed cab partition with true observation window; adjacent original carriage geometry preserved. Three LODs per asset.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-carriage-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 6,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-kingfisher-carriage-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-kingfisher-carriage-v2-2.webp",
+        "previews/ultra-kingfisher-carriage-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Meridian • sloped watch display",
+      "desc": "Glazed walnut breakfront, six independently engraved pocket watches, lined velvet wedges and printed stock cards. Original placements and unobstructed sight lines verified.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-meridian-watch-display-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-meridian-watch-display-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-meridian-watch-display-v2-2.webp",
+        "previews/ultra-meridian-watch-display-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Meridian • watchmaker’s workbench",
+      "desc": "Native fitted watchmaker bench with functional drawer clips, six independent station tests and exact original placement. Three distance tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-meridian-bench-v3",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-meridian-bench-v3-1.webp",
+      "morePreviews": [
+        "previews/ultra-meridian-bench-v3-2.webp",
+        "previews/ultra-meridian-bench-v3-3.webp"
+      ]
+    },
     {
       "name": "Half Moon parked commuter bicycle V2",
       "desc": "Exact V2 original bicycle baseline 44820 tris; new original 82162/45288/11857 tris eleven draws. 692mm wheels and kickstand contact, 1.11m wheelbase. Native real spokes, basket apertures and 114 chain pitches/228 plates; independent determinant checks, matched donor and multiple detail photos. Static art, not rideable.",
