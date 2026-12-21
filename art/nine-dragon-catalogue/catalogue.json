@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T06:34:39.020905+00:00",
+  "updated": "2026-12-21T06:37:04.776050+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -20193,10 +20193,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material",
-      "scope": "Standalone source candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/bathhouse-materials",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-quarry-lane-capillary-concrete-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/bathhouse-materials"
+      ]
     },
     {
       "id": "bathhouse-materials.celadon-enamel-pbr",
@@ -20271,10 +20274,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material",
-      "scope": "Standalone source candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/bathhouse-materials",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sundial-oiled-teak-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/bathhouse-materials"
+      ]
     },
     {
       "id": "bathhouse-materials.local-wear-transfer-atlas",
@@ -25409,10 +25415,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Credited CC0 standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-service-alley-wear",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinder-loop-tyre-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-service-alley-wear"
+      ]
     },
     {
       "id": "cc0-service-alley-wear.utility-box-02",
@@ -28325,6 +28334,51 @@
     }
   ],
   "packs": [
+    {
+      "name": "Sundial Timber • old teak PBR",
+      "desc": "Height-derived pore normals, oil coverage and feathered growth rings. Three embedded texture carrier tiers, original 1,316 receiving triangles and 22,690 neighbors preserved.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sundial-oiled-teak-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 3,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sundial-oiled-teak-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sundial-oiled-teak-v2-2.webp",
+        "previews/ultra-sundial-oiled-teak-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Quarry Lane • capillary concrete PBR",
+      "desc": "Actual 2048/1024/512 PBR receiver tiers. Five formwork courses, tie impressions, granular pore relief and capillary salt front; 564 receiver and 23,442 neighboring triangles unchanged.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-quarry-lane-capillary-concrete-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 3,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-quarry-lane-capillary-concrete-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-quarry-lane-capillary-concrete-v2-2.webp",
+        "previews/ultra-quarry-lane-capillary-concrete-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Cinder Loop • alley spare tyre",
+      "desc": "Credited Poly Haven Old Tyre by MP (CC0); actual chevron tread geometry and district stencils on the original casing. Native physical bore, tread depth and exact original placement checked.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinder-loop-tyre-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cinder-loop-tyre-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cinder-loop-tyre-v2-2.webp",
+        "previews/ultra-cinder-loop-tyre-v2-3.webp"
+      ]
+    },
     {
       "name": "Orchid Archive • Chinese cabinet",
       "desc": "Credited Kirill Sannikov / Poly Haven CC0 cabinet retained. Four fitted tea-service groups, independent doors and drawers, portable rig clips and new far tier. Near/mid original maps and geometry byte-preserved.",
