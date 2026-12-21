@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T08:48:26.532287+00:00",
+  "updated": "2026-12-21T08:51:38.457773+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -24484,10 +24484,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloudstep-roof-exchange",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-rail-counter-v3",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloudstep-roof-exchange"
+      ]
     },
     {
       "id": "ultra-cloudstep-roof-exchange.desk-bell-and-tray",
@@ -24570,10 +24573,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloudstep-roof-exchange",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kitepost-shaded-trade-flag-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloudstep-roof-exchange"
+      ]
     },
     {
       "id": "ultra-kiln-weather.kiln-watch",
@@ -28868,6 +28874,36 @@
     }
   ],
   "packs": [
+    {
+      "name": "Kitepost • shaded trade flag",
+      "desc": "Original detailed kestrel and dockfront design, independently legible reverse merchant route, six physically thick canopy gores, three sewn loops over original spar, 644 authored near stitches. Verified static geometry and exact mounting.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kitepost-shaded-trade-flag-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-kitepost-shaded-trade-flag-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-kitepost-shaded-trade-flag-v2-2.webp",
+        "previews/ultra-kitepost-shaded-trade-flag-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Cloud Rail • folding market counter",
+      "desc": "Four-part desk with genuinely hinged 88-degree leaf and releasing stays; all outer bounds and both original table heights match, 133 sampled heights per tier, 80 collision-free poses across six part-pairs per tier. New reverse two-bay shelf.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-rail-counter-v3",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cloud-rail-counter-v3-1.webp",
+      "morePreviews": [
+        "previews/ultra-cloud-rail-counter-v3-2.webp",
+        "previews/ultra-cloud-rail-counter-v3-3.webp"
+      ]
+    },
     {
       "name": "Copper Moon • after-closing signs",
       "desc": "Incremental remaster of five original sign assemblies: new stamped hardware seats and aged PBR surface maps; six independently stored glTF off variants. Exact original envelopes at all tiers, 15 byte-identical validated GLBs; native on/off proof with matched camera.",
