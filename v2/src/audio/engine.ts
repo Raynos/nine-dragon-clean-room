@@ -604,13 +604,20 @@ export class AudioEngine {
 /** no sound from anything that is not a person playing: tests, captures, other agents' browsers */
 export const wantsSilence = (q: URLSearchParams, automated: boolean): boolean => automated || q.get('mute') === '1';
 
-/** The page's side: sound starts at the first touch or key, and stops when the page is put away. */
-export function listenToPage(a: AudioEngine, doc: Document, win: Window): void {
+/** Pages with a title wait for the confirmed choice. A touch during loading or in Settings is not a start. */
+export function listenToPage(a: AudioEngine, doc: Document, win: Window, after?: string): void {
   const first = () => {
     if (doc.visibilityState === 'hidden') return;
     void a.unlock().then(() => { if (a.unlocked) for (const ev of GESTURES) doc.removeEventListener(ev, first, true); });
   };
-  for (const ev of GESTURES) doc.addEventListener(ev, first, { capture: true, passive: true });
+  const arm = () => {
+    for (const ev of GESTURES) doc.addEventListener(ev, first, { capture: true, passive: true });
+    // The title dispatches synchronously inside the click. Preserve iOS's gesture.
+    // A direct start (?go=1) still waits for a real touch or key.
+    if (after && win.navigator?.userActivation?.isActive !== false) first();
+  };
+  if (after) doc.addEventListener(after, arm, { once: true });
+  else arm();
   const seen = () => { if (doc.visibilityState === 'hidden') a.suspend(); else a.resume(); };
   doc.addEventListener('visibilitychange', seen);
   // (Safari can put a page away, and bring it back from its cache, without the event above)

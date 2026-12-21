@@ -21,10 +21,10 @@ export class PageSound {
   wet: number;
   readonly place: Listener | null;
 
-  constructor(q: URLSearchParams, tier: 'phone' | 'desktop', city?: { where: Whereabouts; phys: Physics }) {
+  constructor(q: URLSearchParams, tier: 'phone' | 'desktop', city?: { where: Whereabouts; phys: Physics; playEvent: string }) {
     this.audio = new AudioEngine(tier);
     this.audio.setMuted(wantsSilence(q, navigator.webdriver));
-    listenToPage(this.audio, document, window);
+    listenToPage(this.audio, document, window, city?.playEvent);
     this.shelf = new Shelf(files, unpack, tier);
     this.teller = new Teller(this.shelf);
     this.street = new Teller(this.shelf, 0, 'street');
@@ -41,9 +41,11 @@ export class PageSound {
       audio.setAmbience(a.bed);
       // (in steps: each change leaves an event on three parameters)
       audio.setReverb(Math.round(a.echo * 20) / 20);
-      audio.loop('rain', a.rain);
-      audio.loop('rain_roof', a.roof);
-      audio.loop('rain_far', 0.7 * a.beyond);
+      // Keep the roof, street and distant hiss behind speech and footsteps,
+      // even when all three meet at the edge of an awning.
+      audio.loop('rain', 0.28 * a.rain);
+      audio.loop('rain_roof', 0.25 * a.roof);
+      audio.loop('rain_far', 0.2 * a.beyond);
     }
     if (running) teller.tick(dt);
     audio.setListener(eye, { x: -Math.sin(yaw), y: 0, z: -Math.cos(yaw) });

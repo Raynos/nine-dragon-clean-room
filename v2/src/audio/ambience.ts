@@ -211,7 +211,8 @@ export const bedOf = (district: DistrictId | null, stratum: Stratum | null): Bed
 
 const BEDS: Record<BedId, BedDef> = {
   // the rim of the Throat: people at ease, a temple, and something very large breathing below
-  'dragon-gate-square': { reverb: 0.3, gain: 1, build: (r) => {
+  // Keep the broad-band crowd and shaft below individual shop sounds, even when dry.
+  'dragon-gate-square': { reverb: 0.3, gain: 0.42, build: (r) => {
     crowd(r, 0.55);
     const w = r.noise('b', 'lowpass', 130, 0.8, 0.22);
     r.lfo(w.g.gain, 0.06, 0.12);

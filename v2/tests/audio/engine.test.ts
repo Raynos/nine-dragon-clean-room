@@ -447,6 +447,22 @@ describe('the page', () => {
       addEventListener: (ev: string, f: () => void) => { if (!on.has(ev)) on.set(ev, new Set()); on.get(ev)!.add(f); },
       removeEventListener: (ev: string, f: () => void) => { on.get(ev)?.delete(f); } };
   };
+  it('keeps the title silent until the confirmed choice and unlocks in that same gesture', async () => {
+    const { AudioEngine, listenToPage } = await import('../../src/audio/engine');
+    const { PLAY } = await import('../../src/ui/cover');
+    const e = new AudioEngine('phone'), d = doc(), w = doc();
+    made.ctx = null;
+    listenToPage(e, d as unknown as Document, w as unknown as Window, PLAY);
+    for (const event of ['touchend', 'pointerup', 'mousedown', 'keydown', 'visibilitychange']) d.fire(event);
+    w.fire('pageshow');
+    expect(made.ctx).toBeNull();
+    d.fire(PLAY);
+    expect(made.ctx).not.toBeNull();
+    await new Promise((r) => setTimeout(r));
+    expect(e.unlocked).toBe(true);
+    expect(d.on.get('touchend')?.size).toBe(0);
+  });
+
   it('makes no context until a finger lifts, then stops and starts with the page', async () => {
     const { AudioEngine, listenToPage } = await import('../../src/audio/engine');
     const e = new AudioEngine('phone'), d = doc(), w = doc();

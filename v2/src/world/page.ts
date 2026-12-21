@@ -207,7 +207,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   // Wet stones in the opening, then passing showers. The crowd, costume,
   // lamps, ripples, roof impacts and audio all follow the same front.
   const showers = stack && day && 'look' in day ? day.look.ctx.showers : undefined;
-  const sound = new PageSound(q, tier.name, { where: hand ? ears(hand, showers?.at.bind(showers)) : where!, phys });
+  const sound = new PageSound(q, tier.name, { playEvent: PLAY, where: hand ? ears(hand, showers?.at.bind(showers)) : where!, phys });
   if (hand && !q.has('rain')) sound.wet = 0;
   const autoRain = !q.has('rain') && !q.has('day');
   const train = view.lines.find(line => line);
@@ -394,7 +394,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
       shaders.frame(() => view.draw(hero, feet, lens, k), linked)?.catch(() => cover.fail('Could not prepare graphics. Try opening the city again.'));
     } else view.draw(hero, feet, lens, k);
     play?.after(dt);
-    sound.draw(dt, lens.eye, lens.look.yaw, stage === 'play' && !cover.up && !play?.paused && !stream.holds(hero.pos, hero.vel), play?.speaking());
+    if (stage === 'play') sound.draw(dt, lens.eye, lens.look.yaw, !cover.up && !play?.paused && !stream.holds(hero.pos, hero.vel), play?.speaking());
     if (arm !== undefined) cam.arm = arm;
     drawTouch(hero.hook !== null, play?.thumbs());
     drawStops(rides);
