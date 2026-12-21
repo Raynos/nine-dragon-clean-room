@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T05:45:43.441015+00:00",
+  "updated": "2026-12-21T05:47:26.656687+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -11424,10 +11424,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material/FX",
-      "scope": "Original transferable material/FX definition with editable maps, native tests and optional GLB material carrier; not a new modeled prop or gameplay integration.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-ferry-decals",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-quay-decal-materials-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-ferry-decals"
+      ]
     },
     {
       "id": "materials-fx.tile-grout-decal",
@@ -11440,10 +11443,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material/FX",
-      "scope": "Original transferable material/FX definition with editable maps, native tests and optional GLB material carrier; not a new modeled prop or gameplay integration.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-ferry-decals",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-quay-decal-materials-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-ferry-decals"
+      ]
     },
     {
       "id": "materials-fx.paper-poster-decal",
@@ -11456,10 +11462,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material/FX",
-      "scope": "Original transferable material/FX definition with editable maps, native tests and optional GLB material carrier; not a new modeled prop or gameplay integration.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-ferry-decals",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-quay-decal-materials-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-ferry-decals"
+      ]
     },
     {
       "id": "materials-fx.peeling-paint-decal",
@@ -28046,6 +28055,20 @@
     }
   ],
   "packs": [
+    {
+      "name": "Heron Quay moss, grout and ferry poster decals V2",
+      "desc": "Three existing decal materials, 18 maps and six two-triangle sample carrier GLBs, zero prop models. Exact 1.80×.90m moss, .80×.80m grout with .20m pitch, .45×.60m original poster retaining holes. Coverage-aware mips, straight alpha, metric normal and roughness, exact original donor hashes and repeats, byte-identical rebuild, native 0 errors/warnings; poster only NPOT infos. Mean linear compositing error ≤0.30/255 on black/white.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-quay-decal-materials-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 6,
+      "materialCarrierGLBs": 6,
+      "preview": "previews/ultra-heron-quay-decal-materials-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-heron-quay-decal-materials-v2-2.webp",
+        "previews/ultra-heron-quay-decal-materials-v2-3.webp"
+      ]
+    },
     {
       "name": "Monsoon Yard tarp, wet asphalt and wet celadon V2",
       "desc": "Three original P0 materials, zero prop models; faded duck double-stitched lap and repair, exposed basalt/water-filled lows and tar repair, painted carp celadon clearcoat beading. Original .64/2.00/.69m repeats, six 1024/512 native carriers, exact donor comparison, seam/metric and wet-dry checks; deterministic validation 0/0/0.",
