@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T01:26:42.569943+00:00",
+  "updated": "2026-12-21T01:28:32.547286+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -26341,10 +26341,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-quiet-swallow-lantern",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-quiet-swallow-twelve-tide-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-quiet-swallow-lantern"
+      ]
     },
     {
       "id": "ultra-quiet-swallow-lantern.cord-deck",
@@ -27312,6 +27315,16 @@
   ],
   "packs": [
     {
+      "name": "Twelve Tide split-cane lantern form V2",
+      "desc": "12 planed cane uprights, five rings, woven ogee windows and hollow jade collars. Near/mid 52,068/11,996 tris; all 48 bay and solid ray controls passed. Native two-view inspection plate. Not yet integrated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-quiet-swallow-twelve-tide-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-quiet-swallow-twelve-tide-v2-1.webp",
+      "morePreviews": []
+    },
+    {
       "name": "Camellia Limewash V2",
       "desc": "Subtle limewash, mineral tide, shallow near and mid relief; 6,946/1,112 tris. Original wall pitch and envelope; native mixed-LOD edge checks.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-camellia-limewall-v2",
@@ -27379,7 +27392,12 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-night-heron-seat-bank-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-night-heron-seat-bank-v2-2.webp",
+        "previews/ultra-night-heron-seat-bank-v2-3.webp",
+        "previews/ultra-night-heron-seat-bank-v2-4.webp",
+        "previews/ultra-night-heron-seat-bank-v2-5.webp"
+      ]
     },
     {
       "name": "Willow Run · irregular stone flag paving V2.1",
