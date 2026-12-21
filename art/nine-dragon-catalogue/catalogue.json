@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T09:12:34.311135+00:00",
+  "updated": "2026-12-21T09:14:35.320753+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -26382,10 +26382,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cooks-shelf",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-golden-peel-cloth-tied-jar-v2",
       "preview": null,
-      "acceptance": "Editable metric source, actual visual proof, map/LOD tests, attribution/provenance."
+      "acceptance": "Editable metric source, actual visual proof, map/LOD tests, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cooks-shelf"
+      ]
     },
     {
       "id": "ultra-cooks-shelf.spice-drawer",
@@ -26402,10 +26405,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cooks-shelf",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-starling-spice-drawer-v3",
       "preview": null,
-      "acceptance": "Editable metric source, actual visual proof, map/LOD tests, attribution/provenance."
+      "acceptance": "Editable metric source, actual visual proof, map/LOD tests, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cooks-shelf"
+      ]
     },
     {
       "id": "ultra-cooks-shelf.ladle-rail",
@@ -28929,6 +28935,36 @@
   ],
   "packs": [
     {
+      "name": "Golden Peel • cloth-tied citrus preserve jar",
+      "desc": "Independent clay lid, folded indigo cover and braided flax tie, original citrus label, hollow 194.46mm native jar with verified 0.62–1.26mm lid clearance. Same historical foot and native three detail tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-golden-peel-cloth-tied-jar-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-golden-peel-cloth-tied-jar-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-golden-peel-cloth-tied-jar-v2-2.webp",
+        "previews/ultra-golden-peel-cloth-tied-jar-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Starling • split-cane spice organizer",
+      "desc": "Actual woven drawer with individually removable spice trays and optional empty scene. Ten seated spice pieces with 0.022mm clearance; 374 actual openings with solid control, 103 sampled lift-outs per tier and 69mm independent tray travel.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-starling-spice-drawer-v3",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-starling-spice-drawer-v3-1.webp",
+      "morePreviews": [
+        "previews/ultra-starling-spice-drawer-v3-2.webp",
+        "previews/ultra-starling-spice-drawer-v3-3.webp"
+      ]
+    },
+    {
       "name": "Swallow Reed • woven cloche carrier",
       "desc": "Post-reset reconstructed native reed carrier. 1,056 actual under/over crossings, 1,136 aperture probes, zero warp/weft triangle intersections and original exact bounds, independently rebuilt near/mid/far.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-swallowreed-cloche-carrier-v2",
@@ -28955,7 +28991,8 @@
       "preview": "previews/ultra-dewfinch-arch-v2-1.webp",
       "morePreviews": [
         "previews/ultra-dewfinch-arch-v2-2.webp",
-        "previews/ultra-dewfinch-arch-v2-3.webp"
+        "previews/ultra-dewfinch-arch-v2-3.webp",
+        "previews/ultra-dewfinch-arch-v2-assembly.webp"
       ]
     },
     {
