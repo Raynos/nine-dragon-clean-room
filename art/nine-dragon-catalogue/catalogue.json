@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T07:24:31.508122+00:00",
+  "updated": "2026-12-21T07:26:57.059074+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -27579,10 +27579,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hallway-memory",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-nine-stairs-coffer-v3",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hallway-memory"
+      ]
     },
     {
       "id": "ultra-hallway-memory.cloud-window-keepsake",
@@ -27599,10 +27602,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hallway-memory",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mistgate-cloud-window-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hallway-memory"
+      ]
     },
     {
       "id": "ultra-hallway-memory.curved-reed-lamp",
@@ -28484,6 +28490,36 @@
     }
   ],
   "packs": [
+    {
+      "name": "Mistgate Atelier • cloud window keepsake",
+      "desc": "True four-depth miniature with projecting pine, carved bridge, ferry, rosewood rebate and pierced scrollwork. Native depth and aperture probes, exact original near bounds.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mistgate-cloud-window-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-mistgate-cloud-window-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-mistgate-cloud-window-v2-2.webp",
+        "previews/ultra-mistgate-cloud-window-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Nine Stairs • camphor survey coffer",
+      "desc": "Original barrel coffer now opens to fitted hollow chart rolls, seal blocks and lower portfolio. Native independent opening/lift clips, 180 swept poses and 108 foot checks. Original placement within 0.312mm.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-nine-stairs-coffer-v3",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-nine-stairs-coffer-v3-1.webp",
+      "morePreviews": [
+        "previews/ultra-nine-stairs-coffer-v3-2.webp",
+        "previews/ultra-nine-stairs-coffer-v3-3.webp"
+      ]
+    },
     {
       "name": "Willow Cloud • painted cloud bracket",
       "desc": "Original 1,236 structural donor triangles retained; sculpted winter plum, swallows, cloud scrolls, tenon cheeks and thunder-key frieze. Actual 17.31mm carved relief, exact AABB and wall/beam interfaces.",
