@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T06:47:42.569467+00:00",
+  "updated": "2026-12-21T06:50:14.980281+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -20105,10 +20105,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-tea-landing",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-three-harvest-bowl-v3",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-tea-landing"
+      ]
     },
     {
       "id": "ultra-shopfronts.wing-kee-provision-shopfront",
@@ -20143,10 +20146,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-shopfronts",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-sunbeam-cafe-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-shopfronts"
+      ]
     },
     {
       "id": "ultra-shopfronts.shing-kee-tiled-noodle-hatch",
@@ -20475,10 +20481,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-textile-materials",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-goldwing-crane-brocade-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-textile-materials"
+      ]
     },
     {
       "id": "ultra-textile-materials.washed-flax-linen",
@@ -20614,10 +20623,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-draped-fabrics",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-silk-road-drapery-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-draped-fabrics"
+      ]
     },
     {
       "id": "ultra-draped-fabrics.brocade-split-entrance-panels",
@@ -20633,10 +20645,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-draped-fabrics",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-silk-road-drapery-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-draped-fabrics"
+      ]
     },
     {
       "id": "ultra-draped-fabrics.draped-flax-blanket-on-rail",
@@ -20652,10 +20667,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-draped-fabrics",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-silk-road-drapery-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-draped-fabrics"
+      ]
     },
     {
       "id": "ultra-draped-fabrics.printed-silk-draped-bench-cloth",
@@ -20671,10 +20689,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-draped-fabrics",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-silk-road-drapery-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-draped-fabrics"
+      ]
     },
     {
       "id": "ultra-draped-fabrics.indigo-courtyard-tension-canopy",
@@ -20690,10 +20711,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-draped-fabrics",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-silk-road-drapery-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-draped-fabrics"
+      ]
     },
     {
       "id": "ultra-terrace-botanica.eaves-ivy",
@@ -28361,6 +28385,71 @@
     }
   ],
   "packs": [
+    {
+      "name": "Amber Sunbeam • Streamline café facade",
+      "desc": "Original footprint and opening retained. Real embossed gilded bilingual sign, relief bands, tiled backbar, shelf full of porcelain and coffee tins, hollow cups. Three native tiers and exact AABB/opening probe tests.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-sunbeam-cafe-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-amber-sunbeam-cafe-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-amber-sunbeam-cafe-v2-2.webp",
+        "previews/ultra-amber-sunbeam-cafe-v2-3.webp",
+        "previews/ultra-amber-sunbeam-cafe-v2-4.webp",
+        "previews/ultra-amber-sunbeam-cafe-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Goldwing • garnet zari figured brocade",
+      "desc": "Three native material carriers with paired cranes and peony figured weave, metallic supplementary floats and linear yarn-direction texture. Original textile repeat and donor rack retained.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-goldwing-crane-brocade-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 3,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-goldwing-crane-brocade-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-goldwing-crane-brocade-v2-2.webp",
+        "previews/ultra-goldwing-crane-brocade-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Three Harvest • carved tea tasting bowl",
+      "desc": "Original Kuutti Siitonen / Poly Haven CC0 bowl retained; three removable fitted porcelain vessels with modeled rolled oolong, silver needles and osmanthus. Native fit/lift samples and joint placement caution.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-three-harvest-bowl-v3",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-three-harvest-bowl-v3-1.webp",
+      "morePreviews": [
+        "previews/ultra-three-harvest-bowl-v3-2.webp",
+        "previews/ultra-three-harvest-bowl-v3-3.webp"
+      ]
+    },
+    {
+      "name": "Silk Road • five fitted static drapes",
+      "desc": "Five independent original fixture shapes remastered with irregular pleats, real hems, native ring hardware and fitted tie bows. Near/medium/far texture tiers and batched meshes. Actual geometry proof; no dynamic simulation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-silk-road-drapery-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 15,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-silk-road-drapery-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-silk-road-drapery-v2-2.webp",
+        "previews/ultra-silk-road-drapery-v2-3.webp",
+        "previews/ultra-silk-road-drapery-v2-4.webp",
+        "previews/ultra-silk-road-drapery-v2-5.webp",
+        "previews/ultra-silk-road-drapery-v2-6.webp"
+      ]
+    },
     {
       "name": "Jade River • Xiangqi tabletop set",
       "desc": "Three independently loadable groups, board, fourteen master shapes with 32 named playing men, indigo case. Actual near glyph incisions, continuous zipper, oiled wood texture carriers and source. Original tabletop arrangement preserved.",
