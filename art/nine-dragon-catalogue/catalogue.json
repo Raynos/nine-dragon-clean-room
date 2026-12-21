@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T05:51:57.543016+00:00",
+  "updated": "2026-12-21T05:53:26.593690+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -11309,10 +11309,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material/FX",
-      "scope": "Original transferable material/FX definition with editable maps, native tests and optional GLB material carrier; not a new modeled prop or gameplay integration.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-materials-glass-and-light",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-pane-night-shop-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-materials-glass-and-light"
+      ]
     },
     {
       "id": "materials-fx.wet-ceramic-pbr",
@@ -11344,10 +11347,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material/FX",
-      "scope": "Original transferable material/FX definition with editable maps, native tests and optional GLB material carrier; not a new modeled prop or gameplay integration.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-materials-glass-and-light",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-pane-night-shop-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-materials-glass-and-light"
+      ]
     },
     {
       "id": "materials-fx.paper-lantern-material",
@@ -11360,10 +11366,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material/FX",
-      "scope": "Original transferable material/FX definition with editable maps, native tests and optional GLB material carrier; not a new modeled prop or gameplay integration.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-materials-glass-and-light",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-pane-night-shop-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-materials-glass-and-light"
+      ]
     },
     {
       "id": "materials-fx.workbench-stain-decal",
@@ -13878,10 +13887,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material/FX",
-      "scope": "Actual authored RGBA decal; texture asset not scene proof",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-decals",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tin-roof-weathering-v2",
       "preview": null,
-      "acceptance": "Source atlas, measured placement hint and alpha validation. Apply only to logically localized surfaces."
+      "acceptance": "Source atlas, measured placement hint and alpha validation. Apply only to logically localized surfaces.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-decals"
+      ]
     },
     {
       "id": "urban-decals.damp-moss-cluster",
@@ -13894,10 +13906,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material/FX",
-      "scope": "Actual authored RGBA decal; texture asset not scene proof",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-decals",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tin-roof-weathering-v2",
       "preview": null,
-      "acceptance": "Source atlas, measured placement hint and alpha validation. Apply only to logically localized surfaces."
+      "acceptance": "Source atlas, measured placement hint and alpha validation. Apply only to logically localized surfaces.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-decals"
+      ]
     },
     {
       "id": "urban-decals.rust-seam-spread",
@@ -13910,10 +13925,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material/FX",
-      "scope": "Actual authored RGBA decal; texture asset not scene proof",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-decals",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tin-roof-weathering-v2",
       "preview": null,
-      "acceptance": "Source atlas, measured placement hint and alpha validation. Apply only to logically localized surfaces."
+      "acceptance": "Source atlas, measured placement hint and alpha validation. Apply only to logically localized surfaces.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-decals"
+      ]
     },
     {
       "id": "urban-decals.rust-fastener-halo",
@@ -13926,10 +13944,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material/FX",
-      "scope": "Actual authored RGBA decal; texture asset not scene proof",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-decals",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tin-roof-weathering-v2",
       "preview": null,
-      "acceptance": "Source atlas, measured placement hint and alpha validation. Apply only to logically localized surfaces."
+      "acceptance": "Source atlas, measured placement hint and alpha validation. Apply only to logically localized surfaces.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-decals"
+      ]
     },
     {
       "id": "urban-decals.peeling-paint-chip",
@@ -14018,10 +14039,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material/FX",
-      "scope": "Actual authored RGBA decal; texture asset not scene proof",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-decals",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-inksplit-lane-wear-v2",
       "preview": null,
-      "acceptance": "Source atlas, measured placement hint and alpha validation. Apply only to logically localized surfaces."
+      "acceptance": "Source atlas, measured placement hint and alpha validation. Apply only to logically localized surfaces.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-decals"
+      ]
     },
     {
       "id": "urban-decals.crate-drag-gouges",
@@ -14034,10 +14058,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material/FX",
-      "scope": "Actual authored RGBA decal; texture asset not scene proof",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-decals",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-inksplit-lane-wear-v2",
       "preview": null,
-      "acceptance": "Source atlas, measured placement hint and alpha validation. Apply only to logically localized surfaces."
+      "acceptance": "Source atlas, measured placement hint and alpha validation. Apply only to logically localized surfaces.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-decals"
+      ]
     },
     {
       "id": "urban-decals.torn-poster-remnant",
@@ -14050,10 +14077,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material/FX",
-      "scope": "Actual authored RGBA decal; texture asset not scene proof",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-decals",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-inksplit-lane-wear-v2",
       "preview": null,
-      "acceptance": "Source atlas, measured placement hint and alpha validation. Apply only to logically localized surfaces."
+      "acceptance": "Source atlas, measured placement hint and alpha validation. Apply only to logically localized surfaces.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-decals"
+      ]
     },
     {
       "id": "urban-decals.adhesive-tape-residue",
@@ -14066,10 +14096,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material/FX",
-      "scope": "Actual authored RGBA decal; texture asset not scene proof",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-decals",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-inksplit-lane-wear-v2",
       "preview": null,
-      "acceptance": "Source atlas, measured placement hint and alpha validation. Apply only to logically localized surfaces."
+      "acceptance": "Source atlas, measured placement hint and alpha validation. Apply only to logically localized surfaces.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-decals"
+      ]
     },
     {
       "id": "urban-decals.mineral-water-ring",
@@ -28085,6 +28118,49 @@
     }
   ],
   "packs": [
+    {
+      "name": "Amber Pane night-shop optical materials V2",
+      "desc": "Three existing material targets, six near/mobile native carrier GLBs, zero new props. 5mm IOR 1.51 glass with clear sweep ~98.4% median vs outer ~87.5% transmission; opal lettering and opaque gilt tracery, density-dependent printed koi lantern paper. Mobile emission-energy drift <0.034%; camera/light matched source sign and actual native optics.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-pane-night-shop-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 6,
+      "materialCarrierGLBs": 6,
+      "preview": "previews/ultra-amber-pane-night-shop-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-amber-pane-night-shop-v2-2.webp",
+        "previews/ultra-amber-pane-night-shop-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Inksplit Lane wear decals V2",
+      "desc": "Four existing P0 overlays, eight native UV carriers and 24 texture maps, zero new prop models. Original 256² atlas cells; original shadow-puppet poster, hairline crack, crate gouges and adhesive residue at exact scales. Native 8/8 validation/deterministic asset rebuild; actual receiver and matched proof.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-inksplit-lane-wear-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 8,
+      "materialCarrierGLBs": 8,
+      "preview": "previews/ultra-inksplit-lane-wear-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-inksplit-lane-wear-v2-2.webp",
+        "previews/ultra-inksplit-lane-wear-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Tin Roof Weathering V2",
+      "desc": "Four existing scale-matched alpha/normal/roughness decals, eight near/half carriers, zero new prop models. Water under tile sill, moss leaves and sporophytes, oxide from join and fastener halo; exact original atlas cells verified. All eight deterministic native imports and validator zero errors/warnings, matched actual receiver photos.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tin-roof-weathering-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 8,
+      "materialCarrierGLBs": 8,
+      "preview": "previews/ultra-tin-roof-weathering-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-tin-roof-weathering-v2-2.webp",
+        "previews/ultra-tin-roof-weathering-v2-3.webp",
+        "previews/ultra-tin-roof-weathering-v2-4.webp"
+      ]
+    },
     {
       "name": "Aftershift contact wear decals V2",
       "desc": "Four existing material overlays, eight near/mobile carriers, zero prop models: peeled paint chip exposes green enamel islands, oil floor smear, curved 220mm grip scuff on radius 60mm brass, street splash spatter. Exact original atlas and all four crop placements; physically scaled straight alpha, normal and roughness. 8/8 native deterministic and validator 0/0/0; actual matched views.",
