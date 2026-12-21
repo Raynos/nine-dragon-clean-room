@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T04:16:38.372144+00:00",
+  "updated": "2026-12-21T04:20:18.211166+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -8863,10 +8863,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-produce",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-quay-pakchoi-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-produce"
+      ]
     },
     {
       "id": "markets-food.radish-bundle",
@@ -9238,10 +9241,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-kitchen",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-moon-pitcher-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-kitchen"
+      ]
     },
     {
       "id": "markets-food.tea-thermos",
@@ -9302,10 +9308,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-produce",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-three-fragrances-herb-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-produce"
+      ]
     },
     {
       "id": "markets-food.cloth-produce-bag",
@@ -9350,10 +9359,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/noodle-stall",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-silver-reed-utensil-holder-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/noodle-stall"
+      ]
     },
     {
       "id": "workshop-service.wood-repair-workbench",
@@ -27722,6 +27734,58 @@
     }
   ],
   "packs": [
+    {
+      "name": "Heron Moon ceramic water pitcher V2",
+      "desc": "Original wraparound willow marsh with two egret poses and oxide sun, subtly fluted thrown body, pulled pouring lip, true interior, graspable loop. 24384/9716/3952 tris five draws. 10 grasp and 9 inside-floor native probes per tier, max 1.01mm donor envelope delta.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-moon-pitcher-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-heron-moon-pitcher-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-heron-moon-pitcher-v2-2.webp",
+        "previews/ultra-heron-moon-pitcher-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Three Fragrances herb trug",
+      "desc": "New standalone compatible herbs prop on previously linked broad target; donor was pak choi, preserved. Split cilantro, serrated shiso, 29 actually open chives and 32-stake basket weave. 31658/16022/9144 triangles four draws; 29 bores, 144 openings and 192 solid controls per tier, no rack intersections, 42 bearer probes.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-three-fragrances-herb-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-three-fragrances-herb-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-three-fragrances-herb-v2-2.webp",
+        "previews/ultra-three-fragrances-herb-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Jade Quay pak choi display V2",
+      "desc": "Five independently shaped heads with 45/40/30 attached cupped leaves, branching vein geometry, split cedar pannier and original bilingual merchant ticket. Both original donor fragments in matched proof; five neighboring stocks preserved. 53414/21280/7124 tris one draw; 336 native wall rays/tier, deterministic rebuild.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-quay-pakchoi-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-jade-quay-pakchoi-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-jade-quay-pakchoi-v2-2.webp",
+        "previews/ultra-jade-quay-pakchoi-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Silver Reed 09 stainless utensil holder V2",
+      "desc": "Actual rolled stainless seam, punched double-wall slots, enamel maker stamp. 48/36/24 real holes, 21980/10846/4412 tris, one draw. 8154 native stick samples, ≥16.88mm radial clearance, original foot ≤0.027mm. Assimp native import and Khronos clean, 2812 surrounding triangles unchanged.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-silver-reed-utensil-holder-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-silver-reed-utensil-holder-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-silver-reed-utensil-holder-v2-2.webp",
+        "previews/ultra-silver-reed-utensil-holder-v2-3.webp"
+      ]
+    },
     {
       "name": "Heron Reach plate stack V2",
       "desc": "Six removable plates share one mesh per tier with original egret, lotus, temple underglaze and underside kiln mark. 7104/3720/864 unique tris; stack 42624/22320/5184 before instancing. <1.39mm bounds delta, 120 contact checks and 360 rim clearances per tier. Native matched proof.",
