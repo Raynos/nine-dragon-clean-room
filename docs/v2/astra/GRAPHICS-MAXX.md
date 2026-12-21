@@ -8,13 +8,13 @@
 
 ## Read the existing frame before spending more
 
-![Desktop, target and phone tier](../../../v2/look/shots/canyon-pair-2.jpg)
+![Desktop, target and phone tier](../../../project/archive/v2/shots/look/canyon-pair-2.jpg)
 
 The [target](../../mockups/day/canyon-half-sun.jpg) has weight overhead, bright openings into working rooms and moving subjects at several depths. The stand reads as a corridor of closed fronts. It already has fourteen bay types, eight decks and far buildings. The first three crossings project near 88% of portrait width. Day haze can replace much of the far wall with sky colour. The stand has no normal collision course and the game uses another lighting path. Adding another wall kit without solving these problems would be an expensive repeat.
 
 | Evidence | What it tells us |
 |---|---|
-| [Pair one](../../../v2/look/shots/canyon-pair-1.jpg) to pair two | Desktop draws fell from 198 to 133. Phone tier fell from 143 to 94. Preserve the mirror savings. A less expensive empty stand still needs population and a reverse route. |
+| [Pair one](../../../project/archive/v2/shots/look/canyon-pair-1.jpg) to pair two | Desktop draws fell from 198 to 133. Phone tier fell from 143 to 94. Preserve the mirror savings. A less expensive empty stand still needs population and a reverse route. |
 | Pair two, desktop 420k triangles, phone tier 270k | Both have nominal geometry room. The overlay averages near 28 fps cannot establish device cost. Profile the passes under a known load. |
 | Mean grey 39.4% and 40.2%, dark share 17% and 17.3% | The target reads 36.2% and 11.8%. Recover shaded subjects locally. Global exposure would push the day further from the target. |
 | Round 22, prior city | 945k phone triangles in West Market despite modest draw count. Check adjacent floors and mirror visibility before adding a crowd. |
@@ -34,7 +34,7 @@ Use one continuous playable route through the real Square. Test desktop maximum 
 |---|---|---|
 | 0 · Baseline | Freeze world seed, sun, tier, lens, player height, aspect, graphics backend and exact camera transforms. Run the same street in the stand and the normal game. | Saved frames, route and cost per pass. A failing view is reproducible. |
 | 1 · Shape | Capture opaque silhouettes, a no-haze diagnostic and normal output. Move a bridge crossing and the train against a readable patch of sky. Keep the camera fixed. Build supports behind them. | A fresh viewer can point to the occupied crossing, train and next turn in portrait and on the reverse walk. No open skyline trick. |
-| 2 · Real play | Move the shared wall treatment, daylight field and lamps from [the stand](../../../v2/look/canyon.ts) into [placed streets](../../../v2/src/look/placed.ts). Draw the same floor used for collision. | Reach the shop, climb and come down. Compare stand and game under one sun basis. No light jump or duplicate paving when crossing a cell. |
+| 2 · Real play | Move the shared wall treatment, daylight field and lamps from [the stand](../../../tools/look/canyon.ts) into [placed streets](../../../src/look/placed.ts). Draw the same floor used for collision. | Reach the shop, climb and come down. Compare stand and game under one sun basis. No light jump or duplicate paving when crossing a cell. |
 | 3 · Light | Trace the sun through slots in actual mass. Test direct, sky, bounce, shop and contact contributions separately. Remove artificial double sunlight. | One consistent shadow direction. Read a dark coat against the busiest wall, inside a shop and under a bridge. Both day exposure limits pass. |
 | 4 · Inhabitation | Open a noodle counter, a repair bench and a laundry floor. Place operators, stock, exhaust, queues and traffic at multiple heights. | See who owns each trade without a sign. Approach the counter from behind. Watch a complete routine, interrupt it, leave and return. |
 | 5 · Materials | Give stone a rough broken edge and drainage, steel fasteners, worn handrails, shutters with depth and separate panes. Reflect signs on wet patches. | One-metre wall inspection, 10 m trade recognition and 40 m silhouette hold on a moving camera. No flickering floor, swimming reflection or floating sign. |
@@ -44,7 +44,7 @@ Use one continuous playable route through the real Square. Test desktop maximum 
 
 **Composition tests.** In the first 3 m show a human-scale object the player can touch. At 3–15 m show work, an open interior and one readable route. At 15–40 m let a bridge, lift or suspended trade cross the view. Beyond it keep a recognisable tower, rail and occupied wall through a broken haze gradient. Never guarantee this by locking the camera. A 180° turn deserves the same care.
 
-**Buildable geometry.** Start at 8–12 m clear for main routes, 4–5 m on short secondary paths, at least 5 m headroom on a main line and roughly 16 m across a group fight. The 15 m grapple [starting metric](../../../v2/src/metrics.ts) leaves only about 5.4 m vertical reach over a 14 m horizontal crossing. Offset intermediate anchors and provide a readable foot route. Test the actual arc with the camera and a missed input. A marked hook must attach.
+**Buildable geometry.** Start at 8–12 m clear for main routes, 4–5 m on short secondary paths, at least 5 m headroom on a main line and roughly 16 m across a group fight. The 15 m grapple [starting metric](../../../src/metrics.ts) leaves only about 5.4 m vertical reach over a 14 m horizontal crossing. Offset intermediate anchors and provide a readable foot route. Test the actual arc with the camera and a missed input. A marked hook must attach.
 
 ## How to spend the renderer budget
 

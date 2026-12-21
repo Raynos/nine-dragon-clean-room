@@ -17,4 +17,4 @@ Each of 12 routes ran twice in one page, alternating which version ran first. Th
 
 A separate browser probe checked excluded box bounds against the matrices actually used to draw the eye, reflection and sun. It found no missed cells inside active lots across 4,270 frames of the moving-car finale, 1,372 reversed-depth WebGPU flight and street frames, 527 WebGL frames and 364 reversed-depth phone-tier frames. The flight included the ascent, hook, dive and glide. Existing distance limits outside these lots still apply.
 
-Run `pnpm v2:test stack-ranges` for face coverage, shadow-only props, instant camera cuts, transformed scenery and unchanged instance uploads.
+Run `pnpm test stack-ranges` for face coverage, shadow-only props, instant camera cuts, transformed scenery and unchanged instance uploads.

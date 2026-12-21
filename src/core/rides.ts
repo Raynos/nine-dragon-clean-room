@@ -1,537 +1,591 @@
-// Things that carry you: the Rail City monorail (ride inside, or fight on the roof through the
-// Needle Tower), the Throat cable car, and the vein lift up to the Dragon Crown.
-import * as THREE from 'three';
-import type { Game } from './game';
-import type { Enemy } from '../actors/enemy';
-import { GeoBuilder, mul, rgb, type RGB } from '../world/geo';
-import { NEON } from '../world/theme';
-import { RAIL, RAIL_LEN, RAIL_STATIONS, railAt, CABLE, PAGODA, RIDE_EXITS, type RailPt } from '../world/rail';
-import { bodyBlocked } from './safe-ground';
-import { floorY } from './constants';
-import { audio } from './audio';
-import type { BoxCol } from '../world/ctx';
-import type { WorldDirective } from '../game/types';
+// Rides: lifts and the monorail, as ground that moves. A ride is data (a track, stops, a car in boxes); this
+// runs it at real speed and settles, every tick, what it does to the hero. The order is: the hero moves (against
+// the cars where they stand), the rides move and take the hero along, the world steps. So one step brings car
+// and hero to the queries together, and between ticks nothing disagrees. What a ride does:
+//
+//   aboard (standing on a car, or in the air inside one): they move with it, turn and all;
+//   in its way: they are pushed clear of it;
+//   and if the world leaves them nowhere to go, the ride waits. So nothing it does can crush them, push them
+//   into a wall or drop them through a floor: a move that would is never made.
+//
+// A lift station opens once the hero has stood at its street door, on foot. The story may shut any stop.
+import RAPIER from '@dimforge/rapier3d-compat';
+import type { Mover } from '../actors/mover';
+import { BODY_C, M } from '../metrics';
+import type { Vec } from './hook';
+import { angDiff } from './rng';
+import { G_PLATFORM, G_WORLD, groups, turn, type BoxCol, type Physics, type Quat } from './physics';
+import { along, Track } from './track';
 
-const smooth = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-const live = (g: THREE.Group) => { g.traverse((o) => { (o as THREE.Mesh).frustumCulled = false; o.matrixAutoUpdate = true; }); return g; };
+export interface RideStop {
+  id: string;
+  /** the middle of the car's floor when it stands here */
+  at: Vec;
+  /** landing gates: solid (tall panels) whenever the car is not standing here with its doors open */
+  gates?: BoxCol[];
+  /** which of the car's doors open here (all, when left out) */
+  doors?: number[];
+  /** the street door: stand here on foot, once, and the station is open for good. None: open from the start. */
+  street?: Vec & { r: number };
+}
+/** boxes about the middle of the floor's top; +z is the way the car travels, +x its left */
+export interface CarShape {
+  boxes: BoxCol[]; doors: BoxCol[]; hx: number; hz: number;
+  /** A roof to stand on. It is there only for a hero who is over it: whoever rides inside has the car as it is without one */
+  lid?: BoxCol;
+  /** what only one car of the train has (its ends, a cab), car by car */
+  own?: readonly (readonly BoxCol[])[];
+  /** how long its doors take to slide open or shut (s). None: at once */
+  slide?: number;
+}
+export interface RideSpec {
+  id: string;
+  kind: 'lift' | 'rail';
+  /** the floor's way: a lift's climbs (and may lean), a rail's bends */
+  corners: Vec[];
+  /** a line that closes on itself is run one way round; any other is run out and back. Default: rails do. */
+  loop?: boolean;
+  /** of a rail's bends */
+  radius?: number;
+  stops: RideStop[];
+  car: CarShape;
+  /** cars in the train, and metres from middle to middle */
+  cars?: number;
+  pitch?: number;
+  /** the side there is most to see on, as it runs from its first stop (1 left, -1 right): a rider's camera looks out over it */
+  view?: 1 | -1;
+  /** drawn as this, not as its boxes (render/train.ts) */
+  skin?: 'train';
+  /** a lift's turn about y */
+  yaw?: number;
+}
+/** a rider's camera: this far round from straight ahead (rad), this much higher than on foot (m: over the car's waist, down on the streets); and this far before their stop it turns to the door (m) */
+const OUTWARD = 0.8, LIFT = 1.5, ARRIVES = 22;
+/** who stands this near to a train at its stop waits for it (m) */
+const PLATFORM = 30;
+/** what a save keeps of a ride */
+export interface RideState { reached: string[]; shut: string[]; at: string | null; sealed?: string[] }
 
-// ---------------------------------------------------------------- monorail
-const CAR_L = 12, CAR_W = 2.9, FLOOR = 0.3, ROOF = 3.3, PITCH = CAR_L + 0.9, CARS = 3;
-const HATCH_X = 3.6;
-const V_MAX = 23;
+export interface Pose extends Vec { yaw: number; rot: Quat }
+export interface Car { body: RAPIER.RigidBody; pose: Pose; prev: Pose }
 
-interface Xf { x: number; z: number; tx: number; tz: number; yaw: number; }
+const DT = M.tick;
+/** longest step (m) a ride takes at once: less than a hero is thick, so nothing jumps past them */
+const STRIDE = 0.15;
+/** after it had to wait for someone, a ride tries again this much later */
+const HOLD = 0.4;
+/** a hero in the air stays with the car they jumped in up to this far over its floor, or over its roof */
+const CABIN = 6;
+/** the place of the lid among the doors of a car's boxes */
+const LID = 99;
+/** with two or more stops to pick from, a lift gives its rider this long (s) to say which; then it goes on by itself */
+const CHOOSE = 8;
+/** how near a landing's gate a hero calls the lift from */
+const CALL = 2.5;
+/** closing doors move a rider in their way this fast (m/s) */
+const EASE = 1.2;
+/** where a rail car's bogies are, as a part of the way from its middle to its ends */
+const BOGIE = 0.7;
+/** rides further off than this from the hero only move */
+const NEAR = 40;
 
-function buildCar(i: number): { group: THREE.Group; cols: BoxCol[] } {
-  const b = new GeoBuilder(0);
-  const red = rgb(0x7a1c1c), dark = rgb(0x15171d), gold = rgb(0xc9a24e), warm: RGB = [1.0, 0.72, 0.4], cream = rgb(0xd8ccb0);
-  const cols: BoxCol[] = [];
-  const col = (x: number, y: number, z: number, sx: number, sy: number, sz: number) => cols.push({ x, y, z, hx: sx / 2, hy: sy / 2, hz: sz / 2, rotY: 0 });
-  const hw = CAR_W / 2, hl = CAR_L / 2;
-  // underframe + skirt light
-  b.box('solid', 0, 0.02, 0, CAR_L - 0.6, 0.36, CAR_W - 0.5, dark);
-  for (const s of [-1, 1]) b.box('neon', 0, 0.16, s * (hw - 0.02), CAR_L - 0.4, 0.05, 0.04, NEON.cyan, { params: [2.6, 0, 0, 0.2] });
-  // floor
-  b.box('solid', 0, FLOOR - 0.06, 0, CAR_L, 0.12, CAR_W, mul(cream, 0.5));
-  col(0, FLOOR - 0.1, 0, CAR_L, 0.2, CAR_W);
-  // roof, with a skylight hatch over the cargo stack
-  const roofTop = ROOF, rt = 0.16, ry = roofTop - rt / 2;
-  const piece = (x0: number, x1: number, z0: number, z1: number) => {
-    b.box('solid', (x0 + x1) / 2, ry, (z0 + z1) / 2, x1 - x0, rt, z1 - z0, dark);
-    col((x0 + x1) / 2, ry, (z0 + z1) / 2, x1 - x0, rt, z1 - z0);
-  };
-  piece(-hl, HATCH_X - 1, -hw, hw);
-  piece(HATCH_X + 1, hl, -hw, hw);
-  piece(HATCH_X - 1, HATCH_X + 1, -hw, -0.7);
-  piece(HATCH_X - 1, HATCH_X + 1, 0.7, hw);
-  for (const s of [-1, 1]) {
-    b.box('solid', 0, roofTop + 0.07, s * (hw - 0.05), CAR_L, 0.14, 0.1, gold, { params: [0.3, 0, 0, 0] });
-    b.box('neon', 0, roofTop + 0.02, s * (hw - 0.16), CAR_L - 0.5, 0.03, 0.05, NEON.red, { params: [2.2, 0, 0, 0.3] });
-  }
-  for (const x of [HATCH_X - 1.05, HATCH_X + 1.05]) b.box('solid', x, roofTop + 0.05, 0, 0.1, 0.1, 1.5, gold, { params: [0.3, 0, 0, 0] });
-  // roof furniture: ribs and low vents (nothing to trip on)
-  for (let k = -4; k <= 4; k++) if (Math.abs(k * 1.25 - HATCH_X) > 1.3) b.box('solid', k * 1.25, roofTop + 0.02, 0, 0.08, 0.05, CAR_W - 0.5, mul(dark, 1.8));
-  for (const x of [-4.4, -1.2]) { b.box('solid', x, roofTop + 0.09, 0, 1.1, 0.16, 0.9, mul(dark, 2.2), { grad: 0.3 }); b.box('neon', x, roofTop + 0.18, 0, 0.7, 0.02, 0.5, NEON.cyan, { params: [1.2, 0, 0, 0.6] }); }
-  // gangway lips so the roof run is one street
-  for (const s of [-1, 1]) {
-    b.box('solid', s * (hl + 0.35), roofTop - 0.05, 0, 0.9, 0.08, 2.2, mul(dark, 1.4));
-    col(s * (hl + 0.35), roofTop - 0.06, 0, 0.9, 0.1, 2.2);
-  }
-  // walls: lacquer below, lit windows, gold band; the middle stands open as the doorway
-  for (const s of [-1, 1]) {
-    const z = s * (hw - 0.06);
-    for (const [x0, x1] of [[-hl, -1.6], [1.6, hl]]) {
-      const cx = (x0 + x1) / 2, w = x1 - x0;
-      b.box('solid', cx, FLOOR + 0.5, z, w, 1.0, 0.1, red, { grad: 0.25 });
-      b.box('solid', cx, FLOOR + 1.02, z, w, 0.07, 0.14, gold, { params: [0.3, 0, 0, 0] });
-      b.box('neon', cx, FLOOR + 1.62, z, w - 0.2, 1.1, 0.04, warm, { params: [0.85, 0, 0, 0.6] });
-      for (let k = 0; k <= 4; k++) b.box('solid', x0 + (w * k) / 4, FLOOR + 1.62, z, 0.09, 1.16, 0.12, dark);
-      b.box('solid', cx, FLOOR + 2.52, z, w, 0.66, 0.1, red);
-      col(cx, (FLOOR + roofTop) / 2, z, w, roofTop - FLOOR, 0.12);
+const rotate = (q: Quat, x: number, y: number, z: number): Vec => {
+  const tx = 2 * (q.y * z - q.z * y), ty = 2 * (q.z * x - q.x * z), tz = 2 * (q.x * y - q.y * x);
+  return { x: x + q.w * tx + q.y * tz - q.z * ty, y: y + q.w * ty + q.z * tx - q.x * tz, z: z + q.w * tz + q.x * ty - q.y * tx };
+};
+const inverse = (q: Quat): Quat => ({ x: -q.x, y: -q.y, z: -q.z, w: q.w });
+const times = (a: Quat, b: Quat): Quat => ({
+  w: a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z, x: a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y,
+  y: a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x, z: a.w * b.z + a.x * b.y - a.y * b.x + a.z * b.w,
+});
+/** a world point in a car's own frame, and back */
+/** where it is drawn, so far between its last tick and this one */
+export const drawn = ({ prev: a, pose: b }: Car, k: number): Vec & { yaw: number } => ({ x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, z: a.z + (b.z - a.z) * k, yaw: a.yaw + angDiff(a.yaw, b.yaw) * k });
+export const toCar = (c: Pose, p: Vec): Vec => rotate(inverse(c.rot), p.x - c.x, p.y - c.y, p.z - c.z);
+export const fromCar = (c: Pose, l: Vec): Vec => { const r = rotate(c.rot, l.x, l.y, l.z); return { x: c.x + r.x, y: c.y + r.y, z: c.z + r.z }; };
+const wrap = (a: number) => a - 2 * Math.PI * Math.round(a / (2 * Math.PI));
+
+export class Ride {
+  readonly track: Track;
+  readonly cars: Car[] = [];
+  /** along the track (m), and how fast (m/s) */
+  s: number;
+  v = 0;
+  /** the stop it stands at, or null on the way */
+  at: number | null;
+  /** the stop it goes to, or null */
+  to: number | null = null;
+  readonly reached = new Set<string>();
+  readonly shut = new Set<string>();
+  private readonly sealed = new Set<string>();
+  /** car doors and landing gates, as they are now */
+  readonly doorOpen: boolean[][];
+  /** ... how far each car door has slid, 0 shut to 1 open. One may walk through from half way on */
+  readonly doorAt: number[][];
+  readonly gateOpen: boolean[];
+  /** the lids that are solid now */
+  readonly lidOn: boolean[];
+  /** the car the hero rides, or null */
+  aboard: number | null = null;
+  /** ... on its roof */
+  get onTop(): boolean { return this.aboard !== null && this.lidOn[this.aboard]; }
+  /** The stop the hero is to go to. A train of a line run out and back that has them aboard, or at its platform, goes on that
+   *  way from there, whichever way it came; and the camera turns to the door of it in time */
+  off: number | null = null;
+  /** A station rescue can stop one closed leaf without changing any other door. */
+  private jammed: { car: number; door: number } | null = null;
+  private sight = 1;
+  /** it waits: someone is in its way */
+  held = 0;
+  private readonly stopS: number[];
+  /** car by car: what they share, the doors, the lid, and then their own */
+  private readonly boxes: { b: BoxCol; shape: RAPIER.Cuboid; door: number; r: number }[][];
+  private readonly lidAt: number;
+  private readonly gateBodies: RAPIER.RigidBody[];
+  private readonly vmax: number;
+  private readonly accel: number;
+  private dir: 1 | -1 = 1;
+  private wait = 0;
+  /** it goes only because a rider stood in it: if they step off before it does, it stays */
+  private unasked = false;
+  /** the hero rode in: give them time to get off before going on */
+  private stayed = false;
+  /** how the car under the hero moved in the last tick (m/s) */
+  private readonly drift: Vec = { x: 0, y: 0, z: 0 };
+
+  constructor(private phys: Physics, readonly spec: RideSpec, start = 0) {
+    const rail = spec.kind === 'rail';
+    this.track = new Track(spec.corners, spec.loop ?? rail, spec.radius);
+    this.vmax = rail ? M.railSpeed : M.liftSpeed;
+    this.accel = rail ? M.railAccel : M.liftAccel;
+    this.stopS = spec.stops.map((st) => {
+      const n = this.track.nearest(st.at);
+      if (n.off > 0.05) throw new Error(`ride ${spec.id}: stop ${st.id} is ${n.off.toFixed(2)} m off its track`);
+      return n.s;
+    });
+    this.lidAt = spec.car.boxes.length + spec.car.doors.length;
+    this.boxes = Array.from({ length: spec.cars ?? 1 }, (_, i) => [
+      ...spec.car.boxes.map((b) => ({ b, door: -1 })), ...spec.car.doors.map((b, door) => ({ b, door })), ...(spec.car.lid ? [{ b: spec.car.lid, door: LID }] : []), ...(spec.car.own?.[i] ?? []).map((b) => ({ b, door: -1 })),
+    ].map((x) => ({ ...x, shape: new RAPIER.Cuboid(x.b.hx, x.b.hy, x.b.hz), r: Math.hypot(x.b.hx, x.b.hy, x.b.hz) })));
+    this.s = this.stopS[start];
+    this.at = start;
+    for (let i = 0; i < (spec.cars ?? 1); i++) {
+      const pose = this.poseOf(i, this.s);
+      this.cars.push({ body: phys.platform(this.boxes[i].map((x) => x.b)), pose, prev: pose });
     }
-    // doorway frame
-    for (const x of [-1.6, 1.6]) b.box('neon', x, FLOOR + 1.4, z, 0.06, 2.7, 0.06, NEON.cyan, { params: [2.2, 0, 0, 0.2] });
-    b.box('neon', 0, roofTop - 0.2, z, 3.2, 0.05, 0.06, NEON.cyan, { params: [2.2, 0, 0, 0.2] });
+    this.doorOpen = this.cars.map(() => spec.car.doors.map(() => false));
+    this.doorAt = this.cars.map(() => spec.car.doors.map(() => 0));
+    this.lidOn = this.cars.map(() => false);
+    if (spec.car.lid) for (const c of this.cars) c.body.collider(this.lidAt).setEnabled(false);
+    this.gateBodies = spec.stops.map((st) => phys.addStatic(st.gates ?? []));
+    this.gateOpen = spec.stops.map(() => false);
+    for (const st of spec.stops) if (!st.street) this.reached.add(st.id);
+    this.put();
   }
-  for (const s of [-1, 1]) {
-    const x = s * (hl - 0.06);
-    b.box('solid', x, FLOOR + 0.5, 0, 0.1, 1.0, CAR_W, red, { grad: 0.25 });
-    b.box('neon', x, FLOOR + 1.62, 0, 0.04, 1.1, CAR_W - 0.5, warm, { params: [0.85, 0, 0, 0.6] });
-    b.box('solid', x, FLOOR + 2.52, 0, 0.1, 0.66, CAR_W, red);
-    for (const z of [-hw + 0.1, 0, hw - 0.1]) b.box('solid', x, FLOOR + 1.62, z, 0.12, 1.16, 0.1, dark);
-    col(x, (FLOOR + roofTop) / 2, 0, 0.12, roofTop - FLOOR, CAR_W);
+
+  // ---------------------------------------------------------------- what the story and the save say
+  isOpen(i: number): boolean { const id = this.spec.stops[i].id; return this.reached.has(id) && !this.shut.has(id); }
+  /** A car on its way still ends its run. A sealed platform can't let a rider out. */
+  setShut(shut: boolean, id?: string, allowExit = true): void {
+    for (const st of this.spec.stops) {
+      if (id !== undefined && st.id !== id) continue;
+      if (shut) this.shut.add(st.id); else this.shut.delete(st.id);
+      if (shut && !allowExit) this.sealed.add(st.id); else this.sealed.delete(st.id);
+    }
   }
-  // inside: benches, a cargo stack under the hatch, two paper lanterns
-  for (const s of [-1, 1]) for (const [x0, x1] of [[-hl + 0.4, -2], [-0.6 + HATCH_X + 1.8, hl - 0.4]]) if (x1 > x0) b.box('solid', (x0 + x1) / 2, FLOOR + 0.42, s * (hw - 0.4), x1 - x0, 0.1, 0.5, mul(cream, 0.7));
-  b.box('solid', HATCH_X, FLOOR + 0.5, 0, 1.3, 1.0, 1.2, rgb(0x5a4630), { grad: 0.3 });
-  b.box('solid', HATCH_X, FLOOR + 0.5, 0, 1.34, 0.1, 1.24, red);
-  col(HATCH_X, FLOOR + 0.5, 0, 1.3, 1.0, 1.2);
-  b.box('solid', HATCH_X - 1.1, FLOOR + 0.25, 0.2, 0.7, 0.5, 0.7, rgb(0x4a3a2a), { rotY: 0.3 });
-  col(HATCH_X - 1.1, FLOOR + 0.25, 0.2, 0.7, 0.5, 0.7);
-  for (const x of [-3.6, 0]) b.ball('neon', x, roofTop - 0.5, 0, 0.16, 0.22, 0.16, warm, { params: [1.1, 0, 0, 0.4], seg: 6, rings: 4 });
-  // nose and tail
-  if (i === 0 || i === CARS - 1) {
-    const s = i === 0 ? 1 : -1, lamp = i === 0 ? NEON.white : NEON.red;
-    b.box('solid', s * (hl + 0.5), FLOOR + 0.9, 0, 1.0, 1.9, CAR_W - 0.5, red, { grad: 0.3 });
-    b.box('solid', s * (hl + 1.15), FLOOR + 0.6, 0, 0.5, 1.2, CAR_W - 1.1, mul(red, 0.8));
-    b.box('solid', s * (hl + 0.5), FLOOR + 1.9, 0, 1.04, 0.1, CAR_W - 0.4, gold, { params: [0.3, 0, 0, 0] });
-    for (const z of [-0.7, 0.7]) b.ball('neon', s * (hl + 1.4), FLOOR + 0.7, z, 0.12, 0.16, 0.16, lamp, { params: [4, 0, 0, 0.2], seg: 6, rings: 4 });
-    b.box('neon', s * (hl + 1.02), FLOOR + 1.5, 0, 0.04, 0.34, 1.5, i === 0 ? NEON.amber : NEON.red, { params: [2.4, 0, 0, 0.5] });
+  save(): RideState {
+    const state: RideState = { reached: [...this.reached], shut: [...this.shut], at: this.spec.stops[this.at ?? this.to ?? 0].id };
+    if (this.sealed.size) state.sealed = [...this.sealed];
+    return state;
   }
-  return { group: live(b.build()), cols };
+  load(s: RideState): void {
+    this.jammed = null;
+    this.reached.clear(); this.shut.clear(); this.sealed.clear();
+    for (const st of this.spec.stops) {
+      if (!st.street || s.reached.includes(st.id)) this.reached.add(st.id);
+      if (s.shut.includes(st.id)) this.setShut(true, st.id, !s.sealed?.includes(st.id));
+    }
+    const i = this.spec.stops.findIndex((st) => st.id === s.at);
+    if (i < 0) return;
+    this.at = i; this.to = null; this.v = 0; this.s = this.stopS[i]; this.aboard = null; this.wait = this.held = 0; this.stayed = this.unasked = false;
+    this.cars.forEach((c, k) => { c.pose = c.prev = this.poseOf(k, this.s); });
+    this.put();
+  }
+  /** go to a stop (a button in the car, a call from the landing). False when it is not open. */
+  send(id: string): boolean {
+    const i = this.spec.stops.findIndex((st) => st.id === id);
+    if (i < 0 || !this.isOpen(i) || this.jammed || i === this.at || (this.at === null && this.to !== null)) return false;
+    this.to = i;
+    this.unasked = false;
+    return true;
+  }
+  /** At a stop with no departure pending. Never close a door on an existing passenger. */
+  jamDoor(car: number, door: number): boolean {
+    if (this.spec.kind !== 'rail' || this.at === null || this.to !== null || this.jammed ||
+        this.doorOpen[car]?.[door] !== false) return false;
+    const doors = this.spec.stops[this.at].doors;
+    if (doors && !doors.includes(door)) return false;
+    this.jammed = { car, door };
+    return true;
+  }
+  releaseDoor(): void { this.jammed = null; }
+  isJammed(car: number, door: number): boolean { return this.jammed?.car === car && this.jammed.door === door; }
+  /** standing at a stop, a train goes on no sooner, or no later, than this many seconds from now */
+  dwell(o: { least?: number; most?: number }): void {
+    if (o.least !== undefined) this.wait = Math.min(this.wait, M.railDwell - o.least);
+    if (o.most !== undefined) this.wait = Math.max(this.wait, M.railDwell - o.most);
+  }
+  /** where the camera of a rider who leaves it alone looks (a yaw), and how far over their head it stands (m); null: as they have it */
+  get outlook(): { yaw: number; lift: number } | null {
+    // (up on the roof they look where they go)
+    if (this.aboard === null || this.spec.kind !== 'rail' || !this.spec.view || this.onTop) return null;
+    const last = this.off !== null && (this.at === this.off || (this.to === this.off && Math.abs(this.stopS[this.off] - this.s) < ARRIVES)), { yaw } = this.cars[this.aboard].pose;
+    if (this.to !== null && this.v >= 2) this.sight = this.stopS[this.to] > this.s ? 1 : -1;
+    else if (!last) return this.at === null ? null : { yaw: this.over(yaw), lift: LIFT };
+    // (the door of the stop: and not square on: across the car there is no room for the lens)
+    if (last) return { yaw: yaw + (this.sight > 0 ? Math.PI : 0) + (this.spec.stops[this.off!].doors?.[0] === 1 ? -1 : 1) * this.sight * 0.9, lift: 0.7 };
+    return { yaw: this.over(yaw), lift: LIFT };
+  }
+  private over(yaw: number): number { return yaw + (this.sight > 0 ? Math.PI : 0) + (this.spec.view ?? 0) * this.sight * OUTWARD; }
+  /** Seconds until a train pulls up at stop `i`. Door clearance is checked separately. */
+  eta(i: number): number {
+    if (!this.isOpen(i)) return Infinity;
+    if (this.at === i) return 0;
+    if (!this.track.loop) {
+      // Match drive(): accelerate, cruise if the segment is long enough, brake.
+      // Charging for another start from rest on every tick left eight seconds
+      // showing on the platform just as the train came to a stop.
+      const run = (from: number, to: number, initial = 0): number => {
+        const d = Math.abs(to-from), a = this.accel;
+        if (d < 1e-4) return 0;
+        const v = Math.min(initial, Math.sqrt(2*a*d));
+        const peak = Math.min(this.vmax, Math.sqrt(a*d+v*v/2));
+        const cruise = Math.max(0, d-(peak*peak-v*v/2)/a);
+        return (2*peak-v)/a + cruise/peak;
+      };
+      const slide = this.spec.car.slide ?? 0;
+      let k = this.at ?? this.to ?? 0, dir = this.dir;
+      let t = this.at === null ? run(this.s, this.stopS[k], this.v) + Math.max(0,this.held)
+        : Math.max(0, M.railDwell - this.wait) + slide;
+      if (this.at !== null && this.to !== null) {
+        let closing = 0;
+        for (const car of this.doorAt) for (const open of car) closing = Math.max(closing,open);
+        t = closing*slide;
+      }
+      for (let n = 0; n <= 2 * this.stopS.length && k !== i; n++) {
+        let to = k + dir;
+        while (this.stopS[to] !== undefined && !this.isOpen(to)) to += dir;
+        if (this.stopS[to] === undefined) { dir = -dir as 1 | -1; continue; }
+        t += run(this.stopS[k], this.stopS[to]) + (k === this.at ? 0 : M.railDwell + slide);
+        k = to;
+      }
+      return k === i ? t : Infinity;
+    }
+    const L = this.track.length, ahead = (a: number, b: number): number => (((b - a) % L) + L) % L, d = ahead(this.s, this.stopS[i]);
+    const between = this.stopS.filter((s, k) => k !== i && k !== this.at && this.isOpen(k) && ahead(this.s, s) < d).length;
+    return d / this.vmax + (this.vmax - this.v / 2) / this.accel / 2 + between * (M.railDwell + this.vmax / this.accel) + (this.at === null ? 0 : Math.max(0, M.railDwell - this.wait));
+  }
+  /** An empty train that the hero cannot see comes to stop `i` from `before` metres down the line: nobody should wait a
+   *  whole round for it. To the first stop of a line that is run out and back it comes from further up. False, and nothing done, when it is near them now or would be then (m). */
+  bring(i: number, before: number, h: Vec, unseen = 100): boolean {
+    if (this.aboard !== null || this.jammed || !this.isOpen(i) || (this.to === i && this.at === null)) return false;
+    const L = this.track.length, way = !this.track.loop && i === 0 ? -1 : 1, s = this.track.loop ? (((this.stopS[i] - before) % L) + L) % L : this.stopS[i] - way * before, half = (((this.spec.cars ?? 1) - 1) / 2) * (this.spec.pitch ?? 0) + this.spec.car.hz;
+    if (!this.track.loop && (s < half || s > L - half)) return false;
+    const to = this.cars.map((_, k) => this.poseOf(k, s));
+    if ([...this.cars.map((c) => c.pose), ...to].some((p) => Math.hypot(p.x - h.x, p.y - h.y, p.z - h.z) < unseen)) return false;
+    this.s = s; this.at = null; this.to = i; this.v = this.vmax; this.held = 0; this.dir = way;
+    this.cars.forEach((c, k) => { c.pose = c.prev = to[k]; });
+    this.put();
+    return true;
+  }
+  /** the stops (by index) its rider can send a lift to now: none unless they stand in it at a landing */
+  get choices(): number[] {
+    if (this.spec.kind !== 'lift' || this.aboard === null || this.at === null) return [];
+    return this.spec.stops.map((_, i) => i).filter((i) => i !== this.at && this.isOpen(i));
+  }
+
+  // ---------------------------------------------------------------- one tick
+  /** returns how far the hero was turned (radians) */
+  tick(h: Mover): number {
+    for (const c of this.cars) c.prev = c.pose;
+    const near = this.cars.some((c) => Math.hypot(c.pose.x - h.pos.x, c.pose.y - h.pos.y, c.pose.z - h.pos.z) < NEAR);
+    this.lids(h, near);
+    this.board(h, near);
+    this.meet(h);
+    this.think(h);
+    let turned = 0;
+    if (this.at === null) turned = this.drive(h, near);
+    this.moveDoors(h);
+    return turned;
+  }
+
+  /** a roof is solid under who is over it, and stays so until they are well down beside it */
+  private lids(h: Mover, near: boolean): void {
+    const { lid } = this.spec.car;
+    if (!lid) return;
+    const top = lid.y + lid.hy;
+    this.cars.forEach((c, i) => {
+      const y = near ? toCar(c.pose, h.pos).y : -1, on = y > (this.lidOn[i] ? top - 0.4 : top - 0.01);
+      if (on !== this.lidOn[i]) { this.lidOn[i] = on; c.body.collider(this.lidAt).setEnabled(on); }
+    });
+  }
+  private think(h: Mover): void {
+    if (this.at === null || this.jammed) return;
+    const on = this.aboard !== null;
+    if (!on && this.unasked) { this.to = null; this.unasked = false; }
+    if (this.off !== null && this.off !== this.at && !this.track.loop && this.spec.kind === 'rail' && (on || this.waits(h.pos))) { this.dir = this.off > this.at ? 1 : -1; this.sight = this.dir; }
+    if (this.to === null) {
+      this.wait += DT;
+      if (this.spec.kind === 'rail') { if (this.wait >= M.railDwell) this.to = this.next(); }
+      else if (on) { if (this.wait >= (this.choices.length > 1 ? CHOOSE : this.stayed ? M.liftStay : M.liftWait)) { this.to = this.next(); this.unasked = this.to !== null; } }
+      else {
+        this.wait = 0; this.stayed = false;
+        if (h.grounded) this.to = this.callFrom(h.pos);
+      }
+    }
+    // it goes with its doors shut, as a machine does; only a car whose doors take no time keeps to the clock, and one that someone stands in shuts later
+    if (this.to !== null && ((this.spec.kind === 'rail' && !this.spec.car.slide) || this.allShut())) { this.at = null; this.v = 0; }
+  }
+  /** is the hero on the platform it stands at? */
+  private waits(p: Vec): boolean { const { at } = this.spec.stops[this.at!]; return Math.abs(p.y - at.y) < 2 && Math.hypot(p.x - at.x, p.z - at.z) < PLATFORM; }
+  /** does it take its rider away from where they are to go? */
+  get astray(): boolean { return this.aboard !== null && this.at === null && this.to !== null && this.off !== null && !this.track.loop && (this.stopS[this.to] > this.s) !== (this.stopS[this.off] > this.s); }
+  /** the next open stop this way, then the other */
+  private next(): number | null {
+    const n = this.spec.stops.length, i = this.at!;
+    if (this.track.loop) { for (let k = 1; k <= n; k++) if (this.isOpen((i + k) % n)) return (i + k) % n; return null; }
+    for (let tries = 0; tries < 2; tries++) {
+      for (let k = i + this.dir; k >= 0 && k < n; k += this.dir) if (this.isOpen(k)) return k;
+      this.dir = -this.dir as 1 | -1;
+    }
+    return null;
+  }
+  /** the open landing a hero waits at */
+  private callFrom(p: Vec): number | null {
+    for (let i = 0; i < this.spec.stops.length; i++) {
+      const st = this.spec.stops[i];
+      if (i === this.at || !this.isOpen(i) || Math.abs(p.y - st.at.y) > 1) continue;
+      for (const g of st.gates ?? [{ ...st.at }]) if (Math.hypot(p.x - g.x, p.z - g.z) < CALL) return i;
+    }
+    return null;
+  }
+  /** a hero at a street door, on their own feet */
+  private meet(h: Mover): void {
+    if (!h.grounded || this.aboard !== null) return;
+    for (const { id, street: d } of this.spec.stops) if (d && !this.reached.has(id) && Math.hypot(h.pos.x - d.x, h.pos.z - d.z) < d.r && Math.abs(h.pos.y - d.y) < 1) this.reached.add(id);
+  }
+
+  private drive(h: Mover, near: boolean): number {
+    if (this.held > 0) { this.held -= DT; return 0; }
+    const goal = this.stopS[this.to!], L = this.track.length;
+    let d = goal - this.s, way: 1 | -1 = d < 0 ? -1 : 1;
+    if (this.track.loop) { d = ((d % L) + L) % L; if (d < 1e-6) d = this.v === 0 ? L : 0; way = 1; } else d = Math.abs(d);
+    this.v = Math.min(this.v + this.accel * DT, this.vmax, Math.sqrt(2 * this.accel * d));
+    const go = Math.min(this.v * DT, d), n = Math.max(1, Math.ceil(go / STRIDE)), from = { ...h.pos };
+    let turned = 0;
+    for (let k = 0; k < n; k++) {
+      const t = this.shift((way * go) / n, h, near);
+      if (t === null) { this.v = 0; this.held = HOLD; break; }
+      turned += t;
+    }
+    if (this.aboard !== null) { this.drift.x = (h.pos.x - from.x) / DT; this.drift.y = (h.pos.y - from.y) / DT; this.drift.z = (h.pos.z - from.z) / DT; }
+    this.put();
+    if (this.held <= 0 && d - go < 1e-4) {
+      this.s = goal; this.at = this.to; this.to = null; this.v = 0; this.wait = 0;
+      this.stayed = this.aboard !== null;
+    }
+    return turned;
+  }
+
+  // ---------------------------------------------------------------- the hero and the cars
+  private static body: RAPIER.Capsule | null = null;
+
+  private poseOf(i: number, s: number): Pose {
+    const { kind, pitch = 0, yaw = 0, cars = 1 } = this.spec;
+    if (kind === 'lift') { const p = this.track.at(s); return { x: p.x, y: p.y, z: p.z, yaw, rot: turn('y', yaw) }; }
+    // a car stands on two bogies and not on its middle, so on a bend its ends keep to the line and do not swing out
+    const m = s + ((cars - 1) / 2 - i) * pitch, k = this.spec.car.hz * BOGIE, p = this.track.at(m + k), q = this.track.at(m - k);
+    const x = p.x - q.x, y = p.y - q.y, z = p.z - q.z, l = Math.hypot(x, y, z);
+    return { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2, z: (p.z + q.z) / 2, yaw: Math.atan2(x, z), rot: along({ dx: x / l, dy: y / l, dz: z / l }) };
+  }
+  private put(): void { for (const c of this.cars) this.phys.movePlatform(c.body, c.pose.x, c.pose.y, c.pose.z, c.pose.rot); }
+
+  /** who carries the hero now; one who leaves keeps the speed they had */
+  private board(h: Mover, near: boolean): void {
+    const was = this.aboard;
+    const free = h.st === 'move' || h.st === 'dodge' || h.st === 'stun';
+    let now: number | null = null;
+    if (near && free) {
+      // (a foot on a sill or between two plates can have nothing straight under it)
+      const on = h.grounded ? this.under(h.pos) : undefined;
+      if (on !== undefined) now = on;
+      else if (was !== null) {
+        // (in the air from one car to the next, the next has them)
+        const { hx, hz, lid, own } = this.spec.car, ends = (own ? this.spec.pitch! / 2 : hz) + M.bodyRadius, over = (i: number): boolean => { const l = toCar(this.cars[i].pose, h.pos); return Math.abs(l.x) < hx + M.bodyRadius && Math.abs(l.z) < ends && l.y > -0.5 && l.y < CABIN + (this.lidOn[i] ? lid!.y : 0); };
+        if (over(was)) now = was; else if (own) { const i = this.cars.findIndex((_, k) => over(k)); if (i >= 0) now = i; }
+      }
+    }
+    this.aboard = now;
+    if (was === null) { if (now !== null && this.spec.kind === 'lift') this.wait = 0; return; } // (a train keeps time)
+    if (now === null && h.st !== 'zip' && h.st !== 'vault') {
+      h.vel.x += this.drift.x; h.vel.z += this.drift.z;
+      if (!h.grounded) h.vel.y += this.drift.y;
+    }
+    if (now === null || this.at !== null) this.drift.x = this.drift.y = this.drift.z = 0;
+  }
+  /** the car whose floor is right under these feet: the middle of them first, then their rim. Null: something else is; undefined: nothing */
+  private under(p: Vec): number | null | undefined {
+    for (const [ox, oz] of [[0, 0], [0.25, 0], [-0.25, 0], [0, 0.25], [0, -0.25]]) {
+      const hit = this.phys.cast(p.x + ox, p.y + 0.3, p.z + oz, 0, -1, 0, 0.3 + M.groundSnap, G_WORLD | G_PLATFORM);
+      if (!hit) continue;
+      const body = hit.collider.parent()?.handle, i = this.cars.findIndex((c) => c.body.handle === body);
+      return i < 0 ? null : i;
+    }
+    return undefined;
+  }
+
+  /** Move the cars `ds` on, and the hero as that asks. Null, with nothing moved, when they have nowhere to go. */
+  private shift(ds: number, h: Mover, near: boolean): number | null {
+    const next = this.cars.map((_, i) => this.poseOf(i, this.s + ds));
+    let turned = 0;
+    if (near) {
+      let to: Vec = { ...h.pos }, under = -2e-3;
+      if (this.aboard !== null) {
+        const now = this.cars[this.aboard].pose, then = next[this.aboard];
+        const want = fromCar(then, toCar(now, h.pos));
+        to = this.slide(h.pos, want);
+        // something over their head holds them back: not even the floor may close in on them now
+        if (Math.hypot(want.x - to.x, want.y - to.y, want.z - to.z) > 1e-5) under = M.bodySkin * 0.8;
+        turned = wrap(then.yaw - now.yaw);
+      }
+      const clear = this.pushClear(to, next, under);
+      if (!clear) return null;
+      if (turned || clear.x !== h.pos.x || clear.y !== h.pos.y || clear.z !== h.pos.z) h.carry(clear, turned);
+    }
+    this.s += ds;
+    if (this.track.loop) this.s = ((this.s % this.track.length) + this.track.length) % this.track.length;
+    this.cars.forEach((c, i) => { c.pose = next[i]; });
+    return turned;
+  }
+
+  /** from feet to feet as far as the still world lets a body, sliding along what it meets */
+  private slide(from: Vec, to: Vec): Vec {
+    // with their skin on, all but: the controller keeps that much off a wall, and fights for it when given less
+    const fat = (Ride.body ??= new RAPIER.Capsule(M.bodyHalfHeight, M.bodyRadius + M.bodySkin - 0.005)), g = groups(0xffff, G_WORLD), p = { ...from };
+    let dx = to.x - from.x, dy = to.y - from.y, dz = to.z - from.z;
+    for (let i = 0; i < 4; i++) {
+      const l = Math.hypot(dx, dy, dz);
+      if (l < 1e-6) break;
+      const hit = this.phys.world.castShape({ x: p.x, y: p.y + BODY_C, z: p.z }, { x: 0, y: 0, z: 0, w: 1 }, { x: dx / l, y: dy / l, z: dz / l }, fat, 0, l, false, undefined, g);
+      if (!hit) { p.x += dx; p.y += dy; p.z += dz; break; }
+      const t = Math.max(0, hit.time_of_impact - 1e-3) / l, n = hit.normal1;
+      p.x += dx * t; p.y += dy * t; p.z += dz * t;
+      dx *= 1 - t; dy *= 1 - t; dz *= 1 - t;
+      // (and a hair away from it: a way that rounding tips into the floor they stand on would go nowhere at all)
+      const into = Math.min(0, dx * n.x + dy * n.y + dz * n.z) - 1e-6;
+      dx -= n.x * into; dy -= n.y * into; dz -= n.z * into;
+    }
+    return p;
+  }
+
+  private static whole: RAPIER.Capsule | null = null;
+  /** feet moved out of every car as it will stand, through open space only; null when there is no such spot.
+   *  `under`: how near (m) a floor may come (less than nothing: it may be touched) */
+  private pushClear(at: Vec, cars: readonly Pose[], under: number): Vec | null {
+    const whole = (Ride.whole ??= new RAPIER.Capsule(M.bodyHalfHeight, M.bodyRadius)), up = { x: 0, y: 0, z: 0, w: 1 };
+    let p = at;
+    for (let i = 0; i < 8; i++) {
+      let deep = 0, gap = 0, nx = 0, ny = 0, nz = 0;
+      const c = { x: p.x, y: p.y + BODY_C, z: p.z };
+      cars.forEach((pose, k) => {
+        if (Math.hypot(pose.x - p.x, pose.z - p.z) > Math.hypot(this.spec.car.hx, this.spec.car.hz) + 1) return;
+        const l = toCar(pose, c);
+        for (const { b, shape, door, r } of this.boxes[k]) {
+          if (Math.hypot(l.x - b.x, l.y - b.y, l.z - b.z) > r + 1) continue;
+          if (door === LID ? !this.lidOn[k] : door >= 0 && this.doorOpen[k]?.[door]) continue;
+          const hit = whole.contactShape(c, up, shape, fromCar(pose, b), b.rot ? times(pose.rot, b.rot) : pose.rot, M.bodySkin);
+          // anything but a floor keeps half a skin off, or the controller wrestles with it
+          const least = hit && hit.normal2.y > 0.7 ? under : M.bodySkin / 2;
+          if (hit && hit.distance - least < deep) { deep = hit.distance - least; gap = hit.distance; nx = hit.normal2.x; ny = hit.normal2.y; nz = hit.normal2.z; }
+        }
+      });
+      if (deep === 0) return p;
+      const out = M.bodySkin - gap;
+      p = this.slide(p, { x: p.x + nx * out, y: p.y + ny * out, z: p.z + nz * out });
+    }
+    return null;
+  }
+
+  // ---------------------------------------------------------------- doors
+  private allShut(): boolean { return this.gateOpen.every((o) => !o) && this.doorAt.every((car) => car.every((k) => k === 0)); }
+  private touches(h: Mover, b: BoxCol, pose?: Pose): boolean {
+    const at = pose ? fromCar(pose, b) : b, rot = pose ? (b.rot ? times(pose.rot, b.rot) : pose.rot) : (b.rot ?? { x: 0, y: 0, z: 0, w: 1 });
+    const whole = (Ride.whole ??= new RAPIER.Capsule(M.bodyHalfHeight, M.bodyRadius));
+    return !!whole.contactShape({ x: h.pos.x, y: h.pos.y + BODY_C, z: h.pos.z }, { x: 0, y: 0, z: 0, w: 1 }, new RAPIER.Cuboid(b.hx, b.hy, b.hz), at, rot, M.bodySkin + 0.02);
+  }
+  /** doors stand open at a stop while nobody is sent on; none ever shuts on a body */
+  private moveDoors(h: Mover): void {
+    const here = this.to === null ? this.at : null;
+    const welcome = here !== null && (this.isOpen(here) || (this.aboard !== null && !this.sealed.has(this.spec.stops[here].id)));
+    // at a stop the car's door and the landing's gate wait together, or one would shut a body out and the other in
+    if (!welcome && this.at !== null && this.gateOpen[this.at] && (this.spec.stops[this.at].gates ?? []).some((g) => this.touches(h, g))) return;
+    if (!welcome && this.at !== null && !this.spec.car.slide && this.cars.some((car, c) => this.spec.car.doors.some((b, d) => this.doorOpen[c][d] && this.touches(h, b, car.pose)))) return;
+    this.spec.stops.forEach((st, i) => {
+      const want = welcome && i === here;
+      if (want === this.gateOpen[i] || (!want && (st.gates ?? []).some((g) => this.touches(h, g)))) return;
+      this.gateOpen[i] = want;
+      const body = this.gateBodies[i];
+      for (let k = 0; k < body.numColliders(); k++) body.collider(k).setEnabled(!want);
+    });
+    const open = here === null ? undefined : this.spec.stops[here].doors, first = this.spec.car.boxes.length;
+    this.cars.forEach((car, c) => this.spec.car.doors.forEach((b, d) => {
+      const want = welcome && (!open || open.includes(d)), step = this.spec.car.slide ? DT / this.spec.car.slide : 1, was = this.doorAt[c][d];
+      if (this.isJammed(c, d)) {
+        if (want) this.doorAt[c][d] = Math.min(0.35, was + step);
+        return;
+      }
+      if (was === (want ? 1 : 0)) return;
+      if (!want && this.doorOpen[c][d] && this.touches(h, b, car.pose)) {
+        // Whoever rides in a train's doorway is eased inside, or that door would stand open on the wrong side at the next stop; who stands before it, outside
+        if (this.spec.kind === 'rail' && (this.aboard === c || (this.spec.car.slide && this.aboard === null))) {
+          const l = toCar(car.pose, h.pos), by = (this.aboard === null ? -1 : 1) * EASE * DT, dx = b.hx < b.hz ? -Math.sign(b.x) * by : 0, dz = b.hx < b.hz ? 0 : -Math.sign(b.z) * by;
+          h.carry(this.slide(h.pos, fromCar(car.pose, { x: l.x + dx, y: l.y, z: l.z + dz })), 0);
+        }
+        // (and it slides back from them)
+        this.doorAt[c][d] = Math.min(1, was + step);
+        return;
+      }
+      const now = (this.doorAt[c][d] = want ? Math.min(1, was + step) : Math.max(0, was - step)), through = now >= 0.5;
+      if (through === this.doorOpen[c][d]) return;
+      this.doorOpen[c][d] = through;
+      car.body.collider(first + d).setEnabled(!through);
+    }));
+  }
 }
 
-class Train {
-  cars: { group: THREE.Group; body: ReturnType<Game['phys']['platform']>; cur: Xf; prev: Xf }[] = [];
-  s = RAIL_STATIONS[0] - 220;
-  v = V_MAX;
-  dwell = 0;
-  y0 = floorY(RAIL.level) + RAIL.y;
-  active = false;
-  attached = false;
-  rideD = 0;
-  riders: Enemy[] = [];
-  private hitCd = 0;
-  private pt: RailPt = { x: 0, z: 0, tx: 1, tz: 0 };
-  private chimed = false;
-
-  constructor(private game: Game) {
-    for (let i = 0; i < CARS; i++) {
-      const { group, cols } = buildCar(i);
-      group.visible = false;
-      game.pipe.scene.add(group);
-      const z: Xf = { x: 0, z: 0, tx: 1, tz: 0, yaw: 0 };
-      this.cars.push({ group, body: game.phys.platform(cols), cur: { ...z }, prev: { ...z } });
-    }
-  }
-  get halted() {
-    const f = this.game.rpg.state.flags;
-    return !!f['used:lever_signal'] && !f['used:seal_7'];
-  }
-  private xf(i: number, out: Xf) {
-    const p = railAt(this.s + (1 - i) * PITCH, this.pt);
-    out.x = p.x; out.z = p.z; out.tx = p.tx; out.tz = p.tz; out.yaw = Math.atan2(-p.tz, p.tx);
-  }
-  private place(snap: boolean) {
-    const ph = this.game.phys;
-    for (let i = 0; i < CARS; i++) {
-      const c = this.cars[i];
-      Object.assign(c.prev, c.cur);
-      this.xf(i, c.cur);
-      if (snap) Object.assign(c.prev, c.cur);
-      c.group.position.set(c.cur.x, this.y0, c.cur.z);
-      c.group.rotation.y = c.cur.yaw;
-      ph.movePlatform(c.body, c.cur.x, this.y0, c.cur.z, c.cur.yaw, snap);
-    }
-  }
-  setActive(on: boolean) {
-    if (on === this.active) return;
-    this.active = on;
-    for (const c of this.cars) { c.group.visible = on; if (!on) this.game.phys.movePlatform(c.body, 0, -900, 0, 0, true); }
-    if (on) { this.s = RAIL_STATIONS[0] - 160; this.v = V_MAX; this.dwell = 0; this.place(true); }
-    else { this.attached = false; this.riders.length = 0; audio.loop('monorail', 0); }
-  }
-  /** local coords of a world point in a car's frame (prev transform) */
-  private local(c: Xf, x: number, z: number, out: { lx: number; lz: number }) {
-    const dx = x - c.x, dz = z - c.z;
-    out.lx = dx * c.tx + dz * c.tz;
-    out.lz = -dx * c.tz + dz * c.tx;
-  }
-  private carUnder(x: number, z: number, padX: number, padZ: number, out: { lx: number; lz: number }): number {
-    let best = -1, bd = 1e9;
-    const l = { lx: 0, lz: 0 };
-    for (let i = 0; i < CARS; i++) {
-      this.local(this.cars[i].prev, x, z, l);
-      if (Math.abs(l.lx) <= CAR_L / 2 + padX && Math.abs(l.lz) <= CAR_W / 2 + padZ && Math.abs(l.lx) < bd) { bd = Math.abs(l.lx); best = i; out.lx = l.lx; out.lz = l.lz; }
-    }
-    return best;
-  }
-  /** world delta that keeps a rider at the same spot of car i */
-  private carryOf(i: number, l: { lx: number; lz: number }, x: number, z: number, out: THREE.Vector3): number {
-    const c = this.cars[i].cur;
-    out.x += c.x + c.tx * l.lx - c.tz * l.lz - x;
-    out.z += c.z + c.tz * l.lx + c.tx * l.lz - z;
-    let d = c.yaw - this.cars[i].prev.yaw;
-    if (d > Math.PI) d -= Math.PI * 2; else if (d < -Math.PI) d += Math.PI * 2;
-    return d;
-  }
-  roofPoint(car: number, lx: number, lz: number, out: THREE.Vector3) {
-    const c = this.cars[car].cur;
-    return out.set(c.x + c.tx * lx - c.tz * lz, this.y0 + ROOF + 0.05, c.z + c.tz * lx + c.tx * lz);
-  }
-
-  update(dt: number) {
-    const g = this.game, pl = g.player;
-    // ---- drive: cruise, brake into the next station, dwell, go
-    const express = this.attached && this.riders.some((e) => e.alive);
-    if (this.dwell > 0) {
-      this.dwell -= dt; this.v = 0;
-      if (this.halted) this.dwell = Math.max(this.dwell, 1);
-      if (this.dwell <= 0) { g.sfx('monorail_chime', this.cars[1].group.position, 0.8); this.chimed = false; this.s += 0.5; }
-    } else {
-      let d = 1e9;
-      for (const st of RAIL_STATIONS) { const k = (((st - this.s) % RAIL_LEN) + RAIL_LEN) % RAIL_LEN; if (k < d) d = k; }
-      const want = express ? V_MAX : Math.min(V_MAX, Math.sqrt(2 * 4.2 * d) + 0.4);
-      this.v += Math.max(-9 * dt, Math.min(4.5 * dt, want - this.v));
-      if (!express && d < 60 && !this.chimed) { this.chimed = true; g.sfx('monorail_chime', this.cars[1].group.position, 0.8); }
-      if (!express && d < 0.25 && this.v < 1.2) { this.s += d; this.v = 0; this.dwell = 9; }
-      else this.s += this.v * dt;
-    }
-    this.place(false);
-    const mid = this.cars[1].group.position;
-    const dist = mid.distanceTo(pl.pos);
-    audio.loop('monorail', this.v < 0.5 ? 0 : Math.min(1, 26 / Math.max(8, dist)) * (0.35 + 0.65 * (this.v / V_MAX)), 0.7 + 0.5 * (this.v / V_MAX));
-
-    // ---- the Courier
-    const l = { lx: 0, lz: 0 };
-    const feet = pl.pos.y - this.y0;
-    const under = this.carUnder(pl.pos.x, pl.pos.z, 0.85, 0.12, l);
-    const inY = feet > 0.18 && feet < ROOF + 7;
-    if (!this.attached) {
-      if (under >= 0 && inY && pl.grounded && !pl.dead) { this.attached = true; this.rideD = 0; }
-    } else {
-      const far = this.carUnder(pl.pos.x, pl.pos.z, 4, 2.6, { lx: 0, lz: 0 }) < 0 || feet < -0.6 || feet > ROOF + 9;
-      if (far || (pl.grounded && (under < 0 || !inY)) || pl.dead || pl.mount || pl.st === 'zip') {
-        this.attached = false;
-        // you keep the train's speed when you leave it
-        if (!pl.grounded) { const c = this.cars[1].cur; pl.vel.x += c.tx * this.v * 0.85; pl.vel.z += c.tz * this.v * 0.85; }
-      }
-    }
-    if (this.attached) {
-      // scraped off by something the train passed under
-      if (pl.carryDebt.lengthSq() > 4) { this.attached = false; pl.carryDebt.set(0, 0, 0); }
-      pl.carry.add(pl.carryDebt);
-    }
-    if (this.attached) {
-      if (under >= 0) {
-        const dy = this.carryOf(under, l, pl.pos.x, pl.pos.z, pl.carry);
-        pl.facing += dy; g.cam.yaw += dy;
-      } else { const c = this.cars[1].cur; pl.carry.x += c.tx * this.v * dt; pl.carry.z += c.tz * this.v * dt; }
-      if (this.v > 3) {
-        this.rideD += this.v * dt;
-        if (this.rideD > 150) { this.rideD -= 150; g.rpg.dispatch({ type: 'traversed', kind: 'monorail', amount: 1 }); }
-        // roof wind
-        if (feet > ROOF - 0.3 && Math.random() < dt * 30) { const c = this.cars[1].cur; g.fx.sparkle({ x: pl.pos.x + c.tx * 6 + (Math.random() - 0.5) * 4, y: pl.pos.y + 0.5 + Math.random() * 2, z: pl.pos.z + c.tz * 6 + (Math.random() - 0.5) * 4 }, 0xbfe8ff, 1, 0.4); }
-      }
-    } else {
-      // standing on the track when the 9:40 comes through
-      this.hitCd -= dt;
-      const hit = this.carUnder(pl.pos.x, pl.pos.z, 0.6, 0.1, l);
-      if (hit >= 0 && this.v > 4 && feet > -0.4 && feet < ROOF - 0.5 && this.hitCd <= 0 && !pl.dead) {
-        this.hitCd = 1.2;
-        const c = this.cars[hit].cur, side = l.lz >= 0 ? 1 : -1;
-        const from = new THREE.Vector3(pl.pos.x + c.tz * side, pl.pos.y, pl.pos.z - c.tx * side);
-        pl.hurt(g.rpg.stats().maxHp * 0.3, from, 10, true);
-        // thrown clear of the car, never into a wall or a pillar (then the knock alone moves them)
-        const ox = pl.pos.x - c.tz * side * (CAR_W / 2 + 0.7 - Math.abs(l.lz)), oz = pl.pos.z + c.tx * side * (CAR_W / 2 + 0.7 - Math.abs(l.lz));
-        if (!bodyBlocked(g.phys, ox, pl.pos.y + 0.3, oz)) pl.teleport(ox, pl.pos.y + 0.3, oz);
-        pl.vel.set(c.tx * this.v * 0.5 - c.tz * side * 9, 8, c.tz * this.v * 0.5 + c.tx * side * 9);
-        g.cam.shake(1); g.sfx('monorail_pass', pl.pos); g.freeze(0.09);
-        g.hud.toast('撞 · Mind the 9:40', 0xff7a50);
-      }
-    }
-    // ---- the gang on the roof
-    for (let k = this.riders.length - 1; k >= 0; k--) {
-      const e = this.riders[k];
-      if (!e.alive || e.removed) { this.riders.splice(k, 1); continue; }
-      const ef = e.pos.y - this.y0;
-      const u = this.carUnder(e.pos.x, e.pos.z, 0.85, 0.3, l);
-      if (u >= 0) {
-        // sure-footed unless thrown: walking never takes them over the edge
-        if (ef > ROOF - 0.4 && e.st !== 'air' && e.st !== 'grab') { l.lz = Math.max(-1.05, Math.min(1.05, l.lz)); if (u === 0) l.lx = Math.min(l.lx, CAR_L / 2 - 0.4); if (u === CARS - 1) l.lx = Math.max(l.lx, -CAR_L / 2 + 0.4); }
-        if (e.carryDebt.lengthSq() < 4) e.carry.add(e.carryDebt);
-        e.facing += this.carryOf(u, l, e.pos.x, e.pos.z, e.carry);
-      } else if (ef > -1) { const c = this.cars[1].cur; e.carry.x += c.tx * this.v * dt * 0.6; e.carry.z += c.tz * this.v * dt * 0.6; }
-      if (ef < -1.5) {
-        // off the train: the common soldiers do not come back
-        if (e.spec.elite || e.spec.boss) {
-          const p = this.roofPoint(1, 0, 0, new THREE.Vector3());
-          e.putAt(p.x, p.y, p.z);
-          e.takeHit({ amount: e.spec.maxHp * 0.25, crit: false, dir: new THREE.Vector3(0, 0, 1), knock: 0, stagger: 2, by: 'fall' });
-          g.hud.toast('He hauls himself back up the coupling', 0xffb060);
-        } else { g.hud.toast('墜 · OVER THE RAIL', 0xffb060); e.takeHit({ amount: e.spec.maxHp * 9, crit: true, dir: new THREE.Vector3(0, -1, 0), knock: 0, stagger: 0, by: 'fall' }); }
-      }
-    }
-  }
-  /** quest packs that belong on the roof */
-  spawnRiders(s: NonNullable<WorldDirective['spawn']>[number]) {
-    const g = this.game, p = new THREE.Vector3(), made: Enemy[] = [];
-    for (let i = 0; i < s.count; i++) {
-      const car = s.elite ? CARS - 1 : i % 2;
-      this.roofPoint(car, s.elite ? -1.5 : -3.5 + i * 1.6, (i % 2) * 1.2 - 0.6, p);
-      const e = g.enemies.spawn(g.rpg.rollEnemy(s.typeId, s.level, { elite: s.elite }), p.x, p.y, p.z, 'quest', s.place);
-      e.relentless = true; e.riding = true; e.leash = 9999;
-      this.riders.push(e);
-      made.push(e);
-    }
-    return made;
-  }
-}
-
-// ---------------------------------------------------------------- cable car
-function chaikin(p: number[][], n: number): number[][] {
-  for (let k = 0; k < n; k++) {
-    const q: number[][] = [p[0]];
-    for (let i = 0; i < p.length - 1; i++) {
-      const a = p[i], b = p[i + 1];
-      q.push([a[0] * 0.75 + b[0] * 0.25, a[1] * 0.75 + b[1] * 0.25], [a[0] * 0.25 + b[0] * 0.75, a[1] * 0.25 + b[1] * 0.75]);
-    }
-    q.push(p[p.length - 1]);
-    p = q;
-  }
-  return p;
-}
-
-function buildGondola(): THREE.Group {
-  const b = new GeoBuilder(0);
-  const red = rgb(0x8a2420), dark = rgb(0x15171d), gold = rgb(0xc9a24e), warm: RGB = [1.0, 0.72, 0.4];
-  b.box('solid', 0, -0.08, 0, 2.3, 0.16, 2.3, mul(red, 0.7));
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.box('solid', sx * 1.08, 1.3, sz * 1.08, 0.1, 2.6, 0.1, dark);
-  for (const s of [-1, 1]) {
-    b.box('solid', s * 1.1, 0.5, 0, 0.08, 1.0, 2.2, red, { grad: 0.3 });
-    b.box('solid', s * 1.1, 1.03, 0, 0.12, 0.07, 2.3, gold, { params: [0.3, 0, 0, 0] });
-    b.box('solid', 0, 0.5, s * 1.1, 0.7, 1.0, 0.08, red, { grad: 0.3 });
-    for (const x of [-0.75, 0.75]) b.box('solid', x, 0.5, s * 1.1, 0.7, 1.0, 0.08, red, { grad: 0.3 });
-  }
-  b.roof(0, 2.6, 0, 3.0, 3.0, 0.8, rgb(0x1c2430), { lift: 0.35 });
-  b.box('solid', 0, 3.9, 0, 0.14, 1.9, 0.14, dark);
-  b.cyl('solid', 0, 4.7, 0, 0.3, 0.3, 0.22, 10, gold, { params: [0.3, 0, 0, 0] });
-  for (const [lx, lz] of [[1.35, 1.35], [-1.35, -1.35]]) { b.box('solid', lx, 2.45, lz, 0.03, 0.3, 0.03, dark); b.ball('neon', lx, 2.2, lz, 0.13, 0.18, 0.13, warm, { params: [1.5, 0, 0, 0.4], seg: 6, rings: 4 }); }
-  for (const s of [-1, 1]) b.box('neon', s * 1.12, 0.06, 0, 0.04, 0.05, 2.2, NEON.amber, { params: [2.4, 0, 0, 0.3] });
-  return live(b.build());
-}
-
-class CableCar {
-  pts: THREE.Vector3[] = [];
-  len: number[] = [0];
-  total = 0;
-  cars: { group: THREE.Group; d: number; line: THREE.Group[] }[] = [];
-  riding = 0; // 0 no, +1 a->b, -1 b->a
-  t = 0;
-  private mount = { pos: new THREE.Vector3(), pose: 'stand' as const };
-  private tops = [new THREE.Vector3(CABLE.a.x, CABLE.a.y + 2.3, CABLE.a.z - 1.6), new THREE.Vector3(CABLE.b.x + 1.6, CABLE.b.y + 2.3, CABLE.b.z)];
-  static readonly DUR = 17;
-
-  constructor(private game: Game) {
-    const a = CABLE.a, b = CABLE.b;
-    const xz = chaikin([[a.x, a.z], [a.x, a.z - 5.6], [b.x + 6.6, b.z], [b.x, b.z]], 3);
-    let H = 0; const hs = [0];
-    for (let i = 1; i < xz.length; i++) { H += Math.hypot(xz[i][0] - xz[i - 1][0], xz[i][1] - xz[i - 1][1]); hs.push(H); }
-    const ya = floorY(a.level) + 0.3, yb = floorY(b.level) + 0.3;
-    // resample finely so height follows a smooth S and arclength is honest
-    const N = 160;
-    let j = 1;
-    for (let i = 0; i <= N; i++) {
-      const h = (H * i) / N;
-      while (j < hs.length - 1 && hs[j] < h) j++;
-      const k = (h - hs[j - 1]) / Math.max(1e-6, hs[j] - hs[j - 1]);
-      const p = new THREE.Vector3(xz[j - 1][0] + (xz[j][0] - xz[j - 1][0]) * k, ya + (yb - ya) * smooth(0.1, 0.9, h / H), xz[j - 1][1] + (xz[j][1] - xz[j - 1][1]) * k);
-      if (i > 0) { this.total += p.distanceTo(this.pts[i - 1]); this.len.push(this.total); }
-      this.pts.push(p);
-    }
-    for (let i = 0; i < 2; i++) {
-      const group = buildGondola();
-      game.pipe.scene.add(group);
-      const line: THREE.Group[] = [];
-      for (let k = 0; k < 2; k++) {
-        const lb = new GeoBuilder(0);
-        lb.box('solid', 0, 0, 0.5, 0.06, 0.06, 1, [0.04, 0.05, 0.07]);
-        const lg = live(lb.build());
-        game.pipe.scene.add(lg);
-        line.push(lg);
-      }
-      this.cars.push({ group, d: i === 0 ? 0 : this.total, line });
-    }
-    this.pose();
-  }
-  at(d: number, out: THREE.Vector3): THREE.Vector3 {
-    d = Math.min(this.total, Math.max(0, d));
-    let lo = 0, hi = this.len.length - 1;
-    while (hi - lo > 1) { const m = (lo + hi) >> 1; if (this.len[m] <= d) lo = m; else hi = m; }
-    const k = (d - this.len[lo]) / Math.max(1e-6, this.len[hi] - this.len[lo]);
-    return out.lerpVectors(this.pts[lo], this.pts[hi], k);
-  }
-  private pose() {
-    const time = this.game.time, v = new THREE.Vector3();
-    for (const c of this.cars) {
-      this.at(c.d, c.group.position);
-      const moving = this.riding !== 0 ? 1 : 0.25;
-      c.group.rotation.z = Math.sin(time * 1.3 + c.d) * 0.035 * moving;
-      c.group.rotation.x = Math.sin(time * 0.9 + c.d * 0.5) * 0.03 * moving;
-      c.group.rotation.y = Math.PI / 4;
-      // the cable sags to the car from both gantries
-      v.copy(c.group.position); v.y += 4.8;
-      for (let k = 0; k < 2; k++) {
-        const lg = c.line[k];
-        lg.position.copy(v);
-        lg.lookAt(this.tops[k]);
-        lg.scale.set(1, 1, v.distanceTo(this.tops[k]));
-      }
-    }
-  }
-  /** which end is the player standing at, if any */
-  endNear(): number {
-    const p = this.game.player.pos;
-    for (let i = 0; i < 2; i++) { const e = i === 0 ? this.pts[0] : this.pts[this.pts.length - 1]; if (Math.abs(p.y - e.y) < 3 && Math.hypot(p.x - e.x, p.z - e.z) < 4.2) return i; }
-    return -1;
-  }
-  board(end: number) {
-    if (this.riding) return;
-    const g = this.game;
-    this.riding = end === 0 ? 1 : -1;
-    this.t = 0;
-    // whichever car is parked here is ours; the other is the counterweight
-    this.cars.sort((a, b) => Math.abs(a.d - (end === 0 ? 0 : this.total)) - Math.abs(b.d - (end === 0 ? 0 : this.total)));
-    g.player.setBusy(true);
-    g.player.mount = this.mount;
-    g.sfx('cablecar');
-    g.sfx('bell', g.player.pos, 0.5);
-  }
-  update(dt: number) {
-    const g = this.game, pl = g.player;
-    if (this.riding) {
-      this.t += dt / CableCar.DUR;
-      const u = Math.min(1, this.t), e = u * u * u * (u * (u * 6 - 15) + 10);
-      const d = this.riding > 0 ? e * this.total : (1 - e) * this.total;
-      this.cars[0].d = d; this.cars[1].d = this.total - d;
-      this.pose();
-      const c = this.cars[0].group;
-      this.mount.pos.set(c.position.x, c.position.y + 0.02, c.position.z);
-      audio.loop('wind', 0.25 + 0.5 * Math.sin(Math.PI * u), 0.9);
-      if (u >= 1 || pl.dead) {
-        const end = this.riding > 0 ? this.pts[this.pts.length - 1] : this.pts[0];
-        this.riding = 0;
-        pl.mount = null;
-        pl.setBusy(false);
-        // step out onto the landing, through open ground
-        const ex = end === this.pts[0] ? RIDE_EXITS.cableA : RIDE_EXITS.cableB;
-        g.placeOpen(ex.x, ex.y, ex.z);
-        g.sfx('bell', pl.pos, 0.5);
-        g.rpg.dispatch({ type: 'traversed', kind: 'cablecar', amount: 1 });
-        audio.loop('wind', 0);
-      }
-    } else this.pose();
-  }
-}
-
-// ---------------------------------------------------------------- the vein lift
-class Lift {
-  group: THREE.Group;
-  x = RIDE_EXITS.liftHub.x; z = RIDE_EXITS.liftHub.z;
-  y0 = PAGODA.hubY; y1 = PAGODA.crownY;
-  riding = 0;
-  t = 0;
-  at = 0; // 0 bottom, 1 top
-  private mount = { pos: new THREE.Vector3(), pose: 'stand' as const };
-  constructor(private game: Game) {
-    const b = new GeoBuilder(0);
-    const gold = rgb(0xc9a24e);
-    b.cyl('solid', 0, -0.12, 0, 1.25, 1.45, 0.12, 12, gold, { params: [0.4, 0, 0, 0] });
-    b.cyl('neon', 0, -0.02, 0, 1.0, 1.0, 0.03, 12, NEON.violet, { params: [2.6, 0, 0, 0.3] });
-    for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; b.box('solid', Math.cos(a) * 1.5, 0.05, Math.sin(a) * 1.5, 0.5, 0.06, 0.34, mul(gold, 0.8), { rotY: -a, params: [0.4, 0, 0, 0] }); }
-    b.cyl('neon', 0, 0, 0, 1.42, 1.46, 0.14, 12, NEON.violet, { params: [1.6, 0, 0, 0], caps: false });
-    this.group = live(b.build());
-    game.pipe.scene.add(this.group);
-    this.group.position.set(this.x, this.y0 + 0.14, this.z);
-  }
-  near(): boolean {
-    const p = this.game.player.pos, y = this.at ? this.y1 : this.y0;
-    return this.game.level === 9 && !this.riding && Math.abs(p.y - y) < 2.5 && Math.hypot(p.x - this.x, p.z - this.z) < 2.6;
-  }
-  /** bring the disc to whichever end the Courier is at */
-  call() {
-    const p = this.game.player.pos;
-    if (this.riding) return;
-    const want = p.y > (this.y0 + this.y1) / 2 ? 1 : 0;
-    if (want !== this.at && Math.hypot(p.x - this.x, p.z - this.z) < 14) { this.at = want; this.group.position.y = (want ? this.y1 : this.y0) + 0.14; }
-  }
-  board() {
-    const g = this.game;
-    this.riding = this.at ? -1 : 1; this.t = 0;
-    g.player.setBusy(true);
-    g.player.mount = this.mount;
-    g.sfx('lift');
-  }
-  update(dt: number) {
-    const g = this.game, pl = g.player;
-    this.group.visible = g.level === 9;
-    this.group.rotation.y += dt * (this.riding ? 2.4 : 0.4);
-    if (!this.riding) { this.call(); return; }
-    this.t += dt / 7;
-    const u = Math.min(1, this.t), e = u * u * (3 - 2 * u), k = this.riding > 0 ? e : 1 - e;
-    const y = this.y0 + (this.y1 - this.y0) * k;
-    this.group.position.y = y + 0.14;
-    this.mount.pos.set(this.x, y + 0.16, this.z);
-    if (Math.random() < dt * 40) g.fx.sparkle({ x: this.x + (Math.random() - 0.5) * 2.4, y: y - 0.5, z: this.z + (Math.random() - 0.5) * 2.4 }, 0xb48cff, 2, 0.8);
-    g.fx.hold({ x: this.x, y: y + 1, z: this.z }, 0xb48cff, 9, 1.2);
-    if (u >= 1 || pl.dead) {
-      this.at = this.riding > 0 ? 1 : 0;
-      this.riding = 0;
-      pl.mount = null; pl.setBusy(false);
-      const ex = this.at ? RIDE_EXITS.liftCrown : RIDE_EXITS.liftHub;
-      g.placeOpen(ex.x, ex.y, ex.z);
-      g.fx.slam(pl.pos, 5, 0xb48cff);
-      g.sfx('seal_relight', pl.pos, 0.5);
-      g.rpg.dispatch({ type: 'traversed', kind: 'lift', amount: 1 });
-    }
-  }
-}
-
-// ---------------------------------------------------------------- all of them
+/** every ride of a place */
 export class Rides {
-  train: Train;
-  cable: CableCar;
-  lift: Lift;
-  constructor(private game: Game) {
-    this.train = new Train(game);
-    this.cable = new CableCar(game);
-    this.lift = new Lift(game);
-    const w = game.world;
-    w.spawnHooks.push((quest, s) => {
-      if (quest !== 'mq12_monorail' || s.place !== 'needle_tower') return false;
-      return this.train.spawnRiders(s);
-    });
-    w.uses.push({
-      test: () => (this.cable.riding ? -1 : this.cable.endNear()) >= 0,
-      prompt: () => (this.cable.endNear() === 0 ? 'Ride the cable car down the Throat' : 'Ride the cable car up to the Terraces'),
-      use: () => this.cable.board(this.cable.endNear()),
-    }, {
-      test: () => this.lift.near(),
-      prompt: () => (this.lift.at ? 'Ride the vein down' : 'Ride the vein up to the Dragon Crown'),
-      use: () => this.lift.board(),
-    });
+  readonly rides: Ride[];
+  /** the last station that opened, for the page to say */
+  news: string | null = null;
+
+  constructor(phys: Physics, specs: readonly RideSpec[]) {
+    this.rides = specs.map((s) => new Ride(phys, s));
+    if (this.rides.length) phys.step(); // (not refreshQueries: see there)
   }
-  /** runs before the Courier moves, so what carries them and what they stand on agree */
-  update(dt: number) {
-    const g = this.game;
-    this.train.setActive(g.level === RAIL.level && !!g.build && g.build.level === RAIL.level);
-    if (this.train.active) {
-      this.train.update(dt);
-      // the track seal ducks under the cars
-      const seal = g.world.things.find((t) => t.def.id === 'seal_7');
-      if (seal) { const m = this.train.cars[1].group.position; seal.group.visible = this.train.halted || Math.hypot(m.x - seal.pos.x, m.z - seal.pos.z) > 30; }
+  get(id: string): Ride { return this.rides.find((r) => r.spec.id === id)!; }
+  /** no time passes this tick: nothing is drawn on the move */
+  still(): void { for (const r of this.rides) for (const c of r.cars) c.prev = c.pose; }
+  get carrying(): Ride | null { return this.rides.find((r) => r.aboard !== null) ?? null; }
+
+  /** One tick: after the hero's own, before the world's step. Returns how far they were turned, so the camera can turn along. */
+  tick(h: Mover): number {
+    let turned = 0;
+    for (const r of this.rides) {
+      const known = r.reached.size;
+      turned += r.tick(h);
+      if (r.reached.size > known) this.news = [...r.reached].pop()!;
     }
-    this.cable.update(dt);
-    this.lift.update(dt);
+    return turned;
   }
 }

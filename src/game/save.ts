@@ -1,277 +1,234 @@
-// Versioned save / load (docs/SAVES.md). The only place in src/game that touches localStorage, and only
-// when it exists.
-//
-// The file is an envelope: { v, world, savedAt, state }. `v` is the progress schema (STATE_VERSION):
-// a save of an older version is dropped (its key removed), never half-loaded; a newer build's save is
-// left alone (never read, removed or written over); add a migration here
-// before bumping it if old progress should survive. `world` is the stamp of the level the checkpoint
-// stands on (src/core/world-stamp.ts), written by the runtime: when it no longer matches the world
-// just built, the progress loads but the position is thrown away (src/core/game.ts placeFromSave).
+// The game kept between visits: one save, in the browser, written as they play. Nothing read back is believed until
+// it is checked, because three things change under a save: people's browsers, the quests, and the shape of the city.
+// So a step is kept with its words (steps may be put in before it), what is carried is worked out again from the
+// quests, and where they stood is a point only while that District is as it was, and a name after that.
+import { MEMORY } from '../chapter/chapter';
+import { readTrolley } from '../chapter/trolley';
+import { readStepsFire } from '../chapter/steps-fire';
+import { readFishPump } from '../chapter/fish-pump';
+import { readEscape } from '../chapter/escape';
+import { readDefense } from '../chapter/defense';
+import { readHeat, readSurge } from '../chapter/heat';
+import { readBattery } from '../chapter/battery';
+import { readBestiary } from '../chapter/bestiary';
+import { readChallengeTimes } from '../chapter/challenges';
+import { readArchive } from '../chapter/archive';
+import { readKite } from '../chapter/kite';
+import { readStation } from '../chapter/station';
+import { readHunts } from '../chapter/hunts';
+import { readBlackout } from '../chapter/blackout';
+import { CHAPTER } from '../chapter/campaign';
+import { CONNECTION_FLAGS } from '../chapter/connections';
+import { readContracts } from '../chapter/contracts';
+import { LAUNDRY_FLAGS, readLaundryBest } from '../chapter/laundry';
+import { readSwitch, SWITCH_FLAGS } from '../chapter/switch';
+import { heldPlan } from '../city/held';
+import { readWeapons } from '../combat/loadout';
+import type { Vec } from '../core/hook';
+import type { Nav } from '../foes/nav';
+import { MAIN } from '../quests/main';
+import { PLACES } from '../quests/places';
+import { SIDES } from '../quests/sides';
+import type { Quest } from '../quests/types';
+import { MOMENT_FLAGS } from './moments';
+import { readGear } from './items';
+import { EDGE, newProgress, NEXT, TOP_LEVEL } from './progress';
+import { POCKET } from './shop';
+import { freshSave, START, type GameSave } from './state';
+import { groundOf, handCity, known, placeOf } from './where';
 
-import { MAX_LEVEL, MAX_TIER } from './balance';
-import { MAX_CHARMS, newGame, STATE_VERSION } from './state';
-import type { Checkpoint, Content, GameState, QuestProgress, WeaponId } from './types';
+export const KEY = 'nine-dragon.v2.save', VERSION = 1;
+interface File { v: number; at: number; state: unknown; /** the words of each step in state.quests.on */ steps: Record<string, string>; /** the shape of the District they stood in */ shape: string }
+export interface Loaded { save: GameSave; /** the point they stood at still means what it did */ sure: boolean }
 
-export const SAVE_KEY = 'nine-dragon-save-v2';
-export const SAVE_VERSION = STATE_VERSION;
-/**
- * Keys an older build wrote that hold progress or positions. Removed on every boot before anything
- * reads a save, so a pre-fix save (raw checkpoint coordinates, no world stamp) never comes back.
- * 'nds.settings' (sensitivity, audio, graphics) is a pure preference and stays.
- */
-export const LEGACY_KEYS = ['nine-dragon-save-v1'] as const;
-
-/** The subset of Storage we use, so tests can pass a Map-backed fake. */
-export interface SaveStorage {
-  getItem(key: string): string | null;
-  setItem(key: string, value: string): void;
-  removeItem(key: string): void;
+const LEGACY: readonly Quest[] = [...MAIN, ...SIDES];
+const all = (): readonly Quest[] => handCity()?.stack ? CHAPTER : LEGACY;
+const districtId = (on: string): string => placeOf(on).split('/')[0];
+/** changes whenever a street or a place of that District does */
+export function shapeOf(on: string): string {
+  const id = districtId(on), d = heldPlan()?.PLAN.districts.find((x) => x.id === id), s = handCity()?.shapeOf(on) ?? (d ? JSON.stringify([d.streets.map((x) => [x.id, x.path]), d.places.map((x) => [x.id, x.y, x.poly])]) : '');
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  return (h >>> 0).toString(36);
 }
 
-export function defaultStorage(): SaveStorage | null {
-  try {
-    const ls = (globalThis as { localStorage?: SaveStorage }).localStorage;
-    return ls ?? null;
-  } catch {
-    return null; // Safari private mode / sandboxed iframes can throw on access
-  }
+export function write(s: GameSave, now = Date.now()): string {
+  const steps: Record<string, string> = {};
+  for (const [id, n] of Object.entries(s.quests.on)) { const step = all().find((q) => q.id === id)?.steps[n]; if (step) steps[id] = step.text; }
+  return JSON.stringify({ v: VERSION, at: now, state: s, steps, shape: shapeOf(s.spot.on) } satisfies File);
 }
 
-export interface SaveFile {
-  v: number;
-  /** stamp of the world the checkpoint was checked in; null = unknown (the position is not trusted) */
-  world: string | null;
-  savedAt: number;
-  state: GameState;
-}
+type Bag = Record<string, unknown>;
+const bag = (x: unknown): Bag => (x && typeof x === 'object' && !Array.isArray(x) ? (x as Bag) : {});
+const num = (x: unknown, lo: number, hi: number, or: number): number => (typeof x === 'number' && Number.isFinite(x) ? Math.min(hi, Math.max(lo, x)) : or);
+const int = (x: unknown, lo: number, hi: number, or: number): number => Math.floor(num(x, lo, hi, or));
+const strings = (x: unknown): string[] => [...new Set(Array.isArray(x) ? x.filter((s): s is string => typeof s === 'string') : [])];
 
-/** What a save gives back: the progress, and the world stamp its position belongs to. */
-export interface Loaded { state: GameState; world: string | null }
-
-export function serialize(state: GameState, world: string | null = null): string {
-  const file: SaveFile = { v: SAVE_VERSION, world, savedAt: Date.now(), state: { ...state, version: SAVE_VERSION } };
-  return JSON.stringify(file);
-}
-
-/** Parses a save string; null for anything unreadable, of another version, or without a progress object. */
-export function parseSave(raw: string | null, content?: Content): Loaded | null {
+/** no city reaches so far (m): the search for ground round a point beyond would never end */
+const FAR = 1e5;
+/** 'newer': a later build wrote it, so it is to be left alone. Null: nothing there that can be used. */
+export function read(raw: string | null): Loaded | 'newer' | null {
   if (!raw) return null;
-  let file: unknown;
-  try {
-    file = JSON.parse(raw);
-  } catch {
-    return null;
-  }
-  if (!file || typeof file !== 'object' || Array.isArray(file)) return null;
-  const f = file as Partial<SaveFile>;
-  if (typeof f.v !== 'number' || !f.state || typeof f.state !== 'object' || Array.isArray(f.state)) return null;
-  const state = migrate(f.v, f.state as Partial<GameState>, content);
-  if (!state) return null;
-  return { state, world: typeof f.world === 'string' ? f.world : null };
-}
+  let file: Bag;
+  try { file = bag(JSON.parse(raw)); } catch { return null; }
+  if (typeof file.v !== 'number') return null;
+  if (file.v > VERSION) return 'newer';
+  if (file.v !== VERSION || !file.state || typeof file.state !== 'object' || Array.isArray(file.state)) return null;
+  const s = bag(file.state), p = bag(s.progress), q = bag(s.quests), on = bag(q.on), steps = bag(file.steps), spot = bag(s.spot), at = bag(spot.at);
+  const save = freshSave(), fresh = newProgress();
 
-export function deserialize(raw: string | null, content?: Content): GameState | null {
-  return parseSave(raw, content)?.state ?? null;
-}
+  const level = int(p.level, 1, TOP_LEVEL, fresh.level);
+  const coinLimit = handCity()?.stack ? Number.MAX_SAFE_INTEGER : 99999;
+  save.progress = { level, xp: level >= TOP_LEVEL ? 0 : int(p.xp, 0, NEXT[level - 1] - 1, 0), coins: int(p.coins, 0, coinLimit, 0), edge: int(p.edge, 0, EDGE.price.length, 0), lining: int(p.lining, 0, 3, 0), buns: int(p.buns, 0, POCKET, 0) };
+  const bankedXp = int(p.bankedXp, 0, Number.MAX_SAFE_INTEGER, 0);
+  if (bankedXp > 0) save.progress.bankedXp = bankedXp;
 
-/**
- * Brings a save of `version` to the current schema, or null to drop it. No migrations exist: the one
- * schema before this (v1, key 'nine-dragon-save-v1') kept raw checkpoint coordinates with no world
- * stamp and is nuked, not migrated. Missing fields take their new-game defaults; every field is checked.
- */
-export function migrate(version: number, s: Partial<GameState>, content?: Content): GameState | null {
-  if (version !== SAVE_VERSION) return null;
-  return sanitize(s, content);
-}
-
-const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
-const num = (v: unknown, d: number, min = -Infinity, max = Infinity) => (isNum(v) ? Math.min(max, Math.max(min, v)) : d);
-const int = (v: unknown, d: number, min = -Infinity, max = Infinity) => (isNum(v) ? Math.round(Math.min(max, Math.max(min, v))) : d);
-const obj = (v: unknown): Record<string, unknown> => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Record<string, unknown>) : {});
-const strs = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
-const uniq = <T>(a: T[]) => [...new Set(a)];
-
-/**
- * Every field of a loaded state, checked: finite numbers in range, known enums, and (when the content
- * is given) only quest / item / weapon ids that still exist. What fails a check takes its new-game
- * value or is dropped; nothing malformed reaches the game.
- */
-export function sanitize(src: Partial<GameState>, content?: Content): GameState {
-  const base = newGame();
-  const s = obj(src);
-  const items = content ? new Set(content.items.map((i) => i.id)) : null;
-  const quests = content ? new Map(content.quests.map((q) => [q.id, q])) : null;
-  const knownItem = (id: string) => !items || items.has(id);
-
-  const weapons = { ...base.weapons };
-  const sw = obj(s.weapons);
-  for (const w of Object.keys(weapons) as WeaponId[]) weapons[w] = int(sw[w], weapons[w], 0, MAX_TIER);
-  weapons.jian = Math.max(1, weapons.jian);
-  const kind = (w: WeaponId) => content?.weapons[w]?.kind;
-  const owned = (v: unknown): v is WeaponId => typeof v === 'string' && v in weapons && weapons[v as WeaponId] > 0;
-  const melee = owned(s.melee) && (!content || kind(s.melee) === 'melee') ? s.melee : base.melee;
-  const ranged = owned(s.ranged) && (!content || kind(s.ranged) === 'ranged') ? s.ranged : null;
-
-  const inventory: Record<string, number> = {};
-  for (const [id, n] of Object.entries(obj(s.inventory))) if (knownItem(id) && isNum(n) && n >= 1) inventory[id] = Math.round(n);
-
-  const qs: Record<string, QuestProgress> = {};
-  for (const [id, raw] of Object.entries(obj(s.quests))) {
-    const q = obj(raw);
-    const def = quests?.get(id);
-    if (quests && !def) continue;
-    if (q.state !== 'available' && q.state !== 'active' && q.state !== 'done') continue;
-    const step = int(q.step, -1, 0);
-    if (step < 0 || (def && step >= def.steps.length && q.state !== 'done')) continue;
-    const st = def ? Math.min(step, def.steps.length - 1) : step;
-    const rc = Array.isArray(q.counts) ? q.counts : [];
-    // an active step keeps one counter per objective (a short array would read as NaN progress)
-    const counts = def && q.state === 'active' ? def.steps[st].objectives.map((_, i) => num(rc[i], 0, 0)) : rc.map((c) => num(c, 0, 0));
-    qs[id] = { step: st, counts, state: q.state };
+  save.seconds = num(s.seconds, 0, 1e9, 0);
+  save.gear = readGear(s.gear, save.seconds);
+  if (handCity()?.stack) {
+    save.weapons = readWeapons(s.weapons, level, true);
+    save.bestiary = readBestiary(s.bestiary, save.seconds);
+    save.challengeTimes = readChallengeTimes(s.challengeTimes);
   }
 
-  const flags: Record<string, boolean | number> = {};
-  for (const [k, v] of Object.entries(obj(s.flags))) if (typeof v === 'boolean' || isNum(v)) flags[k] = v;
-
-  const ab = obj(s.abilities);
-  const level = int(s.level, base.level, 1, MAX_LEVEL);
-  const tracked = typeof s.trackedQuest === 'string' && (!quests || quests.has(s.trackedQuest)) ? s.trackedQuest : null;
-  return {
-    version: SAVE_VERSION,
-    level,
-    xp: int(s.xp, 0, 0),
-    hp: num(s.hp, base.hp, 1),
-    cash: int(s.cash, base.cash, 0),
-    weapons,
-    melee,
-    ranged,
-    inventory,
-    charms: uniq(strs(s.charms)).filter((id) => knownItem(id) && (inventory[id] ?? 0) > 0).slice(0, MAX_CHARMS),
-    quests: qs,
-    trackedQuest: tracked,
-    flags,
-    docks: uniq((Array.isArray(s.docks) ? s.docks : base.docks).filter((d): d is number => Number.isInteger(d) && d >= 1 && d <= 9)).sort((a, b) => a - b),
-    collectibles: uniq(strs(s.collectibles)).filter(knownItem),
-    bountiesDone: uniq(strs(s.bountiesDone)).filter((id) => !quests || quests.has(id)),
-    abilities: { grapple: ab.grapple === true, glide: ab.glide === true, dragonLine: ab.dragonLine === true },
-    checkpoint: checkpointOf(s.checkpoint) ?? base.checkpoint,
-    playSeconds: num(s.playSeconds, 0, 0),
-    kills: int(s.kills, 0, 0),
-  };
-}
-
-/** A checkpoint with a city level 1..9 and finite coordinates, or null. */
-export function checkpointOf(v: unknown): Checkpoint | null {
-  const c = obj(v);
-  if (!Number.isInteger(c.level) || (c.level as number) < 1 || (c.level as number) > 9) return null;
-  if (!isNum(c.x) || !isNum(c.y) || !isNum(c.z)) return null;
-  const out: Checkpoint = { level: c.level as number, x: c.x, y: c.y, z: c.z };
-  if (typeof c.id === 'string' && /^[a-z0-9_]{1,40}$/.test(c.id)) out.id = c.id;
-  return out;
-}
-
-/** Removes every legacy key this room wrote (LEGACY_KEYS). Returns the keys that were there. */
-export function nukeLegacySaves(storage: SaveStorage | null = defaultStorage()): string[] {
-  const gone: string[] = [];
-  if (!storage) return gone;
-  for (const k of LEGACY_KEYS) {
-    try {
-      if (storage.getItem(k) !== null) gone.push(k);
-      storage.removeItem(k);
-    } catch {
-      /* storage refused: nothing to remove */
+  save.quests.done = strings(q.done).filter((id) => all().some((x) => x.id === id));
+  const flags = new Set(strings(q.flags)), real = new Set<string>(), carry = new Set<string>();
+  for (const x of all()) {
+    const done = save.quests.done.includes(x.id), saved = on[x.id];
+    let n = done ? x.steps.length : 0;
+    if (!done && typeof saved === 'number') {
+      const named = x.steps.map((st, i) => (st.text === steps[x.id] ? i : -1)).filter((i) => i >= 0);
+      // the step with those words, the nearest one when two have them; else the quest from its beginning
+      n = named.length ? named.reduce((a, b) => (Math.abs(b - saved) < Math.abs(a - saved) ? b : a)) : 0;
+      save.quests.on[x.id] = n;
+    }
+    x.steps.forEach((st, i) => {
+      if (st.goal.do === 'talk') for (const b of st.goal.say) if (typeof b !== 'string' && 'choose' in b) for (const c of b.choose) if (c.flag) real.add(c.flag);
+      if (st.flag) real.add(st.flag);
+      if (i >= n) return;
+      if (st.flag) flags.add(st.flag);
+      if (st.takes) carry.delete(st.takes);
+      if (st.gives) carry.add(st.gives);
+    });
+  }
+  // (and what happened on the way, which is nobody's quest)
+  if (handCity()?.stack) for (const f of [...MEMORY, ...CONNECTION_FLAGS, ...SWITCH_FLAGS, ...LAUNDRY_FLAGS]) real.add(f);
+  for (const f of MOMENT_FLAGS) real.add(f);
+  save.quests.flags = [...flags].filter((f) => real.has(f));
+  if (handCity()?.stack) {
+    save.switch = readSwitch(s.switch, flags.has('switch-lit'));
+    save.laundryBest = readLaundryBest(s.laundryBest);
+    const paid = bag(q.paidXp);
+    for (const quest of CHAPTER) {
+      const xp = paid[quest.id];
+      if (save.quests.done.includes(quest.id) && typeof xp === 'number' && Number.isSafeInteger(xp) && xp >= 0) {
+        (save.quests.paidXp ??= {})[quest.id] = xp;
+      }
     }
   }
-  return gone;
+  save.quests.carry = [...carry] as GameSave['quests']['carry'];
+  save.quests.tracked = typeof q.tracked === 'string' && q.tracked in save.quests.on ? q.tracked : null;
+
+  save.lifts = strings(s.lifts);
+  if (handCity()?.stack && s.contracts) save.contracts = readContracts(s.contracts, save.seconds);
+  if (handCity()?.stack && s.fishPump) save.fishPump = readFishPump(s.fishPump, save.seconds);
+  if (handCity()?.stack && s.escape) save.escape = readEscape(s.escape);
+  if (handCity()?.stack && s.defense) save.defense = readDefense(s.defense);
+  if (handCity()?.stack && s.heat) save.heat = readHeat(s.heat);
+  if (handCity()?.stack && s.surge) save.surge = readSurge(s.surge, save.seconds);
+  if (handCity()?.stack && s.battery) save.battery = readBattery(s.battery, save.seconds);
+  if (handCity()?.stack && s.archive) save.archive = readArchive(s.archive);
+  if (handCity()?.stack && s.kite) save.kite = readKite(s.kite);
+  if (handCity()?.stack && s.trolley) save.trolley = readTrolley(s.trolley);
+  if (handCity()?.stack && s.stepsFire) save.stepsFire = readStepsFire(s.stepsFire, save.seconds);
+  if (handCity()?.stack && s.station) save.station = readStation(s.station, save.seconds);
+  if (handCity()?.stack && s.hunts) save.hunts = readHunts(s.hunts, save.seconds);
+  if (handCity()?.stack && s.blackout) save.blackout = readBlackout(s.blackout, save.seconds);
+  const name = typeof spot.on === 'string' ? spot.on : START, point = [at.x, at.y, at.z], whole = point.every((v) => typeof v === 'number' && Math.abs(v) < FAR);
+  // a street that is gone: the heart of its District, if that still has one
+  const heart = `${districtId(name)}:heart`;
+  save.spot.on = known(name) ? name : heart in PLACES && known(heart) ? heart : START;
+  if (whole) save.spot.at = { x: at.x as number, y: at.y as number, z: at.z as number };
+  return { save, sure: whole && save.spot.on === name && file.shape === shapeOf(name) };
 }
 
-/**
- * The save's version when a NEWER build wrote it (an older build of this game, cached on a phone or a
- * shared origin, must never delete or overwrite a newer one), else null.
- */
-export function newerSaveVersion(storage: SaveStorage | null = defaultStorage()): number | null {
-  try {
-    const raw = storage?.getItem(SAVE_KEY);
-    if (!raw) return null;
-    const v = (JSON.parse(raw) as { v?: unknown } | null)?.v;
-    return typeof v === 'number' && Number.isFinite(v) && v > SAVE_VERSION ? v : null;
-  } catch {
-    return null;
-  }
+/** solid ground for them to stand on: where they were, or the name of it */
+export function settleIn({ save, sure }: Loaded, nav: Nav): Vec {
+  const was = save.spot.at, there = sure ? nav.nearest(was, 1.5) : null;
+  const at = there && Math.abs(there.y - was.y) < 1 ? there : groundOf(save.spot.on, nav);
+  // A safe landing can precede the story in any district.
+  return at;
 }
 
-/** Writes the save; false when storage is missing or full, or a newer build's save is there (left alone). */
-export function saveGame(state: GameState, storage: SaveStorage | null = defaultStorage(), world: string | null = null): boolean {
-  if (!storage) return false;
-  if (newerSaveVersion(storage) !== null) return false;
-  try {
-    storage.setItem(SAVE_KEY, serialize(state, world));
-    return true;
-  } catch {
-    return false; // quota
-  }
-}
+type Shelf = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
+const browsers = (): Shelf | null => { try { return globalThis.localStorage ?? null; } catch { return null; } };
+/** at least this long between two writes nobody asked for (s) */
+const EVERY = 20;
 
-/**
- * The save, if there is a good one. Legacy keys are removed first; a save that cannot be read (bad
- * JSON, an OLDER version, no progress) is removed too, so "Continue" never offers a dead save. A NEWER
- * version's save is left alone: not loaded (null), not removed.
- */
-export function readSave(storage: SaveStorage | null = defaultStorage(), content?: Content): Loaded | null {
-  if (!storage) return null;
-  nukeLegacySaves(storage);
-  try {
-    const raw = storage.getItem(SAVE_KEY);
-    // a newer build's save: not ours to read, nor to remove
-    if (newerSaveVersion(storage) !== null) return null;
-    const got = parseSave(raw, content);
-    if (raw !== null && !got) storage.removeItem(SAVE_KEY);
+/** Each build has a live save. The playable district also keeps a verified
+ * copy from before the finale. Replays never write to either slot. */
+export class Keeper {
+  private t = 0;
+  /** nothing more is written: a newer build's save, or a game that was just thrown away */
+  private shut = false;
+  constructor(private readonly shelf: Shelf | null = browsers(), readonly key = KEY) {}
+  load(): Loaded | null {
+    let raw: string | null = null;
+    try { raw = this.shelf?.getItem(this.key) ?? null; } catch { /* as if there were none */ }
+    const got = read(raw);
+    if (got === 'newer') { this.shut = true; return null; }
+    // (what cannot be read is kept beside it, for whoever looks into it)
+    if (raw && !got) try { this.shelf!.setItem(`${this.key}.bad`, raw); } catch { /* then not */ }
     return got;
-  } catch {
-    return null;
   }
-}
-
-export function loadGame(storage: SaveStorage | null = defaultStorage(), content?: Content): GameState | null {
-  return readSave(storage, content)?.state ?? null;
-}
-
-export function clearSave(storage: SaveStorage | null = defaultStorage()): void {
-  try {
-    if (newerSaveVersion(storage) !== null) return; // a newer build's save stays
-    storage?.removeItem(SAVE_KEY);
-  } catch {
-    /* nothing to clear */
+  private get forkKey(): string { return this.key + '.before-finale'; }
+  private validFork(s: GameSave): boolean {
+    const q = s.quests;
+    return !!handCity()?.stack && q.done.includes('the-engineer') && !q.done.includes('forty-thousand') &&
+      q.on['forty-thousand'] === 0 && !q.flags.some(f => ['open-gates', 'pursue-ma', 'last-call', 'last-train', 'order-broadcast'].includes(f));
   }
-}
-
-/**
- * Autosave throttle: `request()` marks the game dirty, `tick(dt)` saves when dirty and at least
- * `minInterval` seconds passed since the last save; `urgent` requests save on the next tick.
- */
-export class AutoSaver {
-  private since = Infinity;
-  private dirty = false;
-  private urgent = false;
-  constructor(private readonly save: () => void, private readonly minInterval = 20) {}
-
-  request(urgent = false): void {
-    this.dirty = true;
-    if (urgent) this.urgent = true;
+  beforeFinale(): Loaded | null {
+    try {
+      const fork = read(this.shelf?.getItem(this.forkKey) ?? null);
+      return fork && fork !== 'newer' && this.validFork(fork.save) ? fork : null;
+    } catch { return null; }
   }
-
-  /** Returns true when it saved. */
-  tick(dt: number): boolean {
-    this.since += dt;
-    if (!this.dirty || (!this.urgent && this.since < this.minInterval)) return false;
-    this.flush();
-    return true;
+  /** Called when the call to Pang begins, before a player can choose a route.
+   * Check the bytes and the decoded flags. Never roll this slot forward. */
+  markFinale(s: GameSave): boolean {
+    if (this.shut || !this.shelf || !this.validFork(s)) return false;
+    try {
+      const old = this.shelf.getItem(this.forkKey);
+      if (old) {
+        if (read(old) === 'newer') return false;
+        if (this.beforeFinale()) return true;
+      }
+      const value = write({ ...s, spot: { at: {x:40, y:190, z:48}, on: 'dragon-vein/V5' } });
+      this.shelf.setItem(this.forkKey, value);
+      return this.shelf.getItem(this.forkKey) === value && !!this.beforeFinale();
+    } catch { return false; }
   }
-
-  flush(): void {
-    this.save();
-    this.dirty = false;
-    this.urgent = false;
-    this.since = 0;
+  /** Writes it. False when it could not be. */
+  keep(s: GameSave): boolean {
+    this.t = 0;
+    if (this.shut || !this.shelf) return false;
+    try { this.shelf.setItem(this.key, write(s)); return true; } catch { return false; }
+  }
+  tick(dt: number, s: () => GameSave): void { if ((this.t += dt) >= EVERY) this.keep(s()); }
+  /** One optional JPEG per slot. A full or private shelf must not undo a quest. */
+  get print(): string | null {
+    try {
+      const data = this.shelf?.getItem(this.key + '.print');
+      return data && data.length < 610000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(data) ? data : null;
+    } catch { return null; }
+  }
+  expose(jpeg: string): boolean {
+    if (this.shut || !this.shelf || jpeg.length >= 610000) return false;
+    try { this.shelf.setItem(this.key + '.print', jpeg); return true; } catch { return false; }
+  }
+  /** for a new game. `last`: this page writes no more, it is about to go */
+  forget(last = false): void {
+    if (last) this.shut = true;
+    try { this.shelf?.removeItem(this.key); this.shelf?.removeItem(this.key + '.print'); this.shelf?.removeItem(this.forkKey); } catch { /* nothing to forget */ }
   }
 }

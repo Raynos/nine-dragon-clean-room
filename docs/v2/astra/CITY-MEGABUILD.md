@@ -1,6 +1,6 @@
 # Nine Dragon City · Codex Astra master plan
 
-19 December 2026 · City and zone, levels 1–20 · Start here
+[Project status and subplans](../../../project/README.md) · [Current queue](../../../NEXT.md) · City and zone, levels 1–20 · Updated 21 December 2026
 
 **The test of the game is the first wrong turn.** A player sees someone pulling laundry across the canyon, ignores the delivery and climbs after them. They find a way to ride the rack, meet its owner, spot a train threading a tower, and see their own street beneath their feet. Shan has a memory of this roof. The camera works all the way up. If the player comes down with a story to tell, the size of the city is believable.
 
@@ -15,11 +15,11 @@
 | Where Claude and Fable stopped, what survived, what failed | [Recovery ledger](RECOVERY.md) |
 | How to judge the result | [56 checks](REVIEW-MATRIX.md), [eight rooms](EIGHT-ROOMS.md), [visual research](VISUAL-RESEARCH.md) |
 
-There are two delivery plans. Graphics Maxx applies to both. Treat the earlier [log](../../V2-PLAN.md), [handoff](../HANDOFF.md) and old progress percentages as historical records. Preserve direct decisions in [Square One](../SQUARE-ONE.md) and the serious story in [Dead Drop](../DEAD-DROP.md), with the changes below. Record a new decision here or in its owning plan before briefing anyone. A concept painting, branch, automated run, device playtest and accepted feature are five different claims.
+There are two delivery plans. Graphics Maxx applies to both. Treat the earlier [log](../../../project/archive/v2/V2-PLAN.md), [handoff](../../../project/archive/v2/HANDOFF.md) and old progress percentages as historical records. Preserve direct decisions in [Square One](../SQUARE-ONE.md) and the serious story in [Dead Drop](../DEAD-DROP.md), with the changes below. Record a new decision here or in its owning plan before briefing anyone. A concept painting, branch, automated run, device playtest and accepted feature are five different claims.
 
 ### Decisions from the December review
 
-- **Freedom first.** Open all of Dragon Gate Square on arrival. Streets, accessible interiors, roofs, side jobs, secrets and the optional dungeon work before the delivery. Shan follows. The meeting waits. The district boundary opens after the escape. Thereafter keep earlier districts open to return visits.
+- **Freedom first.** From arrival, the player can walk, climb, glide and land across all six playable districts. Shan follows and the delivery waits. Quests control train service, encounters and specific secured entrances. Keep public paths open on both sides of a district boundary.
 - **A whole MMO zone, played solo.** The main quest is one route through a working neighbourhood. A player can spend a session there without pursuing Ma. Every district needs combat and peaceful reasons to stay. No compulsory grind, even on the shortest route.
 - **Time follows play.** Use roughly an hour for the first story run and six to ten hours for the full campaign as planning estimates. Keep dialogue and rides in the clock. Time optional visits separately. Remove dull minutes, preserve good ones. The old two-to-three-minute fight rule and fixed split of XP from contracts would work against this.
 - **Act every line.** Fully voiced story, side stories, outcomes, incidental conversations, optional responses and barks. Redirect every major scene. Keep useful runtime machinery subject to playback tests. Aim at eight to ten minutes of skippable scenes across the first slice.
@@ -39,7 +39,7 @@ A 500 × 500 × 500 m mass. Four roads enter at 250 m. Local streets, folded sta
 | Lower works, 110–150 m | Pumps, hot pipes, old brick, fewer sky slots | Trace services and ride machinery |
 | Undercity, 0–110 m | Dry roots, fire, neon, the sound of rain overhead | Restore routes and discover how the fort carries the city |
 
-Use the [31 named reservations](../MASTER-PLAN.md#3-the-city) as a space budget. Three starting districts share roughly 30,000 m². Keep fourteen below and fourteen above with about 130,000 m² each. Reserve seven hubs and seven set pieces on each side. Track walkable area, active play time, quests, elites, camps, bosses, shops and unique activities separately. A shortfall beyond 20% on either side needs a redesign. Expand the weaker side. Never close a gap by deleting or merging lower districts. The seven new upper concepts are candidates pending art review. Their space stays reserved.
+Use the [31 named reservations](../../../project/archive/v2/MASTER-PLAN.md#3-the-city) as a space budget. Three starting districts share roughly 30,000 m². Keep fourteen below and fourteen above with about 130,000 m² each. Reserve seven hubs and seven set pieces on each side. Track walkable area, active play time, quests, elites, camps, bosses, shops and unique activities separately. A shortfall beyond 20% on either side needs a redesign. Expand the weaker side. Never close a gap by deleting or merging lower districts. The seven new upper concepts are candidates pending art review. Their space stays reserved.
 
 ### The six releases
 

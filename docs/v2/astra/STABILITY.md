@@ -6,11 +6,11 @@ One public run stopped on a failed dynamic import. The same game file returned 2
 
 The title now asks once for a fresh document on a missing startup module. It keeps the route and fragment, removes the temporary marker from the address and leaves saved data alone. A continuing outage leaves a visible **Try again**. A code error keeps its original message. Once play begins the recovery path cannot navigate away.
 
-`node v2/tools/bench-boot.mjs "$URL"` uses an isolated browser for each case. With the production preview it passed temporary and persistent HTTP 503 responses for both the entry script and the imported city module, plus an application error. The two temporary failures reached play with two document requests each. Permanent failures stopped at two requests. An application error stopped at one. The test also checks the address and issues a late failure signal during play.
+`node tools/bench-boot.mjs "$URL"` uses an isolated browser for each case. With the production preview it passed temporary and persistent HTTP 503 responses for both the entry script and the imported city module, plus an application error. The two temporary failures reached play with two document requests each. Permanent failures stopped at two requests. An application error stopped at one. The test also checks the address and issues a late failure signal during play.
 
 The same five cases passed on the [live Pages build](https://raynos.github.io/nine-dragon-clean-room/play/) on 20 December. Chrome simulated the missing files inside isolated tabs. Both short outages recovered to gameplay. The two longer outages offered a retry and the simulated code error kept its diagnostic on screen.
 
-The voice loader retries a failed request independently. [Audio tests](../../../v2/tests/audio/voices.test.ts) cover a 503 during Shan’s whisper, a stalled take, a missed mouth track and cancellation. The second request keeps the same take. A voice transfer cannot restart the city.
+The voice loader retries a failed request independently. [Audio tests](../../../tests/audio/voices.test.ts) cover a 503 during Shan’s whisper, a stalled take, a missed mouth track and cancellation. The second request keeps the same take. A voice transfer cannot restart the city.
 
 ## December 20, 2026 run
 
@@ -25,16 +25,16 @@ The actual Replay button exposed a separate title-page write. Leaving the finish
 Make a production build and export saves from the two ordinary-input chapter journeys. The exporter includes all 56 main quest steps, both completed endings, Shan’s two selected replies, the Gauge Yard replay checkpoint and all seven boss phases.
 
 ```bash
-CHAPTER_SAVE_REPORT=/tmp/nd-qa-save pnpm v2:test tests/chapter/journey.test.ts --maxWorkers=1
-pnpm exec vite build --config v2/vite.config.ts --bypass-lock --outDir /tmp/nd-qa-production
-pnpm exec vite preview --config v2/vite.config.ts --bypass-lock --outDir /tmp/nd-qa-production --host 127.0.0.1 --port 47858 --strictPort
+CHAPTER_SAVE_REPORT=/tmp/nd-qa-save pnpm test tests/chapter/journey.test.ts --maxWorkers=1
+pnpm exec vite build --config vite.config.ts --bypass-lock --outDir /tmp/nd-qa-production
+pnpm exec vite preview --config vite.config.ts --bypass-lock --outDir /tmp/nd-qa-production --host 127.0.0.1 --port 47858 --strictPort
 ```
 
 In a second shell, run the matrix using Chrome. Set `CHROME_BIN` to point at another Chrome installation.
 
 ```bash
-node v2/tools/save-browser.mjs http://127.0.0.1:47858/ /tmp/nd-qa-save /tmp/nd-qa-save-browser.jsonl
-pnpm v2:test tests/chapter/recovery.test.ts tests/chapter/carriage.test.ts tests/game/save.test.ts \
+node tools/save-browser.mjs http://127.0.0.1:47858/ /tmp/nd-qa-save /tmp/nd-qa-save-browser.jsonl
+pnpm test tests/chapter/recovery.test.ts tests/chapter/carriage.test.ts tests/game/save.test.ts \
   tests/chapter/weapon-save.test.ts tests/chapter/ending.test.ts --maxWorkers=1
 ```
 

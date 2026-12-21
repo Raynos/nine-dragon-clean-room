@@ -4,6 +4,8 @@
 
 [Current playable build, route notes and open checks](BUILD.md) · 20 December 2026
 
+**Playtest update · 21 December.** Walking, climbing and landing are open in every built district from arrival. Gates below apply to story, train service and named entrances. See [project status](../../../project/README.md) for implementation evidence and the remaining work.
+
 **What Jake should be able to do at playtest.** Start fresh, leave Shan almost immediately, spend a whole session getting lost in Dragon Gate Square, come back and still understand the delivery. Or go straight through eight fully voiced missions, take a real train, beat three bosses, reach level six without grinding and see a proper ending to this chapter. Both runs deserve the same finish.
 
 See the [eight-room comparison](EIGHT-ROOMS.md) for the source and test behind each decision about the HUD, crowd, camera, combat and progression.
@@ -160,7 +162,7 @@ For each mission, add only mandatory XP to a running total, including the least 
 
 **Nine minutes of new direction.** Arrival gets 30 seconds. The noodle house and aftermath share 90 seconds interrupted by real fighting. Open on ordinary gestures, hold on Shan as Qiao falls, cut to the case reading the pulse, return control before the swing. Echo Shan’s two taps on the train glass in the finale. Stage a passenger shielding the case in mission two, Han at eye level, families on the stairs, Fong’s work lamp dying, Hawk seen through the reverse angle of the shooting, Ma demonstrating a crack with her hand and the platform choice. The [living book](https://nine-dragon-city-v2-storyboard.raynos.chatgpt.site/#cinema) carries the draft shots.
 
-Rehearse in the actual level with final actor heights, hands, contact props and lighting. Reuse [scene timing and skip machinery](../../../v2/src/scene/) where it passes. Replace the single old dispatch in [game scenes](../../../v2/src/game/scenes.ts) with authored scene and cast IDs. A skip stops at the next choice. Watch, skip, pause, rotate, die and resume must converge on the same world state. Keep the eyes, hand gesture, threat and subtitles legible in portrait as well as landscape.
+Rehearse in the actual level with final actor heights, hands, contact props and lighting. Reuse [scene timing and skip machinery](../../../src/scene/) where it passes. Replace the single old dispatch in [game scenes](../../../src/game/scenes.ts) with authored scene and cast IDs. A skip stops at the next choice. Watch, skip, pause, rotate, die and resume must converge on the same world state. Keep the eyes, hand gesture, threat and subtitles legible in portrait as well as landscape.
 
 **Voice manifest.** Every line gets a stable ID, speaker, language, context, acting direction, branch, subtitle, recorded take, duration, mouth track, mix level and fallback. English for story, contracts, side quests and all choices. Mandarin for incidental street life and battle shouts. English subtitles throughout. Traditional Chinese signage. No Cantonese. Credit Fish Audio as agreed. Record alternate takes, listen in scene, check names and sync at close range. Audit every reachable state against shipped audio, including failed events and branches. A text fallback keeps a damaged download playable but cannot pass the release gate. Duck music during speech and preserve threat cues. Give each district a sound identifiable with eyes shut.
 

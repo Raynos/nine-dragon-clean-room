@@ -2,6 +2,8 @@
 
 20 December 2026 · [Play](https://raynos.github.io/nine-dragon-clean-room/play/) · [Field guide and city section](https://raynos.github.io/nine-dragon-clean-room/) · [Playtest journal](https://nine-dragon-field-notes.raynos.chatgpt.site/) · [Film](https://raynos.github.io/nine-dragon-clean-room/field/a-day-off.mp4)
 
+**After the December playtest.** [Project status](../../../project/README.md) and [next session](../../../NEXT.md) track the city rebuild, combat and camera corrections. The results below record earlier builds. Public traversal is now open across the six playable districts. Quests still govern the train and story.
+
 **Start in Dragon Gate Square.** Take the red stairs before lunch. Find the rooftop set, turn the dial to 95.6 and listen. Stay for Shan’s answer. When you’re ready to start the delivery, return to Qiao. The route is yours from the first movement input. If you want to see how the city introduces itself, wait through the opening.
 
 ![Shan answers Mei’s tape on the roof while Qiao still waits for lunch.](photos/shan-roof.jpg)
@@ -86,9 +88,9 @@ Walk behind the shared kitchen in Taiping Ward. The inn sign hangs between the t
 
 ![The inn’s check-in window, with twelve letter boxes and nine tags on the brass hooks.](photos/night-desk.webp)
 
-The key shelves and letter boxes adapt the original dimensions in Foundry’s [Returning Home pack](https://github.com/Raynos/nine-dragon-clean-room/tree/42fc87889f5a51af0fadd69b2443d25d9bd032b7/art/nine-dragon-catalogue/packs/ultra-returning-home). The [desk](../../../v2/src/cityscape/night-desk.ts) uses the existing street mesh and materials. The two mail banks each have six doors, with the cases recessed into the wall. Each teak shelf has five hooks and three fobs. The bell and book spines fit within 18.4 cm of the wall. The desktop model uses 2,976 triangles. The phone version keeps the mail, slips and key tags in 584 triangles. The sign uses the existing atlas.
+The key shelves and letter boxes adapt the original dimensions in Foundry’s [Returning Home pack](https://github.com/Raynos/nine-dragon-clean-room/tree/42fc87889f5a51af0fadd69b2443d25d9bd032b7/art/nine-dragon-catalogue/packs/ultra-returning-home). The [desk](../../../src/cityscape/night-desk.ts) uses the existing street mesh and materials. The two mail banks each have six doors, with the cases recessed into the wall. Each teak shelf has five hooks and three fobs. The bell and book spines fit within 18.4 cm of the wall. The desktop model uses 2,976 triangles. The phone version keeps the mail, slips and key tags in 584 triangles. The sign uses the existing atlas.
 
-On Dentist Row, look through the glass and find the drawer pulls beside each chair. A drawing error had placed twenty cabinets 36 metres from the surgeries and their worktops 32 metres away. The [photograph pairs](https://nine-dragon-field-notes.raynos.chatgpt.site/#changes) show the pieces in the fight lane and back beside the dental chairs. The [geometry check](../../../v2/tests/stack-ward-dentist.test.ts) measures both worktops in each of ten surgeries on both detail settings.
+On Dentist Row, look through the glass and find the drawer pulls beside each chair. A drawing error had placed twenty cabinets 36 metres from the surgeries and their worktops 32 metres away. The [photograph pairs](https://nine-dragon-field-notes.raynos.chatgpt.site/#changes) show the pieces in the fight lane and back beside the dental chairs. The [geometry check](../../../tests/stack-ward-dentist.test.ts) measures both worktops in each of ten surgeries on both detail settings.
 
 ## Sixty metres below the Square
 
@@ -141,7 +143,7 @@ From the repository root, use the existing pnpm install and the following checks
 
 ```sh
 node docs/v2/stack-plan.check.mjs
-pnpm exec tsc --noEmit -p v2/tsconfig.json
-pnpm v2:test --maxWorkers=3
-pnpm v2:build
+pnpm exec tsc --noEmit -p tsconfig.json
+pnpm test --maxWorkers=3
+pnpm build
 ```

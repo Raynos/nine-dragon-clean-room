@@ -49,7 +49,7 @@ All nine pilot warnings were on the evacuation route. The Courier had covered 56
 
 The camera contact at 1,466.917 seconds was with the silk bolt at x = −88, z = 68.72. The Courier was planted at (−87.613, 250.736, 65.929), halfway through a draw cut. A raised shoulder left a few millimetres of space below the canopy. The camera treated any stop closer than a centimetre as a piece of cloth the lens was already inside. That let the arm extend through the bolt.
 
-On the same physical street with the same yaw and pitch, the old probe wanted to rise to 258.895 m. The new test sweeps the shoulder through 31 heights in 1 mm steps. At each height it checks both the predicted view and the moving lens. Both stay below 253.947 m with their lens volumes clear. The escape rule now checks for an actual overlap. The [regression](../../../v2/tests/stack-camera.test.ts) reproduces the geometry of the fight. A new uninterrupted phone run can still expose other camera angles.
+On the same physical street with the same yaw and pitch, the old probe wanted to rise to 258.895 m. The new test sweeps the shoulder through 31 heights in 1 mm steps. At each height it checks both the predicted view and the moving lens. Both stay below 253.947 m with their lens volumes clear. The escape rule now checks for an actual overlap. The [regression](../../../tests/stack-camera.test.ts) reproduces the geometry of the fight. A new uninterrupted phone run can still expose other camera angles.
 
 ## 1440 × 900 desktop with sound
 
@@ -82,7 +82,7 @@ I replayed four short turns with the recorded feet, yaw and pitch. Each turn ran
 | Clinic | 729 | 0 | 0 |
 | Gate Hall | 666 | 0 | 0 |
 
-The camera also hid the Courier less often, from 681 to 228 of the 2,934 samples. Gate Hall still has a tight turn with 17 consecutive hidden samples in the worst offset. Three new checks in [the camera suite](../../../v2/tests/stack-camera.test.ts) fail on the old camera. All 18 checks pass with the fix.
+The camera also hid the Courier less often, from 681 to 228 of the 2,934 samples. Gate Hall still has a tight turn with 17 consecutive hidden samples in the worst offset. Three new checks in [the camera suite](../../../tests/stack-camera.test.ts) fail on the old camera. All 18 checks pass with the fix.
 
 ## Under the stairs
 
@@ -102,7 +102,7 @@ I replayed the four turns above against the same street geometry, swapping only 
 | Gate Hall | 666 | 102 | 15 | 2 |
 | Total | 2,934 | 228 | 81 | 3 |
 
-At Gate Hall the longest stretch fell from 17 consecutive samples to two. Neither version put the centre of the lens within 4.5 cm of a camera-only obstacle on these turns. The [walking tests](../../../v2/tests/stack-camera.test.ts) repeat both approaches at 30 and 60 Hz, on three screen shapes and at three body offsets. The [post test](../../../v2/tests/camera.test.ts) checks how quickly the shoulder moves and returns.
+At Gate Hall the longest stretch fell from 17 consecutive samples to two. Neither version put the centre of the lens within 4.5 cm of a camera-only obstacle on these turns. The [walking tests](../../../tests/stack-camera.test.ts) repeat both approaches at 30 and 60 Hz, on three screen shapes and at three body offsets. The [post test](../../../tests/camera.test.ts) checks how quickly the shoulder moves and returns.
 
 ### Check against the rest of the chapter
 
@@ -133,19 +133,19 @@ The only navigation warning was at the 9:40. It followed a wait on the correct m
 Build and serve one production snapshot. The browser tool uses the game’s Stranger pilot from the opening frame. The driver supplies ordinary movement axes, the same action inputs as the game, and its usual camera controls. The journey lets dialogue lines finish, steers explicitly at boarding and broadcast prompts, and continues by train and on foot after the ending if it reaches the credits before 30 minutes. It runs until both the browser and the game clock have advanced by 1,800 seconds and the main story is complete.
 
 ```bash
-pnpm exec vite build --config v2/vite.config.ts --bypass-lock --outDir /tmp/nd-physics-production
-pnpm exec vite preview --config v2/vite.config.ts --bypass-lock --outDir /tmp/nd-physics-production --host 127.0.0.1 --port 47863 --strictPort
+pnpm exec vite build --config vite.config.ts --bypass-lock --outDir /tmp/nd-physics-production
+pnpm exec vite preview --config vite.config.ts --bypass-lock --outDir /tmp/nd-physics-production --host 127.0.0.1 --port 47863 --strictPort
 ```
 
 In another shell, use a Playwright installation with Chrome. Set `PLAYWRIGHT_MODULE` to the installation path when Playwright is outside the repository. Use an empty output directory per run. The default new run uses 1440×900. Set `PHYSICS_OTHER=1` to drive the opposite choices. Set `PHYSICS_AUDIO=1` to unlock the mixer and report any suspension during play. The phone switch selects the 402×874 WebGL2 touch layout on this computer. Add `PHYSICS_LANDSCAPE=1` for 874×402. The driver exercises the controller in both runs. Touch gestures and phone hardware need separate checks.
 
 ```bash
-PHYSICS_AUDIO=1 node v2/tools/physics-journey.mjs http://127.0.0.1:47863/ /tmp/nd-physics-route
-PHYSICS_AUDIO=1 PHYSICS_PHONE=1 PHYSICS_OTHER=1 node v2/tools/physics-journey.mjs \
+PHYSICS_AUDIO=1 node tools/physics-journey.mjs http://127.0.0.1:47863/ /tmp/nd-physics-route
+PHYSICS_AUDIO=1 PHYSICS_PHONE=1 PHYSICS_OTHER=1 node tools/physics-journey.mjs \
   http://127.0.0.1:47863/ /tmp/nd-physics-phone
-node v2/tools/physics-journey-report.mjs /tmp/nd-physics-phone > /tmp/nd-physics-phone.json
-node v2/tools/physics-journey-report.mjs /tmp/nd-physics-route > /tmp/nd-physics-report.json
-pnpm v2:test tests/stack-rail-art.test.ts tests/chapter/broadcast-lens.test.ts \
+node tools/physics-journey-report.mjs /tmp/nd-physics-phone > /tmp/nd-physics-phone.json
+node tools/physics-journey-report.mjs /tmp/nd-physics-route > /tmp/nd-physics-report.json
+pnpm test tests/stack-rail-art.test.ts tests/chapter/broadcast-lens.test.ts \
   tests/physics.test.ts tests/never-stuck.test.ts --maxWorkers=1
 ```
 

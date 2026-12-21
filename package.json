@@ -4,25 +4,23 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host",
+    "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview --host",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p v2/tsconfig.json",
-    "test": "vitest run && pnpm v2:test",
-    "v2": "vite --config v2/vite.config.ts",
-    "v2:build": "tsc --noEmit -p v2/tsconfig.json && vite build --config v2/vite.config.ts",
-    "v2:test": "vitest run --config v2/vite.config.ts"
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "site": "node tools/site.mjs dist-site",
+    "v2": "vite",
+    "v2:build": "pnpm build",
+    "v2:test": "vitest run"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "^0.21.0",
-    "@fontsource/lxgw-wenkai-tc": "^5.3.1",
-    "@fontsource/ma-shan-zheng": "^5.3.1",
-    "@fontsource/noto-serif-sc": "^5.3.1",
-    "@fontsource/noto-serif-tc": "^5.3.1",
-    "@fontsource/zcool-qingke-huangyou": "^5.3.0",
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@fontsource/lxgw-wenkai-tc": "^5.3.1",
+    "@fontsource/noto-serif-tc": "^5.3.1",
     "@types/node": "^24.19.5",
     "@types/three": "^0.187.0",
     "meshoptimizer": "1.1.1",

@@ -2,7 +2,7 @@
 
 > **State:** this room's copy, made at `fe7c0daa` of its source. Never
 > edit it here; when it is wrong, say what failed in `NEXT.md`.
-> This room's starting point is `docs/REMASTER.md`; the notes it
+> This room's starting point is [the V1 remaster proposal](../project/archive/v1/REMASTER.md). The notes it
 > cites are beside it in `docs/reference/`.
 
 The bar, Jake, 2026-11-11: *"feel like a real PS5 game polished, 60 fps

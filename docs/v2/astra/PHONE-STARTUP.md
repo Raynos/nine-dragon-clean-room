@@ -131,18 +131,18 @@ This sample did not meet the 10× faster or one-tenth peak-memory targets. The p
 From the repository root, build each revision into its own absolute directory. Serve its output with the same response encoding and cache headers as the comparison build.
 
 ```sh
-pnpm exec vite build --config v2/vite.config.ts --bypass-lock --base ./ --outDir /tmp/nd-phone-preview
+pnpm exec vite build --config vite.config.ts --bypass-lock --base ./ --outDir /tmp/nd-phone-preview
 python3 -m http.server 47725 --bind 127.0.0.1 --directory /tmp/nd-phone-preview
 ```
 
 Run each profile sequentially with a Playwright installation available through `PLAYWRIGHT_MODULE` or the current Node module resolution.
 
 ```sh
-node v2/tools/bench-phone.mjs http://127.0.0.1:47725/ /tmp/phone-gl.json
-node v2/tools/bench-phone.mjs http://127.0.0.1:47725/ /tmp/phone-gpu.json --gpu --graphics
-node v2/tools/bench-phone.mjs http://127.0.0.1:47725/ /tmp/phone-landscape.json --landscape --throttle
-node v2/tools/bench-phone.mjs http://127.0.0.1:47725/ /tmp/phone-small.json --viewport=360x780 --throttle
-node v2/tools/bench-phone.mjs http://127.0.0.1:47725/ /tmp/phone-webkit.json --webkit
+node tools/bench-phone.mjs http://127.0.0.1:47725/ /tmp/phone-gl.json
+node tools/bench-phone.mjs http://127.0.0.1:47725/ /tmp/phone-gpu.json --gpu --graphics
+node tools/bench-phone.mjs http://127.0.0.1:47725/ /tmp/phone-landscape.json --landscape --throttle
+node tools/bench-phone.mjs http://127.0.0.1:47725/ /tmp/phone-small.json --viewport=360x780 --throttle
+node tools/bench-phone.mjs http://127.0.0.1:47725/ /tmp/phone-webkit.json --webkit
 ```
 
 The JSON contains absolute phase times, drawn-frame times, opening shots and audio playback, resource timing from the main page and active workers, Chrome heap and process samples, and Three's end-of-run memory counters. `--graphics` records WebGPU texture descriptors, and `--profile` records Chrome's sampled CPU and allocation profiles from navigation to the menu. WebKit runs the same story checks, with keyboard movement for the final probe because the Chrome touch-injection protocol is unavailable. Use repeated fresh-browser runs to establish a stable time and memory range.
@@ -161,7 +161,7 @@ Waiting for a program query used to stop the timer and block the cover. The city
 
 The last run played all nine opening shots, with all four voice keys live. A native drag moved the courier from x = −104 to −92.7 m. Native refresh reached Continue in 5.82 s. The sampler saw a peak of 1,692 MiB in the WebContent process and 664 MiB in the GPU process over 115 seconds. These are separate process RSS measurements on a Mac. They can share pages and do not measure the phone's kill threshold. The cold start and memory goals remain open.
 
-To reproduce, build with `pnpm v2:build`, pass the production output directory to [bench-safari.mjs](../../../v2/tools/bench-safari.mjs), then open the printed loopback URL in Simulator. Add `?drivers=1` to time calls. Use New Game, wait for control, move, refresh and choose Continue. Check the JSON lines for errors, long gaps, voice playback, control and the second menu. The test server adds the observer only to its local response. No player data leaves the machine.
+To reproduce, build with `pnpm build`, pass the production output directory to [bench-safari.mjs](../../../tools/bench-safari.mjs), then open the printed loopback URL in Simulator. Add `?drivers=1` to time calls. Use New Game, wait for control, move, refresh and choose Continue. Check the JSON lines for errors, long gaps, voice playback, control and the second menu. The test server adds the observer only to its local response. No player data leaves the machine.
 
 ## Resident memory after the shader queue
 
@@ -177,7 +177,7 @@ An experimental WebGL2 probe released 22.3 MiB of CPU copies of already uploaded
 
 ## Covered Road after the first step
 
-The [phone visibility pass](../../../v2/src/look/covered-walls.ts) now uses the actual shop boxes, street walls and active paving panels. Only a block that fits completely behind one solid face can disappear. Open stairwells, doors, grates and the train bore stay open. The virtual camera below the wet paving retains its own visibility. The [corner tests](../../../v2/tests/render/covered-walls.test.ts) cast rays against the original meshes’ boxes and repeat the test around a gap in the floor.
+The [phone visibility pass](../../../src/look/covered-walls.ts) now uses the actual shop boxes, street walls and active paving panels. Only a block that fits completely behind one solid face can disappear. Open stairwells, doors, grates and the train bore stay open. The virtual camera below the wet paving retains its own visibility. The [corner tests](../../../tests/render/covered-walls.test.ts) cast rays against the original meshes’ boxes and repeat the test around a gap in the floor.
 
 A stationary WebGL2 comparison at 844 × 390 toggled just this check, then restored it. All 23 camera triples matched exactly, including the view from the stair and the reverse route. The high count among these captures was 250 draws. The camera over the last row has little draw-call headroom. On the wide shot the CPU time in the visibility step rose from about 0.94 to 1.46 ms in one short desktop sample. The saving is GPU geometry work. These counts say nothing about the device memory ceiling or a sustained frame rate.
 
@@ -188,9 +188,9 @@ A stationary WebGL2 comparison at 844 × 390 toggled just this check, then resto
 | Tailor, facing the Square | 1,090,654 | 749,906 | 0 |
 | Running east under the stairs | 1,271,621 | 881,084 | 0 |
 
-[bench-detail](../../../v2/tools/bench-detail.mjs) now restores the hidden batches of repeated fixtures as well as all the compacted district triangles and the hidden Switch House machinery for its reference image. On a fresh local production build with rain, the six portrait captures peaked at 794,588 triangles and 234 draws. The six landscape captures peaked at 906,144 triangles and 243 draws. All twelve matched the reference and repeated control pixel for pixel. The full reference includes older optimizations switched off as well. Its counts cannot measure the gain from this patch alone.
+[bench-detail](../../../tools/bench-detail.mjs) now restores the hidden batches of repeated fixtures as well as all the compacted district triangles and the hidden Switch House machinery for its reference image. On a fresh local production build with rain, the six portrait captures peaked at 794,588 triangles and 234 draws. The six landscape captures peaked at 906,144 triangles and 243 draws. All twelve matched the reference and repeated control pixel for pixel. The full reference includes older optimizations switched off as well. Its counts cannot measure the gain from this patch alone.
 
 ```sh
-node v2/tools/bench-detail.mjs 'http://127.0.0.1:4173/?rain=1' /tmp/nd-portrait
-node v2/tools/bench-detail.mjs 'http://127.0.0.1:4173/?rain=1' /tmp/nd-landscape --landscape
+node tools/bench-detail.mjs 'http://127.0.0.1:4173/?rain=1' /tmp/nd-portrait
+node tools/bench-detail.mjs 'http://127.0.0.1:4173/?rain=1' /tmp/nd-landscape --landscape
 ```

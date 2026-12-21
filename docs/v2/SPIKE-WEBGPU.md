@@ -185,7 +185,7 @@ textures, 2x MSAA, freed CPU arrays.
 
 ## Against the siblings note
 
-`docs/v2/SIBLINGS-WEBGPU.md`:
+[WebGPU research on the other rooms](../../project/archive/v2/SIBLINGS-WEBGPU.md):
 
 - **Agrees**: a phone tier of a few hundred draws and about 1M
   triangles is the ceiling everyone designs to (Brasscap's worst

@@ -15,7 +15,7 @@ After the duel changes, the level-three camera happened to see every damaging st
 
 A player holding still could leave the fighter walking in a circle for at least eleven seconds. The short chop reaches from 0–2.5 m, the run starts at 3 m and the fighter used to orbit between them. The stair also exposed a difference between the maximum height for circling and for striking. One opponent now closes the gap and steps into view. Groups continue to use the flanks. The idle camera values an unobstructed line to the opponent even when the attacker is between the hero and the eye. Turning the camera by hand keeps priority.
 
-The [distance tests](../../../v2/tests/combat/reach.test.ts) cover both sides, three gaps and the longer chop. The [street tests](../../../v2/tests/chapter/street-duels.test.ts) reproduce four starting places using real Square ground. All four reached a stationary target inside six seconds, without a rescue. The human test is whether the incoming attack is as legible on a small screen when you are moving.
+The [distance tests](../../../tests/combat/reach.test.ts) cover both sides, three gaps and the longer chop. The [street tests](../../../tests/chapter/street-duels.test.ts) reproduce four starting places using real Square ground. All four reached a stationary target inside six seconds, without a rescue. The human test is whether the incoming attack is as legible on a small screen when you are moving.
 
 ### The first parry by touch
 
@@ -40,9 +40,9 @@ The isolated packs do not establish the target human loss rate of about 10%. The
 ## Reproduce
 
 ```bash
-pnpm v2:test tests/chapter/{fish-pump,defense,switch,surgery,hawk}.test.ts \
+pnpm test tests/chapter/{fish-pump,defense,switch,surgery,hawk}.test.ts \
   tests/combat/{fairness,weapon-kit,han,rules}.test.ts --disableConsoleIntercept --maxWorkers=2
-pnpm v2:test tests/combat/{crowd,soak,packs-low,packs-high,elite-neon-hawk,elite-red-mask,elite-red-pole}.test.ts \
+pnpm test tests/combat/{crowd,soak,packs-low,packs-high,elite-neon-hawk,elite-red-mask,elite-red-pole}.test.ts \
   --disableConsoleIntercept --maxWorkers=2
-CHAPTER_COMBAT=1 pnpm v2:test tests/chapter/journey.test.ts --disableConsoleIntercept --maxWorkers=1
+CHAPTER_COMBAT=1 pnpm test tests/chapter/journey.test.ts --disableConsoleIntercept --maxWorkers=1
 ```

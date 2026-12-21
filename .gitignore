@@ -3,4 +3,8 @@ dist
 .DS_Store
 *.log
 .shots
-v2/.vite
+.vite
+/dist-site/
+/tmp/
+/tools/hero/shots/
+/tools/look/shots/

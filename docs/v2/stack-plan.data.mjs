@@ -515,7 +515,7 @@ export const MISSIONS = [
   ['Forty Thousand', 'all', ['V5', 'v7', 'V3', 'V2', 'V1', 'W3', 'W-y', 'w2', 'W1', 'E5', 'E4', 'E3', 'E2', 'E1', 'K5', 'K1', 'K2', 'K3', 'k2', 'S-a', 's10', 'S2', 'S4', 'T1', 'T2', 'T3', 'T4'], { fights: [30, 30, 30, 30, 30, 60], talk: 60 }],
 ];
 
-// ================================================================ the whole city: 31 places (MASTER-PLAN.md, section 3)
+// ================================================================ the whole city: 31 places (project/archive/v2/MASTER-PLAN.md, section 3)
 // The city's own axes point the same way; its middle is nought, heights are over the sea at its foot, and the Square's floor is at 250. The slice
 // stands off the middle by FRAME.offset. Its six places are measured from their volumes above; the other 25 are volumes only: [x0, x1, floor, top,
 // z0, z1]. Ground is the footprint of a place, as in the master plan.

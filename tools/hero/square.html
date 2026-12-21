@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#16191d" />
+<title>Nine Dragon City 九龍城</title>
+<link rel="icon" href="data:," />
+<style>
+  :root { --safe-top: env(safe-area-inset-top, 0px); --safe-right: env(safe-area-inset-right, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px); --safe-left: env(safe-area-inset-left, 0px); }
+  html, body { margin: 0; height: 100%; background: #16191d; overflow: hidden; overscroll-behavior: none;
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: none; }
+  #gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #tag { position: fixed; left: calc(var(--safe-left) + 10px); top: calc(var(--safe-top) + 10px);
+    max-width: calc(100vw - 36px); padding: 6px 9px; font: 12px/1.45 ui-monospace, Menlo, monospace; color: #f1ede2;
+    background: rgba(12, 14, 17, 0.72); border-radius: 4px; white-space: pre-wrap; pointer-events: none; }
+  #live { position: fixed; left: 12px; right: 12px; bottom: calc(var(--safe-bottom) + 12px); max-width: 520px; margin: auto;
+    padding: 10px; font: 15px/1.4 ui-monospace, Menlo, monospace; color: #fff; background: rgba(12, 14, 17, 0.78); border-radius: 6px; white-space: pre-wrap; }
+  #live > div + div { display: flex; gap: 8px; margin-top: 8px; }
+  #live button { flex: 1; min-height: 44px; font: 600 14px system-ui; color: #111; background: #e8e4da; border: 0; border-radius: 4px; }
+  #touch { position: fixed; inset: 0; display: none; touch-action: none; -webkit-tap-highlight-color: transparent; }
+  .touch #touch { display: block; }
+  #touch > div { position: absolute; left: 0; top: 0; box-sizing: border-box; border-radius: 50%; pointer-events: none;
+    display: flex; align-items: center; justify-content: center; font: 600 15px system-ui; color: #f1ede2; }
+  #touch .ring { border: 2px solid rgba(241, 237, 226, 0.55); background: rgba(12, 14, 17, 0.22); }
+  #touch .far { border: 1px dashed rgba(241, 237, 226, 0.3); background: none; }
+  #touch .far.on { border: 2px solid #f1ede2; }
+  #touch .knob { background: rgba(241, 237, 226, 0.8); }
+  #touch .button { border: 2px solid rgba(241, 237, 226, 0.6); background: rgba(12, 14, 17, 0.5); }
+  #touch .grapple { opacity: 0.5; }
+  #touch .grapple.ready { opacity: 1; color: #0d2a22; background: #9cf5d6; border-color: #9cf5d6; }
+  #touch .button.on { background: #f1ede2; color: #16191d; }
+  /* the readings leave the bottom to the thumbs */
+  .touch #live { bottom: auto; top: calc(var(--safe-top) + 92px); }
+  @media (orientation: landscape) { .touch #live { top: calc(var(--safe-top) + 10px); left: auto; right: calc(var(--safe-right) + 10px); margin: 0; max-width: 330px; padding: 8px; font-size: 12px; } }
+  /* a recording is of the scene, not of the way out of it */
+  .recording #scene .skip { visibility: hidden; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="tag">loading</div>
+<script type="module">
+  // "Don't go up there" in the real Dragon Gate Square (square.ts)
+  import { pickTier } from '../../src/render/tier.ts';
+  import { bootSquare } from './square.ts';
+  const q = new URLSearchParams(location.search), tag = document.getElementById('tag');
+  bootSquare(pickTier(q, { coarse: matchMedia('(pointer: coarse)').matches, width: innerWidth, height: innerHeight }), q).catch((e) => { tag.textContent = `could not start: ${e?.message ?? e}`; window.__square = { state: { done: `error: ${e?.message ?? e}` } }; throw e; });
+</script>
+</body>
+</html>

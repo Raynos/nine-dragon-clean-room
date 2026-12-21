@@ -4,7 +4,23 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ['v2/**', 'docs/v2/stack-plan.*.mjs', 'docs/v2/city-plan.json', 'package.json', 'pnpm-lock.yaml', '.github/workflows/pages.yml']
+    paths:
+      - 'src/**'
+      - 'tools/**'
+      - 'voices/**'
+      - 'site/**'
+      - 'public/**'
+      - 'index.html'
+      - 'vite.config.ts'
+      - 'tsconfig.json'
+      - 'docs/v2/stack-plan.*.mjs'
+      - 'docs/v2/stack/geometry.json'
+      - 'docs/v2/city-plan.json'
+      - 'docs/v2/astra/photos/**'
+      - 'docs/mockups/day/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
@@ -30,7 +46,7 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: node v2/tools/site.mjs dist-site
+      - run: node tools/site.mjs dist-site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist-site

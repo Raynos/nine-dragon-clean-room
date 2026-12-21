@@ -1,92 +1,41 @@
-import { floorY } from './core/constants';
-import * as THREE from 'three';
-import { shared } from './render/shared';
-import { loadSignFonts, buildSignAtlas } from './world/signs';
-import { City } from './world/city';
-import { Game } from './core/game';
-import { audio } from './core/audio';
+// Nine Dragon City V2: which page this is. Small on purpose: it starts what takes long, then fetches that page and no other.
+//   ?tier=phone|desktop  the tier (else by device)     ?gl=1    WebGPURenderer's WebGL2 backend
+//   ?course=1            the movement test course      ?live=1  frame readings on the page
+//   (default)            Dead Drop on the walked Stack (world/page.ts)
+//   ?city=1&stack=0      the earlier Sunny City, with its own save
+//   ?city=1&walk=1       the whole city in grey
+//   ?place=taiping-ward  one District by hand, on its own (places/page.ts)
+//   ?touch=1             the touch controls from the start (else by device, or at the first finger)
+//   ?dev=1              the readings in the corner of the city's pages
+//   ?mute=1              no sound (always so for a driven browser)
+//   ?scene=dont-go       the first cutscene, "Don't go up there", with its own people and place (scene/proof.ts)
+//   ?scene=demo          a cutscene in stand-ins on the course, then people talking as you walk (scene/demo.ts)
+//                        P pauses, hold Enter or the button skips
+import { pickTier } from './render/tier';
+import { cover } from './ui/cover';
+import { settings } from './ui/settings';
+import { wake } from './world/source';
 
-const canvas = document.getElementById('gl') as HTMLCanvasElement;
-const game = new Game(canvas);
-const pipe = game.pipe;
+const q = new URLSearchParams(location.search), on = (k: string) => q.get(k) === '1';
+// before anything is built: everything after this may depend on it
+if (!q.has('tier') && settings.picture !== 'auto') q.set('tier', settings.picture);
+const tier = pickTier(q, { coarse: matchMedia('(pointer: coarse)').matches, width: innerWidth, height: innerHeight });
+const tag = document.getElementById('tag')!;
+tag.textContent = `${tier.name} tier, loading`;
 
-function resize() {
-  pipe.resize(window.innerWidth, window.innerHeight, window.devicePixelRatio || 1);
-}
-window.addEventListener('resize', resize);
-window.addEventListener('orientationchange', () => setTimeout(resize, 250));
-resize();
-
-async function boot() {
-  await loadSignFonts();
-  const atlas = buildSignAtlas();
-  const city = new City(pipe.scene, atlas);
-  await game.init(city);
-
-  // debug handle: lets automated play-tests drive the game
-  const dbg = {
-    game, pipe, city, shared, THREE,
-    frames: 0, fps: 0, ms: 0,
-    /** free camera override for screenshots */
-    free: null as null | { x: number; y: number; z: number; yaw: number; pitch: number; fov: number },
-    view(x: number, y: number, z: number, yaw = 0, pitch = 0, fov = 60) { dbg.free = { x, y, z, yaw, pitch, fov }; },
-    unview() { dbg.free = null; },
-    /** free camera at (x, y, z) looking at (tx, ty, tz) */
-    look(x: number, y: number, z: number, tx: number, ty: number, tz: number, fov = 70) { const dx = tx - x, dy = ty - y, dz = tz - z; dbg.free = { x, y, z, yaw: Math.atan2(-dx, -dz), pitch: Math.atan2(dy, Math.hypot(dx, dz)), fov }; },
-    /** put the Courier on a level once it is built and solid */
-    async go(level: number, x: number, z: number, dy = 0.4) { await game.warp(level, x, floorY(level) + dy, z); return game.level; },
-  };
-  (window as any).__dbg = dbg;
-  // ?bot: the main-quest autopilot (src/dev/autopilot.ts), loaded only on request
-  if (new URLSearchParams(location.search).has('bot')) void import('./dev/autopilot').then((m) => m.installAutopilot(game));
-
-  let last = performance.now();
-  let acc = 0, accN = 0;
-  // A phone drops a backgrounded tab without warning: bank the journey and hush the Stack the
-  // moment the page is hidden, and pick the clock up cleanly when it comes back.
-  let lost = false;
-  const bank = () => { game.rpg.save(); audio.suspend(); };
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) return bank();
-    if (lost) return location.reload();
-    audio.resume();
-    last = performance.now();
-  });
-  window.addEventListener('pagehide', bank);
-  // the GPU took the canvas back (iOS under memory pressure): the save is whole, so draw it again
-  canvas.addEventListener('webglcontextlost', (e) => {
-    e.preventDefault();
-    lost = true;
-    game.rpg.save();
-    if (!document.hidden) setTimeout(() => location.reload(), 400);
-  });
-  function frame(now: number) {
-    const raw = now - last;
-    last = now;
-    const dt = Math.min(0.05, raw / 1000);
-    acc += raw; accN++;
-    if (accN >= 30) { dbg.ms = acc / accN; dbg.fps = 1000 / dbg.ms; acc = 0; accN = 0; }
-    if (raw < 250) pipe.adapt(raw); // a stall (tab switch, level build) is not a slow frame
-    if (dbg.free) {
-      // world keeps running; only the camera is overridden
-      const f = dbg.free;
-      const orig = pipe.render.bind(pipe);
-      (pipe as any).render = () => {};
-      game.update(dt);
-      (pipe as any).render = orig;
-      const cam = pipe.camera;
-      cam.position.set(f.x, f.y, f.z);
-      cam.rotation.set(f.pitch, f.yaw, 0, 'YXZ');
-      cam.fov = f.fov; cam.aspect = window.innerWidth / window.innerHeight; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
-      shared.uCamPos.value.copy(cam.position);
-      pipe.render();
-    } else game.update(dt);
-    dbg.frames++;
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-}
-boot().catch((e) => {
-  console.error(e);
-  document.body.insertAdjacentHTML('beforeend', `<pre style="position:fixed;inset:0;color:#f88;padding:20px;white-space:pre-wrap;z-index:99">${String(e?.stack ?? e)}</pre>`);
+// Keep this in sync with the page's pre-script cover in index.html.
+const city = !on('arena') && !q.has('place') && (on('city') || (
+  q.get('city') !== '0' && !on('course') && !q.has('scene')
+));
+// the old city's builder reads its plan while the engines are still on their way
+if (city) { if (on('old')) wake(); cover.step('script'); }
+(q.has('place') ? import('./places/page').then((m) => m.bootPlace(tier, q)) : on('arena') ? import('./combat/page').then((m) => m.bootArena(tier, q)) : city ? import('./world/page').then((m) => m.bootCity(tier, q)) : import('./course/page').then((m) => m.bootCourse(tier, q))).catch((e) => {
+  // Limit recovery to downloading an application module. A renderer or
+  // gameplay error needs the original diagnostic and must never replay.
+  const message = String(e?.message ?? e);
+  const transfer = /failed to fetch dynamically imported module|importing a module script failed|error loading dynamically imported module|unable to preload CSS/i.test(message);
+  if (transfer && !document.dispatchEvent(new Event('nine-dragon:missing-script', { cancelable:true }))) return;
+  cover.fail(transfer ? 'Check your connection and try again.' : message);
+  tag.textContent = `could not start: ${message}`;
+  throw e;
 });

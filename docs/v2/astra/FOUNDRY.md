@@ -2,7 +2,7 @@
 
 Use this log to choose the next replacement. The first test is the object in the street, at walking distance, in a phone layout as well as a close camera. A good portfolio render can still be the wrong object for a moving platform, a clue or a doorway.
 
-[Game](https://raynos.github.io/nine-dragon-clean-room/play/) · [Runtime selections](../../../v2/tools/foundry/selection.json) · [Rendering goals](GRAPHICS-MAXX.md) · [Tokyo light and material studies](REALISM.md)
+[Game](https://raynos.github.io/nine-dragon-clean-room/play/) · [Runtime selections](../../../tools/foundry/selection.json) · [Rendering goals](GRAPHICS-MAXX.md) · [Tokyo light and material studies](REALISM.md)
 
 ## What Dot built
 
@@ -23,9 +23,9 @@ Start with the [72 district decisions](FOUNDRY-INDEX.md) or filter the [pack inv
 
 ```sh
 git fetch --no-tags origin art:refs/remotes/origin/art
-python3 v2/tools/foundry/review.py
-python3 v2/tools/foundry/review.py --counts --from-ref 0f69638 --ref f6e52449
-python3 v2/tools/foundry/review.py --check
+python3 tools/foundry/review.py
+python3 tools/foundry/review.py --counts --from-ref 0f69638 --ref f6e52449
+python3 tools/foundry/review.py --check
 ```
 
 The first command after the fetch compares the current art tip with the review pin. It prints target replacements, new portable versions, other folder edits and any missing or stale handoff details alongside the previous decision. The last command checks the reviewed snapshot, its pack hashes, selected runtime archives and all three generated reports. Run these in a checkout with the art history. No branch change, raw archive merge or execution of artist code is involved.
@@ -34,7 +34,7 @@ The first command after the fetch compares the current art tip with the review p
 
 **For the artist** · Both tiers of `ultra-listening-rain-temple-doors-v2` need one metadata correction. Their root carries a text description in `extras.pivot`. The project’s Three r187 GLTFLoader treats this field on a parent as a numeric pivot and resets the first child’s offset. The geometry itself is finite. Renaming only the label in two disposable preview files restored valid bounds on both doors. Use a descriptive name such as `pivotDescription` for future exports and verify the hinges again. The art branch is unchanged.
 
-**Earlier adaptations** · The [folding chessboard](../../../v2/src/chapter/tea-layout.ts), [Ward phone](../../../v2/tools/bake-ward-phone.mjs) and [night desk](../../../v2/src/cityscape/night-desk.ts) have native interactions or measured parts. Preserve those when comparing incoming replacements. The current manifest counts only models delivered by the new compact prop loader.
+**Earlier adaptations** · The [folding chessboard](../../../src/chapter/tea-layout.ts), [Ward phone](../../../tools/bake-ward-phone.mjs) and [night desk](../../../src/cityscape/night-desk.ts) have native interactions or measured parts. Preserve those when comparing incoming replacements. The current manifest counts only models delivered by the new compact prop loader.
 
 ## First pass · 20 December 2026
 
@@ -74,7 +74,7 @@ The upgrade is easier to see from halfway up the hill. A shopkeeper has left the
 | Silverfin chalk prices | 21,061 B | Use on four shutters clear of the main sign. Keep the large bilingual trade names as the navigation layer. |
 | North Market dried seafood | 68,310 B | The open weave changes the silhouette. Limit it to four baskets, away from the pans. At 8,030 triangles this is the first piece to revisit if a lighter version appears. |
 
-Skip the matching near versions. The aisle loses the extra small detail and benefits more from different stock. All five models together transfer **187,344 bytes** in place of 2,399,888 source bytes. The near batch draws only sites within 9 m on phone or 14 m on desktop with a 1 m buffer on exit. A failed transfer keeps simple stock in every slot. Leaving the area restores the full distant batch and closes the textures. The browser checks include a deliberately blocked transfer. The [test](../../../v2/tests/render/foundry.test.ts) also moves between groups and checks release.
+Skip the matching near versions. The aisle loses the extra small detail and benefits more from different stock. All five models together transfer **187,344 bytes** in place of 2,399,888 source bytes. The near batch draws only sites within 9 m on phone or 14 m on desktop with a 1 m buffer on exit. A failed transfer keeps simple stock in every slot. Leaving the area restores the full distant batch and closes the textures. The browser checks include a deliberately blocked transfer. The [test](../../../tests/render/foundry.test.ts) also moves between groups and checks release.
 
 ## Through-Tower Station · a place to wait
 
@@ -90,7 +90,7 @@ Skip the matching near versions. The aisle loses the extra small detail and bene
 
 **Pass over** the near variants. A single transparent pane replaces the source glass so the [printed labels](photos/foundry/platform-2-after.jpg) remain visible. The first light gave the upper shelf a white hotspot. The final pool uses a lower intensity and slightly rougher glass. Keep the existing ticket windows, fare signs and pendulum display.
 
-**Cost and checks** · The cabinet fell from 901,184 to 59,786 bytes and the bench from 514,508 to 68,078. The cabinet has 7,160 triangles, the seats 8,824. Both replace small silhouettes within 11 m on phones and 17 m on desktop. The [navigation check](../../../v2/tests/ground/stack.test.ts) tests the entire passenger lane and all three turns off it in the shipping format. The cabinet blocks movement independently of the art request.
+**Cost and checks** · The cabinet fell from 901,184 to 59,786 bytes and the bench from 514,508 to 68,078. The cabinet has 7,160 triangles, the seats 8,824. Both replace small silhouettes within 11 m on phones and 17 m on desktop. The [navigation check](../../../tests/ground/stack.test.ts) tests the entire passenger lane and all three turns off it in the shipping format. The cabinet blocks movement independently of the art request.
 
 ## Covered Road · breakfast service
 
@@ -120,7 +120,7 @@ Skip the matching near versions. The aisle loses the extra small detail and bene
 
 **Keep** the existing trolley, lever, fire buckets, key bowl, barber pole and angled rail runs. The altar is a landmark with no interaction prompt. A dry bronze outlet on its own looked ornamental. The final version leaks into a flush grate with a falling highlight and an expanding ring. A cap, arc and drain remain visible if the detailed outlet cannot load. The matched long channel sections in the art pack need separate transforms before they can follow the grade here.
 
-**Cost and checks** · Four local props total 127,469 bytes after baking, from 1,363,636 source bytes. Near detail reaches 8 m on phones, 13 m on desktop and 2 m farther for the shrine. [Clearance tests](../../../v2/tests/render/landings.test.ts) unpack the shipping meshes and check drawer clearance, flat ground, the tower post and the trajectory to the grate.
+**Cost and checks** · Four local props total 127,469 bytes after baking, from 1,363,636 source bytes. Near detail reaches 8 m on phones, 13 m on desktop and 2 m farther for the shrine. [Clearance tests](../../../tests/render/landings.test.ts) unpack the shipping meshes and check drawer clearance, flat ground, the tower post and the trajectory to the grate.
 
 ## Taiping Ward · the green pharmacy blade
 
@@ -134,7 +134,7 @@ Skip the matching near versions. The aisle loses the extra small detail and bene
 
 **Keep** the occupied dental examination, the two fitted worktops and the active medicine cabinet in surgery. These three props stay behind the shop window. All four wheels stand on the raised shop floor. The window stays closed to traffic. [Blackout](photos/foundry/pharmacy-blind.jpg) and [missing art](photos/foundry/pharmacy-fallback.jpg) were both forced in phone layout. The blind closed and reopened. The registered lamp power went from 1.98 to zero and back to 1.98 in both tests.
 
-**Cost and checks** · Three downloads total 110,172 bytes. In the trolley trial, [allowing simplification across hard edges](../../../v2/tools/foundry/reduce.mjs) on ten materials brought 9,866 triangles down to 4,206. Printed material 6 stays strict. Compare the bottle label, drawer faces and wheel spokes if the artist changes the materials or their order. The [clearance test](../../../v2/tests/render/foundry.test.ts) checks the assembled models against each other and the curtain.
+**Cost and checks** · Three downloads total 110,172 bytes. In the trolley trial, [allowing simplification across hard edges](../../../tools/foundry/reduce.mjs) on ten materials brought 9,866 triangles down to 4,206. Printed material 6 stays strict. Compare the bottle label, drawer faces and wheel spokes if the artist changes the materials or their order. The [clearance test](../../../tests/render/foundry.test.ts) checks the assembled models against each other and the curtain.
 
 ## Dragon Gate Square · the bell keeper’s offerings
 
@@ -149,7 +149,7 @@ On the way to the clock shop, look for the jade dragon above a bench. Its plinth
 
 Four briefs produce five close models. The jars share a source and have separate roots. They load independently, with the orientation of each painting set for its wall. We dimmed the white glaze after the first noon comparison and restored contact below the small feet. The bench anchor is 456 mm high. With the paving and scale adjustment its seat is within 2 mm of the original collision. The dragon stays away from the shrine entrance, couplets, crossing and hanging prayers. The smaller rooftop benches keep their original outline.
 
-The five compressed files total 325,229 bytes. Each streams on approach with a local silhouette in reserve. In the fixed landscape WebGL2 phone views, Clock Yard drew 215 calls and 823k triangles, Lift Hall 143 and 312k, and the offering 127 and 335k. These counts describe individual views. See [placement](../../../v2/src/cityscape/court-furniture.ts) and [checks](../../../v2/tests/render/foundry.test.ts).
+The five compressed files total 325,229 bytes. Each streams on approach with a local silhouette in reserve. In the fixed landscape WebGL2 phone views, Clock Yard drew 215 calls and 823k triangles, Lift Hall 143 and 312k, and the offering 127 and 335k. These counts describe individual views. See [placement](../../../src/cityscape/court-furniture.ts) and [checks](../../../tests/render/foundry.test.ts).
 
 ## Covered Road · the shop in a shower
 
@@ -175,7 +175,7 @@ The [shower study](REALISM.md#the-noodle-shop-in-a-shower) compares wet and dry 
 
 The Jade Swallow is the first moving model through this loader. Preserve the `Swallow_Slow_Sweep` take, pedestal, neck pivot and blade axle. The workshop fan has attractive orange blades but lacks both tracks. The taller rooftop model reaches into the tools. The ticket book marks the pickup side of the business, away from the circuit board in the operator’s hands. We tried the pegboard below the coiled leads and lost the spanners behind the drawers. The final position takes the place of a duplicate panel above the fan. The opposite fuse box remains.
 
-The three files total 115,162 bytes. The close phone view went from 51 to 57 draws, 96,279 to 110,715 triangles. Blocking downloads kept the simpler blades, tickets, tools and solid shelf in place. The [animation](../../../v2/src/cityscape/prop-motion.ts) shares one set of buffers and an atlas for all three parts. The [rig checks](../../../v2/tests/render/foundry.test.ts) cover the 9.6 second loop, ±21° sweep, independent blade travel, axle alignment, source ranges and clear aisle.
+The three files total 115,162 bytes. The close phone view went from 51 to 57 draws, 96,279 to 110,715 triangles. Blocking downloads kept the simpler blades, tickets, tools and solid shelf in place. The [animation](../../../src/cityscape/prop-motion.ts) shares one set of buffers and an atlas for all three parts. The [rig checks](../../../tests/render/foundry.test.ts) cover the 9.6 second loop, ±21° sweep, independent blade travel, axle alignment, source ranges and clear aisle.
 
 For another articulated delivery, pin a named `loop` in the selection and use one site per moving model. This path accepts rigid parts with evenly spaced quaternion keys, translation-only bind poses at pivots, a fixed base and contiguous joint ranges. The offline baker rejects unsupported animation. Continue to use the character pipeline for skinned actors.
 
@@ -189,7 +189,7 @@ For another articulated delivery, pin a named `loop` in the selection and use on
 
 **Use** three pieces at one working bay. The condensate line needs a shelf at the level of the two feet, with its elbows behind the brass guards. The two inspection heads keep their original `Inspection_Aim` tracks. The upper light casts a warm pool on the post. Keep the lamp pair together here. Their cable and base plates barely clear the centre rail.
 
-The export for the industrial fan has a distinct impeller material in the same mesh as the housing. The bake gives that material one turn every 1.84 seconds on the measured shaft. It leaves the wire guard still. The off-centre blade tips stay inside the rim through the turn. Future versions should export the impeller as a child on that axis. The [geometry test](../../../v2/tests/render/foundry.test.ts) checks both hinges, rotation, blade radius and clear passage for every sample.
+The export for the industrial fan has a distinct impeller material in the same mesh as the housing. The bake gives that material one turn every 1.84 seconds on the measured shaft. It leaves the wire guard still. The off-centre blade tips stay inside the rim through the turn. Future versions should export the impeller as a child on that axis. The [geometry test](../../../tests/render/foundry.test.ts) checks both hinges, rotation, blade radius and clear passage for every sample.
 
 **Keep** the live Pipe Gate needle. Neither the three blank gauges from Pump Cathedral nor the three valve wheels from Three Crowns can take its place. The [bleed at the rim](REALISM.md#dragon-vein--the-pressure-line) follows the pressure the player actually changed.
 
@@ -204,17 +204,17 @@ The three downloads total 152,893 bytes, requested only near this bay. In a matc
 | ![The old slips on the mail wall](photos/foundry/print-2-before.jpg) | ![Community notices and the Nine Dragon Morning](photos/foundry/print-2-after.jpg) |
 | [Street](photos/foundry/print-3-before.jpg) · [Phone](photos/foundry/print-before-phone.jpg) | [Street](photos/foundry/print-3-after.jpg) · [Phone](photos/foundry/print-after-phone.jpg) · [Mail wall](photos/foundry/print-2-after-phone.jpg) |
 
-**Use** eight individual sheets from Wall Stories. The first three go with the tailor and the roof above. The other shutter advertises food and markets. The newspaper goes beside the residents’ board. In the first test the missing-person sign obscured it, and the simple paper showed through the curl. The [revised positions](../../../v2/src/look/street-notices.ts) keep all eight clear of the signs and their own backings.
+**Use** eight individual sheets from Wall Stories. The first three go with the tailor and the roof above. The other shutter advertises food and markets. The newspaper goes beside the residents’ board. In the first test the missing-person sign obscured it, and the simple paper showed through the curl. The [revised positions](../../../src/look/street-notices.ts) keep all eight clear of the signs and their own backings.
 
 Each file keeps its printed artwork, tacks and uneven surface. Six get a rolled lower corner with the ink following the arc. The masks clip less than 0.3% of each source print. We keep those edge nicks as dark ink on opaque stock. Check the lettering at shoulder height before accepting another finish. Tiny type should stay out of the quest instructions.
 
 **Keep** the purchase menu and property clues in the game. The price list and dated claim ticket from the same pack could promise interactions the wall cannot provide. The separate six-flyer sheet has a much larger cutout mask, with scheduled events and services. It needs a matching venue.
 
-Together the eight files cost 115,665 bytes. Each close sheet uses 180 triangles. Requests start within 7.5 m in the phone layout and 10.4 m on desktop, after the opening. At a distance the original street draw supplies the coloured backing and header. The [clearance test](../../../v2/tests/render/foundry.test.ts) uses the decoded vertices, scale and measured depth of each curl.
+Together the eight files cost 115,665 bytes. Each close sheet uses 180 triangles. Requests start within 7.5 m in the phone layout and 10.4 m on desktop, after the opening. At a distance the original street draw supplies the coloured backing and header. The [clearance test](../../../tests/render/foundry.test.ts) uses the decoded vertices, scale and measured depth of each curl.
 
 ## Updating an accepted prop
 
 1. Fetch `origin/art` and record its full commit. Compare the new asset, its variants, its placement contract and our previous reason for keeping or declining it.
-2. In [selection.json](../../../v2/tools/foundry/selection.json) pin the exact target, member path and SHA-256 of the embedded GLB. The [baker](../../../v2/tools/foundry/bake.py) reads that member without executing pack code. It bakes the active node transforms, smooth normals, paint, roughness, metal response and lettering. The runtime uses the original surface normals and a shared material per prop. It omits tangent-space normal maps.
-3. Install the locked Node dependencies with `pnpm install --frozen-lockfile`. The optional `retain` setting runs [meshoptimizer](../../../v2/tools/foundry/reduce.mjs) offline. Its value is a target fraction within material and shape error limits. Inspect the outcome next to the full version. Run the documented bake command, then repeat with `--check`. Update the [decision list](../../../v2/tools/foundry/decisions.json) and regenerate with `python3 v2/tools/foundry/review.py --write`. Advance its review pin only after addressing differences from the previous comparison. Keep the source pin and the resulting small binary together. Pages needs neither Python nor an art checkout. Never add raw source archives to the game build.
+2. In [selection.json](../../../tools/foundry/selection.json) pin the exact target, member path and SHA-256 of the embedded GLB. The [baker](../../../tools/foundry/bake.py) reads that member without executing pack code. It bakes the active node transforms, smooth normals, paint, roughness, metal response and lettering. The runtime uses the original surface normals and a shared material per prop. It omits tangent-space normal maps.
+3. Install the locked Node dependencies with `pnpm install --frozen-lockfile`. The optional `retain` setting runs [meshoptimizer](../../../tools/foundry/reduce.mjs) offline. Its value is a target fraction within material and shape error limits. Inspect the outcome next to the full version. Run the documented bake command, then repeat with `--check`. Update the [decision list](../../../tools/foundry/decisions.json) and regenerate with `python3 tools/foundry/review.py --write`. Advance its review pin only after addressing differences from the previous comparison. Keep the source pin and the resulting small binary together. Pages needs neither Python nor an art checkout. Never add raw source archives to the game build.
 4. Revisit the same camera and normal approach path. Check both backends, failure fallback, repeated entry, collision clearance, and whether a clue or interaction is obscured. Record the cost and the rejected alternative here.

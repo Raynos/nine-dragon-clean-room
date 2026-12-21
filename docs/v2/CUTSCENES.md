@@ -127,7 +127,7 @@ Place and cast of 3 need the lead's nod against `DISTRICTS.md`.
 ## 7. Build order, who builds what, and the score sheet
 
 1. Face rig (in the hero viewer) and mouth tracks baked from each
-   line's words (`v2/tools/voice`). Both exist.
+   line's words (`tools/voice`). Both exist.
 2. The proof scene on the hero stage, phone and desktop. It plays;
    it is being looped.
 3. Scene player in the game. 4. Scenes 2 to 4. 5. Camera capture, if

@@ -1,54 +1,29 @@
 # Nine Dragon City
 
-[Play Dead Drop · Levels 1–6](https://raynos.github.io/nine-dragon-clean-room/play/) · [Walk the districts](https://raynos.github.io/nine-dragon-clean-room/) · [Build progress and test results](docs/v2/astra/BUILD.md)
+[Play Dead Drop](https://raynos.github.io/nine-dragon-clean-room/play/) · [Field guide](https://raynos.github.io/nine-dragon-clean-room/) · [Playtest journal](https://nine-dragon-field-notes.raynos.chatgpt.site/)
 
-[Compare 24 pairs of progress photos](https://nine-dragon-field-notes.raynos.chatgpt.site/#changes) · [Try Seven’s table](https://nine-dragon-field-notes.raynos.chatgpt.site/#sevens-table) · [Keep playtest notes](https://nine-dragon-field-notes.raynos.chatgpt.site/#notes)
+**[Start here for the current plan and status](project/README.md)** · [Next session](NEXT.md) · [Documentation index](docs/README.md)
 
-> **Current V2 plans** · [City Megabuild](docs/v2/astra/CITY-MEGABUILD.md) · [Levels 1–6](docs/v2/astra/LEVELS-1-6.md) · [Graphics Maxx](docs/v2/astra/GRAPHICS-MAXX.md)
->
-> Original V1 brief below.
+Nine Dragon City is a single-player action RPG about a courier in a vertical city. The current game is **Dead Drop, levels 1–6**. The priority after the December playtest is making its six districts work as one believable city.
 
-Make an absolutely amazing single-player game that feels like an MMO
-zone and plays like a AAA PS5 MMORPG. `ZONE-DESCRIPTION.md` describes
-the zone; read all of it before you start.
+| I want to find | Open |
+|---|---|
+| V2 master plan | [City Megabuild](docs/v2/astra/CITY-MEGABUILD.md) |
+| The playable chapter | [Levels 1–6](docs/v2/astra/LEVELS-1-6.md) · [Build evidence](docs/v2/astra/BUILD.md) |
+| The art direction | [Graphics Maxx](docs/v2/astra/GRAPHICS-MAXX.md) · [Tokyo comparison and original clip](docs/v2/astra/REALISM.md#what-the-comparison-actually-shows) |
+| The original brief | [Zone description](ZONE-DESCRIPTION.md) · [Glossary](GLOSSARY.md) |
+| Older work | [Archive and V1 recovery](project/archive/README.md) |
 
-## The bar
+## Run the game
 
-- **Look:** polished like a shipped PS5 game, with a big wow from the
-  very first frame, never like AI concept art. The art direction is
-  yours to set, inside the vibe the description's Look section gives.
-- **World:** alive and dense, with something worth finding around
-  every corner. Never empty, grey or placeholder.
-- **Feel:** every swing, shot, jump, ride and kill is juicy, with real
-  weight, impact and feedback.
-- **Camera:** third-person action. With a ranged weapon in hand the
-  game goes first person, like PUBG Mobile. Holstering returns to
-  third person, and melee is always third person. Every switch is
-  smooth and deliberate, and first-person aiming with a thumb on a
-  portrait phone feels as good as a mouse.
+Use Node 24 and pnpm 10. Install with `pnpm install --frozen-lockfile`, run `pnpm dev`, then open [localhost on port 47329](http://localhost:47329/).
 
-## Platforms
+| Command | Result |
+|---|---|
+| `pnpm typecheck` | Check the game and tests |
+| `pnpm test` | Run the game simulations and regression tests |
+| `pnpm build` | Produce the game in `dist/` |
+| `pnpm preview` | Serve the production game locally |
+| `pnpm site` | Build the public guide, game under `play/` and graphics study under `look/` in `dist-site/` |
 
-- **Phone first:** it plays great and looks stunning on a phone held
-  in portrait, with touch controls. The test phone is an iPhone 17
-  Pro.
-- **Phone HUD:** a portrait layout and a landscape layout, each
-  fine-tuned for iOS Safari. Landscape takes its lead from Genshin
-  Impact, with Where Winds Meet on iOS and Honkai Impact 3rd as the
-  other references.
-- **Desktop:** a full HUD and UI built for desktop, like modern MMOs
-  such as Guild Wars 2, Black Desert Online and Crimson Desert.
-
-## How to build
-
-- TypeScript, three.js and Rapier. Single-player; no server.
-- Build it slice by slice. After each slice, play it yourself on a
-  phone-sized screen, judge it harshly against a shipped PS5 game, and
-  fix what falls short before you start the next slice.
-- Delegate non-visual work to Opus subagents to save cost.
-- Commit early and often.
-- Close every browser after each look, and reuse one browser session.
-
-Done when you can play it on a phone from level 1 to beating the main
-quest's final boss, and it looks and feels like a AAA game the whole
-way.
+The game starts at [src/main.ts](src/main.ts). Tests live in [tests/](tests/), build and review tools in [tools/](tools/), recorded dialogue in [voices/](voices/) and the guide in [site/](site/). The [deployment workflow](.github/workflows/pages.yml) builds the same game. Local save names still include `v2` so existing players can continue.

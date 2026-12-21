@@ -1,22 +1,32 @@
 // Unified input: keyboard + mouse (pointer lock), touch (fed by the HUD), gamepad.
 // Game code reads `move`, consumes look deltas and asks about actions.
 
-export type Action =
-  | 'jump' | 'dodge' | 'sprint' | 'attack' | 'heavy' | 'fire' | 'aim' | 'reload' | 'grapple' | 'interact'
-  | 'holster' | 'nextMelee' | 'nextRanged' | 'skill' | 'heal' | 'map' | 'menu' | 'bag' | 'quests';
+import { USUAL, type Deed, type Keys } from './keys';
 
-const KEYMAP: Record<string, Action> = {
-  Space: 'jump', ShiftLeft: 'dodge', ShiftRight: 'dodge', KeyQ: 'grapple', KeyE: 'interact', KeyF: 'holster',
-  KeyR: 'reload', KeyX: 'skill', KeyH: 'heal', KeyM: 'map', Tab: 'map', Escape: 'menu', KeyB: 'bag', KeyI: 'bag', KeyJ: 'quests', KeyL: 'quests',
-  Digit1: 'nextMelee', Digit2: 'nextRanged', KeyC: 'heavy',
+export type Action =
+  | 'jump' | 'dodge' | 'parry' | 'sprint' | 'attack' | 'heavy' | 'fire' | 'aim' | 'reload' | 'grapple' | 'interact'
+  | 'holster' | 'nextMelee' | 'nextRanged' | 'rise' | 'reversal' | 'sweep' | 'ultimate' | 'skill' | 'heal' | 'map' | 'menu' | 'bag' | 'quests';
+
+/** what each deed of the keys is to the game; the four ways to walk are read as they are held */
+const DOES: Partial<Record<Deed, Action>> = { jump: 'jump', dodge: 'dodge', parry: 'parry', attack: 'attack', aim: 'aim', grapple: 'grapple', interact: 'interact', holster: 'holster', nextMelee: 'nextMelee',
+  nextRanged: 'nextRanged', reload: 'reload', rise: 'rise', reversal: 'reversal', sweep: 'sweep', ultimate: 'ultimate',
 };
+const PAD_SKILLS: readonly Action[] = ['rise', 'reversal', 'sweep', 'ultimate'];
+const PAD_BUTTONS: readonly [number, Action][] = [[0, 'jump'], [1, 'dodge'], [2, 'attack'], [3, 'heavy'], [4, 'grapple'], [5, 'holster'], [6, 'parry'], [7, 'fire'], [8, 'map'], [9, 'menu'], [12, 'heal'], [13, 'interact'], [14, 'nextMelee'], [15, 'nextRanged']];
+
+/** How far a drag of (dx, dy) CSS pixels turns the camera (rad): slow drags are precise, fast flicks turn far. */
+export function touchTurn(dx: number, dy: number, sens: number): { x: number; y: number } {
+  const k = sens * (0.75 + Math.min(1.1, Math.hypot(dx, dy) * 0.035));
+  return { x: dx * k, y: dy * k };
+}
 
 export class Input {
   move = { x: 0, y: 0 };
   /** raw look delta in "pixels" accumulated since last consumeLook() */
   private lookX = 0;
   private lookY = 0;
-  private held = new Map<Action, boolean>();
+  private owners = new Map<string, Action>();
+  private held = new Set<Action>();
   private pressedAt = new Map<Action, number>();
   private releasedAt = new Map<Action, number>();
   private downAt = new Map<Action, number>();
@@ -26,50 +36,88 @@ export class Input {
   pointerLocked = false;
   /** last device used: decides which HUD to show prompts for */
   device: 'touch' | 'desktop' | 'gamepad' = 'desktop';
-  /** when true (a menu is open) gameplay actions are swallowed */
-  blocked = false;
+  private paused = false;
+  /** When a menu takes control, held presses and buffered look belong to the previous view. */
+  get blocked(): boolean { return this.paused; }
+  set blocked(on: boolean) {
+    if (on && !this.paused) this.letGo();
+    this.paused = on;
+  }
   /** true while a ranged weapon is drawn: LMB = fire, RMB = aim */
   rangedMode = false;
   mouseSens = 0.0023;
   touchSens = 0.0052;
   invertY = false;
+  /** which key does what; `setKeys` changes it */
+  private bound: Keys = USUAL;
+  private byKey = new Map<string, Action>();
   onAnyInput?: () => void;
+  onLetGo?: () => void;
+
+  setKeys(keys: Keys): void {
+    this.letGo();
+    this.bound = { ...keys };
+    this.byKey = new Map(Object.entries(DOES).map(([d, a]) => [keys[d as Deed], a]));
+    // (either Shift, as long as the other has no work of its own)
+    const shift = keys.dodge.startsWith('Shift') && (keys.dodge === 'ShiftLeft' ? 'ShiftRight' : 'ShiftLeft');
+    if (shift && !Object.values(keys).includes(shift)) this.byKey.set(shift, 'dodge');
+  }
+  /** a blade's press is a bow's when that is in the hand */
+  private inHand(a: Action): Action { return this.rangedMode ? (a === 'attack' ? 'fire' : a) : a === 'aim' ? 'heavy' : a; }
+  /** everything held is let go, and what was pressed is forgotten: a menu comes or goes */
+  letGo(): void {
+    this.keys.clear();
+    this.owners.clear();
+    this.held.clear();
+    this.pressedAt.clear();
+    this.releasedAt.clear();
+    this.downAt.clear();
+    this.setTouchMove(0, 0, false);
+    this.lookX = this.lookY = this.move.x = this.move.y = 0;
+    this.onLetGo?.();
+  }
+
+  /** the mouse looks again, if the browser lets it so soon; else from the first click */
+  lock(): void { try { void (this.el.requestPointerLock?.() as unknown as Promise<void> | undefined)?.catch?.(() => {}); } catch { /* then so */ } }
 
   constructor(private el: HTMLElement) {
+    this.setKeys(USUAL);
     window.addEventListener('keydown', (e) => {
       if (e.repeat) return;
       this.device = 'desktop';
-      this.keys.add(e.code);
-      const a = KEYMAP[e.code];
-      if (a) {
-        this.set(a, true);
-        if (e.code === 'Tab' || e.code === 'Space') e.preventDefault();
+      const a = this.byKey.get(e.code);
+      if (!this.blocked) {
+        this.keys.add(e.code);
+        if (a) this.press(`key:${e.code}`, this.inHand(a));
       }
+      // (in a menu they are the page's own: the next button, and press it)
+      if (!this.blocked && (a || e.code === 'Tab' || e.code === 'Space') && !e.metaKey) e.preventDefault();
       this.onAnyInput?.();
     });
     window.addEventListener('keyup', (e) => {
       this.keys.delete(e.code);
-      const a = KEYMAP[e.code];
-      if (a) this.set(a, false);
+      this.release(`key:${e.code}`);
     });
-    window.addEventListener('blur', () => {
-      this.keys.clear();
-      for (const a of [...this.held.keys()]) this.set(a, false);
-    });
+    window.addEventListener('blur', () => this.letGo());
+    window.addEventListener('pagehide', () => this.letGo());
+    document.addEventListener('visibilitychange', () => { if (document.hidden) this.letGo(); });
     el.addEventListener('mousedown', (e) => {
       if ((e as any).sourceCapabilities?.firesTouchEvents) return;
       this.device = 'desktop';
       this.onAnyInput?.();
-      if (!this.pointerLocked && !this.blocked) {
-        el.requestPointerLock?.();
-        return;
+      if (this.blocked) return;
+      if (!this.pointerLocked) {
+        this.lock();
+        // A left click claiming the pointer is a focus click. A right click is an explicit sights/strike command.
+        if (e.button !== 2) return;
       }
-      if (e.button === 0) this.set(this.rangedMode ? 'fire' : 'attack', true);
-      if (e.button === 2) this.set(this.rangedMode ? 'aim' : 'heavy', true);
+      const action = this.inHand(e.button === 0 ? 'attack' : e.button === 2 ? 'aim' : 'parry');
+      if (e.button === 0 || e.button === 2 || e.button === 3 || e.button === 4) this.press(`mouse:${e.button}`, action);
+      if (e.button === 3 || e.button === 4) e.preventDefault();
     });
     window.addEventListener('mouseup', (e) => {
-      if (e.button === 0) { this.set('fire', false); this.set('attack', false); }
-      if (e.button === 2) { this.set('aim', false); this.set('heavy', false); }
+      this.release(`mouse:${e.button}`);
+      if (e.button === 3 || e.button === 4) e.preventDefault();
     });
     el.addEventListener('contextmenu', (e) => e.preventDefault());
     window.addEventListener('mousemove', (e) => {
@@ -78,6 +126,10 @@ export class Input {
       this.lookY += e.movementY * this.mouseSens;
     });
     document.addEventListener('pointerlockchange', () => {
+      if (this.pointerLocked && document.pointerLockElement !== el) {
+        for (const owner of this.owners.keys()) if (owner.startsWith('mouse:')) this.release(owner, true);
+        this.lookX = this.lookY = 0;
+      }
       this.pointerLocked = document.pointerLockElement === el;
     });
     window.addEventListener('wheel', (e) => {
@@ -94,11 +146,9 @@ export class Input {
   }
   /** dx, dy in CSS pixels */
   addTouchLook(dx: number, dy: number) {
-    // gentle acceleration: slow drags are precise, fast flicks turn far
-    const sp = Math.hypot(dx, dy);
-    const k = this.touchSens * (0.75 + Math.min(1.1, sp * 0.035));
-    this.lookX += dx * k;
-    this.lookY += dy * k;
+    const t = touchTurn(dx, dy, this.touchSens);
+    this.lookX += t.x;
+    this.lookY += t.y;
     this.device = 'touch';
   }
   addLookRadians(dx: number, dy: number) {
@@ -106,13 +156,26 @@ export class Input {
     this.lookY += dy;
   }
   set(a: Action, down: boolean) {
-    const was = this.held.get(a) ?? false;
-    if (down && !was) {
+    const owner = `virtual:${a}`;
+    if (!down) this.release(owner); else if (!this.blocked) this.press(owner, a);
+  }
+  cancel(a: Action): void { this.release(`virtual:${a}`, true); }
+  private press(owner: string, a: Action): void {
+    if (this.owners.has(owner)) return;
+    if (!this.held.has(a)) {
       this.pressedAt.set(a, this.now);
       this.downAt.set(a, this.now);
+      this.held.add(a);
     }
-    if (!down && was) this.releasedAt.set(a, this.now);
-    this.held.set(a, down);
+    this.owners.set(owner, a);
+  }
+  private release(owner: string, cancel = false): void {
+    const a = this.owners.get(owner);
+    if (!a) return;
+    this.owners.delete(owner);
+    for (const held of this.owners.values()) if (held === a) return;
+    this.held.delete(a);
+    if (cancel) this.pressedAt.delete(a); else this.releasedAt.set(a, this.now);
   }
   tap(a: Action) {
     this.set(a, true);
@@ -121,7 +184,7 @@ export class Input {
 
   // ---- read by the game
   isHeld(a: Action): boolean {
-    return !this.blocked && (this.held.get(a) ?? false);
+    return !this.blocked && this.held.has(a);
   }
   /** seconds the action has been held, 0 if not held */
   heldFor(a: Action): number {
@@ -159,34 +222,46 @@ export class Input {
   update(time: number) {
     this.now = time;
     let x = 0, y = 0;
-    if (this.keys.has('KeyW') || this.keys.has('ArrowUp')) y += 1;
-    if (this.keys.has('KeyS') || this.keys.has('ArrowDown')) y -= 1;
-    if (this.keys.has('KeyD') || this.keys.has('ArrowRight')) x += 1;
-    if (this.keys.has('KeyA') || this.keys.has('ArrowLeft')) x -= 1;
+    const b = this.bound;
+    if (this.keys.has(b.forward) || this.keys.has('ArrowUp')) y += 1;
+    if (this.keys.has(b.back) || this.keys.has('ArrowDown')) y -= 1;
+    if (this.keys.has(b.right) || this.keys.has('ArrowRight')) x += 1;
+    if (this.keys.has(b.left) || this.keys.has('ArrowLeft')) x -= 1;
     const l = Math.hypot(x, y);
     if (l > 1) { x /= l; y /= l; }
     if (this.touchMove.active) { x = this.touchMove.x; y = this.touchMove.y; }
-    // gamepad
-    const pads = navigator.getGamepads?.() ?? [];
-    for (const p of pads) {
-      if (!p) continue;
+    const p = navigator.getGamepads?.().find((pad) => pad?.connected);
+    const pad = p?.index ?? null;
+    if (pad !== this.pad) {
+      for (const bi of this.padHeld) this.release(`pad:${bi}`, true);
+      this.padHeld.clear();
+      this.pad = pad;
+    }
+    if (p) {
       const ax = p.axes[0] ?? 0, ay = p.axes[1] ?? 0;
-      if (Math.hypot(ax, ay) > 0.18) { x = ax; y = -ay; this.device = 'gamepad'; }
       const rx = p.axes[2] ?? 0, ry = p.axes[3] ?? 0;
-      if (Math.hypot(rx, ry) > 0.14) { this.lookX += rx * 0.045; this.lookY += ry * 0.035; }
-      const map: [number, Action][] = [[0, 'jump'], [1, 'dodge'], [2, 'attack'], [3, 'heavy'], [4, 'grapple'], [5, 'holster'], [6, 'aim'], [7, 'fire'], [9, 'menu'], [8, 'map'], [12, 'heal'], [13, 'interact'], [14, 'nextMelee'], [15, 'nextRanged']];
-      for (const [bi, a] of map) {
-        const d = !!p.buttons[bi]?.pressed;
-        if (d !== (this.padHeld.get(bi) ?? false)) {
-          this.padHeld.set(bi, d);
-          this.set(a === 'attack' && this.rangedMode ? 'fire' : a, d);
-        }
+      if (!this.blocked && !document.hidden) {
+        if (Math.hypot(ax, ay) > 0.18) { x = ax; y = -ay; this.device = 'gamepad'; }
+        if (Math.hypot(rx, ry) > 0.14) { this.lookX += rx * 0.045; this.lookY += ry * 0.035; this.device = 'gamepad'; }
       }
-      break;
+      for (const [bi, a] of PAD_BUTTONS) {
+        const d = !!p.buttons[bi]?.pressed;
+        const was = this.padHeld.has(bi);
+        // Hold the left stick button and tap a face button for a technique.
+        // Keep the binding from press to release, even across a weapon change.
+        if (d && !was) {
+          this.padHeld.add(bi);
+          if (this.blocked || document.hidden) continue;
+          const action = bi < 4 && p.buttons[10]?.pressed ? PAD_SKILLS[bi] : bi === 6 && this.rangedMode ? 'aim' : this.inHand(a);
+          this.device = 'gamepad';
+          this.press(`pad:${bi}`, action);
+        } else if (!d && was) { this.padHeld.delete(bi); this.release(`pad:${bi}`); }
+      }
     }
     this.move.x = this.blocked ? 0 : x;
     this.move.y = this.blocked ? 0 : y;
     // sprint: shift held while moving (dodge fires on tap, see player)
   }
-  private padHeld = new Map<number, boolean>();
+  private pad: number | null = null;
+  private padHeld = new Set<number>();
 }

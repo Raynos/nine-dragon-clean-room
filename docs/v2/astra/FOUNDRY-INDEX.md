@@ -1,6 +1,6 @@
 # Foundry review by location
 
-[Art f6e52449](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/) · [Visual comparisons](FOUNDRY.md) · [All targets](FOUNDRY-TARGETS.csv) · [All packs](FOUNDRY-PACKS.csv) · [Exact selections](../../../v2/tools/foundry/selection.json)
+[Art f6e52449](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/) · [Visual comparisons](FOUNDRY.md) · [All targets](FOUNDRY-TARGETS.csv) · [All packs](FOUNDRY-PACKS.csv) · [Exact selections](../../../tools/foundry/selection.json)
 
 ## What the handoff contains
 
@@ -172,4 +172,4 @@ The 41 selected models cover 40 briefs, including 17 district signatures and 23 
 | [Public notice board](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-ward-notes-lunch-counter) | Keep | The case projects into the clear lane near the shutter and duplicates the same ads. Let the existing walls do this job. |
 | [Station debris pack](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-fallow-signal) | Keep | The abandoned pile would put broken brick and timber across a busy flight. Use small grit only behind the post. |
 
-Update the [decision list](../../../v2/tools/foundry/decisions.json) and regenerate with `python3 v2/tools/foundry/review.py --write`. Run without arguments after fetching art to compare new versions and show previous choices. Use `--counts --from-ref <earlier-pin> --ref <later-pin>` to compare deliveries.
+Update the [decision list](../../../tools/foundry/decisions.json) and regenerate with `python3 tools/foundry/review.py --write`. Run without arguments after fetching art to compare new versions and show previous choices. Use `--counts --from-ref <earlier-pin> --ref <later-pin>` to compare deliveries.

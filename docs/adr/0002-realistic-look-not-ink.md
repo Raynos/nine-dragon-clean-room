@@ -6,7 +6,7 @@ changed it on 2026-12-18 to AAA realism at the rendering bar of Cyberpunk
 2077, with a real day and night in the Heights and permanent neon night below
 the cloud lid. Wet neon, Chinese signs, cinnabar and gold, and Ghost in the
 Shell's Hong Kong carry over; the ink edges, washes and painted look do not.
-The room's graphics bible notes (`docs/REMASTER.md`) were written for the ink
+The room's [graphics bible notes](../../project/archive/v1/REMASTER.md) were written for the ink
 look and must be reread against this before any look work.
 
 ## Consequences

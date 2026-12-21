@@ -1,8 +1,8 @@
 {
   "name": "Nine Dragon City: the plan of the whole cube",
   "date": "2026-12-18",
-  "readme": "Doc: docs/v2/CITY-PLAN.md. Check: node docs/v2/city-plan.check.mjs (--light prints the light table; --write refills the computed fields). In the engine: v2/src/places/massing.ts.",
-  "axes": "Metres. x runs west to east (-250 to 250), z runs north to south (-250 to 250, so north is -z), y is height (0 to 500). The same axes as v2/src/city. A box is min [x, y, z] and size [dx, dy, dz]. A bearing is degrees clockwise from north.",
+  "readme": "Doc: project/archive/v2/CITY-PLAN.md. Check: node docs/v2/city-plan.check.mjs (--light prints the light table; --write refills the computed fields). In the engine: src/places/massing.ts.",
+  "axes": "Metres. x runs west to east (-250 to 250), z runs north to south (-250 to 250, so north is -z), y is height (0 to 500). The same axes as src/city. A box is min [x, y, z] and size [dx, dy, dz]. A bearing is degrees clockwise from north.",
   "computed": "Filled by the check script, never by hand: link len, secs, secsBack (from the kind and the path, unless time gives both by hand), arrive, arriveBack; sight bearing, compass, elev, dist; fabric.blocks; district above, below, beside, lit, sky.",
   "rules": {
     "cube": 500,
@@ -249,7 +249,7 @@
       "landmark": { "name": "red lanterns down the whole stair", "at": [-40, 240, 195] },
       "idea": "One straight stair street, eighteen flights, from the sun at the top to the steam at the bottom.",
       "do": "Race the Visors down it. A shop on every landing: cobbler, barber, herbalist.",
-      "shape": "One stair 14 m wide, dead straight, from the train's platform at 265 m to the Head at 249 m and the Water Gate at 211 m, down the east edge of Sun Bay: houses on your right going down, the goods funicular and the whole sunny bay on your left. Three landings, one thing on each. Red hook poles pull you back up. As built in v2/src/places/eighteen-steps.",
+      "shape": "One stair 14 m wide, dead straight, from the train's platform at 265 m to the Head at 249 m and the Water Gate at 211 m, down the east edge of Sun Bay: houses on your right going down, the goods funicular and the whole sunny bay on your left. Three landings, one thing on each. Red hook poles pull you back up. As built in src/places/eighteen-steps.",
       "zones": ["Station", "Head", "Barber's Landing", "Long Landing", "Cobbler's Landing", "Bridge House", "Foot"],
       "above": ["dragon-gate-square"],
       "below": ["taiping-ward"],
@@ -279,7 +279,7 @@
       "landmark": { "name": "Mr. Ho's red awning, the red bowl hung over it, and the giant tooth on the dentists' wall", "at": [-74, 211, 65] },
       "idea": "Everyone lives round Mr. Ho's pot.",
       "do": "Eat for a buff, follow the chalk numbers, clear the noodle court, get a tooth fixed.",
-      "shape": "One open court at 194 m with the pot in the middle. One wide stair down to it from the Water Gate at 211 m, one straight street out of it to the pipes at 187 m; the Light Shaft is to look down only. As built in v2/src/places/taiping-ward.",
+      "shape": "One open court at 194 m with the pot in the middle. One wide stair down to it from the Water Gate at 211 m, one straight street out of it to the pipes at 187 m; the Light Shaft is to look down only. As built in src/places/taiping-ward.",
       "zones": ["Water Gate", "Gate Stair", "Noodle Court", "Wash-house", "Kitchen Row", "Light Shaft", "Chalk Street"],
       "above": ["eighteen-steps", "dragon-gate-square", "west-market"],
       "below": ["temple-street"],
@@ -2078,7 +2078,7 @@
     {
       "step": 2,
       "what": "Massing of all 18",
-      "say": "Every District, tower, cut and link as plain blocks in its true place, straight from this file: v2/src/places/massing.ts. A hand-built District switches its own blocks off."
+      "say": "Every District, tower, cut and link as plain blocks in its true place, straight from this file: src/places/massing.ts. A hand-built District switches its own blocks off."
     },
     { "step": 3, "what": "Taiping Ward, then Eighteen Steps and Dragon Vein", "say": "The loop of CITY-DESIGN.md, one District at a time, its neighbours as grey bodies round it." },
     { "step": 4, "what": "Dragon Gate Square, West Market, Through-Tower Station", "say": "The cross of four roads, and the monorail loop. The first slice is whole." },

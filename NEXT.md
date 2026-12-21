@@ -1,87 +1,94 @@
-# What's next
+# Next session · Nine Dragon City
 
-> **Current V2 plans** · [City Megabuild](docs/v2/astra/CITY-MEGABUILD.md) · [Levels 1–6](docs/v2/astra/LEVELS-1-6.md) · [Graphics Maxx](docs/v2/astra/GRAPHICS-MAXX.md)
->
-> V1 tasks follow.
+21 December 2026 UTC · [Project status](project/README.md) · [Docs index](docs/README.md) · [Play](https://raynos.github.io/nine-dragon-clean-room/play/) · [Field notes](https://nine-dragon-field-notes.raynos.chatgpt.site/)
 
-**This page is about the first game, V1. For V2 use the current plans above.**
+**The biggest problem from the playtest is the city as a whole.** Keep the pockets of life that already work. A walk through an alley feels convincing in isolation. Looking across the next three streets, down from a train or up from below the steps gives away how they were put together. The goal is a Chongqing-like hill city where the high street on one side of a block is a roof on the other side. The player should be able to reason about how the street reaches the next district just by looking.
 
+## Read in this order
 
-Written 2026-11-30. The game is built and plays from level 1 to the final boss
-in a phone-sized desktop browser. It has never been run on a real phone, so the
-README's finish line ("play it on a phone ... AAA the whole way") is not met
-yet. This list is in priority order.
+1. [City Megabuild](docs/v2/astra/CITY-MEGABUILD.md) is the current V2 master plan. It sits under the original [zone brief](ZONE-DESCRIPTION.md). The document named MASTER-PLAN in [the archive](project/archive/README.md) preserves older district research.
+2. [Levels 1–6](docs/v2/astra/LEVELS-1-6.md) defines the scope of Dead Drop. Stay with the current six districts until the player accepts the slice. Leave levels 7–20 in planning.
+3. [Graphics Maxx](docs/v2/astra/GRAPHICS-MAXX.md) is the rendering plan. The [Tokyo art study](docs/v2/astra/REALISM.md#what-the-comparison-actually-shows) links [the original tweet](https://x.com/semichenkko/status/2134451442706497834). Motion, believable scale and what the light touches matter as much as a still.
+4. [Build evidence](docs/v2/astra/BUILD.md) describes what the previous build did. [Review matrix](docs/v2/astra/REVIEW-MATRIX.md) lists checks. The player has since seen missing structure, a long fall, broken weapon poses and flat lighting. Keep these issues open until visually checked in the game.
+5. [Project status](project/README.md) links the remaining subplans and [structure audit](project/STRUCTURE-AUDIT.md). The [V1 task list](project/archive/v1/NEXT.md) belongs to the earlier game.
 
-## 1. Play it on the iPhone 17 Pro
+## Getting a trustworthy build
 
-Nothing below has been measured on a device. Start the server with `pnpm dev`
-(port 47319) and open the Network URL it prints in iOS Safari.
+There is one active game. Use Node 24, pnpm 10 and the repository root. The entry is [src/main.ts](src/main.ts). The live world is the stack in [src/ground/stack.ts](src/ground/stack.ts). Several older geometry experiments and standalone viewers remain as development tools. Check which entry point produces a screenshot before changing code.
 
-Play the first ten minutes in portrait, then rotate to landscape, and note:
+~~~sh
+pnpm install --frozen-lockfile
+pnpm dev
+~~~
 
-- Frame rate standing in Nine Dragon Square, in a fight, and in a downpour.
-  Scenes run 0.85-1.7 M triangles per frame.
-- The hitch when a new level streams in (stairs, lift, cable car, Dragon Line).
-- Whether Safari reloads or kills the tab. Steady-state memory is about 560 MB
-  CPU-side plus GPU with three levels loaded.
-- Touch feel: move stick, camera drag, first-person aim with the crossbow,
-  the jump / dodge / grapple cluster, and the umbrella (hold jump to open,
-  tap jump to fold).
-- Safe areas: nothing under the Dynamic Island or the home indicator, in both
-  orientations.
-- Audio: does it start on the first tap, and does anything sound wrong. It has
-  never been listened to.
-- Backgrounding: switch apps mid-fight and come back. The game should have
-  saved, gone quiet, and resumed. This path has not been exercised at all.
+Open [the dev server](http://localhost:47329/). To review the production layout, run `pnpm site` and serve `dist-site` as static files. The guide lives at the root, the game at `play/`, and the graphics study at `look/`. Keep the same browser origin when testing a saved game. `nine-dragon.v2.dead-drop` and `nine-dragon.v2.settings` are intentional persistent keys. Use isolated profiles for seeded runs. Keep the player's own save intact.
 
-## 2. One continuous hand-played run
+~~~sh
+pnpm typecheck
+pnpm test tests/ground/stack.test.ts tests/stack-camera.test.ts tests/stack-skyline.test.ts tests/stack-rail-art.test.ts --maxWorkers 2
+pnpm test tests/chapter/connections.test.ts tests/chapter/carriage.test.ts tests/chapter/recovery.test.ts tests/hero/arsenal.test.ts --maxWorkers 2
+pnpm test --maxWorkers 2 --hookTimeout 50000
+pnpm build
+pnpm site
+~~~
 
-The autopilot (`?bot`) finishes all 22 main quests, but it warps between
-objectives and simulates the grapple, glide, freefall and rooftop steps. Those
-moves and all eight stair flights were tested separately with real key input.
-Nobody has walked the whole main quest in one sitting. Do that once, on the
-phone, and write down every place the route to the next objective is unclear.
+The Vite plugins generate the route map, portrait heads and dialogue envelopes. After a geometry edit, verify that [the ground cache key](tools/ground.ts) includes every file contributing to the shape. Test a clean production build before assuming a local pass matches CI. The [Pages workflow](.github/workflows/pages.yml) deploys main. Confirm the guide displays the intended revision and the game opens under the deployed base path.
 
-## 3. Known loose ends
+## Immediate city work
 
-- Side quests and bounties have not been rerun since the Coil Warden spawn
-  share was doubled. Run `__bot.start({sides: true})` and expect zero
-  fallbacks.
-- The bounty board ignores taps while the ending card is still up. Harmless,
-  but confirm it works after "Walk the Stack".
-- Rat Alley has no grapple point in sight from inside the alley. Other places
-  sampled had 11-22. Add one or two anchors on the alley's fire escapes.
-- The near-camera fade leaves a few speckles at the bottom of the frame where
-  an enemy's legs sit in the fade band.
-- A stair climb is 54 m per level and takes about 22 seconds. Decide whether
-  that is the right pace or whether stairs need a sprint boost.
+### The two layers to inspect together
 
-## 4. If the phone is slow
+- The [physical section](docs/v2/STACK-PLAN.md), its [authored rectangles](docs/v2/stack-plan.data.mjs) and [derived slice](docs/v2/stack-plan.slice.mjs) describe 353 pieces of traversable ground. In these files, height zero means Dragon Gate Square. [The atlas](src/ground/atlas.ts) adds 250 metres. Runtime cameras and collision use the resulting world heights.
+- [Street construction](src/ground/stack.ts), [edge decisions](src/ground/edges.ts) and [Build](src/places/build.ts) produce paving, rails, grates, ramps, individual treads and smooth collision. District details live in [src/places/stack/](src/places/stack/).
+- [The skyline](src/cityscape/faces.ts) is carved out of five-metre cells. [Relief](src/cityscape/relief.ts) adds galleries, services and framing. [Skyline](src/cityscape/skyline.ts) draws that material separately from street paving. [The physical shell](src/ground/stack-shell.ts) shares the occupied cells. Its camera reserve extends below hanging fixtures. Avoid treating that extra clearance as a landing.
+- A single connected mass can still have an implausible overhang. A route that passes the controller suite can still look like a stack of floating platforms. Inspect both on every revision.
 
-In rough order of payoff:
+### Repeat the player’s route
 
-- Check which quality tier Auto settles on (Settings > Graphics) and whether
-  forcing Low is enough.
-- Cut draw distance and neighbour-level detail before touching the level the
-  player is on.
-- Spread level builds over more frames so streaming never drops a frame.
-- Keep only the current level plus the one the player is heading toward,
-  instead of both neighbours.
+The coordinates below are in metres in the running game. X increases east, Z south. Use an uninterrupted walk in both directions, then compare the same fixed pictures with the camera at street height.
 
-## 5. Polish still worth doing
+| Location | How to see the problem | What should be visible |
+|---|---|---|
+| Dragon Gate Square | Leave the covered street, look over the red railing and turn back underneath it. Follow the track at platform height and from below. | Station bearings line up with piers or buildings. Keep the line of sight from Siu’s roof to the train. The market across the gap has a plausible base. |
+| Through-Tower Station | Walk the concourse to the train and look back from the bend and the street below. | The train passes through deliberate openings. Towers continue down to occupied floors. Check the roof fixtures at all four corners. |
+| West Market | Follow K2 from X −58 to −20 at Z 8–18, descending from 255 to 248. Look behind the fruit stalls and from across the tracks. | Homes and doors meet a terrace or balcony. The street below has enough headroom. Remove any orphan truss left when a building was cut back. |
+| Eighteen Steps | Trace the rise in both directions, leave via a roof and turn around to see the return flights. | Stringers follow the treads, landings have bearings and handrails agree with the walkable edges. Keep the optional hook targets clear. |
+| Taiping Ward | Descend a15 east from (−45, 224, −3) through a12 to a8 and d1 at 220. Turn north onto W3. Look back at a13. | Each drop has a reason. Group the deck into a convincing street. See which openings serve stairs, flight or daylight before filling them. Check the camera from below a6 at 210. |
+| Dragon Vein | Start at f1 (−34, 196, −1). Look west to f3, then east and up. Walk f2 down towards Z 42 and look north from below V3. | Grounded stair flights, a plausible structure below Laundry Deck and a clean route under it. The underside of an elevated street should never read as upside-down tiled paving. |
 
-- Landscape HUD against Genshin Impact and desktop HUD against Guild Wars 2,
-  side by side with real screenshots of those games.
-- A pass on secrets and collectibles: 20 scrolls, 36 caches and 16 chests are
-  placed, but nobody has checked each one is reachable and worth the detour.
-- Audio mix and music transitions, once someone has listened.
+### Review each intervention
 
-## How to drive it
+1. Draw the occupied section, including where every floor bears and where a pedestrian can enter. Start with walls, shop depths and retaining blocks that can carry the hill. Reserve columns and beams for places where air or a route must stay open.
+2. Map every void to a use. Retain the named stair mouths, grates, station clearance, reachable hook landings, light shafts and umbrella routes. Close accidental leftover spaces. Remove railings made redundant by new infill. An invisible lip is acceptable at a dangerous visible rail if a player could otherwise escape the world.
+3. Connect elevated public spaces to walls, abutments or continuous cores. Match material scale on fronts, ends and undersides. Look for floating planter boxes, stalls and pipes after removing anything that used to support them.
+4. Test the lower street, upstairs edge, next district, moving train and return trip. Compare desktop and phone. Check the map, NPC paths, boss moves, landing saves and recovery. Keep the path from the first square through every district physically open.
+5. Capture a continuous 20-second pass with an identifiable start and finish. Include a turn, moving transport and a near foreground object against distant architecture. Repeat it in rain. Keep frame timing and peak memory beside the pictures.
 
-- `pnpm dev` serves on port 47319 (`strictPort`; other agents use other ports).
-- URL flags: `?touch` forces the touch HUD, `?notitle` skips the title card,
-  `?bot` loads the autopilot.
-- In the console: `__dbg.go(level, x, z)` warps, `__dbg.game` is the game,
-  `__bot.start({sides, godmode, until})` runs the autopilot and `__bot.log`
-  holds what it did.
-- `pnpm build` and `pnpm vitest run` (76 tests) both pass.
+## Fixes already made and how to challenge them
+
+| Change | Evidence to repeat |
+|---|---|
+| `97b45ff8` and `e75ad901` open public movement, including contract routes | Start with no unlocks. Travel by foot, hook and landing. Return from the far district. Reload away from the story. Story, train service and secured rooms must still respect quests. |
+| `49c51524` holds the 9:40 during the train encounter | Step onto the platform while the objective asks for a fight or the cab. Reboard, finish, then check normal departures in free play. See [carriage rules](src/chapter/carriage.ts). |
+| `c0a41f6d` and `858b9f9b` rebuild the skyline supports and station piers | Recheck the upper roof corners, the height of the train openings and the unobstructed view from the kite launch. See [skyline tests](tests/stack-skyline.test.ts). |
+| `56c69f98` and `dbb98f40` catch falls | The lowest playable street is at 190. The old recovery threshold was −12. Test a missed landing at the bottom, then land on real masonry from above. [Stack camera tests](tests/stack-camera.test.ts) cover two previously intangible rooftops. Check for inaccessible pits on the new solid surfaces. |
+| `83aefdc3` separates the playable camera from dialogue and clears weapon constraints | Enter a scene from first-person aim, on a charged shot and during a melee recovery. Test the return blend and skip. Check that both eyes, hands and the drawn weapon agree on the first gameplay frame. |
+
+## Combat, lighting and character art
+
+**Reproduce the held-hand problem.** The player's right hand stayed pinched in the air across walking, attacking, descending and falling. The exact input chain is unknown. Try cycling the guandao, sword, butterfly blades and crossbow while dodging, interacting and landing. Inspect [CourierBody](src/game/courier.ts), [weapon rack](src/hero/weapons/rack.ts), [hero state reuse](src/hero/hero.ts), [animator](src/hero/anim/animator.ts) and [Fighter](src/combat/fighter.ts). Record the selected weapon, current action and timer, parry, first-person blend, grip and actual mesh visibility. The stale pole constraint was a reproducible defect. Confirm whether another path remains.
+
+**Hawk and the crossbow.** [Window Seat and On the Wire](src/chapter/hawk-scenes.ts) contain the exact shots. On `you.counted`, there should be two hands on the actor, no extra weapon arms and no sight on his chin. Hawk’s projected laser belongs to the scene. On `hawk.ma`, inspect the helmet crown, neck seam, chest hardware and shoulder silhouette. Check the speaker at wide desktop and tall phone ratios. In gameplay, inspect the bow fully drawn, sighted, firing, swapping and reloading. Look for an exposed rectangular stock, disconnected fingers and flat neon material.
+
+**The operating theatre.** The room is W-hall at X 28–56, Z −80 to −52, floor 220. During the Red Mask fight the player should understand the reflected-light mechanic from the lighting. Compare normal, emergency, blackout, revealed and repaired states. Preserve readable floor tells, boss silhouette, switches and exit. Leave and re-enter at another elevation. Restore daylight after the fight. See [surgery rules](src/chapter/surgery.ts), [lights](src/cityscape/surgery-lights.ts), [hall](src/cityscape/surgery-hall.ts) and [street exposure](src/look/placed.ts).
+
+## Art, sound and devices
+
+- The [Foundry ledger](docs/v2/astra/FOUNDRY.md) and [exact selections](tools/foundry/selection.json) distinguish delivered models from the models used at runtime. The separate art branch is an ongoing source of work. Review it before integration. Keep attribution and the phone tier intact.
+- Audio should stay silent through loading and the menu. Check New Game, Continue, skip, rain and nearby speech. Each of 823 scripted lines has two recordings. Compare stamps, mouth tracks, built voice files and actual playback after any edit.
+- The [phone startup report](docs/v2/astra/PHONE-STARTUP.md) separates a phone-shaped browser, the iOS Simulator and a real phone. The major speed and memory goal remains open. Measure cold first movement, pause hitches, reload, renderer and GPU memory separately. Use a real device to establish stability.
+- Capture meaningful deltas in the [field notes](https://nine-dragon-field-notes.raynos.chatgpt.site/) with the same camera, aspect ratio, light and play state. Keep evidence of regressions as well as successful views.
+
+## Suggested skills
+
+Use the browser skill when a real input sequence or repeatable capture is needed. The Sites skill applies to the field notes. A handoff should link to existing reports and call out new findings. Keep this file current when a real player invalidates an older claim.

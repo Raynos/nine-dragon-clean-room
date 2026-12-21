@@ -19,11 +19,12 @@
 >
 > we do want a good slice right lol. We do want a slice of level 1-6 etc
 
-This page overrides `SLICE-1-PLAN.md` and `CITY-PLAN.md` where they differ.
+This page overrides `project/archive/v2/SLICE-1-PLAN.md` and
+`project/archive/v2/CITY-PLAN.md` where they differ.
 
 **Progress, 19 December:** step 1 is done. Step 2 is half done: the plan is
 being redrawn without a hole in the middle. Step 3 stands at about 4 out of
-10. Nothing after that has begun. What is where: `HANDOFF.md`.
+10. Nothing after that has begun. See `project/archive/v2/HANDOFF.md`.
 
 ## What went wrong
 

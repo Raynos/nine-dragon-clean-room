@@ -11,25 +11,16 @@ importers:
       '@dimforge/rapier3d-compat':
         specifier: ^0.21.0
         version: 0.21.0
+      three:
+        specifier: ^0.187.0
+        version: 0.187.0
+    devDependencies:
       '@fontsource/lxgw-wenkai-tc':
-        specifier: ^5.3.1
-        version: 5.3.1
-      '@fontsource/ma-shan-zheng':
-        specifier: ^5.3.1
-        version: 5.3.1
-      '@fontsource/noto-serif-sc':
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource/noto-serif-tc':
         specifier: ^5.3.1
         version: 5.3.1
-      '@fontsource/zcool-qingke-huangyou':
-        specifier: ^5.3.0
-        version: 5.3.0
-      three:
-        specifier: ^0.187.0
-        version: 0.187.0
-    devDependencies:
       '@types/node':
         specifier: ^24.19.5
         version: 24.19.5
@@ -60,17 +51,8 @@ packages:
   '@fontsource/lxgw-wenkai-tc@5.3.1':
     resolution: {integrity: sha512-oulAMD2B40s+em16ZgcawwoVcBLBackzByuNzOg6D99J4G5Jjf6QyDvQFHWt3lIy3GgzQGGiU9mjIUvx5k7r4A==}
 
-  '@fontsource/ma-shan-zheng@5.3.1':
-    resolution: {integrity: sha512-cGGn7Yje2RSduXVxEk+rCfNZyD/T/7FMGj03LNPiK8TRL9Sing0tq1zJF3n+W29szPqgb2RNs5oIvmm+ikeI+Q==}
-
-  '@fontsource/noto-serif-sc@5.3.1':
-    resolution: {integrity: sha512-nIK2HyNGcUi2TGwIfrk2MItkh0O3Y5+TI8iPfPSzoNY6uyXYfQ9qqch8czk3aa1VhV4EU52uwCYCe1UDKJELpg==}
-
   '@fontsource/noto-serif-tc@5.3.1':
     resolution: {integrity: sha512-bX+7aXbMU9IyncD2v00P4E+aciwQl2e9F9qmHp3H3By+hQVh6bwa4rR2RD0QP/Vtt+9mwgjEPzsnEKb2oyIxog==}
-
-  '@fontsource/zcool-qingke-huangyou@5.3.0':
-    resolution: {integrity: sha512-6/ld8x/knq1NjDQxLSyg9pDnBPOmtWDb30ZTFk+n8OxfkBoUvPAxh3aV/6+UFGmA5CekJfcgpUwd2/x/weLvSQ==}
 
   '@jridgewell/resolve-uri@3.1.3':
     resolution: {integrity: sha512-lhTtjtoEArWBjismtfS761S9Hlyn+nIZqOZVYoZ1Xn82PMNMVnk+jj/NhC4fAXGTs7ydONcJiR5vyQBTMDu27g==}
@@ -624,13 +606,7 @@ snapshots:
 
   '@fontsource/lxgw-wenkai-tc@5.3.1': {}
 
-  '@fontsource/ma-shan-zheng@5.3.1': {}
-
-  '@fontsource/noto-serif-sc@5.3.1': {}
-
   '@fontsource/noto-serif-tc@5.3.1': {}
-
-  '@fontsource/zcool-qingke-huangyou@5.3.0': {}
 
   '@jridgewell/resolve-uri@3.1.3': {}
 

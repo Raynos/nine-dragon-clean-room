@@ -30,7 +30,7 @@ climbs from 239 to 520.
 ## Sizes that worked
 
 From the controller on the real colliders. The game's movement numbers are in
-`v2/src/metrics.ts`.
+`src/metrics.ts`.
 
 | What | Size |
 | --- | --- |
@@ -66,7 +66,7 @@ From the controller on the real colliders. The game's movement numbers are in
 
 ## The plan as it is, in numbers
 
-`node v2/src/city/measure.mjs` prints both tables for any plan. Lengths come
+`node src/city/measure.mjs` prints both tables for any plan. Lengths come
 from street centre lines; `measure.ts` says how each number is counted.
 
 - **St**: streets drawn + back lanes grown. **Dead**: street ends that meet

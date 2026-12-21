@@ -1,14 +1,14 @@
 # The look kit
 
-The city's look, made in code: `v2/src/look/`. It is proven on one corner of
-Dragon Gate Square in a page of its own, `v2/look/`. Nothing is downloaded but
+The city's look, made in code: `src/look/`. It is proven on one corner of
+Dragon Gate Square in a page of its own, `tools/look/`. Nothing is downloaded but
 the two CJK fonts already in `package.json`. One render path: `WebGPURenderer`,
 whose WebGL2 backend is the fallback.
 
 ## Open the proof page
 
 ```
-pnpm exec vite --config v2/look/vite.config.ts
+pnpm exec vite --config tools/look/vite.config.ts
 http://127.0.0.1:47341/                    desktop tier
 http://127.0.0.1:47341/?tier=phone&dpr=2   phone tier
 ```
@@ -160,7 +160,7 @@ District, a place or a street (`&at=taiping-ward/dentists-alley`).
   quarter lit, wet flags, treads where a floor slopes, panels on bare sides.
   Far shells are joined into four draws.
 - `render/view.ts` has the seam: `onRender`, `onPose`, `setBody`, and the
-  sun and fill made public. The Courier (`v2/src/hero`) stands in for the
+  sun and fill made public. The Courier (`src/hero`) stands in for the
   capsule, with a key and a rim; set `dress.lightCourier = false` to aim
   them from a scene.
 - `world/dress.ts` now carries `floors` (level rectangles per patch) and
@@ -231,12 +231,12 @@ tier is at 0.90M of its 1.0M triangles.
 
 ## The look loop
 
-`v2/look/cameras.json` fixes the cameras: `hero` and `hero-p` (the two
+`tools/look/cameras.json` fixes the cameras: `hero` and `hero-p` (the two
 mockups' cameras), `up` (straight up at the sky), dome A (nine at the
 standing point P on the gangway), dome B (nine round the paving before the
 temple, one looking back at P), a twelve-step orbit, and the clip's path.
-`node v2/look/capture.mjs --tag=rN [--dated] [--clip]` re-shoots them all.
-Boards and dated stills go to `v2/look/shots/` (latest round only, JPEG at
+`node tools/look/capture.mjs --tag=rN [--dated] [--clip]` re-shoots them all.
+Boards and dated stills go to `project/archive/v2/shots/look/` (latest round only, JPEG at
 80); frames and clips go to `~/.cache/nine-dragon-look/`. The clip fails if
 any frame is near black.
 
@@ -268,7 +268,7 @@ repo). Round 10, a harsh critic's marks out of 10:
 ## What still falls short of the mockup
 
 1. Life. No people, no hero, no umbrellas moving; the square is empty.
-   `WALK.marks` in `v2/look/square.ts` are the spots the mockup puts them.
+   `WALK.marks` in `tools/look/square.ts` are the spots the mockup puts them.
 2. Depth. With thin mist the far walls do not part into layers; the mockup
    has back-lit haze between them.
 3. Lamps cast no real shadow; the baked field shadows only by its 1 m grid.
@@ -300,7 +300,7 @@ standing in haze.
 
 ## Only Jake can judge
 
-A, B and C of the same frame at phone size are in `v2/look/shots/`, dated.
+A, B and C of the same frame at phone size are in `project/archive/v2/shots/look/`, dated.
 The kit carries on with A for grade and B for mist and neon.
 
 - Grade: A filmic, B cold and thin (steel), C hot and deep (lacquer).
@@ -387,7 +387,7 @@ its own is `?place=dragon-gate-square&dress=1`.
 | Heart, facing the temple   | 89    | 0.57M     |
 | Heart, facing north        | 106   | 0.66M     |
 
-Bench (`v2/tools/bench.mjs`, 60 s, processor slowed 4 times): the look
+Bench (`tools/bench.mjs`, 60 s, processor slowed 4 times): the look
 builds no pipeline in play. What is left is the street's own things at
 first sight (a lion, figures, furniture, each person's materials): one
 pipeline and four frames over 50 ms, against none in plain shades, where
@@ -585,12 +585,12 @@ of homes are one flat paint between their windows.
 The sunny city was dropped; the look to reach is the day paintings in
 `docs/mockups/day/`. Nothing of the present places is touched. The look is
 built on a stand of its own: `?stand=canyon` on the look page
-(`v2/look/canyon.ts`), a street 10 m wide and 96 m long between two masses 17
+(`tools/look/canyon.ts`), a street 10 m wide and 96 m long between two masses 17
 to 24 storeys high, seen from the camera of `canyon-half-sun.jpg`.
 
 What the stand proved, and where it lives:
 
-- **Walls are flats, not walls** (`v2/src/look/stack.ts`). Fourteen kinds of
+- **Walls are flats, not walls** (`src/look/stack.ts`). Fourteen kinds of
   flat, each one storey and 3.2 m: cage with things in it, glazed balcony,
   lean-to of sheet, air conditioners, risers, soil stack, washing, plants,
   tin awning, bamboo scaffold, tank ledge, open room, stairwell, workshop.
@@ -613,9 +613,9 @@ What the stand proved, and where it lives:
   twice the city's against the shade, warm (1, 0.8, 0.55); haze 0.013 a
   metre; field gain 0.75 (phone 1.0).
 
-Brightness is measured, not judged by eye: `node v2/tools/grey.mjs a.png`
+Brightness is measured, not judged by eye: `node tools/grey.mjs a.png`
 (mean grey 31 to 42 %, 3 to 15 % of the frame under 15 % grey, the band of
-the sixty day paintings); `v2/tools/bench.mjs` prints it after its timed play.
+the sixty day paintings); `tools/bench.mjs` prints it after its timed play.
 
 | frame            | mean grey | under 15 % | draws | triangles |
 |------------------|-----------|------------|-------|-----------|
@@ -625,4 +625,4 @@ the sixty day paintings); `v2/tools/bench.mjs` prints it after its timed play.
 
 Still short of the painting: shop rooms (flat panes yet), the screens, the
 cup hologram, the lift cage, people, and a floor of broken stone.
-The pair is `v2/look/shots/canyon-pair-2.jpg`.
+The pair is `project/archive/v2/shots/look/canyon-pair-2.jpg`.

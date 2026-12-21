@@ -32,9 +32,9 @@ Local clocks govern the six recurring public events, contract renewal, camps, ro
 ## Reproduce
 
 ```bash
-CHAPTER_ECONOMY=/tmp/nd-wallets pnpm v2:test tests/chapter/journey.test.ts --maxWorkers=1
-pnpm v2:test tests/chapter/{return,economy,district-shops,hunts,contracts,ending}.test.ts \
+CHAPTER_ECONOMY=/tmp/nd-wallets pnpm test tests/chapter/journey.test.ts --maxWorkers=1
+pnpm test tests/chapter/{return,economy,district-shops,hunts,contracts,ending}.test.ts \
   tests/combat/signature-gear.test.ts --disableConsoleIntercept --maxWorkers=2
-pnpm v2:test tests/chapter/{blackout,station,fish-pump,steps-fire,battery,heat,archive,kite}.test.ts \
+pnpm test tests/chapter/{blackout,station,fish-pump,steps-fire,battery,heat,archive,kite}.test.ts \
   --maxWorkers=2
 ```

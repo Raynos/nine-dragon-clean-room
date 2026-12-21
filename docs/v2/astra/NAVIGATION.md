@@ -22,7 +22,7 @@ The old guide sent the Courier on a 207.8 m walk to the upper landing as soon as
 
 In `7d67aa60` the same local fixture marked 24.9 m at takeoff, reached the upper floor in seven seconds, and turned towards the seal. The test driver reached the station without a navigation warning. This is a controlled route, separate from the [uninterrupted desktop run](PHYSICS.md). A second test loads a save after the valve opens, checks the plume, visits the stair landings in order and takes the seal. A stationary control at Pipe Gate still produces a warning after twelve seconds.
 
-Run `pnpm v2:test tests/chapter/escape.test.ts tests/chapter/journey.test.ts` to check the route and both chapter endings.
+Run `pnpm test tests/chapter/escape.test.ts tests/chapter/journey.test.ts` to check the route and both chapter endings.
 
 ## Wait for the last door at Through-Tower Station
 
@@ -30,7 +30,7 @@ The 9:40 had no arrival time on the objective. The hunt interview with Pang reac
 
 The first trip now shows the arrival estimate inside 14 m on the platform. The mark tells you to line up, wait or walk through as the rear door opens. Walk back to the counter to ask Pang about the hunt. An inspection save uses the same directions. The train keeps its schedule.
 
-The old estimate charged the full acceleration time even during braking. It could still show eight seconds on arrival. On a repeat of this approach the train pulled in after about 21 seconds. Quarter-second samples of the revised clock differed from the observed stop by at most 0.1 s at the precision recorded. [The carriage test](../../../v2/tests/chapter/carriage.test.ts) checks every tick to a 0.3 s tolerance. It drives the regular guide without the journey driver's boarding help and requires the Courier to cross the sill, reach inspection and have no warnings.
+The old estimate charged the full acceleration time even during braking. It could still show eight seconds on arrival. On a repeat of this approach the train pulled in after about 21 seconds. Quarter-second samples of the revised clock differed from the observed stop by at most 0.1 s at the precision recorded. [The carriage test](../../../tests/chapter/carriage.test.ts) checks every tick to a 0.3 s tolerance. It drives the regular guide without the journey driver's boarding help and requires the Courier to cross the sill, reach inspection and have no warnings.
 
 ## Reproduce
 
@@ -39,9 +39,9 @@ Use the production build and exported open-gates save from the [save audit](STAB
 `--board-only` isolates the recovery job. `NAVIGATION_IMAGES=/tmp/navigation-images` saves work-board and clock-shop screenshots.
 
 ```bash
-PLAYWRIGHT_MODULE=/path/to/playwright node v2/tools/navigation-browser.mjs \
+PLAYWRIGHT_MODULE=/path/to/playwright node tools/navigation-browser.mjs \
   http://127.0.0.1:47858/ /tmp/nd-qa-save.open-gates.json /tmp/navigation.json
-pnpm v2:test tests/chapter/navigation.test.ts tests/chapter/directions.test.ts \
+pnpm test tests/chapter/navigation.test.ts tests/chapter/directions.test.ts \
   tests/chapter/contracts.test.ts tests/chapter/hunts.test.ts \
   tests/chapter/receiver.test.ts tests/chapter/finds.test.ts \
   tests/chapter/opening.test.ts tests/chapter/journey.test.ts --maxWorkers=2

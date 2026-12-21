@@ -69,15 +69,15 @@ Use the save exporter and frozen production build from the [save audit](STABILIT
 
 ```bash
 export PLAYWRIGHT_MODULE=/path/to/playwright
-node v2/tools/bench-dispatch.mjs http://127.0.0.1:47858/ /tmp/dispatch-keys
-node v2/tools/bench-dispatch.mjs http://127.0.0.1:47858/ /tmp/dispatch-tall --portrait
-node v2/tools/bench-dispatch.mjs http://127.0.0.1:47858/ /tmp/dispatch-wide --landscape
-node v2/tools/bench-dispatch.mjs http://127.0.0.1:47858/ /tmp/dispatch-practice --portrait --practice
-node v2/tools/controls-browser.mjs http://127.0.0.1:47858/ /tmp/nd-qa-save.open-gates.json /tmp/controls-desktop.json
-node v2/tools/controls-browser.mjs http://127.0.0.1:47858/ /tmp/nd-qa-save.open-gates.json /tmp/controls-phone.json --phone
-node v2/tools/controls-browser.mjs http://127.0.0.1:47858/ /tmp/nd-qa-save.open-gates.json /tmp/controls-roof.json --roof-only
-node v2/tools/controls-browser.mjs http://127.0.0.1:47858/ /tmp/nd-qa-save.open-gates.json /tmp/controls-rack.json --phone --rack-only
-pnpm v2:test tests/input.test.ts tests/combat/touch.test.ts tests/combat/lens.test.ts tests/chapter/ride-exit.test.ts tests/chapter/carriage.test.ts tests/chapter/ending.test.ts tests/chapter/escape.test.ts tests/stack-rail-art.test.ts --maxWorkers=2
+node tools/bench-dispatch.mjs http://127.0.0.1:47858/ /tmp/dispatch-keys
+node tools/bench-dispatch.mjs http://127.0.0.1:47858/ /tmp/dispatch-tall --portrait
+node tools/bench-dispatch.mjs http://127.0.0.1:47858/ /tmp/dispatch-wide --landscape
+node tools/bench-dispatch.mjs http://127.0.0.1:47858/ /tmp/dispatch-practice --portrait --practice
+node tools/controls-browser.mjs http://127.0.0.1:47858/ /tmp/nd-qa-save.open-gates.json /tmp/controls-desktop.json
+node tools/controls-browser.mjs http://127.0.0.1:47858/ /tmp/nd-qa-save.open-gates.json /tmp/controls-phone.json --phone
+node tools/controls-browser.mjs http://127.0.0.1:47858/ /tmp/nd-qa-save.open-gates.json /tmp/controls-roof.json --roof-only
+node tools/controls-browser.mjs http://127.0.0.1:47858/ /tmp/nd-qa-save.open-gates.json /tmp/controls-rack.json --phone --rack-only
+pnpm test tests/input.test.ts tests/combat/touch.test.ts tests/combat/lens.test.ts tests/chapter/ride-exit.test.ts tests/chapter/carriage.test.ts tests/chapter/ending.test.ts tests/chapter/escape.test.ts tests/stack-rail-art.test.ts --maxWorkers=2
 ```
 
 The dispatch commands each start a fresh chapter at the counter. They save an image for each order and each delivery, plus the requested tracks, rewards, errors and HUD measurements in `result.json`. The other commands use the exported save.

@@ -29,8 +29,8 @@ Gauge Yard's three waves paid exactly 385 combat XP on both seeds, with two down
 ## Reproduce
 
 ```sh
-CHAPTER_SEED=city CHAPTER_ECONOMY=/tmp/stack-levels pnpm v2:test tests/chapter/journey.test.ts --maxWorkers=1
-pnpm v2:test tests/chapter/economy.test.ts tests/chapter/defense.test.ts tests/chapter/hawk.test.ts --maxWorkers=1
+CHAPTER_SEED=city CHAPTER_ECONOMY=/tmp/stack-levels pnpm test tests/chapter/journey.test.ts --maxWorkers=1
+pnpm test tests/chapter/economy.test.ts tests/chapter/defense.test.ts tests/chapter/hawk.test.ts --maxWorkers=1
 ```
 
 The first command writes `/tmp/stack-levels.pursue-ma.json` and `/tmp/stack-levels.open-gates.json` with entry and exit wallets, earned gear, XP per den, unlock steps and downs. Omit `CHAPTER_SEED` for the `quiet` test seed. A timed first-to-tenth clear comparison and a human playthrough remain manual review work. [Level and economy targets](LEVELS-1-6.md) · [Progression review criteria](REVIEW-MATRIX.md)

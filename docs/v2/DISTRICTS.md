@@ -1,11 +1,11 @@
 # Nine Dragon City V2: Districts and foe families
 
-**19 December 2026: read this for ideas, foes and people. The list of
-Districts is now in `MASTER-PLAN.md`, section 3 (31 of them), and the story
-of levels 1 to 6 in `DEAD-DROP.md`.**
+**Use this draft for ideas, foes and people.** See the [city plan](astra/CITY-MEGABUILD.md)
+for the current scope, the [original district register](../../project/archive/v2/MASTER-PLAN.md#3-the-city)
+for all 31 names and [Levels 1–6](astra/LEVELS-1-6.md) for the story.
 
 
-A draft for Jake to prune (V2-PLAN section 8, items 1 and 2). Written
+A draft for Jake to prune ([development log, section 8](../../project/archive/v2/V2-PLAN.md#8-open-decisions-for-jake), items 1 and 2). Written
 2026-12-18. Terms follow `GLOSSARY.md`: "Level" is only a hero's or a
 foe's rank. Anything that bends the brief is marked (stretch). Names of
 people reuse V1's cast where one fits.

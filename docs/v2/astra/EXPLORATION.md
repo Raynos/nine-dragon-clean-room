@@ -6,7 +6,7 @@ The quiet route lets the Courier take Shan’s fishing conversation on the stree
 
 The Square tests cover the alternative answer to Shan, the Switch House before lunch, returning for the towel and pencil, and approaching Qiao directly. The browser probe follows a map pin and advances spoken choices by hand. Discovering unmarked entrances without the chart still needs a first-time playtest.
 
-Pigeon Roofs broadcasts at **95.6 MHz**. The set also accepts one click either way. The first live run stopped at 95.8 with all five bars lit. The [browser check](../../../v2/tools/square-exploration.mjs) now tunes to the centre and checks that the visible dial, the accessible label and the signal meter agree. The second run on GitHub Pages showed 95.6, played both parts of the tape and loaded Shan’s reply. After a reload the pair were still on the roof and the delivery had yet to start.
+Pigeon Roofs broadcasts at **95.6 MHz**. The set also accepts one click either way. The first live run stopped at 95.8 with all five bars lit. The [browser check](../../../tools/square-exploration.mjs) now tunes to the centre and checks that the visible dial, the accessible label and the signal meter agree. The second run on GitHub Pages showed 95.6, played both parts of the tape and loaded Shan’s reply. After a reload the pair were still on the roof and the delivery had yet to start.
 
 The combined Square regression starts on a fresh save and takes Shan’s conversation, the rooftop radio and ladder, Mei’s notices, the peaceful Switch House route, the feeder’s spare cable and Mei’s broadcast choice before lunch. It uses walking, climbing, hooking and interaction controls against the live controller. Continue is exercised on the roof, inside the Switch House, while carrying the cable and immediately after the shooting. The route checks each payout, the current story objective, the locked Station before lunch and its opening after the escape. Separate tests cover the other choice and combat variants.
 
@@ -48,7 +48,7 @@ In the original fast run Seven explained a latch the player had already opened. 
 
 The second check places the player beside the key, latch and tea tray. It uses actual input from each stop. A fresh tab reads the browser save. Tested on desktop and in three phone layouts including 320 × 568. The first pot paid eight coins and a bun with room in the pocket. The three games took that courier to 20 coins. Opening the book, reloading and replaying the chariot left the balance at 20. The red horse survived on docket 04317. The automated tests also check the mark on Shan’s 04318 page.
 
-All eight combinations of stamped slips in the journal were photographed by taking the positions in three different orders. The [board measurements and rules](../../../v2/src/cityscape/tea-table/README.md) and [legal-move tests](../../../v2/tests/chapter/xiangqi.test.ts) cover each winning move, the palace boundaries, blocked horse legs, the cannon screen and taking the attacker.
+All eight combinations of stamped slips in the journal were photographed by taking the positions in three different orders. The [board measurements and rules](../../../src/cityscape/tea-table/README.md) and [legal-move tests](../../../tests/chapter/xiangqi.test.ts) cover each winning move, the palace boundaries, blocked horse legs, the cannon screen and taking the attacker.
 
 ### Twelve red tags
 
@@ -65,11 +65,11 @@ The repeat run with the fishing choice restored the Courier at 264.03 m and Shan
 For the room, point `URL` at a production preview and set `PLAYWRIGHT_MODULE` to the installed Playwright package. The first two commands differ only in how long the camera holds the opening. The third also opens the game board during a line.
 
 ```sh
-node v2/tools/square-exploration.mjs "$URL" /tmp/tea-reveal.json --tea
-node v2/tools/square-exploration.mjs "$URL" /tmp/tea-short.json --walk-skip --tea
-node v2/tools/square-exploration.mjs "$URL" /tmp/tea-now.json --walk-skip --tea --sit-now
-node v2/tools/bench-tea.mjs "$URL" /tmp/tea-return --compact
-node v2/tools/bench-finds.mjs "$URL" /tmp/claim-slips --portrait
+node tools/square-exploration.mjs "$URL" /tmp/tea-reveal.json --tea
+node tools/square-exploration.mjs "$URL" /tmp/tea-short.json --walk-skip --tea
+node tools/square-exploration.mjs "$URL" /tmp/tea-now.json --walk-skip --tea --sit-now
+node tools/bench-tea.mjs "$URL" /tmp/tea-return --compact
+node tools/bench-finds.mjs "$URL" /tmp/claim-slips --portrait
 ```
 
 Set `SQUARE_IMAGES` to a directory to keep five screenshots of the choice, tuning, reply and return alongside the run report. This uses normal dialogue, keyboard input and the saved rooftop position.
@@ -77,9 +77,9 @@ Set `SQUARE_IMAGES` to a directory to keep five screenshots of the choice, tunin
 Serve a local production build, then run the Chrome probe with the full reveal. Add `--walk-skip` to skip it while keeping the same quiet detour. Add `--opening-only` to measure input without the detour, or `--table-only` to walk directly to Qiao and open the lunch conversation. The report records timings, spoken line IDs, the reply’s voice request, observed traffic pauses and the restored checkpoint. Set `SQUARE_SAVE` to export the real save. Pass a recorded Pigeon Roofs save as the last argument to check Continue alone.
 
 ```bash
-PLAYWRIGHT_MODULE=/path/to/playwright node v2/tools/square-exploration.mjs \
+PLAYWRIGHT_MODULE=/path/to/playwright node tools/square-exploration.mjs \
   http://127.0.0.1:47882/ /tmp/square-exploration.json
-pnpm v2:test tests/chapter/receiver.test.ts tests/chapter/tomorrow.test.ts \
+pnpm test tests/chapter/receiver.test.ts tests/chapter/tomorrow.test.ts \
   tests/chapter/opening.test.ts tests/chapter/switch.test.ts \
   tests/chapter/blackout.test.ts --maxWorkers=2
 ```

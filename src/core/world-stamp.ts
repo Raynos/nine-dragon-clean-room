@@ -1,4 +1,4 @@
-// The world stamp: a fingerprint of the solid world the hero walks in (docs/SAVES.md).
+// The world stamp: a fingerprint of the solid world the hero walks in (project/archive/v1/SAVES.md).
 //
 // A save carries the stamp of the world it was written in. On load, a saved position is
 // trusted only when the stamp matches the world just built; any other stamp (a remaster

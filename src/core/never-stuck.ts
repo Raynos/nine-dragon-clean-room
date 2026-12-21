@@ -1,4 +1,4 @@
-// Never stuck: the inside test, the reach test and the no-progress watch (docs/SAVES.md).
+// Never stuck: the inside test, the reach test and the no-progress watch (project/archive/v1/SAVES.md).
 // The same file in every clean room; only the import of Rapier may differ.
 //
 // Rapier 0.21 has two blind spots that let a hero stand "on open ground" inside a solid:

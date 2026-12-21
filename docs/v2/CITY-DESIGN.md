@@ -2,7 +2,7 @@
 
 **19 December 2026: the way of working here still holds (paint, grey, walk,
 paint over the grey, build). The sunny light and the layouts do not: see
-`SQUARE-ONE.md` and `HANDOFF.md`.**
+[Square One](SQUARE-ONE.md) and the [historical handoff](../../project/archive/v2/HANDOFF.md).**
 
 
 Jake, 2026-12-18, on the generated city: "an absolutely chaotic mess",
@@ -21,7 +21,7 @@ zones stacked inside it, and the Districts fit together. It is daytime.
 Jake, 2026-12-18: "we can't have it be so dark"; "more open and light at
 level 250m, and then even more open and light as you go up"; "only the
 under city should be so dark". This replaces "always night" and "not
-open to the sky" everywhere, in V2-PLAN.md too.
+open to the sky" everywhere, in the [development log](../../project/archive/v2/V2-PLAN.md) too.
 
 | Height    | Light                              | Ground | Sky in |
 |           |                                    | in sun | view   |

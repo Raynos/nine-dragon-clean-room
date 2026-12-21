@@ -1,37 +1,37 @@
-// Open ground: where the Courier may stand, be saved, be loaded and be put back (docs/SAVES.md).
+// Open ground: where the Courier may stand, be saved, be loaded and be put back (project/archive/v1/SAVES.md).
 // Pure queries against the Rapier world plus a small stuck detector; no three.js, no DOM, so the
-// tests run all of it headless against the real built levels.
+// tests run all of it headless.
 import RAPIER from '@dimforge/rapier3d-compat';
 import { G_PLATFORM, G_WORLD, groups, type Physics } from './physics';
-import { LEVEL_COUNT, WATER_Y, WORLD_HALF, floorY } from './constants';
+import { BODY_C, M } from '../metrics';
+import { CUBE_HALF, CUBE_TOP, type CellId } from './space';
 import { NO_PROGRESS, NoProgressWatch, insideMesh, lineClear, overlapsInto, type P3 } from './never-stuck';
 
-/** The Courier's capsule (actors/player.ts): radius, half height of the straight part; pos is the feet. */
-export const BODY_R = 0.32;
-export const BODY_HH = 0.55;
-const BODY_C = BODY_R + BODY_HH;
+const BODY_R = M.bodyRadius;
+const BODY_HH = M.bodyHalfHeight;
 /** walkable ground must be at most this far under the feet */
 export const MAX_DROP = 2.5;
-/** steepest walkable ground (the controller climbs 52 degrees) */
-const MIN_NY = Math.cos((54 * Math.PI) / 180);
+/** steepest walkable ground: what the controller climbs, and 2 degrees for a mesh's rounding */
+const MIN_NY = Math.cos(((M.slopeClimb + 2) * Math.PI) / 180);
 /** the unstuck search: rings out to this radius */
 export const SEARCH_R = 10;
 /** the void under the cube: below this nothing is ground */
-export const KILL_Y = floorY(1) - 12;
-const TOP_Y = floorY(LEVEL_COUNT) + 90;
+export const KILL_Y = -12;
+/** the sky over the cube: room for an updraft off the Spire's tip */
+const TOP_Y = CUBE_TOP + 90;
 
 export interface Spot { x: number; y: number; z: number }
-export type SpotFault = 'nan' | 'bounds' | 'water' | 'buried' | 'no-ground' | 'steep';
+export type SpotFault = 'nan' | 'bounds' | 'buried' | 'no-ground' | 'steep';
 
 const ID = { x: 0, y: 0, z: 0, w: 1 };
 const fin = (v: number) => typeof v === 'number' && Number.isFinite(v);
 
 /** inside the cube's walls and between the void and the sky */
 export function inBounds(x: number, y: number, z: number): boolean {
-  return Math.abs(x) <= WORLD_HALF - 0.4 && Math.abs(z) <= WORLD_HALF - 0.4 && y >= KILL_Y && y <= TOP_Y;
+  return Math.abs(x) <= CUBE_HALF - 0.4 && Math.abs(z) <= CUBE_HALF - 0.4 && y >= KILL_Y && y <= TOP_Y;
 }
 
-/** Anything solid that never moves: the level geometry, the shafts, closed gates. Not platforms, not actors. */
+/** Anything solid that never moves: the cells' geometry, closed gates. Not platforms, not actors. */
 function solids(_phys: Physics) {
   return groups(0xffff, G_WORLD);
 }
@@ -125,14 +125,13 @@ export function onPlatform(phys: Physics, x: number, y: number, z: number): bool
 
 /**
  * Why the Courier may not stand at feet (x, y, z), or null when it is open ground: finite, inside the
- * cube, out of the black water, the body clear of every solid (the capsule, the feet ball, the inside of
- * any closed mesh), and walkable ground under the feet within a short drop. Nine Dragon has no
+ * cube, the body clear of every solid (the capsule, the feet ball, the inside of
+ * any closed mesh), and walkable ground under the feet within a short drop. The city has no
  * heightfield (every floor is a box or a mesh), so no ground-height test is needed. The query pipeline must be current (Physics.refreshQueries after adding colliders).
  */
 export function spotFault(phys: Physics, x: number, y: number, z: number): SpotFault | null {
   if (!fin(x) || !fin(y) || !fin(z)) return 'nan';
   if (!inBounds(x, y, z)) return 'bounds';
-  if (y < WATER_Y + 0.3) return 'water';
   if (bodyBlocked(phys, x, y, z) || feetSunk(phys, x, y, z)) return 'buried';
   const g = groundUnder(phys, x, y, z);
   if (!g) return 'no-ground';
@@ -212,6 +211,7 @@ const STILL_M = 0.06;
  * Standing still on the ground, or pushing into a wall while grounded, is never stuck.
  */
 export class StuckWatch {
+  constructor(private readonly bottom = KILL_Y) {}
   private buriedT = 0;
   private stillT = 0;
   private outT = 0;
@@ -226,9 +226,9 @@ export class StuckWatch {
   update(dt: number, s: StuckSample): StuckKind | null {
     if (![s.x, s.y, s.z, s.vx, s.vy, s.vz].every(fin)) { this.reset(); return 'nan'; }
     if (s.exempt) { this.reset(); return null; }
-    if (s.y < KILL_Y) { this.reset(); return 'fallen'; }
+    if (s.y < this.bottom) { this.reset(); return 'fallen'; }
     // past the cube's walls (a little slack: the Courier may stand right at the edge), or above the sky
-    if (Math.abs(s.x) > WORLD_HALF + 1.5 || Math.abs(s.z) > WORLD_HALF + 1.5 || s.y > TOP_Y) {
+    if (Math.abs(s.x) > CUBE_HALF + 1.5 || Math.abs(s.z) > CUBE_HALF + 1.5 || s.y > TOP_Y) {
       this.outT += dt;
       if (this.outT >= BOUNDS_SEC) { this.reset(); return 'bounds'; }
     } else this.outT = 0;
@@ -301,37 +301,29 @@ export class TrapWatch {
   get suspect(): boolean { return this.np.suspect || this.sunkT > 0; }
 }
 
-// ---------------------------------------------------------------- designed spots and the load spot
+// ---------------------------------------------------------------- the load spot
 
-/** Where a designed spot stands relative to its place (the Square's start line, a dock's landing). */
-export function designedSpot(places: ReadonlyMap<string, { x: number; y: number; z: number }> | undefined, id: string): Spot | null {
-  const p = places?.get(id);
-  if (!p) return null;
-  const [ox, oz] = id === 'square' ? [0, 12] : id.startsWith('dock_') ? [2.5, 2.5] : [0, 0];
-  return { x: p.x + ox, y: p.y, z: p.z + oz };
-}
-
-export interface CheckpointLike { level: number; x: number; y: number; z: number; id?: string }
+export interface CheckpointLike { cell: CellId; x: number; y: number; z: number; id?: string }
 export type LoadVia = 'saved' | 'resolved' | 'near' | 'respawn';
 export interface LoadSpot<C extends CheckpointLike> { cp: C; via: LoadVia; reason: string }
 
 /**
- * Where a loaded game puts the Courier (docs/SAVES.md). A position is trusted only when the save's
- * world stamp matches the level just built; otherwise (or with no stamp) the progress stays but the
- * Courier starts at the level's designed respawn. A designed spot (by id) is resolved again in this
+ * Where a loaded game puts the Courier (project/archive/v1/SAVES.md). A position is trusted only when the save's
+ * world stamp matches the cell just built; otherwise (or with no stamp) the progress stays but the
+ * Courier starts at the cell's designed respawn. A designed spot (by id) is resolved again in this
  * world. Whatever comes out is then checked: not open ground, the nearest open ground within 10 m,
- * else the respawn. The level's colliders must be built and the queries refreshed.
+ * else the respawn. The cell's colliders must be built and the queries refreshed.
  */
 export function chooseLoadSpot<C extends CheckpointLike>(
   phys: Physics, saved: C, savedWorld: string | null, stamp: string | null,
-  resolve: (cp: C) => C | null, respawn: (level: number) => C,
+  resolve: (cp: C) => C | null, respawn: (cell: CellId) => C,
 ): LoadSpot<C> {
   let cp: C, via: LoadVia, reason: string;
   if (savedWorld === null || savedWorld !== stamp) {
-    cp = respawn(saved.level); via = 'respawn'; reason = savedWorld === null ? 'no world stamp' : 'world changed';
+    cp = respawn(saved.cell); via = 'respawn'; reason = savedWorld === null ? 'no world stamp' : 'world changed';
   } else if (saved.id) {
     const r = resolve(saved);
-    cp = r ?? respawn(saved.level); via = r ? 'resolved' : 'respawn'; reason = r ? `designed spot ${saved.id}` : `unknown spot ${saved.id}`;
+    cp = r ?? respawn(saved.cell); via = r ? 'resolved' : 'respawn'; reason = r ? `designed spot ${saved.id}` : `unknown spot ${saved.id}`;
   } else {
     cp = saved; via = 'saved'; reason = 'same world';
   }
@@ -339,7 +331,7 @@ export function chooseLoadSpot<C extends CheckpointLike>(
   if (!fault) return { cp, via, reason };
   const near = findOpenGround(phys, cp.x, cp.y, cp.z);
   if (near) return { cp: { ...cp, ...near, id: undefined } as C, via: 'near', reason: `${reason}; spot ${fault}` };
-  const rs = respawn(saved.level);
+  const rs = respawn(saved.cell);
   if (!spotFault(phys, rs.x, rs.y, rs.z)) return { cp: rs, via: 'respawn', reason: `${reason}; spot ${fault}, nothing open near` };
   const rn = findOpenGround(phys, rs.x, rs.y, rs.z);
   return { cp: rn ? ({ ...rs, ...rn } as C) : rs, via: 'respawn', reason: `${reason}; spot ${fault}, respawn nudged` };
