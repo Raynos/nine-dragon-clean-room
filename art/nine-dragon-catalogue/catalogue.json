@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T02:04:40.547193+00:00",
+  "updated": "2026-12-21T02:05:49.276571+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -6913,10 +6913,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "audit related native kit; remaster or extend; first-pass authored prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/worker-flat",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-court-window-bays-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/worker-flat"
+      ]
     },
     {
       "id": "micro-apartments.wall-socket-plate",
@@ -27434,6 +27437,18 @@
     }
   ],
   "packs": [
+    {
+      "name": "Lantern Court nine window bays V2",
+      "desc": "Actual nine recessed rooms behind original apartment view, 0.85–1.10m depths. Preserves 70,606 original exterior dressing triangles and six existing indoor modules; 27 depth, 18 side and nine alignment checks per LOD. Patch itself 52,474/19,374 tris. Native OpenGL ES photos use preview texture cap, not a game screenshot.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-court-window-bays-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-lantern-court-window-bays-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-lantern-court-window-bays-v2-2.webp"
+      ]
+    },
     {
       "name": "White Plum fractured ceramic debris V2",
       "desc": "Original magpie-and-blossom tile physically fractured into twelve matching pieces, plus nine secondary shards and three turned backs. 414/414 UV reconstruction checks; all 21 bodies settle within 1mm. 15,051/5,493/1,498 tris near/mid/far.",
