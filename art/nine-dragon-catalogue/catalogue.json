@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T05:58:20.732492+00:00",
+  "updated": "2026-12-21T05:59:20.362937+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -14434,10 +14434,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material/FX",
-      "scope": "Original fictional text and typographic RGBA asset, not a model",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-labels",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-four-street-voices-v2",
       "preview": null,
-      "acceptance": "Original source, atlas alpha, legible near view, correct surface aspect/scale."
+      "acceptance": "Original source, atlas alpha, legible near view, correct surface aspect/scale.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-labels"
+      ]
     },
     {
       "id": "urban-labels.book-shop",
@@ -14450,10 +14453,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material/FX",
-      "scope": "Original fictional text and typographic RGBA asset, not a model",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-labels",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-four-street-voices-v2",
       "preview": null,
-      "acceptance": "Original source, atlas alpha, legible near view, correct surface aspect/scale."
+      "acceptance": "Original source, atlas alpha, legible near view, correct surface aspect/scale.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-labels"
+      ]
     },
     {
       "id": "urban-labels.storage-sticker",
@@ -14466,10 +14472,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material/FX",
-      "scope": "Original fictional text and typographic RGBA asset, not a model",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-labels",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-four-street-voices-v2",
       "preview": null,
-      "acceptance": "Original source, atlas alpha, legible near view, correct surface aspect/scale."
+      "acceptance": "Original source, atlas alpha, legible near view, correct surface aspect/scale.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-labels"
+      ]
     },
     {
       "id": "urban-labels.station-boarding",
@@ -14482,10 +14491,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material/FX",
-      "scope": "Original fictional text and typographic RGBA asset, not a model",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-labels",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-four-street-voices-v2",
       "preview": null,
-      "acceptance": "Original source, atlas alpha, legible near view, correct surface aspect/scale."
+      "acceptance": "Original source, atlas alpha, legible near view, correct surface aspect/scale.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-labels"
+      ]
     },
     {
       "id": "vertical-courts.steel-x-truss-footbridge-module",
@@ -28181,6 +28193,21 @@
     }
   ],
   "packs": [
+    {
+      "name": "Four Street Voices civic and shop labels V2",
+      "desc": "Four existing urban labels, eight native near/mobile cards, zero prop models. Four original editable SVG and lettering designs in distinct print stocks, original headings and functional body text preserved; actual glyph coverage, ink contrast ≥7.17:1 in region QA and correct left-arrow direction. All 4 SVGs, 8 GLBs and 24 PNGs verified reproducible, native validation clean.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-four-street-voices-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 8,
+      "materialCarrierGLBs": 8,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-four-street-voices-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-four-street-voices-v2-2.webp",
+        "previews/ultra-four-street-voices-v2-3.webp"
+      ]
+    },
     {
       "name": "Quay Letterpress traditional local labels V2",
       "desc": "Four existing label rows, eight native straight-alpha/PBR carriers, zero new models. Distinct rent notice, repair tag, laundry placard and market price at exact 240×350/130×200/240×300/130×160mm dimensions. Actual workshop aperture and punched laundry screw holes, physical-scale receiver and matched source photos. 8 deterministic validated imports.",
