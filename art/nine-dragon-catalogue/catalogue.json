@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T07:06:22.705916+00:00",
+  "updated": "2026-12-21T07:07:34.461215+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -20864,10 +20864,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-terrace-botanica",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-needle-moss-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-terrace-botanica"
+      ]
     },
     {
       "id": "ultra-market-food.hero-napa-cabbage",
@@ -21026,10 +21029,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pedestrian-props",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-egret-post-parcel-cluster-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pedestrian-props"
+      ]
     },
     {
       "id": "ultra-pedestrian-props.decorative-fluted-casting",
@@ -28424,6 +28430,37 @@
     }
   ],
   "packs": [
+    {
+      "name": "Rain Needle • moss and grass island",
+      "desc": "Original footprint, 1,784 modeled moss leaves, sedge, feather sprays and fertile capsules near. Three native tiers; offline terrain adaptation proof and actual original terrace comparison.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-needle-moss-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-rain-needle-moss-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rain-needle-moss-v2-2.webp",
+        "previews/ultra-rain-needle-moss-v2-3.webp",
+        "previews/ultra-rain-needle-moss-v2-4.webp"
+      ]
+    },
+    {
+      "name": "Egret Post • stamped parcel cluster",
+      "desc": "Original East Quay parcel wrapper skins and positioning retained, real woven sleeve, threaded cord through pierced brass tag, bilingual waybill and relief wax seal. Three native tiers, one material draw.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-egret-post-parcel-cluster-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-egret-post-parcel-cluster-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-egret-post-parcel-cluster-v2-2.webp",
+        "previews/ultra-egret-post-parcel-cluster-v2-3.webp"
+      ]
+    },
     {
       "name": "Loquat Loom • rolled reed sleeping mat",
       "desc": "Original floor placement preserved; individually capped rushes, true over-under flax warp, woven loquat border and open double spiral. Native ray and placement checks, three LODs.",
