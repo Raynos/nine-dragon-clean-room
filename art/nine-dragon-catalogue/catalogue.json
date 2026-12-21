@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T01:12:25.886676+00:00",
+  "updated": "2026-12-21T01:16:51.736919+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -6416,10 +6416,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; first-pass authored prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/worker-flat",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-reed-bank-writing-desk-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/worker-flat"
+      ]
     },
     {
       "id": "micro-apartments.low-bedside-table",
@@ -7127,10 +7130,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "audit related native kit; remaster or extend; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/eighteen-steps",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eightfold-stair-landing-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/eighteen-steps"
+      ]
     },
     {
       "id": "street-architecture.wall-handrail",
@@ -7308,10 +7314,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-stair-architecture",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-plum-roof-strip-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-stair-architecture"
+      ]
     },
     {
       "id": "street-architecture.sheet-metal-eave",
@@ -12727,10 +12736,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target; first pass, not approved final art",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/bookshop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ferry-editions-book-display-v2",
       "preview": null,
-      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes."
+      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/bookshop"
+      ]
     },
     {
       "id": "bookshop.curved-open-printed-book",
@@ -27260,6 +27272,53 @@
     }
   ],
   "packs": [
+    {
+      "name": "Ferry Editions · book and magazine display V2",
+      "desc": "Existing angled book display in original bookshop remastered with nine independently bound books, original illustrated bilingual covers and spines, actual page bodies and stepped support rack. All nine titles readable on native reimport; 9 centre-thickness rays, 9 stop rays, four support feet, measured 0.5mm book/shelf gap. Near 23,310/mid 6,444 triangles, five deterministic SHA checks and zero validator errors/warnings. One original target; no copied cover art or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ferry-editions-book-display-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-ferry-editions-book-display-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Eightfold Landing 09 · fitted stair deck V2",
+      "desc": "Existing Eighteen Steps middle landing rebuilt as actual fitted cut-stone deck without removing original stair flights. Both tiers pass 714/714 route surface samples, 42 original adjoining tread controls, 18 bed/core controls within 0.001mm, 16 stone joints 6.88mm deep. 15,328/7,904 tris, source byte-identical, zero validator errors/warnings. Authentic connected native original staircase photographs; no actual game navmesh or physics claim.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eightfold-stair-landing-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-eightfold-stair-landing-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-eightfold-stair-landing-v2-2.webp"
+      ]
+    },
+    {
+      "name": "Moon Plum · lapped clay roof strip V2",
+      "desc": "Existing South Stair roof strip reauthored as actually layered dark-glazed cover/pan tiles, sculpted plum terminal seals, fired clay underside, same 1.2m lateral snap, 0.64m depth and 1:3.2 pitch. 48 contacts match mixed near/mid seams, eight measured real pan laps, 25 hollow barrel checks per tier. Near 51,114/mid 8,750 tris, 17/16 draws and 12 embedded maps, deterministic source and zero Khronos notices. Native art proof only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-plum-roof-strip-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-moon-plum-roof-strip-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-moon-plum-roof-strip-v2-2.webp",
+        "previews/ultra-moon-plum-roof-strip-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Reed Bank · animated writing desk V2",
+      "desc": "Existing worker-flat desk replaced with original fitted storage, rails, wood joinery and three independently opening drawers (actual exported clips travel 218/230/246mm). Both tiers preserve original desktop within 0.05mm; actual radio and stationery remain in place for native proof. Near 23,322/mid 13,454 triangles, exact rebuild and zero Khronos notices. Standalone furniture, no game interaction claim.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-reed-bank-writing-desk-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-reed-bank-writing-desk-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-reed-bank-writing-desk-v2-2.webp"
+      ]
+    },
     {
       "name": "Rill 041 · formed sheet-metal eave V2",
       "desc": "Existing South Stair 1.2×0.43m repeat and old mount/brackets preserved. New real folded copper mouth and underside gutter, shaped spout/edge return, layered support, exact repeat profiles. Native both tiers 49/49 through mouth/spout probes, 32 solid radial controls. Near 7,302/mid 3,590 triangles; zero Khronos errors/warnings/infos; native direct comparison. Static architectural art, no hydraulic performance or game integration claim.",
