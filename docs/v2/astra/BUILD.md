@@ -8,13 +8,13 @@
 
 ## What’s ready for a player
 
-| Plan | Build estimate | Available today | Open work |
-|---|---:|---|---|
-| [Levels 1–6](LEVELS-1-6.md) | 89% | Six districts, eight missions, three major bosses, both endings and return play. Story XP covers the full chapter. | First human run from a clean save. Check interruptions, pacing, late fights, touch readability and the desire to return. |
-| [City megabuild](CITY-MEGABUILD.md) | 25% | A vertical section of all 31 districts with 25 planned crossings. Six districts have active quest content. | Keep levels 7–20 gated until Jake has played the slice. The other 25 districts need authored routes, inhabitants and encounters. |
-| [Graphics Maxx](GRAPHICS-MAXX.md) | 62% | Occupied shopfronts, train interiors, changing street light, rain and shelter, case contact, resident faces, and desktop and phone camera work. | Specialist art outside the Square, peak cost, motion under load, physical phone checks and a fresh independent visual review. |
+| Plan | Built today | Further work |
+|---|---|---|
+| [Levels 1–6](LEVELS-1-6.md) | All eight main missions through both endings, six district stories, 24 contracts, two optional dungeons, three major bosses and return play. The chapter has 823 scripted voice lines. Story XP covers level six without grinding. | Polish the opening street, touch controls and the hardest camera turns. Check for interruptions and mistimed lines on a fresh run. |
+| [City megabuild](CITY-MEGABUILD.md) | Six of 31 districts have playable quests. The full section establishes the skyline and 25 planned crossings. | Keep levels 7–20 on hold until Jake plays the slice. The other 25 districts still need authored routes, inhabitants and encounters. |
+| [Graphics Maxx](GRAPHICS-MAXX.md) | Occupied shops, train interiors, resident faces, changing light, [rain and shelter](REALISM.md) and [new Foundry props](FOUNDRY.md#what-dot-built). | Improve material wear and motion at walking distance. Reduce [phone startup time and peak memory](PHONE-STARTUP.md). |
 
-These are estimates of production work. Recent changes include the route back from Gauge Yard, the camera under the market silk and the lighting cost of a street blackout. The hard counts come from the build and its checks. Six of 31 districts are playable. No PS5 comparison, independent score or hardware pass is implied.
+**Ready for a first playtest.** The table counts implemented content. Playtesting and device validation have a separate job. A fresh player can tell us whether the route feels rushed or hard to read. The iOS Simulator ran the opening, a walk and a saved refresh. A sustained run on the affected iPhone is still needed to judge whether the browser reload is fixed.
 
 The story budget is about an hour with room to listen and look around. The [desktop controller run](PHYSICS.md#1440--900-desktop-with-sound) reached the end in 26 minutes 14 seconds of game time. It knew the route. Judge the length from a new player’s run before changing payouts, inserting fights or shortening conversations.
 
