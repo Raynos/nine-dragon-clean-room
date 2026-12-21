@@ -75,6 +75,21 @@ The little pipe on the lower rim draws steam into the light from the face. The p
 
 The stripe across the old metal came from reading directional drip noise at an angle for corrosion. The shader now takes pits from the fine grain and uses drips only in the vertical projection. The same two texture reads cover the dial casing, boiler bars and return pipes.
 
+## Camera finish · keep ACES
+
+| ACES in the build | AgX at the same exposure |
+|---|---|
+| ![Blue cotton at the window](photos/foundry/film-cinema-same-aces.jpg) | ![The same cotton under AgX](photos/foundry/film-cinema-same-agx.jpg) |
+| ![The cook, white buns and dark shirt](photos/foundry/film-cook-same-aces.jpg) | ![Softer white lid and lifted apron](photos/foundry/film-cook-same-agx.jpg) |
+| ![Wet stripe on the paving](photos/foundry/film-wet-same-aces.jpg) | ![The same stripe under AgX](photos/foundry/film-wet-same-agx.jpg) |
+| Phone [window](photos/foundry/film-cinema-curp-aces.jpg) · [cook](photos/foundry/film-cook-curp-aces.jpg) · [paving](photos/foundry/film-wet-curp-aces.jpg) | Phone [window](photos/foundry/film-cinema-curp-agx.jpg) · [cook](photos/foundry/film-cook-curp-agx.jpg) · [paving](photos/foundry/film-wet-curp-agx.jpg) |
+
+AgX softens the bright signs. It also lifts the deep stalls and pulls the light on the street towards grey. Under the same exposure, ACES separates the blue clue from the window and the cook from the room. Keep the current curve and bloom. Revisit on a different lighting setup if the highlights obscure a face or an instruction.
+
+We compared twelve views on each renderer. In a local build we switched only the [output transform](../../../v2/src/look/post.ts) between ACES and AgX inside the final pass. The existing B preset adds its own contrast and colour, so it would change several things at once. The first WebGPU trial advanced the temporal history and changed the control by an average 0.57 channel levels. We repeated it from the same resolved picture. Switching back to ACES gave identical controls for all 24 final comparisons.
+
+For each image, take display luma on the 0–255 scale, then subtract the fifth percentile from the 95th. The average span was 151.4 with ACES and 112.1 with AgX on desktop WebGPU. In the WebGL2 phone layout it was 148.2 and 110.5. Under ACES about 0.12% of desktop pixels and 0.13% of phone pixels had luma at least 250, against less than 0.01% under AgX. These are measurements of the selected views, not a target to maximise.
+
 ## One route for every comparison
 
 Start at [Shan’s opening mark](../../../v2/src/chapter/direction.ts) and follow [Covered Road](../../../v2/src/look/street-plan.ts) east from x = −104 to −64 m. Use z = −28.5 m as the centreline. At the noodle counter look down, at the first bridge look up, at Mei’s frontage turn back, then stop at the tea counter and look into the Square. Repeat from the other end. Take the red stair and look down through the rails. Repeat while ignoring Shan, with the HUD on. Do one climb in the dry and one during a shower.
