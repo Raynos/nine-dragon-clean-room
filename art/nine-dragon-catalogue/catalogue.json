@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T09:18:55.690466+00:00",
+  "updated": "2026-12-21T09:22:16.111917+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -25953,10 +25953,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lastmaker-tools",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinnabar-fan-swatch-library-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lastmaker-tools"
+      ]
     },
     {
       "id": "ultra-lastmaker-tools.lastmakers-pair",
@@ -26035,10 +26038,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lastmaker-tools",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-three-martins-spool-stand-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lastmaker-tools"
+      ]
     },
     {
       "id": "ultra-rain-ferry-dry-goods.nine-ferries-carton",
@@ -26560,10 +26566,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jadefold-supper-house",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jadefall-sea-fan-v2",
       "preview": "previews/ultra-jadefold-supper-house-sea-fan-celadon.webp",
-      "acceptance": "Editable metric source, actual visual proof, map/LOD tests, attribution/provenance."
+      "acceptance": "Editable metric source, actual visual proof, map/LOD tests, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jadefold-supper-house"
+      ]
     },
     {
       "id": "ultra-rainfilm-materials.soot-fired-brick",
@@ -28944,6 +28953,51 @@
   ],
   "packs": [
     {
+      "name": "Jadefall • Sea Fan glazed sconce",
+      "desc": "Real closed molded scallop ceramic shell with 18.5mm flute relief, 470 native thickness probes, formed wall-side fitting and exact original envelope/datum. Decorative unlit art, no gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jadefall-sea-fan-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-jadefall-sea-fan-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-jadefall-sea-fan-v2-2.webp",
+        "previews/ultra-jadefall-sea-fan-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Cinnabar Fan • leather swatch library",
+      "desc": "Five curved closed leather samples, physically punched gauge openings and 260/160/100 modeled stitch runs; no adjacent sample overlap. Original envelope within .2mm, 1.50–2.325mm hide thickness.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinnabar-fan-swatch-library-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cinnabar-fan-swatch-library-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cinnabar-fan-swatch-library-v2-2.webp",
+        "previews/ultra-cinnabar-fan-swatch-library-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Three Martins • bobbin stand",
+      "desc": "Three independently movable bored bobbins, distinctive actual crosswind and parallel/plaited thread geometry, original mill tickets and exact mounting envelope. High close-tier detail, not console profiled.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-three-martins-spool-stand-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-three-martins-spool-stand-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-three-martins-spool-stand-v2-2.webp",
+        "previews/ultra-three-martins-spool-stand-v2-3.webp"
+      ]
+    },
+    {
       "name": "Twin Larch 42 • sculpted shoemakers’ lasts",
       "desc": "Two asymmetric anatomical lasts and two detachable keyed instep blocks; 51mm animated lift with actual 13.49–15.57mm wood recess depths. Original bounds, 247 sampled rays per hand per tier, native 3 verified rebuilds.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-twin-larch-pair-v2",
@@ -28985,7 +29039,8 @@
       "preview": "previews/ultra-kingfisher-enamel-tower-v2-1.webp",
       "morePreviews": [
         "previews/ultra-kingfisher-enamel-tower-v2-2.webp",
-        "previews/ultra-kingfisher-enamel-tower-v2-3.webp"
+        "previews/ultra-kingfisher-enamel-tower-v2-3.webp",
+        "previews/ultra-kingfisher-enamel-tower-v2-assembly.webp"
       ]
     },
     {
