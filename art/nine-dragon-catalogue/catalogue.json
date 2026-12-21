@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T01:29:43.418304+00:00",
+  "updated": "2026-12-21T01:31:13.836344+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -861,10 +861,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-understreet-supply",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-snow-plum-counter-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-understreet-supply"
+      ]
     },
     {
       "id": "eighteen-steps.worn-granite-stair-module",
@@ -7563,10 +7566,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wui-yee-architecture",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-reed-water-corner-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wui-yee-architecture"
+      ]
     },
     {
       "id": "street-architecture.exposed-masonry-patch",
@@ -27318,6 +27324,31 @@
   ],
   "packs": [
     {
+      "name": "Snow Plum refrigerated counter V2",
+      "desc": "Six removable pans, curved glazing, open rear and ventilation geometry. 24/24 support contacts and 15/15 native badge sightlines. 34,388/19,418 tris; original floor anchors.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-snow-plum-counter-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-snow-plum-counter-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-snow-plum-counter-v2-2.webp",
+        "previews/ultra-snow-plum-counter-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Reedwater celadon corner V2",
+      "desc": "Thirty real pieces in ten courses with original egret mural, 90° bullnose, shaped lotus seals and actual chipped glaze. Exact 177 mm wings/1.20m stack; 25,796/11,718 tris.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-reed-water-corner-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-reed-water-corner-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-reed-water-corner-v2-2.webp"
+      ]
+    },
+    {
       "name": "Coral Bell Window 05 / glazed window trough V2",
       "desc": "Planted trough with fuchsia bells and companion foliage, two original hook interfaces revised from gaps to 0.11 mm. 74,550/25,052 tris; native both tiers and exact rebuild. Inspection mesh, not device-tested.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-coral-bell-window-box-v2",
@@ -27325,7 +27356,9 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-coral-bell-window-box-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-coral-bell-window-box-v2-2.webp"
+      ]
     },
     {
       "name": "Twelve Tide split-cane lantern form V2",
