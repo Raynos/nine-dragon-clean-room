@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T07:14:48.243137+00:00",
+  "updated": "2026-12-21T07:16:48.251482+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -20420,10 +20420,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-horology",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-river-heron-pocket-chronometer-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-horology"
+      ]
     },
     {
       "id": "ultra-horology.brass-inspection-lens",
@@ -21056,10 +21059,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pedestrian-props",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bronze-swallow-quay-casting-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pedestrian-props"
+      ]
     },
     {
       "id": "ultra-pedestrian-props.painted-ceramic-tea-flask",
@@ -28445,6 +28451,36 @@
     }
   ],
   "packs": [
+    {
+      "name": "Bronze Swallow • decorative quay post",
+      "desc": "Original East Quay casting geometry and envelope intact, raised bronze front/back swallow cartouches and two pierced rings. Actual native clear aperture controls and one draw per tier.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bronze-swallow-quay-casting-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-bronze-swallow-quay-casting-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-bronze-swallow-quay-casting-v2-2.webp",
+        "previews/ultra-bronze-swallow-quay-casting-v2-3.webp"
+      ]
+    },
+    {
+      "name": "River Heron • cased pocket chronometer",
+      "desc": "Original case footprint, engraved guilloché dial, separately settable blued hands, actual linked fob and folding walnut case. Native fit and movement evidence.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-river-heron-pocket-chronometer-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-river-heron-pocket-chronometer-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-river-heron-pocket-chronometer-v2-2.webp",
+        "previews/ultra-river-heron-pocket-chronometer-v2-3.webp"
+      ]
+    },
     {
       "name": "Pearl Escale • enamel mantel clock",
       "desc": "Original green tambour case and bounds preserved; open rear service port with three pierced physical toothed wheels, separate moving hands and actual native inspected rear movement.",
