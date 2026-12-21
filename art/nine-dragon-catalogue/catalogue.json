@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T06:12:19.050558+00:00",
+  "updated": "2026-12-21T06:14:02.013675+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -12627,10 +12627,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered authored production target, first-pass prototype",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/apothecary",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cassia-ledger-v3",
       "preview": null,
-      "acceptance": "Editable source, metric bounds, actual rendered evidence, LOD and placement guidance."
+      "acceptance": "Editable source, metric bounds, actual rendered evidence, LOD and placement guidance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/apothecary"
+      ]
     },
     {
       "id": "apothecary.open-herb-drawer",
@@ -12645,10 +12648,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered authored production target, first-pass prototype",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/apothecary",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cassia-ledger-v3",
       "preview": null,
-      "acceptance": "Editable source, metric bounds, actual rendered evidence, LOD and placement guidance."
+      "acceptance": "Editable source, metric bounds, actual rendered evidence, LOD and placement guidance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/apothecary"
+      ]
     },
     {
       "id": "apothecary.ornate-suspended-pan-balance",
@@ -12846,10 +12852,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered authored production target, first-pass prototype",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tailor",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-needle-cutting-table-v2",
       "preview": null,
-      "acceptance": "Editable source, metric bounds, actual rendered evidence, LOD and placement guidance."
+      "acceptance": "Editable source, metric bounds, actual rendered evidence, LOD and placement guidance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tailor"
+      ]
     },
     {
       "id": "tailor.decorative-ironing-station",
@@ -28238,6 +28247,37 @@
     }
   ],
   "packs": [
+    {
+      "name": "Plum Needle tailor cutting and pattern table V2",
+      "desc": "Exact V2.1 TL05 donor, turned timber, three actual drafted patterns, jacquard overhang, fitted drawer, shears/tape/pins. Native 44434/14540/8025 triangles, eight material sections; nine drawer rays and true open grips, original tabletop pattern clearance 1.75–3.37mm. Reproducible native validators clean.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-needle-cutting-table-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-plum-needle-cutting-table-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-plum-needle-cutting-table-v2-2.webp",
+        "previews/ultra-plum-needle-cutting-table-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Cassia Ledger fitted apothecary drawer bank and stock drawer V3",
+      "desc": "Two canonical model revisions, six native GLBs. Original three 2×7 bay layout, 42 labels and three 95/115/165mm extended drawers retained. Real accessible cavities, 41 separate mounted drawers plus one detached drawer/socket, native 270mm inspect-return clip. 912 geometry tests zero collisions, 2.5mm clearance. Bank 137208/68154/14714 tris, drawer 4995/1995/388, far bank 44 draws. Actual old/native matched cabinet and drawer photos.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cassia-ledger-v3",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 6,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cassia-ledger-v3-1.webp",
+      "morePreviews": [
+        "previews/ultra-cassia-ledger-v3-2.webp",
+        "previews/ultra-cassia-ledger-v3-3.webp",
+        "previews/ultra-cassia-ledger-v3-4.webp"
+      ]
+    },
     {
       "name": "Blue Wok sloped exhaust canopy V2",
       "desc": "Exact original 21 canopy components and original 21 cooker components unchanged; metric socket/extents. Twin genuine S-vane filter cassettes, rolled steel rim and radial folds; 12579/6609/3593 tris, 3 draws; 30 filter aperture/36 solid, 25 bore/24 annulus controls and zero cooker clashes each. Decorative art.",
