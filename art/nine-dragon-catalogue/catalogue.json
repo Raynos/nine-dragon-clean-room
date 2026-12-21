@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T07:20:53.969583+00:00",
+  "updated": "2026-12-21T07:24:31.508122+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -21853,10 +21853,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-threshold-hardware",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-mile-kowloon-plaque-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-threshold-hardware"
+      ]
     },
     {
       "id": "ultra-threshold-hardware.peony-fret-medallion",
@@ -21934,10 +21937,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ornament-workshop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-cloud-carved-bracket-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ornament-workshop"
+      ]
     },
     {
       "id": "ultra-ornament-workshop.carved-carp-plaque",
@@ -28478,6 +28484,37 @@
     }
   ],
   "packs": [
+    {
+      "name": "Willow Cloud • painted cloud bracket",
+      "desc": "Original 1,236 structural donor triangles retained; sculpted winter plum, swallows, cloud scrolls, tenon cheeks and thunder-key frieze. Actual 17.31mm carved relief, exact AABB and wall/beam interfaces.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-cloud-carved-bracket-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-willow-cloud-carved-bracket-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-willow-cloud-carved-bracket-v2-2.webp",
+        "previews/ultra-willow-cloud-carved-bracket-v2-3.webp",
+        "previews/ultra-willow-cloud-carved-bracket-v2-4.webp"
+      ]
+    },
+    {
+      "name": "Jade Mile Kiln • Kowloon lane plaque",
+      "desc": "Original four mounts and envelope retained; double-fired aged enamel, 0.84 mm raised numbers and true open numeral counter. Native relief and tier proof.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-mile-kowloon-plaque-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-jade-mile-kowloon-plaque-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-jade-mile-kowloon-plaque-v2-2.webp",
+        "previews/ultra-jade-mile-kowloon-plaque-v2-3.webp"
+      ]
+    },
     {
       "name": "Swan Kerf • joinery stool",
       "desc": "Actual 94×27mm handle opening, four fitted mortises and separately wedged tenons, pierced swallow aprons. Seat lift native proof with fixed grounded frame, three LODs.",
