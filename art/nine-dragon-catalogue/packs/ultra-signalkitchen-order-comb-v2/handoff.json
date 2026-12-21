@@ -1,0 +1,58 @@
+{
+  "title": "Swallow Pass 12 / restaurant receipt rack",
+  "canonical": [
+    "markets-food.restaurant-receipt-rack"
+  ],
+  "designs": 1,
+  "newlyLinkedRows": 0,
+  "archives": [
+    {
+      "file": "game-kit.zip",
+      "bytes": 1813040,
+      "sha256": "1fa16895a3a283be3cc6f68f95bdee24f400474048b582a7bdee6512a6b498e2"
+    },
+    {
+      "file": "editable-source.zip",
+      "bytes": 41720,
+      "sha256": "32784fe407f6ef4d5c7b07dac09e53f91f32534fb0c719ff8ee617c7a33e5cb5"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "proofs/swallow-pass-01.jpg",
+      "bytes": 138806,
+      "sha256": "bbd4e0f163127c8e0b5b7af8a9cad8272897bfee00566e15fb20840b48abc9ab",
+      "pixels": [
+        1024,
+        774
+      ]
+    },
+    {
+      "file": "proofs/swallow-pass-02.jpg",
+      "bytes": 171907,
+      "sha256": "62bd22212921dae6850744b2303e7df6eeb3637cbecce433a8c5932fea945222",
+      "pixels": [
+        1024,
+        774
+      ]
+    },
+    {
+      "file": "proofs/swallow-pass-03.jpg",
+      "bytes": 175622,
+      "sha256": "cffe481fd8fa9349117ed4d8727e5afdda8b1feaca183bc33ff3015085124771",
+      "pixels": [
+        1412,
+        567
+      ]
+    },
+    {
+      "file": "proofs/swallow-pass-04.jpg",
+      "bytes": 116780,
+      "sha256": "b14b0598989a4e0c3d14d19662a918ebfb2e739827f3eb6d61a01d2fcd5a2a49",
+      "pixels": [
+        1024,
+        774
+      ]
+    }
+  ]
+}

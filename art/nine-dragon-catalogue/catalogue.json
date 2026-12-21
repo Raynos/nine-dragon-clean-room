@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T03:05:09.186770+00:00",
+  "updated": "2026-12-21T03:06:57.120987+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -8749,10 +8749,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "audit related native kit; remaster or extend; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-cafe",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-bridge-canister-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-cafe"
+      ]
     },
     {
       "id": "markets-food.tea-cup-set",
@@ -8861,10 +8864,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-steam-alley-food",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-market-riverbend-radish-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-steam-alley-food"
+      ]
     },
     {
       "id": "markets-food.chili-bunch",
@@ -9008,10 +9014,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-north-market-prep",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-signalkitchen-order-comb-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-north-market-prep"
+      ]
     },
     {
       "id": "markets-food.countertop-menu-stand",
@@ -27668,6 +27677,43 @@
     }
   ],
   "packs": [
+    {
+      "name": "Riverbend spring harvest radish bundle V2",
+      "desc": "Exact Steam Alley donor, five differently shaped roots, forked feeder tails, fifteen lobed leaves, real sedge tie and printed paper tag. 25,628/8,760/2,020 tris one draw vs old seven. 45 root thickness and 27 tag rays across tiers; native matched proof.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-market-riverbend-radish-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-market-riverbend-radish-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-market-riverbend-radish-v2-2.webp"
+      ]
+    },
+    {
+      "name": "Mist Bridge jasmine tea canister V2",
+      "desc": "Actual central shelf tin, four neighbours retained. Hollow embossed decorated tin, original bridge lithograph, tea pearls and detachable animated cap. 27,149/9,461/4,353 tris, three draws; 28 native poses keep ≥1.48mm clearance to body/tea and ≥30mm to neighbors, seven clear mouth rays.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-bridge-canister-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-mist-bridge-canister-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-mist-bridge-canister-v2-2.webp"
+      ]
+    },
+    {
+      "name": "Swallow Pass 12 restaurant receipt rack V2",
+      "desc": "Four separate two-sided printed curled receipts, bent rollers/retainers, open cast supports, two-sided stall sign. Exact donor 490×143×327.5mm envelope, both feet and four centerlines, eight paper/roller and six open upright native checks each tier. 17,492/3,360/788 tris one draw; old near 2,110 tris/seven draws, near deliberately denser.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-signalkitchen-order-comb-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-signalkitchen-order-comb-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-signalkitchen-order-comb-v2-2.webp",
+        "previews/ultra-signalkitchen-order-comb-v2-3.webp"
+      ]
+    },
     {
       "name": "Sable Crane soy-sauce cruet V2",
       "desc": "Exact donor height 229mm, envelope within 0.72mm, real amber double-wall, dark liquid section and custom crane label, decorative opposed hollow cap tips. Six direct GLB cavity probes 14.4–15.1mm and four lip controls per tier. 7,432/3,856/1,552 tris, 5/5/1 draws. Native GLES alpha approx; actual near/mid transmission and IOR material, game untested.",
