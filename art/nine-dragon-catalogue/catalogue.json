@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T02:38:18.793187+00:00",
+  "updated": "2026-12-21T02:40:57.431877+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -8305,10 +8305,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-return-yard",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-spring-jug-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-return-yard"
+      ]
     },
     {
       "id": "street-clutter.bucket-stack",
@@ -8391,10 +8394,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-return-yard",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-lane-offcuts-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-return-yard"
+      ]
     },
     {
       "id": "street-clutter.cable-coil",
@@ -13063,10 +13069,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target; first pass, not approved final art",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/bookshop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-copper-rule-reading-desk-v2",
       "preview": null,
-      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes."
+      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/bookshop"
+      ]
     },
     {
       "id": "clockmaker.regulator-wall-clock",
@@ -27566,6 +27575,44 @@
     }
   ],
   "packs": [
+    {
+      "name": "Copper Rule reading counter V2",
+      "desc": "Original desk exact fit, animated 235mm drawer travel and three lined wells. 10,020/4,268/858 tris, one material/two draws. 35 worktop comparisons within 0.05mm, 12 foot checks, 21/63 well/frame tests each tier. Composable with Passing Waters almanac without removing 2,000 unrelated triangles.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-copper-rule-reading-desk-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-copper-rule-reading-desk-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-copper-rule-reading-desk-v2-2.webp",
+        "previews/ultra-copper-rule-reading-desk-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Pearl Lane reclaimed joinery pile V2",
+      "desc": "Four courses of reclaimed joinery, eleven pieces plus curls. Through-mortises and peg bore, six supported upper members, original envelope within 0.1um. Native matched donor proof. 3,156/1,664/872 tris one draw per LOD.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-lane-offcuts-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-pearl-lane-offcuts-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pearl-lane-offcuts-v2-2.webp"
+      ]
+    },
+    {
+      "name": "Jade Spring refill jug V2",
+      "desc": "Exact 425mm Return Yard AABB (far within 0.026mm), original hollow neck and molded loop; 9 handle aperture rays, 4 solid controls and 32 interior rays each tier. 17,828/8,274/2,224 tris, 2/2/1 draws. Native GLES alpha proxy; transmission validation in destination engine pending.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-spring-jug-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-jade-spring-jug-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-jade-spring-jug-v2-2.webp",
+        "previews/ultra-jade-spring-jug-v2-3.webp"
+      ]
+    },
     {
       "name": "Cloud Braid cane steamer basket assembly V2",
       "desc": "Three nested woven baskets, physically interlocking shoulders, propped lid and five pleated dumplings. Actual West Market stall placement, all tiers clear kettle and preserve 177,352 donor triangles. 24,696/9,746/2,338 tris, 6/3/3 draws; 24 contacts, 24 open/30 slat/36 wall controls per tier.",

@@ -1,0 +1,67 @@
+{
+  "title": "Copper Rule / reading desk",
+  "canonical": [
+    "bookshop.bookshop-reading-counter"
+  ],
+  "designs": 1,
+  "newlyLinkedRows": 0,
+  "archives": [
+    {
+      "file": "game-kit.zip",
+      "bytes": 525959,
+      "sha256": "6f2c0a6c455ba0ee4403a7d26933001e68bccdbcc329cda619d6f1369caaf8a8"
+    },
+    {
+      "file": "editable-source.zip",
+      "bytes": 38255,
+      "sha256": "50b14ae30d2c150b5d4989e319a2ead215f78877b998f360941c0153bf528514"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "proofs/copper-rule-01.jpg",
+      "bytes": 215148,
+      "sha256": "0f66572b6988a01f7b11e30d86457b4259fbf183b5ff73df72c8fdf4f0ff83d0",
+      "pixels": [
+        1120,
+        802
+      ]
+    },
+    {
+      "file": "proofs/copper-rule-02.jpg",
+      "bytes": 188631,
+      "sha256": "3c745d383470d90d076ffdb972fe97e8c1cfe8df9877b0c552dcca05ed7390e8",
+      "pixels": [
+        1120,
+        802
+      ]
+    },
+    {
+      "file": "proofs/copper-rule-03.jpg",
+      "bytes": 214714,
+      "sha256": "ed0127eabb976b3efaf2178cfdbd2c61219625268cdef4cc323ac7f2912a0763",
+      "pixels": [
+        1120,
+        802
+      ]
+    },
+    {
+      "file": "proofs/copper-rule-04.jpg",
+      "bytes": 200772,
+      "sha256": "07b83d03cbfca2e65f7c3e27f9ac0546a4872c7f1f761ab73cd5d3563fed1b1c",
+      "pixels": [
+        1502,
+        592
+      ]
+    },
+    {
+      "file": "proofs/copper-rule-05.jpg",
+      "bytes": 216451,
+      "sha256": "77f463121743ad7033a370522e608c10bc60f547a98508c6fd734d91c021100a",
+      "pixels": [
+        1502,
+        592
+      ]
+    }
+  ]
+}
