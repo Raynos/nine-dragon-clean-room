@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T06:15:21.052561+00:00",
+  "updated": "2026-12-21T06:17:30.480095+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -12714,10 +12714,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered authored production target, first-pass prototype",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/apothecary",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-moth-display-case-v2",
       "preview": null,
-      "acceptance": "Editable source, metric bounds, actual rendered evidence, LOD and placement guidance."
+      "acceptance": "Editable source, metric bounds, actual rendered evidence, LOD and placement guidance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/apothecary"
+      ]
     },
     {
       "id": "apothecary.wrapped-herb-paper-packet",
@@ -12732,10 +12735,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered authored production target, first-pass prototype",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/apothecary",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mulberry-fold-v3",
       "preview": null,
-      "acceptance": "Editable source, metric bounds, actual rendered evidence, LOD and placement guidance."
+      "acceptance": "Editable source, metric bounds, actual rendered evidence, LOD and placement guidance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/apothecary"
+      ]
     },
     {
       "id": "apothecary.hollow-mortar-and-decorative-pestle",
@@ -28262,6 +28268,36 @@
     }
   ],
   "packs": [
+    {
+      "name": "Amber Moth glass counter display case V2",
+      "desc": "Original exact external envelope within .001mm and seven watertight panes; added rear shelf clears existing jars by 22mm and original pouches by 56mm. Native seven-group unchanged fixture 46024 triangles. 8166/6702/1802 model tris, 3/3 deterministic clean; matched optical-v-solid and actual WebGL2 native renders, no game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-moth-display-case-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-amber-moth-display-case-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-amber-moth-display-case-v2-2.webp",
+        "previews/ultra-amber-moth-display-case-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Mulberry Fold wrapped herb packet group V3",
+      "desc": "Original three package group, one canonical prop target. Real folded gables and two-ply crossed cord, rear peel-back reveals curled herbs. Native stack crossings removed, 0.045mm seating clearance instead of 3mm hovering. 90 open sample rays depth 5.57–12mm and 30 solid controls. 24076/5368/1489 tris, 22/21/3 draws; native deterministic.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mulberry-fold-v3",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-mulberry-fold-v3-1.webp",
+      "morePreviews": [
+        "previews/ultra-mulberry-fold-v3-2.webp",
+        "previews/ultra-mulberry-fold-v3-3.webp"
+      ]
+    },
     {
       "name": "Orchid Kiln No.07 vitreous squat pan V2",
       "desc": "Exact original 01_Squat_pan donor 3188 tris. Genuine deep vitreous bowl, cast recessed rim, willow transfer and raised toes; removable strainer 13/11/9 open holes, 60/52/44 clear and 12/10/8 solid controls. Original divider gap 57.5mm. 33030/18754/8018 tris four draws, verified deterministic and native validator clean. Static art, no plumbing.",
