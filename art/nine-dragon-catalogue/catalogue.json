@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T05:36:29.392896+00:00",
+  "updated": "2026-12-21T05:38:11.398668+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -14717,10 +14717,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype; not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cobbler-workshop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wren-and-awl-shoe-shelf-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cobbler-workshop"
+      ]
     },
     {
       "id": "old-street-cobbler.shoe-repair-bench",
@@ -14733,10 +14736,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype; not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cobbler-workshop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-last-linden-shoe-repair-bench-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cobbler-workshop"
+      ]
     },
     {
       "id": "vendor-carts.street-food-steamer-cart",
@@ -27995,6 +28001,34 @@
     }
   ],
   "packs": [
+    {
+      "name": "Last & Linden fitted shoe repair bench V2",
+      "desc": "Exact 15 V3B bench components, actual independent 320/275mm drawer travel. 35 poses×3 tiers zero triangle overlaps with chassis, each other or 182 original adjacent props. 141 contacts across 13 original tabletop objects, 60 clear/48 solid dog-hole probes per tier. 23928/14352/4898 tris, three draws, validator clean.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-last-linden-shoe-repair-bench-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "preview": "previews/ultra-last-linden-shoe-repair-bench-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-last-linden-shoe-repair-bench-v2-2.webp",
+        "previews/ultra-last-linden-shoe-repair-bench-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Wren & Awl fitted shoe shelf V2",
+      "desc": "Exact five original deck heights and four floor sockets. Sculpted 15-plank figure, 20 open mortises and through tenons with 1.4mm clearance. 480 surface, 450 sole and 45 carton probes/tier. No intersections with 30 original shoes or 10 cartons. 27414/16702/9934 tris, seven draws; native validator clean.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wren-and-awl-shoe-shelf-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "preview": "previews/ultra-wren-and-awl-shoe-shelf-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-wren-and-awl-shoe-shelf-v2-2.webp",
+        "previews/ultra-wren-and-awl-shoe-shelf-v2-3.webp"
+      ]
+    },
     {
       "name": "South Bank Court fitted lace trainer V2",
       "desc": "Native left/right V3B shelf shoes, woven canvas, green suede dart, gum chevrons, 65.5mm deep collar and ten actual bored eyelets per shoe. Six GLBs at 52656/24806/9138 triangles per shoe, one draw. Zero cotton/metal clashes across 60 holes; corrected middle pair position by 85mm and 1.5mm vertical, 18 tier/mount installs zero obstacles. Static shelf props, not wearable rigs.",
