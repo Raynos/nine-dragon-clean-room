@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T05:30:31.618594+00:00",
+  "updated": "2026-12-21T05:31:43.970383+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -13616,10 +13616,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target; first pass, not approved final art",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/entrance-modules",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-orchid-teak-door-v2",
       "preview": null,
-      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes."
+      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/entrance-modules"
+      ]
     },
     {
       "id": "entrance-modules.double-track-domestic-glass-slider",
@@ -14597,10 +14600,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype; not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cobbler-workshop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-gold-service-counter-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cobbler-workshop"
+      ]
     },
     {
       "id": "old-street-cobbler.boot-with-fitted-eyelets",
@@ -27977,6 +27983,32 @@
     }
   ],
   "packs": [
+    {
+      "name": "Old Gold exterior cobbler service counter V2",
+      "desc": "Exact original V3B shelf center, 1.75×.37m and .992m worktop elevation. CC0 Wood092 source scan, formed brass edge and bilingual service plaque, open rolled steel braces. 2442/1866/1642 tris one draw, 18 wall/25 surface controls plus four clear brace rays per tier. Not engineering or game integration certification.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-gold-service-counter-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-old-gold-service-counter-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-old-gold-service-counter-v2-2.webp",
+        "previews/ultra-old-gold-service-counter-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Amber Orchid paired teak storefront doors V2",
+      "desc": "Exact original 2.03×2.33m opening and paired 875mm leaves; separate real glass and independent native 70-degree clips near/mid. Floral brass relief, fitted wood panels and original header inscription. 26462/15790/5702 tris; 15 sampled swing poses on each LOD zero moving-frame or between-leaf intersection. Validation zero errors/warnings, two unused-object infos due to deliberate separate materials/markers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-orchid-teak-door-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-amber-orchid-teak-door-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-amber-orchid-teak-door-v2-2.webp",
+        "previews/ultra-amber-orchid-teak-door-v2-3.webp"
+      ]
+    },
     {
       "name": "Magnolia Ward clinic privacy door V2",
       "desc": "Exact native donor, pleated opaque linen sandwiched in two genuine glass sheets, bilingual plaque and changing occupancy flag. 405 privacy rays per tier, 96-degree swing across 41 sampled poses, 854mm clear opening. 47732/24208/10700 triangles, five draws; deterministic and validator clean.",
