@@ -62,11 +62,25 @@ export function gable(g: Geo, phone: boolean) {
   const { x, z } = DECKS.gable;
   g.at(x, 6, z, -Math.PI / 2);
   // Supper offerings around a bronze incense brazier.
-  g.hex(WALNUT).post(4.4, 0.96, 0.82, 0, 0, -1.42);
-  g.hex(CINNABAR).box(4.48, 0.082, 0.865, 0, 0.938, -1.425);
-  g.hex(BRASS).lathe([[0.166, 0], [0.239, 0.064], [0.189, 0.132], [0.299, 0.241],
-    [0.322, 0.414], [0.367, 0.428], [0.362, 0.464], [0.284, 0.449]], 16, 0, 0.97, -1.39);
-  g.hex(INK).cyl(0.304, 0.309, 0.039, 14, 0, 1.384, -1.39);
+  // An old offering chest. Inset panels keep the feet and rails in silhouette.
+  g.hex(0x39231c).box(4.31,.723,.723,0,.501,-1.424);
+  for (const y of [.126,.765,.869]) g.hex(WALNUT).box(4.39,.067,.811,0,y,-1.42);
+  for (let i=-2; i<=2; i++) {
+    const u = i * 1.064;
+    g.hex(WALNUT).post(.113,.946,.814,u,0,-1.42);
+    g.hex(BRASS).post(.125,.097,.826,u,0,-1.42);
+    if (i===2) continue;
+    g.hex(0x7c3021).box(.858,.49,.052,u+.532,.45,-1.049);
+    for (const y of [.218,.681]) g.hex(0xbb7842).box(.852,.012,.018,u+.532,y,-1.02);
+    g.hex(BRASS).cyl(.061,.056,.028,10,u+.532,.588,-1.031,'z');
+    g.hex(INK).tube([V3(u+.532,.59,-.986),V3(u+.484,.548,-.968),V3(u+.532,.489,-.966),
+      V3(u+.58,.548,-.968),V3(u+.532,.59,-.986)],.009,5);
+  }
+  g.hex(CINNABAR).box(4.48,.082,.865,0,.938,-1.425);
+  g.hex(BRASS).box(4.48,.011,.869,0,.925,-1.425);
+  g.hex(0x8b2315).box(1.164,.004,.866,0,.981,-1.425).box(1.164,.32,.019,0,.822,-.99);
+  for(const s of BOTH) g.hex(BRASS).box(.026,.31,.021,s*.533,.823,-.985);
+  g.hex(0x42312b).cyl(.239,.238,.039,18,0,1.38,-1.39);
   for (let j = -2; j <= 2; j++) {
     g.at(j * 0.054, 1.41, -1.39, 0, j * 0.094, -j * 0.162);
     g.hex(BRASS).post(0.018, 0.57, 0.017);

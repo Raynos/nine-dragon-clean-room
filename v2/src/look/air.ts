@@ -24,7 +24,7 @@ export interface Air {
   setOpenGround(x0: number, x1: number, z0: number, z1: number, y: number): void;
   /** A big light the mist carries: a glowing well, a neon street behind a block. `size` is its core in metres. Up to 6 (3 on phone); later ones are dropped. */
   addGlow(x: number, y: number, z: number, r: number, g: number, b: number, size?: number): boolean;
-  addSteam(x: number, y: number, z: number, size?: number): void;
+  addSteam(x: number, y: number, z: number, size?: number, rise?: number, density?: number): void;
   /**
    * A column of steam that goes up and thins: from (x, y, z), `r` wide at its foot, to `top`. It climbs at about
    * `speed` metres a second (the speed of whoever rides it), and a puff near the eye is not drawn, so that from
@@ -184,7 +184,10 @@ export function makeAir(ctx: LookCtx, scene: THREE.Scene): Air {
   const air: Air = {
     density, floorDensity, mistHeight, glow, depthGlow, scatter, rain, splashes, steam: null, fogAt,
     setOpenGround(x0, x1, z0, z1, y) { open.value.set(x0, x1, z0, z1); openY.value = y; },
-    addSteam(x, y, z, size = 1) { emitters.push(x, y, z, size); ups.push(2.6 * size, 0, 1, 2); },
+    addSteam(x, y, z, size = 1, rise = 2.6 * size, density = 2) {
+      emitters.push(x, y, z, size);
+      ups.push(rise, 0, 1, density);
+    },
     addColumn(x, y, z, r, top, speed = 8) {
       // (a puff lives 4.5 s at rate 1: this many of them, each `r` across, fill the height without gaps)
       const rise = top - y, rate = Math.min(1, (speed * 4.5) / rise), n = ctx.tier.name === 'phone' ? 12 : 18;

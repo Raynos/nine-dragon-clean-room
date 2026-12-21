@@ -3,6 +3,10 @@ import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import * as T from 'three/webgpu';
 import { expect, it, vi } from 'vitest';
+import { Build } from '../../src/places/build';
+import { SQUARE_Y } from '../../src/ground/atlas';
+import { BURNER, court, JARS } from '../../src/places/stack/court';
+import { CARP, TIDE } from '../../src/cityscape/court-furniture';
 import { DISPENSARY, PHARMACY } from '../../src/cityscape/pharmacy';
 import { REPAIRS } from '../../src/cityscape/ward-dentist';
 import { Prop, unpackProp } from '../../src/cityscape/foundry';
@@ -108,4 +112,21 @@ it('keeps the waiting area clear of the live dentist, worktops and the deepest c
       geometry.dispose();
     }
   }
+});
+
+it('pairs every replacement in the court with a real seat, jar or offering surface', () => {
+  const b = new Build();
+  court(b);
+  expect(b.marks.filter(m => m.id === 'court-carp')).toHaveLength(CARP.length);
+  expect(b.marks.filter(m => m.kind === 'court-jar')).toHaveLength(JARS.length);
+  for (const [x,y,z,,k=1] of CARP) {
+    const seat = b.parts.find(p => p.shade === 'wood' && Math.abs(p.x-x)<.01 && Math.abs(p.z-z)<.01)!;
+    expect(y + .456*k).toBeCloseTo(seat.y + seat.hy - SQUARE_Y, 2);
+    expect(.959*k).toBeLessThan(Math.max(seat.hx,seat.hz));
+  }
+  const [x,y,z] = BURNER;
+  const surface = b.parts.find(p => p.ghost && p.shade === 'wood' && Math.abs(p.x-x)<.06 && Math.abs(p.z-z)<.01)!;
+  expect(y - (surface.y + surface.hy - SQUARE_Y)).toBeCloseTo(.02);
+  expect(TIDE[1]).toBeGreaterThan(.90);
+  expect(Math.abs(TIDE[2]-CARP[0][2])).toBeLessThan(.05);
 });

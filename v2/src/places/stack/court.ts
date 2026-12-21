@@ -37,9 +37,18 @@ function decks(b: Build) {
   }
 }
 
+// The collision and both drawing distances use these same floor marks.
+export const COURT_SEATS: P3[] = [[14.61, 0, -26.94], [52.88, 0, -8.55], [55.06, 0, -8.55]];
+export const JARS = [[14.56, -34.77, 1.13], [14.56, -25.32, 1.13], [51.17, -8.58, 1.09], [56.72, -8.61, 1.34]] as const;
+export const BURNER: P3 = [DECKS.gable.x + 1.39, DECKS.gable.y + .98, DECKS.gable.z];
+
+function jar(b: Build, [x, z, scale]: typeof JARS[number]) {
+  b.mark({ kind: 'court-jar', at: [x,F,z], yaw: 0 }, () => b.pot(x,F,z,scale));
+}
+
 function bench(b: Build, p: P3, alongZ = false) {
   const [x, y, z] = world(p), a = alongZ ? 0.228 : 1.05, c = alongZ ? 1.05 : 0.228;
-  b.mark({ kind: 'bench', at: [x, y, z], yaw: alongZ ? -Math.PI / 2 : 0, size: [2.1, 0.48, 0.46] }, () =>
+  b.mark({ kind: 'bench', id: COURT_SEATS.includes(p) ? 'court-carp' : undefined, at: [x, y, z], yaw: alongZ ? -Math.PI / 2 : 0, size: [2.1, 0.48, 0.46] }, () =>
     b.box('wood', [x - a, x + a], [y, y + 0.48], [z - c, z + c]));
 }
 
@@ -65,10 +74,10 @@ function clockYard(b: Build) {
   pendant(b, [31.22, 4.53, -26.61], 'amber', 0.74, 19, 5);
   pendant(b, [31.22, 4.53, -31.82], 'warm', 0.68, 17, 5);
   awning(b, Z(14.02, 1), -29.81, 3.55, 8.7, 0, 3.73);
-  bench(b, [14.61, 0, -26.94], true);
+  bench(b, COURT_SEATS[0], true);
   supper(b, 16.24, 0, -30.43);
   tree(b, 15.87, 0, -35.51, 5.45);
-  for (const z of [-34.77, -25.32]) b.pot(14.56, F, z, 1.13);
+  jar(b,JARS[0]); jar(b,JARS[1]);
   line(b, [14.33, 6.76, -25.67], [33.64, 6.76, -25.67], 8);
   line(b, [14.21, 8.4, -34.21], [33.78, 8.4, -28.03], 1.14, false);
   pipes(b, Z(14.06, 1), -37.6, -20.44, 0, 5.85);
@@ -78,10 +87,8 @@ function clockYard(b: Build) {
 function hall(b: Build) {
   b.box('metal', [59.23, 59.98], [F, F + 4.72], [-23.64, -10.98], { ghost: true });
   for (const z of [-21.49, -17.31, -13.13]) pendant(b, [57.18, 4.63, z], 'amber', 0.37, 17, 5.8);
-  bench(b, [52.88, 0, -8.55]);
-  bench(b, [55.06, 0, -8.55]);
-  b.pot(51.17, F, -8.58, 1.09);
-  b.pot(56.72, F, -8.61, 1.34);
+  bench(b, COURT_SEATS[1]); bench(b, COURT_SEATS[2]);
+  jar(b,JARS[2]); jar(b,JARS[3]);
   pipes(b, X(-8.08, -1), 49.2, 59.76, 0, 5.94);
   line(b, [43.13, 6.09, -25.82], [57.04, 6.09, -25.82], 1.03, false);
   for (const x of [51.72, 56.28]) b.rail([x, F, -26.14], [x, F + 12, -49.87], { shade: 'red', gap: 1.75 });

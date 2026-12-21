@@ -8,6 +8,7 @@ import { Geo, S, V3 } from '../look/geo';
 import { BELL } from '../places/stack/court';
 import { BOTH, CIRCLE, JADE, OXIDE, STEEL, TIMBER, workshopMetal } from './hoist';
 import { clockShop, gable, kite, ledge, lifts, scaffold, sprocket } from './court-work';
+import { courtFurniture } from './court-furniture';
 import { legends } from './plates';
 
 const GOLD = 0xd9a24b, BRONZE = 0xa46d32, PATINA = 0x467368, DRAGON = 0x982817;
@@ -75,6 +76,8 @@ export class Court {
   private readonly pull: THREE.Mesh;
   private readonly sails: THREE.Mesh[] = [];
   private readonly gears: THREE.Mesh[] = [];
+  private readonly furniture;
+  private readonly local = new THREE.Vector3();
   private strike = false;
   private rang = -Infinity;
 
@@ -113,6 +116,9 @@ export class Court {
       gear.rotation.order = 'YXZ'; gear.rotation.y = -Math.PI / 2;
       this.gears.push(gear);
     }
+    const { trim, props } = courtFurniture(this.group, this.enamel, phone);
+    this.furniture = props;
+    this.part(trim, 'Clock Yard ledge', 0, 0, 0);
     this.part(hall, 'Lift Hall', 0, 0, 0);
     this.part(clock, 'Clock Yard', 0, 0, 0);
     this.part(roof, 'Bell gable', 0, 0, 0);
@@ -131,12 +137,16 @@ export class Court {
     scene.add(this.group);
   }
 
+  detachDetails() { for (const prop of this.furniture) prop.release(); }
+
   ring() { this.strike = true; }
 
   update(eye: Vec, seconds: number) {
     if (this.strike) { this.rang = seconds; this.strike = false; }
     const t = seconds - this.rang;
     this.group.visible = Math.hypot(eye.x - 30, eye.y - SQUARE_Y - 9, eye.z + 36) < 115;
+    this.local.set(eye.x, eye.y - SQUARE_Y, eye.z);
+    for (const prop of this.furniture) prop.update(this.local,seconds);
     if (!this.group.visible) return;
     for (const [i, sail] of this.sails.entries()) {
       const phase = seconds * (0.47 + 0.06 * i) + i * 2.29;

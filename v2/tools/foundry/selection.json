@@ -208,5 +208,121 @@
     "width": 512,
     "detail": 196,
     "retain": 0.72
+  },
+  "court-egret": {
+    "ref": "f6e524498c3597d5884dc56838356439a6eb2f50",
+    "target": "dragon-gate-square.ceramic-planter",
+    "member": "packs/ultra-south-court-kiln-jars-v2/south-court-kiln-jars-v2-canopy-runtime.zip!models/dragon-gate-square.ceramic-planter-mid.glb",
+    "sha256": "e3ebadbe546abbb46312297aa14a0d0bf7a758a3b23e08b3de7e371524fb9086",
+    "excludeNodes": [
+      2,
+      3
+    ],
+    "width": 384,
+    "detail": 108,
+    "sizes": {
+      "3": 238
+    },
+    "retain": 0.298,
+    "faceted": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "albedo": 0.73
+  },
+  "court-camellia": {
+    "ref": "f6e524498c3597d5884dc56838356439a6eb2f50",
+    "target": "dragon-gate-square.ceramic-planter",
+    "member": "packs/ultra-south-court-kiln-jars-v2/south-court-kiln-jars-v2-canopy-runtime.zip!models/dragon-gate-square.ceramic-planter-mid.glb",
+    "sha256": "e3ebadbe546abbb46312297aa14a0d0bf7a758a3b23e08b3de7e371524fb9086",
+    "excludeNodes": [
+      0,
+      1
+    ],
+    "width": 384,
+    "detail": 111,
+    "sizes": {
+      "17": 241
+    },
+    "retain": 0.309,
+    "faceted": [
+      7,
+      8,
+      9,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    "albedo": 0.72
+  },
+  "court-carp": {
+    "ref": "f6e524498c3597d5884dc56838356439a6eb2f50",
+    "target": "dragon-gate-square.courtyard-bench",
+    "member": "packs/ultra-twin-carp-courtyard-bench-v2/game-kit.zip!runtime/twin-carp-bench-mid.glb",
+    "sha256": "b2950b85cd2c8978de11efb3d114d7f11c57729f91bdffb50d7304f7ff7e6bdc",
+    "width": 384,
+    "detail": 124,
+    "sizes": {
+      "6": 175,
+      "8": 160
+    },
+    "retain": 0.36,
+    "faceted": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "albedo": 0.71
+  },
+  "court-brazier": {
+    "ref": "f6e524498c3597d5884dc56838356439a6eb2f50",
+    "target": "dragon-gate-square.incense-brazier",
+    "member": "packs/ultra-twin-rivers-brazier-v2/twin-rivers-brazier-v2-runtime.zip!models/dragon-gate-square.incense-brazier-mid.glb",
+    "sha256": "503401534be96396edb9c90b28882bde34f1557129662c6a78a45aedb3f598ab",
+    "width": 512,
+    "detail": 213,
+    "retain": 0.177,
+    "faceted": [
+      2
+    ],
+    "albedo": 1.39
+  },
+  "court-dragon": {
+    "ref": "f6e524498c3597d5884dc56838356439a6eb2f50",
+    "target": "dragon-gate-square.stone-dragon-relief",
+    "member": "packs/ultra-tide-listener-dragon-relief-v2/tide-listener-game-kit.zip!models/tide-listener-mid.glb",
+    "sha256": "d58a58c6c61d6797d45b53f923dd2375ae804ac82e4991b26c084e73c075bf9c",
+    "width": 512,
+    "detail": 162,
+    "sizes": {
+      "0": 248,
+      "5": 288
+    },
+    "retain": 0.2,
+    "faceted": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "albedo": 0.92
   }
 }

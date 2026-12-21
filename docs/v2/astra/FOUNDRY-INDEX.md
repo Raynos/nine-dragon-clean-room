@@ -17,7 +17,7 @@
 | Targets linked to packs with source or other handoff only | 438 |
 | Targets with a recorded choice | 82 |
 | Targets marked Unreviewed | 1,453 |
-| Compact models selected for the game | 19 |
+| Compact models selected for the game | 24 |
 
 The GLB count uses the handoff's pinned portable files, including each occurrence in a ZIP. It counts filenames, so previews, variants, bundled scenes and pinned overrides can each contribute entries. Grouping by pack and basename strips common distance and platform tags. Different objects can share a name, and related parts can have different names. A target's link only establishes availability for its whole kit. Inspect the specific object and its placement before use.
 
@@ -29,20 +29,20 @@ Of 72 district signatures, 63 point to a pack with a pinned portable file.
 
 **Use** means an individual model is in the game. **Keep** preserves the current design. **Next** names a worthwhile in-game comparison. **Hold** identifies a specific obstacle. **Source** means there is no current portable model in the handoff. **Unreviewed** marks a target without a recorded choice. Only the illustrated comparisons document an in-game review.
 
-This pass places 10 signatures and 9 shared pieces in the game. It keeps the existing design for 23, nominates 13 for camera comparisons, holds 17 for specific changes and flags 9 for source review. The older chessboard, telephone and night desk have separate adaptations.
+This pass places 14 signatures and 9 shared pieces in the game. It keeps the existing design for 23, nominates 9 for camera comparisons, holds 17 for specific changes and flags 9 for source review. The older chessboard, telephone and night desk have separate adaptations.
 
 ## Dragon Gate Square
 
 | Object and source | Decision | Reason |
 | --- | --- | --- |
 | [Gateway lantern arch](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-swallow-crossing-gateway-v2) | Hold | Swallow Crossing has a good roofline. Its fixed posts need a separate fit against the opening and climb clearance of the playable gateway. |
-| [Stone dragon relief](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-tide-listener-dragon-relief-v2) | Next | Try Tide Listener against a blank wall in the court. Keep its plinth off the path and its silhouette away from the route map. |
+| [Stone dragon relief](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-tide-listener-dragon-relief-v2) | Use | The relief fits between two uprights on the blank Clock Yard wall above the tea bench. A separate short stone shelf keeps the plinth off the street. |
 | [Parcel kiosk](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-dragon-gate-parcel-v2) | Keep | The model wraps the parcel clerk in a kiosk. It would need a dedicated recess, a handoff surface and a clear approach. |
 | [Sun awning](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-morning-gate) | Keep | The red scalloped awning is a good reference. The current stripes follow the trade, apron width and dry strip over each doorway. |
-| [Incense brazier](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-twin-rivers-brazier-v2) | Next | Use a single Twin River bowl near the shrine if the smoke actually rises out of it. The fine handles cost nearly 26,000 triangles each time the model is drawn. |
-| [Courtyard bench](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-twin-carp-courtyard-bench-v2) | Next | Twin Carp has a more expressive end casting. Compare it beside the tea players, matching the existing seat height and orientation. |
+| [Incense brazier](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-twin-rivers-brazier-v2) | Use | Twin River replaces the plain bowl under the bell gable. Place the ash and five lit sticks inside the rim, with smoke at their tips. Preserve the offering chest footprint. |
+| [Courtyard bench](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-twin-carp-courtyard-bench-v2) | Use | Use three places. The cast fins and shaped feet read clearly. Seat centres stay within 2 mm of the original walking surface. Keep smaller benches on Kite Ledge. |
 | [Stone bollards](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-three-waters-stone-bollards-v2) | Hold | The three bollards are one grouped piece. Split the roots and keep walking, landing and hook paths open before using any. |
-| [Ceramic planter](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-south-court-kiln-jars-v2) | Next | The glazed pair gives more variation than the current pots. Separate the planters and test leaf stability from across the street. |
+| [Ceramic planter](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-south-court-kiln-jars-v2) | Use | Use both jars separately. The kumquat tree and camellia pick out opposite ends of Lift Hall. At 1 m lower the glaze brightness and add foot shadows. |
 | [Street map board](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-dragon-gate-east-survey-v2) | Keep | Use the live city map for routes. A printed street diagram would have to match the playable world and remain useful after gates change. |
 | [Delivery parcel rack](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-morning-gate) | Next | The parcels add volume. Use a recessed shelf near the courier and check that boxes do not look like loose quest drops. |
 | [Pedestrian shade pavilion](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue/packs/ultra-four-winds-pavilion-v2) | Keep | The court pavilion already supports rooftop movement. The four-post alternative changes the usable deck, eaves and sightline. |

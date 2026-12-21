@@ -136,6 +136,21 @@ Skip the matching near versions. The aisle loses the extra small detail and bene
 
 **Cost and checks** · Three downloads total 110,172 bytes. In the trolley trial, [allowing simplification across hard edges](../../../v2/tools/foundry/reduce.mjs) on ten materials brought 9,866 triangles down to 4,206. Printed material 6 stays strict. Compare the bottle label, drawer faces and wheel spokes if the artist changes the materials or their order. The [clearance test](../../../v2/tests/render/foundry.test.ts) checks the assembled models against each other and the curtain.
 
+## Dragon Gate Square · the bell keeper’s offerings
+
+On the way to the clock shop, look for the jade dragon above a bench. Its plinth sits on a short stone ledge between two pipes. Follow the matching bench ends to Lift Hall. The gardener there keeps a fruiting kumquat and a flowering camellia in different glazes. Upstairs, a bronze bowl sits on the red runner. Three narrow wisps rise from the glowing incense. The chest has recessed doors and worn pulls. The player can still ring the original bell.
+
+| Earlier | In game |
+| --- | --- |
+| ![The flat wall and an angular planter at the tea bench](photos/foundry/court-before.jpg) | ![Tide Listener relief and the flowering jar at Clock Yard](photos/foundry/court-after.jpg) |
+| ![Bench legs and a faceted shrub in Lift Hall](photos/foundry/court-1-before.jpg) | ![Twin Carp castings and the egret jar with fruit](photos/foundry/court-1-after.jpg) |
+| ![The previous bowl on a plain rectangular altar](photos/foundry/court-2-before.jpg) | ![Twin River censer, offering chest and incense smoke](photos/foundry/court-2-after.jpg) |
+| Phone [Clock Yard](photos/foundry/court-before-phone.jpg) · [Lift Hall](photos/foundry/court-1-before-phone.jpg) · [offering](photos/foundry/court-2-before-phone.jpg) | Phone [Clock Yard](photos/foundry/court-after-phone.jpg) · [Lift Hall](photos/foundry/court-1-after-phone.jpg) · [offering](photos/foundry/court-2-after-phone.jpg) |
+
+Four briefs produce five close models. The jars share a source and have separate roots. They load independently, with the orientation of each painting set for its wall. We dimmed the white glaze after the first noon comparison and restored contact below the small feet. The bench anchor is 456 mm high. With the paving and scale adjustment its seat is within 2 mm of the original collision. The dragon stays away from the shrine entrance, couplets, crossing and hanging prayers. The smaller rooftop benches keep their original outline.
+
+The five compressed files total 325,229 bytes. Each streams on approach with a local silhouette in reserve. In the fixed landscape WebGL2 phone views, Clock Yard drew 215 calls and 823k triangles, Lift Hall 143 and 312k, and the offering 127 and 335k. These counts describe individual views. See [placement](../../../v2/src/cityscape/court-furniture.ts) and [checks](../../../v2/tests/render/foundry.test.ts).
+
 ## Updating an accepted prop
 
 1. Fetch `origin/art` and record its full commit. Compare the new asset, its variants, its placement contract and our previous reason for keeping or declining it.

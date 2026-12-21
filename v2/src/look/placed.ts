@@ -17,6 +17,8 @@ import { rimLine, rimPath, rimTrains } from './rim';
 import { STEAM } from '../places/dragon-vein/plan';
 import type { PlaceDef } from '../places/types';
 import { farCity, type FarMark, type FarWall } from './far';
+import { BURNER } from '../places/stack/court';
+import { SQUARE_Y } from '../ground/atlas';
 import { dressInto, GOLD_WORDS, shadeHex, WEIGHT, wordOn, type HomeCell, type PlaceInput, type PlaceMark, type PlacePart } from './place';
 import { bountyWall, lanternString, paifang, temple } from './sets';
 import { bench, booth, clockTower, daySign, dragonPost, giantTooth, greatLantern, handCart, noodleBowl, portal, postClock, railBeam, railPier, teaStall, tree, turningSign } from './pieces';
@@ -464,7 +466,15 @@ export class PlaceLook {
 
   private dress(b: PlaceInput, road = false): THREE.Box3 {
     const { look, groundY } = this;
-    const d = dressInto(look, b, { flat: true, setPiece: (chunk, mark, parts, hide) => setPiece(look, chunk, mark, parts, hide) });
+    // Court owns both the silhouettes and the close models on the playable Stack.
+    const court = !!this.page.regions && b.id === 'dragon-gate-square';
+    const d = dressInto(look, b, { flat: true, setPiece: (chunk, mark, parts, hide) =>
+      (court && (mark.id === 'court-carp' || mark.kind === 'court-jar')) || setPiece(look, chunk, mark, parts, hide) });
+    if (court) {
+      // Start a narrow wisp at each glowing tip, below the gable ceiling.
+      for (const j of [-1, 0, 1]) look.air.addSteam(BURNER[0] - j*.053,
+        SQUARE_Y + BURNER[1] + .99, BURNER[2] + j*.145, .176, 1.024, 4.6);
+    }
     const box = new THREE.Box3();
     const lo = new THREE.Vector3(), hi = new THREE.Vector3();
     let sumX = 0, sumZ = 0, count = 0;
