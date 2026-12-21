@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T02:12:54.125596+00:00",
+  "updated": "2026-12-21T02:15:19.206533+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1311,10 +1311,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical asset prototype; independent native near/mid validation; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-willow-clinic",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-honeysuckle-shelf-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-willow-clinic"
+      ]
     },
     {
       "id": "dragon-vein.pipe-valve-manifold",
@@ -7014,10 +7017,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-courtyard-sundries",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-narrow-steps-wash-pail-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-courtyard-sundries"
+      ]
     },
     {
       "id": "micro-apartments.storage-tin",
@@ -12386,10 +12392,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target, first-pass prototype",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hvac",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-swiftcup-roof-turbine-v2",
       "preview": null,
-      "acceptance": "Editable source, metric bounds, actual rendered evidence, LOD and placement guidance."
+      "acceptance": "Editable source, metric bounds, actual rendered evidence, LOD and placement guidance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hvac"
+      ]
     },
     {
       "id": "hvac.90-degree-ventilation-duct-elbow",
@@ -12978,10 +12987,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target; first pass, not approved final art",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/clockmaker",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-meridian-regulator-v2",
       "preview": null,
-      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes."
+      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/clockmaker"
+      ]
     },
     {
       "id": "clockmaker.round-industrial-wall-clock",
@@ -27462,6 +27474,52 @@
   ],
   "packs": [
     {
+      "name": "Narrow Steps fold-handle wash pail V2",
+      "desc": "Worn amber/indigo pail with pouring lip, interior scale and folding bail; 118 native pose checks clear. Measured inner 12L volume near 11.992L and mid 11.935L. Two draws, mid 235KB.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-narrow-steps-wash-pail-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-narrow-steps-wash-pail-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-narrow-steps-wash-pail-v2-2.webp"
+      ]
+    },
+    {
+      "name": "Swiftcup 22 rooftop turbine vent V2",
+      "desc": "Eight original 0.25m-radius mounts exact, real curled vane openings, animated rotor and fixed flashing. 34,272/13,842 tris, two draw primitives each. Decorative turbine, no engineering claim.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-swiftcup-roof-turbine-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-swiftcup-roof-turbine-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Honeysuckle medicine shelf V2",
+      "desc": "13 authored stock pieces within one cabinet: four cartons, six jars, three tins. 25 back-lining rays, 14 open pull rays, 24 exact shelf heights, 13 stock contacts. Near/mid/far 13,074/3,850/2,342 tris. CPU native GLB proof.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-honeysuckle-shelf-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-honeysuckle-shelf-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-honeysuckle-shelf-v2-2.webp",
+        "previews/ultra-honeysuckle-shelf-v2-3.webp",
+        "previews/ultra-honeysuckle-shelf-v2-4.webp"
+      ]
+    },
+    {
+      "name": "Tide Meridian wall regulator clock V2",
+      "desc": "Hollow wood case, ivory dial, blued hands and separate three-rod decorative bob. Near/mid/far 6,572/1,642/624 tris; far one draw and 51KB. Native exact rebuild.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-meridian-regulator-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-tide-meridian-regulator-v2-1.webp",
+      "morePreviews": []
+    },
+    {
       "name": "Magpie House family sewing tin V2",
       "desc": "Original 252×170mm biscuit tin, now repurposed as mending box with a 109° hinged lid, printed stitch guide, five bobbins and pierced buttons. 118 Blender frame checks, no contacts. 28,404/4,662 tris and 2 draws. Actual CPU native GLB proofs.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-magpie-sewing-tin-v2",
@@ -33443,7 +33501,7 @@
     {
       "name": "Meridian Arcade · exact architecture fit fixture",
       "desc": "15 native placements from pinned archive members and original canopy; two walls, shop door, masonry lintel, corner trims, awning brackets and old cloth, wall handrail and six mixed-LOD tiles. Seven edge gaps within 0.00012mm. Software native GLB raster with actual textures and approximate lighting, 512px preview cap. Context volumes only, not a game or new asset count.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/verification-scenes/meridian-arcade-native-raster-proof-source.zip",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/14198c5a1822810007840976f58cc085c77309d8/art/nine-dragon-catalogue/verification-scenes/meridian-arcade-native-raster-proof-source.zip",
       "previews": [
         {
           "path": "previews/meridian-arcade-native-hero.webp",
