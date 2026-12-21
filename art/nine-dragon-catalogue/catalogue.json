@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T06:37:04.776050+00:00",
+  "updated": "2026-12-21T06:39:09.566996+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -20063,10 +20063,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-tea-landing",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lotus-sieve-tea-v3",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-tea-landing"
+      ]
     },
     {
       "id": "cc0-tea-landing.adapted-antique-ceramic-vase",
@@ -20256,10 +20259,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material",
-      "scope": "Standalone source candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/bathhouse-materials",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-rain-spangle-zinc-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/bathhouse-materials"
+      ]
     },
     {
       "id": "bathhouse-materials.old-teak-pbr",
@@ -28334,6 +28340,36 @@
     }
   ],
   "packs": [
+    {
+      "name": "Pearl Rain • aged zinc spangle PBR",
+      "desc": "Three 2048/1024/512 carrier tiers with crystal-oriented anisotropy, folded shelf and supply riser. Exact 420 mm repeat, original 2,700 receiver and unrelated neighboring geometry retained.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-rain-spangle-zinc-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 3,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pearl-rain-spangle-zinc-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pearl-rain-spangle-zinc-v2-2.webp",
+        "previews/ultra-pearl-rain-spangle-zinc-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Lotus Sieve • adapted tea table",
+      "desc": "Credited original by Kirill Sannikov / Poly Haven CC0. Real recessed copper pan, draining bore, removable bamboo grid and hollow recovery crock. Original placement and native motion/clearance verified.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lotus-sieve-tea-v3",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-lotus-sieve-tea-v3-1.webp",
+      "morePreviews": [
+        "previews/ultra-lotus-sieve-tea-v3-2.webp",
+        "previews/ultra-lotus-sieve-tea-v3-3.webp"
+      ]
+    },
     {
       "name": "Sundial Timber • old teak PBR",
       "desc": "Height-derived pore normals, oil coverage and feathered growth rings. Three embedded texture carrier tiers, original 1,316 receiving triangles and 22,690 neighbors preserved.",
