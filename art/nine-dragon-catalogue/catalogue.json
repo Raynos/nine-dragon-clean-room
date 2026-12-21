@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T07:16:48.251482+00:00",
+  "updated": "2026-12-21T07:18:50.418296+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -21002,10 +21002,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pedestrian-props",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-hexwork-basket-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pedestrian-props"
+      ]
     },
     {
       "id": "ultra-pedestrian-props.joinery-stool-hero",
@@ -27066,10 +27069,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-upstairs-landing",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mallow-weave-winnowing-trays-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-upstairs-landing"
+      ]
     },
     {
       "id": "ultra-upstairs-landing.indigo-dispatch-bundle",
@@ -27086,10 +27092,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-upstairs-landing",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-swallow-dispatch-v3",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-upstairs-landing"
+      ]
     },
     {
       "id": "ultra-upstairs-landing.rolled-reed-sleeping-mat",
@@ -28451,6 +28460,52 @@
     }
   ],
   "packs": [
+    {
+      "name": "Kingfisher Hexwork • East Quay market basket",
+      "desc": "Original exact basket footprint. Real triaxial cane weave, wrapped indigo grips, enamel badge; 54 crossing probes and open wall/handle ray controls at three native tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-hexwork-basket-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-kingfisher-hexwork-basket-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-kingfisher-hexwork-basket-v2-2.webp",
+        "previews/ultra-kingfisher-hexwork-basket-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Mallow Weave • nested bamboo trays",
+      "desc": "Three independently placeable tray nodes per tier, physical two-over/two-under twill, oiled hoop rails and bound splices. Native aperture and crossover clearances, exact original near bounds.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mallow-weave-winnowing-trays-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-mallow-weave-winnowing-trays-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-mallow-weave-winnowing-trays-v2-2.webp",
+        "previews/ultra-mallow-weave-winnowing-trays-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Blue Swallow • indigo dispatch bundle",
+      "desc": "Original bundle profile retained, embedded woven PBR, fitted pocket welt, legible Yu Wah postal waybill and physically pierced eyelet. Native inspection clip and neighborhood postal proof.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-swallow-dispatch-v3",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-blue-swallow-dispatch-v3-1.webp",
+      "morePreviews": [
+        "previews/ultra-blue-swallow-dispatch-v3-2.webp",
+        "previews/ultra-blue-swallow-dispatch-v3-3.webp",
+        "previews/ultra-blue-swallow-dispatch-v3-4.webp"
+      ]
+    },
     {
       "name": "Bronze Swallow • decorative quay post",
       "desc": "Original East Quay casting geometry and envelope intact, raised bronze front/back swallow cartouches and two pierced rings. Actual native clear aperture controls and one draw per tier.",
