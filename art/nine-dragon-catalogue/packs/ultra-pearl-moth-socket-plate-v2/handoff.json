@@ -1,0 +1,58 @@
+{
+  "title": "Pearl Moth 07 / decorative wall plate",
+  "canonical": [
+    "micro-apartments.wall-socket-plate"
+  ],
+  "designs": 1,
+  "newlyLinkedRows": 0,
+  "archives": [
+    {
+      "file": "game-kit.zip",
+      "bytes": 950732,
+      "sha256": "23df39943cc9f6847a4aba4d583c739b5026d65c96b135c8a2e1aaa7a671c3a0"
+    },
+    {
+      "file": "editable-source.zip",
+      "bytes": 28602,
+      "sha256": "567d71d1d5c7174888c8acf331492fb60fe021ca958dd51a9e0f991625c38a8a"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "proofs/pearl-moth-01.jpg",
+      "bytes": 120624,
+      "sha256": "0a45bf51d88dda08b5f9dee3ff1c140fa2cffa351ced23f2bc5db57107be34db",
+      "pixels": [
+        1024,
+        774
+      ]
+    },
+    {
+      "file": "proofs/pearl-moth-02.jpg",
+      "bytes": 121692,
+      "sha256": "760cf54995a71896c365fdab7ea709a2275c149d7efc94302814d10ba16c0378",
+      "pixels": [
+        1024,
+        774
+      ]
+    },
+    {
+      "file": "proofs/pearl-moth-03.jpg",
+      "bytes": 144214,
+      "sha256": "53937023b57f2b07f25b108dcba954921169f239281d2ef324b03cae88517314",
+      "pixels": [
+        1412,
+        567
+      ]
+    },
+    {
+      "file": "proofs/pearl-moth-04.jpg",
+      "bytes": 122937,
+      "sha256": "ee4e926edc54c92f73394dcc3483f85514d71f5f5ed61d6bfddc329656976439",
+      "pixels": [
+        1024,
+        774
+      ]
+    }
+  ]
+}
