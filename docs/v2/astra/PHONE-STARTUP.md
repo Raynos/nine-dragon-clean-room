@@ -146,3 +146,19 @@ node v2/tools/bench-phone.mjs http://127.0.0.1:47725/ /tmp/phone-webkit.json --w
 ```
 
 The JSON contains absolute phase times, drawn-frame times, opening shots and audio playback, resource timing from the main page and active workers, Chrome heap and process samples, and Three's end-of-run memory counters. `--graphics` records WebGPU texture descriptors, and `--profile` records Chrome's sampled CPU and allocation profiles from navigation to the menu. WebKit runs the same story checks, with keyboard movement for the final probe because the Chrome touch-injection protocol is unavailable. Use repeated fresh-browser runs to establish a stable time and memory range.
+
+## Fresh iPhone Simulator, including the first shader cache
+
+Safari on an isolated iPhone 17 Pro simulator (iOS 27.2) chose WebGL2 on its own. The page was 402 × 874 CSS pixels including browser chrome. The canvas drew at 804 × 1428. Each first visit used a newly created device and a gzip production build on loopback. A reload reused Safari's caches. These are individual diagnostic runs. Simulator shader compilation, memory and CPU scheduling can differ substantially from a real device.
+
+| First visit | Menu | Longest gap between animation callbacks | Time spent inside WebGL program queries |
+| --- | ---: | ---: | ---: |
+| Before, `b2a313fe` | 50.33 s | 22.28 s | 41.09 s |
+| Batch four, wait for the slowest | 46.10 s | 3.97 s | 10.16 s |
+| Refill four slots as links complete, including reflections | 38.71 s | 2.39 s | 5.24 s |
+
+Waiting for a program query used to stop the timer and block the cover. The city now queues missing links behind the cover, shows actual completions and leaves the animation loop available to update the timer. Time saved inside a query includes work moved off the main thread. The improvement in total load time is smaller. An experiment submitting all 83 links together stalled for 15 seconds and lost the context. Discarded that approach. The queue runs only on a phone Stack WebGL2 backend with parallel linking. The first sky probe, shadow maps and gameplay draws still run normally.
+
+The last run played all nine opening shots, with all four voice keys live. A native drag moved the courier from x = −104 to −92.7 m. Native refresh reached Continue in 5.82 s. The sampler saw a peak of 1,692 MiB in the WebContent process and 664 MiB in the GPU process over 115 seconds. These are separate process RSS measurements on a Mac. They can share pages and do not measure the phone's kill threshold. The cold start and memory goals remain open.
+
+To reproduce, build with `pnpm v2:build`, pass the production output directory to [bench-safari.mjs](../../../v2/tools/bench-safari.mjs), then open the printed loopback URL in Simulator. Add `?drivers=1` to time calls. Use New Game, wait for control, move, refresh and choose Continue. Check the JSON lines for errors, long gaps, voice playback, control and the second menu. The test server adds the observer only to its local response. No player data leaves the machine.

@@ -32,6 +32,7 @@ import { ears } from '../ground/ears';
 import { livePanel } from '../dev/live';
 import { M } from '../metrics';
 import { FrameGovernor, PixelGovernor, TickClock } from '../render/frames';
+import { warmStreetShaders } from '../render/warm';
 import { keepShaders } from '../render/keep';
 import { fullRatio, type Tier } from '../render/tier';
 import { View } from '../render/view';
@@ -194,7 +195,8 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const look2 = old && (q.get('dress') === '1' || (begin && q.get('dress') !== '0')) ? await (await import('../look/city')).CityDress.create({ renderer, view, tier, source: old, at: spawn, cam, hero, yawGiven: q.has('yaw') || !!begin, done: (part) => cover.step('dress', part) }) : null;
   dressed = look2;
   // the Sunny City dressed whole, before the title lifts: every District built by hand, and the blocks of the rest round them
-  const day = plain ?? (hand ? await (await import('../look/placed')).PlaceLook.create({ renderer, view, tier, builds: stack ? stack.drawBuilds() : [...hand.builds.values()], regions: stack?.places, far: stack ? undefined : massing(new Set(hand.places.map((p) => p.id))), at: spawn, done: (part, task) => cover.batch('dress', part, task) }) : null);
+  const shaders = phone && stack && !still ? warmStreetShaders(renderer) : null;
+  const day = plain ?? (hand ? await (await import('../look/placed')).PlaceLook.create({ renderer, view, tier, shaders, builds: stack ? stack.drawBuilds() : [...hand.builds.values()], regions: stack?.places, far: stack ? undefined : massing(new Set(hand.places.map((p) => p.id))), at: spawn, done: (part, task) => cover.batch('dress', part, task) }) : null);
   const skyline = stack && q.get('skyline') !== '0'
     ? new (await import('../cityscape/skyline')).Skyline(view.scene, tier.name === 'phone', day && 'look' in day ? day.look : undefined) : null;
   cover.step('dress');
@@ -244,7 +246,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
       log.flag('steps-open') ? ['tenant','visor'] : log.flag('market-open') ? ['pole'] : log.flag('bounty') ? ['tenant','guard'] : [];
     localCast.push(...witnesses(extras.filter(k=>!localCast.some(f=>f.key===k)),spawn));
   }
-  void town?.load(() => view.drawn(), localCast).catch(error => {
+  void town?.load(() => view.drawn().then(() => shaders?.waiting ?? undefined), localCast).catch(error => {
     console.error('Could not prepare the crowd', error);
     cover.fail('The crowd could not load. Check your connection.');
   });
@@ -312,6 +314,14 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     upFor += dt;
     if (!held && upFor > 0.35 && (upFor > 6 || !look2 || look2.settled(hero.pos))) cover.wait(false);
   };
+  const linked = (n: number, count: number) => {
+    const task = `${n} of ${count} shaders`;
+    if (stage === 'cells') {
+      const [got, total] = stream.around(hero.pos);
+      cover.step('cells', got / Math.max(1, total), `Street lighting · ${task}`);
+    } else if (stage === 'look' && looks < LOOKS) cover.step('look', (looks + n / count) / LOOKS, `View ${looks + 1} lighting · ${task}`);
+    else cover.step('people', 0, `Character lighting · ${task}`);
+  };
   const governor = new FrameGovernor(tier.fps), clock = new TickClock();
   const was = { ...hero.pos }, feet = { ...hero.pos }, looked = { x: 0, y: 0 };
   let last = 0, time = 0, tagged = 0, said = 0, news = '', st = hero.st;
@@ -337,7 +347,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   };
 
   renderer.setAnimationLoop((now: number) => {
-    if (cover.lost || !governor.due(now)) return;
+    if (cover.lost || shaders?.waiting || !governor.due(now)) return;
     // (a title somebody is reading needs no thirty pictures a second behind it)
     if (stage === 'choose') { if (now - asked < 500) return; asked = now; }
     const dt = last ? Math.min((now - last) / 1000, 0.1) : 0;
@@ -377,7 +387,9 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     // onPose stages the speakers on the interpolated deck. Move everyone onto
     // that deck before rendering, or the camera leads them by a frame at speed.
     castDt = play?.paused ? 0 : dt;
-    view.draw(hero, feet, lens, k);
+    if (shaders && !cover.choosing && !cover.playing) {
+      shaders.frame(() => view.draw(hero, feet, lens, k), linked)?.catch(() => cover.fail('Could not prepare graphics. Try opening the city again.'));
+    } else view.draw(hero, feet, lens, k);
     play?.after(dt);
     sound.draw(dt, lens.eye, lens.look.yaw, stage === 'play' && !cover.up && !play?.paused && !stream.holds(hero.pos, hero.vel), play?.speaking());
     if (arm !== undefined) cam.arm = arm;

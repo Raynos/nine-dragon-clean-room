@@ -3,6 +3,7 @@
 // then finish() bakes the lamps, captures the environment, builds the post chain
 // and warms every shader, so nothing compiles after the first frame is shown.
 import * as THREE from 'three/webgpu';
+import type { Warmup, Report } from '../render/warm';
 import { uniform } from './tsl';
 import { ClusteredLighting } from 'three/addons/lighting/ClusteredLighting.js';
 import type { Tier } from '../render/tier';
@@ -192,7 +193,8 @@ export class Look {
    * `only`: what the environment is taken of, the sky apart. Every material in that picture is built once more for
    * it alone, so a page with a plain stand-in for its place hands that over and saves the building.
    */
-  async finish(envAt: THREE.Vector3, only?: readonly THREE.Object3D[]): Promise<void> {
+  async finish(envAt: THREE.Vector3, only?: readonly THREE.Object3D[],
+    shaders?: Warmup, report?: Report): Promise<void> {
     const { scene, renderer, camera } = this;
     let t = performance.now();
     this.lamps.bake();
@@ -245,7 +247,8 @@ export class Look {
     } catch { rr.setRenderTarget(null); }
     this.timings.compile = performance.now() - t;
     // warm-up through the real pipeline (bible 1.5): compile what the frame uses, before it is shown
-    this.frame(0);
+    if (shaders && report) await shaders.frame(() => this.frame(0), report);
+    else this.frame(0);
     this.timings.warmJs = performance.now() - t;
     await (renderer.backend as any).device?.queue?.onSubmittedWorkDone?.();
     this.timings.warm = performance.now() - t;

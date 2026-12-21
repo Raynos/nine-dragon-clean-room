@@ -55,6 +55,7 @@ function outline(builds: readonly PlaceInput[], material: THREE.Material): THREE
 }
 
 export interface PlacedPage {
+  shaders?: import('../render/warm').Warmup;
   renderer: THREE.WebGPURenderer;
   view: {
     scene: THREE.Scene; camera: THREE.PerspectiveCamera; sun: THREE.DirectionalLight; fill: THREE.HemisphereLight; sunFrom: THREE.Vector3;
@@ -421,7 +422,8 @@ export class PlaceLook {
     stand.castShadow = stand.visible = false;
     scene.add(stand);
     await p.done?.(.45, 'Preparing the sky and reflections');
-    await look.finish(new THREE.Vector3(mid.x, groundY + 30, mid.z), [stand, ...me.pending.map(d => d.shell), ...(far ? [far] : [])]);
+    await look.finish(new THREE.Vector3(mid.x, groundY + 30, mid.z), [stand, ...me.pending.map(d => d.shell), ...(far ? [far] : [])],
+      p.shaders, (n, total) => { void p.done?.(.68 + .25 * n / total, `Reflections · ${n} of ${total} shaders`); });
     scene.remove(stand);
     stand.geometry.dispose();
     me.light(1);
