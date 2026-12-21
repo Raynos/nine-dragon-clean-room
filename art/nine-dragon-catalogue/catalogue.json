@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T05:53:26.593690+00:00",
+  "updated": "2026-12-21T05:55:39.543489+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -11572,10 +11572,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material/FX",
-      "scope": "Original animated Three.js shader effect; staged native WebGL2 two-frame verification, no static GLB or game integration.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-atmosphere-fx",
+      "scope": "Revised procedural runtime FX, actual WebGL2 prototype proof, previous source preserved; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-rain-atmosphere-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-atmosphere-fx"
+      ]
     },
     {
       "id": "materials-fx.rain-drip-and-splash-shader",
@@ -11588,10 +11591,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material/FX",
-      "scope": "Original animated Three.js shader effect; staged native WebGL2 two-frame verification, no static GLB or game integration.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-atmosphere-fx",
+      "scope": "Revised procedural runtime FX, actual WebGL2 prototype proof, previous source preserved; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-rain-atmosphere-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-atmosphere-fx"
+      ]
     },
     {
       "id": "materials-fx.hanging-dust-motes-shader",
@@ -11604,10 +11610,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material/FX",
-      "scope": "Original animated Three.js shader effect; staged native WebGL2 two-frame verification, no static GLB or game integration.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-atmosphere-fx",
+      "scope": "Revised procedural runtime FX, actual WebGL2 prototype proof, previous source preserved; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-rain-atmosphere-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-atmosphere-fx"
+      ]
     },
     {
       "id": "materials-fx.facade-distance-impostor-generator",
@@ -14179,10 +14188,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material/FX",
-      "scope": "Original fictional text and typographic RGBA asset, not a model",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-labels",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-landing-press-civic-labels-v2",
       "preview": null,
-      "acceptance": "Original source, atlas alpha, legible near view, correct surface aspect/scale."
+      "acceptance": "Original source, atlas alpha, legible near view, correct surface aspect/scale.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-labels"
+      ]
     },
     {
       "id": "urban-labels.flat-number",
@@ -14195,10 +14207,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material/FX",
-      "scope": "Original fictional text and typographic RGBA asset, not a model",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-labels",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-landing-press-civic-labels-v2",
       "preview": null,
-      "acceptance": "Original source, atlas alpha, legible near view, correct surface aspect/scale."
+      "acceptance": "Original source, atlas alpha, legible near view, correct surface aspect/scale.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-labels"
+      ]
     },
     {
       "id": "urban-labels.wet-floor",
@@ -14211,10 +14226,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material/FX",
-      "scope": "Original fictional text and typographic RGBA asset, not a model",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-labels",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-landing-press-civic-labels-v2",
       "preview": null,
-      "acceptance": "Original source, atlas alpha, legible near view, correct surface aspect/scale."
+      "acceptance": "Original source, atlas alpha, legible near view, correct surface aspect/scale.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-labels"
+      ]
     },
     {
       "id": "urban-labels.delivery-ticket",
@@ -14227,10 +14245,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material/FX",
-      "scope": "Original fictional text and typographic RGBA asset, not a model",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-labels",
+      "scope": "Remastered native material and carrier, prior source preserved; metric textures and applied proof; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-landing-press-civic-labels-v2",
       "preview": null,
-      "acceptance": "Original source, atlas alpha, legible near view, correct surface aspect/scale."
+      "acceptance": "Original source, atlas alpha, legible near view, correct surface aspect/scale.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-labels"
+      ]
     },
     {
       "id": "urban-labels.rent-notice",
@@ -28118,6 +28139,37 @@
     }
   ],
   "packs": [
+    {
+      "name": "Landing Press civic labels V2",
+      "desc": "Four existing urban label targets; eight 1024/512 material carriers, zero new prop models. New bilingual stair-cleaning broadsheet, punched enamel No.17, custom slip pictogram and original delivery docket 0391. Other 12 original atlas cells untouched. 8 native imports, validator zero errors/warnings; OCR four exact test lines at 1m rendered distance.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-landing-press-civic-labels-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 8,
+      "materialCarrierGLBs": 8,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-landing-press-civic-labels-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-landing-press-civic-labels-v2-2.webp",
+        "previews/ultra-landing-press-civic-labels-v2-3.webp",
+        "previews/ultra-landing-press-civic-labels-v2-4.webp"
+      ]
+    },
+    {
+      "name": "Lantern Rain procedural atmosphere V2",
+      "desc": "Three existing animated FX revisions, no static models or GLB carriers. Bounded 3D raymarched steam with 28/12 steps, deterministic gravity fall and exact synchronized splashes, light-shaft-weighted native dust. Prior six real art assets pinned; eight actual same-stage WebGL2 screenshots no browser errors, 94 seeded impact probes max 0.12µm gap, six frame temporal proof. No game collision or device performance certification.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-rain-atmosphere-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 3,
+      "preview": "previews/ultra-lantern-rain-atmosphere-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-lantern-rain-atmosphere-v2-2.webp",
+        "previews/ultra-lantern-rain-atmosphere-v2-3.webp"
+      ]
+    },
     {
       "name": "Amber Pane night-shop optical materials V2",
       "desc": "Three existing material targets, six near/mobile native carrier GLBs, zero new props. 5mm IOR 1.51 glass with clear sweep ~98.4% median vs outer ~87.5% transmission; opal lettering and opaque gilt tracery, density-dependent printed koi lantern paper. Mobile emission-energy drift <0.034%; camera/light matched source sign and actual native optics.",
