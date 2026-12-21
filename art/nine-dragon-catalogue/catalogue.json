@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T02:51:18.445983+00:00",
+  "updated": "2026-12-21T02:54:07.853878+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1487,10 +1487,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical asset prototype; independent native near/mid validation; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-verdigris-dragon-vein",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-emerald-cage-railing-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-verdigris-dragon-vein"
+      ]
     },
     {
       "id": "dragon-vein.maintenance-work-light",
@@ -6396,10 +6399,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-foot-fittings",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-indigofin-rumpled-duvet-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-foot-fittings"
+      ]
     },
     {
       "id": "micro-apartments.tatami-mat",
@@ -6412,10 +6418,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-room-four-apartment",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bamboo-tide-tatami-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-room-four-apartment"
+      ]
     },
     {
       "id": "micro-apartments.foam-mattress",
@@ -6926,10 +6935,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "audit related native kit; remaster or extend; first-pass authored prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/worker-flat",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-swallow-wing-shutters-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/worker-flat"
+      ]
     },
     {
       "id": "micro-apartments.small-kitchen-tile-wall",
@@ -7031,10 +7043,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-courtyard-sundries",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-quay-laundry-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-courtyard-sundries"
+      ]
     },
     {
       "id": "micro-apartments.plastic-water-bucket",
@@ -27617,6 +27632,71 @@
     }
   ],
   "packs": [
+    {
+      "name": "Willow Quay folded clothing set V2",
+      "desc": "Denim, waffle crewneck and green work shirt are separately removable with 4.1s sort clip. Zero native between-garment intersections at 26 poses/tier; original envelope <0.1um. 52,548/18,796/5,922 tris, three draws one atlas. One existing folded-clothes target, not three wearable rigs.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-quay-laundry-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-willow-quay-laundry-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-willow-quay-laundry-v2-2.webp"
+      ]
+    },
+    {
+      "name": "Bamboo Tide Room 04 rush tatami V2",
+      "desc": "136 shaped rush courses and woven edge. 36 crown/groove probe pairs show 0.933–1.335mm physical relief, 16 floor probes and exact donor bounds. 13,648/1,304/520 tris, 7/6/4 draws. Native three-instance floor assembly proof, not three new designs.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bamboo-tide-tatami-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-bamboo-tide-tatami-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-bamboo-tide-tatami-v2-2.webp",
+        "previews/ultra-bamboo-tide-tatami-v2-3.webp",
+        "previews/ultra-bamboo-tide-tatami-v2-4.webp"
+      ]
+    },
+    {
+      "name": "Indigofin reversible indigo quilt V2",
+      "desc": "Real turned-back layers and stitched sealed textile, actual worker-flat bunk clearance 0.6–7.3mm, 18 layer rays, zero crossings against six retained furnishings. 39,444/13,816/3,468 tris one draw per tier, 142–157mm top relief. Cold rebuild byte-identical.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-indigofin-rumpled-duvet-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-indigofin-rumpled-duvet-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-indigofin-rumpled-duvet-v2-2.webp",
+        "previews/ultra-indigofin-rumpled-duvet-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Swallow Wing two-track apartment shutters V2",
+      "desc": "Exact worker-flat 13 slats donor replaced with separate leaves and frame. 4,642/3,098/1,022 tris, three nodes per LOD and shared atlas. Verified zero intersections at corrected surface mount; 17 travel positions x 3 tiers clear while original lower sash raised 420mm. Native actual room proof.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-swallow-wing-shutters-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-swallow-wing-shutters-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-swallow-wing-shutters-v2-2.webp",
+        "previews/ultra-swallow-wing-shutters-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Emerald Gate Dragon Vein cage railing V2",
+      "desc": "Exact 2.14m footprint and three foot centres; real pierce-work lotus medallions, curved V ribs and cast/bronze atlas. 25,120/9,504/1,784 tris, one draw each. Direct actual GLB triangle rays: 12 foot, 16 open and 8 solid controls/tier. Native GLES proof; decorative static art, not game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-emerald-cage-railing-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-emerald-cage-railing-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-emerald-cage-railing-v2-2.webp",
+        "previews/ultra-emerald-cage-railing-v2-3.webp"
+      ]
+    },
     {
       "name": "Reed Shuttle No 7 ceiling drying rack V2",
       "desc": "Actual shared landing donor; five ash bars in pierced enamel cheeks, four clips touch original garments, 4 mounting centres meet actual ceiling with zero measured gap. 16 rail crowns within 0.61mm, 16 open/8 solid rays per tier. Three one-draw GLBs, far 824 tris. Six original dressing meshes retained.",
