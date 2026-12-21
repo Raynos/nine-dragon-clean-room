@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T08:09:31.551616+00:00",
+  "updated": "2026-12-21T08:13:55.442817+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -21126,10 +21126,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-roof-trades",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kite-quay-condenser-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-roof-trades"
+      ]
     },
     {
       "id": "ultra-roof-trades.riveted-rooftop-cowl",
@@ -22703,10 +22706,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-yunling-counterware",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ginkgo-register-amber-pair-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-yunling-counterware"
+      ]
     },
     {
       "id": "ultra-rain-gate-food-service.cane-arch-teapot",
@@ -28679,6 +28685,36 @@
     }
   ],
   "packs": [
+    {
+      "name": "Kite Quay • rooftop condenser",
+      "desc": "Scenic prop: original footing and nameplate, true native wire guard and five solid fan blades, 39.5 mm recessed service bay. Three validated reproducible tiers; no equipment design or functionality.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kite-quay-condenser-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-kite-quay-condenser-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-kite-quay-condenser-v2-2.webp",
+        "previews/ultra-kite-quay-condenser-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Ginkgo Register • amber pair",
+      "desc": "Two independently placeable hollow amber glass vessels and plugs, original botanical letterpress and cord seal, 198.75/148.47 mm native cavity depths and sampled 1.86–2.07 mm walls. Actual native transmission and original placement.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ginkgo-register-amber-pair-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-ginkgo-register-amber-pair-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-ginkgo-register-amber-pair-v2-2.webp",
+        "previews/ultra-ginkgo-register-amber-pair-v2-3.webp"
+      ]
+    },
     {
       "name": "Four Almanacs • tea drawers",
       "desc": "Four genuine hollow cedar trays (62.145 mm), four native 110 mm drawer animation clips per LOD, original envelope within .512 mm and 60 clearance poses.",
