@@ -85,21 +85,33 @@ export class Carriage {
     const wait = this.rearWaitAt(i);
     return this.doorAt(i) && this.inLine(i, wait) && distance(this.g.hero.pos, wait) < 3.6 ? this.nav.point(REAR, 0) : wait;
   }
-  /** The same rear door is required on a save made during the inspection.
-   * Use the actual timetable. The 9:40 keeps running if the player walks away. */
+  // The inspection needs the original stop. Once it is over, both
+  // platforms on the working section of the line can resume the mission.
+  private returnStop(): number {
+    const h = this.g.hero.pos;
+    return distance(h, this.rearWaitAt(SQUARE)) < distance(h, this.rearWaitAt(STATION)) ? SQUARE : STATION;
+  }
+  private atPlatform(i: number): boolean {
+    const { x, y, z } = this.g.hero.pos, p = PLATFORMS[i];
+    const [a, b, c, d] = p.floor.floor;
+    return Math.abs(y - p.wait[1]) < 1.8 && x >= a - .6 && x <= b + .6 && z >= c - .6 && z <= d + .6;
+  }
+
   get boarding() {
     const phase = this.phase;
-    if ((phase !== 'board' && phase !== 'inspection') || this.g.riding ||
+    if (!phase || this.g.riding ||
         this.rail.aboard !== null || this.g.log.tracked()?.quest.id !== PRICE) return null;
-    const wait = this.rearWaitAt(STATION), h = this.g.hero.pos, d = distance(h,wait);
-    if (d >= 14 || Math.abs(h.y-wait.y) > 1.8) return null;
-    const eta = this.rail.eta(STATION);
+    const resume = phase === 'fight' || phase === 'cab';
+    const stop = resume ? this.returnStop() : STATION;
+    const wait = this.rearWaitAt(stop), h = this.g.hero.pos, d = distance(h,wait);
+    if ((d >= 14 && !(resume && this.atPlatform(stop))) || Math.abs(h.y-wait.y) > 1.8) return null;
+    const eta = this.rail.eta(stop);
     if (!Number.isFinite(eta)) return null;
-    const open = this.doorAt(STATION), aligned = this.inLine(STATION,wait);
+    const open = this.doorAt(stop), aligned = this.inLine(stop,wait);
     const crossing = open && aligned && d < 3.6;
     const onMark = d < 1.3;
-    const text = crossing ? 'Walk into carriage three'
-      : !onMark ? null
+    const text = crossing ? (resume ? 'Return to carriage three' : 'Walk into carriage three')
+      : !onMark ? (resume ? 'Return to the rear door' : null)
       : !aligned ? 'Line up with the rear door'
       : 'Wait here for the 9:40';
     return { eta, text, onMark, waiting: onMark && aligned && !open };
@@ -113,8 +125,7 @@ export class Carriage {
     const phase = this.phase, { hero, fight } = this.g, car = this.inside;
     if (!phase) return null;
     if (car === null) {
-      const stop = phase === 'board' || phase === 'inspection' ? STATION : [SQUARE, STATION].reduce((nearest, i) =>
-        distance(hero.pos, this.rearWaitAt(i)) < distance(hero.pos, this.rearWaitAt(nearest)) ? i : nearest);
+      const stop = phase === 'board' || phase === 'inspection' ? STATION : this.returnStop();
       return this.rearBoardAt(stop);
     }
     if (phase === 'cab') return this.toward(FRONT, CAB_DESK);
@@ -139,6 +150,10 @@ export class Carriage {
     this.announce(phase === 'board' || phase === 'inspection');
 
     if (fight.fighter.down) return;
+    // Keep the doors open for a courier who stepped out. The timetable
+    // resumes as soon as they board or leave the platform to explore.
+    if ((phase === 'fight' || phase === 'cab') && rail.at !== null && rail.aboard === null &&
+        this.atPlatform(rail.at)) rail.dwell({ least: 3 });
     if (phase === 'board' && this.readyForInspection && !fight.fighting) this.finish();
     if (phase !== 'fight') {
       if (this.armedWave) { fight.train.disarm(); this.armedWave = 0; }

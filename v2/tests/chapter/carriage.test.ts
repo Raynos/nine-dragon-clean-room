@@ -188,6 +188,23 @@ it('misses the 9:40, boards at the next arrival, and resumes the second moving w
   expect(r.aboard).toBe(0);
 }, 60000);
 
+it('holds the 9:40 when the courier steps back out during the fight, then departs on reboarding', async () => {
+  const s = await start(), { game } = s, rail = s.rides.get('monorail');
+  game.playScene = () => false;
+  aboard(s);
+  expect(game.log.step(PRICE)?.goal).toEqual({ do: 'carriage', at: 'fight' });
+  follow(s, 5, () => wait, () => rail.aboard === null && Math.hypot(s.hero.pos.x-wait.x,s.hero.pos.z-wait.z) < .42);
+  s.tick(Math.ceil((M.railDwell + 3) / M.tick));
+  expect(rail.at).toBe(STATION);
+  expect(rail.doorOpen[rear][platform.door]).toBe(true);
+  expect(game.words).toMatch(/carriage three/i);
+  expect(game.log.flag(PRICE_WAVES[0])).toBe(false);
+  expect(game.log.flag('market-open')).toBe(false);
+  aboard(s);
+  until(s, 15, () => rail.v > 1 && game.fight.foes.some(f => f.den === PRICE_TRAIN && f.alive));
+  expect(rail.aboard).toBe(rear);
+}, 60000);
+
 it('sits, stands, and walks away from a bench while the free-play train keeps moving', async () => {
   const s = await start(true), rail = s.rides.get('monorail'), carriage = s.game.chapter!.carriage;
   expect(rail.send(platform.name)).toBe(true);
