@@ -1,6 +1,14 @@
 # Repository structure audit
 
-**Baseline** · [`dbb98f40`](https://github.com/Raynos/nine-dragon-clean-room/tree/dbb98f40e8dae2b07716f603c11552ecbd7277fd) on 20 December 2026, before the root move. The inventory covers 5,843 tracked files and 356.94 MB of uncompressed file contents. It excludes Git history and local output. The checks below describe the proposed layout.
+**Baseline** · [`dbb98f40`](https://github.com/Raynos/nine-dragon-clean-room/tree/dbb98f40e8dae2b07716f603c11552ecbd7277fd) on 20 December 2026, before the root move. The inventory covers 5,843 tracked files and 356.94 MB of uncompressed file contents. It excludes Git history and local output. [The root move](https://github.com/Raynos/nine-dragon-clean-room/commit/dfe2d970) landed on 21 December. The baseline below explains the decisions.
+
+## Result
+
+- [Game](../src/), [tests](../tests/), [tools](../tools/), [guide](../site/) and [voice takes](../voices/) each have one home. The game and Pages build share the root entry. The former `v2` script names are aliases, and saved games keep their keys.
+- [Project status](README.md) tracks active work. [Documentation](../docs/README.md) points to current design and engineering evidence. [The archive](archive/README.md) includes the V1 recovery command and retired design work. The remaining `docs/v2` contains live geometry inputs as well as plans.
+- Removed seven unreachable modules and three unused font packages. Moved the cast used by the game into [src/hero](../src/hero/) and the standalone viewers into [tools](../tools/). [The guide](../tools/field-guide.mjs) now reads the [shared credits](../src/credits.ts).
+- Removed two redundant JPEGs after checking the six guide inputs and byte equality. Their originals are [the tower opening](../docs/mockups/day/through-tower-station/07-hole-from-below.jpg) and [the stair looking up](../docs/mockups/day/eighteen-steps/08-look-back-up.jpg). Together the duplicate files used 1,199,082 bytes.
+- Kept local audio notes and the two independent Sites repositories outside this checkout’s tracked content.
 
 ## What was in the tree
 
@@ -14,15 +22,15 @@
 | `docs/` | 1,194 | Includes V1 media (111.01 MB), mockups (108.77 MB), plans, code, geometry and the progress board |
 | Both entry pages and configurations, root documents, package, lockfile, workflow, skill and ignore rules | 15 | Shared tooling and project instructions |
 
-The default scripts built V1 and served it on port 47319. Pages built V2, served locally on 47329. Tracing imports from the game, viewers, tests and tools found no dependency on V1 source. Stripping the `v2/` prefix collides with 18 existing paths. Retire V1 as a unit and use the baseline commit to recover it with its original scripts and lockfile.
+The default scripts built V1 and served it on port 47319. Pages built V2, served locally on 47329. Tracing imports from the game, viewers, tests and tools found no dependency on V1 source. Stripping the `v2/` prefix collides with 18 existing paths. V1 is recoverable as a unit at that commit, including its scripts and lockfile.
 
-## Cleanup findings
+## Findings at the baseline
 
-- Commit `fbad7ea7` retired city tests. No remaining entry point reached `src/city/walk.ts`, `src/world/see.ts`, `tests/ground/sight.ts`, `tests/places/{body,eyes,survey}.ts` or `tests/world/known-bad.ts` under V2. Update the comment in `src/game/way.ts` if removing the last file. Keep `tests/world/sweep.ts` because `run-sweep.mjs` loads it dynamically.
-- Preserve the attribution text in `src/credits.ts`. No importer displayed it at the baseline. The guide footer used different wording.
-- Font generation uses only `noto-serif-tc` and `lxgw-wenkai-tc` from Fontsource. Retire the other three font packages with V1. Foundry reduction uses `meshoptimizer`.
+- Commit `fbad7ea7` retired city tests. No remaining entry point reached `src/city/walk.ts`, `src/world/see.ts`, `tests/ground/sight.ts`, `tests/places/{body,eyes,survey}.ts` or `tests/world/known-bad.ts` under V2. The comment in `src/game/way.ts` was updated. Retained `tests/world/sweep.ts` because `run-sweep.mjs` loads it dynamically.
+- `src/credits.ts` contained attribution text with no importer. The guide footer used different wording.
+- Font generation uses only `noto-serif-tc` and `lxgw-wenkai-tc` from Fontsource. The other three font packages belonged to V1. Foundry reduction uses `meshoptimizer`.
 - All 41 Foundry meshes matched the selection list. All 1,646 recording names matched the stamps, timing keys and mouth tracks. Four duplicate demo clips have explicit lookup precedence in `files.ts`.
-- The 18 generated city drawings occupy 4.45 MB. Keep their generator. Two day studies, `tower.jpg` and `stair.jpg`, duplicate district images byte for byte. Check links before pruning captures, especially the two canyon comparisons in `GRAPHICS-MAXX.md`.
+- The 18 generated city drawings occupy 4.45 MB. The drawings and generator stay together. The canyon comparisons in `GRAPHICS-MAXX.md` remain in use.
 
 ## Risks and checks for a single game root
 
