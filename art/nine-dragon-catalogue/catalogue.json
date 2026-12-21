@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T04:22:24.871927+00:00",
+  "updated": "2026-12-21T04:24:55.995420+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -9113,10 +9113,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-north-market-prep",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-shift-apron-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-north-market-prep"
+      ]
     },
     {
       "id": "markets-food.wash-basin",
@@ -9202,10 +9205,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-kitchen",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-twin-tide-wok-rack-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-kitchen"
+      ]
     },
     {
       "id": "markets-food.street-vendor-cart",
@@ -9234,10 +9240,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/noodle-stall",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ember-bay-stockpot-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/noodle-stall"
+      ]
     },
     {
       "id": "markets-food.ceramic-water-pitcher",
@@ -9301,10 +9310,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "audit related native kit; remaster or extend; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-produce",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinnabar-quay-price-clip-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-produce"
+      ]
     },
     {
       "id": "markets-food.basket-of-herbs",
@@ -9355,10 +9367,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-produce",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-bridge-shelf-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-produce"
+      ]
     },
     {
       "id": "markets-food.stainless-utensil-holder",
@@ -27746,6 +27761,71 @@
     }
   ],
   "packs": [
+    {
+      "name": "Twin Tide hanging wok rack V2",
+      "desc": "Two seasoned carbon-blue and planished copper bowls, turned teak/oxblood frame, open S-hangers, original enamel maker mark. 44726/18230/8742 triangles 9 draws. 30 concavity, 8 open ear and 4 foot controls per tier; ear-hook ≤0.49mm, hook-rail ≤1.05mm.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-twin-tide-wok-rack-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-twin-tide-wok-rack-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-twin-tide-wok-rack-v2-2.webp",
+        "previews/ultra-twin-tide-wok-rack-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Flying Heron butcher apron prop V2",
+      "desc": "Connected skirt folds, gusseted sewn welt and original heron print, curved webbing and brass slide. Near exact donor bounds, four aperture controls, 24 pocket probes show 20.76–33.72mm uninterrupted insertion and 30 inner ply measurements/tier. 27940/14220/7004 tris two draws; deterministic native imports.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-shift-apron-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-heron-shift-apron-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-heron-shift-apron-v2-2.webp",
+        "previews/ultra-heron-shift-apron-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Jade Bridge two-tier greengrocer shelf V2",
+      "desc": "2.5m cedar decks, jade trestles, open cloud apron, bronze shoe/strut hardware and original bilingual plaque. Six exact sockets; ten old stock fragments fit with no rack intersections and 1095 support probes per tier. Also First Light/Gold Quay/Three Fragrances tested. 16790/8282/4028 triangles two draws; 28 open/35 solid controls per tier.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-bridge-shelf-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-jade-bridge-shelf-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-jade-bridge-shelf-v2-2.webp",
+        "previews/ultra-jade-bridge-shelf-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Cinnabar Quay animated market price clip V2",
+      "desc": "Exact 170-triangle old card/backing/rod replaced on original aubergine basket; retains 8.5 per jin. Separate jaw pivots 28 degrees, 10.60mm rest opening and 17.88–24.06mm released by animation, nine original rattan probes. 7286/5130/1306 triangles two draws. If upgrading basket too, do not double-install the price fixture; refit chosen socket.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinnabar-quay-price-clip-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-cinnabar-quay-price-clip-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cinnabar-quay-price-clip-v2-2.webp",
+        "previews/ultra-cinnabar-quay-price-clip-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Ember Bay copper stockpot V2",
+      "desc": "Hammered copper, tinned splash collar, open forged handles, riveted brass and enamel maker mark. 32928/13829/3406 triangles one draw; 636 exact donor triangles replaced, 6522 adjacent material triangles preserved. 1364 burner samples/tier, .071mm support clearance, 96 fill-edge probes, genuine grip openings. Assimp reimport, zero Khronos issues.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ember-bay-stockpot-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-ember-bay-stockpot-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-ember-bay-stockpot-v2-2.webp",
+        "previews/ultra-ember-bay-stockpot-v2-3.webp"
+      ]
+    },
     {
       "name": "Pearl Reed food prep counter V2",
       "desc": "Four-sided flared joinery, original kingfisher backsplash tiles, end-grain block, radish and cut slices, stitched indigo drape and slatted crate. 32670/19352/6800 triangles 10 draws; feet, board seats, ribs, slats, open gaps and rail ends checked each tier against original native donor.",
