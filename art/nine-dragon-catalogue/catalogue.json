@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T06:20:44.798657+00:00",
+  "updated": "2026-12-21T06:22:45.142344+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -12598,10 +12598,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sanitary",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-shell-shower-tray-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sanitary"
+      ]
     },
     {
       "id": "sanitary.mirror-and-bathroom-shelf",
@@ -28277,6 +28280,21 @@
     }
   ],
   "packs": [
+    {
+      "name": "Tide Shell recessed enamel shower tray V2",
+      "desc": "Exact original .860m square and .137m raised lip, measured 85.16–85.19mm native recessed floor. Rounded vitreous shell, original 12 molded tread stations, physically open grate: 12 aperture plus 12 solid controls per tier, zero companion shower intersections. 8712/7304/5800 native tris, two draws, clean validation. Original riser/mixer unchanged; no plumbing/game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-shell-shower-tray-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-tide-shell-shower-tray-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-tide-shell-shower-tray-v2-2.webp",
+        "previews/ultra-tide-shell-shower-tray-v2-3.webp"
+      ]
+    },
     {
       "name": "Twin Hours municipal and walnut/brass wall clocks V2",
       "desc": "Two distinct fitted original wall clocks; 6 native LOD GLBs. Exact V2 donor old 2534/1798 tris; new 12780/6668/2768 and 14236/7292/2552. Actual glass crystal and separate physical dial & hand nodes; 12 rotations each, minimum 1.859mm clearance. Original mounting positions preserved; both deterministic and clean validator.",
