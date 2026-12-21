@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T08:33:57.710397+00:00",
+  "updated": "2026-12-21T08:35:20.470244+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -22286,10 +22286,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-print-bench",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-seal-court-deed-drawers-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-print-bench"
+      ]
     },
     {
       "id": "ultra-old-street-print-bench.sealed-stationery-packet",
@@ -22969,10 +22972,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-wash-house",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-rail-linen-v3",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-wash-house"
+      ]
     },
     {
       "id": "ultra-rooftop-wash-house.fold-seam-water-pail",
@@ -28796,6 +28802,36 @@
     }
   ],
   "packs": [
+    {
+      "name": "Seal Court • deed drawers",
+      "desc": "Three independently animated native drawers, actual original rest positions and 145 mm opening, 63 sampled motion poses clear. Individually folded paper and original bilingual cards, exact mount within .0043 mm.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-seal-court-deed-drawers-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-seal-court-deed-drawers-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-seal-court-deed-drawers-v2-2.webp",
+        "previews/ultra-seal-court-deed-drawers-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Blue Rail • selvage linen stack",
+      "desc": "Five individually removable folded cloths, 780 native central four-ply tests and 435 five-ply hem tests; no stack overlaps. Original envelope within .92 mm, real thickness and colorwork.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-rail-linen-v3",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-blue-rail-linen-v3-1.webp",
+      "morePreviews": [
+        "previews/ultra-blue-rail-linen-v3-2.webp",
+        "previews/ultra-blue-rail-linen-v3-3.webp"
+      ]
+    },
     {
       "name": "Cloudline • fold-seam wash pail",
       "desc": "Actual 269.6–270.5 mm hollow metal vessel, formed seam, independently hinged handle, 21 native collision-clear pose/LOD tests and original seat/pins.",
