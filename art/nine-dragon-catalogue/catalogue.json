@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T04:50:36.900208+00:00",
+  "updated": "2026-12-21T04:51:59.407735+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -9610,10 +9610,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "audit related native kit; remaster or extend; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/repair-workshop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-heron-task-lamp-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/repair-workshop"
+      ]
     },
     {
       "id": "workshop-service.wire-spool",
@@ -9680,10 +9683,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/repair-workshop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kestrel-service-clipboard-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/repair-workshop"
+      ]
     },
     {
       "id": "workshop-service.shop-receipt-book",
@@ -27827,6 +27833,32 @@
     }
   ],
   "packs": [
+    {
+      "name": "Kestrel R-04 repair clipboard V2",
+      "desc": "Original bilingual service order and radio elevation, curved carbon sheets, spring clip, brass lever and rear stamp. Only original 110 work-order triangles replaced, 36988 contextual triangles retained, pencil clearance ≥4.291mm and tray/fasteners ≥75mm. 28314/11760/5368 triangles one draw; native Assimp and Khronos clean.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kestrel-service-clipboard-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-kestrel-service-clipboard-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-kestrel-service-clipboard-v2-2.webp",
+        "previews/ultra-kestrel-service-clipboard-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Amber Heron articulated task lamp V2",
+      "desc": "Original jade enamel, brass rolled rim, shaped helical springs, real double-wall shade and emissive bulb. Exact Long Men donor envelope within .005mm; 11178/6846/3758 triangles, separable animated shade pivot near/mid rotates 12.6 degrees in imported clip. Nine base rays and twelve bell depth rays per tier. Arm and wire static; no game light certification.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-heron-task-lamp-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-amber-heron-task-lamp-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-amber-heron-task-lamp-v2-2.webp",
+        "previews/ultra-amber-heron-task-lamp-v2-3.webp"
+      ]
+    },
     {
       "name": "Orchid Hour optical bench magnifier V2",
       "desc": "Biconvex transparent glass, original inspection card, pierced clock wheels and open support links. Actual native Cycles through-lens proof, 32 thickness rays, 6 rim/4 open controls, 6 arm slots, 8 gear-spoke windows and four grounded feet per tier. 19230/10714/5618 tris 8 draws, deterministic validation and native imports.",
