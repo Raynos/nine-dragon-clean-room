@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T08:01:44.427924+00:00",
+  "updated": "2026-12-21T08:03:59.722398+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -22618,10 +22618,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-yunling-counterware",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-three-cloud-mortar-v3",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-yunling-counterware"
+      ]
     },
     {
       "id": "ultra-yunling-counterware.cobalt-landscape-canister",
@@ -22760,10 +22763,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-gate-food-service",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-reedbank-swallowtail-soy-dish-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-gate-food-service"
+      ]
     },
     {
       "id": "ultra-rain-gate-food-service.siu-mai-bamboo-steamer",
@@ -22780,10 +22786,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-gate-food-service",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-golden-reed-siu-mai-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-gate-food-service"
+      ]
     },
     {
       "id": "ultra-rain-gate-food-service.har-gow-lotus-plate",
@@ -28664,6 +28673,51 @@
     }
   ],
   "packs": [
+    {
+      "name": "Golden Reed • open-top siu mai steamer",
+      "desc": "Four independently movable open-top pork/prawn servings, actual mince and roe, 34 vented bamboo slats, 25 clear deck rays and 25 solid controls. Original placement and 44 mm native serving lift.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-golden-reed-siu-mai-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-golden-reed-siu-mai-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-golden-reed-siu-mai-v2-2.webp",
+        "previews/ultra-golden-reed-siu-mai-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Reedbank • swallowtail soy dish",
+      "desc": "Separate empty and served states, genuinely concave 13.74–13.77 mm porcelain well, 2.50 mm glaze fill and split-tail native controls. Original foot triangles and all AABBs retained.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-reedbank-swallowtail-soy-dish-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-reedbank-swallowtail-soy-dish-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-reedbank-swallowtail-soy-dish-v2-2.webp",
+        "previews/ultra-reedbank-swallowtail-soy-dish-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Three Cloud • celadon mortar and pestle",
+      "desc": "Actual hollow scored bowl with nine-petal relief courses, bronze ferrule and separate pestle with native lift/circular motion clips. Reimported all three tiers, sampled collision-clear movements and original fit.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-three-cloud-mortar-v3",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-three-cloud-mortar-v3-1.webp",
+      "morePreviews": [
+        "previews/ultra-three-cloud-mortar-v3-2.webp",
+        "previews/ultra-three-cloud-mortar-v3-3.webp"
+      ]
+    },
     {
       "name": "Cobalt Ferry • Watergate noodle bowl",
       "desc": "29 separate capped noodles in close tier, actual broth meniscus, garnish and carved fluted cobalt bowl. Exact original bounds across tiers and native wall-contact ray tests.",
