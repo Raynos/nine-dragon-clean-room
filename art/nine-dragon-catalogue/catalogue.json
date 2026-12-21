@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T06:39:09.566996+00:00",
+  "updated": "2026-12-21T06:41:27.378686+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -25487,10 +25487,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Credited CC0 standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-service-alley-wear",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-red-kiln-alley-stove-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-service-alley-wear"
+      ]
     },
     {
       "id": "ultra-lastmaker-tools.curled-swatch-library",
@@ -28340,6 +28343,22 @@
     }
   ],
   "packs": [
+    {
+      "name": "Red Kiln • decorative alley stove",
+      "desc": "Credited MP / Poly Haven CC0 barrel base retained. New openwork exterior crown, oxblood cladding, fictional bilingual cartouche and brass trim. Original envelope and native apertures verified; unlit decorative static prop.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-red-kiln-alley-stove-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-red-kiln-alley-stove-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-red-kiln-alley-stove-v2-2.webp",
+        "previews/ultra-red-kiln-alley-stove-v2-3.webp",
+        "previews/ultra-red-kiln-alley-stove-v2-4.webp"
+      ]
+    },
     {
       "name": "Pearl Rain • aged zinc spangle PBR",
       "desc": "Three 2048/1024/512 carrier tiers with crystal-oriented anisotropy, folded shelf and supply riser. Exact 420 mm repeat, original 2,700 receiver and unrelated neighboring geometry retained.",
