@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T05:00:22.498412+00:00",
+  "updated": "2026-12-21T05:03:54.635683+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -10012,10 +10012,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-utility-service-elevation",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-heron-cast-elbow-v3",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-utility-service-elevation"
+      ]
     },
     {
       "id": "utilities-infrastructure.pipe-mounting-clamp",
@@ -10028,10 +10031,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-utility-service-elevation",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-reed-key-pipe-clamp-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-utility-service-elevation"
+      ]
     },
     {
       "id": "utilities-infrastructure.horizontal-conduit-run",
@@ -10044,10 +10050,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-utility-service-elevation",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hill-weir-triplex-conduit-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-utility-service-elevation"
+      ]
     },
     {
       "id": "utilities-infrastructure.utility-junction-box",
@@ -10162,10 +10171,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-swallow-exchange-utilities",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-vault-junction-housing-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-swallow-exchange-utilities"
+      ]
     },
     {
       "id": "utilities-infrastructure.air-vent-pipe",
@@ -27872,6 +27884,58 @@
     }
   ],
   "packs": [
+    {
+      "name": "Reed Key Ward 14 pipe clamp V2",
+      "desc": "Original bare 116mm bore, both ±22mm axial sockets and original anchors retained. Separate optional seam-keyed reducer fits actual 104mm PVC including raised molding seam, 452 verified radius probes/tier and .368–2.071mm radial gap. Clamp 22484/13354/7972 triangles plus reducer 4724/3252/2228 triangles; six real component exports across tiers. Decorative art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-reed-key-pipe-clamp-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 6,
+      "preview": "previews/ultra-reed-key-pipe-clamp-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-reed-key-pipe-clamp-v2-2.webp",
+        "previews/ultra-reed-key-pipe-clamp-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Cloud Vault outdoor junction housing V2",
+      "desc": "Sealed inert outdoor housing with original municipal enamel, real grip and rain hood. Exact Swallow Exchange donor, named mount anchors retained. 5130/3590/2338 triangles three draws, 12 rear contacts, five plate-depth, 15 hood, 12 clear/4 solid grip rays and 6 heels each tier. No engineering or gameplay certification.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-vault-junction-housing-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-cloud-vault-junction-housing-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cloud-vault-junction-housing-v2-2.webp",
+        "previews/ultra-cloud-vault-junction-housing-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Hill Weir Triplex horizontal conduit V2",
+      "desc": "Three genuinely bored offset runs, exact 1.2m pitch and six unequal ports; nine faceted unions, three support comb rails and original physical bilingual register. 44914/23234/10154 triangles 4 draws; 384 native radius probes, 144 open end rays and 48 solid controls per tier, max .603mm far error. Decorative not engineering.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hill-weir-triplex-conduit-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-hill-weir-triplex-conduit-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-hill-weir-triplex-conduit-v2-2.webp",
+        "previews/ultra-hill-weir-triplex-conduit-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Tide Heron cast iron elbow V3",
+      "desc": "Actual prior badge V2 parent remastered as full curved cast body, scalloped ears, reinforcement, original enamel mark, machined seats. Original 242×253mm port offset and 51mm socket radius. 33060/11572/4964 triangles six draws; 432 native curved passage segments, 72 bore entries, 80 bolt apertures, 16 solid controls and 120 inner-wall hits each tier. Two native instances mate; decorative art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-heron-cast-elbow-v3",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "preview": "previews/ultra-tide-heron-cast-elbow-v3-1.webp",
+      "morePreviews": [
+        "previews/ultra-tide-heron-cast-elbow-v3-2.webp",
+        "previews/ultra-tide-heron-cast-elbow-v3-3.webp"
+      ]
+    },
     {
       "name": "Moon Gate freight hand trolley V2",
       "desc": "Original stockroom V2.1 source-reconstructed exact working hand truck portion (2948 original target triangles, 4544 distinct parcels/cardboard/broom triangles retained). Four pierced toe slots, seven open spoke bays per wheel, herringbone tyres, original axle tips/toe datum and native floor contact. 34492/19552/10636 triangles eight draws. Static art, no physics-certified load.",
