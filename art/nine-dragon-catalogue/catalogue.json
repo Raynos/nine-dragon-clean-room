@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T07:12:07.068647+00:00",
+  "updated": "2026-12-21T07:13:12.111048+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -27140,10 +27140,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-upstairs-landing",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-four-grain-stairwell-sack-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-upstairs-landing"
+      ]
     },
     {
       "id": "ultra-tide-court-mosaic.lotus-quay-medallion",
@@ -28436,6 +28439,21 @@
     }
   ],
   "packs": [
+    {
+      "name": "Four Grain Mill • patched stairwell sack",
+      "desc": "Original hemp sack footprint, worn mill stencil, jade running-stitch repair, gathered mouth, inner wall, twisted closure and open cane handle. Three native tiers and placement proof.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-four-grain-stairwell-sack-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-four-grain-stairwell-sack-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-four-grain-stairwell-sack-v2-2.webp",
+        "previews/ultra-four-grain-stairwell-sack-v2-3.webp"
+      ]
+    },
     {
       "name": "Twin Carp • painted ceramic tea flask",
       "desc": "Original carry loop and East Quay stool placement retained. Fired koi and lotus panorama, independently liftable stopper and actual hollow neck, native clearance/ray evidence.",
