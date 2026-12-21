@@ -174,6 +174,7 @@ export class Play {
   private readonly aim: AimHelp;
   private readonly kit: Kit;
   private readonly fightView: FightView;
+  private combatCamera = false;
   private readonly bossView: BossView;
   private readonly fightHud: ArenaHud;
   private readonly folk: FolkView;
@@ -402,6 +403,9 @@ export class Play {
   }
   /** what the picture is taken through, after everything that moves the play camera */
   eye(dt: number, aspect: number, k: number): SceneLens {
+    // Only the playable lens may carry first-person arms and a sight. A
+    // portrait, print, counter or cut can borrow that lens for a single frame.
+    this.combatCamera = false;
     this.dt = dt; this.k = this.game.moments.k = k;
     const play = this.scenes.lens(dt, aspect, k), { pane } = this.portrait, lens = (this.seen = pane ? this.portrait.lens(innerWidth, innerHeight) : this.bossView.lens(dt, aspect) ?? play), { feet, eyes } = this.looked;
     if (cover.choosing && this.game.chapter && !pane) {
@@ -432,6 +436,8 @@ export class Play {
       clearWay(counter.eye, counter.eye);
       return this.seen = counter;
     }
+    this.combatCamera = lens === play && !this.scenes.player.directing && !this.game.framed &&
+      !this.game.box && !this.game.shop && !this.close.on && !cover.choosing;
     // whoever stands before the hero, or before the one who speaks to them, gives way; a foe not altogether
     clearWay(lens.eye, (this.game.framed || this.game.fight.boss.holds) && !pane ? lens.eye : (pane ? null : eyes) ?? { x: feet.x, y: feet.y + 1.15, z: feet.z }, this.game.framed ? 1 : this.game.fight.fighting ? 0.45 : 0);
     return lens;
@@ -571,7 +577,7 @@ export class Play {
       dressCourier(this.courier, save.gear, log.flag('shot'), log.flag('switch-clean'), log.flag('laundry-won'), this.game.chapter.challenges);
       this.fightView.dressBow(save.gear);
     }
-    this.fightView.draw(this.game.fight.slowed(dt), cam);
+    this.fightView.draw(this.game.fight.slowed(dt), cam, this.combatCamera);
     this.bossView.draw(this.paused ? 0 : this.game.fight.slowed(dt));
     this.lift.draw(this.game.time);
     this.folk.draw(cam.eye, this.s.hero, this.posing || cover.choosing);
@@ -640,7 +646,7 @@ export class Play {
   after(dt: number): void {
     if (this.exposure) this.develop();
     const { cam } = this.s;
-    this.fightHud.draw(dt, cam);
+    this.fightHud.draw(dt, cam, this.combatCamera);
     if (this.game.chapter) openDesk(this.game.chapter);
     this.hud.draw(dt);
   }

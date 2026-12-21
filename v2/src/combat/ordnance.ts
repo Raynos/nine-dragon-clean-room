@@ -286,10 +286,12 @@ export class Ordnance {
     }
   }
 
-  draw(dt: number, f: Fighter, cam: SpringCamera, shots: readonly Shot[]) {
+  draw(dt: number, f: Fighter, cam: SpringCamera, shots: readonly Shot[], combatCamera = true) {
     this.time += dt;
-    this.arms.visible = f.fp > 0.5;
-    const gun = f.ranged !== 'crossbow' && this.arms.visible ? f.ranged : undefined;
+    this.arms.visible = combatCamera && f.fp > 0.5;
+    // Keep the selected model through a camera cut so returning doesn't
+    // replay the swap motion or interrupt a reload.
+    const gun = f.ranged !== 'crossbow' && f.fp > 0.5 ? f.ranged : undefined;
     this.handBow.visible = !gun;
     if (this.armed !== gun) {
       if (this.armed && this.guns[this.armed]) this.guns[this.armed]!.visible = false;

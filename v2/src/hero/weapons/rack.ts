@@ -44,6 +44,7 @@ export class Rack {
 
   /** An attack keeps its own wind-up, hit-stop and recovery clock. */
   pose(dt: number, f: Fighter, st: HeroState, staged: boolean) {
+    st.pole = undefined;
     const a = f.act,
       hooking = st.action?.name === 'hookFire' || st.action?.name === 'hookPull';
     const wield =
@@ -56,7 +57,8 @@ export class Rack {
       !a?.kill &&
       !hooking &&
       (st.armed || a || f.parrying > 0);
-    this.draw = clamp(this.draw + dt * (wield ? (a ? 10 : 6) : -4.7));
+    this.draw = staged || f.melee !== 'guandao' || f.drawn !== 'melee' ? 0 :
+      clamp(this.draw + dt * (wield ? (a ? 10 : 6) : -4.7));
     if (!this.draw || staged || st.down || st.mode !== 'move' || st.contact || hooking || a?.grab || a?.kill) return;
     const weight = smooth(this.draw);
     if (!a) {

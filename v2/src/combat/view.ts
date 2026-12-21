@@ -364,7 +364,7 @@ export class FightView {
   }
 
   /** what to add to the scene this frame; the caller has set the camera */
-  draw(dt: number, cam: SpringCamera): void {
+  draw(dt: number, cam: SpringCamera, combatCamera = true): void {
     const { fight } = this, { fighter, hero } = fight;
     this.people?.begin(fight.time, fight.foes.filter((f) => !droneVariant(f.variant)), fight.hero.pos, this.camera.position);
     for (const f of fight.foes) { let b = this.bodies.get(f); if (!b) this.bodies.set(f, (b = this.lend(f))); this.drawFoe(f, b, dt); }
@@ -393,7 +393,7 @@ export class FightView {
     for (let i = this.sparks.length - 1; i >= 0; i--) { const s = this.sparks[i]; if ((s.left -= dt) <= 0) { this.scene.remove(s.mesh); this.sparks.splice(i, 1); leave(this.spare.sparks, s.hex, s.mesh); } }
 
     // the cut: the blade's edge drawn through the air where it goes
-    const a = fighter.act, live = !!a && !a.grab && a.t >= a.move.wind - (a.weapon === 'guandao' ? a.move.active : .04) && a.t < a.move.wind + a.move.active + .07;
+    const a = fighter.act, live = combatCamera && !!a && !a.grab && a.t >= a.move.wind - (a.weapon === 'guandao' ? a.move.active : .04) && a.t < a.move.wind + a.move.active + .07;
     this.trail.age(dt);
     if (a && live) {
       const c = hero.pos, thrust = a.arc <= 70, near = V, far = FAR;
@@ -420,6 +420,6 @@ export class FightView {
       this.trail.colour(a.weapon === 'guandao' ? 0xb5fff1 : a.move.heavy ? 0x58b4ff : 0xdff2ff);
     }
     this.trail.write();
-    this.ordnance.draw(dt, fighter, cam, fight.shots.live);
+    this.ordnance.draw(dt, fighter, cam, fight.shots.live, combatCamera);
   }
 }

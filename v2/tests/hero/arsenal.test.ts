@@ -64,16 +64,37 @@ for (const tier of ['heroPhone', 'hero'] as const) {
       expect(worst, m.id).toBeLessThan(0.045);
     }
     f.act = null;
-    draw(state(false), true);
+    const talk = state(false);
+    draw(talk, true);
+    expect(h.anim.swordInHand).toBe(false);
+    expect((h as unknown as { st: HeroState }).st.pole).toBeUndefined();
     expect(blade.visible || back.visible).toBe(false);
     expect(drawnBlade(sword)).toBe(sword);
     f.melee = 'jian';
     f.ranged = 'crossbow';
-    draw();
+    draw(ready);
+    expect(ready.pole).toBeUndefined();
     expect(sword.visible).toBe(true);
     expect(back.visible || blade.visible).toBe(false);
   });
 }
+
+it('removes first person arms during dialogue and restores the selected weapon afterwards', async () => {
+  const { fight, fighter: f } = await ring({ level: 6, stackKit: true });
+  const arms = new Group(), bow = new Mesh(), o = new Ordnance(arms, bow), cam = new SpringCamera(fight.phys);
+  arms.add(bow);
+  f.drawn = 'ranged';
+  f.fp = f.sights = 1;
+  for (const weapon of ['crossbow', 'firework', 'rail-rifle'] as const) {
+    f.ranged = weapon;
+    for (const game of [true, false, false, true]) {
+      o.draw(dt, f, cam, [], game);
+      expect(arms.visible).toBe(game);
+      expect(bow.visible).toBe(weapon === 'crossbow');
+      expect(f.fp).toBe(1);
+    }
+  }
+});
 
 it('keeps the two sights on the optical axis through a tilted camera and rolls the support hand on a reload', async () => {
   const { fight, fighter: f } = await ring({ level: 6, stackKit: true });

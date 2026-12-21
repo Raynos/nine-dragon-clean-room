@@ -87,14 +87,14 @@ export class ArenaHud {
     return { x: ((back ? -v.x : v.x) + 1) / 2 * innerWidth, y: (1 - (back ? -v.y : v.y)) / 2 * innerHeight, on: !back && Math.abs(v.x) < 0.96 && Math.abs(v.y) < 0.96 };
   }
 
-  draw(dt: number, cam: SpringCamera): void {
+  draw(dt: number, cam: SpringCamera, combatCamera = true): void {
     const { fighter: f, hero } = this.fight;
     this.hp.style.width = `${(100 * f.hp) / f.maxHp}%`;
     this.st.style.width = `${(100 * hero.stamina) / M.staminaMax}%`;
     const w = f.weapon;
     const arm = `${w.name} <span lang="zh-Hant">${w.zh}</span><small>${w.kind === 'ranged' ? (f.reloading > 0 ? 'reloading' : `${f.ammo} / ${w.mag}${f.charge > 0 ? `, charge ${Math.round(f.charge * 100)}%` : ''}`) : f.edge > 0 ? 'sharpened' : ''}${this.fight.markedBy ? ' marked: your next line is cut' : ''}</small>`;
     if (arm !== this.armed) this.arm.innerHTML = this.armed = arm;
-    this.cross.style.display = f.fp > 0.6 ? '' : 'none';
+    this.cross.style.display = combatCamera && f.fp > 0.6 ? '' : 'none';
     this.cross.style.borderColor = f.aimFoe ? '#ff5a1f' : '#f4efe4cc';
     this.cross.style.transform = `scale(${f.charge >= 1 ? 0.6 : 1 - 0.3 * f.charge})`;
     this.sayT -= dt; this.hurtT -= dt;

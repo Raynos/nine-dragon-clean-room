@@ -108,6 +108,8 @@ export class ScenePlayer {
   /** the hero and the camera belong to the scene */
   get framed(): boolean { return this.main?.data.kind === 'framed'; }
   /** nothing may hurt the hero now */
+  /** A return blend is still an authored camera until it reaches the player's eye. */
+  get directing(): boolean { return this.framed || !!this.exit; }
   get shield(): boolean { return this.framed && !!this.main!.data.brave; }
   /** seconds into the main scene */
   get time(): number { return this.main?.t ?? 0; }
