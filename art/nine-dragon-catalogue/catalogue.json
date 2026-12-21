@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T09:03:08.495951+00:00",
+  "updated": "2026-12-21T09:09:28.445988+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -26353,10 +26353,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cooks-shelf",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cedar-finch-rice-tub-v2",
       "preview": null,
-      "acceptance": "Editable metric source, actual visual proof, map/LOD tests, attribution/provenance."
+      "acceptance": "Editable metric source, actual visual proof, map/LOD tests, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cooks-shelf"
+      ]
     },
     {
       "id": "ultra-cooks-shelf.cloth-tied-jar",
@@ -26413,10 +26416,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cooks-shelf",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-three-tastes-ladle-rail-v2",
       "preview": null,
-      "acceptance": "Editable metric source, actual visual proof, map/LOD tests, attribution/provenance."
+      "acceptance": "Editable metric source, actual visual proof, map/LOD tests, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cooks-shelf"
+      ]
     },
     {
       "id": "ultra-cooks-shelf.enamel-tower",
@@ -28916,6 +28922,36 @@
     }
   ],
   "packs": [
+    {
+      "name": "Three Tastes • shaped ladle rail",
+      "desc": "Three walnut/pear/elm utensils, tooled leather eyes, actual S hooks and butterfly backplates, six native parts. 72 bowl rays at 21.89–22.30mm, 45 tether-opening rays, original envelope within 0.08mm.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-three-tastes-ladle-rail-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-three-tastes-ladle-rail-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-three-tastes-ladle-rail-v2-2.webp",
+        "previews/ultra-three-tastes-ladle-rail-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Cedar Finch • staved rice tub",
+      "desc": "24 full-thickness separate staves, six lid boards, dark bamboo hoops; actual open 157mm interior, 9.3mm walls, undercut handle and zero lid/stave contacts during fit check. Three rebuilt native GLBs.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cedar-finch-rice-tub-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cedar-finch-rice-tub-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cedar-finch-rice-tub-v2-2.webp",
+        "previews/ultra-cedar-finch-rice-tub-v2-3.webp"
+      ]
+    },
     {
       "name": "Vermilion Wren • rosewood perch",
       "desc": "Hand-carved tripod, shaped grips with physical winding and ferrules, separate swinging open enamel chime on bored axle. 100 tested motion frames per tier, matched donor foot and grip heights.",
