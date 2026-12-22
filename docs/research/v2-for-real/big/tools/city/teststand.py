@@ -54,25 +54,27 @@ for q in PC:
     if len(i)==3 and i[-1]=='top' and i[0] not in TOW: LV.setdefault(i[0],set()).add((999,round(q['c'][1]+q['size'][1]/2,2)))
 LV={k:[y for _,y in sorted(v)] for k,v in LV.items()}
 def export(sel,name,wind=1.):
-    out=[]; J=[]; rk=0; notes=[]; bare=[]; have={q['id'] for q in sel}; cl=set()
+    LEFT=[]; out=[]; J=[]; rk=0; notes=[]; bare=[]; have={q['id'] for q in sel}; cl=set()
     def box(r,k,c,s,yaw,**k2): out.append(dict(r,kind=k,mid=[float(v) for v in c],size=[float(v) for v in s],yaw=yaw,**k2))
     for q in sel:
         L,H,D=q['size']; x,y,z=q['c']; k=q['kind']; bot=y-H/2; g=q['g']; r=dict(id=q['id'],group=g); a=math.radians(q['yaw']); tx,tz=math.cos(a),-math.sin(a); ar=q.get('arch'); rock='rock' in q['on']; i=SP(q['id'])
-        if k in('x-haunch','stair','retaining') or '.deep' in q['id']: continue
-        if q.get('ends3'): a_,b_=q['ends3']; out.append(dict(r,kind='beam',mat='steel',**{'from':list(a_),'to':list(b_)},size=[min(2.4,q['size'][1]),min(2.4,q['size'][2])],cell=[1.,99,99])); continue
+        if k=='x-haunch': LEFT.append(q['id']); continue                         # the curved underside of a deck: drawn only, and its deck is tested without it
+        if k=='flight': a_,b_=q['ends3']; out.append(dict(r,kind='beam',mat=q.get('strong') or 'rc',**{'from':list(a_),'to':list(b_)},size=[q['size'][2],q['size'][1]],weight=q.get('rho') or 24.5,live=0. if q['id'].endswith('rail') else 5.)); continue      # a sloping flight of stairs with a full crowd, or its rail. Its line is the top face
+        if q.get('ends3'):                                                      # drawn round its middle line; the tester's line is the middle of the top face, so it goes up by half the thickness
+            a_,b_=(np.array(e,float) for e in q['ends3']); l_=(b_-a_)/np.linalg.norm(b_-a_); up=np.array([0,1.,0])-l_*l_[1]; up=up/np.linalg.norm(up)*min(2.4,q['size'][1])/2; a_,b_=a_+up,b_+up; out.append(dict(r,kind='beam',mat='steel',**{'from':[float(v) for v in a_],'to':[float(v) for v in b_]},size=[min(2.4,q['size'][1]),min(2.4,q['size'][2])],cell=[1.,99,99])); continue
         if q.get('seg'):                                                        # the great arch: each length of rib is a steel box beam, each seat a concrete block cast into the rock
             (xa,ya,za),(xb,yb,zb),dp,wd=q['seg']; l=math.dist((xa,ya),(xb,yb)); ux,uy=(xb-xa)/l,(yb-ya)/l; nx,ny=(-uy,ux) if ux>0 else (uy,-ux); e=.12; foot=k=='archfoot'
             out.append(dict(r,kind='beam',mat='rc' if foot else 'steel',**{'from':[xa-ux*e+nx*dp/2,ya-uy*e+ny*dp/2,za],'to':[xb+ux*e*(not foot)+nx*dp/2,yb+uy*e*(not foot)+ny*dp/2,zb]},size=[wd,dp],**(dict(cell=[30,30,30]) if foot else {})))
             if foot: sg=1 if ux>0 else -1; rk+=1; out.append(dict(id=f"rock:{q['id']}:{rk}",kind='ground',mat='rock',mid=[xb+sg*9,(yb+4-262)/2,zb],size=[24,262+yb+4,13])); J.append(dict(a=q['id'],b=f"rock:{q['id']}:{rk}",type='fixed'))
             continue
-        if k=='slab' and L<.4: continue
+        if k=='slab' and L<.4: LEFT.append(q['id']); continue
         if k=='arch' and q.get('ends'):
             (ax,az),(bx,bz)=q['ends']; R=q['rise']; top=q['ay']+R+1.; out.append(dict(r,kind='arch',mat='rc',**{'from':[ax,q['ay'],az],'to':[bx,q['ay'],bz]},rise=top-.45-q['ay'],size=[D,.9],parts=12))
             n=10                                                               # the solid panel between the arch and the deck
             for m in range(n):
                 t=(m+.5)/n; ya=q['ay']+4*(top-.45-q['ay'])*t*(1-t)+.25; 
                 if top-ya>.5: box(dict(id=f"{q['id']}.fill{m}",group=g),'wall',(ax+(bx-ax)*t,(ya+top)/2,az+(bz-az)*t),(L/n,top-ya,1.),q['yaw'],cell=[9,99,99])
-        elif k=='arch': continue
+        elif k=='arch': LEFT.append(q['id']); continue
         elif k=='truss': out.append(dict(r,kind='truss',**{'from':[x-tx*L/2,y+H/2,z-tz*L/2],'to':[x+tx*L/2,y+H/2,z+tz*L/2]},size=[D,H]))
         elif k=='bridge': out.append(dict(r,kind='bridge',**{'from':[x-tx*L/2,y+H/2,z-tz*L/2],'to':[x+tx*L/2,y+H/2,z+tz*L/2]},size=[D,H]))
         elif k=='beam' and ar: h=max(.8,H-ar[2]-ar[1]); box(r,'beam',(x,y+H/2-h/2,z),(L,h,D),q['yaw'])
@@ -146,6 +148,9 @@ def export(sel,name,wind=1.):
         fins=[p for p in out if p['id'].startswith(f'land.{nm}.') and p['kind']=='wall']
         if not fins: continue
         cx,cz=B[l['k']].at(l['s'],l['d'][1]+4.); hi=max(f['mid'][1]+f['size'][1]/2 for f in fins)-.6; out.append(dict(id=f'cliff.{nm}',kind='ground',mat='rock',mid=[cx,(hi-262)/2,cz],size=[7,hi+262,8],yaw=B[l['k']].yaw(l['s']))); top_=max(fins,key=lambda f:f['mid'][1]); J+=[dict(a=f['id'],b=f'cliff.{nm}',type='anchor' if f is top_ else 'pin') for f in fins if f['mid'][1]-f['size'][1]/2<hi]      # the top length of the pier is held back by strand anchors in the rock (sum in SKELETON.md); the rest by plain bolts
+    lost=[i for i in LEFT if '.haunch' not in i]
+    if lost: raise SystemExit(f'teststand.py: {len(lost)} pieces are drawn and would not be tested: {lost[:8]}')
+    if LEFT: print(f'   {len(LEFT)} haunches are drawn only: their decks are tested without them')
     out,cut,over=hills(out,J); none=[k for k,n in cut.items() if not n]
     if cut: print(f'   {len(cut)} posts of rock are not wholly in the hill and were cut to it; {len(none)} of them reach their full height nowhere: {none[:6]}')
     if over: print(f'   NOT TESTED: {len(over)} posts of rock go down through the buried hall: {over[:6]}')
