@@ -14,10 +14,12 @@ import { dice } from '../../src/look/stand/street';
 import type { Place } from './stage';
 import { corner } from './corner';
 import { green } from './green';
+import { flight } from './flight';
 import { awnings } from './awning';
 import { goods } from './goods';
 import { rock } from './cliff';
 import { washing } from './washing';
+import { car, night } from './wreck';
 
 export interface Shown { place: Place; title: string; words: string; next?: Record<string, string> }
 const studio = (s: Shape, wide: number, deep: number, high = 4): void => {
@@ -88,6 +90,10 @@ export const PLACES: Record<string, (ask: URLSearchParams) => Shown> = {
   green,
   // washing (row L12) on poles and lines, as leaves above
   washing,
+  // a flight past near and far cells (row L10)
+  flight,
+  // mission 1: the night market's things whole and broken, and what belongs to the cable car (row L23)
+  night, car,
   // the gorge's rock (row L12), close by and across the gorge
   rock,
   // market awnings (row L12)

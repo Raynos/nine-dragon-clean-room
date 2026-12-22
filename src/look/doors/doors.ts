@@ -19,7 +19,7 @@ export const STEPS = ['stone', 'two', 'tiled', 'ramp', 'mat'] as const;
 export const MENDS = ['patch', 'plank', 'tin', 'tiles gone', 'pipe'] as const;
 export const ODDS = ['umbrella', 'shoes', 'bird cage', 'broom', 'bucket', 'bottles', 'stool', 'pot', 'bag', 'gas bottle', 'letters', 'incense', 'mirror', 'cat', 'radio', 'slippers and a paper'] as const;
 export interface DoorPlan { open: boolean; frame: typeof FRAMES[number]; leaf: typeof LEAVES[number]; veil: typeof VEILS[number]; bar: typeof BARS[number]; lamp: typeof LAMPS[number]; hood: typeof HOODS[number]; step: typeof STEPS[number]; mend: typeof MENDS[number]; odd: typeof ODDS[number]; paint: RGB; under: RGB; light: RGB; left: boolean; number: number }
-export interface DoorSet { seed: number; open: boolean; /** the rooms' doors are 1.2 x 2.5, those of fight rooms and shops 2.4 x 2.5 */ wide?: number; high?: number; thick?: number; /** a painted hall behind, where no real room is */ hall?: boolean; lamp?: boolean; plan?: Partial<DoorPlan> }
+export interface DoorSet { seed: number; open: boolean; /** the rooms' doors are 1.2 x 2.5, those of fight rooms and shops 2.4 x 2.5 */ wide?: number; high?: number; thick?: number; /** a painted hall behind, where no real room is */ hall?: boolean; lamp?: boolean; plan?: Partial<DoorPlan>; /** nothing stands beside it, so that the ground before it is free */ clear?: boolean }
 /** a piece of a doorway that swings from `at`; draw it on its own and move it with `sway` */
 export interface Swing { at: V3; far: number; every: number; seed: number; draw(s: Shape): void }
 
@@ -123,7 +123,7 @@ function lamp(s: Shape, k: DoorPlan, w: number, h: number, on: boolean): Swing |
   if (k.lamp === 'cage') { s.box([-.06, y - .1, 0], [.06, y + .1, .06], DARK, { bevel: .01 }); turned(s, [0, y - .15, .13], [[.03, 0], [.06, .05], [.06, .13], [.03, .17]], glow(), 10); for (let i = 0; i < 4; i++) { const a = i * 1.571 + .78; s.tube([[Math.cos(a) * .03, y - .17, .13 + Math.sin(a) * .03], [Math.cos(a) * .078, y - .1, .13 + Math.sin(a) * .078], [Math.cos(a) * .078, y, .13 + Math.sin(a) * .078], [0, y + .05, .13]], .006, DARK, 4); } light([0, y - .3, .35]); return null; }
   if (k.lamp === 'tube') { s.box([-.45, y - .03, 0], [.45, y + .04, .07], plain([.4, .4, .38]), { bevel: .008 }); s.tube([[-.42, y - .05, .05], [.42, y - .05, .05]], .02, glow(.65), 8, true); light([0, y - .25, .35]); return null; }
   if (k.lamp === 'shade') { s.tube([[0, y + .1, 0], [0, y + .2, .12], [0, y + .2, .3], [0, y + .1, .38]], .013, DARK, 6); turned(s, [0, y - .08, .38], [[.17, 0], [.15, .05], [.05, .13], [.03, .2]], painted([.06, .16, .12], { wet: .6 }), 14); turned(s, [0, y - .075, .38], [[.03, .1], [.155, .002]], ENAMEL, 14); can(s, [0, y - .06, .38], .045, .06, glow(.6), 8); light([0, y - .22, .4]); return null; }
-  const x = (w + .1) * (k.left ? -1 : 1), arm = .36, top = h + .12; s.tube([[x, top, 0], [x, top + .05, arm]], .012, DARK, 5, true); if (on) s.lamp({ at: [x * .9, top - .4, arm + .1], colour: k.light, power: 22, reach: 6, kind: 'lamp' });
+  const x = (w + .1) * (k.left ? -1 : 1), arm = .36, top = h + (k.lamp === 'lantern' ? .4 : .12); s.tube([[x, top, 0], [x, top + .05, arm]], .012, DARK, 5, true); if (on) s.lamp({ at: [x * .9, top - .4, arm + .1], colour: k.light, power: 22, reach: 6, kind: 'lamp' });
   const draw = k.lamp === 'lantern' ? (t: Shape): void => { wire(t, [0, 0, 0], [0, -.1, 0], 0, .004); const c = on ? plain([1, .17, .06], { glow: .22 }) : dyed([.12, .03, .025]); turned(t, [0, -.42, 0], [[.07, 0], [.15, .07], [.175, .16], [.15, .25], [.07, .32]], c, 14); for (const v of [-.43, -.115]) can(t, [0, v, 0], .075, .025, GOLDEN, 10); t.tube([[0, -.43, 0], [0, -.62, 0]], .012, dyed([.42, .05, .03]), 5); }
     : (t: Shape): void => { wire(t, [0, 0, 0], [0, -.2, 0], 0, .005); can(t, [0, -.25, 0], .02, .05, BLACK, 7); turned(t, [0, -.33, 0], [[.005, 0], [.035, .025], [.03, .06], [.016, .08]], glow(.8), 9); };
   return { at: [x, top + .04, arm], far: .1, every: 3.1, seed: x, draw };
@@ -195,7 +195,7 @@ function veil(k: DoorPlan, seed: number, w: number, h: number): Swing | null {
 /** Draw a doorway. Gives back what hangs in it and moves. */
 export function doorway(s: Shape, o: DoorSet): Swing[] {
   const k: DoorPlan = { ...doorPlan(o.seed, o.open), ...o.plan, open: o.open }, r = dice(o.seed + 900), w = (o.wide ?? 1.2) / 2, h = o.high ?? 2.5, thick = o.thick ?? .3, out: Swing[] = [];
-  frame(s, k, r, w, h); step(s, k, r, w, thick); hood(s, k, r, w, h); mend(s, k, r, w, h); odd(s, k, r, w, h);
+  frame(s, k, r, w, h); step(s, k, r, w, thick); hood(s, k, r, w, h); mend(s, k, r, w, h); if (!o.clear) odd(s, k, r, w, h);
   plate(s, k.number, (k.left ? 1 : -1) * (w + .14), 1.85, k.frame === 'stone' ? .092 : k.frame === 'concrete' ? .102 : .062);
   const lit = lamp(s, k, w, h, o.open && o.lamp !== false); if (lit) out.push(lit);
   if (!o.open) { shut(s, k, r, w, h); return out; }

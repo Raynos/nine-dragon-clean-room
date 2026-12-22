@@ -15,7 +15,7 @@ async function open(): Promise<void> {
   let turn = 0, lift = 0, near = 1; const look = (): void => { const d = [0, 1, 2].map((i) => first.eye[i] - first.at[i]), c = Math.cos(turn), q = Math.sin(turn); stage.aim({ ...first, eye: [first.at[0] + (d[0] * c + d[2] * q) * near, Math.max(.08, first.at[1] + d[1] * near + lift), first.at[2] + (d[2] * c - d[0] * q) * near] }); };
   canvas.onpointermove = (e) => { if (e.buttons) { turn -= e.movementX * .006; lift += e.movementY * .008; look(); } }; canvas.onwheel = (e) => { near = Math.max(.25, Math.min(2.5, near * Math.exp(e.deltaY * .001))); look(); };
   addEventListener('keydown', (e) => { const to = Object.values(next ?? {}); if (e.key === 'ArrowRight' && to[1]) location.search = to[1]; if (e.key === 'ArrowLeft' && to[0]) location.search = to[0]; });
-  look(); await stage.settle();
+  await place.begin?.(stage); look(); await stage.settle();
   Object.assign(window, { __parts: { stage, info: stage.info }, __camera: { spots: Object.keys(spots), hold: async (s: Parameters<typeof stage.aim>[0]) => { stage.aim(s); await stage.settle(); }, go: async (k: string) => { stage.aim(spots[k]); await stage.settle(); } } });
   document.body.dataset.ready = 'yes';
 }

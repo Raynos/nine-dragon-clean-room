@@ -36,9 +36,9 @@ export class Green {
   get triangles(): number { return this.index.length / 3; }
   get points(): number { return this.p.length / 3; }
 
-  /** as Shape.at: `turn` in degrees about the upright */
-  at(where: V3, turn: number, draw: () => void): void {
-    this.stack.push(this.m.clone()); this.m.multiply(new THREE.Matrix4().compose(new THREE.Vector3(...where), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), turn * Math.PI / 180), new THREE.Vector3(1, 1, 1)));
+  /** as Shape.at: `turn` in degrees about the upright, then `lean` */
+  at(where: V3, turn: number, draw: () => void, lean?: THREE.Quaternion): void {
+    const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), turn * Math.PI / 180); if (lean) q.multiply(lean); this.stack.push(this.m.clone()); this.m.multiply(new THREE.Matrix4().compose(new THREE.Vector3(...where), q, new THREE.Vector3(1, 1, 1)));
     try { draw(); } finally { this.m = this.stack.pop()!; }
   }
   /** one corner, for what is cut to its own outline too, such as washing (washing.ts) */

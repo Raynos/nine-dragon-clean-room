@@ -1,0 +1,138 @@
+// From near to far without a moment one could point at (row L10). A cell is drawn once, whole, and its pieces are put in order: what
+// shows from farthest off comes first. Each piece knows how far it can be seen, to where it is about half a pixel wide, and grows
+// thin on its way there, in the vertex shader. So whoever draws only the first part of the list, up to the pieces that still show at the
+// cell's distance, draws the same picture: the rest has no width left. The far cell IS that first part, cut off and kept by itself, and
+// when the whole one takes its place nothing changes on the screen, whatever moment that is.
+//
+//   await ready(); const whole = inOrder(shape.build()), far = cut(whole, 64);   // when the cell is baked: two files
+//   const over = new HandOver(); thinning(material, over);              // once for each material; every mesh in it must be in order
+//   over.look(camera.position, camera.fov);  geometry.setDrawRange(...range(whole, over.near(low, high)));   // each frame
+//
+// Many small pieces alike, such as leaves, would leave a bare wall that way. Of those (`many`) one after the other goes, and the ones
+// that stay grow, so that together they cover as much as before.
+//
+// What stays is still finely cut: a tin roof has a thousand triangles. From 24, 64, 128 and 256 m on (LEVELS) each piece is drawn with fewer, over
+// the same corners, and never more than half a pixel beside where it was. Only the list of triangles is longer for it.
+//
+// Cost: 4 bytes a corner, some 20 steps in the vertex shader, no draw, nothing in the pixels. A cell must not be turned, only moved.
+import * as THREE from 'three/webgpu';
+import { MeshoptSimplifier } from 'meshoptimizer';
+import { attribute, float, length, max, min, smoothstep, uniform, vec4 } from '../tsl';
+import { modelWorldMatrix, positionLocal } from 'three/tsl';
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+type N = any;
+/** A piece shows as far off as this many times its width: half a pixel on 1080 lines at 60 degrees. A pipe of 5 cm goes at 85 m */
+export const SHOWS = 1700;
+/** it starts to get thin at this part of the way */
+export const FROM = .78;
+/** the least and most that the byte can say (m). What is wider than the most is never thinned */
+const LEAST = 4, STEPS = 9, KEEPS = 127;
+const byteOf = (d: number): number => d >= LEAST * 2 ** STEPS ? KEEPS : Math.max(0, Math.min(KEEPS - 1, Math.floor(Math.log2(Math.max(d, LEAST) / LEAST) / STEPS * KEEPS))), metres = (b: number): number => b >= KEEPS ? Infinity : LEAST * 2 ** (b / KEEPS * STEPS);
+
+export interface Many { /** how far off the first one goes (m) */ from: number; /** a piece reaches no farther than this from its middle (m) */ size: number }
+/** from how far off each coarser list of triangles is good enough (m) */
+export const LEVELS = [0, 24, 64, 128, 256] as const;
+export interface Level { from: number; /** where it begins in the index */ start: number; /** for each step of the byte: how many of its numbers belong to pieces that show from farther off than that step */ counts: Uint32Array }
+export interface Ordered { geometry: THREE.BufferGeometry; levels: Level[] }
+/** what cuts the triangles down is a small program of its own, and has to be there first */
+export const ready = (): Promise<void> => MeshoptSimplifier.ready;
+
+/** One piece: all that hangs together. Its long way, and how wide it is across that */
+interface Piece { shows: number; first: number; /** m */ wide: number }
+
+/** Puts a drawn mesh in order. Its corners stay as they are, with `aFar` beside them: the way to the piece's own middle line, and how far off it shows */
+export function inOrder(g: THREE.BufferGeometry, many?: Many): Ordered {
+  const at = g.attributes.position!.array as Float32Array, idx = g.index!.array, n = at.length / 3, root = new Int32Array(n).map((_, i) => i), find = (i: number): number => { while (root[i] !== i) i = root[i] = root[root[i]!]!; return i; }, join = (a: number, b: number): void => { a = find(a); b = find(b); if (a !== b) root[Math.max(a, b)] = Math.min(a, b); };
+  // (a box has its own corners on every side: two sides are one piece where they share an edge. Where more than two triangles meet at an
+  // edge, two things only touch there, such as the bars of a window frame, and each gets thin by itself)
+  const spots = new Map<string, number>(), spot = Int32Array.from(root, (i) => { const k = `${Math.round(at[i * 3]! * 2000)},${Math.round(at[i * 3 + 1]! * 2000)},${Math.round(at[i * 3 + 2]! * 2000)}`, was = spots.get(k); if (was === undefined) spots.set(k, i); return was ?? i; }), edges = new Map<number, number[]>();
+  for (let t = 0; t < idx.length; t += 3) { join(idx[t]!, idx[t + 1]!); join(idx[t]!, idx[t + 2]!); for (let k = 0; k < 3; k++) { const a = spot[idx[t + k]!]!, b = spot[idx[t + (k + 1) % 3]!]!, e = Math.min(a, b) * n + Math.max(a, b), l = edges.get(e); if (l) l.push(idx[t]!); else edges.set(e, [idx[t]!]); } }
+  for (const l of edges.values()) if (l.length === 2) join(l[0]!, l[1]!);
+  const tris = new Map<number, number[]>(); for (let t = 0; t < idx.length; t += 3) { const r = find(idx[t]!), l = tris.get(r); if (l) l.push(t); else tris.set(r, [t]); }
+  const far = new Int8Array(n * 4), pieces: (Piece & { tris: number[] })[] = []; let seed = 7;
+  for (const [first, list] of tris) {
+    const ids = [...new Set(list.flatMap((t) => [idx[t]!, idx[t + 1]!, idx[t + 2]!]))], m = middle(at, ids), way = longWay(at, ids, m); let lo = 1e9, hi = -1e9, wide = 0, area = 0;
+    const out = (i: number): [number, number, number] => { const d = [0, 1, 2].map((k) => at[i * 3 + k]! - m[k]!), l = d[0]! * way[0]! + d[1]! * way[1]! + d[2]! * way[2]!; lo = Math.min(lo, l); hi = Math.max(hi, l); return [d[0]! - way[0]! * l, d[1]! - way[1]! * l, d[2]! - way[2]! * l]; };
+    const outs = ids.map(out), reach = Math.max(...ids.map((i) => Math.max(...[0, 1, 2].map((k) => Math.abs(at[i * 3 + k]! - m[k]!))))); for (const o of outs) wide = Math.max(wide, Math.hypot(...o) * 2);
+    const looks = [0, 0, 0]; for (const t of list) { const [a, b, c] = [0, 1, 2].map((q) => [0, 1, 2].map((k) => at[idx[t + q]! * 3 + k]!)) as [number[], number[], number[]], e = b.map((v, k) => v - a[k]!), f = c.map((v, k) => v - a[k]!), w = [e[1]! * f[2]! - e[2]! * f[1]!, e[2]! * f[0]! - e[0]! * f[2]!, e[0]! * f[1]! - e[1]! * f[0]!]; area += Math.hypot(...w) / 2; w.forEach((v, k) => { looks[k]! += v / 2; }); }
+    if (many && reach > many.size) { ids.forEach((i) => { far[i * 4 + 3] = KEEPS; }); pieces.push({ shows: KEEPS, first, wide, tris: list }); continue; }
+    if (many) { // one after the other: how many are left falls with the square of the distance, as each of them grows
+      seed = (seed * 48271) % 2147483647; const byte = Math.min(KEEPS - 1, byteOf(many.from / Math.sqrt(Math.max(1e-6, seed / 2147483647))));
+      ids.forEach((i) => { for (let k = 0; k < 3; k++) far[i * 4 + k] = Math.round(Math.max(-1, Math.min(1, (at[i * 3 + k]! - m[k]!) / many.size)) * 127); far[i * 4 + 3] = byte; }); pieces.push({ shows: byte, first, wide, tris: list }); continue;
+    }
+    // a wire that hangs in a bow is no wider for it: what counts is the skin it has for its length. It thins towards itself, not towards the straight line
+    const flat = Math.min(1, Math.hypot(...looks) / Math.max(1e-9, area)), skin = area / Math.max(.001, hi - lo) * (.5 + .5 * flat), /* (all of a sheet looks one way; a pipe looks every way, and half of it is its back) */ bent = skin < wide * .6 && list.length > 6, size = bent ? skin : wide, byte = byteOf(size * SHOWS), scale = metres(byte) / SHOWS, close = bent && byte < KEEPS ? middles(at, ids, skin) : null;
+    ids.forEach((i, j) => { const o = close ? close[j]! : outs[j]!; if (byte < KEEPS) for (let k = 0; k < 3; k++) far[i * 4 + k] = Math.round(Math.max(-1, Math.min(1, o[k]! / scale)) * 127); far[i * 4 + 3] = byte; }); pieces.push({ shows: byte, first, wide, tris: list });
+  }
+  pieces.sort((a, b) => b.shows - a.shows || a.first - b.first);
+  // the corners go in the order the pieces ask for them, so that the first part of the list needs only the first part of the corners
+  const to = new Int32Array(n).fill(-1), from: number[] = [], lists: number[] = [], levels: Level[] = [];
+  for (const p of pieces) for (const t of p.tris) for (let k = 0; k < 3; k++) { const i = idx[t + k]!; if (to[i]! < 0) { to[i] = from.length; from.push(i); } }
+  const before = new Map<(typeof pieces)[number], ArrayLike<number>>(), cutUp = pieces.some((p) => p.tris.length > 12);
+  for (const level of LEVELS) { if (level && many && !cutUp) break; const start = lists.length, counts = new Uint32Array(KEEPS + 1);
+    for (const p of pieces) { if (metres(p.shows) <= level) break; const list = p.tris.flatMap((t) => [idx[t]!, idx[t + 1]!, idx[t + 2]!]), was = before.get(p) ?? list, wide = many ? p.wide / Math.max(1, level / many.from) : metres(p.shows) / SHOWS, now = level && p.tris.length > 12 ? coarser(g, list, Math.min(level / SHOWS / (many ? Math.max(1, level / many.from) : 1), wide * .3)) : list, best = now.length < was.length ? now : was; before.set(p, best); for (let i = 0; i < best.length; i++) lists.push(to[best[i]!]!); const sum = lists.length - start; for (let b = 0; b < p.shows; b++) counts[b] = sum; if (p.shows >= KEEPS) counts[KEEPS] = sum; }
+    levels.push({ from: level, start, counts }); }
+  const geometry = new THREE.BufferGeometry(); g.setAttribute('aFar', new THREE.BufferAttribute(far, 4, true));
+  for (const [name, a] of Object.entries(g.attributes) as [string, THREE.BufferAttribute][]) geometry.setAttribute(name, new THREE.BufferAttribute(some(a, from), a.itemSize, a.normalized));
+  geometry.setIndex(new THREE.BufferAttribute(n > 65535 ? Uint32Array.from(lists) : Uint16Array.from(lists), 1)); geometry.computeBoundingBox(); geometry.computeBoundingSphere(); g.deleteAttribute('aFar'); return { geometry, levels };
+}
+const levelAt = (o: Ordered, d: number): Level => { let l = o.levels[0]!; for (const q of o.levels) if (q.from <= d) l = q; return l; };
+/** which part of the index to draw from `d` metres off: its first number, and how many */
+export function range(o: Ordered, d: number): [number, number] { const l = levelAt(o, d); return [l.start, l.counts[d <= LEAST ? 0 : byteOf(d)]!]; }
+/** the far cell: what shows from `d` metres off, by itself, to be loaded without the rest */
+export function cut(o: Ordered, d: number): Ordered {
+  const was = o.geometry.index!.array, lists: number[] = [], to = new Map<number, number>(), first = levelAt(o, d), levels = o.levels.filter((q) => q.from >= first.from).map((q) => { const count = q.counts[byteOf(Math.max(d, q.from, LEAST))]!, start = lists.length; for (let i = q.start; i < q.start + count; i++) { const v = was[i]!; let n = to.get(v); if (n === undefined) to.set(v, n = to.size); lists.push(n); } return { from: q.from, start, counts: q.counts.map((c) => Math.min(c, count)) }; });
+  const geometry = new THREE.BufferGeometry(), from = [...to.keys()];
+  for (const [name, a] of Object.entries(o.geometry.attributes) as [string, THREE.BufferAttribute][]) geometry.setAttribute(name, new THREE.BufferAttribute(some(a, from), a.itemSize, a.normalized));
+  geometry.setIndex(new THREE.BufferAttribute(from.length > 65535 ? Uint32Array.from(lists) : Uint16Array.from(lists), 1)); geometry.boundingBox = o.geometry.boundingBox!.clone(); geometry.boundingSphere = o.geometry.boundingSphere!.clone(); return { geometry, levels };
+}
+/** the numbers of some corners only */
+function some(a: THREE.BufferAttribute, from: number[]): Float32Array { const s = a.itemSize, was = a.array as Float32Array, now = new (was.constructor as Float32ArrayConstructor)(from.length * s); from.forEach((i, j) => { for (let k = 0; k < s; k++) now[j * s + k] = was[i * s + k]!; }); return now; }
+
+/** The same piece with fewer triangles, nowhere more than `off` metres beside it. The bare form is made simpler, one corner a spot; then each new triangle
+ *  takes, of the painted corners that lie in a spot, the one that looks its way most. (Asked with all of them, the program stops at every edge of a box.) */
+function coarser(g: THREE.BufferGeometry, list: number[], off: number): number[] {
+  const at = g.attributes.position!, n = g.attributes.normal!, c = g.attributes.aTint, spots = new Map<string, number>(), here: number[][] = [], of = new Map<number, number>();
+  for (const v of list) { if (of.has(v)) continue; const k = `${Math.round(at.getX(v) * 2000)},${Math.round(at.getY(v) * 2000)},${Math.round(at.getZ(v) * 2000)}`; let s = spots.get(k); if (s === undefined) { spots.set(k, s = here.length); here.push([]); } here[s]!.push(v); of.set(v, s); }
+  const bare: number[] = []; for (let t = 0; t < list.length; t += 3) { const q = [of.get(list[t]!)!, of.get(list[t + 1]!)!, of.get(list[t + 2]!)!]; if (q[0] !== q[1] && q[1] !== q[2] && q[2] !== q[0]) bare.push(...q); }
+  // a box with soft edges has a small open triangle at each corner, and nothing moves round an opening: they are shut
+  const open = new Map<number, number>(), pairs = new Set<string>(); for (let t = 0; t < bare.length; t += 3) for (let k = 0; k < 3; k++) pairs.add(`${bare[t + k]},${bare[t + (k + 1) % 3]}`); for (const e of pairs) { const [x, y] = e.split(',').map(Number) as [number, number]; if (!pairs.has(`${y},${x}`)) open.set(x, y); }
+  for (const [x, y] of [...open]) { const z = open.get(y); if (z !== undefined && open.get(z) === x) { bare.push(x, z, y); open.delete(x); open.delete(y); open.delete(z); } }
+  const pos = new Float32Array(here.length * 3), tint = new Float32Array(here.length * 3); here.forEach((l, i) => { const v = l[0]!; pos.set([at.getX(v), at.getY(v), at.getZ(v)], i * 3); if (c) tint.set([c.getX(v), c.getY(v), c.getZ(v)], i * 3); });
+  let less: ArrayLike<number> = bare; for (let o = off, i = 0; i < 4; i++, o /= 2) { const [now] = MeshoptSimplifier.simplifyWithAttributes(Uint32Array.from(bare), pos, 3, tint, 3, [off * 2, off * 2, off * 2], null, 3, o, ['ErrorAbsolute', 'Permissive']); if (now.length) { less = now; break; } }
+  const out: number[] = []; if (less.length >= list.length) return list;
+  for (let t = 0; t < less.length; t += 3) { const s = [less[t]!, less[t + 1]!, less[t + 2]!], p = s.map((i) => [pos[i * 3]!, pos[i * 3 + 1]!, pos[i * 3 + 2]!]), e = [0, 1, 2].map((k) => p[1]![k]! - p[0]![k]!), f = [0, 1, 2].map((k) => p[2]![k]! - p[0]![k]!), way = [e[1]! * f[2]! - e[2]! * f[1]!, e[2]! * f[0]! - e[0]! * f[2]!, e[0]! * f[1]! - e[1]! * f[0]!];
+    for (const i of s) { let best = here[i]![0]!, most = -Infinity; for (const v of here[i]!) { const d = n.getX(v) * way[0]! + n.getY(v) * way[1]! + n.getZ(v) * way[2]!; if (d > most) { most = d; best = v; } } out.push(best); } }
+  return out;
+}
+
+const middle = (at: Float32Array, ids: number[]): number[] => { const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (const i of ids) for (let k = 0; k < 3; k++) { const v = at[i * 3 + k]!; if (v < lo[k]!) lo[k] = v; if (v > hi[k]!) hi[k] = v; } return lo.map((v, k) => (v + hi[k]!) / 2); };
+/** for each corner of a bent piece: from the middle of what lies round it, no farther than `wide`, to itself. In a pipe that is the ring it belongs to */
+function middles(at: Float32Array, ids: number[], wide: number): number[][] {
+  const spots = new Map<string, number[]>(), key = (i: number): string => `${Math.round(at[i * 3]! * 2000)},${Math.round(at[i * 3 + 1]! * 2000)},${Math.round(at[i * 3 + 2]! * 2000)}`, room = (p: readonly number[], d: readonly number[]): string => p.map((v, k) => Math.floor(v / wide) + d[k]!).join(), rooms = new Map<string, number[][]>();
+  for (const i of ids) { const k = key(i); if (spots.has(k)) continue; const p = [at[i * 3]!, at[i * 3 + 1]!, at[i * 3 + 2]!]; spots.set(k, p); const q = room(p, [0, 0, 0]), l = rooms.get(q); if (l) l.push(p); else rooms.set(q, [p]); }
+  const done = new Map<string, number[]>(), steps = [-1, 0, 1]; for (const [k, p] of spots) { const m = [0, 0, 0]; let n = 0; for (const x of steps) for (const y of steps) for (const z of steps) for (const o of rooms.get(room(p, [x, y, z])) ?? []) if (Math.hypot(o[0]! - p[0]!, o[1]! - p[1]!, o[2]! - p[2]!) <= wide) { n++; for (let c = 0; c < 3; c++) m[c]! += o[c]!; } done.set(k, p.map((v, c) => v - m[c]! / n)); }
+  return ids.map((i) => done.get(key(i))!);
+}
+/** the way in which its corners lie farthest apart */
+function longWay(at: Float32Array, ids: number[], m: number[]): number[] {
+  const c = [0, 0, 0, 0, 0, 0]; for (const i of ids) { const x = at[i * 3]! - m[0]!, y = at[i * 3 + 1]! - m[1]!, z = at[i * 3 + 2]! - m[2]!; c[0]! += x * x; c[1]! += x * y; c[2]! += x * z; c[3]! += y * y; c[4]! += y * z; c[5]! += z * z; }
+  let v = c[0]! >= c[3]! && c[0]! >= c[5]! ? [1, .01, .01] : c[3]! >= c[5]! ? [.01, 1, .01] : [.01, .01, 1];
+  for (let n = 0; n < 12; n++) { const w = [c[0]! * v[0]! + c[1]! * v[1]! + c[2]! * v[2]!, c[1]! * v[0]! + c[3]! * v[1]! + c[4]! * v[2]!, c[2]! * v[0]! + c[4]! * v[1]! + c[5]! * v[2]!], l = Math.hypot(...w); if (l < 1e-12) break; v = w.map((x) => x / l); }
+  const l = Math.hypot(...v); return v.map((x) => x / l);
+}
+
+/** Where the eye is, for all materials at once. (Not the camera's own place: in the shade's picture that is the sun's) */
+export class HandOver {
+  readonly eye: N = uniform(new THREE.Vector3()); /** how much nearer the lens brings things than 60 degrees do */ readonly lens: N = uniform(1); /** 0: nothing gets thin, to see what that does */ readonly on: N = uniform(1);
+  look(eye: { x: number; y: number; z: number }, fov = 60): void { this.eye.value.set(eye.x, eye.y, eye.z); this.lens.value = Math.tan(Math.PI / 6) / Math.tan(fov * Math.PI / 360); }
+  /** how far off a box is, as the lens sees it */
+  near(low: readonly number[], high: readonly number[]): number { const e = this.eye.value as THREE.Vector3; return this.on.value ? Math.hypot(...[e.x, e.y, e.z].map((v, k) => Math.max(low[k]! - v, 0, v - high[k]!))) / this.lens.value : 0; }
+}
+/** Lets a material's pieces get thin with the distance. After whatever else moves its corners */
+export function thinning<M extends THREE.MeshStandardNodeMaterial>(mat: M, over: HandOver, many?: Many): M {
+  const a: N = attribute('aFar', 'vec4'), at: N = (mat as N).positionNode ?? positionLocal, away: N = length((modelWorldMatrix as N).mul(vec4(positionLocal, 1)).xyz.sub(over.eye)).div(over.lens), shows: N = float(2).pow(a.w.mul(STEPS)).mul(LEAST), never: N = a.w.greaterThan(.996), left: N = max(float(1).sub(smoothstep(shows.mul(FROM), shows, away)), max(never.select(1, 0), float(1).sub(over.on)));
+  const scale: N = many ? left.mul(never.select(1, max(1, min(away.div(many.from), 6)).sub(1).mul(over.on).add(1))).sub(1).mul(many.size) : left.sub(1).mul(shows.div(SHOWS));
+  (mat as N).positionNode = at.add(a.xyz.mul(scale)); return mat;
+}

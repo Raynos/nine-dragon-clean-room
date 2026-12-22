@@ -8,7 +8,8 @@
 // A face has the middle of its foot at the origin, faces +z and stands out up to about 3 m. What is green goes into the place's `Green`.
 import * as THREE from 'three/webgpu';
 import { cameraPosition } from 'three/tsl';
-import { dFdx, dFdy, dot, float, length, max, mix, normalGeometry, normalize, positionView, positionWorld, sin, smoothstep, texture, transformNormalToView, uniform, uv, vec2, vec3 } from '../tsl';
+import { dFdx, dFdy, dot, float, floor, fract, length, max, mix, normalGeometry, normalize, positionView, positionWorld, sin, smoothstep, texture, transformNormalToView, uniform, uv, vec2, vec3 } from '../tsl';
+import { grad } from '../parts/grad';
 import type { V3 } from '../parts/shape';
 import { dice } from '../stand/street';
 import { between } from '../things/make';
@@ -65,12 +66,14 @@ export async function rockSheets(): Promise<{ paint: THREE.Texture; form: THREE.
 export function rockMaterial(sheets: { paint: THREE.Texture; form: THREE.Texture }): THREE.MeshStandardNodeMaterial & { wet: { value: number } } {
   const mat = new THREE.MeshStandardNodeMaterial() as THREE.MeshStandardNodeMaterial & { wet: { value: number } }, rain = uniform(0), st: N = uv(), P: N = positionView, away: N = length(positionWorld.sub(cameraPosition));
   mat.name = 'rock'; mat.wet = rain as unknown as { value: number }; mat.metalness = 0;
-  // The sheet comes again every 14 m, and its wet runs would stand like the bars of a cage. So another part of the same wall takes its
-  // place here and there, in patches of 10 to 20 m one going softly over into the other: runs begin and end where they like
-  const W: N = positionWorld, one: N = texture(sheets.paint, st).rgb, other: N = texture(sheets.paint, st.add(vec2(.27, 0))).rgb, grey = (c: N): N => dot(c, vec3(.3, .59, .11));
-  const patch: N = sin(W.x.mul(.29).add(W.z.mul(.37)).add(sin(W.y.mul(.23)).mul(1.3))).add(sin(W.y.mul(.31).add(W.x.mul(.17)).sub(W.z.mul(.13)).add(1.7))).mul(.5), swap: N = smoothstep(-.09, .09, patch.add(grey(other).sub(grey(one)).mul(.22)));
-  const drift: N = sin(W.x.mul(.071).sub(W.z.mul(.053)).add(W.y.mul(.09))).mul(.5).add(sin(W.y.mul(.047).add(W.x.mul(.11)).add(.6)).mul(.5)), tone: N = mix(vec3(.8, .84, .88), vec3(1.12, 1.06, .98), drift.mul(.5).add(.5));
-  const paint: N = mix(one, other, swap).mul(tone), shape: N = mix(texture(sheets.form, st), texture(sheets.form, st.add(vec2(.27, 0))), swap), close: N = smoothstep(4, 16, away).oneMinus();
+  // The sheet comes again every 14 m, and its wet runs would stand like the bars of a cage. So the wall lies in patches of 5 to 15 m, one
+  // going softly over into the next, and each shows the same height of the sheet from another place along it. Never mirrored: layers of rock all dip the same way
+  const W: N = positionWorld, grey = (c: N): N => dot(c, vec3(.3, .59, .11)), drift: N = sin(W.x.mul(.071).sub(W.z.mul(.053)).add(W.y.mul(.09))).mul(.5).add(sin(W.y.mul(.047).add(W.x.mul(.11)).add(.6)).mul(.5));
+  const patch: N = sin(W.x.mul(.29).add(W.z.mul(.37)).add(sin(W.y.mul(.23)).mul(1.3))).add(sin(W.y.mul(.31).add(W.x.mul(.17)).sub(W.z.mul(.13)).add(1.7))).mul(.5), at: N = patch.mul(.9).add(drift.mul(2.6)).add(20), first: N = floor(at);
+  const lay = (n: N): { paint: N; shape: N } => { const to: N = vec2(st.x.add(fract(n.mul(.381966))), st.y); return { paint: grad(sheets.paint, to, st).rgb, shape: grad(sheets.form, to, st).rgb }; };
+  const one = lay(first), next = lay(first.add(1)), swap: N = smoothstep(.36, .64, fract(at).add(grey(next.paint).sub(grey(one.paint)).mul(.2)));
+  const tone: N = mix(vec3(.7, .75, .8), vec3(1.18, 1.09, .98), sin(W.x.mul(.043).add(W.z.mul(.061)).sub(W.y.mul(.052)).add(2.1)).mul(.3).add(drift.mul(.2)).add(.5)); // (wide soft changes of colour, 60 to 100 m)
+  const paint: N = mix(one.paint, next.paint, swap).mul(tone), shape: N = mix(one.shape, next.shape, swap), close: N = smoothstep(4, 16, away).oneMinus();
   // close by the painting is too coarse: its own grain, six times smaller, goes on where it ends
   const fine: N = texture(sheets.paint, st.mul(vec2(6.3, 5.7)).add(vec2(.37, .11))).rgb, grain: N = dot(fine, vec3(.3, .59, .11)).div(.115), fineForm: N = texture(sheets.form, st.mul(vec2(6.3, 5.7)).add(vec2(.37, .11))).rg.sub(.5);
   const wet: N = max(shape.b, rain.mul(.75)), own: N = paint.mul(mix(float(1), grain.clamp(.45, 1.7), close.mul(.55)));
