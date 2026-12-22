@@ -215,7 +215,7 @@ the player standing in the street. "Live" in the state means playable today, sti
 | Row  | Mission                   | Begins at          | Needs     | State  |
 |------|---------------------------|--------------------|-----------|--------|
 | M1   | One Hand                  | The cable car      | O2        | Built  |
-| M2   | The Rent                  | The east wall      | O4, D3    | Built  |
+| M2   | The Rent                  | The east wall      | O4, D3    | Done   |
 | M3   | The Door                  | The stair street   | O2, D4    | Built  |
 | M4   | The Show                  | The theatre table  | O4, D4    | Built  |
 | M5   | Nine O'Clock              | The theatre table  | M4        | Built  |
