@@ -6,14 +6,14 @@
       { "id": "no-blades", "sign": true, "han": "請勿攜帶刀具", "text": "NO BLADES, PLEASE" }
     ] },
     { "id": "roof", "from": "2. Three on the roof", "hears": "around", "lines": [
-      { "id": "clip", "who": "m1-guard", "how": "shout", "han": "先扣好！", "text": "Clip on first!", "tone": "barked" },
+      { "id": "clip", "who": "m1-guard", "how": "shout", "han": "先扣好！", "text": "Clip on first!", "tone": "barked", "cue": "clip" },
       { "id": "leave", "who": "m1-guard", "how": "shout", "han": "他扣好了！別管他！", "text": "He's clipped! Leave him!", "tone": "barked", "cue": "first-on-his-line" }
     ] },
     { "id": "gap", "from": "4. The gap", "hears": "around", "lines": [
-      { "id": "come", "who": "m1-brake-guard", "how": "shout", "han": "來啊！", "text": "Come on, then!", "tone": "a challenge" }
+      { "id": "come", "who": "m1-brake-guard", "how": "shout", "han": "來啊！", "text": "Come on, then!", "tone": "a challenge", "cue": "brake-guard" }
     ] },
     { "id": "ho", "from": "6. Ho", "hears": "near", "lines": [
-      { "id": "inside", "who": "tao", "how": "moving", "text": "Go back inside.", "tone": "quiet, meant kindly" },
+      { "id": "inside", "who": "tao", "how": "moving", "text": "Go back inside.", "tone": "quiet, meant kindly", "cue": "ho-out" },
       { "id": "week", "who": "ho", "how": "moving", "text": "I can't. It's my first week.", "tone": "frightened" }
     ] },
     { "id": "fight", "from": "The boss: Zhen, fight one", "hears": "near", "lines": [

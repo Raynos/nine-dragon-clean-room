@@ -4,7 +4,8 @@ import { FIND, Hints, toldOn, type Hint } from '../../src/play/hints';
 import type { LinesData, Scene } from '../../src/talk/lines';
 import { GAP, Street } from '../../src/talk/mission';
 import { Moving } from '../../src/talk/moving';
-import { NOTHING } from '../../src/talk/talk';
+import type { TalkData } from '../../src/talk/data';
+import { NOTHING, Talk } from '../../src/talk/talk';
 import { lines, Lit, STAYS } from '../../src/zone/goal-line';
 import type { Quest } from '../../src/zone/quest';
 
@@ -27,8 +28,17 @@ describe('what is said in mission 1, when', () => {
     const m = new Moving('m1', scene('fight'), NOTHING); m.cue('left-side');
     expect(hear(m, 6, true)).toEqual(['You always went left.', 'You always let me.']);
   });
-  it('on the roof: the first shout by itself, the second when somebody hangs on his line, both with their Chinese', () => {
+  it('Ho: both lines, though he counts as a foe', () => {
+    // (the broken one: with no cue they waited for the end of a fight that ends with him going over the side)
+    const m = new Moving('m1', scene('ho'), NOTHING); expect(hear(m, 3, true)).toEqual([]);
+    m.cue('ho-out'); expect(hear(m, 6, true)).toEqual(['Go back inside.', "I can't. It's my first week."]);
+  });
+  it('every line in the play has something that brings it', () => {
+    for (const id of ['roof', 'gap', 'ho', 'fight']) { const first = scene(id).lines[0]; expect('cue' in first && first.cue, id).toBeTruthy(); }
+  });
+  it('on the roof: the first shout as they clip on, the second when somebody hangs on his line, both with their Chinese', () => {
     const m = new Moving('m1', scene('roof'), NOTHING);
+    expect(hear(m, 3, true)).toEqual([]); m.cue('clip');
     m.tick(DT, { fight: true }); expect(m.caption?.said).toMatchObject({ han: '先扣好！', text: 'Clip on first!' }); expect(m.caption?.how).toBe('shout');
     hear(m, 3, true); m.cue('first-on-his-line'); m.tick(DT, { fight: true }); expect(m.caption?.said.text).toBe("He's clipped! Leave him!");
   });
@@ -44,6 +54,11 @@ describe('what is said in mission 1, when', () => {
     const id = s.now!.id; s.lasts(6); let up = 0; const t = new Street(scene('street-after')); for (let i = 0; i < 900 && !up; i++) { t.tick(DT, 3, true); if (t.now) { t.lasts(6); while (t.now) { t.tick(DT, 3, true); up += DT; } } }
     expect(up).toBeGreaterThan(6); s.tick(DT, 3, true, true); expect(s.cut).toBe(true); expect(s.now).toBeNull(); for (let i = 0; i < 900 && !s.now; i++) s.tick(DT, 3, true); expect(s.now!.id).toBe(id);
   });
+});
+it("Mrs Fong's lamps and his knee have their silence, and nothing else waits", () => {
+  const data = read<TalkData>('story/talks/m1/wreck.json'), talk = new Talk(data, NOTHING, 0), quiet: string[] = []; let t = 1;
+  for (let i = 0; i < 20 && !talk.over; i++) { const id = talk.line!.id; talk.press(t); talk.release(); const from = t; while (talk.silent && t < from + 5) talk.tick((t += DT)); if (t > from) quiet.push(`${id} ${(t - from).toFixed(1)}`); t += 0.4; talk.tick(t); }
+  expect(talk.over).toBe(true); expect(quiet).toEqual(['light 1.2', 'now 1.6']);
 });
 describe('the goals of mission 1', () => {
   const quest = read<Quest>('story/quests/m1.json');

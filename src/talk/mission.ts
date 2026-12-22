@@ -18,6 +18,9 @@ import type { Known } from '../zone/when';
 import type { Voices } from './voice';
 import './caption.css';
 
+/** s that a cue waits for its scene */
+const EARLY = 1;
+const has = (s: Scene, cue: string): boolean => s.lines.some((l) => !('sign' in l) && l.cue === cue);
 /** m from which a passer-by is heard; s between two of them, and between a question and its answer */
 export const PASSER = 7, GAP = 5, ANSWER = 0.5;
 
@@ -62,6 +65,7 @@ export class Words {
   private readonly had = new Map<string, Set<string>>();
   private on: { id: string; captions: Captions } | null = null;
   private box: TalkBox | null = null;
+  private readonly early = new Map<string, number>();
   private people: { id: string; street: Street } | null = null;
   private readonly passer = document.createElement('div'); private shown: Outside | null = null;
 
@@ -73,8 +77,8 @@ export class Words {
   }
   /** a talk box is up: nothing else may move him or hurt him */
   get talking(): boolean { return !!this.box; }
-  /** the line of the open talk that is on the screen, by its id: things in the place may hang on it. A talk that is skipped goes past them all, so `over` has to put everything right as well */
-  get line(): string | null { return this.box?.talk.line?.id ?? null; }
+  /** the line of the open talk that is on the screen, by its id, and null in a silence between two: things in the place may hang on it. A talk that is skipped goes past them all, so `over` has to put everything right as well */
+  get line(): string | null { const talk = this.box?.talk; return talk && !talk.silent ? talk.line?.id ?? null : null; }
   /** what he has heard, by scene, for the save */
   get heard(): Record<string, string[]> { this.keep(); return Object.fromEntries([...this.had].map(([id, s]) => [id, [...s]])); }
 
@@ -92,8 +96,10 @@ export class Words {
     if (id === null) return;
     const { log, voices, known, home } = this.o;
     this.on = { id, captions: new Captions(this.quest, this.scene(id), { log, voices, known, home, heard: this.had.get(id) }) };
+    for (const name of [...this.early.keys()]) if (has(this.scene(id), name)) { this.early.delete(name); this.on.captions.cue(name); }
   }
-  cue(name: string): void { this.on?.captions.cue(name); }
+  /** Something has happened. Said a moment before its scene is entered, it waits for it */
+  cue(name: string): void { if (this.on && has(this.scene(this.on.id), name)) this.on.captions.cue(name); else this.early.set(name, EARLY); }
   street(id: string | null): void {
     if (this.people?.id === id) return;
     if (this.shown && !this.talking) this.o.voices?.stop();
@@ -101,6 +107,7 @@ export class Words {
     this.people = id === null ? null : { id, street: new Street(this.scene(id), this.had.get(id)) };
   }
   tick(dt: number, now: Now): void {
+    for (const [name, left] of this.early) if (left <= dt) this.early.delete(name); else this.early.set(name, left - dt);
     const busy = !!now.busy || this.talking;
     this.on?.captions.tick(dt, { ...now, busy });
     const still = !busy && !this.on?.captions.talk.caption;

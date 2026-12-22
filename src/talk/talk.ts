@@ -92,6 +92,8 @@ export class Talk {
     this.hushed = now + said.quiet;
     this.tell.hush?.();
   }
+  /** the box is away, for a silence that the scene asks for */
+  get silent(): boolean { return this.hushed !== null; }
   release(): void { this.heldAt = null; this.holding = null; }
 
   /** the arrows and the stick */
