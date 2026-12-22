@@ -130,7 +130,8 @@ if __name__=='__main__':
         s=open(f'{A}/{f}').read()
         if s.count(a)==1 and b not in s: open(f'{A}/{f}','w').write(s.replace(a,b)); mended.append(f'{f}: {why}')
     t=open(A+'/scene.py').read(); k=re.search(r"if k in\s?\(('id'[^)]*)\)",t); assert k,'scene.py: where is the list of keys that go into pieces.json?'
-    more=[w for w in ('street','live') if f"'{w}'" not in k[1]]      # the name of a street that hangs or spans, and a crowd that isn't the usual one
+    asked=set(re.findall(r"\bq(?:\.get\(|\[)'(\w+)'",open(A+'/teststand.py').read()))-{'mat','col','em','p','seed','draw','own'}      # what the export reads from a drawn piece: before the long build, not after it
+    more=[w for w in sorted({'street','live'}|asked) if f"'{w}'" not in k[1]]      # street: the name of one that hangs or spans. live: a crowd that isn't the usual one
     if more: open(A+'/scene.py','w').write(t[:k.end(1)]+''.join(f",'{w}'" for w in more)+t[k.end(1):]); mended.append(f"scene.py: {' and '.join(more)} of a piece go along into pieces.json")
     if "q.get('live')" not in open(A+'/teststand.py').read(): print("NOTE: teststand.py doesn't read 'live' from a piece yet, so a crowd of its own stands in pieces.json, but no test sees it")
     # 4. the drawing program, then the city itself

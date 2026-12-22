@@ -24,7 +24,7 @@ At its end the join runs the air check (`tools/air.mjs --plan`), walks through t
 - pins that hold like clamps,
 - pieces that hang from what they should carry,
 - feet over an edge,
-- feet that would slide (that check is still to come),
+- feet that would slide,
 - ways open on foot.
 
 Before the lock that has to be 100%, four times 0, and all ways. A check without an answer
@@ -48,6 +48,11 @@ counted. Then, with the same `JOIN_DIR`:
 | `hang.py`     | pieces that hang from what they should carry               |
 | `edges.py`    | feet on rock that have air under them                      |
 | `streets.py`  | long decks that hang or span and have no street name       |
+| `slide.py`    | in `tools/feet`: feet that would slide, and feet without a |
+|               | result, which never count as held                          |
+| `alone.py`    | the buildings that fell in the whole city, once more alone |
+| `drawn.py`    | what is only painted: a list for the game, and the parts   |
+|               | over 3 m, which become measured pieces or go               |
 | `parts.py`    | cuts the city into tests without cutting a structure       |
 | `page.py`     | writes the lists below, after the five above               |
 | `feet.py`     | feet that are drawn into other feet                        |

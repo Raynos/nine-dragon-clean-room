@@ -65,6 +65,15 @@ four+=['','The whole way on foot:','']+[f"- {'yes' if ok else '**no**'}: {t_}{';
 OWES={'the station':'skeleton','the terminus in the rock':'skeleton','the company lift':'skeleton','the storm doors':'skeleton','the burial wall and stair':'under','the water main':'upper','the cells':'upper','the New Tower, floor 40':'upper'}      # the lead's decision of 22 December
 owed=[(OWES.get(p['place'],'nobody yet'),p['place'],p['missions'],p['how']) for p in pl if p['how'] in ('no floor to stand on','not in the model')]; four+=['Mission places still owed, by owner:','']+([f"- [ ] {o}: {n_} (M{m.replace(' ',', ')}), {h}" for o,n_,m,h in sorted(owed)] or ['- none'])+['']
 for h in ('cut off',): four+=[f"Mission places, {h}: "+(', '.join(f"{p['place']} (M{p['missions'].replace(' ',', ')})" for p in pl if p['how']==h) or 'none')+'.','']
+def of(k): p=f'{D}/{k}.json'; q=json.load(open(p)) if os.path.exists(p) else None; return q if q and q['version']==V['id'] else None
+if (AL:=of('alone')):      # both numbers for every building that fell
+    four+=[f"Alone and in the whole city, wind x{AL['how']['wind']}{', empty streets' if AL['how'].get('empty')=='1' else ''}: {AL['whole'][0]} of {AL['whole'][1]} blocks fall in the whole. Counted are pieces that lose something:",'','| Building               | Pieces | Lost alone | Lost in the whole |','|------------------------|-------:|-----------:|------------------:|']+[f"| {'`'+q['building']+'`':22s} | {q['pieces']:6d} | {q['alone']:10d} | {q['whole']:17d} |" for q in AL['buildings']]+['']
+if (BG:=of('big')):
+    for o,v in BG['big'].items():
+        for q in v[:12]: L[o if o in WHO else 'skeleton'][f'Only painted, but over 3 m: make it a measured piece, or take it away. {len(v)} in all, the largest'].append(f"{q['size'][0]:.0f} x {q['size'][1]:.1f} x {q['size'][2]:.0f} m at {at(q['at'])}, surface {q['surface']}")
+if (SN:=of('streets')):
+    for o,v in SN['bare'].items(): L[o if o in WHO else 'skeleton']['Hangs or spans over 20 m, and has no street name'].append(', '.join(f'`{k}` ({n_})' for k,n_ in collections.Counter(fam(x['piece']) for x in v).most_common(14)))
+    for o,v in SN['houses'].items(): L[o if o in WHO else 'skeleton']['Houses on a named street without a right crowd'].append(f"{len(v)}, such as `{v[0][0]}`: {v[0][1]}")
 IF=D+'/islands.json'
 if os.path.exists(IF):
     I=json.load(open(IF)); assert I['version']==V['id'],'islands.py is of another join'
@@ -78,7 +87,7 @@ for o in ('skeleton','band','under','upper'):
     out+=[f'### {WHO[o]}','']
     for t in sorted(L[o],key=lambda t:not t.startswith(MUST)): out+=[f"**{'MUST. ' if t.startswith(MUST) else ''}{t}** ({len(L[o][t])})",'']+[f'- [ ] {s}' for s in L[o][t]]+['']
     if not L[o]: out+=['Nothing is left.','']
-wrap=lambda l:textwrap.fill(l,88,subsequent_indent='  ' if l.startswith('- ') else '',break_long_words=False,break_on_hyphens=False) if l else l
+wrap=lambda l:l if l.startswith('|') else textwrap.fill(l,88,subsequent_indent='  ' if l.startswith('- ') else '',break_long_words=False,break_on_hyphens=False) if l else l
 t=open(PAGE).read(); a,b='<!-- lists: written by tools/join/page.py -->','<!-- end of lists -->'; assert t.count(a)==1 and t.count(b)==1
 with open(PAGE,'w') as f: f.write(t[:t.index(a)+len(a)]+'\n\n'+'\n'.join(wrap(l) for l in out)+'\n'+t[t.index(b):])
 print({o:{k:len(v) for k,v in d.items()} for o,d in L.items()})
