@@ -7,9 +7,10 @@
 // It fails when a round has fewer people than the row asks for, or more than 80 draws or 450,000 triangles, as the renderer
 // counted them, shadows and street included. The numbers are the middle of the rounds. A run on a busy machine says so.
 import { spawn } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync } from 'node:fs';
 import { cpus, loadavg, tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { over, overWhenStopped } from './chrome.mjs';
 
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i < 0 ? d : process.argv[i + 1]; };
 const url = process.argv[2], slow = Number(arg('slow', 2)), rounds = Number(arg('rounds', 3)), secs = Number(arg('secs', 20));
@@ -18,7 +19,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function run(address) {
   const port = 47800 + (process.pid % 90), dir = mkdtempSync(join(tmpdir(), 'nd-crowd-'));
-  const chrome = spawn(process.env.CHROME_BIN || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${dir}`, '--no-first-run', '--enable-unsafe-webgpu', '--window-size=1440,900', 'about:blank'], { stdio: 'ignore' });
+  const chrome = spawn(process.env.CHROME_BIN || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${dir}`, '--no-first-run', '--enable-unsafe-webgpu', '--window-size=1440,900', 'about:blank'], { stdio: 'ignore' }), calm = overWhenStopped(chrome, dir);
   let ws;
   try {
     let page;
@@ -41,7 +42,7 @@ async function run(address) {
     const read = await ask('window.__crowd.read()');
     if (wrong.length) throw new Error(wrong[0]);
     return read;
-  } finally { ws?.close(); chrome.kill(); await wait(300); rmSync(dir, { recursive: true, force: true }); }
+  } finally { ws?.close(); await over(chrome, dir); calm(); }
 }
 
 const load = loadavg()[0], full = [], bare = [], gl = process.argv.includes('--gl');

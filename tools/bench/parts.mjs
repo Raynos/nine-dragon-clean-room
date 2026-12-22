@@ -12,11 +12,12 @@
 // drawn in the middle of the main pass counts as shadow. So the parts add up to the frame. These are milliseconds of
 // the processor. The graphics chip is not timed. Run it through tools/timing.mjs; a run on a busy machine says so.
 import { spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { cpus, loadavg, tmpdir } from 'node:os';
 import { extname, join, resolve, sep } from 'node:path';
 import { driveStack, openStackSave } from './stack.mjs';
+import { over, overWhenStopped } from './chrome.mjs';
 
 export const PARTS = {
   main: 'Main pass', shadow: 'Shadow pass', mirror: 'Mirror pass', post: 'Picture effects',
@@ -154,7 +155,7 @@ async function measure(url, { slow, legs, plant, w, h, dpr }) {
   const port = 47900 + (process.pid % 90), dir = mkdtempSync(join(tmpdir(), 'nd-parts-')), wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const chrome = spawn(process.env.CHROME_BIN || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', [
     '--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${dir}`, '--no-first-run', '--mute-audio', '--enable-unsafe-webgpu',
-    '--autoplay-policy=no-user-gesture-required', `--window-size=${w},${h}`, 'about:blank'], { stdio: 'ignore' });
+    '--autoplay-policy=no-user-gesture-required', `--window-size=${w},${h}`, 'about:blank'], { stdio: 'ignore' }), calm = overWhenStopped(chrome, dir);
   let ws;
   try {
     let page;
@@ -194,7 +195,7 @@ async function measure(url, { slow, legs, plant, w, h, dpr }) {
     }
     const seen = await run('({ frames: window.__parts.frames, backend: window.__parts.backend, errors: window.__parts.errors, missing: window.__parts.missing ?? [] })');
     return { ...seen, route, fine };
-  } finally { ws?.close(); chrome.kill(); await wait(400); rmSync(dir, { recursive: true, force: true }); }
+  } finally { ws?.close(); await over(chrome, dir); calm(); }
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === import.meta.filename) {

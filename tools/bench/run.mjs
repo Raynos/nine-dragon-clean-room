@@ -5,11 +5,12 @@
 //   Add --stack to walk the playable Stack, with --desktop, --gl, --laps 2, or --profile as needed.
 // For readable names, give it a build made with `vite build --minify false`.
 import { spawn } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, mkdirSync } from 'node:fs';
 import { grey, greyLine } from '../capture/grey.mjs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { driveStack, openStackSave } from './stack.mjs';
+import { over, overWhenStopped } from './chrome.mjs';
 
 const has = (k) => process.argv.includes(`--${k}`);
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i < 0 ? d : Number(process.argv[i + 1]) || process.argv[i + 1]; };
@@ -34,6 +35,7 @@ const dir = mkdtempSync(join(tmpdir(), 'nd-bench-')), wait = (ms) => new Promise
 const chrome = spawn(process.env.CHROME_BIN || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', [
   '--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${dir}`, '--no-first-run', '--mute-audio', '--enable-unsafe-webgpu',
   '--autoplay-policy=no-user-gesture-required', `--window-size=${w},${h}`, 'about:blank'], { stdio: 'ignore' });
+overWhenStopped(chrome, dir);
 
 let ws, id = 0;
 const open = new Map(), consoleErrors = [];
@@ -313,4 +315,4 @@ try {
   if (out) writeFileSync(out, JSON.stringify({ started, ready: b.ready, backend: b.backend, play, frames, pipes: b.pipes,
     mods: b.mods.length, long: b.long, errors, route: b.route, paths: b.paths, memory, cost: b.cost, slowCosts: b.slowCosts, uploads: b.uploads,
     passes: b.passes, bufferBytes: b.bufferBytes, instanceBuffers: b.instanceBuffers }));
-} finally { ws?.close(); chrome.kill(); await wait(400); rmSync(dir, { recursive: true, force: true }); }
+} finally { ws?.close(); await over(chrome, dir); }
