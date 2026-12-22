@@ -9,7 +9,7 @@ import { afterEach, beforeEach, expect, test } from 'vitest';
 const it = test.runIf(process.platform === 'darwin');
 const ROOM = join(import.meta.dirname, '../../tools/ship/room.py');
 let folder = '', runs: ChildProcess[] = [], log: string[] = [];
-const env = (more = {}) => { const e: NodeJS.ProcessEnv = { ...process.env, ROOM_DIR: folder, ROOM_TOTAL: '20', ROOM_OTHERS: '6', ROOM_DISK: '100', ROOM_CITY: '0', ROOM_SWAP: '0', ROOM_MOVED: '0', ROOM_SETTLED: '999', ROOM_PAGES: '99', ...more }; if (!('ROOM_PLACE' in more)) delete e.ROOM_PLACE; return e; };
+const env = (more = {}) => { const e: NodeJS.ProcessEnv = { ...process.env, ROOM_DIR: folder, ROOM_TOTAL: '20', ROOM_OTHERS: '6', ROOM_DISK: '100', ROOM_CITY: '0', ROOM_SWAP: '0', ROOM_MOVED: '0', ROOM_SETTLED: '999', ROOM_PAGES: '99', ROOM_LATER: '0', ...more }; if (!('ROOM_PLACE' in more)) delete e.ROOM_PLACE; return e; };
 beforeEach(() => { folder = mkdtempSync(join(tmpdir(), 'nd-room-')); runs = []; log = []; });
 afterEach(() => { for (const run of runs) run.kill('SIGKILL'); rmSync(folder, { recursive: true, force: true, maxRetries: 8, retryDelay: 250 }); });   // (its watch still writes the peak)
 
@@ -234,6 +234,20 @@ it('lets three page runs in at most, others past the fourth, and the stills for 
   expect(await until(() => isIn().length === 3)).toBe(true); start('strong', 'strength', 1, three); start('stills for everybody, kept open', 'pages', 1, three);
   expect(await until(() => isIn().length === 5)).toBe(true); expect(isIn()).not.toContain('d'); expect(await until(() => log.some((line) => /3 page runs are in, and more would only crawl/.test(line)))).toBe(true);
   runs[0].kill('SIGKILL'); expect(await until(() => isIn().includes('d'))).toBe(true);
+}, 60_000);
+
+it('says who has held the lock too long, and that it stands still', async () => {
+  const holder = spawn('python3', ['-I', '-c', `import fcntl,os,time; f=open(${JSON.stringify(join(folder, 'lock'))},'a+'); fcntl.flock(f,fcntl.LOCK_EX); f.truncate(0); f.write(str(os.getpid())); f.flush(); print('has it',flush=True); time.sleep(60)`]);
+  await new Promise((done) => holder.stdout.once('data', done)); holder.kill('SIGSTOP');
+  const look = spawnSync('python3', ['-I', ROOM, 'list'], { env: env({ ROOM_LOCK: '1' }), encoding: 'utf8', timeout: 15_000 }); holder.kill('SIGKILL');
+  expect(look.status).toBe(75); expect(look.stderr).toContain(`Process ${holder.pid} holds it, AND STANDS STILL`);
+  expect(list()).toContain('free for new runs');
+}, 30_000);
+
+it('lets the open zone go before the missions, and until the evening only strength runs for the join', async () => {
+  const day = { ROOM_LATER: '1' }, big = start('big', 'types', 9, day); expect(await until(() => isIn().length === 1)).toBe(true);
+  start('L16 M1 page', 'pages', 3, day); start('head', 'strength', 3, day); start('ZONE market', 'pages', 3, day); start('legs for the join', 'strength', 3, day); expect(await waits('legs for the join')).toBe(true); await wait(4);
+  big.kill('SIGKILL'); expect(await until(() => isIn().length === 4)).toBe(true); expect(isIn().slice(1, 3)).toEqual(['ZONE market', 'L16 M1 page']); expect(isIn()[3]).toBe('legs for the join'); expect(await waits('head')).toBe(true);
 }, 60_000);
 
 it('ends a page run after its time and says why, but not the stills for everybody', async () => {

@@ -205,6 +205,7 @@ def city_now(at):
 def marked(one):
     """what the lead's day needs, by its name: 'L16 M1' (mission 1) goes before all, behind the join 'L16 M2' to 'L16 M6' and 'L16 city page', then 'L16' (levels 1 to 6).
     L16='L16 M1' or L16=1 in front of a command writes it there. The rows L16a, L16b ... are the faces' and mean nothing here."""
+    if of(one) == 'pages' and re.match(r'(L16[^:]*: )?ZONE\b', one['what']): return 'zone'     # the open zone in the main game, before the missions (the owner, 22 December 15:38)
     return ('m1' if re.search(r'\bL16 M1\b', one['what']) else 'm2-6' if re.search(r'\bL16 (M[2-6]|city page)\b', one['what']) else 'l16' if re.search(r'\bL16\b', one['what']) else None) if of(one) != 'whole' else None
 
 
@@ -227,7 +228,7 @@ def brief(at, one):
     return not took or took[-1] < 120
 
 
-MARKS = {'m1': (-3, 'mission 1'), 'm2-6': (-.9, 'missions 2 to 6, city page'), 'l16': (-.5, 'levels 1 to 6')}      # where they stand beside the join (-1) and the checker (0), and what list says
+MARKS = {'zone': (-4.5, 'the open zone'), 'm1': (-3, 'mission 1'), 'm2-6': (-.9, 'missions 2 to 6, city page'), 'l16': (-.5, 'levels 1 to 6')}      # where they stand beside the join (-1) and the checker (0), and what list says
 
 
 def ones(one): return of(one) == 'pages' and marked(one) == 'm1'
@@ -243,10 +244,15 @@ def warm(one):
     return of(one) == 'pages' and one['what'] == 'stills for everybody, kept open'
 
 
+def later(one):
+    """on 22 December until 20:00 only strength runs go in that the join of 18:30 needs: 'join' stands in their name, or they are put first by hand"""
+    return of(one) == 'strength' and not re.search(r'\bjoin\b', one['what']) and (os.environ.get('ROOM_LATER') or ('1' if '2026-12-22 15' <= time.strftime('%F %H') < '2026-12-22 20' else '0')) == '1'
+
+
 def shut(some):
     """says of a waiter whether it has to stand by, and others go past it: a third page of mission 1, or a page while PAGES of them are in"""
     full, packed = two(some), sum(1 for o in some if o['state'] == 'in' and of(o) == 'pages' and not warm(o)) >= PAGES
-    return lambda o: not named(o) and not warm(o) and ((full and ones(o)) or (packed and of(o) == 'pages'))
+    return lambda o: not named(o) and not warm(o) and (later(o) or (full and ones(o)) or (packed and of(o) == 'pages'))
 
 
 def mission(one): return m[1] if of(one) == 'pages' and one['gb'] <= 5 and (m := re.search(r'\bL16 (M[2-6])\b', one['what'])) else None
@@ -395,8 +401,20 @@ def write(at, one):
     os.replace(path + '.new', path)
 
 
-def locked(at):
-    f = open(os.path.join(at, 'lock'), 'w'); fcntl.flock(f, fcntl.LOCK_EX); return f      # (let go when it is closed)
+def locked(at, patience=float(os.environ.get('ROOM_LOCK', '20'))):
+    """The line's lock, let go when it is closed. Normally a fraction of a second. After 20 s it says who holds it, and every 20 s again; whoever
+    only wants to look (list) then ends. On 22 December a quiet window made its holder stand still, and everybody hung without a word."""
+    f = open(os.path.join(at, 'lock'), 'a+'); since = said = time.time()
+    while True:
+        try: fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB); break
+        except OSError: pass
+        if time.time() - said > patience:
+            said = time.time(); f.seek(0); pid = f.read().strip()
+            who = subprocess.run(['/bin/ps', '-o', 'state=,etime=,command=', '-p', pid], capture_output=True, text=True).stdout.strip() if pid.isdigit() else ''
+            print(f"The line's lock has not come free for {time.time() - since:.0f} s. " + (f"Process {pid} holds it{', AND STANDS STILL (paused; kill -CONT ' + pid + ' lets it go on)' if who.startswith('T') else ''}: {who[:160]}" if who else 'Its holder is not known.'), file=sys.stderr, flush=True)
+            if sys.argv[1:2] == ['list']: raise SystemExit(75)
+        time.sleep(.05)
+    f.seek(0); f.truncate(); f.write(str(os.getpid())); f.flush(); return f
 
 
 def far(at, me):
@@ -585,6 +603,7 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False, shares=None):
             gb = min(gb, one['gb'])                                                        # (less() may have changed it)
             ahead = next((n for n, o in enumerate(line) if o['pid'] == pid), 0); lead = line[0] if line else one
             if left < LEAST: why = f'nobody new gets in: {left:.1f} GB of disk free, under {LEAST}'
+            elif held(one) and later(one): why, mem = "until 20:00 only strength runs for the join of 18:30 go in. If yours is one, put the word join into its name", None
             elif held(one): why, mem = 'two pages of mission 1 are in, and never more at once' if two(some) and ones(one) else f'{PAGES} page runs are in, and more would only crawl. For a still: node tools/stills.mjs, which does not wait', None
             elif ahead:
                 why, mem = f"{ahead} ahead of you, first {lead['what']}", None
