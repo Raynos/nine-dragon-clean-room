@@ -345,7 +345,7 @@ def ring_stair(T,j,i0,skin,floor=False,vault=False):
     elif floor:
         for q in (0,1): c,s,yw=ring(ri-.3,ro,ya-1.6,ya-(.4 if q==0 else 0.),i0+q,2*hl+.3 if q==0 else 1.8,True); X(q,add('foundation',f'{tag}.foot{q}',c,s,yw,on='rock',clear=[f'{nm}.floor'],col=CONC,g=G(q),**kw)) if q==0 else add('foundation',f'{tag}.foot{q}',c,s,yw,on='rock',clear=[f'{nm}.floor'],col=CONC,g=G(q),**kw)
         if fl:                                            # the floor of the hollow lies a hand higher than the rock round it, and there is water on both: between floor and landing one would stand 0.65 m deep. A slab at the height of the floor closes the gap
-            e=fl['size'][0]/2/max(abs(math.cos(th(i0))),abs(math.sin(th(i0))))+.04; c,s,yw=ring(e,ri-.02,ya-.4,ya,i0,2*hl,True)
+            e=fl['size'][0]/2/max(abs(math.cos(th(i0))),abs(math.sin(th(i0))))+.01; c,s,yw=ring(e,ri-.02,ya-.4,ya,i0,2*hl,True)
             if ri-e>.3: add('foundation',f'{tag}.apron',c,s,yw,on='rock',clear=[f'{nm}.floor',ids[0],f'{tag}.foot0'],mat=0,col=sk['step'],g=f'{tag}.apron',**kw)
     else: X(0,stub(0,ya,ri+.2,j)); X(1,stub(1,ya,ri+.2,j))
     X(ns,stub(ns,yb,ri+.2,j+1))

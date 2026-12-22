@@ -9,13 +9,19 @@ PAIRS=[
  ('land.gauge E-102.top', 'd.humm3.0.2.deck'),          # Hum Street, the cable galleries (5)
  ('d.slot6.2.0.road', 'rise.Earm0.1.2.street'),
  ('land.drum E-147.top', 'd.slot6.2.1.road'),
+ ('rise.Earm0.0.2.street', 'd.spa0.6.3.street'),        # the baths' upper streets, 86 homes
+ ('rise.Earm0.0.1.street', 'd.spa0.6.2.street'),
+ ('rise.Earm0.0.0.st_l4p', 'd.spa0.6.1.street'),
+ ('rise.Warm1.1.3.st_fin2', 'd.foum3.0.7.deck'),        # the foundry's top deck
 ]
+WIDTH={('rise.Warm1.1.3.st_fin2','d.foum3.0.7.deck'):(1.7,)}     # not as wide as there is room: the two beams under the foundry's deck are near their limit
+LOOSE={('rise.Warm1.1.3.st_fin2','d.foum3.0.7.deck')}     # bolted to its first street only. Its far end lies loose on the deck: held there too, wind would bend the feet of the deck's two beams (98% of what they stand)
 STAIRS=[
  (145.05, 'u.gardenA.f1.0.0', (210.7, -113.3)),         # the ballroom (17), and with it the footbridge and the last lawn
  (145.05, 'u.staff.roof', None),                        # the changing room (7)
  (-186., 'd.pit.n', (-28.0, -113.0)),                    # the pump pit (11): from outside up to its wall
 ]
-TUNNEL=False                                              # the First Station's tunnel and quay (12, 13): drawn, off until a walk has shown that he gets from one to the other. The quay is reached, the tunnel not yet
+TUNNEL=False
 GROUND=[                                                    # steps from the bare ground: the first of these decks where there is room
  [f'd.lid.deck{i}.3' for i in (3,2,1,0,4,8,9,10)],         # the Lid's own street, a metre above the river street: at its west end
  [f'd.lid.deck{i}.0' for i in (8,9,7,10,4,3,2,1)],        # and at its east end
