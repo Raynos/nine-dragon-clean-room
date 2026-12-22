@@ -5,8 +5,8 @@ import type { Boxes } from './boxes';
 
 /** texels a side, and m a texel */
 export const SIDE = 256, STEP = 0.25;
-/** m over the player that a roof still keeps the rain off: past that the wind blows it in again. (A guess.) */
-export const SHELTER = 60;
+/** m over the player from which the rain is followed down: streets stand on streets here, so a roof far up still keeps the ground dry */
+export const SHELTER = 200;
 /** a height that means: nothing below, it falls on */
 export const NOTHING = -400;
 /** drips: at most so many, four numbers each: where the edge is, and how far it falls */
@@ -25,7 +25,7 @@ export function roofsRound(boxes: Boxes, x: number, y: number, z: number, lean: 
   const t = performance.now(), snap = (v: number): number => Math.round(v / step / 8) * step * 8, wide = side * step, x0 = snap(x) - wide / 2 + step / 2, z0 = snap(z) - wide / 2 + step / 2, base = Math.round(y / 4) * 4, top = base + SHELTER;
   const land = new Float32Array(side * side).fill(NOTHING), under = new Float32Array(side * side).fill(NOTHING), [lx, lz] = lean, slope = Math.max(Math.abs(lx), Math.abs(lz)), a = boxes.at, reach = slope * 260;
   for (const n of boxes.near(x0 - reach, base - 260, z0 - reach, x0 + wide + reach, top, z0 + wide + reach)) {
-    const o = n * 6, hi = a[o + 4], lo = a[o + 1]; if (hi > top) continue;
+    const o = n * 6, hi = a[o + 4], lo = a[o + 1]; if (lo > top) continue;
     // a drop that passes the texel's middle at `base` is at x - lx * (y - base) at height y
     const s = [lx * (lo - base), lx * (hi - base)], q = [lz * (lo - base), lz * (hi - base)];
     const i0 = Math.max(0, Math.ceil((a[o] + Math.min(...s) - x0) / step)), i1 = Math.min(side - 1, Math.floor((a[o + 3] + Math.max(...s) - x0) / step)), k0 = Math.max(0, Math.ceil((a[o + 2] + Math.min(...q) - z0) / step)), k1 = Math.min(side - 1, Math.floor((a[o + 5] + Math.max(...q) - z0) / step));
