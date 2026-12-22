@@ -1,0 +1,158 @@
+// The dark picture (row L3): what the camera and the film do to the light of the city, so that frames land where the
+// approved pictures are: 18 to 29% grey on average and 20 to 59% nearly black, with little strong colour.
+//
+//   eye      a meter in the graphics chip opens the lens in dark places and closes it in bright ones, never by more than
+//            1.5 stops, so that the deep stays dark
+//   curve    the brightest channel is mapped and the others follow, so that neon keeps its colour until it burns white
+//   colour   shadows lean to blue-green and lights to amber; greys keep most of their grey
+//   lens     a tight glow on what shines, and darker corners
+//   grain    fine, and weaker in the darks, where it would sparkle
+//
+// Order: scene, corner shade, haze, steady edges, glow, then all of the above at the end. Bible 10.1, 10.2, 10.5, 10.6.
+import * as THREE from 'three/webgpu';
+import {
+  Fn, clamp, dot, float, fract, length, log2, luminance, max, mix, mrt, normalView, output, packNormalToRGB, pass, pow, sample, screenCoordinate,
+  screenUV, sin, smoothstep, texture, uniform, unpackRGBToNormal, uv, vec2, vec3, vec4, velocity,
+} from './tsl';
+import { exp2, passTexture } from 'three/tsl';
+import { ao } from 'three/addons/tsl/display/GTAONode.js';
+import { bloom } from 'three/addons/tsl/display/BloomNode.js';
+import { traa } from 'three/addons/tsl/display/TRAANode.js';
+import { fxaa } from 'three/addons/tsl/display/FXAANode.js';
+import { rtt } from 'three/tsl';
+import { ExposureClock, response } from './meter';
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+type N = any;
+
+/** the most the eye opens or closes, in stops */
+export const EYE = 1.5;
+/** middle grey the eye would like to see: far under the usual 0.18, because this city is dark on purpose */
+export const KEY = .057;
+
+export const DARK = {
+  exposure: 1, contrast: .56, saturation: 1.0, glow: .26, glowFrom: 1.15, corners: .46, grain: 1, eye: .78,
+  shadow: [.8, 1.0, 1.16] as const, light: [1.04, 1.0, .95] as const,
+};
+
+/** How many stops the eye moves for a picture whose average is `mean`. The shader does the same sum. */
+export const stops = (mean: number, share = DARK.eye): number => Math.max(-EYE, Math.min(EYE, Math.log2(KEY / Math.max(1e-4, mean)) * share));
+
+const W = 16, H = 10;
+const small = (w: number, h: number, name: string): THREE.RenderTarget => { const t = new THREE.RenderTarget(w, h, { type: THREE.HalfFloatType, depthBuffer: false }); t.texture.name = name; return t; };
+
+/** Reads the picture's average brightness into one pixel that follows it slowly, all on the graphics chip. */
+class Eye extends THREE.Node {
+  static get type(): string { return 'DarkEye'; }
+  private readonly patch = small(W, H, 'Eye • reading'); private last = small(1, 1, 'Eye • last'); private next = small(1, 1, 'Eye • now');
+  private readonly rate = uniform(new THREE.Vector2(1, 1)); private readonly before: N = texture(this.last.texture); private readonly result: N = passTexture(this as N, this.next.texture);
+  private readonly read = new THREE.NodeMaterial(); private readonly follow = new THREE.NodeMaterial(); private readonly quad = new THREE.QuadMesh(this.read);
+  private readonly clock = new ExposureClock(); private state: N; private first = true;
+  constructor(private readonly scene: N, private readonly base: N) { super('vec4'); this.updateBeforeType = THREE.NodeUpdateType.FRAME; }
+  override setup(builder: N): N {
+    this.read.fragmentNode = Fn(() => {
+      const here: N = uv(), sum = float(0).toVar();
+      for (const [x, y] of [[-.34, -.16], [.24, -.31], [-.21, .36], [.31, .18]]) sum.addAssign(log2(clamp(luminance(this.scene.sample(here.add(vec2(x / W, y / H))).rgb).mul(this.base), .0006, 1.2)));
+      const weight = float(1).sub(length(here.sub(.5)).mul(.9));
+      return vec4(sum.mul(.25).mul(weight), weight, 0, 1);
+    })();
+    this.follow.fragmentNode = Fn(() => {
+      const sum = vec2(0).toVar(), patch: N = texture(this.patch.texture);
+      for (let y = 1; y < H; y += 2) for (let x = 1; x < W; x += 2) sum.addAssign(patch.sample(vec2(x / W, y / H)).xy);
+      const want = float(Math.log2(KEY)).sub(sum.x.div(max(sum.y, .01))).clamp(-EYE * 2.5, EYE * 2.5), old = this.before.sample(vec2(.5)).x;
+      return vec4(mix(old, want, mix(this.rate.x, this.rate.y, smoothstep(-.1, .1, old.sub(want)))), 0, 0, 1);
+    })();
+    builder.getNodeProperties(this).source = this.scene;
+    return this.result;
+  }
+  override updateBefore(frame: N): undefined {
+    const { renderer } = frame;
+    this.state = THREE.RendererUtils.resetRendererState(renderer, this.state);
+    const dt = this.clock.read(frame.time, frame.deltaTime ?? 1 / 60);
+    (this.rate.value as THREE.Vector2).set(this.first ? 1 : response(dt, false) * .35, this.first ? 1 : response(dt, true) * .35);
+    this.before.value = this.last.texture; this.result.value = this.next.texture;
+    this.quad.material = this.read; renderer.setRenderTarget(this.patch); this.quad.render(renderer);
+    this.quad.material = this.follow; renderer.setRenderTarget(this.next); this.quad.render(renderer);
+    [this.last, this.next] = [this.next, this.last]; this.first = false;
+    THREE.RendererUtils.restoreRendererState(renderer, this.state);
+  }
+}
+
+const LUMA = vec3(.2126, .7152, .0722);
+/** the ACES fit, one channel or three */
+const film = (x: N): N => clamp(x.mul(x.mul(2.51).add(.03)).div(x.mul(x.mul(2.43).add(.59)).add(.14)), 0, 1);
+
+/** Light to picture. `tone` holds the numbers above as uniforms, so that a place may lean them. */
+export function darkGrade(light: N, tone: Record<'contrast' | 'saturation' | 'corners' | 'shadow' | 'light', N>): N {
+  return Fn(() => {
+    const c = light.mul(.62).toVar();
+    const peak = max(c.r, max(c.g, c.b));
+    c.assign(mix(film(c), c.mul(film(peak).div(max(peak, 1e-4))), .6));
+    // contrast by brightness in the darks, so that a dark red stays red and does not go magenta
+    const l = dot(c, LUMA), each = c.mul(c).mul(c.mul(-2).add(3)), all = c.mul(l.mul(l.mul(-2).add(3)));
+    c.assign(mix(c, mix(all, each, smoothstep(.16, .42, l)), tone.contrast));
+    const now = dot(c, LUMA).toVar();
+    c.assign(mix(vec3(now), c, tone.saturation));
+    c.mulAssign(mix(tone.shadow, tone.light, smoothstep(.02, .42, now)));
+    c.mulAssign(max(now.sub(.66), 0).add(1));
+    const r = length(screenUV.sub(.5).mul(vec2(1.05, .95)));
+    c.mulAssign(float(1).sub(smoothstep(.32, .86, r).mul(tone.corners)));
+    return pow(clamp(c, 0, 1), vec3(1 / 2.2));
+  })();
+}
+
+export interface DarkOpts { phone?: boolean; shade?: boolean; glow?: boolean; grade?: boolean; steady?: boolean;
+  /** haze over the scene: given the light so far and the depth picture, gives the light behind the haze */
+  haze?: (light: N, depth: N) => N }
+
+export interface Dark { pipeline: THREE.RenderPipeline; tone: Record<string, N>; scenePass: N; clear(m: THREE.Material): void; render(): void }
+
+export function darkPicture(renderer: THREE.WebGPURenderer, scene: THREE.Scene, camera: THREE.Camera, o: DarkOpts = {}): Dark {
+  const pipeline = new THREE.RenderPipeline(renderer);
+  pipeline.outputColorTransform = false;
+  const tone: Record<string, N> = { exposure: uniform(DARK.exposure), contrast: uniform(DARK.contrast), saturation: uniform(DARK.saturation), corners: uniform(DARK.corners), grain: uniform(DARK.grain), eye: uniform(DARK.eye),
+    shadow: uniform(new THREE.Vector3(...DARK.shadow)), light: uniform(new THREE.Vector3(...DARK.light)), time: uniform(0) };
+  const steady = o.steady !== false && !o.phone, shade = o.shade !== false && !o.phone;
+  const deep = renderer.reversedDepthBuffer ? { depthTexture: new THREE.DepthTexture(1, 1, THREE.FloatType) } : {};
+  const scenePass: N = pass(scene, camera, steady ? deep : { samples: 4, ...deep });
+  let nothing: N = null;
+  if (steady) {
+    const outs: Record<string, N> = { output, velocity, ...(shade ? { normal: packNormalToRGB(normalView) } : {}) }, targets: N = mrt(outs), zero: Record<string, N> = {};
+    // glow, rain and steam must not write their own slopes over the wall behind them (bible 1.7)
+    for (const k of Object.keys(outs)) if (k !== 'output') { targets.setBlendMode(k, new (THREE as N).BlendMode(THREE.MaterialBlending)); zero[k] = vec4(0); }
+    zero.output = output;
+    nothing = mrt(zero);
+    scenePass.setMRT(targets);
+  }
+  const depth = scenePass.getTextureNode('depth');
+  let light: N = scenePass.getTextureNode('output');
+  if (shade) {
+    const slopes = scenePass.getTextureNode('normal');
+    const corner: N = ao(depth, sample((u: N) => unpackRGBToNormal(slopes.sample(u))) as N, camera);
+    corner.resolutionScale = .5; corner.samples.value = 8; corner.useTemporalFiltering = steady;
+    corner.radius.value = 1.1; corner.thickness.value = 1.4; corner.distanceExponent.value = 1.4;
+    // what glows casts no shade on itself
+    light = vec4(light.rgb.mul(mix(corner.getTextureNode().r, float(1), smoothstep(.6, 2.4, luminance(light.rgb)))), 1);
+  }
+  if (o.haze) light = vec4(o.haze(light.rgb, depth), 1);
+  let still: N = light;
+  if (steady) still = (traa(light, depth, scenePass.getTextureNode('velocity'), camera as THREE.PerspectiveCamera) as N).getTextureNode();
+  else if (o.haze) still = rtt(light);
+  const halo: N = o.glow === false ? null : bloom(still, DARK.glow, .72, DARK.glowFrom);
+  let seen: N = halo ? still.rgb.add(halo.rgb) : still.rgb;
+  if (o.grade === false) { seen = pow(clamp(seen, 0, 1), vec3(1 / 2.2)); }
+  else {
+    const eye: N = new Eye(still, tone.exposure);
+    const open = exp2(clamp((eye as N).x.mul(tone.eye), -EYE, EYE));
+    seen = darkGrade(seen.mul(tone.exposure).mul(open), tone as never);
+    const speck = fract(sin(dot(screenCoordinate.xy.add(fract(tone.time).mul(61)), vec2(12.9898, 78.233))).mul(43758.5453)).sub(.5);
+    const l = dot(seen, LUMA);
+    const grained = (c: N): N => c.add(speck.mul(l.mul(.05).add(.012)).mul(tone.grain));
+    seen = steady ? grained(seen) : seen;
+    if (!steady) seen = grained((fxaa(rtt(vec4(seen, 1), null as never, null as never, { depthBuffer: false } as never) as N) as N).rgb);
+  }
+  pipeline.outputNode = vec4(seen, 1);
+  return { pipeline, tone, scenePass, clear(m) { if (!nothing) return;
+      // only while the picture is drawn: a mirror or a sky box has no slopes and speeds to leave alone
+      Object.defineProperty(m, 'mrtNode', { configurable: true, get: () => (renderer.getMRT() ? nothing : null) }); }, render() { tone.time.value = (tone.time.value + .37) % 97; pipeline.render(); } };
+}

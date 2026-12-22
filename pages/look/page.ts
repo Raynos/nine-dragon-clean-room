@@ -1,0 +1,8 @@
+// The test ground for the look. All of it is in src/look/stand/open.ts, which says what the address may ask for. ?still hides the words.
+import { openStand } from '../../src/look/stand/open';
+import { SPOTS } from '../../src/look/stand/street';
+
+const say = document.querySelector<HTMLElement>('#say')!;
+if (new URLSearchParams(location.search).has('still')) document.body.classList.add('still');
+say.innerHTML = [...Object.keys(SPOTS).map((k) => `<a href="?spot=${k}${SPOTS[k].eye[0] > 100 ? '&place=tower' : ''}">${k}</a>`), '<a href="?place=gorge">gorge</a>'].join('');
+openStand(document.querySelector<HTMLCanvasElement>('#gl')!).catch((e: Error) => { say.textContent = `This page could not start: ${e.message}`; console.error(e); });

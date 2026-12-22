@@ -1,0 +1,87 @@
+// Opens the test ground for the look in a page: surfaces, parts and light, each of which can be switched off to see what it
+// brings and what it costs. ?spot=lane picks a camera, ?place=gorge the deep street, ?without=mirror,rain leaves things out.
+//
+// Another page may stand its own things on it: add them to `scene`, and put what must run before each picture in `ticks`.
+import * as THREE from 'three/webgpu';
+import { Scans, SCANS } from '../scans/scans';
+import { dirtPictures, scanMaterial, weather } from '../scans/material';
+import { Shape } from '../parts/shape';
+import { paneMaterial, paneMesh, roomPictures } from '../parts/panes';
+import { billMaterial, billMesh, boardAtlas, boardMaterial, boardMesh } from '../parts/boards';
+import { darkPicture } from '../dark';
+import { SPOTS, WALL, lane, tower, wall, type Spot } from './street';
+import { GORGE_SPOT, gorge } from './gorge';
+import { Lamps, mist, rain, sky, streetMirror, surroundings } from './light';
+
+export interface Stand { renderer: THREE.WebGPURenderer; scene: THREE.Scene; camera: THREE.PerspectiveCamera;
+  /** called before every picture, with the seconds since the last one and since the start */
+  ticks: ((dt: number, seconds: number) => void)[];
+  /** how the still shadows are drawn: `moving(true)` when something that throws a shadow moves. It costs a lot, see page.ts */
+  moving(on: boolean): void; aim(s: Spot): void; settle(frames: number): Promise<void> }
+
+export async function openStand(canvas: HTMLCanvasElement, ask = new URLSearchParams(location.search)): Promise<Stand> {
+  const without = new Set((ask.get('without') ?? '').split(',')), has = (what: string): boolean => !without.has(what);
+  const place = ask.get('place') ?? 'lane', phone = ask.has('phone');
+  const renderer = new THREE.WebGPURenderer({ canvas, antialias: false, trackTimestamp: ask.has('time') });
+  renderer.toneMapping = THREE.NoToneMapping; renderer.shadowMap.enabled = has('shadows'); renderer.shadowMap.type = THREE.PCFShadowMap;
+  await renderer.init();
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(60, 1, .08, 500), shape = new Shape(), street = new Shape();
+  scene.background = new THREE.Color(.05, .085, .15);
+  const set = SCANS.find((s) => s.id === ask.get('set')) ?? SCANS[0], ground = set.kind === 'paving', rack = place === 'wall';
+  if (place === 'gorge') gorge(shape, street); else if (place === 'tower') tower(shape); else if (rack) wall(shape, set, ask.get('side') !== 'today'); else lane(shape, street);
+  const [scans, dirt, rooms, atlas] = await Promise.all([Scans.load(renderer, SCANS.map((s) => s.id), phone), dirtPictures(), roomPictures(), boardAtlas(shape.boards)]);
+  const now = weather(), mirror = has('mirror') && (place === 'lane' || place === 'gorge') ? streetMirror(scene, 0) : null, fog = mist();
+  const lamps = new Lamps(renderer, scene, shape.lamps, has('lamps') ? 128 : 1);
+  const light = sky(scene, has('shadows'));
+  if (rack && ask.get('side') === 'today') scene.add((await import('./today')).todaysWall(set, WALL.wide, WALL.tall, ground, shape.lamps));
+  if (!has('shadows')) for (const l of light.spots) l.visible = false;
+  // ?shared draws the same things out of shared buffers, as the game will
+  const { SharedMeshes } = ask.has('shared') ? await import('../../draw/shared') : { SharedMeshes: null };
+  const add = (g: THREE.BufferGeometry, m: THREE.Material, shade = true): void => {
+    if (SharedMeshes) { const all = new SharedMeshes(m, { shadow: shade }); all.add(m.name, g, new THREE.Matrix4()); scene.add(all.group); return; }
+    const mesh = new THREE.Mesh(g, m); mesh.castShadow = mesh.receiveShadow = shade; mesh.frustumCulled = false; scene.add(mesh); };
+  add(shape.build(), scanMaterial(scans, dirt, now));
+  if (street.triangles) add(street.build(), scanMaterial(scans, dirt, now, mirror ? { mirror: mirror.read } : {}));
+  add(paneMesh(shape.panes), paneMaterial(rooms, dirt.noise, now), false);
+  if (shape.boards.length) add(boardMesh(shape.boards, atlas), boardMaterial(atlas, dirt.noise, now), false);
+  if (shape.bills.length) add(billMesh(shape.bills), await billMaterial(dirt.noise, now), false);
+  const wet = has('rain') && !rack ? rain() : null; if (wet) scene.add(wet.mesh);
+  if (ask.has('crowd')) { const body = new THREE.CapsuleGeometry(.24, 1.2, 24, 80), crowd = new THREE.InstancedMesh(body, new THREE.MeshStandardNodeMaterial({ color: 0x1b1c20, roughness: .7 }), 48), m = new THREE.Matrix4(); for (let i = 0; i < 48; i++) crowd.setMatrixAt(i, m.makeTranslation(Math.sin(i * 7.3) * 2.6, .85, -4 - i * 1.3)); crowd.castShadow = true; scene.add(crowd); }
+  const dark = darkPicture(renderer, scene, camera, { phone, shade: has('shade'), glow: has('glow'), grade: has('grade'), steady: has('steady'), haze: has('haze') ? fog.apply : undefined });
+  if (wet) dark.clear(wet.mesh.material as THREE.Material);
+
+  const fixed = ask.get('size')?.split('x').map(Number);
+  const size = (): void => { const [w, h] = fixed ?? [innerWidth, innerHeight]; renderer.setPixelRatio(Number(ask.get('ratio') ?? Math.min(devicePixelRatio, 1.5))); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+  size(); addEventListener('resize', size);
+  const aim = (s: Spot): void => { camera.fov = s.fov ?? 60; camera.position.set(...s.eye as [number, number, number]); camera.rotation.set(s.pitch * Math.PI / 180, s.yaw * Math.PI / 180, 0, 'YXZ'); camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); scene.environment = surroundings(renderer, shape.lamps, camera.position); scene.environmentIntensity = .55; };
+  if (place === 'gorge') { fog.open(); light.fill.intensity = .42; light.slit.intensity = .12; scene.background = new THREE.Color(1.1, 1.45, 1.85); }
+  aim(place === 'gorge' ? GORGE_SPOT : rack ? WALL.spot(Number(ask.get('from') ?? 1), ground) : SPOTS[ask.get('spot') ?? (place === 'tower' ? 'tower' : 'lane')]);
+  let reading: (() => void) | null = null;
+  let moving = true, last = performance.now(), frames = 0, busy: number[] | null = null;
+  const ticks: Stand['ticks'] = []; let seconds = 0;
+  const draw = (): void => { const t = performance.now(), dt = Math.min(.05, (t - last) / 1000); last = t; seconds += dt; for (const f of ticks) f(dt, seconds); if (wet && moving) wet.time.value += dt; lamps.follow(camera.position); fog.follow(camera, shape.lamps); dark.render(); frames++; busy?.push(performance.now() - t); if (reading) reading(); };
+  renderer.setAnimationLoop(draw);
+  const settle = async (n: number): Promise<void> => { const to = frames + n; while (frames < to) await new Promise((r) => setTimeout(r, 15)); };
+  /** the chip's own clock over `n` frames: the middle reading, drawing and light grid together */
+  const time = async (n: number): Promise<{ ms: number; low: number; high: number }> => {
+    const all: number[] = []; let busy = false, since = 0;
+    await settle(40);
+    await new Promise<void>((done) => { reading = () => { if (busy) return; busy = true; const drawn = frames - since; since = frames; void Promise.all([renderer.resolveTimestampsAsync('render'), renderer.resolveTimestampsAsync('compute')]).then(([a, b]) => { busy = false; if (a && drawn < frames) all.push(((a ?? 0) + (b ?? 0)) / drawn); if (all.length >= n) { reading = null; done(); } }); }; });
+    all.sort((a, b) => a - b); const at = (q: number): number => all[Math.floor((all.length - 1) * q)];
+    return { ms: at(.5), low: at(.1), high: at(.9) };
+  };
+  /** what one whole frame asks of the machine: every draw and triangle of every pass, and the processor's time for it */
+  const frame = async (n: number): Promise<{ draws: number; triangles: number; processor: number; worst: number }> => {
+    const { info } = renderer; info.autoReset = false; await settle(1); info.reset(); const from = frames; await settle(10); const k = frames - from, draws = info.render.drawCalls / k, triangles = info.render.triangles / k; info.autoReset = true;
+    busy = []; await settle(n); const all = busy.sort((a, b) => a - b); busy = null;
+    return { draws, triangles, processor: all[Math.floor(all.length / 2)], worst: all[Math.floor(all.length * .95)] };
+  };
+  const all: Record<string, Spot> = { ...SPOTS, gorge: GORGE_SPOT };
+  Object.assign(window, { THREE, __stand: { renderer, scene, camera, dark, now, lamps, light, shape, scans, fog, settle, time, frame, info: () => ({ draws: renderer.info.render.drawCalls, triangles: shape.triangles + street.triangles, lamps: shape.lamps.length, panes: shape.panes.length, scans: scans.bytes }) },
+    __camera: { spots: Object.keys(all), hold: async (s: Spot) => { aim(s); await settle(90); }, go: async (name: string) => { aim(all[name]); await settle(90); }, freeze: (still: boolean) => { moving = !still; } } });
+  // nothing here moves, so its shadows are drawn once. Else they are drawn anew for the eye and again for the mirror
+  const shadows = (on: boolean): void => { for (const l of [light.slit, ...light.spots]) { l.shadow.autoUpdate = on; l.shadow.needsUpdate = true; } };
+  shadows(ask.has('crowd'));
+  await settle(30); document.body.dataset.ready = 'yes';
+  return { renderer, scene, camera, ticks, moving: shadows, aim, settle };
+}
