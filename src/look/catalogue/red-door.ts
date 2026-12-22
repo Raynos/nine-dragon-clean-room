@@ -5,7 +5,7 @@
 //   g.at([1.2, 0, -3], 90, () => props.put(g, 'poster-stand'));
 //   place.things = [props.mesh(g)];
 //
-// `opera-poster` and `barber-pole` go on a wall.
+// `opera-poster`, `barber-pole`, `house-door`, `double-door` and `door-lamp` go on a wall. The doors are shut, .3 m deep, their windows lit; the last three are home.ts' own.
 // `enamel-lamp`, `coat` and `jacket` have it at their top, so that they can swing. `gate` is bare: hang lanterns at GATE_HOOKS.
 import { opener, type PropFacts } from './catalogue';
 import homesBin from './red-door-homes.bin?url';
