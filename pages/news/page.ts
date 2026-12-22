@@ -26,6 +26,7 @@ const CUT = THINGS.find((t) => (t as string) === 'cut hat') ?? null;
 let level = Math.max(1, Math.min(20, Math.round(num('level', 1)))), here: District = 'square';
 const folk = passersBy(days, small ? 160 : 220, 5, []), seeds = new Map(folk.map((p) => [p.id, p.seed])), residents = new Residents(days, clock, folk, (p) => (CUT && hatted(p.seed, level) ? CUT : null));
 
+residents.settle({ x: 0, y: 0, z: 0 });
 const canvas = $('gl') as HTMLCanvasElement, renderer = new THREE.WebGPURenderer({ canvas, antialias: true, forceWebGL: q.get('gl') === '1' });
 await renderer.init();
 renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping;

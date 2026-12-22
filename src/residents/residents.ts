@@ -52,6 +52,9 @@ export class Residents {
   get count(): number { return this.all.length; }
   /** somebody by name, as they are at this moment, near or far */
   one(id: string): (Live & { readonly where: Where }) | null { const o = this.byId.get(id); if (!o) return null; o.put(this.days, since(this.clock)); return o; }
+  /** Everybody put in their place, before anything is shown: the first tick does what later ones do for a few people at a time (10 to
+   *  30 ms for 200 of them). Call it behind the loading screen */
+  settle(eye: Vec): void { this.last = -Infinity; this.tick(eye); this.tick(eye); }
   /** Once a tick, after the clock. `eye`: where nearness is counted from */
   tick(eye: Vec, far = FAR): readonly Live[] {
     const now = since(this.clock), { all, street, days } = this, dt = now - this.last, jump = dt < 0 || dt > 2, turn = (this.turn = (this.turn + 1) % (TURNS * EVERY));

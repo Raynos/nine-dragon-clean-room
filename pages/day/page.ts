@@ -19,7 +19,7 @@ const small = matchMedia('(pointer: coarse)').matches || innerWidth < 720;
 // (a clock of this page's own: a visitor's city is not touched)
 const time = { t: Math.max(0, num('t', DAY * 10 / 24)), seed: 7 }, clock = new Clock(time), days = new Days(new Ways(NET), PLACES);
 const COOK = cook as unknown as Person, folk: Person[] = [COOK, ...passersBy(days, num('people', 120), 5, [COOK])], residents = new Residents(days, clock, folk);
-for (const f of days.faults(folk)) console.error(f);
+for (const f of days.faults(folk)) console.error(f); residents.settle({ x: 0, y: 0, z: 0 });
 
 const canvas = $('gl') as HTMLCanvasElement, renderer = new THREE.WebGPURenderer({ canvas, antialias: true, forceWebGL: q.get('gl') === '1' });
 await renderer.init();

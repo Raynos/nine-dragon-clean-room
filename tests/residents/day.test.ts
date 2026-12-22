@@ -29,6 +29,10 @@ describe('one resident, followed for a whole day', () => {
     const put = (t: number): Where => { const l = days.leg(COOK, t); return days.at(COOK, l, Math.max(t, l.there)); };
     expect(odd(put, COOK.pace, start, DAY, 0.1).length).toBeGreaterThan(5);
   });
+  it('is put in place behind the loading screen: after that the first tick moves nobody further than a tick does', () => {
+    const c = clock(600), all = new Residents(days, c, [COOK]), eye = { x: 0, y: 0, z: 0 }; all.settle(eye); const was = { ...all.one(COOK.id)!.pos }; c.tick(1 / 60); all.tick(eye); const now = all.one(COOK.id)!.pos;
+    expect(Math.hypot(now.x - was.x, now.z - was.z)).toBeLessThan(COOK.pace / 60 + 1e-6); expect(all.street.length).toBe(new Residents(days, clock(600), [COOK]).tick(eye).length);
+  });
   it('is at each thing of the day when its hour has come, walks there first, and does it for most of the time', () => {
     const seen: string[] = []; let there = 0;
     for (let t = start; t < start + DAY; t += 1) { const w = at(t); if (!w.onWay) { there++; const s = `${w.hour.at}: ${w.hour.do}`; if (seen[seen.length - 1] !== s) seen.push(s); } }

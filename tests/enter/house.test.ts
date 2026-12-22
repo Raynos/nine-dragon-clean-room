@@ -55,6 +55,16 @@ class Visit {
 }
 const EVENING = 20.7;
 
+const far = (a: Flat, b: Flat): number => Math.hypot(a[0] - b[0], a[1] - b[1]);
+describe('a fight in the room, in every home', () => {
+  for (const id of ['noodle shop', 'umbrella mender', 'dentist', 'radio girl']) for (const hour of [EVENING, 3]) it(`${id} at ${hour === 3 ? 'night' : 'evening'}: they say nothing more, back away or hide, and take it up again after it`, () => {
+    const v = new Visit(id, hour).enter(); if (hour === EVENING) v.wait(1); const said = (): number => v.heard.filter((h) => h.type === 'says').length, up = v.house.folk.filter((f) => f.here); expect(up.length).toBeGreaterThan(0);
+    v.him.fights = true; v.tick(); expect(v.house.line).toBeNull(); const n = said(), before = up.map((f) => far(f.at, v.at)); v.wait(12); expect(said()).toBe(n); expect(v.house.asking).toBeNull(); expect(v.has('secret')).toBeUndefined(); expect(v.has('guards')).toBeUndefined();
+    up.forEach((f, i) => { expect(f.asleep).toBe(false); expect(f.hidden || far(f.at, v.at) >= before[i] - 0.05 || far(f.at, v.at) > 1.5, `${f.owner.name} is ${far(f.at, v.at).toFixed(1)} m off, ${before[i].toFixed(1)} before`).toBe(true); });
+    v.him.fights = false; v.wait(12); expect(said() > n || v.house.mood === 'tea' || v.house.mood === 'calm', v.house.mood).toBe(true); v.leave(); v.wait(3); expect(v.house.mood).toBe('calm');
+  });
+});
+
 describe('the homes, as data', () => {
   it('has words, seats, beds and foes for all that can come up', () => { for (const [id, h] of Object.entries(HOMES)) expect(faults(id, h, OWN_IDS)).toEqual([]); });
   it('sees a home that is not finished', () => {
@@ -99,6 +109,10 @@ describe('all four answers to walking into a home', () => {
   });
   it('hidden from: he stands still, and she comes out and tells him something', () => {
     const v = new Visit('radio girl', EVENING).enter().wait(1); v.until(() => v.house.folk[0].hidden, 4); v.until(() => !!v.has('secret'), 6); expect(v.says('found')).toBe(true); v.wait(6); expect(v.says('secret')).toBe(true); expect(v.has('guards')).toBeUndefined();
+    // (the checker's: he ran in out of a fight and lay there, and she told him her secret)
+    const hunted = new Visit('radio girl', EVENING).enter().wait(1); hunted.him.fights = true; hunted.wait(20); expect(hunted.has('secret')).toBeUndefined(); expect(hunted.house.folk[0].hidden).toBe(true); expect(hunted.has('guards')).toBeUndefined(); hunted.him.fights = false; hunted.until(() => !!hunted.has('secret'), 12);
+    // and a word ends when he is put somewhere else
+    const gone = new Visit('radio girl', EVENING).enter(); gone.until(() => !!gone.house.line, 8); gone.him.pos = { x: -40, y: 0, z: 1.6 }; gone.tick(); expect(gone.house.line).toBeNull();
     // whoever walks up and down in there gets nothing but a guard
     const bad = new Visit('radio girl', EVENING).enter(); while (!bad.has('guards') && bad.t < 40) { bad.walk([1.7, 1.2]); bad.walk([1.75, 0.4]); } expect(bad.has('secret')).toBeUndefined(); expect(bad.has('guards')).toBeTruthy();
   });

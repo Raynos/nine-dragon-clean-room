@@ -5,7 +5,8 @@
 //   house.tick(dt, him)      once a tick, inside or not
 //   house.on((h) => …)       what has happened. house.line: what is being said. house.asking: the button. house.folk: whom to draw
 //
-// The guards come to the door, put him out and take back what is not his. That they run after him is row R4's.
+// The guards come to the door, put him out and take back what is not his. With `watch` (src/guards/door.ts) they come from round a
+// corner on their own feet, and go after him when he is off with it; without, they are here when their time is up, and leave again.
 import type { Vec } from '../core/hook';
 import { M } from '../metrics';
 import { Asking, type Ask, type Hands } from '../play/ask';
@@ -19,14 +20,20 @@ import { stranger, type Memory, type Neighbours, type Taken } from '../zone/part
 import { Folk, into, out, type Frame } from './folk';
 import { answerOf, G, GUARDS, HOMES, owed, peopleOf, wary, type Answer, type Flat, type Home, type Owned, type Owner, type Say } from './homes';
 
-export interface Him { pos: Vec; /** m/s over the ground */ speed: number; hands: Hands; /** he pushes the stick */ moves: boolean; /** he has struck out in here */ struck?: boolean }
+export interface Him { pos: Vec; /** m/s over the ground */ speed: number; hands: Hands; /** he pushes the stick */ moves: boolean; /** he has struck out in here */ struck?: boolean; /** somebody fights him, or he lies there: nobody minds him as they would a guest */ fights?: boolean }
 export type Happened =
   | { type: 'enters'; empty: boolean } | { type: 'answer'; answer: Answer } | { type: 'leaves' } | { type: 'woke' } | { type: 'back'; who: string }
   | { type: 'says'; say: Line } | { type: 'took' | 'gave'; thing: Owned; seen: boolean } | { type: 'paid'; coins: number }
   | { type: 'sat' } | { type: 'drank'; heals: number } | { type: 'secret' }
-  | { type: 'guards'; how: 'called' | 'here' | 'gone'; ran: boolean } | { type: 'thrownOut'; to: Vec } | { type: 'fight'; foes: { kind: string; at: Vec; facing: number }[] };
+  | { type: 'guards'; how: 'called' | 'here' | 'gone'; ran: boolean } | { type: 'thrownOut'; to: Vec } | { type: 'fight'; foes: { kind: string; at: Vec; facing: number; /** the body they had while they sat */ who: { id: string } }[] };
 export interface Line { who: string; text: string; voice: boolean }
-export interface HouseOptions { days: Days; clock: Clock; neighbours: Neighbours; purse: { coins: number }; frame: Frame; sheet: Sheet; home?: Home }
+/** the guards outside, as a home knows them: it sends for them, and says what became of him */
+export interface Watch {
+  fetch(door: Vec, id: string): void; /** not wanted after all */ off(): void;
+  /** Those who stand at the door by now: they are the house's from here on. Null: not there yet */ take(door: Vec): { pos: Vec; facing: number; seed: number }[] | null;
+  /** they are outside again, and he is not their business (behind him) or is (after him: he has something from here) */ free(how: 'behind' | 'after' | 'off', here: { pos: Vec; facing: number }[], door: Vec, dir: Vec | null, id: string): void;
+}
+export interface HouseOptions { /** guards who walk the streets */ watch?: Watch; days: Days; clock: Clock; neighbours: Neighbours; purse: { coins: number }; frame: Frame; sheet: Sheet; home?: Home }
 /** calm: nobody minds him. asleep, empty: nobody has noticed. The four answers. caught: a guard is on the way. guards: they are here */
 export type Mood = 'calm' | 'empty' | 'asleep' | Answer | 'caught' | 'guards';
 
@@ -37,7 +44,7 @@ interface Offer { what: Pressed; about: string; near: number; thing?: Owned; act
 const UNIFORM: Dye = { coat: [0.02, 0.028, 0.045], trim: [0.3, 0.27, 0.18], legs: [0.014, 0.016, 0.022] };
 const far = (a: Flat, b: Flat): number => Math.hypot(a[0] - b[0], a[1] - b[1]);
 /** how near he has to be to something, and to somebody (m); the clock was moved, and nobody walks there (s) */
-const REACH = 1.25, HAND = 1.7, JUMP = 2, DEEP = 0.35;
+const REACH = 1.25, HAND = 1.7, JUMP = 2, DEEP = 0.35, /** m in one tick: nobody walks that */ MOVED = 5;
 
 export class House {
   readonly home: Home; readonly folk: Folk[]; readonly guards: Folk[] = [];
@@ -87,12 +94,15 @@ export class House {
 
   // ---- words
   private say(on: string, now = false): void {
+    if (this.scared !== null) return;
     const all = this.home.says.filter((s) => s.on === on); if (!all.length) return;
     // (whoever is there says it; the first time the first, the next time the next)
     const here = all.filter((s) => this.folk.some((f) => f.owner.id === s.who && f.here)), from = here.length ? here : all, s = from[Math.max(0, this.memory.met - 1) % from.length];
     if (now) { this.queue = []; this.left = 0; } this.queue.push(s);
   }
   private speak(l: Line): void { this.line = l; this.left = readFor(l.text); this.tell({ type: 'says', say: l }); }
+  /** not another word: he is elsewhere */
+  hush(): void { this.line = null; this.queue = []; this.left = 0; }
   private talk(dt: number): void {
     if ((this.left -= dt) > 0) return; const s = this.queue.shift(); if (!s) { this.line = null; return; }
     this.speak({ who: this.home.people.find((p) => p.id === s.who)!.name, text: s.text, voice: !!s.voice });
@@ -116,6 +126,7 @@ export class House {
   private hides(): void { this.folk.forEach((f, i) => { const h = this.home.people[i].hide; if (h && f.here && !f.away && !f.asleep) f.go(h, 1.6, () => { f.hidden = true; f.job = 'duck'; }); }); }
   /** somebody has come home, and he is in the room */
   private returns(f: Folk, p: Owner): void {
+    if (this.scared) { f.leave([this.mat, this.lane[0]], 1.8); return; }
     this.tell({ type: 'back', who: p.id }); f.away = false;
     if (this.mood === 'empty' || this.mood === 'asleep') { f.go({ at: this.step, face: 0 }, 1); this.answer({ caught: true }); } else { f.go(p.work); f.watch = this.step; }
   }
@@ -131,9 +142,9 @@ export class House {
     const up = this.awake, him = this.him!, may = up.filter((f) => !f.owner.hears && (up.length > 1 || f.owner.kind === 'child') && !f.stuck(this.mat, him)), f = may[may.length - 1];
     this.coming = f ? G.quick : G.slow; if (words) this.say('guards', true); else this.say('guards');
     if (f) { f.away = true; f.watch = null; f.rise(); f.leave([this.mat, this.lane[0]], 2.2); }
-    this.tell({ type: 'guards', how: 'called', ran: !!f });
+    this.o.watch?.fetch(this.world(this.mat), this.id); this.tell({ type: 'guards', how: 'called', ran: !!f });
   }
-  private callOff(): void { if (this.coming === null) return; this.coming = null; this.tell({ type: 'guards', how: 'gone', ran: false }); this.comeHome(); }
+  private callOff(): void { if (this.coming === null) return; this.coming = null; this.o.watch?.off(); this.tell({ type: 'guards', how: 'gone', ran: false }); this.comeHome(); }
   private comeHome(): void { this.folk.forEach((f) => { if (f.away && !this.fighting) { f.away = false; if (!f.here) f.at = this.mat; } }); }
 
   // ---- his hands
@@ -192,24 +203,66 @@ export class House {
   // ---- one tick
   private him: Flat | null = null;
   tick(dt: number, him: Him): void {
-    const at = into(this.o.frame, him.pos), [x, z] = at, jump = !(Math.abs(this.now - this.last) < JUMP), high = Math.abs(him.pos.y - (this.o.frame.y ?? 0)) < 2.2, m = this.memory; this.last = this.now; this.him = at;
+    const at = into(this.o.frame, him.pos), [x, z] = at, jump = !(Math.abs(this.now - this.last) < JUMP), high = Math.abs(him.pos.y - (this.o.frame.y ?? 0)) < 2.2, m = this.memory; this.last = this.now;
+    // (he has been put somewhere else: what was being said is over)
+    const put = !!this.him && far(this.him, at) > MOVED; if (put) this.hush(); this.him = at;
     const deep = this.inside ? -0.05 : DEEP, was = this.inside; this.inside = high && x > deep && z > deep && x < this.wide - deep && z < this.deep - deep;
     for (const t of m.taken) if (!t.missed && this.now - t.at > G.misses && !this.inside && this.folk.some((f, i) => this.where(i).inside && this.where(i).hour.at === this.id && !f.asleep)) t.missed = true;
     this.byClock(jump); this.t += dt; this.knocks += dt; this.quiet = him.speed <= M.walkSpeed * 1.05 ? this.quiet + dt : 0; this.still = him.speed < 0.3 ? this.still + dt : 0;
-    if (this.inside && !was) this.enters(); else if (!this.inside && was) this.goes();
+    if (this.inside && !was) this.enters(); else if (!this.inside && was) this.goes(put);
     if (this.inside) this.gone += dt;
     if (this.inside && him.struck && !this.struck && !this.fighting && this.awake.length) { this.struck = true; if (this.home.temper === 'fight') this.become('fight'); else { this.become('caught'); this.call(); this.hides(); } }
-    this.act(dt, him, at); this.press(dt, him, at); this.talk(dt); this.watchers(dt, at);
+    if (!this.fright(dt, him, at)) { this.act(dt, him, at); this.press(dt, him, at); } this.talk(dt); this.watchers(dt, at);
     const near = far(at, this.mat) < 14 ? at : null; for (const f of this.folk) if (f.here) { if (f.watch && this.inside) f.watch = at; f.tick(dt, near); }
   }
   private enters(): void {
     const m = this.memory; m.met++; this.gone = 0; this.struck = false; this.noticed = false; this.noise = 0; this.gives = null; this.seat = null; const here = this.folk.filter((f) => f.here && !f.away); this.tell({ type: 'enters', empty: !here.length });
     if (this.mood === 'guards' || this.coming !== null) return; this.become(!here.length ? 'empty' : this.awake.length ? 'calm' : 'asleep');
   }
-  private goes(): void {
+  private goes(put: boolean): void {
+    this.friend = false;
     this.tell({ type: 'leaves' }); this.seat = null; this.gives = null; this.knocks = Infinity; this.wait = 2.5;
-    if (['out', 'tea', 'hide', 'calm'].includes(this.mood) && this.noticed && !this.fighting) this.say('left');
+    if (!put && ['out', 'tea', 'hide', 'calm'].includes(this.mood) && this.noticed && !this.fighting) this.say('left');
     if (this.mood !== 'guards' && !this.fighting) { this.become('calm'); this.settle(); }
+    // (whoever is off with something of theirs is not waited for at the door)
+    if (this.o.watch && this.hot && (this.coming !== null || this.mood === 'guards')) this.free('after');
+  }
+  /** he has something of theirs, and they saw him take it */
+  private get hot(): boolean { return this.memory.taken.some((t) => t.seen); }
+  /** would they say that he is not here? Whoever has sat with them, or been told a secret. null: nobody is here to say anything */
+  get likes(): boolean | null { const m = this.memory; if (!this.folk.some((f) => f.here && !f.away && !f.asleep)) return null; return (m.cups > 0 || this.friend) && !wary(m, this.now) && !owed(m); }
+  private friend = false;
+  /** the guards had him by the collar: what he took from here is back */
+  returned(): void { const m = this.memory; if (!m.taken.length) return; this.restore([...m.taken]); if (m.thefts) m.settled = this.now; }
+  /** the guards are the street's again */
+  private free(how: 'behind' | 'after' | 'off'): void {
+    const here = this.guards.map((g) => ({ pos: { ...g.pos }, facing: g.facing })), him = this.him, dx = him ? him[0] - this.mat[0] : 0, dz = him ? him[1] - this.mat[1] : 0, d = Math.hypot(dx, dz), a = this.world([this.mat[0], this.mat[1]]), b = d > 0.5 ? this.world([this.mat[0] + dx / d, this.mat[1] + dz / d]) : null;
+    this.guards.length = 0; this.coming = null; this.o.watch!.free(how, here, a, b && { x: b.x - a.x, y: 0, z: b.z - a.z }, this.id); this.become('calm'); this.tell({ type: 'guards', how: 'gone', ran: false }); this.comeHome(); this.settle();
+  }
+  // ---- a fight in the room
+  private scared: Mood | null = null; private quietFor = 0; private backs = 0;
+  /** Somebody fights in here, whoever began it, or he lies there: nobody says another word. Who has a place to hide is in it, and the others
+   *  back away from him as far as the room goes. Two seconds after it they take up where they were */
+  private fright(dt: number, him: Him, at: Flat): boolean {
+    if (this.home.temper === 'fight' || this.fighting || this.mood === 'guards') return false;
+    if (him.fights && this.inside) {
+      this.quietFor = 0; this.still = 0;
+      if (this.scared === null) { this.scared = this.mood; this.hush(); this.asking?.stop(); this.asking = this.offered = null; this.about = ''; this.seat = null; this.gives = null; for (const f of this.folk) if (f.here && f.asleep) this.woken(f); this.hides(); this.backs = 0; }
+      if ((this.backs -= dt) <= 0) { this.backs = 0.8; this.backAway(at); }
+    } else if (this.scared !== null && (!this.inside || (this.quietFor += dt) > 2)) {
+      const was = this.scared; this.scared = null; if (was === 'hide' && this.inside) { this.become('hide'); this.hides(); } else { this.become(was === 'asleep' || !this.inside ? 'calm' : was); this.settle(); }
+    }
+    return this.scared !== null;
+  }
+  private backAway(at: Flat): void {
+    const { way } = this.home, held: Flat[] = [];
+    const spots = way.flatMap((p, i): Flat[] => (i ? [0.25, 0.5, 0.75, 1].map((k): Flat => [way[i - 1][0] + (p[0] - way[i - 1][0]) * k, way[i - 1][1] + (p[1] - way[i - 1][1]) * k]) : [p])).filter((p) => p[0] > 0.3 && p[1] > 0.3 && p[0] < this.wide - 0.3 && p[1] < this.deep - 0.3);
+    this.folk.forEach((f, i) => {
+      if (!f.here || f.away || f.hidden || f.leaving || (this.home.people[i].hide && f.walks)) return; f.watch = at;
+      const best = spots.filter((p) => held.every((q) => far(p, q) > 0.6) && !f.stuck(p, at)).sort((a, b) => far(b, at) - far(a, at))[0];
+      if (!best || far(best, at) < far(f.at, at) + 0.3) { if (!f.walks) f.rise('duck'); held.push(f.at); return; }
+      held.push(best); f.go({ at: best, face: 0 }, 1.8, () => { f.watch = this.him; });
+    });
   }
   private act(dt: number, him: Him, at: Flat): void {
     const { mood } = this; if (!this.inside || this.fighting) return;
@@ -228,23 +281,25 @@ export class House {
   }
   private finds(h: Folk): void {
     const cold = wary(this.memory, this.now) || owed(this.memory) > 0; this.say(cold ? 'wary' : 'found', true); h.halt(); h.rise(); h.watch = this.him; this.become(cold ? 'out' : 'calm');
-    if (!cold) { this.say('secret'); this.tell({ type: 'secret' }); this.settle(); for (const f of this.awake) f.watch = this.him; }
+    if (!cold) { this.friend = true; this.say('secret'); this.tell({ type: 'secret' }); this.settle(); for (const f of this.awake) f.watch = this.him; }
   }
   private stands(): void {
-    const up = this.folk.filter((f) => f.here), foes = up.map((f) => { f.rise(); f.tick(0, null); const i = this.folk.indexOf(f); return { kind: this.home.foes![i], at: { ...f.pos, y: this.o.frame.y ?? 0 }, facing: f.facing }; });
+    const up = this.folk.filter((f) => f.here), foes = up.map((f) => { f.rise(); f.tick(0, null); const i = this.folk.indexOf(f); return { kind: this.home.foes![i], at: { ...f.pos, y: this.o.frame.y ?? 0 }, facing: f.facing, who: { id: f.owner.id } }; });
     if (!foes.length) { this.become('empty'); return; }
     this.say('rise', true); this.fighting = true; for (const f of up) { f.here = false; f.away = true; } this.tell({ type: 'fight', foes });
   }
   /** they are beaten: what they leave is his */
   won(): void { if (!this.fighting) return; this.fighting = false; const m = this.memory; m.beaten = this.now; m.taken = []; this.become('empty'); this.noticed = true; this.say('beaten', true); }
   /** he is: they sit down again */
-  lost(): void { if (!this.fighting) return; this.fighting = false; this.last = NaN; this.become('calm'); this.seat = null; }
+  lost(): void { if (!this.fighting) return; this.fighting = false; this.last = NaN; this.become('calm'); this.seat = null; this.hush(); }
 
   // ---- the guards
+  private out = false;
   private watchers(dt: number, at: Flat): void {
     if (this.coming !== null) {
-      this.coming -= dt;
-      if (this.coming < 3.4 && (!this.guards.length || this.guards.every((g) => g.leaving))) { this.guards.length = 0; for (let i = 0; i < 2; i++) {
+      this.coming -= dt; const own = this.o.watch, there = own ? own.take(this.world(this.mat)) : null; if (own) this.coming = there ? 0 : Math.max(0.5, this.coming);
+      for (const h of there ?? []) { const g = new Folk({ id: `guard ${h.seed}`, name: 'Guard', voice: h.seed % 2 ? 'porter' : 'shop', seed: h.seed, pace: 2.1 }, this.o.frame, [this.lane[0], this.mat]); g.wears = UNIFORM; g.put({ at: into(this.o.frame, h.pos), face: h.facing / Math.PI * 180 - this.o.frame.turn }); this.guards.push(g); }
+      if (!own && this.coming < 3.4 && (!this.guards.length || this.guards.every((g) => g.leaving))) { this.guards.length = 0; for (let i = 0; i < 2; i++) {
         const g = new Folk({ id: `guard ${i}`, name: 'Guard', voice: i ? 'porter' : 'shop', seed: 461 + i, pace: 2.1 }, this.o.frame, [this.lane[0], this.mat]), l = this.lane[0], [dx, dz] = [this.mat[0] - l[0], this.mat[1] - l[1]], d = Math.hypot(dx, dz);
         g.wears = UNIFORM; g.at = [l[0] - dx / d * i * 0.9, l[1] - dz / d * i * 0.9]; g.go({ at: [this.mat[0] - dx / d * (i * 0.9), this.mat[1] - dz / d * (i * 0.9)], face: 0 }); this.guards.push(g);
       } }
@@ -256,8 +311,9 @@ export class House {
     if (this.inside) {
       this.guardsOut = 0; const g = this.guards[0]; if (g && !g.walks && far(g.at, at) > 1.1) g.go({ at: this.step, face: 0 });
       // (they are in the door and he is still here: they put him out, and what is not his stays)
-      if ((this.beside += dt) > 4) { this.restore([...this.memory.taken]); if (this.memory.thefts) this.memory.settled = this.now; this.seat = null; this.tell({ type: 'thrownOut', to: this.world([this.mat[0] * 1.6 - this.step[0] * 0.6, this.mat[1] * 1.6 - this.step[1] * 0.6]) }); }
-    } else if ((this.guardsOut += dt) > G.stay) {
+      if ((this.beside += dt) > 4) { this.restore([...this.memory.taken]); if (this.memory.thefts) this.memory.settled = this.now; this.seat = null; this.tell({ type: 'thrownOut', to: this.world([this.mat[0] * 1.6 - this.step[0] * 0.6, this.mat[1] * 1.6 - this.step[1] * 0.6]) }); this.out = true; }
+    } else if (this.o.watch) { const near = far(at, this.mat) < 12; this.free(this.hot && !this.out ? 'after' : near ? 'behind' : 'off'); this.out = false; }
+    else if ((this.guardsOut += dt) > G.stay) {
       for (const g of this.guards) g.leave([this.lane[1]]); this.become('calm'); this.tell({ type: 'guards', how: 'gone', ran: false }); this.comeHome(); this.settle();
     }
   }
