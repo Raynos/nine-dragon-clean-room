@@ -116,3 +116,8 @@ the scenes now. No mission got longer.
 
 **Still guesses, until somebody plays it:** every minute, and whether five
 seconds of nothing feels long enough.
+
+## Changed since the lock
+
+- **C2, Zhen lands (M1).** Six shots and 14 seconds, not four and 12. On film the catch was
+  over in a blink, so it has a close shot of its own.

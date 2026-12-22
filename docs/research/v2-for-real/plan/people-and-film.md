@@ -173,7 +173,7 @@ Twelve, under five minutes in all. The list follows the
 | No. | Scene                                       | Seconds |
 |-----|---------------------------------------------|--------:|
 | C1  | M1, the cable car over the valley           |      12 |
-| C2  | M1, Zhen lands and saves a guard            |      12 |
+| C2  | M1, Zhen lands and saves a guard            |      14 |
 | C3  | M1, **the first defeat**                    |      28 |
 | C4  | M18, the night the master died              |      30 |
 | C5  | M19, Zhen kills Shing, on every screen      |      18 |
