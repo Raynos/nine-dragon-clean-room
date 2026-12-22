@@ -209,6 +209,9 @@ export class Solver {
     return h;
   }
 
+  /** where the palm of a placed hand is */
+  palm(p: Pose, s: Side, out: Vector3): Vector3 { const h = p.hand(s); return out.copy(this.gripAt[s]).applyQuaternion(h.rot).add(h.pos); }
+
   /** Place a grip socket in a world-directed pose, compensating for each actor's hand length. */
   touch(p: Pose, s: Side, pos: Vector3, fingers: Vector3, back: Vector3, weight: number, pinch = false) {
     const h = p.hand(s);

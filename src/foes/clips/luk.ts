@@ -8,15 +8,17 @@ import { inChest as keys, type At, type P3 } from './key';
 const DEG = 180 / Math.PI;
 
 // ---- across his neck, a can at each end
-const ACROSS: Pick<At, 'hand' | 'to'> = { hand: [-0.35, 0.2, -0.07], to: [1, 0, 0] };
-const yoke = (t: number, trunk: At['trunk'], hips: P3 = [0, 0.05, 0], tilt = 0): At => ({ t, hand: [ACROSS.hand[0], ACROSS.hand[1] - tilt * 0.35, ACROSS.hand[2]], to: [1, tilt, 0], trunk, hips });
+/** both hands hang over it from below, the elbows under them, both thumbs to his neck */
+const NAPE = { round: 'in', both: 0.84, elbows: [0.5, -1, 0] } as const;
+/** (the further he bends the further back it lies, or it would be in his neck) */
+const yoke = (t: number, trunk: At['trunk'], hips: P3 = [0, 0.05, 0], tilt = 0): At => ({ t, hand: [-0.44, 0.32 - tilt * 0.42, -0.1 - Math.max(0, trunk[2] - 14) * 0.003], to: [1, tilt, 0], trunk, hips });
 // ---- on one shoulder, `m` 1 his left: the can before him, low, his hands on the short end
 const over = (m: 1 | -1, t: number, trunk: At['trunk'], hips: P3 = [0, 0.05, 0], lift = 0): At => ({ t, hand: [m * 0.13, 0.12 + lift, 0.32], to: [m * -0.04, Math.tan((trunk[2] - 3) / DEG) + lift * 2, 1], trunk, hips });
 // ---- in both fists before him, one end at your face
 const held = (t: number, trunk: At['trunk'], hips: P3 = [0, 0.08, 0], up = 0): At => ({ t, hand: [-0.16, -0.12 + up, 0.24], to: [0.42, 0.42 - up, 0.8], trunk, hips });
 
 const hammer = (m: 1 | -1): Blow => ({
-  both: m > 0 ? -0.17 : 0.24,
+  round: true, both: m > 0 ? -0.17 : 0.24,
   keys: keys([
     over(m, 0, [m * -6, m * -4, 14, 0]),
     { t: 0.22, hand: [m * 0.12, 0.2, 0.32], to: [m * -0.05, 0.25, 1], trunk: [m * 6, m * 8, 8, 0], hips: [-0.04, 0.05, 0] },
@@ -32,7 +34,7 @@ const hammer = (m: 1 | -1): Blow => ({
 });
 /** the light end, low: it goes out to that side and comes round behind your knee */
 const hook = (m: 1 | -1): Blow => ({
-  both: m > 0 ? -0.18 : 0.2,
+  round: true, both: m > 0 ? -0.18 : 0.2,
   keys: keys([
     over(m, 0, [m * -6, m * -4, 14, 0]),
     { t: 0.22, hand: [m * 0.08, 0, 0.32], to: [m * -0.35, 0.1, 1], trunk: [m * 4, m * 6, 16, 0], hips: [-0.02, 0.09, 0] },
@@ -51,32 +53,32 @@ const ROUND: Blow['steps'] = [{ foot: 'R', from: 0.8, to: 1.02, at: [-0.2, 0.06,
 
 export const LUK_CLIPS = {
   /** he walks in time with it: the cans pull one shoulder down and then the other */
-  luk_cans: { both: 0.66, keys: keys([yoke(0, [0, 0, 13, 0]), yoke(0.75, [4, 4, 15, 2], [0, 0.065, 0.02], 0.03), yoke(1.5, [0, 0, 12, 0], [0, 0.045, 0]), yoke(2.25, [-4, -4, 15, -2], [0, 0.065, -0.02], -0.03), yoke(3, [0, 0, 13, 0])]), steps: [], loop: 3.2 },
+  luk_cans: { ...NAPE, keys: keys([yoke(0, [0, 0, 13, 0]), yoke(0.75, [4, 4, 15, 2], [0, 0.065, 0.02], 0.03), yoke(1.5, [0, 0, 12, 0], [0, 0.045, 0]), yoke(2.25, [-4, -4, 15, -2], [0, 0.065, -0.02], -0.03), yoke(3, [0, 0, 13, 0])]), steps: [], loop: 3.2 },
   /** both cans out, once round: he winds himself up against them, and then goes after them */
   luk_round: {
-    both: 0.66,
+    ...NAPE,
     keys: keys([yoke(0, [0, 0, 13, 0]), yoke(0.2, [-6, -6, 14, 0]), yoke(0.42, [-14, -16, 18, -2], [-0.03, 0.07, -0.02], -0.04), yoke(0.62, [-14, -16, 10, -1], [-0.03, 0.04, -0.02]), yoke(0.8, [-22, -26, 16, -3], [-0.05, 0.08, -0.03], -0.07),
       yoke(1, [14, 12, 16, 3], [0.06, 0.1, 0.02], 0.08), yoke(1.5, [24, 24, 9, 4], [0.03, 0.08, 0.03], 0.1), yoke(2.2, [16, 14, 14, 2], [0.02, 0.09, 0.02], 0.04), yoke(3, [0, 0, 22, 0], [0, 0.1, 0])]),
     steps: ROUND,
   },
   /** out of breath under it */
-  luk_cans_spent: { both: 0.66, keys: keys([yoke(0, [0, 0, 34, 1], [-0.03, 0.15, 0.01], 0.05), yoke(0.8, [2, 2, 29, 0], [-0.02, 0.12, 0], 0.03), yoke(1.5, [-1, -1, 35, -1], [-0.03, 0.15, -0.01], -0.04), yoke(2.3, [0, 0, 29, 0], [-0.02, 0.12, 0], -0.02), yoke(3, [0, 0, 34, 1], [-0.03, 0.15, 0.01], 0.05)]), steps: [], loop: 2.2 },
-  luk_can_l: { both: -0.17, keys: keys([over(1, 0, [-6, -4, 13, 2]), over(1, 1.5, [-8, -6, 15, 3], [0, 0.065, 0.01], -0.015), over(1, 3, [-6, -4, 13, 2])]), steps: [], loop: 2.8 },
-  luk_can_r: { both: 0.24, keys: keys([over(-1, 0, [6, 4, 13, -2]), over(-1, 1.5, [8, 6, 15, -3], [0, 0.065, -0.01], -0.015), over(-1, 3, [6, 4, 13, -2])]), steps: [], loop: 2.8 },
-  luk_can_spent_l: { both: -0.17, keys: keys([over(1, 0, [-6, -6, 36, 3], [-0.03, 0.16, 0]), over(1, 1.5, [-4, -4, 30, 2], [-0.02, 0.13, 0]), over(1, 3, [-6, -6, 36, 3], [-0.03, 0.16, 0])]), steps: [], loop: 1.5 },
-  luk_can_spent_r: { both: 0.24, keys: keys([over(-1, 0, [6, 6, 36, -3], [-0.03, 0.16, 0]), over(-1, 1.5, [4, 4, 30, -2], [-0.02, 0.13, 0]), over(-1, 3, [6, 6, 36, -3], [-0.03, 0.16, 0])]), steps: [], loop: 1.5 },
+  luk_cans_spent: { ...NAPE, keys: keys([yoke(0, [0, 0, 34, 1], [-0.03, 0.15, 0.01], 0.05), yoke(0.8, [2, 2, 29, 0], [-0.02, 0.12, 0], 0.03), yoke(1.5, [-1, -1, 35, -1], [-0.03, 0.15, -0.01], -0.04), yoke(2.3, [0, 0, 29, 0], [-0.02, 0.12, 0], -0.02), yoke(3, [0, 0, 34, 1], [-0.03, 0.15, 0.01], 0.05)]), steps: [], loop: 2.2 },
+  luk_can_l: { round: true, both: -0.17, keys: keys([over(1, 0, [-6, -4, 13, 2]), over(1, 1.5, [-8, -6, 15, 3], [0, 0.065, 0.01], -0.015), over(1, 3, [-6, -4, 13, 2])]), steps: [], loop: 2.8 },
+  luk_can_r: { round: true, both: 0.24, keys: keys([over(-1, 0, [6, 4, 13, -2]), over(-1, 1.5, [8, 6, 15, -3], [0, 0.065, -0.01], -0.015), over(-1, 3, [6, 4, 13, -2])]), steps: [], loop: 2.8 },
+  luk_can_spent_l: { round: true, both: -0.17, keys: keys([over(1, 0, [-6, -6, 36, 3], [-0.03, 0.16, 0]), over(1, 1.5, [-4, -4, 30, 2], [-0.02, 0.13, 0]), over(1, 3, [-6, -6, 36, 3], [-0.03, 0.16, 0])]), steps: [], loop: 1.5 },
+  luk_can_spent_r: { round: true, both: 0.24, keys: keys([over(-1, 0, [6, 6, 36, -3], [-0.03, 0.16, 0]), over(-1, 1.5, [4, 4, 30, -2], [-0.02, 0.13, 0]), over(-1, 3, [6, 6, 36, -3], [-0.03, 0.16, 0])]), steps: [], loop: 1.5 },
   luk_hammer_l: hammer(1), luk_hammer_r: hammer(-1), luk_hook_l: hook(1), luk_hook_r: hook(-1),
   /** over his bent head from the right shoulder to the left, and back again (played backwards) */
   luk_shift: {
-    both: 0.24,
+    round: true, both: 0.24,
     keys: keys([over(-1, 0, [6, 4, 14, -2]), { t: 0.8, hand: [-0.1, 0.3, 0.3], to: [0.1, 0, 1], trunk: [4, 4, 16, -2], hips: [0, 0.1, -0.01] }, { t: 1.5, hand: [0, 0.4, 0.28], to: [0, 0.05, 1], trunk: [0, 0, 20, 0], hips: [0, 0.13, 0] }, { t: 2.2, hand: [0.1, 0.3, 0.3], to: [-0.1, 0, 1], trunk: [-4, -4, 16, 2], hips: [0, 0.1, 0.01] }, over(1, 3, [-6, -4, 14, 2])]),
     steps: [],
   },
   /** nothing hangs on it any more: he is up straight, and quick */
-  luk_bare: { both: 0.5, keys: keys([held(0, [-14, -10, 6, 0]), held(1.5, [-16, -12, 8, 1], [0, 0.1, 0.01], -0.02), held(3, [-14, -10, 6, 0])]), steps: [], loop: 1.9 },
-  luk_bare_spent: { both: 0.3, keys: keys([{ t: 0, hand: [-0.06, 0.02, 0.36], to: [0, 1, -0.5], trunk: [-4, -4, 34, 0], hips: [-0.04, 0.15, 0] }, { t: 1.5, hand: [-0.06, 0.02, 0.36], to: [0, 1, -0.46], trunk: [-4, -4, 28, 0], hips: [-0.03, 0.12, 0] }, { t: 3, hand: [-0.06, 0.02, 0.36], to: [0, 1, -0.5], trunk: [-4, -4, 34, 0], hips: [-0.04, 0.15, 0] }]), steps: [], loop: 1.3 },
+  luk_bare: { round: true, both: 0.5, keys: keys([held(0, [-14, -10, 6, 0]), held(1.5, [-16, -12, 8, 1], [0, 0.1, 0.01], -0.02), held(3, [-14, -10, 6, 0])]), steps: [], loop: 1.9 },
+  luk_bare_spent: { round: true, both: 0.3, keys: keys([{ t: 0, hand: [-0.06, 0.02, 0.36], to: [0, 1, -0.5], trunk: [-4, -4, 34, 0], hips: [-0.04, 0.15, 0] }, { t: 1.5, hand: [-0.06, 0.02, 0.36], to: [0, 1, -0.46], trunk: [-4, -4, 28, 0], hips: [-0.03, 0.12, 0] }, { t: 3, hand: [-0.06, 0.02, 0.36], to: [0, 1, -0.5], trunk: [-4, -4, 34, 0], hips: [-0.04, 0.15, 0] }]), steps: [], loop: 1.3 },
   luk_cut: {
-    both: 0.5,
+    round: true, both: 0.5,
     keys: keys([held(0, [-14, -10, 6, 0]),
       { t: 0.22, hand: [-0.26, -0.02, 0.18], to: [0.1, 0.5, 0.85], trunk: [-20, -18, 6, 0], hips: [-0.04, 0.1, 0] },
       { t: 0.45, hand: [-0.32, 0.02, 0.06], to: [-0.3, 0.45, -0.1], trunk: [-32, -32, 4, -2], hips: [-0.1, 0.12, -0.03] },
@@ -90,18 +92,18 @@ export const LUK_CLIPS = {
   },
   /** you are at his chest: up it goes over his head, down across his neck, and round with both its ends */
   luk_yoke: {
-    both: 0.66,
+    ...NAPE,
     keys: keys([
-      { t: 0, hand: [-0.3, -0.12, 0.24], to: [1, 0.1, 0.1], trunk: [-6, -6, 6, 0], hips: [0, 0.08, 0] }, { t: 0.22, hand: [-0.34, 0.22, 0.26], to: [1, 0, 0], trunk: [-6, -6, 0, 0], hips: [-0.02, 0.05, 0] }, { t: 0.42, hand: [-0.35, 0.38, 0.06], to: [1, 0, 0], trunk: [-10, -12, 2, 0], hips: [-0.02, 0.05, 0] },
+      held(0, [-14, -10, 6, 0]), { t: 0.12, hand: [-0.3, 0.04, 0.32], to: [1, 0.25, 0.4], trunk: [-9, -8, 4, 0], hips: [-0.01, 0.07, 0] }, { t: 0.22, hand: [-0.42, 0.3, 0.3], to: [1, 0, 0], trunk: [-6, -6, 0, 0], hips: [-0.02, 0.05, 0] }, { t: 0.42, hand: [-0.42, 0.52, 0.06], to: [1, 0, 0], trunk: [-10, -12, 2, 0], hips: [-0.02, 0.05, 0] },
       yoke(0.62, [-14, -16, 10, 0], [-0.02, 0.06, 0]), yoke(0.8, [-22, -26, 16, -2], [-0.03, 0.1, -0.02]), yoke(1, [16, 14, 18, 2], [0.05, 0.12, 0.02]), yoke(1.5, [24, 24, 12, 3], [0.03, 0.1, 0.02]), yoke(2.2, [14, 12, 20, 0], [0, 0.12, 0]), yoke(3, [0, 0, 28, 0], [-0.02, 0.14, 0])]),
     steps: ROUND,
   },
   /** after the Yoke it still lies there, and so nearly does he */
-  luk_yoke_spent: { both: 0.66, keys: keys([yoke(0, [0, 0, 38, 2], [-0.04, 0.18, 0.02]), yoke(1.5, [2, 2, 31, -1], [-0.02, 0.14, -0.01]), yoke(3, [0, 0, 38, 2], [-0.04, 0.18, 0.02])]), steps: [], loop: 1.6 },
+  luk_yoke_spent: { ...NAPE, keys: keys([yoke(0, [0, 0, 38, 2], [-0.04, 0.18, 0.02]), yoke(1.5, [2, 2, 31, -1], [-0.02, 0.14, -0.01]), yoke(3, [0, 0, 38, 2], [-0.04, 0.18, 0.02])]), steps: [], loop: 1.6 },
 } as const satisfies Record<string, Blow>;
 
 /** how far the middle of the pole is along his grip from the right hand (m, on a man of 1.75 m) */
-export const MIDDLE = { across: 0.35, shoulder: -0.15, held: 0.3 } as const;
+export const MIDDLE = { across: 0.42, shoulder: -0.15, held: 0.3 } as const;
 /** how far he has turned round on the spot by then (radians, to his left): against it first, and then all the way */
 export function turned(clip: string, u: number): number {
   if (clip !== 'luk_round' && clip !== 'luk_yoke') return 0;

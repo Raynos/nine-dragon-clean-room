@@ -42,7 +42,7 @@ export const LONG = {
   },
   /** too near to shoot: the butt comes round from his right, elbow high, with the whole weight of the pipe */
   toll_club: {
-    both: 0.4,
+    wrist: true, both: 0.4,
     keys: [
       key(0, ...HIP),
       key(0.22, [-70, -20, 0.32], [40, 20], 60, [-28, -26, 4, 0], [-0.08, 0.08, -0.02], [0, 0, 0.3]),
@@ -75,7 +75,7 @@ export const LONG = {
   },
   /** the drilled one: butt back past his ear, then straight into your face off the back foot, short as a door bolt */
   rifle_butt: {
-    both: 0.34,
+    wrist: true, both: 0.34,
     keys: [
       key(0, ...PORT),
       key(0.22, [-62, 4, 0.32], [30, 40], 90, [-28, -24, 4, 0], [-0.06, 0.1, -0.01], [0, 0, 0.3]),

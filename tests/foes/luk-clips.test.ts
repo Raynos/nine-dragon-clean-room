@@ -10,8 +10,8 @@ import { M } from '../../src/metrics';
 import { FoeBody } from '../../src/yard/bodies';
 
 type Id = keyof typeof BLOWS;
-/** one blow of his from standing: at each tick how far into the warning, the height of his hips, his left hand's way from the pole, the lower end of the pole (2.4 m) */
-function plays(id: Id, side: 1 | -1): { u: number; hips: number; off: number; low: number }[] {
+/** one blow of his from standing: at each tick how far into the warning, the height of his hips, his left palm's way from the pole, how far the worse wrist is folded (degrees), the lower end of the pole (2.4 m) */
+function plays(id: Id, side: 1 | -1): { u: number; hips: number; off: number; bent: number; low: number }[] {
   const a = BLOWS[id], part = id === 'cans' ? 1 : id === 'hammer' || id === 'hook' ? 2 : 3, look = { stance: part === 1 ? 'cans' : part === 2 ? 'can' : 'bare', k: 0, side }, zero = () => ({ x: 0, y: 0, z: 0 });
   const foe = { kind: { id: 'luk' }, id: 0, pos: zero(), vel: zero(), facing: 0, grounded: true, st: 'fight', stT: 0, awake: true, struck: null, act: null as unknown, wade: 1, rank: 'elite', hurtAt: -9, line: null, mind: { look, part, shift: 0 }, fight: { time: 0, fighter: { act: null }, hero: { pos: { x: 0, y: 0, z: 2.2 } } } };
   const mid = MIDDLE[part === 1 || id === 'yoke' ? 'across' : part === 2 ? 'shoulder' : 'held'], b = new FoeBody(foe as unknown as Foe, 'npc', GANG.red_pole[0]), { rig, group, sockets, bones } = b.body, at = (n: string) => new Vector3().setFromMatrixPosition(bones[rig.id[n]].matrixWorld), out: ReturnType<typeof plays> = [];
@@ -19,8 +19,9 @@ function plays(id: Id, side: 1 | -1): { u: number; hips: number; off: number; lo
     const t = i * M.tick; foe.fight.time = t;
     if (i >= 0) { foe.act = { a, t: t - a.wind, tell: { t0: 0, strikeAt: a.wind, struck: t >= a.wind } }; foe.st = 'attack'; look.k = t < a.wind ? dip(t / a.wind) : 1; }
     b.draw(M.tick, foe.fight.hero.pos, ''); group.updateMatrixWorld(true); if (i < 0) continue;
-    const grip = new Vector3().setFromMatrixPosition(sockets.gripR.matrixWorld), dir = new Vector3(0, 1, 0).transformDirection(sockets.gripR.matrixWorld), h = at('handL').sub(grip), along = h.dot(dir);
-    out.push({ u: t / a.wind, hips: at('hips').y, off: h.addScaledVector(dir, -along).length(), low: Math.min(...[-1.2, 1.2].map((k) => grip.y + dir.y * (mid * b.body.body.s + k))) });
+    const grip = new Vector3().setFromMatrixPosition(sockets.gripR.matrixWorld), dir = new Vector3(0, 1, 0).transformDirection(sockets.gripR.matrixWorld), h = new Vector3().setFromMatrixPosition(sockets.gripL.matrixWorld).sub(grip), along = h.dot(dir);
+    const bent = Math.max(...(['L', 'R'] as const).map((s) => new Vector3().setFromMatrixPosition(bones[rig.finger(s, 2, 0)].matrixWorld).sub(at('hand' + s)).angleTo(at('hand' + s).sub(at('fore' + s))) * 180 / Math.PI));
+    out.push({ u: t / a.wind, hips: at('hips').y, off: h.addScaledVector(dir, -along).length(), bent, low: Math.min(...[-1.2, 1.2].map((k) => grip.y + dir.y * (mid * b.body.body.s + k))) });
   }
   return out;
 }
@@ -30,7 +31,8 @@ it.each([['cans', 1], ['hammer', 1], ['hammer', -1], ['hook', 1], ['hook', -1], 
   const all = plays(id, side), at = (u: number) => all.find((x) => x.u >= u)!, { first, up } = LUK.dips;
   // (at his deepest he is a hand and a half lower than between the two dips and than before them)
   expect(at(up).hips - at(first).hips).toBeGreaterThan(0.13); expect(at(0.1).hips - at(first).hips).toBeGreaterThan(0.1); expect(at(up).hips - at(0.99).hips).toBeGreaterThan(0.13);
-  expect(Math.max(...all.filter((x) => x.u > 0.2).map((x) => x.off))).toBeLessThan(0.3);
+  // (it was 8 cm beside it once, and his wrists folded back on his arms, and nothing here said so)
+  expect(Math.max(...all.filter((x) => x.u > 0.25).map((x) => x.off))).toBeLessThan(0.1); expect(Math.max(...all.filter((x) => x.u > 0.1).map((x) => x.bent))).toBeLessThan(105);
   expect(Math.min(...all.map((x) => x.low))).toBeGreaterThan(-0.05);
 });
 it('one turn is one turn, against it first', () => {

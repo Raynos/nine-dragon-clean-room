@@ -29,7 +29,7 @@ export interface BlowKey {
 }
 /** One foot goes from the floor to a new place: between these two phases, to there from the body [left, forward, turned out], or home, to where it stands when nothing is going on. */
 export interface Step { foot: 'L' | 'R'; from: number; to: number; at: readonly [number, number, number] | 'home'; lift?: number; /** its toe stays on the floor: drawn after him */ drag?: boolean; /** not taken at all by a foot that stands this near there already (m) */ near?: number }
-export interface Blow { keys: readonly BlowKey[]; steps: readonly Step[]; /** the left hand: two fingers out as a sword's twin, or a fist, or open */ free?: 'sword' | 'fist' | 'open'; /** where the elbows point, the right one (out to its side, up, forward); left out: down and behind */ elbows?: readonly [number, number, number]; /** nothing in his right hand either: it hangs open, and `blade` says nothing */ empty?: boolean; /** both hands on it: the left one so far along from the right (m; less than 0 is behind it), and `off` says nothing */ both?: number; /** no blow but a way to stand: it goes round in so many seconds, its last key its first */ loop?: number }
+export interface Blow { keys: readonly BlowKey[]; steps: readonly Step[]; /** the left hand: two fingers out as a sword's twin, or a fist, or open */ free?: 'sword' | 'fist' | 'open'; /** with `both`: what he holds is round and has no edge, so either hand turns about it as its forearm comes; 'in': with both thumbs towards his neck */ round?: true | 'in'; /** with `both`: drawn to the line through his right wrist, 8 cm beside the shaft (the two blows with a gun's butt, whose left wrist turns over on the true one) */ wrist?: boolean; /** where the elbows point, the right one (out to its side, up, forward); left out: down and behind */ elbows?: readonly [number, number, number]; /** nothing in his right hand either: it hangs open, and `blade` says nothing */ empty?: boolean; /** both hands on it: the left one so far along from the right (m; less than 0 is behind it), and `off` says nothing */ both?: number; /** no blow but a way to stand: it goes round in so many seconds, its last key its first */ loop?: number }
 
 const key = (t: number, hand: BlowKey['hand'], blade: BlowKey['blade'], roll: number, trunk: BlowKey['trunk'], hips: BlowKey['hips'], off: BlowKey['off']): BlowKey => ({ t, hand, blade, roll, trunk, hips, off });
 
@@ -200,12 +200,12 @@ function along(both: number, S: Solver): number {
   return Math.max(0.12 * s, left < 0 ? Math.min(want, -x) : Math.min(want, Math.sqrt(left) - x));
 }
 /** Which way the knuckles of his left hand point on a shaft along `dir`: on from his forearm, across the shaft, so that the wrist stays straight and the fingers close round it. */
-function knuckles(at: Vector3, dir: Vector3, pole: Vector3, S: Solver, out: Vector3): Vector3 {
-  const { wp, rig, upper, fore } = S, a = wp[rig.id.armL], d = _reach.subVectors(at, a).length() || 1e-3, to = _reach.divideScalar(d);
+function knuckles(at: Vector3, dir: Vector3, pole: Vector3, S: Solver, out: Vector3, right = false): Vector3 {
+  const { wp, rig, upper, fore } = S, a = wp[right ? rig.id.armR : rig.id.armL], d = _reach.subVectors(at, a).length() || 1e-3, to = _reach.divideScalar(d);
   const x = Math.min(d, (upper * upper - fore * fore + d * d) / (2 * d)), off = Math.sqrt(Math.max(0, upper * upper - x * x));
   // (from the elbow to the hand. Where the arm runs along the shaft there is no across: then to his right and up, as a hand comes under a spear)
   out.copy(pole).addScaledVector(to, -pole.dot(to)).normalize().multiplyScalar(-off).addScaledVector(to, d - x).divideScalar(fore);
-  out.add(S.dirFromChest(_side.set(-0.4, 0.15, 0)));
+  out.add(S.dirFromChest(_side.set(right ? 0.4 : -0.4, 0.15, 0)));
   return out.addScaledVector(dir, -out.dot(dir)).normalize();
 }
 /** What goes on in a stance while he stands or walks in it, on top of the clip: degrees and metres as in a key. `hand`, `blade`: added to its azimuth, elevation (and reach) */
@@ -238,8 +238,13 @@ export function poseBlow(b: Blow, u: number, p: Pose, S: Solver, walks = false, 
   p.handL.rotW = 0; p.handL.spread = 0; p.handL.pinch = 0;
   const f = FREE[b.free ?? 'open'];
   if (b.both !== undefined) {
-    _at.addScaledVector(_dir, along(b.both, S)); p.handL.pole.copy(S.dirFromChest(_pole.set(0.65, -0.6, -0.3)));
-    S.hold(p, 'L', _at, _dir, knuckles(_at, _dir, p.handL.pole, S, _edge)); p.handL.curl = 1; p.handL.thumb = 0.9;
+    // (the shaft runs through his right palm, and not through the wrist that was put there)
+    if (!b.wrist) S.palm(p, 'R', _at);
+    if (b.round) S.hold(p, 'R', _at, _dir, knuckles(_at, _dir, p.handR.pole, S, _edge, true));
+    _at.addScaledVector(_dir, along(b.both, S)); if (!b.elbows) p.handL.pole.copy(S.dirFromChest(_pole.set(0.65, -0.6, -0.3)));
+    if (b.round) S.hold(p, 'L', _at, b.round === 'in' ? _dir.negate() : _dir, knuckles(_at, _dir, p.handL.pole, S, _edge));
+    else S.hold(p, 'L', _at, _dir, knuckles(_at, _dir, p.handL.pole, S, _edge));
+    p.handL.curl = 1; p.handL.thumb = 0.9;
     for (let i = 0; i < 4; i++) p.handL.shape[i] = 0;
     return;
   }
