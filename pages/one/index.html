@@ -15,12 +15,12 @@
     try { had = Number(sessionStorage.getItem(KEY)) || 0; } catch { had = 9; }
     window.fetch = async (what, how) => {
       for (const ms of [400, 1200, 3000]) {
-        try { const r = await get(what, how); if (r.status < 500 || (how?.method ?? what?.method ?? 'GET') !== 'GET') return r; } catch (e) { if (how?.signal?.aborted || e?.name === 'AbortError' || (how?.method ?? what?.method ?? 'GET') !== 'GET') throw e; }
+        try { const r = await get(what, how); /* (a new version went out while he plays, and took it away) */ if (r.status === 404 && /\/assets\//.test(r.url)) window.fileGone = r.url; if (r.status < 500 || (how?.method ?? what?.method ?? 'GET') !== 'GET') return r; } catch (e) { if (how?.signal?.aborted || e?.name === 'AbortError' || (how?.method ?? what?.method ?? 'GET') !== 'GET') throw e; }
         await rest(ms);
       }
       return get(what, how);
     };
-    const comes = async (at) => { for (const ms of [500, 1500, 3000]) { await rest(ms); try { if ((await get(at, { cache: 'reload' })).ok) return; } catch { /* once more */ } } };
+    const comes = async (at) => { for (const ms of [500, 1500, 3000]) { await rest(ms); try { const r = await get(at, { cache: 'reload' }); if (r.ok || r.status === 404) return; /* (gone for good: the page as it is now names others) */ } catch { /* once more */ } } };
     // (in the middle of a mission too: its save is at this beat)
     window.openAgain = (reason) => {
       if (reason) why = reason; const at = /https?:\/\/\S+/.exec(reason ?? '')?.[0]; if (at) missing.add(at); if (on) return true; on = true;
@@ -30,7 +30,7 @@
     };
     addEventListener('error', (e) => { const t = e.target, at = t?.src || t?.href; if (root.dataset.shown !== 'yes' && at && (t.tagName === 'SCRIPT' || t.tagName === 'LINK')) window.openAgain(`This file did not come: ${at}`); }, true);
     const bell = setInterval(() => {
-      if (root.dataset.shown === 'yes') { clearInterval(bell); try { sessionStorage.removeItem(KEY); } catch { /* none */ } return; }
+      if (root.dataset.shown === 'yes') { clearInterval(bell); /* (not at once: a part that never comes would open the page for ever) */ setTimeout(() => { if (!on) try { sessionStorage.removeItem(KEY); } catch { /* none */ } }, 60000); return; }
       if (document.hidden || on || root.dataset.step === 'waits') return;
       const is = `${performance.getEntriesByType('resource').length} ${root.dataset.step ?? ''}`; if (is !== was) { was = is; idle = 0; } else if (++idle >= 20) { clearInterval(bell); window.openAgain(''); }
     }, 1000);
@@ -45,6 +45,12 @@
 <!-- (the first picture of the mission and its name, there at once: the page fades from it into the same picture, moving. The pictures are in page.css) -->
 <div id="first" data-m="1"><h1>One Hand</h1></div>
 <script>
+  // The title, or on the way from one place to the next: then the last picture of the place he left goes over into the first of this one (title.ts)
+  (() => {
+    let on, last, again; try { on = sessionStorage.getItem('nine-dragon on'); last = sessionStorage.getItem('nine-dragon last'); again = Number(sessionStorage.getItem('one.again')) > 0; for (const k of ['on', 'last']) sessionStorage.removeItem(`nine-dragon ${k}`); } catch { /* then the title */ }
+    if (!on && !again && [...new URLSearchParams(location.search).keys()].every((k) => k === 'mute')) document.body.classList.add('titled');
+    if (last) { const at = document.createElement('div'); at.id = 'last'; at.style.backgroundImage = `url(${last})`; at.addEventListener('animationend', () => at.remove()); document.body.append(at); }
+  })();
   (() => {
     let kept; try { kept = localStorage.getItem('test-one.mission')?.slice(1); } catch { /* then the first */ }
     let city; try { city = localStorage.getItem('test-one.stay'); } catch { /* then a mission */ }
@@ -54,7 +60,7 @@
   })();
 </script>
 <p id="wait" role="status">Loading</p>
-<div id="end"><button type="button" id="again">Play again</button> <button type="button" id="stay">Enter the city</button> <button type="button" id="next" hidden>Next mission</button></div>
+<div id="end"><button type="button" id="stay">Enter the city</button> <button type="button" id="next" hidden>Next mission</button> <button type="button" id="again">Play again</button></div>
 <p id="credits">Voices: built with Fish Audio, machine-made.</p>
 <script type="module" src="./page.ts"></script>
 </body>

@@ -40,9 +40,10 @@ import { alone } from './alone';
 import { after, FINISHED, HOME, missionOf, PLACES, SEEN } from './missions';
 import { OneGame } from './game';
 import { More } from './more';
-import { ANEW, arrived, Pause, paused, wipe, STAY } from './pause';
+import { ANEW, arrived, FROM, Pause, paused, wipe, STAY } from './pause';
 import { verdict } from './rules';
 import { Screen } from './stage';
+import { choose, goes, still, titled } from './title';
 import type { Cue, Drift, Free, Game, PlayedGame, Playing } from './types';
 
 const q = new URLSearchParams(location.search), $ = (id: string): HTMLElement => document.getElementById(id)!, canvas = $('gl') as HTMLCanvasElement, wait = $('wait'), black = $('black');
@@ -62,11 +63,13 @@ async function boot(): Promise<void> {
   if (coarse) { step('waits'); await warned(); } step('begins');
   document.body.classList.add('loading');
   const shelf = await apart('one'), ask = shelf?.getItem(ANEW); if (ask) { shelf!.removeItem(ANEW); if (ask === 'all') wipe(shelf); }
+  // (the title stands over the first picture while the place he was in last loads behind it. Does he want the other one, the page opens there)
+  const inCity = !!shelf?.getItem(STAY), kept = shelf?.getItem('mission'), chosen = titled() ? choose({ shelf, mission: kept ?? 'm1', been: !!kept }).then((to) => { const here = (to === 'city') === inCity; if (!here) { if (to === 'city') shelf?.setItem(STAY, HOME); else shelf?.removeItem(STAY); goes(null); location.reload(); } return here ? to : null; }) : null;
   const city = new City(shelf), visit = new Visit(city, shelf), keeper = new Keeper(visit), input = new Input(canvas), drift: Drift = { gone: 0, speed: 2.5, to: 2.5 };
   // (both at once: the one waits for the graphics chip and the surfaces, the other for its files)
   // (the city: `?city`, or he was in it last. Its place comes with the mission that is played there: missions.ts, PLACES)
   const bare = !ask && !q.has('at') && !q.has('new') && !q.has('m'), stay = q.has('city') ? q.get('city') || (shelf?.getItem(STAY) ?? HOME) : bare ? shelf?.getItem(STAY) ?? null : null, where = stay !== null ? PLACES[stay] ?? PLACES[HOME] : null; if (where) shelf?.setItem(STAY, stay! in PLACES ? stay! : HOME);
-  const [screen, mission] = await Promise.all([Screen.open(canvas, q), missionOf(where ? where.mission : q.has('m') ? `m${Number(q.get('m'))}` : q.has('at') || q.has('new') ? 'm1' : shelf?.getItem('mission') ?? 'm1')]), next = after(mission.id); /* (the address without ?m= goes on with it, so not with one that is only being tried) */ if (!where) { arrived(shelf, mission.id); shelf?.removeItem(STAY); }
+  const [screen, mission] = await Promise.all([Screen.open(canvas, q), missionOf(where ? where.mission : q.has('m') ? `m${Number(q.get('m'))}` : q.has('at') || q.has('new') ? 'm1' : shelf?.getItem('mission') ?? 'm1')]), next = after(mission.id); /* (the address without ?m= goes on with it, so not with one that is only being tried) */ if (!where) { if (!chosen) { arrived(shelf, mission.id); shelf?.removeItem(STAY); } else void chosen.then((to) => { if (to === 'story') arrived(shelf, mission.id); }); }
   step('screen'); if (!FINISHED.includes(mission.id)) document.body.append(Object.assign(document.createElement('p'), { id: 'rough', textContent: 'Rough version. Not finished.' }));
   const audio = new AudioEngine(coarse ? 'phone' : 'desktop'), silent = wantsSilence(q, navigator.webdriver), ctx = silent ? null : new AudioContext(), voices = ctx && new Voices(ctx, takesOf); if (silent) audio.setMuted(true); else { listenToPage(audio, document, window); for (const e of ['pointerdown', 'keydown'] as const) addEventListener(e, () => { if (!pause.on) void ctx!.resume(); }); }
   if (q.has('new') || q.has('at') || ask) for (const k of ['heard', 'shown']) shelf?.removeItem(k);
@@ -131,8 +134,9 @@ async function boot(): Promise<void> {
   /** black, and nothing goes on, until a place's first pictures are whole: its shaders are made beside the drawing, and what is not ready is missing from the picture */
   const cover = (): void => {
     veiled = true; dark(true); const ahead = warm; warm = null; const whole = async (): Promise<void> => { await ahead; await screen.shaders.all(() => screen.pictures); (game as OneGame | null)?.view?.anew(); const n = screen.pictures; while (screen.pictures < n + 3) await new Promise((r) => setTimeout(r, 8)); };
-    void Promise.race([whole(), new Promise((r) => setTimeout(r, 15000))]).then(() => {
-      veiled = false; /* (tools/open-pages.mjs counts until here) */ document.documentElement.dataset.shown = 'yes'; document.body.classList.remove('loading'); wait.textContent = ''; if (!behind) dark(false);
+    void Promise.race([whole(), new Promise((r) => setTimeout(r, 15000))]).then(async () => {
+      /* (tools/open-pages.mjs counts until here) */ document.documentElement.dataset.shown = 'yes'; if (chosen) { wait.textContent = ''; input.blocked = true; if (!await chosen) return; input.blocked = false; }
+      veiled = false; document.body.classList.remove('loading'); wait.textContent = ''; if (!behind) dark(false);
       // (straight from the still into the picture, with no black in between)
       const first = document.getElementById('first'); if (first && !first.classList.contains('gone')) { if (!behind) { black.style.transition = 'none'; void black.offsetWidth; black.style.transition = ''; } first.classList.add('gone'); setTimeout(() => first.remove(), 900); }
     });
@@ -144,15 +148,15 @@ async function boot(): Promise<void> {
     if (e.type === 'lost') dark(true);
     if (e.type === 'again') { const scene = mission.retry?.[e.id]; if (scene) words.again(scene); }
     if (e.type === 'after') goal.flash(e.text);
-    if (e.type === 'over') { playing = null; haul.settles(); tells(); if (!game) void open(mission.beats.at(-1)!.place).then((g) => { if (mission.ends) g.put(mission.ends); game = g; dark(false); }); wait.textContent = ''; document.body.classList.remove('loading'); words.street(mission.after ?? null); document.body.classList.add('over'); pause.ends(); (next ? $('next') : $('again')).focus({ preventScroll: true }); }
+    if (e.type === 'over') { playing = null; haul.settles(); tells(); if (!game) void open(mission.beats.at(-1)!.place).then((g) => { if (mission.ends) g.put(mission.ends); game = g; dark(false); }); wait.textContent = ''; document.body.classList.remove('loading'); words.street(mission.after ?? null); document.body.classList.add('over'); pause.ends(); $('stay').focus({ preventScroll: true }); }
     if (e.type === 'broken' && anew(e.error)) return;
     if (e.type === 'broken') { step('waits'); document.getElementById('first')?.remove(); console.error(e.id, e.error); wait.textContent = `This part of the mission does not start (${e.id}): ${e.error.message}`; }
   });
   /** opens the page again without its address's questions: at that mission, from its first beat when `anew` says so */
   const to = (id: string, anew: string | null): void => { keeper.now(); shelf?.setItem('mission', id); shelf?.removeItem(STAY); if (anew) shelf?.setItem(ANEW, anew); again(); };
   /** into the city, to that place of it */
-  const enters = (place: string, spot?: string): void => { keeper.now(); if (spot) shelf?.setItem('spot', spot); else shelf?.removeItem('spot'); shelf?.setItem(STAY, place in PLACES ? place : HOME); again(); };
-  const again = (): void => { const at = new URL(location.href); at.search = ''; if (location.search) location.replace(at); else location.reload(); };
+  const enters = (place: string, spot?: string): void => { keeper.now(); if (!where) shelf?.setItem(FROM, mission.id); if (spot) shelf?.setItem('spot', spot); else shelf?.removeItem('spot'); shelf?.setItem(STAY, place in PLACES ? place : HOME); again(); };
+  const again = (): void => { /* (the picture he leaves stands there until the next one is drawn) */ if (game && !veiled) { game.draw(0, clock.between, playing); goes(still(canvas)); } else goes(null); const at = new URL(location.href); at.search = ''; if (location.search) location.replace(at); else location.reload(); };
   const pause: Pause = new Pause(input, () => paused({ shelf, here: where ? '' : mission.id, gear: () => gearPage(visit.gear, haul.level), resume: pause.resume, ease: () => visit.ease, setEase: (id) => { visit.ease = id; keeper.now(); }, done: (id) => visit.quests.done(id), go: (id, fresh) => to(id, fresh ? id : null), whole: () => to('m1', 'all'), enters, place: free?.ground.name ?? null }),
     (on) => { /* (he may have put something on) */ if (!on) haul.refits(); if (on) { audio.suspend(); void ctx?.suspend(); } else { audio.resume(); void ctx?.resume(); } });
   // (the end's button has the focus. Enter may still be down from leaving a film: that is not pressing it)

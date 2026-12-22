@@ -16,11 +16,13 @@ export const reached = (shelf: Shelf | null, here: string): string[] => { const 
 /** he is in it now: from here on he may choose it */
 export function arrived(shelf: Shelf | null, id: string): void { if (!SEEN.includes(id)) return; shelf?.setItem('mission', id); if (nth(id) > nth(shelf?.getItem('far') ?? 'm0')) shelf?.setItem('far', id); }
 /** everything the missions keep: his hero, his city, what he heard and was shown, how far he came. The settings stay */
-export function wipe(shelf: Shelf | null): void { forget(shelf, '1'); for (const k of [new CityFile(shelf, '1', []).key, 'mission', 'far', 'stay', 'spot', 'heard', 'shown']) shelf?.removeItem(k); }
+export function wipe(shelf: Shelf | null): void { forget(shelf, '1'); for (const k of [new CityFile(shelf, '1', []).key, 'mission', 'far', 'stay', 'from', 'spot', 'heard', 'shown']) shelf?.removeItem(k); }
 /** what the menu has asked for is done when the page opens again: the page that goes away writes its save once more */
 export const ANEW = 'anew';
 /** the place of the city he is in; nothing: he is in a mission */
 export const STAY = 'stay';
+/** the mission he came into the city from: he stands at its door */
+export const FROM = 'from';
 
 export interface Does { shelf: Shelf | null; here: string; /** what he wears and carries */ gear?: () => Page; resume: (held?: boolean) => void; /** to that mission; `fresh`: from its first beat */ go: (id: string, fresh: boolean) => void; whole: () => void; /** into the city; `place`: where he is in it now */ enters?: (place: string) => void; place?: string | null; /** how hard the fights are. It may change in the middle of one */ ease: () => EaseId; setEase: (id: EaseId) => void; /** he has played it to its end */ done: (id: string) => boolean }
 export const paused = (o: Does): Page => ({

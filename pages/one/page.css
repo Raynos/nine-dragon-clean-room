@@ -22,7 +22,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #07090d; col
 #end { position: fixed; z-index: 32; right: calc(20px + var(--safe-right)); bottom: calc(20px + var(--safe-bottom)); left: calc(20px + var(--safe-left, 0px)); flex-wrap: wrap; justify-content: flex-end; pointer-events: none; display: none; gap: 10px; }
 #end button { pointer-events: auto; }
 #end button { min-height: 44px; padding: 8px 18px; font: inherit; color: inherit; background: #12171ce0; border: 1px solid #6b6455; border-radius: 4px; cursor: pointer; }
-#end #next { border-color: #f0c878; } #end button:hover { background: #1f272e; } #end button:focus-visible { outline: 3px solid #f0c878; outline-offset: 2px; }
+#end #stay { border-color: #f0c878; } #end button:hover { background: #1f272e; } #end button:focus-visible { outline: 3px solid #f0c878; outline-offset: 2px; }
 .over #end { display: flex; }
 .hint-box.pressed-here { pointer-events: auto; touch-action: none; min-height: 52px; min-width: 120px; display: flex; align-items: center; justify-content: center; }
 .hint-box.pressed-here[hidden] { display: none; }
@@ -36,7 +36,10 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #07090d; col
 #phone { position: fixed; inset: 0; z-index: 40; display: grid; place-content: center; justify-items: center; gap: 18px; padding: 24px; text-align: center; text-wrap: balance; font-size: 19px; background: #07090d; }
 #phone p { margin: 0; } #phone button { min-height: 48px; padding: 8px 22px; font: inherit; color: inherit; background: #12171ce0; border: 1px solid #f0c878; border-radius: 4px; }
 /* (at the end the buttons stand at the right: the line keeps to the left of them, or above them) */
-.over #credits { text-align: left; right: 320px; } @media (max-width: 700px) { .over #credits { right: 0; bottom: calc(76px + var(--safe-bottom)); } }
+.over #credits { text-align: left; right: 450px; } @media (max-width: 700px) { .over #credits { right: 0; bottom: calc(130px + var(--safe-bottom)); } }
+/* (title.ts: the title has the game's name and says what loads; and the last picture of the place he left) */
+body.titled #first { background-image: url(./first/m3.webp); } .titled #first h1, .titled #rough, .titled #credits { display: none; }
+#last { position: fixed; inset: 0; z-index: 30; background: #07090d center / cover no-repeat; pointer-events: none; animation: leaves 1.4s .35s ease-in-out both; } @keyframes leaves { to { opacity: 0; } }
 /* (over a mission that has not been played through yet: missions.ts) */
 #rough { position: fixed; z-index: 33; top: calc(6px + var(--safe-top)); left: 50%; translate: -50% 0; margin: 0; padding: 2px 12px 3px; font-size: 13px; white-space: nowrap; color: #f3eee3; background: #000a; border-radius: 3px; pointer-events: none; }
 /* (a small screen has no room for it beside the goal and the talk's buttons: there it stands while the mission loads) */
