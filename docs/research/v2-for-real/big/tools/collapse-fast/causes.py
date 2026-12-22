@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.dont_write_bytecode = Tru
 import numpy as np, fastcore, lines
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import connected_components, dijkstra
-core = fastcore.use(); WHY = core.WHY; BASE = core.Run
+core = fastcore.use(); WHY = core.WHY; BASE = lines.watch(core, core.Run)
 
 
 class Watch(BASE):
@@ -28,10 +28,6 @@ class Watch(BASE):
         c = self.c; self.when = np.full(c.nj, -1); self.how = np.zeros(c.nj, 'u1'); self.rubble = []; self.tips = np.full(c.nb, -1); q = Watch.cure; self.cj = self.cb = None
         if q: ids = [p['id'] for p in c.pieces]; self.cb = np.array([(ids[c.pc[b]], *c.pos[b].round(1)) in q['b'] for b in range(c.nb)]); self.cj = np.array([jkey(c, ids, j) in q['j'] for j in range(c.nj)])
         r = super().go(); Watch.last_run = self; return r
-
-    def limits(self, dyn):
-        if not hasattr(self, 'f0'): self.f0 = self.f.copy()
-        return super().limits(dyn)
 
     def _give(self, rnd, use, why, gov, cu, cw, ti, tl, over, note):
         if self.cb is not None: use = np.where(self.cj, 0, use); cu = np.where(self.cb, 0, cu); over = over & ~self.cb; ti = ti & ~np.isin(self.st, np.unique(self.st[self.cb & self.alive & ti]))
@@ -80,7 +76,7 @@ def group(i): i = i.split('~')[0]; i = re.sub(r'^(bolt|peg|grout|stub|land)\.', 
 
 
 def table(r, q):
-    c = r.c; ids = np.array([p['id'] for p in c.pieces]); pc = c.pc; first = r.first; out = []; at_ = {p['id']: i for i, p in enumerate(c.pieces)}; got = lines.read(core, r, first['Q'], r.f0); why = r.why.astype(str); down = (r.fell >= 0) & ~c.held
+    c = r.c; ids = np.array([p['id'] for p in c.pieces]); pc = c.pc; first = r.first; out = []; at_ = {p['id']: i for i, p in enumerate(c.pieces)}; got = r.lines(); why = r.why.astype(str); down = (r.fell >= 0) & ~c.held
     for s in range(q['lab'].max()+1):
         m = q['lab'] == s; top = np.flatnonzero(m & q['root']); fell = m & down
         if not fell.any(): continue
@@ -137,7 +133,7 @@ def write(path, head, L, gone, of):
     with open(path, 'w') as f:
         w = lambda *a: print(*a, file=f); w(head); w('  '.join(f'{k}: {v[0]} blocks from {v[1]} causes.' for k, v in sorted(T.items(), key=lambda q: -q[1][0]))); w(f"Seams between two buildings: {len(seam)} causes, {sum(s['blocks'] for s in seam)} blocks. Of these between two owners: {len(two)}, {sum(s['blocks'] for s in two)} blocks.")
         if gone is not None: w(f"Since the run before: {len(gone)} gone, {N['better']} better, {N['worse']} worse, {N['same']} the same, {N['new']} new.")
-        w(f"Whole lines (lines.py): {len(over)} causes, {sum(s['blocks'] for s in over)} blocks, have a line over 100% and are real; {len(peak)}, {sum(s['blocks'] for s in peak)} blocks, only a peak in one place: look before you strengthen; {len(L)-len(over)-len(peak)} not judged. A low line does not say that the piece stands.")
+        w(f"Whole lines (lines.py): {len(over)} causes, {sum(s['blocks'] for s in over)} blocks, have a line over 100% and are real; {len(peak)}, {sum(s['blocks'] for s in peak)} blocks, only a peak in one place: look before you strengthen; {len(L)-len(over)-len(peak)} not judged. A low line does not say that the piece stands. Where piers stand by themselves, up to 20% over 100 may be no more than uneven sharing: do not thicken for that.")
         w('\nblocks brought down, itself among them | load over breaking, 100: it holds nothing | since the run before | own or seam | hardest whole line | worst joint or piece | x,y,z | what else comes down with it\n')
         def line(s): was = s.get('was'); w(f"  {s['blocks']:5} | x{s['load']:<6} | {s.get('since', '-') + (f' (x{was['load']}, {was['blocks']} blocks)' if was and s['since'] != 'same' else ''):26} | {'seam' if s['seam'] else 'own ':4} | {lines.say(s['line']):34} | {s['why']} | {','.join(str(int(x)) for x in s['at'])} | {', '.join(f'{a} {n}' for a, n in s['others'] if a != s['building'])}")
         for (o, b), v in sorted(G.items(), key=lambda q: (-T[q[0][0]][0], q[0][0], -sum(s['blocks'] for s in q[1]))): w(f"\n{o}: {b}, {sum(s['blocks'] for s in v)} blocks from {len(v)} causes"); [line(s) for s in v]

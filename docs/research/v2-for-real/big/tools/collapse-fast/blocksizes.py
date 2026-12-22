@@ -51,6 +51,14 @@ def piers(c, f, way=(1, -1)):
 def long_wall(c, f, L=60, x=0):
     """A wall 6 m high with one heavy load on it, 60 MN on a metre."""
     b = ground('long wall'); base(b, L+4); b.add('wall', 'wall', foot=(0, 2, 0), size=(L, 6, .4), group='w', cell=c); b.add('foundation', 'load', foot=(x, 8, 0), size=(1, 1, .4), group='w', cell=BIG, weight=f*60000/.4); return b, 0, None
+def two_feet(c, f):
+    """A wall on two short legs, each on its own pad that only rests on the rock, pushed by the wind until one pad turns up on its edge: then the other leg takes more of the push."""
+    b = Build('two feet', wind=1); b.rock(0, 0, 200, 200, 0, 'rock')
+    for s in (-1, 1): b.add('foundation', f'pad{s}', foot=(6*s, 0, 0), size=(6, 1, 2), group='w', cell=BIG); b.add('wall', f'leg{s}', foot=(6*s, 1, 0), size=(3, 1.6, .8), group='w', cell=c)
+    b.add('wall', 'over', foot=(0, 2.6, 0), size=(15, 4, .8), group='w', cell=c); return b, f*2100, 'wind'
+def on_slab(c, f):
+    """A wall 12 m high and 40 m long on a slab half a metre thick, on one post in the middle: at its foot all of it comes together over the post."""
+    b = ground('wall on a thin slab'); b.add('foundation', 'pad', foot=(0, 0, 0), size=(6, 1, 6), group='s', anchor=True, cell=BIG); b.add('column', 'post', foot=(0, 1, 0), size=(1, 3, 1), group='s', cell=BIG); b.add('slab', 'slab', foot=(0, 4, 0), size=(40, .5, 2), group='s', live=0, cell=c); b.add('wall', 'wall', foot=(0, 4.5, 0), size=(40, 12, .4), group='s', cell=c); return b, 0, None
 def stepped(c, f):
     """Walls over each other with openings that don't stand over each other."""
     b = ground('stepped'); base(b, 24)
@@ -64,10 +72,13 @@ CASES = [tall_wall, low_wall, door_wall, column, beam, floor]
 
 
 def run(case, size, f, Run=core.Run, City=core.City, rounds=500):
-    b, side, who = case([size]*3, f); c = City(b.d, log=quiet); ids = np.array([p['id'] for p in c.pieces])[c.pc]; side, own = (side, [c.dead*(ids == w) for w in who]) if who else ([side], [c.dead*np.isin(c.bkind, [c.kid['wall']])])
+    b, side, who = case([size]*3, f); c = City(b.d, log=quiet); ids = np.array([p['id'] for p in c.pieces])[c.pc]; side, own = (side, [c.dead*(ids == w) for w in who]) if who and who != 'wind' else ([side], [c.dead*np.isin(c.bkind, [c.kid['wall']])])
 
     class Pushed(Run):
-        def loads(self): f_ = super().loads(); f_[0, :, 0] += sum(s*o/max(o.sum(), 1e-9) for s, o in zip(side, own))*self.alive; return f_
+        def loads(self): 
+            f_ = super().loads()
+            if who == 'wind': over = c.dead*(ids == 'over'); f_[1:3] = 0; f_[1, :, 0] = side[0]*over/over.sum()/self.ws; return f_
+            f_[0, :, 0] += sum(s*o/max(o.sum(), 1e-9) for s, o in zip(side, own))*self.alive; return f_
     assert not c.err, c.err; return Pushed(c, log=quiet, max_rounds=rounds).go()
 
 
