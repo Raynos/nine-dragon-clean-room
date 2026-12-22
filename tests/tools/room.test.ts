@@ -250,6 +250,13 @@ it('puts the names the lead has written down before all others, also those put f
   runs[1].kill('SIGKILL'); expect(await until(() => isIn().includes('the walk, 1'))).toBe(true); expect(isIn()).not.toContain('by hand');
 }, 60_000);
 
+it('lets nobody have more than two page runs waiting, and the checker three', async () => {
+  start('full', 'pages', 9); expect(await until(() => isIn().length === 1)).toBe(true); const said: string[] = [];
+  const his = (helper: string, name: string) => { const run = spawn('python3', ['-I', ROOM, 'run', '--gb', '11', '--kind', 'pages', '--what', name, '--', '/bin/sh', '-c', `: /scratchpad/${helper}/x; exec sleep 150`], { env: env() }); for (const out of [run.stdout, run.stderr]) out.on('data', (some) => { said.push(String(some)); log.push(...String(some).trim().split('\n')); }); runs.push(run); return run; };
+  his('hud', 'hud 1'); his('hud', 'hud 2'); expect(await waits('hud 1')).toBe(true); expect(await waits('hud 2')).toBe(true); const third = his('hud', 'hud 3'); expect(await until(() => third.exitCode === 4)).toBe(true); expect(said.join('')).toMatch(/2 page runs of yours \(hud\) wait already/);
+  for (const n of [1, 2, 3]) { his('checker', `checker ${n}`); expect(await waits(`checker ${n}`)).toBe(true); } const fourth = his('checker', 'checker 4'); expect(await until(() => fourth.exitCode === 4)).toBe(true);
+}, 90_000);
+
 it('takes heavy work for the open zone one at a time, before the join as well', async () => {
   const day = { ROOM_LATER: '1' }; start('ZONE head a', 'strength', 2, day); expect(await until(() => isIn().length === 1)).toBe(true);
   start('ZONE head b', 'strength', 2, day); start('head c', 'strength', 2, day); expect(await waits('head c')).toBe(true); await wait(5); expect(isIn()).toEqual(['ZONE head a']);

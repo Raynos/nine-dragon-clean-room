@@ -346,6 +346,21 @@ def front(at=None):
     except (OSError, ValueError, KeyError): return [], []
 
 
+WHOSE = ''                              # the helper this run belongs to: the folder it works in
+
+
+def whose(command):
+    """the helper's folder, as the command or the place it is started in names it; '' when neither does"""
+    found = re.search(r'/scratchpad/([\w.-]+)/', ' '.join(command) + ' ' + os.getcwd() + '/'); return found[1] if found else ''
+
+
+def too_many(some, one):
+    """The lead, 22 December 17:52: nobody has more than two page runs waiting, the checker three. Whoever wants another puts it into one of those."""
+    if of(one) != 'pages' or warm(one) or not one.get('whose') or any(name in one['what'] for name in front()[0]): return ''
+    most_, his = 3 if one['whose'] == 'checker' else 2, [o['what'] for o in some if o['state'] == 'waits' and of(o) == 'pages' and o.get('whose') == one['whose']]
+    return '' if len(his) < most_ else f"Not taken into the line: {len(his)} page runs of yours ({one['whose']}) wait already, and nobody has more than {most_} waiting. Put this into one of them, or end one: {'; '.join(his)}"
+
+
 def places(some=()):
     """page runs in at once: PAGES, and one more while the Mac has little to do (load under ROOM_CALM, 45; the lead, 22 December 17:08), but not beside one whose frame times count"""
     if any(name in o['what'] for name in front()[1] for o in some): return PAGES
@@ -659,7 +674,7 @@ def take(pid, *how, **more):
 
 
 OWN = os.path.abspath(__file__); BORN = os.stat(OWN).st_mtime_ns
-RULES = 7                               # one more with every change to who goes in: copies of the repository then hand over to the newest
+RULES = 8                               # one more with every change to who goes in: copies of the repository then hand over to the newest
 
 
 def newest():
@@ -697,11 +712,13 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False, shares=None):
     if (more := os.environ.get('L16')) and not re.search(r'\bL16\b', what): what = (f'L16 {m[0]}: ' if (m := re.search(r'M[1-6]\b', more)) else 'L16: ') + what
     one = dict(pid=pid, born=ps[pid][1], rules=RULES, by=os.getpid(), gb=gb, kind=kind, what=' '.join(what.split())[:90], came=time.time(), state='waits', low=True, renews=True, small=small and gb <= 1.5 and kind in ('strength', 'types'))
     if shares: one['shares'] = shares
+    if WHOSE: one['whose'] = WHOSE
     with locked(at):
         some = entries(at, ps)
         if inside(ps, some) or any(o['pid'] == pid and o['state'] == 'in' for o in some): return False
         waited = next((o for o in some if o['pid'] == pid and o['state'] == 'waits'), None)
-        if waited: one = {**waited, 'rules': RULES, 'by': os.getpid(), 'low': True, 'renews': True}                        # (it has only begun again with a newer room.py)
+        if waited: one = {**waited, 'rules': RULES, 'by': os.getpid(), 'low': True, 'renews': True, **({'whose': WHOSE} if WHOSE else {})}                        # (it has only begun again with a newer room.py)
+        elif no := too_many(some, one): print(no, file=sys.stderr, flush=True); sys.exit(4)
         else: one['came'] = leavers(at, some, one['what']) or one['came']                     # (ended while it waited, and started again under the same name)
         write(at, one)
     said, reason, mem, looks, count = 0, '', None, [], os.path.join(at, 'free.txt')
@@ -872,7 +889,7 @@ def newest_stills(command, gb):
 
 
 def main():
-    newest(); rest = sys.argv[1:]; command = []
+    global WHOSE; newest(); rest = sys.argv[1:]; command = []
     if '--' in rest: command = rest[rest.index('--') + 1:]; rest = rest[:rest.index('--')]
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('do', choices=['take', 'drop', 'run', 'list', 'first', 'peaks', 'less', 'end']); p.add_argument('--pid', type=int); p.add_argument('--gb', type=float, default=4)
@@ -882,7 +899,7 @@ def main():
     if a.do == 'peaks': return peaks(a.what)
     if a.do == 'run':
         if not command: p.error('run needs -- COMMAND')
-        command, a.gb = newest_stills(command, a.gb)
+        WHOSE = whose(command); command, a.gb = newest_stills(command, a.gb)
         same = share(command) if a.kind == 'types' else None; name = a.what or ' '.join(os.path.basename(w) for w in command)
         while (got := take(os.getpid(), a.gb, a.kind, name, a.small, shares=same)) and got is not True:
             answer = told(at := folder(), got); drop(os.getpid())
