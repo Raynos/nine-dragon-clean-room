@@ -1,0 +1,60 @@
+// What is seen where a blow lands, for any fight and any page: sparks where metal meets metal, blood where an edge meets a man,
+// dust where a man meets the floor, and a light that is there for three pictures. One place for it, as combat/feel.ts is for the
+// camera. Add `group` to the scene and call `update` once a picture.
+import * as THREE from 'three/webgpu';
+import type { Vec } from '../core/hook';
+import type { Fight } from '../combat/fight';
+import { cuts } from '../combat/hurt';
+import { Bits } from './effects';
+
+/** the light of steel on steel: so many pictures long, falling off by `FAR` metres (candela at its first picture) */
+const PICTURES = 3, FAR = 4.5, BRIGHT = 26;
+
+export class Contact {
+  readonly group = new THREE.Group();
+  readonly bits = new Bits();
+  private readonly light = new THREE.PointLight(0xffd9a0, 0, FAR, 2);
+  private pictures = 0;
+  constructor(fight: Fight) {
+    // (always in the scene and dark: a light that comes and goes would have every material made anew)
+    this.group.add(this.bits.mesh, this.light);
+    const { bits } = this, hero = fight.hero;
+    fight.on((e) => {
+      const me = hero.pos;
+      switch (e.type) {
+        case 'hit': {
+          const { hit: h } = e, across = h.move === 'cut' || h.move === 'draw cut' ? 1 : h.move === 'back cut' ? -1 : 0;
+          // (thrown the way the edge went: across him for a cut, straight on for a thrust)
+          const dx = h.dx * (across ? 0.45 : 1) + h.dz * across * 0.9, dz = h.dz * (across ? 0.45 : 1) - h.dx * across * 0.9, at = { x: h.at.x - h.dx * 0.18, y: h.at.y, z: h.at.z - h.dz * 0.18 };
+          if (h.blocked) { bits.sparks(at, -h.dx * 0.4, -h.dz * 0.4, 14, h.foe.pos.y); this.flash(at, 0.7); }
+          else if (h.weapon !== 'hook') bits.blood(at, dx, dz, h.killed ? 26 : h.heavy ? 20 : 9, h.foe.pos.y);
+          break;
+        }
+        case 'parry': bits.sparks(e.at, Math.sin(hero.facing) * 0.2, Math.cos(hero.facing) * 0.2, 18, me.y); this.flash(e.at, 1); break;
+        case 'clang': { const s = Math.sin(hero.facing), c = Math.cos(hero.facing), at = { x: me.x + s * 0.8, y: me.y + 1.2, z: me.z + c * 0.8 }; bits.sparks(at, -s * 0.4, -c * 0.4, 12, me.y); this.flash(at, 0.7); break; }
+        case 'hurt': {
+          // from the side the blow came in on, thrown the way it was going
+          const at = { x: me.x - e.dx * 0.22, y: me.y + 1.2, z: me.z - e.dz * 0.22 };
+          if (cuts(e.tell)) bits.blood(at, e.dx, e.dz, e.how === 'down' ? 18 : e.how === 'stagger' ? 10 : 5, me.y);
+          if (e.how === 'down') bits.dust(me, 14); else if (e.how === 'stagger') bits.dust(me, 4);
+          break;
+        }
+        // (what sort of place it was says what flies: src/kit/hazards.ts)
+        case 'scathed': {
+          const at = { x: me.x - e.dx * 0.25, y: me.y + (e.what === 'row' || e.what === 'plate' ? 0.1 : 1.1), z: me.z - e.dz * 0.25 };
+          if (e.what === 'row') { bits.sparks(at, e.dx * 0.5, e.dz * 0.5, 26, me.y); this.flash(at, 2); }
+          else if (e.what === 'glass') bits.blood(at, e.dx, e.dz, 7, me.y);
+          if (e.how !== 'flinch') bits.dust(me, e.how === 'down' ? 14 : 4);
+          break;
+        }
+        case 'swing': if (hero.grounded) bits.dust(me, e.heavy ? 6 : 3); break;
+      }
+    });
+  }
+  private flash(at: Vec, k: number): void { this.light.position.set(at.x, at.y, at.z); this.light.intensity = BRIGHT * k; this.pictures = PICTURES; }
+  /** `dt` seconds of the game: the air is not held when the two of them are */
+  update(dt: number): void {
+    if (this.pictures > 0) { if (this.pictures < PICTURES) this.light.intensity *= 0.55; this.pictures--; } else this.light.intensity = 0;
+    this.bits.update(dt);
+  }
+}

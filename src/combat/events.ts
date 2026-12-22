@@ -3,6 +3,7 @@ import type { BossCue } from './boss';
 import type { Vec } from '../core/hook';
 import type { Foe } from '../foes/foe';
 import type { Attack } from '../foes/data';
+import type { Reaction } from './hurt';
 import type { Move, RangedId, WeaponId } from './data';
 
 /**
@@ -53,8 +54,12 @@ export type FightEvent =
   /** two foes who fight each other: one took it on the arm */
   | { type: 'spar'; at: Vec }
   | { type: 'evade'; tell: Tell; slip: boolean }
-  | { type: 'hurt'; tell: Tell; amount: number; hp: number }
-  | { type: 'hero_down'; tell: Tell }
+  /** `how` he took it; the way it went (unit, level; both 0 when it had none) */
+  | { type: 'hurt'; tell: Tell; amount: number; hp: number; how: Reaction; dx: number; dz: number }
+  /** the place itself did it: a live row, steam, a hot plate (kit/hazards.ts) */
+  | { type: 'scathed'; what: string; amount: number; hp: number; how: Reaction; dx: number; dz: number }
+  /** `tell`: whose blow it was; null when it was the place */
+  | { type: 'hero_down'; tell: Tell | null }
   | { type: 'wake'; den: string }
   | { type: 'train_wave'; id: string; wave: 1 | 2; done: boolean; roof: boolean }
   | { type: 'give_up'; foe: Foe }

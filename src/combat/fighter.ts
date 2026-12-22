@@ -11,10 +11,11 @@ import type { Action } from '../core/input';
 import { angDiff, clamp, TAU } from '../core/rng';
 import type { Foe } from '../foes/foe';
 import { M } from '../metrics';
-import { foeHit, heroHit, heroHp } from './balance';
+import { bite, foeHit, heroHit, heroHp } from './balance';
 import { COUNTER, FINISHER, isRanged, MELEE_IDS, RANGED_IDS, RULES, WEAPONS, weaponLevel, type Melee, type MeleeId, type Move, type Ranged, type RangedId, type WeaponId } from './data';
 import type { Hit, Tell } from './events';
 import type { Fight } from './fight';
+import { fallWay, HURT, reactionTo, type Reaction } from './hurt';
 import { fullMagazines, readWeapons, type WeaponSave } from './loadout';
 import { CHASE, FLIGHT, grabbable, launchable, LIFT, SPIKE, THROW } from './techniques';
 import { COOLDOWNS, SKILLS, TECHNIQUES, Techniques, type SkillId } from './skills';
@@ -102,6 +103,10 @@ export class Fighter {
   private landT = 0;
   private flinch = 0;
   private mercy = 0;
+  /** on the ground, so long, and which way he lies; null on his feet */
+  floored: { t: number; way: ReturnType<typeof fallWay> } | null = null;
+  /** a dodge pressed while a blow held him */
+  private slipping = false;
   private cool = 0;
   private shove: { x: number; z: number; t: number } | null = null;
   private airSwings = 0;
@@ -137,13 +142,14 @@ export class Fighter {
 
   private parryRest = 0;
   private guardedAt = -Infinity;
-  private free(): boolean { return this.flinch <= 0 && !this.plunge && this.landT <= 0 && this.alive; }
+  private free(): boolean { return this.flinch <= 0 && !this.floored && !this.plunge && this.landT <= 0 && this.alive; }
 
   // ---------------------------------------------------------------- before the Mover
   before(c: FightControls, look: Look): Controls {
     const h = this.hero;
     this.arts.tick(DT);
     this.flinch -= DT; this.mercy -= DT; this.cool -= DT; this.hookCool -= DT; this.edge -= DT; this.landT -= DT; this.parrying -= DT; this.parryRest -= DT; this.counter -= DT; this.chainT += DT; this.quiet += DT;
+    if (this.floored && ((this.floored.t += DT) >= HURT.down || h.st === 'dodge')) this.floored = null;
     if (h.grounded) {
       if (this.airSwings) this.airTarget = null;
       this.airSwings = 0;
@@ -182,12 +188,13 @@ export class Fighter {
 
   /** the buttons and the stick, less what the fight has taken */
   private pass(c: FightControls): Controls {
-    const held = this.plunge !== null || this.shove !== null || this.flinch > 0 || this.landT > 0 || this.act !== null || this.parrying > 0;
+    const held = this.plunge !== null || this.shove !== null || this.flinch > 0 || this.floored !== null || this.landT > 0 || this.act !== null || this.parrying > 0;
     const k = held ? 0 : this.aiming ? RULES.aimPace : 1;
     const a = this.act, t = a?.t ?? 0;
     const struck = !a || t >= a.move.wind + a.move.active;
     const may = (b: MoveAction): boolean => {
       if (this.plunge || this.landT > RULES.dropEnd / 2 || this.paired) return false;
+      if (this.floored && (b !== 'dodge' || this.floored.t < HURT.roll)) return false;
       if (b === 'dodge') return this.flinch <= 0 && !(a?.move.commit && t >= a.move.commit[0] && t < a.move.commit[1]);
       return this.flinch <= 0 && struck;
     };
@@ -197,6 +204,7 @@ export class Fighter {
       heldFor: (b) => c.heldFor(b),
       consume: (b, buffer = 0) => {
         if (!may(b)) return false;
+        if (b === 'dodge' && this.slipping) { this.slipping = false; this.act = null; return true; }
         if (!c.consume(b, Math.max(buffer, b === 'grapple' ? 0.16 : RULES.buffer))) return false;
         if (b !== 'grapple') this.act = null;
         return true;
@@ -420,7 +428,7 @@ export class Fighter {
     const r = f.hit({ amount: all ? f.hp : f.maxHp * RULES.finishTakes, poise: 0, knock: FINISHER.knock, heavy: true, dx, dz, finish: true }), w = this.act!.weapon;
     this.hp = Math.min(this.maxHp, this.hp + this.maxHp * RULES.finishHeals);
     this.hero.stamina = M.staminaMax;
-    this.fight.freeze(RULES.finishStop);
+    this.fight.freeze(RULES.finishStop, f);
     this.fight.emit({ type: 'hit', hit: { foe: f, weapon: w, move: FINISHER.id, amount: r.amount, crit: true, behind: false, blocked: false, killed: r.killed, heavy: true, dx, dz, at: f.chest, stop: RULES.finishStop } });
     this.fight.emit({ type: 'finish', foe: f, killed: r.killed });
     this.arts.credit('finish', this.level, 0.21);
@@ -433,7 +441,7 @@ export class Fighter {
     h.facing = Math.atan2(x, z);
     this.parrying = near ? 0.1 : RULES.parryShots; this.parryRest = 0; this.counter = RULES.counter; this.quiet = 0;
     h.stamina = Math.min(M.staminaMax, h.stamina + RULES.parryStamina);
-    this.fight.freeze(near ? RULES.parryStop : 2);
+    this.fight.freeze(near ? RULES.parryStop : 2, near ? foe : undefined);
     this.fight.emit({ type: 'parry', tell, at, near, precise: this.fight.time - this.guardedAt <= 0.1 });
     this.arts.credit('parry', this.level, 0.2);
     if (tell.attack.strike === 'shot') this.fight.shots.fire({ by: 'hero', p: at, d, speed: 60, far: 40, r: 0.12, charged: false, onFoe: (f, to) => this.land(f, { weapon: 'crossbow', move: 'sent back', base: WEAPONS.jian.base, mul: 1.2, poise: 2, knock: 3, heavy: false, stop: 3, dx: x / l, dz: z / l, at: to }) });
@@ -511,7 +519,7 @@ export class Fighter {
       if (d > move.reach || Math.abs(at.y - p.y - 1.1) > 0.8 || !this.fight.clear(this.eye, at)) continue;
       if (d > 0.7 && Math.abs(angDiff(a.yaw, Math.atan2(at.x - p.x, at.z - p.z))) > rad(a.arc) / 2) continue;
       t.foe.crack(2.2);
-      this.fight.freeze(RULES.parryStop);
+      this.fight.freeze(RULES.parryStop, t.foe);
       this.fight.emit({ type: 'sever', foe: t.foe, at });
     }
     for (const f of this.fight.foes) {
@@ -558,7 +566,7 @@ export class Fighter {
       const style = ranged ? 'shot' : b.heavy ? b.move : 'cut';
       this.arts.credit(style, this.level);
     }
-    if (hit.stop) fight.freeze(hit.stop);
+    if (hit.stop) fight.freeze(hit.stop, f); else if (!ranged) fight.joins(f);
     fight.emit({ type: 'hit', hit });
     this.quiet = 0;
     return hit;
@@ -635,7 +643,7 @@ export class Fighter {
     }
     const to = Math.min(RULES.yankTo, d);
     foe.yank({ x: p.x + (dx / d) * to, y: p.y + 0.1, z: p.z + (dz / d) * to });
-    f.freeze(3);
+    f.freeze(3, foe);
     f.emit({ type: 'yank', foe });
     this.quiet = 0;
   }
@@ -776,22 +784,64 @@ export class Fighter {
     }
     if (this.parrying > 0 && !tell.attack.heavy) { this.turned(tell); return false; }
     if (this.mercy > 0) return false;
-    const element = tell.attack.element;
+    this.take(tell, mul, d, knock);
+    return true;
+  }
+  /**
+   * What a blow that lands does to him (combat/hurt.ts): by how much of his health it takes he flinches, and goes on with
+   * what he is doing; staggers; or goes down. `how`: whatever it takes, only that. Off the ground, or with his hands full
+   * of rope or ledge, the most it does is stagger him; and lying down he is not knocked down again.
+   */
+  take(tell: Tell, mul: number, d: Vec, knock: number, how?: Reaction): void {
+    const { element } = tell.attack, h = this.hero, near = tell.attack.strike !== 'shot' && Math.hypot(tell.foe.pos.x - h.pos.x, tell.foe.pos.z - h.pos.z) < 6;
     const resist = element === 'heat' && this.hasPerk('blue-rupture') ? PERKS['blue-rupture'].damage : element === 'shock' && this.hasPerk('switch-house') ? PERKS['switch-house'].damage : 1;
-    const amount = foeHit(tell.foe.level, this.level, mul * resist);
+    const amount = foeHit(tell.foe.level, this.level, mul * resist), o = this.suffer(amount, d, knock, how ?? reactionTo(amount / bite(tell.foe.level), this.maxHp));
+    this.fight.freeze(HURT.stop[o.how], near ? tell.foe : undefined);
+    this.fight.emit({ type: 'hurt', tell, amount, hp: Math.max(0, this.hp), ...o });
+    this.falls(tell);
+  }
+  /**
+   * The place itself hurts him (kit/hazards.ts): a live row, steam, a hot plate. `share` of his full health; it warned him by
+   * itself, so no telegraph is asked for. False when it could not: he is just hurt, in a dodge's safe moment, or shielded.
+   */
+  scathe(what: string, share: number, d: Vec, knock: number, how?: Reaction): boolean {
+    if (!this.alive || this.fight.boss.holds || this.fight.shield || this.safe || this.mercy > 0) return false;
+    const amount = Math.max(1, Math.round(this.maxHp * share)), o = this.suffer(amount, d, knock, how);
+    this.fight.freeze(HURT.stop[o.how]);
+    this.fight.emit({ type: 'scathed', what, amount, hp: Math.max(0, this.hp), ...o });
+    this.falls(null);
+    return true;
+  }
+  private suffer(amount: number, d: Vec, knock: number, how?: Reaction): { how: Reaction; dx: number; dz: number } {
+    const h = this.hero, l = Math.hypot(d.x, d.z), dx = l > 0.1 ? d.x / l : 0, dz = l > 0.1 ? d.z / l : 0;
     if (this.hasPerk('night-porter')) knock *= PERKS['night-porter'].shove;
     this.hp -= amount;
     this.mercy = RULES.mercy;
     this.quiet = 0;
-    this.flinch = heavy ? RULES.flinchHeavy : RULES.flinch;
-    this.act = null; this.chain = 0; this.charge = 0; this.counter = 0; this.parryRest = 0;
-    this.airTarget = null;
-    const h = this.hero, l = Math.hypot(d.x, d.z);
-    if (knock && l > 0.1 && h.grounded && (h.st === 'move' || h.st === 'dodge') && this.room(Math.atan2(d.x, d.z), knock * 0.16)) this.shove = { x: (d.x / l) * knock, z: (d.z / l) * knock, t: 0.16 };
-    this.fight.freeze(heavy ? 6 : 3);
-    this.fight.emit({ type: 'hurt', tell, amount, hp: Math.max(0, this.hp) });
-    if (this.hp <= 0) { this.hp = 0; this.alive = false; this.shove = null; this.fight.emit({ type: 'hero_down', tell }); }
-    return true;
+    const stands = h.grounded && (h.st === 'move' || h.st === 'dodge');
+    let r = how ?? reactionTo(amount, this.maxHp);
+    if (r === 'down' && (!stands || this.floored)) r = 'stagger';
+    // (a shove hardly hurts and is meant to move him: he keeps his hands and his cut, and goes back all the same)
+    const push = r !== 'flinch' || knock >= HURT.pushes;
+    if (r !== 'flinch') {
+      this.act = null; this.chain = 0; this.charge = 0; this.counter = 0; this.parryRest = 0;
+      this.airTarget = null;
+    }
+    if (r === 'stagger') this.flinch = Math.max(this.flinch, HURT.stagger);
+    else if (r === 'down') { this.floored = { t: 0, way: fallWay(h.facing, dx || -Math.sin(h.facing), dz || -Math.cos(h.facing)) }; knock = Math.max(knock, HURT.thrown); }
+    if (push && knock && l > 0.1 && stands && this.room(Math.atan2(d.x, d.z), knock * 0.16)) this.shove = { x: dx * knock, z: dz * knock, t: 0.16 };
+    return { how: r, dx, dz };
+  }
+  private falls(tell: Tell | null): void {
+    if (this.hp > 0) return;
+    this.hp = 0; this.alive = false; this.shove = null; this.floored = null;
+    this.fight.emit({ type: 'hero_down', tell });
+  }
+  /** held by his own blow, he may let go of it to dodge somebody else's */
+  slipsOut(c: FightControls): boolean {
+    const a = this.act, h = this.hero;
+    if (!this.alive || this.flinch > 0 || this.floored || this.plunge || this.paired || this.landT > 0 || (a?.move.commit && a.t >= a.move.commit[0] && a.t < a.move.commit[1]) || h.stamina < h.dodgeCost) return false;
+    return (this.slipping = c.consume('dodge', RULES.buffer));
   }
   /** the rope dart has them: over the floor to its owner, and never across an edge */
   drag(foe: Foe): void {
@@ -821,7 +871,7 @@ export class Fighter {
     this.hp = Math.ceil(this.maxHp * share); this.alive = true; this.act = null; this.plunge = null; this.shove = null;
     this.airTarget = null; this.airSwings = 0; this.queued = null; this.held = false;
     this.arts.clear();
-    this.flinch = 0; this.mercy = 1; this.magazines = fullMagazines(); this.reloading = 0; this.aiming = false; this.edge = 0;
+    this.flinch = 0; this.floored = null; this.slipping = false; this.mercy = 1; this.magazines = fullMagazines(); this.reloading = 0; this.aiming = false; this.edge = 0;
   }
 }
 

@@ -26,7 +26,7 @@ it('steps into or backs out to the shared mark, then holds both actors until rel
       expect(r.hero.grounded).toBe(true);
       expect(r.fighter.drawn).toBe('melee');
     }
-    expect(r.fight.time - start).toBeCloseTo(1.4, 3);
+    expect(r.fight.time - start).toBeCloseTo(1.4 + RULES.finishStop * M.tick, 3); // (the clock runs on through the hold)
     expect(r.of('finish')).toHaveLength(1);
     expect(r.of('kill')).toHaveLength(1);
   }

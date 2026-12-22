@@ -69,12 +69,12 @@ describe('melee', () => {
     dummy(r, 1.8, 'red_pole');
     r.hand.tap('heavy');
     r.run(1, () => r.of('hit').length > 0);
-    const t = r.fight.time;
+    const t = r.fighter.act!.t, f = r.of('hit')[0].hit.foe, p = { ...f.pos };
     let held = 0;
     r.hand.tap('attack');
     while (r.fight.frozen) { r.tick(); held++; }
     expect(held).toBe(WEAPONS.jian.heavy.stop);
-    expect(r.fight.time).toBe(t);
+    expect(r.fighter.act!.t).toBe(t); expect(f.pos).toEqual(p); // (the clock runs on for everybody else: hurt.test.ts)
     r.run(0.5);
     expect(r.of('swing').length).toBe(2);
   });

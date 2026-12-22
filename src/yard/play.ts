@@ -21,7 +21,8 @@ import { M } from '../metrics';
 import { TickClock } from '../render/frames';
 import { touchControls } from '../ui/touch';
 import { FoeBody, HeroBody } from './bodies';
-import { Bits, SteelBlur } from './effects';
+import { Contact } from './contact';
+import { SteelBlur } from './effects';
 import type { Stage } from './stage';
 
 const SIDE = 17, WALL = 3.2;
@@ -42,20 +43,8 @@ export async function play(stage: Stage, q: URLSearchParams): Promise<Record<str
   const dummy = q.get('play') === 'dummy', film = q.get('film') === '1', hand = new Hand(), waves = dummy ? null : new Waves(fight, spawn, q.get('set'));
   const bot = q.get('bot') === '1' ? new Bot(fight, undefined, q.get('seed') ?? 'yard') : null;
   bot?.holds(cam); feel(fight, cam);
-  const blur = new SteelBlur(), bits = new Bits();
-  stage.scene.add(blur.mesh, bits.mesh);
-  fight.on((e) => {
-    const me = hero.pos, sin = Math.sin(hero.facing), cos = Math.cos(hero.facing);
-    if (e.type === 'hit') {
-      const { hit: h } = e, across = h.move === 'cut' || h.move === 'draw cut' ? 1 : h.move === 'back cut' ? -1 : 0;
-      // (thrown the way the edge went: across him for a cut, straight on for a thrust)
-      const dx = h.dx * (across ? 0.45 : 1) + h.dz * across * 0.9, dz = h.dz * (across ? 0.45 : 1) - h.dx * across * 0.9, at = { x: h.at.x - h.dx * 0.18, y: h.at.y, z: h.at.z - h.dz * 0.18 };
-      if (h.blocked) bits.sparks(at, -h.dx * 0.4, -h.dz * 0.4, 14, h.foe.pos.y); else bits.blood(at, dx, dz, h.killed ? 26 : h.heavy ? 20 : 9, h.foe.pos.y);
-    }
-    if (e.type === 'parry') bits.sparks(e.at, sin * 0.2, cos * 0.2, 18, me.y);
-    if (e.type === 'hurt') bits.blood({ x: me.x, y: me.y + 1.2, z: me.z }, -sin, -cos, 8, me.y);
-    if (e.type === 'swing' && hero.grounded) bits.dust(me, e.heavy ? 6 : 3);
-  });
+  const blur = new SteelBlur(), contact = new Contact(fight);
+  stage.scene.add(blur.mesh, contact.group);
   const stand = (d: number) => { const f = fight.spawn('cleaver_boy', level, { x: 0, y: M.bodySkin, z: hero.pos.z - d }); f.facing = 0; f.wake = () => {}; return f; };
   if (dummy) stand(2.6);
   const touch = film ? null : touchControls(input, matchMedia('(pointer: coarse)').matches || q.get('touch') === '1'), kit = new Kit(fight);
@@ -71,13 +60,13 @@ export async function play(stage: Stage, q: URLSearchParams): Promise<Record<str
   const aside = q.get('cam') === 'side', mid = { x: 0, z: 4.7 };
   const was = { ...hero.pos }, feet = { ...hero.pos }, turned = { x: 0, y: 0 };
   const show = (dt: number, k: number) => {
-    // (held for a blow, both of them are held: nothing in them goes on)
-    const gone = fight.frozen ? 0 : fight.slowed(dt), aspect = stage.camera.aspect;
+    // (held for a blow, the two of them stand still, and only they)
+    const world = fight.slowed(dt), gone = fight.frozen ? 0 : world, aspect = stage.camera.aspect;
     for (const a of ['x', 'y', 'z'] as const) feet[a] = Math.abs(hero.pos[a] - was[a]) > 2 ? hero.pos[a] : was[a] + (hero.pos[a] - was[a]) * k;
     framing.update(dt, feet, aspect);
     cam.update(dt, feet, aspect, fight.fighting ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) }, input.move);
     body.draw(gone, feet);
-    for (const f of fight.foes) { let p = people.get(f); if (!p) { people.set(f, (p = new FoeBody(f))); stage.scene.add(p.body.group); } p.draw(gone, feet, fight.fighter.act?.move.id ?? ''); }
+    for (const f of fight.foes) { let p = people.get(f); if (!p) { people.set(f, (p = new FoeBody(f))); stage.scene.add(p.body.group); } p.draw(fight.holds(f) ? 0 : world, feet, fight.fighter.act?.move.id ?? ''); }
     for (const [f, p] of people) if (!fight.foes.includes(f)) { stage.scene.remove(p.body.group); people.delete(f); }
     const c = stage.camera;
     if (aside) {
@@ -87,7 +76,7 @@ export async function play(stage: Stage, q: URLSearchParams): Promise<Record<str
       c.position.set(mid.x - 7.4, 1.4, mid.z); c.fov = 30; c.lookAt(mid.x, 1.0, mid.z);
     } else { c.position.set(cam.eye.x, cam.eye.y, cam.eye.z); c.rotation.set(cam.look.pitch, cam.look.yaw, cam.roll, 'YXZ'); c.fov = cam.fov; }
     c.updateProjectionMatrix();
-    const edge = body.edge(); blur.draw(gone, edge?.[0] ?? null, edge?.[1] ?? null); bits.update(gone);
+    const edge = body.edge(); blur.draw(gone, edge?.[0] ?? null, edge?.[1] ?? null); contact.update(world);
     stage.follow(feet); stage.draw();
   };
   const step = (n = 1) => { for (let i = 0; i < n; i++) { Object.assign(was, hero.pos); tick(); } show(n * M.tick, 1); };

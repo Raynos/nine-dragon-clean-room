@@ -13,6 +13,7 @@ import { RULES, WEAPONS } from './data';
 import { tellLive, type Tell } from './events';
 import type { FightControls } from './fighter';
 import type { Fight } from './fight';
+import { HURT } from './hurt';
 
 /** a hand on the pad: the same questions core/input.ts answers, on the fight's clock */
 export class Hand implements FightControls {
@@ -240,6 +241,12 @@ export class Bot {
   private dodge(): boolean {
     const { fight: f, hand, skill } = this, p = f.hero.pos;
     for (const t of this.plans.keys()) if (!tellLive(t)) this.plans.delete(t);
+    // on his back: a roll away from whoever put him there, as soon as he can and has understood it
+    if (f.fighter.floored) {
+      const o = this.foe?.pos ?? p, l = Math.hypot(p.x - o.x, p.z - o.z) || 1;
+      if (f.fighter.floored.t >= HURT.roll + skill.react[0] / 2 && f.hero.stamina >= f.hero.dodgeCost) { this.dodgeDir = { x: (p.z - o.z) / l, z: (o.x - p.x) / l }; this.stick(this.dodgeDir.x, this.dodgeDir.z); hand.tap('dodge'); }
+      return true;
+    }
     if (this.dodgeDir && f.hero.st === 'dodge') { this.stick(this.dodgeDir.x, this.dodgeDir.z); return true; }
     this.dodgeDir = null;
     for (const t of f.director.tells) {

@@ -51,7 +51,7 @@ async function play(s: Play, opposite = false, keeper?: Keeper, snapshots?: Map<
       if (e.type === 'step' && e.quest.main) snapshots.set(`${e.quest.id}/${e.step.text}`, write(game.kept()));
     });
     if (combat) game.fight.on(e => {
-      if (e.type === 'hero_down') combat.defeats.push({
+      if (e.type === 'hero_down' && e.tell) combat.defeats.push({
         quest: game.log.tracked()?.quest.id, attacker: e.tell.foe.kind.id, move: e.tell.attack.id,
       });
     });

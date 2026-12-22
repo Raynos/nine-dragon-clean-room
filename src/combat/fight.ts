@@ -16,6 +16,7 @@ import { expectedTier, foeXp } from './balance';
 import { Boss, PRESSES } from './boss';
 import { tellLive, type Cause, type FightEvent } from './events';
 import { Fighter, type FightControls } from './fighter';
+import { Hold } from './hurt';
 import { Shots } from './shots';
 import { TrainFight } from './train';
 
@@ -74,7 +75,8 @@ export class Fight {
   /** the jiangshi's beat falls on this tick */
   beatNow = false;
   private beats = 0;
-  private stop = 0;
+  /** a blow holds the two it is between, and nobody else (combat/hurt.ts) */
+  private readonly hold = new Hold();
   private ids = 0;
   private ears: ((e: FightEvent) => void)[] = [];
 
@@ -98,8 +100,9 @@ export class Fight {
   /** One tick of M.tick seconds: the hero, the foes, the shots, the physics. */
   tick(c: FightControls, look: Look): void {
     this.look = look;
-    // hit-stop holds everything but the buttons: what is pressed now still counts after it
-    if (this.stop > 0) { this.stop--; return; }
+    // hit-stop holds him and whoever it was, but not the buttons: what is pressed now still counts after it
+    this.hold.next();
+    if (this.hold.himNow && this.threatened() && this.fighter.slipsOut(c)) this.hold.letGo();
     this.time += M.tick;
     const beat = Math.floor(this.time / FOES.beat);
     this.beatNow = beat !== this.beats;
@@ -109,9 +112,9 @@ export class Fight {
     // (while the picture is his, the hero stands and looks)
     const held = this.boss.holds;
     const forced = this.hero.st === 'dodge' || this.hero.st === 'stun';
-    this.hero.tick(this.fighter.before(held ? STILL : c, look), look);
+    if (!this.hold.himNow) this.hero.tick(this.fighter.before(held ? STILL : c, look), look);
     if (this.train.aboard) this.train.guardRoof(forced);
-    this.fighter.after(look);
+    if (!this.hold.himNow) this.fighter.after(look);
     // Aboard, run every capsule and sweep against the same car pose. Shift
     // the whole encounter together just before the physics step.
     const aboard = this.train.aboard || !!this.onDeck?.();
@@ -120,7 +123,7 @@ export class Fight {
     this.cutLine();
 
     this.dens.tick();
-    for (const f of [...this.foes]) f.tick();
+    for (const f of [...this.foes]) if (!this.hold.waits(f)) f.tick();
     if (!this.shield) this.director.grant(this.time, this.fighter.level, (foe, a, at) => foe.begin(a, at), (foe) => !!foe.kind.hops || this.inView(foe)); // (who hops on the beat cannot wait for anybody)
     this.boss.tick(() => PRESSES.some((a) => c.consume(a, 0.1)));
     this.shots.tick();
@@ -134,16 +137,24 @@ export class Fight {
     this.phys.step();
   }
 
-  freeze(ticks: number): void { this.stop = Math.max(this.stop, ticks); }
+  /** a blow lands: he stands still for so many ticks, and so does the foe it was with, if he was near enough to feel it */
+  freeze(ticks: number, foe?: Foe): void { this.hold.begin(ticks, foe); }
+  /** the same blow went through this one too */
+  joins(foe: Foe): void { this.hold.join(foe); }
+  /** another one's blow is on its way: held by his own, he may still dodge it */
+  private threatened(): boolean { return this.director.tells.some((t) => !t.struck && !t.cancelled && t.attack.mul > 0 && !this.hold.has(t.foe)); }
   private drag = { k: 1, left: 0 };
   /** time drags: this share of it, for so many real seconds */
   slow(k: number, secs: number): void { if (this.drag.left <= 0 || k <= this.drag.k) this.drag = { k, left: secs }; }
   /** for the page's clock: how much of these `dt` real seconds goes by in the game */
-  pace(dt: number): number { if (this.drag.left <= 0 || this.stop > 0) return dt; // (a hold is as long as it says: the drag comes after it)
+  pace(dt: number): number { if (this.drag.left <= 0 || this.frozen) return dt; // (a hold is as long as it says: the drag comes after it)
     this.drag.left -= dt; return dt * this.drag.k; }
   /** the same for who only draws: nothing is counted down */
-  slowed(dt: number): number { return this.drag.left > 0 && this.stop <= 0 ? dt * this.drag.k : dt; }
-  get frozen(): boolean { return this.stop > 0; }
+  slowed(dt: number): number { return this.drag.left > 0 && !this.frozen ? dt * this.drag.k : dt; }
+  /** he is held */
+  get frozen(): boolean { return this.hold.him; }
+  /** ... and is this foe? */
+  holds(f: Foe): boolean { return this.hold.has(f); }
   /** whom this fight is about now, at most two: the attackers, the next blow first, then whoever was hit last or is nearest */
   focus(attacker: number, near: number): Foe[] {
     const h = this.hero.pos, far = (f: Foe) => Math.hypot(f.pos.x - h.x, f.pos.y - h.y, f.pos.z - h.z);
@@ -236,7 +247,7 @@ export class Fight {
     this.train.suspend();
     this.dens.reset();
     for (const f of [...this.foes]) this.remove(f);
-    this.boss.clear(); this.shots.clear(); this.director.clear(); this.clouds.length = 0; this.markedBy = null; this.stop = 0;
+    this.boss.clear(); this.shots.clear(); this.director.clear(); this.clouds.length = 0; this.markedBy = null; this.hold.clear();
     this.hero.teleport(at);
     Object.assign(this.heroGround, at);
     this.fighter.revive();

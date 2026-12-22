@@ -22,7 +22,8 @@ export function feel(fight: Fight, cam: SpringCamera): void {
       }
       // (a blow slipped at the last moment: a breath in which to use it)
       case 'evade': if (e.slip) fight.slow(...RULES.slow.slip); break;
-      case 'hurt': cam.shake(e.tell.attack.heavy ? 0.6 : 0.34); cam.punch(e.tell.attack.heavy ? -3 : -1.2); break;
+      // (by how he took it: one that puts him down shakes twice as hard as one he only flinches at, and closes the picture in)
+      case 'hurt': case 'scathed': cam.shake({ flinch: 0.3, stagger: 0.42, down: 0.6 }[e.how]); knock(e.dx, e.dz, { flinch: 0.006, stagger: 0.014, down: 0.024 }[e.how]); if (e.how !== 'flinch') cam.punch(e.how === 'down' ? -2.5 : -1.2); break;
       case 'parry': cam.shake(0.3); if (e.near) { cam.punch(3); fight.slow(...RULES.slow.parry); } break;
       case 'broken': cam.shake(0.3); cam.punch(-2); if (e.foe.rank !== 'common') fight.slow(...RULES.slow.broken); break;
       case 'finish': cam.shake(0.75); cam.punch(-6); fight.slow(...RULES.slow.finish); break;

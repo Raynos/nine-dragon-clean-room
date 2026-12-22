@@ -25,7 +25,7 @@ export const heroHp = (level: number): number => Math.round(BASE_HP * levelScale
 /** hp of a plain foe of this level */
 export const foeHp = (level: number): number => HITS_TO_KILL * YARDSTICK * levelScale(level) * tierMul(expectedTier(level));
 /** blows bite a little more each level, up to level 6 and on: six plain ones fell a level 1, fewer than five a level 6 */
-const bite = (level: number): number => 1 + 0.05 * (clamp(level, 1, 6) - 1);
+export const bite = (level: number): number => 1 + 0.05 * (clamp(level, 1, 6) - 1);
 /** damage of a plain blow from a foe of this level */
 export const foeDamage = (level: number): number => (BASE_HP * levelScale(level) * bite(level)) / HITS_TO_DIE;
 /** how hard foes press: the length of their rests between attacks, against the table */

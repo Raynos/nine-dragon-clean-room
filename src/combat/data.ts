@@ -232,8 +232,6 @@ export const RULES = {
   slipTime: 1.6,
   slipMul: 1.5,
 
-  flinch: 0.2,
-  flinchHeavy: 0.45,
   critChance: 0.05,
   /** out of a fight this long, health comes back, this share a second */
   restAfter: 5,
