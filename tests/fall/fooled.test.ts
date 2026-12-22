@@ -1,12 +1,11 @@
 // A reviewer fooled the PLANNING tester with 35 cases (docs/research/v2-for-real/big/TESTER-FAULTS.md). Each one that could fool the
 // game's own check too is a test here, under that file's number. The rest, and why they cannot arise:
 //   10, 11, 12  push of fill on a wall: no wall is credited with holding fill, so none can be credited wrongly (see 13)
-//   21          pull of a stay on its anchor: the plan has no ties. An arch's push on its seat is judged with the arches (B4b)
+//   21          pull of a stay on its anchor: the plan has no ties. An arch's push on its seat is judged with the arches (five.test.ts)
 //   23          how far rubble falls: that is the running collapse (B10a), not the check
 //   27          a block leaning on a stout house: the plan has no word for leaning, and sideways touch never counts as support
 //   29          mistakes in that tester's own paper
-//   1, 2        rock never breaks: here rock is one solid height field with nothing under it to break into. Halls cut in it are
-//               B4b's, and their roofs and pillars are judged there (halls.test.ts)
+//   1, 2        rock never breaks: the ground is one solid height field, and what is cut in it is judged piece by piece (halls.test.ts)
 import { describe, expect, it } from 'vitest';
 import { settle, solve } from '../../src/fall/graph';
 import { MATS, SPARE, WIND } from '../../src/fall/materials';
@@ -49,7 +48,7 @@ describe('where and how it is drawn changes nothing', () => {
     for (let s = 1; s <= 9; s++) { expect(at(s, 14), `storey ${s}`).toBe('stands'); expect(at(s, 18), `storey ${s}`).toBe('reach'); }
   });
   it('4: and wherever on the map it is, and however it is turned', () => {
-    const moved = (p: Plan, dx: number, dz: number, turn: number): Plan => { const q = structuredClone(p.buildings); for (const b of q) { const mx = (b.foot[0] + b.foot[2]) / 2, mz = (b.foot[1] + b.foot[3]) / 2, a = turn * Math.PI / 180, x = mx * Math.cos(a) + mz * Math.sin(a) + dx, z = mz * Math.cos(a) - mx * Math.sin(a) + dz; b.foot = [b.foot[0] - mx + x, b.foot[1] - mz + z, b.foot[2] - mx + x, b.foot[3] - mz + z]; b.turn = turn; } return { ...p, buildings: q }; };
+    const moved = (p: Plan, dx: number, dz: number, turn: number): Plan => { const q = structuredClone(p.buildings); for (const b of q) { const at = b.foot!, mx = (at[0] + at[2]) / 2, mz = (at[1] + at[3]) / 2, a = turn * Math.PI / 180, x = mx * Math.cos(a) + mz * Math.sin(a) + dx, z = mz * Math.cos(a) - mx * Math.sin(a) + dz; b.foot = [at[0] - mx + x, at[1] - mz + z, at[2] - mx + x, at[3] - mz + z]; b.turn = turn; } return { ...p, buildings: q }; };
     for (const p of [stepping(), stepping('concrete', 2.5, 2), widening(), good['a house on a roof'](), plan({ buildings: [pencil()] })]) for (const [dx, dz, t] of [[0, 0, 0], [3.3, -7.7, 0], [101.13, 55.5, 0], [0, 0, 1], [12, 9, 30], [0, 0, 45]]) expect(verdict(moved(p, dx, dz, t)), `${dx}, ${dz}, ${t} degrees`).toBe(verdict(p));
   });
   it('4: a corner over a corner is judged by the corner that hangs', () => { const p = plan({ buildings: [house({ id: 'low' }), house({ id: 'turned', foot: [15, 15, 20, 20], bay: 5, turn: 45, on: 'roof:low', storeys: 1, mat: 'brick' })] }); expect(rules(p)).toContain('reach'); });

@@ -48,3 +48,8 @@ export const EARTH: Record<Earth, { bed: number; lean: number }> = {
 };
 /** t/m³ */
 export const ROCK = 2.6, CONCRETE = 2.5;
+/** an arch: how long for its depth. Then how flat, how long for its width, and how hard its foot or a hall's roof presses on rock (t/m²) */
+export const ARCH: Record<string, { thin: number }> = { brick: { thin: 19 }, concrete: { thin: 50 }, steel: { thin: 60 }, truss: { thin: 60 } };
+export const ARCHES = { flat: 1 / 8, across: 20, press: EARTH.rock.bed };
+/** legs that lean: how far (run to rise), how evenly their pushes must cancel, the push a wall's top takes (t/m²), and what soil grips */
+export const RAKE = { lean: 1, even: .15, push: 20, grip: .5 };

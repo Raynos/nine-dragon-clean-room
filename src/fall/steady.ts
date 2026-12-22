@@ -25,7 +25,7 @@ export function steady(g: Graph, st: State, building = true): Tip[] {
   return out;
 
   function judge(lump: Lump, foot: number[]): void {
-    const a = P[foot[0]], y0 = a.y - a.hy, tall = lump.top - y0, sides = edges(hull(foot.flatMap((i) => corners(P[i])))), m = MATS[a.mat], onEarth = foot.some((i) => P[i].ground), seat = onEarth || foot.some((i) => P[i].on.some((q) => P[q].owner !== P[i].owner));
+    const a = P[foot[0]], y0 = a.y - a.hy, tall = lump.top - y0, sides = edges(hull(foot.flatMap((i) => corners(P[i])))), m = MATS[a.mat], earth = (i: number): boolean => P[i].ground || P[i].on.some((q) => P[q].kind === 'rock'), onEarth = foot.some(earth), seat = onEarth || foot.some((i) => P[i].on.some((q) => P[q].owner !== P[i].owner));
     const wide = (nx: number, nz: number): number => { let lo = Infinity, hi = -Infinity; for (const i of foot) for (const [x, z] of corners(P[i])) { const d = x * nx + z * nz; lo = Math.min(lo, d); hi = Math.max(hi, d); } return hi - lo; };
     const sunk = onEarth ? g.sunk.get(a.owner) ?? 0 : 0;
     if (building) {
@@ -36,7 +36,7 @@ export function steady(g: Graph, st: State, building = true): Tip[] {
     if (!seat) { if (sides.some((e) => lump.wx * e.nx + lump.wz * e.nz > e.at * lump.w + 1e-6)) out.push({ ids: lump.ids.slice(), at: foot[0], rule: 'tips', why: 'its weight is not over its own foot' }); return; }
     const slices = new Map<string, number[]>(); if (onEarth) for (const i of lump.ids) { const k = `${P[i].owner}/${P[i].s}`, l = slices.get(k); if (l) l.push(i); else slices.set(k, [i]); }
     let area = 0; for (const i of foot) area += 4 * P[i].hx * P[i].hz;
-    let worst: Tip | null = null, press = 0, bed = Infinity; for (const i of foot) if (P[i].ground) bed = Math.min(bed, P[i].bed);
+    let worst: Tip | null = null, press = 0, bed = Infinity; for (const i of foot) if (earth(i)) bed = Math.min(bed, P[i].ground ? P[i].bed : EARTH.rock.bed);
     for (const { nx, nz, at } of sides) {
       let hold = 0, all = 0, full = 0; // tonne-metres about this side: with the crowd only where it does harm, and with it everywhere
       for (const i of lump.ids) { const p = P[i], arm = at - p.x * nx - p.z * nz, w = p.dead + extra[i]; all += w + p.live; full += (w + p.live) * arm; hold += w * arm + (arm < 0 ? p.live * arm : 0); }
