@@ -40,7 +40,8 @@ export function rooms(ask: URLSearchParams): Shown {
     next: Object.fromEntries(SMALL.map((v, i) => [v.sheet.id, `?show=rooms&n=${i}`])),
     place: {
       shapes: { room: s, out }, solids: [[[-40, -1, -40], [40, -.02, 40]], ...d.solids as [V3, V3][], [[-.2, q.high, -.2], [W + .2, q.high + .3, D + .2]]], exposure: 1.5, sky: .3,
-      spots: { in: { eye: q.eye, at: q.at, fov: 74 }, back: { eye: [q.at[0], 1.6, Math.max(.5, q.at[2])], at: [q.eye[0], 1.0, q.eye[2]], fov: 74 } },
+      // (story: what the sheet says of this room, close by: the stool that stays empty, the glued tiles, the oiled silk, the nine radios, the gold teeth)
+      spots: { story: { ...([{ eye: [2.35, 1.5, 4.7], at: [.45, .55, 4.05] }, { eye: [1.7, 1.6, 4.1], at: [1.15, 1.45, 6] }, { eye: [2.2, 1.5, 2.8], at: [.5, 1.55, 1.2] }, { eye: [1.75, 1.5, 1.3], at: [.2, 1.1, 1.9] }, { eye: [2.2, 1.6, 2.2], at: [1.8, 1.2, 0] }] as { eye: V3; at: V3 }[])[n]!, fov: 60 }, in: { eye: q.eye, at: q.at, fov: 74 }, back: { eye: [q.at[0], 1.6, Math.max(.5, q.at[2])], at: [q.eye[0], 1.0, q.eye[2]], fov: 74 } },
     },
   };
 }

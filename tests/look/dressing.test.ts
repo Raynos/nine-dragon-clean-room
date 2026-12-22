@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import * as THREE from 'three/webgpu';
 import { Shape } from '../../src/look/parts/shape';
 import { LOOKS, sizeOf } from '../../src/look/things/all';
 import { dressRoom, likeness, placeThings, wallsOf } from '../../src/look/things/room';
 import { sheets } from '../rooms/sheets';
+import { hung, plain } from '../../src/look/things/make';
+import { way } from '../../src/plan/rooms/sheet';
 import { inside } from './inside';
 import { SMALL } from './small-rooms';
 import { THINGS } from '../../src/plan/rooms/things';
@@ -27,6 +30,22 @@ describe('dressed rooms', () => {
   it('show traces of people, and more than one light', () => { for (const { q, s, d } of small) {
     for (const mark of ['a shrine with a stick burning', 'a month with its days crossed out', 'a bowl half eaten', 'a shirt over the seat', ...q.sheet.job === 'fight' ? ['a tally in chalk'] : ['slippers at the door', 'a child’s drawing']]) expect(d.names, `${q.sheet.id}: ${mark}`).toContain(mark);
     expect(s.lamps.length, q.sheet.id).toBeGreaterThan(2); expect(s.lamps.some((l) => l.colour[0] > l.colour[1] * 4), 'the red of the shrine').toBe(true); } });
+  it('show what their sheet tells: the empty stool, the glued tiles, the oiled silk, nine radios of which one listens', () => {
+    const of = (id: string) => small.find((v) => v.q.sheet.id === id)!.d.names, n = (id: string, name: string): number => of(id).filter((v) => v === name).length;
+    expect(n('noodle shop', 'a bowl for the empty stool')).toBe(1); expect(n('mah-jong den', 'a table top hung with its tiles on')).toBe(1); expect(n('umbrella mender', 'the oiled silk')).toBe(1); expect(n('radio girl', 'radio')).toBe(9); expect(n('radio girl', 'a dial on the patrol')).toBe(1);
+    for (const v of small) for (const mark of ['a bowl for the empty stool', 'a table top hung with its tiles on', 'the oiled silk', 'a dial on the patrol']) if (!v.q.sheet.one.match(/kept empty|tiles are glued|oiled silk|nine radios/i)) expect(v.d.names).not.toContain(mark);
+  });
+  /** of 45 looks from 1.3 m behind him in a doorway to the people inside, how many something hides that hangs over the first two metres */
+  const hidden = (s: Shape, at: string): number => {
+    const v = way({ at, to: 'x' })!, inn = v.line < .6 ? 1 : -1, mid = (v.lo + v.hi) / 2, spot = (across: number, along: number, y: number): THREE.Vector3 => { const l = v.line + inn * along; return v.ax === 'x' ? new THREE.Vector3(l, y, across) : new THREE.Vector3(across, y, l); };
+    const mesh = new THREE.Mesh(s.build(), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })), ray = new THREE.Raycaster(), eye = spot(mid, -1.3, 2), half = Math.min(.6, (v.hi - v.lo) / 2 - .2); let n = 0;
+    for (let i = 0; i < 9; i++) for (let k = 0; k < 5; k++) { const to = spot(mid + (i / 8 * 2 - 1) * half, 2.5, .95 + k * .16), d = to.clone().sub(eye), long = d.length(); ray.set(eye, d.normalize()); ray.far = long; if (ray.intersectObject(mesh).some((h) => h.point.y > 1.45)) n++; } return n;
+  };
+  it('hang nothing over the way in that hides the people from who comes in', () => {
+    for (const { q, s } of small) for (const d of q.sheet.doors) expect(hidden(s, d.at), `${q.sheet.id}, ${d.at}`).toBeLessThan(5);
+    // (as the radio girl's washing hung once: across the door, 1.3 m in)
+    const bad = new Shape(); for (const x of [1.3, 1.75, 2.2]) hung(bad, [x, x + .42], 2.3, .8, 1.3, plain([.3, .3, .3]), { folds: 3, deep: .02, seed: x }); expect(hidden(bad, 'R z0 1.4-2.6')).toBeGreaterThan(15);
+  });
   it('do not look alike, and the measure sees a copy', () => {
     const d = small.map((v) => v.d), q = SMALL[0]!; expect(likeness(d[0]!, dressRoom(new Shape(), q.sheet, { high: q.high, windows: q.windows, view: q.view }))).toBe(1);
     for (let i = 0; i < d.length; i++) for (let j = 0; j < i; j++) expect(likeness(d[i]!, d[j]!), `${SMALL[i]!.sheet.id} and ${SMALL[j]!.sheet.id}`).toBeLessThan(.4);

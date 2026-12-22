@@ -2,7 +2,7 @@
 // furniture, and the traces of the last hour: a bowl half eaten, slippers at the door, a child's drawing, a shirt over the stool, a
 // month with its days crossed out, a shrine with a stick burning. Backs stand at z = 0 of a wall, fronts face +z.
 import type { Shape, V3 } from '../parts/shape';
-import { CARD, CHINA, CLOTHS, DARK, INOX, PALE, PAPER, PLANK, PLASTICS, RED_WOOD, RUB, STEEL, WOOD, between, bowl, can, cloth, dye, dyed, least, painted, pick, plain, plastic, soft, turned, worn, type Dice, type RGB } from './make';
+import { BRASS, CARD, CHINA, CLOTHS, DARK, INOX, PALE, PAPER, PLANK, PLASTICS, RED_WOOD, RUB, STEEL, WOOD, between, bowl, can, cloth, dye, dyed, least, p, painted, pick, plain, plastic, soft, turned, worn, type Dice, type RGB } from './make';
 import { goods } from './home';
 import { basket, carton, sheetOf } from './market';
 
@@ -42,6 +42,34 @@ export function teethJars(s: Shape, r: Dice, long: number, z: number): void {
 }
 
 // ---- the traces of people
+/** a bowl set for somebody who does not come: clean, full to the rim, the sticks side by side on their rest. Its front is +z. .3 wide */
+export function keptBowl(s: Shape): void {
+  bowl(s, [0, 0, 0], .082, .066, CHINA, CHINA, least(s) ? 7 : 18); if (least(s)) return; turned(s, [0, .052, 0], [[.074, 0], [0, .002]], plain([.36, .23, .09], { wet: 1 }), 16);
+  // noodles combed into one fold, as one does it for a guest, two greens and half an egg
+  for (let i = 0; i < 9; i++) { const x = -.04 + i * .0085, w = Math.sqrt(Math.max(0, .064 ** 2 - x * x)); s.tube([[x, .05, -w * .8], [x * .9, .061, -w * .2], [x * .92, .061, w * .3], [x, .05, w * .8]], .0034, plain([.68, .55, .3], { wet: .6 }), 4); }
+  for (const z of [-.02, .012]) soft(s, [.047, .056, z], [.02, .006, .013], plain([.1, .26, .05], { wet: .5 }), 3, 6); turned(s, [-.044, .056, .022], [[.018, 0], [.017, .006], [0, .008]], CHINA, 10); turned(s, [-.044, .0645, .022], [[.009, 0], [0, .003]], plain([.6, .28, .03], { wet: .5 }), 8);
+  s.box([.108, 0, .034], [.142, .012, .05], CHINA, { bevel: .003, skip: 'y' }); for (const x of [.12, .13]) s.tube([[x, .015, .055], [x, .011, -.11]], .0032, RED_WOOD, 5, true);
+}
+/** the top of a card table, hung on the wall as it is while they sweep, with every tile still on it: they are glued. .8 wide and high, its back at z = 0, its foot at y = 0 */
+export function gluedTop(s: Shape, r: Dice): void {
+  const w = .4, felt = p('plaster-teal', [.12, .55, .3], { grime: .25 }), ivory = plain([.62, .58, .46], { wet: .6 }), back = plain([.03, .22, .1], { wet: .6 }), glue = plain([.5, .27, .05], { wet: 1 });
+  s.box([-w + .05, .05, .004], [w - .05, w * 2 - .05, .036], felt, { skip: 'z' }); for (const a of [0, w * 2 - .055]) { s.box([-w, a, .002], [w, a + .055, .05], WOOD, { bevel: .005 }); s.box([-w + a, .055, .002], [-w + a + .055, w * 2 - .055, .05], WOOD, { bevel: .005 }); }
+  if (least(s)) return; for (const x of [-.2, .2]) { s.tube([[x, w * 2 - .01, .02], [x * .1, w * 2 + .16, .012]], .004, plain([.3, .22, .12]), 3); } s.box([-.03, w * 2 + .15, 0], [.03, w * 2 + .175, .03], STEEL);
+  /** one tile that stands out of the board, in its bead of glue, which ran down before it was hard */
+  const tile = (x: number, y: number, a: number, b: number, up: number): void => { s.box([x - a - .004, y - b - .005, .036], [x + a + .004, y + b + .003, .0385], glue, { skip: 'z' }); s.box([x - a, y - b, .037], [x + a, y + b, .037 + up * .4], back, { skip: 'z' }); s.box([x - a, y - b, .037 + up * .4], [x + a, y + b, .037 + up], ivory, { skip: 'z' }); if (r() < .3) { const L = between(r, .015, .05), X = x + between(r, -a, a) * .7; s.tube([[X, y - b, .039], [X, y - b - L, .039]], .0022, glue, 4); s.box([X - .003, y - b - L - .006, .037], [X + .003, y - b - L, .043], glue, { bevel: .002 }); } };
+  for (let q = 0; q < 4; q++) for (let i = 0; i < 13; i++) { const v = -.222 + i * .037, gone = q === 2 && i === 8, [x, y] = q === 0 ? [v, w - .265] : q === 1 ? [.265, w + v] : q === 2 ? [v, w + .265] : [-.265, w + v], [a, b] = q % 2 ? [.0125, .017] : [.017, .0125]; if (gone) { s.box([x - .02, y - .016, .036], [x + .02, y + .016, .0375], glue, { skip: 'z' }); continue; } tile(x!, y!, a!, b!, .046); }
+  for (let i = 0; i < 14; i++) tile(between(r, -.17, .17), w + between(r, -.17, .17), i % 2 ? .017 : .0125, i % 2 ? .0125 : .017, .02);
+  // a teacup that somebody glued down with the rest, out of the board like a peg
+  s.tube([[.08, w - .06, .037], [.08, w - .06, .085]], .03, CHINA, 12, true);
+}
+/** the one umbrella of oiled silk: it hangs by its tip, a third open, and the lamp comes through it. From a hook at the origin, .86 down */
+export function silkUmbrella(s: Shape): void {
+  const silk = plain([.8, .27, .02], { wet: 1, glow: .1 }), n = 8, rim = .25, top = -.07, foot = -.53, far = least(s) > 0;
+  const at = (a: number, v: number, slack = .13): V3 => { const q = (rim * Math.sin(v * 1.35) ** .8) * (1 - slack * Math.abs(Math.sin(a * n / 2)) * v), y = top + (foot - top) * v ** 1.15 + Math.abs(Math.sin(a * n / 2)) * .035 * v ** 6; return [Math.cos(a) * q, y, Math.sin(a) * q]; };
+  s.tube([[0, 0, 0], [0, -.86, 0]], .007, WOOD, far ? 3 : 6); cloth(s, (u, v) => at(-u * 6.2832, 1 - v), far ? n : n * 4, far ? 2 : 6, silk, {}); if (far) return;
+  turned(s, [0, top - .012, 0], [[.02, 0], [.012, .03], [0, .036]], BRASS, 8); for (let i = 0; i < n; i++) { const a = i / n * 6.2832, line = [0.04, .3, .6, .85, 1.03].map((v) => at(a, v, 0)); s.tube(line.map(([x, y, z]) => [x * .985, y - .003, z * .985] as V3), .0035, PALE, 4); const [x, y, z] = at(a, .55, 0); s.tube([[x * .96, y, z * .96], [0, foot + .02, 0]], .0028, PALE, 3); }
+  s.tube([[0, -.76, 0], [0, -.86, 0]], .014, RED_WOOD, 8, true); s.box([-.014, foot + .005, -.014], [.014, foot + .035, .014], WOOD, { bevel: .004 });
+}
 /** a bowl somebody has just left, with noodles in it, the sticks laid across and tea beside it. .34 wide */
 export function halfEaten(s: Shape, r: Dice): void {
   bowl(s, [0, 0, 0], .078, .062, CHINA, CHINA, least(s) ? 7 : 16); if (least(s)) return; turned(s, [0, .036, 0], [[.062, 0], [0, .003]], plain([.3, .17, .06], { wet: 1 }), 14);
