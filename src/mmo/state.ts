@@ -35,6 +35,7 @@ export interface Area { id: string; name: string; under?: string; levels?: reado
 export interface Offer {
   id: string; name: string; picture: PictureId; price: number; does: string; about?: string; quality?: Quality; slot?: Thing['slot']; level?: number; better?: -1 | 0 | 1; than?: string;
   /** how many there are; left out: as many as he wants */ left?: number; /** why he can't have it just now: 'Level 4', 'Sold out'. Too few coins the window sees by itself */ not?: string | null;
+  /** it is his by now and lies in the bag: this puts it on. Left out: it is not his, or he wears it. False: it did not happen */ wear?(): boolean;
 }
 /** A shop, while its window is open. The screen draws it and asks; whoever owns the shop does it, pays, saves, and writes `stock` anew */
 export interface Shop {
