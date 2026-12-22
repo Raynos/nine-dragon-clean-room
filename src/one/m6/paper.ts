@@ -39,7 +39,7 @@ function aged(c: Pen, r: () => number): void {
 }
 
 /** one piece of papered wall: its two corners, flat along x or along z, in the section's own frame, and the side it looks to */
-export interface Sheet { section: string; pattern: Pattern; lo: V3; hi: V3; flat: 0 | 2; side: 1 | -1 }
+export interface Sheet { section: string; pattern: Pattern; lo: V3; hi: V3; flat: 0 | 2; side: 1 | -1; /** it has come loose: its foot stands out from the wall by this much (m), and one sees its back too */ hangs?: number }
 /** The papers as meshes, for `things` of the place. `follow` puts them where the house is; none of it exists where nothing is drawn (a test) */
 export function papers(sheets: readonly Sheet[]): { all: THREE.Mesh[]; follow(h: House | null): void } {
   const all: THREE.Mesh[] = [], of: string[] = []; if (typeof document === 'undefined') return { all, follow() {} };
@@ -49,10 +49,11 @@ export function papers(sheets: readonly Sheet[]): { all: THREE.Mesh[]; follow(h:
   };
   for (const key of new Set(sheets.map((s) => `${s.section} ${s.pattern}`))) {
     const [section, pattern] = key.split(' ') as [string, Pattern], pos: number[] = [], normal: number[] = [], uv: number[] = [], index: number[] = [];
-    for (const { lo, hi, flat, side } of sheets.filter((s) => s.section === section && s.pattern === pattern)) {
-      const n = pos.length / 3, along = flat === 0 ? 2 : 0, at = (u: number, y: number): void => { const p = [0, y, 0]; p[flat] = lo[flat]; p[along] = u; pos.push(...p); normal.push(flat === 0 ? side : 0, 0, flat === 2 ? side : 0); uv.push(u / WIDE, y / WIDE); };
+    for (const { lo, hi, flat, side, hangs = 0 } of sheets.filter((s) => s.section === section && s.pattern === pattern)) {
+      const n = pos.length / 3, along = flat === 0 ? 2 : 0, at = (u: number, y: number): void => { const p = [0, y, 0]; p[flat] = lo[flat] + (y === lo[1] ? side * hangs : 0); p[along] = u; pos.push(...p); normal.push(flat === 0 ? side : 0, 0, flat === 2 ? side : 0); uv.push(u / WIDE, y / WIDE); };
       at(lo[along], lo[1]); at(hi[along], lo[1]); at(hi[along], hi[1]); at(lo[along], hi[1]);
       if ((flat === 2) === (side > 0)) index.push(n, n + 1, n + 2, n, n + 2, n + 3); else index.push(n, n + 2, n + 1, n, n + 3, n + 2);
+      if (hangs) index.push(...index.slice(-6).reverse());
     }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(normal, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(index);
     const mesh = new THREE.Mesh(g, wears(pattern)); mesh.name = `paper ${key}`; mesh.receiveShadow = true; mesh.frustumCulled = false; mesh.position.y = -900; all.push(mesh); of.push(section);

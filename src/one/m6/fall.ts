@@ -10,6 +10,7 @@ import { M } from '../../metrics';
 import { type HourLight } from '../../look/light/hour-light';
 import { toSun } from '../../look/light/hours';
 import { swing, worn } from './dress';
+import { Homes } from './homes';
 import { carries, COUNT, sceneOf, stairOf, type StairMark } from './more';
 
 /**
@@ -76,8 +77,8 @@ export class Fall implements Extra {
     game.put({ at: { x: 1, y: 50, z: 0 }, facing: -Math.PI / 2 }); this.house = new House(s, seed); this.free = carries(game, s);
     // the twelve behind the dresser are the ones who never got down the stair. If it was clear the room has a table and a kettle in it, and nobody
     const [dresser] = this.house.jams; if (stair === 'clear') { dresser.open = true; dresser.people = 0; } else dresser.people = COUNT.twelve;
-    settle(this.house, s, beat); this.was = this.house.part; game.cam.yaw = game.hero.facing + Math.PI; game.cam.pitch = -0.2; game.cam.cut();
-    this.tally = new Tally(stair); this.tally.settle(Tally.goal(this.house, stair)); game.extras.add(this); falls.set(game, this); worn.by = this.house;
+    settle(this.house, s, beat); this.was = this.house.part; game.cam.yaw = game.hero.facing + Math.PI + (beat === 'open-room' ? 0.32 : 0); /* (so that he does not stand before the four at their table) */ game.cam.pitch = -0.2; game.cam.cut();
+    this.tally = new Tally(stair); this.tally.settle(Tally.goal(this.house, stair)); game.extras.add(this); falls.set(game, this); worn.by = this.house; this.homes = new Homes(game);
   }
   /** the house of this place, as it stands; anew if a beat is begun again */
   static of(game: Game, beat: FallBeat, fresh: boolean): Fall { const f = falls.get(game); if (f && !fresh) return f; f?.stop(); return new Fall(game, beat); }
@@ -99,12 +100,18 @@ export class Fall implements Extra {
     if (p === 'doors') game.cue('second-door'); if (p === 'dust') { game.cue('listen'); game.cue('dust'); } if (p === 'peng') game.cue('wardrobe');
     if (p === 'stair') game.cue('one-stair'); if (p === 'quiet') game.hero.soft = 'soft';
   }
-  private lights: { swings: THREE.PointLight; way: THREE.PointLight } | null = null;
+  /** plaster keeps running from the torn edge of the uppermost walls */
+  private trickle = 0;
+  private trickles(dt: number): void {
+    if (later(this.house.part, 'well') || (this.trickle -= dt) > 0) return; this.trickle = 0.25 + 0.5 * Math.random(); const flat = this.house.apart.section('flat'), back = Math.random() < 0.35, u = Math.random() * 2 - 1;
+    (this.view as unknown as { cloud(at: Vec, wide: number, up: number): void }).cloud(flat.world(back ? { x: -6.8, y: 2.6, z: u * 4.6 } : { x: u * 6.6, y: 2.6, z: Math.random() < 0.5 ? -4.8 : 4.8 }), 0.12, 0.15);
+  }
+  readonly homes: Homes; private lights: { swings: THREE.PointLight; way: THREE.PointLight } | null = null;
   draw(dt: number): void {
     const { game, house } = this;
-    // (floors, walls, furniture and lamps are dress.ts's: the view gets a house without lamps and without the block of light that shows the way)
-    this.view ??= new ApartView(Object.create(house, { lamps: { value: [] }, light: { value: null } }) as House, this.group(), { bare: true, shards: new THREE.Color(0.3, 0.22, 0.15) });
-    this.view.draw(dt, game.hero.pos, game.camera); evening(game.light); swing.tick(house, dt, game.hero.pos); worn.papers?.(house);
+    // (floors, walls, furniture and lamps are dress.ts's: the view gets a house without lamps, without its plain people and without the block of light that shows the way)
+    this.view ??= new ApartView(Object.create(house, { lamps: { value: [] }, light: { value: null }, people: { value: [] } }) as House, this.group(), { bare: true, shards: new THREE.Color(0.3, 0.22, 0.15) });
+    this.view.draw(dt, game.hero.pos, game.camera); evening(game.light); this.trickles(dt); swing.tick(house, dt, game.hero.pos); this.homes.draw(house, dt); worn.papers?.(house);
     if (!this.lights) { this.lights = { swings: new THREE.PointLight(0xffb060, 16, 9, 1.7), way: new THREE.PointLight(0xff7a22, 13, 7, 1.6) }; this.own?.add(this.lights.swings, this.lights.way); }
     const { swings, way } = this.lights; swings.position.copy(swing.near); swings.intensity = swing.lit ? 16 : 0; way.position.copy(swing.way);
   }
@@ -119,7 +126,7 @@ export class Fall implements Extra {
     if (this.broken) return; this.broken = true; if (worn.by === this.house) worn.by = null; this.free(); const { game, house, scene } = this, { world } = game.fight.phys;
     for (const s of house.apart.sections) { for (const p of [...s.pieces, ...s.loads]) world.removeRigidBody(p.body); if (s.frame) world.removeRigidBody(s.frame); }
     world.removeRigidBody((house as unknown as Inside).bar); for (const r of house.rings) scene.place.anchors.removeBuilding(r.a.id);
-    game.hero.empty(); game.hero.soft = null; game.fight.moves = this.moves as typeof game.fight.moves; game.extras.delete(this); falls.delete(game); worn.papers?.(null);
+    game.hero.empty(); game.hero.soft = null; game.fight.moves = this.moves as typeof game.fight.moves; game.extras.delete(this); falls.delete(game); worn.papers?.(null); this.homes.stop();
     this.own?.removeFromParent(); game.scene.fog = this.fog;
   }
 }
@@ -133,8 +140,9 @@ function evening(light: unknown): void {
   air.light.sun = { ...(air.light.sun as object), dir }; air.light.again();
 }
 
-export const fall = (beat: FallBeat): Beat => ({ game, fresh }) => {
-  const f = Fall.of(game, beat, fresh), until = UNTIL[beat];
+export const fall = (beat: FallBeat): Beat => async ({ game, fresh }) => {
+  const f = Fall.of(game, beat, fresh), until = UNTIL[beat]; // (nobody sees the table without the four: it is dark until they are there, but not for ever)
+  await Promise.race([f.homes.come, new Promise<void>((r) => { setTimeout(r, 9000); })]);
   if (beat === 'open-room') game.cue('open-room');
   return {
     hands: 'all', get count() { return String(f.tally.now); }, get prompt() { return f.house.offer; },

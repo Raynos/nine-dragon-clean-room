@@ -13,6 +13,7 @@ import { lantern } from '../../look/parts/parts';
 import { type Paint, Shape, type V3 } from '../../look/parts/shape';
 import { around, neighbours } from './city';
 import { dress, worn } from './dress';
+import { furnish, roofThings } from './furnish';
 import { papers } from './paper';
 import { POCKET, yard } from './fall';
 import { FLOORS, type Sign, signs } from './signs';
@@ -83,7 +84,7 @@ export const red: BuildPlace = async () => {
   for (let i = 0; i < 30; i++) hang.push({ name: 'strips', cell: 1 + Math.floor(dice(i, 6) * 3), at: [-11.6 + i * 0.8 + 0.3 * dice(i, 1), seam + 0.05 * (dice(i, 2) - 0.5), front + 0.045], size: [0.22, 0.67] });
   const solids = all.map(([b]) => b);
   return {
-    look: { shapes: { red: s, city } }, things: await signs(hang), ground: { solids, anchors }, solids: lights(solids.filter((b) => b.hx * b.hy * b.hz > 0.4)), lamps: s.lamps, lights: { clock: 17.4 },
+    look: { shapes: { red: s, city } }, things: [...await signs(hang), ...await roofThings()], ground: { solids, anchors }, solids: lights(solids.filter((b) => b.hx * b.hy * b.hz > 0.4)), lamps: s.lamps, lights: { clock: 17.4 },
     marks: {
       start: mark(0, down, front + 11, Math.PI), door: mark(0, down + 0.48, front + 0.75, Math.PI), foot: mark(-1.5, down, front + 5.5, Math.PI), table: mark(4.4, down, front + 6, 2.4), kang: mark(0.9, down + 0.48, front + 0.35, -0.3), yun: mark(2.6, down, front + 4.4, Math.PI),
       edge: mark(0.6, 0, front - 1.2, Math.PI), hoist: mark(HOIST.x, 0.12, HOIST.z, Math.PI), doorway: mark(0, 0, 0, 0), roof: mark(1, 0, 4, Math.PI), supper: mark(6, down, front + 4.5, Math.PI),
@@ -97,7 +98,7 @@ export const red: BuildPlace = async () => {
 const FREE = { x0: -40, x1: 40, z0: -15, z1: 40 } as const;
 /** the light of its lamps, where the kit's house hangs them (src/kit/bouts/house.ts, LAMPS): x, y, z and how strong */
 const LIT: readonly (readonly [number, number, number, number])[] = [[-3.5, 52.2, -2, 30], [3.5, 52.2, 2, 30], [-3.5, 48.8, 0, 26], ...[0, 1, 2, 3, 4].flatMap((f) => [-9.4, -3].map((x) => [x, 37.2 - f * 3.2, 0, 20] as const)), [0, 21.6, -4, 20], [6, 19.4, -4, 20], ...[4, 14].map((z) => [10, 15, z, 22] as const), ...[0, 1, 2, 3].map((f) => [4, 14.8 - f * 3.2, 26.9, 20] as const)];
-export const house: BuildPlace = () => {
+export const house: BuildPlace = async () => {
   const { solids } = yard(), s = new Shape(), city = new Shape(), { at, wide, deep, tall, door } = POCKET, wall = 0.24;
   // the pocket: a brick niche off the landing, in one place only (fall.ts, POCKET)
   const x1 = at.x + deep, z0 = at.z - wide / 2, z1 = at.z + wide / 2, p: Solid[] = [
@@ -107,9 +108,9 @@ export const house: BuildPlace = () => {
   for (const b of solids.slice(1)) s.box(lo(b), hi(b), b.hy < 0.1 ? WOOD : { ...OLD, tint: [0.8, 0.86, 0.84] });
   s.lamp({ at: [at.x + 0.7, at.y + 1.9, at.z], colour: WARM, power: 6, reach: 6, kind: 'lamp' });
   // (the roof of the block in the drawing is where this house has its top floor)
-  neighbours(city, 50, FREE); const { movers, sheets } = dress(), paper = papers(sheets); worn.papers = paper.follow; const every = [...solids, ...p];
+  neighbours(city, 50, FREE); const { movers, sheets, groups } = dress(), paper = papers(sheets), stuff = await furnish(groups); worn.papers = (h) => { paper.follow(h); stuff.follow(h); }; const every = [...solids, ...p];
   return {
-    look: { shapes: { ground: s, city }, movers }, things: paper.all, ground: { solids: every }, solids: lights(every), lamps: [...s.lamps, ...LIT.map(([x, y, z, power]) => ({ at: [x, y, z] as V3, colour: WARM, power, reach: 9, kind: 'lamp' as const }))], lights: { clock: 18.1 },
+    look: { shapes: { ground: s, city }, movers }, things: [...paper.all, ...stuff.all], ground: { solids: every }, solids: lights(every), lamps: [...s.lamps, ...LIT.map(([x, y, z, power]) => ({ at: [x, y, z] as V3, colour: WARM, power, reach: 9, kind: 'lamp' as const }))], lights: { clock: 18.1 },
     marks: { start: { at: { x: 1, y: 50.03, z: 0 }, facing: -Math.PI / 2 } }, box: { min: { x: -13, y: 45, z: -7 }, max: { x: 15, y: 53, z: 7 } },
   };
 };
