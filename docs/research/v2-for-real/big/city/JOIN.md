@@ -1483,6 +1483,31 @@ the largest** (12)
 
 <!-- end of lists -->
 
+## What counts as standing
+
+By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes faster"):
+
+- **One storm is enough.** A part counts as standing for its District once nothing falls in
+  one full storm: normal load, small blocks, the city's own wind, with every neighbour that
+  carries it or leans on it in the test.
+- **The strict test stays for the Red Door and its neighbours** (`redblock` and `redwalls`
+  in `freeze.txt`): five times with shaken weights, and nothing over 85% of its strength.
+- Everywhere else shaken weights and the 85% hold nothing up. What they find goes on the
+  list below, for the owner.
+- A part that hasn't had that storm in its newest shape isn't standing. It is "not tested".
+
+### Weak, but allowed
+
+| Part | What is weak | Found by |
+|---|---|---|
+| cross E.1 | 88% of its strength used | skeleton's storm, 7cd7c9ff |
+| the Drum | 85% used, New Tower on it | skeleton's storm, 8af15939 |
+| whole city | 9 pins hold like clamps | pins.py, 910b377b |
+| whole city | 7 feet stood over an edge | edges.py, 910b377b |
+
+The seven feet belong to the old gate stair, which has been replaced. The next join shows
+whether they are gone. The list isn't complete: parts whose owners sent no figure are missing.
+
 ## How the whole city will be tested
 
 The city is made of structures that share nothing but rock. By far the largest is made of

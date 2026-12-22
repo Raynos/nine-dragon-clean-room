@@ -1,5 +1,5 @@
 """The one line that heads every report on a joined city.   python first.py [try]
-It only gathers what the checks wrote down for this very city: tested as drawn, pins that are clamps, pieces that hang, feet over an edge, feet that slide, ways on foot. A check that did not run says so; it never counts as 0.
+It only gathers what the checks wrote down for this very city: tested as drawn, pins that are clamps, pieces that hang, feet over an edge, feet that slide, ways on foot. A check that did not run says so; it never counts as 0. Writes state.json too: ways, places, houses and homes, each with how many of all are open; whoever publishes a city takes a new one only if none of them got worse.
 Before the lock: 100%, then 0 four times, then all ways. Writes the line into versions.json. A collapse run adds of itself whether the load from leaning was counted."""
 import json, os, sys
 def line(get,name):
@@ -13,4 +13,9 @@ if __name__=='__main__':
         f=f'{D}/{k}.json'; q=json.load(open(f)) if os.path.exists(f) else None; return q if q and q.get('version')==V['id'] else None
     V['first']=line(get,f"city {V['id']} of commit {V['commit']}")+(f"; NOT IN IT: {V['missing']}" if V.get('missing') else ''); t=D+'/versions.json.new'
     with open(t,'w') as f: json.dump(V,f,indent=1)
-    os.replace(t,D+'/versions.json'); print('FIRST LINE:',V['first'])
+    os.replace(t,D+'/versions.json'); f,h=get('floors'),get('homeways'); n=lambda l:[sum(l),len(l)]
+    if f and h:      # state.json: the numbers that must not get worse from join to join, each [good, all]
+        one=[p['how']=='reached' for p in f['places'] if set(p['missions'].split())&set('123456')]
+        with open(D+'/state.json','w') as o: json.dump(dict(version=V['id'],commit=V['commit'],ways=n([w[1] for w in f['ways']]),places=n([p['how']=='reached' for p in f['places']]),places_levels_1_to_6=n(one),houses=[sum(h['houses'][k][j] for k in ('below','above')) for j in ('reached','houses')],homes=h.get('lock')),o)
+        print('STATE:',open(D+'/state.json').read())
+    print('FIRST LINE:',V['first'])
