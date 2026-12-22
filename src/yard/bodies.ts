@@ -15,6 +15,7 @@ import { tellProgress, type Foe } from '../foes/foe';
 import { BLOW } from '../hero/anim/animator';
 import { MORE, phaseOf, type BlowName } from '../hero/anim/blows';
 import { finisherOf, setPiece } from '../hero/anim/clips';
+import { emptyHands } from '../hero/anim/pose';
 import type { FacePose } from '../hero/anim/face';
 import { COURIER_OUTFIT } from '../hero/garments';
 import { GANG, type GangKind, type GangRole } from '../hero/gang';
@@ -201,7 +202,7 @@ export class FoeBody {
       st.face = told ? FACES.wind : FACES.blow;
     }
     if ((f.kind.id as string) === 'luk') this.luk(f, st, dt); else if ((f.kind.id as string) === 'tsang') this.tsang(f, st);
-    this.body.update(dt, st);
+    emptyHands(this.body); this.body.update(dt, st);
     if (this.thing?.follow) { this.body.group.updateMatrixWorld(true); this.thing.follow(st.clip?.u ?? 0); }
   }
 }

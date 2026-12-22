@@ -96,6 +96,21 @@ export class Solver {
   readonly restYaw = { L: 0, R: 0 };
   private id: Record<string, number>;
   private relHand: Record<Side, Quaternion>;
+  /** 0 to 1: a hand that nothing asks for and that hangs has its thumb ahead and its palm to the thigh. Without it the forearm's hinge alone turns it, and the back of the hand looks forward */
+  readonly hangs: Record<Side, number> = { L: 0, R: 0 };
+  private readonly thumb: Record<Side, Vector3> = { L: new Vector3(), R: new Vector3() };
+  private readonly _u = new Vector3(); private readonly _t = new Vector3(); private readonly _w = new Vector3(); private readonly _x = new Vector3(); private readonly _tq = new Quaternion(); private readonly _fq = new Quaternion();
+  /** the turn about the forearm, in the forearm's own space, that brings the thumb round to the front; the lower the arm hangs the more of it */
+  private hang(s: Side, f: number, hb: number, rot: Quaternion, weight: number, h: { curl: number }): void {
+    const { wq, wp, id } = this, u = this._u.subVectors(wp[hb], wp[f]).normalize(), low = clamp((-u.y - 0.45) / 0.35, 0, 1) * weight; if (low < 0.01) return;
+    const t = this._t.copy(this.thumb[s]).applyQuaternion(rot).applyQuaternion(wq[f]), to = this._w.set(-0.42 * SX[s], 0, 0.9).applyQuaternion(wq[id.chest]);
+    t.addScaledVector(u, -t.dot(u)); to.addScaledVector(u, -to.dot(u)); if (t.lengthSq() < 1e-4 || to.lengthSq() < 1e-3) return;
+    const by = Math.atan2(u.dot(this._x.crossVectors(t, to)), t.dot(to));
+    // (tired fingers are never straight)
+    h.curl = Math.max(h.curl, 0.34 * low);
+    // (a forearm turns that far and no further)
+    this._tq.setFromAxisAngle(u, clamp(by, -1.2, 1.2) * low); this._fq.copy(wq[f]); rot.premultiply(this._fq).premultiply(this._tq).premultiply(this._fq.invert());
+  }
   private gripLocal: Record<Side, Quaternion> = { L: new Quaternion(), R: new Quaternion() };
   private gripAt: Record<Side, Vector3> = { L: new Vector3(), R: new Vector3() };
   /** Elbow and knee bends of the last solve, radians (0 straight), for the tests. */
@@ -111,6 +126,7 @@ export class Solver {
     this.thigh = P[id.thighL].distanceTo(P[id.shinL]); this.shin = P[id.shinL].distanceTo(P[id.footL]);
     this.relHand = { L: rig.restQ[id.foreL].clone().invert().multiply(rig.restQ[id.handL]), R: rig.restQ[id.foreR].clone().invert().multiply(rig.restQ[id.handR]) };
     for (const s of SIDES) {
+      const hand = id['hand' + s]; this.thumb[s].copy(P[rig.finger(s, 0, 0)]).sub(P[hand]).applyQuaternion(rig.restQ[hand].clone().invert());
       const f = _d.set(0, 1, 0).applyQuaternion(rig.restQ[id['toe' + s]]);
       this.restYaw[s] = Math.atan2(f.x, f.z);
       if (grips) { this.gripLocal[s].copy(grips['grip' + s].q); const at = grips['grip' + s].pos; if (at) this.gripAt[s].copy(at); }
@@ -258,6 +274,7 @@ export class Solver {
         _q2.copy(wq[f]).invert().multiply(h.rot);
         _q3.slerp(_q2, Math.min(1, h.rotW));
       }
+      if (this.hangs[s] > 0 && h.rotW < 1) this.hang(s, f, hb, _q3, this.hangs[s] * (1 - Math.max(0, h.rotW)), h);
       localQ[hb].copy(_q3); wq[hb].multiplyQuaternions(wq[f], _q3);
       // half the hand's twist about the forearm goes to the twist bone
       _q2.copy(_q3).multiply(_q.copy(this.relHand[s]).invert());
@@ -345,4 +362,9 @@ export class Solver {
       }
     }
   }
+}
+
+/** a hand with a thing in it holds it as it did: only an empty one turns as it hangs. Before the body's update */
+export function emptyHands({ sockets, anim }: { sockets: Readonly<Record<'gripL' | 'gripR', { children: readonly unknown[] }>>; anim: { S: Solver } }): void {
+  const { hangs } = anim.S; hangs.L = sockets.gripL.children.length ? 0 : 1; hangs.R = sockets.gripR.children.length ? 0 : 1;
 }

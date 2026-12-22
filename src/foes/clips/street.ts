@@ -5,7 +5,9 @@
 // A foe's wind-up is the player's warning, and it is most of a second long. So it is a picture before it is a movement: he
 // is in it by 0.45, sinks a little further into it until 0.8, and the blow itself is the last fifth (index.ts, `clockOf`).
 import type { Blow } from '../../hero/anim/blows';
-import { key } from './key';
+import { key, inChest } from './key';
+
+const AHEAD = [0, 0, 1] as const;
 
 /** the cleaver hangs by his knee and his head is down: he walks as if you were a door */
 const LOW = [[-52, -52, 0.5], [-14, -34], 90, [-8, -10, 17, 0], [0.02, 0.09, 0], [0.31, -0.24, 0.24]] as const;
@@ -42,15 +44,17 @@ export const STREET = {
   },
   /** a big man who waits: one shoulder round, then the other, and a breath that lifts all of him */
   docker_rolls: {
-    keys: [
-      key(0, [-58, -46, 0.52], [-20, 4], 90, [0, 0, 8, 0], [0, 0.08, 0], [0.4, -0.31, 0.22]),
-      key(0.5, [-62, -38, 0.5], [-24, 10], 90, [-6, -14, 12, -5], [0.01, 0.09, -0.02], [0.41, -0.33, 0.18]),
-      key(1, [-56, -48, 0.52], [-18, 2], 90, [0, 0, 14, 0], [0.02, 0.11, 0], [0.38, -0.28, 0.27]),
-      key(1.5, [-54, -50, 0.52], [-18, 0], 90, [6, 14, 12, 5], [0.01, 0.09, 0.02], [0.42, -0.22, 0.2]),
-      key(2.2, [-58, -45, 0.52], [-20, 4], 90, [0, 0, 1, 0], [-0.01, 0.04, 0], [0.42, -0.31, 0.18]),
-      key(3, [-58, -46, 0.52], [-20, 4], 90, [0, 0, 8, 0], [0, 0.08, 0], [0.4, -0.31, 0.22]),
-    ],
-    steps: [], free: 'fist', loop: 5,
+    empty: true,
+    // (his arms hang off his shoulders and swing a little after them)
+    keys: inChest([
+      { t: 0, hand: [-0.36, -0.4, 0.12], to: AHEAD, off: [0.36, -0.4, 0.12], trunk: [0, 0, 8, 0], hips: [0, 0.08, 0] },
+      { t: 0.5, hand: [-0.35, -0.42, 0.14], to: AHEAD, off: [0.38, -0.36, 0.08], trunk: [-6, -14, 12, -5], hips: [0.01, 0.09, -0.02] },
+      { t: 1, hand: [-0.35, -0.4, 0.16], to: AHEAD, off: [0.35, -0.4, 0.16], trunk: [0, 0, 14, 0], hips: [0.02, 0.11, 0] },
+      { t: 1.5, hand: [-0.38, -0.36, 0.08], to: AHEAD, off: [0.35, -0.42, 0.14], trunk: [6, 14, 12, 5], hips: [0.01, 0.09, 0.02] },
+      { t: 2.2, hand: [-0.37, -0.39, 0.09], to: AHEAD, off: [0.37, -0.39, 0.09], trunk: [0, 0, 1, 0], hips: [-0.01, 0.04, 0] },
+      { t: 3, hand: [-0.36, -0.4, 0.12], to: AHEAD, off: [0.36, -0.4, 0.12], trunk: [0, 0, 8, 0], hips: [0, 0.08, 0] },
+    ]),
+    steps: [], free: 'open', loop: 5,
   },
   /** straight up over his shoulder and straight down, stepping in: how you go through a joint of pork */
   cleaver_chop: {
@@ -108,6 +112,7 @@ export const STREET = {
   },
   /** you came too close to be charged: he drops under you, both hands low, and throws you like a sack */
   docker_heave: {
+    empty: true,
     keys: [
       key(0, ...BROAD),
       key(0.22, [-52, -52, 0.5], [-20, -20], 180, [0, 0, 26, 0], [-0.02, 0.2, 0], [0.38, -0.34, 0.24]),
@@ -125,6 +130,7 @@ export const STREET = {
   },
   /** before the charge: shoulder down at you, back leg dug in, everything on it. He is gone at 1, and runs */
   docker_charge: {
+    empty: true,
     keys: [
       key(0, ...BROAD),
       key(0.22, [-70, -30, 0.46], [-30, 10], 90, [14, 12, 24, 0], [-0.06, 0.16, 0], [0.34, -0.22, 0.3]),

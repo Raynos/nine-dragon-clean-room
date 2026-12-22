@@ -6,6 +6,7 @@ import { angDiff } from '../core/rng';
 import { Worn } from '../faces/worn';
 import { bucketIn, worn } from '../foes/clips/crew';
 import type { GangRole } from '../hero/gang';
+import { emptyHands } from '../hero/anim/pose';
 import { create, type Hero } from '../hero/hero';
 import type { Parts } from '../yard/parts';
 import type { HeroState } from '../hero/state';
@@ -53,7 +54,7 @@ export class Standing implements Extra {
     // (half a second under the floor is enough; after that it would only cost)
     if (this.under && ++this.warm > 30) { this.body.group.visible = false; return; }
     const { st, pos } = this; Object.assign(st.pos, pos); st.pos.y -= this.under; st.facing = this.facing; const at = this.looks?.() ?? null; st.lookAt = at && { x: at.x, y: at.y + 1.5, z: at.z }; st.speak = this.speaks?.() ? 1 : 0; if (this.bears || st.stance?.startsWith('bears')) bears(st, this.bears, this.seed);
-    this.body.update(dt, st); if (this.under) for (const o of this.body.group.children) o.visible = true; if (this.level) { this.body.group.updateMatrixWorld(true); this.level(); }
+    emptyHands(this.body); this.body.update(dt, st); if (this.under) for (const o of this.body.group.children) o.visible = true; if (this.level) { this.body.group.updateMatrixWorld(true); this.level(); }
   }
   /** Not to be seen yet, but drawn, deep under the floor: a body that is first drawn when it is needed comes late by as long as its shader takes. Every size of a finished head too, or she stands there without one when the finest is wanted */
   hide(on: boolean): void {
