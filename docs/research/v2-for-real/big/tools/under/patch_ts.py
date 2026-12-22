@@ -4,18 +4,22 @@ t=open("scene.py").read(); a="        if q.get('truss'): continue\n"
 if "q.get('draw')" not in t:
     assert t.count(a)==1; open("scene.py","w").write(t.replace(a,a+"        if q.get('draw'):\n            out+=[rec(0,c,[v/2 for v in z],q['yaw'],q['mat'],q['col'],q['em'],sd,q['dist'],(b,)+tuple(q['p'])[1:]) for c,z,b in q['draw']]; continue\n"))
 
-# signs say real words, all of them from story-v2/NAMES.md. A sign picks a word that fits it, and a seed of 10000+k asks for word k: the order is WORDS below
+# signs with a name of their own, all of them from story-v2/NAMES.md: a seed of 10000+k asks for word k, the order is WORDS below. Every other sign takes the shared words
+import re
 WORDS=['市','燈','夜市','晚安','樓梯街','河底湯','即將開幕','紅門戲院','紅門大廈','第一發電站','非工作人員禁止入內','貨梯','後門','往電梯','請勿攜帶刀具','閘門']      # the first seven can hang anywhere, the rest only where they are asked for
 t=open("shot.py").read(); a="    for c in WORDS: im=Image.new('L'"
-if '# real words' not in t:
-    assert t.count(a)==1; s=''.join(WORDS); assert len(s)<96; open("shot.py","w").write(t.replace(a,f"    for c in '{s}'.ljust(96): im=Image.new('L'").replace("def glyphs(","# real words, the under city's own\ndef glyphs(",1))
+if '# my words' not in t:
+    assert t.count(a)==1; s=''.join(WORDS); assert len(s)<=64; open("shot.py","w").write(t.replace(a,f"    for c in WORDS.ljust(32)+'{s}'.ljust(64): im=Image.new('L'").replace("def glyphs(","# my words: the shared ones first, the under city's own behind them from place 32\ndef glyphs(",1))
+m=re.search(r"^WORDS='([^']*)'\+'([^']*)'",t,re.M); n0=len(m.group(1)+m.group(2)); assert n0<=32                            # how many letters the shared tool has
 t=open("look.c").read()
-if 'wglyph' not in t:
-    st=[]; n=0
+if 'wown' not in t:
+    st=[]; n=32
     for w in WORDS: st.append('{%d,%d}'%(n,len(w))); n+=len(w)
-    F="static const int WD[%d][2]={%s}; "%(len(WORDS),','.join(st))+"I int uword(int sd,int n){ if(sd>=10000)return (sd-10000)%%%d; int k[7],c=0; for(int i=0;i<7;i++)if(WD[i][1]==n)k[c++]=i; if(!c)for(int i=0;i<7;i++)if(WD[i][1]<=n)k[c++]=i; return k[(int)(hs(sd,n,77)*c)%%c]; } I float wglyph(int sd,int i,int n,float a,float b){ int w=uword(sd,n),L=WD[w][1],r=(n+1)/(L+1); if(r<1)r=1; int all=r*(L+1)-1,o=i-(n-all)/2; if(o<0||o>=all||o%%(L+1)==L)return 0; return glyph(WD[w][0]+o%%(L+1),a,b);} "%len(WORDS)
+    F="static const int WD[%d][2]={%s}; "%(len(WORDS),','.join(st))+"I float wown(int sd,int i,float a,float b){ int w=(sd-10000)%%%d; if(i<0||i>=WD[w][1]||a<0||a>=1||b<0||b>=1)return 0; return GL[WD[w][0]+i][(int)(b*32)][(int)(a*32)]/255.f; } "%len(WORDS)
     a=" static V SUN,SC,SKT,SKH;"; assert t.count(a)==1; t=t.replace(a,' '+F+a,1)
-    for a,b in (("word((un*7+gi_/2+sd)%1000,gi_,ga,gb)","wglyph((un*7+sd)%9973,gi_,cnt,ga,gb)"),("word(sd==1000?sd:(id/2*5+sd)%1000,id,(a-.08f)","wglyph(sd,id,nc,(a-.08f)"),("int nc=2*(int)fmaxf(1,roundf(lng/sml/2));","int nc=sd>=10000?WD[uword(sd,1)][1]:(int)fmaxf(1,roundf(lng/sml));")): assert t.count(a)==1,a; t=t.replace(a,b)
+    for a,b in (("ng=fread(GL,1024,96,f);","ng=fread(GL,1024,96,f); ng=ng<%d?ng:%d;"%(n0,n0)),("int nw=sd==1000?1:(int)","int LW=sd>=10000?WD[(sd-10000)%%%d][1]:2,nw=sd==1000||sd>=10000?1:(int)"%len(WORDS)),("cq=lng/(nw*2.6f-.6f)","cq=lng/(nw*(LW+.6f)-.6f)"),("int k=(int)(ll/(2.6f*cq)); float lk=ll-k*2.6f*cq;","int k=(int)(ll/((LW+.6f)*cq)); float lk=ll-k*(LW+.6f)*cq;"),("if(lk>2*cq){","if(lk>LW*cq){"),("2*cq-lk<.06f*sml","LW*cq-lk<.06f*sml"),("else if(word(sd==1000?sd:(k*7+sd)%1000,id,(a-.08f)/.84f,(1-c2-.08f)/.84f)>.5f)","else if((sd>=10000?wown(sd,id,(a-.08f)/.84f,(1-c2-.08f)/.84f):word(sd==1000?sd:(k*7+sd)%1000,id,(a-.08f)/.84f,(1-c2-.08f)/.84f))>.5f)")):
+        if a.startswith("if(lk") and t.count(a)==2: i=t.rindex(a); t=t[:i]+b+t[i+len(a):]; continue                       # the same line stands in the shop fronts' boards too
+        assert t.count(a)==1,(t.count(a),a); t=t.replace(a,b)
     # a puddle is a flat ball of water with a ragged edge. You see the wet floor through it
     a=" if((int)p->mat==6){V w=add(o,mul(d,t));"; assert t.count(a)==1
     t=t.replace(a," if((int)p->mat==7&&p->h[1]<.05f){V w=add(o,mul(d,t)); float r=sqrtf(q.x*q.x+q.z*q.z),e2=.62f*vn(w.x*1.7f,p->seed,w.z*1.7f)+.28f*vn(w.x*5.3f,p->seed,w.z*5.3f)+.10f*vn(w.x*17,p->seed,w.z*17); if(r>.25f+1.05f*e2)return 0;}\n"+a)

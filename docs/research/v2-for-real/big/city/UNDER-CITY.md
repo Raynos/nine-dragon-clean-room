@@ -12,14 +12,12 @@ a gate shuts and it is black. Then, under the river, it is gold.
 
 ## Where this stands
 
-Written on 22 December, when the first building session stopped. The city under
--12 m is a model of 12,924 pieces, `under.py` in the work folder `under/`. It
-builds. It has not been put in the shared `city/` folder.
+Written on 22 December. The city under -12 m is a model, `under.py` in the work
+folder `under/`, and the join takes it from there.
 
-Everything after this section is the older plan. Its ideas, secrets and mission
-notes still hold. **Its positions do not**: read those from `skeleton.py`. It
-has eleven districts and the skeleton has thirteen, so Coffin Row and Sparrow
-Town have no sheet yet, and the other sheets need their new places.
+The district sheets further down are measured in the model. The other parts of
+the older plan still hold for their ideas, secrets and mission notes. **Their
+positions do not**: read those from `skeleton.py`.
 
 ### Counts in the repaired tester, 22 December, under the stricter rules
 
@@ -30,11 +28,10 @@ commit 26da089c hold: a house drawn as one box counts with 1/1.8 of its strength
 the thin towers the load of a leaning wall was counted to the last round. Big
 blocks only.
 
-**A 0 here holds for that part standing alone, not for the city.** In the joined
-city of an older state (2f2020b6) Hum Street, Coffin Row and the Red Door block
-fell in the full storm, 1,247, 511 and 216 blocks, though each stood at 0 alone.
-Why is not known yet: a neighbour's weight, the wind between neighbours or the
-older leaning rule.
+**A 0 here holds for that part standing alone.** In the joined city other parts
+can fall on it or take its hold away. In the full storm of an older state Hum
+Street, Coffin Row and the switch hall went down that way, after the great arch;
+in the rounds before, they stood.
 
 | Part                                    | Fell | Of    |
 |-----------------------------------------|------|-------|
@@ -170,35 +167,6 @@ What holds them up now:
   passed in big blocks and fell in small ones: 2032 of 2946.
 - **Ties between Sparrow Town's towers** lie on steel shelves and can slide.
 
-All figures here are from the **old fast tester**, at normal load, with crowds
-and a full typhoon. "Small" cuts the blocks to 0.6 of the size. The repaired
-tester has seen none of this, so nothing here is proved.
-
-| Part, tested together        | Big blocks | Small blocks |
-|------------------------------|------------|--------------|
-| Hum Street, switch hall      | 0 / 2497   | 0 / 3871     |
-| Foundry walls, hearth        | 0 / 3033   | 0 / 4783     |
-| Foundry south walls          | 1 / 3851   | 0 / 6420     |
-| Temple, court, Kitchen Line  | 0 / 3366   | 0 / 7146     |
-| Red Door terraces, climb     | 0 / 1406   | 0 / 2581     |
-| Sparrow Town, first walls    | 0 / 4527   | 0 / 7142     |
-| Sparrow Town, second walls   | 0 / 2722   | 0 / 4519     |
-| Coffin Row                   | 0 / 2120   | 0 / 3354     |
-| Plank homes in the gaps      | 0 / 1043   | 0 / 1379     |
-| Sparrow Town, thin towers    | 0 / 955    | 0 / 3056     |
-| Red Door block, neighbours   | 0 / 379    | 0 / 1130     |
-| Lid and Black Streets        | 0 / 1852   | 0 / 2192     |
-| First Station nave           | 0 / 566    | 0 / 1042     |
-| Humped bridges               | 0 / 104    | 0 / 118      |
-| Road on legs                 | 0 / 97     | 0 / 201      |
-
-- **Still falls:** one arch over a street in the Foundry's south wall.
-- **Close to the limit:** in most walls the worst joint is at 95 to 100%. At
-  twice the load nearly every wall loses half its blocks or more.
-- **Judged too kindly:** the Red Door block and its neighbours are storey
-  shells. Drawn wall by wall, the block falls.
-- **Taken as firm:** the rock right round each beam's hole.
-
 ### What every street has now
 
 `life.py` dresses every length of street on the cliffs, in every district. The
@@ -242,48 +210,11 @@ in that check, so it has to be run again with the real one.
 Coffin Row, the quays, the Black Streets, the station and the two markets don't
 have the kit yet.
 
-### Test results of the first model, kept for the record
+### How much is spare
 
-All of these were run after both faults in `teststand.py` were fixed. The
-numbers are blocks that fell, of blocks tested, in one block size only. Double
-load means `LOAD=2`.
-
-| Part                                 | Normal load | Double load |
-|--------------------------------------|-------------|-------------|
-| Station hall                         | 0 / 566     | 0           |
-| Bars over the mouth                  | 0 / 63      | 0           |
-| Lid and Black Streets                | 0 / 1852    | 47          |
-| Lip foundry                          | 0 / 147     | 0           |
-| Gate foundry, last street            | 0 / 358     | 187         |
-| Riverside huts, flood doors          | 0 / 592     | 0           |
-| Road on legs                         | 0 / 97      | 0           |
-| Humped bridges                       | 3 / 104     | 3           |
-| Kitchen Line blocks                  | 0 / 412     | 0           |
-| Kitchen Line walls (`kit`)           | 0 / 880     | 692         |
-| Red Door terrace                     | 0 / 74      | 0           |
-| Red Door walls (`red`)               | 1 / 997     | 266         |
-| Drowned Market gallery               | 0 / 48      | 0           |
-| Coffin Row                           | 0 / 1514    | 1253        |
-| Plank homes in other walls (`slot`)  | 0 / 4213    | 426         |
-| Temple court and walls (`tem`)       | 1 / 1588    | all         |
-| Hum Street, switch hall (`hum`)      | 37 / 1014   | all         |
-| Sparrow Town, east walls (`spa`)     | 18 / 2164   | 1264        |
-| Sparrow Town, south walls (`spr`)    | 6 / 2204    | 883         |
-| Sparrow Town, towers and bridges     | 8 / 850     | 8           |
-| Foundry, west walls (`fou`)          | 7 / 1288    | all         |
-| Foundry, south walls (`fos`)         | 11 / 2659   | 621         |
-
-**So the walls of streets have no spare strength.** The project asks for twice
-the load, and every wall of streets fails that. Do not call them safe. The three
-blocks of humped bridge are 13% of the volume tested there: a bridge fails.
-
-Run earlier, on simple models that did not use the faulty code: the station hall
-stands at twice its load in every block size and falls at three times in the
-finer ones. With one pier gone it stands at normal load and falls at double. The
-lid and the bars stand at three times.
-
-**Not tested:** the station hall with rock that can fail and with the Gauge (6 m
-away) and the Lantern (12 m) beside it, and any wall in a second block size.
+Twice the load is a goal and not reached. In the first model every wall of
+streets lost half its blocks or more at twice the load, and nothing newer has
+been run at that load. Do not call the walls strong; they stand at normal load.
 
 ### The Red Door block
 
@@ -337,37 +268,33 @@ within 25 m of a point.
 7. **Slabs are good concrete in the tester unless told otherwise.** Marking them
    as new concrete changes nothing.
 8. **`under/w/` is an old copy.** Work in `under/`.
+9. **Never test a part alone when its support lies in another part.** The
+   railway's leg W1 falls alone, because only the track holds its head.
+10. **Look at the round, not only at the piece.** What falls after a bigger
+    thing has fallen is not a cause.
 
 ### What to do next, in order
 
-1. **Light.** The quays, the temple piers, the houses beside the Red Door and
-   Coffin Row were lit in the last minutes and now read at street level. The
-   view `hearth`, the foundry, is still too dark: light it from its casting pit.
-   The Black Streets (`black`) are nearly invisible.
-2. **Cameras.** `market` and `court` were moved and work. `sparrow` stands in a
-   lane but tilts up too steeply under an awning. `hearth` looks at bare rock.
-3. **Spare strength.** Run the walls with `LOAD=2`, `fou`, `hum` and `tem`
-   first, since they fall completely. Try thicker piers and shorter bays, then
-   repeat in a second block size.
-4. **Small faults.** The humped bridge that fails; the bridges `d.tie5`,
-   `d.tie12` and `d.tie17`; and `d.redu0`, which still pokes into the great
-   arch's east leg. `check.py` lists other pieces in kept space, among them the
-   approved bars, block and neighbours. Go through the list.
-5. **The station hall** with rock that can fail and both towers beside it.
-6. **Story places** from the district table, then second ways round.
-7. **Finish.** Six pictures, sheets for all thirteen districts, and then copy
-   `under.py`, and nothing else, into `city/`. The skeleton drops its solid Red
-   Door box by itself once that file is there. The additions to the tester are
-   in `patch_ts.py`. The skeleton's owner must take them too, with the longer
-   export list, or Coffin Row and the Red Door block will be tested wrongly.
+1. **All counts again** with the leaning rule of `core.py` 65e525fe, the hardest
+   first. Foundry west together with the railway and the main tower.
+2. **Homes on bare rock.** 610 free places of 8.4 by 7 m were measured on the two
+   walls. `terraces.py` draws streets with small homes there, each block with its
+   own stair, and a block is switched on only when a test has seen it stand.
+3. **The three mends** above, once they are allowed.
+4. **Small ones:** the outermost bar over the river's mouth, two stacks of plank
+   homes, `d.line1.foot1`, which stands 41% over an edge.
+5. **On foot.** Walk every street with the real body: the burial stair, the quay,
+   the ways between the districts.
+6. **Light** at street level, and pictures of every district, looked at.
+7. **One typical home of each kind, wall by wall,** as a proof for the boxes.
+8. **Twice the load,** last.
 
-How to run things, from `under/`:
+How to run things, from the folder above:
 
-- `python3 scene.py` builds, and `python3 check.py under` lists broken rules.
-- `./try.sh "d.coffin*+d.hum*"` tests groups. Results go to `try.log`.
-- `dbg.py "d.fou*"` shows what fails first. It needs the tester's own Python, in
-  `collapse/venv`.
-- From the folder above, `./mini-job pic under quay` draws one view.
+- `under/all.sh` builds once and tests every group by itself. `ONLY="Lid"` takes
+  one group.
+- `under/homes.py`, `under/bare.py`, `under/clash.py` count homes, show bare rock
+  and list what stands inside something else.
 
 ## The ground it stands on
 
@@ -455,85 +382,105 @@ nine thousand people can walk out in the ending.
 
 ## Thirteen districts, each a word a child could draw
 
-| No. | District        | Shape   | Height       | Levels | Boss         |
-|----:|-----------------|---------|--------------|--------|--------------|
-|   1 | Night Market    | Fan     | -14 to -36   | 19–20  | Pui's watch  |
-|   2 | Kitchen Line    | Comb    | -28 to -64   | 1–3    | Rail King    |
-|   3 | Red Door        | Zigzag  | -8 to -86    | 1–3    | Kang         |
-|   4 | Drowned Market  | Vault   | -88 to -118  | 4–6    | Madam Rain   |
-|   5 | Hum Street      | Ribcage | -66 to -92   | 4–6    | Foreman Wu   |
-|   6 | The Well        | Ring    | -12 to -150  | 4–6    | Mrs Yiu      |
-|   7 | Temple Street   | Brow    | -120 to -152 | 7–9    | Brother Shek |
-|   8 | Riverside       | Ribbon  | -186 to -152 | 7–9    | Lady Sung    |
-|   9 | The Foundry     | Dam     | -190 to -146 | 10–12  | Master Lo    |
-|  10 | Black Streets   | Crack   | -240 to -189 | 10–12  | Fok          |
-|  11 | First Station   | Keyhole | -246 to -203 | 10–12  | Captain Yip  |
-|  12 | Coffin Row      | -       | -            | 7–9    | Chow         |
-|  13 | Sparrow Town    | -       | -            | 13–15  | Szeto        |
+Edges are those of `districts.py`. Heights and counts were read from the model
+of 22 December. A home is counted as the upper city counts it.
 
-The under city has 13 districts and 13 shares of content, one each. Eleven are
-for levels 1 to 12. Sparrow Town and the Night Market come later. The levels are
-those of a district's camps and its head, from `story-v2/bosses-and-zone.md`.
+| District       | Shape   | Height       | Homes | Levels | Boss         |
+|----------------|---------|--------------|-------|--------|--------------|
+| Night Market   | Fan     | -186 to -14  | 72    | 19–20  | Pui's watch  |
+| Kitchen Line   | Comb    | -70 to -12   | 264   | 1–3    | Rail King    |
+| Red Door       | Zigzag  | -168 to -12  | 338   | 1–3    | Kang         |
+| Drowned Market | Vault   | -186 to -12  | 902   | 4–6    | Madam Rain   |
+| Hum Street     | Ribcage | -166 to -12  | 476   | 4–6    | Foreman Wu   |
+| The Well       | Ring    | -152 to -12  | 680   | 4–6    | Mrs Yiu      |
+| Temple Street  | Brow    | -168 to -70  | 264   | 7–9    | Brother Shek |
+| Riverside      | Ribbon  | -186 to -12  | 1,083 | 7–9    | Lady Sung    |
+| Coffin Row     | Drawer  | -167 to -12  | 523   | 7–9    | Chow         |
+| The Foundry    | Dam     | -186 to -12  | 1,510 | 10–12  | Master Lo    |
+| Black Streets  | Crack   | -240 to -187 | 0     | 10–12  | Fok          |
+| First Station  | Keyhole | -246 to -187 | 0     | 10–12  | Captain Yip  |
+| Sparrow Town   | Ladder  | -186 to -12  | 1,774 | 13–15  | Szeto        |
 
-The missions keep their own places. Tao still lands in the Night Market at level
-1, so its streets and rooms are needed then; only its camps and its head wait.
-Missions 5 to 7 still pass through Red Door.
+That is 7,886 homes by district; counted by who drew them it is 8,056. The rest
+lies on the edges, above -12 m or in places without a district. The Black Streets
+have homes behind their doors that are drawn and not counted, because they are
+cut into the rock.
+
+The levels are those of a district's camps and its head, from
+`story-v2/bosses-and-zone.md`. The missions keep their own places: Tao lands in
+the Night Market at level 1, so its streets are needed then, and only its camps
+and its head wait.
 
 ## The walk down
 
-| Level | Where                         | Height, and how you get there      |
-|------:|-------------------------------|------------------------------------|
-|     1 | Cable car, Night Market       | He falls from about +40 to -20     |
-|     2 | Station, Kitchen Line         | -28, down the market's back steps  |
-|     3 | Red Door, the stair in rain   | -14 to -86, one stair              |
-|     4 | Drowned Market                | -104, through the foot of the stair|
-|     5 | Hum Street, the theatre roof  | -78, then up to -8 by lift         |
-|     6 | Red Door block                | -62 to -8. It falls                |
-|     7 | The gap, the company lift     | -14, then far up and back          |
-|     8 | Temple Street, burial stair   | -136, then a stair to -186         |
-|     9 | Gaming house over Riverside   | -160                               |
-|    10 | Foundry, the steel gate       | -186                               |
-|    11 | Black Streets, the drains     | -186 to -240                       |
-|    12 | First Station                 | -246                               |
+| Level | Where                       | Height, and how you get there        |
+|------:|-----------------------------|--------------------------------------|
+|     1 | Cable car, Night Market     | he falls to the spur's hall, -24     |
+|     2 | Station, Kitchen Line       | the shelves at -70 and 0             |
+|     3 | Red Door, the stair in rain | the shelf at -58                     |
+|     4 | Drowned Market              | the Drum's floor, -186               |
+|     5 | Hum Street, theatre roof    | -147, then the roof at -8            |
+|     6 | Red Door block              | -58 to -8. It falls                  |
+|     7 | The gap, the company lift   | far up and back                      |
+|     8 | Temple Street, burial stair | the court, -140, then down to -186   |
+|     9 | Gaming house over Riverside | a ledge over the quay                |
+|    10 | Foundry, the steel gate     | -186                                 |
+|    11 | Black Streets, the drains   | the quay at -237, up to -199         |
+|    12 | First Station               | -243                                 |
 
 It is not one long stair. Levels 5 to 7 climb back to daylight, so the player
 sees the market again before the last drop.
 
 ## The district sheets
 
-Each share gets 40 places to enter: 10 ways between levels, 7 fights, 8 shops,
-9 homes, 6 secrets. A sheet says only what is special.
+Each district gets about 40 places to enter. The usual share is 10 ways between
+levels, 7 fights, 8 shops, 9 homes and 6 secrets; a sheet says where it differs.
+The places are a plan. In the model a way in is an open front or a doorway, and
+most of the 40 are not marked yet.
 
 ### 1. Night Market
 
-- **Streets:** three curved terraces, 18 m deep, stepping down toward the drop.
-  Alleys between stalls run downhill like the ribs of a fan.
-- **Stands on:** rock, filled level behind stone walls 7 m high.
-- **Story:** he falls through three signs into the middle terrace. The valve hall
-  is behind the top one: a round brick room with a wheel for every street.
-- **In and out:** steps from the start square, the station below, a bridge to T.
-- **Doors:** shops lead. The valve hall is the fight.
+- **Where:** inside the spur under the start, x -30 to 30, z 78 to 150. Its best
+  floors are at -24 and -39, open to the drop.
+- **Streets:** floors of a deep hall behind rows of arches. Alleys between the
+  stalls run towards the drop like the ribs of a fan.
+- **Stands on:** the spur's own frame, down to the valley floor.
+- **In and out:** steps from the start square, bridges to the main tower and to
+  the west tower (-130).
+- **Places (40):** 10 ways, 6 fights, 14 shops, 4 homes, 6 secrets.
+- **Boss:** Pui's fire watch, level 19. Until then she sells water.
+- **Story:** he falls through three signs. The valve hall is behind the top one:
+  a round brick room with a wheel for every street.
 - **Dark:** canopies go out from the edge inward. Only stoves stay lit.
-- **Only here:** six streets stay blazing when all the rest is dark.
+- **Unlike the others:** the only district inside a hall with a view of the sky.
 
 ### 2. Kitchen Line
 
-- **Streets:** five thin blocks, end-on to the valley, 14 m apart. The train runs
-  through all five at the third floor. Lanes hang between them at three heights.
-- **Stands on:** rock. Over the track each block sits on a frame of deep beams.
-- **Story:** the Rail King, on the train roof, past people's kitchens.
-- **In and out:** the station, the train, a lane into Red Door.
-- **Doors:** homes lead. Cooks sell from windows to stopped trains.
+- **Where:** west bowl, x -190 to -100, z -40 to 70, on the shelves at -70 and 0.
+- **Streets:** eight levels from -59 to -15 across thin blocks that stand end-on
+  to the valley, like the teeth of a comb.
+- **Stands on:** rock shelves. Three heavy frames with steel legs and concrete
+  rafts carry the blocks over the empty space.
+- **In and out:** the station above, the cross street (-39), stairs in the wall
+  down to Temple Street.
+- **Places (40):** 10 ways, 6 fights, 8 shops, 12 homes, 4 secrets.
+- **Boss:** the Rail King, on the train roof, past people's kitchens.
 - **Dark:** the train stops between blocks, and people lay planks to it.
-- **Only here:** ride a train roof through somebody's home.
+- **Unlike the others:** the train runs at +28 through the upper floors of these
+  blocks, so you can ride its roof through somebody's home.
 
 ### 3. Red Door
 
-- **Streets:** one cleft in the cliff, 34 m wide and 40 m deep into the rock. One
-  stair zigzags down its south side for 72 m.
-- **Stands on:** the stair is cut in rock, with stone landings.
-- **Story:** Kang at the top of the stair. The Red Door block stands alone by the
-  lift, 24 by 14 m, 18 floors, foot at -62. The crew lives over the theatre.
+- **Where:** east bowl, x 68 to 180, z -40 to 68, from the valley to the start.
+- **Streets:** 20 levels on two cliffs, with stairs that zigzag between them and
+  a broad terrace at -58 in front of the theatre.
+- **Stands on:** walls of streets on rock ledges; the block on its own raft.
+- **In and out:** stair streets in the wall, the bridge to the main tower (-150),
+  the cross street, the company lift.
+- **Places (40):** 10 ways, 9 fights, 6 shops, 9 homes, 6 secrets.
+- **Boss:** Kang, at the top of the stair.
+- **Story:** the Red Door block stands alone by the lift, 24 by 14 m, 18 floors,
+  foot at -58. The crew lives over the theatre.
 - **The fall (M6): it folds, in two steps.** First the seam at floor 7 breaks
   from the cliff side, over 9.6 of the house's 13.2 m, and 647 of the 648 blocks
   of the twelve new floors lose their hold. A few minutes later the cistern under
@@ -545,107 +492,164 @@ Each share gets 40 places to enter: 10 ways between levels, 7 fights, 8 shops,
   being checked; there are no numbers for it yet.
 - **After it:** Kang's door frame stands in the street at -14, and the crew lives
   behind it. That is the hideout.
-- **Only here:** the company lift goes past every night at the same minute.
+- **Unlike the others:** it is the one district that loses a house for good. The
+  company lift goes past every night at the same minute.
 
 ### 4. Drowned Market
 
-- **Streets:** a hall 60 by 42 m, 24 m high, with half a metre of black water on
-  the floor, so that he can wade through all of it. Two galleries of shut shops run round it.
-- **Stands on:** 15 brick piers and the vaults between them, on rock.
-- **Story:** Madam Rain, one lit sign, and the water that gives her away.
-- **In and out:** the foot of Kang's stair, a boat passage, a drain below.
-- **Doors:** secrets lead, all below the water line or up in the vaults.
+- **Where:** the foot of the Drum, x 78 to 162, z 100 to 180.
+- **Streets:** a round hall, 39 m high, with half a metre of black water on the
+  floor at -186, so that he can wade through all of it. Stalls on duckboards, a
+  gallery at -169 on twelve old pillars, and six ring streets above.
+- **Stands on:** the Drum's wall, and the pillars on rock.
+- **In and out:** two stairs from the floor to the first ring, bridges to Sparrow
+  Town at six heights and to the spur.
+- **Places (40):** 10 ways, 7 fights, 7 shops, 6 homes, 10 secrets, all of them
+  below the water line or up in the vaults.
+- **Boss:** Madam Rain, one lit sign, and the water that gives her away.
 - **Dark:** the one sign goes out. You hear the hall instead of seeing it.
-- **Only here:** pole a market boat between the piers.
+- **Unlike the others:** the only floor of water. Pole a market boat across it.
 
 ### 5. Hum Street
 
-- **Streets:** a spine tunnel 90 m long and 12 m wide. Ribs every 9 m make side
-  rooms, half of them switch rooms and half homes.
-- **Stands on:** it is cut in solid rock. The ribs are concrete arches.
-- **Story:** Foreman Wu among live switchgear.
-- **In and out:** Red Door, the Well, a cable shaft to T.
-- **Doors:** workshops and repair counters lead.
+- **Where:** east gorge, x 57 to 128, z -183 to -42, on the bare cliff.
+- **Streets:** 30 levels that hang from the face like ribs, with stairs in the
+  wall, and the switch hall cut into the rock behind them.
+- **Stands on:** each street on its own steel needles in the rock, with a strut
+  under each. The hall has concrete arches.
+- **In and out:** bridges to the main tower (-72) and the Gauge (-149, -102,
+  -35), stair streets, a cable shaft.
+- **Places (40):** 10 ways, 7 fights, 12 workshops and repair counters, 6 homes,
+  5 secrets.
+- **Boss:** Foreman Wu among live switchgear.
 - **Dark:** the hum stops. The silence is the alarm.
-- **Only here:** each district's breaker is here, with its name painted on it.
+- **Unlike the others:** each district's breaker is here, with its name on it.
 
 ### 6. The Well
 
-- **Streets:** the inside of T, a street round the wall every 12 m, above a pool.
-- **Stands on:** its own ring wall, down to rock.
+- **Where:** inside and round the main tower, radius 50, above -152.
+- **Streets:** seven ring streets, one every 18 m or so, above a pool.
+- **Stands on:** the tower's own wall, down to rock.
+- **In and out:** a bridge at almost every ring, two stairs in each gap.
+- **Places (40):** 14 ways, 5 fights, 5 shops, 10 homes, 6 secrets.
+- **Boss:** Mrs Yiu, who drives the lift.
 - **Story:** the "ghost lamps". The pool has a floor of old glass, and the
   station's lights blink up through it.
-- **In and out:** a bridge at almost every third ring.
-- **Doors:** the most ways between levels of any district.
 - **Dark:** rings go out one at a time, from the bottom.
-- **Only here:** the longest drop in the game that ends in water.
+- **Unlike the others:** the longest drop in the game that ends in water.
 
 ### 7. Temple Street
 
-- **Streets:** a hollow in the cliff 80 m wide and 26 m deep, under a brow of
-  rock. Small temples and undertakers stand in two rows inside.
-- **Stands on:** its houses stand on the rock floor. Nothing holds the brow but
-  the rock itself, with six stone props under its thickest part.
-- **Story:** Brother Shek in the court, ash falling. He opens the burial stair: 50
-  m down inside the rock to the river, wide enough for a coffin and four people.
-- **Doors:** homes and secrets lead.
+- **Where:** west bowl, x -177 to -85, z -39 to 69, below Kitchen Line.
+- **Streets:** 13 levels from -161 to -70, and in the middle of them the court at
+  -140, a hollow in the cliff with small temples and undertakers in it.
+- **Stands on:** walls of streets on rock; the court under a deck on deep beams.
+- **In and out:** stair streets up to Kitchen Line and down to the river. The
+  burial stair goes from the back wall of the court down to -186: 16 flights,
+  wide and easy, for a coffin and four people. Its stone door stands open.
+- **Places (40):** 9 ways, 6 fights, 6 shops, 10 homes, 9 secrets.
+- **Boss:** Brother Shek in the court, ash falling. He opens the burial stair.
 - **Dark:** incense coils go on glowing. It is the last place to feel safe.
-- **Only here:** hang a lit coil, and it burns for an hour of real time.
+- **Unlike the others:** the wall of names. Hang a lit coil, and it burns for an
+  hour of real time.
 
 ### 8. Riverside
 
-- **Streets:** two quays along the bend, 9 m wide, with houses on posts between
-  them and the water. Five streets, one after another.
-- **Stands on:** the quays on rock. The posts on the river bed.
-- **Story:** Lady Sung's low gaming house, on a ledge at -160. From its window the
-  five streets go dark, one by one, toward the gate.
-- **In and out:** the burial stair, boats, two lifts that die with the lights.
-- **Doors:** food and gambling lead.
+- **Where:** the valley floor at -186 north of z 66, the dam, the Gauge's foot.
+- **Streets:** quays on both sides of the open river, 16 m wide, with houses on
+  posts and pens beside them. The Gauge's rings climb out of it.
+- **Stands on:** the quays on rock, the posts on the river's bed.
+- **In and out:** the burial stair, humped bridges, boats, the road on legs, two
+  lifts that die with the lights.
+- **Places (40):** 10 ways, 7 fights, 10 shops, food and gambling, 8 homes, 5
+  secrets.
+- **Boss:** Lady Sung, in a low gaming house on a ledge. From its window five
+  streets go dark, one by one, toward the gate.
 - **Dark:** the great set piece. Then packed bags, and bad air by the next day.
-- **Only here:** cross on moving boats.
+- **Unlike the others:** the only open river. Cross on moving boats.
 
-### 9. The Foundry
+### 9. Coffin Row
 
-- **Streets:** one building right across the lip, 60 m long, over three arches.
-  The river runs through one and turns the hammers. A street runs through one.
-- **Stands on:** four piers on the lip of rock above the falls.
-- **Story:** Master Lo on iron plates over the melt. In the middle arch is the
-  steel gate, 20 by 14 m, sliding in the piers.
-- **Doors:** workshops and fights lead.
+- **Where:** west gorge, x -128 to -75, z -183 to -41, on the bare cliff.
+- **Streets:** 30 levels of thin galleries. On each stand homes the size of a
+  bed, side by side like drawers in a chest.
+- **Stands on:** every gallery on its own pegs, 2.5 m deep in the rock, with a
+  strut under each. No house stands on another.
+- **In and out:** bridges to the main tower (-150, -110) and the Gauge (-136,
+  -91, -44), two stair streets, steps from the quay.
+- **Places (40):** 9 ways, 6 fights, 4 shops, 16 homes, 5 secrets.
+- **Boss:** Chow, the bunkhouse warden, level 8. She fights short, with two
+  bed-irons.
+- **Story:** nine hundred bunks, let by the shift. Hers is the door that stays
+  shut to Tao after M7.
+- **Dark:** a lamp to a home goes out, one after another, along each gallery.
+- **Unlike the others:** the smallest homes in the city, and most of them. You
+  can cross the whole cliff through other people's bedrooms.
+
+### 10. The Foundry
+
+- **Where:** the lip over the fall at z 0 to 48, the west arm, the west tower.
+- **Streets:** 41 levels from the floor to -12 on two sheer walls. At the lip a
+  building stands right across the gorge, over the steel gate.
+- **Stands on:** rock at the lip; the walls on steel needles and struts.
+- **In and out:** the gate and its stair to the slot, the lid street (-185),
+  bridges to the west tower, stair streets.
+- **Places (40):** 10 ways, 10 fights, 10 workshops, 6 homes, 4 secrets.
+- **Boss:** Master Lo, on iron plates over the melt.
 - **Dark:** the melt stays bright red for a night, then cools.
-- **Only here:** have a sword made while you stand and wait.
+- **Unlike the others:** have a sword made while you stand and wait.
 
-### 10. Black Streets
+### 11. Black Streets
 
-- **Streets:** the slot below the fall, 28 m wide and 250 m long, under the lid,
-  with seven streets stacked up each side. Closed for a year: washing on the
-  lines, tables laid.
-- **Stands on:** walls of piers and homes against the cliff, foot on the river
-  rock. Small bridges brace one side against the other.
-- **Story:** two hundred people led down by one lamp. The **drains** are a
-  dungeon of eight rooms, shaped like a root, joining every level above.
-- **Doors:** all 40 are open, because nobody was left to lock them.
+- **Where:** the slot under the lid, 28 m wide, from z 46 to the south edge.
+- **Streets:** seven on each side, from the quay at -237.3, a metre above the
+  buried river, up to -199. The quay has a rail and steps to the water in two
+  places. Closed for a year: washing on the lines, tables laid.
+- **Stands on:** the feet of 27 arches that carry the lid. The quay on rock.
+- **In and out:** the stair from the gate, a passage from the First Station, and
+  the drains, a dungeon of eight rooms that joins every level above.
+- **Places (40):** 8 ways, 8 fights, 6 shops, 12 homes, 6 secrets. All 40 are
+  open, because nobody was left to lock them.
+- **Boss:** Fok, the night watchman, level 12. He puts lights out.
+- **Story:** two hundred people led down by one lamp.
 - **Dark:** it starts dark. In the ending, the first street to light is here.
-- **The lowest street is a quay** at -237.3, one metre above the buried river,
-  with a rail and steps to the water in two places.
-- **Only here:** you carry the only light, and people follow it.
+- **Unlike the others:** you carry the only light, and people follow it.
 
-### 11. First Station
+### 12. First Station
 
-- **Streets:** a round hall under T, 60 m across, then a passage to a long hall
-  under the river, 130 by 34 m and 43 m high, with a nave for the wheels and an
-  aisle on each side. Three streets run up each long wall, and eight side
-  streets go back into the rock.
-- **Stands on:** four rows of piers, 3.6 m square, one every 8.5 m. They carry a
-  concrete deck 6 m thick, then 7 m of rock, then the river. The Gauge is 6 m
-  away and T is 12 m away, so both need walls down to -246 on that side. Twelve
-  more piers carry the lid of the round hall.
-- **Story:** the wheels down the middle, Captain Yip on the walkway between them,
-  supper for nine thousand, one boy still reading.
-- **Room for them:** about 23,600 m² of floor by my sum, or 2.6 m² each. That is
-  crowded, as it should be: they have been hiding here.
+- **Where:** below everything, a round hall under the main tower and a long hall
+  under the river, x -70 to -36, z -175 to -45, floor at -243.
+- **Streets:** a nave for the wheels with an aisle on each side and a walkway
+  down the middle. The side streets into the rock are planned, not drawn.
+- **Stands on:** four rows of piers. They carry a concrete deck, then rock, then
+  the river.
+- **In and out:** a passage from its walkway to the Black Streets, and the round
+  hall under the Well.
+- **Places (40):** 8 ways, 8 fights, 4 shops, 14 homes, 6 secrets.
+- **Boss:** Captain Yip, on the walkway between the wheels.
+- **Story:** supper for nine thousand, one boy still reading. By my sum there is
+  about 23,600 m² of floor for them, 2.6 m² each. That is crowded, as it should
+  be: they have been hiding here.
 - **Dark:** never. It is the one place the company can't switch off.
-- **Only here:** look up through black water and see the city you came from.
+- **Unlike the others:** look up through black water and see the city you came
+  from.
+
+### 13. Sparrow Town
+
+- **Where:** east arm, x 48 to 213, z 78 to 243, all round the Drum.
+- **Streets:** 39 levels on the east and the south wall, and thin towers on the
+  floor between, with small bridges high up from one to the next.
+- **Stands on:** steel needles and struts in the cliff; the towers on rock. The
+  bridges lie on shelves, so that the towers can sway.
+- **In and out:** six bridges to the Drum from -147 to -28, stair streets, the
+  valley floor.
+- **Places (40):** 14 ways, 7 fights, 5 shops, 10 homes, 4 secrets.
+- **Boss:** Szeto, who heats rivets, level 14. She throws them.
+- **Story:** the steel gangs' streets. Her gang built the New Tower, on the roof
+  of the place where they live.
+- **Dark:** since the riverside closed. Small forges on planks are its lamps.
+- **Unlike the others:** the most homes of all, and the most ways through the
+  air: people here eat their dinner on a beam.
 
 ## Climbing, hooking and gliding
 

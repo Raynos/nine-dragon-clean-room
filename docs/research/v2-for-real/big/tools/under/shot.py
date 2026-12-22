@@ -11,12 +11,12 @@ LOOK=dict(
 CAM={}
 GENTLE=(_ROOT+'/gentle-pic')
 WORDS='茶樓酒家藥房麵館旅社當鋪理髮牙醫書店燒臘'+'車站'      # tea house, wine house, chemist, noodles, inn, pawnshop, barber, dentist, books, roast meat; the last word only where a sign asks for it (seed 1000): station
-# real words, the under city's own
+# my words: the shared ones first, the under city's own behind them from place 32
 def glyphs():
     """signs carry whole words of two letters, never single letters by chance: people look at these pictures"""
     from PIL import ImageDraw, ImageFont
     out=b''; F=ImageFont.truetype('/System/Library/Fonts/STHeiti Medium.ttc',30)
-    for c in '市燈夜市晚安樓梯街河底湯即將開幕紅門戲院紅門大廈第一發電站非工作人員禁止入內貨梯後門往電梯請勿攜帶刀具閘門'.ljust(96): im=Image.new('L',(32,32)); ImageDraw.Draw(im).text((16,16),c,font=F,fill=255,anchor='mm'); out+=im.tobytes()
+    for c in WORDS.ljust(32)+'市燈夜市晚安樓梯街河底湯即將開幕紅門戲院紅門大廈第一發電站非工作人員禁止入內貨梯後門往電梯請勿攜帶刀具閘門'.ljust(64): im=Image.new('L',(32,32)); ImageDraw.Draw(im).text((16,16),c,font=F,fill=255,anchor='mm'); out+=im.tobytes()
     return out
 def scene(path,look,off=(),cut=None,axis=2,haze=1,seg=None,ex=None,far=1.):
     a=np.load('prims.npy') if seg is None else seg; l=np.load('lamps.npy'); v=np.load('voids.npy') if cut is not None else np.zeros((0,9),np.float32); from ground import G
