@@ -12,7 +12,7 @@ import { BODY_TINT } from '../../hero/body';
 
 export type Boss = GangRole & Pick<CreateOptions, 'fittings'>;
 const hex = (h: number): RGB => [h >> 16, (h >> 8) & 255, h & 255].map((v) => (v / 255) ** 2.2) as RGB;
-const GREY = hex(0x5d5a57), INK: RGB = [0.014, 0.012, 0.012], RUBBER = hex(0x20211f), INDIGO = hex(0x33435c), COTTON = hex(0xb9ad95), RUST = hex(0x7d3420), CLOTH = hex(0xd9d2c2), STRIPE = hex(0x2d5c86);
+const GREY = hex(0x85817b), INK: RGB = [0.014, 0.012, 0.012], RUBBER = hex(0x20211f), INDIGO = hex(0x3a4148), COTTON = hex(0xb9ad95), RUST = hex(0x7d3420), CLOTH = hex(0xaea68f), STRIPE = hex(0x2d4f74);
 const RED = hex(0xa81f1c), CREAM = hex(0xe2d9c4), GLOVE = hex(0x8d1a16), GOLD = hex(0xb98a35), BLACK = hex(0x1a1a1c);
 const bare: Outfit = {
   coat: { col: COTTON, trim: COTTON, hem: 0.9, flare: 0, sleeve: 0.2, sash: null, belt: null }, stripped: true, trousers: INDIGO, boots: { col: RUBBER, top: 1.8, sole: 0.02, soleCol: hex(0x6d6a5e) },
@@ -111,7 +111,7 @@ function rope(name: string): THREE.Mesh {
 /** his towel, folded lengthways, over one shoulder: it goes where the collar bone goes */
 function towel(body: Hero, side: 'L' | 'R'): THREE.Mesh {
   const B = body.body, g = new Geo(), { id, restPos, restQ } = body.rig, bone = id[`clav${side}`], back = restQ[bone].clone().invert();
-  band(g, B, overShoulder(B, (side === 'L' ? 1 : -1) * CARRY, 0.17, 0.1, 0.02, 14), 0.052, 0.011, 10, (_p, o) => { o.one(bone); }, (v) => ((v > 0.03 && v < 0.055) || (v > 0.07 && v < 0.08) || (v > 0.945 && v < 0.97) ? STRIPE : CLOTH));
+  band(g, B, overShoulder(B, (side === 'L' ? 1 : -1) * CARRY, 0.17, 0.1, 0.02, 14), 0.052, 0.011, 10, (_p, o) => { o.one(bone); }, (v) => ((v > 0.05 && v < 0.1) || (v > 0.14 && v < 0.18) || (v > 0.9 && v < 0.95) ? STRIPE : CLOTH));
   const geo = g.toGeometry(), c = geo.attributes.color; geo.setAttribute('color', new THREE.Float32BufferAttribute(Array.from({ length: c.count }, (_, i) => [c.getX(i), c.getY(i), c.getZ(i)]).flat(), 3));
   for (const n of ['skinIndex', 'skinWeight', 'mat', 'uv1']) geo.deleteAttribute(n);
   geo.translate(-restPos[bone].x, -restPos[bone].y, -restPos[bone].z); geo.applyQuaternion(back);

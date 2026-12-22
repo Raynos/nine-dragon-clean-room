@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { Box3, Vector3, type Mesh, type Object3D } from 'three/webgpu';
 import { LUK, lukThings, TSANG, type Boss } from '../../src/foes/bosses/bodies';
+import { COLLECTOR, collectorPlate, MARSHAL, marshalShield } from '../../src/foes/bosses/elites';
 import { farForm } from '../../src/hero/far';
 import { create, type Hero } from '../../src/hero/hero';
 
@@ -28,6 +29,13 @@ describe('the district bosses', () => {
     expect(d.x).toBeCloseTo(2.4, 1); expect(d.y).toBeLessThan(0.06); expect(pole.min.x + pole.max.x).toBeCloseTo(0, 2);
     const rope = size(t.ropeLeft); expect(rope.max.y).toBeCloseTo(0, 2); expect(rope.min.y).toBeCloseTo(-0.55, 2);
     const can = size(t.canLeft); can.getSize(d); expect(d.x).toBeCloseTo(0.27, 1); expect(d.y).toBeLessThan(0.52); expect(can.max.y).toBeLessThan(0.03);
+  });
+
+  it('the Collector\'s plate and the Marshal\'s shield are pieces of their own', () => {
+    const c = made(COLLECTOR), whole = c.triangles, plate = collectorPlate(c), m = made(MARSHAL), s = marshalShield(m);
+    expect(plate.name).toBe('plate'); expect(plate.skeleton).toBe(c.skeleton); expect(whole).toBeLessThanOrEqual(16500); expect(c.triangles - whole).toBeLessThanOrEqual(2600);
+    m.group.updateMatrixWorld(true); s.follow(); expect(s.shield.name).toBe('shield'); expect(s.shield.parent).toBe(m.group); expect(m.triangles).toBeLessThanOrEqual(22500);
+    const at = size(s.shield), d = at.getSize(new Vector3()); expect(d.y).toBeGreaterThan(1.1); expect(at.min.z).toBeGreaterThan(-0.1);
   });
 
   it('his towel lies on the one shoulder or on the other', () => {

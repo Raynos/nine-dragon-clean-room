@@ -2,24 +2,27 @@
 // own: only the gangs' are made. Cost: one to three draws a man, for he is looked at on a test ground, not in the city.
 import * as THREE from 'three/webgpu';
 import { GANG, type GangRole } from '../../hero/gang';
-import type { Hero } from '../../hero/hero';
-import { CREW, SERGEANT } from './crew';
+import type { CreateOptions, Hero } from '../../hero/hero';
+import { CREW, SERGEANT, SHIELDS } from './crew';
+import { DOCKERS } from './dockers';
+import { shield, tollGun } from './gear';
 import { arcs } from './spark';
 
 const BLADED = new Set(['student', 'senior', 'dashsword', 'knives']);
 /** `bare`: without what that body was made holding */
-export function bodiesOf(kind: string): { roles: readonly GangRole[]; bare: boolean } {
+export function bodiesOf(kind: string): { roles: readonly (GangRole & Pick<CreateOptions, 'fittings'>)[]; bare: boolean } {
   if (kind === 'cleaver') return { roles: GANG.cleaver_boy, bare: false };
   if (kind === 'baton' || kind === 'sergeant') return { roles: kind === 'baton' ? CREW : [SERGEANT], bare: true };
   if (kind === 'runner') return { roles: GANG.runner, bare: false };
-  if (kind === 'docker') return { roles: [GANG.cleaver_boy[2], GANG.cleaver_boy[0]], bare: true };
+  if (kind === 'docker') return { roles: DOCKERS, bare: true };
+  if (kind === 'shield') return { roles: SHIELDS, bare: true };
   return { roles: BLADED.has(kind) || kind === 'tollgun' ? [GANG.toll_shooter[1], GANG.toll_shooter[0]] : GANG.visor_gunner, bare: true };
 }
 
 const DARK = new THREE.MeshStandardNodeMaterial({ color: 0x23262b, roughness: 0.6 }), STEEL = new THREE.MeshStandardNodeMaterial({ color: 0xc9d0d4, roughness: 0.28, metalness: 0.8 });
 /** the tip of a guard's stick is live: the one light on him, and it goes ahead of the blow */
 const LIVE = new THREE.MeshStandardNodeMaterial({ color: 0x9d90ff, emissive: 0x7a66ff, emissiveIntensity: 5, roughness: 0.4 });
-const WOOD = new THREE.MeshStandardNodeMaterial({ color: 0x6b4a2c, roughness: 0.75 }), RED = new THREE.MeshStandardNodeMaterial({ color: 0xc23a22, roughness: 0.5 }), SLAB = new THREE.MeshStandardNodeMaterial({ color: 0x4a525c, roughness: 0.45, metalness: 0.2 });
+const WOOD = new THREE.MeshStandardNodeMaterial({ color: 0x6b4a2c, roughness: 0.75 }), RED = new THREE.MeshStandardNodeMaterial({ color: 0xc23a22, roughness: 0.5 });
 
 /** `follow` once his bones are placed, `u` how far he is in his clip (0 without one): it places what hangs on no hand (the shield, in front of his left forearm), and takes out of his hand what he has thrown */
 export interface Thing { follow: ((u: number) => void) | null }
@@ -41,8 +44,7 @@ export function thingOf(kind: string, body: Hero): Thing {
     case 'grenade': rod(-0.045, 0.085, 0.03, RED); break;
     case 'student': case 'senior': case 'dashsword': bar(0.06, 0.82, 0.008, 0.032, STEEL); rod(-0.12, 0.08, 0.014); break;
     case 'knives': bar(-0.305, -0.035, 0.008, 0.03, STEEL); bar(-0.305, -0.035, 0.008, 0.03, STEEL, gripL); break;
-    // (one wide pipe, and a stock to hit with)
-    case 'tollgun': rod(0.02, 0.75, 0.036, DARK, 0.042); bar(-0.35, 0.04, 0.04, 0.09, WOOD); break;
+    case 'tollgun': gripR.add(tollGun(s)); break;
     case 'rifle': rod(0.3, 0.62, 0.013); bar(-0.3, 0.32, 0.045, 0.085); break;
     case 'marksman': rod(0.36, 0.95, 0.012); bar(-0.36, 0.38, 0.04, 0.075); break;
     case 'spear': rod(-0.72, 1.32, 0.017, WOOD, 0.015); bar(1.3, 1.55, 0.008, 0.045, STEEL); break;
@@ -51,12 +53,16 @@ export function thingOf(kind: string, body: Hero): Thing {
   }
   if (kind === 'grenade') { const tin = gripR.children[gripR.children.length - 1]; return { follow: (u) => { tin.visible = u < 1 || u > NEXT; } }; }
   if (kind !== 'shield') return { follow: null };
-  const slab = new THREE.Mesh(new THREE.BoxGeometry(0.56 * s, 0.98 * s, 0.03), SLAB), a = new THREE.Vector3(), b = new THREE.Vector3(), turn = new THREE.Quaternion(), upright = new THREE.Euler(0, 0, 0, 'YXZ');
-  slab.castShadow = true; body.group.add(slab);
+  return { follow: carriedShield(body, shield(s)) };
+}
+/** a shield on his left forearm: what puts it there, once his bones are placed */
+export function carriedShield(body: Hero, slab: THREE.Mesh): () => void {
+  const s = body.body.s, a = new THREE.Vector3(), b = new THREE.Vector3(), turn = new THREE.Quaternion(), upright = new THREE.Euler(0, 0, 0, 'YXZ');
+  body.group.add(slab);
   // (what has to stay behind it, and how thick each is: his fingers, his knees)
   const { id: bone, finger } = body.rig, behind = [[finger('L', 2, 1), 0.035], [bone.shinL, 0.085], [bone.shinR, 0.085]] as const;
   // (on the forearm, its face the way his chest looks; upright, however he leans)
-  return { follow: () => {
+  return () => {
     const { id } = body.rig;
     a.setFromMatrixPosition(body.bones[id.handL].matrixWorld).lerp(b.setFromMatrixPosition(body.bones[id.foreL].matrixWorld), 0.4);
     body.bones[id.chest].getWorldQuaternion(turn); b.set(0, 0, 1).applyQuaternion(turn);
@@ -68,5 +74,5 @@ export function thingOf(kind: string, body: Hero): Thing {
     for (const [i, thick] of behind) out = Math.max(out, b.setFromMatrixPosition(body.bones[i].matrixWorld).sub(slab.position).dot(a) + thick * s + 0.015);
     slab.position.add(b.set(sin, 0, cos).multiplyScalar(Math.min(0.3, out / Math.max(0.5, a.x * sin + a.z * cos))));
     body.group.worldToLocal(slab.position);
-  } };
+  };
 }

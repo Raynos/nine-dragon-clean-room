@@ -2,7 +2,9 @@
 // shapes: plates, pouches, straps, a helmet); from 12 m on he has fewer than one, and ten of them stand in one fight.
 import { describe, expect, it } from 'vitest';
 import type { Mesh } from 'three/webgpu';
-import { BRAKE, CREW, HO, SERGEANT } from '../../src/foes/clips/crew';
+import { BRAKE, CREW, GUNNERS, HO, SERGEANT, SHIELDS } from '../../src/foes/clips/crew';
+import { DOCKERS } from '../../src/foes/clips/dockers';
+import { SPEARS } from '../../src/foes/clips/gatemen';
 import { FAR, farForm } from '../../src/hero/far';
 import { GANG, type GangRole } from '../../src/hero/gang';
 import { create, type Hero } from '../../src/hero/hero';
@@ -13,7 +15,7 @@ const drawn = (b: Hero, away: number): number => (b.meshes as Mesh[]).reduce((n,
 
 describe('what a man in a fight costs', () => {
   it('a guard: 22,500 triangles close by, 15,000 from 12 m on', () => {
-    for (const [name, role] of [...CREW.map((r, i) => [`guard ${i}`, r] as const), ['the man at the brake', BRAKE] as const, ['Ho', HO] as const, ['the sergeant', SERGEANT] as const]) {
+    for (const [name, role] of [...CREW.map((r, i) => [`guard ${i}`, r] as const), ['the man at the brake', BRAKE] as const, ['Ho', HO] as const, ['the sergeant', SERGEANT] as const, ...SHIELDS.map((r, i) => [`shield ${i}`, r] as const), ...GUNNERS.map((r, i) => [`gunner ${i}`, r] as const)]) {
       const b = made(role), far = farForm(b);
       expect(b.triangles, `${name}, near`).toBeLessThanOrEqual(22500);
       expect(far, `${name}, far`).toBeLessThanOrEqual(15000);
@@ -22,6 +24,10 @@ describe('what a man in a fight costs', () => {
 
   it('one of the gang: 11,000 from 12 m on', () => {
     for (const kind of ['cleaver_boy', 'runner'] as const) for (const role of GANG[kind]) expect(farForm(made(role)), kind).toBeLessThanOrEqual(11000);
+  });
+
+  it('a docker with his sack and his hook, a spear man in his plates: no more than a townsperson near by', () => {
+    for (const r of [...DOCKERS, ...SPEARS]) { const b = create(r.params, r.seed, 'npc', { outfit: r.outfit, fittings: r.fittings }), far = farForm(b); expect(b.triangles).toBeLessThanOrEqual(15000); expect(far).toBeLessThanOrEqual(11000); }
   });
 
   it('is drawn whole near by, coarse far away, and does not flicker between the two', () => {

@@ -28,6 +28,16 @@ export const CREW: readonly GangRole[] = [
   { seed: 844, params: { sex: 1, age: 29, neck: NECK, height: 1.71, build: -0.15, muscle: 0.6, skin: 0.36, legRatio: 0.2, face: { jawWidth: 0.1, chin: 0.2, cheek: 0.5, brow: 0.1, browTilt: 0.4, fat: -0.2 } }, outfit: uniform(NAVY, { kneeless: true }) },
   { seed: 855, params: { sex: 0, age: 37, neck: NECK, height: 1.87, build: 0.1, muscle: 0.8, skin: 0.42, legRatio: 0.3, face: { jawWidth: 0.4, chin: 0.6, cheek: 0.3, brow: 0.5, browTilt: 0.6, fat: -0.3, noseLen: 0.4 } }, outfit: uniform(NAVY, { up: true, pouches: 2, scuffed: 1.4 }) },
 ];
+/** the ones with a long gun: their glass down, four pouches, no caps on the shoulders where the stock lies */
+export const GUNNERS: readonly GangRole[] = [
+  { seed: 866, params: { sex: 0, age: 33, neck: NECK, height: 1.76, build: 0.1, muscle: 0.7, skin: 0.4, legRatio: 0.1, face: { jawWidth: 0.4, chin: 0.3, brow: 0.4, browTilt: 0.5, fat: -0.2 } }, outfit: uniform(SLATE, { pouches: 4, soft: true, scuffed: 1.2 }) },
+  { seed: 877, params: { sex: 1, age: 27, neck: NECK, height: 1.7, build: -0.1, muscle: 0.6, skin: 0.35, legRatio: 0.2, face: { jawWidth: 0.1, chin: 0.2, cheek: 0.4, brow: 0.1, browTilt: 0.4, fat: -0.2 } }, outfit: uniform(DUSK, { pouches: 4, soft: true, up: true }) },
+];
+/** the men behind the shields: the company's heavy ones, muffled to the eyes, no pouches where the shield rubs */
+export const SHIELDS: readonly GangRole[] = [
+  { seed: 844, params: { sex: 0, age: 34, neck: NECK, height: 1.84, build: 0.55, muscle: 0.85, skin: 0.44, legRatio: 0, face: { jawWidth: 0.7, chin: 0.3, brow: 0.7, browTilt: 0.5, fat: 0.1, noseWidth: 0.5 } }, outfit: uniform(DUSK, { up: true, pouches: 0, scuffed: 1.8 }) },
+  { seed: 855, params: { sex: 0, age: 28, neck: NECK, height: 1.79, build: 0.75, muscle: 0.8, skin: 0.38, legRatio: -0.1, face: { jawWidth: 0.5, chin: 0.2, brow: 0.6, browTilt: 0.6, fat: 0.3 } }, outfit: uniform(DUSK, { up: true, pouches: 0, mute: true, scuffed: 1.5 }) },
+];
 /** he threw the brake, and he is better than the five: broad, a lighter coat */
 export const BRAKE: GangRole = { seed: 866, params: { sex: 0, age: 41, neck: NECK, height: 1.86, build: 0.6, muscle: 0.95, skin: 0.45, legRatio: 0, face: { jawWidth: 0.8, chin: 0.5, brow: 0.8, browTilt: 0.7, fat: 0, noseWidth: 0.5 } }, outfit: uniform(hex(0x6d747a)) };
 /** the second man from the pylon, with a red wool band round his right wrist */

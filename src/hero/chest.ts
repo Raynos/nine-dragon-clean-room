@@ -22,7 +22,7 @@ function relief(B: Body, x: number, y: number, front: boolean, cut: number): num
     const rows = gauss(ax, 0.036, 0.024) * ss(-0.25, -0.2, h) * ss(-0.05, -0.075, h) * (0.45 + 0.55 * Math.abs(Math.sin((h + 0.062) * Math.PI / 0.056)));
     const ribs = gauss(ax, 0.125, 0.03) * ss(-0.17, -0.12, h) * ss(-0.03, -0.06, h) * Math.max(0, Math.sin((h + ax * 0.5) * 150));
     const line = gauss(ax, 0, 0.011) * ss(-0.25, -0.2, h) * ss(0.12, 0.07, h), bone = gauss(h - 0.12 + ax * 0.1, 0.0, 0.011) * ss(0.012, 0.03, ax) * ss(0.16, 0.12, ax);
-    return s * strong * ((0.0125 + 0.004 * cut) * breast + cut * (0.0075 * rows + 0.003 * ribs) - (0.003 + 0.0045 * cut) * line + 0.006 * bone);
+    return s * strong * ((0.0125 + 0.007 * cut) * breast + cut * (0.011 * rows + 0.0045 * ribs) - (0.003 + 0.007 * cut) * line + 0.006 * bone);
   }
   const blade = gauss(ax, 0.082, 0.04) * gauss(h, 0.045, 0.06), spine = gauss(ax, 0, 0.014) * ss(-0.24, -0.16, h) * ss(0.14, 0.08, h), side = gauss(ax, 0.045, 0.024) * ss(-0.26, -0.2, h) * ss(0, -0.07, h);
   return s * strong * ((0.0085 + 0.004 * cut) * blade - 0.009 * spine + 0.006 * side);
@@ -37,7 +37,7 @@ export function bareChest(g: Geo, B: Body): void {
   g.tube(rings, 32, {
     mat: MAT.skin, skin: (_r, _i, _a, p, o) => B.torsoSkin(p, o), disp: (r, _i, a) => at(r, a),
     col: (r, _i, a, o) => {
-      const d = at(r, a) / s, x = r.rx * Math.sin(a) / s, h = (r.s! - B.chestY) / s, sun = 0.96 + 0.08 * ss(-0.05, 0.12, h), k = sun * (1 + clamp(d * 11, -0.13, 0.05)), navel = Math.cos(a) > 0 ? gauss(x, 0, 0.012) * gauss(h, -0.205, 0.012) : 0;
+      const d = at(r, a) / s, x = r.rx * Math.sin(a) / s, h = (r.s! - B.chestY) / s, sun = 0.96 + 0.08 * ss(-0.05, 0.12, h), k = sun * (1 + clamp(d * 16, -0.22, 0.06) - 0.16 * cut * (Math.cos(a) > 0 ? gauss(h, -0.052 + 0.1 * Math.max(0, Math.abs(x) - 0.07), 0.012) * gauss(Math.abs(x), 0.08, 0.05) : 0)), navel = Math.cos(a) > 0 ? gauss(x, 0, 0.012) * gauss(h, -0.205, 0.012) : 0;
       for (let i = 0; i < 3; i++) o[i] = tone[i] * k * (1 - 0.55 * navel) * (i ? 1 - 0.05 * ss(0.05, 0.13, h) : 1); o[3] = clamp(1 + 60 * Math.min(0, d), 0.35, 1);
     },
   });
@@ -89,10 +89,10 @@ export function singlet(W: Wardrobe, col: RGB): void {
   all.forEach((c, i) => {
     const ax = Math.abs(c.x), mid = ax < 0.057, foot = mid ? B.chestY + (c.back ? 0.095 : 0.045) * s : arm, edge = c.k ? lerp(foot, crest(Math.min(0.108, Math.max(0.058, ax))) + 0.004 * s, c.k) : foot;
     for (let j = 0; j <= rows + 1; j++) {
-      const hem = j > rows, y = lerp(low, edge, Math.min(1, j / rows)), h = (y - yb) / s, off = (hem ? -0.002 : 0.0055 + 0.014 * gauss(h, 0.05, 0.05)) * s, r = trunkRing(B, y, off);
+      const hem = j > rows, y = lerp(low, edge, Math.min(1, j / rows)), h = (y - yb) / s, off = (hem ? 0.001 : 0.0055 + 0.014 * gauss(h, 0.05, 0.05) + 0.006 * ss(arm, M.shY + 0.02 * s, y)) * s, r = trunkRing(B, y, off);
       const a = y <= arm ? c.a : (c.back ? Math.PI * Math.sign(c.a || 1) : 0) + (c.back ? -1 : 1) * overlap(r, 0, 0, Math.min(ax, 0.156) * s) * Math.sign(c.x || 1);
       const crease = 0.0032 * s * Math.sin(a * 6 + 2 * Math.sin(h * 25)) * ss(0.17, 0, h) + 0.0022 * s * Math.sin(a * 4 + h * 60) * ss(0.02, 0.2, h);
-      g.ringPoint(r, a, hem ? 0 : relief(B, r.rx * Math.sin(a), y, !c.back, 0) * 0.8 * ss(0.05, 0.3, Math.abs(Math.cos(a))) + crease, p);
+      g.ringPoint(r, a, hem ? 0 : Math.max(0, relief(B, r.rx * Math.sin(a), y, !c.back, 0)) * ss(0.05, 0.3, Math.abs(Math.cos(a))) + crease, p);
       B.torsoSkin(p, sk.clear());
       const k = hem || (j === rows) ? 0.66 : 0.9 + 12 * crease / s - 0.17 * gauss(h, 0.24, 0.05) * Math.max(0, Math.cos(a)) - 0.1 * ss(0.06, 0, h);
       g.vert(p, sk, (i / all.length) * 1.1, y, MAT.cloth, [col[0] * k, col[1] * k * 0.99, col[2] * k * 0.97, hem ? 0.5 : 1]);
