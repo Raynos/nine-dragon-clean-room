@@ -29,6 +29,9 @@ export interface Case { name: string; draw(s: Site): void; /** a place in the op
 
 const step = (n: number, f: (i: number) => void): void => { for (let i = 0; i < n; i++) f(i); };
 
+/** land, and two walls `half` metres either side of the middle, `top` high */
+const towers = (s: Site, half: number, top: number, deep = 5): void => { s.land().box(-half - 7, -half, -1, top, -deep, deep).box(half, half + 7, -1, top, -deep, deep); };
+
 /** each must be refused */
 export const BROKEN: Case[] = [
   { name: 'a block in the air', why: /floats/, draw: (s) => s.land().box(-3, 3, 10, 16, -3, 3) },
@@ -65,6 +68,13 @@ export const BROKEN: Case[] = [
   { name: 'a deck on one leaning leg', why: /balances|too far out/, draw: (s) => s.land().bar([-20, -1, 0], [0, 45, 0], 2).box(-5, 5, 44, 46, -5, 5) },
   { name: 'a street of slabs laid on two bars 60 m long and 10 cm thick', why: /too thin/, draw: (s) => { s.land().box(-35, -29, -1, 21, -3, 3).box(29, 35, -1, 21, -3, 3); for (const z of [-1.5, 1.5]) s.bar([-30, 20, z], [30, 20, z], 0.1); step(28, (i) => s.box(-28 + i * 2 + 0.05, -26 + i * 2, 20.05, 20.35, -2, 2)); } },
   { name: 'a tower on a tower on one 30 cm post', why: /balances|too thin/, draw: (s) => { s.land().box(-0.15, 0.15, -1, 4, -0.15, 0.15); step(10, (i) => s.box(-6, 6, 4 + i * 4, 8 + i * 4, -6, 6)); } },
+  // (the checker's: pieces that touch end to end are one span, and what carries much must be thick)
+  { name: 'a street of 80 m, 20 cm thick, in pieces of 1 m', why: /too thin|too far out/, draw: (s) => { towers(s, 40, 20); step(80, (i) => s.box(-40 + i, -39 + i, 19.8, 20, -3, 3)); } },
+  { name: 'the same street in pieces of 70 cm, each lapped over the next', why: /too thin|too far out/, draw: (s) => { towers(s, 40, 20); step(160, (i) => s.box(-40.1 + i * 0.5, -39.4 + i * 0.5, i % 2 ? 20 : 19.8, i % 2 ? 20.2 : 20, -3, 3)); } },
+  { name: 'a street of 30 m, 20 cm thick, in pieces of 1 m, held at one end', why: /too thin|too far out/, draw: (s) => { s.land().box(-10, 0, -1, 30, -5, 5); step(30, (i) => s.box(i, i + 1, 19.8, 20, -3, 3)); } },
+  { name: 'a tower of 40 storeys on a deck 10 cm thick, between two walls', why: /too thin/, draw: (s) => { towers(s, 6.5, 20, 7); s.box(-7, 7, 20, 20.1, -6, 6); step(40, (i) => s.box(-6, 6, 20.1 + i * 3.5, 23.6 + i * 3.5, -6, 6)); } },
+  { name: 'the same tower on the same deck, laid in tiles of 1 m', why: /too thin/, draw: (s) => { towers(s, 6.5, 20, 7); step(14, (i) => step(12, (k) => s.box(-7 + i, -6 + i, 20, 20.1, -6 + k, -5 + k))); step(40, (i) => s.box(-6, 6, 20.1 + i * 3.5, 23.6 + i * 3.5, -6, 6)); } },
+  { name: 'a tower of 40 storeys on a deck 10 cm thick, on four piers', why: /too thin/, draw: (s) => { s.land(); for (const x of [-9, 9]) for (const z of [-9, 9]) s.box(x - 1, x + 1, -1, 12, z - 1, z + 1); s.box(-10, 10, 12, 12.1, -10, 10); step(40, (i) => s.box(-7, 7, 12.1 + i * 3.5, 15.6 + i * 3.5, -7, 7)); } },
   { name: 'a corner that is no number', why: /floats/, draw: (s) => { s.land().box(-5, 5, -1, 12, -5, 5); s.heap.triangles([0, 5, 0, NaN, 5, 0, 1, 6, 0]); } },
 ];
 
@@ -94,6 +104,13 @@ export const HONEST: Case[] = [
   { name: 'a wire drawn dead straight over 40 m, with ten shirts on it', draw: (s) => { s.land().box(-26, -20, -1, 20, -4, 4).box(20, 26, -1, 20, -4, 4).bar([-20.05, 15, 0], [20.05, 15, 0], 0.02); step(10, (i) => s.quad([-15 + i * 3, 14, 0], [-14.2 + i * 3, 14, 0], [-14.2 + i * 3, 15, 0], [-15 + i * 3, 15, 0])); } },
   { name: 'a house drawn without a bottom, with another on it', draw: (s) => { s.land(); for (const y of [-1, 11]) s.quad([-5, y, -5], [5, y, -5], [5, y + 12, -5], [-5, y + 12, -5]).quad([5, y, -5], [5, y, 5], [5, y + 12, 5], [5, y + 12, -5]).quad([5, y, 5], [-5, y, 5], [-5, y + 12, 5], [5, y + 12, 5]).quad([-5, y, 5], [-5, y, -5], [-5, y + 12, -5], [-5, y + 12, 5]).quad([-5, y + 12, -5], [5, y + 12, -5], [5, y + 12, 5], [-5, y + 12, 5]); } },
   { name: 'a street lamp and a tree', draw: (s) => s.land().bar([0, -0.5, 0], [0, 6, 0], 0.12).bar([0, 5.95, 0], [1.6, 5.95, 0], 0.08).box(1.2, 1.7, 5.75, 5.93, -0.15, 0.15).bar([8, -0.5, 0], [8, 4, 0], 0.4).box(5.5, 10.5, 3.8, 8, -2.5, 2.5) },
+  { name: 'a street of 80 m, 20 cm thick, in pieces of 1 m, with a wall under every 10 m', draw: (s) => { towers(s, 40, 20); step(80, (i) => s.box(-40 + i, -39 + i, 19.8, 20, -3, 3)); step(7, (i) => s.box(-30.3 + i * 10, -29.7 + i * 10, -1, 19.8, -3, 3)); } },
+  { name: 'a tower of 40 storeys on a deck 2 m thick, between two walls', draw: (s) => { towers(s, 6.5, 20, 7); s.box(-7, 7, 20, 22, -6, 6); step(40, (i) => s.box(-6, 6, 22 + i * 3.5, 25.5 + i * 3.5, -6, 6)); } },
+  { name: 'a tower of 40 storeys with a 10 cm floor under each, one on another', draw: (s) => { s.land().box(-6, 6, -1, 4, -6, 6); step(40, (i) => s.box(-6.5, 6.5, 4 + i * 3.6, 4.1 + i * 3.6, -6.5, 6.5).box(-6, 6, 4.1 + i * 3.6, 7.6 + i * 3.6, -6, 6)); } },
+  { name: 'a tower of 40 storeys over a gap, on a 10 cm deck, standing on both walls', draw: (s) => { towers(s, 4, 20, 7); s.box(-9, 9, 20, 20.1, -6, 6); step(40, (i) => s.box(-8, 8, 20.1 + i * 3.5, 23.6 + i * 3.5, -6, 6)); } },
+  { name: 'a house of three storeys on a deck 30 cm thick, over 8 m', draw: (s) => { towers(s, 4, 20, 5); s.box(-5, 5, 20, 20.3, -5, 5).box(-3.5, 3.5, 20.3, 30.8, -4, 4); } },
+  { name: 'a truss of 51 m whose bars are 72 cm thick', draw: (s) => { towers(s, 24, 20); for (const z of [-3, 3]) { for (const y of [20.3, 25]) s.bar([-25.5, y, z], [25.5, y, z], 0.72); step(9, (i) => s.bar([-24 + i * 6, 20.3, z], [-24 + i * 6, 25, z], 0.4)); step(8, (i) => s.bar([-24 + i * 6, i % 2 ? 25 : 20.3, z], [-18 + i * 6, i % 2 ? 20.3 : 25, z], 0.48)); } s.box(-25.5, 25.5, 25, 25.5, -3.4, 3.4); } },
+  { name: 'a tower of 40 storeys with a drainpipe down the whole of it', draw: (s) => { s.land(); step(40, (i) => s.box(-8, 8, i ? i * 3.5 : -1, i * 3.5 + 3.5, -8, 8)); s.bar([8.15, -0.5, 0], [8.15, 138, 0], 0.5); } },
   { name: 'a bolt sunk whole into a wall', draw: (s) => s.land().box(-5, 5, -1, 20, -5, 5).box(1, 1.8, 9, 9.8, 1, 1.8) },
 ];
 /** places and turns: whole metres, odd ones, and turned */

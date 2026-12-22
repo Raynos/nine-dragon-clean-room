@@ -8,8 +8,10 @@
 //      things. What it cannot reach floats.
 //   4. Of what it reached: how far out is it, is there support on both sides of it, and how thin is what carries it there?
 //   5. Of every piece: could the patches it rests on hold its weight, or does it balance on a point, a stick or an edge?
-//
 //   6. Of everything that hangs on one single thing: can that one thing bear all of it?
+//   7. Of every deck: is it thick enough for the weight that goes sideways through it?
+//
+// The way is measured from seat to seat, so a street of short pieces laid end to end is one street, as long as all of them.
 //
 // It is on the kind side: concrete as good as steel, and houses as light as houses. What fails here looks wrong to anybody.
 import { piecesOf, type Pieces, type Shapes } from './shapes.ts';
@@ -59,6 +61,8 @@ export interface Ask {
   floor?: number | 'lowest';
   /** places in the open where somebody can stand, x y z. Air runs from them (and from the sky) as far as nothing drawn stops it: where it comes, there is no rock */
   open?: readonly (readonly number[])[];
+  /** how far apart (m) two skins may be and still touch: `RULES.touch` without it, 10 cm at most. A plan leaves such gaps for its joints */
+  joint?: number;
 }
 
 class Grow {
@@ -97,7 +101,7 @@ export function check(shapes: Shapes, ask: Ask = {}): Report {
   // ---- the triangles, cut at the walls of the cells. A reference: which triangle, which column, which cell of it, its corners there
   const MOST = 2 ** 20 - 2, cols = new Map<number, number>(), colX: number[] = [], colZ: number[] = [], REF = 9, refs = new Grow(REF, 65536), refCol = new Grow(1, 65536), refTri = new Grow(1, 65536), lands = new Grow(2, 1024);
   const column = (x: number, z: number): number => { const k = key(x, z); let c = cols.get(k); if (c === undefined) { cols.set(k, (c = colX.length)); colX.push(x); colZ.push(z); } return c; };
-  const poly = [0, 1, 2, 3, 4, 5, 6].map(() => new Float64Array(64)), E = RULES.near;
+  const poly = [0, 1, 2, 3, 4, 5, 6].map(() => new Float64Array(64)), joint = Math.min(0.1, ask.joint ?? RULES.touch), E = Math.max(RULES.near, joint);
   /** every part of a triangle, by column and by storey, each a hand wider than its cell so that things either side of a wall meet */
   const spread = (t: number, put: (ix: number, iy: number, iz: number, p: Float64Array, n: number) => void): void => {
     const p0 = poly[0]; for (let k = 0; k < 9; k++) p0[k] = tri[t * 9 + k];
@@ -186,7 +190,7 @@ export function check(shapes: Shapes, ask: Ask = {}): Report {
   const stripNear = (c: number, p: number, y: number): number => { for (const [dx, dz] of near8) { const k = cols.get(key(colX[c] + dx, colZ[c] + dz)); if (k === undefined) continue; const s = strip(k, p, y); if (s >= 0) return s; } return -1; };
 
   // ---- links: 0, 1 the strips; 2 the kind (0: the same piece goes on, 1: they touch); 3 patch
-  const links = new Grow(4, 65536);
+  const links = new Grow(4, 65536), spot: number[] = [] /* by link, eight each: the middle of the seat in this column, 1 for a butt joint (side against side), and the seat's edges: x0 z0 x1 z1 */;
   for (let c = 0; c < nc; c++) for (const [dx, dz] of [[1, 0], [0, 1], [1, 1], [1, -1]]) {
     const d = cols.get(key(colX[c] + dx, colZ[c] + dz)); if (d === undefined) continue;
     let i = first[c], j = first[d]; while (i < first[c + 1] && j < first[d + 1]) {
@@ -199,7 +203,7 @@ export function check(shapes: Shapes, ask: Ask = {}): Report {
 
   // ---- which pieces touch, and over what patch: piece, piece, least x y z, most x y z, flat area, column, height
   const patches = new Grow(11, 16384), corners: (number[] | null)[] = [], a0 = new Float64Array(64), b0 = new Float64Array(64);
-  const small = (p: number): boolean => P.long[p] < 1, epsOf = (p: number, q: number): number => (small(p) || small(q) ? RULES.near : RULES.touch);
+  const small = (p: number): boolean => P.long[p] < 1, epsOf = (p: number, q: number): number => (small(p) || small(q) ? E : joint);
   /** how far past the edge of a skin still counts as on it */
   const EDGE = 0.002;
   /** the part of triangle t within `e` of triangle u. Leaves its corners in a0 */
@@ -285,6 +289,10 @@ export function check(shapes: Shapes, ask: Ask = {}): Report {
       const s = stripNear(c, q, y); if (s >= 0 && T[s * N + 3] > landAt(T[s * N + 1], T[s * N + 4], T[s * N + 5]) + 0.02) held[s] = rooted[q] = 1; continue;
     }
     const a = stripNear(c, p, y), b = stripNear(c, q, y); if (a < 0 || b < 0) continue; const l = links.row(); links.a[l] = a; links.a[l + 1] = b; links.a[l + 2] = 1; links.a[l + 3] = g;
+    // where the two share ground in this column. One lies on the other if that is as much as a quarter of the smaller one's breadth; or it only leans on its side
+    const lo = [0, 1].map((k) => Math.max(T[a * N + 4 + k] - T[a * N + 7 + k] / 2, T[b * N + 4 + k] - T[b * N + 7 + k] / 2)), hi = [0, 1].map((k) => Math.min(T[a * N + 4 + k] + T[a * N + 7 + k] / 2, T[b * N + 4 + k] + T[b * N + 7 + k] / 2)), lies = [0, 1].every((k) => hi[k] - lo[k] > 0.05 || hi[k] - lo[k] > 0.25 * Math.min(T[a * N + 7 + k], T[b * N + 7 + k]));
+    const e0 = [0, 1].map((k) => Math.min(Math.max(PA[o + 2 + k * 2], lo[k]), hi[k])), e1 = [0, 1].map((k) => Math.max(Math.min(PA[o + 5 + k * 2], hi[k]), lo[k])), at = l * 2;
+    spot[at] = (e0[0] + e1[0]) / 2; spot[at + 1] = y; spot[at + 2] = (e0[1] + e1[1]) / 2; spot[at + 3] = lies && PA[o + 6] - PA[o + 3] < 0.5 * Math.max(PA[o + 5] - PA[o + 2], PA[o + 7] - PA[o + 4]) ? 0 : 1; spot[at + 4] = e0[0]; spot[at + 5] = e0[1]; spot[at + 6] = e1[0]; spot[at + 7] = e1[1];
   }
   // (a guessed floor is the undersides nearest the bottom: within half a metre of the lowest thing, with nothing beneath)
   if (lowest !== undefined) for (let c = 0; c < nc; c++) for (let s = first[c]; s < first[c + 1]; s++) {
@@ -330,25 +338,34 @@ export function check(shapes: Shapes, ask: Ask = {}): Report {
   const other = new Int32Array(nl * 2); for (let s = 0; s < ns; s++) for (let e = deg[s]; e < deg[s + 1]; e++) { const l = nb[e]; other[e] = L[l * 4] === s ? L[l * 4 + 1] : L[l * 4]; }
   const heap = new Int32Array(nl * 2 + ns + 1), hk = new Float64Array(nl * 2 + ns + 1), out = new Int32Array(ns), shut = new Uint8Array(ns);
   /** the cheapest way from the strips `from` to all `into` lets it. `price` is by link; it is the same both ways. Returns how many it reached, nearest first in `out` */
-  const walk = (cost: Float64Array, from: ArrayLike<number>, price: Float64Array, into: (s: number) => boolean, took?: (l: number, s: number, t: number) => void): number => {
+  const walk = (cost: Float64Array, from: ArrayLike<number>, price: Float64Array | ((l: number, s: number, t: number) => number), into: (s: number) => boolean, took?: (l: number, s: number, t: number) => void): number => {
     let n = 0, size = 0; shut.fill(0);
     const push = (s: number, k: number): void => { let i = size++; while (i) { const u = (i - 1) >> 1; if (hk[u] <= k) break; heap[i] = heap[u]; hk[i] = hk[u]; i = u; } heap[i] = s; hk[i] = k; };
     for (let i = 0; i < from.length; i++) push(from[i], cost[from[i]]);
     while (size) {
-      const s = heap[0], t = heap[--size], tk = hk[size]; if (size) { let i = 0; for (;;) { let c = i * 2 + 1; if (c >= size) break; if (c + 1 < size && hk[c + 1] < hk[c]) c++; if (hk[c] >= tk) break; heap[i] = heap[c]; hk[i] = hk[c]; i = c; } heap[i] = t; hk[i] = tk; }
+      const s: number = heap[0], t = heap[--size], tk = hk[size]; if (size) { let i = 0; for (;;) { let c = i * 2 + 1; if (c >= size) break; if (c + 1 < size && hk[c + 1] < hk[c]) c++; if (hk[c] >= tk) break; heap[i] = heap[c]; hk[i] = hk[c]; i = c; } heap[i] = t; hk[i] = tk; }
       if (shut[s]) continue; shut[s] = 1; out[n++] = s; const base = cost[s];
-      for (let e = deg[s], end = deg[s + 1]; e < end; e++) { const u = other[e]; if (shut[u]) continue; const c = base + price[nb[e]]; if (c < cost[u] - 1e-9 && into(u)) { cost[u] = c; if (took) took(nb[e], s, u); push(u, c); } }
+      for (let e = deg[s], end = deg[s + 1]; e < end; e++) { const u = other[e]; if (shut[u]) continue; const c = base + (typeof price === 'function' ? price(nb[e], s, u) : price[nb[e]]); if (c < cost[u] - 1e-9 && into(u)) { cost[u] = c; if (took) took(nb[e], s, u); push(u, c); } }
     }
     return n;
   };
-  const cost = new Float64Array(ns).fill(Infinity), away = new Float64Array(ns), by = new Int32Array(ns).fill(-1), price = new Float64Array(nl), feet: number[] = []; for (let s = 0; s < ns; s++) if (held[s]) { cost[s] = 0; feet.push(s); }
-  for (let l = 0; l < nl; l++) {
-    if (L[l * 4 + 2]) { price[l] = 0.0005 + (L[l * 4 + 3] >= 0 ? 0.0002 / Math.min(1, good[L[l * 4 + 3]].area + 0.001) : 0); continue; }
-    const s = L[l * 4], t = L[l * 4 + 1], d = step(l), p = T[s * N], h = Math.min(deep(s), deep(t)), rise = Math.abs(T[s * N + 2] + T[s * N + 3] - T[t * N + 2] - T[t * N + 3]) / 2, slope = d > 0.5 ? rise / d : 0;
-    // along a leg or an arch the weight goes down the length of it; along a rope it is pulled; along a beam it bends
-    price[l] = 0.0005 + (ropey(p) ? d * 0.02 : (d / Math.sqrt(h)) * (P.thin[p] > 0.6 ? Math.max(0.05, 1 - slope / 0.35) : 1));
-  }
-  const nd = walk(cost, feet, price, () => true, (l, s, t) => { away[t] = away[s] + (L[l * 4 + 2] ? 0 : step(l)); by[t] = l; }), done = out.slice(0, nd);
+  const cost = new Float64Array(ns).fill(Infinity), away = new Float64Array(ns), by = new Int32Array(ns).fill(-1), feet: number[] = []; for (let s = 0; s < ns; s++) if (held[s]) { cost[s] = 0; feet.push(s); }
+  // The weight goes from seat to seat. So the way through a piece is measured from where it came in to where it goes out, and a
+  // street of a hundred short pieces, end to end, is as long as one long piece. Straight up from what stands is free
+  const inX = new Float64Array(ns), inY = new Float64Array(ns), inZ = new Float64Array(ns), bore = new Float64Array(ns); for (const s of feet) { inX[s] = T[s * N + 4]; inY[s] = T[s * N + 2]; inZ[s] = T[s * N + 5]; }
+  /** metres sideways from where the way came into strip s to where it leaves by link l for strip t */
+  const aside = (l: number, s: number, t: number): number => {
+    const o = l * 4, q = l * 8; if (!L[o + 2]) return Math.hypot(inX[s] - T[t * N + 4], inZ[s] - T[t * N + 5]); if (L[o + 2] === 2) return 0;
+    return spot[q + 3] || away[s] >= 1 || T[t * N + 3] < T[s * N + 3] - 0.01 ? Math.hypot(inX[s] - spot[q], inZ[s] - spot[q + 2]) : 0;
+  };
+
+  const fare = (l: number, s: number, t: number): number => {
+    const o = l * 4, g = L[o + 3], p = T[s * N], d = aside(l, s, t), seat = L[o + 2] ? 0.0005 + (g >= 0 ? 0.0002 / Math.min(1, good[g].area + 0.001) : 0) : 0.0005;     const h = L[o + 2] ? deep(s) : Math.min(deep(s), deep(t)), rise = L[o + 2] === 2 ? 0 : Math.abs((L[o + 2] ? spot[l * 8 + 1] : (T[t * N + 2] + T[t * N + 3]) / 2) - inY[s]), slope = d > 0.5 ? rise / d : 0;
+    // along a leg or an arch the weight goes down the length of it; along a rope it is pulled; along a beam it bends. (Of two ways as good, the one through the thicker thing)
+    // Down a long stick is a way too, but the poorer one, or a drainpipe would carry the tower it is nailed to
+    return seat + Math.min(0.02, 0.0005 / Math.max(1e-3, P.wide[p] * P.thin[p])) * (P.wide[p] < 1 ? rise : 0) + (ropey(p) ? d * 0.06 : (d / Math.sqrt(h)) * (P.thin[p] > 0.6 ? Math.max(0.05, 1 - slope / 0.35) : 1) + (d * 0.001) / Math.sqrt(P.thin[p] + 0.01));
+  };
+  const nd = walk(cost, feet, fare, () => true, (l, s, t) => { const o = l * 4, d = aside(l, s, t); bore[t] = d; away[t] = away[s] + d; by[t] = l; if (L[o + 2] === 1) { inX[t] = spot[l * 8]; inY[t] = spot[l * 8 + 1]; inZ[t] = spot[l * 8 + 2]; } else { inX[t] = T[t * N + 4]; inY[t] = (T[t * N + 2] + T[t * N + 3]) / 2; inZ[t] = T[t * N + 5]; } }), done = out.slice(0, nd);
   reaches();
   weights();
   findings.sort((a, b) => (a.why === 'floats' ? 0 : 1) - (b.why === 'floats' ? 0 : 1) || b.size - a.size);
@@ -413,7 +430,7 @@ export function check(shapes: Shapes, ask: Ask = {}): Report {
     if (!any) return;
     const levers = (rope: number, firm: (s: number) => boolean): Float64Array => {
       const lever = new Float64Array(ns).fill(-Infinity), far = 1e7, dear = new Float64Array(nl), seeds: number[] = []; // (far: so that no cost is below 0)
-      for (let l = 0; l < nl; l++) { const s = L[l * 4], t = L[l * 4 + 1]; dear[l] = L[l * 4 + 2] ? 0.001 : step(l) * (ropey(T[s * N]) ? rope : Math.min(1, 0.15 / Math.sqrt(Math.min(deep(s), deep(t))))); }
+      for (let l = 0; l < nl; l++) { const s = L[l * 4], t = L[l * 4 + 1]; dear[l] = L[l * 4 + 2] && !spot[l * 8 + 3] ? 0.001 : step(l) * (ropey(T[s * N]) ? rope : Math.min(1, 0.15 / Math.sqrt(Math.min(deep(s), deep(t))))); }
       // (only the last standing strips count: those beside one that does not stand)
       for (let s = 0; s < ns; s++) if (cost[s] < Infinity && firm(s)) for (let e = deg[s]; e < deg[s + 1]; e++) if (!firm(other[e])) { seeds.push(s); break; }
       const loose = (s: number): boolean => !firm(s);
@@ -447,12 +464,50 @@ export function check(shapes: Shapes, ask: Ask = {}): Report {
     }
   }
 
+  /** what carries much must be thick: every deck under the weight that goes sideways through it to get to the ground */
+  function slabs(load: Float64Array): void {
+    /** the open metres between two seats, seen from above: between their edges in this column, or between the whole outlines */
+    const rings = new Map<number, number[]>(), ring = (g: number): number[] => { let r = rings.get(g); if (!r) rings.set(g, (r = hull(good[g].pts))); return r; };
+    const between = (l: number, m: number): number => {
+      const a = l * 8, b = m * 8, g = L[l * 4 + 3], k = L[m * 4 + 3]; let gap = Math.hypot(Math.max(0, spot[a + 4] - spot[b + 6], spot[b + 4] - spot[a + 6]), Math.max(0, spot[a + 5] - spot[b + 7], spot[b + 5] - spot[a + 7])); if (g < 0 || k < 0 || gap > 0.1) return gap;
+      const A = ring(g), B = ring(k); for (const [p, q] of [[A, B], [B, A]]) for (let i = 0; i < p.length; i += 2) { const j = (i + 2) % p.length, dx = p[j] - p[i], dz = p[j + 1] - p[i + 1], n = Math.hypot(dx, dz); if (n < 1e-4) continue; for (const s of [1, -1]) { let far = -Infinity, near = Infinity; for (let u = 0; u < p.length; u += 2) far = Math.max(far, (s * (p[u] * dz - p[u + 1] * dx)) / n); for (let u = 0; u < q.length; u += 2) near = Math.min(near, (s * (q[u] * dz - q[u + 1] * dx)) / n); gap = Math.max(gap, near - far); } }
+      return gap;
+    };
+    // bending, in newton metres: gathered along the way as far as it goes sideways, through however many pieces. Going down on to
+    // something that stands under it ends it
+    const bend = new Float64Array(ns), under = new Float64Array(ns).fill(Infinity), bad = new Map<number, number>();
+    for (let i = nd - 1; i >= 0; i--) {
+      const s = done[i], l = by[s]; if (l < 0) continue; const t = L[l * 4] === s ? L[l * 4 + 1] : L[l * 4], on = L[l * 4 + 2] === 1 && !spot[l * 8 + 3] && T[s * N + 3] >= T[t * N + 3] - 0.01; let far = bore[s];
+      // within one column: s stands on t beside what t stands on, with a gap between the two. The nearest of the things under t counts
+      if (on && !far) {
+        let least = Infinity, to = 0; for (let e = deg[t]; e < deg[t + 1] && least > 0.1; e++) { const u = nb[e], b = u * 8, r = other[e]; if (L[u * 4 + 2] !== 1 || spot[b + 3] || T[r * N + 3] > T[t * N + 3] - 0.01 || T[r * N + 2] > T[t * N + 2] - 0.001) continue; const d = between(l, u); if (d < least) { least = d; to = b; } }
+        if (least > 0.1 && least < Infinity) far = Math.max(least, Math.hypot(spot[l * 8] - spot[to], spot[l * 8 + 2] - spot[to + 2]));
+      }
+      bend[t] += load[s] * far + (on ? 0 : bend[s]);
+    }
+    // (a truss or a beam under the deck helps it. A lamp does not, nor the wall at its end)
+    for (let s = 0; s < ns; s++) { const b = T[s * N] * 6, r = stack(s), run = Math.hypot(P.box[b + 3] - P.box[b], P.box[b + 5] - P.box[b + 2]); if (!held[s] && run >= S && run > 2 * (P.box[b + 4] - P.box[b + 1])) under[r] = Math.min(under[r], T[s * N + 2]); }
+    const able = (s: number): number => { const h = T[s * N + 3] - Math.min(T[s * N + 2], under[stack(s)]); return (RULES.bears * Math.min(2 * S, Math.max(P.wide[T[s * N]], T[s * N + 7], T[s * N + 8])) * h * h) / 6; };
+    for (let i = 0; i < nd; i++) { const s = done[i], p = T[s * N]; if (!bend[s]) continue; if (!P.closed[p] || P.thin[p] > 1.5 || P.wide[p] < 4 * P.thin[p] || T[s * N + 3] - T[s * N + 2] > 2 * P.thin[p]) continue; const m = bend[s] / able(s); if (m > 1) bad.set(s, m); }
+    const seen = new Set<number>();
+    for (const s of bad.keys()) {
+      if (seen.has(s)) continue; seen.add(s); const todo = [s], pieces = new Set<number>(); let worst = s;
+      while (todo.length) { const u = todo.pop()!; pieces.add(T[u * N]); if (bad.get(u)! > bad.get(worst)!) worst = u; for (let e = deg[u]; e < deg[u + 1]; e++) if (bad.has(other[e]) && !seen.has(other[e])) { seen.add(other[e]); todo.push(other[e]); } }
+      const list = [...pieces], b = bounds(list), o = worst * N, m = bad.get(worst)!;
+      findings.push({ why: 'its support is too thin', say: `a deck ${metres(P.thin[T[o]])} thick, ${dims(b)}, carries ${tonnes(load[worst])} sideways over nothing; it would have to be ${metres(P.thin[T[o]] * Math.sqrt(m))} thick, even of steel`, at: [T[o + 4], T[o + 2], T[o + 5]], box: b, size: Math.hypot(b[3] - b[0], b[4] - b[1], b[5] - b[2]), pieces: list });
+    }
+  }
+
   /** can the seats bear what is on them? Hand sums with the kindest numbers */
   function weights(): void {
+    let mineOf: number[][] | null = null; const strips_ = (p: number): number[] => { if (!mineOf) { mineOf = Array.from({ length: np }, () => []); for (let s = 0; s < ns; s++) mineOf[T[s * N]].push(s); } return mineOf[p]; };
+    /** how deep strip s is together with whatever long things (`run` metres and more, lying) are in one stack with it */
+    const tied = (s: number, run: number): number => { let lo = T[s * N + 2], hi = T[s * N + 3]; const c = T[s * N + 1], r = stack(s); for (let u = first[c]; u < first[c + 1]; u++) { if (stack(u) !== r) continue; const b = T[u * N] * 6, long = Math.hypot(P.box[b + 3] - P.box[b], P.box[b + 5] - P.box[b + 2]); if (long < run || long < 2 * (P.box[b + 4] - P.box[b + 1])) continue; lo = Math.min(lo, T[u * N + 2]); hi = Math.max(hi, T[u * N + 3]); } return hi - lo; };
     const own = new Float64Array(np), load = new Float64Array(ns); for (let p = 0; p < np; p++) own[p] = P.closed[p] ? P.volume[p] * (P.thin[p] > 1.5 ? RULES.light : RULES.heavy) : P.skin[p] * RULES.sheet;
     for (let s = 0; s < ns; s++) load[s] = (own[T[s * N]] * T[s * N + 6]) / Math.max(1e-9, P.skin[T[s * N]]);
     // each strip hands its weight to the one the way came from
     for (let i = nd - 1; i >= 0; i--) { const s = done[i], l = by[s]; if (l >= 0) load[L[l * 4] === s ? L[l * 4 + 1] : L[l * 4]] += load[s]; }
+    slabs(load);
     // the seats of each piece, and those whose other side does not itself get to the ground through this piece
     const all: number[][] = Array.from({ length: np }, () => []), mine: number[][] = Array.from({ length: np }, () => []), onto = new Set<number>(), sunk = new Uint8Array(np);
     const past = (s: number, p: number): boolean => { for (let i = 0; i < 4000; i++) { if (T[s * N] === p) return true; const l = by[s]; if (l < 0) return false; s = L[l * 4] === s ? L[l * 4 + 1] : L[l * 4]; } return false; };
@@ -517,7 +572,9 @@ export function check(shapes: Shapes, ask: Ask = {}): Report {
       if (P.closed[p] && !ropey(p) && P.thin[p] < 1.5 && run > 8) {
         const dx = b[3] - b[0] >= b[5] - b[2] ? 0 : 2, l0 = b[dx], l1 = b[dx + 3], k = run / (l1 - l0), holds = mine[p].map((g) => [good[g].b[dx], good[g].b[dx + 3]]).sort((x, y) => x[0] - y[0]); if (Math.min(b[3] - b[0], b[5] - b[2]) > 0.5 * Math.max(b[3] - b[0], b[5] - b[2])) continue;
         let end = holds[0][1], worst = 2 * (holds[0][0] - l0), w0 = l0, w1 = holds[0][0], out = true; for (const [x0, x1] of holds) { if (x0 - end > worst) { worst = x0 - end; w0 = end; w1 = x0; out = false; } end = Math.max(end, x1); } if (2 * (l1 - end) > worst) { worst = 2 * (l1 - end); w0 = end; w1 = l1; out = true; }
-        const span = worst * k, h = rise > 2 * P.thin[p] ? P.thin[p] : rise;
+        const span = worst * k; let h = rise > 2 * P.thin[p] ? P.thin[p] : rise;
+        // the chord of a truss is as deep as the truss: with it, all along the open stretch, goes another long thing it is tied to, in every sixth of it but one
+        if ((span * span) / Math.max(h, 0.02) > RULES.span) { const sixths = new Map<number, number>(); for (const s of strips_(p)) { const m = T[s * N + (dx ? 5 : 4)], k = Math.floor((6 * (m - w0)) / (w1 - w0)); if (m > w0 && m < w1) sixths.set(k, Math.max(sixths.get(k) ?? 0, tied(s, (w1 - w0) / 3))); } const deeps = [...sixths.values()].sort((x, y) => x - y); if (deeps.length) h = Math.max(h, deeps[deeps.length >> 2]); }
         if ((span * span) / Math.max(h, 0.02) > RULES.span) { const c = mid(b); c[dx] = (w0 + w1) / 2; findings.push({ why: out ? 'too far out' : 'too thin for its span', say: `a slab ${dims(b)}, ${metres(h)} deep, runs ${metres((w1 - w0) * k)} ${out ? 'out over nothing' : 'with nothing under it'}`, at: c, box: b, size, pieces: [p] }); }
       }
     }
