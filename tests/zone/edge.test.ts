@@ -2,7 +2,7 @@
 import { expect, test } from 'vitest';
 import type { Card } from '../../src/zone/city/district';
 import { columns } from '../../src/zone/city/bake';
-import { Edge, closed } from '../../src/zone/city/edge';
+import { Edge, closed, shuts } from '../../src/zone/city/edge';
 
 const box = (x: number) => ({ min: { x, y: 0, z: 0 }, max: { x: x + 20, y: 20, z: 20 } });
 const way = (to: string) => ({ at: { x: 20, y: 0, z: 10 }, facing: Math.PI / 2, wide: 6, high: 4, to });
@@ -27,6 +27,12 @@ test('the floor above an open hall is not open with it', () => {
 test('whoever was never inside is set to the nearest open spot', () => {
   const e = new Edge([card('a', 0, { open: true })], () => ({ at: { x: 10, y: 0, z: 10 }, facing: 0 })); let back = null; for (let i = 0; i < 20 && !back; i++) back = e.tick(him(500), 0.1);
   expect(back?.at.x).toBe(10);
+});
+test('a stall shuts the floor it stands on, a paving stone does not, and a roof does not either', () => {
+  const on = (b: Parameters<typeof shuts>[0], y: number, x = 0): boolean => { const { min, max } = shuts(b); return y >= min.y && y <= max.y && x >= min.x && x <= max.x; }, box = { tone: 'wall' as const, x: 0, z: 0, hx: 2, hz: 0.5 };
+  expect(on({ ...box, y: 0.5, hy: 0.5 }, 0)).toBe(true); expect(on({ ...box, y: 0.02, hy: 0.02 }, 0)).toBe(false); expect(on({ ...box, y: 3, hy: 0.1 }, 0)).toBe(false);
+  // (turned by a quarter it is as wide as it was deep)
+  const turned = { ...box, y: 0.5, hy: 0.5, rot: { x: 0, y: Math.SQRT1_2, z: 0, w: Math.SQRT1_2 } }; expect(on(turned, 0, 1.5)).toBe(false); expect(on(turned, 0, 0.7)).toBe(true);
 });
 test('nothing is a border while no district is open', () => { const e = new Edge([card('a', 0)]); for (let i = 0; i < 100; i++) expect(e.tick(him(500), 0.1)).toBeNull(); });
 test('the cells to bake are those a box touches, and two boxes in one column make it taller', () => {

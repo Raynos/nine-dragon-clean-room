@@ -12,7 +12,8 @@ export const came = { byName: false };
 /** where he may come in and get up: the spots of the open districts, and as long as there are none, every place with a name */
 const OPEN_SPOTS: Readonly<Record<string, Mark>> = Object.fromEntries(CARDS.filter((c) => c.open).flatMap((c) => Object.entries(c.spots).map(([k, m]) => [`${c.id}/${k}`, m] as const))), some = Object.keys(OPEN_SPOTS).length > 0;
 export const spot = (name: string): Mark | null => { const m = (some ? OPEN_SPOTS : MARKS)[name] ?? null; came.byName = !!m; return m; };
-const UP: readonly Mark[] = Object.values(some ? OPEN_SPOTS : STARTS);
+/** where he gets up: at a district's `start` if it has one, else at any spot of it */
+const UP: readonly Mark[] = [...CARDS.filter((c) => !some || c.open).flatMap((c) => (c.spots.start ? [c.spots.start] : Object.values(c.spots))), ...(some ? [] : [HOME, ...Object.entries(STARTS).flatMap(([id, m]) => (id === 'start' ? [] : [m]))])];
 /** the nearest of them, for whoever was beaten at `at`. A floor up or down counts double */
 export const nearest = (at: { x: number; y: number; z: number }): Mark => { const far = ({ at: b }: Mark): number => Math.hypot(b.x - at.x, (b.y - at.y) * 2, b.z - at.z); return UP.reduce((a, b) => (far(b) < far(a) ? b : a)); };
 /** where he comes in: there, or at the open spot nearest to it */

@@ -24,3 +24,13 @@ export class Edge {
     this.out += dt; if (this.out < (h.grounded ? STANDS : FLIES)) return null; this.out = 0; return this.last ? { at: this.last.at, facing: this.last.facing + Math.PI } : this.near(h.pos);
   }
 }
+
+/** m: how high a man steps up, how high he stands, and how far he keeps from a wall */
+const STEP = 0.45, TALL = 1.7, WIDE = 0.3;
+/** The heights and places where nobody can stand for this solid thing: floors less than a man under it, or more than a step below its top.
+ *  The enemies' floors were felt in the city alone; what a district adds shuts them here (open.ts) */
+export function shuts({ x, y, z, hx, hy, hz, rot: q }: Solid): { min: Vec; max: Vec } {
+  const n = Math.abs, of = (a: number, b: number, c: number): number => n(a) * hx + n(b) * hy + n(c) * hz, { x: i, y: j, z: k, w } = q ?? { x: 0, y: 0, z: 0, w: 1 };
+  const X = of(1 - 2 * (j * j + k * k), 2 * (i * j - k * w), 2 * (i * k + j * w)) + WIDE, Y = of(2 * (i * j + k * w), 1 - 2 * (i * i + k * k), 2 * (j * k - i * w)), Z = of(2 * (i * k - j * w), 2 * (j * k + i * w), 1 - 2 * (i * i + j * j)) + WIDE;
+  return { min: { x: x - X, y: y - Y - TALL, z: z - Z }, max: { x: x + X, y: y + Y - STEP, z: z + Z } };
+}
