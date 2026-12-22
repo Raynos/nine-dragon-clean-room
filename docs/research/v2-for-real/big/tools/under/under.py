@@ -182,12 +182,13 @@ def run(tag,k,j,z0,z1,lv,w=(.5,.24,.16,.10),opens=.4,lit=.36,near=None,style=Non
 HASH={}; HN=[0]
 def solid(pts,g):
     """does any of these points lie in a piece that is already built, by another group"""
+    if HN[0]>len(P) or HN[0] and P[HN[0]-1] is not HN[1]: HASH.clear(); HN[0]=0                                              # pieces were taken out of the list since: read it afresh. Until 22 December only its end was read then, two thirds of Coffin Row were never seen, and 24 streets of terraces were drawn right through it
     for q in P[HN[0]:]:
         a=math.radians(q['yaw']); L,H,D=q['size']; L,H,D=(L+2.5,2.4,2.5) if q.get('pend') else (L,H,D); ex=abs(math.cos(a))*L/2+abs(math.sin(a))*D/2; ez=abs(math.sin(a))*L/2+abs(math.cos(a))*D/2; x,y,z=q['c']; t=(x,y,z,math.cos(a),math.sin(a),L/2+.12,H/2+.12,D/2+.12,q['g'])
         if q['kind'] in ('x','truss') or q.get('tilt') or q.get('truss'): continue
         for i in range(int((x-ex)//8),int((x+ex)//8)+1):
             for j in range(int((z-ez)//8),int((z+ez)//8)+1): HASH.setdefault((i,j),[]).append(t)
-    HN[0]=len(P)
+    HN[:]=[len(P),P[-1]]
     for px,py,pz in pts:
         for x,y,z,c,s,l,h,d,g_ in HASH.get((int(px//8),int(pz//8)),()):
             if abs(py-y)<h and not g_.startswith(g):
