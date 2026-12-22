@@ -1,4 +1,6 @@
-// Hair strips. Each strip shows one column of the lock picture (locks.webp); the last column is a single plain hair.
+// Hair strips. Each strip shows one column of a picture of locks: locks.webp, or cards.webp for a head with `cards`,
+// whose strips carry some fifty painted hairs each. In locks.webp the last column is a single plain hair;
+// in the cards' mesh columns six and seven mark the inner layer and the solid brow and lash hairs.
 // Light runs along a hair, not off a flat face: one clear streak near the root side and a wider, tinted one past it.
 import * as THREE from 'three/webgpu';
 import { t, type N } from './tsl';
@@ -9,14 +11,20 @@ const { attribute, clamp, diffuseColor, dot, float, floor, Fn, fract, max, mix, 
 
 class HairLight extends THREE.PhysicalLightingModel {
   /** `hair`: how much of the light this very hair throws back, so that a streak falls apart into threads */
-  constructor(private readonly along: N, private readonly shift: N, private readonly wet: N, private readonly open: N, private readonly hair: N) { super(); }
+  constructor(private readonly along: N, private readonly shift: N, private readonly wet: N, private readonly open: N, private readonly hair: N, private readonly loose?: N) { super(); }
   override direct(data: N): void {
     const { lightDirection: L, lightColor, reflectedLight } = data;
     const n = normalView, lit = clamp(dot(n, L).add(.35).div(1.35), 0, 1), half = L.add(positionViewDirection).normalize();
     reflectedLight.directDiffuse.addAssign(lightColor.mul(diffuseColor.rgb).mul(lit).div(PI));
     const streak = (by: number, tight: N): N => { const a = this.along.add(n.mul(this.shift.add(by))).normalize(), c = dot(a, half); return pow(sqrt(max(float(1).sub(c.mul(c)), 0)), tight).mul(smoothstep(-1, 0, c)); };
     const shine = streak(-.09, mix(60, 190, this.wet)).mul(mix(.02, .07, this.wet)), tinted = streak(.10, float(26)).mul(mix(.022, .06, this.wet));
-    const through = pow(clamp(dot(L.negate(), positionViewDirection), 0, 1), 6).mul(1.1);
+    const back = clamp(dot(L.negate(), positionViewDirection), 0, 1);
+    if (this.loose) {
+      const tint = vec3(.19, .10, .095).mul(tinted).mul(lit).mul(this.open);
+      const scatter = vec3(1, .61, .42).mul(back.mul(back)).mul(.08);
+      reflectedLight.directSpecular.addAssign(lightColor.mul(tint.add(scatter)).mul(this.loose).mul(this.hair));
+    }
+    const through = pow(back, 6).mul(1.1);
     reflectedLight.directSpecular.addAssign(lightColor.mul(this.hair).mul(vec3(shine).add(diffuseColor.rgb.mul(4).mul(tinted.add(through)))).mul(lit).mul(this.open));
   }
 }
@@ -27,11 +35,24 @@ class HairMaterial extends THREE.MeshPhysicalNodeMaterial {
 }
 
 type V3 = [number, number, number];
-export interface HairLook { root?: [number, number, number]; tip?: [number, number, number]; /** hair combed to one side: the middle of the skull and the place it is bound (mm) */ bound?: [V3, V3]; /** how dark the shell under the locks is, 1 as bright as they are */ under?: number }
+export interface HairLook { cards?: boolean; root?: [number, number, number]; tip?: [number, number, number]; /** hair combed to one side: the middle of the skull and the place it is bound (mm) */ bound?: [V3, V3]; /** how dark the shell under the locks is, 1 as bright as they are */ under?: number }
 
 /** `clean` uses the picture's own coverage; without it (a steady picture that gathers frames) strips are cut hard */
-export function hairMaterial(head: Head, wet: N, look: HairLook = {}, over: Ground | null = null, clean = true): THREE.Material {
+export function hairMaterial(head: Head, wet: N, look: HairLook = {}, over: Ground | null = null, clean = true, play = false): THREE.Material {
   const m = new HairMaterial({ side: THREE.DoubleSide, metalness: 0 }), strip = attribute('strip', 'vec4');
+  const along = transformNormalToView(varying(tangentLocal)).normalize();
+  if (over) { // no point of it goes under the clothes it lies on
+    const lifted = (p: N): N => vec3(p.x, max(p.y, textureLevel(over.picture(), p.xz.sub(vec2(over.x0, over.z0)).div(over.cell).add(.5).div(vec2(over.wide, over.deep)), 0).r.add(Ground.CLEAR)), p.z);
+    m.positionNode = Fn((builder: N) => {
+      // and where it was one frame ago, or a picture that gathers frames mixes it with the wrong place
+      if (builder.needsPreviousData()) positionPrevious.assign(lifted(positionPrevious.toVar()));
+      return lifted(positionLocal);
+    })();
+  }
+  if (look.cards) {
+    dressCards(m, strip, along, head.locks, look, wet, clean, play);
+    return m;
+  }
   const column = floor(strip.z.mul(7).add(.5)), one = smoothstep(6.4, 6.6, column);
   const lock = texture(head.locks, vec2(column.add(mix(strip.x.mul(.94).add(.03), .5, one)).div(8), strip.y.mul(.98).add(.01)));
   const shade = strip.w;
@@ -56,17 +77,105 @@ export function hairMaterial(head: Head, wet: N, look: HairLook = {}, over: Grou
   m.roughnessNode = mix(.62, .4, wet);
   m.specularIntensityNode = float(.25);
   m.aoNode = deep.mul(.5).add(.5);
-  const along = transformNormalToView(varying(tangentLocal)).normalize();
-  if (over) { // no point of it goes under the clothes it lies on
-    const lifted = (p: N): N => vec3(p.x, max(p.y, textureLevel(over.picture(), p.xz.sub(vec2(over.x0, over.z0)).div(over.cell).add(.5).div(vec2(over.wide, over.deep)), 0).r.add(Ground.CLEAR)), p.z);
-    m.positionNode = Fn((builder: N) => {
-      // and where it was one frame ago, or a picture that gathers frames mixes it with the wrong place
-      if (builder.needsPreviousData()) positionPrevious.assign(lifted(positionPrevious.toVar()));
-      return lifted(positionLocal);
-    })();
-  }
   // no even sheen: each lock is as wet as it happens to be, and shines at its own height
   const damp = wet.mul(smoothstep(.35, .95, fract(shade.mul(7.13).add(column.mul(.37)))).mul(.85).add(.15)).mul(under);
   m.lighting = new HairLight(along, bright.sub(.5).mul(.30).add(shade.sub(.5).mul(.26)), damp, deep.mul(.7).add(.3).mul(look.bound ? cover0 : 1), pow(bright.clamp(0, 1), 2.6).mul(2.6).add(.05)) as unknown as THREE.LightingModel;
   return m;
+}
+
+
+// Turn each loose hair across the view after skinning. Give the rasterizer a pixel
+// of width and carry the fraction it actually covers into the temporal cut.
+function spreadSingles(m: HairMaterial, strip: N): N {
+  const area = t.varyingProperty('float'), grounded = m.positionNode;
+  m.positionNode = Fn((builder: N) => {
+    const p = (grounded ?? positionLocal).toVar();
+    area.assign(1);
+    t.If(strip.z.mul(255).greaterThan(159.5), () => {
+      const view = t.modelViewMatrix, projection = t.cameraProjectionMatrix;
+      const eye = view.mul(t.vec4(p, 1));
+      const focal = t.abs(projection.element(1).y).mul(t.screenSize.y).mul(.5);
+      const scale = t.length(view.element(0).xyz);
+      const pixel = t.abs(projection.mul(eye).w).div(max(focal.mul(scale), .0001));
+      const radius = strip.x.mul(255).sub(128).div(640000);
+      const width = t.abs(radius).mul(2).div(max(pixel, .0000001));
+      area.assign(smoothstep(.10, .26, width).mul(clamp(width, 0, 1)));
+      const sight = builder.camera.isOrthographicCamera ? vec3(0, 0, 1) : eye.xyz.negate().normalize();
+      const local = t.vec4(sight, 0).mul(view).xyz.normalize();
+      const side = t.cross(tangentLocal, local);
+      const across = side.div(max(t.length(side), .0001));
+      const original = t.cross(tangentLocal, t.normalLocal).mul(radius);
+      const delta = across.mul(max(t.abs(radius), pixel.mul(.5)).mul(t.sign(radius))).sub(original);
+      p.addAssign(delta);
+      if (builder.needsPreviousData()) positionPrevious.addAssign(delta);
+    });
+    return p;
+  })();
+  return area;
+}
+
+function dressCards(m: HairMaterial, strip: N, along: N, atlas: THREE.Texture, look: HairLook, wet: N, clean: boolean, play: boolean): void {
+  const code = strip.z.mul(255).add(.5), column = floor(code.div(16)), shade = strip.w;
+  const density = clamp(code.sub(column.mul(16)).sub(.5).div(15), 0, 1);
+  const is = (id: number): N => step(t.abs(column.sub(id)), .5);
+  const fill = is(6), solid = is(7), lock = is(8), baby = is(9), thread = step(8.5, column);
+  const uv = vec2(t.min(column, 6).add(strip.x).div(7), strip.y);
+  // Keep the filter inside the column's padding.
+  const limit = (d: N): N => d.div(max(1, t.length(d).mul(56)));
+  const dx = t.dFdx(uv), dy = t.dFdy(uv);
+  const texel = texture(atlas, uv).grad(limit(dx), limit(dy));
+  const root = mix(1, smoothstep(.04, .35, strip.y), is(5));
+  const area = texel.a.mul(root).mul(density);
+  const alpha = mix(area, smoothstep(0, 1, strip.y).mul(density), fill);
+  const width = clamp(t.fwidth(alpha).mul(.48), .085, .32);
+  const cut = mix(.46, .31, smoothstep(2, 4, column)).add(fill.mul(.15));
+  const sharp = smoothstep(cut.sub(width), cut.add(width), alpha);
+  // As hairs become smaller than a pixel preserve the area measured by the mip filter.
+  const footprint = t.length(vec2(dx.x, dy.x)).mul(1792);
+  const unresolved = smoothstep(3, 19, footprint).mul(fill.oneMinus());
+  const areaWeight = mix(.08, 1, unresolved);
+  const covered = mix(mix(sharp, alpha, areaWeight), 1, solid.add(thread));
+  const coverage = covered.mul(spreadSingles(m, strip));
+  const pixel = t.screenCoordinate.xy;
+  const grid = pixel.add(vec2(pixel.y, pixel.x.negate()).mul(shade));
+  const noise = t.interleavedGradientNoise(grid.add(vec2(shade.mul(157), shade.mul(391))));
+  m.alphaToCoverage = clean;
+  if (clean) {
+    const residual = noise.sub(.5).mul(.25);
+    m.opacityNode = mix(clamp(coverage.add(residual), 0, 1), coverage, step(1, coverage));
+    m.maskNode = coverage.greaterThan(0);
+  } else {
+    // Visit every eighth in eight frames, then shift within each eighth over the TRAA cycle.
+    const phase = float(t.frameId.mod(t.uint(32)));
+    const frame = phase.mod(8), cycle = floor(phase.div(8));
+    const stride = mix(3, 5, step(.5, fract(shade.mul(23.17))));
+    const turn = floor(fract(shade.mul(15.17)).mul(4)).mul(2);
+    const bin = floor(noise.mul(8)).add(frame.mul(stride)).add(cycle.mul(turn)).mod(8);
+    const offset = t.interleavedGradientNoise(grid.add(bin.mul(5.588238)).add(shade.mul(77)));
+    const jitter = fract(offset.add(cycle.mul(.25)));
+    m.opacityNode = coverage;
+    m.alphaTestNode = bin.add(jitter).mul(.125);
+  }
+  m.maskShadowNode = coverage.greaterThan(noise);
+
+  const value = mix(mix(texel.r, .3, fill), .7, solid);
+  const glint = mix(texel.g, shade, thread);
+  const fibre = mix(mix(texel.b, shade, thread), .7, solid);
+  const colour = mix(vec3(...(look.root ?? [.0095, .007, .0074])), vec3(...(look.tip ?? [.0155, .0108, .011])), smoothstep(.1, 1, strip.y).mul(.6).add(shade.mul(.4)));
+  const depth = mix(float(.52).add(shade.mul(.48)), .32, fill);
+  const bright = mix(value.mul(value).mul(.98).add(.17).mul(depth), .4765, solid);
+  const strand = mix(colour.mul(bright), colour.mul(.41), thread);
+  const fine = vec3(.039, .020, .014).mul(shade.mul(.8).add(.6));
+  const tips = play ? float(0) : smoothstep(.38, .98, strip.y).mul(lock.add(is(10)));
+  m.colorNode = mix(mix(strand, fine, baby), fine.mul(1.4), tips);
+  m.aoNode = mix(depth, 1, solid.add(baby));
+  m.specularIntensityNode = mix(depth.mul(.17), .25, solid);
+  m.roughnessNode = mix(.62, .4, wet);
+
+  const shift = fibre.sub(.5).mul(mix(.31, .30, solid)).add(shade.sub(.5).mul(mix(.18, .26, solid)));
+  const gloss = mix(pow(glint, 3).mul(3.2).add(.055), .7 ** 2.6 * 2.6 + .05, solid);
+  const damp = wet.mul(smoothstep(.35, .95, fract(shade.mul(7.13).add(column.mul(.37)))).mul(.85).add(.15));
+  const loose = mix(.5, 1, smoothstep(1.5, 3.5, column)).mul(fill.add(solid).oneMinus());
+  const open = mix(mix(depth, .025, fill), 1, solid);
+  m.lighting = new HairLight(along, shift, damp, open, gloss, loose) as unknown as THREE.LightingModel;
 }

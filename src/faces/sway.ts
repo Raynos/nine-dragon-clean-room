@@ -59,7 +59,12 @@ export class Ground {
 }
 
 /** one chain as it hangs at rest: places in the head's own space (m), and how thick the hair round each is */
-export interface Chain { rest: THREE.Vector3[]; fat: number[] }
+export interface Chain {
+  rest: THREE.Vector3[];
+  fat: number[];
+  /** Maximum travel of each cross section relative to the head, in metres. */
+  swing?: number[];
+}
 
 const G = new THREE.Vector3(0, -9.81, 0), STEP = 1 / 120;
 
@@ -107,6 +112,14 @@ export class Sway {
     this.chains.forEach((c, k) => {
       const now = this.now[k], n = now.length;
       for (let i = 0; i < n; i++) {
+        if (c.swing) {
+          // Move the whole cross section together. Rotating it around the joint
+          // could swing the inner edge through the cheek even if the joint clears.
+          a.copy(c.rest[i]).applyMatrix4(head);
+          b.copy(now[i]).sub(a).clampLength(0, c.swing[i]);
+          to[o++].copy(head).setPosition(a.setFromMatrixPosition(head).add(b));
+          continue;
+        }
         const u = Math.max(i - 1, 0), v = Math.min(i + 1, n - 1);
         a.copy(c.rest[v]).sub(c.rest[u]).applyQuaternion(this.q).normalize(); b.copy(now[v]).sub(now[u]).normalize();
         turn.setFromUnitVectors(a, b).multiply(this.q);

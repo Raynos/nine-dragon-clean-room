@@ -91,6 +91,7 @@
  },
  "hairline": 62,
  "style": "swept",
+ "cards": true,
  "hairs": {
   "brows": 1.8,
   "brow length": 0.8,

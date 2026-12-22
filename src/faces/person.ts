@@ -15,7 +15,7 @@ export interface Look { /** how grained clean skin is, 0 to 1 (skin.ts) */ grain
   /** how the face rests: moves under every other, and how far the eyes look up from under the lids (radians) */ rest?: Record<string, number>; up?: number; /** short of sleep, 0 to 1 */ tired?: number; hair?: HairLook; dirt: number; wet: number; sun: number; round: 'scarf' | 'collar'; light: keyof typeof RIGS; comb?: boolean; hat?: { up: number; back: number; tilt: number } }
 export const LOOKS: Record<string, Look> = {
   'ren-tao': { rest: { browDownLeft: .4, browDownRight: .4 }, drops: 1, dirt: .75, wet: .62, sun: .8, round: 'scarf', light: 'picture', eyes: { iris: [.040, .018, .008], ring: [.009, .005, .003] }, hat: { up: .050, back: -.078, tilt: .05 } },
-  zhen: { grain: 1, eyes: { iris: [.030, .0135, .0065], ring: [.007, .0038, .0024] }, lips: [.80, .66, .84], tired: .7, rest: { browDownLeft: .12, browDownRight: .12, eyeSquintLeft: .10, eyeSquintRight: .10, mouthPressLeft: .06, mouthPressRight: .06 }, up: .045, drops: 1, dirt: .10, wet: .22, sun: 0, round: 'collar', light: 'lantern', comb: true, hair: { root: [.0095, .0070, .0074], tip: [.0155, .0108, .0110], bound: [[0, 18, -88], [80, -20, -95]] } },
+  zhen: { grain: 1, eyes: { iris: [.030, .0135, .0065], ring: [.007, .0038, .0024] }, lips: [.80, .66, .84], tired: .7, rest: { browDownLeft: .12, browDownRight: .12, eyeSquintLeft: .10, eyeSquintRight: .10, mouthPressLeft: .06, mouthPressRight: .06 }, up: .045, drops: 1, dirt: .10, wet: .22, sun: 0, round: 'collar', light: 'lantern', comb: true, hair: { cards: true, root: [.0095, .0070, .0074], tip: [.0155, .0108, .0110], bound: [[0, 18, -88], [80, -20, -95]] } },
   // people in the street, nobody by name (row L16i)
   carrier: { grain: .8, dirt: .55, wet: .16, sun: .55, tired: .5, round: 'scarf', light: 'lamp', hair: { bound: [[0, 18, -88], [0, 76, -152]] } },
   'tea-seller': { dirt: .25, wet: .25, sun: .30, round: 'scarf', light: 'lamp', hair: { root: [.055, .052, .050], tip: [.20, .19, .185], under: .85, bound: [[0, 18, -88], [0, -40, -186]] } },
@@ -24,7 +24,7 @@ export const LOOKS: Record<string, Look> = {
 };
 
 /** the chains her hair hangs on, in metres */
-export const chainsOf = (file: HeadFile): Chain[] => file.chains.map((c) => ({ rest: c.joints.map((p) => new THREE.Vector3(...p).divideScalar(1000)), fat: c.fat.map((r) => .004 + r / 1000) }));
+export const chainsOf = (file: HeadFile): Chain[] => file.chains.map((c) => ({ rest: c.joints.map((p) => new THREE.Vector3(...p).divideScalar(1000)), fat: c.fat.map((r) => .004 + r / 1000), swing: c.swing?.map((r) => r / 1000) }));
 /** the head turned on the neck (radians: left, and down), as a matrix from its own space to the body's */
 export function neck(file: HeadFile, left: number, down: number, to: THREE.Matrix4): THREE.Matrix4 {
   const about = new THREE.Vector3(0, file.lips.chin[1] / 1000 + .012, -.075), turn = new THREE.Euler(down, left, 0, 'YXZ');
@@ -70,7 +70,7 @@ export class Person {
     round.traverse((m) => { m.castShadow = m.receiveShadow = true; }); this.group.add(round);
     round.traverse((m) => { if ((m as THREE.Mesh).isMesh && (m as THREE.Mesh).geometry.index) cloth.push(m as THREE.Mesh); });
     const lies = cloth.filter((m) => m.name === 'shoulders');
-    add('hair', geometry(head, `hair${size}`, false), hairMaterial(head, this.today.wet, look.hair, lies.length ? Ground.under(lies) : null, !o.gathers));
+    add('hair', geometry(head, `hair${size}`, false), hairMaterial(head, this.today.wet, look.hair, lies.length ? Ground.under(lies) : null, !o.gathers, cut === 'play'));
     if (look.comb) { const c = comb(); c.traverse((m) => { m.castShadow = m.receiveShadow = true; }); this.skull.add(c); }
     if (look.hat) {
       const hat = new THREE.Mesh(hatGeometry(HAT, cut), hatMaterial(HAT, this.today.wet)); hat.castShadow = hat.receiveShadow = true;

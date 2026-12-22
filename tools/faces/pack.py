@@ -138,7 +138,22 @@ for k, t in got.items():
 # ---- hair rides the skin point its root stands on
 root = hair['root']
 spots = {k: np.unique(t) for k, t in got.items()}
-kinds = np.stack([hair['kind'][:, 0] / 7, hair['kind'][:, 1]], 1)
+cards = person.get('cards', False)
+kind = hair['kind'][:, 0]
+if cards:
+    from cards import grid, root_coverage
+    from strands import atlas, FINE, LOOSE, FILL, SOLID, WET
+    head['cards'] = True
+    layout = hair['across']
+    hanging = np.repeat(layout[:, 3] > 0, layout[:, 0] * hair['many'][:, 1])
+    # The high four bits identify the lock. The low four fade its roots into the scalp.
+    fade = np.rint(15 * root_coverage(hair['pos'], kind, hanging))
+    # The bridge inside the part has its own feathered boundary.
+    fade[(kind == FILL) & (hair['kind'][:, 1] == 1)] = 15
+    column = (16 * kind + fade) / 255
+else:
+    column = kind / 7
+kinds = np.stack([column, hair['kind'][:, 1]], 1)
 strip = np.concatenate([hair['uv'], kinds], 1)
 SMALLER = {'play': ((1, 2), (1, 6), 2, 1.45), 'far': ((1, 5), (1, 30), 3, 2.3)}  # of the locks, of the single hairs, steps left out, wider
 
@@ -154,41 +169,90 @@ def fewer(first, r, one, k, size):
     return np.stack([a, a + 1, b, a + 1, b + 1, b], -1).reshape(-1, 3)
 
 
-single = hair['kind'][hair['many'][:, 0], 0] == 7
-long_ = np.zeros(len(hair['pos']), bool)  # on a strip, not on the shell
-long_[:int((hair['many'][:, 0] + 2 * hair['many'][:, 1]).max())] = True
+single = kind[hair['many'][:, 0]] == 7
 nth = np.empty(len(single), int)  # each kind counted by itself
 for q in (True, False):
     nth[single == q] = np.arange((single == q).sum())
 
 
+def samples(count, stride):
+    return np.r_[np.arange(0, count - 1, stride), count - 1]
+
+
+def reduced_cards(size):
+    pos, uv = hair['pos'].copy(), strip.copy()
+    triangles = []
+    for (start, rows), (cols, play, far, group), k in zip(hair['many'], layout, nth):
+        end = start + rows * cols
+        p = pos[start:end].reshape(rows, cols, 3)
+        if kind[start] == SOLID:
+            tri = fewer(start, rows, True, k, size)
+            if len(tri):
+                triangles.append(tri)
+                p += (p - p.mean(1, keepdims=True)) * (SMALLER[size][3] - 1)
+            continue
+        step = play if size == 'play' else far
+        if not step:
+            continue
+        across = 2 if kind[start] == WET else step
+        triangles.append(grid(start + cols * samples(rows, step), samples(cols, across)))
+        if group < 2 and kind[start] <= LOOSE:
+            p += (p - p.mean(1, keepdims=True)) * (.17 if size == 'play' else .28)
+            fuller = max(0, kind[start] - (1 if size == 'play' else 2))
+            if kind[start] == LOOSE:
+                fuller = FINE
+            uv[start:end, 2] = (16 * fuller + fade[start:end]) / 255
+    return np.concatenate(triangles), pos, uv
+
+
 def smaller(size):
+    if cards:
+        return reduced_cards(size)
+    long_ = np.zeros(len(hair['pos']), bool)
+    long_[:int((hair['many'][:, 0] + 2 * hair['many'][:, 1]).max())] = True
     tri = np.concatenate([q for k, (first, r), one in zip(nth, hair['many'], single) if len(q := fewer(first, r, one, k, size))] + ([hair['cap']] if 'cap' in hair.files else []))
     pos, half = hair['pos'].copy(), (hair['pos'][1::2] - hair['pos'][0::2]) / 2 * (SMALLER[size][3] - 1)
     on = long_[0::2][:, None]
     pos[0::2] -= half * on  # what is left is wider, so that the hair stays as full
     pos[1::2] += half * on
-    return tri, pos
+    return tri, pos, strip
 
 
 # ---- long hair hangs on a few chains of joints; each lock follows the chain nearest its end
 from scipy.cluster.vq import kmeans2  # noqa: E402
 
 STEP, hold = 36., person.get('hold', -20)
-mids = (hair['pos'][0::2] + hair['pos'][1::2]) / 2  # the middle line of every strip, step by step
-first, many = hair['many'][:, 0] // 2, hair['many'][:, 1]
+many = hair['many'][:, 1]
+if cards:
+    # A whole cross section follows one pair of joints.
+    widths = np.repeat(layout[:, 0], many)
+    mids = np.add.reduceat(hair['pos'], np.cumsum(widths) - widths, axis=0) / widths[:, None]
+    first = np.cumsum(many) - many
+else:
+    widths = 2
+    mids = (hair['pos'][0::2] + hair['pos'][1::2]) / 2
+    first = hair['many'][:, 0] // 2
 last = mids[first + many - 1]
 long = np.nonzero(last[:, 1] < hold - 25)[0]
+if cards:
+    long = long[layout[long, 3] == 1]
 centre, own = kmeans2(last[long] * [1, .35, 1], person.get('chains', 6), seed=4, minit='++') if len(long) > 30 else ([], None)
 chains, bone, share = [], np.zeros((len(mids), 2), int), np.zeros(len(mids))
-for c in range(len(centre)):
-    mine = long[own == c]
+groups = [long[own == c] for c in range(len(centre))]
+sweeps = []
+if cards:
+    # The two sections over the ear and the one before the tail move independently.
+    sweeps = [np.flatnonzero(layout[:, 3] == g) for g in np.unique(layout[:, 3]) if g >= 2]
+limits = {}
+for c, mine in enumerate(groups + sweeps):
+    curtain = c >= len(groups)
+    anchor, spacing = (10., 26.) if curtain else (hold, STEP)
     if len(mine) < 3:
         continue
     lines = [mids[first[q]:first[q] + many[q]] for q in mine]
     low = np.percentile(last[mine][:, 1], 12)
     joints, fat = [], []
-    for y in np.arange(hold, low, -STEP):
+    for y in np.arange(anchor, low, -spacing):
         at = np.array([[np.interp(-y, -np.minimum.accumulate(l[:, 1]), l[:, a]) for a in (0, 2)] for l in lines if l[:, 1].min() < y])
         if len(at) < 3:
             break
@@ -198,22 +262,30 @@ for c in range(len(centre)):
     if len(joints) < 2:
         continue
     o = 1 + sum(len(j) for j, _ in chains)
+    if curtain:
+        # Stay inside the clearance baked into the lengths beside the ear.
+        limits[len(chains)] = np.interp(np.array(joints)[:, 1], [-130, -94, -68, -42, 10], [29, 14, 4, 2, 0]).round(2).tolist()
     chains.append((joints, fat))
     for q in mine:
         i = np.arange(first[q], first[q] + many[q])
-        f = np.clip((hold - np.minimum.accumulate(mids[i, 1])) / STEP, 0, len(joints) - 1.001)
+        f = np.clip((anchor - np.minimum.accumulate(mids[i, 1])) / spacing, 0, len(joints) - 1.001)
         bone[i], share[i] = np.stack([o + f.astype(int), o + f.astype(int) + 1], 1), f % 1
         # above the first joint the lock belongs to the head
-        up = mids[i, 1] > hold
-        above = np.clip((hold + 18 - mids[i, 1]) / 18, 0, 1)
+        up = mids[i, 1] > anchor
+        above = np.clip((anchor + 18 - mids[i, 1]) / 18, 0, 1)
         bone[i[up]], share[i[up]] = [0, o], above[up]
 head['chains'] = [{'joints': np.round(j, 1).tolist(), 'fat': np.round(f, 1).tolist()} for j, f in chains]
-hang = {'bone': np.repeat(bone, 2, 0), 'share': np.repeat(share, 2)}
-print('chains', [len(j) for j, _ in chains], 'locks on them', len(long), 'of', len(many))
+for index, limit in limits.items():
+    head['chains'][index]['swing'] = limit
+hang = {'bone': np.repeat(bone, widths, 0), 'share': np.repeat(share, widths)}
+print('chains', [len(j) for j, _ in chains], 'locks on them', len(long) + sum(map(len, sweeps)), 'of', len(many))
 
-for k, (t, at) in {'hair': (hair['tri'], hair['pos']), 'hair play': smaller('play'), 'hair far': smaller('far')}.items():
+for k, (t, at, strands) in {'hair': (hair['tri'], hair['pos'], strip), 'hair play': smaller('play'), 'hair far': smaller('far')}.items():
     into = k.split()[-1]
-    head['parts'][k], u = part(at, hair['nrm'], None, t, {}, {'strip': strip, 'along': hair['tan'] * .999 - 1e-6})
+    head['parts'][k], u = part(at, hair['nrm'], None, t, {}, {'strip': strands, 'along': hair['tan'] * .999 - 1e-6})
+    if cards:
+        assert len(t) <= {'hair': 61000, 'hair play': 7500, 'hair far': 2000}[k], (k, len(t))
+        assert len(u) <= 65000
     skin_part = 'close' if k == 'hair' else into
     head['parts'][k] |= {'bone': put(hang['bone'][u], 'u1'), 'share': put(np.round(hang['share'][u] * 255), 'u1')}
     head['parts'][k] |= {'rides': skin_part, 'root': put(cKDTree(P[spots[skin_part]]).query(P[root[u]])[1], '<u2')}
@@ -255,10 +327,21 @@ head['lips'] = {k: np.round(lip[i], 1).tolist() for k, i in {'seam': 13, 'under 
 head['crown'] = round(float(P[:, 1].max()), 1)
 (to / 'head.json').write_text(json.dumps(head, separators=(',', ':')) + '\n')
 for f, q in (('color', 90), ('detail', 88), ('mask', 82)):
-    Image.open(work / f'out/{name}/{f}.png').save(to / f'{f}.webp', quality=q, method=6)
+    image = Image.open(work / f'out/{name}/{f}.png')
+    if cards and f == 'color':
+        from cards import nape
+        image = nape(image, z['pos'], skin['tri'], skin['uv'])
+    image.save(to / f'{f}.webp', quality=q, method=6)
 Image.open(Path(os.environ['MPFB_DATA']) / 'teeth/teeth_base/teeth.png').convert('RGB').resize((512, 512), Image.LANCZOS).save(to / 'teeth.webp', quality=85, method=6)
 locks = to.parent / 'locks.webp'
-if not locks.exists():
+if cards:
+    picture = to.parent / 'cards.webp'
+    if not picture.exists() or not picture.stat().st_size or picture.stat().st_mtime < (here.parent / 'strands.py').stat().st_mtime:
+        temp = picture.with_suffix('.tmp.webp')
+        atlas(temp)
+        temp.replace(picture)
+    assert 0 < picture.stat().st_size < 2_000_000
+elif not locks.exists():
     Image.open(work / 'out/locks.png').save(locks, quality=88, method=6, exact=True)
 print({k: (v['points'], v['triangles']) for k, v in head['parts'].items()})
 print({f.name: f'{f.stat().st_size / 1e6:.2f} MB' for f in sorted(to.iterdir())})

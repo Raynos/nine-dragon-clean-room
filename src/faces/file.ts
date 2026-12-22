@@ -16,12 +16,13 @@ export interface Piece {
   bone?: Run; share?: Run;
 }
 export interface HeadFile {
+  cards?: boolean;
   eyes: [number, number, number][]; radius: number; moves: string[]; parts: Record<string, Piece>;
   /** the edge of each lid from corner to corner: his right eye's upper and lower, then his left's */
   lids: [number, number, number][][];
   lips: Record<'seam' | 'under nose' | 'chin', [number, number, number]>; crown: number;
   /** long hair: joints from the head down (mm), and how thick the hair is round each */
-  chains: { joints: [number, number, number][]; fat: number[] }[];
+  chains: { joints: [number, number, number][]; fat: number[]; swing?: number[] }[];
 }
 export interface Head { file: HeadFile; data: Record<string, ArrayBuffer>; color: THREE.Texture; detail: THREE.Texture; mask: THREE.Texture; teeth: THREE.Texture; locks: THREE.Texture }
 
@@ -43,9 +44,10 @@ export function readHead(name: string, sizes: string[]): Promise<Head> {
 const read = new Map<string, Promise<Head>>();
 async function load(name: string, sizes: string[]): Promise<Head> {
   const get = async (f: string): Promise<Response> => { const r = await fetch(url(`${name}/${f}`)); if (!r.ok) throw new Error(`${f}: ${r.status}`); return r; };
+  const info = get('head.json').then((r) => r.json() as Promise<HeadFile>);
   const [file, bins, color, detail, mask, teeth, locks] = await Promise.all([
-    get('head.json').then((r) => r.json() as Promise<HeadFile>), Promise.all(sizes.map((f) => get(`${f}.bin`).then((r) => r.arrayBuffer()))),
-    picture(`${name}/color.webp`, true), picture(`${name}/detail.webp`, false), picture(`${name}/mask.webp`, false), picture(`${name}/teeth.webp`, true), picture('locks.webp', false),
+    info, Promise.all(sizes.map((f) => get(`${f}.bin`).then((r) => r.arrayBuffer()))),
+    picture(`${name}/color.webp`, true), picture(`${name}/detail.webp`, false), picture(`${name}/mask.webp`, false), picture(`${name}/teeth.webp`, true), info.then((f) => picture(f.cards ? 'cards.webp' : 'locks.webp', false)),
   ]);
   return { file, data: Object.fromEntries(sizes.map((f, i) => [f, bins[i]])), color, detail, mask, teeth, locks };
 }

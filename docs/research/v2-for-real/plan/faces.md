@@ -37,11 +37,12 @@ size. The arrow keys turn the head.
 | Nearer than the head before  | not tried      | 4 of 5          |
 | Age, asked of the picture    | not tried      | 24 to 27        |
 | alone: 26, 26, 26, 26, 27    |                |                 |
-| Her hair, of 5 judges        | not tried      | plastic, 5/5    |
+| Her hair, of 5 judges, as it | not tried      | plastic, 5/5    |
+| was before the cards         |                |                 |
 | Hair under the clothes in a  | not tried      | 0 points        |
 | turn [M]                     |                |                 |
 
-![Zhen: the approved picture; now by lantern, by day, from behind][zhen-now]
+![Zhen: the approved picture; now by lantern, by day, from the side and behind][zhen-now]
 ![Ren Tao: before, the approved picture, now, half a smile][tao-now]
 
 The judges are fresh runs of Codex with blind names in a shuffled order. Three
@@ -56,10 +57,10 @@ hides the edge of a painted cheek, and the finder then guesses.
 
 **What still looks wrong**
 
-- Zhen's hair: locks in layers, a soft hairline and an uneven nape took the place
-  of a smooth shell, but five of five judges still say "plastic helmet" (2) or
-  "plastic wig" (3). Codex names the reasons: no single strands catching the
-  light, too little change of height between the locks. Left there on purpose.
+- Zhen's hair was called a "plastic helmet" (2) or "plastic wig" (3) by five of
+  five judges. It has been built anew with cards (below), and new judges have yet
+  to see it. Still there: small clumps on the crown's outline, and ears that stand
+  freer than in the painting.
 - Zhen: upper lip 7% too thin, nose 4% too wide; the other lengths are within 5%,
   the widths of the face within 2% [M].
 - Clean skin looked like wax in hard sun. Light now goes half as far under it, and
@@ -74,7 +75,7 @@ hides the edge of a painted cheek, and the finder then guesses.
 | Triangles [M] | Ren Tao, close / play | Zhen, close / play |
 |---------------|----------------------:|-------------------:|
 | Skin          |        20,000 / 7,400 |     20,000 / 7,400 |
-| Hair          |       48,800 / 11,600 |    56,600 / 19,800 |
+| Hair          |       48,800 / 11,600 |     60,900 / 7,500 |
 | Teeth         |         1,600 / 1,150 |      1,600 / 1,100 |
 | Eyes          |           2,480 / 900 |        2,480 / 900 |
 | Hat           |        18,500 / 3,100 |                  - |
@@ -122,7 +123,11 @@ What makes a person himself is in that person's file in `tools/faces/people/`.
 3. **`paint.py`** lays four large flat-lit paintings over the head (front,
    quarter, left and side, in `docs/mockups/both-hands/cast/sheets/`), then adds
    pores, shine, thin places and shade.
-4. **`hair.py`** grows brows, stubble, lashes and locks, strand by strand.
+4. **`hair.py`** grows brows, stubble, lashes and locks, strand by strand. With
+   `"cards": true` in the person's file, `cards.py` lays the long hair instead: three
+   layers of cards with 30 to 60 painted hairs each (`strands.py` draws them into
+   `cards.webp`), a parting, single hairs along the hairline that thicken over
+   15 mm, and loose wet strands beside the ears. So far only Zhen has it.
 5. **`pack.py`** cuts three sizes, hangs long hair on chains, and writes the
    person's folder in `src/faces/heads/`.
 

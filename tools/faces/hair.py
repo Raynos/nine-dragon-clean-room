@@ -333,7 +333,7 @@ def guide(stops, off, rings, sideways=0.):
     return L[0]
 
 
-if person.get('style') == 'swept':  # wet and long, parted, combed back, bound at her left and down over that shoulder
+if person.get('style') == 'swept' and not person.get('cards'):  # wet and long, parted, combed back, bound at her left and down over that shoulder
     # the locks: a few dozen, unequal, each of several strips that run together and part again
     seed = np.concatenate([scalp(26, lambda c: (side_line(c) > 5) & (side_line(c) < 24) & (c[:, 1] > -30)), scalp(18, lambda c: (side_line(c) > 24) & (c[:, 1] > 0))])
     height = rng.uniform(.55, 1, len(seed))
@@ -526,7 +526,7 @@ if person.get('style') in ('tied', 'back'):  # the shell under them
     to = unit(np.array(tie) - q)
     cap = dict(pos=q + N[ids] * (np.clip(there, 0, 1) * (3.0 if high else 4.6) + .3)[:, None], nrm=N[ids], tan=unit(to - N[ids] * (to * N[ids]).sum(1, keepdims=True)), uv=np.stack([np.full(len(ids), .5), np.clip(there, 0, 1)], 1),
                kind=np.tile([SOLID, 0.], (len(ids), 1)), root=ids, tri=new[T[bare]])
-if person.get('style') == 'swept':  # a dark shell under the locks, so that no sky shows between them
+if person.get('style') == 'swept' and not person.get('cards'):  # a dark shell under the locks, so that no sky shows between them
     c = P[T].mean(1)
     bare = (side_line(c) > -4) & (c[:, 1] > -20) | (c[:, 2] < -96) & (c[:, 1] > -58)
     ids = np.unique(T[bare])
@@ -547,10 +547,18 @@ if person.get('style') == 'swept':  # a dark shell under the locks, so that no s
     cap = dict(pos=q + N[ids] * high[:, None], nrm=N[ids], tan=unit(to - N[ids] * (to * N[ids]).sum(1, keepdims=True)), uv=np.stack([np.full(len(ids), .5), np.clip(there, 0, 1)], 1),
                kind=np.tile([SOLID, 0.], (len(ids), 1)), root=ids, tri=new[T[bare]])
 
+if person.get('cards'):
+    import cards
+    cards.grow(strips, tree, used, P, N, push)
+
 start = np.cumsum([0] + [len(s['pos']) for s in strips])
 whole = {q: np.concatenate([s[q] for s in strips]) for q in ('pos', 'nrm', 'tan', 'uv', 'kind', 'root')}
 whole['many'] = np.concatenate([s['many'] + [o, 0] for s, o in zip(strips, start)])  # each strip: its first point, its steps
 whole['tri'] = np.concatenate([s['tri'] + o for s, o in zip(strips, start)])
+if person.get('cards'):
+    whole['across'] = np.concatenate([s.get('across', np.tile([2, 0, 0, 0], (len(s['many']), 1))) for s in strips])
+    for key in ('pos', 'nrm', 'tan', 'uv', 'kind'):
+        whole[key] = whole[key].astype(np.float32)
 if cap:  # comes last and is no strip; an even number of points, as the strips have
     odd = len(cap['pos']) % 2
     cap['tri'] = cap['tri'] + len(whole['pos'])
