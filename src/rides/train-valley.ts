@@ -28,7 +28,7 @@ interface Hour { lit: number; power: number; sky: RGB; ground: RGB; sun: RGB; /*
 export const HOURS: readonly Hour[] = [
   { lit: 0.12, power: 0.1, sky: [0.03, 0.04, 0.075], ground: [0.01, 0.01, 0.014], sun: [0, 0, 0], rim: 900, haze: [0.012, 0.016, 0.03], thick: 0.8, high: [0.008, 0.012, 0.03], low: [0.03, 0.036, 0.06], strip: [0.02, 0.02, 0.02], under: [0.012, 0.016, 0.03], on: 0.1 },
   { lit: 0.34, power: 0.6, sky: [0.2, 0.25, 0.37], ground: [0.045, 0.05, 0.065], sun: [0, 0, 0], rim: 900, haze: [0.11, 0.115, 0.185], thick: 0.85, high: [0.05, 0.065, 0.12], low: [0.2, 0.215, 0.28], strip: [0.3, 0.2, 0.16], under: [0.085, 0.098, 0.14], on: 0.75 },
-  { lit: 0.2, power: 0.4, sky: [0.34, 0.4, 0.56], ground: [0.11, 0.095, 0.09], sun: [3.4, 1.75, 0.68], rim: 2, haze: [0.43, 0.31, 0.32], thick: 0.85, high: [0.13, 0.19, 0.36], low: [0.62, 0.42, 0.32], strip: [1.3, 0.62, 0.26], under: [0.26, 0.23, 0.26], on: 0.3 },
+  { lit: 0.2, power: 0.4, sky: [0.34, 0.4, 0.56], ground: [0.11, 0.095, 0.09], sun: [3.4, 1.75, 0.68], rim: 2, haze: [0.52, 0.34, 0.29], thick: 0.62, high: [0.13, 0.19, 0.36], low: [0.62, 0.42, 0.32], strip: [1.3, 0.62, 0.26], under: [0.17, 0.165, 0.235], on: 0.3 },
   { lit: 0.03, power: 0.06, sky: [0.4, 0.5, 0.68], ground: [0.22, 0.2, 0.165], sun: [2.3, 1.95, 1.42], rim: -900, haze: [0.4, 0.47, 0.58], thick: 0.62, high: [0.2, 0.36, 0.72], low: [0.72, 0.78, 0.86], strip: [0.5, 0.4, 0.28], under: [0.42, 0.48, 0.56], on: 0 },
 ];
 /** the rails' own height here, the roofs' over it, and half the mouth of a tunnel */
@@ -87,7 +87,7 @@ export class TrainValley {
   look(eye: Vec): void { this.eye.value.set(eye.x, eye.y, eye.z); this.sky.position.set(eye.x, eye.y, eye.z); }
   private far(c: N, P: N): N { return this.haze(c, length(P.sub(this.eye)), P.y); }
   /** `d` how far off, `y` how high */
-  private haze(c: N, d: N, y: N): N { const low: N = float(1).sub(smoothstep(10, 150, y)), t: N = d.sub(30).max(0).div(330).mul(this.air.thick).mul(low.mul(0.85).add(1)); return mix(c, this.air.haze, float(1).sub(exp(t.negate())).mul(0.96)); }
+  private haze(c: N, d: N, y: N): N { const low: N = float(1).sub(smoothstep(10, 150, y)), t: N = d.sub(30).max(0).div(330).mul(this.air.thick).mul(low.mul(0.85).add(1)); return mix(c, /* cool in the depth, and up where the sun is it has the sun's colour */ mix(this.air.under, this.air.haze, smoothstep(80, 270, y)), float(1).sub(exp(t.negate())).mul(0.96)); }
   /** what light does to a plain colour here: `n` its normal, `y` its height */
   private dark!: (c: N, n: N, y: N) => N;
   /** trees, bushes and stairs, once the cliffs are there. Gives the lanterns on the stairs, and the way up them */

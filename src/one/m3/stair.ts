@@ -18,6 +18,9 @@ import { streetLook } from '../../look/street/look';
 import type { Front, StreetPlan } from '../../look/street/plan';
 import { looksOf, piece, sizeOf } from '../../look/things/all';
 import { dice } from '../../look/stand/street';
+import { behind } from '../../look/towers/behind';
+import bin from './city/towers.bin?url';
+import list from './city/towers.json';
 import { sign } from './signs';
 
 export const STAIR = {
@@ -143,7 +146,9 @@ const roofs = () => dress(PLAN).pieces.flatMap((p) => p.hung).filter((q) => q.pa
   const yaw = q.turn * Math.PI / 180, n = Math.sin(yaw), m = Math.cos(yaw), out = 1.4;
   return { x: q.at[0] + n * out / 2, y: q.at[1] + 2.9, z: q.at[2] + m * out / 2, hx: (q.ask.wide ?? 3.6) / 2 + 0.25, hy: 0.45, hz: out / 2, yaw, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } };
 });
-export const stair: BuildPlace = () => {
+export const stair: BuildPlace = async () => {
+  // (the city over the roofs: city-bake.ts)
+  const beyond = await behind(bin, list, { awake: [1.1, 1], asleep: [0.08, 0.5] }, 18.95, 1.6);
   const { look, solids, lamps, things: signs, lens } = streetLook(PLAN, theatre), { half, high } = STAIR.door, { z: back, x: side } = STAIR.lobby;
   const state = { door: 'up', fell: -1, fresh: true, hung: -1, wardrobe: [STAIR.wardrobe.x, middle.y, STAIR.wardrobe.z, STAIR.wardrobe.yaw] as number[], cart: [1.7, middle.y, 19.3, 0, 0] as number[] | null }, away = (m: THREE.Matrix4): void => { m.makeTranslation(0, -4000, 0); };
   const old = { shape: door(true), at(now: number, m: THREE.Matrix4): void {
@@ -159,7 +164,7 @@ export const stair: BuildPlace = () => {
   const chest = { shape: piece(looksOf('wardrobe')[0], 7), at(_now: number, m: THREE.Matrix4): void { const [x, y, z, yaw] = state.wardrobe; m.makeRotationY(yaw).setPosition(x, y, z); } };
   const cart = { shape: loaded(), at(_now: number, m: THREE.Matrix4): void { const c = state.cart; if (!c) { away(m); return; } m.makeRotationFromEuler(new Euler(c[4], c[3], 0, 'YXZ')).setPosition(c[0]!, c[1]!, c[2]!); } };
   const north = (x0: number, x1: number, y0: number) => block(x0, x1, y0, 12, -0.3, 0);
-  const things = [...signs, sign('theatre', NAME), sign('tonight', [2.35, 1.5, 0.05]), sign('cloakroom', [-STAIR.lobby.x + 0.14, 2.3, -4.2], Math.PI / 2), sign('odds', [W - 0.22, groundAt(6.2) + 0.36, 6.2], -Math.PI / 2, 0.22)];
+  const things = [...beyond, ...signs, sign('theatre', NAME), sign('tonight', [2.35, 1.5, 0.05]), sign('cloakroom', [-STAIR.lobby.x + 0.14, 2.3, -4.2], Math.PI / 2), sign('odds', [W - 0.22, groundAt(6.2) + 0.36, 6.2], -Math.PI / 2, 0.22)];
   return {
     things, look: { ...look, movers: [old, fresh, chest, cart] }, solids: [...solids, { x: 0, y: 3.8, z: 1.25, hx: 3.1, hy: 0.1, hz: 1.25 }, { x: 0, y: 4.45, z: back / 2, hx: side, hy: 0.1, hz: -back / 2 }, { x: 0, y: -0.2, z: back / 2, hx: side, hy: 0.1, hz: -back / 2 }, ...[-1, 1].map((a) => ({ x: a * (side + 0.1), y: 2.2, z: back / 2, hx: 0.1, hy: 2.3, hz: -back / 2 })), { x: 0, y: 2.2, z: back - 2.6, hx: side, hy: 2.6, hz: 0.1 }], lamps,
     lights: { clock: 18.95, rain: 1.5 },
