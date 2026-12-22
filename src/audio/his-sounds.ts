@@ -1,0 +1,24 @@
+// What a page needs to hear him: the audio, muted for robots and waiting for the first tap, his steps, and the lens as the ear.
+// The shared page makes one by itself (page/engine.ts); a page that draws him in a fight (yard/bodies.ts) makes its own. Whoever
+// wants none says why (tests/audio/heard.test.ts reads every page).
+import { BodySounds, type Moves } from './body-sounds';
+import { AudioEngine, listenToPage, wantsSilence } from './engine';
+
+/** where the picture is taken from (actors/camera.ts) */
+export interface Ear { readonly eye: { x: number; y: number; z: number }; readonly look: { readonly yaw: number } }
+export type Heard = Pick<AudioEngine, 'play' | 'loop' | 'setListener' | 'update'>;
+
+export class HisSounds<A extends Heard = AudioEngine> {
+  private readonly body: BodySounds;
+  /** `rains`: does rain fall on this spot? */
+  constructor(hero: Moves, readonly audio: A, rains?: (x: number, y: number, z: number) => boolean) { this.body = new BodySounds(hero, audio, rains); }
+  /** in a browser: with an audio engine of its own */
+  static open(hero: Moves, tier: ConstructorParameters<typeof AudioEngine>[0], query = new URLSearchParams(location.search)): HisSounds {
+    const audio = new AudioEngine(tier); if (wantsSilence(query, navigator.webdriver)) audio.setMuted(true); else listenToPage(audio, document, window);
+    return new HisSounds(hero, audio);
+  }
+  /** once a frame, after the lens has moved */
+  update(dt: number, { eye, look }: Ear): void {
+    this.body.update(dt); this.audio.setListener(eye, { x: -Math.sin(look.yaw), y: 0, z: -Math.cos(look.yaw) }); this.audio.update(dt);
+  }
+}
