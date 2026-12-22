@@ -16,9 +16,10 @@ import type { OneLight, PlaceParts } from './types';
 
 export interface Scenery { anew(): void; scene: THREE.Scene; light: OneLight; readonly ready: boolean; draw(dt: number): void; stop(): void }
 
+export interface Wear { readonly scans: Scans; readonly dirt: Awaited<ReturnType<typeof dirtPictures>>; readonly rooms: Awaited<ReturnType<typeof roomPictures>> }
 export class Screen {
   readonly camera = new THREE.PerspectiveCamera(52, 1, 0.1, 900); pictures = 0;
-  private constructor(readonly renderer: THREE.WebGPURenderer, private readonly ask: URLSearchParams, readonly shaders: Ready, private readonly wear: { scans: Scans; dirt: Awaited<ReturnType<typeof dirtPictures>>; rooms: Awaited<ReturnType<typeof roomPictures>> }) {
+  private constructor(readonly renderer: THREE.WebGPURenderer, private readonly ask: URLSearchParams, readonly shaders: Ready, /** the scanned surfaces, the dirt and the rooms behind the panes, loaded once for every place */ readonly wear: Wear) {
     addEventListener('resize', this.size); this.size();
   }
   static async open(canvas: HTMLCanvasElement, ask: URLSearchParams): Promise<Screen> {
