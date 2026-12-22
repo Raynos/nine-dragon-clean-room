@@ -44,6 +44,12 @@ export interface Looks extends Pick<PlaceParts, 'look' | 'things' | 'solids' | '
 /** m from a district's box: nearer than NEAR it comes, further than FAR it goes */
 export const NEAR = 90, FAR = 130;
 export const inside = (b: { x: number; y: number; z: number; hx: number; hy: number; hz: number }, { min, max }: Box): boolean => b.x - b.hx >= min.x && b.x + b.hx <= max.x && b.y - b.hy >= min.y && b.y + b.hy <= max.y && b.z - b.hz >= min.z && b.z + b.hz <= max.z;
+/** A piece as wide, high and deep as it stands: a wall 9 m long that is turned by a quarter reaches 4.5 m the other way */
+export function spread({ x, y, z, hx, hy, hz, rot, yaw = 0 }: Piece): { x: number; y: number; z: number; hx: number; hy: number; hz: number } {
+  const n = Math.abs, of = (a: number, b: number, c: number): number => n(a) * hx + n(b) * hy + n(c) * hz, { x: i, y: j, z: k, w } = rot ?? { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) };
+  return { x, y, z, hx: of(1 - 2 * (j * j + k * k), 2 * (i * j - k * w), 2 * (i * k + j * w)), hy: of(2 * (i * j + k * w), 1 - 2 * (i * i + k * k), 2 * (j * k - i * w)), hz: of(2 * (i * k - j * w), 2 * (j * k + i * w), 1 - 2 * (i * i + j * j)) };
+}
+interface Piece { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: { x: number; y: number; z: number; w: number }; yaw?: number }
 export const away = (p: Vec, { min, max }: Box): number => Math.hypot(Math.max(min.x - p.x, 0, p.x - max.x), Math.max(min.y - p.y, 0, p.y - max.y), Math.max(min.z - p.z, 0, p.z - max.z));
 
 const cards = import.meta.glob<Card>('../../districts/*/card.ts', { eager: true, import: 'card' }), looks = import.meta.glob<(o: Asked) => Promise<Looks>>('../../districts/*/look.ts', { import: 'load' });

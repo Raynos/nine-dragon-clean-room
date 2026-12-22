@@ -18,7 +18,7 @@ import type { Tier } from '../../render/tier';
 import { M } from '../../metrics';
 import type { Ways } from '../../ways/bundle';
 import { TileNav } from '../../ways/nav';
-import { inside, type Box, type Card } from './district';
+import { inside, spread, type Box, type Card } from './district';
 
 const meets = (id: CellId, { min, max }: Box): boolean => { const c = cellMid(id), h = M.cellSize / 2; return (['x', 'y', 'z'] as const).every((a) => c[a] - h < max[a] && c[a] + h > min[a]); };
 interface Him { pos: Vec; vel: Vec; grounded: boolean; dead: boolean }
@@ -27,7 +27,7 @@ export class CityGround {
   readonly place: Place; readonly nav = new TileNav(); readonly stream: CellStream; readonly far: FarView<Mesh>;
   /** boxes whose plain pieces are not drawn: a district has its own look there (dress.ts) */
   private readonly hidden = new Map<string, readonly Box[]>();
-  private readonly bare = (b: BoxCol): boolean => { for (const all of this.hidden.values()) for (const box of all) if (inside(b, box)) return true; return false; };
+  private readonly bare = (b: BoxCol): boolean => { if (!this.hidden.size) return false; const s = spread(b); for (const all of this.hidden.values()) for (const box of all) if (inside(s, box)) return true; return false; };
   hides(card: Card, yes: boolean): void {
     if (!card.covers?.length) return; if (yes) this.hidden.set(card.id, card.covers); else this.hidden.delete(card.id);
     for (const id of this.cells.ids) if (card.covers.some((b) => meets(id, b))) this.far.again(id);

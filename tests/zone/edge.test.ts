@@ -1,6 +1,6 @@
 // The border of the open districts (src/zone/city/edge.ts): what is closed, and who is set back.
 import { expect, test } from 'vitest';
-import type { Card } from '../../src/zone/city/district';
+import { spread, type Card } from '../../src/zone/city/district';
 import { columns } from '../../src/zone/city/bake';
 import { Edge, closed, shuts } from '../../src/zone/city/edge';
 
@@ -33,6 +33,9 @@ test('a stall shuts the floor it stands on, a paving stone does not, and a roof 
   expect(on({ ...box, y: 0.5, hy: 0.5 }, 0)).toBe(true); expect(on({ ...box, y: 0.02, hy: 0.02 }, 0)).toBe(false); expect(on({ ...box, y: 3, hy: 0.1 }, 0)).toBe(false);
   // (turned by a quarter it is as wide as it was deep)
   const turned = { ...box, y: 0.5, hy: 0.5, rot: { x: 0, y: Math.SQRT1_2, z: 0, w: Math.SQRT1_2 } }; expect(on(turned, 0, 1.5)).toBe(false); expect(on(turned, 0, 0.7)).toBe(true);
+});
+test('a long wall counts as it stands, turned by a quarter', () => {
+  const { hx, hz } = spread({ x: 0, y: 0, z: 0, hx: 4.5, hy: 1, hz: 0.2, yaw: Math.PI / 2 }); expect(hx).toBeCloseTo(0.2); expect(hz).toBeCloseTo(4.5);
 });
 test('nothing is a border while no district is open', () => { const e = new Edge([card('a', 0)]); for (let i = 0; i < 100; i++) expect(e.tick(him(500), 0.1)).toBeNull(); });
 test('the cells to bake are those a box touches, and two boxes in one column make it taller', () => {

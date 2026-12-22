@@ -20,7 +20,7 @@ import type { Turned } from '../../look/light/boxes';
 import { scanMaterial, weather, type Weather } from '../../look/scans/material';
 import { grilleFrame, shutter } from '../../look/kit/wreck';
 import { Shape } from '../../look/parts/shape';
-import { CARDS, FAR, NEAR, away, looksOf, type Card, type Looks, type Way } from './district';
+import { CARDS, FAR, NEAR, away, inside, looksOf, spread, type Card, type Looks, type Way } from './district';
 import type { Ground } from '../grounds';
 import { gateSolid } from './edge';
 import type { Extra, Game } from '../../../pages/one/types';
@@ -90,10 +90,16 @@ export class Dress {
     if (lives && lives !== 'comes') { this.city.game()?.extras.delete(lives); lives.stop(); }
     looks.end?.(); this.city.hides(card, false); this.city.scene.remove(group); group.traverse((o) => { (o as THREE.Mesh).geometry?.dispose(); }); for (const o of own) o.dispose(); body?.remove(); this.all.delete(card.id); this.relit();
   }
+  /** What of the city this district hides: it stands in the light's way no longer, or walls that nobody sees would shade its shops */
+  private bareOf(card: Card): readonly Turned[] {
+    let is = this.bare.get(card.id); if (is) return is; const { covers = [] } = card, near = this.city.stands.filter((b) => away(b, card.box) < 60);
+    is = near.filter((b) => { const s = spread(b); return covers.some((k) => inside(s, k)); }); this.bare.set(card.id, is); return is;
+  }
+  private readonly bare = new Map<string, readonly Turned[]>();
   private relit(): void {
     const all = [...this.all.values()].filter((q): q is In => typeof q !== 'string'), of = (l: Looks): Vec => l.at ?? { x: 0, y: 0, z: 0 };
     const lamps = all.flatMap(({ looks }) => looks.lamps.map((l) => { const a = of(looks); return { at: [l.at[0] + a.x, l.at[1] + a.y, l.at[2] + a.z] as const, colour: l.colour, power: l.power, reach: l.reach }; })), solids = all.flatMap(({ looks }) => looks.solids.map((q) => { const a = of(looks); return { ...q, x: q.x + a.x, y: q.y + a.y, z: q.z + a.z }; }));
-    this.air.light.relit([...this.city.stands, ...solids], lamps);
+    const bare = new Set(all.flatMap(({ card }) => this.bareOf(card))); this.air.light.relit([...(bare.size ? this.city.stands.filter((b) => !bare.has(b)) : this.city.stands), ...solids], lamps);
   }
 
   private async make({ look = { shapes: {} }, things = [] }: Looks, slowly: boolean, own: In['own'], moves: In['moves']): Promise<THREE.Group> {
