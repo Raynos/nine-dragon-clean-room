@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T02:52:18.680289+00:00",
+  "updated": "2026-12-22T02:54:09.485825+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -3091,10 +3091,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-court",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-court-copper-cricket-ladle-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-court"
+      ]
     },
     {
       "id": "furnace-ward.industrial-control-desk",
@@ -18391,10 +18394,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-station",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-nan-yun-south-loop-fare-pair-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-station"
+      ]
     },
     {
       "id": "ghost-station.static-turnstile-pair",
@@ -29076,6 +29082,36 @@
     }
   ],
   "packs": [
+    {
+      "name": "Nan Yun South Loop • retired fare pair",
+      "desc": "Ghost Station pair of vintage ticket vending machines, with original bilingual route menu, cracked out-of-service sister unit and operational art for the west tray and tactile key. Both cases preserve exact legacy placement. Native tests verified 3 mm press, 78° flap, 161 mm newly accessible tray depth and both clips across all three runtime LODs.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-nan-yun-south-loop-fare-pair-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-nan-yun-south-loop-fare-pair-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-nan-yun-south-loop-fare-pair-v2-2.webp",
+        "previews/ultra-nan-yun-south-loop-fare-pair-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Copper Cricket • Kiln 07 ladle carrier",
+      "desc": "Riveted foundry trolley with a separately pivoted cast vessel, fully modeled refractory lining and pour throat, labeled enamel tags and spoked rolling contacts. Three native detail tiers; exact Kiln Court replacement footprint.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-court-copper-cricket-ladle-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-kiln-court-copper-cricket-ladle-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-kiln-court-copper-cricket-ladle-v2-2.webp",
+        "previews/ultra-kiln-court-copper-cricket-ladle-v2-3.webp"
+      ]
+    },
     {
       "name": "Hanging Wall • Windward crews linen banner line",
       "desc": "Five original stenciled linen banners with forged mounting hooks and a single native synchronized breeze clip; exact donor rest envelope and all cloth motion checked at three LODs.",
