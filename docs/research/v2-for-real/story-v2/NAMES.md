@@ -580,6 +580,7 @@ Goodnight, a show 《晚安》, Ladder Street 樓梯街, cut hat 缺角帽 (?).
 | M2        | 失物招領                       | Lost property                   |
 | M2        | 熱湯                           | Hot soup                        |
 | M2        | 請站在線後 (?)                 | Stand behind the line           |
+| M2        | 行李. 姓名, 往                 | Luggage. Name, to. A label      |
 | M3        | 四十樓，第六扇窗。             | Floor 40, sixth window          |
 | M3        | 紅門戲院 (?)                   | Red Door Theatre, over its door |
 | M3, M4    | 晚安. 今晚八時                 | Goodnight, the show. Tonight at |
@@ -599,6 +600,8 @@ Goodnight, a show 《晚安》, Ladder Street 樓梯街, cut hat 缺角帽 (?).
 |           |                                | everyone                        |
 | M4        | 麵                             | Noodles, in neon                |
 | M4        | 雨夫人 (?)                     | Madam Rain, on an old poster    |
+| M4        | 請自行保管衣物 (?)             | Please mind your own coat, over |
+|           |                                | a coat rack                     |
 | M5        | 收件人尚未遷入                 | Not at this address yet. A      |
 |           |                                | stamp on returned post          |
 | M5        | 新塔, 第一發電站, 夜市,        | The New Tower, First Station,   |
@@ -615,6 +618,7 @@ Goodnight, a show 《晚安》, Ladder Street 樓梯街, cut hat 缺角帽 (?).
 | M6        | 裂縫有變，請即通知 (?)         | If the crack moves, tell us at  |
 |           |                                | once. Beside paper strips       |
 |           |                                | pasted over a crack             |
+| M6        | 後台                           | Stage door                      |
 | M7        | 非工作人員禁止入內             | Staff only                      |
 | M7        | 玻璃電梯 / 貨梯 一至四號       | Glass lift / goods lifts 1 to 4 |
 | M11       | 往電梯                         | To the lift                     |
@@ -695,6 +699,24 @@ Goodnight, a show 《晚安》, Ladder Street 樓梯街, cut hat 缺角帽 (?).
 | Side 25   | 左邊的窗關不緊。 (?)           | Your left-hand window doesn't   |
 |           |                                | shut.                           |
 | Side 26   | 請小聲一點。 (?)               | Quieter, please.                |
+| Streets   | 南北雜貨                       | Dry goods                       |
+| Streets   | 茶居                           | Tea house, a very old one       |
+| Streets   | 修理收音機                     | Radios mended                   |
+| Streets   | 燒味                           | Roast meats                     |
+| Streets   | 粉麵                           | Noodles, in wall tiles          |
+| Streets   | 改衣補衫 (?)                   | Clothes altered and mended      |
+| Streets   | 理髮                           | Barber                          |
+| Streets   | 跌打                           | Bone-setter                     |
+| Streets   | 配匙 (?)                       | Keys cut, on a big key          |
+| Streets   | 補鞋                           | Shoes mended, on a big boot     |
+| Streets   | 修傘                           | Umbrellas mended                |
+| Streets   | 熱茶                           | Hot tea, in neon                |
+| Streets   | 金魚                           | Goldfish, in neon               |
+| Streets   | 剪髮                           | Haircuts, in neon               |
+| Streets   | 小心樓梯                       | Mind the step                   |
+| Streets   | 勿倒垃圾                       | No rubbish here                 |
+| Streets   | 有房出租                       | Room to let                     |
+| Streets   | 內有惡犬                       | Beware of the dog               |
 
 ## Every shout
 
