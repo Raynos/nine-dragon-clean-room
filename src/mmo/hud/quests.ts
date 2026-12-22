@@ -16,17 +16,20 @@ export const asTask = (q: Quest): Task => ({ id: q.id, kind: q.kind === 'contrac
 
 export class QuestPane extends Pane {
   constructor(private readonly mmo: Mmo, still: Hold, closes: () => readonly string[]) { super('Quest log', still, closes); this.root.classList.add('quests'); this.head.textContent = 'Quest log'; }
+  /** a contract that stands in the tracker by itself */ private told(id: string): boolean { return !this.mmo.quests.some((q) => q.id === id) && this.mmo.tasks.some((t) => t.id === id); }
+  /** the quests, and what the camps and contracts have put into the tracker */
+  private get all(): readonly Quest[] { const { quests, tasks } = this.mmo; return [...quests, ...tasks.filter((t) => !quests.some((q) => q.id === t.id)).map((t): Quest => ({ id: t.id, name: t.name, kind: t.kind === 'contract' ? 'contract' : t.kind === 'event' ? 'event' : 'side', state: 'running', lines: t.lines, at: t.at ?? null, ...(t.pays ? { pays: t.pays } : {}) }))]; }
   protected names(): readonly string[] { return this.mmo.areas.length ? ['Quests', 'Places'] : ['Quests']; }
   protected empty(): string { return 'Nothing taken on yet. Whoever has work for you has a gold mark over his head and on the map.'; }
   protected rows(): readonly Row[] {
     const { mmo } = this; if (this.tab === 1) return mmo.areas.map((a) => { const have = a.found.reduce((n, f) => n + f.have, 0), of = a.found.reduce((n, f) => n + f.of, 0); return { id: a.id, cls: a.id === mmo.area?.id ? 'in' : '', el: [h('div', '', h('b', '', a.name), ...(a.under ? [h('small', '', a.under)] : [])), ...(of ? [h('span', '', `${have}/${of}`)] : [])] }; });
-    const now = followed(mmo)?.id; return ORDER.flatMap((s) => mmo.quests.filter((q) => q.state === s).map((q, i) => ({ id: q.id, cls: `${s}${q.id === now ? ' here' : ''}`, ...(i ? {} : { head: HEADS[s] }), el: [h('div', '', h('b', '', q.name), h('small', '', q.area ?? KIND[q.kind])), ...(q.level ? [h('span', '', `Level ${q.level}`)] : [])] })));
+    const now = followed(mmo)?.id, all = this.all; return ORDER.flatMap((s) => all.filter((q) => q.state === s).map((q, i) => ({ id: q.id, cls: `${s}${q.id === now || this.told(q.id) ? ' here' : ''}`, ...(i ? {} : { head: HEADS[s] }), el: [h('div', '', h('b', '', q.name), h('small', '', q.area ?? KIND[q.kind])), ...(q.level ? [h('span', '', `Level ${q.level}`)] : [])] })));
   }
   protected about(id: string): { el: readonly (Node | string)[]; acts: readonly Act[] } {
     const { mmo } = this; if (this.tab === 1) {
       const a = mmo.areas.find((x) => x.id === id)!; return { el: [h('strong', '', a.name), ...(a.levels ? [h('small', '', a.levels[0] === a.levels[1] ? `Level ${a.levels[0]}` : `Levels ${a.levels[0]} to ${a.levels[1]}`)] : []), ...(a.under ? [h('p', 'dim', a.under)] : []), ...a.found.map((f) => { const bar = h('i'); bar.style.transform = `scaleX(${f.of ? f.have / f.of : 0})`; return h('div', `mmo-found-of${f.have >= f.of ? ' all' : ''}`, h('span', '', f.word), h('b', '', `${f.have} of ${f.of}`), h('u', '', bar)); })], acts: [] };
     }
-    const q = mmo.quests.find((x) => x.id === id)!, open = q.state === 'running' || q.state === 'ready', on = followed(mmo)?.id === id, thing = q.pays?.thing, coin = h('i'), art = h('i', `mmo-thing q${thing?.quality ?? 0}`); coin.innerHTML = picture('coins'); if (thing) art.innerHTML = picture(thing.picture);
+    const q = this.all.find((x) => x.id === id)!, open = q.state === 'running' || q.state === 'ready', on = followed(mmo)?.id === id || this.told(id), thing = q.pays?.thing, coin = h('i'), art = h('i', `mmo-thing q${thing?.quality ?? 0}`); coin.innerHTML = picture('coins'); if (thing) art.innerHTML = picture(thing.picture);
     const pays = [...(q.pays?.xp ? [h('span', 'mmo-price xp', `${q.pays.xp.toLocaleString('en')} XP`)] : []), ...(q.pays?.coins ? [h('span', 'mmo-price', coin, q.pays.coins.toLocaleString('en'))] : []), ...(thing ? [h('span', `mmo-price q${thing.quality}`, art, thing.name)] : [])];
     return {
       el: [h('strong', '', q.name), h('small', '', [KIND[q.kind], q.from ? `from ${q.from}` : '', q.area ?? ''].filter(Boolean).join(', ')), ...(q.about ? [h('p', '', q.about)] : []), h('ul', '', ...(q.state === 'ready' ? asTask(q).lines : q.lines).map((l) => h('li', l.done ? 'done' : '', l.text, ...(l.of !== undefined ? [h('b', '', `${l.have ?? 0}/${l.of}`)] : [])))), ...(pays.length ? [h('div', 'mmo-pays', ...pays)] : [])],
