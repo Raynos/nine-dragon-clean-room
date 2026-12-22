@@ -32,11 +32,16 @@ export const WRECK = {
   /** the next guard comes when the last is down for so long, or after so long at the most (s) */ next: 0.9, most: 9,
   /** men on the stair, their pace down it (m/s), how far up the first are when their boots are heard, and when they halt (m) */ men: 40, pace: 1.3, far: 15, halt: 0.4,
   /** he has bled: with so much of his health he gets up; and so much of their usual weight their blows have, so that it lasts */ hurt: 0.5, soft: 0.32,
+  /** beaten by the sergeant he begins again at the sergeant, each time with so much more of his health, up to `well` */ more: 0.12, well: 0.8,
+  /** the leg is at its worst on his first metres (share of his usual limp, m), and has come to itself so much later (m) */ stiff: 2.2, first: 10, eases: 4,
   /** he may go where he likes for so long before he goes to the pillar (s) */ free: 7,
   /** two together hold under a striped roof for so long while he is this far off (s, m) */ holds: 4.5, off: 3.2, /** the pole's button comes when they have stood there so long (s) */ shown: 1.6,
   /** his hook finds the sergeant's legs from this near on, where it takes nothing else (m) */ legs: 9,
   /** a button is shown when he has not found it for so long (s), and never twice */ hint: 6,
 } as const;
+
+/** what is left standing when he is beaten by the sergeant, and how often he has been: whoever begins with this begins there */
+export interface Again { readonly broken: readonly string[]; readonly roofs: readonly string[]; readonly tries: number }
 
 export interface StallAt { id: string; at: Vec; /** half its length and half its depth; `yaw` turns it */ hx: number; hz: number; yaw?: number }
 export interface RoofAt { id: string; at: Vec; hx: number; hz: number; high: number; /** where the hook takes its pole */ pole: Vec }
@@ -91,20 +96,24 @@ export class Wreck implements Game {
   /** how far up the first rank still is (m) */ front: number = WRECK.far;
   sent = 0; private waitT = 1.2; private sinceT = 0; boss: Foe | null = null; private rowT = 0; private stepT = 0; private bigs = 0; private wasBig = false; private known = new Set<string>();
   private readonly bodies: (RAPIER.RigidBody | null)[]; private readonly wall: RAPIER.RigidBody; private readonly ears: ((e: WreckEvent) => void)[] = []; private over = false; private felt = false;
-  private readonly pair: Foe[] = []; private heldT = 0;
+  private readonly pair: Foe[] = []; private heldT = 0; /** how far he has gone on that leg (m) */ private walked = 0; private readonly was: Vec = { x: 0, y: 0, z: 0 };
   private readonly entering: { f: Foe; t: number }[] = [];
 
   /** `hint`: a button is offered when he has not found it for so long (s); 0: at once, and whoever shows it counts */
-  constructor(readonly s: Pick<Scene, 'fight' | 'hero'>, readonly plan: WreckPlan, private readonly hint: number = WRECK.hint) {
+  constructor(readonly s: Pick<Scene, 'fight' | 'hero'>, readonly plan: WreckPlan, private readonly hint: number = WRECK.hint, private readonly from: Again | null = null) {
     const { fight, hero } = s, { phys } = fight;
     if (plan.stalls.length < WRECK.stalls) throw new Error(`the wreck needs ${WRECK.stalls} stalls, and the plan has ${plan.stalls.length}`);
-    this.stalls = plan.stalls.map((a, i) => ({ ...a, broken: i < WRECK.fell, t: i < WRECK.fell ? 99 : 0, dx: 0, dz: 0, cuts: 0 }));
+    this.stalls = plan.stalls.map((a, i) => { const broken = i < WRECK.fell || !!from?.broken.includes(a.id); return { ...a, broken, t: broken ? 99 : 0, dx: 0, dz: 0, cuts: 0 }; });
     this.bodies = this.stalls.map((a) => { if (a.broken) return null; const y = a.yaw ?? 0, b = phys.platform([{ x: 0, y: 0, z: 0, hx: a.hx, hy: WRECK.high / 2, hz: a.hz }]); phys.movePlatform(b, a.at.x, a.at.y + WRECK.high / 2, a.at.z, { x: 0, y: Math.sin(y / 2), z: 0, w: Math.cos(y / 2) }); return b; });
     this.wall = phys.platform([{ x: 0, y: 0, z: 0, hx: plan.stair.wide / 2, hy: 1.5, hz: 0.3 }]); phys.movePlatform(this.wall, 0, -900, 0);
     this.brought = new Brought(fight, plan.roofs.map((r) => new Awning(r)));
     this.brought.onFell((e) => { if (e.what !== 'awning') return; this.known.add('pole'); if (e.how === 'down') { const roof = this.brought.get(e.id) as Awning; for (const q of this.stalls) if (roof.covers(q.at, 0.5)) this.breaks(q, 'roof', 0, 1); } });
-    hero.teleport(plan.lies.at); hero.facing = plan.lies.facing; hero.limp = 1;
-    fight.fighter.floored = { t: 0, way: 'back' };
+    hero.teleport(plan.lies.at); hero.facing = plan.lies.facing; hero.limp = 1; Object.assign(this.was, plan.lies.at);
+    if (from) {
+      // (the four are behind him, and what he found by himself he knows)
+      for (const id of from.roofs) this.brought.lies(this.brought.get(id)); this.sent = plan.guards.length; this.walked = WRECK.first + WRECK.eases; this.part = 'guards'; this.bigs = 1; for (const k of ['up', 'pole']) this.known.add(k);
+      fight.fighter.hp = fight.fighter.maxHp * Math.min(WRECK.well, WRECK.hurt + WRECK.more * from.tries);
+    } else fight.fighter.floored = { t: 0, way: 'back' };
     fight.on((e) => {
       if (this.over) return;
       if (e.type === 'swing') this.cuts(e.heavy);
@@ -114,6 +123,8 @@ export class Wreck implements Game {
     });
   }
   on(f: (e: WreckEvent) => void): void { this.ears.push(f); }
+  /** where another try begins, now: null is at the beginning */
+  get again(): Again | null { return this.boss && this.ended !== 'done' ? { broken: this.stalls.filter((q) => q.broken).map((q) => q.id), roofs: this.brought.all.filter((x) => x.state !== 'up').map((x) => x.id), tries: (this.from?.tries ?? 0) + 1 } : this.from; }
   private emit(e: WreckEvent): void { for (const f of this.ears) f(e); }
   get broken(): number { return this.stalls.filter((q) => q.broken).length; }
   get up(): Foe[] { return this.s.fight.foes.filter((f) => f.open && f.alive); }
@@ -151,6 +162,8 @@ export class Wreck implements Game {
     if (this.ended) return;
     const { fight, hero } = this.s, h = hero.pos; this.t += DT; this.partT += DT; this.offer = null;
     if (!this.felt) this.looks();
+    if (this.part !== 'lies') this.walked += Math.hypot(h.x - this.was.x, h.z - this.was.z); Object.assign(this.was, h);
+    hero.limp = 1 + (WRECK.stiff - 1) * clamp((WRECK.first + WRECK.eases - this.walked) / WRECK.eases, 0, 1);
     for (const q of this.stalls) if (q.broken) q.t += DT;
     this.brought.tick(look); this.bump();
     switch (this.part) {
@@ -223,7 +236,7 @@ export class Wreck implements Game {
     const chief = this.chief, act = this.boss?.act, big = act?.a.id === 'over' && !act.tell.struck; if (big && !this.wasBig) this.bigs++; this.wasBig = big;
     if (this.part === 'lies' && this.partT >= this.hint) show('up', 'jump', 'Get up', false);
     if (this.part === 'guards' && this.heldT > WRECK.shown) show('pole', 'grapple', 'Hook the pole');
-    if (chief && chief.open > 0) { if (chief.blocked > 1) show('legs', 'grapple', 'Hook his legs'); } else if (big && this.bigs > 1) show('parry', 'parry', 'Block');
+    if (chief && chief.open > 0) { if (chief.blocked > 1 || this.from) show('legs', 'grapple', 'Hook his legs'); } else if (big && this.bigs > 1) show('parry', 'parry', 'Block');
   }
   /** nothing of it stays behind */
   end(): void { if (this.over) return; this.over = true; const { phys } = this.s.fight; for (const b of this.bodies) if (b) phys.movePlatform(b, 0, -900, 0); phys.movePlatform(this.wall, 0, -900, 0); this.s.hero.walk = null; }

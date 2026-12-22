@@ -198,6 +198,8 @@ export class Brought {
   get(id: string): Thing { const t = this.all.find((q) => q.id === id); if (!t) throw new Error(`nothing here is called ${id}`); return t; }
   /** as his hook or his sword would */
   loose(t: Thing): void { t.loose(this.says(t)); if (t.kind !== 'sandbag') t.ring = null; this.fight.place.anchors.removeBuilding(t.id); }
+  /** it came down before he began: nothing falls, and nobody hears of it */
+  lies(t: Thing): void { t.state = 'down'; t.ring = null; this.fight.place.anchors.removeBuilding(t.id); }
   private says(t: Thing): Say { return (how, at, foe) => { for (const f of this.ears) f({ what: t.kind, id: t.id, how, at: { ...at }, foe }); }; }
   private looksAt(look: Look): Anchor | null {
     const { eye, hookReach } = this.fight.hero, c = Math.cos(look.pitch), v = { x: -Math.sin(look.yaw) * c, y: Math.sin(look.pitch), z: -Math.cos(look.yaw) * c };

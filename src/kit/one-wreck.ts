@@ -9,10 +9,11 @@ import { angDiff } from '../core/rng';
 import { CREW, SERGEANT } from '../foes/clips/crew';
 import type { Foe } from '../foes/foe';
 import { marketOf } from '../one/fong';
+import { bleeds } from './bled';
 import type { Awning } from './brought';
 import { limps } from './limp';
 import { Smash, type Sold } from './smash';
-import { Wreck } from './wreck';
+import { Wreck, type Again } from './wreck';
 import { FoeBody } from '../yard/bodies';
 import { HALL } from './wreck-hall';
 
@@ -28,11 +29,17 @@ export function readies(game: Game): Promise<Made> {
     (game.light as { edge?: { on(o: object): void } }).edge?.on(b.body.group); game.scene.add(b.body.group); return b;
   };
   const all = (async (): Promise<Made> => {
+    bleeds(game.him);
     const crew: FoeBody[] = []; for (const role of CREW.slice(0, HALL.guards.length)) crew.push(await one('baton', role));
     const chief = await one('sergeant', SERGEANT), smash = new Smash(); game.scene.add(smash.group); return { crew, chief, smash };
   })();
   made.set(game, all); return all;
 }
+/** where he begins after he was beaten */
+const again = new WeakMap<Game, Again>();
+/** the hall's pillars (look/market/hall.ts), about where he lies */
+const PILLARS = [-5, 5, 15].map((z) => ({ x: 4.5, z }));
+
 /** he gets that body */
 function wears(game: Game, f: Foe, body: FoeBody): void { Object.assign(body, { foe: f, last: null }); game.wears(f, { group: body.body.group, draw: (dt, him) => body.draw(dt, him, '') }); }
 
@@ -45,9 +52,9 @@ const LAST = { eye: { x: -0.4, y: 1.62, z: 1.7 }, yaw: Math.atan2(-0.67, 0.74), 
 export const wreck: Beat = async ({ game }) => {
   const { fight, cam } = game, [market, { crew, chief, smash }] = await Promise.all([marketOf(game), readies(game)]), worn = new WeakSet<Foe>();
   // (the page counts the seconds before it shows a button)
-  const w = new Wreck(game, HALL, 0), { forty } = market; let men = 0, last = 0;
-  w.stalls.forEach((q, i) => game.show(`stall ${i + 1}`, q.broken ? 'broken' : 'whole')); for (const r of HALL.roofs) game.show(`roof ${r.id}`, 'up'); game.show('grille', 'up');
-  limps(game.him); forty.gone(); market.falls(HALL.lies.at); smash.clear(); cam.yaw = HALL.lies.facing + Math.PI; cam.pitch = -0.1; cam.cut();
+  const from = again.get(game) ?? null, w = new Wreck(game, HALL, 0, from), { forty } = market; let men = 0, last = 0, slid = 0;
+  w.stalls.forEach((q, i) => game.show(`stall ${i + 1}`, q.broken ? 'broken' : 'whole')); for (const r of HALL.roofs) game.show(`roof ${r.id}`, from?.roofs.includes(r.id) ? 'down' : 'up'); game.show('grille', 'up');
+  limps(game.him); bleeds(game.him).value = 1; forty.gone(); if (!from) market.falls(HALL.lies.at); smash.clear(); cam.yaw = HALL.lies.facing + Math.PI; cam.pitch = -0.1; cam.cut();
   w.on((e) => {
     if (e.type === 'boots') { game.sound('boots', e.at); return; }
     if (e.type !== 'breaks') return;
@@ -68,6 +75,10 @@ export const wreck: Beat = async ({ game }) => {
     draw(dt: number) {
       smash.draw(fight.frozen ? 0 : fight.slowed(dt));
       // the men on the stair: the lens turns to them by itself while he leaves it alone, and stands lower and farther off
+      // a pillar close before the lens and beside him: the lens goes past it on the other side, and nearer to him
+      let near = 0; const s = Math.sin(cam.look.yaw), c = Math.cos(cam.look.yaw);
+      for (const p of PILLARS) { const x = p.x - cam.eye.x, z = p.z - cam.eye.z, ahead = -x * s - z * c, beside = x * c - z * s; if (ahead > -0.4 && ahead < 4 && Math.abs(beside) < ahead * 0.8 + 1.3) near = Math.sign(beside || 1) * Math.min(1, (4 - ahead) / 1.6); }
+      slid += (near - slid) * (1 - Math.exp(-3.5 * dt)); if (!w.shot) { cam.shot.side = -0.95 * slid; cam.shot.boom = 1 - 0.3 * Math.abs(slid); }
       const to = { tilt: 0, boom: 1, rise: 0, side: 0, ...w.shot }; if (w.shot) for (const a of ['tilt', 'boom', 'rise', 'side'] as const) cam.shot[a] += (to[a] - cam.shot[a]) * (1 - Math.exp(-3 * dt));
       if (w.lookFrom !== undefined && cam.handsOff > 0.8) cam.ease(angDiff(cam.yaw, w.lookFrom) * (1 - Math.exp(-2.2 * dt)));
     },
@@ -76,7 +87,7 @@ export const wreck: Beat = async ({ game }) => {
       return { eye: { x: m(cam.eye.x, at.x + LAST.eye.x), y: m(cam.eye.y, at.y + LAST.eye.y), z: m(cam.eye.z, at.z + LAST.eye.z) }, look: { yaw: cam.look.yaw + angDiff(cam.look.yaw, LAST.yaw) * k, pitch: m(cam.look.pitch, LAST.pitch) }, roll: 0, fov: m(cam.fov, LAST.fov), near: cam.near, hero: true };
     },
     // (what lies on the floor stays there, and so do the forty, till somebody tries again)
-    stop() { const again = w.ended !== 'done'; w.end(); for (const f of [...fight.foes]) if (!f.gone && (again || f.alive)) fight.remove(f); },
+    stop() { const at = w.again; if (at && w.ended !== 'done') again.set(game, at); else again.delete(game); w.end(); for (const f of [...fight.foes]) if (!f.gone && (w.ended !== 'done' || f.alive)) fight.remove(f); },
     rules: w,
   }, {
     // (nothing to hook and nobody to cut before he is up; his presses are read all the same)
