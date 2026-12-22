@@ -9,7 +9,7 @@
 import * as THREE from 'three/webgpu';
 import { BLOWS } from '../../hero/anim/blows';
 import { GANG, type GangRole } from '../../hero/gang';
-import { create, type Hero } from '../../hero/hero';
+import { type CreateOptions, create, type Hero } from '../../hero/hero';
 import type { HeroState } from '../../hero/state';
 import { M } from '../../metrics';
 import { clockOf, FOE_BLOWS, FOE_CLIPS, strideOf, THROUGH, THEIRS } from '../clips';
@@ -17,7 +17,8 @@ import { BAND, BRAKE, CREW, HO, SERGEANT, worn } from '../clips/crew';
 import { bodiesOf, thingOf, type Thing } from '../clips/things';
 
 /** &who= : one of the crew by name */
-const PEOPLE: Readonly<Record<string, GangRole>> = { ho: HO, brake: BRAKE, band: BAND, sergeant: SERGEANT, one: CREW[0], two: CREW[1], three: CREW[2], four: CREW[3] };
+type Worn = GangRole & Pick<CreateOptions, 'fittings'>;
+const PEOPLE: Readonly<Record<string, Worn>> = { ho: HO, brake: BRAKE, band: BAND, sergeant: SERGEANT, one: CREW[0], two: CREW[1], three: CREW[2], four: CREW[3] };
 import { OWN } from '../kinds';
 
 const VIEWS = {
@@ -40,8 +41,8 @@ export async function clipsPage(q: URLSearchParams, canvas: HTMLCanvasElement, s
   const { kind } = moves[0], { roles, bare } = bodiesOf(kind), three = q.get('sizes') === '1', role = PEOPLE[q.get('who') ?? ''] ?? roles[(Number(q.get('body') ?? 0) || 0) % roles.length];
   if (moves.some((m) => m.kind !== kind)) throw new Error('clips of one kind at a time');
   // (of the three sizes each keeps his own clothes: what is looked at is how the same clip sits on them)
-  const men: { body: Hero; thing: Thing; st: HeroState; x: number }[] = (three ? [GANG.runner[1], GANG.cleaver_boy[2], GANG.red_pole[0]] : [role]).map((r, i, all) => {
-    const own = !bare && !three, body = create(r.params, r.seed, 'npc', { outfit: own ? r.outfit : { ...r.outfit, held: bare ? null : role.outfit.held } }), x = (i - (all.length - 1) / 2) * -1.7;
+  const men: { body: Hero; thing: Thing; st: HeroState; x: number }[] = ((three ? [GANG.runner[1], GANG.cleaver_boy[2], GANG.red_pole[0]] : [role]) as readonly Worn[]).map((r, i, all) => {
+    const own = !bare && !three, body = create(r.params, r.seed, 'npc', { outfit: own ? r.outfit : { ...r.outfit, held: bare ? null : role.outfit.held }, fittings: r.fittings }), x = (i - (all.length - 1) / 2) * -1.7;
     scene.add(body.group); if (!three) worn(r, body);
     return { body, thing: thingOf(bare ? kind : '', body), x, st: { pos: { x, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: true, stance: FOE_CLIPS[kind].rest } };
   });
