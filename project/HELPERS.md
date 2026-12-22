@@ -59,6 +59,9 @@ Read this first, then your row in
   `node tools/try.mjs src/a.ts tests/a.test.ts`. It checks types, then the tests you named.
 - Use the port in your brief, and name your browser session after your row, such as
   `nine-dragon-b6`. Close your server and browser when you finish. Touch nobody else's.
+- A browser closes when its picture is taken: `agent-browser --session <yours> close`, never
+  `--all`. Each one holds 1 to 3 GB, on a blank page too, and a Mac short of memory spoils every
+  timing. Open it again when you want to look again.
 - Do not trust a timing taken while others are working. Take it under the timing lock:
   `node tools/timing.mjs -- <command>`. Put `--busy` before the `--` for a long build, test or
   capture, so that it waits for a timing to end.
