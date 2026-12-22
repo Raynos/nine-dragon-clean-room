@@ -9,13 +9,13 @@ import { afterEach, beforeEach, expect, test } from 'vitest';
 const it = test.runIf(process.platform === 'darwin');
 const ROOM = join(import.meta.dirname, '../../tools/ship/room.py');
 let folder = '', runs: ChildProcess[] = [], log: string[] = [];
-const env = (more = {}) => { const e: NodeJS.ProcessEnv = { ...process.env, ROOM_DIR: folder, ROOM_TOTAL: '20', ROOM_OTHERS: '6', ROOM_DISK: '40', ...more }; if (!('ROOM_PLACE' in more)) delete e.ROOM_PLACE; return e; };
+const env = (more = {}) => { const e: NodeJS.ProcessEnv = { ...process.env, ROOM_DIR: folder, ROOM_TOTAL: '20', ROOM_OTHERS: '6', ROOM_DISK: '40', ROOM_CITY: '0', ROOM_SWAP: '0', ...more }; if (!('ROOM_PLACE' in more)) delete e.ROOM_PLACE; return e; };
 beforeEach(() => { folder = mkdtempSync(join(tmpdir(), 'nd-room-')); runs = []; log = []; });
 afterEach(() => { for (const run of runs) run.kill('SIGKILL'); rmSync(folder, { recursive: true, force: true }); });
 
 /** a stand-in that says its name once it is in, and then sleeps */
-const start = (name: string, kind: string, gb: number, more = {}) => {
-  const run = spawn('python3', ['-I', ROOM, 'run', '--gb', String(gb), '--kind', kind, '--what', name, '--', '/bin/sh', '-c', `echo "in ${name}"; exec sleep 60`], { env: env(more) });
+const start = (name: string, kind: string, gb: number, more = {}, small = false) => {
+  const run = spawn('python3', ['-I', ROOM, 'run', ...(small ? ['--small'] : []), '--gb', String(gb), '--kind', kind, '--what', name, '--', '/bin/sh', '-c', `echo "in ${name}"; exec sleep 60`], { env: env(more) });
   run.stdout.on('data', (some) => log.push(...String(some).trim().split('\n')));
   runs.push(run); return run;
 };
@@ -63,5 +63,29 @@ it('lets the first in though it does not fit after a while, but not beside the w
   expect(isIn()).toEqual([]);
   runs[0].kill('SIGKILL');
   start('alone', 'strength', 4, { ...tight, ROOM_CITY: '0' });
+  expect(await until(() => isIn().length === 1)).toBe(true);
+}, 40_000);
+
+it('has a small door beside the whole city: two at a time, only small ones, only with 8 GB physically free', async () => {
+  const city = { ROOM_OTHERS: '18', ROOM_CITY: '1', ROOM_FREE: '9' };
+  const big = start('big', 'strength', 4, city); expect(await waits('big')).toBe(true);
+  start('page', 'pages', 1, city, true); start('greedy', 'strength', 2, city, true);
+  start('shut', 'types', 1, { ...city, ROOM_FREE: '7.5' }, true); expect(await waits('shut')).toBe(true);
+  await wait(9); expect(isIn()).toEqual([]);
+  runs[3].kill('SIGKILL'); await wait(2.5);
+  start('one', 'strength', 1.5, city, true); await wait(.5); start('two', 'types', 1, city, true); await wait(.5); start('three', 'types', 1, city, true);
+  expect(await until(() => isIn().length === 2)).toBe(true);
+  await wait(8); expect(isIn().sort()).toEqual(['one', 'two']);
+  runs[4].kill('SIGKILL');
+  expect(await until(() => isIn().includes('three'))).toBe(true);
+  expect(isIn()).not.toContain('big'); void big;
+}, 90_000);
+
+it('counts half of what lies in the swap file, but not while the whole city runs', async () => {
+  const tight = { ROOM_OTHERS: '15', ROOM_SWAP: '8' };               // 1 GB free of 20, and 4 more
+  start('beside', 'strength', 4, { ...tight, ROOM_CITY: '1' });
+  await wait(6); expect(isIn()).toEqual([]);
+  runs[0].kill('SIGKILL');
+  start('after', 'strength', 4, { ...tight, ROOM_CITY: '0' });
   expect(await until(() => isIn().length === 1)).toBe(true);
 }, 40_000);

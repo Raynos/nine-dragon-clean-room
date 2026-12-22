@@ -37,7 +37,7 @@ def main():
                 peak = gb
                 with open(folder + '/.peak', 'w') as f: f.write(f'{peak:.1f}')
             if gb > limit:
-                with open(folder + '/.stopped', 'w') as f: f.write(f'{gb:.0f}')
+                with open(folder + '/.stopped', 'w') as f: f.write(f'{gb:.1f}')
         except FileNotFoundError: return                        # the job is over and its folder gone
         if gb > limit:
             for pid in pids:
