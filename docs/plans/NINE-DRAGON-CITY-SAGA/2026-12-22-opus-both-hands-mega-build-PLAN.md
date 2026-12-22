@@ -755,7 +755,7 @@ every argument.
 |------|-----------------------------------|-------------------|------|--------|
 | L1   | Cameras, scores, costs            | –                 | –    | Open   |
 | L2   | Scanned surfaces, 24 sets         | –                 | –    | Done   |
-| L3   | Dark grade                        | L1                | –    | Open   |
+| L3   | Dark grade                        | L1                | –    | Done   |
 | L4   | Picture 01, one 50 m stretch      | L2, L3, B7        | 7    | Waits  |
 | L5   | Two light grids, 128 real lights  | L1                | –    | Open   |
 | L6   | Haze and light shafts             | L5                | –    | Open   |
