@@ -19,7 +19,7 @@ type Engine = Pick<AudioEngine, 'play' | 'into'>;
 
 /** What may go on at once. The drums, the violin, the wind and the hums are computed (made.ts, tools/sound/violin.py). `file`: a loop of another name, until it has its own */
 export const LAYERS = {
-  wind: { bus: 'ambience' }, wet: { bus: 'ambience' }, inside: { bus: 'ambience' }, market: { bus: 'ambience', file: 'street-night' }, hush: { bus: 'ambience' }, after: { bus: 'ambience' }, hum: { bus: 'ambience' }, below: { bus: 'ambience' },
+  wind: { bus: 'ambience' }, wet: { bus: 'ambience' }, inside: { bus: 'ambience' }, market: { bus: 'ambience' }, hush: { bus: 'ambience' }, after: { bus: 'ambience' }, hum: { bus: 'ambience' }, below: { bus: 'ambience' },
   drums: { bus: 'music' }, violin: { bus: 'music' }, note: { bus: 'music' },
 } as const satisfies Record<string, { bus: 'ambience' | 'music'; file?: string }>;
 export type Layer = keyof typeof LAYERS;

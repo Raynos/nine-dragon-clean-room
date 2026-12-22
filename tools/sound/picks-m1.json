@@ -42,5 +42,28 @@
   ] },
   "one-reel": { "takes": [
     { "file": "m1-reel.2", "from": 0, "to": 6, "gain": -7, "low": 120, "fade": 0.6 }
+  ] },
+  "one-boots": { "takes": [
+    { "file": "boots.1", "from": 0, "to": 1.1, "gain": -1, "low": 35, "fade": 0.1 },
+    { "file": "boots.2", "from": 0, "to": 1.1, "gain": -1, "low": 35, "fade": 0.1 },
+    { "file": "boots.3", "from": 0, "to": 1.1, "gain": -1, "low": 35, "fade": 0.1 },
+    { "file": "boots.4", "from": 0, "to": 1.1, "gain": -1, "low": 35, "fade": 0.1 }
+  ] },
+  "one-stall": { "takes": [
+    { "file": "m1-stall.4", "from": 0, "to": 1.8, "gain": 0, "low": 45, "fade": 0.3 },
+    { "file": "m1-stall.3", "from": 1.7, "to": 3, "gain": -2, "low": 45, "fade": 0.3 }
+  ] },
+  "one-bulb": { "takes": [
+    { "file": "m1-bulb.3", "from": 0.15, "to": 0.5, "gain": -6, "low": 120, "fade": 0.1 }
+  ] },
+  "one-grille": { "takes": [
+    { "file": "m1-grille.4", "from": 0, "to": 1.7, "gain": 0, "low": 45, "fade": 0.3 },
+    { "file": "m1-grille.3", "from": 0, "to": 0.9, "gain": -1, "low": 45, "fade": 0.3 }
+  ] },
+  "one-sign-fall": { "takes": [
+    { "file": "m1-sign-fall.2", "from": 0.45, "to": 6, "gain": 0, "low": 40, "fade": 0.8 }
+  ] },
+  "one-lights-out": { "takes": [
+    { "file": "m1-lights-out.1", "from": 1.7, "to": 2.1, "gain": 0, "low": 40, "fade": 0.1 }
   ] }
 }
