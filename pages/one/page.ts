@@ -1,0 +1,125 @@
+// The missions, each from its first picture to its last line (README.md: what fits into what).
+//   ?m=2         that mission; without it, where he was
+//   ?at=<beat>   begin at a beat of src/one/m1.ts, whatever the save says      ?new=1   as if he had never been here
+//   ?mute=1      no sound     ?clock=18   another hour     ?ratio=1   fewer pixels     ?still=1   nothing runs by itself: one.go(seconds)
+// Tools read window.one.
+import '../../src/talk/caption.css';
+import * as THREE from 'three/webgpu';
+import { listenToPage, wantsSilence, AudioEngine } from '../../src/audio/engine';
+import { Input } from '../../src/core/input';
+import { apart } from '../../src/life/shelf';
+import { M } from '../../src/metrics';
+import { firstHints } from '../../src/play/first-hints';
+import { HintBox } from '../../src/play/hint-box';
+import { Hints, toldOn } from '../../src/play/hints';
+import { OneSound } from '../../src/one/sound';
+import { TickClock } from '../../src/render/frames';
+import { Run, type Starts } from '../../src/one/run';
+import { takesOf } from '../../src/talk/clips';
+import { Log } from '../../src/talk/log';
+import { Words } from '../../src/talk/mission';
+import { Voices } from '../../src/talk/voice';
+import { settings } from '../../src/ui/settings';
+import { touchControls } from '../../src/ui/touch';
+import { GoalLine } from '../../src/zone/goal-line';
+import { Keeper } from '../../src/zone/keeper';
+import { City, Visit } from '../../src/zone/visit';
+import { press } from '../../src/core/sheet';
+import { NO_SCENES, scenePage, type Scenes } from '../../src/scene/page';
+import type { Action } from '../../src/core/input';
+import { after, missionOf } from './missions';
+import type { M1Beat } from '../../src/one/m1';
+import { OneGame } from './game';
+import { Screen } from './stage';
+import type { Cue, Drift, Game, PlayedGame, Playing } from './types';
+
+const q = new URLSearchParams(location.search), $ = (id: string): HTMLElement => document.getElementById(id)!, canvas = $('gl') as HTMLCanvasElement, wait = $('wait'), black = $('black');
+const coarse = matchMedia('(pointer: coarse)').matches, dark = (on: boolean): void => { black.classList.toggle('on', on); };
+async function boot(): Promise<void> {
+  document.body.classList.add('loading');
+  const shelf = await apart('one'), city = new City(shelf), visit = new Visit(city, shelf), keeper = new Keeper(visit), screen = await Screen.open(canvas, q), input = new Input(canvas), drift: Drift = { gone: 0, speed: 2.5, to: 2.5 };
+  const mission = await missionOf(q.has('m') ? `m${Number(q.get('m'))}` : shelf?.getItem('mission') ?? 'm1'), next = after(mission.id); shelf?.setItem('mission', mission.id);
+  const audio = new AudioEngine(coarse ? 'phone' : 'desktop'), silent = wantsSilence(q, navigator.webdriver), ctx = silent ? null : new AudioContext(), voices = ctx && new Voices(ctx, takesOf); if (silent) audio.setMuted(true); else { listenToPage(audio, document, window); for (const e of ['pointerdown', 'keydown'] as const) addEventListener(e, () => { void ctx!.resume(); }); }
+  if (q.has('new') || q.has('at')) for (const k of ['heard', 'shown']) shelf?.removeItem(k);
+  const heard: Record<string, string[]> = JSON.parse(shelf?.getItem('heard') ?? '{}'), goal = new GoalLine({ says: () => run.goals }), words = new Words(mission.id, { log: new Log(), voices, known: visit.quests, after: (t) => goal.flash(t), heard });
+  const one = new OneSound(audio);
+  const said: { cue?: string; sound?: string; beat: string }[] = []; let game: PlayedGame | null = null, playing: Playing | null = null, passer: number | null = null;
+  const told = {
+    level: 1, phone: coarse, audio, get line() { return words.line; }, cue(name: string) { said.push({ cue: name, beat: run.beat.id }); words.cue(name); },
+    sound(id: string, at?: { x: number; y: number; z: number }) { said.push({ sound: id, beat: run.beat.id }); if (id.startsWith(`${mission.id}/`)) void voices?.say(id); else one.sound(id, at); }, // (a film's own words are said by whoever says the talks)
+    talk(name: string): Playing { let over = false; words.talk(name, () => { over = true; }); return { hands: 'none', tick: () => (over ? 'done' : 'on'), stop() {} }; },
+  };
+  const open = async (id: string): Promise<PlayedGame> => {
+    const is = mission.places[id], g: PlayedGame = 'open' in is ? await is.open({ screen, input, told, drift }) : await OneGame.open(id, screen, await is.build(drift), drift, input, told, is.mark ?? 'start');
+    await mission.opened?.(g); return g;
+  };
+  // (what a beat brings for the picture and the hands, the page reads from it: the runner knows only its tick)
+  const starts = Object.fromEntries(mission.beats.map((b) => [b.id, async (c: Omit<Cue, 'game'>) => {
+    const g = c.place as PlayedGame; if (c.fresh) g.clean(); mission.before?.(b.id, c.fresh, drift);
+    const p = await mission.starts[b.id]({ ...c, game: g as Game }); game = g; playing = p; const tick = p.tick.bind(p);
+    return Object.assign(p, { tick: (dt: number) => { const is = tick(dt); return is === 'on' && g.lost ? 'lost' as const : is; } });
+  }])) as unknown as Starts<PlayedGame>;
+  const run = new Run<PlayedGame>(mission.id, mission.beats, { visit, keeper, starts, places: Object.fromEntries(Object.keys(mission.places).map((id) => [id, () => open(id)])) });
+
+  const hints = new Map<PlayedGame, Hints>(), box = new HintBox(), shown = toldOn(shelf), use = Object.assign(document.createElement('div'), { className: 'hint-box' }); use.setAttribute('role', 'status'); use.hidden = true; document.body.append(use);
+  // (on glass the box is the button itself: there is no other for what one takes hold of)
+  const hold = (on: boolean) => (e: Event): void => { if (input.device !== 'touch') return; e.preventDefault(); input.set('interact', on); };
+  use.addEventListener('pointerdown', hold(true)); for (const up of ['pointerup', 'pointercancel', 'lostpointercapture']) use.addEventListener(up, hold(false));
+  const hintsOf = (g: PlayedGame): Hints => { let h = hints.get(g); if (!h) hints.set(g, (h = new Hints(firstHints(g.fight, { part: () => mission.parts?.[run.beat.id] ?? null, handle: () => !!playing?.use?.(), hooks: () => g.hero.moreHooks(g.hero.eye).length > 0 }), shown))); return h; };
+  const events: { type: string; id?: string; t: number }[] = []; let time = 0, offer = 0, dusk = 0, seen: string | null = null, veiled = false, behind = false;
+  /** black, and nothing goes on, until a place's first pictures are whole: its shaders are made beside the drawing, and what is not ready is missing from the picture */
+  const cover = (): void => {
+    veiled = true; dark(true); const whole = async (): Promise<void> => { await screen.shaders.all(() => screen.pictures); (game as OneGame | null)?.view?.anew(); const n = screen.pictures; while (screen.pictures < n + 3) await new Promise((r) => setTimeout(r, 8)); };
+    void Promise.race([whole(), new Promise((r) => setTimeout(r, 15000))]).then(() => { veiled = false; document.body.classList.remove('loading'); if (!behind) dark(false); });
+  };
+  run.on((e) => {
+    events.push({ type: e.type, id: 'id' in e ? e.id : undefined, t: time });
+    if (e.type === 'opens') dark(true);
+    if (e.type === 'beat') { if (mission.id === 'm1') one.beat(e.id as M1Beat); const scene = mission.scenes?.[e.id]; if (scene !== undefined) words.enter(scene); words.street(mission.streets?.[e.id] ?? null); wait.textContent = ''; const here = run.beat.place; if (here !== seen) { seen = here; cover(); } else dark(false); offer = 0; }
+    if (e.type === 'lost') dark(true);
+    if (e.type === 'after') goal.flash(e.text);
+    if (e.type === 'over') { if (!game) void open(mission.beats.at(-1)!.place).then((g) => { if (mission.ends) g.put(mission.ends); game = g; dark(false); }); wait.textContent = ''; document.body.classList.remove('loading'); words.street(mission.after ?? null); document.body.classList.add('over'); }
+    if (e.type === 'broken') { console.error(e.id, e.error); wait.textContent = `This part of the mission does not start (${e.id}): ${e.error.message}`; }
+  });
+  addEventListener('keydown', (e) => { if (e.code === 'Escape' && !words.talking) run.skip(); });
+  // (the film's own layer: its black, its title, its words and its press. Between films it has nothing to show)
+  const playingFilm = (): Scenes => (run.phase === 'on' && (playing as { scenes?: Scenes } | null)?.scenes) || NO_SCENES, films = {} as Scenes;
+  for (const k of Object.keys(NO_SCENES) as (keyof Scenes)[]) Object.defineProperty(films, k, { get: () => { const s = playingFilm(), v = s[k]; return typeof v === 'function' ? (v as (...a: unknown[]) => unknown).bind(s) : v; }, set: (v) => { const s = playingFilm(); if (s !== NO_SCENES) (s as unknown as Record<string, unknown>)[k] = v; } });
+  const layer = scenePage(films, undefined, { name: (b, glass) => press(b as Action, glass ? 'touch' : input.device === 'gamepad' ? 'gamepad' : 'desktop', settings.keys).caps.join(' '), down: (b) => input.set(b as Action, true), up: (b) => input.set(b as Action, false) });
+  const touch = touchControls(input, coarse), clock = new TickClock(), keep = (): void => { shelf?.setItem('heard', JSON.stringify(words.heard)); }; visit.before.push(keep);
+
+  const tick = (): void => {
+    time += M.tick; input.update(time); const ends = drift.end === undefined ? Infinity : Math.max(0.15, (drift.end - drift.gone) / 20); drift.speed += Math.max(-2.2 * M.tick, Math.min(1.2 * M.tick, Math.min(drift.to, ends) - drift.speed)); drift.gone += drift.speed * M.tick;
+    game?.tick(run.phase === 'on' ? playing : null, words.talking || run.phase !== 'on');
+    const u = run.phase === 'on' ? playing?.use?.() : null; if (u && input.consume('interact')) u.press();
+    const was = run.beat.id; run.tick(M.tick); if (run.beat.id !== was && run.phase !== 'on') playing = null;
+    if (game && run.phase === 'on') hintsOf(game).tick(M.tick / game.hero.pace); keeper.tick(M.tick);
+  };
+  const frame = (dt: number): void => {
+    const g = game; if (!g) { for (let n = clock.advance(dt); n > 0; n--) tick(); return; }
+    for (let n = clock.advance(veiled ? 0 : g.fight.pace(dt * g.hero.pace)); n > 0; n--) tick();
+    const now = game!, p = playing, film = !!p?.lens || run.phase !== 'on' && run.phase !== 'over', f = now.fight.fighter;
+    const evening = mission.dusk?.[run.beat.id]; if (evening !== undefined) { const to = evening; dusk = run.phase !== 'on' && Math.abs(to - dusk) > 0.25 || dusk - to > 0.2 ? to : dusk + Math.max(0, Math.min(dt * (dusk < to ? 0.03 : 0.004), to + 0.1 - dusk)); now.light.dusk(dusk); }
+    renderInfo(); now.draw(dt, clock.between, p); one.update(dt, { eye: now.camera.position, look: now.cam.look });
+    // (a beat may be played behind the black, with a line on it)
+    const line = run.phase === 'on' && p?.black; if (!!line !== behind) { behind = !!line; dark(behind); document.body.classList.toggle('behind', behind); wait.textContent = typeof line === 'string' ? line : ''; }
+    layer.draw(dt); let near = Infinity; for (const e of now.extras) near = Math.min(near, e.nearest?.() ?? Infinity); passer = near < Infinity ? near : null;
+    words.tick(dt, { fight: now.fight.fighting, busy: film, passer }); goal.draw(dt, film || words.talking);
+    offer = p?.offer ? offer + dt : 0; const o = p?.offer && offer > 6 && shown.shows(`offer ${p.offer.text}`) ? p.offer : null, u = input.device === 'touch' && run.phase === 'on' ? p?.use?.() ?? null : null, says = u ? { press: 'interact' as const, text: u.word } : o;
+    use.hidden = !says || film; use.classList.toggle('pressed-here', input.device === 'touch' && says?.press === 'interact'); if (says) { const caps = press(says.press as Parameters<typeof press>[0], input.device, settings.keys).caps, is = `${caps.join()} ${says.text}`; if (use.dataset.is !== is) { use.dataset.is = is; use.replaceChildren(...caps.map((c) => Object.assign(document.createElement('kbd'), { textContent: c })), Object.assign(document.createElement('span'), { textContent: says.text })); } if (o && offer > 12) shown.shown(`offer ${o.text}`); }
+    const lit = box.draw(film || says || words.talking ? null : hintsOf(now).now, input.device, settings.keys), kit = now.kit.now(); touch(now.hero.hook !== null, lit ? { ...kit, lit: [...kit.lit ?? [], lit] } : kit);
+    document.body.classList.toggle('hurt', f.hp < f.maxHp * 0.99 && !film); ($('hp').firstElementChild as HTMLElement).style.width = `${100 * f.hp / f.maxHp}%`;
+  };
+  let draws = { calls: 0, triangles: 0 }; const renderInfo = (): void => { const { render } = screen.renderer.info; draws = { calls: render.drawCalls, triangles: render.triangles }; screen.renderer.info.reset(); };
+  screen.renderer.info.autoReset = false;
+
+  $('again').onclick = () => { for (const k of ['heard', 'shown']) shelf?.removeItem(k); run.forget(); keeper.now(); const to = new URL(location.href); to.search = ''; if (location.search) location.replace(to); else location.reload(); };
+  if (next) { const on = $('next'); on.hidden = false; on.onclick = () => { keeper.now(); shelf?.setItem('mission', next); const to = new URL(location.href); to.search = ''; if (location.search) location.replace(to); else location.reload(); }; }
+  if (q.has('new')) run.forget();
+  run.begin(q.get('at') ?? undefined);
+  let last = 0; const loop = (now: number): void => { const dt = last ? Math.min(0.1, (now - last) / 1000) : 0; last = now; frame(dt); };
+  Object.assign(window, { one: { run, visit, words, drift, screen, get veiled() { return veiled; }, said, events, mission, plain: mission.plain ?? [], input, THREE, get game() { return game; }, get playing() { return playing; }, get draws() { return draws; }, frame,
+    async go(secs: number, fps = 60) { for (let i = 0; i < secs * fps; i++) { frame(1 / fps); if (i % 4 === 3) await new Promise((r) => setTimeout(r)); } } } });
+  if (!q.has('still')) await screen.renderer.setAnimationLoop(loop);
+}
+boot().catch((e: unknown) => { console.error(e); wait.textContent = `This page could not start: ${e instanceof Error ? e.message : String(e)}`; });

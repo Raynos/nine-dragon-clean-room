@@ -1,0 +1,135 @@
+// The one game of a place: its ground, him, the fight, the lens, the bodies. There is one for the car and one for the market, both on the page's
+// one renderer, keys and sound. What is played in it are the beats (beats.ts).
+import { SpringCamera } from '../../src/actors/camera';
+import { feel } from '../../src/combat/feel';
+import { Fight } from '../../src/combat/fight';
+import type { FightControls } from '../../src/combat/fighter';
+import { Framing } from '../../src/combat/framing';
+import { Kit } from '../../src/combat/kit';
+import type { Vec } from '../../src/core/hook';
+import type { Input } from '../../src/core/input';
+import { Physics } from '../../src/core/physics';
+import { Place } from '../../src/core/place';
+import { Rides } from '../../src/core/rides';
+import type { Foe } from '../../src/foes/foe';
+import type { Nav } from '../../src/foes/nav';
+import { Carrier } from '../../src/kit/carry';
+import { Ways } from '../../src/kit/ways';
+import { M } from '../../src/metrics';
+import { CABLE_CAR, CarHooks, WayBack } from '../../src/move/cars';
+import { Back } from '../../src/move/back';
+import { Deck, DeckFight } from '../../src/move/deck';
+import { FallCam } from '../../src/move/fall-cam';
+import { hookPicture, Sight } from '../../src/move/sight';
+import { HisSounds } from '../../src/audio/his-sounds';
+import { fightCues } from '../../src/audio/fight-cues';
+import { Worn } from '../../src/faces/worn';
+import { FoeBody, HeroBody } from '../../src/yard/bodies';
+import { Contact } from '../../src/yard/contact';
+import { SteelBlur } from '../../src/yard/effects';
+import type { Hero } from '../../src/hero/hero';
+import type { Screen, Scenery } from './stage';
+import type { Drift, Extra, Game, Lens, Mark, PlaceParts, Playing, PlayedGame, Told } from './types';
+
+const NONE: FightControls = { move: { x: 0, y: 0 }, isHeld: () => false, heldFor: () => 0, consume: () => false };
+/** he walks and looks, and hurts nobody */
+const WALK = new Set(['attack', 'heavy', 'fire', 'aim', 'ultimate', 'sweep', 'rise', 'reversal', 'holster']);
+const walks = (c: FightControls): FightControls => ({ get move() { return c.move; }, isHeld: (a) => !WALK.has(a) && c.isHeld(a), heldFor: (a) => (WALK.has(a) ? 0 : c.heldFor(a)), consume: (a, t) => !WALK.has(a) && c.consume(a, t) });
+
+export class OneGame implements PlayedGame {
+  readonly phys: Physics; readonly place: Place; readonly hero: Carrier; readonly fight: Fight; readonly cam: SpringCamera; readonly rides: Rides; readonly deck: Deck | null; readonly marks: Readonly<Record<string, Mark>>;
+  readonly kit: Kit; readonly back: Back; readonly sounds: HisSounds; readonly ways: Ways | null; readonly him: Hero; zhen?: Hero; armed = true; readonly extras = new Set<Extra>();
+  /** where he is drawn */ readonly feet: Vec;
+  private readonly was: Vec; private readonly framing: Framing; private readonly fall: FallCam; private readonly sight: Sight; private readonly way: WayBack; private readonly body: HeroBody; private readonly walk: FightControls;
+  private readonly foes = new Map<Foe, FoeBody>(); private readonly worn = new WeakMap<Foe, Parameters<Game['wears']>[1]>(); private readonly shown = new Set<Parameters<Game['wears']>[1]>();
+  private readonly blur = new SteelBlur(); private readonly contact: Contact; private readonly looked = { x: 0, y: 0 }; private hooks = new CarHooks();
+
+  private constructor(readonly id: string, readonly screen: Screen, readonly view: Scenery, readonly parts: PlaceParts, phys: Physics, readonly drift: Drift, readonly input: Input, readonly told: Told, start: Mark) {
+    this.phys = phys; this.marks = parts.marks; const { ground } = parts, spawn = { ...start.at };
+    this.place = new Place(phys, { solids: ground.solids, anchors: ground.anchors ?? [], updrafts: [], labels: [], spawn });
+    this.rides = new Rides(phys, ground.rides ?? []); const own = this.rides.get('roof') ?? null;
+    this.hero = new Carrier(this.place, spawn, start.facing, ground.catches); this.hero.umbrella = false; this.cam = new SpringCamera(phys);
+    this.deck = own ? new Deck(own, 0, CABLE_CAR.roof) : null; this.ways = own ? null : new Ways(phys); this.ways?.look(parts.box);
+    for (const [ride, h] of Object.entries(ground.hooks ?? {})) this.hooks.add(this.rides.get(ride), h);
+    this.way = new WayBack(this.hero, this.rides.rides);
+    let all: DeckFight | null = null;
+    this.fight = new Fight({ place: this.place, hero: this.hero, level: told.level, seed: `one ${id}`, nav: (this.deck ?? this.ways) as Nav, aboard: () => !!all?.aboard, moved: () => { this.cam.ease(this.rides.tick(this.hero)); all?.moved(); this.hooks.moved(); this.way.tick(); } });
+    if (this.deck) all = new DeckFight(this.fight, this.deck);
+    this.hooks.give(this.hero); // (the fight has its own to give, and sets them first)
+    const { fight } = this; this.hero.vital = { get hp() { return fight.fighter.hp; }, set hp(v: number) { fight.fighter.hp = v; }, get max() { return fight.fighter.maxHp; } } as Carrier['vital']; fight.fighter.drawn = 'melee';
+    this.kit = new Kit(fight); this.framing = new Framing(this.cam, fight); this.fall = new FallCam(this.hero, this.cam); this.sight = new Sight(hookPicture()); this.back = new Back(this.hero, () => start); this.back.aboard = () => this.way.find(); feel(fight, this.cam);
+    this.body = new HeroBody(fight); this.him = this.body.body; this.contact = new Contact(fight); this.scene.add(this.him.group, this.sight.group, this.blur.mesh, this.contact.group);
+    this.sounds = new HisSounds(this.hero, told.audio); fightCues(fight, told.audio); this.walk = walks(input);
+    this.was = { ...spawn }; this.feet = { ...spawn }; this.cam.yaw = start.facing + Math.PI;
+  }
+  static async open(id: string, screen: Screen, parts: PlaceParts, drift: Drift, input: Input, told: Told, mark: string): Promise<OneGame> {
+    const [phys, view] = await Promise.all([Physics.create(), screen.scene(id, parts, told.phone, drift)]);
+    const game = new OneGame(id, screen, view, parts, phys, drift, input, told, parts.marks[mark]);
+    await Worn.on(game.him, 'ren-tao', { close: true }).then((w) => { game.head = w; }).catch((e: unknown) => { console.warn('his finished head does not come:', e); }); return game;
+  }
+  get scene(): Scenery['scene'] { return this.view.scene; }
+  get camera(): Screen['camera'] { return this.screen.camera; }
+  get light(): Scenery['light'] { return this.view.light; }
+  private head: Worn | null = null;
+  hat(whole: boolean): void { this.head?.hat(whole); }
+  get line(): string | null { return this.told.line; }
+  get hand(): FightControls { return this.input; }
+
+  put(mark: string | Mark): void {
+    const m = typeof mark === 'string' ? this.marks[mark] : mark; if (!m) throw new Error(`${this.id} has no place called ${String(mark)}`);
+    if (this.hero.dead || this.fight.fighter.down) this.whole(m);
+    this.hero.teleport(m.at, m.facing); this.back.placed(); Object.assign(this.was, this.hero.pos); Object.assign(this.feet, this.hero.pos); this.cam.yaw = m.facing + Math.PI; this.cam.pitch = -0.1; this.cam.cut();
+  }
+  private whole(m: Mark): void { this.hero.revive(m.at, m.facing, this.fight.fighter.maxHp); this.fight.fighter.revive(); }
+  /** before a beat begins again: nobody is here but him, and he is well */
+  clean(): void { const at = { at: { ...this.hero.pos }, facing: this.hero.facing }; for (const f of [...this.fight.foes]) this.fight.remove(f); this.fight.revive(at.at); this.whole(at); }
+  /** he is beaten, or fell to his death. (Off the car he is put back on to it, which is not losing) */
+  get lost(): boolean { return this.fight.fighter.down && !this.hero.dead; }
+  talk(id: string): Playing { return this.told.talk(id); }
+  cue(name: string): void { this.told.cue(name); }
+  sound(id: string, at?: Vec): void { this.told.sound(id, at); }
+  show(name: string, how: string): boolean { const { states } = this.parts; return !!states && states.show(name, how) !== false; }
+  wears(foe: Foe, body: Parameters<Game['wears']>[1]): void { this.worn.set(foe, body); }
+
+  /** one tick; `p`: what is played now */
+  tick(p: Playing | null, still: boolean): void {
+    const { fight, input, hero, was } = this, hands = still ? 'none' : p?.hands ?? 'all'; Object.assign(was, hero.pos);
+    input.rangedMode = false; fight.thumb = input.device === 'touch'; fight.shield = hands !== 'all';
+    fight.tick(hands === 'none' ? NONE : hands === 'walk' ? this.walk : input, this.cam); fight.fighter.drawn = 'melee';
+    this.back.tick(M.tick / hero.pace);
+    if (Math.hypot(hero.pos.x - was.x, hero.pos.y - was.y, hero.pos.z - was.z) > 3) Object.assign(was, hero.pos);
+    this.parts.tick?.(M.tick); for (const e of [...this.extras]) e.tick?.(M.tick);
+  }
+  /** one picture, `k` of the way from the last tick to the next */
+  draw(dt: number, k: number, p: Playing | null): void {
+    const { hero, cam, feet, was, fight, framing, fall, camera: c } = this, world = fight.slowed(dt), gone = fight.frozen ? 0 : world;
+    this.input.consumeLook(this.looked); if ((p?.hands ?? 'all') !== 'none') cam.turn(this.looked.x, this.looked.y);
+    for (const a of ['x', 'y', 'z'] as const) feet[a] = was[a] + (hero.pos[a] - was[a]) * k;
+    const duel = !!p?.duel, falling = !hero.grounded && hero.drop > 3; framing.duel = duel;
+    if (fight.fighting && !falling && !fall.k) framing.update(dt, feet, c.aspect); else fall.update(dt, c.aspect);
+    // (over an open roof it would look down on them from high up, and there the city behind them is what they stand out against)
+    if (this.deck && fight.fighting && !duel) cam.shot.tilt = Math.max(cam.shot.tilt, Math.min(0, -0.2 - cam.pitch));
+    cam.update(dt, duel ? framing.hangs(feet, dt) : feet, c.aspect, fight.fighting || this.deck ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) }, fall.steers(this.input.move)); fall.over();
+    p?.draw?.(dt, k);
+    const lens: Lens = p?.lens?.(dt) ?? { eye: cam.eye, look: cam.look, roll: cam.roll, fov: cam.fov, near: cam.near, hero: cam.heroShown };
+    // (he and the car stand level in the rules; what sways is the picture, round the car's own length and breadth)
+    const sway = this.parts.sways?.(dt), n = Math.sin(lens.look.yaw), m = Math.cos(lens.look.yaw), tilt = sway ? sway.pitch * m + sway.roll * n : 0, roll = sway ? sway.roll * m - sway.pitch * n : 0;
+    c.position.set(lens.eye.x, lens.eye.y + (sway?.lift ?? 0), lens.eye.z); c.rotation.set(lens.look.pitch + tilt, lens.look.yaw, (lens.roll ?? 0) + roll, 'YXZ'); c.fov = lens.fov; c.near = lens.near ?? 0.1; c.updateProjectionMatrix(); c.updateMatrixWorld(true);
+    this.body.st.armed = this.armed; const own = p?.body?.(gone); if (own) this.him.update(gone, own); else this.body.draw(gone, feet); this.him.group.visible = lens.hero !== false; this.bodies(world); for (const e of [...this.extras]) e.draw?.(world);
+    const edge = this.body.edge(); this.blur.draw(gone, edge?.[0] ?? null, edge?.[1] ?? null); this.contact.update(world);
+    // (a man he could hook has no ring on him, until it is he whom the hook would take)
+    const near = [...this.place.anchors.near(hero.eye, hero.hookReach + 9), ...hero.moreHooks(hero.eye)].filter((a) => a === hero.hook || !a.id.startsWith('foe-')); this.sight.group.visible = !p?.lens && !own && (p?.hands ?? 'all') === 'all'; this.sight.update(dt, hero, cam, c.aspect, { x: feet.x, y: feet.y + 1.4, z: feet.z }, near);
+    this.sounds.update(dt, { eye: c.position, look: lens.look }); this.parts.draw?.(dt, k, this); this.view.draw(dt);
+  }
+  private bodies(world: number): void {
+    const { fight, foes, feet, scene, shown } = this, now = new Set(fight.foes);
+    for (const f of fight.foes) {
+      const own = this.worn.get(f), dt = fight.holds(f) ? 0 : world;
+      if (own) { if (!shown.has(own)) { shown.add(own); scene.add(own.group); } own.draw(dt, feet); continue; }
+      let b = foes.get(f); if (!b) { foes.set(f, (b = new FoeBody(f))); scene.add(b.body.group); } b.draw(dt, feet, fight.fighter.act?.move.id ?? '');
+    }
+    for (const [f, b] of foes) if (!now.has(f)) { scene.remove(b.body.group); foes.delete(f); }
+    for (const own of shown) if (![...now].some((f) => this.worn.get(f) === own)) { scene.remove(own.group); shown.delete(own); }
+  }
+  stop(): void { for (const e of this.extras) e.stop(); this.extras.clear(); this.view.stop(); }
+}
