@@ -64,6 +64,12 @@ blocks: 30 of 31 fall there, 0 here, and neither run is an answer.
 the city, and says whether it stands every time. A single run with verdict True is not
 enough: row 7 gives 0 fallen and verdict True in 1 shaken run of 5, and falls in others.
 
+`shaken.py` shakes the check cases nearest to a limit, and row 7, twenty times each, and
+compares core.py and fastcore.py shake by shake: in the last digit, with the load moved
+to the limit, and against a fastcore.py spoilt on purpose, which must show as kinder. On
+22 December, with core.py 30b28315, 436 of 440 shakes were the same. Three were kinder,
+none of them called an answer by fastcore.py, and one was harder.
+
 Run core.py with VECLIB_MAXIMUM_THREADS=1. Without it Apple's solver gives other last
 digits each time; THREADS=1 does not help.
 
@@ -310,10 +316,17 @@ hung weight: it must fall as it does alone.
 
 ## Cause or victim? (`causes.py`, `pushes.py`)
 
-A piece that is over 100% in the first sum is a first cause only if it gives way
-before rubble comes near it and before the city first comes to rest. What starts
-to fall after a rest goes in a gust, and the table says so. Until 22 December
-the table lacked both rules: it named streets that the great arch had fallen on.
+The table has two columns for time: the round in which a piece was first past its
+limit, and the round in which it fell. A cause is a piece that was past its limit
+and on which nothing had fallen before it fell itself. A joint that tore before
+anything hit it stays a cause, also if its piece falls later. What was weak but had
+something fall on it first is listed apart, with what fell on it and when. Tables
+from before 22 December, 10:30, lack this: they called whole streets causes that a
+bridge had fallen on.
+
+What starts to fall after the city first came to rest goes in a gust, and the
+table says so. With `stop=` a run ends itself past so many blocks down and still
+writes its table; its head says that causes by gusts can be missing.
 `python causes.py check` drops a mast on a table, which must come out as the
 victim. The head of each table gives the blocks before and after each rest, and
 before and after the largest single round.
@@ -321,3 +334,17 @@ before and after the largest single round.
 Each run keeps the forces of its first sum in OUT/pushes.npz.
 `python pushes.py show OUT PIECE` prints weight, wind, neighbours and every joint
 of a piece; `compare` sets two runs side by side, say a part alone and the city.
+
+## A group alone, but with the city's wind (`citywind.py`)
+
+Alone, a group gets its wind by its own outline. In the city a neighbour within 3 m
+shelters its outer rows, and then more is left for the inner ones. A whole building
+gets no more, but single pieces do, up to seven times as much. So "stands alone" is
+said only of a run with the city's wind:
+
+    python citywind.py ALL_FOLDER STORM_FOLDER 'PARTS' ['PARTS' ...]
+
+core.py itself runs each group twice, with its own wind and with the city's. The
+forces come from the pushes.npz of a storm run of the same city. `file` writes them
+out for other scripts, and `onto()` puts them on a group that is already cut. What
+leans on a group and what falls on it is still missing.
