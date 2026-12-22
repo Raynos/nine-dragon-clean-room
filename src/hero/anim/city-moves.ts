@@ -1,0 +1,176 @@
+// The body on walls, lips and in water, in the dash in the air and at the edge of a deadly drop: what src/move/climber.ts
+// does, drawn. Each is a whole pose laid over the animator's own by how much it has him.
+import { Vector3 } from 'three/webgpu';
+import { clamp, lerp, ss } from '../rng';
+import type { Rig, Side } from '../skeleton';
+import type { HeroState } from '../state';
+import { Pose, type Solver } from './pose';
+
+const SIDES: Side[] = ['L', 'R'];
+const damp = (a: number, b: number, rate: number, dt: number) => a + (b - a) * (1 - Math.exp(-rate * dt));
+const _v = new Vector3(), _w = new Vector3();
+/** how fast each has him, and lets him go (1/s) */
+const IN = { wallrun: 22, hang: 20, mantle: 26, airdash: 30, swim: 7 } as const, OUT = { wallrun: 14, hang: 16, mantle: 14, airdash: 12, swim: 6 } as const;
+type Mode = keyof typeof IN;
+const MODES = Object.keys(IN) as Mode[];
+
+export class CityMoves {
+  private readonly w: Record<Mode, number> = { wallrun: 0, hang: 0, mantle: 0, airdash: 0, swim: 0 };
+  private wEdge = 0;
+  private t = 0;
+  /** the stride on a wall, the hands along a lip (turns) */
+  private stride = 0; private along = 0;
+  private side = 0; private up = false;
+  private readonly tmp = new Pose();
+  private readonly lip = { x: 0, y: 1.9, z: 0.37 };
+  private over = 0;
+  private readonly rest: Record<Side, Vector3>;
+
+  constructor(private readonly S: Solver, rig: Rig, private readonly s: number) {
+    const P = rig.restPos, id = rig.id;
+    this.rest = { L: P[id.toeL].clone().sub(P[id.footL]), R: P[id.toeR].clone().sub(P[id.footR]) };
+  }
+
+  pose(dt: number, st: HeroState, p: Pose): void {
+    this.t += dt;
+    const m = st.mode, sin = Math.sin(st.facing), cos = Math.cos(st.facing);
+    for (const k of MODES) this.w[k] = damp(this.w[k], m === k ? 1 : 0, m === k ? IN[k] : OUT[k], dt);
+    if (m === 'wallrun' && st.wall) { this.side = st.wall.side; this.up = st.wall.up; this.stride += dt * (this.up ? 2.5 : 1.55 + 0.12 * Math.hypot(st.vel.x, st.vel.z)); }
+    if ((m === 'hang' || m === 'mantle') && st.lip) {
+      const dx = st.lip.x - st.pos.x, dz = st.lip.z - st.pos.z;
+      this.lip.y = st.lip.y - st.pos.y; this.lip.z = dx * sin + dz * cos;
+      this.over = m === 'mantle' ? st.lip.over : 0;
+      this.along += dt * (st.vel.x * cos - st.vel.z * sin) * (m === 'hang' ? 1.3 : 0);
+    }
+    this.wEdge = damp(this.wEdge, m === 'move' && st.grounded && st.teeter ? 1 : 0, st.teeter ? 9 : 6, dt);
+
+    const w = this.w, q = this.tmp;
+    if (this.wEdge > 0.01) { this.edge(q.copy(p)); p.lerp(q, this.wEdge); }
+    if (w.airdash > 0.002) { this.dash(q); p.lerp(q, w.airdash); }
+    if (w.wallrun > 0.002) { if (this.up) this.runUp(q); else this.runAlong(q); p.lerp(q, w.wallrun); }
+    if (w.swim > 0.002) { this.swim(q, Math.hypot(st.vel.x, st.vel.z), st.vel.y); p.lerp(q, w.swim); }
+    if (w.hang > 0.002) { this.hang(q); p.lerp(q, w.hang); }
+    if (w.mantle > 0.002) { this.climbOver(q); p.lerp(q, w.mantle); }
+  }
+
+  /** a foot's sole flat against something: where the ball of it goes, how far the toes point down */
+  private sole(p: Pose, sd: Side, x: number, y: number, z: number, pitch: number, yaw: number, roll = 0): void {
+    const ft = p.foot(sd), r = this.rest[sd], c = Math.cos(pitch), n = Math.sin(pitch), y1 = r.y * c - r.z * n, z1 = r.y * n + r.z * c;
+    ft.pos.set(x - z1 * Math.sin(yaw), y - y1, z - z1 * Math.cos(yaw));
+    ft.pitch = pitch; ft.yaw = yaw; ft.roll = roll; ft.spread = 0;
+  }
+
+  /** Along a wall: the body leans out from it, the feet come down on it, the near hand brushes it. */
+  private runAlong(p: Pose): void {
+    const S = this.S, s = this.s, side = this.side || 1, th = this.stride * Math.PI * 2, lean = 0.42 * side, bob = Math.cos(2 * th);
+    p.hips.set(-side * 0.03 * s, (0.02 + 0.035 * bob) * s, 0);
+    p.hipsRot.set(0.3, 0.16 * Math.sin(th) - side * 0.12, lean); p.spine.set(0.08, -0.12 * Math.sin(th), -lean * 0.16); p.chest.set(0.06, -0.2 * Math.sin(th), -lean * 0.2);
+    p.neck.set(-0.12, 0, -lean * 0.25); p.head.set(-0.16, -side * 0.12, -lean * 0.3); p.shrugL = p.shrugR = 0.06;
+    S.trunk(p);
+    for (const sd of SIDES) {
+      const sx = sd === 'L' ? 1 : -1, a = th + (sd === 'L' ? 0 : Math.PI), fwd = Math.cos(a), lift = Math.max(0, Math.sin(a));
+      // on the wall while it goes back, off it while it comes forward
+      const near = sx === side ? 0 : 0.05;
+      this.sole(p, sd, side * (0.33 - 0.2 * lift - near) * s, (0.2 + 0.34 * lift + near) * s, (0.02 + 0.44 * fwd) * s, 0.2 + 0.7 * lift - 0.25 * Math.max(0, fwd), 0, side * 0.75 * (1 - lift));
+      p.foot(sd).pole.set(-side * 0.25, 0.35, 1);
+    }
+    const swing = Math.cos(th), far: Side = side > 0 ? 'R' : 'L', by: Side = side > 0 ? 'L' : 'R', fs = side > 0 ? -1 : 1;
+    // the far arm out for balance, driving; the near one low along the wall
+    S.arm(p, far, 0.25 + 0.65 * swing * fs, 0.95, 0.75, 0.2); p.hand(far).curl = 0.3; p.hand(far).spread = 0.4;
+    S.arm(p, by, 0.35 - 0.45 * swing * fs, 0.3, 1.15, 0.4); p.hand(by).curl = 0.2; p.hand(by).spread = 0.3;
+  }
+
+  /** Straight up it: three or four hard steps, chest off the wall, then the hands go up for the lip. */
+  private runUp(p: Pose): void {
+    const S = this.S, s = this.s, th = this.stride * Math.PI * 2;
+    p.hips.set(0, 0.04 * s, -0.1 * s);
+    p.hipsRot.set(-0.1, 0.14 * Math.sin(th), 0); p.spine.set(0.1, -0.1 * Math.sin(th), 0); p.chest.set(0.12, -0.14 * Math.sin(th), 0);
+    p.neck.set(-0.3, 0, 0); p.head.set(-0.36, 0, 0); p.shrugL = 0.2 + 0.12 * Math.sin(th); p.shrugR = 0.2 - 0.12 * Math.sin(th);
+    S.trunk(p);
+    for (const sd of SIDES) {
+      const sx = sd === 'L' ? 1 : -1, a = th + (sd === 'L' ? 0 : Math.PI), y = Math.cos(a), off = Math.max(0, Math.sin(a));
+      this.sole(p, sd, sx * 0.1 * s, (0.34 + 0.36 * y) * s, (0.33 - 0.17 * off) * s, -0.75 + 0.9 * off, sx * 0.08);
+      p.foot(sd).pole.set(sx * 0.25, 0.5, 1);
+      S.arm(p, sd, 2.0 - 0.6 * y, 0.16, 0.75 + 0.35 * y, 0.2); p.hand(sd).curl = 0.18; p.hand(sd).spread = 0.35;
+    }
+  }
+
+  /** both hands over a lip */
+  private grab(p: Pose, out: number, shift: number): void {
+    const S = this.S, s = this.s, y = Math.min(this.lip.y, 2.02 * s);
+    for (const sd of SIDES) {
+      const sx = sd === 'L' ? 1 : -1, h = p.hand(sd), go = Math.max(0, Math.sin((shift + (sd === 'L' ? 0 : 0.5)) * Math.PI * 2));
+      h.pos.set(sx * out * s + (Math.abs(shift) > 1e-4 ? sx * 0.05 * Math.cos((shift + (sd === 'L' ? 0 : 0.5)) * Math.PI * 2) : 0), y - 0.015 * s + 0.05 * go * s, this.lip.z - 0.03 * s);
+      // fingers over the edge, palm down
+      S.hold(p, sd, _v.copy(h.pos), _w.set(-sx, 0, 0), new Vector3(0, -0.35, 0.94).normalize());
+      h.pole.set(sx * 0.55, -0.6, -0.55); h.curl = 0.62 - 0.4 * go; h.thumb = 0.35; h.spread = 0.12;
+    }
+  }
+
+  /** By the hands: arms long, the weight under them, toes on the wall. */
+  private hang(p: Pose): void {
+    const S = this.S, s = this.s, sway = Math.sin(this.t * 1.7) * 0.012, step = Math.sin(this.along * Math.PI * 2);
+    p.hips.set(0.03 * step * s, -0.02 * s, 0.02 * s);
+    p.hipsRot.set(-0.04, 0, sway + 0.05 * step); p.spine.set(-0.05, 0, 0); p.chest.set(-0.07, 0, -0.03 * step);
+    p.neck.set(-0.12, 0, 0); p.head.set(-0.26, 0.05 * Math.sin(this.t * 0.7), 0); p.shrugL = p.shrugR = 0.42;
+    S.trunk(p);
+    this.grab(p, 0.23, this.along);
+    this.sole(p, 'L', (0.13 + 0.03 * step) * s, 0.3 * s, this.lip.z - 0.02 * s, -0.25, 0.12); this.sole(p, 'R', (-0.1 + 0.03 * step) * s, 0.12 * s, this.lip.z - 0.02 * s, -0.1, -0.12);
+    p.footL.pole.set(0.45, 0.25, 1); p.footR.pole.set(-0.35, 0.2, 1);
+  }
+
+  /** Up and over: a pull, the hands turn from hanging to pushing, a knee and then a foot on the top. */
+  private climbOver(p: Pose): void {
+    const S = this.S, s = this.s, k = this.over, up = ss(0.05, 0.55, k), in_ = ss(0.55, 0.95, k), y = this.lip.y, z = this.lip.z;
+    const bow = up * (1 - in_ * 0.65);
+    p.hips.set(0, (0.04 - 0.3 * bow) * s, (0.05 * up - 0.02) * s);
+    p.hipsRot.set(0.55 * bow, 0.1 * bow, 0.1 * bow); p.spine.set(0.3 * bow, 0, 0); p.chest.set(0.22 * bow, -0.08 * bow, 0);
+    p.neck.set(-0.2, 0, 0); p.head.set(-0.3 + 0.1 * up, 0, 0); p.shrugL = p.shrugR = lerp(0.42, 0.12, up);
+    S.trunk(p);
+    this.grab(p, lerp(0.23, 0.27, up), 0);
+    // the push: hands stay on the lip while the body goes over them, then come away
+    if (in_ > 0) for (const sd of SIDES) { const h = p.hand(sd), x = S.arm(this.free, sd, 0.35, 0.22, 0.9, 0.3); x.curl = 0.4; h.lerp(x, in_); }
+    // right knee up beside the hand, then that foot on the top; the left one pushes off the wall and follows
+    const wall = Math.min(z - 0.02 * s, 0.34 * s);
+    this.sole(p, 'R', -0.12 * s, lerp(0.12 * s, y + 0.02, ss(0.3, 0.7, k)), lerp(wall, z + 0.16 * s, ss(0.5, 0.75, k)), lerp(-0.1, 0.15, up), -0.1);
+    this.sole(p, 'L', 0.12 * s, lerp(0.3 * s, Math.max(y + 0.06, 0.02), ss(0.62, 1, k)), lerp(wall, z + 0.05 * s, ss(0.72, 1, k)), lerp(-0.25, 0.5, ss(0.6, 0.85, k)) * (1 - ss(0.9, 1, k)), 0.1);
+    if (this.over > 0.98) { p.footR.pos.y = Math.max(p.footR.pos.y, 0); }
+    p.footR.pole.set(-0.3, 0.45, 1); p.footL.pole.set(0.4, 0.3, 1);
+  }
+  private readonly free = new Pose();
+
+  /** The dash in the air: thrown flat along its way, one shoulder first, legs trailing together. */
+  private dash(p: Pose): void {
+    const S = this.S, s = this.s;
+    p.hips.set(0, 0.1 * s, 0);
+    p.hipsRot.set(0.95, 0.28, 0.08); p.spine.set(0.05, 0.08, 0); p.chest.set(0.02, 0.14, 0); p.neck.set(-0.3, -0.18, 0); p.head.set(-0.42, -0.2, 0); p.shrugL = 0.1; p.shrugR = 0.05;
+    S.trunk(p);
+    S.arm(p, 'L', 0.9, 0.2, 1.5, 0.6); S.arm(p, 'R', -0.75, 0.3, 0.35, 0); p.handL.curl = 0.7; p.handR.curl = 0.5;
+    S.leg(p, 'L', 0.35, 0.04, 1.1); S.leg(p, 'R', -0.25, 0.05, 0.3);
+    p.footL.pitch = 0.7; p.footR.pitch = 1; p.footL.yaw = p.footR.yaw = 0; p.footL.spread = p.footR.spread = 0;
+  }
+
+  /** Head out, coat floating: arms scull, legs tread. Going somewhere he leans into it. */
+  private swim(p: Pose, speed: number, vy: number): void {
+    const S = this.S, s = this.s, t = this.t * 3.4, go = clamp(speed / 2, 0, 1), sink = ss(-3, -9, vy);
+    p.hips.set(0, 0, 0);
+    p.hipsRot.set(0.15 + 0.6 * go - 0.3 * sink, 0, 0.04 * Math.sin(t)); p.spine.set(0.05, 0, 0); p.chest.set(-0.06, 0.1 * Math.sin(t) * go, 0); p.neck.set(-0.15 - 0.25 * go, 0, 0); p.head.set(-0.1 - 0.3 * go, 0, 0);
+    p.shrugL = p.shrugR = 0.12 + 0.3 * sink;
+    S.trunk(p);
+    for (const sd of SIDES) {
+      const a = t + (sd === 'L' ? 0 : Math.PI);
+      S.arm(p, sd, 0.95 + 0.35 * Math.sin(t) + 0.3 * go + 1.2 * sink, 0.55 + 0.3 * Math.cos(t), 0.7 - 0.25 * Math.sin(t), 0.6); p.hand(sd).curl = 0.12; p.hand(sd).spread = 0.05;
+      S.leg(p, sd, 0.35 + 0.35 * Math.sin(a) - 0.2 * go, 0.1, 0.7 + 0.4 * Math.cos(a)); p.foot(sd).pitch = 0.7; p.foot(sd).yaw = 0; p.foot(sd).spread = 0;
+    }
+  }
+
+  /** At the edge of a drop that would kill him: weight back, one arm out over it, the other behind. */
+  private edge(p: Pose): void {
+    const S = this.S, s = this.s, t = this.t, rock = Math.sin(t * 5.2);
+    p.hips.z -= 0.09 * s; p.hips.y -= 0.07 * s;
+    p.hipsRot.x += -0.1 + 0.02 * rock; p.spine.x += 0.12; p.chest.x += 0.12 + 0.03 * rock; p.chest.y += 0.22; p.neck.x += 0.16; p.head.x += 0.34; p.head.y -= 0.16;
+    S.trunk(p);
+    S.arm(p, 'L', 0.95 + 0.1 * rock, 0.72 + 0.08 * Math.sin(t * 4.1), 0.32, 0.1); S.arm(p, 'R', -0.45 - 0.12 * rock, 0.8, 0.5, 0);
+    p.handL.curl = p.handR.curl = 0.08; p.handL.spread = p.handR.spread = 0.7;
+  }
+}

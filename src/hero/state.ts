@@ -2,6 +2,7 @@
 // The body never moves itself: it is placed at `pos`, turned to `facing`, and
 // animates to match the velocity and mode it is given.
 
+import type { BlowName } from './anim/blows';
 import type { FacePose } from './anim/face';
 
 export interface Vec3Like { x: number; y: number; z: number }
@@ -33,7 +34,11 @@ export interface Vec3Like { x: number; y: number; z: number }
  *           Seated or cowering, everything that moves by itself (breath, sway, the shake) repeats every 2 s, to the
  *           bone, when no `lookAt` is given. All but the eyes and lids: they dart and blink when they will.
  */
-export type HeroMode = 'move' | 'dodge' | 'zip' | 'vault' | 'glide' | 'dive' | 'stun' | 'climb' | 'ladder' | 'down' | 'sit' | 'cower';
+// The new city's own (src/move/climber.ts), drawn by src/hero/anim/city-moves.ts from `wall`:
+// - airdash: the dash in the air. wallrun: along or straight up a wall. hang: by the hands from a lip; mantle: up and over it.
+// - swim: upright in deep water. dead: nothing is drawn, the picture is black.
+export type HeroMode = 'move' | 'dodge' | 'zip' | 'vault' | 'glide' | 'dive' | 'stun' | 'climb' | 'ladder' | 'down' | 'sit' | 'cower'
+  | 'airdash' | 'wallrun' | 'hang' | 'mantle' | 'swim' | 'dead';
 
 /**
  * A one-shot move played over the body's mode. `t` is seconds since it began; the controller owns the
@@ -122,6 +127,12 @@ export interface HeroState {
   vel: Vec3Like;
   grounded: boolean;
   mode: HeroMode;
+  /** With mode 'wallrun': straight up it, or along it with the wall on the left (1) or the right (-1). */
+  wall?: { up: boolean; side: number } | null;
+  /** With modes 'hang' and 'mantle': the middle of the lip in his hands, in the world, and how far over it he is, 0 to 1. */
+  lip?: (Vec3Like & { over: number }) | null;
+  /** On foot, stopped at the edge of a deadly drop: weight back, an arm out. */
+  teeter?: boolean;
   /** With mode 'sit': the seat's height over `pos`, metres. Omit for a chair or a bench: 0.46. */
   seat?: number;
   /** True while sprinting; only changes the style of the run. */
@@ -131,6 +142,8 @@ export interface HeroState {
   /** The anchor the hook flies to or hauls from, in the world. Needed for 'zip' and 'hookFire'. */
   hookTarget?: Vec3Like | null;
   action?: { name: HeroActionName; t: number } | null;
+  /** A blow of the one clip format (anim/blows.ts): which, and where in it, 0 to 3 (1 is the hit). It has the whole body, feet and all. */
+  clip?: { name: BlowName; u: number } | null;
   /** Live opponent's weapon constraints. Wind is the duration of this tell, in seconds. */
   opponent?: { style: 'shield' | 'pitch' | 'gun' | 'general' | 'porter' | 'hawk' | 'han' | 'other'; phase: number; wind: number; attack: string; burstTime?: number };
   /** True to carry the sword in the right hand; false to leave it in the scabbard. */

@@ -22,7 +22,9 @@ export interface Look { yaw: number; pitch: number }
 
 /** in steam that keeps an umbrella: how hard a thumb sways it (m/s), and how hard it is drawn back (1/s) */
 const KEPT = { sway: 4, pull: 1.4 } as const;
-export type MoveState = 'move' | 'dodge' | 'zip' | 'vault' | 'glide' | 'dive' | 'stun';
+export type MoveState = 'move' | 'dodge' | 'zip' | 'vault' | 'glide' | 'dive' | 'stun' | CityState;
+/** What only the hero of the new city does (src/move/climber.ts): a dash in the air, a run on a wall, hands on a lip, up over it, on holds, in water, dead. */
+export type CityState = 'airdash' | 'wallrun' | 'hang' | 'mantle' | 'climb' | 'swim' | 'dead';
 
 const DT = M.tick;
 /** the fall a hero on the ground carries: what they step off an edge with */
@@ -39,6 +41,10 @@ export class Mover {
   sprinting = false;
   stamina: number = M.staminaMax;
   dodgeCost: number = M.dodgeCost;
+  /** has he an umbrella at all? */
+  umbrella = true;
+  /** stamina a second under it */
+  glideCost: number = M.glideCost;
   /** the stick in the world, 0 to 1 long (the rescue watches what the player wants) */
   readonly push = { x: 0, z: 0 };
   /** jumps made so far (the no-progress watch sees a dead jump by it) */
@@ -46,23 +52,25 @@ export class Mover {
   /** the anchor the next tap of the hook takes */
   hook: Anchor | null = null;
   canHook?: (a: Anchor) => boolean;
+  /** eye to anchor: how far the hook reaches now */
+  get hookReach(): number { return M.grappleRange; }
   /** the anchor the hero hangs on now */
   zip: { a: Anchor; t: number; speed: number; stuck: number } | null = null;
   readonly cap: Capsule;
   /** holds that are not built into the place (foes): the same rule picks among these and the anchors */
   moreHooks: (eye: Vec) => readonly Anchor[] = () => [];
 
-  private driven: { x: number; z: number; y?: number } | null = null;
-  private stT = 0;
-  private airT = 0;
-  private coyote = 0;
-  private airJumps: number = M.airJumps;
-  private jumpCut = false;
-  private hookCd = 0;
-  private pendingHook: { anchor: Anchor; left: number } | null = null;
-  private dodgeX = 0; private dodgeZ = 0;
-  private vault: { land: Vec; left: number } | null = null;
-  private readonly out: Vec = { x: 0, y: 0, z: 0 };
+  protected driven: { x: number; z: number; y?: number } | null = null;
+  protected stT = 0;
+  protected airT = 0;
+  protected coyote = 0;
+  protected airJumps: number = M.airJumps;
+  protected jumpCut = false;
+  protected hookCd = 0;
+  protected pendingHook: { anchor: Anchor; left: number } | null = null;
+  protected dodgeX = 0; private dodgeZ = 0;
+  protected vault: { land: Vec; left: number } | null = null;
+  protected readonly out: Vec = { x: 0, y: 0, z: 0 };
 
   constructor(readonly place: Place, at: Vec, facing = Math.PI) {
     this.pos = { ...at };
@@ -120,8 +128,8 @@ export class Mover {
   /** seconds into a dodge, or -1 */
   get dodging(): number { return this.st === 'dodge' ? this.stT : -1; }
 
-  private setVel(x: number, y: number, z: number) { this.vel.x = x; this.vel.y = y; this.vel.z = z; }
-  private enter(st: MoveState) { this.st = st; this.stT = 0; }
+  protected setVel(x: number, y: number, z: number) { this.vel.x = x; this.vel.y = y; this.vel.z = z; }
+  protected enter(st: MoveState) { this.st = st; this.stT = 0; }
 
   /** One tick of M.tick seconds. The caller steps the physics world after everyone has moved. */
   tick(c: Controls, look: Look): void {
@@ -138,6 +146,18 @@ export class Mover {
     this.push.x = wx * wl; this.push.z = wz * wl;
 
     this.aimHook(look);
+    this.tickState(c, look, wx, wz, wl);
+    if (this.driven) {
+      if (this.st === 'move' || this.st === 'stun') this.setVel(this.driven.x, this.driven.y ?? this.vel.y, this.driven.z);
+      this.driven = null;
+    }
+    // no move, in no direction, outruns what the streaming was built for
+    const sp = this.speed;
+    if (sp > M.topSpeed) { const k = M.topSpeed / sp; this.setVel(this.vel.x * k, this.vel.y * k, this.vel.z * k); }
+    this.integrate();
+  }
+
+  protected tickState(c: Controls, look: Look, wx: number, wz: number, wl: number): void {
     switch (this.st) {
       case 'move': this.tickMove(c, wx, wz, wl); break;
       case 'dodge': this.tickDodge(c, wl); break;
@@ -151,17 +171,9 @@ export class Mover {
         if (this.stT >= M.hardLandingTime) this.enter('move');
         break;
     }
-    if (this.driven) {
-      if (this.st === 'move' || this.st === 'stun') this.setVel(this.driven.x, this.driven.y ?? this.vel.y, this.driven.z);
-      this.driven = null;
-    }
-    // no move, in no direction, outruns what the streaming was built for
-    const sp = this.speed;
-    if (sp > M.topSpeed) { const k = M.topSpeed / sp; this.setVel(this.vel.x * k, this.vel.y * k, this.vel.z * k); }
-    this.integrate();
   }
 
-  private integrate(): void {
+  protected integrate(): void {
     const v = this.vel, o = this.out, was = this.grounded;
     // On the ground the controller's snap holds us down, and nothing else may: any press into the floor makes
     // the controller drop whole ticks of movement, on flat boxes too (V1 pressed 0.5 m/s and lost 1 to 3% of
@@ -187,29 +199,29 @@ export class Mover {
     } else { this.coyote -= DT; this.airT += DT; }
   }
 
-  private land(): void {
+  protected land(): void {
     if (this.vel.y < -M.hardLanding || this.st === 'dive') { this.setVel(0, STICK, 0); this.enter('stun'); }
     else if (this.st === 'glide' || this.st === 'vault') this.enter('move');
     this.vault = null;
   }
 
-  private steer(wx: number, wz: number, speed: number, rate: number): void {
+  protected steer(wx: number, wz: number, speed: number, rate: number): void {
     const k = 1 - Math.exp(-rate * DT);
     this.vel.x += (wx * speed - this.vel.x) * k;
     this.vel.z += (wz * speed - this.vel.z) * k;
   }
-  private face(x: number, z: number, rate: number): void {
+  protected face(x: number, z: number, rate: number): void {
     this.facing += angDiff(this.facing, Math.atan2(x, z)) * (1 - Math.exp(-rate * DT));
   }
   /** metres of air under the feet, as far as anyone asks */
-  private airUnder(): number {
+  protected airUnder(): number {
     const far = M.diveHeight + 1;
     const h = this.place.phys.cast(this.pos.x, this.pos.y + 0.5, this.pos.z, 0, -1, 0, far + 0.5);
     return h ? h.t - 0.5 : far;
   }
 
   // ---------------------------------------------------------------- on foot and in the air
-  private tickMove(c: Controls, wx: number, wz: number, wl: number): void {
+  protected tickMove(c: Controls, wx: number, wz: number, wl: number): void {
     const v = this.vel;
     if (wl < 0.6) this.sprinting = false;
     // (a dodge held down, too: pressed in the air or against the clock it gave no dodge, and the hand is still asking)
@@ -237,9 +249,9 @@ export class Mover {
       }
     }
     // umbrella: hold jump while falling
-    if (!this.grounded && c.heldFor('jump') > M.glideHold && v.y < 1.5 && this.airT > M.glideAir && this.stamina > 5) return this.startGlide(c);
+    if (this.umbrella && !this.grounded && c.heldFor('jump') > M.glideHold && v.y < 1.5 && this.airT > M.glideAir && this.stamina > 5) return this.startGlide(c);
     if (c.consume('dodge')) {
-      if (!this.grounded && this.airUnder() > M.diveHeight) return this.startDive();
+      if (!this.grounded && this.dodgeInAir(wx, wz, wl)) return;
       if (this.stamina >= this.dodgeCost) {
         this.stamina -= this.dodgeCost;
         const back = wl <= 0.1;
@@ -251,14 +263,20 @@ export class Mover {
     }
     this.tapHook(c);
   }
-  private jump(speed: number, cut: boolean): void {
+  /** a dodge pressed off the ground; true when it was used up */
+  protected dodgeInAir(_wx: number, _wz: number, _wl: number): boolean {
+    if (this.airUnder() <= M.diveHeight) return false;
+    this.startDive();
+    return true;
+  }
+  protected jump(speed: number, cut: boolean): void {
     this.vel.y = speed; this.grounded = false; this.coyote = 0; this.jumpCut = cut; this.jumps++;
   }
 
   /** thrown up off the floor by something under it: no jump of theirs, and the fall is theirs to use */
   toss(speed: number): boolean { if (this.st !== 'move') return false; this.vel.y = speed; this.grounded = false; this.coyote = 0; this.jumpCut = false; return true; }
 
-  private tickDodge(c: Controls, wl: number): void {
+  protected tickDodge(c: Controls, wl: number): void {
     const t = this.stT / M.dodgeTime, sp = M.dodgeSpeed * (1 - t * t * 0.7);
     this.vel.x = this.dodgeX * sp; this.vel.z = this.dodgeZ * sp;
     if (this.grounded) this.vel.y = STICK; else this.vel.y -= M.gravityDown * 0.5 * DT;
@@ -269,20 +287,20 @@ export class Mover {
   }
 
   // ---------------------------------------------------------------- the hook
-  private aimHook(look: Look): void {
+  protected aimHook(look: Look): void {
     if (this.st === 'zip' || this.st === 'vault' || this.st === 'stun') { this.hook = null; return; }
     const eye = this.eye, cp = Math.cos(look.pitch);
     this.hook = pickAnchor(
-      { eye, heading: this.facing, view: { x: -Math.sin(look.yaw) * cp, y: Math.sin(look.pitch), z: -Math.cos(look.yaw) * cp } },
-      [...this.place.anchors.near(eye, M.grappleRange), ...this.moreHooks(eye)], (a) => (!this.canHook || this.canHook(a)) && this.lineClear(eye, a), this.hook,
+      { eye, heading: this.facing, reach: this.hookReach, view: { x: -Math.sin(look.yaw) * cp, y: Math.sin(look.pitch), z: -Math.cos(look.yaw) * cp } },
+      [...this.place.anchors.near(eye, this.hookReach), ...this.moreHooks(eye)], (a) => (!this.canHook || this.canHook(a)) && this.lineClear(eye, a), this.hook,
     );
   }
-  private lineClear(eye: Vec, a: Vec): boolean {
+  protected lineClear(eye: Vec, a: Vec): boolean {
     const dx = a.x - eye.x, dy = a.y - eye.y, dz = a.z - eye.z, d = Math.hypot(dx, dy, dz);
     // (short of the anchor: it hangs on something solid)
     return d <= .5 || !this.place.phys.cast(eye.x, eye.y, eye.z, dx / d, dy / d, dz / d, d - 0.5);
   }
-  private tapHook(c: Controls): boolean {
+  protected tapHook(c: Controls): boolean {
     const pressed = c.consume('grapple');
     if (this.hookCd > 0) {
       if (pressed) this.pendingHook = this.hook ? { anchor: this.hook, left: .16 } : null;
@@ -295,7 +313,7 @@ export class Mover {
     if (!a) return false;
     if (buffered) {
       const eye = this.eye;
-      if ((this.canHook && !this.canHook(a)) || Math.hypot(a.x - eye.x, a.y - eye.y, a.z - eye.z) > M.grappleRange || !this.lineClear(eye, a)) return false;
+      if ((this.canHook && !this.canHook(a)) || Math.hypot(a.x - eye.x, a.y - eye.y, a.z - eye.z) > this.hookReach || !this.lineClear(eye, a)) return false;
     }
     if (!a.take) { this.hookTo(a); return true; }
     this.hook = null;
@@ -303,7 +321,7 @@ export class Mover {
     a.take();
     return true;
   }
-  private tickZip(c: Controls): void {
+  protected tickZip(c: Controls): void {
     const z = this.zip!, v = this.vel, eye = this.eye;
     z.t += DT;
     if (z.t < M.grappleWindup) { const k = Math.exp(-6 * DT); this.setVel(v.x * k, v.y * k - 6 * DT, v.z * k); return; }
@@ -316,7 +334,7 @@ export class Mover {
     const s = Math.min(z.speed, d / DT);
     this.setVel((dx / d) * s, (dy / d) * s, (dz / d) * s);
   }
-  private endHook(st: MoveState): void {
+  protected endHook(st: MoveState): void {
     this.zip = null;
     this.hookCd = M.grappleCooldown;
     this.airJumps = M.airJumps;
@@ -324,14 +342,14 @@ export class Mover {
     this.enter(st);
   }
   /** from the anchor an arc over the lip, down onto the spot the anchor names */
-  private startVault(a: Anchor): void {
+  protected startVault(a: Anchor): void {
     const y = this.pos.y, top = Math.max(y, a.land.y + M.hookClear);
     const up = Math.sqrt(2 * M.gravityUp * (top - y));
     this.vel.y = up;
     this.vault = { land: a.land, left: up / M.gravityUp + Math.sqrt((2 * (top - a.land.y)) / M.gravityDown) };
     this.endHook('vault');
   }
-  private tickVault(): void {
+  protected tickVault(): void {
     const a = this.vault!, v = this.vel;
     a.left -= DT;
     v.y = Math.max(v.y - (v.y > 0 ? M.gravityUp : M.gravityDown) * DT, -M.freefallCap);
@@ -343,23 +361,23 @@ export class Mover {
   }
 
   // ---------------------------------------------------------------- umbrella
-  private startGlide(c: Controls): void {
+  protected startGlide(c: Controls): void {
     c.consume('jump', 1); // the press that opened it must not fold it
     this.vel.y = Math.max(this.vel.y, -M.glideOpen);
     this.sprinting = false;
     this.enter('glide');
   }
-  private tickGlide(c: Controls, look: Look, wx: number, wz: number, wl: number): void {
+  protected tickGlide(c: Controls, look: Look, wx: number, wz: number, wl: number): void {
     // toward the stick, or drifting where the camera looks
     if (wl > 0.1) this.face(wx, wz, M.glideTurn); else this.face(-Math.sin(look.yaw), -Math.cos(look.yaw), M.glideTurn);
     const air = this.place.rising(this.pos), lift = air?.lift ?? 0;
     if (air?.keeps !== undefined && this.pos.y < air.y1 - air.keeps) {
       // (held: the thumb sways it, and the steam brings it back; nor does it tire anybody)
       const x = wx * wl * KEPT.sway + (air.x - this.pos.x) * KEPT.pull, z = wz * wl * KEPT.sway + (air.z - this.pos.z) * KEPT.pull, v = Math.hypot(x, z);
-      this.steer(x / (v || 1), z / (v || 1), Math.min(v, M.glideSpeed), M.glideSteer); this.stamina += DT * M.glideCost;
+      this.steer(x / (v || 1), z / (v || 1), Math.min(v, M.glideSpeed), M.glideSteer); this.stamina += DT * this.glideCost;
     } else this.steer(Math.sin(this.facing), Math.cos(this.facing), M.glideSpeed, M.glideSteer);
     this.vel.y = lift > 0 ? damp(this.vel.y, lift, M.updraftSettle, DT) : damp(this.vel.y, -M.glideSink, M.glideSettle, DT);
-    this.stamina -= DT * M.glideCost;
+    this.stamina -= DT * this.glideCost;
     // it stays open on its own (a thumb has a camera to mind): another tap of jump folds it
     if ((this.stT > 0.25 && c.consume('jump')) || this.stamina <= 0) { this.airT = 0; return this.enter('move'); }
     if (c.consume('dodge') && this.airUnder() > M.diveHeight) return this.startDive();
@@ -367,12 +385,12 @@ export class Mover {
   }
 
   // ---------------------------------------------------------------- dive
-  private startDive(): void {
+  protected startDive(): void {
     this.vel.y = Math.min(this.vel.y, -M.diveStart);
     this.sprinting = false;
     this.enter('dive');
   }
-  private tickDive(c: Controls, wx: number, wz: number, wl: number): void {
+  protected tickDive(c: Controls, wx: number, wz: number, wl: number): void {
     this.vel.y -= M.diveAccel * DT; // tick() holds it to M.topSpeed
     this.steer(wx * wl, wz * wl, M.diveDrift, M.diveSteer);
     if (wl > 0.1) this.face(wx, wz, M.diveTurn);

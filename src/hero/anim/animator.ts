@@ -6,7 +6,9 @@ import { Quaternion, Vector3 } from 'three/webgpu';
 import { Pose, Solver } from './pose';
 import { staff } from './staff';
 import { ACTIONS, applyAction, type ActionCtx } from './clips';
+import { BLOWS, poseBlow, type Blow, type Step } from './blows';
 import { oppose, release } from './opponent';
+import { CityMoves } from './city-moves';
 import { Face, type FacePose } from './face';
 import type { FallWay, GroundProbe, HeroState } from '../state';
 import type { Rig, Side } from '../skeleton';
@@ -30,6 +32,8 @@ class Foot {
   stance = 0; pitch = 0;
   /** World slide of the planted ball in the last update, metres: the test reads it. */
   slid = 0;
+  /** in a blow (blows.ts): the step it is on, or the last it took; and a step of its own to catch up with the body (s left) */
+  step: Step | null = null; catch = 0;
   constructor(readonly side: Side, readonly sx: number) {}
 }
 
@@ -104,9 +108,17 @@ const HEEL = 0.8;
 /** how far under the hand that carries it a kettle's foot is, for a body 1.75 m tall */
 const KETTLE_HANG = 0.375;
 const ease = (w: number) => w * w * (3 - 2 * w);
+/**
+ * Blows. `in`: a blow is blended in over this long from the pose last shown (s); `out`, `run`: let go, it goes over into
+ * what he does next in this long, standing or on the move. `leg`: a planted foot this far from the body is let go and comes
+ * after it, in `catch` s; `heel`: how far a foot trailing behind comes up onto its ball (rad).
+ */
+export const BLEND = { in: 0.07, out: 0.34, run: 0.18, leg: 0.74, catch: 0.13, heel: 0.95 } as const;
 const _knee = { L: new Vector3(), R: new Vector3() };
 export class Animator {
   readonly S: Solver;
+  /** on walls, lips and in water */
+  private readonly city: CityMoves;
   readonly pose = new Pose();
   readonly feet: Record<Side, Foot> = { L: new Foot('L', 1), R: new Foot('R', -1) };
   phase = 0; speed = 0;
@@ -131,6 +143,11 @@ export class Animator {
   private stunT = 0; private downT = 9; private downUp = Infinity; private downKnee = false; private downWay: FallWay = 'back'; private downTurn = 0; private airT = 0; private wasGrounded = true; private lastVy = 0;
   private tailOn = false; private readonly tail: NonNullable<HeroState['action']> = { name: 'slash1', t: 0 };
   private land = 0; private landV = 0; private drop = 0; private wasMoving = false;
+  /** the blow he is in, or is coming out of: its phase, how long since it was let go (s), and how fast its phase then runs on */
+  private blow: { clip: Blow; name: string; u: number; out: number } | null = null;
+  /** the pose last shown, the pose a change began from, and how long that has to go (s) */
+  private readonly shown = new Pose(); private readonly from = new Pose(); private fade = 0; private doing = '';
+  private wasInBlow = false; private cut = 0;
   private support = 1; private supportT = 4; private shift = 0;
   private lookYaw = 0; private lookPitch = 0; private glanceYaw = 0; private glancePitch = 0; private glanceT = 1;
   private blinkT = 2; private flip = 0;
@@ -163,6 +180,7 @@ export class Animator {
   street: { phase: number; side: number; pace: number; rest: number } | null = null;
   constructor(readonly rig: Rig, grips: Record<string, { q: Quaternion; pos?: Vector3 }>, seed = 1, lidClose = 0.8) {
     this.S = new Solver(rig, grips);
+    this.city = new CityMoves(this.S, rig, rig.m.H / 1.75);
     this.r = rng(seed * 31 + 7);
     this.face = new Face(rng(seed * 53 + 3), lidClose);
     const id = rig.id, P = rig.restPos;
@@ -254,6 +272,18 @@ export class Animator {
     const k = LAND.k, c = 2 * LAND.damp * Math.sqrt(k);
     this.landV += (-k * this.land - c * this.landV) * dt; this.land = clamp(this.land + this.landV * dt, -0.42, 0.06);
 
+    // ---- a blow: his feet, his trunk and his arms are its own while it lasts
+    const clip = st.clip && m === 'move' ? st.clip : null;
+    if (clip) {
+      const again = !this.blow || this.blow.name !== clip.name || this.blow.out > 0 || clip.u < this.blow.u - 0.3;
+      if (again) { this.blow = { clip: BLOWS[clip.name], name: clip.name, u: clip.u, out: 0 }; for (const sd of SIDES) this.feet[sd].step = null; this.cut++; }
+      this.blow!.u = clip.u;
+    } else if (this.blow) {
+      const b = this.blow, over = speed > 0.3 ? BLEND.run : BLEND.out;
+      b.out += dt; b.u = Math.min(3, b.u + (dt / over) * Math.max(0.3, 3 - b.u));
+      if (b.out >= over || m !== 'move') this.blow = null;
+    }
+
     // ---- on foot
     let rise = 0;
     if (onGround && speed > 0.3) { const ax = (vx / speed) * 0.45, az = (vz / speed) * 0.45; rise = (gnd(st.pos.x + ax, st.pos.z + az) - gnd(st.pos.x - ax, st.pos.z - az)) / 0.9; }
@@ -264,7 +294,10 @@ export class Animator {
     const moving = speed > 0.3 && !seated;
     // (seated, the feet are put where a sitter's are, further down; a startled cower holds both feet in place)
     const marked = m === 'cower' && st.contact?.stance;
-    if ((seated && !marked) || stiff) { /* held */ } else if (onGround) this.stepFeet(dt, st, g, moving, gnd); else { this.feet.L.planted = this.feet.R.planted = false; this.feet.L.slid = this.feet.R.slid = 0; }
+    const inBlow = !!clip && onGround;
+    if (this.wasInBlow && !inBlow) for (const sd of SIDES) { const f = this.feet[sd]; f.catch = 0; if (!f.planted) { f.u = 0; f.dur = 0.18; f.lift = 0.03 * s; f.fx = f.x; f.fy = f.y; f.fz = f.z; f.fyaw = f.yaw; f.ox = f.x - st.pos.x; f.oz = f.z - st.pos.z; } }
+    this.wasInBlow = inBlow;
+    if (inBlow) this.blowFeet(dt, st, this.blow!, gnd); else if ((seated && !marked) || stiff) { /* held */ } else if (onGround) this.stepFeet(dt, st, g, moving, gnd); else { this.feet.L.planted = this.feet.R.planted = false; this.feet.L.slid = this.feet.R.slid = 0; }
     // (the arms and the hips do not stop with the feet: a stride's swing dies away over a quarter of a second)
     { const want = ss(0.25, 1.4, speed); this.amp = dt > 0 ? damp(this.amp, want, want > this.amp ? 16 : 8, dt) : want; }
     const amp = this.amp, th = this.phase * TAU;
@@ -377,6 +410,7 @@ export class Animator {
     if (this.wZip > 0.002) { this.poseZip(this.tmp); p.lerp(this.tmp, this.wZip); }
     if (this.wClimb > 0.002) { this.poseClimb(this.tmp, st, dt, false); p.lerp(this.tmp, this.wClimb); }
     if (this.wLadder > 0.002) { this.poseClimb(this.tmp, st, dt, true); p.lerp(this.tmp, this.wLadder); }
+    this.city.pose(dt, st, p);
 
     this.converse(dt, st, p, (m === 'move' && st.grounded && !moving) || m === 'sit');
 
@@ -483,6 +517,23 @@ export class Animator {
       p.handR.lerp(this.tmp.handR, this.wCarry);
     }
     if (m === 'glide') this.swordInHand = false;
+    if (this.blow) {
+      const b = this.blow, w = b.out ? 1 - ss(0, speed > 0.3 ? BLEND.run : BLEND.out, b.out) : 1, q = this.tmp.copy(p);
+      poseBlow(b.clip, b.u, q, S);
+      q.hips.y += this.land;
+      p.lerp(q, w, 0); p.hips.lerp(q.hips, w); p.hipsRot.lerp(q.hipsRot, w);
+      this.swordInHand = true;
+    }
+    // ---- whatever he goes over to, he goes from the pose he was last seen in
+    const doing = this.blow ? this.blow.name + this.cut : '';
+    if (doing && doing !== this.doing) { this.from.copy(this.shown); this.fade = BLEND.in; }
+    this.doing = doing;
+    if (this.fade > 0) {
+      this.fade -= dt;
+      const w = ease(clamp(this.fade / BLEND.in, 0, 1));
+      if (w > 0) { p.lerp(this.from, w, 0); p.hips.lerp(this.from.hips, w); p.hipsRot.lerp(this.from.hipsRot, w); }
+    }
+    this.shown.copy(p);
 
     // ---- the pelvis may not sit higher than planted legs can reach
     if (onGround && this.wDown < 0.5) {
@@ -734,6 +785,47 @@ export class Animator {
         f.pitch = lerp(0.45, 0.85, g.run) * ss(0.55, 1.05, k) * (moving ? 1 : 0);
       }
       f.slid = wasPlanted && f.planted ? Math.hypot(f.x - ox, f.z - oz) : 0;
+    }
+  }
+
+  /**
+   * The feet in a blow. They stay where they stand; the clip says which lifts, when, and where from the body it comes down,
+   * and it goes there by the blow's own phase, so a held blow holds it in the air. One the body has left behind comes after.
+   */
+  private blowFeet(dt: number, st: HeroState, b: { clip: Blow; u: number }, gnd: (x: number, z: number) => number) {
+    const sinF = Math.sin(st.facing), cosF = Math.cos(st.facing), s = this.s;
+    this.wasMoving = false;
+    for (const sd of SIDES) {
+      const f = this.feet[sd], ox = f.x, oz = f.z, stood = f.planted;
+      let last: Step | null = null;
+      for (const step of b.clip.steps) if (step.foot === sd && step.from <= b.u) last = step;
+      const lift = () => { f.planted = false; f.fx = f.x; f.fy = f.y; f.fz = f.z; f.fyaw = f.yaw; f.fslope = f.slope; };
+      if (last && last !== f.step) {
+        const off = Math.hypot(st.pos.x + (cosF * last.at[0] + sinF * last.at[1]) * s - f.x, st.pos.z + (cosF * last.at[1] - sinF * last.at[0]) * s - f.z);
+        f.step = last; f.catch = 0;
+        if (!f.planted || off > (last.near ?? 0.05) * s) lift();
+      }
+      else if (f.catch <= 0 && (f.planted ? Math.hypot(f.x - st.pos.x, f.z - st.pos.z) > BLEND.leg * s || Math.abs(wrap(f.yaw - st.facing)) > 1 : !f.step)) { f.catch = BLEND.catch; lift(); }
+      if (!f.planted) {
+        // where it is to stand: its step's place, or for a foot that only follows, half a stance behind
+        const at = f.step?.at ?? [f.sx * 0.15, -0.3, f.sx * 0.35], own = f.catch > 0;
+        const u = own ? 1 - Math.max(0, f.catch - dt) / BLEND.catch : clamp((b.u - f.step!.from) / (f.step!.to - f.step!.from), 0, 1), e = ease(u);
+        if (own) f.catch -= dt;
+        f.u = u; f.lift = (f.step?.lift ?? 0.06) * s;
+        const tx = st.pos.x + (cosF * at[0] + sinF * at[1]) * s, tz = st.pos.z + (cosF * at[1] - sinF * at[0]) * s, ty = gnd(tx, tz) + this.ballH;
+        f.x = lerp(f.fx, tx, e); f.z = lerp(f.fz, tz, e);
+        f.y = lerp(f.fy, ty, e) + (own ? 0.04 * s : f.lift) * Math.sin(Math.PI * u);
+        f.yaw = f.fyaw + wrap(st.facing + at[2] - f.fyaw) * e; f.slope = f.fslope * (1 - e);
+        // (eased: a quick step is five ticks long, and a sole that tips all at once throws the knee)
+        f.pitch = damp(f.pitch, 0.5 * Math.sin(Math.PI * clamp(u * 1.6, 0, 1)) - 0.3 * ss(0.5, 0.8, u) * ss(1, 0.88, u), 18, dt);
+        if (u >= 1) { f.planted = true; f.catch = 0; f.stance = 0; if (!f.step) f.step = last; }
+      } else {
+        // the back foot comes up onto its ball as the body goes away from it
+        const behind = -((f.x - st.pos.x) * sinF + (f.z - st.pos.z) * cosF) / s;
+        f.y = gnd(f.x, f.z) + this.ballH;
+        f.stance += dt; f.pitch = damp(f.pitch, BLEND.heel * ss(0.24, 0.62, behind), 30, dt);
+      }
+      f.slid = stood && f.planted ? Math.hypot(f.x - ox, f.z - oz) : 0;
     }
   }
 
