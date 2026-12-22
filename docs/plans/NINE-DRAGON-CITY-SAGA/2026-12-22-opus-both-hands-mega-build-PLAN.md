@@ -414,7 +414,7 @@ row, and a small letter is one sitting of it: `B8c` is the third sitting of row 
 |        |                            |        | game: drawings and tests      |
 | W      | The written story          |        |                               |
 
-- **308 rows, about 640 sittings.** Most rows are one sitting. P7 and B4b are
+- **309 rows, about 642 sittings.** Most rows are one sitting. P7 and B4b are
   longer. Each mission is two, M6 four and M20 five. A D row is thirteen,
   and more above the start.
 - **Needs** names rows that must have passed their proof.
@@ -757,6 +757,7 @@ every argument.
 | L14d | Picture 04                        | L6–L13            | 15   | Waits  |
 | L14e | Picture 17                        | L6–L13            | 15   | Waits  |
 | L14f | Picture 18                        | L6–L13            | 15   | Waits  |
+| L14g | A sunny street, on a test ground  | L2, L5            | 15   | Open   |
 | L15  | Face sheets for the main three    | –                 | 8    | Built  |
 | L16a | Epic's terms, accepted            | –                 | –    | Done   |
 | L16b | His head, public-domain base      | –                 | –    | Open   |
@@ -808,6 +809,9 @@ outside the game. Bosses not named here get their bodies in step c of their dist
 - **L12** Judges prefer the leaves, rock and cloth to today's.
 - **L13** A floor of 500 people in three draws at most.
 - **L14a–L14f** Each reaches the score the look chapter gives it.
+- **L14g** The nine pictures are dark or gold, and half the city is in the sun. Three
+  target pictures of Gold Street at noon go to the owner. The street is built towards one
+  meanwhile, and scores 12 of 20 against it: hard sun, open sky, colour, dust, many people.
 - **L15** Front, three-quarter and side agree with each other on twelve distances within
   3%, and fresh judges match each sheet to its approved picture.
 - **L17–L20f** Twelve face distances agree within 3%, and fresh judges pick the
