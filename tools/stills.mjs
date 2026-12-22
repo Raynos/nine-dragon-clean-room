@@ -137,6 +137,8 @@ export const whose = (w) => { const path = w.steps.find(([what]) => what === 'sh
 export const ahead = (w, names) => (names ?? []).some((name) => whose(w) === name || w.page.includes(name));
 /** has it waited five minutes? Then it goes before those of helpers served longer ago: whoever asked for many at once waited 14 */
 export const late = (w, now = Date.now()) => Number(now - w.at > 300_000);
+/** does the lead want it still just now (room.py `still`)? Then one browser has to do */
+const hushed = () => { const is = read(join(temp, 'nine-dragon-room/still.txt')), now = Date.now() / 1000; if (!is || !(is.since <= now && now < is.until)) return false; try { return statSync(is.file).mtimeMs / 1000 <= is.since; } catch { return true; } };
 /** GB this run and its browser hold, as the line measured them in the last seconds (tools/ship/room.py); 0 when it did not */
 const holds = () => { const is = read(join(temp, 'nine-dragon-room/holds.txt')); return is && Date.now() / 1000 - is[0] < 30 ? is[1][String(process.pid)]?.[0] ?? 0 : 0; };
 
@@ -151,7 +153,7 @@ async function take() {
       if (readdirSync(temp).some((name) => /^nine-dragon-held-\d+\.json$/.test(name))) { last = Date.now(); await pause(1); continue; }   // (a quiet window is open: tools/quiet-window.mjs)
       // (whoever was served longest ago comes first, so that ten wishes of one helper do not stand before the only one of another. The second browser helps when four or more wait)
       // (those the lead named keep to the first browser: two long ones of theirs held up 47 others for two minutes)
-      const names = read(join(folder, 'first.json')), some = waiting().filter((w) => !busy.has(w.id) && !(n && ahead(w, names))).sort((a, b) => ahead(b, names) - ahead(a, names) || late(b) - late(a) || (served.get(whose(a)) ?? 0) - (served.get(whose(b)) ?? 0) || a.at - b.at); if (some.length < (n ? 4 : 1)) {
+      const names = read(join(folder, 'first.json')), some = n && hushed() ? [] : waiting().filter((w) => !busy.has(w.id) && !(n && ahead(w, names))).sort((a, b) => ahead(b, names) - ahead(a, names) || late(b) - late(a) || (served.get(whose(a)) ?? 0) - (served.get(whose(b)) ?? 0) || a.at - b.at); if (some.length < (n ? 4 : 1)) {
         // (nobody asks: the page goes, so that it draws nothing, and after every fifteen the browser too, which gives its memory back)
         if (!bare && Date.now() - last > 3000) { bare = true; if (opened >= 15) { opened = 0; await ab('close').catch(() => ''); } }
         await pause(.4); continue;

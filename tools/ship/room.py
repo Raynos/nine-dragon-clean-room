@@ -282,6 +282,17 @@ def later(one, some):
     return of(one) == 'strength' and joining() and not re.search(r'\bjoin\b', one['what'])
 
 
+def still(at=None):
+    """The lead's word that nobody new goes in: `still.txt` in the line's folder says until when, and which new file ends it sooner. Tests of a minute and type checks
+    go on, the stills with one browser. {"why": ..., "since": s, "until": s, "file": path}"""
+    try:
+        with open(os.path.join(at or folder(), 'still.txt')) as f: is_ = json.load(f)
+        if not is_['since'] <= time.time() < is_['until']: return ''
+        try: return '' if is_.get('file') and os.path.getmtime(is_['file']) > is_['since'] else is_['why']
+        except OSError: return is_['why']
+    except (OSError, ValueError, KeyError, TypeError): return ''
+
+
 def drawing(some):
     """is the join's draw of the city in, for which six districts wait? Until it is done two page runs at a time (three from 16:55, if it takes that long) and no heavy run but the join's own go in,
     so that its one thread gets more of the cores (the lead, 16:28). Whatever runs already goes on"""
@@ -290,8 +301,8 @@ def drawing(some):
 
 def shut(some):
     """says of a waiter whether it has to stand by, and others go past it: a third page of mission 1, or a page while PAGES of them are in"""
-    draws = drawing(some); full, packed = two(some), sum(1 for o in some if o['state'] == 'in' and of(o) == 'pages' and not warm(o)) >= (min(2 if time.strftime('%F %H:%M') < '2026-12-22 16:55' or 'ROOM_LATER' in os.environ else 3, PAGES) if draws else PAGES)
-    return lambda o: not warm(o) and ((draws and of(o) == 'strength' and not re.search(r'\bjoin\b', o['what'])) or (packed and of(o) == 'pages') or (not named(o) and (later(o, some) or (full and ones(o)))))      # (more than PAGES never, put first or not)
+    draws = drawing(some); none = still(); full, packed = two(some), sum(1 for o in some if o['state'] == 'in' and of(o) == 'pages' and not warm(o)) >= (min(2 if time.strftime('%F %H:%M') < '2026-12-22 16:55' or 'ROOM_LATER' in os.environ else 3, PAGES) if draws else PAGES)
+    return lambda o: not warm(o) and ((none and of(o) != 'types') or (draws and of(o) == 'strength' and not re.search(r'\bjoin\b', o['what'])) or (packed and of(o) == 'pages') or (not named(o) and (later(o, some) or (full and ones(o)))))      # (more than PAGES never, put first or not)
 
 
 def mission(one): return m[1] if of(one) == 'pages' and one['gb'] <= 5 and (m := re.search(r'\bL16 (M[2-6])\b', one['what'])) else None
@@ -592,7 +603,7 @@ def take(pid, *how, **more):
 
 
 OWN = os.path.abspath(__file__); BORN = os.stat(OWN).st_mtime_ns
-RULES = 3                               # one more with every change to who goes in: copies of the repository then hand over to the newest
+RULES = 4                               # one more with every change to who goes in: copies of the repository then hand over to the newest
 
 
 def newest():
@@ -668,6 +679,7 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False, shares=None):
             gb = min(gb, one['gb'])                                                        # (less() may have changed it)
             ahead = next((n for n, o in enumerate(line) if o['pid'] == pid), 0); lead = line[0] if line else one
             if left < LEAST: why = f'nobody new gets in: {left:.1f} GB of disk free, under {LEAST}'
+            elif held(one) and (word := still(at)): why, mem, mine = f'nobody new goes in for now: {word}', None, False
             elif held(one) and drawing(some): why, mem, mine = "the join draws the city the zone stands on, and until that is done only two page runs at a time and no other strength run go in", None, False
             elif held(one) and later(one, some): why, mem = 'one heavy run for the open zone is in, and the next follows it' if zonework(one) else 'before the join (until 17:00 at the latest) only strength runs for it (join in the name) or for the open zone (ZONE) go in', None
             elif held(one): why, mem = 'two pages of mission 1 are in, and never more at once' if two(some) and ones(one) else f'{PAGES} page runs are in, and more would only crawl. For a still: node tools/stills.mjs, which does not wait', None

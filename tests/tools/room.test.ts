@@ -249,6 +249,12 @@ it('keeps the cores for the draw of the join: two pages, and no heavy run but it
   runs[0].kill('SIGKILL'); expect(await until(() => isIn().length === 5)).toBe(true); expect(isIn()).toContain('ZONE giver head');
 }, 60_000);
 
+it('lets nobody new in while the lead wants it still, but small checks, until the file he waits for is there', async () => {
+  const file = join(folder, 'city.bin'), now = Date.now() / 1000; writeFileSync(join(folder, 'still.txt'), JSON.stringify({ why: 'the city is drawn', since: now, until: now + 300, file }));
+  start('ZONE page', 'pages', 1); start('ZONE heads', 'strength', 1); start('tests: x', 'types', 1); expect(await until(() => isIn().includes('tests: x'))).toBe(true); await wait(6); expect(isIn()).toEqual(['tests: x']);
+  writeFileSync(file, 'x'); expect(await until(() => isIn().length === 3)).toBe(true);
+}, 60_000);
+
 it('hands over to the newest line tool, and lets nobody wait behind an older one', async () => {
   const text = readFileSync(ROOM, 'utf8'), now = Number(/^RULES = (\d+)/m.exec(text)![1]), newer = join(folder, 'newer.py');
   start('ZONE old', 'pages', 11); expect(await waits('ZONE old')).toBe(true); const at = join(folder, `${runs[0].pid}.json`);
