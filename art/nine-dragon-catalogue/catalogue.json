@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T14:13:28.387810+00:00",
+  "updated": "2026-12-22T14:18:51.628422+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -29176,11 +29176,12 @@
       "status": "prototype",
       "type": "static/modular",
       "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-marble-eaves-hanging-pothos-v2",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-marble-eaves-03-pothos-v3",
       "preview": "previews/ultra-window-garden-nine-hanging-marble-pothos.webp",
       "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
       "previousSources": [
-        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-window-garden-nine"
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-window-garden-nine",
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-marble-eaves-hanging-pothos-v2"
       ]
     },
     {
@@ -31523,9 +31524,142 @@
       "preview": "previews/west-market-cobalt-bird-siphon-12-original-1.webp",
       "scope": "Original first standalone vintage soda counter display; no earlier standalone found. Decorative art only. Standalone art, native proof and three runtime tiers; no gameplay integration.",
       "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "barber-shop.waiting-and-cleaning",
+      "name": "Wing Kee waiting and cleaning group",
+      "pack": "Wing Kee Barber",
+      "category": "Interior",
+      "districts": [
+        "Taiping Ward"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-taiping-wing-kee-morning-waiting-corner-v2",
+      "preview": "previews/ultra-taiping-wing-kee-morning-waiting-corner-v2-1.webp",
+      "scope": "New catalogue row for exact published waiting-and-cleaning module, separate from chair and mirror. Historical comparator is an isolated exact source replay, not a historical byte-identical standalone export. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "west-market.tin-windup-sparrow",
+      "name": "Saffron Sparrow 05 tin wind-up toy",
+      "pack": "West Market",
+      "category": "Market and household props",
+      "districts": [
+        "West Market"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/west-market-saffron-sparrow-05-original",
+      "preview": "previews/west-market-saffron-sparrow-05-original-1.webp",
+      "scope": "Original first standalone painted wind-up toy and retail tray; independent from the existing songbird cages and toy boat. Decorative art only. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "hanging-wall.lift-beam-bracket",
+      "name": "Iron Fin 37 wall lift bracket",
+      "pack": "Hanging Wall",
+      "category": "Infrastructure",
+      "districts": [
+        "Hanging Wall"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hanging-wall-iron-fin37-lift-bracket-v2",
+      "preview": "previews/hanging-wall-iron-fin37-lift-bracket-v2-1.webp",
+      "scope": "New catalogue row for exact archived ND_Lift_Steel_Beam_Bracket, separate from Cloud Persimmon balcony bracket and River Heron pipe cleat. Decorative, not structural guidance. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Iron Fin 37 • Hanging Wall lift fascia bracket",
+      "desc": "A distinct archived Hanging Wall visual lift fascia bracket, with layered cast plate, open olive fan ribs and oxide/brass finish. Exact original source envelope with same-slot native comparison, three verified LODs. Decorative art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hanging-wall-iron-fin37-lift-bracket-v2",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/hanging-wall-iron-fin37-lift-bracket-v2-1.webp",
+      "morePreviews": [
+        "previews/hanging-wall-iron-fin37-lift-bracket-v2-2.webp",
+        "previews/hanging-wall-iron-fin37-lift-bracket-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Sparrow Town • Marble Eaves 03 V3",
+      "desc": "Existing-target V3 only. A reauthored rounded Marble Queen foliage profile with four varied vein tiles, open-woven physical basket and changed LOD density. Existing hanging envelope and mounted hook unchanged; near 41,612→17,138 and far 16,310→5,166. Native verified open wicker, pot and hangers, three editable matched-proof LODs, no integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-marble-eaves-03-pothos-v3",
+      "status": "Art revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sparrow-town-marble-eaves-03-pothos-v3-1.webp",
+      "morePreviews": [
+        "previews/ultra-sparrow-town-marble-eaves-03-pothos-v3-2.webp",
+        "previews/ultra-sparrow-town-marble-eaves-03-pothos-v3-3.webp",
+        "previews/ultra-sparrow-town-marble-eaves-03-pothos-v3-4.webp",
+        "previews/ultra-sparrow-town-marble-eaves-03-pothos-v3-5.webp",
+        "previews/ultra-sparrow-town-marble-eaves-03-pothos-v3-6.webp",
+        "previews/ultra-sparrow-town-marble-eaves-03-pothos-v3-7.webp",
+        "previews/ultra-sparrow-town-marble-eaves-03-pothos-v3-8.webp",
+        "previews/ultra-sparrow-town-marble-eaves-03-pothos-v3-9.webp",
+        "previews/ultra-sparrow-town-marble-eaves-03-pothos-v3-10.webp"
+      ]
+    },
+    {
+      "name": "West Market • Saffron Sparrow No. 05",
+      "desc": "First original static stamped-tin toy bird with rolled flanged wings and warm enamel, brass double-hoop winding bow, eight toe contacts and a bilingual pressed-carton display tray. Native WebGL2 within an authored West Market proof stage, not gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/west-market-saffron-sparrow-05-original",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/west-market-saffron-sparrow-05-original-1.webp",
+      "morePreviews": [
+        "previews/west-market-saffron-sparrow-05-original-2.webp",
+        "previews/west-market-saffron-sparrow-05-original-3.webp",
+        "previews/west-market-saffron-sparrow-05-original-4.webp",
+        "previews/west-market-saffron-sparrow-05-original-5.webp",
+        "previews/west-market-saffron-sparrow-05-original-6.webp",
+        "previews/west-market-saffron-sparrow-05-original-7.webp",
+        "previews/west-market-saffron-sparrow-05-original-8.webp"
+      ]
+    },
+    {
+      "name": "Morning at Wing Kee · Waiting Corner",
+      "desc": "Source-backed standalone Wing Kee waiting-and-cleaning module, a newly tracked archive prop bundle rather than an existing-row remaster. Oxblood seams, ash and walnut, a nine-cut style board, matching service menu and useful open pail.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-taiping-wing-kee-morning-waiting-corner-v2",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-taiping-wing-kee-morning-waiting-corner-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-taiping-wing-kee-morning-waiting-corner-v2-2.webp",
+        "previews/ultra-taiping-wing-kee-morning-waiting-corner-v2-3.webp",
+        "previews/ultra-taiping-wing-kee-morning-waiting-corner-v2-4.webp",
+        "previews/ultra-taiping-wing-kee-morning-waiting-corner-v2-5.webp",
+        "previews/ultra-taiping-wing-kee-morning-waiting-corner-v2-6.webp",
+        "previews/ultra-taiping-wing-kee-morning-waiting-corner-v2-7.webp",
+        "previews/ultra-taiping-wing-kee-morning-waiting-corner-v2-8.webp",
+        "previews/ultra-taiping-wing-kee-morning-waiting-corner-v2-9.webp",
+        "previews/ultra-taiping-wing-kee-morning-waiting-corner-v2-10.webp",
+        "previews/ultra-taiping-wing-kee-morning-waiting-corner-v2-11.webp",
+        "previews/ultra-taiping-wing-kee-morning-waiting-corner-v2-12.webp"
+      ]
+    },
     {
       "name": "Temple Street • Bell of Returning Rain V3",
       "desc": "Existing-target V3 only: reauthored cast censer with slimmer chased tripod legs, open flattened cloud ears, five curvature-mounted rain bosses and a real ash basin. Near 15,738 vs 50,508 triangles; exact historical 70 mm foot seat and three tested levels, same-camera published V2 comparison. Art only.",
