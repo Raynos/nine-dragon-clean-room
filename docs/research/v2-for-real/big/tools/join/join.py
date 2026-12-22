@@ -76,6 +76,12 @@ MENDS.append(('kit.py',"def dress(c,size,","""class Drawn(list):      # what is 
 DR=Drawn(DR)
 def dress(c,size,""",'every painted part remembers who drew it, for the list "drawn" in the game file'))
 MENDS.append(('scene.py',"    for i,(t,c,s,yaw,mat,col,em,p,dist,seed) in enumerate(DR):\n","    json.dump(dict(first=len(out),own=[type(DR).own.get(id(q)) for q in DR]),open('drawn.json','w'))\n    for i,(t,c,s,yaw,mat,col,em,p,dist,seed) in enumerate(DR):\n",'and where the painted parts begin in the drawing'))
+MENDS.append(('teststand.py',"'to':[x+tx*L/2,y+H/2,z+tz*L/2]},size=[D,H]))\n        elif k=='beam' and ar:","'to':[x+tx*L/2,y+H/2,z+tz*L/2]},size=[D,H],**(dict(weight=q['rho']) if q.get('rho') else {})))\n        elif k=='beam' and ar:",'a bridge takes the weight it is drawn with. The road on legs is drawn with 24.7 kN/m3 and was tested as a hollow box with 11'))
+MENDS.append(('teststand.py','            if not q.get(w): continue\n            want=',"            if not q.get(w) or w=='strong' and not ps and q.get('raw') is not None: continue      # tested wall by wall, and each wall brings its own strength\n            want=",'a house that is tested wall by wall has no piece of its own name, so its word for the strength cannot be missing'))
+def loads(A,py):
+    """does the tester take this city? Its own export over all pieces, half a minute. Without it a city was called finished that stopped every run at its first line"""
+    code="import json,os,sys,io,contextlib; sys.path.insert(0,'.'); sys.argv=['teststand.py']; import teststand as T\nwith contextlib.redirect_stdout(io.StringIO()): d,_=T.export([dict(q) for q in T.PC],'all')\nprint(len(d['pieces']))"
+    p=subprocess.run([py,'-B','-c',code],cwd=A,env={**os.environ,'COLLAPSE':os.path.dirname(HERE)+'/collapse'},capture_output=True,text=True); return (int(p.stdout.split()[-1]),'') if p.returncode==0 and p.stdout.split() else (0,(p.stderr or p.stdout)[-1500:])
 # Seams where only the joint is wrong, not the form: piece, what it says now, what it should say, why. Checked against the drawing each time; a seam that has changed is left alone and named
 SEAMS=[('spur bridge 72.seat1',dict(on=['prow.5.floor2.0']),dict(clear=['prow.5.3.0']),'it grazes the edge of a column beside it, and the whole bridge end hung on that edge'),
        ('line.E2.foot-1',dict(on=['rock']),dict(on=['d.nextlow.raft','d.nextlow.raft2']),'one common foot: the raft under d.nextlow, two pieces cast as one, carries the railway leg too')]
@@ -159,6 +165,9 @@ if __name__=='__main__':
     V['mended_here']=mended; V['parts']={w:part(w+'/') for w in ('city','under','upper')}
     if os.environ.get('MISSING'): V['missing']=os.environ['MISSING']      # what a lane still has to send, in words: it stands in the first line
     with open(D+'/versions.json','w') as f: json.dump(V,f,indent=1)
+    k,why=loads(A,sys.executable)
+    if not k: print('THE TESTER DOES NOT TAKE THIS CITY, so it is not finished and the older one stays:',why); print(f'It lies in {D}. Mend teststand.py there or in MENDS, and join again'); sys.exit(3)
+    print(f'the tester takes this city: its export runs through with {k} pieces')
     for w,c in V['lanes'].items(): print(f'   {w:9s} last changed in {c}')
     for m in mended: print('MENDED IN THE JOINED COPY ONLY:',m)
     print(out[-900:]); shutil.rmtree(D+'/source',ignore_errors=True); print(f"joined city {V['id']} of commit {V['commit']} at {V['joined'][11:]}: skeleton {V['parts']['city']}, under {V['parts']['under']}, upper {V['parts']['upper']}; {len(P)} pieces {n}; {t1-t0:.0f} s to join, {time.time()-t1:.0f} s to build")

@@ -5,6 +5,7 @@ Each home falls into one of four, by what lies within 1.3 m of its house's walls
   inside       only at another storey of the same house: it needs a stair inside, and those are hardly drawn yet
   cut off      there is a walkable floor at the wall, but it isn't joined to the start: a gap, not a missing stair
   nothing      no walkable floor beside any storey, at most a ledge, a roof or bare rock
+For the lock only HOUSES count: a house is a stack of blocks, shops at its foot included, with at least one home in it, and it's reached as soon as one storey touches ground joined to the start. The stairs inside are drawn later, with its District. The big towers (TOWERS) are houses with streets of their own: for those it says how many of their street storeys he reaches.
 So "cut off" asks for links between grounds (grounds.py), "inside" for stairs in houses, "nothing" for a street or a landing. A house that stands on another one's roof counts for itself.
 Below and above are split at height 0, by the home's own floor. Writes homeways.json. "try" makes one house of each kind."""
 import collections, json, math, re, struct, sys
@@ -43,6 +44,21 @@ def judge(q,first,Y,K,home,real=None):
     for i,v in enumerate(n):
         f=low+i*st; own=((mine>=f-.6)&(mine<f+st-.6)).any(); out.append((v,f,'own floor' if own else 'inside' if len(mine) else 'cut off' if g is not None else 'nothing',None if own or len(mine) else g))
     return out
+TOWERS=re.compile(r'^(gauge|lantern|well|drum|u\.new)\b'); STREETS=re.compile(r'^(gauge|lantern|well|drum)\.(\d+)\..*street$|^(u\.new)\.(\d+).*(street|gallery|floor|deck)$')
+def stacks(S):
+    """blocks that stand on one another: the same half of the smaller one's plan, no more than 1.2 m between them. Returns lists of indices"""
+    from scipy.spatial import cKDTree
+    c=np.array([q['c'] for q in S]); h=np.array([q['size'] for q in S]); up=list(range(len(S)))
+    def root(i):
+        while up[i]!=i: up[i]=up[up[i]]; i=up[i]
+        return i
+    for i,j in cKDTree(c[:,[0,2]]).query_pairs(6.) if len(S)>1 else ():
+        lo,hi=(i,j) if c[i,1]<c[j,1] else (j,i); gap=(c[hi,1]-h[hi,1]/2)-(c[lo,1]+h[lo,1]/2)
+        if -.6<=gap<=1.2 and math.hypot(c[i,0]-c[j,0],c[i,2]-c[j,2])<=min(h[i,0],h[i,2],h[j,0],h[j,2])/2: up[root(i)]=root(j)
+    G=collections.defaultdict(list); [G[root(i)].append(i) for i in range(len(S))]; return list(G.values())
+def walls(q):
+    """the middle of each side at each storey, half a metre out"""
+    L,H,W=q['size']; x,y,z=q['c']; a=math.radians(q['yaw']); c,s=math.cos(a),math.sin(a); n=max(1,round(H/2.95)); return [(x+u*c+v*s,y-H/2+k*H/n,z-u*s+v*c) for k in range(n) for u,v in ((0,W/2+.5),(0,-W/2-.5),(L/2+.5,0),(-L/2-.5,0))]
 def field(X,K):
     """places sorted by half-metre column, and where each column begins"""
     c=(np.floor((X[:,2]+250)*2)*1000+np.floor((X[:,0]+250)*2)).astype(int); o=np.argsort(c,kind='stable'); return np.searchsorted(c[o],np.arange(1000001)),X[o,1],K[o]
@@ -50,8 +66,8 @@ if __name__=='__main__':
     most=next((int(a[5:]) for a in sys.argv[1:] if a.startswith('most=')),20)
     if 'try' in sys.argv[1:]:
         s=lambda x0,x1,y,k:([(x,y,z) for x in np.arange(x0,x1,.5) for z in np.arange(0,4,.5)],k); S=[s(0,40,0.,0),s(50,90,0.,1)]; X=np.array([p for l,_ in S for p in l]); K=np.array([k for l,k in S for _ in l]); f=field(X,K)
-        house=lambda x,floors,z=-5.4:dict(id='d.hum0',kind='shell',size=[10.,2.95*floors,10.],c=[x,2.95*floors/2,z],yaw=0.); got=[[j[2] for j in judge(q,*f,0)] for q in (house(20,1),house(20,3),house(70,2),house(150,1))]; n=[round(sum(count(q)),2) for q in (house(0,3),dict(house(0,2),size=[6.,5.9,6.]),dict(house(0,1),id='d.hum0.shop1'))]
-        ok=got==[['own floor'],['own floor','inside','inside'],['cut off','cut off'],['nothing']] and n==[6.67,1,0] and round(sum(count(dict(house(0,8),id='u.villa1'))),6)==1 and len(count(dict(house(0,8),id='u.v12')))==8; print(got,n,'as it should' if ok else 'WRONG'); sys.exit(not ok)
+        house=lambda x,floors,z=-5.4:dict(id='d.hum0',kind='shell',size=[10.,2.95*floors,10.],c=[x,2.95*floors/2,z],yaw=0.); got=[[j[2] for j in judge(q,*f,0)] for q in (house(20,1),house(20,3),house(70,2),house(150,1))]; st=sorted(map(len,stacks([house(0,2),dict(house(0,1),c=[0,2.95*2.5,-5.4]),house(30,1),dict(house(30,1),c=[30,9.,-5.4])]))); print('stacks:',st); n=[round(sum(count(q)),2) for q in (house(0,3),dict(house(0,2),size=[6.,5.9,6.]),dict(house(0,1),id='d.hum0.shop1'))]
+        ok=st==[1,1,2] and got==[['own floor'],['own floor','inside','inside'],['cut off','cut off'],['nothing']] and n==[6.67,1,0] and round(sum(count(dict(house(0,8),id='u.villa1'))),6)==1 and len(count(dict(house(0,8),id='u.v12')))==8; print(got,n,'as it should' if ok else 'WRONG'); sys.exit(not ok)
     from shapes import *
     F=json.load(open(D+'/walked.json')); assert F['version']==V['id'],'walk.py is of another join'; P,_,_=load()
     raw=open(D+'/walk-out.bin','rb').read(); n,_=struct.unpack('ii',raw[:8]); col=np.frombuffer(raw,np.int32,n,8).astype(int); f=field(np.stack([(col%1000)*.5-249.75,np.frombuffer(raw,np.float32,n,8+4*n).astype(float),(col//1000)*.5-249.75],1),np.frombuffer(raw,np.int32,n,8+8*n))
@@ -70,5 +86,23 @@ if __name__=='__main__':
     on=sum(G[g] for g in big); print(f'of the {sum(G.values()):.0f} homes that are cut off, {on:.0f} lie on the {len(big)} largest grounds of grounds.py, {sum(G.values())-on:.0f} on {sum(g not in big for g in G)} smaller ones')
     top=sorted(B.items(),key=lambda t:-lack(t[1]))[:most]; print(f'the {most} buildings with most homes without a way:')
     for b,c in top: print(f'  {b:14s} at {at[b]}: {lack(c):.0f} of {sum(c.values()):.0f};',', '.join(f'{k} {c[k]:.0f}' for k in KINDS[1:]))
-    r=lambda c:{k:round(c[k]) for k in KINDS}
-    with open(D+'/homeways.json','w') as h: json.dump(dict(version=V['id'],below=r(T['below']),above=r(T['above']),owner={o:r(c) for o,c in by.items()},cutoff=dict(large=round(on),small=round(sum(G.values())-on)),buildings=[dict(building=b,at=at[b],**r(c)) for b,c in top]),h)
+    whole=lambda c:{k:round(c[k]) for k in KINDS}
+    from scipy.spatial import cKDTree
+    X=np.stack([(col%1000)*.5-249.75,np.frombuffer(raw,np.float32,n,8+4*n).astype(float),(col//1000)*.5-249.75],1)[np.frombuffer(raw,np.int32,n,8+8*n)==home]; tree=cKDTree(X*[1,2,1]); S=[q for q in P if q['kind']=='shell' and not TOWERS.match(q['id'])]; HO=[]
+    for st in stacks(S):
+        v=sum(sum(count(S[i])) for i in st)
+        if not v: continue
+        low=min(st,key=lambda i:S[i]['c'][1]); r=dict(house=S[low]['id'],homes=round(v),low=round(S[low]['c'][1]-S[low]['size'][1]/2,1),blocks=len(st),reached=any((beside(S[i],*f)[1]==home).any() for i in st))
+        if not r['reached']: w=np.array([p for i in st for p in walls(S[i])]); d,i=tree.query(w*[1,2,1]); j=int(d.argmin()); a,b=X[i[j]],w[j]; r.update(at=b.round(1).tolist(),near=a.round(1).tolist(),along=round(float(np.hypot(b[0]-a[0],b[2]-a[2])),1),up=round(float(b[1]-a[1]),1))
+        HO.append(r)
+    tell=lambda l:dict(houses=len(l),reached=sum(r['reached'] for r in l),homes=sum(r['homes'] for r in l),homes_reached=sum(r['homes'] for r in l if r['reached'])); HS=dict(below=tell([r for r in HO if r['low']<0]),above=tell([r for r in HO if r['low']>=0])); shut=sorted((r for r in HO if not r['reached']),key=lambda r:-r['homes'])
+    for w in HS: print(f"HOUSES {w} the start: {HS[w]['reached']} of {HS[w]['houses']} touch ground joined to the start; they hold {HS[w]['homes_reached']} of {HS[w]['homes']} homes")
+    far=collections.Counter('under 2 m' if r['along']<2 and abs(r['up'])<2 else 'up to 5 m' if r['along']<5 and abs(r['up'])<5 else 'up to 12 m' if r['along']<12 and abs(r['up'])<12 else 'further' for r in shut); print('gap to the nearest reached ground, houses without:',dict(far))
+    for r in shut[:most]: print(f"  {r['house']:24s} {r['homes']:4d} homes, at {r['at']}, nearest {r['near']}: {r['along']} m along, {r['up']:+} up")
+    TS={}
+    for q in F['floors']:
+        m=STREETS.match(q['id'])
+        if m: t=TS.setdefault(m[1] or m[3],{}).setdefault(int(m[2] or m[4]),[0,0]); t[0]+=q['how']=='reached'; t[1]+=1
+    TS.setdefault('u.new',{}); TS={t:dict(storeys=len(s),reached=sum(a>=.5*b for a,b in s.values()),part=[f'{a}/{b}' for _,(a,b) in sorted(s.items())]) for t,s in TS.items()}
+    for t,s in TS.items(): print(f"  {t}: {s['reached']} of {s['storeys']} street storeys reached by half or more; floors reached on each, from the lowest: {' '.join(s['part'])}" if s['storeys'] else f'  {t}: no street of its own in the model')
+    with open(D+'/homeways.json','w') as h: json.dump(dict(version=V['id'],houses=HS,gaps=dict(far),shut=shut[:most],towers=TS,below=whole(T['below']),above=whole(T['above']),owner={o:whole(c) for o,c in by.items()},cutoff=dict(large=round(on),small=round(sum(G.values())-on)),buildings=[dict(building=b,at=at[b],**whole(c)) for b,c in top]),h)
