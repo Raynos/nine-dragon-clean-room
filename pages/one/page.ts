@@ -112,7 +112,7 @@ async function boot(): Promise<void> {
   const roam = async (f: NonNullable<typeof free>): Promise<void> => {
     const g = await open(f.place, f.open), spot = shelf?.getItem('spot'); shelf?.removeItem('spot'); await f.opens?.(g as Game); g.put((spot && f.spot?.(spot)) || f.mark); game = g; haul.free = true; pays(g);
     town = await Open.begin({ place: f.ground.id, game: g as Game, ground: f.ground, visit, fight: g.fight, input, clock: visit.city.clock, mmo, haul, soon: () => keeper.soon(), menu: (page) => pause.shows(() => page(() => pause.resume())), window: (on) => pause.aside(on), missions: SEEN, mission: (id) => to(id, visit.quests.done(id) ? id : null), goes: (place, spot) => enters(place, spot) }); playing = town.playing;
-    one.at(mission.id, run.beats.at(-1)!.id, f.place); words.enter(null); words.street(mission.after ?? null); step('free'); cover();
+    one.at(mission.id, run.beats.at(-1)!.id, f.place); words.enter(null); /* (what they say after the mission, nobody says before it) */ words.street(visit.quests.done(mission.id) ? mission.after ?? null : null); step('free'); cover();
   };
   /** one tick of it. Beaten, he gets up where he came in; who is down stays down */
   const walks = (g: PlayedGame): void => {
