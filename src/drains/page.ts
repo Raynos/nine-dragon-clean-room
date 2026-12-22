@@ -104,7 +104,7 @@ async function boot(): Promise<void> {
   const air = { x: 0, y: 0, z: 0 }, drawn = page.body.hero, update = drawn.update.bind(drawn); drawn.update = (dt, state) => update(dt, { ...state!, wind: air });
   const lamp = new LampView(), arm = new LampArm(page.body.hero), iron = new Iron(), drift = new Drift(game.air, DRY, phone ? 90 : 180), rags = new Rags(game.air, RAGS), ring = new THREE.Vector3();
   // he carries the only lamp into a tunnel ahead of the lens: without a trace of light where the lens is, the wall round the mouth is a black hole
-  const trace = new THREE.PointLight(0xffa860, 0, 6, 1.4); scene.add(trace); scene.add(lamp.group, iron.group, drift.mesh, rags.group); let blows = 0, seen = 0;
+  const trace = new THREE.PointLight(0xffa860, 0, 16, 0.3); scene.add(trace); scene.add(lamp.group, iron.group, drift.mesh, rags.group); let blows = 0, seen = 0;
   for (let i = 0; i < Math.min(4, Number(q.get('tied') ?? 0)); i++) game.tied.add(i);
   const how = q.get('bot'), bot = how ? new DrainBot(game, () => ({ ...game.lamp.lean, tall: game.lamp.tall }), how === 'wrong' ? ['north'] : []) : null; if (bot) hero.pad = bot.pad;
   const crowd = new CrowdView(scene, camera, { roster: ROSTER() }); let cut = false;
@@ -135,7 +135,7 @@ async function boot(): Promise<void> {
     if (page.input.device === 'touch' || phone) { if (keys.textContent !== THUMBS) keys.textContent = THUMBS; keys.classList.toggle('thumbs', true); keys.hidden = walked > 2; walked += Math.hypot(hero.vel.x, hero.vel.z) * dt; }
     // before the grating the lens looks along the wall: the hole at one side of the flame, and the flame blown to the other
     if ((game.grate || seen > 0) && page.cam.handsOff > 0.3) { const d = Math.atan2(Math.sin(Math.PI - page.cam.yaw), Math.cos(Math.PI - page.cam.yaw)); page.cam.yaw += d * Math.min(1, dt * 3); page.cam.pitch += (-0.04 - page.cam.pitch) * Math.min(1, dt * 2); } seen -= dt;
-    arm.hold(dt, (hero.st === 'move' || hero.st === 'stun') && !hero.dead, ring, camera.aspect < 0.8, game.breath.cough); lamp.draw(game.lamp, ring, dt); iron.draw(game, dt, feet); const shine = game.lamp.lit ? 0.35 + 0.65 * game.lamp.tall : 0; trace.position.set(page.cam.eye.x, page.cam.eye.y, page.cam.eye.z); trace.intensity = 0.35 * shine * (1 - game.lamp.blue); rags.draw(dt, ring, shine, game.lamp.blue); drift.draw(dt, ring, shine, game.lamp.blue, page.cam.eye);
+    arm.hold(dt, (hero.st === 'move' || hero.st === 'stun') && !hero.dead, ring, camera.aspect < 0.8, game.breath.cough); lamp.draw(game.lamp, ring, dt); iron.draw(game, dt, feet); const shine = game.lamp.lit ? 0.35 + 0.65 * game.lamp.tall : 0; trace.position.set(page.cam.eye.x, page.cam.eye.y, page.cam.eye.z); trace.intensity = 0.3 * shine * (1 - game.lamp.blue); rags.draw(dt, ring, shine, game.lamp.blue); drift.draw(dt, ring, shine, game.lamp.blue, page.cam.eye);
     if (cut && game.people.running) crowd.draw(dt, clock, page.cam.eye, game.people.shown(), null);
     if (goal.textContent !== game.goal) goal.textContent = game.goal; tellT -= dt; if (tellT <= 0) told.classList.remove('on');
     edge.style.opacity = String(game.breath.dark); dark.style.opacity = String(Math.max(page.back.black, Math.min(1, game.faint * 1.6)));
