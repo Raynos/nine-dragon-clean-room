@@ -399,7 +399,7 @@ export function check(shapes: Shapes, ask: Ask = {}): Report {
     }
     for (const [r, g] of groups) {
       const list = [...g], b = bounds(list), size = Math.hypot(b[3] - b[0], b[4] - b[1], b[5] - b[2]), n = gap.get(r), grazes = list.some((p) => graze.has(p));
-      const what = !largest.has(r) ? 'one of many' : n ? (n[0] < 0.001 || (grazes && n[0] < 0.05) ? 'it only grazes the thing beside it' : `the nearest thing is ${metres(n[0])} ${n[1]}`) : 'nothing is within 4 m of it';
+      const what = !largest.has(r) ? 'one of many' : n ? (n[0] < 0.001 || (grazes && n[0] < 0.05) ? 'it only grazes the thing beside it' : `the nearest thing is ${metres(n[0])} ${n[1]}`) : grazes ? 'it only grazes the edge of the land' : 'nothing is within 4 m of it';
       findings.push({ why: 'floats', say: `${list.length > 1 ? `${list.length} pieces together` : 'a piece'}, ${dims(b)}, touching nothing that stands; ${what}`, at: mid(b), box: b, size, pieces: list });
     }
   }

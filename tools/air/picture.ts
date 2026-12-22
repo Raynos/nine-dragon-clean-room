@@ -44,7 +44,7 @@ export interface Shot { png: Buffer; /** where the camera stands, for a look in 
 export function picture(s: Shapes, r: Report, f: Finding): Shot {
   const { tri } = s, guilty = new Set(f.pieces), of = r.pieces.of, b = f.box, mid: V = [(b[0] + b[3]) / 2, (b[1] + b[4]) / 2, (b[2] + b[5]) / 2], size = Math.max(3, Math.hypot(b[3] - b[0], b[4] - b[1], b[5] - b[2]));
   // on a very large finding, go to its worst spot
-  const big = size > 90, look: V = big ? [f.at[0], f.at[1], f.at[2]] : mid, r0 = big ? 45 : size / 2, back = (r0 / Math.sin((FOV * Math.PI) / 360)) * 1.35, wide = back * 3 + 30;
+  const big = size > 90, look: V = big ? [f.at[0], f.at[1], f.at[2]] : mid, r0 = big ? 45 : size / 2, back = (r0 / Math.sin((FOV * Math.PI) / 360)) * 1.35, wide = back * 1.8 + 30;
   const near: number[] = [], own: number[] = [];
   for (let t = 0; t < tri.length / 9; t++) {
     let out = false; for (let k = 0; k < 3 && !out; k++) { const a = tri[t * 9 + k], c = tri[t * 9 + 3 + k], d = tri[t * 9 + 6 + k]; if (Math.min(a, c, d) > look[k] + wide || Math.max(a, c, d) < look[k] - wide || !(Math.abs(a + c + d) < 1e12)) out = true; }
@@ -56,13 +56,15 @@ export function picture(s: Shapes, r: Report, f: Finding): Shot {
   for (const t of near) { const [p, q, w] = [v(t, 0), v(t, 1), v(t, 2)], d = (q[0] - p[0]) * (w[2] - p[2]) - (w[0] - p[0]) * (q[2] - p[2]); if (Math.abs(d) < 1e-9) continue; const u = ((x - p[0]) * (w[2] - p[2]) - (w[0] - p[0]) * (z - p[2])) / d, m = ((q[0] - p[0]) * (z - p[2]) - (x - p[0]) * (q[2] - p[2])) / d; if (u < 0 || m < 0 || u + m > 1) continue; const y = p[1] + u * (q[1] - p[1]) + m * (w[1] - p[1]); if (y < top - 0.05 && y > down) down = y; }
   const grid = r0 > 60 ? 10 : r0 > 12 ? 5 : 1;
   const draw = (sheet: Sheet, e: Eye, lines: boolean): void => {
-    for (const t of near) sheet.triangle(e, v(t, 0), v(t, 1), v(t, 2), t < s.land ? [128, 142, 112] : [168, 166, 160], 0, lines ? grid : 0);
+    for (const t of lines ? near : large) sheet.triangle(e, v(t, 0), v(t, 1), v(t, 2), t < s.land ? [128, 142, 112] : [168, 166, 160], 0, lines ? grid : 0);
     for (const t of own) sheet.triangle(e, v(t, 0), v(t, 1), v(t, 2), [226, 62, 44], 1, lines ? grid : 0);
     if (!lines) return;
     const post = (px: number, pz: number, y0: number, y1: number, half: number, tint: V, who: number): void => { for (const [dx, dz] of [[half, 0], [0, half]]) { const a: V = [px - dx, y0, pz - dz], c: V = [px + dx, y0, pz + dz], d: V = [px + dx, y1, pz + dz], g: V = [px - dx, y1, pz - dz]; sheet.triangle(e, a, c, d, tint, who, 0); sheet.triangle(e, a, d, g, tint, who, 0); } };
     if (down > -Infinity && top - down > 0.3) post(x, z, down, top, Math.max(0.04, r0 * 0.006), [40, 96, 255], 2);
     let roof = -Infinity; for (const t of own) { const c = (v(t, 0)[1] + v(t, 1)[1] + v(t, 2)[1]) / 3; if (c > roof) roof = c; } const t0 = own.reduce((m, t) => ((v(t, 0)[1] + v(t, 1)[1] + v(t, 2)[1]) / 3 > (v(m, 0)[1] + v(m, 1)[1] + v(m, 2)[1]) / 3 ? t : m), own[0]); if (t0 !== undefined) { const a = v(t0, 0), c = v(t0, 1), d = v(t0, 2); post((a[0] + c[0] + d[0]) / 3, (a[2] + c[2] + d[2]) / 3, roof, roof + 1.8, 0.25, [255, 214, 40], 3); }
   };
+  // (small things do not hide it: they are left out while looking for a place to stand)
+  const large = near.filter((t) => { const o = t * 9; for (let k = 0; k < 3; k++) if (Math.max(tri[o + k], tri[o + 3 + k], tri[o + 6 + k]) - Math.min(tri[o + k], tri[o + 3 + k], tri[o + 6 + k]) > r0 * 0.12) return true; return false; });
   // from the side it is seen best: small pictures first. If it is walled in on all sides, everything in front of it is cut away
   let best: { e: Eye; seen: number } | null = null;
   for (const cutaway of [false, true]) {
