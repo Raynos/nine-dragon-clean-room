@@ -1517,11 +1517,11 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | | fall, that is a fall until a finer run of | |
 | | the same storm shows otherwise | |
 | the railway | 82% whole, without its streets, with the | bridges, 3dd0dba1: |
-| | main tower. With its streets and low | 0 of 5,740 |
-| | bridges only the halves are tested, main | |
-| | tower as a solid block: nothing fell, 87% | |
-| | in the west half, 85% in the east. The | |
-| | whole with everything on is still to run | |
+| | main tower; 81% with its streets and low | 0 of 5,740 and |
+| | bridges on, big blocks. In small blocks | 0 of 6,078 |
+| | only the halves are tested, main tower as | |
+| | a solid block: nothing fell, 87% west, | |
+| | 85% east | |
 | cross E.0 and | 100%, right at the limit, where they lie | bridges, 3dd0dba1 |
 | cross E.1 | on line.E1.beam-44; halves, small blocks | |
 | land.low W.2 | 94% | the same |
@@ -1544,15 +1544,10 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | neighbours | | |
 | the start block | 85% used | skeleton, 70436653 |
 | the west gate | 82% used | skeleton, 70436653 |
-| porters' stair | 90% against tipping, tested without the | stairs, 8b3836af |
-| | station; a heavier foot comes tonight | |
+| Foundry deck, | 87% in the feet of two beams under it with | stairs, not on |
+| new link 9 | the link, 82% without; 0 of 985 fell | main |
 | wall stairs, | rock round the bars at 85%, the bars 64% | stairs, 0ee8b627, |
 | their heels | | a hand sum |
-| the same heels | two press the cliff's slot with 0.52 | stairs, a hand sum |
-| | and 0.45 MPa, 0.4 allowed: | from an older |
-| | rise.Earm2.0.0.st_heel0, | drawing, no wind |
-| | rise.Egorge2.0.0.st_heel1. Deeper slots | |
-| | are drawn, tested tonight | |
 | the pump pit | 82% in the arch d.arc1.arch | stairs |
 | Sparrow Town | 94% and 95%: the beam d.spam2.0.7.needleb, | under, e41b4b3c |
 | | the wall d.spr0.0.4.homesb | |
@@ -1599,8 +1594,8 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | | not run with the new one yet | |
 | the Red Door's | 88% in the wall d.red1.1.0.homesb2, 85% | under, 639264f0 |
 | walls, terrace | allowed there. 0 of 1,083 fell | |
-| the same, with | 93% in d.redm0.1.2.bracket0, 89% and 87% | under, not on main |
-| mended strips | in the props d.red1.1.3 and 1.2.5. | |
+| the same, with | 93% in d.redm0.1.2.bracket0, 89% and 87% | under, not on |
+| mended strips | in the props d.red1.1.3 and 1.2.5. | main |
 | | 0 of 1,127 fell, one storm | |
 
 The seven feet belong to the old gate stair, which has been replaced. The next join shows
