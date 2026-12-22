@@ -31,6 +31,9 @@ export function faultsInLooks(looks, hasFile) {
   return wrong;
 }
 
+/** What pages/owner/ writes by itself. */
+const ADDED = 'How the build is going The build is running. Change that, by making the first word go, pause or stop. Waiting for your eye Also to try';
+
 export function faultsInOwnerPage(text, looks = []) {
   const wrong = [], word = text.match(/[A-Za-z]+/)?.[0].toLowerCase();
   if (!['go', 'pause', 'stop'].includes(word)) wrong.push(`${OWNER}: its first word is go, pause or stop.`);
@@ -40,7 +43,7 @@ export function faultsInOwnerPage(text, looks = []) {
   }
   // The page adds the names of the looks that wait and of the things to try.
   const names = looks.filter(({ state }) => ['waiting', 'try'].includes(state)).map(({ title }) => title).join(' ');
-  const count = words(shown) + words(names);
+  const count = words(shown) + words(names) + words(ADDED);
   if (count >= 150) wrong.push(`${OWNER}: ${count} words, counting the names of the looks that wait or can be tried. Keep it under 150, or give the oldest look to try the state "shown".`);
   const links = shown.split('## Open this')[1]?.split('\n## ')[0].match(/\]\(/g)?.length ?? 0;
   if (links > 1) wrong.push(`${OWNER}: one link to open, not ${links}.`);

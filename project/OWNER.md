@@ -4,8 +4,7 @@ go
 
 ## What works
 
-You can climb, fall, fight and talk, on plain grey ground. One grey street is full of people.
-Nothing looks like the city yet.
+You can climb, fall, fight and talk, all in plain grey. Nothing looks like the city yet.
 
 ## Open this
 
@@ -13,12 +12,12 @@ Nothing looks like the city yet.
 
 ## What is next
 
-Smoother sword moves and Zhen's duel, the whole city in grey, then mission 1 in grey.
+Zhen's duel, the whole city in grey, then mission 1.
 
 ## What went wrong
 
-The city is not proven to stand. The New Tower no longer breaks the Drum under it, but the
-tester can still be fooled. The old game runs at half the speed it should on a slow laptop.
+The city is not proven to stand: the tester can still be fooled. The New Tower no longer breaks
+the Drum. The old game runs at half speed on a slow laptop.
 
 ## Notes from you
 
