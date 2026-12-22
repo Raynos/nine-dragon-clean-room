@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T11:44:27.370816+00:00",
+  "updated": "2026-12-22T11:50:38.976796+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -13943,10 +13943,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target; first pass, not approved final art",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/birdshop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-azure-ferry-sparrow-rectangular-wire-cage",
       "preview": null,
-      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes."
+      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/birdshop"
+      ]
     },
     {
       "id": "birdshop.hooked-cage-display-rack",
@@ -16757,10 +16760,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/roof-services-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-town-silver-switchback-05-raised-air-duct-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/roof-services-v2"
+      ]
     },
     {
       "id": "roof-services-v2.parapet-gutter-downpipe",
@@ -20227,10 +20233,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-river-vesper-twin-silk-lanterns-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns"
+      ]
     },
     {
       "id": "black-lotus-lanterns.bilingual-black-lotus-lightbox",
@@ -20736,10 +20745,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terraces-landscape",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tea-terraces-first-light-14-tiled-step-terrace-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terraces-landscape"
+      ]
     },
     {
       "id": "tea-terraces-landscape.irregular-rock-planter",
@@ -20753,10 +20765,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terraces-landscape",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mountain-breath-tea-terrace-irregular-rock-planter",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terraces-landscape"
+      ]
     },
     {
       "id": "tea-terraces-landscape.vine-trellis",
@@ -21288,10 +21303,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-red-junco-kite-village-workbench-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village"
+      ]
     },
     {
       "id": "kite-village.tail-ribbon-stand",
@@ -21380,10 +21398,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/spire-observatory",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-foot-north-zenith-summit-bower-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/spire-observatory"
+      ]
     },
     {
       "id": "spire-observatory.star-chart-plinth",
@@ -30935,6 +30956,146 @@
     }
   ],
   "packs": [
+    {
+      "name": "River Vesper • Black Lotus silk lanterns",
+      "desc": "P1 Black Lotus street furnishing: amber crane and river-jade lotus silk cylinders hang from a curved lacquered cedar stand with blackened collars and basalt shoes. Exact signed archive placement envelope; three verified runtime LODs and matching in-engine comparisons.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-river-vesper-twin-silk-lanterns-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/black-lotus-river-vesper-twin-silk-lanterns-v2-1.webp",
+      "morePreviews": [
+        "previews/black-lotus-river-vesper-twin-silk-lanterns-v2-2.webp",
+        "previews/black-lotus-river-vesper-twin-silk-lanterns-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Sparrow Town • Azure Ferry No. 71 rectangular wire cage",
+      "desc": "Standalone exact original street fixture. Real steel cage wires in all sides and roof, textured faded blue enamel tray, static inset brass door edging, two concave porcelain cups and horizontal dark wood interior rail. Original archived Sparrow shelf fit in matched native captures. Empty static art; no animation, animals, collision or gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-azure-ferry-sparrow-rectangular-wire-cage",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-azure-ferry-sparrow-rectangular-wire-cage-1.webp",
+      "morePreviews": [
+        "previews/ultra-azure-ferry-sparrow-rectangular-wire-cage-2.webp",
+        "previews/ultra-azure-ferry-sparrow-rectangular-wire-cage-3.webp",
+        "previews/ultra-azure-ferry-sparrow-rectangular-wire-cage-4.webp",
+        "previews/ultra-azure-ferry-sparrow-rectangular-wire-cage-5.webp",
+        "previews/ultra-azure-ferry-sparrow-rectangular-wire-cage-6.webp"
+      ]
+    },
+    {
+      "name": "Rooftop Town • Silver Switchback 05 raised air duct",
+      "desc": "Exact-envelope remaster of the legacy outdoor raised rectangular duct, rebuilt as a continuous closed bent zinc shell with true fold collars, oxide braces, four grounded stone feet and a jade service plate. Three separately retessellated details, editable source and exact matched native WebGL against independently rebuilt archived original. Static art only, no integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-town-silver-switchback-05-raised-air-duct-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-rooftop-town-silver-switchback-05-raised-air-duct-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rooftop-town-silver-switchback-05-raised-air-duct-v2-2.webp",
+        "previews/ultra-rooftop-town-silver-switchback-05-raised-air-duct-v2-3.webp",
+        "previews/ultra-rooftop-town-silver-switchback-05-raised-air-duct-v2-4.webp",
+        "previews/ultra-rooftop-town-silver-switchback-05-raised-air-duct-v2-5.webp",
+        "previews/ultra-rooftop-town-silver-switchback-05-raised-air-duct-v2-6.webp",
+        "previews/ultra-rooftop-town-silver-switchback-05-raised-air-duct-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Kite Village • Red Junco craft workbench",
+      "desc": "Exact original craft workbench remaster: oxblood lacquered and beech timber framing, real grounded feet and measured tabletop, an original sewn silk print with no timber penetration, three turned spools, four bamboo blanks and a pinned kite profile. Three validated runtime geometry tiers and ten labeled same-camera native comparisons against the original published archive LOD1 (only the gallery transform removed). No outside set or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-red-junco-kite-village-workbench-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-red-junco-kite-village-workbench-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-red-junco-kite-village-workbench-v2-2.webp",
+        "previews/ultra-red-junco-kite-village-workbench-v2-3.webp",
+        "previews/ultra-red-junco-kite-village-workbench-v2-4.webp",
+        "previews/ultra-red-junco-kite-village-workbench-v2-5.webp",
+        "previews/ultra-red-junco-kite-village-workbench-v2-6.webp",
+        "previews/ultra-red-junco-kite-village-workbench-v2-7.webp",
+        "previews/ultra-red-junco-kite-village-workbench-v2-8.webp",
+        "previews/ultra-red-junco-kite-village-workbench-v2-9.webp",
+        "previews/ultra-red-junco-kite-village-workbench-v2-10.webp"
+      ]
+    },
+    {
+      "name": "North Zenith Summit Bower · Spire Foot",
+      "desc": "Original-fit four-post summit pavilion with smoky cedar, veined granite, sculpted finial, patinated elliptical raised-seam roof and cast bronze detailing. Genuine closed shell and open frame, three verified mesh tiers, editable source and native proof against the byte-identical archival standalone module. No gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-foot-north-zenith-summit-bower-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-spire-foot-north-zenith-summit-bower-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-spire-foot-north-zenith-summit-bower-v2-2.webp",
+        "previews/ultra-spire-foot-north-zenith-summit-bower-v2-3.webp",
+        "previews/ultra-spire-foot-north-zenith-summit-bower-v2-4.webp",
+        "previews/ultra-spire-foot-north-zenith-summit-bower-v2-5.webp",
+        "previews/ultra-spire-foot-north-zenith-summit-bower-v2-6.webp",
+        "previews/ultra-spire-foot-north-zenith-summit-bower-v2-7.webp",
+        "previews/ultra-spire-foot-north-zenith-summit-bower-v2-8.webp",
+        "previews/ultra-spire-foot-north-zenith-summit-bower-v2-9.webp",
+        "previews/ultra-spire-foot-north-zenith-summit-bower-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Tea Terraces / Spire Foot • Mountain Breath No. 64 rock planter",
+      "desc": "Standalone exact P1 scenic rock planter remaster. Fully open naturally pierced layered limestone, independent low boulders, physically inset soil in thrown celadon, real fern rachises with individually tapered pinnae. Original archived courtyard and fixed placement in matched native evidence. No simulation, terrain or integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mountain-breath-tea-terrace-irregular-rock-planter",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-mountain-breath-tea-terrace-irregular-rock-planter-1.webp",
+      "morePreviews": [
+        "previews/ultra-mountain-breath-tea-terrace-irregular-rock-planter-2.webp",
+        "previews/ultra-mountain-breath-tea-terrace-irregular-rock-planter-3.webp",
+        "previews/ultra-mountain-breath-tea-terrace-irregular-rock-planter-4.webp",
+        "previews/ultra-mountain-breath-tea-terrace-irregular-rock-planter-5.webp",
+        "previews/ultra-mountain-breath-tea-terrace-irregular-rock-planter-6.webp"
+      ]
+    },
+    {
+      "name": "Tea Terraces • First Light Steps 14 tiled step terrace",
+      "desc": "Exact-fit native remaster of the original four-step ceramic outdoor terrace module. Four genuine 180 mm rises, closed stair core, fitted green ceramic risers, dressed limestone treads and continuous upper landing with its original open underside. Three verified model details, and exact matched local and context native WebGL against a physical archived source replay. Decorative stage only; no game integration or collision.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tea-terraces-first-light-14-tiled-step-terrace-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-tea-terraces-first-light-14-tiled-step-terrace-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-tea-terraces-first-light-14-tiled-step-terrace-v2-2.webp",
+        "previews/ultra-tea-terraces-first-light-14-tiled-step-terrace-v2-3.webp",
+        "previews/ultra-tea-terraces-first-light-14-tiled-step-terrace-v2-4.webp",
+        "previews/ultra-tea-terraces-first-light-14-tiled-step-terrace-v2-5.webp",
+        "previews/ultra-tea-terraces-first-light-14-tiled-step-terrace-v2-6.webp",
+        "previews/ultra-tea-terraces-first-light-14-tiled-step-terrace-v2-7.webp"
+      ]
+    },
     {
       "name": "Cloud Heron Terrace Veil · Cloud Terrace",
       "desc": "Original-fit wall shade with an original blue heron screenprint, woven folds, stitched edge, actual doubled cloth and seven open hanging rings on a bronze-trimmed timber pole. Three validated mesh tiers, editable source, and sharp native image comparisons with the SHA-identical historical source export. Static scenery only.",
