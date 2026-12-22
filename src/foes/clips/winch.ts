@@ -65,17 +65,23 @@ export const WINCHMEN: readonly Rigger[] = [
 const ROPE = new THREE.MeshStandardNodeMaterial({ color: 0xa7a9a4, roughness: 0.5, metalness: 0.4 }), RAG = new THREE.MeshStandardNodeMaterial({ color: 0xe0241a, roughness: 0.85, side: THREE.DoubleSide, emissive: 0x5a0a06 });
 /** how long the rag goes up (s), and how high over his hand it stands then (m) */
 const UP = 0.22, HIGH = 1.05;
-/** The rag that runs up his line before he throws, and the line itself while it is out. It goes by what his mind shows (`stance` rag, `line`): call it in every picture, once his bones are placed */
-export function signal(body: Hero, hand: 'L' | 'R' = 'L'): (look: Shown | undefined, dt?: number) => void {
-  const s = body.body.s, all = new THREE.Group(), cloth = new THREE.PlaneGeometry(0.42, 0.26, 8, 3), rag = new THREE.Mesh(cloth, RAG), line = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 1, 5).translate(0, 0.5, 0), ROPE), rest = Float32Array.from(cloth.attributes.position.array as Float32Array);
-  all.name = 'signal'; rag.castShadow = line.castShadow = true; rag.frustumCulled = line.frustumCulled = false; all.add(rag, line); body.group.add(all); rag.visible = line.visible = false;
-  const from = new THREE.Vector3(), to = new THREE.Vector3(), way = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0); let t = 0, life = 0;
+/** What the winch men show, by what their mind says (mind.ts, Shown). `stance` rag: the red rag runs up a line over his left hand before he throws. `spent`: the hook is out of
+ *  his left fist, `gone`: out of the left or the right (its flight is yard/flying.ts's). `lines`, left hand and right: a hook has bitten there, and its line is taut from that fist to it. Call it in every picture, once his bones are placed */
+export function signal(body: Hero, hooks: { L: THREE.Object3D; R?: THREE.Object3D }): (look: Shown | undefined, dt?: number) => void {
+  const s = body.body.s, all = new THREE.Group(), cloth = new THREE.PlaneGeometry(0.42, 0.26, 8, 3), rag = new THREE.Mesh(cloth, RAG), rest = Float32Array.from(cloth.attributes.position.array as Float32Array);
+  const rope = new THREE.CylinderGeometry(0.006, 0.006, 1, 5).translate(0, 0.5, 0), strung = (): THREE.Mesh => { const m = new THREE.Mesh(rope, ROPE); m.castShadow = true; m.frustumCulled = m.visible = false; all.add(m); return m; };
+  const mast = strung(), hands = (['L', 'R'] as const).flatMap((side, i) => { const held = hooks[side]; if (!held) return []; const there = held.clone(); there.visible = false; all.add(there); return [{ side, i, held, there, line: strung() }]; });
+  all.name = 'signal'; rag.castShadow = true; rag.frustumCulled = rag.visible = false; all.add(rag); body.group.add(all);
+  const from = new THREE.Vector3(), to = new THREE.Vector3(), way = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0), DOWN = new THREE.Vector3(0, -1, 0); let t = 0, life = 0;
+  const fist = (side: 'L' | 'R'): THREE.Vector3 => body.group.worldToLocal(from.setFromMatrixPosition(body.sockets[`grip${side}`].matrixWorld));
+  const taut = (m: THREE.Mesh): void => { const long = way.copy(to).sub(from).length(); m.position.copy(from); m.scale.set(1, Math.max(0.01, long), 1); m.quaternion.setFromUnitVectors(Y, way.normalize()); };
   return (look, dt = 1 / 60) => {
-    const up = look?.stance === 'rag', out = look?.line; life += dt; t = up ? t + dt : 0; rag.visible = up; line.visible = up || !!out; if (!line.visible) return;
-    body.group.worldToLocal(from.setFromMatrixPosition(body.bones[body.rig.id[`hand${hand}`]].matrixWorld));
-    if (out) body.group.worldToLocal(to.set(out.x, out.y, out.z)); else { const k = Math.min(1, t / UP); to.copy(from).addScaledVector(Y, HIGH * s * k * (2 - k)); to.z += 0.12 * s * k; }
-    const long = way.copy(to).sub(from).length(); line.position.copy(from); line.scale.set(1, Math.max(0.01, long), 1); line.quaternion.setFromUnitVectors(Y, way.normalize());
-    if (!up) return;
+    for (const h of hands) {
+      const at = look?.lines?.[h.i]; h.line.visible = h.there.visible = !!at; h.held.visible = !at && !(look?.gone ? look.gone[h.i] : look?.spent && h.side === 'L');
+      if (at) { fist(h.side); body.group.worldToLocal(to.set(at.x, at.y, at.z)); taut(h.line); h.there.position.copy(to).addScaledVector(way, -0.12 * s); /* (its iron points on, the way it flew) */ h.there.quaternion.setFromUnitVectors(DOWN, way); }
+    }
+    const up = look?.stance === 'rag'; life += dt; t = up ? t + dt : 0; rag.visible = mast.visible = up; if (!up) return;
+    const k = Math.min(1, t / UP); fist('L'); to.copy(from).addScaledVector(Y, HIGH * s * k * (2 - k)); to.z += 0.12 * s * k; taut(mast);
     // (it hangs from the line by its short side and beats)
     const p = cloth.attributes.position; for (let i = 0; i < p.count; i++) { const x = rest[i * 3] + 0.21, y = rest[i * 3 + 1]; p.setXYZ(i, x * (0.93 + 0.07 * Math.sin(y * 47)), y * (1 - 0.5 * x) - 0.14 * x * x, 0.15 * x * Math.sin(x * 13 - life * 21 + y * 3)); } p.needsUpdate = true; cloth.computeVertexNormals();
     rag.position.copy(to).addScaledVector(Y, -0.13); rag.scale.setScalar(Math.min(1, 0.35 + t / UP));

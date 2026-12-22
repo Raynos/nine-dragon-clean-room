@@ -111,6 +111,22 @@ export function carbine(s: number): THREE.Mesh {
   ], METAL);
   mesh.scale.setScalar(s); mesh.name = 'carbine'; return mesh;
 }
+/** the marksman's: very long and thin, up out of the fist (+y): a bare barrel with a brake at its end, a wooden fore-end, a big glass on top, a cheek rest, two legs folded under it */
+export function longRifle(s: number): THREE.Mesh {
+  const matt = flat(0x25292e), dark = flat(0x15181b), pale = flat(0x59626a), wood = flat(0x5b3c25), glass = flat(0x7fb4c6), box = (x: number, y: number, z: number): THREE.BufferGeometry => new THREE.BoxGeometry(x, y, z), rod = (r0: number, r1: number, l: number, n = 12): THREE.BufferGeometry => new THREE.CylinderGeometry(r0, r1, l, n);
+  const mesh = made([
+    part(box(0.036, 0.22, 0.05), matt, [0, 0.11, 0]), part(new THREE.CapsuleGeometry(0.021, 0.24, 4, 10), wood, [0, 0.35, 0.008]), part(rod(0.0085, 0.0125, 0.52), dark, [0, 0.66, -0.006]), part(rod(0.0165, 0.0165, 0.075), matt, [0, 0.912, -0.006]),
+    ...[0.89, 0.91, 0.93].map((y) => part(rod(0.0172, 0.0172, 0.006), dark, [0, y, -0.006])), part(box(0.02, 0.014, 0.012), pale, [0, 0.86, -0.024]),
+    // the glass on its two rings, wide in front
+    part(rod(0.0165, 0.0165, 0.2, 14), dark, [0, 0.13, -0.062]), part(rod(0.027, 0.0165, 0.06, 16), dark, [0, 0.258, -0.062]), part(rod(0.024, 0.024, 0.062, 16), glass, [0, 0.259, -0.062]), part(rod(0.0215, 0.0165, 0.04, 14), dark, [0, 0.012, -0.062]), ...[0.08, 0.19].map((y) => part(box(0.012, 0.018, 0.034), pale, [0, y, -0.036])), part(rod(0.011, 0.011, 0.05, 10), pale, [0, 0.135, -0.062], [0, 0, Math.PI / 2]),
+    // the bolt and its ball, the short magazine, the trigger's bow, the grip
+    part(rod(0.005, 0.005, 0.05, 6), pale, [-0.034, 0.05, 0.004], [0, 0, Math.PI / 2 - 0.4]), part(new THREE.SphereGeometry(0.01, 8, 6), pale, [-0.058, 0.04, 0.004]), part(box(0.026, 0.07, 0.05), dark, [0, 0.12, 0.045]), part(new THREE.TorusGeometry(0.022, 0.0036, 5, 10, Math.PI), matt, [0, 0.055, 0.03], [0, Math.PI / 2, 0]), part(box(0.03, 0.046, 0.09), wood, [0, -0.006, 0.05], [0.35, 0, 0]),
+    // the stock with a hole for the thumb: two bars, the cheek rest, the rubber shoe
+    part(box(0.03, 0.26, 0.026), wood, [0, -0.13, -0.006]), part(box(0.026, 0.19, 0.022), wood, [0, -0.2, 0.05], [0.2, 0, 0]), part(box(0.036, 0.12, 0.03), matt, [0, -0.13, -0.028]), part(box(0.034, 0.03, 0.12), dark, [0, -0.33, 0.03]), part(box(0.03, 0.08, 0.1), wood, [0, -0.285, 0.026]),
+    ...[-1, 1].flatMap((x) => [part(rod(0.0048, 0.006, 0.23, 6), pale, [x * 0.015, 0.6, 0.024], [0.04, 0, x * 0.03]), part(box(0.012, 0.012, 0.016), dark, [x * 0.019, 0.715, 0.026])]), part(box(0.04, 0.024, 0.026), matt, [0, 0.485, 0.02]),
+  ], METAL);
+  mesh.scale.setScalar(s); mesh.name = 'long-rifle'; return mesh;
+}
 /** a spear, up out of the fist (+y): an ash shaft worn pale where the hands run, a bound socket, a leaf blade with a ridge, a red tassel, an iron foot */
 export function spear(s: number): THREE.Mesh {
   const ash = new THREE.Color(0x6d4a2b), pale = new THREE.Color(0xa98356), shaft: Tint = (x, y, z, o) => { o.copy(ash).lerp(pale, Math.max(0, worn(x * 40 + 3, y * 5 + 6)) * 0.6 * Math.exp(-(((y - 0.25) / 0.5) ** 2)) + 0.1); };

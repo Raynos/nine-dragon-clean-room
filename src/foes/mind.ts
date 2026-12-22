@@ -110,6 +110,10 @@ export interface Shown {
   /** light on the ground, a line in the air */
   spot?: Vec | null;
   line?: Vec | null;
+  /** where a thing on a line of his has bitten and stays, by the hand that holds the line: left, right */
+  lines?: readonly [Vec | null, Vec | null];
+  /** that fist, left and right, is empty: from the throw until what he threw is home again */
+  gone?: readonly [boolean, boolean];
   hot?: number;
 }
 

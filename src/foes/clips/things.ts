@@ -6,7 +6,7 @@ import type { CreateOptions, Hero } from '../../hero/hero';
 import { CREW, GUNNERS, SERGEANT, SHIELDS } from './crew';
 import { DOCKERS } from './dockers';
 import { SPEARS } from './gatemen';
-import { carbine, hook, shield, spear, tollGun, wrench } from './gear';
+import { carbine, hook, longRifle, shield, spear, tollGun, wrench } from './gear';
 import { arcs } from './spark';
 import { HOOKMEN, signal, WINCHMEN } from './winch';
 import type { Shown } from '../mind';
@@ -32,7 +32,7 @@ const LIVE = new THREE.MeshStandardNodeMaterial({ color: 0x9d90ff, emissive: 0x7
 const WOOD = new THREE.MeshStandardNodeMaterial({ color: 0x6b4a2c, roughness: 0.75 }), RED = new THREE.MeshStandardNodeMaterial({ color: 0xc23a22, roughness: 0.5 });
 
 /** `follow` once his bones are placed, `u` how far he is in his clip (0 without one): it places what hangs on no hand (the shield, in front of his left forearm), and takes out of his hand what he has thrown */
-export interface Thing { follow: ((u: number) => void) | null; /** what his mind shows (mind.ts), drawn once his bones are placed: the hook man's red rag and his line */ shows?: (look: Shown | undefined, dt?: number) => void }
+export interface Thing { follow: ((u: number) => void) | null; /** what his mind shows (mind.ts), drawn once his bones are placed: the hook man's red rag, the winchman's two lines */ shows?: (look: Shown | undefined, dt?: number) => void }
 /** a hand hook's grip along the fist (its x on the socket's y), its iron the way the fingers point (+z) */
 const OUT = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, -1), new THREE.Vector3(-1, 0, 0)));
 /** the next tin is off his belt */
@@ -55,7 +55,7 @@ export function thingOf(kind: string, body: Hero): Thing {
     case 'knives': bar(-0.305, -0.035, 0.008, 0.03, STEEL); bar(-0.305, -0.035, 0.008, 0.03, STEEL, gripL); break;
     case 'tollgun': gripR.add(tollGun(s)); break;
     case 'rifle': gripR.add(carbine(s)); break;
-    case 'marksman': rod(0.36, 0.95, 0.012); bar(-0.36, 0.38, 0.04, 0.075); break;
+    case 'marksman': gripR.add(longRifle(s)); break;
     case 'spear': gripR.add(spear(s)); break;
     case 'lampbreaker': rod(-0.62, 1.35, 0.017, WOOD, 0.015); add(new THREE.BoxGeometry(0.02 * s, 0.03 * s, 0.16 * s), 1.33, STEEL, gripR, 0.07); break;
     case 'torch': rod(-0.3, 1.02, 0.016); rod(1, 1.1, 0.026, STEEL, 0.018); break;
@@ -63,8 +63,8 @@ export function thingOf(kind: string, body: Hero): Thing {
   if (kind === 'grenade') { const tin = gripR.children[gripR.children.length - 1]; return { follow: (u) => { tin.visible = u < 1 || u > NEXT; } }; }
   if (kind === 'hookman' || kind === 'winchman') {
     // (the grip lies in the fist, the iron comes out between the fingers. The hook he throws is in his left; the winchman has one in either)
-    for (const on of kind === 'winchman' ? [gripL, gripR] : [gripL]) { const h = hook(s * (kind === 'winchman' ? 2 : 1.6)); h.quaternion.copy(OUT); on.add(h); }
-    return { follow: null, shows: signal(body) };
+    const hangs = (on: THREE.Object3D): THREE.Mesh => { const h = hook(s * (kind === 'winchman' ? 2 : 1.6)); h.quaternion.copy(OUT); on.add(h); return h; };
+    return { follow: null, shows: signal(body, { L: hangs(gripL), ...(kind === 'winchman' && { R: hangs(gripR) }) }) };
   }
   if (kind !== 'shield') return { follow: null };
   return { follow: carriedShield(body, shield(s)) };
