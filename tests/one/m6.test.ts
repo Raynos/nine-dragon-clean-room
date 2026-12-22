@@ -21,7 +21,7 @@ import { Ways } from '../../src/kit/ways';
 import { M } from '../../src/metrics';
 import { mission } from '../../src/one/m6';
 import { M6 } from '../../src/one/m6/beats';
-import { dress, LAMPS } from '../../src/one/m6/dress';
+import { dress, LAMPS, worn } from '../../src/one/m6/dress';
 import { Fall, POCKET, Tally } from '../../src/one/m6/fall';
 import { BLOCK, CLIMB, HOIST, HOLE, POLE, RUBBLE, street } from '../../src/one/m6/ground';
 import { CART, Roof, ROOF } from '../../src/one/m6/roof';
@@ -138,6 +138,13 @@ describe('One More Cut', () => {
     let sent = 0; const r = await plays({}, { at: 'old-floors', until: 'theatre', secs: 200, each: (g) => { const { house } = Fall.of(g as unknown as Game, 'old-floors', false); if (!sent && house.part === 'quiet') { sent = 1; g.fight.spawn('cleaver_boy', 8, { x: 0.2, y: 17.9, z: -3.1 }, { facing: 0, committed: true }); } } });
     expect(sent).toBe(1); expect(r.run.beat.id).toBe('theatre'); expect(r.lost).toEqual([]);
   });
+  it('lets the live cable take no more than a quarter of him, however often he walks into it', { timeout: 200_000 }, async () => {
+    let t = 0, first = 0, least = Infinity, touched = 0, was = 0; const r = await plays({}, { at: 'corridor', until: 'one-stair', secs: 200, each: (g) => {
+      const { house } = Fall.of(g as unknown as Game, 'corridor', false), { fighter } = g.fight; if (house.part !== 'cable' || t > 14) return; if (!t) first = was = fighter.hp; t += 1 / 60; if (fighter.hp < was - 1) touched++; was = fighter.hp; least = Math.min(least, was);
+      if (Math.floor(t * 60) % 30 === 20) { const at = house.inHall(1.2, 4, 0); g.hero.teleport({ ...at, y: at.y + 0.05 }, 0); }
+    } });
+    console.log('cable: from', first, 'to', least, 'in', touched, 'touches'); expect(touched).toBeGreaterThan(1); expect(least).toBeGreaterThanOrEqual(first - 0.25 * 184 - 1); expect(r.run.beat.id).toBe('one-stair');
+  });
   it('counts both ways to the same number before the well', () => { const h = (part: string, tabled: boolean, open: boolean) => ({ part, tabled, jams: [{ open }] }) as never; for (const s of ['clear', 'blocked'] as const) { expect(Tally.goal(h('down', true, true), s)).toBe(582); expect(Tally.goal(h('quiet', true, true), s)).toBe(608); } });
   it('has nobody where the rubble lies when it is over', async () => {
     const { marks } = await street({ gone: 0, speed: 0, to: 0 }); for (const [who, { at }] of Object.entries(marks)) { expect(at.z, who).toBeGreaterThanOrEqual(RUBBLE.out); expect(at.x, who).toBeGreaterThan(-BLOCK.side - RUBBLE.low); } expect(flat(marks.start.at, marks.zhen.at)).toBeGreaterThan(9.5);
@@ -145,7 +152,7 @@ describe('One More Cut', () => {
     for (const { at } of Object.values(marks)) expect(at.z).toBeGreaterThan(HOLE.z1 + 1);
   });
   it('has every floor, wall and load of the falling house in a finished surface, and not too much of it', () => {
-    const { movers: all, sheets } = dress(); expect(new Set(sheets.map((q) => q.pattern)).size, 'another paper on every floor').toBe(6); let n = 0; for (const m of all) { expect(m.shape.triangles).toBeGreaterThan(0); n += m.shape.triangles; } console.log(all.length, 'movers', n, 'triangles'); expect(n).toBeLessThan(400_000);
+    worn.by = null; /* (a test before this one may have ended in the middle of the fall) */ const { movers: all, sheets } = dress(); expect(new Set(sheets.map((q) => q.pattern)).size, 'another paper on every floor').toBe(6); let n = 0; for (const m of all) { expect(m.shape.triangles).toBeGreaterThan(0); n += m.shape.triangles; } console.log(all.length, 'movers', n, 'triangles'); expect(n).toBeLessThan(400_000);
     const m = new THREE.Matrix4(); all[0].at(0, m); expect(m.elements[13], 'without a house it is out of sight').toBeLessThan(-800);
   });
   it('has the pocket where the building check has it', () => { expect([POCKET.floor, POCKET.wide, POCKET.deep, POCKET.door]).toEqual([6, 2, 1.5, 1]); expect(angDiff(0, 0)).toBe(0); });

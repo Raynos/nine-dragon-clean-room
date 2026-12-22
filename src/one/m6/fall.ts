@@ -6,6 +6,7 @@ import type { Vec } from '../../core/hook';
 import { ApartView } from '../../kit/apart-view';
 import type { Scene } from '../../kit/bout';
 import { bouts, House, LEANS, type Part } from '../../kit/bouts/house';
+import { clamp } from '../../core/rng';
 import { M } from '../../metrics';
 import { swing, worn, cutaway } from './dress';
 import { Homes } from './homes';
@@ -91,10 +92,20 @@ export class Fall implements Extra {
   }
   /** once a tick, by the beat that is on, after the fight's own */
   play(): 'on' | 'lost' {
-    const { house: h, game, tally } = this; h.tick(game.hand); this.through(); this.rid(); this.shouts();
+    const { house: h, game, tally } = this; this.shocks(() => h.tick(game.hand)); this.through(); this.rid(); this.shouts();
     if (h.part !== this.was) { this.heard(h.part); this.was = h.part; }
     if (tally.tick(Tally.goal(h, tally.stair), M.tick)) game.sound('table_tap');
     return h.ended === 'failed' ? 'lost' : 'on';
+  }
+  /**
+   * The live cable, however often he walks into it, takes no more than a quarter of his health in all, and never the last of it (on 22 December, by real keys, it alone took all 184 in seventeen seconds).
+   * It hurts him inside the house's own step, so what is gone after it is what the cable took
+   */
+  private burnt = 0;
+  private shocks(step: () => void): void {
+    const { house: h, game: { fight: { fighter } } } = this; if (h.part !== 'cable') { this.burnt = 0; step(); return; }
+    const had = fighter.hp, more = 10 * fighter.maxHp; fighter.hp = had + more; step(); if (!fighter.alive) return;
+    const took = clamp(had + more - fighter.hp, 0, Math.max(0, Math.min(CABLE.most * fighter.maxHp - this.burnt, had - CABLE.left * fighter.maxHp))); this.burnt += took; fighter.hp = had - took;
   }
   /** Whoever he has left behind far above or a long way back goes with the house, and from the quiet floor on nobody is after him. (The page takes a beat for lost
    *  when the last men in it have been out of reach for twenty seconds, pages/one/alone.ts: on 22 December one guard with some life in him did that) */
@@ -116,13 +127,15 @@ export class Fall implements Extra {
    */
   private close = 0;
   get shot(): { rise: number; tilt: number; boom?: number } | undefined {
+    // (on the stair, until its second lurch, the corridor he fell out of hangs low over him: the house itself says how to look under it)
+    const { stoops } = this.house; if (Math.abs(stoops.rise) > 0.002) { this.game.cam.riding = false; cutaway.z = 0; return stoops; }
     const { game: { cam, hero }, house } = this, inside = ['doors', 'dust', 'peng', 'cable'].includes(house.part), hall = house.apart.section('hall'), feet = hall.local(hero.pos), own = cam.pitch + cam.shot.tilt;
     let found: number | null = null, out = 0; if (inside && Math.abs(feet.x) < 7 && Math.abs(feet.z) < 2) {
       const at = hero.pos, low = Math.round(feet.y / STOREY) * STOREY, eye = { x: at.x, y: at.y + 1.6, z: at.z };
       for (let i = 0; i < 40 && found === null; i++) for (const s of [1, -1]) { const pitch = own + s * i * 0.02; if (pitch < -0.6 || pitch > 0.3) continue; const c = Math.cos(pitch) * OUT, q = hall.local({ x: eye.x + Math.sin(cam.yaw) * c, y: eye.y - Math.sin(pitch) * OUT, z: eye.z + Math.cos(cam.yaw) * c }), y = q.y - low; if (y > 0.5 && y < 2.45) { found = pitch; out = q.z; break; } }
     }
     cam.riding = found !== null; this.close += ((found === null ? 0 : found - own) - this.close) * 0.15; cutaway.z = 0;
-    if (found !== null) { /* (where it goes in this picture: he may turn right round between two) */ cutaway.z = Math.abs(out) > 1.2 ? Math.sign(out) : 0; return { rise: 0, tilt: this.close, boom: OUT / (4.3 * Math.max(0.5, cam.shot.boom)) }; }
+    if (found !== null) { /* (where it goes in this picture: he may turn right round between two) */ cutaway.z = Math.abs(out) > 1.2 ? Math.sign(out) : 0; return { rise: 0, tilt: this.close, boom: OUT / ((this.game.camera.aspect < 1 ? M.boomTall : M.boomWide) * Math.max(0.5, cam.shot.boom)) }; }
     return Math.abs(this.close) > 0.002 ? { rise: 0, tilt: this.close } : undefined;
   }
   private heard(p: Part): void {
@@ -162,6 +175,8 @@ export class Fall implements Extra {
 }
 /** a storey of the house, and how far from him the lens stands in its corridors (m) */
 const STOREY = 3.2, OUT = 3.1;
+/** the live cable: the most it takes of him in all, and what it always leaves him (shares of his health) */
+const CABLE = { most: 0.25, left: 0.15 } as const;
 const falls = new WeakMap<Game, Fall>();
 
 
