@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import type { Cue, Playing } from '../../pages/one/types';
 import { M } from '../../src/metrics';
 import { M4, mission, type M4Beat } from '../../src/one/m4';
+import { BRIDGES, DEEP, WARD } from '../../src/one/m4/ward';
 import { Run } from '../../src/one/run';
 import storyPart from '../../src/zone/parts/story';
 import { City, Visit } from '../../src/zone/visit';
@@ -41,4 +42,23 @@ describe('Madam Rain', () => {
     expect(won.length).toBeGreaterThanOrEqual(6); expect(won[won.length >> 1]).toBeGreaterThan(45); expect(won[won.length >> 1]).toBeLessThan(100);
   }, 200_000);
   it('is not beaten by one button, pressed over and over', async () => { const all = []; for (let s = 1; s <= 3; s++) all.push(await rains(masher, s, 120)); console.log('masher', JSON.stringify(all)); expect(all.filter((a) => a.won)).toEqual([]); }, 200_000);
+});
+
+// ---------------------------------------------------------------- the glide by itself
+/** off every edge in one way, the umbrella held from then on: where he came down, and whether he lived */
+async function fly(jump: 'steps off' | 'jumps' | 'jumps twice' | 'holds it all the way'): Promise<number[]> {
+  const g = await Bare.open('roofs'), p = await mission.starts.glide({ game: g, place: g, fresh: true, tries: 0, other: () => null } as unknown as Cue), { hero, hand } = g, downs: number[] = []; let was = true, air = 0, off = false;
+  for (let t = 0, is = 'on'; t < 40 && is === 'on'; t += DT) {
+    hand.move.y = 1; g.cam.yaw = Math.PI; const on = hero.grounded, z = hero.pos.z;
+    if (jump === 'holds it all the way') { if (!hand.isHeld('jump')) hand.press('jump'); }
+    else if (on) { hand.release('jump'); air = 0; off = false; if (jump !== 'steps off' && [0, ...BRIDGES.map((b) => b.z + DEEP)].some((e) => z > e - 0.9 && z < e)) hand.press('jump'); }
+    else { air += DT; if (jump === 'jumps twice' && !off && air > 0.3) { hand.release('jump'); off = true; } else if (air > 0.3 && !hand.isHeld('jump')) hand.press('jump'); }
+    g.tick(p); is = p.tick(DT); expect(hero.dead).toBe(false); if (hero.grounded && !was) downs.push(Math.round(hero.pos.z)); was = hero.grounded;
+  }
+  return downs;
+}
+describe('the glide', () => {
+  it('sets him down on each of the three bridges and then in the ward, however he left the edge', async () => {
+    for (const how of ['steps off', 'jumps', 'jumps twice', 'holds it all the way'] as const) { const downs = await fly(how); expect(downs.length, `${how}: ${downs.join()}`).toBe(4); for (const [i, { z }] of BRIDGES.entries()) expect(Math.abs(downs[i] - z), `${how}: ${downs.join()}`).toBeLessThan(DEEP); expect(downs[3], how).toBeGreaterThan(WARD.from); }
+  }, 60_000);
 });

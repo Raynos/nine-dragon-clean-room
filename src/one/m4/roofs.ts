@@ -9,7 +9,7 @@ import { Party } from './fights';
 import { FEI, FONG, YUN } from './folk';
 import { ROOF, STAIR } from './places';
 import { SEATS } from './roof';
-import { WARD } from './ward';
+import { BRIDGES, DEEP, WARD } from './ward';
 
 const PI = Math.PI;
 /** which lines of a talk are whose */
@@ -23,13 +23,21 @@ function table(game: Game): Cast {
 }
 export const talkAtTable: Beat = ({ game }) => { game.hero.umbrella = true; game.put('table'); table(game); return game.talk('addresses'); };
 
+/** where the wind sets him down: the middle of each bridge, then the ward's open street. Past `past` it carries him on to the next one */
+const DOWN = [...BRIDGES.map(({ y, z }) => ({ y, z, past: z + DEEP - 0.8 })), { y: 0, z: 121, past: 126 }];
+/** The wind won't hold all the way: over each street it lets go of him, so that he comes down on the next bridge, whether he only stepped off the last
+ *  one or jumped twice. (By the umbrella alone, whoever jumped flew over all three.) He falls at most as fast as when it opens */
+function wind(hero: Game['hero'], dt: number): void {
+  const { pos, vel } = hero; if (hero.st !== 'glide' || vel.z < 4) return; const to = DOWN.find((d) => pos.z < d.past && pos.y > d.y - 0.3); if (!to) return;
+  const sink = Math.min(6, Math.max(1.2, ((pos.y - to.y) * vel.z) / Math.max(1.5, to.z - pos.z))), most = 26 * dt; vel.y += Math.max(-most, Math.min(most, -sink - vel.y));
+}
 /** off the roof with a run, three times down on to a footbridge, and on foot whoever misses one */
 export const glide: Beat = ({ game, fresh }) => {
   const { hero } = game, c = table(game), fei = c.has('fei')!; hero.umbrella = true; if (fresh) game.put('start');
   // (she is at the window with the lamp before him)
   fei.speaks = null; fei.st.mode = 'move'; const L = game.marks.lamp.at; if (fresh) fei.put(L.x, L.z, PI / 2); else fei.goes(L.x, L.z, PI / 2, 4.6);
   let air = 0; const playing: Playing = {
-    hands: 'walk', tick(dt) { air = hero.grounded || hero.st === 'glide' ? 0 : air + dt; return hero.grounded && hero.pos.z > 113 && hero.pos.y < 5 ? 'done' : 'on'; },
+    hands: 'walk', tick(dt) { wind(hero, dt); air = hero.grounded || hero.st === 'glide' ? 0 : air + dt; return hero.grounded && hero.pos.z > 113 && hero.pos.y < 5 ? 'done' : 'on'; },
     get prompt() { return air > 0.25 ? { press: 'jump' as const, text: 'Hold: the umbrella' } : null; }, stop() {},
   };
   return playing;
