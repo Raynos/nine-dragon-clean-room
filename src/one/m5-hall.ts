@@ -4,6 +4,7 @@ import * as THREE from 'three/webgpu';
 import type { Beat, Extra, Game, Playing } from '../../pages/one/types';
 import type { Foe } from '../foes/foe';
 import type { Hero } from '../hero/hero';
+import type { Todo } from '../mmo/page';
 import { HazardView } from '../kit/hazard-view';
 import { Hazards, type Cue, type Row } from '../kit/hazards';
 import { M } from '../metrics';
@@ -90,7 +91,7 @@ export const wu: Beat = ({ game, fresh, tries }) => {
   const fight = new WuFight(game.fight, { tries, level: game.fight.fighter.level, cue: (c) => game.cue(c), from }); fights.set(game, fight);
   game.wears(fight.foe, fighterOf(game).takes(fight)); game.wears(fight.handle, new Handle(fight.handle, fight)); rowsOf(game).wears(fight.hazards); let won = 0;
   fight.on((e) => { if (e === 'handle') game.sound('lever', fight.handle.pos); if (e === 'inch') game.sound('hit_metal', fight.foe.pos); if (e === 'back') game.sound('enemy_swing', game.hero.pos); if (e === 'dark') { rowsOf(game).dark = true; game.light.blackout(); game.sound('blackout_down'); } });
-  const playing: Playing = {
+  const playing: Playing & { readonly todo: Todo | null } = {
     // (upright on a phone what is said stands over his head, right where she is: the lens looks a little higher, and she stands under it)
     get shot() { return game.camera.aspect < 1 ? { tilt: 0.14 } : undefined; },
     // (what to do, said once where he stands right for it)
@@ -98,6 +99,8 @@ export const wu: Beat = ({ game, fresh, tries }) => {
       const far = game.hero.pos.z - fight.frontZ, still = fight.state === 'on' && !fight.moving && far > HALL.hz - 0.2 && far < WU.line - 0.5; if (fight.stage === 1) return still ? { press: 'attack' as const, text: 'Stand still, and strike' } : null;
       return still && fight.taken < 2 && fight.open ? { press: 'attack' as const, text: 'Stand still, and strike' } : null;
     },
+    // (till the handle is down she is not to be got at)
+    get todo() { return fight.stage === 1 && !fight.moving ? { text: 'Pull the lever', at: fight.handle.pos } : null; },
     get offer() { return fight.stage === 1 ? { press: 'attack' as const, text: 'Up to the yellow line. Stand still, and strike' } : null; },
     tick(dt) { if (fight.state === 'on') fight.tick(); else { won += dt; fight.hazards.tick(dt, []); } return fight.state === 'lost' ? 'lost' : won > 0.45 ? 'done' : 'on'; },
     // (she stays for what comes now)
