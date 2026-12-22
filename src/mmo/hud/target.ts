@@ -32,9 +32,15 @@ export function advice(a: Attack): readonly [what: string, does: string] {
   if (a.heavy) return a.strike === 'shot' ? ['Heavy shot', 'dodge'] : ['Heavy blow', a.ground || a.strike === 'ring' || a.strike === 'leap' ? 'get clear' : 'dodge'];
   return a.strike === 'shot' ? ['Shot', 'parry or dodge'] : a.strike === 'pull' ? ['Hook', 'parry or dodge'] : a.ground || a.strike === 'ring' || a.strike === 'leap' ? ['Blow', 'parry or get clear'] : ['Blow', 'parry'];
 }
+export type Answer = 'parry' | 'dodge' | 'jump' | 'clear' | 'hide' | 'cut' | 'watch';
+const WORDS: readonly (readonly [begins: string, is: Answer, word: string])[] = [['parry', 'parry', 'Parry'], ['dodge', 'dodge', 'Dodge'], ['jump', 'jump', 'Jump'], ['get clear', 'clear', 'Get clear'], ['get out', 'hide', 'Hide'], ['cut', 'cut', 'Cut it']];
+/** for the sign over his head: the one surest thing to do, in a word. Under a scene's own rules (as below) only the stroke's name. Null: it is no blow */
+export const answer = (fight: Fight, a: Attack): readonly [Answer, string] | null => { const does = advice(a)[1]; if (!does) return null; if (fight.moves && !(fight.moves instanceof Moves)) return ['watch', a.name]; const it = WORDS.find(([w]) => does.startsWith(w)); return it ? [it[1], it[2]] : null; };
 /** for the bar. Somebody of the story has names of his own for his strokes. Where a scene answers blows by rules of its own (any layer but the plain taught
  *  moves) the advice may be untrue: there only the stroke's name */
 const calls = (fight: Fight, f: Foe, a: Attack): string => { if (fight.moves && !(fight.moves instanceof Moves)) return a.name; const [what, does] = advice(a), name = named(f) && does ? a.name : what; return does ? `${name}: ${does}!` : name; };
+/** how far he is with his stroke, 0 to 1: at 1 it lands */
+export const comesIn = ({ time }: Fight, { act }: Foe): number => (act && !act.tell.done ? Math.max(0, Math.min(1, (time - act.tell.t0) / Math.max(0.05, act.tell.strikeAt - act.tell.t0))) : 0);
 const RANK = { common: '', elite: 'Elite', rare: 'Rare', boss: 'Boss' } as const;
 /** s the last one he hit stays up there, and how near somebody has to be to come up by himself (m) */
 const HOLDS = 5, NEAR = 14;
@@ -45,6 +51,7 @@ export class Target {
   private left = 0; private of: Foe | null = null; private meterOf: Foe | null = null;
   constructor() { this.hp.root.append(this.notches); this.root.append(this.face, this.level, h('div', 'mmo-target-names', this.name, this.rank), this.hp.root, this.stagger, this.cast); this.root.hidden = true; }
   clear(): void { this.foe = null; this.left = 0; }
+  /** whose blows are told up here: only somebody with a name. Everybody else has the sign over his head */ get told(): Foe | null { return !this.root.hidden && this.of && named(this.of) ? this.of : null; }
   hears(e: FightEvent): void {
     if (e.type === 'hit') { this.foe = e.hit.foe; this.left = HOLDS; } else if (e.type === 'parry' && e.near && e.tell.foe.alive) { this.foe = e.tell.foe; this.left = HOLDS; }
   }
@@ -57,9 +64,9 @@ export class Target {
       this.of = f; const big = named(f), face = faceOf(f); this.root.className = `mmo-target ${big ? 'boss' : ''} ${f.rank}`; this.face.hidden = !face; this.face.style.backgroundImage = face ? `url("${face}")` : '';
       this.notches.replaceChildren(...(f.boss?.parts.slice(1) ?? []).map((p) => { const n = h('i'); n.style.left = `${100 * p.at}%`; return n; })); if (this.meterOf !== f) { this.meterOf = f; this.hp.root.hidden = endless(f); this.hp.set(f.maxHp, f.maxHp, 0); }
     }
-    const act = f.act, open = f.broken, k = act && !act.tell.done ? Math.max(0, Math.min(1, (fight.time - act.tell.t0) / Math.max(0.05, act.tell.strikeAt - act.tell.t0))) : 0;
+    const act = f.act, open = f.broken, k = comesIn(fight, f);
     say(this.level, String(f.level)); this.level.dataset.is = threat(f.level, fight.fighter.level); say(this.name, f.name); say(this.rank, f.boss?.under ?? (endless(f) ? '' : RANK[f.rank])); this.hp.set(f.hp, f.maxHp, dt);
     put(this.stagger.firstElementChild as HTMLElement, 'transform', `scaleX(${f.stagger.toFixed(3)})`); this.root.classList.toggle('broken', open);
-    this.cast.classList.toggle('on', open || (!!act && !act.tell.done)); put(this.cast.firstElementChild as HTMLElement, 'transform', `scaleX(${open ? 0 : k.toFixed(3)})`); say(this.cast.lastElementChild as HTMLElement, open ? 'Staggered' : act ? calls(fight, f, act.a) : ''); this.cast.classList.toggle('heavy', !open && !!act?.a.heavy);
+    this.cast.classList.toggle('on', open || (named(f) && !!act && !act.tell.done)); put(this.cast.firstElementChild as HTMLElement, 'transform', `scaleX(${open ? 0 : k.toFixed(3)})`); say(this.cast.lastElementChild as HTMLElement, open ? 'Staggered' : act ? calls(fight, f, act.a) : ''); this.cast.classList.toggle('heavy', !open && !!act?.a.heavy);
   }
 }
