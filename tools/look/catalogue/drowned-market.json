@@ -12,5 +12,18 @@
   {"name": "bird-lamp", "pack": "lower-city-kingfisher-bend-enamel-pendant-v2", "file": "models__kingfisher-bend-enamel-pendant.far.glb", "triangles": [1500], "wall": true, "most": 128, "glow": "opal", "turn": [{"from": [130, 215], "to": 12, "sat": 0.9, "val": 0.9}], "words": {"numberplate": [{"clear": [0.12, 0.24, 0.88, 0.83], "like": [0.08, 0.3, 0.13, 0.8]}]}},
   {"name": "knee-lamp", "pack": "ultra-siltline-056-guarded-lamp-v2", "file": "models__siltline-056.far.glb", "triangles": [1800], "most": 128, "glow": "opal", "turn": [{"from": [130, 215], "to": 30, "sat": 0.4, "val": 0.8}], "scale": 0.46, "words": {"plaque": [{"clear": [0.05, 0.05, 0.95, 0.95], "like": [0.01, 0.3, 0.04, 0.7]}]}},
   {"name": "lifebuoy", "pack": "sky-docks-whitewake-04-railing-lifebuoy-v1", "file": "models__whitewake-04-far.glb", "triangles": [1600], "most": 256, "words": {"numbered plate": [{"clear": [0.1, 0.2, 0.9, 0.8], "like": [0.07, 0.3, 0.09, 0.7]}]}, "turn": [{"from": [130, 215], "to": 30, "sat": 0.3, "val": 0.8}]},
-  {"name": "umbrella", "pack": "ultra-rainline-eight-v2", "file": "models__street-clutter.folded-umbrella-far.glb", "triangles": [800], "most": 128}
+  {"name": "umbrella", "pack": "ultra-rainline-eight-v2", "file": "models__street-clutter.folded-umbrella-far.glb", "triangles": [800], "most": 128},
+  {"name": "ice-fish", "pack": "things", "file": "ice_fish.glb", "triangles": [1400], "sharp": "^fish|^dial|^slate", "most": 256},
+  {"name": "ice-shells", "pack": "things", "file": "ice_shells.glb", "triangles": [2400], "sharp": "^fish|^dial|^slate", "most": 256},
+  {"name": "dried-stall", "pack": "things", "file": "dried_stall.glb", "triangles": [1600], "sharp": "^fish|^dial|^slate", "most": 256},
+  {"name": "goods-boat", "pack": "things", "file": "goods_boat.glb", "triangles": [4000], "sharp": "^fish|^dial|^slate", "most": 256},
+  {"name": "noodle-boat", "pack": "things", "file": "noodle_boat.glb", "triangles": [4000], "sharp": "^fish|^dial|^slate", "most": 256, "glow": "_glow$"},
+  {"name": "shade-lamp", "cross": true, "pack": "things", "file": "shade_lamp.glb", "triangles": [700], "sharp": "^fish|^dial|^slate", "most": 256, "hang": true},
+  {"name": "shade-lamp-bulb", "cross": true, "pack": "things", "file": "shade_bulb.glb", "triangles": [200], "sharp": "^fish|^dial|^slate", "most": 256, "hang": true, "glow": "_glow$"},
+  {"name": "lamp-cable", "pack": "things", "file": "lamp_cable.glb", "triangles": [40], "sharp": "^fish|^dial|^slate", "most": 256, "hang": true},
+  {"name": "mooring-post", "cross": true, "pack": "things", "file": "mooring_post.glb", "triangles": [700], "sharp": "^fish|^dial|^slate", "most": 256},
+  {"name": "dried-fish-bar", "pack": "things", "file": "dried_fish_bar.glb", "triangles": [900], "sharp": "^fish|^dial|^slate", "most": 256, "hang": true},
+  {"name": "market-scale", "cross": true, "pack": "things", "file": "market_scale.glb", "triangles": [700], "sharp": "^fish|^dial|^slate", "most": 256, "hang": true},
+  {"name": "price-board", "pack": "things", "file": "price_board.glb", "triangles": [200], "sharp": "^fish|^dial|^slate", "most": 256, "hang": true},
+  {"name": "squid-bundle", "cross": true, "pack": "things", "file": "squid_bundle.glb", "triangles": [700], "sharp": "^fish|^dial|^slate", "most": 256, "hang": true}
 ] }
