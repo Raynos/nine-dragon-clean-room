@@ -1,0 +1,368 @@
+{
+ "about": "Today's game against the nine approved pictures, 22 December 2026. The middle of three fresh judges, out of 20, and the shares of each frame. The judges saw the same views with the small map still on them.",
+ "percent": 15,
+ "score": {
+  "17": 2,
+  "18": 3,
+  "01": 6,
+  "02": 2,
+  "02b": 2,
+  "03": 3,
+  "04": 5,
+  "05": 2,
+  "06": 2
+ },
+ "judges": [
+  {
+   "gave_the_rejected_city": 0.8,
+   "marks": {
+    "17": [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "18": [
+     1,
+     2,
+     0,
+     0,
+     0
+    ],
+    "01": [
+     2,
+     1,
+     0,
+     2,
+     1
+    ],
+    "02": [
+     2,
+     0,
+     0,
+     1,
+     0
+    ],
+    "02b": [
+     1,
+     0,
+     1,
+     0,
+     1
+    ],
+    "03": [
+     0,
+     2,
+     0,
+     0,
+     1
+    ],
+    "04": [
+     1,
+     0,
+     1,
+     1,
+     1
+    ],
+    "05": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "06": [
+     0,
+     1,
+     0,
+     1,
+     0
+    ]
+   },
+   "worst": {
+    "01": "Shallow concrete terraces and bright daylight erase the sense of a bottomless neon canyon.",
+    "02": "Bright red machinery and warm overhead lamps dominate the dry, enclosed space.",
+    "02b": "Oversized toy-like merchandise and fabric canopies replace the towering neon street.",
+    "03": "Repetitive facade textures fill the entire view without atmospheric separation or a rooftop foreground.",
+    "04": "Straight industrial walkways and an oversized lantern replace the immense circular atrium.",
+    "05": "Dense grey fog exposes a rectangular city block hanging over an empty void.",
+    "06": "A sheer repetitive window grid fades gradually into darkness without a distinct blackout boundary.",
+    "17": "A downward view into rectangular apartment blocks loses the distinctive towers and mountain silhouettes.",
+    "18": "The elevated train crosses a shallow concrete precinct with no river or distant gorge."
+   }
+  },
+  {
+   "gave_the_rejected_city": 0.7,
+   "marks": {
+    "17": [
+     0,
+     0,
+     1,
+     1,
+     0
+    ],
+    "18": [
+     1,
+     2,
+     0,
+     0,
+     0
+    ],
+    "01": [
+     2,
+     1,
+     0,
+     2,
+     1
+    ],
+    "02": [
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "02b": [
+     0,
+     0,
+     1,
+     0,
+     1
+    ],
+    "03": [
+     1,
+     2,
+     0,
+     0,
+     1
+    ],
+    "04": [
+     1,
+     0,
+     2,
+     1,
+     1
+    ],
+    "05": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "06": [
+     0,
+     1,
+     0,
+     1,
+     0
+    ]
+   },
+   "worst": {
+    "01": "Bright empty walkways and shallow concrete platforms replace the rain-soaked neon abyss.",
+    "02": "Bright red machinery dominates a dry, warmly illuminated industrial courtyard.",
+    "02b": "Cartoon merchandise and oversized fabric canopies replace the towering neon street.",
+    "03": "Repetitive apartment textures surround a narrow shaft with no train or rooftop life.",
+    "04": "Straight platforms and an enormous foreground lantern destroy the sense of circular depth.",
+    "05": "Uniform fog obscures a rectangular mass of towers above a visibly cut-off base.",
+    "06": "An enormous repetitive window grid fades gradually into darkness without a defined skyline.",
+    "17": "Repeated rectangular towers fill the view without distinctive hollow towers, rock peaks or bridges.",
+    "18": "A shallow transit plaza replaces the immense river gorge and layered bridge silhouettes."
+   }
+  },
+  {
+   "gave_the_rejected_city": 0.3,
+   "marks": {
+    "17": [
+     0,
+     0,
+     1,
+     1,
+     0
+    ],
+    "18": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "01": [
+     2,
+     1,
+     0,
+     2,
+     1
+    ],
+    "02": [
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "02b": [
+     0,
+     0,
+     1,
+     0,
+     1
+    ],
+    "03": [
+     0,
+     1,
+     0,
+     0,
+     1
+    ],
+    "04": [
+     1,
+     0,
+     2,
+     1,
+     1
+    ],
+    "05": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "06": [
+     0,
+     1,
+     0,
+     1,
+     0
+    ]
+   },
+   "worst": {
+    "01": "Bright, clean market ramp lacks the rain-soaked darkness and immense vertical drop.",
+    "02": "Bright red machinery dominates the view where distant bridges and blue darkness belong.",
+    "02b": "Cartoon merchandise and fabric canopies replace the towering neon street canyon.",
+    "03": "Repetitive facade textures fill a narrow shaft with no convincing rooftop foreground.",
+    "04": "Straight industrial walkways and an oversized lantern eliminate the monumental circular hollow.",
+    "05": "A foggy rectangular city block floats above a featureless black void.",
+    "06": "An endless window grid fades gradually into darkness without a distinct illuminated skyline.",
+    "17": "A downward view of repetitive rectangular towers loses the rocky peaks and circular landmarks.",
+    "18": "A simple elevated railway crosses a shallow plaza without the layered bridges or gorge."
+   }
+  }
+ ],
+ "frames": [
+  {
+   "id": "01",
+   "hour": "night",
+   "mean": 0.375,
+   "dark": 0.094,
+   "strong": 0.012,
+   "inBand": false
+  },
+  {
+   "id": "02",
+   "hour": "deep",
+   "mean": 0.275,
+   "dark": 0.225,
+   "strong": 0.081,
+   "inBand": true
+  },
+  {
+   "id": "02b",
+   "hour": "deep",
+   "mean": 0.378,
+   "dark": 0.116,
+   "strong": 0.245,
+   "inBand": false
+  },
+  {
+   "id": "03",
+   "hour": "dusk",
+   "mean": 0.391,
+   "dark": 0.137,
+   "strong": 0.007,
+   "inBand": false
+  },
+  {
+   "id": "04",
+   "hour": "deep",
+   "mean": 0.371,
+   "dark": 0.082,
+   "strong": 0.036,
+   "inBand": false
+  },
+  {
+   "id": "05",
+   "hour": "dusk",
+   "mean": 0.399,
+   "dark": 0.159,
+   "strong": 0,
+   "inBand": false
+  },
+  {
+   "id": "06",
+   "hour": "dusk",
+   "mean": 0.392,
+   "dark": 0.083,
+   "strong": 0.0,
+   "inBand": false
+  },
+  {
+   "id": "17",
+   "hour": "night",
+   "mean": 0.378,
+   "dark": 0.013,
+   "strong": 0,
+   "inBand": false
+  },
+  {
+   "id": "18",
+   "hour": "dusk",
+   "mean": 0.375,
+   "dark": 0.093,
+   "strong": 0.012,
+   "inBand": false
+  },
+  {
+   "id": "random-7-1",
+   "hour": "night",
+   "mean": 0.359,
+   "dark": 0.086,
+   "strong": 0.027,
+   "inBand": false
+  },
+  {
+   "id": "random-7-2",
+   "hour": "night",
+   "mean": 0.264,
+   "dark": 0.278,
+   "strong": 0.012,
+   "inBand": true
+  },
+  {
+   "id": "random-7-3",
+   "hour": "night",
+   "mean": 0.337,
+   "dark": 0.075,
+   "strong": 0.222,
+   "inBand": false
+  },
+  {
+   "id": "random-7-4",
+   "hour": "night",
+   "mean": 0.275,
+   "dark": 0.273,
+   "strong": 0.024,
+   "inBand": true
+  },
+  {
+   "id": "random-7-5",
+   "hour": "night",
+   "mean": 0.272,
+   "dark": 0.183,
+   "strong": 0.069,
+   "inBand": false
+  }
+ ]
+}
