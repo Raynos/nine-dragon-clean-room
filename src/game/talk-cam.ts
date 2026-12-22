@@ -11,6 +11,10 @@ import { M } from '../metrics';
 /** off the line to them, to either side (rad); the first is the one it likes best */
 const OFF = [0.5, 0.7, 0.35, 0.95, 1.25, 1.6] as const;
 const PITCH = [-0.1, -0.24, 0.04] as const;
+/** and where none of that has them both in the picture: from higher up, over his hat, with [how far off the line] (rad) */
+const OVER = [-0.4, -0.55, -0.72] as const, OVER_OFF = [0, 0.2, 0.45, 0.8, 1.25] as const, OVER_BOOM = [0.72, 1, 0.45] as const;
+/** what it is worth to have the hero in it as well as the whole face */
+const BOTH = 0.7;
 /** how much of the boom: a step nearer than on foot, for it is a face that is looked at */
 const BOOM = [0.72, 1, 0.5] as const;
 /** so little of it that the lens is in the hero's collar, and they are not drawn */
@@ -26,7 +30,7 @@ const EVERY = 0.3, HOLD = 0.2;
 /** and it turns no faster than this (rad/s), and takes a moment to begin (rad/s, a second) */
 const TURN = 5, START = 12;
 
-export interface Shot { yaw: number; pitch: number; boom: number; /** the share of the face that shows, and what it is worth all in all */ face: number; score: number }
+export interface Shot { yaw: number; pitch: number; boom: number; /** the share of the face that shows, and what it is worth all in all */ face: number; score: number; /** the hero is in the picture too */ both: boolean }
 /** the height of somebody's mouth, for how tall they are (m) */
 export const mouthOf = (tall = 1.66): number => tall * 0.91;
 
@@ -39,6 +43,7 @@ export class TalkCam {
   /** rad/s it turns */
   private rate = 0;
   private readonly eye: Vec = { x: 0, y: 0, z: 0 };
+  private asked: number[] = [Infinity, 0, 0, 0];
   constructor(private readonly cam: SpringCamera, private readonly phys: Physics) {}
 
   /** before cam.update(), after the fight's framing. `id`: who speaks; null: nobody does */
@@ -62,20 +67,24 @@ export class TalkCam {
   plan(at: Vec, feet: Vec, aspect: number, tall?: number, has: Shot | null = null): Shot {
     const to = Math.atan2(feet.x - at.x, feet.z - at.z), mouth = { x: at.x, y: at.y + mouthOf(tall), z: at.z };
     const look = (yaw: number, pitch: number, boom: number, cost: number): Shot => {
-      const { face, all } = this.shows(mouth, feet, aspect, yaw, pitch, boom);
-      return { yaw, pitch, boom, face, score: all - cost };
+      const { face, all, both } = this.shows(mouth, feet, aspect, yaw, pitch, boom);
+      return { yaw, pitch, boom, face, both, score: all + (both && face >= 1 ? BOTH : 0) - cost };
     };
     const now = has && look(has.yaw, has.pitch, has.boom, 0);
-    if (now && now.face >= 1) return now;
+    // (where it is not to be had with both of them, it is not asked again until one of them has moved)
+    const moved = Math.hypot(feet.x - this.asked[0], feet.z - this.asked[1], at.x - this.asked[2], at.z - this.asked[3]) > 0.05;
+    if (now && now.face >= 1 && (now.both || !moved)) return now;
+    this.asked = [feet.x, feet.z, at.x, at.z];
     let best: Shot | null = now && { ...now, score: now.score + HOLD };
     const take = (s: Shot): void => { if (!best || s.score > best.score) best = s; };
     for (const [b, boom] of BOOM.entries()) for (const [p, pitch] of PITCH.entries()) for (const [o, off] of OFF.entries()) for (const s of [1, -1]) take(look(to + off * s, pitch, boom, b * 0.12 + p * 0.03 + o * 0.05 + (s < 0 ? 0.02 : 0) + 0.04 * Math.abs(angDiff(this.cam.yaw, to + off * s))));
+    if (!(best!.face >= 1 && best!.both)) for (const [b, boom] of OVER_BOOM.entries()) for (const [p, pitch] of OVER.entries()) for (const [o, off] of OVER_OFF.entries()) for (const s of off ? [1, -1] : [1]) take(look(to + off * s, pitch, boom, 0.15 + b * 0.1 + p * 0.06 + o * 0.04 + 0.04 * Math.abs(angDiff(this.cam.yaw, to + off * s))));
     // out of their own eyes: aimed a little under the mouth, and across what the lens stands to the right of them (M.shoulderWide)
     if (best!.face < 1) { const far = Math.hypot(at.x - feet.x, at.z - feet.z); for (const lower of [0, 0.3]) for (const o of aspect < 1 ? [0] : [0, 0.25, 0.5, 0.8, 1.1]) take(look(to + o, clamp(Math.atan2(mouth.y - 0.25 * Math.min(1, far / 1.5) - feet.y - M.bodyRadius - 2 * M.bodyHalfHeight, far) - lower, -1.1, 0.3), EYES, 0.35 + o * 0.05 + lower * 0.1)); }
     return best!;
   }
 
-  private shows(mouth: Vec, feet: Vec, aspect: number, yaw: number, pitch: number, boom: number): { face: number; all: number } {
+  private shows(mouth: Vec, feet: Vec, aspect: number, yaw: number, pitch: number, boom: number): { face: number; all: number; both: boolean } {
     const { cam, eye: e } = this, was = cam.shot.boom, tall = aspect < 1;
     cam.shot.boom = boom; cam.probe(feet, aspect, yaw, pitch, e); cam.shot.boom = was;
     const sy = Math.sin(yaw), cy = Math.cos(yaw), sp = Math.sin(pitch), cp = Math.cos(pitch), tv = Math.tan((cam.fov * Math.PI) / 360), dx = mouth.x - e.x, dz = mouth.z - e.z, l = Math.hypot(dx, dz) || 1;
@@ -86,7 +95,12 @@ export class TalkCam {
       return !(shown && this.behind(feet, x, y, z)) && this.open(x, y, z);
     }).length / points.length;
     const face = share(FACE, tall ? LOW.tall : LOW.wide);
-    return { face, all: 2 * face + (face >= 1 ? 1 : 0) + (face ? 0.4 * share(CHEST, -1) : 0) };
+    // (his head, or his chest)
+    const both = shown && [1.6, 1.15].some((up) => {
+      const x = feet.x - e.x, y = feet.y + up - e.y, z = feet.z - e.z, ahead = -sy * cp * x + sp * y - cy * cp * z;
+      return ahead > 0.3 && Math.abs(cy * x - sy * z) < ahead * tv * aspect * 0.95 && Math.abs(sy * sp * x + cp * y + cy * sp * z) < ahead * tv * 0.95 && this.open(x, y, z);
+    });
+    return { face, both, all: 2 * face + (face >= 1 ? 1 : 0) + (face ? 0.4 * share(CHEST, -1) : 0) };
   }
   /** nothing that stands there is between */
   private open(x: number, y: number, z: number): boolean { const { eye: e } = this, d = Math.hypot(x, y, z); return !this.phys.cast(e.x, e.y, e.z, x / d, y / d, z / d, d - 0.12, G_WORLD | G_PLATFORM | G_VEIL); }

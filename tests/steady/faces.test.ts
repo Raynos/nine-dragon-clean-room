@@ -8,7 +8,7 @@ import { G_PLATFORM, G_VEIL, G_WORLD, type Physics } from '../../src/core/physic
 import { TalkCam } from '../../src/game/talk-cam';
 import { M } from '../../src/metrics';
 import { box, rig } from '../bot';
-import { inSolid } from '../combat/seen';
+import { heroIn, inSolid } from '../combat/seen';
 import { TIGHT } from './runs';
 
 const SIZES = [['402x874', 402 / 874], ['874x402', 874 / 402], ['1440x900', 1440 / 900]] as const;
@@ -35,8 +35,8 @@ function faceSeen(cam: SpringCamera, phys: Physics, aspect: number, hero: Vec, a
 }
 
 /** every talk there may be in these places: how many of them show the face, and what is wrong with the others */
-async function talks(over: boolean): Promise<{ n: number; solid: number; bad: string[] }> {
-  const bad: string[] = []; let n = 0, solid = 0;
+async function talks(over: boolean): Promise<{ n: number; solid: number; bad: string[]; both: Record<string, number[]> }> {
+  const bad: string[] = [], both: Record<string, number[]> = {}; let n = 0, solid = 0;
   for (const [place, d] of Object.entries(TIGHT)) {
     const { phys } = await rig(d.walls.map(([x, y, z, hx, hy, hz]) => box(x, y, z, hx, hy, hz)));
     for (const [x, z] of d.them) {
@@ -52,17 +52,21 @@ async function talks(over: boolean): Promise<{ n: number; solid: number; bad: st
         for (let i = 0; i < 45; i++) { cam.shot.boom = 1; if (over) talk.update(1 / 30, 'they', at, h, aspect, tall); cam.update(1 / 30, h, aspect); }
         const f = faceSeen(cam, phys, aspect, h, at, tall);
         n++; if (inSolid(cam, phys)) solid++;
+        const b = both[`${place}, ${aspect < 1 ? 'tall' : 'wide'}`] ??= [0, 0]; b[1]++; if (heroIn(cam, phys, aspect, h) > 0) b[0]++;
         if (f.share < 0.99) bad.push(`${size}, ${place}, ${tall} m tall, from ${(h.x - x).toFixed(1)}, ${(h.z - z).toFixed(1)}: ${f.share.toFixed(2)} ${f.why}`);
       }
     }
   }
-  return { n, solid, bad };
+  return { n, solid, bad, both };
 }
 
 it('every face that speaks is clear of the hero, the walls and the words', async () => {
-  const { n, solid, bad } = await talks(true);
-  if (process.env.SAY) console.log(`SAY ${n} talks, ${bad.length} wrong, ${solid} in a wall\n${bad.join('\n')}`);
+  const { n, solid, bad, both } = await talks(true);
+  if (process.env.SAY) console.log(`SAY ${n} talks, ${bad.length} wrong, ${solid} in a wall\n${bad.join('\n')}\n${Object.entries(both).map(([k, [a, b]]) => `BOTH ${k}: ${a} of ${b}`).join('\n')}`);
   expect(n).toBeGreaterThan(500); expect(solid).toBe(0); expect(bad).toEqual([]);
+  // (and the hero is in the picture too, where there is room for it: 92 in 100, 70 before 22 December. Not in a lift or a room 2.4 m square on a phone held upright)
+  const shown = Object.values(both).reduce((a, b) => a + b[0], 0), narrow = Object.entries(both).filter(([k]) => k.startsWith('a passage 1.2 m')).flatMap(([, [a, b]]) => [a / b]);
+  expect(shown / n).toBeGreaterThan(0.88); expect(Math.min(1, ...narrow)).toBeGreaterThan(0.75);
 }, 120_000);
 it('and the test sees what is wrong: left to the camera he plays with, his own back is before most of them', async () => {
   const { n, bad } = await talks(false);
