@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T07:04:15.233069+00:00",
+  "updated": "2026-12-22T07:12:07.752342+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -6234,10 +6234,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-visor-crew-facilities",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-iceline-visor-wash-basin-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-visor-crew-facilities"
+      ]
     },
     {
       "id": "visor-barracks.folded-blanket",
@@ -6384,10 +6387,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-equinox-balance",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cypress-meridian-plinth-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-equinox-balance"
+      ]
     },
     {
       "id": "the-balance.observation-deck",
@@ -16598,10 +16604,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rain-works-weather",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-west-market-indigo-traverse-six",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rain-works-weather"
+      ]
     },
     {
       "id": "rain-works-weather.corrugated-roof-with-open-gutter",
@@ -16652,10 +16661,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rain-works-weather",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-works-weather-reedwake-bamboo-cane-roof-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rain-works-weather"
+      ]
     },
     {
       "id": "rain-works-weather.accordion-shutters",
@@ -17689,10 +17701,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/record-shop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sleevenote-vinyl-browse-crates-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/record-shop"
+      ]
     },
     {
       "id": "record-shop.turntable-display",
@@ -20430,10 +20445,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/throats-foot-transit",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-throats-foot-jade-transfer-concrete-bench-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/throats-foot-transit"
+      ]
     },
     {
       "id": "throats-foot-transit.open-ribbed-bin",
@@ -20679,10 +20697,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/spire-observatory",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-copper-gale-summit-viewer-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/spire-observatory"
+      ]
     },
     {
       "id": "spire-observatory.armillary-ring-sculpture",
@@ -28515,10 +28536,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-court-mosaic",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dragon-gate-old-tide-coin-threshold-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-court-mosaic"
+      ]
     },
     {
       "id": "ultra-tide-court-mosaic.three-koi-frieze",
@@ -29897,6 +29921,154 @@
     }
   ],
   "packs": [
+    {
+      "name": "Indigo Traverse Six • West Market Striped Awning",
+      "desc": "Remasters the exact pedestrian storefront awning with ten linen panels on a continuous solid textile roof, bound valance and Chinese/English sewn badge, hand-basted repair, and paired genuine fold-arm geometry. Retains historical mount and local envelope; actual West Market storefront context and same-camera donor.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-west-market-indigo-traverse-six",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-west-market-indigo-traverse-six-1.webp",
+      "morePreviews": [
+        "previews/ultra-west-market-indigo-traverse-six-2.webp",
+        "previews/ultra-west-market-indigo-traverse-six-3.webp",
+        "previews/ultra-west-market-indigo-traverse-six-4.webp",
+        "previews/ultra-west-market-indigo-traverse-six-5.webp",
+        "previews/ultra-west-market-indigo-traverse-six-6.webp"
+      ]
+    },
+    {
+      "name": "Sleevenote • Vinyl Browse Crates",
+      "desc": "Two timber record bins with slatted joinery, open mortised grips, brass stock plaques and eight wholly original, individually tilted record jacket designs. Matched archive origin and fit across all three levels of detail.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sleevenote-vinyl-browse-crates-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sleevenote-vinyl-browse-crates-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sleevenote-vinyl-browse-crates-v2-2.webp",
+        "previews/ultra-sleevenote-vinyl-browse-crates-v2-3.webp",
+        "previews/ultra-sleevenote-vinyl-browse-crates-v2-4.webp",
+        "previews/ultra-sleevenote-vinyl-browse-crates-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Throat’s Foot • Jade Transfer 04 concrete-timber bench",
+      "desc": "Original-fit Throat’s Foot civic bench with rounded textured concrete legs, separately curved timber seat decking and backrest rails with real gaps, solid fasteners and enamel plate. Exact original kit mesh compared in three identical WebGL views: full, slat close and underpass context. Independently reimported static LODs; fixture backdrop does not ship and no gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-throats-foot-jade-transfer-concrete-bench-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-throats-foot-jade-transfer-concrete-bench-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-throats-foot-jade-transfer-concrete-bench-v2-2.webp",
+        "previews/ultra-throats-foot-jade-transfer-concrete-bench-v2-3.webp",
+        "previews/ultra-throats-foot-jade-transfer-concrete-bench-v2-4.webp",
+        "previews/ultra-throats-foot-jade-transfer-concrete-bench-v2-5.webp",
+        "previews/ultra-throats-foot-jade-transfer-concrete-bench-v2-6.webp",
+        "previews/ultra-throats-foot-jade-transfer-concrete-bench-v2-7.webp",
+        "previews/ultra-throats-foot-jade-transfer-concrete-bench-v2-8.webp",
+        "previews/ultra-throats-foot-jade-transfer-concrete-bench-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Iceline | Visor Locker-room Basin",
+      "desc": "Cold cobalt porcelain wash fixture with real negative drain openings, hand-decorated bands and glazed splash, supported nickel and bronze fixtures, fitted pedestal, and soap rest.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-iceline-visor-wash-basin-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-iceline-visor-wash-basin-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-iceline-visor-wash-basin-v2-2.webp",
+        "previews/ultra-iceline-visor-wash-basin-v2-3.webp",
+        "previews/ultra-iceline-visor-wash-basin-v2-4.webp",
+        "previews/ultra-iceline-visor-wash-basin-v2-5.webp",
+        "previews/ultra-iceline-visor-wash-basin-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Reedwake • Rain Works bamboo and reed roof",
+      "desc": "Rain Works canopy with individual bamboo reeds, weathered lashings, fitted fabric underlay and genuinely open gutter. Three original-fit LODs. Old corrugated neighbor remains context only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-works-weather-reedwake-bamboo-cane-roof-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-rain-works-weather-reedwake-bamboo-cane-roof-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rain-works-weather-reedwake-bamboo-cane-roof-v2-2.webp",
+        "previews/ultra-rain-works-weather-reedwake-bamboo-cane-roof-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Cypress Meridian Plinth · The Balance",
+      "desc": "Rebuilt the civic monument base in fitted andesite, glazed celadon and cast bronze. Physical cypress inscription, recessed enamel plaque, reverse handles and the four exact old bearing pads. Includes three GLB LODs, fully editable geometry and genuine Three.js matched old/new views plus a high-city proof courtyard. Art only; no game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cypress-meridian-plinth-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cypress-meridian-plinth-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cypress-meridian-plinth-v2-2.webp",
+        "previews/ultra-cypress-meridian-plinth-v2-3.webp",
+        "previews/ultra-cypress-meridian-plinth-v2-4.webp",
+        "previews/ultra-cypress-meridian-plinth-v2-5.webp",
+        "previews/ultra-cypress-meridian-plinth-v2-6.webp",
+        "previews/ultra-cypress-meridian-plinth-v2-7.webp",
+        "previews/ultra-cypress-meridian-plinth-v2-8.webp",
+        "previews/ultra-cypress-meridian-plinth-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Dragon Gate Square • Old Tide 08 coin-run entrance sill",
+      "desc": "Original-fit civic threshold with eight recessed porcelain coins, separate fitted brass, alternating celadon tesserae and an actual swept basalt bullnose. Exact archived Coin Run model compared in three shared real WebGL setups: full, close and staged doorway. Three independently reimported LODs; static standalone with no gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dragon-gate-old-tide-coin-threshold-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-dragon-gate-old-tide-coin-threshold-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-dragon-gate-old-tide-coin-threshold-v2-2.webp",
+        "previews/ultra-dragon-gate-old-tide-coin-threshold-v2-3.webp",
+        "previews/ultra-dragon-gate-old-tide-coin-threshold-v2-4.webp",
+        "previews/ultra-dragon-gate-old-tide-coin-threshold-v2-5.webp",
+        "previews/ultra-dragon-gate-old-tide-coin-threshold-v2-6.webp",
+        "previews/ultra-dragon-gate-old-tide-coin-threshold-v2-7.webp",
+        "previews/ultra-dragon-gate-old-tide-coin-threshold-v2-8.webp",
+        "previews/ultra-dragon-gate-old-tide-coin-threshold-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Copper Gale • Summit Viewing Sculpture",
+      "desc": "A fixed summit visitor sculpture with weathered brass, turned collars, decorative blue enamel, fluted bronze and a faceted granite foot. Three static tiers keep the original summit datum and footprint.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-copper-gale-summit-viewer-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-copper-gale-summit-viewer-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-copper-gale-summit-viewer-v2-2.webp",
+        "previews/ultra-copper-gale-summit-viewer-v2-3.webp",
+        "previews/ultra-copper-gale-summit-viewer-v2-4.webp",
+        "previews/ultra-copper-gale-summit-viewer-v2-5.webp"
+      ]
+    },
     {
       "name": "Daybreak Series | Throat’s Foot Advertisement Bank",
       "desc": "Freestanding commuter advertising pair with newly illustrated Kowloon Morning and City Tea House lithographic prints. Real covers, rounded enamel cabinets, bronze trim and fitted footings.",
