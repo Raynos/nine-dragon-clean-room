@@ -4,10 +4,11 @@
     python shake.py file=FILE.json [...]   a group that lifted.py saved
     python shake.py check                  the cases it must get right
     python shake.py table FILE.json [...]  the table of what OUT=FILE.json has kept, hardest place first
-CITYWIND=FILE: with the wind each piece gets in the whole city (collapse-fast/citywind.py makes the file; it must be of the same city). CORE=FOLDER: another core.py. FAST=1: fastcore.py, quicker; the line says so, and only core.py itself decides. RUNS=5, BY=.001.
+CITYWIND=FILE: with the wind each piece gets in the whole city (collapse-fast/citywind.py makes the file; it must be of the same city). CORE=FOLDER: another core.py. FAST=1: fastcore.py, quicker; the line says so, and only core.py itself decides. RUNS=5, BY=.001. RUNS=0: one full storm as drawn and no shaking, enough for a part; the five are for the Red Door and its neighbours (owner, 22 December).
 
 WHAT. One run as drawn, then five with the weight of every piece changed by about a thousandth, each piece by itself (normal spread: two in three by less, one in twenty by more than two), as the tester's maker does it, from fixed seeds 1 to 5: the same command gives the same five. Wind, crowd and strength stay. A run stands if nothing falls, the tester gives a verdict, calls the run repeatable, and no foot is left below the rock (lifted.py, KEEPS).
     stands 5 of 5    as drawn and in all five. "But close" beside it: its hardest place is over 90% of its limit
+    stands, once     as drawn, not shaken (RUNS=0): says nothing about a knife's edge
     NOT ALONE        it does not stand as drawn, and pieces it rests on are not in the group: no test of an edge, take them in. It is not kept for the table
                      A group can also fall for want of what rests ON it and braces it, as two railway legs did without their cross streets: the line names what was left out
     OPEN             anything else, with what went wrong. After the first run that doesn't stand a group of more than 60 s a run is not tried further
@@ -40,7 +41,7 @@ def shake(fresh, runs=RUNS, by=BY, patience=60.):
         t = time.time(); rows.append(once(fresh(), k, by)); rows[-1]['s'] = round(time.time()-t, 1)
         if not rows[-1]['stands'] and (k == 0 or rows[-1]['s'] > patience): break
     n = sum(q['stands'] for q in rows[1:]); ok = rows[0]['stands'] and n == runs
-    return dict(say=f'stands {runs} of {runs}' if ok else 'OPEN', stood=n, tried=len(rows)-1, asked=runs, hardest=rows[0]['hardest'], of=rows[0]['of'], runs=rows)
+    return dict(say=(f'stands {runs} of {runs}' if runs else 'stands, once') if ok else 'OPEN', stood=n, tried=len(rows)-1, asked=runs, hardest=rows[0]['hardest'], of=rows[0]['of'], runs=rows)
 
 
 def why(q):
@@ -86,8 +87,10 @@ def check():
     def case(pieces): return lambda: lifted.core.City(dict(name='case', base=t.BASE, wind=1., edge=80, pieces=json.loads(json.dumps(pieces)), joints=[]), log=lambda *a: None)
     good = case([t.flat()]+t.tower(12.)); q = shake(good); ask('a heavy tower stands every time', q['say'], 'stands 5 of 5', f"hardest {q['hardest']:.0f}%")
     c = good(); w = c.dead.copy(); once(c, 1); a = c.dead/w-1; body = ~c.isground; ask('its weights were really moved, each piece by its own share, by about a thousandth', (bool(3e-4 < np.std(a[np.unique(c.pc, return_index=True)[1]]) < 2e-3), len(np.unique(a[body].round(12))) > 1), (True, True)); once(c, 0); ask('   and are back as drawn afterwards', bool(np.array_equal(c.dead, w)), True)
+    one = shake(good, runs=0); ask('one pass alone says so, and counts no shaking', (one['say'], one['tried'], len(one['runs'])), ('stands, once', 0, 1))
     ask('the same seeds give the same runs', [x['fell'] for x in shake(good)['runs']], [x['fell'] for x in q['runs']])
-    P = row(t, 7); q = shake(case(P), runs=25); ask('row 7, the knife\'s edge of 22 December, never passes', q['say'], 'OPEN', why(q)); seen = [once(case(P)(), k)['stands'] for k in range(1, 26)]; print('      shaken on its own, 25 times, it stands', sum(seen), 'times')
+    P = row(t, 7); q = shake(case(P), runs=25); one = shake(case(P), runs=0); ask('one pass of row 7 says no more than its run as drawn', one['say'], 'stands, once' if q['runs'][0]['stands'] else 'OPEN')
+    ask('row 7, the knife\'s edge of 22 December, never passes', q['say'], 'OPEN', why(q)); seen = [once(case(P)(), k)['stands'] for k in range(1, 26)]; print('      shaken on its own, 25 times, it stands', sum(seen), 'times')
     s = iter([True, True, False, True, True, True]); keep = globals()['once']
     try: globals()['once'] = lambda c, k, by: dict(seed=k, stands=next(s), say='FELL', fell=3, of=9, verdict=True, repeatable=True, hardest=50., where=''); q = shake(lambda: None)
     finally: globals()['once'] = keep
