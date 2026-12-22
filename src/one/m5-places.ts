@@ -15,7 +15,7 @@ import type { Piece } from '../look/towers/clothe';
 import { Set4 } from './m4/build';
 import { P, type Paint } from './m4/paints';
 import city from './m5-city.json';
-import { furnished, IN_THE_HALL, ON_THE_ROOF, stand, UNDER_THE_GLIDE } from './m5-props';
+import { furnished, IN_THE_HALL, ON_THE_ROOF, ON_THE_STAIRS, stand, UNDER_THE_GLIDE } from './m5-props';
 import { SCALE, signs, type Hung } from './m5-signs';
 import { dressed, fronts, fromTheWindow, house } from './m5-towers';
 import { HALL } from './m5-wu';
@@ -216,7 +216,15 @@ export const theatreRoof: BuildPlace = async () => {
   s.box(-W - 0.3, -W, deep - 1, 2.8, mouth, 38, P.pink); s.box(W, W + 0.3, deep - 1, 2.8, L1, 38, P.teal); s.box(W, W + 0.3, deep - 1, 2.8, mouth, L2, P.teal); s.box(-W, W, deep, 2.8, 38, 38.3, P.plaster); s.box(W + 0.3, W + 2.2, deep - 1, 2.8, L1, L1 + 0.3, P.teal); s.box(W + 0.3, W + 2.2, deep - 1, 2.8, L2 - 0.3, L2, P.teal); s.box(W + 1.9, W + 2.2, deep - 1, 2.8, L2, L1, P.plaster);
   s.box(-W - 0.3, W + 2.2, 2.8, 3, mouth, 38.3, P.cast); s.lamp([0, deep + 3.4, 31], WARM, 10, 9); s.lamp([1.1, deep / 2 + 2.6, (L1 + L2) / 2], WARM, 10, 9); s.lamp([0, 2.5, (L3 + mouth) / 2], WARM, 8, 8);
   // the wardrobe: half in her room, half in the corridor
-  const wz = (L1 + L2) / 2; s.box(W - 0.55, W + 0.75, deep / 2, deep / 2 + 2.05, wz - 0.95, wz + 0.05, P.wood, { bevel: 0.03 }); shape.box([W - 0.57, deep / 2 + 0.1, wz - 0.46], [W - 0.55, deep / 2 + 1.95, wz - 0.44], P.black);
+  const wz = (L1 + L2) / 2; s.box(W - 0.55, W + 0.75, deep / 2, deep / 2 + 2.05, wz - 0.95, wz + 0.05, P.wood, { unseen: true }); s.box(W + 1.2, W + 1.9, deep / 2, deep / 2 + 1.1, wz + 0.45, wz + 1.95, P.wood, { unseen: true }); s.box(W + 1.2, W + 1.9, deep / 2, deep / 2 + 0.8, L2, wz - 1.25, P.wood, { unseen: true });
+  // the lower part of the walls in oil paint, a stripe over it, a rail to hold, and everybody's wires
+  const DADO: Paint = { scan: 'plaster-teal', tint: [0.34, 0.5, 0.44], wet: 0.3, grime: 0.6 }, STRIPE = flat(0.32, 0.06, 0.04), way: readonly (readonly [number, number])[] = [[38, deep], [A, deep], [L1, deep / 2], [L2, deep / 2], [L3, 0], [mouth, 0]];
+  for (const side of [-1, 1]) for (let i = 0; i + 1 < way.length; i++) {
+    if (side > 0 && i === 2) continue; const [z0, y0] = way[i], [z1, y1] = way[i + 1], x = side * (W - 0.002), a: V3 = [x, y0, z0], b: V3 = [x, y1, z1], c: V3 = [x, y1 + 1.15, z1], d: V3 = [x, y0 + 1.15, z0];
+    if (side < 0) shape.quad(a, b, c, d, DADO); else shape.quad(b, a, d, c, DADO); shape.tube([[x, y0 + 1.16, z0], [x, y1 + 1.16, z1]], 0.014, STRIPE, 6);
+    const w = side * (W - 0.03); for (let k = 0; k < 3; k++) shape.tube([[w, y0 + 2.42 + k * 0.05, z0], [w, (y0 + y1) / 2 + 2.39 + k * 0.05, (z0 + z1) / 2], [w, y1 + 2.42 + k * 0.05, z1]], 0.011 + 0.004 * (k % 2), flat(0.02, 0.02, 0.022), 6);
+    if (y0 !== y1) { const h = side * (W - 0.08); shape.tube([[h, y0 + 0.94, z0], [h, y1 + 0.94, z1]], 0.024, P.iron, 10, true); for (const e of [0.08, 0.5, 0.92]) { const y = y0 + (y1 - y0) * e, z = z0 + (z1 - z0) * e; shape.tube([[side * W, y + 0.86, z], [h, y + 0.93, z]], 0.012, P.iron, 6); } }
+  }
   // the crack, and the strips across it: all torn but the last
   const cz = (L3 + mouth) / 2; for (let i = 0; i < 9; i++) shape.box([-W, 0.5 + i * 0.22, cz - 0.3 + 0.05 * i + 0.06 * (i % 2)], [-W + 0.006, 0.74 + i * 0.22, cz - 0.28 + 0.05 * i + 0.06 * (i % 2)], P.black); for (let i = 0; i < 4; i++) { const z = cz - 0.26 + 0.1 * i, y = 0.8 + 0.42 * i; if (i === 2) shape.box([-W, y, z - 0.16], [-W + 0.01, y + 0.08, z + 0.2], PAPER); else { shape.box([-W, y, z - 0.18], [-W + 0.01, y + 0.08, z - 0.03], PAPER); shape.box([-W, y - 0.03, z + 0.05], [-W + 0.012, y + 0.05, z + 0.19], PAPER); } }
   // the roof
@@ -226,7 +234,7 @@ export const theatreRoof: BuildPlace = async () => {
   const eyes: V3[] = [[0, 1.7, 9], [0, 1.7, 3], [-6, 1.7, 0], [6, 1.7, 0], [0, 1.7, -4], [0, 1.7, -9]], built = await dressed(around(s), { line: eyes, clock: 20.9, lit: 0.75, power: 1, near: 60, reach: 170, clear: 12, seed: 'm5-roof', sky: 1.6 });
   const front = ours(TOWER_LIGHT, new THREE.DirectionalLight(0xffa35a, 1)); front.position.set(NEW_TOWER.x * 0.7, 70, NEW_TOWER.z);
   const t = tower({ ...NEW_TOWER, lit: 1 }), made = parts(s, {
-    things: [t.group, front, ...built, ...(await stand(s, ON_THE_ROOF))], lights: { clock: 20.9 }, box: { min: V(-10.6, -0.5, edge + 0.3), max: V(10.6, 2, mouth - 0.4) },
+    things: [t.group, front, ...built, ...(await stand(s, ON_THE_ROOF)), ...(await furnished(ON_THE_STAIRS(deep, deep / 2, W, wz + 0.05)))], lights: { clock: 20.9 }, box: { min: V(-10.6, -0.5, edge + 0.3), max: V(10.6, 2, mouth - 0.4) },
     marks: { start: mark(0, deep, 31.5), peng: mark(W - 0.1, deep / 2, wz + 0.75, -2.4), glue: mark(-W + 0.55, 0, cz + 0.75, -2.5), roof: mark(0, 0, 7), yun: mark(-1.1, high - 0.42, edge + 0.05), tao: mark(0.15, 0, edge + 1.15, PI + 0.27), fei: mark(1.35, 0, edge + 1.3, PI + 0.2), talk: mark(0.15, 0, edge + 1.6) },
   });
   towers.set(made.marks, t); return made;

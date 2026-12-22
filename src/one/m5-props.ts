@@ -42,14 +42,21 @@ export const UNDER_THE_GLIDE = (tops: readonly V3[]): Put[] => {
   return tops.flatMap(([x, y, z], i) => [0, 1, 2].map((k): Put => ({ name: kinds[(i * 3 + k * 5) % 8], at: [x + [-3, 2.6, 0.4][k], y, z + [1.6, -2.4, 2.8][(k + i) % 3]], turn: ((i * 7 + k * 5) % 8) * 45, size: k ? 1 : 1.4, far: true })));
 };
 /** the flat: a home that somebody lives in, along its walls and out of the way of the talk at the table */
-const AT_HOME: readonly (readonly [name: HomesName, at: V3, turn: number, size?: number])[] = [
+const AT_HOME: readonly HomePut[] = [
   ['wardrobe', [-3.68, 0, 1.5], 90, 1.15], ['house-chest', [-3.6, 0, 0.25], 90], ['alarm-clock', [-3.6, 0.61, 0.25], 70], ['cabinet', [3.64, 0, -0.7], -90], ['radio', [3.68, 1.07, -1], -80], ['fan', [3.62, 1.07, -0.35], -115],
   ['sofa', [3.55, 0, 1.55], -90, 0.92], ['front-door', [2.2, 0, 3.52], 180], ['bunk-bed', [-0.4, 0, 3.02], 90, 0.95], ['paper-lamp', [-1.75, 0.9, -3.38], 10], ['newspapers', [1.35, 0.9, -3.38], 14], ['wood-stool', [-1.5, 0, -0.2], 25], ['wood-stool', [0.25, 0, -2.25], -10], ['ceiling-airer', [-2.4, 2.26, 1.2], 90],
 ];
-export async function furnished(): Promise<THREE.Object3D[]> {
+type HomePut = readonly [name: HomesName, at: V3, turn: number, size?: number];
+/** the stairs of the house: doors in its walls, what stands beside them, and Mrs Peng's room with the wardrobe that nearly fits. `low`, `mid`: its two lower floors, `w`: half its width, `z`: the wardrobe's back */
+export const ON_THE_STAIRS = (low: number, mid: number, w: number, z: number): readonly HomePut[] => [
+  ['front-door', [-w - 0.04, low, 29.4], 90], ['front-door', [w + 0.04, low, 33.4], -90], ['front-door', [-w - 0.04, mid, 21.7], 90], ['front-door', [w + 0.04, 0, 12.7], -90],
+  ['wood-stool', [-w + 0.17, low, 30.35], 90], ['newspapers', [-w + 0.17, low + 0.46, 30.35], 80, 0.8], ['wood-stool', [w - 0.17, low, 32.4], 90], ['alarm-clock', [w - 0.17, low + 0.46, 32.4], -80], ['paper-lamp', [-w + 0.17, mid, 20.7], 0], ['wood-stool', [w - 0.17, 0, 13.7], 90],
+  ['wardrobe', [w + 0.1, mid, z - 0.34], 0, 1.24], ['cabinet', [w + 1.54, mid, z + 1.15], -90], ['radio', [w + 1.6, mid + 1.07, z + 1.45], -80], ['fan', [w + 1.55, mid + 1.07, z + 0.8], -110], ['house-chest', [w + 1.5, mid, z - 1.75], -90], ['quilt', [w + 1.5, mid + 0.61, z - 1.75], -90, 0.8],
+];
+export async function furnished(all: readonly HomePut[] = AT_HOME): Promise<THREE.Object3D[]> {
   if (typeof document === 'undefined') return [];
   try {
-    const props = await openHomes(), g = new Green(); for (const [name, at, turn, size = 1] of AT_HOME) g.at(at, turn, () => { if (size !== 1) (g as unknown as { m: THREE.Matrix4 }).m.scale(new THREE.Vector3(size, size, size)); props.put(g, name, { dirt: 0.4 }); });
+    const props = await openHomes(), g = new Green(); for (const [name, at, turn, size = 1] of all) g.at(at, turn, () => { if (size !== 1) (g as unknown as { m: THREE.Matrix4 }).m.scale(new THREE.Vector3(size, size, size)); props.put(g, name, { dirt: 0.4 }); });
     const m = props.mesh(g); m.frustumCulled = false; return [m];
-  } catch (e) { console.warn('the furniture of the flat does not come:', e); return []; }
+  } catch (e) { console.warn('the furniture of a home does not come:', e); return []; }
 }
