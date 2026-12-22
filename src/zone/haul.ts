@@ -8,7 +8,7 @@ import { SKILLS, TECHNIQUES } from '../combat/skills';
 import type { Vec } from '../core/hook';
 import { Rng } from '../core/rng';
 import type { Foe } from '../foes/foe';
-import { better, drop, slotOf, stow, wear, wornOf, type Item, type Slot } from '../game/items';
+import { better, drop, salvage, slotOf, stow, wear, wornOf, type Gear, type Item, type Slot } from '../game/items';
 import { foePay, MAX_LEVEL, toNext } from './pay';
 import type { Quest } from './quest';
 import type { Visit } from './visit';
@@ -66,6 +66,9 @@ export class Haul {
   /** out of the bag and on. False: it is not in there */
   wear(id: number): boolean { const { gear } = this.visit; if (!wear(gear, id)) return false; const item = Object.values(gear.worn).find((i) => i?.id === id)!; this.dress(); this.soon(); this.tell({ type: 'wore', item }); return true; }
 
+  /** taken apart for scrap */
+  salvage(id: number): boolean { const is = salvage(this.visit.gear, id); if (is) this.soon(); return !!is; }
+  get gear(): Gear { return this.visit.gear; }
   /** something was put on elsewhere: in the menu */
   refits(): void { this.dress(); this.soon(); }
 

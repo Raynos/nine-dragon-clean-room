@@ -24,6 +24,13 @@ export interface Task { id: string; kind: 'side' | 'contract' | 'camp' | 'event'
 /** One slot of the action bar beside what his hands can do: a thing to eat or to throw */
 export interface Item { id: string; name: string; picture: PictureId; count: number; /** 0 ready, 1 just used */ wait?: number; key?: string }
 
+/** One thing he found, as the bag shows it */
+export interface Thing {
+  id: number; name: string; quality: Quality; picture: PictureId; slot: 'blade' | 'bow' | 'coat' | 'boots' | 'module'; level: number;
+  /** what it is worth: '+4 health' */ does: string; /** where it was got, or what it is made of */ about: string;
+  /** in the bag: against what he wears there, 1 better, 0 the same, -1 worse, and in words: '3% more damage' */ better?: -1 | 0 | 1; than?: string;
+}
+
 /** something has just happened, once */
 export type Note =
   | { type: 'xp'; amount: number; /** 'Docker', 'Contract: Clear the lane' */ from?: string; /** where it came from, for a number that flies up there */ at?: Vec }
@@ -39,6 +46,10 @@ export class Mmo {
   level = 1; xp = 0; /** experience from this level to the next; 0: there is none above it */ next = 0; coins = 0;
   /** where he is, under the round map: 'The gorge line' */ zone: string | null = null;
   marks: readonly Mark[] = []; tasks: readonly Task[] = []; buffs: readonly Buff[] = []; items: readonly Item[] = [];
+  /** what he wears, and what is in the bag, the newest first; `room`: how many go in. Written anew only when it changes */
+  worn: Readonly<Partial<Record<Thing['slot'], Thing>>> = {}; bag: readonly Thing[] = []; room = 0; /** scrap for the smith */ parts = 0;
+  /** he puts that one on, out of the bag; and takes that one apart for scrap. Null: there is no bag yet. False: it is not in there, or cannot be */
+  wear: ((id: number) => boolean) | null = null; salvage: ((id: number) => boolean) | null = null;
   private readonly ears: ((n: Note) => void)[] = [];
   on(f: (n: Note) => void): void { this.ears.push(f); }
   note(n: Note): void { for (const f of this.ears) f(n); }

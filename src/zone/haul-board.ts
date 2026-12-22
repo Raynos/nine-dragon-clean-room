@@ -1,11 +1,18 @@
 // What his haul tells the screen (src/mmo/state.ts): true numbers once a tick, and a note for each thing that happens.
-import { slotOf, pictureOf, titleOf, type Item } from '../game/items';
-import type { Mmo } from '../mmo/state';
+import { BASES, better, pictureOf, ROOM, slotOf, SLOTS, titleOf, type Item } from '../game/items';
+import { does } from '../menu/pages/gear';
+import type { Mmo, Thing } from '../mmo/state';
 import type { PictureId } from '../ui/icons';
 import type { Haul } from './haul';
 
 const thing = (i: Item) => ({ name: titleOf(i), quality: i.grade, picture: pictureOf(i) as PictureId });
 const WORN = { blade: 'Your blade', bow: 'Your bow', coat: 'Your coat', boots: 'Your boots', module: 'Your hat' } as const;
+/** his bag, as the screen wants it */
+function bagOf(haul: Haul, mmo: Mmo): void {
+  const { gear, level } = haul, as = (i: Item): Thing => ({ id: i.id, ...thing(i), slot: slotOf(i), level: i.level, does: does(i, level), about: BASES[i.base].what });
+  mmo.worn = Object.fromEntries(SLOTS.flatMap((s) => { const i = gear.worn[s]; return i ? [[s, as(i)]] : []; })); mmo.room = ROOM; mmo.parts = gear.parts;
+  mmo.bag = gear.bag.map((i) => { const d = better(i, gear, level); return { ...as(i), better: Math.sign(d) as -1 | 0 | 1, than: d ? does(i, level, d) : 'The same' }; });
+}
 /** gives back what is to be called after every tick */
 export function board(haul: Haul, mmo: Mmo): () => void {
   haul.on((e) => {
@@ -16,7 +23,9 @@ export function board(haul: Haul, mmo: Mmo): () => void {
       case 'level': mmo.note({ type: 'level', level: e.level, gives: e.learns }); break;
     }
   });
+  mmo.wear = (id) => haul.wear(id); mmo.salvage = (id) => haul.salvage(id); let was = '';
   return () => {
+    const { gear } = haul, is = `${haul.level} ${gear.parts} ${SLOTS.map((s) => gear.worn[s]?.id).join()} ${gear.bag.map((i) => i.id).join()}`; if (is !== was) { was = is; bagOf(haul, mmo); }
     const { now, next } = haul.xp; mmo.level = haul.level; mmo.xp = now; mmo.next = next; mmo.coins = haul.coins;
     const lies = haul.fallen; if (lies.length || mmo.marks.some((m) => m.kind === 'loot')) mmo.marks = [...mmo.marks.filter((m) => m.kind !== 'loot'), ...lies.map((x) => ({ id: `loot ${x.id}`, kind: 'loot' as const, at: x.at, name: titleOf(x.item) }))];
   };

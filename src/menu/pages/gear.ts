@@ -4,7 +4,7 @@ import type { Page, Row } from '../data';
 
 const NAMES: Record<Slot, string> = { blade: 'Sword', bow: 'Bow', coat: 'Coat', boots: 'Boots', module: 'Charm' };
 /** what a thing is worth, in words, or with `than` how much more or less than the one he wears. The number is its slot's own (items.ts) */
-const does = (i: Item, level: number, than?: number): string => {
+export const does = (i: Item, level: number, than?: number): string => {
   const v = than ?? worth(i, level), n = Math.abs(v), say = (much: string, what: string): string => (than === undefined ? `${v < 0 ? '−' : '+'}${much} ${what}` : `${much} ${v < 0 ? 'less' : 'more'} ${what}`);
   switch (slotOf(i)) {
     case 'blade': case 'bow': return say(`${Math.round(n * 22)}%`, 'damage');

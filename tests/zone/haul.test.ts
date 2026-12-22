@@ -39,6 +39,11 @@ describe('what a mission brings him', () => {
     visit.keep(); const again = await open('m1', s); expect(again.visit.gear).toEqual(visit.gear); expect(again.haul.xp).toEqual(haul.xp);
     expect(again.r.fighter.worn).toEqual(r.fighter.worn);
   });
+  it('shows him his bag, says what is better, and lets him put it on and take the rest apart', async () => {
+    const { visit, mmo, r, run } = await open(), { gear } = visit; gear.worn.coat = { id: 91, base: 'post-coat', grade: 0, level: 1 }; gear.bag.push({ id: 92, base: 'plate-coat', grade: 2, level: 1 }, { id: 93, base: 'post-coat', grade: 0, level: 1 }); run(0.1);
+    expect(mmo.worn.coat).toMatchObject({ name: 'Plain post coat', quality: 0, does: '+4 health' }); expect(mmo.bag.map((b) => [b.name, b.better, b.than])).toEqual([['Master plated coat', 1, '9 more health'], ['Plain post coat', 0, 'The same']]);
+    const full = r.fighter.maxHp; expect(mmo.wear!(92)).toBe(true); expect(mmo.wear!(92)).toBe(false); expect(r.fighter.maxHp).toBe(full + 13); expect(mmo.salvage!(93)).toBe(true); run(0.1); expect(mmo.worn.coat!.id).toBe(92); expect(mmo.bag.map((b) => b.id)).toEqual([91]); expect(mmo.parts).toBe(1);
+  });
   it('lays nothing nearer to an edge than 0.8 m, nor off it, wherever the man went over', async () => {
     const { r, haul, visit, run } = await open(), { phys } = r.fight; phys.movePlatform(phys.platform([{ x: 0, y: 200, z: 0, hx: 2, hy: 0.5, hz: 5 }]), 0, 0, 0);
     phys.step(); r.hero.teleport({ x: 1.6, y: 200.55, z: 4 }); run(0.3);
