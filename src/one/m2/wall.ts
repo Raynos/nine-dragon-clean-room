@@ -14,6 +14,7 @@ import type { Line } from '../../kit/torches';
 import { bodyState } from '../../move/body';
 import { Standing } from '../standing';
 import { once } from './talks';
+import { TOWER } from './valley';
 
 /** where each piece begins again, and how high he has to stand for the next (m) */
 const FROM = { carried: 'foot', burnt: 'first', fair: 'second', alone: 'ledge' } as const, UP = { carried: 19.5, burnt: 30.5 } as const;
@@ -42,7 +43,7 @@ class Climb implements Extra {
     const { torches: T, yun } = this.pair, { hero } = this.game;
     T.torches.forEach((t, i) => { const a = T.aim[i], { c, s } = this.cones[i], d = Math.hypot(a.x - t.from.x, a.y - t.from.y, a.z - t.from.z); c.position.set(t.from.x, t.from.y, t.from.z); c.lookAt(a.x, a.y, a.z); c.scale.setScalar(d); s.position.set(a.x, a.y, a.z + 0.08); s.scale.setScalar(Math.tan(t.half) * d); const g = this.guards[i]; g.facing = Math.atan2(a.x - t.from.x, a.z - t.from.z); if (Math.abs(g.pos.y - hero.pos.y) < 16) g.draw(dt); });
     for (const { l, all } of this.sheets) { const left = T.down.get(l.id), open = left === undefined ? 0.28 : left > 0 ? 1 : 0; all.forEach((m, j) => { const to = l.drop * open; m.scale.y += (to - m.scale.y) * (1 - Math.exp(-(6 + j) * dt)); m.visible = m.scale.y > 0.05; m.position.y = l.a.y - m.scale.y / 2; m.rotation.x = 0.05 * Math.sin(T.t * 1.7 + j); }); }
-    if (yun) { lendHat(this.game.him, null); setDown(this.yun, yun.at, yun.facing); const p = hero.pos; this.yun.update(dt, { pos: yun.at, facing: yun.facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', load: null, action: this.waves >= 0 && this.waves < 1.6 ? { name: 'beckon', t: this.waves } : null, lookAt: this.waves > -1 ? { x: 26, y: 40, z: 118 } : { x: p.x, y: p.y + 1.5, z: p.z } } as HeroState); }
+    if (yun) { lendHat(this.game.him, null); setDown(this.yun, yun.at, yun.facing); const p = hero.pos; this.yun.update(dt, { pos: yun.at, facing: yun.facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', load: null, action: this.waves >= 0 && this.waves < 1.6 ? { name: 'beckon', t: this.waves } : null, lookAt: this.waves > -1 ? { x: TOWER.x, y: 40, z: TOWER.z } : { x: p.x, y: p.y + 1.5, z: p.z } } as HeroState); }
   }
   /** her body under him, and how he sits on it */
   carried(dt: number): HeroState | null {

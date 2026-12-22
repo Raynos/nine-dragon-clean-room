@@ -6,6 +6,10 @@ import type { Solid } from '../../core/place';
 import { block, steps } from '../../kit/grey';
 import { rooms } from '../../kit/rooms/climb';
 import { type Paint, Shape, type V3 } from '../../look/parts/shape';
+import { lampPost } from '../../look/kit/wreck';
+import { pile } from '../../look/things/lived';
+import { dice as rolls } from '../../look/stand/street';
+import { turned } from '../../look/things/make';
 import { basket, carton, handcart, stack } from '../../look/things/market';
 import { CAR, CARS, PITCH } from '../../rides/train';
 import { TrainView } from '../../rides/train-view';
@@ -18,6 +22,14 @@ const lights = (all: readonly Solid[]): PlaceParts['solids'] => all.map(({ x, y,
 /** the same number for the same place, 0 to 1 */
 const dice = (a: number, b: number): number => { const v = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return v - Math.floor(v); };
 const CONCRETE: Paint = { scan: 'concrete-stained', tint: [1.05, 1.02, 0.98], grime: 0.8, wet: 0.3 }, IRON: Paint = { scan: 'metal-flaking', grime: 0.8, wet: 0.2 }, WARM: V3 = [1, 0.74, 0.44];
+
+/** an enamel lamp on an iron arm, on a wall that faces +z */
+function wallLamp(s: Shape, x: number, y: number, z: number): void {
+  const at: V3 = [x, y, z + 0.62], SHADE: Paint = { scan: 'plain', tint: [0.035, 0.11, 0.075], wet: 0.8, grime: 0.8 }; s.box([x - 0.06, y - 0.02, z], [x + 0.06, y + 0.24, z + 0.03], IRON);
+  s.tube([[x, y + 0.1, z + 0.02], [x, y + 0.32, z + 0.2], [x, y + 0.36, z + 0.45], [x, y + 0.24, z + 0.62]], 0.016, IRON, 7, true);
+  turned(s, at, [[0.2, 0], [0.21, 0.008], [0.17, 0.06], [0.06, 0.14], [0.04, 0.22], [0, 0.24]], SHADE, 16); turned(s, at, [[0, 0.13], [0.06, 0.12], [0.165, 0.05], [0.198, 0.004]], { scan: 'plain', tint: [0.95, 0.72, 0.46], glow: 0.012 }, 16);
+  turned(s, [x, y - 0.03, z + 0.62], [[0, 0], [0.03, 0.008], [0.045, 0.04], [0.035, 0.08], [0.018, 0.12]], { scan: 'plain', tint: [1, 0.72, 0.4], glow: 0.6 }, 10); s.lamp({ at: [x, y - 0.18, z + 0.66], colour: WARM, power: 13, reach: 11, kind: 'lamp' });
+}
 
 // ---------------------------------------------------------------- the wall
 /** The kit's own climbing room (kit/rooms/climb.ts), to the centimetre, as a house wall before dawn */
@@ -36,11 +48,12 @@ export const wall: BuildPlace = () => {
     const x = h.x + k * h.half; s.tube([[x, h.y0, h.z + 0.09], [x, h.y1, h.z + 0.09]], 0.055, IRON, 8, true);
     for (let y = h.y0 + 0.5; y < h.y1; y += 0.9) s.box([x - 0.32, y, h.z + 0.02], [x + 0.32, y + 0.05, h.z + 0.15], IRON);
   }
-  for (const [x, y, z] of [[-5, 4, 0.8], [5.5, 10, 0.8], [-3, 21.8, -2.4], [3.4, 32.4, -5.2], [-2.4, 41.6, -8.2], [2, 1.8, 3]] as const) { s.box([x - 0.1, y - 0.05, z - 0.1], [x + 0.1, y + 0.25, z + 0.1], { scan: 'plain', tint: [1, 0.8, 0.5], glow: 0.7 }); s.lamp({ at: [x, y, z + 0.3], colour: WARM, power: 9, reach: 11, kind: 'lamp' }); }
+  for (const [x, y, z] of [[-5, 4, 0], [5.5, 10, 0], [-3, 22.6, -3], [3.4, 33.2, -6], [-2.4, 42.4, -9]] as const) wallLamp(s, x, y, z);
+  s.at([3.6, 0, 1.4], 0, () => lampPost(s, { seed: 4, lit: true }));
   // his hook's iron
   s.box([1.9, 31.1, -3], [2.1, 31.3, -2.7], { scan: 'metal-flaking', tint: [1.6, 1.1, 0.5] });
   return {
-    look: { shapes: { wall: s, valley: valley() } }, ground: { solids: geo.solids, anchors: geo.anchors, catches }, solids: lights(geo.solids.slice(0, 7)), lamps: s.lamps, lights: { clock: 5.7 },
+    look: { shapes: { wall: s, valley: valley() } }, ground: { solids: geo.solids, anchors: geo.anchors, catches }, solids: lights(geo.solids.slice(0, 7)), lamps: s.lamps, lights: { clock: 5.7, view: 'dawn' },
     marks: { foot: mark(0, 0, 3, Math.PI), first: mark(1.4, 20, -1.2, Math.PI), second: mark(0, 31, -4.4, Math.PI), ledge: mark(-1, 40, -7.4, Math.PI), top: mark(0, 46, -11, Math.PI) },
     box: { min: { x: -3, y: 39.5, z: -8.8 }, max: { x: 3, y: 42, z: -6.2 } },
   };
@@ -120,13 +133,21 @@ export const nine: BuildPlace = async () => {
   for (const z of [-hz - 0.1, hz + 0.1]) { s.box([-wide, 0, z - 0.1], [wide, high, z + 0.1], GREEN); s.box([-0.45, 0, z - 0.13], [0.45, 2, z + 0.13], WOOD); }
   // racks: on the left all the way, on the right with room before the ladder
   const rackAt = (x: number, z0: number, z1: number): void => { const d = 0.44, [x0, x1] = x < 0 ? [-hx, -hx + d] : [hx - d, hx]; shelves.push(block(x0, x1, 0, 1.95, z0, z1)); for (const y of [0.12, 0.85, 1.5]) s.box([x0, y, z0], [x1, y + 0.04, z1], WOOD); for (const z of [z0, (z0 + z1) / 2, z1]) s.box([x < 0 ? x1 - 0.05 : x0, 0, z - 0.03], [x < 0 ? x1 : x0 + 0.05, 1.95, z + 0.03], WOOD);
-    for (let z = z0 + 0.32, i = 0; z < z1 - 0.2; z += 0.58, i++) for (const y of [0.16, 0.89, 1.54]) { const n = dice(z * 7 + x, y * 3); if (n < 0.16 || (Math.abs(z - rack.z) < 0.5 && y > 0.8 && y < 1 && x < 0)) continue; const w = 0.12 + n * 0.07, h = 0.2 + dice(n, i) * 0.26, c = [[0.34, 0.2, 0.12], [0.16, 0.2, 0.26], [0.42, 0.36, 0.26], [0.3, 0.1, 0.09], [0.14, 0.24, 0.2]][Math.floor(n * 50) % 5] as unknown as V3; const m = (x0 + x1) / 2;
-      if (n > 0.8) s.at([m, y, z], 0, () => carton(s, { seed: Math.floor(n * 900), size: [0.36, 0.3, 0.4], shut: true })); else { s.box([m - 0.17, y, z - w * 1.3], [m + 0.17, y + h, z + w * 1.3], { scan: 'plain', tint: c, wet: 0.25, grime: 0.7 }, { bevel: 0.025 }); s.box([m + (x < 0 ? 0.16 : -0.2), y + h * 0.7, z - 0.06], [m + (x < 0 ? 0.2 : -0.16), y + h * 0.78, z + 0.06], { scan: 'plain', tint: [0.5, 0.4, 0.2], metal: 0.7, wet: 0.5 }); if (i % 2 === 0 && h > 0.26) labels.push({ name: 'label', at: [m + (x < 0 ? 0.205 : -0.205), y + h * 0.7 - 0.045, z + 0.02], turn: x < 0 ? 90 : -90, size: [0.12, 0.06] }); } } };
+    // what people left behind, piled up on every board, and a label on its edge. The place of the bag is left free
+    const mid = (z0 + z1) / 2, turn = x < 0 ? 90 : -90, front = x < 0 ? x1 + 0.006 : x0 - 0.006, puts = (za: number, zb: number, y: number, to: number): void => { if (zb - za > 0.3) s.at([x < 0 ? -hx : hx, 0, (za + zb) / 2], turn, () => pile(s, rolls(Math.round(za * 31 + y * 97 + x * 13) + 900), zb - za, 0.42, y, to)); };
+    for (const [y, to] of [[0.165, 0.8], [0.895, 1.44], [1.545, Math.min(2.15, high - 0.08)]] as const) for (const [za, zb] of [[z0 + 0.05, mid - 0.04], [mid + 0.04, z1 - 0.05]] as const) {
+      if (x < 0 && y > 0.8 && y < 1 && za < rack.z + 0.5 && zb > rack.z - 0.5) { puts(za, Math.min(zb, rack.z - 0.5), y, to); puts(Math.max(za, rack.z + 0.5), zb, y, to); } else puts(za, zb, y, to);
+      labels.push({ name: 'label', at: [front, y - 0.02, (za + zb) / 2 + 0.2 * dice(za, y)], turn, size: [0.12, 0.06] });
+    } };
   for (const z of [-7.9, -4.6, -1.3, 2, 5.3]) rackAt(-1, z, z + 2.9); for (const z of [-7.9, -4.6, -1.3, 2]) rackAt(1, z, z + 2.9);
   for (const x of [hx - 0.62, hx - 0.14]) s.tube([[x, 0, 7.6], [x, high, 7.6]], 0.03, IRON, 8); for (let y = 0.3; y < high; y += 0.32) s.tube([[hx - 0.62, y, 7.6], [hx - 0.14, y, 7.6]], 0.02, IRON, 6);
   for (const z of [-6.6, -2.2, 2.2, 6.6]) { s.box([-0.12, high - 0.1, z - 0.3], [0.12, high, z + 0.3], { scan: 'plain', tint: [1, 0.78, 0.5], glow: 0.9 }); s.lamp({ at: [0, high - 0.2, z], colour: [1, 0.76, 0.48], power: 9, reach: 7, kind: 'lamp' }); }
   // the bag
-  const bag = new Shape(), BROWN: Paint = { scan: 'plain', tint: [0.26, 0.13, 0.06], wet: 0.35, grime: 0.6 }; bag.box([-0.16, 0, -0.24], [0.16, 0.27, 0.24], BROWN, { bevel: 0.05 }); bag.tube([[0.17, 0.2, -0.1], [0.24, 0.27, 0], [0.17, 0.2, 0.1]], 0.012, BROWN, 6);
+  const bag = new Shape(), BROWN: Paint = { scan: 'plain', tint: [0.26, 0.13, 0.06], wet: 0.35, grime: 0.6 }; bag.box([-0.16, 0, -0.24], [0.16, 0.27, 0.24], BROWN, { bevel: 0.03 });
+  // (a bevelled box is open at its corners: one inside it closes them) two belts with buckles, a seam where it opens, and the handle
+  bag.box([-0.149, 0.011, -0.229], [0.149, 0.259, 0.229], BROWN); const BELT: Paint = { scan: 'plain', tint: [0.09, 0.045, 0.025], wet: 0.4, grime: 0.5 }, BUCKLE: Paint = { scan: 'plain', tint: [0.62, 0.4, 0.14], metal: 1, wet: 0.6 };
+  for (const z of [-0.13, 0.13]) { bag.box([-0.164, 0.004, z - 0.018], [0.164, 0.274, z + 0.018], BELT); bag.box([0.162, 0.15, z - 0.024], [0.17, 0.2, z + 0.024], BUCKLE); } bag.box([-0.162, 0.186, -0.242], [0.162, 0.192, 0.242], BELT);
+  bag.tube([[0.16, 0.215, -0.07], [0.2, 0.225, -0.06], [0.21, 0.225, 0], [0.2, 0.225, 0.06], [0.16, 0.215, 0.07]], 0.011, BELT, 8, true);
   // what was in it: a good shirt folded in paper, slippers, scissors in a cloth, a kettle in a towel; and the envelope, with a coin on its front
   const things = new Shape(), PAPER: Paint = { scan: 'plain', tint: [0.62, 0.55, 0.42] }, CLOTH: Paint = { scan: 'plain', tint: [0.5, 0.56, 0.62] }, STEEL: Paint = { scan: 'plain', tint: [0.6, 0.6, 0.58], metal: 0.9, wet: 0.7 };
   things.box([-0.13, 0, -0.52], [0.13, 0.02, -0.26], PAPER); things.box([-0.11, 0.02, -0.5], [0.11, 0.06, -0.28], CLOTH, { bevel: 0.015 }); for (const z of [0.3, 0.42]) things.box([-0.1, 0, z], [0.14, 0.05, z + 0.09], { scan: 'plain', tint: [0.3, 0.06, 0.05] }, { bevel: 0.02 }); things.box([0.02, 0.27, -0.12], [0.14, 0.28, 0.1], PAPER); things.tube([[0.08, 0.281, 0], [0.08, 0.287, 0]], 0.014, { scan: 'plain', tint: [0.75, 0.55, 0.2], metal: 0.9, wet: 0.8 }, 14, true);

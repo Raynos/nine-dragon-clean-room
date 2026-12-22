@@ -15,6 +15,6 @@ export const view: Beat = ({ game }) => {
   return {
     hands: 'none', skip() { left = true; }, stop() { climb.waves = -1; }, tick(dt) { t += dt; const i = at(); climb.waves = i === 1 && t - ends[0] > 1.3 ? t - ends[0] - 1.3 : -1; return left || t > last + 0.3 ? 'done' : 'on'; },
     scenes: { said, hold: () => 0, main: null, framed: false, dark: 0, subsTop: 0, title: null, asks: null, skips: false, given: false },
-    lens() { const k = Math.min(1, Math.max(0, (t - ends[0] + 0.6) / 1.8)), e = k * k * (3 - 2 * k), out = Math.min(1, t / 3), o = out * (2 - out), mix = (a: number, b: number): number => a + (b - a) * e; return shot({ x: mix(-0.1, -1.6) - 0.4 * o, y: 48.1 + 0.25 * o, z: mix(-11.6, -12.3) }, { x: mix(PATCH.x * 0.5, TOWER.x), y: mix(-46, 34), z: mix(PATCH.z * 0.62, TOWER.z) }, mix(52, 40)); },
+    lens() { const k = Math.min(1, Math.max(0, (t - ends[0] + 0.6) / 1.8)), e = k * k * (3 - 2 * k), out = Math.min(1, t / 3), o = out * (2 - out), mix = (a: number, b: number): number => a + (b - a) * e; return shot({ x: mix(-0.1, 1.7) - 0.4 * o, y: mix(49.3, 48.1) + 0.25 * o, z: mix(-12.2, -12.3) }, { x: mix(PATCH.x * 0.5, TOWER.x), y: mix(10, 34), z: mix(PATCH.z * 0.62, TOWER.z) }, mix(52, 40)); },
   } as ReturnType<Beat>;
 };
