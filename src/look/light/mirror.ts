@@ -36,7 +36,7 @@ export class Mirror {
   /** TSL: the air between a face and what it mirrors (Haze.veil): its light, and what it lets through */
   veil?: (p: N, way: N, long: N) => N;
   /** TSL: what a level wet face shows, by how rough it is and which way it leans. Black where the mirror does not lie. */
-  readonly read = (rough: N, slope: N, near = 0.07): N => {
+  readonly read = (rough: N, slope: N, near = 0.07, /** how much it throws back looked at from straight above: 0.02 water, 0.3 wet steel */ least = 0.02): N => {
     // rough stone drags the picture out up and down; standing water keeps it sharp
     // (never past the horizon: there the mirror holds nothing but sky, and a white sheet would lie on the far floor)
     const { node } = this, v: N = normalize(cameraPosition.sub(positionWorld)), room: N = clamp(v.y, 0.002, 1).mul(0.5), lod: N = clamp(rough.sub(0.05).mul(8.5), 0, 5).min(log2(room.mul(420).max(1))), at: N = node.uvNode.add(clamp(slope.mul(vec2(0.035, 0.09)), room.mul(-0.7), room.mul(0.7))), long: N = rough.sub(0.05).max(0).mul(0.42).min(room.mul(0.7));
@@ -45,7 +45,7 @@ export class Mirror {
     const f: N = float(1).sub(clamp(v.y, 0, 1)), g: N = f.mul(f);
     // how far off the mirrored thing is, nobody knows: a flat look goes far down the street, a steep one ends at a bridge
     const air: N = this.veil ? this.veil(positionWorld, vec3(v.x.negate(), v.y, v.z.negate()), float(9).div(max(v.y, 0.09))) : null, seen: N = air ? sum.clamp(0, 16).mul(air.a).add(air.rgb) : sum.clamp(0, 16);
-    return seen.mul(g.mul(g).mul(f).mul(0.98).add(0.02)).mul(mix(float(1.7), float(0.55), smoothstep(0.08, 0.6, rough))).mul(this.on).mul(step(abs(positionWorld.y.sub(this.y)), near));
+    return seen.mul(g.mul(g).mul(f).mul(1 - least).add(least)).mul(mix(float(1.7), float(0.55), smoothstep(0.08, 0.6, rough))).mul(this.on).mul(step(abs(positionWorld.y.sub(this.y)), near));
   };
 
   /** TSL: 1 where the mirror lies, for `mirrored` of the light: the soft shine steps back there */

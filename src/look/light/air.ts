@@ -38,6 +38,8 @@ export const solidsOf = (boxes: readonly (readonly [P3, P3])[]): Turned[] => box
 
 export class CityAir {
   readonly light: CityLight; readonly haze: Haze | null; readonly hours: HourLight; readonly power: Power; readonly storm = new Storm(); readonly rain: Rain | null; readonly mirror: Mirror | null;
+  /** does the eye get used to a street without power? Not where the lights are out for two seconds only */
+  adapts = true;
   private readonly wet = uniform(1); private readonly floor: (eye: number) => number | null;
 
   constructor(renderer: THREE.WebGPURenderer, scene: THREE.Scene, o: AirOpts) {
@@ -71,7 +73,7 @@ export class CityAir {
     if (this.ready || this.held > 0) { const now = held(this.held, power.busy, power.here(eye), dt); if (now !== this.held) this.hold?.(this.held = now); }
     // the eye gets used to a dark street once the last sign has gone: walls and edges come up again, blue-grey, and people light lamps
     // (not asked: whether the grids are ready. They are made again and again while lamps go on, and each time he would start from black)
-    this.black = power.here(eye) >= 0.5 ? 0 : power.busy ? this.black : this.black + dt; const used = this.black > 0 ? Math.min(1, this.black / USED) : Math.max(0, this.used - dt);
+    this.black = !this.adapts || power.here(eye) >= 0.5 ? 0 : power.busy ? this.black : this.black + dt; const used = this.black > 0 ? Math.min(1, this.black / USED) : Math.max(0, this.used - dt);
     if (used !== this.used) { this.used = used; hours.used(used); (light.lift.value as THREE.Vector2).y = used * 1.1; }
     if (this.hands?.tick(this.black, dt, power.now)) light.again();
     storm.tick(dt); this.wet.value = storm.wet; hours.strike(storm.flash);

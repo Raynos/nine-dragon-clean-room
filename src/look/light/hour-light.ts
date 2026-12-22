@@ -4,7 +4,8 @@
 //
 // Cost: one shadow pass of what stands within 70 m, and only in a frame where he has gone 4 m or the sun has moved a degree.
 import * as THREE from 'three/webgpu';
-import { Fn, clamp, dot, exp, length, max, mix, normalize, positionWorld, positionWorldDirection, pow, smoothstep, uniform, vec3 } from '../tsl';
+import { mx_noise_float } from 'three/tsl';
+import { Fn, clamp, dot, exp, length, max, mix, normalize, positionWorld, positionWorldDirection, pow, smoothstep, uniform, vec2, vec3 } from '../tsl';
 import { filmAt, shadeAt, hourAt, lift, sunOf, another, type Hour } from './hours';
 import { WEATHER, under, type Weather } from './storm';
 import type { CityLight } from './light';
@@ -42,15 +43,21 @@ export class HourLight {
     scene.add(s, s.target);
     (scene as N).backgroundNode = this.sky(); this.set(20);
   }
+  /** a strip of the last light along the skyline, on the sun's side, and how uneven the cloud is, 0 to 1 */
+  private readonly strip = uniform(new THREE.Color(0, 0, 0)); private readonly cloud = uniform(0);
+  /** Colours of one's own over the hour's, until the next `set`: for a place whose dusk is painted (one.ts). */
+  paint(p: { zenith: readonly number[]; skyline: readonly number[]; glow: readonly number[]; strip: readonly number[]; sun: readonly number[]; cloud: number }): void { for (const [u, c] of [[this.zenith, p.zenith], [this.skyline, p.skyline], [this.glow, p.glow], [this.strip, p.strip], [this.colour, p.sun]] as const) (u.value as THREE.Color).setRGB(c[0]!, c[1]!, c[2]!); this.cloud.value = p.cloud; }
   /** TSL: the sky along a way */
   sky(d: N = positionWorldDirection): N {
     return Fn(() => { const up: N = clamp(d.y, 0, 1), toSun: N = max(dot(normalize(d), this.way), 0), low: N = exp(up.mul(-3.8));
-      const base: N = mix(this.zenith, this.skyline, low); return base.add(this.glow.mul(pow(toSun, 6).mul(0.55).add(pow(toSun, 90).mul(1.6))).mul(low.mul(0.8).add(0.2))).add(vec3(0.5, 0.6, 0.85).mul(this.flash)); })();
+      // (long banks of cloud, drawn out towards the skyline)
+      const at: N = d.xz.div(up.add(0.16)), bank: N = mx_noise_float(at.mul(vec2(0.55, 1.3))).add(mx_noise_float(at.mul(vec2(1.7, 3.4)).add(7)).mul(0.5)).mul(this.cloud).mul(0.75).mul(smoothstep(0, 0.07, up)).add(1).max(0.2);
+      const base: N = mix(this.zenith, this.skyline, low).mul(bank).add(this.strip.mul(exp(up.mul(-19))).mul(toSun.mul(0.75).add(0.25)).mul(bank).mul(smoothstep(-0.14, 0, d.y))); return base.add(this.glow.mul(pow(toSun, 6).mul(0.55).add(pow(toSun, 90).mul(1.6))).mul(low.mul(0.8).add(0.2))).add(vec3(0.5, 0.6, 0.85).mul(this.flash)); })();
   }
   /** the hour by the clock, 0 to 24 */
   set(clock: number, weather: Weather = WEATHER.dry): void {
     this.clock = clock; const h = (this.hour = under(hourAt(clock), weather)), sun = sunOf(h), { light, haze } = this, put = (u: N, c: readonly number[]): void => { (u.value as THREE.Color).setRGB(c[0], c[1], c[2]); };
-    put(this.colour, h.sun); put(this.zenith, h.zenith); put(this.skyline, h.skyline); put(this.glow, h.glow); (this.way.value as THREE.Vector3).set(...sun.dir);
+    put(this.colour, h.sun); put(this.zenith, h.zenith); put(this.skyline, h.skyline); put(this.glow, h.glow); put(this.strip, [0, 0, 0]); this.cloud.value = 0.6 * Math.min(1, weather.rain); (this.way.value as THREE.Vector3).set(...sun.dir);
     const k = lift(h); light.thrown.value = h.thrown / k; put(light.round, h.round.map((v) => v / k)); light.grids.lift.value = k; light.daylight(h.day); put(light.sky, h.sky); put(light.ground, h.ground); this.sun.visible = true;
     if (haze) { put(haze.sky, h.sky.map((v, i) => v * h.air[i])); put(haze.tint, h.tint); put(haze.sunLight, h.sun); (haze.sunWay.value as THREE.Vector3).set(...sun.dir); haze.thick.value = 0.0011 * h.haze; (haze.clear.value as THREE.Vector2).set(...h.clear); haze.over.value = h.over; haze.seen.value = h.seen; (haze.deep.value as THREE.Vector3).y = h.mist; } this.home.value = h.home;
     this.lens();

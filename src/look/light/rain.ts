@@ -31,7 +31,7 @@ export class Rain {
   constructor(scene: THREE.Scene, private readonly grids: Grids, private readonly ask: (x: number, y: number, z: number, lean: [number, number]) => void, o: { near?: number; far?: number; splashes?: number } = {}) {
     this.map.minFilter = this.map.magFilter = THREE.NearestFilter; this.map.needsUpdate = true; this.map.name = 'Rain • where it lands';
     const add = (g: THREE.BufferGeometry, m: THREE.Material, name: string): void => { const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; mesh.name = name; mesh.renderOrder = 6; mesh.layers.set(0); this.meshes.push(mesh); scene.add(mesh); };
-    const near = o.near ?? 4200, far = o.far ?? 5200;
+    const near = o.near ?? 5600, far = o.far ?? 5200;
     add(quads(near + far), this.streaks(near), 'Rain'); add(quads(o.splashes ?? 700), this.splashes(), 'Rain • splashes');
     this.drips = quads(DRIPS); this.drips.instanceCount = 0; add(this.drips, this.dripping(), 'Rain • drips');
   }
@@ -93,7 +93,7 @@ export class Rain {
     const here: N = this.falls(P).mul(this.falls(P.add(normalize(way).mul(long)))).mul(step(hash(id.add(31)), clamp((this.hard as N).mul(0.55), 0, 1)));
     m.positionNode = P.add(side.mul(positionGeometry.x).mul(wide)).add(normalize(way).mul(positionGeometry.y.mul(long))).mul(here).add(cameraPosition.add(vec3(0, -900, 0)).mul(float(1).sub(here)));
     m.colorNode = (this.lit(P) as N).toVertexStage(); const y: N = positionGeometry.y;
-    const reach: N = mix(smoothstep(0.35, 1.6, dist).mul(float(1).sub(smoothstep(6.5, 9, dist))), smoothstep(6, 10, dist).mul(float(1).sub(smoothstep(24, 34, dist))).mul(0.8), out);
+    const reach: N = mix(smoothstep(2, 3.4, dist).mul(float(1).sub(smoothstep(6.5, 9, dist))), smoothstep(6, 10, dist).mul(float(1).sub(smoothstep(24, 34, dist))).mul(0.8), out);
     const seen: N = (reach.mul(0.85).mul(faint) as N).toVertexStage().mul(y.mul(float(1).sub(y)).mul(4)); m.opacityNode = seen.mul(across);
     // (only what one can see: a fresh pixel has no smooth edges, and far drops by the thousand would fray every sign behind them)
     return this.fresh(m, step(0.09, seen).mul(step(0.01, across)));
