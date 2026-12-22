@@ -38,25 +38,42 @@ from one committed state comes next and replaces this table.
 | Sparrow Town east                  | 0     | 4,301 |
 | Sparrow Town south                 | 0     | 2,723 |
 | Coffin Row                         | 0     | 2,074 |
-| Red Door block and its neighbours, | 0     | 418   |
-| closed boxes: **no proof**         |       |       |
+| Red Door block, real walls         | 0     | 973   |
+| Its low and its tall neighbour,    | 0     | 774   |
+| real walls, each run by itself     | 0     | 650   |
 | Temple Street, Kitchen Line        | 11    | 3,584 |
 | Plank homes                        | 6     | 819   |
 | Thin towers                        | 10    | 967   |
 | Foundry west with the railway leg  | 167   | 2,892 |
 
 In the last line the railway leg's own beams fail first. They are being drawn
-anew by the one who owns the railway. The Lid, the Black Streets, the shut
-gates, the nave and all smaller parts have no count with the mended wind yet.
+anew by the one who owns the railway. Smaller parts that aren't listed have not
+been run since the last changes.
 
-**The Red Door block with real walls.** Six cross walls and a stair core down
-to the rock, floors that lie on the walls on a hinge: 0 of 436 fell, full wind.
-With both fronts: 0 of 832. With a door in every inner wall: not tested yet, so
-the model still uses closed boxes when nothing else is asked for (`REAL=1`
-turns the real walls on). The four walls of the core are sound concrete 35 to
-62 cm thick, also in the twelve thin storeys. The two neighbours have real
-walls too, but they still fell when last tested: 7 of 748 in the low one, 513
-of 530 in the tall one.
+**The Red Door block with real walls.** Six cross walls and a stair core stand
+on the rock, and the floors lie from wall to wall on a hinge. The fronts carry
+nothing but themselves, and every inner wall has its doors. It is concrete all
+through; brick is only a skin on it. Full wind and crowd, big blocks:
+
+| House              | Load 1.0 | Load 1.5 | Hardest place, load 1.0 |
+|--------------------|----------|----------|-------------------------|
+| Red Door           | 0 of 973 | 0 of 973 | 74%, a floor in bending |
+| The tall neighbour | 0 of 650 | 0 of 650 | 88% at load 1.5         |
+| The low neighbour  | 0 of 774 | not run  | not read                |
+
+The low neighbour has a court round the leg of the railway bridge. At load 1.5
+its older drawing lost 181 of 906. The court has since been moved to the end of
+the house, and that drawing has been run at normal load only.
+
+Load 1.0 was run again with the stricter rules of commit 26da089c: houses drawn
+as one box count with 1/1.8 of their strength (timber 1/1.6), and a pin that
+holds like a clamp is refused. Load 1.5 and the hardest places are from before
+those rules. **All other rows of the table above are also from before them** and
+have to be run again.
+
+**The Lid with the Black Streets and the shut gates falls: 233 of 1,894** under
+the new rules. First a slab of the Black Streets on the river's floor shears
+(131%), then the deck and the posts of the arch at the river's second bend.
 
 Coffin Row fell to 881 on the way and is back at 0. Its struts ended at a rough
 corner of the face with no sound hill behind it. Every foot is now let in until
@@ -237,10 +254,8 @@ away) and the Lantern (12 m) beside it, and any wall in a second block size.
 
 ### The Red Door block
 
-- **Standing.** With each storey as one shell, which is how the tester treats
-  every other building, it stands at normal and double load. Modelled wall by
-  wall it falls completely, after five redesigns. The slabs beside the stair
-  break first, on the lower floors. Setting `BLOCK=walls` builds that version.
+- **Standing.** It is drawn and tested wall by wall: six cross walls and a stair
+  core on the rock. The counts are in the table near the top.
 - **Inside.** The theatre fills the west end, 8.6 by 13 m and two storeys high,
   with one girder over it. The stair and the east rooms reach the ground. The
   west end is where the mission makes it give way.
@@ -486,9 +501,14 @@ Each share gets 40 places to enter: 10 ways between levels, 7 fights, 8 shops,
 - **Stands on:** the stair is cut in rock, with stone landings.
 - **Story:** Kang at the top of the stair. The Red Door block stands alone by the
   lift, 24 by 14 m, 18 floors, foot at -62. The crew lives over the theatre.
-- **The fall:** the block has 8 m of air on every side and no bridge touching it.
-  It should drop into the cleft it stands in. Its rubble fills the cleft to about
-  -62 and becomes a new way down. The stair is on the far side and stays open.
+- **The fall (M6), direction by hand sum.** The seam at floor 7 breaks from the
+  cliff side, over 9.6 of the house's 13.2 m. Then 647 of the 648 blocks of the
+  twelve new floors lose their hold. Their weight, 48 MN with half the crowd,
+  stands 3.1 m behind the strip that still holds, so the house tips back towards
+  the cliff, away from the street where people stand. If only half the seam
+  breaks (6.6 m), the weight stands 0.08 m from the edge and the way it goes
+  can't be told. If all of it breaks at once, it drops straight down. The tester
+  shows what loses its hold and not where rubble lands.
 - **After it:** Kang's door frame stands in the street at -14, and the crew lives
   behind it. That is the hideout.
 - **Only here:** the company lift goes past every night at the same minute.

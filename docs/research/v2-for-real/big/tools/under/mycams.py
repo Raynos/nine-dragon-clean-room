@@ -26,6 +26,7 @@ def street(want,turn=1,side=0.,back=.35,down=2.,far=26.,fov=74,mode='dusk',**kw)
 for k_,w_,t_,b_ in (('s_hum','d.humm2.1.3.deck',1,.1),('s_spa','d.spam0.2.3.deck',1,.1),('s_spr','d.sprm0.*.2.deck',1,.1),('s_fos','d.fosm0.3.3.deck',1,.0),('s_fou','d.foum3.2.3.deck',-1,.1),('s_red','d.redu0.1.2.street',1,.02),('s_red2','d.red0.1.3.street',-1,.2),('s_tem','d.temb0.1.1.street',1,.2),('s_kit','d.kit1.1.2.street',1,.2),('s_spa0','d.spa0.1.2.street',1,.2)):
     J[k_]=street(w_,turn=t_,side=-2.2 if w_.endswith('deck') else .1,back=b_)
 
+J['archfar']=((-6,60,150),(-8,20,-61),70,'day',{},16,9)      # the city's own wide view (arch-far)
 J['kang']=(rd(-.6,-14.2,-56.25),rd(-7.2,-7,-54.9),76,'dusk',{},16,9); J['fromdoor']=(rd(-6,-8.6,-55.6),(120,60,140),88,'dusk',{},16,9)
 # the places the missions ask for
 import math as _m

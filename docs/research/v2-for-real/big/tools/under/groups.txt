@@ -21,4 +21,3 @@ Riverside huts and flood doors|d.riv*,d.flood*
 Pump pit and Auntie Kiu's block|d.pit*,d.kiu*
 Freight yard|d.yard*
 Medicine store yard and cable tunnel mouth|d.medyard*,d.mouth*
-The Well's stairs, with what holds the tower|line,rail,lantern,d.wellstair*

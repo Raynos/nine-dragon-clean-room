@@ -1,8 +1,18 @@
-"""homes and shops by district: how many, their floor area, and how many are too low to live in (under 2.2 m clear). A box of several storeys is counted as storeys of 2.75 m"""
+"""homes and shops below -12 m, by district: homes.py [pieces.json]. Counted as the upper city does (upper/homes.py), so that the halves compare: a box or a free-standing house of up to two floors is one home; in anything bigger one home for every 45 m2 of floor, walls and stairs included. Shops are not homes. Too low = under 2.2 m clear"""
 import json,sys,collections
-P=json.load(open(sys.argv[1] if len(sys.argv)>1 else 'pieces.json')); D=dict(hum='Hum Street',swi='Hum Street',fou='Foundry',hea='Foundry',las='Foundry',fos='Foundry',tem='Temple',cou='Temple',kit='Kitchen Line',lin='Kitchen Line',red='Red Door',ter='Red Door',blo='Red Door',nex='Red Door',spa='Sparrow Town',spr='Sparrow Town',cof='Coffin Row',hut='plank homes',slo='plank homes',lid='Lid, Black Streets',bla='Lid, Black Streets'); T=collections.defaultdict(lambda:[0,0,0.,0])
+P=json.load(open(sys.argv[1] if len(sys.argv)>1 else 'pieces.json')); D=dict(hum='Hum Street',swi='Hum Street',fou='Foundry',hea='Foundry',las='Foundry',fos='Foundry',tem='Temple',cou='Temple',kit='Kitchen Line',lin='Kitchen Line',red='Red Door',ter='Red Door',blo='Red Door',nex='Red Door',spa='Sparrow Town',spr='Sparrow Town',pen='Sparrow Town',cof='Coffin Row',hut='Plank homes, gaps',slo='Plank homes, gaps',lid='Lid',riv='Riverside',kiu='Riverside',yar='Freight yard'); T=collections.defaultdict(lambda:[0,0.,0.,0]); S=collections.defaultdict(float); rest=collections.Counter(); UP=collections.Counter(); RM=('homes','hut','out','side','st_roofhouse'); TOW=dict(lantern='The Well (tower rings)',gauge='Tower rings, Gauge',well='Tower rings, Well tower',drum='Tower rings, Drum',rise='Wall stairs')
 for q in P:
-    if q['kind']!='shell' or q['g'][:2]!='d.' or 'box' not in q['id'].rsplit('.',1)[-1] and not any(w in q['id'].rsplit('.',1)[-1] for w in ('home','shop')): continue
-    L,H,W=q['size']; n=max(1,int((H+.25)//2.75)); t=T[D.get(q['g'][2:5],'other')]; t[0]+=1; t[1]+=n; t[2]+=n*L*W; t[3]+=(H-.2<2.2)
-for k,v in sorted(T.items()): print(f'{k:20s} rooms {v[0]:5d}  storeys {v[1]:5d}  floor area {v[2]:8.0f} m2  too low {v[3]:4d}')
-print(f"{'all':20s} rooms {sum(v[0] for v in T.values()):5d}  storeys {sum(v[1] for v in T.values()):5d}  floor area {sum(v[2] for v in T.values()):8.0f} m2  too low {sum(v[3] for v in T.values()):4d}")
+    if q['kind']!='shell': continue
+    if q['c'][1]-q['size'][1]/2>-12:                                                                                    # what the skeleton itself holds above, so that both halves can be told in full
+        if q['id'].split('.')[0].split(' ')[0] in TOW and q['id'].rsplit('.',1)[-1].rstrip('0123456789') in RM: UP[TOW[q['id'].split('.')[0]]]+=q['size'][0]*q['size'][2]*max(1,round(q['size'][1]/2.95))/45
+        continue
+    i=q['id'].split('.'); last=i[-1]; L,H,W=q['size']; A=L*W
+    name=D.get(i[1][:3]) if i[0]=='d' else TOW[i[0]] if i[0] in TOW and last.rstrip('0123456789') in RM else None
+    if name is None: rest['.'.join(i[:2]).rstrip('0123456789')]+=1; continue
+    H=min(H,-12-(q['c'][1]-H/2)) if i[0]=='d' and i[1][:4]=='line' else H; n=max(1,round(H/2.95))
+    if last.startswith('shop'): S[name]+=n*A; continue
+    t=T[name]; t[0]+=1; t[1]+=1 if 'box' in last or n<=2 and A<90 else n*A/45; t[2]+=n*A; t[3]+=H-.2<2.2
+b=[q for q in P if q['id'].startswith('d.block.') and '.floor' in q['id']]; T['Red Door'][1]+=sum(q['size'][0]*q['size'][2] for q in b if int(q['id'].split('.')[2])>1)/45      # the Red Door block is drawn wall by wall: its floors from the third up are homes
+print(f"{'':24s} pieces   homes   floor m2  too low  shops m2")
+for k in sorted(set(T)|set(S)): v=T[k]; print(f'{k:24s} {v[0]:6d} {v[1]:7.0f} {v[2]:10.0f} {v[3]:8d} {S[k]:9.0f}')
+print(f"{'together':24s} {sum(v[0] for v in T.values()):6d} {sum(v[1] for v in T.values()):7.0f} {sum(v[2] for v in T.values()):10.0f} {sum(v[3] for v in T.values()):8d} {sum(S.values()):9.0f}"); print('the same towers and stairs above -12 m:',{k:round(v) for k,v in UP.items()},'together',round(sum(UP.values()))); print('not counted',dict(rest))

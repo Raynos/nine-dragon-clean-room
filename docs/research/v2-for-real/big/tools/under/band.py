@@ -17,8 +17,8 @@ def stall(x,z,yw,i,dist=1,y=0.):
 # ---- the start: a small square at the drop, 24 m wide and 17 m deep, houses on three sides, open to the north
 for q,(z,nf) in enumerate(((89.2,2),(98.6,4),(109,6),(119,5),(129,7),(138.6,4))):
     house(f'square.w{q}',-23.6,z,9.6 if q else 8.4,9.,nf,-90,[top(0,min(5,int((z-84)//10)))]); house(f'square.e{q}',25.6,z,9.6 if q else 8.4,9.,(3,2,5,7,4,6)[q],90,[top(5,min(5,int((z-84)//10)))])
-for q,(x,nf) in enumerate(((-14.2,3),(16.4,4))): house(f'square.n{q}',x,95 if q else 94.4,7.4,6.6,nf,90 if q else -90,[top(1 if q==0 else 4,1)])
-for q,(x,z,yw) in enumerate(((-15,106.5,-90),(-15,113,-90),(-15,120,-90),(17,106,90),(17,113.4,90),(17,121,90),(-6,101.6,180),(1.4,101.4,180),(9,101.8,180),(-20,88.6,20),(12.6,88.6,-14))): stall(x,z,yw,q)
+for q,(x,nf) in enumerate(((-14.2,3),(16.4,4))): house(f'square.n{q}',x,98.4 if q else 94.4,7.4,6.6,nf,90 if q else -90,[top(1 if q==0 else 4,1)])
+for q,(x,z,yw) in enumerate(((-15,106.5,-90),(-15,113,-90),(-15,120,-90),(17,106,90),(17,113.4,90),(17,121,90),(-6,101.6,180),(1.4,101.4,180),(9,101.8,180),(-20,88.6,20),(6.4,88.6,-14))): stall(x,z,yw,q)
 temple(1,0,137,15,8,on=top(3,5),dist=1,name='fooktak')
 for z in (88.5,93,99,126.5):
     n=11
@@ -26,8 +26,8 @@ for z in (88.5,93,99,126.5):
 for i in range(74):
     x,z=rq.uniform(-10,14),rq.uniform(85.5,102)
     if i>44: x,z=rq.choice((-12,14))+rq.uniform(-2.4,2.4),rq.uniform(102,133)
-    person(x,0,z,rq)
-tree(-10,0,100); tree(16.4,0,101.5)
+    person(x-6*(10.6<x and z<94.6),0,z,rq)      # not in the stairwell
+tree(-10,0,100); tree(13.2,0,103.6)
 for x0_,x1_ in ((-30.2,-11.7),(-6.2,32.2)): dress(((x0_+x1_)/2,.24,82.95),(x1_-x0_,.48,.42),0,0,(.19,.175,.155),dist=1)        # a low stone wall that people sit on
 # ---- the south ridge
 for i,z in enumerate(np.arange(151,247,9.6)):
@@ -36,7 +36,8 @@ for i,z in enumerate(np.arange(151,247,9.6)):
         if free(x,z+4.8,4.5,0,8,0): house(f'ridge.{i}.{q}',x,z+4.8,9.2,9.,rq.choice((3,4,5,6,8,11)),-q*-90 if q>0 else -90,['rock'])
         x=1+q*30
         if free(x,z+4.8,5,0,8,0) and rq.random()<.8: house(f'ridgeback.{i}.{q}',x,z+4.8,9.,9.,rq.choice((2,3,4,5,6)),90 if q<0 else -90,['rock'])
-# ---- the two 0 m streets: a row of shops behind each
+# ---- the two 0 m streets: a row of shops behind each. None in the ends of the dam
+for q in (-1,1): keep(f'end of the dam {q}',*sorted((q*82,q*97.4)),-31,20,-217,-200)
 for k,a,c in (('W',K.sw0,K.sw1),('E',K.se0,K.se1)): 
     ledge_houses(f'zero.{k}row','W' if k=='W' else 'E',2,a,c,w=(8,13),d=(7,10),h=lambda r:r.choice((7,7,10,10,13,16,22)),rows=3,street=11. if 0 else 9.5)
 # ---- the station on the east side, and the block on the west side that the train runs straight through
@@ -55,7 +56,7 @@ for y0,h in ((10.6,6.6),(19.8,6.2),(28.4,5.6)):                                 
 for z in (5.4,8.,10.7,13.4,16.1,18.4): dress((SX0-.3,18.2,z),(.7,33.6,.55),0,0,(.36,.02,.02),dist=3)
 for z in (7.8,12.1,16.2): dress((SX0-.15,3.4,z),(.34,4.4,2.6),0,8,WOOD,dist=3,p=(1.3,)); lamp(SX0-2.4,6.6,z,(1.,.5,.2),7,3); DR.append((4,(SX0-2.9,7.4,z+1.6),(.55,.7,.55),0,13,(1.,.22,.06),2.2,(),3,None))
 for z in (-9.6,-7.,18.2,5.6): dress((SX0-.25,(37.8 if z>5 or z<-6 else 38),z),(.6,5.4,.6),0,0,(.36,.02,.02),dist=3)
-dress((SX0-.45,38.5,6.),(.5,3.6,14.),0,4,(1.,.55,.16),em=2.2,dist=3,seed=3); dress((SX0+.4,46.,11.9),(.4,3.,6.),0,1,(.55,.40,.20),em=1.4,dist=3,p=(1.,))
+dress((SX0-.45,38.5,6.),(.5,3.6,9.),0,4,(1.,.55,.16),em=2.2,dist=3,seed=1000); dress((SX0+.4,46.,11.9),(.4,3.,6.),0,1,(.55,.40,.20),em=1.4,dist=3,p=(1.,))
 for q in range(3): dress((SX0-1.6-q*.9,1.1-q*.36,11.9),(.95,.4,13.),0,2,PAVE,dist=3)                          # steps up from the forecourt
 [lamp(SX0-3.4,y,z,(1.,.45,.2),11,3,30.) for y,z in ((33.,-8.),(33.,12.),(16.,12.),(24.,-8.4),(24.,8.),(44.,4.))]
 keep('the station and its forecourt',182.,197.2,0,50,-10.6,19.2)

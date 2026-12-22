@@ -182,6 +182,13 @@ def seat(name,p,q,top,w,on,dep=1.8,out=1.4,into=.6,dist=None):
     elif tw in TOWER or on.startswith('arch.'): holds=[on] if tw in TOWER else ['arch.deck*']
     else: return [],[]
     L=math.dist(p,q); u=((q[0]-p[0])/L,(q[1]-p[1])/L); m=(out-into)/2; add('beam',name,(p[0]+u[0]*m,top-dep/2,p[1]+u[1]*m),(w,dep,out+into),math.degrees(math.atan2(-u[1],u[0]))+90,on=[on],col=CONC,g=name,dist=dist,fix=holds); return [name],[tw+'.*'] if tw in TOWER else holds
+def roofed(name,mx,mz,y,L,w,yw,dist=None,clear=()):
+    """the timber hall of a covered bridge, open at both ends so that one walks through: a latticed wall along each side and a roof across, in lengths of about 4 m with a gap between, so that the bridge can bend under them"""
+    n=max(1,round(L/4.)); a=math.radians(yw); at=lambda u,v:(mx+math.cos(a)*u+math.sin(a)*v,mz-math.sin(a)*u+math.cos(a)*v)
+    for i in range(n):
+        u=-L/2+L*(i+.5)/n; l=L/n-.2
+        for e in (-1,1): x,z=at(u,e*(w/2-.125)); add('wall',f'{name}.hall.{"l" if e<0 else "r"}{i}',(x,y+1.675,z),(l,3.35,.25),yw,on=[name],mat=11,col=WOOD,g=name,dist=dist,strong='timber',fix=[name],clear=list(clear))
+        x,z=at(u,0.); add('slab',f'{name}.hall.roof{i}',(x,y+3.475,z),(l,.25,w),yw,on=[f'{name}.hall.l{i}',f'{name}.hall.r{i}'],mat=11,col=WOOD,g=name,dist=dist,strong='timber',clear=list(clear))
 def arcbridge(name,a,b,y,w=5.,rise=None,t=1.0,on=('rock','rock'),covered=False,dist=None,col=CONC,lit=.4,shops=False):
     """one stone or concrete arch from a to b (x,z), deck at y"""
     L=math.hypot(b[0]-a[0],b[1]-a[1]); tx,tz=(b[0]-a[0])/L,(b[1]-a[1])/L; yw=math.degrees(math.atan2(-tz,tx)); mx,mz=(a[0]+b[0])/2,(a[1]+b[1])/2; rise=rise or L*.24; dep=rise+t
@@ -189,7 +196,7 @@ def arcbridge(name,a,b,y,w=5.,rise=None,t=1.0,on=('rock','rock'),covered=False,d
     ss=[seat(f'{name}.seat{i}',*e,y-.6-dep+.7,w+.6,o,dep=2.8,dist=dist) for i,(e,o) in enumerate((((a,b),on[0]),((b,a),on[1])))]; st=[n for q in ss for n in q[0]]; cl=[c for q in ss for c in q[1]]; ar=add('arch',name+'.arch',(mx,y-.6-dep/2,mz),(L,dep,w),yw,on=[q[0][0] if q[0] else o for q,o in zip(ss,on)],col=col,arch=(L/2-.02,0,rise),g=name,dist=dist,ends=(a,b),rise=rise,ay=y-.6-dep,pin=st,clear=cl); dk=add('bridge',name,(mx,y-.3,mz),(L+1,.6,w+.4),yw,on=[ar],mat=2,col=PAVE,g=name,dist=dist,walk=True,clear=cl,fix=[name+'.arch*']); dd=P[-1]['dist']
     for q in (-1,1): x,z=mx-tz*q*(w/2+.1),mz+tx*q*(w/2+.1); dress((x,y+.55,z),(L,1.1,.1),yw,3,(.13,.13,.13),t=3,p=(1.9,0),dist=dd)
     if covered:
-        add('shell',name+'.hall',(mx,y+1.8,mz),(L-.6,3.6,w-.8),yw,on=[name],mat=11,col=WOOD,g=name,dist=dist,strong='timber',fix=[name]); dress((mx,y+3.9,mz),(L+.6,.5,w+1.6),yw,3,TIN,dist=dd); dress((mx,y+4.5,mz),(L+.2,.7,w*.4),yw,3,TIN,dist=dd)
+        roofed(name,mx,mz,y,L-.6,w-.8,yw,dist); dress((mx,y+3.9,mz),(L+.6,.5,w+1.6),yw,3,TIN,dist=dd); dress((mx,y+4.5,mz),(L+.2,.7,w*.4),yw,3,TIN,dist=dd)
     else:
         for u in np.arange(-L/2+3,L/2-1,7.): lamp(mx+tx*u,y+3,mz+tz*u,i=1.8,d=dd); 
         for _ in range(int(L/9)): u=R.uniform(-L/2,L/2); v_=R.uniform(-w*.3,w*.3); person(mx+tx*u-tz*v_,y,mz+tz*u+tx*v_)
@@ -321,7 +328,7 @@ def hollow_build(T):
                 for q,(f1,h0,h1) in enumerate(((.42,-4.6,-3.1),(.72,-3.2,-1.8),(.97,-1.9,-.45))): c,s,yb=ring(r0-.25,r0+w_*f1,y+h0,y+h1,i+e,.95,True); add('beam',f'{name}.out{jd}.{sd}.{i}.b{q}{e or ""}',c,s,yb,on=[f'{name}.{jd-1}.{i}'],col=CONC,g=name,dist=d_)
             Lw=2*(r0+1.6)*math.tan(math.pi/n); atx=lambda u,d,ca=ca,sa=sa,r0=r0,w_=w_:(x0+ca*(r0+w_-d)-sa*u,z0+sa*(r0+w_-d)+ca*u); rx=random.Random(f'{name}{jd}{sd}{i}'); nf=rx.choice((1,2,2,3,4)); hh=min(nf*3.+1.,rm_-y-2)
             c,s,yr=ring(r0+w_-.12,r0+w_-.02,y,y+1.1,i); dress(c,s,yr,3,(.10,.09,.09),t=3,p=(1.7,0),dist=d_)
-            if hh>3 and rx.random()<.85: c,s,yw=ring(r0,r0+1.9,y,y+hh,i,Lw-.2); add('shell',f'{name}.out{jd}.{sd}.{i}.hut',c,s,yw,on=[id],mat=1,col=rx.choice(SHED+HOME),em=.5,g=name,dist=d_,strong='timber',clear=[f'{name}.out{jd}.{sd}.{(i+q)%n}.hut' for q in (-1,1)]+[f'{name}.{jd+e}.{(i+q)%n}{t_}' for e in (-1,0) for q in (-1,1) for t_ in ('','.low*','.jamb*')]); x_,z_=atx(0,w_-2.0)      # a hut stands on its own gallery and against its own wall, with a gap to the next hut; dress((x_,y+1.6,z_),(Lw*.86,3.2,.25),yw,8,WOOD,p=(Lw*.43,),dist=d_,seed=i*7+jd); street_things(atx,Lw*.8,y,w_-1.9,12,yw,d_,rx); grow(atx,Lw*.9,y+3.6,y+hh,w_-1.9,yw,d_,rx,1.1,1.5); shanty(atx,Lw*.9,y+hh,w_-1.9,1.9,yw,d_,rx,5.)
+            if hh>3 and rx.random()<.85: c,s,yw=ring(r0,r0+1.9,y,y+hh,i,Lw-.2); add('shell',f'{name}.out{jd}.{sd}.{i}.hut',c,s,yw,on=[id],mat=1,col=rx.choice(SHED+HOME),em=.5,g=name,dist=d_,strong='timber',clear=[f'{name}.out{jd}.{sd}.{(i+q)%n}.hut' for q in (-1,1)]+[f'{name}.{jd+e}.{(i+q)%n}{t_}' for e in (-1,0) for q in (-1,1) for t_ in ('','.low*','.jamb*')]+[f'{name}.{jd-1}.{i}{t_}' for t_ in ('','.low*','.jamb*')]+[f'{name}.out{jd}.{sd}.{(i+q)%n}.gallery' for q in (-1,1)]); x_,z_=atx(0,w_-2.0)      # a hut stands on its own gallery and against its own wall, with a gap to the next hut; dress((x_,y+1.6,z_),(Lw*.86,3.2,.25),yw,8,WOOD,p=(Lw*.43,),dist=d_,seed=i*7+jd); street_things(atx,Lw*.8,y,w_-1.9,12,yw,d_,rx); grow(atx,Lw*.9,y+3.6,y+hh,w_-1.9,yw,d_,rx,1.1,1.5); shanty(atx,Lw*.9,y+hh,w_-1.9,1.9,yw,d_,rx,5.)
         # outside: buttress ribs, and strips of windows cut through the drum
         if i%2==0: t=wt(-120); a=2*math.pi*i/n; r=rb+wt(rf)+.8; dress((x0+math.cos(a)*r,(rf+TL[0])/2,z0+math.sin(a)*r),(1.7,rf-TL[0],1.9),90-math.degrees(a),0,CONC,dist=d_)
         rx=random.Random(f'w{name}{i}'); y=TL[0]+8+rx.uniform(0,20); a=2*math.pi*(i+.5)/n; ca,sa=math.cos(a),math.sin(a)
@@ -343,10 +350,10 @@ def hollow_build(T):
     for k,i in enumerate(T['bare']):                    # lifts up a bare bay
         a=2*math.pi*(i+.5)/n; r=rc-lg-1.4; ty=min(rim(i),TL[-2]+8) ; by=T['TL'][T['first']]; 
         for q in (-1.6,1.6): x_,z_=x0+r*math.cos(a)-q*math.sin(a),z0+r*math.sin(a)+q*math.cos(a); dress((x_,(ty+by)/2,z_),(2.2,ty-by,2.2),math.degrees(-a),3,(.08,.08,.09),t=3,p=(2.2,1),dist=d_); dress((x_,by+(ty-by)*(.35 if q<0 else .7),z_),(1.9,3,1.9),math.degrees(-a),13,(1.,.8,.5),em=2.,dist=d_)
-def truss(name,a,b_,y,w,dep,on,dist=None,train=False,rails=True,street=False,into=.6):
+def truss(name,a,b_,y,w,dep,on,dist=None,train=False,rails=True,street=False,into=.6,big=()):
     """a steel lattice from a to b (x,z), its top at y"""
     # it lies on a seat at each end, held at the far one and free to slide at the tower
-    L=math.hypot(b_[0]-a[0],b_[1]-a[1]); tx,tz=(b_[0]-a[0])/L,(b_[1]-a[1])/L; yw=math.degrees(math.atan2(-tz,tx)); mx,mz=(a[0]+b_[0])/2,(a[1]+b_[1])/2; ss=[seat(f'{name}.seat{i}',*e,y-dep,w,o,dist=dist,into=into) for i,(e,o) in enumerate((((a,b_),on[0]),((b_,a),on[1])))]; free_=ss[0][0] if on[0].split('.')[0] in TOWER else []; id=add('truss',name,(mx,y-dep/2,mz),(L,dep,w),yw,on=[q[0][0] if q[0] else o for q,o in zip(ss,on)],mat=22,g=name,dist=dist,walk=True,clear=[c for q in ss for c in q[1]],pin=[n for q in ss for n in q[0] if n not in free_]); P[-1]['truss']=True; k=max(4,round(L/dep)); st=(.16,.10,.08); dd=P[-1]['dist']
+    L=math.hypot(b_[0]-a[0],b_[1]-a[1]); tx,tz=(b_[0]-a[0])/L,(b_[1]-a[1])/L; yw=math.degrees(math.atan2(-tz,tx)); mx,mz=(a[0]+b_[0])/2,(a[1]+b_[1])/2; ss=[seat(f'{name}.seat{i}',*e,y-dep,w,o,dist=dist,into=into,**(dict(dep=big[0],out=big[1]) if big else {})) for i,(e,o) in enumerate((((a,b_),on[0]),((b_,a),on[1])))]; free_=ss[0][0] if on[0].split('.')[0] in TOWER else []; id=add('truss',name,(mx,y-dep/2,mz),(L,dep,w),yw,on=[q[0][0] if q[0] else o for q,o in zip(ss,on)],mat=22,g=name,dist=dist,walk=True,clear=[c for q in ss for c in q[1]],pin=[n for q in ss for n in q[0] if n not in free_]); P[-1]['truss']=True; k=max(4,round(L/dep)); st=(.16,.10,.08); dd=P[-1]['dist']
     for q in (-1,1):
         off=lambda u,h:(mx+tx*u-tz*q*(w/2-.3),y+h,mz+tz*u+tx*q*(w/2-.3))
         for h in (-.5,-dep+.4): DR.append((2,off(-L/2,h),off(L/2,h),.36,0,st,0,(),dd,None))
@@ -374,6 +381,9 @@ def hop(T,k,y,a,cov=False,w=5.,name=None,face=None,flat=False):
     best=min(np.arange(0,b.len,.5),key=lambda s:(lambda p:abs((p[0]-T['x'])*u[1]-(p[1]-T['z'])*u[0])+(1e6 if (p[0]-T['x'])*u[0]+(p[1]-T['z'])*u[1]<0 else 0)+.02*math.hypot(p[0]-T['x'],p[1]-T['z']))(b.at(s,face if face is not None else front(k,s,y))))
     name=name or f"{T['name']} {k}{int(round(y))}"; e=landing(name,k,best,y,w=max(7.,w),face=face); A=(T['x']+r*u[0],T['z']+r*u[1]); T['doors'][(j,s_)]=(w/2+.1,3.4,2.); rg=random.Random(name); T['gal'][(j,s_)]=(-rg.choice((1,2,3)),rg.choice((1,2,3))); L=math.hypot(e[0]-A[0],e[1]-A[1]); on=(f"{T['name']}.{j-1}.{s_}",f'land.{name}.top'); SPANS.append((name,round(y,1),round(L,1)))
     span_keep(f'bridge {name}',A,e,w,y,9.)
+    if flat and cov:                                     # a flat span can carry the same timber hall
+        r_=truss(name,A,e,y,w,2.8,on); t=math.degrees(math.atan2(-(e[1]-A[1]),e[0]-A[0])); mx,mz=(A[0]+e[0])/2,(A[1]+e[1])/2; dd=P[IX[name]]['dist']
+        roofed(name,mx,mz,y,L-5.,w-.8,t,dd,[f'land.{name}.*']); dress((mx,y+3.9,mz),(L-3.8,.5,w+1.6),t,3,TIN,dist=dd); dress((mx,y+4.5,mz),(L-4.2,.7,w*.4),t,3,TIN,dist=dd); return r_
     return arcbridge(name,A,e,y,w,on=on,covered=cov) if L<37 and not flat else truss(name,A,e,y,w,2.8 if flat else 4.2,on)      # flat: a steel span that slides at the tower, where the tower sinks too far for an arch
 SPANS=[]
 def escalator(k,x,z,y0,y1,name,w=3.4):

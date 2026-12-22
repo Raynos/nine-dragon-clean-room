@@ -81,10 +81,10 @@ def export(sel,name,wind=1.):
         if k=='slab' and L<.4: LEFT.append(q['id']); continue
         if k=='arch' and q.get('ends'):
             (ax,az),(bx,bz)=q['ends']; R=q['rise']; top=q['ay']+R+1.; out.append(dict(r,kind='arch',mat='rc',**{'from':[ax,q['ay'],az],'to':[bx,q['ay'],bz]},rise=top-.45-q['ay'],size=[D,.9],parts=max(6,min(12,int(math.hypot(bx-ax,bz-az)/1.9)))))      # stones of 1.9 m or more: with shorter ones two lie on one seat, and that is a clamp, not a pin
-            n=10                                                               # the solid panel between the arch and the deck
+            n=10                                                               # between the arch and the deck the bridge is HOLLOW, as real ones are: a wall of half a metre along each side, and the deck spans between them. Over the crown, where less than 1.6 m is left, it is solid. From outside, and in the drawing, it looks solid. Tested solid it weighs 1.2 to 1.7 times as much and shears off its seats (124%)
             for m in range(n):
                 t=(m+.5)/n; ya=q['ay']+4*(top-.45-q['ay'])*t*(1-t)+.25; 
-                if top-ya>.5: box(dict(id=f"{q['id']}.fill{m}",group=g),'wall',(ax+(bx-ax)*t,(ya+top)/2,az+(bz-az)*t),(L/n,top-ya,1.),q['yaw'],cell=[9,99,99])
+                wd=D if top-ya<1.6 else .5; [box(dict(id=f"{q['id']}.fill{m+n*e}",group=g),'wall',(ax+(bx-ax)*t+tz*(2*e-1)*(D-wd)/2,(ya+top)/2,az+(bz-az)*t-tx*(2*e-1)*(D-wd)/2),(L/n,top-ya,wd),q['yaw'],cell=[9,99,99]) for e in ((0,1) if wd<D else (0,)) if top-ya>.5]
         elif k=='arch': LEFT.append(q['id']); continue
         elif k=='truss': out.append(dict(r,kind='truss',**{'from':[x-tx*L/2,y+H/2,z-tz*L/2],'to':[x+tx*L/2,y+H/2,z+tz*L/2]},size=[D,H]))
         elif k=='bridge': out.append(dict(r,kind='bridge',**{'from':[x-tx*L/2,y+H/2,z-tz*L/2],'to':[x+tx*L/2,y+H/2,z+tz*L/2]},size=[D,H]))
@@ -101,10 +101,10 @@ def export(sel,name,wind=1.):
                 w0=L*(ri+d0)/(ri+D)-q['gap']-.12; f=((ri+(d0+d1)/2)/(ri+D)*L)/w0; out.append({'id':q['id']+nm,'group':q['id']+nm,'kind':'bridge','from':[float(T0[0]+ox*(ri+d0)),float(y+H/2),float(T0[1]+oz*(ri+d0))],'to':[float(T0[0]+ox*(ri+d1)),float(y+H/2),float(T0[1]+oz*(ri+d1))],'size':[w0,H],'weight':24.5*f,'live':5.*f}); J+=[dict(a=q['id']+nm,b=b0+e,type='pin' if e in os.environ.get('SP','tie').split(',') or b0+e in (q.get('pin') or ()) else 'rest') for e in two if b0+e in have]
             for p_ in out[::-1]:      # the room floor has a seat 0.35 m wide on the beam at the wall. The last metre of floor lies on that beam in short lengths: it stiffens nothing, and its weight and crowd are put on the beam
                 if p_['id']==b0+'ledge': w0=L*(ri+D-.5)/(ri+D)-q['gap']-.12; l_,h_,d_=p_['size']; p_['weight']=24.5*(1+w0*H*.9/(l_*h_*d_)); p_['live']=5.*w0*.9/(l_*d_); break
-        elif g in TOW and q['id'].endswith('.lip') and k=='beam': out.append({'id':q['id'],'group':q['id'],'kind':'bridge','from':[float(x-tx*L/2),float(y+H/2),float(z-tz*L/2)],'to':[float(x+tx*L/2),float(y+H/2),float(z+tz*L/2)],'size':[D,H]}); J+=[dict(a=q['id'],b=f"{q['id'][:-4]}.bracket2",type='pin')] if os.environ.get('LIP')=='pin' and f"{q['id'][:-4]}.bracket2" in have else []
+        elif g in TOW and q['id'].endswith('.lip') and k=='beam': out.append({'id':q['id'],'group':q['id'],'kind':'bridge','mat':'rc','from':[float(x-tx*L/2),float(y+H/2),float(z-tz*L/2)],'to':[float(x+tx*L/2),float(y+H/2),float(z+tz*L/2)],'size':[D,H]}); J+=[dict(a=q['id'],b=f"{q['id'][:-4]}.bracket2",type='pin')] if os.environ.get('LIP')=='pin' and f"{q['id'][:-4]}.bracket2" in have else []
         else:
             p={}
-            if q.get('strong') and (k=='shell' or q['strong']=='steel'): p['mat']=q['strong']
+            if q.get('strong') and (k=='shell' or q['strong']=='steel' or '.hall.' in q['id'] or q.get('frame')): p['mat']=q['strong']
             if q.get('rho'): p['weight']=q['rho']
             if q.get('anchor'): p['anchor']=True         # bolted to the rock, 1,000 kPa. Only with a sum by hand for the bolts in SKELETON.md; every run names these pieces
             if k=='shell' and g in TOW and H>15: p['cell']=[25,25,25]            # a slice of the New Tower is one block
@@ -167,6 +167,8 @@ def export(sel,name,wind=1.):
         fins=[p for p in out if p['id'].startswith(f'land.{nm}.') and p['kind']=='wall']
         if not fins: continue
         cx,cz=B[l['k']].at(l['s'],l['d'][1]+4.); hi=max(f['mid'][1]+f['size'][1]/2 for f in fins)-.6; out.append(dict(id=f'cliff.{nm}',kind='ground',mat='rock',mid=[cx,(hi-262)/2,cz],size=[7,hi+262,8],yaw=B[l['k']].yaw(l['s']))); top_=max(fins,key=lambda f:f['mid'][1]); J+=[dict(a=f['id'],b=f'cliff.{nm}',type='anchor' if f is top_ else 'pin') for f in fins if f['mid'][1]-f['size'][1]/2<hi]      # the top length of the pier is held back by strand anchors in the rock (sum in SKELETON.md); the rest by plain bolts
+    for p in out:                                                               # open shop fronts, until their frames are drawn
+        if p['kind']=='shell' and os.environ.get('FRONT')!='0': p['strength']=p.get('strength',1)*{'rc':1/1.8,'rc_old':1/1.8,'brick':1/1.8,'timber':1/1.6}.get(p.get('mat','rc'),1.)
     lost=[i for i in LEFT if '.haunch' not in i]
     if lost: raise SystemExit(f'teststand.py: {len(lost)} pieces are drawn and would not be tested: {lost[:8]}')
     if LEFT: print(f'   {len(LEFT)} haunches are drawn only: their decks are tested without them')
@@ -236,7 +238,7 @@ def feet_lost(d,c,uncut):
     return sorted(f(City(dict(d,pieces=[dict(p) for p in uncut],joints=[]),log=lambda *a:None))-f(c))
 def touching(d,c):
     """Two things only the real contacts can tell. (1) Asked-for gaps ("none") between pieces that do not touch say nothing, and the tester counts each as an input error: they are taken out, so that an error that is left is a real one.
-    (2) Each foot has its own block of rock, as high as that foot. A piece may stand only on its own block: the block of a higher neighbour beside it is not a wall to lean on, and rock drawn twice does not hold twice."""
+    (2) Each foot has its own block of rock, as high as that foot. A piece may stand only on its own block: the block of a higher neighbour beside it is not a wall to lean on, and rock drawn twice does not hold twice. The same for the blocks of rock that hold bolts."""
     for j in d['joints']:
         if j['b'][-1]=='*' and j['b'] not in c.index: j['wild']=1
     con=c.con; ids=[p['id'] for p in c.pieces]; t={(min(x,y),max(x,y)) for x,y in zip(c.pc[con['a']].tolist(),c.pc[con['b']].tolist())}; n=len(d['joints'])
@@ -253,7 +255,8 @@ def touching(d,c):
     d['joints']=[j for j in d['joints'] if not(j['type']=='none' and j['a'] in c.index and j['b'] in c.index and tuple(sorted((c.index[j['a']],c.index[j['b']]))) not in t)]; n-=len(d['joints']); said={(j['a'],j['b']) for j in d['joints']}|{(j['b'],j['a']) for j in d['joints']}; k=0
     for x,y in t:
         x,y=ids[x],ids[y]
-        if y.startswith('rock:'): x,y=y,x
+        if y.startswith(('rock:','bolt.')): x,y=y,x
+        if x.startswith('bolt.') and not y.startswith(('rock:','cliff.','bolt.')) and (x,y) not in said: d['joints'].append(dict(a=x,b=y,type='none')); k+=1; continue      # a block of rock for bolts holds only the piece it was asked for
         if x.startswith('rock:') and not y.startswith(('rock:','cliff.')) and x.split(':')[1]!=y and x.split(':')[1]!=y.rsplit('.jamb',1)[0] and (x,y) not in said: d['joints'].append(dict(a=x,b=y,type='none')); k+=1
     return n,k
 FINER=dict(foundation=(1,1,1),column=(2,1,2),wall=(1,1,2),retaining=(1,1,2),slab=(1,1,1),beam=(1,2,2),stair=(1,2,2),bridge=(1,2,2),truss=(1,2,2),shell=(1.35,1.35,1.35))      # small blocks, times the fine size: along the piece, up, across
@@ -274,9 +277,10 @@ def fine(d):
             own=p.get('cell',core.KIND[k]['cell']); own=(own,)*3 if isinstance(own,(int,float)) else own; p['cell']=[float(min(o,f*m)) for o,m in zip(own,FINER[k])]
         elif k=='arch' and math.dist(p['from'],p['to'])/int(p.get('parts',10))>3.8: p['parts']=2*int(p.get('parts',10))      # half as long, but not under 1.9 m
     fine.whole=sorted(whole); return d
+DECKS=('bridge','truss','stair','slab','beam')      # what reaches out and would hang by its end alone
 def pins(c):
     """A pin turns freely only if it touches one block on each side. Over four blocks it is four pins with a lever between them, 70 to 80% of a clamp, so a frame that must fall stays up. A row of blocks along the axis is still a hinge that turns one way: allowed under a wall along its length, and under a beam, deck, arch, stair or slab across its length, along the beam it lies on, and between two slabs along the edge they share.
-    Returns [(piece, piece, joints, how far apart in m)] of every pin that breaks this. A wall held to the rock behind it at several heights has ties, not a hinge: those are listed by themselves (pins.tied) and are no error, but the wall is then held against turning."""
+    Returns [(piece, piece, joints, how far apart in m)] of every pin that breaks this. A wall held to the rock behind it at several heights has ties, not a hinge: those are listed by themselves (pins.tied) and are no error, but the wall is then held against turning. The end of a deck or beam in rock is no such wall: several blocks deep and wide it would stand by its end alone, so it is refused like any other."""
     J=np.flatnonzero((c.jt==1)&c.outer&~c.cab); by={}; bad=[]; pins.tied=[]
     for j in J: by.setdefault((min(c.pc[c.ja[j]],c.pc[c.jb[j]]),max(c.pc[c.ja[j]],c.pc[c.jb[j]])),[]).append(j)
     for (x,y),js in by.items():
@@ -284,7 +288,9 @@ def pins(c):
         P=c.jp[js]; P=P-P.mean(0); w,v=np.linalg.eigh(P.T@P); far=float(np.linalg.norm(P,axis=1).max()*2)
         if far<.05: continue
         flat=max(abs(c.jf[j][0][1]) for j in js)<.3
-        if flat and (c.pieces[x]['kind']=='ground')!=(c.pieces[y]['kind']=='ground'): pins.tied.append((c.pieces[x]['id'],c.pieces[y]['id'],len(js),round(far,1))); continue      # a wall held to the rock behind it at several heights: ties, not a hinge
+        earth=[c.pieces[i]['kind']=='ground' for i in (x,y)]; other=c.pieces[y if earth[0] else x]
+        if any(earth) and c.pieces[x if earth[0] else y].get('firm'): continue      # firm rock is a clamp on purpose
+        if flat and earth[0]!=earth[1] and other['kind'] not in DECKS: pins.tied.append((c.pieces[x]['id'],c.pieces[y]['id'],len(js),round(far,1))); continue      # a wall held to the rock behind it at several heights: ties, not a hinge
         ok=False
         if w[1]<=.02*max(w[2],1e-9):                                            # they lie in one line
             if flat and abs(v[1,2])<.3 and all(c.pieces[i]['kind'] in ('slab','bridge','beam','stair','truss') for i in (x,y)): continue      # two slabs or decks end to end, hinged along the edge they share
@@ -293,13 +299,31 @@ def pins(c):
                 if k in ('wall','retaining') and along>.95 or k in ('beam','bridge','truss','stair','slab','arch') and along<.3 and abs(v[1,2])<.3 or k=='beam' and not flat and along>.95: ok=True      # the last: a deck that lies along the top of a beam, square to it or not
         if not ok: bad.append((c.pieces[x]['id'],c.pieces[y]['id'],len(js),round(far,1)))
     return bad
+END=.3      # m. The pins of one end may lie this far apart in height. Judged by the tester's maker, not measured
+def ends(c):
+    """The same rule for the END of a deck, truss, stair, slab or beam, over all pieces it touches there together. A deck set across the seam between two storeys has one pin on the wall below and one on the wall above: pair by pair each looks right, and together they clamp it. So all pins of one end must lie within END of each other in height. What only rests counts too, where there is a pin besides: a pin above and a rest below are a clamp as well. An end that is also cast to something, or that sits in firm rock, is a clamp on purpose, and there the tester checks its bending.
+    Returns [(piece, what it is pinned to, joints, how far apart in height)]"""
+    J=np.flatnonzero(c.outer&~c.cab&~c.lean); by={}; bad=[]
+    for j in J:
+        for me,it in ((c.pc[c.ja[j]],c.pc[c.jb[j]]),(c.pc[c.jb[j]],c.pc[c.ja[j]])):
+            if c.pieces[me]['kind'] not in DECKS or me==it: continue
+            R=c.prot[me]; l=(c.jp[j]-c.pcen[me])@R; S=c.psize[me]; a=0 if S[0]>=S[2] or c.pieces[me]['kind']!='slab' else 2; nrm=np.abs(c.jf[j,0]@R)
+            if c.pieces[me]['kind']=='slab': o=0 if nrm[0]>=nrm[2] else 2; a=o if max(nrm[0],nrm[2])>.7 else max((0,2),key=lambda q:abs(l[q])/S[q])      # a slab has four ends, a deck two
+            if abs(l[a])<S[a]/2-max(.6,.12*S[a]): continue      # along its way, not at its end
+            by.setdefault((me,a,l[a]>0),[]).append((j,it))
+    for (me,_,_),q in by.items():
+        if any(c.jt[j]==0 for j,_ in q) or any(c.pieces[i].get('firm') for _,i in q): continue
+        if not any(c.jt[j]==1 for j,_ in q): continue      # it only lies there
+        y=[float(c.jp[j,1]) for j,_ in q]
+        if max(y)-min(y)>END: bad.append((c.pieces[me]['id'],' + '.join(sorted({c.pieces[i]['id'] for _,i in q})),len(q),round(max(y)-min(y),1)))
+    return bad
 def pincheck(d,c):
     """names every pin that is not one, and stops: such a run is kinder than the truth. PINS=1 runs it all the same, for a look only"""
-    bad=pins(c); n=int(((c.jt==1)&c.outer&~c.cab).sum())
+    bad=pins(c); two={(a,b) for a,b,*_ in bad}|{(b,a) for a,b,*_ in bad}; bad+=[q for q in ends(c) if (q[0],q[1]) not in two]; n=int(((c.jt==1)&c.outer&~c.cab).sum())
     if pins.tied: print(f'   TIED TO THE ROCK at several heights, so held against turning: {len(pins.tied)}',[a if not a.startswith(('rock','cliff')) else b for a,b,_,_ in pins.tied[:8]])
     if not bad: print(f'   pins: {n} joints, each on one block or along its axis'); return
-    print(f'   NOT PINS: {len(bad)} pins lie on several blocks and hold like clamps:',', '.join(f'{a} on {b} ({m} joints, {w} m)' for a,b,m,w in bad[:12]))
-    if os.environ.get('PINS')!='1': raise SystemExit(f'teststand.py: {len(bad)} pins hold like clamps, so there is no result. Give each one block on both sides (a plinth on a wide pad). PINS=1 runs it all the same, for a look only')
+    print(f'   NOT PINS: {len(bad)} pins lie on several blocks or at several heights and hold like clamps:',', '.join(f'{a} on {b} ({m} joints, {w} m)' for a,b,m,w in bad[:12]))
+    if os.environ.get('PINS')!='1': raise SystemExit(f'teststand.py: {len(bad)} pins hold like clamps, so there is no result. Give each one block on both sides (a plinth on a wide pad), and give the end of a deck pins at one height only, also where it meets two pieces one above the other. If the end is meant to be clamped, draw it so: fix=[...] to a piece strong enough to take it, and the tester checks its bending. PINS=1 runs it all the same, for a look only')
 def slivers(c,part=.25):
     """Joints much narrower than both blocks they join: two pieces cut on lines that do not meet. Such a sliver can read as the worst spot of a whole wall. Returns [(piece, piece, width, share of the narrower block)], worst first. A warning only"""
     J=np.flatnonzero(c.outer&~c.cab&~c.lean&~c.isground[c.ja]&~c.isground[c.jb]); out=[]
@@ -326,6 +350,7 @@ def run(names,blast=None,v=0,sel=None,name=None,tester=None):
     c0=City(json.loads(json.dumps(d)),log=lambda *a:None); gaps=touching(d,c0); lone=feet_lost(d,c0,export.uncut); pincheck(d,City(json.loads(json.dumps(d)),log=lambda *a:None)); fw,want,got,lost=set_wind(d,c0); d=double(d,float(os.environ.get('LOAD','1'))); t=time.time()
     if tester: r=tester.run(d,blast,threads=int(os.environ.get('THREADS','4'))); s=r.summary(); err=r.err; nb,nj=s['blocks'],s['joints']; near=r.near_miss; push=rockpush=None
     else: c=wind.put(City(d,log=lambda *a:None)); push=[float(np.abs(w[~c.isground]).sum())/1000 for w in (c.wx,c.wz)]; rockpush=[float(np.abs(w[c.isground]).sum())/1000 for w in (c.wx,c.wz)]; r=core.Run(c,blast=blast,log=lambda *a:None,**({'max_rounds':int(os.environ['ROUNDS'])} if os.environ.get('ROUNDS') else {})).go()
+    if os.environ.get('LOOK')=='1': print('   FIRST LOADS ONLY, for a readout (lines.py). No verdict'); return None
     if getattr(r,'stopped',False) or (tester and any('NOT FINISHED' in str(e) for e in err)): raise SystemExit(f'NOT FINISHED: {name or names} was cut off at its round limit. No verdict, and no count')
     if not tester: s=r.summary(); err=c.err; nb,nj=c.nb,c.nj; near=core.near_miss(c,r)
     err=[*err,*(e for e in c0.err if 'touches none' in e)]; rep=r.report(); print(f'== {name or names}: {len(d["pieces"])} pieces, {nb} blocks, {nj} joints; feet not fully on ground: {len(notes)} {notes[:4]}; input errors {len(err)} {err[:3]}; {gaps[0]} asked-for gaps were gaps already, {gaps[1]} leanings on the rock of another foot taken away',flush=True)
