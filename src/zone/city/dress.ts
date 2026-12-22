@@ -20,22 +20,14 @@ import { paneMaterial, paneMesh } from '../../look/parts/panes';
 import { CityAir } from '../../look/light/air';
 import type { Turned } from '../../look/light/boxes';
 import { scanMaterial, weather, type Weather } from '../../look/scans/material';
-import { grilleFrame, shutter } from '../../look/kit/wreck';
-import { Shape } from '../../look/parts/shape';
 import { CARDS, FAR, NEAR, away, inside, looksOf, spread, type Asked, type Card, type Looks, type Way } from './district';
+import { gatesOf } from './gates';
 import type { Ground } from '../grounds';
-import { gateSolid } from './edge';
 import type { Extra, Game } from '../../../pages/one/types';
 
 interface In { card: Card; looks: Looks; group: THREE.Group; body: { remove(): void } | null; /** what is this district's alone, and goes with it */ own: { dispose(): void }[]; /** what moves by itself, to where it is after so many seconds */ moves: ((s: number) => void)[]; /** its people, once there is a game */ lives?: Extra | 'comes' }
 export interface City { renderer: THREE.WebGPURenderer; scene: THREE.Scene; camera: THREE.PerspectiveCamera; /** what stands in the light's way in the whole city */ stands: readonly Turned[]; /** the hour, 0 to 24 */ clock: number; wear: Wear; phone: boolean; done: NonNullable<Asked['done']>; /** these boxes of the city are drawn, or not */ hides(card: Card, yes: boolean): void; /** solid things, and the way to take them out again */ solid(boxes: Solid[]): { remove(): void }; /** and what only the lens keeps out of */ veils(boxes: Veil[]): { dispose(): void }; /** none while the city opens */ game(): Game | null }
 
-/** The closed gates of the open part's border, as a look: a steel shutter in its frame across each way. It has one side only, turned to those
- *  who may not go out */
-const gatesOf = (ways: readonly Way[]): Looks => ({
-  look: { shapes: {}, movers: ways.map(({ at, facing, wide, high }, i) => { const shape = new Shape(); shutter(shape, { seed: i + 1, wide, high }); grilleFrame(shape, { seed: i + 1, wide, high }); return { shape, at: (_: number, m: THREE.Matrix4) => { m.makeRotationY(facing + Math.PI).setPosition(at.x, at.y, at.z); } }; }) },
-  solids: ways.map(({ at, facing, wide, high }) => ({ x: at.x, y: at.y + high / 2, z: at.z, hx: wide / 2, hy: high / 2, hz: 0.1, yaw: facing })), lamps: [], ground: { solids: ways.map(gateSolid) },
-});
 const GATES = 'gates', gatesCard = (ways: readonly Way[]): Card => { const of = (f: (...n: number[]) => number, k: 'x' | 'y' | 'z'): number => f(...ways.map((w) => w.at[k])); return { id: GATES, number: 0, name: '', spots: {}, box: { min: { x: of(Math.min, 'x'), y: of(Math.min, 'y'), z: of(Math.min, 'z') }, max: { x: of(Math.max, 'x'), y: of(Math.max, 'y'), z: of(Math.max, 'z') } } }; };
 
 export class Dress {
