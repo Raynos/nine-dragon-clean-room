@@ -14,11 +14,12 @@ WHAT. One run as drawn, then five with the weight of every piece changed by abou
     OPEN             anything else, with what went wrong. After the first run that doesn't stand a group of more than 60 s a run is not tried further
 WHAT OPENS (the owner, 22 December, DECISIONS.md, "The city goes faster"). A group opens once nothing falls in one full storm, with CITYWIND and FOUR=1, whatever a designer's own run said.
 What falls only with moved cuts, or is worked over 85%, goes on the list "look closer" and stops nobody. Two exceptions. A bridge with a hall, a house or a street on it (the coordinator, 22 December) opens if nothing falls
-as cut and nothing in the settled pass, at 3 m or finer; if it falls only in the coarse moved pass it opens, and goes on the list of what is weak but allowed. A settled pass that was not asked counts as fallen.
+as cut, and in the settled pass, at 3 m or finer, no bridge falls, nothing on one, nothing he walks on, lives in or passes beneath. Any other piece that falls there really falls: it is listed as to be mended.
+What falls only in the coarse moved pass is weak but allowed. A settled pass that was not asked counts as fallen.
 The Red Door and its neighbours keep the strict test: five times shaken, moved cuts, nothing falls in any pass, nothing over 85%. The table marks which passes are still old, and lists those that still wait.
 HARDEST (Worst in the table) is the hardest worked place of the run as drawn, in percent of its limit."""
 import os; os.environ['VECLIB_MAXIMUM_THREADS'] = '1'      # before numpy is loaded, see lifted.py
-import json, re, sys, time
+import json, math, re, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.dont_write_bytecode = True; sys.path.insert(0, HERE)
 import numpy as np, lifted
 RUNS, BY = int(os.environ.get('RUNS', 5)), float(os.environ.get('BY', .001))
@@ -81,6 +82,36 @@ def windy(q): return q.get('wind') == 'city'      # rows from before 22 December
 def finely(q): return bool(q.get('four'))      # beams and floors under a post in four blocks or more, fourcut.py
 
 
+WALKED = ('slab', 'flight', 'stair', 'bridge', 'truss')      # what he may walk on, by kind: the drawing doesn't say which floors are ways, so every one counts
+
+
+def harm(ids, PC, bridges, margin=1.):
+    """{fallen piece: why it closes a group, or ''}. It closes if it is a bridge that carries something, stands on one, is walked on or lived in, or if a way or a home lies anywhere beneath it (in plan, 1 m to spare).
+    Rock is not looked at: a path on bare rock beneath is not seen. A piece the drawing doesn't know by name closes"""
+    I = {p['id']: p for p in PC}; out = {}
+    def known(i):
+        for pre in ('peg.', 'grout.', 'stub.', 'pad.'): i = i.removeprefix(pre)
+        while i not in I and '.' in i: i = i.rsplit('.', 1)[0]
+        return I.get(i)
+    def over(p, q):
+        a = math.radians(q.get('yaw', 0)); w = math.hypot(p['size'][0], p['size'][2])/2+margin; dx, dz = p['c'][0]-q['c'][0], p['c'][2]-q['c'][2]; u, v = dx*math.cos(a)-dz*math.sin(a), dx*math.sin(a)+dz*math.cos(a)
+        return abs(u) < q['size'][0]/2+w and abs(v) < q['size'][2]/2+w and q['c'][1]+q['size'][1]/2 < p['c'][1]
+    for i in ids:
+        p = known(i)
+        if not p: out[i] = 'unknown to the drawing'; continue
+        todo, seen, on = [p], set(), None
+        while todo and not on:
+            q = todo.pop()
+            if q['id'] in seen: continue
+            seen.add(q['id']); on = q['g'] if q['g'] in bridges else None; todo += [I[o] for o in q['on'] if o in I]
+        if p['g'] in bridges: out[i] = 'a bridge'
+        elif on: out[i] = 'stands on '+on
+        elif p['kind'] in WALKED: out[i] = 'walked on'
+        elif p['kind'] == 'shell': out[i] = 'lived in'
+        else: q = max((q for q in PC if q['kind'] in WALKED+('shell',) and q['id'] != p['id'] and over(p, q)), key=lambda q: q['c'][1]+q['size'][1]/2, default=None); out[i] = f"{p['c'][1]-q['c'][1]-q['size'][1]/2:.0f} m above {q['id']}" if q else ''
+    return out
+
+
 MANY = 2000      # spans that the settling pass still takes on in one group
 
 
@@ -104,13 +135,18 @@ def old(q): return ', '.join(w for w, ok in (('wind', windy(q)), ('cut', finely(
 def strict(q): return q['say'].startswith('stands') and not old(q) and moved(q) in ('ok', 'none')      # the stricter rule: it stood with the cuts moved too
 
 
+def harmless(s):
+    """something fell in the settled pass, but no bridge, nothing on one, nothing walked on or lived in, and no way or home beneath"""
+    return bool(s and s.get('asked') is not False and s['fell'] and s.get('harm') and not any(s['harm'].values()))
+
+
 def opens(k, q):
     """yes, no, or - for a pass that is still missing"""
     s, m = q.get('settled'), moved(q)
     if not q['say'].startswith('stands'): return 'no'
     if old(q): return '-'
     if k in STRICT: return '-' if m == '-' or q['asked'] < 5 else 'no' if m not in ('ok', 'none') or s and not s['stands'] or top(q) > 85 else 'yes'
-    if q.get('bridges'): return '-' if not s or s.get('missed') else 'yes' if s['stands'] else 'no'
+    if q.get('bridges'): return '-' if not s or s.get('missed') else 'yes' if s['stands'] or harmless(s) else 'no'
     return 'yes'
 
 
@@ -139,7 +175,7 @@ def table(files):
 def lines(rows):
     O = {k: opens(k, q) for k, q in rows.items()}; n = len(rows); by = lambda v: [k for k in rows if O[k] == v]
     out = [f"{len(by('yes'))} of {n} groups open: nothing falls in one full storm (the owner's rule). By the stricter rule, with the cuts moved too, {sum(map(strict, rows.values()))} of {n} stand. This table decides, not a designer's own run.",
-           "Opens: '-' is a pass still missing, 'no' that something falls. A bridge with a hall, a house or a street on it (*) must also stand in the settled pass. The Red Door and its neighbours (**): nothing falls in any pass, five of them shaken, nothing over 85%.",
+           "Opens: '-' is a pass still missing, 'no' that something falls. A bridge with a hall, a house or a street on it (*) must also stand in the settled pass, with all he walks on, lives in or passes beneath. The Red Door and its neighbours (**): nothing falls in any pass, five of them shaken, nothing over 85%.",
            "Moved: bridges, beams and floors over 6 m that carry something, with their cuts moved by half a block. A fall there can be the coarse cut's doing. Settled: the same pieces cut at 3 m or finer between whole ends. What falls there is a fault.",
            "In both: ok, how many blocks fell, none (nothing to cut), clamp (no result), - (missing); unasked is more than 2,000 such pieces, and counts as fallen.",
            "Old: the pass had only its own wind, or the old cut. Its percentage can be too low. No percentage is settled: the road on legs reads 39 with the old cut, 71 with the finer one and 40 with its cuts moved.", '',
@@ -149,11 +185,14 @@ def lines(rows):
     for k, q in S: out.append(f"| {short(k, q):20s} | {O[k]:5s} | {look(q):11s} | {format(top(q), '4.0f')+'%' if not q['runs'][0]['fell'] else ' fell'} | {moved(q):5s} | {settled(q):7s} | {'both' if ',' in old(q) else old(q):4s} |")
     at = lambda p: f" at ({', '.join(map(str, p))})" if p else ''
     f = lambda w: ', '.join(f'{x[0]} {x[1]}% {x[2]}{at(x[3:] and x[3])}' for x in w[:8])+(f' and {len(w)-8} more' if len(w) > 8 else '')
+    hurt = lambda z: ', '.join(f"{i}{at((z.get('at') or {}).get(i))}{' ('+w+')' if w else ''}" for i, w in sorted((z.get('harm') or {}).items(), key=lambda t: not t[1])[:6])+(f" and {len(z['harm'])-6} more" if len(z.get('harm') or ()) > 6 else '')
     gone = lambda m: f"{m['fell']} fall"+(': '+', '.join(i+at(p) for i, p in list((m.get('at') or {}).items())[:4]) if m.get('at') else '')
     def said(q):      # both results, always
-        m, z = q.get('moved'), q.get('settled'); return [x for x in (f"with moved cuts {gone(m)}" if m and not m['stands'] else '', '' if not z else f"at 3 m or finer {gone(z)}" if not z['stands'] and z.get('asked') is not False else f"not asked at 3 m, {z['n']} beams: counts as fallen" if not z['stands'] else 'at 3 m or finer nothing falls' if m and not m['stands'] else '') if x]
+        m, z = q.get('moved'), q.get('settled'); return [x for x in (f"with moved cuts {gone(m)}" if m and not m['stands'] else '', '' if not z else f"at 3 m or finer {z['fell']} fall: {hurt(z)}" if not z['stands'] and z.get('asked') is not False else f"not asked at 3 m, {z['n']} beams: counts as fallen" if not z['stands'] else 'at 3 m or finer nothing falls' if m and not m['stands'] else '') if x]
     def worn(q): return [f(q['runs'][0].get('weak') or []) or f"{q['hardest']:.0f}% {q['runs'][0]['where']}"] if q['hardest'] > 85 else [f"{top(q):.0f}% with moved cuts, {q['moved']['where']}"] if top(q) > 85 else []
     if by('no'): out += ['', "Doesn't open:"]+[f"- {k}: "+'; '.join(([why(q)] if not q['say'].startswith('stands') else [])+said(q)+worn(q)*q['say'].startswith('stands')) for k, q in S if O[k] == 'no']
+    fix = [(k, q['settled']) for k, q in S if O[k] != 'no' and q.get('settled') and q['settled']['fell']]
+    if fix: out += ['', 'Falls, to be mended (it closes nothing, but it really falls):']+[f"- {k}: {z['fell']} blocks: {hurt(z)}" for k, z in fix]
     if any(look(q) and O[k] != 'no' for k, q in S): out += ['', 'Weak but allowed, with the place (east, up, south) and the number:']+[f"- {k}: "+'; '.join(said(q)+worn(q)) for k, q in S if look(q) and O[k] != 'no']
     for w in sorted({f"Drawn at {q['drawn']}, city {q['city']}, tester {q['tester']}, wind {'as in the whole city' if q.get('wind') == 'city' else 'of the group alone'}, beams under posts {'in four blocks or more' if q.get('four') else 'as the tester cuts them'}" for q in rows.values()}): out.append('' if not w else '\n'+w)
     return '\n'.join(out)
@@ -175,7 +214,7 @@ def main(asked):
                 was = rows[name].get('moved') or {}; n = was.get('pieces', 0); G = {p['id']: p['g'] for p in T.PC}
                 if not rows[name]['say'].startswith('stands') or not was.get('fell') and not rows[name].get('bridges'): continue      # nothing to settle
                 if n > MANY: rows[name]['settled'] = dict(asked=False, n=n, stands=False, fell=0, refused=[], missed=[], where=''); json.dump(rows, open(out, 'w'), indent=0); print(f"SETTLED | {name} | NOT ASKED: {n} spans, more than {MANY}. That counts as fallen", flush=True); continue
-            x = once(lifted.cut(T, g)[2], 0); w = lifted.sawn; m = rows[name][key] = dict(by=float(os.environ['MOVED']), pieces=len(w['moved']), refused=w['refused'], **{k: x[k] for k in ('stands', 'say', 'fell', 'of', 'hardest', 'where', 'weak', 'down', 'at')}); m.update(missed=[i for i in w['refused'] if G.get(i) in rows[name]['bridges']]) if key == 'settled' else None; None
+            x = once(lifted.cut(T, g)[2], 0); w = lifted.sawn; m = rows[name][key] = dict(by=float(os.environ['MOVED']), pieces=len(w['moved']), refused=w['refused'], **{k: x[k] for k in ('stands', 'say', 'fell', 'of', 'hardest', 'where', 'weak', 'down', 'at')}); m.update(missed=[i for i in w['refused'] if G.get(i) in rows[name]['bridges']], harm=harm(x['down'], T.PC, set(rows[name]['bridges']))) if key == 'settled' else None; None
             print(f"{key.upper()} {moved(rows[name]) if key == 'moved' else 'ok' if m['stands'] else m['fell'] or 'open'!s:8s}| {name[:40]} | {m['fell']} of {m['of']} fell | hardest {m['hardest']:.0f}% {m['where']} | cuts moved in {m['pieces']} pieces{', '+str(len(m['refused']))+' refused, a pin would clamp: '+' '.join(m['refused'][:4]) if m['refused'] else ''} | {tester} | {time.time()-t:.0f} s", flush=True); json.dump(rows, open(out, 'w'), indent=0); continue
         q = shake((lambda: lifted.saved(f)) if f else (lambda: lifted.cut(T, g)[2])); sel = [] if f else T.pick(g); have = {x['id'] for x in sel}; braced = sorted({x['g'] for x in T.PC if x['id'] not in have and have & {*x['on'], *(x['fix'] if isinstance(x.get('fix'), list) else [])}}) if sel else []; q.update(four=lifted.sawn if not f else None, bridges=laden(sel), leftOut=braced, missing=len({o for x in sel for o in x['on'] if o != 'rock' and o not in have}), group=g, tester=tester, wind='city' if lifted.WIND and not f else 'own', drawn=os.environ.get('DRAWN') or V.get('commit', '?'), city=V.get('id', '?'))
         if q['missing'] and not q['runs'][0]['stands']: q['say'] = 'NOT ALONE'
@@ -208,6 +247,11 @@ def check():
     ask('a bridge with a hall on it opens if nothing falls as cut and nothing at 3 m, whatever the coarse moved pass says', [opens('a', x) for x in (B(None, m=M(0)), B(M(0), m=M(68)), B(M(2), m=M(0)), B(M(0), m=M(0), say='OPEN'))], ['-', 'yes', 'no', 'no'])
     ask('   not asked counts as fallen, a bridge that kept its cuts is no result', [(opens('a', x), settled(x)) for x in (B(U, m=M(9)), B(dict(M(0), missed=['b']), m=M(0)))], [('no', 'unasked'), ('-', 'clamp')])
     ask('the Red Door needs all: five shaken, moved, not over 85%', [opens(STRICT[0], x) for x in (q(m=M(0)), q(m=M(0), asked=5), q(asked=5), q(m=M(0), asked=5, h=86.), q(m=M(2), asked=5), q(m=M(2), asked=5, settled=M(0)))], ['-', 'yes', '-', 'no', 'no', 'no'])
+    D = lambda i, kind, y, g='x', on=(), x=0., size=(4., 1., 4.): dict(id=i, kind=kind, c=[x, y, 0.], size=list(size), yaw=0, on=list(on), g=g)
+    PC = [D('br', 'truss', 20., 'br'), D('wall', 'wall', 22., 'hall', ['br']), D('lamp', 'beam', 24., 'hall', ['wall']), D('street', 'slab', 0.), D('arm', 'beam', 12.), D('far', 'beam', 12., x=50.), D('low', 'beam', -9.), D('home', 'shell', 5., x=90.), D('fin', 'wall', 30., x=90.)]
+    ask('what closes a group and what only wants mending', harm(['br', 'lamp', 'street', 'arm', 'arm.jamb1', 'far', 'low', 'home', 'fin', 'peg.none'], PC, {'br'}), {'br': 'a bridge', 'lamp': 'stands on br', 'street': 'walked on', 'arm': '12 m above street', 'arm.jamb1': '12 m above street', 'far': '', 'low': '', 'home': 'lived in', 'fin': '24 m above home', 'peg.none': 'unknown to the drawing'})
+    ask('   and so a bridge group opens or not', [opens('a', B(dict(M(2), harm=h, at={'far': [1, 2, 3]}), m=M(5))) for h in ({'far': ''}, {'far': '', 'arm': '12 m above street'}, {})], ['yes', 'no', 'no']); ask('   but never the Red Door', opens(STRICT[0], q(m=M(0), asked=5, settled=dict(M(2), harm={'far': ''}))), 'no')
+    ask('   and the mending is listed with its place', 'to be mended (it closes nothing, but it really falls):\n- w: 2 blocks: far at (1, 2, 3)' in lines({'w': B(dict(M(2), harm={'far': ''}, at={'far': [1, 2, 3]}), m=M(5))}), True)
     ask('look closer', [look(x) for x in (q(), q(h=86.), q(m=M(68)), q(m=M(68), h=86.), q('OPEN'))], ['', 'over 85%', 'moved', 'both', ''])
     ask('which bridges carry something', laden([dict(id='t', g='arch to gauge', kind='truss', on=[]), dict(id='w', g='hall', kind='wall', on=['t']), dict(id='u', g='road E', kind='truss', on=[]), dict(id='x', g='cross E.1', kind='truss', on=[])]), ['arch to gauge', 'cross E.1'])
     t_ = lines({'a': q(m=M(68)), 'b': q(wind='own'), 'c': q(m=M(0), bridges=['b'], settled=M(0)), 'd': q('OPEN')}); ask('the first line has both numbers, and the table fits', (t_.startswith('2 of 4 groups open'), 'cuts moved too, 1 of 4 stand' in t_, {len(l) for l in t_.split('\n') if l.startswith('|')}, 'a: with moved cuts 68 fall' in t_), (True, True, {79}, True))
