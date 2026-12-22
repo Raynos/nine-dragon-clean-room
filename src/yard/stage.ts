@@ -35,8 +35,8 @@ export class Stage {
     s.background = dusk; s.fog = new THREE.Fog(dusk, 22, 75);
     s.add(new THREE.HemisphereLight(0x9db8dc, 0x4a4038, 1.5));
     const rim = new THREE.DirectionalLight(0x7fb0ff, 1.3); rim.position.set(-9, 6, -12); s.add(rim);
-    sun.castShadow = true; sun.shadow.mapSize.setScalar(shadow); sun.shadow.normalBias = 0.03; sun.shadow.bias = -0.0004;
-    Object.assign(sun.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 50 });
+    sun.castShadow = true; sun.shadow.mapSize.setScalar(shadow); sun.shadow.normalBias = 0.006; sun.shadow.bias = -0.0002; // (more, and the shadow comes away from the sole it belongs to)
+    Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 40 });
     s.add(sun, sun.target);
     this.follow({ x: 0, y: 0, z: 0 });
   }

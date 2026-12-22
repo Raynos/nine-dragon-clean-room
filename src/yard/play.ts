@@ -71,7 +71,8 @@ export async function play(stage: Stage, q: URLSearchParams): Promise<Record<str
   const aside = q.get('cam') === 'side', mid = { x: 0, z: 4.7 };
   const was = { ...hero.pos }, feet = { ...hero.pos }, turned = { x: 0, y: 0 };
   const show = (dt: number, k: number) => {
-    const gone = fight.slowed(dt), aspect = stage.camera.aspect;
+    // (held for a blow, both of them are held: nothing in them goes on)
+    const gone = fight.frozen ? 0 : fight.slowed(dt), aspect = stage.camera.aspect;
     for (const a of ['x', 'y', 'z'] as const) feet[a] = Math.abs(hero.pos[a] - was[a]) > 2 ? hero.pos[a] : was[a] + (hero.pos[a] - was[a]) * k;
     framing.update(dt, feet, aspect);
     cam.update(dt, feet, aspect, fight.fighting ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) }, input.move);

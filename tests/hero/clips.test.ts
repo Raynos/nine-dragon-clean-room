@@ -10,22 +10,25 @@ import { M } from '../../src/metrics';
 import { aimOf, jumps, lowest, offMan, Stand, type Frame } from './clip-check';
 
 const RADIUS = 0.4;
-interface Verdict { off: number; aim: number; low: number; sole: number; slide: number; jumps: ReturnType<typeof jumps>; ahead: number }
+interface Verdict { off: number; aim: number; low: number; sole: number; slide: number; jumps: ReturnType<typeof jumps>; ahead: number; lifts: number }
 /** plays one blow of `move`'s timing over a body at rest and measures it; the man stands where the step in leaves him */
 function judge(move: { wind: number; active: number; end: number; reach: number }, at: (stand: Stand, t: number) => void): Verdict {
   const s = new Stand().rest(0.8), gap = RADIUS + move.reach * 0.55, from = s.frames.length - 3; // (with the last of his rest: the way in may not jump either)
   let hit: Frame | null = null;
   const strike: Frame[] = [];
+  let lifts = 0; const feet = s.hero.anim.feet, down = { L: true, R: true };
+  const watch = () => { for (const sd of ['L', 'R'] as const) { if (down[sd] && !feet[sd].planted) lifts++; down[sd] = feet[sd].planted; } };
   for (let i = 1; i * M.tick < move.end + 1e-6; i++) {
     const t = i * M.tick;
     at(s, t);
-    const f = s.tick();
+    const f = s.tick(); watch();
     if (!hit && t >= move.wind - 1e-6) hit = f;
     if (t > move.wind * 0.7 && t < move.wind + move.active + 1e-6) strike.push(f);
   }
-  s.st.clip = s.st.action = null; s.rest(0.6);
+  s.st.clip = s.st.action = null;
+  for (let i = 0; i < 60; i++) { s.tick(); watch(); }
   const own = s.frames.slice(from);
-  return { off: offMan(hit!, gap), aim: Math.abs(aimOf(hit!)), low: lowest(own), sole: Math.min(...own.map((f) => f.sole)), slide: Math.max(...own.map((f) => f.slide)), jumps: jumps(own), ahead: Math.max(...strike.map((f) => Math.abs(aimOf(f)))) };
+  return { off: offMan(hit!, gap), aim: Math.abs(aimOf(hit!)), low: lowest(own), sole: Math.min(...own.map((f) => f.sole)), slide: Math.max(...own.map((f) => f.slide)), jumps: jumps(own), ahead: Math.max(...strike.map((f) => Math.abs(aimOf(f)))), lifts };
 }
 /** what is wrong with a clip, in words; none is a pass */
 function faults(v: Verdict): string[] {
@@ -36,6 +39,8 @@ function faults(v: Verdict): string[] {
   if (v.low < 0) out.push(`the blade is ${(-v.low).toFixed(2)} m under the floor`);
   if (v.sole < -0.02) out.push(`a sole is ${(-v.sole * 100).toFixed(1)} cm under the floor`);
   if (v.slide > 0.03) out.push(`a planted foot slides ${(v.slide * 100).toFixed(1)} cm`);
+  // (two steps in, two back to where he stands: a foot that lifts more often is shuffling, or hovers when it should stand)
+  if (v.lifts > 4) out.push(`his feet leave the floor ${v.lifts} times`);
   for (const j of v.jumps) out.push(`the ${j.joint} jumps ${j.m.toFixed(2)} m`);
   return out;
 }
@@ -48,6 +53,10 @@ describe('the sword', () => {
   });
   it.each([['sweep', WEAPONS.jian.heavy], ['rise', LIFT]] as const)('and so does %s, one of the two heavy ones', (name, m) => {
     expect(faults(judge(m, (s, t) => { s.st.clip = { name, u: phaseOf(t, m.wind, m.active, m.end) }; }))).toEqual([]);
+  });
+  it('a front foot that is picked up again and again while he stands on it is caught: so it was in the thrust', () => {
+    const m = WEAPONS.jian.lights[2], bad = (s: Stand) => { (s.hero.anim as unknown as { reaches: () => number }).reaches = () => 0.74; };
+    expect(faults(judge(m, (s, t) => { bad(s); s.st.clip = { name: 'thrust', u: phaseOf(t, m.wind, m.active, m.end) }; })).join()).toMatch(/his feet leave the floor \d+ times/);
   });
   it('so does the whole chain, one out of the other, and the blade is fastest at the hit or just after', () => {
     const s = new Stand().rest(0.8);

@@ -12,6 +12,7 @@ import type { FacePose } from '../hero/anim/face';
 import { COURIER_OUTFIT } from '../hero/garments';
 import { GANG, type GangKind } from '../hero/gang';
 import { create, type Hero } from '../hero/hero';
+import type { Tier } from '../hero/params';
 import type { HeroActionName, HeroState } from '../hero/state';
 import { M } from '../metrics';
 
@@ -22,7 +23,7 @@ const OLD: Readonly<Record<string, HeroActionName>> = { 'hook reversal': 'backha
 const oldClock = (u: number): number => (u < 1 ? u : u < 2 ? 1 + 0.25 * (u - 1) : 1.25 + 0.75 * (u - 2));
 
 export class HeroBody {
-  readonly body: Hero = create({}, 1, 'hero', { outfit: COURIER_OUTFIT });
+  readonly body: Hero;
   readonly st: HeroState = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: true };
   private hurt = Infinity; private from = 0; private wards = 0; private lain = 0;
   private readonly near = new Vector3(); private readonly far = new Vector3();
@@ -34,13 +35,14 @@ export class HeroBody {
     grip.updateWorldMatrix(true, false);
     return [this.near.set(0, 0.42, 0).applyMatrix4(grip.matrixWorld), this.far.set(0, 0.825, 0).applyMatrix4(grip.matrixWorld)];
   }
-  constructor(private readonly fight: Fight) {
+  constructor(private readonly fight: Fight, tier: Tier = 'hero') {
+    this.body = create({}, 1, tier, { outfit: COURIER_OUTFIT });
     fight.on((e) => { if (e.type === 'hurt') { const p = e.tell.foe.pos, me = fight.hero.pos; this.hurt = 0; this.from = Math.atan2(p.x - me.x, p.z - me.z); } });
   }
   draw(dt: number, feet: Vec): void {
     const { st, fight } = this, { hero: h, fighter } = fight, a = fighter.act;
     this.hurt += dt; this.wards = fighter.parrying > 0 ? this.wards + dt : 0; this.lain = fighter.down ? this.lain + dt : 0;
-    Object.assign(st.pos, feet);
+    st.pos.x = feet.x; st.pos.y = feet.y - M.bodySkin; st.pos.z = feet.z; // (a body rides its skin's width over the floor; its soles do not)
     st.facing = h.facing; st.vel = h.vel; st.grounded = h.grounded; st.sprinting = h.sprinting; st.hookTarget = h.zip?.a ?? h.hook ?? null;
     st.mode = fighter.down ? 'down' : h.st; st.down = fighter.down ? { t: this.lain, up: Infinity, knee: true } : null;
     st.travelling = !fighter.down && h.st === 'move';
@@ -70,23 +72,23 @@ export class FoeBody {
   readonly body: Hero;
   readonly st: HeroState = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: true };
   private last: Foe['struck'] = null; private readonly blow = { from: 0, t: 9, power: 1, high: 0 };
-  constructor(readonly foe: Foe) {
+  constructor(readonly foe: Foe, tier: Tier = 'npc') {
     const roles = GANG[foe.kind.id as GangKind] ?? GANG.cleaver_boy, role = roles[foe.id % roles.length];
-    this.body = create(role.params, role.seed, 'npc', { outfit: role.outfit });
+    this.body = create(role.params, role.seed, tier, { outfit: role.outfit });
     this.st.carry = this.body.anim.carry ?? undefined;
   }
   /** struck: he is lit for three pictures */
   private lit = 0;
   draw(dt: number, hero: Vec, move: string): void {
     this.lit = this.foe.struck !== this.last ? 3 : this.lit - 1;
-    this.body.lit.setScalar(this.lit > 0 ? 0.035 : 0);
+    this.body.lit.setScalar(this.lit > 0 ? 0.012 : 0);
     const { foe: f, st, blow: b } = this, { act } = f, dead = f.st === 'dead', thrown = f.st === 'air', lying = f.st === 'down' || f.st === 'fallen' || dead;
     if (f.struck !== this.last) {
       this.last = f.struck;
       if (f.struck) { const c = CUTS[move] ?? { side: 0, high: 0.2 }, { x, z, hard } = f.struck; b.from = Math.atan2(-x - c.side * z, -z + c.side * x); b.t = 0; b.high = c.high; b.power = hard ? 1.15 : 0.8; }
     } else b.t += dt;
     const hit = b.t < BLOW.dur && !lying, busy = lying || hit || thrown || f.st === 'attack' || f.st === 'stagger' || f.st === 'broken', fin = f.fight.fighter.act?.kill === f ? f.fight.fighter.act : null;
-    Object.assign(st.pos, f.pos); st.facing = f.facing;
+    st.pos.x = f.pos.x; st.pos.y = f.pos.y - M.bodySkin; st.pos.z = f.pos.z; st.facing = f.facing;
     st.vel.x = busy ? 0 : f.vel.x; st.vel.z = busy ? 0 : f.vel.z; st.vel.y = f.grounded ? 0 : f.vel.y; st.grounded = (f.grounded && !thrown) || lying;
     st.mode = (lying && !fin) || thrown ? 'down' : 'move';
     st.down = thrown ? { t: 0, way: 'back' } : lying && !fin ? { t: f.stT, up: f.st === 'down' ? FOES.down - 0.55 : undefined, way: 'back' } : null;

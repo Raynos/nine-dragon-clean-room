@@ -6,7 +6,8 @@ import { COURIER, type BodyParams } from '../../src/hero/params';
 import { create, type Hero } from '../../src/hero/hero';
 import type { HeroState } from '../../src/hero/state';
 
-const DT = M.tick, JOINTS = ['hips', 'chest', 'head', 'foreL', 'handL', 'foreR', 'handR', 'shinL', 'footL', 'shinR', 'footR'] as const;
+const DT = M.tick;
+export const JOINTS = ['hips', 'chest', 'head', 'foreL', 'handL', 'foreR', 'handR', 'shinL', 'footL', 'shinR', 'footR'] as const;
 export interface Frame {
   /** the blade, hilt and point, and every joint, from the body: left, up, forward */
   hilt: Vector3; tip: Vector3; joints: Record<(typeof JOINTS)[number], Vector3>;

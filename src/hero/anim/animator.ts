@@ -114,6 +114,10 @@ const ease = (w: number) => w * w * (3 - 2 * w);
  * what he does next in this long, standing or on the move. `leg`: a planted foot this far from the body is let go and comes
  * after it, in `catch` s; `heel`: how far a foot trailing behind comes up onto its ball (rad).
  */
+/** a foot that only comes after the body in a blow: half a stance behind */
+const FOLLOW: Record<Side, readonly [number, number, number]> = { L: [0.15, -0.3, 0.35], R: [-0.15, -0.3, -0.35] };
+/** how fast he gets up out of a blow once the fight has let go of it, as a share of the pace it had */
+const RISE = 0.85;
 export const BLEND = { in: 0.07, out: 0.34, run: 0.18, leg: 0.74, catch: 0.13, heel: 0.95 } as const;
 const _knee = { L: new Vector3(), R: new Vector3() };
 export class Animator {
@@ -146,7 +150,8 @@ export class Animator {
   private tailOn = false; private readonly tail: NonNullable<HeroState['action']> = { name: 'slash1', t: 0 };
   private land = 0; private landV = 0; private drop = 0; private wasMoving = false;
   /** the blow he is in, or is coming out of: its phase, how long since it was let go (s), and how fast its phase then runs on */
-  private blow: { clip: Blow; name: string; u: number; out: number } | null = null;
+  /** `pace`: phases a second, as the fight last ran it */
+  private blow: { clip: Blow; name: string; u: number; out: number; pace: number } | null = null;
   /** the pose last shown, the pose a change began from, and how long that has to go (s) */
   private readonly shown = new Pose(); private readonly from = new Pose(); private fade = 0; private doing = '';
   private wasInBlow = false; private cut = 0;
@@ -279,8 +284,13 @@ export class Animator {
     const clip = st.clip && m === 'move' ? st.clip : null;
     if (clip) {
       const again = !this.blow || this.blow.name !== clip.name || this.blow.out > 0 || clip.u < this.blow.u - 0.3;
-      if (again) { this.blow = { clip: BLOWS[clip.name], name: clip.name, u: clip.u, out: 0 }; for (const sd of SIDES) this.feet[sd].step = null; this.cut++; }
-      this.blow!.u = clip.u;
+      if (again) { this.blow = { clip: BLOWS[clip.name], name: clip.name, u: clip.u, out: 0, pace: 2 }; for (const sd of SIDES) this.feet[sd].step = null; this.cut++; }
+      const b = this.blow!;
+      if (dt > 0 && clip.u > b.u) b.pace = clamp((clip.u - b.u) / dt, 1, 2.6);
+      b.u = clip.u;
+    } else if (this.blow && this.blow.u < 3 && !this.blow.out && speed < 0.3 && m === 'move' && st.grounded && !st.action && !st.blow) {
+      // nobody hurries him: he gets up out of it in his own time, and steps back to where he stands
+      this.blow.u = Math.min(3, this.blow.u + this.blow.pace * RISE * dt);
     } else if (this.blow) {
       const b = this.blow, over = speed > 0.3 ? BLEND.run : BLEND.out;
       b.out += dt; b.u = Math.min(3, b.u + (dt / over) * Math.max(0.3, 3 - b.u));
@@ -297,7 +307,7 @@ export class Animator {
     const moving = speed > 0.3 && !seated;
     // (seated, the feet are put where a sitter's are, further down; a startled cower holds both feet in place)
     const marked = m === 'cower' && st.contact?.stance;
-    const inBlow = !!clip && onGround;
+    const inBlow = !!this.blow && !this.blow.out && onGround;
     if (this.wasInBlow && !inBlow) for (const sd of SIDES) { const f = this.feet[sd]; f.catch = 0; if (!f.planted) { f.u = 0; f.dur = 0.18; f.lift = 0.03 * s; f.fx = f.x; f.fy = f.y; f.fz = f.z; f.fyaw = f.yaw; f.ox = f.x - st.pos.x; f.oz = f.z - st.pos.z; } }
     this.wasInBlow = inBlow;
     if (inBlow) this.blowFeet(dt, st, this.blow!, gnd); else if ((seated && !marked) || stiff) { /* held */ } else if (onGround) this.stepFeet(dt, st, g, moving, gnd); else { this.feet.L.planted = this.feet.R.planted = false; this.feet.L.slid = this.feet.R.slid = 0; }
@@ -792,6 +802,17 @@ export class Animator {
     }
   }
 
+  /** where a step goes, from the body: [left, forward, turned out], for somebody 1.75 m tall */
+  private stepTo(sd: Side, step: Step, st: HeroState): readonly [number, number, number] {
+    if (step.at !== 'home') return step.at;
+    // (the same place stepFeet() has for one who stands armed, or he would shuffle there afterwards)
+    const rb = this.restBall[sd], sx = sd === 'L' ? 1 : -1, there = this.home[sd];
+    there[0] = rb.x / this.s + (st.travelling ? .151 : .095) * sx; there[1] = rb.z / this.s - (st.travelling ? .148 : .12) * sx;
+    return there;
+  }
+  private readonly home: Record<Side, [number, number, number]> = { L: [0, 0, 0], R: [0, 0, 0] };
+  /** a foot this far off (m, as above) has been left behind; one that stands where its step was to put it has not, however long the step */
+  private reaches(sd: Side, step: Step | null, st: HeroState): number { const at = step && this.stepTo(sd, step, st); return at ? Math.max(BLEND.leg, Math.hypot(at[0], at[1]) + 0.1) : BLEND.leg; }
   /**
    * The feet in a blow. They stay where they stand; the clip says which lifts, when, and where from the body it comes down,
    * and it goes there by the blow's own phase, so a held blow holds it in the air. One the body has left behind comes after.
@@ -805,14 +826,14 @@ export class Animator {
       for (const step of b.clip.steps) if (step.foot === sd && step.from <= b.u) last = step;
       const lift = () => { f.planted = false; f.fx = f.x; f.fy = f.y; f.fz = f.z; f.fyaw = f.yaw; f.fslope = f.slope; };
       if (last && last !== f.step) {
-        const off = Math.hypot(st.pos.x + (cosF * last.at[0] + sinF * last.at[1]) * s - f.x, st.pos.z + (cosF * last.at[1] - sinF * last.at[0]) * s - f.z);
+        const [left, on] = this.stepTo(sd, last, st), off = Math.hypot(st.pos.x + (cosF * left + sinF * on) * s - f.x, st.pos.z + (cosF * on - sinF * left) * s - f.z);
         f.step = last; f.catch = 0;
         if (!f.planted || off > (last.near ?? 0.05) * s) lift();
       }
-      else if (f.catch <= 0 && (f.planted ? Math.hypot(f.x - st.pos.x, f.z - st.pos.z) > BLEND.leg * s || Math.abs(wrap(f.yaw - st.facing)) > 1 : !f.step)) { f.catch = BLEND.catch; lift(); }
+      else if (f.catch <= 0 && (f.planted ? Math.hypot(f.x - st.pos.x, f.z - st.pos.z) > this.reaches(sd, f.step, st) * s || Math.abs(wrap(f.yaw - st.facing)) > 1 : !f.step)) { f.catch = BLEND.catch; lift(); }
       if (!f.planted) {
         // where it is to stand: its step's place, or for a foot that only follows, half a stance behind
-        const at = f.step?.at ?? [f.sx * 0.15, -0.3, f.sx * 0.35], own = f.catch > 0;
+        const at = f.step ? this.stepTo(sd, f.step, st) : FOLLOW[sd], own = f.catch > 0;
         const u = own ? 1 - Math.max(0, f.catch - dt) / BLEND.catch : clamp((b.u - f.step!.from) / (f.step!.to - f.step!.from), 0, 1), e = ease(u);
         if (own) f.catch -= dt;
         f.u = u; f.lift = (f.step?.lift ?? 0.06) * s;
