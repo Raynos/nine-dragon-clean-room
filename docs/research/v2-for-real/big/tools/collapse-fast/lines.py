@@ -22,7 +22,7 @@ NOT JUDGED, and said so: slabs and floors on columns, footings, shells, brick, s
 import ctypes as C, contextlib, io, json, os, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.dont_write_bytecode = True
 import numpy as np
-KINDS = ('wall', 'column', 'beam', 'retaining'); WHY = {0: '', 1: 'pressed', 2: 'pulled', 3: 'sheared', 4: 'bent', 5: 'bent out of its face'}; PEAK = (1, 2, 3, 4); PIER = ', piers stand by themselves here'; _lib = None; KEEP = .5      # what works less than this in a gust is not kept
+KINDS = ('wall', 'column', 'beam', 'retaining'); WHY = {0: '', 1: 'pressed', 2: 'pulled', 3: 'sheared', 4: 'bent', 5: 'bent out of its face'}; PEAK = (1, 2, 3, 4); PIER = ', piers stand by themselves here'; _lib = None; KEEP, LOOSE = .5, 20      # what works less than KEEP in a gust is not kept; past LOOSE it has come loose, and that is for the tester to say
 
 
 def lib():
@@ -81,7 +81,7 @@ def read(core, r, Q, f, mix=None, tag_=''):
     c = r.c; Q, f = F(Q), F(f); mix = F(r.mix if mix is None else mix); L = lib(); drawn = np.isin(c.pkind, [c.kid[k] for k in KINDS]); tough = np.isin(c.mname, list(core.DUCTILE)); n = np.bincount(c.pc, minlength=len(c.pieces)); first = np.concatenate([[0], np.cumsum(n)[:-1]]); p = np.flatnonzero(drawn & tough & (n > 0)); d = np.rint(np.asarray(c.psize)[p]/2/c.half[first[p]]).astype(int); ok = d.prod(1) == n[p]; p, d = p[ok], d[ok]
     out = np.zeros((len(p), 8)); L.lines(len(p), P(I(first[p])), P(I(d)), P(F(c.pmat[p][:, [1, 2, 3, 4]])), P(F(c.pos)), P(F(c.rot.reshape(-1, 9))), P(F(c.half)), mix.shape[1], len(mix), P(mix), C.c_long(c.nb), P(f), P(c.adj0), P(c.adj), P(c.adjs), C.c_long(c.nj), P(Q), P(F(c.jf.reshape(-1, 9))), P(F(c.arm_a)), P(F(c.arm_b)), P(c.w12), P(out))
     use = np.full(len(c.pieces), -1.); why = np.zeros(len(use), int); at = np.zeros((len(use), 5)); use[p], why[p], at[p] = out[:, 0], out[:, 1], out[:, 2:7]; use[p[stepped(c, p)]] = -1; pairs = {}
-    pier = alone(c); why = np.array([WHY[int(k)]+tag_+PIER*bool(i) for k, i in zip(why, pier)], object)
+    pier = alone(c); why = np.array([WHY[int(k)]+tag_+PIER*bool(i and u < 1.3) for k, i, u in zip(why, pier, use)], object)
     # where one drawn piece is cast to the next: all joints side by side in one plane
     good = drawn | (tough & np.isin(c.pkind, [c.kid[k] for k in ('foundation', 'slab')])); a, b = c.pc[c.ja], c.pc[c.jb]; j = np.flatnonzero((c.jt == 0) & c.outer & ~c.earth & ~c.lean & ~c.cab & ~c.bearing & ~c.isground[c.ja] & ~c.isground[c.jb] & tough[a] & tough[b] & good[a] & good[b] & (drawn[a] | drawn[b])); rows, tag = [], []
     if not len(j): return use, why, at, pairs
@@ -94,7 +94,7 @@ def read(core, r, Q, f, mix=None, tag_=''):
             if thin < deep: runs(rows, tag, c, mix, Q, a, b, q[z], E, x[:, z], w[:, z], m, thin, True)
     R = F(np.concatenate(rows)); u = np.zeros((len(R), 2)); L.line_many(C.c_long(len(R)), P(R), P(u)); u = u.reshape(len(tag), len(mix), 2)
     for k, (x, y, mid) in enumerate(tag):
-        m = u[k, :, 0].argmax(); v = (float(u[k, m, 0]), WHY[int(u[k, m, 1])]+' where they meet'+tag_+PIER*bool(pier[x] or pier[y]), mid.round(1).tolist()); t = (min(x, y), max(x, y))
+        m = u[k, :, 0].argmax(); v = (float(u[k, m, 0]), WHY[int(u[k, m, 1])]+' where they meet'+tag_+PIER*bool((pier[x] or pier[y]) and u[k, m, 0] < 1.3), mid.round(1).tolist()); t = (min(x, y), max(x, y))
         if t not in pairs or pairs[t][0] < v[0]: pairs[t] = v
     return use, why, at, pairs
 
@@ -117,7 +117,7 @@ def watch(core, BASE):
             return out
 
         def _inside(self, on, Q, Q0, mix, ex):
-            if self.gust is not None: fine = np.bincount(self.c.pc, ~on, len(self.c.pieces)) == 0; got = read(core, self, Q, ex, mix, ', a foot off the ground in a gust'); hit = [(i, got[0][i], got[1][i], got[2][i].copy()) for i in np.flatnonzero((got[0] > KEEP) & fine)]; self.gust.append((hit, {k: v for k, v in got[3].items() if v[0] > KEEP and fine[k[0]] and fine[k[1]]}))      # only what works hard is kept
+            if self.gust is not None: fine = np.bincount(self.c.pc, ~on, len(self.c.pieces)) == 0; got = read(core, self, Q, ex, mix, ', a foot off the ground in a gust'); hit = [(i, got[0][i], got[1][i], got[2][i].copy()) for i in np.flatnonzero((got[0] > KEEP) & (got[0] < LOOSE) & fine)]; self.gust.append((hit, {k: v for k, v in got[3].items() if KEEP < v[0] < LOOSE and fine[k[0]] and fine[k[1]]}))      # only what works hard is kept
             return super()._inside(on, Q, Q0, mix, ex)
 
         def lines(self):
@@ -138,14 +138,18 @@ def city():
     """Every wall, column and beam past its limit at the first loads, by the tester's own figure and by its line."""
     opt = dict(a.split('=', 1) for a in sys.argv[3:]); where, out = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]); os.makedirs(out, exist_ok=True); os.environ.setdefault('COLLAPSE', os.path.dirname(HERE)+'/collapse'); sys.path.insert(0, HERE); import fastcore; core = fastcore.use(); os.chdir(where); sys.path.insert(0, where); sys.argv = ['teststand.py']; BASE = core.Run
 
+    class Enough(Exception): pass
+
     class One(watch(core, BASE)):
         last = None
-        def __init__(self, *a, **k): k['max_rounds'] = 1; super().__init__(*a, **k); One.last = self
+        def limits(self, dyn): o = super().limits(dyn); self.seen = dict(use=o[0], why=o[1], cut=o[3], cutwhy=o[4]); One.last = self; raise Enough      # the first loads are all it needs
     core.Run = One
     if opt.get('fine') == '1': os.environ['FINE'] = '1'
     import teststand as T; t = time.time()
-    with contextlib.redirect_stdout(io.StringIO()): T.run('all', sel=T.PC if opt.get('parts', 'all') == 'all' else T.pick(opt['parts']), name='all')
-    r = One.last; c = r.c; v = r.first; got = r.lines(); use, why, at, pairs = got; ids = [p['id'] for p in c.pieces]; n = len(ids); own, word = np.zeros(n), np.zeros(n, int); drawn = np.isin(c.pkind, [c.kid[k] for k in KINDS])
+    try:
+        with contextlib.redirect_stdout(io.StringIO()): T.run('all', sel=T.PC if opt.get('parts', 'all') == 'all' else T.pick(opt['parts']), name='all')
+    except Enough: pass
+    r = One.last; c = r.c; v = r.seen; got = r.lines(); use, why, at, pairs = got; ids = [p['id'] for p in c.pieces]; n = len(ids); own, word = np.zeros(n), np.zeros(n, int); drawn = np.isin(c.pkind, [c.kid[k] for k in KINDS])
     for u, y, i in ((v['cut'], v['cutwhy'], c.pc), (np.where(c.earth, 0, v['use']), v['why'], c.pc[c.ja]), (v['use'], v['why'], c.pc[c.jb])):
         o = np.argsort(u); w = np.zeros(n); q = np.zeros(n, int); w[i[o]], q[i[o]] = u[o], y[o]; m = w > own; own[m], word[m] = w[m], q[m]
     line = use.copy(); how = list(why)
