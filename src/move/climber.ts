@@ -386,7 +386,7 @@ export class Climber extends Mover {
   /** opens his hands */
   letGo(nx = 0, nz = 0): void {
     this.lip = null; this.hold = null; this.noHands = N.letGoTime; this.noWall = N.letGoTime;
-    this.setVel(nx * 0.6, -0.5, nz * 0.6);
+    this.setVel(nx * N.slipOut, -0.5, nz * N.slipOut);
     this.airT = 0; this.coyote = 0;
     this.enter('move');
   }

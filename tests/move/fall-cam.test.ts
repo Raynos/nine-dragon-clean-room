@@ -71,3 +71,24 @@ describe('the camera on the way down', () => {
     h.remove();
   });
 });
+
+/** stood on a ledge half way down, his back to the wall; how far off the lens is after 3 s, and what the stick meant before and after */
+function onLedge(help: boolean, push: number, frames = 180) {
+  const d = yard.drops[1], h = new Hands(place, { x: d.x.hooks, y: 46.03, z: d.edge + 1 }, catches, 0), cam = new SpringCamera(place.phys), over = new FallCam(h.hero, cam);
+  cam.yaw = Math.PI; const was = cam.yaw;
+  for (let n = 0; n < frames; n++) { h.stick(push, 0); h.tick(); if (help) over.update(M.tick, 16 / 9); cam.update(M.tick, h.hero.pos, 16 / 9, undefined, { x: push, y: 0 }); }
+  h.remove(); return { arm: cam.arm, turned: Math.abs(cam.yaw - was) };
+}
+describe('the camera on ledges and walls', () => {
+  it('with the wall behind the lens it goes round to where there is room, while he stands', () => {
+    expect(onLedge(false, 0).arm).toBeLessThan(2); // (the broken one)
+    const r = onLedge(true, 0); expect(r.arm, JSON.stringify(r)).toBeGreaterThan(2.2);
+  });
+  it('and never while he walks: it would turn his way', () => expect(onLedge(true, 0.2, 90).turned).toBeLessThan(1e-6));
+  it('on holds it comes round behind him', () => {
+    const f = yard.catches.holds.find((x) => x.id === 'east')!, h = new Hands(place, { x: f.x + 0.4, y: f.y0 + 4, z: f.z }, catches, -Math.PI / 2), cam = new SpringCamera(place.phys), over = new FallCam(h.hero, cam);
+    cam.yaw = 0; h.stick(-1, 0); h.run(1, () => h.hero.st === 'climb'); expect(h.hero.st).toBe('climb'); h.pad.push(0, 0);
+    for (let n = 0; n < 240; n++) { h.tick(); over.update(M.tick, 16 / 9); cam.update(M.tick, h.hero.pos, 16 / 9); }
+    const off = Math.cos(cam.yaw - (h.hero.facing + Math.PI)); expect(off).toBeGreaterThan(0.8); expect(cam.arm).toBeGreaterThan(2.2); h.remove();
+  });
+});

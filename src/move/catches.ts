@@ -124,4 +124,18 @@ export class Catches {
     const end = this.foresee({ x, y, z }, { x: 0, y: 0, z: 0 }, 0, N.fallDeadly + 60, true);
     return !end || end.what === 'dead';
   }
+  /**
+   * A slip from marked holds hurts and never kills: that is for the building to keep, with a ledge, a floor or a net under
+   * every climb. The places on these holds where it does not, by the way he falls when his breath is gone.
+   */
+  badSlips(h: HoldFace): { at: Vec; end: Ending | null }[] {
+    const bad: { at: Vec; end: Ending | null }[] = [], off = M.bodyRadius + M.bodySkin + 0.02, room = Math.max(0, h.half - 0.3);
+    const top = h.y1 - 1.7, rows = Math.max(1, Math.ceil((top - h.y0) / 1)), across = Math.max(1, Math.ceil(room / 0.8));
+    for (let i = 0; i <= rows; i++) for (let j = -across; j <= across; j++) {
+      const side = (room * j) / across, at = { x: h.x + h.nz * side + h.nx * off, y: h.y0 + ((top - h.y0) * i) / rows, z: h.z - h.nx * side + h.nz * off };
+      const end = this.foresee(at, { x: h.nx * N.slipOut, y: -0.5, z: h.nz * N.slipOut }, 0, N.fallDeadly + 60);
+      if (!end || end.what === 'dead') bad.push({ at, end });
+    }
+    return bad;
+  }
 }

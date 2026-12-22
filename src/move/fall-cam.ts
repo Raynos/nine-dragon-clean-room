@@ -13,7 +13,7 @@ const RIM = 0.7;
 /** left alone so long (s): this far round from straight behind (rad), looking up so far (rad), turning so fast (1/s) */
 const WALL = { idle: 0.8, side: 0.5, up: 0.16, turn: 1.8 } as const;
 /** the lens nearer than this (m), for so long (s): it looks round, this far (rad), this fast (rad/s) */
-const ROOM = { least: 2.2, after: 0.12, turns: [0.5, 1, 1.5, 2, 2.6], speed: 3 } as const;
+const ROOM = { least: 2.2, after: 0.12, still: 0.6, turns: [0.5, 1, 1.5, 2, 2.6], speed: 3 } as const;
 
 export class FallCam {
   /** 0 as on foot, 1 all the way over */
@@ -42,7 +42,7 @@ export class FallCam {
 
   /** With a wall at his back the lens has no room behind him: it goes round to where there is some, the least it has to turn. */
   private makeRoom(dt: number, aspect: number): void {
-    const { cam, hero: h } = this, pitch = Math.min(cam.pitch + cam.shot.tilt, -0.6);
+    const { cam, hero: h } = this, pitch = this.k > 0 ? Math.min(cam.pitch + cam.shot.tilt, -0.6) : cam.pitch;
     this.cramped = cam.arm < ROOM.least ? this.cramped + dt : 0;
     if (this.cramped > ROOM.after && !this.round) {
       const at = { x: 0, y: 0, z: 0 };
@@ -71,7 +71,9 @@ export class FallCam {
     const was = this.k;
     this.k = why ? Math.min(1, this.k + dt / N.camTurn) : Math.max(0, this.k - dt / N.camTurn);
     const s = this.k * this.k * (3 - 2 * this.k);
-    if (why === 'fall' && !held && !h.dead) this.makeRoom(dt, aspect); else this.round = this.cramped = 0;
+    // on foot too, on a ledge with the wall behind the lens; but never while he walks, for it would turn his way
+    const still = h.grounded && h.st === 'move' && Math.hypot(h.push.x, h.push.z) < 0.1 && cam.handsOff > ROOM.still;
+    if ((why === 'fall' && !held && !h.dead) || (!why && still)) this.makeRoom(dt, aspect); else this.round = this.cramped = 0;
     if (why && !held) {
       let want: number = N.camLeast;
       if (why === 'edge') want = 48;

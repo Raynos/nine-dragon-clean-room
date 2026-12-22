@@ -48,6 +48,7 @@ export const MOVES = {
   climbSpeed: start(2.2, 'm/s', 'plan'),
   climbSide: start(1.6, 'm/s', 'across the holds'),
   climbCost: start(8, 'pts/s', 'plan: about 27 m on a full bar. Hanging still costs nothing and gives nothing back'),
+  slipOut: start(0.6, 'm/s', 'away from the wall, when he lets go or his breath is gone'),
   climbLeap: start(6.5, 'm/s', 'away from the holds'),
 
   // ---- the umbrella (from Kang, in mission 3)
