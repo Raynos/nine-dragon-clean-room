@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T13:30:07.533896+00:00",
+  "updated": "2026-12-22T13:33:34.764252+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -11816,10 +11816,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "wearable or groom",
-      "scope": "Original rigid wearable geometry, near/mid, named native head/chest/hips/hand socket motion tests. Avatar-specific collision and cloth simulation not certified.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-quay-worn-goods",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-quay-mulberry-coop-tote-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-quay-worn-goods"
+      ]
     },
     {
       "id": "people-wardrobe.toolbelt",
@@ -11848,10 +11851,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "wearable or groom",
-      "scope": "Original rigid wearable geometry, near/mid, named native head/chest/hips/hand socket motion tests. Avatar-specific collision and cloth simulation not certified.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-quay-worn-goods",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/indigo-ferry-04-south-quay-cloth-cap-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-quay-worn-goods"
+      ]
     },
     {
       "id": "people-wardrobe.sun-visor-prop",
@@ -16182,10 +16188,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-steam-eighteen-steps-jade-noodles-sign-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2"
+      ]
     },
     {
       "id": "shop-signs-v2.golden-harvest",
@@ -16665,10 +16674,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-hibiscus-dragon-gate-inn-lightbox-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2"
+      ]
     },
     {
       "id": "barber-shop.barber-chair-and-footrest",
@@ -16934,10 +16946,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Static decorative prototype; not operational or gameplay",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward-red-kiln-waymarker-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward"
+      ]
     },
     {
       "id": "roof-services-v2.ribbed-riveted-water-tank",
@@ -31298,6 +31313,113 @@
     }
   ],
   "packs": [
+    {
+      "name": "Eighteen Steps • Jade Steam noodle-house sign",
+      "desc": "Exact Jade Noodles showroom derivative with original bilingual identity. Real warm-emissive glass-tube characters and bowl mark, dark jade enamel, rounded bronze frame and authored wall hardware at the original metric envelope. Three deterministic validated LODs and genuine matched native day, context and dusk evidence. No extra light source, electrical system or integrated gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-steam-eighteen-steps-jade-noodles-sign-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-jade-steam-eighteen-steps-jade-noodles-sign-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-jade-steam-eighteen-steps-jade-noodles-sign-v2-2.webp",
+        "previews/ultra-jade-steam-eighteen-steps-jade-noodles-sign-v2-3.webp",
+        "previews/ultra-jade-steam-eighteen-steps-jade-noodles-sign-v2-4.webp",
+        "previews/ultra-jade-steam-eighteen-steps-jade-noodles-sign-v2-5.webp",
+        "previews/ultra-jade-steam-eighteen-steps-jade-noodles-sign-v2-6.webp",
+        "previews/ultra-jade-steam-eighteen-steps-jade-noodles-sign-v2-7.webp",
+        "previews/ultra-jade-steam-eighteen-steps-jade-noodles-sign-v2-8.webp",
+        "previews/ultra-jade-steam-eighteen-steps-jade-noodles-sign-v2-9.webp",
+        "previews/ultra-jade-steam-eighteen-steps-jade-noodles-sign-v2-10.webp",
+        "previews/ultra-jade-steam-eighteen-steps-jade-noodles-sign-v2-11.webp",
+        "previews/ultra-jade-steam-eighteen-steps-jade-noodles-sign-v2-12.webp",
+        "previews/ultra-jade-steam-eighteen-steps-jade-noodles-sign-v2-13.webp",
+        "previews/ultra-jade-steam-eighteen-steps-jade-noodles-sign-v2-14.webp"
+      ]
+    },
+    {
+      "name": "South Quay • Indigo Ferry No. 04 cloth cap",
+      "desc": "Exact original South Quay head-wear remaster: eight independent woven indigo panels, raised cloth stitching, a rigid two-sided curved visor, genuine padded inner head opening and lining, and a small guild badge. The original rigid head attachment, exact slot and old nominal opening are retained. Matched native milliner display with unchanged old visor companion. Not avatar/gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/indigo-ferry-04-south-quay-cloth-cap-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/indigo-ferry-04-south-quay-cloth-cap-v2-1.webp",
+      "morePreviews": [
+        "previews/indigo-ferry-04-south-quay-cloth-cap-v2-2.webp",
+        "previews/indigo-ferry-04-south-quay-cloth-cap-v2-3.webp",
+        "previews/indigo-ferry-04-south-quay-cloth-cap-v2-4.webp",
+        "previews/indigo-ferry-04-south-quay-cloth-cap-v2-5.webp",
+        "previews/indigo-ferry-04-south-quay-cloth-cap-v2-6.webp",
+        "previews/indigo-ferry-04-south-quay-cloth-cap-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Hibiscus Dragon Gate Inn · Eighteen Steps",
+      "desc": "Exact horizontal Dragon Gate Inn lightbox, not the unrelated oval blade. Original fired porcelain bilingual illumination and hibiscus art, real folded side shell and bronze casing, physically inset face and legacy footprint. Three native validated LODs and authentic matched archive/street proof. Static art only, no integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-hibiscus-dragon-gate-inn-lightbox-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-eighteen-steps-hibiscus-dragon-gate-inn-lightbox-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-eighteen-steps-hibiscus-dragon-gate-inn-lightbox-v2-2.webp",
+        "previews/ultra-eighteen-steps-hibiscus-dragon-gate-inn-lightbox-v2-3.webp",
+        "previews/ultra-eighteen-steps-hibiscus-dragon-gate-inn-lightbox-v2-4.webp",
+        "previews/ultra-eighteen-steps-hibiscus-dragon-gate-inn-lightbox-v2-5.webp",
+        "previews/ultra-eighteen-steps-hibiscus-dragon-gate-inn-lightbox-v2-6.webp",
+        "previews/ultra-eighteen-steps-hibiscus-dragon-gate-inn-lightbox-v2-7.webp",
+        "previews/ultra-eighteen-steps-hibiscus-dragon-gate-inn-lightbox-v2-8.webp",
+        "previews/ultra-eighteen-steps-hibiscus-dragon-gate-inn-lightbox-v2-9.webp",
+        "previews/ultra-eighteen-steps-hibiscus-dragon-gate-inn-lightbox-v2-10.webp",
+        "previews/ultra-eighteen-steps-hibiscus-dragon-gate-inn-lightbox-v2-11.webp",
+        "previews/ultra-eighteen-steps-hibiscus-dragon-gate-inn-lightbox-v2-12.webp"
+      ]
+    },
+    {
+      "name": "Mulberry Co-op No. 49 • South Quay Market Tote",
+      "desc": "Exact-source South Quay resident shopping bag at unchanged rigid right-hand mount. Heavy linen, double stitched carry loops, genuinely empty lined mouth, fitted gussets and an original co-op brand. Three independently validated GLB tiers, editable source, five native photo angles and matched exact archival comparison. No avatar or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-quay-mulberry-coop-tote-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-south-quay-mulberry-coop-tote-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-south-quay-mulberry-coop-tote-v2-2.webp",
+        "previews/ultra-south-quay-mulberry-coop-tote-v2-3.webp",
+        "previews/ultra-south-quay-mulberry-coop-tote-v2-4.webp",
+        "previews/ultra-south-quay-mulberry-coop-tote-v2-5.webp",
+        "previews/ultra-south-quay-mulberry-coop-tote-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Red Kiln • Furnace Ward waymarker",
+      "desc": "Standalone P1 Furnace Ward sign stand with bilingual Kiln Street porcelain, rubbed brass, two real cast feet and separate rusted crossrails. Preserves exact archive footprint and showroom mount; three verified LODs and before-after native proof.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward-red-kiln-waymarker-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/furnace-ward-red-kiln-waymarker-v2-1.webp",
+      "morePreviews": [
+        "previews/furnace-ward-red-kiln-waymarker-v2-2.webp",
+        "previews/furnace-ward-red-kiln-waymarker-v2-3.webp"
+      ]
+    },
     {
       "name": "Larkspur No. 17 • South Quay Courier Satchel",
       "desc": "Exact-source messenger-bag remaster at its archived rigid chest fitting. Waxed canvas, sewn field label, leather foot gussets, curved webbed shoulder strap and cast brass buckles. Three source-reproducible GLB tiers with actual WebGL comparison and native chest-following proof; no character or gameplay integration.",
@@ -56818,6 +56940,29 @@
   ],
   "integrationHandoff": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/handoff-index.json",
   "verificationScenes": [
+    {
+      "name": "Fort Ward · East Kiln Passage",
+      "desc": "Five source-pinned art models at street scale: East Kiln Arcade, Crimson Clover, Rainlark notice, Oxheart table and Foxglove cabinet. Native rays verify an open arch aperture and an unobstructed left visual channel. Original procedural room, floor and lighting are proof dressing only. Not gameplay or a new pack count.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/verification-scenes/fort-ward-east-kiln-passage-art-proof.zip",
+      "previews": [
+        {
+          "path": "previews/fort-ward-east-kiln-passage-approach.webp",
+          "label": "Approach to the tiled Fort Ward stone arcade"
+        },
+        {
+          "path": "previews/fort-ward-east-kiln-passage-workshop.webp",
+          "label": "Oxheart table and carved glazed arch reveal"
+        },
+        {
+          "path": "previews/fort-ward-east-kiln-passage-opposite.webp",
+          "label": "Reverse side from deeper inside the covered passage"
+        },
+        {
+          "path": "previews/fort-ward-east-kiln-passage-stone.webp",
+          "label": "Stone joints, underside and view through the arch"
+        }
+      ]
+    },
     {
       "name": "Visor Barracks · Mending Room",
       "desc": "Five verified GLBs: Sable Selvedge service bench, Sage Turn blanket, Hushline mat, Amber Shift roster, and Kestrel Ledger desk. Fifteen native rays show the folded cloth rests on the actual modeled shelf. Lighting, timber room shell and shelf are standalone preview art. Not gameplay or a new pack count.",
