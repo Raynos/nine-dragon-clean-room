@@ -18,11 +18,11 @@ const SPOTS: readonly Spot[] = [
   // on the benches along the back wall, their bags before them
   { at: [-6.5, 11.2], face: N, who: 'granny', seat: 0.45 }, { at: [-5.7, 11.2], face: N, who: 'shop', seat: 0.45 }, { at: [-0.5, 11.2], face: N, who: 'porter', seat: 0.45 }, { at: [0.4, 11.2], face: N, who: 'bun', seat: 0.45 }, { at: [6.4, 11.2], face: N, who: 'tiles', seat: 0.45 },
   // families who wait at the edge
-  { at: [10.6, 3.3], face: N + 0.3, who: 'shop', pose: 'bag', holds: ['bag'] }, { at: [10, 2.7], face: N, who: 'shop', child: true }, { at: [9.9, 3.9], face: E, who: 'granny', pose: 'talk' },
+  { at: [10.6, 3.3], face: N + 0.3, who: 'shop', pose: 'bag', holds: ['bag'] }, { at: [10, 2.7], face: N, who: 'shop', child: true }, { at: [11.4, 3.3], face: W, who: 'granny', pose: 'talk' },
   { at: [0.2, 7], face: W, who: 'porter', pose: 'strap', holds: ['pack'] }, { at: [-0.7, 6.8], face: E, who: 'bun', pose: 'listen' }, { at: [-0.1, 6.1], face: S, who: 'shop', child: true },
-  { at: [8.3, 6.2], face: W, who: 'skewer', pose: 'pockets' }, { at: [3.9, 9.9], face: E, who: 'tiles', pose: 'eat' }, { at: [4.8, 10.2], face: W, who: 'shop', pose: 'bowl', holds: ['bowl', 'sticks'] },
+  { at: [8.1, 9.5], face: W, who: 'skewer', pose: 'pockets' }, { at: [3.9, 9.9], face: E, who: 'tiles', pose: 'eat' }, { at: [4.8, 10.2], face: W, who: 'shop', pose: 'bowl', holds: ['bowl', 'sticks'] },
   // the porters on the stair, and the oldest of them looks at him
-  { at: [12.3, 7.9], face: W, who: 'porter', pose: 'fold' }, { at: [12.4, 7.1], face: W, who: 'porter', pose: 'strap' }, { at: [12.3, 10.9], face: W, who: 'porter', pose: 'pockets' },
+  { at: [12.3, 7.9], face: W, who: 'porter', pose: 'fold' }, { at: [12.4, 7.1], face: W, who: 'porter', pose: 'strap' }, { at: [10.9, 10.3], face: W, who: 'porter', pose: 'pockets' },
   { at: [-4.1, 6.9], face: W, who: 'bun', pose: 'fold' }, { at: [-4.7, 8.9], face: W, who: 'shop', pose: 'phone', holds: ['phone'] }, { at: [-12.2, 9.9], face: E, who: 'skewer', pose: 'hip' }, { at: [-6.1, 1.6], face: N, who: 'porter', pose: 'pockets' },
 ];
 class One implements Live {

@@ -11,7 +11,7 @@ const plain = (coat: RGB, hem: number, legs: RGB, hair: Outfit['hair'], more: Pa
 /** a patched orange coat, and half behind a pillar */
 export const FEI: GangRole = { seed: 931, params: { sex: 1, age: 22, height: 1.6, build: -0.5, muscle: 0.1, skin: 0.36, legRatio: 0.2, face: { jawWidth: -0.4, cheek: 0.3, eyeSize: 0.4, fat: -0.1, noseLen: -0.2 } }, outfit: plain(hex(0xc8641f), 0.5, hex(0x35383f), { col: HAIR, style: 'short' }, { wraps: hex(0x8f7a55) }) };
 /** huge, bald, a railway coat to the shin, one steel arm */
-export const RAIL_KING: GangRole = { ...GANG.red_pole[0], seed: 399, outfit: { ...GANG.red_pole[0].outfit, coat: { ...GANG.red_pole[0].outfit.coat, col: hex(0x25344a), trim: hex(0xa4834a), sash: null }, carp: null, chrome: { col: [0.42, 0.45, 0.47], plate: [0.3, 0.27, 0.22] } } };
+export const RAIL_KING: GangRole = { ...GANG.red_pole[0], seed: 399, outfit: { ...GANG.red_pole[0].outfit, coat: { ...GANG.red_pole[0].outfit.coat, col: hex(0x3a2621), trim: hex(0xa4834a), sash: null }, carp: null, chrome: { col: [0.42, 0.45, 0.47], plate: [0.3, 0.27, 0.22] } } };
 /** two who put their sacks down by themselves */
 export const THIEVES: readonly GangRole[] = [
   { seed: 941, params: { sex: 0, age: 34, height: 1.71, build: 0.2, muscle: 0.4, skin: 0.42, face: { jawWidth: 0.3, brow: 0.3, fat: 0.2 } }, outfit: plain(hex(0x55604a), 0.7, hex(0x2d2f33), { col: HAIR, style: 'short' }) },

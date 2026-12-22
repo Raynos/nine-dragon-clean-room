@@ -17,6 +17,7 @@ import { FEI, RAIL_KING, SOUP, THIEVES } from './m2/folk';
 import { BRIDGE, clock, GAP, nine, opened, ROOF, roofUnder, station, TRACK, wall } from './m2/places';
 import { flat, once, shot, talkWith, walkTo } from './m2/talks';
 import { TrainGame } from './m2/train';
+import { stationScreens } from './m2/screens';
 import { view } from './m2/view';
 import { climbOf, climbs } from './m2/wall';
 import { Standing } from './standing';
@@ -36,7 +37,7 @@ const track = (game: Game): void => { if (game.hero.pos.y < -0.45) game.put('tea
 const SHING = 32;
 const platform: Beat = ({ game, fresh }) => {
   const all = people(game); if (fresh) game.put('start'); let t = -1, here = 0; const heard = (): boolean => here > SHING || !!game.said?.('station', 'soup');
-  return walkTo(game, all.fong, 'Talk', { near: 2.2, ready: heard, stop() { all.soup.looks = null; }, tick(dt) {
+  return walkTo(game, all.fong, 'Talk', { /* (her table is between them) */ near: 3.4, ready: heard, stop() { all.soup.looks = null; }, tick(dt) {
     here += dt; track(game); if (!all.given && heard() && flat(game.hero.pos, all.soup.pos) < 3.2) { all.given = true; t = 0; game.cue('soup'); all.soup.looks = () => game.hero.pos; const f = game.fight.fighter; f.hp = f.maxHp; }
     if (t >= 0) { t += dt; all.soup.st.action = t < 1.6 ? { name: 'beckon', t } : null; }
   } });
@@ -115,7 +116,7 @@ export const mission: Mission = {
   retry: { king: 'again' }, streets: { bridge: 'street-before', drop: 'street-before' }, after: 'street-after', ends: 'pillar',
   async opened(game) {
     if (game.id === 'wall') await head(climbOf(game).yun, 'yun');
-    if (game.id === 'station') { const { fong, fei, soup } = people(game); lame(game); await Promise.all([head(fong.body, 'mrs-fong'), head(fei.body, 'fei'), head(soup.body, 'tea-seller'), platformCrowd(game).then((all) => { game.extras.add(all); }).catch((e: unknown) => { console.warn('the platform has nobody on it:', e); })]); }
+    if (game.id === 'station') { const { fong, fei, soup } = people(game); lame(game); await Promise.all([head(fong.body, 'mrs-fong'), head(fei.body, 'fei'), head(soup.body, 'tea-seller'), platformCrowd(game).then((all) => { game.extras.add(all); }).catch((e: unknown) => { console.warn('the platform has nobody on it:', e); }), stationScreens(game).then((all) => { game.extras.add(all); }).catch((e: unknown) => { console.warn('the screens of the station stay dark:', e); })]); }
     if (game.id === 'nine') await head(king(game).body, 'rail-king');
     if (game.id === 'market') { lame(game); await Promise.all([head(seat(game).body, 'mrs-fong'), marketOf(game).catch((e: unknown) => { console.warn('the market has nobody in it:', e); })]); }
   },
