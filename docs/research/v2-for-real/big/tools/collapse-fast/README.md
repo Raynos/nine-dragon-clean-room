@@ -31,6 +31,8 @@ worked). A small part gains little.
 `passed.json` holds the fingerprint of the files that `both.py` last found the same. If
 one has changed since, every answer carries "NOT COMPARED" among its input errors, and
 no short cut that leans on how `core.py` is written is taken. Run `both.py` then.
+All eleven sets have to pass in one run of `both.py`: 1,121 cities, 4 min 26 s and
+0.44 GB on a quiet machine (22 December 2026), about 15 min on a crowded one.
 
 A run stopped by its limit on rounds has "NOT FINISHED" among its input errors and is no
 verdict. `keep.c` is the solver. `both.py` ends with 1 if anything differs: run it after

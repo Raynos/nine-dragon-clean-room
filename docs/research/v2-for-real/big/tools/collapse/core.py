@@ -115,6 +115,8 @@ NEAR = 0.10               # as far as a joint you ask for by name reaches; and c
 ROCK_BOLT = 1000.0        # pull and sideways hold of bolts into rock, kPa of the foot
 WIND_CF = 1.3
 PUNCH = 0.462             # share of the shear limit a slab with no links has at 0.4 m of depth: 0.79 x 1.17 = 0.92 of 2 MPa. Thinner slabs a little more, thicker a little less
+HOLLOWS = os.environ.get('HOLLOWS', '1') != '0'      # a raft or footing that lies partly over nothing must carry across the hollow, and rubble on it is a load. HOLLOWS=0: as before 22 December 2026, to repeat an old result
+FULL = .95                # a block lies wholly on the ground from this share of its area on: rock is drawn in pieces with a finger's width between them
 EDGE_FACTOR = 1.15        # a column never punches evenly: Hong Kong's figure for one inside a floor
 AFTER_WIND, AFTER_CROWD = 1/3, .5      # what still blows and who is still there after a blast
 SUDDEN, SUDDEN_WALLS = 1.5, 2.0        # how hard a lost support hits its neighbours: frames, and buildings that stand on their walls
@@ -550,7 +552,7 @@ class City:
         if not len(j): return
         b = self.ja[j]; h = 2*self.half[b, 1]; L = np.stack([self.half[b, 0], self.half[b, 2]], 1); l = np.einsum('nkm,nk->nm', self.rot[b], self.jp[j]-self.pos[b])[:, [0, 2]]; hx = [.5*(np.abs((self.jf[j, 1]*self.rot[b][:, :, a]).sum(1))*self.w1[j]+np.abs((self.jf[j, 2]*self.rot[b][:, :, a]).sum(1))*self.w2[j])+h for a in (0, 2)]; A = np.ones(len(j))
         for q in (0, 1): A *= np.maximum(np.minimum(l[:, q]+hx[q], L[:, q])-np.maximum(l[:, q]-hx[q], -L[:, q]), .05)
-        ft = np.flatnonzero(f); q = np.zeros(self.nb); np.maximum.at(q, self.jb[ft], self.lim[ft, 0]); area = np.bincount(self.jb[ft], self.area[ft], self.nb); self.bed = dict(j=j, b=b, a=A, foot=ft, q=q, area=area, on=on)
+        ft = np.flatnonzero(f); q = np.zeros(self.nb); np.maximum.at(q, self.jb[ft], self.lim[ft, 0]); area = np.bincount(self.jb[ft], self.area[ft], self.nb); low = np.flatnonzero(self.isground[self.ja] & ~self.isground[self.jb] & (self.jf[:, 0, 1] > .7)); self.bed = dict(j=j, b=b, a=A, foot=ft, q=q, area=area, on=on, low=low)      # low: all the ground under a block, also where it is bolted down
 
     def _sections(self):
         """Joints side by side across one building: its bars stretch before they part, so the whole width works together."""
@@ -893,12 +895,16 @@ class Run:
         better = np.isin(why[j], (2, 3, 4)) & (new < use[j]); use = use.copy(); why = why.copy(); use[j[better]] = new[better]; why[j[better]] = kind[better]; return use, why, None
 
     def _straight_down(self, Q, Q0, mix):
-        """How hard the ground is pressed if every load on a raft or footing goes straight down through it. Blocks that have no ground under them: very."""
+        """How hard the ground is pressed if every load on a raft or footing goes straight down through it. Blocks that have no ground under them, or not under all of them: very."""
         c = self.c; d = c.bed; out = np.full(c.nb, 1e6)
         if d is None: return out
-        ok = d['on'].copy(); np.logical_and.at(ok, c.jb[d['foot']], self.on[d['foot']]); r = np.zeros(c.nb); j = d['j']; live = self.on[j]
+        ok = d['on'].copy(); ft = d['foot']; r = np.zeros(c.nb)
+        if HOLLOWS: low = d['low']; lies = np.bincount(c.jb[low], c.area[low]*self.on[low], c.nb); ok &= lies >= FULL*4*c.half[:, 0]*c.half[:, 2]      # what still holds counts, whether the rest broke or was never there
+        else: np.logical_and.at(ok, c.jb[ft], self.on[ft])
+        j = d['j']; live = self.on[j]
         for q in self._mixed(j, Q, Q0, mix): N = np.maximum(q[:, 0], 0)*live; e = 1-np.minimum(2*np.maximum(np.abs(q[:, 4])/c.w2[j], np.abs(q[:, 5])/c.w1[j])/np.maximum(N, 1e-3), .9); np.maximum.at(r, d['b'], N/(d['a']*np.where(N > 0, e, 1)*d['q'][d['b']])); r = np.maximum(r, np.bincount(d['b'], N, c.nb)/np.maximum(np.minimum(np.bincount(d['b'], d['a'], c.nb), d['area'])*d['q'], 1e-9))
         for q in self._mixed(d['foot'], Q, Q0, mix): np.logical_and.at(ok, c.jb[d['foot']], (q[:, 0] >= 0) | (c.jt[d['foot']] == 2))      # but bolts in pull bend it all the same
+        if HOLLOWS: r += (self.rub+self.hit)/np.maximum(lies*d['q'], 1e-9)
         out[ok] = np.maximum(r[ok], .01); return out
 
     def _punch(self, use, why, Q, Q0, mix, bed):

@@ -1,6 +1,6 @@
 {
  "files": {
-  "collapse/core.py": "0da8368f6f245980",
+  "collapse/core.py": "b3f392061c24d125",
   "collapse/fast.c": "b7f0106e2fb99fe2",
   "collapse-fast/keep.c": "7a8accc6f11ef25f",
   "collapse-fast/fastcore.py": "a4374c9aa102d6f3"
