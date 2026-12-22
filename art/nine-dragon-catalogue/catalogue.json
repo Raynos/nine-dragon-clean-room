@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T08:23:33.030698+00:00",
+  "updated": "2026-12-22T08:27:47.114020+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -13776,10 +13776,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target; first pass, not approved final art",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/birdshop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-goldfinch-sparrow-town-bamboo-dome-v2",
       "preview": null,
-      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes."
+      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/birdshop"
+      ]
     },
     {
       "id": "birdshop.tall-hung-metal-birdcage",
@@ -19476,10 +19479,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/fort-ornaments",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloudseal-fort-courtyard-wall-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/fort-ornaments"
+      ]
     },
     {
       "id": "fort-ornaments.carved-cloud-frieze",
@@ -20510,10 +20516,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein-cable-cross",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crossline-alcove-bench-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein-cable-cross"
+      ]
     },
     {
       "id": "throats-foot-transit.illustrated-twin-ad-panels",
@@ -25709,10 +25718,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-weather",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-weather-temple-street-lotus-seal-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-weather"
+      ]
     },
     {
       "id": "ultra-kiln-weather.eave-pan-field",
@@ -30173,6 +30185,80 @@
     }
   ],
   "packs": [
+    {
+      "name": "Cloudseal | Decorative Courtyard Wall",
+      "desc": "Five stepped ceramic caps with a real jointed glazed coping course, double-sided pressed celadon rosettes and tendrils, and wrapped limestone piers. Preserves exact original module shape, dimensions and pivot. Three verified visual LODs; decorative art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloudseal-fort-courtyard-wall-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cloudseal-fort-courtyard-wall-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cloudseal-fort-courtyard-wall-v2-2.webp",
+        "previews/ultra-cloudseal-fort-courtyard-wall-v2-3.webp",
+        "previews/ultra-cloudseal-fort-courtyard-wall-v2-4.webp",
+        "previews/ultra-cloudseal-fort-courtyard-wall-v2-5.webp",
+        "previews/ultra-cloudseal-fort-courtyard-wall-v2-6.webp",
+        "previews/ultra-cloudseal-fort-courtyard-wall-v2-7.webp",
+        "previews/ultra-cloudseal-fort-courtyard-wall-v2-8.webp"
+      ]
+    },
+    {
+      "name": "Goldfinch Dome • Sparrow Town Bamboo Birdcage",
+      "desc": "Steam-bent open cane dome with a fixed curved gate, cast brass carrying bow, color-banded hoops, inlaid tray, and two separately turned ceramic feed wells. Three verified GLB tiers, editable source and matched original shelf fit; gameplay not integrated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-goldfinch-sparrow-town-bamboo-dome-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-goldfinch-sparrow-town-bamboo-dome-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-goldfinch-sparrow-town-bamboo-dome-v2-2.webp",
+        "previews/ultra-goldfinch-sparrow-town-bamboo-dome-v2-3.webp",
+        "previews/ultra-goldfinch-sparrow-town-bamboo-dome-v2-4.webp",
+        "previews/ultra-goldfinch-sparrow-town-bamboo-dome-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Crossline Alcove Bench · Dragon Vein",
+      "desc": "Sheltered bench in oiled larch, blue stone and alcove-green enamel. Six actual seat slats, four back slats and seven recessed curved grille bars preserve old envelope and placement. Three independently verified GLBs and native original, close and arcade context views. Art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crossline-alcove-bench-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-crossline-alcove-bench-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-crossline-alcove-bench-v2-2.webp",
+        "previews/ultra-crossline-alcove-bench-v2-3.webp",
+        "previews/ultra-crossline-alcove-bench-v2-4.webp",
+        "previews/ultra-crossline-alcove-bench-v2-5.webp",
+        "previews/ultra-crossline-alcove-bench-v2-6.webp",
+        "previews/ultra-crossline-alcove-bench-v2-7.webp",
+        "previews/ultra-crossline-alcove-bench-v2-8.webp",
+        "previews/ultra-crossline-alcove-bench-v2-9.webp",
+        "previews/ultra-crossline-alcove-bench-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Kiln Lotus • Temple Street ceramic eave seal",
+      "desc": "Original-fit Temple Street eight-petal ceramic end seal, shaped relief, hand-fired celadon and amber slips, and a true hollow clay sleeve. Three verified LODs, exact original same-camera and placed with the original pan tile field and kiln vent.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-weather-temple-street-lotus-seal-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-kiln-weather-temple-street-lotus-seal-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-kiln-weather-temple-street-lotus-seal-v2-2.webp",
+        "previews/ultra-kiln-weather-temple-street-lotus-seal-v2-3.webp"
+      ]
+    },
     {
       "name": "Cloud Terrace • Blue Crown 19 hilltop pavilion",
       "desc": "Open exact-fit original overlook shelter with 392 genuine lapped blue-celadon roof tiles, joined chestnut rafters, copper hips, stone footings, and two hollow bronze windbells. An unchanged direct Above the Cloudline donor is paired in three native WebGL camera setups. Three independently verified rigid LODs; scenery and tile terrace serve as evidence only.",
