@@ -86,9 +86,9 @@ const beats: Beat = ({ game }) => {
 };
 /** The train has come into the terminus while the picture was black */
 const sixForty: Beat = ({ game }) => {
-  const g = roof(game), him = g.run.king!; g.ends(); let talk: Playing | null = null, t = 0, last = 'rail-king'; // (his first word only when one sees him)
+  const g = roof(game), him = g.run.king!; g.ends(); let talk: Playing | null = null, t = 0, last = 'clock'; // (his first word only when one sees him: it is about the station's clock)
   return { hands: 'none', get black() { return t < 0.9 ? true as const : undefined; }, skip: () => talk?.skip?.(), stop: () => talk?.stop(), tick(dt) { t += dt; if (t < 1.3) return 'on'; return (talk ??= game.talk('six-forty')).tick(dt); },
-    lens() { if (g.line === 'did-you') last = 'tao'; else if (g.line) last = 'rail-king'; return last === 'tao' ? g.over(him.pos, g.hero.pos, 1.5, 1.45) : g.over(g.hero.pos, him.pos, 1.62, 1.05); } } as Playing;
+    lens() { if (g.line === 'on-time') last = 'clock'; else if (g.line === 'did-you') last = 'tao'; else if (g.line) last = 'rail-king'; if (last === 'clock') return g.atClock(); return last === 'tao' ? g.over(him.pos, g.hero.pos, 1.5, 1.45) : g.over(g.hero.pos, him.pos, 1.32, 0.92); } } as Playing;
 };
 
 // ---------------------------------------------------------------- the bag, and home

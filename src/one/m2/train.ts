@@ -21,6 +21,7 @@ import { MovesBody, register } from '../../moves/page/body';
 import { Into } from '../../rides/frame';
 import { kingOf } from '../../rides/king';
 import { about } from '../../rides/line';
+import { clockAt } from '../../rides/rail-tunnel';
 import { RoofLens } from '../../rides/roof-lens';
 import { Run } from '../../rides/run';
 import { AIR, Scenery, SUN } from '../../rides/scenery';
@@ -28,6 +29,7 @@ import { CAR, carAt, CARS, NINE } from '../../rides/train';
 import { BrakeSparks, poseMatrix, TrainView } from '../../rides/train-view';
 import { FoeBody, HeroBody } from '../../yard/bodies';
 import { Contact } from '../../yard/contact';
+import plate from '../../screens/art/m2-terminus.webp?url';
 import { SteelBlur } from '../../yard/effects';
 import { RAIL_KING } from './folk';
 import { head } from './heads';
@@ -44,7 +46,7 @@ export class TrainGame implements PlayedGame {
   private readonly sun = new THREE.DirectionalLight(0xffffff, 0); private readonly hemi = new THREE.HemisphereLight(0xffffff, 0x000000, 1); private readonly rim = new THREE.DirectionalLight(0x8fb4ff, 0.5); private readonly fog = new THREE.Fog(0x000000, 10, 100); private readonly lamps = [0, 1, 2].map(() => new THREE.PointLight(0xffb062, 0, 22, 1.7));
   private readonly rail = new THREE.Mesh(new THREE.BoxGeometry(0.075, 1, 0.13).translate(0, 0.5, 0), new THREE.MeshStandardNodeMaterial({ color: 0x8c9196, roughness: 0.34, metalness: 0.85 }));
   private readonly wind = { x: 0, y: 0, z: 0 }; private readonly looked = { x: 0, y: 0 }; private readonly inverse = new THREE.Matrix4(); private readonly cars: THREE.Matrix4[]; private readonly tip = new THREE.Vector3(0, 0, 1); private readonly edge = new THREE.Vector3(); private readonly hand3 = new THREE.Vector3();
-  private time = 0; private drag = 1; private scrape = 0; private ducked = 0; private readonly slid = { x: 0, z: 0 };
+  private time = 0; private drag = 1; private scrape = 0; private lifts = 0; private swung = 0; /** the terminus's lamp over the two of them as they talk: it still swings from the stop, slower and slower */ private readonly bulb = new THREE.PointLight(0xffb870, 0, 11, 1.5); private ducked = 0; private readonly slid = { x: 0, z: 0 };
 
   private constructor(private readonly host: Host, readonly run: Run) {
     const { fight, course } = run, phone = host.told.phone; this.fight = fight; this.hero = run.hero as Carrier; this.rides = run.rides; this.kit = new Kit(fight); this.cars = run.ride.cars.map(() => new THREE.Matrix4());
@@ -52,12 +54,15 @@ export class TrainGame implements PlayedGame {
     this.body = new HeroBody(fight); new MovesBody(this.body, run.moves); this.him = this.body.body; this.ducks();
     this.world = new Scenery(course); this.world.group.matrixAutoUpdate = false; this.contact = new Contact(fight); this.throws();
     sun.castShadow = true; sun.shadow.mapSize.setScalar(phone ? 1024 : 2048); sun.shadow.normalBias = 0.02; Object.assign(sun.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 60 }); rail.castShadow = true; rail.visible = false;
-    scene.fog = this.fog; scene.add(this.world.group, this.train.group, this.sparks.group, sun, sun.target, this.hemi, rim, rim.target, ...this.lamps, this.him.group, this.contact.group, this.blur.mesh, rail);
+    scene.fog = this.fog; scene.add(this.world.group, this.train.group, this.sparks.group, sun, sun.target, this.hemi, rim, rim.target, ...this.lamps, this.bulb, this.him.group, this.contact.group, this.blur.mesh, rail);
     this.behind(); run.onTurn = (by) => { cam.ease(by); }; this.lensOf = new RoofLens(run, cam, framing, null); this.sounds(); this.world.update(0, run.at, this.air(), 0);
   }
   static async open(host: Host): Promise<TrainGame> {
     register(); const game = new TrainGame(host, await Run.open({ line: { crossings: 3, power: true }, against: 'blade', level: 2, seed: 'six-ten' }));
-    await Worn.on(game.him, 'ren-tao', { close: true }).catch((e: unknown) => { console.warn('his finished head does not come:', e); }); return game;
+    await Worn.on(game.him, 'ren-tao', { close: true }).catch((e: unknown) => { console.warn('his finished head does not come:', e); });
+    // (the line in the city's own surfaces, and the plate of the terminus. The bot has no screen to see them on)
+    const { renderer, wear } = host.screen; if (wear) await game.world.dress(renderer, host.told.phone, wear, plate).then((s) => { game.train.dress(s); }).catch((e: unknown) => { console.warn('the line stays plain:', e); });
+    return game;
   }
   get camera(): THREE.PerspectiveCamera { return this.host.screen.camera; }
   get drift() { return this.host.drift; }
@@ -90,6 +95,12 @@ export class TrainGame implements PlayedGame {
   private faces(): void { const { run } = this, { roofs, ride } = run, yaw = ride.cars[NINE].pose.yaw, at = roofs.point(NINE, 0.3, -2.4), king = run.king!, his = roofs.point(NINE, 0, 0); run.hero.teleport({ ...at, y: at.y + 0.05 }, yaw); king.carry(() => his, 0); king.facing = yaw + Math.PI; ride.aboard = NINE; this.lensOf.before(); this.behind(); }
   /** a lens between two of them: over `from`'s shoulder at `to`, in the frame */
   over(from: Vec, to: Vec, high: number, low: number): Lens { const a = this.now.at(from), b = this.now.at(to), d = Math.hypot(a.x - b.x, a.z - b.z) || 1, x = (a.x - b.x) / d, z = (a.z - b.z) / d, eye = { x: a.x + x * 0.55 + z * 0.62, y: a.y + high, z: a.z + z * 0.55 - x * 0.62 }, at = { x: b.x, y: b.y + low, z: b.z }; return { eye, look: { yaw: Math.atan2(eye.x - at.x, eye.z - at.z), pitch: Math.atan2(at.y - eye.y, Math.hypot(at.x - eye.x, at.z - eye.z)) }, fov: 42 }; }
+  /** from behind the King's right shoulder: he at the left, the other before him, and the station's clock at the right */
+  atClock(): Lens {
+    const { now, run, host } = this, k = now.at(run.king!.pos), him = now.at(run.hero.pos), c = now.at(clockAt(run.course)), d = Math.hypot(him.x - k.x, him.z - k.z) || 1, x = (him.x - k.x) / d, z = (him.z - k.z) / d;
+    const eye = { x: k.x - x * 1.8 - z * 1, y: k.y + 1.6, z: k.z - z * 1.8 + x * 1 }, to = host.screen.camera.aspect < 1 ? c : { x: him.x * 0.65 + c.x * 0.35, y: k.y + 1.45, z: him.z * 0.65 + c.z * 0.35 };
+    return { eye, look: { yaw: Math.atan2(eye.x - to.x, eye.z - to.z), pitch: Math.atan2(to.y - eye.y, Math.hypot(to.x - eye.x, to.z - eye.z)) }, fov: 46 };
+  }
 
   tick(p: Playing | null, still: boolean): void {
     const { run, fight, cam, host: { input } } = this; this.lensOf.before(); this.time += M.tick; input.rangedMode = false; fight.thumb = input.device === 'touch'; if (this.quiet) fight.shield = true;
@@ -103,9 +114,10 @@ export class TrainGame implements PlayedGame {
     inverse.copy(poseMatrix(mine)).invert(); view.group.matrix.copy(inverse); view.group.matrixWorldNeedsUpdate = true; ride.cars.forEach((x, i) => { const q = drawn(x, k); cars[i].copy(inverse).multiply(poseMatrix({ ...q, rot: x.pose.rot })); }); this.train.draw(cars);
     const lens = p?.lens?.(dt); if (lens) { c.position.set(lens.eye.x, lens.eye.y, lens.eye.z); c.rotation.set(lens.look.pitch, lens.look.yaw, lens.roll ?? 0, 'YXZ'); c.fov = lens.fov; c.near = lens.near ?? 0.1; } else { const { eye, turned: t } = lensOf; c.position.set(eye.x, eye.y, eye.z); c.rotation.set(t.pitch, t.yaw, t.roll, 'YXZ'); c.fov = cam.fov; c.near = cam.near; }
     // light: the sky as it is there, a sun that turns against the train, and in the rock the lamps that go by
-    view.update(dt, s, this.air(), rock ? 0.35 : 0.9); const w = view.air;
+    view.update(dt, s, this.air(), rock ? 0.35 : 0.9, c.position); const w = view.air;
     hemi.color.setHex(w.sky); hemi.groundColor.setHex(w.ground); hemi.intensity = w.hemi; fog.color.setHex(w.fog); fog.near = w.near; fog.far = w.far; sun.color.setHex(w.sun); sun.intensity = w.bright; rim.intensity = 0.25 + 0.4 * w.hemi * (rock ? 0.5 : 1);
     const d = mid.dir({ x: SUN.x, y: SUN.y, z: SUN.z }); sun.target.position.set(here.x, here.y, here.z); sun.position.set(here.x + d.x * 30, here.y + d.y * 30, here.z + d.z * 30); rim.target.position.copy(sun.target.position); rim.position.set(here.x - d.x * 9, here.y + 6, here.z - d.z * 9);
+    this.hangs(dt);
     const near = view.near(s, 3); lamps.forEach((l, i) => { const lamp = near[i]; if (!lamp) { l.intensity = 0; return; } l.position.copy(lamp.at).applyMatrix4(inverse); l.intensity = 40 * lamp.k * clamp(1.5 - Math.hypot(l.position.x - here.x, l.position.z - here.z) / 16, 0, 1); });
     for (const x of view.shut(s, dt)) { void x; this.play('door', 0.9, 0.8 + 0.3 * Math.random()); } this.sparks.update(world, brake.glow, cars[carAt(ride, hero.pos).i], v);
     wind.z = -clamp(v * 0.62, 0, 13) * (rock ? 0.8 : 1); wind.x = Math.sin(this.time * 1.7) * 1.4 * fast; wind.y = 0.6 * fast;
@@ -160,8 +172,16 @@ export class TrainGame implements PlayedGame {
       const to = this.turned(st, false), low = king ? (f.yielded ? 0 : king.look.k ?? 0) : f.alive && f.grounded && (this.run.passing.due(f.pos)?.t ?? 9) < 0.45 ? 1 : 0; if (king) to.carry = 'blade';
       dips.set(f, damp(dips.get(f) ?? 0, low, 12, dt)); const k = dips.get(f)!; if (k > 0.02 && !f.yielded) to.contact = { weight: k, bow: 1.15 * k, lean: 0.6 };
       if (f.yielded) { to.mode = 'down'; to.down = { t: Math.min(f.stT, 0.9), up: Infinity, knee: true }; to.action = null; } own(dt, to);
+      // (beaten, he hangs his head; when he talks he looks up at him from his knee)
+      if (king && this.quiet) { this.lifts = damp(this.lifts, 1, 3, dt); const { bones, rig } = b.body; for (const [bone, by] of [['chest', 0.25], ['neck', 0.4], ['head', 0.5]] as const) bones[rig.id[bone]].rotateX(-by * this.lifts); }
     };
     if (king) void head(b.body, 'rail-king'); this.scene.add(b.body.group); return b;
+  }
+  /** The lamp hangs before the King, a little to one side, so that it lights his face as he looks up, and the brim and the shoulder of the other */
+  private hangs(dt: number): void {
+    const { bulb: lamp, run, now, quiet } = this, king = run.king; if (!quiet || !king) { lamp.intensity = 0; this.swung = 0; return; }
+    this.swung += dt; const a = now.at(king.pos), b = now.at(run.hero.pos), d = Math.hypot(b.x - a.x, b.z - a.z) || 1, x = (b.x - a.x) / d, z = (b.z - a.z) / d, sway = (0.18 + 0.5 * Math.exp(-this.swung / 9)) * Math.sin(this.swung * 1.7);
+    lamp.position.set(a.x + x * 1.25 + z * (0.55 + sway), a.y + 2.5, a.z + z * 1.25 - x * (0.55 + sway)); lamp.intensity += (15 - lamp.intensity) * (1 - Math.exp(-2.5 * dt));
   }
   /** three metres of rail. It drags where it will come from, and that is where the sparks are */
   private blade(dt: number): void {
