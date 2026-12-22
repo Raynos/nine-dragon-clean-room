@@ -17,12 +17,14 @@ export default {
   id: 'districts', places: ['city'],
   begin({ game, mmo }) {
     let is: Card | null = null, wait = 0;
+    const looks = (): void => {
+      const now = districtAt(game.hero.pos, is); if (now === is) return;
+      const whole = now?.partOf ?? now?.id, was = is?.partOf ?? is?.id; is = now; if (whole === was) return;
+      mmo.area = now ? { id: now.partOf ?? now.id, name: now.name, found: [] } : null;
+    };
+    looks(); // (at once: the first name he reads is that of the district he comes up in, not the city's)
     return {
-      tick(dt) {
-        if ((wait -= dt) > 0) return; wait = EVERY; const now = districtAt(game.hero.pos, is); if (now === is) return;
-        const whole = now?.partOf ?? now?.id, was = is?.partOf ?? is?.id; is = now; if (whole === was) return;
-        mmo.area = now ? { id: now.partOf ?? now.id, name: now.name, found: [] } : null;
-      },
+      tick(dt) { if ((wait -= dt) > 0) return; wait = EVERY; looks(); },
       end() { mmo.area = null; },
     };
   },
