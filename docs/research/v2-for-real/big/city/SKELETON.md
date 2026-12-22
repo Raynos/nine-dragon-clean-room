@@ -423,11 +423,12 @@ with every weight a thousandth off (`tools/feet/shake.py`). Big blocks, full sto
 
 | Part                          | Blocks | Falls | Hardest | Shaken |
 |-------------------------------|-------:|------:|--------:|--------|
-| Main tower, railway, cross    |  9,878 |     0 |     88% | 5 of 5 |
-| streets, start hall, spurs    |        |       |         |        |
+| Main tower, railway, cross    | 10,348 |     0 |     88% | 5 of 5 |
+| streets, start hall, spurs,   |        |       |         |        |
+| supper hall under it          |        |       |         |        |
 | Start hall, square, stair     |  4,047 |     0 |     80% | 5 of 5 |
 | house, storm doors, fooktak   |        |       |         |        |
-| Street at 0, ridge, station,  |  1,263 |     0 |     80% | 5 of 5 |
+| Street at 0, ridge, station,  |  1,325 |     0 |     82% | 5 of 5 |
 | terminus, both road tunnels   |        |       |         |        |
 
 - The hardest places are a tower wall (`lantern.4.8`) and the seat of spur bridge 72. The 16
@@ -744,14 +745,67 @@ in the middle of Carp's houses: its place had been checked against an older uppe
 | West | -250 to -243 | 179 |           x -227.4 |
 | East | 231 to 250   | 130 |            x 220.5 |
 
-Inside 10 m wide and 9 m high: floor 0.6 m, walls 1 m, roof 1.6 m. A red gate stands at the
-mouth, and a red frame at the edge of the city. The walker reaches both edges.
+Inside 10 m wide and 9 m high: floor 0.6 m, walls 1 m on strip feet of their own, roof
+2.6 m. A red gate stands at the mouth, and a red frame at the edge of the city. The walker
+reaches both edges.
 
-**The roof by hand.** Loose rock 3 m high lies on it, a quarter of its width (Terzaghi's rule
-for rock in blocks). With itself that is 117 kN/m2. Over 11 m with held ends: 1,180 kNm for
-each metre, 2.8 MPa of the 5 allowed, and about 28 cm2 of bars in each metre. The same load
-is in the test: 0 of 98 fall, also at 1.2 times the wind (`core.py` 30b28315, drawing 100737fd).
-With street, ridge, station and terminus: 0 of 1,294, hardest place 80%.
+### Rooms in the rock: what lies on their roofs
+
+**The rule.** The rock above presses on the roof in full, ten metres of it at most (260 kPa).
+What lies higher carries itself like an arch. Only a room under 8 m wide may stand without a
+roof, in sound rock. **Until 22 December most roofs here carried only themselves.** With the
+rock on them the terminus and the tunnels fell, and had to be drawn anew.
+
+| Room                     | Rock above | On the roof | Hardest   |
+|--------------------------|-----------:|-------------|----------:|
+| Supper hall, 25 m wide   |       11 m | 466 kPa (1) |     78% |
+| Terminus, 22 m wide      |       14 m | 260 kPa     |     64% |
+| Way to the terminus, 7 m |     0-19 m | 260 kPa     |     82% |
+| Track tunnel, 6.8 m      |       18 m | none needed |       - |
+| Railway tunnels, 7.6 m   |   36-115 m | none needed |       - |
+| Road tunnels, 10 m       |    to 72 m | 260 kPa     | under 60% |
+| Front door, 5 m          |    4-46 m  | none needed |       - |
+| Round hall and its shaft |       none | open above  |       - |
+| Nave (under city)        |   13-17 m  | not yet (2) |       - |
+
+1. 11 m of rock and 180 kPa of what stands on it.
+2. Its roof carries only itself in the test so far. The under city's helper has the list of
+   his six rooms that need a roof or a narrower cut.
+
+- **The road tunnels** first fell: 36 of 44. A roof of 1.6 m and a floor that carried the
+  walls sheared. Now the roof is 2.6 m and each wall has a strip foot 2 m wide.
+- **The terminus** first fell: 224 of 269. Now its roof is 3.6 m thick with a rib every
+  4.6 m, 2.8 m deep, on iron posts 1.2 m square. Shear bars lie in the platforms round them.
+
+**What stands above a room (by hand).** From the edge of each foot its load goes out at 45
+degrees, down through the rock. If a room lies inside that wedge, its roof must carry the share
+that lands on it. Outside, 5 m of rock between room and foot are enough. The tester does not
+compute this rock, it takes it as firm.
+
+- **The main tower's feet go down to -246 all the way round**, the floor of the round hall.
+  Before, only the six beside the nave did, and the others pressed on rock right beside a hall
+  43 m high. The ledge at -202 goes down with them.
+- **The Gauge's feet beside the nave** and the landing walls within 17 m of a hall go down to
+  -246 too.
+- **What is left lands on the roofs**: on the supper hall 109 kPa on average and 175 at most,
+  so its roof is drawn for 180.
+
+### The supper hall of the First Station
+
+Missions M12 and M13: behind the wooden wall nine thousand people sit at supper, and the front
+door leads out behind the great fall (`supper()` in `missionrooms.py`).
+
+- **Where:** x -80 to -55, z -45 to 8, floor at -242.8, roof at -203. The nave turns west
+  here, so that 5 m of rock stay beside the main tower's feet.
+- **Stands on:** two rows of piers 3.6 m square, at x -73.4 and -61.6, walls of 1.2 m all
+  round, a roof of 6 m.
+- **The far wall** stands straight ahead of the wooden doors, x -55 to -36, z -46.2. There
+  the telephone hangs.
+- **The front door:** 5 m wide, 5.6 m high, x -77.5 to -72.5, its sill at -240. Wide steps go
+  up to it.
+- **The under city** adds tables, shops, lamps, side streets and the wheels' hall in front.
+- **Room for about 1,500 people** sitting on this floor. The rest need galleries or side
+  streets.
 
 ### The towers, the roads and the small bridges
 
@@ -886,6 +940,50 @@ test uses its bones: feet, ring beam and steel slices, with no dressing. To run 
 `quick.py 'drum*,land.drum*,road SE,road E,land.road SE,land.road E,u.new*'` with
 `city=newtower`.
 
+### The great arch's deck and posts
+
+**The deck** is a steel plate, 0.7 m, on two box girders 2.1 m deep that run over the posts,
+with a cross beam every 4.6 m between them. All of it weighs what steel weighs in the test,
+279 kN on each metre. Before 22 December it was drawn as a solid slab of 2.8 m and given half
+the weight by hand: its zero was too kind.
+
+**The posts.** The deck used to be one long girder that carried the side wind for all of
+them. With any one length of deck gone, 430 to 3,257 blocks of about 3,350 fell. Now:
+
+- Each pair of posts over 18 m tall is braced across, in a zigzag from foot to street.
+- At both ends two pairs (x -156 and -137, 139 and 160) are braced along the street too:
+  a tower on four legs that stands without the rest.
+- The outer posts stand on steel shoes on concrete rafts, 9 x 6 m and as long as the pair is
+  wide, 1 m under the ground. The southern post at x 117.5 stands on the arch's east foot.
+
+Tested alone with the houses, gates, stalls and studio on its street, in the storm from four
+sides, streets full and empty (`core.py` 30b28315, drawing d6a7da11). Verdict True each time.
+
+| What was tried                         | Fell       | Hardest |
+|----------------------------------------|-----------:|--------:|
+| As drawn, big blocks                   | 0 of 4,939 |     75% |
+| As drawn, small blocks                 | 0 of 8,349 |     86% |
+| Any one of the 15 deck lengths out     | 0 (1)      |     93% |
+| Lengths 2, 6 and 13 out, small blocks  | 0          |    100% |
+| 1,000 kN more on any one length        | 0          |     75% |
+| Every weight a thousandth off, 5 times | 0          |     73% |
+| All loads times 1.5                    | 0          |     99% |
+| All loads times 2                      | 4,874      |    124% |
+
+1. Length 15 takes along the small landing and its two brackets, which hang on it, and one
+   house's joint there reaches 122%.
+
+**Its limit** is a little over 1.5 times all loads. The first joint to go is the west foot's
+steel sole under the shoe, punched through.
+
+A slanting member is never tested thicker than 2.4 m (`teststand.py`), so none is drawn
+thicker.
+
+By hand, storm, worst crowd: push sideways on a raft over the weight on it 0.36 at most
+(0.45 allowed); least weight on a raft 26 MN, on the single one 18 MN. The push lands up to
+12.5 m off the middle of a raft whose edge is 13.5 m off: in the hardest gust it presses on
+one end only, about 18 m2 with 2 MPa of the 5 allowed, and lies down again after it.
+
 ### The great arch's feet
 
 Tested with the 46 houses, the gates, the stalls and the studio on its street. They raise
@@ -896,7 +994,7 @@ At each end the two blocks under the ribs are now one: a **tie** of concrete wit
 bars, as high as the blocks (12 m) and 15 to 16 m long, cast between them in the rock.
 The wind lifts one rib and presses the other down, and in one block the two hold each
 other. The ribs are 4.6 m wide across the street (3.6 before), their diagonals 2.2 m
-(1.7 before), the four lowest at each end 2.8 m. From the front the outline is the same. No house was cut.
+(1.7 before), the four lowest at each end 2.4 m. From the front the outline is the same. No house was cut.
 
 Under each shoe lies a **sole** of steel, 3 m high, over the whole top of its block. The
 thrust comes in 22 degrees off upright and pushes 119 MN sideways. Straight from the shoe
@@ -907,15 +1005,11 @@ The pit round each foot is filled with mass concrete as strong as the rock (5 MP
 Kept free for the ties, in the rock: x -137.7 to -116.5, y -89 to -77, z -69.2 to -52.8,
 and x 102 to 124.9, y -77 to -65, z -68.7 to -53.3.
 
-Worst of eight crowds, each with the storm from four sides: everyone, nobody, either
-half of the length, either side, only the middle, only the ends. In all eight 0 blocks
-fall, of 3,195 big ones and of 6,044 small ones (`core.py` 3168421b, lowest diagonals
-still 2.2 m). With them at 2.8 m, everyone and nobody again, with 406a8f9e, which also
-finds its rest in a gust: 0 and 0, verdict True. Hardest: a diagonal at 90% in big blocks,
-a house's joint on the street at 93% in small ones. The windward rim of the blocks lifts
-off the rock in a full storm and closes again: the push lands 10.6 m off the middle, and
-20.2 m would tip it. This is the arch alone with its houses, not yet in the whole city.
-At 1.2 times the wind it stands, at twice the load it falls.
+The feet were tested with eight crowds: everyone, nobody, either half of the length, either
+side, only the middle, only the ends. In all eight 0 blocks fell, big and small, with the old
+deck. The new one weighs the same, and was tested with everyone, nobody and either half. The
+windward rim of the blocks lifts off the rock in a full storm and closes again. This is the
+arch alone with its houses, not yet in the whole city.
 
 The press on the rock is worked out for a stiff block that can push but not pull, off its
 middle both ways, streets empty. In the worst gust 68 to 73% of a whole end stays on the
@@ -926,10 +1020,8 @@ less rock under that corner than there is.
 
 | Check                          | Needs         | Has              |
 |--------------------------------|---------------|------------------|
-| Sliding, both blocks and tie   | 0.20          | 0.45 allowed     |
-| Least weight on one end        | above 0       | 486 MN           |
-| Sliding, the ten post pads     | 0.09          | 0.45 allowed     |
-| Least weight on a pad          | above 0       | 6.5 MN           |
+| Sliding, both blocks and tie   | 0.18          | 0.45 allowed     |
+| Least weight on one end        | above 0       | 510 MN           |
 | Rock, hardest spot, west end   | 1.9 MPa       | 5 allowed        |
 | Rock, hardest spot, east end   | 2.7 MPa       | 5 allowed        |
 | the same at 1.2 times the wind | 4.2 MPa       | 5 allowed        |
@@ -970,6 +1062,10 @@ rooms are not drawn yet, only the floors, the arches and the stair house.
   `.low0`, `.low1` and so on. Where a bridge lands, a joint lies at street height.
 - **The landings of cross W, cross E, low W and low E** are 4.4 m thick instead of 2.6.
 - **The west and the east gate** are road tunnels now, elsewhere than before: see above.
+- **The supper hall** is new: dig nothing at x -80 to -55, z -45 to 12, y -246 to -197.
+- **The terminus** reaches up to -10.9 now, not -13.8, and 0.3 m further out on each side. Its
+  ribs hang at 6.7 m over the platform.
+- **The main tower's feet** go down to -246 all round, 38 to 52 m from its middle.
 - **The station has a hall and a platform.** Hall floor at 1.4, five real steps in front of it,
   platform at 29.1, its edge 1.95 m from the middle of the track (z 1.25), a back door on
   both, at x 197, z 11.9.

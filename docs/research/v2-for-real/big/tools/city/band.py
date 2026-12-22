@@ -63,7 +63,7 @@ for z in (5.4,8.,10.7,13.4,16.1,18.4): dress((SX0-.3,18.2,z),(.7,33.6,.55),0,0,(
 for z in (7.8,16.2): dress((SX0-.15,3.4,z),(.34,4.4,2.6),0,8,WOOD,dist=3,p=(1.3,)); lamp(SX0-2.4,6.6,z,(1.,.5,.2),7,3); DR.append((4,(SX0-2.9,7.4,z+1.6),(.55,.7,.55),0,13,(1.,.22,.06),2.2,(),3,None))
 for z in (-9.6,-7.,18.2,5.6): dress((SX0-.25,(37.8 if z>5 or z<-6 else 38),z),(.6,5.4,.6),0,0,(.36,.02,.02),dist=3)
 dress((SX0-.45,38.5,6.),(.5,3.6,9.),0,4,(1.,.55,.16),em=2.2,dist=3,seed=1000); dress((SX0+.4,46.,11.9),(.4,3.,6.),0,1,(.55,.40,.20),em=1.4,dist=3,p=(1.,))
-missionrooms.terminus(); missionrooms.stormdoors(); missionrooms.tunnel('W',-1,178.8,243.,227.4); missionrooms.tunnel('E',1,130.,231.,220.5)
+missionrooms.terminus(); missionrooms.stormdoors(); missionrooms.supper(); missionrooms.tunnel('W',-1,178.8,243.,227.4); missionrooms.tunnel('E',1,130.,231.,220.5)
 [lamp(SX0-3.4,y,z,(1.,.45,.2),11,3,30.) for y,z in ((33.,-8.),(33.,12.),(16.,12.),(24.,-8.4),(24.,8.),(44.,4.))]
 keep('the station and its forecourt',182.,197.2,0,50,-10.6,19.2)
 # ---- the dam's crest: the ferry house, the way out to the north

@@ -287,7 +287,7 @@ reserve('E',sl,16,-125,0); keepo('Red Door block and its gap',LUCKY[0],LUCKY[1],
 reserve('W',(at_z('W',-42)+at_z('W',-122))/2,abs(at_z('W',-42)-at_z('W',-122))/2,75.5,150.); BARE=('W',-122.,-42.,75.,150.)       # the bare cliff that faces the start
 # ==== 11. under the valley floor: what is kept for the First Station and the buried river ==============================
 HALL=dict(long=(-70.,-36.,-246.,-203.,-175.,-45.),round=(TX,TZ,30.,-246.,-198.),shaft=(TX,TZ,14.,-198.,-150.))            # x, y, z edges; middle, radius, y edges; the same
-hole(-70,-36,-246,-203,-175,-45,(.95,.70,.30)); hole(TX-30,TX+30,-246,-198,TZ-30,TZ+30,(.95,.70,.30)); hole(TX-14,TX+14,-198,-152,TZ-14,TZ+14,(.5,.35,.2))      # the long hall is the First Station's nave: its piers, floor, walkway and roof are the under city's, d.nave
+hole(-70,-36,-246,-203,-175,-45,(.95,.70,.30)); roundhole(TX,TZ,30.,-246,-198,(.95,.70,.30)); roundhole(TX,TZ,14.,-198,-152,(.5,.35,.2))      # the long hall is the First Station's nave: its piers, floor, walkway and roof are the under city's, d.nave
 for i in range(16):                                      # the columns stand in two lengths, with the lowest ring floor lying between them
     a=2*math.pi*(i+.5)/16
     for id_,y0,y1,on_ in ((f'lantern.still{i}.low',-246.,-199.5,'rock'),(f'lantern.still{i}',-198.,-154.,[f'lantern.brace{i}'])): add('column',id_,(TX+19*math.cos(a),(y0+y1)/2,TZ+19*math.sin(a)),(3.2,y1-y0,3.2),math.degrees(-a),on=on_,col=STONE,g='lantern',dist=6)
@@ -295,7 +295,9 @@ def flat_ring(name,r0,r1,y0,y1,n,on,d):
     for i in range(n): a=2*math.pi*(i+.5)/n; L=2*r1*math.tan(math.pi/n)*1.002; add('slab',f'{name}{i}',(TX+math.cos(a)*(r0+r1)/2,(y0+y1)/2,TZ+math.sin(a)*(r0+r1)/2),(L,y1-y0,r1-r0),90-math.degrees(a),on=on(i),mat=2,col=PAVE,g='lantern',dist=d)
 flat_ring('lantern.brace',14.,33.2,-199.5,-198,16,lambda i:[f'lantern.still{i}.low',f'lantern.sill{i}'],6)
 for q in P[-16:]: q['g']='lantern.brace'                 # it lies on the columns and on a ledge cut in the rock, cast to neither: the columns sink 2 cm and the rock does not
-flat_ring('lantern.sill',32.1,35.5,-202.5,-199.5,16,lambda i:['rock'],6)
+flat_ring('lantern.sill.low',32.1,35.5,-246.,-202.52,16,lambda i:['rock'],6)      # the ledge goes down behind the hall's rock to the hall's floor, so that it doesn't press on the 2 m of rock in front of it
+for q in P[-16:]: q['g'],q['kind'],q['mat'],q['col']='lantern.sill.low','foundation',0,CONC
+flat_ring('lantern.sill',32.1,35.5,-202.5,-199.5,16,lambda i:[f'lantern.sill.low{i}'],6)
 for q in P[-16:]: q['g']='lantern.sill'
 flat_ring('lantern.vault.in',14.,21.,-154,-150,16,lambda i:[f'lantern.still{i}'],5); flat_ring('lantern.vault.out',21.,32.9,-154,-150,32,lambda i:[f'lantern.still{i//2}',f'lantern.vault.rim{i}'],5)
 flat_ring('lantern.vault.rim',32.9,50-3.4-8.+.1,-155.5,-152.1,32,lambda i:[f'lantern.vault.corbel{i}',f'lantern.vault.corbel{(i+1)%32}'],5)      # the lowest ring street lies on this rim and has no brackets. The rim lies on a corbel on every inside wall
@@ -307,7 +309,7 @@ for q in range(-4,5): h=math.sqrt(14.4**2-(q*3.1)**2); [dress((TX+(q*3.1 if v el
 for i_ in range(16): a=2*math.pi*(i_+.5)/16; WALK.append((TX+math.cos(a)*23.4,-150.,TZ+math.sin(a)*23.4,14.*math.tan(math.pi/16)*1.02,9.3,90-math.degrees(a),5,'lantern.market'))      # the market's floor is a ring, 14 to 33 m from the middle
 keep('the Lantern: open middle',TX-14,TX+14,-246,250,TZ-14,TZ+14)
 cap('the station hall is under here: six storeys at most',-70,-36,-175,-45,FLOOR+19)
-for T_,a0,a1 in ((GAU,128,238),(LAN,170,275)):           # on the side by the station hall the towers' feet go on down, so that they do not push on it
+for T_,a0,a1 in ((GAU,95,265),(LAN,0,360)):              # beside a hall the towers' feet go on down to its floor, so that they do not push on it: the main tower's all round, for the round hall is right under it
     rb=T_['Ro']-T_['tw']; n=T_['n']
     for i in range(n):
         a=360*(i+.5)/n
