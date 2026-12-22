@@ -13,7 +13,7 @@ import type { District } from '../../src/look/light/power';
 import type { Shape, V3 } from '../../src/look/parts/shape';
 
 export interface Spot { eye: V3; yaw: number; pitch: number; fov?: number }
-export interface Ground { shape: Shape; /** the wet floor, in a mesh of its own for the mirror */ street: Shape; solids: Turned[]; sources: Source[]; /** the screens' lamps are the last ones, from here */ first: number; districts: District[]; spots: Record<string, Spot> }
+export interface Ground { shape: Shape; /** the wet floor, in a mesh of its own for the mirror */ street: Shape; solids: Turned[]; sources: Source[]; /** the screens' lamps are the last ones, from here */ first: number; districts: District[]; spots: Record<string, Spot>; /** the height of the wet floor or the water that is mirrored for an eye at this height; none: 0 */ wetAt?(eye: number): number | null }
 /** a camera, a loop and a clock for them */
 export interface Loop {
   renderer: THREE.WebGPURenderer; scene: THREE.Scene; camera: THREE.PerspectiveCamera; ask: URLSearchParams;
@@ -48,7 +48,7 @@ export async function openStage(canvas: HTMLCanvasElement, ground: Ground, o: { 
   const phone = ask.has('phone'), renderer = await openRenderer(canvas, ask);
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(60, 1, 0.08, 600), { shape, spots } = ground, now = weather();
   const [scans, dirt, rooms, atlas] = await Promise.all([Scans.load(renderer, SCANS.map((s) => s.id), phone), dirtPictures(), roomPictures(), boardAtlas(shape.boards)]);
-  const air = new CityAir(renderer, scene, { solids: ground.solids, lamps: has('screens') ? ground.sources : ground.sources.slice(0, ground.first), districts: ground.districts, clock: Number(ask.get('hour') ?? o.clock ?? 20), weather: (ask.get('weather') ?? o.weather ?? 'rain') as 'rain', phone, without, floor: () => 0 }), { mirror, haze } = air;
+  const air = new CityAir(renderer, scene, { solids: ground.solids, lamps: has('screens') ? ground.sources : ground.sources.slice(0, ground.first), districts: ground.districts, clock: Number(ask.get('hour') ?? o.clock ?? 20), weather: (ask.get('weather') ?? o.weather ?? 'rain') as 'rain', phone, without, floor: ground.wetAt ?? (() => 0) }), { mirror, haze } = air;
   Object.assign(now, air.weather());
   const add = (g: THREE.BufferGeometry, m: THREE.Material, shade = false): void => { const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; mesh.matrixAutoUpdate = false; mesh.castShadow = mesh.receiveShadow = shade; scene.add(mesh); };
   add(shape.build(), scanMaterial(scans, dirt, now), true); add(ground.street.build(), scanMaterial(scans, dirt, now, mirror ? { mirror: mirror.read } : {}), true); const panes = shape.panes.length ? paneMaterial(rooms, dirt.noise, now) : null; if (panes) add(paneMesh(shape.panes), panes);
