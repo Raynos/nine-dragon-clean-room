@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T04:50:35.932119+00:00",
+  "updated": "2026-12-22T04:51:45.313131+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1743,10 +1743,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical asset prototype; independent native near/mid validation; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-orchard-court",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-rainleaf-stepping-stones-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-orchard-court"
+      ]
     },
     {
       "id": "pear-garden.seedling-tray",
@@ -2967,10 +2970,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fallow-signal",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ghost-station-alder09-broken-lamp-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fallow-signal"
+      ]
     },
     {
       "id": "ghost-station.signal-cabinet",
@@ -3018,10 +3024,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinder-post-09",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ghost-station-cinder09-maintenance-portal-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinder-post-09"
+      ]
     },
     {
       "id": "furnace-ward.industrial-furnace-casing",
@@ -3229,10 +3238,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "animated-capable",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellwater-works",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellwater-undertow-monumental-pump-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellwater-works"
+      ]
     },
     {
       "id": "pump-cathedral.ribbed-pressure-fitting",
@@ -4200,10 +4212,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-transit",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-cross-tern13-roof-truss-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-transit"
+      ]
     },
     {
       "id": "rooftop-town.rooftop-apartment-room",
@@ -5254,10 +5269,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tea-kite-canonical",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-redwing-field-basket-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tea-kite-canonical"
+      ]
     },
     {
       "id": "tea-terraces.tea-drying-tray",
@@ -5302,10 +5320,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-leaf-terraces",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-alder-notch-field-steps-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-leaf-terraces"
+      ]
     },
     {
       "id": "tea-terraces.shade-cloth-structure",
@@ -5337,10 +5358,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-leaf-terraces",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloudleaf-62-manifold-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-leaf-terraces"
+      ]
     },
     {
       "id": "tea-terraces.tea-tasting-pavilion",
@@ -5353,10 +5377,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-leaf-tea-terraces",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tea-terraces-mistbreak-pavilion-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-leaf-tea-terraces"
+      ]
     },
     {
       "id": "tea-terraces.tea-leaf-sack",
@@ -5417,10 +5444,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-studio-nine-backlot",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-studio-nine-morning-reel-stage-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-studio-nine-backlot"
+      ]
     },
     {
       "id": "studio-nine.stage-light-stand",
@@ -5809,10 +5839,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-glass-market-three-moons",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-glass-market-kingfisher-atrium-rail-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-glass-market-three-moons"
+      ]
     },
     {
       "id": "visor-barracks.barracks-bunk",
@@ -18022,10 +18055,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/payphone-alcove",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-exchange-payphone-alcove-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/payphone-alcove"
+      ]
     },
     {
       "id": "hanging-stairs.curved-wedge-stairs-and-landing",
@@ -18354,10 +18390,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pile-forest",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-siltway-crossing-pile-forest-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pile-forest"
+      ]
     },
     {
       "id": "pile-forest.decorative-concrete-pier",
@@ -18386,10 +18425,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pile-forest",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-siltway-crossing-pile-forest-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pile-forest"
+      ]
     },
     {
       "id": "pile-forest.corroded-diagonal-brace",
@@ -18517,10 +18559,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-station",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-last-lantern-ghost-exit-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-station"
+      ]
     },
     {
       "id": "ghost-station.sealed-ticket-booth",
@@ -19842,10 +19887,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein-cable-cross",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-twelve-winds-utility-medallion-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein-cable-cross"
+      ]
     },
     {
       "id": "dragon-vein-cable-cross.maintenance-bench",
@@ -29273,6 +29321,270 @@
     }
   ],
   "packs": [
+    {
+      "name": "Tea Terraces • Redwing picking basket",
+      "desc": "Portable split-cane picking basket with volumetric alternating warp and weft, actual open cells, ribbed base, seated copper attachments, and a shaped double-sided jacquard carrier. Authored original textures, matching envelope, and three native tiers. Five real labeled Three.js views include the open cavity and a matched Tea–Kite donor comparison. Static standalone art, not character/gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-redwing-field-basket-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-redwing-field-basket-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-redwing-field-basket-v2-2.webp",
+        "previews/ultra-redwing-field-basket-v2-3.webp",
+        "previews/ultra-redwing-field-basket-v2-4.webp",
+        "previews/ultra-redwing-field-basket-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Cable Cross • Tern 13 roof truss",
+      "desc": "Shell-free pitched roof lattice with two physically separated I-channel trusses, both directions of plan bracing and verified open gusset holes. Original bay and four foot sockets remain registered. Low-footprint original painted-steel maps, porcelain works badges and three engine-verified GLBs.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-cross-tern13-roof-truss-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cable-cross-tern13-roof-truss-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cable-cross-tern13-roof-truss-v2-2.webp",
+        "previews/ultra-cable-cross-tern13-roof-truss-v2-3.webp",
+        "previews/ultra-cable-cross-tern13-roof-truss-v2-4.webp",
+        "previews/ultra-cable-cross-tern13-roof-truss-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Siltway Crossing • Pile Forest L11",
+      "desc": "Two original Pile Forest circulation assets remastered: a genuinely open aged steel cage with layered angles and riveted plates, and staggered split-stone masonry with seated toe rubble. Both retain exact old standalone feet and envelope; six independently verified GLBs.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-siltway-crossing-pile-forest-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 6,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-siltway-crossing-pile-forest-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-siltway-crossing-pile-forest-v2-2.webp",
+        "previews/ultra-siltway-crossing-pile-forest-v2-3.webp",
+        "previews/ultra-siltway-crossing-pile-forest-v2-4.webp",
+        "previews/ultra-siltway-crossing-pile-forest-v2-5.webp",
+        "previews/ultra-siltway-crossing-pile-forest-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Pear Garden • Rainleaf stepping stones",
+      "desc": "Three original Pear Garden route stones remodelled as sage schist, pale sandstone and blue slate with low edge lichen and fine pear-sprig inlays. Native reimport verifies the original overall envelope, zero intersecting stones and gaps within 8.9 mm of the original. Three visual tiers retain at least 98.7% matched silhouette. Portable stepping module, no game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-rainleaf-stepping-stones-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pear-rainleaf-stepping-stones-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pear-rainleaf-stepping-stones-v2-2.webp",
+        "previews/ultra-pear-rainleaf-stepping-stones-v2-3.webp",
+        "previews/ultra-pear-rainleaf-stepping-stones-v2-4.webp",
+        "previews/ultra-pear-rainleaf-stepping-stones-v2-5.webp",
+        "previews/ultra-pear-rainleaf-stepping-stones-v2-6.webp",
+        "previews/ultra-pear-rainleaf-stepping-stones-v2-7.webp",
+        "previews/ultra-pear-rainleaf-stepping-stones-v2-8.webp",
+        "previews/ultra-pear-rainleaf-stepping-stones-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Mistbreak Pavilion • Tea Terraces tasting shelter",
+      "desc": "A six-sided cedar tea pavilion with staggered fired-glaze shingles, rolled eaves, a freestanding finial, lantern hardware, an open diamond lattice and hollow teaware. Original footing, deck, rear seating and approach are preserved across three validated detail tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tea-terraces-mistbreak-pavilion-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-tea-terraces-mistbreak-pavilion-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-tea-terraces-mistbreak-pavilion-v2-2.webp",
+        "previews/ultra-tea-terraces-mistbreak-pavilion-v2-3.webp",
+        "previews/ultra-tea-terraces-mistbreak-pavilion-v2-4.webp",
+        "previews/ultra-tea-terraces-mistbreak-pavilion-v2-5.webp",
+        "previews/ultra-tea-terraces-mistbreak-pavilion-v2-6.webp",
+        "previews/ultra-tea-terraces-mistbreak-pavilion-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Undertow • Bellwater monumental pump housing",
+      "desc": "Pump Cathedral’s dominant cast volute rebuilt with weathered bronze, hollow front/rear bearings and a curved open outlet. Three runtime tiers retain the old foot and bearing placement; native tests check those datums and the true mouths. In-engine proof features the pinned arch and catwalk only in a separate fixture.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellwater-undertow-monumental-pump-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-bellwater-undertow-monumental-pump-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-bellwater-undertow-monumental-pump-v2-2.webp",
+        "previews/ultra-bellwater-undertow-monumental-pump-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Ghost Station • Alder 09 broken lamp",
+      "desc": "Inert elliptical Ghost Station lamp with weathered cast housing, genuine missing glass quadrant, three physically fluted remaining frosted-look panes, curved bronze tie, partial reflector and original foundry badge. The previous footprint and its open pane sightlines hold in all three real exports.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ghost-station-alder09-broken-lamp-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-ghost-station-alder09-broken-lamp-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-ghost-station-alder09-broken-lamp-v2-2.webp",
+        "previews/ultra-ghost-station-alder09-broken-lamp-v2-3.webp",
+        "previews/ultra-ghost-station-alder09-broken-lamp-v2-4.webp",
+        "previews/ultra-ghost-station-alder09-broken-lamp-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Tea Terraces • Alder Notch field steps",
+      "desc": "Five individually cleaved basalt treads set into a continuous shaped earth bed, with genuine edge flutes and restrained side growth. Exact original near footprint, all five center footfalls within 0.23 mm of the donor; 105 valid central tread samples per LOD. Three embedded-map GLBs and five authentic labeled Three.js views including the matched Morning Leaf donor. Standalone art, not game navigation or drainage simulation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-alder-notch-field-steps-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-alder-notch-field-steps-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-alder-notch-field-steps-v2-2.webp",
+        "previews/ultra-alder-notch-field-steps-v2-3.webp",
+        "previews/ultra-alder-notch-field-steps-v2-4.webp",
+        "previews/ultra-alder-notch-field-steps-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Morning Reel Stage • Studio Nine backlot",
+      "desc": "A freestanding scenic set with an open teal truss, real 410 mm cyclorama cove, pleated masking, shaped acoustic staves, suspended practicals and rear service bracing. Preserves the original envelope, footing points, open stage entrance and floor height across three tested detail tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-studio-nine-morning-reel-stage-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-studio-nine-morning-reel-stage-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-studio-nine-morning-reel-stage-v2-2.webp",
+        "previews/ultra-studio-nine-morning-reel-stage-v2-3.webp",
+        "previews/ultra-studio-nine-morning-reel-stage-v2-4.webp",
+        "previews/ultra-studio-nine-morning-reel-stage-v2-5.webp",
+        "previews/ultra-studio-nine-morning-reel-stage-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Last Lantern Exit • boarded concourse portal",
+      "desc": "Original Ghost Station boarded exit, remastered with aged glazed jamb tiles, real roll-formed shutter ridges, knotted solid crossboards with a measurable air gap, and its original bilingual enamel notice. Original concourse mount and envelope preserved across three actual GLB tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-last-lantern-ghost-exit-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-last-lantern-ghost-exit-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-last-lantern-ghost-exit-v2-2.webp",
+        "previews/ultra-last-lantern-ghost-exit-v2-3.webp",
+        "previews/ultra-last-lantern-ghost-exit-v2-4.webp",
+        "previews/ultra-last-lantern-ghost-exit-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Twelve Winds • ornamental civic medallion",
+      "desc": "Dragon Vein’s original civic cover rebuilt as a worn square stone surround, fire-cast bronze rim and twelve raised sea-green glazed panels on brass wires. Relief measured on real reimported meshes, exact donor wall envelope and at least 99.9% matched camera silhouette in all three detail tiers. Static civil artifact; decorative only and not installed in game.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-twelve-winds-utility-medallion-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-twelve-winds-utility-medallion-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-twelve-winds-utility-medallion-v2-2.webp",
+        "previews/ultra-twelve-winds-utility-medallion-v2-3.webp",
+        "previews/ultra-twelve-winds-utility-medallion-v2-4.webp",
+        "previews/ultra-twelve-winds-utility-medallion-v2-5.webp",
+        "previews/ultra-twelve-winds-utility-medallion-v2-6.webp",
+        "previews/ultra-twelve-winds-utility-medallion-v2-7.webp",
+        "previews/ultra-twelve-winds-utility-medallion-v2-8.webp",
+        "previews/ultra-twelve-winds-utility-medallion-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Ghost Station • Cinder 09 maintenance portal",
+      "desc": "Near-black kiln-enamel rail workshop door with a true open wire inspection aperture, backed folded louvres, rear bracing, fitted cast jamb and two original porcelain maker labels. Three separate nodes, matched donor envelope and fresh actual-engine proof, without gameplay logic.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ghost-station-cinder09-maintenance-portal-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-ghost-station-cinder09-maintenance-portal-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-ghost-station-cinder09-maintenance-portal-v2-2.webp",
+        "previews/ultra-ghost-station-cinder09-maintenance-portal-v2-3.webp",
+        "previews/ultra-ghost-station-cinder09-maintenance-portal-v2-4.webp",
+        "previews/ultra-ghost-station-cinder09-maintenance-portal-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Jade Exchange • twin public telephone alcove",
+      "desc": "A full civic frontage and shelter remaster for Eighteen Steps: original doorway and back-wall dimensions, individually laid celadon, a shallow timber canopy and two fitted telephone bays. Near, mid and far keep the published shell envelope; native reimport checked passage width, floor and rear mounts. Actual WebGL2 pictures place the two standalone original phone props only in the fixture.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-exchange-payphone-alcove-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-jade-exchange-payphone-alcove-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-jade-exchange-payphone-alcove-v2-2.webp",
+        "previews/ultra-jade-exchange-payphone-alcove-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Tea Terraces • Cloudleaf 62 irrigation manifold",
+      "desc": "Cast bronze and original green enamel water utility, with real front recesses, slate footings and a separately mounted six-sector wheel. Original placement kept; two working decorative ±90-degree clips validated in Three.js, three native tiers, 27 open mouth rays per tier and no overlap outside the intended spindle across 37 checked angles. Five actual labeled Three.js stills including the original Morning Leaf donor. Art only, not hydraulics or gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloudleaf-62-manifold-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cloudleaf-62-manifold-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cloudleaf-62-manifold-v2-2.webp",
+        "previews/ultra-cloudleaf-62-manifold-v2-3.webp",
+        "previews/ultra-cloudleaf-62-manifold-v2-4.webp",
+        "previews/ultra-cloudleaf-62-manifold-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Kingfisher Apron • Glass Market atrium rail",
+      "desc": "An atrium rail of tinted jade glass and worked sea-green metal, with cast tide motifs, visible clamps and a nested male/female handrail seam. Exact original placement, 1.814 m repeat and glazing depth. All nine near/mid/far neighbor combinations tested with zero triangle overlaps.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-glass-market-kingfisher-atrium-rail-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-glass-market-kingfisher-atrium-rail-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-glass-market-kingfisher-atrium-rail-v2-2.webp",
+        "previews/ultra-glass-market-kingfisher-atrium-rail-v2-3.webp",
+        "previews/ultra-glass-market-kingfisher-atrium-rail-v2-4.webp",
+        "previews/ultra-glass-market-kingfisher-atrium-rail-v2-5.webp",
+        "previews/ultra-glass-market-kingfisher-atrium-rail-v2-6.webp"
+      ]
+    },
     {
       "name": "Ghost Station • Coping 09 platform edge",
       "desc": "Repeatable 1.8 m split platform cap with a physical through-fracture, separate slabs, chipped cast aggregate, continuous rubbed ochre strip and raised tactile lugs. Original envelope and measurable seam cross-section preserved; three standalone tiers and true modular proof.",
