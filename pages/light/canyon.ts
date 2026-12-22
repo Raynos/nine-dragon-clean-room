@@ -44,6 +44,9 @@ export function canyon(street: Shape): Canyon {
       // the street: a slab with a lip, on brackets
       const [a, b] = span(0, walk);
       if (!floor) { block([a, y - .35, -long], [b, y, 8], stone, near ? { skip: 'Y' } : { top: deck }); if (near) street.quad([a, y, 8], [b, y, 8], [b, y, -long], [a, y, -long], deck); for (let z = 4; z > -long; z -= bay * 2) s.box([span(0, 1.6)[0], y - 1.1, z - .2], [span(0, 1.6)[1], y - .35, z + .2], stone, { skip: 'Y' }); }
+      // (and on under the houses, and along the water: a gap under a shutter showed the bright day sky below the city)
+      const under = (from: number, to: number, high: number): void => { const [c, d] = span(from, to); street.quad([c, high, 8], [d, high, 8], [d, high, -long], [c, high, -long], deck); };
+      if (floor) under(-.6, walk, y); if (near || floor) under(walk, walk + 3, y - .02);
       if (!floor) rail(s, [[out(.12), y, 7.5], [out(.12), y, -long + .5]], near ? {} : { every: 8 });
       for (let i = 0, z = 6; z > -long + bay; i++, z -= bay) {
         const far = Math.abs(z), wall = walls[Math.floor(r() * walls.length)], dressed = near && far < 70, k = r(), open = k < (L < 0 ? .62 : .5);

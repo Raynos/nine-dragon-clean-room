@@ -34,6 +34,8 @@ export interface Weather {
   power: N;
   /** the district's power alone, 1 on and 0 cut, whatever the daylight does to its lamps: candles stand in some windows when it is cut */
   cut?: N;
+  /** the share of homes with a light in the window, by the hour (light/hours.ts) */
+  home?: N;
 }
 export const weather = (): Weather => ({ wet: uniform(1), dirt: uniform(1), power: uniform(1) });
 

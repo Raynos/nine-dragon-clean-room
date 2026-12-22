@@ -54,6 +54,8 @@ export class Power {
   of(id: string): number { const d = this.districts.find((q) => q.id === id)!; return d.streets.reduce((n, s) => n + this.now[s.circuit], 0) / d.streets.length; }
   /** how much power there is at a place, 0 to 1 */
   here(p: { x: number; y: number; z: number }): number { const at = (v: number): number => Math.min(SIDE - 1, Math.max(0, Math.floor((v + HALF) / CELL))); return this.data[(at(p.z) * SIDE + at(p.y)) * SIDE + at(p.x)] / 255; }
+  /** is any street without its full power? */
+  get dark(): boolean { return this.jobs.length > 0 || this.districts.some((d) => d.streets.some((s) => this.now[s.circuit] < 1)); }
   get busy(): boolean { return this.jobs.length > 0; }
   tick(dt: number): void {
     this.time += dt;

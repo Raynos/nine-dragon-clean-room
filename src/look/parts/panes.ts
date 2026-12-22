@@ -69,7 +69,8 @@ export function paneMaterial(pictures: { rooms: THREE.Texture; shops: THREE.Text
   seen = mix(seen, vec3(.5, .4, .26).mul(slat).mul(.5), blind);
   const dust: N = texture(noise, vec2(at.x.mul(W).mul(.7), at.y.mul(H).mul(.2)).add(seed)).r, film: N = clamp(dust.mul(.5).add(smoothstep(.0, .3, at.y).oneMinus().mul(.35)), 0, .8).mul(mix(float(1), float(.3), shop));
   // lit is 0 for a dark flat; the rest are dimmer or brighter by it
-  const lit: N = pane.w.mul(sky.power);
+  // (and only so many homes are awake at this hour; a shop keeps its light)
+  const lit: N = pane.w.mul(sky.power).mul(sky.home ? max(shop, step(fract(h2.mul(41.3).add(h3.mul(7.9))), sky.home)) : float(1));
   mat.colorNode = mix(vec3(.012, .014, .016), vec3(.05, .047, .04), film).mul(shop.oneMinus());
   mat.roughnessNode = mix(mix(float(.06), float(.45), film), float(1), shop);
   mat.metalnessNode = float(0);

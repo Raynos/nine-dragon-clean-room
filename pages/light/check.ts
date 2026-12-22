@@ -56,7 +56,9 @@ type Any = any; // eslint-disable-line @typescript-eslint/no-explicit-any
  */
 export async function hazeCost(renderer: Any, fill: Any, kinds: Record<string, Any>, many = 40, tries = 12): Promise<Record<string, number>> {
   const queue = renderer.backend.device?.queue; if (!queue) throw new Error('WebGPU only: the chip cannot be waited for here');
-  const go = async (pass: Any, n: number): Promise<number> => { let least = Infinity; for (let i = 0; i < tries; i++) { const t = performance.now(); for (let k = 0; k < n; k++) pass.updateBefore({ renderer }); await queue.onSubmittedWorkDone(); least = Math.min(least, performance.now() - t); } return least; };
+  // (a pass within a pass is drawn once for each number of a frame: without a new number the march was drawn once and the join 48 times)
+  const tick = (): void => renderer._nodes.nodeFrame.update();
+  const go = async (pass: Any, n: number): Promise<number> => { let least = Infinity; for (let i = 0; i < tries; i++) { const t = performance.now(); for (let k = 0; k < n; k++) { tick(); pass.updateBefore({ renderer }); } await queue.onSubmittedWorkDone(); least = Math.min(least, performance.now() - t); } return least; };
   // (three gives a picture pass its shader only when another material reads it; these are read by none)
   const one = async (pass: Any): Promise<number> => { const m = pass._quadMesh.material; if (m.fragmentNode !== pass.node) { m.fragmentNode = pass.node; m.needsUpdate = true; } await go(pass, 4); const few = await go(pass, 8); return (await go(pass, 8 + many) - few) / many; };
   const plain = await one(fill), out: Record<string, number> = { plain };

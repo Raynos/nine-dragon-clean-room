@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { Baker, type Block } from '../../../src/look/light/bake';
 import { Boxes, upright } from '../../../src/look/light/boxes';
-import { burning, hourAt, sunOf, type Hour } from '../../../src/look/light/hours';
+import { burning, hourAt, lift, sunOf, type Hour } from '../../../src/look/light/hours';
 import { WEATHER, under } from '../../../src/look/light/storm';
 
 const COARSE: Block = { cell: 5.4, nx: 40, ny: 24, nz: 40 }, FINE: Block = { cell: 1.5, nx: 40, ny: 24, nz: 40 };
@@ -12,7 +12,7 @@ const grey = (c: ArrayLike<number>, i = 0): number => c[i] * 0.3 + c[i + 1] * 0.
 function shade(h: Hour): { sun: number; paving: number; wall: number; blue: number } {
   const boxes = new Boxes(upright(street)), round = new Map(), far = new Baker(COARSE, boxes, round), b = new Baker(FINE, boxes, round, far), sun = { ...sunOf({ ...h, bearing: 90 }) }, none = new Float32Array(0), on = new Float32Array(256).fill(1);
   far.bake([-20, -4, -20], none, on, sun); b.bake([-20, -2, -20], none, on, sun);
-  const light = (x: number, y: number, n: readonly [number, number, number]): number[] => { const up = n[1] * 0.5 + 0.5, m = (b as unknown as { way: Float32Array }).way; const v = ((20 * FINE.ny) + Math.floor(y / 1.5) + 2) * FINE.nx + Math.floor(x / 1.5) + 20; const half = Math.max(0, 1 + (2 * (n[0] * m[v * 4] + n[1] * m[v * 4 + 1] + n[2] * m[v * 4 + 2])) / m[v * 4 + 3]); return [0, 1, 2].map((c) => b.back[v * 3 + c] * (h.thrown + h.round[c] * half) + (h.sky[c] * up + h.ground[c] * (1 - up)) * b.sky[v]); };
+  const light = (x: number, y: number, n: readonly [number, number, number]): number[] => { const up = n[1] * 0.5 + 0.5, m = (b as unknown as { way: Float32Array }).way; const v = ((20 * FINE.ny) + Math.floor(y / 1.5) + 2) * FINE.nx + Math.floor(x / 1.5) + 20; const half = Math.max(0, 1 + (2 * (n[0] * m[v * 4] + n[1] * m[v * 4 + 1] + n[2] * m[v * 4 + 2])) / m[v * 4 + 3]); return [0, 1, 2].map((c) => b.back[v * 3 + c] * (h.thrown + h.round[c] * half) / lift(h) + (h.sky[c] * up + h.ground[c] * (1 - up)) * b.sky[v]); };
   // the paving by the sunward house, and that house's own wall, 2 to 6 m up: neither sees the sun
   const p = light(3.8, 0.8, [0, 1, 0]), w = light(4.2, 4, [-1, 0, 0]);
   return { sun: grey(h.sun) * sun.dir[1], paving: grey(p), wall: grey(w), blue: p[2] / p[0] };

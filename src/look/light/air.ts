@@ -49,7 +49,7 @@ export class CityAir {
     this.rain = has('rain') ? new Rain(scene, light.grids, (x, y, z, lean) => light.roofs(x, y, z, lean)) : null; light.roofed = (m) => this.rain?.take(m);
   }
   /** TSL: how wet and how lit each place is, for the materials. Under a roof a third of the wet stays. `power` is 0 by daylight and after a cut, `cut` only after a cut. */
-  weather(): { wet: N; power: N; cut: N } { const wet: N = this.wet; return { wet: this.rain ? wet.mul(mix(0.34, 1, this.rain.wets(positionWorld))) : wet, power: this.power.at(positionWorld).mul(this.burns(positionWorld)), cut: this.power.at(positionWorld) }; }
+  weather(): { wet: N; power: N; cut: N; home: N } { const wet: N = this.wet; return { wet: this.rain ? wet.mul(mix(0.34, 1, this.rain.wets(positionWorld))) : wet, power: this.power.at(positionWorld).mul(this.burns(positionWorld)), cut: this.power.at(positionWorld), home: this.hours.home }; }
   /** TSL: the lamps' own rule (hours.ts `burning`) for what glows: windows and signs go out where the day is bright. Read in the wide grid, once a corner. */
   private burns(p: N): N { const { light } = this, day: N = max(light.grids.coarse.at('bounce', p).a, 0).mul(light.day); return vertexStage(float(1).sub(smoothstep(DAYLIGHT[0], DAYLIGHT[1], day))); }
   private hold: ((much: number) => void) | null = null; private held = 0;
@@ -64,7 +64,7 @@ export class CityAir {
     storm.tick(dt); this.wet.value = storm.wet; hours.strike(storm.flash);
     if (rain) { const [x, z] = leanOf(storm.now); rain.hard.value = storm.now.rain; (rain.lean.value as THREE.Vector2).set(x, z); (rain.sky.value as THREE.Color).copy(light.sky.value as THREE.Color); rain.follow(eye, dt); }
     if (mirror) { mirror.time.value += dt; mirror.rain.value = storm.now.rain; const y = this.floor(eye.y); if (y !== mirror.height) mirror.lay(y); }
-    hours.follow(eye); haze?.follow(camera, dt); light.follow(eye, dt);
+    hours.follow(eye); if (haze) { haze.dim.value = power.dark ? 1 : 0; haze.follow(camera, dt); } light.follow(eye, dt);
   }
   /** Are both grids in, and wholly written? No photograph before that. */
   get ready(): boolean { const { fine, coarse } = this.light.grids; return fine.low !== null && coarse.low !== null && !fine.busy && !coarse.busy; }

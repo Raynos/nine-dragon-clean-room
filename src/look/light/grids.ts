@@ -105,6 +105,8 @@ export class Grids {
   constructor(renderer: THREE.WebGPURenderer, fine = FINE, coarse = COARSE) { this.fine = new Grid(renderer, fine, 'fine'); this.coarse = new Grid(renderer, coarse, 'coarse'); }
   get bytes(): number { return this.fine.bytes + this.coarse.bytes; }
 
+  /** the sun's thrown light is laid in this many times over (hours.ts `lift`); air shows it once */
+  readonly lift = uniform(1);
   /**
    * TSL: everything the grids know at a place, as [lamps + sun, bounce + sky, way + zenith]. With a normal the place is read a
    * step off the face, so that a wall never reads its own inside.
@@ -125,6 +127,6 @@ export class Grids {
     return { lamps: a.mul(shape), bounce: b.mul(mix(float(1), shape, 0.7)), back: b.mul(max(dot(n, way).mul(2).add(1), 0)), sky: b.share, sun: a.share, zenith: c.share, way };
   }
   /** TSL: light in the open air at a place, from all sides (for haze, steam and rain) */
-  air(p: N): { light: N; sky: N; sun: N; zenith: N } { const { a, b, c } = this.both(p); return { light: a.add(b), sky: b.share, sun: a.share, zenith: c.share }; }
+  air(p: N): { light: N; sky: N; sun: N; zenith: N } { const { a, b, c } = this.both(p); return { light: a.add(b.div(this.lift)), sky: b.share, sun: a.share, zenith: c.share }; }
 }
 void Fn; void min;
