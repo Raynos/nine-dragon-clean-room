@@ -20,7 +20,7 @@ async function open(s: Shelf, option: string) {
   const talk = (id: string): Playing => ({ hands: 'none', tick: () => 'done', stop() { heard.push(id); if (id.endsWith('/bolt')) quests.heard({ 'seven-doors.bolt': option }); } });
   const game = { scene: new Scene(), hero: r.hero, fight: r.fight, camera: { aspect: 1.6 }, extras: new Set(), light: {}, armed: true, line: null, talk, enter() {}, cue() {}, said: () => true, put() {}, sound() {}, hand: { isHeld: () => false } } as unknown as Game;
   const p = r.hero.pos, near = { x: p.x + 1, y: p.y, z: p.z }, at = { x: near.x, z: near.z, y: near.y, facing: 0 }, now = (t: { done(): void }) => ({ offers: () => [{ id: 'now', at: near, word: 'Now', press: () => t.done() }] });
-  const plain: Story = { quest: 'seven-doors', giver: 'gallery-neighbour', follows: ['goodnight'], roles: { 'gallery-neighbour': doors.roles['gallery-neighbour'], 'miss-fu': doors.roles['miss-fu'] }, places: {}, sets(t) { t.cast.put('gallery-neighbour', at); t.cast.put('miss-fu', at); }, acts: { stair: now, door: now, hang: now, ribbon: now } };
+  const plain: Story = { quest: 'seven-doors', giver: 'gallery-neighbour', follows: ['goodnight'], roles: { 'gallery-neighbour': doors.roles['gallery-neighbour'], 'miss-fu': doors.roles['miss-fu'] }, places: {}, apart: ['a-place-in-the-queue'], kept: 'Later', sets(t) { t.cast.put('gallery-neighbour', at); t.cast.put('miss-fu', at); }, acts: { stair: now, door: now, hang: now, ribbon: now } };
   const base = { place: 'x', game, visit, fight: r.fight, input: { }, clock: visit.city.clock, mmo, haul, ground: { name: 'Somewhere' }, soon: () => visit.keep() } as unknown as Base; let run!: Run;
   const zone = await Open.begin(base, [{ id: 'one', async begin(o) { run = new Run(o, plain); await run.begin(); return { tick(dt) { run.tick(dt); o.offers(run.offers()); } }; } }]);
   const go = (ticks = 5): void => { for (let i = 0; i < ticks; i++) zone.tick(1 / 60); }, press = (): string | undefined => { go(); const use = zone.playing.use?.(); use?.press(); go(); return use?.word; };
@@ -41,12 +41,16 @@ describe('a side story in the free street', () => {
     const s = shelf(), one = await open(s, 'bolted'), { gear } = one.visit; one.press(); one.press(); one.press(); one.press(); one.press(); one.go(20); expect(one.quests.done('seven-doors')).toBe(true); expect(gear.rewards).toContain('steel-shoulder-plate');
     gear.rewards.length = 0; one.visit.keep(); const two = await open(s, 'bolted'); two.go(); expect(two.visit.gear.rewards).toEqual(['steel-shoulder-plate']); two.go(20); expect(two.visit.gear.rewards.length).toBe(1);
   });
+  it('is kept back while another story has its ground, and the log says so', async () => {
+    const it = await open(shelf(), 'bolted'), { quests } = it; quests.save.over.push({ id: 'm3', how: 'done' }); it.go(); expect(it.press()).toBe('Talk'); expect(it.step()).toBe('stair');
+    const two = await open(shelf(), 'bolted'); two.quests.save.over.push({ id: 'm3', how: 'done' }); expect(two.quests.start('a-place-in-the-queue')).toBe(true); two.go(); expect(two.run.mark).toBe(null); expect(two.press()).toBeUndefined(); expect(two.run.log).toMatchObject({ state: 'new', lines: [{ text: 'Later' }], at: null });
+  });
   it('ends otherwise when the bolt is left off, and keeps its step over a new visit', async () => {
     const s = shelf(), one = await open(s, 'open'); one.press(); one.press(); expect(one.step()).toBe('door'); one.visit.keep();
     const two = await open(s, 'open'); two.go(); expect(two.step()).toBe('door'); expect(two.run.log).not.toBe(null); two.press(); two.press(); two.press(); two.go(20); expect(two.step()).toBe('ribbon'); two.press(); expect(two.quests.done('seven-doors')).toBe(true); expect(two.heard).not.toContain('seven-doors/goodnight');
   });
   it('has somebody for every talk, and hands for every step that is none', () => {
     const files = import.meta.glob<{ story: Story }>('../../src/one/stories/*/*.ts', { eager: true }), quests = new Visit(new City(shelf()), shelf()).quests.book;
-    for (const [path, { story }] of Object.entries(files)) { const q = quests.get(story.quest)!; expect(q, path).toBeTruthy(); expect(story.roles[story.giver], path).toBeTruthy(); for (const s of q.steps) if (!s.goal.talk) expect(story.acts?.[s.id], `${path} ${s.id}`).toBeTruthy(); }
+    for (const [path, { story }] of Object.entries(files)) { const q = quests.get(story.quest)!; expect(q, path).toBeTruthy(); expect(story.roles[story.giver], path).toBeTruthy(); /* (what waits for a later mission is not played yet) */ for (const s of q.steps) { if (s.waits) break; if (!s.goal.talk) expect(story.acts?.[s.id], `${path} ${s.id}`).toBeTruthy(); } }
   });
 });

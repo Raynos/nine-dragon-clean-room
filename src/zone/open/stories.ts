@@ -23,8 +23,8 @@ export default {
         if (later.length && (wait -= dt) <= 0) { wait = 1; void next(); }
         for (const r of runs) r.tick(dt); o.offers(runs.flatMap((r) => r.offers()));
         // (of all he has begun, the step that is nearest: while it is near no mission offers to begin)
-        const h = o.game.hero.pos, far = (p: Vec): number => Math.hypot(p.x - h.x, p.y - h.y, p.z - h.z); o.middle(runs.flatMap((r) => (r.log && r.to) || []).sort((a, b) => far(a) - far(b))[0] ?? null);
-        const tracked = quests.save.tracked, all = runs.map((r) => ({ mark: r.mark, log: r.log })), marks = all.flatMap((r) => r.mark ?? []) as Mark[], logs = all.flatMap((r) => r.log ?? []) as Quest[], followed = logs.some((l) => l.id === tracked) ? tracked : logs[0]?.id ?? null;
+        const h = o.game.hero.pos, far = (p: Vec): number => Math.hypot(p.x - h.x, p.y - h.y, p.z - h.z); o.middle(runs.flatMap((r) => (r.log?.state === 'running' && r.to) || []).sort((a, b) => far(a) - far(b))[0] ?? null);
+        const tracked = quests.save.tracked, all = runs.map((r) => ({ mark: r.mark, log: r.log })), marks = all.flatMap((r) => r.mark ?? []) as Mark[], logs = all.flatMap((r) => r.log ?? []) as Quest[], followed = logs.some((l) => l.id === tracked) ? tracked : logs.find((l) => l.state === 'running')?.id ?? null;
         const is = JSON.stringify([marks, logs, followed]); if (is === said) return; said = is;
         o.marks(marks); o.mmo.log('stories', logs); o.mmo.followed = followed;
       },
