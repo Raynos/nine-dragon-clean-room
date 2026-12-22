@@ -2,7 +2,7 @@
 // box behind the pane, so the room shifts as you walk past. Its back wall is one of eight painted rooms or six painted
 // shops, its side walls are that picture again, mirrored and darker, and floor and ceiling carry on from its edge. All panes of a place are one mesh.
 import * as THREE from 'three/webgpu';
-import { attribute, cameraPosition, clamp, dot, exp, float, floor, fract, hash, luminance, max, min, mix, normalize, normalWorldGeometry, positionWorld, sin, smoothstep, step, texture, uv, vec2, vec3 } from '../tsl';
+import { Fn, attribute, cameraPosition, clamp, dot, exp, float, floor, fract, hash, luminance, max, min, mix, normalize, normalWorldGeometry, positionWorld, sin, smoothstep, step, texture, uv, vec2, vec3 } from '../tsl';
 import { grad } from './grad';
 import type { Pane } from './shape';
 import type { Weather } from '../scans/material';
@@ -38,7 +38,8 @@ export function paneMesh(panes: readonly Pane[]): THREE.BufferGeometry {
   return g;
 }
 
-export function paneMaterial(pictures: { rooms: THREE.Texture; shops: THREE.Texture }, noise: THREE.Texture, sky: Weather): THREE.MeshStandardNodeMaterial {
+/** `day`, by day alone: the sky a pane mirrors, for the way it looks (read inside an Fn) */
+export function paneMaterial(pictures: { rooms: THREE.Texture; shops: THREE.Texture }, noise: THREE.Texture, sky: Weather, day?: (way: N) => N): THREE.MeshStandardNodeMaterial {
   const mat = new THREE.MeshStandardNodeMaterial();
   mat.name = 'Panes';
   const pane: N = attribute('aPane', 'vec4'), tint: N = attribute('aTint', 'vec3'), at: N = uv(), W: N = pane.x, H: N = pane.y, which: N = floor(pane.z.add(.5)), shop: N = step(7.5, which);
@@ -72,7 +73,19 @@ export function paneMaterial(pictures: { rooms: THREE.Texture; shops: THREE.Text
   mat.colorNode = mix(vec3(.012, .014, .016), vec3(.05, .047, .04), film).mul(shop.oneMinus());
   mat.roughnessNode = mix(mix(float(.06), float(.45), film), float(1), shop);
   mat.metalnessNode = float(0);
+  const glassy: N = shop.oneMinus();
   mat.emissiveNode = seen.mul(tint).mul(lit).mul(film.mul(.6).oneMinus()).mul(mix(float(5.5), float(6.5), shop));
+  if (day) {
+    // by day a curtain is seen from outside, and glass is as bright as the sky it mirrors
+    const own = mat.emissiveNode as N;
+    mat.colorNode = mix(mat.colorNode as N, mix(dye, vec3(.5, .4, .26).mul(slat), blind), max(cloth, blind).mul(.5).mul(glassy));
+    mat.emissiveNode = Fn(() => { const way: N = eye.sub(n.mul(dot(eye, n).mul(2))), face: N = float(1).sub(clamp(dot(eye, n).negate(), 0, 1)); return own.add(day(way).mul(face.mul(face).mul(face).mul(face).mul(.85).add(.09)).mul(film.oneMinus()).mul(glassy)); })();
+  }
+  if (sky.cut) {
+    // the power is out: one flat in fifty has a candle, a twentieth of a lit room
+    const candle: N = step(fract(h1.mul(71.7).add(h3.mul(13.3))), .02).mul(sky.cut.oneMinus()).mul(glassy);
+    mat.emissiveNode = (mat.emissiveNode as N).add(room.mul(vec3(1, .52, .18)).mul(candle.mul(.05 * 5.5)));
+  }
   void exp; void luminance;
   return mat;
 }

@@ -6,9 +6,11 @@ import { SPOTS } from '../../src/look/stand/street';
 
 const ask = new URLSearchParams(location.search), say = document.querySelector<HTMLElement>('#say')!;
 if (ask.has('still')) document.body.classList.add('still');
-say.innerHTML = [...Object.keys(SPOTS).map((k) => `<a href="?spot=${k}${SPOTS[k].eye[0] > 100 ? '&place=tower' : ''}">${k}</a>`), '<a href="?place=gorge">gorge</a>'].join('');
+say.innerHTML = [...Object.keys(SPOTS).map((k) => `<a href="?spot=${k}${SPOTS[k].eye[0] > 100 ? '&place=tower' : ''}">${k}</a>`), '<a href="?place=gorge">gorge</a>', '<a href="?place=gorge&screen">screen</a>', '<a href="?place=sunny">sunny</a>'].join('');
 openStand(document.querySelector<HTMLCanvasElement>('#gl')!, ask, async (stand) => {
-  if (ask.get('place') !== 'gorge' || ask.get('without')?.split(',').includes('people')) return;
+  if (ask.get('place') !== 'gorge') return;
+  if (ask.has('screen')) await (await import('../../src/screens/on-the-look')).oneOnTheLook(stand);
+  if (ask.get('without')?.split(',').includes('people')) return;
   const people = await gorgePeople(stand.scene, stand.camera, { boxes: GORGE_BOXES, half: HALF });
   for (const m of people.clear) stand.clear(m);
   stand.ticks.push((dt, seconds) => people.frame(dt, seconds));

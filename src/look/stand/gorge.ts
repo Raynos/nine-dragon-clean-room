@@ -47,7 +47,7 @@ function stacks(wide: number, high: number, r: () => number, foot = 3.2, skins =
     const skin = skins[Math.floor(r() * skins.length)], shade = 1.7 + r() * 1.2, floor = 2.45 + r() * .65, from = foot + r() * .5, top = high * (.72 + r() * .3), steps: Stack['steps'] = [];
     let y = from, stick = out.length % 2 ? 1.3 + r() * 1.1 : r() * .7;
     while (y < top) { const y1 = y + floor * (1 + Math.floor(r() * 3)); steps.push({ y0: y, y1, out: stick }); y = y1; const by = (.45 + r() * .95) * (r() < .5 ? -1 : 1); stick = stick + by < 0 || stick + by > 2.7 ? stick - by : stick + by; stick = Math.min(2.7, Math.max(0, stick)); }
-    out.push({ x0: x, x1: x + w, high: y, floor, from, steps, paint: { scan: skin[0], tint: skin[1].map((c) => c * shade) as unknown as RGB, wet: .9, grime: skins === SKINS ? .6 : .95 } }); x += w;
+    out.push({ x0: x, x1: x + w, high: y, floor, from, steps, paint: { scan: skin[0], tint: skin[1].map((c) => c * shade) as unknown as RGB, wet: .9, grime: skins === SKINS ? .6 : .75 } }); x += w;
   }
   return out;
 }
@@ -71,12 +71,14 @@ export function farWall(s: Shape, wide: number, high: number, seed: number, near
   const r = dice(seed + 400), row = stacks(wide, high, r, shops ? 3.2 : 0, o.skins), paint = row[0].paint, h = wide / 2;
   if (shops) s.quad([-h, 0, 0], [h, 0, 0], [h, 3.9, 0], [-h, 3.9, 0], paint);
   // (what is far must shine through more air)
-  const through = seed >= 700 ? 3.2 : near ? 1.1 : 1.9;
+  const through = o.day ? .35 : seed >= 700 ? 3.2 : near ? 1.1 : 1.9;
   // (cheap ones from 45 m on)
   const far = (seed >= 4 && seed < 300) || seed >= 700; let one = seed * 1000;
   const windowAt = (x: number, y: number, z: number, wd: number, tl: number, right?: V3): void => {
     const lit = r() < .62; s.pane({ at: [x, y, z], right, wide: wd, tall: tl, room: Math.floor(r() * 8), lit: lit ? (.6 + r() * 1.5) * through : 0, colour: LIT[Math.floor(r() * LIT.length)] });
     // (in the sun a window without a frame is a black hole)
+    if (o.day && near && right) { const f: Paint = { scan: 'metal-green', tint: frames[Math.floor(wd * 97) % 3], grime: .5 }, d = right[2] > 0 ? 1 : -1, e = d > 0 ? -1 : 1, bar = (a: number, b: number, c: number, g: number): void => { const z0 = z + a * d, z1 = z + c * d; s.box([Math.min(x - e * .01, x + e * .07), y + b, Math.min(z0, z1)], [Math.max(x - e * .01, x + e * .07), y + g, Math.max(z0, z1)], f, { skip: 'yz' }); };
+      bar(-.06, -.06, wd + .06, 0); bar(-.06, tl, wd + .06, tl + .06); bar(-.06, 0, 0, tl); bar(wd, 0, wd + .06, tl); for (let i = 1, n = Math.max(2, Math.round(wd / .5)); i < n; i++) bar(wd * i / n - .02, 0, wd * i / n + .02, tl); bar(0, tl * .68, wd, tl * .68 + .04); }
     if (o.day && near && !right) { const f: Paint = { scan: 'metal-green', tint: frames[Math.floor(wd * 97) % 3], grime: .5 }, t = .05, box = (a: number, b: number, c: number, d: number): void => s.box([x + a, y + b, z - .01], [x + c, y + d, z + .05], f, { skip: 'z' }); box(-t, -t, wd + t, 0); box(-t, tl, wd + t, tl + t); box(-t, 0, 0, tl); box(wd, 0, wd + t, tl); for (let i = 1, n = Math.max(2, Math.round(wd / .5)); i < n; i++) box(wd * i / n - .02, 0, wd * i / n + .02, tl); box(0, tl * .68, wd, tl * .68 + .04); s.box([x - .12, y - .14, z], [x + wd + .12, y - .05, z + .14], { scan: 'concrete-plain', tint: [1.5, 1.5, 1.5], grime: .8 }, { skip: 'z' }); }
     if (lit && !right && seed < 700 && wd > .6 && r() < .12) figure(s, x + wd * (.3 + r() * .4), y, z + .012, Math.min(tl * .9, 1));
   };
