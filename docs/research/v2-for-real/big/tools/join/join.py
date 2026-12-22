@@ -68,7 +68,7 @@ SEAMS=[('line.rimE.leg-1.0',dict(on=['lantern.6.31']),dict(on=['lantern.6.0'],cl
        ('line.rimW.leg-1.0',dict(on=['lantern.6.16']),dict(on=['lantern.6.15'],clear=['lantern.6.16','lantern.6.16.fin']),W),
        ('line.rimW.leg1.0',dict(on=['lantern.6.16']),dict(on=['lantern.6.17'],clear=['lantern.6.16']),W),
        ('spur bridge 72.seat1',dict(on=['prow.5.floor2.0']),dict(clear=['prow.5.3.0']),'it grazes the edge of a column beside it, and the whole bridge end hung on that edge'),
-       ('line.E2.foot-1',dict(on=['rock']),dict(on=['d.nextlow.raft']),'one common foot: the raft under d.nextlow carries the railway leg too')]
+       ('line.E2.foot-1',dict(on=['rock']),dict(on=['d.nextlow.raft','d.nextlow.raft2']),'one common foot: the raft under d.nextlow, two pieces cast as one, carries the railway leg too')]
 WHOLE={'line.E2.foot-1'}      # these must lie on the new support with their whole underside, level with its top. Until that is drawn the seam waits, and is named
 def seams(P,shapes):
     """mend the joints of SEAMS in the list of pieces. The new support must touch over a square metre, or the join stops"""
@@ -76,16 +76,23 @@ def seams(P,shapes):
     for i,was,now,why in SEAMS:
         q=ID.get(i)
         if not q or any(q.get(k)!=v for k,v in was.items()): print(f'SEAM NOT MENDED, it has changed since: {i}'); continue
+        if i in WHOLE:
+            x=shapes.boxes(q)[0]; full=4*x[2]*x[3]; Y=[shapes.boxes(ID[b])[0] for b in now['on'] if b in ID]; got=sum(shapes.clip(shapes.corners(x),shapes.corners(y))[0] for y in Y if abs(x[5]-y[6])<=.02)
+            if got<full*.999: print(f"SEAM WAITS: {i} should lie on {' and '.join(now['on'])} with all its {full:.0f} m2, bottom at {x[5]:.2f}; now "+('there is no such piece' if not Y else f"their tops are at {', '.join('%.2f'%y[6] for y in Y)} and {got:.0f} m2 lie on them")); continue
         for b in now.get('on',()):
             m=max((shapes.clip(shapes.corners(x),shapes.corners(y))[0] for x in shapes.boxes(q) for y in shapes.boxes(ID[b]) if shapes.depth(x,y)>-.03),default=0) if b in ID else 0
-            if i in WHOLE:
-                x=shapes.boxes(q)[0]; y=shapes.boxes(ID[b])[0] if b in ID else None; full=4*x[2]*x[3]
-                if y is None or abs(x[5]-y[6])>.02 or shapes.clip(shapes.corners(x),shapes.corners(y))[0]<full*.999: print(f'SEAM WAITS: {i} should lie on {b} with all its {full:.0f} m2, bottom at {x[5]:.2f}; now '+('there is no such piece' if y is None else f'its top is at {y[6]:.2f} and {shapes.clip(shapes.corners(x),shapes.corners(y))[0]:.0f} m2 are covered')); now=None; break
             if m<1: sys.exit(f'{i} should stand on {b}, but they touch over {m:.2f} m2')
         if now is None: continue
         for k,v in now.items(): q[k]=v if k=='on' else sorted({*(q.get(k) or ()),*v})
         done.append(f'{i}: {why}')
     return done
+def shared_words(A):
+    """city/look.c has a word() of its own since b8b522d9, and the under city's patch wants to put in another. Then its lines about words are left out of the copy, and its puddles and rooms stay"""
+    s=open(A+'/patch_ts.py').read()
+    if 'float word(' not in open(A+'/look.c').read() or 'wglyph' not in s: return False
+    l=s.split('\n'); cut=[i for i,v in enumerate(l) if v.startswith(('    a=" static V SUN,SC,SKT,SKH;"','    for a,b in (("glyph(un*7'))]
+    if len(cut)!=2 or s.count("if '# real words' not in t:")!=1: sys.exit('patch_ts.py has changed: look at shared_words() again')
+    open(A+'/patch_ts.py','w').write('\n'.join(v for i,v in enumerate(l) if i not in cut).replace("if '# real words' not in t:","if False:")); return True
 if __name__=='__main__':
     shutil.rmtree(D,ignore_errors=True); os.makedirs(D); open(D+'/log.txt','w').close(); open(D+'/.city-root','w').close(); t0=time.time(); rev=(sys.argv[1:] or ['HEAD'])[0]
     COMMIT,R=(None,LIVE) if rev=='live' else committed(rev); S,h=freeze(); A=D+'/all'; py=sys.executable
@@ -97,12 +104,12 @@ if __name__=='__main__':
     for f in ('mytest','careful'): shutil.copy2(f'{D}/upper/{f}.py',A)
     # 3. what the halves add to the shared scripts. The export list first: without it the tests would measure the wrong thing and say nothing
     put(A+'/scene.py',[("pickle.dump(WALK,open('walk.pkl','wb'))","json.dump(WALK,open('walk.json','w'),default=float); json.dump(PLACED,open('placed.json','w'),default=float); json.dump({q['id']:dict(mat=q['mat'],col=q['col'],em=q['em'],p=q['p'],seed=q.get('seed',(i*7919)%9973),**(dict(open=[q['size'][2]-q['draw'][0][1][2],q['draw'][1][2]]) if len(q.get('draw') or ())==2 else {})) for i,q in enumerate(P)},open('look.json','w'),default=float); json.dump(sorted({k for q in P for k in q}),open('keys.json','w'))")])
-    shutil.copy2(D+'/under/patch_ts.py',A); run([py,'patch_ts.py'],A); os.remove(A+'/patch_ts.py')
+    shutil.copy2(D+'/under/patch_ts.py',A); words=shared_words(A); run([py,'patch_ts.py'],A); os.remove(A+'/patch_ts.py')
     u=open(D+'/upper/sync.py').read(); a,b=u.index("t=open(B+'look.c').read(); a=\"b=mul"),u.index('# my own copy of the export'); exec(u[a:b],dict(B=A+'/',A=A+'/'))      # the upper city's dry paving and its low sun
     s=open(A+'/scene.py').read(); assert "q.get('draw')" in s and 'holes.npy' in s
     if open(A+'/teststand.py').read()!=open(D+'/city/teststand.py').read(): sys.exit('a lane has changed the shared teststand.py on its way in: one export, one runner')
     s=open(A+'/teststand.py').read(); assert all(f"q.get('{k}')" in s for k in ('peg','pend','raw','bolts','tie','cut')) and "'sail'" in s
-    mended=[]
+    mended=['patch_ts.py: the shared signs have whole words of their own now, so the under city\'s words stay out. Its signs that ask for a certain word say another one; only pictures change'] if words else []
     for f,a,b,why in MENDS:
         s=open(f'{A}/{f}').read()
         if s.count(a)==1: open(f'{A}/{f}','w').write(s.replace(a,b)); mended.append(f'{f}: {why}')

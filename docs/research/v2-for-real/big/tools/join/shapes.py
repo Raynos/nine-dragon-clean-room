@@ -7,11 +7,22 @@ V=json.load(open(D+'/versions.json')) if os.path.exists(D+'/versions.json') else
 def load():
     import pickle; w=A+'/walk.json'
     return json.load(open(A+'/pieces.json')), json.load(open(A+'/fixed.json')), json.load(open(w)) if os.path.exists(w) else [list(r) for r in pickle.load(open(A+'/walk.pkl','rb'))]
+def leaning(q):
+    """the two ends, on the centre line, of a strut, prop or flight whose lean is only written in its raw beam. The box is what is drawn: its middle and thickness count. The raw line is the top face of what is tested, so it gives the slope and the length only"""
+    r=next((r for r in q.get('raw') or () if 'from' in r and r['kind']!='arch'),None) if q['kind']=='raker' and not q.get('ends3') else None
+    if not r: return None
+    a,b=np.array(r['from'],float),np.array(r['to'],float); s=np.array(q['c'],float)-(a+b)/2; return (a+s).tolist(),(b+s).tolist()
+def middle(q):
+    """the two ends of a sloping piece on its centre line, or None. A stair flight or rail (kind flight, truss) gives the line of its TOP face, as teststand.py reads it: the centre line lies half its thickness lower, square to the slope"""
+    if not q.get('ends3'): return leaning(q)
+    a,b=(np.array(e,float) for e in q['ends3'])
+    if q['kind']=='flight' and q.get('truss'): l=(b-a)/np.linalg.norm(b-a); up=np.array([0,1.,0])-l*l[1]; up*=q['size'][1]/2/np.linalg.norm(up); a,b=a-up,b-up
+    return a.tolist(),b.tolist()
 def boxes(q,step=2.):
     """(x, z, half along, half across, yaw in radians, bottom, top) for each part of a piece"""
     L,H,D_=q['size']; x,y,z=q['c']; a=math.radians(q['yaw']); c,s=math.cos(a),math.sin(a); out=[]
-    lean=next((r for r in q.get('raw') or () if 'from' in r and r['kind']!='arch'),None) if q['kind']=='raker' else None      # a prop of the under city: its own size says how long and thick it is, only the raw beam says how it leans
-    if lean: q=dict(q,ends3=(lean['from'],lean['to']),size=(L,min(H,lean['size'][-1]),min(D_,lean['size'][0])))
+    lean=middle(q)
+    if lean: q=dict(q,ends3=lean,size=(L,H,D_))
     if q.get('ends3') or q.get('seg') and not q.get('ends3'):
         if q.get('ends3'): p,r=map(np.array,q['ends3']); t=q['size'][1]; w=q['size'][2]
         else: p,r=map(np.array,q['seg'][:2]); t,w=q['seg'][2:4]

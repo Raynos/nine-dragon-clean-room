@@ -10,6 +10,8 @@ Each piece falls in the first of these that fits:
   weight        its weight per cubic metre was set by hand
   material      it looks like one material and is tested as another. A paved floor shows only its paving, so it is not judged
   as drawn      none of these
+Then the question that counts: is the test on the SAFE SIDE of the drawing? A piece is "kinder" when the test makes it deeper, bigger in section or stronger than it is drawn, or lighter (then whatever carries it gets too little). Thinner is safe for the piece itself, not for what is under it: so a thin body needs the full weight.
+More than 3% counts. For each such piece: what is off, and how many times.
 Says nothing about whether anything stands. Writes asdrawn.json. "try" makes one piece of each sort, and each must land in its own class."""
 import collections, contextlib, io, json, os, re, sys
 TRY=sys.argv[1:]==['try']
@@ -25,8 +27,9 @@ def solid(p):
     elif abs(b[1]-a[1])<.7*l: m=m-[0,s[1]/2,0]
     return l*s[0]*s[1],m
 def drawn(q):
-    if q.get('ends3') or q.get('seg'):
-        a,b=(np.array(e,float) for e in (q['ends3'] if q.get('ends3') else q['seg'][:2])); t,w=(q['size'][1:3] if q.get('ends3') else q['seg'][2:4]); return float(np.linalg.norm(b-a))*t*w,(a+b)/2
+    mid=middle(q)
+    if mid or q.get('seg'):
+        a,b=(np.array(e,float) for e in (mid or q['seg'][:2])); t,w=(q['size'][1:3] if mid else q['seg'][2:4]); return float(np.linalg.norm(b-a))*t*w,(a+b)/2
     B=[(4*b[2]*b[3]*(b[6]-b[5]),(b[0],(b[5]+b[6])/2,b[1])) for b in boxes(q,.5)]; v=sum(b[0] for b in B); return v,sum(np.array(c)*w for w,c in B)/v
 def sort(q,ps,mat,extra=False,norun=False):
     """the class of drawn piece q, tested as the pieces ps, and why"""
@@ -46,6 +49,42 @@ def sort(q,ps,mat,extra=False,norun=False):
         if q.get('rho') and rho and abs(q['rho']/rho-1)>.02: return 'weight',f"{'lighter' if q['rho']<rho else 'heavier'} than {mt}"
         if mat in LOOKS and mt in core.MAT and mt not in LOOKS[mat]: return 'material',f"looks like {'/'.join(sorted(LOOKS[mat]))}, tested as {mt}"
     return 'as drawn',''
+def dims(p):
+    """length, depth, width of a tested piece"""
+    s=p['size']; return (s[0],s[1],s[2]) if 'mid' in p else (math.dist(p['from'],p['to']),s[1],s[0])
+def rho_of(kind,mat): return (core.SHELL if kind=='shell' else core.MAT).get(mat,{}).get('rho')
+HARD=('fc','ft','v')
+def kinder(q,ps,mat,extra=False):
+    """what the test makes better than the drawing: {what: tested / drawn}. Empty when it is as drawn or on the safe side"""
+    out={}; v0,_=drawn(q); mid=middle(q)
+    if mid: L0,H0,D0=math.dist(*mid),q['size'][1],q['size'][2]
+    elif q.get('seg'): L0,H0,D0=math.dist(*q['seg'][:2]),*q['seg'][2:4]
+    else:
+        L0,H0,D0=q['size']
+        if q.get('peg'): v0*=(L0-q['peg']+.3)/L0; L0=L0-q['peg']+.3
+    main=max(ps,key=lambda p:solid(p)[0]); body=[p for p in ps if p['kind']==main['kind']]; k=main['kind']; mt=main.get('mat',core.KIND[k]['mat']); v1=sum(solid(p)[0] for p in body)
+    if q['kind']!='shell' and k=='shell': return {'a hollow box in its place':1.}
+    if q['kind']!='arch' and not q.get('arch'):
+        deep=max(dims(p)[1] for p in body)/H0
+        if k in ('beam','bridge','truss','slab','stair') and deep>1.03: out['deeper']=deep
+        a=v1/v0*(L0/max(dims(main)[0],.01) if len(body)==1 else 1)
+        if k in ('beam','bridge','truss','column','wall','foundation') and a>1.03: out['bigger section']=a
+    elif v1/v0>1.03: out['more body, its opening filled']=v1/v0
+    ok=LOOKS.get(mat)
+    if ok and k!='shell':
+        now=core.MAT.get(mt); best={h:max(core.MAT[m][h] for m in ok if m in core.MAT) for h in HARD}
+        if now:
+            r=max(now[h]/best[h] for h in HARD)
+            told=q.get('tm')==mt or q.get('strong')==mt or q['kind']=='raker' and mt=='steel' or any(w.get('mat')==mt for w in q.get('raw') or ())      # its owner says steel, and only painted it like concrete: togame.py gives it the right surface
+            if mt not in ok and told: PAINT[q['id']]=f"{mt}, painted like {'/'.join(sorted(ok))}"
+            elif mt not in ok and r>1.03: out[f"stronger: looks like {'/'.join(sorted(ok))}, tested as {mt}"]=r
+    want=q.get('strong') if q['kind']=='shell' or q.get('strong')=='steel' else None; own_=q.get('tm') or want or ('steel' if q['kind']=='raker' else main['mat'] if q.get('raw') and 'mat' in main else core.KIND.get(q['kind'],core.KIND['beam'])['mat']); r0=rho_of('shell' if q['kind']=='shell' else k,own_) or rho_of(k,mt)
+    w1=sum(solid(p)[0]*p.get('weight',rho_of(p['kind'],p.get('mat',core.KIND[p['kind']]['mat'])) or 0) for p in (ps if k=='arch' else body) if p['kind']!='ground'); w0=v0*r0      # an arch is a ring and the filling on it
+    if q.get('gap') and q.get('split') and q['g'] in T.TOW:      # a tower street is a wedge, wide outside and narrow inside, and its last 0.9 m lies as weight on the beam at the wall
+        T0=T.TOWER[q['g']]; ri=math.hypot(q['c'][0]-T0[0],q['c'][2]-T0[1])-D0/2; w0*=(ri+D0/2)/(ri+D0)*(1-(q['gap']+.12)/L0)*(1-.95/D0)
+    if w0 and w1/w0<.97: out['lighter'+(', weight set by hand' if q.get('rho') and q['rho']<r0 else '')]=w1/w0
+    if extra: out['held by a block that is not drawn']=1.
+    return out
 def compare(P,look,norun=()):
     ID={q['id'] for q in P}; raw={r['id']:q['id'] for q in P for r in (q.get('raw') or ()) if 'id' in r}; G=collections.defaultdict(list); ex=set()
     with contextlib.redirect_stdout(io.StringIO()): d=T.export([json.loads(json.dumps(q)) for q in P],'all')[0]
@@ -56,7 +95,9 @@ def compare(P,look,norun=()):
         i=raw.get(i,i)
         while i and i not in ID: i=i.rpartition('.')[0]
         if i: G[i].append(p)
+    KIND_.clear(); KIND_.update({q['id']:kinder(q,G[q['id']],look.get(q['id']),q['id'] in ex) for q in P if G.get(q['id'])})
     return d,{q['id']:sort(q,G.get(q['id'],[]),look.get(q['id']),q['id'] in ex,q['id'] in norun) for q in P},G
+KIND_={}; PAINT={}
 def building(q):
     w=q['g'].split('.'); return re.sub(r'\d+.*$','','.'.join(w[:2]) if w[0] in('u','d') else w[0]) or q['g']
 if TRY:
@@ -65,7 +106,8 @@ if TRY:
      't.thick':('shape',mk('t.thick','wall',30.,w,raw=[dict(kind='wall',mid=[30.,100.,0.],size=[4.,3.,.7],yaw=0.)]),0),'t.door':('shape',mk('t.door','wall',40.,(4.,3.,.5),**{}),0),'t.moved':('shape',mk('t.moved','wall',50.,w,raw=[dict(kind='wall',mid=[52.,100.,0.],size=list(w),yaw=0.)]),0),
      't.house':('hollow box',mk('t.house','shell',60.,(8.,6.,8.)),1),'t.light':('weight',mk('t.light','slab',70.,(8.,.4,8.),rho=5.),2),'t.paint':('material',mk('t.paint','beam',80.,(6.,.5,.5),tm='steel'),0),'t.haunch':('not tested',mk('t.haunch','x-haunch',90.,(6.,1.,1.)),0),'t.bolt':('hand mark',mk('t.bolt','wall',110.,w,raw=[dict(kind='wall',anchor=True,mid=[110.,100.,0.],size=list(w),yaw=0.)]),0)}
     want['t.door'][1]['arch']=(1.2,1.6,.4); want['t.haunch'][1]['id']=want['t.haunch'][1]['g']='t.haunch1'; want={q['id']:(c,q,m) for c,q,m in want.values()}
-    _,R,_=compare([q for _,q,_ in want.values()],{i:m for i,(_,_,m) in want.items()}); bad={i:(R[i],want[i][0]) for i in want if R[i][0]!=want[i][0]}; print('all',len(want),'made-up pieces land in their own class' if not bad else f'WRONG: {bad}'); sys.exit(bool(bad))
+    _,R,_=compare([q for _,q,_ in want.values()],{i:m for i,(_,_,m) in want.items()}); bad={i:(R[i],want[i][0]) for i in want if R[i][0]!=want[i][0]}
+    say={'t.same':set(),'t.thick':{'bigger section'},'t.house':set(),'t.light':{'lighter, weight set by hand'},'t.storey':{'a hollow box in its place'},'t.paint':set()}; bad.update({} if list(PAINT)==['t.paint'] else {'paint':PAINT}); print('kinder than drawn:',{i:KIND_.get(i) for i in want}); bad.update({i:(KIND_.get(i),v) for i,v in say.items() if set(KIND_.get(i) or ())!=v}); print('all',len(want),'made-up pieces land in their own class' if not bad else f'WRONG: {bad}'); sys.exit(bool(bad))
 P,_,_=load(); look={i:v['mat'] for i,v in json.load(open('look.json')).items()}; U=D+'/untested.json'; un=json.load(open(U)) if os.path.exists(U) else {}
 norun={i for l in un.get('A',{}).values() for i in l}; d,R,G=compare(P,look,norun); c=T.City(d,log=lambda *a:None); nb=np.bincount(c.pc,minlength=len(c.pieces)); NB=collections.Counter({p['id']:int(n) for p,n in zip(c.pieces,nb)})
 own=collections.defaultdict(collections.Counter); B=collections.defaultdict(lambda:dict(n=0,blocks=0,why=collections.Counter(),of=0)); vol=collections.Counter()
@@ -80,4 +122,13 @@ for o in own:
     for k in ORDER[:-1]:
         l=sorted(((g,b) for (o_,k_,g),b in B.items() if (o_,k_)==(o,k)),key=lambda t:-t[1]['n'])
         if l: print(f'\n{o}, {k}: {sum(b["n"] for _,b in l)}'); [print(f"   {g:20.20s} {b['n']:5d} of {b['of']:5d} pieces, {b['blocks']:5d} blocks in the test   {'; '.join([w for w,_ in b['why'].most_common(2) if w]+[t_.format(min(b[u_]),sorted(b[u_])[len(b[u_])//2],max(b[u_])) for u_,t_ in (('%','volume {:.0f} to {:.0f} to {:.0f}% of the drawing'),(' m','{:.1f} to {:.1f} to {:.1f} m from its place')) if b.get(u_)])}") for g,b in l[:14]]; len(l)>14 and print(f'   and {len(l)-14} more buildings')
-with open(D+'/asdrawn.json','w') as f: json.dump(dict(version=V['id'],total=tot,volume={k:round(v) for k,v in vol.items()},owners=own,buildings=[dict(own=o,sort=k,building=g,n=b['n'],of=b['of'],blocks=b['blocks'],why=b['why'].most_common(3),volume=sorted(b.get('%',[]))[len(b.get('%',[]))//2] if b.get('%') else None) for (o,k,g),b in B.items() if k!='as drawn'],pieces={i:r for i,r in R.items() if r[0]!='as drawn'}),f,default=float)
+print('\nON THE SAFE SIDE? Of the pieces that a test sees, in shape, strength and weight:')
+OW={q['id']:q for q in P}; seen={i:v for i,v in KIND_.items() if i not in norun}; bad={i:v for i,v in seen.items() if v}; print(f"  as drawn or on the safe side: {len(seen)-len(bad)} of {n} pieces, {(len(seen)-len(bad))/n*100:.0f}%. Tested kinder than drawn: {len(bad)}. In no test: {n-len(seen)}")
+for w in sorted({w for v in bad.values() for w in v},key=lambda w:-sum(w in v for v in bad.values())): print(f"  {w}: {sum(w in v for v in bad.values())}",dict(collections.Counter(OW[i]['own'] for i,v in bad.items() if w in v)))
+print(f"  only the paint is wrong: {len(PAINT)}",dict(collections.Counter((OW[i]['own'],w) for i,w in PAINT.items())))
+KB=collections.defaultdict(list); [KB[OW[i]['own'],building(OW[i])+'.*.'+re.sub(r'\d+','',i.split('.')[-1]),w].append((r,i)) for i,v in bad.items() for w,r in v.items()]
+for o in own:
+    l=sorted(((k,v) for k,v in KB.items() if k[0]==o),key=lambda t:-len(t[1])); print(f'\n{o}, tested kinder than drawn: {sum(OW[i]["own"]==o for i in bad)} pieces')
+    for (_,g,w),v in l[:26]: v.sort(); m=v[len(v)//2]; print(f"   {g:34.34s} {len(v):5d}  {w}" + (f": {m[0]:.2f} times, from {v[0][0]:.2f} to {v[-1][0]:.2f}" if w[0] in 'dblsm' else '')+f"   e.g. {v[-1][1]}")
+    if len(l)>26: print(f'   and {len(l)-26} more kinds')
+with open(D+'/asdrawn.json','w') as f: json.dump(dict(version=V['id'],total=tot,volume={k:round(v) for k,v in vol.items()},owners=own,buildings=[dict(own=o,sort=k,building=g,n=b['n'],of=b['of'],blocks=b['blocks'],why=b['why'].most_common(3),volume=sorted(b.get('%',[]))[len(b.get('%',[]))//2] if b.get('%') else None) for (o,k,g),b in B.items() if k!='as drawn'],kinder=bad,paint=PAINT,safe=len(seen)-len(bad),pieces={i:r for i,r in R.items() if r[0]!='as drawn'}),f,default=float)

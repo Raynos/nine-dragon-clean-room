@@ -1,0 +1,61 @@
+"""Which floors count?   python floors.py [try]      (after walk.py)
+walk.py counts every floor alike. What the game needs is less and stricter:
+  streets    every street, gallery, bridge, stair and path must be reached on foot from the start square
+  missions   every place of the twenty missions, too (story-v2/CITY-MATCH.md). A place counts as reached when he can stand on one of its floors
+  homes      a house needs a door to a reached street, not a walk through each room: he can stand within 1.3 m of its wall, at the height of one of its storeys
+  ways       four walks through the whole city must work: from the lowest street to the start, from inside the main tower to the start, from the start to the highest roof, and from the start to the edge of the city on all four sides
+Rooms and roofs are counted apart. Writes floors.json. Ends with 1 as long as one of the ways is missing.
+"try" checks the kinds on known names and the door on a made-up street with three houses."""
+import collections, json, math, re, struct, sys
+from shapes import *
+KIND=[('roof',r'\.rim\.|(^|\.)top\d*$|\.roof\d*$|^dam\.|^drum\.deck'),
+      ('street',r'\.(street|gallery|road|deck|deck\d+|walk|ridge|land|flight\d+|market|sand|span\d+|ring\d+|ledge\d+|tongue\d*|st_\w+)$|^(zero|rail|ridge|arch|land|cross [EW]|low [EW]|high bridge [EW]|west road)\.|^(road|spur bridge|arch to gauge|lantern [EW]|gauge [EW]|well [SW]|drum [ES])|^d\.(black|slot|tie|arc|duck|legs|sump|nave)|^u\.(tower road|kite row|fan row|engine row|roofwalk|vplank|vpath|gold|cl[EW]\d+s|climb|ledge|kite|cablestep|sevenstair|gardenstair|footbridge|cloudbridge|bridgehead|gate)')]
+def kind(i): return next((k for k,r in KIND if re.search(r,i)),'room')
+# place, missions, floors by name, lowest and highest y. An empty name: looked for, and not in the model
+PLACES=[('the start square','1 15',r'^zero\.',-3,5),('Night Market, upper hall','1 2',r'^prow\.',-26,-21),('Night Market, lower hall and valve hall','1 13 19',r'^prow\.',-41,-36),('the station','2 19',r'^station',-300,300),('the terminus in the rock','2 19','',0,0),
+ ('Red Door, the stair street','3 4 5 7 8',r'^d\.terrace\.',-62,0),('Red Door block, its rooms','6',r'^d\.block\.',-60,-10),('Red Door block, its roof','5',r'^d\.block\.',-12,-4),('Black Streets','3 11',r'^d\.black\.',-245,-180),('the flooded hall','4',r'^d\.duck|^drum\.1\.',-190,-140),
+ ('Hum Street, cable galleries','5',r'^d\.humm',-130,-50),('Hum Street, switch hall','5',r'^d\.switch\.',-180,-150),('the company lift','7','',0,0),('the changing room','7',r'^u\.staff',140,150),('Temple Street','8',r'^d\.tem',-142,-130),('the burial wall and stair','8','',0,0),
+ ('Riverside, the last street','9',r'^d\.last\.',-162,-138),('the foundry and its yard','10',r'^d\.(yard|fou)',-190,-130),('the gate and the hearth','10',r'^d\.(gate|hearth)',-190,-160),('the pump pit','11',r'^d\.pit',-190,-170),('First Station, the walkway','12 13',r'^d\.nave',-245,-195),
+ ('Goodnight Bridge, the deck','13',r'^arch\.deck',55,92),('Goodnight Bridge, the studio','13 19',r'^u\.studio',88,120),('White Wards, the clinics','14',r'^gauge\.',0,131),('the Hanging Village','15',r'^u\.v(plank)?\d',80,145),('the Carp','15',r'^u\.carp\.',55,80),('the cold ledge','15',r'^u\.ledge',50,60),
+ ('Kite Roofs, the ridge','16',r'^u\.kite',125,180),('the beach','16',r'^u\.beach\.',108,135),('the ballroom','17',r'^u\.richA\.',158,166),('the cells','17',r'^u\.(gardenA|yard)',138,150),('the footbridge','17',r'^u\.footbridge',140,172),('the last lawn','17',r'^u\.lastlawn',165,176),
+ ('the New Tower, floor 40','18',r'^u\.new\.',118,124),('the water main','19','',0,0),('the storm doors','9 19 20','',0,0),('the last street of all','20',r'^u\.laststair',147,154),('the stairs with two landings','20',r'^u\.laststair',160,232),('the highest roof','20',r'^u\.laststair',235,250),('Engine Row','20',r'^u\.engine row',195,205)]
+def places(F):
+    out=[]
+    for n,m,r,lo,hi in PLACES:
+        l=[q for q in F if r and re.search(r,q['id']) and lo<=q['at'][1]<=hi]; ok=sum(q['how']=='reached' for q in l); out.append(dict(place=n,missions=m,floors=len(l),reached=ok,how='not in the model' if not r else 'no floor to stand on' if not l else 'reached' if ok else 'cut off'))
+    return out
+def stand(col,Y):
+    """a lookup: heights he can stand at in the half-metre field (x, z)"""
+    o=np.argsort(col,kind='stable'); c,y=col[o],Y[o]; first=np.searchsorted(c,np.arange(1000001)); return lambda x,z:y[first[j]:first[j+1]] if 0<=(j:=int((z+250)/.5)*1000+int((x+250)/.5))<1000000 and 0<=x+250<500 else y[:0]
+def door(q,at):
+    L,H,D=q['size']; x,y,z=q['c']; a=math.radians(q['yaw']); c,s=math.cos(a),math.sin(a)
+    for o in (.4,.9,1.3):
+        for u,v in [(u,e*(D/2+o)) for u in np.arange(-L/2+.4,L/2,1.) for e in (1,-1)]+[(e*(L/2+o),v) for v in np.arange(-D/2+.4,D/2,1.) for e in (1,-1)]:
+            h=at(x+u*c+v*s,z-u*s+v*c)
+            if len(h) and ((h>=y-H/2-.6)&(h<=y+H/2-1.9)).any(): return True
+    return False
+if __name__=='__main__':
+    if 'try' in sys.argv[1:]:
+        want={'lantern.3.4.street':'street','zero.W3':'street','lantern.rim.3':'roof','d.kit1.1.top':'roof','u.E3a2.0.7.over':'room','d.block.17.floor5':'room','rise.Earm3.0.3.st_l5':'street','d.tie24.26.161':'street','u.clE423s.20':'street','u.clE513h5.floor':'room','drum.out3.29.31.gallery':'street'}
+        bad={i:kind(i) for i,k in want.items() if kind(i)!=k}; g=[(x*.5+.25,z*.5+.25) for x in range(-20,20) for z in range(-4,4)]; at=stand(np.array([int((z+250)/.5)*1000+int((x+250)/.5) for x,z in g],np.int32),np.zeros(len(g)))
+        h=lambda x,z,y=1.5:dict(size=[4.,3.,4.],c=[x,y,z],yaw=0.); got=[door(h(0,4.3),at),door(h(0,9.),at),door(h(0,4.3,9.),at)]; ok=not bad and got==[True,False,False]; print('kinds and doors as they should' if ok else f'WRONG {bad} {got}, should be beside: True, 5 m off: False, 7 m up: False'); sys.exit(not ok)
+    P,_,_=load(); WK=json.load(open(D+'/walked.json')); assert WK['version']==V['id'],'walk.py is of another join'; F=WK['floors']; own={q['id']:q['own'] for q in P}
+    def who(i):
+        while i and i not in own: i=i.rpartition('.')[0]
+        return own.get(i,'skeleton')
+    raw=open(D+'/walk-out.bin','rb').read(); n,nc=struct.unpack('ii',raw[:8]); col=np.frombuffer(raw,np.int32,n,8); Y=np.frombuffer(raw,np.float32,n,8+4*n); K=np.frombuffer(raw,np.int32,n,8+8*n)
+    home=collections.Counter(q['ground'] for q in F if q['how']=='reached' and q['ground'] is not None).most_common(1)[0][0]; m=K==home; at=stand(col[m],Y[m]); res={}; print(NAME)
+    for k,name in (('street','streets, galleries, bridges, stairs and paths'),('room','rooms and halls'),('roof','roofs')):
+        c=collections.defaultdict(collections.Counter); [c[who(q['id'])].update([q['how']]) for q in F if kind(q['id'])==k]; t=sum(c.values(),collections.Counter()); res[k]=dict(t); print(f"{name}: {t['reached']} of {sum(t.values())} reached;",', '.join(f"{o} {v['reached']} of {sum(v.values())}" for o,v in c.items()))
+    c=collections.defaultdict(lambda:[0,0])
+    for q in P:
+        if q['kind']=='shell': v=c[q['own']]; v[1]+=1; v[0]+=door(q,at)
+    res['homes']=[sum(v[0] for v in c.values()),sum(v[1] for v in c.values())]; print(f"house blocks with a reached street at the wall: {res['homes'][0]} of {res['homes'][1]};",', '.join(f'{o} {v[0]} of {v[1]}' for o,v in c.items()))
+    pl=places(F); res['places']=pl; print(f"places of the missions: {sum(p['how']=='reached' for p in pl)} of {len(pl)} reached")
+    for h in ('cut off','no floor to stand on','not in the model'): print(f'   {h}:',', '.join(f"{p['place']} (M{p['missions'].replace(' ',', ')})" for p in pl if p['how']==h) or 'none')
+    y=Y[m]; x=(col[m]%1000)*.5-250; z=(col[m]//1000)*.5-250; reach=lambda r,lo,hi:any(q['how']=='reached' and re.search(r,q['id']) and lo<=q['at'][1]<=hi for q in F); low=min((q for q in F if kind(q['id'])=='street' and q['how']!='blocked'),key=lambda q:q['at'][1])
+    ring=[f'lantern.{j}' for j in range(1,8) if reach(rf'^lantern\.{j}\.\d+\.street$',-200,0)]
+    W=[(f"from the lowest street ({low['id']}, {low['at'][1]:.0f} m) to the start",low['how']=='reached',f'he gets down to {y.min():.0f} m'),('from every ring inside the main tower to the start',len(ring)==7,f'{len(ring)} of 7 rings'),('from the start to the highest roof (+240)',reach(r'^u\.laststair',235,250),f'he gets up to {y.max():.0f} m')]+[(f'from the start to the {n_} edge of the city',bool(b.any()),'') for n_,b in (('west',(x<-246)&(abs(y)<8)),('east',(x>246)&(abs(y)<8)),('north',z<-246),('south',z>246))]
+    print('the whole way on foot:'); [print(f"   {'yes' if ok else 'NO '} {t}{'; '+d if d else ''}") for t,ok,d in W]; res.update(ways=[[t,bool(ok),d] for t,ok,d in W],version=V['id'])
+    with open(D+'/floors.json','w') as f: json.dump(res,f)
+    sys.exit(not all(ok for _,ok,_ in W))
