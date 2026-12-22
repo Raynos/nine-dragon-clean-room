@@ -21,9 +21,10 @@ PUNCHING, BUCKLING, tipping, sliding, sagging, leaning: untouched.
     python borrow.py [case ...]       the sums by hand of blocksizes.py, with this rule
     python borrow.py leave            what the rule must not touch: brick, stone, timber, walls that only touch. Not one block or figure may change
     python borrow.py sets [set ...]   all cities of both.py, with and without it: every one where the rule changes what falls
+    python borrow.py blast     the next round: a wall on four piers loses two to a blast, and must fall where the sum by hand says so
     python borrow.py suite     the repaired tester's own test_collapse.py, with the rule switched on in this run only
     python borrow.py city ALL_FOLDER PARTS [fine=1]     a second opinion on part of a city: core.py finds what fails, the rule is asked about that alone. FOLDER as for causes.py"""
-import os, sys
+import os, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.dirname(HERE)+'/collapse', HERE]; sys.dont_write_bytecode = True
 if sys.argv[1:2] == ['city']: import fastcore; fastcore.use()      # a city is too big for the repaired tester's own solver
 import ctypes as C, numpy as np, core, lines
@@ -55,7 +56,7 @@ def nearest(n, m, x, t):
 
 
 class Run(core.Run):
-    saved = 0; asked = 0; notes = None
+    saved = 0; asked = 0; notes = None; tell = False
 
     def _who(self):
         c = self.c
@@ -81,7 +82,8 @@ class Run(core.Run):
             if not len(q) or len(b) > MOST: self.notes.append('too many blocks'); continue
             own = b[seed[b]]; near_ = np.unique(c.pc[own])      # the pieces with the overload, and where they meet others
             if no[own].any() or any(k[0] in near_ or k[1] in near_ for k in over): self.notes.append('whole line'); continue
-            got = self._ask(b, q, q0)
+            t0 = time.time(); got = self._ask(b, q, q0)
+            if self.tell: ids = c.pieces; print(f"      after round {int(self.fell.max())}: {', '.join(ids[i]['id'] for i in near_[:3])}{' ...' if len(near_) > 3 else ''}: {len(b)} blocks, {'holds' if got is not None else self.notes[-1]}, {time.time()-t0:.0f} s", file=sys.stderr, flush=True)
             if got is None: continue
             self.saved += 1; u, k = got; z = np.isin(why[q], (1, 2, 3, 4)) & (use[q] >= 1); use[q[z]] = np.maximum(u[z], .9); z = np.isin(cw[b], (1, 2, 3, 4)) & (cu[b] >= 1); cu[b[z]] = np.maximum(k[z], .9)
         return use, why, gov, cu, cw, tip, tl
@@ -187,7 +189,7 @@ def leave():
 
 def sets(names):
     """Every city the testers are proved on. The rule may only ever keep something up; where it does, it is named here, with what the case is known to do."""
-    import both, time; n = kinder = harder = asked = found = refused = 0; truth = {}
+    import both; n = kinder = harder = asked = found = refused = 0; truth = {}
     import fooled; [truth.update({q['name']: q['truth']}) for q in fooled.CASES]; t0 = time.time(); worst = (0, '')
     for k in names or ('fooled', 'sweep', 'cases', 'own'):
         for q in getattr(both, k+'_')():
@@ -199,12 +201,12 @@ def sets(names):
 
 def city(where, parts, *more):
     """What falls in these parts by core.py's rules, and what still falls when sound concrete may share."""
-    import contextlib, io, time; where = os.path.abspath(where); os.environ.setdefault('COLLAPSE', os.path.dirname(HERE)+'/collapse'); os.environ.update({k.upper(): v for k, v in (a.split('=', 1) for a in more)}); os.chdir(where); sys.path.insert(0, where); sys.argv = ['teststand.py']; plain = core.Run; last = {}
+    import contextlib, io; where = os.path.abspath(where); os.environ.setdefault('COLLAPSE', os.path.dirname(HERE)+'/collapse'); os.environ.update({k.upper(): v for k, v in (a.split('=', 1) for a in more)}); os.chdir(where); sys.path.insert(0, where); sys.argv = ['teststand.py']; plain = core.Run; last = {}
     import teststand as T
     for name, base in (('core.py', plain), ('with the rule', Run)):
         class Kept(base):
             def go(self): last['r'] = self; return super().go()
-        core.Run = Kept; t = time.time(); text = io.StringIO()
+        core.Run = Kept; Kept.tell = True; t = time.time(); text = io.StringIO()
         try:
             with contextlib.redirect_stdout(text): res = T.run(parts, name='parts')
         except SystemExit as e: print(name, 'stopped:', str(e)[:300]); res = None
@@ -215,6 +217,25 @@ def city(where, parts, *more):
         if base is Run and r.notes: print('   questions with no answer:', [x[1:] for x in r.notes if x[0] == 'none' or isinstance(x, str)][:12])
 
 
+def blast(R=None):
+    """The next round: nothing the rule found may live on after the wall has changed. Four piers 4 m high, 4.5, 3, 3 and 4.5 m wide; the two in the middle are blasted away. By hand the push then goes through what is left, V A + mu N; over 100% of that it must fall, though the rule held the whole wall up."""
+    import blocksizes as B; R = R or Run; bad = told = 0; quiet = lambda *a: None; t = .4; top = 33*3; full = B.V*t*15+B.MU*B.RHO*t*(top+60); left = B.V*t*9+B.MU*B.RHO*t*(top+36); share = (top+36)/(top+60)
+
+    def fell(z, f, R, hit):
+        """Blocks of the wall that fall, those blown away left out. The push goes with the blocks that are still there."""
+        b = B.ground('wall on four piers'); B.base(b, 40); [b.add('wall', f'pier{i}', foot=(x, 2, 0), size=(w, 4, t), group='w', cell=[z]*3) for i, (x, w) in enumerate(((-13.5, 4.5), (-1.6, 3), (1.6, 3), (13.5, 4.5)))]; b.add('wall', 'over', foot=(0, 6, 0), size=(33, 3, t), group='w', cell=[z]*3)
+        c = core.City(b.d, log=quiet); w = np.isin(c.bkind, [c.kid['wall']]); own = c.dead*w; ids = np.array([p['id'] for p in c.pieces])[c.pc]
+
+        class Pushed(R):
+            def loads(self): x = super().loads(); x[0, :, 0] += f*full*own/own.sum()*self.alive; return x
+        r = Pushed(c, log=quiet, blast=((0, 4, 0), 3.9) if hit else None).go(); assert not hit or set(ids[r.blown]) == {'pier1', 'pier2'} and r.blown.sum() == np.isin(ids, ['pier1', 'pier2']).sum(), 'the blast took something else'; return int((w & (r.fell >= 0)).sum())-r.summary()['blown']
+    print('blocks that fall: core.py / with the rule')
+    for z in (3, 2):
+        for f in (.3, .6, .75, .8, .85, .95):
+            a, b = ([fell(z, f, K, hit) for K in (core.Run, R)] for hit in (0, 1)); hand = f*full*share/left; wrong = hand > 1 and b[1] == 0; bad += wrong; told += hand > 1 and a[1] == 0 and a[0] > 0; print(f"  {z} m, push {f:4.0%}: whole {a[0]:3}/{a[1]:3}   middle piers blasted, {hand:4.0%} by hand: {b[0]:3}/{b[1]:3} {'STANDS, AND MUST FALL' if wrong else ''}", flush=True)
+    print(f'{bad} wrong; {told} times the rule had held the whole wall up, where core.py did not'); return bad
+
+
 def suite():
     import runpy, tempfile; core.Run = Run; at = os.path.dirname(os.path.abspath(core.__file__)); sys.path.insert(0, at); sys.argv = ['test_collapse.py']
     with tempfile.TemporaryDirectory() as t: os.mkdir(t+'/out'); os.chdir(t); runpy.run_path(at+'/test_collapse.py', run_name='__main__')      # verify.py writes to out/ where it runs: never into the maker's own
@@ -222,4 +243,4 @@ def suite():
 
 if __name__ == '__main__':
     import blocksizes; a = sys.argv[1:]
-    sys.exit(city(*a[1:]) if a[:1] == ['city'] else suite() if a[:1] == ['suite'] else leave() > 0 if a[:1] == ['leave'] else sets(a[1:]) if a[:1] == ['sets'] else blocksizes.table(a, Run=Run) > 0)
+    sys.exit(city(*a[1:]) if a[:1] == ['city'] else suite() if a[:1] == ['suite'] else blast() > 0 if a[:1] == ['blast'] else leave() > 0 if a[:1] == ['leave'] else sets(a[1:]) if a[:1] == ['sets'] else blocksizes.table(a, Run=Run) > 0)

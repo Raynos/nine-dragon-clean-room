@@ -14,10 +14,10 @@ layers=2 runs the city again with every first cause made unbreakable. What still
 Writes OUT/first-causes.txt (the table), OUT/layerN.json (one entry a spot) and OUT/layerN.npz (block by block). The run before is kept as OUT/before.json."""
 import collections, contextlib, io, json, os, re, shutil, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.dont_write_bytecode = True; sys.path.insert(0, HERE)
-import numpy as np, fastcore, lines
+import numpy as np, fastcore, leaning, lines
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import connected_components, dijkstra
-core = fastcore.use(); WHY = core.WHY; BASE = lines.watch(core, core.Run)
+core = fastcore.use(); WHY = core.WHY; BASE = lines.watch(core, leaning.watch(core, core.Run)); LEAN = []
 
 
 class Watch(BASE):
@@ -132,7 +132,7 @@ def write(path, head, L, gone, of):
     for s in L: T[s['owner']][0] += s['blocks']; T[s['owner']][1] += 1
     over = [s for s in L if s['line'] and s['line'][0] >= 1]; peak = [s for s in L if s['line'] and s['line'][0] < 1]
     with open(path, 'w') as f:
-        w = lambda *a: print(*a, file=f); w(head); [w(x) for x in LANES]; w('  '.join(f'{k}: {v[0]} blocks from {v[1]} causes.' for k, v in sorted(T.items(), key=lambda q: -q[1][0]))); w(f"Seams between two buildings: {len(seam)} causes, {sum(s['blocks'] for s in seam)} blocks. Of these between two owners: {len(two)}, {sum(s['blocks'] for s in two)} blocks.")
+        w = lambda *a: print(*a, file=f); w(head); [w(x) for x in LANES+LEAN]; w('  '.join(f'{k}: {v[0]} blocks from {v[1]} causes.' for k, v in sorted(T.items(), key=lambda q: -q[1][0]))); w(f"Seams between two buildings: {len(seam)} causes, {sum(s['blocks'] for s in seam)} blocks. Of these between two owners: {len(two)}, {sum(s['blocks'] for s in two)} blocks.")
         if gone is not None: w(f"Since the run before: {len(gone)} gone, {N['better']} better, {N['worse']} worse, {N['same']} the same, {N['new']} new.")
         w(f"Whole lines (lines.py): {len(over)} causes, {sum(s['blocks'] for s in over)} blocks, have a line over 100% and are real; {len(peak)}, {sum(s['blocks'] for s in peak)} blocks, only a peak in one place: look before you strengthen; {len(L)-len(over)-len(peak)} not judged. A low line does not say that the piece stands. Where piers stand by themselves, up to 20% over 100 may be no more than uneven sharing: do not thicken for that.")
         w('\nblocks brought down, itself among them | load over breaking, 100: it holds nothing | since the run before | own or seam | hardest whole line | worst joint or piece | x,y,z | what else comes down with it\n')
@@ -147,14 +147,14 @@ def main():
     opt = dict(a.split('=', 1) for a in sys.argv[3:]); where, out = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]); os.makedirs(out, exist_ok=True); os.environ.setdefault('COLLAPSE', os.path.dirname(HERE)+'/collapse'); os.chdir(where); sys.path.insert(0, where); sys.argv = ['teststand.py']; import teststand as T
     if opt.get('fine') == '1': os.environ['FINE'] = '1'
     if os.path.exists(where+'/../versions.json'): v = json.load(open(where+'/../versions.json')).get('lanes') or {}; LANES[:] = [f'  {k}: {x}' for k, x in (v.items() if isinstance(v, dict) else enumerate(v))]
-    of = owners(T.PC); old = None; how = dict(fine=os.environ.get('FINE', '0'), wind=os.environ.get('WIND', '1'), load=os.environ.get('LOAD', '1'), parts=opt.get('parts', 'all'))
+    of = owners(T.PC); old = None; how = dict(fine=os.environ.get('FINE', '0'), wind=os.environ.get('WIND', '1'), load=os.environ.get('LOAD', '1'), parts=opt.get('parts', 'all'), front=os.environ.get('FRONT', '1'))
     if os.path.exists(out+'/layer1.json'): shutil.copy(out+'/layer1.json', out+'/before.json'); old = json.load(open(out+'/before.json'))
     if old and old.get('how') != how: print(f"the run before had other settings ({old.get('how')}), so nothing is compared with it: use one OUT for each"); old = None
     sel = T.PC if opt.get('parts', 'all') == 'all' else T.pick(opt['parts']); held = dict(b=set(), j=set())
     for n in range(1, int(opt.get('layers', 1))+1):
         t = time.time(); Watch.cure = held if n > 1 else None; text = io.StringIO()
         with contextlib.redirect_stdout(text): res = T.run('all', sel=sel, name='all')
-        r = Watch.last_run; c = r.c; took = time.time()-t; q = study(r); L = table(r, q); gone = since(L, old['spots'], set(res['fallen']), {p['id'] for p in c.pieces}) if n == 1 and old else None
+        r = Watch.last_run; c = r.c; took = time.time()-t; q = study(r); L = table(r, q); LEAN[:] = ['  '+x for x in leaning.say(r, [p['id'] for p in c.pieces])]; print(*LEAN, sep='\n'); gone = since(L, old['spots'], set(res['fallen']), {p['id'] for p in c.pieces}) if n == 1 and old else None
         head = f"{time.strftime('%Y-%m-%d %H:%M')}: {res['fell']} of {res['of']} blocks fall in {res['rounds']} rounds, from {len(L)} causes. {'Small blocks' if os.environ.get('FINE') == '1' else 'Blocks as drawn'}, load x{os.environ.get('LOAD', '1')}, wind x{os.environ.get('WIND', '1')}, parts: {opt.get('parts', 'all')}. Drawing {json.load(open(where+'/../versions.json')).get('id') if os.path.exists(where+'/../versions.json') else 'not named'}"+('' if n == 1 else f'. All causes of the {n-1} runs before made unbreakable'); seams = write(f"{out}/{'first-causes' if n == 1 else f'layer{n}'}.txt", head, L, gone, of); json.dump(dict(how=how, fell=res['fell'], of=res['of'], rounds=res['rounds'], finished=not r.stopped, spots=L, fallen=res['fallen'], errors=[*c.err], onair=res.get('onair')), open(f'{out}/layer{n}.json', 'w'), default=str)
         np.savez_compressed(f'{out}/layer{n}.npz', fell=r.fell, why=r.why.astype(str), pos=c.pos, piece=np.array([p['id'] for p in c.pieces])[c.pc], **q); print(text.getvalue()[:3000])
         print(f"== layer {n}: {res['fell']} of {res['of']} blocks fall in {res['rounds']} rounds, {'finished' if not r.stopped else 'NOT FINISHED'}, from {len(L)} spots, {seams[0]} of them seams, {seams[1]} between two owners"+(f"; {len(gone)} gone since the run before" if gone is not None else '')+f"; {took:.0f} s and {time.time()-t-took:.0f} s to sort", flush=True)

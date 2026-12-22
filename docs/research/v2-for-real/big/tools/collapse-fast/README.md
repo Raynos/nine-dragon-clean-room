@@ -257,3 +257,7 @@ Only concrete with bars and steel, cast together, may share. Brick, stone, timbe
 It won't save what is drawn wrong. In the joined city of 22 December without wind, none of the 224 first causes was only a peak: 50 had a whole line over 100%, and 174 can't be judged by a line.
 `python borrow.py` runs the sums by hand, among them walls that must fall though the average looks fine; `python borrow.py sets` runs all test cities with and without it, and says how often it was asked: 47 times in 366 cities, so the sums by hand are the real proof. `python borrow.py suite` runs the repaired tester's own checks with it.
 It stays on the safe side, and where it is stricter than the sum by hand there is a reason: under a wide joint the pressure runs in a straight line from edge to edge, so the shear up the middle of a short pier peaks at 1.5 times the mean (doorways, wide openings); and right over a post the slab's own cut is judged as well as the punching ring (floor in 1 m blocks, 76%).
+
+## Is the leaning load counted? (`leaning.py`)
+
+What leans gets extra load from its own weight. core.py leaves that out for the whole city, for that round, as soon as one figure anywhere passes .95, even at a block that hangs safely or hardly moves. So a run where nothing falls is only proved if the load was counted in its last round. `leaning.py` says so, and which block set the switch; `causes.py` prints it at the head of its table. core.py itself is not changed.
