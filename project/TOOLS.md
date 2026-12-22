@@ -53,8 +53,8 @@ export BLENDER_USER_RESOURCES=$T/blender
 blender -b --python your-script.py
 ```
 
-The MPFB download does not state terms for the people it makes. Settle that before one is
-published. The faces chapter was made with Blender 5.2.2. Compare one head before trusting 5.3.
+MPFB's base mesh, the assets that come with it and what it exports are CC0, by its own licence
+(sections C and D). The faces chapter was made with Blender 5.2.2. Compare one head before trusting 5.3.
 
 ## The city's own tools
 
@@ -82,12 +82,14 @@ It drew the start in 24 s, and the stone arch stands.
 |                    |            | publicly that it is machine-made     |
 | MOSS-SoundEffect 2,| Build Mac  | Apache-2.0. Nothing                  |
 | bf16               |            |                                      |
-| Stable Audio 3     | Second Mac | **Not tried yet.** Stability         |
-| Medium             |            | Community. Register before selling.  |
+| Stable Audio 3     | Second Mac | **Publish nothing it made:** nobody  |
+| Medium             |            | has read the licence yet. Stability  |
+|                    |            | Community. Register before selling.  |
 |                    |            | Free below $1M a year. Show "Powered |
 |                    |            | by Stability AI"                     |
 | Demucs 4.1.0,      | Build Mac  | Code MIT. The model's own terms are  |
-| htdemucs           |            | not stated                           |
+| htdemucs           |            | unclear. Split nothing new with it   |
+|                    |            | until the owner has decided          |
 
 What each made, on a Mac that others were using:
 
@@ -107,9 +109,9 @@ Nobody has listened to them. The people helper measured them and ran a speech ch
 - Of the four layers, the bass is empty and the drums are thin. A bowed string landed in
   "vocals". Join "vocals" and "other" before use.
 
-**Effects are made with MOSS-SoundEffect 2.** Stable Audio 3 has not made a file. Its official
-download needs an account. A copy is on the second Mac, but on 22 December other people's jobs
-filled that Mac's memory each time it was tried. The sound rows may still try it for music.
+**Effects are made with MOSS-SoundEffect 2.** Stable Audio 3 made eleven takes of music on
+the second Mac on 22 December (`fight-c` 1 to 6, `fight-d` 1 to 5). They are not in the repository,
+and none may be published: nobody has read that licence yet. Its official download needs an account.
 
 Two things the sound rows found the same day: one MOSS clip in four was silent, and Music 3
 often stops well short of the length asked for. Make several takes and measure each one.

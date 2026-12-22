@@ -1,0 +1,15 @@
+Where the loops in this folder come from
+
+This music is machine-made. MiniMax-Music3 made it from a written description
+(tools/sound/score.json, "fight").
+
+fight.bass.m4a, fight.drums.m4a, fight.rest.m4a
+  One piece of music by MiniMax Music 3 (MiniMax Community licence: show
+  "MiniMax-Music3", and say that the music is machine-made). Demucs (htdemucs)
+  split it into layers: its code is MIT, its model's own terms are unclear.
+  tools/sound/arrange.py put its strongest bars in a row and added a low drum,
+  which that script computes; no recording goes into it.
+
+street-day.bed.m4a, street-night.bed.m4a
+  No music. Machine-made street sound by MOSS-SoundEffect v2 (Apache 2.0) from a
+  written description (tools/sound/effects.json), two takes of each side by side.
