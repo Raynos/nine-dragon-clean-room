@@ -138,9 +138,6 @@ export const FRAME = {
   rise: 0.2,
   /** ways it may stand: off the line to the foe, to either side; and tilts down from where the player points it */
   off: [0, 0.18, 0.34, 0.52],
-  /** it stands this far to the side of the line through the two of them (rad): nearer to it costs up to so much */
-  aside: 0.42,
-  asideCost: 0.15,
   /** with a wall at their back, from the side as well */
   round: [0.9, 1.3, 1.7],
   /** and this one on level ground */
@@ -195,8 +192,6 @@ export const FRAME = {
   /** how fast that speed may change (rad/s in a second): it gets going and comes to rest over a few pictures, never in one. Harder when the player takes it over */
   turnPush: 18,
   turnDrop: 60,
-  /** ... and harder for somebody about to strike from out of the picture */
-  turnLate: 60,
   /** and the climb over his head (m/s in a second) */
   climbPush: 110,
   /** it looks where a foe in the middle of his blow will be this much later (s) */

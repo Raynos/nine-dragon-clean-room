@@ -123,7 +123,7 @@ export class Framing {
     shot.tilt = this.tilt.from(shot.tilt).to(foe ? Math.max(this.wantTilt, this.floor(this.over) - cam.pitch) : this.restTilt, this.over > 0.3 ? FRAME.up : FRAME.ease, dt, FRAME.turnPush);
     if (dt <= 0) return;
     const on = foe && free && this.turning, d = on ? angDiff(cam.yaw, this.wantYaw) : 0, far = clamp((Math.abs(d) - 0.35) / 1.2, 0, 1), max = FRAME.turnRate + (FRAME.turnFar * (aspect < 1 ? FRAME.tallFar : 1) - FRAME.turnRate) * far;
-    this.rate = spin(this.rate, d, max, dt, !free ? FRAME.turnDrop : this.duel ? DUEL.push : late ? FRAME.turnLate : FRAME.turnPush);
+    this.rate = spin(this.rate, d, max, dt, !free ? FRAME.turnDrop : this.duel ? DUEL.push : FRAME.turnPush);
     if (this.rate) cam.ease(this.rate * dt);
     if (on && Math.abs(d) < 0.02) this.turning = false;
   }
@@ -186,7 +186,7 @@ export class Framing {
       // Value a clear attack line, as well as the number of body points visible.
       const reverse = also || near < .6 ? 0 : Math.max(0, Math.abs(angDiff(y, to)) - fightAngle) * (this.duel ? DUEL.beside : .35);
       // (straight behind him his own back is in front of both blades, however much of the foe shows round it)
-      const behind = near < .6 || up ? 0 : (this.duel ? DUEL.line : FRAME.asideCost) * Math.max(0, 1 - Math.abs(angDiff(y, to)) / (this.duel ? DUEL.aside : Math.min(FRAME.aside, this.fight.halfView * 0.6))); // (a phone held upright is narrow: that far to the side the foe is out of it)
+      const behind = !this.duel || near < .6 || up ? 0 : DUEL.line * Math.max(0, 1 - Math.abs(angDiff(y, to)) / DUEL.aside);
       for (const t of up ? FRAME.overTilt : FRAME.tilt) {
         const pitch = clamp(Math.max(cam.pitch + t, this.floor(up)), -1.35, 1.3), arm = cam.probe(feet, aspect, y, pitch, this.eye, this.rise + up + this.lift), whole = cam.boom(aspect);
         if (!up) longest = Math.max(longest, arm * whole);
