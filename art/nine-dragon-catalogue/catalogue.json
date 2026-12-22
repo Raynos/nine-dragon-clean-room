@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T13:11:33.083276+00:00",
+  "updated": "2026-12-22T13:16:46.069452+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1818,10 +1818,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lift-access",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/emberbridge-44-throats-foot-shaft-service-gantry-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lift-access"
+      ]
     },
     {
       "id": "throats-foot.vertical-pipe-brace",
@@ -1961,10 +1964,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "animated-capable",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-canal-vows",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bracken-crown-throats-foot-service-casing-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-canal-vows"
+      ]
     },
     {
       "id": "throats-foot.low-clearance-duct",
@@ -3758,10 +3764,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-siltmark-pile-forest",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pile-forest-east-channel-p071-maintenance-sign-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-siltmark-pile-forest"
+      ]
     },
     {
       "id": "pile-forest.rope-gangway",
@@ -3850,10 +3859,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pile-portico",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fort-ward-east-kiln-arcade-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pile-portico"
+      ]
     },
     {
       "id": "fort-ward.checkpoint-turnstile",
@@ -6580,10 +6592,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-equinox-balance",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-the-balance-equinox-twin-pavilion-counterweight-enclosure-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-equinox-balance"
+      ]
     },
     {
       "id": "the-balance.ceremonial-bridge-railing",
@@ -6596,10 +6611,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-equinox-balance",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-the-balance-equinox-double-fan-ceremonial-railing-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-equinox-balance"
+      ]
     },
     {
       "id": "the-balance.monument-plinth",
@@ -6631,10 +6649,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-equinox-balance",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-the-balance-daymark-compass-observation-deck-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-equinox-balance"
+      ]
     },
     {
       "id": "the-balance.engraved-floor-medallion",
@@ -31235,6 +31256,157 @@
     }
   ],
   "packs": [
+    {
+      "name": "Pile Forest · East Channel P–071 maintenance sign",
+      "desc": "Original East Channel directions in restored enamel with bilingual service face, bronze retaining bands, aged galvanized footings and real open supports. Exact old mounting envelope and native archived comparison. Validated three LODs; art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pile-forest-east-channel-p071-maintenance-sign-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pile-forest-east-channel-p071-maintenance-sign-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pile-forest-east-channel-p071-maintenance-sign-v2-2.webp",
+        "previews/ultra-pile-forest-east-channel-p071-maintenance-sign-v2-3.webp",
+        "previews/ultra-pile-forest-east-channel-p071-maintenance-sign-v2-4.webp",
+        "previews/ultra-pile-forest-east-channel-p071-maintenance-sign-v2-5.webp",
+        "previews/ultra-pile-forest-east-channel-p071-maintenance-sign-v2-6.webp"
+      ]
+    },
+    {
+      "name": "The Balance • Equinox Double Fan Rail",
+      "desc": "Exact Equinox ceremonial bridge railing remaster, with pale limestone piers, broad cast bronze camber, and open green-gold fan-and-diamond geometry. All sixteen branches are built as three-dimensional closed castings with positive anchoring; both historical placement locators are retained. Three validated static LODs and ten labeled WebGL proof images, including a matched old/new beside the unchanged Equinox floor inlay. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-the-balance-equinox-double-fan-ceremonial-railing-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-the-balance-equinox-double-fan-ceremonial-railing-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-the-balance-equinox-double-fan-ceremonial-railing-v2-2.webp",
+        "previews/ultra-the-balance-equinox-double-fan-ceremonial-railing-v2-3.webp",
+        "previews/ultra-the-balance-equinox-double-fan-ceremonial-railing-v2-4.webp",
+        "previews/ultra-the-balance-equinox-double-fan-ceremonial-railing-v2-5.webp",
+        "previews/ultra-the-balance-equinox-double-fan-ceremonial-railing-v2-6.webp",
+        "previews/ultra-the-balance-equinox-double-fan-ceremonial-railing-v2-7.webp",
+        "previews/ultra-the-balance-equinox-double-fan-ceremonial-railing-v2-8.webp",
+        "previews/ultra-the-balance-equinox-double-fan-ceremonial-railing-v2-9.webp",
+        "previews/ultra-the-balance-equinox-double-fan-ceremonial-railing-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Daymark Compass Terrace · The Balance",
+      "desc": "Exact-fit Equinox observation deck: newly clipped travertine courses, a recessed compass inlay, corbelled open undercroft, three real treads and verdigris railing with open bays. Three independently verified LODs, exact byte-rebuilt historical comparator and unchanged archive plinth in preview only. Decorative asset, no scene integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-the-balance-daymark-compass-observation-deck-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-the-balance-daymark-compass-observation-deck-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-the-balance-daymark-compass-observation-deck-v2-2.webp",
+        "previews/ultra-the-balance-daymark-compass-observation-deck-v2-3.webp",
+        "previews/ultra-the-balance-daymark-compass-observation-deck-v2-4.webp",
+        "previews/ultra-the-balance-daymark-compass-observation-deck-v2-5.webp",
+        "previews/ultra-the-balance-daymark-compass-observation-deck-v2-6.webp",
+        "previews/ultra-the-balance-daymark-compass-observation-deck-v2-7.webp",
+        "previews/ultra-the-balance-daymark-compass-observation-deck-v2-8.webp",
+        "previews/ultra-the-balance-daymark-compass-observation-deck-v2-9.webp",
+        "previews/ultra-the-balance-daymark-compass-observation-deck-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Throat's Foot • Bracken Crown service casing",
+      "desc": "Exact Canal and Vow casing remaster. Sienna stove enamel, cream and bronze rings, blue zinc lugs and fitted badges on opposed cast bases. The original aligned aperture remains genuinely open, with three validated runtime tiers, deterministic source and native matched front/walkway placements. Static decoration only, not an operational winch.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bracken-crown-throats-foot-service-casing-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-bracken-crown-throats-foot-service-casing-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-bracken-crown-throats-foot-service-casing-v2-2.webp",
+        "previews/ultra-bracken-crown-throats-foot-service-casing-v2-3.webp",
+        "previews/ultra-bracken-crown-throats-foot-service-casing-v2-4.webp",
+        "previews/ultra-bracken-crown-throats-foot-service-casing-v2-5.webp",
+        "previews/ultra-bracken-crown-throats-foot-service-casing-v2-6.webp",
+        "previews/ultra-bracken-crown-throats-foot-service-casing-v2-7.webp",
+        "previews/ultra-bracken-crown-throats-foot-service-casing-v2-8.webp",
+        "previews/ultra-bracken-crown-throats-foot-service-casing-v2-9.webp",
+        "previews/ultra-bracken-crown-throats-foot-service-casing-v2-10.webp",
+        "previews/ultra-bracken-crown-throats-foot-service-casing-v2-11.webp",
+        "previews/ultra-bracken-crown-throats-foot-service-casing-v2-12.webp"
+      ]
+    },
+    {
+      "name": "Throat’s Foot • Emberbridge No. 44 shaft service gantry",
+      "desc": "Exact Lift Access graphically rebuilt standalone gantry. Real densely authored open grating, amber lower trusses, individual tall tide-blue open rails, and readable civic enamel. Original global sample fit only, exact datum and two clear thresholds. Verified native old and new in the identical authentic source-replayed tower visualization. Static architecture only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/emberbridge-44-throats-foot-shaft-service-gantry-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/emberbridge-44-throats-foot-shaft-service-gantry-v2-1.webp",
+      "morePreviews": [
+        "previews/emberbridge-44-throats-foot-shaft-service-gantry-v2-2.webp",
+        "previews/emberbridge-44-throats-foot-shaft-service-gantry-v2-3.webp",
+        "previews/emberbridge-44-throats-foot-shaft-service-gantry-v2-4.webp",
+        "previews/emberbridge-44-throats-foot-shaft-service-gantry-v2-5.webp",
+        "previews/emberbridge-44-throats-foot-shaft-service-gantry-v2-6.webp",
+        "previews/emberbridge-44-throats-foot-shaft-service-gantry-v2-7.webp"
+      ]
+    },
+    {
+      "name": "The Balance • Equinox Twin Pavilion",
+      "desc": "Exact Equinox counterweight display pavilion remaster: a cast-bronze ribbed and patinated roof, three crown caps, physically open ribs, two fixed stone effigies, backed Twin Weights seal, and the exact original mounting locators. Three validated static LODs and ten labeled native proof boards, including matched old/new on an unchanged historical Equinox plinth. Art only; no mechanics or integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-the-balance-equinox-twin-pavilion-counterweight-enclosure-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-the-balance-equinox-twin-pavilion-counterweight-enclosure-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-the-balance-equinox-twin-pavilion-counterweight-enclosure-v2-2.webp",
+        "previews/ultra-the-balance-equinox-twin-pavilion-counterweight-enclosure-v2-3.webp",
+        "previews/ultra-the-balance-equinox-twin-pavilion-counterweight-enclosure-v2-4.webp",
+        "previews/ultra-the-balance-equinox-twin-pavilion-counterweight-enclosure-v2-5.webp",
+        "previews/ultra-the-balance-equinox-twin-pavilion-counterweight-enclosure-v2-6.webp",
+        "previews/ultra-the-balance-equinox-twin-pavilion-counterweight-enclosure-v2-7.webp",
+        "previews/ultra-the-balance-equinox-twin-pavilion-counterweight-enclosure-v2-8.webp",
+        "previews/ultra-the-balance-equinox-twin-pavilion-counterweight-enclosure-v2-9.webp",
+        "previews/ultra-the-balance-equinox-twin-pavilion-counterweight-enclosure-v2-10.webp"
+      ]
+    },
+    {
+      "name": "East Kiln Arcade • Fort Ward Entry Frame",
+      "desc": "Original-fit Fort Ward door frame with individual ashlar masonry, modeled brass relief, fired jade tiles, a bilingual enamel crest and a genuine open passage. Three verified GLBs, editable source and four sharp native photos with a matched exact original comparison.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fort-ward-east-kiln-arcade-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-fort-ward-east-kiln-arcade-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-fort-ward-east-kiln-arcade-v2-2.webp",
+        "previews/ultra-fort-ward-east-kiln-arcade-v2-3.webp",
+        "previews/ultra-fort-ward-east-kiln-arcade-v2-4.webp",
+        "previews/ultra-fort-ward-east-kiln-arcade-v2-5.webp"
+      ]
+    },
     {
       "name": "Blackwater Reed • Rain Works drain grate",
       "desc": "P2 Rain Works full-depth open street grate with 22 shaped cast openings, raised brass nameplate, two separate reed banks and a solid iron perimeter. Exact signed old envelope and native archive-paired proof, three verified runtimes.",
