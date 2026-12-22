@@ -43,7 +43,7 @@ export function pad(g: Geo, on: On, o: Pad): void {
     if (o.cut) [x, y] = o.cut(x, y);
     on(x, y, lift, p); sk.clear(); o.skin(p, sk);
     // rubbed where it is caught on things: the edges, in patches
-    const r = clamp(rub * clamp(0.55 + 1.6 * fbm(p.x * 21 + 3, p.y * 21, 1.7, 2, 5), 0, 1) * (o.scuff ?? 1) + (lift > 0 ? 0.5 * Math.max(0, (o.scuff ?? 1) - 1) * ss(0.02, 0.3, fbm(p.x * 34, p.y * 34, 7.1, 2, 11)) : 0), 0, 1), dirt = 1 + 0.16 * fbm(p.x * 9, p.y * 9, 4.2, 2, 9);
+    const r = clamp(rub * clamp(0.55 + 1.6 * fbm(p.x * 21 + 3, p.y * 21, 1.7, 2, 5), 0, 1) * (o.scuff ?? 1) + (lift > 0 ? 0.5 * Math.max(0, (o.scuff ?? 1) - 1) * ss(0.02, 0.3, fbm(p.x * 34, p.y * 34, 7.1, 2, 11)) : 0), 0, 1), dirt = o.mat === MAT.glow ? 1 : 1 + 0.16 * fbm(p.x * 9, p.y * 9, 4.2, 2, 9);
     g.vert(p, sk, x, y, o.mat, [lerp(o.col[0], edge[0], r) * dirt, lerp(o.col[1], edge[1], r) * dirt, lerp(o.col[2], edge[2], r) * dirt, lift < 0 ? 0.35 : 1]);
   }
   // (which way round the surface runs is the surface's own affair: the face has to look outwards)

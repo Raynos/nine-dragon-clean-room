@@ -13,7 +13,7 @@ import { clamp, lerp, spl, ss } from './rng';
 import { sockets } from './skeleton';
 import { livery } from './livery';
 import { DEAD, deadCap, pigtail, talisman } from './dead';
-import { guard } from './guard';
+import { guard, laid, pad } from './guard';
 import { riot } from './riot';
 import { aerial, beamGeo, faceplate, fins, helmet, neon, NEON, smgGeo, vest, vibroGeo, visor } from './visors';
 import { butterflyGeo, coil, dartGeo, flags, guandaoGeo, lanternGeo, OPERA, plumes, pompoms, wings, yoke } from './opera';
@@ -102,7 +102,7 @@ export function wraps(W: Wardrobe) {
   for (const sd of ['L', 'R'] as const) {
     // (under a long sleeve only what comes out of the cuff: further up it came through the cloth in spots)
     const from = Math.max(1.4, W.out.coat.sleeve - 0.07), m0 = g.mark(), sts = [from, from + 0.02, ...[1.5, 1.6, 1.7, 1.8, 1.88].filter((t) => t > from + 0.04), 1.93, 1.94], last = sts.length - 1;
-    const rings = sts.map((t, i) => ({ ...B.limbRing('arm', sd, t, (i === 0 || i === last ? 0.001 : 0.0065) * s), s: t }));
+    const rings = sts.map((t, i) => ({ ...B.limbRing('arm', sd, t, (i === 0 || i === last ? 0.001 : W.out.coat.sleeve < 0.6 ? 0.0125 : 0.0065) * s), s: t }));
     g.tube(rings, Math.max(8, Math.round(16 * B.q)), {
       mat: MAT.cloth, skin: (r, _i, _a, _p, o) => B.limbSkin('arm', sd, r.s!, o),
       // the turns of the cloth, one over the next
@@ -239,8 +239,10 @@ export function chromeArm(W: Wardrobe) {
     g.tube(sts.map((t, i) => ({ ...B.limbRing('arm', 'R', t, off[i] * s), s: t })), nu, { mat: MAT.metal, skin, col: (_r, _i, _a, o) => { o[0] = col[0]; o[1] = col[1]; o[2] = col[2]; } });
     g.smooth(m);
   };
-  // the shoulder plate, proud of the arm; then the rings
-  tube([0.1, 0.12, 0.26, 0.42, 0.46, 0.48], [0.004, 0.02, 0.026, 0.022, 0.012, 0.003], c.plate);
+  // the shoulder: three brass lames, each over the next lower one, with a rubbed edge; then the rings
+  const dull: RGB = [c.plate[0] * 0.55, c.plate[1] * 0.5, c.plate[2] * 0.45];
+  for (const [t, w, h, off] of [[0.52, 0.062, 0.034, -0.002], [0.36, 0.068, 0.036, 0.003], [0.14, 0.078, 0.058, 0.008]])
+    pad(g, laid(W).cap('R', t, off), { w: w * s, h: h * s, n: 3.4, thick: 0.008 * s, crown: 0.003 * s, mat: MAT.metal, col: dull, edge: c.plate, scuff: 1.2, skin: (_p, o) => { B.limbSkin('arm', 'R', Math.max(0.2, t), o); }, seg: 18 });
   tube([0.9, 0.92, 0.96, 1.04, 1.08, 1.1], [0.002, 0.014, 0.018, 0.018, 0.014, 0.002], c.plate);
   tube([1.78, 1.8, 1.84, 1.9, 1.92], [0.002, 0.011, 0.013, 0.011, 0.002], c.plate);
   for (const t of [1.22, 1.36, 1.5, 1.64]) tube([t - 0.035, t - 0.025, t + 0.025, t + 0.035], [0.001, 0.006, 0.006, 0.001], [c.col[0] * 0.35, c.col[1] * 0.35, c.col[2] * 0.37]);

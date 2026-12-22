@@ -3,9 +3,10 @@
 import * as THREE from 'three/webgpu';
 import { GANG, type GangRole } from '../../hero/gang';
 import type { CreateOptions, Hero } from '../../hero/hero';
-import { CREW, SERGEANT, SHIELDS } from './crew';
+import { CREW, GUNNERS, SERGEANT, SHIELDS } from './crew';
 import { DOCKERS } from './dockers';
-import { shield, tollGun } from './gear';
+import { SPEARS } from './gatemen';
+import { carbine, shield, spear, tollGun } from './gear';
 import { arcs } from './spark';
 
 const BLADED = new Set(['student', 'senior', 'dashsword', 'knives']);
@@ -16,6 +17,8 @@ export function bodiesOf(kind: string): { roles: readonly (GangRole & Pick<Creat
   if (kind === 'runner') return { roles: GANG.runner, bare: false };
   if (kind === 'docker') return { roles: DOCKERS, bare: true };
   if (kind === 'shield') return { roles: SHIELDS, bare: true };
+  if (kind === 'rifle' || kind === 'marksman') return { roles: GUNNERS, bare: true };
+  if (kind === 'spear') return { roles: SPEARS, bare: true };
   return { roles: BLADED.has(kind) || kind === 'tollgun' ? [GANG.toll_shooter[1], GANG.toll_shooter[0]] : GANG.visor_gunner, bare: true };
 }
 
@@ -45,9 +48,9 @@ export function thingOf(kind: string, body: Hero): Thing {
     case 'student': case 'senior': case 'dashsword': bar(0.06, 0.82, 0.008, 0.032, STEEL); rod(-0.12, 0.08, 0.014); break;
     case 'knives': bar(-0.305, -0.035, 0.008, 0.03, STEEL); bar(-0.305, -0.035, 0.008, 0.03, STEEL, gripL); break;
     case 'tollgun': gripR.add(tollGun(s)); break;
-    case 'rifle': rod(0.3, 0.62, 0.013); bar(-0.3, 0.32, 0.045, 0.085); break;
+    case 'rifle': gripR.add(carbine(s)); break;
     case 'marksman': rod(0.36, 0.95, 0.012); bar(-0.36, 0.38, 0.04, 0.075); break;
-    case 'spear': rod(-0.72, 1.32, 0.017, WOOD, 0.015); bar(1.3, 1.55, 0.008, 0.045, STEEL); break;
+    case 'spear': gripR.add(spear(s)); break;
     case 'lampbreaker': rod(-0.62, 1.35, 0.017, WOOD, 0.015); add(new THREE.BoxGeometry(0.02 * s, 0.03 * s, 0.16 * s), 1.33, STEEL, gripR, 0.07); break;
     case 'torch': rod(-0.3, 1.02, 0.016); rod(1, 1.1, 0.026, STEEL, 0.018); break;
   }
