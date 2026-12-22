@@ -6,7 +6,7 @@
 //   place.things = [props.mesh(g)];
 //
 // `opera-poster` and `barber-pole` go on a wall. `lantern-string` hangs: its origin is its lowest point, its rope's ends are at the top.
-// `enamel-lamp` hangs too, but its origin is its eye at the top, so that it can swing.
+// `enamel-lamp`, `coat` and `jacket` have it at their top, so that they can swing. `gate` is bare: hang lanterns at GATE_HOOKS.
 import { opener, type PropFacts } from './catalogue';
 import homesBin from './red-door-homes.bin?url';
 import homes from './red-door-homes.json';
@@ -14,13 +14,23 @@ import homesPage from './red-door-homes.webp';
 import streetBin from './red-door-street.bin?url';
 import street from './red-door-street.json';
 import streetPage from './red-door-street.webp';
+import theatreBin from './red-door-theatre.bin?url';
+import theatre from './red-door-theatre.json';
+import theatrePage from './red-door-theatre.webp';
 
 export type StreetName = keyof typeof street.props;
 /** the theatre's street and terrace */
 export const STREET = street.props as unknown as Readonly<Record<StreetName, PropFacts>>;
 export const openStreet = opener(STREET, streetBin, streetPage);
+/** under the gate's beam, seen from its foot */
+export const GATE_HOOKS: readonly (readonly [number, number, number])[] = [[-.525, 2.42, 0], [.525, 2.42, 0]];
 
 export type HomesName = keyof typeof homes.props;
 /** what stands in the flats, and on their roofs */
 export const HOMES = homes.props as unknown as Readonly<Record<HomesName, PropFacts>>;
 export const openHomes = opener(HOMES, homesBin, homesPage);
+
+export type TheatreName = keyof typeof theatre.props;
+/** the stage, what is behind it, and the cloakroom */
+export const THEATRE = theatre.props as unknown as Readonly<Record<TheatreName, PropFacts>>;
+export const openTheatre = opener(THEATRE, theatreBin, theatrePage);
