@@ -1,12 +1,12 @@
 // The missions this page can play. Nobody has to write his in here: it is found by where its file is (types.ts, Mission).
-import type { Free, Mission } from './types';
+import type { Free, Mission, ZoneOf } from './types';
 
 const files: Record<string, () => Promise<unknown>> = { m1: () => import('./m1') };
 for (const [path, get] of Object.entries(import.meta.glob(['../../src/one/m*-play.ts', '../../src/one/m*/index.ts']))) files[/\/(m\d+)(-play|\/index)\.ts$/.exec(path)![1]] = get;
 const nth = (id: string): number => Number(id.slice(1));
 export const HERE: readonly string[] = Object.keys(files).sort((a, b) => nth(a) - nth(b));
 /** the missions the end of the one before leads into: those that have been played on this page from start to end. The others are there with ?m=N */
-export const SEEN: readonly string[] = ['m1', 'm2', 'm3', 'm4'];
+export const SEEN: readonly string[] = ['m1', 'm2', 'm3', 'm4', 'm5'];
 /** those whose look is finished too. Over every other one stands "Rough version. Not finished." */
 export const FINISHED: readonly string[] = ['m1'];
 /** as the story calls them. index.html has them once more: it shows the name before any script is there */
@@ -14,6 +14,8 @@ export const TITLES: Readonly<Record<string, string>> = { m1: 'One Hand', m2: 'T
 /** the places of the open city: each comes with the mission that is played there (Mission.free), or is a file of its own (src/zone/places). `HOME`: where he enters it the first time */
 const places = import.meta.glob<{ free: Free }>('../../src/zone/places/*.ts');
 export const HOME = 'stair-street', PLACES: Readonly<Record<string, { mission: string; get?: () => Promise<{ free: Free }> }>> = { [HOME]: { mission: 'm3' }, ...Object.fromEntries(Object.entries(places).map(([path, get]) => [/([^/]+)\.ts$/.exec(path)![1], { mission: 'm3', get }])) };
+/** the missions that begin and end in the city, by the small files they bring */
+export const ZONES: Readonly<Record<string, ZoneOf>> = Object.fromEntries(Object.entries(import.meta.glob<{ zone: ZoneOf }>(['../../src/one/m*/zone.ts', '../../src/one/m*-zone.ts'], { eager: true })).map(([path, { zone }]) => [/\/(m\d+)(?:\/|-)zone\.ts$/.exec(path)![1], zone]));
 /** what a place is called before it is open: by its id, `night-market` is Night Market */
 const CALLED: Readonly<Record<string, string>> = { [HOME]: 'Stair street' };
 export const placeName = (id: string): string => CALLED[id] ?? id.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');

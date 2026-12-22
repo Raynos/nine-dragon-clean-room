@@ -102,6 +102,8 @@ export interface Free {
   /** once, before he sees it */ opens?(game: Game): Promise<void>; /** whose sounds and music it has (src/one/sound.ts), if not those of the mission it comes with. Then that mission's street lines are not said there either */ sounds?: { mission: string; place: string };
   /** beaten there: where he gets up, if not at `mark` */ rise?(at: Vec): Mark; /** where he stands when he has travelled to that spot of it (Base.goes) */ spot?(name: string): Mark | null;
 }
+/** Where a mission begins and ends in the open city. It stands in a file of its own beside the mission, `zone.ts` or `mN-zone.ts`, so that the street knows its door without loading it (missions.ts, ZONES) */
+export interface ZoneOf { /** a named spot of that place, and the word on the button */ begins: { place: string; at: string; word: string }; /** where he stands when it is over: no end screen then */ ends?: { place: string; spot: string } }
 /** One mission. Its file is src/one/mN-play.ts or src/one/mN/index.ts and exports it as `mission`; the page finds it there, `?m=N` */
 export interface Mission {
   id: string; beats: readonly Listed[]; starts: Readonly<Record<string, Beat>>;
