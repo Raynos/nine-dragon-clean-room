@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T11:30:47.074366+00:00",
+  "updated": "2026-12-22T11:33:32.478704+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -18534,10 +18534,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/merchant-tools",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/mulberry-consignment-west-market-tied-parcels",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/merchant-tools"
+      ]
     },
     {
       "id": "merchant-tools.storage-bins",
@@ -30896,6 +30899,28 @@
     }
   ],
   "packs": [
+    {
+      "name": "Mulberry Consignment | West Market Tied Parcels",
+      "desc": "Separate weathered kraft, slate and rose packages with shaped folds, raised cross-wrap ties, and distinctive printed receiving marks. Three verified tiers and exact same-camera archive-source comparison. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/mulberry-consignment-west-market-tied-parcels",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/mulberry-consignment-west-market-tied-parcels-1.webp",
+      "morePreviews": [
+        "previews/mulberry-consignment-west-market-tied-parcels-2.webp",
+        "previews/mulberry-consignment-west-market-tied-parcels-3.webp",
+        "previews/mulberry-consignment-west-market-tied-parcels-4.webp",
+        "previews/mulberry-consignment-west-market-tied-parcels-5.webp",
+        "previews/mulberry-consignment-west-market-tied-parcels-6.webp",
+        "previews/mulberry-consignment-west-market-tied-parcels-7.webp",
+        "previews/mulberry-consignment-west-market-tied-parcels-8.webp",
+        "previews/mulberry-consignment-west-market-tied-parcels-9.webp"
+      ]
+    },
     {
       "name": "Cloud Terrace • Moon at Ease 13 curved stone bench",
       "desc": "Exact legacy fit on the original three-pedestal curved stone bench. Individually closed rounded limestone seat, continuous closed back and cap, fitted mosaic and cast medallions. The genuine free space under the seat and original ground contacts are retained. Three verified runtime detail tiers and matched native original-versus-replacement WebGL proofs. Stage visuals are evidence only, no gameplay integration.",
