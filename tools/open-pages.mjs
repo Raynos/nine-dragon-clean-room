@@ -10,6 +10,7 @@
 //   ... --fingers          opens each as a phone, on its side and upright, and asks of every button whether a
 //                          finger at its middle reaches it, and of the thumb's buttons and stick whether
 //                          the thumb layer hears them. Then it presses the first button and asks again
+//   ... --size 1280x720    opens each on a screen of that size. Narrower than 600, it is a phone with fingers
 //   ... --list 16          opens nothing: prints the pages it would open as JSON, in 16 groups at most, so
 //                          that each can go to a machine of its own
 //
@@ -29,11 +30,12 @@ const rest = (ms) => new Promise((done) => setTimeout(done, ms));
 const words = process.argv.slice(2), at = words.indexOf('--unless-online');
 const live = at < 0 ? null : words.splice(at, 2)[1].replace(/\/?$/, '/');
 const hand = words.indexOf('--fingers'), fingers = hand >= 0 && Boolean(words.splice(hand, 1));
+const sized = words.indexOf('--size'), size = sized < 0 ? null : words.splice(sized, 2)[1].split('x').map(Number);
 const cut = words.indexOf('--list'), groups = cut < 0 ? 0 : Number(words.splice(cut, 2)[1]);
 const [where, ...only] = words;
 if (!where) { console.error('usage: node tools/open-pages.mjs <folder or address> [page ...]'); process.exit(2); }
 const online = /^https?:/.test(where);
-const pages = only.length ? only.map((page) => page.replace(/^\.?\/?$/, '')) : online ? [''] : readdirSync(where, { recursive: true })
+const pages = only.length ? only.map((page) => page.replace(/^\.?\/?$/, '').replace(/^([^?#]*)\/$/, '$1')) : online ? [''] : readdirSync(where, { recursive: true })
   .filter((file) => /(^|[\\/])index\.html$/.test(file)).map((file) => relative('.', join(file, '..')).replaceAll('\\', '/')).sort();
 
 function serve(folder) {
@@ -185,6 +187,7 @@ async function open({ send, listeners }, address) {
   try {
     for (const domain of ['Page', 'Runtime', 'Network']) await tab(`${domain}.enable`);
     if (fingers) { await turn(tab, SHAPES[0]); await tab('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 }); }
+    if (size) { await tab('Emulation.setDeviceMetricsOverride', { width: size[0], height: size[1], deviceScaleFactor: 1, mobile: size[0] < 600 }); await tab('Emulation.setTouchEmulationEnabled', { enabled: size[0] < 600, maxTouchPoints: 5 }); }
     await tab('Page.navigate', { url: address });
     while (!wrong.length && Date.now() - started < PATIENCE) {
       await rest(500);
@@ -233,7 +236,7 @@ let broken = 0;
 await Promise.all(Array.from({ length: fingers ? 1 : TABS }, async () => {
   for (let page = queue.shift(); page !== undefined; page = queue.shift()) {
     if (await isOnline(page)) { console.log(`online ${page || '(front page)'}, the same`); continue; }
-    const { wrong, seen, asked, seconds } = await open(browser, `${base}${page && `${page}/`}`);
+    const { wrong, seen, asked, seconds } = await open(browser, `${base}${!page || /[?#]/.test(page) ? page : `${page}/`}`);
     if (wrong.length) broken++;
     console.log(`${wrong.length ? 'BROKEN' : 'opens '} ${page || '(front page)'}, ${seconds.toFixed(1)} s, ${seen} colours${fingers ? `, ${asked} times asked` : ''}`);
     for (const line of new Set(wrong.slice(0, fingers ? 40 : 6))) console.log(`    ${String(line).slice(0, 400).replaceAll('\n', '\n    ')}`);

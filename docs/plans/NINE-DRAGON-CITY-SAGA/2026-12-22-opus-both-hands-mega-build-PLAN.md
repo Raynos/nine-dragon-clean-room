@@ -584,10 +584,11 @@ row, and a small letter is one sitting of it: `B8c` is the third sitting of row 
   it needs, a report when the game crashes, one step back to the old game, and the size of
   the whole site.
 - **B22** One short page on the site, changed within an hour of every look: what works,
-  one link to open, what is next, what went wrong. Under 150 plain words. The owner writes
-  "pause" in `project/OWNER.md` from a browser and no new row starts. "Stop" ends each
-  helper at its next commit with nothing half done. `ship` takes in the owner's edit first
-  and never forces a push.
+  one link to open, what is next, what went wrong. Under 150 plain words for these four. Two
+  lists of links, "Try it" and "Yes or no" (at most four), don't count, but none of their
+  lines is over 15 words (the lead's word, 22 December 2026). The owner writes "pause" in
+  `project/OWNER.md` from a browser and no new row starts. "Stop" ends each helper at its next
+  commit with nothing half done. `ship` takes in the owner's edit first and never forces a push.
 
 ## The city
 
