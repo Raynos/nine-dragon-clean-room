@@ -31,7 +31,7 @@ async function open(): Promise<void> {
   const eye2 = new THREE.PerspectiveCamera(17, 16 / 9, 0.1, 300); eye2.position.set(-4.5, 1.75, -4.2); eye2.lookAt(-2.4, 1.24, -5.4); const role = CAST.girl, siuLing = create(role.params, role.seed, 'npc', { outfit: role.outfit }), stands = idleState(); Object.assign(stands.pos, { x: -2.4, z: -5.4 }); stands.facing = Math.atan2(-2.1, 1.2); stands.lookAt = eye2.position; if (has('people')) { scene.add(siuLing.group); stage.each.push((dt) => siuLing.update(dt, stands)); }
 
   let speakers: Speakers | null = null, frames = 0;
-  if (has('screens')) stage.each.push((dt) => { channel.tick(renderer); screens.tick(dt); burn(screens, ground.beams, channel.light, ground.first, (l, r, g, b) => light.near.tint(l, r, g, b)); if (speakers && frames++ % 6 === 0) speakers.follow(camera); });
+  if (has('screens')) stage.each.push((dt) => { screens.cutting = !live && !wanted && !!show.film; channel.tick(renderer); screens.tick(dt); burn(screens, ground.beams, channel.light, ground.first, (l, r, g, b) => light.near.tint(l, r, g, b)); if (speakers && frames++ % 6 === 0) speakers.follow(camera); });
 
   const turn = (id: string, circuit: number, on: boolean): void => { screens.turn(id, on); power.now[circuit] = on ? 1 : 0; light.again(); stage.out(!on); };
   button(buttons, 'Sound on', () => { if (speakers) return; const ctx = new AudioContext(); speakers = new Speakers(ctx, SCREENS, (i) => screens.level(i)); show.hear(ctx, speakers.in); return 'Sound is on'; });

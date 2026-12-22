@@ -42,7 +42,7 @@ async function open(): Promise<void> {
     // and then to bed: the first windows two seconds after they have said it, the last ones ten later
     beds.night.value = it.answer && seen ? Math.max(0, Math.min(0.86, (t - it.answer.line.at - 2) / 12)) : 0;
     stage.out(beds.night.value > 0);
-    channel.tick(renderer); screens.tick(dt); burn(screens, ground.beams, channel.light, ground.first, (l, r, g, b) => light.near.tint(l, r, g, b)); if (speakers && frames++ % 6 === 0) speakers.follow(camera);
+    screens.cutting = on === player; channel.tick(renderer); screens.tick(dt); burn(screens, ground.beams, channel.light, ground.first, (l, r, g, b) => light.near.tint(l, r, g, b)); if (speakers && frames++ % 6 === 0) speakers.follow(camera);
   });
   button(buttons, 'Sound on', () => { if (ctx) return; ctx = new AudioContext(); speakers = new Speakers(ctx, SCREENS, (i) => screens.level(i)); player.hear(ctx, speakers.in); street = new Street(ctx); void street.load(); t = 0; answered = false; return 'Sound is on'; });
   button(buttons, 'From the start', () => { t = 0; answered = false; stop = held = false; });

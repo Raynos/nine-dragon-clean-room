@@ -5,6 +5,8 @@
 //   scene.add(screens.mesh);   screens.turn('corner', false);   screens.tick(dt)
 //
 // Cost: 1 draw for all of a place's screens, and once more in a mirror. A flat one has 2 triangles, an old set 96.
+// About 0.4 ms for thirty of them, channel and mirror too: 5.0 ms with them and 4.6 without, the quickest of two rounds at
+// 1600 x 900 on an M5 Pro, taken in the timing queue. An estimate: one round without them was slower.
 import * as THREE from 'three/webgpu';
 import { uniformArray } from 'three/tsl';
 import { Fn, abs, atan, attribute, cameraPosition, clamp, dot, float, floor, fract, fwidth, length, max, min, mix, normalWorldGeometry, normalize, positionWorld, sin, smoothstep, step, texture, uniform, uv, vec2, vec3 } from '../look/tsl';
@@ -26,6 +28,8 @@ export interface Screen {
   wide: number; tall: number;
   /** each 0 to 1. `roll`: the picture slips upward, as on a set nobody mends */
   age?: number; dirt?: number; crack?: number; roll?: number;
+  /** always the whole picture, never another cut: the street's great wall, and glass that is hard enough to read */
+  whole?: boolean;
   /** what its glass does to the colours, and how bright it is beside others of its kind */
   tint?: V3; bright?: number;
   /** the street whose power it hangs on, for its light in the grids. A screen has a battery: the street may go dark and it stays on */
@@ -58,9 +62,26 @@ export const leanOf = (lean = 0): THREE.Quaternion => new THREE.Quaternion().set
 export function cropOf(wide: number, tall: number): [number, number] { const r = wide / tall / (WIDE / HIGH); return r < 1 ? [r, 1] : [1, 1 / r]; }
 /** Where a face's eyes and mouth are in the show's pictures: left, foot, right, top. Whoever paints him elsewhere widens this */
 export const FACE = [0.33, 0.44, 0.57, 0.81] as const;
-/** The part of a screen on which nothing may be dead, from its left foot, 0 to 1: a wall of lamps is mended by the whole cabinet */
-export function mended(s: Pick<Screen, 'kind' | 'wide' | 'tall'>): [number, number, number, number] {
-  const c = cropOf(s.wide, s.tall), at = (v: number, i: number): number => (v - 0.5) / c[i]! + 0.5, [a, b, d, e] = [at(FACE[0], 0), at(FACE[1], 1), at(FACE[2], 0), at(FACE[3], 1)];
+/** What a screen shows of the picture: the middle of its view, across and up, and how much of the whole it takes in */
+export type Cut = readonly [x: number, y: number, much: number];
+export const WHOLE: Cut = [0.5, 0.5, 1], CUTS: readonly Cut[] = [[0.46, 0.64, 0.52], [0.57, 0.66, 0.66]]; // he fills the glass; he sits to one side
+const over = (s: Shaped, k: Cut): [number, number, number, number] => { const c = cropOf(s.wide, s.tall); return FACE.map((v, i) => (v - k[i % 2]!) / (c[i % 2]! * k[2]) + 0.5) as [number, number, number, number]; };
+type Shaped = Pick<Screen, 'kind' | 'wide' | 'tall' | 'whole'>;
+/** the other cuts a screen may show: those that leave his eyes and mouth on it */
+export const cutsOf = (s: Shaped): Cut[] => (s.whole ? [] : CUTS.filter((k) => over(s, k).every((v) => v > 0 && v < 1)));
+/** Who shows another cut at this moment, and which: one of each kind, an old set, a flat panel and a wall of lamps, each for a
+ *  while, and never all changing at once. The voice stays in step, for it is the same picture. */
+export function cutsAt(list: readonly Shaped[], t: number): Map<number, Cut> {
+  const out = new Map<number, Cut>();
+  KINDS.forEach((kind, k) => {
+    const may = list.flatMap((s, i) => (s.kind === kind && cutsOf(s).length ? [i] : [])); if (may.length < 2) return; // (one alone would never show the whole)
+    const turn = Math.floor(t / 7.5 + k / 3), i = may[(turn * 2 + Math.floor(turn / may.length) + k) % may.length]!, own = cutsOf(list[i]!); out.set(i, own[(turn + k) % own.length]!);
+  });
+  return out;
+}
+/** The part of a screen on which nothing may be dead, whatever cut it shows, from its left foot, 0 to 1: a wall of lamps is mended by the whole cabinet */
+export function mended(s: Shaped): [number, number, number, number] {
+  const all = [WHOLE, ...cutsOf(s)].map((k) => over(s, k)), [a, b, d, e] = [0, 1, 2, 3].map((i) => (i < 2 ? Math.min : Math.max)(...all.map((q) => q[i]!))) as [number, number, number, number];
   if (s.kind !== 'lamps') return [a, b, d, e];
   const n = [s.wide / CABINET, s.tall / CABINET] as const; return [Math.floor(a * n[0]) / n[0], Math.floor(b * n[1]) / n[1], Math.ceil(d * n[0]) / n[0], Math.ceil(e * n[1]) / n[1]];
 }
@@ -85,8 +106,10 @@ function glassMesh(list: readonly Screen[]): THREE.BufferGeometry {
 
 export class Screens {
   readonly mesh: THREE.Mesh; readonly time = uniform(0);
-  /** how far on each one is, 0 to 1, and when the picture last slipped */
-  private readonly state = Array.from({ length: MOST }, () => new THREE.Vector4(1, 0, 0, 0)); private readonly to: number[];
+  /** true while he is on: then a few of the screens show another cut now and then */
+  cutting = false;
+  /** how far on each one is, 0 to 1, and its cut */
+  private readonly state = Array.from({ length: MOST }, () => new THREE.Vector4(1, ...WHOLE)); private readonly to: number[];
   private readonly byId = new Map<string, number>();
   constructor(picture: THREE.Texture, readonly list: readonly Screen[], glass: Glass) {
     if (list.length > MOST) throw new Error(`${list.length} screens in one place: ${MOST} is the most`);
@@ -98,7 +121,7 @@ export class Screens {
   isOn(id: string): boolean { return this.to[this.at(id)] > 0; }
   /** how far on it is, 0 to 1: its lamps burn by this */
   level(i: number): number { return this.state[i].x; }
-  tick(dt: number): void { this.time.value = ((this.time.value as number) + dt) % 3600; this.to.forEach((to, i) => { const s = this.state[i]; s.x += Math.max(-dt / SWITCH, Math.min(dt / SWITCH, to - s.x)); }); }
+  tick(dt: number): void { this.time.value = ((this.time.value as number) + dt) % 3600; const cuts = this.cutting ? cutsAt(this.list, this.time.value as number) : null; this.to.forEach((to, i) => { const s = this.state[i], k = cuts?.get(i) ?? WHOLE; s.y = k[0]; s.z = k[1]; s.w = k[2]; s.x += Math.max(-dt / SWITCH, Math.min(dt / SWITCH, to - s.x)); }); }
   dispose(): void { this.mesh.geometry.dispose(); (this.mesh.material as THREE.Material).dispose(); }
 
   private material(picture: THREE.Texture, glass: Glass): THREE.Material {
@@ -106,8 +129,8 @@ export class Screens {
     const m = new THREE.MeshBasicNodeMaterial(); m.name = 'Screens';
     const s: N = uv(), it: N = attribute('aScreen', 'vec4'), g: N = attribute('aGlass', 'vec4'), dye: N = attribute('aTint', 'vec4'), crop: N = attribute('aCrop', 'vec2'), t: N = this.time;
     const index: N = floor(it.x.add(0.5)), wide: N = it.yz, kind: N = floor(it.w.add(0.5)), lamps: N = step(kind, 0.5), old: N = step(0.5, kind).mul(step(kind, 1.5)), { age, dirt, crack, roll } = { age: g.x, dirt: g.y, crack: g.z, roll: g.w };
-    const on: N = (uniformArray(this.state) as N).element(index.toInt()).x, die = (q: N, k: number): N => fract(sin(dot(q, vec2(127.1, 311.7)).add(index.mul(7.13)).add(k)).mul(43758.5453));
-    const flat: N = s.sub(0.5).mul(crop).add(0.5), sound: N = attribute('aMended', 'vec4'), face: N = step(sound.x, s.x).mul(step(s.x, sound.z)).mul(step(sound.y, s.y)).mul(step(s.y, sound.w));
+    const now: N = (uniformArray(this.state) as N).element(index.toInt()), on: N = now.x, view = (at: N): N => at.sub(0.5).mul(crop).mul(now.w).add(now.yz), die = (q: N, k: number): N => fract(sin(dot(q, vec2(127.1, 311.7)).add(index.mul(7.13)).add(k)).mul(43758.5453));
+    const flat: N = view(s), sound: N = attribute('aMended', 'vec4'), face: N = step(sound.x, s.x).mul(step(s.x, sound.z)).mul(step(sound.y, s.y)).mul(step(s.y, sound.w));
 
     // an old set: it closes to a line when it goes off, its picture slips and shivers, and lines tear
     const closing: N = old.mul(float(1).sub(on)), shut: N = float(1).sub(smoothstep(0, 0.6, closing)).mul(0.985).add(0.015), narrow: N = float(1).sub(smoothstep(0.6, 1, closing).mul(0.96));
@@ -118,7 +141,7 @@ export class Screens {
     // a wall of lamps: near by, one sees each lamp; farther off they run together
     const count: N = wide.div(PITCH), foot: N = max(fwidth(s.x).mul(count.x), fwidth(s.y).mul(count.y)), near: N = smoothstep(0.42, 0.16, foot).mul(lamps), cell: N = floor(s.mul(count)).add(0.5).div(count), dot2: N = fract(s.mul(count)).sub(0.5), bead: N = smoothstep(0.44, 0.24, length(dot2)).mul(3.1);
 
-    const place: N = mix(mix(s, cell, near), vec2(mid.x.div(narrow).add(0.5).add(tear), rolled), old).add(shard), pic: N = place.sub(0.5).mul(crop).add(0.5);
+    const place: N = mix(mix(s, cell, near), vec2(mid.x.div(narrow).add(0.5).add(tear), rolled), old).add(shard), pic: N = view(place);
     const read = (at: N, blur = 0): N => blur ? grad(picture, at, flat.mul(blur)).rgb : grad(picture, at, flat).rgb;
     let c: N = read(pic);
     // old sets glow round what is bright and keep a ghost beside it

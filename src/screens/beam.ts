@@ -9,6 +9,8 @@
 //
 // Cost: the draws of the people in the light once more, into 768 x 432 (3.5 MB with its smaller sizes), and nothing while
 // nobody is in it. The cloth and the shaft are 1 draw each.
+// The whole test scenes take 4.7 ms a frame (cloth, 47 draws) and 4.0 ms (painted sky, 55): the quickest of two rounds at
+// 1600 x 900 on an M5 Pro, in the timing queue. What the beam alone takes of that was not measured.
 import * as THREE from 'three/webgpu';
 import { interleavedGradientNoise, mx_noise_float as noise, positionLocal as local3, uniform } from 'three/tsl';
 import { Fn, abs, cameraPosition, clamp, dot, exp, float, floor, fract, length, max, min, mix, normalize, positionWorld, screenCoordinate, sin, smoothstep, step, texture, uv, vec2, vec3, vec4 } from '../look/tsl';

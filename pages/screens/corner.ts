@@ -22,14 +22,14 @@ export const CIRCUIT = { street: 1, far: 2, wall: 10, cracked: 11, small: 12, ov
 const STACK: [x: number, y: number, wide: number, age: number][] = [[-1.55, 0.36, 0.62, 0.7], [-0.62, 0.42, 0.78, 0.4], [0.42, 0.38, 0.66, 0.9], [1.4, 0.42, 0.76, 0.55], [-1.45, 1.06, 0.66, 0.35], [-0.5, 1.12, 0.56, 1], [0.38, 1.06, 0.68, 0.6], [1.35, 1.12, 0.58, 0.25], [-1.0, 1.7, 0.6, 0.8], [0.0, 1.72, 0.7, 0.5], [1.0, 1.68, 0.56, 0.95]];
 
 export const SCREENS: Screen[] = [
-  { id: 'wall', kind: 'lamps', at: [-13.6, 9.3, -28.2], turn: 4, lean: 3, wide: 12, tall: 6.75, age: 0.42, dirt: 0.2, circuit: CIRCUIT.wall },
-  { id: 'cracked', kind: 'set', at: [3.75, 2.75, -5.2], turn: -48, lean: 12, wide: 1.15, tall: 0.86, age: 0.85, dirt: 0.8, crack: 1, roll: 1, tint: [0.9, 1.05, 0.95], bright: 1.2, circuit: CIRCUIT.cracked },
+  { id: 'wall', kind: 'lamps', whole: true, at: [-13.6, 9.3, -28.2], turn: 4, lean: 3, wide: 12, tall: 6.75, age: 0.42, dirt: 0.2, circuit: CIRCUIT.wall },
+  { id: 'cracked', kind: 'set', whole: true, at: [3.75, 2.75, -5.2], turn: -48, lean: 12, wide: 1.15, tall: 0.86, age: 0.85, dirt: 0.8, crack: 1, roll: 1, tint: [0.9, 1.05, 0.95], bright: 1.2, circuit: CIRCUIT.cracked },
   { id: 'counter', kind: 'set', at: [-4.55, 2.15, -5.0], turn: 58, lean: 9, wide: 0.52, tall: 0.39, age: 0.5, dirt: 0.5, tint: [1.08, 1, 0.86], bright: 1.15, circuit: CIRCUIT.small },
   ...STACK.map(([x, y, wide, age], i): Screen => ({ id: `mender-${i}`, kind: 'set', at: [-4.28, y + 0.12, -7.2 - x], turn: 90, wide: wide * 0.72, tall: wide * 0.54, age, dirt: 0.25 + (i % 3) * 0.2, roll: i === 5 ? 0.6 : 0, tint: ([[1, 1, 1], [1.1, 0.98, 0.85], [0.88, 1, 1.12], [1, 0.9, 0.95], [0.92, 1.08, 0.94]] as V3[])[i % 5], circuit: CIRCUIT.small })),
-  { id: 'over', kind: 'lamps', at: [3.5, 6.1, -17], turn: -8, wide: 1.9, tall: 3.1, age: 0.75, dirt: 0.4, tint: [1.05, 1, 0.92], circuit: CIRCUIT.over },
-  { id: 'tea', kind: 'panel', at: [4.55, 2.55, -11.5], turn: -62, lean: 8, wide: 1.35, tall: 0.76, age: 0.1, dirt: 0.2, circuit: CIRCUIT.street },
+  { id: 'over', kind: 'lamps', at: [2.85, 6.7, -17], turn: -8, wide: 1.9, tall: 3.1, age: 0.75, dirt: 0.4, tint: [1.05, 1, 0.92], circuit: CIRCUIT.over },
+  { id: 'tea', kind: 'panel', at: [4.4, 2.32, -11.5], turn: -62, lean: 8, wide: 1.35, tall: 0.76, age: 0.1, dirt: 0.2, circuit: CIRCUIT.street },
   { id: 'square', kind: 'lamps', at: [LEFT + 1.4, 6.8, -19], turn: 90, wide: 3.6, tall: 2.1, age: 0.95, dirt: 0.7, tint: [0.95, 1, 1.1], circuit: CIRCUIT.over },
-  { id: 'corner', kind: 'panel', at: [-4.4, 3.35, -9.0], turn: 24, lean: 10, wide: 1.7, tall: 0.96, age: 0.3, dirt: 0.45, tint: [1, 0.96, 0.9], circuit: CIRCUIT.street },
+  { id: 'corner', kind: 'panel', at: [-4.6, 2.93, -9.3], turn: 24, lean: 10, wide: 1.5, tall: 0.84, age: 0.3, dirt: 0.45, tint: [1, 0.96, 0.9], circuit: CIRCUIT.street },
   { id: 'barber', kind: 'set', at: [4.62, 2.5, -20.5], turn: -58, lean: 8, wide: 0.6, tall: 0.45, age: 0.6, dirt: 0.5, circuit: CIRCUIT.street },
   { id: 'gate', kind: 'panel', at: [-4.5, 3.0, -33.5], turn: 60, lean: 8, wide: 1.5, tall: 0.85, age: 0.2, dirt: 0.3, circuit: CIRCUIT.street },
   { id: 'home-1', kind: 'set', at: [4.2, 5.9, -9.1], turn: -70, wide: 0.55, tall: 0.41, age: 0.7, dirt: 0.3, circuit: CIRCUIT.street },
