@@ -12,7 +12,8 @@ permissions:
   actions: read
 
 concurrency:
-  group: test-pages
+  # (a publish that was replaced before it began ends as cancelled, and must not push a good one out of this line)
+  group: test-pages-${{ github.event.workflow_run.conclusion }}
   # Let each round finish. The newest publish waits, those between are left out.
   cancel-in-progress: false
 
