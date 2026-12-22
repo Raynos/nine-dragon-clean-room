@@ -1,6 +1,6 @@
 # Nine Dragon: the open zone
 
-> **State:** open, 2026-12-22, 17:30. This is the plan being built. It replaces the
+> **State:** open, 2026-12-22, 18:20. This is the plan being built. It replaces the
 > [Both Hands mega build](2026-12-22-opus-both-hands-mega-build-PLAN.md), which stays as
 > the reference for its rows, budgets and numbers. Where the two differ, this one counts.
 
@@ -15,33 +15,31 @@ public game's own address. Nothing else counts as delivered.
 
 | Part                       | State                                           |
 |----------------------------|-------------------------------------------------|
-| Free places                | Live: the stair street with residents and the   |
-|                            | Night Market, joined by a door both ways        |
+| Free places                | Live: the stair street, the Night Market and    |
+|                            | Dragon Gate Square, joined by doors both ways   |
 | Way in from the title      | Live. "Continue" goes back to where he stood    |
-| Newcomer's test            | First run dull after 118 s, 25% idle. Second,   |
-|                            | part only: not dull in 302 s, 5% idle, but 5    |
-|                            | defeats. A clean ten minutes is in the line     |
-| The city as one world      | Opens on the public page, not linked. 75% of    |
-|                            | its homes reached on foot. Hook points: 93 by   |
-|                            | rule, 15 by hand; first swings done by keys     |
-| Districts open             | 0 of 24. Dragon Gate Square, Red Door and West  |
-|                            | Market open first, together; Kitchen Line next. |
-|                            | Station Road and Hum Street are dressed too     |
-| Main quest                 | Missions 1 to 5 live; two of four parts of 6    |
-|                            | are played through by keys                      |
-| Missions begun in a street | 3, 4 and 5 begin and end in the stair street; 2 |
-|                            | is built and not played yet                     |
-| Side stories               | 1 of 30 live: Seven Doors, its end not yet      |
-|                            | replayed                                        |
-| Shops and food             | Live: smith, noodle house, noodle counter, tea  |
-|                            | cart, trader                                    |
-| Activities                 | Live: dice and the roof race, whose finish      |
-|                            | nobody has reached by keys yet                  |
-| Bosses of the open city    | Luk stands in his yard in West Market, not open |
-| Finds and viewpoints       | Live in both places                             |
+| Newcomer's test            | Clean 585 s: never dull, 0% idle, 3 defeats,    |
+|                            | level 3 not reached. A gentler start is live    |
+|                            | since, not tested again yet                     |
+| The city as one world      | Its first part, the square, is open. 75% of its |
+|                            | homes reached on foot. Next join 20:00 today.   |
+|                            | Market to square takes 21 s, goal under 6       |
+| Districts open             | 1 of 24: Dragon Gate Square, not yet played by  |
+|                            | anyone but its builders. Then Red Door, West    |
+|                            | Market, Station Road, Kitchen Line              |
+| Main quest                 | Missions 1 to 6 live. 6 was finished by a bot   |
+|                            | frame by frame, not yet played in real time     |
+| Missions begun in a street | 3, 4, 5 and 6 begin in the stair street; 2 is   |
+|                            | being played whole by the checker               |
+| Side stories               | 1 of 30 live: Seven Doors                       |
+| Shops and food             | Live: two smiths, tailor, noodles, tea, trader  |
+| Activities                 | Live: the roof race. Bead table on main. Dice   |
+|                            | are not public yet                              |
+| Bosses of the open city    | Luk beaten once by a bot with real keys, 68 s,  |
+|                            | in West Market, not open                        |
+| Finds and viewpoints       | Live in the stair street and the Night Market   |
 | Screen                     | Live: bars, maps, loot, levels, log, shop, what |
-|                            | to do against a blow. Map of the whole city     |
-|                            | begun                                           |
+|                            | to do against a blow. City map begun            |
 
 ## What the player gets
 
@@ -158,7 +156,7 @@ State is Open, Built, Waits or Done. Built means it is there but not yet proven 
 | O1   | Free street with camps, elite, contracts    | –         | Built  |
 | O2   | "Enter the city" from the title             | O1        | Done   |
 | O3   | Parts found by folder, so all can build     | O1        | Built  |
-| O4   | The real city as ground in the game         | O3        | Open   |
+| O4   | The real city as ground in the game         | O3        | Built  |
 | O5   | Streets, camps and people load as he goes   | O4        | Open   |
 | O6   | Travel stops and a map with every place     | O4        | Open   |
 | O7   | Mobs: 98 camps, 55 patrols, elites, 14 rares| O3        | Open   |
@@ -180,7 +178,7 @@ Boss names are the locked story's. Art names in the
 
 | Row  | District and boss                   | Levels | Needs     | State  |
 |------|-------------------------------------|--------|-----------|--------|
-| D1   | Dragon Gate Square, home, no boss   | 1–3    | O4        | Open   |
+| D1   | Dragon Gate Square, home, no boss   | 1–3    | O4        | Built  |
 | D2   | West Market (Luk)                   | 1–3    | O4        | Open   |
 | D3   | Kitchen Line (Rail King)            | 1–3    | O4        | Open   |
 | D4   | Red Door (Kang)                     | 1–3    | O1        | Open   |
@@ -220,8 +218,8 @@ the player standing in the street. "Live" in the state means playable today, sti
 | M2   | The Rent                  | The east wall      | O4, D3    | Built  |
 | M3   | The Door                  | The stair street   | O2, D4    | Built  |
 | M4   | The Show                  | The theatre table  | O4, D4    | Built  |
-| M5   | Nine O'Clock              | The theatre table  | M4        | Open   |
-| M6   | One More Cut              | Red Door's steps   | M5        | Open   |
+| M5   | Nine O'Clock              | The theatre table  | M4        | Built  |
+| M6   | One More Cut              | Red Door's steps   | M5        | Built  |
 | M7   | Six Hundred and Eleven    | The heap           | M6        | Waits  |
 | M8   | The Burying               | Temple Street      | M7, D9    | Waits  |
 | M9   | Goodnight                 | The burial stair   | M8, D10   | Waits  |
