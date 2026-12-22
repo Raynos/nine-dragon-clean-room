@@ -39,9 +39,9 @@ can fall on it or take its hold away.
 | Foundry south                       | 0    | 3,850 | 82%     |
 | Sparrow Town south                  | 0    | 3,368 | 95%     |
 | Sparrow Town east                   | 0    | 5,175 | 99%     |
-| Red Door block, both neighbours     | 0    | 2,757 | 81%     |
+| Red Door block, both neighbours     | 0    | 2,758 | 81%     |
 | Coffin Row                          | 0    | 2,183 | 82%     |
-| Hum Street, switch hall             | 0    | 2,161 | 86%     |
+| Hum Street, switch hall             | 0    | 2,151 | 86%     |
 | The Lid, Black Streets, shut gates  | 0    | 1,952 | 88%     |
 | Red Door walls, terrace: not open   | 0    | 1,127 | 93%     |
 | Riverside, flood doors, south edge  | 0    | 899   | < 60%   |
@@ -88,8 +88,13 @@ The block meets it with its open doors and its stair: 5 of 5 at 81% (a lintel on
 floor 11 of the low house). The wall of streets beside it does not yet: nothing
 falls, but its hardest place is at 93%. So the wall and its terrace stay shut.
 Its storeys over 9 m high have a back wall of 50 cm now, for there the homes took
-the push along the street. What is left: a corbel that by chance stands on the
-deck next door (93%), and two steel props (89 and 87%).
+the push along the street. That 93% is what is left at the end. In the first
+round, while all still stands, it is much weaker: two props shear off (524 and
+315%), two corbels punch the deck next door (105%), and eight more props bend (87
+to 150%). The load then finds another way. Most of it has one cause: props and
+corbels also touch what stands beside them, and there touching is holding. They
+need air on that side. Anything within 2 cm counts as touching. The block itself
+has nothing over 85% in the first round.
 
 What falls, and why:
 
@@ -194,6 +199,11 @@ cast to two walls each. Under the free edge of the wide one lies a beam, 80 cm
 wide and 44 cm deep, on every floor but the one below the shelter. The first
 drawing held one landing at one wall only, and fell when the tester's session
 cut it finer. Headroom is 2.10 m under the beam and 2.08 m at the lowest place.
+
+**The hatch on floor 4** (M6) is a corner left out of the landing by the well, 1.44
+by 1.47 m, for a platform on a rope. It has a low frame on one side and a shut
+trapdoor below. The strip of landing before it lies on a beam 1.60 m wide. With
+the usual 0.80 m it bent at 90%; now nothing there is over 85%.
 
 **The shelter on floor 6** (M6) is a small room of concrete beside the stair,
 2.05 by 1.5 m and 2.04 m high, with a door 1.0 m wide. The landing before it is
