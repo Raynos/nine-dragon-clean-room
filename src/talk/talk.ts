@@ -4,7 +4,11 @@
 //   a tap       the next line, on the press
 //   a hold      skips to the end, or to the next choice that changes the story
 //   mashing     never picks a reply: see `may`
-import { holds, isChoice, isLine, type Choice, type Chosen, type Line, type Reply, type Step, type TalkData } from './data';
+import { holds, type Known } from '../zone/when.ts';
+import { isChoice, isLine, questOf, type Choice, type Chosen, type Line, type Reply, type Step, type TalkData } from './data.ts';
+
+/** a story in which nothing has happened yet */
+export const NOTHING: Known = { done: () => false, on: () => false, past: () => false, chose: () => null, late: () => false, level: () => 1, flag: () => false };
 
 /** Presses are deaf this long (s) after the box opens. Players arrive mid-swing. */
 export const DEAF = 0.25;
@@ -52,7 +56,15 @@ export class Talk {
   private holding: { reply: number; at: number } | null = null;
   private ticked: number;
 
-  constructor(readonly data: TalkData, private readonly before: Readonly<Chosen>, now: number, private readonly tell: Tell = {}) {
+  readonly data: TalkData;
+  private readonly known: Known;
+  private readonly tell: Tell;
+
+  constructor(data: TalkData, before: Known, now: number, tell: Tell = {}) {
+    this.data = data;
+    this.tell = tell;
+    // (what he has just chosen counts at once, before the quest has written it down)
+    this.known = Object.create(before, { chose: { value: (quest: string, choice: string) => (quest === questOf(data.id) ? this.chosen[choice] : undefined) ?? before.chose(quest, choice) } }) as Known;
     this.todo = [...data.steps];
     this.opened = this.ticked = now;
     this.next();
@@ -132,7 +144,7 @@ export class Talk {
 
   private next(): void {
     for (let step = this.todo.shift(); step; step = this.todo.shift()) {
-      if (!holds(step.if, { ...this.before, ...this.chosen })) continue;
+      if (!holds(step.if, this.known)) continue;
       if (isLine(step)) {
         const said: Said = { talk: this.data.id, who: step.who, text: step.text, voice: `${this.data.id}.${step.id}` };
         this.said.push(said);

@@ -1,11 +1,11 @@
 {
-  "id": "m10-the-pump",
+  "id": "m10/the-pump",
   "kind": "turn",
   "from": "missions/m06-m10.md, M10, 10.4. The pump goes by",
   "steps": [
     { "note": "Points down, two metres apart, while the pump goes by on its rollers." },
-    { "id": "kept", "who": "zhen", "text": "You left my flowers there. Thank you.", "if": { "m08.flowers": "kept" } },
-    { "id": "thrown", "who": "zhen", "text": "You threw my flowers away. I would have too.", "if": { "m08.flowers": "thrown" } },
+    { "id": "kept", "who": "zhen", "text": "You left my flowers there. Thank you.", "if": { "chose": ["m8", "flowers", "kept"] } },
+    { "id": "thrown", "who": "zhen", "text": "You threw my flowers away. I would have too.", "if": { "chose": ["m8", "flowers", "thrown"] } },
     { "id": "why", "who": "tao", "text": "Why did you do it, Zhen?" },
     { "id": "seven", "who": "zhen", "text": "Seven engines left by winter. Four of them drive the air." },
     { "id": "three", "who": "zhen", "text": "Three for homes. That's half of us." },

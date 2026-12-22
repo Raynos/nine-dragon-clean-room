@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import bucket from '../../story/talks/m01-bucket.json';
-import pump from '../../story/talks/m10-the-pump.json';
-import wheel from '../../story/talks/m19-the-last-wheel.json';
+import bucket from '../../story/talks/m1/bucket.json';
+import pump from '../../story/talks/m10/the-pump.json';
+import wheel from '../../story/talks/m19/the-last-wheel.json';
 import type { Chosen, TalkData } from '../../src/talk/data';
 import { KEEP, Log } from '../../src/talk/log';
-import { DEAF, QUIET, QUIET_HERE, SKIP, Talk, type Spot } from '../../src/talk/talk';
+import { DEAF, NOTHING, QUIET, QUIET_HERE, SKIP, Talk, type Spot } from '../../src/talk/talk';
 
 interface End { skipped: boolean; chosen: Chosen; next: string }
 /** a talk with a clock that moves by hand */
-function had(data: unknown, before: Chosen = {}) {
-  const ends: End[] = [], talk = new Talk(data as TalkData, before, 0, { over: (e) => ends.push(e) });
+function had(data: unknown, flowers: string | null = null) {
+  const ends: End[] = [], talk = new Talk(data as TalkData, { ...NOTHING, chose: (quest, choice) => (quest === 'm8' && choice === 'flowers' ? flowers : null) }, 0, { over: (e) => ends.push(e) });
   let now = 0;
   const wait = (s: number, step = 1 / 60): void => { for (let t = 0; t < s; t += step) { now += step; talk.tick(now); } };
   const tap = (spot?: Spot, held = 0.05): void => { talk.press(now, spot); wait(held); talk.release(); };
@@ -37,8 +37,8 @@ describe('a talk, tapped through', () => {
     expect(h.talk.line?.id).toBe('fit');
   });
   it('says only the lines that fit what he chose before', () => {
-    expect(had(pump, { 'm08.flowers': 'kept' }).talk.line?.id).toBe('kept');
-    expect(had(pump, { 'm08.flowers': 'thrown' }).talk.line?.id).toBe('thrown');
+    expect(had(pump, 'kept').talk.line?.id).toBe('kept');
+    expect(had(pump, 'thrown').talk.line?.id).toBe('thrown');
     expect(had(pump).talk.line?.id).toBe('why');
   });
 });
@@ -102,7 +102,7 @@ describe('a reply that changes the story', () => {
     expect(h.talk.choice).not.toBeNull();
     h.talk.pick(1, h.now()); h.wait(1.55);
     expect(h.talk.line?.id).toBe('much');
-    expect(h.talk.chosen).toEqual({ fong: 'can' });
+    expect(h.talk.chosen).toEqual({ 'mrs-fong': 'can' });
   });
 });
 
@@ -112,7 +112,7 @@ describe('skipping', () => {
     h.wait(1); h.talk.press(h.now()); h.wait(SKIP + 0.02);
     expect(h.ends).toEqual([{ skipped: true, chosen: {}, next: 'Get up to the roof.' }]);
     // nothing is lost: all of it is in the log
-    expect(h.talk.said.map((s) => s.voice)).toEqual(['m01-bucket.evening', 'm01-bucket.fit', 'm01-bucket.other']);
+    expect(h.talk.said.map((s) => s.voice)).toEqual(['m1/bucket.evening', 'm1/bucket.fit', 'm1/bucket.other']);
   });
   it('is never done by a stutter', () => {
     const h = had(wheel);
@@ -129,13 +129,13 @@ describe('skipping', () => {
     expect(light.ends[0]).toMatchObject({ skipped: true, chosen: {} });
     const heavy = had(wheel);
     heavy.talk.skip();
-    expect(heavy.talk.choice?.choice).toBe('fong');
+    expect(heavy.talk.choice?.choice).toBe('mrs-fong');
     expect(heavy.talk.canSkip).toBe(false);
     heavy.talk.skip();
     expect(heavy.ends).toEqual([]);
     // and goes on skipping after it
     heavy.wait(1); heavy.talk.pick(1, heavy.now()); heavy.wait(1.6);
-    expect(heavy.ends).toEqual([{ skipped: true, chosen: { fong: 'can' }, next: 'Turn the last wheel.' }]);
+    expect(heavy.ends).toEqual([{ skipped: true, chosen: { 'mrs-fong': 'can' }, next: 'Turn the last wheel.' }]);
   });
 });
 

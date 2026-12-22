@@ -1,12 +1,12 @@
 {
-  "id": "m19-the-last-wheel",
-  "kind": "boss",
+  "id": "m19/the-last-wheel",
+  "kind": "main",
   "from": "missions/m16-m20.md, M19, D. The last wheel",
   "steps": [
     { "id": "supper", "who": "fong", "text": "I gave you work. I gave you supper." },
     { "id": "fish", "who": "tao", "text": "I finished the fish." },
     {
-      "choice": "fong",
+      "choice": "mrs-fong",
       "changes": 1.5,
       "replies": [
         { "id": "kill", "text": "Kill her.", "deed": true, "then": [{ "note": "One cut. The camera stays on the paper tag. Nobody says a word." }] },

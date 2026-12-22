@@ -3,15 +3,16 @@
 import { PEOPLE, portrait } from './book';
 import type { Chosen, TalkData } from './data';
 import { Log } from './log';
-import { Talk, type Said, type Spot } from './talk';
+import { NOTHING, Talk, type Said, type Spot } from './talk';
+import type { Known } from '../zone/when';
 import type { Voices } from './voice';
 import './talk.css';
 
 export interface Over { skipped: boolean; chosen: Chosen; next: string }
 export interface BoxOptions {
   log: Log; voices?: Voices | null;
-  /** what he chose in earlier talks */
-  chosen?: Readonly<Chosen>;
+  /** his story so far (zone/when.ts) */
+  known?: Known;
   over(end: Over): void;
 }
 const NEXT = new Set(['KeyE', 'Space', 'Enter', 'NumpadEnter']);
@@ -52,7 +53,7 @@ export class TalkBox {
     this.root.append(low, top);
     for (const b of [this.skipButton, this.logButton]) b.type = 'button';
     home.append(this.root);
-    this.talk = new Talk(data, o.chosen ?? {}, seconds(), {
+    this.talk = new Talk(data, o.known ?? NOTHING, seconds(), {
       line: (said, after) => this.show(said, after),
       replies: () => this.offer(),
       over: (end) => this.close(end),

@@ -1,5 +1,5 @@
 {
-  "id": "m01-bucket",
+  "id": "m1/bucket",
   "kind": "main",
   "from": "missions/m01-m05.md, M1, 1. The bucket",
   "steps": [

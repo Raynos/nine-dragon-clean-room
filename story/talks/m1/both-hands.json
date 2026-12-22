@@ -1,5 +1,5 @@
 {
-  "id": "m01-both-hands",
+  "id": "m1/both-hands",
   "kind": "boss",
   "from": "missions/m01-m05.md, M1, after C2",
   "steps": [
