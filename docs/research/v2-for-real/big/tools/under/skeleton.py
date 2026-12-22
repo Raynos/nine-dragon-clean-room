@@ -6,7 +6,7 @@ from bridges import *
 begin('skeleton'); W,S,E=B['W'],B['S'],B['E']
 sn=lambda i,n,ph=0: math.sin(2*math.pi*(i+.5)/n+ph)
 # ==== 1. five hollow towers: middle, levels, rim =======================================================================
-LAN=hollow_new('lantern',[-186,-150,-130,-110,-90,-72,-54,-39],lambda i:-36.4,32,8.,5.6,tw=3.4,first=1,low=6,bare=(24,),baseways=(),windows=(2,3,5,9,10,13,14,18,19,21,26,27,29),hue=(1.,.42,.10),signs={4:(-110,),12:(-120,-60),19:(-150,),27:(-140,-70)},core=32.3)
+LAN=hollow_new('lantern',[-186,-150,-130,-110,-90,-72,-54,-39],lambda i:-36.4,32,8.,5.6,tw=3.4,first=1,low=6,bare=(24,),baseways=(),windows=(2,3,5,9,10,13,14,18,19,21,26,27,29),hue=(1.,.42,.10),signs={4:(-110,),12:(-120,-60),19:(-150,),27:(-140,-70)},core=32.3,onfloor={1:'lantern.vault.rim'})
 GAU=hollow_new('gauge',[-186]+[82-23*q for q in range(11,-1,-1)],lambda i:106.+23*i/24,24,6.,4.8,tw=2.8,helix=23.,first=1,bare=(17,),baseways=(1,13),portal=2.6,windows=(2,3,7,9,13,14,18,20,21),hue=(1.,.12,.55),signs={8:(-150,-70),4:(-130,20),13:(-150,),20:(-140,-60)},fin=(1.8,1.1),tie=(1.4,2.2),belts=(-178.,),freeledge=True)
 WEL=hollow_new('well',[-186,-168,-150,-130,-108,-86],lambda i:-62.,24,6.,4.8,tw=2.8,first=1,bare=(6,),baseways=(2,3,14,15),fill=.92,windows=(0,4,5,9,11,16,18,22),hue=(.06,.92,.78),signs={21:(-140,),19:(-150,-100),10:(-140,),1:(-120,)})
 DRU=hollow_new('drum',[-186,-147,-124,-100,-80,-54,-28],lambda i:-5.5,32,11.2,6.4,tw=3.4,first=1,bare=(8,),baseways=(10,11,26),fill=.92,windows=(2,3,9,12,13,14,18,20,23,27,29),hue=(1.,.86,.55),signs={19:(-140,-70),24:(-130,),5:(-150,),14:(-60,)},fin=(2.4,2.0),tie=(2.0,4.0),belts=(-166.5,))
@@ -45,7 +45,7 @@ for a,k,y,c in ((8,'E',-147,1),(330,'E',-100,0),(352,'E',-54,1),(172,'S',-124,0)
 high_bridges(GAU)      # bridges.py
 # ==== 5. the Prow: ten tiers of arches from the valley floor to the start =============================================
 PL=[-186,-168,-150,-130,-110,-90,-72,-54,-39,-24,0]; PX,PZ=(-29.,31.),(84.,144.)
-STRESS=3600.; FLOORT=1.; TOPLOAD=lambda i,nx:35. if i in (0,nx-1) else 8.      # kPa on a column; floor thickness; what the square's houses weigh on the top floor
+STRESS=3600.; FLOORT=1.; TIE=1.2; TOPLOAD=lambda i,nx:35. if i in (0,nx-1) else 8.      # kPa on a column; floor thickness; how much wider the beams are that tie one wall to the next; what the square's houses weigh on the top floor
 def box_of_arches(name,x0,x1,z0,z1,lv,bay,dist,hole=(),brace=()):
     """an arcaded hall: rows of piers under vaults, floor by floor"""
     nx=round((x1-x0)/bay); nz=round((z1-z0)/bay); bx,bz=(x1-x0)/nx,(z1-z0)/nz; g=name; N=len(lv)-1
@@ -71,7 +71,7 @@ def box_of_arches(name,x0,x1,z0,z1,lv,bay,dist,hole=(),brace=()):
         G_=0.
         for j in range(N-1,-1,-1): L_=WL[w][1]-WL[w][0]; f=sum(FN[j,i,k] for (i,k),v in node.items() if v==w); t=max(1.2,(f+G_)/L_/STRESS); G_+=t*L_*(lv[j+1]-lv[j])*24.5; WT[w,j]=round(max(1.2,(f+G_)/L_/STRESS),2)
     for j in range(N):
-        y0,y1=lv[j],lv[j+1]; th=1. if j==N-1 else FLOORT; bw=2.4 if j==N-1 else 1.8; rk=lambda x,z,y1=y1:float(ground(x,z))>=y1-3.
+        y0,y1=lv[j],lv[j+1]; th=1. if j==N-1 else FLOORT; bw=3.0 if j==N-1 else 1.8; rk=lambda x,z,y1=y1:float(ground(x,z))>=y1-3.
         for i in range(nx+1):
             for k in range(nz+1):
                 if mid(i,k) or (i,k) in node: continue
@@ -83,26 +83,31 @@ def box_of_arches(name,x0,x1,z0,z1,lv,bay,dist,hole=(),brace=()):
             for q,(o,s_) in enumerate(((a,1),(b,-1))):      # up to the face of the other wall
                 v=node[(o,l) if ax=='x' else (l,o)]
                 if v!=w: u0,u1=(u0+WT[v,j]/2,u1) if s_>0 else (u0,u1-WT[v,j]/2)
+                for v in brace:                          # and the first ends flush with the far side of the second, so that no floor is pinched on its end
+                    if v!=w and v[0]!=ax and v[3]==o and l in (v[1],v[2]) and node[(o,l) if ax=='x' else (l,o)]==w: u0,u1=(o*d-WT[v,j]/2,u1) if s_>0 else (u0,o*d+WT[v,j]/2)
             if not j: below=add('foundation',f'{name}.pad.core{n_}',(at((u0+u1)/2)[0],y0-1.5,at((u0+u1)/2)[1]),(u1-u0,3.,t+.8),yw,on='rock',col=CONC,g=name,dist=dist)
             else: below=f'{name}.{j-1}.core{n_}'
             cuts=[u0]+[v for q in range(a,b) for v in ((q+.5)*d-dw/2,(q+.5)*d+dw/2)]+[u1]; J_=[add('wall',f'{nm}.jamb{q//2}',(at((c0+c1)/2)[0],y0+dh/2,at((c0+c1)/2)[1]),(c1-c0,dh,t),yw,on=[below],col=STONE,g=g,dist=dist) for q,(c0,c1) in enumerate(zip(cuts,cuts[1:])) if q%2==0]
+            for c0,c1 in list(zip(cuts,cuts[1:]))[1::2]:      # the strong frame round each doorway. Its bars (12 of 32 mm across the top) lie inside the wall, which stays one casting: as a beam of its own it draws the load to itself and shears (tried: 154% in concrete, 98% in steel). What shows is a red frame with a gold edge, 15 cm proud
+                m=at((c0+c1)/2); dress((m[0],y0+dh+.6,m[1]),(c1-c0+1.2,1.2,t+.3),yw,0,(.46,.05,.035),dist=2); dress((m[0],y0+dh+.06,m[1]),(c1-c0,.1,t+.4),yw,13,(.95,.62,.18),em=1.2,dist=2)
+                for u in (c0-.3,c1+.3): p=at(u); dress((p[0],y0+dh/2,p[1]),(.6,dh,t+.3),yw,0,(.46,.05,.035),dist=2)
             add('wall',nm,(at((u0+u1)/2)[0],(y0+dh+top)/2,at((u0+u1)/2)[1]),(u1-u0,top-y0-dh,t),yw,on=J_,col=STONE,g=g,dist=dist)
         C=lambda i,k:f'{name}.{j}.core{brace.index(node[i,k])}' if (i,k) in node else f'{name}.{j}.{i}.{k}'; on=lambda *c:[q if q in IX else 'rock' for q in c]
         for i in range(nx):
             for k in range(nz+1):
                 x,z=x0+(i+.5)*bx,z0+k*bz
-                if not mid(i,k) and not mid(i+1,k) and ('x',i,k) not in bays: add('beam',f'{name}.{j}.bx{i}.{k}',(x,y1-th-.9,z),(bx,1.8,bw),0,on=on(C(i,k),C(i+1,k)),col=STONE,g=g,dist=dist)
+                if not mid(i,k) and not mid(i+1,k) and ('x',i,k) not in bays: add('beam',f'{name}.{j}.bx{i}.{k}',(x,y1-th-.9,z),(bx,1.8,bw+TIE*(bool(brace) and j<N-1 and i in (nx//2-1,nx//2) and 0<k<nz)),0,on=on(C(i,k),C(i+1,k)),clear=[f'{name}.{j}.floor{a}.{b}' for a in (i-1,i+1) for b in (k-1,k)],col=STONE,g=g,dist=dist)
                 if k in (0,nz) and float(ground(x,z))<y1-4: dress((x,y1-1.-bx*.27,z),(bx,bx*.54,1.5),0,0,STONE,t=1,p=(bx/2-1.,0,bx*.46),dist=dist)
         for k in range(nz):
             for i in range(nx+1):
                 x,z=x0+i*bx,z0+(k+.5)*bz
-                if not mid(i,k) and not mid(i,k+1) and ('z',i,k) not in bays: add('beam',f'{name}.{j}.bz{i}.{k}',(x,y1-th-.9,z),(bz,1.8,bw),90,on=on(C(i,k),C(i,k+1)),col=STONE,g=g,dist=dist)
+                if not mid(i,k) and not mid(i,k+1) and ('z',i,k) not in bays: add('beam',f'{name}.{j}.bz{i}.{k}',(x,y1-th-.9,z),(bz,1.8,bw+TIE*(bool(brace) and j<N-1 and k in (nz//2-1,nz//2) and 0<i<nx)),90,on=on(C(i,k),C(i,k+1)),clear=[f'{name}.{j}.floor{a}.{b}' for a in (i-1,i) for b in (k-1,k+1)],col=STONE,g=g,dist=dist)
                 if i in (0,nx) and float(ground(x,z))<y1-4: dress((x,y1-1.-bz*.27,z),(bz,bz*.54,1.5),90,0,STONE,t=1,p=(bz/2-1.,0,bz*.46),dist=dist)
         for i in range(nx):
             for k in range(nz):
                 if (i,k) in hole or not out(j,(i,k),(i+1,k),(i,k+1),(i+1,k+1)): continue
                 x,z=x0+(i+.5)*bx,z0+(k+.5)*bz; ex=[1.2*(i==nx-1)-1.2*(i==0),1.2*(k==nz-1)-1.2*(k==0)]; c0_,c1_,d0_,d1_=[WT[bays[b],j]/2 if b in bays and j<N-1 else 0. for b in (('z',i,k),('z',i+1,k),('x',i,k),('x',i,k+1))]      # a wall runs through the floor; the floor is cast to its side
-                add('slab',f'{name}.{j}.floor{i}.{k}',(x+(ex[0]+c0_-c1_)/2,y1-th/2,z+(ex[1]+d0_-d1_)/2),(bx+abs(ex[0])-c0_-c1_,th,bz+abs(ex[1])-d0_-d1_),0,on=sorted(set(on(C(i,k),C(i+1,k),C(i,k+1),C(i+1,k+1)))),mat=2,col=PAVE,g=g,dist=dist,walk=True,clear=[f'{name}.{j+1}.{a}.{b}' for a in (i,i+1) for b in (k,k+1)])      # cast to the sides of the column that passes through it. The column above stands on the column below, never on the floor
+                add('slab',f'{name}.{j}.floor{i}.{k}',(x+(ex[0]+c0_-c1_)/2,y1-th/2,z+(ex[1]+d0_-d1_)/2),(bx+abs(ex[0])-c0_-c1_,th,bz+abs(ex[1])-d0_-d1_),0,on=sorted(set(on(C(i,k),C(i+1,k),C(i,k+1),C(i+1,k+1)))),mat=2,col=PAVE,g=g,dist=dist,walk=True,clear=[f'{name}.{j+1}.{a}.{b}' for a in (i,i+1) for b in (k,k+1)]+[f'{name}.{j}.{a}.{b}' for a in (i,i+1) for b in (k,k+1) if brace and (a==nx//2 or b==nz//2)])      # cast to the sides of the column that passes through it. The column above stands on the column below, never on the floor. Round the columns halfway between two walls there is a gap: the floor lies on the beams there, and the push from wall to wall does not go through the column
 
         hx=[i for i,_ in hole]; hzz=[k for _,k in hole]; a0,a1,c0,c1=x0+min(hx)*bx,x0+(max(hx)+1)*bx,z0+min(hzz)*bz,z0+(max(hzz)+1)*bz
         for (cx,cz,l,yw) in (((a0+a1)/2,c0,a1-a0,0),((a0+a1)/2,c1,a1-a0,0),(a0,(c0+c1)/2,c1-c0,90),(a1,(c0+c1)/2,c1-c0,90)): dress((cx,y1+.55,cz),(l,1.1,.1),yw,3,(.1,.1,.1),t=3,p=(1.9,0),dist=dist)
@@ -178,7 +183,7 @@ def zero_street(k,s0,s1,off,w=8.,step=8.):
     for i in range(n):
         a,c=s0+(s1-s0)*i/n,s0+(s1-s0)*(i+1)/n; pa,pc=(b.at(s,edge(k,s,2)+off(s)+w/2) for s in (a,c)); L=math.dist(pa,pc); m=((pa[0]+pc[0])/2,(pa[1]+pc[1])/2)
         if max(abs(m[0]),abs(m[1]))>249: continue
-        yw=math.degrees(math.atan2(-(pc[1]-pa[1]),pc[0]-pa[0])); add('slab',f'zero.{k}{i}',(m[0],-.35,m[1]),(L+1.2,.9,w),yw,on='rock',mat=2,col=PAVE,g=f'zero.{k}{i}',walk=True); keep(f'0 m street {k}{i}',min(pa[0],pc[0])-w/2,max(pa[0],pc[0])+w/2,-.3,5.,min(pa[1],pc[1])-w/2,max(pa[1],pc[1])+w/2)
+        yw=math.degrees(math.atan2(-(pc[1]-pa[1]),pc[0]-pa[0])); add('slab',f'zero.{k}{i}',(m[0],-.35,m[1]),(L+1.2,.9,w),yw,on='rock',mat=2,col=PAVE,g=f'zero.{k}{i}',walk=True,clear=[f'zero.{k}{i-1}',f'zero.{k}{i+1}']); keep(f'0 m street {k}{i}',min(pa[0],pc[0])-w/2,max(pa[0],pc[0])+w/2,-.3,5.,min(pa[1],pc[1])-w/2,max(pa[1],pc[1])+w/2)
         if i%2: lamp(m[0],4.2,m[1],i=3.4)
 offs=lambda k:(lambda s:1.+11.*math.exp(-((B[k].at(s,0)[1]-AZ)/26.)**4)+11.*math.exp(-((B[k].at(s,0)[1]+150.)/24.)**4))      # it steps back behind the feet of the Long Arch and of the high bridges
 sw0,sw1=at_z('W',-214),at_z('W',250); zero_street('W',sw0,sw1,offs('W')); se0,se1=at_z('E',250),at_z('E',-214); zero_street('E',se0,se1,offs('E'))
@@ -228,10 +233,20 @@ reserve('W',(at_z('W',-42)+at_z('W',-122))/2,abs(at_z('W',-42)-at_z('W',-122))/2
 # ==== 11. under the valley floor: what is kept for the First Station and the buried river ==============================
 HALL=dict(long=(-70.,-36.,-246.,-203.,-175.,-45.),round=(TX,TZ,30.,-246.,-198.),shaft=(TX,TZ,14.,-198.,-150.))            # x, y, z edges; middle, radius, y edges; the same
 VOID+=[(-70,-36,-246,-203,-175,-45,.95,.70,.30),(TX-30,TX+30,-246,-198,TZ-30,TZ+30,.95,.70,.30),(TX-14,TX+14,-198,-152,TZ-14,TZ+14,.5,.35,.2)]
-for i in range(16): a=2*math.pi*(i+.5)/16; add('column',f'lantern.still{i}',(TX+19*math.cos(a),-200.,TZ+19*math.sin(a)),(3.2,92.,3.2),math.degrees(-a),on='rock',col=STONE,g='lantern',dist=6)
+for i in range(16):                                      # the columns stand in two lengths, with the lowest ring floor lying between them
+    a=2*math.pi*(i+.5)/16
+    for id_,y0,y1,on_ in ((f'lantern.still{i}.low',-246.,-199.5,'rock'),(f'lantern.still{i}',-198.,-154.,[f'lantern.brace{i}'])): add('column',id_,(TX+19*math.cos(a),(y0+y1)/2,TZ+19*math.sin(a)),(3.2,y1-y0,3.2),math.degrees(-a),on=on_,col=STONE,g='lantern',dist=6)
 def flat_ring(name,r0,r1,y0,y1,n,on,d):
     for i in range(n): a=2*math.pi*(i+.5)/n; L=2*r1*math.tan(math.pi/n)*1.002; add('slab',f'{name}{i}',(TX+math.cos(a)*(r0+r1)/2,(y0+y1)/2,TZ+math.sin(a)*(r0+r1)/2),(L,y1-y0,r1-r0),90-math.degrees(a),on=on(i),mat=2,col=PAVE,g='lantern',dist=d)
-flat_ring('lantern.brace',14.,33.2,-200,-198,16,lambda i:[f'lantern.still{i}','rock'],6); flat_ring('lantern.vault.in',14.,21.,-154,-150,16,lambda i:[f'lantern.still{i}'],5); flat_ring('lantern.vault.out',21.,50-3.4-8.+.1,-154,-150,32,lambda i:[f'lantern.still{i//2}',f'lantern.0.{i}.fin'],5)
+flat_ring('lantern.brace',14.,33.2,-199.5,-198,16,lambda i:[f'lantern.still{i}.low',f'lantern.sill{i}'],6)
+for q in P[-16:]: q['g']='lantern.brace'                 # it lies on the columns and on a ledge cut in the rock, cast to neither: the columns sink 2 cm and the rock does not
+flat_ring('lantern.sill',32.1,35.5,-202.5,-199.5,16,lambda i:['rock'],6)
+for q in P[-16:]: q['g']='lantern.sill'
+flat_ring('lantern.vault.in',14.,21.,-154,-150,16,lambda i:[f'lantern.still{i}'],5); flat_ring('lantern.vault.out',21.,32.9,-154,-150,32,lambda i:[f'lantern.still{i//2}',f'lantern.vault.rim{i}'],5)
+flat_ring('lantern.vault.rim',32.9,50-3.4-8.+.1,-155.5,-152.1,32,lambda i:[f'lantern.vault.corbel{i}',f'lantern.vault.corbel{(i+1)%32}'],5)      # the lowest ring street lies on this rim and has no brackets. The rim lies on a corbel on every inside wall
+for i in range(32):
+    a=2*math.pi*i/32
+    for q,(r0,y0,y1) in enumerate(((34.4,-161.,-155.5),(36.4,-168.,-161.))): r1=38.85; add('beam',f'lantern.vault.corbel{i}'+('.low' if q else ''),(TX+math.cos(a)*(r0+r1)/2,(y0+y1)/2,TZ+math.sin(a)*(r0+r1)/2),(1.45,y1-y0,r1-r0),90-math.degrees(a),on=[f'lantern.0.{i}.fin'],col=CONC,g='lantern',dist=6)
 for q in range(-4,5): h=math.sqrt(14.4**2-(q*3.1)**2); [dress((TX+(q*3.1 if v else 0),-150.5,TZ+(0 if v else q*3.1)),(2*h,1.,.35),90 if v else 0,3,(.09,.08,.07),dist=6) for v in (0,1)]
 dress((TX,-150.9,TZ),(20,.1,20),0,7,(.012,.02,.022),dist=6); WALK.append((TX,-150,TZ,30,30,0,5,'lantern.market')); keep('the Lantern: open middle',TX-14,TX+14,-246,250,TZ-14,TZ+14)
 cap('the station hall is under here: six storeys at most',-70,-36,-175,-45,FLOOR+19)
@@ -239,7 +254,7 @@ for T_,a0,a1 in ((GAU,128,238),(LAN,170,275)):           # on the side by the st
     rb=T_['Ro']-T_['tw']; n=T_['n']
     for i in range(n):
         a=360*(i+.5)/n
-        if a0<a<a1: t=math.radians(a); r0,r1=rb-T_['hd'],T_['Ro']+2.2; rm=(r0+r1)/2; add('foundation',f"{T_['name']}.deep{i}",(T_['x']+rm*math.cos(t),-216.2,T_['z']+rm*math.sin(t)),(2*r1*math.tan(math.pi/n),59.6,r1-r0),90-a,on='rock',col=CONC,g=f"{T_['name']}.deep",dist=6)
+        if a0<a<a1: t=math.radians(a); r0,r1=rb-T_['hd'],T_['Ro']+2.2; rm=(r0+r1)/2; add('foundation',f"{T_['name']}.deep{i}",(T_['x']+rm*math.cos(t),-219.,T_['z']+rm*math.sin(t)),(2*r1*math.tan(math.pi/n),54.,r1-r0),90-a,on='rock',col=CONC,g=f"{T_['name']}.deep",dist=6)
 GATE=(-101.,-186.,24.); keep('the gate and its stair',-108,-94,-240,-176,12,70)                                       # the great steel gate at the lip, and the stair behind it down to the buried river
 STEP=[(-94-STAIRW/2-.0,FLOOR-(z-16)*54/58.,z) for z in range(16,75,2)]
 def strip(pts,w,name,y,mat=7,col=(.012,.02,.024)):
@@ -262,6 +277,7 @@ def finish():
         if T_ is GAU:                                    # below 0 the Gauge goes dark with Riverside
             for q in P[n0[0]:]: q['dist']=10 if q['c'][1]<0 else 23
             DR[n0[1]:]=[(*d[:8],(10 if d[1][1]<0 else 23),d[9]) for d in DR[n0[1]:]]; LAMP[n0[2]:]=[(*l[:6],(10 if l[1]<0 else 23),l[7]) for l in LAMP[n0[2]:]]; WALK[n0[3]:]=[(*w[:6],(10 if w[1]<0 else 23),w[7]) for w in WALK[n0[3]:]]
+    if os.environ.get('STAIRS')!='0': import stairs; stairs.build(globals())      # the stairs a person can walk, drawn by the stairs helper (stairs.py)
     for i in range(32):                                  # a stepped bracket on every inside wall carries the rim out to the edge of the open middle, where the New Tower's inner posts stand
         for q,(r_,y0_,y1_) in enumerate(((28.4,-22.,-16.5),(26.2,-16.5,-11.),(24.05,-11.,-5.5))): c,s,yw=DRU['ring'](r_,DRU['rc']+.3,y0_,y1_,i,2.8,True); add('wall',f'drum.crown{i}.{q}',c,s,yw,on=[f'drum.6.{i}.fin'],col=CONC,g='drum',dist=16)
     for i in range(32): c,s,yw=DRU['ring'](24.,46.2,-5.5,0.,i); add('slab',f'drum.deck{i}',c,s,yw,on=[f'drum.6.{i}',f'drum.6.{i}.fin',f'drum.6.{(i+1)%32}.fin'],mat=2,col=PAVE,g='drum',dist=16,walk=True)      # a ring of concrete 5.5 m deep: the New Tower stands on it

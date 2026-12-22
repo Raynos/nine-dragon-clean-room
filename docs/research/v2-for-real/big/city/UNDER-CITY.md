@@ -21,35 +21,42 @@ notes still hold. **Its positions do not**: read those from `skeleton.py`. It
 has eleven districts and the skeleton has thirteen, so Coffin Row and Sparrow
 Town have no sheet yet, and the other sheets need their new places.
 
-### Counts in the repaired tester, 22 December
+### Counts in the repaired tester, 22 December, with the mended wind
 
-**These replace every other count on this page.** All other counts came from
-older testers and are void. Used here: the repaired tester, the test bridge of
-commit d3e9cf12, the one wind (`wind.py`, factor 1.00) and normal load. The
-full output is in `tools/under/results/load1.txt`.
+**These replace every other count on this page.** Used here: the repaired
+tester, the test bridge of commit 0004d3b4, the wind line mended in c1e6a32e
+(factor 1.00) and normal load, that is own weight, full crowd, full typhoon.
+Big blocks only, so this is a first proof and not the last. The parts were
+tested in a few runs while small things still changed. One run of everything
+from one committed state comes next and replaces this table.
 
 | Part                               | Fell  | Of    |
 |------------------------------------|-------|-------|
-| Hum Street                         | 7     | 2,520 |
-| Foundry west                       | 10    | 3,055 |
-| Foundry south                      | 417   | 3,841 |
-| Temple Street, Kitchen Line        | 1,481 | 3,631 |
-| Red Door walls                     | 294   | 959   |
-| Sparrow Town east                  | 6     | 4,526 |
-| Sparrow Town south                 | 404   | 2,784 |
-| Coffin Row                         | 0     | 2,140 |
-| Plank homes                        | 6     | 1,001 |
-| Thin towers                        | 4     | 1,012 |
-| The Lid, Black Streets             | 448   | 1,894 |
-| Bars at the drain                  | 9     | 65    |
-| Chimneys                           | 11    | 32    |
-| Well stairs, railway, tower        | 1,199 | 4,251 |
+| Hum Street, switch hall            | 0     | 2,123 |
+| Foundry south                      | 0     | 3,701 |
+| Red Door walls, terrace            | 0     | 953   |
+| Sparrow Town east                  | 0     | 4,301 |
+| Sparrow Town south                 | 0     | 2,723 |
+| Coffin Row                         | 0     | 2,074 |
+| Red Door block and its neighbours, | 0     | 418   |
+| closed boxes: **no proof**         |       |       |
+| Temple Street, Kitchen Line        | 11    | 3,584 |
+| Plank homes                        | 6     | 819   |
+| Thin towers                        | 10    | 967   |
+| Foundry west with the railway leg  | 167   | 2,892 |
 
-Nothing fell in the station nave, the humped bridges, the road on legs, the
-foundry gate, the Red Door block with its neighbours (storey shells, not real
-homes), the Drowned Market, the riverside, the pump pit, the freight yard and
-the medicine store. The nave's rock roof is **not** in that test. The Lid's
-count means little yet: 97 of its pieces have no sound rock under them.
+In the last line the railway leg's own beams fail first. They are being drawn
+anew by the one who owns the railway. The Lid, the Black Streets, the shut
+gates, the nave and all smaller parts have no count with the mended wind yet.
+
+**The Red Door block with real walls.** Six cross walls and a stair core down
+to the rock, floors that lie on the walls on a hinge: 0 of 436 fell, full wind.
+With both fronts: 0 of 832. With a door in every inner wall: not tested yet, so
+the model still uses closed boxes when nothing else is asked for (`REAL=1`
+turns the real walls on). The four walls of the core are sound concrete 35 to
+62 cm thick, also in the twelve thin storeys. The two neighbours have real
+walls too, but they still fell when last tested: 7 of 748 in the low one, 513
+of 530 in the tall one.
 
 Coffin Row fell to 881 on the way and is back at 0. Its struts ended at a rough
 corner of the face with no sound hill behind it. Every foot is now let in until

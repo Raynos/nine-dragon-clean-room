@@ -6,7 +6,7 @@ Here rays go through the pieces along x and along z, every half metre across and
 - The first thing a ray meets takes .65 q and the last .65 q: 1.3 q on the outline, as in the testers. With rock right behind it a thing takes .8 q on the face that shows, and nothing on the other.
 - Shelter is only counted over gaps up to 3 m, and inside the ring of a hollow tower. A neighbour further off shelters nothing.
 - Something thin, less than 1 m through, that hangs clear in front of a wall takes 1.3 q by itself: a rail, a screen, a sign. The wall behind gives it no relief, and what it takes is not counted in the building's total.
-- An open frame, row behind row, never takes more than a solid box of its size would, 12 m of height at a time. The outer rows keep their full pressure and the rows inside share what is left.
+- An open frame, row behind row, never takes more than a solid box of its size would, 12 m of height at a time, each building for itself (house() says which one a piece belongs to). The outer rows keep their full pressure and the rows inside share what is left.
 - A lattice bridge counts as solid. The testers take 35%. By hand its bars, deck and rail fill 3.1 m of 4.2, and the far side adds a fifth to that.
 apply(d,c) writes the shares into the pieces as "gust":[x,z]. The fast tester reads them. The old one does not, so put(c) puts them on its blocks."""
 import math, numpy as np
@@ -44,9 +44,11 @@ def hill(h,s,y,ax,way):
     r=np.zeros(len(h),bool)
     for g in (.3,1.,2.,3.): x,z=(s+way*g,h) if ax==0 else (h,s+way*g); r|=np.asarray(ground(x,z))>y
     return r
+MANY={'u','d','rise','zero','ridge','ridgeback','line','high','land','road','rail'}      # the first word of a name is the building, but behind these there are many buildings, and the second word says which
+def house(p): w=(p.get('group') or p['id']).split('.'); return '.'.join(w[:2 if w[0] in MANY else 1])
 def push(ps):
     """kN on each piece along x and along z, and the whole push"""
-    F=np.zeros((len(ps),2)); whole=[0.,0.]; names={}; root=np.array([names.setdefault((p.get('group') or p['id']).split('.')[0],len(names)) for p in ps])
+    F=np.zeros((len(ps),2)); whole=[0.,0.]; names={}; root=np.array([names.setdefault(house(p),len(names)) for p in ps])
     for ax in (0,1):
         c=rays(ps,ax)
         if not len(c): continue
