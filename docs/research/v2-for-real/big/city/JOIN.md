@@ -1530,12 +1530,9 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | | askew end takes 309% | |
 | land.low W.2 | 142% in small blocks (94% before the | bridges, halves |
 | | streets got shoes), 90% or less otherwise | |
-| rail.4, rail.6 | these spans tear off line.rimW.beam22 and | bridges, the |
-| and rail.5, on | rimE.beam22: 424 and 367%, 4 of 5 joints, | same run: must |
-| the main | with the cuts moved all of them (261 and | be mended |
-| tower's rim | 250%). They then hang from the leaning | |
-| | legs' heads, where 2 of 4 joints to rail.5 | |
-| | give (108 and 106%). Nothing falls | |
+| rail.4, rail.6 | mended, shoes on the rim: 0 of 11,089 fell | bridges, the |
+| on the main | fell at 3 m cuts, no joint gave (4 of 5 | same run |
+| tower's rim | before). Hinges on W3 and E3 at 92% | |
 | the great | with the anchors the rock must hold | bridges, 3dd0dba1, |
 | arch's east | together at 0.29 MPa (0.46 without; limit | a hand sum |
 | foot, at the | 0.5). If a crack already runs right | |

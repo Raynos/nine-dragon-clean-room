@@ -801,6 +801,12 @@ and cross E.1 stand right at the limit.
 - The landing block at the far end stays whole in big blocks. Cut in two, one half gave.
 - The track's hinge shoes end short of the span's middle line. They reached 0.2 m past it, and
   that strip took two to four times what it bears.
+- The track lies on shoes at the main tower's rim too (line.shoeW0, line.shoeE0). Flat on
+  line.rimW.beam22 and line.rimE.beam22 its spans tore off (424% and 367%). Held there, the
+  track gives W2, W3, E2 and E3 more of the wind along it, so their hinges are 2.05 m long.
+  The air check's run with these shoes: 0 of 11,089 fell at 3 m cuts, 0 of 11,291 with the
+  cuts moved, no joint gave, 92% at most at rail.1 on line.shoeW3.1.-1. Posts without hinges there
+  let the whole of W1 sway: tried and dropped.
 
 | One storm each, with the streets               | Fell, before | Fell, now   |
 |------------------------------------------------|-------------:|------------:|
