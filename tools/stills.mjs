@@ -135,33 +135,33 @@ async function browser(n = 0) {
 export const whose = (w) => { const path = w.steps.find(([what]) => what === 'shot')?.[1] ?? ''; return /scratchpad\/([^/]+)\//.exec(path)?.[1] ?? dirname(path); };
 /** does it go before all others? Its folder or a piece of its page's address stands in `first.json` beside the wishes: only on the lead's word */
 export const ahead = (w, names) => (names ?? []).some((name) => whose(w) === name || w.page.includes(name));
-/** has it waited five minutes? Then it goes before those of helpers served longer ago: whoever asked for many at once waited 14 */
-export const late = (w, now = Date.now()) => Number(now - w.at > 300_000);
-/** how many wishes must wait before browser n helps: the second from four, the third from fifteen, and the third only while the Mac has memory to spare */
-export const helps = (n, wait, free, held) => wait >= [1, 4, 15][n] && (n < 2 || (free >= 60 && held < 8));
+/** whoever has waited longest comes first; at every second opening of the first browser those the lead named stand before them */
+export const queue = (wishes, names, turn) => [...wishes].sort((a, b) => (turn ? ahead(b, names) - ahead(a, names) : 0) || a.at - b.at);
+/** how many wishes must wait before browser n helps: the second from four; the third from eight and the fourth from fifteen, both only while the Mac has memory to spare */
+export const helps = (n, wait, free, held) => wait >= [1, 4, 8, 15][n] && (n < 2 || (free >= 60 && held < 4 * n + 1));
+/** the folder the shared page server stands on, '' while none runs. A run begun from a copy of the repository has another folder than that, and once waited for its own until it died */
+const home = async () => { try { return await (await fetch(`http://localhost:${PORT}/__shared`, { signal: AbortSignal.timeout(20_000) })).text(); } catch { return ''; } };
 /** per cent of the memory free, by the Mac itself */
 const free = () => Number(spawnSync('/usr/sbin/sysctl', ['-n', 'kern.memorystatus_level'], { encoding: 'utf8' }).stdout) || 0;
 /** GB this run and its browser hold, as the line measured them in the last seconds (tools/ship/room.py); 0 when it did not */
-const holds = () => { const is = read(join(temp, 'nine-dragon-room/holds.txt')); return is && Date.now() / 1000 - is[0] < 30 ? is[1][String(process.pid)]?.[0] ?? 0 : 0; };
+const holds = () => { const is = read(join(temp, 'nine-dragon-room/holds.txt')); return is && Date.now() / 1000 - is[0] < 30 ? is[1][process.env.STILLS_SEAT ?? String(process.pid)]?.[0] ?? 0 : 0; };
 
 /** the run that has its place in the line: serves all wishes, also those that come while it is at it */
 async function take() {
   const other = read(taker); if (other?.in && other.pid !== process.pid && alive(other.pid)) return;   // (two at once would share one browser)
   write(taker, { pid: process.pid, in: true });
-  let last = Date.now(); const busy = new Set(), going = new Set(), served = new Map(); /* (a changed tool is taken over by the next run) */ const ends = Date.now() + 3 * 3600_000, own = statSync(import.meta.filename).mtimeMs; for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(s, () => process.exit(130));
-  const lane = async (n) => { const ab = await browser(n); let opened = 0, bare = true; try {
+  let last = Date.now(); const busy = new Set(), going = new Set(); const ends = Date.now() + 3 * 3600_000, own = statSync(import.meta.filename).mtimeMs, changed = () => { try { return statSync(import.meta.filename).mtimeMs !== own; } catch { return false; } }; for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(s, () => process.exit(130));
+  const lane = async (n) => { const ab = await browser(n); let opened = 0, bare = true, turn = 0; try {
     while (busy.size || Date.now() - last < IDLE * 1000) {
-      if (Date.now() > ends || statSync(import.meta.filename).mtimeMs !== own) break;
+      if (Date.now() > ends || changed()) break;
       if (readdirSync(temp).some((name) => /^nine-dragon-held-\d+\.json$/.test(name))) { last = Date.now(); await pause(1); continue; }   // (a quiet window is open: tools/quiet-window.mjs)
-      // (whoever was served longest ago comes first, so that ten wishes of one helper do not stand before the only one of another. The second browser helps when four or more wait)
-      // (those the lead named keep to the first browser: two long ones of theirs held up 47 others for two minutes)
-      const names = read(join(folder, 'first.json')), some = waiting().filter((w) => !busy.has(w.id) && !(n && ahead(w, names))).sort((a, b) => ahead(b, names) - ahead(a, names) || late(b) - late(a) || (served.get(whose(a)) ?? 0) - (served.get(whose(b)) ?? 0) || a.at - b.at); if (!some.length || !helps(n, some.length, n > 1 ? free() : 100, n > 1 ? holds() : 0)) {
+      const some = queue(waiting().filter((w) => !busy.has(w.id)), read(join(folder, 'first.json')), !n && turn % 2); if (!some.length || !helps(n, some.length, n > 1 ? free() : 100, n > 1 ? holds() : 0)) {
         // (nobody asks: the page goes, so that it draws nothing, and after every fifteen the browser too, which gives its memory back)
         if (!bare && Date.now() - last > 3000) { bare = true; if (opened >= 15) { opened = 0; await ab('close').catch(() => ''); } }
         await pause(.4); continue;
-      } bare = false; if (++opened > 25 || holds() > Math.min(10, 5 * Math.max(1, going.size + 1))) { opened = 1; await ab('close').catch(() => ''); }
-      if (some.some((w) => !/^https?:/.test(w.page))) await shared(PORT);
-      const round = rounds(some)[0], began = Date.now(); let shown = 0; going.add(n); for (const w of round.wishes) { busy.add(w.id); served.set(whose(w), Date.now()); } const said = Object.fromEntries(round.wishes.map((w) => [w.id, []])), all = (line) => { for (const w of round.wishes) said[w.id].push(line); }; let ok = true;
+      } bare = false; if (++opened > 25 || holds() > Math.min(15, 5 * (going.size + 1))) { opened = 1; await ab('close').catch(() => ''); }
+      if (some.some((w) => !/^https?:/.test(w.page)) && !(await home())) await shared(PORT);
+      const round = rounds(some)[0], began = Date.now(); let shown = 0; going.add(n); turn++; for (const w of round.wishes) busy.add(w.id); const said = Object.fromEntries(round.wishes.map((w) => [w.id, []])), all = (line) => { for (const w of round.wishes) said[w.id].push(line); }; let ok = true;
       try {
         const [w, h] = round.view.split('x'); await ab('set', 'viewport', w, h); await ab('errors', '--clear').catch(() => ''); await answered(round.url, 30); await ab('open', round.url);
         const mission = /\/one\/?\?/.test(round.url), from = Date.now();
@@ -189,7 +189,9 @@ async function take() {
       await ab('fresh');
     }
   } finally { await ab('close').catch(() => ''); } };
-  try { await Promise.all([lane(0), lane(1), lane(2)]); } finally { if (read(taker)?.pid === process.pid) rmSync(taker, { force: true }); }
+  try { await Promise.all([0, 1, 2, 3].map(lane)); } finally { if (read(taker)?.pid === process.pid) rmSync(taker, { force: true }); }
+  // (a changed tool goes on in the same place of the line: else whichever copy of the repository asks next would begin the next run, with whatever it has)
+  if (changed() && Date.now() < ends) { write(taker, { pid: process.pid }); const next = spawn(process.execPath, [import.meta.filename, '--take'], { stdio: 'inherit', env: { ...process.env, STILLS_SEAT: process.env.STILLS_SEAT ?? String(process.pid) } }); process.on('exit', () => next.kill()); await new Promise((yes) => next.on('exit', yes)); }
 }
 
 /** puts the wish down, sees to it that a run is under way, and waits for the pictures */
@@ -207,7 +209,7 @@ async function ask(words) {
       // (only one starts the run: the file is made whole or not at all)
       rmSync(taker, { force: true });
       try { writeFileSync(taker, JSON.stringify({ pid: process.pid }), { flag: 'wx' }); } catch { await pause(1); continue; }
-      tries++; const run = /* (not through the timing lock: a run that stays would keep every timing out) */ spawn('/usr/bin/python3', ['-I', join(ROOT, 'tools/ship/room.py'), 'run', '--gb', '4', '--kind', 'pages', '--what', 'stills for everybody, kept open', '--', process.execPath, import.meta.filename, '--take'], { cwd: ROOT, stdio: 'ignore', detached: true, env: { ...process.env, L16: undefined, ROOM_PLACE: undefined, AGENT_BROWSER_IDLE_TIMEOUT_MS: '1200000' } });
+      tries++; const from = process.env.STILLS_DIR ? '' : await home(), base = from && existsSync(join(from, 'tools/stills.mjs')) ? from : ROOT, run = /* (not through the timing lock: a run that stays would keep every timing out) */ spawn('/usr/bin/python3', ['-I', join(base, 'tools/ship/room.py'), 'run', '--gb', '6', '--kind', 'pages', '--what', 'stills for everybody, kept open', '--', process.execPath, join(base, 'tools/stills.mjs'), '--take'], { cwd: base, stdio: 'ignore', detached: true, env: { ...process.env, L16: undefined, ROOM_PLACE: undefined, AGENT_BROWSER_IDLE_TIMEOUT_MS: '1200000' } });
       write(taker, { pid: run.pid }); run.unref();
     }
     if (Date.now() - told > 60_000) { told = Date.now(); const now = read(taker); console.log(now?.in ? 'The run is at it.' : `Waiting for its place in the line: ${waiting().length} wishes so far. No need to start anything else.`); }
