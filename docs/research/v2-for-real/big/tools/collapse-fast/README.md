@@ -72,6 +72,13 @@ the city, and names the line it was in. Its head says whether the run is an answ
 VERDICT` names each building whose feet find no rest in a gust, with the wind, and each
 foot sunk into the ground. It then ends with 3. Feet that slide are counted too.
 
+It also ends itself once more than 1,500 blocks are down (`stop=N`, 0 for never), or at
+once when you put an empty file `stop` into OUT, and writes its table all the same. Such
+a run is NO VERDICT. Gusts are looked at only once everything else has come to rest, so
+causes that only a gust brings out can be missing; the head says so. `OUT/rounds.jsonl`
+gets a line each round while it runs: the blocks that fell, why and where, and the
+joints that broke.
+
 Beside the table it writes `feet.txt` (and `feet.json`): every foot that only rests, its
 sideways push over its weight, and the wind that does it. `slide.py` says how to read it.
 
