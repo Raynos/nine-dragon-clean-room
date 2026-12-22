@@ -693,7 +693,7 @@ every argument.
 | P16  | Last six lessons, M10 to M17      | P6, P14           | –    | Done   |
 | P16b | Second forms and finishers        | P14, P16          | –    | Open   |
 | P17  | Hacking                           | P4                | –    | Done   |
-| P18  | Easy, normal, hard                | P4                | –    | Open   |
+| P18  | Easy, normal, hard                | P4                | –    | Done   |
 | P19a | Enemy clips: street gangs         | P3                | –    | Open   |
 | P19b | Enemy clips: company guards       | P3                | –    | Open   |
 | P19c | Enemy clips: machines             | P3                | –    | Open   |
