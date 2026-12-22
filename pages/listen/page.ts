@@ -108,13 +108,15 @@ async function hit(folder: 'effects' | 'auditions', name: string, wait = 0, out:
       $('said').textContent = caption(text);
       await new Promise((done) => { source.onended = done; });
       if (mine !== turn) return;
-      if (lines.length > 1) await new Promise((done) => { setTimeout(done, 450); });
+      // (after "I killed Shing" nobody says anything for a while)
+      if (lines.length > 1) await new Promise((done) => { setTimeout(done, line === 'killed' ? 2200 : 450); });
       if (mine !== turn) return;
     }
     $('said').textContent = '';
   };
   for (const [person, { voices, lines }] of Object.entries(cast.auditions)) voices.forEach((voice, i) => {
-    const all = Object.entries(lines).filter(([line]) => takes('auditions', `${voice}.${line}`).length);
+    // (three lines are enough to choose by: the first three that every voice has spoken)
+    const all = Object.entries(lines).filter(([line]) => voices.every((v) => takes('auditions', `${v}.${line}`).length)).slice(0, 3);
     $(person).append(row(`Voice ${i + 1}`, button('All of them', () => void say(voice, all)), ...all.map(([line, text]) => button(caption(text), () => void say(voice, [[line, text]])))));
   });
 }

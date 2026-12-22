@@ -43,5 +43,6 @@
     "design": "A man of fifty, a guard sergeant, gruff low voice, tired, plain spoken, neutral accent",
     "seed": 99,
     "say": "Stand by the doors, both of you. Nobody runs. Nobody shouts. We do this the way we always do it."
-  }
+  },
+  "yun": {"design": "A woman of twenty-four with a bright, strong, open voice, warm and quick to laugh, a little out of breath, works outdoors and is used to calling up stairwells, neutral accent", "seed": 111, "say": "Up on my back, then. Hold the strap, not my neck. It's forty floors, and I only stop when somebody has made soup."}
 }
