@@ -68,7 +68,7 @@ def spur_bridges(LAN,PL,PX,PZ):
 # The ribs follow the line of thrust for the deck, the homes and their own weight. They spring from the shelf at -70 in the west and at -58 in the east, each cast into a block of concrete in the rock.
 # Each rib and the posts above it lie in one leaning plane: 7.6 m either side of the street's middle at the deck, 14.2 m at the feet. An arch 148 m high on feet 15 m apart sways; on feet 28 m apart it does not. Seen from the start the outline is the same
 AZ,ADECK,ACROWN=-61.,87.75,78.; AX0,AY0,AX1,AY1=-120.5,-70.,106.,-58.; FOOTH,FOOTW=19.,12.      # how far the blocks under the feet go down from the end of the rib, and how wide each is
-ARW,ABR,AXR,APR,BT=4.6,2.6,2.2,2.4,1.2      # rib width, strut side, diagonal, post, bracing between posts. The houses on the street raise the side wind from 50 to 81 MN: ribs 3.6 wide with diagonals of 1.7 fell under it
+ARW,ABR,AXR,APR,BT,RL,RH=4.6,2.6,2.2,2.4,1.2,9.,6.      # rib width, strut side, diagonal, post, bracing between posts; length and height of the rafts under the outer posts. The houses on the street raise the side wind from 50 to 81 MN: ribs 3.6 wide with diagonals of 1.7 fell under it
 APOST=[-156.,-137.,-103.5,-80.5,-57.5,-34.5,-11.5,11.5,34.5,57.5,80.5,117.5,139.,160.]      # where the posts stand. The outer ones keep clear of the edges of the cliffs, so that no foot goes far down
 ADK=[-177.,*[float(x) for x in np.arange(-149.5,162,23.)],176.]                                 # the joints between the lengths of deck. The upper city counts these lengths to name what its houses stand on
 AUND=ADECK-2.8; ASPLAY=6.6/(AUND+70.)
@@ -109,8 +109,8 @@ def longarch(z=AZ,deck=ADECK,w=20):
             for h in (-1,1): tube(T(0,h,-1),T(1,h,1),.2)
     for f in (0,1):      # at each end the two blocks are one: a tie of the same height is cast between them, in the rock. The side wind lifts one rib and presses the other down; in one block the two hold each other, and it can neither lift nor slide (sum: SKELETON.md)
         l,m=(P[IX[f'arch.foot{f}.{q}']] for q in (-1,1)); z0,z1=l['c'][2]+l['size'][2]/2,m['c'][2]-m['size'][2]/2; add('foundation',f'arch.tie{f}',(l['c'][0],l['c'][1],(z0+z1)/2),(l['size'][0],l['size'][1],z1-z0),0,on='rock',col=CONC,**c); P[-1]['fix']=[f'arch.foot{f}.-1',f'arch.foot{f}.1']
-    for i in range(n):                                   # the ribs hold each other in the wind: one diagonal in each length, zigzag as seen from above. The four lowest at each end carry the most wind and are .6 m thicker
-        sg=1 if i%2 else -1; e=[(x,y,z_-s*(ARW/2-.3)) for (x,y,z_),s in ((at(nodes[i],-sg),-sg),(at(nodes[i+1],sg),sg))]; ax_=AXR+.6*(min(i,n-1-i)<4); add('raker',f'arch.diag{i}',tuple((u+v)/2 for u,v in zip(*e)),(math.dist(*e),ax_,ax_),0,on=[f'arch.{i}.{-sg}',f'arch.{i}.{sg}'],col=st,strong='steel',ends3=tuple(e),clear=['arch.foot*','arch.sole*','arch.shoe*',f'arch.diag{i-1}',f'arch.diag{i+1}'],**c)
+    for i in range(n):                                   # the ribs hold each other in the wind: one diagonal in each length, zigzag as seen from above. The four lowest at each end carry the most wind and are 2.4 m thick, the most the tester takes for a slanting member
+        sg=1 if i%2 else -1; e=[(x,y,z_-s*(ARW/2-.3)) for (x,y,z_),s in ((at(nodes[i],-sg),-sg),(at(nodes[i+1],sg),sg))]; ax_=AXR+.2*(min(i,n-1-i)<4); add('raker',f'arch.diag{i}',tuple((u+v)/2 for u,v in zip(*e)),(math.dist(*e),ax_,ax_),0,on=[f'arch.{i}.{-sg}',f'arch.{i}.{sg}'],col=st,strong='steel',ends3=tuple(e),clear=['arch.foot*','arch.sole*','arch.shoe*',f'arch.diag{i-1}',f'arch.diag{i+1}'],**c)
     top={}; line_={}
     for i,x in enumerate(APOST):      # every post is cast to its foot and to the deck
         ins=AX0<=x<=AX1; j=min(range(n),key=lambda k:abs((nodes[k]+nodes[k+1])/2-x-.01))
@@ -120,8 +120,9 @@ def longarch(z=AZ,deck=ADECK,w=20):
                 b=0.
                 for _ in range(6): b=foot_on(x,z+q*aoff(b),3.9,3.9)      # its foot on the hill, where the leaning plane meets it
                 b-=.6; far=foot_on(x,z-q*aoff(b),3.9,3.9)-.6      # what holds the pair down in the side wind lies in the rock, out of sight: one raft under both feet, or a block under each where the ground steps
-                if abs(far-b)<3: b=min(b,far); under=[f'arch.raft{i}'] if q>0 else [add('foundation',f'arch.raft{i}',(x,b-2.,z),(7.,4.,2*aoff(b)+4.4),0,on='rock',col=CONC,**c)]
-                else: under=[add('foundation',f'arch.raft{i}.{q}',(x,b-3.,z+q*aoff(b)),(7.,6.,9.),0,on='rock',col=CONC,**c)]
+                if abs(far-b)<3: b=min(b,far); under=[f'arch.raft{i}'] if q>0 else [add('foundation',f'arch.raft{i}',(x,b-RH/2,z),(RL,RH,2*aoff(b)+4.4),0,on='rock',col=CONC,**c)]
+                elif b>-50: under=[add('foundation',f'arch.raft{i}.{q}',(x,b-RH*.75,z+q*aoff(b)),(RL,RH*1.5,9.),0,on='rock',col=CONC,**c)]
+                else: s_=P[IX[f'arch.sole1.{q}']]; y0=s_['c'][1]+SOLE/2; under=[add('foundation',f'arch.plinth{i}.{q}',(x,(b+y0)/2,z+q*aoff(b)),(6.,b-y0,6.),0,on=[s_['id']],col=CONC,**c)]      # this one comes down right over the arch's own east foot, and stands on it
                 onn=[add('foundation',f'arch.pad{i}.{q}',(x,b+1.25,z+q*aoff(b+1.25)),(3.9,2.5,3.9),0,on=under,col=dark,strong='steel',**c)]; b+=2.2
             e=((x,b,z+q*aoff(b)),(x,und+.3,z+q*aoff(und))); line_[i,q]=e; top[i,q]=add('raker',f'arch.post{i}.{q}',tuple((u+v)/2 for u,v in zip(*e)),(math.dist(*e),APR,APR),0,on=onn,col=dark,strong='steel',ends3=e,**c)
         if und-max(line_[i,q][0][1] for q in (-1,1))>18:      # a pair of tall posts is braced across, in a zigzag from foot to street. Without it the deck, as one long girder, carried the side wind for all of them, and with one length of deck gone the whole arch came down
