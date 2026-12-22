@@ -41,9 +41,10 @@ export class Screen {
     const behind = screen.pictures > 0; let since = performance.now();
     const breath = async (): Promise<void> => { if (!behind || performance.now() - since < 4) return; await new Promise<void>((r) => { const go = (): void => { clearTimeout(bell); r(); }, bell = setTimeout(go, 100); requestAnimationFrame(go); }); since = performance.now(); };
     for (const [name, s] of Object.entries(look.shapes)) if (s.triangles) { pieces.add(name, s.build(), new THREE.Matrix4()); await breath(); }
+    /** what only this place has, and goes with it */ const own: { dispose(): void }[] = [pieces, skin];
     const movers = (look.movers ?? []).map((v, i) => { const name = `mover ${i}`; v.at(0, m); pieces.add(name, v.shape.build(), m); return { v, name }; });
-    const mesh = (g: THREE.BufferGeometry, by: THREE.Material): void => { const x = new THREE.Mesh(g, by); x.castShadow = x.receiveShadow = true; x.frustumCulled = false; scene.add(x); };
-    const flat = (g: THREE.BufferGeometry, by: THREE.Material): void => { const q = new SharedMeshes(by, { vertices: 4096, indices: 8192, pieces: 4 }); q.add('all', g, new THREE.Matrix4()); scene.add(q.group); };
+    const mesh = (g: THREE.BufferGeometry, by: THREE.Material): void => { own.push(by); const x = new THREE.Mesh(g, by); x.castShadow = x.receiveShadow = true; x.frustumCulled = false; scene.add(x); };
+    const flat = (g: THREE.BufferGeometry, by: THREE.Material): void => { const q = new SharedMeshes(by, { vertices: 4096, indices: 8192, pieces: 4 }); own.push(q, by); q.add('all', g, new THREE.Matrix4()); scene.add(q.group); };
     const blown: Leaves[] = [], grown = (g: { build(): THREE.BufferGeometry }, by: Leaves): void => { mesh(g.build(), by.material); blown.push(by); }, sun = toSun(light.air.hours.hour);
     await breath(); if (look.green?.triangles) grown(look.green, leafMaterial(await leafSheet(), { toSun: sun, calm: 0 }));
     await breath(); if (look.cloth?.triangles) grown(look.cloth, clothMaterial(await clothSheet(), { toSun: sun }));
@@ -52,9 +53,9 @@ export class Screen {
     await breath(); if (look.rock?.triangles) mesh(look.rock.build(), rockMaterial(await rockSheets()));
     const panes = all.flatMap((s) => s.panes), boards = all.flatMap((s) => s.boards), bills = all.flatMap((s) => s.bills);
     await breath(); if (panes.length) flat(paneMesh(panes), paneMaterial(rooms, dirt.noise, now));
-    if (boards.length) { const atlas = await boardAtlas(boards); flat(boardMesh(boards, atlas), boardMaterial(atlas, dirt.noise, now)); }
+    if (boards.length) { const atlas = await boardAtlas(boards); own.push(atlas.texture); flat(boardMesh(boards, atlas), boardMaterial(atlas, dirt.noise, now)); }
     if (bills.length) flat(billMesh(bills), await billMaterial(dirt.noise, now));
-    await breath(); if (look.wet?.triangles) { const x = new THREE.Mesh(look.wet.build(), scanMaterial(scans, dirt, now, mirror ? { mirror } : {})); x.receiveShadow = true; light.wet(x.material as THREE.Material); x.frustumCulled = false; scene.add(x); }
+    await breath(); if (look.wet?.triangles) { const x = new THREE.Mesh(look.wet.build(), scanMaterial(scans, dirt, now, mirror ? { mirror } : {})); x.receiveShadow = true; own.push(x.material as THREE.Material); light.wet(x.material as THREE.Material); x.frustumCulled = false; scene.add(x); }
     for (const t of p.things ?? []) scene.add(t);
     let seconds = 0, drawn = 0;
     return {
@@ -77,8 +78,8 @@ export class Screen {
         } finally { r._finishPreCompile = slice; back(); }
       }).catch((e: unknown) => { console.warn('not made beforehand:', e); })); },
       /** drawn whole again: what is only drawn when it is asked for was drawn while shaders were still missing */ anew() { light.air.hours.sun.shadow.needsUpdate = true; light.dark.anew(); },
-      // (what is shared between places stays: only this scene's own shapes go)
-      stop() { light.dispose(); scene.traverse((o) => { const g = (o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined; g?.dispose(); }); scene.clear(); },
+      // (what is shared between places stays: the scans, the dirt, the rooms and the painted sheets, look/sheet.ts)
+      stop() { light.dispose(); scene.traverse((o) => { const g = (o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined; g?.dispose(); }); for (const x of own) x.dispose(); scene.clear(); },
     };
   }
 }

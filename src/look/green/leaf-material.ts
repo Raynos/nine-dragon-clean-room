@@ -5,6 +5,7 @@
 //
 // `green.build()` must stand at the origin or in shared buffers (src/draw/shared.ts): the wind blows along the world's own axes.
 import * as THREE from 'three/webgpu';
+import { sheet } from '../sheet';
 import { frontFacing, positionLocal } from 'three/tsl';
 import { attribute, clamp, dFdx, dFdy, dot, float, fract, length, cameraPosition, max, mix, normalGeometry, normalView, normalize, positionView, positionWorld, pow, sin, smoothstep, step, texture, transformNormalToView, uniform, uv, vec2, vec3 } from '../tsl';
 import type { Storm } from '../light/storm';
@@ -21,10 +22,8 @@ export interface Leaves { material: THREE.MeshStandardNodeMaterial; wind(storm: 
 export const leafSheet = (): Promise<THREE.Texture> => sheetOf(sheetUrl);
 export const clothSheet = (): Promise<THREE.Texture> => sheetOf(clothUrl);
 /** the painted canvas of market awnings (awning.ts), the slopes of its small creases, and what sixty summers did to it */
-export const awningSheets = async (): Promise<{ paint: THREE.Texture; creases: THREE.Texture; wear: THREE.Texture }> => { const [paint, creases, wear] = await Promise.all([sheetOf(awningUrl), sheetOf(creaseUrl), sheetOf(wearUrl)]); wear.anisotropy = 8; wear.wrapS = wear.wrapT = THREE.MirroredRepeatWrapping; paint.anisotropy = 8; creases.colorSpace = THREE.NoColorSpace; creases.wrapS = creases.wrapT = THREE.RepeatWrapping; return { paint, creases, wear }; };
-async function sheetOf(url: string): Promise<THREE.Texture> {
-  const t = await new THREE.TextureLoader().loadAsync(url); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
-}
+export const awningSheets = async (): Promise<{ paint: THREE.Texture; creases: THREE.Texture; wear: THREE.Texture }> => { const [paint, creases, wear] = await Promise.all([sheetOf(awningUrl, (t) => { t.anisotropy = 8; }), sheetOf(creaseUrl, (t) => { t.colorSpace = THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; }), sheetOf(wearUrl, (t) => { t.anisotropy = 8; t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping; })]); return { paint, creases, wear }; };
+const sheetOf = (url: string, own?: (t: THREE.Texture) => void): Promise<THREE.Texture> => sheet(url, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; own?.(t); });
 
 /** Every light that three.js hands to a surface, with its shade in it already: what falls on the far side of the leaf comes through. */
 class Through extends (THREE as N).PhysicalLightingModel {

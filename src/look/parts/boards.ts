@@ -1,5 +1,6 @@
 // The faces of boards that wear words. The words are set in type from src/look/signs.ts, never painted by a model.
 import * as THREE from 'three/webgpu';
+import { sheet } from '../sheet';
 import { attribute, float, mix, positionWorld, smoothstep, texture, uv, vec2 } from '../tsl';
 import { SIGNS, SignAtlas } from '../signs';
 import type { Weather } from '../scans/material';
@@ -43,9 +44,9 @@ export function boardMaterial(atlas: SignAtlas, noise: THREE.Texture, sky: Weath
 }
 
 export async function billMaterial(noise: THREE.Texture, sky: Weather): Promise<THREE.MeshStandardNodeMaterial> {
-  const mat = new THREE.MeshStandardNodeMaterial({ alphaTest: .5, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), P: N = positionWorld, sheet = await new THREE.TextureLoader().loadAsync(billsUrl);
-  sheet.colorSpace = THREE.SRGBColorSpace; sheet.anisotropy = 8; mat.name = 'Bills';
-  const picture: N = texture(sheet, uv()), spot: N = texture(noise, vec2(P.x.add(P.z), P.y).mul(.43)), run: N = texture(noise, vec2(P.x.add(P.z).mul(1.7), P.y.mul(.21))).b;
+  const mat = new THREE.MeshStandardNodeMaterial({ alphaTest: .5, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), P: N = positionWorld, bills = await sheet(billsUrl, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; });
+  mat.name = 'Bills';
+  const picture: N = texture(bills, uv()), spot: N = texture(noise, vec2(P.x.add(P.z), P.y).mul(.43)), run: N = texture(noise, vec2(P.x.add(P.z).mul(1.7), P.y.mul(.21))).b;
   // rain has washed and torn them: some of the paper is gone, the rest is grey
   mat.colorNode = picture.rgb.mul(mix(float(.85), float(.3), smoothstep(.45, .95, run.mul(.6).add(spot.r.mul(.5))).mul(sky.dirt)));
   mat.opacityNode = picture.a.mul(smoothstep(.2, .3, spot.g.add(run.mul(.35))));

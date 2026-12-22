@@ -5,6 +5,7 @@
 //   const goods = new Green(); goods.at(where, turn, () => heap(goods, 'oranges', { seed, wide: .9, deep: .45, near: 2 }));
 //   const paint = goodsMaterial(await goodsSheets()); add(goods.build(), paint);
 import * as THREE from 'three/webgpu';
+import { sheet } from '../sheet';
 import { attribute, dFdx, dFdy, float, length, mix, normalGeometry, normalize, positionView, smoothstep, texture, transformNormalToView, uv, vec3 } from '../tsl';
 import type { V3 } from '../parts/shape';
 import { dice } from '../stand/street';
@@ -60,7 +61,7 @@ export function bananas(c: Green, o: { seed: number; near: Near }): void {
 /** a point in the melon's pale rind, for what has no picture of its own: it is told by the attribute `round` and drawn in its tint alone */
 const PLAIN: readonly [number, number] = [KINDS.melon.at[0]! + .06, KINDS.melon.at[1]! + .25];
 
-export async function goodsSheets(): Promise<{ paint: THREE.Texture; form: THREE.Texture }> { const load = async (url: string, colour: boolean): Promise<THREE.Texture> => { const t = await new THREE.TextureLoader().loadAsync(url); t.colorSpace = colour ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 4; return t; }; const [paint, shape] = await Promise.all([load(paintUrl, true), load(formUrl, false)]); return { paint, form: shape }; }
+export async function goodsSheets(): Promise<{ paint: THREE.Texture; form: THREE.Texture }> { const load = (url: string, colour: boolean): Promise<THREE.Texture> => sheet(url, (t) => { t.colorSpace = colour ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 4; }); const [paint, shape] = await Promise.all([load(paintUrl, true), load(formUrl, false)]); return { paint, form: shape }; }
 /** `calm`, 0 to 1: colours held back, as for leaves. `plain`: the shape alone, in chalk */
 export function goodsMaterial(sheets: { paint: THREE.Texture; form: THREE.Texture }, o: { calm?: number; plain?: boolean } = {}): THREE.MeshStandardNodeMaterial {
   const mat = new THREE.MeshStandardNodeMaterial(), st: N = uv(), P: N = positionView, tint: N = attribute('aTint', 'vec4'), bare: N = attribute('aWind', 'vec4').z, shape: N = texture(sheets.form, st), away: N = length(P), c = o.calm ?? 0;
