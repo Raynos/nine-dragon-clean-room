@@ -27,15 +27,16 @@ PAIRS=[
  ('rise.Egorge2.1.2.street', 'd.humu1.0.3.deck'),       # down 0.7 m to Hum Street's third street, 9 m
  ('rise.Warm0.0.1.street', 'd.fou0.1.1.street'),        # down 1.3 m to the foundry's lowest row, 11 m
  ('lantern.3.16', 'low W.0'),                           # ring 4 of the main tower to Low Road West, 11 m; the court and both temple rows hang on it
+ ('land.low W.top', 'd.tem0.1.5.street'),               # from the road's far end to the lower temple row, 2 m
 ]
 WIDTH={('rise.Warm1.1.3.st_fin2','d.foum3.0.7.deck'):(1.7,),     # not as wide as there is room: the two beams under the foundry's deck are near their limit
  ('d.courtup0.5.2.street','d.temn0.0.5.street'):(1.7,1.3), ('drum.out2.15.13.gallery','d.spr0.0.5.street'):(1.7,1.3), ('well W-150','well.out2.12.13.gallery'):(1.7,1.3), ('well.out2.12.14.gallery','d.temb0.5.3.street'):(1.3,)}
 ARCH={('well.out2.12.14.gallery','d.temb0.5.3.street'):'d.temb0.5.3.arch'}
-HALF={('lantern.3.16','low W.0'), ('rise.Warm0.0.1.street','d.fou0.1.1.street'), ('rise.Egorge2.1.2.street','d.humu1.0.3.deck'), ('land.gauge W-44.top','d.medyard0.deck'), ('land.well W-108.top','d.foum0.0.2.deck'), ('land.drum S-28.top','d.spru0.0.3.deck'), ('land.gauge E-35.top','d.humu2.2.1.deck'),('d.humu2.0.1.deck','d.humu1.1.1.deck'),
+HALF={('land.low W.top','d.tem0.1.5.street'), ('lantern.3.16','low W.0'), ('rise.Warm0.0.1.street','d.fou0.1.1.street'), ('rise.Egorge2.1.2.street','d.humu1.0.3.deck'), ('land.gauge W-44.top','d.medyard0.deck'), ('land.well W-108.top','d.foum0.0.2.deck'), ('land.drum S-28.top','d.spru0.0.3.deck'), ('land.gauge E-35.top','d.humu2.2.1.deck'),('d.humu2.0.1.deck','d.humu1.1.1.deck'),
  ('land.low W.top','d.courtup0.0.2.street'),('d.courtup0.5.2.street','d.temn0.0.5.street'),('drum.out2.15.13.gallery','d.spr0.0.5.street'),('well W-150','well.out2.12.13.gallery'),('well.out2.12.14.gallery','d.temb0.5.3.street')}
 FREE=HALF|{('drum S-124','drum.out2.15.14.gallery')}      # pairs whose rails hold on to the bridge alone
 # which of its two streets a level bridge is bolted to (0 or 1), and what its far end does. Held at both ends it would be a strut between two houses that sway apart: up to 3,000 kN, three to five times what its bolts stand. 'loose': it lies on the other street. 'short': it stops 4 cm before it, because even its weight there is too much for the brackets of that row
-HOLD={('land.gauge W-44.top','d.medyard0.deck'):(0,'loose'), ('land.well W-108.top','d.foum0.0.2.deck'):(0,'loose'), ('land.drum S-28.top','d.spru0.0.3.deck'):(0,'loose'), ('d.humu2.0.1.deck','d.humu1.1.1.deck'):(0,'loose'), ('land.low W.top','d.courtup0.0.2.street'):(1,'loose'), ('d.courtup0.5.2.street','d.temn0.0.5.street'):(0,'short'), ('well.out2.12.14.gallery','d.temb0.5.3.street'):(0,'loose')}
+HOLD={('land.low W.top','d.tem0.1.5.street'):(0,'loose'), ('land.gauge W-44.top','d.medyard0.deck'):(0,'loose'), ('land.well W-108.top','d.foum0.0.2.deck'):(0,'loose'), ('land.drum S-28.top','d.spru0.0.3.deck'):(0,'loose'), ('d.humu2.0.1.deck','d.humu1.1.1.deck'):(0,'loose'), ('land.low W.top','d.courtup0.0.2.street'):(1,'loose'), ('d.courtup0.5.2.street','d.temn0.0.5.street'):(0,'short'), ('well.out2.12.14.gallery','d.temb0.5.3.street'):(0,'loose')}
 LOOSE={('rise.Warm1.1.3.st_fin2','d.foum3.0.7.deck')}     # bolted to its first street only. Its far end lies loose on the deck: held there too, wind would bend the feet of the deck's two beams (98% of what they stand)
 STAIRS=[
  (145.05, 'u.gardenA.f1.0.0', (210.7, -113.3)),         # the ballroom (17), and with it the footbridge and the last lawn
