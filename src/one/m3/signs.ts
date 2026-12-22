@@ -12,7 +12,7 @@ export function sign(id: SignId, at: readonly [number, number, number], yaw = 0,
   if (!m) {
     m = new THREE.MeshStandardNodeMaterial({ roughness: 0.62, alphaTest: 0.5, side: THREE.DoubleSide }); paints.set(id, m); const url = Object.entries(urls).find(([p]) => p.endsWith(`m3-${id}.webp`))?.[1]; if (!url) throw new Error(`there is no sign m3-${id}`);
     // (no document in a test: then it stays plain)
-    if (typeof document !== 'undefined') { const t = new THREE.TextureLoader().load(url); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; m.map = t; }
+    if (typeof document !== 'undefined') { const t = new THREE.TextureLoader().load(url); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; m.map = t; /* (two lamps are on it, and it is the name of the house: it must be read from the street's foot) */ if (id === 'theatre') { m.emissiveMap = t; m.emissive.setRGB(0.5, 0.42, 0.34); } }
   }
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(...SIZES[id]), m); mesh.position.set(...at); mesh.rotation.set(-lean, yaw, 0, 'YXZ'); mesh.castShadow = false; mesh.receiveShadow = true; return mesh;
 }

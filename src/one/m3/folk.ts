@@ -14,7 +14,7 @@ import type { Outfit, RGB } from '../../hero/garments';
 import { mirrored } from '../../town/figures';
 import type { StreetVoiceId } from '../../town/lines';
 import { says } from '../cabin';
-import { Standing } from '../standing';
+import { headed, Standing } from '../standing';
 import { KANG } from './kang-look';
 import { groundAt } from './stair';
 import { downTo } from './gate';
@@ -29,6 +29,10 @@ export const ROLES = {
   mother: { seed: 74, params: { height: 1.62, build: -0.2, muscle: 0, sex: 1, age: 29, skin: 0.4 }, outfit: plain([0.2, 0.22, 0.26], 0.6, LEGS, { col: DARK, style: 'long' }) },
   father: { seed: 77, params: { height: 1.73, build: 0.05, muscle: 0.2, sex: 0, age: 32, skin: 0.44 }, outfit: plain([0.05, 0.1, 0.14], 0.74, LEGS, { col: DARK, style: 'short' }) },
   boy: { seed: 71, params: { height: 1.3, build: -0.7, muscle: -0.3, sex: 0, age: 10, skin: 0.42, headScale: 1.16 }, outfit: plain([0.3, 0.2, 0.05], 0.76, LEGS, { col: DARK, style: 'short' }) },
+  /** the last one who tried, and the two who bring him down (the climb) */
+  big: { seed: 88, params: { height: 1.98, build: 1, muscle: 1, sex: 0, age: 38, skin: 0.5 }, outfit: plain([0.1, 0.05, 0.035], 0.7, LEGS, { col: DARK, style: 'short' }, { wraps: [0.4, 0.36, 0.28] }) },
+  left: { seed: 91, params: { height: 1.7, build: 0.2, muscle: 0.7, sex: 0, age: 30, skin: 0.55 }, outfit: plain([0.05, 0.07, 0.08], 0.72, LEGS, { col: DARK, style: 'short' }) },
+  right: { seed: 95, params: { height: 1.74, build: 0.1, muscle: 0.6, sex: 0, age: 44, skin: 0.45 }, outfit: plain([0.12, 0.1, 0.06], 0.72, LEGS, { col: GREY, style: 'short' }) },
   kang: KANG,
 } satisfies Record<string, GangRole>;
 export type Who = keyof typeof ROLES;
@@ -53,7 +57,7 @@ export class Folk implements Extra {
   static of(game: Game): Folk { let f = folks.get(game); if (!f) folks.set(game, (f = new Folk(game))); return f; }
   get(who: Who): Standing {
     let s = this.all.get(who); if (s) return s;
-    s = new Standing(this.game.scene, ROLES[who], { x: 0, z: 0, facing: 0 }); s.looks = () => this.game.hero.pos; s.speaks = () => this.talk !== null && says(this.talk, this.game.line) === who; this.all.set(who, s); if (who === 'kang') this.holds('kang', 'bar'); return s;
+    s = new Standing(this.game.scene, ROLES[who], { x: 0, z: 0, facing: 0 }); s.looks = () => this.game.hero.pos; s.speaks = () => this.talk !== null && says(this.talk, this.game.line) === who; this.all.set(who, s); if (who === 'kang') { this.holds('kang', 'bar'); void headed(s.body, 'kang'); } return s;
   }
   private readonly things = new Map<string, THREE.Object3D>();
   /** that in his right hand, or in his left; null: nothing */
@@ -77,7 +81,15 @@ export class Folk implements Extra {
     for (const who of this.shown) { const s = this.all.get(who)!; s.tick(dt); s.pos.y += (this.high(s.pos.z) - s.pos.y) * Math.min(1, dt * 14); }
     if (this.parry >= 0) { this.parry += dt; if (this.parry > 0.6) this.parry = -1; }
   }
-  draw(dt: number): void { for (const who of this.shown) { const s = this.all.get(who)!; if (who === 'kang') s.st.action = this.parry >= 0 ? { name: 'parry', t: this.parry } : null; s.draw(dt); } }
+  /** The lens has a meter, and in the dark hall it opened so far that the street outside was burnt white. In there it is set by hand: as far as it stands open out on the shelf */
+  private hand = -1; private left = NaN; private own = 1;
+  private opens(dt: number): void {
+    const tone = (this.game.light as unknown as { dark?: { tone: Record<string, { value: number }> } }).dark?.tone; if (!tone) return; const { eye, exposure } = tone as { eye: { value: number }; exposure: { value: number } };
+    const to = this.game.id !== 'gate' && this.game.camera.position.z < 1.2 ? 1 : 0; this.hand = this.hand < 0 ? to : this.hand + Math.sign(to - this.hand) * Math.min(Math.abs(to - this.hand), dt * 3);
+    // (the hour may have leaned the exposure since the last picture: then that is the new one to start from)
+    if (exposure.value !== this.left) this.own = exposure.value; const k = this.hand; eye.value = (this.game.id === 'gate' ? 0.6 : 0.86) * (1 - k); this.left = exposure.value = this.own * (1 - 0.5 * k);
+  }
+  draw(dt: number): void { this.opens(dt); for (const who of this.shown) { const s = this.all.get(who)!; if (who === 'kang') s.st.action = this.parry >= 0 ? { name: 'parry', t: this.parry } : null; s.draw(dt); } }
   stop(): void { for (const s of this.all.values()) s.stop(); folks.delete(this.game); this.game.extras.delete(this); }
 }
 const folks = new WeakMap<Game, Folk>();
@@ -109,10 +121,15 @@ export function street(game: Game): Promise<Street> {
   s = (async () => {
     const view = new CrowdView(game.scene, game.camera, { bodies: 12, roster: nightRoster(24).filter((o) => o.key !== HER), most: 24, dye: nightDye, night: true, shade: new FloorShade(), things: new Things(32) }), all = ROW.map((q, i) => new One(i, q)); await view.make();
     let clock = 0, away = false;
+    // whoever stands before the lens, or with his umbrella between it and him, isn't drawn: a picture without him in it is worth nothing
+    const out = new Set<One>(), seen = (): One[] => {
+      const e = game.camera.position, h = game.hero.pos, d = { x: h.x - e.x, y: h.y + 1.1 - e.y, z: h.z - e.z }, l = d.x * d.x + d.y * d.y + d.z * d.z || 1;
+      return all.filter((p) => { const top = p.pose === 'umbrella', r = { x: p.pos.x - e.x, y: p.pos.y + 1 - e.y, z: p.pos.z - e.z }, k = Math.min(0.9, Math.max(0, (r.x * d.x + r.z * d.z) / (d.x * d.x + d.z * d.z || 1))), y = r.y - d.y * k, far = Math.hypot(r.x - d.x * k, r.z - d.z * k), is = out.has(p); const hit = l < 400 && far < (top ? 0.95 : 0.5) + (is ? 0.25 : 0) && y > -1.7 && y < 1.4; if (hit) out.add(p); else out.delete(p); return !hit; });
+    };
     const it: Street = {
       gone(yes) { away = yes; view.group.visible = !yes; },
       tick(dt) { clock += dt; const h = game.hero.pos, him = { x: h.x, y: h.y + 1.4, z: h.z }; for (const [i, p] of all.entries()) p.look = hash2(i, 5) < 0.75 ? him : { x: 0, y: 1.2, z: 0.6 }; },
-      draw(dt) { mirrored.value = -1e6; SHOPS.much.value = 0; SKY.much.value = 0.4; view.draw(dt, clock, game.camera.position, away ? [] : all, null); },
+      draw(dt) { mirrored.value = -1e6; SHOPS.much.value = 0; SKY.much.value = 0.4; view.draw(dt, clock, game.camera.position, away ? [] : seen(), null); },
       nearest() { if (away) return null; const h = game.hero.pos; let d = Infinity; for (const p of all) d = Math.min(d, Math.hypot(p.pos.x - h.x, p.pos.y - h.y, p.pos.z - h.z)); return d; },
       stop() { game.scene.remove(view.group); game.extras.delete(it); streets.delete(game.scene); },
     };

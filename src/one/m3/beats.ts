@@ -44,16 +44,18 @@ function cartOf(game: Game, cart: Cart): Brought {
   const old = carts.get(game), { phys } = game.fight; if (old) { for (const o of old.drawn) o.removeFromParent(); const { body } = old.cart as unknown as { body: Parameters<typeof phys.movePlatform>[0] | null }; if (body) phys.movePlatform(body, 0, -900, 0); game.fight.place.anchors.removeBuilding(old.cart.id); }
   const brought = new Brought(game.fight, [cart]); carts.set(game, { cart, brought, drawn: [] }); return brought;
 }
+/** The kit draws a cart of plain boxes. The place has a better one (show('cart')), so of the kit's only the ring for his hook is drawn */
+const hookOnly = (b: Brought): Brought => Object.create(b, { all: { get: () => b.all.map((c) => ({ ring: c.ring, state: c.state })) } }) as Brought;
 /** three who want the wardrobe, two with a torn-off door before them, and one who takes the toll. They look at her until he is there */
 const GANG = [['cleaver', -1.2, 16.6], ['cleaver', -0.7, 14.9], ['docker', 1.2, 16.2], ['tollgun', 0.4, 11.4], ['cleaver', 2.2, 14.6], ['docker', -0.2, 12.6]] as const;
 export const wardrobeFight: Beat = async ({ game, fresh }) => {
   const { fight, hero } = game, { middle, foot } = STAIR, folk = Folk.of(game); door(game, 'up');
   if (fresh) { game.put('wardrobe'); folk.only('yun', 'peng'); folk.put('yun', -0.8, 33.4, PI); folk.put('peng', STAIR.wardrobe.x + 0.75, STAIR.wardrobe.z, PI / 2); folk.put('kang', 0, 0.62, 0); }
   wardrobe(game, STAIR.wardrobe.x, middle.y, STAIR.wardrobe.z, STAIR.wardrobe.yaw); await street(game);
-  const level = fight.fighter.level, men: Foe[] = GANG.map(([k, x, z]) => send(fight, k, level, at(x, z, groundAt(z) + 0.1), { facing: Math.atan2(STAIR.wardrobe.x - x, STAIR.wardrobe.z - z), committed: true })); let awake = 0, quiet = 0, t = 0;
+  const level = fight.fighter.level, men: Foe[] = GANG.map(([k, x, z]) => send(fight, k, level, at(x, z, groundAt(z) + 0.1), { facing: Math.atan2(STAIR.wardrobe.x - x, STAIR.wardrobe.z - z), committed: true })); let awake = 0, quiet = 0, t = 0, rolls = 0;
   folk.get('peng').looks = () => (men.find((f) => f.alive) ?? hero).pos;
   // the cart on the edge of the landing, its brake on: down it goes over whoever stands on the steps under it
-  const cart = new Cart({ id: 'cart', way: [at(1.7, 19.3, middle.y), at(1.7, middle.to + 0.1, middle.y), at(1.5, foot.z, foot.y), at(1.3, foot.z + 5, foot.y)], brake: at(1.7, 18.7, middle.y + 1.35) }), brought = cartOf(game, cart), was = new Set(game.scene.children), view = new LinesView({ brought }, { fight, hero, place: fight.place }, game.scene); carts.get(game)!.drawn = game.scene.children.filter((o) => !was.has(o));
+  const cart = new Cart({ id: 'cart', way: [at(1.7, 19.3, middle.y), at(1.7, middle.to + 0.1, middle.y), at(1.5, foot.z, foot.y), at(1.3, foot.z + 5, foot.y)], brake: at(1.7, 18.7, middle.y + 1.35) }), brought = cartOf(game, cart), was = new Set(game.scene.children), view = new LinesView({ brought: hookOnly(brought) }, { fight, hero, place: fight.place }, game.scene); carts.get(game)!.drawn = game.scene.children.filter((o) => !was.has(o));
   return {
     hands: 'all',
     tick(dt) {
@@ -61,26 +63,43 @@ export const wardrobeFight: Beat = async ({ game, fresh }) => {
       if (near) awake += dt; men.forEach((f, i) => { if (!f.awake && awake > i * 0.9) f.wake(); });
       if (fight.fighter.down || hero.dead) return 'lost'; const left = men.filter((f) => f.alive && !f.yielded && !f.gone).length; quiet = left ? 0 : quiet + dt; if (quiet > 0.9) { game.cue('street-clear'); return 'done'; } return 'on';
     },
-    draw(dt) { view.draw(dt, hero.pos, game.camera); },
+    draw(dt) { view.draw(dt, hero.pos, game.camera); const { pos: c, yaw, dips } = cart; game.show('cart', [c.x, c.y, c.z, yaw, dips].join()); if (cart.state === 'falling' && (rolls -= dt) <= 0) { rolls = 0.35; game.sound('cart', c); } },
     stop() { for (const f of men) if (f.alive && !f.gone) fight.remove(f); },
   };
 };
 
+/** Two dockers bring a third down past him, a very big man, a hand on his ribs. He makes them stop, turns round, and bows to the top of the stair */
+function brings(game: Game): { tick(dt: number): void; stop(): void } {
+  const folk = Folk.of(game), { hero } = game, X = 1.05, SIDE = 0.62, all = ['big', 'left', 'right'] as const, [big, left, right] = all.map((w) => folk.put(w, X + (w === 'big' ? 0 : w === 'left' ? SIDE : -SIDE), 4.6, 0)); let z = 4.6, t = 0, bow = -1;
+  for (const s of [big!, left!, right!]) s.looks = null;
+  return {
+    tick(dt) {
+      t += dt; if (bow < 0 && z > 5.6 && (hero.pos.z - z < 3.4 || z > 10.4)) bow = 0; else if (bow >= 0) bow += dt;
+      const stands = bow >= 0 && bow < 3.4, goes = !stands && t > 0.4 && z < 15.6 ? 0.95 : 0; z += goes * dt; const back = stands ? PI : 0, down = stands ? ease((bow - 0.8) / 0.7) * (1 - ease((bow - 2.3) / 0.7)) : 0;
+      for (const [s, x] of [[big!, X], [left!, X + SIDE], [right!, X - SIDE]] as const) { const turn = s === big ? back : 0, off = turn - s.facing; s.put(x, z - (s === big ? 0 : 0.08), s.facing + Math.sign(off) * Math.min(Math.abs(off), 4 * dt)); s.st.vel.z = goes; }
+      // (his own hand on his ribs, and one of each of theirs on his back)
+      const c = Math.sin(big!.facing), d = Math.cos(big!.facing), y = big!.pos.y, p = (a: number, f: number, h: number): Vec => ({ x: big!.pos.x + d * a + c * f, y: y + h, z: big!.pos.z - c * a + d * f });
+      big!.st.contact = { weight: 1, bow: 0.18 + 0.75 * down, right: p(0.12, 0.2, 1.12 - 0.12 * down) };
+      left!.st.contact = { weight: stands ? 0.5 : 1, right: { x: X + 0.2, y: y + 1.32, z: z - 0.2 } }; right!.st.contact = { weight: stands ? 0.5 : 1, left: { x: X - 0.2, y: y + 1.32, z: z - 0.2 } };
+    },
+    stop() { for (const s of [big!, left!, right!]) delete s.st.contact; },
+  };
+}
 /** up to the shelf before the red door, between the umbrellas. Behind him she gets her back under ninety kilos */
 export const climb: Beat = async ({ game, fresh }) => {
   const { hero } = game, folk = Folk.of(game), { middle, shelf } = STAIR; door(game, 'up'); await street(game);
   if (fresh) { game.put('landing'); folk.only('yun', 'peng'); folk.put('peng', STAIR.wardrobe.x + 0.75, STAIR.wardrobe.z, PI / 2); folk.put('yun', -1.2, 17.4, PI); folk.put('kang', 0, 0.62, 0); }
-  const yun = folk.get('yun'), peng = folk.get('peng'), w = STAIR.wardrobe; folk.after(null); peng.looks = () => yun.pos; yun.looks = null; yun.goes(w.x + 0.55, w.z, -PI / 2, 2.6); let t = 0;
+  const yun = folk.get('yun'), peng = folk.get('peng'), w = STAIR.wardrobe; folk.after(null); peng.looks = () => yun.pos; yun.looks = null; yun.goes(w.x + 0.55, w.z, -PI / 2, 2.6); let t = 0; const three = brings(game);
   return {
     hands: 'walk',
     tick(dt) {
       // to it; under it; and along the wall with it to the house she says
       if (!yun.walking || t > 0) t += dt; const lift = ease((t - 0.5) / 1.1), go = ease((t - 2) / 3.2), down = ease((t - 5.6) / 0.9), x = w.x + (CARRY.to.x - w.x) * go, z = w.z + (CARRY.to.z - w.z) * go, up = 0.42 * lift * (1 - down);
       wardrobe(game, x, middle.y + up, z, w.yaw); if (t > 2 && t < 5.3) { yun.put(x + 0.62, z, -PI / 2); peng.goes(w.x + 0.9, w.z + 0.5, PI * 0.8, 1); } if (t > 6.6 && yun.st && !yun.walking) yun.facing = 1.2;
-      if (hero.pos.z < 1.55) hero.carry({ x: hero.pos.x, y: hero.pos.y, z: 1.55 }, 0);
+      three.tick(dt); if (hero.pos.z < 1.55) hero.carry({ x: hero.pos.x, y: hero.pos.y, z: 1.55 }, 0);
       if (hero.dead) return 'lost'; return hero.grounded && hero.pos.z < shelf - 0.5 && hero.pos.y > -0.2 ? 'done' : 'on';
     },
-    stop() { wardrobe(game, CARRY.to.x, middle.y, CARRY.to.z, w.yaw); },
+    stop() { three.stop(); wardrobe(game, CARRY.to.x, middle.y, CARRY.to.z, w.yaw); },
   };
 };
 
@@ -105,14 +124,14 @@ export const down: Beat = async ({ game, fresh }) => {
 // ---------------------------------------------------------------- 5. the gate
 const WAITS = { x: -0.95, z: 1.5 };
 const atGate = (game: Game): Folk => { const folk = Folk.of(game); if (!folk.has('yun')) folk.put('yun', WAITS.x, WAITS.z, 0.4); return folk; };
-const family = (folk: Folk): void => { folk.put('father', 0.55, 0.62, PI); folk.put('mother', -0.25, 0.85, PI - 0.3); folk.put('boy', 0.12, 0.5, PI); };
+const family = (folk: Folk): void => { folk.put('father', 0.7, 0.85, -0.75); folk.put('mother', -0.3, 0.75, -0.35); folk.put('boy', 0.12, 0.5, PI); };
 export const oldStair: Beat = ({ game, fresh }) => { if (fresh) game.put('start'); const folk = atGate(game), { hero } = game; family(folk); return { hands: 'walk', tick: () => (hero.dead ? 'lost' : hero.pos.z < GATE.foot + 0.8 ? 'done' : 'on'), stop() {} }; };
 /** they touch it for luck, and go up. She waits until they are gone */
 export const familyGoes: Beat = ({ game, fresh }) => {
   if (fresh) game.put('foot'); const folk = atGate(game); family(folk); let t = 0, left = false, went = 0; const all = ['boy', 'mother', 'father'] as const; for (const w of all) folk.get(w).looks = () => folk.get('yun').pos;
   return { hands: 'walk', tick(dt) { t += dt; while (went < 3 && t > 9.5 + went * 0.8) { const w = all[went++]; folk.get(w).goes(-1 + went * 0.35, GATE.foot + 6.6, 0, 1.5); } return left || t > 16 ? 'done' : 'on'; }, skip() { left = true; }, stop() { folk.only('yun'); } };
 };
-export const blueDoor: Beat = told('blue-door', { sets({ game, fresh }) { if (fresh) game.put('foot'); const folk = atGate(game); folk.only('yun'); folk.put('yun', WAITS.x, WAITS.z, 0.6); if (dist(game.hero.pos, WAITS) > 3 || dist(game.hero.pos, WAITS) < 0.9) game.put('foot'); }, lens: ({ game }) => beside(game.hero.pos, Folk.of(game).get('yun').pos, { side: 1, off: 1.75, high: 1.5, fov: 46 }) });
+export const blueDoor: Beat = told('blue-door', { sets({ game }) { const folk = atGate(game); folk.only('yun'); folk.put('yun', WAITS.x, WAITS.z, 0.6); game.put('foot'); }, lens: ({ game }) => beside(game.hero.pos, Folk.of(game).get('yun').pos, { side: 1, off: 1.8, high: 1.5, fov: 52 }) });
 /** the paper under the tape on her wrist */
 export const slip: Beat = ({ game, fresh }) => {
   if (fresh) game.put('foot'); const y = atGate(game).get('yun').pos, p = [y.x + 0.34, 1.22, y.z + 0.3] as const, paper = sign('slip', p, 0.6, 0.5); game.scene.add(paper); let t = 0, left = false; const far = (): number => 0.2 - 0.03 * ease(t / 4);

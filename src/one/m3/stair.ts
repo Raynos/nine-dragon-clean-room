@@ -4,7 +4,9 @@
 //   show('door', 'up' | 'down')         the old door in its frame, or flat in the lobby
 //   show('new door', '0' .. '1')        the new one: from the lobby's wall to its hinges; 'none': nobody has brought it yet
 //   show('wardrobe', 'x,y,z,yaw')       where Mrs Peng's wardrobe is
+//   show('cart', 'x,y,z,yaw,dips')      the loaded cart on the landing; 'none': it isn't there
 import type * as THREE from 'three/webgpu';
+import { Euler } from 'three/webgpu';
 import type { BuildPlace } from '../../../pages/one/types';
 import { block, steps } from '../../kit/grey';
 import type { Block } from '../../look/kit/block';
@@ -13,7 +15,8 @@ import { wallWith } from '../../look/parts/parts';
 import { Shape, type Paint } from '../../look/parts/shape';
 import { streetLook } from '../../look/street/look';
 import type { Front, StreetPlan } from '../../look/street/plan';
-import { looksOf, piece } from '../../look/things/all';
+import { looksOf, piece, sizeOf } from '../../look/things/all';
+import { dice } from '../../look/stand/street';
 import { sign } from './signs';
 
 export const STAIR = {
@@ -41,7 +44,7 @@ export const PLAN: StreetPlan = {
   id: 'stair-street', seed: 31,
   way: [{ at: [0, foot.y, 45.6], free: 2 }, { at: [0, foot.y, 43.4], free: 7.6 }, { at: [0, foot.y, foot.z], free: 7.6, steps: lower.n }, { at: [0, middle.y, middle.to], free: 7.6 }, { at: [0, middle.y, middle.z], free: 7.6, steps: upper.n }, { at: [0, 0, shelf], free: 7.6 }, { at: [0, 0, 1], free: 1.8 }],
   fronts: [
-    { id: 'theatre', left: [-8, 0], right: [8, 0], foot: [0, 0], top: 9.5, deep: 10, ground: 'blank', doors: [{ id: 'red door', at: 8, y: 0, wide: 2.3, high: 2.9, open: false, through: true }] },
+    { id: 'theatre', left: [-8, 0], right: [8, 0], foot: [0, 0], top: 9.5, deep: 10, ground: 'blank', clear: [5.2, 10.8], doors: [{ id: 'red door', at: 8, y: 0, wide: 2.3, high: 2.9, open: false, through: true }] },
     house('w0', -1, 0.3, shelf, 0, 0, 7.5, 'blank'), house('e0', 1, 0.3, shelf, 0, 0, 8.5, 'blank'),
     house('w1', -1, shelf, 8.2, 0, -2.5, 9, 'homes'), house('e1', 1, shelf, 8.8, 0, -2.8, 7.6, 'homes'),
     house('w2', -1, 8.2, middle.z, -2.5, middle.y, 6.4, 'homes'), house('e2', 1, 8.8, middle.z, -2.8, middle.y, 8.8, 'homes'),
@@ -54,32 +57,52 @@ export const PLAN: StreetPlan = {
 };
 
 const RED: Paint = { scan: 'wood-planks', tint: [0.62, 0.05, 0.035], wet: 0.25, grime: 0.35 }, DARK: Paint = { scan: 'wood-dark', tint: [0.6, 0.4, 0.3], grime: 0.4 }, BRASS: Paint = { scan: 'plain', tint: [0.72, 0.47, 0.16], metal: 1, wet: 0.7 }, CARPET: Paint = { scan: 'plain', tint: [0.24, 0.012, 0.014], wet: 0 }, PLASTER: Paint = { scan: 'plaster-pink', tint: [0.62, 0.3, 0.24], grime: 0.5 };
+/** lacquer: the one red in the street that is meant to be seen from its foot */
+const LACQUER: Paint = { scan: 'wood-planks', tint: [1.75, 0.1, 0.07], wet: 0.45, grime: 0.12 }, PANEL: Paint = { ...LACQUER, tint: [1.4, 0.07, 0.05] };
 /** two leaves in one frame, its lower middle at the origin, 6 cm thick; `old`: carved panels and studs, or planks somebody has just painted */
-function door(old: boolean): Shape {
-  const s = new Shape(), { half, high } = STAIR.door, w = half - 0.03, h = high - 0.04;
-  for (const a of [-1, 1]) {
-    const x0 = a < 0 ? -w : 0.006, x1 = a < 0 ? -0.006 : w; s.box([x0, 0.02, -0.03], [x1, h, 0.03], RED, { bevel: 0.008 });
-    if (old) for (const z of [-1, 1]) { for (const [y0, y1] of [[0.25, 1.05], [1.25, 2.05], [2.2, 2.65]] as const) s.box([x0 + 0.13, y0, z > 0 ? 0.028 : -0.05], [x1 - 0.13, y1, z > 0 ? 0.05 : -0.028], { ...RED, tint: [0.5, 0.035, 0.025] }, { bevel: 0.012 }); for (let y = 0.12; y < h; y += 0.29) for (const x of [x0 + 0.06, x1 - 0.06]) s.box([x - 0.022, y - 0.022, z > 0 ? 0.03 : -0.05], [x + 0.022, y + 0.022, z > 0 ? 0.05 : -0.03], BRASS, { bevel: 0.009 }); }
-    else for (const y of [0.4, 1.5, 2.5]) s.box([x0 + 0.02, y - 0.07, -0.055], [x1 - 0.02, y + 0.07, -0.028], { ...RED, tint: [0.7, 0.07, 0.05] }, { bevel: 0.006 });
+function door(old: boolean, s = new Shape(), sides: readonly number[] = [-1, 1]): Shape {
+  const { half, high } = STAIR.door, w = half - 0.03, h = high - 0.04;
+  for (const a of sides) {
+    const x0 = a < 0 ? -w : 0.006, x1 = a < 0 ? -0.006 : w; s.box([x0, 0.02, -0.03], [x1, h, 0.03], LACQUER, { bevel: 0.008 });
+    if (old) for (const z of [-1, 1]) { for (const [y0, y1] of [[0.25, 1.05], [1.25, 2.05], [2.2, 2.65]] as const) s.box([x0 + 0.13, y0, z > 0 ? 0.028 : -0.05], [x1 - 0.13, y1, z > 0 ? 0.05 : -0.028], PANEL, { bevel: 0.012 }); for (let y = 0.12; y < h; y += 0.29) for (const x of [x0 + 0.06, x1 - 0.06]) s.box([x - 0.022, y - 0.022, z > 0 ? 0.03 : -0.05], [x + 0.022, y + 0.022, z > 0 ? 0.05 : -0.03], BRASS, { bevel: 0.009 }); }
+    else for (const y of [0.4, 1.5, 2.5]) s.box([x0 + 0.02, y - 0.07, -0.055], [x1 - 0.02, y + 0.07, -0.028], { ...LACQUER, tint: [2, 0.16, 0.1] }, { bevel: 0.006 });
     s.tube([[a * 0.1, 1.05, 0.05], [a * 0.1, 1.05, 0.1], [a * 0.1, 1.35, 0.1], [a * 0.1, 1.35, 0.05]], 0.013, BRASS, 8, true);
   }
   return s;
 }
-/** the frame, the sill, the roof over the dry step, and the hall behind the door */
-function theatre(b: Block): void {
-  const s = b.walls, { half, high } = STAIR.door, { z, x } = STAIR.lobby;
+/** where the painted name belongs: `sign('theatre', NAME)`. It is a picture of its own, so whoever draws the front hangs it into the scene */
+export const NAME = [0, 4.6, 2.655] as const;
+/** The Red Door Theatre from outside, the middle of its sill at the origin, its face to +z: sill, frame, canopy with its bulbs, lamps, name board and couplets.
+ *  `leaves`: 'old', carved and studded, as it stood until mission 3; 'new', the planks they hung that night. Left out, there are none, for whoever moves them himself.
+ *  `open`: they stand open, inwards. `wall`: with a wall of its own round the door, 8.8 m wide. Gives back the opening's size */
+export function front(s: Shape, o: { leaves?: 'old' | 'new'; open?: boolean; wall?: boolean } = {}): { wide: number; high: number } {
+  const { half, high } = STAIR.door;
   s.box([-half - 0.02, -0.06, -0.09], [half + 0.02, 0.018, 0.09], BRASS, { bevel: 0.006 });
   for (const a of [-1, 1]) s.box([a < 0 ? -half - 0.22 : half, 0, -0.12], [a < 0 ? -half : half + 0.22, high + 0.2, 0.16], DARK, { bevel: 0.02 });
   s.box([-half - 0.32, high, -0.12], [half + 0.32, high + 0.26, 0.2], DARK, { bevel: 0.02 });
+  // straight over the door, for the door alone
+  s.box([-0.09, 3.36, 0.5], [0.09, 3.72, 0.68], DARK, { bevel: 0.02 }); s.box([-0.07, 3.3, 0.52], [0.07, 3.37, 0.66], { scan: 'plain', tint: [1, 0.76, 0.46], glow: 0.9 }, { bevel: 0.02 }); s.lamp({ at: [0, 3.1, 0.95], colour: [1, 0.74, 0.48], power: 24, reach: 7, kind: 'lamp' });
   // the canopy: the one dry step in the street
   s.box([-3.1, 3.72, 0.02], [3.1, 3.9, 2.5], { scan: 'metal-sheet', tint: [0.42, 0.12, 0.09], wet: 0.9, grime: 0.7 }, { bevel: 0.02 }); s.box([-3.16, 3.6, 2.42], [3.16, 4.12, 2.56], RED, { bevel: 0.02 });
   for (const a of [-1, 1]) s.tube([[a * 2.9, 5.4, 0.05], [a * 2.9, 3.95, 2.3]], 0.02, BRASS, 6);
   for (let i = 0; i <= 24; i++) s.box([-3.03 + i * 0.2525 - 0.026, 3.665, 2.56], [-3.03 + i * 0.2525 + 0.026, 3.72, 2.61], { scan: 'plain', tint: [1, 0.72, 0.36], glow: 0.75 }, { bevel: 0.01 });
   for (const lx of [-1.7, 0, 1.7]) s.lamp({ at: [lx, 3.45, 1.5], colour: [1, 0.68, 0.36], power: 15, reach: 11, kind: 'lamp' });
-  // the name over it, on two irons, with a lamp of its own
-  for (const a of [-1, 1]) s.box([a * 1.2 - 0.04, 4.25, 0], [a * 1.2 + 0.04, 5.35, 0.13], DARK, { bevel: 0.01 }); s.box([-1.68, 4.36, 0.1], [1.68, 5.24, 0.17], RED, { bevel: 0.02 }); s.lamp({ at: [0, 5.6, 1.3], colour: [1, 0.72, 0.42], power: 13, reach: 7, kind: 'lamp' });
+  // the name stands on the canopy's edge, for from the stair nobody sees over that; two irons hold it, and it has two lamps of its own
+  for (const a of [-1, 1]) s.tube([[a * 1.3, 4.95, 2.6], [a * 1.3, 5.3, 0.05]], 0.022, DARK, 6); s.box([-1.72, 4.13, 2.56], [1.72, 5.07, 2.64], RED, { bevel: 0.02 });
+  for (const a of [-1, 1]) { s.tube([[a * 0.95, 5.05, 2.6], [a * 0.95, 5.42, 2.75], [a * 0.95, 5.42, 3.3]], 0.014, BRASS, 6); s.box([a * 0.95 - 0.1, 5.3, 3.22], [a * 0.95 + 0.1, 5.42, 3.42], BRASS, { bevel: 0.03 }); s.lamp({ at: [a * 0.95, 5.2, 3.45], colour: [1, 0.76, 0.48], power: 13, reach: 6, kind: 'lamp' }); }
   for (const [id, lx] of [['couplet-a', half + 0.36], ['couplet-b', -half - 0.76]] as const) s.board({ id, at: [lx, 0.75, 0.05], wide: 0.4, tall: 1.9, glow: 0 });
+  if (o.wall) wallWith(s, [-W, 0, W, 9.5], [[-half, 0, half, high]], { scan: 'tile-worn', tint: [0.9, 0.86, 0.78], wet: 0.4, grime: 0.7 }, 0.3);
+  if (o.leaves) for (const a of [-1, 1]) { const w = half - 0.03; if (o.open) s.at([a * w, 0, -0.06], -a * 84, () => s.at([-a * w, 0, 0], 0, () => door(o.leaves === 'old', s, [a]))); else door(o.leaves === 'old', s, [a]); }
+  return { wide: half * 2, high };
+}
+/** the front in this street, and the hall behind the door */
+function theatre(b: Block): void {
+  const s = b.walls, { z, x } = STAIR.lobby; front(s);
+  // (the street's own paving narrows to the doorway: this lies under the rest of the shelf)
+  s.box([-W, -0.4, -0.12], [W, -0.012, shelf + 0.02], { scan: 'paving-slabs', tint: [0.8, 0.8, 0.82], wet: 0.8, grime: 0.6 }, { skip: 'y' });
   lanterns(s, [-W + 0.15, 4.4, 9.2], [W - 0.15, 4.5, 9.2], { seed: 3, count: 7, lit: true }); lanterns(s, [-W + 0.15, -0.3, 16.4], [W - 0.15, -0.1, 17.6], { seed: 8, count: 5, lit: true });
+  // (and what the two rows of lanterns throw on the people under them)
+  for (const [y, lz] of [[1.9, 9.2], [-1.6, 16.9]] as const) s.lamp({ at: [0, y, lz], colour: [1, 0.58, 0.3], power: 17, reach: 10, kind: 'lamp' });
   // the lobby
   s.box([-x, -0.12, z], [x, 0, -0.1], DARK, { skip: 'yxXzZ' }); s.box([-1.5, 0, z], [1.5, 0.014, -0.12], CARPET, { skip: 'yz' });
   for (const a of [-1, 1]) { s.at([a * x, 0, z / 2], a < 0 ? 90 : -90, () => { wallWith(s, [-5, 0, 5, 4.4], [], PLASTER, 0.2); s.box([-5, 0, 0], [5, 0.95, 0.05], DARK, { bevel: 0.01 }); }); for (const lz of [-3, -7]) { s.box([a * (x - 0.12) - 0.05, 2.1, lz - 0.09], [a * (x - 0.12) + 0.05, 2.45, lz + 0.09], { scan: 'plain', tint: [1, 0.62, 0.3], glow: 0.6 }, { bevel: 0.02 }); s.lamp({ at: [a * (x - 0.5), 2.3, lz], colour: [1, 0.6, 0.31], power: 11, reach: 9, kind: 'lamp' }); } }
@@ -92,9 +115,21 @@ function theatre(b: Block): void {
   const y = middle.y; b.draw('crates', [3.1, y, 14.4], -90, { seed: 4 }); b.draw('carton', [-3.2, y, 18.6], 20, { seed: 6 }); b.draw('carton', [-2.7, y, 19], 50, { seed: 9 }); b.draw('basket', [-3.3, y, 17.8], 0, { seed: 4 }); b.draw('crate', [3.2, y, 19.2], 10, { seed: 3 });
 }
 
+/** a cart with what they have already carried out of that house: chests, boxes and sacks, a stool on top, a cloth over the end. Its middle on the ground at the origin, its front to +z (the size is src/kit/brought.ts Cart's) */
+function loaded(): Shape {
+  const s = new Shape(), WOOD: Paint = { scan: 'wood-dark', tint: [0.85, 0.62, 0.45], wet: 0.5, grime: 0.6 }, TYRE: Paint = { scan: 'plain', tint: [0.03, 0.03, 0.034], wet: 0.5 }, HEMP: Paint = { scan: 'plain', tint: [0.3, 0.21, 0.1] };
+  for (let i = 0; i < 5; i++) s.box([-0.62 + i * 0.25, 0.5, -1.05], [-0.62 + i * 0.25 + 0.235, 0.55, 1.05], WOOD, { bevel: 0.008, shift: i }); for (const z of [-0.98, 0, 0.98]) s.box([-0.64, 0.43, z - 0.05], [0.64, 0.5, z + 0.05], WOOD, { bevel: 0.01 });
+  for (const a of [-1, 1]) { s.box([a * 0.63 - 0.02, 0.55, -1.05], [a * 0.63 + 0.02, 0.69, 1.05], WOOD, { bevel: 0.008 }); s.tube([[a * 0.5, 0.52, -1.02], [a * 0.42, 0.78, -1.75]], 0.026, WOOD, 6, true); for (const z of [-0.6, 0.6]) { s.tube(Array.from({ length: 19 }, (_, i) => [a * 0.7, 0.28 + 0.25 * Math.cos(i * Math.PI / 9), z + 0.25 * Math.sin(i * Math.PI / 9)] as const), 0.032, TYRE, 6); for (let i = 0; i < 4; i++) { const c = Math.cos(i * Math.PI / 4) * 0.24, d = Math.sin(i * Math.PI / 4) * 0.24; s.tube([[a * 0.7, 0.28 - c, z - d], [a * 0.7, 0.28 + c, z + d]], 0.014, WOOD, 5); } } }
+  for (const z of [-0.6, 0.6]) s.tube([[-0.72, 0.28, z], [0.72, 0.28, z]], 0.025, TYRE, 6);
+  const put = (kind: string, n: number, x: number, y: number, z: number, wide: number, turn: number, seed: number): void => { const all = looksOf(kind), l = all[n % all.length]!, size = sizeOf(l), k = wide / size[0], part = new Shape(); void part; s.at([x, y, z], turn, () => l.draw(s, dice(seed), [size[0] * k, size[1] * k, size[2] * k])); };
+  put('crate', 0, -0.3, 0.55, 0.62, 0.55, 0, 3); put('crate', 1, 0.3, 0.55, 0.66, 0.52, 90, 5); put('boxes', 0, 0, 0.55, -0.02, 0.9, 0, 8); put('sacks', 0, -0.05, 0.55, -0.68, 0.95, 0, 6); put('stool', 0, 0.22, 1.02, 0.62, 0.34, 20, 9);
+  // two ropes over it all
+  for (const z of [0.42, -0.3]) s.tube([[-0.64, 0.6, z], [-0.6, 1.02, z], [-0.3, 1.13, z + 0.03], [0.25, 1.12, z], [0.6, 1, z - 0.02], [0.64, 0.6, z]], 0.011, HEMP, 5);
+  return s;
+}
 export const stair: BuildPlace = () => {
-  const { look, solids, lamps } = streetLook(PLAN, theatre), { half, high } = STAIR.door, { z: back, x: side } = STAIR.lobby;
-  const state = { door: 'up', fell: -1, fresh: true, hung: -1, wardrobe: [STAIR.wardrobe.x, middle.y, STAIR.wardrobe.z, STAIR.wardrobe.yaw] as number[] }, away = (m: THREE.Matrix4): void => { m.makeTranslation(0, -4000, 0); };
+  const { look, solids, lamps, things: signs, lens } = streetLook(PLAN, theatre), { half, high } = STAIR.door, { z: back, x: side } = STAIR.lobby;
+  const state = { door: 'up', fell: -1, fresh: true, hung: -1, wardrobe: [STAIR.wardrobe.x, middle.y, STAIR.wardrobe.z, STAIR.wardrobe.yaw] as number[], cart: [1.7, middle.y, 19.3, 0, 0] as number[] | null }, away = (m: THREE.Matrix4): void => { m.makeTranslation(0, -4000, 0); };
   const old = { shape: door(true), at(now: number, m: THREE.Matrix4): void {
     if (state.door === 'gone') { away(m); return; } if (state.door === 'up') { state.fell = -1; m.identity(); return; }
     // (flat into the hall: slowly, and then not slowly at all)
@@ -106,12 +141,13 @@ export const stair: BuildPlace = () => {
     const e = k * k * (3 - 2 * k), yaw = -Math.PI / 2 * (1 - e); m.makeRotationY(yaw).setPosition(4.6 * (1 - e), 0.03 + Math.sin(e * Math.PI) * 0.18, -4 * (1 - e));
   } };
   const chest = { shape: piece(looksOf('wardrobe')[0], 7), at(_now: number, m: THREE.Matrix4): void { const [x, y, z, yaw] = state.wardrobe; m.makeRotationY(yaw).setPosition(x, y, z); } };
+  const cart = { shape: loaded(), at(_now: number, m: THREE.Matrix4): void { const c = state.cart; if (!c) { away(m); return; } m.makeRotationFromEuler(new Euler(c[4], c[3], 0, 'YXZ')).setPosition(c[0]!, c[1]!, c[2]!); } };
   const north = (x0: number, x1: number, y0: number) => block(x0, x1, y0, 12, -0.3, 0);
-  const things = [sign('theatre', [0, 4.8, 0.18]), sign('tonight', [2.35, 1.5, 0.05]), sign('cloakroom', [-4.86, 2.3, -4.2], Math.PI / 2), sign('odds', [W - 0.22, groundAt(6.2) + 0.36, 6.2], -Math.PI / 2, 0.22)];
+  const things = [...signs, sign('theatre', NAME), sign('tonight', [2.35, 1.5, 0.05]), sign('cloakroom', [-4.86, 2.3, -4.2], Math.PI / 2), sign('odds', [W - 0.22, groundAt(6.2) + 0.36, 6.2], -Math.PI / 2, 0.22)];
   return {
-    things, look: { ...look, movers: [old, fresh, chest] }, solids: [...solids, { x: 0, y: 3.8, z: 1.25, hx: 3.1, hy: 0.1, hz: 1.25 }, { x: 0, y: 4.45, z: back / 2, hx: side, hy: 0.1, hz: -back / 2 }, { x: 0, y: -0.2, z: back / 2, hx: side, hy: 0.1, hz: -back / 2 }, ...[-1, 1].map((a) => ({ x: a * (side + 0.1), y: 2.2, z: back / 2, hx: 0.1, hy: 2.3, hz: -back / 2 })), { x: 0, y: 2.2, z: back - 2.6, hx: side, hy: 2.6, hz: 0.1 }], lamps,
+    things, look: { ...look, movers: [old, fresh, chest, cart] }, solids: [...solids, { x: 0, y: 3.8, z: 1.25, hx: 3.1, hy: 0.1, hz: 1.25 }, { x: 0, y: 4.45, z: back / 2, hx: side, hy: 0.1, hz: -back / 2 }, { x: 0, y: -0.2, z: back / 2, hx: side, hy: 0.1, hz: -back / 2 }, ...[-1, 1].map((a) => ({ x: a * (side + 0.1), y: 2.2, z: back / 2, hx: 0.1, hy: 2.3, hz: -back / 2 })), { x: 0, y: 2.2, z: back - 2.6, hx: side, hy: 2.6, hz: 0.1 }], lamps,
     lights: { clock: 18.95, rain: 1.5 },
-    ground: { solids: [
+    ground: { lens, solids: [
       block(-W, W, -1, 0, 0, shelf, 'floor'), block(-side, side, -1, 0, back, 0, 'floor'), ...steps(0, middle.y, middle.z, '-z', upper.n, upper.rise, upper.run, W), block(-W, W, middle.y - 1, middle.y, middle.z, middle.to, 'floor'), ...steps(0, foot.y, foot.z, '-z', lower.n, lower.rise, lower.run, W), block(-W, W, foot.y - 1, foot.y, foot.z, 47, 'floor'),
       // the houses, and the street's lower end
       block(-W - 1, -W, foot.y - 1, 12, 0, 47), block(W, W + 1, foot.y - 1, 12, 0, 47), block(-W, W, foot.y - 1, 6, 45.6, 46.6),
@@ -125,7 +161,7 @@ export const stair: BuildPlace = () => {
     },
     box: { min: { x: -W, y: foot.y - 1, z: back }, max: { x: W, y: 3, z: 45.6 } },
     states: { show(name, how) {
-      if (name === 'door') { state.fresh = how !== 'lies'; state.door = how === 'lies' ? 'down' : how; } else if (name === 'new door') state.hung = how === 'none' ? -1 : Number(how); else if (name === 'wardrobe') state.wardrobe = how.split(',').map(Number); else return false;
+      if (name === 'door') { state.fresh = how !== 'lies'; state.door = how === 'lies' ? 'down' : how; } else if (name === 'new door') state.hung = how === 'none' ? -1 : Number(how); else if (name === 'wardrobe') state.wardrobe = how.split(',').map(Number); else if (name === 'cart') state.cart = how === 'none' ? null : how.split(',').map(Number); else return false;
       return true;
     } },
   };
