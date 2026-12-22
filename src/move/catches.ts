@@ -13,7 +13,9 @@ export interface HoldFace { id: string; x: number; z: number; nx: number; nz: nu
 export interface Soft extends BoxCol { id: string; kind: 'awning' | 'sign' | 'net' }
 /** deep enough (N.waterDeep) it takes any fall; else it is ground with water on it. `outs`: where he climbs out, if not at its nearest side */
 export interface Water { id: string; x0: number; x1: number; z0: number; z1: number; top: number; floor: number; outs?: readonly Vec[] }
-export interface CatchGeo { holds?: readonly HoldFace[]; softs?: readonly Soft[]; waters?: readonly Water[] }
+/** A moving stair or walkway: whoever stands on it goes from `a` to `b`, the ends of the middle of its top, at `speed` (m/s; N.beltSpeed) */
+export interface Belt { id: string; a: Vec; b: Vec; half: number; speed?: number }
+export interface CatchGeo { holds?: readonly HoldFace[]; softs?: readonly Soft[]; waters?: readonly Water[]; belts?: readonly Belt[] }
 
 /** where a fall ends */
 export interface Ending {
@@ -37,12 +39,14 @@ const TOE = 0.04, toe = new RAPIER.Ball(TOE);
 export class Catches {
   readonly holds: readonly HoldFace[];
   readonly waters: readonly Water[];
+  readonly belts: readonly Belt[];
   readonly softs: { s: Soft; body: RAPIER.RigidBody; broken: boolean }[];
   private readonly byBody = new Map<number, { s: Soft; body: RAPIER.RigidBody; broken: boolean }>();
 
   constructor(readonly phys: Physics, geo: CatchGeo = {}) {
     this.holds = geo.holds ?? [];
     this.waters = geo.waters ?? [];
+    this.belts = geo.belts ?? [];
     this.softs = (geo.softs ?? []).map((s) => ({ s, body: phys.addStatic([s]), broken: false }));
     for (const x of this.softs) this.byBody.set(x.body.handle, x);
     phys.refreshQueries();
@@ -60,6 +64,18 @@ export class Catches {
     for (const x of this.softs) if (x.broken) { x.broken = false; for (let i = 0; i < x.body.numColliders(); i++) x.body.collider(i).setEnabled(true); }
   }
 
+  /** how fast what he stands on takes him along, level (m/s) */
+  beltAt(p: Vec): { x: number; z: number } | null {
+    for (const b of this.belts) {
+      const dx = b.b.x - b.a.x, dy = b.b.y - b.a.y, dz = b.b.z - b.a.z, l = Math.hypot(dx, dz), ux = dx / l, uz = dz / l;
+      const along = (p.x - b.a.x) * ux + (p.z - b.a.z) * uz, side = (p.x - b.a.x) * uz - (p.z - b.a.z) * ux;
+      if (along < 0 || along > l || Math.abs(side) > b.half || Math.abs(p.y - (b.a.y + (dy * along) / l)) > 0.45) continue;
+      // (uphill the controller turns a level step along the slope, and so shortens it by the square of its cosine)
+      const cos = l / Math.hypot(l, dy), v = (b.speed ?? N.beltSpeed) * (dy > 0 ? 1 / cos : cos);
+      return { x: ux * v, z: uz * v };
+    }
+    return null;
+  }
   /** the water these feet are over or in: under `top` by no more than its depth */
   water(p: Vec): Water | null {
     for (const w of this.waters) if (p.x > w.x0 && p.x < w.x1 && p.z > w.z0 && p.z < w.z1 && p.y > w.floor - 1 && p.y < w.top + 0.5) return w;

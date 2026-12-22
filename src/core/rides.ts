@@ -33,6 +33,8 @@ export interface CarShape {
   boxes: BoxCol[]; doors: BoxCol[]; hx: number; hz: number;
   /** A roof to stand on. It is there only for a hero who is over it: whoever rides inside has the car as it is without one */
   lid?: BoxCol;
+  /** the height of a roof that is one of `boxes`, always there: who jumps on it is still aboard (m over the floor) */
+  roof?: number;
   /** what only one car of the train has (its ends, a cab), car by car */
   own?: readonly (readonly BoxCol[])[];
   /** how long its doors take to slide open or shut (s). None: at once */
@@ -60,6 +62,8 @@ export interface RideSpec {
   yaw?: number;
   /** m/s, when it is slower than its kind: a cable car */
   speed?: number;
+  /** a rail's car that hangs: it rolls `deg` to each side, once in so many metres of its way, about a point `over` metres above its floor; not at its stops */
+  sway?: { deg: number; every: number; over: number };
 }
 /** a rider's camera: this far round from straight ahead (rad), this much higher than on foot (m: over the car's waist, down on the streets); and this far before their stop it turns to the door (m) */
 const OUTWARD = 0.8, LIFT = 1.5, ARRIVES = 22;
@@ -84,6 +88,8 @@ const LID = 99;
 const CHOOSE = 8;
 /** how near a landing's gate a hero calls the lift from */
 const CALL = 2.5;
+/** a hanging car swings less and less over the last metres to a stop (m) */
+const STILL = 12;
 /** closing doors move a rider in their way this fast (m/s) */
 const EASE = 1.2;
 /** where a rail car's bogies are, as a part of the way from its middle to its ends */
@@ -408,22 +414,28 @@ export class Ride {
     // a car stands on two bogies and not on its middle, so on a bend its ends keep to the line and do not swing out
     const m = s + ((cars - 1) / 2 - i) * pitch, k = this.spec.car.hz * BOGIE, p = this.track.at(m + k), q = this.track.at(m - k);
     const x = p.x - q.x, y = p.y - q.y, z = p.z - q.z, l = Math.hypot(x, y, z);
-    return { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2, z: (p.z + q.z) / 2, yaw: Math.atan2(x, z), rot: along({ dx: x / l, dy: y / l, dz: z / l }) };
+    const at = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2, z: (p.z + q.z) / 2 }, yaw_ = Math.atan2(x, z), rot = along({ dx: x / l, dy: y / l, dz: z / l }), w = this.spec.sway;
+    if (!w) return { ...at, yaw: yaw_, rot };
+    let far = Infinity;
+    for (const stop of this.stopS) far = Math.min(far, Math.abs(stop - s));
+    const a = (w.deg * Math.PI / 180) * Math.sin((2 * Math.PI * s) / w.every) * Math.min(1, far / STILL), rolled = times(rot, { x: 0, y: 0, z: Math.sin(a / 2), w: Math.cos(a / 2) });
+    const top = rotate(rot, 0, w.over, 0), hung = rotate(rolled, 0, w.over, 0);
+    return { x: at.x + top.x - hung.x, y: at.y + top.y - hung.y, z: at.z + top.z - hung.z, yaw: yaw_, rot: rolled };
   }
   private put(): void { for (const c of this.cars) this.phys.movePlatform(c.body, c.pose.x, c.pose.y, c.pose.z, c.pose.rot); }
 
   /** who carries the hero now; one who leaves keeps the speed they had */
   private board(h: Mover, near: boolean): void {
     const was = this.aboard;
-    const free = h.st === 'move' || h.st === 'dodge' || h.st === 'stun';
+    const free = h.st === 'move' || h.st === 'dodge' || h.st === 'stun', byHand = h.holdsOn;
     let now: number | null = null;
-    if (near && free) {
+    if (near && byHand !== null) { const i = this.cars.findIndex((c) => c.body.handle === byHand); now = i < 0 ? null : i; } else if (near && free) {
       // (a foot on a sill or between two plates can have nothing straight under it)
       const on = h.grounded ? this.under(h.pos) : undefined;
       if (on !== undefined) now = on;
       else if (was !== null) {
         // (in the air from one car to the next, the next has them)
-        const { hx, hz, lid, own } = this.spec.car, ends = (own ? this.spec.pitch! / 2 : hz) + M.bodyRadius, over = (i: number): boolean => { const l = toCar(this.cars[i].pose, h.pos); return Math.abs(l.x) < hx + M.bodyRadius && Math.abs(l.z) < ends && l.y > -0.5 && l.y < CABIN + (this.lidOn[i] ? lid!.y : 0); };
+        const { hx, hz, lid, own, roof = 0 } = this.spec.car, ends = (own ? this.spec.pitch! / 2 : hz) + M.bodyRadius, over = (i: number): boolean => { const l = toCar(this.cars[i].pose, h.pos); return Math.abs(l.x) < hx + M.bodyRadius && Math.abs(l.z) < ends && l.y > -0.5 && l.y < CABIN + (this.lidOn[i] ? lid!.y : roof); };
         if (over(was)) now = was; else if (own) { const i = this.cars.findIndex((_, k) => over(k)); if (i >= 0) now = i; }
       }
     }

@@ -95,6 +95,15 @@ export const MOVES = {
   backCalm: start(2, 's', 'plan: foes hold off'),
 
   // ---- the camera in a fall
+  // ---- what moves (P8)
+  cableSpeed: start(7, 'm/s', 'plan'),
+  cableSway: start(2, 'deg', 'plan: to each side'),
+  cableSwayTime: start(4.5, 's', 'one swing over and back, at full speed'),
+  beltSpeed: start(0.75, 'm/s', 'plan: what an escalator adds'),
+  guardsAtOnce: start(10, 'x', 'plan: of the opening\'s twenty'),
+  guardsPhone: start(6, 'x', 'plan: on a phone'),
+  guardsApart: start(1.2, 's', 'between one who comes in and the next'),
+
   camFrom: start(4, 'm', 'plan: after this much of it'),
   camFromDeadly: start(0.4, 'm', 'and off a deadly edge, so that it is over the edge before the edge is in its way'),
   camTurn: start(0.5, 's', 'plan'),

@@ -87,6 +87,17 @@ export class Climber extends Mover {
   /** hands or feet on something that does not fall */
   get heldFast(): boolean { return this.grounded || this.st === 'hang' || this.st === 'mantle' || this.st === 'climb' || this.st === 'swim'; }
 
+  override get holdsOn(): number | null { return this.lip && (this.st === 'hang' || this.st === 'mantle') ? this.lip.collider.parent()?.handle ?? null : null; }
+  /** a ride takes him along: what his hands hold, and his way over it, go with him */
+  override carry(to: Vec, turned: number): void {
+    const from = { ...this.pos }, c = Math.cos(turned), s = Math.sin(turned);
+    const move = (p: { x: number; y?: number; z: number }) => { const x = p.x - from.x, z = p.z - from.z; p.x = to.x + c * x + s * z; p.z = to.z + c * z - s * x; if (p.y !== undefined) p.y += to.y - from.y; };
+    const turnBy = (n: { nx: number; nz: number }) => { const { nx, nz } = n; n.nx = c * nx + s * nz; n.nz = c * nz - s * nx; };
+    super.carry(to, turned);
+    if (this.lip) { move(this.lip); turnBy(this.lip); if (this.lip.stand) move(this.lip.stand); }
+    if (this.path) for (const p of [this.path.a, this.path.b, this.path.c, this.path.d]) move(p);
+    if (this.ease) move(this.ease);
+  }
   override teleport(p: Vec, facing = this.facing): void {
     super.teleport(p, facing);
     this.wall = null; this.lip = null; this.hold = null; this.water = null; this.path = null; this.ease = null; this.last = null; this.ending = null; this.edge = null; this.near = null;
@@ -180,7 +191,12 @@ export class Climber extends Mover {
     this.guardEdge();
     // an awning or a sign goes under a long fall; it holds him who only steps on to it
     if (this.vel.y < 0 && !this.grounded && st !== 'glide') this.goThrough();
+    // on a moving stair he goes at its speed and his own together
+    const belt = this.grounded ? this.catches.beltAt(this.pos) : null, v = this.vel;
+    if (belt) { v.x += belt.x; v.z += belt.z; }
+    const s = Math.hypot(v.x, v.z);
     super.integrate();
+    if (belt) { const k = s > 1e-6 ? Math.hypot(v.x, v.z) / s : 1; v.x -= belt.x * k; v.z -= belt.z * k; }
     if (st === 'swim') { this.grounded = false; return; }
     this.onFoot = this.grounded && Math.hypot(this.vel.x, this.vel.z) > 0.6 && Math.hypot(this.push.x, this.push.z) > 0.05 ? this.onFoot + DT : 0;
     this.wasDriven = false;

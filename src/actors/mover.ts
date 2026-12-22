@@ -95,6 +95,8 @@ export class Mover {
     this.place.phys.teleport(this.cap, p.x, p.y + BODY_C, p.z);
   }
 
+  /** the body his hands hold, when he hangs from it or climbs over it: a ride takes him along by it */
+  get holdsOn(): number | null { return null; }
   /** a ride moves them: the place and the turn, nothing of what they were doing */
   carry(to: Vec, turned: number): void {
     Object.assign(this.pos, { x: to.x, y: to.y, z: to.z });

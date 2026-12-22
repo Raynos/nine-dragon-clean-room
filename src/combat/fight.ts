@@ -33,6 +33,8 @@ export interface FightSetup {
   ready?: (p: Vec) => boolean;
   /** once the hero has moved and before anybody else does: rides, rescue */
   moved?: () => void;
+  /** Is he on something that moves, with a fight on it (src/move/deck.ts)? Then `moved` comes last, before the world's step: all swing and step against one and the same deck */
+  aboard?: () => boolean;
 }
 
 const STILL: FightControls = { move: { x: 0, y: 0 }, isHeld: () => false, heldFor: () => 0, consume: () => false };
@@ -68,6 +70,7 @@ export class Fight {
   readonly wet: (p: Vec) => boolean;
   readonly ready: (p: Vec) => boolean;
   private readonly moved?: () => void;
+  private readonly onDeck?: () => boolean;
   /** the jiangshi's beat falls on this tick */
   beatNow = false;
   private beats = 0;
@@ -80,7 +83,7 @@ export class Fight {
     this.rng = new Rng(s.seed ?? 1);
     this.wet = s.wet ?? (() => false);
     this.ready = s.ready ?? (() => true);
-    this.moved = s.moved;
+    this.moved = s.moved; this.onDeck = s.aboard;
     this.heroGround = { ...s.hero.pos };
     this.fighter = new Fighter(this, s.hero, s.level, s.tier ?? expectedTier(s.level), !!s.stackKit);
     this.shots = new Shots(this.phys, () => this.hero.pos, () => this.foes, (p) => this.inSmoke(p));
@@ -111,7 +114,7 @@ export class Fight {
     this.fighter.after(look);
     // Aboard, run every capsule and sweep against the same car pose. Shift
     // the whole encounter together just before the physics step.
-    const aboard = this.train.aboard;
+    const aboard = this.train.aboard || !!this.onDeck?.();
     if (!aboard) { this.moved?.(); this.train.moved(); }
     if (this.hero.grounded) Object.assign(this.heroGround, this.hero.pos);
     this.cutLine();

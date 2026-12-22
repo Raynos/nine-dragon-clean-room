@@ -15,7 +15,7 @@ export interface Station { id: string; name: string; at: Vec; /** which way he l
 export const LANES = ['bare', 'awnings', 'net', 'water', 'hooks', 'ledges'] as const;
 export type LaneId = (typeof LANES)[number];
 export interface Drop { height: number; /** the edge is at this z, and the way down is +z of it */ edge: number; x: Record<LaneId, number> }
-export interface Yard { geo: PlaceGeo; catches: Required<CatchGeo>; stations: Station[]; drops: Drop[]; steps: { height: number; at: Vec }[]; /** the way up the tower, landing by landing */ route: Vec[] }
+export interface Yard { geo: PlaceGeo; catches: Required<Omit<CatchGeo, 'belts'>> & CatchGeo; stations: Station[]; drops: Drop[]; steps: { height: number; at: Vec }[]; /** the way up the tower, landing by landing */ route: Vec[] }
 
 const N_ = Math.PI, S_ = 0, W_ = -Math.PI / 2;
 
