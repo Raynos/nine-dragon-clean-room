@@ -374,7 +374,7 @@ shape, big blocks:
 
 | Part, with all it carries     | Blocks | Falls     | What falls             |
 |-------------------------------|-------:|----------:|------------------------|
-| Start hall, square, new stair |  3,633 |    **25** | temple, floor under it |
+| Start hall, square, new stair |  3,639 |     **0** | mended at 07:50       |
 | Main tower with the railway   |  5,461 |    **62** | bridge E -130          |
 | Gauge, great arch, high       |  7,318 |    **33** | huts, homes, one wall  |
 | bridges                       |        |           | piece at the foot      |
@@ -386,7 +386,16 @@ shape, big blocks:
 | Dam and ferry house, no lake  |    646 |     **0** |                        |
 | Cable car stations            |     32 |     **0** |                        |
 
-Run on 22 December, 07:05. Before that the test was kinder than the drawing in four ways, and
+Run on 22 December, 07:05, the hall at 07:50. The hall also stands at 1.2 times the wind; its
+hardest place is at 81%. The Gauge's number is no result: eleven edge beams at the steps of its
+spiral street are pinned at two heights, and the run now refuses that.
+
+**No zero here is final yet.** When a tall thing leans, its weight pushes it over further. The
+tester can drop that extra load for every building in a round, as soon as one block anywhere is
+close to buckling. Until the run prints that the leaning load was counted in its last round, a
+zero says only that the thing stands without it.
+
+Before 07:05 the test was kinder than the drawing in four ways, and
 the zeros from then are void:
 
 - The edge beams of the ring streets weighed 11 kN/m3 and not 24.5.
@@ -394,7 +403,8 @@ the zeros from then are void:
   a wall of half a metre along each side, and is tested like that.
 - A house counted as a closed box. Until its open front has a frame it now counts with
   1/1.8 of its strength in concrete and brick, 1/1.6 in timber. That is what drops the
-  huts and the temple.
+  huts. The temple has six heavy timber posts under its lowest eaves now, and eaves of
+  timber and no longer 1.2 m of solid concrete.
 - The beams under the west road ended 0.4 m above their legs and hung from the road.
 
 All zeros here are big blocks, which prove nothing by themselves; see below. The stairs
