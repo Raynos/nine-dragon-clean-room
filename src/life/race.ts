@@ -12,11 +12,13 @@ export interface RaceData {
   /** what the legs ask, measured on the real roofs: the widest gap, and the longest slip under it (m) */
   legs: readonly { gap: number; slip: number }[];
   /** seconds in which the other one gets to each gate after the first */
-  rival: { who: string; at: readonly number[] };
+  rival: { who: string; at: readonly number[]; /** the way he really ran it, a place every so many seconds. Without one he goes straight from gate to gate */ path?: { every: number; at: readonly Vec[] } };
 }
 /** the rules of plan/zone.md, part 3.3 */
 export const RULES = { gap: 11, slip: MOVES.fallDeadly.value, land: 200 } as const;
 const apart = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
+
+const between = (a: Vec, b: Vec, u: number): Vec => { const k = Math.min(1, Math.max(0, u)); return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, z: a.z + (b.z - a.z) * k }; };
 
 export function raceFaults(r: RaceData): string[] {
   const out: string[] = [], n = r.gates.length, bad = (why: string): void => { out.push(`${r.id}: ${why}`); };
@@ -44,10 +46,12 @@ export class Race {
   constructor(readonly data: RaceData, private readonly saved: Races, private readonly earner: Earner, private readonly clock: Clock) {}
   /** where the other one is */
   rival(t = this.t): Vec {
-    const { gates, rival: { at } } = this.data, n = at.findIndex((x) => x > t);
+    const { gates, rival: { at, path } } = this.data;
+    if (path) { const u = Math.max(0, t / path.every), i = Math.min(path.at.length - 1, Math.floor(u)); return between(path.at[i], path.at[Math.min(path.at.length - 1, i + 1)], u - i); }
+    const n = at.findIndex((x) => x > t);
     if (n < 0) return gates[gates.length - 1].at;
     const from = gates[n].at, to = gates[n + 1].at, t0 = at[n - 1] ?? 0, k = (t - t0) / (at[n] - t0);
-    return { x: from.x + (to.x - from.x) * k, y: from.y + (to.y - from.y) * k, z: from.z + (to.z - from.z) * k };
+    return between(from, to, k);
   }
   /** seconds he is ahead of the other one at the last gate, or behind below nought */
   lead = 0;
@@ -59,6 +63,8 @@ export class Race {
     const last = rival.at[rival.at.length - 1];
     if (this.next === gates.length) this.end(this.t <= last); else if (this.t > last * SLOW) this.end(false);
   }
+  /** he fell, and lives: the gate he came to last is where he goes on from. The clock runs all the while */
+  get back(): Vec { return this.data.gates[this.next - 1].at; }
   /** he stops. It is no shame, and it costs nothing */
   leave(): void { if (!this.over) this.end(false); }
   private end(won: boolean): void {

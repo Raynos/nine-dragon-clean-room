@@ -14,7 +14,7 @@ export const WHOLE: Share = {
   card: Object.fromEntries(Object.keys(CARD).map((k) => [k, { word: `yard ${k}`, more: 'A sentence about it.' }])),
   camps: [
     { id: 'yard-crew', kind: 'emptying-crew', at: 'yard-1', level: 1, foes: { cleaver: 3, runner: 1 }, after: 'the lamp is on', takes: 'nobody shoves him back' },
-    { id: 'yard-toll', kind: 'toll-stair', at: 'yard-2', level: 2, foes: { cleaver: 2, 'toll-gun': 1, docker: 1 }, after: 'a stall', takes: 'nobody throws sacks' },
+    { id: 'yard-toll', kind: 'toll-stair', at: 'yard-2', level: 2, foes: { cleaver: 2, tollgun: 1, docker: 1 }, after: 'a stall', takes: 'nobody throws sacks' },
     { id: 'yard-gate', kind: 'company-gate', at: 'yard-3', level: 2, foes: { baton: 4 }, after: 'a chair in the gate', takes: 'no guards come' },
   ],
   wanderers: [{ id: 'yard-walk', at: 'yard-4', level: 1, foes: { cleaver: 2 } }],

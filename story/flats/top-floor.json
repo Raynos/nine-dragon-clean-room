@@ -1,0 +1,13 @@
+{
+  "id": "top-floor", "name": "A whole top floor", "price": 20000, "says": "Windows on three sides, and nobody overhead", "size": [12, 12, 4],
+  "places": [
+    {"id": "back", "on": "wall", "at": [-4.8, 2, -5.95], "turn": 0, "room": [1.4, 1.6, 0.1], "n": 6, "step": [1.9, 0, 0]},
+    {"id": "right", "on": "wall", "at": [5.95, 2, -4.4], "turn": -90, "room": [1.4, 1.6, 0.1], "n": 5, "step": [0, 0, 1.9]},
+    {"id": "low", "on": "shelf", "at": [-5.75, 0.6, -4.8], "turn": 90, "room": [0.5, 0.55, 0.4], "n": 16, "step": [0, 0, 0.6]},
+    {"id": "middle", "on": "shelf", "at": [-5.75, 1.25, -4.8], "turn": 90, "room": [0.5, 0.55, 0.4], "n": 16, "step": [0, 0, 0.6]},
+    {"id": "high", "on": "shelf", "at": [-5.75, 1.9, -4.8], "turn": 90, "room": [0.5, 0.55, 0.4], "n": 16, "step": [0, 0, 0.6]},
+    {"id": "stand", "on": "shelf", "at": [-2.4, 1, 0], "turn": 0, "room": [0.5, 0.55, 0.4], "n": 8, "step": [0.7, 0, 0]},
+    {"id": "corner", "on": "floor", "at": [-4, 0, -4.9], "turn": 0, "room": [1.4, 2.6, 1.4], "n": 6, "step": [1.7, 0, 0]},
+    {"id": "window", "on": "floor", "at": [4.6, 0, -3.4], "turn": -90, "room": [1.4, 2.6, 1.4], "n": 5, "step": [0, 0, 1.9]}
+  ]
+}
