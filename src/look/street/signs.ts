@@ -26,6 +26,10 @@ import roast from '../../screens/art/street-roast.webp';
 import tailor from '../../screens/art/street-tailor.webp';
 import tea from '../../screens/art/street-tea.webp';
 import umbrella from '../../screens/art/street-umbrella.webp';
+import bulb from '../../screens/art/work-bulb.webp';
+import fan from '../../screens/art/work-fan.webp';
+import washing from '../../screens/art/work-washing.webp';
+import wire from '../../screens/art/work-wire.webp';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type N = any;
@@ -39,15 +43,16 @@ export const CUT = {
   neonTea: { url: neonTea, x: 0, y: 276, w: 384, h: 384, size: [1.2, 1.2], dull: .45, tubes: neonTeaTubes, light: [.35, 1, .75] }, neonFish: { url: neonFish, x: 388, y: 276, w: 384, h: 384, size: [1.2, 1.2], dull: .45, tubes: neonFishTubes, light: [1, .5, .25] }, neonScissors: { url: neonScissors, x: 776, y: 276, w: 384, h: 384, size: [1.2, 1.2], dull: .45, tubes: neonScissorsTubes, light: [1, .45, .8] },
   barber: { url: barber, x: 1164, y: 276, w: 184, h: 511, size: [.54, 1.5], dull: .7 }, bones: { url: bones, x: 1352, y: 276, w: 174, h: 511, size: [.51, 1.5], dull: .9 }, boot: { url: boot, x: 1530, y: 276, w: 264, h: 384, size: [.55, .8], dull: .6 }, umbrella: { url: umbrella, x: 1798, y: 276, w: 246, h: 246, size: [.8, .8], dull: .6 },
   step: { url: step, x: 0, y: 664, w: 256, h: 172, size: [.4, .27], dull: .92 }, rubbish: { url: rubbish, x: 260, y: 664, w: 256, h: 172, size: [.4, .27], dull: .4 }, room: { url: room, x: 520, y: 664, w: 256, h: 172, size: [.4, .27], dull: .97 }, dog: { url: dog, x: 780, y: 664, w: 256, h: 172, size: [.4, .27], dull: .85 },
+  bulb: { url: bulb, x: 0, y: 840, w: 112, h: 180, size: [.37, .6], dull: .6 }, fan: { url: fan, x: 116, y: 840, w: 166, h: 180, size: [.55, .6], dull: .5 }, washing: { url: washing, x: 286, y: 840, w: 256, h: 170, size: [.45, .3], dull: .45 }, wire: { url: wire, x: 546, y: 840, w: 508, h: 122, size: [1.6, .39], dull: .85 },
 } as const satisfies Record<string, Cut>;
 export type SignName = keyof typeof CUT;
 
 /** which trades have a board somebody painted for them */
-export const PAINTED: Partial<Record<Trade, SignName>> = { fruit: 'grocer', tea: 'tea', electric: 'radio', roast: 'roast', noodles: 'noodles', tailor: 'tailor' };
+export const PAINTED: Partial<Record<Trade, SignName>> = { fruit: 'grocer', tea: 'tea', electric: 'radio', roast: 'roast', noodles: 'noodles', tailor: 'tailor', hardware: 'wire' };
 /** those that hang from an iron arm over the street, and whether they are a board or cut to a shape */
-export const HUNG_OUT: readonly { name: SignName; shape: boolean }[] = [{ name: 'barber', shape: false }, { name: 'bones', shape: false }, { name: 'key', shape: true }, { name: 'boot', shape: true }, { name: 'umbrella', shape: true }];
+export const HUNG_OUT: readonly { name: SignName; shape: boolean }[] = [{ name: 'barber', shape: false }, { name: 'bones', shape: false }, { name: 'key', shape: true }, { name: 'boot', shape: true }, { name: 'umbrella', shape: true }, { name: 'bulb', shape: true }, { name: 'fan', shape: true }];
 export const TUBES: readonly SignName[] = ['neonTea', 'neonFish', 'neonScissors'];
-export const BY_DOORS: readonly SignName[] = ['step', 'rubbish', 'room', 'dog'];
+export const BY_DOORS: readonly SignName[] = ['step', 'rubbish', 'room', 'dog', 'washing'];
 
 /** `at` is its middle; it looks along +z of the matrix. A sign seen from both sides is two of them, back to back */
 export interface StreetPrint { name: SignName; at: THREE.Matrix4 }

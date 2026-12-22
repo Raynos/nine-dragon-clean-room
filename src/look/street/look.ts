@@ -5,6 +5,7 @@
 import type * as THREE from 'three/webgpu';
 import { Block } from '../kit/block';
 import { Shape, type Lamp } from '../parts/shape';
+import { BY_HAND, byHand, handSolids } from './by-hand';
 import { build, dress, inTheLens } from './dress';
 import type { StreetPlan } from './plan';
 import type { Turned } from '../light/boxes';
@@ -15,12 +16,12 @@ export interface StreetLook {
   look: { shapes: Record<string, Shape>; green: Block['leaves']; cloth: Block['washing']; awnings: Block['awnings']; goods: Block['goods']; wet: Shape };
   /** `yaw` in radians about y, and the same turn as the light reads it */ solids: Yawed[];
   /** what only the lens meets: awnings, balconies, signs */ lens: Yawed[];
-  lamps: Lamp[]; /** the painted signs, in a material of their own: empty until their pictures are there, and none without a browser */ things: THREE.Object3D[]; /** parts that found no room beside the free way and were left out */ none: number;
+  lamps: Lamp[]; /** the painted signs and what was put there by hand (by-hand.ts), in materials of their own: empty until their pictures are there, and none without a browser */ things: THREE.Object3D[]; /** parts that found no room beside the free way and were left out */ none: number;
 }
 const yawed = (q: Turned): Yawed => ({ ...q, yaw: q.rot ? 2 * Math.atan2(q.rot.y, q.rot.w) : 0 });
 /** `also` hangs what the place has of its own: stalls, a stair, a sign. */
 export function streetLook(plan: StreetPlan, also?: (b: Block) => void): StreetLook {
   const { pieces, solids } = dress(plan), b = new Block({ ground: plan.way[0]!.at[1] }), wet = new Shape(), prints: StreetPrint[] = []; let none = 0;
   for (const p of pieces) none += build(p, b, wet, prints); also?.(b);
-  return { look: { shapes: { [plan.id]: b.walls }, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods, wet }, lamps: b.walls.lamps, things: prints.length && typeof document !== 'undefined' ? [signsOf(prints)] : [], none, solids: solids.map(yawed), lens: inTheLens(plan, pieces).map(yawed) };
+  return { look: { shapes: { [plan.id]: b.walls }, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods, wet }, lamps: b.walls.lamps, things: typeof document === 'undefined' ? [] : [...(prints.length ? [signsOf(prints)] : []), ...(BY_HAND[plan.id] ? [byHand(plan.id)] : [])], none, solids: [...solids.map(yawed), ...handSolids(plan.id)], lens: inTheLens(plan, pieces).map(yawed) };
 }

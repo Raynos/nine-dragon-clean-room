@@ -47,7 +47,7 @@ function houses(plan: StreetPlan, f: Front): House[] {
   return cuts.slice(1).map((x1, i): House => {
     const x0 = cuts[i]!, wide = x1 - x0, own = seed + i * 101, d = dice(own), feet = [footAt(f, x0), footAt(f, x1)], at: V3 = [f.left[0] + Math.cos(t) * x0, 0, f.left[1] - Math.sin(t) * x0], doors = f.doors.filter((q) => q.at > x0 && q.at < x1).map((q) => ({ ...q, at: q.at - x0 })).sort((a, b) => a.at - b.at);
     let room = Infinity, over = Infinity; for (let x = 0; x <= wide + .01; x += wide / 6) { const q = onWay(plan.way, at[0] + Math.cos(t) * x, at[2] - Math.sin(t) * x); room = Math.min(room, q.off - q.free / 2); over = Math.min(over, q.off + q.free / 2); }
-    const ground = Math.max(...feet, ...doors.map((q) => q.y + q.high - GROUND + .5)) + GROUND, top = Math.max(ground + .4, f.top - d() * Math.min(1.4, (f.top - ground) * .15)), storey = 2.75 + d() * .4, floors = Math.max(0, Math.round((top - ground) / storey)), h: House = { front: f, at, turn, wide, low: Math.min(...feet) - .4, ground, top, deep: f.deep, storey: floors ? (top - ground) / floors : 0, floors, bays: [], room, over, seed: own };
+    const ground = Math.max(...feet, ...doors.map((q) => q.y + q.high - GROUND + .5)) + GROUND, top = Math.max(ground + .4, f.top - d() * Math.min(1.4, (f.top - ground) * .15)), storey = 2.75 + d() * .4, floors = Math.max(0, Math.round((top - ground) / storey)), h: House = { front: f, at, turn, wide, low: Math.min(...feet) - .4, ground, top, deep: Math.max(2.6, f.deep) /* (or its shops look out at its back) */, storey: floors ? (top - ground) / floors : 0, floors, bays: [], room, over, seed: own };
     const bay = (a: number, b: number, kind: Bay['kind'], door?: FrontDoor): void => { const g = [footAt(f, x0 + a), footAt(f, x0 + b)]; h.bays.push({ x0: a, x1: b, low: Math.min(...g) - .4, base: door ? door.y : Math.max(...g) + .04, kind, door, seed: own + h.bays.length * 7 }); };
     const fill = (a: number, b: number): void => {
       const w = b - a; if (w < .02) return; const shops = (f.ground ?? 'shops') === 'shops', n = shops ? Math.max(1, Math.round(w / 3.9)) : Math.max(1, Math.round(w / 3));
@@ -161,6 +161,17 @@ function drawHouse(s: Shape, h: House, u: Upper): void {
     for (const b of h.bays) if (b.kind !== 'shop' && b.kind !== 'door' && b.x1 - b.x0 > 1.6) { const x = (b.x0 + b.x1) / 2, y = b.base + 2.82; s.tube([[x, y + .12, 0], [x, y + .2, .3], [x, y + .05, .48]], .014, IRON, 5); s.tube([[x, y - .06, .48], [x, y + .06, .48]], .11, { scan: 'metal-green', tint: [.8, .9, .85], grime: .7 }, 8, true); s.tube([[x, y - .1, .48], [x, y - .05, .48]], .05, { scan: 'plain', tint: [1, .72, .4], glow: .8 }, 6, true); s.lamp({ at: [x, y - .25, .55], colour: b.seed % 4 === 0 ? [.75, .95, 1] : WARM, power: 20, reach: 7, kind: 'lamp' }); }
   });
 }
+/** The upper floors of a street's house on any wall, for a tower that rises over a street: windows with rooms, curtains and people, balconies, cages, washing,
+ *  coolers, rooms hung out, pipes and the roof's edge. `left` and `right` as somebody sees them who stands before the wall; `from` and `top` are heights.
+ *  `reach`: how far it may stand out over the way, 1.25 m at most. Long walls are cut into houses 5 to 8.5 m wide. Says what stands in the way of light. */
+export function facade(b: Block, o: { left: readonly [number, number]; right: readonly [number, number]; from: number; top: number; seed: number; reach?: number }): Turned[] {
+  const front: Front = { id: `facade ${o.seed}`, left: o.left, right: o.right, foot: [o.from, o.from], top: o.top, deep: 2.6, doors: [] }, long = longOf(front), n = Math.max(1, Math.round(long / 6.8)), t = turnOf(front) * Math.PI / 180, out: Turned[] = [];
+  for (let i = 0; i < n; i++) {
+    const seed = o.seed * 97 + i * 101, d = dice(seed), x = long * i / n, top = i ? o.top - d() * Math.min(1.4, (o.top - o.from) * .15) : o.top, floors = Math.max(1, Math.round((top - o.from) / (2.75 + d() * .4))), h: House = { front, at: [o.left[0] + Math.cos(t) * x, 0, o.left[1] - Math.sin(t) * x], turn: turnOf(front), wide: long / n, low: o.from, ground: o.from, top, deep: 2.6, storey: (top - o.from) / floors, floors, bays: [], room: 9, over: 2 * ((o.reach ?? 1.25) + 1), seed }, hung: Hung[] = [], u = upper(h, hung);
+    drawHouse(b.walls, h, u); for (const q of hung) b.hang(q.part as PartName, q.at, q.turn, q.ask); out.push(solidsOf(h, u)[1]!);
+  }
+  return out;
+}
 function solidsOf(h: House, u: Upper): Turned[] {
   const half = h.turn * Math.PI / 360, rot = { x: 0, y: Math.sin(half), z: 0, w: Math.cos(half) }, box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number): Turned => { const [x, y, z] = from(h, (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); return { x, y, z, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: (z1 - z0) / 2, rot }; };
   // (a shop stands back behind its front, so that its light gets out)
@@ -204,7 +215,7 @@ function drawWire(s: Shape, q: Hung): void {
   const W = q.ask.wide!, X = q.ask.out!, cold = q.ask.open!, y = (x: number): number => -.32 * Math.sin(x / W * Math.PI), h = y(X), [tint, light]: readonly [RGB, RGB] = cold ? [[.8, .95, 1], [.72, .9, 1]] : [[1, .74, .42], WARM];
   s.tube(Array.from({ length: 9 }, (_, i): V3 => [W * i / 8, y(W * i / 8), 0]), .011, IRON, 4); s.tube([[X, h, 0], [X, h - .2, 0]], .012, IRON, 4);
   s.tube([[X, h - .2, 0], [X, h - .3, 0]], .06, IRON, 9, true); s.tube([[X, h - .3, 0], [X, h - .37, 0]], .21, { scan: 'metal-green', tint: [.9, 1, .9], grime: .6, wet: .5 }, 12, true); s.tube([[X, h - .46, 0], [X, h - .37, 0]], .05, { scan: 'plain', tint, glow: .9 }, 7, true);
-  s.lamp({ at: [X, h - .55, 0], colour: light, power: 38, reach: 10, kind: 'lamp' });
+  s.lamp({ at: [X, h - .55, 0], colour: light, power: 105, reach: 14, kind: 'lamp' });
 }
 interface Strip { /** how far it is paved at both ends, to the side -1 and to the side 1 */ out: readonly [readonly [number, number], readonly [number, number]]; a: WayPoint; b: WayPoint; from: number; to: number; na: readonly [number, number]; nb: readonly [number, number]; half: number }
 const PAVED = 4.5, STONE: Paint = { scan: 'paving-slabs', tint: [.62, .6, .6], wet: .8, grime: .55 };

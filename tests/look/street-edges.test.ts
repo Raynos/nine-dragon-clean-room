@@ -2,7 +2,7 @@ import * as THREE from 'three/webgpu';
 import { describe, expect, it } from 'vitest';
 import { Block } from '../../src/look/kit/block';
 import { Shape } from '../../src/look/parts/shape';
-import { build, dress, winding } from '../../src/look/street/dress';
+import { build, dress, facade, winding } from '../../src/look/street/dress';
 import { HEAD, faults, joinRails, onWay, type StreetPlan } from '../../src/look/street/plan';
 import { streetLook } from '../../src/look/street/look';
 import { CUT, type StreetPrint } from '../../src/look/street/signs';
@@ -65,5 +65,9 @@ describe('a street\'s free way, its rock, rails, signs and ends', () => {
     const turns = (rise: number): StreetPlan => ({ id: 'w', seed: 2, fronts: [], way: [{ at: [0, 0, 0], free: 2, steps: 12 }, { at: [0, rise, -8], free: 2 }, { at: [3, rise, -8], free: 2, steps: 12 }, { at: [3, rise * 2, 0], free: 2 }] });
     const below = (plan: StreetPlan): { n: number; wide: number } => { const s = new Shape(), g = new Shape(); for (const p of dress(plan).pieces) p.draw(s, g); let n = 0, wide = 0; const q = s.build(), at = q.attributes.position!, k = q.index!, v = (i: number): THREE.Vector3 => new THREE.Vector3().fromBufferAttribute(at as THREE.BufferAttribute, k.getX(i)); for (let i = 0; i < k.count; i += 3) if (v(i + 1).sub(v(i)).cross(v(i + 2).sub(v(i))).normalize().y < -.6) n++; const f = g.build().attributes.position!; for (let i = 0; i < f.count; i++) wide = Math.max(wide, -f.getX(i)); return { n, wide }; };
     expect(winding(turns(2.4))).toBe(true); expect(winding(TRIAL)).toBe(false); const up = below(turns(2.4)); expect(up.n).toBeGreaterThanOrEqual(6); expect(up.wide).toBeLessThan(2); expect(below({ ...EDGES, fronts: [] }).n).toBe(0);
+  });
+  it('gives a tower the same floors as a street, light enough and within its wall', () => {
+    const b = new Block(), solids = facade(b, { left: [0, 0], right: [14, 0], from: 20, top: 40, seed: 3 }); expect(solids).toHaveLength(2); expect(b.triangles).toBeGreaterThan(3000); expect(b.triangles).toBeLessThan(90_000); expect(b.walls.panes.length).toBeGreaterThan(20); expect(b.walls.panes.filter((q) => q.lit > 0).length / b.walls.panes.length).toBeGreaterThan(.2);
+    for (const q of b.walls.panes) { expect(q.at[1]).toBeGreaterThan(20); expect(q.at[1]).toBeLessThan(40); expect(q.at[0]).toBeGreaterThan(-.1); expect(q.at[0]).toBeLessThan(14.1); } console.log('a facade 14 m wide and 20 m high:', b.triangles, 'triangles');
   });
 });

@@ -11,7 +11,9 @@ const SILL = .3;
 function points(b: Block, ground: Shape | null, see: (p: P3) => void, /** what lies above this as a whole is left out */ roof = Infinity): void {
   for (const s of [b.walls, b.leaves, b.washing, b.awnings, b.goods, ...(ground ? [ground] : [])]) {
     if (!s.triangles) continue; const g = s.build(), at = g.attributes.position!, idx = g.index!, p = (i: number): P3 => [at.getX(i), at.getY(i), at.getZ(i)];
-    for (let t = 0; t < idx.count; t += 3) { const c = [p(idx.getX(t)), p(idx.getX(t + 1)), p(idx.getX(t + 2))] as const; if (c[0][1] > roof && c[1][1] > roof && c[2][1] > roof) continue; for (const [a, q] of [[c[0], c[1]], [c[1], c[2]], [c[2], c[0]]] as const) { const n = Math.max(1, Math.ceil(Math.hypot(q[0] - a[0], q[1] - a[1], q[2] - a[2]) / .2)); for (let i = 0; i < n; i++) see([a[0] + (q[0] - a[0]) * i / n, a[1] + (q[1] - a[1]) * i / n, a[2] + (q[2] - a[2]) * i / n]); } }
+    for (let i = 0; i < at.count; i++) if (at.getY(i) <= roof) see(p(i));
+    // (every corner is seen by now: only what is longer than a step needs more)
+    for (let t = 0; t < idx.count; t += 3) for (let e = 0; e < 3; e++) { const i = idx.getX(t + e), j = idx.getX(t + (e + 1) % 3); if (at.getY(i) > roof && at.getY(j) > roof) continue; const x = at.getX(j) - at.getX(i), y = at.getY(j) - at.getY(i), z = at.getZ(j) - at.getZ(i), n = Math.ceil(Math.hypot(x, y, z) / .2); for (let k = 1; k < n; k++) see([at.getX(i) + x * k / n, at.getY(i) + y * k / n, at.getZ(i) + z * k / n]); }
   }
 }
 /** what stands in the free way, and what stands before a door: of a whole street, or only of what is added */
