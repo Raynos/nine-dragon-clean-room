@@ -1537,7 +1537,7 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 |---|---|---|
 | high bridges | sliding shoes go to 245% and 213% with | bridges, 2281d159 |
 | E and W | the real Gauge; being mended | |
-| d.tem0, Temple | 220 of 3,773 blocks fell, with the Kitchen | under, e41b4b3c |
+| d.tem0, Temple | 220 of 3,773 blocks fell with the Kitchen | under, e41b4b3c |
 | Street | Line; a back wall is drawn, not tested yet | |
 | d.tie*, thin | 35 of 1,019 fell; mended, runs tonight | under, e41b4b3c |
 | towers' bridges | | |
