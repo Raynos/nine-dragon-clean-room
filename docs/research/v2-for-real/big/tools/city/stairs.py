@@ -44,7 +44,7 @@ def flight(f,id,a,b,y0,y1,w,n,g,dist,on,skin,rails=(),waist=WAIST,free=0.,**k):
             c0,c1=max(.05,.12+(L-.24)*v/m+.03-lean),.12+(L-.24)*(v+1)/m-.03-lean; A_,Z_=((x0+ux*c+sx*q*o,y0+s*c+hh,z0+uz*c+sz*q*o) for c in (c0,c1)); add('flight',f'{id}{"l" if q<0 else "r"}{v}.rail',(lambda m_:(m_[0],m_[1]-dp/2,m_[2]))(tuple((e_+f_)/2 for e_,f_ in zip(A_,Z_))),(math.dist(A_,Z_),dp,.1),yw,on=[id],g=g,dist=dist,ends3=(A_,Z_),truss=True,strong='steel' if own else None,rho=1.2 if own else 24.5)
         if skin['rail']=='solid':
             for i in range(1,n): c=(i-.5)*t; y=y0+i*r; dress((x0+ux*c+sx*q*o,y+RAIL/2-.06,z0+uz*c+sz*q*o),(t+.01,RAIL+.12,.12),yw,0,skin['wall'],dist=dist)
-            pipe((P0[0],P0[1]+.02,P0[2]),(P1[0],P1[1]+.02,P1[2]),.05,skin['hand'])
+            up_=r*.5+.03; pipe((P0[0],P0[1]+up_,P0[2]),(P1[0],P1[1]+up_,P1[2]),.05,skin['hand'])      # clear of the stepped top of the wall, or it would show only between the steps
         else:
             for h,rr in ((0,.035),(-.35,.018),(-.68,.018)): pipe((P0[0],P0[1]+h,P0[2]),(P1[0],P1[1]+h,P1[2]),rr,skin['hand'])
             m=max(2,round((n-1)/4))
@@ -317,7 +317,7 @@ POST=.6                                                   # half the width of th
 def ring_stair(T,j,i0,skin,floor=False,vault=False):
     """a stair in the hollow, in front of the ring streets, from ring j up to ring j+1: one straight flight for each bay, round the curve. No street is cut.
     What carries it: at the two streets a stub cast to the tip of the street's own bracket; the landing next to the lower one stands on such a stub, the last but one lies on the tips of the brackets above it; those between lie on beams that come straight out of the tower's inner walls, high over the street"""
-    nm,n,rc,lg,ring,x0,z0=T['name'],T['n'],T['rc'],T['lg'],T['ring'],T['x'],T['z']; ya,yb=T['TL'][j],T['TL'][j+1]+(T['helix']/n if T['helix'] else 0); H=yb-ya; yl=yb-T['helix']/n; ro=rc-lg-.15; ri=ro-LANE; rl=(ri+ro)/2; sk=SKIN[skin]; ch=2*rl*math.sin(math.pi/n); kw=dict(dist=T['d']); tag=f'{nm}.st{j}.{i0}'; G=lambda q:f'{tag}.g{q}'     # every landing is a building of its own, with what holds it and the flight that goes up from it. The flight that goes up from it hangs on it by a hinge, and its top stands on a steel rocker under the next landing: so the tower can settle and sway without tearing the stair
+    nm,n,rc,lg,ring,x0,z0=T['name'],T['n'],T['rc'],T['lg'],T['ring'],T['x'],T['z']; ya,yb=T['TL'][j],T['TL'][j+1]+(T['helix']/n if T['helix'] else 0); fl=dict(c=(x0,ya-.1,z0),size=(1.36*(rc-3),.6,1.36*(rc-3))) if floor and nm=='drum' else None; ya=fl['c'][1]+fl['size'][1]/2 if fl else ya; H=yb-ya; yl=yb-T['helix']/n; ro=rc-lg-.15; ri=ro-LANE; rl=(ri+ro)/2; sk=SKIN[skin]; ch=2*rl*math.sin(math.pi/n); kw=dict(dist=T['d']); tag=f'{nm}.st{j}.{i0}'; G=lambda q:f'{tag}.g{q}'     # every landing is a building of its own, with what holds it and the flight that goes up from it. The flight that goes up from it hangs on it by a hinge, and its top stands on a steel rocker under the next landing: so the tower can settle and sway without tearing the stair
     most=ch-1.5; ns=next(q for q in range(3,40) if (lambda h,m:(m-1)*h/m/math.tan(math.radians(36.8))<=most)(H/q,risers(H/q))); h=H/ns; m,t=run_of(h,most,.262); hl=(ch-(m-1)*t)/2
     th=lambda i:2*math.pi*i/n; P_=lambda i,r,e=0.:(x0+math.cos(th(i))*r-math.sin(th(i))*e,z0+math.sin(th(i))*r+math.cos(th(i))*e); ids=[]
     def fins(k,y):                                         # the part of an inside wall that is at height y, and the other parts
@@ -342,6 +342,9 @@ def ring_stair(T,j,i0,skin,floor=False,vault=False):
     if vault: pass
     elif floor:
         for q in (0,1): c,s,yw=ring(ri-.3,ro,ya-1.6,ya-(.4 if q==0 else 0.),i0+q,2*hl+.3 if q==0 else 1.8,True); X(q,add('foundation',f'{tag}.foot{q}',c,s,yw,on='rock',clear=[f'{nm}.floor'],col=CONC,g=G(q),**kw)) if q==0 else add('foundation',f'{tag}.foot{q}',c,s,yw,on='rock',clear=[f'{nm}.floor'],col=CONC,g=G(q),**kw)
+        if fl:                                            # the floor of the hollow lies a hand higher than the rock round it, and there is water on both: between floor and landing one would stand 0.65 m deep. A slab at the height of the floor closes the gap
+            e=fl['size'][0]/2/max(abs(math.cos(th(i0))),abs(math.sin(th(i0))))+.04; c,s,yw=ring(e,ri-.02,ya-.4,ya,i0,2*hl,True)
+            if ri-e>.3: add('foundation',f'{tag}.apron',c,s,yw,on='rock',clear=[f'{nm}.floor',ids[0],f'{tag}.foot0'],mat=0,col=sk['step'],g=f'{tag}.apron',**kw)
     else: X(0,stub(0,ya,ri+.2,j)); X(1,stub(1,ya,ri+.2,j))
     X(ns,stub(ns,yb,ri+.2,j+1))
     k=(i0+ns-1)%n; br=[f'{nm}.{j+1}.{k}.bracket{q}' for q in (1,2)]; c,s,yw=ring(ri+.15,rc-lg*.97,yl-5.4,yb-h-.4,k,1.05,True); X(ns-1,add('beam',f'{tag}.tip',c,s,yw,on=br[1:],fix=br[1:],col=OLD,g=G(ns-1),**kw)); c,s,yw=ring(rc-lg*.97,rc-lg*.68,yl-5.4,yl-3.82,k,1.05,True); add('beam',f'{tag}.tip2',c,s,yw,on=br,fix=br,col=OLD,g=G(ns-1),**kw)     # the last landing but one is held by the tips of two brackets of the street above

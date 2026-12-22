@@ -421,6 +421,14 @@ def cliffways():
             if p['id'] in IX and abs(p['c'][1]-p['size'][1]/2-top)<.25 and h>0 and abs(e[1][1]-e[0][1])>.7*h and abs(abs(m)-L)<.35 and min(e[0][1],e[1][1])<B_ and max(e[0][1],e[1][1])>-B_: S.setdefault(m>0,[]).append(p)
         for v in S.values(): n+=opening(q['id'],v)
     return n
+FALL=('drum E-54','drum E-100','drum E-147')               # mission 4: he comes down on these three bridges one after the other, crosses the deck and jumps off its other side
+def landings():
+    """4 m of the painted rail open on both sides, in the middle of each of these decks. The halls on them give way in kit.py"""
+    for n_ in FALL:
+        if n_ not in IX: continue
+        q=P[IX[n_]]; a=math.radians(q['yaw']); x,y,z=q['c']; w=q['size'][2]/2
+        for s_ in (-1,1): gate(x+s_*w*math.sin(a),z+s_*w*math.cos(a),(s_*math.sin(a),s_*math.cos(a)),4.,y+q['size'][1]/2)
+        clear(Fr(x,z,q['yaw'],(math.sin(a),math.cos(a))),(-2.6,2.6),(-w,w),(y+q['size'][1]/2,y+q['size'][1]/2+2.6))      # nobody stands where he lands
 NOROOM=[]
 MAIN=[]                                                   # main streets that end a few metres apart: joined 4 m wide
 try: from linkpairs import MAIN
@@ -460,7 +468,7 @@ def build():
             r=find(S,a,b)
             if r is None: NOROOM.append((a,b)); continue
             n+=1; i=zlib.crc32(f'{a}|{b}'.encode()); bridge(f'{i%0xffffff:x}',r[0],r[1],r[2],sort=sort_of(a,b,math.dist(r[0],r[1]),i,r[2]),on=(a,b)); S.take([p for p in P[-60:] if p['g']==f'way.{i%0xffffff:x}'])
-    studio(); porters()
+    studio(); porters(); landings()
     for a,r_ in OPEN.items(): opening(a,r_)
     cliffways()
     open_all(); print('ways between streets of different builders:',len(DONE),'laid;',len(NOROOM),'without room;',len(MISSING),'not in this build')
