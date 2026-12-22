@@ -1,0 +1,119 @@
+{
+  "exactTargets": [
+    "ultra-city-weather-decals.sill-runoff",
+    "ultra-city-weather-decals.rising-damp-moss",
+    "ultra-city-weather-decals.worn-plaster-spall",
+    "ultra-city-weather-decals.stone-heel-scuff"
+  ],
+  "priorSources": {
+    "art/nine-dragon-catalogue/packs/ultra-city-weather-decals/city-weather-decals-maps.zip": {
+      "gitBlob": "ca4e929c34f29193327b7940f154d91be95d1ec2",
+      "commit": "4abfa1b84746b248230a62e5d85d10797ddc6a9b"
+    },
+    "art/nine-dragon-catalogue/packs/ultra-city-weather-decals/city-weather-decals-source.zip": {
+      "gitBlob": "980cd5e64ae034ffdfd60806d6d7ed7d59daab29",
+      "commit": "4abfa1b84746b248230a62e5d85d10797ddc6a9b"
+    }
+  },
+  "actualGLBCount": 0,
+  "materialTargetCount": 4,
+  "runtimeFXCount": 0,
+  "deterministicExactMapRebake": true,
+  "channels": {
+    "base": "sRGB straight alpha",
+    "normals": "linear tangent OpenGL positive Y",
+    "orm": "linear AO/roughness/metallic"
+  },
+  "audit": {
+    "size": 512,
+    "transparentBorderPixels": 4,
+    "straightAlpha": true,
+    "seed": 17931,
+    "decals": {
+      "sill-runoff": {
+        "coverageAbove20Percent": 0.24332427978515625,
+        "maxAlpha": 0.8411539870005248,
+        "members": [
+          {
+            "path": "sill-runoff-base.png",
+            "bytes": 273059,
+            "sha256": "60b4eb8bf79476d3eb8aacb0ca4f9d185c92de02881d1eaf87119f6a1c2fbc77"
+          },
+          {
+            "path": "sill-runoff-normal.png",
+            "bytes": 44633,
+            "sha256": "2470a7a9013d00de75113871c0f2e9139ee79a20c5bf985290a167b4ec5e3ee2"
+          },
+          {
+            "path": "sill-runoff-orm.png",
+            "bytes": 49586,
+            "sha256": "13d4f48902131b7bdce2114dc6963aac788701b8af51622b26fdc047cb2bf7d5"
+          }
+        ]
+      },
+      "rising-damp-moss": {
+        "coverageAbove20Percent": 0.3391609191894531,
+        "maxAlpha": 0.88,
+        "members": [
+          {
+            "path": "rising-damp-moss-base.png",
+            "bytes": 313128,
+            "sha256": "d459ee3b55acb73628cf4d99222824d205b17bc3f7cd71be79b1f8819babacf5"
+          },
+          {
+            "path": "rising-damp-moss-normal.png",
+            "bytes": 107052,
+            "sha256": "9230bfb6c0ce5b10d7a6b30950ba0658de504fe05e8faced36b57e35b0990d72"
+          },
+          {
+            "path": "rising-damp-moss-orm.png",
+            "bytes": 67318,
+            "sha256": "4925daebbe56616bf7e814349f558d8e5e20e5821bf1f90f07d8d026f87676f6"
+          }
+        ]
+      },
+      "worn-plaster-spall": {
+        "coverageAbove20Percent": 0.4247550964355469,
+        "maxAlpha": 0.88,
+        "members": [
+          {
+            "path": "worn-plaster-spall-base.png",
+            "bytes": 354923,
+            "sha256": "ad4a14222a37fe9a6a8ee896775047cca42841024ceaacd79618aab0c5d90cc7"
+          },
+          {
+            "path": "worn-plaster-spall-normal.png",
+            "bytes": 138811,
+            "sha256": "07e38b9e34733b38af1629aa105fef522170a7a2e8af6251da104e4a471f7773"
+          },
+          {
+            "path": "worn-plaster-spall-orm.png",
+            "bytes": 82077,
+            "sha256": "cf233fe763d6a42b575eddf70f4d5d0c72b74ab98fbfaf2fb94621081aa55e93"
+          }
+        ]
+      },
+      "stone-heel-scuff": {
+        "coverageAbove20Percent": 0.2689781188964844,
+        "maxAlpha": 0.88,
+        "members": [
+          {
+            "path": "stone-heel-scuff-base.png",
+            "bytes": 339420,
+            "sha256": "4eb785be38e4e3e5bba4b11095177cba06bb65fa0e87f763ea22bade50dd2e88"
+          },
+          {
+            "path": "stone-heel-scuff-normal.png",
+            "bytes": 53200,
+            "sha256": "d17ad210995864f9f1ea0ee76dfd4588799a0ebcd3c56c1d018ac19419f94416"
+          },
+          {
+            "path": "stone-heel-scuff-orm.png",
+            "bytes": 80273,
+            "sha256": "05043f67a7ffbd1fc78280473f3fae49a9329914d3b14f75e3e12fbe5d297447"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T10:09:31.802666+00:00",
+  "updated": "2026-12-22T10:13:23.395477+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -15861,10 +15861,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2-last-and-awl-shoe-repair-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2"
+      ]
     },
     {
       "id": "shop-signs-v2.jade-noodles",
@@ -16119,10 +16122,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2-sunbreak-dispatch-morning-press-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2"
+      ]
     },
     {
       "id": "shop-signs-v2.sky-tea",
@@ -17270,10 +17276,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/print-stationery",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-swallow-leaf-notebook-shelf-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/print-stationery"
+      ]
     },
     {
       "id": "print-stationery.poster-stand",
@@ -18643,10 +18652,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/payphone-alcove",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-blue-hour-19-telephone-hood-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/payphone-alcove"
+      ]
     },
     {
       "id": "payphone-alcove.tethered-telephone-directory",
@@ -20950,10 +20962,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kite-village-four-winds-sample-rack-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village"
+      ]
     },
     {
       "id": "kite-village.spool-display",
@@ -29766,10 +29781,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-heron-laundry",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-heron-blue-lattice-carry-hamper",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-heron-laundry"
+      ]
     },
     {
       "id": "ultra-blue-heron-laundry.five-spoke-clothesline-reel",
@@ -29926,10 +29944,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material maps",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-weather-decals",
+      "scope": "Remastered standalone tileable material, prior source preserved; native PBR and material repeat proof; no mesh exports or integration",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-weather-trace-wear-decals-v2",
       "preview": null,
-      "acceptance": "Editable source, source and map hashes, verified zero alpha edge and actual WebGL preview."
+      "acceptance": "Editable source, source and map hashes, verified zero alpha edge and actual WebGL preview.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-weather-decals"
+      ]
     },
     {
       "id": "ultra-city-weather-decals.rising-damp-moss",
@@ -29949,10 +29970,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material maps",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-weather-decals",
+      "scope": "Remastered standalone tileable material, prior source preserved; native PBR and material repeat proof; no mesh exports or integration",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-weather-trace-wear-decals-v2",
       "preview": null,
-      "acceptance": "Editable source, source and map hashes, verified zero alpha edge and actual WebGL preview."
+      "acceptance": "Editable source, source and map hashes, verified zero alpha edge and actual WebGL preview.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-weather-decals"
+      ]
     },
     {
       "id": "ultra-city-weather-decals.worn-plaster-spall",
@@ -29972,10 +29996,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material maps",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-weather-decals",
+      "scope": "Remastered standalone tileable material, prior source preserved; native PBR and material repeat proof; no mesh exports or integration",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-weather-trace-wear-decals-v2",
       "preview": null,
-      "acceptance": "Editable source, source and map hashes, verified zero alpha edge and actual WebGL preview."
+      "acceptance": "Editable source, source and map hashes, verified zero alpha edge and actual WebGL preview.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-weather-decals"
+      ]
     },
     {
       "id": "ultra-city-weather-decals.stone-heel-scuff",
@@ -29995,10 +30022,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material maps",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-weather-decals",
+      "scope": "Remastered standalone tileable material, prior source preserved; native PBR and material repeat proof; no mesh exports or integration",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-weather-trace-wear-decals-v2",
       "preview": null,
-      "acceptance": "Editable source, source and map hashes, verified zero alpha edge and actual WebGL preview."
+      "acceptance": "Editable source, source and map hashes, verified zero alpha edge and actual WebGL preview.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-weather-decals"
+      ]
     },
     {
       "id": "ultra-brass-rain-courtyard.rain-groove-ladle-rest",
@@ -30596,6 +30626,136 @@
     }
   ],
   "packs": [
+    {
+      "name": "Blue Hour 19 Public Call Hood · Eighteen Steps",
+      "desc": "Swept dark blue enamel wings, rolled nickel rails, a beveled raised canopy and separate writing ledge on the original single calling-bay datum. Three tiers preserve aperture widths and envelope. Native twins plus existing Willow phone props staged at original spacing, with matched archived source replay. Hood art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-blue-hour-19-telephone-hood-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-eighteen-steps-blue-hour-19-telephone-hood-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-eighteen-steps-blue-hour-19-telephone-hood-v2-2.webp",
+        "previews/ultra-eighteen-steps-blue-hour-19-telephone-hood-v2-3.webp",
+        "previews/ultra-eighteen-steps-blue-hour-19-telephone-hood-v2-4.webp",
+        "previews/ultra-eighteen-steps-blue-hour-19-telephone-hood-v2-5.webp",
+        "previews/ultra-eighteen-steps-blue-hour-19-telephone-hood-v2-6.webp",
+        "previews/ultra-eighteen-steps-blue-hour-19-telephone-hood-v2-7.webp",
+        "previews/ultra-eighteen-steps-blue-hour-19-telephone-hood-v2-8.webp",
+        "previews/ultra-eighteen-steps-blue-hour-19-telephone-hood-v2-9.webp",
+        "previews/ultra-eighteen-steps-blue-hour-19-telephone-hood-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Last and Awl • Old Street Cobbler fascia",
+      "desc": "P1 Old Street Cobbler fascia in cut oak, bottle-green enamel and russet, preserving old bilingual wording and original mount. Physical inset shoe relief, eyelets and brass pins, three tested tiers and byte-verified same-view archived comparisons.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2-last-and-awl-shoe-repair-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/shop-signs-v2-last-and-awl-shoe-repair-v2-1.webp",
+      "morePreviews": [
+        "previews/shop-signs-v2-last-and-awl-shoe-repair-v2-2.webp",
+        "previews/shop-signs-v2-last-and-awl-shoe-repair-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Nine Dragon City • Trace & Wear weather decals",
+      "desc": "Four revised weather overlays in one pack: sill runoff, rising damp moss, worn plaster spall and stone heel scuff. Twelve deterministic 512 PNGs, transparent outer borders and independently toggled WebGL2 wall/ground proof for every decal. Four material targets, no GLBs or gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-weather-trace-wear-decals-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 4,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-city-weather-trace-wear-decals-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-city-weather-trace-wear-decals-v2-2.webp",
+        "previews/ultra-city-weather-trace-wear-decals-v2-3.webp",
+        "previews/ultra-city-weather-trace-wear-decals-v2-4.webp",
+        "previews/ultra-city-weather-trace-wear-decals-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Rooftop Town • Rain Heron No. 06 open-weave carry hamper",
+      "desc": "Legacy P0 original-fit rooftop woven carry hamper, with real alternating physical warp/weft in all three geometry levels, open hollow mouth, two tied cane carry handles, dyed bands and grounded wear runners. Independent editable source, native placement stage and exact archived original matched comparison. Art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-heron-blue-lattice-carry-hamper",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-rain-heron-blue-lattice-carry-hamper-1.webp",
+      "morePreviews": [
+        "previews/ultra-rain-heron-blue-lattice-carry-hamper-2.webp",
+        "previews/ultra-rain-heron-blue-lattice-carry-hamper-3.webp",
+        "previews/ultra-rain-heron-blue-lattice-carry-hamper-4.webp",
+        "previews/ultra-rain-heron-blue-lattice-carry-hamper-5.webp",
+        "previews/ultra-rain-heron-blue-lattice-carry-hamper-6.webp"
+      ]
+    },
+    {
+      "name": "Swallow Leaf • Eighteen Steps Notebook Display",
+      "desc": "Brass-lined open crown, mortised timber cabinet, three shelves of hand-bound spines, original printed notebook covers, and a matching historical placement. Three verified static art tiers; proof from real WebGL2.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-swallow-leaf-notebook-shelf-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-swallow-leaf-notebook-shelf-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-swallow-leaf-notebook-shelf-v2-2.webp",
+        "previews/ultra-swallow-leaf-notebook-shelf-v2-3.webp",
+        "previews/ultra-swallow-leaf-notebook-shelf-v2-4.webp",
+        "previews/ultra-swallow-leaf-notebook-shelf-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Kite Village • Four Winds 18 silk sample rack",
+      "desc": "Exact-envelope legacy KV06 sample-rack remaster with four readable hand-painted and shaped silk kites, genuine ropes and carved rack braces. Three independent detail tiers down to 2,858 triangles, editable source, and matched native original/near/far proof. Stall scenery is proof-only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kite-village-four-winds-sample-rack-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-kite-village-four-winds-sample-rack-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-kite-village-four-winds-sample-rack-v2-2.webp",
+        "previews/ultra-kite-village-four-winds-sample-rack-v2-3.webp",
+        "previews/ultra-kite-village-four-winds-sample-rack-v2-4.webp",
+        "previews/ultra-kite-village-four-winds-sample-rack-v2-5.webp",
+        "previews/ultra-kite-village-four-winds-sample-rack-v2-6.webp",
+        "previews/ultra-kite-village-four-winds-sample-rack-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Sunbreak Dispatch • Morning Press fascia",
+      "desc": "P1 Morning Press fascia in oxblood-red and cream porcelain, pressed brass rim, sculpted rising sun and folded broadsheet. Three native-verified LODs track the exact original center fit. Genuine archived comparisons in an authored newsstand context.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2-sunbreak-dispatch-morning-press-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/shop-signs-v2-sunbreak-dispatch-morning-press-v2-1.webp",
+      "morePreviews": [
+        "previews/shop-signs-v2-sunbreak-dispatch-morning-press-v2-2.webp",
+        "previews/shop-signs-v2-sunbreak-dispatch-morning-press-v2-3.webp"
+      ]
+    },
     {
       "name": "Hammerfall 05 | Foundry Stock Trestles",
       "desc": "Twin splayed iron trestles with true open bracing, grounded cast feet and fixed slotted stock bars. Three verified art LODs and an exact same-camera original FW05 comparison. No load rating or integration.",
