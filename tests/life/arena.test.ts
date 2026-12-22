@@ -20,8 +20,17 @@ async function bout(level: number, o: { seed?: number; day?: number; saved?: Are
   return { r, b, e, saved, clock, run };
 }
 
-it('every kind that is made is in the list the camps and arenas are written from, by the same name', () => {
-  for (const id of Object.keys(OWN)) expect(Object.keys(foes), id).toContain(id);
+describe('the list the camps and arenas are written from', () => {
+  type Kinds = Record<string, { levels: readonly (readonly number[])[] }>;
+  /** the foe's own file says from which level he is met: his fight is tested there. The list says in which bands */
+  const differ = (list: Kinds): string[] => Object.entries(OWN).flatMap(([id, k]) => (!list[id] ? [`${id} is not in the list`] : list[id].levels[0][0] !== k.levels[0] ? [`${id} is met from ${k.levels[0]}, and the list says ${list[id].levels[0][0]}`] : []));
+  const list = foes as unknown as Kinds;
+  it('has every kind that is made, by the same name and from the same level', () => { expect(differ(list)).toEqual([]); });
+  it('is refused when one of them drifts, or is missing', () => {
+    const { baton: _, ...rest } = list, first = OWN.docker.levels[0];
+    expect(differ({ ...list, docker: { levels: [[first + 1, 6], [13, 15]] } })).toEqual([`docker is met from ${first}, and the list says ${first + 1}`]);
+    expect(differ(rest)).toEqual(['baton is not in the list']);
+  });
 });
 
 describe('waves', () => {
