@@ -52,7 +52,7 @@ export class BoxRoom implements Game {
     const mind = this.rifle.mind!, own = mind.fight!.bind(mind);
     mind.fight = () => this.sweep.found ? own() : true;
     this.box = new Box(fight, [
-      gate(this.gate, V(0, 3.4, -11.9), { at: LOCK, hold: 5, text: 'Hold the box to the lock' }),
+      gate(this.gate, V(0, 3.4, -11.9), { at: LOCK, hold: 5, text: 'Open the lock' }),
       lift(this.ride, () => V(-1.9, 1.6, SHAFT.z + SHAFT.h + 0.2), () => hero.pos)], { drones: () => this.gate.open || this.yardFull });
     this.box.onEvent((e) => {
       if (e.type === 'obeys' && e.on!.id === 'gate' && !this.yardFull) this.fill(nav);
@@ -67,24 +67,24 @@ export class BoxRoom implements Game {
   get count(): string | undefined { const { rest, taken } = this.box; return [taken ? `Your drone ${Math.ceil(taken.left * 10)} s` : '', rest > 0 ? `Box ready in ${Math.ceil(rest)}` : ''].filter(Boolean).join('   ') || undefined; }
   /** one of hers in front of the lamp */
   private fei(): void {
-    if (this.drones <= 0 || this.sweep.blocked > 0 || !this.rifle.open) return;
+    if (this.drones <= 0 || !this.rifle.open) return;
     if (this.drones === DRONES.all) this.say('I can block that lamp. Three drones, four seconds each.');
     this.drones--; this.sweep.block(DRONES.secs);
   }
   private fill(nav: Gated): void {
     this.yardFull = true;
     const { fight } = this.s;
-    for (const [id, x, y, z] of [['baton', -3, 0, -22], ['shield', 0.6, 0, -23], ['baton', 3.4, 0, -24], ['cleaver', -5, 0, -26], ['baton', 5.5, 0, -27], ['gundrone', 4, 3.2, -26], ['watcher', -4, 3.6, -27]] as const) { const f = send(fight, id, LEVEL, V(x, y, z), { nav }); f.facing = 0; f.wake(); }
+    for (const [id, x, y, z] of [['baton', -3, 0, -27], ['shield', 0.6, 0, -28], ['baton', 3.4, 0, -28], ['cleaver', -6, 0, -30], ['baton', 6, 0, -31], ['gundrone', 4, 3.2, -29], ['watcher', -4, 3.6, -30]] as const) { const f = send(fight, id, LEVEL, V(x, y, z), { nav }); f.facing = 0; f.wake(); }
   }
   tick(c: Buttons, look: Look): void {
     const { hero: h, fight } = this.s;
     const was = this.sweep.blocked;
     if (this.rifle.alive) this.rifle.facing = Math.atan2(this.sweep.spot().x - this.rifle.pos.x, this.sweep.spot().z - this.rifle.pos.z);
     this.sweep.lit = this.rifle.open; this.sweep.tick();
-    // when the last of hers is hit, the light starts back from the far end
-    if (was > 0 && this.sweep.blocked === 0 && !this.drones) this.sweep.restart();
+    // when the one she sent for the lock is hit, the light starts back from the far end
+    if (was > 0 && this.sweep.blocked === 0 && !this.yardFull && this.box.on?.id === 'gate') this.sweep.restart();
     // two for the bridge, and one for the lock
-    if (!this.yardFull && ((this.drones === 3 && h.pos.z < 3.5) || (this.drones === 2 && h.pos.z < -1 && this.sweep.hot > 0.2))) this.fei();
+    if (!this.yardFull && ((this.drones === 3 && h.pos.z < 3.5) || (this.drones === 2 && h.pos.z < -1 && this.sweep.hot > 0.2 && !this.box.asking))) this.fei();
     this.box.tick(c, look);
     if (fight.fighter.down || h.pos.y < -3) this.ended = 'failed';
     else if (h.grounded && h.pos.y > ROOF - 0.3 && h.pos.z < -34) this.ended = 'done';
@@ -112,13 +112,15 @@ function yard(): Yard {
 /** 'well' plays it through; 'idle' stands in the light; 'taps' never holds the button; 'fights' has no box */
 class Hand implements Player {
   readonly bot: Bot;
-  private next = 0;
+  private next = 0; private through = 0;
   constructor(readonly g: BoxRoom, readonly s: Scene, readonly how: string) { this.bot = new Bot(s.fight, ORDINARY, 'box', { ranged: false, hook: false, heavy: true }); }
   get hand() { return this.bot.hand; } get look() { return this.bot.look; }
   private face(at: Vec): void { const p = this.s.hero.pos; this.look.yaw = Math.atan2(p.x - at.x, p.z - at.z); }
   think(): void {
     const { g, bot, how } = this, { hero, fight } = this.s, p = hero.pos, { box } = g, hold = (): void => { if (how === 'taps') { bot.hand.release('interact'); if (fight.time > this.next) { bot.hand.tap('interact'); this.next = fight.time + 0.4; } } else if (how !== 'fights') bot.hand.press('interact'); };
     if (how === 'idle') { bot.hand.now += M.tick; bot.goal = V(0, 0, 3); this.look.yaw = 0; bot.hand.move.x = 0; bot.hand.move.y = p.z > 3 ? 1 : 0; return; }
+    // (he watches the light go out along the bridge once)
+    if (fight.time < 2.6) { bot.hand.now += M.tick; bot.hand.move.x = bot.hand.move.y = 0; this.face(V(0, 0, -9)); return; }
     if (g.goal === 'Get through the gate') {
       const at = V(1.1, 0, -8.4), busy = fight.foes.some((f) => f.open && f !== g.rifle && flat(f.pos, p) < 9);
       bot.goal = at;
@@ -133,6 +135,14 @@ class Hand implements Player {
       bot.think(undefined, busy ? { target: g.spear } : { control: { at } });
       return;
     }
+    // through the gate and out into the open, before they have him in the gateway
+    if (p.z > -18.5 && this.through < 5 && (this.through += M.tick) > 0.8) {
+      bot.hand.now += M.tick; bot.hand.release('interact'); this.face(V(0, 0, -30));
+      const x = (p.z > -15 ? 0 : -1) - p.x, z = -20 - p.z, d = Math.hypot(x, z) || 1, c = Math.cos(this.look.yaw), n = Math.sin(this.look.yaw);
+      bot.hand.move.x = (c * x - n * z) / d; bot.hand.move.y = (-n * x - c * z) / d;
+      return;
+    }
+    this.through = Math.max(this.through, p.z <= -18.5 ? 9 : 0);
     const { ride } = g, on = ride.aboard !== null, up = p.y > ROOF - 1, foot = V(SHAFT.x, 0, SHAFT.z), flies = (f: Foe): boolean => TAKES.has(f.kind.id as string), near = fight.foes.some((f) => f.open && f !== g.rifle && !flies(f) && flat(f.pos, p) < 9);
     if (on || up || (!near && ride.isOpen(0))) {
       const to = up ? V(0, ROOF, -36) : p.z > -28.6 && Math.abs(p.x) > 0.6 ? V(0, 0, -28) : foot;

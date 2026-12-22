@@ -68,9 +68,9 @@ export class Taken {
     if (!this.target?.open || !this.target.awake || this.wait > 0) this.target = this.pick();
     const t = this.target, x = t ? t.pos.x - h.x : Math.sin(fight.hero.facing), z = t ? t.pos.z - h.z : Math.cos(fight.hero.facing), d = Math.hypot(x, z) || 1, ux = x / d, uz = z / d;
     if (this.gun) {
-      // at his shoulder, the side it is on already
+      // before him and over his head, out of the camera's way, on the side it is on already
       const side = (foe.pos.x - h.x) * uz - (foe.pos.z - h.z) * ux >= 0 ? 1.5 : -1.5;
-      this.fly({ x: h.x + ux * 0.4 + uz * side, y: h.y + 2.5, z: h.z + uz * 0.4 - ux * side }, dt);
+      this.fly({ x: h.x + ux * 1.6 + uz * side, y: h.y + 3, z: h.z + uz * 1.6 - ux * side }, dt);
     } else this.fly(t ? { x: t.pos.x - ux * 1.6, y: t.pos.y + 3.4, z: t.pos.z - uz * 1.6 } : { x: h.x + ux * 2, y: h.y + 3.2, z: h.z + uz * 2 }, dt);
     this.wait -= dt;
     if (!t) { this.show(null, 0); this.shot = 0; this.face({ x: h.x + ux * 9, y: h.y, z: h.z + uz * 9 }, dt); return true; }
