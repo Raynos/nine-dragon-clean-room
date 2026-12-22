@@ -90,8 +90,9 @@ export function solve(g: Graph, dead: Uint8Array, into?: State, only?: readonly 
   for (let o = down.length - 1; o >= 0; o--) {
     const ids = layers[down[o]], asked = !mine || mine.has(down[o]), pass = (m: number): void => { for (const i of ids) if (mode[i] === m) for (let c = i * 4; c < i * 4 + 4; c++) if (by[c] >= 0 && takes(by[c])) load[by[c]] += load[i] * share[c]; };
     pass(Mode.Hangs); pass(Mode.Across); pass(Mode.Between);
+    if (asked) for (const i of ids) if (stands[i] && load[i] > g.cap[i] + EPS) st.over.push(i); // also what lies between others or hangs out past one: it carries what stands on it
     for (const i of ids) if (mode[i] === Mode.Bears) {
-      const p = P[i]; if (asked) { if (load[i] > g.cap[i] + EPS) st.over.push(i); if (p.frame >= 0) st.frameLoad[p.frame] += load[i]; }
+      const p = P[i]; if (asked && p.frame >= 0) st.frameLoad[p.frame] += load[i];
       let sum = 0; for (let c = 0; c < p.on.length; c++) if (stands[p.on[c]]) sum += weight(p, c);
       if (sum) for (let c = 0; c < p.on.length; c++) if (stands[p.on[c]] && takes(p.on[c])) load[p.on[c]] += load[i] * weight(p, c) / sum;
     }

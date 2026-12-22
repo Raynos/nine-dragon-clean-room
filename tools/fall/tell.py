@@ -1,0 +1,69 @@
+"""The city tester's own answers, for the game's judge to be held against.   python tell.py OUT.jsonl small|hall [seed]   (same.mjs calls it)
+Where the boxes are goes over in full: rubble lands on the higher of two floors, and rounding would swap two that are level.
+Each line is a city as the tester sees it (blocks, joints, limits), or one support taken out of it and what fell in which round.
+core.py is read from the city's tools, or from the folder in COLLAPSE, so a new rule there shows up here at once.
+hall: the start hall. Its pieces come from the folder in PIECES, where the city's sight.py has written pieces.json (`CITY=band python sight.py`)."""
+import sys,os,json,random,collections,glob
+HERE=os.path.dirname(os.path.abspath(__file__)); BIG=os.path.normpath(HERE+'/../../docs/research/v2-for-real/big/tools')
+CORE=os.environ.setdefault('COLLAPSE',BIG+'/collapse'); sys.path.insert(0,CORE); outf,what=sys.argv[1:3]; SEED=int(sys.argv[3]) if len(sys.argv)>3 else 1; LOG=int(os.environ.get('ROUNDS','6')); ONLY=os.environ.get('ONLY'); sys.argv=sys.argv[:1]
+import numpy as np, core
+L=lambda a:[None if not np.isfinite(v) else v for v in np.round(np.asarray(a,float),7).ravel().tolist()]; W=lambda a:np.asarray(a,float).ravel().tolist(); I=lambda a:np.asarray(a).astype(int).ravel().tolist(); out=open(outf,'w'); hush=lambda *a:None
+class Knock(core.Run):
+    gone=None; logs=None
+    def bang(self,at,radius):
+        if self.gone is None: return 0,0
+        m=self.gone&self.alive; self.blown|=m; self.take(m,'blown out',0); return int(m.sum()),0
+    def limits(self,dyn):
+        z=super().limits(dyn)
+        if self.logs is not None and len(self.logs)<LOG: self.logs.append(dict(use=L(z[0]),why=I(z[1]),cut=L(z[3]),rub=L(self.rub),on=I(self.on),hinge=I(self.hinge)))
+        return z
+def go(c,gone=None,log=False): r=Knock(c,log=hush,blast=((0,0,0),1),debris=os.environ.get('RUBBLE','1')!='0'); r.gone=gone; r.logs=[] if log else None; r.go(); return r
+def city(name,c,own):
+    r=go(c); S=lambda x:0 if x is None else 1; n=lambda k:0 if getattr(c,k,None) is None else len(next(iter(getattr(c,k).values())))
+    left=dict(slides=int(c.slides.sum()),bearing=int(c.bearing.sum()),cable=int(c.cab.sum()),section=0 if c.sec is None else int(c.sec['n']),walls=n('walls'),tops=n('tops'),slopes=n('lines'))
+    d=dict(nb=c.nb,nj=c.nj,pieces=own,pc=I(c.pc),pos=W(c.pos),half=W(c.half),rot=W(c.rot),dead=L(c.dead),live=L(c.livew),held=I(c.held),daf=L(c.daf),inside=L(c.inside),axes=I(c.axes),ja=I(np.where(c.earth,-1,c.ja)),jb=I(c.jb),jt=I(c.jt),jp=L(c.jp),jf=L(c.jf),k=L(c.k),lim=L(c.lim),fl=I(c.fl),lean=I(c.lean),basal=I(c.basal),
+     ring=None if c.ring is None else {k:(I(v) if k in('j','node','plate') else v if k=='n' else L(np.minimum(v,1e12))) for k,v in c.ring.items() if k in('j','node','plate','n','sign','cap','share')},shade=dict(b=I(c.shade[0]),ax=I(c.shade[1]),area=L(c.shade[2]),o=I(c.shade[3])),face=L(c.face),qz=L(c.qz),gust=L(c.gust),group=I(c.pgroup[c.pc]),wind=float(c.wind),
+     bed=None if c.bed is None else {k:(I(v) if k in('j','b','foot') else L(v)) for k,v in c.bed.items() if k!='on'},left=left,fell=int((r.fell>=0).sum()),Q=L(r.first['Q'][0]))
+    out.write(json.dumps(dict(city=name,d=d))+'\n'); return r,d
+def supports(c,own,r):
+    """what each piece carries besides itself, kN, from the sound city"""
+    f=r.first; load=collections.defaultdict(float)
+    for j in np.flatnonzero(c.outer):
+        b=own[c.pc[c.jb[j]]]; a=own[c.pc[c.ja[j]]] if not c.earth[j] else None
+        if a==b: continue
+        F=float(f['Q'][0,j,:3]@c.jf[j][:,1])
+        if F<0: load[b]-=F
+        elif a: load[a]+=F
+    held={own[p] for p in set(c.pc[c.held].tolist())}; W=collections.defaultdict(float)
+    for i in range(c.nb): W[own[c.pc[i]]]+=float(c.dead[i])
+    return sorted((i for i in load if i and i not in held and W[i]>0 and load[i]>1),key=lambda i:(-round(load[i]),i)),load          # by name where loads are the same: the last digits differ from run to run
+def take(name,c,own,which,load=None):
+    if ONLY and which!=ONLY: return None
+    gone=np.isin(c.pc,[i for i,o in enumerate(own) if o==which]); r=go(c,gone,True); out.write(json.dumps(dict(city=name,took=which,carries=float((load or {}).get(which,0)),blocks=I(np.flatnonzero(gone)),fell=I(r.fell),rounds=len(r.history),notes=[h['note'] for h in r.history],logs=r.logs))+'\n'); out.flush(); return r
+if what=='small':
+    for f in sorted(glob.glob(BIG+'/collapse-fast/in/*.json')):
+        name=os.path.basename(f)[:-5]
+        if name=='list' or name.endswith('-falls'): continue
+        try: c=core.City(json.load(open(f)),log=hush)
+        except Exception as e: print('no city:',name,repr(e)[:120]); continue
+        own=[p['id'] for p in c.pieces]; r,d=city(name,c,own)
+        if d['fell'] or any(d['left'].values()): continue          # does not stand after a blow, or needs rules the game has not got: only counted
+        s,load=supports(c,own,r); random.Random(SEED).shuffle(s)
+        for w in s[:5]: take(name,c,own,w,load)
+else:
+    H=os.environ.get('PIECES') or sys.exit('hall: say in PIECES in which folder pieces.json is'); sys.path.insert(0,H)
+    import teststand as T, wind
+    part='prow,square*,fooktak*'; sel=[json.loads(json.dumps(q)) for q in T.pick(part)]; d,_=T.export(sel,part); c0=T.City(json.loads(json.dumps(d)),log=hush); T.touching(d,c0); T.set_wind(d,c0); c=wind.put(T.City(d,log=hush)); OWN={q['id'] for q in sel}
+    def home(i):
+        if i in OWN: return i
+        if i.startswith(('grout.','stub.')): return i.split('.',1)[1]
+        if i.startswith('pad.'): return next((o for o in OWN if o.startswith(i[4:].rstrip('ab'))),None)
+        while '.' in i:
+            i=i.rsplit('.',1)[0]
+            if i in OWN: return i
+    own=[home(p['id']) for p in c.pieces]; r,_=city('start hall',c,own); s,load=supports(c,own,r); n=len(s); R=random.Random(SEED); heavy,light=s[:n//10],s[n//2:]; R.shuffle(heavy); R.shuffle(light); pick,none=heavy[:10],0
+    for w in pick: take('start hall',c,own,w,load)
+    for k,w in enumerate(light):                                                 # ten light ones, and on until three of them bring nothing down
+        if k>=10 and none>=3: break
+        z=take('start hall',c,own,w,load); none+=int(z is None or (z.fell>0).sum()==0)
+out.close()
