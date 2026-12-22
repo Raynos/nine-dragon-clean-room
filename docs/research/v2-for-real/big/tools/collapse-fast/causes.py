@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.dont_write_bytecode = Tru
 import numpy as np, fastcore, leaning, lines
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import connected_components, dijkstra
-core = fastcore.use(); WHY = core.WHY; BASE = lines.watch(core, leaning.watch(core, core.Run)); LEAN = []
+core = fastcore.use(); WHY = core.WHY; BASE = lines.watch(core, leaning.watch(core, core.Run, 'mend=1' in sys.argv)); LEAN = []
 
 
 class Watch(BASE):
@@ -32,6 +32,11 @@ class Watch(BASE):
     def _give(self, rnd, use, why, gov, cu, cw, ti, tl, over, note):
         if self.cb is not None: use = np.where(self.cj, 0, use); cu = np.where(self.cb, 0, cu); over = over & ~self.cb; ti = ti & ~np.isin(self.st, np.unique(self.st[self.cb & self.alive & ti]))
         had, tip = self.broke.copy(), self.tipped.copy(); out = super()._give(rnd, use, why, gov, cu, cw, ti, tl, over, note); new = self.broke & ~had; self.when[new] = rnd; self.how[new] = why[new]; self.tips[self.tipped & ~tip] = rnd; return out
+
+    def _note(self, rnd, *a, **k):
+        out = super()._note(rnd, *a, **k)
+        if rnd % 10 == 0: print(f"   {time.strftime('%H:%M')} round {rnd}: {int(((self.fell >= 0) & ~self.c.held).sum())} blocks down so far, load from leaning {'DROPPED' if self.leans and self.leans[-1]['wild'] else 'counted'} in this round", file=sys.stderr, flush=True)
+        return out
 
     def land(self, new):
         super().land(new); hit = self.landed[0]; ok = hit >= 0; self.rubble.append(np.stack([new[ok], hit[ok]]))
@@ -147,7 +152,7 @@ def main():
     opt = dict(a.split('=', 1) for a in sys.argv[3:]); where, out = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]); os.makedirs(out, exist_ok=True); os.environ.setdefault('COLLAPSE', os.path.dirname(HERE)+'/collapse'); os.chdir(where); sys.path.insert(0, where); sys.argv = ['teststand.py']; import teststand as T
     if opt.get('fine') == '1': os.environ['FINE'] = '1'
     if os.path.exists(where+'/../versions.json'): v = json.load(open(where+'/../versions.json')).get('lanes') or {}; LANES[:] = [f'  {k}: {x}' for k, x in (v.items() if isinstance(v, dict) else enumerate(v))]
-    of = owners(T.PC); old = None; how = dict(fine=os.environ.get('FINE', '0'), wind=os.environ.get('WIND', '1'), load=os.environ.get('LOAD', '1'), parts=opt.get('parts', 'all'), front=os.environ.get('FRONT', '1'))
+    of = owners(T.PC); old = None; how = dict(fine=os.environ.get('FINE', '0'), wind=os.environ.get('WIND', '1'), load=os.environ.get('LOAD', '1'), parts=opt.get('parts', 'all'), front=os.environ.get('FRONT', '1'), mend=opt.get('mend', '0'))
     if os.path.exists(out+'/layer1.json'): shutil.copy(out+'/layer1.json', out+'/before.json'); old = json.load(open(out+'/before.json'))
     if old and old.get('how') != how: print(f"the run before had other settings ({old.get('how')}), so nothing is compared with it: use one OUT for each"); old = None
     sel = T.PC if opt.get('parts', 'all') == 'all' else T.pick(opt['parts']); held = dict(b=set(), j=set())
