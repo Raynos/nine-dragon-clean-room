@@ -115,10 +115,9 @@ levels 19 and 20.
   stories, jobs and pay are counted by level, so the experience table below holds.
 - **The Carp** has three of the 14 camps at levels 13 to 15 and two or three of the 11 jobs,
   because those levels have three shares and four heads.
-- **Balance, by place:** 5 shares at levels 1 to 3, 11 more below, 8 above. Two of those
-  below come late: Sparrow Town (13–15) and the Night Market (19–20), right under the
-  square. Two of the three dungeons are above. Safe visits to the top come at levels 3,
-  7 and 10.
+- **Above and below the start** hold about the same. [Part 3.9](#39-above-and-below-the-start)
+  has the count by real height, and what is added above on top of this table. Safe visits to
+  the top come at levels 3, 7 and 10.
 - **Foes standing:** about 340 in camps, 100 wandering [E]. The siblings have
   148 to 373 [M].
 - **Dungeons:** the drains and the first power station at the bottom (12), a palace
@@ -126,7 +125,7 @@ levels 19 and 20.
   (20). The first two bosses count as heads: Captain Yip, then a lieutenant.
 - **Counters:** 240 you can buy or talk at from the street, ten a share, as the
   interiors study says. 72 of them sell food.
-- **City life:** 3 gambling houses, 8 roof races, 4 glide
+- **City life:** 3 gambling houses, 10 roof races, 4 glide
   runs, 2 arenas, 3 flats to buy.
 - **A side story** has one person, a choice with two good reasons, and a street
   that looks different afterwards. People met below get a short second scene
@@ -279,6 +278,8 @@ bodies; eight are new. Levels 1 to 6 need nine in all, with the plain baton guar
 
 ### 3.6 A thousand places
 
+This is the 24 shares alone. Part 3.9 adds 160 above.
+
 | Main use | Per share | City | Who uses it |
 | --- | ---: | ---: | --- |
 | Way between levels | 10 | 240 | Missions, chases, races |
@@ -286,7 +287,7 @@ bodies; eight are new. Levels 1 to 6 need nine in all, with the plain baton guar
 | Shop or food | 8 | 192 | Selling, gossip, jobs |
 | Home | 9 | 216 | Side stories; people who react |
 | Secret | 6 | 144 | Fixed prizes, clues to masters |
-| Set aside | – | 40 | 24 dungeon rooms, 7 masters, 3 |
+| Set aside | – | 48 | 32 dungeon rooms, 7 masters, 3 |
 | | | | gambling houses, 3 flats, 2 |
 | | | | arenas, the hideout |
 
@@ -317,6 +318,86 @@ To keep online play possible:
   it, or it stays dark until morning.
 - Extra experience buys **marks** that improve gear.
 - No daily chores. None of it depends on the ending chosen.
+
+### 3.9 Above and below the start
+
+**The rule:** as much to do above the start as below it. Up to 20% less is fine. The upper
+city is filled up to the mark; nothing below is cut, moved or merged for it.
+
+**Counted by real height,** from the city's own files, not by level:
+
+| Side | Districts | Which |
+| --- | ---: | --- |
+| Start, at 0 m | 3 | Dragon Gate Square, West Market, Station Road |
+| Below | 13 | Night Market, The Well, Drowned Market, |
+| | | Kitchen Line, Red Door, Temple Street, |
+| | | Coffin Row, Hum Street, Riverside, The |
+| | | Foundry, Sparrow Town, Black Streets, First |
+| | | Station |
+| Above | 8 | White Wards, The New Tower, Hanging Village, |
+| | | Goodnight Bridge, The Four Towers, Kite |
+| | | Roofs, Cloud Gardens, Engine Row |
+
+West Market and Station Road also climb the walls over the start. That is extra, and the
+count doesn't lean on it. The Carp is above, inside Hanging Village.
+
+| What | Start | Below | Above, before | Added | Above, after |
+| --- | --: | --: | --: | --: | --: |
+| Places to enter | 120 | 520 | 320 | 160 | 480 |
+| Secret rooms | 18 | 78 | 48 | 24 | 72 |
+| Small finds | 15 | 65 | 40 | 20 | 60 |
+| Hidden climbs | 3 | 13 | 8 | 5 | 13 |
+| Camps | 6 | 48 | 30 | 14 | 44 |
+| Wandering groups [E] | 5 | 26 | 17 | 7 | 24 |
+| Elites [E] | 1 | 10 | 7 | 3 | 10 |
+| Short jobs [E] | 7 | 31 | 22 | 7 | 29 |
+| Side stories | 6 | 13 | 9 | 2 | 11 |
+| Roof races | 1 | 3 | 4 | 2 | 6 |
+| Glide runs | 0 | 1 | 3 | – | 3 |
+| Arenas | 0 | 1 | 1 | – | 1 |
+| Dungeons | 0 | 1 | 2 | – | 2 |
+| Dungeon rooms | 0 | 8 | 16 | 8 | 24 |
+| Heads | 2 | 13 | 9 | fixed | 9 |
+| Rares | 2 | 8 | 4 | fixed | 4 |
+| Sword masters | 1 | 3 | 3 | fixed | 3 |
+| Big events | 1 | 3 | 3 | fixed | 3 |
+| Mission minutes [E] | 30 | 175 | 135 | fixed | 135 |
+| **All, in hours of play [E]** | | **16** | **12** | **3½** | **15½** |
+
+So the upper side goes from about 74% of the lower side to about 96%. Districts, heads,
+rares and missions stay as the locked story has them. They are why the rest above has to be
+a little fuller.
+
+**Hours** count 3 minutes a camp, 4 a job, 12 a side story, 6 a head, 11 for 40 places,
+4 a hidden climb, 30 for 8 dungeon rooms, and the missions as written [E].
+
+**What is added, and where**
+
+| District | Places | Camps | Climbs | Jobs |
+| --- | --: | --: | --: | --: |
+| The Four Towers | 40 | 2 | 1 | 1 |
+| The New Tower, below floor 40 | 40 | 1 | 1 | 1 |
+| White Wards | 40 | 3 | 1 | 1 |
+| Hanging Village | 40 | 2 | 1 | 1 |
+| Kite Roofs | – | 1 | – | – |
+| Cloud Gardens | – | 1 | – | 1 |
+| Goodnight Bridge | – | 2 | 1 | 1 |
+| Engine Row | – | 2 | – | 1 |
+
+- **A second set of 40 places** has its own secret rooms (6) and finds (5), and its own card:
+  a different trade and light from the first set.
+- **The Carp and the tower under the last roof** go from 8 rooms to 12 each.
+- **Elites and wandering groups:** one more elite in each band from 13 up, and 3, 2 and 2 more
+  groups.
+- **The two races** run from the Four Towers to Kite Roofs, and down from Engine Row.
+- **Two side stories get their place above:** the Eleventh Guard's medicine store at the foot
+  of White Wards, and Half a House on a covered bridge across the upper gorge. Their text
+  doesn't change.
+- **Pay still adds up [S].** Checked with the 14 camps, 7 jobs, 3 elites and 7 groups in: all
+  three simulated players reach the levels of part 3.4. By band the camps are 5, 5 and 4, the
+  jobs 3, 2 and 2, for levels 13–15, 16–18 and 19–20.
+- **These numbers are on top of the table in part 3.2,** which counts the 24 shares.
+- **It costs about 35 more sittings.** The owner can overrule it: less above, or none.
 
 ## 4. Work rows
 

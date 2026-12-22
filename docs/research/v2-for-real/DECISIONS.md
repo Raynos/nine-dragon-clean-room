@@ -279,6 +279,15 @@ document. Planning is still open: more will be added before the plan is locked.
   them. Keep one short list of the Chinese to check.
 - **Codex Astra 6.3 may also help** with any look or graphics problem that proves hard.
 
+## As much above the start as below (ruled 19 December)
+
+- **There has to be as much to do above the starting point as below it.** Counted by real
+  height, not by level.
+- **Never reach it by cutting or merging anything below.** Add above instead.
+- **A difference of up to 20% is fine.**
+- The count, and what is added above, is in [the zone chapter](plan/zone.md), part 3.9. How
+  the difference is filled is the lead's choice, and the owner can overrule it.
+
 ## What the lead may do without waiting (22 December, night)
 
 - **City:** if nothing falls at normal load in the repaired tester, and it is clearly denser,

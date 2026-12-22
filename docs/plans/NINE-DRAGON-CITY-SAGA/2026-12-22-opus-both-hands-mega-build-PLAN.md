@@ -241,6 +241,8 @@ These are the owner's. The full list is in
   has said yes to it. Nothing else waits, and the build never stops for an answer.
 - **The start square** has no boss of its own. Beaten bosses come there for rematches. The
   other 23 districts keep one boss each.
+- **As much to do above the start as below it,** by real height. Up to 20% less is fine.
+  Nothing below is cut or merged for it.
 - **The beach's sun** is one giant lamp on four chains.
 - **The empty tower** may repeat its rooms, with doors he can only knock on. Only there.
 - **Ren Tao's head** is the free one. Epic's stays in reserve, above all for Zhen.
@@ -269,6 +271,9 @@ until the owner says otherwise.
 |                                            | rares                  |        |
 | Does the player keep the whole city after  | Yes                    | zone   |
 | any ending?                                |                        |        |
+| How is the upper city filled up to match   | 160 more places, 14    | zone   |
+| the lower one?                             | camps and more, for    |        |
+|                                            | about 35 sittings      |        |
 | Do five newcomers judge finished scenes?   | Yes, twice             | people |
 | Does only the build machine write to       | Yes                    | build  |
 | `main`?                                    |                        |        |
@@ -409,8 +414,9 @@ row, and a small letter is one sitting of it: `B8c` is the third sitting of row 
 |        |                            |        | game: drawings and tests      |
 | W      | The written story          |        |                               |
 
-- **306 rows, about 603 sittings.** Most rows are one sitting. P7 and B4b are
-  longer. Each mission is two, M6 four and M20 five. A D row is thirteen.
+- **306 rows, about 638 sittings.** Most rows are one sitting. P7 and B4b are
+  longer. Each mission is two, M6 four and M20 five. A D row is thirteen,
+  and more above the start.
 - **Needs** names rows that must have passed their proof.
 - **"A stranger" in a proof** is a fresh helper who has seen no plan and plays through the
   browser. That closes the row. The five real newcomers play at milestones 5, 6 and 9.
@@ -1218,7 +1224,37 @@ belong to milestone 6. Steps b, c and d come with milestone 8.
 | D24  | Station Road (Tsang), 1–3         | Z7                | 13+  | Waits  |
 
 **Thirteen sittings each.** D4 is nine, because Z7 does its first four. D1 is twelve,
-because it has no head. Write the finished steps in the State cell.
+because it has no head. The eight above the start have more, as the next table says. Write
+the finished steps in the State cell.
+
+**Above and below the start.** Three districts are at the start, 13 below and 8 above. So
+the eight get more in the places they have. The
+[zone chapter](../../research/v2-for-real/plan/zone.md), part 3.9, has the whole count. A
+default: the owner can overrule it. It makes about 1,120 places, where he asked for about
+1,000.
+
+| What                    | Below | Above, before | Added | Above, after |
+|-------------------------|------:|--------------:|------:|-------------:|
+| Places to enter         |   520 |           320 |   160 |          480 |
+| Camps                   |    48 |            30 |    14 |           44 |
+| Jobs and side stories   |    44 |            31 |     9 |           40 |
+| Hidden climbs           |    13 |             8 |     5 |           13 |
+| Secret rooms and finds  |   143 |            88 |    44 |          132 |
+| Dungeon rooms           |     8 |            16 |     8 |           24 |
+| Heads, by the story     |    13 |             9 |     – |            9 |
+| Mission minutes         |   175 |           135 |     – |          135 |
+| Hours of play, estimate |    16 |            12 |    3½ |          15½ |
+
+| Rows                    | What is added                    | More sittings |
+|-------------------------|----------------------------------|--------------:|
+| D15, D16, D19, D21      | A second set of 40 places each,  |   6 each: 24  |
+|                         | with camps, a climb and jobs     |               |
+| D22, D23                | Two camps and a job each. D22 a  |   2 each: 4   |
+|                         | climb too                        |               |
+| D18, D20                | A camp each. D20 a job too       |   1 each: 2   |
+| Z13b, Z13c              | 12 rooms each, not 8             |   2 each: 4   |
+| After Z11 (Done)        | Two more roof races              |             1 |
+| All                     |                                  |            35 |
 
 | Step | What                        | Also needs               | Sittings |
 |------|-----------------------------|--------------------------|---------:|
