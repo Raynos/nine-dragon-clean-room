@@ -432,7 +432,7 @@ row, and a small letter is one sitting of it: `B8c` is the third sitting of row 
 | Row  | Work                              | Needs             | Look | State  |
 |------|-----------------------------------|-------------------|------|--------|
 | B0   | The machine: every tool, tested   | –                 | –    | Open   |
-| B1   | Freeze the old game; open `next/` | –                 | –    | Open   |
+| B1   | Freeze the old game; open `next/` | –                 | –    | Done   |
 | B2   | Commit and test tools, looks page | –                 | –    | Open   |
 | B3   | Delete the two older cities       | B1, B6, B12       | –    | Open   |
 | B4a  | Fix the stand-or-fall check       | –                 | –    | Open   |
@@ -742,7 +742,7 @@ every argument.
 | L16a | Epic's terms, accepted            | –                 | –    | Done   |
 | L16b | His head, public-domain base      | –                 | –    | Open   |
 | L16c | His head, Epic's base             | L16a              | –    | Open   |
-| L16d | Choose one                        | L16b, L16c        | 8    | Open   |
+| L16d | Choose one                        | L16b, L16c        | 8    | Done   |
 | L16e | Onto our bones                    | L16d, B19         | –    | Open   |
 | L16f | Zhen's hair                       | L16a              | –    | Open   |
 | L16g | Skin, eyes, stubble               | L16d              | –    | Open   |
@@ -810,9 +810,9 @@ outside the game. Bosses not named here get their bodies in step c of their dist
 
 | Row  | Work                              | Needs             | Look | State  |
 |------|-----------------------------------|-------------------|------|--------|
-| Z1   | Levels, pay and the gear cap      | –                 | –    | Open   |
-| Z2   | Quests that turn on a choice      | –                 | –    | Open   |
-| Z3   | Three saves and a clock           | –                 | –    | Open   |
+| Z1   | Levels, pay and the gear cap      | –                 | –    | Done   |
+| Z2   | Quests that turn on a choice      | –                 | –    | Done   |
+| Z3   | Three saves and a clock           | –                 | –    | Done   |
 | Z4   | Nine kinds of foe, levels 1 to 6  | –                 | 10   | Open   |
 | Z5   | The stair street, 15 minutes      | Z2, Z4, B7, B17   | 10   | Waits  |
 | Z6   | A share as data; refuses gaps     | Z2                | –    | Open   |
@@ -821,7 +821,7 @@ outside the game. Bosses not named here get their bodies in step c of their dist
 | Z9a  | Ten other kinds, first five       | Z4                | –    | Open   |
 | Z9b  | Ten other kinds, last five        | Z4                | –    | Open   |
 | Z10  | Event engine and the first event  | Z3, B7            | –    | Waits  |
-| Z11  | Food, gambling, races             | Z6                | –    | Open   |
+| Z11  | Food, gambling, races             | Z6                | –    | Done   |
 | Z12  | Arenas and flats                  | Z4, Z6            | –    | Open   |
 | Z13a | Dungeon: first power station      | Z8, Z9a, Z9b, B7  | 16   | Waits  |
 | Z13b | Dungeon: palace restaurant        | Z8, Z9a, Z9b, B7  | 16   | Waits  |
@@ -955,8 +955,8 @@ C1 to C12 are the twelve cutscenes in the story bible.
   deleted. Its fifth shot is three seconds with no cut in it. A viewer who has played M12
   counts two between the knock and the blow. Tao's face leaves the slot only after Master
   Ren has turned his back.
-- **F8g** has one shot for each of the three endings. The pen goes on from where it
-  stopped, through the stain.
+- **F8g** has one shot for each of the three endings. It opens with the drum
+  already turning and the pen climbing.
 
 ## Main missions
 
@@ -1147,10 +1147,10 @@ room, then used wherever a mission names it.
   and only the brake's sparks show who is on the roof.
 - **K29** (M12, M18, M20) One table of seconds, copied from part 5 of FOUNDATIONS, runs
   all three. In M12 he works a brass handle and forty lamps. With the lamps on, it throws
-  itself back up. With them off, he holds it, and light comes five seconds after it
-  touches. Let go early, and it starts again. C4 uses the same clock: touch, cut two
-  seconds later. So does the lever in M20: the pen climbs at the touch, it catches at two,
-  light at five, and the engines run down after that. The paper is ruled in seconds, and a
+  itself back up. With them off, he holds it, and one pilot lamp lights five seconds
+  after it touches. Let go early, and it starts again. C4 uses the same clock: touch, cut two
+  seconds later. So does the lever in M20: the pen climbs at the touch, it catches at
+  two and a half, light at five, and the engines run down after that. The paper is ruled in seconds, and a
   stranger can read the "two" on it.
 - **K30** (M9 to M11, M19, M20) Doors and pumps with their own speed, which push people
   and never crush them. The gate he winds up and the steel door that shuts behind it (M9).
