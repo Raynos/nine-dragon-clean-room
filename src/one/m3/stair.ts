@@ -7,14 +7,14 @@
 //   show('cart', 'x,y,z,yaw,dips')      the loaded cart on the landing; 'none': it isn't there
 import type * as THREE from 'three/webgpu';
 import { Euler } from 'three/webgpu';
-import type { BuildPlace } from '../../../pages/one/types';
+import type { BuildPlace, PlaceParts } from '../../../pages/one/types';
 import { block, steps } from '../../kit/grey';
 import type { Block } from '../../look/kit/block';
 import { lanterns } from '../../look/doors/fronts';
 import { wallWith } from '../../look/parts/parts';
 import { Shape, type Paint } from '../../look/parts/shape';
 import { handSolids } from '../../look/street/by-hand';
-import { streetLook } from '../../look/street/look';
+import { streetLook, type StreetLook } from '../../look/street/look';
 import type { Front, StreetPlan } from '../../look/street/plan';
 import { looksOf, piece, sizeOf } from '../../look/things/all';
 import { dice } from '../../look/stand/street';
@@ -149,10 +149,11 @@ function loaded(): Shape {
 }
 /** the wardrobe she carries: how wide, how deep and how high it is */
 export const CHEST = sizeOf(looksOf('wardrobe')[0]);
-export const stair: BuildPlace = async () => {
+/** the street as a plan says, and what its houses are like from above. The mission's own is `stair`; whoever lets him up on the roofs begins from here (roofs.ts) */
+export async function stairOf(plan: StreetPlan): Promise<PlaceParts & Pick<StreetLook, 'roofs' | 'hung'>> {
   // (the city over the roofs: city-bake.ts)
   const beyond = await behind(bin, list, { awake: [1.1, 1], asleep: [0.08, 0.5] }, 18.95, 1.6);
-  const { look, solids, lamps, things: signs, lens } = streetLook(PLAN, theatre), { half, high } = STAIR.door, { z: back, x: side } = STAIR.lobby;
+  const { look, solids, lamps, things: signs, lens, roofs: tops, hung } = streetLook(plan, theatre), { half, high } = STAIR.door, { z: back, x: side } = STAIR.lobby;
   const state = { door: 'up', fell: -1, fresh: true, hung: -1, wardrobe: [STAIR.wardrobe.x, middle.y, STAIR.wardrobe.z, STAIR.wardrobe.yaw] as number[], cart: [1.7, middle.y, 19.3, 0, 0] as number[] | null }, away = (m: THREE.Matrix4): void => { m.makeTranslation(0, -4000, 0); };
   const old = { shape: door(true), at(now: number, m: THREE.Matrix4): void {
     if (state.door === 'gone') { away(m); return; } if (state.door === 'up') { state.fell = -1; m.identity(); return; }
@@ -169,7 +170,7 @@ export const stair: BuildPlace = async () => {
   const north = (x0: number, x1: number, y0: number) => block(x0, x1, y0, 12, -0.3, 0);
   const things = [...beyond, ...signs, sign('theatre', NAME), sign('tonight', [2.35, 1.5, 0.05]), sign('cloakroom', [-STAIR.lobby.x + 0.14, 2.3, -4.2], Math.PI / 2), sign('odds', [W - 0.22, groundAt(6.2) + 0.36, 6.2], -Math.PI / 2, 0.22)];
   return {
-    things, look: { ...look, movers: [old, fresh, chest, cart] }, solids: [...solids, { x: 0, y: 3.8, z: 1.25, hx: 3.1, hy: 0.1, hz: 1.25 }, { x: 0, y: 4.45, z: back / 2, hx: side, hy: 0.1, hz: -back / 2 }, { x: 0, y: -0.2, z: back / 2, hx: side, hy: 0.1, hz: -back / 2 }, ...[-1, 1].map((a) => ({ x: a * (side + 0.1), y: 2.2, z: back / 2, hx: 0.1, hy: 2.3, hz: -back / 2 })), { x: 0, y: 2.2, z: back - 2.6, hx: side, hy: 2.6, hz: 0.1 }], lamps,
+    roofs: tops, hung, things, look: { ...look, movers: [old, fresh, chest, cart] }, solids: [...solids, { x: 0, y: 3.8, z: 1.25, hx: 3.1, hy: 0.1, hz: 1.25 }, { x: 0, y: 4.45, z: back / 2, hx: side, hy: 0.1, hz: -back / 2 }, { x: 0, y: -0.2, z: back / 2, hx: side, hy: 0.1, hz: -back / 2 }, ...[-1, 1].map((a) => ({ x: a * (side + 0.1), y: 2.2, z: back / 2, hx: 0.1, hy: 2.3, hz: -back / 2 })), { x: 0, y: 2.2, z: back - 2.6, hx: side, hy: 2.6, hz: 0.1 }], lamps,
     lights: { clock: 18.95, rain: 1.5, faces: 3 },
     lens: lens.map((b) => ({ ...b, tone: 'wall' })), ground: { solids: [
       block(-W, W, -1, 0, 0, shelf, 'floor'), block(-side, side, -1, 0, back, 0, 'floor'), ...steps(0, middle.y, middle.z, '-z', upper.n, upper.rise, upper.run, W), block(-W, W, middle.y - 1, middle.y, middle.z, middle.to, 'floor'), ...steps(0, foot.y, foot.z, '-z', lower.n, lower.rise, lower.run, W), block(-W, W, foot.y - 1, foot.y, foot.z, 47, 'floor'),
@@ -193,4 +194,5 @@ export const stair: BuildPlace = async () => {
       return true;
     } },
   };
-};
+}
+export const stair: BuildPlace = () => stairOf(PLAN);

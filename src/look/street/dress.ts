@@ -22,7 +22,10 @@ export interface Hung {
   /** a painted sign: which one, whether it hangs out over the street or lies on the wall, whether it is cut to a shape, how crooked it is (degrees) */ sign?: SignName; out?: boolean; shape?: boolean; tilt?: number;
   /** a bridge's width, and whether it has a roof */ deep?: number; roof?: boolean;
 }
-export interface Piece { id: string; /** metres along the way */ from: number; to: number; middle: V3; /** the farthest it reaches from its middle, across the ground */ reach: number; hung: Hung[]; solids: Turned[]; /** `ground` takes what is level or sloped and wet */ draw(walls: Shape, ground: Shape): void }
+export interface Piece { id: string; /** metres along the way */ from: number; to: number; middle: V3; /** the farthest it reaches from its middle, across the ground */ reach: number; hung: Hung[]; solids: Turned[]; /** its houses' roofs, there once it has been drawn */ roofs: Roof[]; /** `ground` takes what is level or sloped and wet */ draw(walls: Shape, ground: Shape): void }
+/** The top of one house, for whoever lets him up there. `at`, `turn`, `wide` and `deep`: its front's left end, as `Hung` counts them; `y` its floor, `edge` how high the
+ *  wall at its front stands over that, `shed` what stands on it: from and to along the front, and how high. That one goes from 1.2 to 4 m behind the front */
+export interface Roof { front: string; at: V3; turn: number; wide: number; deep: number; y: number; edge: number; shed: readonly [x0: number, x1: number, high: number] | null }
 export interface Dressed { pieces: Piece[]; solids: Turned[] }
 
 type Dice = () => number;
@@ -134,11 +137,11 @@ const windowIn = (s: Shape, o: Opening): void => {
   if (o.who !== undefined) { const dark: Paint = { scan: 'plain', tint: [.03, .025, .022] }, x = o.x + .25 + (o.w - .5) * o.who, h = Math.min(.95, o.h * .8), Z = z + .02; s.quad([x - .24, o.y, Z], [x + .24, o.y, Z], [x + .17, o.y + h * .62, Z], [x - .17, o.y + h * .62, Z], dark); s.tube([[x, o.y + h * .6, Z], [x, o.y + h, Z]], .085, dark, 7, true); }
   const m = o.x + o.w * .5; s.box([m - .03, o.y, z + .01], [m + .03, o.y + o.h, z + .06], trim, { skip: 'yYz' }); s.box([o.x, o.y + o.h * .66, z + .01], [o.x + o.w, o.y + o.h * .66 + .05, z + .055], trim, { skip: 'xXz' });
 };
-function drawHouse(s: Shape, h: House, u: Upper): void {
-  const r = dice(h.seed + 21), W = h.wide, roofed = (x0: number, x1: number, y: number, z: number): void => s.box([x0 - .1, y, 0], [x1 + .1, y + .06, z + .22], TIN, { skip: 'z' });
+function drawHouse(s: Shape, h: House, u: Upper): Roof {
+  const roof: Roof = { front: h.front.id, at: [h.at[0], h.top, h.at[2]], turn: h.turn, wide: h.wide, deep: h.deep, y: h.top, edge: .45, shed: null }, r = dice(h.seed + 21), W = h.wide, roofed = (x0: number, x1: number, y: number, z: number): void => s.box([x0 - .1, y, 0], [x1 + .1, y + .06, z + .22], TIN, { skip: 'z' });
   s.at(h.at, h.turn, () => {
     // the body: sides, back and roof. What stands higher than its neighbour shows them
-    s.box([0, h.low, -h.deep], [W, h.top, 0], u.paint, { skip: h.front.doors.some((q) => q.through) ? 'yzZ' : 'yZ' });
+    s.box([0, h.low, -h.deep], [W, h.top, 0], u.paint, { skip: (h.front.doors.some((q) => q.through) ? 'yzZ' : 'yZ') + (h.front.lid === false ? 'Y' : '') });
     for (const b of h.bays) {
       const mid = (b.x0 + b.x1) / 2, wide = b.x1 - b.x0, hole: Hole | null = b.door ? [b.door.at - b.door.wide / 2, b.door.y, b.door.at + b.door.wide / 2, b.door.y + b.door.high] : b.kind === 'shop' || b.kind === 'shut' ? [mid - wide / 2 + .25, b.base, mid + wide / 2 - .25, b.base + 2.6] : b.kind === 'home' ? [mid - .75, b.base + 1.1, mid + .75, b.base + 2.4] : null;
       wallWith(s, [b.x0, b.low, b.x1, h.ground], hole ? [hole] : [], u.lower, .3);
@@ -157,11 +160,12 @@ function drawHouse(s: Shape, h: House, u: Upper): void {
     // pipes and wires from the roof to the shops, and the edge of the roof
     for (let i = 0, n = 1 + Math.floor(r() * 2.5); i < n; i++) { const x = r() < .5 ? .14 + i * .15 : W - .14 - i * .15; s.tube([[x, h.ground + .1, .08], [x, h.top - r() * 1.5, .08]], .035 + r() * .035, IRON, 5); }
     for (let i = 0; i < 3; i++) { const sag = .06 + r() * .16; s.tube(Array.from({ length: 5 }, (_, j): V3 => [W * j / 4, h.ground - .22 - i * .06 - Math.sin(j / 4 * Math.PI) * sag, .05 + i * .015]), .012, { scan: 'plain', tint: [.025, .025, .028] }, 3); }
-    s.box([-.02, h.top, -.22], [W + .02, h.top + .45 + r() * .5, .06], u.paint, { skip: 'y' }); if (r() < .5) { const x = r() * W * .4; s.box([x, h.top, -4], [x + W * .45, h.top + 2.2, -1.2], { scan: pick(r, ['metal-sheet', 'roof-tin', 'concrete-dark']), tint: [.9, .9, .9], wet: .9, grime: .8 }, { skip: 'y' }); }
+    roof.edge = .45 + r() * .5; s.box([-.02, h.top, -.22], [W + .02, h.top + roof.edge, .06], u.paint, { skip: 'y' }); if (r() < .5) { const x = r() * W * .4; roof.shed = [x, x + W * .45, 2.2]; s.box([x, h.top, -4], [x + W * .45, h.top + 2.2, -1.2], { scan: pick(r, ['metal-sheet', 'roof-tin', 'concrete-dark']), tint: [.9, .9, .9], wet: .9, grime: .8 }, { skip: 'y' }); }
     for (const b of h.bays) if (b.kind === 'shop') s.lamp({ at: [(b.x0 + b.x1) / 2, b.base + 2.45, 1.15], colour: b.seed % 5 === 0 ? PINK : WARM, power: 32, reach: 8, kind: 'room' });
     // where nothing is open, somebody has hung a lamp: no stretch of a street is black from end to end
     for (const b of h.bays) if (b.kind !== 'shop' && b.kind !== 'door' && b.x1 - b.x0 > 1.6) { const x = (b.x0 + b.x1) / 2, y = b.base + 2.82; s.tube([[x, y + .12, 0], [x, y + .2, .3], [x, y + .05, .48]], .014, IRON, 5); s.tube([[x, y - .06, .48], [x, y + .06, .48]], .11, { scan: 'metal-green', tint: [.8, .9, .85], grime: .7 }, 8, true); s.tube([[x, y - .1, .48], [x, y - .05, .48]], .05, { scan: 'plain', tint: [1, .72, .4], glow: .8 }, 6, true); s.lamp({ at: [x, y - .25, .55], colour: b.seed % 4 === 0 ? [.75, .95, 1] : WARM, power: 20, reach: 7, kind: 'lamp' }); }
   });
+  return roof;
 }
 /** The upper floors of a street's house on any wall, for a tower that rises over a street: windows with rooms, curtains and people, balconies, cages, washing,
  *  coolers, rooms hung out, pipes and the roof's edge. `left` and `right` as somebody sees them who stands before the wall; `from` and `top` are heights.
@@ -262,7 +266,7 @@ export function dress(told: StreetPlan, o: { piece?: number } = {}): Dressed {
     for (const q of ways) wires(plan, q, hung);
     lines(plan, drawn, hung);
     const solids = [...drawn.flatMap(({ h, u }) => solidsOf(h, u)), ...edges.flatMap(rockBox), ...ways.flatMap(floorBox), ...hung.filter((q) => q.part === 'bridge').map(bridgeBox)], ends = drawn.flatMap(({ h }) => [from(h, 0, h.ground, 0), from(h, h.wide, h.ground, 0), from(h, 0, h.ground, -h.deep), from(h, h.wide, h.ground, -h.deep)]).concat(ways.flatMap((q) => [q.a.at, q.b.at]), edges.flatMap((q) => [onStretch(q, 0, q.low, 0), onStretch(q, q.wide, q.top, 0)])), low = (k: 0 | 1 | 2): number => Math.min(...ends.map((p) => p[k])), high = (k: 0 | 1 | 2): number => Math.max(...ends.map((p) => p[k])), middle: V3 = ends.length ? [(low(0) + high(0)) / 2, (low(1) + high(1)) / 2, (low(2) + high(2)) / 2] : [0, 0, 0];
-    pieces.push({ id: `${plan.id} ${i}`, from: size * i, to: size * (i + 1), middle, reach: Math.max(0, ...ends.map((p) => Math.hypot(p[0] - middle[0], p[2] - middle[2]))), hung, solids, draw: (s, ground) => { for (const { h, u } of drawn) drawHouse(s, h, u); for (const q of edges) drawStretch(s, plan, q); for (const q of ways) for (const e of q.a.over === undefined ? finer(plan, q) : [q]) drawStrip(s, ground, e, plan.seed, winding(plan)); } });
+    const roofs: Roof[] = []; pieces.push({ roofs, id: `${plan.id} ${i}`, from: size * i, to: size * (i + 1), middle, reach: Math.max(0, ...ends.map((p) => Math.hypot(p[0] - middle[0], p[2] - middle[2]))), hung, solids, draw: (s, ground) => { roofs.length = 0; for (const { h, u } of drawn) roofs.push(drawHouse(s, h, u)); for (const q of edges) drawStretch(s, plan, q); for (const q of ways) for (const e of q.a.over === undefined ? finer(plan, q) : [q]) drawStrip(s, ground, e, plan.seed, winding(plan)); } });
   }
   return { pieces, solids: pieces.flatMap((p) => p.solids) };
 }

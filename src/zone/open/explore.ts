@@ -1,0 +1,88 @@
+// Things to find: each lies on a mark of the place under a thin light, is opened once and never again, and counts. From a viewpoint he looks out over
+// the street, and the hidden things round it are on his map from then on. Coins are his at once; a thing to wear falls before his feet.
+import * as THREE from 'three/webgpu';
+import { float, smoothstep, time, uv, vec3 } from 'three/tsl';
+import type { Lens, Playing } from '../../../pages/one/types';
+import type { Vec } from '../../core/hook';
+import { Rng } from '../../core/rng';
+import { layLuggage } from '../../look/catalogue/luggage';
+import type { Mark } from '../../mmo/state';
+import { FINDS, nameOf, type Hidden, type View } from '../finds';
+import type { Offer, Part } from '../open';
+import { errand, foePay, pocket } from '../pay';
+
+/** the look out over the street: how long it takes (s), how far behind him and over his feet the lens is (m) */
+const LOOK = { secs: 5, back: 3, up: 2.5, side: 0.7, fov: 55 } as const, BOX = 0.35;
+const ease = (k: number): number => k * k * (3 - 2 * k);
+const free = (): THREE.MeshBasicNodeMaterial => new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false });
+
+/** a ring on the floor and a thin shaft over each of them: two draws for all */
+class Lights {
+  readonly group = new THREE.Group(); private readonly ring: THREE.InstancedMesh; private readonly shaft: THREE.InstancedMesh; private readonly m = new THREE.Matrix4();
+  constructor(private readonly at: readonly Vec[]) {
+    const gold = vec3(1.25, 0.72, 0.26), a = free(), r = uv().sub(0.5).length().mul(2), b = free(), h = uv().y, x = uv().x.sub(0.5).abs().mul(2), beat = time.mul(2.2).sin().mul(0.14).add(0.86);
+    a.colorNode = gold.mul(smoothstep(0.06, 0.02, r.sub(0.7).abs()).mul(0.7).add(smoothstep(1, 0, r).pow(2).mul(0.4))).mul(beat); b.colorNode = gold.mul(smoothstep(1, 0, x).pow(3)).mul(smoothstep(1, 0.1, h)).mul(smoothstep(0, 0.06, h)).mul(beat).mul(float(0.42));
+    const wide = new THREE.PlaneGeometry(0.26, 2.3).translate(0, 1.15, 0); this.ring = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.5, 1.5).rotateX(-Math.PI / 2), a, at.length); this.shaft = new THREE.InstancedMesh(wide, b, at.length * 2);
+    for (const m of [this.ring, this.shaft]) { m.renderOrder = 4; m.castShadow = m.receiveShadow = false; m.frustumCulled = false; this.group.add(m); } this.group.name = 'finds';
+  }
+  show(on: (i: number) => boolean): void {
+    this.at.forEach((p, i) => { const k = on(i) ? 1 : 0; this.ring.setMatrixAt(i, this.m.makeScale(k, k, k).setPosition(p.x, p.y + 0.03, p.z)); for (const t of [0, 1]) this.shaft.setMatrixAt(i * 2 + t, this.m.makeRotationY(t * Math.PI / 2).scale(new THREE.Vector3(k, k, k)).setPosition(p.x, p.y, p.z)); });
+    this.ring.instanceMatrix.needsUpdate = this.shaft.instanceMatrix.needsUpdate = true;
+  }
+  end(): void { this.group.removeFromParent(); for (const m of [this.ring, this.shaft]) { m.geometry.dispose(); (m.material as THREE.Material).dispose(); m.dispose(); } }
+}
+
+/** the lens swings round behind him while he looks out */
+function looks(v: View, at: Vec): Playing {
+  let t = 0; const lens = (dt: number): Lens => {
+    t = Math.min(LOOK.secs, t + dt); const k = ease(t / LOOK.secs), a = v.from + (v.to - v.from) * k, down = v.down ?? 0.1, x = Math.sin(a), z = Math.cos(a);
+    const eye = { x: at.x - x * LOOK.back - z * LOOK.side, y: at.y + LOOK.up, z: at.z - z * LOOK.back + x * LOOK.side }; return { eye, look: { yaw: a + Math.PI, pitch: -down }, fov: LOOK.fov, hero: true };
+  };
+  let over = 0, out = false; return { hands: 'none', tick: (dt) => { over += dt; return out || over >= LOOK.secs ? 'done' : 'on'; }, stop() {}, skip() { out = true; }, lens };
+}
+
+export default {
+  id: 'explore', places: Object.keys(FINDS),
+  async begin(o) {
+    const { place, game, visit, mmo, haul } = o, { views, hidden } = FINDS[place]!, marks = game.marks as Readonly<Record<string, { at: Vec; facing: number } | undefined>>;
+    const spot = (kind: 'view' | 'find', id: string): { at: Vec; facing: number } => { const m = marks[`${kind} ${id}`]; if (!m) throw new Error(`${place} has no mark '${kind} ${id}'`); return m; };
+    const { finds } = visit.won, has = (what: 'view' | 'find', id: string): boolean => finds.includes(nameOf(place, what, id)), rng = new Rng(`${place}/${finds.length}/${visit.gear.next}`);
+    const all = hidden.map((h) => ({ h, ...spot('find', h.id) })), posts = views.map((v) => ({ v, ...spot('view', v.id) }));
+    // (what is opened stands there still, without its light. A thing lies a hand's breadth beyond the mark, for that is where he stands)
+    const lie = (p: { at: Vec; facing: number }): Vec => ({ x: p.at.x - Math.sin(p.facing) * BOX, y: p.at.y - 0.02, z: p.at.z - Math.cos(p.facing) * BOX }), lies = all.map(lie);
+    const { mesh } = await layLuggage(all.map(({ h, facing }, i) => ({ name: h.look, paint: h.paint, at: [lies[i]!.x, lies[i]!.y, lies[i]!.z], turn: facing * 180 / Math.PI }))); game.scene.add(mesh);
+    const lights = new Lights([...lies, ...posts.map((p) => p.at)]); game.scene.add(lights.group);
+    // the street is his by now, and so is the umbrella
+    game.hero.umbrella = true;
+
+    const near = (a: Vec, b: Vec, r: number): boolean => Math.hypot(a.x - b.x, a.z - b.z) <= r;
+    const count = (what: 'view' | 'find'): { have: number; of: number } => { const l = what === 'view' ? views : hidden; return { have: l.filter((x) => has(what, x.id)).length, of: l.length }; };
+    const tells = (): void => {
+      const open = posts.filter((p) => has('view', p.v.id));
+      const pins: Mark[] = [
+        ...posts.map(({ v, at }) => ({ id: `view ${v.id}`, kind: 'view' as const, at, name: v.name, done: has('view', v.id) })),
+        ...all.filter((x) => !has('find', x.h.id) && open.some((p) => near(p.at, x.at, p.v.shows))).map((x) => ({ id: `find ${x.h.id}`, kind: 'loot' as const, at: x.at, name: 'Hidden thing', over: null })),
+      ];
+      mmo.pin('explore', pins);
+      const area = { id: place, name: o.ground.name, levels: o.ground.levels, found: [{ word: 'Viewpoints', ...count('view') }, { word: 'Hidden things', ...count('find') }] }; mmo.area = area; mmo.areas = [...mmo.areas.filter((a) => a.id !== place), area];
+      lights.show((i) => (i < all.length ? !has('find', all[i]!.h.id) : !has('view', posts[i - all.length]!.v.id)));
+      o.offers([
+        ...all.filter((x) => !has('find', x.h.id)).map((x): Offer => ({ id: `find ${x.h.id}`, at: x.at, reach: 1.5, word: 'Open', press: () => opens(x.h, x.at) })),
+        ...posts.map(({ v, at }): Offer => ({ id: `view ${v.id}`, at, reach: 1.4, word: 'Look out', press: () => out(v, at) })),
+      ]);
+    };
+    const keeps = (what: 'view' | 'find', id: string): boolean => { if (has(what, id)) return false; finds.push(nameOf(place, what, id)); o.soon(); return true; };
+    const opens = (h: Hidden, at: Vec): void => {
+      if (!keeps('find', h.id)) return; game.sound('chest_open', at); const level = haul.level, { holds } = h; mmo.note({ type: 'found', name: o.ground.name, word: 'Hidden thing', ...count('find') });
+      const pay = { xp: errand('job', level).xp, coins: 'pockets' in holds ? pocket(foePay('common', level, level).coins * holds.pockets, rng) : 0 }; visit.earner.take(pay); haul.gives(pay, 'Hidden thing');
+      if ('base' in holds) haul.finds({ id: visit.gear.next++, base: holds.base, grade: holds.grade, level }, at); tells();
+    };
+    const out = (v: View, at: Vec): void => {
+      o.plays(looks(v, at), () => {
+        if (!keeps('view', v.id)) return; const level = haul.level, pay = { xp: errand('job', level).xp, coins: 0 }; visit.earner.take(pay); mmo.note({ type: 'found', name: v.name, word: 'Viewpoint', ...count('view') }); haul.gives(pay, v.name); tells();
+      });
+    };
+    tells();
+    return { end() { lights.end(); mesh.removeFromParent(); mesh.geometry.dispose(); mmo.pin('explore', []); mmo.area = null; } };
+  },
+} satisfies Part;

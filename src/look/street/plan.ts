@@ -46,6 +46,8 @@ export interface Front {
   clear?: readonly [number, number];
   /** nothing stands at its foot: a ledge is there, or whoever gives the plan fills it by hand */
   tidy?: boolean;
+  /** false: its roof is not drawn, for whoever gives the plan draws one with a hatch in it */
+  lid?: false;
   /** how far the house goes back from the street: for light and shade alone */
   deep: number;
   doors: readonly FrontDoor[];

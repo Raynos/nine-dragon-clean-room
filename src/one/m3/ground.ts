@@ -42,7 +42,7 @@ export const GROUND: Ground = {
 };
 /** the street as the mission left it, and the bodies for its camps */
 export const free: Free = {
-  place: 'stair', mark: { at: at(0, 1.9), facing: 0 }, ground: GROUND,
+  place: 'roofs', mark: { at: at(0, 1.9), facing: 0 }, ground: GROUND,
   async opens(game) {
     door(game, 'new'); game.show('cart', 'none'); game.show('wardrobe', [-3.1, middle.y, 13.9, STAIR.wardrobe.yaw].join()); Folk.of(game).only(); await street(game);
     await game.readies?.({ cleaver: 3, docker: 1, tollgun: 1, runner: 1, baton: 2, shield: 2, sergeant: 1 });
