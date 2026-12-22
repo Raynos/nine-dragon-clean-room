@@ -77,7 +77,9 @@ export function skinMaterial(head: Head, today: Wear, shut: N, clay = false, gra
   m.clearcoatNode = today.wet.mul(mix(.45, 1, pearl)).add(damp.mul(.8)).add(drop).mul(smoothstep(.62, .34, fine.b)).mul(shade).mul(hairy.mul(.8).oneMinus());
   m.clearcoatRoughnessNode = mix(mix(.26, .17, damp), .05, drop);
   m.aoNode = pow(shade, 1.15);
-  m.thin = mask.g;
+  // light comes through the ears alone. The mask also calls lids, lips and cheeks thin, since the hollows of the eyes and the mouth
+  // lie behind them; but behind those is the rest of the head, and no lamp shines through that
+  m.thin = mask.g.mul(smoothstep(-28, -46, p.z)).mul(smoothstep(40, 52, x));
   return m;
 }
 

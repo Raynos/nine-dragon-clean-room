@@ -52,7 +52,8 @@ export function sliceGeometry(h: HatShape): THREE.BufferGeometry {
 export function hatGeometry(h: HatShape, size: Size = 'close'): THREE.BufferGeometry {
   // fine steps round the cut, coarse ones elsewhere
   const angles: number[] = [];
-  for (let a = -Math.PI; a < Math.PI;) { angles.push(a); a += h.deep && Math.abs(a - h.cut) < h.wide * 1.25 ? { close: .0035, play: .018, far: .05 }[size] : { close: .045, play: .15, far: .32 }[size]; }
+  const wide = { close: .045, play: .15, far: .32 }[size], from = h.cut - h.wide * 1.25;
+  for (let a = -Math.PI; a < Math.PI;) { angles.push(a); if (h.deep && a > from - 1e-6 && a < h.cut + h.wide * 1.25) a += { close: .0035, play: .018, far: .03 }[size]; else a = h.deep && a < from ? Math.min(a + wide, from) : a + wide; } // (a wide step never passes over the cut)
   angles.push(Math.PI);
   const g = new THREE.BufferGeometry(), place: number[] = [], normal: number[] = [], kind: number[] = [], index: number[] = [], rings = { close: 22, play: 6, far: 3 }[size];
   const at = (a: number, r: number, under: number): [number, number, number] => { const lift = h.rise * (1 - r / h.radius) + .010 * Math.sin(r / h.radius * Math.PI); return [Math.sin(a) * r, lift - under, Math.cos(a) * r]; };
@@ -90,7 +91,7 @@ export function hatGeometry(h: HatShape, size: Size = 'close'): THREE.BufferGeom
       const b = i / around * 2 * Math.PI, c = Math.cos(b), s = Math.sin(b);
       place.push(Math.sin(a) * (h.radius + c * r), -.001 + s * r * 1.1, Math.cos(a) * (h.radius + c * r)); normal.push(Math.sin(a) * c, s, Math.cos(a) * c); kind.push(3 + tie);
     }
-    if (k && bound[k] - bound[k - 1] < { close: .1, play: .2, far: .4 }[size]) for (let i = 0; i < around; i++) { const q = rim + k * (around + 1) + i, o = q - around - 1; index.push(o, q, o + 1, q, q + 1, o + 1); }
+    if (k && !(h.deep && bound[k - 1] < h.cut && bound[k] > h.cut)) for (let i = 0; i < around; i++) { const q = rim + k * (around + 1) + i, o = q - around - 1; index.push(o, q, o + 1, q, q + 1, o + 1); }
   });
   g.setAttribute('position', new THREE.Float32BufferAttribute(place, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(normal, 3)); g.setAttribute('kind', new THREE.Float32BufferAttribute(kind, 1)); g.setIndex(index);
   return g;
