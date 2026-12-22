@@ -24,25 +24,26 @@ export const LAYERS = {
 } as const satisfies Record<string, { bus: 'ambience' | 'music'; file?: string }>;
 export type Layer = keyof typeof LAYERS;
 export type Mix = Partial<Record<Layer, number>>;
-const INSIDE: Mix = { wind: 0.16, inside: 0.6, below: 0.1 }, ROOF: Mix = { wind: 0.75, wet: 0.2, hum: 0.1, below: 0.1 }, /** nobody says a word at first; `TALK` seconds later they do again (startle.ts) */ TALK = 18, MARKET: Mix = { hum: 0.4, market: 0.03, hush: 0.35, after: 0.45, below: 0.14 };
+const INSIDE: Mix = { wind: 0.16, inside: 0.6, below: 0.1 }, ROOF: Mix = { wind: 0.75, wet: 0.7, hum: 0.1, below: 0.1 }, /** nobody says a word at first; `TALK` seconds later they do again (startle.ts) */ TALK = 18, MARKET: Mix = { hum: 0.4, market: 0.03, hush: 0.9, after: 0.8, below: 0.14 };
+/** Everybody talking again. By measure: a spoken line comes out at -21 LUFS, the wind 6 under it, the hum 10, the murmur 12, what is hardly there 16 to 18 */ const TALKS = 0.9;
 /** what each beat sounds like when it begins, and how long it takes to get there (s) */
 export const BEATS: Readonly<Record<M1Beat, readonly [Mix, secs: number]>> = {
   c1: [INSIDE, 0.6], bucket: [INSIDE, 0.6], hatch: [INSIDE, 0.6], three: [ROOF, 0.8], five: [ROOF, 0.8], gap: [ROOF, 0.8], over: [ROOF, 0.8],
   ten: [{ ...ROOF, wind: 0.5, drums: 0.9 }, 0.05], ho: [{ ...ROOF, wind: 0.9 }, 1.2],
   // (the drums have stopped before she lands: wind, and one violin)
   c2: [{ ...ROOF, wind: 0.6, violin: 0.35 }, 3], 'both-hands': [{ ...ROOF, wind: 0.5, violin: 0.45 }, 1.5], fight: [{ ...ROOF, wind: 0.45, violin: 0.8 }, 1.5],
-  c3: [{ ...ROOF, wind: 0.55 }, 0.02], wreck: [MARKET, 0.3], dark: [{ below: 0.3 }, 0.06], fong: [{ below: 0.3 }, 0.8],
+  c3: [{ ...ROOF, wind: 0.55 }, 0.02], wreck: [MARKET, 0.3], dark: [{ below: 0.5 }, 0.06], fong: [{ below: 0.5 }, 0.8],
 };
 /** moments that change what goes on: these go to so much, the rest stays */
 export const MOMENTS: Readonly<Record<string, readonly [Mix, secs: number]>> = {
   'drums-end': [{ drums: 0, wind: 0.9 }, 0.5], 'violin-holds': [{ violin: 0, note: 0.8, wind: 0.3 }, 0.35], 'violin-goes-on': [{ violin: 0.8, note: 0, wind: 0.45 }, 0.6],
-  'wind-drops': [{ wind: 0, wet: 0, hum: 0, violin: 0, note: 0, below: 0 }, 0.5], silence: [{ wind: 0, wet: 0, hum: 0, violin: 0, note: 0, drums: 0, below: 0 }, 0.04], 'wind-back': [{ wind: 0.55, wet: 0.2, hum: 0.1 }, 0.3],
-  'hum-stops': [{ hum: 0, market: 0, hush: 0, after: 0, below: 0.3 }, 0.06], 'hum-back': [{ hum: 0.4, market: 0.03, hush: 0.2, after: 0.15, below: 0.14 }, 0.5],
+  'wind-drops': [{ wind: 0, wet: 0, hum: 0, violin: 0, note: 0, below: 0 }, 0.5], silence: [{ wind: 0, wet: 0, hum: 0, violin: 0, note: 0, drums: 0, below: 0 }, 0.04], 'wind-back': [{ wind: 0.55, wet: 0.7, hum: 0.1 }, 0.3],
+  'hum-stops': [{ hum: 0, market: 0, hush: 0, after: 0, below: 0.5 }, 0.06], 'hum-back': [{ hum: 0.4, market: 0.03, hush: 0.6, after: 0.4, below: 0.14 }, 0.5],
 };
 /** one-off sounds: how loud, what moment comes with it, and what stands in until it has a file of its own */
 const ONCE: Readonly<Record<string, { gain?: number; with?: string; till?: SfxId }>> = {
   clack: { till: 'grapple_hit' }, 'line-tight': { till: 'grapple_release' }, 'car-stop': { till: 'monorail_pass' }, 'car-go': { till: 'lever' }, pylon: { till: 'cablecar' }, hatch: { till: 'door' }, bucket: { till: 'hit_metal' },
-  duel_breath: {}, duel_touch: {}, duel_roll: {}, duel_point: {}, reel: { till: 'grapple_zip' }, 'sign-fall': { till: 'wall_fall' }, stall: { till: 'block_fall' }, boots: {},
+  duel_breath: {}, duel_touch: {}, duel_roll: {}, duel_point: {}, reel: { till: 'grapple_zip' }, 'sign-fall': { gain: 0.6, till: 'wall_fall' }, stall: { till: 'block_fall' }, boots: {},
   'lights-out': { with: 'hum-stops', till: 'blackout_down' }, bulb: { till: 'neon_buzz' }, 'lamps-on': { with: 'hum-back', till: 'blackout_up' }, grille: { till: 'wall_fall' },
 };
 export const NAMES: readonly string[] = [...Object.keys(ONCE), ...Object.keys(MOMENTS)];
@@ -64,7 +65,7 @@ export class OneSound {
   }
   /** once a picture: the first one after his first tap opens it all */
   update(dt: number, cam: Ear): void {
-    this.eye = cam; this.quiet -= dt; if (this.quiet <= 0) { this.quiet = Infinity; this.want.market = 0.3; this.secs = 14; this.apply(); }
+    this.eye = cam; this.quiet -= dt; if (this.quiet <= 0) { this.quiet = Infinity; this.want.market = TALKS; this.secs = 14; this.apply(); }
     if (!this.once) { const e = this.engine.into('sfx'); if (!e) return; this.once = new Sounds(e.ctx, e.to); void this.once.ready(...Object.keys(ONCE).map((n) => `one-${n}`)).catch(() => {}); this.apply(); }
   }
   /** all of it off, for a page that goes away */
