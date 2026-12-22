@@ -53,3 +53,16 @@ export const ARCH: Record<string, { thin: number }> = { brick: { thin: 19 }, con
 export const ARCHES = { flat: 1 / 8, across: 20, press: EARTH.rock.bed };
 /** legs that lean: how far (run to rise), how evenly their pushes must cancel, the push a wall's top takes (t/m²), and what soil grips */
 export const RAKE = { lean: 1, even: .15, push: 20, grip: .5 };
+/** a cliff's edge: rock slides out along a plane this steep, and friction holds half of that. The rest is grip, t/m²: sound granite has
+ *  about 100 (SKELETON.md), and by itself it is trusted with that over 1.5, that file's own margin. Bolted through, with all of it */
+export const BROW = { steep: Math.PI / 3, sound: 65, bolted: 100, feel: 2, far: 120 };
+/** a shelf on struts or ropes may stick out this far, in all: a shelf on a house on a shelf counts both */
+export const SHELF = 12;
+/** let into rock: t a metre of beam for each length of a shelf, t for the foot of one leg, and for one cable */
+export const BOLT = { beam: 200, leg: 200, cable: 800, wall: 12.5 };
+/** a steel rope: what it weighs (t/m³) and may carry (t/m², a third of what breaks it) */
+export const ROPE = { weigh: 4.7, pull: 30000 };
+/** what pushes on a wall: t/m³, and how much of that goes sideways. A wall slides at half its weight */
+export const HELD = { dense: { weigh: 1.9, side: .27 }, soil: { weigh: 1.8, side: .36 }, fill: { weigh: 1.7, side: .5 }, water: { weigh: 1, side: 1 }, slides: .5, spare: 1.5 };
+/** a deck carries across a gap by its depth: tonne-metres for each metre of width, from a metre of depth */
+export const DECKS: Record<string, (deep: number) => number> = { concrete: (d) => 240 * d * d, steel: (d) => 300 * d, truss: (d) => 150 * d, brick: (d) => 10 * d * d, timber: (d) => 60 * d * d, walled: (d) => 240 * d * d };

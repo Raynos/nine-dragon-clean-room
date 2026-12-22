@@ -7,9 +7,12 @@
 //   3. or out past one, as far as its material reaches.
 // Side reach is carried upward and added up from the ground (`used`, 1 = all of it), so a stair of small steps is one big step.
 
+import { SHELF } from './materials';
+
 export type Kind = 'bay' | 'deck' | 'post' | 'arch' | 'rock';
-/** how much of a piece's foot lies on what is under it (m²), and how far each of its corners is from there. Left out when it is all of it */
-export interface Grip { area: number; far: number[] }
+/** how much of a piece's foot lies on what is under it (m²), how far each of its corners is from there, and the outline of what does lie
+ *  there. Left out only when it is all of it, to the last centimetre: whatever is rounded off here could be stacked fifty times */
+export interface Grip { area: number; far: number[]; on: [x: number, z: number][] }
 export interface Piece {
   id: string; kind: Kind; owner: string; mat: string;
   /** a box: its middle, half sizes, its turn about the upright, then its tilt along its own x */
@@ -20,17 +23,19 @@ export interface Piece {
   /** stands on solid ground, which carries `bed` t/m² */ ground: boolean; bed: number;
   on: number[]; grip?: (Grip | null)[]; /** a frame's legs share their load out by leverage, not by contact */ share?: number[];
   /** its neighbours along its own x, z, -x, -z, or -1. A deck's end has the wall it is let into */ side: [number, number, number, number];
+  /** what holds the earth it stands on: a wall, or bolts. Without them the ground goes */ ties?: number[];
   i: number; k: number; s: number; layer: number;
   /** an arch or a pair of leaning legs: they stand all together or not at all */ frame: number;
 }
 /** `ids` must all be there and `seats` must all stand. Lose any one and the whole frame comes down */
-export interface Frame { owner: string; ids: number[]; seats: number[]; /** tonnes it can take in all */ max: number }
+export interface Frame { owner: string; ids: number[]; seats: number[]; /** tonnes it can take in all */ max: number; /** metres its seats let it stick out, as a shelf does: that is reach too */ out?: number }
 export interface Graph {
   pieces: Piece[]; /** layers in the order in which each only rests on earlier ones */ layers: number[][]; frames: Frame[];
   /** what each piece, and each frame, breaks at (t): sized from the everyday load */ cap: Float32Array; frameCap: Float32Array;
   /** named heights: streets and lobbies */ levels: Map<string, number>; owners: Map<string, number[]>;
   /** who touches whom, for finding what a blast can change */ near: Map<string, Set<string>>;
   /** storeys of houses, highest first, and how deep each house is let into the rock: for tipping */ storeys: number[][]; sunk: Map<string, number>;
+  /** cables and arches that pull or push sideways on a building, t, for as long as their frame stands */ pulls: { on: number; frame: number; x: number; z: number; /** where. Without it x and z are tonne-metres: a load that hangs beside the wall */ y?: number }[];
   /** true when the plan was refused and this was made all the same, for a developer's blast test. Never published */ refused: boolean;
 }
 
@@ -45,7 +50,7 @@ export interface State {
 }
 const fresh = (g: Graph): State => { const n = g.pieces.length; return { stands: new Uint8Array(n), mode: new Uint8Array(n), load: new Float32Array(n), used: new Float32Array(n), past: new Float32Array(n), gap: new Float32Array(n), by: new Int32Array(n * 4).fill(-1), share: new Float32Array(n * 4), over: [], overFrames: [], frameLoad: new Float32Array(g.frames.length) }; };
 export const copy = (s: State): State => ({ stands: s.stands.slice(), mode: s.mode.slice(), load: s.load.slice(), used: s.used.slice(), past: s.past.slice(), gap: s.gap.slice(), by: s.by.slice(), share: s.share.slice(), over: [...s.over], overFrames: [...s.overFrames], frameLoad: s.frameLoad.slice() });
-/** less of a lip than this is a cornice, not reach (m) */
+/** a cornice (m). Even what may reach nothing may stick out this far, once: every step is added to the total from the ground, however small */
 export const LIP = .15;
 /** a foot must be this much on what is under it. A sliver is no support */
 export const HOLD = .25;
@@ -86,8 +91,8 @@ const weight = (p: Piece, c: number): number => p.share ? p.share[c] : p.grip?.[
 
 function bears(g: Graph, dead: Uint8Array, st: State, i: number): boolean {
   const p = g.pieces[i];
-  if (p.frame >= 0) { const f = g.frames[p.frame]; if (f.ids.some((q) => dead[q]) || f.seats.some((q) => !st.stands[q])) return false; let u = 0, m = 0; for (const q of f.seats) { u = Math.max(u, st.used[q]); m = Math.max(m, st.past[q]); } st.used[i] = u; st.past[i] = m; return true; }
-  if (p.ground) return true;
+  if (p.frame >= 0) { const f = g.frames[p.frame]; if (f.ids.some((q) => dead[q]) || f.seats.some((q) => !st.stands[q])) return false; let u = 0, m = 0; for (const q of f.seats) { u = Math.max(u, st.used[q]); m = Math.max(m, st.past[q]); } if (f.out) { u += f.out / SHELF; m += f.out; if (!(u <= 1 + EPS)) return false; } st.used[i] = u; st.past[i] = m; return true; }
+  if (p.ground) return !p.ties || p.ties.every((q) => st.stands[q]);
   let any = false, whole = false, area = 0, u = 0, m = 0; const far = [Infinity, Infinity, Infinity, Infinity];
   for (let c = 0; c < p.on.length; c++) {
     const q = p.on[c]; if (!st.stands[q]) continue; any = true; u = Math.max(u, st.used[q]); m = Math.max(m, st.past[q]);
@@ -96,7 +101,7 @@ function bears(g: Graph, dead: Uint8Array, st: State, i: number): boolean {
   if (!any) return false;
   if (!whole) { // part of its foot is over nothing: that is reach too
     if (area < HOLD * 4 * p.hx * p.hz) return false;
-    const lip = Math.max(...far); if (lip > LIP) { u += lip / p.over; m += lip; if (!(u <= 1 + EPS)) return false; }
+    const lip = Math.max(...far); if (lip > 0) { u += lip / Math.max(p.over, LIP); m += lip; if (!(u <= 1 + EPS)) return false; }
   }
   st.used[i] = u; st.past[i] = m; return true;
 }

@@ -20,13 +20,17 @@ export function steady(g: Graph, st: State, building = true): Tip[] {
     for (const i of here) { const p = P[i], w = p.dead + p.live + extra[i]; root[i] = i; lumps.set(i, { ids: [i], top: p.y + p.hy, w, wx: w * p.x, wz: w * p.z }); }
     for (const i of here) { for (const q of P[i].side) if (q >= 0 && st.stands[q]) join(i, q); for (const q of ups[i] ?? []) join(i, q); }
     const feet = new Map<number, number[]>(); for (const i of here) if (st.mode[i] === Mode.Bears) { const r = find(i), l = feet.get(r); if (l) l.push(i); else feet.set(r, [i]); }
+    // where the floors of a round house climb, its first bays stand higher than its last: they are its feet as well
+    for (const [r, foot] of feet) if (P[foot[0]].s < 0) for (const q of g.owners.get(P[foot[0]].owner)!) if (P[q].s > P[foot[0]].s && root[q] >= 0 && find(q) === r && (P[q].ground || P[q].on.some((o) => P[o].owner !== P[q].owner))) foot.push(q);
     for (const [r, foot] of feet) judge(lumps.get(r)!, foot);
   }
   return out;
 
+  /** the outline of what of a foot really lies on something that stands. What sticks out holds nothing up */
+  function sole(i: number): P2[] { const p = P[i]; if (p.ground || !p.grip) return corners(p); const pts: P2[] = []; for (let c = 0; c < p.on.length; c++) if (st.stands[p.on[c]]) { const h = p.grip[c]; if (!h) return corners(p); pts.push(...h.on); } return pts; }
   function judge(lump: Lump, foot: number[]): void {
-    const a = P[foot[0]], y0 = a.y - a.hy, tall = lump.top - y0, sides = edges(hull(foot.flatMap((i) => corners(P[i])))), m = MATS[a.mat], earth = (i: number): boolean => P[i].ground || P[i].on.some((q) => P[q].kind === 'rock'), onEarth = foot.some(earth), seat = onEarth || foot.some((i) => P[i].on.some((q) => P[q].owner !== P[i].owner));
-    const wide = (nx: number, nz: number): number => { let lo = Infinity, hi = -Infinity; for (const i of foot) for (const [x, z] of corners(P[i])) { const d = x * nx + z * nz; lo = Math.min(lo, d); hi = Math.max(hi, d); } return hi - lo; };
+    const a = P[foot[0]], y0 = a.y - a.hy, tall = lump.top - y0, sides = edges(hull(foot.flatMap(sole))), m = MATS[a.mat], earth = (i: number): boolean => P[i].ground || P[i].on.some((q) => P[q].kind === 'rock'), onEarth = foot.some(earth), seat = onEarth || foot.some((i) => P[i].on.some((q) => P[q].owner !== P[i].owner));
+    const wide = (nx: number, nz: number): number => { let lo = Infinity, hi = -Infinity; for (const i of foot) for (const [x, z] of sole(i)) { const d = x * nx + z * nz; lo = Math.min(lo, d); hi = Math.max(hi, d); } return hi - lo; };
     const sunk = onEarth ? g.sunk.get(a.owner) ?? 0 : 0;
     if (building) {
       let thin = Infinity; if (tall > 2.5 * 3.5) for (const e of sides) thin = Math.min(thin, wide(e.nx, e.nz)); // (one or two storeys are never slim)
@@ -34,6 +38,7 @@ export function steady(g: Graph, st: State, building = true): Tip[] {
     }
     // inside one house the floors tie it together: only its weight must be over its foot. The full sum is for its seat
     if (!seat) { if (sides.some((e) => lump.wx * e.nx + lump.wz * e.nz > e.at * lump.w + 1e-6)) out.push({ ids: lump.ids.slice(), at: foot[0], rule: 'tips', why: 'its weight is not over its own foot' }); return; }
+    const top = find(foot[0]), pulled = g.pulls.filter((q) => root[q.on] >= 0 && find(q.on) === top && st.stands[g.frames[q.frame].ids[0]]);
     const slices = new Map<string, number[]>(); if (onEarth) for (const i of lump.ids) { const k = `${P[i].owner}/${P[i].s}`, l = slices.get(k); if (l) l.push(i); else slices.set(k, [i]); }
     let area = 0; for (const i of foot) area += 4 * P[i].hx * P[i].hz;
     let worst: Tip | null = null, press = 0, bed = Infinity; for (const i of foot) if (earth(i)) bed = Math.min(bed, P[i].ground ? P[i].bed : EARTH.rock.bed);
@@ -42,8 +47,9 @@ export function steady(g: Graph, st: State, building = true): Tip[] {
       for (const i of lump.ids) { const p = P[i], arm = at - p.x * nx - p.z * nz, w = p.dead + extra[i]; all += w + p.live; full += (w + p.live) * arm; hold += w * arm + (arm < 0 ? p.live * arm : 0); }
       let push = 0; for (const l of slices.values()) { let lo = Infinity, hi = -Infinity; for (const i of l) for (const [x, z] of corners(P[i])) { const d = x * nz - z * nx; lo = Math.min(lo, d); hi = Math.max(hi, d); } const p = P[l[0]]; push += WIND * (hi - lo) * 2 * p.hy * (p.y - y0); }
       if (sunk && bed >= EARTH.rock.bed) hold += SOCKET * wide(-nz, nx) * sunk * sunk / 4;
+      for (const q of pulled) push += Math.max(0, (q.x * nx + q.z * nz) * (q.y === undefined ? 1 : q.y - y0));
       const need = building ? TIP * push : push;
-      if (hold < need - 1e-6 || hold < 0) worst ??= { ids: lump.ids.slice(), at: foot[0], rule: 'tips', why: push ? `a typhoon tips it over: ${push.toFixed(0)} tonne-metres against ${Math.max(0, hold).toFixed(0)}` : 'its weight is not over its own foot' };
+      if (hold < need - 1e-6 || hold < 0) worst ??= { ids: lump.ids.slice(), at: foot[0], rule: 'tips', why: push ? `a typhoon${pulled.length ? ' and what pulls on it' : ''} tips it over: ${push.toFixed(0)} tonne-metres against ${Math.max(0, hold).toFixed(0)}` : 'its weight is not over its own foot' };
       if (onEarth && building) { const b = wide(nx, nz), lever = (full - (sunk && bed >= EARTH.rock.bed ? 0 : push)) / all; press = Math.max(press, all / area / Math.max(.02, Math.min(1, 2 * lever / b))); }
     }
     if (worst) out.push(worst); else if (press > bed * 1.25) out.push({ ids: lump.ids.slice(), at: foot[0], rule: 'ground', why: `presses ${press.toFixed(0)} t/m² on its edge in a typhoon, over ${(bed * 1.25).toFixed(0)} for that ground` });
