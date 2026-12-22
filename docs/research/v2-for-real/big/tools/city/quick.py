@@ -1,11 +1,11 @@
 """quick.py part[,part] [part ...] [load=2] [wind=1.5] [raw=1] [old=1] [fine=1] [-v] [-vv]
 Builds the city from this folder in a throwaway copy and tests parts of it with the fast tester (collapse-fast), a few seconds a part.
-city=none (the default) builds the skeleton alone; city=band,under,upper or city=all builds more. old=1 uses the old tester.
+city=none (the default) builds the skeleton alone; city=band,under,upper or city=all builds more. city=newtower builds only the bones of the New Tower. old=1 uses the old tester.
 fine=1 cuts every big block small, so that none can hide its own bending. -v shows what goes first, -vv the hardest worked pieces too."""
 import os, sys, time, shutil, subprocess, tempfile
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE)
 def build(tmp,city):
-    shutil.copytree(HERE,tmp+'/city',ignore=shutil.ignore_patterns('*.jpg','*.npy','*.bin','*.ppm','__pycache__','look','pieces.json','fixed.json')); open(tmp+'/.city-root','w').close()
+    shutil.copytree(HERE,tmp+'/city',ignore=shutil.ignore_patterns('*.jpg','*.npy','*.bin','*.ppm','__pycache__','look','pieces.json','fixed.json')); open(tmp+'/.city-root','w').close(); 'newtower' in city and shutil.copy(ROOT+'/upper/upper_g.py',tmp+'/city/upper_g.txt')
     e=dict(os.environ,PYTHONDONTWRITEBYTECODE='1'); e.pop('CITY',None)
     if city!='all': e['CITY']=city
     p=subprocess.run([sys.executable,'sight.py'],cwd=tmp+'/city',env=e,capture_output=True,text=True)

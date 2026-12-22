@@ -19,6 +19,14 @@ for j in range(len(tiers)-1):
         a,c=DB.len*i/nd,DB.len*(i+1)/nd; d=dface(0,(y0+y1)/2); A=DB.at(a,d+th/2); C=DB.at(c,d+th/2); L=math.hypot(C[0]-A[0],C[1]-A[1]); x,z=(A[0]+C[0])/2,(A[1]+C[1])/2; g_=min(float(ground(*DB.at(q,d))) for q in (a,(a+c)/2,c))
         if g_>y1-1: continue
         add('wall',f'dam.{i}.{j}',(x,(y0+y1)/2,z),(L*1.03,y1-y0,th),math.degrees(math.atan2(-(C[1]-A[1]),C[0]-A[0])),on=['rock'] if g_>y0-2 or f'dam.{i}.{j-1}' not in IX else [f'dam.{i}.{j-1}'],col=CONC,g='dam',dist=7,walk=j==len(tiers)-2,lean=[f'dam.{i-1}.{q}' for q in range(j-1,j+2) if f'dam.{i-1}.{q}' in IX] if i in (3,23) else [])      # a contraction joint where the hill steps up under the dam: the two sides press on each other, and each settles by itself
+# the arch pushes on the hill at both ends. A block of concrete inside the rock spreads that push until the rock carries it at 5 MPa or less. None of it shows
+DEND=[]
+for j in range(len(tiers)-1):
+    y0,y1=tiers[j],tiers[j+1]; th=26-15*(y0-FLOOR)/155; have=[i for i in range(nd) if f'dam.{i}.{j}' in IX]; push=9.81*(-4-y0)*170.; wide=max(th,push/4600.)
+    for nm,i,sg in (('E',have[0],-1),('W',have[-1],1)):
+        q=P[IX[f'dam.{i}.{j}']]; a0=DB.len*(i+(sg>0))/nd; d=dface(0,(y0+y1)/2)+th/2; A=DB.at(a0,d); A_=DB.at(a0-sg*2,d); l=math.dist(A,A_); ux,uz=(A[0]-A_[0])/l,(A[1]-A_[1])/l; dp=max(6.,(wide-th)/2*1.2); lead=8. if j<3 else 0.      # low down the hill leans back, so there the block widens only 8 m inside it
+        for k_,(m0,m1,f1) in enumerate((*([(0.,lead,0.)] if lead else []),(lead,lead+dp/2,.5),(lead+dp/2,lead+dp,1.))):      # in steps, the last as wide as the rock needs
+            w_=th+(wide-th)*f1; l_=m1-m0; m_=(m0+m1)/2; x,z=A[0]+ux*m_,A[1]+uz*m_; DEND.append((nm,j,k_,x,z,w_,l_,ux,uz,y0,y1,push/w_)); add('wall',f'dam.end{nm}.{j}.{k_}',(x,(y0+y1)/2,z),(l_+.05,y1-y0,w_),math.degrees(math.atan2(-uz,ux)),on='rock' if j==0 else [f'dam.end{nm}.{j-1}.{k_}'],col=CONC,g='dam.end',dist=7,lean=[f'dam.{i_}.{e}' for i_ in (i-1,i,i+1) for e in range(j-1,j+2) if f'dam.{i_}.{e}' in IX])
 dress((0,-6,-244),(330,4,20),0,7,(.01,.02,.02)); keep('dam crest street',-92,92,0,5,-236,-200)
 # ==== 3. the railway at +28 and the cross street at -39, on one line of tall legs, straight over the open Lantern =======
 LZ=TZ-4.7; RAIL=28.; CROSS=-39.                                                                          # the line's z, the train's height, the street's height
@@ -62,7 +70,7 @@ LAN['doors'].update({(7,16):(4.2,4,2),(7,31):(4.2,4,2),(4,16):(3.3,3.6,2.4),(3,3
 for a,k,y,c in ((214,'W',-150,1),(224,'W',-110,0),(332,'E',-150,1),(318,'E',-72,0),(343,'E',-130,1)): hop(LAN,k,y,a,bool(c))
 for a,k,y,c in ((188,'W',-137,1),(172,'W',-92,0),(200,'W',-46,1),(352,'E',-148,0),(8,'E',-102,1),(340,'E',-45,0)): hop(GAU,k,y,a,bool(c))
 for a,k,y,c,f in ((187,'W',-150,0,None),(202,'W',-108,1,None),(2,'S',-130,0,-3.5),(20,'S',-86,1,-3.5)): hop(WEL,k,y,a,bool(c),face=f)
-for a,k,y,c in ((8,'E',-147,1),(330,'E',-100,0),(352,'E',-54,1),(172,'S',-124,0),(190,'S',-80,1),(166,'S',-28,0)): hop(DRU,k,y,a,bool(c))
+for a,k,y,c in ((8,'E',-147,1),(330,'E',-100,0),(352,'E',-54,1),(172,'S',-124,0),(190,'S',-80,1),(166,'S',-28,0)): hop(DRU,k,y,a,bool(c),flat=y==-28)
 HIGH_B={}
 def high_bridge(nm,k,a,px,w=6.,dep=6.):                  # from the Gauge out to a high shelf, with one pair of legs on the lip of the shelf at 0
     s_=int(a/360*24); j=min(range(1,len(GAU['TL'])),key=lambda q:abs(level(GAU,q,s_)-(71 if k=='W' else 82))); y=level(GAU,j,s_); t=2*math.pi*(s_+.5)/24; u=(math.cos(t),math.sin(t)); A=(30*u[0],-140+30*u[1]); p=(px,-140+u[1]/u[0]*px); GAU['doors'][(j,s_)]=(w/2+.1,3.6,2.2)
@@ -321,7 +329,7 @@ def finish():
             for q in P[n0[0]:]: q['dist']=10 if q['c'][1]<0 else 23
             DR[n0[1]:]=[(*d[:8],(10 if d[1][1]<0 else 23),d[9]) for d in DR[n0[1]:]]; LAMP[n0[2]:]=[(*l[:6],(10 if l[1]<0 else 23),l[7]) for l in LAMP[n0[2]:]]; WALK[n0[3]:]=[(*w[:6],(10 if w[1]<0 else 23),w[7]) for w in WALK[n0[3]:]]
     for i in range(32):                                  # a stepped bracket on every inside wall carries the rim out to the edge of the open middle, where the New Tower's inner posts stand
-        for q,(r_,y0_,y1_) in enumerate(((28.,-17.5,-13.5),(25.8,-13.5,-9.5),(24.05,-9.5,-5.5))): c,s,yw=DRU['ring'](r_,DRU['rc']+.3,y0_,y1_,i,2.2,True); add('wall',f'drum.crown{i}.{q}',c,s,yw,on=[f'drum.6.{i}.fin'],col=CONC,g='drum',dist=16)
+        for q,(r_,y0_,y1_) in enumerate(((28.4,-22.,-16.5),(26.2,-16.5,-11.),(24.05,-11.,-5.5))): c,s,yw=DRU['ring'](r_,DRU['rc']+.3,y0_,y1_,i,2.8,True); add('wall',f'drum.crown{i}.{q}',c,s,yw,on=[f'drum.6.{i}.fin'],col=CONC,g='drum',dist=16)
     for i in range(32): c,s,yw=DRU['ring'](24.,46.2,-5.5,0.,i); add('slab',f'drum.deck{i}',c,s,yw,on=[f'drum.6.{i}',f'drum.6.{i}.fin',f'drum.6.{(i+1)%32}.fin'],mat=2,col=PAVE,g='drum',dist=16,walk=True)      # a ring of concrete 5.5 m deep: the New Tower stands on it
     for T_,f in ((GAU,FLOOR),(WEL,FLOOR),(DRU,FLOOR)): add('slab',T_['name']+'.floor',(T_['x'],f-.1,T_['z']),(1.36*(T_['rc']-3),.6,1.36*(T_['rc']-3)),0,on='rock',mat=2,col=PAVE,g=T_['name']+'.floor',dist=10 if T_ is GAU else T_['d'],walk=True)
     def market(T,y,r0,r,n):

@@ -54,7 +54,6 @@ see: the whole valley floor is at one height, level with the upper river.
 - **The New Tower stands on the Drum.** The Drum ends in a ring of concrete
   5.5 m deep, from radius 24 to 46. Its top is 0 m. The road to the east gate
   runs through the New Tower's ground floor, so keep that open to +5.
-- **Not proved yet: the Drum falls under it.** See "What is proved".
 - **The New Tower must be light:** a steel frame of 3 kN per cubic metre, on
   short walls up to +5 and a solid ring beam from +5 to +9.5. A concrete New
   Tower fails at twice its load.
@@ -345,17 +344,17 @@ block is stiff and hides bending. A part is only finished when both say 0.
 | bridges                         |        |        |        |         |
 | Drum, east roads, 6 bridges     |  4,072 |      0 |      0 | not run |
 | (without the New Tower)         |        |        |        |         |
-| **Drum with the New Tower**     | 12,550 |**9,893**| not run| not run |
+| Drum with the New Tower's bones | 12,530 |      0 |      0 | not run |
 | Gauge, great arch, high         |  4,503 |      0 |      0 | not run |
 | bridges, 7 small bridges        |        |        |        |         |
-| Dam (without the lake's push)   |    294 |      0 |      0 | not run |
+| Dam (without the lake's push)   |    630 |      0 |      0 | not run |
 | Street at 0 and south ridge     |    494 |      0 |      0 | not run |
 | Cable car stations              |     32 |      0 |      0 | not run |
 | Six stairs up the walls         |  3,615 |      0 |      0 | not run |
 
-**The Drum with the New Tower on it fails** (fast tester, big blocks, the copy of
-`upper.py` in `tools/city`). The Drum's ring under the tower and the tower's own
-foot walls shear first. So the Drum's 0 is for the Drum alone.
+**The small bridges have not met a full storm yet.** The wind is scaled for a whole
+group, so a bridge tested with its tower gets only 0.16 to 0.20 of the wind it would
+get alone. Its weight and crowds are full. It needs a run of its own.
 
 The railway with the main tower alone was run at twice the load: 950 of 4,179
 fall, all but 4 in the main tower.
@@ -463,11 +462,47 @@ at -4 and an arch of 170 m radius that bulges towards the water:
 |------------------------------|----------------|--------------------------|
 | Arch at the foot, 26 m thick | 12.6 MPa       | breaks at 26.8           |
 | Arch at -93, 17 m thick      | 9.2 MPa        | breaks at 26.8           |
-| Rock at the arch's two ends  | up to 12.6 MPa | 5 allowed, 15 breaks     |
+| Rock behind the end blocks   | 4.6 MPa        | 5 allowed, 15 breaks     |
 
-This takes the arch as carrying all the water, which is the hard case. **The rock at
-the ends is over what is allowed.** Wider ends, three times as thick where they meet
-the rock, would cure it. They are not drawn.
+This takes the arch as carrying all the water, which is the hard case. The rock at
+the ends would be over what is allowed, so each end now has a block of concrete
+**inside the hill**: up to 66 m wide and 32 m long at the foot, 11 by 6 m at the top.
+It spreads the push until the rock carries 4.6 MPa. Low down it starts
+to widen 8 m inside the hill. Every block was checked against the ground and is
+covered by rock. Nothing shows in the gorge.
+
+### The Drum with the New Tower
+
+**What was wrong:**
+
+- The Drum's inside walls stopped 0.8 m below the ring the New Tower stands on. The
+  outer wall and some brackets glued to the inside walls carried it all. The walls
+  now reach the ring.
+- `tools/city` had an old copy of the New Tower, on thinner feet. With the upper
+  city's own one, which has walls 21 m deep under every joint, the loss was 21
+  blocks and not 9,893. **The copy must be replaced when the halves are joined.**
+- The belt of beams at -166 crossed a joint in the inside walls and sheared on a
+  strip 0.43 m high. It is now at -166.5.
+- The brackets under the ring are deeper (to -22) and wider (2.8 m).
+- The bridge at -28 was a stone arch. The Drum sinks 50 mm there and the cliff 2, and
+  an arch cannot follow. It is now a flat steel span that slides at the Drum.
+
+By hand, before the test:
+
+| Check                         | Needs            | Has                  |
+|-------------------------------|------------------|----------------------|
+| New Tower: steel 2,660, ring  | 3,600 MN         |                      |
+| beam 660, foot walls 280      |                  |                      |
+| Drum's walls just below it    | 2.7 MPa          | breaks at 26.8       |
+| Drum's walls at -185, with    | 6.4 MPa          | breaks at 26.8       |
+| the Drum's own weight         |                  |                      |
+| Wind tipping both, at -185    | 0.6 MPa more, so | breaks at 26.8       |
+|                               | nothing lifts    |                      |
+
+The tower stays where it was, 215 m high, with the street at 0 through its foot. The
+test uses its bones: feet, ring beam and steel slices, with no dressing. To run it:
+`quick.py 'drum*,land.drum*,road SE,road E,land.road SE,land.road E,u.new*'` with
+`city=newtower`.
 
 ### The great arch's four seats
 
@@ -505,6 +540,12 @@ no rock in the test, and passes.
   stair from 145 to 205 by 3.25 m to the north.
 - **Rooms behind the stairs are 0.6 m less deep**, and in the lowest stack of the
   gorge and arm stairs the street narrows to about 3.5 m between posts.
+
+- **Under the Drum's ring** the 32 brackets now reach down to -22 at the walls and
+  are 2.8 m wide. The street at -28 keeps its height below them.
+- **The bridge from the Drum to the spur at -28** is a flat steel span, 2.8 m deep.
+- **Concrete blocks in the hill at both ends of the dam**, x 75 to 124 and -136 to
+  -87, z -235 to -171, from -186 to 0. Dig nothing there.
 
 - **Gateways at the foot of the Gauge**, bays 1 and 13: keep 2.6 m clear in front of
   the wall there, 7.6 m wide and 15 m high. The way through is as before.
@@ -570,7 +611,7 @@ the tower moved by a few millimetres.
 
 ### Next steps, in order
 
-1. **Drum with the New Tower** on it, at normal load.
+1. The small bridges, each at full wind.
 2. Add the mission places below, with their kept space.
 3. **Red Door's lengthwise fall: no answer yet.** The block was blasted with the
    stand-in houses round it, and those fall without any blast. Use the real homes

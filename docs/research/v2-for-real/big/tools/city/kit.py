@@ -292,7 +292,7 @@ def hollow_build(T):
             # the radial wall on the near edge of this bay, from rock to rim
             up=min(Y[j+1],rf); 
             if up-y0>1.5 and not gap:
-                lid=.8 if up==rf else 0.; kk=max(1,math.ceil((up-lid-y0)/26))      # each fin stands on the one below: the streets lie between the fins and do not pass through them
+                lid=.8 if up==rf and name!='drum' else 0.; kk=max(1,math.ceil((up-lid-y0)/26))      # each fin stands on the one below: the streets lie between the fins and do not pass through them. The Drum's run right up to the ring that the New Tower stands on
                 for q in range(kk): h0,h1=y0+(up-lid-y0)*q/kk,y0+(up-lid-y0)*(q+1)/kk; ft=thick((h0+h1)/2); c,s,yw=ring(rc,rfo,h0,h1,i,ft,True); pf=add('wall',f'{name}.{j}.{i}.fin'+('' if q==kk-1 else f'.low{q}'),c,s,yw,on=[pf],col=OLD,g=name,dist=dd)
             if j<T['first'] or rm_<y0+2: continue
             c,s,yw=ring(rc-lg,rb+.05,y0-.8,y0,i); ft=thick(y0); fins_=[f'{name}.{j-1}.{i}.fin',f'{name}.{j-1}.{(i+1)%n}.fin']; ties(y0-.82,i,f'{j}.{i}',ft,fins_); bw_=min(1.15,ft-.12); cl_,sl_,yl_=ring(rc-lg*.93,rc-lg*.93+1.,y0-2.1,y0-.82,i,2*(rc-lg*.93+.5)*math.tan(math.pi/n)-.04); add('beam',f'{name}.{j}.{i}.lip',cl_,sl_,yl_,on=[f'{name}.{j}.{i}.bracket2'],col=CONC,g=name,dist=dd); sl=add('slab',f'{name}.{j}.{i}.street',c,s,yw,on=[f'{name}.{j}.{i}.tie',f'{name}.{j}.{i}.ledge',f'{name}.{j}.{i}.lip'],gap=ft+.14,split=lg+.5+T['tie'][0]/2,mat=2,col=PAVE,g=name,dist=dd); a=math.radians(90-yw); rr=rc-lg/2; WALK.append((x0+math.cos(a)*rr,y0,z0+math.sin(a)*rr,(rr*math.tan(math.pi/n)),lg/2,yw,dd,sl))
@@ -365,13 +365,13 @@ def landing(name,k,s,y,w=7.,t=2.6,out=0.,dist=None,top=None,face=None):
     a=b.at(s,(d0-4+d1)/2); keepo(f'landing {name}',a[0],a[1],w/2,(d1-d0+4)/2,yw,lo,y+4.5); LAND[name]=dict(k=k,s=s,y=y,w=w,d=(d0,d1),x=b.at(s,d0)); return b.at(s,d0)
 LAND={}
 def span_keep(name,a,c,w,y,dep): keepo(name,(a[0]+c[0])/2,(a[1]+c[1])/2,math.dist(a,c)/2,w/2+.5,math.degrees(math.atan2(-(c[1]-a[1]),c[0]-a[0])),y-dep,y+5)
-def hop(T,k,y,a,cov=False,w=5.,name=None,face=None):
+def hop(T,k,y,a,cov=False,w=5.,name=None,face=None,flat=False):
     """a bridge from a hollow tower straight out to wall k at height y, leaving the tower at angle a (degrees, 0 = east, 90 = south)"""
     n=T['n']; s_=int((a%360)/360*n); j=min(range(1,len(T['TL'])),key=lambda q:abs(level(T,q,s_)-y)); y=level(T,j,s_); a=2*math.pi*(s_+.5)/n; u=(math.cos(a),math.sin(a)); b=B[k]; r=T['Ro']+1.9*max(0,20-y)/260-.15
     best=min(np.arange(0,b.len,.5),key=lambda s:(lambda p:abs((p[0]-T['x'])*u[1]-(p[1]-T['z'])*u[0])+(1e6 if (p[0]-T['x'])*u[0]+(p[1]-T['z'])*u[1]<0 else 0)+.02*math.hypot(p[0]-T['x'],p[1]-T['z']))(b.at(s,face if face is not None else front(k,s,y))))
     name=name or f"{T['name']} {k}{int(round(y))}"; e=landing(name,k,best,y,w=max(7.,w),face=face); A=(T['x']+r*u[0],T['z']+r*u[1]); T['doors'][(j,s_)]=(w/2+.1,3.4,2.); rg=random.Random(name); T['gal'][(j,s_)]=(-rg.choice((1,2,3)),rg.choice((1,2,3))); L=math.hypot(e[0]-A[0],e[1]-A[1]); on=(f"{T['name']}.{j-1}.{s_}",f'land.{name}.top'); SPANS.append((name,round(y,1),round(L,1)))
     span_keep(f'bridge {name}',A,e,w,y,9.)
-    return arcbridge(name,A,e,y,w,on=on,covered=cov) if L<37 else truss(name,A,e,y,w,4.2,on)
+    return arcbridge(name,A,e,y,w,on=on,covered=cov) if L<37 and not flat else truss(name,A,e,y,w,2.8 if flat else 4.2,on)      # flat: a steel span that slides at the tower, where the tower sinks too far for an arch
 SPANS=[]
 def escalator(k,x,z,y0,y1,name,w=3.4):
     """a covered moving stair straight up the hillside, bank k, from height y0 to y1"""

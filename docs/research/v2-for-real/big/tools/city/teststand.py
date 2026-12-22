@@ -111,7 +111,7 @@ def export(sel,name,wind=1.):
         if q['g'] in TOW and q['id'].endswith('.lip'):      # so does each edge beam
             t_,j_,i_=q['id'].split('.')[:3]; J+=[dict(a=q['id'],b=b,type='none') for b in have if b.startswith(f'{t_}.{j_}.') and b.endswith('.lip') and b!=q['id']]
         if q['g'] in TOW and q['id'].endswith('.homes') and q['id'][:-5]+'street' in have: J+=[dict(a=q['id'],b=q['id'][:-5]+'street'+e,type='none') for e in ('','.room')]
-    for q in sel: J+=[] if q['g'] in TOW and q['kind']=='slab' and q['id'].endswith('.street') else [dict(a=q['id'],b=b,type=t_) for k_,t_ in (('clear','none'),('fix','fixed'),('pin','pin'),('lean','rest')) for b in q.get(k_) or () if b in have or b[-1]=='*']      # a name that ends in * means every piece of that name that is touched
+    for q in sel: J+=[] if q['g'] in TOW and q['kind']=='slab' and q['id'].endswith('.street') else [dict(dict(a=q['id'],b=b,type=t_),**({'opt':1} if k_=='lean' else {})) for k_,t_ in (('clear','none'),('fix','fixed'),('pin','pin'),('lean','rest')) for b in q.get(k_) or () if b in have or b[-1]=='*']      # a name that ends in * means every piece of that name that is touched
     for nm,l in FX['land'].items():                                             # the rock a landing is bolted to
         fins=[p for p in out if p['id'].startswith(f'land.{nm}.') and p['kind']=='wall']
         if not fins: continue
