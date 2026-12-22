@@ -44,13 +44,13 @@ it('lets in what fits, then goes by rank and not by arrival, and overtakes nobod
 it('lets no pages and no join in when the disk is nearly full, but others past them, and nobody when it is worse', async () => {
   start('film', 'pages', 1, { ROOM_DISK: '14.2' });
   expect(await until(() => log.some((line) => /nothing new gets in that writes much: 14\.2 GB of disk free, under 15/.test(line)))).toBe(true);
-  start('join', 'strength', 1, { ROOM_DISK: '14.2' }); start('piece', 'strength', 1, { ROOM_DISK: '14.2' });
+  start('join of an old city', 'strength', 1, { ROOM_DISK: '14.2' }); start('piece', 'strength', 1, { ROOM_DISK: '14.2' });
   expect(await until(() => isIn().includes('piece'))).toBe(true);
   start('late', 'whole', 1, { ROOM_DISK: '11.9' });
   expect(await until(() => log.some((line) => /nobody new gets in: 11\.9 GB of disk free, under 12/.test(line)))).toBe(true);
   expect(isIn()).toEqual(['piece']);
   spawnSync('python3', ['-I', ROOM, 'first', '--pid', String(runs[1].pid), '--what', 'named'], { env: env() });
-  expect(await until(() => isIn().includes('join'))).toBe(true);
+  expect(await until(() => isIn().includes('join of an old city'))).toBe(true);
 }, 60_000);
 
 it('forgets a waiter that is gone, and does not queue twice inside one run', async () => {
@@ -159,28 +159,23 @@ it('gives the smallest of the tests a turn after every two others', async () => 
   expect(await until(() => isIn().includes('large test'))).toBe(true);
 }, 110_000);
 
-it('gives every second of those turns to the checker, also when an older line gave it away', async () => {
-  const a = start('a', 'strength', 5); expect(await until(() => isIn().length === 1)).toBe(true);
-  const small = start('small test', 'types', 6); expect(await waits('small test')).toBe(true);
-  const checker = start('the checker, in a browser', 'types', 3); await wait(.5);
-  start('tests: checker-large', 'types', 6.5); expect(await waits('tests: checker-large')).toBe(true);
-  const b = start('b', 'strength', 4); expect(await until(() => isIn().length === 2)).toBe(true);
-  expect(await waits('its turn, after two others {2}the checker')).toBe(true);
-  const path = join(folder, `${checker.pid}.json`), its = JSON.parse(readFileSync(path, 'utf8')), other = join(folder, `${small.pid}.json`), one = JSON.parse(readFileSync(other, 'utf8'));
-  const { turn: _t, first: _f, was: _w, began, ...plain } = its;
-  writeFileSync(path, JSON.stringify({ ...plain, kind: 'types', came: began }));
-  writeFileSync(other, JSON.stringify({ ...one, was: 'types', began: one.came, kind: 'whole', came: 1e5, turn: true, first: 'its turn, after two others' }));
-  expect(await waits('its turn, after two others {2}the checker')).toBe(true);
-  expect(list()).not.toMatch(/its turn, after two others {2}small test/);
-  a.kill('SIGKILL'); expect(await until(() => isIn().length === 3)).toBe(true);
-  expect(isIn()[2]).toBe('the checker, in a browser');
-  const c = start('c', 'strength', 2); expect(await until(() => isIn().includes('c'))).toBe(true);
-  b.kill('SIGKILL'); expect(await waits('small test')).toBe(true);
-  const d = start('d', 'strength', 1); expect(await until(() => isIn().includes('d'))).toBe(true);
-  expect(await waits('its turn, after two others {2}small test')).toBe(true);           // the checker had the last one
-  for (const run of [c, d, checker]) run.kill('SIGKILL');
-  expect(await until(() => isIn().includes('small test'))).toBe(true);
-}, 150_000);
+it('puts the join of the next city before all others but those put first by hand, also when the disk is nearly full', async () => {
+  const full = { ROOM_DISK: '14.2' };
+  start('a', 'strength', 5, full); expect(await until(() => isIn().length === 1)).toBe(true);
+  const strong = start('strong', 'strength', 7, full); expect(await waits('strong, process')).toBe(true);
+  start('stairs: join, walk', 'strength', 6, full); start('join', 'strength', 6, full); start('the checker, in a browser', 'types', 6, full); expect(await waits('the join of the next city {2}join')).toBe(true);
+  spawnSync('python3', ['-I', ROOM, 'first', '--pid', String(strong.pid), '--what', 'the lead said so'], { env: env() }); runs[0].kill('SIGKILL'); expect(await until(() => isIn().includes('strong'))).toBe(true); await wait(3); expect(isIn()).toEqual(['a', 'strong']);
+  strong.kill('SIGKILL'); expect(await until(() => isIn().length === 3)).toBe(true); expect(isIn()[2]).toBe('join');
+}, 90_000);
+
+it("puts the checker's oldest run before all others, one at a time", async () => {
+  start('a', 'strength', 5); expect(await until(() => isIn().length === 1)).toBe(true);
+  start('strong', 'strength', 6); expect(await waits('strong, process')).toBe(true);
+  const one = start('the checker, in a browser', 'types', 3); expect(await until(() => isIn().length === 2)).toBe(true); expect(isIn()[1]).toBe('the checker, in a browser');
+  start('the city', 'whole', 8); start('tests: other', 'types', 1); start('tests: checker-six', 'types', 2); expect(await waits('tests: checker-six')).toBe(true); await wait(4);
+  expect(list()).not.toMatch(/waits .*one at a time/); expect(isIn().length).toBe(2);
+  one.kill('SIGKILL'); expect(await until(() => isIn().includes('tests: checker-six'))).toBe(true); for (const name of ['tests: other', 'the city']) expect(isIn()).not.toContain(name);
+}, 60_000);
 
 it('gives three tests their turn together while many wait and enough is really free', async () => {
   const many = { ROOM_CROWD: '4', ROOM_FREE: '9' };
@@ -198,6 +193,15 @@ it('goes by what the Mac itself has free while nothing is moved to the swap file
   start('more', 'strength', 3, { ...tight, ROOM_REAL: '8' }); expect(await until(() => log.some((line) => /8 to be had now, 3 of it promised/.test(line)))).toBe(true);
   expect(isIn()).toEqual(['yes']);
 }, 60_000);
+
+it('promises a run no more than a third above the most it held, once it has settled', async () => {
+  const more = { ROOM_HOLDS: '1.5', ROOM_SETTLED: '9' };                      // 10 to give away; a asks for 8 of them and holds 1.5
+  start('a', 'strength', 8, more); expect(await until(() => isIn().includes('a'))).toBe(true);
+  start('b', 'strength', 6, more); expect(await waits('b, process')).toBe(true); await wait(3); expect(isIn()).toEqual(['a']);
+  expect(await until(() => isIn().includes('b'), 30)).toBe(true);
+  start('city', 'whole', 6, { ...more, ROOM_HOLDS: '1' }); expect(await until(() => isIn().includes('city'), 40)).toBe(true); await wait(12);
+  start('c', 'strength', 3, more); expect(await waits('c, process')).toBe(true); await wait(6); expect(isIn()).not.toContain('c');   // the city keeps its 6
+}, 120_000);
 
 it('ends one program by its number with all below it, and only if the word is in its command', async () => {
   const run = (word: string) => spawnSync('python3', ['-I', ROOM, 'end', '--pid', String(mine.pid), '--what', word], { env: env(), encoding: 'utf8' });

@@ -14,7 +14,7 @@
 // tools/try.mjs and tools/green.mjs already take their place in this queue. tools/ship.mjs does not:
 // a commit never waits for a timing, so a few seconds of type checking may fall inside one.
 import { spawn } from 'node:child_process';
-import { CHECK, PAGE, alone, quiet } from './ship/quiet.mjs';
+import { CHECK, PAGE, alone, quiet, typesOnly } from './ship/quiet.mjs';
 
 const args = process.argv.slice(2), split = args.indexOf('--');
 const [command, ...rest] = split < 0 ? [] : args.slice(split + 1);
@@ -35,5 +35,5 @@ const run = () => new Promise((done) => {
 });
 // The command without the folders in it, which would name this machine.
 const what = at >= 0 ? mine[at + 1] : [command, ...rest].map((word) => word.replace(/^(?:\/|~).*\//, '')).join(' ').slice(0, 100);
-const check = /\b(?:tsc|vitest)\b/.test([command, ...rest].join(' '));
-process.exitCode = await (mine.includes('--busy') ? quiet(run, console.log, what, check ? CHECK : PAGE) : alone(run, console.log, what));
+const words = [command, ...rest].join(' '), check = /\b(?:tsc|vitest)\b/.test(words), types = /(?:^|[\s/])tsc\b/.test(words) && !/vitest|&&|;|\.sh\b|\.mjs\b/.test(words);
+process.exitCode = await (mine.includes('--busy') ? types ? typesOnly(run, console.log, what) : quiet(run, console.log, what, check ? CHECK : PAGE) : alone(run, console.log, what));

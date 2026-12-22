@@ -13,8 +13,10 @@
 
 Order, whoever came first within each: whole (the whole city), strength, pages (films too), types (type checks and tests).
 Whoever has waited ten minutes goes before all but the whole city, by arrival. After every two others one of the types gets a turn,
-by turns the smallest and the checker's oldest (its name begins "the checker" or "tests: checker", 3 GB at most), unless
-somebody has waited 25 minutes or the whole city waits. Beside a whole city that asked for 15 GB or more none of them goes in,
+the smallest first (three at once
+while 30 wait and 6 GB are really free), unless somebody has waited 25 minutes or the whole city waits. The checker's oldest run (its
+name begins "the checker" or "tests: checker", 3 GB at most) stands before all but those put first by hand, one at a time. Before it the join
+of the next city (its name is "join"). Beside a whole city that asked for 15 GB or more none of them goes in,
 except by the small door.
 Only the first in line may go in. When it has not fitted for 3 minutes, those behind it that fit may pass, until it has stood
 first for 15; then nobody passes any more and it goes in, at the latest when all others are out. Nobody ever passes the whole city.
@@ -22,7 +24,7 @@ Who ends while waiting and starts again within ten minutes under the same name k
 It fits when the Mac's memory, less the system, less every program outside the line, less what those in it hold or asked
 for (the larger), leaves the GB it asks for. Of what lies in the swap file half
 counts as free, except above 8 GB of it and while the whole city runs. While memory is being moved there, and half a minute after,
-nobody new gets in. Under 15 GB of free disk nothing new gets in that writes much (pages and films, a join of the city unless put first by hand), and the
+nobody new gets in. Under 15 GB of free disk nothing new gets in that writes much (pages and films, a join of the city unless it stands first), and the
 others pass it; under 12 nobody does: memory that does not fit goes there.
 The small door: while the whole city runs, or waits for others than small runs to end, a run that says --small and asks for 1.5 GB at most (strength or tests, never a
 page, a film or a full type check) may go past the line, two at a time, if the Mac physically has 8 GB free and nothing has
@@ -161,7 +163,7 @@ def steady():
 def named(one): return bool(one.get('first')) and not one.get('turn')                       # put first by hand
 
 
-def needs(one): return LEAST if one.get('low') and of(one) != 'pages' and (named(one) or not re.match(r'join\b', one['what'])) else DISK   # (`low`: its own room.py knows of LEAST)
+def needs(one): return LEAST if one.get('low') and of(one) != 'pages' and (one.get('first') or not re.match(r'join\b', one['what'])) else DISK   # (`low`: its own room.py knows of LEAST)
 
 
 def of(one): return one.get('was', one['kind'])
@@ -179,24 +181,14 @@ def city_now(at):
     return now
 
 
+def joins(one): return one['what'] == 'join' and of(one) == 'strength'                    # the join of the next city (tools/join)
+
+
 def checks(one): return of(one) == 'types' and one['gb'] <= 3 and re.match(r'(the |tests: )checker\b', one['what']) is not None
 
 
-def checker_next(at, some):
-    """was the last turn that got in somebody else's? In a file of its own: waiters of an older room.py share turns.txt"""
-    path, now = os.path.join(at, 'checker.txt'), [[o['pid'], o['born']] for o in some if o['state'] == 'in' and o.get('turn')]
-    try:
-        with open(path) as f: known, due = json.load(f)
-    except (OSError, ValueError): known, due = [], True
-    for o in sorted((o for o in some if o['state'] == 'in' and o.get('turn')), key=lambda o: o.get('since', 0)):
-        if [o['pid'], o['born']] not in known: due = not checks(o)
-    with open(path + '.new', 'w') as f: json.dump([now, due], f)
-    os.replace(path + '.new', path)
-    return due
-
-
 def back(at, one):
-    one.update(kind='types', came=one['began']); [one.pop(k, None) for k in ('turn', 'first', 'was', 'began', 'stuck')]; write(at, one)
+    one.update(kind=of(one), came=one['began']); [one.pop(k, None) for k in ('turn', 'first', 'was', 'began', 'stuck')]; write(at, one)
 
 
 def turns(at, some, city):
@@ -208,23 +200,43 @@ def turns(at, some, city):
     now = sorted(o['pid'] for o in some if o['state'] == 'in')
     if known is None: known = now
     for o in some:
-        if o['state'] == 'in' and o['pid'] not in known and not o.get('door'): others = 0 if of(o) == 'types' else others + 1
+        if o['state'] == 'in' and o['pid'] not in known and not o.get('door') and not checks(o): others = 0 if of(o) == 'types' else others + 1
     with open(path + '.new', 'w') as f: json.dump([now, others], f)
     os.replace(path + '.new', path)
-    line = [o for o in some if o['state'] == 'waits']; all_turns = [o for o in line if o.get('turn')]; has = all_turns[0] if all_turns else None
+    line = [o for o in some if o['state'] == 'waits']; all_turns = [o for o in line if o.get('turn')]
     whole = city or any(of(o) == 'whole' and (o['state'] == 'waits' or o['gb'] >= LARGE) for o in some)
-    due = checker_next(at, some)
-    if has and whole:
-        for o in all_turns: back(at, o)
-    elif has and due and not checks(has) and any(o['kind'] == 'types' and checks(o) for o in line): back(at, has); has, others = None, 2   # (given by an older room.py)
-    many = AT_ONCE if len(line) >= CROWD and physical()[0] >= ROOMY else 1; given = sum(1 for o in line if o.get('turn'))
-    if given >= many or whole or others < 2 or any(time.time() - o['came'] > LONG for o in line if o['came'] > TURN): return
-    for small in sorted((o for o in line if o['kind'] == 'types'), key=lambda o: (0, o['came'], 0) if due and checks(o) else (2 if checks(o) else 1, o['gb'], o['came']))[:many - given]: small.update(was='types', began=small['came'], kind='whole', came=TURN, turn=True, first='its turn, after two others'); write(at, small)
+    for o in all_turns:
+        if not joins(o) and (city or (whole and not checks(o))): back(at, o)
+    give = lambda o, came, why: (o.update(was=of(o), began=o['came'], kind='whole', came=came, turn=True, first=why), write(at, o))
+    # the lead's words of 22 December: the join of the next city goes first, one at a time
+    if not any(joins(o) for o in some if o['state'] == 'in' or o.get('first')):
+        oldest = min((o for o in line if joins(o)), key=lambda o: o['came'], default=None)
+        if oldest: give(oldest, TURN - 1, 'the join of the next city')
+    if city: return
+    # the checker closes the rows, so its oldest run stands before all others, one at a time
+    if not any(checks(o) for o in some if o['state'] == 'in' or o.get('turn')):
+        oldest = min((o for o in line if checks(o)), key=lambda o: o['came'], default=None)
+        if oldest: give(oldest, TURN, 'the checker, one at a time')
+    if whole: return
+    many = AT_ONCE if len(line) >= CROWD and physical()[0] >= ROOMY else 1; given = sum(1 for o in line if o.get('turn') and not checks(o) and not joins(o))
+    if given >= many or others < 2 or any(time.time() - o['came'] > LONG for o in line if not o.get('turn') and not o.get('first')): return
+    for small in sorted((o for o in line if o['kind'] == 'types' and not checks(o)), key=lambda o: (o['gb'], o['came']))[:many - given]: give(small, TURN + 1, 'its turn, after two others')
 
 
 def order(one):
     rank = KINDS.index(one['kind'])
     return (.5 if rank and time.time() - one['came'] > PATIENT else rank), one['came']
+
+
+SETTLED = float(os.environ.get('ROOM_SETTLED', 120))    # s after which a run is promised no more than a third above the most it has held
+
+
+def promised(one):
+    """GB kept for a run that is in: what it asked for, and after two minutes what it held at most plus a third. The whole city grows late, and keeps all."""
+    if of(one) == 'whole' or time.time() - one.get('since', time.time()) < SETTLED: return one['gb']
+    try:
+        with open(os.path.join(folder(), f"peak-{one['pid']}")) as f: return min(one['gb'], max(.3, float(f.read()) * 4 / 3))
+    except (OSError, ValueError): return one['gb']
 
 
 def fits(some, ps, mem):
@@ -239,7 +251,7 @@ def fits(some, ps, mem):
             for kid in kids.get(todo.pop(), []):
                 if kid not in tree: tree.add(kid); todo.append(kid)
         one['holds'] = sum(mem.get(pid, 0) for pid in tree - taken); one['tree'] = sorted(tree - taken); taken |= tree
-        claimed += max(one['holds'], one['gb'])
+        claimed += max(one['holds'], promised(one))
     total = float(os.environ.get('ROOM_TOTAL') or int(subprocess.run(['/usr/sbin/sysctl', '-n', 'hw.memsize'], capture_output=True, text=True).stdout) / 2**30)
     others = float(os.environ.get('ROOM_OTHERS') or sum(gb for pid, gb in mem.items() if pid not in taken))
     idle = 0 if swapped() > FULL or city_runs() else swapped() / 2
@@ -247,7 +259,7 @@ def fits(some, ps, mem):
     # there, the Mac's own count is the truer one: what can be had now, without what those in the line were promised and do not hold yet.
     really = float(os.environ.get('ROOM_REAL') or ('ROOM_OTHERS' not in os.environ and steady() and physical()[0]) or 0)
     if really:
-        owed = sum(max(0, o['gb'] - o['holds']) for o in some if o['state'] == 'in')
+        owed = sum(max(0, promised(o) - o['holds']) for o in some if o['state'] == 'in')
         if really - owed - SPARE > total - SPARE - others - claimed + idle: return really - owed - SPARE, f'{total:.0f} GB in all, {really:.0f} to be had now, {owed:.0f} of it promised to those in it, {SPARE} left over'
     return total - SPARE - others - claimed + idle, f'{total:.0f} GB in all, {others:.0f} outside the line, {claimed:.0f} for those in it, {SPARE} left over' + (f', {idle:.0f} idle in the swap file' if idle >= .5 else '')
 
@@ -324,6 +336,7 @@ def watch(pid):
         when, holds = (time.time(), {str(pid): [float(os.environ['ROOM_HOLDS']), []]}) if 'ROOM_HOLDS' in os.environ else measured(at)
         if when <= last or str(pid) not in holds: continue
         last = when; (gb, tree), limit = holds[str(pid)], most(one['gb']); peak = max(peak, gb); over = over + 1 if gb > limit else 0
+        with open(os.path.join(at, f'peak-{pid}'), 'w') as f: f.write(f'{peak:.2f}')
         if over >= 2:                                                                      # (twice in a row: one look can be wrong)
             line = f"STOPPED BY THE LINE FOR MEMORY: this run held {gb:.1f} GB and had asked for {one['gb']:g}; above {limit:g} it is ended. First find out why it grew, then ask for what it needs."
             print(line, file=sys.stderr, flush=True)
@@ -331,6 +344,8 @@ def watch(pid):
             return stop(pid, tree, one['born'])
         if gb > 2 * one['gb'] and gb > 2 and gb > told * 1.25:
             told = gb; print(f"MEMORY: this run holds {gb:.1f} GB and had asked for {one['gb']:g}. Above {limit:g} it is stopped. Next time ask for what it needs.", file=sys.stderr, flush=True)
+    try: os.remove(os.path.join(at, f'peak-{pid}'))
+    except OSError: pass
     if peak:
         with open(os.path.join(at, 'peaks.log'), 'a') as f: f.write(json.dumps(dict(at=time.strftime('%F %T'), s=round(time.time() - one['since']), peak=round(peak, 2), gb=one['gb'], kind=of(one), what=one['what'])) + '\n')
 
@@ -453,7 +468,7 @@ def go_first(pid, why):
     with locked(at):
         some = entries(at, programs()); one = next((o for o in some if o['pid'] == pid), None)
         if not one or one['state'] != 'waits': sys.exit(f'process {pid} does not wait in the line')
-        one.update(was=of(one), began=one.get('began', one['came']), kind='whole', came=1 + max((o['came'] for o in some if o.get('first') and o['came'] < TURN), default=0), first=' '.join(why.split())); write(at, one)
+        one.update(was=of(one), began=one.get('began', one['came']), kind='whole', came=1 + max((o['came'] for o in some if named(o) and o['came'] < TURN), default=0), first=' '.join(why.split())); write(at, one)
         git = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../.git/ship')
         with open(os.path.join(git if os.path.isdir(git) and 'ROOM_DIR' not in os.environ else at, 'room-first.txt'), 'a') as f:
             f.write(f"{time.strftime('%F %T')}  process {pid}, {one['what']}: {one['first']}\n")

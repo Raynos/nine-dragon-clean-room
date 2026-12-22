@@ -25,10 +25,10 @@ export async function withRoom(work, what, { gb, kind, small = false }) {
   process.env.AGENT_BROWSER_IDLE_TIMEOUT_MS = '60000';
   try { return await work(); } finally { delete process.env.ROOM_PLACE; spawnSync('/usr/bin/python3', [...tool, 'drop', ...me]); }
 }
-/** What a page with its browser takes, and what tests or a type check take (measured: up to 4.3, mostly under 3; 0.7 to 1.6). */
-export const PAGE = { gb: 3, kind: 'pages' }, CHECK = { gb: 2, kind: 'types' };
+/** What a page with its browser takes, and what tests or a type check take (measured: up to 4.3, mostly under 3; tests 0.5 in the middle and 1.3 at most, 49 runs; types 1.2). */
+export const PAGE = { gb: 3, kind: 'pages' }, CHECK = { gb: 1.5, kind: 'types' };
 /** Up to three test files, without a type check: these may use the small door (room.py). */
-export const FEW = { gb: 1.5, kind: 'types', small: true };
+export const FEW = { gb: 1.2, kind: 'types', small: true };
 
 /** Run something heavy that would spoil a timing. */
 export async function quiet(work, say = console.log, what = '', room = CHECK) {
@@ -36,6 +36,13 @@ export async function quiet(work, say = console.log, what = '', room = CHECK) {
     await withLock('timing-gate', () => {}, say, { what });
     return withLock('timing', work, say, { shared: true, what });
   }, what, room);
+}
+
+/** The types of the whole project and nothing else: 3 seconds and 1.2 GB (measured). For so little nobody waits in the line
+ *  for memory; they go one at a time beside it. */
+export async function typesOnly(work, say = console.log, what = '', run = quiet) {
+  const had = process.env.ROOM_PLACE; process.env.ROOM_PLACE ||= '-1';
+  try { return await withLock('types', () => run(work, say, what), say, { what }); } finally { if (had === undefined) delete process.env.ROOM_PLACE; }
 }
 
 /** For a quiet window: it is first in line until it opens. Runs already going finish, new ones wait behind it, and it does

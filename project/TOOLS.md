@@ -16,10 +16,14 @@ they fit into the build Mac's memory: `tools/ship/room.py`. `timing.mjs`, `test.
 
 - **Order:** the whole city, then strength runs, pages and films, type checks and tests. Whoever has
   waited 10 minutes goes by arrival, before all but the whole city. After every two other runs a
-  test gets a turn, by turns the smallest and the checker's oldest (3 GB at most; keep it under 4
-  minutes), unless somebody has waited 25 minutes. With 30 waiting and 6 GB really free, three get
-  that turn together. The checker's are known by their name: it begins
-  "the checker" or "tests: checker".
+  test gets a turn, the smallest first, unless somebody has waited 25 minutes. With 30 waiting and
+  6 GB really free, three get that turn together.
+- **The checker's runs** stand before all but those put first by hand, one at a time, because each
+  closes a row. Before them goes the join of the next city, whose name is "join". The checker's are
+  known by their name, which begins "the checker" or "tests: checker", and ask
+  for 3 GB at most.
+- **Types alone do not wait:** `node tools/try.mjs <your files>`, without a test, checks main plus your
+  files in about 7 seconds, beside the line. Do not wrap a type check in a run of pictures.
 - **Starting again:** a run that is ended while it waits, and started again within ten minutes under
   exactly the same name, keeps the time it had already waited. When the rules here change, whoever
   waits takes them over by itself.
@@ -34,7 +38,8 @@ they fit into the build Mac's memory: `tools/ship/room.py`. `timing.mjs`, `test.
   `room.py peaks` shows what finished runs held at most and what to ask for: a third more.
   `room.py less --pid N --gb 2` lets a run that waits or runs ask for less, and it keeps its place.
 - **Free memory** is what the Mac itself can give at once, less what those in the line were promised
-  and do not hold yet, less 4 GB. If anything was moved to the swap file in the last two minutes, the
+  and do not hold yet, less 4 GB. After two minutes a run is promised only a third more than it has
+  held at most; the whole city keeps all it asked for. If anything was moved to the swap file in the last two minutes, the
   sum of all programs counts instead, which is stricter.
 - **Free disk:** under 15 GB no pages, films or joins of the city get in, and the others pass them.
   Only a join put first by hand may still go in. Under 12 GB nobody gets in, nor while memory is
