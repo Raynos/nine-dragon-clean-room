@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T02:30:14.955355+00:00",
+  "updated": "2026-12-22T02:32:53.478027+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1071,12 +1071,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-lion-spout-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-lion-rain-keeper-spout-v3",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
       "previousSources": [
-        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainward-eighteen-steps"
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainward-eighteen-steps",
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-lion-spout-v2"
       ]
     },
     {
@@ -2536,10 +2537,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-osmanthus-joinery",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-osmanthus-swallow-cartouche-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-osmanthus-joinery"
+      ]
     },
     {
       "id": "coffin-row.loading-trolley",
@@ -29044,6 +29048,37 @@
     }
   ],
   "packs": [
+    {
+      "name": "Osmanthus & swallows • carved lacquer cartouche",
+      "desc": "Coffin Row cartouche: sculpted osmanthus and two swallows, layered red lacquer, open brass hanging eyes, backboard repairs and a removable workshop provenance ticket. Three LODs with exact donor envelope.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-osmanthus-swallow-cartouche-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-osmanthus-swallow-cartouche-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-osmanthus-swallow-cartouche-v2-2.webp",
+        "previews/ultra-osmanthus-swallow-cartouche-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Rain Keeper • Cloud Lion bronze recast",
+      "desc": "A patinated, open-throat wall spout with sculpted cheek folds, nested mane, an amber eye, rolled ears and a stamped escutcheon. Keeps the original wall footprint, all four fasteners and a verified clear 38 mm bore.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-lion-rain-keeper-spout-v3",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cloud-lion-rain-keeper-spout-v3-1.webp",
+      "morePreviews": [
+        "previews/ultra-cloud-lion-rain-keeper-spout-v3-2.webp",
+        "previews/ultra-cloud-lion-rain-keeper-spout-v3-3.webp",
+        "previews/ultra-cloud-lion-rain-keeper-spout-v3-4.webp"
+      ]
+    },
     {
       "name": "Forktail No. 017 • Rim-winder with lift-out reel",
       "desc": "The canonical Forktail stall gains an independently rigged hand-winder, cast dock with paired open bearings, open-spoke amber-line wheel and original No. 017 trade label. Validated 360° winding and lift-out clips are retained in all three detail tiers; base near/mid layout and placements are preserved.",
