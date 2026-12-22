@@ -7,6 +7,7 @@
 //   node tools/open-pages.mjs dist-site/next --unless-online https://raynos.github.io/nine-dragon-clean-room/next/
 //                          skips a page that is online already, byte for byte. Its html names its scripts
 //                          and pictures by what is in them, so the same html is the same page
+//   ... --share 2/8        only the second of eight shares of the pages, for eight machines side by side
 //
 // It needs Chrome, and nothing else. CHROME=/path/to/chrome picks another one.
 import { spawn } from 'node:child_process';
@@ -22,11 +23,15 @@ const rest = (ms) => new Promise((done) => setTimeout(done, ms));
 
 const words = process.argv.slice(2), at = words.indexOf('--unless-online');
 const live = at < 0 ? null : words.splice(at, 2)[1].replace(/\/?$/, '/');
+const cut = words.indexOf('--share'), [share, shares] = cut < 0 ? [1, 1] : words.splice(cut, 2)[1].split('/').map(Number);
+if (!(share >= 1 && share <= shares)) { console.error('--share is one of so many, such as 2/8'); process.exit(2); }
 const [where, ...only] = words;
 if (!where) { console.error('usage: node tools/open-pages.mjs <folder or address> [page ...]'); process.exit(2); }
 const online = /^https?:/.test(where);
-const pages = only.length ? only.map((page) => page.replace(/^\.?\/?$/, '')) : online ? [''] : readdirSync(where, { recursive: true })
+const all = only.length ? only.map((page) => page.replace(/^\.?\/?$/, '')) : online ? [''] : readdirSync(where, { recursive: true })
   .filter((file) => /(^|[\\/])index\.html$/.test(file)).map((file) => relative('.', join(file, '..')).replaceAll('\\', '/')).sort();
+// Counted over all the pages, before any is skipped, so that no page can fall between two shares.
+const pages = all.filter((_, i) => i % shares === share - 1);
 
 function serve(folder) {
   const root = resolve(folder);
@@ -159,4 +164,4 @@ await browser.close();
 server?.close();
 server?.closeAllConnections();
 console.log(broken ? `${broken} of ${pages.length} pages are broken.` : `All ${pages.length} pages open.`);
-process.exitCode = broken || !pages.length ? 1 : 0;
+process.exitCode = broken || !all.length ? 1 : 0;

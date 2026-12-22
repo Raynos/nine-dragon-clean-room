@@ -61,18 +61,38 @@ jobs:
           key: dead-drop-${{ hashFiles('tools/dead-drop.ts') }}
       - run: node tools/site.mjs dist-site
       - run: node tools/films.mjs dist-site/next/films
-      # What holds back publishing: the types, the site's own tests, and every page that is new or
-      # changed, opened in Chrome.
+      # What holds back publishing: the types, the site's own tests, and the job after this one.
       # The full tests run beside this in tests.yml, and do not hold it back.
       - run: npx tsc --noEmit
       - run: npx vitest run tests/site.test.ts tests/tools/looks.test.ts
-      - run: node tools/open-pages.mjs dist-site/next --unless-online https://raynos.github.io/nine-dragon-clean-room/next/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist-site
 
-  deploy:
+  # Every page that is new or changed is opened in Chrome, from the very files that will be published.
+  # These machines have no graphics chip, so eight of them share the pages.
+  open:
     needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        share: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/open-pages.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+      - run: mkdir site && tar -xf artifact.tar -C site ./next
+      - run: node tools/open-pages.mjs site/next --share ${{ matrix.share }}/8 --unless-online https://raynos.github.io/nine-dragon-clean-room/next/
+
+  deploy:
+    needs: [build, open]
     runs-on: ubuntu-latest
     environment:
       name: github-pages
