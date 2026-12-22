@@ -33,7 +33,7 @@ def flight(f,id,a,b,y0,y1,w,n,g,dist,on,skin,rails=(),waist=WAIST,free=0.,**k):
     """one flight from a=(u,d) at the edge of the lower landing to b at the edge of the upper one, w wide. rails: -1 and/or 1, the open sides, left or right going up"""
     L=math.dist(a,b); r=(y1-y0)/n; t=L/(n-1); eu,ed=(b[0]-a[0])/L,(b[1]-a[1])/L; e=.12; s=r/t; A,B_=f.at(a[0]-eu*e,a[1]-ed*e),f.at(b[0]+eu*e,b[1]+ed*e)
     p0,p1=(A[0],y0-s*e,A[1]),(B_[0],y1-r+s*e,B_[1]); p1=p1 if not free else (lambda q:(b_[0],y1-r-s*q,b_[1]))(free+waist*s*cs_) if (cs_:=1/math.sqrt(1+s*s)) and (b_:=f.at(b[0]-eu*(free+waist*s*cs_),b[1]-ed*(free+waist*s*cs_))) else 0; cs=1/math.sqrt(1+s*s); yw=math.degrees(math.atan2(-(p1[2]-p0[2]),p1[0]-p0[0])); mid=tuple((u+v)/2 for u,v in zip(p0,p1))
-    add('flight',id,(mid[0],mid[1]-waist/2,mid[2]),(math.dist(p0,p1),waist,w),yw,on=on,g=g,dist=dist,col=skin['step'],ends3=(p0,p1),truss=True,rho=24.5+24.5*r/2*cs/waist,**k); LOG.append((id,(*f.at(*a),y0),(*f.at(*b),y1),w,n,t))
+    add('flight',id,(mid[0],mid[1]-waist/2,mid[2]),(math.dist(p0,p1),waist,w),yw,on=on,g=g,dist=dist,col=skin['step'],ends3=(p0,p1),truss=True,**{'rho':24.5+24.5*r/2*cs/waist,**k}); LOG.append((id,(*f.at(*a),y0),(*f.at(*b),y1),w,n,t))
     rn=random.Random(id); dep=r+waist/cs; ux,uz=(p1[0]-p0[0]),(p1[2]-p0[2]); l=math.hypot(ux,uz); ux,uz=ux/l,uz/l; x0,z0=f.at(*a); sx,sz=-uz,ux      # (sx,sz): to the right, going up
     for i in range(1,n):
         c=(i-.5)*t; q=rn.uniform(.9,1.08); y=y0+i*r; dress((x0+ux*c,y-dep/2,z0+uz*c),(t+.01,dep,w),yw,skin.get('mat',0),tuple(v*q for v in skin['step']),dist=dist)
@@ -236,7 +236,8 @@ def build(K):
     for st in names:
         S=ST[st]
         skin=face_of(st,was); was=skin if st[5:-1]==nm_ or not nm_ else skin; nm_=st[5:-1]; house_A(st,skin=skin,left=not right(st),up=UP.get(st)); homes(ST[st],UP.get(st))
-    if not only and os.environ.get('RINGS')!='0': towers(); print('   ring stairs (tower, from ring, first bay, bays):',RUN,'| street rails opened:',len(CUT))
+    if not only and os.environ.get('RINGS')!='0': towers(); spiral(HT['gauge']); print('   ring stairs (tower, from ring, first bay, bays):',RUN,'| street rails opened:',len(CUT))
+    if not only and os.environ.get('LINKS')!='0': import links; links.build()
     OWNER[0]=own; print(f'stairs: {len(LOG)} flights, {sum(l[4] for l in LOG)} steps, {n} painted things taken out'); print('   fins with no hill behind them:',LOOSE) if LOOSE else None; print('   moved forward on their shelves (m):',MOVED); [print('   starts too near the front:',*x) for x in SHORT]
 # ------------------------------------------------------------------ 2. from ring street to ring street in the three towers
 WORLD=Fr(0.,0.,0.,(0.,1.))                                # u is x and d is z
@@ -245,7 +246,7 @@ LANE=2.6                                                  # how wide the stair h
 def ring_stair(T,j,i0,skin,floor=False,vault=False):
     """a stair in the hollow, in front of the ring streets, from ring j up to ring j+1: one straight flight for each bay, round the curve. No street is cut.
     What carries it: at the two streets a stub cast to the tip of the street's own bracket; the landing next to the lower one stands on such a stub, the last but one lies on the tips of the brackets above it; those between lie on beams that come straight out of the tower's inner walls, high over the street"""
-    nm,n,rc,lg,ring,x0,z0=T['name'],T['n'],T['rc'],T['lg'],T['ring'],T['x'],T['z']; ya,yb=T['TL'][j],T['TL'][j+1]; H=yb-ya; ro=rc-lg-.15; ri=ro-LANE; rl=(ri+ro)/2; sk=SKIN[skin]; ch=2*rl*math.sin(math.pi/n); kw=dict(dist=T['d']); tag=f'{nm}.st{j}.{i0}'; G=lambda q:f'{tag}.g{q}'     # every landing is a building of its own, with what holds it and the flight that goes up from it. The flight that goes up from it hangs on it by a hinge, and its top stands on a steel rocker under the next landing: so the tower can settle and sway without tearing the stair
+    nm,n,rc,lg,ring,x0,z0=T['name'],T['n'],T['rc'],T['lg'],T['ring'],T['x'],T['z']; ya,yb=T['TL'][j],T['TL'][j+1]+(T['helix']/n if T['helix'] else 0); H=yb-ya; yl=yb-T['helix']/n; ro=rc-lg-.15; ri=ro-LANE; rl=(ri+ro)/2; sk=SKIN[skin]; ch=2*rl*math.sin(math.pi/n); kw=dict(dist=T['d']); tag=f'{nm}.st{j}.{i0}'; G=lambda q:f'{tag}.g{q}'     # every landing is a building of its own, with what holds it and the flight that goes up from it. The flight that goes up from it hangs on it by a hinge, and its top stands on a steel rocker under the next landing: so the tower can settle and sway without tearing the stair
     most=ch-1.5; ns=next(q for q in range(3,40) if (lambda h,m:(m-1)*h/m/math.tan(math.radians(36.8))<=most)(H/q,risers(H/q))); h=H/ns; m,t=run_of(h,most,.262); hl=(ch-(m-1)*t)/2
     th=lambda i:2*math.pi*i/n; P_=lambda i,r,e=0.:(x0+math.cos(th(i))*r-math.sin(th(i))*e,z0+math.sin(th(i))*r+math.cos(th(i))*e); ids=[]
     def fins(k,y):                                         # the part of an inside wall that is at height y, and the other parts
@@ -271,20 +272,22 @@ def ring_stair(T,j,i0,skin,floor=False,vault=False):
         for q in (0,1): c,s,yw=ring(ri-.3,ro,ya-1.6,ya-(.4 if q==0 else 0.),i0+q,2*hl+.3 if q==0 else 1.8,True); X(q,add('foundation',f'{tag}.foot{q}',c,s,yw,on='rock',clear=[f'{nm}.floor'],col=CONC,g=G(q),**kw)) if q==0 else add('foundation',f'{tag}.foot{q}',c,s,yw,on='rock',clear=[f'{nm}.floor'],col=CONC,g=G(q),**kw)
     else: X(0,stub(0,ya,ri+.2,j)); X(1,stub(1,ya,ri+.2,j))
     X(ns,stub(ns,yb,ri+.2,j+1))
-    k=(i0+ns-1)%n; br=[f'{nm}.{j+1}.{k}.bracket{q}' for q in (1,2)]; c,s,yw=ring(ri+.15,rc-lg*.97,yb-5.4,yb-h-.4,k,1.05,True); X(ns-1,add('beam',f'{tag}.tip',c,s,yw,on=br[1:],fix=br[1:],col=OLD,g=G(ns-1),**kw)); c,s,yw=ring(rc-lg*.97,rc-lg*.68,yb-5.4,yb-3.82,k,1.05,True); add('beam',f'{tag}.tip2',c,s,yw,on=br,fix=br,col=OLD,g=G(ns-1),**kw)     # the last landing but one is held by the tips of two brackets of the street above
+    k=(i0+ns-1)%n; br=[f'{nm}.{j+1}.{k}.bracket{q}' for q in (1,2)]; c,s,yw=ring(ri+.15,rc-lg*.97,yl-5.4,yb-h-.4,k,1.05,True); X(ns-1,add('beam',f'{tag}.tip',c,s,yw,on=br[1:],fix=br[1:],col=OLD,g=G(ns-1),**kw)); c,s,yw=ring(rc-lg*.97,rc-lg*.68,yl-5.4,yl-3.82,k,1.05,True); add('beam',f'{tag}.tip2',c,s,yw,on=br,fix=br,col=OLD,g=G(ns-1),**kw)     # the last landing but one is held by the tips of two brackets of the street above
     if floor or vault: c,s,yw=ring(rl-.35,rl+.35,ya,ya+h-.4,i0+1,.6,True); X(1,add('column',f'{tag}.post',c,s,yw,on=vault_ if vault else [f'{tag}.foot1'],col=OLD,g=G(1),**kw))
     for q in range(2,ns-1):
-        y=ya+h*q; e=min(y-.4,yb-6.55); e=next((b_-.02 for b_ in (P[IX[o]]['c'][1]+P[IX[o]]['size'][1]/2 for o in sum(fins(i0+q,e),[])) if e-2.<b_<e and e-b_<1.3),e); c,s,yw=ring(ri+.15,rc+.02,e-2.,e,i0+q,.9,True); a_=add('beam',f'{tag}.arm{q}',c,s,yw,on=fins(i0+q,e-1.)[0],fix=fins(i0+q,e-1.)[0],clear=fins(i0+q,e-1.)[1],col=OLD,g=G(q),**kw)      # under the brackets of the street above; where that is lower than the landing, a short post makes up for it
+        y=ya+h*q; e=min(y-.4,yl-6.55); e=next((b_-.02 for b_ in (P[IX[o]]['c'][1]+P[IX[o]]['size'][1]/2 for o in sum(fins(i0+q,e),[])) if e-2.<b_<e and e-b_<1.3),e); c,s,yw=ring(ri+.15,rc+.02,e-2.,e,i0+q,.9,True); a_=add('beam',f'{tag}.arm{q}',c,s,yw,on=fins(i0+q,e-1.)[0],fix=fins(i0+q,e-1.)[0],clear=fins(i0+q,e-1.)[1],col=OLD,g=G(q),**kw)      # under the brackets of the street above; where that is lower than the landing, a short post makes up for it
         if e<y-.45: c,s,yw=ring(rl-.35,rl+.35,e,y-.4,i0+q,.6,True); a_=add('column',f'{tag}.post{q}',c,s,yw,on=[a_],col=OLD,g=G(q),**kw)
         X(q,a_)
     for q in range(ns):
         n0=len(P); flight(WORLD,f'{tag}.f{q}',P_(i0+q,rl,hl),P_(i0+q+1,rl,-hl),ya+h*q,ya+h*(q+1),LANE-.1,m,f'{tag}.r{q}',T['d'],[ids[q]],sk,rails=(-1,1),free=GAP,pin=[ids[q]])
-        for o in P[n0:]: o['clear']=[ids[q+1],f'{tag}.hang{q}',f'{tag}.i{q+1}.rail',f'{tag}.o{q+1}.rail',f'{tag}.arm{q+1}',f'{tag}.stub{q+1}',f'{tag}.tip',f'{tag}.nib{q}',f'{tag}.i{q}.rail',f'{tag}.o{q}.rail',f'{tag}.e{q}.rail',f'{tag}.post*',f'{tag}.arm{q}']+([ids[q],f'{tag}.heel{q}',f'{tag}.heel{q-1}'] if o['id'][-4:]=='rail' else [])      # an open joint
+        for o in P[n0:]: o['clear']=[f'{nm}.floor',ids[q+1],f'{tag}.hang{q}',f'{tag}.i{q+1}.rail',f'{tag}.o{q+1}.rail',f'{tag}.arm{q+1}',f'{tag}.stub{q+1}',f'{tag}.tip',f'{tag}.nib{q}',f'{tag}.i{q}.rail',f'{tag}.o{q}.rail',f'{tag}.e{q}.rail',f'{tag}.post*',f'{tag}.arm{q}']+([ids[q],f'{tag}.heel{q}',f'{tag}.heel{q-1}'] if o['id'][-4:]=='rail' else [])      # an open joint
         seat(q); k=i0+q+.5; x,z=P_(k,ro+.5); lamp(x,ya+h*(q+.5)+3.,z,i=1.3,d=T['d']) if q%2 else None
     for q in range(ns+1):                                  # rails: towards the hollow on every landing, towards the street on those between, and across the ends
         if vault and q==0: continue
         y=ya+h*q; k=i0+q; a,b=P_(k,ri+.05,-hl+.05),P_(k,ri+.05,hl-.05); wrail(f'{tag}.i{q}',a,b,y,ids[q],G(q),T['d'],sk)
         if 0<q<ns: wrail(f'{tag}.o{q}',P_(k,ro-.06,-hl+.05),P_(k,ro-.06,hl-.05),y,ids[q],G(q),T['d'],sk)
+        if T['helix'] and q==ns: wrail(f'{tag}.s{q}',P_(k,ro+.0,-hl+.05),P_(k,ro+.0,-.05),y,ids[q],G(q),T['d'],sk)      # on a spiral the street beside the first half of this landing lies a metre lower
+        if 0<q<ns: pass
         elif not (floor and q==0): e=-hl+.05 if q==0 else hl-.05; wrail(f'{tag}.e{q}',P_(k,ri+.12,e),P_(k,ro-.15,e),y,ids[q],G(q),T['d'],sk)
     for q,y in ((0,ya),(ns,yb)):                           # an opening in the rail of the street, and nothing painted in front of it
         if (floor or vault) and q==0: continue
@@ -302,13 +305,27 @@ def wrail(id,a,b,y,on,g,dist,sk):
     add('flight',f'{id}.rail',(m[0],y+RAIL/2,m[1]),(L,RAIL,.08),yw,on=[on],g=g,dist=dist,ends3=((a[0],y+RAIL,a[1]),(b[0],y+RAIL,b[1])),truss=True,strong='steel',rho=1.2)
     for h,rr in ((RAIL,.035),(.72,.018),(.36,.018)): pipe((a[0],y+h,a[1]),(b[0],y+h,b[1]),rr,sk['hand'])
     k=max(1,round(L/1.1)); [pipe((a[0]+(b[0]-a[0])*q/k,y-.05,a[1]+(b[1]-a[1])*q/k),(a[0]+(b[0]-a[0])*q/k,y+RAIL,a[1]+(b[1]-a[1])*q/k),.025,sk['hand']) for q in range(k+1)]
-RINGS=dict(lantern=(0,16),drum=(0,16),well=(3,))           # where the stairs of the lowest gap begin
+RINGS=dict(lantern=(0,16),drum=(0,16),well=(3,),gauge=(16,))           # where the stairs of the lowest gap begin
 def towers():
     for nm,at0 in RINGS.items():
-        T=HT[nm]; turn=0; sk=dict(lantern=('red','plain'),drum=('iron','tile'),well=('stone',))[nm]
-        for j in range(1 if nm=='lantern' else 0,len(T['TL'])-1):      # the main tower's hall has a vault over it; its floor lies level with the first ring
+        T=HT[nm]; turn=0; sk=dict(lantern=('red','plain'),drum=('iron','tile'),well=('stone',),gauge=('plaster',))[nm]
+        for j in range(1 if nm=='lantern' else 0,1 if nm=='gauge' else len(T['TL'])-1):      # the main tower's hall has a vault over it; its floor lies level with the first ring
             for q,a in enumerate(at0): ns=ring_stair(T,j,(a+turn)%T['n'],sk[q],floor=j==0,vault=nm=='lantern' and j==1); RUN.append((nm,j,(a+turn)%T['n'],ns))
             turn+=ns+3                                     # the next stair begins three bays past the end of this one, so that nobody climbs a tower without seeing its streets
+def spiral(T):
+    """the Gauge's street climbs a turn for every ring, in level bays with a ledge of almost a metre between them. Five steps against each ledge, as wide as the street, make a stair of it"""
+    nm,n,rc,lg,x0,z0=T['name'],T['n'],T['rc'],T['lg'],T['x'],T['z']; r=T['helix']/n; m=risers(r); dy=r/m; t=.3; th=lambda i:2*math.pi*i/n; c0=0
+    for j in range(1,len(T['TL'])):
+        for i in range(n):
+            up=f'{nm}.{j}.{i+1}.street' if i<n-1 else f'{nm}.{j+1}.0.street'; me=f'{nm}.{j}.{i}.street'
+            if me not in IX or up not in IX: continue
+            y=P[IX[me]]['c'][1]+P[IX[me]]['size'][1]/2; a=th(i+1.5); f=Fr(x0,z0,90-math.degrees(a),(math.cos(a),math.sin(a))); e0=P[IX[up]]['size'][0]/2+.02; d0,d1=rc-lg-.15,rc-.8      # against the straight edge of the street above, which reaches over the end of this one
+            for q in range(1,m): f.dress((e0+(m-1-q)*t,e0+(m-q)*t+.004),(d0,d1),(y,y+dy*q),2,STONE if (q+j)%2 else tuple(v*.86 for v in STONE),dist=T['d'])
+            w=(m-1)*t; f.box('beam',f'{nm}.{j}.{i}.steps',(e0,e0+w),(d0,d1),(y,y+dy),on=[me],col=STONE,mat=2,g=f'{nm}.steps{j}.{i}',dist=T['d'],rho=24.5*m/2,clear=[up,up+'*'])      # what the tester feels: a low slab with the weight of all the steps
+            STEPS.append((nm,j,i,dy,t))
+            p,q=f.at(e0+w,d0+.06),f.at(e0+.02,d0+.06); pipe((p[0],y+1.,p[1]),(q[0],y+r+.95,q[1]),.035,(.36,.07,.05)); [pipe((u[0],y,u[1]),(u[0],y+v,u[1]),.025,(.36,.07,.05)) for u,v in ((p,1.),(q,r+.95))]      # a handrail on the side of the hollow
+            DR[:]=[o for o in DR if not (o[0] in (0,4) and o[2][1]>.15 and max(o[2])<4.1 and y+.3<o[1][1]<y+2.4 and (lambda u,d:e0-.2<u<e0+w+.35 and d0+.3<d<d1-.9)(*f.loc(o[1][0],o[1][2])))]
+STEPS=[]
 RUN=[]
 # ------------------------------------------------------------------ python stairs.py: builds the city and measures every step
 def measure(LOG,P,DR):
