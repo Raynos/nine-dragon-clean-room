@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T03:13:22.792640+00:00",
+  "updated": "2026-12-22T04:05:59.883349+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -4179,10 +4179,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-transit",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ferrule-rooftop-shed-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-transit"
+      ]
     },
     {
       "id": "rooftop-town.shared-picnic-table",
@@ -29111,6 +29114,22 @@
     }
   ],
   "packs": [
+    {
+      "name": "Rooftop Town • Ferrule Works metal shed",
+      "desc": "Real layered petrol-and-oxide corrugation, separate standing seams and trim, a worked-in shelf interior and open vent slots. Three validated LODs preserve donor footprint, roofline and clearance. Art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ferrule-rooftop-shed-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-ferrule-rooftop-shed-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-ferrule-rooftop-shed-v2-2.webp",
+        "previews/ultra-ferrule-rooftop-shed-v2-3.webp",
+        "previews/ultra-ferrule-rooftop-shed-v2-4.webp"
+      ]
+    },
     {
       "name": "Iron Heron 06 • retired rescue hoist",
       "desc": "Dragon Vein’s retired hoist with high-contrast arm markings, real open cast webs, cast handwheel and wound rope, readable station number, and three LODs that retain the original decorative inspection motion and placement.",
