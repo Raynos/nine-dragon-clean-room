@@ -13,6 +13,7 @@ import type { Foe } from '../foes/foe';
 import { M } from '../metrics';
 import { bite, foeHit, heroHit, heroHp } from './balance';
 import { COUNTER, FINISHER, isRanged, MELEE_IDS, RANGED_IDS, RULES, WEAPONS, weaponLevel, type Melee, type MeleeId, type Move, type Ranged, type RangedId, type WeaponId } from './data';
+import { eased, fullFor } from './ease';
 import type { Hit, Tell } from './events';
 import type { Fight } from './fight';
 import { fallWay, HURT, reactionTo, type Reaction } from './hurt';
@@ -404,7 +405,7 @@ export class Fighter {
     if (next) h.facing = Math.atan2(next.pos.x - h.pos.x, next.pos.z - h.pos.z);
     this.act = null; this.chain = 0; this.queued = null;
     this.airTarget = null;
-    this.parrying = RULES.parry; this.parryRest = RULES.parryMiss; this.guardedAt = this.fight.time;
+    this.parrying = this.fight.ease.parry; this.parryRest = RULES.parryMiss; this.guardedAt = this.fight.time;
     this.fight.emit({ type: 'guard' });
   }
   /** a broken foe in reach, the nearest */
@@ -802,31 +803,31 @@ export class Fighter {
   take(tell: Tell, mul: number, d: Vec, knock: number, how?: Reaction): void {
     const { element } = tell.attack, h = this.hero, near = tell.attack.strike !== 'shot' && Math.hypot(tell.foe.pos.x - h.pos.x, tell.foe.pos.z - h.pos.z) < 6;
     const resist = element === 'heat' && this.hasPerk('blue-rupture') ? PERKS['blue-rupture'].damage : element === 'shock' && this.hasPerk('switch-house') ? PERKS['switch-house'].damage : 1;
-    const amount = foeHit(tell.foe.level, this.level, mul * resist), o = this.suffer(amount, d, knock, how ?? reactionTo(amount / bite(tell.foe.level), this.maxHp));
+    const made = foeHit(tell.foe.level, this.level, mul * resist), amount = eased(this.fight.ease, made, fullFor(this.maxHp, tell.foe.level, this.level)), o = this.suffer(amount, d, knock, how ?? reactionTo(made / bite(tell.foe.level), this.maxHp));
     this.fight.freeze(HURT.stop[o.how], near ? tell.foe : undefined);
     this.fight.emit({ type: 'hurt', tell, amount, hp: Math.max(0, this.hp), ...o });
     this.falls(tell);
   }
   /**
    * The place itself hurts him (kit/hazards.ts): a live row, steam, a hot plate. `share` of his full health; it warned him by
-   * itself, so no telegraph is asked for. False when it could not: he is just hurt, in a dodge's safe moment, or shielded.
+   * itself, so no telegraph is asked for. All of it, or more, is meant to be the end of him, on easy too. False when it could not: he is just hurt, in a dodge's safe moment, or shielded.
    */
   scathe(what: string, share: number, d: Vec, knock: number, how?: Reaction): boolean {
     if (!this.alive || this.fight.boss.holds || this.fight.shield || this.safe || this.mercy > 0) return false;
-    const amount = Math.max(1, Math.round(this.maxHp * share)), o = this.suffer(amount, d, knock, how);
+    const made = Math.max(1, Math.round(this.maxHp * share)), amount = share >= 1 ? made : eased(this.fight.ease, made, this.maxHp), o = this.suffer(amount, d, knock, how ?? reactionTo(made, this.maxHp));
     this.fight.freeze(HURT.stop[o.how]);
     this.fight.emit({ type: 'scathed', what, amount, hp: Math.max(0, this.hp), ...o });
     this.falls(null);
     return true;
   }
-  private suffer(amount: number, d: Vec, knock: number, how?: Reaction): { how: Reaction; dx: number; dz: number } {
+  private suffer(amount: number, d: Vec, knock: number, how: Reaction): { how: Reaction; dx: number; dz: number } {
     const h = this.hero, l = Math.hypot(d.x, d.z), dx = l > 0.1 ? d.x / l : 0, dz = l > 0.1 ? d.z / l : 0;
     if (this.hasPerk('night-porter')) knock *= PERKS['night-porter'].shove;
     this.hp -= amount;
     this.mercy = RULES.mercy;
     this.quiet = 0;
     const stands = h.grounded && (h.st === 'move' || h.st === 'dodge');
-    let r = how ?? reactionTo(amount, this.maxHp);
+    let r = how;
     if (r === 'down' && (!stands || this.floored)) r = 'stagger';
     // (a shove hardly hurts and is meant to move him: he keeps his hands and his cut, and goes back all the same)
     const push = r !== 'flinch' || knock >= HURT.pushes;

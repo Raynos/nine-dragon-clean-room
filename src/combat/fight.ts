@@ -8,16 +8,17 @@ import { angDiff, Rng, TAU } from '../core/rng';
 import { FOES, type KindId } from '../foes/data';
 import { PERKS } from '../game/items';
 import { Dens, type Den } from '../foes/dens';
-import { Director } from '../foes/director';
 import { Foe } from '../foes/foe';
 import type { Nav } from '../foes/nav';
 import type { MoveLayer } from '../moves/layer';
 import { M } from '../metrics';
 import { expectedTier, foeXp } from './balance';
 import { Boss, PRESSES } from './boss';
+import { EASE, type Ease } from './ease';
 import { tellLive, type Cause, type FightEvent } from './events';
 import { Fighter, type FightControls } from './fighter';
 import { Hold } from './hurt';
+import { Pace } from './pace';
 import { Shots } from './shots';
 import { TrainFight } from './train';
 
@@ -50,7 +51,11 @@ export class Fight {
   readonly nav: Nav;
   readonly rng: Rng;
   readonly fighter: Fighter;
-  readonly director = new Director();
+  /** easy, normal or hard (ease.ts); it may change at any time */
+  get ease(): Ease { return this.easeNow; }
+  set ease(e: Ease) { this.easeNow = e; if ('easy' in this.hero) this.hero.easy = e.saves; } // (move/climber.ts)
+  private easeNow = EASE.normal;
+  readonly director = new Pace(() => this.ease, (f) => !!f.kind.hops || this.inView(f));
   readonly train = new TrainFight(this);
   readonly shots: Shots;
   readonly dens: Dens;
@@ -94,6 +99,7 @@ export class Fight {
     this.shots = new Shots(this.phys, () => this.hero.pos, () => this.foes, (p) => this.inSmoke(p));
     this.dens = new Dens(this, s.dens ?? []);
     this.boss = new Boss(this);
+    this.on((e) => { if (e.type === 'hurt') this.director.landed(this.time); });
   }
 
   on(f: (e: FightEvent) => void): void { this.ears.push(f); }
