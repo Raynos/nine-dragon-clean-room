@@ -8,6 +8,7 @@ CORE=FOLDER: another core.py. FAST=1: fastcore.py, quicker; the line says so, an
 
 WHAT. One run as drawn, then five with the weight of every piece changed by about a thousandth, each piece by itself (normal spread: two in three by less, one in twenty by more than two), as the tester's maker does it, from fixed seeds 1 to 5: the same command gives the same five. Wind, crowd and strength stay. A run stands if nothing falls, the tester gives a verdict, calls the run repeatable, and no foot is left below the rock (lifted.py, KEEPS).
     stands 5 of 5    as drawn and in all five
+    NOT ALONE        it does not stand as drawn, and pieces it rests on are not in the group: no test of an edge, take them in. It is not kept for the table
     OPEN             anything else, with what went wrong. After the first run that doesn't stand a group of more than 60 s a run is not tried further
 HARDEST is the hardest worked place of the run as drawn, in percent of its limit."""
 import os; os.environ['VECLIB_MAXIMUM_THREADS'] = '1'      # before numpy is loaded, see lifted.py
@@ -17,12 +18,18 @@ import numpy as np, lifted
 RUNS, BY = int(os.environ.get('RUNS', 5)), float(os.environ.get('BY', .001))
 
 
+def hard(r):
+    """the hardest worked place: which piece, against what, and how it is worked"""
+    c, f = r.c, r.view; k = max(('use', 'cut', 'tip', 'sway'), key=lambda k: f[k].max(initial=0)); i = int(np.argmax(f[k])) if len(f[k]) else 0; n = lambda b: c.pieces[c.pc[b]]['id']; w = lambda key: lifted.core.WHY.get(int(f[key][i]), '?') if key in f else '?'
+    return f"{n(c.jb[i])} on {n(c.ja[i])}: {w('why')}" if k == 'use' else f"{n(i)}: {w('cutwhy') if k == 'cut' else k}"
+
+
 def once(c, seed, by=BY):
     """one run; seed 0 is the city as drawn. Every run starts from the same weights"""
     if not hasattr(c, 'drawn_weight'): c.drawn_weight = c.dead.copy()
     c.dead = c.drawn_weight*(1+by*np.random.default_rng(seed).normal(size=len(c.pieces))[c.pc]) if seed else c.drawn_weight.copy()
     r = lifted.Look(c, log=lambda *a: None).go(); q = lifted.read(r); s = r.summary(); told = q['tester'] or {}
-    return dict(seed=seed, stands=q['say'] == 'KEEPS' and s.get('repeatable') is not False, say=q['say'], fell=q['fell'], of=q['of'], verdict=told.get('verdict'), repeatable=s.get('repeatable'), hardest=round(float(s['hardest'])*100, 1))
+    return dict(seed=seed, stands=q['say'] == 'KEEPS' and s.get('repeatable') is not False, say=q['say'], fell=q['fell'], of=q['of'], verdict=told.get('verdict'), repeatable=s.get('repeatable'), hardest=round(float(s['hardest'])*100, 1), where=hard(r))
 
 
 def shake(fresh, runs=RUNS, by=BY, patience=60.):
@@ -37,14 +44,15 @@ def shake(fresh, runs=RUNS, by=BY, patience=60.):
 
 def why(q):
     f = lambda x: f"{x['fell']} fell" if x['fell'] else 'no verdict' if not x['verdict'] else 'not repeatable' if x['repeatable'] is False else x['say']
-    return '' if q['say'] != 'OPEN' else ('as drawn: ' if not q['runs'][0]['stands'] else f"{q['stood']} of {q['tried']}: ")+', '.join(dict.fromkeys(f(x) for x in q['runs'] if not x['stands']))
+    return '' if q['say'].startswith('stands') else ('as drawn: ' if not q['runs'][0]['stands'] else f"{q['stood']} of {q['tried']}: ")+', '.join(dict.fromkeys(f(x) for x in q['runs'] if not x['stands']))
 
 
 def table(files):
     rows = {}
     for p in files: rows.update(json.load(open(p)))      # the later file wins
-    out = ['| Group                    | Blocks | Hardest | Shaken       | What went wrong |', '|--------------------------|-------:|--------:|--------------|-----------------|']
-    for k, q in sorted(rows.items(), key=lambda t: -t[1]['hardest']): out.append(f"| {k[:24]:24s} | {q['of']:6d} | {q['hardest']:6.0f}% | {q['say']:12s} | {why(q)[:15]:15s} |")
+    out = ['| Group                    | Blocks | Hardest | Shaken        | What went wrong|', '|--------------------------|-------:|--------:|---------------|----------------|']
+    for k, q in sorted(rows.items(), key=lambda t: -t[1]['hardest']): out.append(f"| {k[:24]:24s} | {q['of']:6d} | {format(q['hardest'], '6.0f')+'%' if not q['runs'][0]['fell'] else '   fell'} | {q['say']:13s} | {why(q)[:14]:14s} |")
+    out += ['', 'Hardest places over 85%:']+[f"- {k}: {q['hardest']:.0f}%, {q['runs'][0]['where']}" for k, q in sorted(rows.items(), key=lambda t: -t[1]['hardest']) if q['hardest'] > 85 and not q['runs'][0]['fell']]
     for w in sorted({f"Drawn at {q['drawn']}, city {q['city']}, tester {q['tester']}" for q in rows.values()}): out.append('' if not w else '\n'+w)
     return '\n'.join(out)
 
@@ -57,8 +65,10 @@ def main(asked):
     for a, f in zip(asked, files):
         name, g = (os.path.basename(f), None) if f else a.split('=', 1) if '=' in a else (a, a); t = time.time()
         if not f and not T.pick(g): print('NOTHING |', name, flush=True); continue
-        q = shake((lambda: lifted.saved(f)) if f else (lambda: lifted.cut(T, g)[2])); sel = [] if f else T.pick(g); have = {x['id'] for x in sel}; q.update(missing=len({o for x in sel for o in x['on'] if o != 'rock' and o not in have}), group=g, tester=tester, drawn=V.get('commit', '?'), city=V.get('id', '?')); rows[name] = q
-        print(f"{q['say']:14s}| {name[:40]} | {q['of']} blocks | hardest {q['hardest']:.0f}% | {why(q) or 'all stand'}{', '+str(q['missing'])+' supports not in it, taken as firm' if q['missing'] else ''} | {tester} | {time.time()-t:.0f} s", flush=True)
+        q = shake((lambda: lifted.saved(f)) if f else (lambda: lifted.cut(T, g)[2])); sel = [] if f else T.pick(g); have = {x['id'] for x in sel}; q.update(missing=len({o for x in sel for o in x['on'] if o != 'rock' and o not in have}), group=g, tester=tester, drawn=V.get('commit', '?'), city=V.get('id', '?'))
+        if q['missing'] and not q['runs'][0]['stands']: q['say'] = 'NOT ALONE'
+        else: rows[name] = q
+        print(f"{q['say']:14s}| {name[:40]} | {q['of']} blocks | hardest {q['hardest']:.0f}% {q['runs'][0]['where']} | {why(q) or 'all stand'}{', '+str(q['missing'])+' supports not in it, taken as firm' if q['missing'] else ''} | {tester} | {time.time()-t:.0f} s", flush=True)
         if out: json.dump(rows, open(out, 'w'), indent=0)
 
 
@@ -72,7 +82,7 @@ def check():
     ask('the same seeds give the same runs', [x['fell'] for x in shake(good)['runs']], [x['fell'] for x in q['runs']])
     P = row(t, 7); q = shake(case(P), runs=25); ask('row 7, the knife\'s edge of 22 December, never passes', q['say'], 'OPEN', why(q)); seen = [once(case(P)(), k)['stands'] for k in range(1, 26)]; print('      shaken on its own, 25 times, it stands', sum(seen), 'times')
     s = iter([True, True, False, True, True, True]); keep = globals()['once']
-    try: globals()['once'] = lambda c, k, by: dict(seed=k, stands=next(s), say='FELL', fell=3, of=9, verdict=True, repeatable=True, hardest=50.); q = shake(lambda: None)
+    try: globals()['once'] = lambda c, k, by: dict(seed=k, stands=next(s), say='FELL', fell=3, of=9, verdict=True, repeatable=True, hardest=50., where=''); q = shake(lambda: None)
     finally: globals()['once'] = keep
     ask('one fall in five is OPEN, not good enough', (q['say'], q['stood'], why(q)), ('OPEN', 4, '4 of 5: 3 fell'))
     print(f'\n{bad} wrong'); return bool(bad)
