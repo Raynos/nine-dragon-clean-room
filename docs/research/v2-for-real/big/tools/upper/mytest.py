@@ -1,15 +1,20 @@
 """Test my own groups. The skeleton pieces they stand on become solid stand-ins when SOLID=1. Bolts, the rock round the beach and a fair wind are added here, because the shared export has none of them."""
 import sys,os,copy,collections,json,math; import numpy as np; sys.dont_write_bytecode=True; os.environ.setdefault('VECLIB_MAXIMUM_THREADS','4')
 import teststand as T, core
-from ground import B,inv
+from ground import B,inv,height
 SOLID=os.environ.get('SOLID')
 def shelf(sel):
     ids={q['id'] for q in sel}; need={o for q in sel for o in q['on'] if o!='rock' and o not in ids}; return [copy.deepcopy(q) for q in T.PC if q['id'] in need]
+def rock_v(x,z,yaw,y,v0=-14.,v1=14.):
+    """how far along v (into the hill) from x,z the real rock first stands as high as y. None if it never does"""
+    a=math.radians(yaw); v=np.arange(v0,v1,.05); h=height(x+math.sin(a)*v,z+math.cos(a)*v)[0]; i=np.nonzero(h>=y-.01)[0]; return float(v[i[0]]) if len(i) else None
 def bolts(sel,d):
-    """a piece marked cliff=(wall, s) is bolted to the rock behind it: give it that rock, and a pinned joint"""
+    """a piece marked cliff=(wall, s) is bolted to the rock behind it: give it that rock, from the real face inwards and no higher than the piece, and a pinned joint. A piece that does not reach the rock gets no bolt"""
     for q in sel:
         if not q.get('cliff') or q['own']!='upper': continue
-        k,s=q['cliff']; top=q['c'][1]+q['size'][1]/2; a=B[k].at(s,inv(k,s,q['c'][1])+2.); id='bolt.'+q['id']; d['pieces'].append(dict(id=id,kind='ground',mat='rock',mid=[a[0],(top+1-262)/2,a[1]],size=[max(q['size'][0],1.)*.98,top+1+262,4.],yaw=B[k].yaw(s))); d['joints'].append(dict(a=q['id'],b=id,type='anchor'))
+        x,y,z=q['c']; L,H,D=q['size']; top=y+H/2; v=rock_v(x,z,q['yaw'],top); id='bolt.'+q['id']; a=math.radians(q['yaw'])
+        if v is None or v>D/2+.05: print('   NO ROCK TO BOLT TO',q['id'],v,D/2); continue
+        v=max(v,-D/2+.02); d['pieces'].append(dict(id=id,kind='ground',mat='rock',mid=[x+math.sin(a)*(v+2.),(top-262)/2,z+math.cos(a)*(v+2.)],size=[max(L,1.)*.98,top+262,4.],yaw=q['yaw'])); d['joints'].append(dict(a=q['id'],b=id,type='anchor'))
 def beachrock(sel,d):
     """the hall is cut in solid rock: rock beside its walls up to where the ribs begin, and all the rock above lying on the ribs"""
     S=[q for q in sel if q['id'].startswith('u.beach.side')]

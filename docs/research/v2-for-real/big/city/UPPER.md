@@ -9,25 +9,34 @@ buildings), drawn, and tested for collapse.
 
 ## Where this stands
 
-**Done** means built, drawn and tested at normal load. The rooms inside are
-still only outlines everywhere.
+**Nothing here is proven yet.** The collapse tester can be fooled
+([TESTER-FAULTS.md](../TESTER-FAULTS.md)), and it is being repaired. Until the
+repaired one has run, the best this page can say is "passes the old tester".
+
+**Two rulings from the owner, 22 December.** The shape is right, but it must be
+denser: homes, bridges, stairs and mess on the bare towers and cliffs. And
+nothing may fall at normal load in the repaired tester. Twice the load is a
+goal, not a gate.
+
+**Drawn** means built and drawn. The rooms inside are still only outlines
+everywhere.
 
 | District         | State     | What is missing                              |
 |------------------|-----------|----------------------------------------------|
-| Goodnight Bridge | done      | inside of the studio                         |
-| Hanging Village  | done      | margin: many joints are near their limit     |
-| Gold Street      | done      | nothing                                      |
-| The Carp         | done      | two arcades fail at twice the load           |
-| The beach        | done      | many joints near their limit                 |
-| The Last Stair   | done      | nothing                                      |
-| Engine Row       | done      | nothing                                      |
-| The Four Towers  | done      | the ballroom tower falls at twice the load   |
-| Kite Roofs       | done      | nothing                                      |
+| Goodnight Bridge | drawn     | inside of the studio                         |
+| Hanging Village  | drawn     | margin: many joints are near their limit     |
+| Gold Street      | drawn     | nothing                                      |
+| The Carp         | drawn     | two arcades fail at twice the load           |
+| The beach        | drawn     | many joints near their limit                 |
+| The Last Stair   | drawn     | nothing                                      |
+| Engine Row       | drawn     | nothing                                      |
+| The Four Towers  | drawn     | the ballroom tower falls at twice the load   |
+| Kite Roofs       | drawn     | nothing                                      |
 | Cloud Gardens    | half done | cells are doors only; villas are plain       |
 | White Wards      | half done | surgery, signs and wards are there; too few  |
 |                  |           | homes on the spiral, and the rim glows pink  |
 | The New Tower    | half done | stands, but its face is a plain window grid  |
-| Upper west walls | done      | far south is thin                            |
+| Upper west walls | drawn     | far south is thin                            |
 | Upper east walls | half done | cliff from 0 to +80, z -100 to -40, is bare  |
 
 **Not begun:** the ice rink and the indoor summer, the company lift beside the
@@ -36,7 +45,8 @@ rooms for the six bosses who have no part in the plot.
 
 ### Every test result
 
-The skeleton pieces that mine stand on were replaced by solid rock, so these
+**Read these as doubtful.** All come from the old tester, before its faults were
+known, and "Fell 0" is not proof. The skeleton pieces that mine stand on were replaced by solid rock, so these
 results say nothing about the arch, the Gauge or the Drum. "Twice" doubles all
 weight and people, with full wind.
 
@@ -97,7 +107,7 @@ weight and people, with full wind.
 6. **Village.** Give each house a third prop or a deeper cut in the rock, until
    nothing is over 60%.
 7. **New Tower's face.** Wait until the Drum's owner reports a pass on the real
-   skeleton. Then add dressing only, no weight: storeys with no glass, builders'
+   skeleton. Then add light dressing, with its weight counted: storeys with no glass, builders'
    nets, one dead crane, a sign that says the flats are for sale.
 8. **White Wards.** Ask the skeleton's owner for more homes on the Gauge above 0
    m, and for white light on its rim, not pink.

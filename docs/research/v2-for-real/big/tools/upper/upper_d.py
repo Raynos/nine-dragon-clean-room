@@ -5,6 +5,9 @@ def near_duct(x,y,z,r):
         L=max(.1,math.dist(a,c)); t=max(0,min(1,sum((p-q)*(w-q) for p,q,w in zip((x,y,z),a,c))/L**2)); 
         if math.dist((x,y,z),[q+(w-q)*t for q,w in zip(a,c)])<r: return True
     return False
+def rock_at(f,u,y,lo=-6.,hi=9.):
+    """how far behind the line v=0 the rock really reaches height y, at u along it"""
+    v=np.arange(lo,hi,.05); h=height(f.x+f.tx*u-f.tz*v,f.z+f.tz*u+f.tx*v)[0]; i=np.nonzero(h>=y-.01)[0]; return float(v[i[0]]) if len(i) else hi
 def village(count=88):
     k='W'; b=B[k]; rn=random.Random('village'); s0,s1=sW(-122)+3,sW(-42)-10; rows=(84.,90.5,96.5,103.,109.,115.5,122.,128.,134.5,140.5); made=0; spots=[]
     for y in rows:
@@ -20,7 +23,7 @@ def village(count=88):
         bx('slab',id+'.floor',f,0,(dep/2-out),y-.25,y+.05,w,dep,on=[id+'.cut'],mat=11,col=(.16,.10,.06),g=id,dist=18,walk=True,cliff=(k,m))
         for e in (-1,1):                                 # two braced props from the front edge back down to the rock
             for q,(v0,dy) in enumerate(((-out+.35,5.0),(-out*.45,2.6))):
-                yb=y-.35-dy; sm=m+e*(w/2-.4); px,pz=b.at(sm,inv(k,sm,yb)); vr=-(px-f.x)*f.tz+(pz-f.z)*f.tx; a=f(e*(w/2-.4),vr-.1); c=f(e*(w/2-.4),v0); bx('foundation',f'{id}.pad{e}{q}',f,e*(w/2-.4),vr+.45,yb-.5,yb+.5,.8,1.4,on='rock',mat=0,col=CONC,g=id,dist=18,cliff=(k,sm)); add('raker',f'{id}.prop{e}{q}',tuple((p+q_)/2 for p,q_ in zip((a[0],yb,a[1]),(c[0],y-.3,c[1]))),(math.dist((a[0],yb,a[1]),(c[0],y-.3,c[1])),.34,.34),0,on=[f'{id}.pad{e}{q}'],mat=0,col=(.14,.08,.05),g=id,dist=18,ends3=((a[0],yb,a[1]),(c[0],y-.3,c[1])))
+                yb=y-.35-dy; sm=m+e*(w/2-.4); vr=rock_at(f,e*(w/2-.4),yb+.5); a=f(e*(w/2-.4),vr-.1); c=f(e*(w/2-.4),v0); bx('foundation',f'{id}.pad{e}{q}',f,e*(w/2-.4),vr+.45,yb-.5,yb+.5,.8,1.4,on='rock',mat=0,col=CONC,g=id,dist=18,cliff=(k,sm)); add('raker',f'{id}.prop{e}{q}',tuple((p+q_)/2 for p,q_ in zip((a[0],yb,a[1]),(c[0],y-.3,c[1]))),(math.dist((a[0],yb,a[1]),(c[0],y-.3,c[1])),.34,.34),0,on=[f'{id}.pad{e}{q}'],mat=0,col=(.14,.08,.05),g=id,dist=18,ends3=((a[0],yb,a[1]),(c[0],y-.3,c[1])))
         bx('shell',id,f,0,(dep/2-out)+.25,y+.05,y+h,w-.3,dep-.5,on=[id+'.floor'],mat=1,col=wood,em=.8,g=id,dist=18,strong='timber',seed=made*13)
         g=f.by(0,-out+.5); pitch(g,0,dep/2-.4,y+h,w+1.1,dep+.6,rn.uniform(1.,2.),18,rn.choice(((.17,.19,.20),(.24,.12,.08),(.30,.16,.10),(.14,.16,.15))),3,False); db(g,0,-.45,y,y+.95,w,.08,3,(.16,.10,.06),t=3,p=(.7,0),dist=18)
         grow(g,w-.5,y+.4,y+h,0,g.yw,18,rn,.7,1.); lantern(*[g(rn.uniform(-w/3,w/3),-.5)[0],y+2.3,g(0,-.5)[1]],.3,i=2.2,d=18); lamp(*[g(0,-1.6)[0],y+1.5,g(0,-1.6)[1]],(1.,.62,.25),2.4,18); rn.random()<.75 and wash(g,0,y-.4,-.75,g.yw,18,rn)
