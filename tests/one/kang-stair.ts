@@ -34,13 +34,13 @@ export async function fights(way: Way, o: { cap?: number; tries?: number; knows?
   return end('on', o.cap ?? 180);
 }
 /** Somebody who has never seen him: he tries it three times with a look in between, gets out of the way of the first two, then stands there, and falls for it now and then */
-/** (`again`: he has been beaten once, and does not have to find it out anew) */
-export const learns = (misses: number, again = false): Way => {
-  let blows = again ? 2 : 0, was = false, up = 0, next = 1.5, tries = again ? 3 : 0;
+/** (`again`: he has been beaten once, and does not have to find it out anew. `rng`: not every so many blows go wrong, but by chance one in so many) */
+export const learns = (misses: number, again = false, rng: Rng | null = null): Way => {
+  let blows = again ? 2 : 0, was = false, up = 0, next = 1.5, tries = again ? 3 : 0, wrong = false;
   return (s) => {
-    const { hand } = s, comes = s.left < 9; if (comes && !was) blows++; was = comes;
+    const { hand } = s, comes = s.left < 9; if (comes && !was) { blows++; wrong = rng ? rng.next() < 1 / misses : blows % misses === 0; } was = comes;
     if (!comes && tries < 3) { near(s, 2); if (s.d < 2.6 && s.t > next) { hand.tap('attack'); next = s.t + 4.5; tries++; } return; }
-    if (comes && (blows <= 2 || blows % misses === 0)) { if (s.left < 0.45) { hand.move.x = 1; hand.tap('dodge'); } return; }
+    if (comes && (blows <= 2 || wrong)) { if (s.left < 0.45) { hand.move.x = 1; hand.tap('dodge'); } return; }
     if (comes && s.left < 0.5 && s.d < 3.4) { hand.press('parry'); up = s.t; return; }
     if (hand.isHeld('parry') && s.t - up > 0.25) hand.release('parry');
     if (!hand.isHeld('parry')) near(s, 2.3);
