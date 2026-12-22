@@ -36,6 +36,15 @@ it.each(BROKEN.map((c) => [c.name, c] as const))('refuses %s', (_, c) => {
 it.each(HONEST.map((c) => [c.name, c] as const))('passes %s', (_, c) => {
   for (const [x, z, yaw] of SPOTS) { const s = new Site(x, z, yaw); c.draw(s); const r = check(s.heap.done(), { open: c.open && [s.put(c.open)] }); expect(r.ok, `at ${x}, ${z}, turned ${yaw}: ${said(r)}`).toBe(true); }
 });
+it('takes the rock round a room it is told of for rock, and the room for air', () => {
+  for (const [x, z, yaw] of SPOTS) {
+    const s = new Site(x, z, yaw), room = [...s.put([0, -20, 0]), 10, 5, 10, Math.cos(yaw), Math.sin(yaw)], made = (draw: (s: Site) => void): Report => { const t = new Site(x, z, yaw); draw(t.land()); return check(t.heap.done(), { caves: [room] }); };
+    // two beams one over the other, let into the wall, and a post on the floor
+    const held = made((t) => t.box(-12.5, -8, -18, -17.5, -1, 1).box(-12.5, -8, -22, -21.5, -1, 1).box(3, 4, -25.2, -21, 3, 4)); expect(held.ok, `turned ${yaw}: ${said(held)}`).toBe(true);
+    // one that ends 30 cm short of the wall
+    const short = made((t) => t.box(-9.7, -5, -18, -17.5, -1, 1)); expect(short.findings.map((f) => f.why), `turned ${yaw}`).toEqual(['floats']);
+  }
+});
 it('refuses a world with no land under it', () => { const s = new Site(); s.box(-5, 5, 0, 12, -5, 5); expect(check(s.heap.done()).ok).toBe(false); });
 
 // ---- a needle in a whole city

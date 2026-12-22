@@ -61,6 +61,8 @@ export interface Ask {
   floor?: number | 'lowest';
   /** places in the open where somebody can stand, x y z. Air runs from them (and from the sky) as far as nothing drawn stops it: where it comes, there is no rock */
   open?: readonly (readonly number[])[];
+  /** where rooms are cut in the rock, when that is known: middle x y z, half sizes, cos and sin of the turn. Then all else under the land is rock, and no air is run */
+  caves?: readonly (readonly number[])[];
   /** how far apart (m) two skins may be and still touch: `RULES.touch` without it, 10 cm at most. A plan leaves such gaps for its joints */
   joint?: number;
 }
@@ -294,16 +296,18 @@ export function check(shapes: Shapes, ask: Ask = {}): Report {
     const e0 = [0, 1].map((k) => Math.min(Math.max(PA[o + 2 + k * 2], lo[k]), hi[k])), e1 = [0, 1].map((k) => Math.max(Math.min(PA[o + 5 + k * 2], hi[k]), lo[k])), at = l * 2;
     spot[at] = (e0[0] + e1[0]) / 2; spot[at + 1] = y; spot[at + 2] = (e0[1] + e1[1]) / 2; spot[at + 3] = lies && PA[o + 6] - PA[o + 3] < 0.5 * Math.max(PA[o + 5] - PA[o + 2], PA[o + 7] - PA[o + 4]) ? 0 : 1; spot[at + 4] = e0[0]; spot[at + 5] = e0[1]; spot[at + 6] = e1[0]; spot[at + 7] = e1[1];
   }
+  // (land that runs level through the inside of a thing touches none of its skin, and holds it all the same)
+  if (land) for (let c = 0; c < nc; c++) { if (!top.has(c)) continue; for (let s = first[c]; s < first[c + 1]; s++) { const o = s * N; if (held[s] || !P.closed[T[o]]) continue; const y = landAt(c, T[o + 4], T[o + 5]); if (T[o + 2] < y - 0.02 && T[o + 3] > y + 0.02) held[s] = 1; } }
   // (a guessed floor is the undersides nearest the bottom: within half a metre of the lowest thing, with nothing beneath)
   if (lowest !== undefined) for (let c = 0; c < nc; c++) for (let s = first[c]; s < first[c + 1]; s++) {
     const y = T[s * N + 2]; if (y <= lowest + RULES.touch) { held[s] = 1; continue; } if (ask.floor !== 'lowest' || y > lowest + 0.5) continue;
     let clear = true; for (let u = first[c]; u < first[c + 1] && clear; u++) if (T[u * N + 2] < y - 0.001) clear = false; if (clear) held[s] = 1;
   }
   // wholly under the land: in the rock, if there is no room drawn beneath it and no air there
-  const airy = land ? air() : () => false;
+  const airy = !land ? () => false : ask.caves ? caved(ask.caves) : air();
   if (land) for (let c = 0; c < nc; c++) { if (!top.has(c)) continue; for (let s = first[c]; s < first[c + 1]; s++) {
     if (held[s]) continue; const o = s * N, y = landAt(c, T[o + 4], T[o + 5]); if (T[o + 3] > y + 0.02) continue;
-    let clear = true; for (let u = first[c]; u < first[c + 1] && clear; u++) if (u !== s && T[u * N + 2] < T[o + 2] - 0.001) clear = false;
+    let clear = true; if (!ask.caves) for (let u = first[c]; u < first[c + 1] && clear; u++) if (u !== s && T[u * N + 2] < T[o + 2] - 0.001) clear = false;
     if (clear && !airy(T[o + 4], T[o + 2] - 0.01, T[o + 5])) { held[s] = 1; buried++; }
   } }
 
@@ -375,6 +379,11 @@ export function check(shapes: Shapes, ask: Ask = {}): Report {
     ok: !findings.length, findings, pieces: P, buried, counts: { triangles: nt, pieces: P.n, strips: ns, touching: good.length, inverted, broken: P.broken + faraway },
     ground: [land ? 'the land' : '', lowest !== undefined ? `${ask.floor === 'lowest' ? `the undersides at ${lowest.toFixed(2)} m, the lowest there are (a guess: no land is drawn)` : `a flat bottom at ${lowest.toFixed(2)} m`}` : ''].filter(Boolean).join(', and ') || 'none: no land is drawn, so nothing here can stand', ms: performance.now() - began,
   };
+
+  /** is this place in one of the rooms cut in the rock? */
+  function caved(caves: readonly (readonly number[])[]): (x: number, y: number, z: number) => boolean {
+    return (x, y, z) => caves.some((h) => { const u = x - h[0], w = z - h[2]; return Math.abs(y - h[1]) < h[4] && Math.abs(u * h[6] - w * h[7]) < h[3] && Math.abs(u * h[7] + w * h[6]) < h[5]; });
+  }
 
   /** where the air gets to under the land, in cubes of 2 m. A gap less than about 2 m wide does not let it through */
   function air(): (x: number, y: number, z: number) => boolean {
