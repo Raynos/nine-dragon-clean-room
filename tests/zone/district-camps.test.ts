@@ -4,6 +4,8 @@ import { card } from '../../src/districts/west-market/card';
 import { HALF, outOf } from '../../src/districts/west-market/where';
 import { zone } from '../../src/districts/west-market/zone';
 import { eliteOf } from '../../src/zone/grounds';
+import { zone as hum } from '../../src/districts/hum-street/zone';
+import { EDGE, FROM, FRONT, LINK } from '../../src/districts/hum-street/where';
 import { ring } from '../combat/ring';
 
 it('West Market: two gangs and a patrol on the open road, inside the district, away from the bridge\'s end where he comes in', () => {
@@ -27,4 +29,10 @@ it('a patrol walks there and back until he comes near, then all of it fights', a
   r.run(30, () => { set(-12, 0); const { z } = men[0].pos; far = Math.max(far, z); if (far > 4.5 && z < -5) back = true; return back; });
   expect(far).toBeGreaterThan(4.5); expect(back, 'and back').toBe(true); expect(men.some((m) => m.awake)).toBe(false);
   set(men[0].pos.x - 4, men[0].pos.z); r.run(0.5); expect(men.every((m) => m.awake)).toBe(true);
+});
+it('Hum Street: three on the narrow gallery, none on the grating or where he comes in, and a rare between the shops', () => {
+  const on = ({ x, z }: { x: number; z: number }): { s: number; out: number } => ({ s: z - FROM, out: FRONT - x });
+  for (const c of hum.camps) for (const b of c.bands) { expect(b.length).toBe(3); for (const { at } of b) { const { s, out } = on(at); expect(s).toBeGreaterThan(LINK.to + 2); expect(s).toBeLessThan(42); expect(out).toBeGreaterThan(0.6); expect(out).toBeLessThan(EDGE - 0.6); expect(at.x > c.box.min.x && at.x < c.box.max.x && at.z > c.box.min.z && at.z < c.box.max.z).toBe(true); for (const o of b) if (o.at !== at) expect(Math.hypot(o.at.x - at.x, o.at.z - at.z)).toBeGreaterThan(1.1); } }
+  for (const r of hum.rares) for (const p of Object.values(r.spots)) { const { s } = on(p); expect(s).toBeGreaterThan(10); expect(s).toBeLessThan(23); }
+  for (const j of hum.jobs) expect(hum.camps.some((c) => j.counts({ den: c.id } as never)), j.name).toBe(true);
 });
