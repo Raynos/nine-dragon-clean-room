@@ -2,8 +2,8 @@
 import { expect, it } from 'vitest';
 import { SpringCamera } from '../../src/actors/camera';
 import { FRAME } from '../../src/combat/data';
-import { Framing } from '../../src/combat/framing';
-import { angDiff } from '../../src/core/rng';
+import { Framing, Glide, spin } from '../../src/combat/framing';
+import { angDiff, clamp, damp } from '../../src/core/rng';
 import { ring } from './ring';
 
 const ASPECT = 402 / 874, DT = 1 / 30;
@@ -45,4 +45,25 @@ it('the player\'s own yaw and pitch come back untouched when the fight is over',
   expect(cam.pitch).toBe(-0.1);
   expect(cam.look.pitch).toBeCloseTo(-0.1, 2);
   expect(cam.shot.boom).toBeCloseTo(1, 2);
+});
+
+/** the most a turn's speed changes from one picture to the next (rad/s), going to `there` and, on the way, called back to 0; and where it ends */
+function jerk(turn: (v: number, d: number, max: number, dt: number) => number, there: number): { most: number; end: number } {
+  const dt = 1 / 60;
+  let x = 0, v = 0, most = 0;
+  for (let i = 0; i < 300; i++) { const to = i > 24 && i < 80 ? 0 : there, next = turn(v, to - x, 3.4, dt); most = Math.max(most, Math.abs(next - v)); v = next; x += v * dt; }
+  return { most, end: x };
+}
+it('a turn gets going, turns back and comes to rest over a few pictures', () => {
+  for (const there of [0.3, 1.2, 2.8]) { const { most, end } = jerk(spin, there); expect(most).toBeLessThanOrEqual(FRAME.turnPush / 60 + 1e-9); expect(end).toBeCloseTo(there, 2); }
+  // (as it was: at full speed, and the other way, from one picture to the next)
+  const old = (_: number, d: number, max: number, dt: number) => clamp((d * (1 - Math.exp(-FRAME.ease * dt))) / dt, -max, max);
+  expect(jerk(old, 2.8).most).toBeGreaterThan(3);
+});
+it('so do its tilt and its climb over his head, and what they were is caught', () => {
+  const most = (go: () => number) => { let a = 0, b = 0, m = 0; for (let i = 0; i < 90; i++) { const c = go(); m = Math.max(m, Math.abs(c - 2 * b + a)); a = b; b = c; } return { m, end: b }; };
+  const g = new Glide(), now = most(() => g.to(2.3, FRAME.up, 1 / 60, FRAME.climbPush));
+  expect(now.m).toBeLessThan(0.035); expect(now.end).toBeCloseTo(2.3, 2);
+  let x = 0;
+  expect(most(() => (x = damp(x, 2.3, FRAME.up, 1 / 60))).m).toBeGreaterThan(0.3);
 });

@@ -189,6 +189,11 @@ export const FRAME = {
   /** ... and this much faster on an upright phone, which sees half as far to the side */
   tallFar: 1.5,
   ease: 3.6,
+  /** how fast that speed may change (rad/s in a second): it gets going and comes to rest over a few pictures, never in one. Harder when the player takes it over */
+  turnPush: 18,
+  turnDrop: 60,
+  /** and the climb over his head (m/s in a second) */
+  climbPush: 110,
   /** it looks where a foe in the middle of his blow will be this much later (s) */
   ahead: 0.25,
   /** the other one who matters (a second attacker, or the one being fought while another attacks) counts this much */

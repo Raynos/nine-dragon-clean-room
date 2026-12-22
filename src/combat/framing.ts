@@ -16,6 +16,29 @@ const TOP = 2 * (M.bodyRadius + M.bodyHalfHeight);
 /** where on the foe it looks, as shares of height and of radius */
 const POINTS = [[0.12, 0], [0.35, -0.7], [0.35, 0.7], [0.6, -0.7], [0.6, 0.7], [0.9, 0]] as const;
 
+/**
+ * How fast to turn next (rad/s), turning at `v` now with `d` still to go (rad): eased toward it and no faster than `max`, the
+ * change of speed held to `push`, and slowing in time to stop there without it.
+ */
+export function spin(v: number, d: number, max: number, dt: number, push: number = FRAME.turnPush): number {
+  const far = Math.abs(d), want = Math.sign(d) * Math.min((far * (1 - Math.exp(-FRAME.ease * dt))) / dt, Math.sqrt(1.4 * push * far), max);
+  return v + clamp(want - v, -push * dt, push * dt);
+}
+
+/** A number that goes to where it is wanted as a heavy thing does: it gets going, and comes to rest, with no jerk at either end. */
+export class Glide {
+  private v = 0;
+  constructor(public x = 0) {}
+  /** somebody else has moved it: it goes on from there, at rest */
+  from(x: number): this { if (Math.abs(x - this.x) > 1e-9) { this.x = x; this.v = 0; } return this; }
+  /** `rate`: about as quick as damp() at this rate; `most`: its speed changes no faster than this (a second, a second) */
+  to(want: number, rate: number, dt: number, most = Infinity): number {
+    const w = rate * 1.6, n = Math.max(1, Math.ceil(dt * 60 - 1e-6)), h = dt / n;
+    for (let i = 0; i < n; i++) { this.v += clamp(w * w * (want - this.x) - 2 * w * this.v, -most, most) * h; this.x += this.v * h; }
+    return this.x;
+  }
+}
+
 export class Framing {
   foe: Foe | null = null;
   /** the second who matters, or null */
@@ -27,11 +50,15 @@ export class Framing {
   private restTilt = 0;
   /** somebody else has the camera: a talk, a ride */
   busy = false;
-  private over = 0;
+  private readonly climb = new Glide();
+  private get over(): number { return this.climb.x; }
+  private readonly tilt = new Glide();
   private boom: number = FRAME.boom;
   private upFor = 0;
   private side = 0;
   private turning = false;
+  /** how fast it is turning (rad/s), kept from picture to picture */
+  private rate = 0;
   private wait = 0;
   private on = 0;
   private lift = 0;
@@ -50,7 +77,7 @@ export class Framing {
     if ((this.wait -= dt) <= 0) { this.wait = FRAME.every; if (foe) this.plan(foe, feet, aspect, free); else this.room(feet, aspect); }
     this.upFor -= dt;
     const over = this.wantOver, going = over > this.over;
-    this.over = damp(this.over, over, going ? FRAME.up : FRAME.down, dt);
+    this.climb.to(over, going ? FRAME.up : FRAME.down, dt, FRAME.climbPush);
     const air = fight.fighter.airTarget;
     const lead = air ? clamp((air.pos.y - feet.y + Math.max(0, air.vel.y) * 0.1) * 0.35, 0, 0.8) : 0;
     this.lift = damp(this.lift, lead, air ? 10 : 6, dt);
@@ -69,11 +96,12 @@ export class Framing {
     const long = 1 + (this.boom - 1) * this.on;
     shot.boom = long + (foe ? (FRAME.overBoom - long) * clamp(this.over / FRAME.over[0], 0, 1) : 0);
     // (the look down comes with the climb, or it looks at the sky on the way)
-    shot.tilt = damp(shot.tilt, foe ? Math.max(this.wantTilt, this.floor(this.over) - cam.pitch) : this.restTilt, this.over > 0.3 ? FRAME.up : FRAME.ease, dt);
-    if (!foe || !free || !this.turning) return;
-    const d = angDiff(cam.yaw, this.wantYaw), far = clamp((Math.abs(d) - 0.35) / 1.2, 0, 1), max = (FRAME.turnRate + (FRAME.turnFar * (aspect < 1 ? FRAME.tallFar : 1) - FRAME.turnRate) * far) * dt;
-    cam.ease(clamp(d * (1 - Math.exp(-FRAME.ease * dt)), -max, max));
-    if (Math.abs(d) < 0.02) this.turning = false;
+    shot.tilt = this.tilt.from(shot.tilt).to(foe ? Math.max(this.wantTilt, this.floor(this.over) - cam.pitch) : this.restTilt, this.over > 0.3 ? FRAME.up : FRAME.ease, dt, FRAME.turnPush);
+    if (dt <= 0) return;
+    const on = foe && free && this.turning, d = on ? angDiff(cam.yaw, this.wantYaw) : 0, far = clamp((Math.abs(d) - 0.35) / 1.2, 0, 1), max = FRAME.turnRate + (FRAME.turnFar * (aspect < 1 ? FRAME.tallFar : 1) - FRAME.turnRate) * far;
+    this.rate = spin(this.rate, d, max, dt, free ? FRAME.turnPush : FRAME.turnDrop);
+    if (this.rate) cam.ease(this.rate * dt);
+    if (on && Math.abs(d) < 0.02) this.turning = false;
   }
 
   /** Nobody to fight, but a wall at the hero's back: the boom is cut short and their coat would fill a phone. It looks from higher up then, and down past the hat. */
