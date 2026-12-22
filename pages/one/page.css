@@ -38,7 +38,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #07090d; col
 /* (at the end the buttons stand at the right: the line keeps to the left of them, or above them) */
 .over #credits { text-align: left; right: 450px; } @media (max-width: 700px) { .over #credits { right: 0; bottom: calc(130px + var(--safe-bottom)); } }
 /* (title.ts: the title has the game's name and says what loads; and the last picture of the place he left) */
-body.titled #first { background-image: url(./first/m3.webp); } .titled #first h1, .titled #rough, .titled #credits { display: none; }
+body.titled #first, #first[data-place] { background-image: url(./first/city.webp); } .titled #first h1, .titled #rough, .titled #credits { display: none; }
 #last { position: fixed; inset: 0; z-index: 30; background: #07090d center / cover no-repeat; pointer-events: none; animation: leaves 1.4s .35s ease-in-out both; } @keyframes leaves { to { opacity: 0; } }
 /* (over a mission that has not been played through yet: missions.ts) */
 #rough { position: fixed; z-index: 33; top: calc(6px + var(--safe-top)); left: 50%; translate: -50% 0; margin: 0; padding: 2px 12px 3px; font-size: 13px; white-space: nowrap; color: #f3eee3; background: #000a; border-radius: 3px; pointer-events: none; }
