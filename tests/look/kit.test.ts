@@ -34,6 +34,6 @@ describe('the street kit', () => {
       for (let f = 1; f < 6; f++) { const y = 1 + f * 2.9, k = (i * 7 + f * 3) % 10; for (const dx of [-1.1, 1.1]) b.hang('window', at(y, dx), turn, { seed: s + f + dx, open: (i + f) % 3 === 0 }); if (k < 3) b.hang('balcony', at(y - 1), turn, { seed: s + f }); else if (k < 5) b.hang('washing', at(y - .2), turn, { seed: s + f }); else if (k < 7) b.hang('cooler', at(y - .75, .6), turn, { seed: s + f }); else if (k === 7) b.hang('cage', at(y, 1.1), turn, { seed: s + f, wide: 1.5 }); } b.hang('pipes', at(3, 2.1), turn, { seed: s, high: 14 }); if (i % 4 === 0) b.hang('climber', at(15), turn, { seed: s }); }
     b.hang('line', [-3, 9, -4], -90, { seed: 4, to: [8, .2, 0] }); const t = performance.now(), q = bake(b), took = performance.now() - t; console.log(`35 m, both sides, six floors, without walls: ${[0, 24, 64, 128].map((d) => costOf(q, d)).join(', ')} triangles, ${drawsOf(q)} draws, ${Math.round(bytesOf(q) / 1024)} KB, made ready in ${Math.round(took)} ms`);
     // (its share is meant to be 110,000 and it is not there yet: this holds what is, so that it does not grow)
-    expect(costOf(q, 0)).toBeLessThan(168_000); expect(costOf(q, 64)).toBeLessThan(46_000); expect(drawsOf(q)).toBeLessThanOrEqual(8);
+    expect(costOf(q, 0)).toBeLessThan(152_000); expect(costOf(q, 64)).toBeLessThan(46_000); expect(drawsOf(q)).toBeLessThanOrEqual(8);
   });
 });

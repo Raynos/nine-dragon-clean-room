@@ -5,7 +5,7 @@ import type { Paint, Shape, V3 } from '../parts/shape';
 import { dice } from '../stand/street';
 import { BLACK, INOX, RUB, WORN_INOX, between, dye, p, plain, turned, wire, worn } from '../things/make';
 
-const RED = plain([.42, .022, .014], { wet: .75, grime: .7 }), GREY = plain([.115, .125, .13], { wet: .6, grime: .8 }), IRON = plain([.16, .16, .165], { metal: .8, wet: .4, grime: .6 }), RUBBER = plain([.02, .02, .021], { wet: .45 }), YELLOW = plain([.62, .34, .015], { wet: .6, grime: .7 });
+const RED = plain([.3, .018, .013], { wet: .75, grime: .7 }), GREY = plain([.115, .125, .13], { wet: .6, grime: .8 }), IRON = plain([.16, .16, .165], { metal: .8, wet: .4, grime: .6 }), RUBBER = plain([.02, .02, .021], { wet: .45 }), YELLOW = plain([.62, .34, .015], { wet: .6, grime: .7 });
 /** a round bolt head lying on a face that looks up */
 const bolt = (s: Shape, x: number, y: number, z: number, q = .009, high = .004): void => turned(s, [x, y, z], [[q, 0], [q * .8, high], [0, high]], IRON, 6);
 /** a flat bar bent in the plane of y and z: each point is [y, z], `x` the middle of its thickness */
@@ -30,7 +30,7 @@ export function hatchFrame(s: Shape): void {
   }
   // the rubber the lid shuts on, and bright steel at the edge that everybody climbs over
   s.tube([[-h + .012, -.012, -h + .012], [h - .012, -.012, -h + .012], [h - .012, -.012, h - .012], [-h + .012, -.012, h - .012], [-h + .012, -.012, -h + .012]], .01, RUBBER, 5);
-  s.box([-.22, H - .002, h], [.24, H + .0002, h + .03], RUB, { skip: 'yxXzZ' });
+  s.box([-.22, H - .002, h + .004], [.24, H + .0002, h + .016], WORN_INOX, { skip: 'yxXzZ' });
 }
 /** The lid. Origin: its hinge; shut it lies along +z. Turn it by -HATCH.open about x to lay it on the roof behind */
 export function hatchLid(s: Shape): void {

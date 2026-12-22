@@ -66,7 +66,7 @@ export const PARTS = {
   pot: { from: 'middle of its foot', size: [.5, .5, .6], draw: (b, o) => (o.seed % 4 ? leafPot : bougainvillea)(b.leaves, b.walls, { seed: o.seed, size: o.high ?? .55, near: 1 }) },
   rail: { from: 'middle of its foot', size: [4, .15, 1.1], wide: [1, 12], draw: (b, o) => cliffRail(b.walls, { seed: o.seed, long: o.wide }) },
   // on the ground
-  stall: { from: 'middle of its back, on the ground', size: [2.7, 1, 1.1], wide: [1.6, 4], draw: (b, o) => stall(b.walls, { seed: o.seed, wide: o.wide, deep: deepOf(o), near: 1 }, b.goods) },
+  stall: { from: 'middle of its back, on the ground', size: [2.7, 1, 1.1], wide: [1.6, 4], draw: (b, o) => { const deep = deepOf(o); b.at([0, 0, deep / 2], 0, () => stall(b.walls, { seed: o.seed, wide: o.wide, deep, near: 1 }, b.goods)); } },
   stallDown: { from: 'as the stall: middle of its back, on the ground', size: [2.7, 1, .7], wide: [1.6, 4], draw: (b, o) => stallDown(b.walls, b.goods, { seed: o.seed, wide: o.wide, deep: deepOf(o) }) },
   stallIce: { from: 'the same; the one he falls into: ice, fish and red glass', size: [2.7, 1, .7], wide: [1.6, 4], draw: (b, o) => stallDown(b.walls, b.goods, { seed: o.seed, wide: o.wide, deep: deepOf(o), ice: true }) },
   basket: { from: 'its middle, on the ground', size: [.56, .56, .4], draw: (b, o) => basket(b.walls, { seed: o.seed, full: (['garlic', 'oranges', 'mangoes', 'greens', 'lid'] as const)[o.seed % 5], near: 1 }, b.goods) },
