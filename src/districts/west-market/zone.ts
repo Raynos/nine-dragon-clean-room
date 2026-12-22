@@ -18,13 +18,14 @@ const camp = (id: string, name: string, m: Mid, round: number, more: Pick<Camp, 
 const from = (den: string) => (f: Foe): boolean => f.den === den;
 
 export const zone: Ground = {
-  id: 'west-market', name: 'West Market', levels: [1, 5],
+  id: 'west-market', name: 'West Market', levels: [1, 4],
+  // (a camp's level is the highest it gets: it grows with him up to that, and is never above him)
   camps: [
-    camp(TOLL, 'Bridge toll', toll, 5.5, { level: 5, respawn: 60, bands: [
+    camp(TOLL, 'Bridge toll', toll, 5.5, { level: 3, respawn: 60, bands: [
       [t('cleaver', 0.6, -1.5), t('cleaver', 0.8, 1.4), t('runner', -1.4, 0.2)],
       [t('tollgun', -1.8, 0.4), t('cleaver', 0.7, -1.2), t('docker', 0.4, 1.6), t('cleaver', -0.6, -2.4)],
     ] }),
-    camp(LOADS, 'Load thieves', loads, 5.5, { level: 5, respawn: 60, bands: [
+    camp(LOADS, 'Load thieves', loads, 5.5, { level: 4, respawn: 60, bands: [
       [l('docker', -1.5, -0.8), l('docker', 1.4, -0.4), l('runner', 0, 1.6)],
       [l('docker', 0.2, -1.2), l('cleaver', -1.8, 0.5), l('cleaver', 1.8, 0.7), l('runner', 0.1, 2.2)],
     ] }),
