@@ -4,7 +4,7 @@ go
 
 ## What works
 
-Fight on a moving train, climb, fall, talk, learn twelve bosses' moves, in plain grey. One street has its real look.
+Fight on a moving train, climb, fall, talk, learn bosses' moves, in plain grey. One street has its real look. Both old cities are deleted.
 
 ## Open this
 
@@ -16,7 +16,7 @@ Zhen's duel, the whole city in grey, then mission 1.
 
 ## What went wrong
 
-The planned city still breaks in a typhoon. A tool ended some helpers' runs; mended.
+The planned city still breaks in a typhoon. Tests queue long.
 
 ## Notes from you
 
