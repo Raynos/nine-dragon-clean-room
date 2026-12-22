@@ -1,0 +1,77 @@
+// One picture that every screen of the city shows at once (row R7). Whatever is on, a film, a painted card or a camera in the
+// city itself, is drawn into one texture, once for each new frame of it, and thirty screens then only read that texture.
+//
+// Cost: 1 draw and 9 small steps for the smaller sizes, and only when the film has a new frame (24 a second). 3.5 MB. How
+// bright it is, column by column, comes back from the graphics chip a few frames late, for the lamps of the screens.
+import * as THREE from 'three/webgpu';
+import { texture, uniform, uv, vec2, vec4 } from 'three/tsl';
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+type N = any;
+export const WIDE = 768, HIGH = 432;
+/** the picture's light is known in this many columns, left to right */
+export const COLUMNS = 8;
+/** times a second that light is asked for */
+const GLANCES = 20;
+
+/** Something that can be on: it draws or gives a texture, and says when there is a new frame. */
+export interface Source {
+  /** the picture. Null: nothing yet, and the last one stays */
+  readonly picture: THREE.Texture | null;
+  /** is there something new since the last call? */
+  fresh(): boolean;
+  /** draws itself, if it must, before the picture is read */
+  draw?(renderer: THREE.WebGPURenderer): void;
+}
+
+/** A painted picture, or a canvas that somebody writes on: say `changed()` after writing. */
+export class Card implements Source {
+  private is = true;
+  constructor(readonly picture: THREE.Texture) {}
+  changed(): void { this.is = true; this.picture.needsUpdate = true; }
+  fresh(): boolean { const was = this.is; this.is = false; return was; }
+}
+
+/** The city itself, seen by a camera of its own: a few times a second, small. It costs the draws of what that camera sees, so aim it well. */
+export class Live implements Source {
+  readonly picture: THREE.Texture; private readonly target: THREE.RenderTarget; private last = 0;
+  constructor(private readonly scene: THREE.Scene, readonly camera: THREE.PerspectiveCamera, private readonly each = 1 / 12, readonly hide: THREE.Object3D[] = []) {
+    this.target = new THREE.RenderTarget(WIDE / 2, HIGH / 2, { type: THREE.HalfFloatType }); this.picture = this.target.texture; this.picture.name = 'Screens • live camera'; camera.aspect = WIDE / HIGH; camera.updateProjectionMatrix();
+  }
+  fresh(): boolean { const t = performance.now() / 1000; if (t - this.last < this.each) return false; this.last = t; return true; }
+  draw(renderer: THREE.WebGPURenderer): void { const was = this.hide.map((o) => o.visible); this.hide.forEach((o) => { o.visible = false; }); renderer.setRenderTarget(this.target); renderer.clear(); renderer.render(this.scene, this.camera); this.hide.forEach((o, i) => { o.visible = was[i]; }); }
+}
+
+export class Channel {
+  private readonly target = new THREE.RenderTarget(WIDE, HIGH, { type: THREE.HalfFloatType, depthBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, anisotropy: 4 });
+  private readonly small = new THREE.RenderTarget(COLUMNS, 1, { type: THREE.HalfFloatType, depthBuffer: false, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
+  private readonly copy = new THREE.NodeMaterial(); private readonly glance = new THREE.NodeMaterial(); private readonly quad = new THREE.QuadMesh(this.copy);
+  private readonly from: N = texture(new THREE.Texture()); private readonly gain = uniform(1);
+  private source: Source | null = null; private wanted = true; private asking = false; private asked = 0; private state: N;
+  /** linear red, green and blue of each column, left to right */
+  readonly light = new Float32Array(COLUMNS * 3).fill(0.12);
+  /** how often it was drawn, for whoever counts */
+  drawn = 0;
+  constructor() {
+    this.target.texture.name = 'Screens • the picture'; this.small.texture.name = 'Screens • its light';
+    this.copy.fragmentNode = vec4(this.from.rgb.mul(this.gain), 1);
+    const at: N = uv(), all: N = texture(this.target.texture); let sum: N = vec4(0);
+    for (const x of [-0.25, 0.25]) for (const y of [0.17, 0.5, 0.83]) sum = sum.add(all.sample(vec2(at.x.add(x / COLUMNS), y)).level(5));
+    this.glance.fragmentNode = sum.div(6);
+  }
+  get picture(): THREE.Texture { return this.target.texture; }
+  /** put something else on. Every screen changes in the same frame */
+  put(source: Source): void { this.source = source; this.wanted = true; }
+  /** Once a frame, before the picture is drawn. */
+  tick(renderer: THREE.WebGPURenderer): void {
+    const s = this.source, now = performance.now() / 1000; if (!s) return;
+    if (s.fresh()) this.wanted = true;
+    const look = !this.asking && now - this.asked > 1 / GLANCES; if (!s.picture || (!this.wanted && !look)) return;
+    this.state = THREE.RendererUtils.resetRendererState(renderer, this.state);
+    if (this.wanted) { s.draw?.(renderer); this.from.value = s.picture; this.quad.material = this.copy; renderer.setRenderTarget(this.target); this.quad.render(renderer); this.wanted = false; this.drawn++; }
+    if (look) { this.quad.material = this.glance; renderer.setRenderTarget(this.small); this.quad.render(renderer); }
+    THREE.RendererUtils.restoreRendererState(renderer, this.state);
+    if (look) { this.asking = true; this.asked = now; void renderer.readRenderTargetPixelsAsync(this.small, 0, 0, COLUMNS, 1).then((d) => { for (let i = 0; i < COLUMNS; i++) for (let c = 0; c < 3; c++) this.light[i * 3 + c] = THREE.DataUtils.fromHalfFloat((d as Uint16Array)[i * 4 + c]); }).catch(() => { /* asked again */ }).finally(() => { this.asking = false; }); }
+  }
+  dispose(): void { this.target.dispose(); this.small.dispose(); this.copy.dispose(); this.glance.dispose(); }
+}

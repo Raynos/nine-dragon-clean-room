@@ -1,0 +1,67 @@
+// The city's screens (row R7), without a graphics chip. Each check has a broken twin that must fail it.
+import * as THREE from 'three/webgpu';
+import { describe, expect, it } from 'vitest';
+import { SCREENS } from '../../pages/screens/corner';
+import { Card, Channel, COLUMNS } from '../../src/screens/channel';
+import { burn, lampsOf, mean, USUAL } from '../../src/screens/lamps';
+import { cropOf, frameOf, Screens, type Screen } from '../../src/screens/screens';
+import { lateness, loudness } from '../../src/screens/speakers';
+
+/** a renderer that only counts what it is asked to draw */
+function counter(): { draws: () => number; renderer: THREE.WebGPURenderer } {
+  let n = 0; const o: Record<string, unknown> = { render: () => { n++; }, readRenderTargetPixelsAsync: () => new Promise(() => { /* never */ }) };
+  const get = (_: unknown, k: string): unknown => (k in o ? o[k] : /^get/.test(k) ? (q: unknown) => q ?? new THREE.Color() : () => undefined);
+  return { draws: () => n, renderer: new Proxy(o, { get }) as unknown as THREE.WebGPURenderer };
+}
+const glass = { cracks: new THREE.Texture(), dirt: new THREE.Texture() };
+
+describe('one picture', () => {
+  it('is drawn once for thirty screens, and not again until it changes', () => {
+    const { draws, renderer } = counter(), channel = new Channel(), card = new Card(new THREE.Texture()); channel.put(card);
+    for (let i = 0; i < 10; i++) channel.tick(renderer);
+    expect(SCREENS.length).toBe(30); expect(channel.drawn).toBe(1); expect(draws()).toBe(2); // the picture, and one glance at its light
+    card.changed(); channel.tick(renderer); expect(channel.drawn).toBe(2);
+    // the broken way: every screen with a picture of its own
+    const each = SCREENS.map(() => { const c = new Channel(); c.put(new Card(new THREE.Texture())); c.tick(renderer); return c.drawn; }).reduce((a, b) => a + b, 0);
+    expect(each).toBe(30);
+  });
+  it('fills glass of any shape without stretching him', () => {
+    const wide = 16 / 9; for (const s of SCREENS) { const [x, y] = cropOf(s.wide, s.tall); expect(Math.max(x, y)).toBe(1); expect((x * wide) / y).toBeCloseTo(s.wide / s.tall, 5); }
+    expect((1 * wide) / 1).not.toBeCloseTo(4 / 3, 1); // no cut: he would be a quarter thinner on an old set
+  });
+  it('hangs on one mesh with one material, no two of one age and dirt', () => {
+    const all = new Screens(new THREE.Texture(), SCREENS, glass); expect(Array.isArray(all.mesh.material)).toBe(false);
+    expect(new Set(SCREENS.map((s) => [s.kind, s.wide.toFixed(2), s.age, s.dirt, s.tint].join())).size).toBe(30);
+    expect(() => new Screens(new THREE.Texture(), Array.from({ length: 65 }, (_, i) => ({ ...SCREENS[0], id: `${i}` })), glass)).toThrow(/64/);
+  });
+});
+
+describe('the light of a screen', () => {
+  const wall: Screen = { id: 'w', kind: 'lamps', at: [0, 5, 0], turn: 0, wide: 12, tall: 6.75 }, all = new Screens(new THREE.Texture(), [wall], glass), { sources, beams } = lampsOf([wall]);
+  const lit = (light: Float32Array): number[][] => { const out: number[][] = []; burn(all, beams, light, 7, (l, r, g, b) => { out[l - 7] = [r, g, b]; }); return out; };
+  /** red on the left half, blue on the right */
+  const two = Float32Array.from({ length: COLUMNS * 3 }, (_, i) => { const right = Math.floor(i / 3) >= COLUMNS / 2; return i % 3 === 0 ? +!right : i % 3 === 2 ? +right : 0; });
+  it('has the colour of the part of the picture it stands before', () => {
+    const l = lit(two); expect(l).toHaveLength(4); expect(sources[0].at[0]).toBeLessThan(sources[3].at[0]);
+    expect(l[0][0]).toBeGreaterThan(1); expect(l[0][2]).toBe(0); expect(l[3][0]).toBe(0); expect(l[3][2]).toBeGreaterThan(1);
+    // the broken way: one mean for all, and the street turns one purple
+    const flat: [number, number, number] = [0, 0, 0]; mean(two, 0, COLUMNS, flat); expect(flat).toEqual([0.5, 0, 0.5]);
+  });
+  it('is what the grids were told, for the usual picture', () => {
+    const usual = Float32Array.from({ length: COLUMNS * 3 }, (_, i) => USUAL[i % 3]); lit(usual).forEach((c, i) => c.forEach((v, k) => expect(v).toBeCloseTo(sources[i].colour[k] * sources[i].power, 4)));
+  });
+  it('goes out with the screen, and stands in front of it', () => {
+    all.turn('w', false); all.tick(0.2); const some = lit(two)[0][0]; all.tick(1); expect(some).toBeGreaterThan(0); expect(lit(two).flat().every((v) => v === 0)).toBe(true); all.turn('w', true); all.tick(1); expect(all.level(0)).toBe(1);
+    for (const s of SCREENS) { const m = frameOf(s), out = new THREE.Vector3().setFromMatrixColumn(m, 2), at = new THREE.Vector3(...s.at); for (const q of lampsOf([s]).sources) expect(new THREE.Vector3(...q.at).sub(at).dot(out)).toBeGreaterThan(0.25); }
+  });
+});
+
+describe('his voice', () => {
+  it('comes late from far away, and at the lips from near by', () => {
+    expect(lateness(3)).toBeLessThan(0.02); expect(lateness(132)).toBeCloseTo(0.385, 2); // the far wall over the gorge
+  });
+  it('is quieter with every metre, and a wall carries farther than a set', () => {
+    for (const w of [0.5, 1.4, 12]) for (let d = 1; d < 200; d *= 1.3) expect(loudness(w, d * 1.3)).toBeLessThanOrEqual(loudness(w, d));
+    expect(loudness(12, 130)).toBeGreaterThan(0.012); expect(loudness(0.5, 130)).toBeLessThan(0.012);
+  });
+});
