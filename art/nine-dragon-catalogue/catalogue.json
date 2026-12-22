@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T09:49:38.838857+00:00",
+  "updated": "2026-12-22T09:52:50.240736+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -23360,10 +23360,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-provisioner-interiors",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-camellia-stool-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-provisioner-interiors"
+      ]
     },
     {
       "id": "ultra-old-street-print-bench.ferry-survey-open-folio",
@@ -27269,10 +27272,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Credited CC0 standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-service-alley-wear",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ember-finch-west-market-pressed-dustpan",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-service-alley-wear"
+      ]
     },
     {
       "id": "cc0-service-alley-wear.barrel-stove",
@@ -28130,10 +28136,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainfilm-relief-panels",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-works-brine-fold-13-rolled-steel-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainfilm-relief-panels"
+      ]
     },
     {
       "id": "ultra-rainfilm-relief-panels.rainfilm-concrete",
@@ -30515,6 +30524,66 @@
     }
   ],
   "packs": [
+    {
+      "name": "West Market • Ember Finch No. 13 dustpan",
+      "desc": "Legacy P0 original-fit West Market service prop. Vermilion enamel double-skin bowl, rolled rim and shaped zinc intake apron; shaped grip, open hanging eye and named brass/stenciled trim. Independently authored visual remaster with three verified geometry tiers, editable source and exact contextual comparison. Original donor Balen/Poly Haven CC0; no donor asset redistributed.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ember-finch-west-market-pressed-dustpan",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-ember-finch-west-market-pressed-dustpan-1.webp",
+      "morePreviews": [
+        "previews/ultra-ember-finch-west-market-pressed-dustpan-2.webp",
+        "previews/ultra-ember-finch-west-market-pressed-dustpan-3.webp",
+        "previews/ultra-ember-finch-west-market-pressed-dustpan-4.webp",
+        "previews/ultra-ember-finch-west-market-pressed-dustpan-5.webp",
+        "previews/ultra-ember-finch-west-market-pressed-dustpan-6.webp"
+      ]
+    },
+    {
+      "name": "Brine Fold 13 Rolled Steel Skin · Rain Works",
+      "desc": "Thirteen real horizontal corrugations, satin salt-weathered paint, eight pressed fixings and a folded closed back. Three metric tiers preserve the .92×1.04m panel, original wave pitch and verified repeating seams. Six native service-wall instances and matching camera comparison to exact historical GLB. Standalone architecture art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-works-brine-fold-13-rolled-steel-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-rain-works-brine-fold-13-rolled-steel-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rain-works-brine-fold-13-rolled-steel-v2-2.webp",
+        "previews/ultra-rain-works-brine-fold-13-rolled-steel-v2-3.webp",
+        "previews/ultra-rain-works-brine-fold-13-rolled-steel-v2-4.webp",
+        "previews/ultra-rain-works-brine-fold-13-rolled-steel-v2-5.webp",
+        "previews/ultra-rain-works-brine-fold-13-rolled-steel-v2-6.webp",
+        "previews/ultra-rain-works-brine-fold-13-rolled-steel-v2-7.webp",
+        "previews/ultra-rain-works-brine-fold-13-rolled-steel-v2-8.webp",
+        "previews/ultra-rain-works-brine-fold-13-rolled-steel-v2-9.webp",
+        "previews/ultra-rain-works-brine-fold-13-rolled-steel-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Morning Camellia • West Market Carved Stool",
+      "desc": "Framed pear-and-walnut seat, gentle cabriole legs, real pierced camellia relief and curved wooden stretchers. Preserves the exact archive floor mount and lantern placement. New artwork, with attribution to Kirill Sannikov’s reference in the source receipt.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-camellia-stool-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-morning-camellia-stool-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-morning-camellia-stool-v2-2.webp",
+        "previews/ultra-morning-camellia-stool-v2-3.webp",
+        "previews/ultra-morning-camellia-stool-v2-4.webp",
+        "previews/ultra-morning-camellia-stool-v2-5.webp"
+      ]
+    },
     {
       "name": "Larkspur • Willow Hour pearwood grooming tray",
       "desc": "P0 Taiping Ward vanity tray: sculpted walnut and quarter-sawn pearwood, genuine recessed seat and brass rim, 40 separate comb teeth, individually planted tampico and flower pins. Three native-verified LODs preserve the exact original fit alongside same-pack archived vanity context.",
