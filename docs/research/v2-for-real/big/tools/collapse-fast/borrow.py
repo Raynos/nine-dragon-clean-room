@@ -38,7 +38,8 @@ AIM = .995      # the search aims a little under the limit, so that the answer c
 TRIES = 1500
 BESIDE = 1.5    # lines this close in height count as beside each other
 SQUAT = .4
-CUTS = (.5/9, 2.5/9, .5, 6.5/9, 8.5/9)      # where the search looks inside a block. The check at the end looks where core.py looks
+CUTS = (.5/9, 2.5/9, .5, 6.5/9, 8.5/9)      # where the search looks inside a block. The check at the end looks at all nine cuts of core.py, and so does the search in a block that is worked hard or was refused at the end
+NINE = tuple((k+.5)/9 for k in range(9))
 
 
 def figure(Q, lim, vcap):
@@ -82,13 +83,13 @@ class Run(core.Run):
             if not len(q) or len(b) > MOST: self.notes.append('too many blocks'); continue
             own = b[seed[b]]; near_ = np.unique(c.pc[own])      # the pieces with the overload, and where they meet others
             if no[own].any() or any(k[0] in near_ or k[1] in near_ for k in over): self.notes.append('whole line'); continue
-            t0 = time.time(); got = self._ask(b, q, q0)
+            t0 = time.time(); got = self._ask(b, q, q0, cu[b] >= .7)
             if self.tell: ids = c.pieces; print(f"      after round {int(self.fell.max())}: {', '.join(ids[i]['id'] for i in near_[:3])}{' ...' if len(near_) > 3 else ''}: {len(b)} blocks, {'holds' if got is not None else self.notes[-1]}, {time.time()-t0:.0f} s", file=sys.stderr, flush=True)
             if got is None: continue
             self.saved += 1; u, k = got; z = np.isin(why[q], (1, 2, 3, 4)) & (use[q] >= 1); use[q[z]] = np.maximum(u[z], .9); z = np.isin(cw[b], (1, 2, 3, 4)) & (cu[b] >= 1); cu[b[z]] = np.maximum(k[z], .9)
         return use, why, gov, cu, cw, tip, tl
 
-    def _ask(self, b, q, q0):
+    def _ask(self, b, q, q0, nine):
         """b: blocks cut free, q: joints between them that may borrow. The figures of a spread of forces that holds in every mixture of loads, or None."""
         c = self.c; nq, nb = len(q), len(b); loc = np.full(c.nb, -1); loc[b] = np.arange(nb); lim = c.lim[q].copy(); lim[:, :3] *= np.minimum(self.soften[c.ja[q]], self.soften[c.jb[q]])[:, None]; every = np.arange(c.nj); All = self._mixed(every, self.Q, q0, self.mix)*self.on[:, None]; E = All[:, q]; nm = len(E); r = np.arange(nq); rows, cols, vals = [], [], []
         for sg, body, arm in ((1, c.jb[q], c.arm_b[q]), (-1, c.ja[q], c.arm_a[q])):
@@ -102,7 +103,7 @@ class Run(core.Run):
         t = net(E); fric = lambda t: np.maximum(np.minimum(t, (t*At)@side.T/(side@At)), 0)      # each line's own push, or the mean of all beside it if that is less
         caps = lambda t: np.maximum(lim[:, 2]*A+np.minimum(lim[:, 3], 1)*fric(t)[:, g]*A, 1e-6); vcap = caps(t); squat = t[:, g] > SQUAT*lim[:, 0]; fcA = (lim[:, 0]+lim[:, 1])*A; x = lim[:, 1]/(lim[:, 0]+lim[:, 1]); h1, h2 = lim[:, 5]*.5*fcA, lim[:, 6]*.5*fcA; tw = .4*np.minimum(lim[:, 5], lim[:, 6])
         # what runs through the cuts inside the blocks: a plain sum of the joint forces, so it can be searched for together with them
-        L, S0, ins = self._cuts_of(b, q, loc, All); ns = len(ins['A']); rub = lambda t: self._rub(b, q, loc, fric(t)[:, g], lim[:, 3]); scap = (ins['v']+rub(t)[:, ins['b'], ins['a']]*ins['rough'] if ns else 0)*ins['A']; sA = (ins['fc']+ins['ft'])*ins['A']; sx = ins['ft']/(ins['fc']+ins['ft']); k1, k2 = ins['wd']*.5*sA, ins['wb']*.5*sA
+        L, S0, ins = self._cuts_of(b, q, loc, All, nine); ns = len(ins['A']); rub = lambda t: self._rub(b, q, loc, fric(t)[:, g], lim[:, 3]); scap = (ins['v']+rub(t)[:, ins['b'], ins['a']]*ins['rough'] if ns else 0)*ins['A']; sA = (ins['fc']+ins['ft'])*ins['A']; sx = ins['ft']/(ins['fc']+ins['ft']); k1, k2 = ins['wd']*.5*sA, ins['wb']*.5*sA
         wq = 1/np.stack([fcA, vcap.min(0)*2, vcap.min(0)*2, vcap.min(0)*2*tw, h2, h1], 1)**2; ws = 1/np.stack([sA, scap.min(0)*2, scap.min(0)*2, k1, k2], 1)**2 if ns else np.zeros((0, 5)); H = diags(wq.ravel())+(L.T@diags(ws.ravel())@L if ns else 0); s = 1/np.sqrt(wq.ravel()); Ds = diags(s)@D; col = 1/np.maximum(np.sqrt(np.asarray(Ds.multiply(Ds).sum(0)).ravel()), 1e-12); Ds = Ds@diags(col)
         try: K = splu(bmat([[diags(s)@H@diags(s), Ds], [Ds.T, diags(np.full(6*nb, -1e-9))]], format='csc'))
         except RuntimeError: self.notes.append('no factor'); return None
@@ -130,7 +131,8 @@ class Run(core.Run):
             if w.max() > 1 or (tz > np.maximum(SQUAT*np.bincount(g, lim[:, 0]*A, n)/At, t+1e-6)).any() or np.abs(D.T@(Zq-E).reshape(nm, -1).T).max() > 1e-4*size: continue
             inside, what = self._inner(b, q, Zq, q0, np.minimum(rub(t), rub(tz)))
             if (inside < 1).all(): self.notes.append(('found', it)); return w.max(0), inside
-            best = min(best, float(inside.max()))
+            best = min(best, float(inside.max())); late = (inside >= 1) & ~nine
+            if late.any(): return self._ask(b, q, q0, nine | late)      # refused at a cut the search did not know: once more, with that one
         self.notes.append(('none', nb, nq, round(float(best), 3))); return None
 
     def _rub(self, b, q, loc, f, mu):
@@ -141,7 +143,7 @@ class Run(core.Run):
             for m in range(len(f)): np.minimum.at(out[m], (loc[body[j]], a), (f[m]*np.minimum(mu, 1))[j])
         return np.where(np.isfinite(out), out, 0)
 
-    def _cuts_of(self, b, q, loc, All):
+    def _cuts_of(self, b, q, loc, All, nine):
         """The cuts inside blocks as sums over their joints: matrix from the joints that may borrow, and what runs there now. A cut's five: push, two shears, two moments."""
         c = self.c; at = np.full(c.nj, -1); at[q] = np.arange(len(q)); nm = len(All); rows, cols, vals = [], [], []; S0 = []; I = {k: [] for k in ('A', 'v', 'b', 'a', 'rough', 'fc', 'ft', 'wb', 'wd')}; ext = np.einsum('mc,cbk->mbk', self.mix, self.f[:, b]); ins = c.inside*np.where(np.arange(10) < 9, self.soften[:, None], 1); k = 0
         for o, i in enumerate(b):
@@ -149,7 +151,7 @@ class Run(core.Run):
             for a in range(3):
                 if not c.axes[i] >> a & 1: continue
                 bx, cx = (a+1) % 3, (a+2) % 3; ea, eb, ec = R[:, a], R[:, bx], R[:, cx]; wb, wd = 2*h[bx], 2*h[cx]; pa = arm@ea; hw = .5*(np.abs(fr[:, 1]@ea)*c.w12[J, 0]+np.abs(fr[:, 2]@ea)*c.w12[J, 1]); an = fr[:, 0]@ea
-                for z in CUTS:
+                for z in NINE if nine[o] else CUTS:
                     cut = h[a]*(2*z-1); y = np.where(hw < 1e-3, np.where(pa < cut, 1, -1), (cut-pa)/np.maximum(hw, 1e-3)); fz = np.clip((y+1)/2, 0, 1); dz = np.where((hw < 1e-3) | (y >= 1), pa, pa+hw*(y-1)/2); tz = fz*fz*(3-2*fz); r = arm+np.outer(dz-cut-pa, ea); T = np.zeros((len(J), 5, 6))
                     for m in range(3):
                         e = sg[:, None]*fr[:, m]; f_, m_ = fz[:, None]*e, fz[:, None]*np.cross(r, e); T[:, 0, m], T[:, 1, m], T[:, 2, m], T[:, 3, m], T[:, 4, m] = f_@ea, f_@eb, f_@ec, m_@eb, m_@ec; f_ = tz[:, None]*e; T[:, 3, 3+m], T[:, 4, 3+m] = f_@eb, f_@ec

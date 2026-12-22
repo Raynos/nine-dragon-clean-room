@@ -1,7 +1,9 @@
 """What falls first, and what is only pulled down with it.
 
-    python causes.py ALL_FOLDER OUT [layers=1] [parts=all] [fine=1]      ALL_FOLDER holds teststand.py and pieces.json: city/ after a build, or all/ of a join
+    python causes.py ALL_FOLDER OUT [layers=1] [parts=all] [fine=1] [pins=FILE] [mend=1] [empty=1]
+                                                                         ALL_FOLDER holds teststand.py and pieces.json: city/ after a build, or all/ of a join
 
+pins=FILE: the join's list of pins that hold like clamps; their number goes to the head of the table, the list by owner to its foot. mend=1: one switch for the load from leaning for each building (leaning.py), a trial. empty=1: also the storm over empty streets.
 WIND=0 before it: no wind; what fails then is certain, whatever the wind should be.
 The same command after each join, with the same OUT and the same settings, also says what became of every cause since the run before: gone, better, worse or new.
 Beside each cause stands the hardest whole line through the piece (lines.py): over 100% the overload is real, under it only a peak that grows as blocks shrink.
@@ -12,12 +14,12 @@ or something that went later with no earlier damage in anything it touches. Neig
 along the joints or under the rubble that hit it. That is a guess about who is to blame, so it is tested:
 layers=2 runs the city again with every first cause made unbreakable. What still falls then was hidden behind the first ones or wrongly blamed, and makes the next list. And so on.
 Writes OUT/first-causes.txt (the table), OUT/layerN.json (one entry a spot) and OUT/layerN.npz (block by block). The run before is kept as OUT/before.json."""
-import collections, contextlib, io, json, os, re, shutil, sys, time
+import collections, contextlib, io, json, os, re, resource, shutil, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.dont_write_bytecode = True; sys.path.insert(0, HERE)
 import numpy as np, fastcore, leaning, lines
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import connected_components, dijkstra
-core = fastcore.use(); WHY = core.WHY; BASE = lines.watch(core, leaning.watch(core, core.Run, 'mend=1' in sys.argv)); LEAN = []
+core = fastcore.use(); WHY = core.WHY; BASE = lines.watch(core, leaning.watch(core, core.Run, 'mend=1' in sys.argv)); LEAN = []; ARGS = list(sys.argv)
 
 
 class Watch(BASE):
@@ -27,15 +29,20 @@ class Watch(BASE):
     def go(self):
         c = self.c; self.when = np.full(c.nj, -1); self.how = np.zeros(c.nj, 'u1'); self.rubble = []; self.tips = np.full(c.nb, -1); q = Watch.cure; self.cj = self.cb = None
         if q: ids = [p['id'] for p in c.pieces]; self.cb = np.array([(ids[c.pc[b]], *c.pos[b].round(1)) in q['b'] for b in range(c.nb)]); self.cj = np.array([jkey(c, ids, j) in q['j'] for j in range(c.nj)])
-        r = super().go(); Watch.last_run = self; return r
+        print(f"   {time.strftime('%H:%M')} read and drawn, the first round starts; most memory so far {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/2**30:.1f} GB", file=sys.stderr, flush=True); r = super().go(); Watch.last_run = self; return r
 
     def _give(self, rnd, use, why, gov, cu, cw, ti, tl, over, note):
         if self.cb is not None: use = np.where(self.cj, 0, use); cu = np.where(self.cb, 0, cu); over = over & ~self.cb; ti = ti & ~np.isin(self.st, np.unique(self.st[self.cb & self.alive & ti]))
         had, tip = self.broke.copy(), self.tipped.copy(); out = super()._give(rnd, use, why, gov, cu, cw, ti, tl, over, note); new = self.broke & ~had; self.when[new] = rnd; self.how[new] = why[new]; self.tips[self.tipped & ~tip] = rnd; return out
 
+    def _mix(self):
+        """With empty=1 also the storm over empty streets: the crowd's weight then holds no windward foot down. core.py has the wind only with a full crowd."""
+        super()._mix()
+        if 'empty=1' in ARGS and self.crowd and self.nwind: w = self.mix[1:self.nwind+1].copy(); w[:, 3] = -1; self.mix = core.F(np.concatenate([self.mix[:self.nwind+1], w, self.mix[self.nwind+1:]])); self.nwind += len(w)
+
     def _note(self, rnd, *a, **k):
         out = super()._note(rnd, *a, **k)
-        if rnd % 10 == 0: print(f"   {time.strftime('%H:%M')} round {rnd}: {int(((self.fell >= 0) & ~self.c.held).sum())} blocks down so far, load from leaning {'DROPPED' if self.leans and self.leans[-1]['wild'] else 'counted'} in this round", file=sys.stderr, flush=True)
+        if rnd % 10 == 0: print(f"   {time.strftime('%H:%M')} round {rnd}: {int(((self.fell >= 0) & ~self.c.held).sum())} blocks down so far, load from leaning {'DROPPED' if self.leans and self.leans[-1]['wild'] else 'counted'} in this round, most memory so far {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/2**30:.1f} GB", file=sys.stderr, flush=True)
         return out
 
     def land(self, new):
@@ -105,6 +112,16 @@ LANES = []      # the last commit of each lane in the drawing, if versions.json 
 BRIDGES = r'(line|rail|arch|high|spur|cross|low)\b'      # what city/bridges.py draws. The stairs have a maker of their own too
 
 
+def clamps(f, name):
+    """Pins that hold like clamps, from the join's list for this drawing (pins=FILE): each makes the city stand better than it should, so they belong at the head."""
+    t = open(f).read() if f and os.path.exists(f) else ''; m = re.search(r'^pins that hold like clamps: (\d+), (.*?); \{(.*?)\}', t, re.M)
+    if not m or f'city {name} ' not in t: return [f'  PINS THAT HOLD LIKE CLAMPS: not counted for drawing {name}, so the number may be too kind']
+    if m[1] == '0': return ['  Pins that hold like clamps: 0']
+    out = [f"  TOO KIND AT {m[1]} CLAMPS ({m[2]}): {m[3]}. By the owner of the drawing; [name] is who else has a part in it. All of them, from {os.path.basename(f)} of the join:"]
+    for o, body in re.findall(r'^(\w+): \d+\n((?:   .*\n?)+)', t[m.end():], re.M): out += [f'     {o}:']+['     '+x for x in body.rstrip().split('\n')]
+    return out
+
+
 def owners(PC):
     """Piece as the tester names it -> (who draws it, building)."""
     by = {q['id']: q for q in PC}
@@ -152,15 +169,16 @@ def main():
     opt = dict(a.split('=', 1) for a in sys.argv[3:]); where, out = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]); os.makedirs(out, exist_ok=True); os.environ.setdefault('COLLAPSE', os.path.dirname(HERE)+'/collapse'); os.chdir(where); sys.path.insert(0, where); sys.argv = ['teststand.py']; import teststand as T
     if opt.get('fine') == '1': os.environ['FINE'] = '1'
     if os.path.exists(where+'/../versions.json'): v = json.load(open(where+'/../versions.json')).get('lanes') or {}; LANES[:] = [f'  {k}: {x}' for k, x in (v.items() if isinstance(v, dict) else enumerate(v))]
-    of = owners(T.PC); old = None; how = dict(fine=os.environ.get('FINE', '0'), wind=os.environ.get('WIND', '1'), load=os.environ.get('LOAD', '1'), parts=opt.get('parts', 'all'), front=os.environ.get('FRONT', '1'), mend=opt.get('mend', '0'))
+    CLAMPS = clamps(opt.get('pins'), json.load(open(where+'/../versions.json')).get('id')) if os.path.exists(where+'/../versions.json') else []
+    of = owners(T.PC); old = None; how = dict(fine=os.environ.get('FINE', '0'), wind=os.environ.get('WIND', '1'), load=os.environ.get('LOAD', '1'), parts=opt.get('parts', 'all'), front=os.environ.get('FRONT', '1'), mend=opt.get('mend', '0'), empty=opt.get('empty', '0'))
     if os.path.exists(out+'/layer1.json'): shutil.copy(out+'/layer1.json', out+'/before.json'); old = json.load(open(out+'/before.json'))
     if old and old.get('how') != how: print(f"the run before had other settings ({old.get('how')}), so nothing is compared with it: use one OUT for each"); old = None
     sel = T.PC if opt.get('parts', 'all') == 'all' else T.pick(opt['parts']); held = dict(b=set(), j=set())
     for n in range(1, int(opt.get('layers', 1))+1):
         t = time.time(); Watch.cure = held if n > 1 else None; text = io.StringIO()
         with contextlib.redirect_stdout(text): res = T.run('all', sel=sel, name='all')
-        r = Watch.last_run; c = r.c; took = time.time()-t; q = study(r); L = table(r, q); LEAN[:] = ['  '+x for x in leaning.say(r, [p['id'] for p in c.pieces])]; print(*LEAN, sep='\n'); gone = since(L, old['spots'], set(res['fallen']), {p['id'] for p in c.pieces}) if n == 1 and old else None
-        head = f"{time.strftime('%Y-%m-%d %H:%M')}: {res['fell']} of {res['of']} blocks fall in {res['rounds']} rounds, from {len(L)} causes. {'Small blocks' if os.environ.get('FINE') == '1' else 'Blocks as drawn'}, load x{os.environ.get('LOAD', '1')}, wind x{os.environ.get('WIND', '1')}, parts: {opt.get('parts', 'all')}. Drawing {json.load(open(where+'/../versions.json')).get('id') if os.path.exists(where+'/../versions.json') else 'not named'}"+('' if n == 1 else f'. All causes of the {n-1} runs before made unbreakable'); seams = write(f"{out}/{'first-causes' if n == 1 else f'layer{n}'}.txt", head, L, gone, of); json.dump(dict(how=how, fell=res['fell'], of=res['of'], rounds=res['rounds'], finished=not r.stopped, spots=L, fallen=res['fallen'], errors=[*c.err], onair=res.get('onair')), open(f'{out}/layer{n}.json', 'w'), default=str)
+        r = Watch.last_run; c = r.c; took = time.time()-t; q = study(r); L = table(r, q); LEAN[:] = CLAMPS[:1]+['  '+x for x in leaning.say(r, [p['id'] for p in c.pieces])]; print(*LEAN, sep='\n'); gone = since(L, old['spots'], set(res['fallen']), {p['id'] for p in c.pieces}) if n == 1 and old else None
+        head = f"{time.strftime('%Y-%m-%d %H:%M')}: {res['fell']} of {res['of']} blocks fall in {res['rounds']} rounds, from {len(L)} causes. {'Small blocks' if os.environ.get('FINE') == '1' else 'Blocks as drawn'}, load x{os.environ.get('LOAD', '1')}, wind x{os.environ.get('WIND', '1')}, parts: {opt.get('parts', 'all')}{', storm over empty streets too' if opt.get('empty') == '1' else ''}{', one leaning switch for each building (a trial)' if opt.get('mend') == '1' else ''}. Drawing {json.load(open(where+'/../versions.json')).get('id') if os.path.exists(where+'/../versions.json') else 'not named'}"+('' if n == 1 else f'. All causes of the {n-1} runs before made unbreakable'); seams = write(f"{out}/{'first-causes' if n == 1 else f'layer{n}'}.txt", head, L, gone, of); open(f"{out}/{'first-causes' if n == 1 else f'layer{n}'}.txt", 'a').write('\n'+'\n'.join(CLAMPS)+'\n'); json.dump(dict(how=how, fell=res['fell'], of=res['of'], rounds=res['rounds'], finished=not r.stopped, spots=L, fallen=res['fallen'], errors=[*c.err], onair=res.get('onair')), open(f'{out}/layer{n}.json', 'w'), default=str)
         np.savez_compressed(f'{out}/layer{n}.npz', fell=r.fell, why=r.why.astype(str), pos=c.pos, piece=np.array([p['id'] for p in c.pieces])[c.pc], **q); print(text.getvalue()[:3000])
         print(f"== layer {n}: {res['fell']} of {res['of']} blocks fall in {res['rounds']} rounds, {'finished' if not r.stopped else 'NOT FINISHED'}, from {len(L)} spots, {seams[0]} of them seams, {seams[1]} between two owners"+(f"; {len(gone)} gone since the run before" if gone is not None else '')+f"; {took:.0f} s and {time.time()-t-took:.0f} s to sort", flush=True)
         for s in L[:40]: print(f"{s['blocks']:6} blocks {s['pieces']:5} pieces  round {s['round']:3} {s['group']:18} {s['load']:7.2f}  {s['why'][:90]}  at {s['at']}  others {s['others'][:3]}")
