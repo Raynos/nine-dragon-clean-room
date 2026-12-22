@@ -115,7 +115,8 @@ async function boot(): Promise<void> {
     for (let n = clock.advance(veiled ? 0 : g.fight.pace(dt * g.hero.pace)); n > 0; n--) tick();
     const now = game!, p = playing, f = now.fight.fighter;
     const evening = mission.dusk?.[run.beat.id]; if (evening !== undefined) { const to = evening; dusk = run.phase !== 'on' && Math.abs(to - dusk) > 0.25 || dusk - to > 0.2 ? to : dusk + Math.max(0, Math.min(dt * (dusk < to ? 0.03 : 0.004), to + 0.1 - dusk)); now.light.dusk(dusk); }
-    renderInfo(); now.draw(dt, clock.between, p); one.update(dt, { eye: now.camera.position, look: now.cam.look });
+    // (from one film to the next its last picture stands until the next one is there: no flash of the game's own lens in between)
+    renderInfo(); if (run.phase !== 'opens' || !now.filmed) now.draw(dt, clock.between, p); one.update(dt, { eye: now.camera.position, look: now.cam.look });
     // (whose lens it was: a beat may bring one and use it only at its end, as the wreck does)
     const film = run.phase === 'on' ? now.filmed ?? !!p?.lens : run.phase !== 'over';
     // (a beat may be played behind the black, with a line on it. And it stays black until the beat after it is ready)
