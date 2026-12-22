@@ -100,7 +100,7 @@ function lower(h: House, hung: Hung[]): void {
   const live = dice(h.seed + 63);
   for (const b of h.bays) {
     if (b.kind !== 'home' && b.kind !== 'blank') continue; const mid = (b.x0 + b.x1) / 2, wide = b.x1 - b.x0, foot = Math.min(b.low + .4, b.base), put = (part: PartName, x: number, y: number, z: number, o: Partial<Ask> = {}): void => { hung.push({ part, at: from(h, x, y, z), turn: h.turn, ask: { seed: b.seed + Math.round(x * 10), ...o } }); };
-    if (b.kind === 'home' && live() < .4) put('cage', mid, b.base + 1.1, 0, { wide: 1.5, high: 1.3, out });
+    /* (none over steps: whoever climbs them would have his head in it) */ if (b.kind === 'home' && live() < .4 && b.base - b.low < .75) put('cage', mid, b.base + 1.1, 0, { wide: 1.5, high: 1.3, out });
     if (live() < .68 && wide > 1.2) put('pipes', b.x1 - .2, b.base + .05, 0, { high: h.ground - b.base - .3, out });
     // (it stands clear of the doors to its left and right)
     const free = !h.front.tidy && !h.bays.some((c) => c.door && Math.min(Math.abs(c.x0 - b.x1), Math.abs(c.x1 - b.x0)) < .05), x = b.x0 + wide * (live() < .5 ? .2 : .72); if (free && wide > 1.8 && out > .58 && live() < .8) { if (live() < .28) hung.push({ part: 'shrine', at: from(h, x, foot + .06, .02), turn: h.turn, ask: { seed: b.seed } }); else put(pick(live, ['pot', 'pot', 'crates', 'basket', 'gas']), x, foot, .3); }
