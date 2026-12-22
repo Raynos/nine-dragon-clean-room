@@ -15,6 +15,7 @@ import { limps } from './limp';
 import { Smash, type Sold } from './smash';
 import { Wreck, type Again } from './wreck';
 import { FoeBody } from '../yard/bodies';
+import { partsOf } from '../yard/parts';
 import { HALL } from './wreck-hall';
 
 /** The bodies of the four and the sergeant, and what flies. A body takes a fifth of a second to make, which nobody is to feel when a
@@ -24,7 +25,9 @@ const made = new WeakMap<Game, Promise<Made>>();
 export function readies(game: Game): Promise<Made> {
   const had = made.get(game); if (had) return had;
   const one = async (kind: string, role: (typeof CREW)[number]): Promise<FoeBody> => {
-    await new Promise((r) => setTimeout(r)); const b = new FoeBody({ kind: { id: kind }, id: 0 } as Foe, 'npc', role); b.body.group.position.y = -60;
+    const parts = await partsOf(role);
+    // (one a picture, never two in the same one)
+    await new Promise<unknown>((r) => { if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => setTimeout(r)); else setTimeout(r); }); const b = new FoeBody({ kind: { id: kind }, id: 0 } as Foe, 'npc', role, parts); b.body.group.position.y = -60;
     // (the thin cold edge of the light: it changes the shaders, so here and never in the fight)
     (game.light as { edge?: { on(o: object): void } }).edge?.on(b.body.group); game.scene.add(b.body.group); return b;
   };

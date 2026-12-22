@@ -7,6 +7,7 @@ import { Worn } from '../faces/worn';
 import { bucketIn, worn } from '../foes/clips/crew';
 import type { GangRole } from '../hero/gang';
 import { create, type Hero } from '../hero/hero';
+import type { Parts } from '../yard/parts';
 import type { HeroState } from '../hero/state';
 
 export interface Stands { x: number; z: number; y?: number; /** (sin, cos) */ facing: number }
@@ -29,8 +30,8 @@ export class Standing implements Extra {
   looks: (() => Vec | null) | null = null;
   /** has the word just now: his hands go with it */
   speaks: (() => boolean) | null = null;
-  constructor(private readonly scene: THREE.Object3D, role: GangRole, at: Stands, o: { /** the bucket for everybody's knives */ bucket?: boolean; /** keeps what his role holds */ holds?: boolean } = {}) {
-    this.body = create(role.params, role.seed, 'npc', { outfit: { ...role.outfit, held: o.holds ? role.outfit.held : null } }); worn(role, this.body);
+  constructor(private readonly scene: THREE.Object3D, role: GangRole, at: Stands, o: { /** the bucket for everybody's knives */ bucket?: boolean; /** keeps what his role holds */ holds?: boolean; /** his head and face, made beforehand (yard/parts.ts) */ parts?: Parts } = {}) {
+    this.body = create(role.params, role.seed, 'npc', { outfit: { ...role.outfit, held: o.holds ? role.outfit.held : null }, ...o.parts }); worn(role, this.body);
     this.pos = { x: at.x, y: at.y ?? 0, z: at.z }; this.facing = this.turns = at.facing; this.level = o.bucket ? bucketIn(this.body).userData.level as () => void : null;
     this.st = { pos: { ...this.pos }, facing: at.facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: false }; scene.add(this.body.group);
   }

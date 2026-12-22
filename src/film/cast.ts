@@ -6,6 +6,7 @@ import { ZHEN } from '../duel/body';
 import { Worn } from '../faces/worn';
 import { CREW, HO, lidOn, ringOn } from '../foes/clips/crew';
 import { COURIER_OUTFIT } from '../hero/garments';
+import { partsOf } from '../yard/parts';
 import type { GangRole } from '../hero/gang';
 import { create, type Hero } from '../hero/hero';
 import type { BlowName } from '../hero/anim/blows';
@@ -70,7 +71,7 @@ export class RealPerson {
     if (kind === 'zhen') tassel(body);
   }
   static async make(kind: Kind): Promise<RealPerson> {
-    const { role, head } = WHO[kind], body = create(role.params, role.seed, 'hero', { outfit: role.outfit });
+    const { role, head } = WHO[kind], body = create(role.params, role.seed, 'hero', { outfit: role.outfit, ...await partsOf(role, 'hero', !!head) });
     return new RealPerson(kind, body, head ? await Worn.on(body, head, { close: true }) : null);
   }
   /** where every bone is and how it is turned, in the body's own space, from one bone on */

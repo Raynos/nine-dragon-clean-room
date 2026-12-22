@@ -15,6 +15,7 @@ import { says } from './cabin';
 import { marketCrowd, type Market } from './crowds';
 import { FONG } from './folk';
 import { Standing, headed, shot } from './standing';
+import { partsOf, type Parts } from '../yard/parts';
 
 export const END = {
   /** the forty stand for so long before the light goes; from then to the bulb; and how long one looks at her before she speaks (s) */ stands: 1, bulb: NOTHING + 0.5, looks: 1.4,
@@ -49,9 +50,9 @@ export class Turns {
 class End implements Extra {
   readonly turns = new Turns(); readonly fong: Standing; /** she has her own head on */ readonly faced: Promise<void>; private readonly hose: { at: Vec; facing: number }; private shut = false; private rang = false;
   private there = false; private readonly from: Vec; private readonly turned: number; private readonly way: { x: number; z: number };
-  private constructor(private readonly game: Game, private readonly market: Market) {
+  private constructor(private readonly game: Game, private readonly market: Market, parts?: Parts) {
     const { scene, marks } = game, lamp = marks.lamp.at, him = marks.pillar.at, foot = marks.stair, to = flat(lamp, him);
-    this.fong = new Standing(scene, FONG, { ...lamp, facing: Math.atan2(to.x, to.z) });
+    this.fong = new Standing(scene, FONG, { ...lamp, facing: Math.atan2(to.x, to.z) }, { parts });
     this.faced = headed(this.fong.body, 'mrs-fong').then(() => { this.there = true; }); this.fong.looks = () => game.hero.pos; this.fong.speaks = () => says('m1/wreck', game.line) === 'fong'; this.fong.hide(true);
     // (the hose lies behind her, on the side of the stair, clear of all four pictures)
     const s = flat(lamp, foot.at); this.hose = { at: { x: lamp.x - to.x * 2.6 + s.x * 0.9, y: lamp.y, z: lamp.z - to.z * 2.6 + s.z * 0.9 }, facing: Math.atan2(to.x, to.z) };
@@ -63,7 +64,7 @@ class End implements Extra {
   /** the one that is ready. Null: it is not */
   static now(game: Game): End | null { const e = ends.get(game); return e?.there ? e : null; }
   static async of(game: Game, fresh: boolean): Promise<End> {
-    const market = await marketOf(game); limps(game.him); let e = ends.get(game); if (!e) ends.set(game, (e = new End(game, market)));
+    const market = await marketOf(game); limps(game.him); const parts = ends.has(game) ? undefined : await partsOf(FONG, 'npc', true); let e = ends.get(game); if (!e) ends.set(game, (e = new End(game, market, parts)));
     // (begun here, he has not seen them come down)
     await e.faced; if (fresh) { game.put('pillar'); if (!market.forty.there) market.forty.stands(stairPlaces()); } return e;
   }

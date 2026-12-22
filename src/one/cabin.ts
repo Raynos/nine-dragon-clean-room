@@ -11,6 +11,7 @@ import { passengers } from './crowds';
 import { CABLE_CAR } from '../move/cars';
 import { TALKS } from '../talk/book';
 import { isLine } from '../talk/data';
+import { partsOf, type Parts } from '../yard/parts';
 import { Standing, headed, shot } from './standing';
 
 export const PLACES = {
@@ -23,15 +24,25 @@ export const PLACES = {
 /** who has the line that is on the screen */
 export const says = (talk: string, line: string | null): string | null => { const s = line === null ? null : TALKS[talk].steps.find((q) => isLine(q) && q.id === line); return s && isLine(s) ? s.who : null; };
 
+/** the two guards at the doors */
+const DOORS = [CREW[0], CREW[3]];
+
 export class Cabin implements Extra {
   readonly ho: Standing; readonly all: Standing[]; /** Ho has his own head on */ private readonly faced: Promise<void>; private open = false;
-  private constructor(private readonly game: Game, private readonly people: Awaited<ReturnType<typeof passengers>>) {
+  private constructor(private readonly game: Game, private readonly people: Awaited<ReturnType<typeof passengers>>, parts: readonly (Parts | undefined)[]) {
     const { scene } = game, him = () => game.hero.pos, [ho] = PLACES.ho, [boss] = PLACES.sergeant;
-    this.ho = new Standing(scene, HO, ho, { bucket: true }); this.all = [this.ho, new Standing(scene, SERGEANT, boss), ...PLACES.doors.map((d, i) => new Standing(scene, CREW[[0, 3][i]], d, { holds: true }))]; for (const s of this.all) s.looks = him;
+    this.ho = new Standing(scene, HO, ho, { bucket: true, parts: parts[0] }); this.all = [this.ho, new Standing(scene, SERGEANT, boss, { parts: parts[1] }), ...PLACES.doors.map((d, i) => new Standing(scene, DOORS[i], d, { holds: true, parts: parts[2 + i] }))]; for (const s of this.all) s.looks = him;
     for (const [s, who] of [[this.ho, 'ho'], [this.all[1], 'sergeant']] as const) s.speaks = () => says('m1/bucket', game.line) === who;
     this.faced = headed(this.ho.body, 'ho'); game.extras.add(this);
   }
-  static async of(game: Game): Promise<Cabin> { let c = cabins.get(game); if (!c) cabins.set(game, (c = new Cabin(game, await passengers(game)))); await c.faced; return c; }
+  static async of(game: Game): Promise<Cabin> {
+    let c = cabins.get(game);
+    if (!c) {
+      const [people, ...parts] = await Promise.all([passengers(game), partsOf(HO, 'npc', true), ...[SERGEANT, ...DOORS].map((r) => partsOf(r))]);
+      c = cabins.get(game); if (!c) cabins.set(game, (c = new Cabin(game, people, parts)));
+    }
+    await c.faced; return c;
+  }
   /** the talk is over: everybody makes room. `now`: they have already */
   room(now = false): void {
     if (this.open && !now) return; this.open = true; this.people.back(now); const { ho, sergeant } = PLACES;
