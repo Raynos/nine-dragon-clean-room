@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T05:35:00.065360+00:00",
+  "updated": "2026-12-22T05:38:50.418712+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -2510,10 +2510,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-osmanthus-joinery",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-coffin-row-ninth-course-timber-shelves-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-osmanthus-joinery"
+      ]
     },
     {
       "id": "coffin-row.wooden-shutter-panel",
@@ -16739,10 +16742,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/social-tea-room",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-crane-mahjong-set-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/social-tea-room"
+      ]
     },
     {
       "id": "social-tea-room.tea-service",
@@ -20152,10 +20158,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/throats-foot-transit",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-throats-foot-night-heron-bin-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/throats-foot-transit"
+      ]
     },
     {
       "id": "throats-foot-transit.caged-corridor-lamp",
@@ -25557,10 +25566,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crane-court-lobby",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ternline-double-rib-court-handrail-v2",
       "preview": "previews/ultra-crane-court-double-rib-court-handrail.webp",
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crane-court-lobby"
+      ]
     },
     {
       "id": "ultra-crane-court-lobby.five-petals-indicator",
@@ -27452,10 +27464,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-window-garden-nine",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-west-market-ember-vine-pennyvine-v2",
       "preview": "previews/ultra-window-garden-nine-alley-wall-pennyvine.webp",
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-window-garden-nine"
+      ]
     },
     {
       "id": "ultra-window-garden-nine.moon-mouth-moth-orchid",
@@ -27510,10 +27525,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-hour",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-taiping-willow-hour-mantel-clock-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-hour"
+      ]
     },
     {
       "id": "ultra-willow-hour.foldover-rattan-hamper",
@@ -27607,10 +27625,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-steps-entry",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ashwater-basalt-step-scraper-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-steps-entry"
+      ]
     },
     {
       "id": "ultra-heron-steps-entry.lotusray-cedar-transom",
@@ -29522,6 +29543,129 @@
     }
   ],
   "packs": [
+    {
+      "name": "Ember Vine • alley wall pennyvine",
+      "desc": "West Market’s hanging pennyvine rebuilt with modeled cream-banded pottery, genuine bronze eye openings, seated soil and textured cupped leaves. Three standalone GLBs retain frontal bounds and remove the original wall penetration. The seedling stand is original context, not supplied art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-west-market-ember-vine-pennyvine-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-west-market-ember-vine-pennyvine-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-west-market-ember-vine-pennyvine-v2-2.webp",
+        "previews/ultra-west-market-ember-vine-pennyvine-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Throat’s Foot • Night Heron 07 ribbed station bin",
+      "desc": "Original-scale Throat’s Foot passage bin remastered: 18 individually modeled jade ribs, rolled bronze, a real deep porcelain liner and fitted raised heron badge. Three native reimported LODs with 149 open floor rays and 18 verified clear staged vertical lift positions per tier. Same-camera actual donor comparison. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-throats-foot-night-heron-bin-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-throats-foot-night-heron-bin-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-throats-foot-night-heron-bin-v2-2.webp",
+        "previews/ultra-throats-foot-night-heron-bin-v2-3.webp",
+        "previews/ultra-throats-foot-night-heron-bin-v2-4.webp",
+        "previews/ultra-throats-foot-night-heron-bin-v2-5.webp",
+        "previews/ultra-throats-foot-night-heron-bin-v2-6.webp",
+        "previews/ultra-throats-foot-night-heron-bin-v2-7.webp",
+        "previews/ultra-throats-foot-night-heron-bin-v2-8.webp",
+        "previews/ultra-throats-foot-night-heron-bin-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Ternline — Double Rib Court Handrail",
+      "desc": "Dark aged enamel continuous grip, four tapered cast ribs and two flush bronze wall plates. Three runtime detail tiers, editable original source. Exact V1 wall and outer envelope, 72 clear-span rays plus physical wall stand-off and original grip crown checked in Blender; five actual browser images with authentic V1 comparison. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ternline-double-rib-court-handrail-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-ternline-double-rib-court-handrail-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-ternline-double-rib-court-handrail-v2-2.webp",
+        "previews/ultra-ternline-double-rib-court-handrail-v2-3.webp",
+        "previews/ultra-ternline-double-rib-court-handrail-v2-4.webp",
+        "previews/ultra-ternline-double-rib-court-handrail-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Taiping Ward • Willow Nº 42 mantel clock",
+      "desc": "An exact-fit static home clock. Stepped walnut case with pearwood return, brushed brass, aged green enamel, a hand-lettered Roman dial, three separately modelled leaf hands and a removable convex lens. Three true LODs; standalone, not integrated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-taiping-willow-hour-mantel-clock-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-taiping-willow-hour-mantel-clock-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-taiping-willow-hour-mantel-clock-v2-2.webp",
+        "previews/ultra-taiping-willow-hour-mantel-clock-v2-3.webp",
+        "previews/ultra-taiping-willow-hour-mantel-clock-v2-4.webp",
+        "previews/ultra-taiping-willow-hour-mantel-clock-v2-5.webp",
+        "previews/ultra-taiping-willow-hour-mantel-clock-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Jade Crane • Taiping Social Tiles",
+      "desc": "The original Taiping social-room set remade as 136 physically distinct jade-backed resin pieces, hand-inked ivory crowns, decorative dice and the original detached open storage tray. Three static tiers preserve every seating location.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-crane-mahjong-set-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-jade-crane-mahjong-set-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-jade-crane-mahjong-set-v2-2.webp",
+        "previews/ultra-jade-crane-mahjong-set-v2-3.webp",
+        "previews/ultra-jade-crane-mahjong-set-v2-4.webp",
+        "previews/ultra-jade-crane-mahjong-set-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Ninth Course Timber Shelves • Coffin Row shop rack",
+      "desc": "The joinery shop’s four-course freestanding stock rack: individually sawn timber ends, distinct oak, red cedar and ash finishes, properly spaced stacks, turned billets and a complete braced frame. Three verified tiers preserve original placement and shelf heights.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-coffin-row-ninth-course-timber-shelves-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-coffin-row-ninth-course-timber-shelves-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-coffin-row-ninth-course-timber-shelves-v2-2.webp",
+        "previews/ultra-coffin-row-ninth-course-timber-shelves-v2-3.webp",
+        "previews/ultra-coffin-row-ninth-course-timber-shelves-v2-4.webp",
+        "previews/ultra-coffin-row-ninth-course-timber-shelves-v2-5.webp",
+        "previews/ultra-coffin-row-ninth-course-timber-shelves-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Ashwater — Basalt Step Scraper",
+      "desc": "Basalt stone, seated arched iron foot scraper and raised bronze heron medallions. Actual underslung tread aperture and fitted bed ribs, original envelope and mounting datum. 56 aperture rays, 14 controls and 24 seat samples per tier. Three native runtime LODs, editable source, five live browser photos with unchanged original/new comparison. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ashwater-basalt-step-scraper-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-ashwater-basalt-step-scraper-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-ashwater-basalt-step-scraper-v2-2.webp",
+        "previews/ultra-ashwater-basalt-step-scraper-v2-3.webp",
+        "previews/ultra-ashwater-basalt-step-scraper-v2-4.webp",
+        "previews/ultra-ashwater-basalt-step-scraper-v2-5.webp"
+      ]
+    },
     {
       "name": "Blue Ash • double-swing shopfront",
       "desc": "Old Street’s indigo shopfront rebuilt with pressed steel, rubbed brass pulls and independent pinned leaves. Three GLBs sit on the original mount. Authored 88° outward animation delivers a verified open doorway; the exact adjacent ochre lattice is proof context only.",
