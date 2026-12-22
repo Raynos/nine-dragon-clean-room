@@ -6,7 +6,7 @@ Each home falls into one of four, by what lies within 1.3 m of its house's walls
   cut off      there is a walkable floor at the wall, but it isn't joined to the start: a gap, not a missing stair
   nothing      no walkable floor beside any storey, at most a ledge, a roof or bare rock
 For the lock only HOUSES count: a house is a stack of blocks, shops at its foot included, with at least one home in it, and it's reached as soon as one storey touches ground joined to the start. The stairs inside are drawn later, with its District. The big towers (TOWERS) are houses with streets of their own: for those it says how many of their street storeys he reaches.
-A lift counts only where its shaft and its emergency stair are drawn. CORE names the towers that nobody could live in without one, and the pieces of their core: until such pieces are in the city, all homes in them count as not reached. For every other house the homes more than CLIMB metres above the highest floor he reaches in it are listed as "need a lift", beside the lock's number and not in it.
+A lift counts only where its shaft and its emergency stair are drawn. CORE names the towers that nobody could live in without one, and the pieces of their core: until such pieces are in the city, all homes in them count as not reached. In every other house the homes more than CLIMB metres above the highest ground he reaches at its walls don't count either; they are listed as "need a lift".
 So "cut off" asks for links between grounds (grounds.py), "inside" for stairs in houses, "nothing" for a street or a landing. A house that stands on another one's roof counts for itself.
 Below and above are split at height 0, by the home's own floor. Writes homeways.json. "try" makes one house of each kind."""
 import collections, json, math, re, struct, sys
@@ -48,9 +48,18 @@ def judge(q,first,Y,K,home,real=None):
 TOWERS=re.compile(r'^(gauge|lantern|well|drum|u\.new)\b'); STREETS=re.compile(r'^(gauge|lantern|well|drum)\.(\d+)\..*street$|^(u\.new)\.(\d+).*(street|gallery|floor|deck)$')
 DECK=re.compile(r'(deck|road|street|bridge|way|platform|walk|^prow\.\d+\.floor|^zero|^square|^u\.mover|^d\.tie|^d\.lid|^d\.duck)'); APART={'foundation','truss','bridge','flight','raker','arch','archrib'}
 CORE={'u.new':re.compile(r'^u\.new\.(core|lift|shaft)')}; CLIMB=24.
-def lifted(l):
-    """homes of one house that lie too high above its highest reached floor to be climbed to. l: (homes, height, how) for each storey"""
-    y=[f for _,f,k in l if k=='own floor']; return sum(v for v,f,_ in l if f>max(y)+CLIMB) if y else 0
+def climbed(l,top):
+    """homes of one house that he can climb to from ground at the height `top` at its walls. l: (homes, height of its floor) for each storey; top None: he reaches none of it"""
+    return sum(v for v,f in l if f<=top+CLIMB) if top is not None else 0
+def tops(l,f):
+    """{ground: the highest place on it at the walls of this house's blocks}"""
+    o={}
+    for q in l:
+        for h,k in zip(*beside(q,*f)): o[int(k)]=max(o.get(int(k),-1e9),float(h))
+    return o
+def storeys(q):
+    """(homes, height of the floor) of each storey of a block"""
+    n=count(q); y,H=q['c'][1],q['size'][1]; return [(v,y-H/2+i*H/len(n)) for i,v in enumerate(n)]
 def houses(P,S):
     """which blocks are one house: all that stand on or are cast to each other, through any wall, beam or floor between them; blocks that lie straight on one another as well.
     Not over a road, a street's deck, a bridge, a strut or a common foot: there two houses meet. Returns lists of indices into S"""
@@ -79,7 +88,7 @@ if __name__=='__main__':
     if 'try' in sys.argv[1:]:
         s=lambda x0,x1,y,k:([(x,y,z) for x in np.arange(x0,x1,.5) for z in np.arange(0,4,.5)],k); S=[s(0,40,0.,0),s(50,90,0.,1)]; X=np.array([p for l,_ in S for p in l]); K=np.array([k for l,k in S for _ in l]); f=field(X,K)
         house=lambda x,floors,z=-5.4:dict(id='d.hum0',kind='shell',size=[10.,2.95*floors,10.],c=[x,2.95*floors/2,z],yaw=0.); got=[[j[2] for j in judge(q,*f,0)] for q in (house(20,1),house(20,3),house(70,2),house(150,1))]; box=lambda i,y,on,kind='shell',x=0.,h=2.95:dict(id=i,kind=kind,c=[x,y+h/2,0.],size=[10.,h,10.],on=on); TT=[box('d.a.raft',-1,[],'foundation'),box('d.a.0',0,['d.a.raft']),box('d.a.floor',3.6,['d.a.0'],'slab',h=.4),box('d.a.1',4,['d.a.floor']),box('d.a.2',6.95,[]),box('d.b.deck',11,['d.a.2'],'slab',h=1.),box('d.b.0',12,['d.b.deck']),box('d.c.0',0,['d.a.raft'],x=30.),box('d.c.wing',0,['d.a.raft'],x=41.)|dict(fix=['d.c.0'])]; st=sorted(map(len,houses(TT,[q for q in TT if q['kind']=='shell']))); print('stacks:',st); n=[round(sum(count(q)),2) for q in (house(0,3),dict(house(0,2),size=[6.,5.9,6.]),dict(house(0,1),id='d.hum0.shop1'))]
-        tall=[(1,3.*i,'own floor' if i<2 else 'inside') for i in range(20)]; ok=lifted(tall)==10 and lifted(tall[:5])==0 and lifted([(1,0.,'inside')])==0 and CORE['u.new'].match('u.new.core.w3') is not None and CORE['u.new'].match('u.new.24.wall') is None and st==[1,2,3] and got==[['own floor'],['own floor','inside','inside'],['cut off','cut off'],['nothing']] and n==[6.67,1,0] and round(sum(count(dict(house(0,8),id='u.villa1'))),6)==1 and len(count(dict(house(0,8),id='u.v12')))==8; print(got,n,'as it should' if ok else 'WRONG'); sys.exit(not ok)
+        tall=[(1,3.*i) for i in range(20)]; ok=climbed(tall,3.)==10 and climbed(tall[:5],3.)==5 and climbed(tall,None)==0 and CORE['u.new'].match('u.new.core.w3') is not None and CORE['u.new'].match('u.new.24.wall') is None and st==[1,2,3] and got==[['own floor'],['own floor','inside','inside'],['cut off','cut off'],['nothing']] and n==[6.67,1,0] and round(sum(count(dict(house(0,8),id='u.villa1'))),6)==1 and len(count(dict(house(0,8),id='u.v12')))==8; print(got,n,'as it should' if ok else 'WRONG'); sys.exit(not ok)
     from shapes import *
     F=json.load(open(D+'/walked.json')); assert F['version']==V['id'],'walk.py is of another join'; P,_,_=load()
     raw=open(D+'/walk-out.bin','rb').read(); n,_=struct.unpack('ii',raw[:8]); col=np.frombuffer(raw,np.int32,n,8).astype(int); f=field(np.stack([(col%1000)*.5-249.75,np.frombuffer(raw,np.float32,n,8+4*n).astype(float),(col//1000)*.5-249.75],1),np.frombuffer(raw,np.int32,n,8+8*n))
@@ -109,21 +118,22 @@ if __name__=='__main__':
         if not r['reached']: w=np.array([p for i in st for p in walls(S[i])]); d,i=tree.query(w*[1,2,1]); j=int(d.argmin()); a,b=X[i[j]],w[j]; r.update(at=b.round(1).tolist(),near=a.round(1).tolist(),along=round(float(np.hypot(b[0]-a[0],b[2]-a[2])),1),up=round(float(b[1]-a[1]),1))
         r['own']=S[low]['own']; HO.append(r)
     # the lock's rule: at least 90% of all homes in houses that touch joined ground, no District under 80%. A big tower is one house here. A block counts for the District it stands in
-    need=[]; bare_=[]; DS=collections.defaultdict(lambda:[0.,0.]); TW=collections.defaultdict(list); [TW[TOWERS.match(q['id'])[1]].append(q) for q in P if q['kind']=='shell' and TOWERS.match(q['id'])]; big_={}
+    need=[]; bare_=[]; walk_=0; DS=collections.defaultdict(lambda:[0.,0.]); TW=collections.defaultdict(list); [TW[TOWERS.match(q['id'])[1]].append(q) for q in P if q['kind']=='shell' and TOWERS.match(q['id'])]; big_={}
     for l in [*([S[i] for i in st] for st in houses(P,S)),*TW.values()]:
         v=[(q['dist'],sum(count(q))) for q in l]
         if not sum(n_ for _,n_ in v): continue
         ok=any((beside(q,*f)[1]==home).any() for q in l); t=TOWERS.match(l[0]['id']); c_=CORE.get(t[1]) if t else None
         if c_ and not any(c_.match(q['id']) for q in P): ok=False; bare_.append(t[1])
-        if ok and (h_:=lifted([j[:3] for q in l for j in judge(q,*f,home,real)]))>=1: need.append((round(h_),l[0]['id'],l[0]['own']));
+        at_top=tops(l,f).get(home) if ok else None; up_=sum(n_ for _,n_ in v)-climbed([t_ for q in l for t_ in storeys(q)],at_top) if ok else 0; walk_+=sum(n_ for _,n_ in v)*ok
+        if up_>=1: need.append((round(up_),l[0]['id'],l[0]['own']))
         big_.update({t[1]:[round(sum(n_ for _,n_ in v)),bool(ok)]} if t else {})
-        for d_,n_ in v: DS[d_][0]+=n_; DS[d_][1]+=n_*ok
+        for q in l: DS[q['dist']][0]+=sum(count(q)); DS[q['dist']][1]+=climbed(storeys(q),at_top)
     for k,l in TW.items():      # a big tower without a door: where the nearest reached ground is
         if big_.get(k,(0,True))[1] or k in bare_: continue
         w=np.array([p for q in l for p in walls(q)]); d,i=tree.query(w*[1,2,1]); j=int(d.argmin()); big_[k]+=[w[j].round(1).tolist(),X[i[j]].round(1).tolist()]; print(f"   {k}: its wall at {big_[k][2]}, nearest ground he reaches {big_[k][3]}")
-    al_=sum(v[0] for v in DS.values()); re_=sum(v[1] for v in DS.values()); print(f"FOR THE LOCK: {re_:.0f} of {al_:.0f} homes, {100*re_/al_:.0f}%, are in houses that touch joined ground; 90% are needed, and 80% in every District. The big towers, each as one house: "+', '.join(f"{k} {v[0]} homes {'yes' if v[1] else 'NO'}" for k,v in big_.items()))
+    al_=sum(v[0] for v in DS.values()); re_=sum(v[1] for v in DS.values()); print(f"FOR THE LOCK: {re_:.0f} of {al_:.0f} homes, {100*re_/al_:.0f}%, can be reached on foot; {walk_:.0f} ({100*walk_/al_:.0f}%) are in houses he can walk up to. 90% are needed, and 80% in every District. The big towers, each as one house: "+', '.join(f"{k} {v[0]} homes {'yes' if v[1] else 'NO'}" for k,v in big_.items()))
     if bare_: print('   no core with a lift and a stair is drawn, all homes count as not reached:',', '.join(bare_))
-    need.sort(reverse=True); print(f'   need a lift, counted above as reached: {sum(q[0] for q in need)} homes in {len(need)} houses, more than {CLIMB:.0f} m above the highest floor he reaches there:',', '.join(f'{i} {n_}' for n_,i,_ in need[:12]))
+    need.sort(reverse=True); print(f'   need a lift that is not drawn, not counted as reached: {sum(q[0] for q in need)} homes in {len(need)} houses, more than {CLIMB:.0f} m above the highest ground he reaches there:',', '.join(f'{i} {n_}' for n_,i,_ in need[:12]))
     from districts import DIST
     for d_,(n_,g_) in sorted(DS.items(),key=lambda t:t[1][1]/max(t[1][0],1e-9)): print(f'   {DIST[d_]:20s} {g_:6.0f} of {n_:6.0f}  {int(100*g_/max(n_,1e-9)):3d}%{"" if g_>=.8*n_ else "  under 80%"}')
     tell=lambda l:dict(houses=len(l),reached=sum(r['reached'] for r in l),homes=sum(r['homes'] for r in l),homes_reached=sum(r['homes'] for r in l if r['reached'])); HS=dict(below=tell([r for r in HO if r['low']<0]),above=tell([r for r in HO if r['low']>=0])); shut=sorted((r for r in HO if not r['reached']),key=lambda r:-r['homes'])
@@ -136,4 +146,4 @@ if __name__=='__main__':
         if m: t=TS.setdefault(m[1] or m[3],{}).setdefault(int(m[2] or m[4]),[0,0]); t[0]+=q['how']=='reached'; t[1]+=1
     TS.setdefault('u.new',{}); TS={t:dict(storeys=len(s),reached=sum(a>=.5*b for a,b in s.values()),part=[f'{a}/{b}' for _,(a,b) in sorted(s.items())]) for t,s in TS.items()}
     for t,s in TS.items(): print(f"  {t}: {s['reached']} of {s['storeys']} street storeys reached by half or more; floors reached on each, from the lowest: {' '.join(s['part'])}" if s['storeys'] else f'  {t}: no street of its own in the model')
-    with open(D+'/homeways.json','w') as h: json.dump(dict(version=V['id'],districts=[[DIST[d_],round(n_),round(g_),round(OWN[d_])] for d_,(n_,g_) in sorted(DS.items(),key=lambda t:-t[1][0])],big=big_,lock=[round(re_),round(al_)],need_lift=need,houses=HS,gaps=dict(far),shut=shut[:most],all_shut=[{k:q[k] for k in ('house','own','homes','at','near','along','up')} for q in shut],towers=TS,below=whole(T['below']),above=whole(T['above']),owner={o:whole(c) for o,c in by.items()},cutoff=dict(large=round(on),small=round(sum(G.values())-on)),buildings=[dict(building=b,at=at[b],**whole(c)) for b,c in top]),h)
+    with open(D+'/homeways.json','w') as h: json.dump(dict(version=V['id'],districts=[[DIST[d_],round(n_),round(g_),round(OWN[d_])] for d_,(n_,g_) in sorted(DS.items(),key=lambda t:-t[1][0])],big=big_,lock=[round(re_),round(al_)],walk_up=round(walk_),need_lift=need,houses=HS,gaps=dict(far),shut=shut[:most],all_shut=[{k:q[k] for k in ('house','own','homes','at','near','along','up')} for q in shut],towers=TS,below=whole(T['below']),above=whole(T['above']),owner={o:whole(c) for o,c in by.items()},cutoff=dict(large=round(on),small=round(sum(G.values())-on)),buildings=[dict(building=b,at=at[b],**whole(c)) for b,c in top]),h)
