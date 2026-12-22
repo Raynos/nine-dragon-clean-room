@@ -73,7 +73,7 @@ export async function passengers(game: Stage): Promise<Passengers> {
   step(0);
   return {
     people, tick: step, watch(at) { seen = at; }, back(now = false) { if (gone < 0) gone = now ? 9 : 0; if (now) step(1); }, nearest: () => nearestOf(people, game.hero.pos),
-    draw(dt) { mirrored.value = -1e6; ownLight(0.25); view.draw(dt, clock, game.camera.position, people, null); }, stop() { game.scene.remove(view.group); },
+    draw(dt) { mirrored.value = -1e6; ownLight(0.25); view.draw(dt, clock, game.camera.position, people, null); }, stop() { view.stop(); },
   };
 }
 
@@ -131,7 +131,7 @@ export async function marketCrowd(game: Stage): Promise<Market> {
       if (march && march.left > 0) march.left = Math.max(0, march.left - MARCH * dt); place();
     },
     draw(dt) { mirrored.value = 0; ownLight(0.35); view.draw(dt, clock, game.camera.position, hosing ? [...crowd, ...four] : crowd, null); ranks.draw(dt, clock, game.camera.position, own ?? (march ? forty : []), null); },
-    stop() { game.scene.remove(view.group, ranks.group, hose); hose.traverse((o) => (o as THREE.Mesh).geometry?.dispose()); },
+    stop() { view.stop(); ranks.stop(); game.scene.remove(hose); hose.traverse((o) => (o as THREE.Mesh).geometry?.dispose()); },
   };
 }
 /** a canvas hose half wound up, and its loose end over the wet floor */

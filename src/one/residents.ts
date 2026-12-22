@@ -59,6 +59,6 @@ export async function residents(game: Stage, who: readonly Resident[] = RESIDENT
     },
     away(id) { const p = all.get(id); if (p?.here) { p.here = false; list(); } },
     nearest() { let d = Infinity; for (const p of people) d = Math.min(d, Math.hypot(p.pos.x - game.hero.pos.x, p.pos.y - game.hero.pos.y, p.pos.z - game.hero.pos.z)); return Number.isFinite(d) ? d : null; },
-    draw(dt) { view.draw(dt, clock, game.camera.position, people, null); }, stop() { game.scene.remove(view.group); },
+    draw(dt) { view.draw(dt, clock, game.camera.position, people, null); }, stop() { view.stop(); },
   };
 }

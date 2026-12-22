@@ -28,5 +28,5 @@ export class Crowd4 implements Extra {
     if (!this.made) return; mirrored.value = -1e6; SHOPS.much.value = 0; SKY.much.value = this.day ? 1 : 0.3; this.view.draw(dt, this.clock, game.camera.position, this.people.slice(0, this.here), null);
   }
   nearest(): number | null { const h = this.game.hero.pos; let d = Infinity; for (const p of this.people) d = Math.min(d, Math.hypot(p.pos.x - h.x, p.pos.y - h.y, p.pos.z - h.z)); return Number.isFinite(d) ? d : null; }
-  stop(): void { if (this.view) this.game.scene.remove(this.view.group); }
+  stop(): void { this.view?.stop(); }
 }

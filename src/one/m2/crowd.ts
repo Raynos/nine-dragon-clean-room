@@ -36,6 +36,6 @@ export async function platformCrowd(game: Game): Promise<Extra> {
   const off = (p: One): number => Math.hypot(p.pos.x - game.hero.pos.x, p.pos.z - game.hero.pos.z);
   return {
     tick(dt) { clock += dt; const h = game.hero.pos; all.forEach((p, i) => { const d = off(p); p.look = d < 6 && hash2(i, 3) < 0.75 ? { x: h.x, y: h.y + 1.45, z: h.z } : null; }); },
-    draw(dt) { mirrored.value = -1e6; SHOPS.much.value = 0; SKY.much.value = 0.35; view.draw(dt, clock, game.camera.position, all, null); }, nearest: () => Math.min(...all.map(off)), stop() { game.scene.remove(view.group); },
+    draw(dt) { mirrored.value = -1e6; SHOPS.much.value = 0; SKY.much.value = 0.35; view.draw(dt, clock, game.camera.position, all, null); }, nearest: () => Math.min(...all.map(off)), stop() { view.stop(); },
   };
 }

@@ -66,7 +66,7 @@ export class CrowdView {
   slowest = 0; cut = 0;
   shapes: Shapes | null = null;
   private readonly bones: Bones;
-  private readonly pool: Body[] = [];
+  private readonly pool: Body[] = []; private readonly faces: THREE.Texture[] = []; private stopped = false;
   private readonly figures = new Map<LookId, Figures>();
   /** what the figures of a look have on */ private readonly heads = new Map<LookId, Outfit>();
   private readonly who = new Map<string, { look: LookId; dye: Dye; seed: number }>();
@@ -83,6 +83,11 @@ export class CrowdView {
     if (o.sun) { const { sun } = o; this.group.add(sun.mesh); if (o.things) { const flat = o.things.flat((p) => pressed(p, sun.way)); for (const m of o.things.meshes) sun.add(m, flat); } }
     if (o.things) { this.group.add(o.things.mesh); if (o.night) skyLight(o.things.material); }
     scene.add(this.group);
+  }
+  /** They go with their place. Whoever only takes the group out of the scene leaves the faces, bones and bodies on the graphics card. (A true head's own pictures belong to its file and stay) */
+  stop(): void {
+    this.stopped = true; this.scene.remove(this.group); this.group.traverse((o) => { (o as THREE.Mesh).geometry?.dispose(); }); for (const f of this.faces) f.dispose(); this.bones.picture.dispose();
+    const own = new Set<THREE.Material | null>([this.skin, this.light, this.press, this.shapes?.mesh.material as THREE.Material ?? null]); for (const f of this.figures.values()) f.stop(); for (const m of own) m?.dispose();
   }
   /** for measuring what each part costs: hides these after the frame's own work, so that all else stays as it was */
   hide(parts: ReadonlySet<string>): void {
@@ -103,7 +108,7 @@ export class CrowdView {
       if (c.figure) { const f = new Figures(c.figure, this.most, !night); f.mesh.receiveShadow = true; if (!this.figures.size) { if (night) skyLight(f.mesh.material as THREE.Material); else if (this.o.sun) dayAir(f.mesh.material as THREE.Material); } this.figures.set(o.look, f); this.heads.set(o.look, o.outfit); this.group.add(f.mesh); const { sun } = this.o; if (sun) sun.add(f.mesh, (this.press ??= figureMaterial(f.mesh.userData.pic as THREE.DataTexture, (p) => pressed(p, sun.way)))); }
       if (i < this.bodies) {
         const face = new THREE.Texture(c.face as unknown as HTMLImageElement);
-        face.colorSpace = THREE.SRGBColorSpace; face.anisotropy = 4; face.generateMipmaps = true; face.needsUpdate = !!c.face;
+        face.colorSpace = THREE.SRGBColorSpace; face.anisotropy = 4; face.generateMipmaps = true; face.needsUpdate = !!c.face; this.faces.push(face); if (this.stopped) return;
         const hour = night ? 'night' : this.o.sun ? 'sun' : 'day';
         const b = new Body(o, c, this.bones, i, face, (this.skin ??= skinOf(this.bones, face, hour)), LITE.on ? (this.light ??= skinOf(this.bones, face, hour, true)) : undefined);
         if (this.o.layer) b.group.traverse((x) => x.layers.set(this.o.layer!));

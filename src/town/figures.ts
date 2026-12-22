@@ -24,11 +24,13 @@ export class Figures {
   private readonly buf: THREE.InstancedInterleavedBuffer;
   private readonly geo = new THREE.InstancedBufferGeometry();
   private n = 0;
+  /** every pose of them, as a picture the graphics card reads */ private readonly pic: THREE.DataTexture;
 
+  /** they go with their place */ stop(): void { this.geo.dispose(); this.pic.dispose(); (this.mesh.material as THREE.Material).dispose(); }
   /** `most`: how many there may be. `casts`: they throw shadows, and so may somebody who has a body of their own */
   constructor(private readonly f: Figure, private readonly most = MOST, casts = false) {
     this.data = new Float32Array(most * STRIDE); this.buf = new THREE.InstancedInterleavedBuffer(this.data, STRIDE, 1);
-    const { geo, buf } = this, pic = new THREE.DataTexture(f.pic, f.wide, FRAMES, THREE.RGBAFormat, THREE.FloatType);
+    const { geo, buf } = this, pic = this.pic = new THREE.DataTexture(f.pic, f.wide, FRAMES, THREE.RGBAFormat, THREE.FloatType);
     pic.minFilter = pic.magFilter = THREE.NearestFilter; pic.needsUpdate = true;
     for (const [k, a] of Object.entries(f.parts)) geo.setAttribute(k, new THREE.BufferAttribute(a, 3));
     geo.setIndex(new THREE.BufferAttribute(f.index, 1));
