@@ -35,7 +35,13 @@ async function picture(path: string, colour: boolean): Promise<THREE.Texture> {
 }
 
 /** `sizes`: only the files needed, 'play' for the game's size, 'far' for a figure seen whole, 'close' and 'hair' for the full one */
-export async function readHead(name: string, sizes: string[]): Promise<Head> {
+export function readHead(name: string, sizes: string[]): Promise<Head> {
+  const key = [name, ...sizes].join(); let one = read.get(key);
+  if (!one) { one = load(name, sizes); read.set(key, one); one.catch(() => read.delete(key)); } // (a second body with the same head shares its files and pictures)
+  return one;
+}
+const read = new Map<string, Promise<Head>>();
+async function load(name: string, sizes: string[]): Promise<Head> {
   const get = async (f: string): Promise<Response> => { const r = await fetch(url(`${name}/${f}`)); if (!r.ok) throw new Error(`${f}: ${r.status}`); return r; };
   const [file, bins, color, detail, mask, teeth, locks] = await Promise.all([
     get('head.json').then((r) => r.json() as Promise<HeadFile>), Promise.all(sizes.map((f) => get(`${f}.bin`).then((r) => r.arrayBuffer()))),

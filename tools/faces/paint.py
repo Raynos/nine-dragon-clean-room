@@ -177,13 +177,15 @@ scalp = np.maximum(scalp, step(-92, -104, pos[..., 2]) * step(-62, -40, y))
 scalp = np.maximum(scalp, step(line - 16, line - 6, y + step(40, 66, x) * 34) * step(4, -10, pos[..., 2]))
 if person.get('style') == 'swept':  # the skin darkens in fingers, not along a line
     fingers = gaussian_filter(np.random.default_rng(6).normal(size=(S, S)).astype(np.float32), 9)
-    scalp = np.maximum(.88 * step(2, 17, swept(pos) + fingers / fingers.std() * 3), step(-92, -104, pos[..., 2]) * step(-62, -40, y))
+    scalp = np.maximum(.88 * step(2, 17, swept(pos) + fingers / fingers.std() * 3), step(-92, -104, pos[..., 2]) * step(-58, -34, y + fingers / fingers.std() * 7))
+    nape = step(-60, -88, pos[..., 2]) * step(-28, -50, y) * (1 - known)  # no painting shows it: plain skin
+    colour = colour + (tone['front'] * np.array([.92, .82, .78], np.float32) * grain - colour) * gaussian_filter(nape.astype(np.float32), 4)[..., None]
 if person.get('style') in ('tied', 'back', 'cropped', 'sides'):  # people in the street: one plain hairline, and nothing on the ears
-    lug = spread(ears(Head(f'{work}/out/{name}-body.npz').P).astype(float), T, tri, bary)[near[0], near[1]] > .3
+    lug = spread(ears(Head(f'{work}/out/{name}-body.npz').P).astype(float), T, tri, bary)[near[0], near[1]] > .06
     scalp = step(0, 12, behind(pos, line)) * ~lug
     # the lobes of the ears and the nape have no painting of their own, only hair's shadow: plain skin there
     plain = tone['front'] * np.array([.92, .82, .78], np.float32) * grain
-    dim = lug * step(-12, -24, y) * step(.75, .5, (colour @ [.3, .59, .11]) / (tone['front'] @ [.3, .59, .11]))
+    dim = lug * np.maximum(step(-12, -24, y), step(12, 20, y)) * step(.75, .5, (colour @ [.3, .59, .11]) / (tone['front'] @ [.3, .59, .11]))
     nape = step(-60, -88, pos[..., 2]) * step(-28, -50, y) * (1 - known) * ~lug
     over = gaussian_filter(np.maximum(dim, nape).astype(np.float32), 4)[..., None]
     colour = colour * (1 - over) + plain * over

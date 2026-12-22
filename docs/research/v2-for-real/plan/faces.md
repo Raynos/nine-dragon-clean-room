@@ -35,11 +35,13 @@ size. The arrow keys turn the head.
 | A person, not a doll, of 10  | 9, 9, 10       | not tried       |
 | The same person, of 5 judges | "almost", 3/3  | "almost", 5/5   |
 | Nearer than the head before  | not tried      | 4 of 5          |
-| Age (the picture: 28 to 29)  | not tried      | 22 to 25        |
+| Age, asked of the picture    | not tried      | 24 to 27        |
+| alone: 26, 26, 26, 26, 27    |                |                 |
+| Her hair, of 5 judges        | not tried      | plastic, 5/5    |
 | Hair under the clothes in a  | not tried      | 0 points        |
 | turn [M]                     |                |                 |
 
-![Zhen: before, the approved picture, now, and now by day][zhen-now]
+![Zhen: the approved picture; now by lantern, by day, from behind][zhen-now]
 ![Ren Tao: before, the approved picture, now, half a smile][tao-now]
 
 The judges are fresh runs of Codex with blind names in a shuffled order. Three
@@ -54,17 +56,20 @@ hides the edge of a painted cheek, and the finder then guesses.
 
 **What still looks wrong**
 
-- Zhen looks 24, not 29: even skin, full cheeks, lids that glow red in warm light,
-  and no dark lash line past the corner of the eye. She stays off the owner's page.
-- Zhen: eye opening 8% low, nose to lip 5% short; hair in flat bands on the crown,
-  strands across her comb.
+- Zhen's hair: locks in layers, a soft hairline and an uneven nape took the place
+  of a smooth shell, but five of five judges still say "plastic helmet" (2) or
+  "plastic wig" (3). Codex names the reasons: no single strands catching the
+  light, too little change of height between the locks. Left there on purpose.
+- Zhen: upper lip 7% too thin, nose 4% too wide; the other lengths are within 5%,
+  the widths of the face within 2% [M].
+- Clean skin looked like wax in hard sun. Light now goes half as far under it, and
+  tone and shine change from pore to pore (`grain` in `src/faces/person.ts`).
 - Ren Tao: asked alone, judges call his lids too straight and sharp, 3 of 3, and
   the painting's natural, 3 of 3. His brows stand 25% too high over the eyes.
 - Ren Tao: a quieter, more even half-smile was tried and lost 5 to 0 against the
   crooked one, which stays. The open mouth is his weakest face.
 - Fine strands break into dashes in a very fast turn.
-- Both: scarf, collar and robe are stand-ins until F8. Nothing has run on the
-  game's bones (F5) or in the game's own light (L1).
+- Both: scarf, collar and robe are stand-ins until F8.
 
 | Triangles [M] | Ren Tao, close / play | Zhen, close / play |
 |---------------|----------------------:|-------------------:|
@@ -123,6 +128,8 @@ What makes a person himself is in that person's file in `tools/faces/people/`.
 
 The page's code is in `src/faces/`: skin, eyes, hair, hat, stand-in cloth, light,
 and `sway.ts`, which swings the hair and keeps it off the shoulders.
+`tests/faces/neck.test.ts` looks for open edges of skin above the clothes: every
+head had some, 7 to 45, until the neck was carried on under them.
 `tests/faces/shoulder.test.ts` turns Zhen's head hard and looks for hair under the
 cloth; with the guard off it finds about 10,000 points.
 

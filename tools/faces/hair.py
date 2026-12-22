@@ -337,8 +337,8 @@ if person.get('style') == 'swept':  # wet and long, parted, combed back, bound a
     # the locks: a few dozen, unequal, each of several strips that run together and part again
     seed = np.concatenate([scalp(26, lambda c: (side_line(c) > 5) & (side_line(c) < 24) & (c[:, 1] > -30)), scalp(18, lambda c: (side_line(c) > 24) & (c[:, 1] > 0))])
     height = rng.uniform(.55, 1, len(seed))
-    n = 200
-    root = np.concatenate([scalp(90, lambda c: (side_line(c) > np.where(c[:, 1] < 50, 12, 6)) & (side_line(c) < 30) & (c[:, 1] > -52)), scalp(n - 90, lambda c: (side_line(c) > 26) & (c[:, 1] > -52) | (c[:, 2] < -92) & (c[:, 1] > -62) & (c[:, 1] < 0))])
+    n = 180
+    root = np.concatenate([scalp(80, lambda c: (side_line(c) > np.where(c[:, 1] < 50, 12, 6)) & (side_line(c) < 30) & (c[:, 1] > -52)), scalp(n - 80, lambda c: (side_line(c) > 26) & (c[:, 1] > -52) | (c[:, 2] < -92) & (c[:, 1] > -62) & (c[:, 1] < 0))])
     own = cKDTree(seed).query(root + rng.normal(0, 2.5, root.shape))[1]
     share = np.clip(height[own] + rng.normal(0, .10, n), .25, 1.05)
     long_ = rng.uniform(.60, 1, n)
@@ -356,10 +356,10 @@ if person.get('style') == 'swept':  # wet and long, parted, combed back, bound a
         root = r0 + rng.normal(0, 1, (k, 3)) * [2.4, 1, 3.6]
         root = P[used[tree.query(root)[1]]] * .5 + root * .5
         long_ = np.clip(rng.uniform(.30, .72) + rng.normal(0, .07, k), .22, .8)
-        L, F = combed(root, np.clip(rng.uniform(.98, 1.34) + rng.normal(0, .035, k), .95, 1.4), 16, long_, 1.2)
+        L, F = combed(root, np.clip(rng.uniform(.94, 1.10) + rng.normal(0, .025, k), .9, 1.14), 16, long_, 1.2)
         aslant = np.cross(unit(np.gradient(L, axis=1)), F)
         L = L + aslant * (np.sin(np.pi * np.clip(v * rng.uniform(1.1, 2.1), 0, 1)) * rng.uniform(-13, 13) + np.sin(v * rng.uniform(5, 9) + rng.uniform(0, 6)) * v * 2.2)
-        L = L + F * np.sin(v * rng.uniform(5, 10) + rng.uniform(0, 6)) * v * (1 - v) * rng.uniform(3, 9)
+        L = L + F * np.sin(v * rng.uniform(5, 10) + rng.uniform(0, 6)) * v * (1 - v) * rng.uniform(1, 3.5)
         L = L * (1 - .45 * np.sin(np.pi * v)) + (L.mean(0, keepdims=True)) * .45 * np.sin(np.pi * v)  # they run together and part again
         lay(L, F, rng.uniform(1.5, 3.1, k) * np.clip((side_line(root) + 3) / 14, .35, 1), rng.integers(2, 7, k), .12, np.clip(rng.uniform(.25, 1) + rng.normal(0, .08, k), .01, 1), used[tree.query(root)[1]], .30)
     n = 150  # before them, at the brow: fine tapered strips that begin on the bare skin at depths of their own
@@ -367,6 +367,10 @@ if person.get('style') == 'swept':  # wet and long, parted, combed back, bound a
     s = np.tanh(aside(root) / 16)
     way = np.stack([s * rng.uniform(.5, 1.1, n), rng.uniform(.25, .7, n), np.full(n, -.7)], 1) + rng.normal(0, .16, (n, 3))
     grow(root, unit(way), rng.uniform(16, 46, n), rng.uniform(.9, 2.3, n), rng.integers(4, 7, n), 6, lift=.16, off=np.clip(side_line(root) * .12, .3, 2), wander=1.2, tip=.08)
+    # the nape: no cut edge, but short hairs of every length that lie on the neck, and a few that have slipped out of the tie
+    n = 120
+    root = scalp(n, lambda c: (c[:, 2] < -84) & (c[:, 1] > -62) & (c[:, 1] < -22))
+    grow(root, unit(np.stack([root[:, 0] * .012 + rng.normal(0, .3, n), np.full(n, -1.), rng.uniform(-.35, .05, n)], 1)), 9 + 34 * rng.random(n) ** 1.8, rng.uniform(.8, 2.6, n), rng.integers(4, 7, n), 6, lift=.10, gravity=.8, off=rng.uniform(.4, 2.4, n), wander=1.1, tip=.08)
     # locks that run from the parting over the ear and down in one piece, so that the crown has no lower edge: many at her right
     for s, many in ((-1, 13), (1, 5)):
         top = scalp(many, lambda c: (aside(c) * s > 6) & (aside(c) * s < 34) & (c[:, 1] > 60) & (c[:, 2] > -112) & (c[:, 2] < -22))
@@ -466,7 +470,7 @@ def drawn(root, tie, rings, off, length=1., rise=.5):
     far = np.concatenate([np.zeros((n, 1)), np.cumsum(np.linalg.norm(np.diff(L, axis=1), axis=2), 1)], 1)
     L = np.stack([np.stack([np.interp(np.linspace(0, e, rings + 1), f, l[:, a]) for a in range(3)], 1) for e, f, l in zip(far[:, -1] * length, far, L)])
     if ear.any():  # a hair that would cross an ear stays behind it
-        clear = cKDTree(P[ear]).query(L.reshape(-1, 3))[0].reshape(n, -1).min(1) > 3.5
+        clear = cKDTree(P[ear]).query(L.reshape(-1, 3))[0].reshape(n, -1).min(1) > 7
         L[~clear] = L[~clear][:, :1] + np.linspace(0, .5, rings + 1)[None, :, None] * unit(np.array(tie) - root[~clear])[:, None]
     return L, unit(L - mid)
 
@@ -539,7 +543,7 @@ if person.get('style') == 'swept':  # a dark shell under the locks, so that no s
     beside_ = np.exp(-np.abs(aside(q)) / 26)[:, None]
     to = unit(unit(np.array([80., -20, -95]) - q) * (1 - beside_) + np.stack([np.tanh(aside(q) / 14), 0 * far, -.8 + 0 * far], 1) * beside_)
     # how much of it is there: nothing at the brow, all of it two fingers behind; it thins out over the ears and at the nape
-    there = np.maximum(np.minimum((far - 6) / 24, (q[:, 1] + 20) / 12), np.minimum((-88 - q[:, 2]) / 8, (q[:, 1] + 58) / 16))
+    there = np.maximum(np.minimum((far - 4) / 17, (q[:, 1] + 20) / 12), np.minimum((-86 - q[:, 2]) / 14, (q[:, 1] + 50 + 7 * np.sin(q[:, 0] * .23 + 1) + 4 * np.sin(q[:, 0] * .61)) / 24))
     cap = dict(pos=q + N[ids] * high[:, None], nrm=N[ids], tan=unit(to - N[ids] * (to * N[ids]).sum(1, keepdims=True)), uv=np.stack([np.full(len(ids), .5), np.clip(there, 0, 1)], 1),
                kind=np.tile([SOLID, 0.], (len(ids), 1)), root=ids, tri=new[T[bare]])
 

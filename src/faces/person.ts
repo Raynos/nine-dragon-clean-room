@@ -11,13 +11,13 @@ import { comb } from './comb';
 import { Ground, Sway, type Chain } from './sway';
 import type { RIGS } from './light';
 
-export interface Look { eyes?: EyeLook; lips?: [number, number, number]; /** single drops of rain on the skin, 0 to 1 */ drops?: number;
+export interface Look { /** how grained clean skin is, 0 to 1 (skin.ts) */ grain?: number; eyes?: EyeLook; lips?: [number, number, number]; /** single drops of rain on the skin, 0 to 1 */ drops?: number;
   /** how the face rests: moves under every other, and how far the eyes look up from under the lids (radians) */ rest?: Record<string, number>; up?: number; /** short of sleep, 0 to 1 */ tired?: number; hair?: HairLook; dirt: number; wet: number; sun: number; round: 'scarf' | 'collar'; light: keyof typeof RIGS; comb?: boolean; hat?: { up: number; back: number; tilt: number } }
 export const LOOKS: Record<string, Look> = {
   'ren-tao': { rest: { browDownLeft: .4, browDownRight: .4 }, drops: 1, dirt: .75, wet: .62, sun: .8, round: 'scarf', light: 'picture', eyes: { iris: [.040, .018, .008], ring: [.009, .005, .003] }, hat: { up: .050, back: -.078, tilt: .05 } },
-  zhen: { eyes: { iris: [.030, .0135, .0065], ring: [.007, .0038, .0024] }, lips: [.80, .66, .84], tired: .7, rest: { browDownLeft: .12, browDownRight: .12, eyeSquintLeft: .10, eyeSquintRight: .10, mouthPressLeft: .06, mouthPressRight: .06 }, up: .045, drops: 1, dirt: .10, wet: .22, sun: 0, round: 'collar', light: 'lantern', comb: true, hair: { root: [.0095, .0070, .0074], tip: [.0155, .0108, .0110], bound: [[0, 18, -88], [80, -20, -95]] } },
+  zhen: { grain: 1, eyes: { iris: [.030, .0135, .0065], ring: [.007, .0038, .0024] }, lips: [.80, .66, .84], tired: .7, rest: { browDownLeft: .12, browDownRight: .12, eyeSquintLeft: .10, eyeSquintRight: .10, mouthPressLeft: .06, mouthPressRight: .06 }, up: .045, drops: 1, dirt: .10, wet: .22, sun: 0, round: 'collar', light: 'lantern', comb: true, hair: { root: [.0095, .0070, .0074], tip: [.0155, .0108, .0110], bound: [[0, 18, -88], [80, -20, -95]] } },
   // people in the street, nobody by name (row L16i)
-  carrier: { dirt: .55, wet: .16, sun: .55, tired: .5, round: 'scarf', light: 'lamp', hair: { bound: [[0, 18, -88], [0, 76, -152]] } },
+  carrier: { grain: .8, dirt: .55, wet: .16, sun: .55, tired: .5, round: 'scarf', light: 'lamp', hair: { bound: [[0, 18, -88], [0, 76, -152]] } },
   'tea-seller': { dirt: .25, wet: .25, sun: .30, round: 'scarf', light: 'lamp', hair: { root: [.055, .052, .050], tip: [.20, .19, .185], under: .85, bound: [[0, 18, -88], [0, -40, -186]] } },
   porter: { dirt: .60, wet: .50, sun: .50, round: 'scarf', light: 'lamp' },
   roofer: { dirt: .45, wet: .25, sun: .50, round: 'scarf', light: 'lamp', hair: { root: [.26, .25, .24], tip: [.42, .41, .40] } },
@@ -62,7 +62,7 @@ export class Person {
       this.triangles[what] = (g.index?.count ?? 0) / 3; return mesh;
     };
     this.today.dirt.value = look.dirt; this.today.wet.value = look.wet; this.today.sun.value = look.sun; if (look.lips) this.today.lips.value.setRGB(...look.lips);
-    add('skin', geometry(head, cut, true), skinMaterial(head, this.today, this.shut, o.clay));
+    add('skin', geometry(head, cut, true), skinMaterial(head, this.today, this.shut, o.clay, look.grain));
     add('teeth', geometry(head, `teeth${size}`, false), teethMaterial(head, this.mouth), false);
     this.eyes = new Eyes(head.file, look.eyes, cut); this.skull.add(this.eyes.group); this.triangles.eyes = this.eyes.triangles; this.eyes.look(look.up ?? 0, 0); this.today.drops.value = look.drops ?? 0; this.today.tired.value = look.tired ?? 0;
     if (o.bare) { this.sway = new Sway(chains, null); return; }

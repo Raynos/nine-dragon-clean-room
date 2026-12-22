@@ -10,12 +10,12 @@ const { abs, attribute, clamp, diffuseColor, dot, float, floor, fract, length, m
 const REACH = [.34, .15, .08], RELIEF = [.72, .48, .28];
 
 class SkinLight extends THREE.PhysicalLightingModel {
-  constructor(private readonly thin: N) { super(true); }
+  constructor(private readonly thin: N, private readonly less: number) { super(true); }
   override direct(data: N, builder: N): void {
     super.direct(data, builder);
     const { lightDirection: L, lightColor, reflectedLight } = data;
-    const fine = dot(normalView, L), broad = dot(normalViewGeometry, L), w = vec3(...REACH);
-    const facing = mix(vec3(fine), vec3(broad), vec3(...RELIEF));
+    const fine = dot(normalView, L), broad = dot(normalViewGeometry, L), w = vec3(...REACH).mul(this.less);
+    const facing = mix(vec3(fine), vec3(broad), vec3(...RELIEF).mul(this.less));
     const soft = clamp(facing.add(w), 0, 2).div(w.add(1).mul(w.add(1)));
     reflectedLight.directDiffuse.addAssign(soft.sub(clamp(fine, 0, 1)).mul(lightColor).mul(diffuseColor.rgb).div(PI));
     const behind = pow(clamp(dot(normalize(L.add(normalViewGeometry.mul(.35))).negate(), positionViewDirection), 0, 1), 3).mul(.7).add(.12).mul(clamp(broad.negate().add(.3), 0, 1));
@@ -26,24 +26,33 @@ class SkinLight extends THREE.PhysicalLightingModel {
 /** Any face can have this light: give it its own colour, normal and roughness, and in `thin` where light comes through. */
 export class SkinMaterial extends THREE.MeshPhysicalNodeMaterial {
   thin: N = float(0);
-  override setupLightingModel(): THREE.PhysicalLightingModel { return new SkinLight(this.thin); }
+  /** 1 is soft skin; less, and light travels less far under it */
+  less = 1;
+  override setupLightingModel(): THREE.PhysicalLightingModel { return new SkinLight(this.thin, this.less); }
 }
 
 /** what a face can be given on the day: sun, dirt, wet */
 export interface Wear { dirt: N; wet: N; sun: N; drops: N; /** the lips are this much more of each colour */ lips: N; /** short of sleep: darker under the eyes */ tired: N }
 export const wear = (): Wear => ({ dirt: uniform(.5), wet: uniform(.35), sun: uniform(0), drops: uniform(0), lips: uniform(new THREE.Color(1, 1, 1)), tired: uniform(0) });
 
-export function skinMaterial(head: Head, today: Wear, shut: N, clay = false): THREE.Material {
+/** `grain`, 0 to 1: clean, even skin has neither dirt nor stubble to break up the light, and looks like wax without this */
+export function skinMaterial(head: Head, today: Wear, shut: N, clay = false, grain = 0): THREE.Material {
   const m = new SkinMaterial(), fine = texture(head.detail), mask = texture(head.mask), p = positionGeometry.mul(1000);
   const open = attribute('shade', 'float'), hairy = mask.b;
   let colour: N = texture(head.color).rgb;
   // blood under the skin: nose, cheeks, ears; dirt gathers where the skin is folded
   const blotch = mx_noise_float(p.mul(.055)).mul(.6).add(mx_noise_float(p.mul(.16)).mul(.4));
   colour = colour.mul(mix(vec3(1), vec3(1.05, .965, .95), smoothstep(-.3, .6, blotch)));
+  let coarse: N = float(0);
+  if (grain) { // pores and small vessels: tone and shine change from one millimetre to the next
+    const small = mx_noise_float(p.mul(vec3(1.7, 1.5, 1.7))), next = mx_noise_float(p.mul(.62).add(4)), vessels = mx_noise_float(p.mul(.24).add(17));
+    colour = colour.mul(small.mul(.11).add(next.mul(.09)).mul(grain).add(1)).mul(mix(vec3(1), vec3(1.05, .94, .92), smoothstep(-.25, .55, vessels).mul(grain)));
+    coarse = small.mul(.10).add(next.mul(.07)).add(.07).mul(grain); m.less = 1 - .5 * grain;
+  }
   const grime = smoothstep(.05, .75, mx_noise_float(p.mul(vec3(.05, .032, .05)).add(9)).mul(.55).add(mx_noise_float(p.mul(.21)).mul(.3)).add(float(1).sub(open).mul(.8))).mul(today.dirt);
   colour = mix(colour, colour.mul(vec3(.60, .49, .40)), grime.mul(.62));
   colour = colour.mul(mix(vec3(1), vec3(.97, .90, .74), today.sun));
-  const seam = head.file.lips.seam, mouth = smoothstep(1, .75, length(vec2(p.x.sub(seam[0]).div(33), p.y.sub(seam[1]).div(15)))).mul(smoothstep(1.55, 1.95, colour.r.div(max(colour.g, .004))));
+  const seam = head.file.lips.seam, mouth = smoothstep(1, .75, length(vec2(p.x.sub(seam[0]).div(33), p.y.sub(seam[1]).div(15)))).mul(smoothstep(1.55, 1.95, colour.r.div(max(colour.g, .004)))).mul(step(-30, p.z)); // (and not on the nape, which lies right behind them)
   colour = colour.mul(mix(vec3(1), today.lips, mouth));
   // a closed lid is painted from a sliver of skin: take its tone from the skin round it, a little darker and redder
   for (const [i, c] of head.file.eyes.entries()) {
@@ -59,7 +68,7 @@ export function skinMaterial(head: Head, today: Wear, shut: N, clay = false): TH
   const cell = floor(p.xy.div(7.5)), any = (k: number): N => fract(sin(cell.x.mul(12.99).add(cell.y.mul(78.23)).add(k)).mul(4375.85)), away = p.xy.div(7.5).sub(cell).sub(vec2(any(1).mul(.6).add(.2), any(2).mul(.6).add(.2))).mul(7.5).mul(vec2(1, .8)), big = any(3).mul(.55).add(.5);
   const drop = smoothstep(1, .72, length(away).div(big)).mul(step(.62, any(4))).mul(smoothstep(-5, 8, p.z)).mul(smoothstep(-75, -55, p.y)).mul(smoothstep(10, 22, abs(p.y.add(8)))).mul(today.drops);
   const pearl = smoothstep(.52, .60, mx_noise_float(p.mul(vec3(.9, .55, .9))).mul(.5).add(.5));
-  m.roughnessNode = clamp(fine.b.sub(today.wet.mul(.10)).add(grime.mul(.12)).sub(damp.mul(.12)).sub(drop.mul(.5)), .08, 1);
+  m.roughnessNode = clamp(fine.b.add(coarse).sub(today.wet.mul(.10)).add(grime.mul(.12)).sub(damp.mul(.12)).sub(drop.mul(.5)), .08, 1);
   m.metalness = 0; m.ior = 1.4;
   const slope = fine.rg.sub(.5).div(.7).mul(drop.oneMinus()).sub(away.div(big).mul(drop).mul(.75).mul(vec2(1, -1)));
   m.normalNode = normalMap(vec3(slope.negate(), 1).mul(.5).add(.5));
