@@ -151,6 +151,8 @@ export class Body {
     const { doll, rig } = this, i = rig.id[bone]; _q.copy(doll.wq[i]).multiply(this.inverse[i]);
     return to.makeRotationFromQuaternion(_q).setPosition(_v.copy(rig.restPos[i]).applyQuaternion(_q).negate().add(doll.wp[i]));
   }
+  /** what every point of them is coloured now, four numbers each */
+  get colours(): ArrayLike<number> { return this.colour.array; }
   /** the triangles they are drawn with now */
   get triangles(): number { return (this.near.visible ? this.near : this.small.visible ? this.small : this.far).geometry.index!.count / 3; }
 
