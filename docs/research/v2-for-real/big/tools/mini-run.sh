@@ -24,7 +24,8 @@ if [ -z "${MINI_LOCKED:-}" ]; then
   MINI_LOCKED=1 exec lockf -k "$M/$kind-${LANE:-any}.lock" /bin/bash "$R/mini-run.sh" "$kind" "$lane" "$out" "$@"
 fi
 out=$3; shift 3; T=${THREADS:-12}; case $T in [1-9]|1[0-2]) ;; *) T=12 ;; esac
-export MINI_THREADS=$T LOOK_THREADS=$T VECLIB_MAXIMUM_THREADS=$T OMP_NUM_THREADS=$T OPENBLAS_NUM_THREADS=$T
+export MINI_THREADS=$T LOOK_THREADS=$T OMP_NUM_THREADS=$T OPENBLAS_NUM_THREADS=$T
+export VECLIB_MAXIMUM_THREADS=1      # with more, Apple's solver gives other last digits from run to run
 export PYTHONDONTWRITEBYTECODE=1 IN_GENTLE=1 PATH=$(dirname "$PY"):$PATH
 [ "$lane" = upper ] && export CITY=${CITY:-band,upper}      # what upper/small.sh and upper/test.sh do
 limit=${MEM_GB:-14}; small=
