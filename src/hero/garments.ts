@@ -125,10 +125,12 @@ export function trousers(W: Wardrobe) {
   }
   g.tube(rings, phone ? 12 : Math.round(26 * B.q), { mat: MAT.cloth, skin: (_r, _i, _a, p, o) => B.torsoSkin(p, o), col: flat(c), cap0: true });
   g.smooth(m0);
-  const end = Math.min(1.9, W.out.boots.top + 0.12);
+  // (into a boot they are tucked; over a low shoe they hang, with an even hem that turns in: tucked into it, their folds came through its edge in spikes)
+  const low = W.out.boots.top > 1.5, end = low ? 1.89 : Math.min(1.9, W.out.boots.top + 0.12), over = (t: number): number => (low ? 0.012 * ss(1.4, 1.74, t) : 0);
   for (const sd of ['L', 'R'] as const) {
     const m1 = g.mark(), seed = sd === 'L' ? 3 : 7;
-    const rs = stations(0.04, end, Math.round(12 * B.q)).map((t) => B.limbRing('leg', sd, t, SEAT + (0.016 - SEAT) * ss(0.12, 0.5, t) + 0.008 * gauss(t, 1, 0.3)));
+    const rs = stations(0.04, end, Math.round(12 * B.q)).map((t) => B.limbRing('leg', sd, t, SEAT + (0.016 - SEAT) * ss(0.12, 0.5, t) + 0.008 * gauss(t, 1, 0.3) + over(t)));
+    if (low) rs.push(B.limbRing('leg', sd, end - 0.004, 0.018));
     g.tube(rs, phone ? 10 : Math.round(18 * B.q), {
       mat: MAT.cloth, skin: (r, _i, _a, _p, o) => B.limbSkin('leg', sd, r.s!, o),
       col: (r, _i, a, out) => {
@@ -138,7 +140,7 @@ export function trousers(W: Wardrobe) {
       },
       disp: (r, _i, a) => {
         const t = r.s!, bend = gauss(t, 1, 0.22);
-        return (0.004 + 0.005 * bend) * fold(a * 1.3, t * 7, seed) + 0.005 * bend * Math.sin(t * 39 + 2.9 * Math.sin(a + seed));
+        return ((0.004 + 0.005 * bend) * fold(a * 1.3, t * 7, seed) + 0.005 * bend * Math.sin(t * 39 + 2.9 * Math.sin(a + seed))) * (low ? 1 - 0.85 * ss(1.72, 1.86, t) : 1);
       },
     });
     g.smooth(m1);
