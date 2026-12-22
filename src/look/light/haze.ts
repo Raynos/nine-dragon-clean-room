@@ -60,8 +60,9 @@ export class Haze {
    */
   veil(p: N, way: N, long: N): N {
     return Fn(() => {
-      const one: N = p.add(way.mul(long.mul(0.3))).toVar(), two: N = p.add(way.mul(long.mul(0.75))).toVar(), A = this.grids.air(one), B = this.grids.air(two), a: N = this.pales(A).add(this.neon(A.light, float(1))), b: N = this.pales(B).add(this.neon(B.light, float(1)));
-      const pass: N = exp(this.thickness(two).mul(max(long.sub(22), 0)).negate()); return vec4(a.mul(0.4).add(b.mul(0.6)).mul(float(1).sub(pass)).mul(this.floor), pass.mul(this.floor).add(float(1).sub(this.floor)));
+      const one: N = p.add(way.mul(min(long.mul(0.3), 4))).toVar(), two: N = p.add(way.mul(long.mul(0.75))).toVar(), A = this.grids.air(one), B = this.grids.air(two), a: N = this.pales(A).add(this.neon(A.light, float(1))), b: N = this.pales(B).add(this.neon(B.light, float(1)));
+      // (only from open street: beside a wall the way soon ends in a shop, and the far place lies beyond the houses, in the open sky)
+      const open: N = smoothstep(0.02, 0.25, A.zenith), pass: N = exp(this.thickness(two).mul(max(long.sub(22), 0)).mul(open).negate()); return vec4(a.mul(0.4).add(b.mul(0.6)).mul(float(1).sub(pass)).mul(this.floor), pass.mul(this.floor).add(float(1).sub(this.floor)));
     })();
   }
 

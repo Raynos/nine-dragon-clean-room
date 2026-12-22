@@ -10,8 +10,11 @@ import { cutGround, gorgeGround, laneGround, type Spot } from './grounds';
 import { gorgePeople } from '../../src/crowd/gorge';
 import { steamMesh } from '../../src/look/parts/steam';
 import { GORGE_BOXES, GORGE_STEAM } from '../../src/look/stand/gorge';
-import { shimmer, walk } from './check';
+import { rtt } from 'three/tsl';
+import { vec3, vec4 } from '../../src/look/tsl';
+import { hazeCost, shimmer, walk } from './check';
 
+type Any = any; // eslint-disable-line @typescript-eslint/no-explicit-any
 const ask = new URLSearchParams(location.search), without = new Set((ask.get('without') ?? '').split(',')), has = (what: string): boolean => !without.has(what);
 const say = document.querySelector<HTMLElement>('#say')!, canvas = document.querySelector<HTMLCanvasElement>('#gl')!;
 if (ask.has('still')) document.body.classList.add('still');
@@ -54,9 +57,13 @@ async function open(): Promise<void> {
     for (let i = 0; i < n; i++) { const t = performance.now(); for (let k = 0; k < 10; k++) { haze?.follow(camera, .016); light.follow(camera.position, .016); again(); } await done(); all.push((performance.now() - t) / 10); } all.sort((x, y) => x - y); renderer.setAnimationLoop(loop); return [all[0], all[Math.floor(n / 10)], all[n >> 1]].map((v) => +v.toFixed(2)); };
   Object.assign(window, { THREE, __light: { renderer, scene, camera, dark, now, light, haze, hours, power, storm, rain, mirror, shape, ground, settle, ready, own, batch, air, walk: async (metres?: number) => { await ready(); renderer.setAnimationLoop(null); const z = camera.position.z, eye = camera.position.clone(); dark.tone.eye.value = 0; dark.tone.grain.value = 0;
       return walk({ canvas, stand: (m) => { camera.position.z = z - m; camera.updateMatrixWorld(true); hours.follow(camera.position); }, shine: (m) => { eye.z = z - m; light.follow(eye, 1 / 60); }, draw: again }, metres).finally(() => renderer.setAnimationLoop(loop)); },
-    /** walk on at 1.4 m/s for so long and look for flicker in one part of the picture; grain off */
-    shimmer: async (seconds = 10, where: [number, number, number, number] = [.46, .2, .1, .1]) => { await ready(); renderer.setAnimationLoop(null); const z = camera.position.z; dark.tone.grain.value = 0; dark.tone.eye.value = 0;
-      return shimmer({ canvas, step: (i) => { camera.position.z = z - i * 1.4 / 60; camera.updateMatrixWorld(true); air.follow(camera, 1 / 60); }, draw: again }, seconds * 60, where).finally(() => { camera.position.z = z; renderer.setAnimationLoop(loop); }); },
+    /** ms of the chip for the haze alone at this page's size, as it is and in cheaper ways */
+    hazeCost: async (many?: number, tries?: number) => { await ready(); if (!haze) throw new Error('no haze on this page'); renderer.setAnimationLoop(null);
+      const own = (haze as Any).o, depth = dark.scenePass.getTextureNode('depth'), full = { depthBuffer: false } as never, way = (o: object): Any => { (haze as Any).o = { ...own, ...o }; try { return rtt(vec4(haze.apply(vec3(.2), depth), 1), null as never, null as never, full); } finally { (haze as Any).o = own; } };
+      return hazeCost(renderer, rtt(vec4(vec3(.2), 1), null as never, null as never, full), { 'as it is, 32 steps': way({}), '16 steps': way({ steps: 16 }), '32 steps, an eighth': way({ size: .125 }), '64 steps': way({ steps: 64 }) }, many, tries).finally(() => renderer.setAnimationLoop(loop)); },
+    /** walk on at `pace` m/s for so long and look for flicker in one part of the picture; grain off. `spoil` puts a fault in, for the control */
+    shimmer: async (seconds = 10, pace = 1.4, where: [number, number, number, number] = [.46, .2, .1, .1], spoil?: (i: number) => void) => { await ready(); renderer.setAnimationLoop(null); const z = camera.position.z; dark.tone.grain.value = 0;
+      return shimmer({ canvas, step: (i) => { camera.position.z = z - i * pace / 60; camera.updateMatrixWorld(true); air.follow(camera, 1 / 60); spoil?.(i); }, draw: again }, seconds * 60, where).finally(() => { camera.position.z = z; renderer.setAnimationLoop(loop); }); },
     info: () => ({ draws: renderer.info.render.drawCalls, triangles: shape.triangles, lamps: light.lamps.length, solids: ground.solids.length, dropped: light.near.dropped, edge: light.near.edge.value, took: light.took, mb: light.grids.bytes / 1e6, roofs: rain?.took, built: Math.round(built) }) },
     __camera: { spots: Object.keys(spots), hold: async (s: Spot) => { aim(s); await ready(); }, go: async (name: string) => { aim(spots[name]); await ready(); } } });
   const built = performance.now() - t0;

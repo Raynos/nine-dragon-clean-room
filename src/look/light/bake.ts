@@ -73,11 +73,11 @@ export class Baker {
     for (let v = 0; v < this.n; v++) { if (bx[v] > 1) bx[v] = 1; if (by[v] > 1) by[v] = 1; if (bz[v] > 1) bz[v] = 1; if (full[v] > 1) full[v] = 1; }
   }
 
-  private lamps(lamps: Float32Array, power: Float32Array): void {
+  private lamps(lamps: Float32Array, power: Float32Array, burns?: Float32Array): void {
     const { cell: c, nx, ny, nz } = this.block, [lx, ly, lz] = this.low, { lit, way, full } = this, x0 = (lx + 0.5) * c, y0 = (ly + 0.5) * c, z0 = (lz + 0.5) * c, near = (0.6 * c) ** 2;
     lit.fill(0); way.fill(0);
     for (let q = 0; q < lamps.length / LAMP; q++) {
-      const o = q * LAMP, x = lamps[o], y = lamps[o + 1], z = lamps[o + 2], reach = lamps[o + 3], on = power[lamps[o + 7]] ?? 1;
+      const o = q * LAMP, x = lamps[o], y = lamps[o + 1], z = lamps[o + 2], reach = lamps[o + 3], on = (power[lamps[o + 7]] ?? 1) * (burns?.[q] ?? 1);
       const i0 = Math.max(0, Math.ceil((x - reach - x0) / c)), i1 = Math.min(nx - 1, Math.floor((x + reach - x0) / c)), j0 = Math.max(0, Math.ceil((y - reach - y0) / c)), j1 = Math.min(ny - 1, Math.floor((y + reach - y0) / c)), k0 = Math.max(0, Math.ceil((z - reach - z0) / c)), k1 = Math.min(nz - 1, Math.floor((z + reach - z0) / c));
       if (i0 > i1 || j0 > j1 || k0 > k1 || on < 0.004) continue;
       let map = this.round.get(q); if (!map) this.round.set(q, (map = lookRound(this.boxes, x, y, z, reach)));
@@ -151,11 +151,20 @@ export class Baker {
     }
   }
 
+  /** the share of the sky round each lamp, the most within a cell of it (a lamp under an awning goes by the street before it), 0 to 1, or -1 outside this block: who burns by day is settled by it (hours.ts `burning`) */
+  open(lamps: Float32Array): Float32Array {
+    const { cell: c, nx, ny, nz } = this.block, [lx, ly, lz] = this.low;
+    return Float32Array.from({ length: lamps.length / LAMP }, (_, q) => { const i = Math.floor(lamps[q * LAMP] / c) - lx, j = Math.floor(lamps[q * LAMP + 1] / c) - ly, k = Math.floor(lamps[q * LAMP + 2] / c) - lz; if (i < 0 || j < 0 || k < 0 || i >= nx || j >= ny || k >= nz) return -1;
+      // (sideways only: the air above a roof says nothing of the room under it)
+      let most = 0; for (let c = Math.max(0, k - 1); c <= Math.min(nz - 1, k + 1); c++) for (let a = Math.max(0, i - 1); a <= Math.min(nx - 1, i + 1); a++) { const v = (c * ny + j) * nx + a; if (this.full[v] < 0.6) most = Math.max(most, this.sky[v]); }
+      return most; });
+  }
+
   /** The block with its lowest cell at `low`. The same place, lamps and hour always give the same numbers. */
-  bake(low: [number, number, number], lamps: Float32Array, power: Float32Array, sun: Sun): Baked {
+  bake(low: [number, number, number], lamps: Float32Array, power: Float32Array, sun: Sun, burns?: Float32Array): Baked {
     const t = performance.now(), { nx, ny, nz } = this.block, { n, full, lit, back, sky, zenith, way } = this, seen = this.sun;
     if (!this.ready || low.some((v, i) => v !== this.low[i])) { this.low = [...low]; this.fill(); this.ready = true; }
-    this.lamps(lamps, power); this.carried(sun);
+    this.lamps(lamps, power, burns); this.carried(sun);
     const A = new Uint16Array(n * 4), B = new Uint16Array(n * 4), C = new Uint8Array(n * 4), mean = new Float32Array(12), beside = [-1, 1, -nx, nx, -nx * ny, nx * ny];
     const take = (v: number, k: number): void => { mean[0] += lit[v * 3] * k; mean[1] += lit[v * 3 + 1] * k; mean[2] += lit[v * 3 + 2] * k; mean[3] += seen[v] * k; mean[4] += back[v * 3] * k; mean[5] += back[v * 3 + 1] * k; mean[6] += back[v * 3 + 2] * k; mean[7] += sky[v] * k; const m = way[v * 4 + 3]; if (m > 1e-7) { mean[8] += (way[v * 4] / m) * k; mean[9] += (way[v * 4 + 1] / m) * k; mean[10] += (way[v * 4 + 2] / m) * k; } mean[11] += zenith[v] * k; };
     for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {

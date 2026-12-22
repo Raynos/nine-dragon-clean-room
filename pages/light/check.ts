@@ -31,18 +31,39 @@ export async function walk(w: Walker, metres = 200, step = 0.1): Promise<Walk> {
  * what moves evenly cancels out, what flickers stays. Counted only inside `where` (x, y, wide, tall as shares of the picture).
  * In steps of 255: the usual spot, and the worst 1 in 100.
  */
-export async function shimmer(w: { canvas: HTMLCanvasElement; step(i: number): void; draw(): void }, frames: number, where: readonly [number, number, number, number]): Promise<{ frames: number; usual: number; high: number; light: number }> {
-  const W = 240, H = 135, small = document.createElement('canvas'); small.width = W; small.height = H; const ink = small.getContext('2d', { willReadFrequently: true })!; ink.imageSmoothingEnabled = false;
-  const [x, y, a, b] = where, { width, height } = w.canvas, count = new Uint32Array(1024), last: Float32Array[] = []; let light = 0, n = 0;
+export async function shimmer(w: { canvas: HTMLCanvasElement; step(i: number): void; draw(): void }, frames: number, where: readonly [number, number, number, number]): Promise<{ frames: number; usual: number; high: number; light: number; moved: number }> {
+  const W = Math.min(240, Math.round(where[2] * w.canvas.width)), H = Math.min(135, Math.round(where[3] * w.canvas.height)), small = document.createElement('canvas'); small.width = W; small.height = H; const ink = small.getContext('2d', { willReadFrequently: true })!; ink.imageSmoothingEnabled = false;
+  const [x, y] = where, { width, height } = w.canvas, count = new Uint32Array(1024), last: Float32Array[] = []; let light = 0, n = 0, first: Float32Array | null = null, moved = 0;
   for (let i = 0; i < frames; i++) {
     // real pixels, not averaged ones: averaging would hide the very thing
-    w.step(i); w.draw(); ink.drawImage(w.canvas, Math.round(x * width), Math.round(y * height), Math.min(W, a * width), Math.min(H, b * height), 0, 0, Math.min(W, a * width), Math.min(H, b * height));
+    w.step(i); w.draw(); ink.drawImage(w.canvas, Math.round(x * width), Math.round(y * height), W, H, 0, 0, W, H);
     const d = ink.getImageData(0, 0, W, H).data, now = new Float32Array(W * H); for (let q = 0; q < W * H; q++) now[q] = d[q * 4] * 0.3 + d[q * 4 + 1] * 0.55 + d[q * 4 + 2] * 0.15;
+    if (i === 40) first = now; if (first) { moved = 0; for (let q = 0; q < W * H; q++) moved += Math.abs(now[q] - first[q]) / (W * H); }
     last.push(now); if (last.length > 3) last.shift();
     if (last.length === 3 && i > 40) for (let q = 0; q < W * H; q++) { const v = Math.abs(last[1][q] - (last[0][q] + last[2][q]) / 2); count[Math.min(1023, Math.round(v * 4))]++; light += last[1][q]; n++; }
     await new Promise((r) => requestAnimationFrame(r));
   }
-  if (light / n < 20) throw new Error('nothing pale in that place: nothing was checked');
+  if (light / n < 20 || light / n > 235) throw new Error(`too dark or too white there to see a flicker (${Math.round(light / n)}): nothing was checked`);
   const of = (share: number): number => { let sum = 0; for (let k = 0; k < 1024; k++) { sum += count[k]; if (sum >= n * share) return k / 4; } return 255; };
-  return { frames, usual: of(0.5), high: of(0.99), light: Math.round(light / n) };
+  return { frames, usual: of(0.5), high: of(0.99), light: Math.round(light / n), moved: Math.round(moved * 10) / 10 };
+}
+
+type Any = any; // eslint-disable-line @typescript-eslint/no-explicit-any
+/**
+ * What the haze costs, all of it (the march and laying it over a full picture), in ms of the graphics chip. A whole frame is too
+ * coarse a scale for tenths of a ms, so the haze alone is drawn `many` times in one go and waited for, beside a plain full-screen
+ * fill; the difference in slope between few and many is one haze. Others can only add to it: the quickest of `tries` counts.
+ */
+export async function hazeCost(renderer: Any, fill: Any, kinds: Record<string, Any>, many = 40, tries = 12): Promise<Record<string, number>> {
+  const queue = renderer.backend.device?.queue; if (!queue) throw new Error('WebGPU only: the chip cannot be waited for here');
+  const go = async (pass: Any, n: number): Promise<number> => { let least = Infinity; for (let i = 0; i < tries; i++) { const t = performance.now(); for (let k = 0; k < n; k++) pass.updateBefore({ renderer }); await queue.onSubmittedWorkDone(); least = Math.min(least, performance.now() - t); } return least; };
+  // (three gives a picture pass its shader only when another material reads it; these are read by none)
+  const one = async (pass: Any): Promise<number> => { const m = pass._quadMesh.material; if (m.fragmentNode !== pass.node) { m.fragmentNode = pass.node; m.needsUpdate = true; } await go(pass, 4); const few = await go(pass, 8); return (await go(pass, 8 + many) - few) / many; };
+  const plain = await one(fill), out: Record<string, number> = { plain };
+  for (const [name, pass] of Object.entries(kinds)) out[name] = await one(pass) - plain;
+  out['plain again'] = await one(fill);
+  // the control: twice the steps must cost clearly more, or nothing was drawn
+  const { half, whole, twice } = { half: out['16 steps'], whole: out['as it is, 32 steps'], twice: out['64 steps'] };
+  if (!(twice > whole * 1.2 && whole > half)) throw new Error(`the steps do not show in the cost, so it was not measured: ${JSON.stringify(out)}`);
+  return out;
 }

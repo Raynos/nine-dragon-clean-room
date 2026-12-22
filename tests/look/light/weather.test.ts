@@ -28,7 +28,7 @@ describe('hours', () => {
 
 describe('storm', () => {
   it('takes the sun, thickens the haze, and leaves a pale sky even at night', () => {
-    const day = under(hourAt(14), WEATHER.rain), night = under(hourAt(22), WEATHER.rain); expect(day.sun[0]).toBe(0); expect(day.haze).toBeGreaterThan(4 * hourAt(14).haze); expect(night.zenith[2]).toBeGreaterThan(5 * hourAt(22).zenith[2]); expect(day.sky[1]).toBeGreaterThan(night.sky[1]);
+    const day = under(hourAt(14), WEATHER.rain), night = under(hourAt(22), WEATHER.rain); expect(day.sun[0]).toBe(0); expect(night.haze).toBeGreaterThan(4 * hourAt(22).haze); expect(night.zenith[2]).toBeGreaterThan(5 * hourAt(22).zenith[2]); expect(day.sky[1]).toBeGreaterThan(night.sky[1]);
     expect(under(hourAt(14), WEATHER.dry)).toMatchObject({ sun: hourAt(14).sun, sky: hourAt(14).sky, haze: hourAt(14).haze });
   });
   it('wets a street in a minute, strikes now and then, and leans the rain with the wind', () => {

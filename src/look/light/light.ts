@@ -4,6 +4,7 @@ import * as THREE from 'three/webgpu';
 import { cameraPosition, clamp, dot, float, max, mix, normalize, positionWorld, smoothstep, uniform, vec3 } from '../tsl';
 import { normalWorld, roughness } from 'three/tsl';
 import { LAMP, type Sun } from './bake';
+import { burning } from './hours';
 import { Grids, PHONE, FINE, COARSE } from './grids';
 import { Near, NEAREST } from './near';
 import type { Ask } from './worker';
@@ -20,15 +21,15 @@ export const pack = (all: readonly Source[]): Float32Array => Float32Array.from(
 class CityLightNode extends (THREE as N).AnalyticLightNode {
   static get type(): string { return 'CityLightNode'; }
   setup(builder: N): void {
-    const { grids, near, sky, ground, gain, shine, parts, mirrored } = (this as N).light as CityLight, { context } = builder, n: N = normalWorld, p: N = positionWorld;
+    const { grids, near, sky, ground, gain, thrown, shine, lift, wide, parts, mirrored } = (this as N).light as CityLight, { context } = builder, n: N = normalWorld, p: N = positionWorld;
     context.reflectedLight.directDiffuse.toStack(); context.reflectedLight.directSpecular.toStack();
     if (parts.grid) {
-      const g = grids.read(p, n), up: N = n.y.mul(0.5).add(0.5), all: N = mix(ground, sky, up).mul(g.sky);
-      context.irradiance.addAssign(g.lamps.mul(near.rest(p)).add(g.bounce).mul(gain).add(all));
+      const g = grids.read(p, n), up: N = n.y.mul(0.5).add(0.5), all: N = mix(ground, sky, up).mul(g.sky.mul((lift as N).x).add((lift as N).y));
+      context.irradiance.addAssign(g.lamps.mul(near.rest(p)).mul(gain).add(g.bounce.mul(thrown)).add(all));
       // what a wet face mirrors when no true mirror is there: the light of the air along the way it looks, soft
       const eye: N = normalize(p.sub(cameraPosition)), r: N = eye.sub(n.mul(dot(eye, n).mul(2))), one = grids.air(p.add(r.mul(2.6))), two = grids.air(p.add(r.mul(7.5)));
       const soft: N = mirrored ? float(1).sub(mirrored(p).mul(clamp(n.y, 0, 1))) : float(1);
-      context.radiance.addAssign(one.light.mul(0.45).add(two.light.mul(0.55)).mul(shine.div(Math.PI)).mul(mix(float(1), float(0.6), roughness as N)).add(sky.mul(two.sky.mul(clamp(r.y.mul(1.5).add(0.25), 0, 1)).div(Math.PI))).mul(soft));
+      context.radiance.addAssign(one.light.mul(0.45).add(two.light.mul(0.55)).mul(shine.div(Math.PI)).mul(mix(float(1), float(0.6), roughness as N)).add(sky.mul(two.sky.mul((wide as N).x).mul(clamp(r.y.mul(1.5).add((wide as N).y), 0, 1)).div(Math.PI))).mul(soft));
     }
     if (parts.near) near.each(p, (way, colour) => builder.lightsNode.setupDirectLight(builder, this, { lightDirection: way.transformDirection(cameraView()), lightColor: colour }));
   }
@@ -43,13 +44,25 @@ export class CityLight extends THREE.Light {
   /** a second worker for what cannot wait two seconds behind a bake: what a new lamp sees, and where the rain lands */
   private readonly quick: Worker;
   /** the sky's light on a face turned up, and what comes from below; the grids' and the soft mirror's gain */
-  readonly sky = uniform(new THREE.Color(0.1, 0.16, 0.26)); readonly ground = uniform(new THREE.Color(0.02, 0.03, 0.04)); readonly gain = uniform(0.4); readonly shine = uniform(0.4);
+  readonly sky = uniform(new THREE.Color(0.1, 0.16, 0.26)); readonly ground = uniform(new THREE.Color(0.02, 0.03, 0.04)); readonly gain = uniform(0.4); /** the same for light that walls throw back: more by day (hours.ts) */ readonly thrown = uniform(0.4); readonly shine = uniform(0.4);
+  /** the open sky's part on every face: times this, and at least so much of it, so that no wall sinks to black */
+  readonly lift = uniform(new THREE.Vector2(1, 0));
+  /** the sky in a wet sheen: times this, and how far below level a face may look and still mirror some (0.25: a little) */
+  readonly wide = uniform(new THREE.Vector2(1, 0.25));
   readonly parts: Record<'grid' | 'near', boolean>;
   /** TSL: 1 where a true mirror shows what a face mirrors (mirror.ts). Set it before the first frame. */
   mirrored?: (p: N) => N;
   sun: Sun = { dir: [0.3, 0.9, 0.2], colour: [0, 0, 0] };
   /** by circuit, 0 to 1 */
   power: Float32Array = new Float32Array(256).fill(1);
+  /** by lamp, 0 to 1: put out where the day is bright (hours.ts). `daylight` settles it by the hour */
+  burns: Float32Array; private open: Float32Array | null = null; readonly day = uniform(0);
+  daylight(day: number): void { this.day.value = day; this.settle(); }
+  private settle(): void {
+    if (!this.open) return; let most = 0; const now = this.open.map((o) => burning(o, this.day.value as number)); for (let i = 0; i < now.length; i++) most = Math.max(most, Math.abs(now[i] - this.burns[i]));
+    // (the near lamps follow at once; the grids are made again only for a change that shows)
+    if (most > 0.15) { this.burns = now; this.again(); }
+  }
   /** ms of the last bake of each grid, in the worker, and of the slowest write here */
   readonly took = { fine: 0, coarse: 0, write: 0, bakes: 0 };
   private busy = false; private stale = { fine: true, coarse: true }; private want: [number, number, number] = [0, 0, 0]; private waiting: (() => void)[] = [];
@@ -57,14 +70,14 @@ export class CityLight extends THREE.Light {
   constructor(renderer: THREE.WebGPURenderer, public solids: readonly Turned[], public lamps: readonly Source[], o: LightOpts = {}) {
     super(0xffffff, 1);
     this.parts = { grid: true, near: true, ...o.parts };
-    const size = o.phone ? PHONE : { fine: FINE, coarse: COARSE }, list = pack(lamps); this.grids = new Grids(renderer, size.fine, size.coarse);
+    const size = o.phone ? PHONE : { fine: FINE, coarse: COARSE }, list = pack(lamps); this.burns = new Float32Array(lamps.length).fill(1); this.grids = new Grids(renderer, size.fine, size.coarse);
     this.near = new Near(list, (l) => this.send({ do: 'round', lamps: l }), o.most ?? (o.phone ? 12 : NEAREST));
     this.worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
     this.quick = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
     this.worker.onmessage = this.quick.onmessage = ({ data }) => {
       if (data.did === 'roofs') this.roofed?.(data);
       else if (data.did === 'round') this.near.saw(data.lamp, data.map);
-      else { this.busy = false; this.took[data.which as 'fine' | 'coarse'] = data.ms; this.took.bakes++; this.grids[data.which as 'fine' | 'coarse'].take(data); }
+      else { this.busy = false; this.took[data.which as 'fine' | 'coarse'] = data.ms; this.took.bakes++; this.grids[data.which as 'fine' | 'coarse'].take(data); if (data.open) { this.open = data.open; this.settle(); } }
     };
     const boxes = upright(solids); this.worker.postMessage({ do: 'open', ...size, boxes, lamps: list } satisfies Ask); this.quick.postMessage({ do: 'open', ...size, boxes, lamps: list, quick: true } satisfies Ask);
   }
@@ -80,7 +93,7 @@ export class CityLight extends THREE.Light {
   /** Once a frame, before it is drawn. */
   follow(eye: THREE.Vector3, dt: number, flicker?: (lamp: number) => number): void {
     const { fine, coarse } = this.grids, f = fine.block, c = coarse.block, t = performance.now();
-    this.near.follow(eye, dt, this.power, flicker); fine.follow(eye, dt);
+    this.near.follow(eye, dt, this.power, (l) => this.burns[l] * (flicker?.(l) ?? 1)); fine.follow(eye, dt);
     for (const g of [fine, coarse]) if (g.busy) { if (g.step() && !this.stale.fine && !this.stale.coarse && !this.busy) for (const w of this.waiting.splice(0)) w(); break; }
     this.took.write = Math.max(this.took.write * 0.995, performance.now() - t);
     // the fine grid's middle, in whole steps of six cells
@@ -89,7 +102,7 @@ export class CityLight extends THREE.Light {
     if (this.busy) return;
     const which = this.stale.coarse && !coarse.busy && (!coarse.low || !this.stale.fine || this.took.bakes % 2) ? 'coarse' : this.stale.fine && coarse.low !== null && !fine.busy ? 'fine' : null; if (!which) return;
     this.stale[which] = false; this.busy = true;
-    this.send({ do: 'bake', which, low: which === 'fine' ? this.want : [-c.nx / 2, -c.ny / 2, -c.nz / 2], power: this.power.slice(), sun: this.sun });
+    this.send({ do: 'bake', which, low: which === 'fine' ? this.want : [-c.nx / 2, -c.ny / 2, -c.nz / 2], power: this.power.slice(), sun: this.sun, burns: this.burns });
   }
   /** when all that was asked for is in */
   settled(): Promise<void> { return new Promise((r) => this.waiting.push(r)); }
