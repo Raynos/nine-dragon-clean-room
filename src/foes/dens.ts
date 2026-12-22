@@ -22,6 +22,8 @@ export interface Den {
   /** Sent by a quest: once cleared, cleared for good; they do not give a fight up; and what was done to them stays done when
    *  the hero goes away */
   once?: boolean;
+  /** as long as some of it are down, the rest keep their wounds */
+  wounds?: boolean;
   /** Bystanders can walk past. Fight only after an intervention or a hit. */
   passive?: boolean;
   /** Delay after a clear, in fight seconds. Never refill on top of the player. */
@@ -64,13 +66,14 @@ export class Dens {
     d.foes = []; d.in = false; d.clearedAt = this.fight.time; d.dead.clear(); d.left.clear();
     d.den = { ...d.den, once: true };
   }
-  /** A saved camp retains its cooldown and the posts that are already empty. */
-  restore(id: string, remaining: number, missing: readonly number[] = []): void {
+  /** A saved camp retains its cooldown and the posts that are already empty. `left`: the health of the others, 0 to 1, by place */
+  restore(id: string, remaining: number, missing: readonly number[] = [], left: Readonly<Record<number, number>> = {}): void {
     const d = this.live.get(id);
     if (!d || d.in || d.den.once) return;
     const since = this.fight.time + remaining - (d.den.respawn ?? FOES.respawn);
     if (missing.length) {
       d.dead = new Set(missing);
+      d.left = new Map(Object.entries(left).map(([n, x]) => [Number(n), x]));
       d.deadAt = since;
     } else {
       d.clearedAt = since;
@@ -155,7 +158,11 @@ export class Dens {
       if (nav.lineClear(p, to) || nav.path(p, to)) return p;
     }
   }
-  private empty(d: Camp): void { for (const x of d.foes) { if (d.den.once && x.alive && x.place >= 0) d.left.set(x.place, x.hp / x.maxHp); this.fight.remove(x); } d.foes = []; d.in = false; }
+  private empty(d: Camp): void {
+    const whole = this.whole(d);
+    for (const x of d.foes) { if (!whole && x.alive && !x.yielded && x.place >= 0) d.left.set(x.place, x.hp / x.maxHp); this.fight.remove(x); }
+    d.foes = []; d.in = false;
+  }
   private fill(d: Camp): void {
     const entrance = d.clearedAt !== -Infinity ? d.den.callAt : undefined;
     const arrivals: Vec[] = [];
@@ -167,7 +174,7 @@ export class Dens {
     d.in = true;
     d.clearedAt = -Infinity;
     // (the dead stay dead: for good, if a quest sent them; else until somebody else has had time to come)
-    if (!d.den.once && this.fight.time - d.deadAt >= (d.den.respawn ?? FOES.respawn)) d.dead.clear();
+    if (!d.den.once && this.fight.time - d.deadAt >= (d.den.respawn ?? FOES.respawn)) { d.dead.clear(); d.left.clear(); }
     let lead = FOES.race.lead;
     for (const [n, x] of d.den.foes.entries()) {
       if (d.dead.has(n)) continue;
@@ -196,6 +203,15 @@ export class Dens {
   reset(): void { for (const d of this.live.values()) { for (const x of d.foes) if (!x.alive && x.place >= 0) this.remember(d, x.place); this.empty(d); d.left.clear(); } }
   /** sent here for a fight that has to be fought */
   keeps(id: string): boolean { return !!this.live.get(id)?.den.once; }
+  /** do those who go home get well there? */
+  heals(id: string): boolean { const d = this.live.get(id); return !d || this.whole(d); }
+  private whole(d: Camp): boolean { return !d.den.once && !(d.den.wounds && (d.dead.size > 0 || d.foes.some((x) => x.place >= 0 && (x.yielded || !x.alive)))); }
+  /** what health each who still stands has, 0 to 1, by his place, whether he is there now or not. Nothing, if they get well */
+  wounds(id: string): Record<number, number> {
+    const d = this.live.get(id);
+    if (!d || this.whole(d)) return {};
+    return Object.fromEntries(d.in ? d.foes.filter((x) => x.alive && !x.yielded && x.place >= 0).map((x) => [x.place, x.hp / x.maxHp]) : d.left);
+  }
   mirrorBroken(id: string): boolean { return this.live.get(id)?.den.mirrorBroken === true; }
   jets(id: string): readonly Vec[] { return this.live.get(id)?.den.jets ?? []; }
   /** Distance from uncleared ground. A voluntary challenge that is still

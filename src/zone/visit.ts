@@ -16,6 +16,7 @@ import personPart from './parts/person';
 import spotPart, { type Spot } from './parts/spot';
 import storyPart from './parts/story';
 import timePart from './parts/time';
+import wheelsPart, { type Wheels } from './parts/wheels';
 import wonPart, { type Won } from './parts/won';
 import type { Vec } from '../core/hook';
 import type { Gear } from '../game/items';
@@ -41,13 +42,15 @@ export class City {
   beat(id: string): void { this.camps.beaten[id] = this.clock.now; delete this.camps.thinned[id]; }
   /** one of a camp is down, by his place in it, and stays down until somebody else has had time to come */
   thin(id: string, place: number, after = CAMP_BACK): void {
-    const now = this.clock.now, was = this.camps.thinned[id], t = was && was.until > now ? was : { from: now, until: 0, down: [] };
-    this.camps.thinned[id] = { from: t.from, until: now + after, down: t.down.includes(place) ? t.down : [...t.down, place] };
+    const now = this.clock.now, was = this.camps.thinned[id], t = was && was.until > now ? was : { from: now, until: 0, down: [], hurt: {}, seen: now }, { [place]: _, ...hurt } = t.hurt;
+    this.camps.thinned[id] = { from: t.from, until: now + after, down: t.down.includes(place) ? t.down : [...t.down, place], hurt, seen: t.seen };
   }
-  /** who of it is down now, and how long until it is full (s) */
-  thinned(id: string): { down: readonly number[]; back: number } {
+  /** what health those who still stand have, 0 to 1, by their places. Only a camp that is half beaten keeps it */
+  hurt(id: string, hurt: Readonly<Record<number, number>>): void { const t = this.camps.thinned[id]; if (t && t.until > this.clock.now) { t.hurt = { ...hurt }; t.seen = this.clock.now; } }
+  /** who of it is down now, how the others are, and how long until it is full (s) */
+  thinned(id: string): { down: readonly number[]; back: number; hurt: Readonly<Record<number, number>> } {
     const t = this.camps.thinned[id], back = t ? t.until - this.clock.now : 0;
-    return back > 0 ? { down: t.down, back } : { down: [], back: 0 };
+    return back > 0 ? { down: t.down, back, hurt: t.hurt } : { down: [], back: 0, hurt: {} };
   }
   /** where a rare is now, if it is about and nobody has had it lately */
   rare(r: Round): string | null { return (this.camps.rares[r.id] ?? -Infinity) + RARE_BACK > this.clock.now ? null : whereabouts(r, this.clock); }
@@ -67,6 +70,10 @@ export class Visit {
   readonly counter: Counter;
   /** what he has looked at for a full second, by name */
   readonly looked: Looked;
+  /** wheels half wound (play/wheel.ts) */
+  readonly wheels: Wheels;
+  /** whoever has something to tell the save just before it is written */
+  readonly before: (() => void)[] = [];
   constructor(readonly city: City, shelf: Shelf | null, slot = '1', parts: readonly AnyPart[] = PARTS, book: Book = story()) {
     this.file = new HeroFile(shelf, slot, parts);
     this.quests = new Quests(book, this.file.mine.get(storyPart));
@@ -79,6 +86,9 @@ export class Visit {
     this.earner = new Earner(this.file.hero.get(personPart), `${slot}/${city.clock.now}`);
     this.quests.onEvent((e) => { if (e.type === 'step_done' && typeof e.step.goal.foes === 'string') delete this.won.fallen[e.step.goal.foes]; });
     this.quests.onEvent((e) => { if (e.type === 'over' && e.how === 'done' && !e.quest.stands) this.earner.over(e.quest); });
+    this.wheels = this.file.mine.get(wheelsPart);
+    // (a step or a quest that is over needs its wheels no more)
+    this.quests.onEvent((e) => { const of = e.type === 'step_done' ? `${e.quest.id}.${e.step.id}.` : e.type === 'over' ? `${e.quest.id}.` : null; if (of) for (const k of Object.keys(this.wheels)) if (`${k}.`.startsWith(of)) delete this.wheels[k]; });
     this.quests.onEvent((e) => { if (e.type === 'step_done') for (const c of e.step.counts ?? []) if (this.quests.holds(c.when)) this.counter.move(c); });
   }
   /** the hour he sees: his mission's, or the city's */
@@ -95,5 +105,5 @@ export class Visit {
     const f: Facts = { dt: w.dt, level: w.level, calm: w.calm, near: (p, r, dy) => w.near(p, r, dy), beaten: (x) => w.beaten(x), aboard: (x) => w.aboard(x), count: (line) => this.counter.of(line), looked: (at) => this.looked.has(at) };
     this.earner.person.played += f.dt; this.quests.tick(f); this.streets.tick(f);
   }
-  keep(): Kept { const mine = this.file.keep(), all = this.city.file.keep(); return mine === 'kept' ? all : mine; }
+  keep(): Kept { for (const f of this.before) f(); const mine = this.file.keep(), all = this.city.file.keep(); return mine === 'kept' ? all : mine; }
 }

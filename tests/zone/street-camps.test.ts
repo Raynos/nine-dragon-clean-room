@@ -21,7 +21,12 @@ async function open(s: Shelf, held = true, slot = '1') {
   const fell = (place: number) => { const f = r.fight.dens.of(DEN.id).find((x) => x.place === place)!; f.hit({ amount: 99999, poise: 0, knock: 0, heavy: true, dx: 0, dz: -1 }); };
   const run = (secs: number) => { r.run(secs, () => { visit.city.tick(1 / 60); r.fighter.hp = r.fighter.maxHp; return false; }); };
   run(0.2);
-  return { visit, there, fell, run, close: () => visit.keep() };
+  /** health of each who stands, 0 to 1, by place */
+  const health = () => Object.fromEntries(r.fight.dens.of(DEN.id).filter((f) => f.alive).map((f) => [f.place, Math.round(f.hp / f.maxHp * 100) / 100]));
+  const wound = (place: number, to: number) => { const f = r.fight.dens.of(DEN.id).find((x) => x.place === place)!; f.hp = Math.round(f.maxHp * to); };
+  /** he goes so far off that the camp is taken away, and comes back */
+  const away = () => { r.hero.teleport({ x: 0, y: 50, z: 6 }); for (const f of r.fight.dens.of(DEN.id)) f.awake = false; const b = DEN.box as { min: { z: number }; max: { z: number } }, was = [b.min.z, b.max.z]; b.min.z -= 200; b.max.z -= 200; run(0.1); const gone = there().length; [b.min.z, b.max.z] = was; run(0.1); return gone; };
+  return { r, visit, there, fell, run, health, wound, away, close: () => visit.keep() };
 }
 
 describe('a street camp', () => {
@@ -53,14 +58,67 @@ describe('a street camp', () => {
   });
 });
 
+describe('the wounded of a street camp', () => {
+  const rounded = (x: Record<string, number>): Record<string, number> => Object.fromEntries(Object.entries(x).map(([k, v]) => [k, Math.round(v * 10) / 10]));
+  it('that is half beaten are as he left them: when he walks away, when the page opens again, and for the other hero', async () => {
+    const s = shelf(), a = await open(s);
+    a.fell(1); a.wound(2, 0.4); a.wound(3, 0.7); a.run(0.1);
+    const left = { 0: 1, 2: 0.4, 3: 0.7 };
+    expect(rounded(a.health())).toEqual(left);
+    expect(a.away(), 'they were taken away').toBe(0);
+    expect(rounded(a.health())).toEqual(left);
+    a.close();
+    const b = await open(s, true, '2');
+    expect(rounded(b.health())).toEqual(left);
+    b.close();
+    expect(rounded((await open(s)).health()), 'he only looked, and changed nothing').toEqual(left);
+  });
+  it('do not get well on the way home from a chase', async () => {
+    const chased = async (down: boolean): Promise<number> => {
+      const a = await open(shelf());
+      if (down) a.fell(1);
+      a.wound(2, 0.4); a.run(0.1);
+      // (he is far above them, until they turn round and are home)
+      const f = a.r.fight.dens.of(DEN.id).find((x) => x.place === 2)!;
+      a.r.fight.dens.engage(DEN.id); a.run(1);
+      for (let n = 0; n < 60 * 60 && (f.awake || f.st === 'home'); n++) { a.r.hero.teleport({ x: 0, y: 90, z: 6 }); a.run(1 / 60); }
+      expect([f.awake, f.st]).toEqual([false, 'idle']);
+      return a.health()[2];
+    };
+    expect(await chased(true)).toBeCloseTo(0.4, 1);
+    expect(await chased(false), 'nobody is down: they had their rest, and are whole').toBe(1);
+  }, 60_000);
+  it('are whole again when others have had time to come, and when he falls', async () => {
+    const s = shelf(), a = await open(s);
+    a.fell(0); a.wound(2, 0.4); a.run(0.1); a.close();
+    const b = await open(s);
+    expect(rounded(b.health())).toEqual({ 1: 1, 2: 0.4, 3: 1 });
+    b.r.fight.revive({ x: 0, y: 50, z: 6 }); b.run(0.2); b.close();
+    const c = await open(s);
+    expect(rounded(c.health()), 'the save does not bring the wound back').toEqual({ 1: 1, 2: 1, 3: 1 });
+    c.wound(3, 0.5); c.run(0.1); c.close();
+    c.visit.city.tick(CAMP_BACK + 1); c.close();
+    expect(rounded((await open(s)).health())).toEqual({ 0: 1, 1: 1, 2: 1, 3: 1 });
+  });
+});
+
 describe('two pages that thin one camp', () => {
   const camps = (x: Partial<Camps>): Camps => ({ beaten: {}, rares: {}, thinned: {}, ...x }), merge = campsPart.merge!;
-  const t = (from: number, until: number, ...down: number[]) => ({ thinned: { c: { from, until, down } } });
+  const t = (from: number, until: number, ...down: number[]) => ({ thinned: { c: { from, until, down, hurt: {}, seen: from } } });
   it('count together, unless it was full in between or has been beaten since', () => {
-    expect(merge(camps(t(0, 600, 1)), camps(t(100, 700, 0, 1))).thinned.c).toEqual({ from: 0, until: 700, down: [0, 1] });
+    expect(merge(camps(t(0, 600, 1)), camps(t(100, 700, 0, 1))).thinned.c).toMatchObject({ from: 0, until: 700, down: [0, 1] });
     expect(merge(camps(t(0, 600, 1)), camps(t(650, 1250, 2))).thinned.c.down).toEqual([2]);
     expect(merge(camps(t(0, 600, 1)), camps({ beaten: { c: 200 } })).thinned).toEqual({});
     expect(merge(camps(t(900, 1500, 1)), camps({ beaten: { c: 200 } })).thinned.c.down).toEqual([1]);
+  });
+  it('believe whoever saw the wounded last, and nobody is both down and wounded', () => {
+    const one = (seen: number, hurt: Record<number, number>, ...down: number[]): Camps => camps({ thinned: { c: { from: 0, until: 600, down, hurt, seen } } });
+    for (const [a, b] of [[one(50, { 2: 0.4, 3: 0.2 }, 1), one(90, { 2: 0.9 }, 0)], [one(90, { 2: 0.9 }, 0), one(50, { 2: 0.4, 3: 0.2 }, 1)]]) expect(merge(a, b).thinned.c).toMatchObject({ down: [0, 1], hurt: { 2: 0.9 }, seen: 90 });
+    expect(merge(one(90, { 2: 0.9, 3: 0.5 }, 0), one(50, {}, 3)).thinned.c.hurt).toEqual({ 2: 0.9 });
+  });
+  it('a save from before the wounds were kept, or a damaged one, has none', () => {
+    const c = (x: object) => campsPart.read({ thinned: { c: { from: 0, until: 9, down: [1], ...x } } }).thinned.c.hurt;
+    expect([c({}), c({ hurt: [0.5] }), c({ hurt: { 1: 0.5, 2: 'half', 3: 0, 4: 7, x: 0.5 } })]).toEqual([{}, {}, {}]);
   });
   it('a damaged save is a full camp', () => { expect(campsPart.read({ thinned: { c: { down: 'all' }, d: null, e: { until: 9, down: [-1, 2.5] } } }).thinned).toEqual({}); });
 });

@@ -1,21 +1,30 @@
-// The camps of a street in a fight, held to the city's save: who is down stays down when the page closes, and an empty
-// camp stays empty as long as the city says. Nothing of it knows which camp it is.
+// The camps of a street in a fight, held to the city's save: who is down stays down when the page closes, those who still
+// stand keep their wounds, and an empty camp stays empty as long as the city says. Nothing of it knows which camp it is.
 import type { Fight } from '../combat/fight';
 import type { Den } from '../foes/dens';
 import { CAMP_BACK, type Visit } from './visit';
 
 const after = (d: Den): number => d.respawn ?? CAMP_BACK;
-/** what a den needs to fill again when the city says so */
-export const camp = (d: Den): Den => ({ ...d, respawn: after(d) });
+/** what a den needs to fill again when the city says so, and to stay half beaten until then */
+export const camp = (d: Den): Den => ({ ...d, respawn: after(d), wounds: true });
 
 /** Puts the camps as the city has them, before the first tick, and tells the city what becomes of them. `soon`: something
  *  worth keeping has happened */
 export function holdCamps(fight: Fight, visit: Visit, dens: readonly Den[], soon: () => void = () => {}): void {
-  const { city } = visit, mine = new Map(dens.filter((d) => !d.once).map((d) => [d.id, d]));
+  const { city } = visit, mine = new Map(dens.filter((d) => !d.once).map((d) => [d.id, d])), told = new Map<string, string>();
+  const hurt = (id: string): Record<number, number> => Object.fromEntries(Object.entries(fight.dens.wounds(id)).filter(([, x]) => x < 1).map(([n, x]) => [n, Math.round(x * 1000) / 1000]));
   for (const d of mine.values()) {
     const back = city.campBack(d.id, after(d)), t = city.thinned(d.id);
-    if (back > 0) fight.dens.restore(d.id, back); else if (t.down.length) fight.dens.restore(d.id, t.back, t.down);
+    if (back > 0) fight.dens.restore(d.id, back); else if (t.down.length) fight.dens.restore(d.id, t.back, t.down, t.hurt);
+    told.set(d.id, JSON.stringify(hurt(d.id)));
   }
+  // (only what changed here: another page may know better about the rest)
+  visit.before.push(() => {
+    for (const id of mine.keys()) {
+      const now = hurt(id), s = JSON.stringify(now);
+      if (s !== told.get(id)) { told.set(id, s); city.hurt(id, now); }
+    }
+  });
   fight.on((e) => {
     if (e.type !== 'kill') return;
     const d = mine.get(e.foe.den);

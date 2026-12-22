@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { askFaults, Asking, type Ask, type Hands, type Heard } from '../../src/play/ask';
+import { Wheel } from '../../src/play/wheel';
+import { Book } from '../../src/zone/book';
+import wheelsPart from '../../src/zone/parts/wheels';
+import type { Quest } from '../../src/zone/quest';
+import type { Shelf } from '../../src/zone/saves';
+import { City, Visit } from '../../src/zone/visit';
 
 /** buttons that go down and up at set times (s), and what a press makes of them */
 class Script implements Hands {
@@ -85,6 +91,34 @@ describe('a press', () => {
     expect(a.share).toBeGreaterThan(0.5);
     a.stop(); expect(a.tick(hands)).toBe(null); expect(a.start().share).toBe(0);
   });
+});
+describe('a wheel half wound', () => {
+  const wheel: Ask = { button: E, how: 'wind', secs: 6, times: 12 }, STEP: Quest = { id: 'gate', kind: 'job', name: 'The gate', level: 1, place: 'x', steps: [{ id: 'wind', text: 'Wind it', goal: { do: 'press', at: 'x', ask: { ...wheel } } }, { id: 'go', text: 'Go', goal: { do: 'go', at: 'x' } }] };
+  const store = (): Shelf => { const m = new Map<string, string>(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v), removeItem: (k) => void m.delete(k) }; };
+  const open = (s: Shelf): Visit => new Visit(new City(s), s, '1', undefined, new Book([STEP]));
+  /** holds the button for so long, and closes the page with it still down */
+  const wind = (v: Visit, secs: number): Asking => {
+    const w = new Wheel(v.wheels, 'gate.wind', wheel).start(), hands = new Script([[E, 0.1, 99]]);
+    for (let n = 0; n <= (secs + 0.1) * 60; n++) { hands.t = n / 60; w.tick(hands); }
+    v.keep();
+    return w.asking;
+  };
+  it('is as far when the page opens again, by whole teeth, and three openings wind it', () => {
+    const s = store();
+    expect(wind(open(s), 2.2).count).toBe(4);
+    const again = new Wheel(open(s).wheels, 'gate.wind', wheel).start().asking;
+    expect([again.count, again.share]).toEqual([4, 4 / 12]);
+    expect(wind(open(s), 2.2).count).toBe(8);
+    expect(wind(open(s), 2.2).done).toBe(true);
+    expect(new Asking(wheel).start().count, 'as it was: nobody asked the save').toBe(0);
+  });
+  it('is forgotten when its step is over, and only that one', () => {
+    const s = store(), v = open(s);
+    v.quests.start('gate'); Object.assign(v.wheels, { 'gate.wind': 0.5, 'gate.wind.2': 0.25, 'gate.winder': 0.5 });
+    v.quests.did('gate', 'wind'); v.keep();
+    expect(open(s).wheels).toEqual({ 'gate.winder': 0.5 });
+  });
+  it('a damaged save is a wheel nobody has touched', () => { expect(wheelsPart.read({ a: 'half', b: -1, c: 7, d: 0.5 })).toEqual({ c: 1, d: 0.5 }); expect(wheelsPart.read([1])).toEqual({}); expect(wheelsPart.read(null)).toEqual({}); });
 });
 it('one that cannot be pressed is refused, with reasons', () => {
   const wrong: [unknown, RegExp][] = [[null, /an object/], [{}, /needs a button/], [{ button: E, how: 'twist' }, /no way to press/], [{ button: E, how: 'both' }, /second button/], [{ button: E, how: 'both', with: E }, /the same/],

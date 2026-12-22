@@ -559,7 +559,7 @@ export class Foe {
   private tickHome(): void {
     const f = this.fight;
     // (what was done to them stays done)
-    const keeps = f.dens.keeps(this.den);
+    const keeps = !f.dens.heals(this.den);
     if (!keeps) this.hp = Math.min(this.maxHp, this.hp + this.maxHp * FOES.homeHeal * DT);
     const there = flat(this.pos, this.home) < 0.8 && Math.abs(this.pos.y - this.home.y) < 1.5;
     const lostWay = !there && !this.follow(this.home, this.speed * FOES.homeSpeed);
@@ -576,7 +576,7 @@ export class Foe {
     this.awake = false;
     this.cancelRoute();
     this.cancel();
-    if (this.perched) { if (!this.fight.dens.keeps(this.den)) this.hp = this.maxHp; this.rest = 3; return this.enter('perch'); }
+    if (this.perched) { if (this.fight.dens.heals(this.den)) this.hp = this.maxHp; this.rest = 3; return this.enter('perch'); }
     this.enter('home');
   }
   /** the hero is gone: up, off, round the block, or somewhere no foot can follow */
