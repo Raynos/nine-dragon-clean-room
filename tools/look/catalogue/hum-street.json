@@ -17,5 +17,18 @@
   {"name": "repair-sign", "pack": "ultra-swallow-lamplight-sign-v2", "file": "models__workshop-service.repair-shop-signage.far.glb", "triangles": [1500], "wall": true, "most": 512, "sharp": ".", "turn": [{"from": [130, 215], "to": 6, "sat": 0.95, "val": 0.8}], "words": {".": [{"clear": [0.1, 0.165, 0.68, 0.585], "like": [0.04, 0.25, 0.085, 0.5]}, {"write": "電器修理", "at": [0.385, 0.32], "high": 0.17, "colour": "#ecd9a4", "gap": 0.12}, {"write": "REPAIRS", "at": [0.385, 0.49], "high": 0.09, "colour": "#ecd9a4", "gap": 0.2}]}},
   {"name": "utility-cabinet", "pack": "kestrel-slate-alley-utility-case", "file": "models__kestrel-slate.far.glb", "triangles": [1300], "most": 256, "turn": [{"from": [180, 250], "to": 40, "sat": 0.25, "val": 1.1}]},
   {"name": "extractor", "pack": "ultra-dragon-vein-extractor-v2", "file": "models__dragon-vein.industrial-fan-grille.mid.glb", "triangles": [2200], "wall": true, "most": 128, "turn": [{"from": [130, 215], "to": 40, "sat": 0.3, "val": 0.9}]},
-  {"name": "desk-fan", "pack": "ultra-jade-swallow-oscillating-fan-v2", "file": "runtime__jade-swallow-fan-mid.glb", "triangles": [2600], "most": 128, "turn": [{"from": [130, 215], "to": 24, "sat": 0.4, "val": 1}]}
+  {"name": "desk-fan", "pack": "ultra-jade-swallow-oscillating-fan-v2", "file": "runtime__jade-swallow-fan-mid.glb", "triangles": [2600], "most": 128, "turn": [{"from": [130, 215], "to": 24, "sat": 0.4, "val": 1}]},
+  {"name": "umbrella-plum", "pack": "things", "file": "umbrella_plum.glb", "triangles": [700], "hang": true, "sharp": "^paper|^flash", "most": 256},
+  {"name": "umbrella-swallow", "pack": "things", "file": "umbrella_swallow.glb", "triangles": [700], "hang": true, "sharp": "^paper|^flash", "most": 256},
+  {"name": "umbrella-wave", "pack": "things", "file": "umbrella_wave.glb", "triangles": [700], "hang": true, "sharp": "^paper|^flash", "most": 256},
+  {"name": "umbrella-crane", "pack": "things", "file": "umbrella_crane.glb", "triangles": [700], "hang": true, "sharp": "^paper|^flash", "most": 256},
+  {"name": "transformer", "pack": "things", "file": "transformer.glb", "triangles": [2400], "sharp": "^paper|^flash", "most": 256},
+  {"name": "cable-drum", "pack": "things", "file": "cable_drum.glb", "triangles": [1800], "sharp": "^paper|^flash", "most": 256},
+  {"name": "hall-frame", "pack": "things", "file": "hall_frame.glb", "triangles": [900], "wall": true, "sharp": "^paper|^flash", "most": 256},
+  {"name": "hall-leaf-left", "pack": "things", "file": "hall_leaf_left.glb", "triangles": [1200], "sharp": "^paper|^flash", "most": 256},
+  {"name": "hall-leaf-right", "pack": "things", "file": "hall_leaf_right.glb", "triangles": [1200], "sharp": "^paper|^flash", "most": 256},
+  {"name": "hall-lever", "pack": "things", "file": "hall_lever.glb", "triangles": [700], "wall": true, "sharp": "^paper|^flash", "most": 256},
+  {"name": "umbrella-tub", "pack": "ultra-cloud-terrace-last-shower-18-umbrella-stand-v2", "file": "models__last-shower-umbrella.far.glb", "triangles": [1500], "most": 128, "turn": [{"from": [100, 190], "to": 95, "sat": 0.7, "val": 0.6}]},
+  {"name": "folded-umbrella", "pack": "ultra-moonmoth-parasol-v2", "file": "models__street-clutter.folded-parasol-far.glb", "triangles": [1200], "most": 256, "words": {"atlas": [{"clear": [0.59, 0.945, 0.69, 0.98], "like": [0.52, 0.93, 0.55, 0.98]}]}},
+  {"name": "mending-frame", "pack": "kite-village-plum-rain-parasol-jig-06-original", "file": "models__plum-rain-parasol-jig-06-far.glb", "triangles": [3200], "most": 256, "sharp": "painted oilpaper|maker plate", "mosts": {"maker": 64}, "turn": [{"from": [20, 60], "to": 38, "sat": 0.85, "val": 0.8}], "words": {"maker plate": [{"clear": [0.12, 0.57, 0.9, 0.73], "like": [0.12, 0.76, 0.9, 0.83]}]}}
 ] }
