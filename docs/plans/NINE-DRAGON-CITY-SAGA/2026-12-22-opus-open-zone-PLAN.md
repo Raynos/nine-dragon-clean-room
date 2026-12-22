@@ -1,6 +1,6 @@
 # Nine Dragon: the open zone
 
-> **State:** open, 2026-12-22, 15:50. This is the plan being built. It replaces the
+> **State:** open, 2026-12-22, 16:18. This is the plan being built. It replaces the
 > [Both Hands mega build](2026-12-22-opus-both-hands-mega-build-PLAN.md), which stays as
 > the reference for its rows, budgets and numbers. Where the two differ, this one counts.
 
@@ -13,20 +13,22 @@ the next: you find them in the streets, and when one ends you are still standing
 The lead updates this table with every delivery. "Live" means it can be played from the
 public game's own address. Nothing else counts as delivered.
 
-| Part                      | State                                            |
-|---------------------------|--------------------------------------------------|
-| Free place                | Live: one street, two camps, an elite, a rare    |
-| Way in from the title     | Written, not live                                |
-| The city as one world     | Walks on its own page; not in the game           |
-| Districts open            | 0 of 24                                          |
-| Main quest                | Missions 1 to 4 live, joined end to end          |
-| Missions begun in a street| None                                             |
-| Side stories              | 30 as data, none in the game                     |
-| Shops and food            | Parts exist, none in the game                    |
-| Activities                | 24 small games and races on test pages           |
-| Finds and viewpoints      | None                                             |
-| Screen                    | Live: bars, maps, loot, levels. Quests and shops |
-|                           | are being drawn                                  |
+| Part                       | State                                           |
+|----------------------------|-------------------------------------------------|
+| Free place                 | Live: one street, two camps, elites, two rares  |
+| Way in from the title      | Live                                            |
+| Newcomer's test            | 118 s until dull; the goal is ten minutes       |
+| The city as one world      | Opens in the game, not linked: saving, defeat   |
+|                            | and coming back are untried there               |
+| Districts open             | 0 of 24; six are being built                    |
+| Main quest                 | Missions 1 to 4 live, 5 is on main              |
+| Missions begun in a street | Mission 2 as data, none live                    |
+| Side stories               | 30 as data, none in the game                    |
+| Shops and food             | The smith is live                               |
+| Activities                 | 24 small games and races on test pages          |
+| Finds and viewpoints       | Live: 13 finds, 3 viewpoints; played by nobody  |
+|                            | but their builder                               |
+| Screen                     | Live: bars, maps, loot, levels, log, shop       |
 
 ## What the player gets
 
