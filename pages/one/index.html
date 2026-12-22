@@ -5,6 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
 <meta name="theme-color" content="#07090d" />
 <title>Nine Dragon: One Hand</title>
+<script>
+  // A file may not come: the server is busy for a moment (GitHub answers 503 right after a new version), the version he plays was replaced, the line
+  // broke. What the scripts fetch is asked for four times. A script itself cannot be asked for again in the same page: it is fetched until it
+  // comes, three times at most, and then the page opens once more, with his mission and his save. Only when that has happened twice is he told.
+  // First in the head and not in page.ts, for it may be page.ts that does not come. Progress is a new file, or a step page.ts names (data-step).
+  (() => {
+    const root = document.documentElement, KEY = 'one.again', get = window.fetch.bind(window), rest = (ms) => new Promise((r) => setTimeout(r, ms)), missing = new Set(); let was = '', idle = 0, why = '', on = false, had = 0;
+    try { had = Number(sessionStorage.getItem(KEY)) || 0; } catch { had = 9; }
+    window.fetch = async (what, how) => {
+      for (const ms of [400, 1200, 3000]) {
+        try { const r = await get(what, how); if (r.status < 500 || (how?.method ?? what?.method ?? 'GET') !== 'GET') return r; } catch (e) { if (how?.signal?.aborted || e?.name === 'AbortError' || (how?.method ?? what?.method ?? 'GET') !== 'GET') throw e; }
+        await rest(ms);
+      }
+      return get(what, how);
+    };
+    const comes = async (at) => { for (const ms of [500, 1500, 3000]) { await rest(ms); try { if ((await get(at, { cache: 'reload' })).ok) return; } catch { /* once more */ } } };
+    // (in the middle of a mission too: its save is at this beat)
+    window.openAgain = (reason) => {
+      if (reason) why = reason; const at = /https?:\/\/\S+/.exec(reason ?? '')?.[0]; if (at) missing.add(at); if (on) return true; on = true;
+      const say = (text) => { const w = document.getElementById('wait'); if (w) w.textContent = text; };
+      if (had < 2) { say('Loading'); void rest(300).then(() => Promise.all([...missing].map(comes))).then(() => { try { sessionStorage.setItem(KEY, String(had + 1)); } catch { /* then without */ } location.reload(); }); return true; }
+      document.getElementById('first')?.remove(); document.getElementById('black')?.classList.add('on'); say(`The game does not load. Check your connection and reload the page.${why ? `\n${why}` : ''}`); try { sessionStorage.removeItem(KEY); } catch { /* none */ } return true;
+    };
+    addEventListener('error', (e) => { const t = e.target, at = t?.src || t?.href; if (root.dataset.shown !== 'yes' && at && (t.tagName === 'SCRIPT' || t.tagName === 'LINK')) window.openAgain(`This file did not come: ${at}`); }, true);
+    const bell = setInterval(() => {
+      if (root.dataset.shown === 'yes') { clearInterval(bell); try { sessionStorage.removeItem(KEY); } catch { /* none */ } return; }
+      if (document.hidden || on || root.dataset.step === 'waits') return;
+      const is = `${performance.getEntriesByType('resource').length} ${root.dataset.step ?? ''}`; if (is !== was) { was = is; idle = 0; } else if (++idle >= 20) { clearInterval(bell); window.openAgain(''); }
+    }, 1000);
+  })();
+</script>
 <link rel="stylesheet" href="./page.css" />
 </head>
 <body>
@@ -16,7 +47,7 @@
 <script>
   (() => {
     let kept; try { kept = localStorage.getItem('test-one.mission')?.slice(1); } catch { /* then the first */ }
-    const m = /[?&]m=0*(\d+)/.exec(location.search)?.[1] ?? kept ?? '1', name = { 1: 'One Hand', 2: 'The Rent', 3: 'The Door', 4: 'The Show', 5: 'Nine O’Clock', 6: 'One More Cut' }[m], first = document.getElementById('first');
+    const m = /[?&]m=0*(\d+)/.exec(location.search)?.[1] ?? (/[?&](at|new)=/.test(location.search) ? '1' : kept ?? '1'), name = { 1: 'One Hand', 2: 'The Rent', 3: 'The Door', 4: 'The Show', 5: 'Nine O’Clock', 6: 'One More Cut' }[m], first = document.getElementById('first');
     if (!name) { first.remove(); return; }
     first.dataset.m = m; first.firstElementChild.textContent = name; document.title = `Nine Dragon: ${name}`;
   })();

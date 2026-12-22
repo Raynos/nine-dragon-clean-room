@@ -4,7 +4,8 @@ import type { Input } from '../../src/core/input';
 import type { Page, Row } from '../../src/menu/data';
 import { Menu } from '../../src/menu/menu';
 import { settingsPage } from '../../src/menu/pages/settings';
-import type { Shelf } from '../../src/zone/saves';
+import { forget } from '../../src/menu/slots';
+import { CityFile, type Shelf } from '../../src/zone/saves';
 import { SEEN, TITLES } from './missions';
 
 const nth = (id: string): number => Number(id.slice(1));
@@ -12,6 +13,8 @@ const nth = (id: string): number => Number(id.slice(1));
 export const reached = (shelf: Shelf | null, here: string): string[] => { const far = Math.max(1, nth(here), nth(shelf?.getItem('far') ?? 'm1')); return SEEN.filter((id) => nth(id) <= far); };
 /** he is in it now: from here on he may choose it */
 export function arrived(shelf: Shelf | null, id: string): void { if (!SEEN.includes(id)) return; shelf?.setItem('mission', id); if (nth(id) > nth(shelf?.getItem('far') ?? 'm0')) shelf?.setItem('far', id); }
+/** everything the missions keep: his hero, his city, what he heard and was shown, how far he came. The settings stay */
+export function wipe(shelf: Shelf | null): void { forget(shelf, '1'); for (const k of [new CityFile(shelf, '1', []).key, 'mission', 'far', 'heard', 'shown']) shelf?.removeItem(k); }
 /** what the menu has asked for is done when the page opens again: the page that goes away writes its save once more */
 export const ANEW = 'anew';
 

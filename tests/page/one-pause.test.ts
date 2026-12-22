@@ -4,7 +4,9 @@ import { describe, expect, it } from 'vitest';
 import type { Act, Go } from '../../src/menu/data';
 import type { Shelf } from '../../src/zone/saves';
 import { SEEN, TITLES } from '../../pages/one/missions';
-import { arrived, paused, reached } from '../../pages/one/pause';
+import { toldOn } from '../../src/play/hints';
+import { City, Visit } from '../../src/zone/visit';
+import { arrived, paused, reached, wipe } from '../../pages/one/pause';
 
 const shelfOf = (): Shelf => { const m = new Map<string, string>(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => { m.set(k, v); }, removeItem: (k) => { m.delete(k); } }; };
 const list = (shelf: Shelf, here: string, over: string[] = []) => { const asked: unknown[] = [], page = paused({ shelf, here, resume: () => {}, go: (id, fresh) => { asked.push([id, fresh]); }, whole: () => { asked.push('whole'); }, done: (id) => over.includes(id) }); const rows = (page.rows().find((r) => 'go' in r && r.go === 'Missions') as Go).open().rows() as Act[]; return { asked, rows, press: (n: number) => rows[n].do() }; };
@@ -17,6 +19,11 @@ describe('the missions he may choose', () => {
     const back = list(s, 'm1', []); back.press(1); expect(back.asked).toEqual([['m2', false]]);
   });
   it('forgets everything only when the button is held', () => { const { rows } = list(shelfOf(), 'm1'), all = rows.find((r) => r.act?.startsWith('Begin the whole'))!; expect(all.hold).toBeGreaterThan(0); });
+});
+it('the whole game anew: nothing the missions keep is left', () => {
+  const m = new Map<string, string>(), shelf: Shelf = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => { m.set(k, v); }, removeItem: (k) => { m.delete(k); } };
+  const visit = new Visit(new City(shelf), shelf); visit.quests.start('m1'); visit.keep(); visit.keep(); arrived(shelf, 'm2'); shelf.setItem('heard', '{}'); toldOn(shelf).shown('jump'); expect(m.size).toBeGreaterThan(5);
+  wipe(shelf); expect([...m.keys()]).toEqual([]);
 });
 it('index.html calls every mission as the list does', () => {
   const html = readFileSync(new URL('../../pages/one/index.html', import.meta.url), 'utf8'), is = [...html.matchAll(/(\d): '([^']+)'/g)].map((m) => [`m${m[1]}`, m[2].replace('\\u2019', '’')]); expect(Object.fromEntries(is)).toEqual(TITLES);

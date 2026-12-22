@@ -1,5 +1,5 @@
 // The missions, each from its first picture to its last line (README.md: what fits into what).
-//   ?m=2         that mission; without it, where he was
+//   ?m=2         that mission; without it, where he was (with ?at= or ?new=: the first)
 //   ?at=<beat>   begin at a beat of src/one/m1.ts, whatever the save says      ?new=1   as if he had never been here
 //   ?mute=1      no sound     ?clock=18   another hour     ?ratio=1   fewer pixels     ?still=1   nothing runs by itself: one.go(seconds)
 // Tools read window.one.
@@ -33,7 +33,7 @@ import { alone } from './alone';
 import { after, FINISHED, missionOf, SEEN } from './missions';
 import { OneGame } from './game';
 import { More } from './more';
-import { ANEW, arrived, Pause, paused } from './pause';
+import { ANEW, arrived, Pause, paused, wipe } from './pause';
 import { verdict } from './rules';
 import { Screen } from './stage';
 import type { Cue, Drift, Game, PlayedGame, Playing } from './types';
@@ -45,14 +45,18 @@ const warned = (): Promise<void> => new Promise((go) => {
   const at = document.createElement('div'), on = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Play anyway' }); at.id = 'phone';
   at.append(Object.assign(document.createElement('p'), { textContent: 'Not ready for phones yet. Please play on a computer.' }), on); on.addEventListener('click', () => { at.remove(); go(); }); document.body.append(at);
 });
+/** how far it has come: index.html watches it, and opens the page once more when nothing moves for 20 s */
+const step = (name: string): void => { document.documentElement.dataset.step = name; };
+/** a file that did not come: the page opens once more, if it has not done so already. True: it does */
+const anew = (e: unknown): boolean => /dynamically imported|importing a module|failed to fetch|load failed/i.test(String(e)) && !!(window as { openAgain?: (why: string) => boolean }).openAgain?.(String(e));
 async function boot(): Promise<void> {
-  if (coarse) await warned();
+  if (coarse) { step('waits'); await warned(); } step('begins');
   document.body.classList.add('loading');
-  const shelf = await apart('one'), ask = shelf?.getItem(ANEW); if (ask) { shelf!.removeItem(ANEW); if (ask === 'all') for (const k of Object.keys(localStorage)) if (k.startsWith('test-one.')) shelf!.removeItem(k.slice(9)); }
+  const shelf = await apart('one'), ask = shelf?.getItem(ANEW); if (ask) { shelf!.removeItem(ANEW); if (ask === 'all') wipe(shelf); }
   const city = new City(shelf), visit = new Visit(city, shelf), keeper = new Keeper(visit), input = new Input(canvas), drift: Drift = { gone: 0, speed: 2.5, to: 2.5 };
   // (both at once: the one waits for the graphics chip and the surfaces, the other for its files)
-  const [screen, mission] = await Promise.all([Screen.open(canvas, q), missionOf(q.has('m') ? `m${Number(q.get('m'))}` : shelf?.getItem('mission') ?? 'm1')]), next = after(mission.id); /* (the address without ?m= goes on with it, so not with one that is only being tried) */ arrived(shelf, mission.id);
-  if (!FINISHED.includes(mission.id)) document.body.append(Object.assign(document.createElement('p'), { id: 'rough', textContent: 'Rough version. Not finished.' }));
+  const [screen, mission] = await Promise.all([Screen.open(canvas, q), missionOf(q.has('m') ? `m${Number(q.get('m'))}` : q.has('at') || q.has('new') ? 'm1' : shelf?.getItem('mission') ?? 'm1')]), next = after(mission.id); /* (the address without ?m= goes on with it, so not with one that is only being tried) */ arrived(shelf, mission.id);
+  step('screen'); if (!FINISHED.includes(mission.id)) document.body.append(Object.assign(document.createElement('p'), { id: 'rough', textContent: 'Rough version. Not finished.' }));
   const audio = new AudioEngine(coarse ? 'phone' : 'desktop'), silent = wantsSilence(q, navigator.webdriver), ctx = silent ? null : new AudioContext(), voices = ctx && new Voices(ctx, takesOf); if (silent) audio.setMuted(true); else { listenToPage(audio, document, window); for (const e of ['pointerdown', 'keydown'] as const) addEventListener(e, () => { if (!pause.on) void ctx!.resume(); }); }
   if (q.has('new') || q.has('at') || ask) for (const k of ['heard', 'shown']) shelf?.removeItem(k);
   const heard: Record<string, string[]> = JSON.parse(shelf?.getItem('heard') ?? '{}'), goal = new GoalLine({ says: () => run.goals }), words = new Words(mission.id, { log: new Log(), voices, known: visit.quests, after: (t) => goal.flash(t), heard });
@@ -70,7 +74,7 @@ async function boot(): Promise<void> {
   const open = async (id: string): Promise<PlayedGame> => {
     const is = mission.places[id], g: PlayedGame = 'open' in is ? await is.open({ screen, input, told, drift }) : await OneGame.open(id, screen, await is.build(drift), drift, input, told, is.mark ?? 'start');
     for (const [k, v] of Object.entries({ ...told.story, says: told.says, moves: null, aboard: null, ways: null })) if (!(k in g)) Object.assign(g, { [k]: v });
-    await mission.opened?.(g as Game); return g;
+    step(`place ${id}`); await mission.opened?.(g as Game); step(`people ${id}`); return g;
   };
   // (what a beat brings for the picture and the hands, the page reads from it: the runner knows only its tick)
   const starts = Object.fromEntries(mission.beats.map((b) => [b.id, async (c: Omit<Cue, 'game'>) => {
@@ -100,13 +104,14 @@ async function boot(): Promise<void> {
   };
   run.on((e) => {
     events.push({ type: e.type, id: 'id' in e ? e.id : undefined, t: time });
-    if (e.type === 'opens') dark(true);
+    step(`${e.type} ${'id' in e ? e.id : ''}`); if (e.type === 'opens') dark(true);
     if (e.type === 'beat') { one.at(mission.id, e.id, run.beat.place); const scene = mission.scenes?.[e.id]; if (scene !== undefined) words.enter(scene); words.street(mission.streets?.[e.id] ?? null); if (!document.body.classList.contains('loading')) wait.textContent = ''; const here = run.beat.place; if (here !== seen) { seen = here; cover(); } else dark(false); offer = 0; }
     if (e.type === 'lost') dark(true);
     if (e.type === 'again') { const scene = mission.retry?.[e.id]; if (scene) words.again(scene); }
     if (e.type === 'after') goal.flash(e.text);
     if (e.type === 'over') { playing = null; if (!game) void open(mission.beats.at(-1)!.place).then((g) => { if (mission.ends) g.put(mission.ends); game = g; dark(false); }); wait.textContent = ''; document.body.classList.remove('loading'); words.street(mission.after ?? null); document.body.classList.add('over'); pause.ends(); (next ? $('next') : $('again')).focus({ preventScroll: true }); }
-    if (e.type === 'broken') { document.getElementById('first')?.remove(); console.error(e.id, e.error); wait.textContent = `This part of the mission does not start (${e.id}): ${e.error.message}`; }
+    if (e.type === 'broken' && anew(e.error)) return;
+    if (e.type === 'broken') { step('waits'); document.getElementById('first')?.remove(); console.error(e.id, e.error); wait.textContent = `This part of the mission does not start (${e.id}): ${e.error.message}`; }
   });
   /** opens the page again without its address's questions: at that mission, from its first beat when `anew` says so */
   const to = (id: string, anew: string | null): void => { keeper.now(); shelf?.setItem('mission', id); if (anew) shelf?.setItem(ANEW, anew); const at = new URL(location.href); at.search = ''; if (location.search) location.replace(at); else location.reload(); };
@@ -130,6 +135,7 @@ async function boot(): Promise<void> {
     const was = run.beat.id; run.tick(M.tick); if (run.beat.id !== was && run.phase !== 'on') playing = null;
     if (game && run.phase === 'on') hintsOf(game).tick(M.tick / game.hero.pace); keeper.tick(M.tick); if (game) belowOf(game)?.tick(M.tick);
   };
+  let opening = 0, filmed = false;
   const frame = (dt: number): void => {
     if (pause.holds()) return; pause.talking(words.talking);
     const g = game; if (!g) { for (let n = clock.advance(dt); n > 0; n--) tick(); return; }
@@ -139,7 +145,8 @@ async function boot(): Promise<void> {
     // (from one film to the next its last picture stands until the next one is there: no flash of the game's own lens in between)
     renderInfo(); if (run.phase !== 'opens' || !now.filmed) now.draw(dt, clock.between, p); one.update(dt, { eye: now.camera.position, look: now.cam.look });
     // (whose lens it was: a beat may bring one and use it only at its end, as the wreck does)
-    const film = run.phase === 'on' ? now.filmed ?? !!p?.lens : run.phase !== 'over';
+    // (a beat that follows in the same place opens for a picture or two: that is no film, and nobody's line is cut off by it)
+    opening = run.phase === 'opens' ? opening + dt : 0; const film = run.phase === 'on' ? now.filmed ?? !!p?.lens : run.phase === 'opens' && !veiled && !behind && run.beat.place === seen && opening < 0.3 ? filmed : run.phase !== 'over'; filmed = film;
     // (a beat may be played behind the black, with a line on it. And it stays black until the beat after it is ready)
     const line = run.phase === 'on' ? p?.black : run.phase === 'opens' && behind; if (typeof line === 'string' && line !== onBlack) { onBlack = line; words.told(line); } if (!!line !== behind) { behind = !!line; dark(behind || veiled); document.body.classList.toggle('behind', behind && !!p?.stays); if (behind && p?.stays) pause.ends(); }
     layer.draw(dt); let near = Infinity; for (const e of now.extras) near = Math.min(near, e.nearest?.() ?? Infinity); passer = near < Infinity ? near : null;
@@ -161,4 +168,4 @@ async function boot(): Promise<void> {
     async go(secs: number, fps = 60) { for (let i = 0; i < secs * fps; i++) { frame(1 / fps); if (i % 4 === 3) await new Promise((r) => setTimeout(r)); } } } });
   if (!q.has('still')) await screen.renderer.setAnimationLoop(loop);
 }
-boot().catch((e: unknown) => { console.error(e); document.getElementById('first')?.remove(); wait.textContent = `This page could not start: ${e instanceof Error ? e.message : String(e)}`; });
+boot().catch((e: unknown) => { console.error(e); if (anew(e)) return; step('waits'); document.getElementById('first')?.remove(); wait.textContent = `This page could not start: ${e instanceof Error ? e.message : String(e)}`; });
