@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T06:19:16.916503+00:00",
+  "updated": "2026-12-22T06:24:37.699328+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -2785,10 +2785,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lotus-lantern-theatre",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-fox-and-heron-parquet-stage-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lotus-lantern-theatre"
+      ]
     },
     {
       "id": "black-lotus.shadow-puppet-screen",
@@ -4873,10 +4876,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-reed-arcade",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-works-rain-finch-shelter-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-reed-arcade"
+      ]
     },
     {
       "id": "rain-works.drain-grate",
@@ -6233,10 +6239,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-visor-balance-canonical",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-equipoise-courtyard-balance-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-visor-balance-canonical"
+      ]
     },
     {
       "id": "the-balance.weighted-architectural-pendulum",
@@ -6460,10 +6469,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-above-the-cloudline",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-moonclay-lotus-basin-pond-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-above-the-cloudline"
+      ]
     },
     {
       "id": "cloud-terrace.terrace-viewing-seat",
@@ -18611,10 +18623,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/instrument-artisan",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-nocturne-score-stand-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/instrument-artisan"
+      ]
     },
     {
       "id": "instrument-artisan.carved-bench-and-artisan-sign",
@@ -19014,10 +19029,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/balance-cloud-terrace",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloudfall-octagonal-lotus-planter-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/balance-cloud-terrace"
+      ]
     },
     {
       "id": "balance-cloud-terrace.tiled-wall-perforated-screen",
@@ -27552,10 +27570,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-river-reed-seating",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ochre-current-cane-chair-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-river-reed-seating"
+      ]
     },
     {
       "id": "ultra-window-garden-nine.seedling-sill-stand",
@@ -29726,6 +29747,131 @@
     }
   ],
   "packs": [
+    {
+      "name": "Rain Works • Rain Finch 09 monsoon shelter",
+      "desc": "Original-size independently authored permanent Rain Works shelter with genuinely open bay, eight raised jade enamel corrugations, actual recessed eave, fitted copper cups and depot badge. Direct archived Mist Reed model at matched full and close views; three validated LODs; eight labeled real WebGL frames. Standalone static art, no fluid or game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-works-rain-finch-shelter-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-rain-works-rain-finch-shelter-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rain-works-rain-finch-shelter-v2-2.webp",
+        "previews/ultra-rain-works-rain-finch-shelter-v2-3.webp",
+        "previews/ultra-rain-works-rain-finch-shelter-v2-4.webp",
+        "previews/ultra-rain-works-rain-finch-shelter-v2-5.webp",
+        "previews/ultra-rain-works-rain-finch-shelter-v2-6.webp",
+        "previews/ultra-rain-works-rain-finch-shelter-v2-7.webp",
+        "previews/ultra-rain-works-rain-finch-shelter-v2-8.webp"
+      ]
+    },
+    {
+      "name": "Cloudfall | Carved Octagonal Planter",
+      "desc": "Octagonal terrace vessel in weathered blue stone, with eight individually oriented true lotus relief facets, fitted loam, naturally curved foliage, open stone cavity and bored central drain. Original module envelope registered and diagnostic cavity view included.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloudfall-octagonal-lotus-planter-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cloudfall-octagonal-lotus-planter-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cloudfall-octagonal-lotus-planter-v2-2.webp",
+        "previews/ultra-cloudfall-octagonal-lotus-planter-v2-3.webp",
+        "previews/ultra-cloudfall-octagonal-lotus-planter-v2-4.webp",
+        "previews/ultra-cloudfall-octagonal-lotus-planter-v2-5.webp",
+        "previews/ultra-cloudfall-octagonal-lotus-planter-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Ochre Current • West Market Cane Chair",
+      "desc": "Rebuilt the River Reed horseshoe chair with warm smoked cane, cord-wound joins, and a genuinely over-under tea-green woven seat. All seven fan canes, four floor contacts and the original bounds carry across three independent meshes. Verified in a simple standalone veranda fit test.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ochre-current-cane-chair-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-ochre-current-cane-chair-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-ochre-current-cane-chair-v2-2.webp",
+        "previews/ultra-ochre-current-cane-chair-v2-3.webp",
+        "previews/ultra-ochre-current-cane-chair-v2-4.webp",
+        "previews/ultra-ochre-current-cane-chair-v2-5.webp",
+        "previews/ultra-ochre-current-cane-chair-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Sparrow Nocturne • Score Stand and Books",
+      "desc": "A hand-turned Sparrow Town music stand with curled two-page notation, brass clips and three bound scores on a separate riser. Three verified static tiers preserve the original pivot and donor dimensions.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-nocturne-score-stand-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sparrow-nocturne-score-stand-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sparrow-nocturne-score-stand-v2-2.webp",
+        "previews/ultra-sparrow-nocturne-score-stand-v2-3.webp",
+        "previews/ultra-sparrow-nocturne-score-stand-v2-4.webp",
+        "previews/ultra-sparrow-nocturne-score-stand-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Fox and Heron • Black Lotus shadow stage",
+      "desc": "Black Lotus’ small theatre platform rebuilt with physically fitted chevron parquet, raised red-and-gilt fascia, and layered mortised feet. Three LODs retain the original floor placement. The original shadow-puppet screen is context only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-fox-and-heron-parquet-stage-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-black-lotus-fox-and-heron-parquet-stage-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-black-lotus-fox-and-heron-parquet-stage-v2-2.webp",
+        "previews/ultra-black-lotus-fox-and-heron-parquet-stage-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Moonclay Lotus Basin • Cloud Terrace ornamental pond",
+      "desc": "Grounded carved bluestone and bronze pond, real formed basin with original painted porcelain, six modeled pads and two lotus flowers, submerged carp ornaments and detachable shimmering transmission water. Three validated geometry tiers and matched optical/context proofs.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-moonclay-lotus-basin-pond-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cloud-terrace-moonclay-lotus-basin-pond-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cloud-terrace-moonclay-lotus-basin-pond-v2-2.webp",
+        "previews/ultra-cloud-terrace-moonclay-lotus-basin-pond-v2-3.webp",
+        "previews/ultra-cloud-terrace-moonclay-lotus-basin-pond-v2-4.webp",
+        "previews/ultra-cloud-terrace-moonclay-lotus-basin-pond-v2-5.webp",
+        "previews/ultra-cloud-terrace-moonclay-lotus-basin-pond-v2-6.webp",
+        "previews/ultra-cloud-terrace-moonclay-lotus-basin-pond-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Equipoise • The Balance Courtyard Monument",
+      "desc": "Rebuilt the courtyard’s monumental flying balance in dark cast bronze and glazed jade. The two bowls are hollow, the central crest stays open, and the original mountain and sun offerings, plinth reach and ground origin are preserved. Standalone native proof includes a temporary paved courtyard context.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-equipoise-courtyard-balance-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-equipoise-courtyard-balance-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-equipoise-courtyard-balance-v2-2.webp",
+        "previews/ultra-equipoise-courtyard-balance-v2-3.webp",
+        "previews/ultra-equipoise-courtyard-balance-v2-4.webp",
+        "previews/ultra-equipoise-courtyard-balance-v2-5.webp",
+        "previews/ultra-equipoise-courtyard-balance-v2-6.webp"
+      ]
+    },
     {
       "name": "Pile Forest • Fen Stitch 11 rope gangway",
       "desc": "Original-size sagging timber rope gangway from Pile Forest. Seventeen fitted wood treads, actual open slots, visible seated ties, raised near braid geometry and original near seat placement. Original Siltmark R2 shown in identical paired full/detail shots. Three reimported, validated LODs and eight labeled authentic WebGL boards. Static art, no traversal or collision setup.",
