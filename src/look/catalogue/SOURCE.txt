@@ -24,9 +24,11 @@ Stove" by MP, Poly Haven (polyhaven.com), CC0. Its pack says so itself. The
 station's name on signs, clocks and a bench is our own, written with Nine
 Dragon Song (src/look/letters).
 
-lane.* and station-road.* come from the same branch and folder, by the same
-converter; the lists of the same names are in tools/look/catalogue. Each pack's
+lane.*, station-road.* and night-market.* come from the same branch and folder,
+by the same converter; the lists of the same names are in tools/look/catalogue. Each pack's
 notes were read on 22 December 2026: shapes and pictures are made by the scripts
 in the packs, nothing is somebody else's model, scan or photograph. Names of
 other places were painted out; on the tea sign, the bicycle sign, the post
-office and the station's boards some words are our own.
+office, the station's boards and the night signs some words are our own. The
+notes of the night-market's game-table say that its wood is made from Wood092 of
+ambientCG (CC0 1.0).

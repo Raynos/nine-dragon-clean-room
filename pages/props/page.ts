@@ -7,6 +7,7 @@ import { Green } from '../../src/look/green/green';
 import { PROPS, openProps, opener, type PropFacts, type PropName, type Props, type PutProp } from '../../src/look/catalogue/catalogue';
 import { LAID } from '../../src/look/catalogue/market-props';
 import { openStage } from '../parts/stage';
+import laneUrl from '../../src/look/catalogue/lane.bin?url';
 
 const ask = new URLSearchParams(location.search), $ = (q: string): HTMLElement => document.querySelector<HTMLElement>(q)!;
 if (ask.has('still')) document.body.classList.add('still');
@@ -45,8 +46,8 @@ async function open(): Promise<void> {
   };
   /** any prop of any list by the names of both, also of a list that nobody opens yet */
   const of = async (list: string, name: string, hang = 0, o: PutProp = {}): Promise<number> => {
-    const facts = import.meta.glob('../../src/look/catalogue/*.json', { import: 'props' }), files = import.meta.glob('../../src/look/catalogue/*.{bin,webp}', { query: '?url', import: 'default' }), at = (end: string): string => `../../src/look/catalogue/${list}.${end}`;
-    const [all, bin, page] = await Promise.all([facts[at('json')]!(), files[at('bin')]!(), files[at('webp')]!()]) as [Record<string, PropFacts>, string, string], props = await opener(all, bin, page)(), g = new Green(), n = props.put(g, name, o), m = new THREE.Group(); m.add(props.mesh(g)); put(m); fit(m, hang); await stage.settle(12); return n;
+    const at = (end: string): string => laneUrl.replace('lane.bin', `${list}.${end}`); /* (read by address: the running server does not see lists that came after its start in a glob) */
+    const all = (await (await fetch(at('json'))).json() as { props: Record<string, PropFacts> }).props, props = await opener(all, at('bin'), at('webp'))(), g = new Green(), n = props.put(g, name, o), m = new THREE.Group(); m.add(props.mesh(g)); put(m); fit(m, hang); await stage.settle(12); return n;
   };
   Object.assign(window, { __props: { prop, row, laid, luggage, red, of,
     raw: async (url: string, hang = 0) => { const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js'); const g = await new GLTFLoader().loadAsync(url); put(g.scene); const s = fit(g.scene, hang); await stage.settle(12); return s.toArray(); },
