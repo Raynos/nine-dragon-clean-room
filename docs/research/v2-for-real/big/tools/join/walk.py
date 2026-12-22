@@ -41,4 +41,4 @@ for T in ('lantern','gauge','well','drum'):
 print('the six wall stairs: does one shelf lead to the next on foot?')
 g=collections.defaultdict(list); [g[o['id'].split('.')[1]].append(o) for o in out if o['id'].startswith('rise.')]
 for k,l in sorted(g.items()): lv=sorted({round(o['at'][1]) for o in l}); s=[{o['ground'] for o in l if round(o['at'][1])==v and o['ground'] is not None} for v in lv]; print(f'   {k:9s} shelves at {lv}; joined to the one below:',[bool(a&b) for a,b in zip(s,s[1:])])
-with open(D+'/walked.json','w') as f: json.dump(dict(version=V['id'],floors=out),f)
+with open(D+'/walked.json','w') as f: json.dump(dict(version=V['id'],floors=out),f,default=float)
