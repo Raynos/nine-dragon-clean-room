@@ -61,8 +61,9 @@ thickness at the foot, at the top, and how far in they reach.
 | Gauge     |     24 | 4.25, 2.80       | 1.78, 1.18        |   6.5 |
 | New Tower |     32 | ring, 21.0 deep  | none              |       |
 
-- **The main tower's middle stays clear** for 14 m each way from its axis, from
-  -246 to the sky. Only the train crosses it, 64 m above the rim.
+- **The main tower's middle** is crossed by five footbridges between -72 and -28, see "The
+  village over the main tower's mouth", and by the train, 64 m above the rim. Below -90 it
+  stays clear for 14 m each way from its axis, down to -246.
 - **The New Tower stands on the Drum.** The Drum ends in a ring of concrete
   5.5 m deep, from radius 24 to 46. Its top is 0 m. The road to the east gate
   runs through the New Tower's ground floor, so keep that open to +5.
@@ -423,9 +424,12 @@ with every weight a thousandth off (`tools/feet/shake.py`). Big blocks, full sto
 
 | Part                          | Blocks | Falls | Hardest | Shaken |
 |-------------------------------|-------:|------:|--------:|--------|
-| Main tower, railway, cross    | 10,348 |     0 |     88% | 5 of 5 |
-| streets, start hall, spurs,   |        |       |         |        |
-| supper hall under it          |        |       |         |        |
+| Main tower with the village   | 12,820 |     0 |     93% | not yet|
+| over its mouth, railway,      |        |       |         |        |
+| cross streets, start hall,    |        |       |         |        |
+| spurs                         |        |       |         |        |
+| Supper hall, front door shut  |  1,017 |     0 |     78% | not yet|
+| Drum, its roads, gallery free |  6,439 |     0 |     82% | not yet|
 | Start hall, square, stair     |  4,047 |     0 |     80% | 5 of 5 |
 | house, storm doors, fooktak   |        |       |         |        |
 | Street at 0, ridge, station,  |  1,325 |     0 |     82% | 5 of 5 |
@@ -433,7 +437,11 @@ with every weight a thousandth off (`tools/feet/shake.py`). Big blocks, full sto
 | Gauge, great arch and its     | 10,533 |     0 |     99% | not yet|
 | hall, both high bridges       |        |       |         |        |
 
-- The hardest places are a tower wall (`lantern.4.8`) and the seat of spur bridge 72. The 16
+- In the main tower's run (22 December, 13:45) four joints gave although nothing fell: the infill on
+  the arch of `lantern E-150` (both ends, 200% and 134%), and one of two pins each at
+  `cross E.1.seat1` (114%) and `cross W.1.seat1` (107%). None of the village's did. Its hardest is
+  `top.b1.head1` with 93%.
+- The hardest places besides are a tower wall (`lantern.4.8`) and the seat of spur bridge 72. The 16
   short sills no longer lift.
 - **The start hall was at 99% and is at 80% now, with no more concrete.** Every beam was drawn
   from column middle to column middle, so two beams met inside the column and the tester shared
@@ -715,6 +723,32 @@ The hardest spot is now at 78%, a hut on an outside gallery. By hand: one bay of
 and its crowd weigh 7.2 MN, and the tester finds 7.4 MN in the corbels, with a little of
 the street in it.
 
+### The village over the main tower's mouth
+
+From the tongue nobody looks down one round hole any more. `top.py` draws, on the tower as it was:
+
+| What                          | Where                                            |
+|-------------------------------|--------------------------------------------------|
+| Five crooked footbridges      | at -28.4, -39, -54 (two) and -72, 2.4 m wide     |
+| Four tin roofs from the edge  | -34.4 to -32.8, 4 m out over the mouth           |
+| Five tin roofs over the rim   | -32.6 to -30.6                                   |
+| Houses of uneven height       | ten bays of the top street, up to 12.5 m higher  |
+
+- **At least a third of the mouth stays open to the sky**, seen from below: the owner's rule about
+  light. The build counts it and stops under 36%. Now it is 73%.
+- **Every kink of a bridge stands on three lattice masts** from the ring street below, 1.4 m thick, 2 m at
+  the top bridge. They keep to the arcs that the ring stairs leave free. The top bridge ends on
+  the wall of the rim: the shop floors only lie on their bearings, and masts on them pulled them off.
+- **The roofs are light**, 0.35 kPa, built for 0.75 kPa and not for a crowd (`tin` in `teststand.py`). The
+  storm lifts them with about 4 kPa, so they hang on foot plates bolted to the street.
+- **What was wrong first:** on pins at both ends the bridges rolled over like a spit; with two props at a
+  kink they folded like a chain; and all of it stood 2 m and 4 m off, because the tower's middle
+  is at x 2, z 4 and not at 0, 0.
+- **Sloping lattice masts are new in the test** (`truss` with `ends3`), with the tester's own figures for
+  lattice. One mast of 24 m clamped at its foot: 232 kNm, by hand 222.
+- **No way up to the bridge at -28.4 yet.** The other four are level with their ring streets.
+- **For painting:** two thirds rusty tin and grey tiles, colour only on the awnings.
+
 ### The railway
 
 It belongs to the bridges helper. The leaning legs and the track take 591 blocks with
@@ -840,8 +874,10 @@ door leads out behind the great fall (`supper()` in `missionrooms.py`).
   round, a roof of 6 m.
 - **The far wall** stands straight ahead of the wooden doors, x -55 to -36, z -46.2. There
   the telephone hangs.
-- **The front door:** 5 m wide, 5.6 m high, x -77.5 to -72.5, its sill at -240. Wide steps go
-  up to it.
+- **The front door** stays shut until M13. Wide steps go up to a landing at -240, z 4.8 to 6, then
+  seventeen more to a flat threshold at -237.1, z 10.8 to 12, over the river's highest water. One
+  leaf, `supper.frontdoor`, 5 m wide and 2.7 m high, is a piece of its own that the game can
+  open. From the river it looks like a rusted sluice plate. Behind it the two bronze leaves stand open.
 - **The under city** adds tables, shops, lamps, side streets and the wheels' hall in front.
 - **Room for about 1,500 people** sitting on this floor. The rest need galleries or side
   streets.
@@ -1182,6 +1218,16 @@ rooms are not drawn yet, only the floors, the arches and the stair house.
 
 ### Changes the halves must know
 
+- **The main tower's mouth has a village over it** (22 December, `top.py`): five footbridges, nine tin
+  roofs, uneven houses. Keep other things out of the mouth above -90. New names start with `top.`.
+- **The Drum's outer gallery at -54, bays 29 and 30**, is empty now, about 20 x 4.7 m: mission 6 ends there.
+  From its end one steps over `drum.out5.31.30.step` to the covered bridge `drum E-54`, in front of
+  the hall. That is the way in and the way out where two guards can stand.
+- **Painted people stand at least 0.6 m from an edge**, wherever the kit knows it. On galleries less
+  than 3.6 m deep they stood in the air.
+- **A wall with a door that `bx()` draws has its length as its first side**, turned by 90 degrees if need be:
+  the game cuts the door along it. Three walls of the First Station's street house changed so.
+- **The supper hall's front door** is shut and has a higher threshold, at -237.1, see there.
 - **The stair house under the start square** now goes all the way down, from the square to the
   valley floor at -186 (`startstair.py`): x 11 to 21, z 82.8 to 94. On each storey it meets
   the doorway in the hall's wall at x 11, z 87.3 to 90.7.
@@ -1322,6 +1368,11 @@ the tower moved by a few millimetres.
 
 ### Next steps, in order
 
+0. Found on 22 December, for later: **the dam** asks too much of the rock on the city side under
+   `dam.23.3` and `dam.2.4` (1.4 MPa, allowed 0.5; `dam.2.3` and `dam.23.2` 0.9): it needs a buttress down to
+   the next firm ledge before that District opens. **The main tower's rafts** beside the shaft are safe
+   1.6 times without its lining and 2.1 with it, but on the west side, towards the supper hall, that is
+   not proved (`collapse-fast/ring.py`). **The Well:** `well.st2.23.arm6` fell in blocks of 3 m.
 1. The small bridges, each at full wind.
 2. Add the mission places below, with their kept space.
 3. **Red Door's lengthwise fall: no answer yet.** The block was blasted with the

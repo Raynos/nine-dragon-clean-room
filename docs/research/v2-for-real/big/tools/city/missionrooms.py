@@ -5,8 +5,10 @@ from kit import *
 STARTS=[]; ROCK=260.      # kPa on the roof of every room in the rock: ten metres of it. What lies higher carries itself like an arch
 IRON=(.13,.14,.15); LACQ=(.50,.035,.03); GOLD=(.95,.62,.18); TILE=(.07,.20,.15); RUST=(.30,.13,.07)
 def bx(kind,id,x,y,z,on='rock',col=CONC,g=None,dist=5,**k):
-    """a box from edge to edge"""
-    return add(kind,id,((x[0]+x[1])/2,(y[0]+y[1])/2,(z[0]+z[1])/2),(x[1]-x[0],y[1]-y[0],z[1]-z[0]),0,on=on,col=col,g=g,dist=dist,**k)
+    """a box from edge to edge. A wall with a door is turned so that its length is its first side: the door is cut along that one"""
+    l,w,yw=x[1]-x[0],z[1]-z[0],0
+    if k.get('arch') and w>l: l,w,yw=w,l,90
+    return add(kind,id,((x[0]+x[1])/2,(y[0]+y[1])/2,(z[0]+z[1])/2),(l,y[1]-y[0],w),yw,on=on,col=col,g=g,dist=dist,**k)
 def db(x,y,z,mat=0,col=CONC,dist=5,**k): dress(((x[0]+x[1])/2,(y[0]+y[1])/2,(z[0]+z[1])/2),(x[1]-x[0],y[1]-y[0],z[1]-z[0]),0,mat,col,dist=dist,**k)
 # ---- the terminus: a hall in the south ridge, its floor level with the market's upper hall at -24. The track comes in from the south, inside the rock, and ends at a gate across the way to the market
 TERM=dict(x=(-15.,7.),z=(148.6,222.6),y=-24.,track=(-6.6,-1.4),way=(-7.6,-.4))
@@ -92,18 +94,25 @@ def supper():
     for i,(a,b) in enumerate(zip(zz,zz[1:])):            # the floor, between the piers and round them
         for k in ((0,2,4) if any(a<z<b for z in zs) else (0,1,2,3,4)): bx('slab',f'{g}.floor{i}.{k}',(xs[k]+.01,xs[k+1]-.01),(lo+.02,fl),(max(a,Z0+w+.03) if k<3 and i==0 else a+.01,b-.01),g=f'{g}.floor{i}.{k}',mat=2,col=PAVE,dist=d,walk=True)
     n=17; h=(dy-fl)/n; sx=(X0+w+.02,B-1.82); [bx('foundation',f'{g}.step{q}',sx,(lo,fl+h*(q+1)),(.02+.3*q,.3*(q+1)) if q<n-1 else (.02+.3*q,Z1-w-.02),g=f'{g}.step',mat=2,col=PAVE,dist=d,walk=True) for q in range(n)]; bx('slab',f'{g}.floor.east',(B+1.84,X1-w-.02),(lo,fl),(.02,Z1-w-.02),g=f'{g}.floor.east',mat=2,col=PAVE,dist=d,walk=True)
-    bx('foundation',f'{g}.sill',(d0+.02,d1-.02),(dy-1.,dy),(Z1-w,12.),g=f'{g}.sill',mat=2,col=PAVE,dist=d,walk=True)
+    # the front door stays shut until M13: a landing at -240, seventeen more steps, and a threshold at -237.1, over the river's highest water. One leaf of old sluice plate across it, a piece of its own that the game can open. Below the threshold it is solid down to the river's bed
+    m_,ts,z0_,z1_=17,-237.1,6.,10.8; [bx('foundation',f'{g}.rise{q}',(d0+.02,d1-.02),(dy if a_<Z1-w-.02 else dy-1.,dy+(ts-dy)*(q+1)/m_),(a_,b_),g=f'{g}.rise',mat=2,col=PAVE,dist=d,walk=True) for q in range(m_) for a_,b_ in ((z0_+(z1_-z0_)*q/m_,z0_+(z1_-z0_)*(q+1)/m_),)]; bx('foundation',f'{g}.sill',(d0+.02,d1-.02),(dy-1.,ts),(z1_,12.),g=f'{g}.rise',mat=2,col=PAVE,dist=d,walk=True)
+    bx('wall',f'{g}.frontdoor',(d0+.03,d1-.03),(ts,dy+5.57),(11.45,11.85),g=f'{g}.frontdoor',mat=3,col=(.19,.11,.07),dist=d,on=f'{g}.sill',strong='steel',fix=[f'{g}.sill']); [db((d0+.1,d1-.1),(ts+.25+q*.75,ts+.43+q*.75),(11.85,11.97),3,(.13,.08,.06),dist=d) for q in range(4)]; [db((d0+.4+q*1.02,d0+.5+q*1.02),(ts,dy+5.5),(11.85,11.93),3,(.24,.13,.07),dist=d) for q in range(5)]      # from the river it looks like a rusted sluice plate, with its ribs
     ex=[-69.98,-66.82,-61.28,-57.72,-51.85,-48.75,-48.28,-44.72,-39.18,-36.02]; ez=[-58.5,-54.45,-53.57,-49.93,Z0-w-.02]      # in the nave itself, between the wooden wall and the far wall: a floor on the cave's bottom, round the last piers and the end of the walkway
     for i,(a,b) in enumerate(zip(ez,ez[1:])):
         for k,(u,v) in enumerate(zip(ex,ex[1:])):
             if (i==2 and k in (1,2,6,7) and k in (0,)) or (i==2 and k in (0,2,6,8)) or (i==0 and k==4): continue
             bx('foundation',f'{g}.quay{i}.{k}',(u+.01,v-.01),(-246.,fl),(a+.01,b-.01),g=f'{g}.quay{i}.{k}',mat=2,col=PAVE,dist=d,walk=True)
-    for e,x in enumerate((d0,d1)): sg=1 if e==0 else -1; db(sorted((x+sg*.05,x+sg*.2)),(dy,dy+5.3),(Z1+.1,Z1+2.5),3,(.34,.20,.09),dist=d); [db(sorted((x+sg*.2,x+sg*.26)),(dy+v,dy+v+.12),(Z1+.2,Z1+2.4),3,(.52,.33,.14),dist=d) for v in (.5,1.8,3.1,4.6)]      # two bronze leaves, standing open
-    db((d0-.6,d1+.6),(dy+5.7,dy+7.3),(Z1-w-.12,Z1-w),0,(.42,.38,.31),dist=d); [db((d0+.35+q*.9,d0+.95+q*.9),(dy+6.1,dy+6.9),(Z1-w-.18,Z1-w-.1),3,(.78,.55,.20),dist=d) for q in range(5)]; lamp((d0+d1)/2,dy+4.4,Z1-2.6,(1.,.70,.36),9,d,18.); lamp((d0+d1)/2,dy+3.,10.5,(.60,.80,.95),8,d,16.)      # five characters over it, for people coming in: the First Power Station
+    for e,x in enumerate((d0,d1)): sg=1 if e==0 else -1; db(sorted((x+sg*.05,x+sg*.2)),(ts+.05,dy+5.45),(Z1+.1,Z1+2.5),3,(.34,.20,.09),dist=d); [db(sorted((x+sg*.2,x+sg*.26)),(dy+v,dy+v+.12),(Z1+.2,Z1+2.4),3,(.52,.33,.14),dist=d) for v in (3.1,4.,4.9)]      # two bronze leaves, standing open
+    db((d0-.6,d1+.6),(dy+5.7,dy+7.3),(Z1-w-.12,Z1-w),0,(.42,.38,.31),dist=d); [db((d0+.35+q*.9,d0+.95+q*.9),(dy+6.1,dy+6.9),(Z1-w-.18,Z1-w-.1),3,(.78,.55,.20),dist=d) for q in range(5)]; lamp((d0+d1)/2,dy+4.4,Z1-2.6,(1.,.70,.36),9,d,18.); lamp((d0+d1)/2,dy+4.7,10.2,(.60,.80,.95),8,d,16.)      # five characters over it, for people coming in: the First Power Station
     for q in [q for q in P if q['id'].startswith('land.') and 'rock' in q['on'] and -190<q['c'][1]-q['size'][1]/2<-180]:      # a landing wall within 17 m of either hall goes down to the hall's floor too
         (x,_,z),(l,h,t),y=q['c'],q['size'],q['c'][1]-q['size'][1]/2; c,s=abs(math.cos(math.radians(q['yaw']))),abs(math.sin(math.radians(q['yaw']))); ex,ez=(l*c+t*s)/2,(l*s+t*c)/2
         if any(max(a-x-ex,x-ex-b,u-z-ez,z-ez-v)<17. for a,b,u,v in ((-70.,-36.,-175.,-45.),(X0,X1,Z0,Z1))): add('foundation',q['id']+'.deep',(x,(y-246.)/2,z),(l+.8,y+246.,t+.8),q['yaw'],on='rock',col=CONC,g=q['id']+'.deep',dist=6)
     keep('the supper hall of the First Station',X0,X1,lo-1.6,top+6.,Z0,Z1); ROOMS.append(dict(name='First Station, supper hall',owner='skeleton',at=((X0+X1)/2,fl,(Z0+Z1)/2),size=(X1-X0,top-fl,Z1-Z0),why='M12, M13: supper for nine thousand, and the front door behind the great fall'))
+# ---- mission 6's last scene stands on the Drum's gallery at -54, bays 29 and 30 (BARE in kit.py), with the fallen Red Door across the gorge
+def gallery():
+    """from the gallery's end one steps over to the covered bridge, in front of its hall: the way in, and the way out where two guards can stand"""
+    q=P[IX['drum E-54']]; o='drum.out5.31.30.gallery'; a=math.radians(q['yaw']); L,W=q['size'][0],q['size'][2]; f=lambda u,v:(q['c'][0]+math.cos(a)*u+math.sin(a)*v,q['c'][2]-math.sin(a)*u+math.cos(a)*v); x,z=f(-L/2+1.45,-W/2-.05-1.35)
+    add('slab','drum.out5.31.30.step',(x,-54.2,z),(2.2,.4,2.7),q['yaw'],on=[o],mat=2,col=PAVE,g='drum',dist=5,walk=True,fix=[o],clear=['drum E-54*','drum.4.31*','drum.5.31*','drum.out5.31.30.b*'])
 # ---- the storm doors: two steel leaves over the stair that comes up to the start square. They stand open; shut, they lie over the well, level with the square. One small leaf in the south one is wound by hand
 def stormdoors():
     g='storm'; X=(13.5,19.4); y=0.
