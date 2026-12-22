@@ -1,0 +1,11 @@
+{
+  "note": "What is on the city's screens beside the words, which are in story/lines (how: screen). Read by src/screens/shows.ts.",
+  "host": "shing",
+  "with": ["zhen"],
+  "pictures": { "m4/lift": "lift", "m9/dark": "close" },
+  "answers": {
+    "m9-room": { "reach": 14, "voices": 12 },
+    "whole-block": { "reach": 45, "voices": 20 },
+    "m13-valley": { "reach": 180, "voices": 28 }
+  }
+}
