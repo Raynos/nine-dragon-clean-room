@@ -12,10 +12,10 @@
 // waits for the timing lock. So nothing is built while it measures. The folder goes away at the end.
 // Each page is opened once and timed at full speed and at half speed.
 import { spawn, spawnSync } from 'node:child_process';
-import { createReadStream, existsSync, mkdirSync, mkdtempSync, rmSync, statSync, symlinkSync } from 'node:fs';
-import { createServer } from 'node:http';
+import { mkdtempSync, rmSync } from 'node:fs';
 import { cpus, loadavg, tmpdir } from 'node:os';
-import { extname, join, normalize, resolve } from 'node:path';
+import { join, resolve } from 'node:path';
+import { build, named, serve, unpack } from './built.mjs';
 import { wait, withPage } from './chrome.mjs';
 import { head, lines, measure } from './new-parts.mjs';
 import { climb, STEPS } from './room.mjs';
@@ -42,12 +42,6 @@ function drawing() {
     if (!mine) found.push(`${/SimMetalHost|WebKit\.GPU/.test(one.what) ? 'iPhone simulator' : (profile ?? 'an ordinary browser').slice(0, 26)} ${(one.cpu / 100).toFixed(2)}`);
   }
   return found.length ? `also drawing: ${found.join(', ')}` : 'nothing else drawing';
-}
-
-async function build(folder) {
-  const { build: vite } = await import('vite');
-  const input = Object.fromEntries(PAGES.map((p) => [p, join(folder, 'pages', p, 'index.html')]));
-  await vite({ configFile: false, root: join(folder, 'pages'), base: './', publicDir: false, logLevel: 'error', cacheDir: join(folder, 'cache'), build: { target: 'es2022', outDir: join(folder, 'site'), chunkSizeWarningLimit: 4000, rolldownOptions: { input } } });
 }
 
 const DRAWS = [
@@ -104,26 +98,14 @@ async function all(at) {
   console.log(`\n${Math.round((Date.now() - began) / 1000)} s in all. ${top > 4 ? `TAKEN WHILE OTHERS WORKED (load ${before.toFixed(0)} at the start, ${loadavg()[0].toFixed(0)} at the end).` : 'Quiet machine.'}`);
 }
 
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.wasm': 'application/wasm', '.json': 'application/json', '.svg': 'image/svg+xml' };
-const serve = (site) => new Promise((ok) => {
-  const server = createServer((q, a) => {
-    let file = join(site, normalize(decodeURIComponent(new URL(q.url, 'http://x').pathname))); if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
-    if (!file.startsWith(site) || !existsSync(file)) { if (!q.url.includes('favicon')) console.log(`  NOT FOUND on the built pages: ${q.url}`); a.writeHead(404).end(); return; }
-    a.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' }); createReadStream(file).pipe(a);
-  }).listen(0, '127.0.0.1', () => ok(server));
-});
-
-if (arg('build')) await build(arg('build'));
+if (arg('build')) await build(arg('build'), PAGES);
 else if (arg('measure')) await all(arg('measure'));
 else {
   const me = import.meta.filename, lock = [join(ROOT, 'tools/timing.mjs')];
   folder = mkdtempSync(join(tmpdir(), 'nd-quiet-'));
   let server;
   try {
-    const commit = spawnSync('git', ['log', '-1', '--format=%h'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim(), tar = join(folder, 'it.tar');
-    // (the spoken lines are big, and no page here needs them)
-    if (await run('git', ['archive', '-o', tar, commit, 'src', 'pages', 'package.json', 'tsconfig.json']) || await run('tar', ['-xf', tar, '-C', folder])) throw new Error('the last commit could not be unpacked');
-    rmSync(tar); mkdirSync(join(folder, 'site')); symlinkSync(join(ROOT, 'node_modules'), join(folder, 'node_modules'));
+    const commit = named('HEAD'); await unpack(commit, folder);
     if (await run(process.execPath, [...lock, '--busy', '--label', 'building pages to time (B9b)', '--', process.execPath, me, '--build', folder])) throw new Error('the pages did not build');
     server = await serve(join(folder, 'site'));
     console.log(`Pages of ${commit} are built. Waiting for the timing lock.`);
