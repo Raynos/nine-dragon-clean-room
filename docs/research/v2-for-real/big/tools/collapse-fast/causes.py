@@ -39,7 +39,7 @@ class Watch(BASE):
     cure = None; last_run = None
 
     def go(self):
-        c = self.c; self.when = np.full(c.nj, -1); self.how = np.zeros(c.nj, 'u1'); self.rubble = []; self.calm = []; self.lifted = {}; self.struck = np.full(c.nb, 1 << 30); self.tips = np.full(c.nb, -1); q = Watch.cure; self.cj = self.cb = None
+        c = self.c; self.when = np.full(c.nj, -1); self.how = np.zeros(c.nj, 'u1'); self.rubble = []; self.calm = []; self.struck = np.full(c.nb, 1 << 30); self.tips = np.full(c.nb, -1); q = Watch.cure; self.cj = self.cb = None
         if q: ids = [p['id'] for p in c.pieces]; self.cb = np.array([(ids[c.pc[b]], *c.pos[b].round(1)) in q['b'] for b in range(c.nb)]); self.cj = np.array([jkey(c, ids, j) in q['j'] for j in range(c.nj)])
         print(f"   {time.strftime('%H:%M')} read and drawn, the first round starts; most memory so far {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/2**30:.1f} GB", file=sys.stderr, flush=True); r = super().go(); Watch.last_run = self; return r
 
@@ -69,23 +69,11 @@ class Watch(BASE):
         """core.py asks for these only when nothing gives way any more: what goes from here on goes in a gust, not because of what went before."""
         self.calm.append(len(self.history)); return super().gusts()
 
-    def foot_note(self, m, last, on, foot, jn, Q, k):
-        """The worst of all looks at the gusts, not the last one, when what lifted may be down already: feet that ended off the ground, how deep the sum presses such a foot into it all the same, and sums that found no rest. core.py says none of this before it has `verdict`."""
-        c = self.c; off = np.flatnonzero(foot & ~on); deep = np.maximum(Q[off, 0], 0)/np.maximum(k[off, 0], 1e-9); names = np.array([group(c.pieces[c.pc[b]]['id']) for b in c.jb[jn[off]]])
-        for n in np.unique(names): z = names == n; w = self.lifted.setdefault(str(n), [0, 0., 0]); w[0] = max(w[0], int(z.sum())); w[1] = max(w[1], float(deep[z].max())); w[2] += bool(last)
 
 
 core.Run = Watch
 
 
-def noted():
-    """core.py's own gusts(), with a note at the end of its search for rest. False if its text is another one by now."""
-    src = open(fastcore.ROOT+'/collapse/core.py').read(); i = src.index('    def gusts(self):'); src = 'class X:\n'+src[i:src.index('\n    # -----', i)]+'\n'; A, B = '            Q[~on] = 0; K = self._push_over(', 'for it in range(14):'
-    if src.count(A) != 1 or src.count(B) != 1: return False
-    space = {}; exec(compile(src.replace(A, '            self.foot_note(m, lift.any() or back.any() or turnj.any(), on, foot, jn, Q, k0);'+A.strip().join([' ', ''])), core.__file__, 'exec'), core.__dict__, space); owner = [k for k in Watch.__mro__ if 'gusts' in k.__dict__][-1]; owner.gusts = space['X'].__dict__['gusts']; return True
-
-
-NOTED = noted()
 
 
 def jkey(c, ids, j): return (ids[c.pc[c.jb[j]]], '' if c.earth[j] else ids[c.pc[c.ja[j]]], *c.jp[j].round(1))
@@ -166,11 +154,11 @@ KNOWN = []      # what core.py is known to read wrong, a line each, for the head
 
 
 def open_(r):
-    """Is it an answer at all? From the core.py that has `verdict`: no if a gust found no rest for the feet of some building, or if the run was cut off."""
-    s = r.summary(); no = getattr(r, 'norest', None)
-    if s.get('verdict', not r.stopped): return []
-    names = no.items() if isinstance(no, dict) else no or []
-    return [f"NO VERDICT: {'cut off at the limit on rounds; ' if r.stopped else ''}{s.get('norest', 0)} buildings found no rest in the last look at the gusts"]+[f'   no rest: {x}' for x in list(names)[:20]]
+    """Is it an answer at all, and what does core.py say of the feet that lift in a gust? Without `verdict` a zero proves nothing."""
+    c = r.c; of = lambda b: c.pieces[c.pc[b]]['id']; skid = np.flatnonzero(r.skids.any(0)); by = collections.Counter(group(of(c.jb[j])) for j in skid)
+    L = [] if r.verdict else ['NO VERDICT, so neither a zero nor the number is an answer: '+', '.join(w for w, x in (('cut off at the limit on rounds', r.stopped), (f'{len(r.norest)} buildings whose feet find no rest', r.norest), (f'{len(r.sunk)} feet sunk into what they stood on', r.sunk)) if x)]
+    L += [f'   no rest: {n}, in {"; ".join(w[:6])}' for n, w in list(r.norest.items())[:20]]+[f'   sunk: {of(c.jb[j])} by {1000*x[0]:.0f} mm, in {x[1]}' for j, x in sorted(r.sunk.items(), key=lambda q: -q[1][0])[:20]]
+    return L+[f'Feet that touch and slide in a gust: {len(skid)}'+(', in '+', '.join(f'{n} {k}' for n, k in by.most_common(12)) if len(skid) else '')]
 
 
 def whole(sel, opt):
@@ -197,15 +185,6 @@ def ceiling(most):
 def holds():
     """GB that this process holds now."""
     return int(subprocess.run(['ps', '-o', 'rss=', '-p', str(os.getpid())], capture_output=True, text=True).stdout or 0)/2**20
-
-
-def feet(r):
-    """For the head of the table, until core.py says it itself."""
-    if not r.nwind or not r.calm: return []
-    if not NOTED: return ['Feet that lift in a gust: not counted, core.py has changed']
-    L = sorted(r.lifted.items(), key=lambda q: (-q[1][1], -q[1][0]))
-    if not L: return [f'Feet that lift in a gust: none in {len(r.calm)} looks']
-    return [f"FEET LIFT in a gust, in {len(L)} buildings: a zero does not count there. The most feet at once, the deepest that the sum presses one of them into the ground, and sums that found no rest:"]+['   '+', '.join(f"{n} {a} feet {b:.2f} m{f', {c} without rest' if c else ''}" for n, (a, b, c) in L[k:k+5]) for k in range(0, min(len(L), 40), 5)]
 
 
 LANES = []      # the last commit of each lane in the drawing, if versions.json says
@@ -279,14 +258,14 @@ def main():
     for n in range(1, int(opt.get('layers', 1))+1):
         t = time.time(); Watch.cure = held if n > 1 else None; text = io.StringIO()
         with contextlib.redirect_stdout(text): res = T.run('all', sel=sel, name='all')
-        r = Watch.last_run; c = r.c; took = time.time()-t; q = study(r); L = table(r, q); LEAN[:] = CLAMPS[:1]+['  '+x for x in open_(r)+KNOWN+feet(r)+story(r)+leaning.say(r, [p['id'] for p in c.pieces], lambda i: of.get(i, 'rock'))]; print(*LEAN, sep='\n'); gone = since(L, old['spots'], set(res['fallen']), {p['id'] for p in c.pieces}) if n == 1 and old else None
+        r = Watch.last_run; c = r.c; took = time.time()-t; q = study(r); L = table(r, q); LEAN[:] = CLAMPS[:1]+['  '+x for x in open_(r)+KNOWN+story(r)+leaning.say(r, [p['id'] for p in c.pieces], lambda i: of.get(i, 'rock'))]; print(*LEAN, sep='\n'); gone = since(L, old['spots'], set(res['fallen']), {p['id'] for p in c.pieces}) if n == 1 and old else None
         head = (f"HELD BY HAND, NO VERDICT ({opt['hold']}). " if opt.get('hold') else '')+f"{time.strftime('%Y-%m-%d %H:%M')}: {res['fell']} of {res['of']} blocks fall in {res['rounds']} rounds, from {len(L)} causes. {'Small blocks' if os.environ.get('FINE') == '1' else 'Blocks as drawn'}, load x{os.environ.get('LOAD', '1')}, wind x{os.environ.get('WIND', '1')}, parts: {opt.get('parts', 'all')}{', with full and with empty streets (decks only: houses count as full)' if os.environ.get('WIND', '1') != '0' else ''}{COREAT}. Drawing {json.load(open(where+'/../versions.json')).get('id') if os.path.exists(where+'/../versions.json') else 'not named'}"+('' if n == 1 else f'. All causes of the {n-1} runs before made unbreakable'); seams = write(f"{out}/{'first-causes' if n == 1 else f'layer{n}'}.txt", head, L, gone, of); open(f"{out}/{'first-causes' if n == 1 else f'layer{n}'}.txt", 'a').write('\n'+'\n'.join(CLAMPS)+'\n'); json.dump(dict(how=how, fell=res['fell'], of=res['of'], rounds=res['rounds'], finished=not r.stopped, spots=L, fallen=res['fallen'], errors=[*c.err], onair=res.get('onair')), open(f'{out}/layer{n}.json', 'w'), default=str)
         pushes.keep(r, r.gov, WHY, f"{out}/{'pushes' if n == 1 else f'pushes{n}'}.npz")
         np.savez_compressed(f'{out}/layer{n}.npz', fell=r.fell, why=r.why.astype(str), pos=c.pos, piece=np.array([p['id'] for p in c.pieces])[c.pc], **q); print(text.getvalue()[:3000])
         print(f"== layer {n}: {res['fell']} of {res['of']} blocks fall in {res['rounds']} rounds, {'finished' if not r.stopped else 'NOT FINISHED'}, from {len(L)} spots, {seams[0]} of them seams, {seams[1]} between two owners"+(f"; {len(gone)} gone since the run before" if gone is not None else '')+f"; {took:.0f} s and {time.time()-t-took:.0f} s to sort", flush=True)
         for s in L[:40]: print(f"{s['blocks']:6} blocks {s['pieces']:5} pieces  round {s['round']:3} {s['group']:18} {s['load']:7.2f}  {s['why'][:90]}  at {s['at']}  others {s['others'][:3]}")
         k = names(r, q); held = dict(b=held['b'] | k['b'], j=held['j'] | k['j'])
-        if open_(r): sys.exit(3)      # no answer: nothing is built on it
+        if not r.verdict: sys.exit(3)      # no answer: nothing is built on it
         if not res['fell']: break
 
 
@@ -301,6 +280,12 @@ def check():
         if rest and t.any(): r.calm = [int(r.fell[np.char.startswith(ids, 'mast') & (r.fell >= 0)].max(initial=0))]; r.struck[:] = 1 << 30
         L = table(r, study(r)); own = [s['pair'][0] for s in L if s['load'] == 1.13 and not s['late']]; ok = t.any() and not own; bad += not ok
         print(f"{'with a rest between' if rest else 'hit by the mast'}: {int(t.sum())} table blocks fall, {len(L)} causes: {[(s['why'], s['blocks']) for s in L]}", '' if ok else '  WRONG: a victim is called a cause' if t.any() else '  WRONG: nothing fell on the table, so this checks nothing')
+    # legs that slide in a storm: an answer as it is, none if the search for rest is cut short, none if a foot may not sink at all
+    legs = {q[0]: q[1:] for q in both.feet_()}; deep = core.SUNK
+    class Short(Watch):
+        def _crowds(self): super()._crowds(); self.tries = 1
+    for what, seed, kind, sunk, want in (('as it is', 175, Watch, deep, ''), ('one try only', 175, Short, deep, 'no rest: '), ('every lifted foot counts as sunk', 178, Watch, -9., 'sunk: ')):
+        d, k = legs[f'random legs {seed}']; core.SUNK = sunk; c, k2 = both.made(core.City, d, k); r = kind(c, log=both.quiet, **k2); r.go(); L = open_(r); core.SUNK = deep; ok = r.verdict == (not want) and (any(want in x for x in L[1:]) and L[0].startswith('NO VERDICT') if want else 'NO VERDICT' not in L[0] and r.skids.any()); bad += not ok; print(f'legs in a storm, {what}: {" | ".join(L)[:260]}', '' if ok else '  WRONG')
     print(bad, 'wrong'); return bad
 
 

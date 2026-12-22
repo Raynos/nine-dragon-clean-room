@@ -68,7 +68,7 @@ class Kept:
         if not self.lump or z < FEW*self.lump: self.order(run.alive, may); self.lump = z
 
     def order(self, alive, may):
-        r = K.keep_order(self.p, P(core.B(alive)), P(core.B(may))); self.orders += 1
+        r = K.keep_order(self.p, P(core.B(alive)), P(core.B(may))); self.orders += 1; self.bare = True      # until a whole sum has gone through the new order
         if r: raise RuntimeError(f'no order of elimination ({r})')
 
     def facts(self): o = np.zeros(16); K.keep_facts(self.p, P(o)); return dict(zip(('bodies', 'fronts', 'bytes', 'more', 't_order', 't_blocks', 't_factor', 't_solve', 'fronts_done', 'factors', 'solves', 'top', 'jobs', 'trees', 'work', 'skipped'), o.tolist()), orders=self.orders)
@@ -103,8 +103,10 @@ class Lib:
     def solver_factor(self, s, k, f, ra, rb, d):
         run, idx, jn, whole = self.open[s.value]; q = run.kept
         if whole and sys._getframe(1).f_locals.get('it', 0) == 0: q.look(run)
+        if not whole and q.bare: raise RuntimeError('fastcore.py: a part is asked for straight after a new order. keep.c would not say if a joint of the rest has no place in it')
         r = K.keep_factor(q.p, len(idx), P(idx), C.c_long(len(jn)), P(jn), k, d, int(whole))
         if r == -4: q.order(run.alive, np.ones(run.c.nj, bool)); q.lump = 0; r = K.keep_factor(q.p, len(idx), P(idx), C.c_long(len(jn)), P(jn), k, d, int(whole))
+        if not r: q.bare = False      # after -4 every joint has a place
         return r
 
     def solver_solve(self, s, x, m):

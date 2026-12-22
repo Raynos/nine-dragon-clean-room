@@ -45,14 +45,16 @@ gets wrong too. Neither joins a cable thinner than about 7 cm: it is an input er
 test cities it calls 130 sounder than the repaired tester in `../collapse` does. Use
 `fastcore.py` above. `both.py` shows every difference.
 
-`both.py` runs six sets: fooled, sweep, cases, own, rings and feet. Rings is a round
-tower whose straight walls overlap at every corner. Feet holds the great arch, once
-with feet that lift and once with the new ones.
+`both.py` runs seven sets and also compares the sums of every round and every gust.
+Rings is a round tower whose straight walls overlap at every corner. Loose has joints
+that slide, turn and give way lengthways. Feet holds the great arch, old and new, and
+200 random buildings on many legs in a storm. `planted.py` puts 17 known faults into
+copies of the solver and asks whether `both.py` notices each.
 
 `causes.py` ends itself above `most=` GB (16 if you say nothing), also while it reads
-the city, and names the line it was in. Its head lists the buildings whose feet lift in
-a gust, how many, and how deep the sum presses such a foot into the ground. A zero does
-not count for them.
+the city, and names the line it was in. Its head says whether the run is an answer: `NO
+VERDICT` names each building whose feet find no rest in a gust, with the wind, and each
+foot sunk into the ground. It then ends with 3. Feet that slide are counted too.
 
 A part cut out with `parts=` must hold all it leans on. If not, `causes.py` and
 `pushes.py` name what is missing and stop before the run, without a table. `open=1`

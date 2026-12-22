@@ -1,0 +1,1125 @@
+[
+ {
+  "name": "a house on legs, blown up",
+  "catches": [
+   "parent",
+   "a_side",
+   "slot_off",
+   "memo_nofver",
+   "when_late",
+   "whole_named",
+   "stale_W",
+   "wait_all",
+   "k_hinge",
+   "later_first",
+   "later_early"
+  ],
+  "run": {
+   "blast": [
+    [
+     -50.66,
+     8.072,
+     0.657
+    ],
+    3.31
+   ]
+  },
+  "city": {
+   "name": "a house on legs, blown up",
+   "units": "m, kN",
+   "base": -10,
+   "wind": 0.6,
+   "edge": 250,
+   "pieces": [
+    {
+     "id": "soil",
+     "kind": "ground",
+     "mat": "rock",
+     "foot": [
+      0,
+      -10,
+      0
+     ],
+     "size": [
+      400,
+      10,
+      400
+     ]
+    },
+    {
+     "id": "legs0p-1-1",
+     "kind": "foundation",
+     "foot": [
+      -58.52275,
+      0,
+      -4.4515625
+     ],
+     "size": [
+      2.076,
+      1,
+      2.076
+     ],
+     "group": "legs0"
+    },
+    {
+     "id": "legs0c-1-1",
+     "kind": "column",
+     "foot": [
+      -58.52275,
+      1,
+      -4.4515625
+     ],
+     "size": [
+      1.499,
+      3.309,
+      1.499
+     ],
+     "group": "legs0"
+    },
+    {
+     "id": "legs0p-11",
+     "kind": "foundation",
+     "foot": [
+      -58.52275,
+      0,
+      4.4515625
+     ],
+     "size": [
+      2.076,
+      1,
+      2.076
+     ],
+     "group": "legs0"
+    },
+    {
+     "id": "legs0c-11",
+     "kind": "column",
+     "foot": [
+      -58.52275,
+      1,
+      4.4515625
+     ],
+     "size": [
+      1.499,
+      3.309,
+      1.499
+     ],
+     "group": "legs0"
+    },
+    {
+     "id": "legs0p1-1",
+     "kind": "foundation",
+     "foot": [
+      -48.33425,
+      0,
+      -4.4515625
+     ],
+     "size": [
+      2.076,
+      1,
+      2.076
+     ],
+     "group": "legs0"
+    },
+    {
+     "id": "legs0c1-1",
+     "kind": "column",
+     "foot": [
+      -48.33425,
+      1,
+      -4.4515625
+     ],
+     "size": [
+      1.499,
+      3.309,
+      1.499
+     ],
+     "group": "legs0"
+    },
+    {
+     "id": "legs0p11",
+     "kind": "foundation",
+     "foot": [
+      -48.33425,
+      0,
+      4.4515625
+     ],
+     "size": [
+      2.076,
+      1,
+      2.076
+     ],
+     "group": "legs0"
+    },
+    {
+     "id": "legs0c11",
+     "kind": "column",
+     "foot": [
+      -48.33425,
+      1,
+      4.4515625
+     ],
+     "size": [
+      1.499,
+      3.309,
+      1.499
+     ],
+     "group": "legs0"
+    },
+    {
+     "id": "legs0t",
+     "kind": "slab",
+     "foot": [
+      -53.4285,
+      4.309,
+      0
+     ],
+     "size": [
+      13.143,
+      1.425,
+      11.674
+     ],
+     "group": "legs0"
+    },
+    {
+     "id": "legs0h",
+     "kind": "shell",
+     "foot": [
+      -53.4285,
+      5.734,
+      0
+     ],
+     "size": [
+      13.143,
+      32.991,
+      11.674
+     ],
+     "group": "legs0"
+    }
+   ],
+   "joints": []
+  }
+ },
+ {
+  "name": "a bridge pulled out of its towers",
+  "catches": [
+   "k_slip"
+  ],
+  "run": {},
+  "city": {
+   "name": "a bridge pulled out of its towers",
+   "units": "m, kN",
+   "base": -10,
+   "wind": 1,
+   "edge": 250,
+   "pieces": [
+    {
+     "id": "soil",
+     "kind": "ground",
+     "mat": "rock",
+     "foot": [
+      0,
+      -10,
+      0
+     ],
+     "size": [
+      400,
+      10,
+      400
+     ]
+    },
+    {
+     "id": "t0.raft",
+     "kind": "foundation",
+     "foot": [
+      2.2335,
+      0,
+      0.968
+     ],
+     "size": [
+      5.467,
+      1,
+      9.805
+     ],
+     "group": "t0"
+    },
+    {
+     "id": "t0",
+     "kind": "shell",
+     "mat": "rc_old",
+     "foot": [
+      2.2335,
+      1,
+      0.968
+     ],
+     "size": [
+      4.467,
+      43.798,
+      8.805
+     ],
+     "group": "t0"
+    },
+    {
+     "id": "t1.raft",
+     "kind": "foundation",
+     "foot": [
+      12.924499999999998,
+      0,
+      0.695
+     ],
+     "size": [
+      7.577,
+      1,
+      8.259
+     ],
+     "group": "t1"
+    },
+    {
+     "id": "t1",
+     "kind": "shell",
+     "mat": "rc",
+     "foot": [
+      12.924499999999998,
+      1,
+      0.695
+     ],
+     "size": [
+      6.577,
+      41.595,
+      7.259
+     ],
+     "group": "t1"
+    },
+    {
+     "id": "b1",
+     "kind": "bridge",
+     "from": [
+      4.167,
+      16.092,
+      0
+     ],
+     "to": [
+      9.936,
+      16.092,
+      0
+     ],
+     "size": [
+      2.85,
+      0.306
+     ]
+    }
+   ],
+   "joints": []
+  }
+ },
+ {
+  "name": "a bridge pushed along its bearings",
+  "catches": [
+   "k_slide"
+  ],
+  "run": {},
+  "city": {
+   "name": "a bridge pushed along its bearings",
+   "units": "m, kN",
+   "base": -10,
+   "wind": 1,
+   "edge": 250,
+   "pieces": [
+    {
+     "id": "soil",
+     "kind": "ground",
+     "mat": "rock",
+     "foot": [
+      0,
+      -10,
+      0
+     ],
+     "size": [
+      400,
+      10,
+      400
+     ]
+    },
+    {
+     "id": "p0",
+     "kind": "wall",
+     "foot": [
+      0.0,
+      0,
+      -0.121
+     ],
+     "size": [
+      2.5,
+      5,
+      8
+     ],
+     "anchor": true
+    },
+    {
+     "id": "p1",
+     "kind": "wall",
+     "foot": [
+      17.157,
+      0,
+      0.198
+     ],
+     "size": [
+      2.5,
+      5,
+      8
+     ],
+     "anchor": true
+    },
+    {
+     "id": "span",
+     "kind": "bridge",
+     "group": "span",
+     "gust": [
+      1,
+      82.208
+     ],
+     "from": [
+      -0.805,
+      5.668,
+      0
+     ],
+     "to": [
+      17.962,
+      5.668,
+      0
+     ],
+     "size": [
+      2.49,
+      0.668
+     ]
+    }
+   ],
+   "joints": []
+  }
+ },
+ {
+  "name": "a tower that loses its shelter in one wind only",
+  "catches": [
+   "memo_rhs1"
+  ],
+  "run": {},
+  "city": {
+   "name": "a tower that loses its shelter in one wind only",
+   "units": "m, kN",
+   "base": -10,
+   "wind": 1,
+   "edge": 250,
+   "pieces": [
+    {
+     "id": "soil",
+     "kind": "ground",
+     "mat": "rock",
+     "foot": [
+      0,
+      -10,
+      0
+     ],
+     "size": [
+      400,
+      10,
+      400
+     ]
+    },
+    {
+     "id": "mid",
+     "kind": "shell",
+     "mat": "rc",
+     "foot": [
+      0,
+      1,
+      0
+     ],
+     "size": [
+      28.78,
+      74.07,
+      7.011
+     ],
+     "group": "mid"
+    },
+    {
+     "id": "mid.raft",
+     "kind": "foundation",
+     "foot": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      28.78,
+      1,
+      7.011
+     ],
+     "group": "mid"
+    },
+    {
+     "id": "n1",
+     "kind": "slab",
+     "top": [
+      0,
+      3,
+      7.5705
+     ],
+     "size": [
+      28.78,
+      0.6,
+      8
+     ],
+     "group": "n1"
+    },
+    {
+     "id": "n1c-1-1.5",
+     "kind": "column",
+     "foot": [
+      -13.39,
+      0,
+      6.0705
+     ],
+     "size": [
+      0.155,
+      2.4,
+      0.155
+     ],
+     "group": "n1"
+    },
+    {
+     "id": "n1h",
+     "kind": "shell",
+     "foot": [
+      0,
+      3,
+      7.5705
+     ],
+     "size": [
+      28.78,
+      72.07,
+      8
+     ],
+     "group": "n1",
+     "mat": "rc",
+     "cell": 15
+    }
+   ],
+   "joints": [
+    {
+     "a": "mid",
+     "b": "n1h",
+     "type": "none"
+    },
+    {
+     "a": "mid",
+     "b": "n1",
+     "type": "none"
+    }
+   ]
+  }
+ },
+ {
+  "name": "a wall whose fill is loaded later",
+  "catches": [
+   "redo_parent"
+  ],
+  "run": {},
+  "city": {
+   "name": "a wall whose fill is loaded later",
+   "units": "m, kN",
+   "base": -10,
+   "wind": 1,
+   "edge": 250,
+   "pieces": [
+    {
+     "id": "soil",
+     "kind": "ground",
+     "mat": "rock",
+     "foot": [
+      0,
+      -10,
+      0
+     ],
+     "size": [
+      400,
+      10,
+      400
+     ]
+    },
+    {
+     "id": "fill",
+     "kind": "ground",
+     "mat": "fill",
+     "foot": [
+      -20,
+      0,
+      0
+     ],
+     "size": [
+      40,
+      8.17,
+      40
+     ]
+    },
+    {
+     "id": "bk",
+     "kind": "ground",
+     "mat": "rock",
+     "foot": [
+      -50,
+      0,
+      0
+     ],
+     "size": [
+      20,
+      8.17,
+      40
+     ]
+    },
+    {
+     "id": "s-1",
+     "kind": "ground",
+     "mat": "rock",
+     "foot": [
+      -20,
+      0,
+      -25
+     ],
+     "size": [
+      40,
+      8.17,
+      10
+     ]
+    },
+    {
+     "id": "s1",
+     "kind": "ground",
+     "mat": "rock",
+     "foot": [
+      -20,
+      0,
+      25
+     ],
+     "size": [
+      40,
+      8.17,
+      10
+     ]
+    },
+    {
+     "id": "wall",
+     "kind": "retaining",
+     "foot": [
+      1.2475,
+      0,
+      0
+     ],
+     "size": [
+      2.495,
+      8.17,
+      40
+     ],
+     "group": "w",
+     "anchor": true,
+     "cell": 2.017
+    },
+    {
+     "id": "over",
+     "kind": "slab",
+     "top": [
+      -9.759,
+      24.849999999999998,
+      0
+     ],
+     "size": [
+      14,
+      1.255,
+      30
+     ],
+     "group": "over"
+    },
+    {
+     "id": "over.pad00",
+     "kind": "foundation",
+     "foot": [
+      -16.5185,
+      8.17,
+      -14.7595
+     ],
+     "size": [
+      2.0,
+      0.8,
+      2.0
+     ],
+     "group": "over"
+    },
+    {
+     "id": "over.col02",
+     "kind": "column",
+     "foot": [
+      -16.5185,
+      8.97,
+      14.7595
+     ],
+     "size": [
+      0.481,
+      14.624999999999998,
+      0.481
+     ],
+     "group": "over"
+    },
+    {
+     "id": "over.pad10",
+     "kind": "foundation",
+     "foot": [
+      -2.9995000000000003,
+      8.17,
+      -14.7595
+     ],
+     "size": [
+      2.0,
+      0.8,
+      2.0
+     ],
+     "group": "over"
+    },
+    {
+     "id": "over.col10",
+     "kind": "column",
+     "foot": [
+      -2.9995000000000003,
+      8.97,
+      -14.7595
+     ],
+     "size": [
+      0.481,
+      14.624999999999998,
+      0.481
+     ],
+     "group": "over"
+    },
+    {
+     "id": "weak.pad11",
+     "kind": "foundation",
+     "foot": [
+      60.0,
+      0,
+      0.0
+     ],
+     "size": [
+      2.0,
+      0.8,
+      2.0
+     ],
+     "group": "weak"
+    },
+    {
+     "id": "weak.col11",
+     "kind": "column",
+     "foot": [
+      60.0,
+      0.8,
+      0.0
+     ],
+     "size": [
+      0.221,
+      7.8500000000000005,
+      0.221
+     ],
+     "group": "weak"
+    },
+    {
+     "id": "weak.pad12",
+     "kind": "foundation",
+     "foot": [
+      60.0,
+      0,
+      5.8895
+     ],
+     "size": [
+      2.0,
+      0.8,
+      2.0
+     ],
+     "group": "weak"
+    },
+    {
+     "id": "weak.col12",
+     "kind": "column",
+     "foot": [
+      60.0,
+      0.8,
+      5.8895
+     ],
+     "size": [
+      0.221,
+      7.8500000000000005,
+      0.221
+     ],
+     "group": "weak"
+    },
+    {
+     "id": "weak.pad20",
+     "kind": "foundation",
+     "foot": [
+      65.8895,
+      0,
+      -5.8895
+     ],
+     "size": [
+      2.0,
+      0.8,
+      2.0
+     ],
+     "group": "weak"
+    },
+    {
+     "id": "weak.col20",
+     "kind": "column",
+     "foot": [
+      65.8895,
+      0.8,
+      -5.8895
+     ],
+     "size": [
+      0.221,
+      7.8500000000000005,
+      0.221
+     ],
+     "group": "weak"
+    },
+    {
+     "id": "weak.pad21",
+     "kind": "foundation",
+     "foot": [
+      65.8895,
+      0,
+      0.0
+     ],
+     "size": [
+      2.0,
+      0.8,
+      2.0
+     ],
+     "group": "weak"
+    }
+   ],
+   "joints": []
+  }
+ },
+ {
+  "name": "rubble on a blown tower",
+  "catches": [
+   "diag"
+  ],
+  "run": {
+   "blast": [
+    [
+     -55.51,
+     28.607,
+     2.962
+    ],
+    7.929
+   ]
+  },
+  "city": {
+   "name": "rubble on a blown tower",
+   "units": "m, kN",
+   "base": -10,
+   "wind": 1,
+   "edge": 250,
+   "pieces": [
+    {
+     "id": "soil",
+     "kind": "ground",
+     "mat": "rock",
+     "foot": [
+      0,
+      -10,
+      0
+     ],
+     "size": [
+      400,
+      10,
+      400
+     ]
+    },
+    {
+     "id": "tower0.raft",
+     "kind": "foundation",
+     "foot": [
+      -53.343,
+      0,
+      0
+     ],
+     "size": [
+      14.314,
+      1,
+      14.475
+     ],
+     "group": "tower0"
+    },
+    {
+     "id": "tower0",
+     "kind": "shell",
+     "mat": "rc_old",
+     "foot": [
+      -53.343,
+      1,
+      0
+     ],
+     "size": [
+      13.314,
+      47.327,
+      13.475
+     ],
+     "group": "tower0"
+    }
+   ],
+   "joints": []
+  }
+ },
+ {
+  "name": "two towers that lean on each other",
+  "catches": [
+   "may_lean_no4"
+  ],
+  "run": {},
+  "city": {
+   "name": "two towers that lean on each other",
+   "units": "m, kN",
+   "base": -10,
+   "wind": 0,
+   "edge": 250,
+   "pieces": [
+    {
+     "id": "rock",
+     "kind": "ground",
+     "mat": "rock",
+     "foot": [
+      0,
+      -10,
+      0
+     ],
+     "size": [
+      400,
+      10,
+      400
+     ]
+    },
+    {
+     "id": "step",
+     "kind": "ground",
+     "mat": "rock",
+     "foot": [
+      -50,
+      0,
+      0
+     ],
+     "size": [
+      109,
+      6,
+      60
+     ]
+    },
+    {
+     "id": "stout.raft",
+     "kind": "foundation",
+     "foot": [
+      24.02,
+      0,
+      0
+     ],
+     "size": [
+      25,
+      1,
+      25
+     ],
+     "group": "s"
+    },
+    {
+     "id": "stout",
+     "kind": "shell",
+     "mat": "rc",
+     "foot": [
+      24.02,
+      1,
+      0
+     ],
+     "size": [
+      24,
+      42,
+      24
+     ],
+     "group": "s"
+    },
+    {
+     "id": "leanraft",
+     "kind": "foundation",
+     "foot": [
+      0,
+      6,
+      0
+     ],
+     "size": [
+      7,
+      1,
+      13
+     ],
+     "group": "l"
+    },
+    {
+     "id": "lean0",
+     "kind": "shell",
+     "foot": [
+      0.0,
+      7,
+      0
+     ],
+     "size": [
+      6,
+      3,
+      12
+     ],
+     "group": "l"
+    },
+    {
+     "id": "lean1",
+     "kind": "shell",
+     "foot": [
+      1.0,
+      10,
+      0
+     ],
+     "size": [
+      6,
+      3,
+      12
+     ],
+     "group": "l"
+    },
+    {
+     "id": "lean2",
+     "kind": "shell",
+     "foot": [
+      2.0,
+      13,
+      0
+     ],
+     "size": [
+      6,
+      3,
+      12
+     ],
+     "group": "l"
+    },
+    {
+     "id": "lean3",
+     "kind": "shell",
+     "foot": [
+      3.0,
+      16,
+      0
+     ],
+     "size": [
+      6,
+      3,
+      12
+     ],
+     "group": "l"
+    },
+    {
+     "id": "lean4",
+     "kind": "shell",
+     "foot": [
+      4.0,
+      19,
+      0
+     ],
+     "size": [
+      6,
+      3,
+      12
+     ],
+     "group": "l"
+    },
+    {
+     "id": "lean5",
+     "kind": "shell",
+     "foot": [
+      5.0,
+      22,
+      0
+     ],
+     "size": [
+      6,
+      3,
+      12
+     ],
+     "group": "l"
+    },
+    {
+     "id": "lean6",
+     "kind": "shell",
+     "foot": [
+      6.0,
+      25,
+      0
+     ],
+     "size": [
+      6,
+      3,
+      12
+     ],
+     "group": "l"
+    },
+    {
+     "id": "lean7",
+     "kind": "shell",
+     "foot": [
+      7.0,
+      28,
+      0
+     ],
+     "size": [
+      6,
+      3,
+      12
+     ],
+     "group": "l"
+    },
+    {
+     "id": "lean8",
+     "kind": "shell",
+     "foot": [
+      8.0,
+      31,
+      0
+     ],
+     "size": [
+      6,
+      3,
+      12
+     ],
+     "group": "l"
+    },
+    {
+     "id": "lean9",
+     "kind": "shell",
+     "foot": [
+      9.0,
+      34,
+      0
+     ],
+     "size": [
+      6,
+      3,
+      12
+     ],
+     "group": "l"
+    }
+   ],
+   "joints": []
+  }
+ }
+]

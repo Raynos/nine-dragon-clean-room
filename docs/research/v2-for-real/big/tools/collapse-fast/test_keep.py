@@ -78,6 +78,17 @@ for n, d, k in own.cities():
 print(json.dumps(out))"""
 
 
+def hole():
+    """Two blocks, one on the other, and a joint that holds but has no place in the order: keep.c must say so (-4), else the upper block hangs from the earth. One case it does not see: fastcore.py must refuse that one."""
+    K = fastcore.K; ja, jb = I([-1, 0]), I([0, 1]); f = F(np.stack([np.eye(3)[[1, 0, 2]]]*2).reshape(2, 9)); ra, rb = F([[0, 0, 0], [0, .5, 0]]), F([[0, -.5, 0], [0, -.5, 0]]); k = F(np.full((2, 6), 1e6)); d = F(np.full((2, 6), .05)); bad = 0
+    def fac(p, idx, jn, whole): idx = I(idx); j = np.array(jn, 'i8'); return K.keep_factor(p, len(idx), P(idx), C.c_long(len(j)), P(j), P(F(k[j])), P(F(d[:len(idx)])), whole)
+    for what, first, idx, jn, whole in (('held, then an order without it, the whole', 1, [0, 1], [0, 1], 1), ('never held, asked twice', 0, [0, 1], [0, 1], 1), ('held, then an order without it, a part that names it', 1, [1], [1], 0)):
+        p = C.c_void_p(K.keep_new(2, C.c_long(2), P(ja), P(jb), P(f), P(ra), P(rb))); yes = np.ones(2, bool)
+        if first: K.keep_order(p, P(B(yes)), P(B(yes))); fac(p, [0, 1], [0, 1], 1)
+        K.keep_order(p, P(B(yes)), P(B(np.array([True, False])))); r = 0 if first else fac(p, [0, 1], [0, 1], 1); r = fac(p, idx, jn, whole); K.keep_free(p); bad += r != -4; print('refused ' if r == -4 else 'ACCEPTED', 'a joint without a place in the order: '+what)
+    return bad
+
+
 def bits(planted=False):
     """Whole runs of real cases, once as they are and once with everything forgotten at each step (keep_forget): the same to the last bit, with no other tester asked. Many rounds, which random steps on small heaps do not have."""
     import both; L = [(n, d, k) for s in ('feet', 'own', 'fooled') for n, d, k in getattr(both, s+'_')()]; plain = fastcore.K
@@ -139,6 +150,9 @@ if __name__ == '__main__':
     def forgets(r): r._push_over = lambda *a: fastcore.Run.__mro__[1]._push_over(r, *a); return lambda: None      # goes round fastcore.py's own
     x, y = fastcore.Run(fastcore.City(d, log=quiet), log=quiet), fastcore.Run(fastcore.City(d, log=quiet), log=quiet); y._push_over = lambda *a: fastcore.Run._push_over(y, *a); x.go(); y.go(); ok = (x.fell == y.fell).all() and np.array_equal(x.first['Q'], y.first['Q']); bad += not ok; print('right ' if ok else 'WRONG ', 'a method put round _push_over: the same answer to the last bit')
     refused('a joint whose direction is not a number', nan); refused('core.py no longer comes by the place where the wind and the crowd are worked out', forgets)
+    import both; name, d, k = next(q for q in both.feet_() if q[0] == 'random legs 175')
+    def reorder(r): old = r.gusts; r.gusts = lambda: (r.kept.order(r.alive, r.on & (np.arange(r.c.nj) % 7 > 0)), old())[1]; return lambda: None
+    refused('a gust summed straight after a new order', reorder); bad += hole()
     if 'breaks' in sys.argv: bad += early()
     bad += bits('bits' in sys.argv)
     sys.exit(bad > 0)
