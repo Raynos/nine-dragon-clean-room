@@ -73,10 +73,17 @@ export class WayBack {
   find(): { at: Vec; facing: number } | null {
     if (!this.left) return null;
     const { ride, car, at, turn } = this.left, { pose } = ride.cars[car], { hx, hz } = ride.spec.car;
-    // (well in from the edge he went over)
-    const room = 1.3, x = clamp(at.x, -Math.max(0, hx - room), Math.max(0, hx - room)), z = clamp(at.z, -Math.max(0, hz - room), Math.max(0, hz - room));
-    const p = fromCar(pose, { x, y: at.y + 0.04, z });
-    if (fits(this.hero.place.phys, p.x, p.y, p.z)) return { at: p, facing: pose.yaw + turn };
+    // (well in from the edge he went over; if something stands there, the nearest place that is free on the same floor)
+    const room = 1.3, mx = Math.max(0, hx - room), mz = Math.max(0, hz - room), x = clamp(at.x, -mx, mx), z = clamp(at.z, -mz, mz), { phys } = this.hero.place;
+    const spots = [{ x, z }]; for (let i = -2; i <= 2; i++) for (let k = -6; k <= 6; k++) spots.push({ x: (i / 2) * mx, z: (k / 6) * mz });
+    spots.sort((p, q) => Math.hypot(p.x - x, p.z - z) - Math.hypot(q.x - x, q.z - z));
+    for (const s of spots) {
+      // (the floor itself is asked: at the edge his foot had sunk below it, and that height would put him into the roof)
+      const from = fromCar(pose, { x: s.x, y: at.y + 0.6, z: s.z }), floor = phys.cast(from.x, from.y, from.z, 0, -1, 0, 1.1);
+      if (!floor || floor.t < 1e-3 || floor.ny < 0.7) continue;
+      const p = { x: from.x, y: from.y - floor.t + 0.04, z: from.z };
+      if (fits(phys, p.x, p.y, p.z)) return { at: p, facing: pose.yaw + turn };
+    }
     const stop = ride.spec.stops[ride.to ?? ride.at ?? 0], w = stop.street ?? stop.at;
     return { at: { x: w.x, y: w.y + 0.04, z: w.z }, facing: pose.yaw };
   }

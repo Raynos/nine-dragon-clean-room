@@ -46,6 +46,20 @@ describe('out of the hatch', () => {
   }, 60000);
 });
 
+describe('he runs off the roof of a car that stands', () => {
+  it.each([['to the far car', 1, 0], ['the other side', -1, 0], ['the front', 0, 1]])('%s: he is on the roof again, never in the cabin, after two seconds or after the whole fall', async (_, x, z) => {
+    for (const whole of [false, true]) {
+      const c = await cars(); c.go(0.5); c.go(3, -x, -z, () => Math.max(-c.on().x * x, (-c.on().z * z) / 3) > 1.2); c.go(0.2);
+      expect(c.go(5, x, z, () => c.on().y < roof - 1.5)).toBe(true);
+      if (whole) expect(c.go(20, 0, 0, () => c.back.deaths > 0 && !c.hero.dead)).toBe(true); else {
+        // (and now something stands where he would come back)
+        c.go(1); const o = { x: x * 1.3, z: z * 6.2 + (x ? 1 : 0) }; c.place.phys.addStatic([{ x: o.x, y: roof + 1, z: o.z, hx: 0.5, hy: 1, hz: 0.8 }]); expect(c.hero.dead).toBe(false); c.hero.die(c.hero.drop); expect(c.go(3, 0, 0, () => c.back.deaths > 0 && !c.hero.dead)).toBe(true); }
+      const at = { ...c.on() }; c.go(1); const l = c.on(); if (process.env.SAY) console.log('off the roof', _, whole, at, l, c.hero.st);
+      expect(at.y).toBeGreaterThan(roof - 0.05); expect(l.y).toBeCloseTo(roof, 1); expect(c.hero.grounded).toBe(true); expect(c.hero.dead).toBe(false); expect(Math.abs(l.x)).toBeLessThan(CABLE_CAR.hx - 0.8);
+    }
+  }, 60000);
+});
+
 describe('the gap', () => {
   it('the cars stop side by side, twelve metres apart, and he lands hard on the other one', async () => {
     const c = await atHandle(), l = toCar(c.gap.own.pose, c.gap.far.pose);

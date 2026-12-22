@@ -72,6 +72,8 @@ export class Climber extends Mover {
   /** walls run on since he last stood or held on */
   private ran: { nx: number; nz: number; x: number; z: number }[] = [];
   private noHands = 0;
+  /** seconds his middle has been out over an edge, with only the rim of him on it */
+  private leans = 0;
   /** so long he is only just back from the dead (s) */
   private woke = 0;
   private noWall = 0;
@@ -358,6 +360,7 @@ export class Climber extends Mover {
     this.edge = null;
     if (!this.grounded || (this.st !== 'move' && this.st !== 'dodge' && this.st !== 'stun')) return;
     const v = this.vel, s = Math.hypot(v.x, v.z), p = this.pos;
+    if (this.stepsIn(s)) return;
     if (this.st === 'move' && !this.wasDriven && this.woke <= 0 && (this.sprinting || (this.onFoot >= N.edgeRun && s > M.walkSpeed * 1.3))) return;
     // standing at it, with the stick still over the drop
     const pl = Math.hypot(this.push.x, this.push.z), use = s > 0.05 ? { x: v.x / s, z: v.z / s } : pl > 0.1 ? { x: this.push.x / pl, z: this.push.z / pl } : null;
@@ -378,6 +381,20 @@ export class Climber extends Mover {
     nx /= nl; nz /= nl;
     const side = (this.push.x * nz - this.push.z * nx) / pl;
     if (Math.abs(side) > 0.4 && !bad(nz * Math.sign(side), -nx * Math.sign(side))) { v.x = nz * side * s; v.z = -nx * side * s; }
+  }
+
+  /** Nobody stands on air. The round foot of his body would rest on an edge with his middle out over the drop: he takes the step back on to the floor */
+  private stepsIn(speed: number): boolean {
+    const p = this.pos, floor = (x: number, z: number): boolean => { const f = this.place.phys.cast(p.x + x, p.y + 0.3, p.z + z, 0, -1, 0, 0.3 + M.stepHeight); return !!f && f.t > 1e-3 && f.ny > 0.7; };
+    if (speed > M.walkSpeed * 1.3 || floor(0, 0)) { this.leans = 0; return false; }
+    if ((this.leans += DT) < 0.12) return false;
+    let x = 0, z = 0;
+    for (let i = 0; i < 16; i++) { const a = (i * Math.PI) / 8, u = Math.sin(a), w = Math.cos(a); if (floor(u * 0.42, w * 0.42)) { x += u; z += w; } }
+    const l = Math.hypot(x, z);
+    // (over a crack, with floor on both sides, he stands well; and off a low ledge he may walk)
+    if (l < 1 || (this.push.x * x + this.push.z * z < -0.3 * l && !this.catches.deadly(p.x - (x / l) * 0.5, p.y, p.z - (z / l) * 0.5))) return false;
+    this.vel.x = (x / l) * 1.8; this.vel.z = (z / l) * 1.8;
+    return true;
   }
 
   // ---------------------------------------------------------------- a lip
