@@ -19,5 +19,28 @@
   "one-duel_point": { "takes": [
     { "file": "m1-point.2", "from": 0.29, "to": 0.95, "gain": -3, "low": 400, "fade": 0.3 },
     { "file": "m1-point.1", "from": 0.12, "to": 0.5, "gain": -10, "low": 400, "fade": 0.15 }
+  ] },
+  "one-bucket": { "takes": [
+    { "file": "m1-bucket.2", "from": 0.29, "to": 0.95, "gain": -5, "low": 150, "fade": 0.3 },
+    { "file": "m1-bucket.1", "from": 1.65, "to": 2.4, "gain": -5, "low": 150, "fade": 0.3 },
+    { "file": "m1-bucket.3", "from": 0, "to": 0.75, "gain": -5, "low": 120, "fade": 0.2 }
+  ] },
+  "one-car-stop": { "takes": [
+    { "file": "m1-car-stop.2", "from": 0, "to": 5, "gain": -3, "low": 50, "fade": 0.8 },
+    { "file": "m1-car-stop.1", "from": 0, "to": 5, "gain": 1, "low": 50, "fade": 0.8 }
+  ] },
+  "one-car-go": { "takes": [
+    { "file": "m1-car-go.3", "from": 0, "to": 5, "gain": -3, "low": 50, "fade": 1.2 },
+    { "file": "m1-car-go.2", "from": 0, "to": 1.6, "gain": 8, "low": 50, "fade": 0.3 }
+  ] },
+  "one-pylon": { "takes": [
+    { "file": "m1-pylon.3", "from": 0, "to": 4, "gain": 8, "low": 45, "fade": 1.2 },
+    { "file": "m1-pylon.2", "from": 0, "to": 4, "gain": 5, "low": 45, "fade": 1.2 }
+  ] },
+  "one-hatch": { "takes": [
+    { "file": "m1-hatch.2", "from": 0, "to": 1.4, "gain": 6, "low": 45, "fade": 0.3 }
+  ] },
+  "one-reel": { "takes": [
+    { "file": "m1-reel.2", "from": 0, "to": 6, "gain": -7, "low": 120, "fade": 0.6 }
   ] }
 }

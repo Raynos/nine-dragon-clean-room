@@ -16,3 +16,7 @@ street-day.bed.m4a, street-night.bed.m4a
 
 one-violin.bow.m4a, one-note.bow.m4a
   Computed by tools/sound/violin.py. No recording and no model goes into them.
+
+one-wet.bed.m4a
+  Machine-made by MOSS-SoundEffect v2 (Apache 2.0) from a written description,
+  two takes side by side.
