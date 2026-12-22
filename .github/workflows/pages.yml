@@ -71,6 +71,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: node tools/site.mjs dist-site
+      - run: node tools/films.mjs dist-site/next/films
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist-site

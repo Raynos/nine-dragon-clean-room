@@ -18,7 +18,11 @@ function card(look: Look) {
   add(look.question, 'question');
   add(look.says);
   if (look.link) parts.push(el('p', {}, el('a', { className: 'open', href: safe(look.link), textContent: 'Open it' })));
-  if (look.film) parts.push(el('video', { src: safe(look.film), controls: true, playsInline: true, preload: 'metadata' }));
+  if (look.film) {
+    // The site's own copy first: Safari cannot play the release file. tools/films.mjs puts it there.
+    const from = [`../films/${look.film.split('/').pop()}`, safe(look.film)];
+    parts.push(el('video', { controls: true, playsInline: true, preload: 'metadata' }, ...from.map((src) => el('source', { src }))));
+  }
   const shown = (look.pictures ?? []).filter(({ file }) => pictures[`../../project/looks/${file}`]);
   if (shown.length) {
     parts.push(el('div', { className: 'pictures' }, ...shown.map(({ file, says }) => el('figure', {},
