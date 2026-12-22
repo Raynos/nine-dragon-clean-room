@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T12:57:40.286817+00:00",
+  "updated": "2026-12-22T13:02:28.988984+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -2393,10 +2393,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/balcony-access",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-sparrow-linen-rack-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/balcony-access"
+      ]
     },
     {
       "id": "sparrow-town.community-notice-wall",
@@ -3689,10 +3692,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-p17-pile-forest",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pile-forest-lowwater-span-rusted-steel-beam-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-p17-pile-forest"
+      ]
     },
     {
       "id": "pile-forest.water-worn-debris",
@@ -4156,10 +4162,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/balcony-access",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/indigo-sleet-29-hanging-wall-lean-to-awning-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/balcony-access"
+      ]
     },
     {
       "id": "hanging-wall.vertical-window-bank",
@@ -6306,10 +6315,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-north-watch-mess",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hushline-visor-barracks-training-mat-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-north-watch-mess"
+      ]
     },
     {
       "id": "visor-barracks.visor-storage-rack",
@@ -6392,10 +6404,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-visor-crew-facilities",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-visor-barracks-sable-selvedge-service-bench-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-visor-crew-facilities"
+      ]
     },
     {
       "id": "visor-barracks.locker-room-basin",
@@ -6427,10 +6442,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-visor-balance-canonical",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-visor-barracks-sage-turn-blanket-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-visor-balance-canonical"
+      ]
     },
     {
       "id": "visor-barracks.canteen-tray",
@@ -7109,10 +7127,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-foot-fittings",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-foot-northstar-route-03-wayfinding-plaque-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-foot-fittings"
+      ]
     },
     {
       "id": "spire-foot.warning-beacon-housing",
@@ -31187,6 +31208,147 @@
     }
   ],
   "packs": [
+    {
+      "name": "Sparrow Linen • Sparrow Town Drying Rack",
+      "desc": "Original-fit wall rack with curved enamel-steel arms, timber pegs, a tailored bone shirt, warm mending apron and woven hanging cloths. Three verified static GLBs, editable source, four WebGL angles, and matched archived module replay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-sparrow-linen-rack-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sparrow-town-sparrow-linen-rack-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sparrow-town-sparrow-linen-rack-v2-2.webp",
+        "previews/ultra-sparrow-town-sparrow-linen-rack-v2-3.webp",
+        "previews/ultra-sparrow-town-sparrow-linen-rack-v2-4.webp",
+        "previews/ultra-sparrow-town-sparrow-linen-rack-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Spire Foot • Northstar Route 03 directional plaque",
+      "desc": "Exact High Water Works wayfinding plaque with historic Cloud Terrace and Spire Foot labels and left/right directions. Brushed nickel edge, blue enamel body, geometric raised arrows and four original-station standoffs. Three static LODs, four attached mount pads, nine native proof boards. No public-facing route changes or integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-foot-northstar-route-03-wayfinding-plaque-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-spire-foot-northstar-route-03-wayfinding-plaque-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-spire-foot-northstar-route-03-wayfinding-plaque-v2-2.webp",
+        "previews/ultra-spire-foot-northstar-route-03-wayfinding-plaque-v2-3.webp",
+        "previews/ultra-spire-foot-northstar-route-03-wayfinding-plaque-v2-4.webp",
+        "previews/ultra-spire-foot-northstar-route-03-wayfinding-plaque-v2-5.webp",
+        "previews/ultra-spire-foot-northstar-route-03-wayfinding-plaque-v2-6.webp",
+        "previews/ultra-spire-foot-northstar-route-03-wayfinding-plaque-v2-7.webp",
+        "previews/ultra-spire-foot-northstar-route-03-wayfinding-plaque-v2-8.webp",
+        "previews/ultra-spire-foot-northstar-route-03-wayfinding-plaque-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Visor Barracks • Hushline woven floor mat",
+      "desc": "Exact North Watch floor mat remaster: matte olive weave over physically quilted seams, waxed edging, eased rubber base and two real open web carry loops. Surface-conforming woven label at each of three validated tiers, matched exact GLB proof plus hall and floor-level views. Static décor, not a working piece of fitness equipment.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hushline-visor-barracks-training-mat-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-hushline-visor-barracks-training-mat-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-hushline-visor-barracks-training-mat-v2-2.webp",
+        "previews/ultra-hushline-visor-barracks-training-mat-v2-3.webp",
+        "previews/ultra-hushline-visor-barracks-training-mat-v2-4.webp",
+        "previews/ultra-hushline-visor-barracks-training-mat-v2-5.webp",
+        "previews/ultra-hushline-visor-barracks-training-mat-v2-6.webp",
+        "previews/ultra-hushline-visor-barracks-training-mat-v2-7.webp",
+        "previews/ultra-hushline-visor-barracks-training-mat-v2-8.webp",
+        "previews/ultra-hushline-visor-barracks-training-mat-v2-9.webp",
+        "previews/ultra-hushline-visor-barracks-training-mat-v2-10.webp",
+        "previews/ultra-hushline-visor-barracks-training-mat-v2-11.webp"
+      ]
+    },
+    {
+      "name": "Sable Selvedge S94 · Visor Barracks",
+      "desc": "Exact-fit Visor Barracks rainwear service bench: 207 real openings, aged maple and painted iron, open cloth-stock bins, woven thread, and bronze drawer hardware. Three native validated LODs, authentic archived donor independently source-rebuilt, and matching workshop evidence; old locker context is not in the export. Static civilian decorative furnishing.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-visor-barracks-sable-selvedge-service-bench-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-visor-barracks-sable-selvedge-service-bench-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-visor-barracks-sable-selvedge-service-bench-v2-2.webp",
+        "previews/ultra-visor-barracks-sable-selvedge-service-bench-v2-3.webp",
+        "previews/ultra-visor-barracks-sable-selvedge-service-bench-v2-4.webp",
+        "previews/ultra-visor-barracks-sable-selvedge-service-bench-v2-5.webp",
+        "previews/ultra-visor-barracks-sable-selvedge-service-bench-v2-6.webp",
+        "previews/ultra-visor-barracks-sable-selvedge-service-bench-v2-7.webp",
+        "previews/ultra-visor-barracks-sable-selvedge-service-bench-v2-8.webp",
+        "previews/ultra-visor-barracks-sable-selvedge-service-bench-v2-9.webp",
+        "previews/ultra-visor-barracks-sable-selvedge-service-bench-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Lowwater Span • Pile Forest rusted steel beam",
+      "desc": "P2 Pile Forest modular corroded beam, with three actual web openings, intact real flanges and named original A/B/sole sockets. Verified original archived end positions, same-lens real GLB comparisons, three tier exports.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pile-forest-lowwater-span-rusted-steel-beam-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/pile-forest-lowwater-span-rusted-steel-beam-v2-1.webp",
+      "morePreviews": [
+        "previews/pile-forest-lowwater-span-rusted-steel-beam-v2-2.webp",
+        "previews/pile-forest-lowwater-span-rusted-steel-beam-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Hanging Wall • Indigo Sleet No. 29 cantilever awning",
+      "desc": "Exact Balcony Access corrugated canopy remaster with seven finite-thickness folded roof runs, original wall fit, genuine open lip and dark blue paired bronze-work brackets. Actual matched light and camera on the same single mount in the complete archived native art scene. Static architecture only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/indigo-sleet-29-hanging-wall-lean-to-awning-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/indigo-sleet-29-hanging-wall-lean-to-awning-v2-1.webp",
+      "morePreviews": [
+        "previews/indigo-sleet-29-hanging-wall-lean-to-awning-v2-2.webp",
+        "previews/indigo-sleet-29-hanging-wall-lean-to-awning-v2-3.webp",
+        "previews/indigo-sleet-29-hanging-wall-lean-to-awning-v2-4.webp",
+        "previews/indigo-sleet-29-hanging-wall-lean-to-awning-v2-5.webp",
+        "previews/indigo-sleet-29-hanging-wall-lean-to-awning-v2-6.webp",
+        "previews/indigo-sleet-29-hanging-wall-lean-to-awning-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Sage Turn • Visor Barracks Folded Blanket",
+      "desc": "Original-fit standalone supply blanket with nested continuous wool returns, two reversible woven surfaces, tasseled front edges and a sewn inventory tape. Native verified three static GLBs, editable source and four WebGL views plus exact original comparison.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-visor-barracks-sage-turn-blanket-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-visor-barracks-sage-turn-blanket-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-visor-barracks-sage-turn-blanket-v2-2.webp",
+        "previews/ultra-visor-barracks-sage-turn-blanket-v2-3.webp",
+        "previews/ultra-visor-barracks-sage-turn-blanket-v2-4.webp",
+        "previews/ultra-visor-barracks-sage-turn-blanket-v2-5.webp"
+      ]
+    },
     {
       "name": "Pile Forest • Oxide Aster salvage caps",
       "desc": "Exact original small Pile Forest cover cluster rebuild with angular acid-rain spall, embedded oxide ridges and four weathered, genuinely hollow cap castings at the original staggered heights. Three verified tiers and same-camera archived near proof; one static decorative salvage artifact, not protective equipment.",
@@ -55941,6 +56103,25 @@
   ],
   "integrationHandoff": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/handoff-index.json",
   "verificationScenes": [
+    {
+      "name": "Pile Forest · Ember Crossing",
+      "desc": "Five verified GLBs under the forest of piers: Sluice Link crossing, Saltlamp floods, Tidebite scenic shoring, Kingfisher Silt bank and Oxide Aster salvage. The canal, distant vault and art lights are original procedural scene dressing. Native probes measure the 2.400 m span and show 21 true gaps in the grate. Art only; not counted as a new pack.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/verification-scenes/pile-forest-ember-crossing-art-proof.zip",
+      "previews": [
+        {
+          "path": "previews/pile-forest-ember-crossing-banks.webp",
+          "label": "Two canal banks and the original 2.4 metre crossing"
+        },
+        {
+          "path": "previews/pile-forest-ember-crossing-treads.webp",
+          "label": "Open tread pattern and warm floodlight side"
+        },
+        {
+          "path": "previews/pile-forest-ember-crossing-channel.webp",
+          "label": "Lower waterline, wet silt bank and reverse silhouette"
+        }
+      ]
+    },
     {
       "name": "Spire Foot · Dawn Parapet",
       "desc": "Five verified near-detail GLBs on a dawn overlook: Cirrus Ridge wind shield, Jade Horizon ledge, Dawnskein gallery, Copper Gale viewing sculpture, and Eight Arches open plinth. Real 3D skyline, cliff profiles and tiled terrace are preview scene dressing. Native WebGL checks cover the ledge approach, open grating and plinth center. Not gameplay or a new pack count.",
