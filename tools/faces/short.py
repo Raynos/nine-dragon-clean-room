@@ -46,6 +46,7 @@ def grow(strips, person, skin, used, tree):
     rng = np.random.default_rng(person.get('hair_seed', 82))
     locks = Locks(strips, used, tree, rng)
     parted = person['style'] == 'parted'
+    crop = person.get('hair_crop', 0)  # clippered, combed forward from the crown
     project = scalp(skin[used])
     h = person['hairline']
     rim = np.array([[0,h,12], [23,h+2,10], [42,h-4,6], [51,42,0], [56,28,-12],
@@ -93,6 +94,8 @@ def grow(strips, person, skin, used, tree):
         height = 3.9 + top*(person.get('hair_height',10)-3.9)
         if parted:
             height *= 1-.77*np.exp(-((x-36)/4.5)**2)*np.clip((z+98)/20,0,1)
+        if crop:
+            height *= .62
         return height*np.clip((inset(p)+2)/16,.05,1)
 
     # Recess the continuous undercoat beneath the overlapping locks.
@@ -130,7 +133,11 @@ def grow(strips, person, skin, used, tree):
         way[:,0] = -.09*top + .13*np.tanh(x/35)*front
         way[:,1] = turn*np.clip((z+68)/72,-1,1) - (1-turn)
         way[:,2] = -turn*np.maximum(.68,(y-5)/80) + (1-turn)*np.clip((-z-88)/80,-.1,.55)
-    way += rng.normal(0,.062,p.shape)
+    if crop:
+        crown = np.clip((-z-96)/14,0,1)
+        way[:,2] = np.where(way[:,2]<0,-way[:,2]*(1-1.6*crown),way[:,2])
+        way[:,1] = -abs(way[:,1])*np.clip((z+80)/60,.25,1)-.3*(1-top)
+    way += rng.normal(0,.12 if crop else .062,p.shape)
     # Bend the strokes around the temples and away from the part.
     tangent = unit(way-n*(way*n).sum(1,keepdims=True))
     cross = unit(np.cross(tangent,n))
@@ -139,6 +146,8 @@ def grow(strips, person, skin, used, tree):
     length = np.minimum(length,35 if parted else 45)
     if not parted:
         length = rand(16,23,len(p)) + np.clip((y-15)/43,0,1)*rand(19,24,len(p))
+    if crop:
+        length *= crop
     length[count:] *= .72
     t = np.linspace(0,1,6)[None,:,None]
     q = p[:,None]+length[:,None,None]*t*tangent[:,None]
@@ -184,14 +193,14 @@ def grow(strips, person, skin, used, tree):
                 keep.append(np.argmin(np.where(bank,cost,np.inf)))
     for x0 in np.linspace(-51,51,26):
         keep.append(count+np.argmin((x[count:]-x0)**2+np.maximum(-z[count:],0)**2))
-    for j in range(1150):
+    for j in range(1060 if crop else 1150):
         if j < 10 and parted:
             index = keep[j]
         elif 300 <= j < 300+len(keep):
             index = keep[j-300]
         else:
             index = np.argmax(distance*priority)
-        order[index] = max(order[index], 2 if j < 300 else 1)
+        order[index] = max(order[index], 2 if j < (270 if crop else 300) else 1)
         delta = centres-centres[index]
         distance = np.minimum(distance,np.einsum('ij,ij->i',delta,delta))
     if not parted:

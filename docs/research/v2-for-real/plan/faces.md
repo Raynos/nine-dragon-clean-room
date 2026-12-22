@@ -101,6 +101,9 @@ enough for his body's own to have room inside it.
 Madam Rain (67,000, 13,000 and 3,150) wears a long tail tied low. Her look names a
 `grey`: many hairs of the locks marked by the baker have it, and a few of the others.
 Under her wide hat the body keeps its hat: `Worn.on(body, 'madam-rain', { keep: true })`.
+Foreman Wu (64,400, 13,500 and 3,800) has short grey hair combed back. Her look says
+`even`: her locks share one brightness and only single hairs differ, or short hair looks
+like shingles.
 
 Hair finer than a pixel is thinned in two ways, and the picture being drawn decides
 which: on a desktop the frames are gathered, so each pixel is hair or none and the

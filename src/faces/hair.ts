@@ -40,7 +40,7 @@ class HairMaterial extends THREE.MeshPhysicalNodeMaterial {
 }
 
 type V3 = [number, number, number];
-export interface HairLook { cards?: boolean; /** the colour of the single hairs that have gone grey among dark ones: many in the locks the baker marks, a few in the others */ grey?: V3; root?: [number, number, number]; tip?: [number, number, number]; /** hair combed to one side: the middle of the skull and the place it is bound (mm) */ bound?: [V3, V3]; /** how dark the shell under the locks is, 1 as bright as they are */ under?: number }
+export interface HairLook { cards?: boolean; /** the colour of the single hairs that have gone grey among dark ones: many in the locks the baker marks, a few in the others */ grey?: V3; /** 0..1: how far the locks share one brightness, so that only the single hairs differ (short hair) */ even?: number; root?: [number, number, number]; tip?: [number, number, number]; /** hair combed to one side: the middle of the skull and the place it is bound (mm) */ bound?: [V3, V3]; /** how dark the shell under the locks is, 1 as bright as they are */ under?: number }
 
 /** Hair finer than a pixel. Where the picture gathers frames (it then asks where each point was before) every pixel is hair or none,
  *  another choice each frame, and the frames make the half tones. A phone's picture gathers none: there that is a scatter of bright
@@ -126,7 +126,8 @@ function spreadSingles(m: HairMaterial, strip: N): N {
 }
 
 function dressCards(m: HairMaterial, strip: N, along: N, atlas: THREE.Texture, look: HairLook, wet: N, play: boolean): void {
-  const code = strip.z.mul(255).add(.5), column = floor(code.div(16)), shade = strip.w;
+  const code = strip.z.mul(255).add(.5), column = floor(code.div(16)), shade = strip.w, tone = look.even ? mix(shade, .55, look.even) : shade;
+  const gone = look.even ? mix(smoothstep(.84, .92, shade), .55, look.even) : smoothstep(.84, .92, shade); // how grey the lock is
   const density = clamp(code.sub(column.mul(16)).sub(.5).div(15), 0, 1);
   const is = (id: number): N => step(t.abs(column.sub(id)), .5);
   const fill = is(6), solid = is(7), lock = is(8), baby = is(9), thread = step(8.5, column);
@@ -162,17 +163,17 @@ function dressCards(m: HairMaterial, strip: N, along: N, atlas: THREE.Texture, l
   thinned(m, coverage.greaterThan(bin.add(jitter).mul(.125)), mix(clamp(coverage.add(residual), 0, 1), coverage, step(1, coverage)).mul(step(.0001, coverage)));
   m.maskShadowNode = coverage.greaterThan(noise);
 
-  const value = mix(mix(texel.r, .3, fill), .7, solid);
+  const even = look.even ?? 0, value = mix(mix(texel.r, .3 + .25 * even, fill), .7, solid);
   const glint = mix(texel.g, shade, thread);
   const fibre = mix(mix(texel.b, shade, thread), .7, solid);
-  const dark = mix(vec3(...(look.root ?? [.0095, .007, .0074])), vec3(...(look.tip ?? [.0155, .0108, .011])), smoothstep(.1, 1, strip.y).mul(.6).add(shade.mul(.4)));
-  const colour = look.grey ? mix(dark, vec3(...look.grey), smoothstep(0, .22, fibre.sub(mix(.66, .30, smoothstep(.84, .92, shade)))).mul(mix(.55, 1, smoothstep(.84, .92, shade))).mul(solid.add(fill).oneMinus())) : dark;
+  const dark = mix(vec3(...(look.root ?? [.0095, .007, .0074])), vec3(...(look.tip ?? [.0155, .0108, .011])), smoothstep(.1, 1, strip.y).mul(.6).add(tone.mul(.4)));
+  const colour = look.grey ? mix(dark, vec3(...look.grey), smoothstep(0, .22, fibre.sub(mix(.66, .30, gone))).mul(mix(.55, 1, gone)).mul(solid.add(fill).oneMinus())) : dark;
   // white hair passes the light on: less dark between the locks, and its fine hairs are white as well
   const [r, g, b] = look.root ?? [0, 0, 0], pale = Math.max(0, Math.min(1, (r * .3 + g * .59 + b * .11 - .15) / .4));
-  const deep = mix(float(.52).add(shade.mul(.48)), .32, fill), depth = pale ? mix(deep, 1, .55 * pale) : deep;
+  const deep = mix(float(.52).add(tone.mul(.48)), .32 + .4 * even, fill), depth = pale ? mix(deep, 1, .55 * pale) : deep;
   const black = mix(value.mul(value).mul(.98).add(.17).mul(depth), .4765, solid), bright = pale ? mix(black, mix(value.mul(.55).add(.38).mul(depth), .75, solid), pale) : black;
   const strand = mix(colour.mul(bright), colour.mul(.41), thread);
-  const fine = (pale ? mix(vec3(.039, .020, .014), vec3(r, g, b).mul(.62), pale) : vec3(.039, .020, .014)).mul(shade.mul(.8).add(.6));
+  const fine = (pale ? mix(vec3(.039, .020, .014), vec3(r, g, b).mul(.62), pale) : vec3(.039, .020, .014)).mul(tone.mul(.8).add(.6));
   const tips = play ? float(0) : smoothstep(.38, .98, strip.y).mul(lock.add(is(10)));
   m.colorNode = mix(mix(strand, fine, baby), fine.mul(1.4), tips);
   m.aoNode = mix(depth, 1, solid.add(baby));
@@ -183,6 +184,6 @@ function dressCards(m: HairMaterial, strip: N, along: N, atlas: THREE.Texture, l
   const gloss = mix(pow(glint, 3).mul(3.2).add(.055), .7 ** 2.6 * 2.6 + .05, solid);
   const damp = wet.mul(smoothstep(.35, .95, fract(shade.mul(7.13).add(column.mul(.37)))).mul(.85).add(.15));
   const loose = mix(.5, 1, smoothstep(1.5, 3.5, column)).mul(fill.add(solid).oneMinus());
-  const open = mix(mix(depth, .025, fill), 1, solid);
+  const open = mix(mix(depth, .025 + .4 * even, fill), 1, solid);
   m.lighting = new HairLight(along, shift, damp, open, gloss, loose) as unknown as THREE.LightingModel;
 }
