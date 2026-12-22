@@ -5,7 +5,7 @@ import { Menu } from '../../src/menu/menu';
 import { credits } from '../../src/menu/pages/credits';
 import { settingsPage } from '../../src/menu/pages/settings';
 import type { Shelf } from '../../src/zone/saves';
-import { TITLES } from './missions';
+import { placeName, TITLES } from './missions';
 
 /** The page opens itself again on the way from one place to the next. Read by index.html before any script is there: no title then, and the last
  *  picture of the place he leaves stands there, going dark, until the next one is drawn */
@@ -14,6 +14,11 @@ export function goes(last: string | null): void { try { sessionStorage.setItem(O
 /** the picture that stands on the canvas now, small enough to be kept. Only right after it was drawn: a moment later it is gone */
 export function still(canvas: HTMLCanvasElement): string | null {
   try { const c = document.createElement('canvas'), k = Math.min(1, 1280 / canvas.width); c.width = Math.round(canvas.width * k); c.height = Math.round(canvas.height * k); c.getContext('2d')!.drawImage(canvas, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', 0.8); } catch { return null; }
+}
+/** The first picture of the place he goes to, with its name: it comes over the last picture of the one he leaves, and the page fades from it into the game (index.html does the same for the page's own first place) */
+export function stands(to: { place?: string; mission?: string }): HTMLElement {
+  document.getElementById('first')?.remove(); const at = document.createElement('div'), name = to.place !== undefined ? placeName(to.place) : TITLES[to.mission!] ?? '';
+  at.id = 'first'; at.className = 'comes'; if (to.place !== undefined) at.dataset.place = to.place; else at.dataset.m = to.mission!.slice(1); at.append(Object.assign(document.createElement('h1'), { textContent: name })); document.title = `Nine Dragon: ${name}`; document.body.append(at); return at;
 }
 /** index.html has decided it: the address asks for nothing, and he does not come from another place */
 export const titled = (): boolean => document.body.classList.contains('titled');

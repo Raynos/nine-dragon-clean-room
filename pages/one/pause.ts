@@ -76,6 +76,10 @@ export class Pause {
   }
   /** the end stands there with its buttons: the game takes the mouse no more */
   ends(): void { if (this.over) return; this.over = true; this.input.letGo(); this.input.blocked = true; this.lets(); }
+  /** the next place begins: the game may have the mouse again */
+  begins(): void { this.over = false; this.talks = false; }
+  /** the menu is gone, and he does not go on where he was: he goes somewhere else */
+  shuts(): void { if (this.apart) this.apart = false; else if (this.menu) { this.menu.shut(); this.menu = null; } else return; this.quiet(false); }
   /** once a frame: a talk has buttons too (Log, Skip, what he answers). After it the mouse looks again, if it did before */
   talking(on: boolean): void { if (on && !this.talks && document.pointerLockElement) { this.talks = true; this.lets(); } else if (!on && this.talks) { this.talks = false; if (!this.over && !this.menu) this.input.lock(); } }
   /** `held`: the mouse looks again at once. Not after Escape, with which the browser would take it back. (One press of it gives the mouse back,
