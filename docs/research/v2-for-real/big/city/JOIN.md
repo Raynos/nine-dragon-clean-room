@@ -1496,6 +1496,11 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 - Everywhere else shaken weights and the 85% hold nothing up. What they find goes on the
   list below, for the owner.
 - A part that hasn't had that storm in its newest shape isn't standing. It is "not tested".
+- **Every result names its rule for feet over a hollow.** Until 22 December, 15:47, the tester
+  let a raft or footing that lay partly over nothing pass too easily: 1% where 25% is right.
+  Results of core.py 30b28315 and older are "old rule". They stay true for feet wholly on
+  rock and are open for all others. "New rule" is 61005ddb (core.py b3f39206), also with the
+  rubble that lies on a raft. Everything on this page is old rule unless it says new.
 
 ### Weak, but allowed
 
@@ -1693,11 +1698,14 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | | at 1 and at 1.5 times the loads. On this | |
 | | list until the variations are through and | |
 | | it is mended | |
-| Red Door | fall in the block's planned collapse: in | the Red Door |
-| block, | the cut in three, and d.block.4.stS.one | role, 5814b40b |
-| landings 3.stS | and .two in the game's own sum. At rest, | |
-| and 4.stS | in a full storm, none of the four cuts | |
-| | loses anything | |
+| Red Door | holds the planned collapse with the four | the Red Door |
+| block, | charges 2.1 s apart, breaks if all four go | role, 511235be |
+| d.block.raft | at once. The landings of storeys 3 and 4 | |
+| .east | were cased in steel and are off this list | |
+| u.gap1a, b | 51 homes stand 5.5 m deep in u.richC's | upper, 22 |
+| and u.gap2b | raft and lobby, u.gap2b 1.2 m in u.richD. | December |
+| | Never tested by themselves; in the storm | |
+| | of the first mend 40 of 76 fell | |
 | the wall by | 0 of 1,127 fell, one storm; 93% in | under, 4aa56712 |
 | the Red Door, | d.redm0.1.2.bracket0, 89% and 87% in the | |
 | mended strips | props d.red1.1.3 and 1.2.5. In the first | |
