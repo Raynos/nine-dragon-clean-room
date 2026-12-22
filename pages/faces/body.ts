@@ -13,6 +13,9 @@ import { KANG } from '../../src/one/m3/kang-look';
 import { RAIN, YUN } from '../../src/one/m4/folk';
 import { WU_ROLE } from '../../src/one/m5-folk';
 import { LUK, TSANG } from '../../src/foes/bosses/bodies';
+import { COLLECTOR } from '../../src/foes/bosses/elites';
+import { SPEARS } from '../../src/foes/clips/gatemen';
+import { GANG } from '../../src/hero/gang';
 import { Lights, RIGS } from '../../src/faces/light';
 import { darkPicture } from '../../src/look/dark';
 
@@ -33,7 +36,8 @@ const ROLES: Record<string, GangRole> = { 'mrs-fong': FONG, fei: FEI, yun: YUN, 
 const plain = (seed: number, like: GangRole, params: GangRole['params'], col: [number, number, number]): GangRole => ({ ...like, seed, params: { ...like.params, ...params }, outfit: { ...like.outfit, coat: { ...like.outfit.coat, col } } });
 Object.assign(ROLES, { neighbour: plain(71, M3.mother, { age: 50, height: 1.6, build: .15 }, [.07, .11, .2]), 'miss-fu': plain(72, M3.mother, { age: 38, height: 1.64, build: -.4 }, [.16, .16, .17]),
   'mr-fu': plain(73, M3.father, { age: 76, height: 1.66, build: -.4 }, [.04, .042, .05]), tung: plain(74, M3.father, { age: 45, height: 1.7, build: .7 }, [.02, .09, .06]),
-  luk: LUK, tsang: TSANG });
+  luk: LUK, tsang: TSANG, gao: plain(75, M3.father, { age: 62, height: 1.7, build: -.4 }, [.2, .2, .21]), 'green-woman': plain(76, M3.mother, { age: 38, height: 1.62, build: -.5 }, [.02, .07, .04]),
+  /* with ?old: gangs that keep the head they are made with */ spear: SPEARS[0], collector: COLLECTOR, cleaver: GANG.cleaver_boy[0] });
 /** the lamps of light.ts are set for a head that stands in the middle */
 const DOWN = -1.64;
 const DOES: Record<string, Partial<HeroState> & { speed: number }> = {

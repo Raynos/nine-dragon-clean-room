@@ -225,6 +225,7 @@ if person.get('style') in ('tied', 'back', 'parted', 'short', 'cropped', 'sides'
     if person.get('cards'):  # its own fine hairs make the edge, so the ground darkens late and softly
         fingers = gaussian_filter(np.random.default_rng(6).normal(size=(S, S)).astype(np.float32), 9)
         scalp = .8 * step(*person.get('ground', [7, 34]), behind(pos, line) + fingers / fingers.std() * 3) * ~lug
+        scalp = np.maximum(scalp, step(34, 60, behind(pos, line)) * ~lug)  # deep in the hair no skin at all: where the skull comes through the locks it is dark
     # the lobes of the ears and the nape have no painting of their own, only hair's shadow: plain skin there
     plain = tone['front'] * np.array([.92, .82, .78], np.float32) * grain
     dim = lug * np.maximum(step(-12, -24, y), step(12, 20, y)) * step(.75, .5, (colour @ [.3, .59, .11]) / (tone['front'] @ [.3, .59, .11]))

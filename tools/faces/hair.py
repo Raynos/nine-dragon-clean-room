@@ -521,7 +521,7 @@ if person.get('style') in ('tied', 'back') and not tied_cards:
 elif person.get('style') in ('cropped', 'sides'):
     if person['style'] == 'cropped':
         root = scalp(5600, lambda c: side_line(c) > 0)
-        long_, up_ = rng.uniform(3.5, 6.5, len(root)), .95
+        long_, up_ = rng.uniform(3.5, 6.5, len(root)) * person.get('hair_crop', 1), .95
     else:  # bald on top
         root = scalp(3600, lambda c: (side_line(c) > 0) & ((np.abs(c[:, 0]) > 46) & (c[:, 1] < 62) | (c[:, 2] < -92) & (c[:, 1] < 48)))
         long_, up_ = rng.uniform(6, 15, len(root)), .55
