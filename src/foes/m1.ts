@@ -3,14 +3,16 @@
 // One function for each beat, as pages/one/README.md wants them. The man at the brake is move/gap.ts's; `dressed` gives him his body.
 //
 // One rule holds for all but Ho: every man is on the rail before he fights, so nobody whom he throws dies of it (kit/lines.ts).
+import * as THREE from 'three/webgpu';
 import type { Beat, Cue, Game, Playing } from '../../pages/one/types';
 import type { Vec } from '../core/hook';
 import { toCar } from '../core/rides';
 import { clamp } from '../core/rng';
 import type { GangRole } from '../hero/gang';
-import { Rail, type Roof } from '../kit/lines';
+import { LINES, Rail, type Roof } from '../kit/lines';
 import { M } from '../metrics';
 import type { Deck } from '../move/deck';
+import { PLANK, twoCars } from '../move/gap';
 import { FoeBody } from '../yard/bodies';
 import { BAND, BRAKE, bucketIn, CREW, HO } from './clips/crew';
 import type { Foe } from './foe';
@@ -25,7 +27,7 @@ export const ROOF = {
   /** s he stands at the rail until his hook is on it */
   clips: 0.55,
   /** their health, against a plain guard's: four or five cuts; and at the end he is to feel unbeatable */
-  hp: { three: 1, five: 0.9, ten: 0.55 },
+  hp: { three: 1, five: 0.9, ten: 1.2 },
   /** the very first man's swing takes so much longer, and leaves him open so much longer */
   slow: 1.4,
   /** so many of the ten are at him at once, each with his own turn. (Blows still fall one by one: foes/director.ts) */
@@ -38,7 +40,7 @@ export const ROOF = {
 
 // ---------------------------------------------------------------- how somebody gets on to the roof
 /** where he is `t` seconds after he set out, and whether his feet are on something; null: he is there */
-type Way = (t: number) => { p: Vec; walks: boolean } | null;
+type Way = (t: number) => { p: Vec; walks: boolean; /** something carries him: he stands */ rides?: boolean } | null;
 const mix = (a: Vec, b: Vec, k: number): Vec => ({ x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, z: a.z + (b.z - a.z) * k });
 const ease = (k: number): number => k * k * (3 - 2 * k);
 /** hand over hand up the end of the car, and a step in */
@@ -47,6 +49,24 @@ const climbs = (d: Deck, x: number, end: number): Way => {
   return (t) => (t < 0.75 ? { p: mix(under, lip, ease(t / 0.75)), walks: false } : t < 1.25 ? { p: mix(lip, on, (t - 0.75) / 0.5), walks: true } : null);
 };
 const walks = (from: Vec, to: Vec, speed: number): Way => { const all = Math.hypot(to.x - from.x, to.z - from.z) / speed; return (t) => (t < all ? { p: mix(from, to, t / all), walks: true } : null); };
+/** from point to point, on foot */
+const along = (pts: readonly Vec[], speed: number): Way => {
+  const ends = pts.slice(1).map((p, i) => Math.hypot(p.x - pts[i].x, p.z - pts[i].z) / speed);
+  return (t) => { for (let i = 0; i < ends.length; i++) { if (t < ends[i]) return { p: mix(pts[i], pts[i + 1], t / ends[i]), walks: true }; t -= ends[i]; } return null; };
+};
+/** he stands where he is carried until it is time, and only then is it known which way he goes */
+const waits = (at: () => Vec, ready: () => boolean, then: () => Way): Way => {
+  let way: Way | null = null, t0 = 0;
+  return (t) => { if (!way && ready()) { way = then(); t0 = t; } return way ? way(t - t0) : { p: at(), walks: true, rides: true }; };
+};
+/** round him, if he stands in the way, and not through him */
+const past = (him: () => Vec, way: Way): Way => (t) => {
+  const at = way(t); if (!at) return at;
+  const h = him(), dx = at.p.x - h.x, dz = at.p.z - h.z, d = Math.hypot(dx, dz);
+  if (d >= ROUND || Math.abs(at.p.y - h.y) > 1.2) return at;
+  const k = ROUND / Math.max(d, 1e-3); return { ...at, p: d > 1e-3 ? { ...at.p, x: h.x + dx * k, z: h.z + dz * k } : { ...at.p, x: h.x + ROUND } };
+};
+const ROUND = 0.95;
 const drops = (to: Vec, high: number): Way => { const all = Math.sqrt((2 * high) / M.gravityDown); return (t) => (t < all ? { p: { ...to, y: to.y + high * (1 - (t / all) ** 2) }, walks: false } : null); };
 const after = (secs: number, way: Way): Way => (t) => (t < secs ? { p: way(0)!.p, walks: way(0)!.walks } : way(t - secs));
 
@@ -69,7 +89,7 @@ function arrives(kind: OwnKind, way: Way, there: (f: Foe) => void, first?: (b: G
       if (!at) { on = true; if (f.st === 'air') b.enter('fight'); f.hold(ROOF.clips); f.vel.x = f.vel.y = f.vel.z = 0; first?.(b); there(f); return false; }
       const from = was ?? at.p; b.put(at.p); was = at.p;
       // (he strides as fast as he goes, and has his face to where he goes)
-      f.vel.x = (at.p.x - from.x) / DT; f.vel.z = (at.p.z - from.z) / DT; f.grounded = at.walks; f.hold(0.2); b.face(f.fight.hero.pos, 9);
+      f.vel.x = at.rides ? 0 : (at.p.x - from.x) / DT; f.vel.z = at.rides ? 0 : (at.p.z - from.z) / DT; f.grounded = at.walks; f.hold(0.2); b.face(f.fight.hero.pos, 9);
       return true;
     };
     own.blow = (blow) => (on ? hurt?.(blow) ?? null : { amount: 0, poise: 0, knock: 0, blocked: true });
@@ -91,6 +111,8 @@ export class Crew {
   readonly lines = new Lines(); private told = false;
   constructor(readonly game: Game, readonly deck: Deck) {
     this.rail = new Rail(game.fight, roofOf(deck)); game.scene.add(this.lines.mesh);
+    // (his arms fly open, and over the edge he goes)
+    game.fight.on((e) => { if (e.type === 'parry' && e.precise && this.flies.has(e.tell.foe)) this.blocked = e.tell.foe; });
     this.rail.onEvent((e) => {
       if (e.type === 'taut') { game.sound('grapple_hit', e.at); if (!this.told) { this.told = true; game.cue('first-on-his-line'); } }
       // he is up again, and that was the once: the next time he stays there
@@ -98,16 +120,21 @@ export class Crew {
     });
   }
   /** one more of them: who he is, how he comes, and whether he climbs back up his line once */
-  comes(o: { role: GangRole; way: Way; hp: number; climbs?: boolean; first?: (b: Grip) => void; turn?: Turn; slow?: boolean }): Foe {
+  comes(o: { role: GangRole; way: Way; hp: number; climbs?: boolean; first?: (b: Grip) => void; turn?: Turn; slow?: boolean; /** a last-moment block sends him over the edge */ flies?: boolean }): Foe {
     const { game, deck } = this, { baton } = OWN, kind = arrives({ ...baton, hp: baton.hp * o.hp, attacks: o.slow ? baton.attacks.map((a) => ({ ...a, wind: a.wind * ROOF.slow, recover: a.recover * ROOF.slow })) : baton.attacks }, o.way, (f) => {
       this.rail.clip(f, o.climbs ?? false); game.sound('grapple_hit', f.pos);
     }, o.first, o.turn);
     const f = guard(game, deck, o.way(0)!.p, this.rail.wants(kind));
-    this.men.push(f); dressed(game, f, o.role);
+    this.men.push(f); if (o.flies) this.flies.add(f); dressed(game, f, o.role);
     return f;
   }
   get left(): number { return this.men.filter((f) => !out(f)).length; }
-  tick(): void { this.rail.tick(); }
+  /** whom a block at the last moment throws off the roof; and who has just run into one */
+  private readonly flies = new Set<Foe>(); private blocked: Foe | null = null;
+  tick(): void {
+    this.rail.tick(); const f = this.blocked; this.blocked = null;
+    if (f?.alive && f.line && !f.line.held && f.st !== 'air') f.hurl(0, 0, LINES.lift);
+  }
   /** whoever is still here goes; `all`: those who lie or hang as well */
   clear(all: boolean): void { for (const f of this.men) if (!f.gone && (all || !out(f))) this.game.fight.remove(f); for (let i = this.men.length; i--;) if (this.men[i].gone) this.men.splice(i, 1); }
 }
@@ -116,11 +143,32 @@ const crewOf = (g: Game): Crew => { let c = crews.get(g); if (!c) { if (!g.deck)
 
 /** one of them, awake, and with his own kind's rules (`send` knows only the plain ones) */
 function guard(game: Game, deck: Deck, at: Vec, own: OwnKind): Foe { const f = game.fight.spawn('cleaver_boy', 1, at, { own, nav: deck, facing: PI, committed: true }); f.falls = 'his'; f.wake(); return f; }
+/** the bodies of this game: each is somebody's as long as he is in the fight, and after that the next man's who looks the same */
+const stock = new WeakMap<Game, Map<GangRole, FoeBody[]>>();
+const stockOf = (game: Game, role: GangRole): FoeBody[] => { let all = stock.get(game); if (!all) stock.set(game, all = new Map()); let of = all.get(role); if (!of) all.set(role, of = []); return of; };
 /** a guard in his own clothes instead of the plain body */
 export function dressed(game: Game, f: Foe, role: GangRole): FoeBody {
-  const body = new FoeBody(f, 'npc', role);
-  game.wears(f, { group: body.body.group, draw: (dt, him) => body.draw(dt, him, '') });
+  const all = stockOf(game, role), free = all.find((b) => b.foe.gone && b.foe.kind.id === f.kind.id), body = free?.takes(f) ?? new FoeBody(f, 'npc', role);
+  if (!free) all.push(body);
+  // (a frame of his own round it: the page takes the last man's out of the picture when it notices that he has gone, and that may be after this)
+  const frame = new THREE.Group(); body.body.group.scale.setScalar(1); frame.add(body.body.group);
+  game.wears(f, { group: frame, draw: (dt, him) => body.draw(dt, him, '') });
   return body;
+}
+/** All thirteen of the roof, made beforehand, one a picture: making one in the middle of a fight is a jolt. Each is drawn once, too
+ *  small to be seen, so that what the graphics card has to do for him is done as well */
+export async function readies(game: Game): Promise<void> {
+  const picture = (): Promise<void> => new Promise((r) => { if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => r()); else setTimeout(r); });
+  const nobody = { kind: OWN.baton, id: 0, gone: true, struck: null } as unknown as Foe, eye = game.camera, at = new THREE.Vector3();
+  for (const role of [...CREW, BAND, BRAKE, HO, ...CREW]) {
+    const all = stockOf(game, role), most = CREW.includes(role) ? 2 : 1;
+    if (all.length >= most) continue;
+    const body = new FoeBody(nobody, 'npc', role), { group } = body.body; all.push(body);
+    group.scale.setScalar(0.001); group.position.copy(eye.getWorldDirection(at).multiplyScalar(4).add(eye.position)); game.scene.add(group);
+    await picture(); await picture();
+    // (somebody may have him on by now)
+    if (body.foe === nobody) { group.scale.setScalar(1); game.scene.remove(group); }
+  }
 }
 
 /** The man at the brake of the other car, for move/gap.ts: he takes twice the cuts, swings sooner, and lifts it over his head as
@@ -131,12 +179,14 @@ export function brakeGuard(game: Game, deck: Deck, at: Vec, facing: number): Foe
 }
 
 // ---------------------------------------------------------------- the beats
+/** (over the edge he only falls: the page puts him back on the roof, and that is not losing) */
+const beaten = (g: Game): boolean => g.fight.fighter.down && !g.hero.dead;
 /** a fight: over when nobody is left, lost when he is down */
-function wave(c: Cue, start: (crew: Crew) => void, alone = false): Playing {
+function wave(c: Cue, start: (crew: Crew) => void, alone = false, each?: () => void): Playing {
   const { game } = c, crew = crewOf(game); let quiet = 0;
   crew.clear(c.fresh || alone); start(crew);
   return {
-    tick(dt) { crew.tick(); if (game.fight.fighter.down || game.hero.dead) return 'lost'; quiet = crew.left ? 0 : quiet + dt; return quiet > 1 ? 'done' : 'on'; },
+    tick(dt) { crew.tick(); each?.(); if (beaten(game)) return 'lost'; quiet = crew.left ? 0 : quiet + dt; return quiet > 1 ? 'done' : 'on'; },
     draw(dt) { crew.lines.draw(dt, crew.men); },
     stop() { crew.clear(false); },
   };
@@ -150,23 +200,28 @@ export const three: Beat = (c) => {
   return wave(c, (crew) => {
     const end = farEnd(c.game);
     // the middle one climbs back up his line
-    for (const [i, x] of [0, -1.3, 1.3].entries()) crew.comes({ role: CREW[i], hp: ROOF.hp.three, climbs: i === 1, slow: i === 0, way: after(i * ROOF.apart.three, climbs(crew.deck, x, end)), first: (b) => { if (i === 0) b.rest('high', 1e4); if (!told) { told = true; c.game.cue('clip'); } } });
+    for (const [i, x] of [0, -1.3, 1.3].entries()) crew.comes({ role: CREW[i], hp: ROOF.hp.three, climbs: i === 1, slow: i === 0, way: after(i * ROOF.apart.three, past(() => c.game.hero.pos, climbs(crew.deck, x, end))), first: (b) => { if (i === 0) b.rest('high', 1e4); if (!told) { told = true; c.game.cue('clip'); } } });
   });
 };
 
 export const five: Beat = (c) => {
   if (c.fresh) c.game.put('roof');
-  // the line stops, and beside it the other car
-  c.game.drift.to = 0;
-  return wave(c, (crew) => {
-    // over the plank from the other car, 12 m off on +x (move/gap.ts, PLANK and APART)
-    const { deck } = crew, to = deck.point(deck.hx - 0.8, 3), from: Vec = { ...deck.point(deck.hx + 12.5, 3), y: to.y + 0.1 };
-    for (let i = 0; i < 5; i++) crew.comes({
-      role: CREW[(i + 2) % CREW.length], hp: ROOF.hp.five, way: after(1.2 + i * ROOF.apart.five, walks(from, to, ROOF.walk)),
-      // the first one only knows the one with both hands, and takes a second about it
-      first: i === 0 ? (b) => b.rest('swing', 1e4) : undefined,
-    });
-  });
+  // the line stops; out of the haze beside it comes the other car, with five on its roof and one at its brake; and a plank goes over
+  const two = twoCars(c.game), crew = crewOf(c.game); two.sends = (at, facing) => brakeGuard(c.game, two.far, at, facing);
+  two.five(c.fresh, () => started && crew.left === 0); let started = false;
+  return wave(c, () => {
+    const { deck } = crew; started = true;
+    for (let i = 0; i < 5; i++) {
+      // (in a row along its edge, the first at the plank's end: the far car faces the other way)
+      const stands = (): Vec => two.far.point(two.far.hx - 1.1 - (i % 2) * 0.7, -PLANK.z + (i - 1) * 1.05);
+      crew.comes({
+        role: CREW[(i + 2) % CREW.length], hp: ROOF.hp.five, flies: true,
+        way: waits(stands, () => two.plank !== null || two.state === 'apart', () => after(0.5 + i * ROOF.apart.five, along([stands(), two.plank?.b ?? stands(), two.plank?.a ?? deck.point(deck.hx - 0.5, PLANK.z), deck.point(deck.hx - 1.3, PLANK.z)], ROOF.walk))),
+        // the first one only knows the one with both hands, and takes a second about it
+        first: i === 0 ? (b) => b.rest('swing', 1e4) : undefined,
+      });
+    }
+  }, false, () => two.tick());
 };
 
 export const ten: Beat = (c) => {
@@ -176,7 +231,8 @@ export const ten: Beat = (c) => {
     // along both edges from one end to the other, and nobody on his head
     const spots = Array.from({ length: 14 }, (_, i) => ({ x: (i % 2 ? 1 : -1) * (deck.hx - 0.9), z: (Math.floor(i / 2) / 6 - 0.5) * 2 * (deck.hz - 1.2) })).filter((s) => Math.hypot(s.x - him.x, s.z - him.z) > 2.6).slice(0, 10);
     const turns: Turn[] = Array.from({ length: ROOF.press }, () => ({ by: null, since: 0, free: 0 }));
-    spots.forEach((s, i) => crew.comes({ role: i === 1 ? BAND : CREW[i % CREW.length], hp: ROOF.hp.ten, turn: turns[i % ROOF.press], way: after(0.4 + i * ROOF.apart.ten, drops(deck.point(s.x, s.z), ROOF.drop)) }));
+    spots.forEach((s, i) => crew.comes({ role: i === 1 ? BAND : CREW[i % CREW.length], hp: ROOF.hp.ten, climbs: true, turn: turns[i % ROOF.press], way: after(0.4 + i * ROOF.apart.ten, drops(deck.point(s.x, s.z), ROOF.drop)) }));
+    // (each of them climbs back up once: ninety seconds of throwing men off a roof, and he feels unbeatable)
     // (whoever still hung there from before has been pulled in: ten men are what a frame can carry)
   }, true);
 };
@@ -218,19 +274,24 @@ class Afraid implements Mind {
   blow(): { amount: number; poise: number; knock: number } { this.goes(); return { amount: 0, poise: 0, knock: 0 }; }
   last(): boolean { return true; }
 }
+/** the bucket hangs in his left hand, and the stick in his right one shakes. Once for each body */
+const shaky = new WeakSet<FoeBody>();
+function shaking(body: FoeBody): void {
+  if (shaky.has(body)) return; shaky.add(body);
+  const stick = body.body.sockets.gripR, rest = stick.rotation.z, draw = body.draw.bind(body), pail = bucketIn(body.body); let t = 0;
+  body.draw = (dt, him, move) => { draw(dt, him, move); t += dt; stick.rotation.z = rest + Math.sin(t * 41) * 0.045 + Math.sin(t * 27) * 0.03; body.body.group.updateMatrixWorld(true); (pail.userData.level as () => void)(); };
+}
 export const ho: Beat = (c) => {
   const { game } = c, crew = crewOf(game), { deck } = crew; if (c.fresh) game.put('roof');
   crew.clear(c.fresh);
   // out of the hatch (rides/cable-look.ts, LID), and to the edge of the roof, which is where he should not be
   const hatch = deck.point(0, -4.6), stands = deck.point(1.5, 0.9), up: Way = (t) => (t < 0.9 ? { p: { ...hatch, y: hatch.y - 1.5 + 1.55 * ease(t / 0.9) }, walks: false } : walks(hatch, stands, 2.2)(t - 0.9));
   let mind: Afraid | null = null, said = false, t = 0;
-  const kind = arrives({ ...OWN.baton, name: 'Ho', mind: (f, b) => (mind = new Afraid(f, b, deck)) }, up, () => { said = true; });
+  const kind = arrives({ ...OWN.baton, name: 'Ho', mind: (f, b) => (mind = new Afraid(f, b, deck)) }, past(() => game.hero.pos, up), () => { said = true; });
   const f = guard(game, deck, up(0)!.p, kind);
-  const body = dressed(game, f, HO), stick = body.body.sockets.gripR, rest = stick.rotation.z, draw = body.draw.bind(body), pail = bucketIn(body.body); let shakes = 0;
-  // (it shakes)
-  body.draw = (dt, him, move) => { draw(dt, him, move); shakes += dt; stick.rotation.z = rest + Math.sin(shakes * 41) * 0.045 + Math.sin(shakes * 27) * 0.03; body.body.group.updateMatrixWorld(true); (pail.userData.level as () => void)(); };
+  shaking(dressed(game, f, HO));
   return {
-    tick(dt) { crew.tick(); if (t < 1 && (t += dt) >= 1) game.cue('ho-out'); if (mind?.off) mind.since += dt; if (game.hero.dead) return 'lost'; return said && mind?.gone ? 'done' : 'on'; },
+    tick(dt) { crew.tick(); if (t < 1 && (t += dt) >= 1) game.cue('ho-out'); if (mind?.off) mind.since += dt; if (beaten(game)) return 'lost'; return said && mind?.gone ? 'done' : 'on'; },
     stop() { if (!f.gone) game.fight.remove(f); },
   };
 };

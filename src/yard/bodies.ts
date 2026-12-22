@@ -94,7 +94,7 @@ export class FoeBody {
   readonly st: HeroState = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: true };
   private last: Foe['struck'] = null; private readonly blow = { from: 0, t: 9, power: 1, high: 0 };
   /** `who`: he was somebody before he fought, and keeps that body and those clothes. What he holds and how he stands are his kind's */
-  constructor(readonly foe: Foe, tier: Tier = 'npc', who?: GangRole & Pick<CreateOptions, 'fittings'>) {
+  constructor(public foe: Foe, tier: Tier = 'npc', who?: GangRole & Pick<CreateOptions, 'fittings'>) {
     const own = foe.kind.id in FOE_CLIPS ? bodiesOf(foe.kind.id) : null, roles = own?.roles ?? GANG[foe.kind.id as GangKind] ?? GANG.cleaver_boy, role = roles[foe.id % roles.length];
     const { params, seed, outfit } = who ?? role, fittings = who?.fittings;
     this.body = create(params, seed, tier, { outfit: { ...outfit, held: own?.bare ? null : role.outfit.held }, fittings });
@@ -102,6 +102,8 @@ export class FoeBody {
     worn(who ?? role, this.body);
     this.thing = own?.bare ? thingOf(foe.kind.id, this.body) : null;
   }
+  /** the next man in the same body: of the same kind, somewhere else, and with nothing of what was done to the last one (foes/m1.ts makes its bodies beforehand) */
+  takes(foe: Foe): this { this.foe = foe; this.last = foe.struck; this.lit = 0; this.blow.t = 9; return this; }
   /** what one of the newer kinds holds */
   readonly thing: Thing | null;
   /** struck: he is lit for three pictures */

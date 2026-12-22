@@ -4,29 +4,32 @@ import { expect, it } from 'vitest';
 import type { Cue, Game } from '../../pages/one/types';
 import { Fight } from '../../src/combat/fight';
 import { Rides, toCar } from '../../src/core/rides';
-import { five, ho, ROOF, ten, three } from '../../src/foes/m1';
+import { five, ho, readies, ROOF, ten, three } from '../../src/foes/m1';
 import { M } from '../../src/metrics';
-import { cableLine, CABLE_CAR } from '../../src/move/cars';
+import { cableLine, CABLE_CAR, openingCar } from '../../src/move/cars';
 import { Climber } from '../../src/move/climber';
 import { Deck, DeckFight } from '../../src/move/deck';
+import { farCar, twoCars } from '../../src/move/gap';
 import { Ring } from '../combat/ring';
 import { floor, yard } from '../move/hands';
 
 export async function roof(seed = 1) {
-  const place = await yard([floor(0, 200)]);
-  const spec = cableLine('cable', [{ x: 0, y: 60, z: -90 }, { x: 0, y: 60, z: 90 }], [{ id: 'a', at: { x: 0, y: 60, z: 0 } }, { id: 'b', at: { x: 0, y: 60, z: 80 } }]); delete spec.sway;
-  const rides = new Rides(place.phys, [spec]), ride = rides.rides[0], deck = new Deck(ride, 0, CABLE_CAR.roof), at = deck.point(0, -4), hero = new Climber(place, { ...at, y: at.y + 0.05 }, 0);
+  // (as the page lays them: his own stands still at the middle of everything, the other waits in the haze beside it)
+  const place = await yard([floor(-60, 200)]), line = cableLine('roof', [{ x: 0, y: 0, z: -600 }, { x: 0, y: 0, z: 600 }], [{ id: 'roof-0', at: { x: 0, y: 0, z: 0 } }]);
+  const rides = new Rides(place.phys, [{ ...line, car: openingCar(), sway: undefined, speed: 0 }, farCar()]), deck = new Deck(rides.get('roof')!, 0, CABLE_CAR.roof), at = deck.point(0, -4), hero = new Climber(place, { ...at, y: at.y + 0.05 }, 0);
   let all: DeckFight;
   const fight = new Fight({ level: 1, seed, hero, place, nav: deck, aboard: () => all.aboard, moved: () => { rides.tick(hero); all.moved(); } });
   all = new DeckFight(fight, deck);
   const ring = new Ring(fight), cues: string[] = [], worn: unknown[] = [], sounds: string[] = [];
+  // (who goes over the edge is put back, as the page does it)
+  const back = (): void => { if (hero.dead || hero.pos.y < -4) { const p = deck.point(0, 0); hero.revive({ ...p, y: p.y + 0.05 }, 0, fight.fighter.maxHp); if (fight.fighter.down) fight.fighter.revive(); } };
   const game = { id: 'car', scene: new THREE.Scene(), hero, fight, deck, rides, drift: { gone: 0, speed: 4, to: 4 }, marks: {}, put: () => {}, cue: (n: string) => cues.push(n), sound: (n: string) => sounds.push(n), wears: (f: unknown) => worn.push(f) } as unknown as Game;
   const cue = { place: game, game, fresh: true } as unknown as Cue;
   ring.run(0.3);
   /** the beat to its end: how it ended, and after how long */
   const play = async (beat: typeof three, secs: number, each?: (t: number) => void) => {
     const p = await beat(cue);
-    for (let t = 0; t < secs; t += M.tick) { ring.tick(); each?.(t); const s = p.tick(M.tick); if (s !== 'on') { p.stop(); return { s, t }; } }
+    for (let t = 0; t < secs; t += M.tick) { ring.tick(); back(); each?.(t); const s = p.tick(M.tick); if (s !== 'on') { p.stop(); return { s, t }; } }
     p.stop(); return { s: 'on', t: secs };
   };
   return { ring, fight, deck, hero, game, cues, worn, sounds, play, local: (f: { pos: { x: number; y: number; z: number } }) => toCar(deck.pose, f.pos), whole: () => { fight.fighter.hp = fight.fighter.maxHp; } };
@@ -62,14 +65,34 @@ it('one of the three climbs back up his line, once', async () => {
   }
   expect(up).toBe(1);
 }, 60_000);
-it('the line stops, five come over the plank, and the first lifts his stick for a full second', async () => {
-  const r = await roof(3); r.ring.play(); let walked = 0;
-  const end = await r.play(five, 200, () => { r.whole(); for (const f of r.fight.foes) if (r.local(f).x > r.deck.hx + 1) { walked++; expect(r.local(f).y).toBeGreaterThan(CABLE_CAR.roof - 2.6); } });
-  expect(r.game.drift.to).toBe(0); expect(r.worn.length).toBe(5); expect(walked).toBeGreaterThan(200); expect(end.s).toBe('done');
-  const tells = r.ring.of('tell'), his = tells.filter((e) => e.tell.foe === (r.worn[0] as typeof e.tell.foe));
+it('the line stops, the other car comes, and five walk over the plank and never beside it; the first lifts his stick for a full second', async () => {
+  const r = await roof(3); r.ring.play(); let air = 0, soon = 0, came = Infinity; const two = twoCars(r.game);
+  const end = await r.play(five, 220, (t) => {
+    r.whole(); if (two.plank) came = Math.min(came, t);
+    for (const f of r.fight.foes) if (f !== two.guard && !f.line) {
+      const l = r.local(f), on = two.far.on(f.pos, false, 0.05) || r.deck.on(f.pos, false, 0.05), wood = !!two.plank && Math.abs(l.z - 3) < 0.45 && l.x > 2 && l.x < 15.2;
+      if (!on && !wood) air++; if (!two.plank && !two.far.on(f.pos, false, 0.05) && t < came) soon++;
+    }
+  });
+  expect(r.game.drift.to).toBe(0); expect(came).toBeLessThan(12); expect(soon).toBe(0); expect(air).toBe(0); expect(end.s).toBe('done'); expect(two.plank).toBeNull();
+  // five and the man at the brake, who stays where he is
+  expect(r.worn.length).toBe(6); expect(two.guard!.awake).toBe(false); expect(two.far.on(two.guard!.pos)).toBe(true);
+  const his = r.ring.of('tell').filter((e) => e.tell.foe === (r.worn.find((f) => f !== two.guard) as typeof e.tell.foe));
   expect(his.length).toBeGreaterThan(0);
   for (const e of his) { expect(e.tell.attack.id).toBe('high'); expect(e.tell.strikeAt - e.tell.t0).toBeGreaterThan(0.95); }
 }, 90_000);
+it.each([[0.06, true], [0.16, false]])('a block %d s before the blow: over the edge goes one of the five, %s', async (before, over) => {
+  const r = await roof(7), p = await five({ place: r.game, game: r.game, fresh: true } as unknown as Cue), two = twoCars(r.game), got: boolean[] = []; let down = false, held = false;
+  r.fight.on((e) => { if (e.type === 'parry') got.push(e.precise); });
+  for (let t = 0; t < 25 && got.length < 1; t += M.tick) {
+    r.whole(); const tell = r.fight.foes.map((x) => x.act?.tell).find((x) => x && !x.struck && x.foe !== two.guard);
+    if (tell) r.ring.look.yaw = Math.atan2(r.hero.pos.x - tell.foe.pos.x, r.hero.pos.z - tell.foe.pos.z);
+    if (tell && !down && tell.strikeAt - r.fight.time < before) { down = true; r.ring.hand.press('parry'); }
+    r.ring.tick(); p.tick(M.tick);
+  }
+  r.ring.hand.release('parry'); for (let t = 0; t < 1.5; t += M.tick) { r.whole(); r.ring.tick(); p.tick(M.tick); held ||= r.fight.foes.some((f) => f.alive && !!f.line?.held); }
+  expect(got).toEqual([over]); expect(held).toBe(over); p.stop();
+}, 60_000);
 it('he is beaten, and the same beat begins again with nobody left over from before', async () => {
   const r = await roof(6), cue = { place: r.game, game: r.game, fresh: true } as unknown as Cue;
   for (const [beat, men] of [[three, 3], [ten, 10], [ho, 1]] as const) {
@@ -89,8 +112,25 @@ it('ten drop from the pylon within three seconds, ten hooks go on, and none of t
 }, 90_000);
 it.each(['stands', 'cuts', 'steps aside'])('Ho goes over the side by himself, whatever he does: he %s', async (does) => {
   const r = await roof(5), away = () => { if (does === 'cuts') r.ring.hand.tap('attack'); if (does === 'steps aside') r.ring.hand.move.x = 1; };
-  let clacks = 0;
-  const end = await r.play(ho, 12, () => { away(); clacks = r.sounds.length; }), f = r.worn[0] as Parameters<typeof r.local>[0], l = r.local(f);
+  // (he stands on the way from the hatch to the edge)
+  if (does === 'stands') r.hero.teleport({ ...r.deck.point(0.6, -2.4) }, 0);
+  let clacks = 0, close = 9;
+  const end = await r.play(ho, 12, (t) => { away(); clacks = r.sounds.length; const f = r.worn[0] as Parameters<typeof r.local>[0]; if (t > 1 && t < 5) close = Math.min(close, Math.hypot(f.pos.x - r.hero.pos.x, f.pos.z - r.hero.pos.z)); }), f = r.worn[0] as Parameters<typeof r.local>[0], l = r.local(f);
+  expect(close).toBeGreaterThan(0.6);
   expect(end.s).toBe('done'); if (does !== 'cuts') expect(end.t - 1).toBeGreaterThan(ROOF.says); expect(clacks).toBe(0); expect(r.cues).toEqual(['ho-out']);
   expect(l.x).toBeGreaterThan(r.deck.hx - 0.3); expect(Math.abs(l.z - 2.5)).toBeLessThan(0.7);
 }, 30_000);
+it('the bodies are made beforehand, one a picture, and nobody is made in a fight, nor when a beat begins again', async () => {
+  const r = await roof(8), wears: { f: { gone: boolean }; group: THREE.Object3D }[] = [];
+  Object.assign(r.game, { camera: new THREE.PerspectiveCamera(), wears: (f: { gone: boolean }, b: { group: THREE.Object3D }) => { wears.push({ f, group: b.group }); } });
+  await readies(r.game); const left = r.game.scene.children.filter((o) => (o as THREE.Group).isGroup).length; expect(left).toBe(0);
+  const play = async (beat: typeof three) => { const p = await beat({ place: r.game, game: r.game, fresh: true } as unknown as Cue); for (let t = 0; t < 0.5; t += M.tick) { r.ring.tick(); p.tick(M.tick); } return p; };
+  for (const beat of [three, five, ten, ho, ten, ho]) {
+    const p = await play(beat);
+    // (everybody who is there has a body to himself, in a frame of his own)
+    const now = wears.filter((w) => !w.f.gone); expect(new Set(now.map((w) => w.group)).size).toBe(now.length); expect(now.every((w) => w.group.children.length === 1)).toBe(true);
+    p.stop();
+  }
+  // thirteen made, and never another one
+  expect(new Set(wears.filter((w) => w.group.children.length).map((w) => w.group.children[0])).size).toBeLessThanOrEqual(13);
+}, 60_000);
