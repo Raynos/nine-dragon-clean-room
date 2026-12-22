@@ -29,7 +29,7 @@ async function open(): Promise<void> {
   const homes = ground.shape.panes.filter((p) => p.lit > 0).map((p) => p.at), at = SCREENS.map((s) => s.at), player = new Show(); player.again = false;
   let t = Number(ask.get('t') ?? 0), stop = ask.has('t'), on: unknown = null, words = '', answered = false, ctx: AudioContext | null = null, speakers: Speakers | null = null, street: Street | null = null, frames = 0;
   // whoever films sets the film's own time himself, frame by frame
-  let held = stop;
+  let held = stop, seen = false; // the street is looked at lit, before any of it goes dark
   const reach = it.answer?.reach ?? 0, all = (): ReturnType<typeof replies> => (it.answer ? replies(homes, at, camera.position.toArray(), it.answer) : []);
   const put = (what: Card | Show): void => { if (what !== on) { on = what; channel.put(what); } };
   stage.each.push((dt) => {
@@ -40,12 +40,13 @@ async function open(): Promise<void> {
     const text = now ? (now.han ? `<span lang="zh-Hant">${now.han}</span><br>${now.text}` : now.text) : ''; if (text !== words) caption.innerHTML = words = text;
     if (it.goodnight !== null && t >= it.goodnight && !answered) { answered = true; const m = camera.matrixWorld.elements; street?.say(all(), camera.position.toArray(), [m[0], m[1], m[2]]); }
     // and then to bed: the first windows two seconds after they have said it, the last ones ten later
-    beds.night.value = it.answer ? Math.max(0, Math.min(0.86, (t - it.answer.line.at - 2) / 12)) : 0;
+    beds.night.value = it.answer && seen ? Math.max(0, Math.min(0.86, (t - it.answer.line.at - 2) / 12)) : 0;
+    stage.out(beds.night.value > 0);
     channel.tick(renderer); screens.tick(dt); burn(screens, ground.beams, channel.light, ground.first, (l, r, g, b) => light.near.tint(l, r, g, b)); if (speakers && frames++ % 6 === 0) speakers.follow(camera);
   });
   button(buttons, 'Sound on', () => { if (ctx) return; ctx = new AudioContext(); speakers = new Speakers(ctx, SCREENS, (i) => screens.level(i)); player.hear(ctx, speakers.in); street = new Street(ctx); void street.load(); t = 0; answered = false; return 'Sound is on'; });
   button(buttons, 'From the start', () => { t = 0; answered = false; stop = held = false; });
   Object.assign(window, { THREE, __stage: stage, __screens: { stage, channel, screens, shows, show: it, replies: all, at: (to: number) => { t = to; answered = false; }, stop: (is: boolean) => { stop = held = is; }, player, filmAt: (to: number) => filmAt(it, to), FILMS, speakersAt: () => new Speakers(new AudioContext(), SCREENS, (i) => screens.level(i)).heard(camera.position), info: () => ({ show: it.id, t, says: it.says.length, answers: all().length, reach, draws: renderer.info.render.drawCalls, night: beds.night.value }) }, __camera: { spots: Object.keys(ground.spots), hold: async (s: Spot) => { stage.aim(s); await stage.ready(); }, go: async (name: string) => { stage.aim(ground.spots[name]); await stage.ready(); } } });
-  say.innerHTML = shows.map((s) => `<a href="?show=${s.id}&spot=${ask.get('spot') ?? 'corner'}">${s.id}${s.answer ? ' (answered)' : ''}</a>`).join(''); await stage.ready(); document.body.dataset.ready = 'yes';
+  say.innerHTML = shows.map((s) => `<a href="?show=${s.id}&spot=${ask.get('spot') ?? 'corner'}">${s.id}${s.answer ? ' (answered)' : ''}</a>`).join(''); await stage.ready(); seen = true; await stage.settle(20); document.body.dataset.ready = 'yes';
 }
 open().catch((e: Error) => { say.textContent = `This page could not start: ${e.message}`; console.error(e); });

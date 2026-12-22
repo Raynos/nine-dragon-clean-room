@@ -38,6 +38,10 @@ export const DARK = {
 /** How many stops the eye moves for a picture whose average is `mean`. The shader does the same sum. */
 export const stops = (mean: number, share = DARK.eye): number => Math.max(-EYE, Math.min(EYE, Math.log2(KEY / Math.max(1e-4, mean)) * share));
 
+/** The share of its way the eye goes in one step, opening and closing. `held`: 0 as always, 1 keeps the opening it has. Its first
+ *  reading is taken whole, held or not: before it, it has none to keep. */
+export const eyeRates = (dt: number, first: boolean, held = 0): [open: number, close: number] => { const free = 1 - Math.max(0, Math.min(1, held)); return first ? [1, 1] : [response(dt, false) * .35 * free, response(dt, true) * .35 * free]; };
+
 const W = 16, H = 10;
 const small = (w: number, h: number, name: string): THREE.RenderTarget => { const t = new THREE.RenderTarget(w, h, { type: THREE.HalfFloatType, depthBuffer: false }); t.texture.name = name; return t; };
 
@@ -47,7 +51,7 @@ class Eye extends THREE.Node {
   private readonly patch = small(W, H, 'Eye • reading'); private last = small(1, 1, 'Eye • last'); private next = small(1, 1, 'Eye • now');
   private readonly rate = uniform(new THREE.Vector2(1, 1)); private readonly before: N = texture(this.last.texture); private readonly result: N = passTexture(this as N, this.next.texture);
   private readonly read = new THREE.NodeMaterial(); private readonly follow = new THREE.NodeMaterial(); private readonly quad = new THREE.QuadMesh(this.read);
-  private readonly clock = new ExposureClock(); private state: N; private first = true;
+  private readonly clock = new ExposureClock(); private state: N; private first = true; held = 0;
   constructor(private readonly scene: N, private readonly base: N) { super('vec4'); this.updateBeforeType = THREE.NodeUpdateType.FRAME; }
   override setup(builder: N): N {
     this.read.fragmentNode = Fn(() => {
@@ -69,7 +73,7 @@ class Eye extends THREE.Node {
     const { renderer } = frame;
     this.state = THREE.RendererUtils.resetRendererState(renderer, this.state);
     const dt = this.clock.read(frame.time, frame.deltaTime ?? 1 / 60);
-    (this.rate.value as THREE.Vector2).set(this.first ? 1 : response(dt, false) * .35, this.first ? 1 : response(dt, true) * .35);
+    (this.rate.value as THREE.Vector2).set(...eyeRates(dt, this.first, this.held));
     this.before.value = this.last.texture; this.result.value = this.next.texture;
     this.quad.material = this.read; renderer.setRenderTarget(this.patch); this.quad.render(renderer);
     this.quad.material = this.follow; renderer.setRenderTarget(this.next); this.quad.render(renderer);
@@ -105,7 +109,11 @@ export interface DarkOpts { phone?: boolean; shade?: boolean; glow?: boolean; gr
   /** haze over the scene: given the light so far and the depth picture, gives the light behind the haze */
   haze?: (light: N, depth: N) => N }
 
-export interface Dark { pipeline: THREE.RenderPipeline; tone: Record<string, N>; scenePass: N; clear(m: THREE.Material): void; render(): void }
+export interface Dark { pipeline: THREE.RenderPipeline; tone: Record<string, N>; scenePass: N; clear(m: THREE.Material): void; render(): void;
+  /** Keeps the eye as open as it is, when a light goes out: else it opens and gives the light back. 1 holds it, 0 lets it go, and
+   *  between them it follows slowly, as eyes get used to the dark. Whoever holds it lets it go. Not before the place is
+   *  loaded and has been looked at: held on a half-made, dark picture it stays wide open and all burns out. */
+  hold(much: number): void }
 
 export function darkPicture(renderer: THREE.WebGPURenderer, scene: THREE.Scene, camera: THREE.Camera, o: DarkOpts = {}): Dark {
   const pipeline = new THREE.RenderPipeline(renderer);
@@ -140,9 +148,10 @@ export function darkPicture(renderer: THREE.WebGPURenderer, scene: THREE.Scene, 
   else if (o.haze) still = rtt(light);
   const halo: N = o.glow === false ? null : bloom(still, DARK.glow, .72, DARK.glowFrom);
   let seen: N = halo ? still.rgb.add(halo.rgb) : still.rgb;
+  let eye: Eye | null = null;
   if (o.grade === false) { seen = pow(clamp(seen, 0, 1), vec3(1 / 2.2)); }
   else {
-    const eye: N = new Eye(still, tone.exposure);
+    eye = new Eye(still, tone.exposure);
     const open = exp2(clamp((eye as N).x.mul(tone.eye), -EYE, EYE));
     seen = darkGrade(seen.mul(tone.exposure).mul(open), tone as never);
     const speck = fract(sin(dot(screenCoordinate.xy.add(fract(tone.time).mul(61)), vec2(12.9898, 78.233))).mul(43758.5453)).sub(.5);
@@ -152,7 +161,7 @@ export function darkPicture(renderer: THREE.WebGPURenderer, scene: THREE.Scene, 
     if (!steady) seen = grained((fxaa(rtt(vec4(seen, 1), null as never, null as never, { depthBuffer: false } as never) as N) as N).rgb);
   }
   pipeline.outputNode = vec4(seen, 1);
-  return { pipeline, tone, scenePass, clear(m) { if (!nothing) return;
+  return { pipeline, tone, scenePass, hold(much) { if (eye) eye.held = much; }, clear(m) { if (!nothing) return;
       // only while the picture is drawn: a mirror or a sky box has no slopes and speeds to leave alone
       Object.defineProperty(m, 'mrtNode', { configurable: true, get: () => (renderer.getMRT() ? nothing : null) }); }, render() { tone.time.value = (tone.time.value + .37) % 97; pipeline.render(); } };
 }

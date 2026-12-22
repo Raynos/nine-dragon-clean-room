@@ -33,11 +33,11 @@ async function open(): Promise<void> {
   let speakers: Speakers | null = null, frames = 0;
   if (has('screens')) stage.each.push((dt) => { channel.tick(renderer); screens.tick(dt); burn(screens, ground.beams, channel.light, ground.first, (l, r, g, b) => light.near.tint(l, r, g, b)); if (speakers && frames++ % 6 === 0) speakers.follow(camera); });
 
-  const turn = (id: string, circuit: number, on: boolean): void => { screens.turn(id, on); power.now[circuit] = on ? 1 : 0; light.again(); };
+  const turn = (id: string, circuit: number, on: boolean): void => { screens.turn(id, on); power.now[circuit] = on ? 1 : 0; light.again(); stage.out(!on); };
   button(buttons, 'Sound on', () => { if (speakers) return; const ctx = new AudioContext(); speakers = new Speakers(ctx, SCREENS, (i) => screens.level(i)); show.hear(ctx, speakers.in); return 'Sound is on'; });
   button(buttons, 'Wall off', () => { const on = !screens.isOn('wall'); turn('wall', CIRCUIT.wall, on); return on ? 'Wall off' : 'Wall on'; });
   button(buttons, 'Cracked set off', () => { const on = !screens.isOn('cracked'); turn('cracked', CIRCUIT.cracked, on); return on ? 'Cracked set off' : 'Cracked set on'; });
-  button(buttons, 'Street power off', () => { const off = power.of('street') > 0.5; power.turn('street', !off, 2); return off ? 'Street power on' : 'Street power off'; });
+  button(buttons, 'Street power off', () => { const off = power.of('street') > 0.5; power.turn('street', !off, 2); stage.out(off); return off ? 'Street power on' : 'Street power off'; });
   button(buttons, 'Live street camera', () => { if (live) { live = null; channel.put(show); return 'Live street camera'; } channel.put(watch()); return 'Back to the show'; });
   show.said = (line) => { caption.textContent = LINES.get(line.line) ?? ''; clearTimeout(quiet); quiet = window.setTimeout(() => { caption.textContent = ''; }, (line.lasts + 0.6) * 1000); }; let quiet = 0;
 

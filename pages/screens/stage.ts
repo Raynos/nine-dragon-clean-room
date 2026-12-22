@@ -23,7 +23,7 @@ export interface Loop {
   /** ms a frame when ten are drawn in a row and waited for: the quickest, the tenth and the half of `n` tries. Others share the chip and can only add to it */ batch(n?: number): Promise<number[]>;
   /** ms of our own work in each of the last 600 frames */ own: number[];
 }
-export interface Stage extends Loop { air: CityAir; dark: Dark; has(what: string): boolean; /** the glass of all windows, if there are any */ panes: THREE.MeshStandardNodeMaterial | null }
+export interface Stage extends Loop { air: CityAir; dark: Dark; has(what: string): boolean; /** the glass of all windows, if there are any */ panes: THREE.MeshStandardNodeMaterial | null; /** a light is out: the eye stays as it is until the light is back or the camera stands elsewhere, or it would give the light back (a game lets go slowly instead, as its people walk) */ out(is: boolean): void }
 
 export async function openRenderer(canvas: HTMLCanvasElement, ask: URLSearchParams): Promise<THREE.WebGPURenderer> {
   const renderer = new THREE.WebGPURenderer({ canvas, antialias: false, trackTimestamp: ask.has('time') }); renderer.toneMapping = THREE.NoToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; await renderer.init(); return renderer;
@@ -55,7 +55,9 @@ export async function openStage(canvas: HTMLCanvasElement, ground: Ground, o: { 
   if (shape.boards.length) add(boardMesh(shape.boards, atlas), boardMaterial(atlas, dirt.noise, now)); if (shape.bills.length) add(billMesh(shape.bills), await billMaterial(dirt.noise, now));
   const dark = darkPicture(renderer, scene, camera, { phone, haze: haze?.apply }); air.dress(dark);
 
-  const loop = openLoop({ renderer, scene, camera, ask, spots, draw: (dt) => { air.follow(camera, dt); dark.render(); }, done: () => air.ready }); return Object.assign(loop, { air, dark, has, panes });
+  const loop = openLoop({ renderer, scene, camera, ask, spots, draw: (dt) => { air.follow(camera, dt); dark.render(); }, done: () => air.ready });
+  const aim = loop.aim; loop.aim = (s) => { dark.hold(0); aim(s); };
+  return Object.assign(loop, { air, dark, has, panes, out: (is: boolean) => dark.hold(is ? 1 : 0) });
 }
 /** a button under the picture; `act` gives its next words, or nothing */
 export function button(into: HTMLElement, label: string, act: () => string | void): void { const b = document.createElement('button'); b.textContent = label; b.onclick = () => { b.textContent = act() ?? b.textContent; }; into.append(b); }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EYE, KEY, stops } from '../../src/look/dark';
+import { EYE, KEY, eyeRates, stops } from '../../src/look/dark';
 // @ts-expect-error plain JavaScript
 import { places } from '../../tools/look/judge/stand.mjs';
 // @ts-expect-error plain JavaScript
@@ -11,6 +11,15 @@ describe('the eye', () => {
   it('does nothing in the light it likes', () => expect(stops(KEY)).toBeCloseTo(0));
   it('opens in the dark and closes in the bright, never by more than 1.5 stops', () => { expect(stops(1e-6)).toBe(EYE); expect(stops(50)).toBe(-EYE); expect(EYE).toBe(1.5); });
   it('does not lift the deep to the brightness of the street: two stops darker stays darker', () => expect(stops(KEY / 4)).toBeLessThan(2));
+});
+describe('the eye, held while a light goes out', () => {
+  /** its opening after so many seconds before a picture that wants `want`, as the shader steps it: one share when it opens, one when it closes */
+  const after = (from: number, want: number, seconds: number, held: number, first = false): number => { let v = from; for (let i = 0; i < seconds * 60; i++) { const [open, close] = eyeRates(1 / 60, first && i === 0, held); v += (want - v) * (want > v ? open : close); } return v; };
+  it('keeps its opening, where a free one gives the light back within seconds', () => { expect(after(0, 1, 10, 1)).toBe(0); expect(after(0, 1, 10, 0)).toBeGreaterThan(.95); expect(after(0, -1, 10, 1)).toBe(0); });
+  it('takes its first reading whole even when it is held from the start, and then holds that', () => { expect(after(0, .8, 1 / 60, 1, true)).toBe(.8); expect(after(0, .8, 10, 1, true)).toBe(.8); });
+  it('goes on from where it was when it is let go, without a jump, and slower while it is half held', () => {
+    expect(after(0, 1, 1 / 60, 0)).toBeLessThan(.06); expect(after(0, 1, 1, .9)).toBeLessThan(after(0, 1, 1, 0) / 3);
+  });
 });
 describe('random places', () => {
   it('are the same for the same seed, and stand in the lane at eye height', () => {
