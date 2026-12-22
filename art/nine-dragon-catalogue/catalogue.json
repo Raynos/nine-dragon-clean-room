@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T10:34:06.428536+00:00",
+  "updated": "2026-12-22T10:39:05.305724+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -12880,10 +12880,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/traditional-roof",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-clay-swallow-terracotta-hall-roof-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/traditional-roof"
+      ]
     },
     {
       "id": "traditional-roof.blue-glazed-gable-roof",
@@ -17651,10 +17654,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/window-panes",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-glass-market-beadlight-7-angled-casement-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/window-panes"
+      ]
     },
     {
       "id": "window-panes.frosted-bathroom-awning",
@@ -17928,10 +17934,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/civic-maintenance",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-slate-cradle-pump-cathedral-cast-bracket",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/civic-maintenance"
+      ]
     },
     {
       "id": "civic-maintenance.bollard-and-notice-cluster",
@@ -18492,10 +18501,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-v1",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln58-west-market-tenmoku-teacup-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-v1"
+      ]
     },
     {
       "id": "ceramics-v1.ochre-market-serving-plate",
@@ -18568,10 +18580,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-v1",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-v1-tide-echo-celadon-vase-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-v1"
+      ]
     },
     {
       "id": "ceramics-v1.red-preserve-jar",
@@ -28937,10 +28952,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-heron-mechanic",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-furnace-ward-slate-label-night-heron-stock-box-v3",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-heron-mechanic"
+      ]
     },
     {
       "id": "ultra-night-heron-mechanic.nested-tin-parts-trays",
@@ -30695,6 +30713,120 @@
     }
   ],
   "packs": [
+    {
+      "name": "Kiln 58 • West Market iron-glaze teacup",
+      "desc": "Real open cup with a rounded iron-rich rim, russet glaze crystals and trimmed foot. Exact original footprint against the archived ceramic LOD2. Three validated GLBs with smaller textures per tier; same-camera proof and neighboring original ceramics. Standalone art, not gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln58-west-market-tenmoku-teacup-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-kiln58-west-market-tenmoku-teacup-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-kiln58-west-market-tenmoku-teacup-v2-2.webp",
+        "previews/ultra-kiln58-west-market-tenmoku-teacup-v2-3.webp",
+        "previews/ultra-kiln58-west-market-tenmoku-teacup-v2-4.webp",
+        "previews/ultra-kiln58-west-market-tenmoku-teacup-v2-5.webp",
+        "previews/ultra-kiln58-west-market-tenmoku-teacup-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Tide Echo • West Market celadon vase",
+      "desc": "P1 West Market celadon vase with genuine thin-wall hollow, modeled twin fish and reverse reeds, layered ash glaze, and fired turning marks. Exact archived LOD2 bounds, three verified tiers, and matched original and placement comparisons.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-v1-tide-echo-celadon-vase-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ceramics-v1-tide-echo-celadon-vase-v2-1.webp",
+      "morePreviews": [
+        "previews/ceramics-v1-tide-echo-celadon-vase-v2-2.webp",
+        "previews/ceramics-v1-tide-echo-celadon-vase-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Slate Label 41 | Night Heron Carton",
+      "desc": "Economy revision of the same Night Heron box. Scored kraft, worn press ink, real four-part folds and an open slit. Near/mid retain exposed corrugation; far reduces to 668 triangles. Three verified GLB tiers with exact released donor at the same datum. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-furnace-ward-slate-label-night-heron-stock-box-v3",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-furnace-ward-slate-label-night-heron-stock-box-v3-1.webp",
+      "morePreviews": [
+        "previews/ultra-furnace-ward-slate-label-night-heron-stock-box-v3-2.webp",
+        "previews/ultra-furnace-ward-slate-label-night-heron-stock-box-v3-3.webp",
+        "previews/ultra-furnace-ward-slate-label-night-heron-stock-box-v3-4.webp",
+        "previews/ultra-furnace-ward-slate-label-night-heron-stock-box-v3-5.webp",
+        "previews/ultra-furnace-ward-slate-label-night-heron-stock-box-v3-6.webp",
+        "previews/ultra-furnace-ward-slate-label-night-heron-stock-box-v3-7.webp",
+        "previews/ultra-furnace-ward-slate-label-night-heron-stock-box-v3-8.webp",
+        "previews/ultra-furnace-ward-slate-label-night-heron-stock-box-v3-9.webp"
+      ]
+    },
+    {
+      "name": "Pump Cathedral • Slate Cradle No. 34 cast bracket",
+      "desc": "Legacy P1 original-fit civic casting with weathered teal cheeks, real visible A-frame aperture, two grounded shoes, physically curved lower saddle, and solid capped ornamental dummy billet. Three verified modeled tiers and independent editable source. Actual same-set comparison with the untouched archived recipe replay. Static exterior art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-slate-cradle-pump-cathedral-cast-bracket",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-slate-cradle-pump-cathedral-cast-bracket-1.webp",
+      "morePreviews": [
+        "previews/ultra-slate-cradle-pump-cathedral-cast-bracket-2.webp",
+        "previews/ultra-slate-cradle-pump-cathedral-cast-bracket-3.webp",
+        "previews/ultra-slate-cradle-pump-cathedral-cast-bracket-4.webp",
+        "previews/ultra-slate-cradle-pump-cathedral-cast-bracket-5.webp",
+        "previews/ultra-slate-cradle-pump-cathedral-cast-bracket-6.webp"
+      ]
+    },
+    {
+      "name": "Clay Swallow • Pear Garden Terracotta Hall Roof",
+      "desc": "Layered barrel courses, turned clay eave mouths, redwood soffit and sculpted swallow finials. Exact inherited envelope and original preview mount; standalone near/mid/far and editable source with a source-replayed matched comparison.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-clay-swallow-terracotta-hall-roof-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-clay-swallow-terracotta-hall-roof-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-clay-swallow-terracotta-hall-roof-v2-2.webp",
+        "previews/ultra-clay-swallow-terracotta-hall-roof-v2-3.webp",
+        "previews/ultra-clay-swallow-terracotta-hall-roof-v2-4.webp",
+        "previews/ultra-clay-swallow-terracotta-hall-roof-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Glass Market • Beadlight 7 angled casement",
+      "desc": "Exact-fit remaster of the original glazed window bay. One fitted closed leaf and an outward leaf with a true 43.56° fixed angle, real clear wedge, brass stay and hardware, dressed warm stone, ceramic frieze and inset linen. Three independent details and matched native WebGL against a physical archived-source replay. Static asset only; staged facade not included.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-glass-market-beadlight-7-angled-casement-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-glass-market-beadlight-7-angled-casement-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-glass-market-beadlight-7-angled-casement-v2-2.webp",
+        "previews/ultra-glass-market-beadlight-7-angled-casement-v2-3.webp",
+        "previews/ultra-glass-market-beadlight-7-angled-casement-v2-4.webp",
+        "previews/ultra-glass-market-beadlight-7-angled-casement-v2-5.webp",
+        "previews/ultra-glass-market-beadlight-7-angled-casement-v2-6.webp",
+        "previews/ultra-glass-market-beadlight-7-angled-casement-v2-7.webp"
+      ]
+    },
     {
       "name": "Stormlark Bay 02 | West Market Corrugated Canopy",
       "desc": "Pressed zinc canopy with twenty-one physical folds, three wall-mounted trusses, and a real open copper-edged trough with shaped return. Native three tiers, verified archived-source comparison. Static art only.",

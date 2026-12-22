@@ -1,0 +1,158 @@
+{
+  "target": "ceramics-v1.tenmoku-teacup",
+  "name": "Kiln 58 \u00b7 iron-glaze teacup",
+  "units": "m",
+  "up": "+Y",
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "placement": "Center mount on table Y=0 legacy pivot, original 105.6 \u00d7 66.4 \u00d7 105.6 mm envelope preserved. No collision requirement for this standalone prop.",
+  "lod": {
+    "near": {
+      "minimumScreenHeightPx": 160,
+      "glazeTexture": [
+        1024,
+        512
+      ]
+    },
+    "mid": {
+      "minimumScreenHeightPx": 65,
+      "glazeTexture": [
+        512,
+        256
+      ]
+    },
+    "far": {
+      "minimumScreenHeightPx": 0,
+      "glazeTexture": [
+        256,
+        128
+      ]
+    }
+  },
+  "provenance": {
+    "target": "ceramics-v1.tenmoku-teacup",
+    "archivedRuntimeGitBlob": "0b5ee37f622df6f6a097608f3264063b3e949bb0",
+    "archivedSourceGitBlob": "6144344e569a0447e0cff1137ec69feafc5b3702",
+    "originalCombinedSHA256": "2ff4441ca65cd0d04480fea6d9b67a0a1ca3a691024bf8384a200107c61ebbcb",
+    "donorFile": "tenmoku-teacup.glb",
+    "donorShowroomGLTF_m": [
+      0,
+      0,
+      0.2599999905
+    ],
+    "contextFile": "blue-floral-porcelain-bowl.glb",
+    "railingFile": "ochre-market-serving-plate.glb",
+    "donorSha256": "f4d390acacbecf8d3cc70e5726c81cacb68ff30425f54d0aaa5b9b3e25af9a03",
+    "contextSha256": "8c9189d38910d16288a658fbe2ffae29d535b617eaf69e6acd1b43964a949156",
+    "railingSha256": "3481880860c744e9a00e275e6beea6b7c283467f6c41f1e068ded4a38fb28e10",
+    "archivedOriginalTriangles": 556
+  },
+  "native": {
+    "kiln58.far.glb": {
+      "bounds": [
+        [
+          -0.05293530598282814,
+          -0.05282742902636528,
+          0.0
+        ],
+        [
+          0.05266469344496727,
+          0.05277257040143013,
+          0.06639999896287918
+        ]
+      ],
+      "triangles": 936,
+      "draws": 2,
+      "checks": {
+        "openWellRays": 180,
+        "rimRays": 72,
+        "footContacts": 72,
+        "clearExterior": 36,
+        "recessRays": 36
+      }
+    },
+    "kiln58.mid.glb": {
+      "bounds": [
+        [
+          -0.05293530598282814,
+          -0.05282742902636528,
+          0.0
+        ],
+        [
+          0.05266469344496727,
+          0.05277257040143013,
+          0.06639999896287918
+        ]
+      ],
+      "triangles": 2432,
+      "draws": 2,
+      "checks": {
+        "openWellRays": 180,
+        "rimRays": 72,
+        "footContacts": 72,
+        "clearExterior": 36,
+        "recessRays": 36
+      }
+    },
+    "kiln58.near.glb": {
+      "bounds": [
+        [
+          -0.05293530598282814,
+          -0.05282742902636528,
+          0.0
+        ],
+        [
+          0.05266469344496727,
+          0.05277257040143013,
+          0.06639999896287918
+        ]
+      ],
+      "triangles": 5376,
+      "draws": 2,
+      "checks": {
+        "openWellRays": 180,
+        "rimRays": 72,
+        "footContacts": 72,
+        "clearExterior": 36,
+        "recessRays": 36
+      }
+    }
+  },
+  "khronos": {
+    "kiln58.far.glb": {
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "messages": []
+    },
+    "kiln58.mid.glb": {
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "messages": []
+    },
+    "kiln58.near.glb": {
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "messages": []
+    }
+  },
+  "webgl": {
+    "three": "186",
+    "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "backend": "r186 WebGL2 real GLB imports",
+    "matchedBeforeAfterDistinctPixels": 221885,
+    "assets": {
+      "near": "1fedbf085bd446bf50f0403f04d645944ed358f726085019887fa82c932581ba",
+      "mid": "bea4711e93e0f543bfb39d5d1a87a20d49002a304322f87bf4980845307ced0e",
+      "far": "561f755ec2c298caf65c3138e7f55b04c5cbbe22feb20208a26c02a81cba9555",
+      "donor": "f4d390acacbecf8d3cc70e5726c81cacb68ff30425f54d0aaa5b9b3e25af9a03",
+      "porcelain": "8c9189d38910d16288a658fbe2ffae29d535b617eaf69e6acd1b43964a949156",
+      "ochre": "3481880860c744e9a00e275e6beea6b7c283467f6c41f1e068ded4a38fb28e10"
+    }
+  }
+}
