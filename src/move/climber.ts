@@ -92,6 +92,8 @@ export class Climber extends Mover {
   private wasDriven = false;
   private path: { a: Vec; b: Vec; c: Vec; d: Vec; time: number } | null = null;
   private ease: Vec | null = null;
+  /** something stands in the straight way to his place under a lip: round it by here */
+  private bend: Vec | null = null;
   /** the holds he is climbing down on to, from above */
   private down: HoldFace | null = null;
   /** the first part of it: back to the edge (s) */
@@ -368,7 +370,7 @@ export class Climber extends Mover {
       const s = Math.hypot(v.x, v.z), by = wl > 0.1 ? [wx, wz] : s > 1 ? [v.x / s, v.z / s] : null;
       if (!by) return false;
       const lip = findLip(this.place.phys, this.pos, by[0], by[1], N.handLow, N.handReach, N.handOut);
-      if (!lip || this.tooLow(lip) || (wl > 0.1 && wx * lip.nx + wz * lip.nz > -0.3)) return false;
+      if (!lip || this.noRoom(lip) || (wl > 0.1 && wx * lip.nx + wz * lip.nz > -0.3)) return false;
       this.catchLip(lip, false);
       return true;
     }
@@ -443,7 +445,7 @@ export class Climber extends Mover {
     let best: Lip | null = null, least = Infinity;
     for (const [x, z] of ROUND) {
       const lip = findLip(this.place.phys, p, x, z, N.handLow, N.handReach + fallen, out);
-      if (!lip || this.tooLow(lip)) continue;
+      if (!lip || this.noRoom(lip, true)) continue;
       const d = Math.hypot(lip.x - p.x, lip.z - p.z);
       if (d < least) { least = d; best = lip; }
     }
@@ -464,11 +466,27 @@ export class Climber extends Mover {
     this.rested(this.pos.y);
     if (lip.stand && ((!wrench && lip.y - this.pos.y < N.hangBelow) || this.floorUnder(lip))) return this.goOver(wrench ? N.mantleTime : N.clamberTime);
     this.ease = { ...this.pos };
+    this.bend = this.wayUnder(lip);
     this.enter('hang');
+  }
+  /** The straight way to where he hangs may go through what stands before the wall: a door's leaf, a cart, the corner itself. Then level first, or up and down first */
+  private wayUnder(lip: Lip, along?: { x: number; z: number }): Vec | null {
+    const p = this.pos, at = this.hangAt(lip), { phys } = this.place;
+    const free = (a: Vec, b: Vec): boolean => { const x = b.x - a.x, y = b.y - a.y, z = b.z - a.z, l = Math.hypot(x, y, z); return l < 1e-3 || freeWay(phys, a, x / l, y / l, z / l, l) >= l - 1e-3; };
+    if (free({ ...p, y: Math.max(p.y, at.y) }, at)) return null;
+    // (round a corner: past the edge first)
+    const far = along ? (at.x - p.x) * along.x + (at.z - p.z) * along.z : 0;
+    for (const by of along ? [{ x: p.x + along.x * far, y: p.y, z: p.z + along.z * far }] : [{ x: at.x, y: p.y, z: at.z }, { x: p.x, y: at.y, z: p.z }]) if (free(p, by) && free(by, at)) return by;
+    return null;
   }
   /** a floor where his legs would hang: he goes over such a lip at once, or, with no room on it, leaves it alone */
   private floorUnder(lip: Lip): boolean { const at = this.hangAt(lip), f = this.place.phys.cast(at.x, lip.y - 0.3, at.z, 0, -1, 0, N.hangDrop - 0.35); return !!f && f.t > 1e-3 && f.ny > 0.7; }
-  private tooLow(lip: Lip): boolean { return !lip.stand && this.floorUnder(lip); }
+  /** He cannot use it: something stands where he would hang, or there is a floor and no room up there. `hangs`: he does so in any case, and does not go straight over */
+  private noRoom(lip: Lip, hangs = false): boolean {
+    if (!hangs && lip.stand && lip.y - this.pos.y < N.hangBelow) return false;
+    if (this.floorUnder(lip)) return !lip.stand;
+    const at = this.hangAt(lip); return !fits(this.place.phys, at.x, at.y, at.z);
+  }
   /** where he passes a lip that his hands go to: far enough out that his feet do not touch its rim */
   private passAt(lip: Lip): Vec { const at = this.hangAt(lip); return { x: at.x + lip.nx * N.ledgePass, y: at.y, z: at.z + lip.nz * N.ledgePass }; }
   private hangAt(lip: Lip): Vec { return { x: lip.x + lip.nx * OFF_WALL, y: lip.y - N.hangDrop, z: lip.z + lip.nz * OFF_WALL }; }
@@ -477,7 +495,8 @@ export class Climber extends Mover {
   private tickHang(c: Controls, wx: number, wz: number, wl: number): void {
     const lip = this.lip!, at = this.hangAt(lip), k = Math.min(1, this.stT / 0.1), e = this.ease;
     // (his hands are there at once; the rest of him swings in under them. Never through a floor)
-    if (e && k < 1) this.put(lerp(e.x, at.x, k), Math.max(lerp(e.y, at.y, k), at.y), lerp(e.z, at.z, k)); else { this.ease = null; this.put(at.x, at.y, at.z); }
+    if (e && this.bend && k < 1) { const b = this.bend, on = k < 0.5, u = on ? k * 2 : k * 2 - 1, f = on ? e : b, t = on ? b : at; this.put(lerp(f.x, t.x, u), lerp(f.y, t.y, u), lerp(f.z, t.z, u)); }
+    else if (e && k < 1) this.put(lerp(e.x, at.x, k), Math.max(lerp(e.y, at.y, k), at.y), lerp(e.z, at.z, k)); else { this.ease = null; this.put(at.x, at.y, at.z); }
     this.setVel(0, 0, 0);
     if (this.stT < 0.1) return;
     const into = -(wx * lip.nx + wz * lip.nz) * wl, jump = c.consume('jump');
@@ -508,7 +527,7 @@ export class Climber extends Mover {
     if (!fits(phys, to.x, to.y, to.z)) return;
     this.lip = next;
     this.facing = Math.atan2(-next.nx, -next.nz);
-    this.ease = { ...this.pos };
+    this.ease = { ...this.pos }; this.bend = this.wayUnder(next, { x: tx, z: tz });
     this.enter('hang');
   }
   private goOver(time: number): void {
@@ -624,7 +643,7 @@ export class Climber extends Mover {
     // hands first: the top of the wall ends a run up it
     if (this.noHands <= 0 && wl > 0.1) {
       const lip = findLip(this.place.phys, this.pos, r.up ? -r.nx : wx, r.up ? -r.nz : wz, N.handLow, r.up ? N.handReach : N.hangBelow, N.handOut);
-      if (lip && !this.tooLow(lip) && (r.up || r.t > 0.15)) return this.catchLip(lip, false);
+      if (lip && !this.noRoom(lip) && (r.up || r.t > 0.15)) return this.catchLip(lip, false);
     }
     if (!at || away > 0.45 || wl < 0.2) return this.endWall(r, !at);
     if (r.up) {
