@@ -83,7 +83,6 @@ export class Mmo {
   area: Area | null = null; areas: readonly Area[] = [];
   /** the shop whose window is open. Whoever has a shop writes it here when he speaks to the keeper; the screen holds the game still and shuts it */ shop: Shop | null = null;
   /** the quest he follows: it stands in the tracker with its distance, and its mark on the rim. Whoever keeps the save keeps this too (`follows`) */ followed: string | null = null; follows: ((id: string | null) => void) | null = null;
-  /** writes the board anew at once: under a window the game stands still, and nothing ticks. Set by whoever owns coins and bag */ fresh: (() => void) | null = null;
   private readonly pinned = new Map<string, readonly Mark[]>(); private readonly logged = new Map<string, readonly Quest[]>(); private readonly felt = new Map<string, readonly Buff[]>();
   /** Many write marks, quests and buffs: each under a name of its own, the whole list each time, and nobody touches another's. An empty list takes them away */
   pin(who: string, marks: readonly Mark[]): void { if (marks.length) this.pinned.set(who, marks); else this.pinned.delete(who); }
