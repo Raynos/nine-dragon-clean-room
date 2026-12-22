@@ -1,12 +1,12 @@
 // What Dragon Gate Square has besides its house fronts (plan.ts) and the temple (temple.ts): the paving, the houses' other sides and roofs, the lamps and
 // lanterns over the open middle, stalls along the opening, tables, green. All by the street kit's parts.
 import { lanterns } from '../../look/doors/fronts';
-import { climber } from '../../look/green/plants';
 import type { Block } from '../../look/kit/block';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { facade } from '../../look/street/dress';
 import type { Solid } from '../../core/place';
-import { DECK, FLOOR, HOUSES, KIOSKS, PLAIN_SIDES, PLAN, RING, STAIR, WELL, wallOf } from './plan';
+import { openingStops } from './opening';
+import { DECK, FLOOR, HOUSES, KIOSKS, NECK, PLAIN_SIDES, PLAN, RING, STAIR, WELL, wallOf } from './plan';
 
 const SLABS: Paint = { scan: 'paving-slabs', tint: [.66, .63, .61], wet: .85, grime: .5 }, KERB: Paint = { scan: 'paving-granite', tint: [.86, .8, .72], wet: .85, grime: .45 }, FELT: Paint = { scan: 'concrete-dark', tint: [.8, .8, .82], wet: .8, grime: .9 }, IRON: Paint = { scan: 'metal-green', tint: [.35, .5, .45], wet: .8, grime: .6 };
 const RED: Paint = { scan: 'plaster-pink', tint: [1.05, .18, .11], wet: .9, grime: .5 }, WARM = [1, .62, .3] as const;
@@ -22,22 +22,24 @@ export function paving(wet: Shape): void {
   // a broad band from the gate to the opening, and the ring where people fight in the morning: the eye finds the way by them
   band(-12, -11.4, 83, 91); band(-6.6, -6, 83, 91); const at = RING, r = [2.7, 3.1] as const; for (let i = 0; i < 32; i++) { const a = i / 32 * Math.PI * 2, c = (i + 1) / 32 * Math.PI * 2, p = (k: 0 | 1, t: number): V3 => [at[0] + Math.cos(t) * r[k], y + .009, at[1] + Math.sin(t) * r[k]]; wet.quad(p(0, c), p(0, a), p(1, a), p(1, c), KERB, { normal: [0, 1, 0] }); }
 }
-/** the opening's own inside: a lit edge, a beam and what hangs from it, so that it is no black square */
-export function well(b: Block): void {
-  const s = b.walls, [x0, x1, z0, z1] = WELL, y = FLOOR; for (const [lo, hi] of [[[x0 - .02, y - 1.1, z0], [x0 + .3, y, z1]], [[x1 - .3, y - 1.1, z0], [x1 + .02, y, z1]], [[x0, y - 1.1, z0 - .02], [x1, y, z0 + .3]], [[x0, y - 1.1, z1 - .3], [x1, y, z1 + .02]]] as const) s.box(lo, hi, KERB, { bevel: .03 });
-  for (const [px, pz, turn] of [[x0 + .3, 109, 90], [x0 + .3, 119, 90], [x1 - .3, 109, 270], [x1 - .3, 119, 270], [-3, z0 + .3, 0], [5, z0 + .3, 0], [-3, z1 - .3, 180], [5, z1 - .3, 180]] as const) b.at([px, y - .15, pz], turn, () => climber(b.leaves, { seed: Math.round(px * 3 + pz), wide: 4.2, drop: 2.6, near: 0, flowers: .2 }));
+/** the lookout before the gate: its paving, a rail all round it, a lamp at its tip */
+export function neck(b: Block): void {
+  const s = b.walls; NECK.forEach(([x0, x1, z0, z1, y], i) => { s.box([x0, y - .5, z0], [x1, y + .015, z1], SLABS, { bevel: .02 });
+    for (const [x, to] of [[x0 + .06, 0], [x1 - .06, 0]] as const) { s.tube([[x, y + 1.05, z0 + to], [x, y + 1.05, z1]], .024, IRON, 6); s.tube([[x, y + .55, z0], [x, y + .55, z1]], .016, IRON, 5); for (const z of [z0 + .05, z1 - .05]) s.tube([[x, y, z], [x, y + 1.05, z]], .022, IRON, 5); }
+    const next = NECK[i + 1], ends = next ? [[x0, next[0]], [next[1], x1]] as const : [[x0, x1]] as const; for (const [a, c] of ends) if (c - a > .08) for (const up of [.55, 1.05]) s.tube([[a + .06, y + up, z0 + .05], [c - .06, y + up, z0 + .05]], .02, IRON, 5); });
+  s.tube([[-9.6, 248.95, 73.5], [-9.6, 251.4, 73.5]], .04, IRON, 8); s.tube([[-9.6, 251.4, 73.5], [-9.6, 251.65, 73.5]], .13, { scan: 'plain', tint: [1, .74, .42], glow: .75 }, 10, true); s.lamp({ at: [-9.4, 251.3, 73.7], colour: WARM, power: 30, reach: 8, kind: 'lamp' });
 }
 /** the sides that no street front covers, and what people keep on their roofs */
 export function houses(b: Block): void {
   PLAIN_SIDES.forEach(([id, looks], i) => { const f = wallOf(id, looks); b.walls.box([Math.min(f.left[0], f.right[0]), FLOOR, Math.min(f.left[1], f.right[1])], [Math.max(f.left[0], f.right[0]) + .001, FLOOR + 3.2, Math.max(f.left[1], f.right[1]) + .001], { scan: 'tile-worn', tint: [.7, .72, .68], wet: .8, grime: .8 }, { skip: 'yY' }); facade(b, { left: f.left, right: f.right, from: FLOOR + 3.2, top: f.top, seed: 311 + i * 13, reach: .9 }); });
-  Object.values(HOUSES).forEach(([x0, x1, z0, z1, top], i) => {
+  b.distant = true; Object.values(HOUSES).forEach(([x0, x1, z0, z1, top], i) => {
     const s = b.walls, mx = (x0 + x1) / 2, mz = (z0 + z1) / 2; s.box([x0, top - .05, z0], [x1, top + .02, z1], FELT, { skip: 'yxXzZ' }); for (const [lo, hi] of [[[x0, top, z0], [x0 + .16, top + .5, z1]], [[x1 - .16, top, z0], [x1, top + .5, z1]], [[x0, top, z0], [x1, top + .5, z0 + .16]], [[x0, top, z1 - .16], [x1, top + .5, z1]]] as const) s.box(lo, hi, { scan: 'concrete-stained', tint: [.9, .88, .84], wet: .8, grime: .8 }, { skip: 'y' });
     // (the backs, which only the wall of the next street sees)
     if (id(i).length === 2) { const back = i < 6 ? x0 - .01 : x1 + .01; s.quad(...(i < 6 ? [[back, FLOOR, z0], [back, FLOOR, z1], [back, top, z1], [back, top, z0]] : [[back, FLOOR, z1], [back, FLOOR, z0], [back, top, z0], [back, top, z1]]) as [V3, V3, V3, V3], { scan: 'concrete-stained', tint: [.8, .78, .74], wet: .8, grime: .9 }); }
-    b.draw('cistern', [mx - 2.4, top, mz + (i % 2 ? 2.4 : -2.2)], i * 40, { seed: 20 + i }); b.draw('aerial', [mx + 2.6, top, mz + (i % 3 - 1) * 2.2], i * 70, { seed: 50 + i }); if (i % 2) b.draw('line', [mx - 3.2, top + 2, mz - .6], 0, { seed: 70 + i, to: [6, .1, .5] }); if (top < 260) for (let k = 0; k < 2; k++) b.draw('pot', [mx + (k - .5) * 1.1, top, z0 + .55], k * 80, { seed: i * 9 + k, high: .6 + k * .2 });
+    b.draw('cistern', [mx - 2.4, top, mz + (i % 2 ? 2.4 : -2.2)], i * 40, { seed: 20 + i }); b.draw('aerial', [mx + 2.6, top, mz + (i % 3 - 1) * 2.2], i * 70, { seed: 50 + i }); if (i % 2) b.draw('line', [mx - 3.2, top + 2, mz - .6], 0, { seed: 70 + i, to: [6, .1, .5] }); if (top < 257) for (let k = 0; k < 2; k++) b.draw('pot', [mx + (k - .5) * 1.1, top, z0 + .55], k * 80, { seed: i * 9 + k, high: .6 + k * .2 });
     // (its own walls a hand's breadth in, for where a taller house looks over a lower one)
     s.box([x0 + .06, FLOOR, z0 + .06], [x1 - .06, top - .02, z1 - .06], { scan: 'concrete-stained', tint: [.82, .78, .72], wet: .8, grime: .85 }, { skip: 'yY' });
-  });
+  }); b.distant = false;
 }
 const id = (i: number): string => Object.keys(HOUSES)[i]!;
 /** a cast-iron lamp post, `high` metres, with two arms */
@@ -53,7 +55,9 @@ function stairHouse(b: Block): void {
   s.box([13, y + 3.78, z0 - 1.5], [20, y + 3.9, z1 + 1.5], tin); s.box([13.1, y + 3.5, z0 - 1.1], [13.3, y + 3.78, z1 + 1.1], IRON); for (const x of [15, 18]) { s.box([x - .06, y + 3.6, 89 - 1.1], [x + .06, y + 3.72, 89 + 1.1], { scan: 'plain', tint: [.9, 1, .92], glow: .7 }); s.lamp({ at: [x, y + 3.3, 89], colour: [.8, 1, .9], power: 34, reach: 8, kind: 'lamp' }); }
   b.draw('rail', [16.5, y, z0 + .05], 0, { seed: 3, wide: 5.8 }); b.draw('rail', [16.5, y, z1 - .05], 0, { seed: 4, wide: 5.8 }); b.draw('rail', [x1 + .02, y, 89], 90, { seed: 5, wide: 6.6 }); b.draw('rail', [x0, y, 87.35], 90, { seed: 6, wide: 3.2 });
 }
-export function middle(b: Block): void { stairHouse(b);
+export function middle(b: Block): void { stairHouse(b); b.draw('rail', [10.2, FLOOR, 103.9], 0, { seed: 7, wide: 1.8 });
+  // plain rails along the back alleys, which end where the bridges begin
+  for (const x of [-30.05, 32.05]) for (let i = 0; i < 5; i++) b.draw('rail', [x, FLOOR, 90 + i * 10.4], 90, { seed: 11 + i, wide: 10.4 });
   const s = b.walls, up = FLOOR + 5.6; for (const [x, z] of POSTS) post(s, x, z, 5.8, 45);
   // lanterns from house to post and over the opening from post to post
   const [nw, ne, sw, se] = POSTS.map(([x, z]): V3 => [x, up, z]) as [V3, V3, V3, V3]; for (const [a, c, count] of [[nw, ne, 11], [sw, se, 11], [nw, sw, 11], [ne, se, 10], [[-18.6, up + .9, 108], nw, 5], [[-18.6, up + 1.1, 120], sw, 5], [[20.6, up + .9, 109], ne, 5], [[20.6, up + 1.1, 120], se, 5], [[-10.4, up - .4, 95], [12.6, up + .2, 97], 11]] as const) lanterns(s, a as V3, c as V3, { seed: Math.round(a[0] * 7 + c[2]), count });
@@ -68,14 +72,15 @@ export function middle(b: Block): void { stairHouse(b);
   for (const [x0, x1] of [[-30.2, -11.7], [-6.2, 32.2]] as const) s.box([x0, FLOOR, 82.74], [x1, FLOOR + .48, 83.16], KERB, { skip: 'y', bevel: .04 });
   for (const z of [85.6, 92.4]) { s.box([11.05, FLOOR, z - .2], [11.45, FLOOR + 4.4, z + .2], RED, { bevel: .03 }); s.box([10.95, FLOOR, z - .3], [11.55, FLOOR + .4, z + .3], KERB, { skip: 'y', bevel: .04 }); } s.box([11.08, FLOOR + 3.85, 85], [11.42, FLOOR + 4.2, 93], RED); s.box([11, FLOOR + 4.4, 84.8], [11.5, FLOOR + 4.55, 93.2], IRON); lanterns(s, [11.25, FLOOR + 3.8, 86], [11.25, FLOOR + 3.8, 92], { seed: 8, count: 5 });
   // green in pots: along the deck's edges, beside the gate, beside the temple
-  for (const [x, z, n, dx, dz] of [[-4.2, 84, 3, .8, 0], [3, 83.7, 4, 1, 0], [-14.4, 84, 3, -.8, 0], [-10.4, 131, 3, 0, 1], [12.4, 131, 3, 0, 1], [11, 144.4, 4, 1.2, 0], [-9, 144.4, 4, -1.2, 0]] as const) for (let i = 0; i < n; i++) b.draw('pot', [x + dx * i + (i % 2) * .08, FLOOR, z + dz * i + (i % 3) * .06], i * 71, { seed: Math.round(x) * 7 + i * 5, high: .55 + (i * 5 % 4) * .2 });
+  for (const [x, z, n, dx, dz] of [[-4.2, 84, 2, .9, 0], [3, 83.7, 2, 1.1, 0], [-14.4, 84, 2, -.9, 0], [-10.4, 131, 3, 0, 1], [12.4, 131, 3, 0, 1], [11, 144.4, 2, 1.4, 0], [-9, 144.4, 2, -1.4, 0]] as const) for (let i = 0; i < n; i++) b.draw('pot', [x + dx * i + (i % 2) * .08, FLOOR, z + dz * i + (i % 3) * .06], i * 71, { seed: (Math.round(x) * 7 + i * 5) | (z < 130 || z > 140 ? 1 : 0), high: .55 + (i * 5 % 4) * .2 });
   for (const [x, z, turn, seed] of CARTS) b.draw('cart', [x, FLOOR, z], turn, { seed });
 }
 /** What he bumps into besides the city's own walls: the railings, the lamp posts, the gate's pillars, carts, the bowl before the temple. (The kiosks are the city's) */
 export function stops(): Solid[] {
   const box = (x: number, z: number, hx: number, hz: number, high: number, yaw = 0): Solid => ({ tone: 'wall', x, y: FLOOR + high / 2, z, hx, hy: high / 2, hz, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } });
   return [
-    ...PLAN.fronts.filter((f) => f.kind === 'rail').map((f) => box((f.left[0] + f.right[0]) / 2, (f.left[1] + f.right[1]) / 2, Math.max(.07, Math.abs(f.left[0] - f.right[0]) / 2), Math.max(.07, Math.abs(f.left[1] - f.right[1]) / 2), 1.1)),
+    ...openingStops(), box(10.2, 103.9, .9, .07, 1.1), box(-30.05, 110.8, .07, 26, 1.1), box(32.05, 110.8, .07, 26, 1.1), ...PLAN.fronts.filter((f) => f.kind === 'rail').map((f) => box((f.left[0] + f.right[0]) / 2, (f.left[1] + f.right[1]) / 2, Math.max(.07, Math.abs(f.left[0] - f.right[0]) / 2), Math.max(.07, Math.abs(f.left[1] - f.right[1]) / 2), 1.1)),
+    ...NECK.flatMap(([x0, x1, z0, z1, y]) => [x0 + .05, x1 - .05].map((x): Solid => ({ tone: 'wall', x, y: y + .55, z: (z0 + z1) / 2, hx: .05, hy: .55, hz: (z1 - z0) / 2 }))), { tone: 'wall', x: -8.7, y: 249.5, z: 73.3, hx: 1.05, hy: .55, hz: .05 },
     ...POSTS.map(([x, z]) => box(x, z, .16, .16, 5.8)), ...[-1, 1].map((e) => box(-9.05 + e * 3.75, 83.6, .55, .75, 5.3)), box(1, 129, .6, .6, 1.1),
     ...CARTS.map(([x, z, turn]) => box(x, z, .45, .9, 1.1, turn * Math.PI / 180)),
   ];
