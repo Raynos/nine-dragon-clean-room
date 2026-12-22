@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T05:38:50.418712+00:00",
+  "updated": "2026-12-22T05:44:53.643498+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -2287,10 +2287,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-arcade",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-redwing-house-perch-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-arcade"
+      ]
     },
     {
       "id": "sparrow-town.birdseed-stall",
@@ -3775,10 +3778,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fort-five-swallows",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fort-ward-fifth-swallow-street-casting-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fort-five-swallows"
+      ]
     },
     {
       "id": "fort-ward.inspection-bench",
@@ -4107,10 +4113,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-swallow-line",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-cross-first-bell-boarding-platform-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-swallow-line"
+      ]
     },
     {
       "id": "cable-cross.pulley-housing",
@@ -17643,10 +17652,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-display-fittings",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-heron-curio-cabinet-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-display-fittings"
+      ]
     },
     {
       "id": "market-display-fittings.glass-jewelry-showcase",
@@ -19964,10 +19976,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein-cable-cross",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-indigo-collar-vertical-sleeves-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein-cable-cross"
+      ]
     },
     {
       "id": "dragon-vein-cable-cross.bilingual-route-plates",
@@ -24909,10 +24924,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-court",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-court-pearl-cocoon-lantern-cradle-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-court"
+      ]
     },
     {
       "id": "ultra-pearl-court.lotus-ash-vessel",
@@ -24929,10 +24947,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-court",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-white-tarn-lotus-ash-vessel-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-court"
+      ]
     },
     {
       "id": "ultra-pearl-court.pearl-court-bulletin",
@@ -27671,10 +27692,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-steps-entry",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-heron-0317-address-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-steps-entry"
+      ]
     },
     {
       "id": "ultra-heron-steps-entry.heron-courtyard-callbox",
@@ -28009,10 +28033,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-thread-alley",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-carder-07-grip-slot-washboard-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-thread-alley"
+      ]
     },
     {
       "id": "ultra-upstairs-landing.nested-winnowing-trays",
@@ -28227,10 +28254,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-court-mosaic",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dragon-gate-four-court-lotus-collar-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-court-mosaic"
+      ]
     },
     {
       "id": "ultra-rainworks-vfx.shallow-wet-patch",
@@ -29543,6 +29573,182 @@
     }
   ],
   "packs": [
+    {
+      "name": "White Tarn — Pearl Court Lotus Ash Vessel",
+      "desc": "Fluted sage-glazed ceramic lotus vessel with separate cold ash, sculpted pedestal, fitted bronze collars and open handles. Closed hollow ceramic shells with a measured deep inset ash bed. Three LODs and exact original native placement, source, and five labeled live WebGL proofs including unchanged original V1 comparison. Static environmental art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-white-tarn-lotus-ash-vessel-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-white-tarn-lotus-ash-vessel-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-white-tarn-lotus-ash-vessel-v2-2.webp",
+        "previews/ultra-white-tarn-lotus-ash-vessel-v2-3.webp",
+        "previews/ultra-white-tarn-lotus-ash-vessel-v2-4.webp",
+        "previews/ultra-white-tarn-lotus-ash-vessel-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Sparrow Town • Redwing House 03 rooftop loft",
+      "desc": "Original footprint Sparrow Arcade rooftop pigeon loft: cedar and plum rails, three clear clay-ringed roosts deep enough to see their separate backs, individually seated ferruled perches, layered green glazing and a detailed service side. Three native reimported LODs with 411 unobstructed donor-aligned tunnel rays, nine actual browser proofs and matched archived donor. Asset only; no birds or placement.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-redwing-house-perch-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sparrow-town-redwing-house-perch-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sparrow-town-redwing-house-perch-v2-2.webp",
+        "previews/ultra-sparrow-town-redwing-house-perch-v2-3.webp",
+        "previews/ultra-sparrow-town-redwing-house-perch-v2-4.webp",
+        "previews/ultra-sparrow-town-redwing-house-perch-v2-5.webp",
+        "previews/ultra-sparrow-town-redwing-house-perch-v2-6.webp",
+        "previews/ultra-sparrow-town-redwing-house-perch-v2-7.webp",
+        "previews/ultra-sparrow-town-redwing-house-perch-v2-8.webp",
+        "previews/ultra-sparrow-town-redwing-house-perch-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Pearl Cocoon • folded lantern cradle",
+      "desc": "Pearl Court’s Fold Club lantern cradle rebuilt as an over-under cane weave with a real folded shade, opening and brass fittings. The authored 116 mm service lift stays inside the original height envelope. Near/mid/far GLBs and independent placement proofs; the ash vessel is original context only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-court-pearl-cocoon-lantern-cradle-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pearl-court-pearl-cocoon-lantern-cradle-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pearl-court-pearl-cocoon-lantern-cradle-v2-2.webp",
+        "previews/ultra-pearl-court-pearl-cocoon-lantern-cradle-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Indigo Collar • Dragon Vein Wall Sleeves",
+      "desc": "Three fluted decorative sleeve housings with weathered indigo, green and graphite coatings, genuine separated bands and shallow metal cap recesses. Three tested static geometry tiers preserve the original wall datum and individual sleeve axes.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-indigo-collar-vertical-sleeves-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-indigo-collar-vertical-sleeves-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-indigo-collar-vertical-sleeves-v2-2.webp",
+        "previews/ultra-indigo-collar-vertical-sleeves-v2-3.webp",
+        "previews/ultra-indigo-collar-vertical-sleeves-v2-4.webp",
+        "previews/ultra-indigo-collar-vertical-sleeves-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Fifth Swallow Street Casting • Fort Ward bollard",
+      "desc": "Patinated cast enamel, ten sculpted flutes, original red and porcelain swallow relief, and four genuine recessed anchor bosses. Three verified tiers retain the original footprint and both named locator nodes.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fort-ward-fifth-swallow-street-casting-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-fort-ward-fifth-swallow-street-casting-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-fort-ward-fifth-swallow-street-casting-v2-2.webp",
+        "previews/ultra-fort-ward-fifth-swallow-street-casting-v2-3.webp",
+        "previews/ultra-fort-ward-fifth-swallow-street-casting-v2-4.webp",
+        "previews/ultra-fort-ward-fifth-swallow-street-casting-v2-5.webp",
+        "previews/ultra-fort-ward-fifth-swallow-street-casting-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Eighteen Steps • Heron 03 · 17 porcelain address",
+      "desc": "A flush-fit cobalt and ivory porcelain address plate with freshly authored 白鷺里 / HERON STEPS / 03 · 17, blossoming transfers, genuine ear perforations and removable bronze fasteners. Three true LODs; standalone, not integrated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-heron-0317-address-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-eighteen-steps-heron-0317-address-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-eighteen-steps-heron-0317-address-v2-2.webp",
+        "previews/ultra-eighteen-steps-heron-0317-address-v2-3.webp",
+        "previews/ultra-eighteen-steps-heron-0317-address-v2-4.webp",
+        "previews/ultra-eighteen-steps-heron-0317-address-v2-5.webp",
+        "previews/ultra-eighteen-steps-heron-0317-address-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Dragon Gate Square • Four Court Lotus Collar",
+      "desc": "Three true LODs of the exact fitted square pier collar: mitered basalt and limestone, thin bronze beads, twenty raised porcelain lotus panels, and a physically unobstructed 324 mm legacy post socket. Standalone art, not structural or integrated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dragon-gate-four-court-lotus-collar-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-dragon-gate-four-court-lotus-collar-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-dragon-gate-four-court-lotus-collar-v2-2.webp",
+        "previews/ultra-dragon-gate-four-court-lotus-collar-v2-3.webp",
+        "previews/ultra-dragon-gate-four-court-lotus-collar-v2-4.webp",
+        "previews/ultra-dragon-gate-four-court-lotus-collar-v2-5.webp",
+        "previews/ultra-dragon-gate-four-court-lotus-collar-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Carder No.07 — Plum Thread Washboard",
+      "desc": "Shaped oiled cedar, supported maker plate, genuine finger slot and closed double-skin zinc sheet with 20 geometrically pressed ribs. Native common grip and thickness checks; exact original envelope. Three density tiers, source and five actual WebGL photographs, including the unchanged authentic V1 donor. Original loose towel deliberately omitted for handoff as a separate prop.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-carder-07-grip-slot-washboard-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-carder-07-grip-slot-washboard-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-carder-07-grip-slot-washboard-v2-2.webp",
+        "previews/ultra-carder-07-grip-slot-washboard-v2-3.webp",
+        "previews/ultra-carder-07-grip-slot-washboard-v2-4.webp",
+        "previews/ultra-carder-07-grip-slot-washboard-v2-5.webp"
+      ]
+    },
+    {
+      "name": "First Bell Boarding Deck • Cable Cross commuter platform",
+      "desc": "Seventeen separate oak treads, 102 modeled tactile edge studs, a curved bronze guardrail, an independently braced underdeck and original First Bell line plate. Three verified tiers preserve the original boarding footprint, deck and rail heights.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-cross-first-bell-boarding-platform-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cable-cross-first-bell-boarding-platform-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cable-cross-first-bell-boarding-platform-v2-2.webp",
+        "previews/ultra-cable-cross-first-bell-boarding-platform-v2-3.webp",
+        "previews/ultra-cable-cross-first-bell-boarding-platform-v2-4.webp",
+        "previews/ultra-cable-cross-first-bell-boarding-platform-v2-5.webp",
+        "previews/ultra-cable-cross-first-bell-boarding-platform-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Amber Heron • Glass Market Curio Cabinet",
+      "desc": "A tall glass curio cabinet with solid walnut frame, satin brass fittings, four genuine 5 mm shelf plates and hollow glazed vessels. Three static geometry tiers preserve the donor ground origin and envelope.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-heron-curio-cabinet-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-amber-heron-curio-cabinet-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-amber-heron-curio-cabinet-v2-2.webp",
+        "previews/ultra-amber-heron-curio-cabinet-v2-3.webp",
+        "previews/ultra-amber-heron-curio-cabinet-v2-4.webp",
+        "previews/ultra-amber-heron-curio-cabinet-v2-5.webp"
+      ]
+    },
     {
       "name": "Ember Vine • alley wall pennyvine",
       "desc": "West Market’s hanging pennyvine rebuilt with modeled cream-banded pottery, genuine bronze eye openings, seated soil and textured cupped leaves. Three standalone GLBs retain frontal bounds and remove the original wall penetration. The seedling stand is original context, not supplied art.",
