@@ -57,8 +57,9 @@ export class SteadyLens {
    * @param pivot what the arm hangs from: the shoulder; `hub`: what the thumb turns it all about, the look point over him
    * @param thumb what the player turned since the last picture
    * @param free how far a lens may go from the look point towards a place, as a share of the way (1: all of it)
+   * @param coat where it has to be instead, if from there it would see nothing but the inside of his coat
    */
-  step(dt: number, to: Vec, yaw: number, pitch: number, feet: Vec, pivot: Vec, hub: Vec, thumb: { yaw: number; pitch: number }, free: (to: Vec) => number, wall = false): void {
+  step(dt: number, to: Vec, yaw: number, pitch: number, feet: Vec, pivot: Vec, hub: Vec, thumb: { yaw: number; pitch: number }, free: (to: Vec) => number, wall = false, coat?: (at: Vec) => Vec | null): void {
     const had = this.hurried;
     this.pulled = this.hurried = false;
     const gone = Math.hypot(feet.x - this.feet.x, feet.y - this.feet.y, feet.z - this.feet.z);
@@ -112,6 +113,12 @@ export class SteadyLens {
       const s = { x: (x - old.x) / dt, y: (y - old.y) / dt, z: (z - old.z) / dt };
       if (Math.hypot(s.x - was.x, s.y - was.y, s.z - was.z) > pushAt(Math.hypot(was.x, was.y, was.z), dt, hurry)) { this.forced++; this.pulled = true; take(v, f); } else take(v, s);
       eye.x = x; eye.y = y; eye.z = z;
+    }
+    // (out of his coat, as far as it may go without a jolt. It was put there at once, on top of its own braking, when he stepped into a cut towards it)
+    const out = this.pulled ? null : coat?.(eye);
+    if (out) {
+      const s = { x: (out.x - old.x) / dt, y: (out.y - old.y) / dt, z: (out.z - old.z) / dt }, change = Math.hypot(s.x - was.x, s.y - was.y, s.z - was.z), most = pushAt(Math.hypot(was.x, was.y, was.z), dt, hurry), c = change > most ? most / change : 1;
+      for (const a of ['x', 'y', 'z'] as const) { v[a] = was[a] + (s[a] - was[a]) * c; eye[a] = old[a] + v[a] * dt; }
     }
     for (const a of ['x', 'y', 'z'] as const) this.seen[a] = this.pulled ? v[a] : (eye[a] - old[a]) / dt;
   }

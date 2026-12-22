@@ -388,12 +388,15 @@ export class SpringCamera {
     const sees = (p: Vec): number => { let first = -1; for (const u of places) { const o = this.open(spot(u), p); if (o >= 1) { used = u; return 1; } if (u === 1) first = o; } used = 1; return first; };
     // (and it comes in towards that place)
     if (this.holds || (late && old)) { e.x += from.x - now.x; e.y += from.y - now.y; e.z += from.z - now.z; }
-    lens.step(dt, e, this.yaw, pitch, feet, this.shoulder, this.hub, this.thumb, sees, late || free < len - 0.05);
     // (where it should be he is seen: on its way there it does not slip into his coat, which would take him out of the picture)
-    { const d = this.off(lens.eye, feet), least = CLEAR + 0.01; if (this.clear && d < least && d > 1e-3 && this.off(e, feet) > least) {
-      const y = clamp(lens.eye.y, feet.y + M.bodyRadius, feet.y + NECK), k = least / d, p = { x: feet.x + (lens.eye.x - feet.x) * k, y: y + (lens.eye.y - y) * k, z: feet.z + (lens.eye.z - feet.z) * k };
-      if (this.open(lens.eye, p) >= 1) Object.assign(lens.eye, p);
-    } this.clear = this.off(lens.eye, feet) >= least; }
+    const least = CLEAR + 0.01, shown = this.clear && this.off(e, feet) > least;
+    lens.step(dt, e, this.yaw, pitch, feet, this.shoulder, this.hub, this.thumb, sees, late || free < len - 0.05, (at) => {
+      const d = this.off(at, feet);
+      if (!shown || d >= least || d < 1e-3) return null;
+      const y = clamp(at.y, feet.y + M.bodyRadius, feet.y + NECK), k = least / d, p = { x: feet.x + (at.x - feet.x) * k, y: y + (at.y - y) * k, z: feet.z + (at.z - feet.z) * k };
+      return this.open(at, p) >= 1 ? p : null;
+    });
+    this.clear = this.off(lens.eye, feet) >= CLEAR;
     if (lens.pulled || used === 1) Object.assign(from, now); else { const at = spot(used); from.x = at.x - feet.x; from.y = at.y - feet.y; from.z = at.z - feet.z; }
     this.thumb.yaw = this.thumb.pitch = 0;
     Object.assign(this.eye, lens.eye);
