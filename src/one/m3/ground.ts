@@ -18,7 +18,7 @@ const of = (den: string) => (f: Foe): boolean => f.den === den, LANDING = 'stair
 /** the roof over the dice players (roofs.ts, w6), and a man on it */
 const UP = TOPS.w6, up = (id: string, x: number, z: number, facing: number = PI / 2) => ({ kind: 'cleaver_boy' as const, own: OWN[id], at: { x, y: UP + 0.05, z }, facing }), OVER = { min: { x: -11.2, y: UP - 0.6, z: 37.2 }, max: { x: -4.5, y: UP + 2.4, z: 45.8 } };
 export const GROUND: Ground = {
-  id: 'stair-street', name: 'Stair street', levels: [1, 4],
+  id: 'stair-street', name: 'Stair street', levels: [1, 6],
   camps: [
     { id: LANDING, name: 'Toll gang', level: 3, respawn: 40, mark: at(0, 17), box: { min: { x: -4.4, y: middle.y - 1, z: middle.z }, max: { x: 4.4, y: middle.y + 2, z: middle.to + 0.6 } },
       bands: [
@@ -26,7 +26,7 @@ export const GROUND: Ground = {
         [own('cleaver', 0.9, 15.2), own('runner', -1.9, 17.2), own('cleaver', 1.7, 17.8), own('cleaver', -0.3, 19)],
         [{ kind: 'red_pole', variant: 'toll_collector', at: at(0.1, 18.2), facing: PI }, own('cleaver', -1.8, 16), own('cleaver', 1.8, 16.2), own('tollgun', -1.6, 19.4)],
       ] },
-    { id: PATROL, name: 'Company patrol', level: 4, hard: true, respawn: 45, mark: at(0, 36.4), box: { min: { x: -4.4, y: foot.y - 1, z: 33.4 }, max: { x: 4.4, y: foot.y + 2, z: 39 } },
+    { id: PATROL, name: 'Company patrol', level: 6, hard: true, respawn: 45, mark: at(0, 36.4), box: { min: { x: -4.4, y: foot.y - 1, z: 33.4 }, max: { x: 4.4, y: foot.y + 2, z: 39 } },
       bands: [
         [{ kind: 'cleaver_boy', own: Object.assign(sergeant(), { elite: true, name: 'Patrol sergeant' }), at: at(0.2, 37.6), facing: PI }, own('baton', -1.7, 35.6), own('baton', 1.9, 36)],
         [{ kind: 'visor_blade', variant: 'stair_marshal', at: at(-0.2, 37.6), facing: PI }, own('baton', -1.5, 35.4), own('baton', 1.6, 35.4)],
@@ -36,15 +36,15 @@ export const GROUND: Ground = {
         [own('docker', -1.3, 44), own('cleaver', 0.4, 44.6), own('docker', 1.7, 43.4)],
         [own('tollgun', 0.2, 44.7), own('cleaver', -1.5, 43.6), own('runner', 1.6, 43.8)],
       ] },
-    { id: ROOF, name: 'Roof crew', level: 3, respawn: 45, mark: { x: -7.6, y: UP + 0.05, z: 40.2 }, box: OVER, roof: OVER,
+    { id: ROOF, name: 'Roof crew', level: 6, respawn: 45, mark: { x: -7.6, y: UP + 0.05, z: 40.2 }, box: OVER, roof: OVER,
       bands: [
         [up('cleaver', -7.6, 40.2), up('runner', -9.6, 41.8), up('cleaver', -9.8, 44.4)],
         [up('docker', -8, 39.6), up('cleaver', -9.9, 42.6), up('tollgun', -9.6, 44.8)],
       ] },
   ],
   rares: [
-    { id: 'night-porter', name: 'Night Porter', from: 0, to: 24, days: 7, at: ['steps', 'end'], level: 4, foe: { kind: 'cleaver_boy', variant: 'night_porter', facing: PI }, spots: { steps: at(-1.6, 24.5), end: at(1, 25.8) } },
-    { id: 'red-thread', name: 'Red Thread', from: 19, to: 2, days: 6, at: ['wall', 'corner'], level: 4, foe: { kind: 'rope_dart', variant: 'red_thread', facing: PI }, spots: { wall: at(2.2, 24), corner: at(-2.2, 25.8) } },
+    { id: 'night-porter', name: 'Night Porter', from: 0, to: 24, days: 7, at: ['steps', 'end'], level: 6, foe: { kind: 'cleaver_boy', variant: 'night_porter', facing: PI }, spots: { steps: at(-1.6, 24.5), end: at(1, 25.8) } },
+    { id: 'red-thread', name: 'Red Thread', from: 19, to: 2, days: 6, at: ['wall', 'corner'], level: 6, foe: { kind: 'rope_dart', variant: 'red_thread', facing: PI }, spots: { wall: at(2.2, 24), corner: at(-2.2, 25.8) } },
   ],
   // (between the red door and the guardian east of it: the west of the shelf and the rest of the east belong to the side stories)
   ways: [{ id: 'to-night-market', from: { x: 1.9, y: 0.05, z: 0.6 }, name: 'Night Market', to: 'night-market', spot: 'west' }],

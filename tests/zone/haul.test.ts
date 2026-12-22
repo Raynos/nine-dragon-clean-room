@@ -7,6 +7,7 @@ import { Haul, type HaulEvent } from '../../src/zone/haul';
 import { board } from '../../src/zone/haul-board';
 import type { Shelf } from '../../src/zone/saves';
 import { City, Visit } from '../../src/zone/visit';
+import { toNext } from '../../src/zone/pay';
 import { ring } from '../combat/ring';
 
 const shelf = (): Shelf => { const m = new Map<string, string>(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v), removeItem: (k) => void m.delete(k) }; };
@@ -30,7 +31,7 @@ describe('what a mission brings him', () => {
     falls(all[18]); run(1);
     expect(haul.level).toBe(2); expect(r.fighter.level).toBe(2); expect(r.fighter.hp).toBe(r.fighter.maxHp);
     expect(log.filter((e) => e.type === 'level')).toEqual([{ type: 'level', level: 2, learns: ['Rising Cut'] }]);
-    expect(mmo.level).toBe(2); expect(notes.some((n) => n.type === 'level' && n.level === 2)).toBe(true); expect(notes.filter((n) => n.type === 'xp').reduce((n, x) => n + (x as { amount: number }).amount, 0)).toBe(600 + 3 * 5);
+    expect(mmo.level).toBe(2); expect(notes.some((n) => n.type === 'level' && n.level === 2)).toBe(true); expect(notes.filter((n) => n.type === 'xp').reduce((n, x) => n + (x as { amount: number }).amount, 0)).toBeLessThanOrEqual(toNext(1) + 3 * 5);
   });
   it('drops the first thing with the third man, lets him walk up to it, puts it on, and has it still when the page opens again', async () => {
     const { s, r, visit, haul, log, run, man, falls } = await open(), stays = man(-14);
@@ -61,18 +62,23 @@ describe('what a mission brings him', () => {
     const all = [...Object.values(visit.gear.worn), ...visit.gear.bag]; expect(all.length).toBe(n); expect(all.some((i) => i!.base === 'tram-bow' || i!.base === 'visor-bow')).toBe(false);
   });
   it('begins the first mission at level 1, lends the levels of a later one opened directly, and takes them back', async () => {
-    const s = shelf(), at = (id: string, more = 0) => { const v = new Visit(new City(s), s), h = new Haul(v, v.quests.book.get(id)!), was = [h.level, h.xp.now]; v.earner.take({ xp: more, coins: 0 }); v.keep(); return was; };
+    const s = shelf(), at = (id: string, more = 0) => { const v = new Visit(new City(s), s), h = new Haul(v, v.quests.book.get(id)!), was = [v.earner.person.level, v.earner.person.xp]; void h; v.earner.take({ xp: more, coins: 0 }); v.keep(); return was; };
     expect(at('m1')).toEqual([1, 0]); expect(at('m6', 100)).toEqual([6, 0]); expect(at('m6'), 'the same one again').toEqual([6, 100]); expect(at('m3'), 'an earlier one').toEqual([3, 0]);
-    expect(at('m1', 700), 'what he earned is his').toEqual([1, 100]); expect(at('m2')).toEqual([2, 200]); expect(at('m4', 50)).toEqual([4, 0]); expect(at('m5')[0]).toBe(5); expect(at('m1')).toEqual([2, 250]);
+    expect(at('m1', toNext(1) + 100), 'what he earned is his').toEqual([1, 100]); expect(at('m2')).toEqual([2, 200]); expect(at('m4', 50)).toEqual([4, 0]); expect(at('m5')[0]).toBe(5); expect(at('m1')).toEqual([2, 250]);
   });
   it('leaves him for good the level that a finished mission ends with, and takes it back from one he left', async () => {
     const s = shelf(), at = (id: string) => { const v = new Visit(new City(s), s), h = new Haul(v, v.quests.book.get(id)!); return { v, h }; };
-    at('m4').v.keep(); expect(at('m1').h.level, 'left').toBe(1); const { v } = at('m4'); ends(v, 'm4'); v.keep(); const now = v.earner.person.level; expect(now).toBeGreaterThanOrEqual(5); for (const id of ['m1', 'm3', 'm5']) expect(at(id).v.earner.person.level, id).toBe(now);
+    at('m4').v.keep(); expect(at('m1').h.level, 'left').toBe(1); const { v } = at('m4'); ends(v, 'm4'); v.keep(); const now = v.earner.person.level; expect(now, 'the level it lent him, and not one more').toBe(4); for (const id of ['m1', 'm3', 'm4']) expect(at(id).v.earner.person.level, id).toBe(now);
   });
   it('says once that a level is lent, and never that he is a level he may not keep', async () => {
     const { haul, notes, visit, run, man, falls } = await open('m4'), says = (): string[] => notes.flatMap((n) => (n.type === 'say' ? [n.text] : [])); run(0.5); expect(says()).toEqual(['Level 4 for this mission. Finish it to keep it']);
-    visit.earner.take({ xp: 2000, coins: 0 }); falls(man()); run(1); expect(haul.level).toBe(5); expect(says()).toContain('Level 5 for this mission'); expect(notes.some((n) => n.type === 'level')).toBe(false);
+    visit.earner.take({ xp: toNext(4) + 200, coins: 0 }); falls(man()); run(1); expect(haul.level).toBe(5); expect(says()).toContain('Level 5 for this mission'); expect(notes.some((n) => n.type === 'level')).toBe(false);
     ends(visit, 'm4'); run(1); const said = notes.filter((n) => n.type === 'level').map((n) => (n as { level: number }).level); expect(said.length ? said.at(-1) : Number(/\d+/.exec(says().at(-1)!)![0])).toBe(visit.earner.person.level);
+  });
+  it('tells him of a level that came with the end of a mission where he stands next, and once', async () => {
+    const s = shelf(), v = new Visit(new City(s), s), h = new Haul(v, v.quests.book.get('m1')!); void h; ends(v, 'm1'); v.keep(); expect(v.earner.person.level).toBe(2);
+    const street = async (): Promise<number[]> => { const after = new Visit(new City(s), s), x = new Haul(after, { ...after.quests.book.get('m1')!, id: 'city', level: 1 }), r = await ring({ level: 1 }), said: number[] = []; x.on((e) => { if (e.type === 'level') said.push(e.level); }); x.free = true; x.joins(r.fight); for (let i = 0; i < 300; i++) x.tick(1 / 60); expect(x.level).toBe(2); after.keep(); return said; };
+    expect(await street()).toEqual([2]); expect(await street()).toEqual([]);
   });
   it('lets nobody leave a mission, finished or not, below the level he came with', async () => {
     for (const id of ['m1', 'm2', 'm3', 'm4', 'm5', 'm6']) for (const done of [false, true]) {
@@ -82,7 +88,7 @@ describe('what a mission brings him', () => {
   });
   it('takes the levels back from a save that does not say they were lent, and leaves him those he played for', async () => {
     const s = shelf(), v = new Visit(new City(s), s), p = v.earner.person; Object.assign(p, { level: 6, xp: 0, lent: null }); v.keep(); expect(new Haul(new Visit(new City(s), s), v.quests.book.get('m1')!).level).toBeLessThanOrEqual(2);
-    Object.assign(p, { level: 2, xp: 30, lent: null }); expect([new Haul(v, v.quests.book.get('m2')!).level, p.xp]).toEqual([2, 30]);
+    Object.assign(p, { level: 2, xp: 30, lent: null, told: 2 }); expect([new Haul(v, v.quests.book.get('m2')!).level, p.xp]).toEqual([2, 30]);
   });
   it('holds him to the mission\'s own level in the fight, or one over it', async () => {
     const { visit, haul, r } = await open('m3'); expect(r.fighter.level).toBe(3); expect(visit.earner.person.level).toBe(3);

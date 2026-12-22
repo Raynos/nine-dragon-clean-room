@@ -53,5 +53,5 @@ export const foeHit = (foeLevel: number, heroLevel: number, mul: number): number
 /** XP of a plain foe at the hero's own level, and what a level apart does to it (V1) */
 export function foeXp(foe: number, hero: number): number {
   const d = foe - hero;
-  return Math.round(20 * Math.pow(1.15, clamp(foe, 1, MAX_LEVEL) - 1) * (d >= 1 ? 1 + 0.1 * Math.min(d, 4) : d >= -2 ? 1 : d === -3 ? 0.6 : d === -4 ? 0.3 : 0.1));
+  return Math.round(20 * Math.pow(1.15, clamp(foe, 1, MAX_LEVEL) - 1) * (d >= 1 ? 1 + 0.1 * Math.min(d, 4) : d === 0 ? 1 : d === -1 ? 0.8 : d === -2 ? 0.3 : d === -3 ? 0.15 : 0.05));
 }

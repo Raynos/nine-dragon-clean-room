@@ -8,10 +8,11 @@
     "rareBack": 4320
   },
   "coins": {
-    "about": "The end of a side story, a job and an event, as a part of what a main mission of his level pays at its end. A race: so much, and so much a level, for the second win and later",
+    "about": "The end of a side story, a job, an event and a contract, as a part of what a main mission of his level pays at its end. A race: so much, and so much a level, for the second win and later",
     "side": 0.5,
     "job": 0.15,
     "event": 0.3,
+    "contract": 0.6,
     "race": [5, 1]
   },
   "house": {

@@ -14,16 +14,18 @@ export interface Person {
   /** Experience he never earned: he opened a later mission without the ones before it, and is lent the levels up to it. `level`: that mission's.
    *  Null: a save from before this was written down (22 December) */
   lent?: { xp: number; level: number } | null;
+  /** The level he has been told of. One that comes with the end of a mission is told him where he stands next, and not over a loading picture */
+  told: number;
   /** seconds played */
   played: number;
 }
 const MOST = Number.MAX_SAFE_INTEGER;
 const part: Part<Person> = {
   id: 'person', of: 'hero',
-  fresh: () => ({ level: 1, xp: 0, extra: 0, coins: 0, purse: { xp: {}, coins: {} }, lent: { xp: 0, level: 1 }, played: 0 }),
+  fresh: () => ({ level: 1, xp: 0, extra: 0, coins: 0, purse: { xp: {}, coins: {} }, lent: { xp: 0, level: 1 }, told: 1, played: 0 }),
   read(raw) {
     const o = bag(raw), purse = bag(o.purse), level = Math.floor(num(o.level, 1, MAX_LEVEL, 1)), whole = (x: unknown) => Math.floor(num(x, 0, MOST, 0));
-    return { level, xp: level === MAX_LEVEL ? 0 : Math.min(whole(o.xp), toNext(level) - 1), extra: whole(o.extra), coins: whole(o.coins), purse: { xp: times(purse.xp), coins: times(purse.coins) }, lent: o.lent && typeof o.lent === 'object' ? { xp: whole(bag(o.lent).xp), level: Math.floor(num(bag(o.lent).level, 1, MAX_LEVEL, 1)) } : null, played: num(o.played, 0, 1e10, 0) };
+    return { level, xp: level === MAX_LEVEL ? 0 : Math.min(whole(o.xp), toNext(level) - 1), extra: whole(o.extra), coins: whole(o.coins), purse: { xp: times(purse.xp), coins: times(purse.coins) }, lent: o.lent && typeof o.lent === 'object' ? { xp: whole(bag(o.lent).xp), level: Math.floor(num(bag(o.lent).level, 1, MAX_LEVEL, 1)) } : null, told: Math.min(level, Math.floor(num(o.told, 1, MAX_LEVEL, level))), played: num(o.played, 0, 1e10, 0) };
   },
 };
 export default part;

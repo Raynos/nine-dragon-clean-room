@@ -8,6 +8,7 @@ import { eliteOf, Grounds, type Ground } from '../../src/zone/grounds';
 import { Haul } from '../../src/zone/haul';
 import { board } from '../../src/zone/haul-board';
 import type { Shelf } from '../../src/zone/saves';
+import jobsPart from '../../src/zone/parts/jobs';
 import { City, Visit } from '../../src/zone/visit';
 import { ring } from '../combat/ring';
 
@@ -57,6 +58,12 @@ describe('the street once its mission is over', () => {
     let sees = true; r.fight.seesAt = () => sees; r.fighter.hp = 1; g.tick(1 / 60); expect(mmo.tasks[0].lines[0].text).toContain('You are hurt'); let secs = 0; while (r.fighter.hp < r.fighter.maxHp && secs < 30) { r.tick(); g.tick(1 / 60); secs += 1 / 60; } expect(secs, 'a meal is quicker').toBeGreaterThan(10); expect(secs).toBeLessThan(15); run(0.5); expect(mmo.tasks[0].lines[1].text).toMatch(/^Level \d, \d of them/);
     const back = (): number[] => GROUND.camps.map((c) => city.campBack(c.id, c.respawn)); for (const c of GROUND.camps) city.beat(c.id); run(0.5); expect(mmo.tasks[0].lines[1].text).toMatch(/^They come back in 0:[34]\d$/); expect(mmo.tasks[0].at).toBeUndefined(); expect(Math.min(...back())).toBeGreaterThan(30);
     sees = false; run(0.5); expect(back().filter((s) => s <= 8).length).toBe(1); run(9); expect(back().filter((s) => s === 0).length).toBe(1);
+  });
+  it('brings the first contract by itself, and lets him choose the next ones at the board', async () => {
+    const BOARD = { x: -3.5, y: -7.82, z: 29.1 };
+    const visit = new Visit(new City(null), null), r = await ring({ level: 3 }), mmo = new Mmo(), g = new Grounds({ ...GROUND, board: BOARD }, r.fight, visit, new Haul(visit, visit.quests.book.get('m3')!), mmo), step = (): void => { for (let i = 0; i < 20; i++) g.tick(1 / 60); };
+    step(); expect([g.idle, mmo.tasks[0].id]).toEqual([false, 'stair-street.toll']); const s = visit.file.hero.get(jobsPart); s.on = {}; s.done = 1; step(); expect(g.idle).toBe(true); expect(mmo.tasks[0]).toMatchObject({ name: 'Look for work', at: BOARD }); expect(mmo.marks.some((m) => m.kind === 'board')).toBe(true);
+    visit.city.beat('stair-street.patrol'); const all = g.choices(); expect(all.length).toBe(3); expect(all.every((c) => /^Level [23], \d of them/.test(c.says)), JSON.stringify(all.map((c) => c.says))).toBe(true); g.take(all[1].job.id); step(); expect([g.idle, mmo.tasks[0].id]).toEqual([false, all[1].job.id]); expect(mmo.marks.some((m) => m.kind === 'board')).toBe(false);
   });
   it('keeps the levels of a place behind a gate as they are written', async () => {
     const visit = new Visit(new City(null), null), r = await ring({ level: 1 }); new Grounds({ ...GROUND, fixed: true }, r.fight, visit, new Haul(visit, visit.quests.book.get('m1')!), new Mmo());

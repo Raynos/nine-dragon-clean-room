@@ -194,7 +194,7 @@ route here follows these rules:
 
 ### 3.4 Levels, money and gear
 
-- Experience for a level = one plain foe's pay × (24 + 6 × level). The bracket
+- Experience for a level = one plain foe's pay × (15 + 30 × level). The bracket
   is the "foes' worth": the plain foes needed.
 - Each main mission is worth one level. Half is for finishing. Half is a **fight
   purse** split among its foes, however many the writers use.
@@ -205,39 +205,41 @@ route here follows these rules:
 
 | Level | Foe pays | Foes' worth | To next level | Total | Mission coins |
 | --: | --: | --: | --: | --: | --: |
-| 1 | 20 | 30 | 600 | 600 | 91 |
-| 2 | 23 | 36 | 828 | 1,428 | 130 |
-| 3 | 26 | 42 | 1,092 | 2,520 | 174 |
-| 4 | 30 | 48 | 1,440 | 3,960 | 221 |
-| 5 | 35 | 54 | 1,890 | 5,850 | 272 |
-| 6 | 40 | 60 | 2,400 | 8,250 | 328 |
-| 7 | 46 | 66 | 3,036 | 11,286 | 388 |
-| 8 | 53 | 72 | 3,816 | 15,102 | 452 |
-| 9 | 61 | 78 | 4,758 | 19,860 | 520 |
-| 10 | 70 | 84 | 5,880 | 25,740 | 593 |
-| 11 | 81 | 90 | 7,290 | 33,030 | 670 |
-| 12 | 93 | 96 | 8,928 | 41,958 | 750 |
-| 13 | 107 | 102 | 10,914 | 52,872 | 836 |
-| 14 | 123 | 108 | 13,284 | 66,156 | 925 |
-| 15 | 142 | 114 | 16,188 | 82,344 | 1,018 |
-| 16 | 163 | 120 | 19,560 | 101,904 | 1,116 |
-| 17 | 187 | 126 | 23,562 | 125,466 | 1,218 |
-| 18 | 215 | 132 | 28,380 | 153,846 | 1,324 |
-| 19 | 248 | 138 | 34,224 | 188,070 | 1,434 |
-| 20 | 285 | – | – | 188,070 | 1,364 |
+| 1 | 20 | 45 | 900 | 900 | 91 |
+| 2 | 23 | 75 | 1,725 | 2,625 | 130 |
+| 3 | 26 | 105 | 2,730 | 5,355 | 174 |
+| 4 | 30 | 135 | 4,050 | 9,405 | 221 |
+| 5 | 35 | 165 | 5,775 | 15,180 | 272 |
+| 6 | 40 | 195 | 7,800 | 22,980 | 328 |
+| 7 | 46 | 225 | 10,350 | 33,330 | 388 |
+| 8 | 53 | 255 | 13,515 | 46,845 | 452 |
+| 9 | 61 | 285 | 17,385 | 64,230 | 520 |
+| 10 | 70 | 315 | 22,050 | 86,280 | 593 |
+| 11 | 81 | 345 | 27,945 | 114,225 | 670 |
+| 12 | 93 | 375 | 34,875 | 149,100 | 750 |
+| 13 | 107 | 405 | 43,335 | 192,435 | 836 |
+| 14 | 123 | 435 | 53,505 | 245,940 | 925 |
+| 15 | 142 | 465 | 66,030 | 311,970 | 1,018 |
+| 16 | 163 | 495 | 80,685 | 392,655 | 1,116 |
+| 17 | 187 | 525 | 98,175 | 490,830 | 1,218 |
+| 18 | 215 | 555 | 119,325 | 610,155 | 1,324 |
+| 19 | 248 | 585 | 145,080 | 755,235 | 1,434 |
+| 20 | 285 | – | – | 755,235 | 1,364 |
 
-**Check [S]:** the coins add up to 13,824 and the foes' worth to 1,596. At four
-a minute, the pace Cratefall planned, camps alone take 6 h 39, the same as the
-story.
+**Check [S]:** the coins add up to 13,824 and the foes' worth to 5,985. In the
+open street, whose camps are back in under a minute, a quick player beats some 16
+a minute: level 2 after 2 minutes, 3 after 6 to 7, 4 after 13, and 20 after 6 h 14 of
+camps alone. (Changed on 22 Dec 2026; it was 24 + 6 × level.)
 
 **Other pay:** elite 5 foes' worth, rare 8, head 12 (all 3 today). Side story
-10% of a level, job 2%, event 5%.
+10% of a level, job 2%, event 3%, a contract of the street 2% and more coins.
+A foe one level below the hero pays 80%, two 30%, three 15%, more 5%.
 
 | How you play | Level after 3, 6, 9, 12, 15, 18 missions [S] |
 | --- | --- |
 | Main story only | 4, 7, 10, 13, 16, 19 |
-| Half of the rest | 5, 8, 11, 14, 17, 20 |
-| Everything once | 6, 9, 12, 15, 18, 20 |
+| Half of the rest | 4, 7, 10, 13, 16, 19 |
+| Everything once | 4, 8, 11, 14, 17, 20 |
 
 **Gear**
 

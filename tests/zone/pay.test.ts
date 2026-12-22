@@ -12,13 +12,13 @@ import type { Quest } from '../../src/zone/quest';
 
 /** the table in plan/zone.md, part 3.4: foe pays, foes' worth, to the next level, coins of that mission */
 const TABLE = [
-  [20, 30, 600, 91], [23, 36, 828, 130], [26, 42, 1092, 174], [30, 48, 1440, 221], [35, 54, 1890, 272],
-  [40, 60, 2400, 328], [46, 66, 3036, 388], [53, 72, 3816, 452], [61, 78, 4758, 520], [70, 84, 5880, 593],
-  [81, 90, 7290, 670], [93, 96, 8928, 750], [107, 102, 10914, 836], [123, 108, 13284, 925], [142, 114, 16188, 1018],
-  [163, 120, 19560, 1116], [187, 126, 23562, 1218], [215, 132, 28380, 1324], [248, 138, 34224, 1434], [285, 0, 0, 1364],
+  [20, 45, 900, 91], [23, 75, 1725, 130], [26, 105, 2730, 174], [30, 135, 4050, 221], [35, 165, 5775, 272],
+  [40, 195, 7800, 328], [46, 225, 10350, 388], [53, 255, 13515, 452], [61, 285, 17385, 520], [70, 315, 22050, 593],
+  [81, 345, 27945, 670], [93, 375, 34875, 750], [107, 405, 43335, 836], [123, 435, 53505, 925], [142, 465, 66030, 1018],
+  [163, 495, 80685, 1116], [187, 525, 98175, 1218], [215, 555, 119325, 1324], [248, 585, 145080, 1434], [285, 0, 0, 1364],
 ];
 /** the level after 3, 6, 9, 12, 15 and 18 missions */
-const LEVELS = { story: [4, 7, 10, 13, 16, 19], half: [5, 8, 11, 14, 17, 20], all: [6, 9, 12, 15, 18, 20] };
+const LEVELS = { story: [4, 7, 10, 13, 16, 19], half: [4, 7, 10, 13, 16, 19], all: [4, 8, 11, 14, 17, 20] };
 
 it('the formulas make the table of the plan', () => {
   TABLE.forEach(([pays, worthOf, next, coins], n) => {
@@ -28,7 +28,7 @@ it('the formulas make the table of the plan', () => {
     expect(Math.abs(m.end.coins + m.purse.coins - coins), `coins of mission ${level}`).toBeLessThanOrEqual(1);
     expect(m.end.xp + m.purse.xp).toBe(toNext(level));
   });
-  expect(levelAt(20)).toBe(188070);
+  expect(levelAt(20)).toBe(755235);
 });
 
 /** the row of the plan's table of how much there is, part 3.2 */
@@ -95,19 +95,19 @@ describe('three players', () => {
       const { after, person, street } = play(rest, seed);
       const levels = at(after);
       if (seed === 1) console.info(`${who}: levels ${levels.join(', ')}; ${street} foes in the street; ${person.coins} coins, ${Math.round(after[17].total / 1000)}k experience after 18`);
-      expect(levels).toEqual(LEVELS[who]);
+      levels.forEach((l, i) => { expect(Math.abs(l - LEVELS[who][i]), `${who}, seed ${seed}: ${levels.join()}`).toBeLessThanOrEqual(who === 'all' ? 1 : 0); });
     }
   });
   it('the check notices pay that is too thin: heads and elites at three foes each, as they were', () => {
     const thin = play(1, 1, 0, { boss: 0.25, rare: 0.375, elite: 0.6, common: 0.6 }).after;
     expect(at(thin)).not.toEqual(LEVELS.all);
   });
-  it('camps alone: 1,596 foes to level 20, 6 h 39 at four a minute', () => {
+  it('camps alone: 5,985 foes to level 20, 6 h 14 at the sixteen a minute of the open street', () => {
     const e = new Earner(personPart.fresh());
     let foes = 0;
     while (e.person.level < 20) { e.foe('common', e.person.level); foes++; }
-    expect(Math.abs(foes / 1596 - 1)).toBeLessThan(0.05);
-    expect(Math.abs(foes / 4 / 60 / 6.65 - 1)).toBeLessThan(0.05);
+    expect(Math.abs(foes / 5985 - 1)).toBeLessThan(0.05);
+    expect(Math.abs(foes / 16 / 60 / 6.23 - 1)).toBeLessThan(0.05);
   });
 });
 

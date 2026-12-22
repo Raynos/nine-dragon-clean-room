@@ -47,9 +47,9 @@ export class Haul {
   constructor(private readonly visit: Visit, private readonly quest: Quest, private readonly soon: () => void = () => {}) {
     const { person } = visit.earner, at = visit.file.mine.get(beatPart).at; // (a mission that was only counted, for he went straight to a later one, still has its beat in the save: src/one/run.ts)
     visit.earner.lends(quest.level, visit.quests.book.quests.filter((q) => q.kind === 'main' && visit.quests.done(q.id) && !(q.id in at)).length);
-    this.shown = person.level; this.rng = new Rng(`${quest.id}/${person.played}/${visit.gear.next}`);
+    this.shown = !this.lent && person.told === person.level - 1 ? person.told : person.level; if (!this.lent) person.told = this.shown; this.rng = new Rng(`${quest.id}/${person.played}/${visit.gear.next}`);
     this.had = visit.earner.total; this.purse = person.coins;
-    visit.quests.onEvent((e) => { if (e.type !== 'over' || e.how !== 'done' || e.quest.id !== quest.id) return; const xp = visit.earner.total - this.had, coins = person.coins - this.purse; this.counts(); if (xp > 0 || coins > 0) this.tell({ type: 'end', xp, coins }); if (visit.earner.keeps() && this.shown === person.level) this.tell({ type: 'keeps', level: person.level }); });
+    visit.quests.onEvent((e) => { if (e.type !== 'over' || e.how !== 'done' || e.quest.id !== quest.id) return; const xp = visit.earner.total - this.had, coins = person.coins - this.purse; this.counts(); if (xp > 0 || coins > 0) this.tell({ type: 'end', xp, coins }); const lent = visit.earner.keeps(); person.told = Math.min(this.shown, person.level); if (lent) this.tell({ type: 'keeps', level: person.told }); });
   }
   /** all he had earned when it was last looked at: what is more at the end of the mission, the end has paid */
   private had = 0; private purse = 0;
@@ -102,6 +102,8 @@ export class Haul {
   }
   /** a thing falls there for him to take: out of a man's hand, or out of a chest. Its `id` is new: `visit.gear.next++` */
   finds(item: Item, at: Vec): void { const what: Fallen = { id: ++this.ids, item, from: { x: at.x, y: at.y + 1, z: at.z }, at: this.lies(at), t: 0 }; this.fallen.push(what); this.tell({ type: 'fell', what }); }
+  /** a thing for good work, before his feet */
+  prize(): void { const { visit: { gear }, fight, rng } = this; if (!fight) return; const { item, parts } = drop(rng, gear, { level: this.shown, rank: 'elite' }, this.shown, false, NOT_YET, true); gear.parts += parts; if (item) this.finds(item, fight.hero.pos); }
   /** for something else than a foe: a contract */
   gives(p: { xp: number; coins: number }, from: string): void { this.counts(); this.tell({ type: 'paid', xp: p.xp, coins: p.coins, foe: from, at: null }); this.soon(); }
   /** the mission's purse is empty, for he had to begin a fight again: each still gives a little */
@@ -128,8 +130,8 @@ export class Haul {
     if (this.shown < person.level && this.quiet > RULES.calm && !still && fight.fighter.alive) this.rises();
   }
   /** he has played it to its end, or goes to another place: what is his by then is his now */
-  settles(): void { this.sweeps(); while (this.shown < this.visit.earner.person.level) this.rises(); }
-  private rises(): void { this.shown++; this.dress(); this.soon(); this.tell({ type: 'level', level: this.shown, learns: TECHNIQUES.filter((id) => SKILLS[id].level === this.shown).map((id) => SKILLS[id].name) }); }
+  settles(): void { this.sweeps(); }
+  private rises(): void { this.shown++; if (!this.lent) this.visit.earner.person.told = this.shown; this.dress(); this.soon(); this.tell({ type: 'level', level: this.shown, learns: TECHNIQUES.filter((id) => SKILLS[id].level === this.shown).map((id) => SKILLS[id].name) }); }
   /** the page goes away: what still lies there is his */
   leaves(): void { this.sweeps(); }
   /** nothing is left behind */
