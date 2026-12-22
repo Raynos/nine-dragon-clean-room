@@ -1,0 +1,32 @@
+| Group                    | Blocks | Hardest | Shaken        | Went wrong     |
+|--------------------------|-------:|--------:|---------------|----------------|
+| thin towers              |   1019 |    fell | OPEN          | 35 fell        |
+| Red Door walls           |    953 |    fell | OPEN          | 4 fell         |
+| plank homes              |    706 |    fell | OPEN          | 6 fell         |
+| bars and ledges by fall  |     48 |    fell | OPEN          | 9 fell         |
+| Black Streets lid        |   1880 |     99% | stands 5 of 5 |                |
+| station and terminus     |    928 |     99% | stands 5 of 5 |                |
+| burial wall, court       |    716 |     94% | stands 5 of 5 |                |
+| Red Door block           |   2397 |     92% | stands 5 of 5 |                |
+| Hum Street               |   2123 |     90% | stands 5 of 5 |                |
+| chimneys, temple props   |     39 |     88% | stands 5 of 5 |                |
+| arched bridges           |    128 |     74% | stands 5 of 5 |                |
+| road on legs             |     97 |     70% | stands 5 of 5 |                |
+| freight yard             |    193 |     65% | stands 5 of 5 |                |
+| terrace                  |     74 |     62% | stands 5 of 5 |                |
+| dam                      |    646 |     57% | stands 5 of 5 |                |
+| medicine yard, mouth     |     49 |     48% | stands 5 of 5 |                |
+| First Station nave       |    591 |     44% | stands 5 of 5 |                |
+| Drowned Market           |     96 |     37% | stands 5 of 5 |                |
+| riverside huts, doors    |    688 |     28% | stands 5 of 5 |                |
+| pump pit, Kiu block      |     22 |     12% | stands 5 of 5 |                |
+
+Hardest places over 85%:
+- Black Streets lid: 99%, d.black.9.1.5: sheared
+- station and terminus: 99%, station.house1 on station.base1: bent too far
+- burial wall, court: 94%, d.court.bb0 on d.court.rib0.0: sheared
+- Red Door block: 92%, d.nexttall.homes.0.sp2 on d.nexttall.raft: bent too far
+- Hum Street: 90%, d.switch.cab1.8.0.3 on d.switch.b2: sheared
+- chimneys, temple props: 88%, d.stack0 on d.stack0.pad: bent too far
+
+Drawn at 7f2b6a97, city f37db57e, tester core.py core-30b28315
