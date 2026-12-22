@@ -1,6 +1,6 @@
 # Nine Dragon: the open zone
 
-> **State:** open, 2026-12-22, 16:55. This is the plan being built. It replaces the
+> **State:** open, 2026-12-22, 17:30. This is the plan being built. It replaces the
 > [Both Hands mega build](2026-12-22-opus-both-hands-mega-build-PLAN.md), which stays as
 > the reference for its rows, budgets and numbers. Where the two differ, this one counts.
 
@@ -15,25 +15,33 @@ public game's own address. Nothing else counts as delivered.
 
 | Part                       | State                                           |
 |----------------------------|-------------------------------------------------|
-| Free places                | Live: the stair street and the Night Market,    |
-|                            | joined by a door both ways                      |
-| Way in from the title      | Live                                            |
-| Newcomer's test            | First run 118 s until dull, 25% idle. Second    |
-|                            | run, first part only: not dull in 149 s, 10%    |
-|                            | idle; levels come too fast                      |
-| The city as one world      | Opens in the game, not linked: a real defeat    |
-|                            | and coming back without a page load are not     |
-|                            | shown                                           |
-| Districts open             | 0 of 24. Five of the first six have a dressed   |
-|                            | first street; the Night Market is still a place |
-|                            | of its own                                      |
-| Main quest                 | Missions 1 to 5 live, 6 is being played through |
-| Missions begun in a street | 3, 4 and 5 begin and end in the stair street    |
-| Side stories               | 30 as data, none in the game                    |
-| Shops and food             | The smith is live, the food stall is next       |
-| Activities                 | Dice are live; races and games on test pages    |
-| Finds and viewpoints       | Live in both places, seen from the street       |
-| Screen                     | Live: bars, maps, loot, levels, log, shop       |
+| Free places                | Live: the stair street with residents and the   |
+|                            | Night Market, joined by a door both ways        |
+| Way in from the title      | Live. "Continue" goes back to where he stood    |
+| Newcomer's test            | First run dull after 118 s, 25% idle. Second,   |
+|                            | part only: not dull in 302 s, 5% idle, but 5    |
+|                            | defeats. A clean ten minutes is in the line     |
+| The city as one world      | Opens on the public page, not linked. 75% of    |
+|                            | its homes reached on foot. Hook points: 93 by   |
+|                            | rule, 15 by hand; first swings done by keys     |
+| Districts open             | 0 of 24. Dragon Gate Square, Red Door and West  |
+|                            | Market open first, together; Kitchen Line next. |
+|                            | Station Road and Hum Street are dressed too     |
+| Main quest                 | Missions 1 to 5 live; two of four parts of 6    |
+|                            | are played through by keys                      |
+| Missions begun in a street | 3, 4 and 5 begin and end in the stair street; 2 |
+|                            | is built and not played yet                     |
+| Side stories               | 1 of 30 live: Seven Doors, its end not yet      |
+|                            | replayed                                        |
+| Shops and food             | Live: smith, noodle house, noodle counter, tea  |
+|                            | cart, trader                                    |
+| Activities                 | Live: dice and the roof race, whose finish      |
+|                            | nobody has reached by keys yet                  |
+| Bosses of the open city    | Luk stands in his yard in West Market, not open |
+| Finds and viewpoints       | Live in both places                             |
+| Screen                     | Live: bars, maps, loot, levels, log, shop, what |
+|                            | to do against a blow. Map of the whole city     |
+|                            | begun                                           |
 
 ## What the player gets
 
@@ -148,7 +156,7 @@ State is Open, Built, Waits or Done. Built means it is there but not yet proven 
 | Row  | Work                                        | Needs     | State  |
 |------|---------------------------------------------|-----------|--------|
 | O1   | Free street with camps, elite, contracts    | –         | Built  |
-| O2   | "Enter the city" from the title             | O1        | Open   |
+| O2   | "Enter the city" from the title             | O1        | Done   |
 | O3   | Parts found by folder, so all can build     | O1        | Built  |
 | O4   | The real city as ground in the game         | O3        | Open   |
 | O5   | Streets, camps and people load as he goes   | O4        | Open   |
