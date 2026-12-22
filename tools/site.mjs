@@ -1,6 +1,8 @@
-// The public site, in two halves:
-//   next/              the new game and its test pages, built from this folder (vite.pages.config.ts)
-//   everything else    the old game: the guide, play/ and look/, built from the tag `dead-drop` and never changed
+// The public site:
+//   index.html    the game. It is the page next/one, at the address people know
+//   next/         the files of the game and its test pages, built from this folder (vite.pages.config.ts)
+//   dead-drop/    the old game: its guide, play/ and look/, built from the tag `dead-drop` and never changed
+//   play/, look/  lead to the old game, for links that people kept
 //
 //   node tools/site.mjs <out dir>          .github/workflows/pages.yml runs it on every push to main
 //
@@ -8,11 +10,12 @@
 // machine it must match the fingerprints in dead-drop.ts, or nothing is published. A Mac rounds some of the
 // baked heads differently, so there a difference in play/ is expected and only said out loud.
 import { execFileSync, spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdtempSync, mkdirSync, readdirSync, renameSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { changedParts } from './dead-drop.ts';
+import { atTheRoot } from './front-door.ts';
 import { goesWithMe } from './ship/goes.mjs';
 
 const TAG = 'dead-drop';
@@ -61,14 +64,23 @@ function frozenSite() {
   return kept;
 }
 
-const old = frozenSite();
+const old = frozenSite(), oldHome = join(out, TAG);
 rmSync(out, { recursive: true, force: true });
-cpSync(old, out, { recursive: true });
+cpSync(old, oldHome, { recursive: true });
 run(process.execPath, [join(root, 'node_modules/vite/bin/vite.js'), 'build', '--config', 'vite.pages.config.ts',
   '--outDir', join(out, 'next'), '--logLevel', 'warn']);
 
+// The front door is the game. Every file it names has to be there, or nothing is published.
+const door = atTheRoot(readFileSync(join(out, 'next/one/index.html'), 'utf8'));
+for (const file of door.files) if (!existsSync(join(out, file))) throw new Error(`The front page asks for ${file}, and it is not there`);
+writeFileSync(join(out, 'index.html'), door.html);
+for (const part of ['play', 'look']) {
+  mkdirSync(join(out, part), { recursive: true });
+  writeFileSync(join(out, part, 'index.html'), `<!doctype html><meta charset="utf-8"><title>Dead Drop</title><meta http-equiv="refresh" content="0; url=../${TAG}/${part}/"><a href="../${TAG}/${part}/">Dead Drop, the old game</a>\n`);
+}
+
 // Last, on the very folder that is uploaded.
-const changed = changedParts(out);
+const changed = changedParts(oldHome);
 if (changed.length) {
   const says = `The old game is not the one that was public. Changed: ${changed.join(', ')}`;
   if (process.platform === 'linux') throw new Error(says);
