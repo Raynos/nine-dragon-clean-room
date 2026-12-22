@@ -21,6 +21,9 @@ test('outside he is set back to where he last stood, later from the air than fro
     expect(back?.at.x).toBe(15); expect(t).toBeCloseTo(s, 0);
   }
 });
+test('the floor above an open hall is not open with it', () => {
+  const e = new Edge([card('a', 0, { open: true })]); expect(e.inside({ x: 10, y: 20.4, z: 10 })).toBe(true); expect(e.inside({ x: 10, y: 21, z: 10 })).toBe(false); expect(e.inside({ x: 22, y: 5, z: 10 })).toBe(true);
+});
 test('whoever was never inside is set to the nearest open spot', () => {
   const e = new Edge([card('a', 0, { open: true })], () => ({ at: { x: 10, y: 0, z: 10 }, facing: 0 })); let back = null; for (let i = 0; i < 20 && !back; i++) back = e.tick(him(500), 0.1);
   expect(back?.at.x).toBe(10);

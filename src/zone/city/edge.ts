@@ -5,8 +5,8 @@ import type { Vec } from '../../core/hook';
 import type { Solid } from '../../core/place';
 import { away, type Box, type Card, type Way } from './district';
 
-/** m he may be outside before it counts, and how long he may stay there: on the ground, and in the air (s). A jump over a corner is no crime */
-const SLACK = 3, STANDS = 1, FLIES = 3;
+/** m he may be outside before it counts, to the side and up or down (a floor above or below is another street), and how long he may stay there: on the ground, and in the air (s). A jump over a corner is no crime */
+const SLACK = 3, STOREY = 0.5, STANDS = 1, FLIES = 3;
 const walkOf = (c: Card): readonly Box[] => c.walk ?? [c.box];
 /** the ways to be closed now */
 export const closed = (cards: readonly Card[]): Way[] => { const open = new Set(cards.filter((c) => c.open).map((c) => c.id)); return cards.filter((c) => c.open).flatMap((c) => (c.ways ?? []).filter((w) => !open.has(w.to))); };
@@ -16,7 +16,7 @@ export const gateSolid = ({ at, facing, wide, high }: Way): Solid => ({ tone: 'w
 export class Edge {
   private readonly boxes: readonly Box[]; private out = 0; /** where he last stood inside */ last: { at: Vec; facing: number } | null = null;
   constructor(cards: readonly Card[], /** for whoever was never inside: the nearest spot that is open */ private readonly near: (p: Vec) => { at: Vec; facing: number } | null = () => null) { this.boxes = cards.filter((c) => c.open).flatMap(walkOf); }
-  inside(p: Vec): boolean { return !this.boxes.length || this.boxes.some((b) => away(p, b) <= SLACK); }
+  inside(p: Vec): boolean { return !this.boxes.length || this.boxes.some((b) => p.y >= b.min.y - STOREY && p.y <= b.max.y + STOREY && away({ ...p, y: b.min.y }, b) <= SLACK); }
   /** once a tick. Where to set him back to, or null */
   tick(h: { pos: Vec; facing: number; grounded: boolean; dead: boolean }, dt: number): { at: Vec; facing: number } | null {
     if (!this.boxes.length || h.dead) { this.out = 0; return null; }
