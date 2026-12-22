@@ -5,7 +5,7 @@ import { HO as CREW_HO } from '../../foes/clips/crew';
 import { KANG } from '../m3/kang-look';
 
 export { FONG } from '../folk';
-export { FEI } from '../m2/folk';
+export { FEI } from '../fei';
 export { SERGEANT } from '../../foes/clips/crew';
 export { KANG };
 export { YUN } from '../m3/yun-look';
