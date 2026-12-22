@@ -207,7 +207,7 @@ def viaduct(name,pts,y,w=9.,piers=None,col=CONC,dist=None,th=2.2,rail=True,train
             add('beam',f'{name}.pier{i}.head',(x,y-th-1.,z),(t+3,2.,w*.95),yw,on=[o],col=col,g=f'{name}.pier{i}',dist=dist); top=f'{name}.pier{i}.head'
         else: top='rock'
         if prev:
-            (px,pz,pt)=prev; L=math.hypot(x-px,z-pz); yw=math.degrees(math.atan2(-(z-pz),x-px)); mx,mz=(x+px)/2,(z+pz)/2; rise=min(L*.16,6.); add('bridge',f'{name}.span{i}',(mx,y-th/2,mz),(L,th,w),yw,on=[pt,top],mat=2 if not train else 0,col=PAVE if not train else CONC,g=name,dist=dist,walk=True); P.append(dict(id=f'{name}.haunch{i}',kind='x-haunch',c=(mx,y-th-rise/2,mz),size=(L,rise,w*.7),yaw=yw,on=[f'{name}.span{i}'],mat=0,col=col,g=name,dist=P[-1]['dist'],em=0,arch=(L/2-1.6,0,rise-.3),p=()))
+            (px,pz,pt)=prev; L=math.hypot(x-px,z-pz); yw=math.degrees(math.atan2(-(z-pz),x-px)); mx,mz=(x+px)/2,(z+pz)/2; rise=min(L*.16,6.); add('bridge',f'{name}.span{i}',(mx,y-th/2,mz),(L,th,w),yw,on=[pt,top],mat=2 if not train else 0,col=PAVE if not train else CONC,g=name,dist=dist,walk=True); P.append(dict(id=f'{name}.haunch{i}',kind='x-haunch',c=(mx,y-th-rise/2,mz),size=(L,rise,w*.7),yaw=yw,on=[f'{name}.span{i}'],mat=0,col=col,g=name,dist=P[-1]['dist'],own=OWNER[0],em=0,arch=(L/2-1.6,0,rise-.3),p=()))
             for q in (-1,1): a=math.radians(yw); x2,z2=mx+q*(w/2-.1)*math.sin(a),mz+q*(w/2-.1)*math.cos(a); dress((x2,y+.55,z2),(L,1.1,.12),yw,3,(.13,.13,.13),t=3,p=(1.9,0))
             if train:
                 for q in (-1,1): a=math.radians(yw); x2,z2=mx+q*w*.24*math.sin(a),mz+q*w*.24*math.cos(a); dress((x2,y+.45,z2),(L,.9,.9),yw,0,(.3,.3,.3))

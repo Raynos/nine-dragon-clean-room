@@ -82,11 +82,18 @@ high_bridge('high bridge W','W',187,-96.,dep=7.); high_bridge('high bridge E','E
 # ==== 5. the Prow: ten tiers of arches from the valley floor to the start =============================================
 PL=[-186,-168,-150,-130,-110,-90,-72,-54,-39,-24,0]; PX,PZ=(-29.,31.),(84.,144.)
 STRESS=4500.; FLOORT=1.; TOPLOAD=lambda i,nx:35. if i in (0,nx-1) else 8.      # kPa on a column; floor thickness; what the square's houses weigh on the top floor
-def box_of_arches(name,x0,x1,z0,z1,lv,bay,dist,hole=()):
+def box_of_arches(name,x0,x1,z0,z1,lv,bay,dist,hole=(),brace=()):
     """an arcaded hall: rows of piers under vaults, floor by floor"""
     nx=round((x1-x0)/bay); nz=round((z1-z0)/bay); bx,bz=(x1-x0)/nx,(z1-z0)/nz; g=name; N=len(lv)-1
     mid=lambda i,k:all((i-a,k-b) in hole for a in (0,1) for b in (0,1))         # nothing stands in the middle of the open court: a post there carries no floor, so it would not sink with the rest and would tear its beams
     # each column is as thick as its own share of the load asks, so that all are pressed alike and sink alike. Edge and corner columns that were as thick as the middle ones sank half as far, and tore the beams between
+    # brace: solid walls from the top down to the rock, ('x' or 'z', first column, last column along it, the line it stands on). They stand IN PLACE of the columns on their line, one casting from end to end, and run through every floor; the floors are cast to their sides. They take the wind: beams and columns alone broke at a third of it.
+    # A wall fitted in between columns does not work: the seam tears under plain weight, because the two do not shorten alike. A doorway in every bay on every floor
+    node={}; bays={}; END=1.2; WL={}
+    for w in brace: ax,a,b,l=w; [node.setdefault((q,l) if ax=='x' else (l,q),w) for q in range(a,b+1)]; [bays.setdefault((ax,q,l) if ax=='x' else (ax,l,q),w) for q in range(a,b)]
+    for w in brace:                                     # where two walls meet in a corner the second one stops at the face of the first
+        ax,a,b,l=w; d=bx if ax=='x' else bz; e0,e1=[END if node[(q,l) if ax=='x' else (l,q)]==w else 0. for q in (a,b)]; WL[w]=(a*d-e0,b*d+e1)
+    FN={}; WT={}
     out=lambda j,*c:any(float(ground(x0+a*bx,z0+b*bz))<lv[j+1]-3. for a,b in c) or j==N-1       # is any corner clear of the hill? Floors wholly inside it are left as rock, all but the top one
     SZ={}
     for i in range(nx+1):
@@ -95,31 +102,43 @@ def box_of_arches(name,x0,x1,z0,z1,lv,bay,dist,hole=()):
             for j in range(N-1,-1,-1):
                 th=1. if j==N-1 else FLOORT; fl=[(a,b) for a in (i-1,i) for b in (k-1,k) if 0<=a<nx and 0<=b<nz and (a,b) not in hole and out(j,(a,b),(a+1,b),(a,b+1),(a+1,b+1))]
                 F_+=sum(bx*bz/4*(24.5*th+5.+(TOPLOAD(a,nx) if j==N-1 else 3.))*(1+.12*(a in (0,nx-1))+.12*(b in (0,nz-1))) for a,b in fl)+sum(bx/2*1.98*24.5 for a,b in ((i-1,k),(i+1,k),(i,k-1),(i,k+1)) if 0<=a<=nx and 0<=b<=nz)
-                t=max(1.2,math.sqrt(F_/STRESS)); F_+=t*t*(lv[j+1]-lv[j])*24.5; SZ[j,i,k]=max(1.2,math.sqrt(F_/STRESS))
+                FN[j,i,k]=F_; t=0. if (i,k) in node else max(1.2,math.sqrt(F_/STRESS)); F_+=t*t*(lv[j+1]-lv[j])*24.5; SZ[j,i,k]=max(1.2,math.sqrt(F_/STRESS))
+    for w in brace:                                     # as thick as its load asks, so that walls and columns are pressed alike and sink alike
+        G_=0.
+        for j in range(N-1,-1,-1): L_=WL[w][1]-WL[w][0]; f=sum(FN[j,i,k] for (i,k),v in node.items() if v==w); t=max(.9,(f+G_)/L_/STRESS); G_+=t*L_*(lv[j+1]-lv[j])*24.5; WT[w,j]=round(max(.9,(f+G_)/L_/STRESS),2)
     for j in range(N):
         y0,y1=lv[j],lv[j+1]; th=1. if j==N-1 else FLOORT; bw=1.8 if j==N-1 else 1.1; rk=lambda x,z,y1=y1:float(ground(x,z))>=y1-3.
         for i in range(nx+1):
             for k in range(nz+1):
-                if mid(i,k): continue
+                if mid(i,k) or (i,k) in node: continue
                 x,z=x0+i*bx,z0+k*bz; t=SZ[j,i,k]; below=f'{name}.{j-1}.{i}.{k}'      # every column goes down to the same bed of rock, the back ones in sleeved shafts through the hill. So all sink alike, and nothing leans on the hill
                 if not j: below=add('foundation',f'{name}.pad.{i}.{k}',(x,y0-1.5,z),(t+.8,3.,t+.8),0,on='rock',col=CONC,g=name,dist=dist)
                 add('column',f'{name}.{j}.{i}.{k}',(x,(y0+y1-.02)/2,z),(t,y1-.02-y0,t),0,on=[below],col=STONE,g=g,dist=dist)
-        C=lambda i,k:f'{name}.{j}.{i}.{k}'; on=lambda *c:[q if q in IX else 'rock' for q in c]
+        for n_,w in enumerate(brace):
+            ax,a,b,l=w; u0,u1=WL[w]; t=WT[w,j]; d=bx if ax=='x' else bz; yw=0 if ax=='x' else 90; at=lambda u:(x0+u,z0+l*bz) if ax=='x' else (x0+l*bx,z0+u); nm=f'{name}.{j}.core{n_}'; top=y1-.02 if j<N-1 else y1-th; dw,dh=3.4,4.6
+            for q,(o,s_) in enumerate(((a,1),(b,-1))):      # up to the face of the other wall
+                v=node[(o,l) if ax=='x' else (l,o)]
+                if v!=w: u0,u1=(u0+WT[v,j]/2,u1) if s_>0 else (u0,u1-WT[v,j]/2)
+            if not j: below=add('foundation',f'{name}.pad.core{n_}',(at((u0+u1)/2)[0],y0-1.5,at((u0+u1)/2)[1]),(u1-u0,3.,t+.8),yw,on='rock',col=CONC,g=name,dist=dist)
+            else: below=f'{name}.{j-1}.core{n_}'
+            cuts=[u0]+[v for q in range(a,b) for v in ((q+.5)*d-dw/2,(q+.5)*d+dw/2)]+[u1]; J_=[add('wall',f'{nm}.jamb{q//2}',(at((c0+c1)/2)[0],y0+dh/2,at((c0+c1)/2)[1]),(c1-c0,dh,t),yw,on=[below],col=STONE,g=g,dist=dist) for q,(c0,c1) in enumerate(zip(cuts,cuts[1:])) if q%2==0]
+            add('wall',nm,(at((u0+u1)/2)[0],(y0+dh+top)/2,at((u0+u1)/2)[1]),(u1-u0,top-y0-dh,t),yw,on=J_,col=STONE,g=g,dist=dist)
+        C=lambda i,k:f'{name}.{j}.core{brace.index(node[i,k])}' if (i,k) in node else f'{name}.{j}.{i}.{k}'; on=lambda *c:[q if q in IX else 'rock' for q in c]
         for i in range(nx):
             for k in range(nz+1):
                 x,z=x0+(i+.5)*bx,z0+k*bz
-                if not mid(i,k) and not mid(i+1,k): add('beam',f'{name}.{j}.bx{i}.{k}',(x,y1-th-.9,z),(bx,1.8,bw),0,on=on(C(i,k),C(i+1,k)),col=STONE,g=g,dist=dist)
+                if not mid(i,k) and not mid(i+1,k) and ('x',i,k) not in bays: add('beam',f'{name}.{j}.bx{i}.{k}',(x,y1-th-.9,z),(bx,1.8,bw),0,on=on(C(i,k),C(i+1,k)),col=STONE,g=g,dist=dist)
                 if k in (0,nz) and float(ground(x,z))<y1-4: dress((x,y1-1.-bx*.27,z),(bx,bx*.54,1.5),0,0,STONE,t=1,p=(bx/2-1.,0,bx*.46),dist=dist)
         for k in range(nz):
             for i in range(nx+1):
                 x,z=x0+i*bx,z0+(k+.5)*bz
-                if not mid(i,k) and not mid(i,k+1): add('beam',f'{name}.{j}.bz{i}.{k}',(x,y1-th-.9,z),(bz,1.8,bw),90,on=on(C(i,k),C(i,k+1)),col=STONE,g=g,dist=dist)
+                if not mid(i,k) and not mid(i,k+1) and ('z',i,k) not in bays: add('beam',f'{name}.{j}.bz{i}.{k}',(x,y1-th-.9,z),(bz,1.8,bw),90,on=on(C(i,k),C(i,k+1)),col=STONE,g=g,dist=dist)
                 if i in (0,nx) and float(ground(x,z))<y1-4: dress((x,y1-1.-bz*.27,z),(bz,bz*.54,1.5),90,0,STONE,t=1,p=(bz/2-1.,0,bz*.46),dist=dist)
         for i in range(nx):
             for k in range(nz):
                 if (i,k) in hole or not out(j,(i,k),(i+1,k),(i,k+1),(i+1,k+1)): continue
-                x,z=x0+(i+.5)*bx,z0+(k+.5)*bz; ex=[1.2*(i==nx-1)-1.2*(i==0),1.2*(k==nz-1)-1.2*(k==0)]
-                add('slab',f'{name}.{j}.floor{i}.{k}',(x+ex[0]/2,y1-th/2,z+ex[1]/2),(bx+abs(ex[0]),th,bz+abs(ex[1])),0,on=sorted(set(on(C(i,k),C(i+1,k),C(i,k+1),C(i+1,k+1)))),mat=2,col=PAVE,g=g,dist=dist,walk=True,clear=[f'{name}.{j+1}.{a}.{b}' for a in (i,i+1) for b in (k,k+1)])      # cast to the sides of the column that passes through it. The column above stands on the column below, never on the floor
+                x,z=x0+(i+.5)*bx,z0+(k+.5)*bz; ex=[1.2*(i==nx-1)-1.2*(i==0),1.2*(k==nz-1)-1.2*(k==0)]; c0_,c1_,d0_,d1_=[WT[bays[b],j]/2 if b in bays and j<N-1 else 0. for b in (('z',i,k),('z',i+1,k),('x',i,k),('x',i,k+1))]      # a wall runs through the floor; the floor is cast to its side
+                add('slab',f'{name}.{j}.floor{i}.{k}',(x+(ex[0]+c0_-c1_)/2,y1-th/2,z+(ex[1]+d0_-d1_)/2),(bx+abs(ex[0])-c0_-c1_,th,bz+abs(ex[1])-d0_-d1_),0,on=sorted(set(on(C(i,k),C(i+1,k),C(i,k+1),C(i+1,k+1)))),mat=2,col=PAVE,g=g,dist=dist,walk=True,clear=[f'{name}.{j+1}.{a}.{b}' for a in (i,i+1) for b in (k,k+1)])      # cast to the sides of the column that passes through it. The column above stands on the column below, never on the floor
 
         hx=[i for i,_ in hole]; hzz=[k for _,k in hole]; a0,a1,c0,c1=x0+min(hx)*bx,x0+(max(hx)+1)*bx,z0+min(hzz)*bz,z0+(max(hzz)+1)*bz
         for (cx,cz,l,yw) in (((a0+a1)/2,c0,a1-a0,0),((a0+a1)/2,c1,a1-a0,0),(a0,(c0+c1)/2,c1-c0,90),(a1,(c0+c1)/2,c1-c0,90)): dress((cx,y1+.55,cz),(l,1.1,.1),yw,3,(.1,.1,.1),t=3,p=(1.9,0),dist=dist)
@@ -136,7 +155,7 @@ def box_of_arches(name,x0,x1,z0,z1,lv,bay,dist,hole=()):
             z=z0+(k+.5)*bz
             for xx,q in ((x0,1),(x1,-1)): lamp(xx+2.5*q,y0+4,z,i=4,d=dist); dress((xx+4.4*q,y0+1.8,z),(bz-1.5,3.6,.3),90,8,WOOD,p=(3.4,),dist=dist,seed=k+j*5)
         for (cx,cz,l,yw) in (((x0+x1)/2,z0-1.,x1-x0,0),(x0-1.,(z0+z1)/2,z1-z0,90),(x1+1.,(z0+z1)/2,z1-z0,90)): dress((cx,y1+.55,cz),(l,1.1,.1),yw,3,(.1,.1,.1),t=3,p=(1.9,0),dist=dist)
-box_of_arches('prow',*PX,*PZ,PL,10.,4,hole=((2,2),(3,2),(2,3),(3,3)))
+box_of_arches('prow',*PX,*PZ,PL,10.,4,hole=((2,2),(3,2),(2,3),(3,3)),brace=[('x',a,a+2,l) for l in (2,4) for a in (0,4)]+[('z',a,a+2,l) for l in (2,4) for a in (0,4)])      # eight walls, two bays long. Two and two meet in the corners of the court, so they make four angles, which cannot twist
 # ---- the tongue: old worn stone over the drop, where the game starts. It narrows and steps down to its point. The west side and the point have no rail: that is where the fall and the tower's mouth are
 TREAD=[(82.9,81.0,-11.7,-6.2),(81.0,79.1,-11.3,-6.6),(79.1,77.2,-10.6,-7.0),(77.2,75.4,-9.75,-7.3),(75.4,73.6,-9.7,-7.6)]      # z south, z north, x west, x east; each 20 cm lower than the one before
 START=(-9.1,.9,75.6)                                    # the player's eye: two metres back from the point, 65 cm from the west edge
@@ -158,7 +177,7 @@ for i,(z1,z0,xa,xb) in enumerate(TREAD):
     if i<2: dress((xa+.16,y+.14,(z0+z1)/2),(.30,.28,z1-z0-.1),0,0,(.17,.16,.14),dist=1)
 for q,x in ((-1,-9.5),(1,-7.8)): DR.append((4,(x,-.93,73.84),(.09,.16,.09),0,0,(.085,.078,.066),0,(),1,None)); DR.append((2,(x,-1.02,73.84),(x,-.86,73.84),.10,0,(.085,.078,.066),0,(),1,None))      # two worn mooring stones at the point
 DR.append((2,(-9.5,-.84,73.84),(-7.8,-.85,73.84),.016,12,(.25,.17,.09),0,(),1,None))                                             # and one slack rope between them, at the shin
-add('beam','prow.tongue.corbel',(-8.95,-14.05,83.45),(4.4,2.6,1.6),0,on=['prow.9.2.0'],col=STONE,g='prow',dist=1)      # the seat of both struts, cast round the front column
+add('beam','prow.tongue.corbel',(-8.95,-14.05,83.45),(4.4,2.6,1.6),0,on=[next(q for q in ('prow.9.2.0','prow.9.core4') if q in IX)],col=STONE,g='prow',dist=1)      # the seat of both struts, cast round the front column
 for q in (-1,1): a,b_=(TREAD[0][2]+1.4 if q<0 else TREAD[0][3]-1.4,-13.,83.4),(-9.3 if q<0 else -8.,-2.0,75.2); add('raker',f'prow.tongue.strut{q}',tuple((u+v)/2 for u,v in zip(a,b_)),(math.dist(a,b_),1.1,1.1),0,on=['prow.tongue.corbel'],col=STONE,g='prow',dist=1,ends3=(a,b_))
 # lived in: washing on a bamboo pole over the drop, a bowl and a kettle, a broom, moss, somebody eating with their feet over the edge
 pole=((-7.5,-.35,77.0),(-3.9,1.05,73.2)); DR.append((2,*pole,.035,12,(.34,.27,.12),0,(),1,None))
@@ -256,18 +275,20 @@ GATES=dict(north=(0,0,-240),south=(1,0,250),west=(-250,0,-14),east=(250,0,-14))
 for sg,k in ((-1,'W'),(1,'E')):                          # the west and east gates: road tunnels behind the 0 m street
     s=at_z(k,-14); d=back(k,s,2); a=B[k].at(s,d-1.2); yw=B[k].yaw(s); dress((a[0],5.5,a[1]),(15.,12.,3.),yw,0,STONE); dress((a[0],4.6,a[1]),(9.,8.4,3.2),yw,3,(.012,.012,.014)); [lamp(a[0]-sg*3,7,a[1]+q,(1.,.7,.4),7,2 if k=='W' else 3) for q in (-5,5)]; VOID.append((min(a[0],sg*250),max(a[0],sg*250),0,9,-19,-9,.7,.4,.2)); keep(f'{k} gate',min(a[0],a[0]-sg*18),max(a[0],a[0]-sg*18),0,12,a[1]-9,a[1]+9); GATES['west' if k=='W' else 'east']=(round(a[0]),0,round(a[1])); reserve(k,s,11.,0.,30.)
 # ==== 8. stairs and lifts up the walls: six strips, 13 m wide, that join every street from the bottom to the top ========
-SHIFT={'Wbowl4':-3.25,'Egorge5':3.25}      # where the hill stops short behind a stair, that stack stands this many metres further along the wall
+LAST={'Ebowl':5}                             # the east bowl stair ends at +145: the garden stair of the upper city carries on from there
+SHIFT={'Wbowl4':-3.25,'Egorge5':3.25,'Ebowl2':66.}      # where the hill stops short behind a stair, that stack stands this many metres further along the wall
 RISERS=[('W gorge','W',-186),('W bowl','W',-30),('W arm','W',186),('E gorge','E',-104),('E bowl','E',34),('E arm','E',176)]
 for nm,k,z in RISERS:
-    s0_=s=at_z(k,z); reserve(k,s,7.5,-250,250); nm=nm.replace(' ',''); los=[TOPS[k][j-1] if j else FLOOR for j in range(len(TOPS[k]))]
+    s0_=s=at_z(k,z); nm=nm.replace(' ',''); los=[TOPS[k][j-1] if j else FLOOR for j in range(len(TOPS[k]))]
     hangs=[bool(j) and float(ground(*B[k].at(s,front(k,s,lo+1)+1.)))<lo-3. for j,lo in enumerate(los)]      # the cliff is sheer here: there is no step in the hill, so this stack stands on the one below
     for j,t in enumerate(TOPS[k]):
         lo=los[j]
+        if j>=LAST.get(nm,99): break
         if max(abs(v) for v in B[k].at(s,edge(k,s,j)+2))>248: continue
         root=root if hangs[j] else f'rise.{nm}{j}'      # stacks that stand on one another are one building
         n=max(1,round((t-lo)/18)); lv_=[lo+(t-lo)*q/n for q in range(n+1)]
         s=s0_+SHIFT.get(f'{nm}{j}',0.)
-        if s!=s0_: reserve(k,s,7.5,lo,t+8)
+        reserve(k,s,7.5,lo if j else -250,t+8 if s!=s0_ or j+1<LAST.get(nm,99)<99 or j+1==LAST.get(nm) else 250 if j+1==len(TOPS[k]) else t+8)
         up=front(k,s,t+1)-front(k,s,lo+1) if j+1<len(los) and hangs[j+1] else 9.
         stack(f'rise.{nm}{j}',B[k],s-6.5,s+6.5,[lo+(t-lo)*q/n for q in range(n+1)],lambda q,k=k,lo=lo:front(k,q,lo+1),lambda q,y,k=k,lo=lo:inv(k,q,max(y,lo+.5)),bay=6.5,style=lambda i,j_:'B' if i==0 else 'L',shopw=0,crown=1.3,lining=.6,first_on=(lambda i,m=f'rise.{nm}{j-1}':f'{m}.{i}.top') if hangs[j] else 'rock',grp=root,posts=max(2.8,up-.1) if up<4.9 else None)
 # ==== 9. the cable car ================================================================================================
