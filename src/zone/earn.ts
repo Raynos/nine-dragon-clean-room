@@ -15,6 +15,14 @@ export class Earner {
   /** all he ever earned */
   get total(): number { return levelAt(this.person.level) + this.person.xp + this.person.extra; }
 
+  /** He is in a mission of that level. Whoever opened it without the ones before it is lent what is missing, and in an earlier mission it is his no
+   *  longer: what he earned himself stays. `played`: how many main missions he has truly played, for a save that does not say what was lent */
+  lends(level: number, played: number): void {
+    const s = this.person, lent = s.lent ?? { xp: Math.max(0, levelAt(s.level) - levelAt(Math.min(MAX_LEVEL, played + 2))), level: MAX_LEVEL };
+    const own = Math.max(0, this.total - lent.xp), all = level >= lent.level ? Math.max(this.total, levelAt(level)) : Math.max(own, levelAt(level));
+    s.lent = { xp: all - own, level: all > own ? level : 1 }; if (all === this.total) return;
+    let to = 1; while (to < MAX_LEVEL && levelAt(to + 1) <= all) to++; s.level = to; const over = all - levelAt(to); s.xp = to === MAX_LEVEL ? 0 : over; s.extra = to === MAX_LEVEL ? over : 0;
+  }
   take(p: Pay): Earned {
     const s = this.person, was = s.level;
     s.coins += p.coins; s.xp += p.xp;

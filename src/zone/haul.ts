@@ -10,13 +10,14 @@ import { Rng } from '../core/rng';
 import type { Foe } from '../foes/foe';
 import { better, drop, salvage, slotOf, stow, wear, wornOf, type Gear, type Item, type Slot } from '../game/items';
 import { foePay, MAX_LEVEL, toNext } from './pay';
+import beatPart from './parts/beat';
 import type { Quest } from './quest';
 import type { Visit } from './visit';
 
 /** what lies on the floor until he comes by */
 export interface Fallen { readonly id: number; readonly item: Item; /** where it lies */ readonly at: Vec; /** where it fell from */ readonly from: Vec; /** s since it fell */ t: number }
 export type HaulEvent =
-  | { type: 'paid'; xp: number; coins: number; foe: string; at: Vec }
+  | { type: 'paid'; xp: number; coins: number; foe: string; /** null: from nobody who stood somewhere */ at: Vec | null }
   /** the mission is over, and pays */
   | { type: 'end'; xp: number; coins: number }
   | { type: 'fell'; what: Fallen }
@@ -40,8 +41,8 @@ export class Haul {
   private readonly ears: ((e: HaulEvent) => void)[] = []; private readonly known = new WeakSet<Fight>(); private readonly paid = new WeakSet<Foe>(); private readonly rng: Rng;
   private fight: Fight | null = null; private shown: number; private quiet = 0; private ids = 0; private beaten = 0;
   constructor(private readonly visit: Visit, private readonly quest: Quest, private readonly soon: () => void = () => {}) {
-    const { person } = visit.earner; // (he was let into this mission without the ones before it: their levels count as well)
-    if (person.level < quest.level) { person.level = quest.level; person.xp = 0; }
+    const { person } = visit.earner, at = visit.file.mine.get(beatPart).at; // (a mission that was only counted, for he went straight to a later one, still has its beat in the save: src/one/run.ts)
+    visit.earner.lends(quest.level, visit.quests.book.quests.filter((q) => q.kind === 'main' && visit.quests.done(q.id) && !(q.id in at)).length);
     this.shown = person.level; this.rng = new Rng(`${quest.id}/${person.played}/${visit.gear.next}`);
     this.had = visit.earner.total; this.purse = person.coins;
     visit.quests.onEvent((e) => { if (e.type !== 'over' || e.how !== 'done' || e.quest.id !== quest.id) return; const xp = visit.earner.total - this.had, coins = person.coins - this.purse; this.counts(); if (xp > 0 || coins > 0) this.tell({ type: 'end', xp, coins }); });
@@ -52,6 +53,8 @@ export class Haul {
   on(f: (e: HaulEvent) => void): this { this.ears.push(f); return this; }
   private tell(e: HaulEvent): void { for (const f of this.ears) f(e); }
 
+  /** He is out in the street, and in no mission: he fights at the level he has, and every foe pays what a foe of the street pays */
+  free = false;
   // ---------------------------------------------------------------- what there is to show
   /** the level that has been celebrated: the real one may be one ahead until the fight is over */
   get level(): number { return this.shown; }
@@ -60,7 +63,7 @@ export class Haul {
   get xp(): { now: number; next: number } { const { person } = this.visit.earner; return this.shown < person.level ? { now: toNext(this.shown), next: toNext(this.shown) } : { now: person.xp, next: person.level === MAX_LEVEL ? 0 : toNext(person.level) }; }
   get coins(): number { return this.visit.earner.person.coins; }
   /** what he fights at in this mission */
-  get fights(): number { return Math.max(this.quest.level, Math.min(this.quest.level + 1, this.shown)); }
+  get fights(): number { return this.free ? Math.max(this.quest.level, this.shown) : Math.max(this.quest.level, Math.min(this.quest.level + 1, this.shown)); }
 
   // ---------------------------------------------------------------- what he does with it
   /** out of the bag and on. False: it is not in there */
@@ -78,17 +81,19 @@ export class Haul {
     fight.on((e) => { if (e.type === 'kill' && fight === this.fight && (e.credited || e.cause === 'fall')) this.pays(e.foe); if (e.type === 'boss_yield') this.pays(e.foe); });
   }
   private dress(): void {
-    const { fight, fights } = this; if (!fight) return; const { fighter } = fight, worn = wornOf(this.visit.gear, fights); fighter.worn = worn;
+    const { fight, fights } = this; if (!fight) return; const { fighter } = fight, worn = wornOf(this.visit.gear, fights); fighter.worn = worn; fighter.learnt = this.shown;
     if (fighter.level !== fights || fighter.extra !== worn.health) fighter.grow(fights, expectedTier(fights), worn.health);
   }
   /** Each man pays once. One who is out for good without having died, on the end of his line, is beaten as well */
   private pays(f: Foe): void {
-    if (this.paid.has(f) || !this.fight || (f.kind.family as string) === 'zhen') return; this.paid.add(f); this.beaten++; const { earner, gear } = this.visit, at = { ...f.pos }, purse = earner.missionFoe(this.quest, f.rank), p = purse.xp ? purse : earner.take(this.little(f)); this.counts();
+    if (this.paid.has(f) || !this.fight || (f.kind.family as string) === 'zhen') return; this.paid.add(f); this.beaten++; const { earner, gear } = this.visit, at = { ...f.pos }, purse = this.free ? earner.foe(f.rank, f.level) : earner.missionFoe(this.quest, f.rank), p = purse.xp ? purse : earner.take(this.little(f)); this.counts();
     if (p.xp || p.coins) this.tell({ type: 'paid', xp: p.xp, coins: p.coins, foe: f.kind.name, at });
     const got = drop(this.rng, gear, { level: Math.max(this.quest.level, f.level), rank: f.rank }, this.shown, false, NOT_YET, gear.next === 1 && this.beaten >= RULES.first); gear.parts += got.parts;
     if (got.item) { const what: Fallen = { id: ++this.ids, item: got.item, from: { x: at.x, y: at.y + 1, z: at.z }, at: this.lies(at), t: 0 }; this.fallen.push(what); this.tell({ type: 'fell', what }); }
     this.soon();
   }
+  /** for something else than a foe: a contract */
+  gives(p: { xp: number; coins: number }, from: string): void { this.counts(); this.tell({ type: 'paid', xp: p.xp, coins: p.coins, foe: from, at: null }); this.soon(); }
   /** the mission's purse is empty, for he had to begin a fight again: each still gives a little */
   private little(f: Foe): { xp: number; coins: number } { const p = foePay(f.rank, Math.max(this.quest.level, f.level), this.shown); return { xp: Math.ceil(p.xp / 4), coins: 1 }; }
   /** On the floor under the man, or as near to him as there is floor for `edge` metres round it: one never has to step to an edge for it. On a roof too

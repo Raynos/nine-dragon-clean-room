@@ -50,11 +50,15 @@ export class Fighter {
   private readonly arts = new Techniques();
   readonly cooldowns = this.arts.left;
   get skills() {
-    return COOLDOWNS.filter((id) => this.level >= SKILLS[id].level).map((id) => ({ ...SKILLS[id], left: this.cooldowns[id] }));
+    return COOLDOWNS.filter((id) => this.skilled >= SKILLS[id].level).map((id) => ({ ...SKILLS[id], left: this.cooldowns[id] }));
   }
-  get ultimate() { return this.level < SKILLS.ultimate.level ? null : { ...SKILLS.ultimate, charge: this.arts.charge }; }
+  /** The level he has truly reached, where he fights at a lower one (an earlier mission, src/zone/haul.ts): what he has learnt stays his. 0: his level here is his own */
+  learnt = 0;
+  /** what his skills go by */
+  get skilled(): number { return Math.max(this.level, this.learnt); }
+  get ultimate() { return this.skilled < SKILLS.ultimate.level ? null : { ...SKILLS.ultimate, charge: this.arts.charge }; }
   useSkill(id: SkillId): boolean {
-    if (!this.alive || this.fight.boss.holds || this.paired || !this.arts.ready(id, this.level)) return false;
+    if (!this.alive || this.fight.boss.holds || this.paired || !this.arts.ready(id, this.skilled)) return false;
     this.arts.queue(id, RULES.buffer);
     return true;
   }
@@ -265,7 +269,7 @@ export class Fighter {
   private startSkill(stick: number | null): boolean {
     const id = this.arts.queued, h = this.hero;
     if (!id || !h.grounded || h.st !== 'move' || this.parrying > 0 || this.paired || this.fight.boss.holds) return false;
-    if ((this.act && this.act.t < this.act.move.next) || !this.arts.ready(id, this.level)) return false;
+    if ((this.act && this.act.t < this.act.move.next) || !this.arts.ready(id, this.skilled)) return false;
     const { move } = SKILLS[id], p = h.pos;
     let chosen: Foe | null = null;
     if (id === 'reversal') {
@@ -437,7 +441,7 @@ export class Fighter {
     this.fight.freeze(RULES.finishStop, f);
     this.fight.emit({ type: 'hit', hit: { foe: f, weapon: w, move: FINISHER.id, amount: r.amount, crit: true, behind: false, blocked: false, killed: r.killed, heavy: true, dx, dz, at: f.chest, stop: RULES.finishStop } });
     this.fight.emit({ type: 'finish', foe: f, killed: r.killed });
-    this.arts.credit('finish', this.level, 0.21);
+    this.arts.credit('finish', this.skilled, 0.21);
     this.quiet = 0;
   }
   /** a blow on the raised blade */
@@ -449,7 +453,7 @@ export class Fighter {
     h.stamina = Math.min(M.staminaMax, h.stamina + RULES.parryStamina);
     this.fight.freeze(near ? RULES.parryStop : 2, near ? foe : undefined);
     this.fight.emit({ type: 'parry', tell, at, near, precise: this.fight.time - this.guardedAt <= 0.1 });
-    this.arts.credit('parry', this.level, 0.2);
+    this.arts.credit('parry', this.skilled, 0.2);
     if (tell.attack.strike === 'shot') this.fight.shots.fire({ by: 'hero', p: at, d, speed: 60, far: 40, r: 0.12, charged: false, onFoe: (f, to) => this.land(f, { weapon: 'crossbow', move: 'sent back', base: WEAPONS.jian.base, mul: 1.2, poise: 2, knock: 3, heavy: false, stop: 3, dx: x / l, dz: z / l, at: to }) });
     foe.turnedAside(near);
   }
@@ -570,7 +574,7 @@ export class Fighter {
     if (worn.breath && !r.blocked) this.hero.stamina = Math.min(M.staminaMax, this.hero.stamina + worn.breath);
     if (b.stop && !r.blocked && b.move !== SKILLS.ultimate.move.id && b.move !== 'wall impact' && b.move !== 'sent back') {
       const style = ranged ? 'shot' : b.heavy ? b.move : 'cut';
-      this.arts.credit(style, this.level);
+      this.arts.credit(style, this.skilled);
     }
     if (hit.stop) fight.freeze(hit.stop, f); else if (!ranged) fight.joins(f);
     fight.emit({ type: 'hit', hit });
@@ -786,7 +790,7 @@ export class Fighter {
     if (this.fight.moves?.meets(tell, mul, d, heavy)) return false;
     if (this.safe) {
       const slip = this.hero.dodging >= 0 && this.hero.dodging < RULES.slipWindow;
-      if (slip) { this.edge = RULES.slipTime; this.arts.credit('dodge', this.level, 0.18); this.hero.stamina = Math.min(M.staminaMax, this.hero.stamina + RULES.slipStamina); }
+      if (slip) { this.edge = RULES.slipTime; this.arts.credit('dodge', this.skilled, 0.18); this.hero.stamina = Math.min(M.staminaMax, this.hero.stamina + RULES.slipStamina); }
       this.fight.emit({ type: 'evade', tell, slip });
       return false;
     }

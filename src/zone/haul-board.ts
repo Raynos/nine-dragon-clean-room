@@ -17,7 +17,7 @@ function bagOf(haul: Haul, mmo: Mmo): void {
 export function board(haul: Haul, mmo: Mmo): () => void {
   haul.on((e) => {
     switch (e.type) {
-      case 'paid': if (e.xp) mmo.note({ type: 'xp', amount: e.xp, from: e.foe, at: e.at }); if (e.coins) mmo.note({ type: 'coins', amount: e.coins, from: e.foe }); break;
+      case 'paid': if (e.xp) mmo.note({ type: 'xp', amount: e.xp, from: e.foe, ...(e.at ? { at: e.at } : {}) }); if (e.coins) mmo.note({ type: 'coins', amount: e.coins, from: e.foe }); break;
       case 'end': if (e.xp) mmo.note({ type: 'xp', amount: e.xp, from: 'Mission' }); if (e.coins) mmo.note({ type: 'coins', amount: e.coins, from: 'Mission' }); break;
       case 'took': mmo.note({ type: 'loot', ...thing(e.item) }); if (e.how === 'worn') mmo.note({ type: 'say', text: `${WORN[slotOf(e.item)]} now: ${titleOf(e.item)}` }); else if (e.how === 'parts') mmo.note({ type: 'say', text: 'Bag full. Taken apart' }); break;
       case 'level': mmo.note({ type: 'level', level: e.level, gives: e.learns }); break;
@@ -26,7 +26,7 @@ export function board(haul: Haul, mmo: Mmo): () => void {
   mmo.wear = (id) => haul.wear(id); mmo.salvage = (id) => haul.salvage(id); let was = '';
   return () => {
     const { gear } = haul, is = `${haul.level} ${gear.parts} ${SLOTS.map((s) => gear.worn[s]?.id).join()} ${gear.bag.map((i) => i.id).join()}`; if (is !== was) { was = is; bagOf(haul, mmo); }
-    const { now, next } = haul.xp; mmo.level = haul.level; mmo.xp = now; mmo.next = next; mmo.coins = haul.coins;
+    const { now, next } = haul.xp; mmo.level = haul.level; mmo.fights = haul.fights < haul.level ? haul.fights : null; mmo.xp = now; mmo.next = next; mmo.coins = haul.coins;
     const lies = haul.fallen; if (lies.length || mmo.marks.some((m) => m.kind === 'loot')) mmo.marks = [...mmo.marks.filter((m) => m.kind !== 'loot'), ...lies.map((x) => ({ id: `loot ${x.id}`, kind: 'loot' as const, at: x.at, name: titleOf(x.item) }))];
   };
 }

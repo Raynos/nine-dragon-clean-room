@@ -57,8 +57,17 @@ describe('what a mission brings him', () => {
     run(0.1); const n = haul.fallen.length; expect(n).toBeGreaterThan(2); haul.leaves(); expect(haul.fallen).toEqual([]);
     const all = [...Object.values(visit.gear.worn), ...visit.gear.bag]; expect(all.length).toBe(n); expect(all.some((i) => i!.base === 'tram-bow' || i!.base === 'visor-bow')).toBe(false);
   });
+  it('begins the first mission at level 1, lends the levels of a later one opened directly, and takes them back', async () => {
+    const s = shelf(), at = (id: string, more = 0) => { const v = new Visit(new City(s), s), h = new Haul(v, v.quests.book.get(id)!), was = [h.level, h.xp.now]; v.earner.take({ xp: more, coins: 0 }); v.keep(); return was; };
+    expect(at('m1')).toEqual([1, 0]); expect(at('m6', 100)).toEqual([6, 0]); expect(at('m6'), 'the same one again').toEqual([6, 100]); expect(at('m3'), 'an earlier one').toEqual([3, 0]);
+    expect(at('m1', 700), 'what he earned is his').toEqual([1, 100]); expect(at('m2')).toEqual([2, 200]); expect(at('m4', 50)).toEqual([4, 0]); expect(at('m5')[0]).toBe(5); expect(at('m1')).toEqual([2, 250]);
+  });
+  it('takes the levels back from a save that does not say they were lent, and leaves him those he played for', async () => {
+    const s = shelf(), v = new Visit(new City(s), s), p = v.earner.person; Object.assign(p, { level: 6, xp: 0, lent: null }); v.keep(); expect(new Haul(new Visit(new City(s), s), v.quests.book.get('m1')!).level).toBeLessThanOrEqual(2);
+    Object.assign(p, { level: 2, xp: 30, lent: null }); expect([new Haul(v, v.quests.book.get('m2')!).level, p.xp]).toEqual([2, 30]);
+  });
   it('holds him to the mission\'s own level in the fight, or one over it', async () => {
     const { visit, haul, r } = await open('m3'); expect(r.fighter.level).toBe(3); expect(visit.earner.person.level).toBe(3);
-    const s = shelf(), high = new Visit(new City(s), s); high.earner.person.level = 9; const h = new Haul(high, high.quests.book.get('m1')!); expect([h.level, h.fights]).toEqual([9, 2]); expect(haul.fights).toBe(3);
+    const s = shelf(), high = new Visit(new City(s), s); high.earner.person.level = 9; const h = new Haul(high, high.quests.book.get('m1')!); expect([h.level, h.fights]).toEqual([9, 2]); const q = await ring({ level: 1 }); h.joins(q.fight); expect([q.fighter.level, q.fighter.skilled, q.fighter.ultimate !== null]).toEqual([2, 9, true]); expect(haul.fights).toBe(3);
   });
 });
