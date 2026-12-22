@@ -72,6 +72,10 @@ export async function film(place: string, aspect: number, fps: number, seeds: re
   return out;
 }
 
+/** A scene's length is held to its pictures and never to the clock on the wall, which a busy machine stretches: this long a fight (s of play), one with another. */
+const LONG = 30;
+export const overrun = (frames: number, fights: number, fps: number): string | null => (frames <= fights * LONG * fps ? null : `${frames} pictures of ${fights} fights: ${(frames / fights / fps).toFixed(0)} s each, over ${LONG}`);
+
 /** every scene on one screen, the plain camera against the framed one */
 export async function compare(screen: number): Promise<void> {
   const [name, aspect, fps] = SCREENS[screen], rows: string[] = [], pc = (a: number, b: number) => `${((100 * a) / b).toFixed(0)}%`.padStart(4);
@@ -81,6 +85,7 @@ export async function compare(screen: number): Promise<void> {
     const seeds = Array.from({ length: place === 'open' ? 24 : 6 }, (_, i) => i + 1);
     const was = await film(place, aspect, fps, seeds, false), now = await film(place, aspect, fps, seeds, true);
     rows.push(`${name.padEnd(9)} ${place.padEnd(6)} near ${pc(was.nearMostly, was.near)} -> ${pc(now.nearMostly, now.near)}   all ${pc(was.mostly, was.frames)} -> ${pc(now.mostly, now.frames)}   hero too big or not drawn ${pc(was.big + was.ghost, was.frames)} -> ${pc(now.big + now.ghost, now.frames)}   in a solid ${now.solid} of ${now.all}`);
+    for (const x of [was, now]) expect(overrun(x.all, seeds.length, fps), place).toBeNull();
     expect((now.big + now.ghost) / now.frames, `${place}: the hero fills the picture`).toBeLessThan(0.09); // (a blow steps in to its foe: in a lane his back is at the wall a little more often)
     sum.near[0] += was.near; sum.near[1] += now.near; sum.nearMostly[0] += was.nearMostly; sum.nearMostly[1] += now.nearMostly; sum.all += now.all; sum.solid += now.solid;
     expect(now.nearMostly / now.near, place).toBeGreaterThan(Math.max(0.5, was.nearMostly / was.near)); // (a lane, while the thumb itself swings round in it, is the worst)
