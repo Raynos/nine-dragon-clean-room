@@ -28,6 +28,7 @@ import { FoeBody, HeroBody } from '../../src/yard/bodies';
 import { Contact } from '../../src/yard/contact';
 import { SteelBlur } from '../../src/yard/effects';
 import type { Hero } from '../../src/hero/hero';
+import { offTheEdge } from './edge';
 import { mayFall } from './rules';
 import type { Screen, Scenery } from './stage';
 import type { Drift, Extra, Game, Lens, Mark, PlaceParts, Playing, PlayedGame, Told } from './types';
@@ -49,8 +50,8 @@ export class OneGame implements PlayedGame {
   private readonly blur = new SteelBlur(); private readonly contact: Contact; private readonly looked = { x: 0, y: 0 }; private hooks = new CarHooks();
 
   private constructor(readonly id: string, readonly screen: Screen, readonly view: Scenery, readonly parts: PlaceParts, phys: Physics, readonly drift: Drift, readonly input: Input, readonly told: Told, start: Mark) {
-    this.phys = phys; this.marks = parts.marks; const { ground } = parts, spawn = { ...start.at };
-    this.place = new Place(phys, { solids: ground.solids, anchors: ground.anchors ?? [], updrafts: ground.updrafts ?? [], labels: [], spawn });
+    this.phys = phys; this.marks = parts.marks; this.lowest = Math.min(...Object.values(parts.marks).map((m) => m.at.y)); const { ground } = parts, spawn = { ...start.at };
+    this.place = new Place(phys, { solids: ground.solids, veils: parts.lens ?? [], anchors: ground.anchors ?? [], updrafts: ground.updrafts ?? [], labels: [], spawn });
     this.rides = new Rides(phys, ground.rides ?? []); const own = this.rides.get('roof') ?? null;
     this.hero = new Carrier(this.place, spawn, start.facing, ground.catches); this.hero.umbrella = false; this.cam = new SpringCamera(phys);
     this.deck = own ? new Deck(own, 0, CABLE_CAR.roof) : null; this.ways = own ? null : new Ways(phys); this.ways?.look(parts.box);
@@ -58,6 +59,7 @@ export class OneGame implements PlayedGame {
     this.way = new WayBack(this.hero, this.rides.rides);
     let all: DeckFight | null = null;
     this.fight = new Fight({ place: this.place, hero: this.hero, level: told.level, seed: `one ${id}`, nav: (this.deck ?? this.ways) as Nav, aboard: () => !!all?.aboard || !!this.aboard?.(), moved: () => { this.moves?.(); this.cam.ease(this.rides.tick(this.hero)); all?.moved(); this.hooks.moved(); this.way.tick(); } });
+    this.way.fight = this.fight;
     if (this.deck) all = new DeckFight(this.fight, this.deck);
     this.hooks.give(this.hero); // (the fight has its own to give, and sets them first)
     const { fight } = this; this.hero.vital = { get hp() { return fight.fighter.hp; }, set hp(v: number) { fight.fighter.hp = v; }, get max() { return fight.fighter.maxHp; } } as Carrier['vital']; fight.fighter.drawn = 'melee';
@@ -103,15 +105,15 @@ export class OneGame implements PlayedGame {
   wears(foe: Foe, body: Parameters<Game['wears']>[1]): void { this.worn.set(foe, body); }
 
   /** So far under the roof he is gone (m): nobody watches him fall for eight seconds. And a fight on the roof does not find him on the platform behind
-   *  the car or in its cabin: after three seconds there he stands on the roof again, as far from the men as it goes */
+   *  the car or in its cabin: after seven seconds there he stands on the roof again, as far from the men as it goes */
   private falls(): void {
-    const { deck, hero, fight } = this; if (!deck || hero.dead) return; const y = deck.point(0, 0).y;
+    const { deck, hero, fight } = this; if (hero.dead) return; if (!deck) { if (offTheEdge(hero, this.lowest)) hero.die(hero.drop); return; } const y = deck.point(0, 0).y;
     if (!hero.grounded) { if (!hero.hook && hero.pos.y < y - UNDER) hero.die(hero.drop); return; }
-    this.low = fight.fighting && hero.pos.y < y - 1 ? this.low + M.tick : 0; if (this.low < 3) return; this.low = 0;
+    this.low = fight.fighting && hero.pos.y < y - 1 ? this.low + M.tick : 0; if (this.low < 7) return; this.low = 0;
     const men = fight.foes.filter((f) => f.alive), far = (z: number): number => { const p = deck.point(0, z); return Math.min(...men.map((f) => Math.hypot(f.pos.x - p.x, f.pos.z - p.z))); };
     const z = [-4.5, -2.5, 0, 2.5, 4.5].sort((a, b) => far(b) - far(a))[0], at = deck.point(0, z); at.y += 0.04; this.put({ at, facing: hero.facing });
   }
-  private low = 0;
+  private low = 0; /** the height of the lowest spot of the place */ private readonly lowest: number;
   /** the last picture was a film's, and not his own lens's. (A beat may have a lens and use it only at its end) */ filmed = false;
   /** one tick; `p`: what is played now */
   tick(p: Playing | null, still: boolean): void {
