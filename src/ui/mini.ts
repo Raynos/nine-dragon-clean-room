@@ -15,10 +15,12 @@ const DOT = { foe: '#ff5a42', elite: '#ffc65c', ask: '#ffd98a', shop: '#5ef2d6',
 const OFTEN = 100;
 /** this much is drawn past what is seen, and after so many metres it is drawn again */
 const SPARE = 10, MOVED = 4, LIFTED = 1.55;
-/** floors this far from the hero's own height are another level (m) */
-const LEVEL = 4.5;
+/** Floors this far from the hero's own height are another level (m): streets can be 3 m apart, and steps up to a shop are not a street */
+const LEVEL = 1.8;
 /** a stair belongs to the level it leaves from for this much of its height (m) */
 const STAIR = 13;
+/** is a floor so far over or under his feet drawn as the one he is on? */
+export const isHere = (off: number, step: boolean): boolean => Math.abs(off) < (step ? STAIR : LEVEL);
 
 export class MiniMap {
   readonly root = document.createElement('button');
@@ -32,7 +34,7 @@ export class MiniMap {
   private readonly arrow: HTMLElement;
   private readonly goal: HTMLElement;
   private readonly lift: HTMLElement;
-  private tops: { y: number; reach: number; box: readonly number[]; path: Path2D }[] | null = null;
+  private tops: { y: number; step: boolean; box: readonly number[]; path: Path2D }[] | null = null;
   private drawn: { x: number; y: number; z: number; to: P3 | null; size: number; way: boolean } | null = null;
   private walk: P3[] = [];
   private to: P3 | null = null;
@@ -143,7 +145,7 @@ export class MiniMap {
     this.tops ??= atlas.pieces.map((p) => {
       const path = new Path2D();
       for (const r of p.rings) { for (let i = 0; i < r.length; i += 2) if (i) path.lineTo(r[i], r[i + 1]); else path.moveTo(r[i], r[i + 1]); path.closePath(); }
-      return { y: p.y, reach: p.step ? STAIR : LEVEL, box: p.box, path };
+      return { y: p.y, step: p.step, box: p.box, path };
     });
     if (this.canvas.width !== side * d) { this.canvas.width = this.canvas.height = side * d; this.canvas.style.width = this.canvas.style.height = `${side}px`; }
     this.drawn = { x, y, z, to: this.to, size, way: this.walk.length > 1 }; this.dotted = 0;
@@ -156,7 +158,7 @@ export class MiniMap {
     for(let i=Math.ceil((z-half)/8)*8;i<z+half;i+=8) {g.moveTo(x-half,i);g.lineTo(x+half,i);}g.stroke();
     // what is under the hero's level is dim, what is over it only an outline
     for(const solid of [false,true]) for (const p of this.tops) if (p.box[2] > x - half && p.box[0] < x + half && p.box[3] > z - half && p.box[1] < z + half) {
-      const off = p.y - y, on = Math.abs(off) < p.reach;
+      const off = p.y - y, on = isHere(off, p.step);
       if (on!==solid || Math.abs(off)>17) continue;
       g.globalAlpha = on ? 1 : off < 0 ? 0.66 : 0.065; g.fillStyle = on ? FLOOR : off < 0 ? LOW : OVER; g.fill(p.path, 'evenodd');
       g.globalAlpha = on ? 0.9 : 0.13; g.strokeStyle = on ? RIM : OVER; g.lineWidth = (on ? 1 : 0.8) / k; g.stroke(p.path);

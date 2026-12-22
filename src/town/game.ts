@@ -5,6 +5,7 @@ import { onStall, STALLS } from '../places/stack/counters';
 import { line } from '../audio/voices/lines';
 import type { Teller } from '../audio/voices/teller';
 import type { Vec } from '../core/hook';
+import { InSight } from '../core/levels';
 import type { FacePose } from '../hero/anim/face';
 import { bookFace } from './shan';
 import type { Words } from '../quests/words';
@@ -20,7 +21,7 @@ export interface Story {
   save?: LocalEvents;
   chapter?: { shoes?: { readonly cleared?: boolean; readonly people: readonly Passer[] }; station?: { readonly passenger: { at: Vec; caught: boolean } | null }; blackout?: { readonly people: readonly Passer[] }; escape?: { readonly people: readonly Passer[] }; contracts?: { readonly escort: Passer | null }; staged: ReadonlyMap<string, import('../scene/score').ActorPose & { talk: number }> } | null;
   riding?: unknown;
-  fight: { foes: readonly { alive: boolean; awake: boolean; pos: Vec }[] };
+  fight: { foes: readonly { alive: boolean; awake: boolean; pos: Vec }[]; phys?: Parameters<InSight['ask']>[3] };
   /** people of something that happens on the way (game/moments.ts) */
   moments?: { people: readonly Passer[]; /** ground of theirs that the street keeps out of */ rings?: readonly Ball[] };
   folk: { bodies: readonly { person: { id: string }; pos: Vec; facing: number; walking: boolean }[] };
@@ -85,6 +86,7 @@ const DOWN = 9, UP = 14, down = new Set<string>();
 /** what the hands do while they talk, one after the other, about every so many seconds */
 /** something overhead is stared at from this far off (m, on the ground) */
 const STARES = 160;
+const starers = new InSight();
 const HANDS: readonly HeroActionName[] = ['nod', 'shrug', 'tilt', 'beckon', 'shift', 'lean'], HAND = 1.9;
 
 /** the street's side of a tick: `town.tick(street(game, hero))`, after the game's own */
@@ -115,6 +117,7 @@ export function street(g: Story, hero: Walker, scene: Ball | null = null): TownN
 export function cast(g: Story, hero: Pick<Walker, 'pos'>, teller: Pick<Teller, 'now' | 'mouth'>, late = 0, sight: Vec | null = null): Figure[] {
   const { now } = teller, says = now && line(now.id).who, h = hero.pos, out: Figure[] = [], box = g.box, said = box?.now?.who ?? null;
   const escort = g.chapter?.contracts?.escort;
+  if (!sight) starers.clear();
   // The pursuit uses Ma's existing body. Replace her old standing mark
   // while she is in the escape, so one skeleton is never drawn twice.
   const escaping = g.chapter?.escape?.people ?? [];
@@ -179,7 +182,7 @@ export function cast(g: Story, hero: Pick<Walker, 'pos'>, teller: Pick<Teller, '
       const expression = bookFace(box.now.id, box.age ?? 0, !!box.choices);
       if (expression) f.face = { ...f.face, ...expression };
     }
-    if (sight && !plain && !walking && f.job !== 'duck' && Math.hypot(sight.x - pos.x, sight.z - pos.z) < STARES) Object.assign(f, { look: sight, stare: 1, facing: Math.atan2(sight.x - pos.x, sight.z - pos.z) });
+    if (sight && !plain && !walking && f.job !== 'duck' && Math.hypot(sight.x - pos.x, sight.z - pos.z) < STARES && starers.ask(id, { x: pos.x, y: pos.y + 1.6, z: pos.z }, sight, g.fight.phys)) Object.assign(f, { look: sight, stare: 1, facing: Math.atan2(sight.x - pos.x, sight.z - pos.z) });
     out.push(f);
   }
   return out;

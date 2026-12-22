@@ -5,6 +5,9 @@ import type { Footprints } from './footprints';
 import type { PlaceInput, PlacePart } from './place';
 
 export const PAVING_MIRROR = 3;
+/** How far over his middle a floor may be and still be the one he is
+ * stepping up to, and how far under it the one he stands on (m). */
+const UP = .6, STOREY = 3;
 type Position = { x: number; y: number; z: number };
 interface Deck { y: number; panels: PlacePart[]; start: number; count: number; sphere: THREE.Sphere }
 
@@ -61,7 +64,11 @@ export class Paving {
       // An approaching lane can win within twelve metres. The incumbent has
       // two metres of grace on the return across a landing.
       let nearest = this.decks[0], best = Infinity;
+      // Another street close overhead shows him its underside. While he has
+      // a floor under him it is not his, however near his hat it is.
+      const stands = this.decks.some(o => p.y - o.y > -UP && p.y - o.y < STOREY && distance(o, { ...p, y: o.y }) === 0);
       for (const deck of this.decks) {
+        if (stands && deck.y - p.y > UP) continue;
         const d = distance(deck, p) - (deck === this.active ? 2 : 0);
         if (d <= 12 && d < best) { nearest = deck; best = d; }
       }

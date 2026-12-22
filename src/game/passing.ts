@@ -2,6 +2,7 @@
 // second. Those who live under it do not look at every one of them, and it does this to a fight once.
 import type { Ride, Rides } from '../core/rides';
 import type { Vec } from '../core/hook';
+import { nearestOf } from '../core/levels';
 import { M } from '../metrics';
 import type { Game } from './game';
 import { handCity } from './where';
@@ -33,8 +34,8 @@ export class Passing {
   /** what the hero looks up at */
   get look(): Vec | null { return this.left > 0 ? this.at : null; }
 
-  /** the car nearest to somebody, and how far off it is */
-  private car(r: Ride, h: Vec): { p: Vec; d: number } { return r.cars.map(({ pose: p }) => ({ p, d: Math.hypot(p.x - h.x, p.z - h.z) })).reduce((a, b) => (b.d < a.d ? b : a)); }
+  /** the car nearest to somebody, and how far off it is on the map: a line that crosses itself has cars on two levels */
+  private car(r: Ride, h: Vec): { p: Vec; d: number } { const all = r.cars.map((c) => c.pose), p = all[Math.max(0, nearestOf(h, all))]; return { p, d: Math.hypot(p.x - h.x, p.z - h.z) }; }
 
   tick(): void {
     const { g } = this, h = g.fight.hero.pos, r = this.rides.rides.find((x) => x.spec.kind === 'rail' && x.spec.skin === 'train');
@@ -63,7 +64,7 @@ export class Passing {
     if (this.stood === null || !t || g.riding || g.fight.fighting || !(FIRST.steps as readonly string[]).includes(t.step.text)) return;
     const name = handCity()?.places.find((p) => p.id === FIRST.stop)?.name, i = r.spec.stops.findIndex((s) => s.id === name);
     if (i < 0) { this.stood = null; return; }
-    const at = r.spec.stops[i].at, off = Math.hypot(at.x - h.x, at.z - h.z);
+    const at = r.spec.stops[i].at, off = Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z);
     if (off > FIRST.near + 60) return;
     const on = g.street === FIRST.street;
     if (r.at !== i) {
@@ -81,9 +82,9 @@ export class Passing {
     this.tried = 0.5;
     // (beside the line, or it would be heard by nobody)
     let at = Infinity;
-    for (let s = 0; s < r.track.length; s += 6) { const p = r.track.at(s); if (p.y > h.y + ABOVE[0]) at = Math.min(at, Math.hypot(p.x - h.x, p.z - h.z)); }
+    for (let s = 0; s < r.track.length; s += 6) { const p = r.track.at(s); if (p.y > h.y + ABOVE[0] && p.y < h.y + ABOVE[1]) at = Math.min(at, Math.hypot(p.x - h.x, p.z - h.z)); }
     if (at > BESIDE || this.car(r, h).d < 100) return;
-    const stops = r.spec.stops.map(({ at: p }, i) => ({ i, d: Math.hypot(p.x - h.x, p.z - h.z) })).sort((a, b) => a.d - b.d);
-    for (let before = 130; before < 320; before += 30) if (r.bring(stops[0].i, before, h, 90)) return;
+    const stop = nearestOf(h, r.spec.stops.map((s) => s.at));
+    for (let before = 130; before < 320; before += 30) if (r.bring(stop, before, h, 90)) return;
   }
 }

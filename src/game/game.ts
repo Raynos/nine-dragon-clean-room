@@ -19,6 +19,7 @@ import type { Place } from '../core/place';
 import { Rescue } from '../core/rescue';
 import { fromCar, type Ride, type Rides } from '../core/rides';
 import { G_WORLD } from '../core/physics';
+import { nearestOf } from '../core/levels';
 import { isOpenGround } from '../core/safe-ground';
 import { cellOf } from '../core/space';
 import { CityNav } from '../foes/city-nav';
@@ -401,14 +402,8 @@ export class Game {
   private canUseStop(r: Ride, i: number): boolean { return !this.connections || r.spec.id !== LINE_ID || r.isOpen(i); }
   private canLandAt(r: Ride, i: number): boolean { return this.canUseStop(r, i) || r.spec.stops[i].id === DISTRICTS.square.name; }
   private nearestStop(r: Ride): number | null {
-    const h = this.hero.pos;
-    let best: number | null = null, far = Infinity;
-    for (const [i, { at }] of r.spec.stops.entries()) {
-      if (!this.canLandAt(r, i)) continue;
-      const d = Math.hypot(at.x - h.x, at.z - h.z);
-      if (d < far) { best = i; far = d; }
-    }
-    return best;
+    const i = nearestOf(this.hero.pos, r.spec.stops.map((s) => s.at), (n) => this.canLandAt(r, n));
+    return i < 0 ? null : i;
   }
   /** the story has the floor: a box, a cutscene, a counter, or a line by the way. The street keeps quiet */
   get speaking(): boolean { return !!this.box || !!this.saying || this.framed || !!this.shop; }

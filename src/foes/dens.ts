@@ -1,6 +1,7 @@
 // Where foes live. A den is a volume, not a circle on a map: walking over a den, or under it, wakes nobody.
 // Foes come into the world when the hero is near and go again when the hero is far.
 import type { Vec } from '../core/hook';
+import { crowds } from '../core/levels';
 import type { Fight } from '../combat/fight';
 import { FOES, KINDS, type KindId } from './data';
 import type { Foe } from './foe';
@@ -148,9 +149,9 @@ export class Dens {
     const fringe = d.den.reinforce ? [[-2, 0], [2, 0], [0, -2], [0, 2]] : [];
     for (const [x, z] of [[0, 0], [-1, 0], [1, 0], [0, 1], [0, -1], [-1, 1], [1, 1], [-1, -1], [1, -1], ...fringe]) {
       const p = nav.nearest({ x: at.x + x * 1.25, y: at.y, z: at.z + z * 1.25 }, 0.5);
-      if (!p || !this.fight.ready(p) || d.foes.some((f) => Math.hypot(f.pos.x - p.x, f.pos.z - p.z) < 1.05)) continue;
+      if (!p || !this.fight.ready(p) || d.foes.some((f) => crowds(f.pos, p, 1.05))) continue;
       if (d.den.reinforce && (Math.hypot(this.fight.hero.pos.x - p.x, this.fight.hero.pos.y - p.y, this.fight.hero.pos.z - p.z) < 3 ||
-          reserved.some((q) => Math.hypot(q.x - p.x, q.z - p.z) < 1.05))) continue;
+          reserved.some((q) => crowds(q, p, 1.05)))) continue;
       if (nav.lineClear(p, to) || nav.path(p, to)) return p;
     }
   }

@@ -12,6 +12,30 @@ import { pavingContacts } from './footprints';
 import { coveredRoadAt } from './street-plan';
 import { Showers } from './showers';
 
+/** m: with streets 3 m apart a cell must have its middle in one of them */
+const COARSE = 2.5;
+/** The field that goes with him, in cells: 96 x 36 x 96 m, 98,000 cells,
+ * 1.6 MB in both textures. A third of its height is under his feet. */
+const ROUND = { cell: 1.5, x: 64, y: 24, z: 64, under: 8 };
+/** it moves when he is so many cells off its middle, on the level and in height */
+const OFF = 6, OFF_UP = 3;
+type Point = { x: number; y: number; z: number };
+const corner = (at: Point): THREE.Vector3 => {
+  const c = ROUND.cell, whole = (v: number, by: number) => Math.round(v / (c * by)) * c * by;
+  return new THREE.Vector3(whole(at.x, 8) - ROUND.x / 2 * c, whole(at.y, 4) - ROUND.under * c, whole(at.z, 8) - ROUND.z / 2 * c);
+};
+
+export function fieldRound(at: Point): { fieldMin: THREE.Vector3; fieldMax: THREE.Vector3; fieldCell: number } {
+  const fieldMin = corner(at), { cell: c, x, y, z } = ROUND;
+  return { fieldMin, fieldMax: new THREE.Vector3(x * c, y * c, z * c).add(fieldMin), fieldCell: c };
+}
+/** Once a frame with his feet, for a field made by fieldRound. True: it moved, and only what came in was baked. */
+export function followField(lamps: Look['lamps'], at: Point): boolean {
+  const { min, cell: c } = lamps;
+  if (Math.abs(at.x - min.x - ROUND.x / 2 * c) <= OFF * c && Math.abs(at.z - min.z - ROUND.z / 2 * c) <= OFF * c && Math.abs(at.y - min.y - ROUND.under * c) <= OFF_UP * c) return false;
+  return lamps.move(corner(at));
+}
+
 export function streetField(y: number, builds: readonly PlaceInput[], deep = false): LookOpts {
   // Bound the playable levels. A tower's crown should never force the player
   // into a coarser grid. Keep both half-float 3D textures below 13 MB combined.
@@ -25,7 +49,12 @@ export function streetField(y: number, builds: readonly PlaceInput[], deep = fal
   const span = max.clone().sub(min);
   let cell = 1.5;
   while (Math.ceil(span.x / cell) * Math.ceil(span.y / cell) * Math.ceil(span.z / cell) > 800000) cell += 0.25;
-  max.copy(span).divideScalar(cell).ceil().multiplyScalar(cell).add(min);
+  // Cells this coarse would light one street through the floor of the next.
+  // Keep them fine and carry a smaller field with the player: followField.
+  if (cell > COARSE) {
+    const round = fieldRound(new THREE.Vector3((min.x + max.x) / 2, y, (min.z + max.z) / 2));
+    min.copy(round.fieldMin); max.copy(round.fieldMax); cell = round.fieldCell;
+  } else max.copy(span).divideScalar(cell).ceil().multiplyScalar(cell).add(min);
   const streets = [...builds, { parts: coveredRoadAt(y).boxes }];
   return {
     fieldMin: min, fieldMax: max, fieldCell: cell, byOpenness: true, mirrorLayer: PAVING_MIRROR, groundY: y + 0.03,

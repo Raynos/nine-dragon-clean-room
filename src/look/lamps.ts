@@ -70,6 +70,12 @@ export class LampField {
   /** occupancy at half the cell size */
   private occ: Uint8Array;
   private ox: number; private oy: number; private oz: number;
+  /** Streets over streets: a floor, however thin, lets no lamp through, even one hung right under it. Without this a single
+   *  thin layer only dims a lamp, and none within 1.3 m of it counts, which is right for the wall it hangs on. Set it before
+   *  the first solid is given. */
+  floors = false;
+  /** those floors: x0, z0, x1, z1 and the height of their middle */
+  private slabs: (readonly [number, number, number, number, number])[] = [];
   texture: THREE.Data3DTexture;
   dirTexture: THREE.Data3DTexture;
   bakeMs = 0;
@@ -164,7 +170,7 @@ export class LampField {
 
   private redraw(): void {
     this.patch = null;
-    this.occ.fill(0);
+    this.occ.fill(0); this.slabs = [];
     const keep = this.boxes, was = this.owner;
     this.boxes = []; this.owner = null;
     for (const x of keep) { this.owner = x.owner; this.occlude(x.b[0], x.b[1], x.b[2], x.b[3], x.b[4], x.b[5]); }
@@ -220,6 +226,7 @@ export class LampField {
     const i0 = Math.max(0, Math.floor((Math.min(x0, x1) - this.min.x) / h)), i1 = Math.min(this.ox - 1, Math.ceil((Math.max(x0, x1) - this.min.x) / h) - 1);
     const j0 = Math.max(0, Math.floor((Math.min(y0, y1) - this.min.y) / h)), j1 = Math.min(this.oy - 1, Math.ceil((Math.max(y0, y1) - this.min.y) / h) - 1);
     const k0 = Math.max(0, Math.floor((Math.min(z0, z1) - this.min.z) / h)), k1 = Math.min(this.oz - 1, Math.ceil((Math.max(z0, z1) - this.min.z) / h) - 1);
+    if (this.floors && Math.abs(x1 - x0) > this.cell && Math.abs(z1 - z0) > this.cell) this.slabs.push([Math.min(x0, x1), Math.min(z0, z1), Math.max(x0, x1), Math.max(z0, z1), (y0 + y1) / 2]);
     for (let k = k0; k <= Math.max(k0, k1); k++) for (let j = j0; j <= Math.max(j0, j1); j++) {
       if (k >= this.oz || j >= this.oy) continue;
       const row = (k * this.oy + j) * this.ox;
@@ -335,7 +342,6 @@ export class LampField {
     if (i < 0 || j < 0 || k < 0 || i >= this.ox || j >= this.oy || k >= this.oz) return false;
     return this.occ[(k * this.oy + j) * this.ox + i] === 1;
   }
-
   private bounds(region?: THREE.Box3): Bounds {
     const { nx, ny, nz, cell, min } = this;
     if (!region) return [0,nx-1,0,ny-1,0,nz-1];
@@ -400,6 +406,7 @@ export class LampField {
     const sky = this.daylight ? this.sky : null;
     for (const l of this.lamps) {
       const R = l.radius;
+      const near = this.slabs.filter(([x0, z0, x1, z1, y]) => Math.abs(y - l.y) < R && x0 < l.x + R && x1 > l.x - R && z0 < l.z + R && z1 > l.z - R);
       const i0 = Math.max(a0, Math.floor((l.x - R - min.x) / cell)), i1 = Math.min(a1, Math.floor((l.x + R - min.x) / cell));
       const j0 = Math.max(b0, Math.floor((l.y - R - min.y) / cell)), j1 = Math.min(b1, Math.floor((l.y + R - min.y) / cell));
       const k0 = Math.max(c0, Math.floor((l.z - R - min.z) / cell)), k1 = Math.min(c1, Math.floor((l.z + R - min.z) / cell));
@@ -412,6 +419,7 @@ export class LampField {
         let e = (l.power * w * w) / Math.max(d * d, 0.36);
         // (by day a lamp is seen where the sky is not)
         if (sky) e *= this.lampLeft(sky[(k * ny + j) * nx + i]);
+        if (near.some(([x0, z0, x1, z1, y]) => { if ((py - y) * (l.y - y) >= 0) return false; const t = (y - py) / dy, x = px + dx * t, z = pz + dz * t; return x > x0 && x < x1 && z > z0 && z < z1; })) continue;
         // shadow: march to the lamp, skipping the ends so a lamp on a wall still lights it
         if (d > 1.6) {
           const n = Math.floor((d - 1.3) / step);
