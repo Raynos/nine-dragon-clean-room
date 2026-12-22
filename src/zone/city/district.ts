@@ -21,6 +21,8 @@ export interface Card {
   /** where he may be while it is open, if that is less than its `box`: the dressed street with its roofs, and not the bare one behind it */ walk?: readonly Box[];
   /** every way on foot out of `walk` */ ways?: readonly Way[];
   /** its folder */ id: string; /** the plan's: 1 for D1 */ number: number; name: string;
+  /** It is only a part of that district (its folder), in a folder of its own so that a phone holds only the part he is in. It has the whole's number
+   *  and name, and its box lies beside the whole's: on a map both are one place */ partOf?: string;
   /** all that it dresses. It is fetched when he is within `NEAR` of this */ box: Box;
   /** The city's plain pieces that lie wholly inside one of these are not drawn while the district is; they stay solid. Boxes and not
    *  numbers of pieces: every new city numbers them anew */ covers?: readonly Box[];

@@ -17,8 +17,7 @@ export function beside(along: number, out: number): { x: number; z: number; turn
 }
 const spot = (along: number, out: number, turned: number): Mark => { const p = beside(along, out); return { at: { x: p.x, y: (out > 5 ? TERRACE : FOOT) + 0.04, z: p.z }, facing: p.turn + turned }; };
 export const card: Card = {
-  // (the second half of D3: every card has a number of its own)
-  id: 'kitchen-line-arm', number: 3.5, name: 'Kitchen Line',
+  id: 'kitchen-line-arm', partOf: 'kitchen-line', number: 3, name: 'Kitchen Line',
   box: { min: { x: -204, y: 248, z: 20 }, max: { x: -168, y: 270, z: 90 } },
   ways: [
     { at: { x: -183.4, y: FOOT, z: 18 }, facing: 2.75, wide: 8, high: 5, to: 'kitchen-line' }, { at: { x: -191.5, y: FOOT, z: 38 }, facing: -0.35, wide: 8, high: 5, to: 'west-market' },

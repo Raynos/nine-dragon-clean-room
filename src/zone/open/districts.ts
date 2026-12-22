@@ -20,7 +20,8 @@ export default {
     return {
       tick(dt) {
         if ((wait -= dt) > 0) return; wait = EVERY; const now = districtAt(game.hero.pos, is); if (now === is) return;
-        is = now; mmo.area = now ? { id: now.id, name: now.name, found: [] } : null;
+        const whole = now?.partOf ?? now?.id, was = is?.partOf ?? is?.id; is = now; if (whole === was) return;
+        mmo.area = now ? { id: now.partOf ?? now.id, name: now.name, found: [] } : null;
       },
       end() { mmo.area = null; },
     };
