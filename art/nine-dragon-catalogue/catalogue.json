@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T05:48:57.245096+00:00",
+  "updated": "2026-12-22T05:52:39.733468+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -2255,10 +2255,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-arcade",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-blue-hour-cabinet-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-arcade"
+      ]
     },
     {
       "id": "sparrow-town.community-laundry-pulley",
@@ -2557,10 +2560,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-joiner",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-coffin-row-plum-joiner-12-saw-display-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-joiner"
+      ]
     },
     {
       "id": "coffin-row.polishing-cloth-rack",
@@ -18825,10 +18831,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-station",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinderline-waiting-bench-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-station"
+      ]
     },
     {
       "id": "ghost-station.route-and-analog-clock",
@@ -24678,10 +24687,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-returning-home",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-taiping-willow-rain-umbrella-vessel-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-returning-home"
+      ]
     },
     {
       "id": "ultra-returning-home.brass-hook-key-shelf",
@@ -25909,10 +25921,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-span-shop-stairs",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-span-halfturn-bronze-corner-nosing-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-span-shop-stairs"
+      ]
     },
     {
       "id": "ultra-south-span-shop-stairs.four-tide-wrought-railing",
@@ -27934,10 +27949,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-heron-mechanic",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-shale-night-heron-nested-sorting-trays-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-heron-mechanic"
+      ]
     },
     {
       "id": "ultra-night-heron-mechanic.stock-drawers",
@@ -29597,6 +29615,113 @@
     }
   ],
   "packs": [
+    {
+      "name": "Sparrow Town • Blue Hour 11 living-room cabinet",
+      "desc": "Original-sized ash-and-indigo parlor cabinet with 17 actual reeded slats, pale crown marquetry, a separate sliding panel, two hollow lower drawers, glazed upright vessels and old ledgers. Exact archived donor in two same-camera pairs, one full and one close. Three native reimported LODs with actual clear storage preview sweeps; static exported art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-blue-hour-cabinet-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sparrow-town-blue-hour-cabinet-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sparrow-town-blue-hour-cabinet-v2-2.webp",
+        "previews/ultra-sparrow-town-blue-hour-cabinet-v2-3.webp",
+        "previews/ultra-sparrow-town-blue-hour-cabinet-v2-4.webp",
+        "previews/ultra-sparrow-town-blue-hour-cabinet-v2-5.webp",
+        "previews/ultra-sparrow-town-blue-hour-cabinet-v2-6.webp",
+        "previews/ultra-sparrow-town-blue-hour-cabinet-v2-7.webp",
+        "previews/ultra-sparrow-town-blue-hour-cabinet-v2-8.webp",
+        "previews/ultra-sparrow-town-blue-hour-cabinet-v2-9.webp",
+        "previews/ultra-sparrow-town-blue-hour-cabinet-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Cinderline • Ghost Station Waiting Bench",
+      "desc": "The Ghost Station concourse bench remade with curved wooden slats, cast slab feet, a bent painted steel frame and individually seated hardware. Three static runtime tiers preserve the original near-identical envelope and local/concourse placement datums.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinderline-waiting-bench-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cinderline-waiting-bench-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cinderline-waiting-bench-v2-2.webp",
+        "previews/ultra-cinderline-waiting-bench-v2-3.webp",
+        "previews/ultra-cinderline-waiting-bench-v2-4.webp",
+        "previews/ultra-cinderline-waiting-bench-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Taiping Ward • Willow Rain umbrella vessel",
+      "desc": "True fluted celadon jar and intact floor, glazed cream lip with painted willow transfer, two folded indigo and oxblood umbrellas with cane handles and physically seated separate tips. Exact original door-side placement. Three real LODs; standalone, not integrated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-taiping-willow-rain-umbrella-vessel-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-taiping-willow-rain-umbrella-vessel-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-taiping-willow-rain-umbrella-vessel-v2-2.webp",
+        "previews/ultra-taiping-willow-rain-umbrella-vessel-v2-3.webp",
+        "previews/ultra-taiping-willow-rain-umbrella-vessel-v2-4.webp",
+        "previews/ultra-taiping-willow-rain-umbrella-vessel-v2-5.webp",
+        "previews/ultra-taiping-willow-rain-umbrella-vessel-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Halfturn Bronze • return-corner stair nosing",
+      "desc": "Eighteen Steps’ exact stair return remastered in patinated bronze with four continuous raised ridges, a true miter, folded hems and six fixed fasteners. Three LODs keep the original corner envelope; wrought railing and stair are demonstration context only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-span-halfturn-bronze-corner-nosing-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-south-span-halfturn-bronze-corner-nosing-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-south-span-halfturn-bronze-corner-nosing-v2-2.webp",
+        "previews/ultra-south-span-halfturn-bronze-corner-nosing-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Shale — Night Heron Nested Sorting Trays",
+      "desc": "Three real open press-formed tray shells with aged zinc, red dip enamel and brushed tin. Actual nested seats and static hardware with through holes. Exact original envelope, zero native pan overlaps, three LODs and editable source; five labeled live browser boards include unchanged original V1 comparison.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-shale-night-heron-nested-sorting-trays-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-shale-night-heron-nested-sorting-trays-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-shale-night-heron-nested-sorting-trays-v2-2.webp",
+        "previews/ultra-shale-night-heron-nested-sorting-trays-v2-3.webp",
+        "previews/ultra-shale-night-heron-nested-sorting-trays-v2-4.webp",
+        "previews/ultra-shale-night-heron-nested-sorting-trays-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Plum Joiner No. 12 • Coffin Row shop exhibit",
+      "desc": "Decorative workshop display with worn brushed steel, a real woven rattan and oak grip, brass forks, padded walnut shoes and an original plum collection mark. Three verified tiers preserve the two grounded support shoes and original placement.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-coffin-row-plum-joiner-12-saw-display-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-coffin-row-plum-joiner-12-saw-display-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-coffin-row-plum-joiner-12-saw-display-v2-2.webp",
+        "previews/ultra-coffin-row-plum-joiner-12-saw-display-v2-3.webp",
+        "previews/ultra-coffin-row-plum-joiner-12-saw-display-v2-4.webp",
+        "previews/ultra-coffin-row-plum-joiner-12-saw-display-v2-5.webp",
+        "previews/ultra-coffin-row-plum-joiner-12-saw-display-v2-6.webp"
+      ]
+    },
     {
       "name": "West Market • Ochre Loops parking stand",
       "desc": "Exact-fit streetside parking stand with eight authentic bent wheel arches, locally worn ochre enamel, iron footrails, bronze rings, cast weld shoulders and actual clear space between ribs. Three true LODs; standalone art, not a gameplay feature.",
