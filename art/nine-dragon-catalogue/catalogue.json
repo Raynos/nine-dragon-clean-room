@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T06:00:56.177384+00:00",
+  "updated": "2026-12-22T06:04:49.967254+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1723,10 +1723,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-terrace-dripway",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-garden-first-blossom-tea-gazebo-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-terrace-dripway"
+      ]
     },
     {
       "id": "pear-garden.rooted-planter-rubble",
@@ -5291,10 +5294,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-berth-nine",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-marigold-dispatch-office-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-berth-nine"
+      ]
     },
     {
       "id": "sky-docks.dock-marker-light",
@@ -6584,10 +6590,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-spine-public-works",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-foot-hundred-clouds-entrance-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-spine-public-works"
+      ]
     },
     {
       "id": "spire-foot.structural-spire-footing",
@@ -12268,10 +12277,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lower-city-signage",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-selvedge-canvas-awning-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lower-city-signage"
+      ]
     },
     {
       "id": "transit-shelters.curved-glass-transit-shelter",
@@ -13884,10 +13896,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target; first pass, not approved final art",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/carpentry",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wrenwood-cloudscroll-plaques-v2",
       "preview": null,
-      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes."
+      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/carpentry"
+      ]
     },
     {
       "id": "carpentry.workshop-sawdust-dustpan",
@@ -24554,10 +24569,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-stonework",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-moon-arc-crescent-bench-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-stonework"
+      ]
     },
     {
       "id": "ultra-cloud-terrace-stonework.rain-lotus-scalloped-basin",
@@ -29645,6 +29663,114 @@
     }
   ],
   "packs": [
+    {
+      "name": "Hundred Clouds • Cloud Spine Gate",
+      "desc": "Spire Foot’s landmark ascent portal remastered with rolled teal roof tile, inset bronze cloud relief and a real elliptical passage. Three LODs preserve its original placement and envelope. Original staircase is context only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-foot-hundred-clouds-entrance-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-spire-foot-hundred-clouds-entrance-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-spire-foot-hundred-clouds-entrance-v2-2.webp",
+        "previews/ultra-spire-foot-hundred-clouds-entrance-v2-3.webp"
+      ]
+    },
+    {
+      "name": "First Blossom Pavilion • Pear Garden tea shelter",
+      "desc": "Six-wing tea pavilion with layered jade cap tiles, exposed hardwood rafters, basalt plinth, bronze corner tips, painted porcelain, and four pierced garnet seating rails. Three validated geometry tiers keep the genuine original open approach, with contextual proof from an orchard test yard.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-garden-first-blossom-tea-gazebo-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pear-garden-first-blossom-tea-gazebo-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pear-garden-first-blossom-tea-gazebo-v2-2.webp",
+        "previews/ultra-pear-garden-first-blossom-tea-gazebo-v2-3.webp",
+        "previews/ultra-pear-garden-first-blossom-tea-gazebo-v2-4.webp",
+        "previews/ultra-pear-garden-first-blossom-tea-gazebo-v2-5.webp",
+        "previews/ultra-pear-garden-first-blossom-tea-gazebo-v2-6.webp",
+        "previews/ultra-pear-garden-first-blossom-tea-gazebo-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Sky Docks • Marigold Dispatch 09 dockside office",
+      "desc": "Exact-sized Sky Docks booth with a genuinely open service aperture in front of a furnished teak workspace, layered marigold scallop canvas, brass clock, fitted rear access panel and original blue-green metal identity. Real original compared at matched full and close cameras. Three optimized, native-verified quality tiers and nine labeled WebGL boards. Static art, unintegrated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-marigold-dispatch-office-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sky-docks-marigold-dispatch-office-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sky-docks-marigold-dispatch-office-v2-2.webp",
+        "previews/ultra-sky-docks-marigold-dispatch-office-v2-3.webp",
+        "previews/ultra-sky-docks-marigold-dispatch-office-v2-4.webp",
+        "previews/ultra-sky-docks-marigold-dispatch-office-v2-5.webp",
+        "previews/ultra-sky-docks-marigold-dispatch-office-v2-6.webp",
+        "previews/ultra-sky-docks-marigold-dispatch-office-v2-7.webp",
+        "previews/ultra-sky-docks-marigold-dispatch-office-v2-8.webp",
+        "previews/ultra-sky-docks-marigold-dispatch-office-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Cloud Terrace • Moon Arc crescent bench",
+      "desc": "Grounded crescent promenade seat retaining original pivot and shape: two separate coved limestone trestles, softly moulded seat contours, celadon glaze and bronze ruyi inlays. Three real LODs; not gameplay or collision.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-moon-arc-crescent-bench-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cloud-terrace-moon-arc-crescent-bench-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cloud-terrace-moon-arc-crescent-bench-v2-2.webp",
+        "previews/ultra-cloud-terrace-moon-arc-crescent-bench-v2-3.webp",
+        "previews/ultra-cloud-terrace-moon-arc-crescent-bench-v2-4.webp",
+        "previews/ultra-cloud-terrace-moon-arc-crescent-bench-v2-5.webp",
+        "previews/ultra-cloud-terrace-moon-arc-crescent-bench-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Wrenwood | Crane and River Clouds",
+      "desc": "Two independent waxed timber relief plaques, with incised feather and cloud work, worn red pigment and genuinely recessed wall seats. Retains original mounted envelope and adds native adaptive near/mid/far meshes. Original exact subject triangles and remaster compared in the same WebGL setup.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wrenwood-cloudscroll-plaques-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-wrenwood-cloudscroll-plaques-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-wrenwood-cloudscroll-plaques-v2-2.webp",
+        "previews/ultra-wrenwood-cloudscroll-plaques-v2-3.webp",
+        "previews/ultra-wrenwood-cloudscroll-plaques-v2-4.webp",
+        "previews/ultra-wrenwood-cloudscroll-plaques-v2-5.webp",
+        "previews/ultra-wrenwood-cloudscroll-plaques-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Jade Selvedge • Stitched Shop Awning",
+      "desc": "A lower-city tailor fitting with ten curved, individually stitched canvas scallops, stamped mounting seats, real open lashing eyes and aged forged frame. Three verified static tiers on the exact old geometry envelope and unchanged wall datum.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-selvedge-canvas-awning-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-jade-selvedge-canvas-awning-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-jade-selvedge-canvas-awning-v2-2.webp",
+        "previews/ultra-jade-selvedge-canvas-awning-v2-3.webp",
+        "previews/ultra-jade-selvedge-canvas-awning-v2-4.webp",
+        "previews/ultra-jade-selvedge-canvas-awning-v2-5.webp"
+      ]
+    },
     {
       "name": "Cedar Finch House 17 • Sparrow Town threshold",
       "desc": "Open pedestrian doorway with glazed clay rain eyebrow, amber cedar jambs, real folded door hardware, warm opal lantern and original porcelain and finch enamel. Exact donor placement retained; three validated geometry tiers and proof of a clear right-hand passage.",
