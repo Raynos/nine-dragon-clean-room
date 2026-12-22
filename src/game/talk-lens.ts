@@ -52,7 +52,7 @@ const UNDER = -0.22, HATTED = 1.2;
 /** or from between them: so far from the face (m), so far round from the line to the other one (rad) */
 const NEAR = [1.7, 1.35, 2.2] as const, ROUND = [0.4, 0.6, 0.25, 0.85, 1.1] as const;
 /** both: behind the hero, to the side, over their eyes (m) */
-const BEHIND = [2.5, 3.1, 2, 3.8] as const, BESIDE = [1, 1.4, 0.7, 1.9, 2.5] as const, ABOVE = [0.1, 0.35, -0.2] as const;
+const BEHIND = [2.5, 3.1, 2, 3.8, 1.2, 0.8] as const, BESIDE = [1, 1.4, 0.7, 1.9, 2.5] as const, ABOVE = [0.1, 0.35, -0.2] as const;
 /** the lens goes in on a face by so much of its angle, in so many seconds */
 const CREEP = 0.05, CREEPS = 6;
 /** from the camera on foot to the first picture, and back (s) */
