@@ -11,7 +11,7 @@
     { "id": "show", "from": "Goodnight", "hears": "city", "lines": [
       { "id": "evening", "who": "shing", "how": "screen", "text": "Good evening. Is everyone in? Then we'll start.", "tone": "warm, settling in", "cue": "first-bet" },
       { "id": "kind", "who": "shing", "how": "screen", "text": "Red Door have given up their places. Aren't they kind?", "tone": "touched", "cue": "first-bet" },
-      { "id": "storm", "who": "shing", "how": "screen", "text": "There's a great storm coming up from the sea. Not tonight.", "tone": "easy, a promise", "cue": "second-bet" },
+      { "id": "storm", "who": "shing", "how": "screen", "text": "There's a great storm coming up from the sea. Not tonight.", "tone": "easy, a promise", "cue": "second-bet", "later": ["m19/water-main.doors"] },
       { "id": "sheet", "who": "shing", "how": "screen", "text": "Tonight you could dry a sheet in an hour.", "tone": "charmed by it", "cue": "second-bet" },
       { "id": "riverside", "who": "shing", "how": "screen", "text": "So, riverside. You've been so patient. Turn your kettles off.", "tone": "tender, close to the glass", "cue": "second-touch" }
     ] },

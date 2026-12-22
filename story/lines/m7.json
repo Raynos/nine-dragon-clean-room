@@ -19,7 +19,7 @@
       { "id": "doorman", "sign": true, "text": "Red Door, ground floor. The doorman. 1." },
       { "id": "knew", "who": "shing", "how": "screen", "text": "Those of you at Red Door, I knew Kang.", "tone": "quiet, no jokes" },
       { "id": "ticket", "who": "shing", "how": "screen", "text": "He turned me away once. I'd forgotten my ticket. He was right.", "tone": "smiling at it" },
-      { "id": "next", "who": "shing", "how": "screen", "text": "So you go to the top of the list. You're next.", "tone": "warm, a gift" }
+      { "id": "next", "who": "shing", "how": "screen", "text": "So you go to the top of the list. You're next.", "tone": "warm, a gift", "later": ["m9/show.kind"] }
     ] },
     { "id": "lift", "from": "On the lift", "hears": "around", "lines": [
       { "id": "hopeful", "who": "m7-slate-man", "how": "moving", "text": "Bridge. Look hopeful.", "tone": "bored", "cue": "every-bell" },

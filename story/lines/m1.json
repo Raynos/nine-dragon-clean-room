@@ -13,14 +13,14 @@
       { "id": "come", "who": "m1-brake-guard", "how": "shout", "han": "來啊！", "text": "Come on, then!", "tone": "a challenge", "cue": "brake-guard" }
     ] },
     { "id": "ho", "from": "6. Ho", "hears": "near", "lines": [
-      { "id": "inside", "who": "tao", "how": "moving", "text": "Go back inside.", "tone": "quiet, meant kindly", "cue": "ho-out" },
+      { "id": "inside", "who": "tao", "how": "moving", "text": "Go back inside.", "tone": "quiet, meant kindly", "cue": "ho-out", "later": ["m4/regulars.told"] },
       { "id": "week", "who": "ho", "how": "moving", "text": "I can't. It's my first week.", "tone": "frightened" }
     ] },
     { "id": "fight", "from": "The boss: Zhen, fight one", "hears": "near", "lines": [
       { "id": "good", "who": "zhen", "how": "moving", "text": "Good.", "tone": "approving, a teacher", "cue": "first-clean-block" },
       { "id": "all-right", "who": "zhen", "how": "moving", "text": "All right.", "tone": "quiet, making up her mind", "cue": "third-clean-block" },
-      { "id": "left", "who": "zhen", "how": "moving", "text": "You always went left.", "tone": "fond", "cue": "left-side" },
-      { "id": "let", "who": "tao", "how": "moving", "text": "You always let me.", "tone": "short of breath", "cue": "left-side" }
+      { "id": "left", "who": "zhen", "how": "moving", "text": "You always went left.", "tone": "fond", "cue": "left-side", "later": ["m6/quiet-floor.left", "m20/duel.left"] },
+      { "id": "let", "who": "tao", "how": "moving", "text": "You always let me.", "tone": "short of breath", "cue": "left-side", "later": ["m6/quiet-floor.open"] }
     ] },
     { "id": "defeat", "from": "C3, the first defeat", "hears": "near", "film": "c03", "lines": [
       { "id": "place", "who": "zhen", "how": "scene", "text": "I kept your place. Second post, next to mine.", "tone": "tender" },

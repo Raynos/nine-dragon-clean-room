@@ -18,7 +18,7 @@
       { "id": "eight", "who": "mrs-au", "how": "moving", "text": "Then you want eight hundred and twelve.", "tone": "correcting him" },
       { "id": "short", "who": "mrs-au", "how": "shout", "text": "One short!", "tone": "sharp, alarmed", "hears": "around", "cue": "eight-hundred-and-eleven" },
       { "id": "shut", "who": "m11-sergeant", "how": "moving", "text": "Shut it. It won't open again with the water against it.", "tone": "sure of it, unhappy", "cue": "eight-hundred-and-eleven" },
-      { "id": "you", "who": "kit", "how": "moving", "text": "You didn't do you.", "tone": "small, exact", "cue": "eight-hundred-and-twelve" }
+      { "id": "you", "who": "kit", "how": "moving", "text": "You didn't do you.", "tone": "small, exact", "cue": "eight-hundred-and-twelve", "later": ["m20/home-hand.one"] }
     ] },
     { "id": "street-before", "from": "In the street", "hears": "near", "lines": [
       { "id": "push", "who": "street", "how": "street", "han": "別擠，大家都上得去。", "text": "Don't push. We're all going up." },

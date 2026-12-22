@@ -30,7 +30,7 @@ interface End { said: Said[]; chosen: string; over: boolean }
 /** what a clip says, as it was spoken: story/voices/said.json */
 export type Spoken = Readonly<Record<string, string>>;
 
-export function check(talks: readonly TalkData[], people: People, clips: readonly string[] = [], spoken: Spoken = {}, lines: readonly LinesData[] = []): Found {
+export function check(talks: readonly TalkData[], people: People, clips: readonly string[] = [], spoken: Spoken = {}, lines: readonly LinesData[] = [], steps: readonly string[] = []): Found {
   const wrong: string[] = [], notes: string[] = [], captions = new Map<string, string>(), ids = new Set<string>();
   for (const talk of talks) {
     const bad = (why: string): void => { wrong.push(`${talk.id}: ${why}`); };
@@ -45,6 +45,13 @@ export function check(talks: readonly TalkData[], people: People, clips: readonl
     if (wrong.length === before) play(talk, bad, (why) => notes.push(`${talk.id}: ${why}`));
   }
   for (const l of lines) untapped(l, people, ids, captions, wrong, notes);
+  // (what a line is kept for has to be there, and not before it)
+  const all = new Set([...captions.keys(), ...ids, ...steps]), nth = (name: string): number => Number(/^m(\d+)\//.exec(name)?.[1] ?? 99);
+  for (const d of lines) for (const s of d.scenes) for (const l of s.lines) if (isSaid(l)) for (const to of l.later ?? []) {
+    const name = `${d.quest}/${s.id}.${l.id}`;
+    if (!all.has(to)) wrong.push(`${name}: it is kept for ${to}, and there is no such line, talk or step.`);
+    else if (to === name || nth(to) < nth(name)) wrong.push(`${name}: it is kept for ${to}, which does not come later.`);
+  }
   for (const clip of clips) {
     if (!captions.has(clip)) wrong.push(`${clip}: this voice has no caption. No line or reply in story/talks or story/lines has that name.`);
     else if (spoken[clip] === undefined) wrong.push(`${clip}: story/voices/said.json does not say what this voice says.`);

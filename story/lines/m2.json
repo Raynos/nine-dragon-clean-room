@@ -3,7 +3,7 @@
   "from": "missions/m01-m05.md, M2",
   "scenes": [
     { "id": "wall", "from": "1. The wall", "hears": "near", "lines": [
-      { "id": "kilos", "who": "yun", "how": "moving", "text": "Seventy-one kilos. Seventy-three with the sword.", "tone": "cheerful, not out of breath" },
+      { "id": "kilos", "who": "yun", "how": "moving", "text": "Seventy-one kilos. Seventy-three with the sword.", "tone": "cheerful, not out of breath", "later": ["m2/view.bill"] },
       { "id": "legs", "who": "yun", "how": "moving", "text": "You throw the hook. I'll be the legs.", "tone": "brisk" },
       { "id": "left", "who": "yun", "how": "moving", "text": "You left the night after he died. Where to?", "tone": "asking lightly" },
       { "id": "trains", "who": "tao", "how": "moving", "text": "The water trains. Loading.", "tone": "short" },
@@ -12,11 +12,11 @@
     ] },
     { "id": "burnt-stair", "from": "1. The wall", "hears": "near", "lines": [
       { "id": "candles", "who": "yun", "how": "moving", "text": "Six days they kept us dark. Candles. Dry hoses.", "tone": "plain, not angry" },
-      { "id": "names", "who": "yun", "how": "moving", "text": "Fifty-eight dead. They wouldn't let us write the names.", "tone": "quieter" }
+      { "id": "names", "who": "yun", "how": "moving", "text": "Fifty-eight dead. They wouldn't let us write the names.", "tone": "quieter", "later": ["m8/flowers.fifty-eight", "m20/home-cut.names"] }
     ] },
     { "id": "fair", "from": "1. The wall", "hears": "near", "lines": [
       { "note": "After the two lines about the fire." },
-      { "id": "fair", "who": "yun", "how": "moving", "text": "Was it really a fair fight? Her and Master Ren?", "tone": "careful", "quiet": 2 },
+      { "id": "fair", "who": "yun", "how": "moving", "text": "Was it really a fair fight? Her and Master Ren?", "tone": "careful", "quiet": 2, "later": ["m2/six-forty.shame", "m18/knock.night"] },
       { "note": "Tao says nothing." },
       { "id": "sorry", "who": "yun", "how": "moving", "text": "I shouldn't have asked you that up here.", "tone": "sorry she asked" }
     ] },
@@ -28,18 +28,18 @@
       { "id": "tower", "who": "yun", "how": "moving", "text": "They moved everyone up there. That's the New Tower.", "tone": "proud, fond" },
       { "note": "She waves at it without thinking." },
       { "id": "wave", "who": "tao", "how": "moving", "text": "Who was that for?", "tone": "puzzled" },
-      { "id": "bill", "who": "yun", "how": "moving", "text": "Seventy-three kilos, forty metres. I'll put it on your bill.", "tone": "covering it with a joke" }
+      { "id": "bill", "who": "yun", "how": "moving", "text": "Seventy-three kilos, forty metres. I'll put it on your bill.", "tone": "covering it with a joke", "later": ["m20/home-cut.owe"] }
     ] },
     { "id": "station", "from": "2. The station", "hears": "around", "lines": [
       { "id": "your-turn", "sign": true, "han": "很快就輪到您！", "text": "YOUR TURN IS COMING SOON!" },
       { "id": "mornings", "sign": true, "text": "Mornings, your whole street, by the goods road. Evenings, forty lucky winners, by the glass lift!" },
-      { "id": "clever", "who": "man", "how": "shout", "text": "She's been dead twenty years. Isn't Fei clever?", "tone": "delighted" },
+      { "id": "clever", "who": "man", "how": "shout", "text": "She's been dead twenty years. Isn't Fei clever?", "tone": "delighted", "later": ["m13/is-it-on.whale", "m13/tea.clever"] },
       { "note": "On the screens a man falls through three signs." },
       { "id": "forty", "who": "shing", "how": "screen", "text": "Forty metres, three signs, and he's kept his hat on.", "tone": "a showman, warm", "hears": "city" },
       { "id": "hat", "who": "shing", "how": "screen", "text": "Most of his hat.", "tone": "perfectly timed", "hears": "city" },
       { "note": "The whole platform laughs. Tao is watching the woman on the roof, and her tied arm." },
-      { "id": "stalls", "who": "shing", "how": "screen", "text": "Mrs Fong, the stalls are on me. All of them. Yes.", "tone": "generous", "hears": "city" },
-      { "id": "soup", "who": "shing", "how": "screen", "text": "And he's somebody's boy. If you see him, give him soup.", "tone": "kind, to everybody", "hears": "city" },
+      { "id": "stalls", "who": "shing", "how": "screen", "text": "Mrs Fong, the stalls are on me. All of them. Yes.", "tone": "generous", "hears": "city", "later": ["m2/rent.paid"] },
+      { "id": "soup", "who": "shing", "how": "screen", "text": "And he's somebody's boy. If you see him, give him soup.", "tone": "kind, to everybody", "hears": "city", "later": ["m2/station.said"] },
       { "note": "A woman looks at the screen, then at Tao. She unscrews her flask and holds out the lid." },
       { "id": "said", "who": "woman", "how": "shout", "han": "成叔說的。", "text": "Uncle Shing said.", "tone": "shy", "hears": "near", "cue": "soup" }
     ] },

@@ -9,7 +9,7 @@
       { "id": "last-part", "who": "fei", "how": "moving", "text": "Tell her I could try the last part myself.", "tone": "to him, not to her", "cue": "climbing" },
       { "id": "hear", "who": "tao", "how": "moving", "text": "She can hear you.", "tone": "dry", "cue": "climbing" },
       { "id": "fall", "who": "yun", "how": "moving", "text": "She'd fall. Tell her to hold on.", "tone": "stiff, not unkind", "cue": "climbing" },
-      { "id": "minute", "who": "fei", "how": "moving", "text": "Wen says the city had one dark minute, every year. For a test.", "tone": "thinking aloud", "cue": "climbing" },
+      { "id": "minute", "who": "fei", "how": "moving", "text": "Wen says the city had one dark minute, every year. For a test.", "tone": "thinking aloud", "cue": "climbing", "later": ["m16/mr-tse.minute"] },
       { "id": "clock", "who": "fei", "how": "moving", "text": "Your master used it. Then they took its clock out. So we'd have to ask.", "tone": "an idea starting", "cue": "climbing" },
       { "id": "stayed", "who": "tao", "how": "moving", "text": "You could have stayed with him.", "tone": "gentle", "hears": "near", "cue": "fei-out-of-hearing" },
       { "id": "window", "who": "yun", "how": "moving", "text": "He wants a window. They haven't got any.", "tone": "tired, stubborn", "hears": "near", "cue": "fei-out-of-hearing" }
@@ -21,7 +21,7 @@
       { "id": "show", "who": "man", "how": "shout", "han": "這是節目嗎？", "text": "Is this the show?", "tone": "uncertain", "cue": "last-guard-down" }
     ] },
     { "id": "is-it-on", "from": "4. Is it on?", "hears": "city", "lines": [
-      { "id": "on", "who": "kit", "how": "screen", "text": "Is it on?", "tone": "far too close to it" },
+      { "id": "on", "who": "kit", "how": "screen", "text": "Is it on?", "tone": "far too close to it", "later": ["m20/every-screen.on"] },
       { "id": "soup", "who": "kit", "how": "screen", "text": "Hello. We're under the river. It's soup again.", "tone": "shy, then cheerful" },
       { "id": "mums", "who": "foreman-wu", "how": "moving", "text": "That's Mum's writing.", "tone": "hardly out loud", "hears": "near" },
       { "id": "sister", "who": "woman", "how": "shout", "han": "那是我妹妹！你們看，那是我妹妹！", "text": "That's my sister! Look, that's my sister!", "tone": "screaming it", "hears": "around" },

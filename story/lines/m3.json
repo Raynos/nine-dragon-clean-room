@@ -5,7 +5,7 @@
     { "id": "wardrobe", "from": "1. The stair street", "hears": "around", "lines": [
       { "id": "today", "who": "m3-gang", "how": "shout", "han": "彭太太，公司說就今天！", "text": "Company says today, Mrs Peng!", "tone": "bored, official" },
       { "id": "week", "who": "peng", "how": "shout", "han": "我排的是下星期，不是今天！", "text": "I'm next week. Next week isn't today.", "tone": "indignant" },
-      { "id": "ninety", "who": "yun", "how": "moving", "text": "Ninety kilos. Where do you want it, Mrs Peng?", "tone": "cheerful, at work", "hears": "near", "cue": "street-clear" }
+      { "id": "ninety", "who": "yun", "how": "moving", "text": "Ninety kilos. Where do you want it, Mrs Peng?", "tone": "cheerful, at work", "hears": "near", "cue": "street-clear", "later": ["m5/house.fits"] }
     ] },
     { "id": "again", "from": "The boss: Kang", "hears": "near", "lines": [
       { "id": "again", "who": "kang", "how": "retry", "text": "Again, sir. Feet first.", "tone": "patient, polite" }
@@ -21,7 +21,7 @@
     ] },
     { "id": "lamps", "from": "5. The gate", "hears": "near", "lines": [
       { "note": "The player presses his eye to the slit. Two short, one long. A gap. Two short, one long." },
-      { "id": "ghost", "who": "yun", "how": "moving", "text": "Ghost lamps. It's wet wires. You're meant to make a wish.", "tone": "hushed, playful", "cue": "lamp-seen" },
+      { "id": "ghost", "who": "yun", "how": "moving", "text": "Ghost lamps. It's wet wires. You're meant to make a wish.", "tone": "hushed, playful", "cue": "lamp-seen", "later": ["m11/street-after.lamps"] },
       { "note": "She has already shut her eyes." }
     ] },
     { "id": "no-door", "from": "6. No door", "hears": "around", "lines": [

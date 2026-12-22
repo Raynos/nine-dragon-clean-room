@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { firstHints } from '../../src/play/first-hints';
 import { FIND, Hints, toldOn, type Hint } from '../../src/play/hints';
-import type { LinesData, Scene } from '../../src/talk/lines';
+import { kept, type LinesData, type Scene } from '../../src/talk/lines';
 import { aloud, facesOf, GAP, retryOf, Street, Words } from '../../src/talk/mission';
 import { Moving } from '../../src/talk/moving';
 import type { TalkData } from '../../src/talk/data';
@@ -160,6 +160,13 @@ describe('the words on a page', () => {
   it('and a line he skipped in a film does not come after it', async () => {
     const { words, spoken, until } = page('m4'); words.enter('coat'); const ends = words.say('m4/coat.who'); await until(() => false, 0.5, true); ends(); words.say('m4/coat.su-wan')();
     words.cue('doors-open'); await until(() => words.said('coat'), 30); expect(spoken).toEqual(['m4/coat.who', 'm4/coat.end', 'm4/coat.seat']);
+  });
+  it('a line that something later refers to is missed when he was brought past it, and nothing else is', async () => {
+    const wall = read<LinesData>('story/lines/m2.json').scenes.find((s) => s.id === 'fair')!; expect(kept(wall)).toEqual(['fair']);
+    // (the broken one: a wall that is up before she has asked. The Rail King answers it at the end of the line, and Zhen in mission 18)
+    const { words, until } = page('m2'); expect(words.lost).toEqual([]); words.enter('fair'); await until(() => false, 1); words.enter('station'); expect(words.lost).toEqual(['m2/fair.fair']);
+    words.enter('fair'); expect(words.lost).toEqual(['m2/station.clever', 'm2/station.stalls', 'm2/station.soup']);
+    await until(() => words.said('fair', 'fair'), 20); words.enter('station'); await until(() => words.said('station'), 60); words.enter(null); expect(words.lost).toEqual([]);
   });
   it('a scene that was left half way is not over', async () => {
     const { words, until } = page('m2'); words.enter('wall'); await until(() => words.said('wall', 'legs'), 20); words.enter('station'); expect(words.said('wall')).toBe(false);

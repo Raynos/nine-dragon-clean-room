@@ -9,8 +9,8 @@
     { "id": "show", "from": "8.3. The show / 3. The show", "hears": "around", "lines": [
       { "id": "front", "who": "leading-lady", "how": "moving", "text": "Front row's his. You sit next to it.", "tone": "brisk, gentle", "hears": "near", "cue": "before" },
       { "id": "thirty", "who": "leading-lady", "how": "moving", "text": "Thirty years in this house. Nobody asked who I was.", "tone": "played, and meant", "cue": "last-scene" },
-      { "id": "who", "who": "tao", "how": "moving", "text": "Who is it?", "tone": "the way Kang said it", "cue": "on-the-mat" },
-      { "id": "su-wan", "who": "leading-lady", "how": "moving", "text": "Su Wan.", "tone": "played, close to tears", "cue": "asked" }
+      { "id": "who", "who": "tao", "how": "moving", "text": "Who is it?", "tone": "the way Kang said it", "cue": "on-the-mat", "later": ["m20/home-hand.who"] },
+      { "id": "su-wan", "who": "leading-lady", "how": "moving", "text": "Su Wan.", "tone": "played, close to tears", "cue": "asked", "later": ["m20/home-hand.su-wan"] }
     ] },
     { "id": "hats", "from": "In the street", "hears": "around", "lines": [
       { "id": "offence", "who": "m8-officer", "how": "moving", "han": "戴缺角帽犯法！脫帽！", "text": "Cut hats are an offence! Hats off!", "tone": "through a loudhailer" },

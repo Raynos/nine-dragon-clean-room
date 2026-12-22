@@ -20,7 +20,7 @@ import type { Log } from './log';
 import { isSaid, type Outside, type Scene } from './lines';
 import { CALM, Moving, readFor, type Around } from './moving';
 import { NOTHING } from './talk';
-import type { Known } from '../zone/when';
+import { holds, type Known } from '../zone/when';
 import type { Voices } from './voice';
 import './caption.css';
 
@@ -92,7 +92,7 @@ export class Words {
   private anew: Captions | null = null;
   /** a line said by itself. It is up over a film too: there its beat asks for it */
   private one: { scene: string; captions: Captions } | null = null;
-  private readonly early = new Map<string, number>();
+  private readonly early = new Map<string, number>(); private readonly begun = new Set<string>();
   private people: { id: string; street: Street } | null = null;
   /** their faces, here before their first word, and kept: the browser lets go of a picture that nobody holds */
   readonly faces: readonly HTMLImageElement[];
@@ -126,7 +126,7 @@ export class Words {
     if (this.on?.id === id) return;
     this.keep(); this.on?.captions.remove(); this.on = null;
     if (id === null) return;
-    const { log, voices, known, home } = this.o;
+    const { log, voices, known, home } = this.o; this.begun.add(id);
     this.on = { id, captions: new Captions(this.quest, this.o.screens ? this.scene(id) : aloud(this.scene(id)), { log, voices, known, home, heard: this.had.get(id) }) };
     for (const name of [...this.early.keys()]) if (has(this.scene(id), name)) { this.early.delete(name); this.on.captions.cue(name); }
   }
@@ -149,6 +149,12 @@ export class Words {
     this.keep(); if (line !== undefined) return !!this.had.get(scene)?.has(line);
     if (this.on?.id === scene) return this.on.captions.talk.quiet;
     const had = this.had.get(scene); return !!had && new Moving(this.quest, this.o.screens ? this.scene(scene) : aloud(this.scene(scene)), this.o.known, {}, had).quiet;
+  }
+  /** Lines that something later refers to, and that he never heard although their scene has been and gone: a fault in whatever brought him past them. Empty in a sound mission */
+  get lost(): string[] {
+    this.keep(); const out: string[] = [];
+    for (const id of this.begun) if (this.on?.id !== id) for (const l of this.scene(id).lines) if (isSaid(l) && l.later?.length && l.how !== 'street' && holds(l.if, this.o.known ?? NOTHING) && !this.had.get(id)?.has(l.id)) out.push(`${this.quest}/${id}.${l.id}`);
+    return out;
   }
   /** This line has stood on the screen by other means, on black or in a film: no scene says it again. By its text, since that is all the page knows of it */
   told(text: string): void { for (const [id, s] of this.scenes) for (const l of s.lines) if (isSaid(l) && l.text === text) this.heardAt(id, l.id); }

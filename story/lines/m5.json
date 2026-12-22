@@ -13,20 +13,20 @@
       { "id": "full", "sign": true, "text": "FULL" }
     ] },
     { "id": "wu-fight", "from": "The boss: Foreman Wu", "hears": "near", "lines": [
-      { "id": "start", "who": "foreman-wu", "how": "moving", "text": "It takes a live one to start a dead one.", "tone": "teaching", "cue": "stage-1" },
+      { "id": "start", "who": "foreman-wu", "how": "moving", "text": "It takes a live one to start a dead one.", "tone": "teaching", "cue": "stage-1", "later": ["m20/roof.pull"] },
       { "id": "heel", "who": "foreman-wu", "how": "moving", "text": "There. That heel's off the floor again.", "tone": "tutting", "cue": "stage-2" },
       { "id": "lean", "who": "foreman-wu", "how": "moving", "text": "Stand where it can't get you. Then lean.", "tone": "teaching", "cue": "stage-2-again" },
-      { "id": "print", "who": "foreman-wu", "how": "moving", "text": "That's what they print. This is what goes in.", "tone": "bitter", "cue": "strip-seen" },
+      { "id": "print", "who": "foreman-wu", "how": "moving", "text": "That's what they print. This is what goes in.", "tone": "bitter", "cue": "strip-seen", "later": ["m5/strip", "m7/good-news"] },
       { "id": "again", "who": "foreman-wu", "how": "retry", "text": "Again. Mind the yellow.", "tone": "patient" }
     ] },
     { "id": "house", "from": "8. Up through the house", "hears": "near", "lines": [
-      { "id": "fits", "who": "peng", "how": "moving", "text": "The wardrobe fits. It nearly fits.", "tone": "triumphant, nearly" },
-      { "id": "tears", "who": "man", "how": "moving", "text": "Paper on the crack. If it tears, the wall's moved. It always tears.", "tone": "calm, used to it" }
+      { "id": "fits", "who": "peng", "how": "moving", "text": "The wardrobe fits. It nearly fits.", "tone": "triumphant, nearly", "later": ["m6/way-up.fits"] },
+      { "id": "tears", "who": "man", "how": "moving", "text": "Paper on the crack. If it tears, the wall's moved. It always tears.", "tone": "calm, used to it", "later": ["m6/way-up.twelve"] }
     ] },
     { "id": "nine", "from": "9. Nine o'clock", "hears": "city", "lines": [
       { "id": "ring", "who": "shing", "how": "screen", "text": "That's all from me. Check the stove. Ring your mother.", "tone": "warm, winding down" },
-      { "id": "goodnight", "who": "shing", "how": "screen", "text": "Goodnight.", "tone": "tender, to each of them" },
-      { "id": "all", "who": "whole-block", "how": "shout", "han": "晚安！", "text": "Goodnight!", "tone": "happy, all together", "hears": "around" },
+      { "id": "goodnight", "who": "shing", "how": "screen", "text": "Goodnight.", "tone": "tender, to each of them", "later": ["m9/dark.riverside", "m13/glide.goodnight"] },
+      { "id": "all", "who": "whole-block", "how": "shout", "han": "晚安！", "text": "Goodnight!", "tone": "happy, all together", "hears": "around", "later": ["m9/dark.room", "m20/after.goodnight"] },
       { "note": "Tao has Wu's strip in his hand. He has come up here to tell Yun something. She doesn't turn round." },
       { "id": "carrying", "who": "yun", "how": "moving", "text": "First night I've sat down at nine. I'm always carrying somebody.", "tone": "content, tired", "hears": "near" }
     ] },

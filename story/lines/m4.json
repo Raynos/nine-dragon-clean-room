@@ -3,7 +3,7 @@
   "from": "missions/m01-m05.md, M4",
   "scenes": [
     { "id": "landing", "from": "1. Addresses", "hears": "near", "lines": [
-      { "id": "home", "who": "fei", "how": "moving", "text": "He works away. The lamp says he's home.", "tone": "casual, kind" },
+      { "id": "home", "who": "fei", "how": "moving", "text": "He works away. The lamp says he's home.", "tone": "casual, kind", "later": ["m18/knock.bo"] },
       { "id": "empty", "who": "fei", "how": "moving", "text": "If the company thinks a flat's empty, they take it.", "tone": "matter of fact" },
       { "id": "never", "who": "fei", "how": "moving", "text": "I went through the film again. That hand never moves.", "tone": "puzzled" },
       { "note": "On her phone is a plan of the flat, one orange square. Her thumb moves. The lamp goes off. Her thumb moves. It comes on." }
@@ -22,10 +22,10 @@
     ] },
     { "id": "coat-off", "from": "6. The favour", "hears": "near", "lines": [
       { "id": "key", "who": "kang", "how": "moving", "text": "Company key.", "tone": "a warning, low" },
-      { "id": "work", "who": "kang", "how": "moving", "text": "Not me, sir. I work here.", "tone": "gently setting him right", "cue": "kang-clicked" }
+      { "id": "work", "who": "kang", "how": "moving", "text": "Not me, sir. I work here.", "tone": "gently setting him right", "cue": "kang-clicked", "later": ["m7/missing"] }
     ] },
     { "id": "regulars", "from": "7. Minding the door", "hears": "near", "lines": [
-      { "id": "two", "who": "ho", "how": "moving", "text": "Two, please. This is my mother.", "tone": "proud, shy", "cue": "ho-at-the-door" },
+      { "id": "two", "who": "ho", "how": "moving", "text": "Two, please. This is my mother.", "tone": "proud, shy", "cue": "ho-at-the-door", "later": ["m13/lift.mother", "m13/lift.two"] },
       { "id": "threw", "who": "ho-mother", "how": "moving", "text": "Is this the one who threw you off the cable car?", "tone": "sharp" },
       { "id": "told", "who": "ho", "how": "moving", "text": "He did tell me to go inside, Mum.", "tone": "mortified" },
       { "id": "in", "who": "tao", "how": "moving", "text": "Two. Go in.", "tone": "dry, letting them pass" }
@@ -48,11 +48,11 @@
     ] },
     { "id": "coat", "from": "8. The coat", "hears": "near", "lines": [
       { "note": "Three knocks, from the inside. He steps on to the mat before he has thought about it." },
-      { "id": "who", "who": "kang", "how": "moving", "text": "Who is it?", "tone": "formal, out of habit" },
-      { "id": "su-wan", "who": "su-wan", "how": "moving", "text": "Su Wan.", "tone": "an actress, through a door" },
+      { "id": "who", "who": "kang", "how": "moving", "text": "Who is it?", "tone": "formal, out of habit", "later": ["m6/last-scene.who", "m8/show.who"] },
+      { "id": "su-wan", "who": "su-wan", "how": "moving", "text": "Su Wan.", "tone": "an actress, through a door", "later": ["m6/last-scene.su-wan", "m8/show.su-wan"] },
       { "note": "He reaches for the handle, to let her out. The clapping starts. It goes on for a long time." },
       { "id": "end", "who": "woman", "how": "moving", "text": "Oh, Kang. When Su Wan knocks, at the end!", "tone": "in tears", "cue": "doors-open" },
-      { "id": "seat", "who": "kang", "how": "moving", "text": "Don't tell me the play, madam. I've a seat for it one day.", "tone": "quick, courteous" },
+      { "id": "seat", "who": "kang", "how": "moving", "text": "Don't tell me the play, madam. I've a seat for it one day.", "tone": "quick, courteous", "later": ["m8/show.front"] },
       { "id": "more", "who": "kang", "how": "moving", "text": "One more, sir.", "tone": "in earnest", "cue": "eighty-seven" }
     ] },
     { "id": "street-before", "from": "In the street", "hears": "near", "lines": [

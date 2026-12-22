@@ -73,6 +73,14 @@ describe('refuses each of these', () => {
     // and its voice has a caption
     expect(check([], people as People, ['m1/roof.l'], { 'm1/roof.l': 'Go back inside.' }, [out('roof', {})]).wrong).toEqual([]);
   });
+  it('a line kept for something that is not there, or that comes before it', () => {
+    const line = (id: string, later?: string[]): object => ({ id, who: 'tao', how: 'moving', text: 'Go back inside.', ...(later && { later }) });
+    const at = (quest: string, lines: object[]): LinesData => ({ quest, from: '', scenes: [{ id: 'roof', from: '', lines: lines as never[] }] });
+    const found = (later: string[]): string => check([talk([say('fit')])], people as People, [], {}, [at('m1', [line('early')]), at('m4', [line('l', later), line('next')]), at('m6', [line('late')])], ['m7/missing']).wrong.join('\n');
+    expect(found(['m6/roof.late', 'm4/roof.next', 'm7/missing'])).toBe('');
+    expect(found(['m6/roof.lost'])).toContain('m4/roof.l: it is kept for m6/roof.lost, and there is no such');
+    for (const to of ['m1/roof.early', 'm1/broken', 'm4/roof.l']) expect(found([to]), to).toContain('does not come later');
+  });
   it('a stranger to the cast, two lines of one name, and a condition nobody can read', () => {
     expect(wrong(talk([say('l', 'Yes?', 'nobody')]))).toContain('nobody in story/people.json');
     expect(wrong(talk([say('l'), say('l')]))).toContain('two lines have this name');

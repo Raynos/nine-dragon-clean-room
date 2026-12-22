@@ -19,7 +19,8 @@ export function look(folder = HOME) {
   const sounds = inside(voices, '').filter((f) => f !== 'said.json' && !f.endsWith('.DS_Store') && statSync(join(voices, f)).isFile());
   const clips = [...new Set(sounds.flatMap((f) => NAMED.exec(f)?.[1] ?? []))];
   const outside = join(folder, 'story/lines'), homes = inside(outside, '.json'), lines = homes.map((f) => json(join(outside, f)));
-  const found = check(all, json(join(folder, 'story/people.json')), clips, existsSync(said) ? json(said) : {}, lines);
+  const quests = join(folder, 'story/quests'), steps = inside(quests, '.json').map((f) => json(join(quests, f))).flatMap((q) => (q.steps ?? []).map((s) => `${q.id}/${s.id}`));
+  const found = check(all, json(join(folder, 'story/people.json')), clips, existsSync(said) ? json(said) : {}, lines, steps);
   for (const f of sounds) if (!NAMED.test(f)) found.wrong.push(`story/voices/${f}: is not named <quest>/<talk>.<line>.<take>.m4a, so the game would never play it.`);
   homes.forEach((f, i) => { if (`${lines[i].quest}.json` !== f) found.wrong.push(`story/lines/${f}: its quest inside is "${lines[i].quest}". The two must be the same.`); });
   files.forEach((f, i) => { if (all[i].id !== f.replace(/\.json$/, '')) found.wrong.push(`story/talks/${f}: its name inside is "${all[i].id}". The two must be the same.`); });

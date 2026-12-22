@@ -19,7 +19,7 @@
       { "id": "clock", "who": "m10-foreman", "how": "moving", "han": "停不了，是鐘控的！", "text": "It won't stop! It's on the clock!", "tone": "shouting back, frightened" },
       { "note": "Her blade doesn't move. Her eyes do." },
       { "id": "goods", "who": "zhen", "how": "moving", "text": "They've the goods road. They'll be all right.", "tone": "telling herself", "hears": "near" },
-      { "id": "windows", "who": "zhen", "how": "moving", "text": "Come one night. I'll show you their windows.", "tone": "an invitation, meant", "hears": "near" }
+      { "id": "windows", "who": "zhen", "how": "moving", "text": "Come one night. I'll show you their windows.", "tone": "an invitation, meant", "hears": "near", "later": ["m16/sun.windows"] }
     ] },
     { "id": "street-before", "from": "What the street says", "hears": "near", "lines": [
       { "id": "gloves", "who": "street", "how": "street", "text": "They're melting pumps today. Wear your good gloves." },

@@ -28,7 +28,7 @@
       { "id": "one", "who": "zhen", "how": "moving", "text": "The one who reads?", "tone": "the last hope", "cue": "lamps-out" },
       { "id": "bo", "who": "tao", "how": "moving", "text": "Bo. The lamp was Fei. Every night, for Yun.", "tone": "gentle", "cue": "lamps-out" },
       { "note": "She takes her hand off the pipe." },
-      { "id": "station", "who": "tao", "how": "moving", "text": "The old station still runs. It could light everything.", "tone": "quiet", "cue": "off-the-pipe" },
+      { "id": "station", "who": "tao", "how": "moving", "text": "The old station still runs. It could light everything.", "tone": "quiet", "cue": "off-the-pipe", "later": ["m19/three.everything", "m20/every-screen.please"] },
       { "id": "said", "who": "zhen", "how": "moving", "text": "That's what he said.", "tone": "slowly", "cue": "off-the-pipe" },
       { "id": "night", "who": "zhen", "how": "moving", "text": "The night I killed him. He'd won. He turned his back.", "tone": "telling it for the first time", "cue": "off-the-pipe" }
     ] },

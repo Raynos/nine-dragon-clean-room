@@ -11,7 +11,7 @@
       { "note": "The Rail King looks at his watch." }
     ] },
     { "id": "hall", "from": "C. Mrs Fong, before", "hears": "near", "lines": [
-      { "id": "dark", "who": "fong", "how": "moving", "text": "I don't charge for the dark.", "tone": "pleasant", "cue": "the-lamp-goes" },
+      { "id": "dark", "who": "fong", "how": "moving", "text": "I don't charge for the dark.", "tone": "pleasant", "cue": "the-lamp-goes", "later": ["m20/after.lamps"] },
       { "id": "up", "who": "fong", "how": "retry", "text": "Get up, dear. There are people waiting.", "tone": "kind, impatient" }
     ] },
     { "id": "water-main", "from": "E. The water main", "hears": "city", "lines": [

@@ -22,7 +22,7 @@
       { "id": "register", "who": "tao", "how": "moving", "text": "There's a register. I'll look.", "tone": "a promise" },
       { "note": "Eight bars." },
       { "id": "window", "who": "kwan", "how": "moving", "text": "Six men, for that window. Don't tell me that now.", "tone": "the smile going" },
-      { "id": "door", "who": "kwan", "how": "moving", "text": "Sixty-one. Third door.", "tone": "barely breath", "cue": "last-note" },
+      { "id": "door", "who": "kwan", "how": "moving", "text": "Sixty-one. Third door.", "tone": "barely breath", "cue": "last-note", "later": ["m18/street-after.sixty-one"] },
       { "id": "again", "who": "kwan", "how": "retry", "text": "From the top, then.", "tone": "gracious" }
     ] },
     { "id": "pool", "from": "The rule / E. Mok, before", "hears": "near", "lines": [
