@@ -1088,7 +1088,7 @@ room, then used wherever a mission names it.
 | K4a  | One arm, one breath, no sword     | P4                | –    | Done   |
 | K4b  | Dark, silence, arms full          | K4a               | –    | Done   |
 | K5   | Floors and walls that hurt        | P4                | –    | Done   |
-| K6   | Rides: sledge, wheel, cable, lift | P8                | –    | Open   |
+| K6   | Rides: sledge, wheel, cable, lift | P8                | –    | Done   |
 | K7   | Carrying people, and a coffin     | P7                | –    | Done   |
 | K8   | A building that comes apart       | B10a, P7          | 17   | Open   |
 | K9   | Live presses inside a scene       | F1                | –    | Done   |
