@@ -1,0 +1,107 @@
+// K8: a building that comes apart. The rules a mission leans on, and the three grey rooms, each won and each lost.
+import { describe, expect, it } from 'vitest';
+import type { Vec } from '../../src/core/hook';
+import { Physics } from '../../src/core/physics';
+import { APART, Apart, type Happened, type Rider, type SectionSpec } from '../../src/kit/apart';
+import { play, type Bout } from '../../src/kit/bout';
+import { bouts as cliffs, CLIFF, type Cliff } from '../../src/kit/bouts/cliff';
+import { bouts as heaps, type Heap } from '../../src/kit/bouts/heap';
+import { bouts as houses, house, type House } from '../../src/kit/bouts/house';
+import { HAS } from '../../src/foes/plain/figure';
+import { RESIDENTS } from '../../src/kit/apart-view';
+import { M } from '../../src/metrics';
+
+const box = (x: number, y: number, z: number, hx: number, hy: number, hz: number) => ({ x, y, z, hx, hy, hz });
+/** five tiles in a row, two metres each, the middle one the way on */
+const ROW: SectionSpec = { id: 'row', at: { x: 0, y: 0, z: 0 }, axis: 'z', tilt: 0, open: ['x1'], room: { x0: -5, x1: 5, z0: -1, z1: 1 },
+  pieces: [0, 1, 2, 3, 4].map((i) => ({ id: `t${i}`, box: box(-4 + 2 * i, -0.1, 0, 1, 0.1, 1), keeps: i === 2 })), loads: [{ id: 'bed', at: { x: -3, y: 0, z: 0 }, hx: 0.5, hy: 0.4, hz: 0.6 }] };
+class Man implements Rider {
+  grounded = true; hurt = 0; pos: Vec; constructor(x: number) { this.pos = { x, y: 0, z: 0 }; }
+  carry(move: (p: Vec) => Vec): void { this.pos = move(this.pos); }
+  struck(share: number): void { this.hurt += share; }
+}
+async function row(spec = ROW, x = 0): Promise<{ a: Apart; man: Man; log: (Happened & { t: number })[]; run: (secs: number, each?: () => void) => void }> {
+  const phys = await Physics.create(), a = new Apart(phys, [spec]), man = new Man(x), log: (Happened & { t: number })[] = []; let t = 0;
+  a.onHappened((e) => log.push({ ...e, t }));
+  return { a, man, log, run: (secs, each) => { for (let i = 0; i < Math.round(secs / M.tick); i++) { t += M.tick; a.moves([man]); phys.step(); a.tick([man]); each?.(); } } };
+}
+
+describe('the rules of the fall', () => {
+  it('pours dust for two full seconds before anything drops', async () => {
+    const r = await row(); r.run(0.1); expect(r.a.warn('t4')).toBe(true); r.run(3);
+    const dust = r.log.find((e) => e.type === 'dust')!, goes = r.log.find((e) => e.type === 'goes')!;
+    expect(goes.t - dust.t).toBeGreaterThanOrEqual(APART.dust - M.tick * 1.5); expect(goes.t - dust.t).toBeLessThan(APART.dust + 0.1);
+  });
+  it('does not let the way on go before he has been over it', async () => {
+    const r = await row(); r.run(0.1); expect(r.a.warn('t2')).toBe(false); expect(r.a.piece('t2').state).toBe('stands');
+    r.man.pos.x = 2; r.run(0.1); expect(r.a.warn('t2')).toBe(true);
+  });
+  it('would have lost the way on, had it not been marked', async () => {
+    const r = await row({ ...ROW, pieces: ROW.pieces.map((p) => ({ ...p, keeps: false })) }); r.run(0.1); r.a.warn('t2'); r.run(2.2);
+    expect(r.a.on(r.man.pos)).toBeNull();
+  });
+  it('folds behind him and never under him', async () => {
+    const r = await row(ROW, -4); r.a.trail(['t0', 't1', 't2', 't3', 't4'], 2); let bare = 0;
+    r.run(8, () => { r.man.pos.x = Math.min(4, r.man.pos.x + 1.5 * M.tick); if (!r.a.on(r.man.pos)) bare++; });
+    expect(bare).toBe(0); expect(r.a.piece('t0').solid).toBe(false); expect(r.a.piece('t2').solid).toBe(false); expect(r.a.piece('t4').state).toBe('stands');
+  });
+  it('takes whoever stands in it along when it leans, in three to five seconds', async () => {
+    const r = await row(ROW, 3), b = r.a.section('row'); r.a.lean('row', { tilt: -0.2, drop: 1, secs: 1 }); let secs = 0;
+    r.run(6, () => { if (b.moving) secs += M.tick; });
+    expect(secs).toBeGreaterThan(APART.least - 0.1); expect(secs).toBeLessThan(APART.most + 0.1);
+    expect(b.local(r.man.pos).x).toBeCloseTo(3, 2); expect(b.local(r.man.pos).y).toBeCloseTo(0, 2); expect(r.man.pos.y).toBeLessThan(-1);
+  });
+  it('slides its furniture down the slope, over him and out at the open side', async () => {
+    const r = await row(ROW, 1); r.a.lean('row', { tilt: -0.3 }); r.run(9);
+    expect(r.a.section('row').loads[0].state).toBe('over'); expect(r.man.hurt).toBeCloseTo(APART.share, 5);
+    const level = await row(ROW, 1); level.run(9); expect(level.a.section('row').loads[0].state).toBe('stands');
+  });
+  it('groans when he stands about for forty seconds, and drops a corner he is not on', async () => {
+    const r = await row(ROW, -4); r.run(39); expect(r.log.some((e) => e.type === 'groans')).toBe(false); r.run(2);
+    expect(r.log.some((e) => e.type === 'groans')).toBe(true); expect(r.a.piece('t0').state).toBe('stands');
+    expect(r.a.section('row').pieces.some((p) => p.state === 'dust')).toBe(true);
+  });
+  it('drops at once when its ropes give, and is wound up again with him in it', async () => {
+    const r = await row(ROW, 0), s = r.a.section('row'); r.a.gives('row', 0.5); r.run(0.4); expect(s.drop).toBeCloseTo(0.5, 5); expect(r.man.pos.y).toBeCloseTo(-0.5, 5);
+    r.run(1, () => s.wound(0, 0.6)); expect(s.drop).toBe(0); expect(r.man.pos.y).toBeCloseTo(0, 5);
+  });
+});
+
+const go = <G>(room: Bout<any>, how: string, secs: number, seed = 1) => play(room, { how, seed, secs }).then((r) => ({ ...r, g: r.game as unknown as G }));
+describe('a house he fights his way down through (M6)', () => {
+  it('four sections and fifty metres, with everybody out, whatever the seed', { timeout: 400_000 }, async () => {
+    for (const seed of [1, 2, 3]) {
+      let foesAt = 0, most = 0;
+      const r = await play(houses[0], { how: 'well', seed, secs: 260, each: (_s, g, t) => { const k = g as House; if (k.up.length) { most = Math.max(most, t - foesAt); } else foesAt = t; } }), g = r.game as House;
+      expect(g.ended, `seed ${seed}, in ${g.part}`).toBe('done'); expect(g.saved).toBe(8); expect(r.fight.hero.pos.y).toBeLessThan(1);
+      expect(g.apart.sections.filter((s) => Math.abs(s.tilt) > 0.03).length).toBe(4);
+      expect(g.rescues).toHaveLength(4); expect(Math.max(...g.rescues)).toBeLessThan(5);
+      expect(most, 'one fight').toBeLessThan(60); // (nobody is left standing where no foot can go)
+    }
+  });
+  it('is lost by whoever stands there, and by whoever sees no dust and stops no blow', { timeout: 200_000 }, async () => {
+    for (const how of ['idle', 'blind']) expect((await go<House>(houses[0], how, 120)).g.ended, how).toBe('failed');
+  });
+  it('always leaves one way on: every floor has one that keeps or goes down with him', () => {
+    const [flat, , hall, stair, old] = house(), way = (s: SectionSpec, id: string) => s.pieces.filter((p) => p.id.startsWith(id)).some((p) => p.keeps || p.sinks);
+    for (const id of ['a-', 'b-']) expect(way(flat, id)).toBe(true); for (const f of [0, 1, 2, 3, 4]) expect(way(hall, `c${f}`)).toBe(true);
+    expect(stair.pieces.filter((p) => p.id.startsWith('d-i')).every((p) => p.keeps)).toBe(true); expect(old.pieces.every((p) => p.keeps)).toBe(true);
+  });
+});
+it('those who live there have a body to be drawn with', () => { expect(RESIDENTS.filter((id) => !HAS(id))).toEqual([]); expect(HAS('granny')).toBe(false); });
+describe('inside the heap (M7)', () => {
+  it('whoever listens never takes the wrong lane; whoever does not falls, and gets out again', { timeout: 200_000 }, async () => {
+    const well = await go<Heap>(heaps[0], 'well', 90), deaf = await go<Heap>(heaps[0], 'deaf', 150);
+    expect(well.g.ended).toBe('done'); expect(well.g.wrong).toBe(0);
+    expect(deaf.g.ended).toBe('done'); expect(deaf.g.wrong).toBeGreaterThan(0); expect(deaf.t).toBeGreaterThan(well.t);
+  });
+  it('gives him back every time the drain has him', { timeout: 100_000 }, async () => { const r = await go<Heap>(heaps[0], 'tries', 120); expect(r.g.taken).toBeGreaterThanOrEqual(2); expect(r.g.ended).toBe('done'); });
+});
+describe('eighty-eight houses (M15)', () => {
+  it('are wound back up, and the ratchet keeps whole turns only', { timeout: 100_000 }, async () => {
+    let low = 0; const r = await play(cliffs[0], { how: 'well', seed: 1, secs: 60, each: (_s, g) => { low = Math.max(low, (g as Cliff).apart.section('village').drop); } }), g = r.game as Cliff;
+    expect(low).toBeCloseTo(CLIFF.drops, 5); expect(g.ended).toBe('done'); expect(g.apart.section('village').drop).toBe(0); expect(g.both).toBe(true);
+    const half = await go<Cliff>(cliffs[0], 'lets go', 60); expect(half.g.turns).toBe(0); expect(half.g.ended).toBe('failed');
+  });
+  it('go over the edge when nobody takes the rope', { timeout: 60_000 }, async () => { expect((await go<Cliff>(cliffs[0], 'idle', 60)).g.ended).toBe('failed'); });
+});
