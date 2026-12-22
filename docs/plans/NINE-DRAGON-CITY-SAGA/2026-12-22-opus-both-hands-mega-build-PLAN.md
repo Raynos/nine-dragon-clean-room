@@ -603,13 +603,13 @@ wind on.
 
 | Row  | Work                              | Needs             | Look | State  |
 |------|-----------------------------------|-------------------|------|--------|
-| W1   | FOUNDATIONS.md: the facts beneath | –                 | –    | Open   |
-| W2a  | Mission file M1 to M5             | W1                | –    | Open   |
-| W2b  | Mission file M6 to M10            | W1                | –    | Open   |
-| W2c  | Mission file M11 to M15           | W1                | –    | Open   |
-| W2d  | Mission file M16 to M20           | W1                | –    | Open   |
-| W3   | Side stories, and NAMES.md        | W1                | –    | Open   |
-| W4   | Codex Astra reviews it all again  | W2, W3            | –    | Open   |
+| W1   | FOUNDATIONS.md: the facts beneath | –                 | –    | Done   |
+| W2a  | Mission file M1 to M5             | W1                | –    | Done   |
+| W2b  | Mission file M6 to M10            | W1                | –    | Done   |
+| W2c  | Mission file M11 to M15           | W1                | –    | Done   |
+| W2d  | Mission file M16 to M20           | W1                | –    | Done   |
+| W3   | Side stories, and NAMES.md        | W1                | –    | Done   |
+| W4   | Codex Astra reviews it all again  | W2, W3            | –    | Done   |
 | W5   | K and M rows match the missions   | W4                | –    | Open   |
 
 **Proof.** The owner's rulings in
