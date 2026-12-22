@@ -17,6 +17,7 @@ import { says } from '../cabin';
 import { partsOf, type Parts } from '../../yard/parts';
 import { headed, Standing } from '../standing';
 import { KANG } from './kang-look';
+import { YUN } from './yun-look';
 import { groundAt } from './stair';
 import { downTo } from './gate';
 import { sign } from './signs';
@@ -25,7 +26,7 @@ const DARK: RGB = [0.014, 0.012, 0.012], GREY: RGB = [0.2, 0.2, 0.21], LEGS: RGB
 const plain = (coat: RGB, hem: number, legs: RGB, hair: Outfit['hair'], more: Partial<Outfit> = {}): Outfit => ({ coat: { col: coat, trim: coat.map((v) => v * 0.6) as RGB, hem, flare: 0.08, sleeve: 1.8, sash: null, belt: null }, trousers: legs, boots: { col: BOOT, top: 1.2, sole: 0.016 }, bracers: null, scarf: null, hat: null, sword: false, hook: false, hair, held: null, ...more });
 /** (the looks they have in the kit's rooms, src/kit/people.ts) */
 export const ROLES = {
-  yun: { seed: 23, params: { height: 1.66, build: 0.25, muscle: 0.75, sex: 1, age: 26, skin: 0.5 }, outfit: plain([0.16, 0.09, 0.045], 0.72, [0.035, 0.05, 0.045], { col: DARK, style: 'bun' }, { wraps: [0.4, 0.36, 0.28] }) },
+  yun: YUN,
   peng: { seed: 61, params: { height: 1.56, build: 0.3, muscle: -0.2, sex: 1, age: 63, skin: 0.4 }, outfit: plain([0.24, 0.05, 0.07], 0.66, LEGS, { col: GREY, style: 'bun' }) },
   mother: { seed: 74, params: { height: 1.62, build: -0.2, muscle: 0, sex: 1, age: 29, skin: 0.4 }, outfit: plain([0.2, 0.22, 0.26], 0.6, LEGS, { col: DARK, style: 'long' }) },
   father: { seed: 77, params: { height: 1.73, build: 0.05, muscle: 0.2, sex: 0, age: 32, skin: 0.44 }, outfit: plain([0.05, 0.1, 0.14], 0.74, LEGS, { col: DARK, style: 'short' }) },
@@ -58,7 +59,7 @@ export class Folk implements Extra {
   static of(game: Game): Folk { let f = folks.get(game); if (!f) folks.set(game, (f = new Folk(game))); return f; }
   get(who: Who, parts?: Parts): Standing {
     let s = this.all.get(who); if (s) return s;
-    s = new Standing(this.game.scene, ROLES[who], { x: 0, z: 0, facing: 0 }, { parts }); s.looks = () => this.game.hero.pos; s.speaks = () => this.talk !== null && says(this.talk, this.game.line) === who; this.all.set(who, s); if (who === 'kang') { this.holds('kang', 'bar'); void headed(s.body, 'kang'); } return s;
+    s = new Standing(this.game.scene, ROLES[who], { x: 0, z: 0, facing: 0 }, { parts }); s.looks = () => this.game.hero.pos; s.speaks = () => this.talk !== null && says(this.talk, this.game.line) === who; this.all.set(who, s); if (who === 'kang') { this.holds('kang', 'bar'); void headed(s.body, 'kang'); } else if (who === 'yun') void headed(s.body, 'yun'); return s;
   }
   /** They are made now, one after the other, for a later beat: head and face by the worker, their shaders between the pictures. Made in the picture they first stand in, they are a jolt of half a second */
   async readies(...who: Who[]): Promise<void> {

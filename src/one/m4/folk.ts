@@ -8,14 +8,13 @@ export { FONG } from '../folk';
 export { FEI } from '../m2/folk';
 export { SERGEANT } from '../../foes/clips/crew';
 export { KANG };
+export { YUN } from '../m3/yun-look';
 const hex = (h: number): RGB => [h >> 16, (h >> 8) & 255, h & 255].map((v) => (v / 255) ** 2.2) as RGB;
 const HAIR = hex(0x17130f), GREY = hex(0x9a9791), INK = hex(0x1b1b20);
 const plain = (coat: RGB, hem: number, legs: RGB, hair: Outfit['hair'], more: Partial<Outfit> = {}): Outfit => ({
   coat: { col: coat, trim: coat.map((v) => v * 0.6) as RGB, hem, flare: 0.08, sleeve: 1.8, sash: null, belt: null }, trousers: legs, boots: { col: hex(0x2b2724), top: 1.2, sole: 0.02 },
   bracers: null, scarf: null, hat: null, sword: false, hook: false, hair, held: null, ...more,
 });
-/** strong as a porter, her hair up, a sleeveless blue work coat */
-export const YUN: GangRole = { seed: 961, params: { sex: 1, age: 29, height: 1.7, build: 0.35, muscle: 0.75, skin: 0.42, legRatio: 0.1, face: { jawWidth: 0.2, cheek: 0.3, eyeSize: 0.2, fat: 0.1 } }, outfit: plain(hex(0x2f5673), 0.66, hex(0x3a3630), { col: HAIR, style: 'bun' }, { wraps: hex(0xb9a27c) }) };
 /** the red coat folded away: a brown cardigan, and nowhere to put his hands. The cap stays on: his finished head has no hair under it */
 export const GUEST: GangRole = { ...KANG, outfit: { ...KANG.outfit, coat: { col: hex(0x6b4a30), trim: hex(0x54391f), hem: 0.78, flare: 0.03, sleeve: 1.8, sash: null, belt: null }, wraps: null } };
 /** a clear raincoat, a wide clear hat, two short curved knives */
