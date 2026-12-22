@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T12:06:56.024376+00:00",
+  "updated": "2026-12-22T12:12:08.508315+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -5120,11 +5120,14 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village-sun-thread-diamond-kite-v2",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
-      "alternateSource": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-produce"
+      "alternateSource": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-produce",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village"
+      ]
     },
     {
       "id": "kite-village.fabric-kite-tail",
@@ -16095,10 +16098,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-west-market-celadon-root-apothecary-sign-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2"
+      ]
     },
     {
       "id": "shop-signs-v2.spring-fruit",
@@ -16562,10 +16568,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Static decorative prototype; not operational or gameplay",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-furnace-cinder-swifts-curved-extractor-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward"
+      ]
     },
     {
       "id": "furnace-ward.inert-slag-cart",
@@ -16597,10 +16606,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Static decorative prototype; not operational or gameplay",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-indigo-foundry-cast-stock-rack",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward"
+      ]
     },
     {
       "id": "furnace-ward.iron-trestle",
@@ -16856,10 +16868,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/roof-services-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-water-tower-village-tricolor-nine-09-decorative-pipe-rack-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/roof-services-v2"
+      ]
     },
     {
       "id": "rain-works-weather.retractable-striped-canvas",
@@ -18723,10 +18738,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-v1",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pale-rill-west-market-noodle-bowl-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-v1"
+      ]
     },
     {
       "id": "ceramics-v1.celadon-vase",
@@ -20619,10 +20637,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/visitor-hospitality",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-cupped-moon-22-low-tea-table-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/visitor-hospitality"
+      ]
     },
     {
       "id": "visitor-hospitality.layered-storage-chest",
@@ -31010,6 +31031,146 @@
     }
   ],
   "packs": [
+    {
+      "name": "Water Tower Village • Tricolor Nine 09 decorative pipe rack",
+      "desc": "Exact rooftop legacy module with three genuinely closed colored curved shapes, seated bronze ferrules, three sculpted open spoke wheels, backed ceramic plaque and two fitted stone pad supports. Three verified geometry levels, deterministic editable source and seven actual native WebGL images, matched to exact archived pool source replay. Nonfunctional static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-water-tower-village-tricolor-nine-09-decorative-pipe-rack-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-water-tower-village-tricolor-nine-09-decorative-pipe-rack-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-water-tower-village-tricolor-nine-09-decorative-pipe-rack-v2-2.webp",
+        "previews/ultra-water-tower-village-tricolor-nine-09-decorative-pipe-rack-v2-3.webp",
+        "previews/ultra-water-tower-village-tricolor-nine-09-decorative-pipe-rack-v2-4.webp",
+        "previews/ultra-water-tower-village-tricolor-nine-09-decorative-pipe-rack-v2-5.webp",
+        "previews/ultra-water-tower-village-tricolor-nine-09-decorative-pipe-rack-v2-6.webp",
+        "previews/ultra-water-tower-village-tricolor-nine-09-decorative-pipe-rack-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Celadon Root • West Market Leung Dispensary",
+      "desc": "Original-fit bilingual apothecary fascia in jade porcelain and rubbed elm with a true raised botanical emblem and four patinated corner fasteners. Three validated static GLBs, editable procedural source, an exact archived donor comparison, and four actual WebGL captures in a 3D West Market proof storefront.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-west-market-celadon-root-apothecary-sign-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-west-market-celadon-root-apothecary-sign-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-west-market-celadon-root-apothecary-sign-v2-2.webp",
+        "previews/ultra-west-market-celadon-root-apothecary-sign-v2-3.webp",
+        "previews/ultra-west-market-celadon-root-apothecary-sign-v2-4.webp",
+        "previews/ultra-west-market-celadon-root-apothecary-sign-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Sun Thread • Kite Village diamond sun kite",
+      "desc": "P1 Kite Village diamond kite: a bowed, physically double-sided sail with an original sunrise print, sewn perimeter, fixed bent bamboo ribs, weighted cedar cradle and one woven cinnabar streamer. Exact signed KV01 footprint and three native-validated LODs, with original swallow and koi untouched as context.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village-sun-thread-diamond-kite-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/kite-village-sun-thread-diamond-kite-v2-1.webp",
+      "morePreviews": [
+        "previews/kite-village-sun-thread-diamond-kite-v2-2.webp",
+        "previews/kite-village-sun-thread-diamond-kite-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Cinder Swifts No.02 Extractor · Furnace Ward",
+      "desc": "Exact-fit independent Furnace Ward hood with four riveted feet, open bay, folded blue enamel, surface-worn nickel, cast brass collars, and decorative sealed flange. Three tested LODs with deterministic source and matched native shots against the byte-identical archived original; static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-furnace-cinder-swifts-curved-extractor-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-furnace-cinder-swifts-curved-extractor-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-furnace-cinder-swifts-curved-extractor-v2-2.webp",
+        "previews/ultra-furnace-cinder-swifts-curved-extractor-v2-3.webp",
+        "previews/ultra-furnace-cinder-swifts-curved-extractor-v2-4.webp",
+        "previews/ultra-furnace-cinder-swifts-curved-extractor-v2-5.webp",
+        "previews/ultra-furnace-cinder-swifts-curved-extractor-v2-6.webp",
+        "previews/ultra-furnace-cinder-swifts-curved-extractor-v2-7.webp",
+        "previews/ultra-furnace-cinder-swifts-curved-extractor-v2-8.webp",
+        "previews/ultra-furnace-cinder-swifts-curved-extractor-v2-9.webp",
+        "previews/ultra-furnace-cinder-swifts-curved-extractor-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Furnace Ward • Indigo Foundry No. 28 cast-stock rack",
+      "desc": "Standalone remaster of the exact historical cast-stock cooling rack. Chipped red oxide frame, folded turquoise trays with distinct solid cold stock, open bays and rear cross-bracing, with a bilingual enamel header and brass details. Exact native historic workshop display and genuine original archive comparison. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-indigo-foundry-cast-stock-rack",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-indigo-foundry-cast-stock-rack-1.webp",
+      "morePreviews": [
+        "previews/ultra-indigo-foundry-cast-stock-rack-2.webp",
+        "previews/ultra-indigo-foundry-cast-stock-rack-3.webp",
+        "previews/ultra-indigo-foundry-cast-stock-rack-4.webp",
+        "previews/ultra-indigo-foundry-cast-stock-rack-5.webp",
+        "previews/ultra-indigo-foundry-cast-stock-rack-6.webp"
+      ]
+    },
+    {
+      "name": "Cloud Terrace • Cupped Moon 22 low tea table",
+      "desc": "Exact-fit pedestal table with seated jade lacquer, solid turned elm lip, actual curved radial legs with ear-clamps, and a finely inlaid five-petal brass detail. Three verified metric LODs and editable deterministic source; seven sharp native WebGL images with the exact historical standalone comparator and unchanged arc-stage adjacent furniture. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-cupped-moon-22-low-tea-table-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cloud-terrace-cupped-moon-22-low-tea-table-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cloud-terrace-cupped-moon-22-low-tea-table-v2-2.webp",
+        "previews/ultra-cloud-terrace-cupped-moon-22-low-tea-table-v2-3.webp",
+        "previews/ultra-cloud-terrace-cupped-moon-22-low-tea-table-v2-4.webp",
+        "previews/ultra-cloud-terrace-cupped-moon-22-low-tea-table-v2-5.webp",
+        "previews/ultra-cloud-terrace-cupped-moon-22-low-tea-table-v2-6.webp",
+        "previews/ultra-cloud-terrace-cupped-moon-22-low-tea-table-v2-7.webp"
+      ]
+    },
+    {
+      "name": "West Market • Pale Rill noodle bowl",
+      "desc": "Exact legacy ivory noodle bowl remaster: kiln-fired iron slip, a real open and concave deep well, rolled rim, undercut stamped foot and fully closed ceramic thickness. Three independently reimported geometry tiers and eleven labeled native WebGL evidence frames including the actual original archived LOD2 under matched light and camera. Table, chopsticks and ruler are scenery only; no gameplay or liquid simulation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pale-rill-west-market-noodle-bowl-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pale-rill-west-market-noodle-bowl-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pale-rill-west-market-noodle-bowl-v2-2.webp",
+        "previews/ultra-pale-rill-west-market-noodle-bowl-v2-3.webp",
+        "previews/ultra-pale-rill-west-market-noodle-bowl-v2-4.webp",
+        "previews/ultra-pale-rill-west-market-noodle-bowl-v2-5.webp",
+        "previews/ultra-pale-rill-west-market-noodle-bowl-v2-6.webp",
+        "previews/ultra-pale-rill-west-market-noodle-bowl-v2-7.webp",
+        "previews/ultra-pale-rill-west-market-noodle-bowl-v2-8.webp",
+        "previews/ultra-pale-rill-west-market-noodle-bowl-v2-9.webp",
+        "previews/ultra-pale-rill-west-market-noodle-bowl-v2-10.webp",
+        "previews/ultra-pale-rill-west-market-noodle-bowl-v2-11.webp"
+      ]
+    },
     {
       "name": "Morrow • Cloud Terrace Visitor Settee",
       "desc": "Original-fit carved walnut and jade visitor bench with separate tailored indigo cushions, embroidered rust bolsters, rounded arms and wave apron. Three validated static GLBs, editable model source, exact archived before-and-after and four native WebGL2 angles in the historic Cloud Terrace stage.",
