@@ -59,7 +59,7 @@ def fish(m, i, at, along, up, length, fat=.16, n=8, both=False, tint=(1, 1, 1)):
 
 def crab(m, at, right, up, wide, tint=(1, 1, 1)):
     """seen from above in its picture: legs and claws flat, its shell a dome over them; `up` is where it looks"""
-    im, own, w, h = cut(CRAB); m.pictures['fish crab'] = im; right, up = unit(right), unit(up); out = [right[1] * up[2] - right[2] * up[1], right[2] * up[0] - right[0] * up[2], right[0] * up[1] - right[1] * up[0]]
+    im, own, w, h = cut(CRAB); m.pictures['fish crab'] = im.point(lambda q: min(255, round((q / 255) ** .72 * 255))); right, up = unit(right), unit(up); out = [right[1] * up[2] - right[2] * up[1], right[2] * up[0] - right[0] * up[2], right[0] * up[1] - right[1] * up[0]]
     put = lambda u, v, z: add(at, by(right, (u - .5) * wide), by(up, (.5 - v) * wide * h / w), by(out, z)); n = 9
     for a in range(n):  # (upright strips of the picture, each as high as the crab is there: legs and claws in pieces)
         c0, c1 = a / n, (a + 1) / n; runs = []; col = [sum((c, b) in own for c in range(int(c0 * w), int(c1 * w), 2)) * 2 > (c1 - c0) * w * .35 for b in range(h)] + [False]; start = None
@@ -68,11 +68,11 @@ def crab(m, at, right, up, wide, tint=(1, 1, 1)):
             if not f and start is not None:
                 if b - start > h * .05: runs.append((start / h, b / h))
                 start = None
-        for v0, v1 in runs: m.quad('fish crab', put(c0, v1, .012), put(c1, v1, .012), put(c1, v0, .012), put(c0, v0, .012), ((c0, v1), (c1, v1), (c1, v0), (c0, v0)), tint, [out] * 4)
+        for v0, v1 in runs: m.quad('fish crab', put(c0, v1, .03), put(c1, v1, .03), put(c1, v0, .03), put(c0, v0, .03), ((c0, v1), (c1, v1), (c1, v0), (c0, v0)), tint, [out] * 4)
     ring = lambda e, r, z: put(.5 + math.cos(e) * r * .29, .52 - math.sin(e) * r * .3, z); uv = lambda e, r: (.5 + math.cos(e) * r * .29, .52 - math.sin(e) * r * .3)
     for j in range(10):
         e, f = j / 10 * math.tau, (j + 1) / 10 * math.tau; o = lambda t, s: unit(add(by(out, 1), by(right, math.cos(t) * s), by(up, math.sin(t) * s)))
-        m.quad('fish crab', ring(e, 1, .008), ring(f, 1, .008), ring(f, .6, wide * .12), ring(e, .6, wide * .12), (uv(e, 1), uv(f, 1), uv(f, .6), uv(e, .6)), tint, [o(e, 1.2), o(f, 1.2), o(f, .5), o(e, .5)]); c = put(.5, .52, wide * .15)
+        m.quad('fish crab', ring(e, 1, .025), ring(f, 1, .025), ring(f, .6, wide * .12), ring(e, .6, wide * .12), (uv(e, 1), uv(f, 1), uv(f, .6), uv(e, .6)), tint, [o(e, 1.2), o(f, 1.2), o(f, .5), o(e, .5)]); c = put(.5, .52, wide * .15)
         m.quad('fish crab', ring(e, .6, wide * .12), ring(f, .6, wide * .12), c, c, (uv(e, .6), uv(f, .6), (.5, .52), (.5, .52)), tint, [o(e, .5), o(f, .5), out, out])
 
 
