@@ -10,7 +10,7 @@ type Row = readonly number[];
 const RAD = Math.PI / 180, { boxes, flights, bars } = cut as unknown as { boxes: Row[]; flights: Row[]; bars: Row[] };
 const MOSS: Paint = { scan: 'tile-white', tint: [0.3, 0.38, 0.26], grime: 1, wet: 0.9 }, RUST: Paint = { ...P.iron, tint: [0.62, 0.3, 0.17] };
 /** The wet market this hall was: each tiled block is a fishmonger's, with a steel lip, two empty basins in its top, and a pipe rail with hooks at its back. +z looks to the water's middle */
-function stall({ shape }: Set4, x: number, y: number, z: number, l: number, h: number, w: number, deg: number): void {
+export function stall({ shape }: Set4, x: number, y: number, z: number, l: number, h: number, w: number, deg: number): void {
   const L = l / 2, W = w / 2, H = h / 2; shape.at([x, y, z], deg, () => {
     shape.box([-L - 0.02, -y, -W - 0.02], [L + 0.02, 0.22 - y, W + 0.02], MOSS); shape.box([-L - 0.07, H - 0.05, W - 0.14], [L + 0.07, H + 0.03, W + 0.07], P.stone, { bevel: 0.02 });
     for (const q of [-1, 0, 1]) shape.box([q * (L - 0.06) - 0.07, H - 0.02, -W], [q * (L - 0.06) + 0.07, H + 0.16, W - 0.14], P.counter, { bevel: 0.02 });
