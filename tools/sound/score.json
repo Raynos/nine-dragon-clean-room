@@ -1,0 +1,93 @@
+{
+  "fight": {
+    "caption": "Global Metadata: epic orchestral wuxia battle music, action film score, 132 BPM, 4/4, D minor, relentless, heroic, high fidelity, wide cinematic mix. Vocal Details: purely instrumental, no singing, no choir, no voice. Arrangement: thunderous taiko and Chinese dagu war drums pounding on every beat from the very first bar to the last, driving sixteenth-note cello and double bass ostinato, fast pipa runs, bold solo erhu melody, French horns and trombones. Full energy all the way through, constant drums, no quiet intro, no breakdown, no fade out.",
+    "lyrics": "[Instrumental]\n[Chorus]\n[Instrumental]\n[Chorus]\n[Instrumental]",
+    "seconds": 70,
+    "seeds": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "fight-b": {
+    "caption": "Global Metadata: hybrid orchestral action score, rooftop sword fight, 120 BPM, 4/4, D minor, tense, serious, dangerous, cool, high fidelity. Vocal Details: purely instrumental, no singing, no choir, no voice. Arrangement: big steady ensemble drums playing the same driving pattern in every bar, deep pulsing low strings and synth bass, sharp plucked pipa riff, staccato violins, brass stabs. Loop-like, constant groove and steady loudness from start to end, no intro, no breakdown, no fade out.",
+    "lyrics": "[Instrumental]\n[Instrumental]\n[Instrumental]\n[Instrumental]",
+    "seconds": 70,
+    "seeds": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "street-middle": {
+    "caption": "Global Metadata: quiet cinematic underscore for walking through a crowded vertical city at dusk, 76 BPM, 4/4, D minor pentatonic, warm, thoughtful, a little lonely, high fidelity. Vocal Details: purely instrumental, no singing, no voice. Arrangement: soft strings, sparse pipa, solo erhu melody, a gentle low drum. Calm and even from start to end, no climax, no fade out.",
+    "lyrics": "[Instrumental]\n[Instrumental]\n[Instrumental]",
+    "seconds": 80,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "stable": "Quiet cinematic underscore, crowded old city at dusk, soft warm strings, sparse pipa, solo erhu melody, gentle low hand drum, thoughtful, D minor pentatonic, 80 BPM. Instrumental, no vocals. High quality, wide cinematic mix."
+  },
+  "street-top": {
+    "caption": "Global Metadata: majestic orchestral film score, standing at the top of a towering city in morning sun above the clouds, 72 BPM, 4/4, D major, noble, open, bright, high fidelity. Vocal Details: wordless choir pads only, no lyrics. Arrangement: warm French horns, high shimmering strings, soft choir, harp, no drum kit. Even from start to end, no fade out.",
+    "lyrics": "[Instrumental]\n[Instrumental]\n[Instrumental]",
+    "seconds": 80,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "stable": "Majestic orchestral film score above the clouds in morning sun, warm French horns, high shimmering strings, soft wordless choir, harp, noble, open, D major, 72 BPM. High quality, wide cinematic mix."
+  },
+  "street-bottom": {
+    "caption": "Global Metadata: dark cinematic underscore for the bottom of a drowned city where no sun comes, 60 BPM, 4/4, D minor, uneasy, heavy, patient, high fidelity. Vocal Details: purely instrumental, no singing, no voice. Arrangement: low cellos and double basses, deep slow drums far away, bowed metal, a bass clarinet. Even from start to end, no climax, no fade out.",
+    "lyrics": "[Instrumental]\n[Instrumental]\n[Instrumental]",
+    "seconds": 80,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "stable": "Dark slow cinematic underscore deep under a drowned city, low cellos and basses, slow deep drums far away, bass clarinet, bowed metal, uneasy, D minor, 60 BPM. Instrumental, no vocals. High quality, wide cinematic mix."
+  },
+  "fight-c": {
+    "stable": "Epic orchestral action film score, sword fight, thunderous taiko and dagu war drums driving in every bar, relentless staccato cello and double bass ostinato, brass stabs, pipa riff, erhu melody, D minor, 120 BPM. Instrumental, no vocals. High quality, wide cinematic mix.",
+    "seconds": 96,
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "fight-d": {
+    "stable": "Dark heroic wuxia battle music, big ensemble war drums with a steady driving groove, pulsing low strings, fast plucked pipa, bold French horns, tense, serious, D minor, 132 BPM. Instrumental, no vocals. High quality, wide cinematic mix.",
+    "seconds": 96,
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "duel": {
+    "stable": "Solo violin plays one clear sad simple melody, alone, then low strings and slow war drums join under it, a duel between two old friends, serious, restrained, film score, D minor, 90 BPM. Instrumental, no vocals. High quality, wide cinematic mix.",
+    "seconds": 96,
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  }
+}

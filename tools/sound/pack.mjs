@@ -1,0 +1,60 @@
+// Levels the takes that are good, writes them small, and puts them where the game finds them.
+//   node tools/sound/pack.mjs voices  jobs.json lines/          story/voices/<quest>/<talk>.<line>.<take>.m4a and said.json
+//   node tools/sound/pack.mjs auditions jobs.json lines/        src/sound/files/auditions/
+//   node tools/sound/pack.mjs effects effects/                  src/sound/files/effects/<name>.<take>.m4a
+//   node tools/sound/pack.mjs loop    fight.3/ fight            src/sound/files/loops/<name>.<layer>.m4a and <name>.json
+// lines/ holds heard.json from hear.py: a take that was not heard word for word is left out. So is one named in bad.json.
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { measure, write } from './audio.mjs';
+
+const HOME = join(import.meta.dirname, '../..'), FILES = join(HOME, 'src/sound/files');
+const json = (path) => JSON.parse(readFileSync(path, 'utf8'));
+const save = (path, data) => { mkdirSync(join(path, '..'), { recursive: true }); writeFileSync(path, `${JSON.stringify(data, null, 1)}\n`); };
+
+/** how loud the voiced half of a line is, dB. A line spoken quietly stays a little quieter */
+const SPEECH = -19, HUSHED = -22;
+const [what, ...rest] = process.argv.slice(2);
+
+function voice(from, to, hushed) {
+  const m = measure(from), gain = (hushed ? HUSHED : SPEECH) - m.voiced;
+  // cut the silence at both ends, lift, and let the limiter take the few peaks that go over
+  const start = Math.max(0, m.head - 0.04), end = Math.min(m.secs, m.secs - m.tail + 0.12);
+  write(from, to, `atrim=${start.toFixed(3)}:${end.toFixed(3)},asetpts=PTS-STARTPTS,highpass=f=70,volume=${gain.toFixed(2)}dB,alimiter=limit=0.8:level=0:attack=2:release=60,afade=t=in:d=0.01,afade=t=out:st=${(end - start - 0.05).toFixed(3)}:d=0.05`);
+  return m;
+}
+
+if (what === 'voices' || what === 'auditions') {
+  const [jobs, lines] = rest, heard = json(join(lines, 'heard.json')), said = {}, left = [];
+  const bad = existsSync(join(lines, 'bad.json')) ? json(join(lines, 'bad.json')) : [];
+  let n = 0;
+  for (const job of json(jobs)) {
+    if (job.id.includes('/') !== (what === 'voices')) continue;
+    let take = 0;
+    for (let t = 1; existsSync(join(lines, `${job.id}.${t}.wav`)); t++) {
+      const id = `${job.id}.${t}`, h = heard[id];
+      if (!h || h.error > 0 || bad.includes(id)) { left.push(`${id}: ${h?.error ? `heard "${h.heard}"` : bad.includes(id) ? 'rings' : 'was not listened to'}`); continue; }
+      if (take === 3) continue;
+      voice(join(lines, `${id}.wav`), join(what === 'voices' ? join(HOME, 'story/voices') : join(FILES, 'auditions'), `${job.id}.${++take}.m4a`), /^\[(?:quiet|soft|whisper)/.test(job.text));
+      n++;
+    }
+    if (take) said[job.id] = job.caption; else left.push(`${job.id}: no good take at all`);
+  }
+  save(what === 'voices' ? join(HOME, 'story/voices/said.json') : join(FILES, 'auditions/said.json'), said);
+  console.log(`${n} takes of ${Object.keys(said).length} lines written.${left.length ? `\nLeft out:\n  ${left.join('\n  ')}` : ''}`);
+} else if (what === 'effects') {
+  const [folder] = rest, picks = json(join(import.meta.dirname, 'picks.json'));
+  for (const [name, pick] of Object.entries(picks)) pick.takes.forEach((cut, i) => {
+    const from = join(folder, `${cut.file}.wav`), to = join(FILES, `effects/${name}.${i + 1}.m4a`), long = cut.to - cut.from;
+    write(from, to, `atrim=${cut.from}:${cut.to},asetpts=PTS-STARTPTS,highpass=f=30,volume=${cut.gain}dB,alimiter=limit=0.89:level=0:attack=1:release=50,afade=t=in:d=0.003,afade=t=out:st=${Math.max(0, long - (cut.fade ?? 0.08)).toFixed(3)}:d=${cut.fade ?? 0.08}`, { kbps: 80 });
+  });
+  console.log(`${Object.values(picks).reduce((n, p) => n + p.takes.length, 0)} takes of ${Object.keys(picks).length} effects written.`);
+} else if (what === 'loop') {
+  const [folder, name, lufs = '-18'] = rest, fact = json(join(folder, 'loop.json'));
+  const layers = readdirSync(folder).filter((f) => f.endsWith('.wav') && f !== 'whole.wav').map((f) => f.slice(0, -4));
+  // one gain for every layer, so that together they are the piece as it was recorded
+  const gain = Number(lufs) - measure(join(folder, 'whole.wav')).loud;
+  for (const layer of layers) write(join(folder, `${layer}.wav`), join(FILES, `loops/${name}.${layer}.m4a`), `volume=${gain.toFixed(2)}dB,alimiter=limit=0.89:level=0:attack=2:release=80`, { kbps: 112, channels: 2 });
+  save(join(FILES, `loops/${name}.json`), { secs: fact.secs, pad: fact.pad, bpm: fact.bpm, bars: fact.bars, layers });
+  console.log(name, fact.secs, 's', layers.join(', '), `lifted ${gain.toFixed(1)} dB`);
+} else { console.error('voices, auditions, effects or loop'); process.exitCode = 1; }

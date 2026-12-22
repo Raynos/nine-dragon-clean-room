@@ -1,0 +1,47 @@
+{
+  "tao-a": {
+    "design": "A man of thirty-four with a low, dry, quiet voice, slightly rough, unhurried, close to the microphone, neutral accent, serious, never pushes",
+    "seed": 11,
+    "say": "I walked here from the river. It took most of the night. Nobody asked me why, and I didn't tell them."
+  },
+  "tao-b": {
+    "design": "A man in his mid thirties, a clear light baritone, calm and wry, soft spoken, a dangerous man who has nothing to prove, natural conversational delivery",
+    "seed": 22,
+    "say": "I walked here from the river. It took most of the night. Nobody asked me why, and I didn't tell them."
+  },
+  "tao-c": {
+    "design": "A man of about forty with a deep, weathered, gravelly voice, tired and spare, very quiet, speaks slowly",
+    "seed": 33,
+    "say": "I walked here from the river. It took most of the night. Nobody asked me why, and I didn't tell them."
+  },
+  "zhen-a": {
+    "design": "A woman of thirty-five with a low, clear, calm voice, exact and kind, completely sure of herself, never raises her voice, neutral accent",
+    "seed": 44,
+    "say": "The gate shuts at nine. I will walk with you as far as the bridge. After that you know the way, and so do I."
+  },
+  "zhen-b": {
+    "design": "A woman in her mid thirties, a cool, silvery, precise voice, still and quiet, elegant, slow and controlled",
+    "seed": 55,
+    "say": "The gate shuts at nine. I will walk with you as far as the bridge. After that you know the way, and so do I."
+  },
+  "zhen-c": {
+    "design": "A woman of thirty-five with a warm, slightly husky, deep voice, gentle and grave, an older sister, intimate, unhurried",
+    "seed": 66,
+    "say": "The gate shuts at nine. I will walk with you as far as the bridge. After that you know the way, and so do I."
+  },
+  "fong": {
+    "design": "A woman of seventy with a dry, soft, unhurried voice, amused and hard underneath, neat and polite, never raises her voice, neutral accent",
+    "seed": 77,
+    "say": "That's by the hour, dear. The water is by the can. Come back on Thursday, and bring what you owe."
+  },
+  "ho": {
+    "design": "A young man of nineteen, nervous, polite, light clear voice, his first week at work, neutral accent",
+    "seed": 88,
+    "say": "It's my first week. They gave me the bucket and the list. If you could just help me with the list, please."
+  },
+  "sergeant": {
+    "design": "A man of fifty, a guard sergeant, gruff low voice, tired, plain spoken, neutral accent",
+    "seed": 99,
+    "say": "Stand by the doors, both of you. Nobody runs. Nobody shouts. We do this the way we always do it."
+  }
+}

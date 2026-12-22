@@ -1,0 +1,83 @@
+// A sound that goes on for ever, in one or more layers that always fit: music (drums, bass and the rest) or a street.
+// tools/sound/loop.py writes each file with a little of its own loop before and after, so that what the encoder adds at
+// the ends is never heard. Every layer starts on the same tick; turning one up never moves it.
+
+/** what tools/sound/pack.mjs writes beside the sound files */
+export interface Loop { secs: number; pad: number; bpm?: number; bars?: number; layers: readonly string[] }
+
+export class Loops {
+  readonly out: GainNode;
+  private readonly gains = new Map<string, GainNode>();
+  private sources: AudioBufferSourceNode[] = [];
+  private began = 0;
+
+  constructor(private readonly ctx: AudioContext, readonly loop: Loop, private readonly clips: ReadonlyMap<string, AudioBuffer>, out: AudioNode) {
+    this.out = ctx.createGain();
+    this.out.connect(out);
+    for (const name of loop.layers) {
+      const gain = ctx.createGain();
+      gain.gain.value = 0;
+      gain.connect(this.out);
+      this.gains.set(name, gain);
+    }
+  }
+
+  get playing(): boolean { return this.sources.length > 0; }
+
+  /** starts all layers together, `into` seconds from the loop's beginning. Those not named in `up` are silent */
+  start(up: Readonly<Record<string, number>>, into = 0): void {
+    this.stop(0);
+    const at = this.ctx.currentTime + 0.05, { pad, secs } = this.loop;
+    for (const [name, gain] of this.gains) {
+      const source = this.ctx.createBufferSource(), clip = this.clips.get(name);
+      if (!clip) continue;
+      source.buffer = clip;
+      source.loop = true;
+      source.loopStart = pad;
+      source.loopEnd = pad + secs;
+      source.connect(gain);
+      gain.gain.cancelScheduledValues(0);
+      gain.gain.setValueAtTime(up[name] ?? 0, at);
+      source.start(at, pad + (into % secs));
+      this.sources.push(source);
+    }
+    this.began = at - (into % secs);
+  }
+
+  /** the layers' levels, reached in `secs`. With `bar`, it waits for the next bar line */
+  mix(up: Readonly<Record<string, number>>, secs = 0.4, bar = false): number {
+    const at = bar ? this.nextBar() : this.ctx.currentTime;
+    for (const [name, gain] of this.gains) {
+      const g = gain.gain, to = up[name] ?? 0;
+      g.cancelAndHoldAtTime ? g.cancelAndHoldAtTime(at) : (g.cancelScheduledValues(at), g.setValueAtTime(g.value, at));
+      // (setTargetAtTime is within 2% after four of its times)
+      g.setTargetAtTime(to, at, Math.max(0.005, secs / 4));
+    }
+    return at;
+  }
+
+  /** when the next bar begins, on the context's clock */
+  nextBar(): number {
+    const { secs, bars = 1 } = this.loop, bar = secs / bars, now = this.ctx.currentTime;
+    return this.began + Math.ceil((now - this.began + 0.02) / bar) * bar;
+  }
+
+  stop(secs = 0.3): void {
+    const at = this.ctx.currentTime;
+    for (const gain of this.gains.values()) { gain.gain.cancelScheduledValues(at); gain.gain.setTargetAtTime(0, at, Math.max(0.003, secs / 4)); }
+    for (const s of this.sources) s.stop(at + secs * 1.3 + 0.01);
+    this.sources = [];
+  }
+}
+
+const decoded = new Map<string, Promise<AudioBuffer>>();
+/** a clip, fetched and decoded once */
+export function clip(ctx: AudioContext, url: string): Promise<AudioBuffer> {
+  let it = decoded.get(url);
+  if (!it) {
+    it = fetch(url).then((r) => { if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.arrayBuffer(); }).then((b) => ctx.decodeAudioData(b));
+    it.catch(() => decoded.delete(url));
+    decoded.set(url, it);
+  }
+  return it;
+}

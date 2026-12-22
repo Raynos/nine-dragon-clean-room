@@ -2,6 +2,7 @@
 //   ?talk=<id>   opens that talk at once    &size=large   bigger words    &quiet   no voices
 import { TalkBox } from '../../src/talk/box';
 import { TALKS } from '../../src/talk/book';
+import { takesOf } from '../../src/talk/clips';
 import { Log } from '../../src/talk/log';
 import { NOTHING } from '../../src/talk/talk';
 import { Voices } from '../../src/talk/voice';
@@ -18,12 +19,6 @@ const SHOWN: readonly [string, string, string, string][] = [
 ];
 /** the story these talks happen in: he put her flowers back */
 const KNOWN = { ...NOTHING, chose: (quest: string, choice: string) => (quest === 'm8' && choice === 'flowers' ? 'kept' : null) };
-const clips = import.meta.glob<string>('../../story/voices/*/*.m4a', { eager: true, import: 'default', query: '?url' });
-const takes = new Map<string, string[]>();
-for (const [path, url] of Object.entries(clips).sort()) {
-  const voice = /voices\/(.+)\.\d+\.m4a$/.exec(path)![1];
-  takes.set(voice, [...(takes.get(voice) ?? []), url]);
-}
 
 const $ = (id: string): HTMLElement => document.getElementById(id)!;
 const asked = new URLSearchParams(location.search), log = new Log((() => { try { return localStorage; } catch { return null; } })());
@@ -31,7 +26,7 @@ let large = asked.get('size') === 'large', loud = !asked.has('quiet'), voices: V
 
 function open(id: string): void {
   const [, , , picture] = SHOWN.find((s) => s[0] === id)!;
-  if (loud && !voices && takes.size) voices = new Voices(new AudioContext(), (v) => takes.get(v) ?? []);
+  if (loud) voices ??= new Voices(new AudioContext(), takesOf);
   $('place').style.backgroundImage = `url("${picture}")`;
   document.body.classList.add('talking');
   $('goal').classList.remove('on');
