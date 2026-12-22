@@ -91,7 +91,7 @@ export class Shape {
 
   /**
    * A box from one corner to the other. `bevel` rounds its edges by that much with soft normals, so that they catch the
-   * light: 44 triangles instead of 12. `skip` leaves out faces nobody can see: any of "xXyYzZ" (small is the low side).
+   * light: 44 triangles instead of 12 (36 below 2 cm, without the corners). `skip` leaves out faces nobody can see: any of "xXyYzZ" (small is the low side).
    */
   box(lo: V3, hi: V3, paint: Paint, o: { bevel?: number; skip?: string; top?: Paint; shift?: number } = {}): void {
     const b = Math.min(o.bevel ?? 0, (hi[0] - lo[0]) / 2.01, (hi[1] - lo[1]) / 2.01, (hi[2] - lo[2]) / 2.01), skip = o.skip ?? '';
@@ -115,6 +115,12 @@ export class Shape {
     for (const sx of [-1, 1]) for (const sy of [-1, 1]) band([0, sy < 0 ? y + b : Y - b, 0].map((v, i) => i === 0 ? (sx < 0 ? x : X) : v) as unknown as V3, [sx < 0 ? x + b : X - b, sy < 0 ? y : Y, 0], [sx, 0, 0], [0, sy, 0], 2, z + b, Z - b);
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) band([sx < 0 ? x : X, 0, sz < 0 ? z + b : Z - b], [sx < 0 ? x + b : X - b, 0, sz < 0 ? z : Z], [sx, 0, 0], [0, 0, sz], 1, y + b, Y - b);
     for (const sy of [-1, 1]) for (const sz of [-1, 1]) band([0, sy < 0 ? y : Y, sz < 0 ? z + b : Z - b], [0, sy < 0 ? y + b : Y - b, sz < 0 ? z : Z], [0, sy, 0], [0, 0, sz], 0, x + b, X - b);
+    // and the eight corners, from 2 cm up: below that nobody sees the hole
+    if (b >= .02) for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) {
+      if (+skip.includes(sx < 0 ? 'x' : 'X') + +skip.includes(sy < 0 ? 'y' : 'Y') + +skip.includes(sz < 0 ? 'z' : 'Z') > 1) continue;
+      const px = sx < 0 ? x + b : X - b, py = sy < 0 ? y + b : Y - b, pz = sz < 0 ? z + b : Z - b, i = f(sx < 0 ? x : X, py, pz, [sx, 0, 0]), j = f(px, sy < 0 ? y : Y, pz, [0, sy, 0]), k = f(px, py, sz < 0 ? z : Z, [0, 0, sz]);
+      if (sx * sy * sz > 0) this.index.push(i, j, k); else this.index.push(i, k, j);
+    }
   }
 
   /**
