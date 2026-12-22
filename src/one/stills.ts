@@ -1,7 +1,8 @@
 // People who only stand there: at a window, on a balcony. The crowd's own bodies, posed once and frozen, one draw for all of a kind; nothing to do per picture.
 //
 //   const people = await stillPeople([{ kind: 'aunt', does: 'sill', at: [2, 6.4, 0], facing: 0, seed: 3 }, ...]);
-//   scene.add(people.group);  ...  people.stop();
+//   things: [people.group, ...]               // awaited while the place is built, never later: their shaders are then made behind the black
+//   people.stop();
 //
 // `at`: at a window the middle of the sill's upper edge, in the wall's face, and nothing of them is more than BACK behind it; else the ground under their feet,
 // a rail 1.02 m high being RAIL ahead of it. `facing`: 0 looks along +z. `seed`: the colours they wear.
@@ -19,6 +20,8 @@ export interface Still { kind: Kind; does: 'sill' | 'cup' | 'rail'; at: readonly
 export interface Stills { readonly group: THREE.Group; /** of all of them */ readonly triangles: number; stop(): void }
 /** m: how high a sill is for whoever leans on it, how far behind the wall's face they reach, how far ahead of them a rail is */
 export const SILL = 0.95, BACK = 0.1, RAIL = 0.28;
+/** so many times they are drawn whether he sees them or not */
+export const FIRST = 120;
 
 interface Sheets { pos: number[]; nrm: number[]; uv: number[]; uv1: number[]; col: number[]; mat: number[]; idx: number[] }
 /** a white cup of tea in that hand, in the person's own space */
@@ -70,6 +73,9 @@ export async function stillPeople(places: readonly Still[]): Promise<Stills> {
     g.setAttribute('aBones', new THREE.Uint16BufferAttribute(new Uint16Array(count * 4), 4)); g.setAttribute('aWeights', new THREE.Float32BufferAttribute(Float32Array.from({ length: count * 4 }, (_, i) => (i % 4 ? 0 : 1)), 4));
     g.setIndex(to.idx); g.computeBoundingSphere(); triangles += to.idx.length / 3;
     const mesh = new THREE.Mesh(g, material); mesh.name = `still ${kinds[at]}`; mesh.userData.mine = { ...body.group.children[0].userData.mine, row: 1 }; mesh.receiveShadow = mesh.castShadow = true; mesh.matrixAutoUpdate = false; group.add(mesh);
+    // (a shader is asked for by what is in the picture, and whoever has none yet is left out of it. So at first they are drawn wherever he looks: that is
+    // behind the black, if they are among the place's things from the start. After that only when he sees them)
+    let drawn = 0; mesh.frustumCulled = false; mesh.onBeforeRender = () => { if (++drawn >= FIRST) { mesh.frustumCulled = true; mesh.onBeforeRender = () => {}; } };
     drop.push(() => { g.dispose(); face.dispose(); });
   }
   return { group, triangles, stop() { group.removeFromParent(); for (const d of drop) d(); material?.dispose(); bones.picture.dispose(); } };
