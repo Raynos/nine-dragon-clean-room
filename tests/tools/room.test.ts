@@ -249,6 +249,15 @@ it('keeps the cores for the draw of the join: two pages, and no heavy run but it
   runs[0].kill('SIGKILL'); expect(await until(() => isIn().length === 5)).toBe(true); expect(isIn()).toContain('ZONE giver head');
 }, 60_000);
 
+it('hands over to the newest line tool, and lets nobody wait behind an older one', async () => {
+  const text = readFileSync(ROOM, 'utf8'), now = Number(/^RULES = (\d+)/m.exec(text)![1]), newer = join(folder, 'newer.py');
+  start('ZONE old', 'pages', 11); expect(await waits('ZONE old')).toBe(true); const at = join(folder, `${runs[0].pid}.json`);
+  runs[0].kill('SIGSTOP'); writeFileSync(at, JSON.stringify({ ...JSON.parse(readFileSync(at, 'utf8')), rules: now - 1 }));
+  start('plain', 'pages', 2); expect(await until(() => isIn().includes('plain'))).toBe(true); runs[0].kill('SIGCONT');
+  writeFileSync(newer, text.replace(/^RULES = \d+/m, `RULES = ${now + 1}`).replace("p.add_argument('do'", "print('the newer one'); p.add_argument('do'"));
+  expect(spawnSync('python3', ['-I', newer, 'list'], { env: env(), encoding: 'utf8' }).status).toBe(0); expect(list()).toMatch(/^the newer one/);
+}, 60_000);
+
 it('says who has held the lock too long, and that it stands still', async () => {
   const holder = spawn('python3', ['-I', '-c', `import fcntl,os,time; f=open(${JSON.stringify(join(folder, 'lock'))},'a+'); fcntl.flock(f,fcntl.LOCK_EX); f.truncate(0); f.write(str(os.getpid())); f.flush(); print('has it',flush=True); time.sleep(60)`]);
   await new Promise((done) => holder.stdout.once('data', done)); holder.kill('SIGSTOP');

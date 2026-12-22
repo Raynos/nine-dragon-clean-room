@@ -172,7 +172,7 @@ def entries(at, ps):
     """all places and waiters; those of programs that are gone are cleared"""
     found = []
     for name in sorted(os.listdir(at)):
-        if not name.endswith('.json'): continue
+        if not re.fullmatch(r'\d+\.json', name): continue
         path = os.path.join(at, name)
         try:
             with open(path) as f: one = json.load(f)
@@ -479,7 +479,7 @@ def far(at, me):
     try: city = open(os.path.join(at, 'city.txt')).read() == '1'
     except OSError: city = os.environ.get('ROOM_CITY') == '1'
     if not me or me['state'] != 'waits' or city or any(of(o) == 'whole' for o in some) or disk(at) < LEAST or lane(some, me): return False
-    held = shut(some); ahead = [o for o in some if o['state'] == 'waits' and order(o) < order(me) and not held(o)]
+    held = shut(some); ahead = [o for o in some if o['state'] == 'waits' and order(o) < order(me) and not held(o) and heeds(o)]
     if len(ahead) < 4: return False
     lead = min(ahead, key=order); return time.time() - (lead.get('stuck') or time.time()) < PASS
 
@@ -592,10 +592,29 @@ def take(pid, *how, **more):
 
 
 OWN = os.path.abspath(__file__); BORN = os.stat(OWN).st_mtime_ns
+RULES = 2                               # one more with every change to who goes in: copies of the repository then hand over to the newest
+
+
+def newest():
+    """Many wait with the room.py of a copy of their own. On 22 December one with older rules stood first, held itself back, and 15 GB lay idle behind it.
+    So the newest of all says in the line's folder where it lies, and every older one hands over to it."""
+    path = os.path.join(folder(), 'newest.txt')
+    try:
+        with open(path) as f: rules, file = json.load(f)
+        with open(file) as f: compile(f.read(), file, 'exec')
+    except (OSError, SyntaxError, ValueError): rules, file = 0, ''
+    if rules > RULES: sys.stdout.flush(); sys.stderr.flush(); os.execv(sys.executable, [sys.executable, '-I', file, *sys.argv[1:]])
+    if rules < RULES:
+        with open(f'{path}.{os.getpid()}', 'w') as f: json.dump([RULES, OWN], f)
+        os.replace(f'{path}.{os.getpid()}', path)
+
+
+def heeds(one): return one.get('rules', 0) >= RULES                                       # does it wait by these rules? An older one gets in when it thinks fit, and holds nobody up
 
 
 def renew():
-    """Has this file changed? Then the waiter begins again with the new one, keeps its place, and follows the same rules as all others."""
+    """Has this file changed, or is there a newer one? Then the waiter begins again with that, keeps its place, and follows the same rules as all others."""
+    newest()
     try:
         if os.stat(OWN).st_mtime_ns == BORN: return
         with open(OWN) as f: compile(f.read(), OWN, 'exec')
@@ -609,13 +628,13 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False, shares=None):
     if pid not in ps: sys.exit(f'no program {pid}')
     starter = ps[pid][0]
     if (more := os.environ.get('L16')) and not re.search(r'\bL16\b', what): what = (f'L16 {m[0]}: ' if (m := re.search(r'M[1-6]\b', more)) else 'L16: ') + what
-    one = dict(pid=pid, born=ps[pid][1], by=os.getpid(), gb=gb, kind=kind, what=' '.join(what.split())[:90], came=time.time(), state='waits', low=True, renews=True, small=small and gb <= 1.5 and kind in ('strength', 'types'))
+    one = dict(pid=pid, born=ps[pid][1], rules=RULES, by=os.getpid(), gb=gb, kind=kind, what=' '.join(what.split())[:90], came=time.time(), state='waits', low=True, renews=True, small=small and gb <= 1.5 and kind in ('strength', 'types'))
     if shares: one['shares'] = shares
     with locked(at):
         some = entries(at, ps)
         if inside(ps, some) or any(o['pid'] == pid and o['state'] == 'in' for o in some): return False
         waited = next((o for o in some if o['pid'] == pid and o['state'] == 'waits'), None)
-        if waited: one = {**waited, 'by': os.getpid(), 'low': True, 'renews': True}                        # (it has only begun again with a newer room.py)
+        if waited: one = {**waited, 'rules': RULES, 'by': os.getpid(), 'low': True, 'renews': True}                        # (it has only begun again with a newer room.py)
         else: one['came'] = leavers(at, some, one['what']) or one['came']                     # (ended while it waited, and started again under the same name)
         write(at, one)
     said, reason, mem, looks, count = 0, '', None, [], os.path.join(at, 'free.txt')
@@ -642,7 +661,7 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False, shares=None):
                 print('Whoever started this run is gone. It leaves the line.', flush=True); sys.exit(3)
             # (a waiter from before `renew` still keeps tests out beside any whole city, and never says that it is stuck: the others go before it)
             some = entries(at, ps); leavers(at, some); beside = city_now(at); city = beside and not any(of(o) == 'whole' and o['state'] == 'in' and o['gb'] < LARGE for o in some); turns(at, some, city)
-            left, held = disk(at), shut(some); line = sorted((o for o in some if o['state'] == 'waits' and (o['pid'] == pid or (left >= LEAST and not held(o)))), key=lambda o: (of(o) == 'types' and (city or (beside and not o.get('renews'))), order(o))); running = [o for o in some if o['state'] == 'in']
+            left, held = disk(at), shut(some); line = sorted((o for o in some if o['state'] == 'waits' and (o['pid'] == pid or (left >= LEAST and not held(o) and heeds(o)))), key=lambda o: (of(o) == 'types' and (city or (beside and not o.get('renews'))), order(o))); running = [o for o in some if o['state'] == 'in']
             one = next((o for o in some if o['pid'] == pid), one)                          # (go_first may have changed it)
             if one['state'] == 'follows': return one['whom']
             known, mine = mem, not city and lane(some, one)
@@ -776,7 +795,7 @@ def show():
 
 
 def main():
-    rest = sys.argv[1:]; command = []
+    newest(); rest = sys.argv[1:]; command = []
     if '--' in rest: command = rest[rest.index('--') + 1:]; rest = rest[:rest.index('--')]
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('do', choices=['take', 'drop', 'run', 'list', 'first', 'peaks', 'less', 'end']); p.add_argument('--pid', type=int); p.add_argument('--gb', type=float, default=4)
