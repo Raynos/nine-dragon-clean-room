@@ -48,4 +48,4 @@ row('0.5 m post under a 383 kN block: height at which it buckles', lo, a, 'm', .
 ps = [dict(id='m', kind='wall', foot=[0, 0, 0], size=[2, 30, 6], anchor=True), {'id': 'bm', 'kind': 'beam', 'from': [1, 10, 0], 'to': [13, 10, 0], 'size': [1, 1], 'live': 0}, {'id': 's', 'kind': 'cable', 'from': [1, 21.8, 0], 'to': [12.8, 10, 0], 'size': [.08]}]
 c, r = run(ps, joints=[dict(a='bm', b='m', type='pin')]); q = np.flatnonzero((c.kinds[c.pc[c.jb]] == 'cable') | (c.kinds[c.pc[c.ja]] == 'cable')); pull = np.linalg.norm(r.first['Q'][0, q, :3], axis=1).min(); row('45 degree stay holding the end of a 12 m beam', pull, 12*24.5*6/11.8*math.sqrt(2), 'kN', .05)
 print('* the hand sum leaves out that a tower leaning in the wind also carries its weight off centre, so the tool gives way sooner')
-import json, os; os.makedirs('out', exist_ok=True); json.dump([[str(a), float(b), float(c_), d, float(e), bool(f_)] for a, b, c_, d, e, f_ in out], open('out/verify.json', 'w'))
+import json; json.dump([[str(a), float(b), float(c_), d, float(e), bool(f_)] for a, b, c_, d, e, f_ in out], open('out/verify.json', 'w'))
