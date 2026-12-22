@@ -369,27 +369,28 @@ own wind. It must not fall just above that either. Twice the load is a goal, not
 a wind too weak for small things and with posts of rock where there is only air. They
 are kept in the last column to show that, and no part is locked on them.
 
-Blocks that fall at normal load, 22 December, 08:00, repaired tester, hill cut to its real
-shape, full typhoon, big blocks. Every part is run twice: with the full crowd, and with empty
-streets, which is worse for feet that lift or slide. It stands only if both are 0.
+Blocks that fall at normal load, 22 December, 08:20, repaired tester `core.py` 052d8acc, hill
+cut to its real shape, full typhoon, big blocks. This tester blows twice by itself, with full
+and with empty streets, and adds up all that leaning brings. Only the decks empty: the people
+in the houses stay in, until each house says how many it holds (`live`).
 
-| Part, with all it carries     | Blocks | Full   | Empty  | Hardest place |
-|-------------------------------|-------:|-------:|-------:|--------------:|
-| Start hall, square, new stair |  3,639 |      0 |      0 |          81%  |
-| Main tower, stairs, railway   |  5,499 |      0 |      0 |          95%  |
-| Main tower, hall, spurs       |  8,156 |      0 |      0 |          95%  |
-| West tower, west road         |  2,689 |      0 |      0 |          91%  |
-| Drum, east roads              |  5,818 |      0 |      0 |          91%  |
-| Drum with the New Tower       | 14,296 |      0 |      0 |          97%  |
-| Stairs up the walls           |  9,167 |      0 |      0 |          91%  |
-| Street at 0, ridge, station   |    928 |      0 |      0 |          98%  |
-| Dam and ferry house, no lake  |    646 |      0 |      0 |          85%  |
-| Cable car stations            |     32 |      0 |      0 |               |
-| Gauge, great arch, high       |  7,418 | **24** | **72** |     over 700% |
-| bridges                       |        |        |        |               |
+| Part, with all it carries     | Blocks | Falls  | Hardest place |
+|-------------------------------|-------:|-------:|--------------:|
+| Start hall, square, new stair |  3,639 |      0 |          81%  |
+| Main tower, stairs, railway   |  5,517 |  **3** | hall on E -130|
+| Main tower, hall, spurs       |  8,156 |      0 |          95%  |
+| West tower, west road         |  2,689 |      0 |          91%  |
+| Drum, east roads              |  5,836 |      0 |               |
+| Drum with the New Tower       | 14,296 |      0 |          99%  |
+| Stairs up the walls           |  9,167 |      0 |          91%  |
+| Street at 0, ridge, station   |    928 |      0 |          99%  |
+| Dam and ferry house, no lake  |    646 |      0 |          85%  |
+| Cable car stations            |     32 |      0 |               |
+| Gauge, great arch, high       |  7,418 | **69** |     over 500% |
+| bridges                       |        |        |               |
 
-The Gauge is not proved: about a thousand of its pieces are over 100%, and nobody has said yet
-why. Many places in the other parts are over 85%, which is the goal. No pin in the skeleton
+The Gauge is not proved. Six hundred of its pieces are over 100%: joints between inside and
+outside walls that tear and hand their load on. Many places in the other parts are over 85%, which is the goal. No pin in the skeleton
 holds like a clamp any more (the run refuses that), and the leaning load was counted in every
 last round.
 
@@ -401,6 +402,13 @@ What was mended for this:
 - **Bridges on the Drum are all flat steel spans.** The New Tower presses the Drum down, and an
   arch between it and the rock is squeezed. Bridge E -130 of the main tower is flat too.
 - **Halls on bridges** come in lengths under 3 m. At 4 m they bent with the bridge and sheared.
+- **Homes inside the towers** are houses of their own now and stand on their floor. Cast to the
+  inside walls they were torn when those sank. Only in the Drum, with rooms 11 m deep, they
+  still span from wall to wall.
+- **Covered flat bridges have a deck of 20 cm of concrete.** In steel alone the empty bridge was
+  so light that the storm on its hall tipped it off its bearing (Drum, S -80).
+- **The temple's posts and eaves are timber in the test too.** The word for it got lost on the way
+  from the drawing, and they were tested as concrete. Every build now checks for lost words.
 - **Brackets under the ring streets** stand on the inside walls alone, clear of the homes.
 - **The landing of W -150** ended 0.4 m inside the one beside it and was caught there (188%).
 - **What stands in the street at 0 stands in a hole**: railway feet, arch feet, the dam's ends.
