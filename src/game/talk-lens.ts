@@ -1,9 +1,10 @@
 // Open on both people, then cut over a shoulder to the speaker's face.
 // Choices show both unless a reaction is held across the question. A cut and
 // never a swing, no two of them soon after each other, and always from the same side of the line between the two. A picture
-// is taken only from where nothing solid and nobody stands in it: where there is no such place it stays on both, and where
-// there is none for both the plain camera has the talk (talk-cam.ts).
-import { CLEAR, FOV_TALL, FOV_WIDE, type SpringCamera } from '../actors/camera';
+// is taken only from where nothing solid and nobody stands in it. Where there is no such place it is the other sort: both of
+// them for a face, and for both the face of whoever speaks, as in a small room on an upright phone. Where there is none at
+// all it looks out of the hero's own eyes. Whoever walks by is reckoned with some seconds ahead.
+import { CLEAR, FOV_TALL, FOV_WIDE } from '../actors/camera';
 import type { Vec } from '../core/hook';
 import { G_PLATFORM, G_VEIL, G_WORLD, type Physics } from '../core/physics';
 import { angDiff, clamp, lerp, smooth } from '../core/rng';
@@ -22,11 +23,15 @@ export interface Talk {
   reaction?: boolean;
   /** one line and no more: not worth a cut */
   brief: boolean;
-  /** everybody else who stands about */
-  others: readonly Vec[];
+  /** everybody else who stands or walks about */
+  others: readonly Other[];
 }
-export interface Pose { eye: Vec; yaw: number; pitch: number; fov: number }
+/** `vel`: somebody who walks (m/s); `r`: how much room they take, with an umbrella or a load (m) */
+export type Other = Vec & { vel?: { x: number; z: number }; r?: number };
+export interface Pose { eye: Vec; yaw: number; pitch: number; fov: number; /** out of the hero's own eyes: he is not drawn */ own?: true }
 export type View = 'both' | 'who' | 'hero';
+/** what it needs of a camera: the picture, and where the one on foot looks to */
+export interface Seen { eye: Vec; look: { yaw: number; pitch: number }; yaw: number; fov: number; roll: number }
 
 /** the lens of both is so much narrower than the one on foot */
 const NARROW = 0.62;
@@ -59,6 +64,9 @@ const CREEP = 0.05, CREEPS = 6;
 const GLIDE = 0.55;
 /** somebody who has gone so far from where they were is looked for again (m) */
 const MOVED = 0.6;
+/** whoever walks by is looked at so far ahead when a place is chosen, and so far while it is held (s); for them it cuts no sooner than this, and asks again so much later for a picture that they spoilt */
+const AHEAD = [0.5, 1, 1.5, 2, 2.5] as const, SOON = 0.35, YIELDS = 1.2, AGAIN = 2;
+type Sort = View | 'own';
 
 export class TalkLens {
   /** what is shown, since when, and what from */
@@ -68,6 +76,7 @@ export class TalkLens {
   cuts = 0;
   private who: unknown = null;
   private shown = '';
+  private sort: Sort = 'both';
   private t = 0;
   private cutAt = -Infinity;
   private side = 0;
@@ -77,16 +86,17 @@ export class TalkLens {
   private push = 0;
   private lastZoom = 1;
   private stood: { who: Vec; hero: Vec } | null = null;
-  private none = new Set<string>();
+  /** the pictures there is no place for, and until when that holds */
+  private none = new Map<string, number>();
   constructor(private readonly phys: Physics) {}
 
   get on(): boolean { return this.pose !== null; }
 
   /** After the camera on foot has been worked out: puts the talk's own picture over it. `null`: nobody talks */
-  update(dt: number, talk: Talk | null, cam: SpringCamera, aspect: number): void {
+  update(dt: number, talk: Talk | null, cam: Seen, aspect: number): void {
     const foot: Pose = { eye: { ...cam.eye }, yaw: cam.look.yaw, pitch: cam.look.pitch, fov: cam.fov };
     if (!talk) return this.leave(dt, cam, foot);
-    const first = !this.stood, key = (v: View): string => (v === 'hero' ? v : `${v} ${String(talk.id)}`);
+    const first = !this.stood, key = (v: Sort): string => (v === 'hero' ? v : `${v} ${String(talk.id)}`);
     if (first) { this.t = 0; this.cutAt = -Infinity; this.cuts = 0; this.side = 0; this.none.clear(); this.push = 0; this.reacting = false; }
     this.t += dt; this.gone = 0;
     const moved = !first && Math.max(this.who === talk.id ? far(this.stood!.who, talk.who.feet) : 0, far(this.stood!.hero, talk.hero.feet)) > MOVED;
@@ -98,17 +108,25 @@ export class TalkLens {
     // that prompt the same minimum settling time as an opening shot.
     if (talk.reaction && !this.reacting) this.none.delete(key('who'));
     this.reacting = !!talk.reaction;
-    const speaker = this.reacting ? 'who' : talk.speaks;
-    let to: View = first || (talk.choices && !this.reacting) || talk.brief || !speaker || this.none.has(key(speaker)) ? 'both' : speaker;
-    const wait = this.reacting && talk.choices && to === 'who' && this.view !== 'who' ? OPENS : APART;
-    if (first || (this.t - this.cutAt >= wait && this.t >= OPENS && (moved || key(to) !== this.shown))) {
-      let p = this.plan(to, talk, aspect);
-      // (no place for the face alone: both of them, then)
-      if (!p && to !== 'both') { this.none.add(key(to)); to = 'both'; p = !moved && key(to) === this.shown ? this.pose : this.plan(to, talk, aspect); }
+    const speaker = this.reacting ? 'who' : talk.speaks, two = first || (talk.choices && !this.reacting) || talk.brief || !speaker, one: View = talk.choices || !speaker ? 'who' : speaker;
+    // (what it would like, and what it takes in place of that)
+    const order: readonly View[] = two ? ['both', one, one === 'who' ? 'hero' : 'who'] : [speaker, 'both', speaker === 'who' ? 'hero' : 'who'], may = (v: View): boolean => (this.none.get(key(v)) ?? -1) < this.t;
+    const to: Sort = order.find(may) ?? 'own', wait = this.reacting && talk.choices && to === 'who' && this.view !== 'who' ? OPENS : APART, since = this.t - this.cutAt;
+    const crossed = !first && !moved && !!this.pose && since >= YIELDS && this.crossed(talk);
+    if (first || crossed || (since >= wait && this.t >= OPENS && (moved || key(to) !== this.shown))) {
+      let is: Sort = 'own', p: Pose | null = null;
+      for (const v of order) {
+        if (!may(v)) continue;
+        if (!moved && !crossed && key(v) === this.shown) { is = v; p = this.pose; break; }
+        if ((p = this.plan(v, talk, aspect))) { is = v; break; }
+        this.none.set(key(v), talk.others.some((o) => o.vel) ? this.t + AGAIN : Infinity);
+      }
+      // (nobody's fault but a passer-by's: the picture there is stays, and he goes by)
+      if (!p) { if (crossed) { is = this.sort; p = this.pose; } else p = this.shown === key('own') && !moved ? this.pose : own(talk); }
       // from the camera on foot it goes there, if the way is free; else that is a cut as well
-      if (first) this.from = p && this.free(foot.eye, p.eye) ? foot : null;
+      if (first) this.from = p && !p.own && this.free(foot.eye, p.eye) ? foot : null;
       else if (p !== this.pose) { this.from = null; this.cutAt = this.t; this.cuts++; }
-      this.pose = p; this.view = to; this.shown = key(to); this.who = talk.id;
+      this.pose = p; this.sort = is; this.view = is === 'own' ? 'who' : is; this.shown = key(is); this.who = talk.id;
       this.stood = { who: { ...talk.who.feet }, hero: { ...talk.hero.feet } };
     }
     if (!this.pose) return;
@@ -125,7 +143,7 @@ export class TalkLens {
     cam.yaw += angDiff(cam.yaw, Math.atan2(talk.hero.feet.x - talk.who.feet.x, talk.hero.feet.z - talk.who.feet.z)) * (1 - Math.exp(-5 * dt));
   }
   /** the talk is over: back to the camera on foot, along a free way or at once */
-  private leave(dt: number, cam: SpringCamera, foot: Pose): void {
+  private leave(dt: number, cam: Seen, foot: Pose): void {
     if (!this.pose) { this.stood = null; return; }
     if (this.stood) {
       this.stood = null; this.gone = 0;
@@ -138,7 +156,7 @@ export class TalkLens {
   }
   /** a way for the lens, in a straight line */
   private free(a: Vec, b: Vec): boolean { const d = far(a, b); return d < 0.01 || this.phys.sweepBall(M.lensRadius - 0.01, a.x, a.y, a.z, (b.x - a.x) / d, (b.y - a.y) / d, (b.z - a.z) / d, d, G_WORLD | G_PLATFORM | G_VEIL) >= d; }
-  private put(cam: SpringCamera, p: Pose, zoom: number): void { Object.assign(cam.eye, p.eye); cam.look.yaw = p.yaw; cam.look.pitch = p.pitch; cam.fov = p.fov * zoom; cam.roll = 0; }
+  private put(cam: Seen, p: Pose, zoom: number): void { Object.assign(cam.eye, p.eye); cam.look.yaw = p.yaw; cam.look.pitch = p.pitch; cam.fov = p.fov * zoom; cam.roll = 0; }
 
   // ---------------------------------------------------------------- where to stand
   /** the best picture of it there is, or none */
@@ -186,7 +204,7 @@ export class TalkLens {
   private clear(p: Pose, view: View, s: Talker, o: Talker, talk: Talk, aspect: number): number {
     const { eye: e } = p;
     if (Math.hypot(e.x - s.feet.x, e.z - s.feet.z) < CLEAR || Math.hypot(e.x - o.feet.x, e.z - o.feet.z) < ROOM + 0.1) return -1;
-    for (const q of talk.others) if (Math.abs(q.y - s.feet.y) < 2.5 && Math.hypot(e.x - q.x, e.z - q.z) < ROOM) return -1;
+    for (const q of talk.others) if (Math.abs(q.y - s.feet.y) < 2.5 && Math.hypot(e.x - q.x, e.z - q.z) < Math.max(ROOM, (q.r ?? 0) + 0.15)) return -1;
     const at = (t: Vec, up: number, across: number): Vec => { const dx = t.x - e.x, dz = t.z - e.z, l = Math.hypot(dx, dz) || 1; return { x: t.x - (dz / l) * across, y: t.y + up, z: t.z + (dx / l) * across }; };
     for (const [up, across] of POINTS) { const q = at(s.eyes, up, across), on = spot(p, q, aspect); if (Math.abs(on.x) > 0.88 || on.y > 0.92 || on.y < (aspect < 1 ? -0.3 : view === 'both' ? 0.02 : -0.2) || this.before(e, q, o, talk)) return -1; }
     if (view === 'both') {
@@ -198,12 +216,23 @@ export class TalkLens {
     let good = 0.6 + (0.2 * CHEST.filter(([up, across]) => !this.before(e, at(s.eyes, up, across), o, talk)).length) / CHEST.length;
     // the other one's shoulder at the edge says where we are
     if (view !== 'both') { const q = spot(p, { x: o.eyes.x, y: o.eyes.y - 0.3, z: o.eyes.z }, aspect), half = Math.abs(q.x) - 0.3 / Math.max(0.3, q.far * Math.tan((p.fov * Math.PI) / 360) * aspect); if (q.far > 0.3 && half < 1) good += 0.2; }
-    return good;
+    // (somebody will walk through it: the later the better)
+    const soon = AHEAD.find((t) => this.walks(e, view === 'both' ? [s.eyes, o.eyes] : [s.eyes], talk, t));
+    return soon === undefined ? good : Math.max(0.01, good - 0.6 * (1 - soon / 3.5));
   }
+  /** in `t` seconds: does anybody who walks stand before one of these, or in the lens? */
+  private walks(e: Vec, to: readonly Vec[], talk: Talk, t: number): boolean {
+    return talk.others.some((b) => {
+      if (!b.vel || Math.hypot(b.vel.x, b.vel.z) < 0.1) return false;
+      const at = { x: b.x + b.vel.x * t, y: b.y, z: b.z + b.vel.z * t }, r = b.r ?? BODY;
+      return Math.hypot(e.x - at.x, e.z - at.z) < r + 0.15 || to.some((q) => between(e, q, at, r, 0, b.r ? 2.2 : 1.8));
+    });
+  }
+  private crossed(talk: Talk): boolean { const { pose, sort } = this, to = sort === 'hero' ? [talk.hero.eyes] : sort === 'both' ? [talk.who.eyes, talk.hero.eyes] : [talk.who.eyes]; return !!pose && !pose.own && this.walks(pose.eye, to, talk, SOON); }
   /** is there something or somebody between the eye and that point? */
   private before(e: Vec, q: Vec, o: Talker, talk: Talk): boolean {
     if (between(e, q, o.feet, COAT, 0, o.eyes.y + 0.1 - o.feet.y) || (o === talk.hero && between(e, q, o.feet, HAT.r, o.eyes.y + HAT.from - o.feet.y, o.eyes.y + HAT.to - o.feet.y))) return true;
-    for (const b of talk.others) if (between(e, q, b, BODY, 0, 1.8)) return true;
+    for (const b of talk.others) if (between(e, q, b, b.r ?? BODY, 0, b.r ? 2.2 : 1.8)) return true;
     return !this.sees(e, q);
   }
   private sees(e: Vec, q: Vec): boolean { const x = q.x - e.x, y = q.y - e.y, z = q.z - e.z, d = Math.hypot(x, y, z); return !this.phys.cast(e.x, e.y, e.z, x / d, y / d, z / d, d - 0.1, G_WORLD | G_PLATFORM | G_VEIL); }
@@ -211,6 +240,11 @@ export class TalkLens {
   private solid(e: Vec): boolean { return this.phys.holds(M.lensRadius, e, G_WORLD | G_PLATFORM | G_VEIL); }
 }
 
+/** out of the hero's own eyes, a little wider than a portrait */
+function own({ who, hero }: Talk): Pose {
+  const e = hero.eyes, q = who.eyes, level = Math.hypot(q.x - e.x, q.z - e.z);
+  return { eye: { ...e }, yaw: bearing(e, q), pitch: clamp(Math.atan2(q.y - e.y, level) - 0.06, -1.2, 1.2), fov: 44, own: true };
+}
 const far = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 const bearing = (e: Vec, p: Vec): number => Math.atan2(e.x - p.x, e.z - p.z);
 function blend(a: Pose, b: Pose, k: number): Pose {

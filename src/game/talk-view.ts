@@ -1,0 +1,34 @@
+// The lens of a talk that may be begun from anywhere: with somebody at a wall, on steps, on a chair or in a queue, while others walk by. Nobody
+// sets a picture by hand. A place makes one for each talk and gives it as the beat's lens:
+//   const view = new TalkView(game), talk = game.talk(id);
+//   return { ...talk, hands: 'none', lens: (dt) => view.lens(dt, { who: them, speaks: 'who', others }), stop() { view.stop(); talk.stop(); } };
+import type { Game, Lens } from '../../pages/one/types';
+import type { Vec } from '../core/hook';
+import { clearWay } from '../town/clearing';
+import { type Other, type Seen, TalkLens } from './talk-lens';
+
+/** somebody in the talk: their feet, and how high their eyes are over them (m): 1.55 if it is left out, about 1.2 on a chair */
+export interface InTalk { readonly pos: Vec; readonly eyes?: number }
+export interface Now {
+  /** whoever of them has the word; while he has it himself, whoever he answers */ who: InTalk;
+  /** whose words are on the screen. Left out: `who`'s */ speaks?: 'who' | 'hero' | null;
+  /** he has something to choose now */ choices?: boolean;
+  /** everybody else near by, those of the talk who have not got the word among them. `vel` for whoever walks, `r` for an umbrella or a load */ others?: readonly Other[];
+}
+const EYES = 1.55, HIS = 1.5, NEAR = 0.06, REACH = 12;
+const eyes = (p: Vec, to: Vec, up: number): Vec => { const d = Math.hypot(to.x - p.x, to.z - p.z) || 1; return { x: p.x + ((to.x - p.x) / d) * 0.06, y: p.y + up, z: p.z + ((to.z - p.z) / d) * 0.06 }; };
+
+export class TalkView {
+  readonly talk: TalkLens;
+  constructor(private readonly game: Pick<Game, 'hero' | 'cam' | 'camera'>) { this.talk = new TalkLens(game.hero.place.phys); }
+  /** once a picture. Null: they stand in each other, and his own lens has it */
+  lens(dt: number, { who, speaks = 'who', choices = false, others = [] }: Now): Lens | null {
+    const { talk, game: { hero, cam, camera } } = this, h = hero.pos, a = who.pos, foot: Seen = { eye: { ...cam.eye }, look: { ...cam.look }, yaw: cam.yaw, fov: cam.fov, roll: 0 };
+    const now = { id: who, who: { feet: a, eyes: eyes(a, h, who.eyes ?? EYES) }, hero: { feet: h, eyes: eyes(h, a, HIS) }, speaks, choices, brief: false, others: others.filter((o) => Math.hypot(o.x - h.x, o.z - h.z) < REACH) };
+    talk.update(dt, now, foot, camera.aspect); cam.yaw = foot.yaw; if (!talk.pose) return null;
+    // (whoever of the crowd walks between all the same goes out in a fine grain)
+    clearWay(foot.eye, talk.view === 'hero' ? now.hero.eyes : now.who.eyes);
+    return { eye: foot.eye, look: foot.look, fov: foot.fov, near: NEAR, hero: !talk.pose.own };
+  }
+  stop(): void { clearWay({ x: 0, y: 0, z: 0 }, { x: 0, y: -1, z: 0 }); }
+}
