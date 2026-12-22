@@ -426,10 +426,12 @@ export const RECIPES: Record<SfxId, Recipe> = {
     s.tone({ f: 420, f2: 840, dur: 0.32, a: 0.16, peak: 0.09, w: 'triangle' });
   } },
   tell_ring: { g: 1, sp: 0.3, ref: 12, fn: (s) => { // a weight lifted: low, climbing, shaking
-    const o = s.tone({ f: 58, f2: 150, dur: 0.48, a: 0.3, peak: 0.6, w: 'sawtooth', to: s.filter('lowpass', 520, 2) });
-    s.lfo(o.frequency, 18, 10, 0, 0.48);
+    // (and once more at 800 Hz: a phone has no low notes, and under the music they are covered)
+    for (const [peak, to] of [[0.6, s.filter('lowpass', 520, 2)], [1.4, s.filter('bandpass', 800, 1.2)]] as const) {
+      const o = s.tone({ f: 58, f2: 150, dur: 0.48, a: 0.3, peak, w: 'sawtooth', to }); s.lfo(o.frequency, 18, 10, 0, 0.48);
+    }
   } },
-  tell_shot: { g: 2, sp: 0.2, ref: 14, fn: (s) => { // two clicks of the action, then the sight's whine
+  tell_shot: { g: 2.8, sp: 0.2, ref: 14, fn: (s) => { // two clicks of the action, then the sight's whine
     click(s, 0, 2400, 0.7, 0.03); click(s, 0.09, 3300, 0.8, 0.03);
     s.tone({ t: 0.13, f: 1250, f2: 1900, dur: 0.3, a: 0.04, peak: 0.07, w: 'square' });
   } },
@@ -441,10 +443,10 @@ export const RECIPES: Record<SfxId, Recipe> = {
     s.lfo(o.frequency, 31, 45, 0, 0.4);
     click(s, 0.36, 1500, 0.35, 0.03);
   } },
-  tell_dash: { g: 2.4, sp: 0.2, ref: 13, fn: (s) => { // a charge whining up, then cut off
+  tell_dash: { g: 3.4, sp: 0.2, ref: 13, fn: (s) => { // a charge whining up, then cut off
     s.fm({ f: 300, f2: 1500, ratio: 2, idx: 2, dur: 0.42, a: 0.3, peak: 0.14, w: 'sawtooth' });
   } },
-  tell_smoke: { g: 1.2, sp: 0.6, ref: 9, fn: (s) => { // a fuse
+  tell_smoke: { g: 1.5, sp: 0.6, ref: 9, fn: (s) => { // a fuse
     crackle(s, 0, 0.42, 0.5, 4200);
     s.noise({ dur: 0.42, a: 0.1, peak: 0.16, type: 'highpass', f: 5200 });
   } },
