@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T14:08:38.844074+00:00",
+  "updated": "2026-12-22T14:13:28.387810+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -2105,11 +2105,12 @@
       "status": "prototype",
       "type": "static/modular",
       "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-temple-street-bell-of-returning-rain-v2",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-temple-street-bell-of-returning-rain-v3",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
       "previousSources": [
-        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/temple-shrine"
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/temple-shrine",
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-temple-street-bell-of-returning-rain-v2"
       ]
     },
     {
@@ -11576,10 +11577,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "rigged character",
-      "scope": "Original authored wardrobe and styling on a pinned public CC0 CharacterCreator adult base; one 53-joint GLB per NPC; independent native idle/walk/run deformation sampling. Not combat or gameplay certification.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-post-and-pavilion-rigs",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-temple-street-red-camellia-ko-yuen-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-post-and-pavilion-rigs"
+      ]
     },
     {
       "id": "people-wardrobe.short-swept-haircut",
@@ -31439,9 +31443,239 @@
       "preview": "previews/taiping-rainline-wringer-27-first-standalone-1.webp",
       "scope": "Original first standalone design for a previously untracked shop fixture; not an archived prop remaster. Standalone art, native proof and three runtime tiers; no gameplay integration.",
       "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "record-shop.cassette-display-rack",
+      "name": "Listening Index wall cassette display",
+      "pack": "Sparrow Town Records",
+      "category": "Shop furnishing",
+      "districts": [
+        "Sparrow Town"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-listening-index-cassette-rack-v2",
+      "preview": "previews/ultra-sparrow-town-listening-index-cassette-rack-v2-1.webp",
+      "scope": "New catalogue row for exact independent archived 06_Cassette_display_rack, not the cassette deck. Not a remaster of a previously counted catalogue row. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "west-market.candied-hawthorn-skewer-rack",
+      "name": "Red Sugar Lantern 07 tanghulu rack",
+      "pack": "West Market",
+      "category": "Market prop",
+      "districts": [
+        "West Market"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/west-market-red-sugar-lantern-07-original",
+      "preview": "previews/west-market-red-sugar-lantern-07-original-1.webp",
+      "scope": "Original first standalone West Market candied hawthorn skewer display; no earlier standalone found. Not an archive remaster. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "furnace-ward.ash-drop-wall-chute",
+      "name": "Cinder Poppy 06 wall ash-service recess",
+      "pack": "Furnace Ward",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Furnace Ward"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cinder-poppy-06-furnace-ward-ash-wall-chute-v1",
+      "preview": "previews/cinder-poppy-06-furnace-ward-ash-wall-chute-v1-1.webp",
+      "scope": "Original first standalone passive facade ornament; physically distinct from ceiling extractor and existing cart/bin art. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "hanging-wall.lift-call-lamp-plate",
+      "name": "Oriel 06 fixed lift lamp plate",
+      "pack": "Hanging Wall",
+      "category": "Infrastructure",
+      "districts": [
+        "Hanging Wall"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hanging-wall-oriel06-fixed-lift-light-v2",
+      "preview": "previews/hanging-wall-oriel06-fixed-lift-light-v2-1.webp",
+      "scope": "New catalogue row for exact separate historical lift call lamp plate. Art prop only, not a functioning lift control. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "west-market.cobalt-soda-siphon",
+      "name": "Cobalt Bird 12 glass soda siphon",
+      "pack": "West Market",
+      "category": "Market prop",
+      "districts": [
+        "West Market"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/west-market-cobalt-bird-siphon-12-original",
+      "preview": "previews/west-market-cobalt-bird-siphon-12-original-1.webp",
+      "scope": "Original first standalone vintage soda counter display; no earlier standalone found. Decorative art only. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Temple Street • Bell of Returning Rain V3",
+      "desc": "Existing-target V3 only: reauthored cast censer with slimmer chased tripod legs, open flattened cloud ears, five curvature-mounted rain bosses and a real ash basin. Near 15,738 vs 50,508 triangles; exact historical 70 mm foot seat and three tested levels, same-camera published V2 comparison. Art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-temple-street-bell-of-returning-rain-v3",
+      "status": "Art revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-temple-street-bell-of-returning-rain-v3-1.webp",
+      "morePreviews": [
+        "previews/ultra-temple-street-bell-of-returning-rain-v3-2.webp",
+        "previews/ultra-temple-street-bell-of-returning-rain-v3-3.webp",
+        "previews/ultra-temple-street-bell-of-returning-rain-v3-4.webp",
+        "previews/ultra-temple-street-bell-of-returning-rain-v3-5.webp",
+        "previews/ultra-temple-street-bell-of-returning-rain-v3-6.webp",
+        "previews/ultra-temple-street-bell-of-returning-rain-v3-7.webp",
+        "previews/ultra-temple-street-bell-of-returning-rain-v3-8.webp",
+        "previews/ultra-temple-street-bell-of-returning-rain-v3-9.webp",
+        "previews/ultra-temple-street-bell-of-returning-rain-v3-10.webp",
+        "previews/ultra-temple-street-bell-of-returning-rain-v3-11.webp"
+      ]
+    },
+    {
+      "name": "West Market • Cobalt Bird Siphon No. 12",
+      "desc": "First original standalone vintage soda siphon prop: real fluted cobalt transmission shell, a visible internal dip tube, plated cap, curved recessed nozzle, tethered lever and an applied enamel maker label. Three GLB tiers, editable source and sharp Three.js photos on the authored West Market proof counter. Static art; no machinery or game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/west-market-cobalt-bird-siphon-12-original",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/west-market-cobalt-bird-siphon-12-original-1.webp",
+      "morePreviews": [
+        "previews/west-market-cobalt-bird-siphon-12-original-2.webp",
+        "previews/west-market-cobalt-bird-siphon-12-original-3.webp",
+        "previews/west-market-cobalt-bird-siphon-12-original-4.webp",
+        "previews/west-market-cobalt-bird-siphon-12-original-5.webp",
+        "previews/west-market-cobalt-bird-siphon-12-original-6.webp",
+        "previews/west-market-cobalt-bird-siphon-12-original-7.webp",
+        "previews/west-market-cobalt-bird-siphon-12-original-8.webp"
+      ]
+    },
+    {
+      "name": "Oriel 06 • Hanging Wall fixed lift-call lamp",
+      "desc": "Distinct historic Lift Access hardware art with cast backing, patinated rings, convex celadon and amber and a fixed opal badge. Exact signed old source replay envelope and native same-slot comparison. Static cosmetic object only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hanging-wall-oriel06-fixed-lift-light-v2",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/hanging-wall-oriel06-fixed-lift-light-v2-1.webp",
+      "morePreviews": [
+        "previews/hanging-wall-oriel06-fixed-lift-light-v2-2.webp",
+        "previews/hanging-wall-oriel06-fixed-lift-light-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Furnace Ward • Cinder Poppy No. 06 ash-return wall pocket",
+      "desc": "First standalone static art proposal for new distinct Furnace Ward facade slot. Scorched scarlet arch, solid refractory stonework and a real recessed blind tray cut into the wall profile. Exact Furnace Ward V1.1 source pool remains unchanged in the same-camera preview. Not an old mesh duplicate, utility or gameplay feature.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cinder-poppy-06-furnace-ward-ash-wall-chute-v1",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/cinder-poppy-06-furnace-ward-ash-wall-chute-v1-1.webp",
+      "morePreviews": [
+        "previews/cinder-poppy-06-furnace-ward-ash-wall-chute-v1-2.webp",
+        "previews/cinder-poppy-06-furnace-ward-ash-wall-chute-v1-3.webp",
+        "previews/cinder-poppy-06-furnace-ward-ash-wall-chute-v1-4.webp",
+        "previews/cinder-poppy-06-furnace-ward-ash-wall-chute-v1-5.webp",
+        "previews/cinder-poppy-06-furnace-ward-ash-wall-chute-v1-6.webp",
+        "previews/cinder-poppy-06-furnace-ward-ash-wall-chute-v1-7.webp"
+      ]
+    },
+    {
+      "name": "Temple Street • Red Camellia caretaker Ko Yuen",
+      "desc": "Exact P1 standalone skinned Temple Street NPC, with new physically cut camellia damask, bound shoulder drape, bronze thread embroidery, shaped waist wrap and short silk tassels. Original CC0-adapted identity, body and exact idle/walk/run track bytes preserved. 41→20 authored draw primitives; native sampled peak skin-contact pair reduction from 177 to 7 (not collision free). One presentation rig, editable source and ten actual WebGL proofs; no gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-temple-street-red-camellia-ko-yuen-v2",
+      "status": "Art revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 1,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-temple-street-red-camellia-ko-yuen-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-temple-street-red-camellia-ko-yuen-v2-2.webp",
+        "previews/ultra-temple-street-red-camellia-ko-yuen-v2-3.webp",
+        "previews/ultra-temple-street-red-camellia-ko-yuen-v2-4.webp",
+        "previews/ultra-temple-street-red-camellia-ko-yuen-v2-5.webp",
+        "previews/ultra-temple-street-red-camellia-ko-yuen-v2-6.webp",
+        "previews/ultra-temple-street-red-camellia-ko-yuen-v2-7.webp",
+        "previews/ultra-temple-street-red-camellia-ko-yuen-v2-8.webp",
+        "previews/ultra-temple-street-red-camellia-ko-yuen-v2-9.webp",
+        "previews/ultra-temple-street-red-camellia-ko-yuen-v2-10.webp"
+      ]
+    },
+    {
+      "name": "West Market • Red Sugar Lantern No. 07",
+      "desc": "First original standalone display of candied hawthorn skewers. Thirty-two distinct fruit shells, eight stocked sticks, open bamboo collar slots, a braced cedar tray and enamel hawker card. Three GLB tiers, editable source and authentic WebGL2 photos on the authored West Market proof counter. Art only; no game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/west-market-red-sugar-lantern-07-original",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/west-market-red-sugar-lantern-07-original-1.webp",
+      "morePreviews": [
+        "previews/west-market-red-sugar-lantern-07-original-2.webp",
+        "previews/west-market-red-sugar-lantern-07-original-3.webp",
+        "previews/west-market-red-sugar-lantern-07-original-4.webp",
+        "previews/west-market-red-sugar-lantern-07-original-5.webp",
+        "previews/west-market-red-sugar-lantern-07-original-6.webp",
+        "previews/west-market-red-sugar-lantern-07-original-7.webp",
+        "previews/west-market-red-sugar-lantern-07-original-8.webp"
+      ]
+    },
+    {
+      "name": "Listening Index · Sparrow Town Cassette Archive",
+      "desc": "Remastered independent archived 06 wall cassette display rack; newly tracked supply, not an existing catalogue remaster. Walnut and copper shelves, 18 distinct original printed cases, real twin hubs, original datum and native exact old views.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-listening-index-cassette-rack-v2",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sparrow-town-listening-index-cassette-rack-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sparrow-town-listening-index-cassette-rack-v2-2.webp",
+        "previews/ultra-sparrow-town-listening-index-cassette-rack-v2-3.webp",
+        "previews/ultra-sparrow-town-listening-index-cassette-rack-v2-4.webp",
+        "previews/ultra-sparrow-town-listening-index-cassette-rack-v2-5.webp",
+        "previews/ultra-sparrow-town-listening-index-cassette-rack-v2-6.webp",
+        "previews/ultra-sparrow-town-listening-index-cassette-rack-v2-7.webp",
+        "previews/ultra-sparrow-town-listening-index-cassette-rack-v2-8.webp",
+        "previews/ultra-sparrow-town-listening-index-cassette-rack-v2-9.webp",
+        "previews/ultra-sparrow-town-listening-index-cassette-rack-v2-10.webp",
+        "previews/ultra-sparrow-town-listening-index-cassette-rack-v2-11.webp",
+        "previews/ultra-sparrow-town-listening-index-cassette-rack-v2-12.webp"
+      ]
+    },
     {
       "name": "Through-Tower Station • North Gate Heron 09 V3",
       "desc": "Existing-target V3 only. Short suspended yokes restore the original station ceiling datum, recovering 182 mm from the taller archived V2. Native original V1 / V2 / V3 comparison, independent bilingual faces and three lean tiers: near 3,822 vs 16,258 triangles. Editable source, original placement and no integration.",
