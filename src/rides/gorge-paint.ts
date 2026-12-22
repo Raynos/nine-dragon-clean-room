@@ -4,6 +4,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import * as THREE from 'three/webgpu';
 import { abs, dot, exp, float, floor, fract, fwidth, hash, max, mix, sin, smoothstep, step, uniform, vec2, vec3 } from '../look/tsl';
+import { withHills } from '../look/light/hills';
 import { mx_noise_float } from 'three/tsl';
 
 type N = any;
@@ -18,7 +19,7 @@ export type GorgeAir = ReturnType<typeof gorgeAir>;
 /** The sky along `d` (from the eye, length 1). What is about to be left out at the far end fades to this and not to the haze, or one sees its edges stand in the sky. */
 export function behind(air: GorgeAir, d: N): N {
   const up: N = max(d.y, 0), toSun: N = max(dot(d, air.way), 0), open: N = mix(air.high, air.low, exp(up.mul(-3.8))).add((air.strip as N).mul(exp(up.mul(-19))).mul(toSun.mul(0.75).add(0.25)));
-  return mix(open, air.under, smoothstep(0.01, -0.16, d.y));
+  return withHills(open, air.under, air.low, d);
 }
 
 /** `p` metres on the house (y in the city's), `flat` its own normal, `out` the world's; `y` the world's height, `top` metres to its edge, `kind` 0 plain, 1 homes, 2 terrace */
@@ -37,14 +38,15 @@ export function houseColour(air: GorgeAir, { p, flat: nn, out, y, top, seed, kin
   const bar = (v: N, thick: number): N => smoothstep(float(thick).add(soft.mul(0.6)), float(thick).sub(soft.mul(0.6)), abs(v)), frame: N = max(max(bar(q.x, 0.025), bar(q.y.sub(0.36), 0.025)), box(q, half.sub(0.05)).oneMinus()).mul(near), drawn: N = step(w4, 0.42), blind: N = step(0.7, w4), side: N = mix(float(-1), float(1), step(0.5, w2));
   const cloth: N = max(drawn.mul(step(half.x.mul(fract(w4.mul(7)).mul(1.1).sub(0.1)), q.x.mul(side))), blind.mul(step(fract(w4.mul(11)).mul(0.9).sub(0.3), q.y))), fold: N = sin(q.x.mul(46).add(w2.mul(9))).mul(0.12).mul(drawn).mul(near).add(1);
   // blocks of five by three homes are bright or dark together
-  const crowd: N = own(floor(id.div(vec2(5, 3))), 21), on: N = step(w, (lit as N).mul(w2.mul(0.24).add(0.13)).mul(crowd.mul(crowd).mul(3.4).add(0.25)));
+  // (and a third of the houses are as good as dark, some are awake from top to bottom, and here and there a whole floor is: a workshop, a restaurant)
+  const awake: N = hash(house.add(613)), much: N = mix(float(0.18), awake.sub(0.26).max(0).mul(1.7).add(0.7), step(0.26, awake)), floorOn: N = step(0.955, own(vec2(9, id.y), 51)).mul(step(0.2, awake)).mul(step(0.1, lit)), crowd: N = own(floor(id.div(vec2(5, 3))), 21).mul(much.min(1.3)), on: N = max(step(w, (lit as N).mul(w2.mul(0.24).add(0.13)).mul(crowd.mul(crowd).mul(4.4).add(0.12)).mul(much)), floorOn);
   const slab: N = smoothstep(0.93, 1, f.y).add(smoothstep(0.05, 0, f.y)).mul(wall).mul(fine), stain: N = (mx_noise_float(vec3(across.mul(0.35), p.y.mul(0.05), seed.mul(40))) as N).mul(0.3).add((mx_noise_float(vec3(across.mul(0.09), p.y.mul(0.09), seed.mul(9))) as N).mul(0.3)).add(0.95);
   // (and under each sill the rain has drawn a dark tongue)
   const tongue: N = smoothstep(0.5, 0, abs(q.x)).mul(smoothstep(-0.8, -0.95, q.y)).mul(there).mul(w3.mul(0.35)).mul(fine), stone: N = tint.mul(stain).mul(float(1).sub(slab.mul(0.3))).mul(tongue.oneMinus()), day: N = mix(ground, sky, nn.y.mul(0.5).add(0.5)).mul(mix(float(0.78), float(1), abs(out.x))).mul(smoothstep(-250, -10, y).mul(0.7).add(0.3)), late: N = (sun as N).mul(max(dot(out, way), 0)).mul(smoothstep(-6, 6, y.sub(rim)));
   // the room: brightest under its lamp, dim in the corners
-  const hue: N = mix(mix(vec3(1, 0.52, 0.2), vec3(1, 0.74, 0.42), w2), vec3(0.5, 0.78, 1), step(0.9, w3)), lamp: N = exp(q.x.sub(w4.sub(0.5).mul(0.5)).pow(2).mul(-3).sub(q.y.sub(0.35).pow(2).mul(1.6))).mul(0.9).add(0.35), room: N = hue.mul(w3.mul(w3).mul(2.2).add(0.5)).mul(mix(lamp, float(0.5).mul(fold), cloth)).mul(frame.mul(0.85).oneMinus());
+  const hue: N = mix(mix(vec3(1, 0.52, 0.2), vec3(1, 0.74, 0.42), w2), vec3(0.5, 0.78, 1), step(0.9, w3).mul(floorOn.oneMinus())), lamp: N = exp(q.x.sub(w4.sub(0.5).mul(0.5)).pow(2).mul(-3).sub(q.y.sub(0.35).pow(2).mul(1.6))).mul(0.9).add(0.35), room: N = hue.mul(w3.mul(w3).mul(2.2).add(0.5)).mul(mix(lamp, float(0.5).mul(fold), cloth)).mul(frame.mul(0.85).oneMinus());
   // (where a window is less than a dot there is the mean of them, or they would swim as they go by)
-  const windows: N = mix(vec3(1, 0.6, 0.3).mul(lit).mul(crowd.mul(crowd).mul(0.15).add(0.014)), room.mul(on).mul(pane), fine).mul(homes).mul(2.5);
+  const windows: N = mix(vec3(1, 0.6, 0.3).mul(lit).mul(crowd.mul(crowd).mul(0.17).add(0.004).add(floorOn.mul(0.2))), room.mul(on).mul(pane), fine).mul(homes).mul(2.5);
   // a pane with nobody home holds a little of the sky
   const glass: N = sky.mul(0.05).mul(pane).mul(on.oneMinus()).mul(q.y.mul(0.3).add(0.8)).mul(fine);
   // a terrace: shops under it, one long bright strip; and what falls from it on the wall below

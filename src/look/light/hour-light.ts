@@ -3,6 +3,7 @@
 // walls are lit rightly without being drawn a second time.
 //
 // Cost: one shadow pass of what stands within 70 m, and only in a frame where he has gone 4 m or the sun has moved a degree.
+import { lowCity, withHills } from './hills';
 import * as THREE from 'three/webgpu';
 import { mx_noise_float } from 'three/tsl';
 import { Fn, clamp, dot, exp, length, max, mix, normalize, positionWorld, positionWorldDirection, pow, smoothstep, uniform, vec2, vec3 } from '../tsl';
@@ -44,7 +45,7 @@ export class HourLight {
     (scene as N).backgroundNode = this.sky(); this.set(20);
   }
   /** a strip of the last light along the skyline, on the sun's side, and how uneven the cloud is, 0 to 1 */
-  private readonly strip = uniform(new THREE.Color(0, 0, 0)); private readonly cloud = uniform(0); /** what lies below the skyline, and how much of it: a gorge has air there, not sky */ private readonly under = uniform(new THREE.Color(0, 0, 0)); private readonly sunk = uniform(0);
+  private readonly strip = uniform(new THREE.Color(0, 0, 0)); private readonly cloud = uniform(0); /** what lies below the skyline, and how much of it: a gorge has air there, not sky */ private readonly under = uniform(new THREE.Color(0, 0, 0)); private readonly sunk = uniform(0); /** the far city's lamps: how many are on, and how far it has gone by, m */ readonly lamps = uniform(0); readonly past = uniform(0);
   /** Colours of one's own over the hour's, until the next `set`: for a place whose dusk is painted (one.ts). */
   paint(p: { zenith: readonly number[]; skyline: readonly number[]; glow: readonly number[]; strip: readonly number[]; sun: readonly number[]; under: readonly number[]; cloud: number }): void { this.sunk.value = 1; for (const [u, c] of [[this.under, p.under], [this.zenith, p.zenith], [this.skyline, p.skyline], [this.glow, p.glow], [this.strip, p.strip], [this.colour, p.sun]] as const) (u.value as THREE.Color).setRGB(c[0]!, c[1]!, c[2]!); this.cloud.value = p.cloud; }
   /** TSL: the sky along a way */
@@ -52,7 +53,7 @@ export class HourLight {
     return Fn(() => { const up: N = clamp(d.y, 0, 1), toSun: N = max(dot(normalize(d), this.way), 0), low: N = exp(up.mul(-3.8));
       // (long banks of cloud, drawn out towards the skyline)
       const at: N = d.xz.div(up.add(0.16)), bank: N = mx_noise_float(at.mul(vec2(0.55, 1.3))).add(mx_noise_float(at.mul(vec2(1.7, 3.4)).add(7)).mul(0.5)).mul(this.cloud).mul(0.75).mul(smoothstep(0, 0.07, up)).add(1).max(0.2);
-      const base: N = mix(this.zenith, this.skyline, low).mul(bank).add(this.strip.mul(exp(up.mul(-19))).mul(toSun.mul(0.75).add(0.25)).mul(bank).mul(smoothstep(-0.14, 0, d.y))); return mix(base, this.under, smoothstep(0.01, -0.16, d.y).mul(this.sunk)).add(this.glow.mul(pow(toSun, 6).mul(0.55).add(pow(toSun, 90).mul(1.6))).mul(low.mul(0.8).add(0.2))).add(vec3(0.5, 0.6, 0.85).mul(this.flash)); })();
+      const base: N = mix(this.zenith, this.skyline, low).mul(bank).add(this.strip.mul(exp(up.mul(-19))).mul(toSun.mul(0.75).add(0.25)).mul(bank).mul(smoothstep(-0.14, 0, d.y))); const air: N = withHills(base, this.under, this.skyline, d).add(lowCity(d, this.past, this.lamps, this.skyline)); return mix(base, air, this.sunk).add(this.glow.mul(pow(toSun, 6).mul(0.55).add(pow(toSun, 90).mul(1.6))).mul(low.mul(0.8).add(0.2))).add(vec3(0.5, 0.6, 0.85).mul(this.flash)); })();
   }
   /** the hour by the clock, 0 to 24 */
   set(clock: number, weather: Weather = WEATHER.dry): void {

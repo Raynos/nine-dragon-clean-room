@@ -4,6 +4,7 @@
 //   const light = await oneLight(renderer, scene, camera, { place: 'car', solids, lamps, wet: 2.9, gorge, roof });
 //   materials of light.now, and of light.mirror for the wet floor;  once a frame light.frame(dt), then light.render()
 import * as THREE from 'three/webgpu';
+import { EdgeLight } from '../../rides/edge-light';
 import { darkPicture, type Dark } from '../dark';
 import type { Lamp } from '../parts/shape';
 import { weather, type Extra, type Weather } from '../scans/material';
@@ -33,7 +34,7 @@ export const NOTHING = 2;
 const ALL = 1, BULB = 255, NIGHT = 20.4;
 const ease = (a: number, b: number, v: number): number => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
 /** What the dusk does at `k`, 0 to 1. Homes first, one after another; signs from a third on, all by the time the ten come. */
-export const duskAt = (k: number): { clock: number; homes: number; signs: number; rim: number } => ({ clock: DUSK[0] + (DUSK[1] - DUSK[0]) * Math.min(1, Math.max(0, k)), homes: .12 + .88 * ease(0, .8, k), signs: .06 + .94 * ease(.25, .7, k), rim: 12 + 160 * ease(0, .3, k) });
+export const duskAt = (k: number): { clock: number; homes: number; signs: number; rim: number } => ({ clock: DUSK[0] + (DUSK[1] - DUSK[0]) * Math.min(1, Math.max(0, k)), homes: .3 + .7 * ease(0, .6, k), signs: .06 + .94 * ease(.25, .7, k), rim: 12 + 160 * ease(0, .3, k) });
 
 export class OneLight {
   readonly now: Weather; readonly mirror: Extra['mirror']; readonly dark: Dark;
@@ -43,8 +44,14 @@ export class OneLight {
     this.now = Object.assign(weather(), air.weather()); const read = air.mirror?.read, steel = o.place === 'car' ? .22 : .03; this.mirror = read ? (rough, slope) => read(rough, slope, .07, steel) : undefined; const { haze } = air;
     if (o.gorge) for (let i = 0; i < 2; i++) { const l = new THREE.PointLight(0xffffff, 0, 34, 1.6); l.castShadow = false; scene.add(l); this.sweep.push(l); }
     if (o.bulb) { const m = new THREE.MeshBasicNodeMaterial(); m.color.setRGB(9, 6, 3); this.globe = new THREE.Mesh(new THREE.SphereGeometry(.055, 12, 8), m); this.globe.position.set(...o.bulb); this.globe.visible = false; scene.add(this.globe); }
-    this.dark = darkPicture(renderer, scene, camera, { phone: o.phone, haze: haze?.apply }); air.dress(this.dark, true); air.adapts = false; this.reset();
+    this.dark = darkPicture(renderer, scene, camera, { phone: o.phone, haze: haze?.apply }); air.dress(this.dark, true); air.adapts = false; /* (close by, the thin line became a drawn outline) */ this.edge.close.value = .15; this.reset();
   }
+  /** The thin cold edge of a body against the dark: `light.edge.on(group)` for everybody who stands in the place, him too. How bright it is follows the evening, and the market's lamps. */
+  readonly edge = new EdgeLight();
+  /** Is a film shot on? Then those before the lens get a weak warm light from its side, as on a film set: against the last sun a face is black without it. On bodies that have `edge` only; the place stays as it is. */
+  film = false;
+  private readonly ahead = new THREE.Vector3();
+  private faces(): void { const { edge, camera, ahead, o } = this, to = edge.to.value; camera.getWorldDirection(ahead); to.set(-ahead.x, -ahead.y + .45, -ahead.z).normalize(); edge.soft.value = this.film ? (o.place === 'car' ? .8 : .35 * this.lit) : (o.place === 'car' ? .22 : .1 * this.lit); }
   /** is the light in? The first picture should wait for it, two or three seconds */
   get ready(): boolean { return this.air.ready; }
   /** how much of the place's light is on just now, 0 to 1, with the flutter of a blackout: for signs and panes that have a material of their own. The bulb isn't in it */
@@ -53,21 +60,21 @@ export class OneLight {
   dusk(k: number): void { this.k = Math.min(1, Math.max(0, k)); }
   /** every light of the place goes out; NOTHING seconds later the bulb comes on by itself */
   blackout(): void { this.out = 0; this.air.power.turn('all', false, .5); }
-  /** and all are back. The bulb stays */
-  back(): void { this.out = -1; this.bulb(1); this.air.power.turn('all', true, .5); }
+  /** and all are back. The bulb stays, but among the others it is one lamp of many */
+  back(): void { this.out = -1; this.bulb(.3); this.air.power.turn('all', true, .5); }
   /** as it was at the start of the place */
   reset(): void { this.out = -1; this.bulb(0); this.set = -1; this.air.power.turn('all', true, 0); }
   private full = 0; /** the baked light's strength: held at nothing from the switch until it has been baked anew */ private baked(dt: number): void { const { gain, grids } = this.air.light; this.full ||= gain.value as number; const dark = this.out >= 0 && (this.out < NOTHING + .9 || grids.fine.busy || grids.coarse.busy); gain.value = Math.min(this.full, Math.max(0, (gain.value as number) + (dark ? -1 : 1) * this.full * dt / .45)); }
   private bulb(v: number): void { if (this.globe) { this.globe.visible = v > 0; this.globe.scale.setScalar(1); } if (this.air.power.now[BULB] !== v) { this.air.power.now[BULB] = v; this.air.light.again(); } }
 
-  /** Once a frame, before `render`. */
-  frame(dt: number, _gone = 0): void {
-    const { air, o } = this;
+  /** Once a frame, before `render`. `gone`: metres the city has gone by */
+  frame(dt: number, gone = 0): void {
+    const { air, o } = this; air.hours.past.value = gone;
     if (this.out >= 0) { const was = this.out; this.out += dt; if (was < NOTHING + .5 && this.out >= NOTHING + .5) this.bulb(1); }
     if (o.place === 'car') { const d = duskAt(this.k); if (Math.abs(d.clock - this.set) > .008) { this.set = d.clock; air.hours.set(d.clock, air.storm.now); this.mood(); this.sky(this.k); }
-      if (o.gorge) { const g = o.gorge.air; g.lit.value = d.homes; g.power.value = .3 + .7 * d.signs; if (g.rim) g.rim.value = d.rim; this.lamps(d.signs, dt); } if (o.roof) { o.roof.power.value = d.signs; o.roof.cabin.value = 1; o.roof.wet.value = 1; } air.hours.home.value = d.homes; }
-    else if (this.set < 0) { this.set = o.clock ?? NIGHT; air.hours.set(this.set, air.storm.now); this.mood(); if (o.clock === undefined) this.night(); }
-    this.baked(dt);
+      if (o.gorge) { const g = o.gorge.air; g.lit.value = d.homes; g.power.value = .3 + .7 * d.signs; if (g.rim) g.rim.value = d.rim; this.lamps(d.signs, dt); } air.hours.lamps.value = d.homes; if (o.roof) { o.roof.power.value = d.signs; o.roof.cabin.value = 1; o.roof.wet.value = 1; } air.hours.home.value = d.homes; }
+    else if (this.set < 0) { this.set = o.clock ?? NIGHT; air.hours.set(this.set, air.storm.now); this.mood(); if (o.clock === undefined) { this.night(); air.hours.lamps.value = 1; } }
+    this.faces(); this.edge.level.value = o.place === 'car' ? .22 + .5 * this.k : .14 + .2 * this.lit; this.baked(dt);
     // it has rained, and it stays wet
     air.storm.wet = o.place === 'car' ? .92 : o.clock === undefined || o.rain ? 1 : .7; air.follow(this.camera, dt);
   }
@@ -103,7 +110,7 @@ export class OneLight {
 
 export async function oneLight(renderer: THREE.WebGPURenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, o: OneOpts): Promise<OneLight> {
   // (lamps and windows all on one switch; the bulb has its own)
-  const lamps: Source[] = o.lamps.map((l) => ({ at: l.at, colour: l.colour, power: l.power, reach: l.reach, circuit: ALL })); if (o.bulb) lamps.push({ at: o.bulb, colour: [1, .66, .34], power: 26, reach: 12, circuit: BULB }); if (o.face) lamps.push({ at: o.face, colour: [1, .7, .44], power: 2.6, reach: 2.8, circuit: BULB });
+  const lamps: Source[] = o.lamps.map((l) => ({ at: l.at, colour: l.colour, power: l.power, reach: l.reach, circuit: ALL })); if (o.bulb) lamps.push({ at: o.bulb, colour: [1, .66, .34], power: 26, reach: 12, circuit: BULB }); if (o.face) lamps.push({ at: o.face, colour: [1, .7, .44], power: 4, reach: 2.8, circuit: BULB });
   const far = 1e4, air = new CityAir(renderer, scene, { solids: o.solids.map((s) => ({ ...s })) as Turned[], lamps, districts: [{ id: 'all', streets: [{ circuit: ALL, lo: [-far, -far, -far], hi: [far, far, far] }] }], clock: o.place === 'car' ? DUSK[0] : o.clock ?? NIGHT, weather: 'dry', phone: o.phone, without: new Set([...(o.without ?? []), ...(o.rain ? [] : ['rain'])]) as ReadonlySet<AirPart>, floor: (eye) => (o.wet !== undefined && eye > o.wet + .1 ? o.wet : null) });
   if (o.rain) air.storm.turn({ rain: o.rain, wind: WEATHER.rain.wind + (WEATHER.storm.wind - WEATHER.rain.wind) * Math.max(0, o.rain - 1), from: WEATHER.rain.from }, true);
   return new OneLight(renderer, scene, camera, o, air);

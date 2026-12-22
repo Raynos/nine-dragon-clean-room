@@ -31,7 +31,7 @@ class CityLightNode extends (THREE as N).AnalyticLightNode {
       const soft: N = mirrored ? float(1).sub(mirrored(p).mul(clamp(n.y, 0, 1))) : float(1);
       context.radiance.addAssign(one.light.mul(0.45).add(two.light.mul(0.55)).mul(shine.div(Math.PI)).mul(mix(float(1), float(0.6), roughness as N)).add(sky.mul(two.sky.mul((wide as N).x).mul(clamp(r.y.mul(1.5).add((wide as N).y), 0, 1)).div(Math.PI))).mul(soft));
     }
-    if (parts.near) near.each(p, (way, colour) => builder.lightsNode.setupDirectLight(builder, this, { lightDirection: way.transformDirection(cameraView()), lightColor: colour }), n);
+    if (parts.near) near.each(p, (way, colour) => builder.lightsNode.setupDirectLight(builder, this, { lightDirection: way.transformDirection(cameraView()), lightColor: colour }));
   }
 }
 import { cameraViewMatrix } from '../tsl';

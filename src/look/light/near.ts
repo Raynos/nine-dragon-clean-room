@@ -97,8 +97,8 @@ export class Near {
   /** TSL: how much of the grid's own lamp light a place still needs: 0 near the eye, where the 128 do it */
   rest(p: N): N { const d: N = length(p.sub(this.eye)); return smoothstep(this.edge.mul(0.7), this.edge, d); }
 
-  /** TSL: every near lamp that reaches this place, given to `light(way, colour)`: the way to it and what arrives. `n`, the face's normal, keeps a face from lying in the shade of its own edge where the light only grazes it. */
-  each(p: N, light: (way: N, colour: N) => void, n0?: N): void {
+  /** TSL: every near lamp that reaches this place, given to `light(way, colour)`: the way to it and what arrives */
+  each(p: N, light: (way: N, colour: N) => void): void {
     const at: N = p.div(CELL).floor().sub(this.low), n: N = vec3(NX, NY, NZ), ok: N = at.x.greaterThanEqual(0).and(at.y.greaterThanEqual(0)).and(at.z.greaterThanEqual(0)).and(at.x.lessThan(n.x)).and(at.y.lessThan(n.y)).and(at.z.lessThan(n.z));
     If(ok, () => {
       const cell: N = int(at.z.mul(NY).add(at.y).mul(NX).add(at.x)).mul(NAMES / 4).toVar();
@@ -107,19 +107,17 @@ export class Near {
         If(who.equal(0), () => { Break(); });
         const A: N = this.numbers.element(who.sub(1)).toVar(), to: N = A.xyz.sub(p).toVar(), dd: N = dot(to, to).toVar(), rr: N = A.w.mul(A.w);
         If(dd.lessThan(rr), () => {
-          const B: N = this.numbers.element(who.add(NEAREST - 1)).toVar(), w: N = dd.div(rr), fall: N = float(1).sub(w.mul(w)), lit: N = this.sees(to.negate(), B.w, dd, n0 && dot(n0, normalize(to)));
+          const B: N = this.numbers.element(who.add(NEAREST - 1)).toVar(), w: N = dd.div(rr), fall: N = float(1).sub(w.mul(w)), lit: N = this.sees(to.negate(), B.w, dd);
           light(normalize(to), B.rgb.mul(fall.mul(fall).div(max(dd, 0.04))).mul(lit));
         });
       });
     });
   }
   /** the same sum as `reaches` in round.ts */
-  private sees(from: N, slot: N, dd: N, facing?: N): N {
+  private sees(from: N, slot: N, dd: N): N {
     const s: N = from.div(abs(from.x).add(abs(from.y)).add(abs(from.z)).add(1e-5)), sign = (v: N): N => step(0, v).mul(2).sub(1), fold: N = vec2(float(1).sub(abs(s.y)).mul(sign(s.x)), float(1).sub(abs(s.x)).mul(sign(s.y)));
     const o: N = mix(s.xy, fold, step(s.z, 0)).mul(0.5).add(0.5).mul(SIDE - 1).add(0.5), row: N = slot.div(ACROSS).floor(), at: N = o.add(vec2(slot.sub(row.mul(ACROSS)), row).mul(SIDE)).div(vec2(ACROSS * SIDE, (NEAREST / ACROSS) * SIDE));
-    const far: N = (texture(this.round, at) as N).level(0).r, d: N = dd.sqrt(), own: N = d.mul(0.07).add(0.12);
-    // (a dot of the lamp's picture is 8 degrees wide: 1.2 m at 8 m. On a face at a flat angle its two ends lie metres apart in distance, and the face fell into its own shade in a zigzag, dot by dot)
-    const slack: N = facing ? own.add(d.mul(0.06).mul(clamp(float(1).sub(facing.mul(facing)).max(0).sqrt().div(max(facing, 0.05)).sub(1.5), 0, 4))) : own;
+    const far: N = (texture(this.round, at) as N).level(0).r, d: N = dd.sqrt(), slack: N = d.mul(0.07).add(0.12);
     return clamp(float(1).sub(d.sub(far).sub(slack).div(slack.add(0.1))), 0, 1);
   }
 }
