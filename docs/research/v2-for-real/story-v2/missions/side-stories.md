@@ -69,11 +69,11 @@ M20.
 
 ### 1. Seven Doors
 
-*A gallery forty metres up, above the night market.*
+*A gallery forty metres up the east wall, over the night market.*
 
-**When.** Opens in M2, once Yun has carried Tao home. Choose by M18. *Late:* the
-doors are stacked on the landing and Tung has gone. Mr Fu's daughter is home,
-with his wrist tied to hers.
+**When.** Opens in M2, once Yun has carried Tao up the wall. Choose by M18.
+*Late:* the doors are stacked on the landing and Tung has gone. Mr Fu's daughter
+is home, with his wrist tied to hers.
 
 Tung lends money. When you're late, he unscrews your front door and takes it.
 Seven homes sleep with a chair across the gap.
@@ -407,8 +407,8 @@ has seen your face is fooled.
 
 *The seventh landing of a block above the gate.*
 
-**When.** Only the night between M9 and M10. The riverside's pumps come through
-this street tomorrow, so guards are clearing it. *Late:* it's gone. In M19
+**When.** Only the night between M9 and M10. The riverside's pumps come out
+under this street tomorrow, so guards are clearing it. *Late:* it's gone. In M19
 there's red paper on a door, and nobody behind it.
 
 Behind the last door, two people are getting married. Her mother asks Tao for
@@ -1512,55 +1512,39 @@ close to no. 18. The cook with a sword is close to no. 22.
 
 # For the editor
 
-Rewritten on 22 December after the three reviews. Every row of section 10 in
-`reviews/holes.md` is dealt with in the stories above, and so are the clashes
-this page used to list. What is left here is what other files have to do, and
-what I could not settle.
+Rewritten on 22 December after the three reviews, then read again against the
+new missions. Every "opens" and "choose by" fits them. Nobody has played any of
+this.
 
-## What other missions need to plant
+## Planted in the missions, and paid back there
 
-Each is one shot, one line or one object.
+Checked both ways on 22 December. Every plant is in the scene named, and every
+later effect is named under "What changes" in its mission.
 
-| In   | Plant                                             | For no. |
-|------|---------------------------------------------------|---------|
-| M1   | One guard of the twenty has a red wool wristband  | 10      |
-| M2   | Mr Tai outside the station, doing Shing's wave    | 28      |
-| M4   | On the queue's notice: rooms go by headcount      | 8       |
-| M4   | "No telephones up there yet. You have to write."  | 11      |
-| M4   | Two letters from the tower with the same sentence | 11      |
-|      | in both: "Settled in. Don't worry about us."      |         |
-| M7   | Half a betting slip among Kang's things           | 7       |
-| M11  | One of the 191 is a cook, Bik-ying                | 22      |
-| M12  | The soup cook is called Bik-ying. She uses dried  | 22      |
-|      | orange peel, and too much ginger                  |         |
-| M12  | Kam's wife and sons, Mrs Ko and her son, at the   | 3, 11   |
-|      | tables, if the player got that far                |         |
-| M13  | In the film, behind the soup, a girl of nine with | 24      |
-|      | newly cut hair                                    |         |
-| M13, | A shot hits the lamp beside Tao. The bullet has a | 25      |
-| M15, | ring filed round it                               |         |
-| M16  |                                                   |         |
-| M16  | A red scarf tied to a rail, or an empty chair     | 14      |
-| M18  | Fei's drone stays in the well of the tower        | 7       |
-| M20  | One of the two seniors on the landing can be Jun  | 20      |
-
-The line for M4 is from `bosses-and-zone.md`. No. 11 needs it too.
-
-## Matched to `FOUNDATIONS.md`
-
-All of it, with the rows for this file in part 7.
-
-- **Changed.** Who signs what (22). Who else hears from the tower (11). Where
-  the gas and the open dark street are (15, 19). How people move when the fans
-  stop, and when the storm doors shut (2, 6, 11). Who the riflemen work for
-  (25). How the light comes back (26). A flickering top on the last night (28).
-  Where Kam's family were living (3). How the queue and the nanny get down (4,
-  5, 24).
-- **Already right.** Two hours of light a night (2). The night the fans stopped
-  (5). The betting (7). Students with the left hand tied (20). No meter turns
-  (29). The company's name over a door nobody obeys (30).
-- **Wah is one of Mrs Au's nine** (5). If Tao told Kiu, Wah lives, and the ninth
-  name is a stranger's. The count stays nine.
+| No. | Planted in                                | Seen again in         |
+|----:|-------------------------------------------|-----------------------|
+|   1 | The gallery on the wall Yun climbs, M2    | M19, the dark stair   |
+|   3 | Kam's wife and sons, M12                  | M12                   |
+|   5 | Mrs Au's nine who died waiting, M11       | M11, M19              |
+|   6 |                                           | M19, M20              |
+|   7 | Half a slip, M7. Fei's drone in the well, | After the ending      |
+|     | M18                                       |                       |
+|   8 | The headcount notice, M4                  | M19                   |
+|  10 | The red wool wristband, M1                | M16                   |
+|  11 | "No telephones", and two letters with one | M12, M20              |
+|     | sentence, M4                              |                       |
+|  12 |                                           | M14                   |
+|  13 |                                           | M19                   |
+|  14 | A scarf on a rail, or a chair, M16        | M16                   |
+|  15 |                                           | M19                   |
+|  19 |                                           | M16                   |
+|  20 | A left hand tied, M14                     | M20                   |
+|  21 |                                           | M19                   |
+|  22 | The cook with a ladle, M11. Bik-ying at   | After the ending      |
+|     | the pots, M12                             |                       |
+|  24 | The girl with newly cut hair, M13         | After the ending      |
+|  25 | Ringed bullets, M13, M15, M16             | M20                   |
+|  28 | Mr Tai doing Shing's wave, M2             | M19 to M20            |
 
 ## Small facts I added
 
@@ -1578,44 +1562,6 @@ All of it, with the rows for this file in part 7.
    about 110 cubic metres of fresh air an hour, or 30 litres a second (12). The
    breathing figure is the one in `FOUNDATIONS.md`.
 
-## Clashes with `bosses-and-zone.md`
-
-All settled.
-
-| What                                          | How                  |
-|-----------------------------------------------|----------------------|
-| Tsang: Zhen shut the betting on Station Road  | No. 7 is hidden in a |
-|                                               | cupboard             |
-| Yeung opens service doors, as Mui's keys did  | No. 24 pays          |
-|                                               | something else       |
-| Three rewards were quiet steps: 6, 23 and the | No. 23 pays          |
-| Guest's slippers                              | something else. The  |
-|                                               | Guest still beats 6  |
-| The Reflection and Jun both fight as a mirror | Jun's lessons are    |
-|                                               | faults, not moves    |
-| Jobs after M6, M8, M12, M15 and M18           | No. 16 waits, and 8  |
-|                                               | comes before         |
-| Event 3 opened before the way down did        | It opens after M8    |
-| Event 4's lamp breakers were villains, and    | Now they are thieves.|
-| no. 15's are saving people                    | Sau's five are told  |
-|                                               | apart there          |
-| One postman answered nine thousand families   | The letter room sends|
-|                                               | a printed answer. Hui|
-|                                               | does his own round   |
-
-## What went
-
-- **Repeats.** Sixty record cards became five. Forty-one windows became four
-  front doors. Three fights at the betting board became one. Three waves on a
-  landing became one fight the player can end. Thirty-one floors of escort
-  became one fight and a lift. Pumping became six squeezes. Nine takedowns
-  became five swings. The second crossing of the black lane, the long search for
-  one man, and carrying twenty people are gone.
-- **Jokes.** By my own count thirty-eight became seventeen. Nos. 6 and 16 are no
-  longer comic stories.
-- **Wah and Kiu, Mui and Yat, Hui, Cheuk.** Their scenes stand. I changed what
-  `holes.md` asked for, two of Yat's lines and a few of Mui's words.
-
 ## My three weakest
 
 1. **No. 28, The Other Uncle.** It asks for a climb between Shing's death and
@@ -1624,11 +1570,3 @@ All settled.
 3. **No. 21, The Polite Man.** Sparing or killing a beaten man comes close to
    the last choice about Zhen. I think it is a useful small one before the big
    one.
-
-## What I checked, and what I didn't
-
-I read the bible, the fixes list, all three reviews, the four mission files,
-`bosses-and-zone.md` and parts 1 to 6 of `FOUNDATIONS.md`. In its change list I
-read only the rows that touch this file. The missions are being rewritten now,
-so each "opens" and "choose by" is right for the old text only. Nobody has
-played any of this, and nobody but me has read this version.
