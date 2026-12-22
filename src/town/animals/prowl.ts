@@ -1,9 +1,10 @@
 import type { Vec } from '../../core/hook';
-import { SQUARE_Y } from '../../ground/atlas';
-import { OUTLET } from '../../look/street-plan';
 import { angDiff, hash2, hashStr } from '../../core/rng';
 import { clamp, gap, path, smooth, type Path, type Street } from './footing';
 import type { Home } from './homes';
+
+/** where a street floods in the rain, and the drain in it, which a cat goes round */
+const SQUARE_Y = 250, OUTLET = { x: -100.27, z: -30.6, run: 1.428 };
 
 export type Neighbourhood = readonly { f: { pos: Vec } }[];
 export type Mood = 'sit' | 'listen' | 'stalk' | 'bolt' | 'jump' | 'land';

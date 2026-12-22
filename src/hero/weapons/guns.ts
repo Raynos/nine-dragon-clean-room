@@ -1,7 +1,7 @@
 // The same working parts go on the back and under the lens. The bore points
 // down -Z. The action has its own pivot for a third-turn drum or sliding rails.
 import * as T from 'three/webgpu';
-import { Fittings } from '../../cityscape/fixtures';
+import { Fittings } from '../../look/fittings';
 import type { RangedId } from '../../combat/data';
 import { S, V3 as v } from '../../look/geo';
 import { propMaterial } from '../../look/props';

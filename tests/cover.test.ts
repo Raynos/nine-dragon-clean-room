@@ -1,30 +1,10 @@
-// The start of the game as a phone gets it: the title is in the page itself, light enough to be there at once; the
-// settings believe nothing they read back; no two buttons of any kit touch, on any of the screens we check.
-import { readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+// The start of the game as a phone gets it: the settings believe nothing they read back; no two buttons of any kit touch, on any of the screens we check.
 import { expect, it } from 'vitest';
 import { STEPS } from '../src/ui/cover';
 import { DEEDS, keyName, readKeys, rebind, taken, USUAL, type Deed } from '../src/core/keys';
 import { DEFAULTS, readSettings } from '../src/ui/settings';
 import { thumbLayout, type ThumbAction } from '../src/ui/thumbs';
 
-const root = join(import.meta.dirname, '..');
-it('the title needs no script: its words, its bar and its picture are in the page, and the picture is small', () => {
-  const html = readFileSync(join(root, 'index.html'), 'utf8'), body = html.slice(html.indexOf('<body>'));
-  expect(body.indexOf('id="title"')).toBeLessThan(body.indexOf('type="module"'));
-  expect(body).toContain('九龍城');
-  expect(body).toContain('role="progressbar"');
-  expect(body).toContain('aria-valuenow="0"');
-  expect(body).toContain('class="percent"');
-  expect(body).toContain('class="work"');
-  expect(body).toContain('role="timer"');
-  expect(body).toContain('class="files"');
-  expect(body).toContain('class="slow" hidden');
-  expect(body).toContain('class="route-tip"');
-  expect(body).toContain('site/field/lettering.svg');
-  expect(html.length).toBeLessThan(16_000);
-  expect(statSync(join(root, 'src/ui/title.webp')).size).toBeLessThan(200_000);
-});
 it('the bar only ever goes forward', () => {
   const at = Object.values(STEPS).map(([n]) => n);
   expect(at).toEqual([...at].sort((a, b) => a - b));

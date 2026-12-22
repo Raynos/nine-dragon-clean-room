@@ -12,7 +12,7 @@ import { buildSlopes, Y } from '../../src/page/grounds/slopes';
 import { GRID } from '../../src/page/land';
 import { five } from '../../src/plan/five';
 import { Bot, box } from '../bot';
-import { oldOnes } from './own';
+import { oldOnes, pulledIn } from './own';
 
 async function stand(b: Built): Promise<Place> {
   const place = new Place(await Physics.create()), cells = new Cells(b);
@@ -23,7 +23,10 @@ async function stand(b: Built): Promise<Place> {
 
 describe('the page', () => {
   it('has none of the old city or story in it', () => { expect(oldOnes('pages/walk/page.ts')).toEqual([]); });
-  it('and the check knows them when it sees them', () => { expect(oldOnes('src/world/page.ts').length).toBeGreaterThan(10); });
+  it('and the check follows every import; the old folders are gone, and stay so', () => {
+    expect(pulledIn('pages/walk/page.ts').size).toBeGreaterThan(40);
+    expect(Object.keys(import.meta.glob('../../src/{city,world,cityscape,places,chapter}/**/*.ts'))).toEqual([]);
+  });
 });
 
 describe('the slopes', () => {

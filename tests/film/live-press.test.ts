@@ -5,7 +5,7 @@ import { SCENES } from '../../src/film/scenes';
 import type { Press, SceneData } from '../../src/scene/data';
 import { SKIP_HOLD } from '../../src/scene/player';
 import { Score } from '../../src/scene/score';
-import { lengthOf, wordsOf } from '../../src/audio/voices/files';
+import { lengthOf, wordsOf } from '../scene/takes';
 import { FilmRig } from './rig';
 
 const TAKES = { take: () => 1, length: lengthOf, words: wordsOf }, KEEPS = { choice: 'bridge.guard', pressed: 'spared', left: 'struck' };

@@ -6,7 +6,6 @@ import { legato } from './instruments';
 import { WORK_SOUNDS, type WorkSound } from './work-sounds';
 import { RECIPES } from './sfx';
 import { S, bell, chime, nyquist } from './synth';
-import type { DistrictId } from '../city/types';
 import type { LoopId, Stratum } from './types';
 import { VoicePool, chance, mtof, pick, quiet, rand } from './voice';
 
@@ -204,10 +203,10 @@ function crowd(r: Rig, level: number): void {
 }
 
 /** the first slice's Districts have a bed each; elsewhere the stratum's */
-const OWN = ['dragon-gate-square', 'through-tower-station', 'west-market', 'eighteen-steps', 'taiping-ward', 'dragon-vein'] as const satisfies readonly DistrictId[];
+const OWN = ['dragon-gate-square', 'through-tower-station', 'west-market', 'eighteen-steps', 'taiping-ward', 'dragon-vein'] as const;
 export type BedId = Stratum | (typeof OWN)[number];
 export const BED_IDS: readonly BedId[] = ['floor', 'metro', 'old-streets', 'maze', 'roads', 'roofs', 'heights', ...OWN];
-export const bedOf = (district: DistrictId | null, stratum: Stratum | null): BedId | null => ((OWN as readonly string[]).includes(district ?? '') ? (district as BedId) : stratum);
+export const bedOf = (district: string | null, stratum: Stratum | null): BedId | null => ((OWN as readonly string[]).includes(district ?? '') ? (district as BedId) : stratum);
 
 const BEDS: Record<BedId, BedDef> = {
   // the rim of the Throat: people at ease, a temple, and something very large breathing below

@@ -371,27 +371,6 @@ describe('speech', () => {
     expect(gains.musicUnder.gain.target).toBe(1);
   });
 
-  it('keeps a story line and a street bark on their own playheads, including their first overlapping takes', async () => {
-    const { Shelf } = await import('../../src/audio/voices/shelf');
-    const { Teller } = await import('../../src/audio/voices/teller');
-    const { e, ctx, run } = await freshEngine();
-    const shelf = new Shelf({ clip: async () => new ArrayBuffer(4), track: async () => { throw Error('no track'); } }, async () => clip(4));
-    const story = new Teller(shelf), street = new Teller(shelf, 0, 'street');
-    story.say('ma.walk', here);
-    street.say('boy.tea', { x: 2, y: 0, z: -2 });
-    await new Promise(resolve => setTimeout(resolve));
-    const before = ctx.started.length;
-    const speech = () => e.speech([...story.speaking(), ...street.speaking()]);
-    speech();
-    run(.4, 1 / 60, () => { story.tick(1 / 60); street.tick(1 / 60); speech(); });
-    expect(e.stats().speech).toBe(2);
-    expect(ctx.started.length - before).toBe(2);
-    street.hush();
-    speech();
-    expect(e.stats().speech).toBe(1);
-    expect(ctx.started.length - before).toBe(2);
-  });
-
   it('releases the other buses when the player mutes speech while keeping the line in sync', async () => {
     const { e, ctx, run } = await freshEngine();
     const mix = e as unknown as Record<'musicUnder' | 'ambUnder' | 'sfxUnder', { gain: { target: number | null } }>;

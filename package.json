@@ -4,9 +4,9 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
+    "dev": "vite --config vite.pages.config.ts --port 47329",
+    "build": "tsc --noEmit && vite build --config vite.pages.config.ts --outDir ../dist",
+    "preview": "vite preview --config vite.pages.config.ts --outDir ../dist --port 47329",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "site": "node tools/site.mjs dist-site",

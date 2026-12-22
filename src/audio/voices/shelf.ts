@@ -3,10 +3,9 @@
 // is let go. A clip that will not load leaves its line silent and everything else as it was.
 import { analyseSpeech, type MouthTrack as Heard } from '../../hero/anim/lipsync';
 import type { MouthTrack } from '../../scene/mouth';
-import type { LineId } from './lines';
 
 /** one take of one line, as `ling.tease.2` */
-export type TakeKey = `${LineId}.${number}`;
+export type TakeKey = `${string}.${number}`;
 /** where clips come from: files beside the game, or a fake in a test */
 export interface VoiceSource {
   clip(key: string, stop: AbortSignal): Promise<ArrayBuffer>;

@@ -1,6 +1,5 @@
 // What money buys. A few things from a few people, each one felt: a keener blade, a coat that takes more, a bun that
 // gets you up where you fell. A ware says what it does now and what it would do, in numbers, so nobody has to guess.
-import type { PersonId } from '../quests/people';
 import { EDGE, type ProgressSave } from './progress';
 
 export type WareId = 'edge' | 'lining' | 'bun';
@@ -38,7 +37,7 @@ export const WARES: Record<WareId, Ware> = {
   },
 };
 /** who sells what */
-export const SELLERS: Partial<Record<PersonId, readonly WareId[]>> = { seven: ['edge', 'lining', 'bun'] };
+export const SELLERS: Partial<Record<string, readonly WareId[]>> = { seven: ['edge', 'lining', 'bun'] };
 
 /** pays and takes it home; false when there is none left or not the money for it */
 export function buy(p: ProgressSave, id: WareId): boolean {

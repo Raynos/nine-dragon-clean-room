@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { lengthOf, wordsOf } from '../../src/audio/voices/files';
+import { lengthOf, wordsOf } from './takes';
 import { along } from '../../src/core/track';
 import { deckSlope } from '../../src/scene/deck';
 import { Score } from '../../src/scene/score';

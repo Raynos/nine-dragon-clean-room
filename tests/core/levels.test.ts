@@ -4,14 +4,11 @@ import * as THREE from 'three/webgpu';
 import { describe, expect, it } from 'vitest';
 import type { Vec } from '../../src/core/hook';
 import { InSight, nearestOf, oneFloor } from '../../src/core/levels';
-import { Passing } from '../../src/game/passing';
-import { followField, fieldRound, streetField } from '../../src/look/street-light';
+import { followField, fieldRound } from '../../src/look/street-light';
 import { LampField } from '../../src/look/lamps';
-import { Paving } from '../../src/look/paving';
-import type { PlaceInput, PlacePart } from '../../src/look/place';
+import type { PlaceInput, PlacePart } from '../../src/look/place-parts';
 import { catchment, Showers } from '../../src/look/showers';
 import { roundHim } from '../../src/page/round';
-import { isHere } from '../../src/ui/mini';
 import { box, rig } from '../bot';
 import { ring } from '../combat/ring';
 
@@ -31,15 +28,6 @@ describe('stops and trains', () => {
     const lift = [0, 3, 6, 9].map((y) => v(2, LOW + y, 0));
     expect(lift.map((_, i) => nearestOf(v(0, LOW + i * 3, 0), lift))).toEqual([0, 1, 2, 3]);
     expect(lift.map((_, i) => flat(v(0, LOW + i * 3, 0), lift))).toEqual([0, 0, 0, 0]);
-  });
-  it('a train that passes on both streets is the car on his, and is sent for to his stop', () => {
-    const asked: number[] = [], line = { cars: [{ pose: v(1, HIGH, 0) }, { pose: v(3, LOW, 0) }], track: { length: 12, at: () => v(150, LOW + 5, 0) }, spec: { stops: stops.map((at) => ({ at })) }, bring: (i: number) => { asked.push(i); return true; } };
-    const p = new Passing({} as never, {} as never) as unknown as { car(r: unknown, h: Vec): { p: Vec }; send(r: unknown, h: Vec): void };
-    expect(p.car(line, me).p.y).toBe(LOW); expect(p.car(line, up).p.y).toBe(HIGH);
-    // (one that is out of the way is sent for, as long as the line itself is over the street, not a hundred metres over it)
-    line.cars = [{ pose: v(150, LOW, 0) }]; p.send(line, me); expect(asked).toEqual([]);
-    line.track.at = () => v(0, LOW + 5, 0); (p as unknown as { tried: number }).tried = 0; p.send(line, me); expect(asked).toEqual([0]);
-    line.track.at = () => v(0, LOW + 105, 0); (p as unknown as { tried: number }).tried = 0; p.send(line, me); expect(asked).toEqual([0]);
   });
 });
 
@@ -79,12 +67,6 @@ describe('rain, wet floors and light', () => {
     for (let i = 0; i < 9; i++) b.near(v(0, 2, 0)); const all = catchment([{ parts: many }], { ...w, x: 0, z: 0 });
     for (let x = -40; x < 40; x += 3.7) { const k = 2 * (512 * 1024 + Math.floor(x * 4) + 512); expect(b.at(x, 0)).toBeCloseTo((all[k] * 256 + all[k + 1]) / 100); }
   });
-  it('the mirror is the floor under him, on the way up and on the way down', () => {
-    const contact = { pages: new Map([[LOW, { origin: new THREE.Vector2(), scale: new THREE.Vector2() }], [HIGH, { origin: new THREE.Vector2(), scale: new THREE.Vector2() }]]), origin: new THREE.Vector2(), scale: new THREE.Vector2() };
-    const p = new Paving([{ parts: [floor(LOW), floor(HIGH)] }], LOW, contact as never), mid = 0.8;
-    // (the lens gives his middle, 0.8 m over his feet)
-    for (const [feet, on] of [[LOW, LOW], [LOW + 1.2, LOW], [HIGH, HIGH], [HIGH + 1.2, HIGH], [LOW, LOW], [HIGH, HIGH]]) expect(p.follow(v(0, feet + mid, 0)), `feet at ${feet}`).toBe(on);
-  });
   it('a lamp hung under a floor does not light the street over it', () => {
     // `lift`: how far under the floor's lower side the lamp hangs
     const lit = (floors: boolean, lift: number, off = 0) => {
@@ -100,8 +82,6 @@ describe('rain, wet floors and light', () => {
     for (const lift of [0.1, 0.9, 1.6]) for (const off of [0, 0.4, 0.8, 1.2]) { const now = lit(true, lift, off); expect(now.over, `lamp ${lift} under, floor at ${off}`).toBe(0); expect(now.under).toBeGreaterThan(0.1); }
   });
   it('a city too big for fine cells gets a small field that goes with him', () => {
-    const wide = streetField(LOW, [{ parts: [floor(LOW, -200), floor(LOW, 200), floor(480)] }]);
-    expect(wide.fieldCell).toBe(1.5); expect((wide.fieldMax.x - wide.fieldMin.x) / 1.5).toBe(64);
     const f = fieldRound(v(0, LOW, 0)), l = new LampField(f.fieldMin, f.fieldMax, f.fieldCell); l.bake();
     let moved = 0; for (let x = 0; x < 200; x += 0.5) { const at = v(x, LOW + x, 0); moved += Number(followField(l, at)); for (const a of ['x', 'y', 'z'] as const) { expect(at[a]).toBeGreaterThan(l.min[a] + 6); expect(at[a]).toBeLessThan(l.max[a] - 6); } }
     expect(moved).toBeGreaterThan(10); expect(moved).toBeLessThan(50);
@@ -121,9 +101,4 @@ describe('a page with lamps and rain', () => {
     const lit = (code: string): boolean => /new (LampField|Showers|Look)\b|fieldRound\(|streetField\(/.test(code) && !/roundHim\(/.test(code);
     expect(files.length).toBeGreaterThan(12); expect(files.filter((n) => lit(readFileSync(n, 'utf8')))).toEqual([]); expect(lit('const l = new LampField(a, b, 1);')).toBe(true); expect(lit('const l = new LampField(a, b, 1); roundHim(p.frames, l, s);')).toBe(false);
   });
-});
-
-it('the small map tells two streets 3 m apart, and a few steps up is still this street', () => {
-  expect(isHere(0, false)).toBe(true); expect(isHere(0.9, false)).toBe(true);
-  expect(isHere(3, false)).toBe(false); expect(isHere(-3, false)).toBe(false);
 });

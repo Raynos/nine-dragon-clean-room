@@ -30,6 +30,14 @@ turn up again, higher in the city.
 | Fight sums to level 20 | `src/combat/balance.ts` |
 | Movement course, to size climbs | `src/course/course.ts` |
 
+The old city is gone from `main`. Read its parts on the tag:
+
+- quest steps: `git show dead-drop:src/quests/log.ts`, and `types.ts` beside it.
+  New: `src/zone/quest.ts` and `quests.ts`
+- rares by the clock: `git show dead-drop:src/chapter/hunts.ts`
+- what a save holds: `git show dead-drop:src/game/state.ts`
+- prices and pay: `git show dead-drop:src/chapter/economy.ts`
+
 **Change**
 
 - Levels stop at 6 (`src/game/progress.ts`).

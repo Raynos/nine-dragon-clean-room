@@ -1,5 +1,5 @@
 // What a voice comes through: a station's speaker, a helmet, a mask. The recordings are clean; this is done as they play.
-import type { Through } from './voices/lines';
+import type { Through } from './voices/line';
 
 interface Def {
   /** the band it lets by, Hz */

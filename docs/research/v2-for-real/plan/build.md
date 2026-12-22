@@ -385,6 +385,11 @@ nothing waits for it. District steps are
 the zone chapter's a to g. If two sittings on B6 cannot stop the hero jamming on
 leans, level the streets and tell the owner.
 
+Whatever these chapters name and `main` no longer has lies on the tag:
+`git show dead-drop:<path>`. That goes for `src/world/page.ts`,
+`src/ground/city.ts`, `src/game/way.ts`, `src/game/courier.ts` and
+`tests/stack-skyline.test.ts` too.
+
 **B19 matters early.** Files made from Epic's person never go into this public
 repository, but the site is built by GitHub from this repository. So they need a
 private home, and the build machine must add them when it publishes. Epic's credit

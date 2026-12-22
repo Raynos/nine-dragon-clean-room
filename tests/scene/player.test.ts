@@ -1,12 +1,12 @@
 // The scene player with the real hero, camera and rides on the test course: every rule at the top of scene/player.ts.
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { TakeKey, Shelf } from '../../src/audio/voices/shelf';
-import { lengthOf, wordsOf } from '../../src/audio/voices/files';
+import { lengthOf, wordsOf } from './takes';
 import { Physics } from '../../src/core/physics';
 import { bodyBlocked } from '../../src/core/safe-ground';
 import { M } from '../../src/metrics';
 import type { SceneData } from '../../src/scene/data';
-import { DEMO, WALK } from '../../src/scene/demo';
+import { DEMO, WALK } from './demo';
 import { SKIP_HOLD } from '../../src/scene/player';
 import { faults } from '../../src/scene/safe';
 import { Score, type Live } from '../../src/scene/score';

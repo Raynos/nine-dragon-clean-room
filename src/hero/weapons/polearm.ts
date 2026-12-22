@@ -1,6 +1,6 @@
 // The grip socket's +Y runs along the haft, +Z is the cutting edge. The
 // crescent is ground down from a raised spine, with a separate silver bevel.
-import { Fittings } from '../../cityscape/fixtures';
+import { Fittings } from '../../look/fittings';
 import { S, V3 as v } from '../../look/geo';
 
 const butt = -0.673;

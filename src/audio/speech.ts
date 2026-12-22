@@ -3,7 +3,7 @@
 import { quiet } from './voice';
 import { pipe, tailOf, type Pipe } from './through';
 import type { Vec3 } from './types';
-import type { Through } from './voices/lines';
+import type { Through } from './voices/line';
 
 export interface Speaking {
   /** one per utterance: the same key is the same sound going on */

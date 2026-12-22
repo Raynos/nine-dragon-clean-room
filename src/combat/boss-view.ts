@@ -5,9 +5,11 @@ import { attribute, float, smoothstep, uv } from 'three/tsl';
 import { FOV_TALL, FOV_WIDE, type SpringCamera } from '../actors/camera';
 import type { Vec } from '../core/hook';
 import { clamp, lerp, TAU } from '../core/rng';
-import type { Lens } from '../render/view';
 import { JET, TIMES, type Boss, type BossCue } from './boss';
 import type { Fight } from './fight';
+
+/** what the scene is seen through: the play camera (actors/camera.ts) as it is, or a cutscene's (scene/player.ts) */
+export interface Lens { eye: Vec; look: { yaw: number; pitch: number }; roll: number; fov: number; heroShown: boolean }
 
 /** puffs in a column, and how long one takes to the top (s); bits that fly */
 const PUFFS = 16, CLIMB = 0.95, BITS = 56;

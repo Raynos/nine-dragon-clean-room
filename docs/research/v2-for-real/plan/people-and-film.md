@@ -29,6 +29,13 @@ only now and then: the rules are in [the brief](../story-v2/BOTH-HANDS-BRIEF.md)
 | `tools/voice/`      | Levels, clip lengths, mouth movement          |
 | `src/ui/settings.ts`| Volumes, caption size, camera shake           |
 
+The old city is gone from `main`. Read its parts on the tag:
+
+- bodies near and far: `git show dead-drop:src/town/view.ts`.
+  New: `src/crowd/view.ts`
+- street talk: `git show dead-drop:src/town/talk.ts`
+- replies in a talk: `git show dead-drop:src/game/game.ts`
+
 Crowd logic is cheap: 300 awake and 4,000 asleep took 0.3 ms a tick on a fast
 Mac, on flat ground, without drawing [M].
 

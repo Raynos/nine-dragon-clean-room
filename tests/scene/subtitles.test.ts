@@ -1,10 +1,13 @@
 // Subtitles: big enough, inside the safe area, never over a thumb, under the faces; and who gets one.
 import { describe, expect, it } from 'vitest';
-import { LINES, spoken, type Line } from '../../src/audio/voices/lines';
+import { spoken, type Words as Line } from '../../src/audio/voices/line';
 import type { Said } from '../../src/scene/player';
 import { edges, frameShot, SUBS_TOP } from '../../src/scene/shot';
 import { pages, SIZES, STREET, subtitleBox, subtitles, written, type SubSize } from '../../src/scene/subtitles';
 import { SPRINT_R, thumbLayout, type Insets } from '../../src/ui/thumbs';
+
+const files = import.meta.glob<{ scenes: { lines: { text?: string }[] }[] }>('../../story/lines/*.json', { eager: true, import: 'default' });
+const LINES = Object.values(files).flatMap((f) => f.scenes).flatMap((s) => s.lines).flatMap((l) => (l.text ? [{ text: l.text }] : []));
 
 const TALL: Insets = { top: 62, right: 0, bottom: 34, left: 0 }, WIDE: Insets = { top: 0, right: 62, bottom: 21, left: 62 };
 const SCREENS: [string, number, number, Insets][] = [['tall phone', 402, 874, TALL], ['wide phone', 874, 402, WIDE], ['small tall', 375, 667, { top: 20, right: 0, bottom: 0, left: 0 }], ['small wide', 667, 375, { top: 0, right: 0, bottom: 0, left: 0 }], ['desktop', 1440, 900, { top: 0, right: 0, bottom: 0, left: 0 }]];
@@ -41,7 +44,8 @@ describe.each(SCREENS)('on a %s screen', (_, w, h, safe) => {
 
 describe('pages', () => {
   it('says every word once, in order, two lines at a time, for every line of the game', () => {
-    for (const l of Object.values(LINES)) for (const across of [22, 30, 38, 52]) {
+    expect(LINES.length).toBeGreaterThan(500);
+    for (const l of LINES) for (const across of [22, 30, 38, 52]) {
       const text = spoken(l.text), list = pages(text, across);
       expect(list.map((p) => p.text).join(' ')).toBe(text);
       for (const p of list) expect(p.text.length).toBeLessThanOrEqual(across * 2 + 1);
@@ -52,13 +56,9 @@ describe('pages', () => {
   });
 });
 
-describe('which language', () => {
-  it('the story in English, the street in Mandarin, and no other', () => { for (const [id, l] of Object.entries(LINES) as [string, Line][]) expect(l.lang, id).toBe(l.kind === 'story' ? 'en' : 'cmn'); });
-});
-
 describe('who is written', () => {
   const said = (id: string, kind: Line['kind'], far: number, matters = false, sub?: string): Said => {
-    const line: Line = { who: 'hawker', lang: kind === 'street' ? 'cmn' : 'en', kind, text: '魚蛋！新鮮熱辣的魚蛋！', sub, matters, takes: [] };
+    const line: Line = { who: 'hawker', lang: kind === 'street' ? 'cmn' : 'en', kind, text: '魚蛋！新鮮熱辣的魚蛋！', sub, matters };
     return { id, far, t: 0.2, words: [], s: { id, who: 'a', name: 'Hawker', line, key: 'yeung.stairs.1', t: 0, end: 2 } };
   };
   const ids = (l: Said[]) => written(l).map((x) => x.id);

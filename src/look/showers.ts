@@ -5,7 +5,7 @@ import * as T from 'three/webgpu';
 import { canvasTop } from '../core/canvas-roof';
 import { CARRIAGE } from '../course/cars';
 import { CARS } from '../course/car-plan';
-import type { PlaceInput, PlacePart } from './place';
+import type { PlaceInput, PlacePart } from './place-parts';
 import { abs, dot, max, step, texture, uniform, vec2 } from './tsl';
 
 type Node = any;

@@ -1,7 +1,9 @@
 // Pack opaque phone scenery in authored order. The player and the reflection
 // have separate ranges in this buffer. The distant sun always uses the source.
 import * as THREE from 'three/webgpu';
-import type { CoveredWalls } from './covered-walls';
+import type { Box3 } from 'three/webgpu';
+/** says which walls something else covers */
+interface CoveredWalls { hidden(box: Box3): boolean }
 
 // The distant shadow is rendered infrequently and may be drawn just after a
 // camera cut. Let it share the vertex attributes, never a camera's clipped index.

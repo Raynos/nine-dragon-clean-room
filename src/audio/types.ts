@@ -1,5 +1,5 @@
 // Shared audio types. The public surface is re-exported from engine.ts.
-import type { StratumId } from '../city/types';
+import type { StratumId } from './where';
 
 export type Stratum = StratumId;
 

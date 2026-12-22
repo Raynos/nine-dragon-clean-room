@@ -34,6 +34,14 @@ game is at 25 to 30%.** All three are [G]; row L1 replaces them with scores.
 | solver                      | swings                                    |
 | `tools/foundry/`            | Turns outside models into small files     |
 
+The old city is gone from `main`. Read its parts on the tag:
+
+- the mirror: `git show dead-drop:src/look/paving.ts`, `ground.ts` beside it.
+  A new one is in `src/look/light/mirror.ts`; the two are not compared
+- the far city: `git show dead-drop:src/look/far.ts`. New: `src/far/far.ts`
+- the ten street lights of the old city. `src/look/street-light.ts` stays, but
+  only with the light that goes with him
+
 **Must go or change**
 
 - **Surfaces.** All 16 come from formulas. The main reason the game looks like
