@@ -12,7 +12,8 @@ WHAT. One run as drawn, then five with the weight of every piece changed by abou
     NOT ALONE        it does not stand as drawn, and pieces it rests on are not in the group: no test of an edge, take them in. It is not kept for the table
                      A group can also fall for want of what rests ON it and braces it, as two railway legs did without their cross streets: the line names what was left out
     OPEN             anything else, with what went wrong. After the first run that doesn't stand a group of more than 60 s a run is not tried further
-HARDEST is the hardest worked place of the run as drawn, in percent of its limit."""
+WIND. A group counts as standing only after a pass with CITYWIND; the table marks which had it, and lists those that still wait.
+HARDEST (Worst in the table) is the hardest worked place of the run as drawn, in percent of its limit."""
 import os; os.environ['VECLIB_MAXIMUM_THREADS'] = '1'      # before numpy is loaded, see lifted.py
 import json, re, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.dont_write_bytecode = True; sys.path.insert(0, HERE)
@@ -55,11 +56,23 @@ CLOSE = 90      # percent of its limit from which a place that stands is called 
 def close(q): return q['say'].startswith('stands') and q['hardest'] > CLOSE
 
 
+def windy(q): return q.get('wind') == 'city'      # rows from before 22 December, 10:49 don't say it: they had the group's own wind
+
+
+def waits(q): return q['say'].startswith('stands') and not windy(q)      # it stood, but not yet with the wind it gets in the whole city: that doesn't count as standing
+
+
 def table(files):
     rows = {}
     for p in files: rows.update(json.load(open(p)))      # the later file wins
-    out = ['| Group                    | Blocks | Hardest | Shaken        | Remark         |', '|--------------------------|-------:|--------:|---------------|----------------|']
-    for k, q in sorted(rows.items(), key=lambda t: -t[1]['hardest']): out.append(f"| {k[:24]:24s} | {q['of']:6d} | {format(q['hardest'], '6.0f')+'%' if not q['runs'][0]['fell'] else '   fell'} | {q['say']:13s} | {'but close' if close(q) else why(q).replace('as drawn: ', '')[:14]:14s} |")
+    return lines(rows)
+
+
+def lines(rows):
+    out = ['| Group                    | Blocks | Worst | Test          | Wind | Remark    |', '|--------------------------|-------:|------:|---------------|------|-----------|']
+    for k, q in sorted(rows.items(), key=lambda t: -t[1]['hardest']): out.append(f"| {k[:24]:24s} | {q['of']:6d} | {format(q['hardest'], '4.0f')+'%' if not q['runs'][0]['fell'] else ' fell'} | {q['say']:13s} | {'city' if windy(q) else 'own ':4s} | {'but close' if close(q) else why(q).replace('as drawn: ', '')[:9]:9s} |")
+    late = sorted(k for k, q in rows.items() if waits(q)); done = sum(q['say'].startswith('stands') and windy(q) for q in rows.values())
+    out += ['', f"Wind: 'city' is the wind each piece gets in the whole city, 'own' that of the group standing alone. Only 'city' counts: {done} of {len(rows)} groups count as standing, {len(late)} stood but still need their pass with the city's wind{': '+'; '.join(late) if late else ''}."]
     out += ['', 'Stands, but close: a place over 90% of its limit. Hardest places over 85%:']+[f"- {k}: {q['hardest']:.0f}%{', CLOSE' if close(q) else ''}, {q['runs'][0]['where']}" for k, q in sorted(rows.items(), key=lambda t: -t[1]['hardest']) if q['hardest'] > 85 and not q['runs'][0]['fell']]
     for w in sorted({f"Drawn at {q['drawn']}, city {q['city']}, tester {q['tester']}, wind {'as in the whole city' if q.get('wind') == 'city' else 'of the group alone'}" for q in rows.values()}): out.append('' if not w else '\n'+w)
     return '\n'.join(out)
@@ -76,7 +89,7 @@ def main(asked):
         q = shake((lambda: lifted.saved(f)) if f else (lambda: lifted.cut(T, g)[2])); sel = [] if f else T.pick(g); have = {x['id'] for x in sel}; braced = sorted({x['g'] for x in T.PC if x['id'] not in have and have & {*x['on'], *(x['fix'] if isinstance(x.get('fix'), list) else [])}}) if sel else []; q.update(leftOut=braced, missing=len({o for x in sel for o in x['on'] if o != 'rock' and o not in have}), group=g, tester=tester, wind='city' if lifted.WIND and not f else 'own', drawn=os.environ.get('DRAWN') or V.get('commit', '?'), city=V.get('id', '?'))
         if q['missing'] and not q['runs'][0]['stands']: q['say'] = 'NOT ALONE'
         else: rows[name] = q
-        print(f"{q['say']:14s}| {name[:40]} | {q['of']} blocks | hardest {q['hardest']:.0f}% {q['runs'][0]['where']} | {why(q) or 'all stand'+(', but close' if close(q) else '')}{', '+str(q['missing'])+' supports not in it, taken as firm' if q['missing'] else ''}{', left out though they rest on it and may brace it: '+' '.join(q['leftOut'][:6]) if q['leftOut'] and not q['say'].startswith('stands') else ''} | {tester} | {time.time()-t:.0f} s"+(f' | {lifted.blew}' if lifted.WIND and not f else ''), flush=True)
+        print(f"{q['say']:14s}| {name[:40]} | {q['of']} blocks | hardest {q['hardest']:.0f}% {q['runs'][0]['where']} | {why(q) or 'all stand'+(', but close' if close(q) else '')+(', without the city\'s wind: does not count yet' if waits(q) else '')}{', '+str(q['missing'])+' supports not in it, taken as firm' if q['missing'] else ''}{', left out though they rest on it and may brace it: '+' '.join(q['leftOut'][:6]) if q['leftOut'] and not q['say'].startswith('stands') else ''} | {tester} | {time.time()-t:.0f} s"+(f' | {lifted.blew}' if lifted.WIND and not f else ''), flush=True)
         if out: json.dump(rows, open(out, 'w'), indent=0)
 
 
@@ -96,6 +109,9 @@ def check():
     finally: globals()['once'] = keep
     ask('one fall in five is OPEN, not good enough', (q['say'], q['stood'], why(q)), ('OPEN', 4, '4 of 5: 3 fell'))
     q = lambda say, h: dict(say=say, hardest=h); ask('stands, but close: over 90% and standing', [close(q('stands 5 of 5', 90.1)), close(q('stands 5 of 5', 90.)), close(q('OPEN', 99.))], [True, False, False])
+    q = lambda say, wind: dict(say=say, hardest=50., of=9, runs=[dict(fell=0, stands=True, where='')], drawn='x', city='x', tester='x', **(dict(wind=wind) if wind else {}))
+    ask('what stood without the city\'s wind waits, also if it does not say which wind it had', [waits(q('stands 5 of 5', w)) for w in (None, 'own', 'city')], [True, True, False])
+    t_ = lines({'old': q('stands 5 of 5', None), 'new': q('stands, once', 'city')}); ask('and the table says it', ('1 of 2 groups count as standing' in t_, 'wind: old.' in t_, max(map(len, t_.split('\n')[:4]))), (True, True, 80))
     print(f'\n{bad} wrong'); return bool(bad)
 
 

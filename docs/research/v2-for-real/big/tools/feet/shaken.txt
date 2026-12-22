@@ -1,38 +1,40 @@
-| Group                    | Blocks | Hardest | Shaken        | Remark         |
-|--------------------------|-------:|--------:|---------------|----------------|
-| thin towers              |   1019 |    fell | OPEN          | 35 fell        |
-| Gauge, high bridges      |   7437 |    fell | OPEN          | 4311 fell      |
-| Temple Street, Kitchen   |   3457 |    fell | OPEN          | 188 fell       |
-| Red Door walls           |    968 |    fell | OPEN          | 4 fell         |
-| plank homes              |    706 |    fell | OPEN          | 6 fell         |
-| bars and ledges by fall  |     48 |    fell | OPEN          | 9 fell         |
-| Sparrow Town east        |   4241 |    fell | OPEN          | 1 fell         |
-| start block, hall, doors |   4160 |    100% | stands 5 of 5 | but close      |
-| Drum                     |   5836 |     98% | stands 5 of 5 | but close      |
-| Hum Street               |   2077 |     96% | stands 5 of 5 | but close      |
-| Well and west side       |   2689 |     96% | stands 5 of 5 | but close      |
-| Red Door block           |   2625 |     96% | stands 5 of 5 | but close      |
-| main tower               |   7544 |     96% | stands 5 of 5 | but close      |
-| Foundry west             |  10503 |     96% | stands 5 of 5 | but close      |
-| railway and station      |   9409 |     96% | stands 5 of 5 | but close      |
-| burial wall, court       |    664 |     94% | stands 5 of 5 | but close      |
-| Coffin Row               |   2079 |     94% | stands 5 of 5 | but close      |
-| spur bridges             |   9095 |     94% | stands 5 of 5 | but close      |
-| chimneys, temple props   |     39 |     88% | stands 5 of 5 |                |
-| arched bridges           |    128 |     82% | stands 5 of 5 |                |
-| station and terminus     |   1219 |     80% | stands 5 of 5 |                |
-| Sparrow Town south       |   2667 |     80% | stands 5 of 5 |                |
-| Foundry south            |   3629 |     79% | stands 5 of 5 |                |
-| Black Streets lid        |   1952 |     77% | stands 5 of 5 |                |
-| wall stairs              |   9149 |     74% | stands 5 of 5 |                |
-| pump pit, Kiu block      |     30 |     73% | stands 5 of 5 |                |
-| freight yard             |    193 |     65% | stands 5 of 5 |                |
-| dam                      |    646 |     57% | stands 5 of 5 |                |
-| medicine yard, mouth     |     49 |     48% | stands 5 of 5 |                |
-| First Station nave       |    591 |     44% | stands 5 of 5 |                |
-| road on legs             |    109 |     39% | stands 5 of 5 |                |
-| Drowned Market           |     96 |     37% | stands 5 of 5 |                |
-| riverside huts, doors    |    688 |     36% | stands 5 of 5 |                |
+| Group                    | Blocks | Worst | Test          | Wind | Remark    |
+|--------------------------|-------:|------:|---------------|------|-----------|
+| thin towers              |   1019 |  fell | OPEN          | own  | 35 fell   |
+| Gauge, high bridges      |   7437 |  fell | OPEN          | own  | 4311 fell |
+| Temple Street, Kitchen   |   3457 |  fell | OPEN          | own  | 188 fell  |
+| Red Door walls           |    968 |  fell | OPEN          | own  | 4 fell    |
+| plank homes              |    706 |  fell | OPEN          | own  | 6 fell    |
+| bars and ledges by fall  |     48 |  fell | OPEN          | own  | 9 fell    |
+| Sparrow Town east        |   4241 |  fell | OPEN          | own  | 1 fell    |
+| start block, hall, doors |   4160 |  100% | stands 5 of 5 | own  | but close |
+| Drum                     |   5836 |   98% | stands 5 of 5 | own  | but close |
+| Hum Street               |   2077 |   96% | stands 5 of 5 | city | but close |
+| Well and west side       |   2689 |   96% | stands 5 of 5 | own  | but close |
+| Red Door block           |   2625 |   96% | stands 5 of 5 | city | but close |
+| main tower               |   7544 |   96% | stands 5 of 5 | own  | but close |
+| Foundry west             |  10503 |   96% | stands 5 of 5 | own  | but close |
+| railway and station      |   9409 |   96% | stands 5 of 5 | own  | but close |
+| burial wall, court       |    664 |   94% | stands 5 of 5 | own  | but close |
+| Coffin Row               |   2079 |   94% | stands 5 of 5 | own  | but close |
+| spur bridges             |   9095 |   94% | stands 5 of 5 | own  | but close |
+| chimneys, temple props   |     39 |   88% | stands 5 of 5 | own  |           |
+| arched bridges           |    128 |   82% | stands 5 of 5 | own  |           |
+| station and terminus     |   1219 |   80% | stands 5 of 5 | own  |           |
+| Sparrow Town south       |   2667 |   80% | stands 5 of 5 | own  |           |
+| Foundry south            |   3629 |   79% | stands 5 of 5 | own  |           |
+| Black Streets lid        |   1952 |   77% | stands 5 of 5 | own  |           |
+| wall stairs              |   9149 |   74% | stands 5 of 5 | own  |           |
+| pump pit, Kiu block      |     30 |   73% | stands 5 of 5 | own  |           |
+| freight yard             |    193 |   65% | stands 5 of 5 | own  |           |
+| dam                      |    646 |   57% | stands 5 of 5 | city |           |
+| medicine yard, mouth     |     49 |   48% | stands 5 of 5 | own  |           |
+| First Station nave       |    591 |   44% | stands 5 of 5 | own  |           |
+| road on legs             |    109 |   39% | stands 5 of 5 | city |           |
+| Drowned Market           |     96 |   37% | stands 5 of 5 | own  |           |
+| riverside huts, doors    |    688 |   36% | stands 5 of 5 | own  |           |
+
+Wind: 'city' is the wind each piece gets in the whole city, 'own' that of the group standing alone. Only 'city' counts: 4 of 33 groups count as standing, 22 stood but still need their pass with the city's wind: Black Streets lid; Coffin Row; Drowned Market; Drum; First Station nave; Foundry south; Foundry west; Sparrow Town south; Well and west side; arched bridges; burial wall, court; chimneys, temple props; freight yard; main tower; medicine yard, mouth; pump pit, Kiu block; railway and station; riverside huts, doors; spur bridges; start block, hall, doors; station and terminus; wall stairs.
 
 Stands, but close: a place over 90% of its limit. Hardest places over 85%:
 - start block, hall, doors: 100%, CLOSE, prow.7.bx3.1 on prow.7.3.1: sheared
@@ -48,4 +50,6 @@ Stands, but close: a place over 90% of its limit. Hardest places over 85%:
 - spur bridges: 94%, CLOSE, prow.4.bx3.0 on prow.4.3.0: sheared
 - chimneys, temple props: 88%, d.stack0 on d.stack0.pad: bent too far
 
-Drawn at 22222be9, city 910b377b, tester core.py core-30b28315
+Drawn at 22222be9, city 910b377b, tester core.py core-30b28315, wind as in the whole city
+
+Drawn at 22222be9, city 910b377b, tester core.py core-30b28315, wind of the group alone
