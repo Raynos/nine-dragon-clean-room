@@ -9,6 +9,7 @@
 // The walls and shops come from the street kit, by the list in hall.ts; stalls, awnings, lamp post and sign from the parts kit.
 import * as THREE from 'three/webgpu';
 import type { Solid } from '../../core/place';
+import { stall } from '../things/market';
 import { HALL } from '../../kit/wreck-hall';
 import { Block, type Ask, type PartName } from '../kit/block';
 import { LAMP_POST, signFaces } from '../kit/wreck';
@@ -120,6 +121,8 @@ function outside(s: Shape): void {
   s.at([ROOM.x0 - 2.2, WELL.low, mid], 90, () => farTower(s, { wide: deep, high: 46, seed: 37, through: 1.3 })); s.at([ROOM.x1 + 2.2, WELL.low, mid], -90, () => farTower(s, { wide: deep, high: 49, seed: 41, through: 1.3 }));
 }
 
+/** the two that sell something else than fruit, counted from 0 */
+const GREENS = 4, FISH = 5;
 /** the cloths over the northern stalls: where, and which. The lens stays out from under them */
 const AWNINGS = [[-3.45, 'teal'], [2.35, 'red'], [6.7, 'rose'], [11.6, 'red']] as const;
 export function market(): MarketPlace {
@@ -130,10 +133,10 @@ export function market(): MarketPlace {
   for (const [x, z, turn, deep, seed] of [[ROOM.x0, 10, 90, 9, 4], [ROOM.x0, 0, 90, 11, 7], [ROOM.x1, 10, -90, 9, 10], [ROOM.x1, 0, -90, STAIR.x0 - ROOM.x1, 1]] as const) s.at([x, 0, z], turn, () => doorway(s, deep, seed));
   const put = (part: PartName, x: number, z: number, turn = 0, o: Partial<Ask> = {}, y = 0): void => b.draw(part, [x, y, z], turn, { seed: Math.round(Math.abs(x * 31 + z * 57)) + 1, ...o });
 
-  // the stalls, each whole and broken. Its table's back is half its depth behind its middle
+  // the stalls, each whole and broken. Stall 5 sells greens, which the catalogue lays on it (place.ts), stall 6 fish. Its table's back is half its depth behind its middle
   HALL.stalls.forEach((q, i) => {
-    const south = q.at.z > -.6, turn = south ? 180 : 0, at: V3 = [q.at.x, 0, q.at.z + (south ? 1 : -1) * TABLE.deep / 2], ask: Ask = { seed: 40 + i * 7, wide: TABLE.wide, out: TABLE.deep + .1 }, lies = i < 3, one = (part: PartName) => (into: Shape): void => sharing(into).draw(part, at, turn, ask);
-    const whole = (): void => states.add(`stall ${i + 1}`, 'whole', one('stall')), broken = (): void => states.add(`stall ${i + 1}`, 'broken', one(i < 2 ? 'stallIce' : 'stallDown')); if (lies) { broken(); whole(); } else { whole(); broken(); }
+    const south = q.at.z > -.6, turn = south ? 180 : 0, at: V3 = [q.at.x, 0, q.at.z + (south ? 1 : -1) * TABLE.deep / 2], ask: Ask = { seed: 40 + i * 7, wide: TABLE.wide, out: TABLE.deep + .1, bare: i === GREENS, ...(i === GREENS ? { sells: 'greens' } : i === FISH ? { sells: 'fish' } : {}) }, lies = i < 3, one = (part: PartName) => (into: Shape): void => sharing(into).draw(part, at, turn, ask);
+    const whole = (): void => states.add(`stall ${i + 1}`, 'whole', i === FISH ? (into) => { const f = sharing(into); f.at(at, turn, () => f.at([0, 0, TABLE.deep / 2], 0, () => stall(f.walls, { seed: ask.seed, wide: TABLE.wide, deep: TABLE.deep, near: 1, goods: ['fish'] }, f.goods))); } : one('stall')), broken = (): void => states.add(`stall ${i + 1}`, 'broken', one(i < 2 ? 'stallIce' : 'stallDown')); if (lies) { broken(); whole(); } else { whole(); broken(); }
     // each has its bulb, on a stick at its back
     if (!lies) { const z = at[2] + (south ? -.35 : .35), x = q.at.x + (i % 2 ? .5 : -.5); s.tube([[x, 0, at[2]], [x, 2.55, at[2]], [x, 2.62, z]], .018, IRON, 5); shade(s, [x, 2.44, z], { size: .13, cold: i % 4 === 3, power: 24, reach: 6 }); }
   });
