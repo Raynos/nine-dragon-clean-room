@@ -1,7 +1,7 @@
 // What a quiet window holds (tools/quiet-window.mjs), worked out from a list of processes. It touches none of them.
 const HEAVY = [/vitest/, /\/typescript\/|typescript-darwin/, /\bvite(?:\.js)? build/, /tools\/(?:seen|air|green|try|site|open-pages)\.mjs/, /v2-for-real\/big\/tools\//];
-/** The helpers themselves, their shells, and a commit on its way. A scratch folder may have such a name in its path: that is no reason. */
-const NEVER = /tools\/ship\.mjs|quiet-window\.mjs|\/shell-snapshots\/|^(?!\/private\/tmp|\/tmp)\S*(?:claude|codex)|^\S*node \S*\/(?:claude|codex)(?:\/|\.js| |$)/;
+/** The helpers themselves, their shells, a commit on its way, and the line itself (one of its programs standing still with its lock stops everybody's; the run it started stands still all the same). A scratch folder may have such a name in its path: that is no reason. */
+const NEVER = /tools\/ship\.mjs|\broom\.py\b|quiet-window\.mjs|\/shell-snapshots\/|^(?!\/private\/tmp|\/tmp)\S*(?:claude|codex)|^\S*node \S*\/(?:claude|codex)(?:\/|\.js| |$)/;
 const BROWSER = /chrom|firefox|webkit|playwright|msedge/i, PYTHON = /^\S*python[\d.]*(?: |$)/i, SCRIPT = /^\S*(?:node|python[\d.]*)(?: |$)/i;
 
 const CLAUDE = /^(?:\S*\/)?claude(?: |$)/;

@@ -40,6 +40,11 @@ test('what is to be kept is kept, by its session or by a word in its command', (
   expect(pick(list, { own, keep: ['look.mjs'] }).hold).toEqual([41]);
 });
 
+test("the line's own programs are never held, even under a run that is: one of them may have the line's lock", () => {
+  const line = '/x/Python -I /repo/tools/ship/room.py take --pid 61';
+  expect(pick(machine(row(60, 10, 'join.sh'), row(61, 60, 'node /repo/node_modules/vitest/vitest.mjs run'), row(62, 61, line, 90), row(63, 60, `${line} -- npx vitest`, 90)))).toEqual({ hold: [61], loose: [] });
+});
+
 test("what a helper's shell started itself is never held, only named; what hangs below it is", () => {
   const python = 'python3 scene.py', own = `${SHELL}x`;
   // a run that waits its turn, one whose tests have begun, and a busy script
