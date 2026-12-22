@@ -9,13 +9,17 @@
 // noise picture five times and the lights of the city in the wet from a formula, so it needs no mirror and no second drawing.
 import * as THREE from 'three/webgpu';
 import {
-  Fn, abs, attribute, cameraPosition, clamp, dot, exp, float, floor, fract, hash, max, min, mix, normalize,
-  positionWorld, pow, smoothstep, step, texture, transformNormalToView, uniform, vec2, vec3,
+  Fn, abs, attribute, cameraPosition, clamp, dot, exp, float, floor, fract, hash, length, max, min, mix, normalize,
+  positionWorld, pow, smoothstep, step, texture, transformNormalToView, uniform, vec2, vec3, vec4,
 } from '../look/tsl';
-import { faceDirection, normalLocal, normalWorld, positionLocal } from 'three/tsl';
+import { faceDirection, modelWorldMatrixInverse, normalLocal, normalWorld, positionLocal, sign } from 'three/tsl';
 import { bakeNoise } from '../look/noise';
 import { wallWith, type Hole } from '../look/parts/parts';
 import { Shape, type Paint, type V3 } from '../look/parts/shape';
+import { carPrints, prints, type Print } from '../look/kit/prints';
+import line from '../screens/art/sign-cable-car.webp?url';
+import three from '../screens/art/sign-car-3.webp?url';
+import five from '../screens/art/sign-car-5.webp?url';
 import { BRAKE, HATCH as LIDDED, brakeFoot, brakeLever, cabin, hatchFrame, hatchLid } from '../look/kit/car';
 import { CABLE_CAR, HATCH, PLATFORM } from '../move/cars';
 import { LAMPS } from '../move/gap';
@@ -31,7 +35,7 @@ export const plain = (r: number, g: number, b: number, o: Partial<Paint> = {}): 
 export const PAINTS = {
   deck: plain(0.105, 0.098, 0.09, { metal: 0.55, grime: 0.55 }), rib: plain(0.13, 0.12, 0.11, { metal: 0.7, grime: 0.4 }), red: plain(0.36, 0.035, 0.028, { grime: 0.75 }),
   cream: plain(0.52, 0.45, 0.33, { grime: 0.7, wet: 0.7 }), iron: plain(0.085, 0.08, 0.075, { metal: 0.6, grime: 0.7 }), dark: plain(0.03, 0.03, 0.032, { metal: 0.3 }), rubber: plain(0.015, 0.015, 0.016, { grime: 0.2 }),
-  bright: plain(0.4, 0.39, 0.37, { metal: 0.95, grime: 0.15 }), inside: plain(0.42, 0.38, 0.29, { wet: 0, grime: 0.35 }), floor: plain(0.1, 0.085, 0.07, { wet: 0.25, grime: 0.6 }), lamp: plain(1, 0.62, 0.3, { glow: 0.16, wet: 0, grime: 0 }), stone: plain(0.17, 0.17, 0.175, { grime: 0.8 }),
+  bright: plain(0.4, 0.39, 0.37, { metal: 0.95, grime: 0.15 }), inside: plain(0.46, 0.43, 0.34, { wet: 0, grime: 0.12 }), floor: plain(0.27, 0.19, 0.125, { wet: 0.12, grime: 0.3 }), lamp: plain(1, 0.62, 0.3, { glow: 0.16, wet: 0, grime: 0 }), stone: plain(0.17, 0.17, 0.175, { grime: 0.8 }),
 } as const;
 
 /** What the hour and the weather do to it. The page that owns the light sets these; the first values are 07-cable-car-fight-approved. */
@@ -52,11 +56,11 @@ const shine = (air: CableAir): ((from: N, way: N, rough: N) => N) => Fn(([from, 
   const u: N = mix(from.x.add(way.x.mul(t)), from.z.add(air.gone).add(way.z.mul(t)), wall).add(mix(end.mul(311), side.mul(137), wall)), h: N = way.y.mul(t);
   const row = (every: number, wide: number, tall: number, high: number, seed: number, some: number): N => {
     const q: N = u.div(every), id: N = floor(q), f: N = fract(q).sub(0.5).mul(every), a: N = hash(id.add(seed)), b: N = hash(id.mul(3.7).add(seed * 2 + 5)), c: N = hash(id.mul(7.3).add(seed * 3 + 11));
-    const w: N = float(wide).mul(rough.mul(3).add(0.6)), e: N = f.div(w), d: N = h.sub(c.mul(high)).div(float(tall).mul(rough.mul(2).add(1)));
+    const w: N = length(vec2(wide, t.mul(rough).mul(0.05))), e: N = f.div(w), up: N = length(vec2(tall, t.mul(rough).mul(0.5))), d: N = h.sub(c.mul(high)).div(up);
     const hue: N = mix(mix(vec3(1, 0.1, 0.36), vec3(1, 0.5, 0.2), step(0.34, b)), mix(vec3(0.3, 0.62, 1), vec3(0.62, 0.2, 1), step(0.86, b)), step(0.68, b));
-    return hue.mul(exp(e.mul(e).negate())).mul(exp(d.mul(d).negate())).mul(step(float(1).sub(some), a)).mul(a.mul(0.6).add(0.6));
+    return hue.mul(exp(e.mul(e).negate())).mul(exp(d.mul(d).negate())).mul(step(float(1).sub(some), a)).mul(a.mul(0.6).add(0.6)).mul(float(wide).div(w)).mul(float(tall).div(up));
   };
-  const signs: N = row(17, 1.5, 15, 46, 3, 0.62).mul(6).add(row(7.3, 0.55, 7, 62, 41, 0.6).mul(3)), windows: N = vec3(1, 0.58, 0.28).mul(exp(h.sub(16).div(26).pow(2).negate())).mul(0.16);
+  const signs: N = row(19, 2.5, 23, 34, 3, 0.8).mul(9).add(row(8.3, 0.8, 13, 48, 41, 0.6).mul(4)), windows: N = vec3(1, 0.58, 0.28).mul(exp(h.sub(16).div(26).pow(2).negate())).mul(0.16);
   const up: N = clamp(way.y, 0, 1), toSun: N = max(dot(normalize(way), normalize(air.way)), 0), sky: N = mix(air.high, air.low, exp(up.mul(-3.4))).add(air.glow.mul(pow(toSun, 9)).mul(exp(up.mul(-5))));
   return sky.mul(air.bright).add(signs.add(windows).mul(air.power).mul(exp(t.div(-260))));
 }) as unknown as (from: N, way: N, rough: N) => N;
@@ -76,13 +80,16 @@ export function cableSteel(air: CableAir, noise: THREE.Texture): THREE.MeshStand
   const pool: N = level.mul(smoothstep(0.5, 0.58, mid.g.mul(0.62).add(wide.r.mul(0.32)).add(fine.r.sub(0.5).mul(0.16)))).mul(wet);
   const dull: N = mix(mix(float(0.72), float(0.42), metal), float(0.92), rust), rough: N = mix(mix(dull, float(0.27).add(fine.r.mul(0.16)), wet.mul(0.85)), float(0.075), pool).toVar();
   // (the film is not flat: small slopes, less in a pool)
-  const slope: N = vec3(drops.r.sub(0.5), 0, fine.g.sub(0.5)).mul(mix(float(0.16), float(0.03), pool)).add(vec3(drops.a.sub(0.5).mul(0.07), 0, drops.g.sub(0.5).mul(0.07))).mul(wet).mul(level.mul(0.8).add(0.2)), face: N = normalize((normalWorld as N).add(slope)).toVar();
-  const eye: N = normalize(cameraPosition.sub(positionWorld)), way: N = eye.negate().sub(face.mul(dot(eye.negate(), face).mul(2))).toVar(), slant: N = pow(float(1).sub(clamp(dot(face, eye), 0, 1)), 5);
+  const slope: N = vec3(drops.r.sub(0.5), 0, fine.g.sub(0.5)).mul(mix(float(0.16), float(0.03), pool)).add(vec3(drops.a.sub(0.5).mul(0.07), 0, drops.g.sub(0.5).mul(0.07))).mul(wet).mul(level.mul(0.8).add(0.2)), dist: N = length(cameraPosition.sub(positionWorld)), face: N = normalize((normalWorld as N).add(slope.mul(mix(float(1), float(0.25), smoothstep(4, 26, dist))))).toVar();
+  // (what the city's signs lie in is calmer: only the long waves of it. With the small ones each sign falls to grains, for it is far away; they
+  // make it longer instead, toward the eye, as wet streets do)
+  const calm: N = normalize((normalWorld as N).add(vec3(mid.r.sub(0.5), 0, mid.a.sub(0.5)).mul(mix(float(0.07), float(0.015), pool)).add(slope.mul(0.06)).mul(mix(float(1), float(0.4), smoothstep(6, 30, dist))).mul(level)));
+  const eye: N = normalize(cameraPosition.sub(positionWorld)), way: N = eye.negate().sub(calm.mul(dot(eye.negate(), calm).mul(2))).toVar(), slant: N = pow(float(1).sub(clamp(dot(calm, eye), 0, 1)), 5);
   const own_: N = mix(float(0.55), float(1.5), level), mirror: N = mix(vec3(0.04), paint.mul(1.6).add(0.05), metal), F: N = mirror.add(vec3(1).sub(mirror).mul(slant).mul(float(1).sub(rough).pow(1.5)));
   // (under an edge or against a wall less of the sky gets there)
   const open: N = smoothstep(-0.7, 0.5, n.y);
   m.colorNode = paint.mul(mix(float(1), float(0.62), wet)); m.roughnessNode = rough; m.metalnessNode = metal.mul(float(1).sub(rust)).mul(0.85); m.normalNode = transformNormalToView(face);
-  m.emissiveNode = light(positionWorld, normalize(vec3(way.x, abs(way.y).add(0.015), way.z)), rough).mul(F).mul(own_).mul(mix(float(0.25), float(1), wet)).mul(open).add(hue.rgb.mul(2).mul(surf.z).mul(22).mul(air.cabin));
+  m.emissiveNode = light(positionWorld, normalize(vec3(way.x, abs(way.y).add(0.015), way.z)), rough).mul(F).mul(own_).mul(mix(float(1), smoothstep(0.3, 0.68, fine.g.mul(0.6).add(drops.r.mul(0.4))).mul(0.8).add(0.55), level.mul(smoothstep(30, 8, dist)))).mul(mix(float(0.25), float(1), wet)).mul(open).add(hue.rgb.mul(2).mul(surf.z).mul(22).mul(air.cabin));
   return m;
 }
 /** Old window glass with rain on it: warm from outside, and from inside one looks through it. */
@@ -90,7 +97,10 @@ function cableGlass(air: CableAir, noise: THREE.Texture): THREE.MeshStandardNode
   const m = new THREE.MeshStandardNodeMaterial({ transparent: true, side: THREE.DoubleSide, depthWrite: false, roughness: 0.12 }), P: N = positionLocal, light = shine(air), q: N = vec2(P.x.add(P.z), P.y), spots: N = texture(noise, q.mul(1.4)), runs: N = texture(noise, vec2(q.x.mul(1.1), q.y.mul(0.16)));
   const out: N = smoothstep(-0.5, 0.5, faceDirection as N), eye: N = normalize(cameraPosition.sub(positionWorld)), n: N = normalize((normalWorld as N).add(vec3(spots.r.sub(0.5), spots.a.sub(0.5), spots.g.sub(0.5)).mul(0.1))), way: N = eye.negate().sub(n.mul(dot(eye.negate(), n).mul(2))), slant: N = pow(float(1).sub(clamp(abs(dot(n, eye)), 0, 1)), 4).mul(0.75).add(0.05);
   const room: N = mix(vec3(1, 0.5, 0.2), vec3(1, 0.68, 0.38), smoothstep(1, 2.2, P.y)).mul(smoothstep(0.7, 2.3, P.y).mul(0.75).add(0.3)).mul(runs.b.mul(0.4).add(0.75));
-  m.colorNode = vec3(0.02); m.metalnessNode = float(0); m.emissiveNode = room.mul(air.cabin).mul(mix(float(0.03), float(0.62), out)).add(light(positionWorld, normalize(way), float(0.12)).mul(slant).mul(mix(float(0.3), float(1), out)));
+  // the people in there: heads and shoulders against the lamps, half a metre behind the glass, some of them on their feet
+  const from: N = (modelWorldMatrixInverse as N).mul(vec4(cameraPosition, 1)).xyz, ray: N = P.sub(from), side: N = step(abs((normalLocal as N).z), abs((normalLocal as N).x)), deep: N = float(0.45).div(max(mix(abs(ray.z), abs(ray.x), side), 0.05)), at: N = P.add(ray.mul(min(deep, 0.5))), z: N = mix(at.x, at.z, side).add(side.mul(sign(P.x)).mul(20)).div(0.66), luck: N = hash(floor(z).add(300)), up: N = step(0.62, fract(luck.mul(17.3))).mul(0.36).add(fract(luck.mul(43.7)).mul(0.09)).add(1.24), px: N = fract(z).sub(0.5).mul(0.66).sub(fract(luck.mul(91.1)).sub(0.5).mul(0.16)), py: N = at.y.sub(up);
+  const body: N = min(length(vec2(px.div(0.1), py.div(0.135))), length(vec2(px.div(0.235), py.add(0.52).div(0.36)))), some: N = smoothstep(1.12, 0.9, body).mul(step(0.4, luck)).mul(out);
+  m.colorNode = vec3(0.02); m.metalnessNode = float(0); m.emissiveNode = room.mul(air.cabin).mul(mix(float(0.03), float(0.62), out)).mul(float(1).sub(some.mul(0.88))).add(light(positionWorld, normalize(way), float(0.12)).mul(slant).mul(mix(float(0.3), float(1), out)));
   m.opacityNode = mix(float(0.1).add(runs.b.mul(0.1)), float(0.5).add(slant.mul(0.4)), out);
   return m;
 }
@@ -148,7 +158,7 @@ function hanger(s: Shape): void {
   for (const cx of [-0.28, 0.28]) for (const cz of [z - 0.45, z + 0.45]) wheel(cx, cz);
 }
 
-export type CableCarView = THREE.Group & { lid: THREE.Object3D | null; lever: THREE.Object3D | null; lights: THREE.Group };
+export type CableCarView = THREE.Group & { lid: THREE.Object3D | null; lever: THREE.Object3D | null; lights: THREE.Group; /** what it hangs on, the one at -z first, so that a page can take away the one its lens stands behind */ hangers: [THREE.Object3D, THREE.Object3D] };
 export interface CableAsk { /** benches, poles and notice */ inside?: boolean; /** 3 or 5: its number plates */ number?: 3 | 5; /** the lamp posts at the edge that the hook bites on (move/gap.ts) */ bracket?: 'own' | 'far'; /** the red handle, and which way it looks (rad) */ brake?: { at: V3; turn: number }; /** the side doors stand open, as the grey car has them; shut: as it goes over the gorge */ doors?: 'open' | 'shut'; /** the hole in the roof, with its frame and its lid */ hatch?: boolean; /** the platform behind it */ platform?: boolean; seed?: number }
 /** the whole car but its glass, in its own frame */
 export function carShape(o: CableAsk = {}): { steel: Shape; glass: Shape } {
@@ -174,20 +184,25 @@ export function carShape(o: CableAsk = {}): { steel: Shape; glass: Shape } {
   for (const ex of [-1, 1]) for (const ez of [-1, 1]) for (const [y0, y1, paint] of [[-0.02, 0.72, red], [0.72, roof - 0.28, PAINTS.cream]] as const) s.tube([[ex * (hx - 0.41), y0, ez * (hz - 0.41)], [ex * (hx - 0.41), y1, ez * (hz - 0.41)]], 0.41, paint, 20);
   // under it and inside it
   s.box([-hx + 0.06, -0.5, -hz + 0.06], [hx - 0.06, -0.04, hz - 0.06], iron, { bevel: 0.14 }); for (let z = -6; z <= 6; z += 2) s.box([-hx + 0.3, -0.68, z - 0.08], [hx - 0.3, -0.48, z + 0.08], dark);
-  s.quad([-2.4, 0.004, 7.3], [2.4, 0.004, 7.3], [2.4, 0.004, -7.3], [-2.4, 0.004, -7.3], floor);
+  s.quad([-2.4, 0.001, 7.3], [2.4, 0.001, 7.3], [2.4, 0.001, -7.3], [-2.4, 0.001, -7.3], dark);
+  // boards along it, worn light down the middle where everybody walks
+  for (let i = 0; i < 20; i++) { const x = -2.4 + i * 0.24, k = (1.25 - 0.4 * Math.abs(i - 9.5) / 9.5) * (0.88 + 0.24 * ((i * 0.618) % 1)), [a, b, c] = floor.tint!; s.box([x + 0.006, -0.02, -7.3], [x + 0.234, 0.005, 7.3], { ...floor, tint: [a * k, b * k, c * k] }, { skip: 'yzZ' }); }
   const under = (x0: number, x1: number, z0: number, z1: number): void => s.quad([x0, roof - 0.302, z0], [x1, roof - 0.302, z0], [x1, roof - 0.302, z1], [x0, roof - 0.302, z1], inside);
   if (holes) { under(-2.4, 2.4, -7.3, L.z - L.half); under(-2.4, 2.4, L.z + L.half, 7.3); under(-2.4, L.x - L.half, L.z - L.half, L.z + L.half); under(L.x + L.half, 2.4, L.z - L.half, L.z + L.half); } else under(-2.4, 2.4, -7.3, 7.3);
-  for (const x of [-1.5, 1.5]) for (const z of [-6, -2, 2, 6]) s.box([x - 0.07, roof - 0.34, z - 0.55], [x + 0.07, roof - 0.3, z + 0.55], { ...PAINTS.lamp, glow: 0.12 });
+  // pressed steel sheets overhead: a cover strip over every seam, and its rivets
+  { const low = roof - 0.312, clear = (x0: number, x1: number, z0: number, z1: number): boolean => !holes || x1 < L.x - L.half || x0 > L.x + L.half || z1 < L.z - L.half || z0 > L.z + L.half;
+    const strip = (x0: number, x1: number, z0: number, z1: number): void => { if (clear(x0, x1, z0, z1)) s.box([x0, low, z0], [x1, roof - 0.3, z1], inside, { bevel: 0.004, skip: 'Y' }); }, rivet = (x: number, z: number): void => { if (clear(x - 0.02, x + 0.02, z - 0.02, z + 0.02)) s.box([x - 0.011, low - 0.006, z - 0.011], [x + 0.011, low, z + 0.011], bright, { bevel: 0.005, skip: 'Y' }); };
+    for (let z = -6; z <= 6; z += 1.5) for (const [x0, x1] of [[-2.4, -0.8], [-0.8, 0.8], [0.8, 2.4]]) { strip(x0, x1, z - 0.03, z + 0.03); for (let x = x0 + 0.1; x < x1; x += 0.2) rivet(x, z); }
+    for (const x of [-0.8, 0.8]) for (let z = -7.25; z < 7.2; z += 1.5) { strip(x - 0.03, x + 0.03, z + 0.03, z + 1.47); for (let q = 0.2; q < 1.4; q += 0.25) rivet(x, z + q); } }
   if (o.platform !== false) {
     const { from, to } = BACK; const w = BACK.half; s.box([-w, -0.09, to], [w, 0, from], iron, { bevel: 0.02 }); for (let x = -w + 0.05; x <= w - 0.04; x += 0.1) s.box([x - 0.012, 0, to + 0.05], [x + 0.012, 0.008, from - 0.02], bright, { skip: 'y' });
     for (const h of [0.55, 1.05]) s.tube([[-w + 0.04, h, from - 0.02], [-w + 0.04, h, to + 0.12], [-w + 0.14, h, to + 0.04], [w - 0.14, h, to + 0.04], [w - 0.04, h, to + 0.12], [w - 0.04, h, from - 0.02]], 0.028, red, 8); for (const x of [-w + 0.04, -w / 3, w / 3, w - 0.04]) s.tube([[x, 0, to + 0.05], [x, 1.05, to + 0.05]], 0.024, red, 6);
   }
   // the posts his hook bites on: a bent steel arm out over the edge, a lamp under it, and a thick bright ring
-  for (const z of o.bracket ? LAMPS[o.bracket] : []) {
+  for (const z of LAMPS[o.bracket ?? (o.number === 5 ? 'far' : 'own')]) {
     const { x, up } = LAMPS; s.box([x - 0.09, y - 0.01, z - 0.12], [x + 0.13, y + 0.03, z + 0.12], iron, { bevel: 0.01 }); s.tube([[x + 0.06, y, z], [x + 0.06, up - 0.12, z], [x + 0.03, up + 0.12, z], [x - 0.04, up + 0.2, z], [x - 0.16, up + 0.2, z]], 0.032, red, 8, true);
     s.tube(Array.from({ length: 13 }, (_, i): V3 => { const a = i / 12 * Math.PI * 2; return [x + Math.sin(a) * 0.1, up + Math.cos(a) * 0.1, z]; }), 0.018, bright, 6); s.box([x - 0.32, up + 0.11, z - 0.1], [x - 0.1, up + 0.2, z + 0.1], dark, { bevel: 0.02 }); s.box([x - 0.3, up + 0.095, z - 0.08], [x - 0.12, up + 0.112, z + 0.08], { ...PAINTS.lamp, glow: 0.7 });
   }
-  for (const turn of [0, 180]) s.at([0, 0, turn ? -hz - 0.02 : hz + 0.02], turn, () => hanger(s));
   return { steel: s, glass };
 }
 
@@ -222,12 +237,16 @@ export class CableLook {
   /** One car. `lid` turns on its hinge, `lever` on its pivot (both about x), and `lights` are the lamps in the cabin: on only while somebody is in it. */
   car(o: CableAsk = {}): CableCarView { const g = new THREE.Group(), { steel, glass } = carShape(o), pane = new THREE.Mesh(glass.build(), this.glass); pane.renderOrder = 2; g.add(this.mesh(steel), pane); g.name = 'cable car';
     const own = (at: V3, draw: (s: Shape) => void, shadows = true): THREE.Mesh => { const s = new Shape(); draw(s); const m = this.mesh(s, shadows); m.position.set(...at); g.add(m); return m; };
-    const lights = new THREE.Group(); for (const z of [-4.8, 0, 4.8]) { const l = new THREE.PointLight(0xffb878, 9, 7, 1.7); l.position.set(0, 2.25, z); lights.add(l); } lights.visible = false; g.add(lights);
+    // its number on the red band by both front ends, its name over the windows; and the bills in the cabin
+    const no = o.number ?? 3, plates: Print[] = [-1, 1].flatMap((e) => [{ url: no === 3 ? three : five, at: [e * (hx + 0.036), 0.38, 6.6 * e] as V3, wide: 0.56, tall: 0.56, turn: e * 90 }, { url: line, at: [e * (hx + 0.036), 2.44, 0] as V3, wide: 1.11, tall: 0.3, turn: e * 90 }]);
+    void prints(plates).then((m) => g.add(m)); if (o.inside !== false) g.add(carPrints({ car: no }));
+    const hangers = [180, 0].map((turn) => own([0, 0, 0], (s) => s.at([0, 0, turn ? -hz - 0.02 : hz + 0.02], turn, () => hanger(s)))) as unknown as [THREE.Object3D, THREE.Object3D];
+    const lights = new THREE.Group(); for (const z of [-4.8, 0, 4.8]) { const l = new THREE.SpotLight(0xffbe84, 26, 7, 1.25, 0.9, 1.5); l.position.set(0, 2.5, z); l.target.position.set(0, 0, z); lights.add(l, l.target); } lights.visible = false; g.add(lights);
     let lid: THREE.Object3D | null = null, lever: THREE.Object3D | null = null;
     if (o.inside !== false) own([0, 0, 0], (s) => cabin(s, { seed: o.seed ?? 1 }), false);
     if (o.hatch) { own([HATCH.x, roof, HATCH.z], hatchFrame); lid = own([HATCH.x + LIDDED.hinge[0], roof + LIDDED.hinge[1], HATCH.z + LIDDED.hinge[2]], hatchLid); }
     if (o.brake) { const { at, turn } = o.brake, foot = own(at, brakeFoot); foot.rotation.y = turn; const s = new Shape(); brakeLever(s); lever = this.mesh(s); lever.position.set(...BRAKE.pivot); lever.rotation.x = BRAKE.off * Math.PI / 180; foot.add(lever); }
-    return Object.assign(g, { lid, lever, lights });
+    return Object.assign(g, { lid, lever, lights, hangers });
   }
   /** Two warm lamps under the cross pieces, for the page that has none of its own there: put them into the car's group. No shadow. */
   lamps(k = 1): THREE.PointLight[] { return [-1, 1].map((e) => { const l = new THREE.PointLight(0xffb070, 11 * k, 12, 1.7); l.position.set(0, roof + 1.35, e * (hz - 0.35)); return l; }); }

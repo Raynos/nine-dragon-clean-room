@@ -5,8 +5,8 @@ import { CableLook } from '../../src/rides/cable-look';
 import { airUniforms, skyDome } from '../../src/rides/scenery';
 
 const VIEWS: Record<string, [number[], number[], number]> = {
-  fight: [[-0.9, 5.3, 5.6], [0.4, 3.1, -3], 58], back: [[0, 4.7, -6.4], [0, 3.6, 4], 56], side: [[13, 4.6, 6], [0, 1.6, -0.5], 46], near: [[1.3, 3.7, 2.2], [0.5, 2.9, 0.2], 50], end: [[2.6, 6.3, 3], [0, 5.2, -7], 55],
-  under: [[9, -3, 10], [0, 1.5, 0], 50], inside: [[0.6, 1.62, 6.4], [-0.2, 1.4, -3], 66], over: [[0, 60, 0.1], [0, 0, 0], 40], pylon: [[-6, 8, 24], [6, 6, -26], 60], market: [[-2, 9, -9], [-4, -6, 26], 62], down: [[-3.4, 5.4, 4], [-30, -60, -40], 66], edge: [[4.6, 4.4, 2.4], [2.2, 1.6, -1.5], 50],
+  below: [[3.4, 6.6, -6.5], [-8.5, -9, 12], 60], ten: [[5.6, 7.4, -9.5], [-1.4, 2.4, 0.5], 55], fight: [[-0.9, 5.3, 5.6], [0.4, 3.1, -3], 58], back: [[0, 4.7, -6.4], [0, 3.6, 4], 56], side: [[13, 4.6, 6], [0, 1.6, -0.5], 46], near: [[1.3, 3.7, 2.2], [0.5, 2.9, 0.2], 50], end: [[2.6, 6.3, 3], [0, 5.2, -7], 55],
+  under: [[9, -3, 10], [0, 1.5, 0], 50], inside: [[0.6, 1.62, 6.4], [-0.2, 1.4, -3], 66], hero: [[2.6, 9.2, -9], [-0.8, 2.4, -1], 60], over: [[0, 60, 0.1], [0, 0, 0], 40], pylon: [[-6, 8, 24], [6, 6, -26], 60], market: [[-2, 9, -9], [-4, -6, 26], 62], down: [[-3.4, 5.4, 4], [-30, -60, -40], 66], edge: [[4.6, 4.4, 2.4], [2.2, 1.6, -1.5], 50],
 };
 const q = new URLSearchParams(location.search), canvas = document.getElementById('gl') as HTMLCanvasElement;
 async function boot(): Promise<void> {
@@ -16,10 +16,10 @@ async function boot(): Promise<void> {
   scene.add(skyDome(u));
   const gorge = new CableGorge(look); scene.add(gorge.group);
   const hemi = new THREE.HemisphereLight(0x9aa8d4, 0x3a3038, 2.4), sun = new THREE.DirectionalLight(0xff9a62, 1.1); sun.position.set(-60, 26, -50); sun.castShadow = true; sun.shadow.mapSize.setScalar(2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 160 }); scene.add(hemi, sun);
-  const car = look.car({ hatch: q.get('hatch') === '1' }), other = look.car({ seed: 2 }); other.position.set(17.2, 0, -9); other.rotation.y = Math.PI; car.add(...look.lamps()); scene.add(car, other);
+  const car = look.car({ hatch: q.get('hatch') === '1', bracket: 'own' }), other = look.car({ seed: 2, number: 5, bracket: 'far' }); other.position.set(17.2, 0, -9); other.rotation.y = Math.PI; car.add(...look.lamps()); scene.add(car, other);
   const at = new THREE.Vector3(), to = new THREE.Vector3(); let yaw = 0;
   const into = (e: number | null): void => { end = e === null ? null : gone + 380 - e; frame(0); };
-  const show = (name: string): void => { const [a, b, fov] = VIEWS[name] ?? VIEWS.fight; at.fromArray(a); to.fromArray(b); camera.fov = fov; yaw = 0; frame(0); };
+  const show = (name: string): void => { car.lights.visible = name === 'inside'; const [a, b, fov] = VIEWS[name] ?? VIEWS.fight; at.fromArray(a); to.fromArray(b); camera.fov = fov; yaw = 0; frame(0); };
   const frame = (dt: number): void => { gone += dt * 4; gorge.update(dt, { gone, end }); const w = innerWidth, h = innerHeight; if (canvas.width !== Math.round(w * renderer.getPixelRatio()) || camera.aspect !== w / h) { renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(w, h, false); camera.aspect = w / h; } camera.position.copy(at).sub(to).applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw).add(to); camera.lookAt(to); camera.updateProjectionMatrix(); renderer.render(scene, camera); };
   canvas.addEventListener('pointermove', (e) => { if (e.buttons) yaw -= e.movementX * 0.006; });
   await renderer.init(); show(q.get('at') ?? 'fight'); await renderer.compileAsync(scene, camera); show(q.get('at') ?? 'fight');
