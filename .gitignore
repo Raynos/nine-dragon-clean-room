@@ -5,6 +5,7 @@ dist
 .shots
 .vite
 /dist-site/
+/dist-next/
 /tmp/
 /tools/hero/shots/
 /tools/look/shots/

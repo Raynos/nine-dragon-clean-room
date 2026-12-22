@@ -10,7 +10,7 @@ Run commands from the [repository root](../README.md#run-the-game). Use `pnpm bu
 | Compare images | [capture/](capture/) · [turns.mjs](capture/turns.mjs) records the camera, [compare-turns.mjs](capture/compare-turns.mjs) compares matched views and [grey.mjs](capture/grey.mjs) measures PNG brightness. See the [lighting survey](../docs/v2/astra/LIGHTING.md). |
 | Inspect a character or street | Use `pnpm exec vite --config tools/hero/vite.config.ts` for the [cast](hero/) or `pnpm exec vite --config tools/look/vite.config.ts` for the [street viewer](look/). |
 | Find asset production scripts | [Foundry models](foundry/) · [painting](paint/) · [voice and mouth tracks](voice/) · [font baking](bake-letters.py). Check the [model selection](foundry/selection.json) and [audio notes](../docs/v2/astra/AUDIO.md) before regenerating assets. |
-| Build the guide and game together | `pnpm site` runs [site.mjs](site.mjs). The guide, `play/` and `look/` go into `dist-site/`. |
+| Build the whole site | `pnpm site` runs [site.mjs](site.mjs) into `dist-site/`. The guide, `play/` and `look/` are the old game from the tag `dead-drop`; `next/` is the new one. [dead-drop.ts](dead-drop.ts) checks that the old half is unchanged. |
 
 Some browser scripts use a separate Playwright installation. Point `PLAYWRIGHT_MODULE` to its package directory for the opening check. The capture scripts use `PLAYWRIGHT_PATH`. Each script lists its arguments at the top.
 

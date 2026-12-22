@@ -1,0 +1,46 @@
+import { existsSync, readdirSync } from 'node:fs';
+import { join, relative, resolve } from 'node:path';
+import { defineConfig } from 'vite';
+
+// The new game and its test pages. Every pages/**/index.html is one page, found by folder, so adding
+// a page edits no shared file. The site serves them under next/:
+//   pages/index.html          next/
+//   pages/looks/index.html    next/looks/
+//
+//   pnpm next                 serves them on port 47331. A helper adds --port and its own number
+//   pnpm next:build           writes them to dist-next/
+const ROOT = import.meta.dirname;
+const PAGES = resolve(ROOT, 'pages');
+
+/** Every page's html file, by the name of its folder. */
+export function findPages(folder = PAGES): Record<string, string> {
+  const found: Record<string, string> = {};
+  const folders = readdirSync(folder, { withFileTypes: true, recursive: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => join(entry.parentPath, entry.name));
+  for (const dir of [folder, ...folders]) {
+    const page = join(dir, 'index.html');
+    if (existsSync(page)) found[relative(folder, dir).replaceAll('\\', '/') || 'game'] = page;
+  }
+  return found;
+}
+
+export default defineConfig({
+  root: PAGES,
+  base: './',
+  cacheDir: resolve(ROOT, '.vite/next'),
+  publicDir: false,
+  server: { port: 47331, strictPort: true, host: true, fs: { allow: [ROOT] } },
+  preview: { port: 47331, strictPort: true, host: true },
+  build: {
+    target: 'es2022',
+    outDir: resolve(ROOT, 'dist-next'),
+    emptyOutDir: true,
+    chunkSizeWarningLimit: 4000,
+    rolldownOptions: {
+      input: findPages(),
+      // Big, and the same from one build to the next, so a returning player keeps them.
+      output: { codeSplitting: { groups: [{ name: 'engine', test: /node_modules[\\/].*(three[\\/]build|rapier3d-compat)/ }] } },
+    },
+  },
+});

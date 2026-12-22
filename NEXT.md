@@ -1,4 +1,15 @@
-# Next session · Nine Dragon City
+# Next session · Nine Dragon: Both Hands
+
+22 December 2026 · **The city and story are being built again.** Start with [the Both Hands plan](docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-22-opus-both-hands-mega-build-PLAN.md), then [the handoff](docs/research/v2-for-real/HANDOFF.md) and [the decisions](docs/research/v2-for-real/DECISIONS.md). [The owner's page](project/OWNER.md) says go, pause or stop. Helpers read [their rules](project/HELPERS.md) first.
+
+- **The new game** lives in `pages/` and opens at [next/](https://raynos.github.io/nine-dragon-clean-room/next/). `pnpm next` serves it here on port 47331. Every folder under `pages/` with an `index.html` is a page of its own.
+- **The old game, Dead Drop,** stays at [play/](https://raynos.github.io/nine-dragon-clean-room/play/). The site builds it, the guide and `look/` from the tag `dead-drop`, and refuses to publish if a byte changed ([tools/dead-drop.ts](tools/dead-drop.ts)). Editing `src/` no longer changes the public game.
+
+Everything below is about the old city. Its story, its city and its plans are replaced. Read it only to work on code that came from it.
+
+---
+
+# The old city · Dead Drop
 
 21 December 2026 UTC · [Plans and progress](docs/plans/README.md) · [Project status](project/README.md) · [Docs index](docs/README.md) · [Play](https://raynos.github.io/nine-dragon-clean-room/play/) · [Field notes](https://nine-dragon-field-notes.raynos.chatgpt.site/)
 

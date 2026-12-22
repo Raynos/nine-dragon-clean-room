@@ -10,6 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "site": "node tools/site.mjs dist-site",
+    "next": "vite --config vite.pages.config.ts",
+    "next:build": "vite build --config vite.pages.config.ts",
     "v2": "vite",
     "v2:build": "pnpm build",
     "v2:test": "vitest run"

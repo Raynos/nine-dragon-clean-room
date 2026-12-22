@@ -1,5 +1,9 @@
 # Nine Dragon City plans
 
+**[Both Hands](NINE-DRAGON-CITY-SAGA/2026-12-22-opus-both-hands-mega-build-PLAN.md) is the plan being built now.** It replaces the city and the story of every other plan here. Start with it and [the handoff](../research/v2-for-real/HANDOFF.md). The rest of this page is kept for the old game, Dead Drop, which stays public at `play/`.
+
+## The old city's plans
+
 **[V2 master plan · City Megabuild](NINE-DRAGON-CITY-SAGA/2026-12-19-astra-city-megabuild-master-PLAN.md)** sets the district order and the scope of levels 1–20. Keep work on the opening six districts until the level-six playtest. Start with the walk from Bridge House back to the lantern well.
 
 Each link opens the progress table inside the full plan. The evidence and next check sit beside the work they describe.

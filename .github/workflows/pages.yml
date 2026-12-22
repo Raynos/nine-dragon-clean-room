@@ -1,4 +1,5 @@
-# Build Nine Dragon City V2 and publish it to GitHub Pages on every push to main that changes it.
+# Publish to GitHub Pages on every push to main that changes the site.
+# The old game comes from the tag dead-drop, the new one (next/) from this commit: tools/site.mjs.
 name: Deploy to GitHub Pages
 
 on:
@@ -11,6 +12,8 @@ on:
       - 'site/**'
       - 'public/**'
       - 'index.html'
+      - 'pages/**'
+      - 'vite.pages.config.ts'
       - 'vite.config.ts'
       - 'tsconfig.json'
       - 'docs/v2/stack-plan.*.mjs'
@@ -35,7 +38,9 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # This machine and this Node built the public Dead Drop. Others round its baked heads differently,
+    # and tools/site.mjs then refuses to publish.
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -43,7 +48,7 @@ jobs:
           version: 10
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: 24.24.0
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: node tools/site.mjs dist-site
