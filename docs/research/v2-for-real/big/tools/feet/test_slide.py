@@ -43,10 +43,10 @@ def tower(weight, sail=1., wide=7., leg=1.):
     return out+[dict(id='floor', group='t', kind='slab', foot=[0, .6+leg, 0], size=[wide+1, .8, wide+1], live=0, weight=weight), dict(id='room', group='t', kind='shell', foot=[0, 1.4+leg, 0], size=[wide, 3., wide], weight=weight, live=0, gust=[sail, sail])]
 
 
-def run(pieces, joints=(), wind=0.):
+def run(pieces, joints=(), wind=0., tries=None):
     d = dict(name='case', base=BASE, wind=wind, edge=80, pieces=json.loads(json.dumps(pieces)), joints=list(joints)); c = core.City(json.loads(json.dumps(d)), log=lambda *a: None); boxes = {p['id']: [(c.pcen[i], c.psize[i]/2, c.prot[i])] for i, p in enumerate(c.pieces) if p['kind'] != 'ground'}; G = [(c.pcen[i], c.psize[i]/2, c.prot[i]) for i, p in enumerate(c.pieces) if p['kind'] == 'ground']
     def rock(p): out = np.zeros(len(p), bool); [np.logical_or(out, (np.abs((p-m)@R) < h).all(1), out=out) for m, h, R in G]; return out
-    r = solve(c, lambda i: boxes.get(i, []), rock); free, tied = r.free, r.tied; whole = core.Run(core.City(json.loads(json.dumps(d)), log=lambda *a: None), log=lambda *a: None).go(); return free, tied, c, r, whole
+    r = solve(c, lambda i: boxes.get(i, []), rock, tries=tries); free, tied = r.free, r.tied; whole = core.Run(core.City(json.loads(json.dumps(d)), log=lambda *a: None), log=lambda *a: None).go(); return free, tied, c, r, whole
 
 
 BAD = []
@@ -85,6 +85,7 @@ if __name__ == '__main__':
     free, _, _, r = case('a heavy tower in the wind', 'holds', F+tower(12.), wind=1., lifts=False)
     free, _, _, r = case('a light tower: a row of feet lifts, the other two hold the push', 'settles', F+tower(5., 7.3, leg=3.), wind=1., lifts=True); up = [q for q in free if q['lifts']]; ask('   worked out again with those feet off the ground', len(r.caught) > 0, True)
     m = r.names.index('wind to east'); print('      ', {q['id']: (round(q['least'], 2), round(q['share'], 2), q['tips'][:1]) for q in free}); c = r.c; j = np.flatnonzero(c.outer & c.isground[c.ja]); T = np.einsum('jk,jkx->jx', r.forces[m][j, :3], c.jf[j]); push, W = float(r.f[1][~c.isground, 0].sum()), float(c.dead[~c.isground].sum()); ask('   the ground gives back the whole wind (and the tester\'s lean of 1 in 200) and the whole weight', (abs(-T[:, 0].sum()-push) < .02*push, abs(T[:, 1].sum()-W) < .03*W), (True, True), f'{-T[:, 0].sum():.0f} of {push:.0f} kN, {T[:, 1].sum():.0f} of {W:.0f}'); ask('   and no foot is pulled down by the rock', bool(T[:, 1].min() > -1.), True)
+    free = run(F+tower(5., 7.3, leg=3.), wind=1., tries=1)[0]; ask('a sum that the tester could not bring to rest is no result, and is called that and not "goes over"', ({q['say'] for q in free}, all(q['unrest'] == q['tips'] and q['unrest'] for q in free)), ({'tips'}, True), str(free[0]['unrest'][:2])); free = run(F+tower(5., 7.3, leg=3.), wind=1.)[0]; ask('   and with all its tries it is at rest', [q['id'] for q in free if q['unrest']], [])
     case('the same in more wind: all its feet together are not enough', 'fails', F+tower(5., 10.), wind=1.)
     # a good frame, and tied to it by a rod a thin post with a sail that goes over: the frame is still judged, by forces that weigh what it weighs
     P = F+frame(4., 14.)+[pad('postpad', 20., s=.6, h=.4, g='post'), dict(id='post', group='post', kind='column', mat='rc', foot=[20., .4, 0], size=[.4, 6., .4]), dict(id='sail', group='post', kind='shell', foot=[20., 6.4, 0], size=[4., 6., 4.], weight=1., live=0, gust=[8., 8.]), dict(id='rod', group='f', kind='beam', mat='steel', **{'from': [4., 1.2, 0], 'to': [20., 1.2, 0]}, size=[.1, .1])]
