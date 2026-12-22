@@ -160,7 +160,7 @@ def export(sel,name,wind=1.):
         elif g in TOW and q['id'].endswith('.lip') and k=='beam': out.append({'id':q['id'],'group':q['id'],'kind':'bridge','mat':'rc','from':[float(x-tx*L/2),float(y+H/2),float(z-tz*L/2)],'to':[float(x+tx*L/2),float(y+H/2),float(z+tz*L/2)],'size':[D,H]}); J+=[dict(a=q['id'],b=f"{q['id'][:-4]}.bracket2",type='pin')] if os.environ.get('LIP')=='pin' and f"{q['id'][:-4]}.bracket2" in have else []
         else:
             p={}
-            if q.get('strong') and (k=='shell' or q['strong']=='steel' or '.hall.' in q['id'] or q.get('frame')): p['mat']=q['strong']
+            if q.get('strong') and (k=='shell' or q['strong'] in ('steel',core.KIND.get(k,{}).get('mat')) or '.hall.' in q['id'] or q.get('frame')): p['mat']=q['strong']
             if q.get('rho'): p['weight']=q['rho']
             if q.get('tin'): p['live']=.75      # a tin roof on a light frame that nobody lives on: the 0.75 kPa that roofs are built for, not the 5 kPa crowd of a floor
             if q.get('live'):      # a house whose people can go out: 'live' is everybody in it, kPa over its plan, all floors together. They are in its weight already, so they come off it here and are put back as a crowd by people()
