@@ -9,13 +9,13 @@
     { "id": "thrown", "who": "zhen", "text": "You threw my flowers away. I would have too.", "tone": "without blame", "if": { "chose": [ "m8", "flowers", "thrown" ] } },
     { "id": "why", "who": "tao", "text": "Why did you do it, Zhen?", "tone": "the question he came with" },
     { "id": "seven", "who": "zhen", "text": "Seven engines left by winter. Four of them drive the air.", "tone": "a sum she has done every night" },
-    { "id": "three", "who": "zhen", "text": "Three for homes. That's half of us.", "tone": "flat" },
-    { "id": "light", "who": "tao", "text": "He said he could light them all.", "tone": "uncertain" },
-    { "id": "ward", "who": "zhen", "text": "They tried it on one ward. I held a lamp for the nurses.", "tone": "remembering, low" },
-    { "id": "night", "who": "zhen", "text": "He'd have had the whole city on it that night, Tao.", "tone": "needing him to see it" },
+    { "id": "three", "who": "zhen", "text": "Three for homes. That lights half of us.", "tone": "flat" },
+    { "id": "light", "who": "tao", "text": "Father said the First Station could light us all.", "tone": "uncertain" },
+    { "id": "ward", "who": "zhen", "text": "Shing tried it on one ward. It went black. I held a lamp for the nurses.", "tone": "remembering, low" },
+    { "id": "night", "who": "zhen", "text": "That night Father would have done it to the whole city, Tao.", "tone": "needing him to see it" },
     { "id": "shing", "who": "zhen", "text": "Shing said: stop him, and I'll move all forty thousand.", "tone": "exact, a bargain" },
     { "id": "forty", "who": "zhen", "text": "Every street empty before its pumps come out.", "tone": "holding on to it" },
-    { "id": "man", "who": "tao", "text": "For one old man.", "tone": "bitter" },
+    { "id": "man", "who": "tao", "text": "Forty thousand, for one old man.", "tone": "bitter" },
     { "id": "father", "who": "zhen", "text": "For my father. Yes. What would you have done?", "tone": "very quiet, then straight at him" },
     { "choice": "answer", "replies": [
         { "id": "asked", "text": "Asked them first.", "tone": "plain", "then": [

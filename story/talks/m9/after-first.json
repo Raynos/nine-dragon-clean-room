@@ -7,6 +7,8 @@
     { "id": "shuts", "who": "sung", "text": "The riverside shuts tonight, for good. When Shing says goodnight.", "tone": "low, meant to be heard once" },
     { "id": "thousands", "who": "tao", "text": "There are thousands of people down there.", "tone": "shocked" },
     { "id": "know", "who": "sung", "text": "Four thousand seven hundred. Five of us in this room know.", "tone": "exact, ashamed of it" },
+    { "id": "why", "who": "tao", "text": "Why tonight?", "tone": "low" },
+    { "id": "dying", "who": "sung", "text": "Another engine's dying. Shing shuts the riverside, and the top stays lit.", "tone": "flat, ashamed of it" },
     { "note": "She doesn't lift her fingers from the handle." },
     { "id": "now-you", "who": "sung", "text": "That's the handle. Now you.", "tone": "pleasant" }
   ],

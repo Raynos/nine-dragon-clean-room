@@ -27,12 +27,12 @@
       { "id": "beds", "who": "shing", "how": "moving", "text": "I had the beds made, Zhen.", "tone": "a small true voice" }
     ] },
     { "id": "desk", "from": "9. Three", "lines": [
-      { "id": "general", "sign": true, "text": "TO GENERAL MOK. WHEN THE STORM DOORS SHUT, TAKE THE OLD BOARD. KEEP THE SIX WHO RUN IT." },
+      { "id": "general", "sign": true, "text": "TO GENERAL MOK. WHEN THE STORM DOORS SHUT, TAKE THE OLD BOARD. KEEP THE SIX ENGINEERS WHO RUN IT." },
       { "id": "midnight", "sign": true, "text": "UPPER CITY ONLY. ALL OFF AT MIDNIGHT, THEN A STREET AT A TIME, FROM THE BOARD." },
       { "id": "four-rooms", "sign": true, "text": "UNTIL THEN, THE FOUR ROOMS RUN OFF THE CITY LINE. TURN THEM DOWN LOW." },
       { "id": "done", "sign": true, "han": "辦妥", "text": "done" },
-      { "id": "bring", "sign": true, "han": "阿真：先把人全部接上去。", "text": "Zhen: bring everyone up first.", "cue": "the-spike" },
-      { "id": "first-street", "sign": true, "text": "First street: fetch them up in the morning.", "cue": "the-spike" }
+      { "id": "bring", "sign": true, "han": "阿真：先把人全部接上去。", "text": "Zhen asks: bring everyone up first.", "cue": "the-spike" },
+      { "id": "first-street", "sign": true, "text": "To myself: fetch the first street up in the morning.", "cue": "the-spike" }
     ] },
     { "id": "street-before", "from": "The street", "hears": "near", "lines": [
       { "id": "nine", "who": "street", "how": "street", "text": "It's on nine now. That light. Still going." },
@@ -42,7 +42,7 @@
     ] },
     { "id": "street-after", "from": "The street", "hears": "near", "lines": [
       { "id": "goodnight", "who": "street", "how": "street", "text": "Did he say goodnight?" },
-      { "id": "did", "who": "street", "how": "street", "text": "He did. Just before." },
+      { "id": "did", "who": "street", "how": "street", "text": "He did. Just before she cut him." },
       { "id": "message", "who": "street", "how": "street", "text": "He played my mother's message every year. Every single year." },
       { "id": "dust", "who": "street", "how": "street", "text": "She had dust all over her. Where do you get dust like that?" },
       { "id": "hall", "who": "street", "how": "street", "text": "The valve hall's open. Go and see. No, don't.", "if": { "chose": [ "m19", "mrs-fong", "kill" ] } },

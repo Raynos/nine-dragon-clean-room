@@ -6,8 +6,10 @@
   "steps": [
     { "id": "supper", "who": "fong", "text": "I gave you work. I gave you supper.", "tone": "hurt, and dignified" },
     { "id": "fish", "who": "tao", "text": "I finished the fish.", "tone": "quiet, final" },
+    { "id": "dead", "who": "tao", "text": "There's a man dead at your gate.", "tone": "level" },
+    { "id": "hour", "who": "fong", "text": "His hour was up, dear.", "tone": "as pleasant as ever" },
     { "choice": "mrs-fong", "changes": 1.5, "replies": [
-        { "id": "kill", "text": "Kill her.", "deed": true, "then": [ { "note": "One cut. The camera stays on the paper tag. Nobody says a word." } ] },
+        { "id": "kill", "text": "Cut her down.", "deed": true, "then": [ { "note": "One cut. The camera stays on the paper tag. Nobody says a word." } ] },
         { "id": "can", "text": "Hand her a water can.", "deed": true, "then": [
           { "id": "much", "who": "fong", "text": "How much?", "tone": "from habit" },
           { "id": "ask", "who": "tao", "text": "Ask them.", "tone": "plain" },

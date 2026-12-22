@@ -30,7 +30,7 @@
     ] },
     { "id": "street-before", "from": "In the street", "hears": "near", "lines": [
       { "id": "cleaver", "who": "street", "how": "street", "text": "Will I get that cleaver back? It was my mother's." },
-      { "id": "nine", "who": "street", "how": "street", "text": "Nine turning. There used to be ten." },
+      { "id": "nine", "who": "street", "how": "street", "text": "Nine engines turning. There used to be ten." },
       { "id": "gate", "who": "street", "how": "street", "text": "Is the edge gate still shut?" },
       { "id": "company", "who": "street", "how": "street", "text": "It's the company's gate. It'll open when they say." }
     ] },

@@ -34,7 +34,7 @@
       { "id": "mother", "who": "violet-pupil", "how": "moving", "text": "My mother says that.", "tone": "stiff" }
     ] },
     { "id": "ping", "from": "8. Yes", "hears": "near", "lines": [
-      { "id": "top", "who": "ping", "how": "moving", "text": "They took the others to the top. They were faster than me.", "tone": "ashamed", "cue": "talks-to-ping" }
+      { "id": "top", "who": "ping", "how": "moving", "text": "They took the other eleven to the top. They were faster than me.", "tone": "ashamed", "cue": "talks-to-ping" }
     ] },
     { "id": "street-before", "from": "In the street", "hears": "near", "lines": [
       { "id": "hands", "who": "street", "how": "street", "han": "他們看我們的手幹什麼？", "text": "What do they want with our hands?" },

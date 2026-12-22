@@ -10,7 +10,7 @@
     { "id": "stand", "who": "rail-king", "text": "At first she'll only stand there. She waits for you to swing.", "tone": "giving it away" },
     { "id": "did-you", "who": "tao", "text": "Did you?", "tone": "short" },
     { "id": "tired", "who": "rail-king", "text": "I did. I got tired of waiting.", "tone": "ashamed" },
-    { "id": "shame", "who": "rail-king", "text": "She beat your master. There's no shame in it.", "tone": "kind" },
+    { "id": "shame", "who": "rail-king", "text": "She beat your father. There's no shame in it.", "tone": "kind" },
     { "note": "Tao looks at the clock." }
   ],
   "skip": "Open the bag."

@@ -13,7 +13,7 @@
     { "id": "sell", "who": "tao", "text": "What did you sell him?", "tone": "flat" },
     { "id": "drain", "who": "fong", "text": "My drain book. Nine thousand people washing, before Riverside went.", "tone": "a fair price, stated" },
     { "id": "streets", "who": "fong", "text": "And this table. He's giving me six streets, lit for ever.", "tone": "content" },
-    { "id": "now", "who": "fong", "text": "He said done. I said, now. They joined it up this morning.", "tone": "proud of the bargain" },
+    { "id": "now", "who": "fong", "text": "He said done. I said, now. They joined my streets up this morning.", "tone": "proud of the bargain" },
     { "id": "else", "who": "tao", "text": "And everyone else?", "tone": "hoarse" },
     { "id": "give", "who": "fong", "text": "You were going to give it away, dear.", "tone": "almost sorry for him" },
     { "id": "fish", "who": "fong", "text": "Finish your fish. I paid for it.", "tone": "kind, and final" }

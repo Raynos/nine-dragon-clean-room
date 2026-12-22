@@ -8,7 +8,7 @@
     { "id": "today", "who": "zhen", "text": "Today?", "tone": "slow" },
     { "id": "built", "who": "lifeguard", "text": "Since they built it.", "tone": "cheerful" },
     { "note": "She reads the plates." },
-    { "id": "seven", "who": "zhen", "text": "He said seven engines would only light half.", "tone": "very quiet" },
+    { "id": "seven", "who": "zhen", "text": "Shing said seven engines would only light half.", "tone": "very quiet" },
     { "id": "towers", "who": "tao", "text": "Four towers. One engine each.", "tone": "gentle" },
     { "id": "count", "who": "zhen", "text": "I can count.", "tone": "sharp" },
     { "note": "A wave arrives. She watches it go out." },

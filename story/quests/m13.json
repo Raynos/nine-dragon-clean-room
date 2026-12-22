@@ -7,7 +7,7 @@
     { "id": "tea", "text": "Have tea with Uncle Shing", "goal": { "do": "talk", "to": "shing-studio", "talk": "m13/tea" }, "from": "5. Going up" },
     { "id": "ask", "text": "Ask Shing to switch off the city. He thinks Fei painted the people", "goal": { "do": "talk", "to": "shing-studio", "talk": "m13/one-night" }, "from": "6. Tea" },
     { "id": "window", "text": "Get out by the window", "goal": { "do": "go", "at": "red-door-frame" }, "from": "The player picks" },
-    { "id": "fong", "text": "Tell Mrs Fong. Then ask each district in person", "goal": { "do": "talk", "to": "fong-valve-hall", "talk": "m13/slowly" }, "from": "8. Done" },
+    { "id": "fong", "text": "Ask Mrs Fong for the lower streets. Then ask each district in person", "goal": { "do": "talk", "to": "fong-valve-hall", "talk": "m13/slowly" }, "from": "8. Done" },
     { "id": "clinics", "text": "Ask the clinics to switch off for one night", "goal": { "do": "go", "at": "clinic-ring" }, "from": "9. Slowly" }
   ],
   "marks": [ { "id": "gift", "options": [ "door", "kang", "nothing" ], "by": "what he asks Shing for, in the talk m13/one-night" } ]

@@ -10,7 +10,7 @@
       { "id": "hear", "who": "tao", "how": "moving", "text": "She can hear you.", "tone": "dry", "cue": "climbing" },
       { "id": "fall", "who": "yun", "how": "moving", "text": "She'd fall. Tell her to hold on.", "tone": "stiff, not unkind", "cue": "climbing" },
       { "id": "minute", "who": "fei", "how": "moving", "text": "Wen says the city had one dark minute, every year. For a test.", "tone": "thinking aloud", "cue": "climbing" },
-      { "id": "clock", "who": "fei", "how": "moving", "text": "A clock did it. They took it out when your master died.", "tone": "an idea starting", "cue": "climbing" },
+      { "id": "clock", "who": "fei", "how": "moving", "text": "Your master used it. Then they took its clock out. So we'd have to ask.", "tone": "an idea starting", "cue": "climbing" },
       { "id": "stayed", "who": "tao", "how": "moving", "text": "You could have stayed with him.", "tone": "gentle", "hears": "near", "cue": "fei-out-of-hearing" },
       { "id": "window", "who": "yun", "how": "moving", "text": "He wants a window. They haven't got any.", "tone": "tired, stubborn", "hears": "near", "cue": "fei-out-of-hearing" }
     ] },
@@ -27,7 +27,7 @@
       { "id": "sister", "who": "woman", "how": "shout", "han": "那是我妹妹！你們看，那是我妹妹！", "text": "That's my sister! Look, that's my sister!", "tone": "screaming it", "hears": "around" },
       { "note": "She shouts her sister's name, twice. On the cloth, her sister goes on with her soup." },
       { "note": "Eleven seconds in, the picture goes." },
-      { "id": "whale", "who": "shing", "how": "screen", "text": "Oh, Fei. She did the whale! She did my duet!", "tone": "wiping his eyes, delighted" },
+      { "id": "whale", "who": "shing", "how": "screen", "text": "Oh, Fei! First her whale in the river, then my duet. Now this!", "tone": "wiping his eyes, delighted" },
       { "id": "extras", "who": "shing", "how": "screen", "text": "Nine thousand extras. I can't get nine people to clap.", "tone": "one joke, perfectly timed" },
       { "note": "People look at each other. They remember the whale." },
       { "id": "fei", "who": "man", "how": "shout", "han": "是小飛做的！那條鯨魚也是她做的！", "text": "Fei made it! She made that whale too!", "tone": "working it out, loud", "hears": "around" },

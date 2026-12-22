@@ -10,7 +10,7 @@
       { "id": "tables", "who": "m9-grandmother", "how": "moving", "text": "You said come and see the tables. I should have.", "tone": "rueful", "cue": "passes-the-third-row", "if": { "chose": [ "m9", "family", "home" ] } }
     ] },
     { "id": "hatch", "from": "2. The pump pit", "hears": "near", "lines": [
-      { "id": "open", "who": "mrs-au", "how": "moving", "text": "Leave it open. The next street can breathe off that.", "tone": "over her shoulder, practical" }
+      { "id": "open", "who": "mrs-au", "how": "moving", "text": "Leave it open. The other four thousand can breathe off that.", "tone": "over her shoulder, practical" }
     ] },
     { "id": "iron-door", "from": "5. The iron door / 6. The button is already there", "hears": "near", "lines": [
       { "id": "start", "who": "mrs-au", "how": "moving", "text": "What does that thing of yours start on?", "tone": "curious, not looking up" },

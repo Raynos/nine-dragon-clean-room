@@ -193,7 +193,7 @@ shuts the **storm doors.**
 day's air, and the last of them wait three. The hatch stays open, and the
 station's warm air comes up through the pump pit from the first hour. From C9
 the green pumps push it. *Mrs Au says it as they go down: "Leave it open. The
-next street can breathe off that."*
+other four thousand can breathe off that."*
 
 **What brings the air back at the end.** Most of Riverside's pumps have been
 melted, so power alone isn't enough there. Two things do it. The flood doors go
@@ -605,7 +605,7 @@ counted the engines."
 
 > **Zhen:** Seven engines left by winter. Four of them drive the air.
 >
-> **Zhen:** Three for homes. That's half of us.
+> **Zhen:** Three for homes. That lights half of us.
 
 **M14, at the end.** From the ward window, across a gap, on a dark roof: a woman
 by herself, with her sash off. She does one form with her left hand, slowly,
@@ -913,8 +913,8 @@ that. She has thought about it every day since, and it's why the hand is tied.
 *Nobody in the game says this. The player can work it out in M20, when she says
 "Turn round" to Tao before she draws.*
 
-**In the game:** M17, General Mok: *"Both his hands were printed on the grip. In
-blood."* Then C4 shows it, from behind her. Then M20 puts Tao in the same place,
+**In the game:** M17, General Mok: *"Both his hands were printed on the
+switch. In blood."* Then C4 shows it, from behind her. Then M20 puts Tao in the same place,
 with her behind him.
 
 ## The swords
@@ -1282,7 +1282,7 @@ twice. Step and talk numbers are the ones in the mission files as they stand.
   She won't go and knock, and says why.
 - **Talk 10.3** (1.26). "You'd last until morning" becomes "You'd last a day."
 - **Talk 10.4** (1.17, 1.20). "Seven engines left by winter. Four of them drive
-  the air. Three for homes. That's half of us."
+  the air. Three for homes. That lights half of us."
 - **Talk 10.4** (2.1, 2.2). "He'd have had the whole city on it that night, Tao.
   I'd watched a ward go." It was the one minute in the year when the top goes
   dark. Wen gives the rest in M12.
@@ -1332,8 +1332,8 @@ twice. Step and talk numbers are the ones in the mission files as they stand.
   stays at supper. The danger isn't a cough. The hall is always noisy with
   wheels. It is nine thousand people about to answer "Goodnight, Uncle Shing".
   They have had to learn not to.
-- **4. The telephone** (2.29). Yip: "He's got the ladder. One man with a gun in
-  the wheel hall, and it's over."
+- **4. The telephone** (2.29). Yip: "Shing thinks we're dead. One man with a gun
+  down here, and we are."
 - **4. The telephone** (2.27). Wen: "Six of us left who know her. If he sends an
   inspector, somebody writes a report."
 - **4 and 5** (1.31). Each gate has two wheels, thirty metres apart, over a
@@ -1390,8 +1390,8 @@ twice. Step and talk numbers are the ones in the mission files as they stand.
   cabinet, with a cable to every district. Wu opens it.
 - **4. Is it on?** (6.27, 6.28). Not everybody laughs. A woman calls a name,
   twice. A man at the back takes his hat off. Then the picture goes, eleven
-  seconds in, and Shing is there, wiping his eyes. "She did the whale! She did
-  my duet!" People look at each other, and then they laugh.
+  seconds in, and Shing is there, wiping his eyes. "First her whale in the
+  river, then my duet. Now this!" People look at each other, and then they laugh.
 - **4. Is it on?** (2.23). Zhen asks him about Yip. "Old film. Fei's so clever."
   "I'd like to see her." "Done."
 - **4 and 6** (11.4). On air he thanks Fei. Off air he signs for her arrest with
@@ -1544,7 +1544,8 @@ twice. Step and talk numbers are the ones in the mission files as they stand.
 - **5. The cells** (1.12). "The first nine thousand of us."
 - **7. Mok, before** (7.24). "I came up when the lights came back. His sword was
   on the ground outside, laid straight. He had nothing in his hands."
-- **7. Mok, before** (2.3). "Both his hands were printed on the grip. In blood."
+- **7. Mok, before** (2.3). "Both his hands were printed on the switch.
+  In blood."
   The lever had gone back up by then, so he was no longer holding it.
 - **7. Mok, before** (7.26). The fight isn't for the key. "If you can't live
   through this you won't live through her, and I'd have given it away for

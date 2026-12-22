@@ -10,7 +10,7 @@
     { "note": "Out in the ring an alarm starts, small and thin. Then another. Then all of them." },
     { "id": "ping", "who": "lin", "text": "That's the ward. Ping, go.", "tone": "fast, calm" },
     { "note": "The nurse puts the bag in her hands, and runs." },
-    { "id": "breaker", "who": "lin", "text": "The breaker's at the far end. Can you do it with one hand?", "tone": "trusting him with it" },
+    { "id": "breaker", "who": "lin", "text": "The guards pulled the breaker. It's at the far end. Can you do it one-handed?", "tone": "trusting him with it" },
     { "id": "yes", "who": "tao", "text": "Yes.", "tone": "flat" }
   ],
   "skip": "Get to the breaker. Forty machines have stopped."

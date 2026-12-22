@@ -4,7 +4,7 @@
   "from": "missions/m11-m15.md, M12, 4. The telephone",
   "hears": "near",
   "steps": [
-    { "id": "gun", "who": "yip", "text": "One man with a gun in the wheel hall, and it's over.", "tone": "flat, what she has lived with" },
+    { "id": "gun", "who": "yip", "text": "Shing thinks we're dead. One man with a gun down here, and we are.", "tone": "flat, what she has lived with" },
     { "id": "nearly", "who": "tao", "text": "Kit nearly said goodnight.", "tone": "shaken" },
     { "id": "first", "who": "yip", "text": "They all do, the first time.", "tone": "softer" },
     { "note": "The queue is coming in. Mrs Au stops dead in front of the old woman." },

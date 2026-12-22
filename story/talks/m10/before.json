@@ -9,6 +9,7 @@
     { "id": "returns", "who": "zhen", "text": "They went up this morning. I've got the returns.", "tone": "reciting it" },
     { "note": "He takes the page out of his belt." },
     { "press": "show", "text": "Show her." },
+    { "id": "log", "who": "tao", "text": "That's the lifts' log. The goods lifts never ran.", "tone": "plain" },
     { "note": "She looks at it once. She sees what it is. Then she looks at the gate, and goes on looking at the gate until he puts his arm down." },
     { "id": "knock", "who": "tao", "text": "So go in and knock.", "tone": "quiet" },
     { "id": "last", "who": "zhen", "text": "I'm the last person they want at the door.", "tone": "bitter" },

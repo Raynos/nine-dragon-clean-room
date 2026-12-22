@@ -30,13 +30,13 @@
       { "id": "stopped", "who": "rail-king", "how": "moving", "text": "All stopped. Every one in a station.", "tone": "proud", "cue": "first-windows" },
       { "id": "tables", "who": "sung", "how": "moving", "text": "I've closed the tables. My mother never did.", "tone": "light, moved", "cue": "first-windows" },
       { "id": "temple", "who": "shek", "how": "moving", "text": "That's the last of the temple lamps. I did them myself.", "tone": "plain", "cue": "first-windows" },
-      { "id": "letter", "who": "yip", "how": "moving", "text": "The lamp girl told me. Zhen gave him my letter.", "tone": "grave", "cue": "first-windows" },
+      { "id": "letter", "who": "yip", "how": "moving", "text": "The lamp girl told me. Zhen did get my letter. She gave it to Shing.", "tone": "grave", "cue": "first-windows" },
       { "id": "furnace", "who": "lo", "how": "moving", "text": "Furnace is down. Go on.", "tone": "gruff", "cue": "second-windows" },
       { "id": "hand", "who": "lin", "how": "moving", "text": "We're pumping by hand. Forty of them. Be quick.", "tone": "short of time", "cue": "second-windows" },
       { "id": "knots", "who": "sze", "how": "moving", "text": "Every knot on here. Lamps out.", "tone": "dry, pleased", "cue": "second-windows" },
       { "id": "third", "who": "siu", "how": "moving", "text": "Third night dark up here.", "tone": "cocky", "cue": "second-windows" },
       { "id": "flickering", "who": "m20-stair-woman", "how": "moving", "text": "We're flickering. They're not.", "tone": "to nobody", "hears": "near", "cue": "at-a-window" },
-      { "id": "rich", "who": "mok", "how": "moving", "text": "My guards are dark. I can't order the rich.", "tone": "formal, tired", "cue": "last-flight" },
+      { "id": "rich", "who": "mok", "how": "moving", "text": "Shing's dead, and my guards are dark. I can't order the rich.", "tone": "formal, tired", "cue": "last-flight" },
       { "id": "body", "who": "mok", "how": "moving", "text": "I've washed one body from that roof. I'd rather not again.", "tone": "grave", "cue": "last-flight" },
       { "id": "keepers", "who": "foreman-wu", "how": "moving", "text": "The keepers will hold the last three engines on the brake till morning.", "tone": "plain", "cue": "last-flight" },
       { "id": "night", "who": "foreman-wu", "how": "moving", "text": "So you've got all night. The people down there haven't.", "tone": "plain, and hard", "cue": "last-flight" }
@@ -47,6 +47,11 @@
       { "id": "street", "who": "m20-head-student", "how": "moving", "text": "That's my mother's street. It's gone dark.", "tone": "hushed", "cue": "second-landing" },
       { "id": "herself", "who": "m20-head-student", "how": "moving", "text": "She did that herself. She hates the dark.", "tone": "amazed", "cue": "second-landing" },
       { "note": "She puts her sword down, and takes out the comb." }
+    ] },
+    { "id": "towers", "from": "E. The roof", "hears": "ear", "lines": [
+      { "id": "beach", "who": "fei", "how": "moving", "text": "That's Mr Tse's beach. He's had us on his sky all evening.", "tone": "hardly believing it", "cue": "small-sun-goes" },
+      { "id": "cold", "who": "mr-tse", "how": "moving", "text": "My daughter felt the cold. So do they. I've put her sun out.", "tone": "an old man, quite steady", "cue": "small-sun-goes" },
+      { "id": "others", "who": "fei", "how": "moving", "text": "The other three can see they're the only ones still lit.", "tone": "holding her breath", "cue": "first-tower-dark" }
     ] },
     { "id": "last-lamp", "from": "E. The roof", "hears": "near", "lines": [
       { "note": "He has put out the last lamp." },

@@ -157,3 +157,35 @@ seconds of nothing feels long enough.
   every mission and in the three side stories. Left as it is: M11's "One short".
 - **M5, after a skip on the parapet.** The line tells what he missed: the tower goes
   dark at nine, and Bo's lamp comes back at ten past.
+- **A newcomer heard all twenty in order, 22 December.** Three things that only a
+  picture told are now said aloud as well. No fact, scene or ending is different.
+  - *Why Red Door falls (M6).* The man with the glue pot, on the way up: "We built
+    twelve floors on top of six. The old walls can't hold us." Nobody did it on
+    purpose. The second shot of C7 shows it break at that seam.
+  - *What becomes of Shing (M19).* Zhen kills him, in the fifth shot of C5. Fei says
+    it at the desk: "Shing's dead, and I've got every screen." General Mok says it
+    again in M20.
+  - *Why the rich towers go dark (M20).* Mr Tse has had Fei's film on his painted
+    sky all evening. He says why he puts the sun out: "My daughter felt the cold. So
+    do they." The other three see that they are the only ones still lit.
+- **M10, the pump talk.** It names the First Station, says who ran the test on the
+  ward and what happened to it, and whose father wanted it for the whole city. Tao
+  says what the page is: the lifts' log.
+- **M2, "She beat your father."** It was "your master". That she is his sister is
+  still kept for Kang's knock in M3. And Mrs Fong says where to start looking.
+- **M7, M9, M12.** Why the nine thousand must be below; what Shing gains by closing
+  the riverside; and that he thinks the first nine thousand are dead.
+- **M13, why Tao tells Mrs Fong.** Every street down there pays her, and he has
+  nobody else to ask. She warns him again that she is for sale. The two lines about
+  whom he asks first are cut, because the goal says it. The dark minute was Master
+  Ren's plan, and now it has to be asked for.
+- **M14, M16, M17.** The guards pulled the breaker. Shing came to ask for one room
+  to be switched off. The two bloody hands were on the switch, not on a sword.
+- **M19, the last wheel.** The choice reads "Cut her down", not "Kill her". Before
+  it, Tao says what the player saw at the gate: "There's a man dead at your gate."
+  "His hour was up, dear."
+- **M19, Shing's desk.** Zhen reads her own card aloud, stamped done, so it is clear
+  who asked and what "done" was worth. The other card says "To myself".
+- **Nothing on the main path needs an optional talk now.** Mended: Yip's twelve
+  climbers (M13, M14), the six engineers (M19), Yip's letter (M20), and Fei's whale
+  (M13).

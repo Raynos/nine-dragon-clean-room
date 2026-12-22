@@ -5,18 +5,18 @@
   "hears": "near",
   "steps": [
     { "id": "paid", "who": "fong", "text": "Sung's paid me for you, dear. And you found them anyway.", "tone": "pleasant" },
-    { "id": "twelve", "who": "tao", "text": "All of them, but twelve.", "tone": "plain" },
+    { "id": "twelve", "who": "tao", "text": "All but twelve. Yip sent them up to tell us, and they never arrived.", "tone": "plain" },
+    { "id": "ask", "who": "tao", "text": "One night, all dark. Every street here pays you. I've nobody else to ask.", "tone": "asking, which he hates" },
+    { "id": "sale", "who": "fong", "text": "I'm for sale, dear. I did tell you.", "tone": "kindly, a real warning" },
     { "note": "She begins to pour his tea. She doesn't spill a drop, and she doesn't stop until the end of this talk." },
-    { "id": "charge", "who": "fong", "text": "What do they charge?", "tone": "idly" },
+    { "id": "charge", "who": "fong", "text": "What does the old station charge?", "tone": "idly" },
     { "id": "nothing", "who": "tao", "text": "Nothing. The meters won't register it.", "tone": "glad to say it" },
     { "id": "stop", "who": "fong", "text": "Then how do they stop somebody who doesn't pay?", "tone": "light, very interested" },
     { "id": "cant", "who": "tao", "text": "They can't.", "tone": "simply" },
     { "note": "With her other hand she taps the pipe beside her. It is the drain, and it is running." },
     { "id": "water", "who": "fong", "text": "And the water?", "tone": "lighter still" },
     { "id": "own", "who": "tao", "text": "They've got their own.", "tone": "not noticing" },
-    { "note": "She nods. The cup is full." },
-    { "id": "first", "who": "fong", "text": "Who are you asking first?", "tone": "kind" },
-    { "id": "clinics", "who": "tao", "text": "The clinics. Then the rope village.", "tone": "trusting her" }
+    { "note": "She nods. The cup is full." }
   ],
   "skip": "Ask the clinics to switch off for one night."
 }

@@ -4,7 +4,8 @@
   "from": "missions/m16-m20.md, M19, G. Three",
   "hears": "near",
   "steps": [
-    { "note": "She puts the receiver down on the desk, still turning." },
+    { "note": "She puts the receiver down on the desk, still turning. She pulls the oldest card off the bottom of the spike." },
+    { "id": "card", "who": "zhen", "text": "This is what I asked for: bring everyone up first. He stamped it done.", "tone": "reading it, very quiet" },
     { "id": "wrote", "who": "zhen", "text": "Yip wrote to me. A light under her street. Come and look, she said.", "tone": "emptied out" },
     { "id": "letter", "who": "zhen", "text": "I gave Shing the letter.", "tone": "ashamed" },
     { "note": "She looks out at the rim." },
@@ -14,7 +15,7 @@
     { "id": "once", "who": "zhen", "text": "Shing said it would light at once, that night. Nothing did.", "tone": "stubborn, afraid" },
     { "id": "dont", "who": "zhen", "text": "I'll be at the switch. Don't come up.", "tone": "a warning, and a plea" },
     { "note": "She goes. Drone nine lands on the desk." },
-    { "id": "in", "who": "fei", "text": "I'm in. Every screen there is. What do I say?", "tone": "breathless, suddenly shy" },
+    { "id": "in", "who": "fei", "text": "I'm in. Shing's dead, and I've got every screen. What do I say?", "tone": "breathless, suddenly shy" },
     { "id": "name", "who": "tao", "text": "Start with your name.", "tone": "kind" }
   ],
   "skip": "Get to the highest roof. Every lamp in the city off by midnight."

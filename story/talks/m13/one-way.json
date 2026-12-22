@@ -10,5 +10,5 @@
     { "id": "eighty", "who": "yun", "text": "What, eighty thousand people?", "tone": "scornful, listening" },
     { "id": "district", "who": "tao", "text": "One district at a time.", "tone": "sure" }
   ],
-  "skip": "Tell Mrs Fong. Then ask each district in person."
+  "skip": "Ask Mrs Fong for the lower streets. Then ask each district in person."
 }
