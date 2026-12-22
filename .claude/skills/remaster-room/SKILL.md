@@ -17,7 +17,7 @@ nothing.
 
 ## Read, in this order
 
-1. [project/archive/v1/REMASTER.md](../../../project/archive/v1/REMASTER.md): this room's starting
+1. [project/archive/v1/REMASTER.md](https://github.com/Raynos/nine-dragon-clean-room/blob/dead-drop/project/archive/v1/REMASTER.md): this room's starting
    note: its look to keep, its weakest areas, its first five
    techniques, its traps, one night in order.
 2. The bible's top screen: the ten laws, how to read it, the index.
