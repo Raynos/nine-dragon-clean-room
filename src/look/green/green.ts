@@ -69,10 +69,10 @@ export class Green {
 
   /** A stem: a thin tube that moves as its leaves do, from still at its foot to `sway` at its end */
   stem(line: readonly V3[], thick: number, tint: RGB, o: { sides?: number; sway?: number; beat?: number; open?: number } = {}): void {
-    const sides = o.sides ?? 4, n = line.length; let was: number[] | null = null;
-    for (let i = 0; i < n; i++) { const a = line[Math.max(0, i - 1)]!, b = line[Math.min(n - 1, i + 1)]!, d = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize(), x = Math.abs(d.y) > .9 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0), s = d.clone().cross(x).normalize(), u = s.clone().cross(d), q = thick * (1 - .45 * i / (n - 1)), c = line[i]!, t = i / (n - 1);
+    const sides = o.sides ?? 4, n = line.length; let was: number[] | null = null, across: THREE.Vector3 | null = null;
+    for (let i = 0; i < n; i++) { const a = line[Math.max(0, i - 1)]!, b = line[Math.min(n - 1, i + 1)]!, d = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize(), x = Math.abs(d.y) > .9 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0), /* (each ring goes on from the last one, or the stem would twist where it bends over) */ s: THREE.Vector3 = (across ? across.clone().addScaledVector(d, -across.dot(d)) : d.clone().cross(x)).normalize(), u = s.clone().cross(d), q = thick * (1 - .45 * i / (n - 1)), c = line[i]!, t = i / (n - 1); across = s;
       const now = Array.from({ length: sides }, (_, j) => { const g = j / sides * 6.2832, e = s.clone().multiplyScalar(Math.cos(g)).addScaledVector(u, Math.sin(g)); return this.point([c[0] + e.x * q, c[1] + e.y * q, c[2] + e.z * q], [e.x, e.y, e.z], PLAIN[0], PLAIN[1], tint, o.open ?? .7, (o.sway ?? 0) * t * t * .35, o.beat ?? 0); });
-      if (was) for (let j = 0; j < sides; j++) { const k = (j + 1) % sides; this.index.push(was[j]!, was[k]!, now[k]!, was[j]!, now[k]!, now[j]!); } was = now; }
+      if (was) for (let j = 0; j < sides; j++) { const k = (j + 1) % sides; this.index.push(was[j]!, now[k]!, was[k]!, was[j]!, now[j]!, now[k]!); } was = now; }
   }
 
   build(): THREE.BufferGeometry {

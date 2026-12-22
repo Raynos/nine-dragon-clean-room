@@ -50,4 +50,8 @@ describe('plants', () => {
     }
   });
   it('is the same again from the same seed', () => { const make = (): ArrayLike<number> => { const g = new Green(); climber(g, { seed: 5, near: 0, wide: 2, drop: 1 }); return g.build().getAttribute('position').array; }; expect(make()).toEqual(make()); });
+  it('has stems whose outer side is outside', () => {
+    const c = new Green(); c.stem([[0, 0, 0], [.1, .5, .05], [.4, .8, 0]], .02, [1, 1, 1], { sides: 6 }); const g = c.build(), p = g.getAttribute('position'), n = g.getAttribute('normal'), ix = g.index!, at = (k: number): number[] => [p.getX(k), p.getY(k), p.getZ(k)]; let bad = 0;
+    for (let t = 0; t < ix.count; t += 3) { const [a, b, d] = [0, 1, 2].map((k) => at(ix.getX(t + k))) as [number[], number[], number[]], u = b.map((v, k) => v - a[k]!), w = d.map((v, k) => v - a[k]!), k = ix.getX(t); if ((u[1]! * w[2]! - u[2]! * w[1]!) * n.getX(k) + (u[2]! * w[0]! - u[0]! * w[2]!) * n.getY(k) + (u[0]! * w[1]! - u[1]! * w[0]!) * n.getZ(k) < 0) bad++; } expect(bad).toBe(0);
+  });
 });
