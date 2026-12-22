@@ -248,13 +248,20 @@ GATES=dict(north=(0,0,-240),south=(1,0,250),west=(-250,0,-14),east=(250,0,-14))
 for sg,k in ((-1,'W'),(1,'E')):                          # the west and east gates: road tunnels behind the 0 m street
     s=at_z(k,-14); d=back(k,s,2); a=B[k].at(s,d-1.2); yw=B[k].yaw(s); dress((a[0],5.5,a[1]),(15.,12.,3.),yw,0,STONE); dress((a[0],4.6,a[1]),(9.,8.4,3.2),yw,3,(.012,.012,.014)); [lamp(a[0]-sg*3,7,a[1]+q,(1.,.7,.4),7,2 if k=='W' else 3) for q in (-5,5)]; VOID.append((min(a[0],sg*250),max(a[0],sg*250),0,9,-19,-9,.7,.4,.2)); keep(f'{k} gate',min(a[0],a[0]-sg*18),max(a[0],a[0]-sg*18),0,12,a[1]-9,a[1]+9); GATES['west' if k=='W' else 'east']=(round(a[0]),0,round(a[1])); reserve(k,s,11.,0.,30.)
 # ==== 8. stairs and lifts up the walls: six strips, 13 m wide, that join every street from the bottom to the top ========
+SHIFT={'Wbowl4':-3.25,'Egorge5':3.25}      # where the hill stops short behind a stair, that stack stands this many metres further along the wall
 RISERS=[('W gorge','W',-186),('W bowl','W',-30),('W arm','W',186),('E gorge','E',-104),('E bowl','E',34),('E arm','E',176)]
 for nm,k,z in RISERS:
-    s=at_z(k,z); reserve(k,s,7.5,-250,250)
+    s0_=s=at_z(k,z); reserve(k,s,7.5,-250,250); nm=nm.replace(' ',''); los=[TOPS[k][j-1] if j else FLOOR for j in range(len(TOPS[k]))]
+    hangs=[bool(j) and float(ground(*B[k].at(s,front(k,s,lo+1)+1.)))<lo-3. for j,lo in enumerate(los)]      # the cliff is sheer here: there is no step in the hill, so this stack stands on the one below
     for j,t in enumerate(TOPS[k]):
-        lo=TOPS[k][j-1] if j else FLOOR
+        lo=los[j]
         if max(abs(v) for v in B[k].at(s,edge(k,s,j)+2))>248: continue
-        n=max(1,round((t-lo)/18)); stack(f'rise.{nm.replace(" ","")}{j}',B[k],s-6.5,s+6.5,[lo+(t-lo)*q/n for q in range(n+1)],lambda q,k=k,lo=lo:front(k,q,lo+1),lambda q,y,k=k,lo=lo:inv(k,q,max(y,lo+.5)),bay=6.5,style=lambda i,j_:'B' if i==0 else 'L',shopw=0)
+        root=root if hangs[j] else f'rise.{nm}{j}'      # stacks that stand on one another are one building
+        n=max(1,round((t-lo)/18)); lv_=[lo+(t-lo)*q/n for q in range(n+1)]
+        s=s0_+SHIFT.get(f'{nm}{j}',0.)
+        if s!=s0_: reserve(k,s,7.5,lo,t+8)
+        up=front(k,s,t+1)-front(k,s,lo+1) if j+1<len(los) and hangs[j+1] else 9.
+        stack(f'rise.{nm}{j}',B[k],s-6.5,s+6.5,[lo+(t-lo)*q/n for q in range(n+1)],lambda q,k=k,lo=lo:front(k,q,lo+1),lambda q,y,k=k,lo=lo:inv(k,q,max(y,lo+.5)),bay=6.5,style=lambda i,j_:'B' if i==0 else 'L',shopw=0,crown=1.3,lining=.6,first_on=(lambda i,m=f'rise.{nm}{j-1}':f'{m}.{i}.top') if hangs[j] else 'rock',grp=root,posts=max(2.8,up-.1) if up<4.9 else None)
 # ==== 9. the cable car ================================================================================================
 sc=at_z('E',-22); cA=B['E'].at(sc,edge('E',sc,4)+9); CABLE=((cA[0],152.,cA[1]),(-26.,5.,163.))
 for q in (-2,2):

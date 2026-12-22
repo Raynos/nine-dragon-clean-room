@@ -39,22 +39,27 @@ def at_z(k,z,near_x=None):
     b=B[k]; m=np.abs(b.P[:,1]-z)+(0 if near_x is None else np.abs(b.P[:,0]-near_x)*.5); return float(b.q[np.argmin(m)])
 # ------------------------------------------------------------------ cliff buildings: streets stacked up a cliff, piers to the foot of it
 STK={}
-def stack(name,b,s0,s1,lv,dout,face,bay=7.,ledge=5.,style=None,dist=None,base=None,top='roof',lit=.32,shopw=1.,skip=(),pw=1.2,col=None,first_on='rock',vary=.5,open=False,grp=None):
+def stack(name,b,s0,s1,lv,dout,face,bay=7.,ledge=5.,style=None,dist=None,base=None,top='roof',lit=.32,shopw=1.,skip=(),pw=1.2,col=None,first_on='rock',vary=.5,open=False,grp=None,crown=.8,posts=None,wallt=.75,lining=0.):
     """b: a Bank. lv: street heights. dout: where the outer piers stand. face(s,y): where the rock (or wall) behind is. style(i,j) picks the bay's front."""
     n=max(1,round((s1-s0)/bay)); g=grp or name; df=dout if callable(dout) else (lambda q:dout); STK[name]=dict(lv=lv,n=n,pt={},b=b); rn=random.Random(name); under={}; tone=[rn.choice(HOME) for _ in range(40)]
+    first_=first_on                                     # what the lowest storey stands on: the hill, or bay by bay the roof of the stack below
     for i in range(n):
+        first_on=first_(i) if callable(first_) else first_
         a=s0+(s1-s0)*i/n; c=s0+(s1-s0)*(i+1)/n; m=(a+c)/2; A=b.at(a,df(a)); C=b.at(c,df(c)); yw=b.yaw(m) if n>1 or True else 0; w=math.hypot(C[0]-A[0],C[1]-A[1])
         tx,tz=(C[0]-A[0])/w,(C[1]-A[1])/w; yw=math.degrees(math.atan2(-tz,tx)); nx,nz=-tz,tx; mx,mz=(A[0]+C[0])/2,(A[1]+C[1])/2; at=lambda u,d:(mx+tx*u+nx*d,mz+tz*u+nz*d)
         house=i//max(1,rn.choice((2,3,3,4))); hc=tone[(i//3)%40]
         for j in range(len(lv)-1):
             y0,y1=lv[j],lv[j+1]; H=y1-y0
             if (i,j) in skip: continue
-            D=max(face(m,y0),face(m,(y0+y1)/2) if first_on!='rock' else 0)-df(m)+.8; st=style(i,j) if style else 'L'; st=dict(F='L',B='H').get(st,st) if open else st; k=len(lv)-1-j; pt=pw+.11*k; dd=dist; op=ledge-.5 if open else 0.; tp=.75+.07*k; hz_=.25
+            D=max(face(m,y0),face(m,(y0+y1)/2) if first_on!='rock' else 0)-df(m)+.8; st=style(i,j) if style else 'L'; st=dict(F='L',B='H').get(st,st) if open else st; k=len(lv)-1-j; pt=pw+.11*k; dd=dist; op=ledge-.5 if open else 0.; tp=wallt+.07*k; hz_=.25
             fl=add('slab',f'{name}.{i}.{j}.floor',(*at(0,(ledge+D)/2)[:1],y0-.4,at(0,(ledge+D)/2)[1]),(w+.05,.8,D-ledge),yw,on=under.get(i,[first_on])+[f'{name}.{i}.{j-1}.wall' if j else first_on],mat=2,col=PAVE,g=g,dist=dd); dd=P[-1]['dist']
             sl=add('slab',f'{name}.{i}.{j}.street',(*at(0,ledge/2)[:1],y0-.4,at(0,ledge/2)[1]),(w+.05,.8,ledge),yw,on=([f'{name}.{i}.{j-1}.pier'] if not open else [f'{name}.{i}.{j}.bracket2'])+[fl] if j else [first_on],mat=2,col=PAVE,g=g,dist=dd,hinge=None if open else True); WALK.append((*[q for q in (at(0,ledge/2)[0],y0,at(0,ledge/2)[1])],w/2,ledge/2,yw,P[-1]['dist'],sl)); dd=P[-1]['dist']
             pr=fl
             if not open: pr=add('column',f'{name}.{i}.{j}.pier',(*at(-w/2,pt*.45+op)[:1],y0+(H-.8)/2,at(-w/2,pt*.45+op)[1]),(pt,H-.8,pt*.9),yw,on=[sl],col=OLD if (i//4)%3 else CONC,g=g,dist=dd)
             if i==n-1 and not open: add('column',f'{name}.{i}.{j}.pier2',(*at(w/2,pt*.45+op)[:1],y0+(H-.8)/2,at(w/2,pt*.45+op)[1]),(pt,H-.8,pt*.9),yw,on=[sl],col=OLD,g=g,dist=dd)
+            if lining: x,z=at(0,D-.75-lining/2); add('wall',f'{name}.{i}.{j}.lining',(x,y0+(H-.8)/2,z),(w-tp+.04,H-.8,lining),yw,on=[f'{name}.{i}.{j-1}.lining' if j else first_on,fl],col=CONC,g=g,dist=dd)      # a thin wall against the rock, nailed to it all over
+            if posts:                                    # columns that carry the front of the next stack, which stands further back than this one's
+                for e_,u_ in (((0,-w/2),(1,w/2)) if i==n-1 else ((0,-w/2),)): x,z=at(u_,(posts+ledge)/2+.02); add('column',f'{name}.{i}.{j}.post{e_ or ""}',(x,y0+(H-.8)/2,z),(max(pt,1.4),H-.8,ledge-posts+.04),yw,on=[sl],col=OLD,g=g,dist=dd)
             STK[name]['pt'][(i,j)]=(at(-w/2,0),(nx,nz),yw,y0,y1)
             f0=ledge+.02; f1=max(f0+3,D-.75)
             for e_,u_ in (((0,-w/2),(1,w/2)) if i==n-1 else ((0,-w/2),)): x,z=at(u_,(f0+f1)/2); add('wall',f'{name}.{i}.{j}.wall{e_ or ""}',(x,y0+(H-.8)/2,z),(f1-f0,H-.8,tp),yw+90,on=[f'{name}.{i}.{j-1}.wall{e_ or ""}' if j else first_on,fl],col=OLD,g=g,dist=dd)
@@ -67,21 +72,21 @@ def stack(name,b,s0,s1,lv,dout,face,bay=7.,ledge=5.,style=None,dist=None,base=No
                     for q_ in range(6): u=e*(-hu+(q_+.5)*2*hu/6); yy=y0+H*(k_+(q_+1)/6)/nf; x,z=at(u,d_); dress((x,yy-.35,z),(2*hu/6+.03,.7,1.35),yw,2,STONE,dist=dd)
                     x,z=at(e*(hu+.45),ledge+1.6); dress((x,y0+H*(k_+1)/nf-.1,z),(1.1,.2,3.),yw,2,STONE,dist=dd); lamp(x,y0+H*(k_+1)/nf+2.4,z,i=1.5,d=dd) if k_%2 else None
                 x,z=at(0,ledge+.15); dress((x,y0+H/2,z),(w-pt,H-3,.08),yw,3,(.13,.12,.11),t=3,p=(1.7,3.7),dist=dd)
-                add('beam',f'{name}.{i}.{j}.arch',(*at(0,.55)[:1],y1-.8-ah/2,at(0,.55)[1]),(w,ah,1.1),yw,on=[pr],col=CONC,arch=(w/2-pt/2,0,ah-.8),g=g,dist=dd)
+                add('beam',f'{name}.{i}.{j}.arch',(*at(0,.55)[:1],y1-.8-ah/2,at(0,.55)[1]),(w,ah,1.1),yw,on=[pr],col=CONC,arch=(w/2-pt/2,0,ah-crown),g=g,dist=dd)
             else:
                 x,z=at(0,(D+f)/2); q.append(add('shell',f'{name}.{i}.{j}.homes',(x,y0+(H-.8-hz_)/2,z),(w-tp-.03,H-.8-hz_,D-f),yw,on=[sl],mat=1,col=hc,em=lit,g=g,dist=dd,seed=seed))
                 if open:
                     if j:
                         for e_,u_ in (((0,-w/2),(1,w/2)) if i==n-1 else ((0,-w/2),)):
                             for q_,(f1_,h0,h1) in enumerate(((.38,-5.2,-3.7),(.68,-3.8,-2.3),(.97,-2.4,-.75))): x1,z1=at(u_,ledge+.3-(ledge*f1_+.3)/2); add('beam',f'{name}.{i}.{j}.bracket{q_}{"e" if e_ else ""}',(x1,y0+(h0+h1)/2,z1),(1.1,h1-h0,ledge*f1_+.3),yw,on=[f'{name}.{i}.{j-1}.wall{e_ or ""}'],col=CONC,g=g,dist=dd)
-                elif (i+j)%5!=4: add('beam',f'{name}.{i}.{j}.arch',(*at(0,.55)[:1],y1-.8-ah/2,at(0,.55)[1]),(w,ah,1.1),yw,on=[pr],col=CONC,arch=(w/2-pt/2,0,ah-.8),g=g,dist=dd)
+                elif (i+j)%5!=4: add('beam',f'{name}.{i}.{j}.arch',(*at(0,.55)[:1],y1-.8-ah/2,at(0,.55)[1]),(w,ah,1.1),yw,on=[pr],col=CONC,arch=(w/2-pt/2,0,ah-crown),g=g,dist=dd)
             under[i]=q
             x,z=at(0,.12); dress((x,y0+.55,z),(w-pt,1.1,.08),yw,3,(.10,.10,.11),t=3,p=(1.7,0),dist=dd)
             if st!='B' and rn.random()<shopw: x,z=at(0,(ledge if st in 'LF' else f)-.12); dress((x,y0+1.8,z),(w-.3,3.6,.3),yw,8,WOOD,p=(w/2,),dist=dd,seed=seed); street_things(at,w,y0,ledge if st in 'LF' else f,H,yw,dd,rn)
             else: lamp(*[(at(0,ledge*.5)[0]),y0+4.,at(0,ledge*.5)[1]],i=1.6,d=dd)
             facade_things(at,w,y0+(hb if st=='F' else 4.4),y1-.8,0 if st=='F' else f,yw,dd,rn)
         if (i,len(lv)-2) in skip: continue
-        y=lv[-1]; D=face(m,y)-df(m)+.8; x,z=at(0,D/2); sl=add('slab',f'{name}.{i}.top',(x,y-.4,z),(w+.05,.8,D),yw,on=under.get(i,[first_on]),mat=2,col=PAVE,g=g,dist=dist,walk=True); x,z=at(0,.12); dress((x,y+.55,z),(w,1.1,.1),yw,3,(.12,.12,.12),t=3,p=(1.7,0)); under[i]=[sl]
+        y=lv[-1]; D=face(m,y)-df(m)+.8; x,z=at(0,D/2); tt=1.2 if posts else .8; sl=add('slab',f'{name}.{i}.top',(x,y-tt/2,z),(w+.05,tt,D),yw,on=under.get(i,[first_on]),mat=2,col=PAVE,g=g,dist=dist,walk=True); x,z=at(0,.12); dress((x,y+.55,z),(w,1.1,.1),yw,3,(.12,.12,.12),t=3,p=(1.7,0)); under[i]=[sl]
     return g
 def street_things(at,w,y,f,H,yw,dd,rn):
     x,z=at(rn.uniform(-w/4,w/4),f-1.1); deep=y<-60; c=(1.,.62,.30); lamp(x,y+3.1,z,c,3.4,dd)

@@ -17,14 +17,14 @@ def opts():                                             # load=2 wind=1.5 raw=1 
     for a in sys.argv[1:]:
         if '=' in a and not a.startswith('-'): k,v=a.split('=',1); os.environ[k.upper()]=v
 opts()
-def SP(i): return (i.replace('.','_',1) if i[:2] in ('u.','d.') else i).split('.')
+def SP(i): return (i.replace('.','_',1) if i[:2] in ('u.','d.') or i[:5]=='rise.' else i).split('.')
 for q in PC:
     i=SP(q['id'])
     if len(i)==4 and i[-1]=='street' and i[0] not in TOW: LV.setdefault(i[0],set()).add((int(i[2]),round(q['c'][1]+.4,2)))
-    if len(i)==3 and i[-1]=='top' and i[0] not in TOW: LV.setdefault(i[0],set()).add((999,round(q['c'][1]+.4,2)))
+    if len(i)==3 and i[-1]=='top' and i[0] not in TOW: LV.setdefault(i[0],set()).add((999,round(q['c'][1]+q['size'][1]/2,2)))
 LV={k:[y for _,y in sorted(v)] for k,v in LV.items()}
 def export(sel,name,wind=1.):
-    out=[]; J=[]; rk=0; notes=[]; have={q['id'] for q in sel}; cl=set()
+    out=[]; J=[]; rk=0; notes=[]; bare=[]; have={q['id'] for q in sel}; cl=set()
     def box(r,k,c,s,yaw,**k2): out.append(dict(r,kind=k,mid=[float(v) for v in c],size=[float(v) for v in s],yaw=yaw,**k2))
     for q in sel:
         L,H,D=q['size']; x,y,z=q['c']; k=q['kind']; bot=y-H/2; g=q['g']; r=dict(id=q['id'],group=g); a=math.radians(q['yaw']); tx,tz=math.cos(a),-math.sin(a); ar=q.get('arch'); rock='rock' in q['on']; i=SP(q['id'])
@@ -82,13 +82,18 @@ def export(sel,name,wind=1.):
                         if float(ground(cx,cz))>=bot-1.6: rk+=1; out.append(dict(id=f"rock:{q['id']}:{rk}",kind='ground',mat='rock',mid=[cx,(bot-262)/2,cz],size=[L/3*.96,bot+262,D/3*.96],yaw=q['yaw']))
         if i[0] in LV and k=='slab' and i[-1] in('floor','top') and i[0]!='land' and not i[0].startswith('wall'):  # the rock face behind this street, solid down to the base
             lv=LV[i[0]]; j=int(i[2]) if i[-1]=='floor' else len(lv)-1; nx,nz=math.sin(a),math.cos(a); f=D/2-.8; ytop=lv[j+1]-.9 if j+1<len(lv) else y+.4; Y=y+.4
+            hill=min(float(np.median([ground(x+nx*(f+v)+u*L*nz,z+nz*(f+v)-u*L*nx) for u in (-.4,0,.4)])) for v in (2,5))+1.5      # no rock where the hill is lower than the storey (the ground is drawn on a 2 m grid, hence the 1.5)
+            ytop=min(ytop,hill)
+            if ytop<y+.4: bare.append(q['id']); continue
             id=f'cliff.{i[0]}.{i[1]}.{j}'; out.append(dict(id=id,kind='ground',mat='rock',mid=[x+nx*(f+5),(ytop-262)/2,z+nz*(f+5)],size=[L*1.0,ytop+262,10],yaw=q['yaw'])); cl.add(id)
     for q in sel:
         i=SP(q['id'])
+        if i[0] in LV and i[-1]=='lining' and f'cliff.{i[0]}.{i[1]}.{i[2]}' in cl: J.append(dict(a=q['id'],b=f'cliff.{i[0]}.{i[1]}.{i[2]}',type='pin',opt=1)); J.append(dict(a=q['id'],b=q['id'][:-6]+'homes',type='none',opt=1))
         if i[0] in LV and i[-1] in('wall','wall1') and len(i)==4 and not i[0].startswith('wall'):
             for b in ((int(i[1]),int(i[1])-1) if i[-1]=='wall' else (int(i[1]),)):
-                if f'cliff.{i[0]}.{b}.{i[2]}' in cl: J.append(dict(a=q['id'],b=f'cliff.{i[0]}.{b}.{i[2]}',type='pin'))
-        if q.get('hinge'): b=q['id'].rsplit('.',1)[0]; J+=[dict(a=q['id'],b=f'{b}.{k}',type='pin') for k in('floor','wall','wall1','homes','shops') if f'{b}.{k}' in have]; m,l=b.rsplit('.',1); J+=[dict(a=q['id'],b=f'{m}.{int(l)-1}.wall',type='pin')] if f'{m}.{int(l)-1}.wall' in have and 0 else []
+                if f'cliff.{i[0]}.{b}.{i[2]}' in cl: J.append(dict(a=q['id'],b=f'cliff.{i[0]}.{b}.{i[2]}',type='pin',opt=1))
+        if q.get('hinge'): b=q['id'].rsplit('.',1)[0]; J+=[dict(a=q['id'],b=f'{b}.{k}',type='pin',opt=1) for k in('floor','wall','wall1','homes','shops') if f'{b}.{k}' in have]; m,l=b.rsplit('.',1); J+=[dict(a=q['id'],b=f'{m}.{int(l)-1}.wall',type='pin')] if f'{m}.{int(l)-1}.wall' in have and 0 else []
+    if bare: print(f'   {len(bare)} storeys have no hill behind them and get no rock: {bare[:8]}')
     IDS={p['id'] for p in out}
     for q in sel:                                                               # gallery brackets are cast to the wall behind them, gallery floors to their own bay's wall, room floors to no wall: a movement joint where they only graze
         w=q['id'].split('.')
@@ -155,7 +160,8 @@ def touching(d,c):
     for j in d['joints']:
         if 'wild' not in j: out.append(j); continue
         m=[b for b in near.get(j['a'],[]) if b.startswith(j['b'][:-1]) and b!=j['a'] and frozenset((j['a'],b)) not in plain]; out+=[dict(a=j['a'],b=b,type=j['type']) for b in m]
-        if not m and j['type']!='none': c.err.append(f"{j['a']} should be cast to {j['b']} and touches none of them"); print('   NOT TOUCHING:',c.err[-1])
+        if not m and j['type']!='none' and 'opt' not in j: c.err.append(f"{j['a']} should be cast to {j['b']} and touches none of them"); print('   NOT TOUCHING:',c.err[-1])
+    out=[j for j in out if 'opt' not in j or (j['a'] in c.index and j['b'] in c.index and tuple(sorted((c.index[j['a']],c.index[j['b']]))) in t)]; [j.pop('opt',0) for j in out]      # a hinge is asked for with every neighbour a street might have; only those it touches count
     d['joints']=out; n=len(out)
     d['joints']=[j for j in d['joints'] if not(j['type']=='none' and j['a'] in c.index and j['b'] in c.index and tuple(sorted((c.index[j['a']],c.index[j['b']]))) not in t)]; n-=len(d['joints']); said={(j['a'],j['b']) for j in d['joints']}|{(j['b'],j['a']) for j in d['joints']}; k=0
     for x,y in t:

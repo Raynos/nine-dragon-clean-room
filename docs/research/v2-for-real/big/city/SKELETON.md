@@ -351,7 +351,7 @@ block is stiff and hides bending. A part is only finished when both say 0.
 | Dam                             |    294 |      0 |  **4** | not run |
 | Street at 0 and south ridge     |    494 |      0 |      0 | not run |
 | Cable car stations              |     32 |      0 |      0 | not run |
-| Six stairs up the walls         |  3,093 |**1,362**|**1,999**| not run |
+| Six stairs up the walls         |  3,615 |      0 |      0 | not run |
 
 The railway with the main tower alone was run at twice the load: 950 of 4,179
 fall, all but 4 in the main tower.
@@ -438,7 +438,30 @@ each pier now has strand anchors: 8 of 1,650 kN each, 12 m into the rock. The
 tester lets that patch, 8.2 by 2.6 m, pull 21,000 kN before it breaks. **It does not
 check the anchors or the rock behind them.** That is a hand sum only.
 
+### The six stairs up the walls
+
+They lost 1,362 of 3,093 blocks, for four reasons:
+
+- In four of the six the cliff is sheer, and the second and third stacks were drawn
+  as standing on rock 45 to 127 m above any. They stand on the stack below, as one
+  building, and the lowest stack has posts under the front of the next.
+- The hill stops short behind two top stacks. Those two have moved.
+- The front arches were 0.8 m thick at the crown. They are 1.3 m.
+- The weight hung from the cliff on the ends of thin walls, and the bolts gave way
+  one storey after another. Each storey now has a lining wall, 0.6 m thick, nailed
+  to the rock all over. The most it carries is 104 kPa. By hand, 32 mm nails on a
+  1.25 m grid, 4 m into the rock, carry 134. The tester does not check the nails.
+
+One corner, the top of the east gorge stair, still has no hill behind it. It gets
+no rock in the test, and passes.
+
 ### Changes the halves must know
+
+- **Two stair stacks have moved along the wall**, and the space kept for them:
+  the west bowl stair from 75 to 150 by 3.25 m to the north, and the east gorge
+  stair from 145 to 205 by 3.25 m to the north.
+- **Rooms behind the stairs are 0.6 m less deep**, and in the lowest stack of the
+  gorge and arm stairs the street narrows to about 3.5 m between posts.
 
 - **Gateways at the foot of the Gauge**, bays 1 and 13: keep 2.6 m clear in front of
   the wall there, 7.6 m wide and 15 m high. The way through is as before.
@@ -475,6 +498,12 @@ check the anchors or the rock behind them.** That is a hand sum only.
 **The under and upper city have their own copies of `teststand.py`,** with the
 same faults. Results there may be too kind until these fixes are copied.
 
+- **Rock that is not there.** The bridge puts a rock face behind every storey of a
+  cliff block and never looked if the hill reaches that high. It does now. Of the
+  stairs' 276 faces 7 had no hill. **In the under city 70 of 84 have none** when they
+  are measured the same way, and in the upper city none of 66. The halves have their
+  own copy of this code and should check.
+- The stairs' names have a dot too many, so they were tested without any rock face.
 - **Small blocks find more.** The floors in the Gauge and the west tower passed in
   big blocks and 100 of them fell in small ones. They lay on a beam 1.35 m wide that
   twists; with a seat 0.35 m wide they hold. I thought this was a fault in the
