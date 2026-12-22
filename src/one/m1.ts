@@ -7,7 +7,8 @@ import type { Beat } from './run';
 export const M1 = [
   /** the film over the valley, 12 s */
   { id: 'c1', place: 'car' },
-  { id: 'bucket', place: 'car', after: bucket.skip },
+  /** (the market is made from here on, after the men of the roof: in a fight every body and every shop front would be a jolt) */
+  { id: 'bucket', place: 'car', after: bucket.skip, loads: 'market' },
   /** from the seat through the hatch: done when he stands on the roof */
   { id: 'hatch', place: 'car', step: 'roof', goal: true },
   { id: 'three', place: 'car' },
@@ -17,8 +18,7 @@ export const M1 = [
   { id: 'gap', place: 'car', step: 'car', goal: true },
   /** six seconds to hook back. Lost, or left in the middle: again from the gap would be mean, so from here */
   { id: 'over', place: 'car' },
-  /** (the market takes seconds to open, and the talk may be skipped: so from here) */
-  { id: 'ten', place: 'car', loads: 'market' },
+  { id: 'ten', place: 'car' },
   { id: 'ho', place: 'car' },
   /** the film: Zhen lands, 14 s. If he comes back in here it begins with Ho */
   { id: 'c2', place: 'car', back: 'ho' },

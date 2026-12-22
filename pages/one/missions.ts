@@ -7,6 +7,8 @@ const nth = (id: string): number => Number(id.slice(1));
 export const HERE: readonly string[] = Object.keys(files).sort((a, b) => nth(a) - nth(b));
 /** the missions the end of the one before leads into: those that have been played on this page from start to end. The others are there with ?m=N */
 export const SEEN: readonly string[] = ['m1'];
+/** those whose look is finished too. Over every other one stands "Rough version. Not finished." */
+export const FINISHED: readonly string[] = ['m1'];
 /** the one after it; null: there is none yet */
 export const after = (id: string): string | null => HERE.find((x) => nth(x) === nth(id) + 1 && SEEN.includes(x)) ?? null;
 export async function missionOf(id: string): Promise<Mission> {

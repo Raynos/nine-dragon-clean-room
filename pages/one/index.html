@@ -11,9 +11,15 @@
 <canvas id="gl"></canvas>
 <div id="hp" role="img" aria-label="Your health"><i></i></div>
 <div id="black" class="on"></div>
-<!-- (the first picture of mission 1, there at once: the page fades from it into the same picture, moving) -->
-<div id="first"><h1>One Hand</h1></div>
-<script>if (/[?&]m=(?!1(&|$))/.test(location.search)) document.getElementById('first').remove();</script>
+<!-- (the first picture of the mission and its name, there at once: the page fades from it into the same picture, moving. The pictures are in page.css) -->
+<div id="first" data-m="1"><h1>One Hand</h1></div>
+<script>
+  (() => {
+    const m = /[?&]m=0*(\d+)/.exec(location.search)?.[1] ?? '1', name = { 1: 'One Hand', 2: 'The Rent', 3: 'The Door', 4: 'The Show', 5: 'Nine O\u2019Clock', 6: 'One More Cut' }[m], first = document.getElementById('first');
+    if (!name) { first.remove(); return; }
+    first.dataset.m = m; first.firstElementChild.textContent = name; document.title = `Nine Dragon: ${name}`;
+  })();
+</script>
 <p id="wait" role="status">Loading</p>
 <div id="end"><button type="button" id="again">Play again</button> <button type="button" id="next" hidden>Next mission</button></div>
 <p id="credits">Voices: built with Fish Audio, machine-made.</p>

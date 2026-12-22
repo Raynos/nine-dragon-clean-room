@@ -51,7 +51,7 @@ export interface OneLight { dusk(k: number): void; blackout(): void; back(): voi
 export interface Extra { tick?(dt: number): void; draw?(dt: number): void; stop(): void; /** from him to the nearest of these who may say something in passing (m) */ nearest?(): number | null }
 /** what a mission keeps in his save, and says, by its own names. A place with a game of its own gets it as `told.story` */
 export interface Story {
-  /** he has heard that line of this mission's scene to its end: said('station', 'soup') */ said(scene: string, line: string): boolean;
+  /** he has heard that line of this mission's scene to its end: said('station', 'soup'). Without a line: the whole scene */ said(scene: string, line?: string): boolean;
   /** a choice that no talk makes: one of the `marks` of story/quests/mN.json. The first counts; false: there is one already, or no such mark */ mark(name: string, option: string): boolean;
   /** what he chose in this mission, in a talk or by a mark; null: nothing yet, as after ?at= */ chose(name: string): string | null;
   /** the counter he is given: what it says on that line, and a click on it */ count(line: string): number | null; click(line: string, by?: number): number;
@@ -59,6 +59,7 @@ export interface Story {
 }
 /** the one game of a place. There is no other */
 export interface Game extends Place, Story {
+  /** One line of a voice at once, with its caption, whoever has the screen: says('m6/kang.late'). It stays as long as the voice takes; what it gives back ends it early, in a beat's `stop` */ says(id: string): () => void;
   /** the caption that is up, by the name of its voice ('m2/station.forty'); null: none */ readonly saying?: string | null;
   /** ground that a beat moves: called once a tick before the world's step, and whether he is on it now. Whoever sets them clears them */ moves: (() => void) | null; aboard: (() => boolean) | null;
   /** where feet find their way; null on a roof that rides. Ground has changed: ways.look(box) */ readonly ways: Ways | null;
@@ -86,12 +87,12 @@ export interface Cue extends Start<Game> { /** the same as `place` */ game: Game
 export type Beat = (c: Cue) => Playing | Promise<Playing>;
 
 /** whom a place's game tells what happens: the page */
-export interface Told { readonly story: Story; readonly line: string | null; /** as Game.saying */ readonly saying?: string | null; talk(id: string): Playing; cue(name: string): void; sound(id: string, at?: Vec): void; level: number; phone: boolean; audio: AudioEngine }
+export interface Told { readonly story: Story; /** as Game.says */ says?(id: string): () => void; readonly line: string | null; /** as Game.saying */ readonly saying?: string | null; talk(id: string): Playing; cue(name: string): void; sound(id: string, at?: Vec): void; level: number; phone: boolean; audio: AudioEngine }
 /** what a place that brings its own game gets: the one screen (a scene may be the light's of this page: `screen.scene(id, parts, phone, drift)`, or one of its own), the one input, and whom to tell */
 export interface Host { screen: { readonly renderer: THREE.WebGPURenderer; readonly camera: THREE.PerspectiveCamera; /** the scanned surfaces, the dirt and the rooms behind the panes: loaded already */ readonly wear: Wear; scene(id: string, parts: PlaceParts, phone: boolean, drift: Drift): Promise<{ readonly scene: THREE.Scene; readonly light: OneLight }> }; input: Input; told: Told; drift: Drift }
 /** what the page itself uses of a place's game. `tick`: one step of the rules, `still` while he may do nothing; `draw`: one picture, `between` of the way from the last tick to the next */
 /** what the page puts into a place's own game if it has none: his choices and the counter, no moving ground, nowhere for feet to find a way */
-type Given = keyof Story | 'moves' | 'aboard' | 'ways';
+type Given = keyof Story | 'says' | 'moves' | 'aboard' | 'ways';
 export interface PlayedGame extends Omit<Game, Given>, Partial<Pick<Game, Given>> { readonly kit: Kit; /** he lies there and does not get up by himself */ readonly lost: boolean; /** the last picture was a film's, and not his own lens's. Left out: it was if the beat has a lens */ readonly filmed?: boolean; tick(p: Playing | null, still: boolean): void; draw(dt: number, between: number, p: Playing | null): void; /** as if nobody had fought here yet */ clean(): void }
 /** One mission. Its file is src/one/mN-play.ts or src/one/mN/index.ts and exports it as `mission`; the page finds it there, `?m=N` */
 export interface Mission {

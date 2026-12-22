@@ -23,6 +23,8 @@ export function readies(game: Game): Promise<void> {
       const { mesh } = p; if (mesh.parent) continue;
       // (the light's cold edge round a body changes its shaders: before it is drawn for the first time)
       game.light.edge?.on(mesh); const culled: THREE.Object3D[] = []; mesh.traverse((o) => { if (o.frustumCulled) { culled.push(o); o.frustumCulled = false; } });
+      // (its shaders between the pictures, a few milliseconds at a time: all in one they are a jolt of a second)
+      await (game as { view?: { makes?(o: THREE.Object3D): Promise<void> } }).view?.makes?.(mesh); if (mesh.parent) continue;
       mesh.visible = true; mesh.scale.setScalar(0.001); mesh.position.copy(eye.getWorldDirection(at).multiplyScalar(4).add(eye.position)); game.scene.add(mesh);
       await picture(); await picture(); await picture();
       for (const o of culled) o.frustumCulled = true; mesh.scale.setScalar(1); game.scene.remove(mesh);

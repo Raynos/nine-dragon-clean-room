@@ -46,7 +46,7 @@ export class OneGame implements PlayedGame {
   readonly kit: Kit; readonly back: Back; readonly sounds: HisSounds; readonly ways: Ways | null; readonly him: Hero; zhen?: Hero; armed = true; readonly extras = new Set<Extra>(); moves: (() => void) | null = null; aboard: (() => boolean) | null = null;
   /** where he is drawn */ readonly feet: Vec;
   private readonly was: Vec; private readonly framing: Framing; private readonly fall: FallCam; private readonly sight: Sight; private readonly way: WayBack; private readonly body: HeroBody; private readonly walk: FightControls;
-  private readonly foes = new Map<Foe, FoeBody>(); private readonly worn = new WeakMap<Foe, Parameters<Game['wears']>[1]>(); private readonly shown = new Set<Parameters<Game['wears']>[1]>();
+  private readonly foes = new Map<Foe, FoeBody>(); /** bodies of men who are gone, for the next of their kind. New ones at every try filled the page until it stood still: whatever lights a body keeps it */ private readonly spare: FoeBody[] = []; private readonly worn = new WeakMap<Foe, Parameters<Game['wears']>[1]>(); private readonly shown = new Set<Parameters<Game['wears']>[1]>();
   private readonly blur = new SteelBlur(); private readonly contact: Contact; private readonly looked = { x: 0, y: 0 }; private hooks = new CarHooks();
 
   private constructor(readonly id: string, readonly screen: Screen, readonly view: Scenery, readonly parts: PlaceParts, phys: Physics, readonly drift: Drift, readonly input: Input, readonly told: Told, start: Mark) {
@@ -63,7 +63,7 @@ export class OneGame implements PlayedGame {
     if (this.deck) all = new DeckFight(this.fight, this.deck);
     this.hooks.give(this.hero); // (the fight has its own to give, and sets them first)
     const { fight } = this; this.hero.vital = { get hp() { return fight.fighter.hp; }, set hp(v: number) { fight.fighter.hp = v; }, get max() { return fight.fighter.maxHp; } } as Carrier['vital']; fight.fighter.drawn = 'melee';
-    this.kit = new Kit(fight); this.framing = new Framing(this.cam, fight); this.fall = new FallCam(this.hero, this.cam); this.sight = new Sight(hookPicture()); this.back = new Back(this.hero, () => start); this.back.aboard = () => this.way.find(); feel(fight, this.cam);
+    this.kit = new Kit(fight); this.framing = new Framing(this.cam, fight); this.fall = new FallCam(this.hero, this.cam); this.sight = new Sight(hookPicture()); this.back = new Back(this.hero, () => start); this.back.aboard = () => this.way.find(); this.back.fight = this.fight; feel(fight, this.cam);
     this.body = new HeroBody(fight); this.him = this.body.body; this.contact = new Contact(fight); this.scene.add(this.him.group, this.sight.group, this.blur.mesh, this.contact.group); this.light.edge?.on(this.him.group);
     this.sounds = new HisSounds(this.hero, told.audio); fightCues(fight, told.audio); this.walk = walks(input);
     this.was = { ...spawn }; this.feet = { ...spawn }; this.cam.yaw = start.facing + Math.PI;
@@ -94,7 +94,8 @@ export class OneGame implements PlayedGame {
   get lost(): boolean { return this.fight.fighter.down && !this.hero.dead; }
   talk(id: string): Playing { return this.told.talk(id); }
   cue(name: string): void { this.told.cue(name); }
-  said(scene: string, line: string): boolean { return this.told.story.said(scene, line); }
+  said(scene: string, line?: string): boolean { return this.told.story.said(scene, line); }
+  says(id: string): () => void { return this.told.says?.(id) ?? (() => undefined); }
   mark(name: string, option: string): boolean { return this.told.story.mark(name, option); }
   chose(name: string): string | null { return this.told.story.chose(name); }
   count(line: string): number | null { return this.told.story.count(line); }
@@ -107,7 +108,7 @@ export class OneGame implements PlayedGame {
   /** So far under the roof he is gone (m): nobody watches him fall for eight seconds. And a fight on the roof does not find him on the platform behind
    *  the car or in its cabin: after seven seconds there he stands on the roof again, as far from the men as it goes */
   private falls(): void {
-    const { deck, hero, fight } = this; if (hero.dead) return; if (!deck) { if (offTheEdge(hero, this.lowest)) hero.die(hero.drop); return; } const y = deck.point(0, 0).y;
+    const { deck, hero, fight } = this; if (hero.dead) return; if (!deck) { if (offTheEdge(hero, this.lowest, this.parts.gone)) hero.die(hero.drop); return; } const y = deck.point(0, 0).y;
     if (!hero.grounded) { if (!hero.hook && hero.pos.y < y - UNDER) hero.die(hero.drop); return; }
     this.low = fight.fighting && hero.pos.y < y - 1 ? this.low + M.tick : 0; if (this.low < 7) return; this.low = 0;
     const men = fight.foes.filter((f) => f.alive), far = (z: number): number => { const p = deck.point(0, z); return Math.min(...men.map((f) => Math.hypot(f.pos.x - p.x, f.pos.z - p.z))); };
@@ -118,7 +119,7 @@ export class OneGame implements PlayedGame {
   /** one tick; `p`: what is played now */
   tick(p: Playing | null, still: boolean): void {
     const { fight, input, hero, was } = this, hands = still ? 'none' : p?.hands ?? 'all'; Object.assign(was, hero.pos);
-    input.rangedMode = false; fight.thumb = input.device === 'touch'; fight.shield = hands !== 'all';
+    input.rangedMode = false; fight.thumb = input.device === 'touch'; fight.shield = hands !== 'all' || hero.dead; // (a blow on a man who has fallen to his death would count as his defeat)
     fight.tick(hands === 'none' ? NONE : hands === 'walk' ? this.walk : input, this.cam); fight.fighter.drawn = 'melee';
     if (mayFall(still ? null : p, this.filmed)) this.falls();
     this.back.tick(M.tick / hero.pace);
@@ -135,7 +136,7 @@ export class OneGame implements PlayedGame {
     // (over an open roof it would look down on them from high up, and there the city behind them is what they stand out against)
     if (this.deck && fight.fighting && !duel) cam.shot.tilt = Math.max(cam.shot.tilt, Math.min(0, -0.2 - cam.pitch));
     // (a beat's own wish for the lens counts for this one picture: whoever sets the shot goes on from his own)
-    const wish = p?.shot, set = wish && { ...cam.shot }; if (wish) { cam.shot.boom *= wish.boom ?? 1; cam.shot.tilt += wish.tilt ?? 0; cam.shot.rise += wish.rise ?? 0; }
+    const wish = p?.shot, set = wish && { ...cam.shot }; if (wish) { cam.shot.boom *= wish.boom ?? 1; cam.shot.tilt += wish.tilt ?? 0; cam.shot.rise += wish.rise ?? 0; if (wish.most) for (const [a, v] of Object.entries(wish.most) as ['boom' | 'tilt' | 'rise', number][]) cam.shot[a] = Math.min(cam.shot[a], v); }
     cam.update(dt, duel ? framing.hangs(feet, dt) : feet, c.aspect, fight.fighting || this.deck ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) }, fall.steers(this.input.move)); fall.over(); if (set) Object.assign(cam.shot, set);
     p?.draw?.(dt, k);
     const given = p?.lens?.(dt) ?? null; this.filmed = this.light.film = given !== null; const lens: Lens = given ?? { eye: cam.eye, look: cam.look, roll: cam.roll, fov: cam.fov, near: cam.near, hero: cam.heroShown };
@@ -149,13 +150,13 @@ export class OneGame implements PlayedGame {
     this.sounds.update(dt, { eye: c.position, look: lens.look }); this.parts.draw?.(dt, k, this); this.view.draw(dt);
   }
   private bodies(world: number): void {
-    const { fight, foes, feet, scene, shown } = this, now = new Set(fight.foes);
+    const { fight, foes, spare, feet, scene, shown } = this, now = new Set(fight.foes);
     for (const f of fight.foes) {
       const own = this.worn.get(f), dt = fight.holds(f) ? 0 : world;
       if (own) { if (!shown.has(own)) { shown.add(own); scene.add(own.group); this.light.edge?.on(own.group); } own.draw(dt, feet); continue; }
-      let b = foes.get(f); if (!b) { foes.set(f, (b = new FoeBody(f))); scene.add(b.body.group); this.light.edge?.on(b.body.group); } b.draw(dt, feet, fight.fighter.act?.move.id ?? '');
+      let b = foes.get(f); if (!b) { const i = spare.findIndex((x) => x.foe.kind.id === f.kind.id); if (i >= 0) b = spare.splice(i, 1)[0].takes(f); else { b = new FoeBody(f); this.light.edge?.on(b.body.group); } foes.set(f, b); scene.add(b.body.group); } b.draw(dt, feet, fight.fighter.act?.move.id ?? '');
     }
-    for (const [f, b] of foes) if (!now.has(f)) { scene.remove(b.body.group); foes.delete(f); }
+    for (const [f, b] of foes) if (!now.has(f)) { scene.remove(b.body.group); foes.delete(f); spare.push(b); }
     for (const own of shown) if (![...now].some((f) => this.worn.get(f) === own)) { scene.remove(own.group); shown.delete(own); }
   }
   stop(): void { for (const e of this.extras) e.stop(); this.extras.clear(); this.view.stop(); }

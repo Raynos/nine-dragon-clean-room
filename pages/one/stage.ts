@@ -14,10 +14,11 @@ import { dirtPictures, scanMaterial } from '../../src/look/scans/material';
 import { SCANS, Scans } from '../../src/look/scans/scans';
 import type { OneLight, PlaceParts } from './types';
 
-export interface Scenery { anew(): void; scene: THREE.Scene; light: OneLight; readonly ready: boolean; draw(dt: number): void; stop(): void }
+export interface Scenery { /** the shaders of something that is not in the picture yet, made between the pictures and not in one: it stands there at once when it is wanted. Give it its cold edge first */ makes(o: THREE.Object3D): Promise<void>; anew(): void; scene: THREE.Scene; light: OneLight; readonly ready: boolean; draw(dt: number): void; stop(): void }
 
 export interface Wear { readonly scans: Scans; readonly dirt: Awaited<ReturnType<typeof dirtPictures>>; readonly rooms: Awaited<ReturnType<typeof roomPictures>> }
 export class Screen {
+  /** one after the other */ making: Promise<void> = Promise.resolve();
   readonly camera = new THREE.PerspectiveCamera(52, 1, 0.1, 900); pictures = 0;
   private constructor(readonly renderer: THREE.WebGPURenderer, private readonly ask: URLSearchParams, readonly shaders: Ready, /** the scanned surfaces, the dirt and the rooms behind the panes, loaded once for every place */ readonly wear: Wear) {
     addEventListener('resize', this.size); this.size();
@@ -36,21 +37,23 @@ export class Screen {
     const { renderer, camera, wear: { scans, dirt, rooms } } = this, scene = new THREE.Scene(), look = p.look ?? { shapes: {} }, all = [...Object.values(look.shapes), ...(look.movers ?? []).map((m) => m.shape)];
     const light = await oneLight(renderer, scene, camera, { place: 'market', ...p.lights, solids: p.solids, lamps: p.lamps, wet: p.wet, bulb: p.bulb, phone }), { now, mirror } = light;
     const skin = scanMaterial(scans, dirt, now), pieces = new SharedMeshes(skin, { shadow: true, vertices: 400_000, indices: 900_000 }), m = new THREE.Matrix4(); scene.add(pieces.group);
-    for (const [name, s] of Object.entries(look.shapes)) if (s.triangles) pieces.add(name, s.build(), new THREE.Matrix4());
+    // (the market is made while he fights ten men on the roof: a few milliseconds of it, then a picture, then on)
+    let since = performance.now(); const breath = async (): Promise<void> => { if (performance.now() - since < 5) return; await new Promise((r) => setTimeout(r)); since = performance.now(); };
+    for (const [name, s] of Object.entries(look.shapes)) if (s.triangles) { pieces.add(name, s.build(), new THREE.Matrix4()); await breath(); }
     const movers = (look.movers ?? []).map((v, i) => { const name = `mover ${i}`; v.at(0, m); pieces.add(name, v.shape.build(), m); return { v, name }; });
     const mesh = (g: THREE.BufferGeometry, by: THREE.Material): void => { const x = new THREE.Mesh(g, by); x.castShadow = x.receiveShadow = true; x.frustumCulled = false; scene.add(x); };
     const flat = (g: THREE.BufferGeometry, by: THREE.Material): void => { const q = new SharedMeshes(by, { vertices: 4096, indices: 8192, pieces: 4 }); q.add('all', g, new THREE.Matrix4()); scene.add(q.group); };
     const blown: Leaves[] = [], grown = (g: { build(): THREE.BufferGeometry }, by: Leaves): void => { mesh(g.build(), by.material); blown.push(by); }, sun = toSun(light.air.hours.hour);
-    if (look.green?.triangles) grown(look.green, leafMaterial(await leafSheet(), { toSun: sun, calm: 0 }));
-    if (look.cloth?.triangles) grown(look.cloth, clothMaterial(await clothSheet(), { toSun: sun }));
-    if (look.awnings?.triangles) grown(look.awnings, awningMaterial(await awningSheets(), { toSun: sun, plain: false }));
-    if (look.goods?.triangles) mesh(look.goods.build(), goodsMaterial(await goodsSheets(), { plain: false }));
-    if (look.rock?.triangles) mesh(look.rock.build(), rockMaterial(await rockSheets()));
+    await breath(); if (look.green?.triangles) grown(look.green, leafMaterial(await leafSheet(), { toSun: sun, calm: 0 }));
+    await breath(); if (look.cloth?.triangles) grown(look.cloth, clothMaterial(await clothSheet(), { toSun: sun }));
+    await breath(); if (look.awnings?.triangles) grown(look.awnings, awningMaterial(await awningSheets(), { toSun: sun, plain: false }));
+    await breath(); if (look.goods?.triangles) mesh(look.goods.build(), goodsMaterial(await goodsSheets(), { plain: false }));
+    await breath(); if (look.rock?.triangles) mesh(look.rock.build(), rockMaterial(await rockSheets()));
     const panes = all.flatMap((s) => s.panes), boards = all.flatMap((s) => s.boards), bills = all.flatMap((s) => s.bills);
-    if (panes.length) flat(paneMesh(panes), paneMaterial(rooms, dirt.noise, now));
+    await breath(); if (panes.length) flat(paneMesh(panes), paneMaterial(rooms, dirt.noise, now));
     if (boards.length) { const atlas = await boardAtlas(boards); flat(boardMesh(boards, atlas), boardMaterial(atlas, dirt.noise, now)); }
     if (bills.length) flat(billMesh(bills), await billMaterial(dirt.noise, now));
-    if (look.wet?.triangles) { const x = new THREE.Mesh(look.wet.build(), scanMaterial(scans, dirt, now, mirror ? { mirror } : {})); x.receiveShadow = true; light.wet(x.material as THREE.Material); x.frustumCulled = false; scene.add(x); }
+    await breath(); if (look.wet?.triangles) { const x = new THREE.Mesh(look.wet.build(), scanMaterial(scans, dirt, now, mirror ? { mirror } : {})); x.receiveShadow = true; light.wet(x.material as THREE.Material); x.frustumCulled = false; scene.add(x); }
     for (const t of p.things ?? []) scene.add(t);
     let seconds = 0;
     return {
@@ -59,6 +62,19 @@ export class Screen {
         seconds += dt; for (const b of blown) b.wind(light.air.storm); for (const { v, name } of movers) { v.at(seconds, m); pieces.move(name, m); }
         light.frame(dt, drift.gone); light.render(); screen.pictures++;
       },
+      // three.js makes them a slice at a time if it is asked beforehand, and all in one picture if not (Zhen's first in C2: 1.4 s). It works for the
+      // target that is set when it is called, and between two slices it sets that one again: the page's pictures would then go into the pass and not on
+      // to the screen, and all is black. So after every slice the page's own target is put back
+      makes(o) { return (screen.making = screen.making.then(async () => {
+        const r = screen.renderer as unknown as THREE.WebGPURenderer & { _finishPreCompile?(): void }, slice = r._finishPreCompile, pass = light.dark.scenePass as unknown as { renderTarget: THREE.RenderTarget; getMRT(): unknown }; if (!slice || !light.ready) return;
+        const target = r.getRenderTarget(), mrt = r.getMRT(), was = new Map<THREE.Object3D, [boolean, boolean]>(), back = (): void => { r.setRenderTarget(target); r.setMRT(mrt as never); };
+        o.traverse((x) => { was.set(x, [x.visible, x.frustumCulled]); x.visible = true; x.frustumCulled = false; const g = (x as THREE.Mesh).geometry; if (g && !g.boundingSphere) g.computeBoundingSphere(); });
+        r._finishPreCompile = function () { slice.call(this); back(); };
+        try {
+          let made: Promise<unknown>; try { r.setRenderTarget(pass.renderTarget); r.setMRT(pass.getMRT() as never); made = r.compileAsync(o, camera, scene); } finally { back(); for (const [x, [seen, culled]] of was) { x.visible = seen; x.frustumCulled = culled; } }
+          await made;
+        } finally { r._finishPreCompile = slice; back(); }
+      }).catch((e: unknown) => { console.warn('not made beforehand:', e); })); },
       /** drawn whole again: what is only drawn when it is asked for was drawn while shaders were still missing */ anew() { light.air.hours.sun.shadow.needsUpdate = true; light.dark.anew(); },
       // (what is shared between places stays: only this scene's own shapes go)
       stop() { light.dispose(); scene.traverse((o) => { const g = (o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined; g?.dispose(); }); scene.clear(); },

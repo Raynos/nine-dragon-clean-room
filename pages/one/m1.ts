@@ -17,8 +17,12 @@ const films = import.meta.glob('../../src/film/one.ts')['../../src/film/one.ts']
 const plays = (id: 'c1' | 'c2' | 'c3', secs: number): Beat => film(id, async (c) => { const f = (await films?.())?.[id]; if (!f) throw new Error('it is not made yet'); return f(c); }, secs);
 // (the first of them is what the page opens with: its files come beside everything else, and not after the car)
 void films?.().catch(() => undefined);
+/** the people of the films, drawn once before anybody sees them */
+const ready = async (game: Game): Promise<void> => { await (await import('../../src/film/ready')).readies(game); };
 /** her body, one for the film before the duel, the duel and the film after it */
-const zhenOf = async (game: Game): Promise<void> => { const zhen = game.zhen ? null : (await (await films?.())?.people())?.get('zhen'); if (zhen) { game.light.edge?.on(zhen.body.group); game.zhen ??= zhen.body; } };
+const zhenOf = async (game: Game): Promise<void> => {
+  if (game.zhen) return; const cast = await (await films?.())?.people(), zhen = cast?.get('zhen'); if (!zhen || game.zhen) return; game.light.edge?.on(zhen.body.group); game.zhen = zhen.body;
+};
 const withHer = (beat: Beat): Beat => async (c) => { await zhenOf(c.game); return beat(c); };
 /** the talk before the duel: she stands there as she will in the duel, he on his mark, and the lens sees both, him near on the right and her on the left */
 const face: Beat = async (c) => {
@@ -38,8 +42,11 @@ const BEATS: Record<M1Beat, Beat> = {
 /** m/s that the gorge goes by; and the last stretch, the city's own, from the film before the duel to the market (m). It comes in under the first cut of that film; whoever begins later has come so much of the way already */
 const PACE = 2.5, REAL = 380, COMES: Partial<Record<string, number>> = { c2: 0, 'both-hands': 35, fight: 70, c3: 280 };
 
+/** Makes the men of the roof and the people of the films, once the first film is over; `made`: when they are done. Then the market, and never two at once */
+let crowd: (() => Promise<void>) | null = null, made: Promise<void> = Promise.resolve();
+
 export const mission: Mission = {
-  id: 'm1', beats: M1, starts: BEATS, places: { car: { build: car, mark: 'seat' }, market: { build: market, mark: 'lies' } },
+  id: 'm1', beats: M1, starts: BEATS, places: { car: { build: car, mark: 'seat' }, market: { build: async (drift) => { await made; return market(drift); }, mark: 'lies' } },
   scenes: { three: 'roof', five: 'roof', gap: 'gap', over: 'gap', ten: 'gap', ho: 'ho', fight: 'fight', c2: null, c3: null }, streets: { hatch: 'street-before' }, after: 'street-after', ends: 'pillar',
   parts: { hatch: 'car', three: 'roof', five: 'plank', gap: 'gap', over: 'gap', wreck: 'wreck' },
   dusk: { c1: 0, bucket: 0, hatch: 0.03, three: 0.08, five: 0.22, gap: 0.34, over: 0.44, ten: 0.62, ho: 0.82, c2: 0.86, 'both-hands': 0.88, fight: 0.9, c3: 1 },
@@ -47,9 +54,12 @@ export const mission: Mission = {
     // (bodies take their time to make, the guards' and the film's people's: that is done while the first talk is on, not before the first picture and not in a fight)
     // (but whoever rides in the cabin is there from its first picture on)
     if (game.id === 'car') await cabinOf(game);
-    if (game.id === 'car') setTimeout(() => { void Promise.resolve((roof as { readies?(game: Game): Promise<void> }).readies?.(game)).catch(() => undefined).then(() => zhenOf(game)); }, 1500); else { game.hat?.(false); if (HERE) await Promise.all([marketOf(game), readies(game)]); }
+    if (game.id !== 'car') { game.hat?.(false); if (HERE) { await marketOf(game); await readies(game); } return; }
+    crowd = async () => { try { await (roof as { readies?(game: Game): Promise<void> }).readies?.(game); await zhenOf(game); await ready(game); } catch (e) { console.warn('not made beforehand:', e); } };
   },
   before(beat, fresh, drift) {
+    // (each body is a jolt: in the talk nobody sees it, in the film before it everybody does)
+    if (beat !== 'c1' && crowd) { const all = crowd; crowd = null; made = new Promise((r) => setTimeout(r, beat === 'bucket' ? 300 : 1500)).then(all); }
     if (fresh) drift.to = drift.speed = ['gap', 'five'].includes(beat) ? drift.to : PACE;
     const come = COMES[beat]; if (come === undefined) drift.end = undefined; else if (beat === 'c2' || drift.end === undefined || fresh) { drift.gone = Math.ceil(drift.gone / 60) * 60 + 48; drift.end = drift.gone + REAL - come; }
   },

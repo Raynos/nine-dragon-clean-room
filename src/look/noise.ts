@@ -43,7 +43,10 @@ function fbm(lats: Float32Array[], x: number, y: number, px: number, py: number,
 
 export const NOISE_SIZE = 256;
 
-export function bakeNoise(): THREE.DataTexture {
+/** the same every time, and 50 ms to work out: once for the page */
+let pixels: Uint8Array<ArrayBuffer> | null = null;
+function noisePixels(): Uint8Array<ArrayBuffer> {
+  if (pixels) return pixels;
   const N = NOISE_SIZE;
   const data = new Uint8Array(N * N * 4);
   const lr = [1, 2, 3, 4, 5].map(s => lattice(s * 7919, 64));
@@ -77,7 +80,11 @@ export function bakeNoise(): THREE.DataTexture {
       data[k + 3] = Math.max(0, Math.min(255, f1 * 255));
     }
   }
-  const tex = new THREE.DataTexture(data, N, N, THREE.RGBAFormat, THREE.UnsignedByteType);
+  return (pixels = data);
+}
+
+export function bakeNoise(): THREE.DataTexture {
+  const N = NOISE_SIZE, tex = new THREE.DataTexture(noisePixels(), N, N, THREE.RGBAFormat, THREE.UnsignedByteType);
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
   tex.magFilter = THREE.LinearFilter;
   tex.minFilter = THREE.LinearMipmapLinearFilter;

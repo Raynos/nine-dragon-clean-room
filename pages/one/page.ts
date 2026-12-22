@@ -29,11 +29,11 @@ import { Below } from '../../src/move/cars';
 import { NO_SCENES, scenePage, type Scenes } from '../../src/scene/page';
 import type { Action } from '../../src/core/input';
 import { alone } from './alone';
-import { after, missionOf, SEEN } from './missions';
+import { after, FINISHED, missionOf, SEEN } from './missions';
 import type { M1Beat } from '../../src/one/m1';
 import { OneGame } from './game';
 import { More } from './more';
-import { mayLose } from './rules';
+import { verdict } from './rules';
 import { Screen } from './stage';
 import type { Cue, Drift, Game, PlayedGame, Playing } from './types';
 
@@ -50,7 +50,7 @@ async function boot(): Promise<void> {
   const shelf = await apart('one'), city = new City(shelf), visit = new Visit(city, shelf), keeper = new Keeper(visit), input = new Input(canvas), drift: Drift = { gone: 0, speed: 2.5, to: 2.5 };
   // (both at once: the one waits for the graphics chip and the surfaces, the other for its files)
   const [screen, mission] = await Promise.all([Screen.open(canvas, q), missionOf(q.has('m') ? `m${Number(q.get('m'))}` : shelf?.getItem('mission') ?? 'm1')]), next = after(mission.id); /* (the address without ?m= goes on with it, so not with one that is only being tried) */ if (SEEN.includes(mission.id)) shelf?.setItem('mission', mission.id);
-  if (!SEEN.includes(mission.id)) document.body.append(Object.assign(document.createElement('p'), { id: 'rough', textContent: 'Rough version. Not finished.' }));
+  if (!FINISHED.includes(mission.id)) document.body.append(Object.assign(document.createElement('p'), { id: 'rough', textContent: 'Rough version. Not finished.' }));
   const audio = new AudioEngine(coarse ? 'phone' : 'desktop'), silent = wantsSilence(q, navigator.webdriver), ctx = silent ? null : new AudioContext(), voices = ctx && new Voices(ctx, takesOf); if (silent) audio.setMuted(true); else { listenToPage(audio, document, window); for (const e of ['pointerdown', 'keydown'] as const) addEventListener(e, () => { void ctx!.resume(); }); }
   if (q.has('new') || q.has('at')) for (const k of ['heard', 'shown']) shelf?.removeItem(k);
   const heard: Record<string, string[]> = JSON.parse(shelf?.getItem('heard') ?? '{}'), goal = new GoalLine({ says: () => run.goals }), words = new Words(mission.id, { log: new Log(), voices, known: visit.quests, after: (t) => goal.flash(t), heard });
@@ -59,22 +59,23 @@ async function boot(): Promise<void> {
   const told = {
     story: {
       mark: (name: string, option: string) => visit.quests.mark(mission.id, name, option), chose: (name: string) => visit.quests.chose(mission.id, name),
-      count: (line: string) => visit.counter.of(line), click: (line: string, by = 1) => visit.counter.click(line, by), enter: (scene: string | null) => words.enter(scene), said: (scene: string, line: string) => words.said(scene, line),
+      count: (line: string) => visit.counter.of(line), click: (line: string, by = 1) => visit.counter.click(line, by), enter: (scene: string | null) => words.enter(scene), said: (scene: string, line?: string) => words.said(scene, line),
     },
-    level: 1, phone: coarse, audio, get line() { return words.line; }, get saying() { return words.saying; }, cue(name: string) { said.push({ cue: name, beat: run.beat.id }); /* (a beat's line for beginning again may be wanted in the middle of it too) */ const again = name === 'again' && mission.retry?.[run.beat.id]; if (again) words.again(again); else words.cue(name); },
+    level: 1, phone: coarse, audio, get line() { return words.line; }, get saying() { return words.saying; }, says(id: string) { said.push({ sound: id, beat: run.beat.id }); return words.say(id); }, cue(name: string) { said.push({ cue: name, beat: run.beat.id }); /* (a beat's line for beginning again may be wanted in the middle of it too) */ const again = name === 'again' && mission.retry?.[run.beat.id]; if (again) words.again(again); else words.cue(name); },
     sound(id: string, at?: { x: number; y: number; z: number }) { said.push({ sound: id, beat: run.beat.id }); if (id.startsWith(`${mission.id}/`)) void voices?.say(id); else one.sound(id, at); }, // (a film's own words are said by whoever says the talks)
     talk(name: string): Playing { let over = false; words.talk(name, () => { over = true; }); return { hands: 'none', tick: () => (over ? 'done' : 'on'), /* (a beat that ends before its words: they go with it) */ stop() { if (!over) words.close(); } }; },
   };
   const open = async (id: string): Promise<PlayedGame> => {
     const is = mission.places[id], g: PlayedGame = 'open' in is ? await is.open({ screen, input, told, drift }) : await OneGame.open(id, screen, await is.build(drift), drift, input, told, is.mark ?? 'start');
-    for (const [k, v] of Object.entries({ ...told.story, moves: null, aboard: null, ways: null })) if (!(k in g)) Object.assign(g, { [k]: v });
+    for (const [k, v] of Object.entries({ ...told.story, says: told.says, moves: null, aboard: null, ways: null })) if (!(k in g)) Object.assign(g, { [k]: v });
     await mission.opened?.(g as Game); return g;
   };
   // (what a beat brings for the picture and the hands, the page reads from it: the runner knows only its tick)
   const starts = Object.fromEntries(mission.beats.map((b) => [b.id, async (c: Omit<Cue, 'game'>) => {
     const g = c.place as PlayedGame; if (c.fresh) g.clean(); mission.before?.(b.id, c.fresh, drift);
+    if (mission.armed) g.armed = mission.armed.includes(b.id);
     const p = await mission.starts[b.id]({ ...c, game: g as Game }); game = g; playing = p; const tick = p.tick.bind(p), left = alone(!!g.deck);
-    return Object.assign(p, { tick: (dt: number) => { const is = tick(dt); return is === 'on' && mayLose(p, g.filmed) && (g.lost || left(dt, g.hero.pos, g.fight.foes)) ? 'lost' as const : is; } });
+    return Object.assign(p, { tick: (dt: number) => verdict(tick(dt), p, g as PlayedGame & { filmed: boolean }, () => left(dt, g.hero.pos, g.fight.foes)) });
   }])) as unknown as Starts<PlayedGame>;
   const run = new Run<PlayedGame>(mission.id, mission.beats, { visit, keeper, starts, places: Object.fromEntries(Object.keys(mission.places).map((id) => [id, () => open(id)])) });
 
