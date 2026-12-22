@@ -1,7 +1,7 @@
 // Things to find: each lies on a mark of the place under a thin light, is opened once and never again, and counts. From a viewpoint he looks out over
 // the street, and the hidden things round it are on his map from then on. Coins are his at once; a thing to wear falls before his feet.
 import * as THREE from 'three/webgpu';
-import { float, smoothstep, time, uv, vec3 } from 'three/tsl';
+import { cameraPosition, float, positionWorld, smoothstep, time, uv, vec3 } from 'three/tsl';
 import type { Lens, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { Rng } from '../../core/rng';
@@ -16,20 +16,30 @@ const LOOK = { secs: 5, back: 3, up: 2.5, side: 0.7, fov: 55 } as const, BOX = 0
 const ease = (k: number): number => k * k * (3 - 2 * k);
 const free = (): THREE.MeshBasicNodeMaterial => new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false });
 
-/** a ring on the floor and a thin shaft over each of them: two draws for all */
+/** seen from the street: how high the light over a viewpoint stands (m), how wide a glint is at hand, and at least of its distance */
+const SEEN = { beam: 13, glint: 0.7, least: 0.055, far: 60, over: 0.75 } as const;
+/** A ring on the floor and a thin shaft over each of them, a tall one over a viewpoint, so that it stands over the roofs, and a glint that twinkles and
+ *  does not get smaller with the way there: one looks up and sees it. Three draws for all, and one matrix each a picture for the glints */
 class Lights {
-  readonly group = new THREE.Group(); private readonly ring: THREE.InstancedMesh; private readonly shaft: THREE.InstancedMesh; private readonly m = new THREE.Matrix4();
-  constructor(private readonly at: readonly Vec[]) {
-    const gold = vec3(1.25, 0.72, 0.26), a = free(), r = uv().sub(0.5).length().mul(2), b = free(), h = uv().y, x = uv().x.sub(0.5).abs().mul(2), beat = time.mul(2.2).sin().mul(0.14).add(0.86);
-    a.colorNode = gold.mul(smoothstep(0.06, 0.02, r.sub(0.7).abs()).mul(0.7).add(smoothstep(1, 0, r).pow(2).mul(0.4))).mul(beat); b.colorNode = gold.mul(smoothstep(1, 0, x).pow(3)).mul(smoothstep(1, 0.1, h)).mul(smoothstep(0, 0.06, h)).mul(beat).mul(float(0.42));
-    const wide = new THREE.PlaneGeometry(0.26, 2.3).translate(0, 1.15, 0); this.ring = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.5, 1.5).rotateX(-Math.PI / 2), a, at.length); this.shaft = new THREE.InstancedMesh(wide, b, at.length * 2);
-    for (const m of [this.ring, this.shaft]) { m.renderOrder = 4; m.castShadow = m.receiveShadow = false; m.frustumCulled = false; this.group.add(m); } this.group.name = 'finds';
+  readonly group = new THREE.Group(); private readonly ring: THREE.InstancedMesh; private readonly shaft: THREE.InstancedMesh; private readonly glint: THREE.InstancedMesh; private readonly m = new THREE.Matrix4(); private readonly on: boolean[]; private readonly v = new THREE.Vector3(); private readonly k = new THREE.Vector3(); private t = 0;
+  constructor(private readonly at: readonly Vec[], private readonly tall: (i: number) => boolean) {
+    /* (the haze is laid over the finished picture as thick as it is at the wall behind: light in front of that wall has to be the stronger the further off it is) */ const through = positionWorld.distance(cameraPosition).mul(1 / 9).pow(1.7).add(1).min(16), gold = vec3(1.25, 0.72, 0.26), a = free(), r = uv().sub(0.5).length().mul(2), b = free(), h = uv().y, x = uv().x.sub(0.5).abs().mul(2), beat = time.mul(2.2).sin().mul(0.14).add(0.86);
+    a.colorNode = gold.mul(smoothstep(0.06, 0.02, r.sub(0.7).abs()).mul(0.7).add(smoothstep(1, 0, r).pow(2).mul(0.4))).mul(beat); b.colorNode = gold.mul(smoothstep(1, 0, x).pow(3)).mul(smoothstep(1, 0.1, h)).mul(smoothstep(0, 0.06, h)).mul(beat).mul(float(0.55)).mul(through);
+    const c = free(), y = uv().y.sub(0.5).abs().mul(2), ray = (along: typeof x, across: typeof x) => smoothstep(1, 0, along).pow(2).mul(smoothstep(0.09, 0, across)); c.colorNode = vec3(1.9, 1.35, 0.7).mul(smoothstep(0.42, 0, r).pow(2.4).mul(1.3).add(ray(x, y)).add(ray(y, x))).mul(through);
+    const wide = new THREE.PlaneGeometry(0.26, 1).translate(0, 0.5, 0); this.ring = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.5, 1.5).rotateX(-Math.PI / 2), a, at.length); this.shaft = new THREE.InstancedMesh(wide, b, at.length * 2); this.glint = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), c, at.length); this.on = at.map(() => true);
+    for (const m of [this.ring, this.shaft, this.glint]) { m.renderOrder = 4; m.castShadow = m.receiveShadow = false; m.frustumCulled = false; this.group.add(m); } this.group.name = 'finds';
   }
   show(on: (i: number) => boolean): void {
-    this.at.forEach((p, i) => { const k = on(i) ? 1 : 0; this.ring.setMatrixAt(i, this.m.makeScale(k, k, k).setPosition(p.x, p.y + 0.03, p.z)); for (const t of [0, 1]) this.shaft.setMatrixAt(i * 2 + t, this.m.makeRotationY(t * Math.PI / 2).scale(new THREE.Vector3(k, k, k)).setPosition(p.x, p.y, p.z)); });
+    this.at.forEach((p, i) => { const k = (this.on[i] = on(i)) ? 1 : 0, tall = this.tall(i), high = tall ? SEEN.beam : 2.3, thick = tall ? 2.2 : 1; this.ring.setMatrixAt(i, this.m.makeScale(k, k, k).setPosition(p.x, p.y + 0.03, p.z)); for (const t of [0, 1]) this.shaft.setMatrixAt(i * 2 + t, this.m.makeRotationY(t * Math.PI / 2).scale(this.k.set(k * thick, k * high, k * thick)).setPosition(p.x, p.y, p.z)); });
     this.ring.instanceMatrix.needsUpdate = this.shaft.instanceMatrix.needsUpdate = true;
   }
-  end(): void { this.group.removeFromParent(); for (const m of [this.ring, this.shaft]) { m.geometry.dispose(); (m.material as THREE.Material).dispose(); m.dispose(); } }
+  draw(dt: number, camera: THREE.Camera): void {
+    this.t += dt; this.at.forEach((p, i) => {
+      const y = p.y + (this.tall(i) ? 2.6 : SEEN.over), d = Math.hypot(p.x - camera.position.x, y - camera.position.y, p.z - camera.position.z), beat = 0.55 + 0.45 * Math.max(0, Math.sin(this.t * 2.3 + i * 1.7)) ** 3, near = Math.min(1, Math.max(0, (d - 1.5) / 2.5)), k = this.on[i] && d < SEEN.far ? Math.max(SEEN.glint, d * SEEN.least) * beat * near : 0;
+      this.glint.setMatrixAt(i, this.m.compose(this.v.set(p.x, y, p.z), camera.quaternion, this.k.set(k, k, k)));
+    }); this.glint.instanceMatrix.needsUpdate = true;
+  }
+  end(): void { this.group.removeFromParent(); for (const m of [this.ring, this.shaft, this.glint]) { m.geometry.dispose(); (m.material as THREE.Material).dispose(); m.dispose(); } }
 }
 
 /** the lens swings round behind him while he looks out */
@@ -52,7 +62,7 @@ export default {
     // (what is opened stands there still, without its light. A thing lies a hand's breadth beyond the mark, for that is where he stands)
     const lie = (p: { at: Vec; facing: number }): Vec => ({ x: p.at.x - Math.sin(p.facing) * BOX, y: p.at.y - 0.02, z: p.at.z - Math.cos(p.facing) * BOX }), lies = all.map(lie);
     const { mesh } = await layLuggage(all.map(({ h, facing }, i) => ({ name: h.look, paint: h.paint, at: [lies[i]!.x, lies[i]!.y, lies[i]!.z], turn: facing * 180 / Math.PI }))); game.scene.add(mesh);
-    const lights = new Lights([...lies, ...posts.map((p) => p.at)]); game.scene.add(lights.group);
+    const lights = new Lights([...lies, ...posts.map((p) => p.at)], (i) => i >= all.length); game.scene.add(lights.group);
     // the street is his by now, and so is the umbrella
     game.hero.umbrella = true;
 
@@ -84,6 +94,6 @@ export default {
       });
     };
     tells();
-    return { end() { lights.end(); mesh.removeFromParent(); mesh.geometry.dispose(); mmo.pin('explore', []); mmo.area = null; } };
+    return { draw: (dt) => lights.draw(dt, game.camera), end() { lights.end(); mesh.removeFromParent(); mesh.geometry.dispose(); mmo.pin('explore', []); mmo.area = null; } };
   },
 } satisfies Part;

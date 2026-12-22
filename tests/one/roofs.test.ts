@@ -19,6 +19,7 @@ test('what is to be found has its mark, and nobody falls from it', () => {
   expect(new Set(names).size).toBe(names.length); expect(Object.keys(parts.marks).filter((n) => /^(find|view) /.test(n)).sort()).toEqual([...names].sort());
   for (const n of names) { const { at, facing } = parts.marks[n]!, h = new Hands(place, at, parts.ground.catches, facing); h.run(0.6); const p = h.hero.pos; expect([n, h.hero.grounded, Math.hypot(p.x - at.x, p.z - at.z) < 0.05, Math.abs(p.y - at.y) < 0.1]).toEqual([n, true, true, true]); h.remove(); }
 });
+test('nothing drawn has a broken number in it', () => { for (const [name, shape] of Object.entries(parts.look!.shapes)) expect([name, [...(shape as unknown as { p: number[] }).p].some(Number.isNaN)]).toEqual([name, false]); });
 test('every iron lands him on a floor', () => { for (const a of parts.ground.anchors!) { const c = place.phys.cast(a.land!.x, a.land!.y + 1, a.land!.z, 0, -1, 0, 2); expect([a.id, !!c && Math.abs(1 - c.t) < 0.05]).toEqual([a.id, true]); } });
 
 const v = (x: number, z: number) => ({ x, z }), leg = (how: Leg['how'], x: number, z: number, dx: number, dz: number, jump: number, y: number): Leg => ({ how, from: v(x, z), dir: v(dx, dz), jump, y });

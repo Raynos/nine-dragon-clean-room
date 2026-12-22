@@ -163,7 +163,7 @@ export const roofs: BuildPlace = async (): Promise<PlaceParts> => {
       'view laundry': at(5.6, TOPS.e6, 37, 0), 'view theatre': at(3.6, TOPS.theatre, -1.1, 0), 'view tower': at(TOWER.x + 0.6, TOWER.top, TOWER.z + 0.5, 0),
       'find laundry': at(9.9, TOPS.e5, 32.2, -PI / 2), 'find canopy': at(-2.3, 3.9, 0.7, 0), 'find balcony': at(-3.95, 1.56, 13.95, PI / 2), 'find raft': at(0.45, RAFT.y, RAFT.z + 0.4, 0), 'find end': at(4.7, TOPS.end, 51.9, PI), 'find ledge': at(-11.85, LEDGE.y, LEDGE.z - 1.1, 0),
       'find mast': at(MAST.x, MAST.y, MAST.z, -PI / 2), 'find shed': at(7, TOPS.e3 + 2.2, 17.8, -PI / 2), 'find pigeons': at(-10.4, TOPS.w1, 6.9, PI / 2), 'find wing': at(6.4, TOPS.theatre - 0.52, -8.6, 0), 'find arm': at(TOWER.arm + 0.1, TOWER.a, TOWER.z, -PI / 2), 'find crown': at(TOWER.x - 0.45, TOWER.top, TOWER.z - 0.1, 0),
-      'find cartons': at(3.85, middle.y, 13.72, -PI / 2),
+      'find cartons': at(-3.85, middle.y, 18.1, PI / 2),
     },
   };
 };
