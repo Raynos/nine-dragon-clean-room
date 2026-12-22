@@ -18,7 +18,7 @@ export const SQUARE_SOLIDS = [box((DECK[0] - 9) / 2, FLOOR - .5, 114, (-9 - DECK
   ...[[-9.8, 114, .8, 11.6], [11.8, 114, .8, 11.6], [1, 103.2, 10, .8], [1, 124.8, 10, .8]].map(([cx, cz, hx, hz]) => box(cx!, 239.7, cz!, hx!, 7.5, hz!))];
 
 /** a place of peace: no camps, no head. Shops, food and contracts begin where there is a zone (src/zone/open) */
-const ZONE: Ground = { id: card.id, name: card.name, levels: [1, 3], camps: [], jobs: [], rares: [], spots: card.spots, finds,
+const ZONE: Ground = { id: card.id, name: card.name, levels: [1, 3], camps: [], jobs: [], rares: [], spots: card.spots, finds, keepers: ['smith', 'noodles', 'tea', 'tailor'],
   // (until the market's hall stands in the city under the opening, its door is another place: a word at the head of the stair)
   ways: [{ id: 'to-night-market', from: 'stair', name: 'Night Market', to: 'night-market', spot: 'stair' }], trouble };
 
