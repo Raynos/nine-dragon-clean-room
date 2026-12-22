@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T15:09:14.352573+00:00",
+  "updated": "2026-12-22T17:05:40.479876+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -32251,9 +32251,82 @@
       "preview": "previews/river-grain-no16-pile-forest-concrete-core-sample-cradle-v1-1.webp",
       "scope": "Original first standalone three cast concrete sample cores resting in a fitted cradle; decorative material display, not a structural tool. Standalone art, native proof and three runtime tiers; no gameplay integration.",
       "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "furnace-ward.foundry-shift-sandglass",
+      "name": "Cinder Clock No. 12 foundry sandglass",
+      "pack": "Furnace Ward bench fittings",
+      "category": "Prop",
+      "districts": [
+        "Furnace Ward"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward-cinder-clock-12-foundry-sandglass-v1",
+      "preview": "previews/furnace-ward-cinder-clock-12-foundry-sandglass-v1-1.webp",
+      "scope": "Original first standalone iron-framed workshop sandglass, with glass geometry and fixed sand. Decorative only. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "glass-market.botanical-bell-jar",
+      "name": "Cobalt Orchid 04 botanical cloche",
+      "pack": "Glass Market glassblower ornaments",
+      "category": "Prop",
+      "districts": [
+        "Glass Market"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/glass-market-cobalt-orchid04-botanical-bell-jar-v1",
+      "preview": "previews/glass-market-cobalt-orchid04-botanical-bell-jar-v1-1.webp",
+      "scope": "Original first standalone translucent cloche with a sculpted metal orchid, distinct from globe or general display cabinet. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Cobalt Orchid 04 • Glass Market botanical bell jar",
+      "desc": "Original tabletop curio, with a genuinely hollow, thick glass cloche around three individually sculpted metal orchid heads, gold veins and patinated leaves on a turned walnut base. Three verified mesh tiers and native counter proof; no historical donor, gameplay interaction, photography mockup or in-game placement.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/glass-market-cobalt-orchid04-botanical-bell-jar-v1",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/glass-market-cobalt-orchid04-botanical-bell-jar-v1-1.webp",
+      "morePreviews": [
+        "previews/glass-market-cobalt-orchid04-botanical-bell-jar-v1-2.webp",
+        "previews/glass-market-cobalt-orchid04-botanical-bell-jar-v1-3.webp"
+      ]
+    },
+    {
+      "name": "Cinder Clock No. 12 · Furnace Ward",
+      "desc": "Original P2 stationary decorative Furnace Ward sandglass; two hollow modeled vessel chambers, static sand, open protective cage and worn copper with original label. Three locally validated GLBs. First standalone art, no archive remaster or integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward-cinder-clock-12-foundry-sandglass-v1",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/furnace-ward-cinder-clock-12-foundry-sandglass-v1-1.webp",
+      "morePreviews": [
+        "previews/furnace-ward-cinder-clock-12-foundry-sandglass-v1-2.webp",
+        "previews/furnace-ward-cinder-clock-12-foundry-sandglass-v1-3.webp",
+        "previews/furnace-ward-cinder-clock-12-foundry-sandglass-v1-4.webp",
+        "previews/furnace-ward-cinder-clock-12-foundry-sandglass-v1-5.webp",
+        "previews/furnace-ward-cinder-clock-12-foundry-sandglass-v1-6.webp",
+        "previews/furnace-ward-cinder-clock-12-foundry-sandglass-v1-7.webp",
+        "previews/furnace-ward-cinder-clock-12-foundry-sandglass-v1-8.webp"
+      ]
+    },
     {
       "name": "Pile Forest • River Grain No.16 sample-core cradle",
       "desc": "New standalone Pile Forest materials workbench furnishing. Three distinctly fractured aggregate samples, individual real eccentric dark-pocket wells, tight independent curved cast-metal cradles, concrete grain and a bilingual enamel case badge. Native art proof includes separate genuine Pile Forest Silt Index geometry for scale. Three independently authored detail tiers, no reused target or scene placement.",
