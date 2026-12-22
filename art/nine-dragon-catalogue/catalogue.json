@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T09:21:57.866059+00:00",
+  "updated": "2026-12-22T09:25:03.911601+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -3186,10 +3186,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinder-post-09",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ironlode-c09-slag-return-bin",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinder-post-09"
+      ]
     },
     {
       "id": "furnace-ward.coal-cart",
@@ -12331,10 +12334,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lower-city-signage",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-copper-carp-fish-shop-blade-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lower-city-signage"
+      ]
     },
     {
       "id": "lower-city-signage.stepped-emissive-pawn-blade",
@@ -17035,10 +17041,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone decorative prototype; not approved quality, no operational mechanics.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sky-docks-logistics",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-halcyon-stores-hanging-cage-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sky-docks-logistics"
+      ]
     },
     {
       "id": "sky-docks-logistics.A-frame-dock-tally-board",
@@ -20591,10 +20600,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein-cable-cross",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dragon-vein-twin-swallows-05-sculpture-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein-cable-cross"
+      ]
     },
     {
       "id": "dragon-vein-cable-cross.tiered-masonry-niches",
@@ -29354,10 +29366,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-quiet-swallow-lantern",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kite-village-black-feather-swallow-crook-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-quiet-swallow-lantern"
+      ]
     },
     {
       "id": "ultra-quiet-swallow-lantern.evening-flight",
@@ -30401,6 +30416,99 @@
     }
   ],
   "packs": [
+    {
+      "name": "Halcyon Stores • Quay 07 hanging cage",
+      "desc": "Sky Docks store cage with a shaped teal gantry, real open diamond-wire skin, fixed suspension details and a legible depot plaque. Preserves exact old dimensions, with three runtime LODs and sharper native proof against the pinned source replay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-halcyon-stores-hanging-cage-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sky-docks-halcyon-stores-hanging-cage-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sky-docks-halcyon-stores-hanging-cage-v2-2.webp",
+        "previews/ultra-sky-docks-halcyon-stores-hanging-cage-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Copper Carp • West Market Fresh Fish Blade",
+      "desc": "Solid curved enamel fishmonger sign with independently readable Fresh Fish faces, genuine pierced eye and forked tail, engraved brass fin rays and a forged scroll arm. Exact old wall anchor, three verified GLB tiers, editable source and matched pinned original source-replay proof.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-copper-carp-fish-shop-blade-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-copper-carp-fish-shop-blade-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-copper-carp-fish-shop-blade-v2-2.webp",
+        "previews/ultra-copper-carp-fish-shop-blade-v2-3.webp",
+        "previews/ultra-copper-carp-fish-shop-blade-v2-4.webp",
+        "previews/ultra-copper-carp-fish-shop-blade-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Twin Swallows 05 Sculpture · Dragon Vein",
+      "desc": "Eight hand-shaped ornamental metal strands, cast bronze rings, stepped wall plates and vitreous swallow markers. Three metric tiers preserve historical plate seating and overall fit. Native streetscape and exact historic source-replay comparison. Static art, not operational wiring.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dragon-vein-twin-swallows-05-sculpture-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-dragon-vein-twin-swallows-05-sculpture-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-dragon-vein-twin-swallows-05-sculpture-v2-2.webp",
+        "previews/ultra-dragon-vein-twin-swallows-05-sculpture-v2-3.webp",
+        "previews/ultra-dragon-vein-twin-swallows-05-sculpture-v2-4.webp",
+        "previews/ultra-dragon-vein-twin-swallows-05-sculpture-v2-5.webp",
+        "previews/ultra-dragon-vein-twin-swallows-05-sculpture-v2-6.webp",
+        "previews/ultra-dragon-vein-twin-swallows-05-sculpture-v2-7.webp",
+        "previews/ultra-dragon-vein-twin-swallows-05-sculpture-v2-8.webp",
+        "previews/ultra-dragon-vein-twin-swallows-05-sculpture-v2-9.webp",
+        "previews/ultra-dragon-vein-twin-swallows-05-sculpture-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Kite Village • Black Feather 31 display crook",
+      "desc": "Lacquered and forged original-sized tabletop lantern crook with dark chased brass. True paired pierced feather braces, arm and badge on a seated mulberry plinth, separate open hanger, tied maroon cord and sculptured jade loop. Three runtime tiers, byte-exact editable source and real WebGL original comparisons. No game placement.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kite-village-black-feather-swallow-crook-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-kite-village-black-feather-swallow-crook-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-kite-village-black-feather-swallow-crook-v2-2.webp",
+        "previews/ultra-kite-village-black-feather-swallow-crook-v2-3.webp",
+        "previews/ultra-kite-village-black-feather-swallow-crook-v2-4.webp",
+        "previews/ultra-kite-village-black-feather-swallow-crook-v2-5.webp",
+        "previews/ultra-kite-village-black-feather-swallow-crook-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Ironlode C–09 | Slag Return Bin",
+      "desc": "Tapered oxidized foundry hopper on shaped cast skids, with a real deep pressed cavity, two open zinc eyes and a separate layer of cooled dross. Three compact verified LODs, editable build and exact same-camera old/new comparison. Static art only; not integrated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ironlode-c09-slag-return-bin",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ironlode-c09-slag-return-bin-1.webp",
+      "morePreviews": [
+        "previews/ironlode-c09-slag-return-bin-2.webp",
+        "previews/ironlode-c09-slag-return-bin-3.webp",
+        "previews/ironlode-c09-slag-return-bin-4.webp",
+        "previews/ironlode-c09-slag-return-bin-5.webp",
+        "previews/ironlode-c09-slag-return-bin-6.webp",
+        "previews/ironlode-c09-slag-return-bin-7.webp",
+        "previews/ironlode-c09-slag-return-bin-8.webp",
+        "previews/ironlode-c09-slag-return-bin-9.webp"
+      ]
+    },
     {
       "name": "Blue Weald Rainwell • Mist Ridge tea shelf",
       "desc": "Twelve-lobed cobalt ceramic rainwell with a gilded dressed rim, hand-pierced celadon insert and real recessed receiver. Original fit and near/mid/far aperture count verified with native proof; same-camera comparisons with the exact archive pot and original context props.",
@@ -50092,6 +50200,25 @@
   ],
   "integrationHandoff": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/handoff-index.json",
   "verificationScenes": [
+    {
+      "name": "Cloud Terrace · Rain Above the City",
+      "desc": "Five near-detail GLBs staged on a summit terrace: Blue Crown pavilion, Three Winds cypress, Rainscript basin, Copper Dusk lantern and Cloud Harbor glazing. Matched stage under late sun and blue hour; all five meet the floor datum without overlapping bounds. Not gameplay or a new asset count.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/verification-scenes/cloud-terrace-rain-above-the-city-art-proof.zip",
+      "previews": [
+        {
+          "path": "previews/cloud-terrace-rain-above-the-city-late-sun.webp",
+          "label": "Late sun: five actual GLBs on the overlook"
+        },
+        {
+          "path": "previews/cloud-terrace-rain-above-the-city-blue-hour.webp",
+          "label": "Blue hour: pavilion and dressed summit terrace"
+        },
+        {
+          "path": "previews/cloud-terrace-rain-above-the-city-basin-lantern.webp",
+          "label": "Close native look: celadon rain basin and eight-eave lantern"
+        }
+      ]
+    },
     {
       "name": "Taiping Ward · Blue Heron Wash Court",
       "desc": "Five actual near-detail GLBs in a standalone wash court: enamel basin, cedar reel, water-jug rack, and Moonbridge laundry frame and linen. Three 1440×900 Three.js camera views test scale, mounting and material contrast. Not gameplay and not counted as a new model or target.",
