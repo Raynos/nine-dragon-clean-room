@@ -28,7 +28,8 @@ they fit into the build Mac's memory: `tools/ship/room.py`. `timing.mjs`, `test.
   `room.py peaks` shows what finished runs held at most and what to ask for: a third more.
   `room.py less --pid N --gb 2` lets a run that waits or runs ask for less, and it keeps its place.
 - **Free disk:** under 15 GB no pages, films or joins of the city get in, and the others pass them.
-  Under 12 GB nobody gets in, nor while memory is being moved to the swap file.
+  Only a join put first by hand may still go in. Under 12 GB nobody gets in, nor while memory is
+  being moved to the swap file.
 - **A red main goes first:** a single short test that mends it, 3 minutes and 3 GB at most, never in
   a quiet window. Ask the lead rows' helper, who checks that main is really red. Nobody else puts
   runs first, and each one is written down with its reason.
@@ -46,6 +47,8 @@ they fit into the build Mac's memory: `tools/ship/room.py`. `timing.mjs`, `test.
 
 - Node 24 comes from nvm: `nvm use 24`. The publishing machine uses 24.24.0 exactly, because
   the old game must come out byte for byte the same (`tools/dead-drop.ts`).
+- This Mac has no `timeout` command: with errors hidden, `timeout 40 grep …` looks like a search that
+  found nothing. Give the time limit to the tool that starts the command.
 - **Only Chrome can be driven so far.** Firefox 162 and WebKit 27.2 are installed through
   Playwright 1.66.1, in `$T/browsers/npm`, and neither starts from a helper's session. Firefox
   stops at "Could not find profile folder". The likely reason: the session may not make a

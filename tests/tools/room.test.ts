@@ -49,6 +49,8 @@ it('lets no pages and no join in when the disk is nearly full, but others past t
   start('late', 'whole', 1, { ROOM_DISK: '11.9' });
   expect(await until(() => log.some((line) => /nobody new gets in: 11\.9 GB of disk free, under 12/.test(line)))).toBe(true);
   expect(isIn()).toEqual(['piece']);
+  spawnSync('python3', ['-I', ROOM, 'first', '--pid', String(runs[1].pid), '--what', 'named'], { env: env() });
+  expect(await until(() => isIn().includes('join'))).toBe(true);
 }, 60_000);
 
 it('forgets a waiter that is gone, and does not queue twice inside one run', async () => {

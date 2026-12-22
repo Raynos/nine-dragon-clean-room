@@ -20,7 +20,7 @@ first for 15; then nobody passes any more and it goes in, at the latest when all
 It fits when the Mac's memory, less the system, less every program outside the line, less what those in it hold or asked
 for (the larger), leaves the GB it asks for. Of what lies in the swap file half
 counts as free, except above 8 GB of it and while the whole city runs. While memory is being moved there, and half a minute after,
-nobody new gets in. Under 15 GB of free disk nothing new gets in that writes much (pages and films, a join of the city), and the
+nobody new gets in. Under 15 GB of free disk nothing new gets in that writes much (pages and films, a join of the city unless put first by hand), and the
 others pass it; under 12 nobody does: memory that does not fit goes there.
 The small door: while the whole city runs, a run that says --small and asks for 1.5 GB at most (strength or tests, never a
 page, a film or a full type check) may go past the line, two at a time, if the Mac physically has 8 GB free and nothing has
@@ -127,7 +127,10 @@ def moving(at):
     return time.time() - since < 30
 
 
-def needs(one): return LEAST if one.get('low') and of(one) != 'pages' and not re.match(r'join\b', one['what']) else DISK   # (`low`: its own room.py knows of LEAST)
+def named(one): return bool(one.get('first')) and not one.get('turn')                       # put first by hand
+
+
+def needs(one): return LEAST if one.get('low') and of(one) != 'pages' and (named(one) or not re.match(r'join\b', one['what'])) else DISK   # (`low`: its own room.py knows of LEAST)
 
 
 def of(one): return one.get('was', one['kind'])
