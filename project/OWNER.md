@@ -17,8 +17,8 @@ Smoother sword moves and Zhen's duel, the whole city in grey, then mission 1 in 
 
 ## What went wrong
 
-The city is not proven to stand. Its tester could be fooled and is being mended. The old game
-runs at about half the speed it should on a slow laptop, so the new one must be lighter.
+The city does not stand yet. The New Tower breaks the Drum under it, and is being redrawn.
+The old game runs at half the speed it should on a slow laptop, so the new one must be lighter.
 
 ## Notes from you
 
