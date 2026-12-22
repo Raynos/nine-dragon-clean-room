@@ -103,8 +103,8 @@ function theatre(b: Block): void {
   lanterns(s, [-W + 0.15, 4.4, 9.2], [W - 0.15, 4.5, 9.2], { seed: 3, count: 7, lit: true }); lanterns(s, [-W + 0.15, -0.3, 16.4], [W - 0.15, -0.1, 17.6], { seed: 8, count: 5, lit: true });
   // (and what the two rows of lanterns throw on the people under them)
   for (const [y, lz] of [[1.9, 9.2], [-1.6, 16.9]] as const) s.lamp({ at: [0, y, lz], colour: [1, 0.58, 0.3], power: 17, reach: 10, kind: 'lamp' });
-  // where they fight, light from the side: a row along the emptied house, and one down the other wall of the lower flight (across it they hung before the lens)
-  lanterns(s, [-W + 0.35, -2.3, 14.4], [-W + 0.35, -2.3, 20], { seed: 5, count: 4, lit: true }); lanterns(s, [W - 0.35, -2.6, 21.6], [W - 0.35, -4.4, 27.6], { seed: 11, count: 4, lit: true });
+  // where they fight, light from the side: a row along the emptied house, and one high on the other wall of the lower flight (the lens stands there: any lower and they hide him)
+  lanterns(s, [-W + 0.35, -2.3, 14.4], [-W + 0.35, -2.3, 20], { seed: 5, count: 4, lit: true }); lanterns(s, [W - 0.35, -1.1, 21.6], [W - 0.35, -2.9, 27.6], { seed: 11, count: 4, lit: true });
   for (const at of [[-3.3, -2.9, 15.6], [-3.3, -2.9, 18.8], [3.2, -3.9, 24.4]] as const) s.lamp({ at, colour: [1, 0.6, 0.32], power: 18, reach: 9, kind: 'lamp' });
   // the lobby
   s.box([-x, -0.12, z], [x, 0, -0.1], DARK, { skip: 'yxXzZ' }); s.box([-1.5, 0, z], [1.5, 0.014, -0.12], CARPET, { skip: 'yz' });
