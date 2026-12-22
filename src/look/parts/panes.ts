@@ -83,9 +83,9 @@ export function paneMaterial(pictures: { rooms: THREE.Texture; shops: THREE.Text
     mat.emissiveNode = Fn(() => { const way: N = eye.sub(n.mul(dot(eye, n).mul(2))), face: N = float(1).sub(clamp(dot(eye, n).negate(), 0, 1)); return own.add(day(way).mul(face.mul(face).mul(face).mul(face).mul(.85).add(.09)).mul(film.oneMinus()).mul(glassy)); })();
   }
   if (sky.cut) {
-    // the power is out: one flat in fifty has a candle, a twentieth of a lit room
-    const candle: N = step(fract(h1.mul(71.7).add(h3.mul(13.3))), .02).mul(sky.cut.oneMinus()).mul(glassy);
-    mat.emissiveNode = (mat.emissiveNode as N).add(room.mul(vec3(1, .52, .18)).mul(candle.mul(.05 * 5.5)));
+    // the power is out: one flat in fifteen has a candle, a seventh of a lit room
+    const candle: N = step(fract(h1.mul(71.7).add(h3.mul(13.3))), .067).mul(sky.cut.oneMinus()).mul(glassy);
+    mat.emissiveNode = (mat.emissiveNode as N).add(room.mul(vec3(1, .52, .18)).mul(candle.mul(.15 * 5.5)));
   }
   void exp; void luminance;
   return mat;

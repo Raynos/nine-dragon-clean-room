@@ -17,6 +17,14 @@ import { goodsMaterial, goodsSheets } from '../green/goods';
 import { SUNNY_BOXES, SUNNY_CLOCK, SUNNY_SPOT, SUNNY_STEAM, sunny } from './sunny';
 import { clamp, mix, normalWorldGeometry, positionWorld, uniform, vec3 } from '../tsl';
 import { steamMesh } from '../parts/steam';
+import { deepFilm } from '../deep';
+import { Block } from '../kit/block';
+import { build, dress } from '../street/dress';
+import { longWay, type StreetPlan } from '../street/plan';
+import { streetPrints, type StreetPrint } from '../street/signs';
+import { theatreOf, withTheatre } from '../street/terrace';
+import { TRIAL, TRIAL_SPOTS } from '../street/trial';
+import { MARKET_SPOTS, market } from '../market/market';
 import { Green } from '../green/green';
 import { awningMaterial, awningSheets, clothMaterial, clothSheet, leafMaterial, leafSheet, type Leaves } from '../green/leaf-material';
 import { Lamps, mist, rain, sky, streetMirror, surroundings } from './light';
@@ -29,6 +37,12 @@ export interface Stand { renderer: THREE.WebGPURenderer; scene: THREE.Scene; cam
   /** how the still shadows are drawn: `moving(true)` when something that throws a shadow moves. It costs a lot, see page.ts */
   moving(on: boolean): void; aim(s: Spot): void; settle(frames: number): Promise<void> }
 
+/** eyes along any plan's way, 1.7 m up: `from-0`, `from-10` ... look on towards its end, `back` looks back from there (?place=kit#<the plan as json>) */
+function alongWay(plan: StreetPlan): Record<string, Spot> {
+  const long = longWay(plan.way), at = (m: number): readonly [number, number, number] => { let left = Math.max(0, Math.min(long, m)); for (let i = 0; i + 1 < plan.way.length; i++) { const a = plan.way[i]!.at, b = plan.way[i + 1]!.at, d = Math.hypot(b[0] - a[0], b[2] - a[2]), k = d ? Math.min(1, left / d) : 0; if (left <= d || i + 2 === plan.way.length) return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]; left -= d; } return plan.way[0]!.at; };
+  const look = (from: number, to: number): Spot => { const a = at(from), b = at(to), dx = b[0] - a[0], dz = b[2] - a[2]; return { eye: [a[0], a[1] + 1.7, a[2]], yaw: Math.atan2(-dx, -dz) * 180 / Math.PI, pitch: Math.atan2(b[1] - a[1], Math.hypot(dx, dz) || 1) * 180 / Math.PI + 4, fov: 62 } as Spot; }, all: Record<string, Spot> = {};
+  for (let m = 0; m < long - 4; m += 10) all[`from-${m}`] = look(m, m + 14); all.back = look(long - 1, long - 16); return all;
+}
 /** `first` puts more into the street before the page says that it is ready, so that no photograph is taken without it. */
 export async function openStand(canvas: HTMLCanvasElement, ask = new URLSearchParams(location.search), first?: (stand: Stand) => Promise<void>): Promise<Stand> {
   const without = new Set((ask.get('without') ?? '').split(',')), has = (what: string): boolean => !without.has(what);
@@ -36,14 +50,15 @@ export async function openStand(canvas: HTMLCanvasElement, ask = new URLSearchPa
   const renderer = new THREE.WebGPURenderer({ canvas, antialias: false, trackTimestamp: ask.has('time') });
   renderer.toneMapping = THREE.NoToneMapping; renderer.shadowMap.enabled = has('shadows'); renderer.shadowMap.type = THREE.PCFShadowMap;
   await renderer.init();
-  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(60, 1, .08, 500), shape = new Shape(), street = new Shape(), green = new Green(), linen = new Green(), sails = new Green(), wares = new Green(), day = place === 'sunny';
-  scene.background = new THREE.Color(.05, .085, .15);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(60, 1, .08, 500), hall = place === 'market' ? market() : null, kit = hall ? Object.assign(new Block(), { walls: hall.look.shapes.market!, leaves: hall.look.green, washing: hall.look.cloth, awnings: hall.look.awnings, goods: hall.look.goods }) : place === 'kit' ? new Block() : null, shape = kit?.walls ?? new Shape(), street = hall?.look.wet ?? new Shape(), green = kit?.leaves ?? new Green(), linen = kit?.washing ?? new Green(), sails = kit?.awnings ?? new Green(), wares = kit?.goods ?? new Green(), sun = place === 'sunny', day = sun || (!!kit && ask.has('day')), plan = location.hash.length > 2 ? withTheatre(JSON.parse(decodeURIComponent(location.hash.slice(1))) as StreetPlan) : TRIAL, dressed = kit && !hall ? dress(plan) : null, spots = plan === TRIAL ? TRIAL_SPOTS : alongWay(plan);
+  scene.background = new THREE.Color(.05, .085, .15); const painted: StreetPrint[] = [];
   const set = SCANS.find((s) => s.id === ask.get('set')) ?? SCANS[0], ground = set.kind === 'paving', rack = place === 'wall';
-  if (place === 'gorge') gorge(shape, street); else if (day) sunny(shape, street, green, linen, sails, has('goods'), wares); else if (place === 'tower') tower(shape); else if (rack) wall(shape, set, ask.get('side') !== 'today'); else lane(shape, street);
+  if (hall) { for (const m of ask.getAll('show')) { const i = m.lastIndexOf(' '); hall.states.show(m.slice(0, i), m.slice(i + 1)); } if (ask.has('grille')) hall.grille(true, true); shape.panes.push(...hall.look.shapes.far!.panes); } else if (kit && dressed) { for (const p of dressed.pieces) build(p, kit, street, painted); theatreOf(plan)(kit); } else if (place === 'gorge') gorge(shape, street); else if (sun) sunny(shape, street, green, linen, sails, has('goods'), wares); else if (place === 'tower') tower(shape); else if (rack) wall(shape, set, ask.get('side') !== 'today'); else lane(shape, street);
   const [scans, dirt, rooms, atlas] = await Promise.all([Scans.load(renderer, SCANS.map((s) => s.id), phone), dirtPictures(), roomPictures(), boardAtlas(shape.boards)]);
   // the city's own light on the deep street (?without=air: the plain one of this test ground, which the lane still has)
-  const air = day || (place === 'gorge' && has('air')) ? new CityAir(renderer, scene, { solids: solidsOf(day ? SUNNY_BOXES : GORGE_BOXES), lamps: shape.lamps, clock: Number(ask.get('clock') ?? (day ? SUNNY_CLOCK : 16.8)), weather: has('rain') && !day ? 'rain' : 'dry', phone, without: new Set([...without, ...(day ? ['rain', 'mirror'] : [])].map((w) => ({ shadows: 'sun', lamps: 'near' })[w] ?? w)) }) : null;
+  const air = day || kit || (place === 'gorge' && has('air')) ? new CityAir(renderer, scene, { solids: hall ? hall.solids.map(({ yaw, ...q }) => ({ ...q, rot: { x: 0, y: Math.sin((yaw ?? 0) / 2), z: 0, w: Math.cos((yaw ?? 0) / 2) } })) : dressed ? dressed.solids : solidsOf(day ? SUNNY_BOXES : GORGE_BOXES), lamps: shape.lamps, clock: Number(ask.get('clock') ?? (hall ? 20.4 : day ? SUNNY_CLOCK : 16.8)), weather: has('rain') && !day && !hall ? 'rain' : 'dry', phone, without: new Set([...without, ...(day ? ['rain', 'mirror'] : [])].map((w) => ({ shadows: 'sun', lamps: 'near' })[w] ?? w)) }) : null;
   const now = weather(), mirror = air ? air.mirror : has('mirror') && (place === 'lane' || place === 'gorge') ? streetMirror(scene, 0) : null, fog = air ? null : mist();
+  if (air && hall) air.storm.wet = 1;
   if (air) { Object.assign(now, air.weather()); scene.background = null; }
   const lamps = air ? null : new Lamps(renderer, scene, shape.lamps, has('lamps') ? 128 : 1);
   const light = air ? null : sky(scene, has('shadows'));
@@ -55,9 +70,11 @@ export async function openStand(canvas: HTMLCanvasElement, ask = new URLSearchPa
     if (SharedMeshes) { const all = new SharedMeshes(m, { shadow: casts }); all.add(m.name, g, new THREE.Matrix4()); scene.add(all.group); return; }
     const mesh = new THREE.Mesh(g, m); mesh.castShadow = casts; mesh.receiveShadow = shade; mesh.frustumCulled = false; scene.add(mesh); };
   add(shape.build(), scanMaterial(scans, dirt, now));
+  if (hall) { const at = new THREE.Matrix4(), skin = scanMaterial(scans, dirt, now); for (const g of [hall.look.shapes.far!.build(), ...hall.look.movers.flatMap((m) => { m.at(0, at); return at.elements[13]! < -1000 ? [] : [m.shape.build().applyMatrix4(at)]; })]) add(g, skin); }
+  if (hall) scene.add(await (await import('../market/prints')).printed(hall.prints)); if (painted.length) scene.add(await streetPrints(painted)); if (kit && !hall) { const own = await (await import('../street/by-hand')).handMesh(plan.id); if (own) scene.add(own); }
   if (street.triangles) add(street.build(), scanMaterial(scans, dirt, now, mirror ? { mirror: mirror.read } : {}));
   let leaves: Leaves | null = null, washing: Leaves | null = null, sail: Leaves | null = null;
-  if (day && air) { const way = toSun(air.hours.hour);
+  if ((day || kit) && air) { const way = toSun(air.hours.hour);
     if (sails.triangles) { sail = awningMaterial(await awningSheets(), { toSun: way }); add(sails.build(), sail.material); }
     if (linen.triangles) { washing = clothMaterial(await clothSheet(), { toSun: way }); add(linen.build(), washing.material); }
     if (wares.triangles) add(wares.build(), goodsMaterial(await goodsSheets(), { calm: 1 }));
@@ -68,13 +85,13 @@ export async function openStand(canvas: HTMLCanvasElement, ask = new URLSearchPa
   if (shape.boards.length) add(boardMesh(shape.boards, atlas), boardMaterial(atlas, dirt.noise, day ? { ...now, dirt: now.dirt.mul(.35) as never } : now), false);
   if (shape.bills.length) add(billMesh(shape.bills), await billMaterial(dirt.noise, now), false);
   const wet = !air && has('rain') && !rack ? rain() : null; if (wet) scene.add(wet.mesh);
-  const steam = has('steam') && (place === 'gorge' || day) ? steamMesh(day ? SUNNY_STEAM : GORGE_STEAM, shape.lamps, dirt.noise, air ? (p) => { const a = air.light.grids.air(p); const sky = air.light.sky.mul(a.sky.mul(.55).add(a.zenith.mul(.25))); return day && air.haze ? sky.add(vec3(air.haze.sunLight as never).mul(.11)) : sky; } : undefined, air ? (p) => air.power.at(p) : undefined) : null; if (steam) scene.add(steam.mesh);
+  const steam = has('steam') && (place === 'gorge' || sun) ? steamMesh(day ? SUNNY_STEAM : GORGE_STEAM, shape.lamps, dirt.noise, air ? (p) => { const a = air.light.grids.air(p); const sky = air.light.sky.mul(a.sky.mul(.55).add(a.zenith.mul(.25))); return day && air.haze ? sky.add(vec3(air.haze.sunLight as never).mul(.11)) : sky; } : undefined, air ? (p) => air.power.at(p) : undefined) : null; if (steam) scene.add(steam.mesh);
   if (ask.has('crowd')) { const body = new THREE.CapsuleGeometry(.24, 1.2, 24, 80), crowd = new THREE.InstancedMesh(body, new THREE.MeshStandardNodeMaterial({ color: 0x1b1c20, roughness: .7 }), 48), m = new THREE.Matrix4(); for (let i = 0; i < 48; i++) crowd.setMatrixAt(i, m.makeTranslation(Math.sin(i * 7.3) * 2.6, .85, -4 - i * 1.3)); crowd.castShadow = true; scene.add(crowd); }
   const dark = darkPicture(renderer, scene, camera, { phone, shade: has('shade'), glow: has('glow'), grade: has('grade'), steady: has('steady'), haze: has('haze') ? air ? air.haze?.apply : fog!.apply : undefined });
   // the sun wants another film than the deep: open shade, honest colours, no dark corners
   // (and hardly a glow: in the sun it was a grey veil over the whole street, blacks at 32 of 255 where the target has 21)
   if (day) { const t = dark.tone; t.exposure.value *= 1.044; if (t.glow) { t.glow.value *= .75; t.glowFrom.value = 6; } t.contrast.value *= .638; t.saturation.value *= 1.22; t.corners.value *= .35; (t.shadow.value as THREE.Vector3).set(.92, 1, 1.19); (t.light.value as THREE.Vector3).set(1.02, .995, 1.02); }
-  air?.dress(dark);
+  if (place === 'gorge') deepFilm(dark.tone); air?.dress(dark);
   // (house behind house across the drop: each paler than the one before it)
   if (day && air?.haze) (air.haze.clear.value as THREE.Vector2).set(66, 190);
   // one hard sun: its edge on the ground is a hand wide
@@ -86,7 +103,7 @@ export async function openStand(canvas: HTMLCanvasElement, ask = new URLSearchPa
   size(); addEventListener('resize', size);
   const aim = (s: Spot): void => { camera.fov = s.fov ?? 60; camera.position.set(...s.eye as [number, number, number]); camera.rotation.set(s.pitch * Math.PI / 180, s.yaw * Math.PI / 180, 0, 'YXZ'); camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); if (!air) { scene.environment = surroundings(renderer, shape.lamps, camera.position); scene.environmentIntensity = .55; } };
   if (place === 'gorge' && fog && light) { fog.open(); light.fill.intensity = .42; light.slit.intensity = .12; scene.background = new THREE.Color(1.1, 1.45, 1.85); }
-  aim(place === 'gorge' ? GORGE_SPOT : day ? SUNNY_SPOT : rack ? WALL.spot(Number(ask.get('from') ?? 1), ground) : SPOTS[ask.get('spot') ?? (place === 'tower' ? 'tower' : 'lane')]);
+  aim(hall ? MARKET_SPOTS.market : kit ? Object.values(spots)[0]! : place === 'gorge' ? GORGE_SPOT : day ? SUNNY_SPOT : rack ? WALL.spot(Number(ask.get('from') ?? 1), ground) : SPOTS[ask.get('spot') ?? (place === 'tower' ? 'tower' : 'lane')]);
   let reading: (() => void) | null = null;
   let moving = true, last = performance.now(), frames = 0, busy: number[] | null = null;
   const ticks: Stand['ticks'] = []; let seconds = 0;
@@ -117,7 +134,7 @@ export async function openStand(canvas: HTMLCanvasElement, ask = new URLSearchPa
     busy = []; await settle(n); const all = busy.sort((a, b) => a - b); busy = null;
     return { draws, triangles, processor: all[Math.floor(all.length / 2)], worst: all[Math.floor(all.length * .95)] };
   };
-  const all: Record<string, Spot> = day ? { sunny: SUNNY_SPOT } : { ...SPOTS, gorge: GORGE_SPOT };
+  const all: Record<string, Spot> = hall ? MARKET_SPOTS : kit ? spots : day ? { sunny: SUNNY_SPOT } : { ...SPOTS, gorge: GORGE_SPOT };
   Object.assign(window, { THREE, __stand: { renderer, scene, camera, dark, now, air, lamps, light, shape, scans, fog, settle, time, alone, frame, info: () => ({ draws: renderer.info.render.drawCalls, triangles: shape.triangles + street.triangles, lamps: shape.lamps.length, panes: shape.panes.length, scans: scans.bytes }) },
     __camera: { spots: Object.keys(all), hold: async (s: Spot) => { aim(s); await settle(90); }, go: async (name: string) => { aim(all[name]); await settle(90); }, freeze: (still: boolean) => { moving = !still; } } });
   // nothing here moves, so its shadows are drawn once. Else they are drawn anew for the eye and again for the mirror

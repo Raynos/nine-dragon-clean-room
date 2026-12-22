@@ -18,7 +18,7 @@ export function places(seed, count) {
 }
 
 /** Under a dry awning in the deep street, looking up past its edge: cloth, lamps and black all in one frame. */
-export const AWNING = { eye: [4.9, 1.65, -4.1], yaw: 54, pitch: 14, fov: 78 };
+export const AWNING = { eye: [4.9, 1.65, -4.1], yaw: 54, pitch: 7, fov: 78 };
 
 async function main() {
   const { values: arg } = parseArgs({ options: { at: { type: 'string' }, out: { type: 'string' }, random: { type: 'string', default: '8' }, seed: { type: 'string', default: '3' }, with: { type: 'string', default: '' }, hour: { type: 'string', default: 'deep' }, session: { type: 'string' } } });

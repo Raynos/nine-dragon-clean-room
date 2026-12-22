@@ -5,6 +5,7 @@ import { GOLD, GREEN, PINK, RED, TEAL, VIOLET, WARM, arch, awning, balcony, cove
 import { aerial, airBox, cage, creeper, greens, homeBalcony, leanTo, line, tank, washing } from '../doors/hanging';
 import type { Paint, Shape, V3 } from '../parts/shape';
 import type { Steam } from '../parts/steam';
+import { farCity, type Far } from './canyon';
 import { BAY, dice, house, type Kind, type RGB, type Spot } from './street';
 
 export type Box = readonly [low: V3, high: V3];
@@ -23,8 +24,12 @@ const BLOCKS: Block[] = (() => {
   for (let i = 0; i < LAYERS; i++) for (const side of [-1, 1] as const) out.push({ side, x: 7 + ((i + (side > 0 ? 1 : 0)) % 2) * 3.8 + i * .35 + r() * 1.4, z0: BACK - i * STEP, z1: BACK - (i + 1) * STEP, high: 40 + i * 5 + r() * 24, seed: i * 2 + (side > 0 ? 1 : 0) });
   return out;
 })();
-/** The gorge bends: what closes the view is more city, wall behind wall, each higher than the one before. */
-const ENDS = [{ x: -13, wide: 24, z: BACK - 7 * STEP, high: 46 }, { x: 15, wide: 26, z: BACK - 8.5 * STEP, high: 60 }, { x: -4, wide: 56, z: BACK - LAYERS * STEP, high: 84 }, { x: 24, wide: 60, z: BACK - (LAYERS + 3) * STEP, high: 112 }] as const;
+/** The gorge bends: what closes the view is more city, tower behind tower, each higher and paler than the one before. Between
+ *  the last two is a slit, and only there the day comes down. A list of this test ground, not of any real place. */
+const ENDS: readonly Far[] = [
+  { x: -10, z: BACK - 5 * STEP, wide: 11, high: 88, seed: 1 }, { x: 10, z: BACK - 6 * STEP, wide: 11, high: 108, seed: 2 }, { x: -6.5, z: BACK - 7.5 * STEP, wide: 11, high: 128, seed: 3 }, { x: 8.5, z: BACK - 9 * STEP, wide: 11, high: 150, seed: 4 },
+  { x: -31, z: BACK - LAYERS * STEP, wide: 56, high: 185, seed: 5 }, { x: 33, z: BACK - (LAYERS + 1) * STEP, wide: 56, high: 205, seed: 6 }, { x: 0, z: BACK - (LAYERS + 3) * STEP, wide: 40, high: 105, seed: 7 },
+];
 interface Way { z: number; y: number; kind: 'arch' | 'covered' }
 const WAYS: Way[] = (() => {
   const r = dice(5), out: Way[] = [{ z: -24, y: 13, kind: 'arch' }];
@@ -91,7 +96,7 @@ export function farWall(s: Shape, wide: number, high: number, seed: number, near
   };
   // By day nothing hides a bare wall. Every bay carries three to five things, with dice of their own, so that the night's walls stay.
   const clutter = (k: Stack, z: number, y: number, f: number, at: number): void => {
-    const e = dice(seed * 977 + at * 131 + f * 17), W = k.x1 - k.x0, mid = (k.x0 + k.x1) / 2, tall = k.floor, cheap = far || e() < .3, n = (): number => ++one;
+    const e = dice(seed * 977 + at * 131 + f * 17), W = k.x1 - k.x0, mid = (k.x0 + k.x1) / 2, tall = k.floor, cheap = far || e() < (o.day ? .3 : .8), n = (): number => ++one;
     const other = (o.skins ?? SKINS)[Math.floor(e() * (o.skins ?? SKINS).length)];
     if (e() < .7) patch(s, k.x0 + W * (.25 + e() * .5), y + tall * (.2 + e() * .6), z + .007, W * (.16 + e() * .2), tall * (.12 + e() * .2), { scan: other[0], tint: other[1].map((c) => c * (1.1 + e() * .8)) as unknown as RGB, grime: .8 }, e);
     // pipes at the edge of each house: old iron, some of it new, each with rust below its clamps
@@ -150,7 +155,7 @@ export function farWall(s: Shape, wide: number, high: number, seed: number, near
           s.at([mid, y + .1, z], 0, () => homeBalcony(s, { wide: W * .86, seed: ++one, far }));
         } else { windowAt(k.x0 + W * (.15 + r() * .3), sill + .2, z + .012, .6 + r() * .3, .6 + r() * .4); s.at([k.x1 - .7, y + .4, z], 0, () => airBox(s, { seed: ++one, far })); }
         if (way > .26 && way < .5) { if (what < .4) s.at([mid, y + tall - .2, z], 0, () => washing(s, { wide: W * .8, seed: ++one, far })); else if (what < .65) s.at([mid, y + .35, z], 0, () => greens(s, { wide: W * .7, seed: ++one, far })); }
-        if (o.day && near) clutter(k, z, y, i * 9 + f, at); else if (o.dots) dots(k, z, y, i * 9 + f, at);
+        if (near && (o.day || (y < 26 && (seed > 300 || seed % 50 < 4) && (at + i + f) % 3))) clutter(k, z, y, i * 9 + f, at); else if (o.dots) dots(k, z, y, i * 9 + f, at);
         // where a house stands out from its neighbour, its side has a window too: seen along a wall, those are the ones that show
 const past = toEye ? outAt(beside, y + tall / 2) : 9, free = z - past; if (free > .6) {
           const n = free > 1.7 ? 2 : 1, one = free / n, X = toEye < 0 ? k.x0 : k.x1, way2: V3 = toEye < 0 ? [0, 0, 1] : [0, 0, -1];
@@ -198,9 +203,14 @@ export const GORGE_BOXES: Box[] = [
  *  nearly round, as in 02b, and only the deck over it is thin: flat ones were what four judges of five named first. */
 function crossing(s: Shape, span: number, seed: number, near: boolean): void {
   const r = dice(seed + 60), rise = Math.min(8.5, span * .43), top = rise + .34, half = span / 2;
-  s.at([0, -top, 0], 0, () => arch(s, { span: span - .8, rise, deep: 2, over: .34, foot: .6, steps: near ? 26 : 18, paint: { scan: 'concrete-stained', tint: [1.7, 1.85, 2], wet: 1, grime: .5 } }));
+  s.at([0, -top, 0], 0, () => arch(s, { span: span - .8, rise, deep: 2, over: .34, foot: .6, steps: near ? 26 : 18, paint: { scan: 'concrete-stained', tint: [.86, .88, .94], wet: 1, grime: .8 } }));
   for (const z of [-1.05, 1.05]) rail(s, [[-half, .22, z], [half, .22, z]], { every: near ? 1.5 : 2.4, paint: { scan: 'metal-flaking', tint: [.6, .62, .66], wet: 1, grime: .5 } });
   s.box([-half, .02, 1.25], [half, .055, 1.29], { scan: 'plain', tint: [1, .66, .34], glow: .1 });
+  // two pipes along the side that is seen from the street, held by straps, and one that comes down where the bridge meets the wall
+  const pipe: Paint = { scan: 'metal-flaking', tint: [.5, .48, .5], wet: 1, grime: .9 }, sides = near ? 8 : 5;
+  for (const [y, q] of [[-.22, .13], [-.52, .08]] as const) s.tube([[-half, y, 1.2], [half, y, 1.2]], q, pipe, sides);
+  for (let x = -half + 1; x < half; x += near ? 2.2 : 4) s.box([x - .05, -.64, 1], [x + .05, -.04, 1.36], pipe, { skip: 'z' });
+  const down = r() < .5 ? -half + .9 : half - .9; s.tube([[down, -.3, 1.3], [down, -rise * .8, 1.3]], .1, pipe, sides);
 }
 
 export function gorge(s: Shape, wet: Shape = s): void {
@@ -209,9 +219,19 @@ export function gorge(s: Shape, wet: Shape = s): void {
   s.at([HALF, 0, BACK], -90, () => house(s, SHOPS, FLOORS, 34, Array.from({ length: SHOPS }, (_, i) => right[(SHOPS - 1 - i) % right.length]), full));
   // homes on top of the near houses
   for (const side of [-1, 1] as const) s.at([side * (HALF + .5), TALL, (NEAR + BACK) / 2 - 3], side < 0 ? 90 : -90, () => farWall(s, NEAR - BACK - 6, side < 0 ? 26 : 21, side < 0 ? 301 : 303, true, side, false));
-  wet.quad([-HALF, 0, 12], [HALF, 0, 12], [HALF, 0, BACK], [-HALF, 0, BACK], { scan: 'paving-slabs', tint: [.62, .64, .7], wet: 1, grime: .55 });
-  wet.quad([-24, 0, BACK], [24, 0, BACK], [24, 0, BACK - LAYERS * STEP], [-24, 0, BACK - LAYERS * STEP], { scan: 'paving-slabs', tint: [.62, .64, .7], wet: 1, grime: .55 });
+  wet.quad([-HALF, 0, 12], [HALF, 0, 12], [HALF, 0, BACK], [-HALF, 0, BACK], { scan: 'paving-slabs', tint: [.4, .39, .42], wet: .74, grime: .7 });
+  wet.quad([-24, 0, BACK], [24, 0, BACK], [24, 0, BACK - LAYERS * STEP], [-24, 0, BACK - LAYERS * STEP], { scan: 'paving-slabs', tint: [.4, .39, .42], wet: .74, grime: .7 });
   for (const x of [-HALF, HALF - .5]) s.box([x, 0, BACK], [x + .5, .12, 12], { scan: 'concrete-plain', tint: [.7, .7, .74], wet: 1, grime: .8 }, { bevel: .02, skip: 'yzZ' });
+
+  // what people have hung on the near houses: between the shops and the third floor hardly a metre of wall is left bare
+  const h = dice(902); let hung = 9000;
+  for (const side of [-1, 1] as const) for (const y of [4.1, 7.05]) for (let z = NEAR - 1.4; z > BACK + 1; z -= 1.5 + h() * .9) {
+    const k = h(), far = z < -9; s.at([side * HALF, y, z], side < 0 ? 90 : -90, () => {
+      if (k < .36) airBox(s, { seed: ++hung, far }); else if (k < .58) s.at([0, 2.3, 0], 0, () => washing(s, { wide: 1.5 + h() * .7, seed: ++hung, far })); else if (k < .76) greens(s, { wide: 1.2 + h() * .6, seed: ++hung, far }); else if (k < .92) s.at([0, 2.1, 0], 0, () => leanTo(s, { wide: 1.4 + h() * .6, seed: ++hung, far }));
+      s.tube([[-.8, -.1, .1], [-.8, 2.7, .1]], .035 + h() * .04, { scan: 'metal-flaking', tint: [.75, .66, .6], wet: .9, grime: .9 }, 6);
+    });
+  }
+  for (const side of [-1, 1] as const) for (let i = 0; i < 5; i++) { const y = 6.6 + (i % 3) * .1 + (i > 2 ? 2.8 : 0), sag = .12 + h() * .3; s.tube(Array.from({ length: 13 }, (_, j): V3 => [side * (HALF - .1 - i * .02), y - Math.abs(Math.sin(j / 12 * Math.PI * 4)) * sag, NEAR - (NEAR - BACK) * j / 12]), .013, { scan: 'plain', tint: [.02, .02, .024] }, 4); }
 
   // big single characters on brackets over the street
   const signs: [string, RGB, RGB, number, number, number, number][] = [['麵', RED, RED, -1, -5.6, 4.5, 2.1], ['茶', PINK, PINK, -1, -12.5, 4.3, 1.5], ['藥', PINK, VIOLET, 1, -14.2, 4.3, 1.75], ['酒', GREEN, GREEN, 1, -11.4, 6, 1.7], ['押', GOLD, RED, 1, -3.2, 4.5, 1.9], ['冰', TEAL, TEAL, -1, -16.4, 6.4, 1.4]];
@@ -229,13 +249,17 @@ export function gorge(s: Shape, wet: Shape = s): void {
       else { s.box([x - .32, y, z - .08], [x + .32, y + 1.5 + r(), z], { scan: 'metal-flaking', tint: [.3, .3, .32], wet: .8, grime: 1 }); s.box([x - .2, y + .15, z], [x + .2, y + 1.3, z + .02], { scan: 'plain', tint: c, glow: .09 }); s.lamp({ at: [x, y + 1, z + .8], colour: c, power: 14, reach: 9, kind: 'sign' }); }
     }
   }
-  ENDS.forEach((e, i) => s.at([e.x, 0, e.z], 0, () => farWall(s, e.wide, e.high, 700 + i, false, 0)));
+  farCity(s, ENDS, 3.2);
   for (const [i, w] of WAYS.entries()) {
     const at = BLOCKS.filter((b) => w.z <= b.z0 && w.z > b.z1), span = at.length ? at[0].x + at[1].x : HALF * 2, mid = at.length ? (at[1].x - at[0].x) / 2 : 0;
     if (w.kind === 'covered') s.at([mid, w.y, w.z], 0, () => coveredBridge(s, { long: span + .8, wide: 2.8, seed: i, roof: i % 2 ? 'tin' : 'tiles' }));
     else s.at([mid, w.y, w.z], 0, () => crossing(s, span + 1.2, i, w.z > -90));
     if (i) s.lamp({ at: [mid, w.y - 1.2, w.z + 1.6], colour: WARM, power: 24, reach: 10, kind: 'lamp' });
   }
+
+  // every open shop throws its light out over the kerb: whoever stands near one has a warm side, and the wet stone before it a warm path
+  const thrown: RGB[] = [WARM, PINK, WARM, WARM, RED];
+  for (const side of [-1, 1] as const) for (let i = 0; i < SHOPS; i++) s.lamp({ at: [side * (HALF - 1.1), 2.25, NEAR - BAY * (i + .5)], colour: thrown[(i + (side > 0 ? 2 : 0)) % 5]!, power: thrown[(i + (side > 0 ? 2 : 0)) % 5] === WARM ? 26 : 16, reach: 6.5, kind: 'room' });
 
   // tables in front of the noodle shop, lanterns on wires, a kerb of stools
   for (const [x, z] of [[-HALF + 2, -1.2], [-HALF + 2.2, -4.4]] as const) { s.box([x - .45, .7, z - .7], [x + .45, .76, z + .7], { scan: 'wood-planks', tint: [.8, .6, .5], wet: .7 }, { bevel: .012 }); for (const a of [-1, 1]) for (const b of [-1, 1]) s.box([x + a * .38 - .03, 0, z + b * .6 - .03], [x + a * .38 + .03, .7, z + b * .6 + .03], { scan: 'wood-dark', tint: [1.2, .7, .5], wet: .5 }, { skip: 'yY' }); for (const b of [-.35, .4]) s.at([x + .85, 0, z + b], 0, () => stool(s)); }
