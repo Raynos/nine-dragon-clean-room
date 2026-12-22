@@ -1,0 +1,71 @@
+{
+  "exactTarget": "ultra-rainfilm-materials.celadon-crazed-tile",
+  "previousSources": {
+    "art/nine-dragon-catalogue/packs/ultra-rainfilm-materials/rainfilm-editable-source.zip": {
+      "gitBlob": "a365975d91e77251b2c3ebce50e18c9ec7d7a354",
+      "commit": "d09d47691c28822419892298136e7556553fe848"
+    },
+    "art/nine-dragon-catalogue/packs/ultra-rainfilm-materials/rainfilm-pbr-maps.zip": {
+      "gitBlob": "ea3f6e7fb76bdb1392a73e28e9f7a977026ca62d",
+      "commit": "d09d47691c28822419892298136e7556553fe848"
+    }
+  },
+  "actualGLBCount": 0,
+  "runtimeFXCount": 0,
+  "materialTargetCount": 1,
+  "verifiedDeterministicMapRebake": true,
+  "proof": {
+    "size": 1024,
+    "repeatMeters": [
+      1.2,
+      1.2
+    ],
+    "tiles": [
+      6,
+      6
+    ],
+    "seed": 8142,
+    "mipPolicy": "wrap repeat, linear mipmap; optional height not fed to render proof",
+    "nearNormalOpenGL": true,
+    "tricount": 0,
+    "materialTargets": 1,
+    "medianGlazeRoughness": 0.3395432193237333,
+    "medianMortarRoughness": 0.8435252501866736,
+    "heightRangeM": [
+      -0.0025663427532107404,
+      0.0012082850191607358
+    ],
+    "boundaryHeightJumpP99m": [
+      1.9927088568732384e-06,
+      1.8028228435102525e-06
+    ],
+    "images": [
+      {
+        "path": "celadon-basecolor.png",
+        "sha256": "e5c5b875efc49816acede5b6a58da0e5ab9145df3f3a0f075179a6f9b252ed8d",
+        "bytes": 522323
+      },
+      {
+        "path": "celadon-normal-gl.png",
+        "sha256": "49c5a842b26bfec348e2dcfbb3419c9c4aff5735d8af9b80b6923b35f9154022",
+        "bytes": 603027
+      },
+      {
+        "path": "celadon-orm.png",
+        "sha256": "1e97b8f209fc483b2d8941d16ad8c36e39d8199a5a47e706d2b06fa4b2f515c3",
+        "bytes": 348772
+      },
+      {
+        "path": "celadon-height-16.png",
+        "sha256": "27b02c6c142a505e1507a596323468d6880ac2c59b946a8f23c9675ba2373b13",
+        "bytes": 1388483
+      }
+    ]
+  },
+  "channels": {
+    "baseColor": "sRGB",
+    "normal": "linear OpenGL +Y",
+    "ORM": "linear R=AO G=roughness B=non-metal 0",
+    "height": "linear unsigned uint16 sample, 0.007*sample-0.004 meters"
+  }
+}

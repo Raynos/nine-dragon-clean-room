@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T09:52:50.240736+00:00",
+  "updated": "2026-12-22T09:56:12.044454+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -23300,10 +23300,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-provisioner-interiors",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-provisioner-interiors-harbor-sparrow-lantern-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-provisioner-interiors"
+      ]
     },
     {
       "id": "cc0-provisioner-interiors.wicker-basket-02",
@@ -23340,10 +23343,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-provisioner-interiors",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/garnet-finch-provisioner-enamel-pot",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-provisioner-interiors"
+      ]
     },
     {
       "id": "cc0-provisioner-interiors.chinese-stool",
@@ -25029,10 +25035,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-skycourt-horticulture",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-windward-sword-hanging-fern-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-skycourt-horticulture"
+      ]
     },
     {
       "id": "ultra-skycourt-horticulture.fluted-hosta-planter",
@@ -26507,10 +26516,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-upper-walk-furniture",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-ledger-commode-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-upper-walk-furniture"
+      ]
     },
     {
       "id": "ultra-carp-pond-household.carp-pond-ginger-jar",
@@ -28023,10 +28035,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material maps",
-      "scope": "Original material bundle, not modeled geometry",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainfilm-materials",
+      "scope": "Remastered standalone tileable material, prior source preserved; native PBR and material repeat proof; no mesh exports or integration",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-tidemark-celadon-material-v2",
       "preview": null,
-      "acceptance": "Editable metric source, actual visual proof, map/LOD tests, attribution/provenance."
+      "acceptance": "Editable metric source, actual visual proof, map/LOD tests, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainfilm-materials"
+      ]
     },
     {
       "id": "ultra-rainfilm-materials.rainfilm-concrete",
@@ -28160,10 +28175,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainfilm-relief-panels",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pump-cathedral-rainglass-11-drain-court-concrete-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainfilm-relief-panels"
+      ]
     },
     {
       "id": "ultra-river-reed-seating.threshold-shoe-bench",
@@ -30524,6 +30542,122 @@
     }
   ],
   "packs": [
+    {
+      "name": "Rainglass 11 Drain Court Concrete · Pump Cathedral",
+      "desc": "Crisp cast-concrete slab with genuinely depressed pockets, dry aggregate and selective live clearcoat. Three metric tiers preserve the 1.10×1.10m floor module and verified adjoining edges. Six native service-court instances and a matched source replay of the exact old GLB. Standalone floor art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pump-cathedral-rainglass-11-drain-court-concrete-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pump-cathedral-rainglass-11-drain-court-concrete-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pump-cathedral-rainglass-11-drain-court-concrete-v2-2.webp",
+        "previews/ultra-pump-cathedral-rainglass-11-drain-court-concrete-v2-3.webp",
+        "previews/ultra-pump-cathedral-rainglass-11-drain-court-concrete-v2-4.webp",
+        "previews/ultra-pump-cathedral-rainglass-11-drain-court-concrete-v2-5.webp",
+        "previews/ultra-pump-cathedral-rainglass-11-drain-court-concrete-v2-6.webp",
+        "previews/ultra-pump-cathedral-rainglass-11-drain-court-concrete-v2-7.webp",
+        "previews/ultra-pump-cathedral-rainglass-11-drain-court-concrete-v2-8.webp",
+        "previews/ultra-pump-cathedral-rainglass-11-drain-court-concrete-v2-9.webp",
+        "previews/ultra-pump-cathedral-rainglass-11-drain-court-concrete-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Harbor Sparrow • West Market counter lantern",
+      "desc": "P0 West Market counter lantern in blue-green timber with warm four-sided glass, sculpted copper cap, actual loop opening, fixed door fittings and raised brass maker swallows. Three verified LODs stay in the exact archived fit; matched views use credited original kit companions.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-provisioner-interiors-harbor-sparrow-lantern-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/cc0-provisioner-interiors-harbor-sparrow-lantern-v2-1.webp",
+      "morePreviews": [
+        "previews/cc0-provisioner-interiors-harbor-sparrow-lantern-v2-2.webp",
+        "previews/cc0-provisioner-interiors-harbor-sparrow-lantern-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Kingfisher Ledger • Tea Terraces Lacquer Commode",
+      "desc": "Carved rosewood console with three separate inset lacquer and brass drawers, true ring openings and gently splayed stiles. Exact credited CC0 donor frame and stage placement retained; entirely new meshes and maps.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-ledger-commode-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-kingfisher-ledger-commode-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-kingfisher-ledger-commode-v2-2.webp",
+        "previews/ultra-kingfisher-ledger-commode-v2-3.webp",
+        "previews/ultra-kingfisher-ledger-commode-v2-4.webp",
+        "previews/ultra-kingfisher-ledger-commode-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Rain Works • Tidemark Celadon tile material",
+      "desc": "Original repeating 1.2 m field of six-by-six crazed celadon tiles. Four deterministic 1024 maps: sRGB base color, OpenGL normal, linear AO/roughness/metallic, and optional 16-bit height. Native tiled wall/floor, raking and normal-disabled controls. One material target, no exported GLBs or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-tidemark-celadon-material-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 1,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-rainworks-tidemark-celadon-material-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rainworks-tidemark-celadon-material-v2-2.webp",
+        "previews/ultra-rainworks-tidemark-celadon-material-v2-3.webp",
+        "previews/ultra-rainworks-tidemark-celadon-material-v2-4.webp"
+      ]
+    },
+    {
+      "name": "Garnet Finch 04 | Provisioner's Enamel Pot",
+      "desc": "Garnet enamel vessel with continuous cream interior, separately seated lid and real open side loops. Three validated LODs and exact same-camera comparison to the archived Pot Enamel 01 (Kuutti Siitonen, Poly Haven CC0-1.0). Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/garnet-finch-provisioner-enamel-pot",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/garnet-finch-provisioner-enamel-pot-1.webp",
+      "morePreviews": [
+        "previews/garnet-finch-provisioner-enamel-pot-2.webp",
+        "previews/garnet-finch-provisioner-enamel-pot-3.webp",
+        "previews/garnet-finch-provisioner-enamel-pot-4.webp",
+        "previews/garnet-finch-provisioner-enamel-pot-5.webp",
+        "previews/garnet-finch-provisioner-enamel-pot-6.webp",
+        "previews/garnet-finch-provisioner-enamel-pot-7.webp",
+        "previews/garnet-finch-provisioner-enamel-pot-8.webp",
+        "previews/garnet-finch-provisioner-enamel-pot-9.webp"
+      ]
+    },
+    {
+      "name": "Cloud Terrace • Windward Sword 09 hanging fern",
+      "desc": "Exact-envelope Skycourt fern remaster with a real terracotta basin, open bronze hangers and three jute slings. Eighteen fronds of intentionally shaped, paired pinnae, with the same leaf arrangement in all three independently retessellated tiers. Original and far-detail native comparisons; wall, beam and hook are proof only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-windward-sword-hanging-fern-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cloud-terrace-windward-sword-hanging-fern-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cloud-terrace-windward-sword-hanging-fern-v2-2.webp",
+        "previews/ultra-cloud-terrace-windward-sword-hanging-fern-v2-3.webp",
+        "previews/ultra-cloud-terrace-windward-sword-hanging-fern-v2-4.webp",
+        "previews/ultra-cloud-terrace-windward-sword-hanging-fern-v2-5.webp",
+        "previews/ultra-cloud-terrace-windward-sword-hanging-fern-v2-6.webp",
+        "previews/ultra-cloud-terrace-windward-sword-hanging-fern-v2-7.webp"
+      ]
+    },
     {
       "name": "West Market • Ember Finch No. 13 dustpan",
       "desc": "Legacy P0 original-fit West Market service prop. Vermilion enamel double-skin bowl, rolled rim and shaped zinc intake apron; shaped grip, open hanging eye and named brass/stenciled trim. Independently authored visual remaster with three verified geometry tiers, editable source and exact contextual comparison. Original donor Balen/Poly Haven CC0; no donor asset redistributed.",
