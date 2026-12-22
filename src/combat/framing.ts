@@ -18,10 +18,16 @@ const TOP = 2 * (M.bodyRadius + M.bodyHalfHeight);
  * the line it stands, what it costs to stand nearer to it, and the places it tries; where he will be in so long (s), so that it
  * begins to turn as he begins to dash past; how often it looks (s), and how hard it may turn; what a turn costs (a radian), so that he may dash past
  * her and it stays where it is, at the side of them both, and what it costs to be so far to the side; what it is worth to stay on the
- * side it is on; and how far from him toward the other the lens hangs, (`middle`: once
+ * side it is on; `far`: the boom once they are 4 m apart; `most`: no further to the side than this (rad); and how far from him toward the other the lens hangs, (`middle`: once
  * they are 4 m apart), how much longer the boom is while it swings round them, and how fast that goes with them (1/s).
  */
-const DUEL = { boom: 0.85, rise: -0.5, pitch: -0.1, level: 0.6, off: [0.34, 0.6, 0.9, 1.2, 1.45], turn: 0.3, beside: 0.08, aside: 0.5, line: 0.35, ahead: 0.2, every: 0.05, push: 60, hold: 0.25, between: 0.38, middle: 0.52, swing: 0.4, follow: 6 } as const;
+const SWING = { off: [0.34, 0.6, 0.9, 1.2, 1.45], turn: 0.3, most: 9, beside: 0.08, aside: 0.5, hold: 0.25 } as const;
+const SAME = { boom: 0.85, level: 0.6, line: 0.35, ahead: 0.2, every: 0.05, push: 60, swing: 0.4, follow: 6 } as const;
+/** a wide picture: behind his shoulder, with the skyline in its upper third. An upright one is narrow, and shows both of them from there only if it stands further off */
+const WIDE = { ...SAME, far: 1, rise: -0.58, pitch: -0.14, off: [0.35, 0.48, 0.6], turn: 0.12, most: 0.55, beside: 2, aside: 0.3, hold: 0.15, between: 0.3, middle: 0.42 } as const;
+const TALL = { ...SAME, ...SWING, far: 1.12, rise: -0.5, pitch: -0.1, between: 0.38, middle: 0.52 } as const;
+/** as he dashes, and for so long after it (s), the lens may stay where it is, beside them both: kept to his shoulder it would be thrown right round the two of them */
+const LOOSE = 0.7, WIDE_LOOSE = { ...WIDE, ...SWING } as const;
 /** where on the foe it looks, as shares of height and of radius */
 const POINTS = [[0.12, 0], [0.35, -0.7], [0.35, 0.7], [0.6, -0.7], [0.6, 0.7], [0.9, 0]] as const;
 
@@ -77,14 +83,15 @@ export class Framing {
 
   constructor(private cam: SpringCamera, private fight: Fight) {}
 
-  /** what the lens hangs on: him, and in a duel a place between the two, so that his dash does not carry the picture off with him (with a wall between them there is no such place). For cam.update() */
-  hangs(feet: Vec, dt: number): Vec {
+  /** what the lens hangs on: him, and in a duel a place between the two, so that his dash does not carry the picture off with him (with a wall between them there is no such place). For cam.update(). `floor`: how fast what they stand on goes through the world (m/s), or on a train it would be left behind */
+  hangs(feet: Vec, dt: number, floor?: { x: number; z: number }): Vec {
     const { foe, hub } = this;
     if (!this.duel) { hub.on = false; this.bring = 0; return feet; }
     // (he is never lost out of the picture: rather a piece of the other)
     const out = hub.on && dt > 0 && !this.keeps(feet); this.bring = damp(this.bring, out ? 1 : 0, out ? 14 : 2, dt);
-    const d = foe ? Math.hypot(foe.pos.x - feet.x, foe.pos.z - feet.z) : 0, k = foe && d < 7 && this.fight.clear({ x: feet.x, y: feet.y + 1.1, z: feet.z }, foe.chest) ? (DUEL.between + (DUEL.middle - DUEL.between) * clamp((d - 2.4) / 1.6, 0, 1)) * (1 - this.bring) : 0;
-    const x = feet.x + (foe ? (foe.pos.x - feet.x) * k : 0), z = feet.z + (foe ? (foe.pos.z - feet.z) * k : 0), e = hub.on && Math.hypot(hub.x - x, hub.z - z) < 4 ? 1 - Math.exp(-(DUEL.follow + 16 * this.bring) * dt) : 1;
+    if (floor && hub.on) { hub.x += floor.x * dt; hub.z += floor.z * dt; }
+    const d = foe ? Math.hypot(foe.pos.x - feet.x, foe.pos.z - feet.z) : 0, k = foe && d < 7 && this.fight.clear({ x: feet.x, y: feet.y + 1.1, z: feet.z }, foe.chest) ? (this.own.between + (this.own.middle - this.own.between) * clamp((d - 2.4) / 1.6, 0, 1)) * (1 - this.bring) : 0;
+    const x = feet.x + (foe ? (foe.pos.x - feet.x) * k : 0), z = feet.z + (foe ? (foe.pos.z - feet.z) * k : 0), e = hub.on && Math.hypot(hub.x - x, hub.z - z) < 4 ? 1 - Math.exp(-(this.own.follow + 16 * this.bring) * dt) : 1;
     hub.on = true; hub.x += (x - hub.x) * e; hub.z += (z - hub.z) * e;
     // (an upright phone is so narrow that his dash is out of it before the lens has come after him: there it hangs no further from him than the picture is wide)
     if (this.aspect < 1) { const { eye } = this.cam, most = 0.6 * this.aspect * Math.tan((this.cam.fov * Math.PI) / 360) * Math.hypot(feet.x - eye.x, feet.z - eye.z), a = hub.x - feet.x, b = hub.z - feet.z, l = Math.hypot(a, b); if (l > most) { hub.x = feet.x + (a / l) * most; hub.z = feet.z + (b / l) * most; } }
@@ -92,6 +99,8 @@ export class Framing {
   }
   /** how far the lens has gone over to him alone (0 to 1), and how wide the picture is */
   private bring = 0;
+  private loose = 0;
+  private get own(): typeof WIDE | typeof TALL | typeof WIDE_LOOSE { return this.aspect < 1 ? TALL : this.loose > 0 ? WIDE_LOOSE : WIDE; }
   private aspect = 16 / 9;
   /** he was in the last picture, from his knees to his hat, and not at the very edge of it */
   private keeps(feet: Vec): boolean {
@@ -100,17 +109,17 @@ export class Framing {
   }
   /** (that place goes after them and not with them: a dash past her would take the lens right by her) */
   private readonly hub = { x: 0, z: 0, on: false };
-  private get rise(): number { return this.duel ? DUEL.rise : FRAME.rise; }
+  private get rise(): number { return this.duel ? this.own.rise : FRAME.rise; }
 
   /** before cam.update() */
   update(dt: number, feet: Vec, aspect: number): void {
     const { cam, fight } = this, { shot } = cam; this.aspect = aspect;
     fight.halfView = Math.atan(Math.tan((cam.fov * Math.PI) / 360) * aspect) + 0.05;
-    this.choose(dt);
+    this.choose(dt); this.loose = fight.hero.dodging >= 0 ? LOOSE : this.loose - dt;
     const foe = fight.fighter.drawn === 'melee' && fight.hero.st !== 'glide' && fight.hero.st !== 'dive' ? this.foe : null;
     this.on = damp(this.on, foe ? 1 : 0, FRAME.blend, dt);
     const late = fight.director.tells.some((t) => !t.struck && t.foe.open && !fight.inView(t.foe)), free = cam.handsOff > (late ? FRAME.handsOffLate : FRAME.handsOff);
-    if ((this.wait -= dt) <= 0) { this.wait = this.duel ? DUEL.every : FRAME.every; if (foe) this.plan(foe, feet, aspect, free); else this.room(feet, aspect); }
+    if ((this.wait -= dt) <= 0) { this.wait = this.duel ? this.own.every : FRAME.every; if (foe) this.plan(foe, feet, aspect, free); else this.room(feet, aspect); }
     this.upFor -= dt;
     const over = this.wantOver, going = over > this.over;
     this.climb.to(over, going ? FRAME.up : FRAME.down, dt, FRAME.climbPush);
@@ -123,7 +132,7 @@ export class Framing {
     shot.side = this.duel ? -(aspect < 1 ? M.shoulderTall : M.shoulderWide) * this.on : aspect < 1 ? FRAME.sideTall * this.on : 0; // (a duel has two people in it: neither shoulder)
     // (an upright phone is close in while they are, and steps back for whoever runs at them from further off)
     const h = fight.hero.pos, off = Math.max(0, ...[foe, this.also, ...(foe ? fight.director.tells.filter((t) => !t.done && t.foe.alive).map((t) => t.foe) : [])].map((f) => (f ? Math.hypot(f.pos.x - h.x, f.pos.z - h.z) : 0)));
-    const [a, b] = FRAME.closeTall, near = this.duel ? DUEL.boom + DUEL.swing * clamp((Math.abs(angDiff(cam.yaw, this.wantYaw)) * (this.turning ? 1 : 0) - 0.3) / 0.9, 0, 1) : aspect < 1 ? FRAME.boomTall : FRAME.boom, want = near + (FRAME.boom - near) * clamp((off - a) / (b - a), 0, 1);
+    const [a, b] = FRAME.closeTall, near = this.duel ? this.own.boom + this.own.swing * clamp((Math.abs(angDiff(cam.yaw, this.wantYaw)) * (this.turning ? 1 : 0) - 0.3) / 0.9, 0, 1) : aspect < 1 ? FRAME.boomTall : FRAME.boom, want = near + ((this.duel ? this.own.far : FRAME.boom) - near) * clamp((off - a) / (b - a), 0, 1);
     // A narrow phone can cut the attacker out behind the player's shoulder
     // during a running blow. Let the arm out for the warning, ease it back
     // once the assailant crosses into the frame.
@@ -135,7 +144,7 @@ export class Framing {
     shot.tilt = this.tilt.from(shot.tilt).to(foe ? Math.max(this.wantTilt, this.floor(this.over) - cam.pitch) : this.restTilt, this.over > 0.3 ? FRAME.up : FRAME.ease, dt, FRAME.turnPush);
     if (dt <= 0) return;
     const on = foe && free && this.turning, d = on ? angDiff(cam.yaw, this.wantYaw) : 0, far = clamp((Math.abs(d) - 0.35) / 1.2, 0, 1), max = FRAME.turnRate + (FRAME.turnFar * (aspect < 1 ? FRAME.tallFar : 1) - FRAME.turnRate) * far;
-    this.rate = spin(this.rate, d, max, dt, !free ? FRAME.turnDrop : this.duel ? DUEL.push : FRAME.turnPush);
+    this.rate = spin(this.rate, d, max, dt, !free ? FRAME.turnDrop : this.duel ? this.own.push : FRAME.turnPush);
     if (this.rate) cam.ease(this.rate * dt);
     if (on && Math.abs(d) < 0.02) this.turning = false;
   }
@@ -189,21 +198,21 @@ export class Framing {
   private soon(foe: Foe): Vec { const t = foe.act ? FRAME.ahead : 0; return { x: foe.pos.x + foe.vel.x * t, y: foe.pos.y, z: foe.pos.z + foe.vel.z * t }; }
   private floor(over: number): number { return over > 0.3 ? FRAME.steepOver : FRAME.steep; }
   private plan(foe: Foe, feet: Vec, aspect: number, free: boolean): void {
-    const { cam, also } = this, will = this.soon(foe), v = this.fight.hero.vel, lead = this.duel ? DUEL.ahead : 0, to = Math.atan2(feet.x + v.x * lead - will.x, feet.z + v.z * lead - will.z), near = Math.hypot(feet.x - foe.pos.x, feet.z - foe.pos.z);
+    const { cam, also } = this, will = this.soon(foe), v = this.fight.hero.vel, lead = this.duel ? this.own.ahead : 0, to = Math.atan2(feet.x + v.x * lead - will.x, feet.z + v.z * lead - will.z), near = Math.hypot(feet.x - foe.pos.x, feet.z - foe.pos.z);
     let best = -Infinity, yaw = cam.yaw, tilt = this.wantTilt, side = 0, over = 0, longest = 0;
     const now = cam.shot.boom, fightAngle = this.fight.halfView * .7;
     const look = (y: number, s: number, up = 0) => {
       cam.shot.boom = up ? FRAME.overBoom : this.boom;
       // In a duel the attacker can fill the lens from behind the Courier.
       // Value a clear attack line, as well as the number of body points visible.
-      const reverse = also || near < .6 ? 0 : Math.max(0, Math.abs(angDiff(y, to)) - fightAngle) * (this.duel ? DUEL.beside : .35);
+      const reverse = also || near < .6 ? 0 : Math.max(0, Math.abs(angDiff(y, to)) - (this.duel ? Math.min(this.own.most, fightAngle) : fightAngle)) * (this.duel ? this.own.beside : .35);
       // (straight behind him his own back is in front of both blades, however much of the foe shows round it)
-      const behind = !this.duel || near < .6 || up ? 0 : DUEL.line * Math.max(0, 1 - Math.abs(angDiff(y, to)) / DUEL.aside);
+      const behind = !this.duel || near < .6 || up ? 0 : this.own.line * Math.max(0, 1 - Math.abs(angDiff(y, to)) / this.own.aside);
       for (const t of up ? FRAME.overTilt : FRAME.tilt) {
         const pitch = clamp(Math.max(cam.pitch + t, this.floor(up)), -1.35, 1.3), arm = cam.probe(feet, aspect, y, pitch, this.eye, this.rise + up + this.lift), whole = cam.boom(aspect);
         if (!up) longest = Math.max(longest, arm * whole);
-        const score = this.shows(foe, feet, aspect, y, pitch) - reverse - behind - FRAME.lostCost * this.lost(feet, aspect, y, pitch) + (also ? FRAME.second * this.shows(also, feet, aspect, y, pitch) : 0) - (this.duel ? DUEL.turn : FRAME.turnCost) * Math.abs(angDiff(cam.yaw, y)) - (this.duel ? DUEL.level * Math.abs(pitch - DUEL.pitch) : FRAME.tiltCost * Math.abs(t - FRAME.level)) - FRAME.shortCost * (up ? 0.5 : 1 - arm) - this.crowds(feet, aspect, pitch) - FRAME.overCost * up
-          + (s !== 0 && s === this.side ? (this.duel ? DUEL.hold : FRAME.hold) : 0) + (t === this.wantTilt ? FRAME.hold / 2 : 0) + (up && up === this.wantOver ? FRAME.hold : 0);
+        const score = this.shows(foe, feet, aspect, y, pitch) - reverse - behind - FRAME.lostCost * this.lost(feet, aspect, y, pitch) + (also ? FRAME.second * this.shows(also, feet, aspect, y, pitch) : 0) - (this.duel ? this.own.turn : FRAME.turnCost) * Math.abs(angDiff(cam.yaw, y)) - (this.duel ? this.own.level * Math.abs(pitch - this.own.pitch) : FRAME.tiltCost * Math.abs(t - FRAME.level)) - FRAME.shortCost * (up ? 0.5 : 1 - arm) - this.crowds(feet, aspect, pitch) - FRAME.overCost * up
+          + (s !== 0 && s === this.side ? (this.duel ? this.own.hold : FRAME.hold) : 0) + (t === this.wantTilt ? FRAME.hold / 2 : 0) + (up && up === this.wantOver ? FRAME.hold : 0);
         if (score > best) { best = score; yaw = y; tilt = t; side = s; over = up; }
       }
     };
@@ -215,7 +224,7 @@ export class Framing {
       if (free) for (const o of FRAME.round) for (const s of [1, -1]) look(to + o * s, s);
     }
     // (nose to nose there is no line to step off)
-    if (free && near > 0.6) for (const o of this.duel ? DUEL.off : FRAME.off) for (const s of o ? [1, -1] : [0]) look(to + o * s, s);
+    if (free && near > 0.6) for (const o of this.duel ? this.own.off : FRAME.off) for (const s of o ? [1, -1] : [0]) look(to + o * s, s);
     if (free && also) { const b = Math.atan2(feet.x - also.pos.x, feet.z - also.pos.z); look(to + angDiff(to, b) / 2, 0); look(b, 0); }
     cam.shot.boom = now;
     this.wantTilt = tilt;
