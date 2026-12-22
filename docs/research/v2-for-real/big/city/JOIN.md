@@ -1715,7 +1715,8 @@ can become: gaps and narrow places are opened in the sums, not by drawn pieces.
 - 36 of the 1,135 gaps end where nobody can stand. They are left shut in these sums.
 - **Mends one after the other**, from the start outward, always the one that brings most
   homes for its work: the first 50 bring 1,498 homes, 100 bring 1,880, 300 bring 2,633, all
-  490 bring 2,942. After the first 50 it's 4 to 8 homes a mend, so mend by rule, not singly.
+  490 bring 2,942. A mend brings 30 homes on average in the first 50, 8 in the next 50, then
+  5, 3 and in the end under 2. So after the first 50, mend by rule and not singly.
 - The other 1,842 homes behind narrow places lie on ground that is nowhere 0.9 m wide, or
   more than eight mends away. No list names them yet.
 
