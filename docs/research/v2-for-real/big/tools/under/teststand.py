@@ -29,7 +29,7 @@ def export(sel,name,wind=1.):
     for q in sel:
         L,H,D=q['size']; x,y,z=q['c']; k=q['kind']; bot=y-H/2; g=q['g']; r=dict(id=q['id'],group=g); a=math.radians(q['yaw']); tx,tz=math.cos(a),-math.sin(a); ar=q.get('arch'); rock='rock' in q['on']; i=SP(q['id'])
         if q.get('tm'): r['mat']=q['tm']
-        if q.get('raw') is not None: out+=[dict(r,**w) for w in q['raw']]; continue
+        if q.get('raw') is not None: out+=[dict(r,**{k_:v_ for k_,v_ in w.items() if k_!='bolt'}) for w in q['raw']]; J+=[dict(a=w['id'],b=w['bolt'],type='anchor') for w in q['raw'] if w.get('bolt')]; continue
         if q.get('peg'):                                                        # a beam let into the rock: only what sticks out, held at the rock face
             L2=L-q['peg']+.3; e=(x-tx*(L/2-q['peg']+.3),z-tz*(L/2-q['peg']+.3)); box(r,k,(e[0]+tx*L2/2,y,e[1]+tz*L2/2),(L2,H,D),q['yaw']); nr=f"peg.{q['id']}"; out.append(dict(id=nr,kind='ground',mat='rock',firm=True,mid=[e[0]-tx*1.5,y,e[1]-tz*1.5],size=[3.,3.,2.],yaw=q['yaw'])); big=q['peg']>=2.4
             if big: out[-1]['mid']=[e[0]-tx*2.1,y,e[1]-tz*2.1]; out.append(dict(id='grout.'+q['id'],group=g,kind='wall',mat='rc',mid=[e[0]-tx*.25,y,e[1]-tz*.25],size=[.7,1.4,1.4],yaw=q['yaw'],cell=[9,9,9]))

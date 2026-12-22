@@ -29,3 +29,7 @@ if "grout." not in t:
     t=t.replace(a,"""big=q['peg']>=2.4
             if big: out[-1]['mid']=[e[0]-tx*2.1,y,e[1]-tz*2.1]; out.append(dict(id='grout.'+q['id'],group=g,kind='wall',mat='rc',mid=[e[0]-tx*.25,y,e[1]-tz*.25],size=[.7,1.4,1.4],yaw=q['yaw'],cell=[9,9,9]))
             J.append(dict(a=('grout.' if big else '')+q['id'],b=nr,type='anchor')); continue"""); open("teststand.py","w").write(t)
+
+# a raw piece with bolt=<rock> is bolted to that rock by a named joint: the tester drops the plain anchor mark on a wall
+t=open("teststand.py").read(); a="out+=[dict(r,**w) for w in q['raw']]; continue"
+if a in t: open("teststand.py","w").write(t.replace(a,"out+=[dict(r,**{k_:v_ for k_,v_ in w.items() if k_!='bolt'}) for w in q['raw']]; J+=[dict(a=w['id'],b=w['bolt'],type='anchor') for w in q['raw'] if w.get('bolt')]; continue"))

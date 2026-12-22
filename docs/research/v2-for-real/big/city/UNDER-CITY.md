@@ -50,34 +50,57 @@ district is finished: none has its forty rooms, its boss place or its full mess.
 Not begun anywhere: second ways round, flood floors, tunnel shops, going dark
 one district at a time, the daylight check.
 
-### Being rebuilt now: the walls of streets
+### The walls of streets, rebuilt
 
-**Read this before the table below. The table is from the first model, and some
-of its passes were false.** The feet of the upper stacks made blocks of rock in
-the tester that ran straight down behind the lower stacks. The lower floors
-gripped that rock. It was a support that isn't there.
+**The first model's passes were partly false.** The feet of the upper stacks
+made blocks of rock in the tester that ran straight down behind the lower
+stacks, and the lower floors gripped them. That support isn't there. Without it,
+a wall of streets 180 m tall and 13 m deep fell at normal load.
 
-With it taken away, a wall of streets 180 m tall and 13 m deep, free beside the
-rock, falls at normal load. So on the sheer cliffs each street now hangs on its
-own: two steel beams let 2.5 m into the rock, and a strut under each one.
+What holds them up now:
 
-The new figures are from the old fast tester, at normal load, in one block size.
-Nothing here is finished.
+- **On a sheer cliff** each street hangs on its own. Two steel beams go 2.5 m
+  into the rock, with grout round them. A strut under each beam pushes on a
+  concrete pad bolted to the cliff. No street stands on another, so their
+  lengths and heights need not line up.
+- **On a ledge** the old stacks stand 1.2 m off the cliff. Steel props cross the
+  gap at every street, and are pinned so the stack can settle.
+- **Coffin Row's pegs** went from 1.8 m to 2.5 m into the rock. The old ones
+  passed in big blocks and fell in small ones: 2032 of 2946.
+- **Ties between Sparrow Town's towers** lie on steel shelves and can slide.
 
-| Part, tested together                | Fell / blocks |
-|--------------------------------------|---------------|
-| Red Door terraces, climb             | 0 / 1406      |
-| Coffin Row                           | 0 / 1712      |
-| Temple, court, Kitchen Line          | 367 / 3813    |
-| Hum Street, switch hall              | 1881 / 2573   |
-| Foundry walls, hearth                | 2324 / 3120   |
-| Foundry south walls                  | 2218 / 3798   |
-| Sparrow Town, first walls            | 2735 / 4752   |
-| Sparrow Town, second walls           | 1540 / 2991   |
+All figures here are from the **old fast tester**, at normal load, with crowds
+and a full typhoon. "Small" cuts the blocks to 0.6 of the size. The repaired
+tester has seen none of this, so nothing here is proved.
 
-First picture: `shots/un-red-door.jpg`, a street in the Red Door terraces.
+| Part, tested together        | Big blocks | Small blocks |
+|------------------------------|------------|--------------|
+| Hum Street, switch hall      | 0 / 2497   | 0 / 3871     |
+| Foundry walls, hearth        | 0 / 3033   | 0 / 4783     |
+| Foundry south walls          | 1 / 3851   | 0 / 6420     |
+| Temple, court, Kitchen Line  | 0 / 3366   | 0 / 7146     |
+| Red Door terraces, climb     | 0 / 1406   | 0 / 2581     |
+| Sparrow Town, first walls    | 0 / 4527   | 0 / 7142     |
+| Sparrow Town, second walls   | 0 / 2722   | 0 / 4519     |
+| Coffin Row                   | 0 / 2120   | 0 / 3354     |
+| Plank homes in the gaps      | 0 / 1043   | 0 / 1379     |
+| Sparrow Town, thin towers    | 0 / 955    | 0 / 3056     |
+| Red Door block, neighbours   | 0 / 379    | 0 / 1130     |
+| Lid and Black Streets        | 0 / 1852   | 0 / 2192     |
+| First Station nave           | 0 / 566    | 0 / 1042     |
+| Humped bridges               | 0 / 104    | 0 / 118      |
+| Road on legs                 | 0 / 97     | 0 / 201      |
 
-### Test results
+- **Still falls:** one arch over a street in the Foundry's south wall.
+- **Close to the limit:** in most walls the worst joint is at 95 to 100%. At
+  twice the load nearly every wall loses half its blocks or more.
+- **Judged too kindly:** the Red Door block and its neighbours are storey
+  shells. Drawn wall by wall, the block falls.
+- **Taken as firm:** the rock right round each beam's hole.
+
+First picture: `shots/un-red-door.jpg`. It is too clean and too empty.
+
+### Test results of the first model, kept for the record
 
 All of these were run after both faults in `teststand.py` were fixed. The
 numbers are blocks that fell, of blocks tested, in one block size only. Double
