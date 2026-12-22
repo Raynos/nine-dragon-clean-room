@@ -143,7 +143,7 @@ export const rain: Beat = (c) => {
   // one lamp that stands for all of them: too far off for him to light it again
   const lamp = { at: { x: 90, y: 0, z: 0 }, r: 200, lit: true }; ears.field.lamps = [lamp]; fight.moves = moves;
   const lamps = (on: boolean): void => { lamp.lit = on; if (on) game.light.back(); else game.light.blackout(); game.sound(on ? 'blackout_up' : 'blackout_down'); };
-  let mind: Rain | null = null, told = false, heardOnce = false, over = 0, beside = false, beats = 0;
+  let mind: Rain | null = null, told = false, heardOnce = false, over = 0, beside = false, beats = 0, met = 0, caught = false;
   const kind = { ...OWN.baton, id: 'madam-rain', name: 'Madam Rain', zh: '雨夫人', elite: true, hp: 14, poise: 60, speed: 4.4, keep: 1.6, guard: undefined, slips: undefined, rare: undefined,
     attacks: [cut({}), cut({ id: 'long', name: 'The long cut', from: [0, 2.7], wind: 1, recover: 1, mul: 1, reach: 2.9, arc: 80 })].map((a) => Object.defineProperty(a, 'unseen', { get: () => (mind?.stage ?? 0) > 0, enumerable: true })),
     mind: (f: Foe, b: Grip) => { const m: Rain = new Rain(f, b, { lamps, stage: (n) => { reached.set(game, n); }, listened: () => { if (!told) { told = true; game.cue('she-hears-him-listen'); } } }); mind = m; return m; } } as unknown as OwnKind;
@@ -162,7 +162,7 @@ export const rain: Beat = (c) => {
   const water = HallWater.in(game), marks = (dt: number): void => { if (!mind || mind.seen || mind.gone > 0 || !lamp.lit) { beats = 0; return; } if ((beats -= dt) > 0) return; beats = FEET.every; const { x, z } = foe.pos; if (water.rings.all.length < MOST) water.rings.all.push({ kind: 'step', x, z, y: water.flood.height(foe.pos) ?? 0, speed: FEET.speed, loud: mind.stage ? FEET.later : FEET.loud, lasts: FEET.lasts, tell: null, foe, t: 0, r: 0.14, left: 1 }); };
   const unseen = (x: Tell): boolean => !x.struck && !x.cancelled && x.foe === foe, playing: Playing = {
     tick(dt) {
-      ears.tick(); marks(dt); foe.hidden = !!mind && !mind.seen; if (fight.fighter.down) return 'lost';
+      ears.tick(); marks(dt); met += dt; if (mind && mind.open > 0) caught = true; foe.hidden = !!mind && !mind.seen; if (fight.fighter.down) return 'lost';
       if (!mind?.beaten) { // (never without her: she can lose her way, but not leave)
         if (foe.pos.y < -1 || !foe.alive) { mind?.ends(); } return 'on';
       }
@@ -171,9 +171,13 @@ export const rain: Beat = (c) => {
     draw(dt) { draws(dt); beside = true; game.cam.shot.side = 1.5 * Math.min(1, game.camera.aspect / 1.6); },
     // (from a little lower and farther back: half of the picture is water, and she is to be found in it; and well to one side of him, or he stands before it)
     shot: { boom: 1.3, tilt: 0.1, rise: -0.15 },
-    get prompt() { return !mind || mind.beaten || mind.stage === 0 || heardOnce ? null : fight.director.tells.some(unseen) || mind.stage > 0 && !hero.vel.x && !hero.vel.z ? { press: 'parry' as const, text: 'Hold it, and listen' } : null; },
+    get prompt() {
+      if (!mind || mind.beaten) return null;
+      // (between her blows, until he has stopped one: while one is on its way the bar over her name says it)
+      if (mind.stage === 0) return caught || met < 3 || fight.director.tells.some(unseen) ? null : { press: 'parry' as const, text: 'Parry when the ring reaches you' };
+      return heardOnce ? null : fight.director.tells.some(unseen) || mind.stage > 0 && !hero.vel.x && !hero.vel.z ? { press: 'parry' as const, text: 'Hold it, and listen' } : null;
+    },
     get count() { return mind && mind.stage === 2 && !mind.beaten ? `${mind.listens} of ${RAIN.listens}` : null; },
-    offer: { press: 'parry', text: 'Watch the rings' },
     stop() { if (fight.moves === moves) fight.moves = was; if (!lamp.lit) lamps(true); ears.field.lamps = []; ears.k = 0; if (!foe.gone) fight.remove(foe); if (drawn.has(game)) draws(0); coat?.stop(); if (beside) game.cam.shot.side = 0; },
   };
   Object.assign(playing, { rain: () => mind }); return playing;
