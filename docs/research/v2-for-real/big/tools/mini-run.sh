@@ -26,7 +26,7 @@ export PYTHONDONTWRITEBYTECODE=1 IN_GENTLE=1 PATH=$(dirname "$PY"):$PATH
 [ "$lane" = upper ] && export CITY=${CITY:-band,upper}      # what upper/small.sh and upper/test.sh do
 J=$(mktemp -d "$M/work/$kind.XXXXXX") || exit 1; watch=; trap 'kill $watch 2>/dev/null; rm -rf "$J"' EXIT; trap 'exit 130' INT TERM; log=$out/log.txt; start=$SECONDS
 say() { echo "$*" | tee -a "$log"; }
-stopped() { [ ! -f "$J/.stopped" ] || { say "stopped at $(cat "$J/.stopped") GB while $1 (limit ${MEM_GB:-14}, MEM_GB=): this is not a result"; exit 99; }; }
+stopped() { [ ! -f "$J/.stopped" ] || { say "stopped at $(cat "$J/.stopped") GB while $1 (limit ${MEM_GB:-14}, MEM_GB=): this is not a result. It may be an honest run: ask for MEM_GB=24"; exit 99; }; }
 echo "$(date '+%F %T') $kind $lane $* (up to $T threads)" > "$log"
 "$PY" -I "$R/mini-watch.py" $$ "${MEM_GB:-14}" "$J" > /dev/null 2>> "$log" & watch=$!; disown $watch
 
