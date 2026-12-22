@@ -1,0 +1,122 @@
+// Mission 3's people who do not fight: Yun, Mrs Peng, the young family at the gate, Kang off his step, and the street under its umbrellas.
+import * as THREE from 'three/webgpu';
+import type { Extra, Game, Lens } from '../../../pages/one/types';
+import type { Vec } from '../../core/hook';
+import { hash2 } from '../../core/rng';
+import { FloorShade } from '../../crowd/floor-shade';
+import type { Pose } from '../../crowd/poses';
+import { SHOPS, SKY } from '../../crowd/sky';
+import { Things, type Thing } from '../../crowd/things';
+import { CrowdView, type Live } from '../../crowd/view';
+import { HER, nightDye, nightRoster } from '../../crowd/wardrobe';
+import type { GangRole } from '../../hero/gang';
+import type { Outfit, RGB } from '../../hero/garments';
+import { mirrored } from '../../town/figures';
+import type { StreetVoiceId } from '../../town/lines';
+import { says } from '../cabin';
+import { Standing } from '../standing';
+import { KANG } from './kang-look';
+import { groundAt } from './stair';
+import { downTo } from './gate';
+import { sign } from './signs';
+
+const DARK: RGB = [0.014, 0.012, 0.012], GREY: RGB = [0.2, 0.2, 0.21], LEGS: RGB = [0.04, 0.045, 0.06], BOOT: RGB = [0.04, 0.03, 0.025];
+const plain = (coat: RGB, hem: number, legs: RGB, hair: Outfit['hair'], more: Partial<Outfit> = {}): Outfit => ({ coat: { col: coat, trim: coat.map((v) => v * 0.6) as RGB, hem, flare: 0.08, sleeve: 1.8, sash: null, belt: null }, trousers: legs, boots: { col: BOOT, top: 1.2, sole: 0.016 }, bracers: null, scarf: null, hat: null, sword: false, hook: false, hair, held: null, ...more });
+/** (the looks they have in the kit's rooms, src/kit/people.ts) */
+export const ROLES = {
+  yun: { seed: 23, params: { height: 1.66, build: 0.25, muscle: 0.75, sex: 1, age: 26, skin: 0.5 }, outfit: plain([0.16, 0.09, 0.045], 0.72, [0.035, 0.05, 0.045], { col: DARK, style: 'bun' }, { wraps: [0.4, 0.36, 0.28] }) },
+  peng: { seed: 61, params: { height: 1.56, build: 0.3, muscle: -0.2, sex: 1, age: 63, skin: 0.4 }, outfit: plain([0.24, 0.05, 0.07], 0.66, LEGS, { col: GREY, style: 'bun' }) },
+  mother: { seed: 74, params: { height: 1.62, build: -0.2, muscle: 0, sex: 1, age: 29, skin: 0.4 }, outfit: plain([0.2, 0.22, 0.26], 0.6, LEGS, { col: DARK, style: 'long' }) },
+  father: { seed: 77, params: { height: 1.73, build: 0.05, muscle: 0.2, sex: 0, age: 32, skin: 0.44 }, outfit: plain([0.05, 0.1, 0.14], 0.74, LEGS, { col: DARK, style: 'short' }) },
+  boy: { seed: 71, params: { height: 1.3, build: -0.7, muscle: -0.3, sex: 0, age: 10, skin: 0.42, headScale: 1.16 }, outfit: plain([0.3, 0.2, 0.05], 0.76, LEGS, { col: DARK, style: 'short' }) },
+  kang: KANG,
+} satisfies Record<string, GangRole>;
+export type Who = keyof typeof ROLES;
+
+// ---------------------------------------------------------------- what Kang has in his hands
+const IRON = new THREE.MeshStandardNodeMaterial({ color: 0x3b3d41, roughness: 0.5, metalness: 0.7 }), CLOTH = new THREE.MeshStandardNodeMaterial({ color: 0x0d0d10, roughness: 0.8 }), CANE = new THREE.MeshStandardNodeMaterial({ color: 0x3a2417, roughness: 0.55 });
+/** a round thing in a hand, up out of the fist (m, for somebody 1.75 m tall) */
+const rod = (from: number, to: number, thick: number, end: number, m: THREE.Material): THREE.Mesh => { const mesh = new THREE.Mesh(new THREE.CylinderGeometry(end, thick, to - from, 14), m); mesh.position.y = (from + to) / 2; mesh.castShadow = true; return mesh; };
+const HOLDS = {
+  bar: () => rod(-0.24, 0.92, 0.019, 0.019, IRON),
+  /** a doorman's, black, steel-ribbed, big enough for a family; furled, its point down */
+  umbrella: () => { const g = new THREE.Group(); g.add(rod(-0.92, 0.12, 0.012, 0.012, IRON), rod(-0.86, -0.12, 0.018, 0.052, CLOTH), rod(-0.12, -0.02, 0.05, 0.02, CLOTH)); const hook = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.014, 8, 16, Math.PI), CANE); hook.position.set(0.05, 0.12, 0); g.add(hook); return g; },
+  ticket: () => { const t = sign('ticket', [0, 0.07, 0.03]); t.rotation.z = Math.PI / 2; return t; },
+} satisfies Record<string, () => THREE.Object3D>;
+export type Held = keyof typeof HOLDS;
+
+/** Everybody of ours in one place, made when first asked for. Whoever is not wanted in a beat is far away */
+export class Folk implements Extra {
+  private readonly all = new Map<Who, Standing>(); private readonly shown = new Set<Who>(); private follows: { s: Standing; far: number; side: number } | null = null; private talk: string | null = null; private readonly high: (z: number) => number;
+  private parry = -1;
+  constructor(readonly game: Game) { this.high = game.id === 'gate' ? downTo : groundAt; game.extras.add(this); }
+  static of(game: Game): Folk { let f = folks.get(game); if (!f) folks.set(game, (f = new Folk(game))); return f; }
+  get(who: Who): Standing {
+    let s = this.all.get(who); if (s) return s;
+    s = new Standing(this.game.scene, ROLES[who], { x: 0, z: 0, facing: 0 }); s.looks = () => this.game.hero.pos; s.speaks = () => this.talk !== null && says(this.talk, this.game.line) === who; this.all.set(who, s); if (who === 'kang') this.holds('kang', 'bar'); return s;
+  }
+  private readonly things = new Map<string, THREE.Object3D>();
+  /** that in his right hand, or in his left; null: nothing */
+  holds(who: Who, what: Held | null, hand: 'gripR' | 'gripL' = 'gripR'): void {
+    const key = `${who} ${hand}`, was = this.things.get(key); if (was?.name === (what ?? '')) return; was?.removeFromParent(); this.things.delete(key); if (!what) return;
+    const { body } = this.get(who), o = HOLDS[what](); o.name = what; o.scale.setScalar(body.body.s); body.sockets[hand].add(o); this.things.set(key, o);
+  }
+  /** he stands there now */
+  put(who: Who, x: number, z: number, facing: number, y = this.high(z)): Standing { const s = this.get(who); s.put(x, z, facing); s.pos.y = y; s.body.group.visible = true; this.shown.add(who); if (this.follows?.s === s) this.follows = null; return s; }
+  has(who: Who): boolean { return this.shown.has(who); }
+  /** only these stay */
+  only(...who: Who[]): void { for (const [w, s] of this.all) if (!who.includes(w)) { this.shown.delete(w); s.body.group.visible = false; if (this.follows?.s === s) this.follows = null; } }
+  /** walks after him, so far behind and so far to the side (m). Null: stays where he is */
+  after(who: Who | null, far = 1.8, side = 0.8): void { this.follows = who && { s: this.get(who), far, side }; }
+  /** whose hands and mouths go with which talk */
+  talks(id: string | null): void { this.talk = id === null ? null : `m3/${id}`; }
+  /** his bar comes up, and something meets it */
+  stops(who: Who): void { this.parry = 0; const s = this.get(who); s.st.armed = false; }
+  tick(dt: number): void {
+    if (this.follows) { const { s, far, side } = this.follows, h = this.game.hero.pos, d = Math.hypot(h.x - s.pos.x, h.z - s.pos.z), up = this.game.id === 'gate' ? 1 : Math.sign(h.z - s.pos.z) || 1; if (d > far + 0.5) s.goes(Math.max(-3.2, Math.min(3.2, h.x + side)), h.z + (up < 0 ? -1 : 1) * -far, Math.atan2(h.x - s.pos.x, h.z - s.pos.z), Math.min(4.4, 1.2 + d * 0.7)); }
+    for (const who of this.shown) { const s = this.all.get(who)!; s.tick(dt); s.pos.y += (this.high(s.pos.z) - s.pos.y) * Math.min(1, dt * 14); }
+    if (this.parry >= 0) { this.parry += dt; if (this.parry > 0.6) this.parry = -1; }
+  }
+  draw(dt: number): void { for (const who of this.shown) { const s = this.all.get(who)!; if (who === 'kang') s.st.action = this.parry >= 0 ? { name: 'parry', t: this.parry } : null; s.draw(dt); } }
+  stop(): void { for (const s of this.all.values()) s.stop(); folks.delete(this.game); this.game.extras.delete(this); }
+}
+const folks = new WeakMap<Game, Folk>();
+
+/** The lens beside two who talk: `from` metres off the line between them, on that side, so high */
+export function beside(a: Vec, b: Vec, o: { off?: number; side?: 1 | -1; high?: number; look?: number; fov?: number } = {}): Lens {
+  const { off = 2.5, side = 1, high = 1.45, look = 1.4, fov = 40 } = o, dx = b.x - a.x, dz = b.z - a.z, d = Math.hypot(dx, dz) || 1, m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, z: (a.z + b.z) / 2 };
+  const eye = { x: m.x + (dz / d) * off * side - (dx / d) * 0.5, y: m.y + high, z: m.z - (dx / d) * off * side - (dz / d) * 0.5 }, x = m.x - eye.x, z = m.z - eye.z;
+  return { eye, look: { yaw: Math.atan2(-x, -z), pitch: Math.atan2(m.y + look - eye.y, Math.hypot(x, z)) }, fov, near: 0.08 };
+}
+
+// ---------------------------------------------------------------- the street
+interface Stands { x: number; z: number; pose: Pose; holds: readonly Thing[]; who: StreetVoiceId; child: boolean }
+const VOICES: readonly StreetVoiceId[] = ['shop', 'porter', 'granny', 'tiles', 'bun', 'skewer'];
+/** along both walls of the upper flight, and nobody in the middle: they know what happens to people up there */
+const ROW: readonly Stands[] = Array.from({ length: 22 }, (_, i) => { const side = i % 2 ? 1 : -1, z = 4 + Math.floor(i / 2) * 0.86 + 0.3 * hash2(i, 2), k = hash2(i, 7); return { x: side * (2.45 + 0.95 * hash2(i, 3)), z, pose: k < 0.72 ? 'umbrella' : k < 0.86 ? 'fold' : 'talk', holds: k < 0.72 ? ['umbrella'] : [], who: VOICES[i % VOICES.length], child: i % 11 === 6 }; });
+class One implements Live {
+  readonly who: Live['who']; readonly pos: Vec; readonly vel: Vec = { x: 0, y: 0, z: 0 }; facing: number; doing: Live['doing'] = 'stand'; look: Vec | null = null; far = 0; readonly idle = true; act: Live['act'] = null; job: Live['job'] = null; pose: Pose | null; holds: readonly Thing[]; own: RGB;
+  constructor(i: number, s: Stands) {
+    this.who = { id: `stair/${i}`, role: 'watcher', kind: s.child ? 'child' : undefined, voice: s.who, seed: 1210 + i * 17, pace: 0, stops: [], walks: [] };
+    this.pos = { x: s.x, y: groundAt(s.z), z: s.z }; this.facing = Math.atan2(-s.x, -1.2); this.pose = s.pose; this.holds = s.holds; this.own = ([[0.02, 0.02, 0.024], [0.09, 0.012, 0.014], [0.015, 0.035, 0.06], [0.05, 0.045, 0.03]] as RGB[])[i % 4];
+  }
+}
+export interface Street extends Extra { /** the queue goes in; or they are all there again */ gone(yes: boolean): void }
+const streets = new WeakMap<THREE.Scene, Promise<Street>>();
+/** the people on the last thirty steps. One crowd for the place, whoever asks */
+export function street(game: Game): Promise<Street> {
+  let s = streets.get(game.scene); if (s) return s;
+  s = (async () => {
+    const view = new CrowdView(game.scene, game.camera, { bodies: 12, roster: nightRoster(24).filter((o) => o.key !== HER), most: 24, dye: nightDye, night: true, shade: new FloorShade(), things: new Things(32) }), all = ROW.map((q, i) => new One(i, q)); await view.make();
+    let clock = 0, away = false;
+    const it: Street = {
+      gone(yes) { away = yes; view.group.visible = !yes; },
+      tick(dt) { clock += dt; const h = game.hero.pos, him = { x: h.x, y: h.y + 1.4, z: h.z }; for (const [i, p] of all.entries()) p.look = hash2(i, 5) < 0.75 ? him : { x: 0, y: 1.2, z: 0.6 }; },
+      draw(dt) { mirrored.value = -1e6; SHOPS.much.value = 0; SKY.much.value = 0.4; view.draw(dt, clock, game.camera.position, away ? [] : all, null); },
+      nearest() { if (away) return null; const h = game.hero.pos; let d = Infinity; for (const p of all) d = Math.min(d, Math.hypot(p.pos.x - h.x, p.pos.y - h.y, p.pos.z - h.z)); return d; },
+      stop() { game.scene.remove(view.group); game.extras.delete(it); streets.delete(game.scene); },
+    };
+    game.extras.add(it); return it;
+  })();
+  streets.set(game.scene, s); return s;
+}
