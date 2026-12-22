@@ -1,6 +1,6 @@
 """What falls first, and what is only pulled down with it.
 
-    python causes.py ALL_FOLDER OUT [layers=1] [parts=all] [fine=1] [pins=FILE] [hold=arch.foot,arch.pad] [most=16] [open=1] [stop=1500]
+    python causes.py ALL_FOLDER OUT [layers=1] [parts=all] [fine=1] [pins=FILE] [hold=arch.foot,arch.pad] [most=16] [open=1] [stop=1500] [tries=80] [diag=++]
                                                                          ALL_FOLDER holds teststand.py and pieces.json: city/ after a build, or all/ of a join
     python causes.py check               a table hit by a falling mast must come out as a victim
 
@@ -10,6 +10,8 @@ most=GB: it ends itself when it holds more, and says in which line.
 stop=N: a search run ends itself once more than N blocks are down and writes its table as always: by then the first causes are known. 0: never. An empty file OUT/stop does the same at once.
      Such a run is NO VERDICT, and the table says how far it had come: what only a gust brings down shows after everything else has come to rest, so it can be missing.
 OUT/rounds.jsonl is written as it goes, a line a round: the pieces that fell, why and where, and the joints that broke.
+tries=N: how often the feet are looked at in one gust before it counts as having no end (core.py's GUST_TRIES, 80). A joined city hangs together as ONE body, so one foot that has not settled denies the verdict to all of it. The table names those feet, and OUT/unsettled.tsv lists them, a line a foot and gust.
+diag=++, +-, -+ or --: ONE wind only, over the corner, full streets: 0.71 of the wind along x and 0.71 of it along z at once, with these signs. The usual run has the four winds along the axes and never this one. An OUT of its own, please.
 WIND=0 before it: no wind; what fails then is certain, whatever the wind should be.
 The same command after each join, with the same OUT and the same settings, also says what became of every cause since the run before: gone, better, worse or new.
 Beside each cause stands the hardest whole line through the piece (lines.py): over 100% the overload is real, under it only a peak that grows as blocks shrink.
@@ -82,7 +84,22 @@ class Watch(slide.Feet, BASE):
 
     def gusts(self):
         """core.py asks for these only when nothing gives way any more: what goes from here on goes in a gust, not because of what went before."""
-        self.calm.append(len(self.history)); return super().gusts()
+        self.calm.append(len(self.history)); self.looks = {}; return super().gusts()
+
+    def _skate(self, *a):
+        """Only notes, for each gust of the last look, how many tries it has had and which feet still changed in the latest one."""
+        out = super()._skate(*a); f = sys._getframe(1).f_locals
+        if self.looks is not None and 'wrong' in f and 'jn' in f: self.looks[int(f['m'])] = (int(f['it'])+1, f['jn'][f['wrong'] | out[1]])
+        return out
+
+    looks = None; diag = None
+
+    def _mix(self):
+        super()._mix()
+        if self.diag and self.nwind: self.mix = np.array([[1.]+[0.]*(self.nc-1), [1., *(self.ws*.5**.5*(1 if k == '+' else -1) for k in self.diag)]+[0.]*(self.nc-3)]); self.nwind = 1
+
+    def _load(self, m):
+        x = self.mix[m]; return f'wind over the corner {"+-"[int(x[1] < 0)]}x {"+-"[int(x[2] < 0)]}z' if x[1] and x[2] else super()._load(m)
 
 
 
@@ -211,7 +228,16 @@ def open_(r):
     c = r.c; of = lambda b: c.pieces[c.pc[b]]['id']; skid = np.flatnonzero(r.skids.any(0)); by = collections.Counter(group(of(c.jb[j])) for j in skid)
     L = [] if r.verdict else ['NO VERDICT, so neither a zero nor the number is an answer: '+', '.join(w for w, x in ((getattr(r, 'ended', '') or 'cut off at the limit on rounds', r.stopped), (f'{len(r.norest)} buildings whose feet find no rest', r.norest), (f'{len(r.sunk)} feet sunk into what they stood on', r.sunk), ('a gust sum of the last look has no end', r.gusts_last_[0] != r.gusts_last_[1])) if x)]
     L += [f'   no rest: {n}, in {"; ".join(w[:6])}' for n, w in list(r.norest.items())[:20]]+[f'   sunk: {of(c.jb[j])} by {1000*x[0]:.0f} mm, in {x[1]}' for j, x in sorted(r.sunk.items(), key=lambda q: -q[1][0])[:20]]
+    if r.looks: L.append(f"   tries in each gust of the last look, at most {core.GUST_TRIES}: {', '.join(f'{r._load(m)} {n}' for m, (n, _) in sorted(r.looks.items(), key=lambda q: -q[1][0])[:16])}")
+    L += [f"   STILL CHANGING in {r._load(m)} after {n} tries: {len(j)} feet, {[of(c.jb[x])+' on '+('rock' if c.earth[x] else of(c.ja[x])) for x in j[:12]]}" for m, (n, j) in sorted((r.looks or {}).items()) if len(j)]
     return ['verdict: True']*bool(r.verdict)+L+[f'Joints that touch and slide {"in a gust or " if (r.mix[:, 1:3] != 0).any() else ""}under a one-sided crowd, feet and dry seams: {len(skid)}'+(', in '+', '.join(f'{n} {k}' for n, k in by.most_common(12)) if len(skid) else '')]
+
+
+def unsettled(r, file):
+    """The feet that never came to rest, a line for each foot and gust: piece, building, x, y, z in the city's own metres, the gust, what it stands on."""
+    c = r.c; ids = [p['id'] for p in c.pieces]; rows = [(ids[c.pc[c.jb[j]]], group(ids[c.pc[c.jb[j]]]), *(f'{v:.1f}' for v in c.jp[j]), r._load(m), 'rock' if c.earth[j] else ids[c.pc[c.ja[j]]]) for m, (n, js) in sorted((r.looks or {}).items()) for j in js]
+    with open(file, 'w') as f: f.write('\n'.join('\t'.join(x) for x in [('piece', 'building', 'x', 'y', 'z', 'gust', 'on')]+rows)+'\n')
+    return rows
 
 
 def whole(sel, opt):
@@ -301,9 +327,13 @@ def write(path, head, L, gone, of, weak=()):
 
 def main():
     opt = dict(a.split('=', 1) for a in sys.argv[3:]); where, out = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]); os.makedirs(out, exist_ok=True); [os.remove(x) for x in [out+'/stop'] if os.path.exists(x)]; os.environ.setdefault('COLLAPSE', os.path.dirname(HERE)+'/collapse'); os.chdir(where); sys.path.insert(0, where); sys.argv = ['teststand.py']; import teststand as T; fastcore.lighter(T); ceiling(float(opt.get('most', 16)))
+    if opt.get('diag'):
+        if opt['diag'] not in ('++', '+-', '-+', '--'): sys.exit('diag= is ++, +-, -+ or --, the signs of x and z')
+        Watch.diag = opt['diag']
+    if opt.get('tries'): core.GUST_TRIES = int(opt['tries'])
     if opt.get('fine') == '1': os.environ['FINE'] = '1'
     if os.path.exists(where+'/../versions.json'): v = json.load(open(where+'/../versions.json')).get('lanes') or {}; LANES[:] = [f'  {k}: {x}' for k, x in (v.items() if isinstance(v, dict) else enumerate(v))]
-    of = owners(T.PC); old = None; how = dict(fine=os.environ.get('FINE', '0'), wind=os.environ.get('WIND', '1'), load=os.environ.get('LOAD', '1'), parts=opt.get('parts', 'all'), front=os.environ.get('FRONT', '1'))
+    of = owners(T.PC); old = None; how = dict(fine=os.environ.get('FINE', '0'), wind=os.environ.get('WIND', '1'), load=os.environ.get('LOAD', '1'), parts=opt.get('parts', 'all'), front=os.environ.get('FRONT', '1'), **(dict(diag=opt['diag']) if opt.get('diag') else {}))
     if os.path.exists(out+'/layer1.json'): shutil.copy(out+'/layer1.json', out+'/before.json'); old = json.load(open(out+'/before.json'))
     if old and old.get('how') != how: print(f"the run before had other settings ({old.get('how')}), so nothing is compared with it: use one OUT for each"); old = None
     sel = T.PC if opt.get('parts', 'all') == 'all' else T.pick(opt['parts']); whole(sel, opt); held = dict(b=set(), j=set())
@@ -320,8 +350,8 @@ def main():
             s = r.summary(); res = dict(fell=s['fell'], of=s['of'], rounds=s['rounds'], fallen=sorted({r.c.pieces[r.c.pc[b]]['id'] for b in np.flatnonzero((r.fell >= 0) & ~r.c.held)}), errors=len(r.c.err), onair=[])
         CLAMPS = clamps(opt.get('pins'), json.load(open(where+'/../versions.json')).get('id')) if os.path.exists(where+'/../versions.json') else []      # as late as possible: the join counts them on the finished city
         r = Watch.last_run; c = r.c; took = time.time()-t; q = study(r); L = table(r, q); LEAN[:] = CLAMPS[:1]+['  '+x for x in open_(r)+KNOWN+[slide.write(r, out)]+story(r)+leaning.say(r, [p['id'] for p in c.pieces], lambda i: of(i)[0])]; print(*LEAN, sep='\n'); gone = since(L, old['spots'], set(res['fallen']), {p['id'] for p in c.pieces}) if n == 1 and old else None
-        head = (f"HELD BY HAND, NO VERDICT ({opt['hold']}). " if opt.get('hold') else '')+f"{time.strftime('%Y-%m-%d %H:%M')}: {res['fell']} of {res['of']} blocks fall in {res['rounds']} rounds, from {len(L)} causes. {'Small blocks' if os.environ.get('FINE') == '1' else 'Blocks as drawn'}, load x{os.environ.get('LOAD', '1')}, wind x{os.environ.get('WIND', '1')}, parts: {opt.get('parts', 'all')}{', with full and with empty streets (decks only: houses count as full)' if os.environ.get('WIND', '1') != '0' else ''}{COREAT}. Drawing {json.load(open(where+'/../versions.json')).get('id') if os.path.exists(where+'/../versions.json') else 'not named'}"+('' if n == 1 else f'. All causes of the {n-1} runs before made unbreakable'); seams = write(f"{out}/{'first-causes' if n == 1 else f'layer{n}'}.txt", head, L, gone, of, withstood(r)); open(f"{out}/{'first-causes' if n == 1 else f'layer{n}'}.txt", 'a').write('\n'+'\n'.join(CLAMPS)+'\n'); json.dump(dict(how=how, fell=res['fell'], of=res['of'], rounds=res['rounds'], finished=not r.stopped, spots=L, weak=withstood(r), fallen=res['fallen'], errors=[*c.err], onair=res.get('onair')), open(f'{out}/layer{n}.json', 'w'), default=str)
-        pushes.keep(r, r.gov, WHY, f"{out}/{'pushes' if n == 1 else f'pushes{n}'}.npz")
+        head = (f"HELD BY HAND, NO VERDICT ({opt['hold']}). " if opt.get('hold') else '')+f"{time.strftime('%Y-%m-%d %H:%M')}: {res['fell']} of {res['of']} blocks fall in {res['rounds']} rounds, from {len(L)} causes. {'Small blocks' if os.environ.get('FINE') == '1' else 'Blocks as drawn'}, load x{os.environ.get('LOAD', '1')}, wind x{os.environ.get('WIND', '1')}, parts: {opt.get('parts', 'all')}{', with full and with empty streets (decks only: houses count as full)' if not opt.get('diag') and os.environ.get('WIND', '1') != '0' else ''}{COREAT}. Drawing {json.load(open(where+'/../versions.json')).get('id') if os.path.exists(where+'/../versions.json') else 'not named'}"+('' if n == 1 else f'. All causes of the {n-1} runs before made unbreakable'); seams = write(f"{out}/{'first-causes' if n == 1 else f'layer{n}'}.txt", head, L, gone, of, withstood(r)); open(f"{out}/{'first-causes' if n == 1 else f'layer{n}'}.txt", 'a').write('\n'+'\n'.join(CLAMPS)+'\n'); json.dump(dict(how=how, fell=res['fell'], of=res['of'], rounds=res['rounds'], finished=not r.stopped, spots=L, weak=withstood(r), fallen=res['fallen'], errors=[*c.err], onair=res.get('onair')), open(f'{out}/layer{n}.json', 'w'), default=str)
+        unsettled(r, f"{out}/unsettled{'' if n == 1 else n}.tsv"); pushes.keep(r, r.gov, WHY, f"{out}/{'pushes' if n == 1 else f'pushes{n}'}.npz")
         np.savez_compressed(f'{out}/layer{n}.npz', fell=r.fell, why=r.why.astype(str), pos=c.pos, piece=np.array([p['id'] for p in c.pieces])[c.pc], **q); print(text.getvalue()[:3000])
         print(f"== layer {n}: {res['fell']} of {res['of']} blocks fall in {res['rounds']} rounds, {'finished' if not r.stopped else 'NOT FINISHED, NO VERDICT'}, from {len(L)} spots, {seams[0]} of them seams, {seams[1]} between two owners"+(f"; {len(gone)} gone since the run before" if gone is not None else '')+f"; {took:.0f} s and {time.time()-t-took:.0f} s to sort", flush=True)
         for s in L[:40]: print(f"{s['blocks']:6} blocks {s['pieces']:5} pieces  past its limit in round {s['round']}, fell in {s['went']:3} {s['group']:18} {s['load']:7.2f}  {s['why'][:90]}  at {s['at']}  others {s['others'][:3]}")
@@ -353,7 +383,11 @@ def check():
     # legs that slide in a storm: an answer as it is, none if the search for rest is cut short, none if a foot may not sink at all
     legs = {q[0]: q[1:] for q in both.feet_()}; deep = core.SUNK
     for what, seed, kind, sunk, want in (('as it is', 175, Watch, deep, ''), ('one try only', 175, Watch, deep, 'no rest: '), ('every lifted foot counts as sunk', 178, Watch, -9., 'sunk: ')):
-        d, k = legs[f'random legs {seed}']; core.SUNK = sunk; c, k2 = both.made(core.City, d, k); tries = core.GUST_TRIES; core.GUST_TRIES = 1 if what == 'one try only' else tries; r = kind(c, log=both.quiet, **k2); r.go(); core.GUST_TRIES = tries; L = open_(r); core.SUNK = deep; ok = r.verdict == (not want) and (any(want in x for x in L[1:]) and L[0].startswith('NO VERDICT') if want else 'NO VERDICT' not in L[0] and r.skids.any()); bad += not ok; print(f'legs in a storm, {what}: {" | ".join(L)[:260]}', '' if ok else '  WRONG')
+        d, k = legs[f'random legs {seed}']; core.SUNK = sunk; c, k2 = both.made(core.City, d, k); tries = core.GUST_TRIES; core.GUST_TRIES = 1 if what == 'one try only' else tries; r = kind(c, log=both.quiet, **k2); r.go(); core.GUST_TRIES = tries; L = open_(r); rows = unsettled(r, os.devnull); core.SUNK = deep; ok = bool(rows) == (what == 'one try only') and r.verdict == (not want) and (any(want in x for x in L[1:]) and L[0].startswith('NO VERDICT') if want else 'NO VERDICT' not in L[0] and r.skids.any()) and any('STILL CHANGING' in x for x in L) == (what == 'one try only'); bad += not ok; print(f'legs in a storm, {what}: {" | ".join(L)[:260]}', '' if ok else '  WRONG')
+    # over the corner: four legs under a heavy block. The same push, turned by 45 degrees, lands on one leg instead of two, so its corner leg must be pressed harder, by about the square root of two
+    d = copy.deepcopy(hung); d['wind'] = 3; d['pieces'], d['joints'] = [p for p in d['pieces'] if p['id'] == 'rock'], []; d['pieces'] += [dict(id=f'leg{x}{z}', kind='column', foot=[x*4, 0, z*4], size=[1.4, 16, 1.4], group='t', anchor=True) for x in (-1, 1) for z in (-1, 1)]+[dict(id='top', kind='foundation', foot=[0, 16, 0], size=[10, 9, 10], group='t')]; P = []
+    for q in (None, '++'): Watch.diag = q; r = Watch(core.City(copy.deepcopy(d), log=both.quiet), log=both.quiet); r.go(); Watch.diag = None; j = np.flatnonzero(r.c.earth); N = np.einsum('mc,cj->mj', r.mix, r.first['Q'][:, j, 0]); P.append((len(r.mix), float((N-N[0]).max()), r.summary()['fell']))
+    ok = P[1][0] == 2 and 1.25 < P[1][1]/P[0][1] < 1.55; bad += not ok; print(f'four legs, wind along the axes and over the corner: loads {P[0][0]} and {P[1][0]}, the hardest pressed leg gains {P[0][1]:.0f} and {P[1][1]:.0f} kN, {P[0][2]} and {P[1][2]} blocks down', '' if ok else '  WRONG')
     # ended early: the same first cause, no verdict, and the lines on disk hold every block that fell
     import tempfile
     d = copy.deepcopy(hung); d['wind'] = 1; d['pieces'], d['joints'] = [p for p in d['pieces'] if p['id'] == 'rock'], []
