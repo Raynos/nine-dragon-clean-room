@@ -31,8 +31,8 @@ import type { Hero } from '../../src/hero/hero';
 import type { Screen, Scenery } from './stage';
 import type { Drift, Extra, Game, Lens, Mark, PlaceParts, Playing, PlayedGame, Told } from './types';
 
-/** a fall off the car is over so far under its roof (m): after not quite two seconds. (The duel puts him back by itself at 16 m, alive: src/duel/beat.ts) */
-const UNDER = 17;
+/** a fall off the car is over so far under its roof (m): after not quite two seconds. Not in the duel, which puts him back by itself, alive: src/duel/beat.ts */
+const UNDER = 16;
 
 const NONE: FightControls = { move: { x: 0, y: 0 }, isHeld: () => false, heldFor: () => 0, consume: () => false };
 /** he walks and looks, and hurts nobody */
@@ -107,7 +107,7 @@ export class OneGame implements PlayedGame {
     const { fight, input, hero, was } = this, hands = still ? 'none' : p?.hands ?? 'all'; Object.assign(was, hero.pos);
     input.rangedMode = false; fight.thumb = input.device === 'touch'; fight.shield = hands !== 'all';
     fight.tick(hands === 'none' ? NONE : hands === 'walk' ? this.walk : input, this.cam); fight.fighter.drawn = 'melee';
-    this.falls();
+    if (!p?.duel) this.falls();
     this.back.tick(M.tick / hero.pace);
     if (Math.hypot(hero.pos.x - was.x, hero.pos.y - was.y, hero.pos.z - was.z) > 3) Object.assign(was, hero.pos);
     this.parts.tick?.(M.tick); for (const e of [...this.extras]) e.tick?.(M.tick);
