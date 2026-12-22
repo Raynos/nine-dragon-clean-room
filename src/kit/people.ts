@@ -1,7 +1,8 @@
 // The people of the kit's test rooms as they are drawn: whoever carries, and whoever is carried, on the same body as Ren Tao
 // (src/hero). A mission brings its own bodies; what it needs from here is `seat()`, which puts one on another.
 //
-// Cost, one body: about 0.3 ms and 2 to 4 draws a pass (npc).
+// Cost: all the bodies of a K7 room together, Ren Tao and four to six others, 1.0 to 1.4 ms in the middle and 2.1 ms one picture in
+// twenty (desktop, 22 December, under the timing lock, with other work on the machine); 0.7 ms on the phone tier. 2 to 4 draws a pass each.
 import { type BufferAttribute, BufferGeometry, DoubleSide, Float32BufferAttribute, Group, Matrix4, Mesh, MeshStandardNodeMaterial, Quaternion, Vector3 } from 'three/webgpu';
 import type { Vec } from '../core/hook';
 import { SEAT, type RideHow } from '../hero/anim/loads';

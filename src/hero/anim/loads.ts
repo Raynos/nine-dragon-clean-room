@@ -1,7 +1,7 @@
 // The body under a load: somebody on his back, a child on each arm, one corner of a coffin. The weight is in his knees, his
 // trunk, his step and his breath, and it is laid over whatever pose he is in. What he can do with it is src/kit/carry.ts's.
 //
-// Cost: about 0.01 ms a body, and nothing at all for one that carries nothing.
+// Cost: no figure of its own; it is inside the 1.0 to 1.4 ms of all the bodies in a K7 room (people.ts). Nothing for one that carries nothing.
 import { Vector3 } from 'three/webgpu';
 import { clamp, lerp } from '../rng';
 import type { Rig, Side } from '../skeleton';

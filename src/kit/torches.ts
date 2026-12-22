@@ -1,7 +1,7 @@
 // Torches that search a wall, and washing lines to put between them and you (K7: M2, step 1). Also for any lamp that looks
 // for somebody: a guard's, a drone's, a searchlight's.
 //
-// Cost: one ray a torch a tick, 0.01 ms for three. Drawn: a cone and a spot each, two draws.
+// Cost: one ray a torch a tick; the whole logic of the climbing room is 0.2 ms. Drawn: a cone and a spot each, two draws.
 import type { Vec } from '../core/hook';
 import type { Place } from '../core/place';
 import { clamp } from '../core/rng';

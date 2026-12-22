@@ -1,5 +1,5 @@
 // Plain bodies for the kit's rooms and whoever needs a line of people who walk, stand or fall (src/foes/plain): four draws for
-// all of them, and four for their shadows, however many. About 0.02 ms each.
+// all of them, and four for their shadows, however many.
 import { figure, type Figure } from '../foes/plain/figure';
 import { Pool } from '../foes/plain/pool';
 
