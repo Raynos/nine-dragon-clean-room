@@ -61,13 +61,18 @@ function figure(s: Shape, x: number, y: number, z: number, tall: number): void {
 }
 
 /** Old paint that came off, or that never did: a torn patch of another colour on a wall facing +z. */
-export function patch(s: Shape, x: number, y: number, z: number, w: number, h: number, paint: Paint, r: () => number): void {
-  const n = 96, a = r() * 9, b = r() * 9, edge = Array.from({ length: n }, (_, i) => { const t = i / n * Math.PI * 2, k = .66 + .15 * Math.sin(t * 3 + a) + .1 * Math.sin(t * 7 + b) + .03 * Math.sin(t * 17 + a * 3) + .025 * Math.sin(t * 29 + b * 5) + r() * .05; return s.point([x + Math.cos(t) * w * k, y + Math.sin(t) * h * k, z], [0, 0, 1], x + Math.cos(t) * w * k, y + Math.sin(t) * h * k, paint); }), mid = s.point([x, y, z], [0, 0, 1], x, y, paint);
-  for (let i = 0; i < n; i++) s.tri(mid, edge[i], edge[(i + 1) % n]);
+export function patch(s: Shape, x: number, y: number, z: number, w: number, h: number, paint: Paint, r: () => number, /** close to the lens: finer edges, loose flakes round them, and the shade of the paint that lifts */ fine = false): void {
+  const n = fine ? 260 : 96, a = r() * 9, b = r() * 9, rim = Array.from({ length: n }, (_, i) => { const t = i / n * Math.PI * 2; return .66 + .15 * Math.sin(t * 3 + a) + .1 * Math.sin(t * 7 + b) + .03 * Math.sin(t * 17 + a * 3) + .025 * Math.sin(t * 29 + b * 5) + (fine ? .022 * Math.sin(t * 53 + a * 7) + .016 * Math.sin(t * 91 + b * 3) : 0) + r() * .05; });
+  const torn = (X: number, Y: number, Z: number, W: number, H: number, k: readonly number[], c: Paint): void => { const m = k.length, edge = k.map((q, i) => { const t = i / m * Math.PI * 2, u = X + Math.cos(t) * W * q, v = Y + Math.sin(t) * H * q; return s.point([u, v, Z], [0, 0, 1], u, v, c); }), mid = s.point([X, Y, Z], [0, 0, 1], X, Y, c); for (let i = 0; i < m; i++) s.tri(mid, edge[i], edge[(i + 1) % m]); };
+  if (!fine) { torn(x, y, z, w, h, rim, paint); return; }
+  const dark: Paint = { ...paint, tint: (paint.tint ?? [1, 1, 1]).map((c) => c * .3) as unknown as RGB, grime: 1 };
+  const both = (X: number, Y: number, W: number, H: number, k: readonly number[], lift: number): void => { torn(X, Y, z, W, H, k, dark); torn(X - lift * .7, Y - lift, z + .002, W, H, k, paint); };
+  both(x, y, w, h, rim, .014);
+  for (let i = 0; i < 46; i++) { const at = Math.floor(r() * n), t = at / n * Math.PI * 2, q = rim[at] * (1.02 + r() * r() * .5), size = (.012 + r() * r() * .075) * (.6 + Math.min(w, h)), m = 7 + Math.floor(r() * 5); both(x + Math.cos(t) * w * q, y + Math.sin(t) * h * q, size * (.6 + r() * .8), size, Array.from({ length: m }, () => .55 + r() * .5), .007); }
 }
 
 /** One far wall. `toEye` is the end of the wall (-1 or 1 along x) that faces those who walk up the street. */
-export function farWall(s: Shape, wide: number, high: number, seed: number, near: boolean, toEye: -1 | 0 | 1, shops = true, o: { skins?: Skin[]; /** in the sun: things hang on every bay, and awnings are hung by whoever asks */ day?: boolean } = {}): void {
+export function farWall(s: Shape, wide: number, high: number, seed: number, near: boolean, toEye: -1 | 0 | 1, shops = true, o: { skins?: Skin[]; /** in the sun: things hang on every bay, and awnings are hung by whoever asks */ day?: boolean; /** far off in the sun: what the near walls carry, at a tenth of the detail */ dots?: boolean } = {}): void {
   const r = dice(seed + 400), row = stacks(wide, high, r, shops ? 3.2 : 0, o.skins), paint = row[0].paint, h = wide / 2;
   if (shops) s.quad([-h, 0, 0], [h, 0, 0], [h, 3.9, 0], [-h, 3.9, 0], paint);
   // (what is far must shine through more air)
@@ -97,6 +102,16 @@ export function farWall(s: Shape, wide: number, high: number, seed: number, near
     if (e() < .4) s.at([mid, y + tall * .78, z], 0, () => leanTo(s, { wide: W * (.6 + e() * .35), seed: n(), far: cheap }));
     if (e() < .45) creeper(s, e, k.x0 + W * .1, k.x0 + W * (.3 + e() * .6), y + tall, z + .06, .8 + e() * 1.6, cheap);
   };
+  const dots = (k: Stack, z: number, y: number, f: number, at: number): void => {
+    const e = dice(seed * 733 + at * 97 + f * 13), W = k.x1 - k.x0, tall = k.floor, mid = (k.x0 + k.x1) / 2, old = (c: number): Paint => ({ scan: 'concrete-stained', tint: [c, c * .97, c * .92], grime: 1 });
+    // a stain down from the ceiling, a walk with its rail and shade, a hood, an air box, and washing as dots
+    for (let i = 0; i < 2; i++) if (e() < .6) { const w = W * (.08 + e() * .22), x = k.x0 + e() * (W - w); s.quad([x, y + tall * e() * .6, z + .006], [x + w * .7, y + tall * e() * .6, z + .006], [x + w, y + tall, z + .006], [x, y + tall, z + .006], { ...k.paint, tint: k.paint.tint!.map((c) => c * (.45 + e() * .3)) as unknown as RGB, grime: 1 }); }
+    if (e() < .5) { const a = k.x0 + W * e() * .25, b = k.x1 - W * e() * .25, c: Paint = { scan: 'plain', tint: [.05, .055, .06] }; s.quad([a, y + 1, z + .01], [b, y + 1, z + .01], [b, y + tall - .25, z + .01], [a, y + tall - .25, z + .01], c); s.box([a, y + .1, z], [b, y + 1, z + .75], old(.8 + e() * .8), { skip: 'z' }); for (let i = 1; i < 4; i++) { const x = a + (b - a) * i / 4; s.quad([x - .04, y + 1, z + .72], [x + .04, y + 1, z + .72], [x + .04, y + tall - .2, z + .72], [x - .04, y + tall - .2, z + .72], old(1.1)); } }
+    else { const n = 2 + Math.floor(e() * 3); for (let i = 0; i < n; i++) { const w = W / n * (.35 + e() * .25), x = k.x0 + W * (i + .5) / n - w / 2, h = .8 + e() * .5, v = y + .6 + e() * .3; s.quad([x - .08, v - .08, z + .012], [x + w + .08, v - .08, z + .012], [x + w + .08, v + h + .08, z + .012], [x - .08, v + h + .08, z + .012], old(1.6)); s.pane({ at: [x, v, z + .02], wide: w, tall: h, room: Math.floor(e() * 8), lit: 0 }); } }
+    if (e() < .4) s.box([mid - W * .4, y + tall - .3, z], [mid + W * .4, y + tall - .22, z + .8], TIN, { skip: 'z' });
+    if (e() < .5) { const x = k.x0 + W * (.1 + e() * .6); s.box([x, y + .2, z], [x + .8, y + .75, z + .45], old(1.7), { skip: 'z' }); }
+    if (e() < .5) for (let i = 0, n = 3 + Math.floor(e() * 4); i < n; i++) { const x = k.x0 + W * (.1 + .8 * i / n), w = W / n * .55, h = .5 + e() * .5, c = e(); s.quad([x, y + tall - .5 - h, z + .9], [x + w, y + tall - .5 - h, z + .9], [x + w, y + tall - .5, z + .9], [x, y + tall - .5, z + .9], { scan: 'plain', tint: c < .6 ? [.55, .54, .5] : c < .8 ? [.32, .16, .14] : [.16, .24, .34] }); }
+  };
   row.forEach((k, at) => {
     const beside = row[at + toEye], W = k.x1 - k.x0;
     k.steps.forEach((q, i) => {
@@ -120,7 +135,7 @@ export function farWall(s: Shape, wide: number, high: number, seed: number, near
           s.at([mid, y + .1, z], 0, () => homeBalcony(s, { wide: W * .86, seed: ++one, far }));
         } else { windowAt(k.x0 + W * (.15 + r() * .3), sill + .2, z + .012, .6 + r() * .3, .6 + r() * .4); s.at([k.x1 - .7, y + .4, z], 0, () => airBox(s, { seed: ++one, far })); }
         if (way > .26 && way < .5) { if (what < .4) s.at([mid, y + tall - .2, z], 0, () => washing(s, { wide: W * .8, seed: ++one, far })); else if (what < .65) s.at([mid, y + .35, z], 0, () => greens(s, { wide: W * .7, seed: ++one, far })); }
-        if (o.day && near) clutter(k, z, y, i * 9 + f, at);
+        if (o.day && near) clutter(k, z, y, i * 9 + f, at); else if (o.dots) dots(k, z, y, i * 9 + f, at);
         // where a house stands out from its neighbour, its side has a window too: seen along a wall, those are the ones that show
 const past = toEye ? outAt(beside, y + tall / 2) : 9, free = z - past; if (free > .6) {
           const n = free > 1.7 ? 2 : 1, one = free / n, X = toEye < 0 ? k.x0 : k.x1, way2: V3 = toEye < 0 ? [0, 0, 1] : [0, 0, -1];

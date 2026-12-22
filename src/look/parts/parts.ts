@@ -111,7 +111,7 @@ export function coveredBridge(s: Shape, o: { long: number; wide?: number; high?:
   }
   s.tube([[x0 - end, ridge + .03, 0], [-x0 + end, ridge + .03, 0]], .1, roof, 6, true);
   // bare bulbs under the deck, for whoever walks below
-  if (lit) for (const x of [-long * .22, long * .22]) { s.tube([[x, -.1, w + .1], [x, -.95, w + .3]], .008, DARK, 4); s.tube([[x, -1.03, w + .3], [x, -.95, w + .3]], .04, { scan: 'plain', tint: WARM, glow: .8 }, 8, true); s.lamp({ at: [x, -1.05, w + .55], colour: WARM, power: 13 * lit, reach: 5, kind: 'lamp' }); }
+  if (lit) for (const x of [-long * .22, long * .22]) { s.tube([[x, -.1, w + .1], [x, -.95, w + .3]], .008, DARK, 4); s.tube([[x, -1.03, w + .3], [x, -.95, w + .3]], .04, { scan: 'plain', tint: WARM, glow: .8 }, 8, true); s.lamp({ at: [x, -1.05, w + .55], colour: WARM, power: 20 * lit, reach: 5, kind: 'lamp' }); }
   for (let i = 1; i < bays; i += 3) s.lamp({ at: [x0 + i * step, h - .4, 0], colour: WARM, power: 26 * lit, reach: 9, kind: 'room' });
 }
 
@@ -128,13 +128,13 @@ export function towerRing(s: Shape, o: { radius: number; high?: number; walk?: n
     const a = (angle(i) + angle(i + 1)) / 2, wide = 2 * wall * Math.tan((to - from) / bays / 2), n = Math.abs(Math.sin((i + 1) * 78.2 + (o.seed ?? 0) * 13.1) * 4375) % 1, m = (n * 7.13) % 1;
     s.at(at(a, wall, 0), 270 - a * 180 / Math.PI, () => {
       const isDoor = n < .3, near = o.rail !== false, x = wide / 2, hole: Hole = isDoor ? [-DOOR.wide / 2, 0, DOOR.wide / 2, DOOR.high] : [-wide * .32, .85, wide * .32, 2.35];
-      wallWith(s, [-x, 0, x, h], [hole], p(['concrete-plain', 'plaster-mossy', 'concrete-stained', 'tile-worn'][Math.floor(m * 4)], [.62, .62, .64], { wet: .3, grime: .8 }), isDoor && near ? DOOR.thick : .18);
+      wallWith(s, [-x, 0, x, h], [hole], p(['concrete-plain', 'plaster-mossy', 'concrete-stained', 'tile-worn'][Math.floor(m * 4)], [.95, .95, .98], { wet: .3, grime: .8 }), isDoor && near ? DOOR.thick : .18);
       if (isDoor && near) door(s, { open: n < .3 * lit });
       else if (isDoor) s.pane({ at: [-DOOR.wide / 2, 0, -.18], wide: DOOR.wide, tall: DOOR.high, room: 6, lit: n < .3 * lit ? .8 : 0 });
       else window(s, { at: [hole[0], hole[1]], wide: hole[2] - hole[0], tall: 1.5, lit: m < lit ? .4 + n * .6 : 0, room: Math.floor(n * 97) % 8, sill: false });
       s.box([-x - .16, 0, -.05], [-x + .16, h, .28], CAST, { bevel: .03, skip: 'yY' });
     });
-    if (i % 3 === 1) s.lamp({ at: at(a, r + walk * .5, h - .7), colour: WARM, power: 16 * lit, reach: 9, kind: 'lamp' });
+    if (i % 3 === 1) s.lamp({ at: at(a, r + walk * .5, h - .7), colour: WARM, power: 34 * lit, reach: 10, kind: 'lamp' });
   }
   if (o.rail !== false) { const l = line(r + .12, 0); rail(s, loop ? [...l, l[0]] : l, { every: 1.8 }); }
 }

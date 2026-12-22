@@ -3,7 +3,7 @@
 // right the houses stop and there is only air, with the other side of the city behind it; a red palace closes the street.
 // A test ground: not the city, and not a plan of it.
 import { ROOMS } from '../parts/panes';
-import { awning, coveredBridge, rail, shop, signBoard } from '../parts/parts';
+import { coveredBridge, rail, shop, signBoard } from '../parts/parts';
 import { greens } from '../doors/hanging';
 import { awningCloth, awningPoles, bananas, birdCage, bougainvillea, cliffRail, fishStrings, gasBottle, handcart, leafPot, stack, stall, vines } from '../things/market';
 import type { Paint, Shape, V3 } from '../parts/shape';
@@ -23,13 +23,16 @@ const SKINS: Skin[] = [['concrete-stained', [1.02, 1.06, 1.12]], ['plaster-pink'
 const PALE: Paint = { scan: 'concrete-stained', tint: [1.75, 1.8, 1.9], grime: .75 }, OLD: Paint = { scan: 'concrete-plain', tint: [1.6, 1.6, 1.65], grime: .7 };
 const RED: Paint = { scan: 'plaster-pink', tint: [1.7, .46, .36], grime: .45 }, LACQUER: Paint = { scan: 'plaster-pink', tint: [1.55, .3, .22], grime: .35 }, GREEN: Paint = { scan: 'roof-tiles', tint: [.8, 1.7, 1.2], grime: .75 };
 
+/** the same walls far off, with less colour in them: the air takes it away */
+const AWAY: Skin[] = [['concrete-stained', [.72, .7, .66]], ['concrete-cast', [.66, .68, .7]], ['concrete-stained', [.8, .7, .62]], ['plaster-mossy', [.7, .74, .66]], ['concrete-stained', [.6, .62, .62]], ['concrete-cast', [.78, .72, .66]]];
+
 /** the city across the drop: towers one behind the other, their fronts to the sun. x, z, how wide, and the height of their roofs */
 const TOWERS: readonly (readonly [number, number, number, number])[] = [[78, -86, 20, 25], [90, -140, 30, 19], [122, -158, 34, 36], [74, -196, 34, 22], [150, -230, 130, 30]];
 /** how deep the houses on the right are: the last of them ends here, and then there is only air */
 const THICK = 6.2;
 
 /** A house behind the lens, never in the picture: its shade crosses the foreground in one slanting band, with sun on both sides. */
-const BEHIND: Box = [[7.5, 0, 12.4], [9.9, 21, 19]];
+const BEHIND: Box = [[5.5, 0, 12.4], [7.6, 22, 19]];
 
 /** What stands in the way of light: walls, the street's own slab, the palace and the city across the drop. */
 export const SUNNY_BOXES: Box[] = [
@@ -61,6 +64,27 @@ function tiled(s: Shape, w: number, d: number, high: number, top: number, out = 
   }
   for (let side = 0; side < 4; side++) s.tube(Array.from({ length: 6 }, (_, j) => { const q = at(side, 1, j / 5); return [q[0], q[1] + .06, q[2]] as V3; }), .1 * out, GREEN, 6, true);
   s.box([-w * top - .1, high - .1, -d * top - .1], [w * top + .1, high + .22, d * top + .1], GREEN, { bevel: .06 });
+}
+
+/** An old tin roof close to the lens: zinc sheets laid over each other, each with its own rust, running down from `z` 0. */
+function tinRoof(s: Shape, wide: number, out: number, drop: number): void {
+  const r = dice(77), n = Math.round(wide / .78), step = wide / n, grid = Array.from({ length: 4096 }, () => r()), cell = (x: number, y: number): number => grid[((x % 64 + 64) % 64) + ((y % 64 + 64) % 64) * 64];
+  const soft = (x: number, y: number): number => { const i = Math.floor(x), j = Math.floor(y), f = x - i, g = y - j, u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g); return (cell(i, j) * (1 - u) + cell(i + 1, j) * u) * (1 - v) + (cell(i, j + 1) * (1 - u) + cell(i + 1, j + 1) * u) * v; };
+  const slope = Math.hypot(out, drop), up: V3 = [0, out / slope, drop / slope], ZINC: RGB = [1.9, 1.85, 1.75], RUST: RGB = [1.7, .72, .3], DEEP: RGB = [.75, .28, .13];
+  for (let i = 0; i < n; i++) {
+    const x0 = -wide / 2 + i * step - .05, w = step + .1, lift = (i % 2) * .02, lean = (r() - .5) * .05, long = 1 + (r() - .5) * .09, age = r() * .3 - .1, cols = 22, rows = 60, ids: number[] = [];
+    for (let b = 0; b <= rows; b++) for (let a = 0; a <= cols; a++) {
+      const t = b / rows * long, x = x0 + w * a / cols + lean * t, bent = b === rows ? -.02 * soft(x * 9, i) : 0, X = x * 2.1, T = t * out;
+      // rust starts at the edges, the laps and the nails, and runs down with the water
+      const far = soft(X + 9, T * .8) * .5 + soft(X * 3.1, T * 1.7 + 5) * .3 + soft(X * 9, T * 3.5) * .2, edge = Math.max(0, 1 - Math.min(a, cols - a) / 4) * .16 + Math.max(0, t / long - .75) * .7, k = Math.min(1, Math.max(0, (far + edge + age - .5) * 5.5)), q = Math.min(1, Math.max(0, (far + edge + age - .72) * 6)), m = .8 + soft(X * 14, T * 2) * .4;
+      const tint = [0, 1, 2].map((c) => ((ZINC[c] * (1 - k) + RUST[c] * k) * (1 - q) + DEEP[c] * q) * m) as unknown as RGB;
+      ids.push(s.point([x, -drop * t + lift + bent, T], up, x, -t * slope, { scan: 'metal-sheet', tint, grime: .25 }, 9, 9));
+    }
+    for (let b = 0; b < rows; b++) for (let a = 0; a < cols; a++) { const p = b * (cols + 1) + a, q = p + cols + 1; s.tri(ids[q], ids[q + 1], ids[p + 1]); s.tri(ids[q], ids[p + 1], ids[p]); }
+  }
+  const under: Paint = { scan: 'metal-sheet', tint: [.8, .5, .35], grime: 1 }; s.quad([wide / 2, -drop - .02, out], [-wide / 2, -drop - .02, out], [-wide / 2, -.02, 0], [wide / 2, -.02, 0], under, { top: 9, base: 9 });
+  for (const t of [.12, .55, .95]) s.box([-wide / 2 - .1, -drop * t - .1, out * t - .03], [wide / 2 + .1, -drop * t - .03, out * t + .03], { scan: 'wood-dark', tint: [1.6, 1.4, 1.2], grime: .8 });
+  for (const x of [-wide / 2 + .1, wide / 2 - .1]) s.tube([[x, -3.3, out * .93], [x, -drop - .04, out * .93]], .05, { scan: 'wood-dark', tint: [1.6, 1.4, 1.2], grime: .8 }, 8);
 }
 
 /** The red palace at the end of the street: three floors of lacquered columns and lattice, each under its own green roof. */
@@ -95,14 +119,14 @@ export function sunny(s: Shape, ground: Shape = s, cloth: Shape = s, green: Shap
   let lay = 0;
   for (let from = NEAR + 6; from > END - 5; lay++) {
       // every few metres another gang laid them, in another year, at another angle, over the edge of what lay there
-    const long = 4 + r() * 5, turn = (lay % 2 ? 1 : -1) * (1.5 + r() * 9) + (lay % 3 === 1 ? 90 : 0), tone = .86 + r() * .24, big = [.8, 1.25, .95, 1.4][lay % 4], mid = from - long / 2, a = turn * Math.PI / 180, far = Math.max(long / 2, HALF) + 2.5;
+    const long = 4 + r() * 5, turn = (lay % 2 ? 1 : -1) * (1.5 + r() * 9) + (lay % 3 === 1 ? 90 : 0), tone = .95 + r() * .12, big = [1.15, 1.5, 1.25, 1.65][lay % 4], mid = from - long / 2, a = turn * Math.PI / 180, far = Math.max(long / 2, HALF) + 2.5;
     // (no rows: whatever stone there was, cut to the gap that was left)
     const cut = (x0: number, z0: number, x1: number, z1: number): void => {
       const w = x1 - x0, d = z1 - z0, most = big * (.8 + r() * .75);
       if (Math.max(w, d * 1.25) > most) { const k = .34 + r() * .32; if (w > d * 1.25) { const x = x0 + w * k; cut(x0, z0, x, z1); cut(x, z0, x1, z1); } else { const z = z0 + d * k; cut(x0, z0, x1, z); cut(x0, z, x1, z1); } return; }
-      const k = tone * (.9 + r() * .2), cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, X = cx * Math.cos(a) + cz * Math.sin(a), Z = cz * Math.cos(a) - cx * Math.sin(a);
-      if (X < -HALF + .1 || X > HALF + .35 || Math.abs(Z) > long / 2 + .3 || r() > .985) return;
-      ground.at([cx, 0, cz], (r() - .5) * 2, () => ground.box([-w / 2 + .008, -.05, -d / 2 + .008], [w / 2 - .008, r() * .011, d / 2 - .008], { scan: r() < .8 ? 'concrete-stained' : 'concrete-cast', tint: [k * 1.1, k * 1.15, k * 1.3], grime: .85 }, { bevel: .016, skip: 'y', shift: r() * 40 }));
+      const k = tone * (.95 + r() * .1), cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, X = cx * Math.cos(a) + cz * Math.sin(a), Z = cz * Math.cos(a) - cx * Math.sin(a);
+      if (X < -HALF + .1 || X > HALF + .35 || Math.abs(Z) > long / 2 + .3) return;
+      ground.at([cx, 0, cz], (r() - .5) * 2, () => ground.box([-w / 2 + .008, -.05, -d / 2 + .008], [w / 2 - .008, r() * .011, d / 2 - .008], { scan: 'concrete-stained', tint: [k * 1.24, k * 1.27, k * 1.38], grime: .6 }, { bevel: .016, skip: 'y', shift: r() * 40 }));
     };
     ground.at([0, (lay % 3) * .004, mid], turn, () => cut(-far, -far, far, far));
     from -= long;
@@ -123,7 +147,7 @@ export function sunny(s: Shape, ground: Shape = s, cloth: Shape = s, green: Shap
   // the nearest house on the left, close to the lens: peeling pink over green, and nothing else on it to look at
   s.box([-HALF - 9, 0, -1.4], [-HALF + .5, 3.9, NEAR + 3], { scan: 'concrete-stained', tint: [1.2, 1.25, 1.2], grime: .9 }, { skip: 'yxZ' });
   s.box([-HALF - 9, 3.9, -1.4], [-HALF + .5, 11, NEAR + 3], { scan: 'plaster-pink', tint: [1.9, 1.75, 1.8], grime: .35 }, { skip: 'yxZ' });
-  s.at([-HALF + .5, 0, 0], 90, () => { const t: Paint = { scan: 'plaster-teal', tint: [.72, .9, .74], grime: .4 }; for (const [x, y, w, h] of [[-3.6, 5.6, 1.5, 1], [-1.2, 6.1, 1, .85], [-5.6, 6.4, 1.1, 1.2], [.6, 5.2, .7, .5], [-2.4, 4.5, .5, .35], [-4.7, 4.6, .6, .3], [-6.8, 5, .9, .7], [-2.6, 7.6, .8, .6], [-.4, 4.6, .4, .3], [-7.6, 6.9, .8, .9]] as const) patch(s, x, y, .008, w, h, t, r); for (const [x, y] of [[-2.5, 5.1], [-4.8, 5], [-.3, 6.9]] as const) patch(s, x, y, .013, .45, .3, OLD, r); });
+  s.at([-HALF + .5, 0, 0], 90, () => { const t: Paint = { scan: 'plaster-teal', tint: [.72, .9, .74], grime: .4 }; for (const [x, y, w, h] of [[-3.6, 5.6, 1.5, 1], [-1.2, 6.1, 1, .85], [-5.6, 6.4, 1.1, 1.2], [.6, 5.2, .7, .5], [-2.4, 4.5, .5, .35], [-4.7, 4.6, .6, .3], [-6.8, 5, .9, .7], [-2.6, 7.6, .8, .6], [-.4, 4.6, .4, .3], [-7.6, 6.9, .8, .9]] as const) patch(s, x, y, .008, w, h, t, r, true); for (const [x, y] of [[-2.5, 5.1], [-4.8, 5], [-.3, 6.9]] as const) patch(s, x, y, .013, .45, .3, OLD, r, true); });
   for (const [z, seed] of [[1.9, 1], [4.4, 2], [6.7, 3]] as const) s.at([-HALF + .5, 0, z], 90, () => { s.pane({ at: [-.95, 2.5, .012], wide: 1.9, tall: 1.05, room: ROOMS.workshop, lit: 0 }); for (let i = 0; i <= 4; i++) s.box([-.97 + i * .475, 2.45, 0], [-.92 + i * .475, 3.6, .06], { scan: 'wood-dark', tint: [1.7, 2, 1.7], grime: .5 }, { skip: 'z' }); for (const y of [2.45, 3.55]) s.box([-1, y, 0], [1, y + .07, .08], { scan: 'wood-dark', tint: [1.7, 2, 1.7], grime: .5 }, { skip: 'z' }); void seed; });
   s.at([-HALF + .5, 7.1, 1.6], 90, () => greens(s, { wide: 3.4, seed: 81 })); s.box([-HALF, 6.95, -.4], [-HALF + 1.05, 7.1, 3.6], PALE, { bevel: .02 });
 
@@ -142,7 +166,7 @@ export function sunny(s: Shape, ground: Shape = s, cloth: Shape = s, green: Shap
   // (pots and stems wear the walls' material, leaves one of their own: the sun shines through them a little)
   const plant = <O extends object>(at: V3, turn: number, grow: (s: Shape, o: O & { of: 'stand' | 'leaves' }) => void, o: O): void => { s.at(at, turn, () => grow(s, { ...o, of: 'stand' })); green.at(at, turn, () => grow(green, { ...o, of: 'leaves' })); };
   // a lean-to of tin in the lower right corner, and pots on the wall of our own balcony, close to the lens
-  s.at([HALF + .5, 3.3, 5.6], -90, () => awning(s, { wide: 4.4, out: 2.5, drop: .75, tin: true, tint: [1.5, .95, .7] }));
+  s.at([HALF + .5, 3.35, 5.6], -90, () => tinRoof(s, 4.6, 2.6, .8));
   plant([-1.42, 3.62, 9.85], 20, leafPot, { seed: 5, size: .36, close: true }); plant([-1.1, 3.56, 10.1], 130, leafPot, { seed: 9, size: .28, close: true });
   plant([.52, 3.32, 9.1], 200, bougainvillea, { seed: 3, size: .42, close: true }); plant([.1, 3.35, 9.5], 70, leafPot, { seed: 12, size: .3, close: true });
   // green over the ledges
@@ -173,6 +197,6 @@ export function sunny(s: Shape, ground: Shape = s, cloth: Shape = s, green: Shap
 
   s.at([0, 0, END - 7], 0, () => palace(s));
   // the other side of the drop, wall behind wall, and a bridge over to it
-  TOWERS.forEach(([x, z, wide, top], i) => { s.at([x, DROP, z], 0, () => farWall(s, wide, top - DROP, 731 + i, false, -1, false, o)); s.at([x - wide / 2, DROP, z - 8], -90, () => farWall(s, 16, top - DROP, 741 + i, false, 1, false, o)); });
+  TOWERS.forEach(([x, z, wide, top], i) => { const away = { skins: AWAY, day: true, dots: i < 4 }; s.at([x, DROP, z], 0, () => farWall(s, wide, top - DROP, 731 + i, false, -1, false, away)); s.at([x - wide / 2, DROP, z - 8], -90, () => farWall(s, 16, top - DROP, 741 + i, false, 1, false, away)); });
   s.at([92, 3, -112], 0, () => coveredBridge(s, { long: 60, wide: 4, roof: 'tin', seed: 5, lit: 0 })); s.at([112, -24, -170], 0, () => coveredBridge(s, { long: 60, wide: 4, roof: 'tin', seed: 6, lit: 0 }));
 }
