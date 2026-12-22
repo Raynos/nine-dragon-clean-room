@@ -6,7 +6,7 @@ import type { BuildPlace, Mark, PlaceParts } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { dice } from '../../look/stand/street';
 import type { Shape } from '../../look/parts/shape';
-import { TAKEN, stock } from './stock';
+import { TAKEN, household, stock } from './stock';
 import { sign } from '../m3/signs';
 import { NAME, front } from '../m3/stair';
 import { COLD, GOLD, TEAL, WARM, lantern, neonSign, rail, window as pane } from '../../look/parts/parts';
@@ -58,8 +58,16 @@ export const roofs: BuildPlace = async () => {
   shape.at([0, top, 146.58], 180, () => shape.box([-0.9, 0, 0], [0.9, 2.3, 0.04], P.black)); for (const z of [STAIR.z + 2, end + 2]) s.lamp([-half + 0.25, 4.3, z], WARM, 9, 8);
   // (where nobody can run out of it)
   s.box(-HALF - 1, HALF + 1, 0, 40, 151, 152, P.plaster, { unseen: true }); for (const x of [-HALF - 14, HALF + 13]) s.box(x, x + 1, 0, 60, -24, 152, P.plaster, { unseen: true, clear: true });
+  // what people keep on the roof, clear of the way to its edge; and what the ward has carried out into its street: name, where, turn (degrees), half its floor and its height
+  const roof = [['water-tank', -10.6, -4.6, 90, 0.6, 1.1, 1.5], ['water-tank', -10.6, -7.4, 90, 0.6, 1.1, 1.5], ['pigeon-house', -7.2, -9.4, 60, 0.7, 0.8, 1.1], ['aerial', -6.4, -2.4, 20, 0.2, 0.2, 1.7], ['aerial', -12.4, -15, 70, 0.2, 0.2, 1.7], ['sofa', -5.4, -14.2, 78, 0.5, 1.1, 0.8], ['bird-cages', 5, -9.9, 200, 0.4, 0.4, 1.6], ['cart', 5.4, -13.6, 40, 0.5, 0.5, 0.9], ['house-chest', 9.2, -10, 5, 0.4, 0.3, 0.6], ['wardrobe', 11.2, -9.5, 0, 0.55, 0.3, 1.6]] as const;
+  const ward = [['camp-bed', -12.6, 112, 90, 0.4, 1, 0.4], ['camp-bed', -12.6, 115, 84, 0.4, 1, 0.4], ['cabinet', -13.2, 118.4, 90, 0.35, 0.75, 1], ['square-table', -11.6, 122, 12, 0.6, 0.6, 0.8], ['house-chest', -13, 125.6, 80, 0.35, 0.45, 0.6], ['bunk-bed', 12.6, 113, 0, 0.55, 1.1, 1.9], ['cart', 11.8, 117.6, -60, 0.6, 0.5, 0.9], ['wardrobe', 13.3, 121, -90, 0.3, 0.6, 1.6], ['camp-bed', 12.4, 125, 96, 0.4, 1, 0.4], ['water-tank', 12.6, 129.4, 90, 0.6, 1.1, 1.5]] as const;
+  for (const [list, y] of [[roof, ROOF], [ward, 0]] as const) for (const [, x, z, , hx, hz, h] of list) s.box(x - hx, x + hx, y, y + h, z - hz, z + hz, P.wood, { unseen: true, clear: true });
+  // (washing on the roof: three lines from post to post)
+  for (const z of [-2, -3.4, -4.8]) { for (const x of [-9.2, -4.8]) shape.tube([[x, ROOF, z], [x, ROOF + 2.1, z]], 0.03, P.iron); shape.tube([[-9.2, ROOF + 2.05, z], [-7, ROOF + 1.93, z], [-4.8, ROOF + 2.05, z]], 0.01, P.black); for (let x = -8.9; x < -5.6; x += 1.12) if (r() < 0.85) shape.box([x, ROOF + 0.95 + 0.25 * r(), z - 0.012], [x + 0.9, ROOF + 1.96, z + 0.012], { scan: 'plain', tint: [[0.5, 0.45, 0.38], [0.12, 0.22, 0.32], [0.42, 0.13, 0.1], [0.5, 0.42, 0.2]][Math.floor(r() * 4)] as unknown as RGB }); }
+  const kept = [...await household((put) => { for (const [name, x, z, t] of roof) put(name, [x, ROOF, z], t); put('aerial', [9.6, ROOF + 3.15, -5], 35); put('newspapers', [-0.7, ROOF + 0.78, -13.2], 20); for (const [x, y, z, t] of [[-6.2, 0, -7.6, 40], [-5.5, 0, -8.3, 200], [-6.6, 0, -6.9, 120], [-13.85, 1, -6, 80], [-13.85, 1, -6.5, 100], [8, 3.15, -8.9, 190], [8.6, 3.15, -9, 170]] as const) put('pigeon', [x, ROOF + y, z], t); }),
+    ...await household((put) => { for (const [name, x, z, t] of ward) put(name, [x, 0, z], t); for (const [x, z, t] of [[-12.6, 111.6, 90], [-12.6, 115.3, 80], [12.4, 124.6, 90]] as const) put('quilt', [x, 0.42, z], t); for (const [x, z, t] of [[-10.7, 121.4, 30], [-11.4, 123, 100]] as const) put('wood-stool', [x, 0, z], t); })];
   return parts(s, {
-    things: await prints([{ name: 'm4-ward', at: [0, 5.9, STAIR.z + 0.96], turn: 180, wide: 2.7, high: 0.89 }, { name: 'm4-letters', at: [-3.7, 1.75, STAIR.z + 0.96], turn: 180, wide: 0.6, high: 0.9 }, { name: 'm4-letter', at: [-half + 0.03, 2.2, STAIR.z + 2.4], turn: 90, wide: 0.2, high: 0.3 }]),
+    things: [...kept, ...await prints([{ name: 'm4-ward', at: [0, 5.9, STAIR.z + 0.96], turn: 180, wide: 2.7, high: 0.89 }, { name: 'm4-letters', at: [-3.7, 1.75, STAIR.z + 0.96], turn: 180, wide: 0.6, high: 0.9 }, { name: 'm4-letter', at: [-half + 0.03, 2.2, STAIR.z + 2.4], turn: 90, wide: 0.2, high: 0.3 }])],
     lights: { clock: 14.5 },
     marks: { table: mark(0, ROOF, -14.4), start: mark(0, ROOF, -10), lamp: mark(4.4, ROOF, -6, PI / 2), edge: mark(0, ROOF, -1), ward: mark(0, 0, 118), stair: mark(0, 0, STAIR.z - 3), in: mark(0, top, 145), ...Object.fromEntries(BRIDGES.map((b, i) => [`bridge ${i + 1}`, mark(0, b.y, b.z)])) },
     box: { min: V(-HALF, -1, 108), max: V(HALF, top + 1.5, 146.5) },

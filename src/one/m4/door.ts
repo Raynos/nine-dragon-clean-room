@@ -46,15 +46,15 @@ function queue(game: Game): Crowd4 {
 function noQueue(game: Game): void { const q = lines.get(game); if (!q) return; q.stop(); game.extras.delete(q); lines.delete(game); }
 
 /** one party at the door: who of it is seen, and how many it counts for */
-interface Group { who: readonly (readonly [name: string, role: GangRole])[]; by: number; word?: string; here?(): void; pressed?(): void; /** the counter goes back by one after a moment */ back?: boolean; /** s after which they go on by themselves */ waits?: number }
+interface Group { who: readonly (readonly [name: string, role: GangRole])[]; by: number; word?: string; here?(): void; pressed?(): void; /** the counter goes back by one after a moment */ back?: boolean; /** s after which they go on by themselves */ waits?: number; /** nothing to click yet, by how long (s) they have stood here: they are still talking */ talks?(t: number): boolean }
 const PACE = 2.1, publicOf = (i: number, n: number): Group['who'] => Array.from({ length: n }, (_, k) => [`goer ${i}.${k}`, PUBLIC[(i * 3 + k) % PUBLIC.length]] as const);
 /** a string of them, one after another: `way` in or out */
-function counting(game: Game, fresh: boolean, groups: readonly Group[], from: number, way: 'in' | 'out', more: Partial<Playing> & { each?(dt: number, i: number, here: boolean): void; ends?(): void } = {}): Playing & { n(): number } {
+function counting(game: Game, fresh: boolean, groups: readonly Group[], from: number, way: 'in' | 'out', more: Partial<Playing> & { each?(dt: number, i: number, here: boolean): void; ends?(): void; /** it is not over yet, whoever has gone in */ busy?(): boolean } = {}): Playing & { n(): number } {
   const undo = posted(game, fresh), cast = Cast.in(game), walk = walkers(game); let n = from, i = -1, here = false, t = 0, pressed = 0, back = -1; const gone: { name: string; t: number }[] = [];
   const spot = (k: number): { x: number; z: number } => ({ x: 0.45 + 0.55 * (k % 2), z: way === 'in' ? 1 + 0.55 * k : 0.3 + 0.3 * k });
   const next = (): void => { i++; here = false; t = 0; groups[i]?.who.forEach(([name, role], k) => { const s = cast.has(name), a = s ? { x: s.pos.x, z: s.pos.z } : way === 'in' ? { x: 1.2 + 0.9 * k, z: 8.5 + 0.7 * k } : { x: 0.2 + 0.3 * k, z: -2.6 - 0.6 * k }; walk.goes(name, role, a, spot(k), way === 'in' ? PI : 0, PACE); const w = cast.has(name)!; w.looks = atHim(game); }); };
   const press = (): void => {
-    const g = groups[i]; if (!g || !here || pressed > 0) return; pressed = 0.25; n += g.by; if (g.back) back = 1.1; game.sound('lever'); g.pressed?.();
+    const g = groups[i]; if (!g || !here || pressed > 0 || g.talks?.(t)) return; pressed = 0.25; n += g.by; if (g.back) back = 1.1; game.sound('lever'); g.pressed?.();
     g.who.forEach(([name, role], k) => { const to = way === 'in' ? { x: 0.1 - 0.3 * (k % 2), z: -3.4 } : { x: 2 + 3 * (k % 3), z: 9.5 }; walk.goes(name, role, spot(k), to, way === 'in' ? PI : 0, PACE); cast.has(name)!.looks = null; gone.push({ name, t: 2.6 + 0.2 * k }); }); next();
   };
   next();
@@ -62,9 +62,9 @@ function counting(game: Game, fresh: boolean, groups: readonly Group[], from: nu
     tick(dt) {
       t += dt; pressed -= dt; walk.tick(); if (back > 0 && (back -= dt) <= 0) n--; for (const g of [...gone]) if ((g.t -= dt) <= 0) { cast.away(g.name); gone.splice(gone.indexOf(g), 1); }
       const g = groups[i]; if (g && !here && g.who.every(([name]) => !cast.has(name)!.walking)) { here = true; t = 0; g.here?.(); } if (g?.waits && here && t > g.waits) press();
-      more.each?.(dt, i, here); return i >= groups.length && back <= 0 && !gone.length ? 'done' : 'on';
+      more.each?.(dt, i, here); return i >= groups.length && back <= 0 && !gone.length && !more.busy?.() ? 'done' : 'on';
     },
-    use: () => (groups[i] && here && pressed <= 0 ? { at: { ...DOOR.mat }, word: groups[i].word ?? 'Click', press } : null),
+    use: () => (groups[i] && here && pressed <= 0 && !groups[i].talks?.(t) ? { at: { ...DOOR.mat }, word: groups[i].word ?? 'Click', press } : null),
     get count() { return `${n}`; },
     stop() { undo(); for (const g of gone) cast.away(g.name); more.ends?.(); },
   };
@@ -81,10 +81,11 @@ export const coatOff: Beat = ({ game, fresh }) => {
   return counting(game, fresh, [{ who: [['guest', GUEST]], by: 1, back: true, waits: 14, pressed: () => game.cue('kang-clicked') }], 0, 'in');
 };
 export const regulars: Beat = ({ game, fresh }) => {
-  queue(game); Cast.in(game).away('guest'); return counting(game, fresh, [
+  let ho = -1; queue(game); Cast.in(game).away('guest'); return counting(game, fresh, [
     ...[0, 1, 4].map((k, i): Group => ({ who: [[`goer r${i}`, PUBLIC[k]]], by: 1 })),
-    { who: [['ho', HO], ['ho-mother', MOTHER]], by: 2, word: 'Click, twice', here: () => game.cue('ho-at-the-door') },
-  ], 0, 'in');
+    { who: [['ho', HO], ['ho-mother', MOTHER]], by: 2, word: 'Click, twice', here: () => { ho = 0; game.cue('ho-at-the-door'); }, talks: (t) => t < 14 && !game.said('regulars', 'told') },
+    // (what those two say to each other, and what he answers, is heard to its end)
+  ], 0, 'in', { each(dt) { if (ho >= 0) ho += dt; }, busy: () => ho < 20 && !game.said('regulars') });
 };
 /** then they stream, and across the street the screen is on */
 const STREAM = [9, 10, 9, 11, 10, 11, 11, 11] as const;
@@ -112,7 +113,7 @@ export const squad: Beat = ({ game, fresh }) => {
       if (!sent && t > 6.5) { sent = true; const f = party.comes('baton', { x: 1.2, y: LOW, z: 5.4 }, PI, CREW[2]); f.hp = Math.round(f.maxHp * 0.8); }
       if (sent && end < 0 && !party.up.length) { end = 0; if (!waits) game.sound('lever'); game.cue('squad-leaves'); for (const [name, role, to] of men) walk.goes(name, role, to, { x: 15, z: 8 + 0.5 * (men.findIndex((m) => m[0] === name) % 3) }, PI / 2, 2.6); }
       if (end >= 0) { end += dt; if (n < ALL && (asked += dt) > 12) lets(); }
-      return end > 6 && n === ALL ? 'done' : 'on';
+      return end > 6 && n === ALL && (end > 16 || game.said('squad')) ? 'done' : 'on';
     },
     use: () => (n < ALL && end >= 0 ? { at: { ...DOOR.mat }, word: 'Let him in. Click', press: lets } : null), get count() { return `${n}`; },
     stop() { undo(); party.clear(); c.clear('squad'); c.away('late'); },
@@ -145,8 +146,11 @@ export const theCoat: Beat = ({ game }) => {
 };
 /** Three knocks, from the inside. He is on the mat before he has thought about it. Then they clap */
 export const knock: Beat = ({ game, fresh }) => {
-  const c = Cast.in(game); if (fresh) game.put('beside'); const s = c.has('guest') ?? c.put('guest', GUEST, { x: 0.35, z: 0.75, facing: PI }); s.put(0.35, 0.75, PI); let t = 0, left = false;
-  return { hands: 'none', lens: () => ({ ...shot({ x: -2.9, y: 1.65, z: 3.3 }, { x: 0.1, y: 1.35, z: 0.1 }, 40), hero: true }), skip() { left = true; }, stop() {}, tick(dt) { t += dt; for (const k of [0.1, 0.55, 1]) if (t >= k && t - dt < k) game.sound('step_wood', { x: 0, y: 1.3, z: -0.5 }); if (t >= 7 && t - dt < 7) game.sound('clapping', { x: 0, y: 1.5, z: -8 }); return left || t > 11 ? 'done' : 'on'; } };
+  const c = Cast.in(game); if (fresh) game.put('beside'); const s = c.has('guest') ?? c.put('guest', GUEST, { x: 0.35, z: 0.75, facing: PI }); s.put(0.35, 0.75, PI); let t = 0, left = false, clap = Infinity; const ends: (() => void)[] = [], once = new Set<string>(), says = (id: string): void => { if (!once.has(id)) { once.add(id); ends.push(game.says(`m4/coat.${id}`)); } };
+  return { hands: 'none', lens: () => ({ ...shot({ x: -2.9, y: 1.65, z: 3.3 }, { x: 0.1, y: 1.35, z: 0.1 }, 40), hero: true }), skip() { left = true; }, stop() { for (const e of ends) e(); }, tick(dt) { t += dt; for (const k of [0.1, 0.55, 1]) if (t >= k && t - dt < k) game.sound('step_wood', { x: 0, y: 1.3, z: -0.5 }); 
+    // (he asks, she says her name, and only then they clap)
+    if (t > 1.6) says('who'); if (t > 2.6 && (t > 6 || game.said('coat', 'who'))) says('su-wan'); if (clap === Infinity && once.has('su-wan') && (t > 10 || game.said('coat', 'su-wan'))) { clap = t + 0.5; game.sound('clapping', { x: 0, y: 1.5, z: -8 }); }
+    return left || t > clap + 4 ? 'done' : 'on'; } };
 };
 const OUT = [11, 12, 10, 13, 9, 11, 10, 11] as const;
 export const countOut: Beat = ({ game, fresh }) => {

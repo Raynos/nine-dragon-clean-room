@@ -2,10 +2,10 @@
 import type { Extra, Game } from '../../../pages/one/types';
 import type { GangRole } from '../../hero/gang';
 import { Standing, headed, type Stands } from '../standing';
-import { FONG, GUEST, HO, KANG } from './folk';
+import { FEI, FONG, GUEST, HO, KANG, RAIN_TALKS, YUN } from './folk';
 
 /** whose finished head is there */
-const HEADS = new Map<GangRole, string>([[FONG, 'mrs-fong'], [KANG, 'kang'], [GUEST, 'kang'], [HO, 'ho']]);
+const HEADS = new Map<GangRole, string>([[FONG, 'mrs-fong'], [KANG, 'kang'], [GUEST, 'kang'], [HO, 'ho'], [YUN, 'yun'], [FEI, 'fei'], [RAIN_TALKS, 'madam-rain']]);
 
 export class Cast implements Extra {
   private readonly all = new Map<string, Standing>();
