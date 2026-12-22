@@ -15,6 +15,7 @@ it('West Market: two gangs and a patrol on the open road, inside the district, a
       for (const o of b) if (o.at !== at) expect(Math.hypot(o.at.x - at.x, o.at.z - at.z)).toBeGreaterThan(1.1);
     } }
   }
+  for (const r of zone.rares) for (const { x, z } of Object.values(r.spots)) { expect(outOf(x, z).q).toBeLessThan(HALF); expect(z > min.z && z < max.z && x > min.x && x < max.x, r.name).toBe(true); expect(Math.hypot(x - card.spots.luk!.at.x, z - card.spots.luk!.at.z)).toBeGreaterThan(20); }
   for (const j of zone.jobs) expect(zone.camps.some((c) => j.counts({ den: c.id, rank: c.hard ? 'elite' : 'common' } as never)), j.name).toBe(true);
 });
 

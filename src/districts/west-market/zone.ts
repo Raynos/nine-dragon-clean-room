@@ -36,7 +36,10 @@ export const zone: Ground = {
     { id: PATROL, name: 'Company patrol', level: 4, hard: true, respawn: 90, mark: at(beat, 0, 0), walks: { by: BY, pace: 1.25, notices: 7.5 }, box: { min: { x: -211, y: ROAD - 1.5, z: 45 }, max: { x: -192.5, y: ROAD + 2.5, z: 81 } },
       bands: [[{ kind: 'cleaver_boy', own: Object.assign(sergeant(), { elite: true, name: 'Patrol sergeant' }), at: at(beat, 0, 0), facing: NORTH }, p('baton', -1.4, 1.6), p('baton', 1.2, 1.9)]] },
   ],
-  rares: [], finds,
+  rares: [
+    // (he runs up to 17 m from there; the patrol comes by, so the two take turns)
+    { id: 'next-week', name: 'Next Week', from: 0, to: 24, days: 6, at: ['shutter'], level: 3, foe: { kind: 'cleaver_boy', variant: 'next_week', facing: 0 }, spots: { shutter: { x: -197.7, y: ROAD + 0.05, z: 44.6 } } },
+  ], finds,
   jobs: [
     { id: 'west-market.free-bridge', name: 'Nobody pays here', text: 'Beat the gang at the bridge', of: 3, counts: from(TOLL), at: at(toll, 0, 0) },
     { id: 'west-market.whole-loads', name: 'Hands off the loads', text: 'Beat the men who empty them', of: 3, counts: from(LOADS), at: at(loads, 0, 0) },

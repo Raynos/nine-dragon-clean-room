@@ -82,8 +82,8 @@ export class Grounds {
   /** Two gangs on one ground take turns, and a rare takes his: who is there holds it. He doesn't see the next ones come */
   private readonly held = new Set<string>();
   private busy(id: string, mark: Vec): boolean {
-    const { out, ground: { camps }, fight: { dens } } = this, there = (x: string, m: Vec): boolean => x !== id && far(m, mark) < TURNS && dens.of(x).some((f) => f.alive && !f.yielded);
-    return camps.some((c) => there(c.id, c.mark)) || [...out.values()].some((o) => there(o.den, o.at));
+    const { out, ground: { camps }, fight: { dens } } = this, there = (x: string, ...m: Vec[]): boolean => x !== id && m.some((p) => far(p, mark) < TURNS) && dens.of(x).some((f) => f.alive && !f.yielded);
+    return camps.some(({ id: c, mark: m, walks: w }) => there(c, m, ...(w ? [{ x: m.x + w.by.x, y: m.y + w.by.y, z: m.z + w.by.z }] : []))) || [...out.values()].some((o) => there(o.den, o.at));
   }
   private later(id: string, mark: Vec, hard: boolean): boolean { return !this.fight.dens.of(id).length && ((hard && this.fresh) || this.busy(id, mark)); }
   private waits(id: string, mark: Vec, hard: boolean): boolean {
