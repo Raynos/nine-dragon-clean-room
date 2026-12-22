@@ -9,7 +9,8 @@ rulings win. The plot and the scenes stay. Only the facts under them move.
 Shing wants. 5, the night of the murder. 6, the new bosses and the zone. 7, the
 change list, by file. 8, the attack on all this.
 
-**The bible** has been matched to this file. The mission files have not.
+**The bible and the mission files** were matched to this file, twice. Part 7 is
+the old change list. Where it differs from parts 1 to 6, parts 1 to 6 win.
 
 ## The whole thing in one page
 
@@ -21,15 +22,14 @@ change list, by file. 8, the attack on all this.
    the city. It can't catch it. So everything must be off when it starts, and
    then it takes the city back a street at a time.
 4. Nobody was moved. Nine thousand went down and lived. Riverside follows them.
-   On the last night fourteen thousand are at the station, and twenty-six
+   On the last night nearly fourteen thousand are at the station, and twenty-six
    thousand are shut in the dark above them.
 5. Zhen has had an honest look at half of it, and a false report about the rest.
    She has never gone in, and she knows that she hasn't.
-6. Shing needs the bottom empty. With people down there, the station's light
-   gets out for nothing. With nobody there, it comes out in one place only: his
-   own switch.
-7. Master Ren had to hold the lever for five seconds before the first light.
-   Zhen struck after two.
+6. Shing means to seize the old board, keep its six engineers, and light the top
+   from it. By the last night the papers on his desk show that it has failed.
+7. The first light comes five seconds after the lever touches STATION. Zhen
+   struck after two. The table is in part 5.
 
 ---
 
@@ -50,7 +50,8 @@ makes.
   9. Each has one cable, to one private room. One is Mr Tse's beach.
 - **By each private room there is a switch with two words on it: THIS ROOM and
   CITY.** Turned to CITY, that engine would join the other six. Somebody has
-  taken the handle off.
+  sawn the handle off. *After M17 Wu makes a new one, and nothing happens: the
+  company has cut the wires further up, inside the four towers.* M18 says so.
 - **The First Station** is under the river. One cable, as thick as a bus, goes
   up from it to the highest roof. Nothing else joins it to the city. The three
   bright streets beside it run on wire that people have laid by hand.
@@ -59,6 +60,9 @@ makes.
 - **There are two sets of wires.** The company's go through its gates, its
   meters and its cut-offs. The station's are older, and go round all three. The
   switch says which set is live.
+- **The rigged ward** and Wen's frame of lamps hang on wires of their own, off
+  the old board. They never touched the city's line, so the pen in the switch
+  house has lain flat for thirty years.
 
 ## Who burns what
 
@@ -105,18 +109,22 @@ own engines, so they never notice.
 - **The storm takes the four on the towers,** because they stand highest. 7 - 4
   = 3. The three that are left are 5, 6 and 8, on Engine Row. Number 6 is
   Fung's.
-- **Why four towers still blaze on three engines.** On the last night the
-  company's men put the handles back and turn the switches to CITY, and it works
-  backwards. The rooms now take from the city line. Turned low, the four of them
-  take one engine's worth. That leaves the upper city two of its three, and it
-  flickers. *This is the first time everyone can see it: we flicker, and they
-  don't.*
+- **Why four towers still blaze on three engines.** On the last day the
+  company's men join the wires again, put new handles on and turn the switches
+  to CITY, and it works backwards. The order is on Shing's desk in M19. The
+  rooms now take from the city line. Turned low, the four of them take one
+  engine's worth. That leaves the upper city two of its three, and it flickers.
+  *This is the first time everyone can see it: we flicker, and they don't.*
 - **With the rooms off,** three engines carry the upper city exactly: 3 of 3.
   That is half the city, with nothing spare. So Zhen's sum in M20 is true.
 - **With seven engines and no rooms,** 7 is more than 6. Everybody could have
   been lit on the last day, with one engine to spare. Shing let that go by.
-- The engines that stop, in order: 1 (some weeks before M1), 10 (C6, end of M9),
-  3 (dawn of M19), then 2, 4, 7 and 9 (the storm).
+- The engines that stop, in order: 1 (it began to fail ten months before M1, and
+  stopped for good some weeks before it), 10 (C6, end of M9), 3 (dawn of M19),
+  then 2, 4, 7 and 9 (the storm).
+- **Number 1 died slowly.** It lost a seventh of its strength at a time, over
+  eight months, and each time the company shut one more of the seven streets.
+  Yun says it in M2: "One engine took ten months to die. Seven streets went."
 
 ## What Shing says instead
 
@@ -181,6 +189,12 @@ shuts the **storm doors.**
   noon.** It is when the first ones die, not the last. The storm will last two
   days, so nobody can wait for it to pass.
 
+**What the people still waiting in Riverside breathe, M11 to M15.** They have a
+day's air, and the last of them wait three. The hatch stays open, and the
+station's warm air comes up through the pump pit from the first hour. From C9
+the green pumps push it. *Mrs Au says it as they go down: "Leave it open. The
+next street can breathe off that."*
+
 **What brings the air back at the end.** Most of Riverside's pumps have been
 melted, so power alone isn't enough there. Two things do it. The flood doors go
 up, and the river wind comes in. And the station has its own pumps and fans,
@@ -216,9 +230,10 @@ from that night on.
   wheels at once, they stop.
 - **So everything is off first,** and then the old switchboard at the bottom
   hands the city over a street at a time. The board has a handle for every
-  district.
-- **The first light takes five seconds.** The wheels lean into the weight before
-  anything glows.
+  district, and under each a row of small ones, for its streets. One is always
+  down. That is the first street to light, before anybody touches the board.
+- **The first light takes five seconds from the touch.** The wheels lean into
+  the weight before anything glows. The player does it by hand in M12.
 - **A few forgotten lamps don't matter.** A district does. When a boss says yes,
   that boss pulls the switch for the whole district. The lamps in the windows
   are how everyone else can see it.
@@ -238,6 +253,11 @@ start itself. It needs a push down the line from one that is already running.
 *It takes one to start one.* When the last one stops, there is nothing left to
 push with. The station needs no push. It has the river.
 
+**But a big wheel doesn't stop at once.** Cut off from the line, an engine
+coasts for about twenty seconds. If the lever comes back up inside that, it
+takes the load again as if nothing had happened. Ren's was off for eight. Tao's
+stays down.
+
 **After the ending,** an engine can still turn if its brake is off. It just
 can't pull anything heavier than a lamp. So Fung may let number six turn on
 windy days. The line in M20 becomes: *None of the ten drives anything now. On
@@ -251,7 +271,8 @@ since was built on to it.
 
 The lever stands taller than a man. **Up is COMPANY. Down is STATION.** At the
 bottom is an iron catch. Let go before the catch, and a weight pulls the lever
-back up. The station's side touches a hand's width above the catch.
+back up. The station's side touches a hand's width above the catch. **The pen
+and the five seconds start at the touch. The catch only holds the lever down.**
 
 **M20, step by step**
 
@@ -260,18 +281,19 @@ back up. The station's side touches a hand's width above the catch.
    towers go last.
 2. Three engines are turning with nothing to drive. The keepers stand on the
    brakes. They can hold them till morning. *That is Wu's "all night".*
-3. Tao pulls. The lever leaves COMPANY. The three engines are cut off, wind down
-   and stop.
-4. The lever touches STATION and drops into the catch.
-5. **Five seconds.** The pen climbs. Nothing glows.
-6. The first street lights, at the very bottom.
+3. Tao pulls. The lever leaves COMPANY. The three engines are cut off, and
+   coast.
+4. The lever touches STATION. The pen climbs. Nothing glows.
+5. Two seconds later it drops into the catch.
+6. **Five seconds after the touch** the first street lights, at the very bottom.
+   A little later the three engines have stopped.
 7. Wu, at the old board, hands out one street at a time, bottom to top. It takes
    about twenty minutes. C12 shows it in forty seconds.
 8. Some days later Wu puts a bolt through the catch. The sash stays round the
    lever. It isn't what holds it.
 
-**The master's night** is part 5. It is the same list, and it stops in the
-middle of step 5.
+**The master's night** is part 5. It is the same list, and it stops between
+steps 4 and 5.
 
 **The dark minute.** Once a year, at midnight, a clock at the company used to
 drop every district off the line for sixty seconds and then put them back. It
@@ -306,10 +328,10 @@ until the engineers handed it over, a street at a time. It would have worked.
 |                          | blackout        | doesn't                         |
 | It takes one to start    | M5, Wu's hall   | Wu wakes a dead row off a live  |
 | one                      |                 | one, and says it                |
-| Carry, not catch         | M12, by the     | "They can carry the city. They  |
-|                          | cable           | can't catch it."                |
-| Five seconds             | M12, by the     | "Count five. She leans into it  |
-|                          | cable           | first."                         |
+| Carry, not catch         | M12, by the     | "She can carry the city. What   |
+|                          | cable           | she can't do is catch it."      |
+| Five seconds             | M12, the old    | The player holds the handle     |
+|                          | board           | down, and counts                |
 | Nobody can cut you off   | M12, the old    | "Let them count it. They can't  |
 |                          | board           | cut it off."                    |
 | Who holds what is left   | M20, the street | "We're flickering. They're      |
@@ -333,16 +355,19 @@ moved. Everyone below is in one of these columns.
 | M19, day   |         14,000 |       0 |            26,000 |      0 |
 | M19, night |         14,000 |  26,000 |                 0 |      0 |
 
-Each row adds up to 40,000.
+Each row adds up to 40,000. **They are round numbers.** The exact ones: 9,000 +
+4,691 + 300 = 13,991 at the station on the last night. So Fei says "nearly
+fourteen thousand".
 
 - **The Black Streets, 9,000.** Rain's list has 9,012 names. Twelve of them
   climbed out to tell the city: eleven are in the cells, and Ping is with Doctor
   Lin. 9,012 - 12 = 9,000 at supper. *When people say "the nine thousand", they
   mean the first ones.*
-- **Riverside, 4,700.** Shut in at the end of M9. 200 go down with Tao in M11.
-  The rest follow Mrs Au's lamps over the next three days, down the dried stair,
-  one at a time. By M15 it is finished. **Nine died waiting.** Mrs Au has their
-  names. The table rounds 4,691 back to 4,700.
+- **Riverside, 4,700.** Shut in at the end of M9. 200 go down with Tao in M11:
+  191 who live there, or were caught there, and nine who don't. The rest follow
+  Mrs Au's lamps over the next three days, down the dried stair, one at a time.
+  By M15 it is finished. **Nine died waiting.** Mrs Au has their names, on a
+  second sheet that she starts in M11.
 - **Sparrow Town, 3,000.** It goes dark with Riverside, but nobody locked it.
   People have moved in with neighbours, or sleep in the covered cutting outside
   Mrs Fong's gate. The ones who stayed in their rooms are the ones who die.
@@ -360,8 +385,8 @@ first names on Mrs Au's second list, and they come down with the next street,
 without their helmets. In M12 the sergeant asks for them by number, and she
 reads them out. *Nobody vanishes.*
 
-**What Fei says on the last night.** *"Fourteen thousand here. Twenty-six
-thousand more in the dark. I counted."* The 31,000 in `bosses-and-zone.md` was
+**What Fei says on the last night.** *"Nearly fourteen thousand here. Twenty-six
+thousand more in the dark."* The 31,000 in `bosses-and-zone.md` was
 right until Riverside went down.
 
 ## How they lived down there
@@ -371,8 +396,11 @@ right until Riverside went down.
   still up there, and they go back up through the drains and fetch it. That is
   what the lamp line in `bosses-and-zone.md` is for, too.
 - Dry food: about 300 grams a person a day. 9,000 people eat 2.7 tonnes. The old
-  grain store held about a month of that, so 81 tonnes. 14,000 people eat 4.2
-  tonnes, and 81 / 4.2 is 19 days.
+  grain store held about a month of that, and was empty by the third month.
+  Since then they fetch it: the river warehouses of seven shut streets, and the
+  ones above them, come down through the drains a sack at a time. *M12 shows it,
+  wet sacks from hand to hand, and M17's rice tag is off one of them.* 14,000
+  people eat 4.2 tonnes, or 84 sacks of fifty kilos a day.
 - The station gives light, heat, water and air. The library and the dentist are
   people, not machines. They came down too.
 - The station hall has 23,600 square metres of floor. That is 2.6 each for nine
@@ -397,7 +425,17 @@ People below can do sums, so the lie has to survive one.
 
 **The goods road is a painted door.** It says TO THE LIFT. Behind it are ten
 metres of road, and then bare rock. The people in M11 have sat in front of it
-all night. *One picture, and the player understands the whole trick.*
+all night. It was bolted on the company's side, and the pump crew drew the bolt
+as they ran. *One picture, and the player understands the whole trick.*
+
+## The hoist shaft in M11
+
+- Two hundred people, forty metres. Four slings, two minutes a trip: two people
+  a minute.
+- On the rungs there are always twenty-four, one above another. A climb takes
+  eight minutes: three people a minute.
+- Five a minute, so forty minutes. The six guards change over on the ropes. The
+  player sees thirty seconds of it, and the lamp has burned down by a third.
 
 ## The New Tower, and its windows
 
@@ -433,9 +471,12 @@ all night. *One picture, and the player understands the whole trick.*
 ## Zhen's ten thousand
 
 - The storm doors have one small leaf that can be wound up by hand. One stair,
-  one person wide.
-- About 14 people a minute, in the dark, with children. Midnight to noon is 720
-  minutes. 14 x 720 = 10,080.
+  one person wide. Zhen's guards start winding as soon as the studio empties.
+  *The player sees it from the last street at the start of M20:* the leaf, the
+  queue over the square, and the open front door of the New Tower.
+- About 14 people a minute, in the dark, with children. Eleven at night to noon
+  is 780 minutes. 14 x 780 = 10,920. Call it ten thousand, with half an hour or
+  more to spare.
 - They go into the New Tower. It has beds for forty thousand, it stands above
   ground, and its hollow is open at the top. It needs no fans.
 - 26,000 less 10,000 is 16,000. She knows that number. After noon she would go
@@ -452,8 +493,8 @@ all night. *One picture, and the player understands the whole trick.*
 - **How it ended.** Zhen went from district to district and beat every boss,
   once. Her terms: no swords, no crowds at the gates, and nobody touches Tao. In
   return the light came back on, and nobody was punished. **That is what
-  "keeping the peace for her" means.** She also gave her word that everyone
-  would be moved before their pumps stopped. When the tower turns out to be
+  "keeping the peace for her" means.** She also gave her word that every street
+  would be empty before its pumps came out. When the tower turns out to be
   empty, her word is broken, and the bosses are free of theirs.
 
 ---
@@ -546,15 +587,13 @@ the windows".
 
 > **Zhen:** They went up this morning. I've got the returns.
 >
-> **Tao:** That lift's full of actors. I've met them.
->
-> **Zhen:** I know. He told me. The real ones go in the mornings.
+> *He holds out the page from the lifts' log. She looks at it once.*
 >
 > **Tao:** So go in and knock.
 >
 > **Zhen:** I'm the last person they want at the door.
 >
-> **Zhen:** One lamp comes back on, Tao. Every night. Actors don't read.
+> **Zhen:** One lamp comes back on after the others. Every night.
 
 The blankets, "It's heated. I asked." and "Who do you think you'll find?" stay
 as they are.
@@ -603,7 +642,9 @@ whose thumb is on the lamp. We see her not go.
 
 > **Zhen:** If it's dark tomorrow, I'll knock.
 
-So M18 isn't a surprise to her. It is an appointment. She has brought oranges.
+So M18 is an appointment, and she has brought oranges. *On floor thirty-one a
+hired blade tells her who pays him, and she doesn't wait for ten past.* She goes
+up and knocks before nine.
 
 **M18, just before C4.** One plain confession, so that Yun and Fei hear it too.
 
@@ -634,18 +675,36 @@ First Station would give light for nothing, for ever, and nobody would have
 anybody to thank. So he has one plan. He has never said it aloud, and he would
 be hurt to hear it put this way:
 
-> Close the bottom before the engines run out. When the last one stops, throw
-> the switch, and let the station light the top. By then there is nobody down
-> there to say where the light comes from.
+> Close the bottom before the engines run out. On the night the last ones go,
+> take the old board, keep the six old men who run it, and let the station light
+> the top. By then there is nobody down there to say where the light comes from.
 
-**Why the bottom has to be empty.** With people down there, the station's light
-gets out by itself: along the old wires, by hand, a street at a time. They have
-lit three already. With nobody down there, it comes out in one place only, at
-the top of one cable, behind his own switch. Then he can cut people off again.
-That is the whole business.
+**How it was meant to go.** Storm doors shut. Mok's guards go down the pump
+shaft and hold the board. The upper city goes dark at midnight, because he asks
+it to. Then the lever, and the six hand over the upper city, one street at a
+time. A gate goes across the foot of the cable. From then on there is one switch
+and one board, and both are his. *He knows that a lit city stalls the wheels.
+The rigged ward taught him that.*
+
+**Why it has failed by the last night**
+
+- Mok has gone home, and has given Tao the key. The order to him comes back
+  unopened.
+- There is nobody else who could take the board. Nearly fourteen thousand people
+  are standing round it.
+- The six won't do it, and nobody else knows how.
+- So he sits by an open telephone and listens to the wheels, and joins the four
+  private rooms to the city line, turned low, *until then.*
+
+**The player sees all of it in one look,** on his desk in M19: three sheets, and
+only the one about the four rooms is stamped *done.* M12 hints at it: "They'll
+do the top nicely, one day."
 
 **What the plan explains**
 
+- *Why the bottom has to be empty:* with people down there, the station's light
+  gets out by itself, along the old wires, by hand, a street at a time. They
+  have lit three already.
 - *Why he kept the station,* and six old men to run it: it is what the top will
   live on.
 - *Why he can't take the switch out:* it is the only join there is. Without it
@@ -656,9 +715,7 @@ That is the whole business.
 - *Why nobody inspects it:* an inspection makes a report.
 - *Why he doesn't use it now:* turn it today, and forty thousand people have
   light he can't cut off, all on the same night.
-- *Why the storm doors matter:* on the last night they are the final step. When
-  they shut, the bottom is closed. Then he can throw the switch. That is why the
-  line to the station is open on his desk: tonight he needs the wheels.
+- *Why he rings about the wheels on the last night:* he still hopes.
 
 ## What he knew, and when
 
@@ -723,8 +780,9 @@ and M19. He asks about the wheels. He likes the sound.
   thousands at the bottom.
 - One bullet in the wheel hall ends his only reserve. The six who understand the
   wheels are on the other side now.
-- He needs them turning until the storm. After that he will be kind. *"They'll
-  be my guests. I'll say so on the show."*
+- He needs them turning until the storm. Then Mok's guards are to go down, all
+  at once, with the storm doors shut behind them. After that he will be kind.
+  *"They'll be my guests. I'll say so on the show."*
 - **What he can do is close the ways up.** He wants *Fei* because she can reach
   every screen and every lamp in the tower. He wants *Yun* because she knows the
   ladder. He wants *Tao* dead because people would follow that hat.
@@ -733,9 +791,10 @@ and M19. He asks about the wheels. He likes the sound.
 
 **What she sells**
 
-1. Proof. She owns the water. *"Nine thousand people are washing down there,
-   dear. It comes out in my pipes."* No film could tell him that. A water bill
-   can.
+1. Proof. The station has its own water, but all the lower city's waste goes out
+   through her drains. *"My drain book. Nine thousand people washing, before
+   Riverside went."* The entries are ten months old, so it can't be Riverside.
+   No film could tell him that.
 2. Tao, and the two women, at a table, at a time.
 3. Quiet. The lower city's water goes through her six wheels. She can turn off a
    street that makes trouble.
@@ -782,37 +841,52 @@ it out for sixty seconds.
 - *A quarter to midnight.* The highest roof. **Three times.** Then she draws,
   with both hands, to stop him.
 
-## The last minute, second by second
+## The table of seconds
 
-| Clock | What happens                       | What the lever does             |
-|------:|------------------------------------|---------------------------------|
-| -60 s | She has two swords. He has one,    | Up, at COMPANY                  |
-|       | and he is better                   |                                 |
-| -25 s | He turns his wrist. Her right-hand | Up                              |
-|       | sword goes off the roof            |                                 |
-| -20 s | She is on one knee. He puts his    | Up                              |
-|       | sword down. He straightens her     |                                 |
-|       | comb                               |                                 |
-| -10 s | He looks at the clock. He turns    | Up                              |
-|       | his back on her                    |                                 |
-|     0 | Midnight. The top goes dark by     | He takes hold, with both hands  |
-|       | itself                             |                                 |
-|  +2 s | He puts his whole weight on it     | It leaves COMPANY               |
-|  +6 s | Nothing is lit anywhere            | **It touches STATION,** a       |
-|       |                                    | hand's width above the catch.   |
-|       |                                    | The pen begins to climb         |
-|  +7 s | She gets up. One step              |                                 |
-|  +8 s | One cut, left-handed. **Two        | It never reaches the catch. The |
-|       | seconds after it touched**         | weight takes it back up         |
-| +10 s | Tao is at the stairhead            | Up, at COMPANY. Blood in the    |
-|       |                                    | paper                           |
-| +60 s | The company's clock puts the top   | Up                              |
-|       | back on                            |                                 |
+**C4 and M20 both use this, and nothing else.** *Touch* is the moment the lever
+touches STATION.
 
-**The first light would have come at +11.** She was three seconds early.
+| From   | Master Ren, C4           | Tao, M20                 | The pen and |
+| touch  |                          |                          | the light   |
+|-------:|--------------------------|--------------------------|-------------|
+|  -31 s | Her right-hand sword     |                          | Flat. Dark  |
+|        | goes off the roof. Tao   |                          |             |
+|        | is at the slot           |                          |             |
+|  -26 s | Ren lays his sword down  |                          | Flat        |
+|        | and straightens her comb |                          |             |
+|  -16 s | Ren looks at the clock   |                          | Flat        |
+|        | and turns his back. Tao  |                          |             |
+|        | sees it, and runs        |                          |             |
+|   -6 s | **Midnight.** The top    | The city is dark already | Flat        |
+|        | goes dark. Both hands on | Both hands on            |             |
+|   -4 s | It leaves COMPANY. The   | The same                 | Flat        |
+|        | engines coast            |                          |             |
+|  **0** | **It touches**           | **It touches**           | The pen     |
+|        |                          |                          | climbs      |
+|   +1 s | She is up. One step      |                          | Climbing    |
+|   +2 s | **The cut.** The weight  | It drops into the catch, | Ren's stops |
+|        | takes the lever back up  | and holds itself         | here        |
+|   +4 s | It is at COMPANY. The    | Nothing to do but wait   | Climbing    |
+|        | engines take the load.   |                          |             |
+|        | Tao reaches the          |                          |             |
+|        | stairhead                |                          |             |
+| **+5** | *It would have lit*      | **The first street**     | **Light**   |
+|  +16 s |                          | The three engines have   | Climbing    |
+|        |                          | stopped for good         |             |
+|  +54 s | The company's clock puts |                          |             |
+|        | the top back on          |                          |             |
 
-*The whole of C4 is thirty seconds long. Two cuts on the clock over the door
-show the time that is missing: 11:59, midnight, 12:01.*
+- **She was three seconds early.** Counted from midnight: touch at +6, cut at
+  +8, light at +11.
+- **An engine coasts for about twenty seconds.** Ren's lever was off for eight.
+- *C4 is thirty seconds long.* The clock over the door shows what is left out:
+  11:59, midnight, 12:01. The only part in real time is one shot of three
+  seconds, from just before the touch to the cut.
+- **Everything Tao can bear witness to is on the screen before he runs:** her
+  sword gone, Ren's laid down, the back turned.
+- *Who is told the number.* M12 teaches five. C4 lets a player count, and says
+  nothing. The two comes out in M20, on the ruled paper, for Tao, Zhen and the
+  player together.
 
 ## Why she couldn't just stop his arm
 
@@ -834,9 +908,9 @@ that. She has thought about it every day since, and it's why the hand is tied.
 *Nobody in the game says this. The player can work it out in M20, when she says
 "Turn round" to Tao before she draws.*
 
-**In the game:** M17, General Mok: *"His hands were still on the iron."* Then C4
-shows it, from behind her. Then M20 puts Tao in the same place, with her behind
-him.
+**In the game:** M17, General Mok: *"Both his hands were printed on the grip. In
+blood."* Then C4 shows it, from behind her. Then M20 puts Tao in the same place,
+with her behind him.
 
 ## The swords
 
@@ -862,16 +936,17 @@ sharpened.
   stair."* He has never told anyone what he saw, and he has never told anyone he
   was too slow.
 - **Mok** has the guard at the top. He came up when the lights came back. He
-  found a sword on the ground outside, laid straight, and a man by the lever
-  with nothing in his hands, cut from behind, left to right. He washed the body.
-  That's how he knows. He has never asked her.
-- **Wen** felt it. The cable moved, a year ago, for about two seconds. *"It
-  moved once. Then it stopped. I had my hand on it."*
+  found a sword on the ground outside, laid straight, the lever up, and on its
+  grip the print of two hands in blood. The man under it was cut from behind,
+  left to right. He washed the body. So he is nearly sure, and he says that he
+  wasn't there. He has never asked her.
+- **Wen** felt it. *"It moved, that night. I had my hand on it."* He doesn't say
+  for how long. He also heard, down the telephone, what Shing told Zhen about
+  the light: *"At once, or never."*
 - **Shing** was told that she had stopped him. He didn't ask how.
 - **The city** says: she beat him.
-- **Zhen** says: *"I saw it go down. Nothing lit."* Both halves are true. She
-  had been shown that a dead machine does nothing and a live one lights at once.
-  **Nobody had ever told her about the five seconds.**
+- **Zhen** says, in M19: *"Shing said it would light at once. Nothing did."*
+  Both halves are true. **Nobody had ever told her about the five seconds.**
 
 ## The paper in the switch house
 
@@ -880,8 +955,10 @@ An iron frame, a paper drum, two pens.
 - **Top pen: power from the ENGINES to the city.** High and level, then straight
   down to nothing. That is the dark minute.
 - **Bottom pen: power from the FIRST STATION to the city.** Flat for thirty
-  years. In the dark minute it starts to climb. It climbs for two seconds, about
-  the width of a finger. Then there is a brown splash across it.
+  years. In the dark minute it starts to climb. Then there is a brown splash
+  across it.
+- **The paper is ruled, with one thin upright line for every second.** The climb
+  crosses two of them. Zhen follows it with a finger, and stops where it stops.
 - Wu's brass dial is a different thing. It shows what the station *makes.* The
   pen shows what the *city gets.* So the dial can lift in M12 while the pen
   still lies flat.
@@ -912,9 +989,9 @@ towers go dark. *Two doubts, and each has its own answer.*
 |                                   | want us himself, one day."               |
 | 3. The riverside's air at the end | Yes. "Leave the river doors up. Best fan |
 |                                   | we've ever had."                         |
-| 4. How many are in the dark       | Change it: "Fourteen thousand here.      |
-|                                   | Twenty-six thousand more in the dark. I  |
-|                                   | counted."                                |
+| 4. How many are in the dark       | Change it: "Nearly fourteen thousand     |
+|                                   | here. Twenty-six thousand more in the    |
+|                                   | dark."                                   |
 | 5 and 6                           | Yes, as written there                    |
 
 **Fung's engine against "the ten engines are still".** Both can be true. Number
@@ -931,8 +1008,9 @@ the lovely letters of side story 11, are both true.
 
 **The other clashes**
 
-- *Event 7, the runaway engine.* It must be one of the four on the towers. Those
-  are the ones with one cable and one switch, so those are the ones that race.
+- *Event 7, the runaway engine.* It is one of the four on the towers, in the
+  hour of the storm. Its rotor has come off its shaft's drive, and the blades
+  are still on. It ends one way or the other.
 - *"First time in a year" for the Black Streets.* The first gate shut about ten
   months ago, and the last about two months before M1. Say "nearly a year" for
   the first streets only.
@@ -1393,7 +1471,7 @@ twice. Step and talk numbers are the ones in the mission files as they stand.
 
 ### M16
 
-- **1. The ridge** (6.49). Goal: *Follow the cable. It goes where they went.*
+- **1. The ridge** (6.49). Goal: *Get to the lift that took them.*
   The gardens are at the top of the same mast.
 - **1. The ridge** (7.13). The man in the opening runs into a main line, pulled
   tight by four kites. In the fight it's only the loose ends, and they cut skin.
@@ -1459,8 +1537,8 @@ twice. Step and talk numbers are the ones in the mission files as they stand.
 - **5. The cells** (1.12). "The first nine thousand of us."
 - **7. Mok, before** (7.24). "I came up when the lights came back. His sword was
   on the ground outside, laid straight. He had nothing in his hands."
-- **7. Mok, before** (2.3). "His hands were still on the iron." That is how Mok
-  found him, and it is why she couldn't just take his arm.
+- **7. Mok, before** (2.3). "Both his hands were printed on the grip. In blood."
+  The lever had gone back up by then, so he was no longer holding it.
 - **7. Mok, before** (7.26). The fight isn't for the key. "If you can't live
   through this you won't live through her, and I'd have given it away for
   nothing."
@@ -1577,8 +1655,8 @@ twice. Step and talk numbers are the ones in the mission files as they stand.
   and wants to hear if they're ready.
 - **10. Three, talk H** (2.20). "Yip wrote to me. *She said come and look.* I
   gave him the letter."
-- **10. Three, talk H** (2.5, 8.14). "I saw him pull it. It went down. Nothing
-  lit." Then her plan: "Three engines. If those rooms go out, that's half the
+- **10. Three, talk H** (2.5, 8.14). "Shing said it would light at once. Nothing
+  did." Then her plan: "Three engines. If those rooms go out, that's half the
   city. I can bring ten thousand up by noon. There's one stair."
 - **10. Three, talk H** (3.23). The split knuckles stay.
 - **What changes** (8.15). A guard with a notched helmet is burning the
@@ -1595,8 +1673,8 @@ twice. Step and talk numbers are the ones in the mission files as they stand.
   An aunt stands behind her, and has not told her yet.
 - **1** (8.20). The teapot is the first. Before it's finished, other people are
   shouting other names, on three bridges at once.
-- **1** (1.12). Fei: "Fourteen thousand here. Twenty-six thousand more in the
-  dark. I counted."
+- **1** (1.12). Fei: "Nearly fourteen thousand here. Twenty-six thousand more in
+  the dark."
 - **2. The click** (1.33). Behind the last pair of windows somebody opens a grey
   box in the hall and pulls the big handle. The street hums, and stops.
 - **2, 3** (8.2). "I will if she will" is the first upper street. The stairs are

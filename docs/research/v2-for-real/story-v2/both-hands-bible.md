@@ -23,8 +23,8 @@ dresses for a modern city: jackets, boots, work clothes.
   shut since the fires.
 - **People.** 40,000 in the lower city, about 40,000 in the upper. Nobody has
   ever been moved. 9,000 are at the First Station from the start, 13,700 by M15,
-  and 14,000 on the last night, with 26,000 shut in the dark above them. The
-  start square is between.
+  and nearly 14,000 on the last night, with 26,000 shut in the dark above them.
+  The start square is between.
 - **Power.** Ten wind engines on the rim make it all. Six feed the city line.
   Four feed one private room each.
 
@@ -45,7 +45,9 @@ dresses for a modern city: jackets, boots, work clothes.
   bad air in about a day, and sooner for the old and the very small. Outdoors is
   always safe. On the last night a storm drives everyone in, and at nine the
   company shuts the steel **storm doors** under the start square. That is "the
-  last gate". So the air runs out at noon. Nothing falls down.
+  last gate". So the first people die at noon. One small leaf in the doors can
+  be wound open by hand, and Zhen's guards do it: ten thousand by noon, one at a
+  time, into the New Tower, which is open to the sky inside. Nothing falls down.
 - **The switch.** One iron switch, taller than a man, in the switch house on the
   highest roof. It joins the city to the company or to the First Station, never
   both. It takes both hands. Up is the company, down is the station, with a
@@ -57,14 +59,16 @@ dresses for a modern city: jackets, boots, work clothes.
   nobody can be cut off, and that is why nobody can be charged. It has its own
   pumps and fans.
 - **To start it,** the whole city must switch off first. It can carry the city.
-  It can't catch it. The first light takes five seconds. Then Wu hands the city
-  back a street at a time.
+  It can't catch it. The first light comes five seconds after the lever touches
+  STATION. Then Wu hands the city back a street at a time.
 - **Shing's plan for it.** Six old engineers run it for him in secret. When the
-  last engine dies, he will throw the switch and light the top. By then nobody
-  must be left at the bottom to say where the light comes from. He rings every
-  night after the show, and only asks about the wheels. Captain Yip wrote to
-  Zhen before the first gate shut: there's light under my street, come and look.
-  Zhen gave Shing the letter.
+  last engines die, Mok's guards are to seize the old board and keep the six,
+  and Shing will light the top from it, a street at a time. By then nobody must
+  be left at the bottom to say where the light comes from. In M19 the papers on
+  his desk show the plan, and show that it has failed. He rings every night
+  after the show, and only asks about the wheels. Captain Yip wrote to Zhen
+  before the first gate shut: there's light under my street, come and look. Zhen
+  gave Shing the letter.
 - **The New Tower.** Round, hollow, ten thousand doors, real beds, frosted
   glass, nobody inside. As streets go dark, floors light up: forty for the Black
   Streets, 41 to 61 for Riverside by M16. The rest stay dark. Every lamp goes
@@ -89,8 +93,9 @@ old man's story".
 whole city to switch off for one night. The bottom did. The top laughed. But
 once a year the company's own clock put the top out for one minute, at midnight.
 Shing showed Zhen a rigged test: a ward joined to the station with its lamps on,
-so that it had to go dark. Stop your father, he said, and I'll move everyone
-before their pumps stop. She asked Ren three times. She fought him, and he beat
+so that it had to go dark. He told her the light comes at once, or never. Stop
+your father, he said, and I'll have every street empty before its pumps come
+out. She asked Ren three times. She fought him, and he beat
 her, put down his sword and turned his back. He had the lever touching for two
 seconds when she killed him from behind, with her left hand. Three more and it
 would have lit. She tied the hand down. Then came the week of the fires.
@@ -184,7 +189,42 @@ hides. Mr Tse, who owns a rich tower, Shing's oldest friend.
 | The lamp was Fei             | M5     | M12    | M12 | M18    |
 | Four rooms burn four engines | M16    | M16    | M17 | M16    |
 | How Master Ren died          | M18    | always | M18 | always |
+| Light takes five seconds     | M12    | M12    | -   | M20    |
+| She was told "at once"       | M12    | M12    | -   | always |
 | He was two seconds into it   | M20    | M20    | -   | M20    |
+| Shing means to take the      | M19    | M19    | -   | -      |
+| station, and has failed      |        |        |     |        |
+
+**The five missions where it matters most.** What each of them knows when the
+mission ends, and didn't when it began.
+
+| M   | Who        | Knows now                                         |
+|-----|------------|---------------------------------------------------|
+| M6  | Tao,       | That side of the block had no floor. He held the  |
+|     | player     | stair for forty seconds before he was told        |
+|     | Zhen       | Knew it before he came. She asked for the stair   |
+|     |            | first, and gave the reason second                 |
+|     | Kang       | That somebody had stopped the stair. Never who    |
+| M12 | Tao,       | The people are alive. The station runs. The light |
+|     | player     | takes five seconds, and Zhen was told "at once"   |
+|     | Yun        | Bo is alive. The lamp was Fei                     |
+|     | Wen        | Always knew that the cable moved. Not who did it  |
+|     | Zhen       | Nothing yet. She is waiting for ten past nine     |
+|     | Shing      | Nothing yet. He thinks six old men live there     |
+| M18 | Zhen       | The tower is empty, the lamp was Fei, the people  |
+|     |            | are under the river, and the station still runs   |
+|     | player     | How Master Ren died, second by second. Tao saw it |
+|     |            | as far as the turned back, and then ran           |
+|     | Yun, Fei   | The same, over the drone                          |
+|     | Shing      | Not that she has been inside                      |
+| M19 | Zhen       | Why he never answered Yip's letter                |
+|     | Tao        | She says aloud what she was told: at once. On the |
+|     |            | desk, what Shing meant to do, and that he can't   |
+|     | the city   | He was asked where they are, and had no answer    |
+| M20 | the city   | Who is at the bottom, by name, and how many       |
+|     | Zhen, Tao, | The station had begun to answer. It had been      |
+|     | player     | given two seconds                                 |
+|     | Zhen       | That it lights. *If he cut, she never does*       |
 
 Shing tells Zhen about the actors himself, before Tao can: "The real ones go in
 the mornings." In M16 Tao doesn't tell her that the people are alive, or that
@@ -265,18 +305,20 @@ keeps the list of who moves next, and won't let Tao lose her people their place.
 **M5. Nine O'Clock.** *The switch hall; the theatre roof.* **Foreman Wu** lets
 nobody near her wires. Her mother worked at the First Station: "They told us it
 drowned." She reads the tower's supply off the main cable, not off the public
-board: "Nine thousand people, and nobody's boiled a kettle." Kang mentions the
-forty faces. *Turn:* at nine, Yun shows them Bo's window. The player sees Fei's
-thumb bring the lamp back. Tao doesn't. *Ends:* "Not tonight."
+board: "Nine thousand people, and nobody's boiled a kettle." Kang has seen the
+gentleman with the birdcage go up twice. *Turn:* at nine, Yun shows them Bo's
+window. The player sees Fei's thumb bring the lamp back. Tao doesn't. *Ends:*
+"Not tonight."
 
 **M6. One More Cut.** *The Red Door block, sunset.* A good day first. Kang opens
 before Tao knocks. The block is old, overloaded and cracking, and Zhen comes to
-empty it. Tao thinks she has chained people in. **Fight two,** on the roof. She
-tells him at once that there is no floor behind that door. He sees it, and still
-wants one more cut. [C7, the roof drops] Together they bring people down. [C8,
-Kang holds the steel shutter until Tao is out; the floor goes; he reaches for
-Zhen's left hand, and it comes too late; the block falls] *Ends:* "You had
-another hand." "I know."
+empty it. **Fight two,** on the roof. She asks him for the stair, and he makes
+her fight him for it. It costs forty seconds, and every player pays it. Then she
+tells him that there is no floor behind that door, and he sees it. Whether he
+wants one more cut is up to the player. [C7, the roof drops] Together they bring
+people down. [C8, Kang holds the steel shutter until Tao is out; the floor goes;
+he reaches for Zhen's left hand, and it comes too late; the block falls] *Ends:*
+"You had another hand." "I know."
 
 **M7. Six Hundred and Eleven.** *The gap, dawn; the company lift.* The counter
 says 611. 612 lived there. Kang never counted himself. Cut hats appear. Fei
@@ -314,7 +356,9 @@ right. *Ends:* a wall, warm to the touch, and humming.
 thinks Shing sent him. They fight on a walkway between the turning wheels. Then
 supper: nine thousand people, alive. [C9, the station runs up to full] *Turns:*
 Bo is reading, long after nine. Fei tells Yun about the lamp, and she walks
-away. Wen says the cable moved once, a year ago, for two seconds. The switch is
+away. The player lights a frame of lamps from the old board, and holds the
+handle for five seconds before they come on. Wen says the cable moved, that
+night. The switch is
 on the highest roof, and Tao says: "That's where he died. He wasn't mad."
 *Ends:* the whole city must switch off.
 
@@ -338,7 +382,8 @@ a stick, and ties it up again.
 on arches.* The start square is full of cut hats. **Old Sze** fights him on a
 plank path: the company will cut her village loose if he passes. The village
 says yes. Then Mrs Fong buys supper. *Turn:* guards at the next table. She has
-proved to Shing that the people are alive: their washing comes out in her pipes.
+proved to Shing that the people are alive: their washing comes out in her
+drains.
 Her price: six streets, lit for ever, with her own locks. She had it before she
 ordered the fish. "Finish your fish. I paid for it." *Ends:* Yun and Fei are
 taken. Tao fights his way out alone.
@@ -358,19 +403,20 @@ to stay. He can't.
 holds the prisoners and the key. He came up when the lights came back, and found
 Master Ren. He knows the cut that killed him. If Tao can't live through it,
 giving him the key is a waste. So the player learns to stop her left hand.
-*Turn:* "He had no sword in his hand," says Mok. Tao says nothing. *Ends:* Mok
+*Turn:* his sword was outside, says Mok, and both his hands were printed on the
+grip. Tao says nothing. *Ends:* Mok
 hears the eleven speak, gives up the key and frees everyone. Yun is talking to
 Fei again, just.
 
 **M18. Quiet.** *The New Tower, that night, just before nine.* Fei opens the
-lock. Zhen is inside for the first time. She said she would knock, and she has
-brought oranges. **Fight four,** almost without a sound. Tao wins, and has her
-knock on that one door. A made bed, and dust. The lamps go out, floor by floor.
-He tells her about the station. "That's what he said. The night I killed him.
-He'd won. He turned his back." [C4, that night: Master Ren beats her, puts down
-his sword, turns his back and takes the switch. The lever touches, and nothing
-lights. She has one second, and one sword left] *Ends:* she opens the next door.
-And the next.
+lock. Zhen is inside for the first time. A hired blade has told her who pays
+him, so she doesn't wait for ten past. She has brought oranges. **Fight four,**
+almost without a sound. Tao wins, and has her knock on that one door. A made
+bed, and dust. The lamps go out, floor by floor. He tells her about the station.
+"That's what he said. The night I killed him. He'd won. He turned his back."
+[C4, that night: Master Ren beats her, puts down his sword, turns his back and
+takes the switch. The lever touches, and nothing lights. She has one step to
+take, and one sword left] *Ends:* she opens the next door. And the next.
 
 **M19. The Last Day.** *The night market; Shing's studio.* Zhen is still opening
 doors. One place won't switch off: Mrs Fong's six streets. The Rail King runs a
@@ -385,11 +431,11 @@ Three are left. She goes up to guard the switch.
 hold the stairs. Fei shows the empty tower, then the bottom, live. This time the
 bosses go door to door, and people have seen Shing die. Wu reads the dial up to
 the roof: ten, and the city needs six. Windows go dark, and the first rich one
-is Mr Tse's. In the switch house a paper drum shows that the station had begun
-to answer when Master Ren died. "You saw. Move." "I can't." [C10, she unties the
-sash] **Fight five.** [C11, the last clash] **The choice.** The switch. Five
-seconds of nothing. [C12, one street lights up at the very bottom, then the
-rest, going up]
+is Mr Tse's. In the switch house a paper drum, ruled in seconds, shows that the
+station had begun to answer when Master Ren died, and for how long: two. "You
+saw. Move." "I can't." [C10, she unties the sash] **Fight five.** [C11, the last
+clash] **The choice.** The switch. Five seconds of nothing. [C12, one street
+lights up at the very bottom, then the rest, going up]
 
 **The choice.** *Kill her:* he pulls it alone, and she never knows it worked.
 *Let her go:* she sees the lights from the stairs. Later she carries water at
@@ -476,7 +522,8 @@ way her streets go dark with the rest. If she lives, she sells lamps after M20.
 | M9     | The screen stays lit when the street goes  | M19, M20         |
 | M10    | Four engines "drive the air"               | M16              |
 | M10    | Lo: "I made her two."                      | M20              |
-| M12    | "Count five." "It moved once. Two seconds."| M18, M20         |
+| M12    | The five seconds, held by hand             | M18, M20         |
+| M12    | "At once, or never," Shing told her        | M18, M19         |
 | M14    | Zhen works the left arm, alone             | M20              |
 
 **Keep back**
@@ -489,7 +536,8 @@ way her streets go dark with the rest. If she lives, she sells lamps after M20.
   people say "she beat him", Tao goes quiet.
 - *Until M18:* that his back was turned. That Zhen has never been inside is
   hinted in M6 and M10, and never remarked on.
-- *Until M20:* where the second sword is, and anyone rich switching off.
+- *Until M20:* where the second sword is, anyone rich switching off, and the two
+  seconds. C4 lets a player count them. Nobody says the number.
 
 **Time.** M17 to M20 is sunrise, nine that night, the next day, and that night
 from eleven. Before that, never count days.
