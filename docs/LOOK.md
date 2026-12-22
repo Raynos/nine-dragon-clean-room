@@ -1,5 +1,7 @@
 # The look kit
 
+**The proof page of this kit (`tools/look/`) now exists only on the tag `dead-drop`**: `git show dead-drop:tools/look/square.ts`.
+
 The city's look, made in code: `src/look/`. It is proven on one corner of
 Dragon Gate Square in a page of its own, `tools/look/`. Nothing is downloaded but
 the two CJK fonts already in `package.json`. One render path: `WebGPURenderer`,
