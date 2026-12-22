@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T04:26:50.525306+00:00",
+  "updated": "2026-12-22T04:27:44.079754+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -2190,10 +2190,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-canal-vows",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-temple-street-cedar-wishes-rack-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-canal-vows"
+      ]
     },
     {
       "id": "sparrow-town.birdcage-stack",
@@ -2592,10 +2595,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-joiner",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-joinery-loading-trolley-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-joiner"
+      ]
     },
     {
       "id": "black-lotus.lotus-lantern",
@@ -2972,10 +2978,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinder-post-09",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ghost-station-three-tenants-luggage-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinder-post-09"
+      ]
     },
     {
       "id": "ghost-station.maintenance-access-door",
@@ -23264,10 +23273,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-metal-closures",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-green-tide-roller-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-metal-closures"
+      ]
     },
     {
       "id": "ultra-old-street-metal-closures.ochre-open-lattice",
@@ -27343,10 +27355,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-steps-entry",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-exchange-callbox-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-steps-entry"
+      ]
     },
     {
       "id": "ultra-old-street-barber.jade-weft-towel-shelf",
@@ -29189,6 +29204,94 @@
     }
   ],
   "packs": [
+    {
+      "name": "Plum Joinery • Transport 07 loading trolley",
+      "desc": "Coffin Row’s loading trolley rebuilt with rubbed camphor slats, chipped jade enamel, a wrapped grip and original Transport 07 nameplate. Four open-spoke wheels have genuine axle bores and identical local pivots at each LOD; all 396 test rotations clear the static frame. Includes an exact donor-envelope GLB set, matched native before/after and a visual roll fixture. Standalone asset; no gameplay controller or integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-joinery-loading-trolley-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-plum-joinery-loading-trolley-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-plum-joinery-loading-trolley-v2-2.webp",
+        "previews/ultra-plum-joinery-loading-trolley-v2-3.webp",
+        "previews/ultra-plum-joinery-loading-trolley-v2-4.webp",
+        "previews/ultra-plum-joinery-loading-trolley-v2-5.webp",
+        "previews/ultra-plum-joinery-loading-trolley-v2-6.webp",
+        "previews/ultra-plum-joinery-loading-trolley-v2-7.webp",
+        "previews/ultra-plum-joinery-loading-trolley-v2-8.webp",
+        "previews/ultra-plum-joinery-loading-trolley-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Cedar Wishes • Temple Street prayer-plaque rack",
+      "desc": "Freestanding cedar-and-lacquer courtyard rack, stone shoes, fitted bronze pins and ten differently hung woodcut plaques. The cords thread through real apertures instead of crossing painted holes. Exact original frame dims and attachments; three reimported detail tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-temple-street-cedar-wishes-rack-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-temple-street-cedar-wishes-rack-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-temple-street-cedar-wishes-rack-v2-2.webp",
+        "previews/ultra-temple-street-cedar-wishes-rack-v2-3.webp",
+        "previews/ultra-temple-street-cedar-wishes-rack-v2-4.webp",
+        "previews/ultra-temple-street-cedar-wishes-rack-v2-5.webp",
+        "previews/ultra-temple-street-cedar-wishes-rack-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Heron Exchange • courtyard callbox",
+      "desc": "The original Tea and Books callbox remastered with patinated cast bronze, a real 13.25 mm-deep perforated speaker recess and two independent glazed 2.7 mm press clips. Original exact wall anchor and enclosure; native probe and Three.js playback verified across three standalone tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-exchange-callbox-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-heron-exchange-callbox-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-heron-exchange-callbox-v2-2.webp",
+        "previews/ultra-heron-exchange-callbox-v2-3.webp",
+        "previews/ultra-heron-exchange-callbox-v2-4.webp",
+        "previews/ultra-heron-exchange-callbox-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Green Tide • West Market roll-up shutter",
+      "desc": "A replacement for the Old Street jade shutter, with a signed curved hood, brass pull, weather seals, and 54 corrugated leaves that roll into the header. Standalone three-tier GLBs retain the existing opening. Native sweep and actual WebGL2 capture verify the 1.995 m lift and clear opening in a separate fit fixture.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-green-tide-roller-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-old-street-green-tide-roller-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-old-street-green-tide-roller-v2-2.webp",
+        "previews/ultra-old-street-green-tide-roller-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Ghost Station • Three Tenants left luggage",
+      "desc": "Three individually movable cases built to the Cinder Post placement: a bridge-route twill trunk, oxblood tooled valise and cane sample box. Original rail and guesthouse stickers, a hanging claim tag, formed corner guards, real raised grips and rear hinge barrels distinguish them from all angles. Three independently rebuilt textured tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ghost-station-three-tenants-luggage-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-ghost-station-three-tenants-luggage-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-ghost-station-three-tenants-luggage-v2-2.webp",
+        "previews/ultra-ghost-station-three-tenants-luggage-v2-3.webp",
+        "previews/ultra-ghost-station-three-tenants-luggage-v2-4.webp",
+        "previews/ultra-ghost-station-three-tenants-luggage-v2-5.webp"
+      ]
+    },
     {
       "name": "Rooftop Town • Copper Persimmon coping",
       "desc": "Modular ash-glazed amber clay coping with a sloped rain face, original botanical relief, recessed mortar and a truly hollow mounting channel. Exact donor envelope and 1.20 m repeat retained, with 4 mm nominal inter-unit seams. Actual installed, detail, underside, and near/mid/far repeat views plus matched original and replacement Three.js captures. Standalone artwork, not gameplay integration.",
