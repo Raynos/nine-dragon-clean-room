@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T09:41:50.708274+00:00",
+  "updated": "2026-12-22T09:46:40.258116+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -26248,10 +26248,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-stair-landing-goods",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-white-swallow-three-trays-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-stair-landing-goods"
+      ]
     },
     {
       "id": "ultra-stair-landing-goods.bench",
@@ -28423,10 +28426,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-hour",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-river-stitch-willow-hamper-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-hour"
+      ]
     },
     {
       "id": "ultra-willow-hour.willow-brush-cup",
@@ -28442,10 +28448,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-hour",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-hour-silver-reed-brush-cup-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-hour"
+      ]
     },
     {
       "id": "ultra-willow-hour.pearwood-grooming-tray",
@@ -28800,10 +28809,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-heron-mechanic",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/night-heron-drawers-workshop-cabinet",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-heron-mechanic"
+      ]
     },
     {
       "id": "ultra-plum-thread-alley.camellia-tissue-parcels",
@@ -29185,10 +29197,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "shader effect",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-vfx",
+      "scope": "Remastered standalone runtime effect, prior source preserved; native rendered replay and controls; no mesh exports or integration",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-lantern-fall-runnel-v2",
       "preview": null,
-      "acceptance": "Editable original GLSL source, time-dependent render proof, documented cost and limitations."
+      "acceptance": "Editable original GLSL source, time-dependent render proof, documented cost and limitations.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-vfx"
+      ]
     },
     {
       "id": "ultra-rainworks-vfx.market-steam",
@@ -30482,6 +30497,97 @@
     }
   ],
   "packs": [
+    {
+      "name": "Rain Works • Lantern Fall wall runnel",
+      "desc": "Animated wall runoff with four gradually branching channels, a narrow damp band and independent moving highlights. Controlled enabled/disabled capture and same-time replay; a local GLSL effect with no new GLBs or offscreen scene-render pass. Not gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-lantern-fall-runnel-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 1,
+      "preview": "previews/ultra-rainworks-lantern-fall-runnel-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rainworks-lantern-fall-runnel-v2-2.webp",
+        "previews/ultra-rainworks-lantern-fall-runnel-v2-3.webp",
+        "previews/ultra-rainworks-lantern-fall-runnel-v2-4.webp"
+      ]
+    },
+    {
+      "name": "Silver Reed • Willow Hour brush cup",
+      "desc": "P0 Taiping Ward vanity tumbler in deep fluted celadon with actual raised willow slip relief, hollow glaze-lined walls, and two independent turned toothbrushes. Three native-tested LODs preserve the exact old fit and appear beside archived same-pack vanity context.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-hour-silver-reed-brush-cup-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-willow-hour-silver-reed-brush-cup-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-willow-hour-silver-reed-brush-cup-v2-2.webp",
+        "previews/ultra-willow-hour-silver-reed-brush-cup-v2-3.webp"
+      ]
+    },
+    {
+      "name": "River Stitch • Willow Hour Foldover Hamper",
+      "desc": "Alternating split-cane weave, rounded bentwood grips over riveted tabs and a separately shaped linen lining under a sewn indigo cuff. Original floor mount and footprint retained; standalone art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-river-stitch-willow-hamper-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-river-stitch-willow-hamper-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-river-stitch-willow-hamper-v2-2.webp",
+        "previews/ultra-river-stitch-willow-hamper-v2-3.webp",
+        "previews/ultra-river-stitch-willow-hamper-v2-4.webp",
+        "previews/ultra-river-stitch-willow-hamper-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Night Heron 04 | Workshop Stock Drawers",
+      "desc": "Small jade-enamel workshop cabinet with six original inventory categories, captive brass stock slips, individually bent wire handles and a real hollow captive drawer. Three verified runtime LODs and a same-camera comparison to the exact released Night Heron original. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/night-heron-drawers-workshop-cabinet",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/night-heron-drawers-workshop-cabinet-1.webp",
+      "morePreviews": [
+        "previews/night-heron-drawers-workshop-cabinet-2.webp",
+        "previews/night-heron-drawers-workshop-cabinet-3.webp",
+        "previews/night-heron-drawers-workshop-cabinet-4.webp",
+        "previews/night-heron-drawers-workshop-cabinet-5.webp",
+        "previews/night-heron-drawers-workshop-cabinet-6.webp",
+        "previews/night-heron-drawers-workshop-cabinet-7.webp",
+        "previews/night-heron-drawers-workshop-cabinet-8.webp",
+        "previews/night-heron-drawers-workshop-cabinet-9.webp"
+      ]
+    },
+    {
+      "name": "White Swallow Three Landing Trays · Eighteen Steps",
+      "desc": "Three recessed service trays in kiln ivory, river jade and biscuit enamel with blue-grey rolled lips, brass wall cleats and four free hangers. Three metric tiers retain wall contact, tray reach fields and archived tray markers. True native lower stair mockup and matched camera to the exact original binary. Standalone art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-white-swallow-three-trays-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-eighteen-steps-white-swallow-three-trays-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-eighteen-steps-white-swallow-three-trays-v2-2.webp",
+        "previews/ultra-eighteen-steps-white-swallow-three-trays-v2-3.webp",
+        "previews/ultra-eighteen-steps-white-swallow-three-trays-v2-4.webp",
+        "previews/ultra-eighteen-steps-white-swallow-three-trays-v2-5.webp",
+        "previews/ultra-eighteen-steps-white-swallow-three-trays-v2-6.webp",
+        "previews/ultra-eighteen-steps-white-swallow-three-trays-v2-7.webp",
+        "previews/ultra-eighteen-steps-white-swallow-three-trays-v2-8.webp",
+        "previews/ultra-eighteen-steps-white-swallow-three-trays-v2-9.webp",
+        "previews/ultra-eighteen-steps-white-swallow-three-trays-v2-10.webp"
+      ]
+    },
     {
       "name": "West Market • Bamboo Breath steam effect",
       "desc": "Transparent animated local density volume with no image sprite or added render pass, quality-tested at the actual Bamboo Morn rack. Matched enabled/disabled, two phases, and opposite-angle native WebGL2 proof. One GLSL effect, no new models or gameplay.",
