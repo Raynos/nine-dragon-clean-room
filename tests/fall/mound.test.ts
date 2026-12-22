@@ -45,5 +45,9 @@ describe('the heap that stays', () => {
       const m = heap(); for (const l of r.c.rubble) { const t = l.body.translation(), y = top(m, t.x, t.z); if (y !== null) expect(t.y).toBeLessThan(y + 1.2); } }
   }, 180_000);
   it('without a yard they do go over the edge (the broken example)', async () => { expect((await drop(LIMITS.laptop, false, 0, 9)).ever).toBeGreaterThan(0); }, 120_000);
+  it('says what still stands over the heap: a wall that no fall took with it, though every loose piece lies as it should (the broken example), and nothing once that goes too', async () => {
+    const phys = await Physics.create(); phys.addStatic([{ x: 0, y: -1, z: 0, hx: 60, hy: 1, hz: 60 }]); const what = { ...tower(5), mound: heap() }, c = new Collapse(phys, LIMITS.laptop), wall = [0, 7, 14, 21, 28], rest = what.blocks.flatMap((_, i) => wall.includes(i) ? [] : [i]), still = (): void => { for (let k = 0; k < 60 * 90 && (c.busy || k < 30); k++) { c.tick(DT); phys.step(); } };
+    c.open('t', what); expect(c.above('t').length).toBeGreaterThan(20); c.fall('t', rest); still(); expect(c.above('t').length).toBeGreaterThan(0); expect(c.above('t').every((i) => wall.includes(i))).toBe(true); c.fall('t', wall); still(); expect(c.above('t')).toEqual([]); phys.world.free();
+  }, 60_000);
   it('a save that says it is down brings the heap back, solid, with nothing falling', async () => { const phys = await Physics.create(); phys.addStatic([{ x: 0, y: -1, z: 0, hx: 60, hy: 1, hz: 60 }]); const what = { ...tower(3), mound: heap() }, c = new Collapse(phys); let k = 0; c.onMound = (_, g) => { k = g; }; c.ready('t', what); c.without('t', what.blocks.map((_, i) => i)); for (let i = 0; i < 20; i++) { c.tick(DT); phys.step(); } expect(k).toBe(1); expect(c.busy).toBe(false); const hit = phys.cast(0, 20, 0, 0, -1, 0, 40); expect(hit && 20 - hit.t).toBeGreaterThan(4); });
 });
