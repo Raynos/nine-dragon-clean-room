@@ -35,7 +35,7 @@ export interface Tell {
 /** does it still hold an attacker's place? */
 export const tellLive = (t: Tell): boolean => !t.done || t.flying > 0 || t.lingering === true;
 
-export type Cause = 'hero' | 'fall' | 'talisman' | 'lost';
+export type Cause = 'hero' | 'fall' | 'talisman' | 'lost' | 'gave_up';
 export interface Hit {
   foe: Foe; weapon: WeaponId | 'drop' | 'hook'; move: Move['id']; amount: number;
   crit: boolean; behind: boolean; blocked: boolean; killed: boolean;
