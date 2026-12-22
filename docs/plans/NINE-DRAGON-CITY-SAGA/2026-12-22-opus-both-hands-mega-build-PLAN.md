@@ -1065,7 +1065,7 @@ room, then used wherever a mission names it.
 | K3   | A friend who fights beside you    | P5, K2            | –    | Open   |
 | K4a  | One arm, one breath, no sword     | P4                | –    | Open   |
 | K4b  | Dark, silence, arms full          | K4a               | –    | Open   |
-| K5   | Floors and walls that hurt        | P4                | –    | Open   |
+| K5   | Floors and walls that hurt        | P4                | –    | Done   |
 | K6   | Rides: sledge, wheel, cable, lift | P8                | –    | Open   |
 | K7   | Carrying people, and a coffin     | P7                | –    | Open   |
 | K8   | A building that comes apart       | B10a, P7          | 17   | Open   |
