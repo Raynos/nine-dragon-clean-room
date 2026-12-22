@@ -49,7 +49,7 @@ describe('the street once its mission is over', () => {
     expect(notes).toEqual([{ type: 'zone', name: 'Peace' }]); expect(mmo.tasks).toEqual([]); visit.keep(); const two = await open(one.s); two.run(0.5); expect(two.mmo.tasks[0].lines[0]).toMatchObject({ have: 1, of: 2 });
   });
   it('has bands of one size in the stair street, an elite in some, and contracts that can all be done there', () => {
-    const { camps, jobs } = GROUND; for (const c of camps) expect(new Set(c.bands.map((b) => b.length)).size, c.name).toBe(1); expect(camps.map((c) => c.bands.map((b) => b.filter(eliteOf).length))).toEqual([[0, 0, 1], [1, 1]]);
+    const { camps, jobs } = GROUND; for (const c of camps) expect(new Set(c.bands.map((b) => b.length)).size, c.name).toBe(1); expect(camps.map((c) => c.bands.map((b) => b.filter(eliteOf).length))).toEqual([[0, 0, 1], [1, 1], [0, 0]]);
     for (const j of jobs) expect(camps.some((c) => c.bands.every((b) => b.some((f) => j.counts({ den: c.id, rank: eliteOf(f) ? 'elite' : 'common' } as unknown as Foe)))), j.name).toBe(true);
   });
   it('lets a new hero meet nobody before his level', async () => {
