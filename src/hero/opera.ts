@@ -262,6 +262,28 @@ const STEEL = [0.56, 0.58, 0.6, 1], BRIGHT = [0.9, 0.91, 0.92, 1], IRON = [0.1, 
 const one = (_r: Ring, _i: number, _a: number, _p: Vector3, o: Skin) => { o.add(0, 1); };
 
 /**
+ * A short curved knife, in the grip's space: the fist at the origin, the blade up +Y, bent towards its edge at +Z. As wide as
+ * two fingers and pointed; a thin collar and no guard, a grip wound in dark cord, a small iron ring behind it. The same in either hand.
+ */
+export function knifeGeo(s = 1): Geo {
+  const g = new Geo(), sk = new Skin().one(0), from = g.verts, y0 = 0.052 * s, L = 0.235 * s, th = 0.0026 * s, secs: Vector3[][] = [], CORD: RGB = [0.022, 0.02, 0.02], IRON: RGB = [0.09, 0.095, 0.1];
+  for (let i = 0; i <= 8; i++) {
+    const t = i / 8, a = t * 0.75, y = y0 + (L * Math.sin(a)) / 0.75, mid = (L * (1 - Math.cos(a))) / 0.75, w = (t < 0.65 ? lerp(0.0115, 0.0145, t / 0.65) : lerp(0.0145, 0.0006, ((t - 0.65) / 0.35) ** 1.5)) * s, up = Math.sin(a), out = Math.cos(a), p = (x: number, e: number): Vector3 => new Vector3(x, y - up * e, mid + out * e);
+    secs.push([p(-th, -w), p(th, -w), p(th * 0.8, w * 0.35), p(0, w), p(-th * 0.8, w * 0.35)]);
+  }
+  prism(g, secs, sk, MAT.metal, STEEL);
+  // (ground bright along the edge)
+  for (let v = from; v < g.verts; v++) { const y = g.pos[v * 3 + 1], a = Math.asin(Math.min(1, Math.max(0, ((y - y0) * 0.75) / L))), k = g.pos[v * 3 + 2] - (L * (1 - Math.cos(a))) / 0.75 > 0.003 * s ? BRIGHT : STEEL; for (let i = 0; i < 3; i++) g.col[v * 4 + i] = k[i]; }
+  const m = g.mark();
+  g.tube([[0.046, 0.009, 0.013], [0.048, 0.0115, 0.0165], [0.055, 0.0115, 0.0165], [0.057, 0.006, 0.013]].map(([y, rx, rz]) => ({ c: new Vector3(0, y * s, 0), q: ID, rx: rx * s, rz: rz * s, v: y })), 8, { mat: MAT.metal, skin: one, col: flat(IRON), cap0: true, cap1: true });
+  const grip: Ring[] = []; for (let i = 0; i <= 6; i++) { const y = lerp(-0.062, 0.047, i / 6) * s; grip.push({ c: new Vector3(0, y, 0), q: ID, rx: 0.0105 * s, rz: 0.0135 * s, v: y }); }
+  g.tube(grip, 8, { mat: MAT.wool, skin: one, col: flat(CORD), disp: (r, _i, a) => 0.001 * s * Math.sin(r.v * 480 + a * 2), cap0: true });
+  const ring: Ring[] = []; for (let i = 0; i <= 9; i++) { const a = (i / 9) * Math.PI * 2; ring.push({ c: new Vector3(0, (-0.076 + 0.0115 * Math.cos(a)) * s, 0.0115 * Math.sin(a) * s), q: new Quaternion().setFromUnitVectors(UP, new Vector3(0, -Math.sin(a), Math.cos(a))), rx: 0.0026 * s, rz: 0.0026 * s, v: a }); }
+  g.tube(ring, 5, { mat: MAT.metal, skin: one, col: flat(IRON) }); g.smooth(m);
+  return g;
+}
+
+/**
  * A butterfly sword, in the grip's space: the fist at the origin, the blade up +Y, its edge toward +Z. Short and broad,
  * one edge, a hook at the back of the guard and a brass bow over the knuckles.
  */

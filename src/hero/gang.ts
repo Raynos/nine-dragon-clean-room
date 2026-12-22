@@ -16,7 +16,7 @@ import { DEAD, deadCap, pigtail, talisman } from './dead';
 import { guard, laid, pad } from './guard';
 import { riot } from './riot';
 import { aerial, beamGeo, faceplate, fins, helmet, neon, NEON, smgGeo, vest, vibroGeo, visor } from './visors';
-import { butterflyGeo, coil, dartGeo, flags, guandaoGeo, lanternGeo, OPERA, plumes, pompoms, wings, yoke } from './opera';
+import { butterflyGeo, knifeGeo, coil, dartGeo, flags, guandaoGeo, lanternGeo, OPERA, plumes, pompoms, wings, yoke } from './opera';
 
 const hex = (h: number): RGB => [h >> 16, (h >> 8) & 255, h & 255].map((v) => (v / 255) ** 2.2) as RGB;
 /** the gang's colours, as the eye sees them in the sun */
@@ -195,8 +195,8 @@ export function tollGunGeo(s = 1): Geo {
 }
 
 /** Puts something made in the grip's space into the right hand for good: part of `into`, moving with the hand's bone. */
-export function hold(W: Wardrobe, thing: Geo) {
-  const g = W.gear, rig = W.B.rig, hand = rig.id.handR, sp = sockets(rig).gripR;
+export function hold(W: Wardrobe, thing: Geo, side: 'L' | 'R' = 'R') {
+  const g = W.gear, rig = W.B.rig, hand = rig.id[`hand${side}`], sp = sockets(rig)[`grip${side}`];
   const q = rig.restQ[hand].clone().multiply(sp.q), at = sp.pos.clone().applyQuaternion(rig.restQ[hand]).add(rig.restPos[hand]);
   const base = g.verts, v = new Vector3(), sk = new Skin().one(hand);
   for (let i = 0; i < thing.verts; i++) {
@@ -286,6 +286,7 @@ export function gangPieces(W: Wardrobe) {
   if (o.plumes) plumes(W);
   if (o.pompoms) pompoms(W);
   if (o.held === 'butterfly') hold(W, butterflyGeo(o.mask?.paint ?? OPERA.crimson, s));
+  if (o.held === 'knives') for (const side of ['R', 'L'] as const) hold(W, knifeGeo(s), side);
   if (o.held === 'dart') hold(W, dartGeo(o.mask?.paint ?? OPERA.rose, o.coil ?? OPERA.hemp, s));
   if (o.held === 'lantern') hold(W, lanternGeo(o.mask?.glow ?? OPERA.violet, s));
   // (a man of two metres is not given a longer pole for it)
