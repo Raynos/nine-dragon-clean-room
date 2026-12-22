@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T09:04:04.398491+00:00",
+  "updated": "2026-12-22T09:07:46.317357+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -5269,10 +5269,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tea-kite-canonical",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sunthread-kite-menders-roll",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tea-kite-canonical"
+      ]
     },
     {
       "id": "sky-docks.dock-terminal-canopy",
@@ -6969,10 +6972,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-foot-fittings",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-foot-kitewatch-s19-housing-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-foot-fittings"
+      ]
     },
     {
       "id": "spire-foot.spire-structural-model",
@@ -14101,10 +14107,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target; first pass, not approved final art",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/carpentry",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pigeon-tail-joinery-clamp-rack-v2",
       "preview": null,
-      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes."
+      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/carpentry"
+      ]
     },
     {
       "id": "carpentry.hollow-cabinet-shell-and-separate-lid",
@@ -26739,10 +26748,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tailors-eaves",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hanging-wall-mulberry-loom-brocade-fringe-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tailors-eaves"
+      ]
     },
     {
       "id": "ultra-tailors-eaves.rainfold-enamel-cap",
@@ -30332,6 +30344,83 @@
     }
   ],
   "packs": [
+    {
+      "name": "Sunthread | Kite Mender’s Roll",
+      "desc": "Stitched indigo roll and woven kite pocket with three wound wooden bobbins, real open bores, quilted pin cushion and compact brass shears. Three verified runtime LODs, editable source and an exact matched prior model. Static art only; not integrated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sunthread-kite-menders-roll",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/sunthread-kite-menders-roll-1.webp",
+      "morePreviews": [
+        "previews/sunthread-kite-menders-roll-2.webp",
+        "previews/sunthread-kite-menders-roll-3.webp",
+        "previews/sunthread-kite-menders-roll-4.webp",
+        "previews/sunthread-kite-menders-roll-5.webp",
+        "previews/sunthread-kite-menders-roll-6.webp",
+        "previews/sunthread-kite-menders-roll-7.webp",
+        "previews/sunthread-kite-menders-roll-8.webp"
+      ]
+    },
+    {
+      "name": "Pigeon Tail • Coffin Row Joinery Clamp Rack",
+      "desc": "Two differently sized cast joinery clamps with open throats, modeled helical screws and brass tips. Their contrasting painted coatings, butterfly-keyed offcuts and laminated traveling cradle are separate physical forms inside the exact original donor envelope. Three verified GLB tiers, editable source and a matched archived runtime view.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pigeon-tail-joinery-clamp-rack-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pigeon-tail-joinery-clamp-rack-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pigeon-tail-joinery-clamp-rack-v2-2.webp",
+        "previews/ultra-pigeon-tail-joinery-clamp-rack-v2-3.webp",
+        "previews/ultra-pigeon-tail-joinery-clamp-rack-v2-4.webp",
+        "previews/ultra-pigeon-tail-joinery-clamp-rack-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Kitewatch S19 Beacon Housing · Spire Foot",
+      "desc": "Unlit pressed honey-amber shell with four swept marine cage ribs, ceramic display insert, oxidized red primer and S19 enamel. Three native-verified metric tiers match the original placement envelope; includes rooftop and exact historical matched-camera evidence. Static decorative art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-foot-kitewatch-s19-housing-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-spire-foot-kitewatch-s19-housing-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-spire-foot-kitewatch-s19-housing-v2-2.webp",
+        "previews/ultra-spire-foot-kitewatch-s19-housing-v2-3.webp",
+        "previews/ultra-spire-foot-kitewatch-s19-housing-v2-4.webp",
+        "previews/ultra-spire-foot-kitewatch-s19-housing-v2-5.webp",
+        "previews/ultra-spire-foot-kitewatch-s19-housing-v2-6.webp",
+        "previews/ultra-spire-foot-kitewatch-s19-housing-v2-7.webp",
+        "previews/ultra-spire-foot-kitewatch-s19-housing-v2-8.webp",
+        "previews/ultra-spire-foot-kitewatch-s19-housing-v2-9.webp",
+        "previews/ultra-spire-foot-kitewatch-s19-housing-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Hanging Wall • Mulberry Loom 29 silk fringe",
+      "desc": "Exact original-sized tailored silk fringe, waved brocade with stitched blossom diamonds, open gilt hanger rings and five separately modeled graduated tassels. Three validated GLB tiers, editable source and real r186 WebGL exact donor comparisons. Rail and drapery scene are for proof only; no simulation or game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hanging-wall-mulberry-loom-brocade-fringe-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-hanging-wall-mulberry-loom-brocade-fringe-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-hanging-wall-mulberry-loom-brocade-fringe-v2-2.webp",
+        "previews/ultra-hanging-wall-mulberry-loom-brocade-fringe-v2-3.webp",
+        "previews/ultra-hanging-wall-mulberry-loom-brocade-fringe-v2-4.webp",
+        "previews/ultra-hanging-wall-mulberry-loom-brocade-fringe-v2-5.webp",
+        "previews/ultra-hanging-wall-mulberry-loom-brocade-fringe-v2-6.webp"
+      ]
+    },
     {
       "name": "Jade Passage • Hanging Wall Chamfered Portal",
       "desc": "Chamfered twin piers in weathered stone, separately glazed jade courses, cast corner shoulders and a deep civic register beneath the crown. The full opening, original mounting envelope and all back surfaces are really modeled. Three verified GLB tiers, editable source and matched original source-replay proof.",
