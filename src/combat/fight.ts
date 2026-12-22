@@ -11,6 +11,7 @@ import { Dens, type Den } from '../foes/dens';
 import { Director } from '../foes/director';
 import { Foe } from '../foes/foe';
 import type { Nav } from '../foes/nav';
+import type { MoveLayer } from '../moves/layer';
 import { M } from '../metrics';
 import { expectedTier, foeXp } from './balance';
 import { Boss, PRESSES } from './boss';
@@ -55,6 +56,8 @@ export class Fight {
   readonly dens: Dens;
   /** whoever in it has a name */
   readonly boss: Boss;
+  /** what the bosses have taught him (src/moves/); none: he fights as he always did */
+  moves: MoveLayer | null = null;
   foes: Foe[] = [];
   readonly clouds: { at: Vec; r: number; until: number }[] = [];
   /** who has marked the courier, and until when */
@@ -112,9 +115,10 @@ export class Fight {
     // (while the picture is his, the hero stands and looks)
     const held = this.boss.holds;
     const forced = this.hero.st === 'dodge' || this.hero.st === 'stun';
-    if (!this.hold.himNow) this.hero.tick(this.fighter.before(held ? STILL : c, look), look);
+    if (this.hold.himNow) this.fighter.stands(); // (mercy is in everybody's time, not only in his)
+    else this.hero.tick(this.fighter.before(held ? STILL : this.moves?.hands(c, look) ?? c, look), look);
     if (this.train.aboard) this.train.guardRoof(forced);
-    if (!this.hold.himNow) this.fighter.after(look);
+    if (!this.hold.himNow) { this.fighter.after(look); this.moves?.after(look); }
     // Aboard, run every capsule and sweep against the same car pose. Shift
     // the whole encounter together just before the physics step.
     const aboard = this.train.aboard || !!this.onDeck?.();

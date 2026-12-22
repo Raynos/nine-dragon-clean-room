@@ -108,7 +108,7 @@ export class Fighter {
   /** a dodge pressed while a blow held him */
   private slipping = false;
   private cool = 0;
-  private shove: { x: number; z: number; t: number } | null = null;
+  private shove: { x: number; z: number; t: number; /** he stands when it is over, and does not run on */ stops?: boolean } | null = null;
   private airSwings = 0;
   private quiet = 0;
   private spread = 0;
@@ -181,7 +181,7 @@ export class Fighter {
     if (this.shove) {
       this.shove.t -= DT;
       h.drive(this.shove.x, this.shove.z);
-      if (this.shove.t <= 0) this.shove = null;
+      if (this.shove.t <= 0) { if (this.shove.stops) h.drive(0, 0); this.shove = null; }
     }
     return this.pass(c);
   }
@@ -579,6 +579,7 @@ export class Fighter {
   }
   /** an attack pressed in the air, with the height for it: down onto the foe below, or just down */
   private startPlunge(): boolean {
+    if (this.fight.moves?.may('drop') === false) return false;
     const h = this.hero, air = this.airUnder();
     if (air < RULES.dropAir) return false;
     let best: Foe | null = null, bd = Infinity;
@@ -776,6 +777,7 @@ export class Fighter {
   /** A foe's blow arrives. It needs the telegraph that promised it: there is no other way to hurt the hero. */
   hurt(tell: Tell, mul: number, d: Vec, knock: number, heavy: boolean): boolean {
     if (!this.alive || this.fight.boss.holds || this.fight.shield) return false;
+    if (this.fight.moves?.meets(tell, mul, d, heavy)) return false;
     if (this.safe) {
       const slip = this.hero.dodging >= 0 && this.hero.dodging < RULES.slipWindow;
       if (slip) { this.edge = RULES.slipTime; this.arts.credit('dodge', this.level, 0.18); this.hero.stamina = Math.min(M.staminaMax, this.hero.stamina + RULES.slipStamina); }
@@ -837,11 +839,21 @@ export class Fighter {
     this.hp = 0; this.alive = false; this.shove = null; this.floored = null;
     this.fight.emit({ type: 'hero_down', tell });
   }
+  /** held for a tick, while the others go on */
+  stands(): void { this.mercy -= DT; }
   /** held by his own blow, he may let go of it to dodge somebody else's */
   slipsOut(c: FightControls): boolean {
     const a = this.act, h = this.hero;
     if (!this.alive || this.flinch > 0 || this.floored || this.plunge || this.paired || this.landT > 0 || (a?.move.commit && a.t >= a.move.commit[0] && a.t < a.move.commit[1]) || h.stamina < h.dodgeCost) return false;
     return (this.slipping = c.consume('dodge', RULES.buffer));
+  }
+  /** Moved on his feet: so far that way in so long, and then he stands. In place of whatever else a blow did to move him. Never over an edge */
+  step(yaw: number, far: number, secs: number): boolean {
+    if (!this.alive || !this.hero.grounded || this.hero.st !== 'move' || !this.room(yaw, far)) return false;
+    const v = far / secs;
+    this.shove = { x: Math.sin(yaw) * v, z: Math.cos(yaw) * v, t: secs, stops: true };
+    this.flinch = Math.max(this.flinch, secs);
+    return true;
   }
   /** the rope dart has them: over the floor to its owner, and never across an edge */
   drag(foe: Foe): void {
