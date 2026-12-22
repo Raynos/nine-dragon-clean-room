@@ -185,6 +185,17 @@ def leaning_pair(t=0):
     return b
 
 
+@case('falls', 'post', 'one house full and the other empty bend it to 123%; each house alone can only be half full, and that gives 75%', twin='on a post twice as thick')
+def half_a_street(t=0):
+    b = flat('two houses of one street, one at each end of a beam on one post', wind=0); two_houses(b, .9*(1+t), live=4, weight=4.3); return b
+
+
+def two_houses(b, post, **k):
+    """Each house is a building of its own, so only the street's name tells the tool that one can be full while the other is empty."""
+    b.add('foundation', 'pad', foot=(0, 0, 0), size=(10, 2, 10), group='tee', anchor=True, cell=99); b.add('column', 'post', foot=(0, 2, 0), size=(post, 4, post), group='tee', cell=[99, 2, 99]); b.add('beam', 'arm', **{'from': (-13, 9, 0), 'to': (13, 9, 0)}, size=(4, 3), group='tee', cell=[4, 99, 99])
+    for i in (-1, 1): b.add('shell', f'house{i}', foot=(i*8, 9, 0), size=(9, 12, 6), group=f'h{i}', street='high', **k)
+
+
 @case('falls', 'screen', 'with nobody on its raft a storm tips it over at 113%; 1,950 kN of people hold it down at 96%', twin='bolted to the rock')
 def empty_streets(t=0):
     b = flat('a 40 m steel screen on a light raft where a market is held'); b.add('foundation', 'raft', foot=(0, 0, 0), size=(13, .5, 30), group='s', mat='steel', live=5, cell=99, anchor=bool(t)); b.add('wall', 'screen', foot=(0, .5, 0), size=(.8, 40, 28), group='s', mat='steel', cell=99)
@@ -245,7 +256,7 @@ def edge_to_edge(t=0):
 
 # what is true of each twin; the rest have none
 TWIN = dict(rock_creep='falls', rock_skin='falls', fill_turned='falls', fill_gap='falls', wall_let_in='falls', fill_layers='falls', house_behind_wall='stands', anchor_in_soil='falls', sheet_foundation='falls', sheet_wall='falls', one_big_cell='falls', weak_middle='falls', one_block_raft='falls', slender_strut='falls',
-            shared_name='falls', pendulum='falls', short_bridge='falls', air_gaps='falls', seesaw='falls', post_four_times='falls', lost_shelter='falls', slow_zipper='falls', mast_by_hung_weight='stands', empty_streets='stands', pocket_deck='stands', thin_strut='stands', soil_slope='stands', heel_wall='stands', leaning_pair='stands')
+            shared_name='falls', pendulum='falls', short_bridge='falls', air_gaps='falls', seesaw='falls', post_four_times='falls', lost_shelter='falls', slow_zipper='falls', mast_by_hung_weight='stands', empty_streets='stands', half_a_street='stands', pocket_deck='stands', thin_strut='stands', soil_slope='stands', heel_wall='stands', leaning_pair='stands')
 
 
 def one(q, twin=False, log=None):

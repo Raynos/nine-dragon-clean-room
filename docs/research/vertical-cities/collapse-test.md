@@ -134,6 +134,7 @@ and arches it runs along the centre.
 |---|---|
 | `mat`, `group` | material; what it is cast together with |
 | `live` | crowd, kPa |
+| `street` | one name for every deck and house of a street |
 | `weight` | kN/m3, instead of the material's own |
 | `strength` | 1 is normal. On a building, 2 is twice the walls |
 | `cell` | largest block it is cut into, m |
@@ -195,6 +196,22 @@ Say otherwise with `{"a": "x", "b": "y", "type": "fixed"}`. Types are `fixed`,
 `pin`, `rest`, `none` and `anchor`. A joint you name reaches 0.10 m. **To hang
 something you must say so.** A lamp drawn touching the underside of a bridge
 falls.
+
+### A street half full
+
+Give every deck and house of one street or bridge the same `street` name. The
+crowd then also stands on one half of its length, on one side, in the middle
+third alone, and at both ends alone. Only pieces with a `live` of their own can
+empty. A house has none: its people are in its weight. So it counts as always
+full, and the tester says so. To let them leave, take them out of the weight:
+
+- `live` = 2 kPa for each 3 m floor in one layer. A piece of height H is cut
+  into ceil(H / cell - 0.25) equal layers, at least one, and `live` counts once
+  a layer.
+- `weight` = what it was, less `live` divided by the height of that layer. For
+  concrete in 6 m layers: `live` 4, and `weight` 4.3 in place of 5.0.
+
+The 2 kPa a floor is judgement, not measured.
 
 ## How it decides
 
@@ -490,9 +507,8 @@ were done again.
   feet of a building, so the two feet of an arch or a leaning frame cancel out.
   Until that is mended, check each resting foot by hand: sideways over 0.6 of
   down is a fail.
-- **Half a street full.** Each piece and each building gets a crowd on one half,
-  but a street made of many decks and houses does not. Try the halves of a
-  long street on an arch by hand.
+- **A street nobody named.** Half a street full is only asked for decks and
+  houses that carry the same `street`.
 - **Small blocks in walls and beams.** A joint is judged alone, so a wall with
   a doorway can fall in 1 m blocks and stand in 3 m ones. Hold it against the
   whole line through the wall.

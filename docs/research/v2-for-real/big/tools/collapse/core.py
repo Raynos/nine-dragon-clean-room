@@ -32,6 +32,8 @@ EVERY PIECE:  "id" (its own name)   "kind"   "size"   and where it is.
          the line runs along the middle of the TOP face (beam, stair, bridge, truss), so give walking height;
          for a cable (size [thickness]) and an arch (with "rise") it runs along the centre
   optional: "mat"  "live" crowd load in kPa   "weight" kN per cubic metre
+            "street" a name, the same on every deck and house of one street or bridge: then its crowd also stands on one half of it,
+                     on one side, in the middle third or at both ends. Only pieces with a crowd of their own ("live") count
             "strength" 1 = normal; on a whole building 2 means twice the walls, so it is twice as stiff too
             "cell" biggest block it is cut into, metres   "parts" stones in an arch   "anchor": true = bolted to rock (soil cannot hold a bolt)
             "plate" side of the end plates of a cable, metres (three times its thickness unless told)
@@ -344,6 +346,11 @@ class City:
             if s != 1: M[i, 0 if k == 'shell' else 1:4] *= s                  # a building twice as strong has twice the walls, so it is twice as stiff
             if 'weight' in p: M[i, 5] = p['weight']
         self.mname = np.array([p.get('mat', KIND[p['kind']]['mat']) for p in self.pieces]); live = np.array([p.get('live', KIND[p['kind']]['live']) for p in self.pieces], float)
+        for n in sorted({str(p['street']) for p in self.pieces if p.get('street')}):      # a street whose houses can't empty hides half of what a one-sided crowd does
+            on = [i for i, p in enumerate(self.pieces) if str(p.get('street') or '') == n]; full = [self.pieces[i]['id'] for i in on if self.pieces[i]['kind'] == 'shell' and live[i] <= 0]; twice = [self.pieces[i]['id'] for i in on if self.pieces[i]['kind'] == 'shell' and live[i] > 0 and 'weight' not in self.pieces[i]]; some = lambda x: ', '.join(x[:4])+(' ...' if len(x) > 4 else '')
+            if full: self.err.append(f'street {n}: {len(full)} houses count as always full, because they have no "live" of their own, so half a street is judged too kindly: {some(full)}')
+            if twice: self.err.append(f'street {n}: {len(twice)} houses have "live" but their usual "weight", so their people count twice and never all leave: {some(twice)}')
+            if not any(live[i] > 0 for i in on): self.err.append(f'street {n}: nothing on it has a crowd of its own, so half a street is not asked at all')
         self.pmat = M; self.mat = M[self.pc]; self.vol = 8*self.half.prod(1); self.bkind = self.pkind[self.pc]
         plan = 4*self.half[:, 0]*self.half[:, 2]*np.abs(self.rot[:, 1, 1]); self.dead = self.mat[:, 5]*self.vol; self.livew = live[self.pc]*plan
         self.isground = self.bkind == self.kid['ground']; self.soft = self.psoft[self.pc]; self._held()
@@ -592,7 +599,7 @@ class Run:
         self.c = c = city; self.log = log; self.daf = c.daf if daf is None else np.full(c.nb, float(daf)); self.jdaf = F(np.maximum(self.daf[c.jb], np.where(c.earth, 0, self.daf[c.ja]))); self.blast = blast; self.max_rounds = max_rounds; self.debris = debris; self.look_at_gusts = gusts; n, z = c.nb, np.zeros
         self.alive = ~c.held; self.on = self.alive[c.jb] & (c.earth | self.alive[c.ja]) & ~c.lean; self.leant = z(n, bool); self.hinge = z((c.nj, 2), bool); self.soften = np.ones(n); self.slip = z(c.nj, bool); self.slid = z(c.nj, bool); self.fell = np.full(n, -1, 'i4'); self.why = np.full(n, '', object); self.tilt = z((n, 3)); self.rub = z(n); self.hit = z(n); self.blown = z(n, bool); self.slack = z(n, bool); self.tipped = z(n, bool); self.shoved = z(n, bool)
         self.broke = z(c.nj, bool); self.lost_ground = z(n, bool); self.history = []; self.solver = None; self.Q0 = None; self.ws = 1.0; self.livef = 1.0; self.t = {}; self.after_blast_wind = after_blast_wind; self.after_blast_crowd = after_blast_crowd; self.smashed = z(n, bool)      # blocks at a joint that crushed or sheared: the film breaks them up
-        self.sur = z((n, 6)); self.crowd = bool((c.livew > 0).any()); self.nc = 8 if self.crowd else 3; self.edges = {}; self.stopped = False; self.st, self.ns = c.st, c.ns; self._mix(); self._crowds()
+        self.sur = z((n, 6)); self.crowd = bool((c.livew > 0).any()); self.roads = self._roads() if self.crowd else []; self.nc = 3+5*self.crowd+3*bool(self.roads); self.edges = {}; self.stopped = False; self.st, self.ns = c.st, c.ns; self._mix(); self._crowds()
         self.first = dict(use=z(c.nj), why=z(c.nj, 'u1'), cut=z(n), cutwhy=z(n, 'u1'), tip=z(n), slides=z(n, bool), rho=z(n), sway=z(n), st=c.st, Q=z((self.nc, c.nj, 6)), W=c.dead+c.livew, u=z((self.nc, n, 6)), alive=self.alive.copy(), reach=self.alive.copy())
 
     def tick(self, k, t): self.t[k] = self.t.get(k, 0)+time.time()-t
@@ -601,19 +608,30 @@ class Run:
         """What acts together: weight alone; weight and wind from each side, with the streets full and with them empty; weight with the crowd all on one side."""
         w = self.ws; m = [[1, 0, 0]]+([[1, w, 0], [1, -w, 0], [1, 0, w], [1, 0, -w]] if w > 0 and self.c.wind > 0 else []); m = [q+[0]*(self.nc-3) for q in m]; self.nwind = len(m)-1
         if self.crowd and self.nwind: m += [q[:3]+[-1]+q[4:] for q in m[1:]]; self.nwind = len(m)-1      # and a storm over empty streets: the crowd's weight holds nothing down
-        if self.crowd: m += [[1, 0, 0, -.5]+[.5*s*(k == i) for k in range(4)] for i in range(4) for s in (1, -1)]
+        if self.crowd: m += [[1, 0, 0, -.5]+[.5*s*(k == i) for k in range(self.nc-4)] for i in range(self.nc-4) for s in (1, -1)]
         self.mix = F(m)
 
     def _crowds(self):
         """The crowd on one half minus the crowd on the other: about the middle of each piece, both ways, and about the middle of each building."""
         self.pat = None
         if not self.crowd: return
-        c = self.c; L = c.livew; h = np.stack([(np.abs(c.rot[:, a, :])*c.half).sum(1) for a in (0, 2)], 1); w = np.bincount(c.st, L, c.ns); mid = np.stack([np.bincount(c.st, L*c.pos[:, a], c.ns)/np.maximum(w, 1e-9) for a in (0, 2)], 1)[c.st]; out = np.zeros((4, c.nb, 6)); d = c.pos-c.pcen[c.pc]; R = c.prot[c.pc]
+        c = self.c; L = c.livew; h = np.stack([(np.abs(c.rot[:, a, :])*c.half).sum(1) for a in (0, 2)], 1); w = np.bincount(c.st, L, c.ns); mid = np.stack([np.bincount(c.st, L*c.pos[:, a], c.ns)/np.maximum(w, 1e-9) for a in (0, 2)], 1)[c.st]; out = np.zeros((self.nc-4, c.nb, 6)); d = c.pos-c.pcen[c.pc]; R = c.prot[c.pc]
         for k in range(4):
             if k < 2: ax = R[:, :, 2*k]*[1, 0, 1]; ax = ax/np.maximum(np.linalg.norm(ax, axis=1), 1e-9)[:, None]; x, r = (d*ax).sum(1), c.half[:, 2*k]
             else: ax = np.tile([[1., 0, 0], [0, 0, 1.]][k-2], (c.nb, 1)); x, r = c.pos[:, 2*(k-2)]-mid[:, k-2], h[:, k-2]
             r = np.maximum(r, 1e-6); in_ = np.abs(x) < r; out[k, :, 1] = -L*np.where(in_, x/r, np.sign(x)); out[k, :, 3:] = np.cross(ax, [0, -1., 0])*(L*np.where(in_, (r*r-x*x)/(2*r), 0))[:, None]
+        for b, ax, x, r, reach in self.roads:                           # a whole street: one half of its length, one side of it, the middle third; each full and the rest empty, and the other way round
+            for k, lo, hi in ((0, 0, np.inf), (1, 0, np.inf), (0, -reach/3, reach/3)):
+                y, h = x[k], r[k]; p, q = np.maximum(y-h, lo), np.minimum(y+h, hi); part = np.maximum(q-p, 0)/(2*h); n = 4+(2 if hi < np.inf else k); out[n, b, 1] = -L[b]*(2*part-1); out[n, b, 3:] = np.cross(ax[k], [0, -1., 0])*(L[b]*2*part*((p+q)/2-y))[:, None]
         self.pat = out
+
+    def _roads(self):
+        """The streets the drawing names: pieces with the same "street" that carry people. For each its blocks, its long and its short axis, where on them each block lies and how far it reaches, and half its length."""
+        c = self.c; name = np.array([str(p.get('street') or '') for p in c.pieces])[c.pc]; out = []
+        for n in np.unique(name[(name != '') & (c.livew > 0)]):
+            b = np.flatnonzero((name == n) & (c.livew > 0)); w = c.livew[b]; e = c.pos[b][:, [0, 2]]; v = np.linalg.eigh(np.einsum('n,ni,nj->ij', w, e-np.average(e, 0, w), e-np.average(e, 0, w))+np.eye(2)*1e-9)[1][:, ::-1].T; ax = np.stack([v[:, 0], 0*v[:, 0], v[:, 1]], 1)
+            x = ax@c.pos[b].T; r = np.maximum(np.stack([(np.abs(np.einsum('nxk,x->nk', c.rot[b], a))*c.half[b]).sum(1) for a in ax]), 1e-6); lo, hi = (x-r).min(1), (x+r).max(1); out.append((b, ax, x-((lo+hi)/2)[:, None], r, (hi[0]-lo[0])/2))
+        return out
 
     # take blocks out
     def take(self, m, why, rnd, lean=None):

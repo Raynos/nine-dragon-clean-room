@@ -38,4 +38,19 @@ c0, r, s0 = run(tall()); c1, r, s1 = run(tall([1, 1])); ok('gust left out is the
 c1, r, s1 = run(tall([.5, .25])); ok('gust scales the push, each way by itself', np.allclose(on(c1)[0], .5*on(c0)[0]) and np.allclose(on(c1)[1], .25*on(c0)[1]) and min(on(c0)[0].sum(), on(c0)[1].sum()) > 0, f'{on(c0)[0].sum():,.0f} kN and {on(c1)[0].sum():,.0f}')
 c1, r, s1 = run(tall([.1, .1])); ok('a tower the wind tips stands in a tenth of it', s0['fell'] > 0 and s1['fell'] == 0, f"{s0['fell']} blocks fall and {s1['fell']}")
 c1, r, s1 = run(tall([0, 0])); ok('gust 0 is still air', on(c1)[0].sum() == 0 and on(c1)[1].sum() == 0 and s1['fell'] == 0)
+def turned(b, a=30):
+    """The same drawing, turned about the middle."""
+    c, s = np.cos(np.radians(a)), np.sin(np.radians(a)); at = lambda p: (p[0]*c+p[2]*s, p[1], -p[0]*s+p[2]*c)
+    for p in b.d['pieces']:
+        if p['kind'] == 'ground': continue
+        [p.update({k: at(p[k])}) for k in ('foot', 'top', 'mid', 'from', 'to') if k in p]
+        if 'from' not in p: p['yaw'] = p.get('yaw', 0)+a
+    return b
+# "street": houses whose people are in their weight never empty, and the tool must say so
+def street(**k): b = fooled.flat('s', wind=0); fooled.two_houses(b, 1.4, **k); return b
+def post(c, r): w = np.array([c.pieces[k]['id'] == 'post' for k in c.pc]); return max(r.first['use'][w[c.jb]].max(), r.first['cut'][w].max())
+c0, r0, s = run(street()); c1, r1, s = run(street(live=4, weight=4.3)); ok('says so when the houses of a street count as always full', any(e.startswith('street high: 2 houses count as always full') for e in c0.err) and not c1.err, f'{c0.err[:1]}')
+ok('half a street bends the post more once its people can leave', post(c1, r1) > 1.25*post(c0, r0), f'{100*post(c0, r0):.0f}% and {100*post(c1, r1):.0f}%')
+c2, r2, s = run(street(live=4)); ok('says so when the people of a street count twice', any('people count twice' in e for e in c2.err))
+c, r, s = run(turned(street(live=4, weight=4.3))); ok('a street turned by 30 degrees gives the same', abs(post(c, r)/post(c1, r1)-1) < .02, f'{100*post(c, r):.1f}% and {100*post(c1, r1):.1f}%')
 print(f'{n_-bad} of {n_} checks right'); sys.exit(bool(bad))
