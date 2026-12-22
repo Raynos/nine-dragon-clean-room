@@ -127,10 +127,13 @@ export class Deck extends Holds {
 }
 
 // ---- 4. one step, and Zhen
+/** One blow of hers that he does not stop is forgiven, and from the third try on two: it costs him health, never the last of it (`left`, a share), and her clock
+ *  runs on. `after`: so long (s) the blow has him, and `back`: so fast he is on his spot again (m/s) */
+export const FORGIVES = { first: 1, later: 2, tries: 2, left: 0.25, after: 0.5, back: 3 } as const;
 export class Step extends Holds {
   readonly goal = 'Don\'t leave the step';
   readonly her: { foe: Foe; mind: Exchange };
-  threads = 0; lostTries = 0; private backT = 0; private readonly from: Vec;
+  threads = 0; lostTries = 0; /** blows of this try that he did not stop */ missed = 0; private backT = 0; /** since a forgiven one hit him (s), until he is on his spot again */ private returns = -1; private readonly from: Vec;
   constructor(s: Scene) {
     super(s, { at: V(0, 0, 0), out: 0, wide: 0.75, steps: 3, step: 0.42, moves: () => true });
     this.from = { ...s.hero.pos };
@@ -138,17 +141,27 @@ export class Step extends Holds {
     this.her = comes(s.fight, 6, V(0.3, 0, EXCHANGE.off), Math.PI, () => this.backT <= 0 && !s.fight.fighter.down && this.stand.held);
     this.stand.onEvent((e) => {
       if (e.type === 'stopped' && e.heavy) { this.threads++; this.say('A few threads of her tassel float away.'); }
-      if (e.type === 'lost') { this.lostTries++; this.backT = 1.6; this.say('Again, then. Quickly.'); }
+      if (e.type === 'lost' && this.returns < 0) this.begins();
+    });
+    s.fight.on((e) => {
+      const { fighter } = s.fight; if (e.type !== 'hurt' || e.tell.foe !== this.her.foe || this.ended) return;
+      // (said before he would fall, combat/fighter.ts: nobody dies in it)
+      fighter.hp = Math.max(fighter.hp, Math.ceil(fighter.maxHp * FORGIVES.left)); if (this.backT > 0) return;
+      // (that it was a miss he feels as after any blow: he staggers or falls, is driven off his spot, and has to get back to it)
+      if (++this.missed <= this.forgives) this.returns = 0; else this.begins();
     });
   }
+  get forgives(): number { return this.lostTries >= FORGIVES.tries ? FORGIVES.later : FORGIVES.first; }
+  /** once more, from her first cut */
+  private begins(): void { if (this.backT > 0) return; this.lostTries++; this.missed = 0; this.returns = -1; this.backT = 1.6; this.say('Again, then. Quickly.'); }
   /** there is only her: she is seen coming, and the lens closes in as she does */
   private get wideOpen(): number { const p = this.her.foe.pos, h = this.s.hero.pos; return clamp((Math.hypot(p.x - h.x, p.z - h.z) - 2.4) / 2.4, 0, 1); }
   override get shot(): Partial<Shot> { const k = this.wideOpen, { tilt, boom, rise, side } = STAND.shot; return { tilt: tilt + 0.06 * k, boom: boom + 0.55 * k, rise, side: side + 1.1 * k }; }
   get count(): string { return `${Math.max(0, Math.ceil(EXCHANGE.lasts - this.her.mind.t))} s`; }
   protected goes(): void {
     const { fight, hero } = this.s, { mind } = this.her;
-    // (whoever is beaten in it begins it again, at once: there is no way round it)
-    if (fight.fighter.hp < fight.fighter.maxHp * 0.12 && this.backT <= 0) { this.lostTries++; this.backT = 1.6; this.say('Again, then. Quickly.'); }
+    // forgiven: as soon as he is on his feet he is back on his spot
+    if (this.returns >= 0 && (this.returns += M.tick) > FORGIVES.after && !fight.fighter.floored) { const far = Math.hypot(hero.pos.x - this.from.x, hero.pos.z - this.from.z); if (far < 0.35) { this.returns = -1; this.stand.lost = false; } else fight.fighter.step(Math.atan2(this.from.x - hero.pos.x, this.from.z - hero.pos.z), far, far / FORGIVES.back); }
     if (this.backT > 0 && (this.backT -= M.tick) <= 0) { hero.teleport(this.from); hero.facing = 0; fight.fighter.hp = fight.fighter.maxHp; mind.again(); this.stand.lost = false; }
     if (this.backT <= 0 && mind.t > 14 && mind.t < 14.1) this.say('Six hundred people. One stair.');
     if (this.backT <= 0 && mind.t > 33 && mind.t < 33.1) this.say('The east side\'s gone. There\'s no floor behind that door.');
