@@ -2,13 +2,14 @@
 import { expect, test } from 'vitest';
 import { card } from '../../src/districts/dragon-gate/card';
 import { load } from '../../src/districts/dragon-gate/look';
-import { DECK, HOUSES, KIOSKS, PLAN, TEMPLE, isHole } from '../../src/districts/dragon-gate/plan';
+import { DECK, FLOOR, HOUSES, KIOSKS, PLAN, TEMPLE, isHole } from '../../src/districts/dragon-gate/plan';
+import { stairwayStops } from '../../src/districts/dragon-gate/stairway';
 import { TERRACE } from '../../src/districts/dragon-gate/south';
 import { faults, onWay } from '../../src/look/street/plan';
 
 test('the kit finds no fault in the plan', () => { expect(faults(PLAN)).toEqual([]); });
 test('every spot is on the deck, in no house, no hole and not in the temple', () => {
-  for (const [name, { at: { x, z } }] of Object.entries(card.spots).filter(([n]) => !n.endsWith('-keeper'))) {
+  for (const [name, { at: { x, z } }] of Object.entries(card.spots).filter(([n]) => !n.endsWith('-keeper') && n !== 'stair')) {
     expect(x > DECK[0] && x < DECK[1] && z > DECK[2] && z < TERRACE[3] && !isHole(x, z), name).toBe(true);
     expect(Object.entries(HOUSES).filter(([, [x0, x1, z0, z1]]) => x > x0 - .4 && x < x1 + .4 && z > z0 - .4 && z < z1 + .4).map(([id]) => `${name} in ${id}`)).toEqual([]);
     expect(KIOSKS.filter(([kx, kz, turn]) => { const a = turn * Math.PI / 180, dx = x - kx, dz = z - kz; return Math.abs(dx * Math.cos(a) - dz * Math.sin(a)) < 1.8 && Math.abs(dx * Math.sin(a) + dz * Math.cos(a)) < 1.3; }), `${name} in a kiosk`).toEqual([]);
@@ -23,3 +24,10 @@ test('it costs no more than 850,000 triangles', async () => {
 test('nothing of it is higher than its box or far beside it', async () => {
   const { look } = await load(), g = look!.shapes['dragon-gate']!.build(); g.computeBoundingBox(); const { min, max } = g.boundingBox!; expect([min.y > 225.9 && card.box.min.y < 237, max.y < card.box.max.y + 6, min.x > -36, max.x < 38, min.z > 72, max.z < 166]).toEqual([true, true, true, true, true, true]);
 }, 40_000);
+
+test('the way down to the Night Market is open: a flight of steps with walls round it, and its door at the foot where he can reach it', () => {
+  const { x, y, z } = card.spots.stair!.at, walls = stairwayStops(), holds = (px: number, py: number, pz: number): boolean => walls.some((b) => Math.abs(px - b.x) < b.hx && Math.abs(py - b.y) < b.hy && Math.abs(pz - b.z) < b.hz);
+  expect(card.ways!.some((w) => w.to === 'night-market'), 'no shutter before it').toBe(false); expect(y).toBeCloseTo(FLOOR - 2.95);
+  for (let i = 0; i <= 20; i++) expect(holds(13.2 + (x - 13.2) * i / 20, FLOOR - 3 * Math.max(0, Math.min(1, i / 16)) + 1, z), `free at ${i}`).toBe(false);
+  for (const [px, pz] of [[x, 88.9], [x, 92.5], [19.6, z], [15.5, 88.9], [15.5, 92.4]] as const) expect(holds(px, FLOOR - 1.5, pz), `shut at ${px}, ${pz}`).toBe(true);
+});

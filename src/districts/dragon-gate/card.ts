@@ -26,11 +26,13 @@ export const card: Card = {
   // sheds, tanks, balconies and parapets above 3 m, which are not drawn here and would still stand in his way: the roofs are flat and free
   unpainted: [{ min: { x: DECK[0] - 3, y: FLOOR + 3.2, z: DECK[2] - .4 }, max: { x: DECK[1] + 3, y: FLOOR + 34, z: DECK[3] + .6 } }, { min: { x: -32.5, y: FLOOR + 3.2, z: DECK[3] + .1 }, max: { x: 34.8, y: FLOOR + 20, z: 163 } },
     // and what comes up through the floor, which `covers` therefore misses: two bare columns beside the opening, three struts and a pipe before the slanted house
-    ...([[-10, 250.8, 100, .5], [13.2, 250.8, 103.6, .5], [23.4, 249.8, 151.8, .6], [27.5, 249.8, 149.1, .6], [30, 249.8, 147.6, .6], [27.56, 253.1, 149.9, .4]] as const).map(([x, y, z, r]) => ({ min: { x: x - r, y: y - r, z: z - r }, max: { x: x + r, y: y + r, z: z + r } }))],
-  // (the lookout in the north leads nowhere)
+    ...([[-10, 250.8, 100, .5], [13.2, 250.8, 103.6, .5], [23.4, 249.8, 151.8, .6], [27.5, 249.8, 149.1, .6], [30, 249.8, 147.6, .6], [27.56, 253.1, 149.9, .4]] as const).map(([x, y, z, r]) => ({ min: { x: x - r, y: y - r, z: z - r }, max: { x: x + r, y: y + r, z: z + r } })),
+    // the painted rails of the city's stair down to the Night Market, which reach out of the deck
+    ...[89.2, 91.95].map((z) => ({ min: { x: 13.45, y: 247, z: z - .06 }, max: { x: 17.75, y: 250.6, z: z + .06 } }))],
+  // (the lookout in the north leads nowhere, and the stair to the Night Market ends at its door: stairway.ts)
   ways: [
     { at: { x: 1, y: FLOOR, z: 151.9 }, facing: 0, wide: 5.4, high: 4.2, to: 'south' }, { at: { x: -33.3, y: FLOOR, z: 149.8 }, facing: -125.7 * RAD, wide: 8, high: 4, /* from the barrier he could jump onto the shutter and over it */ over: 8, to: 'west-market' },
-    { at: { x: 34.6, y: FLOOR, z: 152.4 }, facing: 2.116, wide: 8, high: 5, to: 'new-tower' }, { at: { x: 13.6, y: FLOOR, z: 90.7 }, facing: 90 * RAD, wide: 3.2, high: 3.4, to: 'night-market' },
+    { at: { x: 34.6, y: FLOOR, z: 152.4 }, facing: 2.116, wide: 8, high: 5, to: 'new-tower' },
     // south of the bridge to the tower one walked out into the bare city
     { at: { x: 35.2, y: FLOOR, z: 156.2 }, facing: 0, wide: 6, high: 4.2, over: 8, to: 'south' },
   ],
@@ -40,10 +42,12 @@ export const card: Card = {
     { min: { x: -32.5, y: FLOOR - .05, z: 145.3 }, max: { x: 34.8, y: FLOOR + 20, z: 163 } },
     // the lookout before the gate
     { min: { x: -11.8, y: 247.6, z: 73 }, max: { x: -6, y: 249.9, z: 83.1 } },
+    // the first flight of the city's stair down to the Night Market
+    { min: { x: 11.2, y: 246.4, z: 85.05 }, max: { x: 20.9, y: 251.3, z: 94.5 } },
     // and in the opening: its ring of beams and its four columns, which opening.ts draws
     { min: { x: -14.1, y: 247.1, z: 102.4 }, max: { x: 16.1, y: 249.1, z: 125.6 } }, ...([[-9, 114], [11, 114], [1, 104], [1, 124]] as const).map(([x, z]) => ({ min: { x: x - .7, y: 225.9, z: z - .7 }, max: { x: x + .7, y: 250.1, z: z + .7 } }))],
   // start: where every new player first stands. The temple is in the middle, through the gap between two stalls, under the lanterns
-  spots: { start: spot(-2.6, 88.6, 4), /* where he gets up when he was beaten here: before the temple's steps, the square before him, and 3 m free all round, the lens' place behind him too */ rise: spot(6.2, 127.1, 180), gate: spot(-9.05, 86, 0), ring: spot(RING[0], RING[1], 0), tea: spot(-11.8, 90.45, 0), incense: spot(1, 127.6, 0), noodles: spot(-18.15, 101.92, 270), tailor: spot(20.15, 136.31, 90), smith: spot(20.15, 130.27, 90), 'look down': spot(-9.8, 116.4, 90), /* the head of the stair to the market, on its open side; and where he comes out of it, clear of the arch, the square before him */ stair: spot(12.4, 90.7, 90), 'from market': spot(9.8, 91.2, 270), 'south edge': spot(-29.6, 146.4, 300),
+  spots: { start: spot(-2.6, 88.6, 4), /* where he gets up when he was beaten here: before the temple's steps, the square before him, and 3 m free all round, the lens' place behind him too */ rise: spot(6.2, 127.1, 180), gate: spot(-9.05, 86, 0), ring: spot(RING[0], RING[1], 0), tea: spot(-11.8, 90.45, 0), incense: spot(1, 127.6, 0), noodles: spot(-18.15, 101.92, 270), tailor: spot(20.15, 136.31, 90), smith: spot(20.15, 130.27, 90), 'look down': spot(-9.8, 116.4, 90), /* before the market's door at the foot of the stair; and where he comes out of it, clear of the arch, the square before him */ stair: { ...spot(18.3, 90.7, 90), at: { x: 18.3, y: FLOOR - 2.95, z: 90.7 } }, 'from market': spot(9.8, 91.2, 270), 'south edge': spot(-29.6, 146.4, 300),
     // who sells stands behind the counter, inside the shop's front (the house itself is solid there: nobody walks in)
     'tea-keeper': spot(-11.8, 92, 180), 'noodles-keeper': spot(-19.7, 101.92, 90), 'tailor-keeper': spot(21.7, 136.31, 270), 'smith-keeper': spot(21.7, 130.27, 270) },
 };
