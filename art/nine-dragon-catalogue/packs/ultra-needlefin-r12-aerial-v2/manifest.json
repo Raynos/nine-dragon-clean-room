@@ -1,0 +1,23 @@
+{
+  "near": {
+    "file": "models/needlefin-aerial.near.glb",
+    "bytes": 344232,
+    "triangles": 8520,
+    "sha256": "bebeb87fc9ff3c0c329a716aefe1198edfef987f9d5942c08340f97fbdbcda3b",
+    "drawPrimitives": 8
+  },
+  "mid": {
+    "file": "models/needlefin-aerial.mid.glb",
+    "bytes": 253812,
+    "triangles": 6528,
+    "sha256": "ed632bdd9c04994dd3dfa97dac8ba160a2cc7ea6676782ef103ec392cfa18665",
+    "drawPrimitives": 8
+  },
+  "far": {
+    "file": "models/needlefin-aerial.far.glb",
+    "bytes": 181656,
+    "triangles": 4346,
+    "sha256": "397ceb56c98adfc3993f548ff2fac45bffae826b1cfb2104f8e417cb4afa07fc",
+    "drawPrimitives": 8
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "near": {
+    "glandCableIntentionalContacts": 28,
+    "authorXYZBounds": [
+      [
+        -0.9520000219345093,
+        -0.4399999976158142,
+        0.0
+      ],
+      [
+        0.8607280254364014,
+        0.4399999976158142,
+        1.781999945640564
+      ]
+    ],
+    "signedNearDonorBoundsDeltaMM": [
+      0.0,
+      6e-05,
+      0.0,
+      6e-05,
+      -6e-05,
+      -0.00012
+    ],
+    "triangles": 8520,
+    "zeroDegenerate": true,
+    "donorGroundDatumMaxDriftMM": 0.0,
+    "groundRays": 9,
+    "baseShoeIntentionalTriangleContacts": 38,
+    "airyBladeGapRays": 14,
+    "directorSaddleContactTriangleCounts": [
+      44,
+      44,
+      44,
+      42,
+      50,
+      46,
+      48,
+      54
+    ],
+    "cableClampContactTriangleCounts": [
+      82,
+      76,
+      86,
+      88
+    ],
+    "reflectorRailSolidControlRays": 12
+  },
+  "mid": {
+    "glandCableIntentionalContacts": 24,
+    "authorXYZBounds": [
+      [
+        -0.9520000219345093,
+        -0.4399999976158142,
+        0.0
+      ],
+      [
+        0.8607280254364014,
+        0.4399999976158142,
+        1.781999945640564
+      ]
+    ],
+    "signedNearDonorBoundsDeltaMM": [
+      0.0,
+      6e-05,
+      0.0,
+      6e-05,
+      -6e-05,
+      -0.00012
+    ],
+    "triangles": 6528,
+    "zeroDegenerate": true,
+    "donorGroundDatumMaxDriftMM": 0.0,
+    "groundRays": 9,
+    "baseShoeIntentionalTriangleContacts": 38,
+    "airyBladeGapRays": 14,
+    "directorSaddleContactTriangleCounts": [
+      36,
+      36,
+      36,
+      38,
+      42,
+      38,
+      40,
+      46
+    ],
+    "cableClampContactTriangleCounts": [
+      68,
+      74,
+      76,
+      74
+    ],
+    "reflectorRailSolidControlRays": 12
+  },
+  "far": {
+    "glandCableIntentionalContacts": 18,
+    "authorXYZBounds": [
+      [
+        -0.9520000219345093,
+        -0.4399999976158142,
+        0.0
+      ],
+      [
+        0.8607280254364014,
+        0.4399999976158142,
+        1.781999945640564
+      ]
+    ],
+    "signedNearDonorBoundsDeltaMM": [
+      0.0,
+      6e-05,
+      0.0,
+      6e-05,
+      -6e-05,
+      -0.00012
+    ],
+    "triangles": 4346,
+    "zeroDegenerate": true,
+    "donorGroundDatumMaxDriftMM": 0.0,
+    "groundRays": 9,
+    "baseShoeIntentionalTriangleContacts": 21,
+    "airyBladeGapRays": 14,
+    "directorSaddleContactTriangleCounts": [
+      28,
+      28,
+      28,
+      26,
+      34,
+      30,
+      32,
+      38
+    ],
+    "cableClampContactTriangleCounts": [
+      54,
+      50,
+      50,
+      54
+    ],
+    "reflectorRailSolidControlRays": 12
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "far": {
+    "triangles": 7600,
+    "primitives": 7,
+    "textureCount": 11,
+    "version": "186",
+    "sourceSHA256": "677735cebfdc15169099595bd1939510f79093729774fce057d2da27c7964915"
+  },
+  "mid": {
+    "triangles": 13012,
+    "primitives": 7,
+    "textureCount": 19,
+    "version": "186",
+    "sourceSHA256": "8638c2deb516f433a233f07fd6794b70c151021eb9061e1ae7e8308f846729ae"
+  },
+  "near": {
+    "triangles": 16572,
+    "primitives": 7,
+    "textureCount": 19,
+    "version": "186",
+    "sourceSHA256": "25b3530313f348e100a1b03b01523e7638f45eb9f2d135bcebde3c4f80d9304c"
+  }
+}

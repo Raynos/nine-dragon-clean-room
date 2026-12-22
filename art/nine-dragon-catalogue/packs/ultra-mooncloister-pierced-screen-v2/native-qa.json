@@ -1,0 +1,166 @@
+{
+  "tierQA": {
+    "near": {
+      "authorXYZBounds": [
+        [
+          -0.925000011920929,
+          -0.18000000715255737,
+          0.0
+        ],
+        [
+          0.925000011920929,
+          0.18000000715255737,
+          1.3650000095367432
+        ]
+      ],
+      "signedCanonicalNearBoundsDeltaMM": [
+        0.0,
+        0.0,
+        0.0,
+        -6e-05,
+        0.0,
+        0.0
+      ],
+      "zeroDegenerate": true,
+      "triangles": 16572,
+      "apertureGeometryOpenRayCountsBySide": [
+        54,
+        54
+      ],
+      "positiveStoneCrownControls": 36,
+      "confirmedLowerTracerySeatTriangleContactsByBay": [
+        26,
+        28,
+        28,
+        28,
+        28,
+        26
+      ],
+      "footingGradeMMAtSixAnchors": [
+        0.0,
+        0.0,
+        -0.0,
+        -0.0,
+        0.0,
+        0.0
+      ],
+      "authenticOldOpeningSamplesPassingFromFront": 54,
+      "opaqueBasementControls": 21
+    },
+    "mid": {
+      "authorXYZBounds": [
+        [
+          -0.925000011920929,
+          -0.18000000715255737,
+          0.0
+        ],
+        [
+          0.925000011920929,
+          0.18000000715255737,
+          1.3650000095367432
+        ]
+      ],
+      "signedCanonicalNearBoundsDeltaMM": [
+        0.0,
+        0.0,
+        0.0,
+        -6e-05,
+        0.0,
+        0.0
+      ],
+      "zeroDegenerate": true,
+      "triangles": 13012,
+      "apertureGeometryOpenRayCountsBySide": [
+        54,
+        54
+      ],
+      "positiveStoneCrownControls": 36,
+      "confirmedLowerTracerySeatTriangleContactsByBay": [
+        22,
+        24,
+        24,
+        24,
+        24,
+        22
+      ],
+      "footingGradeMMAtSixAnchors": [
+        0.0,
+        0.0,
+        -0.0,
+        -0.0,
+        0.0,
+        0.0
+      ],
+      "authenticOldOpeningSamplesPassingFromFront": 54,
+      "opaqueBasementControls": 21
+    },
+    "far": {
+      "authorXYZBounds": [
+        [
+          -0.925000011920929,
+          -0.18000000715255737,
+          0.0
+        ],
+        [
+          0.925000011920929,
+          0.18000000715255737,
+          1.3650000095367432
+        ]
+      ],
+      "signedCanonicalNearBoundsDeltaMM": [
+        0.0,
+        0.0,
+        0.0,
+        -6e-05,
+        0.0,
+        0.0
+      ],
+      "zeroDegenerate": true,
+      "triangles": 7600,
+      "apertureGeometryOpenRayCountsBySide": [
+        54,
+        54
+      ],
+      "positiveStoneCrownControls": 36,
+      "confirmedLowerTracerySeatTriangleContactsByBay": [
+        10,
+        12,
+        12,
+        12,
+        12,
+        10
+      ],
+      "footingGradeMMAtSixAnchors": [
+        0.0,
+        0.0,
+        -0.0,
+        -0.0,
+        0.0,
+        0.0
+      ],
+      "authenticOldOpeningSamplesPassingFromFront": 54,
+      "opaqueBasementControls": 21
+    }
+  },
+  "adjacentModulesOverlapTrianglePairCounts": {
+    "near/near/-1.856": 0,
+    "near/near/1.856": 0,
+    "near/mid/-1.856": 0,
+    "near/mid/1.856": 0,
+    "near/far/-1.856": 0,
+    "near/far/1.856": 0,
+    "mid/near/-1.856": 0,
+    "mid/near/1.856": 0,
+    "mid/mid/-1.856": 0,
+    "mid/mid/1.856": 0,
+    "mid/far/-1.856": 0,
+    "mid/far/1.856": 0,
+    "far/near/-1.856": 0,
+    "far/near/1.856": 0,
+    "far/mid/-1.856": 0,
+    "far/mid/1.856": 0,
+    "far/far/-1.856": 0,
+    "far/far/1.856": 0
+  },
+  "recommendedRepeatPitchM": 1.856
+}

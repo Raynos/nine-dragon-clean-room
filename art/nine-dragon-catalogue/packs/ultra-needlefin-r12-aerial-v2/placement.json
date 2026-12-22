@@ -1,0 +1,11 @@
+{
+ "canonicalTarget":"rooftop-town.tv-antenna",
+ "donorPack":"ultra-rooftop-tide-stripe",
+ "donorArchiveGitBlob":"c0117e3e3008aa9f8c6ef3c820bb261ff6bb0861",
+ "donorNear":"models/tv-antenna-near.glb",
+ "donorNearSha256":"da15179b7c28f28f273f7a3d1f1e35b0b2f395ff73718ccce7e27fbf2be14de2",
+ "groundAnchorM":[0,0,0],
+ "GLTFEnvelopeM":[[-0.952,0,-0.44],[0.860728,1.782,0.44]],
+ "axes":"Authored Z up, GLB Y up. Beam follows X. Apply the canonical fixture's existing yaw and origin.",
+ "integratorNotes":"Static decorative aerial. No electrical engineering, live signal, rigid-body solver, cable motion or colliders shipped."
+}

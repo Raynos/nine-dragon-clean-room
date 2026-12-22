@@ -1,0 +1,15 @@
+{
+ "canonicalTarget":"balance-cloud-terrace.tiled-wall-perforated-screen",
+ "sourceDonorPack":"balance-cloud-terrace",
+ "sourceDonorArchiveGitBlob":"1422b4a4278a2f44837a0441b01079a684650750",
+ "sourceDonorNearFile":"04_tiled_low_wall_pierced_screen-lod0.glb",
+ "sourceDonorNearSHA256":"fb57c688f4c80965aea53fcd6932ede156b8b3a00efa15b5fe44da32e7343aa5",
+ "donorVerification":"Byte-exact Blender 4.3.2 reconstruction of the pinned donor source; matches donor's checked-in pre-existing glb-verification.json SHA-256.",
+ "sourceAuthorAxes":"X spans the wall, Y is thickness, Z up. GLB conversion (X,Z,-Y).",
+ "localAuthoredBoundsXYZ_ZUp_M":[[-0.925,-0.18,0.0],[0.925,0.18,1.365]],
+ "sixBayCentersX_m":[-0.65,-0.39,-0.13,0.13,0.39,0.65],
+ "sixBayCenterHeightM":0.945,
+ "repeatPitchM":1.856,
+ "frontGLTF":"+Z",
+ "placement":"Use donor origin, facing and scale; prefer 1.856 m center pitch for flat adjacent units, not a requirement to modify authored world placement. Main aperture / wall collision is up to the level integrator."
+}
