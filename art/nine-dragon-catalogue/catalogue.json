@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T13:51:14.731847+00:00",
+  "updated": "2026-12-22T13:57:23.362595+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -4831,10 +4831,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/water-tower",
+      "scope": "First original standalone artwork for this target; earlier contextual source remains linked in history; not gameplay tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/water-tower-village-lotus-spout-04-first-standalone",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/water-tower"
+      ]
     },
     {
       "id": "water-tower-village.raised-tank-platform",
@@ -11643,10 +11646,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "wearable or groom",
-      "scope": "Original independent hair-card geometry, two detail tiers on exact pinned public CC0 head joint; neutral torso clearance and ±23° yaw sampled. Not a new body or universal physics/fit.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-house-long-grooms",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-house-glassriver-03-high-ponytail-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-house-long-grooms"
+      ]
     },
     {
       "id": "people-wardrobe.practical-bob",
@@ -11659,10 +11665,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "wearable or groom",
-      "scope": "Original hair-card geometry, two detail tiers on exact pinned public CC0 head joint; native head-turn deformation, eye rays and sampled scalp checks. Not a new body or continuous hair simulation.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-trim-house-grooms",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-swallow-collar-bob-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-trim-house-grooms"
+      ]
     },
     {
       "id": "people-wardrobe.workwear-jacket",
@@ -11919,10 +11928,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "wearable or groom",
-      "scope": "Original independent skin-compatible garment or footwear design; one GLB and editable recipe; native motion samples on pinned CC0 adult fit body. Pack-specific remaining contact and coverage limits; no universal fit, cloth or gameplay certification.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-weather-wardrobe",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-weather-wardrobe-tidemark-stormcoat-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-weather-wardrobe"
+      ]
     },
     {
       "id": "people-wardrobe.warm-scarf",
@@ -31370,6 +31382,105 @@
     }
   ],
   "packs": [
+    {
+      "name": "Water Tower Village · Lotus Spout 04",
+      "desc": "First standalone art for the rooftop tap-stand target: two open bronze nozzle bores, five-spoke red wheels, glazed catch basin and distinct maintenance drain return. Blender measures 54 solid crossbar hits at three spans and 51 clear slot rays per detail level. Three validated GLBs and original editable source. No gameplay, water or collision simulation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/water-tower-village-lotus-spout-04-first-standalone",
+      "status": "First standalone artwork / previously proposed target",
+      "metricMode": "original",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/water-tower-village-lotus-spout-04-first-standalone-1.webp",
+      "morePreviews": [
+        "previews/water-tower-village-lotus-spout-04-first-standalone-2.webp",
+        "previews/water-tower-village-lotus-spout-04-first-standalone-3.webp",
+        "previews/water-tower-village-lotus-spout-04-first-standalone-4.webp",
+        "previews/water-tower-village-lotus-spout-04-first-standalone-5.webp",
+        "previews/water-tower-village-lotus-spout-04-first-standalone-6.webp",
+        "previews/water-tower-village-lotus-spout-04-first-standalone-7.webp"
+      ]
+    },
+    {
+      "name": "Weather Wardrobe • Tidemark Stormcoat",
+      "desc": "Exact Weather Wardrobe raincoat replacement with a shorter fitted silhouette, waxed ripstop, bound storm panels, shaped pockets and a stowed hood. Three five-draw skinned tiers use the exact archival bind. On the single historical courier, Near cut measured body triangle-pair overlaps by 53% (5,862 to 2,757) across 15 poses; visible-shorts contacts 679 to 4. Some contacts remain, so no universal fit. Matched native WebGL and editable source; art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-weather-wardrobe-tidemark-stormcoat-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-weather-wardrobe-tidemark-stormcoat-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-weather-wardrobe-tidemark-stormcoat-v2-2.webp",
+        "previews/ultra-weather-wardrobe-tidemark-stormcoat-v2-3.webp",
+        "previews/ultra-weather-wardrobe-tidemark-stormcoat-v2-4.webp",
+        "previews/ultra-weather-wardrobe-tidemark-stormcoat-v2-5.webp",
+        "previews/ultra-weather-wardrobe-tidemark-stormcoat-v2-6.webp",
+        "previews/ultra-weather-wardrobe-tidemark-stormcoat-v2-7.webp",
+        "previews/ultra-weather-wardrobe-tidemark-stormcoat-v2-8.webp",
+        "previews/ultra-weather-wardrobe-tidemark-stormcoat-v2-9.webp",
+        "previews/ultra-weather-wardrobe-tidemark-stormcoat-v2-10.webp",
+        "previews/ultra-weather-wardrobe-tidemark-stormcoat-v2-11.webp",
+        "previews/ultra-weather-wardrobe-tidemark-stormcoat-v2-12.webp",
+        "previews/ultra-weather-wardrobe-tidemark-stormcoat-v2-13.webp",
+        "previews/ultra-weather-wardrobe-tidemark-stormcoat-v2-14.webp",
+        "previews/ultra-weather-wardrobe-tidemark-stormcoat-v2-15.webp"
+      ]
+    },
+    {
+      "name": "Swallow Collar · Practical Bob",
+      "desc": "Exact archived Trim House practical-bob remaster with original fitted head rest, graded sable/chestnut bob and distinct curvature. Three independently tessellated single-head-joint tiers, native matched original and yaw tests. Groom only, not a character, universal fitting, animation pack or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-swallow-collar-bob-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-eighteen-steps-swallow-collar-bob-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-eighteen-steps-swallow-collar-bob-v2-2.webp",
+        "previews/ultra-eighteen-steps-swallow-collar-bob-v2-3.webp",
+        "previews/ultra-eighteen-steps-swallow-collar-bob-v2-4.webp",
+        "previews/ultra-eighteen-steps-swallow-collar-bob-v2-5.webp",
+        "previews/ultra-eighteen-steps-swallow-collar-bob-v2-6.webp",
+        "previews/ultra-eighteen-steps-swallow-collar-bob-v2-7.webp",
+        "previews/ultra-eighteen-steps-swallow-collar-bob-v2-8.webp",
+        "previews/ultra-eighteen-steps-swallow-collar-bob-v2-9.webp",
+        "previews/ultra-eighteen-steps-swallow-collar-bob-v2-10.webp",
+        "previews/ultra-eighteen-steps-swallow-collar-bob-v2-11.webp",
+        "previews/ultra-eighteen-steps-swallow-collar-bob-v2-12.webp"
+      ]
+    },
+    {
+      "name": "Lantern House • Glassriver 03 high ponytail",
+      "desc": "Exact P1 Lantern House long ponytail, rebuilt with a parted swept fringe, loose cheek strands, a physically split dark silk S-tail and a separate brass, slate-silk and jade tie. Original 53-joint head bind. Zero native intersections and actual measured body clearance at three yaw poses on the exact unshipped neutral avatar per detail model. Three verified runtime LODs, editable source and 13 real labeled WebGL proofs with archived comparison. No gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-house-glassriver-03-high-ponytail-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-lantern-house-glassriver-03-high-ponytail-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-lantern-house-glassriver-03-high-ponytail-v2-2.webp",
+        "previews/ultra-lantern-house-glassriver-03-high-ponytail-v2-3.webp",
+        "previews/ultra-lantern-house-glassriver-03-high-ponytail-v2-4.webp",
+        "previews/ultra-lantern-house-glassriver-03-high-ponytail-v2-5.webp",
+        "previews/ultra-lantern-house-glassriver-03-high-ponytail-v2-6.webp",
+        "previews/ultra-lantern-house-glassriver-03-high-ponytail-v2-7.webp",
+        "previews/ultra-lantern-house-glassriver-03-high-ponytail-v2-8.webp",
+        "previews/ultra-lantern-house-glassriver-03-high-ponytail-v2-9.webp",
+        "previews/ultra-lantern-house-glassriver-03-high-ponytail-v2-10.webp",
+        "previews/ultra-lantern-house-glassriver-03-high-ponytail-v2-11.webp",
+        "previews/ultra-lantern-house-glassriver-03-high-ponytail-v2-12.webp",
+        "previews/ultra-lantern-house-glassriver-03-high-ponytail-v2-13.webp"
+      ]
+    },
     {
       "name": "Kiln Union No. 05 • Furnace Ward chore jacket",
       "desc": "Three 53-joint oilskin jacket tiers with arched yoke, gusseted pockets and the exact archived idle/walk/run samples. Same-form nine-pose checks show fewer deep contacts at sampled main-shell vertices; no gameplay or cloth simulation claim.",
