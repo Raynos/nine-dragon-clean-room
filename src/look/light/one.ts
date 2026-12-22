@@ -81,7 +81,7 @@ export class OneLight {
     const { hours, light, haze } = this.air, to = (a: P3, b: P3, t = k): [number, number, number] => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t], last = 1 - ease(0, .4, k), put = (u: { value: unknown }, c: P3): void => { (u.value as THREE.Color).setRGB(...c as [number, number, number]); }, slow = Math.pow(k, .7);
     const strip = to([2.6, 1, .3], [.34, .1, .05], slow), under = to([.3, .27, .39], [.05, .066, .13], slow);
     hours.paint({ zenith: to([.2, .27, .52], [.02, .032, .08], slow), skyline: to([.72, .5, .56], [.05, .06, .125], slow), glow: to([1.5, .55, .16], [.05, .015, .01], slow), strip, under, sun: [13 * last, 5.6 * last, 1.9 * last], cloud: .8 });
-    put(light.sky, to([1.5, 1.52, 2], [.5, .62, 1.02], slow)); put(light.ground, to([.6, .48, .54], [.2, .18, .26], slow));
+    put(light.sky, to([1.7, 1.72, 2.2], [.95, 1.12, 1.75], slow)); put(light.ground, to([.7, .56, .6], [.42, .34, .42], slow));
     if (haze) { put(haze.sky, to([.62, .56, .8], [.1, .135, .27], slow)); put(haze.sunLight, [2.6 * last, 1.1 * last, .4 * last]); haze.over.value = .35; }
     const sun: P3 = [13 * last, 5.6 * last, 1.9 * last], way = haze ? haze.sunWay.value as THREE.Vector3 : new THREE.Vector3(1, .1, 0), g = this.o.gorge?.air, roof = this.o.roof, zenith = to([.2, .27, .52], [.02, .032, .08], slow), low = to([.72, .5, .56], [.05, .06, .125], slow);
     // (his gorge has a haze of its own that hides where it repeats: the same colour, and thin, for the picture's haze lies over it all)
@@ -96,14 +96,14 @@ export class OneLight {
     const name = (q: { at: THREE.Vector3 }): string => `${q.at.x.toFixed(1)} ${q.at.y.toFixed(1)}`, near = this.o.gorge!.neon(6), two = near.slice(0, 2).map(name);
     this.sweep.forEach((l, i) => { const h = this.held[i]!, other = this.held[1 - i]!; let q = near.find((n) => name(n) === h.sign); const stays = q !== undefined && two.includes(h.sign);
       h.k = Math.min(1, Math.max(0, h.k + (stays ? 1 : -1) * dt / .5)); if (h.k === 0) { h.sign = two.find((n) => n !== other.sign) ?? ''; q = near.find((n) => name(n) === h.sign); }
-      if (!q) { l.intensity = 0; return; } const d = Math.hypot(q.at.x, q.at.y - 3, q.at.z), far = Math.min(1, 22 / Math.max(d, 1)); l.position.set(q.at.x * far, 3 + Math.max(2.5, (q.at.y - 3) * far), q.at.z * far); l.color.copy(q.colour); l.intensity = 520 * on * h.k * ease(110, 25, d); });
+      if (!q) { l.intensity = 0; return; } const d = Math.hypot(q.at.x, q.at.y - 3, q.at.z), far = Math.min(1, 22 / Math.max(d, 1)); l.position.set(q.at.x * far, 3 + Math.max(2.5, (q.at.y - 3) * far), q.at.z * far); l.color.copy(q.colour); l.intensity = 300 * on * h.k * ease(110, 25, d); });
   }
   dispose(): void { const { scene } = this; this.air.light.dispose(); for (const l of this.sweep) scene.remove(l); if (this.globe) scene.remove(this.globe); scene.remove(this.air.light); }
 }
 
 export async function oneLight(renderer: THREE.WebGPURenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, o: OneOpts): Promise<OneLight> {
   // (lamps and windows all on one switch; the bulb has its own)
-  const lamps: Source[] = o.lamps.map((l) => ({ at: l.at, colour: l.colour, power: l.power, reach: l.reach, circuit: ALL })); if (o.bulb) lamps.push({ at: o.bulb, colour: [1, .66, .34], power: 26, reach: 12, circuit: BULB }); if (o.face) lamps.push({ at: o.face, colour: [1, .7, .44], power: 1.6, reach: 2.6, circuit: BULB });
+  const lamps: Source[] = o.lamps.map((l) => ({ at: l.at, colour: l.colour, power: l.power, reach: l.reach, circuit: ALL })); if (o.bulb) lamps.push({ at: o.bulb, colour: [1, .66, .34], power: 26, reach: 12, circuit: BULB }); if (o.face) lamps.push({ at: o.face, colour: [1, .7, .44], power: 2.6, reach: 2.8, circuit: BULB });
   const far = 1e4, air = new CityAir(renderer, scene, { solids: o.solids.map((s) => ({ ...s })) as Turned[], lamps, districts: [{ id: 'all', streets: [{ circuit: ALL, lo: [-far, -far, -far], hi: [far, far, far] }] }], clock: o.place === 'car' ? DUSK[0] : o.clock ?? NIGHT, weather: 'dry', phone: o.phone, without: new Set([...(o.without ?? []), ...(o.rain ? [] : ['rain'])]) as ReadonlySet<AirPart>, floor: (eye) => (o.wet !== undefined && eye > o.wet + .1 ? o.wet : null) });
   if (o.rain) air.storm.turn({ rain: o.rain, wind: WEATHER.rain.wind + (WEATHER.storm.wind - WEATHER.rain.wind) * Math.max(0, o.rain - 1), from: WEATHER.rain.from }, true);
   return new OneLight(renderer, scene, camera, o, air);
