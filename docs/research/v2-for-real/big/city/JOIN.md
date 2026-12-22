@@ -1713,6 +1713,38 @@ can become: gaps and narrow places are opened in the sums, not by drawn pieces.
 - 90% are needed, 16,977 homes. So the lock can't be reached without the New Tower's core,
   and there's little to spare without lifts in the houses that are too high for a stair.
 - 36 of the 1,135 gaps end where nobody can stand. They are left shut in these sums.
+- **Mends one after the other**, from the start outward, always the one that brings most
+  homes for its work: the first 50 bring 1,498 homes, 100 bring 1,880, 300 bring 2,633, all
+  490 bring 2,942. After the first 50 it's 4 to 8 homes a mend, so mend by rule, not singly.
+- The other 1,842 homes behind narrow places lie on ground that is nowhere 0.9 m wide, or
+  more than eight mends away. No list names them yet.
+
+| One mend alone | Homes |
+|---|---|
+| u.richC, lift tower to its two cut-off floors | 331 |
+| d.line0.door1, 0.54 m wide, mended 0d96589e | 105 |
+| rise.Earm0.0.2.street to d.spa0.6.3.street | 86 |
+| d.lid.deck18.0 up to d.fos0.6.1.street | 73 |
+| land.low W.top to d.courtup0.0.2.street | 72 |
+| drum.out2.15.13.gallery to d.spr0.0.5.street | 72 |
+| d.red0.0.4.street to d.spa1.4.4.street | 61 |
+| rise.Egorge0.0.2.st_l2 to d.switchup.4.2.street | 50 |
+| well.out2.12.14.gallery to d.temb0.5.3.street | 47 |
+| drum.out1.0.2.gallery to d.tie22.23.137 | 42 |
+
+| What is missing | Mends | Homes |
+|---|---|---|
+| hung decks beside or above each other | 99 | 401 |
+| a wall stair passes a row of streets | 7 | 211 |
+| a wall stair passes hung decks | 37 | 183 |
+| row of streets to the next row | 22 | 182 |
+| boxes and posts narrow a hung deck | 29 | 153 |
+| stair shafts, landing to passage (mended since) | 25 | 131 |
+| roof walks, end to end | 12 | 102 |
+| a big bridge's end to a row | 3 | 101 |
+| slot roads, end to end | 15 | 87 |
+| hung decks to a terrace | 9 | 70 |
+
 - **Open: doors.** A home counts as reached when there's ground he can walk to at its
   house's wall. Nobody has counted yet how many of those houses have a door there. For a
   player a house without a door isn't reached, so these numbers may still fall.
