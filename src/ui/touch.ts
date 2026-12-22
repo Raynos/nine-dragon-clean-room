@@ -5,6 +5,7 @@ import type { SkillId } from '../combat/skills';
 import { deed, NAMED, type DeedId } from './icons';
 import { onSettings, settings } from './settings';
 import { ALWAYS, STICK_R, SPRINT_R, TechniqueGesture, Thumbs, thumbLayout, type Insets, type ThumbAction } from './thumbs';
+import './touch.css';
 import './skin.css';
 import './techniques.css';
 

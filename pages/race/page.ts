@@ -63,7 +63,7 @@ const secs = (t: number): string => `${t.toFixed(1)} s`;
 function say(): void {
   const r = race!, o = r.over, lead = r.next > 1 ? (r.lead >= 0 ? `${secs(r.lead)} ahead at the last gate.` : `${secs(-r.lead)} behind at the last gate.`) : '';
   $('says').textContent = faults.length ? faults.join(' ') : ready > 0 ? `${Math.ceil(ready)}` : o ? `${o.won ? 'You are first' : `${data.rival.who} is first`}: ${secs(o.time)} against ${secs(rec.times.at(-1)!)}.${o.best ? ' Your best yet.' : ''}${o.coins ? ` ${o.coins} coins.` : ''}` : `${secs(r.t)}. Gate ${r.next} of ${data.gates.length - 1}. ${lead}`;
-  $('more').textContent = `Against ${data.rival.who}. Your best: ${saved.best[data.id] ? secs(saved.best[data.id]) : 'none yet'}. ${visit.earner.person.coins} coins.${falls ? ` ${falls} ${falls === 1 ? 'fall' : 'falls'}.` : ''} Hold Shift to sprint, Space to jump, twice for the wide gaps.`;
+  $('more').textContent = `Against ${data.rival.who}. Your best: ${saved.best[data.id] ? secs(saved.best[data.id]) : 'none yet'}. ${visit.earner.person.coins} coins.${falls ? ` ${falls} ${falls === 1 ? 'fall' : 'falls'}.` : ''} ${input.device === 'touch' ? 'The arrows are a jump, twice for the wide gaps.' : 'Hold Shift to sprint, Space to jump, twice for the wide gaps.'}`;
   again.hidden = !o;
 }
 start();
