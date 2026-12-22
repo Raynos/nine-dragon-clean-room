@@ -6,6 +6,7 @@ import type { Vec } from '../../core/hook';
 import { Rng } from '../../core/rng';
 import type { HeroState } from '../../hero/state';
 import { feed } from '../../life/fed';
+import { G_PLATFORM, G_WORLD } from '../../core/physics';
 import { M } from '../../metrics';
 import { shot } from '../../one/standing';
 import type { Part, Zone } from '../open';
@@ -52,14 +53,14 @@ const EYES = [[1.9, 0.9], [1.45, 1.55], [-1.9, 0.9], [-1.45, 1.55], [1.5, -1.4],
 const SEES = { near: 2.2, far: 14, turns: [-0.5, -0.25, 0, 0.25, 0.5] } as const;
 type Cast = (from: Vec, dir: Vec, max: number) => number | null;
 /** which of these eyes: the first that has a free view, or else the one that sees most. Never one behind a wall, if there is another */
-export function eyeOf(cast: Cast, eyes: readonly Vec[], him: Vec): number {
+export function eyeOf(cast: Cast, eyes: readonly Vec[], him: Vec): { n: number; free: boolean } {
   const all = eyes.map((e) => {
     const d = { x: him.x - e.x, y: him.y - e.y, z: him.z - e.z }, l = Math.hypot(d.x, d.y, d.z) || 1, yaw = Math.atan2(d.x, d.z);
     // (from him to the eye: a ray that begins inside a wall says nothing)
     if (cast(him, { x: -d.x / l, y: -d.y / l, z: -d.z / l }, l) !== null) return { free: false, sum: 0 };
     const far = SEES.turns.map((a) => cast(e, { x: Math.sin(yaw + a), y: 0, z: Math.cos(yaw + a) }, SEES.far) ?? SEES.far); return { free: Math.min(...far) > SEES.near, sum: far.reduce((a, b) => a + b, 0) };
   }), free = all.findIndex((a) => a.free);
-  return free >= 0 ? free : all.reduce((best, a, n) => (a.sum > all[best].sum ? n : best), 0);
+  return { n: free >= 0 ? free : all.reduce((best, a, n) => (a.sum > all[best].sum ? n : best), 0), free: free >= 0 };
 }
 /** s: he takes it, so many mouthfuls, and is done */
 const TAKES = 0.5, BITE = 1.25, BITES = 3, LASTS = TAKES + BITE * BITES + 0.35;
@@ -68,7 +69,7 @@ function eats(o: Zone, id: string, from: Counter): Playing {
   const { game } = o, p = { ...game.hero.pos }, facing = Math.atan2(cook.x - p.x, cook.z - p.z), thing = food(id), { him } = game, bowl = id in FILLED; let t = 0, up = 0;
   const side = { x: Math.cos(facing), z: -Math.sin(facing) }, mid = (k: number): Vec => ({ x: p.x + (cook.x - p.x) * k, y: p.y + 1.32, z: p.z + (cook.z - p.z) * k });
   const eye = ([to, back]: readonly [number, number], m: Vec): Vec => ({ x: m.x + to * side.x - Math.sin(facing) * back, y: p.y + 1.6, z: m.z + to * side.z - Math.cos(facing) * back });
-  const stands = EYES[eyeOf((f, d, max) => o.fight.place.phys.cast(f.x, f.y, f.z, d.x, d.y, d.z, max)?.t ?? null, EYES.map((e) => eye(e, mid(0.12))), mid(0))];
+  const sees = eyeOf((f, d, max) => o.fight.place.phys.cast(f.x, f.y, f.z, d.x, d.y, d.z, max, G_WORLD | G_PLATFORM)?.t ?? null, EYES.map((e) => eye(e, mid(0.12))), mid(0)), stands = EYES[sees.n];
   // Before his fist and level, whatever the fist does: a bowl under the chin, tipped a little to the mouth as it comes up; dough and a bun at the lips
   const carries = { draw(): void {
     const { s } = him.body, out = bowl ? 0.085 : 0.06; him.sockets.gripR.getWorldPosition(thing.position); thing.position.x += Math.sin(facing) * out * s; thing.position.z += Math.cos(facing) * out * s; thing.position.y += (bowl ? 0.01 + 0.035 * up : 0.08) * s;
@@ -84,8 +85,8 @@ function eats(o: Zone, id: string, from: Counter): Playing {
       const bite = on ? lifts * (0.17 + 0.13 * up) : null;
       return { pos: { x: p.x, y: p.y - M.bodySkin, z: p.z }, facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: false, lookAt: bite === null ? { x: cook.x, y: cook.y + 1.5, z: cook.z } : null, action: bite === null ? null : { name: 'cough', t: bite } };
     },
-    // (upright on a phone there is only room for him)
-    lens() { const a = game.camera.aspect, m = mid(a < 1 ? 0.12 : 0.35); return shot(eye(stands, m), m, 40, a); },
+    // (upright on a phone there is only room for him; and in a corner the wall is what one would see beside him)
+    lens() { const a = game.camera.aspect, m = mid(a < 1 || !(from.lens || sees.free) ? 0.12 : 0.35); return shot(from.lens ? { ...from.lens, y: p.y + 1.6 } : eye(stands, m), m, 40, a); },
   };
 }
 

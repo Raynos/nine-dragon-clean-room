@@ -34,7 +34,8 @@ describe('the food stall', () => {
   it('is looked at from the first side with a free view, and never through a wall', () => {
     // a wall along x = 3
     const cast = (f: { x: number }, d: { x: number }, max: number): number | null => { const t = (3 - f.x) / d.x; return Number.isFinite(t) && t > 0 && t < max ? t : null; }, him = { x: 0, y: 1.3, z: 0 }, at = (x: number, z = 0) => ({ x, y: 1.6, z });
-    expect(eyeOf(cast, [at(-2), at(2)], him)).toBe(0); expect(eyeOf(cast, [at(4), at(2)], him)).toBe(1); // behind it: no
-    expect(eyeOf(cast, [at(2.6, -2), at(-2)], { ...him, x: 2.4 })).toBe(1); // along it, a hand away
+    expect(eyeOf(cast, [at(-2), at(2)], him)).toEqual({ n: 0, free: true }); expect(eyeOf(cast, [at(4), at(2)], him).n).toBe(1); // behind it: no
+    expect(eyeOf(cast, [at(2.6, -2), at(-2)], { ...him, x: 2.4 })).toEqual({ n: 1, free: true }); // along it, a hand away
+    expect(eyeOf(cast, [at(2.6, -2)], { ...him, x: 2.4 })).toEqual({ n: 0, free: false }); // and nothing better
   });
 });

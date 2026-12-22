@@ -73,7 +73,7 @@ describe('the smith', () => {
   });
   it('is found in a place by its spots: he stands on one and the keeper on the other, and nobody there means no shop', () => {
     const at = { x: 1, y: 0, z: 2 }, zone = (spots: object): Zone => ({ ground: { spots }, game: { marks: {} } }) as unknown as Zone; expect(counter(zone({}), 'tea')).toBe(null);
-    expect(counter(zone({ tea: { at, facing: Math.PI / 2 } }), 'tea')).toBe(null); expect(counter(zone({ tea: { at, facing: 0 }, 'tea-keeper': { at: { x: 1, y: 0, z: 4 }, facing: Math.PI } }), 'tea')).toMatchObject({ at, by: { x: 1, z: 4 }, stand: null });
+    expect(counter(zone({ tea: { at, facing: Math.PI / 2 } }), 'tea')).toBe(null); expect(counter(zone({ tea: { at, facing: 0 }, 'tea-keeper': { at: { x: 1, y: 0, z: 4 }, facing: Math.PI } }), 'tea')).toMatchObject({ at, by: { x: 1, z: 4 }, stand: null }); expect(counter(zone({ tea: { at, facing: 0 }, 'tea-keeper': { at, facing: 0 }, 'tea-lens': { at: { x: 5, y: 0, z: 0 }, facing: 0 } }), 'tea')!.lens).toEqual({ x: 5, y: 0, z: 0 });
   });
   it('is a mender too: nothing to wear on his counter, only scrap, and he improves what one has', () => {
     const { visit, haul, p, gear } = open(), m = smith({ id: 'bench', name: 'Mender' }, { visit, haul, mmo: new Mmo(), soon: () => {} }, { gear: false }), [scrap] = m.stock; expect(m.stock.length).toBe(1); p.coins = scrap.price; expect(m.buy(scrap.id)).toBe(true); expect([p.coins, gear.parts]).toEqual([0, 1]); expect(m.buy(scrap.id)).toBe(false);
