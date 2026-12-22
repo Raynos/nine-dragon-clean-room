@@ -1,11 +1,13 @@
 // A mission's place once the mission is over: the street is his to walk, its camps fill again, a rare comes by, and there is always a contract.
 // What stands where is the place's own (src/one/m3/ground.ts); this keeps it to the save and tells the screen. It draws nothing.
+import { RULES } from '../combat/data';
 import type { Fight } from '../combat/fight';
 import type { Vec } from '../core/hook';
 import type { Den, DenFoe } from '../foes/dens';
 import { KINDS } from '../foes/data';
 import type { Foe } from '../foes/foe';
 import { OWN } from '../foes/kinds';
+import { GridNav, type Box3 } from '../foes/nav';
 import { variantKind } from '../foes/variants';
 import type { Mark, Mmo, Task } from '../mmo/state';
 import type { Round } from './clock';
@@ -17,6 +19,7 @@ import type { TroubleAt } from './open/trouble';
 import type { Visit } from './visit';
 
 export interface Camp extends Omit<Den, 'wounds' | 'once' | 'foes'> {
+  /** On a roof, or anywhere the street's own ways don't reach: they walk about in this box and nowhere else */ roof?: Box3;
   /** its pin on the map */ mark: Vec; /** it is the hard one here: a level above whoever comes early */ hard?: boolean;
   /** who stands there, another band each time it has been emptied: all of them as many (the save knows them by their places) */ bands: readonly (readonly DenFoe[])[];
 }
@@ -37,14 +40,15 @@ const grown = (f: DenFoe, level: number): DenFoe => (!f.own || f.own.elite || f.
 const NOTICES = 5;
 /** with every camp empty the first that he doesn't see is back after so many seconds; from so far away (m) */
 const HURRY = { left: 8, far: 12 } as const;
-/** up to this level health comes back at once when nobody fights him, so much of it a second; and below that share of it nobody gives him new work */
-const REST = { level: 3, rate: 0.12, share: 0.7 } as const;
+/** Up to this level health begins to come back as soon as nobody fights him, so much of it a second, until his own rest does it (RULES.restAfter): ten to
+ *  fifteen seconds from nothing to all, so that a meal is worth its coins. Below that share of it nobody gives him new work */
+const REST = { level: 3, rate: 0.05, share: 0.7 } as const;
 const clock = (s: number): string => `${Math.floor(Math.ceil(s) / 60)}:${String(Math.ceil(s) % 60).padStart(2, '0')}`;
 
 export class Grounds {
-  private readonly dens: readonly Den[]; private readonly out = new Map<string, { den: string; at: Vec }>(); private readonly empty = new Map<string, boolean>(); private t = 0; private told = false;
+  private readonly dens: readonly Den[]; private readonly out = new Map<string, { den: string; at: Vec }>(); private readonly empty = new Map<string, boolean>(); private t = 0; private calm = 0; private told = false;
   constructor(readonly ground: Ground, private readonly fight: Fight, private readonly visit: Visit, private readonly haul: Haul, private readonly mmo: Pick<Mmo, 'zone' | 'marks' | 'tasks' | 'note'>, private readonly soon: () => void = () => {}) {
-    haul.free = true; this.dens = ground.camps.map((c) => { const level = this.level(c.level, c.hard); return camp({ ...c, level, foes: this.band(c, level), unseen: true }); }); for (const c of ground.camps) this.empty.set(c.id, visit.city.campBack(c.id, c.respawn) > 0); for (const d of this.dens) fight.dens.add(d);
+    haul.free = true; this.dens = ground.camps.map((c) => { const level = this.level(c.level, c.hard); return camp({ ...c, level, foes: this.band(c, level), unseen: true, ...(c.roof ? { nav: new GridNav(fight.phys, c.roof) } : {}) }); }); for (const c of ground.camps) this.empty.set(c.id, visit.city.campBack(c.id, c.respawn) > 0); for (const d of this.dens) fight.dens.add(d);
     holdCamps(fight, visit, this.dens, soon); this.rounds(); fight.on((e) => { if (e.type === 'kill') this.fell(e.foe); });
   }
   /** Whoever comes here early finds them no stronger than he is, the hard ones a level above him: the place is open from the first evening on */
@@ -98,7 +102,7 @@ export class Grounds {
     return [{ ...base, lines: [line, { text: `Level ${this.level(to.c.level, to.c.hard)}, ${men.length} of them${men.some(eliteOf) ? ', one of them hard' : ''}` }], at: to.c.mark }];
   }
   tick(dt: number): void {
-    const { ground, fight, visit, mmo } = this, { fighter } = fight; if (this.haul.level <= REST.level && fighter.alive && !fight.fighting) fighter.hp = Math.min(fighter.maxHp, fighter.hp + fighter.maxHp * REST.rate * dt); if (!this.told) { this.told = true; mmo.zone = ground.name; mmo.note({ type: 'zone', name: ground.name, ...(ground.camps.length ? { levels: [this.level(Math.min(...ground.camps.map((c) => c.level))), this.level(ground.levels[1], true)] as const } : {}) }); }
+    const { ground, fight, visit, mmo } = this, { fighter } = fight; this.calm = fight.fighting ? 0 : this.calm + dt; if (this.haul.level <= REST.level && fighter.alive && this.calm > 0 && this.calm < RULES.restAfter) fighter.hp = Math.min(fighter.maxHp, fighter.hp + fighter.maxHp * REST.rate * dt); if (!this.told) { this.told = true; mmo.zone = ground.name; mmo.note({ type: 'zone', name: ground.name, ...(ground.camps.length ? { levels: [this.level(Math.min(...ground.camps.map((c) => c.level))), this.level(ground.levels[1], true)] as const } : {}) }); }
     if (!fight.fighting) this.takes(); if ((this.t -= dt) > 0) return; this.t = 0.25; this.rounds(); this.hurries(); for (const [i, c] of ground.camps.entries()) this.camps(this.dens[i], c);
     const marks: Mark[] = ground.camps.map((c) => { const back = visit.city.campBack(c.id, c.respawn); return { id: c.id, kind: this.band(c, 20).some(eliteOf) ? 'elite' : 'camp', at: c.mark, name: c.name, level: this.level(c.level, c.hard), ...(back > 0 ? { back } : {}) }; });
     for (const r of ground.rares) { const is = this.out.get(r.id); if (is) marks.push({ id: is.den, kind: 'rare', at: is.at, name: r.name, level: this.level(r.level, true), rim: true }); }

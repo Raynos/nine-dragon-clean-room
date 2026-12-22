@@ -2,11 +2,12 @@
 // own jumps, hook and hands.
 import { beforeAll, expect, test } from 'vitest';
 import type { PlaceParts } from '../../pages/one/types';
+import { GridNav } from '../../src/foes/nav';
 import { Physics } from '../../src/core/physics';
 import { Place } from '../../src/core/place';
 import { Rng } from '../../src/core/rng';
 import { ClimbBot, type Leg } from '../../src/move/climb-bot';
-import { free } from '../../src/one/m3/ground';
+import { free, GROUND } from '../../src/one/m3/ground';
 import { roofs, TOPS } from '../../src/one/m3/roofs';
 import { Hands } from '../move/hands';
 
@@ -48,4 +49,9 @@ test('from the tower the umbrella carries him to the mast', () => {
   const h = new Hands(place, { x: 3.2, y: 18.5, z: -5.4 }, parts.ground.catches); h.hero.umbrella = true; let off = false;
   h.run(12, () => { const p = h.hero.pos, x = 9.7 - p.x, z = 15 - p.z, d = Math.hypot(x, z); h.stick(d > 0.3 ? x / d : 0, d > 0.3 ? z / d : 0); if (!off && p.z > -5) { off = true; h.pad.press('jump'); } if (off && d < 0.9) h.pad.release('jump'); return off && d < 2 && h.hero.grounded; });
   expect(h.hero.pos.y).toBeCloseTo(12.6, 1); h.remove();
+});
+
+test('has room on its roof for the camp up there, and they can walk to each other and to where the hook sets him down', () => {
+  const c = GROUND.camps.find((x) => x.roof)!, nav = new GridNav(place.phys, c.roof!), lands = parts.ground.anchors!.find((a) => a.id === 'roof-w6')!.land!;
+  for (const f of c.bands.flat()) { const near = Math.min(...nav.pos.map((p) => Math.hypot(p.x - f.at.x, p.y - f.at.y, p.z - f.at.z))); expect(near, `${f.at.x} ${f.at.z}`).toBeLessThan(0.6); expect(nav.path(f.at, lands)?.length ?? 0, `${f.at.x} ${f.at.z}`).toBeGreaterThan(0); }
 });

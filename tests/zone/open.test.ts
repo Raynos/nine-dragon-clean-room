@@ -20,7 +20,7 @@ async function zone(parts?: readonly Part[], more: Partial<Base> = {}) {
 describe('the open zone', () => {
   it('finds its parts by folder, and holds the camps to a new hero\'s level', async () => {
     expect((await partsOf()).map((p) => p.id)).toEqual(expect.arrayContaining(['camps', 'missions'])); const { open, mmo, haul, visit } = await zone(); open.tick(1 / 60);
-    expect(haul.level).toBe(1); expect(mmo.marks.filter((m) => m.kind === 'camp').map((m) => m.level)).toEqual([1, 1]); expect(mmo.marks.find((m) => m.kind === 'elite')!.level).toBe(2);
+    expect(haul.level).toBe(1); expect(mmo.marks.filter((m) => m.kind === 'camp').map((m) => m.level)).toEqual([1, 1, 1]); expect(mmo.marks.find((m) => m.kind === 'elite')!.level).toBe(2);
     expect(mmo.marks.find((m) => m.id === 'mission')!.name).toBe(visit.quests.book.get('m1')!.name); expect(mmo.tasks.length).toBe(1); expect(mmo.zone).toBe('Stair street');
   });
   it('shows the nearest offer, lets it be held, and plays what a part asks for until that is over', async () => {

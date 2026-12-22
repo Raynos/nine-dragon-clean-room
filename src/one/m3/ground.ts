@@ -8,11 +8,14 @@ import type { Finds } from '../../zone/finds';
 import type { Ground } from '../../zone/grounds';
 import { door, wardrobe } from './beats';
 import { Folk, ROLES, street } from './folk';
+import { TOPS } from './roofs';
 import { groundAt, STAIR } from './stair';
 
 const at = (x: number, z: number) => ({ x, y: groundAt(z) + 0.05, z }), { middle, foot } = STAIR, PI = Math.PI;
 const own = (id: string, x: number, z: number, facing: number = PI) => ({ kind: 'cleaver_boy' as const, own: OWN[id], at: at(x, z), facing });
-const of = (den: string) => (f: Foe): boolean => f.den === den, LANDING = 'stair-street.landing', PATROL = 'stair-street.patrol', DICE = 'stair-street.dice';
+const of = (den: string) => (f: Foe): boolean => f.den === den, LANDING = 'stair-street.landing', PATROL = 'stair-street.patrol', DICE = 'stair-street.dice', ROOF = 'stair-street.roof';
+/** the roof over the dice players (roofs.ts, w6), and a man on it */
+const UP = TOPS.w6, up = (id: string, x: number, z: number, facing: number = PI / 2) => ({ kind: 'cleaver_boy' as const, own: OWN[id], at: { x, y: UP + 0.05, z }, facing }), OVER = { min: { x: -11.2, y: UP - 0.6, z: 37.2 }, max: { x: -4.5, y: UP + 2.4, z: 45.8 } };
 export const GROUND: Ground = {
   id: 'stair-street', name: 'Stair street', levels: [1, 4],
   camps: [
@@ -32,6 +35,11 @@ export const GROUND: Ground = {
         [own('docker', -1.3, 44), own('cleaver', 0.4, 44.6), own('docker', 1.7, 43.4)],
         [own('tollgun', 0.2, 44.7), own('cleaver', -1.5, 43.6), own('runner', 1.6, 43.8)],
       ] },
+    { id: ROOF, name: 'Roof crew', level: 3, respawn: 45, mark: { x: -7.6, y: UP + 0.05, z: 40.2 }, box: OVER, roof: OVER,
+      bands: [
+        [up('cleaver', -7.6, 40.2), up('runner', -9.6, 41.8), up('cleaver', -9.8, 44.4)],
+        [up('docker', -8, 39.6), up('cleaver', -9.9, 42.6), up('tollgun', -9.6, 44.8)],
+      ] },
   ],
   rares: [
     { id: 'night-porter', name: 'Night Porter', from: 0, to: 24, days: 7, at: ['steps', 'end'], level: 4, foe: { kind: 'cleaver_boy', variant: 'night_porter', facing: PI }, spots: { steps: at(-1.6, 24.5), end: at(1, 25.8) } },
@@ -43,6 +51,7 @@ export const GROUND: Ground = {
     { id: 'stair-street.toll', name: 'No more toll', text: 'Beat the gang on the landing', of: 4, counts: of(LANDING), at: at(0, 17) },
     { id: 'stair-street.sergeant', name: 'Break the patrol', text: 'Beat whoever leads the patrol', of: 1, counts: (f) => f.den === PATROL && f.rank === 'elite', at: at(0, 36.4) },
     { id: 'stair-street.dice', name: 'Game over', text: 'Beat the dice players', of: 3, counts: of(DICE), at: at(0, 43.8) },
+    { id: 'stair-street.up', name: 'Clear the roof', text: 'Hook up to the roof and beat the crew', of: 3, counts: of(ROOF), at: { x: -7.6, y: UP, z: 40.2 } },
     { id: 'stair-street.ten', name: 'Clear the stair', text: 'Beat anyone who fights here', of: 10, counts: (f) => f.den !== '', at: at(0, 24) },
     { id: 'stair-street.eight', name: 'Hold the landing', text: 'Beat two gangs on the landing', of: 8, counts: of(LANDING), at: at(0, 17) },
     { id: 'stair-street.foot', name: 'Out of our street', text: 'Beat the company\'s men', of: 6, counts: of(PATROL), at: at(0, 36.4) },
