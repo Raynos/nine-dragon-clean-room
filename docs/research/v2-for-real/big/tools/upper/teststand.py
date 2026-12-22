@@ -63,6 +63,10 @@ class Watched(core.Run):
     def _stiff(self,*a):
         if getattr(self,'seen_in',False): self.seen_calls+=1
         return super()._stiff(*a)
+    def _give(self,rnd,use,why,*a):
+        c=self.c; had=self.broke.copy(); out=super()._give(rnd,use,why,*a); new=self.broke&~had
+        if not hasattr(self,'seen_broke'): self.seen_broke=np.zeros(c.nj); self.seen_how=np.zeros(c.nj,int); self.seen_when=np.zeros(c.nj,int)
+        self.seen_broke[new]=np.asarray(use)[new]; self.seen_how[new]=np.asarray(why)[new]; self.seen_when[new]=rnd; return out
     def _push_over(self,Q,jn,*a):
         if getattr(self,'seen_in',False):
             c=self.c; f=c.basal[jn]; off=f&(np.abs(Q).max(1)==0)&self.on[jn]; k=np.maximum(c.k[jn,0],1e-6); down=np.where(f&c.earth[jn]&~off,np.maximum(Q[:,0],0)/k,0.); m=int(down.argmax()) if len(down) else 0; lost=int(self.restless.sum())
@@ -109,7 +113,7 @@ def export(sel,name,wind=1.):
         for n_,(m_,s_,w_) in enumerate(q.get('bolts') or ()): out.append(dict(id=f"bolt.{q['id']}{'#%d'%n_ if n_ else ''}",kind='ground',mat='rock',mid=list(m_),size=list(s_),yaw=w_)); J.append(dict(a=q['id'],b=out[-1]['id'],type='anchor'))
         if q.get('rawj') is not None: out+=[dict(r,**w) for w in q['raw']]; J+=[dict(j) for j in q['rawj']]; continue
         if q.get('tm'): r['mat']=q['tm']
-        if g in TOW and g!='drum' and i[-1] in ('homes','homes2'): r['group']='.'.join(i[:3])+'.homes'      # homes inside a tower are a house of their own, front and back in one. It stands on its floor and may lean on the inside walls beside it. Cast to them it was torn: the walls sink and sway, up to 700% in the Gauge. The Drum's rooms are 11 m deep and its floor sags too much for that: there every storey of the homes spans from one inside wall to the next and does not load the street
+        if g in TOW and i[-1] in ('homes','homes2'): r['group']='.'.join(i[:3])+'.homes'      # homes inside a tower are a house of their own, front and back in one. It stands on its floor and may lean on the inside walls beside it. Cast to them it was torn: the walls sink and sway, up to 700% in the Gauge. The Drum's were cast to the walls until 22 December, because its 11 m deep floor sagged; since it has a third beam under it they stand on it like the others
         if q.get('raw') is not None: out+=[dict(r,**{k_:v_ for k_,v_ in w.items() if k_!='bolt'}) for w in q['raw']]; J+=[dict(a=w['id'],b=w['bolt'],type='anchor') for w in q['raw'] if w.get('bolt')]; continue
         if q.get('peg'):                                                        # a beam let into the rock: only what sticks out, held at the rock face
             L2=L-q['peg']+.3; e=(x-tx*(L/2-q['peg']+.3),z-tz*(L/2-q['peg']+.3)); box(r,k,(e[0]+tx*L2/2,y,e[1]+tz*L2/2),(L2,H,D),q['yaw']); nr=f"peg.{q['id']}"; out.append(dict(id=nr,kind='ground',mat='rock',mid=[e[0]-tx*1.5,y,e[1]-tz*1.5],size=[3.,3.,2.],yaw=q['yaw'])); big=q['peg']>=2.4
@@ -121,7 +125,9 @@ def export(sel,name,wind=1.):
         if k=='x-haunch': LEFT.append(q['id']); continue                         # the curved underside of a deck: drawn only, and its deck is tested without it
         if k=='flight': a_,b_=q['ends3']; out.append(dict(r,kind='beam',mat=q.get('strong') or 'rc',**{'from':list(a_),'to':list(b_)},size=[q['size'][2],q['size'][1]],weight=q.get('rho') or 24.5,live=0. if q['id'].endswith('rail') else 5.)); continue      # a sloping flight of stairs with a full crowd, or its rail. Its line is the top face
         if q.get('ends3'):                                                      # drawn round its middle line; the tester's line is the middle of the top face, so it goes up by half the thickness
-            a_,b_=(np.array(e,float) for e in q['ends3']); l_=(b_-a_)/np.linalg.norm(b_-a_); up=np.array([0,1.,0])-l_*l_[1]; up=up/(np.linalg.norm(up) or 1.)*min(2.4,q['size'][1])/2; a_,b_=a_+up,b_+up; out.append(dict(r,kind='beam',mat='steel',**{'from':[float(v) for v in a_],'to':[float(v) for v in b_]},size=[min(2.4,q['size'][1]),min(2.4,q['size'][2])],cell=[1.,99,99])); continue
+            a_,b_=(np.array(e,float) for e in q['ends3']); l_=(b_-a_)/np.linalg.norm(b_-a_); up=np.array([0,1.,0])-l_*l_[1]; up=up/(np.linalg.norm(up) or 1.)*min(2.4,q['size'][1])/2; a_,b_=a_+up,b_+up
+            if q.get('truss'): out.append(dict(r,kind='truss',live=0.,**{'from':[float(v) for v in a_],'to':[float(v) for v in b_]},size=[min(2.4,q['size'][1]),min(2.4,q['size'][2])])); continue      # a sloping lattice mast, with the tester's own figures for lattice: weight, strength and stiffness
+            out.append(dict(r,kind='beam',mat='steel',**{'from':[float(v) for v in a_],'to':[float(v) for v in b_]},size=[min(2.4,q['size'][1]),min(2.4,q['size'][2])],cell=[1.,99,99])); continue
         if q.get('seg'):                                                        # the great arch: each length of rib is a steel box beam, each seat a concrete block cast into the rock
             (xa,ya,za),(xb,yb,zb),dp,wd=q['seg']; l=math.dist((xa,ya),(xb,yb)); ux,uy=(xb-xa)/l,(yb-ya)/l; nx,ny=(-uy,ux) if ux>0 else (uy,-ux); e=.12; foot=k=='archfoot'
             out.append(dict(r,kind='beam',mat='rc' if foot else 'steel',**{'from':[xa-ux*e+nx*dp/2,ya-uy*e+ny*dp/2,za],'to':[xb+ux*e*(not foot)+nx*dp/2,yb+uy*e*(not foot)+ny*dp/2,zb]},size=[wd,dp],**(dict(cell=[30,30,30]) if foot else {})))
@@ -141,20 +147,22 @@ def export(sel,name,wind=1.):
         elif k=='wall' and ar and g in TOW:                                     # a doorway: two jambs and what is left above
             hw,sp,ri=ar[:3]; op=sp+ri*.8; j=L/2-hw
             for e in (-1,1): u=e*(hw+j/2); box(dict(r,id=f"{q['id']}.jamb{e}"),'wall',(x+tx*u,bot+op/2,z+tz*u),(j,op,D),q['yaw'],cell=[20,20,20])
-            if H-op>.3: box(r,'wall',(x,bot+op+(H-op)/2,z),(L,H-op,D),q['yaw'],cell=[20,20,20])
+            if H-op>.3: box(r,'wall',(x,bot+op+(H-op)/2,z),(L,H-op,D),q['yaw'],cell=q.get('cut') or [20,20,20])
             else: box(r,'beam',(x,y+H/2-.6,z),(L,1.2,D),q['yaw'])
         elif k=='slab' and g in TOW and q.get('gap'):                           # a street inside a tower lies on its two beams. It is not cast to the walls, so it cannot help them or drag on them
             S=q['split']; o=(math.sin(a),math.cos(a)); b0=q['id'][:-6]           # a joint over the middle beam: the street lies on the edge beam and the tie, the room floor on the tie and the wall. Each is cast to its outer beam and pinned on the tie
             T0=TOWER[g]; rm=math.hypot(x-T0[0],z-T0[1]); ox,oz=(x-T0[0])/rm,(z-T0[1])/rm; ri=rm-D/2
-            for nm,d0,d1,two in (('',.05,S-.05,('lip','tie')),('.room',S+.05,D-1.,('tie','ledge'))):       # precast lengths on bearings: they lie on the beams and slide a little, so the tower can breathe without tearing them
-                w0=L*(ri+d0)/(ri+D)-q['gap']-.12; f=((ri+(d0+d1)/2)/(ri+D)*L)/w0; out.append({'id':q['id']+nm,'group':q['id']+nm,'kind':'bridge','from':[float(T0[0]+ox*(ri+d0)),float(y+H/2),float(T0[1]+oz*(ri+d0))],'to':[float(T0[0]+ox*(ri+d1)),float(y+H/2),float(T0[1]+oz*(ri+d1))],'size':[w0,H],'weight':24.5*f,'live':5.*f}); J+=[dict(a=q['id']+nm,b=b0+e,type='pin' if e in os.environ.get('SP','tie').split(',') or b0+e in (q.get('pin') or ()) else 'rest') for e in two if b0+e in have]
+            mb=next((m for m in sel if m['id']==b0+'mid'),None); M=math.hypot(mb['c'][0]-T0[0],mb['c'][2]-T0[1])-ri if mb else 0       # with a third beam under the room floor that floor is two lengths, with a joint on the middle beam, each on its own two bearings. In one length over three beams it bent over the middle one (142%)
+            for nm,d0,d1,two in (('',.05,S-.05,('lip','tie')),*((('.room',S+.05,M-.05,('tie','mid')),('.back',M+.05,D-1.,('mid','ledge'))) if mb else (('.room',S+.05,D-1.,('tie','ledge')),))):       # precast lengths on bearings: they lie on the beams and slide a little, so the tower can breathe without tearing them
+                w0=L*(ri+d0)/(ri+D)-q['gap']-.12; f=((ri+(d0+d1)/2)/(ri+D)*L)/w0; out.append({'id':q['id']+nm,'group':q['id']+nm,'kind':'bridge','from':[float(T0[0]+ox*(ri+d0)),float(y+H/2),float(T0[1]+oz*(ri+d0))],'to':[float(T0[0]+ox*(ri+d1)),float(y+H/2),float(T0[1]+oz*(ri+d1))],'size':[w0,H],'weight':24.5*f,'live':5.*f}); J+=[dict(a=q['id']+nm,b=b0+e,type='pin' if e in os.environ.get('SP','tie').split(',') or b0+e in (q.get('pin') or ()) or nm=='.back' and e=='mid' else 'rest') for e in two if b0+e in have]
             for p_ in out[::-1]:      # the room floor has a seat 0.35 m wide on the beam at the wall. The last metre of floor lies on that beam in short lengths: it stiffens nothing, and its weight and crowd are put on the beam
                 if p_['id']==b0+'ledge': w0=L*(ri+D-.5)/(ri+D)-q['gap']-.12; l_,h_,d_=p_['size']; p_['weight']=24.5*(1+w0*H*.9/(l_*h_*d_)); p_['live']=5.*w0*.9/(l_*d_); break
         elif g in TOW and q['id'].endswith('.lip') and k=='beam': out.append({'id':q['id'],'group':q['id'],'kind':'bridge','mat':'rc','from':[float(x-tx*L/2),float(y+H/2),float(z-tz*L/2)],'to':[float(x+tx*L/2),float(y+H/2),float(z+tz*L/2)],'size':[D,H]}); J+=[dict(a=q['id'],b=f"{q['id'][:-4]}.bracket2",type='pin')] if os.environ.get('LIP')=='pin' and f"{q['id'][:-4]}.bracket2" in have else []
         else:
             p={}
-            if q.get('strong') and (k=='shell' or q['strong']=='steel' or '.hall.' in q['id'] or q.get('frame')): p['mat']=q['strong']
+            if q.get('strong') and (k=='shell' or q['strong'] in ('steel',core.KIND.get(k,{}).get('mat')) or '.hall.' in q['id'] or q.get('frame')): p['mat']=q['strong']
             if q.get('rho'): p['weight']=q['rho']
+            if q.get('tin'): p['live']=.75      # a tin roof on a light frame that nobody lives on: the 0.75 kPa that roofs are built for, not the 5 kPa crowd of a floor
             if q.get('live'):      # a house whose people can go out: 'live' is everybody in it, kPa over its plan, all floors together. They are in its weight already, so they come off it here and are put back as a crowd by people()
                 if k!='shell': raise SystemExit(f"teststand.py: {q['id']} is a {k} with 'live'. Only a house (kind shell) may have it: its people are taken out of its weight")
                 p['home']=float(q['live']); w0=p.get('weight',core.SHELL[p.get('mat',core.KIND['shell']['mat'])]['rho']); p['weight']=w0-q['live']/H
@@ -209,10 +217,9 @@ def export(sel,name,wind=1.):
         else: continue
         for b in W:
             for p in (b,b+'.low0',b+'.low1',b+'.low2',b+'.jamb1',b+'.jamb-1'):
-                if p in IDS: J.append(dict(a=q['id']+('.room' if w[-1]=='street' else ''),b=p,type='none'))
+                if p in IDS: J+=[dict(a=q['id']+e,b=p,type='none') for e in (('.room','.back') if w[-1]=='street' and q['id'][:-6]+'mid' in have else ('.room',) if w[-1]=='street' else ('',))]
     for q in sel:                                                               
-        if q['g'] in TOW and q['id'].endswith('.street') and q['kind']=='slab': J.append(dict(a=q['id'],b=q['id']+'.room',type='none'))      # each length lies on its own two bearings; the pair is not held end to end as well
-        if q['g']=='drum' and q['id'].endswith(('.homes','.homes2')): J+=[dict(a=q['id'],b=q['id'].rsplit('.',1)[0]+'.street'+e,type='none') for e in ('','.room') if q['id'].rsplit('.',1)[0]+'.street' in have]
+        if q['g'] in TOW and q['id'].endswith('.street') and q['kind']=='slab': J.append(dict(a=q['id'],b=q['id']+'.room',type='none')); J+=[dict(a=q['id']+'.room',b=q['id']+'.back',type='none')] if q['id'][:-6]+'mid' in have else []      # each length lies on its own two bearings; the pair is not held end to end as well
         if q['g'] in TOW and q['id'].endswith('.lip'):      # so does each edge beam
             t_,j_,i_=q['id'].split('.')[:3]; J+=[dict(a=q['id'],b=b,type='none') for b in have if b.startswith(f'{t_}.') and b.endswith('.lip') and b!=q['id']]
     for q in sel: J+=[] if q['g'] in TOW and q['kind']=='slab' and q['id'].endswith('.street') else [dict(dict(a=q['id'],b=b,type=t_),**({'opt':1} if k_=='lean' else {})) for k_,t_ in (('clear','none'),('fix','fixed'),('pin','pin'),('lean','rest')) for b in q.get(k_) or () if b in have or b[-1]=='*']      # a name that ends in * means every piece of that name that is touched
@@ -414,6 +421,14 @@ def finer(d):
     if fine.whole: print(f'   KEPT WHOLE under a pin, needs its sum by hand: {len(fine.whole)} {fine.whole[:12]}')
     if less: raise SystemExit(f'teststand.py: {len(less)} pieces got bigger blocks in the fine run: {less[:8]}. No result')
     return d
+def gave(r):
+    """joints that broke although both sides still stand, pair by pair, with the load at which they broke. The list of the hardest joints can't show them when nothing falls: it is read after the last round, when they are off and their load has moved. The same count as strikes.torn() in collapse-fast. all: nothing is left of that connection"""
+    if not hasattr(r,'seen_broke'): return []
+    c=r.c; I=[p['id'] for p in c.pieces]; up=r.alive|c.held; b=r.broke&up[c.jb]&(c.earth|up[c.ja]); name=lambda j:('rock' if c.earth[j] else I[c.pc[c.ja[j]]],I[c.pc[c.jb[j]]]); n={}
+    for j in np.flatnonzero(b): n.setdefault(name(j),[]).append(j)
+    of=collections.Counter(k for k in map(name,range(c.nj)) if k in n) if n else {}; out=[]
+    for k,js in n.items(): h=max(js,key=lambda j:r.seen_broke[j]); out.append(dict(a=k[0],b=k[1],gave=len(js),of=of[k],all=len(js)==of[k],load=round(100*float(r.seen_broke[h])),round=int(min(r.seen_when[j] for j in js)),why=core.WHY.get(int(r.seen_how[h]),'?')))
+    return sorted(out,key=lambda q:(-q['all'],-q['load']))
 def run(names,blast=None,v=0,sel=None,name=None,tester=None):
     """tester: None for the repaired one, which decides, or the stand module of collapse-fast for a quick look"""
     sel=[json.loads(json.dumps(q)) for q in (sel or pick(names))]; d,notes=export(sel,name or names); have={q['id'] for q in sel}; miss=sorted({o for q in sel for o in q['on'] if o!='rock' and o not in have})
@@ -441,6 +456,8 @@ def run(names,blast=None,v=0,sel=None,name=None,tester=None):
     if not tester:
         w=slender(c,r,rep); print(f'   slender, growth figure over 0.5: {len(w)} pieces'+(', '+str(sum(g>.6 for _,g,*_ in w))+' over 0.6 (too slender for a real building: a brace, a tie or a thicker leg)' if w else ''),[f'{i} {g:.2f}, at {l:.0f}%, at most {m:.0f}% with all its leaning' for i,g,l,m in w[:None if v else 12]],flush=True)
     sl=slivers(c0); worst={q['id'] for q in sorted(rep,key=lambda q:-q['load'])[:12]}; print(f'   slivers, joints under a quarter as wide as their blocks: {len(sl)}',[f'{a} | {b} {w} m' for a,b,w,_ in sl[:4]],('AMONG THE HARDEST PIECES: '+', '.join(sorted({f'{a} | {b} {w} m' for a,b,w,_ in sl if a in worst or b in worst})[:6])) if any(a in worst or b in worst for a,b,_,_ in sl) else '')
+    gv=[] if tester else gave(r); m_=12 if v<2 else 60
+    if not tester: print(f'   GAVE ALTHOUGH BOTH SIDES STAND: {sum(q["gave"] for q in gv)} joints in {len(gv)} places, {sum(q["all"] for q in gv)} of them whole connections. They are NOT in the list of the hardest joints',[f'{q["a"]} | {q["b"]}: {q["gave"]} of {q["of"]}{" ALL" if q["all"] else ""}, {q["load"]}% in round {q["round"]}, {q["why"]}' for q in gv[:m_]],f'AND {len(gv)-m_} MORE PLACES, the hardest at {max(q["load"] for q in gv[m_:])}%' if len(gv)>m_ else '',flush=True)
     if not s['fell'] and not small: print('   BIG BLOCKS ONLY, NOT PROVED: big blocks hide what bends inside them. Look with small ones (fine=1) at what fails first')
     if s['fell'] and small: print('   SMALL BLOCKS ARE TOO STRICT to be a verdict: the outermost joint breaks first, where in truth the bars yield and the whole width carries. Look at what fails first and sum it by hand over its whole section')
     down=[q for q in rep if q['fell']>0]; print('   fallen by group:',collections.Counter(q['id'].rsplit('.',1)[-1].rstrip('0123456789') if len(names.split(','))==1 else SP(q['id'])[0] for q in down).most_common(8))
@@ -448,7 +465,7 @@ def run(names,blast=None,v=0,sel=None,name=None,tester=None):
         for q in sorted(down,key=lambda q:(q['round'],-q['load']))[:14*v]: print('     r',q['round'],q['id'],round(q['load']),q['limit'],'|',q['reason'])
         print('   near misses:',len(near),(list(near.items()) if isinstance(near,dict) else list(near))[:5])
     hot=sorted([q for q in rep if q['load']>=60],key=lambda q:-q['load']); print('   over the working limit (60%):',len(hot),'over 100%:',sum(q['load']>=100 for q in hot),[(q['id'],round(q['load']),q['limit']) for q in hot[:5 if v<2 else 40]],flush=True)
-    return dict(name=name or names,**{k:s[k] for k in('fell','of','blown','share','rounds')},pieces=len(d['pieces']),blocks=nb,fallen=[q['id'] for q in down],hot=[(q['id'],round(q['load']),q['limit']) for q in hot[:30]],nhot=len(hot),errors=len(err),untested=d.get('over',[]),onair=lone,lean=lean,empty=empty,feet=None if tester else feet(r),tester=None if tester else tester_is())
+    return dict(name=name or names,**{k:s[k] for k in('fell','of','blown','share','rounds')},pieces=len(d['pieces']),blocks=nb,fallen=[q['id'] for q in down],hot=[(q['id'],round(q['load']),q['limit']) for q in hot[:30]],gave=gv,nhot=len(hot),errors=len(err),untested=d.get('over',[]),onair=lone,lean=lean,empty=empty,feet=None if tester else feet(r),tester=None if tester else tester_is())
 if __name__=='__main__':
     b=None
     if '--blast' in sys.argv: v=[float(x) for x in sys.argv[sys.argv.index('--blast')+1].split(',')]; b=(v[:3],v[3])
