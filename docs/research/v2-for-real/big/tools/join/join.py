@@ -53,6 +53,11 @@ def sources():
             if os.path.exists(f'{R}/under/{m}.py') and not os.path.exists(f'{R}/city/{m}.py') and f'under/{m}.py' not in s: s[f'under/{m}.py']=f'{R}/under/{m}.py'; more.append(m)
     for f in sorted(os.listdir(R+'/upper')):
         if f.endswith('.py') and (f.startswith('upper_') and len(f)==10 or f in ('join.py','sync.py','mytest.py','careful.py','mycams.py','morecams.py')): s['upper/'+f]=f'{R}/upper/{f}'
+    more=[k[6:-3] for k in s if k.startswith('upper/') and k[6:12]=='upper_']      # and what the upper city's own files import in their turn, such as boltsum.py
+    while more:
+        f=more.pop()
+        for m in imports(f'{R}/upper/{f}.py'):
+            if os.path.exists(f'{R}/upper/{m}.py') and not os.path.exists(f'{R}/city/{m}.py') and f'upper/{m}.py' not in s: s[f'upper/{m}.py']=f'{R}/upper/{m}.py'; more.append(m)
     return {k:v for k,v in s.items() if os.path.exists(v)}
 def freeze():
     """copy, then look again: a file saved while it was being copied is copied once more"""
@@ -144,6 +149,8 @@ if __name__=='__main__':
         elif 'import wells' in open(D+'/under/under.py').read(): print("NOT IN IT: under/wells.py is not in this commit, so the stairs inside the under city's houses are missing")
     run([py,'join.py'],D+'/upper'); shutil.copy2(D+'/upper/upper.py',A)
     for f in ('mytest','careful'): shutil.copy2(f'{D}/upper/{f}.py',A)
+    for f in sorted(os.listdir(D+'/upper')):      # the helpers its files import; its patches and tests are not among them
+        if f.endswith('.py') and not f.startswith('upper') and f not in ('join.py','sync.py','mytest.py','careful.py','mycams.py','morecams.py') and not os.path.exists(f'{A}/{f}'): shutil.copy2(f'{D}/upper/{f}',A); print('taken along from upper/:',f)
     # 3. what the halves add to the shared scripts. The export list first: without it the tests would measure the wrong thing and say nothing
     put(A+'/scene.py',[("pickle.dump(WALK,open('walk.pkl','wb'))","json.dump(WALK,open('walk.json','w'),default=float); json.dump(PLACED,open('placed.json','w'),default=float); json.dump({q['id']:dict(mat=q['mat'],col=q['col'],em=q['em'],p=q['p'],seed=q.get('seed',(i*7919)%9973),**(dict(open=[q['size'][2]-q['draw'][0][1][2],q['draw'][1][2]]) if len(q.get('draw') or ())==2 else {})) for i,q in enumerate(P)},open('look.json','w'),default=float); json.dump(sorted({k for q in P for k in q}),open('keys.json','w'))")])
     shutil.copy2(D+'/under/patch_ts.py',A); words=shared_words(A); run([py,'patch_ts.py'],A); os.remove(A+'/patch_ts.py')

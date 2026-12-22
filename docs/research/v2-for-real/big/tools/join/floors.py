@@ -24,6 +24,7 @@ PLACES=[('the start square','1 15',r'^zero\.',-3,5),('Night Market, upper hall',
 # halls that stand on bare ground: he has to stand under the hall's roof, on ground joined to the start. Place: names of the roofs, lowest and highest y of that ground
 HALLS={'Hum Street, switch hall':(r'^d\.switch\.roof\d',-188,-183),'the gate and the hearth':(r'^d\.hearth\.roof\d|^d\.gate\.head$',-188,-183)}
 EDGE={'west':[(-248,0,z) for z in range(-245,250,5)],'east':[(248,0,z) for z in range(-245,250,5)],'north':[(x,0,-248) for x in range(-245,250,5)],'south':[(x,0,248) for x in range(-245,250,5)]}
+SPOTS={'the storm doors':(r'^storm\.leaf',(16.5,0.,83.4))}      # a place that is no floor but doors on somebody else's street: what has to be drawn, and where he stands
 def under(roofs,at,lo,hi):
     """half-metre cells under these roofs: how many of all he can stand on, and the one nearest the middle of those"""
     got=set(); every=set()
@@ -59,6 +60,9 @@ def places(F,P=(),at=None,every=None):
         if at and n in HALLS:
             e,a,b=HALLS[n]; roofs=[q for q in P if re.search(e,q['id'])]; g,t,p=under(roofs,at,a,b); out[-1].update(roofs=len(roofs),ground=[g,t],point=p,how='not in the model' if not roofs else 'reached' if 2*g>=t else 'cut off')
         r_=out[-1]
+        if at and n in SPOTS:
+            e,p=SPOTS[n]; got=foot(p,at) or foot(p,every); r_.update(stand=got,how='not in the model' if not any(re.search(e,q['id']) for q in P) else 'reached' if foot(p,at) else 'cut off' if got else 'no floor to stand on')
+            continue
         if at and r_.get('point'): r_['stand']=r_['point']
         elif at and l:      # the floor nearest the middle of the place, of those he reaches if he reaches any: both walkers go to this one
             l=[q for q in l if q['how']=='reached'] or l; c=np.mean([q['at'] for q in l],axis=0); l=sorted(l,key=lambda q:math.dist(q['at'],c)); r_['stand']=next((s for s in (foot(q['at'],at if ok else every) for q in l[:40]) if s),None)
