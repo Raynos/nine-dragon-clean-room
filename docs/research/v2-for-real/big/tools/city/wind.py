@@ -5,6 +5,7 @@ Here rays go through the pieces along x and along z, every half metre across and
 - q is 3.7 kPa at 500 m above the lowest street's bed and a little less lower down, as in the testers.
 - The first thing a ray meets takes .65 q and the last .65 q: 1.3 q on the outline, as in the testers. With rock right behind it a thing takes .8 q on the face that shows, and nothing on the other.
 - Shelter is only counted over gaps up to 3 m, and inside the ring of a hollow tower. A neighbour further off shelters nothing.
+- Something thin, less than 1 m through, that hangs clear in front of a wall takes 1.3 q by itself: a rail, a screen, a sign. The wall behind gives it no relief, and what it takes is not counted in the building's total.
 - An open frame, row behind row, never takes more than a solid box of its size would, 12 m of height at a time. The outer rows keep their full pressure and the rows inside share what is left.
 - A lattice bridge counts as solid. The testers take 35%. By hand its bars, deck and rail fill 3.1 m of 4.2, and the far side adds a fifth to that.
 apply(d,c) writes the shares into the pieces as "gust":[x,z]. The fast tester reads them. The old one does not, so put(c) puts them on its blocks."""
@@ -59,6 +60,8 @@ def push(ps):
         outer,inner=g0*fr+g1*la,g0*~fr+g1*~la; bk=R*10000+np.floor(y/BAND).astype(int)+500; ub,bi=np.unique(bk,return_inverse=True); so,si=np.bincount(bi,outer),np.bincount(bi,inner); keep=np.ones(len(ub))
         for b in np.flatnonzero(si>1.):
             m=bi==b; hs=np.arange(c[m,0].min(),c[m,0].max()+1); vs=np.arange(c[m,1].min(),c[m,1].max()+1); H_,V_=[(v.ravel()+.5)*d for v,d in zip(np.meshgrid(hs,vs),(DH,DV))]; n0,n1=np.full(len(H_),c[m,2].min()),np.full(len(H_),c[m,3].max()); u0,u1=hill(H_,n0,V_,ax,-1),hill(H_,n1,V_,ax,1); cap=float((q(V_)*DH*DV*np.where(u0&u1,0.,np.where(u0|u1,.8,1.3))).sum()); keep[b]=min(1.,max(0.,cap-so[b])/si[b])
+        n=len(c); same=np.r_[run[1:]==run[:-1],False]; ahead=np.r_[c[1:,2],0.]-c[:,3]; behind=c[:,2]-np.r_[0.,far[:-1]]; first=np.r_[True,run[1:]!=run[:-1]]; slim=c[:,3]-c[:,2]<1.; Q=q(y)*DH*DV*f
+        thin=slim&first&same&(ahead>.3)&(k0[run]>0); thin2=slim&~first&~same&(behind>.3)&(k1[run]>0); extra=np.where(thin,Q*(1.3-k0[run]),0.)+np.where(thin2,Q*(1.3-k1[run]),0.); np.add.at(F[:,ax],c[:,5].astype(int),extra)
         G=outer+inner*keep[bi]; np.add.at(F[:,ax],c[:,5].astype(int),G); whole[ax]=float(G.sum())
     return F,whole
 def put(c):

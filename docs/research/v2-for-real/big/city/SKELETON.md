@@ -326,6 +326,8 @@ a bridge or a leg, then met only that share of the storm.
 - Shelter counts only over gaps up to 3 m and inside a hollow tower's ring. The
   building next door shelters nothing.
 - An open frame never takes more than a solid box of its size.
+- A thin thing that hangs clear of a wall, such as a rail or a sign, takes its own
+  full 1.3 q, whatever stands behind it.
 - Lattice bridges count as solid. The testers take 35%, but the bars, deck and rail
   that are drawn fill 3.1 of 4.2 m, and the far side adds a fifth to that.
 
@@ -341,8 +343,17 @@ Checked by hand, push in MN:
 |                                    |           | galleries   |
 | Start hall, as a solid box         | under 58  | 40          |
 
-**Not covered:** wind that swings a tower sideways, gusts that catch one end of a
-bridge, wind inside rooms, and wind squeezed through the gorge.
+- Depth is not counted as shelter. A street at -190 still gets 73% of the wind on the
+  roofs. A deep canyon can hide a street or drive the wind through it, and nobody has
+  worked out which, so nothing is taken off.
+
+**Not covered:**
+
+- **Nothing lifts.** The testers have no wind upwards. In this storm a light roof is
+  sucked up at 3 to 5 kPa and a tin roof weighs 0.1. Every tin roof, awning and
+  timber canopy must be tied down. A concrete slab 0.4 m thick weighs 9.8 and stays.
+- Wind that swings a tower sideways, gusts that catch one end of a bridge, wind
+  inside rooms, and wind squeezed through the gorge.
 
 `GUST=group` brings the old rule back, and `raw=1` the testers' own. The fast tester
 got one new input for this, `gust`. Without it all 66 of its own cases give the same

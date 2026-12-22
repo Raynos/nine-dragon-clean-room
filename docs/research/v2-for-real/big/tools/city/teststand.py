@@ -1,11 +1,30 @@
 """Send the city, or part of it, to the collapse tester.   python teststand.py part[,part] [-v] [--blast x,y,z,r]"""
 import json, sys, os, math, time, collections
 sys.dont_write_bytecode=True
-HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE+'/proof/tester2'); sys.path.insert(0,HERE)
+HERE=os.path.dirname(os.path.abspath(__file__))
+TESTER=next((p for p in (os.environ.get('COLLAPSE',''),HERE+'/../collapse',HERE+'/../../collapse') if p and os.path.exists(p+'/fooled.py')),None)      # the repaired tester of 22 December. The frozen copy in proof/tester2 was fooled 35 times in 47 and is never used
+if not TESTER: sys.exit('teststand.py: no repaired tester. It looks for ../collapse, ../../collapse or the folder named in COLLAPSE')
+sys.path.insert(0,TESTER); sys.path.insert(0,HERE)
 import numpy as np
 from ground import ground,B,FLOOR
 from districts import TOWER
-import wind
+import wind, core
+class City(core.City):
+    """The tester, with one more word for ground: "hill". The posts of rock that export() draws under a foot or behind a wall stand for the hill, so they must not be judged as the thin needles they are.
+    The tester's own word for that, "firm", also bolts to the rock whatever touches its side, even where the joint asked for is "none": a house in the air beside a firm post stays up (hillcheck.py). "hill" cannot move either, but at its sides and in its joints it is ordinary rock."""
+    def _names(self): super()._names(); self.phill=np.array([bool(p.get('hill')) and p['kind']=='ground' for p in self.pieces],bool); self.pfirm=self.pfirm|self.phill
+    def _joints(self): self.pfirm=self.pfirm&~self.phill; super()._joints()
+CAVE=(-70.,-36.,-175.,-45.,-203.)                        # the buried hall under the gorge: x, z, and its roof
+def hills(out):
+    """marks the posts that really stand in the hill. Returns those that do not, which stay ordinary rock and have to carry themselves, and those that go down through the buried hall"""
+    bad,over=[],[]
+    for p in out:
+        if p['kind']!='ground': continue
+        x,y,z=p['mid']; L,H,D=p['size']; a=math.radians(p.get('yaw',0)); c,s=math.cos(a),math.sin(a); top=y+H/2; pts=[(x+u*L*.45*c+v*D*.45*s,z-u*L*.45*s+v*D*.45*c) for u in (-1,0,1) for v in (-1,0,1)]
+        if sum(float(ground(*q))>=top-3. for q in pts)>=5: p['hill']=True
+        else: bad.append(p['id'])
+        if top>CAVE[4] and any(CAVE[0]<q[0]<CAVE[1] and CAVE[2]<q[1]<CAVE[3] for q in pts): over.append(p['id'])
+    return bad,over
 FX=json.load(open(os.environ.get('PIECES',HERE)+'/fixed.json')) if os.path.exists(os.environ.get('PIECES',HERE)+'/fixed.json') else dict(land={})
 PC=json.load(open(os.environ.get('PIECES',HERE)+'/pieces.json')); TOW=('lantern','gauge','well','drum')
 def corners(q,f=.96):
@@ -117,13 +136,15 @@ def export(sel,name,wind=1.):
         fins=[p for p in out if p['id'].startswith(f'land.{nm}.') and p['kind']=='wall']
         if not fins: continue
         cx,cz=B[l['k']].at(l['s'],l['d'][1]+4.); hi=max(f['mid'][1]+f['size'][1]/2 for f in fins)-.6; out.append(dict(id=f'cliff.{nm}',kind='ground',mat='rock',mid=[cx,(hi-262)/2,cz],size=[7,hi+262,8],yaw=B[l['k']].yaw(l['s']))); top_=max(fins,key=lambda f:f['mid'][1]); J+=[dict(a=f['id'],b=f'cliff.{nm}',type='anchor' if f is top_ else 'pin') for f in fins if f['mid'][1]-f['size'][1]/2<hi]      # the top length of the pier is held back by strand anchors in the rock (sum in SKELETON.md); the rest by plain bolts
+    bad,over=hills(out)
+    if bad: print(f'   {len(bad)} posts of rock do not stand in the hill and must carry themselves: {bad[:6]}')
+    if over: print(f'   {len(over)} posts of rock go down through the buried hall, whose roof is not tested here: {over[:6]}')
     return dict(name=name,units='m, kN',base=-262,wind=wind,edge=250,pieces=out,joints=J),notes
 def pick(names):
     T={k:lambda k=k:[q for q in PC if q['g']==k] for k in TOW}
     if names=='all': return PC
     N=names.split(','); f=lambda g:any(g==n or g.startswith(n+'.') or (n.endswith('*') and g.startswith(n[:-1])) for n in N); return [q for q in PC if f(q['g'])]
 def double(d,f):
-    import core
     if f!=1:
         for p in d['pieces']:
             if p['kind']!='ground': K=core.KIND[p['kind']]; p['weight']=p.get('weight',(core.SHELL if p['kind']=='shell' else core.MAT)[p.get('mat',K['mat'])]['rho'])*f; p['live']=p.get('live',K['live'])*f
@@ -136,8 +157,7 @@ def set_wind(d,c0):
     want,lost=wind.apply(d,c0); d['wind']=k; return 1.,[w*1000 for w in want],got,lost
 def fair_wind(d):
     """The tester blows on every face nothing touches, also inside rooms and behind walls. This returns the factor that makes the whole push equal to full pressure on the outline seen from that side: 3.7 kPa at 500 m, a little less lower down, times the tester's own 1.3 or so for shape."""
-    import core
-    c=core.City(d,log=lambda *a:None); got=[float(np.abs(c.wx).sum()),float(np.abs(c.wz).sum())]; want=[0.,0.]; bands={}
+    c=City(d,log=lambda *a:None); got=[float(np.abs(c.wx).sum()),float(np.abs(c.wz).sum())]; want=[0.,0.]; bands={}
     for p in d['pieces']:
         if p['kind']=='ground': continue
         if 'mid' in p: a=math.radians(p.get('yaw',0)); L,H,D=p['size']; x,y,z=p['mid']; ex,ez=abs(L*math.cos(a))/2+abs(D*math.sin(a))/2,abs(L*math.sin(a))/2+abs(D*math.cos(a))/2; parts=[(x-ex,x+ex,y-H/2,y+H/2,z-ez,z+ez)]
@@ -183,16 +203,15 @@ def fine(d):
         if 'cell' in p or p['kind'] in('foundation','column','wall'): p['cell']=[6,6,6] if p['kind']!='foundation' else [4,4,4]
     return d
 def run(names,blast=None,v=0,sel=None,name=None,tester=None):
-    """tester: None for the old one, or the stand module of collapse-fast"""
-    import core
+    """tester: None for the repaired one, which decides, or the stand module of collapse-fast for a quick look"""
     sel=[json.loads(json.dumps(q)) for q in (sel or pick(names))]; d,notes=export(sel,name or names); have={q['id'] for q in sel}; miss=sorted({o for q in sel for o in q['on'] if o!='rock' and o not in have})
     if os.environ.get('FINE')=='1': d=fine(d)
-    c0=core.City(json.loads(json.dumps(d)),log=lambda *a:None); gaps=touching(d,c0); fw,want,got,lost=set_wind(d,c0); d=double(d,float(os.environ.get('LOAD','1'))); t=time.time()
-    if tester: r=tester.run(d,blast,threads=int(os.environ.get('THREADS','4'))); s=r.summary(); err=r.err; nb,nj=s['blocks'],s['joints']; near=r.near_miss
-    else: c=wind.put(core.City(d,log=lambda *a:None)); r=core.Run(c,blast=blast,log=lambda *a:None).go(); s=r.summary(); err=c.err; nb,nj=c.nb,c.nj; near=core.near_miss(c,r)
+    c0=City(json.loads(json.dumps(d)),log=lambda *a:None); gaps=touching(d,c0); fw,want,got,lost=set_wind(d,c0); d=double(d,float(os.environ.get('LOAD','1'))); t=time.time()
+    if tester: r=tester.run(d,blast,threads=int(os.environ.get('THREADS','4'))); s=r.summary(); err=r.err; nb,nj=s['blocks'],s['joints']; near=r.near_miss; push=rockpush=None
+    else: c=wind.put(City(d,log=lambda *a:None)); push=[float(np.abs(w[~c.isground]).sum())/1000 for w in (c.wx,c.wz)]; rockpush=[float(np.abs(w[c.isground]).sum())/1000 for w in (c.wx,c.wz)]; r=core.Run(c,blast=blast,log=lambda *a:None).go(); s=r.summary(); err=c.err; nb,nj=c.nb,c.nj; near=core.near_miss(c,r)
     err=[*err,*(e for e in c0.err if 'touches none' in e)]; rep=r.report(); print(f'== {name or names}: {len(d["pieces"])} pieces, {nb} blocks, {nj} joints; feet not fully on ground: {len(notes)} {notes[:4]}; input errors {len(err)} {err[:3]}; {gaps[0]} asked-for gaps were gaps already, {gaps[1]} leanings on the rock of another foot taken away',flush=True)
     if miss: print(f'   WRONG CHOICE OF PARTS? leaned on but not in the test: {len(miss)} {miss[:6]}')
-    print(f'   wind {max(want)/1000:.0f} MN on the outline (the tester alone would push {max(got)/1000:.0f}), {"one share for all" if os.environ.get("GUST")=="group" else "each surface its own"}, factor {d["wind"]:.2f}, not placed {max(lost):.1f}, load x{os.environ.get("LOAD","1")}'); print(f"   fell {s['fell']} of {s['of']} blocks ({s['share']*100:.1f}% by volume), blown {s['blown']}, rounds {s['rounds']}, {'fast' if tester else 'old'} tester, {time.time()-t:.0f} s",flush=True)
+    print(f'   wind {want[0]/1000:.1f} and {want[1]/1000:.1f} MN on the outline (the tester alone would push {max(got)/1000:.0f}), {"one share for all" if os.environ.get("GUST")=="group" else "each surface its own"}, factor {d["wind"]:.2f}, not placed {max(lost):.1f}, really pushed {'not told' if push is None else ' and '.join(f'{v:.1f}' for v in push)} MN (and {'' if rockpush is None else ' and '.join(f'{v:.1f}' for v in rockpush)} on the hill itself, which cannot move), load x{os.environ.get("LOAD","1")}'); print(f"   fell {s['fell']} of {s['of']} blocks ({s['share']*100:.1f}% by volume), blown {s['blown']}, rounds {s['rounds']}, {'fast' if tester else 'old'} tester, {time.time()-t:.0f} s",flush=True)
     down=[q for q in rep if q['fell']>0]; print('   fallen by group:',collections.Counter(q['id'].rsplit('.',1)[-1].rstrip('0123456789') if len(names.split(','))==1 else SP(q['id'])[0] for q in down).most_common(8))
     if v:
         for q in sorted(down,key=lambda q:(q['round'],-q['load']))[:14*v]: print('     r',q['round'],q['id'],round(q['load']),q['limit'],'|',q['reason'])
