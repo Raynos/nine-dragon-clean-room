@@ -29,6 +29,7 @@ export interface OneOpts {
   /** a place high up with a far view: hills, a river and the lamps of a low city behind it all, under a grey dawn. The hour goes with it, 5.7 say */ view?: 'dawn';
   /** where the sun stands, in degrees of the compass (0 north, which is -z; 90 east, which is +x), if not where the hour has it */ bearing?: number;
   /** a street or a roof under the open sky by day: its air is the hour's own, so many times as thick, and not the smoke under the market's roofs */ open?: number;
+  /** how strong the light on the faces is while a film or a talk is filmed, if not the market's .35: a dark street needs more, or the wall behind somebody is lighter than he is */ faces?: number;
   phone?: boolean; without?: ReadonlySet<string>;
 }
 /** the clock from the last sun on the rim to night */
@@ -52,7 +53,7 @@ export class OneLight {
     this.now = Object.assign(weather(), air.weather()); const read = air.mirror?.read, steel = o.place === 'car' ? .22 : .03; this.mirror = read ? (rough, slope) => read(rough, slope, .07, steel) : undefined; const { haze } = air;
     if (o.gorge) for (let i = 0; i < 2; i++) { const l = new THREE.PointLight(0xffffff, 0, 34, 1.6); l.castShadow = false; scene.add(l); this.sweep.push(l); }
     if (o.bulb) { const m = new THREE.MeshBasicNodeMaterial(); m.color.setRGB(9, 6, 3); this.globe = new THREE.Mesh(new THREE.SphereGeometry(.055, 12, 8), m); this.globe.position.set(...o.bulb); this.globe.visible = false; scene.add(this.globe); }
-    this.dark = darkPicture(renderer, scene, camera, { phone: o.phone, haze: haze?.apply }); air.dress(this.dark, true); air.adapts = false; /* (close by, the thin line became a drawn outline) */ this.edge.close.value = .15; this.reset();
+    this.dark = darkPicture(renderer, scene, camera, { phone: o.phone, haze: haze?.apply }); air.dress(this.dark, true); air.adapts = false; /* (close by, the thin line became a drawn outline) */ this.edge.close.value = .15; if (o.faces !== undefined) this.edge.softHue.value.set(1, .74, .5); this.reset();
     this.soles = new Soles(new Boxes(upright(o.solids))); const lit = this.edge.on.bind(this.edge); this.edge.on = (body, more) => { lit(body, more); this.soles.on(body); }; this.dark.clear(this.soles.shade.material); scene.add(this.soles.mesh);
   }
   /** The thin cold edge of a body against the dark: `light.edge.on(group)` for everybody who stands in the place, him too. How bright it is follows the evening, and the market's lamps. */
@@ -62,7 +63,7 @@ export class OneLight {
   /** Is a film shot on? Then those before the lens get a weak warm light from its side, as on a film set: against the last sun a face is black without it. On bodies that have `edge` only; the place stays as it is. */
   film = false;
   private readonly ahead = new THREE.Vector3();
-  private faces(): void { const { edge, camera, ahead, o } = this, to = edge.to.value; camera.getWorldDirection(ahead); to.set(-ahead.x, -ahead.y + .45, -ahead.z).normalize(); this.behind(); edge.lowWay.value.set(-ahead.x, -ahead.y - .4, -ahead.z).normalize(); edge.low.value = this.film ? 0 : 1; edge.soft.value = this.film ? (o.place === 'car' ? 1.1 : .35 * this.lit) : (o.place === 'car' ? .22 : .1 * this.lit); }
+  private faces(): void { const { edge, camera, ahead, o } = this, to = edge.to.value; camera.getWorldDirection(ahead); to.set(-ahead.x, -ahead.y + .45, -ahead.z).normalize(); this.behind(); edge.lowWay.value.set(-ahead.x, -ahead.y - .4, -ahead.z).normalize(); edge.low.value = this.film ? 0 : 1; edge.soft.value = this.film ? (o.place === 'car' ? 1.1 : (o.faces ?? .35) * this.lit) : (o.place === 'car' ? .22 : .1 * this.lit); }
   /** On the car: the light from behind whoever stands before the lens. It comes from what is really there: the last sun when one looks its way, a sign's neon before the city, and the later the more of that. */
   private readonly from = new THREE.Vector3(); private readonly side = new THREE.Vector3(); /** from which side it comes, -1 left to 1 right */ private lean = 1;
   private readonly hot = new THREE.Vector3(); private behind(): void {

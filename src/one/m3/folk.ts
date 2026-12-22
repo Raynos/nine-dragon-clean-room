@@ -21,6 +21,7 @@ import { YUN } from './yun-look';
 import { groundAt } from './stair';
 import { downTo } from './gate';
 import { sign } from './signs';
+import { beforeTalk } from '../../game/talk-view';
 
 const DARK: RGB = [0.014, 0.012, 0.012], GREY: RGB = [0.2, 0.2, 0.21], LEGS: RGB = [0.04, 0.045, 0.06], BOOT: RGB = [0.04, 0.03, 0.025];
 const plain = (coat: RGB, hem: number, legs: RGB, hair: Outfit['hair'], more: Partial<Outfit> = {}): Outfit => ({ coat: { col: coat, trim: coat.map((v) => v * 0.6) as RGB, hem, flare: 0.08, sleeve: 1.8, sash: null, belt: null }, trousers: legs, boots: { col: BOOT, top: 1.2, sole: 0.016 }, bracers: null, scarf: null, hat: null, sword: false, hook: false, hair, held: null, ...more });
@@ -61,7 +62,9 @@ export class Folk implements Extra {
   static of(game: Game): Folk { let f = folks.get(game); if (!f) folks.set(game, (f = new Folk(game))); return f; }
   get(who: Who, parts?: Parts): Standing {
     let s = this.all.get(who); if (s) return s;
-    s = new Standing(this.game.scene, ROLES[who], { x: 0, z: 0, facing: 0 }, { parts }); s.looks = () => this.game.hero.pos; s.speaks = () => this.talk !== null && says(this.talk, this.game.line) === who; this.all.set(who, s); if (who === 'kang') this.holds('kang', 'bar'); const head = HEADS[who]; if (head) void headed(s.body, head); return s;
+    s = new Standing(this.game.scene, ROLES[who], { x: 0, z: 0, facing: 0 }, { parts }); s.looks = () => this.game.hero.pos; s.speaks = () => this.talk !== null && says(this.talk, this.game.line) === who; this.all.set(who, s); if (who === 'kang') this.holds('kang', 'bar'); 
+    // the edge against the dark, and in a talk the weak warm light from the lens's side: without it the wall behind them is lighter than their faces. Again for the head, which comes later
+    const { group } = s.body, head = HEADS[who], lit = () => { this.game.light.edge?.on(group); }; lit(); if (head) void headed(s.body, head).then(lit); return s;
   }
   /** They are made now, one after the other, for a later beat: head and face by the worker, their shaders between the pictures. Made in the picture they first stand in, they are a jolt of half a second */
   async readies(...who: Who[]): Promise<void> {
@@ -150,7 +153,7 @@ export function street(game: Game): Promise<Street> {
     // whoever stands before the lens, or with his umbrella between it and him, isn't drawn: a picture without him in it is worth nothing
     const out = new Set<One>(), seen = (): One[] => {
       const e = game.camera.position, h = game.hero.pos, d = { x: h.x - e.x, y: h.y + 1.1 - e.y, z: h.z - e.z }, l = d.x * d.x + d.y * d.y + d.z * d.z || 1;
-      return all.filter((p) => { const top = p.pose === 'umbrella', r = { x: p.pos.x - e.x, y: p.pos.y + 1 - e.y, z: p.pos.z - e.z }, k = Math.min(0.9, Math.max(0, (r.x * d.x + r.z * d.z) / (d.x * d.x + d.z * d.z || 1))), y = r.y - d.y * k, far = Math.hypot(r.x - d.x * k, r.z - d.z * k), is = out.has(p); const hit = l < 400 && far < (top ? 0.95 : 0.5) + (is ? 0.25 : 0) && y > -1.7 && y < 1.4; if (hit) out.add(p); else out.delete(p); return !hit; });
+      return all.filter((p) => { const top = p.pose === 'umbrella', r = { x: p.pos.x - e.x, y: p.pos.y + 1 - e.y, z: p.pos.z - e.z }, k = Math.min(0.9, Math.max(0, (r.x * d.x + r.z * d.z) / (d.x * d.x + d.z * d.z || 1))), y = r.y - d.y * k, far = Math.hypot(r.x - d.x * k, r.z - d.z * k), is = out.has(p); const hit = beforeTalk(p.pos, top) || (l < 400 && far < (top ? 0.95 : 0.5) + (is ? 0.25 : 0) && y > -1.7 && y < 1.4); if (hit) out.add(p); else out.delete(p); return !hit; });
     };
     const it: Street = {
       gone(yes) { away = yes; view.group.visible = !yes; },

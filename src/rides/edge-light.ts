@@ -23,7 +23,9 @@ export class EdgeLight {
   /** the light from the front for whoever has it (`More.front`): how much of it now, its colour, and the way to it */
   readonly low = uniform(0); readonly lowHue = uniform(new THREE.Vector3(1, 0.62, 0.5)); readonly lowWay = uniform(new THREE.Vector3(0, 0, 1));
   private readonly done = new WeakMap<THREE.Material, { value: THREE.Vector2 }>();
-  constructor(readonly hue = 0x9dbcff, readonly warm = 0xffb062) {}
+  /** the soft light's colour (linear). A strong one has to be paler than a weak one, or it turns skin yellow */
+  readonly softHue = uniform(new THREE.Vector3());
+  constructor(readonly hue = 0x9dbcff, readonly warm = 0xffb062) { const c = new THREE.Color(warm); this.softHue.value.set(c.r, c.g, c.b); }
   /** On everything of this body; again when it has got something new in its hand. With `more` for somebody dark before a dark city; asked again with other numbers, these count */
   on(body: THREE.Object3D, more?: More): void {
     body.traverse((o) => { const { material } = o as THREE.Mesh; if (!(o as THREE.Mesh).isMesh || !material) return; for (const m of Array.isArray(material) ? material : [material]) this.give(m as THREE.NodeMaterial, more); });
@@ -33,7 +35,7 @@ export class EdgeLight {
     if (!(m as { isNodeMaterial?: boolean }).isNodeMaterial || !('roughness' in m) || m.transparent) return;
     const own = uniform(new THREE.Vector2(extra?.behind ?? 1, extra?.front ?? 0)); this.done.set(m, own);
     const away = dot(normalView, positionViewDirection).saturate().oneMinus(), up = normalWorld.y.mul(0.5).add(0.5).mul(0.55).add(0.45), edge = smoothstep(0.42, 0.95, away).mul(up).mul(this.level).mul(mix(this.close, float(1), smoothstep(2, 8, positionView.z.negate()))), was = (m.outputNode ?? output) as typeof output;
-    const faces = dot(normalWorld, this.to).mul(0.5).add(0.5).saturate(), soft = tone(this.warm).mul(diffuseColor.rgb.add(0.04)).mul(faces.mul(faces)).mul(this.soft);
+    const faces = dot(normalWorld, this.to).mul(0.5).add(0.5).saturate(), soft = this.softHue.mul(diffuseColor.rgb.add(0.04)).mul(faces.mul(faces)).mul(this.soft);
     // (only what turns to it and away from the lens, so that no fold in the middle of a coat is drawn round; on black hair and steel it shines by itself)
     const back = smoothstep(0.42, 0.82, away).mul(smoothstep(0.02, 0.6, dot(normalWorld, this.rimWay))).mul(this.rim).mul(smoothstep(0.7, 2.2, positionView.z.negate())), more = own.x.sub(1).clamp(0, 1), before = dot(normalWorld, this.lowWay).mul(0.6).add(0.4).saturate(), front = this.lowHue.mul(diffuseColor.rgb.add(0.02)).mul(before.mul(before)).mul(this.low).mul(own.y),
       // (with more of it dark hair gains most and a white hem least)
