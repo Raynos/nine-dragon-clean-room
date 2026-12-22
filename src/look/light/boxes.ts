@@ -1,0 +1,70 @@
+// What stands in the way of light and rain: plain upright boxes in one flat array, and a coarse index to find those near a
+// place. A turned box is cut into short upright ones, so that everything after this may forget about turning.
+export interface Turned { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: { x: number; y: number; z: number; w: number } }
+
+/** m: the side of one square of the index */
+const STEP = 8;
+/** m: a turned box is cut this short */
+const CUT = 1;
+
+export class Boxes {
+  /** six numbers a box: low x, y, z and high x, y, z */
+  readonly at: Float32Array;
+  readonly count: number;
+  private readonly index = new Map<number, number[]>();
+  private readonly seen: Uint32Array;
+  private turn = 0;
+
+  constructor(at: Float32Array | readonly number[]) {
+    this.at = at instanceof Float32Array ? at : Float32Array.from(at); this.count = this.at.length / 6; this.seen = new Uint32Array(this.count);
+    for (let n = 0; n < this.count; n++) {
+      const o = n * 6, a = this.at, [i0, j0, k0, i1, j1, k1] = [0, 1, 2, 3, 4, 5].map((q) => Math.floor(a[o + q] / STEP));
+      for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) for (let k = k0; k <= k1; k++) { const key = Boxes.key(i, j, k), l = this.index.get(key); if (l) l.push(n); else this.index.set(key, [n]); }
+    }
+  }
+  private static key(i: number, j: number, k: number): number { return ((i + 512) * 1024 + j + 512) * 1024 + k + 512; }
+
+  /** every box that touches this space, once each */
+  near(x0: number, y0: number, z0: number, x1: number, y1: number, z1: number): number[] {
+    const out: number[] = [], a = this.at, turn = ++this.turn, f = (v: number): number => Math.floor(v / STEP);
+    for (let i = f(x0); i <= f(x1); i++) for (let j = f(y0); j <= f(y1); j++) for (let k = f(z0); k <= f(z1); k++) for (const n of this.index.get(Boxes.key(i, j, k)) ?? []) {
+      if (this.seen[n] === turn) continue; this.seen[n] = turn;
+      const o = n * 6; if (a[o] <= x1 && a[o + 3] >= x0 && a[o + 1] <= y1 && a[o + 4] >= y0 && a[o + 2] <= z1 && a[o + 5] >= z0) out.push(n);
+    }
+    return out;
+  }
+
+  /** how far a ray gets, at most `far`. A box it starts in does not count: a lamp may be sunk in its wall. */
+  ray(x: number, y: number, z: number, dx: number, dy: number, dz: number, far: number, among?: readonly number[]): number {
+    const a = this.at, ix = 1 / (dx || 1e-9), iy = 1 / (dy || 1e-9), iz = 1 / (dz || 1e-9);
+    const list = among ?? this.near(Math.min(x, x + dx * far), Math.min(y, y + dy * far), Math.min(z, z + dz * far), Math.max(x, x + dx * far), Math.max(y, y + dy * far), Math.max(z, z + dz * far));
+    let best = far;
+    for (let q = 0; q < list.length; q++) {
+      const o = list[q] * 6;
+      let t0 = (a[o] - x) * ix, t1 = (a[o + 3] - x) * ix; if (t0 > t1) { const t = t0; t0 = t1; t1 = t; }
+      let u0 = (a[o + 1] - y) * iy, u1 = (a[o + 4] - y) * iy; if (u0 > u1) { const t = u0; u0 = u1; u1 = t; }
+      if (u0 > t0) t0 = u0; if (u1 < t1) t1 = u1; if (t0 > t1) continue;
+      u0 = (a[o + 2] - z) * iz; u1 = (a[o + 5] - z) * iz; if (u0 > u1) { const t = u0; u0 = u1; u1 = t; }
+      if (u0 > t0) t0 = u0; if (u1 < t1) t1 = u1;
+      if (t0 <= t1 && t0 > 0 && t0 < best) best = t0;
+    }
+    return best;
+  }
+}
+
+/** Solids of any turn as upright boxes, six numbers each. */
+export function upright(solids: readonly Turned[]): Float32Array {
+  const out: number[] = [];
+  for (const { x, y, z, hx, hy, hz, rot } of solids) {
+    if (!rot || (Math.abs(rot.x) < 1e-4 && Math.abs(rot.y) < 1e-4 && Math.abs(rot.z) < 1e-4)) { out.push(x - hx, y - hy, z - hz, x + hx, y + hy, z + hz); continue; }
+    const { x: a, y: b, z: c, w } = rot, m = [1 - 2 * (b * b + c * c), 2 * (a * b + w * c), 2 * (a * c - w * b), 2 * (a * b - w * c), 1 - 2 * (a * a + c * c), 2 * (b * c + w * a), 2 * (a * c + w * b), 2 * (b * c - w * a), 1 - 2 * (a * a + b * b)];
+    const cuts = [hx, hy, hz].map((h) => Math.min(64, Math.max(1, Math.ceil((h * 2) / CUT)))), h = [hx / cuts[0], hy / cuts[1], hz / cuts[2]];
+    // (a piece is drawn in a little, so that a thin wall at 45 degrees does not grow fat)
+    const e = [0, 1, 2].map((k) => (Math.abs(m[k]) * h[0] + Math.abs(m[3 + k]) * h[1] + Math.abs(m[6 + k]) * h[2]) * 0.8);
+    for (let i = 0; i < cuts[0]; i++) for (let j = 0; j < cuts[1]; j++) for (let k = 0; k < cuts[2]; k++) {
+      const p = [(2 * i + 1) * h[0] - hx, (2 * j + 1) * h[1] - hy, (2 * k + 1) * h[2] - hz], q = [0, 1, 2].map((t) => p[0] * m[t] + p[1] * m[3 + t] + p[2] * m[6 + t]);
+      out.push(x + q[0] - e[0], y + q[1] - e[1], z + q[2] - e[2], x + q[0] + e[0], y + q[1] + e[1], z + q[2] + e[2]);
+    }
+  }
+  return Float32Array.from(out);
+}
