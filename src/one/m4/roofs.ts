@@ -3,7 +3,8 @@ import type { Beat, Game, Playing } from '../../../pages/one/types';
 import addresses from '../../../story/talks/m4/addresses.json';
 import { hash2 } from '../../core/rng';
 import { CREW } from '../../foes/clips/crew';
-import { Cast, atHim, far, speaks } from './cast';
+import { Cast, atHim, far, pictured, speaks, type Views } from './cast';
+import type { Goes } from '../plain';
 import { Crowd4, type Sits } from './crowd';
 import { Party } from './fights';
 import { FEI, FONG, YUN } from './folk';
@@ -21,7 +22,9 @@ function table(game: Game): Cast {
   for (const [name, role] of [['fong', FONG], ['fei', FEI], ['yun', YUN]] as const) { const q = SEATS[name], s = c.has(name) ?? c.put(name, role, { x: q.x, y: ROOF, z: q.z, facing: q.facing }); s.st.mode = 'sit'; s.st.seat = q.seat; s.looks = atHim(game); s.speaks = speaks(game, lines, name); }
   return c;
 }
-export const talkAtTable: Beat = ({ game }) => { game.hero.umbrella = true; game.put('table'); table(game); return game.talk('addresses'); };
+/** all four first, then whoever speaks, across the bowls. (From behind his back the hat stood before old Mrs Fong, who speaks first) */
+const VIEWS: Views = { all: [-1.25, ROOF + 2.35, -17.4, 0.5, ROOF + 0.95, -12.9, 34], fong: [-0.6, ROOF + 1.5, -13.85, 0.2, ROOF + 1.08, -11.98, 32], fei: [-0.5, ROOF + 1.42, -13.75, 1.55, ROOF + 1.05, -12.9, 32], yun: [0.5, ROOF + 1.42, -13.85, -1.55, ROOF + 1.05, -13.1, 32], tao: [0.5, ROOF + 1.2, -12.75, 0, ROOF + 1.45, -14.4, 36] };
+export const talkAtTable: Beat = ({ game }) => { game.hero.umbrella = true; game.put('table'); table(game); return pictured(game, 'addresses', linesOf(addresses), VIEWS); };
 
 /** where the wind sets him down: the middle of each bridge, then the ward's open street. Past `past` it carries him on to the next one */
 const DOWN = [...BRIDGES.map(({ y, z }) => ({ y, z, past: z + DEEP - 0.8 })), { y: 0, z: 121, past: 126 }];
@@ -36,7 +39,8 @@ export const glide: Beat = ({ game, fresh }) => {
   const { hero } = game, c = table(game), fei = c.has('fei')!; hero.umbrella = true; if (fresh) game.put('start');
   // (she is at the window with the lamp before him)
   fei.speaks = null; fei.st.mode = 'move'; const L = game.marks.lamp.at; if (fresh) fei.put(L.x, L.z, PI / 2); else fei.goes(L.x, L.z, PI / 2, 4.6);
-  let air = 0; const playing: Playing = {
+  let air = 0; const playing: Goes = {
+    get to() { const d = DOWN.find((n) => hero.pos.z < n.past && hero.pos.y > n.y - 0.3); return d ? { x: 0, y: d.y, z: d.z } : game.marks.ward.at; },
     hands: 'walk', tick(dt) { wind(hero, dt); air = hero.grounded || hero.st === 'glide' ? 0 : air + dt; return hero.grounded && hero.pos.z > 113 && hero.pos.y < 5 ? 'done' : 'on'; },
     get prompt() { return air > 0.25 ? { press: 'jump' as const, text: 'Hold: the umbrella' } : null; }, stop() {},
   };
@@ -56,7 +60,8 @@ const TRODDEN = 5;
 export const stairs: Beat = ({ game, fresh }) => {
   const { hero } = game; if (fresh) game.put('ward'); queue(game); for (const n of ['fong', 'yun', 'fei']) Cast.in(game).away(n);
   const party = new Party(game), on = (p: { x: number; z: number }): boolean => Math.abs(p.x) < STAIR.half + 0.6 && p.z > STAIR.z - 1.5; let came = false, trod = 0, done = false, t = 0;
-  const playing: Playing = {
+  const playing: Goes = {
+    get to() { return party.up.length ? null : game.marks.in.at; },
     tick(dt) {
       t += dt; if (game.fight.fighter.down || hero.dead) return 'lost';
       if (!came && (hero.pos.z > STAIR.z - 9 || t > 25)) { came = true; for (const [i, k] of ['shield', 'baton', 'shield', 'baton'].entries()) party.comes(k, { x: -2.7 + 1.8 * i, y: 0, z: 111 + (i % 2) }, 0, k === 'baton' ? CREW[i] : undefined); }

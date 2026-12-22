@@ -1,7 +1,7 @@
 // Whoever stands about in a place of the fourth mission, by name, from beat to beat.
-import type { Extra, Game } from '../../../pages/one/types';
+import type { Extra, Game, Playing } from '../../../pages/one/types';
 import type { GangRole } from '../../hero/gang';
-import { Standing, headed, type Stands } from '../standing';
+import { Standing, headed, shot, type Stands } from '../standing';
 import { GLUE, PENG } from '../m5-folk';
 import { FEI, FONG, GUEST, HO, KANG, RAIN_TALKS, YUN } from './folk';
 
@@ -33,5 +33,18 @@ export class Cast implements Extra {
 export const atHim = (g: Game) => () => g.hero.pos;
 /** hands: nobody is in the way of a talk: the line that is on the screen says who has the word */
 export const speaks = (g: Game, lines: Readonly<Record<string, readonly string[]>>, who: string) => () => !!g.line && (lines[who] ?? []).includes(g.line);
+/** where the lens stands, what it looks at, and its angle */
+type View = readonly [x: number, y: number, z: number, ax: number, ay: number, az: number, fov: number];
+/** the pictures of a talk: everybody first, then one of each who has words in it */
+export type Views = { readonly all: View } & { readonly [who: string]: View };
+/** a talk in pictures of its own: for so long all of them (s), and then a cut to whoever speaks */
+const FIRST = 1.8;
+export function pictured(game: Game, id: string, lines: Readonly<Record<string, readonly string[]>>, views: Views): Playing {
+  let on = 'all', t = 0;
+  return Object.assign(game.talk(id), { lens(dt: number) {
+    t += dt; if (t > FIRST) on = Object.keys(lines).find((w) => views[w] && !!game.line && lines[w].includes(game.line)) ?? on; const [x, y, z, ax, ay, az, fov] = views[on];
+    return { ...shot({ x, y, z }, { x: ax, y: ay, z: az }, fov, game.camera.aspect), hero: true };
+  } });
+}
 /** how far he is from there, level; Infinity on another storey */
 export const far = (g: Game, at: { x: number; y?: number; z: number }): number => (at.y !== undefined && Math.abs(g.hero.pos.y - at.y) > 1.6 ? Infinity : Math.hypot(g.hero.pos.x - at.x, g.hero.pos.z - at.z));

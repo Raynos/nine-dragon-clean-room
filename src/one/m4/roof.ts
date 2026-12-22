@@ -45,7 +45,7 @@ function tar(s: Shape): void {
   const OPEN: readonly (readonly [number, number, number, number])[] = [[-2.3, 2.3, -16, 0], [6, 13, -9, -3]];
   for (let z = BACK; z < 0; z++) {
     let spans: [number, number][] = [[-HALF + 0.3, HALF - 0.3]];
-    for (const [a, b, c, d] of OPEN) if (z >= c && z < d) spans = spans.flatMap(([x0, x1]) => ((b <= x0 || a >= x1 ? [[x0, x1]] : [[x0, a + 0.25 * rnd(z, a)], [b - 0.25 * rnd(z, b), x1]]) as [number, number][]).filter(([p, q]) => q - p > 0.3));
+    for (const [a, b, c, d] of OPEN) if (z >= c && z < d) spans = spans.flatMap(([x0, x1]) => ((b <= x0 || a >= x1 ? [[x0, x1]] : [[x0, a + 0.9 * rnd(z, a) - 0.35], [b - 0.9 * rnd(z, b) + 0.35, x1]]) as [number, number][]).filter(([p, q]) => q - p > 0.3));
     for (const [x0, x1] of spans) for (let x = x0, k = 0; x < x1 - 0.01; k++) {
       // (one roll is 3 to 7 m long; a short rest goes to the one before it)
       let to = x + 3 + 4 * rnd(z + 0.5, x); if (x1 - to < 1.2) to = x1; const tone = 0.55 + 0.4 * rnd(z, k + 7), y = Y + 0.012 + 0.004 * ((z + 24 + k) % 2), n = Math.max(2, Math.round((to - x) / 0.6)), ids: number[][] = [];
