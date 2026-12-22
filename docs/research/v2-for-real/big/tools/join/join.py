@@ -12,7 +12,7 @@ The sources are never changed. Everything is made in $JOIN_DIR (default: ../mini
     versions.json         a hash and the last commit of every file that went in
 Shared files (kit, skeleton, band, ground, districts, scene, teststand ...) come from city/. The halves bring under.py, places.py, life.py
 and upper_*.py, and their own additions to the drawing, which are put on by their own scripts (patch_ts.py, sync.py). Nobody adds to the export: teststand.py goes in as the skeleton has it."""
-import os, re, sys, shutil, subprocess, hashlib, json, time
+import ast, os, re, sys, shutil, subprocess, hashlib, json, time
 HERE=os.path.dirname(os.path.abspath(__file__)); R=os.environ.get('CITY_TOOLS') or os.path.dirname(HERE); GOOD=(os.environ.get('JOIN_DIR') or R+'/mini/join').rstrip('/'); D=GOOD+'.next'      # built beside the last good city, and put in its place only when it builds
 SHARED='ground districts kit skeleton band scene shot sheet check measure sight teststand sun support cams city'.split()
 REPO=subprocess.run(['git','rev-parse','--show-toplevel'],cwd=HERE,capture_output=True,text=True).stdout.strip(); LIVE=R
@@ -30,7 +30,7 @@ def sources():
         need={m for f in list(s) if f.startswith('city/') for l in open(s[f]) for w in re.findall(r'(?:^|[;:])\s*(?:import|from) ([\w, .]+)',l.split('#')[0]) for m in re.findall(r'[a-z_]+',w) if os.path.exists(f'{R}/city/{m}.py') and f'city/{m}.py' not in s and m not in ('under','upper','newtower','quick')}; more=bool(need)
         for m in need: s[f'city/{m}.py']=f'{R}/city/{m}.py'
     s['city/look.c']=f'{R}/city/look.c'
-    for f in ('under','places','life','patch_ts','mycams'): s[f'under/{f}.py']=f'{R}/under/{f}.py'
+    for f in ('under','places','life','patch_ts','mycams','wells'): s[f'under/{f}.py']=f'{R}/under/{f}.py'
     for f in sorted(os.listdir(R+'/upper')):
         if f.endswith('.py') and (f.startswith('upper_') and len(f)==10 or f in ('join.py','sync.py','mytest.py','careful.py','mycams.py','morecams.py')): s['upper/'+f]=f'{R}/upper/{f}'
     return {k:v for k,v in s.items() if os.path.exists(v)}
@@ -70,7 +70,12 @@ FRONT="""    for p in out:                                                      
 """
 MENDS.append(('teststand.py',"    lost=[i for i in LEFT if '.haunch' not in i]\n",FRONT+"    lost=[i for i in LEFT if '.haunch' not in i]\n",'houses count with 1/1.8 of their strength in concrete and brick and 1/1.6 in timber, because a hollow box is too strong along an open shop front'))
 MENDS.append(('under.py',"for q_ in (0,1,2):\n    h_=P[IX['d.arc1.hall']]","for q_ in (0,1,2) if 'd.arc1.hall' in IX else ():\n    h_=P[IX['d.arc1.hall']]",'the skeleton draws the halls of covered bridges open and in lengths of 4 m since c243f8f3, so the under city no longer cuts d.arc1.hall in three'))
-MENDS.append(('scene.py',"'fix','pin','lean')","'fix','pin','lean','street')",'the name of a street that hangs or spans ("street" on a piece) goes along into pieces.json and the game file; no test reads it'))
+MENDS.append(('kit.py',"def dress(c,size,","""class Drawn(list):      # what is only painted, and who paints it: the owner is looked up by the thing itself, because lists are filtered and rebuilt later
+    own={}; keep=[]
+    def append(s,q): Drawn.own[id(q)]=OWNER[0]; Drawn.keep.append(q); list.append(s,q)
+DR=Drawn(DR)
+def dress(c,size,""",'every painted part remembers who drew it, for the list "drawn" in the game file'))
+MENDS.append(('scene.py',"    for i,(t,c,s,yaw,mat,col,em,p,dist,seed) in enumerate(DR):\n","    json.dump(dict(first=len(out),own=[type(DR).own.get(id(q)) for q in DR]),open('drawn.json','w'))\n    for i,(t,c,s,yaw,mat,col,em,p,dist,seed) in enumerate(DR):\n",'and where the painted parts begin in the drawing'))
 # Seams where only the joint is wrong, not the form: piece, what it says now, what it should say, why. Checked against the drawing each time; a seam that has changed is left alone and named
 SEAMS=[('spur bridge 72.seat1',dict(on=['prow.5.floor2.0']),dict(clear=['prow.5.3.0']),'it grazes the edge of a column beside it, and the whole bridge end hung on that edge'),
        ('line.E2.foot-1',dict(on=['rock']),dict(on=['d.nextlow.raft','d.nextlow.raft2']),'one common foot: the raft under d.nextlow, two pieces cast as one, carries the railway leg too')]
@@ -94,10 +99,11 @@ def seams(P,shapes):
         done.append(f'{i}: {why}')
     return done
 def shared_words(A):
-    """city/look.c has a word() of its own since b8b522d9, and the under city's patch wants to put in another. Then its lines about words are left out of the copy, and its puddles and rooms stay"""
-    s=open(A+'/patch_ts.py').read()
-    if 'float word(' not in open(A+'/look.c').read() or 'wglyph' not in s or 'I int uword(' in s: return False      # since 75dcdb4c the patch goes into the shared word() itself
-    l=s.split('\n'); cut=[i for i,v in enumerate(l) if v.startswith(('    a=" static V SUN,SC,SKT,SKH;"','    for a,b in (("glyph(un*7'))]
+    """city/look.c writes whole words on its signs, and the under city's patch puts its own words into those very lines. When the skeleton has changed them since, the patch would stop: then its lines about words are left out of the copy, and its puddles and rooms stay"""
+    s=open(A+'/patch_ts.py').read(); look=open(A+'/look.c').read(); l=s.split('\n'); w=[i for i,v in enumerate(l) if v.startswith('    for a,b in (("') and 'wglyph(' in v]
+    if not w: return False
+    if len(w)==1 and all(look.count(p)==1 for p,_ in ast.literal_eval(l[w[0]].split(' in ',1)[1].split(': assert')[0])): return False      # it fits
+    cut=[i for i,v in enumerate(l) if v.startswith('    a=" static V SUN,SC,SKT,SKH;"')]+w
     if len(cut)!=2 or s.count("if '# real words' not in t:")!=1: sys.exit('patch_ts.py has changed: look at shared_words() again')
     open(A+'/patch_ts.py','w').write('\n'.join(v for i,v in enumerate(l) if i not in cut).replace("if '# real words' not in t:","if False:")); return True
 if __name__=='__main__':
@@ -106,7 +112,10 @@ if __name__=='__main__':
     # 1. the shared files, always the skeleton's own
     for f in os.listdir(D+'/city'): shutil.copy2(f'{D}/city/{f}',A)
     # 2. the halves
-    for f in ('under','places','life'): shutil.copy2(f'{D}/under/{f}.py',A)
+    for f in ('under','places','life','wells'):
+        if os.path.exists(f'{D}/under/{f}.py'): shutil.copy2(f'{D}/under/{f}.py',A)
+        elif f!='wells': sys.exit(f'under/{f}.py is not in this commit')
+        elif 'import wells' in open(D+'/under/under.py').read(): print("NOT IN IT: under/wells.py is not in this commit, so the stairs inside the under city's houses are missing")
     run([py,'join.py'],D+'/upper'); shutil.copy2(D+'/upper/upper.py',A)
     for f in ('mytest','careful'): shutil.copy2(f'{D}/upper/{f}.py',A)
     # 3. what the halves add to the shared scripts. The export list first: without it the tests would measure the wrong thing and say nothing
@@ -120,6 +129,10 @@ if __name__=='__main__':
     for f,a,b,why in MENDS:
         s=open(f'{A}/{f}').read()
         if s.count(a)==1 and b not in s: open(f'{A}/{f}','w').write(s.replace(a,b)); mended.append(f'{f}: {why}')
+    t=open(A+'/scene.py').read(); k=re.search(r"if k in\s?\(('id'[^)]*)\)",t); assert k,'scene.py: where is the list of keys that go into pieces.json?'
+    more=[w for w in ('street','live') if f"'{w}'" not in k[1]]      # the name of a street that hangs or spans, and a crowd that isn't the usual one
+    if more: open(A+'/scene.py','w').write(t[:k.end(1)]+''.join(f",'{w}'" for w in more)+t[k.end(1):]); mended.append(f"scene.py: {' and '.join(more)} of a piece go along into pieces.json")
+    if "q.get('live')" not in open(A+'/teststand.py').read(): print("NOTE: teststand.py doesn't read 'live' from a piece yet, so a crowd of its own stands in pieces.json, but no test sees it")
     # 4. the drawing program, then the city itself
     put(A+'/look.c',[('static void APPLY4(','static void APPLY4_as_written(')]); run(['clang','-O3','-mcpu=native','-include',R+'/cap.h','-Wno-unused-function','look.c','-o','look'],A)
     for f in ('collapse','collapse-fast'):
@@ -127,6 +140,9 @@ if __name__=='__main__':
     # the old tester (city/proof/tester2) is left out on purpose: it was fooled 35 times in 47. A teststand.py that still asks for it stops here, and does not answer wrongly
     if os.environ.get('DRY'): print('DRY: every script is mended and put together, no city is drawn. '+' | '.join(mended)); sys.exit()
     t1=time.time(); out=run([py,'scene.py'],A,CITY='band,under,upper')
+    if words:
+        import numpy as np
+        r=np.load(A+'/prims.npy',mmap_mode='r'); k=int(((np.array(r[:,9])==4)&(np.array(r[:,14])>=10000)).sum()); print(f"SIGNS: {k} of {int((np.array(r[:,9])==4).sum())} ask for a certain word of the under city's and show another one, because its words don't fit the shared signs any more"); mended.append(f'{k} signs show another word than they ask for')
     lost=keys_lost(json.load(open(A+'/keys.json')),open(A+'/scene.py').read(),open(A+'/teststand.py').read())
     if lost: sys.exit(f'scene.py does not pass on what teststand.py asks for: {lost}. The tests would leave it out and say nothing')
     P=json.load(open(A+'/pieces.json')); n={}
