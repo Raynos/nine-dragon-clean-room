@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T13:57:23.362595+00:00",
+  "updated": "2026-12-22T14:01:51.547250+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -5282,10 +5282,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-produce",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/copper-kestrel-32-kite-village-upright-stock-rack-v1",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-produce"
+      ]
     },
     {
       "id": "kite-village.kite-making-table",
@@ -11531,10 +11534,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "rigged character",
-      "scope": "Distinct public CC0 base adaptation with original outfit/accessories, 53-joint rig and native checked idle/walk/run. One actual rigged GLB per NPC; not game integrated.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-furnace-through-tower-uniforms",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/through-tower-jade-meridian-platform-attendant-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-furnace-through-tower-uniforms"
+      ]
     },
     {
       "id": "people-wardrobe.adult-courier-npc-rig",
@@ -11579,10 +11585,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "wearable or groom",
-      "scope": "Original hair-card geometry, two detail tiers on exact pinned public CC0 head joint; native head-turn deformation, eye rays and sampled scalp checks. Not a new body or continuous hair simulation.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-trim-house-grooms",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/city-mercer-combs-19-short-swept-groom-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-trim-house-grooms"
+      ]
     },
     {
       "id": "people-wardrobe.braided-updo",
@@ -11630,10 +11639,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "wearable or groom",
-      "scope": "Original hair-card geometry, two detail tiers on exact pinned public CC0 head joint; native head-turn deformation, eye rays and sampled scalp checks. Not a new body or continuous hair simulation.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-trim-house-grooms",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/city-windseed-06-messy-short-hair-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-trim-house-grooms"
+      ]
     },
     {
       "id": "people-wardrobe.long-ponytail",
@@ -16194,10 +16206,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-wing-kee-gilt-pair-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2"
+      ]
     },
     {
       "id": "shop-signs-v2.old-street-cobbler",
@@ -16719,10 +16734,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-lotus-tea-porcelain-rose-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2"
+      ]
     },
     {
       "id": "shop-signs-v2.dragon-inn",
@@ -31382,6 +31400,132 @@
     }
   ],
   "packs": [
+    {
+      "name": "Eighteen Steps • Wing Kee Gilt Pair fascia",
+      "desc": "Exact independent Wing Kee painted shop board, not the pole, mirror or chair. Newly lettered oxblood timber with shaped iron edges, cast brass ornaments with true open loops and physical rear straps. Three compact deterministic tiers, unchanged exact envelope and matched native WebGL archive/doorway proof. Non-emissive static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-wing-kee-gilt-pair-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-eighteen-steps-wing-kee-gilt-pair-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-eighteen-steps-wing-kee-gilt-pair-v2-2.webp",
+        "previews/ultra-eighteen-steps-wing-kee-gilt-pair-v2-3.webp",
+        "previews/ultra-eighteen-steps-wing-kee-gilt-pair-v2-4.webp",
+        "previews/ultra-eighteen-steps-wing-kee-gilt-pair-v2-5.webp",
+        "previews/ultra-eighteen-steps-wing-kee-gilt-pair-v2-6.webp",
+        "previews/ultra-eighteen-steps-wing-kee-gilt-pair-v2-7.webp",
+        "previews/ultra-eighteen-steps-wing-kee-gilt-pair-v2-8.webp",
+        "previews/ultra-eighteen-steps-wing-kee-gilt-pair-v2-9.webp",
+        "previews/ultra-eighteen-steps-wing-kee-gilt-pair-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Kite Village • Copper Kestrel No. 32 upright stock rack",
+      "desc": "First authored standalone upright cotton stock rack for the exact Kite Village catalogue row. Three independent shelves take nine differently wound, actually through-bored reels. Carved alder, pressed metal feet, copper diagonal bracing and a legible inventory plate. The matched native proof changes only this new sample slot with exact archived neighboring furniture visible. Not a duplicate of the horizontal low spool tray or West Market winder; no game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/copper-kestrel-32-kite-village-upright-stock-rack-v1",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/copper-kestrel-32-kite-village-upright-stock-rack-v1-1.webp",
+      "morePreviews": [
+        "previews/copper-kestrel-32-kite-village-upright-stock-rack-v1-2.webp",
+        "previews/copper-kestrel-32-kite-village-upright-stock-rack-v1-3.webp",
+        "previews/copper-kestrel-32-kite-village-upright-stock-rack-v1-4.webp",
+        "previews/copper-kestrel-32-kite-village-upright-stock-rack-v1-5.webp",
+        "previews/copper-kestrel-32-kite-village-upright-stock-rack-v1-6.webp",
+        "previews/copper-kestrel-32-kite-village-upright-stock-rack-v1-7.webp"
+      ]
+    },
+    {
+      "name": "Jade Meridian • Lam Sui, Through-Tower platform attendant",
+      "desc": "One true full civilian skinned rig with a redrafted sea-jade platform uniform and fitted low railway cap. Exact archived Lam Sui 53-joint bind and idle/walk/run; 64→23 draw primitives. Matched native proof; no gameplay integration or crowd certification.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/through-tower-jade-meridian-platform-attendant-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 1,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/through-tower-jade-meridian-platform-attendant-v2-1.webp",
+      "morePreviews": [
+        "previews/through-tower-jade-meridian-platform-attendant-v2-2.webp",
+        "previews/through-tower-jade-meridian-platform-attendant-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Windseed No. 06 • Loose Copper Crop",
+      "desc": "Exact-source copper crop with an offset whorl, staggered flow fields, short floating tips, and a shoulder-free nape. Three independent runtime tiers, same one-joint rest bind, and matched donor on the neutral adult fixture. Standalone art only; no NPC edits or integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/city-windseed-06-messy-short-hair-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/city-windseed-06-messy-short-hair-v2-1.webp",
+      "morePreviews": [
+        "previews/city-windseed-06-messy-short-hair-v2-2.webp",
+        "previews/city-windseed-06-messy-short-hair-v2-3.webp",
+        "previews/city-windseed-06-messy-short-hair-v2-4.webp",
+        "previews/city-windseed-06-messy-short-hair-v2-5.webp",
+        "previews/city-windseed-06-messy-short-hair-v2-6.webp",
+        "previews/city-windseed-06-messy-short-hair-v2-7.webp",
+        "previews/city-windseed-06-messy-short-hair-v2-8.webp"
+      ]
+    },
+    {
+      "name": "Lotus Tea Room · Porcelain and Rose",
+      "desc": "Exact archived Eighteen Steps Lotus Tea Room storefront sign remaster with original rose-glass floral tubes, inset ivory bilingual porcelain and rolled gold bevel. Three verified original-fit GLBs, editable source and 12 matched/native WebGL proofs. Standalone street art, not integrated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-lotus-tea-porcelain-rose-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-eighteen-steps-lotus-tea-porcelain-rose-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-eighteen-steps-lotus-tea-porcelain-rose-v2-2.webp",
+        "previews/ultra-eighteen-steps-lotus-tea-porcelain-rose-v2-3.webp",
+        "previews/ultra-eighteen-steps-lotus-tea-porcelain-rose-v2-4.webp",
+        "previews/ultra-eighteen-steps-lotus-tea-porcelain-rose-v2-5.webp",
+        "previews/ultra-eighteen-steps-lotus-tea-porcelain-rose-v2-6.webp",
+        "previews/ultra-eighteen-steps-lotus-tea-porcelain-rose-v2-7.webp",
+        "previews/ultra-eighteen-steps-lotus-tea-porcelain-rose-v2-8.webp",
+        "previews/ultra-eighteen-steps-lotus-tea-porcelain-rose-v2-9.webp",
+        "previews/ultra-eighteen-steps-lotus-tea-porcelain-rose-v2-10.webp",
+        "previews/ultra-eighteen-steps-lotus-tea-porcelain-rose-v2-11.webp",
+        "previews/ultra-eighteen-steps-lotus-tea-porcelain-rose-v2-12.webp"
+      ]
+    },
+    {
+      "name": "Mercer Combs No. 19 • Short Swept Groom",
+      "desc": "Exact-source short-swept groom with two hand-combed guide fields, a narrow off-center part, individually tapered front wisps and a close ear/nape graduation. Three independent runtime tiers, same one-joint rest bind, and matched donor on the neutral adult fixture. Standalone art only; no NPC edits or integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/city-mercer-combs-19-short-swept-groom-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/city-mercer-combs-19-short-swept-groom-v2-1.webp",
+      "morePreviews": [
+        "previews/city-mercer-combs-19-short-swept-groom-v2-2.webp",
+        "previews/city-mercer-combs-19-short-swept-groom-v2-3.webp",
+        "previews/city-mercer-combs-19-short-swept-groom-v2-4.webp",
+        "previews/city-mercer-combs-19-short-swept-groom-v2-5.webp",
+        "previews/city-mercer-combs-19-short-swept-groom-v2-6.webp",
+        "previews/city-mercer-combs-19-short-swept-groom-v2-7.webp",
+        "previews/city-mercer-combs-19-short-swept-groom-v2-8.webp"
+      ]
+    },
     {
       "name": "Water Tower Village · Lotus Spout 04",
       "desc": "First standalone art for the rooftop tap-stand target: two open bronze nozzle bores, five-spoke red wheels, glazed catch basin and distinct maintenance drain return. Blender measures 54 solid crossbar hits at three spans and 51 clear slot rays per detail level. Three validated GLBs and original editable source. No gameplay, water or collision simulation.",
