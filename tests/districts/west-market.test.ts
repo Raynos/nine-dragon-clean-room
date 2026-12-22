@@ -4,7 +4,8 @@ import { expect, test } from 'vitest';
 import { card } from '../../src/districts/west-market/card';
 import { byHand, paving } from '../../src/districts/west-market/dressing';
 import { solidsOf } from '../../src/districts/west-market/look';
-import { TOWER } from '../../src/districts/west-market/made';
+import { TOWER, roofedStall } from '../../src/districts/west-market/made';
+import { Block } from '../../src/look/kit/block';
 import { people } from '../../src/districts/west-market/people';
 import { heightAt } from '../../src/districts/west-market/moving';
 import { FROM, PLAN, TO } from '../../src/districts/west-market/plan';
@@ -44,3 +45,7 @@ test('it costs no more than a street may', () => {
   const { look, lamps, none } = street(); paving(look.wet); const all = [...Object.values(look.shapes), look.green, look.cloth, look.awnings, look.goods, look.wet].reduce((n, s) => n + (s?.triangles ?? 0), 0);
   expect(none ?? 0).toBeFalsy(); expect(all).toBeGreaterThan(200_000); expect(all).toBeLessThan(900_000); expect(lamps.length).toBeLessThan(340);
 }, 60_000);
+test('the poles of a stall\'s awning reach down to its floor, and not up into the sky', () => {
+  const b = new Block({ ground: 250.15 }); b.at([0, 250, 0], 0, () => roofedStall(b, { seed: 307, wide: 2.4, cloth: 'teal', sells: 'tea', ground: 250.15 })); const g = b.walls.build(); g.computeBoundingBox(); const { min, max } = g.boundingBox!;
+  expect(min.y).toBeGreaterThan(249.9); expect(max.y).toBeLessThan(253.2);
+});

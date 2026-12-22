@@ -29,7 +29,7 @@ export function paving(wet: Shape): void {
 export function byHand(b: Block): void {
   const s = b.walls, kerb = ROAD - SHELF; b.at(GATE.at, GATE.turn, () => gate(b)); b.at(spot(HOIST.s, HOIST.q), east(HOIST.s), () => hoistTower(b));
   RAIL_STALLS.forEach(([a, wide, cloth, sells], i) => b.at(spot(a, HALF - .32, .012), east(a) + 180, () => roofedStall(b, { seed: 11 + i * 5, wide, cloth, sells, ground: ROAD, reach: 2, behind: BEHIND })));
-  YARD_STALLS.forEach(([a, q, wide, cloth, out, sells], i) => b.at(spot(a, q, .03), east(a) + (out ? 0 : 180), () => roofedStall(b, { seed: 73 + i * 7, wide, cloth, sells, ground: ROAD - kerb, reach: 1.8 })));
+  YARD_STALLS.forEach(([a, q, wide, cloth, out, sells], i) => b.at(spot(a, q, .03), east(a) + (out ? 0 : 180), () => roofedStall(b, { seed: 73 + i * 7, wide, cloth, sells, ground: ROAD, reach: 1.8 })));
   // rice stands open before the shops, and the rows' boards stand on their roofs
   for (const [a, q, n] of [[-12.6, -12.3, 4], [-3.6, -12.9, 5], [3.8, -12.4, 3], [28.9, -8, 3], [36.6, -8.4, 4], [-25.6, -7.4, 3], [21.2, -5.2, 4]] as const) for (let i = 0; i < n; i++) b.at(spot(a + i * .62, q + (i % 2) * .16, .03), a * 9 + i * 70, () => openSack(s, Math.round(a * 5) + i * 3 + 90, .24 + (i % 3) * .02));
   for (const [a, q, up, sign, wide, high] of [[-1.7, -14.3, 4.95, 'rice', 3.9, 1.5], [-9.6, -13.9, 4.5, 'tea', 2.6, 1.1], [7.6, -13.4, 4.4, 'herbal', 2.8, 1.1]] as const) b.at(spot(a, q, up), east(a), () => roofBoard(b, sign, wide, high, Math.round(a + 40)));
