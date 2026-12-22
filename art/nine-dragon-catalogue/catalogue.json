@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T02:26:20.084904+00:00",
+  "updated": "2026-12-22T02:30:14.955355+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -842,12 +842,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-forktail-kite-stall-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-forktail-winder-v3",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
       "previousSources": [
-        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-produce"
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-produce",
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-forktail-kite-stall-v2"
       ]
     },
     {
@@ -2324,10 +2325,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-salt-finch-r3",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bell-finch-watering-tray-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-salt-finch-r3"
+      ]
     },
     {
       "id": "sparrow-town.small-dwelling-entrance",
@@ -3159,10 +3163,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellwater-works",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellwater-17-pressure-elbow-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellwater-works"
+      ]
     },
     {
       "id": "pump-cathedral.water-overflow-channel",
@@ -4682,10 +4689,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-kite-craft",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-vermilion-wake-kite-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-kite-craft"
+      ]
     },
     {
       "id": "kite-village.diamond-kite",
@@ -29034,6 +29044,67 @@
     }
   ],
   "packs": [
+    {
+      "name": "Forktail No. 017 • Rim-winder with lift-out reel",
+      "desc": "The canonical Forktail stall gains an independently rigged hand-winder, cast dock with paired open bearings, open-spoke amber-line wheel and original No. 017 trade label. Validated 360° winding and lift-out clips are retained in all three detail tiers; base near/mid layout and placements are preserved.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-forktail-winder-v3",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-forktail-winder-v3-1.webp",
+      "morePreviews": [
+        "previews/ultra-forktail-winder-v3-2.webp",
+        "previews/ultra-forktail-winder-v3-3.webp"
+      ]
+    },
+    {
+      "name": "Bell Finch • stoneware watering tray",
+      "desc": "Sparrow Town watering station with an eight-lobed hand-painted stoneware basin, open cast pedestal, bronze finch, independent shallow water and an accessible cleanout. Three LODs; exact original floor pivot and bounds.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bell-finch-watering-tray-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-bell-finch-watering-tray-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-bell-finch-watering-tray-v2-2.webp",
+        "previews/ultra-bell-finch-watering-tray-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Bellwater 17 • municipal pressure elbow",
+      "desc": "Pump Cathedral remaster with authentic flanged silhouette, raised casting ribs, rubbed teal enamel, bronze foundry plate and a truly open bore. Exact legacy footprint, preserved original attachment axes and two real gasket-seat sockets. All three reimported LODs passed sampled native insert-fit and silhouette tests.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellwater-17-pressure-elbow-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-bellwater-17-pressure-elbow-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-bellwater-17-pressure-elbow-v2-2.webp",
+        "previews/ultra-bellwater-17-pressure-elbow-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Kite Village • Vermilion Wake paper dragon",
+      "desc": "A hanging dragon with hand-drawn ink-and-ochre face, chambered paper mask, eight bowed medallions, curved rattan whiskers and reverse bamboo construction. Three validated native LODs retain the exact original mount envelope. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-vermilion-wake-kite-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-vermilion-wake-kite-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-vermilion-wake-kite-v2-2.webp",
+        "previews/ultra-vermilion-wake-kite-v2-3.webp",
+        "previews/ultra-vermilion-wake-kite-v2-4.webp"
+      ]
+    },
     {
       "name": "Kingfisher Standard No. 28 • enamel birds",
       "desc": "Original clock remaster with layered double-sided kingfisher castings, 24 raised brass indices, service plaques, the two working dials and a new far tier. 49 mm radial clearance verified at all three detail levels.",
