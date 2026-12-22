@@ -41,6 +41,8 @@ export interface Ground {
   nav?: Nav;
   /** what is wet: the rings lie on it, and ride with it; and how high its floor is in its own frame (m) */
   floor: THREE.Object3D; y: number;
+  /** the floor is water that knows of rings itself (rides/ripples.ts: x, z, how wide, how high): then none is drawn */
+  water?: readonly { value: THREE.Vector4 }[];
 }
 /** a car's roof as such a ground: she stands `z` metres along it, and looks at the other end of it */
 export function roofOf(deck: Deck, floor: THREE.Object3D, z: number): Ground {
@@ -71,16 +73,19 @@ const STAYS = 7, ELSEWHERE = 3, TURNED = 1.1, ROUND = { beside: 1.5, ends: 2.3 }
 /** the water her point rests in: a ring runs out from it as it lifts, for a player to see at the edge of his eye */
 class Rings {
   private readonly live: { mesh: THREE.Mesh; t: number }[] = []; private readonly shape = new THREE.RingGeometry(0.93, 1, 64).rotateX(-Math.PI / 2);
-  constructor(private readonly on: THREE.Object3D, private readonly y: number) {}
+  private readonly at = new THREE.Vector3();
+  constructor(private readonly on: THREE.Object3D, private readonly y: number, private readonly water?: readonly { value: THREE.Vector4 }[]) {}
   add(at: THREE.Vector3): void {
     const mesh = new THREE.Mesh(this.shape, new THREE.MeshBasicMaterial({ color: 0xcfe2ff, transparent: true, depthWrite: false, fog: false }));
-    this.on.worldToLocal(mesh.position.copy(at)).y = this.y + 0.012; mesh.scale.setScalar(0.1); this.on.add(mesh); this.live.push({ mesh, t: 0 });
+    this.on.worldToLocal(mesh.position.copy(at)).y = this.y + 0.012; mesh.scale.setScalar(0.1); mesh.visible = !this.water; this.on.add(mesh); this.live.push({ mesh, t: 0 });
   }
   update(dt: number): void {
     for (const r of [...this.live]) { r.t += dt / 0.7; r.mesh.scale.setScalar(0.1 + 2.3 * (1 - (1 - r.t) ** 2)); (r.mesh.material as THREE.MeshBasicMaterial).opacity = 0.55 * Math.max(0, 1 - r.t); if (r.t >= 1) this.drop(r); }
+    // (the last three. As a wave it runs out as far as the drawn one, and lies down on the way)
+    this.water?.forEach((w, i) => { const r = this.live[this.live.length - 1 - i]; if (!r) { w.value.w = 0; return; } r.mesh.getWorldPosition(this.at); w.value.set(this.at.x, this.at.z, r.mesh.scale.x, 1 - r.t); });
   }
   private drop(r: { mesh: THREE.Mesh }): void { r.mesh.removeFromParent(); (r.mesh.material as THREE.Material).dispose(); this.live.splice(this.live.findIndex((x) => x.mesh === r.mesh), 1); }
-  clear(): void { for (const r of [...this.live]) this.drop(r); }
+  clear(): void { for (const r of [...this.live]) this.drop(r); this.water?.forEach((w) => { w.value.w = 0; }); }
 }
 
 export class OneOnOne {
@@ -95,7 +100,7 @@ export class OneOnOne {
   private readonly was: Vec = { x: 0, y: 0, z: 0 }; private readonly now: Vec = { x: 0, y: 0, z: 0 }; private readonly at: Vec = { x: 0, y: 0, z: 0 };
   private readonly near = new THREE.Vector3(); private readonly far = new THREE.Vector3();
   constructor(readonly fight: Fight, readonly id: WayId, readonly ground: Ground, private readonly tells: (e: OneEvent) => void = () => {}, /** his body, for the sleeve */ private readonly his?: Hero, /** hers, if she has been seen before; it stays whoever's it is */ private readonly hers?: Hero) {
-    this.rings = new Rings(ground.floor, ground.y);
+    this.rings = new Rings(ground.floor, ground.y, ground.water);
     ground.floor.add(this.blur.mesh);
     fight.on((e) => { if (e.type !== 'hurt' || e.tell.foe !== this.foe) return; this.drives(); if (e.how === 'down' || this.falls(e.tell.at)) this.room(); if (this.her.earnest && !this.opened) { this.opened = new Opened(this.body.body, this.his); this.tells({ type: 'opens' }); } });
     this.again();

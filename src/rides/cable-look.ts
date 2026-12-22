@@ -24,6 +24,7 @@ import five from '../screens/art/sign-car-5.webp?url';
 import { BRAKE, HATCH as LIDDED, brakeFoot, brakeLever, cabin, hatchFrame, hatchLid } from '../look/kit/car';
 import { CABLE_CAR, HATCH, PLATFORM } from '../move/cars';
 import { LAMPS } from '../move/gap';
+import { leans } from './ripples';
 import { seenPast } from './sight';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -88,7 +89,7 @@ export function cableSteel(air: CableAir, noise: THREE.Texture, /** it goes away
   // make it longer instead, toward the eye, as wet streets do)
   // (looked at from above they'd be blots with a hem, so there it lies almost flat)
   // (and as steep in a pool as beside it: where the one slope went over into the other, each sign lay as a bright hem round the pool)
-  const steep: N = pow(float(1).sub(clamp(dot(normalWorld as N, normalize(cameraPosition.sub(positionWorld))), 0, 1)), 1.5).mul(0.92).add(0.08), calm: N = normalize((normalWorld as N).add(vec3(mid.r.sub(0.5), 0, mid.a.sub(0.5)).mul(0.02).add(drops.r.sub(0.5).mul(0.006)).mul(mix(float(1), float(0.4), smoothstep(6, 30, dist))).mul(steep).mul(level)));
+  const steep: N = pow(float(1).sub(clamp(dot(normalWorld as N, normalize(cameraPosition.sub(positionWorld))), 0, 1)), 1.5).mul(0.92).add(0.08), calm: N = normalize((normalWorld as N).add(vec3(mid.r.sub(0.5), 0, mid.a.sub(0.5)).mul(0.02).add(drops.r.sub(0.5).mul(0.006)).mul(mix(float(1), float(0.4), smoothstep(6, 30, dist))).mul(steep).mul(level)).add(thin ? vec3(0) : leans().mul(level).mul(wet)));
   const eye: N = normalize(cameraPosition.sub(positionWorld)), way: N = eye.negate().sub(calm.mul(dot(eye.negate(), calm).mul(2))).toVar(), slant: N = pow(float(1).sub(clamp(dot(calm, eye), 0, 1)), 5);
   const own_: N = mix(float(0.55), float(1.35), level), mirror: N = mix(vec3(0.04), paint.mul(1.6).add(0.05), metal), F: N = mirror.add(vec3(1).sub(mirror).mul(slant).mul(float(1).sub(rough).pow(1.5)));
   // (under an edge or against a wall less of the sky gets there)
@@ -255,7 +256,7 @@ export function pylonShape(other = 17.2, down = 90): Shape {
 
 /** All of it that a page needs: one material for the steel, one for the glass, and the cars, ropes and pylon made of them. */
 export class CableLook {
-  readonly air = cableAir(); readonly noise: THREE.Texture; readonly steel: THREE.MeshStandardNodeMaterial; /** the same, for posts and hangers */ readonly thin: THREE.MeshStandardNodeMaterial; readonly glass: THREE.MeshStandardNodeMaterial;
+  readonly air = cableAir(); readonly noise: THREE.Texture; readonly steel: THREE.MeshStandardNodeMaterial; /** the same, for posts, hangers and ropes */ readonly thin: THREE.MeshStandardNodeMaterial; readonly glass: THREE.MeshStandardNodeMaterial;
   constructor(noise?: THREE.Texture) { this.noise = noise ?? bakeNoise(); this.steel = cableSteel(this.air, this.noise); this.thin = cableSteel(this.air, this.noise, true); this.glass = cableGlass(this.air, this.noise); }
   /** any Shape in plain colours, in this steel */
   mesh(s: Shape, shadows = true): THREE.Mesh { const m = new THREE.Mesh(s.build(), this.steel); m.castShadow = m.receiveShadow = shadows; return m; }
@@ -276,6 +277,6 @@ export class CableLook {
   }
   /** Two warm lamps under the cross pieces, for the page that has none of its own there: put them into the car's group. No shadow. */
   lamps(k = 1): THREE.PointLight[] { return [-1, 1].map((e) => { const l = new THREE.PointLight(0xffb070, 11 * k, 12, 1.7); l.position.set(0, roof + 1.35, e * (hz - 0.35)); return l; }); }
-  ropes(from: number, to: number, y: number): THREE.Mesh { return this.mesh(ropeShape(from, to, y), false); }
+  ropes(from: number, to: number, y: number): THREE.Mesh { const m = this.mesh(ropeShape(from, to, y), false); m.material = this.thin; return m; }
   pylon(other?: number, down?: number): THREE.Mesh { return this.mesh(pylonShape(other, down)); }
 }

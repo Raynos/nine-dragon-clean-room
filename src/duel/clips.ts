@@ -21,6 +21,10 @@ const lay = (hand: BlowKey['hand'], blade: BlowKey['blade'], roll: number): Blow
   steps: STAND,
 });
 
+/** How he stands before her between two blows: her size of a fight wants a blade between them, its point at her throat, and his left hand out of the way */
+export const HIS_GUARD = 'before her';
+const GUARD: Blow = { keys: [0, 3].map((t): BlowKey => ({ t, hand: [-16, -25, 0.47], blade: [7, 31], roll: 90, trunk: [8, 6, 8, 0], hips: [0.02, 0.08, 0], off: [0.25, -0.14, 0.14] })), steps: [], free: 'sword' };
+
 export const ZHEN_CLIPS = {
   /** held: 1 is how she stands between blows */
   'zhen rest': { keys: [key(0, ...REST), key(3, ...REST)], steps: STAND },
@@ -111,4 +115,4 @@ export const ZHEN_CLIPS = {
 } as const satisfies Record<string, Blow>;
 export type ZhenClip = keyof typeof ZHEN_CLIPS;
 /** her clips, where a body looks for them */
-export function learn(): void { Object.assign(MORE, ZHEN_CLIPS); }
+export function learn(): void { Object.assign(MORE, ZHEN_CLIPS, { [HIS_GUARD]: GUARD }); }

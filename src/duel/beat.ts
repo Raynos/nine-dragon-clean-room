@@ -2,7 +2,10 @@
 // the piece is one.ts's; here is only what the page has to hear and see of it.
 import { Group, Vector3 } from 'three/webgpu';
 import type { Beat } from '../../pages/one/types';
+import type { EdgeLight } from '../rides/edge-light';
+import { RIPPLES } from '../rides/ripples';
 import { SIGHT } from '../rides/sight';
+import { HIS_GUARD } from './clips';
 import { OneOnOne, roofOf, type OneEvent } from './one';
 
 /** where the two stand along the roof if the page has no marks `duel` and `zhen` for them (m), and how far under the roof he is put back on it (m) */
@@ -22,11 +25,14 @@ export const fightOne: Beat = async ({ game, fresh }) => {
     if (e.type === 'means') { if (e.on) game.cue('third-clean-block'); game.cue(e.on ? 'duel-edge' : 'duel-calm'); }
     if (e.type === 'left') game.cue('left-side');
   };
-  const one: OneOnOne = new OneOnOne(fight, 'first', { ...roof, y, ...(marks.zhen && { start: () => marks.zhen }) }, tells, game.him, game.zhen);
+  const one: OneOnOne = new OneOnOne(fight, 'first', { ...roof, y, water: RIPPLES, ...(marks.zhen && { start: () => marks.zhen }) }, tells, game.him, game.zhen);
   // (without her finished head she fights as well: a file that does not come may not stop the mission)
   await one.ready().catch((e: unknown) => console.warn('Zhen has no finished head:', e));
+  // (she is the picture, and before the dark city her face would be a dark spot: more light from behind than anybody has, and a soft one from the front)
+  if (game.zhen) (game.light.edge as EdgeLight | undefined)?.on(game.zhen.group, { behind: 1.6, front: 1 });
   // (her own body, drawn below; the page's plain one stays away)
   game.wears(one.foe, { group: new Group(), draw: () => {} }); scene.add(one.group);
+  game.him.carries(HIS_GUARD);
   const back = () => game.put(marks.duel ?? { at: deck.point(0, HIS), facing: deck.pose.yaw + Math.PI });
   if (fresh) back();
   return {
@@ -41,6 +47,6 @@ export const fightOne: Beat = async ({ game, fresh }) => {
       // (no lamp post between the lens and the two of them)
       const a = hero.pos, b = one.foe.pos; SIGHT.one.value.set(a.x, a.y + 1.1, a.z); SIGHT.other.value.set(b.x, b.y + 1.1, b.z); SIGHT.on.value = 1;
     },
-    stop() { SIGHT.on.value = 0; one.end(); },
+    stop() { SIGHT.on.value = 0; game.him.carries(null); one.end(); },
   };
 };

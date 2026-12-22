@@ -130,6 +130,8 @@ export class Hero {
   }
   /** it throws shadows at all (set false by whoever takes them away for good) */
   shadows = true;
+  /** How he carries himself between blows from now on (`HeroState.stance`), for whoever does not draw him; null: as ever */
+  carries(stance: string | null): void { this.st.stance = stance; }
   /**
    * Advance one frame: place the body where `state` says, animate it, move its cloth.
    * Call once a frame with the frame's dt. With no state it idles where it stands.
