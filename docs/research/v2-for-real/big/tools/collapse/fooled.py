@@ -185,6 +185,12 @@ def leaning_pair(t=0):
     return b
 
 
+@case('falls', 'screen', 'with nobody on its raft a storm tips it over at 113%; 1,950 kN of people hold it down at 96%', twin='bolted to the rock')
+def empty_streets(t=0):
+    b = flat('a 40 m steel screen on a light raft where a market is held'); b.add('foundation', 'raft', foot=(0, 0, 0), size=(13, .5, 30), group='s', mat='steel', live=5, cell=99, anchor=bool(t)); b.add('wall', 'screen', foot=(0, .5, 0), size=(.8, 40, 28), group='s', mat='steel', cell=99)
+    return b
+
+
 @case('falls', 'mast', 'its weight and the wind bend it to 147% of what it can take, once its leaning is counted; the heavy block on four cables 150 m away swings back by itself and has nothing to do with it', twin='with half the weight on it')
 def mast_by_hung_weight(t=0):
     b = flat('a thin mast with a heavy head, and far away a block hung from four cables')
@@ -239,7 +245,7 @@ def edge_to_edge(t=0):
 
 # what is true of each twin; the rest have none
 TWIN = dict(rock_creep='falls', rock_skin='falls', fill_turned='falls', fill_gap='falls', wall_let_in='falls', fill_layers='falls', house_behind_wall='stands', anchor_in_soil='falls', sheet_foundation='falls', sheet_wall='falls', one_big_cell='falls', weak_middle='falls', one_block_raft='falls', slender_strut='falls',
-            shared_name='falls', pendulum='falls', short_bridge='falls', air_gaps='falls', seesaw='falls', post_four_times='falls', lost_shelter='falls', slow_zipper='falls', mast_by_hung_weight='stands', pocket_deck='stands', thin_strut='stands', soil_slope='stands', heel_wall='stands', leaning_pair='stands')
+            shared_name='falls', pendulum='falls', short_bridge='falls', air_gaps='falls', seesaw='falls', post_four_times='falls', lost_shelter='falls', slow_zipper='falls', mast_by_hung_weight='stands', empty_streets='stands', pocket_deck='stands', thin_strut='stands', soil_slope='stands', heel_wall='stands', leaning_pair='stands')
 
 
 def one(q, twin=False, log=None):

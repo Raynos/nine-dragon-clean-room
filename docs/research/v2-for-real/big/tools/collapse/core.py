@@ -598,8 +598,9 @@ class Run:
     def tick(self, k, t): self.t[k] = self.t.get(k, 0)+time.time()-t
 
     def _mix(self):
-        """What acts together: weight alone; weight and wind from each side; weight with the crowd all on one side."""
+        """What acts together: weight alone; weight and wind from each side, with the streets full and with them empty; weight with the crowd all on one side."""
         w = self.ws; m = [[1, 0, 0]]+([[1, w, 0], [1, -w, 0], [1, 0, w], [1, 0, -w]] if w > 0 and self.c.wind > 0 else []); m = [q+[0]*(self.nc-3) for q in m]; self.nwind = len(m)-1
+        if self.crowd and self.nwind: m += [q[:3]+[-1]+q[4:] for q in m[1:]]; self.nwind = len(m)-1      # and a storm over empty streets: the crowd's weight holds nothing down
         if self.crowd: m += [[1, 0, 0, -.5]+[.5*s*(k == i) for k in range(4)] for i in range(4) for s in (1, -1)]
         self.mix = F(m)
 

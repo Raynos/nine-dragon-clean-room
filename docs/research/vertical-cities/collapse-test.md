@@ -204,7 +204,8 @@ falls.
    blocks touch, the real contact patch becomes a spring. This is a coarse form
    of the [applied element method][aem] used for demolition studies.
 2. **Solve.** All blocks at once, for weight, wind from the west, wind from the
-   north, and a crowd on one side only. Load finds its own paths. Things that
+   north, and a crowd on one side only. The wind is asked with the streets full
+   and with them empty. Load finds its own paths. Things that
    only rest may lift. Cables go slack. Leaning adds to itself. If a foot lifts
    in one gust, that gust is solved again with the foot off the ground.
 3. **Judge.** Every joint is compared with its limits, and so is a cut through
@@ -489,8 +490,6 @@ were done again.
   feet of a building, so the two feet of an arch or a leaning frame cancel out.
   Until that is mended, check each resting foot by hand: sideways over 0.6 of
   down is a fail.
-- **A storm over empty streets.** Wind always comes with the full crowd, whose
-  weight holds feet down. Run windy cases again with `live` at 0.
 - **Half a street full.** Each piece and each building gets a crowd on one half,
   but a street made of many decks and houses does not. Try the halves of a
   long street on an arch by hand.
