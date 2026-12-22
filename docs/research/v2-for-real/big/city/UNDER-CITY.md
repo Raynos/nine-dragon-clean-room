@@ -221,14 +221,23 @@ at its ends are 1.0 m instead of 0.62, its two long ones 0.8 instead of 0.4. The
 grew outward only, so the stair keeps its 5.78 by 5.20 m, and the floors end at
 their faces. Before, the shelter fell when the house came down, because the two
 walls it hangs on gave way. The rooms beside the core lose 38 to 40 cm.
-**Not firm.** The landings of floors 4 and 5 do not hold in the first fall. They
-break in the game's own sum at 1 and 1.5 times the blow, and in the tester's with
-the floors cut in three. The shelter stands in both. So nobody may say yet that
-the stair up to the shelter holds.
+**The stair to the shelter is steel cased in concrete** (22 December): every
+landing of storeys 3 and 4 and all of the shelter. Flat plates lie at top and
+bottom with webs between them; 13% of the section is steel. In reinforced concrete
+the landings of floors 4 and 5 broke when the first fall threw storey 5 on them,
+and with only those two mended the next ones broke. The flight above the shelter's
+floor ends 3 cm short of its lower landing and hangs on the upper one alone, its
+top bars fixed into it (26% of that joint in the storm). Cast to the lower one, it
+wrenched it off its walls. In the first fall at 1.5 times the blow the stair up to
+storey 4 and the shelter now stay whole in the game's own sum and in the tester's,
+with the floors uncut and cut in three, four and five.
+**Not firm yet.** With three flights 10 cm wider they stand too, but for a moment a
+flight is asked for 182% of what it can take. If all four charges went off at once,
+the raft would break over the drain (104%); 2.1 s apart, as planned, it holds. And
+where the rubble comes to lie is still to be shown by the falling bodies.
 **The street slab beside it** (`d.terrace.top4`) and the top of its wall end 11 cm
-before the block's raft. They stood 0.8 m in it, and 4 blocks of the terrace fell
-in the second fall with the floors cut in five and three flights 10 cm wider.
-With the gap the terrace loses none in that run.
+before the block's raft. They stood 0.8 m in it, and whatever fell on the raft
+pressed on them: up to 4 blocks of the terrace fell in the second fall.
 
 **The hatch on floor 4** (M6) is a corner left out of the landing by the well, 1.44
 by 1.47 m, for a platform on a rope. It has a low frame on one side and a shut
@@ -237,11 +246,10 @@ the usual 0.80 m it bent at 90%; now nothing there is over 85%.
 
 **The shelter on floor 6** (M6) is a small room of concrete beside the stair,
 2.05 by 1.5 m and 2.04 m high, with a door 1.0 m wide. The landing before it is
-50 cm thick. In the storm nothing falls. It now
-reaches wall d and is cast to it; until 22 December it stopped 3 cm short.
-Whether shelter, stair and landing hold when the house comes down in the first
-fall is open, see above. He leaves by the short cut from the shelter
-down to floor 5, not over the landing.
+64 cm thick. In the storm nothing falls. It now reaches wall d and is cast to it;
+until 22 December it stopped 3 cm short. How they fare when the house comes down
+is told above. He leaves by the short cut from the shelter down to floor 5, not
+over the landing.
 
 ### Mends that are worked out and not drawn
 
