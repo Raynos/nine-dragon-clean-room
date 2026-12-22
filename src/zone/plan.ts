@@ -2,7 +2,7 @@
 // districts/ add up to this, and the pay is checked against it.
 export const BANDS = [[1, 3], [4, 6], [7, 9], [10, 12], [13, 15], [16, 18], [19, 20]] as const;
 export const COUNTS = {
-  shares: [5, 3, 3, 3, 4, 4, 2],
+  shares: [5, 3, 3, 3, 3, 4, 3],
   missions: [3, 3, 3, 3, 3, 3, 2],
   sides: [4, 4, 4, 4, 5, 5, 4],
   jobs: [12, 7, 7, 7, 11, 10, 6],

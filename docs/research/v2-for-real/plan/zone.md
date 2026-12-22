@@ -65,19 +65,14 @@ No side quest in seven of them has a choice that changes the outcome
 
 ### 3.1 Twenty-four shares
 
-The number of districts is open, so **the content is fixed and cut into 24
-shares**. A small district takes one; a big one takes two.
+The content is cut into **24 shares, one for each of 24 districts**, about 1½ hours
+each [E]. [The story](../story-v2/bosses-and-zone.md) says which district is at which
+level, and the plan's rows D1 to D24 follow it.
 
-| Districts | Small | Big | Hours in each [E] |
-| ---: | ---: | ---: | --- |
-| 24 | 24 | 0 | 1½ |
-| 18 | 12 | 6 | 1½ or 3 |
-| 12 | 0 | 12 | 3, over two visits |
-
-Every share but the start square has a **head**: the district's one great boss, or in a
-second share a lieutenant with their own hall. The start is home and has none. Its place
-goes to the second dungeon's. Twelve key bosses carry the story and teach the
-moves in the [player chapter](player.md); the other twelve heads carry no plot.
+Every share but Dragon Gate Square has a **head**, the district's one great boss. The
+square is home and has none. Its place goes to the Carp, the second dungeon, which has a
+head but isn't a share. Twelve key bosses carry the story and teach the moves in the
+[player chapter](player.md); the other twelve heads carry no plot.
 
 | Levels | Key bosses, by mission                  | Other heads |
 | ------ | --------------------------------------- | ----------: |
@@ -89,15 +84,17 @@ moves in the [player chapter](player.md); the other twelve heads carry no plot.
 | 16–18  | Siu (16), General Mok (17)              |           2 |
 | 19–20  | None: Mrs Fong, Shing and Zhen's fights |           3 |
 
-**The first districts** are the ones the opening missions use, M1 to M6. The table
-above gives those levels eight shares. The city's skeleton names 24 places, and the
-plan proposes which share each one is.
+**The first districts** are the ones the opening missions use, M1 to M6. Those
+levels have eight shares: five at 1 to 3 (Dragon Gate Square, West Market, Station Road,
+Kitchen Line and Red Door) and three at 4 to 6. The Night Market makes nine. Tao lands
+there in M1, so its streets are finished early, but its camps and its head wait for
+levels 19 and 20.
 
 ### 3.2 The count
 
 | Levels | 1–3 | 4–6 | 7–9 | 10–12 | 13–15 | 16–18 | 19–20 | All |
 | --- | --: | --: | --: | --: | --: | --: | --: | --: |
-| Shares | 5 | 3 | 3 | 3 | 4 | 4 | 2 | 24 |
+| Shares | 5 | 3 | 3 | 3 | 3 | 4 | 3 | 24 |
 | Main missions | 3 | 3 | 3 | 3 | 3 | 3 | 2 | 20 |
 | Side stories | 4 | 4 | 4 | 4 | 5 | 5 | 4 | 30 |
 | Short jobs | 12 | 7 | 7 | 7 | 11 | 10 | 6 | 60 |
@@ -106,17 +103,22 @@ plan proposes which share each one is.
 | Wandering groups | 8 | 6 | 6 | 6 | 8 | 8 | 6 | 48 |
 | Elites | 2 | 2 | 2 | 3 | 3 | 3 | 3 | 18 |
 | Dungeons | – | – | – | 1 | 1 | – | 1 | 3 |
-| Hidden climbs | 5 | 3 | 3 | 3 | 4 | 4 | 2 | 24 |
-| Secret rooms | 30 | 18 | 18 | 18 | 24 | 24 | 12 | 144 |
-| Small finds | 25 | 15 | 15 | 15 | 20 | 20 | 10 | 120 |
+| Hidden climbs | 5 | 3 | 3 | 3 | 3 | 4 | 3 | 24 |
+| Secret rooms | 30 | 18 | 18 | 18 | 18 | 24 | 18 | 144 |
+| Small finds | 25 | 15 | 15 | 15 | 15 | 20 | 15 | 120 |
 
 - **Every band** also has two named rares, one big event and one hidden sword
   master: 14, 7 and 7 in all.
-- **The start has two shares,** so the first streets anyone sees are full. Its second
-  share brings 40 rooms, shops, a climb and finds. It brings no boss and no camps: those stay
-  at levels 19 and 20, so the experience table below still holds. Z1 checks it again.
-- **Balance:** 10 shares below, 5 for levels 1 to 3, 9 above. One 13–15 share is
-  deep. Safe visits to the top come at levels 3, 7 and 10.
+- **The first streets are full,** because the start's three districts have a share each.
+  Dragon Gate Square brings 40 rooms, shops, a climb and finds, but no head and no camps.
+- **Only shares, climbs, secret rooms and small finds follow the districts.** Camps, heads,
+  stories, jobs and pay are counted by level, so the experience table below holds.
+- **The Carp** has three of the 14 camps at levels 13 to 15 and two or three of the 11 jobs,
+  because those levels have three shares and four heads.
+- **Balance, by place:** 5 shares at levels 1 to 3, 11 more below, 8 above. Two of those
+  below come late: Sparrow Town (13–15) and the Night Market (19–20), right under the
+  square. Two of the three dungeons are above. Safe visits to the top come at levels 3,
+  7 and 10.
 - **Foes standing:** about 340 in camps, 100 wandering [E]. The siblings have
   148 to 373 [M].
 - **Dungeons:** the drains and the first power station at the bottom (12), a palace
@@ -397,14 +399,12 @@ Door street in grey (B7). Nobody makes a stand-in for it.
 5. **The pace is a guess.** Test: time three people in Z7, then change one
    number.
 
-**To fill in later.** City: where each share sits, and which way out is on which
-side. Story: the missions, the side stories, the twelve other heads, and when the
-gates open. Combat: the move each other head and master teaches.
+**To fill in later.** City: which way out is on which side. Story: when the gates
+open.
 
 ## 7. Questions for the owner
 
-Answered on 22 December: one great boss per district, and lieutenants fill the
-gaps. The build uses the recommended answers below until the owner overrules one.
+Answered on 22 December: one great boss per district, and none in the start square. The build uses the recommended answers below until the owner overrules one.
 
 1. **Do the hopping dead go?** The zone brief asks for them, but they do not
    suit the new, realistic tone. Recommended: drop them.
