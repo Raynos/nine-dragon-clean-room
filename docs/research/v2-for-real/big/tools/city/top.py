@@ -23,7 +23,7 @@ def prop(id,foot,head,on,t=.36,to=(),g=None,col=RUST,mast=False):
 def plate(id,x,z,h,on,b,clear,t=.2):
     """a steel foot plate, bolted down: the props pull as much as they press"""
     return add('foundation',id,(x,h+t/2,z),(b,t,b),-(bay(x,z)+.5)*11.25,on=[on],mat=3,col=IRON,g=id,dist=1,strong='steel',fix=[on+'*'],clear=clear)
-def bridge(n,pts,y,w=2.4,dep=1.1,huts=(),ends=None,feet=()):
+def bridge(n,pts,y,w=2.4,dep=1.1,huts=(),ends=None,feet=(),tips=(None,None)):
     """spans of steel lattice from kink to kink, bolted firmly to a steel head on each kink (on pins they rolled over like a spit), each head on three lattice masts from the ring street below, at the ends on two. pts: (x,z); the first and the last are the edge of the ring street at this height: the deck ends 5 cm short of it, on two props of its own, and doesn't touch it. ends: the bridge goes on over the rim instead"""
     if not ends:      # the end props stand 2.4 m back from the end of the deck
         tip=[pts[0],pts[-1]]; back=lambda p,q:(p[0]+(q[0]-p[0])*2.4/math.dist(p,q),p[1]+(q[1]-p[1])*2.4/math.dist(p,q)); pts=[back(pts[0],pts[1]),*pts[1:-1],back(pts[-1],pts[-2])]
@@ -32,7 +32,7 @@ def bridge(n,pts,y,w=2.4,dep=1.1,huts=(),ends=None,feet=()):
         a=math.degrees(math.atan2(z,x))
         h=add('beam',f'{name}.head{k}',(x,y-dep-.65,z),(3.6,1.3,3.6) if 0<k<len(pts)-1 else (2.7,1.3,2.7),-a,on=[f'{name}.p{k}.{e}' for e in range(2 if k in (0,len(pts)-1) and not ends else 3)],mat=3,col=RUST,g=f'{name}.head{k}',dist=1,strong='steel')
         if k in (0,len(pts)-1) and ends: ft_=[(*stand(*ring_(a+e*5.625,48.2),47.9,48.5),-36.4,f'lantern.7.{bay(*ring_(a+e*5.625,48.2))}') for e in (-1,1)]+[(*stand(*ring_(a+2.8,36.5),36.,36.6),low,None)]      # the top bridge ends on the wall round the mouth: two masts there, one in the street. The shop floors only lie on their bearings, and masts on them pulled them off
-        else: ft_=[stand(*ring_(d,34.3),34.,34.5) for d in (feet[k-1] if 0<k<len(pts)-1 else (a-4.2,a+4.2))]      # three feet on the curve of the ring make a tripod: with two the bridges folded like a chain. They keep to the arcs that the ring stairs leave free: 5 to 118 and 185 to 298 degrees between -54 and -39 and between -90 and -72, the others between -72 and -54
+        else: ft_=[stand(*ring_(d,34.3),34.,34.5) for d in (feet[k-1] if 0<k<len(pts)-1 else tips[k>0] or (a-4.2,a+4.2))]      # three feet on the curve of the ring make a tripod: with two the bridges folded like a chain. They keep to the arcs that the ring stairs leave free: 5 to 118 and 185 to 298 degrees between -54 and -39 and between -90 and -72, the others between -72 and -54. And 6.5 degrees or more from the middle of every stair's mouth (0.7, 33, 90.7, 123, 180.7, 213, 270.7, 303): nearer they shut ring 4 off from its stairs; tips: feet of the first and the last end where a plain 4.2 to each side comes too near
         END=ends and k in (0,len(pts)-1); M_,S_=(1.4,.9) if END else (MAST,SHOE)
         for e,(fx,fz,fy,fo) in enumerate((*f_,low,None)[:4] for f_ in ft_): fo=fo or street(fx,fz,low); u=math.dist((fx,fz),(x,z)); hx,hz=x+(fx-x)/u*.5,z+(fz-z)/u*.5; f_=plate(f'{name}.f{k}.{e}',fx,fz,fy,fo,M_+.8,[f'{name}.*'],S_); prop(f'{name}.p{k}.{e}',(fx,fy+S_,fz),(hx,y-dep-.45,hz),f_,to=[h],g=f'{name}.head{k}',t=M_,mast=True)
         heads.append(h)
@@ -73,10 +73,10 @@ def roof(n,deg,w,l,y,r,c,tip,rim=False):
         for j in range(q):
             if f.random()<.05: continue
             u,d=(i+.5-m/2)*w/m,(j+.5-q/2)*l/q; dress(at(u,d,.12+tip*(d/l+.5)+f.uniform(0,.2)),(w/m+.12,.07,l/q+f.uniform(.1,.7)),yw,3,f.choice((c,c,TIN,(.27,.13,.08),GREY)),dist=1)
-bridge(0,[ring_(8,32.95),(18.,17.),(-2.,16.),(-20.,-2.),ring_(192,32.95)],-39,huts=((1,.45,1),(2,.55,-1)),feet=((28,45,62),(76,95,114),(200,218,238)))
-bridge(1,[ring_(202,32.95),(-12.,-19.),(6.,-20.),ring_(326,32.95)],-54,huts=((1,.5,-1),),feet=((166,193,277),(284,299,312)))
-bridge(2,[ring_(108,32.95),(10.,20.),(22.,3.),ring_(352,32.95)],-54,huts=((1,.5,1),),feet=((27,97,120),(2,16,342)))
-bridge(3,[ring_(112,32.95),(-14.,11.),(-14.,-14.),(0.,-22.),ring_(290,32.95)],-72,huts=((1,.5,1),(2,.5,-1)),feet=((99,186,196),(206,224,246),(258,269,280)))
+bridge(0,[ring_(8,32.95),(18.,17.),(-2.,16.),(-20.,-2.),ring_(192,32.95)],-39,huts=((1,.45,1),(2,.55,-1)),feet=((28,45,62),(76,97.5,114),(200,218,238)))
+bridge(1,[ring_(202,32.95),(-12.,-19.),(6.,-20.),ring_(326,32.95)],-54,huts=((1,.5,-1),),feet=((166,193,277),(284,299,312)),tips=((198,206),None))
+bridge(2,[ring_(108,32.95),(10.,20.),(22.,3.),ring_(352,32.95)],-54,huts=((1,.5,1),),feet=((26,97,120),(8.5,17,340)),tips=(None,(346.5,353.9)))
+bridge(3,[ring_(112,32.95),(-14.,11.),(-14.,-14.),(0.,-22.),ring_(290,32.95)],-72,huts=((1,.5,1),(2,.5,-1)),feet=((99,186,196),(206,224,246),(256.5,263.5,280)),tips=((106.5,116),None))
 bridge(4,[ring_(135,43.),(-24.,15.),(-3.,20.5),(17.5,13.),ring_(22.5,43.)],-28.4,huts=((1,.5,-1),),ends=True,feet=((134,150,166),(76,88,101),(18,32,48)))
 for n,(deg,w,l,y,r,c,tip) in enumerate(((121,13.,8.6,-33.6,33.6,RUST,1.8),(63,12.,8.6,-34.4,33.6,(.17,.22,.22),1.4),(-68,12.5,8.6,-32.8,33.6,(.28,.13,.08),1.8),(-150,12.,8.6,-33.8,33.6,(.18,.22,.20),1.6))): roof(n,deg,w,l,y,r,c,tip)
 for n,(deg,w,l,y,r,c,tip) in enumerate(((110,14.,8.4,-31.6,48.2,RUST,-1.6),(168,12.,8.,-32.6,48.6,(.17,.22,.22),-1.2),(46,13.,8.4,-30.6,48.4,(.30,.17,.09),-1.8),(-24,14.,8.5,-32.2,48.2,GREY,-1.4),(-101,14.,8.4,-31.,48.4,(.27,.13,.08),-1.7)),4): roof(n,deg,w,l,y,r,c,tip,rim=True)
