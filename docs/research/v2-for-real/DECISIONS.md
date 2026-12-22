@@ -263,3 +263,18 @@ document. Planning is still open: more will be added before the plan is locked.
 - **Codex CLI does the art and the mockups:** pictures, reference sheets, signs, posters
   and painted surfaces. Opus 5.6 does everything else, with as many helpers as the work needs.
 - **The goal:** finish the plan, then build it to the end.
+
+## Answers from the owner (22 December, later)
+
+- **The city's shape is right, but it must be denser:** more homes, bridges, stairs and
+  mess on the bare towers and cliffs. This is not yet the final yes to the city.
+- **The beach's sun is one giant lamp** on four chains.
+- **Play rules, agreed:** a fall over 25 m kills unless an awning, a net or deep water breaks
+  it. Dash and double jump from the opening. The hook is his only air tool until Kang gives
+  him the umbrella in mission 3. Ordinary people cannot be hurt.
+- **60 frames a second with the full look, on an ordinary laptop too.** This replaces the
+  plan's fallback of 30. If the build gets stuck on speed, Codex Astra 6.3 helps.
+- **The empty tower may repeat its rooms.** Only there.
+- **A Chinese speaker and five newcomers:** the owner finds them later. Nothing waits for
+  them. Keep one short list of the Chinese to check.
+- **Codex Astra 6.3 may also help** with any look or graphics problem that proves hard.
