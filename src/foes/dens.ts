@@ -82,6 +82,8 @@ export class Dens {
       d.first = false;
     }
   }
+  /** whoever still stands there goes, and in so many seconds they are back */
+  leaves(id: string, remaining: number): void { const d = this.live.get(id); if (!d || d.den.once) return; this.empty(d); d.in = false; d.dead.clear(); d.left.clear(); this.restore(id, remaining); }
   returnIn(id: string): number | null {
     const d = this.live.get(id);
     return d && !d.in && d.clearedAt > -Infinity ? Math.max(0, d.clearedAt + (d.den.respawn ?? FOES.respawn) - this.fight.time) : null;

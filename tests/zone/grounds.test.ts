@@ -73,6 +73,13 @@ describe('the street once its mission is over', () => {
     const visit = new Visit(new City(null), null), r = await ring({ level: 3 }), mmo = new Mmo(), g = new Grounds(GROUND, r.fight, visit, new Haul(visit, visit.quests.book.get('m3')!), mmo), step = (): void => { for (let i = 0; i < 20; i++) g.tick(1 / 60); };
     step(); expect(mmo.tasks[0].id).toBe('stair-street.toll'); const { fighter } = r.fight, was = fighter.alive; expect(was).toBe(true); r.fight.emit({ type: 'hero_down', tell: { foe: { den: 'stair-street.landing' } } as never }); step();
     expect(visit.city.campBack('stair-street.landing', 40)).toBeGreaterThan(35); expect(visit.won.camps).toEqual([]); expect(mmo.tasks[0].id).not.toBe('stair-street.toll'); expect(mmo.marks.find((m) => m.id === 'stair-street.landing')!.back).toBeGreaterThan(35);
+    // (the place is made anew when he gets up, and with it those who felled him: they go all the same)
+    r.fight.dens.leaves('stair-street.landing', 0); const live = (r.fight.dens as unknown as { live: Map<string, { in: boolean; foes: Foe[] }> }).live.get('stair-street.landing')!, foe = r.fight.spawn('cleaver_boy', 1, { x: 0, y: 50, z: -6 }); live.in = true; live.foes = [foe];
+    r.fight.emit({ type: 'hero_down', tell: { foe: { den: 'stair-street.landing' } } as never }); step(); expect(live.foes).toEqual([]); expect(r.fight.foes.includes(foe)).toBe(false); expect(r.fight.dens.returnIn('stair-street.landing')).toBeGreaterThan(35);
+  });
+  it('gives a newcomer his breath back when the last man of a gang is down, even while others are on him', async () => {
+    const at = async (level: number): Promise<number> => { const visit = new Visit(new City(null), null); Object.assign(visit.earner.person, { level, told: level }); const r = await ring({ level }), g = new Grounds(GROUND, r.fight, visit, new Haul(visit, visit.quests.book.get('m3')!), new Mmo()); r.fight.spawn('cleaver_boy', 1, { x: 0, y: 50, z: -6 }).wake(); Object.defineProperty(r.fight, 'fighting', { value: true }); const { fighter } = r.fight; fighter.hp = fighter.maxHp * 0.17; r.fight.emit({ type: 'kill', foe: { den: 'stair-street.patrol', rank: 'common', place: -1 } as never, cause: 'blade' as never, credited: true, xp: 0 }); for (let i = 0; i < 180; i++) g.tick(1 / 60); return fighter.hp / fighter.maxHp; };
+    expect(await at(1)).toBeCloseTo(0.62, 1); expect(await at(4)).toBeCloseTo(0.17, 2);
   });
   it('keeps the levels of a place behind a gate as they are written', async () => {
     const visit = new Visit(new City(null), null), r = await ring({ level: 1 }); new Grounds({ ...GROUND, fixed: true }, r.fight, visit, new Haul(visit, visit.quests.book.get('m1')!), new Mmo());

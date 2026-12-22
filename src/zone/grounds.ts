@@ -46,6 +46,8 @@ const HURRY = { left: 8, far: 12 } as const;
 /** Up to this level health begins to come back as soon as nobody fights him, so much of it a second, until his own rest does it (RULES.restAfter): ten to
  *  fifteen seconds from nothing to all, so that a meal is worth its coins. Below that share of it nobody gives him new work */
 const REST = { level: 3, rate: 0.05, share: 0.7 } as const;
+/** and up to that level the last man of a gang gives him breath: that share of his health, so much of it a second, also if the next gang is on him already */
+const BREATH = { share: 0.45, rate: 0.2 } as const;
 const clock = (s: number): string => `${Math.floor(Math.ceil(s) / 60)}:${String(Math.ceil(s) % 60).padStart(2, '0')}`;
 
 /** every so many contracts he gets a thing as well */
@@ -58,7 +60,7 @@ export class Grounds {
   constructor(readonly ground: Ground, private readonly fight: Fight, private readonly visit: Visit, private readonly haul: Haul, private readonly mmo: Pick<Mmo, 'zone' | 'marks' | 'tasks' | 'note'>, private readonly soon: () => void = () => {}) {
     haul.free = true; this.dens = ground.camps.map((c) => { const level = this.level(c.level, c.hard); return camp({ ...c, level, foes: this.band(c, level), unseen: true, ...(c.roof ? { nav: new GridNav(fight.phys, c.roof) } : {}) }); }); for (const c of ground.camps) this.empty.set(c.id, visit.city.campBack(c.id, c.respawn) > 0); for (const d of this.dens) fight.dens.add(d);
     this.lets = holdCamps(fight, visit, this.dens, soon); this.rounds();
-    fight.on((e) => { if (this.over) return; if (e.type === 'kill') this.fell(e.foe); if (e.type === 'hero_down') this.felled = e.tell?.foe.den ?? fight.foes.find((f) => f.awake && f.alive)?.den ?? null; });
+    fight.on((e) => { if (this.over) return; if (e.type === 'kill') { if (e.credited) this.beats(e.foe); this.fell(e.foe); } if (e.type === 'hero_down') this.felled = e.tell?.foe.den ?? fight.foes.find((f) => f.awake && f.alive)?.den ?? null; });
   }
   /** he leaves it, and stays in the same game: its camps and rares go with it, and the save knows them */
   end(): void { if (this.over) return; this.over = true; this.lets(); for (const { den } of this.out.values()) this.fight.dens.remove(den); this.out.clear(); }
@@ -68,11 +70,14 @@ export class Grounds {
     const { bands, hard } = c, n = this.save.bands[c.id] ?? 0, hero = this.haul.level, ease = !hard && !this.ground.fixed, turn = bands.map((_, i) => bands[(n + i) % bands.length]), hers = ease && hero <= EASY.none ? turn.find((b) => !b.some(eliteOf)) ?? turn[0] : turn[0], strong = hers.find(eliteOf);
     return (ease && strong && hero <= EASY.one ? [strong, ...hers.filter((f) => f !== strong).slice(0, 1)] : hers).map((f) => grown(f, level));
   }
+  private breath = 0;
+  private beats(f: Foe): void { if (this.haul.level <= REST.level && f.den && !this.fight.foes.some((x) => x !== f && x.den === f.den && x.alive && !x.yielded)) this.breath = BREATH.share; }
+  private breathes(dt: number): void { const { fighter: f } = this.fight; if (!f.alive || f.down) { this.breath = 0; return; } const n = Math.min(this.breath, BREATH.rate * dt); this.breath -= n; f.hp = Math.min(f.maxHp, f.hp + f.maxHp * n); }
   /** Whoever felled him has had what he wanted and goes. Others come in his place, later, and no contract sends him there meanwhile */
   private felled: string | null = null;
   private after(): void {
     const { felled: id, fight, visit, save: { on }, ground, job } = this, { fighter } = fight, c = ground.camps.find((x) => x.id === id); if (!c || !fighter.alive || fighter.down) return; this.felled = null;
-    if (job && on[ground.id] && this.camp(job)?.c.id === id) delete on[ground.id]; visit.city.beat(c.id); fight.dens.restore(c.id, c.respawn ?? 0); this.t = 0; this.soon();
+    if (job && on[ground.id] && this.camp(job)?.c.id === id) delete on[ground.id]; visit.city.beat(c.id); fight.dens.leaves(c.id, c.respawn ?? 0); this.t = 0; this.soon();
   }
   private get save() { return this.visit.file.hero.get(jobsPart); }
   /** the one he has here. Where a place has any, there is always one: the next is his as soon as the last is done. Null: this place has none */
@@ -131,7 +136,7 @@ export class Grounds {
   }
   tick(dt: number): void {
     const { ground, fight, visit, mmo } = this, { fighter } = fight; this.calm = fight.fighting ? 0 : this.calm + dt; if (this.haul.level <= REST.level && fighter.alive && this.calm > 0 && this.calm < RULES.restAfter) fighter.hp = Math.min(fighter.maxHp, fighter.hp + fighter.maxHp * REST.rate * dt); if (!this.told) { this.told = true; mmo.zone = ground.name; mmo.note({ type: 'zone', name: ground.name, ...(ground.camps.length ? { levels: [this.level(Math.min(...ground.camps.map((c) => c.level))), this.level(ground.levels[1], true)] as const } : {}) }); }
-    if (this.felled) this.after(); if (!fight.fighting) this.takes(); if ((this.t -= dt) > 0) return; this.t = 0.25; this.rounds(); this.hurries(); for (const [i, c] of ground.camps.entries()) this.camps(this.dens[i], c);
+    if (this.breath > 0) this.breathes(dt); if (this.felled) this.after(); if (!fight.fighting) this.takes(); if ((this.t -= dt) > 0) return; this.t = 0.25; this.rounds(); this.hurries(); for (const [i, c] of ground.camps.entries()) this.camps(this.dens[i], c);
     const marks: Mark[] = ground.camps.map((c) => { const back = visit.city.campBack(c.id, c.respawn); return { id: c.id, kind: this.band(c, 20).some(eliteOf) ? 'elite' : 'camp', at: c.mark, name: c.name, level: this.level(c.level, c.hard), ...(back > 0 ? { back } : {}) }; });
     for (const r of ground.rares) { const is = this.out.get(r.id); if (is) marks.push({ id: is.den, kind: 'rare', at: is.at, name: r.name, level: this.level(r.level, true), rim: true }); }
     if (ground.board && this.idle) marks.push({ id: `${ground.id}.board`, kind: 'board', at: ground.board, name: 'Work', rim: true });
