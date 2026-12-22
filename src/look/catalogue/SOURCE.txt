@@ -16,3 +16,10 @@ pictures. On the opera poster and the barber's plate some words are our own, wri
 balconies.* (what hangs on the towers' walls) come from the same branch and
 folder, by the same converter; the list is tools/look/catalogue/balconies.json.
 The poles of the washing and the dark room behind the window are our own.
+
+kitchen-line.* and station.* come from the same branch and folder, by the same
+converter; the lists of the same names in tools/look/catalogue name the packs.
+The barrel stove in kitchen-line.* contains a scan of somebody else: "Barrel
+Stove" by MP, Poly Haven (polyhaven.com), CC0. Its pack says so itself. The
+station's name on signs, clocks and a bench is our own, written with Nine
+Dragon Song (src/look/letters).

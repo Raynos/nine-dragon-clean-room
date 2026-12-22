@@ -1,0 +1,10 @@
+{ "page": 1024, "far": false, "props": [
+  {"name": "steamer", "pack": "ultra-morning-bell-steamer-v2", "file": "runtime__morning-bell-steamer-far.glb", "triangles": [600], "most": 128, "scale": 1.15},
+  {"name": "wok-rack", "pack": "ultra-twin-tide-wok-rack-v2", "file": "models__twin-tide-wok-rack-far.glb", "triangles": [900], "most": 64, "turn": [{"from": [120, 215], "to": 12, "sat": 1.1, "val": 1.0}]},
+  {"name": "wok-rail", "pack": "three-moons-seasoned-wok-rail", "file": "models__three-moons.far.glb", "triangles": [700], "wall": true, "most": 64},
+  {"name": "boiler", "pack": "ultra-red-crown-noodle-boiler-v2", "file": "models__red-crown-noodle-boiler.far.glb", "triangles": [520], "most": 128},
+  {"name": "hood", "pack": "ultra-blue-wok-canopy-v2", "file": "models__communal-kitchen.sloped-exhaust-canopy-with-baffles-far.glb", "triangles": [1100], "most": 128, "turn": [{"from": [120, 215], "to": 5, "sat": 1.2, "val": 1.2}], "wall": true},
+  {"name": "barrel-stove", "pack": "ultra-red-kiln-alley-stove-v2", "file": "models__red-kiln-stove.far.glb", "triangles": [1500], "most": 192, "sharp": "scan|cartouche"},
+  {"name": "ventilator", "pack": "ultra-dragon-vein-extractor-v2", "file": "models__dragon-vein.industrial-fan-grille.mid.glb", "triangles": [700], "wall": true, "most": 96, "turn": [{"from": [120, 215], "to": 10, "sat": 1.2, "val": 1.1}]},
+  {"name": "duct", "pack": "ultra-copper-swallow-duct-v2", "file": "models__copper-swallow-far.glb", "triangles": [360], "wall": true, "most": 128}
+] }
