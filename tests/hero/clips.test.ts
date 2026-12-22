@@ -1,6 +1,7 @@
 // Every clip of the one format (hero/anim/blows.ts): the blade is on the man when the blow lands, it comes at him across the
 // front and not round the back, nothing goes through the floor, a planted foot stays where it is, and no joint jumps.
 // The two cuts and the overhead the game had before are kept here as what it has to catch.
+import { Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
 import { COUNTER, RULES, WEAPONS, type Move } from '../../src/combat/data';
 import { stepPace } from '../../src/combat/fighter';
@@ -74,6 +75,16 @@ function flies(name: string, m: Move, far: number, v = 0, before = 0, old = fals
   for (const is of up.slice(down)) { n = is ? n + 1 : 0; most = Math.max(most, n); }
   return [down, most];
 }
+/** At the hit of a blow out of a run: the angle at the knee he pushes off with, how far his trunk leans to the man, how far that heel is up, how far his face is turned off the man (degrees), and how far his hips are before that foot (m). `under`: that foot comes in under him, as it did */
+function pushes(name: string, m: Move, far: number, v: number, before: number, under = false): { knee: number; lean: number; heel: number; off: number; before: number } {
+  const s = new Stand().rest(0.5), { hero } = s, { anim } = hero, late = Math.max(0, far / RULES.stepSpeed - m.wind), over = m.wind + late, deg = 180 / Math.PI;
+  s.st.sprinting = v > 8;
+  for (let k = 0; k < before; k++) { s.st.vel.z = v; s.tick(); }
+  s.st.sprinting = false;
+  for (let k = 1; k <= Math.round(over / M.tick); k++) { const t = k * M.tick; s.st.vel.z = stepPace(far, t - M.tick, over); s.st.clip = { name, u: phaseOf(t - late, m.wind, m.active, m.end, late) }; if (under) for (const f of [anim.feet.L, anim.feet.R]) f.flew = false; s.tick(); }
+  const j = s.frames.at(-1)!.joints, sd = j.footL.z < j.footR.z ? 'L' : 'R', at = (n: string) => new Vector3().setFromMatrixPosition(hero.bones[hero.rig.id[n + sd]].matrixWorld), knee = at('shin'), e = hero.bones[hero.rig.id.head].matrixWorld.elements;
+  return { knee: at('thigh').sub(knee).angleTo(at('foot').sub(knee)) * deg, lean: Math.atan2(j.chest.z - j.hips.z, j.chest.y - j.hips.y) * deg, heel: anim.feet[sd].pitch * deg, off: Math.acos(e[10] / Math.hypot(e[8], e[9], e[10])) * deg, before: j.hips.z + s.st.pos.z - anim.feet[sd].z };
+}
 const LIGHT: readonly [BlowName, number][] = [['cut', 0], ['back', 1], ['thrust', 2]];
 describe('the sword', () => {
   it.each(LIGHT)('%s passes the clip test', (name, i) => {
@@ -113,6 +124,17 @@ describe('the sword', () => {
     }
   });
   it('a rear foot that takes its time to come down is caught', () => { expect(flies('cut', WEAPONS.jian.lights[0], 3, 6.3, 63, true)[0]).toBeGreaterThan(LANDS); });
+  it.each([[6.3, 63], [9.6, 63]] as const)('he goes into it off his rear foot, out of a run at %s m/s: that leg all but straight, its heel up, his weight before it and his face to the man', (v, before) => {
+    for (const [name, m] of [...LIGHT.map(([n, i]) => [n, WEAPONS.jian.lights[i]] as const), ['cleave', WEAPONS.jian.heavy], ['counter', COUNTER]] as const) {
+      const is = pushes(name, m, 3, v, before);
+      expect(is.knee, `${name}: the knee`).toBeGreaterThan(136);
+      expect(is.heel, `${name}: the heel`).toBeGreaterThan(35);
+      expect(is.before, `${name}: his hips before that foot`).toBeGreaterThan(0.6);
+      expect(is.lean, `${name}: leans`).toBeGreaterThan(9); expect(is.lean, `${name}: leans`).toBeLessThan(18);
+      expect(is.off, `${name}: his face off the man`).toBeLessThan(15);
+    }
+  });
+  it('a rear foot that comes in under him as he strikes is caught', () => { expect(pushes('cut', WEAPONS.jian.lights[0], 3, 6.3, 63, true).knee).toBeLessThan(136); });
   it('the steps he had before are caught: the front foot came down with the blade, and the rear one flew', () => {
     MORE['late cut'] = { ...BLOWS.cut, steps: [{ foot: 'L', from: 0.02, to: 0.5, at: [0.17, -0.23, 0.5], near: 0.26 }, { foot: 'R', from: 0.24, to: 0.96, at: [-0.13, 0.62, -0.05], lift: 0.08 }] };
     try { expect(hangs('late cut', WEAPONS.jian.lights[0], 1.5).join()).toMatch(/the front foot is not down before the hit/); } finally { delete MORE['late cut']; }

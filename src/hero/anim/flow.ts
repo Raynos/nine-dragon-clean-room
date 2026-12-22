@@ -26,7 +26,7 @@ const STEPS = 0.65;
 /** and how fast one that has landed goes down the rest of the way, ankle and sole together (1/s) */
 const LANDS = 40;
 /** a foot that was up in his stride as a blow began, and is to push him off: how fast it comes down (1/s) */
-const DROPS = 26;
+const DROPS = 30;
 /** how near the floor a foot has to be to stand on it (m) */
 const LOW = 0.1;
 const AHEAD = new Vector3(0, 0, 1), UP = new Vector3(0, 1, 0), _k = new Quaternion();
