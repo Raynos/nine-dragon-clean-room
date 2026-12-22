@@ -6,8 +6,6 @@
 //   ?file=/@fs/…   the planned city from its file (src/page/pieces.ts), on a development server only; its painted parts and its list of what shows lie beside it
 //   ?gl=1          WebGL2    ?tier=phone   as a phone has it
 import type * as THREE from 'three/webgpu';
-import { BodySounds } from '../../src/audio/body-sounds';
-import { AudioEngine, listenToPage, wantsSilence } from '../../src/audio/engine';
 import { Seen } from '../../src/far/seen';
 import { press } from '../../src/core/sheet';
 import { Hud } from '../../src/move/hud';
@@ -42,7 +40,7 @@ async function boot(): Promise<void> {
   const ground = grounds.find((g) => g.id === (city ? 'file' : q.get('on'))) ?? grounds.find((g) => g.id === 'slopes')!, built = await ground.make();
   const file = WAYS[`./ways/${ground.id}.ways`], ways = file && new Ways(await (await fetch(await file())).arrayBuffer());
   const list = q.get('far') === 'all' ? undefined : city ? async () => city.replace(/\.json$/, '.seen') : SEEN[`./seen/${ground.id}.seen`], seen = list && new Seen(new Uint8Array(await (await fetch(await list())).arrayBuffer()));
-  const page = await Page.open($<HTMLCanvasElement>('gl'), built, { query: q, ...(ways ? { ways } : {}), ...(seen ? { seen } : {}) });
+  const page = await Page.open($<HTMLCanvasElement>('gl'), built, { query: q, sounds: true, ...(ways ? { ways } : {}), ...(seen ? { seen } : {}) });
   (window as unknown as { __page: Page }).__page = page; if (waters) page.drawing.scene.add(waters);
   const pick = $<HTMLSelectElement>('ground'), spot = $<HTMLSelectElement>('station');
   for (const g of grounds) pick.add(new Option(g.name, g.id, false, g === ground));
@@ -52,10 +50,6 @@ async function boot(): Promise<void> {
   spot.onchange = () => { go(); spot.blur(); };
   page.ticks.push(() => { if (page.input.consume('reload')) go(); });
   if (ground.load) $('keys').textContent = `${city ? 'The city’s measured pieces, plain.' : 'A load test, not a place: its streets hang between the towers.'} ${$('keys').textContent}`;
-  // what he sounds like: steps, landings, hook, umbrella
-  const audio = new AudioEngine(page.tier.name), heard = new BodySounds(page.hero, audio);
-  if (wantsSilence(q, navigator.webdriver)) audio.setMuted(true); else listenToPage(audio, document, window);
-  page.frames.push((dt) => { const { eye, look } = page.cam; heard.update(dt); audio.setListener(eye, { x: -Math.sin(look.yaw), y: 0, z: -Math.cos(look.yaw) }); audio.update(dt); });
   // his health, the last moment before a deadly landing with its two buttons, and the black of a death (src/move/hud.ts)
   const hud = new Hud(), hears = page.hero.onMove; hud.hears(page.input); page.hero.onMove = (e) => { hears?.(e); hud.tell(e); };
   page.frames.push((dt) => { const on = page.input.device, say = (id: 'grapple' | 'jump'): string => press(id, on, settings.keys).caps[0]; hud.update(dt, page.hero, page.back.black, on === 'touch' ? null : { hook: say('grapple'), jump: say('jump') }); });
@@ -66,8 +60,8 @@ async function boot(): Promise<void> {
     const r = page.parts.read(), row = (n: string, v: readonly number[]) => `${n.padEnd(8)}${v.map((x) => x.toFixed(2).padStart(7)).join('')}`;
     live.textContent = [`${page.backend}, ${page.tier.name}, ${r.fps} frames a second`, `${r.draws} draws, ${Math.round(r.triangles / 1000)}k triangles, ${page.stream.loaded} cells and ${page.far.counts.shown} far`, `${'ms'.padEnd(8)}${['middle', '1 in 20', 'worst'].map((s) => s.padStart(7)).join('')}`, row('frame', r.own), ...PARTS.map((p) => row(p, r.parts[p]))].join('\n');
   }, 500);
-  // (not before there is something to see: the first picture waits for its shaders)
-  await new Promise<void>((done) => { let n = 0; const look = (): void => { if (!page.held && ++n > 3) { page.frames.splice(page.frames.indexOf(look), 1); done(); } }; page.frames.push(look); });
+  // (not before he answers: the first pictures wait for their shaders, one of them for a second or more. So it says that it loads until twenty have come one after the other, and for 6 s at the most)
+  await new Promise<void>((done) => { let n = 0, last = 0; const from = performance.now(), look = (): void => { const now = performance.now(), brisk = now - last < 200; last = now; n = page.held || !brisk ? 0 : n + 1; if (n >= 20 || (now - from > 6000 && !page.held)) { page.frames.splice(page.frames.indexOf(look), 1); done(); } }; page.frames.push(look); });
   $('wait').hidden = true;
 }
 boot().catch((e: unknown) => { $('wait').textContent = `It could not start: ${e instanceof Error ? e.message : String(e)}`; throw e; });
