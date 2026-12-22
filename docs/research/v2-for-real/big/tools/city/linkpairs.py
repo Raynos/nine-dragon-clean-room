@@ -1,0 +1,21 @@
+"""Streets to be joined by a footbridge, by name; links.py looks for the place at every build. Found by walking the city without them. First the ways to the places of the missions, then those that bring the most streets to the start's ground. No bridge from one dead end to another.
+STAIRS: a stair of its own (height one starts from, the higher street, the end of it to prefer).
+Only what somebody has walked in a joined city, and what stands in the storm with a full crowd and with empty streets, is in these lists."""
+MAIN=[                                                      # 4 m wide. Where the cross street of the main tower stops at the cliff on both sides, on to the wall stairs
+ ('rise.Ebowl2.0.1.street', 'land.cross E.top'),
+ ('rise.Wbowl2.1.2.street', 'land.cross W.top'),
+]
+PAIRS=[
+ ('d.spam3.0.7.deck', 'land.drum E-54.top'),            # the flooded hall (mission 4)
+ ('land.gauge E-102.top', 'd.humm3.0.2.deck'),          # Hum Street, the cable galleries (5)
+ ('d.slot6.2.0.road', 'rise.Earm0.1.2.street'),
+ ('land.drum E-147.top', 'd.slot6.2.1.road'),
+]
+STAIRS=[
+ (145.05, 'u.staff.roof', None),                        # the changing room (7)
+]
+TUNNEL=False                                              # the First Station's tunnel and quay (12, 13): drawn, off until a walk has shown that he gets from one to the other
+GROUND=[                                                    # steps from the bare ground: the first of these decks where there is room
+ [f'd.lid.deck{i}.3' for i in (3,2,1,0,4,8,9,10)],         # the Lid's own street, a metre above the river street: at its west end
+ [f'd.lid.deck{i}.0' for i in (8,9,7,10,4,3,2,1)],        # and at its east end
+]
