@@ -3,7 +3,7 @@
 // street when it is over.
 //
 // The block's zero point is the sill of the brick doorway on its roof, which looks +z: so the roof lies at 0 and the terrace 50 m under it.
-import { Euler, Quaternion } from 'three/webgpu';
+import { Euler, Group, Quaternion } from 'three/webgpu';
 import type { BuildPlace, Mark, PlaceParts } from '../../../pages/one/types';
 import type { Anchor } from '../../core/hook';
 import type { Solid } from '../../core/place';
@@ -15,9 +15,11 @@ import { sign as nameSign } from '../m3/signs';
 import { front as theatreFront, NAME } from '../m3/stair';
 import { dice as rolls } from '../../look/stand/street';
 import { can } from '../../look/things/make';
-import { ACROSS, around, carried, neighbours } from './city';
+import type { P3 } from '../../look/towers/clothe';
+import { ACROSS, FALLEN, airAt, around, carried, dressed, neighbours, sloping } from './city';
 import { dress, worn } from './dress';
-import { furnish, roofThings, theatreThings } from './furnish';
+import { BROUGHT, ROOM, SAVED } from './after';
+import { furnish, laid, painted, roofThings, supperTable, theatreThings } from './furnish';
 import { papers } from './paper';
 import { POCKET, yard } from './fall';
 import { FLOORS, type Sign, signs } from './signs';
@@ -38,6 +40,8 @@ export const BLOCK = { floor: 2.78, down: -50, front: 8, side: 12, back: -6 } as
 export const CLIMB: readonly { x: number; y: number }[] = [{ x: -3.4, y: -41.6 }, { x: 3.2, y: -33.2 }, { x: -3.4, y: -24.9 }, { x: 3.2, y: -16.6 }, { x: -3.4, y: -8.2 }, { x: 0.6, y: 0 }];
 /** how far out from the wall they hang (m): past the balconies' edge, or the floor of the next one hides them from under it */
 export const POLE = 2.5;
+/** where they have eaten, at the foot of the wall */
+const TABLE = { x: 6, z: 4.5, high: 0.798 } as const;
 /** the platform the theatre lowers its gods on: here on the roof */
 export const HOIST = { x: -8.6, z: 5.6, half: 1.1 } as const;
 
@@ -57,7 +61,6 @@ export const red: BuildPlace = async () => {
   for (const x of [-1, 1]) put(block(HOIST.x + x * 1.25 - 0.08, HOIST.x + x * 1.25 + 0.08, 0, 2.9, HOIST.z - 0.08, HOIST.z + 0.08), WOOD); put(block(HOIST.x - 1.4, HOIST.x + 1.4, 2.9, 3.1, HOIST.z - 0.1, HOIST.z + 0.1), WOOD); put(block(HOIST.x - HOIST.half, HOIST.x + HOIST.half, 0, 0.12, HOIST.z - HOIST.half, HOIST.z + HOIST.half, 'floor'), WOOD);
   // the theatre's steps, the red door, and the table with four bowls
   for (const b of steps(0, down, front + 1.9, '-z', 3, 0.16, 0.36, 2.6)) put(b, PAVE); put(block(-2.6, 2.6, down, down + 0.48, front, front + 0.85, 'floor'), PAVE);
-  put(block(5.2, 6.8, down + 0.68, down + 0.74, front + 4, front + 5), WOOD); for (const x of [5.3, 6.7]) put(block(x - 0.05, x + 0.05, down, down + 0.68, front + 4.1, front + 4.9), WOOD); for (const z of [3.4, 5.6]) put(block(5.3, 6.7, down, down + 0.42, front + z - 0.17, front + z + 0.17), WOOD);
   // the balconies he climbs by
   const anchors: Anchor[] = [], climb = CLIMB.slice(0, -1);
   for (const { x, y } of climb) { put(block(x - 1.7, x + 1.7, y - 0.16, y, front, front + 1.9, 'floor'), FLAT); anchors.push({ id: `pole ${y}`, x, y: y + 1.5, z: front + POLE, land: { x, y, z: front + 0.95 } }); }
@@ -81,16 +84,18 @@ export const red: BuildPlace = async () => {
   for (let i = 0; i < 9; i++) s.box([side - 0.5 - 0.7 * dice(i, 5), -0.3 - 0.3 * dice(i, 2), back + 1.55 * i], [side + 0.02, 0.012, back + 1.55 * i + 1.4], DARK); s.tube([[10.4, 1, 0.9], [11, 0.8, 2.4], [11.6, 1, 4]], 0.02, IRON, 5);
   // the neighbours' windows, and the city round them
   for (const [x0, y0, top, z] of [[-32, down, -9, front + 2], [16, down, 7, front + 1]] as const) for (let f = 0; y0 + f * 2.9 + 2.4 < top; f++) for (let i = 0; i < 6; i++) { const y = y0 + f * 2.9 + 0.8, d = dice(i + x0, f + 9); s.pane({ at: [x0 + 0.8 + i * 2.6, y, z + 0.02], wide: 1.3, tall: 1.35, room: Math.floor(d * 89) % 8, lit: d > 0.66 ? 0.7 : 0.05 }); s.box([x0 + 0.7 + i * 2.6, y - 0.1, z], [x0 + 2.2 + i * 2.6, y, z + 0.14], IRON); }
-  around(city);
+  // (from the roof, from the wall he climbs and from the street at its foot)
+  const seen: P3[] = [[-9, 1.7, 3], [0, 1.7, 3], [9, 1.7, 3], [0, down * 0.35, front + 5], [0, down * 0.7, front + 6], [-9, down + 1.7, front + 10], [0, down + 1.7, front + 11], [9, down + 1.7, front + 10]], round = painted() ? [dressed(seen, airAt(17.4), 0, undefined, { y: down, x: 26, z0: front - 16, z1: front + 30 })] : [];
+  around(city, 0, painted() ? sloping() : undefined);
   // four bowls
-  for (const [x, z] of [[5.5, 4.25], [6.5, 4.25], [5.5, 4.75], [6.5, 4.75]] as const) s.box([x - 0.07, down + 0.74, front + z - 0.07], [x + 0.07, down + 0.81, front + z + 0.07], { scan: 'plain', tint: [0.72, 0.75, 0.72], wet: 0.7 }, { bevel: 0.03 });
+  for (const [x, z] of [[-0.24, 0.02], [0.02, 0.25], [0.26, 0.04], [0.03, -0.24]] as const) { const at = (y: number): V3 => [TABLE.x + x, down + TABLE.high + y, front + TABLE.z + z]; s.tube([at(0.012), at(0.058)], 0.066, { scan: 'plain', tint: [0.72, 0.75, 0.72], wet: 0.7 }, 18, true); s.tube([at(0.056), at(0.0595)], 0.058, { scan: 'plain', tint: [0.5, 0.34, 0.14], wet: 0.5 }, 18, true); }
   const hang: Sign[] = [{ name: 'plate', at: [3.1, down + 2.3, front + 0.02], size: [1.2, 0.4] }, { name: 'stage', at: [-9.25, down + 1.05, front + 0.02], size: [0.9, 2.1] }, { name: 'notice', at: [1.5, 1.55, -0.285], size: [0.4, 0.6] }];
   for (const f of [7, 9, 12] as const) hang.push({ name: 'floors', cell: FLOORS.indexOf(f), at: [-1.26, down + (f - 1) * BLOCK.floor + 1.45, front + 0.015], size: [0.67, 0.9] });
   // paper over the crack, all along it and all of it torn
   for (let i = 0; i < 30; i++) hang.push({ name: 'strips', cell: 1 + Math.floor(dice(i, 6) * 3), at: [-11.6 + i * 0.8 + 0.3 * dice(i, 1), seam + 0.05 * (dice(i, 2) - 0.5), front + 0.045], size: [0.22, 0.67] });
   const solids = all.map(([b]) => b), name = nameSign('theatre', [NAME[0], down + 0.48 + NAME[1], front + 0.12 + NAME[2]]);
   return {
-    look: { shapes: { red: s, city } }, things: [...await signs(hang), ...await roofThings(), name], ground: { solids: [...solids, block(-3.1, 3.1, down + 4.1, down + 5.5, front, front + 2.6)], anchors }, solids: lights(solids.filter((b) => b.hx * b.hy * b.hz > 0.4)), lamps: s.lamps, lights: { clock: 17.4, open: 0.3 },
+    look: { shapes: { red: s, city } }, things: [...await signs(hang), ...await roofThings(), ...await supperTable([TABLE.x, down, front + TABLE.z]), name, ...round], ground: { solids: [...solids, block(TABLE.x - 0.55, TABLE.x + 0.55, down, down + TABLE.high, front + TABLE.z - 0.55, front + TABLE.z + 0.55, 'floor'), block(-3.1, 3.1, down + 4.1, down + 5.5, front, front + 2.6)], anchors }, solids: lights(solids.filter((b) => b.hx * b.hy * b.hz > 0.4)), lamps: s.lamps, lights: { clock: 17.4, open: 0.3 },
     marks: {
       start: mark(0, down, front + 11, Math.PI), door: mark(0, down + 0.48, front + 0.75, Math.PI), foot: mark(-1.5, down, front + 5.5, Math.PI), table: mark(4.4, down, front + 6, 2.4), kang: mark(0.9, down + 0.48, front + 0.35, -0.3), yun: mark(2.6, down, front + 4.4, Math.PI),
       edge: mark(0.6, 0, front - 1.2, Math.PI), hoist: mark(HOIST.x, 0.12, HOIST.z, Math.PI), doorway: mark(0, 0, 0, 0), roof: mark(1, 0, 4, Math.PI), supper: mark(6, down, front + 4.5, Math.PI),
@@ -128,9 +133,9 @@ export const house: BuildPlace = async () => {
   for (const b of solids.slice(2)) s.box(lo(b), hi(b), WOOD); nextDoor(s, solids[1]);
   s.lamp({ at: [at.x + 0.7, at.y + 1.9, at.z], colour: WARM, power: 6, reach: 6, kind: 'lamp' });
   // (the roof of the block in the drawing is where this house has its top floor)
-  neighbours(city, 50, FREE); const { movers, sheets, groups } = dress(), paper = papers(sheets), stuff = await furnish(groups); worn.papers = (h) => { paper.follow(h); stuff.follow(h); }; const every = [...solids, ...p];
+  const drawn = painted(); neighbours(city, 50, FREE, drawn ? sloping(FALLEN) : FALLEN); const round = drawn ? [dressed([[14, 52, 0], [15, 38, 0], [17, 24, 2], [19, 15, 8], [21, 11, 17], [19, 5, 28]], airAt(18.1, 0.45, 0.8, 119), 50, FALLEN)] : []; const { movers, sheets, groups } = dress(), paper = papers(sheets), stuff = await furnish(groups); worn.papers = (h) => { paper.follow(h); stuff.follow(h); }; const every = [...solids, ...p];
   return {
-    look: { shapes: { ground: s, city }, movers }, things: [...paper.all, ...stuff.all], ground: { solids: every }, solids: lights(every), lamps: [...s.lamps, ...LIT.map(([x, y, z, power]) => ({ at: [x, y, z] as V3, colour: WARM, power, reach: 9, kind: 'lamp' as const }))], lights: { clock: 18.1, bearing: 119 },
+    look: { shapes: { ground: s, city }, movers }, things: [...paper.all, ...stuff.all, ...round], ground: { solids: every }, solids: lights(every), lamps: [...s.lamps, ...LIT.map(([x, y, z, power]) => ({ at: [x, y, z] as V3, colour: WARM, power, reach: 9, kind: 'lamp' as const }))], lights: { clock: 18.1, bearing: 119, open: 0.45 },
     marks: { start: { at: { x: 1, y: 50.03, z: 0 }, facing: -Math.PI / 2 } }, box: { min: { x: -13, y: 45, z: -7 }, max: { x: 15, y: 53, z: 7 } },
   };
 };
@@ -180,7 +185,7 @@ export const theatre: BuildPlace = async () => {
 export const HOLE = { x0: 4, x1: 12.3, z0: 3, z1: 10.9 } as const;
 export const RUBBLE = { out: 12, wall: 5.7, edge: 0.4, low: 11, tall: 8 } as const;
 /** the front of what was the house is z = 0 here, and the terrace goes on to z = 22 */
-export const street: BuildPlace = () => {
+export const street: BuildPlace = async () => {
   const s = new Shape(), city = new Shape(), { side } = BLOCK, { out, wall, edge } = RUBBLE, deep = (z: number): number => wall + ((edge - wall) * z) / out;
   const all: [Solid, Paint][] = [[block(-26, HOLE.x0, -2, 0, -14, 22, 'floor'), PAVE], [block(HOLE.x1, 26, -2, 0, -14, 22, 'floor'), PAVE], [block(HOLE.x0, HOLE.x1, -2, 0, -14, HOLE.z0, 'floor'), PAVE], [block(HOLE.x0, HOLE.x1, -2, 0, HOLE.z1, 22, 'floor'), PAVE], [block(-26, 26, 0, 1.1, 21.6, 22), OLD], [block(-32, -16, 0, 41, -16, 2), { ...OLD, tint: [0.8, 0.86, 0.84] }], [block(16, 34, 0, 57, -17, 1), { ...NEW, tint: [1, 0.86, 0.76] }], [block(-40, 40, 0, 74, -24, -17), { scan: 'rock-dark', grime: 0.8 }]];
   // the hill, four floors high, and what has slid off it on to the terrace: a step a metre, with slabs, bricks and beams over all of it
@@ -195,8 +200,10 @@ export const street: BuildPlace = () => {
   for (const [x, z, turn, tip] of [[6.4, 6.6, 20, 0.7], [9.8, 7.8, -35, 0.95]] as const) s.at([x, -3.2, z], turn, () => s.box([-0.45, -3.4, -0.45], [0.45, 3.4, 0.45], OLD), new Quaternion().setFromEuler(new Euler(tip, 0, 0.3)));
   for (let i = 0; i < 46; i++) { const u = dice(i, 21), along = i % 4, x = along === 0 ? x0 : along === 1 ? x1 : x0 + (x1 - x0) * u, z = along === 2 ? z1 : along === 3 ? z0 : z0 + (z1 - z0) * u, w = 0.2 + 0.55 * dice(i, 22), d = 0.18 + 0.4 * dice(i, 23); s.at([x + 0.5 * (dice(i, 24) - 0.5), 0.02, z + 0.5 * (dice(i, 25) - 0.5)], 360 * dice(i, 26), () => s.box([-w, -0.1, -d], [w, 0.12, d], i % 3 ? PAVE : OLD), new Quaternion().setFromEuler(new Euler((dice(i, 27) - 0.5) * 0.8, 0, (dice(i, 28) - 0.5) * 0.8))); if (i % 3 === 0) s.tube([[x, -0.5, z], [x + 0.5 * (dice(i, 29) - 0.5), -0.75 - 0.5 * dice(i, 30), z + (along === 2 ? -0.4 : along === 3 ? 0.4 : 0.2)]], 0.014, IRON, 5, true); }
   for (let i = 0; i <= 5; i++) { const x = x0 - 0.3 + i * 1.78, lean = 0.35 * (dice(i, 31) - 0.35); s.tube([[x, 0, z1 + 0.55], [x + lean, 1.05, z1 + 0.55 - lean]], 0.035, IRON, 7, true); if (i && i !== 3) s.tube([[x - 1.78 + 0.35 * (dice(i - 1, 31) - 0.35), 1.02, z1 + 0.5], [x + lean, 1.05, z1 + 0.55 - lean]], 0.03, IRON, 7, true); }
-  for (const x of [-9, 0, 9]) { s.box([x - 0.05, 0, 20.45], [x + 0.05, 3.4, 20.55], IRON); s.box([x - 0.14, 3.3, 20.3], [x + 0.14, 3.55, 20.6], { scan: 'plain', tint: [1, 0.75, 0.45], glow: 0.8 }); s.lamp({ at: [x, 3.2, 20.4], colour: WARM, power: 16, reach: 12, kind: 'lamp' }); }
-  city.at([0, 0, -BLOCK.front], 0, () => around(city, -BLOCK.down, carried(BLOCK.down + 1.5))); around(city, 0, ACROSS as Parameters<typeof around>[2]); const solids = [...all.map(([b]) => b), /* nobody gets in: it stands full of air that cannot be walked through */ block(HOLE.x0 - 0.2, HOLE.x1 + 0.2, -2, 6, HOLE.z0, HOLE.z1 + 0.7, 'pass')];
+  for (const x of [-9, 0, 9]) { s.box([x - 0.05, 0, 20.45], [x + 0.05, 3.4, 20.55], IRON); s.box([x - 0.14, 3.3, 20.3], [x + 0.14, 3.55, 20.6], { scan: 'plain', tint: [1, 0.75, 0.45], glow: 0.8 }); s.lamp({ at: [x, 3.2, 20.4], colour: WARM, power: 24, reach: 13, kind: 'lamp' }); }
+  const held = carried(BLOCK.down + 1.5), round = new Group(), clock = 18.3, seen = [-10, -4, 0, 5, 10]; city.at([0, 0, -BLOCK.front], 0, () => around(city, -BLOCK.down, painted() ? sloping(held) : held)); if (!painted()) around(city, 0, [...ACROSS]);
+  else { const a = airAt(clock, 0.45, 0.8), old = dressed(seen.map((x): P3 => [x, 1.7, 15 + BLOCK.front]), a, -BLOCK.down, held, { y: 0, x: 26, z0: BLOCK.front - 14, z1: BLOCK.front + 22 }); old.position.z = -BLOCK.front; round.add(old, dressed(seen.map((x): P3 => [x, 1.7, 15]), a, 0, [...ACROSS])); }
+  const solids = [...all.map(([b]) => b), /* nobody gets in: it stands full of air that cannot be walked through */ block(HOLE.x0 - 0.2, HOLE.x1 + 0.2, -2, 6, HOLE.z0, HOLE.z1 + 0.7, 'pass'), ...ROOM];
   // he and she, ten metres from one another, out of reach of all of it
-  return { look: { shapes: { street: s, city } }, ground: { solids }, solids: lights(all.map(([b]) => b)), lamps: s.lamps, lights: { clock: 18.6 }, marks: { start: mark(-4.6, 0, 14.6, Math.PI / 2), zhen: mark(5.4, 0, 15.6, 2.6) }, box: { min: { x: -14, y: -0.5, z: out }, max: { x: 14, y: 2, z: 21.4 } } };
+  return { look: { shapes: { street: s, city } }, ground: { solids }, solids: lights(all.map(([b]) => b)), things: [...await laid(SAVED), round], lamps: [...s.lamps, ...BROUGHT], lights: { clock, open: 0.4 }, marks: { start: mark(-4.6, 0, 14.6, Math.PI / 2), zhen: mark(5.4, 0, 15.6, 2.6), 'zhen-eye': mark(6.75, 0, 14.35, 0) }, box: { min: { x: -14, y: -0.5, z: out }, max: { x: 14, y: 2, z: 21.4 } } };
 };

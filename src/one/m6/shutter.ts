@@ -5,8 +5,8 @@ import type { Beat, Game, Lens, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { Shape } from '../../look/parts/shape';
 import type { Residents } from '../residents';
-import { ROLES } from '../m3/folk';
-import { headed, Standing } from '../standing';
+import type { Standing } from '../standing';
+import { Cast } from './cast';
 import type { HeroState } from '../../hero/state';
 import { made } from './homes';
 import { COUNT } from './more';
@@ -48,7 +48,7 @@ export const c8: Beat = ({ game }) => {
       return t > AT.over ? 'done' : 'on';
     },
     draw(dt) {
-      if (!kang) { kang = new Standing(game.scene, ROLES.kang, { ...at(-0.1, -0.3), facing: Math.PI }); const k = kang; k.st.load = { how: 'back', heavy: 1, tired: 0.8, brace: 1 }; k.looks = () => game.hero.pos; k.speaks = () => t > AT.line && t < AT.turns; void headed(k.body, 'kang'); }
+      if (!kang) { kang = Cast.of(game).take('kang', done, { ...at(-0.1, -0.3), facing: Math.PI }); const k = kang; k.st.load = { how: 'back', heavy: 1, tired: 0.8, brace: 1 }; k.looks = () => game.hero.pos; k.speaks = () => t > AT.line && t < AT.turns; }
       // (bent under it, both hands flat against the steel; with the bar it is out of his hands)
       const edge = shutter.open - 0.03, goes = t > AT.goes; kang.st.contact = goes ? undefined : { weight: 1, left: { ...at(-0.55, 0, edge), palm: UP }, right: { ...at(0.35, 0, edge), palm: UP }, lean: 0.3 }; kang.tick(dt); kang.draw(dt);
       // she has the edge in her right hand; when it comes down she lets go and stands back
@@ -58,7 +58,8 @@ export const c8: Beat = ({ game }) => {
       }
       if (folk) { const back = t > AT.turns ? 0 : Math.PI; folk.put('boy', at(0.75, 3.1), back); folk.put('sister', at(2.15, 3), back); folk.tick(dt); folk.draw(dt); }
     },
-    lens: () => (t < AT.turns ? shot(at(-2.5, 5.9, 0.7), at(0.2, 0.6, 1.12), 40) : shot(at(2.9, 5.6, 1.75), at(-0.2, 0, 1.05), 38)),
-    stop() { gone = true; hush?.(); game.armed = was; shutter.open = STEEL.knees; kang?.stop(); her && game.zhen?.group.removeFromParent(); folk?.away('boy'); folk?.away('sister'); folk?.draw(0); },
+    // (an upright picture is opened so far that all three at the steel are in it)
+    lens: () => { const wide = game.camera.aspect < 1 ? 1.62 : 1; return t < AT.turns ? shot(at(-2.5, 5.9, 0.7), at(wide > 1 ? -0.45 : 0.2, 0.6, 1.12), 40 * wide) : shot(at(2.9, 5.6, 1.75), at(-0.2, 0, 1.05), 38 * wide); },
+    stop() { gone = true; hush?.(); game.armed = was; shutter.open = STEEL.knees; Cast.of(game).give('kang', done); her && game.zhen?.group.removeFromParent(); folk?.away('boy'); folk?.away('sister'); folk?.draw(0); },
   } satisfies Playing;
 };

@@ -3,13 +3,11 @@
 // (ground.ts). Its second deck breaks through later, so nothing of the story is fixed to it.
 //
 //   show('supper', 'none' | 'out' | 'creeps')    the table at the foot of the steps with four bowls; and they slide, all the same way, but for Kang's
-import { uniform } from 'three/tsl';
 import * as THREE from 'three/webgpu';
 import type { BuildPlace, Game, Mark } from '../../../pages/one/types';
 import type { Solid } from '../../core/place';
 import { openHomes, openStreet } from '../../look/catalogue/red-door';
 import { Green } from '../../look/green/green';
-import { hourAt, toSun } from '../../look/light/hours';
 import { Shape } from '../../look/parts/shape';
 import { neighbours as cityRound } from '../../look/stand/neighbours';
 import { terraceFolk, type Neighbour } from '../../look/street/folk';
@@ -17,6 +15,7 @@ import { streetLook } from '../../look/street/look';
 import { joinRails, type Front, type StreetPlan } from '../../look/street/plan';
 import { theatreOf, withTheatre } from '../../look/street/terrace';
 import { ALONG, TERRACE, spot } from '../../look/street/where';
+import { airAt } from './city';
 import { painted } from './furnish';
 
 const rail = (id: string, left: Front['left'], right: Front['right']): Front => ({ id, kind: 'rail', left, right, foot: [192, 192], top: 192, deep: 0, doors: [] });
@@ -49,7 +48,7 @@ const KANGS = 3, CREEP = { far: 0.13, secs: 4 } as const;
 export const terrace: BuildPlace = async () => {
   const { look, solids, lens, lamps, things } = streetLook(PLAN, theatreOf(PLAN, { leaves: 'new', open: true })), supper = new THREE.Group(), state = { how: 'none', since: -1 };
   // the city's own towers across the gorge and at both ends, in the same low sun
-  const round = new THREE.Group(); if (painted()) { const h = hourAt(CLOCK), k = 2 / Math.PI, v = (c: readonly number[], m: number) => uniform(new THREE.Vector3(c[0]! * m, c[1]! * m, c[2]! * m)); round.add(await cityRound('terrace', PLAN, lamps, { lit: uniform(0.3), power: uniform(0.5), sky: v(h.sky, k), ground: v(h.sun, 0.11 * k), sun: v(h.sun, k), way: v(toSun(h), 1), rim: uniform(14) })); }
+  const round = new THREE.Group(); if (painted()) round.add(await cityRound('terrace', PLAN, lamps, airAt(CLOCK)));
   if (painted()) {
     const props = await openStreet(), g = new Green(); for (const [name, s, q, up, yaw] of [['round-table', 0, 0, 0, 20], ['teapot', 0.02, 0.02, SUPPER.high, -40]] as const) g.at(spot(SUPPER.s + s, SUPPER.q + q, up), turn + yaw, () => props.put(g, name));
     const homes = await openHomes(), h = new Green(); for (const [i, [s, q]] of SEATS.entries()) h.at(spot(SUPPER.s + s, SUPPER.q + q), turn + 25 + i * 50, () => homes.put(h, 'wood-stool', { dirt: 0.4 }));
@@ -65,7 +64,7 @@ export const terrace: BuildPlace = async () => {
   });
   const rails = [...PLAN.fronts, ...joinRails(PLAN)].filter((f) => f.kind === 'rail'), low = foot + 0.2;
   return {
-    things: [...things, supper, round], look: { ...look, movers: bowls }, solids, lamps, lights: { clock: CLOCK, open: 0.14 }, lens: lens.map((b) => ({ ...b, tone: 'wall' as const })), gone: foot - 5,
+    things: [...things, supper, round], look: { ...look, movers: bowls }, solids, /* (the bulbs under the canopy, on whoever stands or sits before the door) */ lamps: [...lamps, { at: spot(DOOR - 0.5, 2.1, 2.7), colour: [1, 0.68, 0.38], power: 15, reach: 7, kind: 'lamp' }], lights: { clock: CLOCK, open: 0.14 }, lens: lens.map((b) => ({ ...b, tone: 'wall' as const })), gone: foot - 5,
     ground: { solids: [
       along(-22, 40, -4, 13, -1, 0, 'floor'), ...solids.filter((b) => b.y + b.hy > low).map((b): Solid => ({ ...b, tone: 'wall' })), ...rails.map((f) => between(f.left, f.right, 0.12, 1.12)),
       // the steps with their low walls, the uppermost one under Kang's mat; and the hall behind the door, where nobody goes just now
@@ -77,7 +76,7 @@ export const terrace: BuildPlace = async () => {
       start: at(5.6, 3.3, 0, RIGHT + 0.12), door: at(DOOR - 0.1, 3.5, 0, IN), kang: at(DOOR + 0.25, 0.62, SILL, TO), table: seat(0),
       supper: seat(1), fei: seat(2),
       // where the pictures of the talks are taken from, and what they look at (way.ts)
-      middle: at(SUPPER.s, SUPPER.q, 0, 0), 'supper-eye': at(SUPPER.s - 2.7, SUPPER.q + 2.5, 0, 0), 'bowls-eye': at(SUPPER.s - 0.3, SUPPER.q - 1.05, 0, 0), 'bowls-at': at(SUPPER.s + 0.12, SUPPER.q + 0.3, 0, 0), 'house-eye': at(DOOR - 4.4, 6.2, 0, 0), 'house-at': at(DOOR, 1.4, 0, 0),
+      middle: at(SUPPER.s, SUPPER.q, 0, 0), 'middle-eye': at(SUPPER.s - 0.5, SUPPER.q - 0.8, 0, 0), 'supper-eye': at(SUPPER.s - 2.7, SUPPER.q + 2.5, 0, 0), 'bowls-eye': at(SUPPER.s - 0.3, SUPPER.q - 1.05, 0, 0), 'bowls-at': at(SUPPER.s + 0.12, SUPPER.q + 0.3, 0, 0), 'house-eye': at(DOOR - 4.4, 6.2, 0, 0), 'house-at': at(DOOR, 1.4, 0, 0),
     },
     box: { min: { x: 158, y: 191, z: 38 }, max: { x: 174, y: 194, z: 58 } },
     states: { show(name, how) { if (name !== 'supper') return false; state.how = how; state.since = -1; supper.visible = how !== 'none'; return true; } },

@@ -11,15 +11,16 @@ import { angDiff } from '../../core/rng';
 import { OneOnOne } from '../../duel/one';
 import { send } from '../../foes/kinds';
 import type { Foe } from '../../foes/foe';
-import { HO } from '../../foes/clips/crew';
-import { Crowd, type One } from '../../kit/crowd';
-import { RESIDENTS } from '../../kit/apart-view';
 import { Step } from '../../kit/bouts/stands';
 import { StandView } from '../../kit/stand-view';
 import { M } from '../../metrics';
 import { Moves } from '../../moves/moves';
-import { Standing } from '../standing';
+import { RESIDENTS, type Resident, type Residents } from '../residents';
+import type { Standing } from '../standing';
+import { Cast } from './cast';
 import { AtWork, Fences } from './her';
+import { cartThings, painted } from './furnish';
+import { made } from './homes';
 import { sceneOf, stairOf, type CartMark, type StairMark } from './more';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), DT = M.tick, flat = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z);
@@ -31,7 +32,7 @@ export const ROOF = {
   /** he has the doorway while he is this near its middle (m) */ door: 1.35,
   /** he swings this near her, and faces her this far (m, rad): he has drawn on her */ draws: 3.4, off: 1,
   /** he has not swung for so long and is so far from her: she breaks off (s, m) */ calm: 1.2, away: 3.4,
-  /** one after another into the stair (s), and with him lending a hand */ apart: [2.4, 1.2], pace: 1.5, room: 0.9, most: 22,
+  /** one after another into the stair (s), and with him lending a hand */ apart: [2.4, 1.2], pace: 1.5, room: 0.9, most: RESIDENTS.length,
 } as const;
 export const CART = {
   /** the middle of it, in the crack */ at: V(-3, 0, 3.4), /** half as long as it is (m) */ long: 0.85,
@@ -57,14 +58,13 @@ export class Leaving {
     for (let i = this.all.length - 1; i >= 0; i--) if (this.all[i].i >= this.all[i].way.length) this.all.splice(i, 1);
     return went;
   }
-  get people(): One[] { return this.all.map((g) => ({ ...g.p, facing: g.facing })); }
 }
 
 /** the roof with everybody on it, from the end of the exchange until it goes */
 export class Roof implements Extra {
   mode: 'works' | 'drawn' = 'works'; t = 0; calm = 0; readonly leaving = new Leaving(); readonly squad: Foe[] = []; came = false; threads = 0;
   readonly one: OneOnOne; /** what he has in his arms */ carried = false; cracked = false; private helped = 0; private quiet = 0; private fell = 0; private stayed = 0; private readonly told = new Set<string>(); private readonly was: unknown;
-  private seen: unknown = null; private crowd: Crowd | null = null; private ho: Standing | null = null; private things: THREE.Group | null = null; private trunk: THREE.Mesh | null = null; private crack: THREE.Object3D | null = null; private stopped = false;
+  private seen: unknown = null; private leavers: Residents | null = null; private readonly names = new Map<Goes, Resident>(); private readonly were = new Map<Goes, Vec>(); private ho: Standing | null = null; private things: THREE.Group | null = null; private trunk: THREE.Object3D | null = null; private crack: THREE.Object3D | null = null; private stopped = false;
   constructor(readonly game: Game) {
     const { fight } = game; this.was = fight.moves; fight.moves = new Moves(fight, { does: (id) => id === 'stop' || id === 'slide' || id === 'listen' });
     const floor = new THREE.Group(); game.scene.add(floor);
@@ -130,17 +130,27 @@ export class Roof implements Extra {
   draw(): void { /* (with the beats, which know where between two ticks this is) */ }
   picture(dt: number, between: number): void {
     const { game, one, leaving } = this, { scene } = game;
-    if (!this.crowd) {
-      this.crowd = new Crowd(RESIDENTS); this.things = new THREE.Group(); const wood = new THREE.MeshStandardNodeMaterial({ color: 0x6a4a2c, roughness: 0.8 }), box = (w: number, h: number, d: number, x: number, y: number, z: number): THREE.Mesh => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wood); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; return m; };
-      const cart = new THREE.Group(); cart.position.set(CART.at.x, 0, CART.at.z); cart.rotation.set(0, 0, -0.16); cart.add(box(1.7, 0.08, 0.8, 0, 0.5, 0), box(1.7, 0.24, 0.05, 0, 0.66, 0.38), box(1.7, 0.24, 0.05, 0, 0.66, -0.38), box(0.9, 0.05, 0.05, 1.2, 0.62, 0.3), box(0.9, 0.05, 0.05, 1.2, 0.62, -0.3), box(0.5, 0.45, 0.5, -0.4, 0.78, 0), box(0.4, 0.3, 0.45, 0.25, 0.7, 0.05));
-      for (const z of [-0.46, 0.46]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.06, 20).rotateX(Math.PI / 2), wood); w.position.set(-0.3, 0.32, z); w.castShadow = true; cart.add(w); }
-      this.trunk = box(0.8, 0.42, 0.5, this.load.x, 0.21, this.load.z); this.crack = this.line(); this.things.add(cart, this.trunk, this.crack); scene.add(this.things, this.crowd.group);
-      this.ho = new Standing(scene, HO, { x: 1.7, z: 1.9, facing: -2.2 }); this.ho.looks = () => this.him;
+    if (!this.things) {
+      if (painted()) void made(game).then(({ all }) => { if (this.stopped) all.stop(); else this.leavers = all; }, (e: unknown) => console.warn('the people of the roof do not come:', e));
+      this.things = new THREE.Group(); const cart = new THREE.Group(); cart.position.set(CART.at.x, 0, CART.at.z); cart.rotation.set(0, 0, -0.1); this.trunk = new THREE.Group(); this.trunk.position.set(this.load.x, 0, this.load.z);
+      void cartThings().then((t) => { if (this.stopped) return; cart.add(...t.cart); this.trunk!.add(...t.trunk); }).catch((e: unknown) => console.warn('the cart does not come:', e));
+      this.crack = this.line(); this.things.add(cart, this.trunk, this.crack); scene.add(this.things);
+      this.ho = Cast.of(game).take('ho', this, { x: 1.7, z: 1.9, facing: -2.2 }); this.ho.looks = () => this.him;
     }
-    const h = game.hero.pos, y = game.hero.facing; if (this.trunk) { if (this.carried) this.trunk.position.set(h.x + Math.sin(y) * 0.55, h.y + 1.05, h.z + Math.cos(y) * 0.55); else if (this.helped > 0) this.trunk.position.set(1.5, 0.21, 0.4); else this.trunk.position.set(this.load.x, 0.21, this.load.z); }
+    const h = game.hero.pos, y = game.hero.facing; if (this.trunk) { if (this.carried) this.trunk.position.set(h.x + Math.sin(y) * 0.55, h.y + 0.82, h.z + Math.cos(y) * 0.55); else if (this.helped > 0) this.trunk.position.set(1.5, 0, 0.4); else this.trunk.position.set(this.load.x, 0, this.load.z); }
     this.crack!.visible = this.cracked; if (this.inDoor && this.mode === 'works') this.ho!.goes(0.35, 1.45, Math.PI); else this.ho!.goes(1.7, 1.9, -2.2); this.ho!.tick(dt); this.ho!.draw(dt);
-    this.crowd.draw(leaving.people, dt); one.draw(dt, between);
+    if (this.leavers) this.goes(this.leavers, dt); one.draw(dt, between);
   }
+  /** those who leave, each as one of the house's people for as long as he is on the roof */
+  private goes(them: Residents, dt: number): void {
+    const { names, were, leaving } = this; for (const [g, who] of names) if (!leaving.all.includes(g)) { them.away(who); names.delete(g); were.delete(g); }
+    for (const g of leaving.all) {
+      let who = names.get(g); if (!who) { const taken = new Set(names.values()), n = RESIDENTS.length; for (let i = 0; i < n && !who; i++) { const q = RESIDENTS[(this.turn + i) % n]; if (!taken.has(q)) { who = q; this.turn += i + 1; } } if (!who) continue; names.set(g, who); }
+      const was = were.get(g), speed = was && dt > 0 ? Math.min(ROOF.pace, flat(was, g.p) / dt) : 0; were.set(g, { ...g.p }); them.put(who, g.p, g.facing, { speed });
+    }
+    them.tick(dt); them.draw(dt);
+  }
+  private turn = 0;
   /** from corner to corner */
   private line(): THREE.Object3D {
     const pts: number[] = [], n = 44; for (let i = 0; i <= n; i++) { const u = i / n, j = Math.sin(i * 12.9) * 0.28, w = 0.05 + 0.09 * Math.abs(Math.sin(i * 7.3)); pts.push(-11.6 + 23.2 * u, 0.012, 7 - 9.5 * u + j - w, -11.6 + 23.2 * u, 0.012, 7 - 9.5 * u + j + w); }
@@ -149,7 +159,7 @@ export class Roof implements Extra {
   }
   stop(): void {
     if (this.stopped) return; this.stopped = true; const { game } = this; this.end(); this.one.end(); this.floor.removeFromParent(); game.fight.moves = this.was as typeof game.fight.moves;
-    this.things?.removeFromParent(); this.crowd?.group.removeFromParent(); this.ho?.stop(); game.extras.delete(this); roofs.delete(game);
+    this.things?.removeFromParent(); this.leavers?.stop(); Cast.of(game).give('ho', this); game.extras.delete(this); roofs.delete(game);
   }
 }
 const roofs = new WeakMap<Game, Roof>();

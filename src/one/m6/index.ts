@@ -4,7 +4,9 @@ import { film } from '../../../pages/one/film';
 import type { Beat, Mission } from '../../../pages/one/types';
 import { expectedTier } from '../../combat/balance';
 import { M6, type M6Beat } from './beats';
+import { below, Cast, type Who } from './cast';
 import { fall } from './fall';
+import { cartThings, painted } from './furnish';
 import { house, red, street, theatre } from './ground';
 import { herBody } from './her';
 import { cart, exchange, free } from './roof';
@@ -24,8 +26,9 @@ export const mission: Mission = {
   scenes: { door: null, race: 'way-up', 'last-scene': null, exchange: 'stair-head', c7: null, 'open-room': 'fall', 'old-floors': 'quiet-floor', theatre: null, c8: null, 'another-hand': null }, streets: { door: 'street-before' }, retry: { exchange: 'stair-head' }, after: 'street-after', ends: 'start',
   async opened(game) {
     game.fight.fighter.grow(LEVEL, expectedTier(LEVEL));
-    if (game.id === 'terrace') await neighbours(game);
-    if (game.id === 'block' || game.id === 'theatre' || game.id === 'street') game.zhen = await herBody();
+    const who: Partial<Record<string, readonly Who[]>> = { terrace: ['kang', 'yun', 'fei'], block: ['yun', 'ho'], theatre: ['kang'] };
+    await Promise.all([game.id === 'terrace' && neighbours(game), painted() && Cast.of(game).peopled(who[game.id] ?? []), game.id === 'block' && cartThings().catch(() => null)]);
+    if (game.id === 'block' || game.id === 'theatre' || game.id === 'street') { game.zhen = await herBody(); below(game, game.zhen); }
   },
   /** as short as they can be for now: the ride down the hoist, the two films, and the last lines of the show */
   plain: ['platform', 'last-scene', 'c7', 'c8'] satisfies M6Beat[],

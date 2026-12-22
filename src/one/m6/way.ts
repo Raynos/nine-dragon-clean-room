@@ -2,6 +2,7 @@
 // theatre with a child on each arm, and the street. The first ones are as short as they can be for now (index.ts, `plain`).
 import * as THREE from 'three/webgpu';
 import type { Beat, Game, Playing } from '../../../pages/one/types';
+import { survivors } from './after';
 import type { Vec } from '../../core/hook';
 import { rooms, Theatre } from '../../kit/rooms/seats';
 import type { View } from '../../kit/room';
@@ -76,11 +77,11 @@ export const out: Beat = ({ game, fresh }) => {
 };
 /** Step 15. She stands ten metres off and looks at her left hand. There is nothing to press but talk */
 export const hand: Beat = ({ game }) => {
-  game.put('start'); const her = game.marks.zhen; let t: Playing | null = null, body: AtWork | null = null, wait = 0;
-  const opens = (): void => { t ??= tells(game, { id: 'another-hand', who: [['zhen', 'zhen']] }, []); };
+  game.put('start'); const over = survivors(game); const her = game.marks.zhen; let t: Playing | null = null, body: AtWork | null = null, wait = 0, up = false;
+  const opens = (): void => { t ??= tells(game, { id: 'another-hand', who: [['zhen', 'zhen']], /* (she doesn't turn round to him: her face is seen from her other side, unless he stands there) */ ...(near(game.hero.pos, game.marks['zhen-eye'].at, 1) ? {} : { cuts: { know: { eye: 'zhen-eye', at: 'zhen', up: [1.42, 1.38], fov: 36 } } }) }, []); };
   return {
-    get hands() { return t ? 'none' as const : 'walk' as const; }, tick(dt) { wait += dt; if (t) return t.tick(dt); if (near(game.hero.pos, her.at, 2.6)) opens(); return 'on'; }, use: () => (!t && near(game.hero.pos, her.at, 12) && wait > 1 ? { at: her.at, word: 'Talk', press() { opens(); } } : null),
-    draw(dt) { if (!game.zhen) return; if (!body) { game.scene.add(game.zhen.group); body = new AtWork(game.zhen, { pos: her.at, facing: her.facing }); } body.draw(dt); }, lens: (dt) => t?.lens?.(dt) ?? null, body: (dt) => t?.body?.(dt) ?? null, stop() { t?.stop(); },
+    get hands() { return t ? 'none' as const : 'walk' as const; }, tick(dt) { up = true; wait += dt; if (t) return t.tick(dt); if (near(game.hero.pos, her.at, 2.6)) opens(); return 'on'; }, use: () => (!t && near(game.hero.pos, her.at, 12) && wait > 1 ? { at: her.at, word: 'Talk', press() { opens(); } } : null),
+    draw(dt) { if (!game.zhen || !up) return; if (!body) { game.scene.add(game.zhen.group); body = new AtWork(game.zhen, { pos: her.at, facing: her.facing }); } body.draw(dt); }, lens: (dt) => t?.lens?.(dt) ?? null, body: (dt) => t?.body?.(dt) ?? null, stop() { t?.stop(); over(); },
   };
 };
 export { talk, waits };
