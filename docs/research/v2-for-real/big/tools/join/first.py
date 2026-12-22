@@ -1,5 +1,5 @@
 """The one line that heads every report on a joined city.   python first.py [try]
-It only gathers what the checks wrote down for this very city: tested as drawn, pins that are clamps, pieces that hang, feet over an edge, feet that slide, ways on foot. A check that did not run says so; it never counts as 0. Writes state.json too: ways, places, houses and homes, each with how many of all are open; whoever publishes a city takes a new one only if none of them got worse.
+It only gathers what the checks wrote down for this very city: tested as drawn, pins that are clamps, pieces that hang, feet over an edge, feet that slide, ways on foot. A check that did not run says so; it never counts as 0. Writes state.json too: ways, places, houses and homes, each with how many of all are open; the files of this city; and storm: passed true, false, or null as long as storm.json is missing, which only a storm of the whole city writes ({version, passed, note}); whoever publishes a city takes a new one only if none of them got worse.
 Before the lock: 100%, then 0 four times, then all ways. Writes the line into versions.json. A collapse run adds of itself whether the load from leaning was counted."""
 import json, os, sys
 def line(get,name):
@@ -16,6 +16,6 @@ if __name__=='__main__':
     os.replace(t,D+'/versions.json'); f,h=get('floors'),get('homeways'); n=lambda l:[sum(l),len(l)]
     if f and h:      # state.json: the numbers that must not get worse from join to join, each [good, all]
         one=[p['how']=='reached' for p in f['places'] if set(p['missions'].split())&set('123456')]
-        with open(D+'/state.json','w') as o: json.dump(dict(version=V['id'],commit=V['commit'],ways=n([w[1] for w in f['ways']]),places=n([p['how']=='reached' for p in f['places']]),places_levels_1_to_6=n(one),houses=[sum(h['houses'][k][j] for k in ('below','above')) for j in ('reached','houses')],homes=h.get('lock')),o)
+        with open(D+'/state.json','w') as o: json.dump(dict(version=V['id'],commit=V['commit'],ways=n([w[1] for w in f['ways']]),places=n([p['how']=='reached' for p in f['places']]),places_levels_1_to_6=n(one),houses=[sum(h['houses'][k][j] for k in ('below','above')) for j in ('reached','houses')],homes=h.get('lock'),storm=(get('storm') or dict(passed=None,note='not run yet')),files={k:p if os.path.exists(p) else None for k,p in ((k,f"{os.path.dirname(D)}/{n_}-{V['id']}.json") for k,n_ in (('pieces','city'),('painted','city-drawn'),('coloured','city-drawn-coloured'),('ways','ways')))}),o)
         print('STATE:',open(D+'/state.json').read())
     print('FIRST LINE:',V['first'])

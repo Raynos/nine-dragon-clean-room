@@ -1514,6 +1514,20 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | the west gate | 82% used | skeleton, 70436653 |
 | porters' stair | 90% against tipping, tested without the | stairs, 8b3836af |
 | | station; a heavier foot is to follow | |
+| Sparrow Town | 94% and 95%: the beam d.spam2.0.7.needleb, | under, e41b4b3c |
+| | the wall d.spr0.0.4.homesb | |
+| the river bars | 96%, 92% and 84% on d.bars.post5, 2 and 3 | under, e41b4b3c |
+| the Court | 92% and 90% on the piers d.courtup0.5.2 | under, e41b4b3c |
+| | and 0.4.2; rock at its edge asked 0.53 to | |
+| | 0.77 MPa, 0.5 assumed | |
+| the hearth | 91% and 87% on its roof beams, tested | under, e41b4b3c |
+| | without the railway's leg | |
+| the Lid | 88% | under, e41b4b3c |
+| Hum Street | 86%, the switch hall 83% | under, e41b4b3c |
+| the Foundry | 84% on the gate's foot, 82% in the south | under, e41b4b3c |
+| Coffin Row | 82% | under, e41b4b3c |
+| hung streets | hold only if the rock takes 35 kPa round | under, a hand sum |
+| | each beam; nobody has measured that | |
 | whole city | 9 pins hold like clamps | pins.py, 910b377b |
 | whole city | 7 feet stood over an edge | edges.py, 910b377b |
 
@@ -1523,6 +1537,14 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 |---|---|---|
 | high bridges | sliding shoes go to 245% and 213% with | bridges, 2281d159 |
 | E and W | the real Gauge; being mended | |
+| d.tem0, Temple | 220 of 3,773 blocks fell, with the Kitchen | under, e41b4b3c |
+| Street | Line; a back wall is drawn, not tested yet | |
+| d.tie*, thin | 35 of 1,019 fell; mended, runs tonight | under, e41b4b3c |
+| towers' bridges | | |
+| Foundry, west | 227 of 8,130 fell under the old railway; | under, e41b4b3c |
+| | not run with the new one yet | |
+| the Red Door's | 86 to 88% in five houses, 85% allowed | under, e41b4b3c |
+| neighbours | (strict test) | |
 | arch to gauge | its hall falls when the span is cut into | bridges, 992822e3 |
 | | blocks at other places; being mended | |
 
