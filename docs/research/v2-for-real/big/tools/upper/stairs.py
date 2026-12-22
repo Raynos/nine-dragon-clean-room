@@ -92,6 +92,8 @@ def unpaint(st):
         k=len(DR)+len(LAMP); DR[:]=[q for q in DR if not old(q)]; LAMP[:]=[q for q in LAMP if not (min(abs(q[3]-2.25),abs(q[3]-2.4))<1e-6 and mine(q))]; n+=k-len(DR)-len(LAMP)
     return n
 # ------------------------------------------------------------------ 1. the six wall stairs
+SLOT=(.5,1.2)                                           # how deep a heel's slot is in sound rock: at its shallowest, and on average over a storey. What it carries it carries by bond on both sides and the back, with nothing resting on the slot's bottom: at most 0.4 MPa asked, 1.5 times safe, on faces roughened 3 mm
+ROOMS_BEHIND=('Wgorge4.3.0','Wgorge4.3.1','Wgorge5.2.0','Warm2.3.2','Egorge3.3.0','Egorge3.3.2','Egorge4.3.1')      # stack.storey.heel: here others have built in the rock right behind, and the slot stays as deep as it was
 FIN=1.; STREET=5.; SLAB=.5; WELLW=5.4; TOE=2.                     # a fin's thickness, how far the street hangs out, a floor's thickness, clear width of a stairwell
 class Stack:
     """where one stack stands: a straight frame along its front (u from the outer face of the first fin, d into the hill from the front of the street), its shelves, and the real rock behind it"""
@@ -136,7 +138,7 @@ def house_A(st,skin='stone',left=True,flip=False,grow=0.,first=5.6,flights=6,up=
         for j in range(n): f.box('wall',fins[j][k],(u0,u1),(STREET,dk),(lo(j),lv[j+1]),on=[fins[j-1][k]] if j else on,col=sk.get('fin',OLD),**kw)
         if up is None: f.box('wall',f'{fins[-1][k][:-7]}st_cap{k}',(u0,u1),(STREET,dk-1.5),(yt,yt+1.5),on=[fins[-1][k]],col=sk.get('fin',OLD),**kw)      # it ends 1.5 m before the hill, so that one can walk round it
         for j in range(n):                               # the heel: at every storey the fin goes on into a slot cut 2 m deep in the cliff, stands on the rock there and is bolted to it. In a storm a top heel is drawn out of the hill with up to 6.5 MN, twice its weight: at the end of each slot two bars of 30 mm in every metre of height go 3 m on into the rock (270 kN each: 64% used; the rock they hold on to, at 35 kPa: 85%). They lie in the rock and are not drawn; nobody may cut a passage within 5 m behind a heel
-            y=lv[j]; r=S.rock(u0,u1,y+(1. if j==0 else 0.))+TOE; rk=r-TOE; r=far(st,'heel',k,min(r,17.6) if r<18.6 else r)
+            y=lv[j]; r=S.rock(u0,u1,y+(1. if j==0 else 0.))+TOE; rk=r-TOE; back=[S.rock(u0,u1,v) for v in np.arange(lo(j)+.5,lv[j+1],1.)]; r=max(r,max(back)+SLOT[0],sum(back)/len(back)+SLOT[1]) if max(back)<40 and f'{st[5:]}.{j}.{k}' not in ROOMS_BEHIND else r; r=far(st,'heel',k,min(r,17.6) if r<18.6 else r)
             if rk<40 and r-rk>.4 and r-dk>.3: id=f'{st}.{wi if k in (wi,wi+1) else oi}.{j}.st_heel{k}'; f.box('wall',id,(u0,u1),(dk-.01,r),(lo(j),lv[j+1]),on=[fins[j][k],*(h for h in [fins[j-1][k].replace('st_fin','st_heel')] if j and h in IX),'rock'],col=sk.get('fin',OLD),pin=[f'rock:{id}:*'],**kw)
             else: LOOSE.append((st,k,j))
     # the shelves
@@ -343,7 +345,7 @@ def ring_stair(T,j,i0,skin,floor=False,vault=False):
     elif floor:
         for q in (0,1): c,s,yw=ring(ri-.3,ro,ya-1.6,ya-(.4 if q==0 else 0.),i0+q,2*hl+.3 if q==0 else 1.8,True); X(q,add('foundation',f'{tag}.foot{q}',c,s,yw,on='rock',clear=[f'{nm}.floor'],col=CONC,g=G(q),**kw)) if q==0 else add('foundation',f'{tag}.foot{q}',c,s,yw,on='rock',clear=[f'{nm}.floor'],col=CONC,g=G(q),**kw)
         if fl:                                            # the floor of the hollow lies a hand higher than the rock round it, and there is water on both: between floor and landing one would stand 0.65 m deep. A slab at the height of the floor closes the gap
-            e=fl['size'][0]/2/max(abs(math.cos(th(i0))),abs(math.sin(th(i0))))+.04; c,s,yw=ring(e,ri-.02,ya-.4,ya,i0,2*hl,True)
+            e=fl['size'][0]/2/max(abs(math.cos(th(i0))),abs(math.sin(th(i0))))+.01; c,s,yw=ring(e,ri-.02,ya-.4,ya,i0,2*hl,True)
             if ri-e>.3: add('foundation',f'{tag}.apron',c,s,yw,on='rock',clear=[f'{nm}.floor',ids[0],f'{tag}.foot0'],mat=0,col=sk['step'],g=f'{tag}.apron',**kw)
     else: X(0,stub(0,ya,ri+.2,j)); X(1,stub(1,ya,ri+.2,j))
     X(ns,stub(ns,yb,ri+.2,j+1))

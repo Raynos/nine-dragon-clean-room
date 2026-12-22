@@ -96,7 +96,7 @@ def street_things(at,w,y,f,H,yw,dd,rn):
     if y<-170 and rn.random()<.34:
         c=rn.choice(NEON[:3]); h=rn.uniform(8,13); u=rn.choice((-1,1))*w*.42; x,z=at(u,.3); dress((x,y+5.5+h/2,z),(2.4,h,.4),yw+90,4,c,dist=dd,seed=rn.randrange(999))
         for q in (.2,.5,.8): x,z=at(u,-1.4); lamp(x,y+5.5+h*q,z,c,13,dd,22.)
-    if rn.random()<.5: x,z=at(rn.uniform(-w*.4,w*.4),f-rn.uniform(1.6,3.6)); person(x,y,z,rn)
+    if rn.random()<.5: u,v=rn.uniform(-w*.4,w*.4),f-rn.uniform(1.6,3.6); x,z=at(u,max(v,.6) if f>0 else v); person(x,y,z,rn)      # f over 0: the shops stand f back from an edge at 0. Nobody stands nearer than 0.6 m to it: on the narrow galleries they stood in the air
 def person(x,y,z,rn=R,col=None,umb=None):
     c=col or rn.choice([(.05,.05,.06),(.10,.08,.07),(.16,.15,.14),(.07,.09,.13),(.2,.06,.05)]); yw=rn.uniform(0,180); b=lambda cy,s,k,m=12: DR.append((0,(x,y+cy,z),s,yw,m,k,0,(),0,None))
     b(.41,(.30,.82,.20),(.04,.04,.045)); b(1.08,(.44,.62,.26),c); b(1.02,(.56,.44,.20),c); DR.append((4,(x,y+1.60,z),(.10,.14,.11),0,12,(.30,.20,.15),0,(),0,None))
@@ -183,24 +183,19 @@ def seat(name,p,q,top,w,on,dep=1.8,out=1.4,into=.6,dist=None):
     else: return [],[]
     L=math.dist(p,q); u=((q[0]-p[0])/L,(q[1]-p[1])/L); m=(out-into)/2; add('beam',name,(p[0]+u[0]*m,top-dep/2,p[1]+u[1]*m),(w,dep,out+into),math.degrees(math.atan2(-u[1],u[0]))+90,on=[on],col=CONC,g=name,dist=dist,fix=holds); return [name],[tw+'.*'] if tw in TOWER else holds
 DECK=.45      # metres of concrete
+BARE={'drum.5.31.29','drum.5.31.30'}      # galleries outside a tower without hut and things: mission 6 ends on these two (Tao at 165.6, -54, 126.2, Zhen at 162.0, -54, 117.5), about 20 x 4.7 m, with the fallen Red Door across the gorge
 LANDINGS={'drum E-54':(4,5,6,7,8),'drum E-147':(1,2,3,4)}      # where the hall of a bridge is left open, about 9 m long, to land there from the air (mission 4). The first and the last length have a low rail; between them, 4.6 to 5.7 m, there is none
 def tin(gap,mx,y,mz,L,h,w,yw,dd):
     """a strip of painted tin along a bridge's roof, left out over a landing place"""
     a=math.radians(yw)
     for p,r in (((-L/2,gap[0]),(gap[1],L/2)) if gap else ((-L/2,L/2),)): u=(p+r)/2; dress((mx+math.cos(a)*u,y,mz-math.sin(a)*u),(r-p,h,w),yw,3,TIN,dist=dd)
-def roofed(name,mx,mz,y,L,w,yw,dist=None,clear=(),seams=()):
+def roofed(name,mx,mz,y,L,w,yw,dist=None,clear=()):
     """the timber hall of a covered bridge, open at both ends so that one walks through: a latticed wall along each side and a roof across, in lengths of under 3 m with a gap between, so that the bridge can bend under them: at 4 m the walls bent with it and sheared off"""
     q=P[IX[name]]
     if q['kind']=='truss': q['rho']=round(1.1+24.5*DECK/q['size'][1],2)      # under a hall a steel span has a concrete deck, inside the 0.5 m of paving that is drawn. In bare steel the storm from the side tips the empty bridge off its bearings (0.56 to 0.77 by hand); with the deck its weight alone holds it, 1.5 times or more
     # the lengths end where the span is cut into blocks for the test. All the bending of a block sits in the seam between two, and a wall across a seam got 2.2 times what it has in truth (174% for 79%). So the test cannot judge what the bending does to the walls: that is summed by hand in SKELETON.md
     S=q['size'][0]; nb=max(1,math.ceil(S/6-1e-9)) if q['kind']=='truss' else 1
-    # seams: into how many lengths the test cuts the span, for example (7,13) in big and in small blocks. Then no wall runs across a seam of either. Where two seams lie less than 1 m apart the hall stays open there: a slit to look out, with a rail
-    ends=sorted({-L/2,L/2}|{-S/2+S*m/n_ for n_ in seams or (nb,) for m in range(1,n_) if abs(-S/2+S*m/n_)<L/2-.5}); LEN=[(p+(r-p)*(m+.5)/k,(r-p)/k-.2) for p,r in zip(ends,ends[1:]) if not seams or r-p>1. for k in (max(1,math.ceil((r-p)/2.8)),) for m in range(k)]; a=math.radians(yw); at=lambda u,v:(mx+math.cos(a)*u+math.sin(a)*v,mz-math.sin(a)*u+math.cos(a)*v)
-    for p,r in zip(ends,ends[1:]):      # a rail and a sill across each slit, both sides, so that nobody walks out of it
-        if seams and r-p<=1.:
-            for e in (-1,1):
-                x,z=at((p+r)/2,e*(w/2-.1))
-                for h_ in (.12,.55,1.05): dress((x,y+h_,z),(r-p+.3,.08,.1),yw,11,WOOD,dist=dist)
+    ends=sorted({-L/2,L/2}|{-S/2+S*m/n_ for n_ in (nb,) for m in range(1,n_) if abs(-S/2+S*m/n_)<L/2-.5}); LEN=[(p+(r-p)*(m+.5)/k,(r-p)/k-.2) for p,r in zip(ends,ends[1:]) for k in (max(1,math.ceil((r-p)/2.8)),) for m in range(k)]; a=math.radians(yw); at=lambda u,v:(mx+math.cos(a)*u+math.sin(a)*v,mz-math.sin(a)*u+math.cos(a)*v)
     for i,(u,l) in enumerate(LEN):
         if i in LANDINGS.get(name,()):
             for e in (-1,1) if i in (LANDINGS[name][0],LANDINGS[name][-1]) else ():
@@ -293,8 +288,8 @@ def cliff_streets(name,k,j,s0,s1,lv=None,step=19.,bay=8.4,open=False,style=None,
 # ------------------------------------------------------------------ hollow towers: a concrete drum, a radial wall between every two homes, ring streets on flared brackets
 HT={}
 RINGS={'lantern','drum','gauge'}                                       # the towers that are poured in level rings by now; one is added when it has passed its test. The others keep the joints they had
-def hollow_new(name,TL,rim,n,hd,lg,tw=3.,helix=0.,first=1,fill=.8,lit=.42,bare=(),low=None,windows=(2,3,8,9,14,15,20,21),baseways=(),label=None,hue=(1.,.55,.2),signs={},fin=(1.6,1.2),tie=(1.6,2.4),belts=(),portal=0.,core=0.,freeledge=False,onfloor={},joints=(),mid=False):
-    x,z,Ro,d=TOWER[name]; HT[name]=dict(mid=mid,joints=joints,onfloor=onfloor,fin=fin,tie=tie,belts=belts,portal=portal,core=core,freeledge=freeledge,name=name,x=x,z=z,Ro=Ro,d=d,TL=TL,rim=rim,n=n,hd=hd,lg=lg,tw=tw,helix=helix,first=first,fill=fill,lit=lit,bare=bare,low=low,win=windows,ways=baseways,doors={},gal={},hue=hue,signs=signs); return HT[name]
+def hollow_new(name,TL,rim,n,hd,lg,tw=3.,helix=0.,first=1,fill=.8,lit=.42,bare=(),low=None,windows=(2,3,8,9,14,15,20,21),baseways=(),label=None,hue=(1.,.55,.2),signs={},fin=(1.6,1.2),tie=(1.6,2.4),belts=(),portal=0.,core=0.,freeledge=False,onfloor={},joints=(),mid=False,crown={}):
+    x,z,Ro,d=TOWER[name]; HT[name]=dict(crown=crown,mid=mid,joints=joints,onfloor=onfloor,fin=fin,tie=tie,belts=belts,portal=portal,core=core,freeledge=freeledge,name=name,x=x,z=z,Ro=Ro,d=d,TL=TL,rim=rim,n=n,hd=hd,lg=lg,tw=tw,helix=helix,first=first,fill=fill,lit=lit,bare=bare,low=low,win=windows,ways=baseways,doors={},gal={},hue=hue,signs=signs); return HT[name]
 def level(T,j,i): return T['TL'][j]+(T['helix']*i/T['n'] if j else 0.)
 def sector(T,px,pz): return int(math.floor((math.atan2(pz-T['z'],px-T['x'])%(2*math.pi))/(2*math.pi)*T['n']))%T['n']
 def door_open(T,j,i,H): return H<4 and (j,i) in T['doors']
@@ -371,8 +366,10 @@ def hollow_build(T):
             if T['helix']: x_,z_=at(-Wf/2+.5,lg/2); st=T['helix']/n; dress((x_,y0-st*.5-.02,z_),(1.,st,lg),yw,2,STONE,dist=dd)
             if door or i in T['bare'] or T['helix'] and j==1 and i<=T['ways'][0]: lamp(*[at(0,lg+2)[0],y0+4.,at(0,lg+2)[1]],i=5,d=dd); lamp(*[at(0,lg-2)[0],y0+4.,at(0,lg-2)[1]],i=4,d=dd); continue
             hx=random.Random(f'{name}{j}.{i//2}'); room=min(Y[j+1]-max(T['tie'][1],2.4)-.95,rm_-1.05,y0+24)-y0
-            if room<3.5 or hx.random()>T['fill']: tree(*[at(0,lg+3)[0],y0,at(0,lg+3)[1]]) if room>3 and y0>-60 else None; lamp(at(0,lg+1)[0],y0+4,at(0,lg+1)[1],i=2.,d=dd); continue
-            hh=room if random.Random(f'h{name}{j}.{i//3}').random()<.45 else min(room,hx.choice((4.2,7.2,7.2,10.2,13.2))); rm2=(rc+rb-.15)/2; wd_=lambda r:2*r*math.tan(math.pi/n)-ft-.06; hc=rn.choice(HOME)      # the bay widens outwards, so the back half of a home is wider than the front: both touch the walls that carry them
+            up_=T['crown'].get(i) if j==nl-1 else None      # houses on the top street, open to the sky: they rise over the rim
+            if up_: room=up_
+            elif room<3.5 or hx.random()>T['fill']: tree(*[at(0,lg+3)[0],y0,at(0,lg+3)[1]]) if room>3 and y0>-60 else None; lamp(at(0,lg+1)[0],y0+4,at(0,lg+1)[1],i=2.,d=dd); continue
+            hh=room if up_ or random.Random(f'h{name}{j}.{i//3}').random()<.45 else min(room,hx.choice((4.2,7.2,7.2,10.2,13.2))); rm2=(rc+rb-.15)/2; wd_=lambda r:2*r*math.tan(math.pi/n)-ft-.06; hc=rn.choice(HOME)      # the bay widens outwards, so the back half of a home is wider than the front: both touch the walls that carry them
             c,s,yw=ring(rc,rm2,y0,y0+hh,i,wd_((rc+rm2)/2)); add('shell',f'{name}.{j}.{i}.homes',c,s,yw,on=[sl],clear=[sl],mat=1,col=hc,em=T['lit'],g=name,dist=dd)
             c,s,yw=ring(rm2,rb-.15,y0,y0+hh,i,wd_((rm2+rb-.15)/2)); add('shell',f'{name}.{j}.{i}.homes2',c,s,yw,on=[sl],mat=1,col=hc,em=T['lit'],g=name,dist=dd)      # a house of its own on the room floor, behind the joint in the street. Its front 1.2 m reaches over the street slab and does not load it. At its sides it may lean on the inside walls and is cast to neither
             if hh<room-1: c,s,yq=ring(rc-.5,rb,y0+hh,y0+hh+.3,i,W+.3); dress(c,s,yq,3,TIN,dist=dd); shanty(at,W,y0+hh+.3,lg+.3,hd-.8,yw,dd,rn,room-hh-.6)
@@ -388,6 +385,7 @@ def hollow_build(T):
                 for q,(f1,h0,h1) in enumerate(((.42,-4.6,-3.1),(.72,-3.2,-1.8),(.97,-1.9,-.45))): c,s,yb=ring(r0-.25,r0+w_*f1,y+h0,y+(min(h1,-.65) if T['helix'] else h1),i+e+(sh_ if e==0 else -sh_),.95,True); add('beam',f'{name}.out{jd}.{sd}.{i}.b{q}{e or ""}',c,s,yb,on=[sg_[0] if sg_ else piece_at(y+(h0+h1)/2,jd-1,i)],col=CONC,g=name,dist=d_,clear=sg_[1]+beside(y+h0,y+h1,i) if T['helix'] else one(y+h0,y+h1,(i+e-1,''),(i+e,'')))
             Lw=2*(r0+1.6)*math.tan(math.pi/n); atx=lambda u,d,ca=ca,sa=sa,r0=r0,w_=w_:(x0+ca*(r0+w_-d)-sa*u,z0+sa*(r0+w_-d)+ca*u); rx=random.Random(f'{name}{jd}{sd}{i}'); nf=rx.choice((1,2,2,3,4)); hh=min(nf*3.+1.,rm_-y-2)
             c,s,yr=ring(r0+w_-.12,r0+w_-.02,y,y+1.1,i); dress(c,s,yr,3,(.10,.09,.09),t=3,p=(1.7,0),dist=d_)
+            if f'{name}.{jd}.{sd}.{i}' in BARE: continue
             if hh>3 and rx.random()<.85: c,s,yw=ring(min(r0,face(y+hh-.85,jd,i))-.02,r0+.25,y+hh-1.1,y+hh-.6,i,.8); tie_=[add('beam',f'{name}.out{jd}.{sd}.{i}.huttie{e}',(c[0]-sa*e*Lw/4,c[1],c[2]+ca*e*Lw/4),s,yw,on=[piece_at(y+hh-.85,jd,i)],pin=[piece_at(y+hh-.85,jd,i)],strong='steel',col=(.12,.12,.13),mat=3,g=f'{name}.out{jd}.{sd}.{i}.huttie{e}',dist=d_,clear=one(y+hh-1.1,y+hh-.6,(i,''))+beside(y+hh-1.1,y+hh-.6,i)) for e in (-1,1)]; c,s,yw=ring(r0+.25,r0+1.9,y,y+hh,i,Lw-.2); add('shell',f'{name}.out{jd}.{sd}.{i}.hut',c,s,yw,on=[id],mat=1,col=rx.choice(SHED+HOME),em=.5,g=name,dist=d_,strong='timber',pin=tie_,clear=[f'{name}.{jd}.{i}*']+[f'{name}.out{jd}.{sd}.{(i+q)%n}.hut' for q in (-1,1)]+[f'{name}.{jd+e}.{(i+q)%n}{t_}' for e in ((-2,-1,0,1) if SG else (-1,0)) for q in (-1,1) for t_ in ('','.low*','.jamb*')]+[f'{name}.{jd-1}.{i}{t_}' for t_ in ('','.low*','.jamb*')]+[f'{name}.out{jd}.{sd}.{(i+q)%n}.gallery' for q in (-1,1)]); hut_front(ring,r0+1.9,y,hh,i,Lw-.2,d_); x_,z_=atx(0,w_-2.0); dress((x_,y+1.6,z_),(Lw*.86,3.2,.25),yw,8,WOOD,p=(Lw*.43,),dist=d_,seed=i*7+jd); street_things(atx,Lw*.8,y,w_-1.9,12,yw,d_,rx); grow(atx,Lw*.9,y+3.6,y+hh,w_-1.9,yw,d_,rx,1.1,1.5); shanty(atx,Lw*.9,y+hh,w_-1.9,1.9,yw,d_,rx,5.)      # a hut stands on its own gallery and is tied to its own wall at one height, by two short steel links under its roof, hinged at both ends: they hold it against push and pull, and let the wall behind it sink or shrink without tearing the hut: up to 13 m high and 2 m deep, it cannot stand free in the wind. Tied along its whole height it would carry the tower's own sway, and shear; with a gap to the next hut
         # outside: buttress ribs, and strips of windows cut through the drum
         if i%2==0: t=wt(-120); a=2*math.pi*i/n; r=rb+wt(rf)+.8; dress((x0+math.cos(a)*r,(rf+TL[0])/2,z0+math.sin(a)*r),(1.7,rf-TL[0],1.9),90-math.degrees(a),0,CONC,dist=d_)

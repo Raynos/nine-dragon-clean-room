@@ -45,6 +45,8 @@ time; zeros of the earlier one stay good.
 | New Tower, stair up to 120 m  |  10532 |  396 |     4 | 30b28315 |
 | New Tower with its core, 1st  |  11534 |   93 |    11 | 30b28315 |
 | New Tower with its core, 2nd  |  11507 |   45 |    12 | 30b28315 |
+| New Tower with its core, 3rd  |  11507 |  170 |    11 | 30b28315 |
+| New Tower with its core, 4th  |  11507 |    0 |    12 | 30b28315 |
 
 **One storm with nothing fallen is enough for a part**, by the owner's word of
 22 December. Parts of the Red Door and its neighbours keep the strict test.
@@ -59,16 +61,24 @@ What fell, and why:
 - **New Tower:** a stair all the way up to floor 40 fell three times (635, 586
   and 396 blocks). Its landings hung 3.5 m free. Now a short stair goes from
   the street to a lobby at 9.5 m, each landing with something under it. From
-  there a core of four concrete walls with a lift and a stair is to go up. It is
-  drawn, but switched off (`NEWCORE=1`) until it has stood through a storm. So
-  floor 40 and the 4,327 homes above it cannot be reached yet.
-- **The core, two runs by day on 22 December:** it does not stand yet. In the
-  first, 93 blocks fell. The runner printed 42 names, all stair rails. In the
-  second, 45 fell: 25 landings, 10 flights and their 10 rails. That run is no
-  verdict, because bolts on 18 light walls held like clamps. In both, nothing of
-  the core's concrete walls fell in the names we have, and nothing of the Drum.
-  Best guess: the steel flights were held at both ends and worked as struts
-  between the storeys. They are now held at the foot only. That is not run yet.
+  there a core of four concrete walls with a lift and a stair goes up. Its
+  fourth drawing stood on 22 December at 15:08: nothing fell of 11,507 blocks,
+  no bad pins, verdict True. It is on by default now; `NEWCORE=0` leaves it out.
+- **The core, four drawings:** in the first two, stair rails, landings and
+  flights fell; the flights were held at both ends and worked as struts between
+  the storeys. Held at the foot only, they stood in the third, but 170 blocks
+  fell: the full landings broke first, 256% at the bottom to 106% on top. Every
+  floor in the core was cast from wall to wall, and the walls move against each
+  other in a storm. In the fourth each floor is held at one wall and stays 3 cm
+  free of the others: the landing before the stair at the front wall, the lift's
+  floor at the east wall, the half landing at the back wall.
+- **What the fourth run does not cover:** small blocks, wind from other sides,
+  the neighbours and the whole city. The hardest pieces: `u.new.0.20b` 90%,
+  `drum S-80` 86%, `u.new.sill20` 86%, the back wall at the bottom 84%.
+- **Its footings:** all 32 rafts of the Drum lie wholly on rock, with no drawn
+  hollow below them (checked at 225 points each, without the under city).
+- One stair and one lift for 4,327 homes are too few. A second stair or more
+  lifts are still to be drawn.
 - **Doors, halls, water main:** mostly landings of the water main's stair, up to
   8 m out of the rock. They have steel props now. The first 13 of these stood
   about 80 m beside their stairs and held nothing; `props.py` finds such things.

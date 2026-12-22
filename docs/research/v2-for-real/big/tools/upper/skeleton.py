@@ -6,7 +6,7 @@ from bridges import *
 begin('skeleton'); W,S,E=B['W'],B['S'],B['E']
 sn=lambda i,n,ph=0: math.sin(2*math.pi*(i+.5)/n+ph)
 # ==== 1. five hollow towers: middle, levels, rim =======================================================================
-LAN=hollow_new('lantern',[-186,-150,-130,-110,-90,-72,-54,-39],lambda i:-36.4,32,8.,5.6,tw=3.4,first=1,low=6,bare=(24,),baseways=(),windows=(2,3,5,9,10,13,14,18,19,21,26,27,29),hue=(1.,.42,.10),signs={4:(-110,),12:(-120,-60),19:(-150,),27:(-140,-70)},core=32.3,onfloor={1:'lantern.vault.rim'},joints=(-168.,-161.,-155.5))      # joints: at the corbels under the lowest ring street, too
+LAN=hollow_new('lantern',[-186,-150,-130,-110,-90,-72,-54,-39],lambda i:-36.4,32,8.,5.6,tw=3.4,first=1,low=6,bare=(24,),baseways=(),windows=(2,3,5,9,10,13,14,18,19,21,26,27,29),hue=(1.,.42,.10),signs={4:(-110,),12:(-120,-60),19:(-150,),27:(-140,-70)},core=32.3,crown={5:10.5,13:8.,18:12.,19:6.,20:7.5,21:12.5,24:7.,25:11.5,27:9.,28:5.5},onfloor={1:'lantern.vault.rim'},joints=(-168.,-161.,-155.5))      # joints: at the corbels under the lowest ring street, too
 GAU=hollow_new('gauge',[-186]+[82-23*q for q in range(11,-1,-1)],lambda i:106.+23*i/24,24,6.,4.8,tw=2.8,helix=23.,first=1,bare=(17,),baseways=(1,13),portal=2.6,windows=(2,3,7,9,13,14,18,20,21),hue=(1.,.12,.55),signs={8:(-150,-70),4:(-130,20),13:(-150,),20:(-140,-60)},fin=(1.8,1.1),tie=(1.75,2.2),belts=(-178.,),freeledge=True)
 WEL=hollow_new('well',[-186,-168,-150,-130,-108,-86],lambda i:-62.,24,6.,4.8,tw=2.8,first=1,bare=(6,),baseways=(2,3,14,15),fill=.92,windows=(0,4,5,9,11,16,18,22),hue=(.06,.92,.78),signs={21:(-140,),19:(-150,-100),10:(-140,),1:(-120,)})
 DRU=hollow_new('drum',[-186,-147,-124,-100,-80,-54,-28],lambda i:-5.5,32,11.2,6.4,tw=3.4,first=1,bare=(8,),baseways=(10,11,26),fill=.92,windows=(2,3,9,12,13,14,18,20,23,27,29),hue=(1.,.86,.55),signs={19:(-140,-70),24:(-130,),5:(-150,),14:(-60,)},fin=(2.4,2.0),tie=(2.0,4.0),belts=(-166.5,),mid=True)
@@ -28,6 +28,40 @@ for j in range(len(tiers)-1):
         q=P[IX[f'dam.{i}.{j}']]; a0=DB.len*(i+(sg>0))/nd; d=dface(0,(y0+y1)/2)+th/2; A=DB.at(a0,d); A_=DB.at(a0-sg*2,d); l=math.dist(A,A_); ux,uz=(A[0]-A_[0])/l,(A[1]-A_[1])/l; dp=max(6.,(wide-th)/2*1.2); lead=8. if j<3 else 0.      # low down the hill leans back, so there the block widens only 8 m inside it
         for k_,(m0,m1,f1) in enumerate((*([(0.,lead,0.)] if lead else []),(lead,lead+dp/2,.5),(lead+dp/2,lead+dp,1.))):      # in steps, the last as wide as the rock needs
             w_=th+(wide-th)*f1; l_=m1-m0; m_=(m0+m1)/2; x,z=A[0]+ux*m_,A[1]+uz*m_; DEND.append((nm,j,k_,x,z,w_,l_,ux,uz,y0,y1,push/w_)); add('wall',f'dam.end{nm}.{j}.{k_}',(x,(y0+y1)/2,z),(l_+.05,y1-y0,w_),math.degrees(math.atan2(-uz,ux)),on='rock' if j==0 else [f'dam.end{nm}.{j-1}.{k_}'],col=CONC,g='dam.end',dist=7,lean=[f'dam.{i_}.{e}' for i_ in (i-1,i,i+1) for e in range(j-1,j+2) if f'dam.{i_}.{e}' in IX])
+def dam_face():
+    """what makes the wall read as a dam from 290 m away: ribs, galleries with lamps, stairs, two sluices where the first view meets it, stains, a few huts. Painted: the ribs would add under 2% to the weight of a block, everything else less"""
+    rd=random.Random('dam'); st_=DB.len/nd; mid=lambda j:(tiers[j]+tiers[j+1])/2
+    def f(s_,y,out): j=max(0,min(len(tiers)-2,next((q for q in range(len(tiers)-1) if y<tiers[q+1]),99))); x,z=DB.at(s_,dface(0,mid(j))-out); return x,y,z      # a point in front of the wall
+    has=lambda s_,y:f'dam.{int(max(0,min(nd-1,s_//st_)))}.{max(0,min(len(tiers)-2,next((q for q in range(len(tiers)-1) if y<tiers[q+1]),99)))}' in IX and float(ground(*[f(s_,y,3.)[k] for k in (0,2)]))<y-3
+    def b(s_,y0,y1,w,dp,mat,col,out=0.,**k):
+        if y1-y0>.05 and has(s_,(y0+y1)/2): c=f(s_,(y0+y1)/2,out+dp/2-.02); dress(c,(w,y1-y0,dp),DB.yaw(s_),mat,col,dist=7,**k)
+    for i in range(2,nd-1,2):                            # the ribs: they step back as they rise
+        for j in range(len(tiers)-1): b(i*st_,tiers[j]+(.5 if j else 0),tiers[j+1]-(1.6 if j==len(tiers)-2 else 0),3.-.25*j,2.4-.3*j,0,(.56,.54,.50))
+    n=int(DB.len/4)
+    for j,y in enumerate(tiers[1:-1],1):                 # an inspection gallery at every joint, with a rail and a lamp every 12 m
+        for q in range(n):
+            s_=(q+.5)*DB.len/n; b(s_,y+.38,y+.5,DB.len/n+.05,1.9,3,(.16,.155,.15),out=1.2 if j<4 else .9); b(s_,y+.5,y+1.55,DB.len/n+.05,.06,3,(.20,.11,.07),out=3. if j<4 else 2.7,t=3,p=(1.3,0))
+            if q%3==1 and has(s_,y+1): x,y_,z=f(s_,y+3.,2.2); dress((x,y_,z),(.5,.35,.35),DB.yaw(s_),13,(1.,.66,.30),em=2.2,dist=7); lamp(*f(s_,y+2.9,3.4),(1.,.60,.26),3.,7,16.)
+    for s0,sg in ((3.3*st_,1),(9.6*st_,-1),(16.4*st_,1),(21.6*st_,-1)):      # the stairs between them, in long single flights
+        for j in range(1,len(tiers)-2):
+            y0,y1=tiers[j]+.5,tiers[j+1]+.5; m=22; d_=sg*(1 if j%2 else -1)
+            for q in range(m): b(s0+d_*(q+.5-m/2)*.72,y0+(y1-y0)*q/m,y0+(y1-y0)*q/m+.16,.95,1.1,3,(.19,.12,.08),out=1.3)
+            if has(s0,y0+3) and has(s0,y1-3): p_,q_=(f(s0+d_*e*m*.36,y,2.5) for e,y in ((-1,y0+1.1),(1,y1+1.1))); DR.append((2,p_,q_,.05,3,(.24,.12,.07),0,(),7,None))
+    for s_ in (4.5*st_,19.5*st_):                        # the sluices: a concrete mouth under the crest, a rusty gate drawn half way up, and the water
+        for e in (-1,1): b(s_+e*3.5,-36.,-20.,1.6,3.4,0,(.44,.43,.39))
+        b(s_,-22.4,-19.6,8.8,3.8,0,(.44,.43,.39)); b(s_,-34.6,-22.4,5.4,.5,3,(.006,.007,.008)); b(s_,-28.4,-22.4,5.4,.9,3,(.26,.10,.055)); [b(s_,y,y+.35,5.4,1.15,3,(.18,.07,.04)) for y in (-28.2,-26.2,-24.2)]; b(s_,-36.,-34.6,6.4,4.6,0,(.36,.35,.32)); b(s_,-19.6,-15.8,6.,3.2,1,(.42,.20,.14),em=.5)      # on top the keeper's cabin with the winch
+        for q in range(80):                              # the water falls in ropes, white where it leaves the lip, and breaks up lower down
+            u=rd.gauss(0,1.5); y1=-34.6-abs(rd.gauss(0,1))*(0 if q<16 else 60); y0=max(-184.,y1-rd.uniform(24,95)); c_=rd.uniform(.68,.96); w=rd.uniform(.16,.75); y=y1
+            while y>y0: h=min(rd.uniform(9,16),y-y0); b(s_+max(-2.4,min(2.4,u))*(1+(-34-y)/260),y-h,y,w,.10,0,(c_*.93,c_,c_*1.02),out=4.4-min(2.4,(-34.6-y)*.03)+rd.uniform(0,.5),em=.14); y-=h
+        for q in range(34): x,y,z=f(s_+rd.gauss(0,4.),-184.+abs(rd.gauss(0,3.)),3.+abs(rd.gauss(0,2.5))); r_=rd.uniform(.6,2.3); DR.append((4,(x,y,z),(r_,r_*.7,r_),0,0,(.80,.84,.86),.04,(),7,None))
+        for e in (-1,1): b(s_+e*4.6,-150.,-36.,rd.uniform(1.6,2.6),.05,0,(.10,.115,.10))      # the wall beside it is wet and dark
+    for q in range(150):                                 # a hundred years of stains: dark water marks, lime, rust under the galleries
+        s_=rd.uniform(2*st_,(nd-2)*st_); y1=rd.choice(tiers[2:])-(1.8 if rd.random()<.5 else rd.uniform(2,20)); l=rd.uniform(5,24); w=rd.uniform(.25,1.7); c=rd.choice(((.13,.13,.12),(.16,.155,.14),(.10,.12,.095),(.50,.49,.45),(.27,.17,.11))); b(s_,y1-l,y1,w,.05,0,c); b(s_+rd.uniform(-.4,.4),y1-l*rd.uniform(1.2,1.6),y1-l,w*.5,.045,0,c)
+    for q in range(3,nd-3):                              # poured in lifts: a thin dark line every 6 m
+        for y in np.arange(-180.,-4.,6.2): b((q+.5)*st_,y,y+.12,st_-.1,.05,3,(.16,.155,.145))
+    for s_,y,w,h in ((6.6*st_,-61.5,9.,8.),(7.4*st_,-92.5,7.,6.),(17.6*st_,-61.5,11.,9.),(18.4*st_,-30.5,6.6,6.),(14.4*st_,-92.5,8.,7.),(20.7*st_,-92.5,9.,8.)):      # huts on the galleries, wardens' and squatters'
+        if has(s_,y+2) and has(s_-w/2,y+2) and has(s_+w/2,y+2): o_=1.; at=lambda u,d,s_=s_,y=y:DB.at(s_+u,dface(0,mid(next(q for q in range(len(tiers)-1) if y+1<tiers[q+1])))-o_+d); grow(at,w,y,y+h,0.,DB.yaw(s_),7,rd,1.6,2.)
+dam_face()
 dress((0,-6,-244),(330,4,20),0,7,(.01,.02,.02)); keep('dam crest street',-92,92,0,5,-236,-200)
 # ==== 3. the railway at +28 and the cross street at -39, on one line of tall legs, straight over the open Lantern =======
 railway(LAN); lw,le=at_z('W',LZ),at_z('E',LZ)      # bridges.py
@@ -137,9 +171,9 @@ def box_of_arches(name,x0,x1,z0,z1,lv,bay,dist,hole=(),brace=()):
             for xx,q in ((x0,1),(x1,-1)): lamp(xx+2.5*q,y0+4,z,i=4,d=dist); dress((xx+4.4*q,y0+1.8,z),(bz-1.5,3.6,.3),90,8,WOOD,p=(3.4,),dist=dist,seed=k+j*5)
         for (cx,cz,l,yw) in (((x0+x1)/2,z0-1.,x1-x0,0),(x0-1.,(z0+z1)/2,z1-z0,90),(x1+1.,(z0+z1)/2,z1-z0,90)): dress((cx,y1+.55,cz),(l,1.1,.1),yw,3,(.1,.1,.1),t=3,p=(1.9,0),dist=dist)
 box_of_arches('prow',*PX,*PZ,PL,10.,4,hole=((2,2),(3,2),(2,3),(3,3)),brace=[('x',a,a+2,l) for l in (2,4) for a in (0,4)]+[('z',a,a+2,l) for l in (2,4) for a in (0,4)])      # eight walls, two bays long. Two and two meet in the corners of the court, so they make four angles, which cannot twist
-# ---- the tongue: old worn stone over the drop, where the game starts. It narrows and steps down to its point. The west side and the point have no rail: that is where the fall and the tower's mouth are
-TREAD=[(82.9,81.0,-11.7,-6.2),(81.0,79.1,-11.3,-6.6),(79.1,77.2,-10.6,-7.0),(77.2,75.4,-9.75,-7.3),(75.4,73.6,-9.7,-7.6)]      # z south, z north, x west, x east; each 20 cm lower than the one before
-START=(-9.1,.9,75.6)                                    # the player's eye: two metres back from the point, 65 cm from the west edge
+# ---- the tongue: old worn stone over the drop, where the game starts. It narrows and steps down to its point. A slim rail to lean on runs round the point and the east side. The west side has none: there the hook comes in, and there one falls
+TREAD=[(82.9,81.0,-11.7,-6.2),(81.0,79.1,-11.3,-6.6),(79.1,77.2,-10.6,-7.0),(77.2,75.4,-9.75,-7.3),(75.4,74.4,-9.95,-7.85)]      # z south, z north, x west, x east; each 20 cm lower than the one before
+START=(-9.1,.9,75.6)                                    # the player's eye: 1.2 m back from the point, so that the stone stays below the picture and the rings of the main tower lie open in front
 rt=random.Random('tongue'); LAMPGLASS=(1.,.42,.14)
 for i,(z1,z0,xa,xb) in enumerate(TREAD):
     y=-.2*(i+1); add('slab',f'prow.tongue{i}',((xa+xb)/2,y-.55,(z0+z1)/2-(.15 if i else 0)),(xb-xa,1.1,z1-z0+(.3 if i else 0)),0,on=['prow.9.floor1.0','prow.9.floor2.0'] if i==0 else [f'prow.tongue{i-1}','prow.tongue.strut-1','prow.tongue.strut1'],mat=0,col=(.12,.11,.095),g='prow',dist=1,walk=True)
@@ -156,8 +190,14 @@ for i,(z1,z0,xa,xb) in enumerate(TREAD):
             if (i,q) in ((1,1),(3,2)): continue
             zz=z1-(q+.5)*(z1-z0)/3; dress((xb-.16,y+.15,zz),(.30,rt.uniform(.24,.34),(z1-z0)/3-.05),rt.uniform(-2,2),0,(.17,.16,.14),dist=1)
     if i<2: dress((xa+.16,y+.14,(z0+z1)/2),(.30,.28,z1-z0-.1),0,0,(.17,.16,.14),dist=1)
-for q,x in ((-1,-9.5),(1,-7.8)): DR.append((4,(x,-.93,73.84),(.09,.16,.09),0,0,(.085,.078,.066),0,(),1,None)); DR.append((2,(x,-1.02,73.84),(x,-.86,73.84),.10,0,(.085,.078,.066),0,(),1,None))      # two worn mooring stones at the point
-DR.append((2,(-9.5,-.84,73.84),(-7.8,-.85,73.84),.016,12,(.25,.17,.09),0,(),1,None))                                             # and one slack rope between them, at the shin
+IRON_=(.07,.075,.075); bar=lambda p,q,r=.022,c=IRON_: DR.append((2,p,q,r,3,c,0,(),1,None))
+RP_=[(-9.85,-1.,74.5),(-8.9,-1.,74.5),(-7.95,-1.,74.5),(-7.95,-1.,75.32),(-7.42,-.8,75.5),(-7.42,-.8,77.1)]      # the rail's posts: along the point, then up the east side
+for p_ in RP_: bar(p_,(p_[0],p_[1]+1.02,p_[2]),.026); dress((p_[0],p_[1]+.03,p_[2]),(.13,.06,.13),0,3,IRON_,dist=1)
+for p_,q_ in zip(RP_,RP_[1:]): bar((p_[0],p_[1]+1.02,p_[2]),(q_[0],q_[1]+1.02,q_[2]),.032,(.20,.115,.055)); [bar((p_[0],p_[1]+h_,p_[2]),(q_[0],q_[1]+h_,q_[2]),.014) for h_ in (.34,.68)]      # the top bar is worn to the metal by hands
+for i,(z1,z0,xa,xb) in enumerate(TREAD[1:],1):           # worn steps: a paler nosing in three stones, the middle one trodden lower
+    for q in range(3): dress((xa+(q+.5)*(xb-xa)/3,-.2*i+(.004 if q==1 else .018),z1+.10),((xb-xa)/3-.03,.05,.22),rt.uniform(-.8,.8),0,(.135,.125,.108) if q==1 else (.105,.098,.085),dist=1)
+for k_ in range(20): t0,t1=2*math.pi*k_/20,2*math.pi*(k_+.72)/20; bar((-9.45+.34*math.cos(t0),-.775,76.35+.34*math.sin(t0)),(-9.45+.34*math.cos(t1),-.775,76.35+.34*math.sin(t1)),.018,(.62,.46,.10))      # the hook's landing mark: a ring of worn yellow paint at the open west side
+for u_ in (-.17,0.,.17): dress((-9.45+u_,-.772,76.35),(.05,.012,.42-abs(u_)),0,3,(.55,.40,.09),dist=1)
 add('beam','prow.tongue.corbel',(-8.95,-14.05,83.45),(4.4,2.6,1.6),0,on=[next(q for q in ('prow.9.2.0','prow.9.core4') if q in IX)],col=STONE,g='prow',dist=1)      # the seat of both struts, cast round the front column
 for q in (-1,1): a,b_=(TREAD[0][2]+1.4 if q<0 else TREAD[0][3]-1.4,-13.,83.4),(-9.3 if q<0 else -8.,-2.0,75.2); add('raker',f'prow.tongue.strut{q}',tuple((u+v)/2 for u,v in zip(a,b_)),(math.dist(a,b_),1.1,1.1),0,on=['prow.tongue.corbel'],col=STONE,g='prow',dist=1,ends3=(a,b_))
 # lived in: washing on a bamboo pole over the drop, a bowl and a kettle, a broom, moss, somebody eating with their feet over the edge
@@ -169,7 +209,15 @@ sx,sz=-3.6,83.2                                         # sits on the edge of th
 for c_,s_,k_ in (((sx,.38,sz),(.40,.62,.26),(.10,.13,.17)),((sx-.02,.14,sz-.32),(.34,.17,.55),(.05,.05,.06)),((sx,-.25,sz-.98),(.30,.75,.16),(.05,.05,.06))): dress(c_,s_,8,12,k_,dist=1)
 DR.append((4,(sx,.83,sz),(.10,.13,.11),0,12,(.05,.04,.04),0,(),1,None)); DR.append((4,(sx-.45,.05,sz+.05),(.09,.05,.09),0,12,(.55,.52,.45),0,(),1,None)); DR.append((4,(sx-.62,.10,sz+.42),(.12,.10,.12),0,12,(.08,.08,.085),0,(),1,None))
 DR.append((2,(-9.05,-.78,77.05),(-10.05,-.55,78.6),.018,12,(.30,.22,.10),0,(),1,None)); dress((-8.98,-.76,76.92),(.34,.06,.24),33,12,(.36,.27,.12),dist=1)       # the broom, put down
-for q in range(26): zz=rt.uniform(74,82.6); i=min(4,int((82.9-zz)/1.9)); xx=TREAD[i][2]+rt.uniform(.03,.3) if rt.random()<.6 else TREAD[i][3]-rt.uniform(.03,.4); dress((xx,-.2*(i+1)+.03,zz),(rt.uniform(.08,.35),.03,rt.uniform(.08,.4)),rt.uniform(0,90),6,(.05,.075,.03),dist=1)
+for q in range(90): zz=rt.uniform(74.5,82.6); i=min(4,int((82.9-zz)/1.9)); xx=TREAD[i][2]+rt.uniform(.03,.22) if rt.random()<.6 else TREAD[i][3]-rt.uniform(.03,.25); dress((xx,-.2*(i+1)+.03,zz),(rt.uniform(.03,.11),.025,rt.uniform(.03,.12)),rt.uniform(0,90),6,(.05,.075,.03),dist=1)      # moss in the joints, in small tufts
+def pot(x,y,z,r_,h_,c_,leaf=True):                        # a clay pot, and what grows in it
+    DR.append((2,(x,y,z),(x,y+h_,z),r_,0,c_,0,(),1,None)); DR.append((2,(x,y+h_-.03,z),(x,y+h_+.01,z),r_*1.14,0,c_,0,(),1,None))
+    for k_ in range(9 if leaf else 0): t_=rt.uniform(0,6.28); q_=rt.uniform(.05,.20); DR.append((4,(x+q_*math.cos(t_),y+h_+rt.uniform(.06,.38),z+q_*math.sin(t_)),(rt.uniform(.04,.085),rt.uniform(.05,.11),rt.uniform(.04,.085)),0,6,(.06,rt.uniform(.12,.20),.045),0,(),1,None))
+for x_,z_,r_,h_,c_ in ((-7.62,75.72,.15,.26,(.30,.12,.06)),(-7.60,76.10,.11,.19,(.10,.16,.17)),(-7.24,77.45,.19,.32,(.28,.11,.055)),(-7.22,77.92,.13,.22,(.36,.30,.20))): pot(x_,-.8 if z_<77.2 else -.6,z_,r_,h_,c_)
+for x_,z_,c_ in ((-7.15,79.5,(.34,.035,.03)),(-7.0,80.45,(.05,.16,.20)),(-7.75,80.0,(.34,.035,.03))):      # three stools and a crate with two cups, against the east kerb: 2.9 m of the step stay free
+    dress((x_,-.4+.40,z_),(.30,.035,.30),rt.uniform(-20,20),12,c_,dist=1); [bar((x_+a_*.11,-.4,z_+b__*.11),(x_+a_*.09,.0,z_+b__*.09),.014,c_) for a_ in (-1,1) for b__ in (-1,1)]
+dress((-7.1,-.4+.20,79.98),(.46,.40,.40),6,11,(.26,.19,.10),dist=1); [DR.append((2,(-7.1+u_,.0,79.98),(-7.1+u_,.07,79.98),.035,0,(.50,.48,.42),0,(),1,None)) for u_ in (-.1,.11)]
+bar((-7.95,.02,75.32),(-7.95,1.35,75.32),.022); bar((-7.95,1.33,75.32),(-7.70,1.33,75.32),.014); small_lamp(-7.70,1.14,75.32)      # the lamp at the corner of the rail, on its own iron arm
 keep('the tongue',-13,-4,-14,8,72,86)
 spur_bridges(LAN,PL,PX,PZ)      # bridges.py
 for n_,x0_,x1_,y0_,*_ in [k for k in KEEP if k[0].startswith('bridge spur')]:      # the rail along the hall's front is open where a bridge comes in

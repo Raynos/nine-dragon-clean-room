@@ -1,9 +1,9 @@
 # ================================================================================================ 10. the New Tower, last: a light steel ring on the Drum, 70 floors of doors, nobody home
 CORE=dict(i=20,r0=36.,r1=42.,W=5.6,t=.35)                  # the New Tower's one core: in which slice, how far out, how wide
-CORE_ON=os.environ.get('NEWCORE')=='1'                    # off until the core has stood through a storm: without it slice 20 is like the others, and floor 40 is shut
+CORE_ON=os.environ.get('NEWCORE')!='0'                    # on since 22 December: the fourth drawing stood through the storm of the group "new" (nothing fell of 11,507 blocks, in big blocks). NEWCORE=0 leaves it out: slice 20 is then like the others, and floor 40 is shut
 def core_floor(n): return 9.5+n*(215.-9.5)/54              # 54 floors, three to each length of the ring: the lobby is number 0, floor 40 of the story is number 29
 def new_core(q,w,y0,y1,rx,cold,dd):
-    """one length (11.4 m, three floors) of slice 20 with the core in it: the flats before it, behind it and beside it, and the core: four concrete walls, in them a lift and the emergency stair, 1.2 m clear. Its landings span from wall to wall and its flights from landing to landing, so nothing hangs free. w: the slice's frame at 34.5 m from the middle, v outwards"""
+    """one length (11.4 m, three floors) of slice 20 with the core in it: the flats before it, behind it and beside it, and the core: four concrete walls, in them a lift and the emergency stair, 1.2 m clear. Every floor in it is held at ONE wall and 3 cm free of all others: the landing before the stair at the front wall's west pier, the lift's floor at the east wall, the half landing at the back wall. Cast from wall to wall, as in the third drawing, they tied walls together that move against each other in a storm, and broke first (22 December). w: the slice's frame at 34.5 m from the middle, v outwards"""
     g='u.new'; i,r0,r1,W,t=(CORE[k] for k in ('i','r0','r1','W','t')); on=lambda n:[f'{g}.{q-1}.{n}' if q else f'{g}.sill{i}']; H=(y1-y0)/3; hw=8.88/2; V=lambda r:r-34.5; kw=dict(mat=9,col=cold,em=.05,dist=dd,strong='steel',seed=q*41+i); steel=(.24,.23,.22)
     bx('shell',f'{g}.{q}.{i}',w,0,V((24.+r0)/2),y0,y1,2*hw,r0-24.,on=on(i),g=g,**kw); bx('shell',f'{g}.{q}.{i}b',w,0,V((r1+45.)/2),y0,y1,2*hw,45.-r1,on=on(f'{i}b'),g=g,**kw)
     for e,n in ((-1,'l'),(1,'r')): bx('shell',f'{g}.{q}.{i}{n}',w,e*(hw+W/2)/2,V((r0+r1)/2),y0,y1,hw-W/2,r1-r0,on=on(f'{i}{n}'),g=g,**kw)
@@ -11,16 +11,16 @@ def new_core(q,w,y0,y1,rx,cold,dd):
     for e,n in ((-1,'west'),(1,'east')): bx('wall',f'{c}.{q}.{n}',w,e*(W-t)/2,V((r0+r1)/2),y0,y1,t,D,on=up(n),**con); bx('wall',f'{c}.{q}.pier{n}',w,e*(.6+W/2-t)/2,V(r0)+t/2,y0,y1,W/2-t-.6,t,on=up('pier'+n),**con)
     bx('wall',f'{c}.{q}.back',w,0,V(r1)-t/2,y0,y1,W-2*t,t,on=up('back'),**con)
     for k in range(3):
-        n=3*q+k; y=y0+H*k; m=f'{c}.f{n}'; land=dict(mat=2,col=PAVE,g=g,dist=dd,strong='rc'); wl,we,wb=(f'{c}.{q}.{x}' for x in ('west','east','back')); half=y+H/2
+        n=3*q+k; y=y0+H*k; m=f'{c}.f{n}'; land=dict(mat=2,col=PAVE,g=g,dist=dd,strong='rc'); wl,we,wb=(f'{c}.{q}.{x}' for x in ('west','east','back')); half=y+H/2; e=.03; th=.30
         bx('beam',f'{m}.lintel',w,0,V(r0)+t/2,y+2.3,y+H-.25,1.2,t,on=[f'{c}.{q}.pierwest',f'{c}.{q}.piereast'],**con)
-        bx('slab',f'{m}.land',w,0,v0+.65,y-.25,y,W-2*t,1.3,on=[wl,we] if k else [f'{c}.{q-1}.west',f'{c}.{q-1}.east'] if q else [f'{g}.sill{i}'],walk=True,**land) if n else None
-        bx('slab',f'{m}.lift',w,(us+u1)/2,v0+1.3+.8,y-.25,y,u1-us,1.6,on=[we,f'{m}.land'] if k else [f'{c}.{q-1}.east',f'{m}.land'],walk=True,**land) if n else None
+        bx('slab',f'{m}.land',w,(u0+us)/2,v0+.65,y-th,y,us-u0-2*e,1.3,on=[f'{c}.{q if k else q-1}.pierwest'],clear=[f'{c}.f{n-1}.lintel'],walk=True,**land) if n else None
+        bx('slab',f'{m}.lift',w,(us+u1)/2,v0+(2.9+e)/2,y-th,y,u1-us,2.9-e,on=[we if k else f'{c}.{q-1}.east'],walk=True,**land) if n else None
         low=f'{m}.land' if n else f'{g}.sill{i}'
         if n<53:
-            bx('slab',f'{m}.half',w,(u0+us)/2,v1-.65,half-.25,half,us-u0,1.3,on=[wl,wb],walk=True,**land); hi=f'{c}.f{n+1}.land'; a,b=v0+1.3,v1-1.3; l1,l2=u0+.7,us-.725
+            bx('slab',f'{m}.half',w,(u0+e+us)/2,v1-.65,half-th,half,us-u0-e,1.3,on=[wb],walk=True,**land); hi=f'{c}.f{n+1}.land'; a,b=v0+1.3,v1-1.3; l1,l2=u0+.7,us-.725
             walls=[f'{c}.{e}.{x}' for e in (q-1,q,q+1) if 0<=e<18 for x in ('west','east','back')]+[f'{c}.f{e}.screen' for e in (n,n+1)]
-            realflight(f'{m}.a',w(l1,a),w(l1,b),y,half,1.3,[low,f'{m}.half'],dd,(-1,),fix=[low],clear=walls); realflight(f'{m}.b',w(l2,b),w(l2,a),half,y+H,1.3,[f'{m}.half',hi],dd,(-1,),fix=[f'{m}.half'],clear=walls)      # held at the foot only, free to slide at the head and 5 cm off the walls: cast at both ends the flights were struts between the storeys and tore their landings off (22 December). NOT RUN YET
-        st=f'{m}.lift' if n else low; bx('wall',f'{m}.screen',w,us+.08,(v0+1.35+v1-.05)/2,y,y+H-.3,.1,v1-v0-1.4,on=[st],fix=[st],clear=[wb,f'{m}.half',f'{m}.land'],mat=0,col=(.42,.44,.40),g=g,dist=dd,strong='steel',rho=7.)      # a light wall between the stair and the lift. It is held by the lift's floor alone and touches neither walls nor landings
+            realflight(f'{m}.a',w(l1,a),w(l1,b),y,half,1.3,[low,f'{m}.half'],dd,(-1,),fix=[low],clear=walls); realflight(f'{m}.b',w(l2,b),w(l2,a),half,y+H,1.3,[f'{m}.half',hi],dd,(-1,),fix=[f'{m}.half'],clear=walls)      # held at the foot only, free to slide at the head and 5 cm off the walls: cast at both ends the flights were struts between the storeys and tore their landings off (22 December)
+        st=f'{m}.lift' if n else low; bx('wall',f'{m}.screen',w,us+.08,(v0+1.35+v1-.05)/2,y,y+H-.36,.1,v1-v0-1.4,on=[st],fix=[st],clear=[wb,f'{m}.half',f'{m}.land'],mat=0,col=(.42,.44,.40),g=g,dist=dd,strong='steel',rho=7.)      # a light wall between the stair and the lift. It is held by the lift's floor alone and touches neither walls nor landings
         db(w,(us+u1)/2,v0+2.95,y,y+2.3,1.3,.08,3,(.52,.50,.46),dist=dd); db(w,(us+u1)/2,v0+2.9,y+.02,y+2.15,.03,.08,3,(.08,.08,.08),dist=dd); db(w,(us+u1)/2,v0+3.,y,y+H-.3,u1-us,.06,0,(.42,.44,.40),dist=dd)      # the lift's doors in their wall
         db(w,0,V(r0)-.03,y+2.32,y+2.5,.9,.05,3,(.10,.62,.30),em=1.6,dist=dd); p=w(u0+1.4,v0+.8); lamp(p[0],y+2.9,p[1],(.86,.95,.9),1.5,dd); p=w(u0+1.4,v1-.7); lamp(p[0],half+1.7 if n==53 else half+2.2,p[1],(.86,.95,.9),1.1,dd) if n<53 else None
 def new_tower():
