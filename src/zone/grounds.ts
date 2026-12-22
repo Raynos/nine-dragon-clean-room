@@ -27,7 +27,9 @@ export interface Camp extends Omit<Den, 'wounds' | 'once' | 'foes'> {
   /** its pin on the map */ mark: Vec; /** it is the hard one here: a level above whoever comes early */ hard?: boolean;
   /** who stands there, another band each time it has been emptied: all of them as many (the save knows them by their places) */ bands: readonly (readonly DenFoe[])[];
 }
-export interface Job { /** once for all grounds */ id: string; name: string; text: string; of: number; counts(f: Foe): boolean; /** where to */ at: Vec }
+export interface Job { /** once for all grounds */ id: string; name: string; text: string; of: number; counts(f: Foe): boolean; /** where to */ at: Vec;
+  /** the place it is done in, if that is another one: he takes it here, and there it is that place's own job of the same `id`. `way`: how he gets there */ in?: string; way?: string;
+  /** it is no fight: it counts when this has ended well (Haul.gives) */ deed?: string }
 export interface Ground {
   /** where the next mission begins, if it names no door of its own */ missions?: Vec;
   /** the places in it that missions and travel call by name: where he stands, and how he faces */ spots?: Readonly<Record<string, { at: Vec; facing: number }>>;
@@ -70,13 +72,14 @@ const far = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b
 
 export class Grounds {
   private readonly dens: readonly Den[]; private readonly out = new Map<string, { den: string; at: Vec }>(); private readonly empty = new Map<string, boolean>(); private t = 0; private calm = 0; private told = false; private over = false; private readonly lets: () => void;
+  private readonly deed = (what: string): void => { const { job } = this; if (!this.over && job?.deed === what && this.on(job)) this.counts(job, 1); };
   constructor(readonly ground: Ground, private readonly fight: Fight, private readonly visit: Visit, private readonly haul: Haul, private readonly mmo: Pick<Mmo, 'zone' | 'area' | 'marks' | 'tasks' | 'note'>, private readonly soon: () => void = () => {}) {
-    haul.free = true; this.dens = ground.camps.map((c) => { const level = this.level(c.level, c.hard); return camp({ ...c, level, foes: this.band(c, level), unseen: true, waits: () => this.waits(c.id, c.mark, !!c.hard), ...(c.roof ? { nav: new GridNav(fight.phys, c.roof) } : {}) }); }); for (const c of ground.camps) this.empty.set(c.id, visit.city.campBack(c.id, c.respawn) > 0); for (const d of this.dens) fight.dens.add(d);
+    haul.free = true; haul.deeds.add(this.deed); this.dens = ground.camps.map((c) => { const level = this.level(c.level, c.hard); return camp({ ...c, level, foes: this.band(c, level), unseen: true, waits: () => this.waits(c.id, c.mark, !!c.hard), ...(c.roof ? { nav: new GridNav(fight.phys, c.roof) } : {}) }); }); for (const c of ground.camps) this.empty.set(c.id, visit.city.campBack(c.id, c.respawn) > 0); for (const d of this.dens) fight.dens.add(d);
     this.lets = holdCamps(fight, visit, this.dens, soon); this.rounds(); const { quiet } = ground; if (quiet) fight.dens.quiet = (p) => quiet.some((q) => far(p, q) < QUIET - EDGE); fight.director.apart = () => (this.fresh ? NEW.apart : 0);
     fight.on((e) => { if (this.over) return; if (e.type === 'kill' && his(e)) { this.beats(e.foe); this.fell(e.foe); } if (e.type === 'hero_down') this.felled = e.tell?.foe.den ?? fight.foes.find((f) => f.awake && f.alive)?.den ?? null; });
   }
   /** he leaves it, and stays in the same game: its camps and rares go with it, and the save knows them */
-  end(): void { if (this.over) return; this.over = true; this.lets(); this.fight.dens.quiet = null; this.fight.director.apart = null; for (const { den } of this.out.values()) this.fight.dens.remove(den); this.out.clear(); }
+  end(): void { if (this.over) return; this.over = true; this.haul.deeds.delete(this.deed); this.lets(); this.fight.dens.quiet = null; this.fight.director.apart = null; for (const { den } of this.out.values()) this.fight.dens.remove(den); this.out.clear(); }
   /** Whoever comes here early finds them no stronger than he is, the hard ones a level above him: the place is open from the first evening on */
   private level(of: number, hard = false): number { return this.ground.fixed ? of : Math.min(of, this.haul.level + (hard ? 1 : 0)); }
   private get fresh(): boolean { return !this.ground.fixed && this.haul.level < NEW.below; }
@@ -109,8 +112,10 @@ export class Grounds {
     if (job && on[ground.id] && this.camp(job)?.c.id === id) delete on[ground.id]; visit.city.beat(c.id); fight.dens.leaves(c.id, c.respawn ?? 0); this.t = 0; this.soon();
   }
   private get save() { return this.visit.file.hero.get(jobsPart); }
-  /** the one he has here. Where a place has any, there is always one: the next is his as soon as the last is done. Null: this place has none */
-  get job(): Job | null { const { jobs, id } = this.ground, { on, done } = this.save; const had = jobs.find((j) => j.id === on[id]?.id); if (had || !jobs.length) return had ?? null;
+  /** how far he is with it, if he has it. One for another place is kept there */
+  private on(j: Job): { id: string; have: number } | null { const is = this.save.on[j.in ?? this.ground.id]; return is?.id === j.id ? is : null; }
+  /** the one he has here. In a place of peace nothing comes by itself. Where a place has any, there is always one: the next is his as soon as the last is done. Null: this place has none */
+  get job(): Job | null { const { jobs, camps } = this.ground, { done } = this.save, had = jobs.find((j) => this.on(j)); if (had || !jobs.length || !camps.length) return had ?? null;
     // (the next in turn, or the first after it that somebody stands there for)
     const turn = jobs.map((_, i) => jobs[(done + i) % jobs.length]); return turn.find((j) => this.camp(j)?.back === 0) ?? turn[0]; }
   /** s until they are there again; Infinity: they wait for their turn, or until he is no beginner any more */
@@ -122,21 +127,24 @@ export class Grounds {
   }
   private get hurt(): boolean { const { hp, maxHp } = this.fight.fighter; return hp < maxHp * REST.share; }
   /** none on, and the next one is his to choose at the board */
-  get idle(): boolean { const { save: { on, done }, ground: { jobs, board, id } } = this; return !!board && done > 0 && !!jobs.length && !jobs.some((j) => j.id === on[id]?.id); }
+  get idle(): boolean { const { save: { done }, ground: { jobs, board, camps } } = this; return !!board && (done > 0 || !camps.length) && !!jobs.length && !jobs.some((j) => this.on(j)); }
   /** what hangs there now: three at most, those first whose people are there */
   choices(): { job: Job; says: string }[] {
-    const { ground: { jobs }, save: { done } } = this, all = jobs.map((_, i) => jobs[(done + i) % jobs.length]).map((job) => ({ job, to: this.camp(job) })); return all.sort((a, b) => (a.to?.back ?? 0) - (b.to?.back ?? 0)).slice(0, 3).map(({ job, to }) => ({ job, says: to ? this.about(to) : '' }));
+    const { ground: { jobs }, save: { on, done } } = this, all = jobs.map((_, i) => jobs[(done + i) % jobs.length]).filter((j) => !j.in || !on[j.in]).map((job) => ({ job, to: this.camp(job) })); return all.sort((a, b) => (a.to?.back ?? 0) - (b.to?.back ?? 0)).slice(0, 3).map(({ job, to }) => ({ job, says: to ? this.about(to) : '' }));
   }
-  take(id: string): void { const { save: { on }, ground } = this, job = ground.jobs.find((j) => j.id === id); if (!job || !this.idle) return; on[ground.id] = { id, have: 0 }; this.t = 0; this.mmo.note({ type: 'task', name: job.name, what: 'new' }); this.soon(); }
+  take(id: string): void { const { save: { on }, ground } = this, job = ground.jobs.find((j) => j.id === id); if (!job || !this.idle) return; on[job.in ?? ground.id] = { id, have: 0 }; this.t = 0; this.mmo.note({ type: 'task', name: job.name, what: 'new' }); this.soon(); }
   /** where a camp is now: a patrol is where it walks */
   private where(c: Camp): Vec { const one = c.walks && this.fight.dens.of(c.id).find((f) => f.alive); return one ? { ...one.pos } : c.mark; }
   private about({ c, back }: { c: Camp; back: number }): string { if (back === Infinity) return 'Not here at the moment'; if (back > 0) return `They come back in ${clock(back)}`; const men = this.dens.find((d) => d.id === c.id)!.foes; return `Level ${this.level(c.level, c.hard)}, ${men.length} of them${men.some(eliteOf) ? ', one of them hard' : ''}`; }
-  private takes(): void { const { save: { on }, job, ground: { id } } = this; if (!job || on[id]?.id === job.id || this.hurt || this.idle) return; on[id] = { id: job.id, have: 0 }; this.mmo.note({ type: 'task', name: job.name, what: 'new' }); this.soon(); }
+  private takes(): void { const { save: { on }, job, ground: { id } } = this; if (!job || this.on(job) || this.hurt || this.idle) return; on[id] = { id: job.id, have: 0 }; this.mmo.note({ type: 'task', name: job.name, what: 'new' }); this.soon(); }
   private fell(f: Foe): void {
-    const { visit, save: s, job, ground: { id: here } } = this, on = s.on[here];
+    const { visit, job } = this;
     for (const [id, { den }] of this.out) if (f.den === den) { visit.city.takeRare(id); if (!visit.won.rares.includes(id)) visit.won.rares.push(id); this.out.delete(id); this.soon(); }
-    if (!job || on?.id !== job.id || !job.counts(f)) return; on.have += f.rank === 'common' ? 1 : Math.min(3, job.of - on.have); this.soon(); if (on.have < job.of) return;
-    delete s.on[here]; s.done++; this.mmo.note({ type: 'task', name: job.name, what: 'done' }); this.haul.gives(visit.earner.errand('contract'), `Contract: ${job.name}`); if (s.done % PRIZE === 0) this.haul.prize();
+    if (job && !job.in && !job.deed && job.counts(f)) this.counts(job, f.rank === 'common' ? 1 : 3);
+  }
+  private counts(job: Job, n: number): void {
+    const { visit, save: s } = this, on = this.on(job); if (!on) return; on.have = Math.min(job.of, on.have + n); this.soon(); if (on.have < job.of) return;
+    delete s.on[job.in ?? this.ground.id]; s.done++; this.mmo.note({ type: 'task', name: job.name, what: 'done' }); this.haul.gives(visit.earner.errand('contract'), `Contract: ${job.name}`); if (s.done % PRIZE === 0) this.haul.prize();
   }
   /** a rare is there while the city says so. Whoever is fighting it goes on fighting it */
   private rounds(): void { for (const r of this.ground.rares) this.round(r); }
@@ -162,10 +170,11 @@ export class Grounds {
     for (const c of camps) if (back(c) === 0 && !fight.dens.of(c.id).length) fight.dens.prepare(c.id);
   }
   private work(): Task[] {
-    const { job, save, ground: { id } } = this, on = save.on[id]; if (!job) return []; const base = { id: job.id, kind: 'contract' as const, name: job.name };
+    const { job } = this;
     if (this.idle) return [{ id: 'board', kind: 'contract', name: 'Look for work', lines: [{ text: this.hurt ? 'You are hurt. Rest or eat first.' : 'Contracts hang at the playbills' }], at: this.ground.board }];
+    if (!job) return []; const on = this.on(job), base = { id: job.id, kind: 'contract' as const, name: job.name };
     if (!on) return this.hurt && !this.fight.fighting ? [{ ...base, lines: [{ text: 'You are hurt. Rest or eat first.' }] }] : [];
-    const to = this.camp(job), line = { text: job.text, have: on.have, of: job.of }; if (!to) return [{ ...base, lines: [line], at: job.at }];
+    const to = this.camp(job), line = { text: job.text, have: on.have, of: job.of }; if (!to) return [{ ...base, lines: [line, ...(job.way ? [{ text: job.way }] : [])], at: job.at }];
     return [{ ...base, lines: [line, { text: this.about(to) }], ...(to.back > 0 ? {} : { at: this.where(to.c) }) }];
   }
   tick(dt: number): void {

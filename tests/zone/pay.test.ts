@@ -49,7 +49,7 @@ const errandOf = (kind: 'side' | 'job', level: number): Quest => ({ ...quest(lev
 /** Plays the zone foe by foe, with dice. `rest`: how much of everything that is no main mission he does.
  *  `runs`: how many of the mission foes he runs past. */
 function play(rest: number, seed: number, runs = 0, cut?: Record<Rank, number>) {
-  const rng = new Rng(seed), e = new Earner(personPart.fresh(), seed), after: { level: number; total: number; coins: number }[] = [];
+  const rng = new Rng(seed), e = new Earner({ ...personPart.fresh(), /* (without what a new hero has in his pocket) */ coins: 0 }, seed), after: { level: number; total: number; coins: number }[] = [];
   let street = 0, owed = 0;
   /** does a share of a pile: over the whole game it comes out even */
   const some = (n: number, f: (level: number) => void, from: number, to: number): void => {

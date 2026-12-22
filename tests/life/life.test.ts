@@ -135,7 +135,7 @@ describe('food', () => {
       for (const [k, v] of Object.entries(d.gives)) expect(v, `${id} ${k}`).toBeLessThanOrEqual(MOST[k as keyof typeof MOST]);
       for (let l = 1; l <= 20; l++) expect(priceOf(id, l), `${id} at ${l}: no more than three foes carry`).toBeLessThanOrEqual(3 * foePay('common', l, l).coins + 2);
     }
-    expect(eat('beef-noodles', meal, e), 'no coins').toBe(false);
+    e.person.coins = 0; expect(eat('beef-noodles', meal, e), 'no coins').toBe(false);
     e.person.coins = 100;
     expect(eat('beef-noodles', meal, e)).toBe(true);
     expect(e.person.coins).toBe(100 - bowl(1));

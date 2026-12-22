@@ -11,6 +11,11 @@ import { board } from '../../src/zone/haul-board';
 import type { Shelf } from '../../src/zone/saves';
 import jobsPart from '../../src/zone/parts/jobs';
 import { City, Visit } from '../../src/zone/visit';
+import { PURSE } from '../../src/zone/parts/person';
+import { priceOf } from '../../src/life/meal';
+import { CLOTHS } from '../../src/zone/shops/clothes';
+import { board as BILLS, jobs as SQUARE } from '../../src/districts/dragon-gate/work';
+import { fallen } from '../../src/one/m3/ground';
 import { ring } from '../combat/ring';
 
 const shelf = (): Shelf => { const m = new Map<string, string>(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v), removeItem: (k) => void m.delete(k) }; };
@@ -135,5 +140,29 @@ describe('the street once its mission is over', () => {
       const r = await ring({ level: 1 }); r.fight.director.apart = () => gap; r.face(['cleaver_boy', 'cleaver_boy', 'cleaver_boy'], 3, 1); const blows: { foe: unknown; at: number }[] = []; r.fight.on((e) => { if (e.type === 'tell') blows.push({ foe: e.tell.foe, at: e.tell.strikeAt }); }); r.run(60, () => { r.fighter.hp = r.fighter.maxHp; return false; });
       const least = Math.min(...blows.slice(1).map((b, i) => (b.foe === blows[i].foe ? Infinity : b.at - blows[i].at))); expect(blows.length).toBeGreaterThan(5); if (gap) expect(least).toBeGreaterThanOrEqual(1.49); else expect(least).toBeLessThan(1.5);
     }
+  });
+});
+
+describe('work in a place of peace', () => {
+  const peace = async () => {
+    const s = shelf(), visit = new Visit(new City(s), s), haul = new Haul(visit, visit.quests.book.get('m3')!), mmo = new Mmo(), notes: Note[] = [], r = await ring({ level: 1 }); mmo.on((n) => notes.push(n));
+    const g = new Grounds({ id: 'dragon-gate', name: 'Square', levels: [1, 3], camps: [], rares: [], jobs: SQUARE, board: BILLS }, r.fight, visit, haul, mmo), tick = (): void => { for (let i = 0; i < 40; i++) g.tick(1 / 60); };
+    return { visit, haul, mmo, notes, r, g, tick, on: () => visit.file.hero.get(jobsPart).on, pays: (deed: string) => haul.gives(visit.earner.errand('event'), 'Somebody', deed) };
+  };
+  it('hangs out from the first minute, takes nothing on by itself, and pays once for the pickpocket', async () => {
+    const { visit, mmo, notes, g, tick, on, pays } = await peace(); tick(); expect(g.idle).toBe(true); expect(on()).toEqual({}); expect(mmo.tasks).toMatchObject([{ id: 'board', at: BILLS }]); expect(mmo.marks.map((m) => m.kind)).toEqual(['board']); expect(g.choices().map((c) => c.job.id)).toEqual(SQUARE.map((j) => j.id));
+    pays('thief'); expect(notes.some((n) => n.type === 'task')).toBe(false); g.take('dragon-gate.pickpocket'); tick(); expect(mmo.tasks).toMatchObject([{ name: 'The pickpocket', lines: [{ have: 0, of: 1 }] }]);
+    pays('two'); expect(on()['dragon-gate']).toMatchObject({ have: 0 }); const had = visit.earner.total; pays('thief'); expect(on()).toEqual({}); expect(visit.file.hero.get(jobsPart).done).toBe(1); expect(visit.earner.total).toBeGreaterThan(had); pays('thief'); expect(visit.file.hero.get(jobsPart).done).toBe(1);
+    g.end(); g.take('dragon-gate.pickpocket'); pays('thief'); expect(visit.file.hero.get(jobsPart).done).toBe(1);
+  });
+  it('sends him to another street, whose own contract of that name goes on with it', async () => {
+    const { visit, haul, mmo, r, g, tick, on } = await peace(); g.take('stair-street.ten'); tick(); expect(on()).toEqual({ 'stair-street': { id: 'stair-street.ten', have: 0 } }); expect(g.idle).toBe(false); expect(mmo.tasks[0].lines).toHaveLength(2);
+    g.end(); const there = new Grounds(GROUND, r.fight, visit, haul, mmo); expect(there.job?.id).toBe('stair-street.ten'); there.end();
+    // (with that street's own one on, the square has only what is done on the square)
+    const again = new Grounds({ ...g.ground }, r.fight, visit, haul, mmo); on()['stair-street'] = { id: 'stair-street.toll', have: 1 }; expect(again.idle).toBe(true); expect(again.choices().map((c) => c.job.id)).toEqual(['dragon-gate.pickpocket']); again.end();
+    for (const j of SQUARE.filter((x) => x.in)) for (const { id, jobs } of [GROUND, fallen.ground]) { expect(j.in).toBe(id); expect(jobs.find((x) => x.id === j.id), j.id).toMatchObject({ name: j.name, of: j.of }); }
+  });
+  it('a new hero can pay a bowl and a tea, and nothing at the tailor\'s', () => {
+    const { visit } = (() => { const s = shelf(); return { visit: new Visit(new City(s), s) }; })(); expect(visit.earner.person.coins).toBe(PURSE); expect(priceOf('beef-noodles', 1) + priceOf('herbal-tea', 1)).toBeLessThanOrEqual(PURSE); expect(Math.min(...Object.values(CLOTHS).map((c) => c.coins).filter((c) => c > 0))).toBeGreaterThan(PURSE);
   });
 });

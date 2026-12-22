@@ -8,10 +8,12 @@ import type { Zone } from '../../src/zone/open';
 import { goods, smith, turn } from '../../src/zone/shops/smith';
 import { counter } from '../../src/zone/shops/stand';
 import { City, Visit } from '../../src/zone/visit';
+import { PURSE } from '../../src/zone/parts/person';
 
 const shelf = (): Shelf => { const m = new Map<string, string>(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v), removeItem: (k) => void m.delete(k) }; };
 function open(s = shelf()) {
   const visit = new Visit(new City(s), s), haul = new Haul(visit, visit.quests.book.get('m3')!), mmo = new Mmo(), notes: Note[] = []; let saves = 0; mmo.on((n) => notes.push(n)); haul.free = true;
+  /* (without what a new hero has in his pocket) */ if (visit.earner.person.coins === PURSE) visit.earner.person.coins = 0;
   return { s, visit, haul, notes, saves: () => saves, p: visit.earner.person, gear: visit.gear, shop: smith({ id: 'smith', name: 'Smith' }, { visit, haul, mmo, soon: () => saves++ }) };
 }
 const thing = (id: number, o: Partial<Item> = {}): Item => ({ id, base: 'post-coat', grade: 0, level: 1, ...o });

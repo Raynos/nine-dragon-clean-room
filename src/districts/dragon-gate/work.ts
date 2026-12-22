@@ -1,0 +1,16 @@
+// The work that hangs out on the square. Nobody fights here: two contracts lead down to the stair street, where its own ones of the same name go on with
+// them (src/one/m3/ground.ts), and one is for the pickpocket in the west lane.
+import type { Job } from '../../zone/grounds';
+import { card } from './card';
+import { FLOOR } from './plan';
+
+/** the stand with the playbills: left before him where every new player begins, beside the way the porter goes. `turn` in degrees, `half` m */
+export const STAND = { x: -5.4, z: 90.6, turn: 145, half: .48 } as const;
+/** where he reads them */
+export const board = { x: STAND.x + .7, y: FLOOR + .05, z: STAND.z - 1 };
+const down = { in: 'stair-street', way: 'In the stair street, past the Night Market', at: card.spots.stair!.at, counts: () => false };
+export const jobs: readonly Job[] = [
+  { id: 'dragon-gate.pickpocket', name: 'The pickpocket', text: 'Catch him in the west lane', of: 1, deed: 'thief', counts: () => false, at: { x: -11.5, y: FLOOR + .05, z: 114 } },
+  { id: 'stair-street.dice', name: 'Game over', text: 'Beat the dice players', of: 3, ...down },
+  { id: 'stair-street.ten', name: 'Clear the stair', text: 'Beat anyone who fights there', of: 10, ...down },
+];
