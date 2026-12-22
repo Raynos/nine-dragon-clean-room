@@ -7,6 +7,7 @@
 //   --dry-run           run every check, commit nothing
 //   --take-in           only bring in the server's commits
 //   --joined-by-hand    you have put the server's changes into your file yourself
+//   --sides <file>      what the server changed in a file you are working on, and what you changed
 //
 // Files somebody else is working on are never read, committed or changed. Checks are found by
 // folder: every tools/ship/checks/*.mjs is run on every commit.
@@ -14,7 +15,7 @@ import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { ownerWord, sayOwner } from './ship/owner.mjs';
-import { Refused, buildTree, changes, git, heldFiles, named, publish, blobSizes, readBlobs, root, serverIn, sleep, takeIn, tip, withLock, writeOut } from './ship/repo.mjs';
+import { Refused, buildTree, changes, git, heldFiles, named, publish, blobSizes, readBlobs, root, serverIn, sides, sleep, takeIn, tip, withLock, writeOut } from './ship/repo.mjs';
 import { sayRed } from './ship/red.mjs';
 
 const say = (line) => console.log(line);
@@ -65,17 +66,18 @@ async function check(base, tree, text) {
 async function ship() {
   const { values, positionals } = parseArgs({ allowPositionals: true, options: {
     message: { type: 'string', short: 'm', multiple: true, default: [] },
-    'dry-run': { type: 'boolean' }, 'take-in': { type: 'boolean' }, 'joined-by-hand': { type: 'boolean' },
+    'dry-run': { type: 'boolean' }, 'take-in': { type: 'boolean' }, 'joined-by-hand': { type: 'boolean' }, sides: { type: 'string', multiple: true },
   } });
+  if (values.sides) { for (const path of named([...values.sides, ...positionals])) say(sides(path)); return; }
   if (values['take-in']) {
-    await withLock('ship', takeIn, say, { what: 'taking in the server\'s commits', limit: LIMIT });
+    await withLock('ship', () => takeIn(say), say, { what: 'taking in the server\'s commits', limit: LIMIT });
     return finish();
   }
   const text = message(values.message);
   const files = named(positionals);
   await withLock('ship', async () => {
     for (let round = 1, refusals = 0; ; round++) {
-      const base = takeIn();
+      const base = takeIn(say);
       const { tree, snaps, joined } = buildTree(base, files, { byHand: values['joined-by-hand'] });
       const mine = new Set(changes(base, tree).map(({ path }) => path));
       for (const path of files.filter((name) => !mine.has(name))) say(`${path}: already on main as it is.`);
@@ -104,7 +106,7 @@ async function ship() {
 
 function finish() {
   const held = heldFiles();
-  if (held.length) say(`Changed on the server and here, so left alone until their owner ships them: ${held.join(', ')}`);
+  if (held.length) say(`Changed on the server and here, so left alone until their owner ships them: ${held.join(', ')}\nShip such a file with this tool, never with git commit: that would undo the server's side. Both sides: node tools/ship.mjs --sides <file>`);
   sayOwner(ownerWord(tip()), say);
   sayRed(say);
 }

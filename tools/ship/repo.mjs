@@ -53,6 +53,8 @@ export const own = resolve(root, git(['rev-parse', '--git-common-dir']), 'ship')
 mkdirSync(own, { recursive: true });
 const HELD = join(own, 'held.json');
 const JOURNAL = join(own, 'journal.json');
+/** What was refused, so that --joined-by-hand is not said of a file nobody has touched since. */
+const TURNED = join(own, 'turned.json');
 const readJson = (file, otherwise) => (existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : otherwise);
 const writeJson = (file, value) => {
   writeFileSync(`${file}.${process.pid}`, JSON.stringify(value, null, 1));
@@ -281,7 +283,7 @@ export function fetch() {
 }
 
 /** Bring the server's commits in. Returns the new tip. Call it under the lock. */
-export function takeIn() {
+export function takeIn(say = () => {}) {
   if (git(['symbolic-ref', '-q', 'HEAD']) !== MAIN) throw new Refused('This folder is not on main. Tell the lead.');
   recover();
   for (;;) {
@@ -295,7 +297,18 @@ export function takeIn() {
       }
       next = git(['commit-tree', merged.stdout.split('\n')[0], '-p', here, '-p', server, '-m', 'Join the commits made here and on the server']);
     }
-    if (advance(here, next)) {
+    // (a commit past this tool of a file that was held back: what it undid is put back, in a commit of its own)
+    const lost = undone(next), back = lost.filter(({ again }) => again), snaps = {};
+    if (back.length) {
+      const index = join(own, `back.${process.pid}`), env = { ...process.env, GIT_INDEX_FILE: index };
+      try {
+        git(['read-tree', next], { env }); setAll(back.map(({ path, again }) => [path, again]), { env });
+        next = git(['commit-tree', git(['write-tree'], { env }), '-p', next, '-m', `Put back what a commit made by hand had undone in ${back.map(({ path }) => path.split('/').pop()).join(', ')}`.slice(0, 160)]);
+      } finally { rmSync(index, { force: true }); }
+      for (const { path, mine } of back) snaps[path] = mine;
+    }
+    if (advance(here, next, snaps)) {
+      for (const { path, commit, before, again } of lost) say(`${path}: commit ${commit} undid what the server had changed in it. ${again ? 'Both sides are joined again. Read the file.' : `It could not be joined by itself. What it had before: git show ${before}`}`);
       if (here === next) settle(next, next, {});
       return next;
     }
@@ -303,6 +316,34 @@ export function takeIn() {
 }
 
 export const heldFiles = () => Object.keys(readJson(HELD, {}));
+
+/** Both sides joined, as a blob; null when they change the same lines. */
+function join3(mine, old, theirs) {
+  const done = run(['merge-file', '--object-id', '-p', mine, old, theirs], { encoding: null });
+  return done.status === 0 ? git(['hash-object', '-w', '--stdin'], { input: done.stdout }) : null;
+}
+
+/** Files that were held back here and then committed past this tool, as they were: that undid what the server had. `again`: both sides joined; null when only a person can. */
+function undone(at) {
+  const held = readJson(HELD, {}), all = Object.keys(held), now = inTree(at, all), out = [];
+  for (const path of all) {
+    const old = held[path], mine = now.get(path) ?? null;
+    if (!old || !mine || same(mine, old) || !same(onDisk(path), mine)) continue;
+    const commit = git(['log', '-1', '--format=%H', at, '--', path]), before = commit && ok(['rev-parse', '-q', '--verify', `${commit}^`]) ? inTree(`${commit}^`, [path]).get(path) ?? null : null;
+    if (!before || same(before, old)) continue;
+    const both = join3(mine.sha, old.sha, before.sha);
+    if (both !== mine.sha) out.push({ path, mine, commit: commit.slice(0, 8), before: before.sha.slice(0, 12), again: both && { mode: mine.mode, sha: both } });
+  }
+  return out;
+}
+
+/** What the server changed in a held file, and what was changed here, both since the version the work began with. */
+export function sides(path) {
+  const old = readJson(HELD, {})[path], theirs = inTree(tip(), [path]).get(path), now = onDisk(path);
+  if (!old || !theirs || !now) return `${path}: not changed on both sides.`;
+  const mine = git(['hash-object', '-w', '--', join(root, path)]);
+  return `=== ${path}: what the server changed\n${git(['diff', old.sha, theirs.sha])}\n\n=== ${path}: what you changed\n${git(['diff', old.sha, mine])}`;
+}
 
 /** Paths as given on the command line, checked and made relative to the repository. */
 export function named(paths, at = tip()) {
@@ -339,16 +380,18 @@ export function buildTree(base, paths, { byHand = false } = {}) {
       let entry = now && { mode: now.mode, sha };
       snaps[path] = entry;
       const theirs = known.get(path) ?? null;
-      if (path in held && !byHand && !same(entry, theirs)) {
-        const old = held[path];
-        const merged = entry && theirs && old && run(['merge-file', '--object-id', '-p', entry.sha, old.sha, theirs.sha], { encoding: null });
-        if (!merged || merged.status !== 0) {
-          throw new Refused(`${path}: the server changed the same lines while you were working.\n`
-            + `  Read the server's version: git show HEAD:${path}\n`
-            + '  Bring its changes into your file, then ship again with --joined-by-hand.');
+      if (path in held && !same(entry, theirs)) {
+        const old = held[path], both = entry && theirs && old ? join3(entry.sha, old.sha, theirs.sha) : null, turned = readJson(TURNED, {});
+        if (both) {
+          // (also with --joined-by-hand: whoever did join them gets his own file back out of this, and whoever only said so loses nobody's work)
+          if (both !== entry.sha) joined.push(path);
+          entry = { mode: entry.mode, sha: both };
+        } else if (!byHand || (entry && turned[path] === `${entry.sha} ${theirs?.sha}`)) {
+          writeJson(TURNED, { ...turned, [path]: `${entry?.sha} ${theirs?.sha}` });
+          throw new Refused(`${path}: the server changed the same lines while you were working${byHand ? ', and your file is still as it was when it was refused' : ''}.\n`
+            + `  See both sides: node tools/ship.mjs --sides ${path}\n`
+            + '  Bring the server\'s changes into your file, then ship again with --joined-by-hand.');
         }
-        entry = { mode: entry.mode, sha: git(['hash-object', '-w', '--stdin'], { input: merged.stdout }) };
-        joined.push(path);
       }
       if (entry || theirs) edits.push([path, entry]);
     }

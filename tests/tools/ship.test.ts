@@ -19,6 +19,7 @@ const ship = (subject: string, ...files: string[]) => {
   const done = spawnSync(process.execPath, [join(TOOLS, 'ship.mjs'), '-m', subject, '--', ...files], { cwd: here, encoding: 'utf8' });
   return { ok: done.status === 0, said: done.stdout + done.stderr };
 };
+const tool = (...args: string[]) => { const done = spawnSync(process.execPath, [join(TOOLS, 'ship.mjs'), ...args], { cwd: here, encoding: 'utf8' }); return { ok: done.status === 0, said: done.stdout + done.stderr }; };
 const fromBrowser = (path: string, text: string) => {
   git(browser, 'pull', '-q');
   put(path, text, browser);
@@ -118,6 +119,42 @@ describe('ship', () => {
     expect(done.said).toContain('--joined-by-hand');
     expect(read('shared.txt')).toBe(lines({ 2: 'mine' }));
     expect(online('shared.txt') + '\n').toBe(lines({ 2: 'theirs' }));
+  });
+
+  it('does not take "joined by hand" for a file nobody has touched since it was refused, and shows both sides', () => {
+    put('shared.txt', lines({ 2: 'mine' }));
+    fromBrowser('shared.txt', lines({ 2: 'theirs' }));
+    expect(ship('Change line two (B2)', 'shared.txt').said).toContain('--sides shared.txt');
+    const again = tool('-m', 'Change line two (B2)', '--joined-by-hand', '--', 'shared.txt');
+    expect(again.ok).toBe(false);
+    expect(again.said).toContain('still as it was');
+    expect(online('shared.txt') + '\n').toBe(lines({ 2: 'theirs' }));
+    const both = tool('--sides', 'shared.txt').said;
+    expect(both).toContain('+theirs'); expect(both).toContain('+mine');
+    put('shared.txt', lines({ 2: 'theirs and mine' }));
+    expect(tool('-m', 'Change line two (B2)', '--joined-by-hand', '--', 'shared.txt')).toMatchObject({ ok: true });
+    expect(online('shared.txt') + '\n').toBe(lines({ 2: 'theirs and mine' }));
+  });
+
+  it('loses nobody\'s work when "joined by hand" is said of a file that was not joined', () => {
+    put('shared.txt', lines({ 2: 'mine' }));
+    fromBrowser('shared.txt', lines({ 15: 'theirs' }));
+    expect(tool('-m', 'Change line two (B2)', '--joined-by-hand', '--', 'shared.txt')).toMatchObject({ ok: true });
+    expect(online('shared.txt') + '\n').toBe(lines({ 2: 'mine', 15: 'theirs' }));
+  });
+
+  it('puts back what a commit past this tool undid in a file that was held back', () => {
+    put('shared.txt', lines({ 2: 'mine' }));
+    fromBrowser('shared.txt', lines({ 15: 'theirs' }));
+    expect(tool('--take-in').said).toContain('never with git commit');
+    git(here, 'commit', '-qm', 'By hand', '--', 'shared.txt'); git(here, 'push', '-q', 'origin', 'main');
+    expect(online('shared.txt') + '\n').toBe(lines({ 2: 'mine' }));
+    put('mine.txt', 'mine\n');
+    const next = ship('Add mine (B2)', 'mine.txt');
+    expect(next.said).toContain('undid what the server had changed');
+    expect(read('shared.txt')).toBe(lines({ 2: 'mine', 15: 'theirs' }));
+    expect(online('shared.txt') + '\n').toBe(lines({ 2: 'mine', 15: 'theirs' }));
+    expect(ship('Change mine (B2)', 'mine.txt').said).not.toContain('undid');
   });
 
   it('keeps a file nobody added when the server brings one of the same name', () => {
