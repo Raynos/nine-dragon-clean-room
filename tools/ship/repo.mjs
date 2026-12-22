@@ -280,32 +280,40 @@ export function buildTree(base, paths, { byHand = false } = {}) {
 }
 
 /** Write a tree out into a folder of its own. The index remembers what is there, so the next time is quick. */
-export function writeOut(tree, folder) {
+export function writeOut(tree, folder, without = []) {
   mkdirSync(folder, { recursive: true });
+  if (without.length) {
+    const slim = join(own, `slim.${process.pid}`), env = { ...process.env, GIT_INDEX_FILE: slim };
+    git(['read-tree', tree], { env });
+    git(['rm', '-r', '-f', '-q', '--cached', '--ignore-unmatch', '--', ...without], { env });
+    tree = git(['write-tree'], { env });
+    rmSync(slim, { force: true });
+  }
   const index = `${folder}.index`;
   git(['--work-tree', folder, 'read-tree', '--reset', '-u', tree], { cwd: folder, env: { ...process.env, GIT_INDEX_FILE: index, GIT_DIR: dirname(own) } });
   return folder;
 }
 
-/** Commit the tree and publish it. True, or false when the server moved and it all has to be redone. */
-export function publish(base, tree, message, snaps) {
+/** The server's newest commit that `base` holds. Another helper's fetch may have moved origin/main past it. */
+export const serverIn = (base) => git(['merge-base', base, 'refs/remotes/origin/main']);
+
+/** Commit the tree and publish it. Gives { commit }, or { why, moved } when it has to be done again on a newer base. */
+export function publish(base, tree, message, snaps, pushed = () => {}) {
   const commit = git(['commit-tree', tree, '-p', base, '-F', '-'], { input: message });
-  const server = git(['rev-parse', 'refs/remotes/origin/main']);
-  const pushed = run(['push', '--quiet', 'origin', `${commit}:${MAIN}`]);
-  if (pushed.status !== 0) {
+  const push = run(['push', '--quiet', 'origin', `${commit}:${MAIN}`]);
+  if (push.status !== 0) {
     const now = fetch();
     // The answer can get lost after the push has worked.
-    if (!ok(['merge-base', '--is-ancestor', commit, now])) {
-      if (now !== server) return null;
-      throw new Refused(`The server said no. Nothing was committed and your files are as they were. Tell the lead.\n${pushed.stderr}`);
-    }
+    if (!ok(['merge-base', '--is-ancestor', commit, now])) return { why: push.stderr, moved: !ok(['merge-base', '--is-ancestor', now, base]) };
   }
+  // From here on it is on the server, whatever else goes wrong.
+  pushed(commit);
   if (!advance(base, commit, snaps)) {
     // Somebody committed by hand in between. The commit is on the server; join the two.
     takeIn();
     settle(tip(), tip(), snaps);
   }
-  return commit;
+  return { commit };
 }
 
 export const fileAt = (commit, path) => (inTree(commit, [path]).has(path) ? git(['show', `${commit}:${path}`]) : null);

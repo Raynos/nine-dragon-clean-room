@@ -15,9 +15,11 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { quiet } from './ship/quiet.mjs';
 import { ownerWord, sayOwner } from './ship/owner.mjs';
-import { Refused, buildTree, changes, git, heldFiles, named, publish, readBlob, root, takeIn, tip, withLock, writeOut } from './ship/repo.mjs';
+import { Refused, buildTree, changes, git, heldFiles, named, publish, readBlob, root, serverIn, sleep, takeIn, tip, withLock, writeOut } from './ship/repo.mjs';
 
 const say = (line) => console.log(line);
+/** The commit, once it is on the server. */
+let landed = '';
 
 function message(parts) {
   const subject = parts[0]?.trim() ?? '';
@@ -37,8 +39,7 @@ function message(parts) {
 
 /** Every change this push would publish, including commits made here by hand and not pushed yet. */
 async function check(base, tree, text) {
-  const server = git(['rev-parse', 'refs/remotes/origin/main']);
-  const changed = changes(server, tree).map(({ path, from, to }) => {
+  const changed = changes(serverIn(base), tree).map(({ path, from, to }) => {
     const bytes = () => readBlob(to.sha);
     const size = to ? Number(git(['cat-file', '-s', to.sha])) : 0;
     const start = to && size < 20e6 ? bytes() : null;
@@ -67,7 +68,7 @@ async function ship() {
   const text = message(values.message);
   const files = named(positionals);
   await withLock('ship', async () => {
-    for (let round = 1; ; round++) {
+    for (let round = 1, refusals = 0; ; round++) {
       const base = takeIn();
       const { tree, snaps, joined } = buildTree(base, files, { byHand: values['joined-by-hand'] });
       const mine = new Set(changes(base, tree).map(({ path }) => path));
@@ -75,13 +76,19 @@ async function ship() {
       if (!mine.size) { say('Nothing to commit.'); return; }
       await quiet(() => check(base, tree, text), say);
       if (values['dry-run']) { say(`Every check passed for ${[...mine].join(', ')}. Nothing was committed.`); return; }
-      const commit = publish(base, tree, text, snaps);
+      const { commit, why, moved } = publish(base, tree, text, snaps, (hash) => {
+        landed = hash.slice(0, 8);
+        say(`Pushed as ${landed}: ${[...mine].join(', ')}`);
+      });
       if (!commit) {
-        if (round === 8) throw new Refused('The server moved eight times in a row. Nothing was committed. Try again.');
+        // Losing a race is normal: take in what won and go again. A server that turns down the newest
+        // base three times means it.
+        if (!moved) refusals++;
+        if (refusals === 3 || round === 12) throw new Refused(`The server would not take it. Nothing was committed and your files are as they were. Tell the lead.\n${why}`);
+        sleep(500 * refusals);
         continue;
       }
       for (const path of joined) say(`${path}: joined with a change that was already on the server. Read it again.`);
-      say(`Committed and pushed ${commit.slice(0, 8)}: ${[...mine].join(', ')}`);
       return;
     }
   }, say);
@@ -95,7 +102,10 @@ function finish() {
 }
 
 try { await ship(); } catch (error) {
-  if (!(error instanceof Refused) && error.code !== 'ERR_PARSE_ARGS_UNKNOWN_OPTION') throw error;
-  console.error(error.message);
-  process.exitCode = 1;
+  if (landed) console.error(`Your commit ${landed} is on the server, so do not ship it again. Tidying up here failed, and the next ship does that. Tell the lead:\n${error.stack}`);
+  else {
+    if (!(error instanceof Refused) && error.code !== 'ERR_PARSE_ARGS_UNKNOWN_OPTION') throw error;
+    console.error(error.message);
+    process.exitCode = 1;
+  }
 }

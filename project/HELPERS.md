@@ -28,8 +28,14 @@ Read this first, then your row in
   files are as they were: put right what it says and run it again. `--dry-run` only checks.
 - If it says a file was **left alone**, the server changed a file that somebody is still
   working on. Its owner ships it as usual, and `ship` joins the two versions.
-- Before a new row: `node tools/may-start.mjs B6`. It fetches the owner's newest word. If
-  `ship` or this says pause, start no new row. If it says stop, end there.
+- Once it says **Pushed as**, your commit is on the server. Never ship it a second time, whatever
+  it says after that.
+- Before a new row: `node tools/may-start.mjs B6`. It fetches the owner's newest word and reads
+  the row's State and Needs in the plan. Add `--lead-says-go` only if the lead or your brief
+  says to build on work that has landed but not passed. If `ship` or this says pause, start no
+  new row. If it says stop, end there.
+- Everybody runs `tools/ship.mjs` and `tools/ship/` from this folder. Change them in a copy, test
+  them there, then copy them in and ship them in the same step.
 - Small commits, each one checked. The subject is a plain sentence that starts with a verb
   and ends with the row, or with `(plan)` for the lead's own papers. `ship` adds the
   `Assisted-by` line. No co-author line.

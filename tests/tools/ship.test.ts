@@ -1,8 +1,10 @@
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+// @ts-expect-error a plain script without types
+import { PLAN } from '../../tools/ship/plan.mjs';
 
 // `ship` in a repository of its own: a server, the shared folder, and the owner's browser.
 const TOOLS = resolve(import.meta.dirname, '../../tools');
@@ -125,6 +127,46 @@ describe('ship', () => {
     expect(read('new.txt')).toBe('mine, never added\n');
   });
 
+  /** Runs after ship has made up its mind and just before its push leaves. */
+  const beforePush = (script: string) => {
+    put('.git/hooks/pre-push', `#!/bin/sh\nunset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE\n${script}\n`);
+    chmodSync(join(here, '.git/hooks/pre-push'), 0o755);
+  };
+
+  it('goes again by itself after losing the race to push, also when another helper has already fetched the winner', () => {
+    beforePush(`[ -e "${home}/lost" ] && exit 0; touch "${home}/lost"
+      cd "${browser}" && git fetch -q && git merge -q --ff-only origin/main && echo quick > quick.txt && git add quick.txt && git commit -qm Quick && git push -q
+      cd "${here}" && git fetch -q`);
+    put('mine.txt', 'mine\n');
+    expect(ship('Add mine (B2)', 'mine.txt')).toMatchObject({ ok: true });
+    expect(existsSync(join(home, 'lost'))).toBe(true);
+    expect([online('mine.txt'), online('quick.txt'), read('quick.txt')]).toEqual(['mine', 'quick', 'quick\n']);
+    expect(git(here, 'status', '--short')).toBe('');
+  });
+
+  it('says that the commit landed when only the tidying up after it fails', () => {
+    // Nothing can be written over the note that says which files are held.
+    beforePush('rm -f .git/ship/held.json; mkdir .git/ship/held.json');
+    put('mine.txt', 'mine\n');
+    const first = ship('Add mine (B2)', 'mine.txt');
+    expect(first).toMatchObject({ ok: true, said: expect.stringMatching(/Pushed as \w{8}: mine\.txt[^]*do not ship it again/) });
+    expect(online('mine.txt')).toBe('mine');
+    rmSync(join(here, '.git/ship/held.json'), { recursive: true });
+    rmSync(join(here, '.git/hooks/pre-push'));
+    expect(ship('Add mine (B2)', 'mine.txt')).toMatchObject({ ok: true, said: expect.stringContaining('Nothing to commit') });
+    expect(git(here, 'status', '--short')).toBe('');
+  });
+
+  it('gives up when the server keeps saying no, and leaves everything as it was', () => {
+    beforePush(`echo try >> "${home}/tries"; exit 1`);
+    put('mine.txt', 'mine\n');
+    const before = git(here, 'rev-parse', 'main');
+    expect(ship('Add mine (B2)', 'mine.txt')).toMatchObject({ ok: false, said: expect.stringContaining('would not take it') });
+    expect(readFileSync(join(home, 'tries'), 'utf8')).toBe('try\ntry\ntry\n');
+    expect(git(here, 'rev-parse', 'main')).toBe(before);
+    expect(git(here, 'status', '--short')).toBe('?? mine.txt');
+  });
+
   it('finishes what a ship that was killed half way had begun', () => {
     fromBrowser('shared.txt', lines({ 15: 'theirs' }));
     put('other.txt', 'half done\n');
@@ -205,6 +247,10 @@ describe('ship', () => {
 
   it('takes in the owner\'s word first: pause starts no row, stop still lands the commit', () => {
     const mayStart = () => spawnSync(process.execPath, [join(TOOLS, 'may-start.mjs'), 'B6'], { cwd: here, encoding: 'utf8' });
+    const table = (state: string) => `| Row | Work | Needs | Look | State |\n|--|--|--|--|--|\n| B6 | Slopes | – | – | ${state} |\n`;
+    fromBrowser(PLAN, table('Waits'));
+    expect(mayStart()).toMatchObject({ status: 1, stdout: expect.stringContaining('marked Waits') });
+    fromBrowser(PLAN, table('Open'));
     expect(mayStart().status).toBe(0);
     fromBrowser('project/OWNER.md', 'Pause\n\n# Owner\n');
     expect(mayStart()).toMatchObject({ status: 1, stdout: expect.stringContaining('PAUSE') });
