@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T06:09:55.748133+00:00",
+  "updated": "2026-12-22T06:15:16.083739+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -2480,10 +2480,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-joiner",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-coffin-row-plum-dusk-display-shell-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-joiner"
+      ]
     },
     {
       "id": "coffin-row.wood-shavings-decal",
@@ -4530,10 +4533,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-roof-water-goods",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-town-morning-kite-water-cart-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-roof-water-goods"
+      ]
     },
     {
       "id": "water-tower-village.water-tank-tower",
@@ -4941,10 +4947,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "animated-capable",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-kite-craft",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-works-brackwater-pump-service-shelter-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-kite-craft"
+      ]
     },
     {
       "id": "kite-village.paper-dragon-kite",
@@ -5025,10 +5034,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-kite-craft",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kite-village-swallow-draft-table-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-kite-craft"
+      ]
     },
     {
       "id": "kite-village.bamboo-spar-bundle",
@@ -19113,10 +19125,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/fort-ornaments",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-three-spans-stone-gateway-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/fort-ornaments"
+      ]
     },
     {
       "id": "fort-ornaments.timber-paifang",
@@ -19585,10 +19600,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crimson-petal-lantern-stand-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns"
+      ]
     },
     {
       "id": "opera-shop.sculpted-opera-masks-and-display-row",
@@ -25324,10 +25342,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-weather",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-heron-rain-tiles-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-weather"
+      ]
     },
     {
       "id": "ultra-mercer-court-textiles.tied-winter-quilts",
@@ -29684,6 +29705,134 @@
     }
   ],
   "packs": [
+    {
+      "name": "Crimson Petal • Merchant Lantern Stand",
+      "desc": "A removable Black Lotus lacquer table with red and celadon paper lights, a hollow hand-shaped rose lotus lantern, brass fittings, and a bilingual sample label. Three verified static tiers preserve the exact old ground datum and module envelope.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crimson-petal-lantern-stand-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-crimson-petal-lantern-stand-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-crimson-petal-lantern-stand-v2-2.webp",
+        "previews/ultra-crimson-petal-lantern-stand-v2-3.webp",
+        "previews/ultra-crimson-petal-lantern-stand-v2-4.webp",
+        "previews/ultra-crimson-petal-lantern-stand-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Coffin Row • Plum Dusk 12 joinery display",
+      "desc": "Exact-sized Coffin Row ceremonial display shell with deep lacquered camber, carved end fan, continuous gold tracers and planted plum blossom relief over two seated bearers. Original physical Plum Joinery donor at two matched cameras. Three validated near/mid/far GLBs and eight labeled authentic WebGL boards. Fixed closed prop, unintegrated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-coffin-row-plum-dusk-display-shell-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-coffin-row-plum-dusk-display-shell-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-coffin-row-plum-dusk-display-shell-v2-2.webp",
+        "previews/ultra-coffin-row-plum-dusk-display-shell-v2-3.webp",
+        "previews/ultra-coffin-row-plum-dusk-display-shell-v2-4.webp",
+        "previews/ultra-coffin-row-plum-dusk-display-shell-v2-5.webp",
+        "previews/ultra-coffin-row-plum-dusk-display-shell-v2-6.webp",
+        "previews/ultra-coffin-row-plum-dusk-display-shell-v2-7.webp",
+        "previews/ultra-coffin-row-plum-dusk-display-shell-v2-8.webp"
+      ]
+    },
+    {
+      "name": "Morning Kite Water Cart • Rooftop Town vendor cart",
+      "desc": "A fully finished timber-and-iron vendor cart with a sewn blue canvas canopy, original enamel livery, open-spoked wheels and three genuinely hollow glazed jugs. Three validated tiers preserve the original footprint, axle and serving top, with actual rooftop-context preview.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-town-morning-kite-water-cart-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-rooftop-town-morning-kite-water-cart-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rooftop-town-morning-kite-water-cart-v2-2.webp",
+        "previews/ultra-rooftop-town-morning-kite-water-cart-v2-3.webp",
+        "previews/ultra-rooftop-town-morning-kite-water-cart-v2-4.webp",
+        "previews/ultra-rooftop-town-morning-kite-water-cart-v2-5.webp",
+        "previews/ultra-rooftop-town-morning-kite-water-cart-v2-6.webp",
+        "previews/ultra-rooftop-town-morning-kite-water-cart-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Three Spans | Fort Ward Ceremonial Gate",
+      "desc": "Cut-stone Fort Ward gateway with three real openings, seated voussoirs, glazed ceramic caps, aged bronze/jade medallions and a bilingual name plate on each complete face. Full envelope held to the original while tighter stone control and jointing replace the original disjoint components.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-three-spans-stone-gateway-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-three-spans-stone-gateway-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-three-spans-stone-gateway-v2-2.webp",
+        "previews/ultra-three-spans-stone-gateway-v2-3.webp",
+        "previews/ultra-three-spans-stone-gateway-v2-4.webp",
+        "previews/ultra-three-spans-stone-gateway-v2-5.webp",
+        "previews/ultra-three-spans-stone-gateway-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Blue Heron • Temple Street Rain Tiles",
+      "desc": "Blue Heron Rain Tiles remasters Temple Street’s repeating glazed-clay eave with twelve hollow barrel covers, twelve softly concave pans, and real rounded lips. Preserves original bounds, roof repeat and original seal heights at three distances. Six modular instances are shown in a standalone timber-roof fit test.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-heron-rain-tiles-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-blue-heron-rain-tiles-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-blue-heron-rain-tiles-v2-2.webp",
+        "previews/ultra-blue-heron-rain-tiles-v2-3.webp",
+        "previews/ultra-blue-heron-rain-tiles-v2-4.webp",
+        "previews/ultra-blue-heron-rain-tiles-v2-5.webp",
+        "previews/ultra-blue-heron-rain-tiles-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Brackwater • Rain Works service shelter",
+      "desc": "Rain Works’ metallic service bay rebuilt with real corrugated roofing, open louvers, a copper gutter, and an enamel inspection cabinet with recessed vents. Three runtime LODs preserve the donor mount. Adjacent rainwater collector is original context only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-works-brackwater-pump-service-shelter-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-rain-works-brackwater-pump-service-shelter-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rain-works-brackwater-pump-service-shelter-v2-2.webp",
+        "previews/ultra-rain-works-brackwater-pump-service-shelter-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Kite Village • Swallow Draft 06 pattern-maker’s table",
+      "desc": "Original-sized ash craft table with seated cut sail, open ceramic brush pot, through-core spools, real low shelf and separate hollow drawer. Proven against the physical archived donor in matched full and detail cameras. Three validated LOD GLBs and nine labeled Three.js shots. Static exports include a preview-only drawer slide study.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kite-village-swallow-draft-table-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-kite-village-swallow-draft-table-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-kite-village-swallow-draft-table-v2-2.webp",
+        "previews/ultra-kite-village-swallow-draft-table-v2-3.webp",
+        "previews/ultra-kite-village-swallow-draft-table-v2-4.webp",
+        "previews/ultra-kite-village-swallow-draft-table-v2-5.webp",
+        "previews/ultra-kite-village-swallow-draft-table-v2-6.webp",
+        "previews/ultra-kite-village-swallow-draft-table-v2-7.webp",
+        "previews/ultra-kite-village-swallow-draft-table-v2-8.webp",
+        "previews/ultra-kite-village-swallow-draft-table-v2-9.webp"
+      ]
+    },
     {
       "name": "Amber Reed • Bowed Scenic Fan Screen",
       "desc": "An open Tea Terraces screen with genuinely curved blackwood rails, nine splayed bamboo ribs, turned jade spindles and original stone contacts. Three verified static tiers preserve the exact old ground datum and module dimensions.",
