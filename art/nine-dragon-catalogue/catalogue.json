@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T11:14:30.170304+00:00",
+  "updated": "2026-12-22T11:19:20.004369+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -12499,10 +12499,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lower-city-signage",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lower-city-kingfisher-bend-enamel-pendant-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lower-city-signage"
+      ]
     },
     {
       "id": "lower-city-signage.printed-paper-box-lantern",
@@ -12531,10 +12534,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lower-city-signage",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-taiping-verdigris-rainlip-17-steel-shade-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lower-city-signage"
+      ]
     },
     {
       "id": "lower-city-signage.sewn-canvas-scallop-awning",
@@ -19142,10 +19148,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/instrument-artisan",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-river-note-06-luthier-bench-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/instrument-artisan"
+      ]
     },
     {
       "id": "instrument-artisan.carved-instrument-rack",
@@ -20335,10 +20344,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/opera-shop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/red-reed-black-lotus-brocade-robe",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/opera-shop"
+      ]
     },
     {
       "id": "opera-shop.curved-embroidered-blue-robe",
@@ -20720,10 +20732,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terraces-landscape",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-overlook-tea-terraces-curved-scenic-railing",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terraces-landscape"
+      ]
     },
     {
       "id": "tea-terraces-landscape.curved-stepped-seating",
@@ -30842,6 +30857,107 @@
     }
   ],
   "packs": [
+    {
+      "name": "Red Reed | Black Lotus Hanging Brocade",
+      "desc": "Independently patterned red brocade with raised clasps, an open hem, true rounded and lined sleeves, and its own hanger. Three verified tiers and exact same-camera archive-source comparison. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/red-reed-black-lotus-brocade-robe",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/red-reed-black-lotus-brocade-robe-1.webp",
+      "morePreviews": [
+        "previews/red-reed-black-lotus-brocade-robe-2.webp",
+        "previews/red-reed-black-lotus-brocade-robe-3.webp",
+        "previews/red-reed-black-lotus-brocade-robe-4.webp",
+        "previews/red-reed-black-lotus-brocade-robe-5.webp",
+        "previews/red-reed-black-lotus-brocade-robe-6.webp",
+        "previews/red-reed-black-lotus-brocade-robe-7.webp",
+        "previews/red-reed-black-lotus-brocade-robe-8.webp",
+        "previews/red-reed-black-lotus-brocade-robe-9.webp"
+      ]
+    },
+    {
+      "name": "Tea Terraces • Jade Overlook No. 36 curved scenic railing",
+      "desc": "Exact independent legacy P1 scenic overlook piece with deeply curved grounded limestone curb, nine individually turned stone balusters, real clear spans, fired celadon collars and continuous shaped hardwood cap. Genuine old source replay and new editable/native exports with a staged terrace edge. Decorative visual art only, not structure or gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-overlook-tea-terraces-curved-scenic-railing",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-jade-overlook-tea-terraces-curved-scenic-railing-1.webp",
+      "morePreviews": [
+        "previews/ultra-jade-overlook-tea-terraces-curved-scenic-railing-2.webp",
+        "previews/ultra-jade-overlook-tea-terraces-curved-scenic-railing-3.webp",
+        "previews/ultra-jade-overlook-tea-terraces-curved-scenic-railing-4.webp",
+        "previews/ultra-jade-overlook-tea-terraces-curved-scenic-railing-5.webp",
+        "previews/ultra-jade-overlook-tea-terraces-curved-scenic-railing-6.webp"
+      ]
+    },
+    {
+      "name": "River Note 06 Luthier Bench · Sparrow Town",
+      "desc": "A luthier’s elm workbench with actual recessed pearwood resonator, modelled wood shavings, wooden joinery and original marker plaque. Three metric LODs preserve fixed feet and the exact deck and room placement, with native old-versus-new closeups and authentic archived neighbor assets. Standalone workshop art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-river-note-06-luthier-bench-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sparrow-town-river-note-06-luthier-bench-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sparrow-town-river-note-06-luthier-bench-v2-2.webp",
+        "previews/ultra-sparrow-town-river-note-06-luthier-bench-v2-3.webp",
+        "previews/ultra-sparrow-town-river-note-06-luthier-bench-v2-4.webp",
+        "previews/ultra-sparrow-town-river-note-06-luthier-bench-v2-5.webp",
+        "previews/ultra-sparrow-town-river-note-06-luthier-bench-v2-6.webp",
+        "previews/ultra-sparrow-town-river-note-06-luthier-bench-v2-7.webp",
+        "previews/ultra-sparrow-town-river-note-06-luthier-bench-v2-8.webp",
+        "previews/ultra-sparrow-town-river-note-06-luthier-bench-v2-9.webp",
+        "previews/ultra-sparrow-town-river-note-06-luthier-bench-v2-10.webp",
+        "previews/ultra-sparrow-town-river-note-06-luthier-bench-v2-11.webp"
+      ]
+    },
+    {
+      "name": "Taiping Ward • Verdigris Rainlip 17 steel shade",
+      "desc": "Exact-fit remaster of the original Lower City galvanized window shade. Eighteen closed formed steel ridges, boxed seams and drip lip, fitted repair strip and two true open-triangle cantilevers. Native wall contact and clear shape verified; wall and neighboring props are staging only. Three verified export tiers and two exact same-camera comparator pairs against the byte-identical archived source replay. Static art, not game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-taiping-verdigris-rainlip-17-steel-shade-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-taiping-verdigris-rainlip-17-steel-shade-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-taiping-verdigris-rainlip-17-steel-shade-v2-2.webp",
+        "previews/ultra-taiping-verdigris-rainlip-17-steel-shade-v2-3.webp",
+        "previews/ultra-taiping-verdigris-rainlip-17-steel-shade-v2-4.webp",
+        "previews/ultra-taiping-verdigris-rainlip-17-steel-shade-v2-5.webp",
+        "previews/ultra-taiping-verdigris-rainlip-17-steel-shade-v2-6.webp",
+        "previews/ultra-taiping-verdigris-rainlip-17-steel-shade-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Kingfisher Bend • Lower City enamel gooseneck pendant",
+      "desc": "P1 Lower City façade fixture: glazed kingfisher shade, rolled brass, sculpted double-sweep iron bracket and recessed opal reflector. Verified same wall-plane envelope as pinned original source replay in three LODs; in-engine staged frontage and camera-matched replays.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lower-city-kingfisher-bend-enamel-pendant-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/lower-city-kingfisher-bend-enamel-pendant-v2-1.webp",
+      "morePreviews": [
+        "previews/lower-city-kingfisher-bend-enamel-pendant-v2-2.webp",
+        "previews/lower-city-kingfisher-bend-enamel-pendant-v2-3.webp"
+      ]
+    },
     {
       "name": "Cistern 18 • Rooftop panel reservoir",
       "desc": "Rooftop square reservoir with 28 independent pressed porcelain faces, oxidized bronze fittings, landed floor shoes and a bilingual enamel ledger. Static exterior with three validated GLBs and physically matched native-source replay. Not gameplay.",
@@ -53276,6 +53392,25 @@
   ],
   "integrationHandoff": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/handoff-index.json",
   "verificationScenes": [
+    {
+      "name": "Hanging Wall · Siltline Switchback",
+      "desc": "Six exact model exports form one staged vertical connector: Lichen Turn stair, Treadlock landing, Eaves Span walkway, Jade Passage portal, Siltglaze façade and Spanmark truss. Ten native ray checks verify sample deck/socket heights 1.44 m apart; not gameplay, collision, or a new pack count.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/verification-scenes/hanging-wall-siltline-switchback-art-proof.zip",
+      "previews": [
+        {
+          "path": "previews/hanging-wall-siltline-switchback-stack.webp",
+          "label": "Facade-wide view: low grate, quarter-turn stair and upper walk"
+        },
+        {
+          "path": "previews/hanging-wall-siltline-switchback-landing.webp",
+          "label": "Lower socket on real grating and curved treads"
+        },
+        {
+          "path": "previews/hanging-wall-siltline-switchback-upper-span.webp",
+          "label": "Upper seam: braced walkway and staggered outside rails"
+        }
+      ]
+    },
     {
       "name": "Sparrow Town · Listening Library",
       "desc": "Six exact near-detail GLBs in a warm record shop: Copper Needle shelves, Blue Dawn turntable, SleeveNote crates, Amber Harmonics guitars, Sable Tone monitors and the Clear String waiting bench. Static review scene, no gameplay or audio integration and no new pack count.",
