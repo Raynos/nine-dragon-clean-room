@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T10:46:54.336892+00:00",
+  "updated": "2026-12-22T10:53:25.942983+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -15984,10 +15984,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2-golden-baste-ho-hing-tailor-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2"
+      ]
     },
     {
       "id": "shop-signs-v2.four-seasons-flower",
@@ -16970,10 +16973,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rain-works-weather",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-works-rainsill-27-timber-shutters-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rain-works-weather"
+      ]
     },
     {
       "id": "sky-docks-logistics.stacked-cargo-cases",
@@ -17838,10 +17844,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/civic-maintenance",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-pump-cathedral-capped-junction",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/civic-maintenance"
+      ]
     },
     {
       "id": "civic-maintenance.round-and-square-municipal-covers",
@@ -18075,10 +18084,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/record-shop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-copper-needle-listening-library-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/record-shop"
+      ]
     },
     {
       "id": "record-shop.acoustic-instrument-display",
@@ -18144,10 +18156,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-display-fittings",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-glass-market-lantern-deli-12-curved-case-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-display-fittings"
+      ]
     },
     {
       "id": "market-display-fittings.stepped-bakery-glass-case",
@@ -18506,10 +18521,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-v1",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-v1-cobalt-bower-blue-bowl-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-v1"
+      ]
     },
     {
       "id": "ceramics-v1.tenmoku-teacup",
@@ -18807,10 +18825,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hanging-stairs",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lichen-turn-hanging-wall-quarter-stair",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hanging-stairs"
+      ]
     },
     {
       "id": "hanging-stairs.chamfered-column-portal",
@@ -30743,6 +30764,137 @@
     }
   ],
   "packs": [
+    {
+      "name": "Lichen Turn 08 | Hanging Wall Quarter Stair",
+      "desc": "Eight real annular steps, two original tangent landing levels, textured cast concrete and jade guard openings. Three verified native tiers with exact archived-source comparison. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lichen-turn-hanging-wall-quarter-stair",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/lichen-turn-hanging-wall-quarter-stair-1.webp",
+      "morePreviews": [
+        "previews/lichen-turn-hanging-wall-quarter-stair-2.webp",
+        "previews/lichen-turn-hanging-wall-quarter-stair-3.webp",
+        "previews/lichen-turn-hanging-wall-quarter-stair-4.webp",
+        "previews/lichen-turn-hanging-wall-quarter-stair-5.webp",
+        "previews/lichen-turn-hanging-wall-quarter-stair-6.webp",
+        "previews/lichen-turn-hanging-wall-quarter-stair-7.webp",
+        "previews/lichen-turn-hanging-wall-quarter-stair-8.webp",
+        "previews/lichen-turn-hanging-wall-quarter-stair-9.webp"
+      ]
+    },
+    {
+      "name": "Pump Cathedral • Kingfisher No. 31 capped junction housing",
+      "desc": "Exact-fit legacy P1 Kingfisher repair: blue enamel rounded cast, three unlike capped branch silhouettes, open sinuous wishbone supports and raised workshop enamel. Editable and three real runtime LODs, original archived native replay, fresh WebGL2 stand and context; static visual prop only, no functional systems or game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-pump-cathedral-capped-junction",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-kingfisher-pump-cathedral-capped-junction-1.webp",
+      "morePreviews": [
+        "previews/ultra-kingfisher-pump-cathedral-capped-junction-2.webp",
+        "previews/ultra-kingfisher-pump-cathedral-capped-junction-3.webp",
+        "previews/ultra-kingfisher-pump-cathedral-capped-junction-4.webp",
+        "previews/ultra-kingfisher-pump-cathedral-capped-junction-5.webp",
+        "previews/ultra-kingfisher-pump-cathedral-capped-junction-6.webp"
+      ]
+    },
+    {
+      "name": "Rain Works • Rainsill 27 timber louver shutters",
+      "desc": "Exact-envelope pair of outward-angled timber shutters: 42 closed individual milled blades and 40 genuine gaps, bronze mount fittings, dressed red-oiled leaf frames and joined static keeper stays. Three verified detail tiers and identical mounted-facade WebGL against the original archived-source build. Surrounding wall and glazing excluded; no in-game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-works-rainsill-27-timber-shutters-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-rain-works-rainsill-27-timber-shutters-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rain-works-rainsill-27-timber-shutters-v2-2.webp",
+        "previews/ultra-rain-works-rainsill-27-timber-shutters-v2-3.webp",
+        "previews/ultra-rain-works-rainsill-27-timber-shutters-v2-4.webp",
+        "previews/ultra-rain-works-rainsill-27-timber-shutters-v2-5.webp",
+        "previews/ultra-rain-works-rainsill-27-timber-shutters-v2-6.webp",
+        "previews/ultra-rain-works-rainsill-27-timber-shutters-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Copper Needle • Sparrow Town Listening Library",
+      "desc": "Original-fit mahogany listening-library shelving with four real open bays, bronze spindle crown, twelve independently illustrated album sleeves and dense backstock. Three compact verified static GLBs, editable source, full same-mount exact vintage archive comparison and actual WebGL2 proof.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-copper-needle-listening-library-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sparrow-town-copper-needle-listening-library-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sparrow-town-copper-needle-listening-library-v2-2.webp",
+        "previews/ultra-sparrow-town-copper-needle-listening-library-v2-3.webp",
+        "previews/ultra-sparrow-town-copper-needle-listening-library-v2-4.webp",
+        "previews/ultra-sparrow-town-copper-needle-listening-library-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Cobalt Bower • West Market porcelain bowl",
+      "desc": "P1 West Market blue floral porcelain bowl with original cobalt peonies, genuine hollow thin-walled shape, rolled lip and recessed formed clay foot. Three verified tiers keep exact original bounds and use a pinned LOD2 archive comparator.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-v1-cobalt-bower-blue-bowl-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ceramics-v1-cobalt-bower-blue-bowl-v2-1.webp",
+      "morePreviews": [
+        "previews/ceramics-v1-cobalt-bower-blue-bowl-v2-2.webp",
+        "previews/ceramics-v1-cobalt-bower-blue-bowl-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Golden Baste • Ho Hing tailor sign",
+      "desc": "P1 Ho Hing tailor sign with distinct indigo silk face/back, open lower fringe with finished tassels, gold raised tailoring shears and cherry wall frame. All three tiers preserve exact archived bounds and mount. Studio and first-person comparison use the signed original LOD2.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2-golden-baste-ho-hing-tailor-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/shop-signs-v2-golden-baste-ho-hing-tailor-v2-1.webp",
+      "morePreviews": [
+        "previews/shop-signs-v2-golden-baste-ho-hing-tailor-v2-2.webp",
+        "previews/shop-signs-v2-golden-baste-ho-hing-tailor-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Glass Market • Lantern Deli 12 curved display case",
+      "desc": "Exact-envelope original curved deli counter remaster: genuine bowed front glazing, separate rear glass, individually rolled pans, and 27 braised, folded or browned food models. Jade enamel and porcelain trim plus warm metal retainers. Three independently retessellated detail tiers, editable and matched WebGL against archived-source replay. Shop surroundings are staged evidence only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-glass-market-lantern-deli-12-curved-case-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-glass-market-lantern-deli-12-curved-case-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-glass-market-lantern-deli-12-curved-case-v2-2.webp",
+        "previews/ultra-glass-market-lantern-deli-12-curved-case-v2-3.webp",
+        "previews/ultra-glass-market-lantern-deli-12-curved-case-v2-4.webp",
+        "previews/ultra-glass-market-lantern-deli-12-curved-case-v2-5.webp",
+        "previews/ultra-glass-market-lantern-deli-12-curved-case-v2-6.webp",
+        "previews/ultra-glass-market-lantern-deli-12-curved-case-v2-7.webp"
+      ]
+    },
     {
       "name": "Rain Works • Reedlock No. 18 recessed drainage grate",
       "desc": "Legacy P1 exact-fit civic drainage remaster. Mirrored curved cast treads cross genuine slots to a shallow clay catch channel; warm metal medallions and an enamel maker tablet accent the moon-gray iron. Three geometric tiers with editable procedural inputs and actual contextual WebGL proof; original exact mesh from untouched archived source replay. Standalone decorative art only, not game integration.",
@@ -52522,6 +52674,25 @@
   ],
   "integrationHandoff": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/handoff-index.json",
   "verificationScenes": [
+    {
+      "name": "Tea Terraces · First Pick Yard",
+      "desc": "Seven actual near-detail GLBs in one stepped terrace: shaded Mistbreak pavilion, Hearthgrain sorting bench, Four Dawns woven sieves, North Seep wall, First Flush hedge, Witherwheel drying tray and First Pick tea sack. Static review stage, not gameplay or a new pack count.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/verification-scenes/tea-terraces-first-pick-yard-art-proof.zip",
+      "previews": [
+        {
+          "path": "previews/tea-terraces-first-pick-yard-terrace.webp",
+          "label": "Wide path to the terrace pavilion and harvest yard"
+        },
+        {
+          "path": "previews/tea-terraces-first-pick-yard-sorting.webp",
+          "label": "Lower corner: sorting bench and four actual nested sieves"
+        },
+        {
+          "path": "previews/tea-terraces-first-pick-yard-upper-row.webp",
+          "label": "Upper ledge: tea hedge, work yard and hillside shelter"
+        }
+      ]
+    },
     {
       "name": "Furnace Ward · Kiln Service Bay",
       "desc": "Five near-detail GLBs in a connected industrial bay: Ash Bloom passage, Bank Raven cart, Cinder Clerk bench, Cinder Glass gauge console and Thrush Crown hood. The brick uses the separate Kiln Belt PBR archive. Static stage, not gameplay or a new pack count.",
