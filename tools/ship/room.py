@@ -226,7 +226,7 @@ def marked(one):
 
 
 def zonework(one):
-    """heavy work for the open zone (heads of its people): goes in at any hour, one at a time (the lead, 16:15)"""
+    """heavy work for the open zone (heads of its people): goes in at any hour, one at a time, by arrival among the zone's pages: behind them it never came in (the lead, 16:15)"""
     return of(one) == 'strength' and re.search(r'\bZONE\b|\b[Oo]pen zone\b', one['what']) is not None
 
 
@@ -254,7 +254,7 @@ def brief(at, one):
     return not took or took[-1] < 120
 
 
-MARKS = {'zone': (-4.5, 'the open zone'), 'join': (-4.3, 'needed for the join of 16:30'), 'zonework': (-4.2, 'the open zone, one heavy run at a time'), 'joinlater': (-3.9, 'for the join'), 'm1': (-3, 'mission 1'), 'm2-6': (-.9, 'missions 2 to 6, city page'), 'l16': (-.5, 'levels 1 to 6')}      # where they stand beside the join (-1) and the checker (0), and what list says
+MARKS = {'zone': (-4.5, 'the open zone'), 'join': (-4.3, 'needed for the join of 16:30'), 'zonework': (-4.5, 'the open zone, one heavy run at a time'), 'joinlater': (-3.9, 'for the join'), 'm1': (-3, 'mission 1'), 'm2-6': (-.9, 'missions 2 to 6, city page'), 'l16': (-.5, 'levels 1 to 6')}      # where they stand beside the join (-1) and the checker (0), and what list says
 
 
 def ones(one): return of(one) == 'pages' and marked(one) == 'm1'
