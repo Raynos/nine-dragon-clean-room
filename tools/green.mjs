@@ -10,9 +10,11 @@
 // The last answer is kept in .vite/green/last.json.
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, symlinkSync, writeFileSync } from 'node:fs';
+import { setPriority } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import { quiet } from './ship/quiet.mjs';
 import { fetch, git, root, sleep, writeOut } from './ship/repo.mjs';
+import { inLine } from './ship/slots.mjs';
 
 const has = (flag) => process.argv.includes(flag);
 const LAST = join(root, '.vite/green/last.json');
@@ -50,7 +52,7 @@ function checkFolder(folder) {
   const tests = has('--all') ? [] : newTests(folder);
   return [
     ...step('Types', 'typescript/bin/tsc', '--noEmit'),
-    ...step('Tests', 'vitest/vitest.mjs', 'run', '--maxWorkers', '4', ...tests),
+    ...step('Tests', 'vitest/vitest.mjs', 'run', '--maxWorkers', has('--here') ? '4' : '2', ...tests),
     ...(existsSync(join(folder, 'vite.pages.config.ts')) && !has('--here')
       ? step('Pages', 'vite/bin/vite.js', 'build', '--config', 'vite.pages.config.ts', '--logLevel', 'warn') : []),
   ];
@@ -61,11 +63,12 @@ async function newest() {
   const last = existsSync(LAST) ? JSON.parse(readFileSync(LAST, 'utf8')) : {};
   if (has('--watch') && last.commit === commit) return;
   const folder = join(root, '.vite/green/tree');
-  const failed = await quiet(() => {
+  setPriority(19);
+  const failed = await inLine('tests', 4, 'the green loop', () => quiet(() => {
     writeOut(commit, folder);
     if (!existsSync(join(folder, 'node_modules'))) symlinkSync(join(root, 'node_modules'), join(folder, 'node_modules'));
     return checkFolder(folder);
-  });
+  }, console.log, 'the green loop'));
   const green = failed.length ? last.green : commit;
   mkdirSync(dirname(LAST), { recursive: true });
   writeFileSync(LAST, JSON.stringify({ commit, green, failed, at: new Date().toISOString() }, null, 1));

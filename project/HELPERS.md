@@ -48,8 +48,13 @@ Read this first, then your row in
 
 ## Sharing the Mac
 
-- About a dozen helpers share 18 cores. Run only the tests you need, with
-  `--maxWorkers 2`. The whole suite is the green loop's job.
+- About fifteen helpers share 18 cores. **Run tests only with**
+  `node tools/test.mjs tests/a.test.ts`, never with `npx vitest`. Four runs go at once on the
+  whole Mac, in order of arrival, and the city's testers go before them. While you wait it
+  shows who is running. Ten minutes is the limit, unless you give `--minutes`.
+- `node tools/test.mjs --for src/a.ts` names the tests that reach a file, the nearest first.
+  Run the near ones. The whole suite is the green loop's job.
+- Start your own long jobs with `nice -n 9`, but never the city's testers.
 - To test your files without everybody else's half-done work, name them:
   `node tools/try.mjs src/a.ts tests/a.test.ts`. It checks types, then the tests you named.
 - Use the port in your brief, and name your browser session after your row, such as

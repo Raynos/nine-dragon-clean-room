@@ -6,9 +6,11 @@
 // It writes main plus the files you name into a throwaway folder and removes it afterwards.
 import { spawnSync } from 'node:child_process';
 import { rmSync, symlinkSync } from 'node:fs';
-import { join } from 'node:path';
+import { setPriority } from 'node:os';
+import { basename, join } from 'node:path';
 import { quiet } from './ship/quiet.mjs';
 import { Refused, buildTree, named, root, tip, writeOut } from './ship/repo.mjs';
+import { inLine } from './ship/slots.mjs';
 
 const args = process.argv.slice(2), split = args.indexOf('--');
 const files = split < 0 ? args : args.slice(0, split);
@@ -26,12 +28,15 @@ const step = (what, script, ...rest) => {
 try {
   const commit = tip(), paths = named(files, commit);
   const tests = split < 0 ? paths.filter((path) => path.endsWith('.test.ts')) : args.slice(split + 1);
-  await quiet(async () => {
+  const what = `try ${(tests.length ? tests : paths).map((path) => basename(path, '.test.ts')).join(', ')}`.slice(0, 80);
+  setPriority(19);
+  // The same line as tools/test.mjs.
+  await inLine('tests', 4, what, () => quiet(async () => {
     writeOut(buildTree(commit, paths).tree, folder);
     symlinkSync(join(root, 'node_modules'), join(folder, 'node_modules'));
     const passed = step('Types', 'typescript/bin/tsc', '--noEmit') && (!tests.length || step('Tests', 'vitest/vitest.mjs', 'run', '--maxWorkers', '2', ...tests));
     process.exitCode = passed ? 0 : 1;
-  });
+  }, console.log, what));
 } catch (error) {
   if (!(error instanceof Refused)) throw error;
   console.error(error.message);
