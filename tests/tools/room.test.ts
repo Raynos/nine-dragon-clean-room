@@ -191,6 +191,12 @@ it('gives no turn while somebody has waited very long', async () => {
   expect(list()).not.toMatch(/its turn/);
 }, 60_000);
 
+it('lets tests in beside a whole city that asked for less than 15 GB', async () => {
+  const more = { ROOM_CITY: '1' };
+  start('city', 'whole', 7, more); expect(await until(() => isIn().includes('city'))).toBe(true);
+  start('test', 'types', 2, more); expect(await until(() => isIn().includes('test'))).toBe(true);
+}, 60_000);
+
 it('lets no test in beside the whole city, and the test holds up nobody', async () => {
   const city = { ROOM_CITY: '1' };
   start('test', 'types', 2, city); expect(await until(() => log.some((line) => /no test or type check goes in beside it/.test(line)))).toBe(true);

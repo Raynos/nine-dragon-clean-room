@@ -13,7 +13,7 @@
 Order, whoever came first within each: whole (the whole city), strength, pages (films too), types (type checks and tests).
 Whoever has waited ten minutes goes before all but the whole city, by arrival. After every two others one of the types gets a turn,
 by turns the smallest and the checker's oldest (its name begins "the checker" or "tests: checker", 3 GB at most), unless
-somebody has waited 25 minutes or the whole city waits. Beside the whole city none of them goes in,
+somebody has waited 25 minutes or the whole city waits. Beside a whole city that asked for 15 GB or more none of them goes in,
 except by the small door.
 Only the first in line may go in. When it has not fitted for 3 minutes, those behind it that fit may pass, until it has stood
 first for 15; then nobody passes any more and it goes in, at the latest when all others are out. Nobody ever passes the whole city.
@@ -33,6 +33,7 @@ mini-run.sh and tools/ship/quiet.mjs use this. Commits do not: they are over in 
 import argparse, fcntl, json, os, re, select, shutil, signal, subprocess, sys, tempfile, time
 
 KINDS = ['whole', 'strength', 'pages', 'types']
+LARGE = 15                              # GB from which on a run of the whole city keeps tests out beside it
 FULL = 8                                # GB in the swap file above which none of it counts as free
 DISK, LEAST, SPARE = 15, 12, 4          # GB of free disk below which nothing that writes much gets in, and nobody; GB of memory always left over
 PATIENT = 10 * 60                       # s after which a waiter goes before all but the whole city, or tests would never get on
@@ -181,7 +182,7 @@ def turns(at, some, city):
     with open(path + '.new', 'w') as f: json.dump([now, others], f)
     os.replace(path + '.new', path)
     line = [o for o in some if o['state'] == 'waits']; has = next((o for o in line if o.get('turn')), None)
-    whole = city or any(of(o) == 'whole' for o in some)
+    whole = city or any(of(o) == 'whole' and (o['state'] == 'waits' or o['gb'] >= LARGE) for o in some)
     due = checker_next(at, some)
     if has and whole: back(at, has)
     elif has and due and not checks(has) and any(o['kind'] == 'types' and checks(o) for o in line): back(at, has); has, others = None, 2   # (given by an older room.py)
@@ -333,7 +334,7 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False):
             if pid not in ps or ps[pid][1] != one['born']: sys.exit(1)                     # whoever asked is gone
             if with_starter and starter > 1 and ps[pid][0] != starter:
                 print('Whoever started this run is gone. It leaves the line.', flush=True); sys.exit(3)
-            some = entries(at, ps); city = city_now(at); turns(at, some, city)
+            some = entries(at, ps); city = city_now(at) and not any(of(o) == 'whole' and o['state'] == 'in' and o['gb'] < LARGE for o in some); turns(at, some, city)
             left = disk(at); line = sorted((o for o in some if o['state'] == 'waits' and (o['pid'] == pid or left >= needs(o))), key=lambda o: (city and of(o) == 'types', order(o))); running = [o for o in some if o['state'] == 'in']
             one = next((o for o in some if o['pid'] == pid), one)                          # (go_first may have changed it)
             gb = min(gb, one['gb'])                                                        # (less() may have changed it)
