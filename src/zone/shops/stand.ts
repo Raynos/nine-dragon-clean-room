@@ -4,6 +4,8 @@ import type { GangRole } from '../../hero/gang';
 import type { Outfit, RGB } from '../../hero/garments';
 import { headed, Standing } from '../../one/standing';
 import { partsOf } from '../../yard/parts';
+import type { Mark } from '../../../pages/one/types';
+import type { Vec } from '../../core/hook';
 import type { Zone } from '../open';
 
 export interface Keeper { /** the mark he stands on (game.marks), the pin and the shop */ id: string; name: string; /** the button */ word: string; /** a finished head (src/faces/heads) */ head: string; role: GangRole; /** how near one has to come, over the counter (m) */ reach: number; /** he holds this out in both hands, level (its middle at the origin) */ tray?: () => THREE.Object3D }
@@ -25,7 +27,18 @@ export class Stand {
   }
   tick(dt: number): void { if (!this.asked && this.o.near(this.mark.at, NEAR)) { this.asked = true; void this.comes().catch((e: unknown) => { console.warn(`the ${this.k.id} does not come:`, e); }); } this.body?.tick(dt); }
   draw(dt: number): void { const { body } = this; if (!body) return; const is = this.o.near(this.mark.at, GONE); body.body.group.visible = is; if (!is) return; body.draw(dt); const { tray } = this, { gripL, gripR } = body.body.sockets; if (tray) { gripL.getWorldPosition(L); gripR.getWorldPosition(R); body.body.group.worldToLocal(tray.position.lerpVectors(L, R, 0.5)); } }
-  /** he turns to the counter, and the lens with him: the window opens over the shop, and not over whatever he came past */
-  faced(): void { const { game } = this.o, p = game.hero.pos, { at } = this.mark; game.hero.facing = Math.atan2(at.x - p.x, at.z - p.z); game.cam.yaw = game.hero.facing + Math.PI; game.cam.pitch = -0.1; game.cam.cut(); }
   end(): void { this.over = true; this.body?.stop(); }
 }
+
+/** A counter: `at` is where one can press, `by` whoever serves there, `stand` their body if the place has nobody of its own */
+export interface Counter { id: string; at: Vec; reach: number; by: Vec; stand: Stand | null }
+const SPOT = { reach: 1.7, ahead: 1.6 } as const;
+/** A place names a counter in one of two ways. With `<id>-keeper` (or without a keeper of ours) `<id>` is where he stands and looks over it, and the other
+ *  one is who serves. Otherwise `<id>` is the keeper's own place, and he comes as near as he can. Null: there is none here */
+export function counter(o: Zone, id: string, keeper?: Keeper): Counter | null {
+  const named = (n: string): Mark | undefined => o.ground.spots?.[n] ?? o.game.marks[n], m = named(id), k = named(`${id}-keeper`); if (!m) return null; const { at, facing } = m;
+  if (keeper && !k) return { id, at, reach: keeper.reach, by: at, stand: new Stand(o, keeper, m) };
+  return { id, at, reach: SPOT.reach, by: k?.at ?? { x: at.x + Math.sin(facing) * SPOT.ahead, y: at.y, z: at.z + Math.cos(facing) * SPOT.ahead }, stand: keeper && k ? new Stand(o, keeper, k) : null };
+}
+/** he turns to whoever serves, and the lens with him: the window opens over the shop, and not over whatever he came past */
+export function faces({ game }: Zone, by: Vec): void { const p = game.hero.pos; game.hero.facing = Math.atan2(by.x - p.x, by.z - p.z); game.cam.yaw = game.hero.facing + Math.PI; game.cam.pitch = -0.1; game.cam.cut(); }
