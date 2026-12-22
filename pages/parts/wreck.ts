@@ -2,6 +2,7 @@
 // the cable car (?show=car): the inside of the cabin, and beside it the hatch, the clips, the brake handle and the bucket.
 import * as THREE from 'three/webgpu';
 import { BRAKE, CABIN, HATCH, brakeFoot, brakeLever, bucket, cabin, clip, hatchFrame, hatchLid } from '../../src/look/kit/car';
+import { cabinPrints } from '../../src/look/kit/prints';
 import { Block, type Ask, type PartName } from '../../src/look/kit/block';
 import { Shape, type V3 } from '../../src/look/parts/shape';
 import { INOX, p, plain } from '../../src/look/things/make';
@@ -29,5 +30,5 @@ export function car(ask: URLSearchParams): Shown {
   // outside, on a piece of roof: the hatch, five clips on their rail, the brake handle
   s.at([12, 0, 0], 0, () => { const q = p('metal-flaking', [.45, .5, .55], { wet: 1, grime: .5 }), h = HATCH.half; for (const [lo, hi] of [[[-3, -.3, -3], [3, 0, -h]], [[-3, -.3, h], [3, 0, 3]], [[-3, -.3, -h], [-h, 0, h]], [[h, -.3, -h], [3, 0, h]]] as [V3, V3][]) s.box(lo, hi, q); s.tube([[-3, .1, 2.6], [3, .1, 2.6]], .03, INOX, 10); s.lamp({ at: [-1.6, 2.4, 2.2], colour: [1, .75, .5], power: 30, reach: 9, kind: 'lamp' }); s.lamp({ at: [2.4, 2.2, .4], colour: [.5, .7, 1], power: 24, reach: 9, kind: 'lamp' }); s.quad([-3, -3, 3], [3, -3, 3], [3, -3, -3], [-3, -3, -3], plain([.02, .02, .022])); });
   t.at([12, 0, 0], 0, () => { hatchFrame(t); t.at(HATCH.hinge, 0, () => hatchLid(t), tip(-HATCH.open * open)); for (let i = 0; i < 5; i++) t.at([-1.2 + i * .28, .1, 2.6], 0, () => clip(t, { seed: i + 1 })); t.at([2.1, 0, 1], -35, () => { brakeFoot(t); t.at(BRAKE.pivot, 0, () => brakeLever(t), tip(BRAKE.off)); }); });
-  return { title: 'Cable car', words: `${t.triangles.toLocaleString('en')} triangles`, next: { 'Lid shut': '?show=car&open=0' }, place: { shapes: { shell: s, things: t }, solids, exposure: 1.4, spots: { inside: { eye: [-.5, 1.65, 4.8], at: [.25, 1.25, -4], fov: 66 }, bench: { eye: [.3, 1.5, -1.4], at: [2, .7, -4], fov: 58 }, bucket: { eye: [.2, .95, -4.5], at: [.7, .2, -5.4], fov: 46 }, hatch: { eye: [10.9, 1.7, 2.4], at: [12, -.05, -.5], fov: 58 }, clips: { eye: [11.1, .75, 3.6], at: [11.4, 0, 2.6], fov: 48 }, brake: { eye: [13, 1.45, 2.9], at: [14.1, .65, 1], fov: 46 } } } };
+  return { title: 'Cable car', words: `${t.triangles.toLocaleString('en')} triangles`, next: { 'Lid shut': '?show=car&open=0' }, place: { begin: async (stage) => { stage.scene.add(await cabinPrints({ car: 3, reward: ask.has('reward') })); }, shapes: { shell: s, things: t }, solids, exposure: 1.4, spots: { inside: { eye: [-.5, 1.65, 4.8], at: [.25, 1.25, -4], fov: 66 }, bench: { eye: [.3, 1.5, -1.4], at: [2, .7, -4], fov: 58 }, bucket: { eye: [.2, .95, -4.5], at: [.7, .2, -5.4], fov: 46 }, hatch: { eye: [10.9, 1.7, 2.4], at: [12, -.05, -.5], fov: 58 }, clips: { eye: [11.1, .75, 3.6], at: [11.4, 0, 2.6], fov: 48 }, brake: { eye: [13, 1.45, 2.9], at: [14.1, .65, 1], fov: 46 } } } };
 }

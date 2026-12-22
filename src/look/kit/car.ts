@@ -105,7 +105,7 @@ const i = (a: number): Paint => a < 0 ? RED : BLACK;
 /** The inside of the cabin, in the car's own frame: its floor is y = 0, z runs along it, the walls are at x = ±2.4 and z = ±7.3, the ceiling at 2.6,
  *  and the doorways from z = -1.3 to 1.3 stay free. What is printed hangs at CABIN.prints and is no part of this */
 export const CABIN = { x: 2.4, z: 7.3, high: 2.6, door: 1.3, bench: { deep: .42, high: .45, back: .86 }, /** what is printed and hangs on the end wall at z = -7.3, its middle free for a door: the middle of each, and its size (prints.ts) */
-  prints: { blades: { at: [1.4, 1.7, -7.296] as V3, wide: .5, tall: .75 }, reward: { at: [.95, 1.6, -7.297] as V3, wide: .3, tall: .45 }, line: { at: [0, 2.35, -7.296] as V3, wide: 1.2, tall: .3 }, number: { at: [-1.4, 2.05, -7.296] as V3, wide: .26, tall: .26 }, rail: { at: [-1.4, 1.55, -7.296] as V3, wide: .24, tall: .36 } } } as const;
+  prints: { blades: { at: [1.4, 1.7, -7.296] as V3, wide: .5, tall: .75 }, reward: { at: [.95, 1.6, -7.297] as V3, wide: .3, tall: .45 }, line: { at: [0, 2.35, -7.296] as V3, wide: 1.2, tall: .323 }, number: { at: [-1.4, 2.05, -7.296] as V3, wide: .26, tall: .26 }, rail: { at: [-1.4, 1.55, -7.296] as V3, wide: .24, tall: .36 } } } as const;
 export function cabin(s: Shape, o: { seed: number } = { seed: 1 }): void {
   const r = dice(o.seed * 37 + 11), { x: X, z: Z, high: H, door, bench } = CABIN, SLAT = p('wood-planks', [1.15, .62, .34], { wet: .25, grime: .5 }), SAT = p('wood-planks', [1.9, 1.25, .8], { wet: .5, grime: .15 }), FRAME = p('metal-green', [1, 1.05, 1], { grime: .7, wet: .3 }), y = bench.high, from = door + .12, to = Z - .06, n = 4, long = (to - from) / n;
   for (const a of [-1, 1]) for (const e of [-1, 1]) {
