@@ -13,7 +13,7 @@ export interface StorySave {
   over: { id: string; how: 'done' | 'late' }[];
   /** steps done, for each quest, in order. A step left out is not here */
   past: Record<string, string[]>;
-  /** "quest/choice": option */
+  /** "quest.choice": option. Talks keep theirs here too, under the same kind of name (src/talk/data.ts) */
   chose: Record<string, string>;
   flags: string[];
   carry: string[];
@@ -46,7 +46,7 @@ export class Quests implements Known {
   done(id: string): boolean { return this.how(id) === 'done'; }
   on(id: string): boolean { return id in this.save.on && !!this.book.get(id); }
   past(id: string, step: string): boolean { return !!this.save.past[id]?.includes(step); }
-  chose(id: string, choice: string): string | null { return this.save.chose[`${id}/${choice}`] ?? null; }
+  chose(id: string, choice: string): string | null { return this.save.chose[`${id}.${choice}`] ?? null; }
   late(id: string): boolean {
     const q = this.book.get(id);
     return this.how(id) === 'late' || (!!q && !this.on(id) && !this.done(id) && this.tooLate(q));
@@ -126,10 +126,17 @@ export class Quests implements Known {
   choose(id: string, step: string, option: string): boolean {
     const l = this.now(id, step);
     if (!l || !optionsOf(l.step).some((o) => o.id === option)) return false;
-    this.save.chose[`${id}/${step}`] = option;
+    this.save.chose[`${id}.${step}`] = option;
     this.emit({ type: 'chosen', quest: l.quest, step: l.step, option });
     this.finish(l.quest, l.step);
     return true;
+  }
+  /** What was chosen in a talk. It is kept, and where a quest was waiting for that very choice, it moves on */
+  heard(chosen: Readonly<Record<string, string>>): void {
+    for (const [name, option] of Object.entries(chosen)) {
+      const l = this.live().find((x) => x.step.goal.do === 'choose' && `${x.quest.id}.${x.step.id}` === name);
+      if (l) this.choose(l.quest.id, l.step.id, option); else this.save.chose[name] = option;
+    }
   }
   /** once a tick: the main line begins by itself, what is plainly true is done, and what is too late closes */
   tick(f: Facts): void {

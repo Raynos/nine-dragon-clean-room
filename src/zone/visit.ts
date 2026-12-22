@@ -5,11 +5,15 @@ import { Clock, whereabouts, type Round } from './clock';
 import { Earner } from './earn';
 import type { Facts } from './goals';
 import campsPart from './parts/camps';
+import gearPart from './parts/gear';
 import hourPart from './parts/hour';
 import personPart from './parts/person';
+import spotPart, { type Spot } from './parts/spot';
 import storyPart from './parts/story';
 import timePart from './parts/time';
 import wonPart, { type Won } from './parts/won';
+import type { Vec } from '../core/hook';
+import type { Gear } from '../game/items';
 import { Quests } from './quests';
 import { CityFile, HeroFile, PARTS, type AnyPart, type Kept, type Shelf } from './saves';
 import { Streets } from './street';
@@ -42,12 +46,17 @@ export class Visit {
   readonly streets: Streets;
   readonly won: Won;
   readonly earner: Earner;
+  readonly gear: Gear;
+  readonly spot: Spot;
   constructor(readonly city: City, shelf: Shelf | null, slot = '1', parts: readonly AnyPart[] = PARTS, book: Book = story()) {
     this.file = new HeroFile(shelf, slot, parts);
     this.quests = new Quests(book, this.file.mine.get(storyPart));
     this.streets = new Streets(this.quests);
     this.won = this.file.mine.get(wonPart);
+    this.gear = this.file.hero.get(gearPart);
+    this.spot = this.file.hero.get(spotPart);
     this.earner = new Earner(this.file.hero.get(personPart), `${slot}/${city.clock.now}`);
+    this.quests.onEvent((e) => { if (e.type === 'step_done' && typeof e.step.goal.foes === 'string') delete this.won.fallen[e.step.goal.foes]; });
     this.quests.onEvent((e) => { if (e.type === 'over' && e.how === 'done') this.earner.over(e.quest); });
   }
   /** the hour he sees: his mission's, or the city's */
@@ -55,6 +64,10 @@ export class Visit {
   holdHour(hour: number | null): void { this.file.mine.get(hourPart).held = hour; }
   /** he had a hand in beating it: the city's camp is empty, and his own street is changed for good */
   beatCamp(id: string): void { this.city.beat(id); if (!this.won.camps.includes(id)) this.won.camps.push(id); }
+  /** calm ground, or a calm moment on something that moves. In a fight it is not told, so he comes back to where he stood before it */
+  stands(on: string | null, at: Vec, shape: string, ride: Spot['ride'] = null): void { Object.assign(this.spot, { on, at: { ...at }, shape, ride }); }
+  /** one of the foes a quest sent is down, and stays down */
+  fell(foes: string, place: number): void { const f = (this.won.fallen[foes] ??= []); if (!f.includes(place)) f.push(place); }
   tick(f: Facts): void { this.earner.person.played += f.dt; this.quests.tick(f); this.streets.tick(f); }
   keep(): Kept { const mine = this.file.keep(), all = this.city.file.keep(); return mine === 'kept' ? all : mine; }
 }

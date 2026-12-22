@@ -1,6 +1,6 @@
 {
   "id": "seven-doors", "kind": "side", "name": "Seven Doors", "level": 2, "place": "door-gallery",
-  "opens": { "past": ["m02", "carried-home"] }, "until": { "done": "m18" },
+  "opens": { "past": ["m2", "carried-home"] }, "until": { "done": "m18" },
   "steps": [
     { "id": "ask", "text": "Ask why nobody up here has a front door", "goal": { "do": "talk", "to": "gallery-neighbour", "talk": "seven-doors/ask" } },
     { "id": "stair", "text": "Fight up the stair. They are using the doors as shields", "goal": { "do": "beat", "foes": "seven-doors-lenders" } },

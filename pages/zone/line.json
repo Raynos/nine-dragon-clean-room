@@ -1,0 +1,23 @@
+{
+  "id": "test-line", "kind": "main", "name": "The Line (a test)", "level": 1, "place": "quay", "foes": 6,
+  "steps": [
+    { "id": "ask", "text": "Ask the ferryman about the far side", "goal": { "do": "talk", "to": "ferryman", "talk": "test/ask", "at": "quay" }, "gives": "parcel" },
+    { "id": "stop", "text": "Go up to the cable car", "goal": { "do": "go", "at": "near-stop", "within": 3 } },
+    { "id": "board", "text": "Get on", "goal": { "do": "ride", "on": "car" } },
+    { "id": "roof", "text": "Six of them, on the moving car", "goal": { "do": "beat", "foes": "car-guards" } },
+    { "id": "off", "text": "Get off at the far side", "goal": { "do": "go", "at": "far-stop", "within": 4 } },
+    { "id": "listen", "text": "Stand still and listen", "goal": { "do": "stay", "at": "far-street", "secs": 3 } },
+    { "id": "parcel", "text": "Give the parcel to her, or to him", "takes": "parcel",
+      "goal": { "do": "choose", "at": "far-street", "options": [ { "id": "her", "text": "Give it to her" }, { "id": "him", "text": "Give it to him" } ] } },
+    { "id": "stall", "text": "Help her put up a stall", "only": { "chose": ["test-line", "parcel", "her"] }, "goal": { "do": "use", "at": "far-street", "verb": "Lift the awning" } },
+    { "id": "gate", "text": "Go through the gate he opened", "only": { "chose": ["test-line", "parcel", "him"] }, "goal": { "do": "go", "at": "gate", "within": 2 } }
+  ],
+  "street": [
+    { "at": "quay", "looks": [ { "when": { "done": "test-line" }, "shows": ["lamp"] }, { "when": { "not": { "done": "test-line" } }, "shows": ["ferryman"] } ] },
+    { "at": "far-street", "looks": [
+      { "when": { "chose": ["test-line", "parcel", "her"] }, "shows": ["awning", "her", "lamp"], "now": true },
+      { "when": { "chose": ["test-line", "parcel", "him"] }, "shows": ["him", "open-gate"], "now": true },
+      { "when": { "not": { "done": "test-line" } }, "shows": ["her", "him", "shut-gate"] }
+    ] }
+  ]
+}

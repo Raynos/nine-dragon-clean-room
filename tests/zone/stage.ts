@@ -39,7 +39,7 @@ export function grant(s: StorySave, w: When | undefined): number {
   if ('done' in w) s.over.push({ id: w.done, how: 'done' });
   else if ('on' in w) s.on[w.on] = '?';
   else if ('past' in w) (s.past[w.past[0]] ??= []).push(w.past[1]);
-  else if ('chose' in w) s.chose[`${w.chose[0]}/${w.chose[1]}`] = w.chose[2];
+  else if ('chose' in w) s.chose[`${w.chose[0]}.${w.chose[1]}`] = w.chose[2];
   else s.flags.push(w.flag);
   return 1;
 }
