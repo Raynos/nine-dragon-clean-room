@@ -5,17 +5,18 @@ import type { Graph } from '../../fall/graph';
 import type { Plan } from '../plan';
 import { at, lay, names, pieceAt, streetAt, type Laid } from './lay';
 import { GIFTS, JOBS, things, way, type Flight, type Sheet, type Thing, type Way } from './sheet';
+import { alike, listed, sense } from './sense';
 import { CEILING, FLOOR, WALL } from './solids';
 import { THINGS } from './things';
 
-export type RoomRule = 'line' | 'place' | 'plan' | 'door' | 'thing' | 'size' | 'stair' | 'lost' | 'copy';
+export type RoomRule = 'line' | 'place' | 'plan' | 'door' | 'thing' | 'size' | 'stair' | 'lost' | 'copy' | 'sense';
 export interface RoomFault { sheet: string; rule: RoomRule; why: string }
 export interface Rooms { faults: RoomFault[]; laid: Laid[]; /** which sheet each piece of a building belongs to: what falls takes its room along */ of: Map<number, string> }
 
 /** the least floor, in metres on the plan from wall to wall */
 const LEAST = { quiet: [3, 4], one: [4, 6], group: [6, 6], boss: [12, 12] } as const;
 const FIGHT = { high: 3.2, door: 2.4 }, DOOR = { wide: 1.2, high: 2.5 }, PASSAGE = 2, LOW = .9, HEAD = 2.1, STEEP = .9, STAIR = 1.5;
-/** 0 to 1: how much of their furniture is the same, on much the same floor. Over this it is a copy */
+/** 0 to 1 (sense.ts). Over this, one room is a copy of the other */
 export const ALIKE = .5;
 
 /** `repeats`: buildings whose rooms may be copies. The owner allows one: the empty tower */
@@ -50,7 +51,8 @@ export function checkRooms(plan: Plan, g: Graph, sheets: readonly Sheet[], repea
     for (const d of s.doors) {
       const w = way(d); if (!w) { bad('door', `cannot read the door '${d.at}'`); continue; } const { a, b, ax, line, lo, hi, floor: f } = w, wide = hi - lo, long = ax === 'x' ? l.w : l.d, off = (ax === 'x' ? l.tx : l.tz) / 2, side = (o: number, v: number): string => ax === 'x' ? at(l, line + o, v, f) : at(l, v, line + o, f);
       const span = (o: number): string => { const got = new Set<string>(); for (let v = lo + .05; v < hi; v += .2) got.add(side(o, v)); got.add(side(o, hi - .05)); return [...got].join(','); }, p = span(-off), q = span(off), fits = b ? p === a && q === b || p === b && q === a : p === a && q === '' && line > long - .3 || q === a && p === '' && line < .3;
-      if (!fits) { bad('door', `door '${d.at}' is not in a wall between ${a} and ${b || 'the outside'}: ${p || 'outside'} and ${q || 'outside'} are there`); continue; } ways.push(w);
+      if (!fits) { bad('door', `door '${d.at}' is not in a wall between ${a} and ${b || 'the outside'}: ${p || 'outside'} and ${q || 'outside'} are there`); continue; }
+      const twin = ways.find((o) => o.floor === f && o.ax === ax && Math.abs(o.line - line) < .3 && lo < o.hi + .3 && hi > o.lo - .3); if (twin) { bad('door', `door '${d.at}' is in the same piece of wall as another: leave 0.3 m between them, or make one wide door`); continue; } ways.push(w);
       for (const c of b ? [a, b] : [a]) { const sp = spaces.get(`${f}/${c}`); if (sp) sp.ways++; }
       if (w.high > clear + .01) bad('door', `door '${d.at}' is ${w.high} m high under a ceiling of ${clear.toFixed(2)}`); const fight = s.foes && (a === s.foes.in || b === s.foes.in), shop = s.job === 'shop' && d.to?.startsWith('street:');
       if (fight || shop ? wide < FIGHT.door - .01 || w.high < DOOR.high : wide < DOOR.wide - .01 || w.high < DOOR.high) bad('door', `door '${d.at}' is ${wide.toFixed(1)} by ${w.high} m. ${fight ? 'Where people fight' : shop ? 'A shop’s front' : 'It'} needs ${fight || shop ? FIGHT.door : DOOR.wide} by ${DOOR.high}, or the camera jumps`);
@@ -79,6 +81,8 @@ export function checkRooms(plan: Plan, g: Graph, sheets: readonly Sheet[], repea
       if (s.foes && t.floor === 0 && own === s.foes.in && t.high > LOW && ![[-t.hx - .4, 0], [t.hx + .4, 0], [0, -t.hz - .4], [0, t.hz + .4]].some(([a, b]) => at(l, t.x + a, t.z + b, 0) !== own)) bad('thing', `${t.name} is ${t.high} m high in the middle of a fight: over ${LOW} m it belongs at a wall`);
     });
 
+    for (const why of sense(l, (t) => `${t.floor}/${at(l, t.x, t.z, t.floor)}`)) bad('sense', why);
+
     // stairs: open, wide, not too steep, and with room for a head
     for (const q of s.flights ?? []) {
       const [ax, az] = q.from, [bx, bz] = q.to, run = Math.hypot(bx - ax, bz - az), rise = (q.up[1] - q.up[0]) * l.high, f = Math.floor(q.up[0]), r = foot(q); if (!(rise > 0 && run > 0) || q.up[0] < 0 || q.up[1] > l.rows.length - 1 || Math.min(Math.abs(bx - ax), Math.abs(bz - az)) > .01) { bad('stair', 'a flight goes straight along the plan, and up to one of its floors'); continue; }
@@ -99,14 +103,11 @@ export function checkRooms(plan: Plan, g: Graph, sheets: readonly Sheet[], repea
   }
 
   function copies(): void {
-    const mine = laid.filter((l) => !repeats.has(l.sheet.in)).map((l) => ({ id: l.sheet.id, l, list: things(l.sheet.things, THINGS).all.map((t) => t.name).sort(), area: l.rows.flat(2).filter((c) => /[A-Za-z]/.test(c)).length * l.tx * l.tz })).sort((a, b) => a.area - b.area);
-    for (let i = 0; i < mine.length; i++) for (let j = i + 1; j < mine.length && mine[i].area / mine[j].area > ALIKE; j++) { const v = alike(mine[i], mine[j]); if (v > ALIKE) faults.push({ sheet: mine[j].id, rule: 'copy', why: `is much like ${mine[i].id}: ${v.toFixed(2)}, and ${ALIKE} is the most` }); }
+    const mine = laid.filter((l) => !repeats.has(l.sheet.in)).map((l) => ({ id: l.sheet.id, l, what: listed(l) }));
+    for (let i = 0; i < mine.length; i++) for (let j = i + 1; j < mine.length; j++) { const v = alike(mine[i].what, mine[j].what); if (v > ALIKE) faults.push({ sheet: mine[j].id, rule: 'copy', why: `is much like ${mine[i].id}: ${v.toFixed(2)}, and ${ALIKE} is the most` }); }
     for (const k of ['who', 'one', 'enter', 'outside'] as const) { const said = new Map<string, string>(); for (const { id, l } of mine) { const t = String(l.sheet[k]).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(), o = said.get(t); if (o) faults.push({ sheet: id, rule: 'copy', why: `'${k}' says the same as ${o}` }); else said.set(t, id); } }
   }
 }
-/** the same things in the same numbers, on much the same floor. Lists sorted by name */
-export function alike(a: { list: string[]; area: number }, b: { list: string[]; area: number }): number { let both = 0; for (let i = 0, j = 0; i < a.list.length && j < b.list.length;) { if (a.list[i] === b.list[j]) { both++; i++; j++; } else if (a.list[i] < b.list[j]) i++; else j++; } return both / Math.max(1, a.list.length + b.list.length - both) * Math.min(a.area, b.area) / Math.max(a.area, b.area); }
-
 type Rect = [x0: number, z0: number, x1: number, z1: number];
 const rect = (t: Thing): Rect => [t.x - t.hx, t.z - t.hz, t.x + t.hx, t.z + t.hz];
 const meet = (a: Rect, b: Rect): boolean => Math.min(a[2], b[2]) - Math.max(a[0], b[0]) > .03 && Math.min(a[3], b[3]) - Math.max(a[1], b[1]) > .03;
