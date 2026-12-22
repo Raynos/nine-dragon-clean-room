@@ -77,6 +77,8 @@ export class Moving {
   cue(name: string): void {
     this.all.forEach((l, i) => { if (!('sign' in l) && l.cue === name) this.add([l, ...this.from(i + 1)]); });
   }
+  /** he has heard this line by other means: it is not said here any more */
+  drop(id: string): void { this.done.add(id); this.queue = this.queue.filter((r) => r.line.id !== id); }
   /** how long the voice of the line that is up takes (s) */
   lasts(secs: number): void { if (this.on) this.long = Math.max(this.long, secs + 0.25); }
 

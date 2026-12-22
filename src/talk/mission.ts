@@ -151,7 +151,7 @@ export class Words {
     const had = this.had.get(scene); return !!had && new Moving(this.quest, this.o.screens ? this.scene(scene) : aloud(this.scene(scene)), this.o.known, {}, had).quiet;
   }
   /** This line has stood on the screen by other means, on black or in a film: no scene says it again. By its text, since that is all the page knows of it */
-  told(text: string): void { for (const [id, s] of this.scenes) for (const l of s.lines) if (isSaid(l) && l.text === text) this.mark(id, l.id); }
+  told(text: string): void { for (const [id, s] of this.scenes) for (const l of s.lines) if (isSaid(l) && l.text === text) this.heardAt(id, l.id); }
   /** Something has happened. Said a moment before its scene is entered, it waits for it */
   cue(name: string): void { if (this.on && has(this.scene(this.on.id), name)) this.on.captions.cue(name); else this.early.set(name, EARLY); }
   street(id: string | null): void {
@@ -163,7 +163,7 @@ export class Words {
   tick(dt: number, now: Now): void {
     for (const [name, left] of this.early) if (left <= dt) this.early.delete(name); else this.early.set(name, left - dt);
     const busy = !!now.busy || this.talking;
-    if (this.one) { const { scene, captions } = this.one; captions.tick(dt, { ...now, busy: this.talking }); if (captions.talk.quiet) { for (const l of captions.talk.said) this.mark(scene, l); captions.remove(); this.one = null; } }
+    if (this.one) { const { scene, captions } = this.one; captions.tick(dt, { ...now, busy: this.talking }); if (captions.talk.quiet) { for (const l of captions.talk.said) this.heardAt(scene, l); captions.remove(); this.one = null; } }
     this.anew?.tick(dt, { ...now, busy: busy || !!this.one });
     if (this.anew?.talk.quiet) { this.anew.remove(); this.anew = null; }
     this.on?.captions.tick(dt, { ...now, busy: busy || !!this.anew || !!this.one });
@@ -191,5 +191,7 @@ export class Words {
 
   private scene(id: string): Scene { const s = this.scenes.get(id); if (!s) throw new Error(`no scene ${id} in ${this.quest}`); return s; }
   private mark(scene: string, line: string): void { let s = this.had.get(scene); if (!s) this.had.set(scene, (s = new Set())); s.add(line); }
+  /** heard outside its scene: if that is the open one, it does not say it again either */
+  private heardAt(scene: string, line: string): void { this.mark(scene, line); if (this.on?.id === scene) this.on.captions.talk.drop(line); }
   private keep(): void { if (this.on) for (const l of this.on.captions.talk.said) this.mark(this.on.id, l); }
 }

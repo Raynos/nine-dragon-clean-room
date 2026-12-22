@@ -149,6 +149,13 @@ describe('the words on a page', () => {
     // (the broken one: seventeen seconds, whatever the voices do)
     expect(took[0]).toBeGreaterThan(17); expect(took[1]).toBeGreaterThan(36);
   });
+  it('a line said by itself in a film is not said again by its scene, which is open and waits', async () => {
+    const { words, spoken, until } = page('m4'); words.enter('coat'); await until(() => false, 1, true); expect(spoken).toEqual([]);
+    for (const id of ['who', 'su-wan']) { words.say(`m4/coat.${id}`); await until(() => words.said('coat', id), 9, true); }
+    expect(spoken).toEqual(['m4/coat.who', 'm4/coat.su-wan']); words.cue('doors-open'); await until(() => words.said('coat'), 30);
+    // (the broken one: "Who is it?" came once more, when they were all on their way out)
+    expect(spoken).toEqual(['m4/coat.who', 'm4/coat.su-wan', 'm4/coat.end', 'm4/coat.seat']);
+  });
   it('a scene that was left half way is not over', async () => {
     const { words, until } = page('m2'); words.enter('wall'); await until(() => words.said('wall', 'legs'), 20); words.enter('station'); expect(words.said('wall')).toBe(false);
   });
