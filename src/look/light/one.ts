@@ -124,7 +124,7 @@ export class OneLight {
     if (roof) { put(roof.high, zenith); put(roof.low, low); put(roof.glow, to([1.5, .55, .16], [.12, .04, .02], slow)); (roof.way.value as THREE.Vector3).copy(way); roof.bright.value = 1; }
   }
   /** the air of each place: mist far down in the gorge, and grey smoke under the market's roofs */
-  private mood(): void { const { haze } = this.air; if (!haze) return; if (this.o.open) { haze.thick.value *= this.o.open; return; } const d = haze.deep.value as THREE.Vector3, c = haze.clear.value as THREE.Vector2; if (this.o.place === 'car') { d.set(-10, 4, 130); c.set(24, 170); haze.thick.value = .0034; (haze.high.value as THREE.Vector3).z = 0; } else { d.set(-20, 0, 45); c.set(9, 50); haze.thick.value *= 2.2; } }
+  private mood(): void { const { haze } = this.air; if (!haze) return; if (this.o.open) { haze.thick.value *= this.o.open; return; } const d = haze.deep.value as THREE.Vector3, c = haze.clear.value as THREE.Vector2; if (this.o.place === 'car') { d.set(-10, 3, 130); (haze.sunk.value as THREE.Color).setRGB(.06, .11, .17); /* (as dark down there as the land behind it, or the lowest houses stand before it like pale steps) */ c.set(24, 170); haze.thick.value = .0034; (haze.high.value as THREE.Vector3).z = 0; } else { d.set(-20, 0, 45); c.set(9, 50); haze.thick.value *= 2.2; } }
   /** The two signs nearest to the car throw their colour over it as they go by. A lamp keeps its sign until that is no longer near, and changes to the next one in the dark. */
   private readonly held = [{ sign: '', k: 0 }, { sign: '', k: 0 }];
   private lamps(on: number, dt: number): void {
