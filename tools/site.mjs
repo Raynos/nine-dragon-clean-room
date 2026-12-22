@@ -13,6 +13,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { changedParts } from './dead-drop.ts';
+import { goesWithMe } from './ship/goes.mjs';
 
 const TAG = 'dead-drop';
 const root = resolve(import.meta.dirname, '..');
@@ -41,7 +42,9 @@ function tagCommit() {
 function frozenSite() {
   const kept = join(root, '.vite/frozen', tagCommit());
   if (existsSync(kept)) return kept;
-  const work = mkdtempSync(join(tmpdir(), 'dead-drop-'));
+  const work = mkdtempSync(join(tmpdir(), 'dead-drop-')), landing = `${kept}.${process.pid}`;
+  // It is about 800 MB, and a run that is interrupted here never comes to its `finally`.
+  goesWithMe(work, landing);
   try {
     const source = join(work, 'source'), built = join(work, 'site');
     run('git', ['-c', 'advice.detachedHead=false', 'clone', '--quiet', '--depth', '1', '--branch', TAG, pathToFileURL(root).href, source]);
@@ -49,7 +52,6 @@ function frozenSite() {
     run(process.execPath, ['tools/site.mjs', built], source);
     mkdirSync(dirname(kept), { recursive: true });
     // Copy beside the final place first, so that a build cut short never looks finished.
-    const landing = `${kept}.${process.pid}`;
     cpSync(built, landing, { recursive: true });
     if (existsSync(kept)) rmSync(landing, { recursive: true });
     else renameSync(landing, kept);

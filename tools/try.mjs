@@ -5,9 +5,12 @@
 //
 //   --minutes 10     the tests are ended after so long (10). Up to 3 test files may take the short slot: 3 minutes
 //
-// It writes main plus the files you name into a throwaway folder and removes it afterwards.
+// It writes main plus the files you name into a throwaway folder, once its turn has come, and removes it
+// afterwards, also when it is killed. Pictures and films in docs/ and project/ are left out: no test reads
+// them, and they are three quarters of the project. At most four such folders exist at once.
 import { rmSync, symlinkSync } from 'node:fs';
 import { basename, join } from 'node:path';
+import { goesWithMe, mine } from './ship/goes.mjs';
 import { quiet } from './ship/quiet.mjs';
 import { Refused, buildTree, named, root, tip, writeOut } from './ship/repo.mjs';
 import { TESTS, inLine } from './ship/slots.mjs';
@@ -16,6 +19,7 @@ import { watched } from './ship/watched.mjs';
 const args = process.argv.slice(2), at = args.indexOf('--minutes'), given = at < 0 || (args.includes('--') && args.indexOf('--') < at) ? null : Number(args.splice(at, 2)[1]), split = args.indexOf('--');
 const files = split < 0 ? args : args.slice(0, split);
 const folder = join(root, '.vite/try', String(process.pid));
+const PICTURES = ['docs', 'project'].flatMap((top) => ['jpg', 'jpeg', 'png', 'webp', 'mp4', 'webm', 'gif'].map((kind) => `:(glob)${top}/**/*.${kind}`));
 
 process.on('exit', () => clear());
 const clear = () => { for (const path of [folder, `${folder}.index`]) rmSync(path, { recursive: true, force: true }); };
@@ -33,7 +37,9 @@ try {
   // The same line as tools/test.mjs.
   const short = tests.length > 0 && tests.length <= 3 && tests.every((test) => test.endsWith('.test.ts')) && (given ?? 0) <= 3;
   await inLine('tests', TESTS, what, (quick) => quiet(async () => {
-    writeOut(buildTree(commit, paths).tree, folder);
+    while (mine(join(root, '.vite/try')).length >= 4) await new Promise((next) => setTimeout(next, 1000));
+    goesWithMe(folder, `${folder}.index`);
+    writeOut(buildTree(commit, paths).tree, folder, PICTURES);
     symlinkSync(join(root, 'node_modules'), join(folder, 'node_modules'));
     const passed = await step(5, 'Types', 'typescript/bin/tsc', '--noEmit') && (!tests.length || await step(quick ? 3 : given ?? 10, 'Tests', 'vitest/vitest.mjs', 'run', '--maxWorkers', '2', ...tests));
     process.exitCode = passed ? 0 : 1;
