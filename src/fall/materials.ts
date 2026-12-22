@@ -1,0 +1,50 @@
+// What things weigh, how far they reach and what they may carry. Game limits, not engineering: the figures are the "Stop"
+// column of docs/research/vertical-cities/what-stands-what-falls.md, or the plan's own where it gives one. Everything here
+// is used by the build's check AND by the running game, before a blast and after it: there is no second set of loads.
+
+/** how many times its everyday load everything is built for. Below 2, one lost corner takes a 16-storey house down */
+export const SPARE = 2;
+/** a typhoon on a building's outline, t/m²: 3.7 kPa, times 1.3 for a blunt shape. Neighbours never shelter it: they may fall */
+export const WIND = 0.48;
+/** how much more than the typhoon a foot must hold before the build passes it */
+export const TIP = 1.5;
+/** a street on a roof: paving and drains, and a crowd (t/m²) */
+export const STREET = { dead: 1.2, live: 0.5 };
+
+export interface Mat {
+  /** a storey of it, t/m² of floor: itself with walls and goods, and the people */ dead: number; live: number;
+  /** clear metres between two supports */ span: number;
+  /** metres past the foot, added up all the way from the ground. The plan's: 2.5 concrete, 5 steel, none in brick */ over: number;
+  /** what a storey's columns may carry before they crush, t/m² of floor */ max: number;
+  /** what one storey can carry across a gap, tonne-metres for each metre of width */ bend: number;
+  /** the widest bay its floor crosses by itself */ bay: number;
+  /** height to width of a building made of it */ slim: number;
+  /** a solid post of it, t/m² of the post */ post: number;
+  /** a deck of it may span this many times its depth */ thin: number;
+}
+export const MATS: Record<string, Mat> = {
+  concrete: { dead: .85, live: .25, span: 15, over: 2.5, max: 88, bend: 500, bay: 10, slim: 8, post: 2000, thin: 20 },
+  steel: { dead: .5, live: .2, span: 30, over: 5, max: 120, bend: 900, bay: 18, slim: 8, post: 2500, thin: 30 },
+  brick: { dead: 1.05, live: .25, span: 5, over: 0, max: 10.4, bend: 20, bay: 6, slim: 4, post: 300, thin: 12 },
+  timber: { dead: .25, live: .15, span: 5, over: 1.5, max: 1.6, bend: 10, bay: 5, slim: 3, post: 400, thin: 15 },
+  /** thick concrete walls from top to bottom, for the tallest towers */
+  walled: { dead: 1.3, live: .25, span: 8, over: 2.5, max: 240, bend: 800, bay: 10, slim: 8, post: 2000, thin: 20 },
+  /** a lattice of steel: for decks, never for houses */
+  truss: { dead: .45, live: .5, span: 60, over: 5, max: 120, bend: 900, bay: 0, slim: 0, post: 2500, thin: 10 },
+};
+/** a tower may be this slim only when its foot is sunk a fifteenth of its height into rock (Highcliff in Hong Kong is 1 to 20) */
+export const NEEDLE = { slim: 20, sunk: 1 / 15 };
+/** rock beside a sunk foot, t/m² */
+export const SOCKET = 300;
+/** length to width: posts and piers lose strength past `stout`, and are refused past `stop` */
+export const POST = { stout: 15, stop: 40 };
+/** a post standing on the middle of a slab goes through it: slab depth (m) and shear (t/m², 0.83 MPa) */
+export const PUNCH = { deep: .3, shear: 84 };
+
+export type Earth = 'rock' | 'dense' | 'soil' | 'fill';
+/** `bed`: what it carries, t/m². `lean`: the steepest it stands (degrees). Only rock can be pulled on or cut upright */
+export const EARTH: Record<Earth, { bed: number; lean: number }> = {
+  rock: { bed: 500, lean: 90 }, dense: { bed: 50, lean: 45 }, soil: { bed: 30, lean: 40 }, fill: { bed: 10, lean: 30 },
+};
+/** t/m³ */
+export const ROCK = 2.6, CONCRETE = 2.5;
