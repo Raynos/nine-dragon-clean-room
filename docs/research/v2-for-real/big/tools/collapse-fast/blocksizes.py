@@ -2,8 +2,8 @@
 
     python blocksizes.py [case ...]       the repaired tester itself (../collapse/core.py)
 
-For each: does it fall at 60, 80, 95 and 110% of the load the hand sum gives as its strength, and with what worst figure while still whole;
-then the load at which the tester really brings it down, found by halving. 100% is the hand sum. Right is: stands at 95, falls at 110, at every size.
+For each: does it fall at 80, 95, 105 and 120% of the load the hand sum gives as its strength, and with what worst figure while still whole;
+then the load at which the tester really brings it down, found by halving. 100% is the hand sum. Right is: stands at 95, falls at 105, at every size.
 The hand sums use the tester's own strengths for reinforced concrete: pull 5,000 kPa from 1% of bars, crushing 26,800, shear 2,000 with links, friction 0.6.
 Sideways force is a pull on every kilogram alike, so it is the same however the thing is cut. No wind, no people."""
 import math, os, sys
@@ -68,7 +68,32 @@ def stepped(c, f):
     return b, 0, None
 
 
-CASES = [tall_wall, low_wall, door_wall, column, beam, floor]
+# These look fine on average, and must fall all the same
+def cut_foot(c, f):
+    """A wall 20 m long and 6 m high whose foundation is cut away under its last 5 m, with a load on that end: it shears on the upright line where the foundation stops."""
+    b = ground('cut foundation'); b.add('foundation', 'foot', foot=(-2.5, 0, 0), size=(15, 2, 10), group='w', anchor=True, cell=BIG); b.add('wall', 'wall', foot=(0, 2, 0), size=(20, 6, .4), group='w', cell=c); b.add('foundation', 'load', foot=(9.5, 8, 0), size=(1, 1, .4), group='w', cell=BIG, weight=(f*V*2.4-RHO*12)/.4); return b, 0, None
+def notch(c, f):
+    """A wall 6 m wide with half of it cut out over 3 m of its height, and only the part above pushed: it bends in what is left."""
+    b = ground('notch'); base(b, 14); b.add('wall', 'low', foot=(0, 2, 0), size=(6, 6, .4), group='w', cell=c); b.add('wall', 'neck', foot=(-1.5, 8, 0), size=(3, 3, .4), group='w', cell=c); b.add('wall', 'top', foot=(0, 11, 0), size=(6, 3, .4), group='w', cell=c); top = RHO*7.2; return b, [(f*bend(top+RHO*3.6, 1.2, 3)-top*1.5)/4.5], ['top']
+def wide_gap(c, f):
+    """A wall 14 m wide on two piers of 2 m, with 10 m open between them: the piers shear."""
+    b = ground('wide opening'); base(b, 20)
+    for s in (-1, 1): b.add('wall', f'pier{s}', foot=(6*s, 2, 0), size=(2, 3, .4), group='w', cell=c)
+    b.add('wall', 'over', foot=(0, 5, 0), size=(14, 3, .4), group='w', cell=c); return b, [f*(V*1.6+MU*RHO*.4*54)], ['over']
+def end_load(c, f):
+    """A wall 30 m long with everything on the last metre of it: the concrete under that metre is crushed."""
+    b = ground('load on one end'); base(b, 34); b.add('wall', 'wall', foot=(0, 2, 0), size=(30, 6, .4), group='w', cell=c); b.add('foundation', 'load', foot=(14.5, 8, 0), size=(1, 1, .4), group='w', cell=BIG, weight=f*FC); return b, 0, None
+def hanging(c, f):
+    """A wall 8 m long and 3 m high that hangs from one upright edge: it bends off the core it is cast to, w L^2 / 2."""
+    b = ground('hanging wall'); base(b, 14, 14); b.add('wall', 'core', foot=(-2, 2, 0), size=(4, 9, 3), group='w', cell=BIG); w = f*bend(0, 1.2, 3)*2/64; b.add('wall', 'wall', foot=(4, 6, 0), size=(8, 3, .4), group='w', cell=c, weight=w/1.2); return b, [0], ['wall']
+def hall_wall(c, f):
+    """The start hall's wall prow.4.core0: 21.94 m long, 1.78 m thick, 20 m high, two doorways at its foot, 145 MN on it and 10.5 MN along it. By hand 19 to 24% of its strength, so it stands at every load here."""
+    b = ground('start hall wall'); b.add('foundation', 'foot', foot=(0, -6, 0), size=(28, 8, 14), group='w', anchor=True, cell=BIG); t = 1.78
+    for i, (x0, x1) in enumerate(((-10.97, -6.47), (-3.07, 3.53), (6.93, 10.97))): b.add('wall', f'jamb{i}', foot=((x0+x1)/2, 2, 0), size=(x1-x0, 4.6, t), group='w', cell=c)
+    b.add('wall', 'over', foot=(0, 6.6, 0), size=(21.94, 15.38, t), group='w', cell=c, weight=RHO+f*145000/(21.94*15.38*t)); return b, [f*10500], ['over']
+
+
+CASES = [tall_wall, low_wall, door_wall, column, beam, floor]; TRAPS = [cut_foot, notch, wide_gap, end_load, hanging, hall_wall]
 
 
 def run(case, size, f, Run=core.Run, City=core.City, rounds=500):
@@ -95,15 +120,18 @@ def strength(case, size, **k):
     return hi
 
 
+LOADS = (.8, .95, 1.05, 1.2)
+
+
 def table(names=(), sizes=(6, 3, 2, 1), **k):
     wrong = 0
-    for case in CASES:
+    for case in CASES+TRAPS:
         if names and case.__name__ not in names: continue
-        print(f'\n{case.__name__}: {case.__doc__}\n   size |' + ''.join(f' {100*f:4.0f}% of the hand sum      |' for f in (.6, .8, .95, 1.1))+' really falls at')
+        print(f'\n{case.__name__}: {case.__doc__}\n   size |' + ''.join(f' {100*f:4.0f}% of the hand sum      |' for f in LOADS)+' really falls at')
         for z in sizes:
             row = []
-            for f in (.6, .8, .95, 1.1): fell, u, why = ask(case, z, f, **k); wrong += (fell > 0) != (f > 1); row.append(f" {'falls ' if fell else 'stands'} {100*u:4.0f}% {why[:13]:13}|")
-            print(f'   {z} m  |'+''.join(row)+f' {100*strength(case, z, **k):.0f}%', flush=True)
+            for f in LOADS: fell, u, why = ask(case, z, f, **k); wrong += (fell > 0) != (f > 1 and case is not hall_wall); row.append(f" {'falls ' if fell else 'stands'} {100*u:4.0f}% {why[:13]:13}|")
+            print(f'   {z} m  |'+''.join(row)+(lambda x: f' {100*x:.0f}%' if x < 9 else ' over 300%')(strength(case, z, **k)), flush=True)
     print(f'\n{wrong} of the answers are wrong'); return wrong
 
 

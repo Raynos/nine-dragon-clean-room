@@ -15,7 +15,7 @@ The ten traps its attacker named, and what became of them:
  7 Eleven cuts through each block, both faces among them. A wall with openings above and below it that don't stand over each other is "not judged": its weak path has steps.
  8 First round, so all joints on and nothing softened; each piece's own strength, at a contact the weaker side's. A crossing wall is another piece and adds nothing.
  9 No friction.
-10 First loads only. After something has gone this says nothing.
+10 First loads only. After something has gone this says nothing. Where joints are meant to open, as in a dam, a line reads over 100% at first though nothing falls once they have.
 11 Feet that lift in a gust or under a one-sided crowd: read again from the forces core.gusts() finds with those feet off the ground, one gust at a time, and the worse of the two counts. What tips over altogether is left out: that is the tester's own verdict.
 12 A wall on a slab or pad thinner than the wall is high: a load from above has spread, a support from below has not. So there the straight pressure is also read over a stretch only twice as long as the thinner of the two, or one block if that is longer: small blocks see more here.
 NOT JUDGED, and said so: slabs and floors on columns, footings, shells, brick, stone, rock, pins, rests, bolts, buckling, punching. There the tester's own figure is all there is."""

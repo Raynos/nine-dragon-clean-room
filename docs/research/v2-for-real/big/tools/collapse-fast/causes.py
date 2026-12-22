@@ -96,6 +96,7 @@ def names(r, q):
     c = r.c; ids = [p['id'] for p in c.pieces]; b = np.flatnonzero(q['root']); j = np.flatnonzero((r.when >= 0) & (q['root'][c.jb] | (~c.earth & q['root'][c.ja])) & (r.when <= np.maximum(q['hurt'][c.jb], 0)) | q['ov']); return dict(b={(ids[c.pc[i]], *c.pos[i].round(1)) for i in b}, j={jkey(c, ids, i) for i in j})
 
 
+LANES = []      # the last commit of each lane in the drawing, if versions.json says
 BRIDGES = r'(line|rail|arch|high|spur|cross|low)\b'      # what city/bridges.py draws. The stairs have a maker of their own too
 
 
@@ -131,7 +132,7 @@ def write(path, head, L, gone, of):
     for s in L: T[s['owner']][0] += s['blocks']; T[s['owner']][1] += 1
     over = [s for s in L if s['line'] and s['line'][0] >= 1]; peak = [s for s in L if s['line'] and s['line'][0] < 1]
     with open(path, 'w') as f:
-        w = lambda *a: print(*a, file=f); w(head); w('  '.join(f'{k}: {v[0]} blocks from {v[1]} causes.' for k, v in sorted(T.items(), key=lambda q: -q[1][0]))); w(f"Seams between two buildings: {len(seam)} causes, {sum(s['blocks'] for s in seam)} blocks. Of these between two owners: {len(two)}, {sum(s['blocks'] for s in two)} blocks.")
+        w = lambda *a: print(*a, file=f); w(head); [w(x) for x in LANES]; w('  '.join(f'{k}: {v[0]} blocks from {v[1]} causes.' for k, v in sorted(T.items(), key=lambda q: -q[1][0]))); w(f"Seams between two buildings: {len(seam)} causes, {sum(s['blocks'] for s in seam)} blocks. Of these between two owners: {len(two)}, {sum(s['blocks'] for s in two)} blocks.")
         if gone is not None: w(f"Since the run before: {len(gone)} gone, {N['better']} better, {N['worse']} worse, {N['same']} the same, {N['new']} new.")
         w(f"Whole lines (lines.py): {len(over)} causes, {sum(s['blocks'] for s in over)} blocks, have a line over 100% and are real; {len(peak)}, {sum(s['blocks'] for s in peak)} blocks, only a peak in one place: look before you strengthen; {len(L)-len(over)-len(peak)} not judged. A low line does not say that the piece stands. Where piers stand by themselves, up to 20% over 100 may be no more than uneven sharing: do not thicken for that.")
         w('\nblocks brought down, itself among them | load over breaking, 100: it holds nothing | since the run before | own or seam | hardest whole line | worst joint or piece | x,y,z | what else comes down with it\n')
@@ -145,6 +146,7 @@ def write(path, head, L, gone, of):
 def main():
     opt = dict(a.split('=', 1) for a in sys.argv[3:]); where, out = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]); os.makedirs(out, exist_ok=True); os.environ.setdefault('COLLAPSE', os.path.dirname(HERE)+'/collapse'); os.chdir(where); sys.path.insert(0, where); sys.argv = ['teststand.py']; import teststand as T
     if opt.get('fine') == '1': os.environ['FINE'] = '1'
+    if os.path.exists(where+'/../versions.json'): v = json.load(open(where+'/../versions.json')).get('lanes') or {}; LANES[:] = [f'  {k}: {x}' for k, x in (v.items() if isinstance(v, dict) else enumerate(v))]
     of = owners(T.PC); old = None; how = dict(fine=os.environ.get('FINE', '0'), wind=os.environ.get('WIND', '1'), load=os.environ.get('LOAD', '1'), parts=opt.get('parts', 'all'))
     if os.path.exists(out+'/layer1.json'): shutil.copy(out+'/layer1.json', out+'/before.json'); old = json.load(open(out+'/before.json'))
     if old and old.get('how') != how: print(f"the run before had other settings ({old.get('how')}), so nothing is compared with it: use one OUT for each"); old = None

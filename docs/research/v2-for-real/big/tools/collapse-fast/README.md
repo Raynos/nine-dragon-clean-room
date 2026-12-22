@@ -248,3 +248,11 @@ A whole line changes no verdict. Over 100% the overload is real. Under it the ov
 The ten traps of such a sum are listed at the top of `lines.py`, each with what was done about it. Not covered: a cut close under a point load, and bending out of a wall's face where blocks are longer than four thicknesses. Feet that lift in a gust or under a one-sided crowd are read again from core.py's own gust sums. Under a wall on a thin slab the pressure is read over a short stretch, but never shorter than a block.
 Beside an opening the words "piers stand by themselves here" mean: each pier is read alone, and up to 20% over 100 may be no more than uneven sharing. Don't thicken a wall for that.
 Not judged at all: floors on columns, footings, walls whose openings don't stand over each other, whole buildings, brick, stone, rock, pins, rests, bolts, buckling and punching.
+
+## Proposal: let sound concrete share its load (`borrow.py`, not proved, loaded by nothing)
+
+core.py breaks a wall joint by joint, so small blocks bring down sound walls. `borrow.py` asks instead whether any spread of forces balances every block and overloads no joint and no block. If it finds one and the check at the end agrees, the piece holds.
+Only concrete with bars and steel, cast together, may share. Brick, stone, timber, rock, pins, rests and walls that only touch never do: `python borrow.py leave` checks that not one figure of theirs changes.
+It won't save what is drawn wrong. In the joined city of 22 December without wind, none of the 224 first causes was only a peak: 50 had a whole line over 100%, and 174 can't be judged by a line.
+`python borrow.py` runs the sums by hand, among them walls that must fall though the average looks fine; `python borrow.py sets` runs all test cities with and without it.
+It stays on the safe side, and where it is stricter than the sum by hand there is a reason: under a wide joint the pressure runs in a straight line from edge to edge, so the shear up the middle of a short pier peaks at 1.5 times the mean (doorways, wide openings); and right over a post the slab's own cut is judged as well as the punching ring (floor in 1 m blocks, 76%).
