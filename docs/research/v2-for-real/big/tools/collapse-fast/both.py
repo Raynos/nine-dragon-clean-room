@@ -1,12 +1,12 @@
 """Run two testers on the same cities and show every case where they differ: which pieces, which blocks, and by how much.
 
 python both.py [set ...] [--with stand|fast] [--city FOLDER] [--limit SECONDS] [-v]
-  sets: fooled (the reviewer's cities), sweep (the same drawn other ways), cases (this folder's own 66), city (real parts, made by cityparts.py), own (five sums by hand)
+  sets: fooled (the reviewer's cities), sweep (the same drawn other ways), cases (this folder's own 66), city (real parts, made by cityparts.py), own (five sums by hand), feet (many separate feet in a storm)
   --with stand   the old C++ program, judged piece by piece
   --with fast    fastcore.py, judged block by block (the default when it is there)
 The repaired tester in ../collapse is always the one to agree with. "kinder" means that something stands here that falls there. That must never happen. Exit 1 if anything differs.
 A "tie" is a city where the same blocks fall, only in another round, and where the repaired tester itself gives more than one order in 40 runs: it counts as the same.
-When fooled, sweep, cases and own all come out the same, the fingerprint of core.py, fast.c, keep.c and fastcore.py goes into passed.json. Without it fastcore.py says NOT COMPARED on every answer."""
+When fooled, sweep, cases, own and feet all come out the same, the fingerprint of core.py, fast.c, keep.c and fastcore.py goes into passed.json. Without it fastcore.py says NOT COMPARED on every answer."""
 import copy, glob, json, os, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.dont_write_bytecode = True
 sys.path.insert(0, HERE); sys.path.insert(0, ROOT+'/collapse')
@@ -48,6 +48,18 @@ def own_():
     for n, d, k in own.cities(): yield n, d, k
 
 
+def feet_():
+    """Buildings on many separate feet in a storm. In all the other sets a gust is summed 18 times, and the feet rest after one step. Each file: city, and the wind on every block as the drawing lays it on (wx, wz)."""
+    for f in sorted(glob.glob(HERE+'/feet/*.json')): q = json.load(open(f)); yield os.path.basename(f)[:-5], q['city'], dict(laid=(q['wx'], q['wz'])) if 'wx' in q else {}
+
+
+def made(City, d, run):
+    """The city as blocks, with the wind laid on by hand if the case brings its own."""
+    c = City(copy.deepcopy(d), log=quiet); run = dict(run); laid = run.pop('laid', None)
+    if laid: x, z = (np.asarray(w, float) for w in laid); assert x.shape == c.wx.shape, 'cut into other blocks than when the wind was kept'; c.wx, c.wz = x, z
+    return c, run
+
+
 # ------------------------------------------------------------------ the testers: one answer each, in the same shape
 def answer(c, r):
     s = r.summary(); rep = [q for q in r.report()]
@@ -55,7 +67,7 @@ def answer(c, r):
 
 
 def repaired(d, run):
-    c = TRUE(copy.deepcopy(d), log=quiet); return answer(c, core.Run(c, log=quiet, **run).go())
+    c, run = made(TRUE, d, run); return answer(c, core.Run(c, log=quiet, **run).go())
 
 
 def stand_(d, run):
@@ -66,7 +78,7 @@ def stand_(d, run):
 
 def fast_(d, run):
     import fastcore
-    c = fastcore.City(copy.deepcopy(d), log=quiet); return answer(c, fastcore.Run(c, log=quiet, **run).go())
+    c, run = made(fastcore.City, d, run); return answer(c, fastcore.Run(c, log=quiet, **run).go())
 
 
 def differ(a, b, tol=.01):
@@ -113,7 +125,7 @@ if __name__ == '__main__':
     A = sys.argv[1:]; opt = {}
     for k in ('--with', '--city', '--tol'):
         if k in A: i = A.index(k); opt[k] = A[i+1]; del A[i:i+2]
-    v = '-v' in A; sets = [a for a in A if a != '-v'] or ['fooled', 'sweep', 'cases']+(['city'] if '--city' in opt else [])+(['own'] if os.path.exists(HERE+'/own.py') else [])
+    v = '-v' in A; sets = [a for a in A if a != '-v'] or ['fooled', 'sweep', 'cases']+(['city'] if '--city' in opt else [])+(['own'] if os.path.exists(HERE+'/own.py') else [])+['feet']
     w = opt.get('--with') or ("fast" if os.path.exists(HERE+'/fastcore.py') else 'stand'); t = show(sets, dict(stand=stand_, fast=fast_)[w], opt.get('--city'), v, float(opt.get('--tol', .01))); 
-    if w == 'fast' and t['same'] == t['n'] and {'fooled', 'sweep', 'cases', 'own'} <= set(sets) and '--tol' not in opt: json.dump(dict(files=fastcore.prints(), day=time.strftime('%Y-%m-%d'), cities=t['n']), open(fastcore.PASSED, 'w'), indent=1); print('passed.json written: fastcore.py may be used with this core.py')
+    if w == 'fast' and t['same'] == t['n'] and {'fooled', 'sweep', 'cases', 'own', 'feet'} <= set(sets) and '--tol' not in opt: json.dump(dict(files=fastcore.prints(), day=time.strftime('%Y-%m-%d'), cities=t['n']), open(fastcore.PASSED, 'w'), indent=1); print('passed.json written: fastcore.py may be used with this core.py')
     sys.exit(t['same'] != t['n'])

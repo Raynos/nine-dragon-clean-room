@@ -148,7 +148,7 @@ class Run(core.Run):
         if self.later is not None: raise RuntimeError('fastcore.py put off the wind and the crowd, and core.py never came by the place where they are worked out')
 
     def _push_over(self, *a):
-        if self.later is not None and sys._getframe(1).f_code.co_name == 'solve':
+        if self.later is not None:      # whoever asks, also a method that somebody has put round this one: they are put off only inside solve()
             s, u, f = self.later; self.later = None; _lib.put_off = True
             try: _lib.solver_solve(s, P(f), len(f)); u[1:] = f
             finally: _lib.put_off = False

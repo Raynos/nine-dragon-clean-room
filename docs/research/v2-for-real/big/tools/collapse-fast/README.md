@@ -23,7 +23,7 @@ Compared on 22 December, block by block and round by round:
 | 11 runs of `city/parts.py`  | 11               | 11                     |
 | a whole city, 94,411 blocks | yes              | yes, 263 rounds        |
 
-Loads differ by at most 3 millionths of breaking strength. The two cities whose rounds
+Loads differ by at most 1e-5 of breaking strength. The two cities whose rounds
 differ are ties: the repaired tester itself gives more than one order for them. That
 whole city took 333 s, and 1,459 s in the repaired tester (5 threads, taken while others
 worked). A small part gains little.

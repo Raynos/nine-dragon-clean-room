@@ -22,7 +22,15 @@ import numpy as np, fastcore, leaning, lines, pushes
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import connected_components, dijkstra
 from scipy.spatial import cKDTree
-core = fastcore.use(); WHY = core.WHY; BASE = lines.watch(core, core.Run); LEAN = []; ARGS = list(sys.argv); COREAT = '. By core.py '+(subprocess.run(['git', 'log', '-1', '--format=%h', '--', 'core.py', 'fast.c'], cwd=fastcore.ROOT+'/collapse', capture_output=True, text=True).stdout.strip() or '?')+(', CHANGED SINCE' if subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--', 'core.py', 'fast.c'], cwd=fastcore.ROOT+'/collapse').returncode else '')+(', fastcore.py NOT COMPARED with it' if fastcore.CHANGED else ', fastcore.py found the same')
+def core_at():
+    """The commit of core.py that a number rests on. A copy of the folders, frozen so that nothing changes during a run, says it in collapse/COMMIT."""
+    at = fastcore.ROOT+'/collapse'; git = lambda *a: subprocess.run(['git', *a, '--', 'core.py', 'fast.c'], cwd=at, capture_output=True, text=True)
+    if os.path.exists(at+'/COMMIT'): t = open(at+'/COMMIT').read().strip()+' (a frozen copy)'
+    else: t = (git('log', '-1', '--format=%h').stdout.strip() or '?')+(', CHANGED SINCE' if git('diff', '--quiet', 'HEAD').returncode else '')
+    return t+(', fastcore.py NOT COMPARED with it' if fastcore.CHANGED else ', fastcore.py found the same')
+
+
+core = fastcore.use(); WHY = core.WHY; BASE = lines.watch(core, core.Run); LEAN = []; ARGS = list(sys.argv); COREAT = '. By core.py '+core_at()
 
 
 class Watch(BASE):
@@ -138,6 +146,17 @@ def story(r):
     return out
 
 
+KNOWN = ['Round towers read too strong: 1.07 to 1.88 times at inside walls, 1.17 to 1.53 at their feet. A zero for a round tower does not count.']      # faults of core.py that are found and not mended yet: take a line out when its mend is in and both.py has passed it
+
+
+def open_(r):
+    """Is it an answer at all? From the core.py that has `verdict`: no if a gust found no rest for the feet of some building, or if the run was cut off."""
+    s = r.summary(); no = getattr(r, 'norest', None)
+    if s.get('verdict', not r.stopped): return []
+    names = no.items() if isinstance(no, dict) else no or []
+    return [f"NO VERDICT: {'cut off at the limit on rounds; ' if r.stopped else ''}{s.get('norest', 0)} buildings found no rest in the last look at the gusts"]+[f'   no rest: {x}' for x in list(names)[:20]]
+
+
 LANES = []      # the last commit of each lane in the drawing, if versions.json says
 BRIDGES = r'(line|rail|arch|high|spur|cross|low)\b'      # what city/bridges.py draws. The stairs have a maker of their own too
 
@@ -209,13 +228,14 @@ def main():
     for n in range(1, int(opt.get('layers', 1))+1):
         t = time.time(); Watch.cure = held if n > 1 else None; text = io.StringIO()
         with contextlib.redirect_stdout(text): res = T.run('all', sel=sel, name='all')
-        r = Watch.last_run; c = r.c; took = time.time()-t; q = study(r); L = table(r, q); LEAN[:] = CLAMPS[:1]+['  '+x for x in story(r)+leaning.say(r, [p['id'] for p in c.pieces], lambda i: of.get(i, 'rock'))]; print(*LEAN, sep='\n'); gone = since(L, old['spots'], set(res['fallen']), {p['id'] for p in c.pieces}) if n == 1 and old else None
+        r = Watch.last_run; c = r.c; took = time.time()-t; q = study(r); L = table(r, q); LEAN[:] = CLAMPS[:1]+['  '+x for x in open_(r)+KNOWN+story(r)+leaning.say(r, [p['id'] for p in c.pieces], lambda i: of.get(i, 'rock'))]; print(*LEAN, sep='\n'); gone = since(L, old['spots'], set(res['fallen']), {p['id'] for p in c.pieces}) if n == 1 and old else None
         head = (f"HELD BY HAND, NO VERDICT ({opt['hold']}). " if opt.get('hold') else '')+f"{time.strftime('%Y-%m-%d %H:%M')}: {res['fell']} of {res['of']} blocks fall in {res['rounds']} rounds, from {len(L)} causes. {'Small blocks' if os.environ.get('FINE') == '1' else 'Blocks as drawn'}, load x{os.environ.get('LOAD', '1')}, wind x{os.environ.get('WIND', '1')}, parts: {opt.get('parts', 'all')}{', with full and with empty streets (decks only: houses count as full)' if os.environ.get('WIND', '1') != '0' else ''}{COREAT}. Drawing {json.load(open(where+'/../versions.json')).get('id') if os.path.exists(where+'/../versions.json') else 'not named'}"+('' if n == 1 else f'. All causes of the {n-1} runs before made unbreakable'); seams = write(f"{out}/{'first-causes' if n == 1 else f'layer{n}'}.txt", head, L, gone, of); open(f"{out}/{'first-causes' if n == 1 else f'layer{n}'}.txt", 'a').write('\n'+'\n'.join(CLAMPS)+'\n'); json.dump(dict(how=how, fell=res['fell'], of=res['of'], rounds=res['rounds'], finished=not r.stopped, spots=L, fallen=res['fallen'], errors=[*c.err], onair=res.get('onair')), open(f'{out}/layer{n}.json', 'w'), default=str)
         pushes.keep(r, r.gov, WHY, f"{out}/{'pushes' if n == 1 else f'pushes{n}'}.npz")
         np.savez_compressed(f'{out}/layer{n}.npz', fell=r.fell, why=r.why.astype(str), pos=c.pos, piece=np.array([p['id'] for p in c.pieces])[c.pc], **q); print(text.getvalue()[:3000])
         print(f"== layer {n}: {res['fell']} of {res['of']} blocks fall in {res['rounds']} rounds, {'finished' if not r.stopped else 'NOT FINISHED'}, from {len(L)} spots, {seams[0]} of them seams, {seams[1]} between two owners"+(f"; {len(gone)} gone since the run before" if gone is not None else '')+f"; {took:.0f} s and {time.time()-t-took:.0f} s to sort", flush=True)
         for s in L[:40]: print(f"{s['blocks']:6} blocks {s['pieces']:5} pieces  round {s['round']:3} {s['group']:18} {s['load']:7.2f}  {s['why'][:90]}  at {s['at']}  others {s['others'][:3]}")
         k = names(r, q); held = dict(b=held['b'] | k['b'], j=held['j'] | k['j'])
+        if open_(r): sys.exit(3)      # no answer: nothing is built on it
         if not res['fell']: break
 
 

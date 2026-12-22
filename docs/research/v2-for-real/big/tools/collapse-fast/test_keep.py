@@ -2,7 +2,7 @@
 
 Random bodies and joints go through what core.py does to them, in any order: joints change, break, come back, bodies fall, a few are worked out apart (a gust), the same question is asked twice,
 the same place in the memory is asked something else, the order of elimination is made afresh in the middle. After every step the answer is compared with fast.c, which starts from nothing each time.
-`breaks` puts nine faults into copies of keep.c, one at a time, and asks whether this test notices. Then two faults in how fastcore.py is used,
+`breaks` puts ten faults into copies of keep.c, one at a time, and asks whether this test notices. Then two faults in how fastcore.py is used,
 and a core.py that reads the wind and the crowd too early: fastcore.py must say that it was never compared, and must still give that core.py's own answer."""
 import ctypes as C, json, os, shutil, subprocess, sys, tempfile
 sys.dont_write_bytecode = True; os.environ['FASTCORE_COMPARING'] = '1'
@@ -10,13 +10,14 @@ import numpy as np, fastcore
 core = fastcore.core; P, F, I, B = core.P, core.F, core.I, core.B; PLAIN = fastcore._lib.plain
 FAULTS = {
     'a changed joint is not noticed by its upper body': ('if (b >= 0) q->bdirty[b] = 1; if (a >= 0) q->bdirty[a] = 1;', 'if (a >= 0) q->bdirty[a] = 1;'),
-    'a changed joint is not noticed between its bodies': ('if (q->slot[j] >= 0) q->sdirty[q->slot[j]] = 1; else if', 'if (q->slot[j] >= 0) ; else if'),
+    'a changed joint is not noticed between its bodies': ('if (q->slot[j] >= 0) q->sdirty[q->slot[j]] = 1; };', '};'),
     'the fronts above a changed one are left as they were': ('if (q->par[s] >= 0) q->dirty[q->par[s]] = 1; }\n  q->done', '}\n  q->done'),
     'an old answer is used after the sum changed': ('int c = o->when[t] < 0 || o->when[t] < q->fver[s];', 'int c = o->when[t] < 0;'),
     'an old answer is used after the loads changed': ('c = memcmp(in+N*h+f, o->B+N*h+f, l) != 0;', 'c = 0;'),
     'what a changed front hands up is not passed on': ('if (redo[s] && q->par[s] >= 0) redo[q->par[s]] = 1;', ';'),
     'joints that a gust leaves out stay on': ('if (q->stamp[q->bj[e]] != st) { q->stamp[q->bj[e]] = st; set(q->bj[e], none); }', ';'),
     'joints that are off for the whole city stay on': ('for (long j = 0; j < q->nj; j++) if (q->stamp[j] != st) set(j, none);', ';'),
+    'a joint without a place is looked for only if its stiffness changed': ('a != b))) lost = 1; if (!memcmp(q->k+6*j, v, 48)) return;', 'a != b)) && memcmp(q->k+6*j, v, 48)) lost = 1; if (!memcmp(q->k+6*j, v, 48)) return;'),
     'a joint that was given up holds and nobody hears of it': ('if (lost) return -4;', ';'),
 }
 
@@ -39,13 +40,14 @@ def go(K, seed, steps=40):
     ja, jb = I([q[0] for q in rows]), I([q[1] for q in rows]); nj = len(rows); f = F(np.linalg.qr(R.normal(size=(nj, 3, 3)))[0].reshape(nj, 9)); ra, rb = F(R.normal(size=(nj, 3))*2), F(R.normal(size=(nj, 3))*2); stiff = F(10**R.uniform(3, 6, (nj, 1))*R.uniform(.3, 1, (nj, 6)))
     p = C.c_void_p(K.keep_new(n, C.c_long(nj), P(ja), P(jb), P(f), P(ra), P(rb))); alive = np.ones(n, bool); on = R.random(nj) < .9; dg = F(R.uniform(1, 50, (n, 6))); may = on | (R.random(nj) < .5); K.keep_order(p, P(B(alive)), P(B(may))); asked = {}; worst = 0.
     for step in range(steps):
-        what = R.integers(0, 7)
+        what = R.integers(0, 8)
         if what == 0: j = R.integers(0, nj, int(R.integers(1, 5))); stiff[j] *= 10**R.uniform(-1, 1, (len(j), 1))
         elif what == 1: on[R.integers(0, nj, int(R.integers(1, 6)))] = False
         elif what == 2: on[R.integers(0, nj, int(R.integers(1, 6)))] = True
         elif what == 3 and alive.sum() > 5: alive[R.choice(np.flatnonzero(alive), int(R.integers(1, 4)), False)] = False
         elif what == 4: dg[R.integers(0, n, 3)] *= R.uniform(.5, 2)
         elif what == 5: K.keep_order(p, P(B(alive)), P(B(on)))                       # only what holds now: what comes back later must be noticed
+        elif what == 6: K.keep_order(p, P(B(alive)), P(B(on & (R.random(nj) < .9))))      # a joint that still holds, as stiff as before, has no place in the new order
         ok = on & alive[jb] & ((ja < 0) | alive[ja]); whole = R.random() < .75
         if whole: idx = np.flatnonzero(alive | (R.random(n) < .02)); jn = np.flatnonzero(ok)
         else: h = home == R.integers(0, parts); h |= R.random(n) < .1; h &= alive; idx = np.flatnonzero(h); jn = np.flatnonzero(ok & h[jb] & ((ja < 0) | h[ja])); jn = jn[R.random(len(jn)) < .9]
@@ -109,7 +111,8 @@ if __name__ == '__main__':
         except RuntimeError as e: ok = True; what += f': {e}'
         undo(); bad += not ok; print('refused ' if ok else 'ACCEPTED', what)
     def nan(r): c = r.c; c.jf = c.jf.copy(); c.jf[-1] = np.nan; return lambda: None
-    def forgets(r): r._push_over = lambda *a: core.Run._push_over(r, *a); return lambda: None
+    def forgets(r): r._push_over = lambda *a: fastcore.Run.__mro__[1]._push_over(r, *a); return lambda: None      # goes round fastcore.py's own
+    x, y = fastcore.Run(fastcore.City(d, log=quiet), log=quiet), fastcore.Run(fastcore.City(d, log=quiet), log=quiet); y._push_over = lambda *a: fastcore.Run._push_over(y, *a); x.go(); y.go(); ok = (x.fell == y.fell).all() and np.array_equal(x.first['Q'], y.first['Q']); bad += not ok; print('right ' if ok else 'WRONG ', 'a method put round _push_over: the same answer to the last bit')
     refused('a joint whose direction is not a number', nan); refused('core.py no longer comes by the place where the wind and the crowd are worked out', forgets)
     if 'breaks' in sys.argv: bad += early()
     sys.exit(bad > 0)
