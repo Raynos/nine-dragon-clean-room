@@ -96,7 +96,7 @@ export function scenePage(scenes: Scenes, also: () => readonly Said[] = () => []
       document.body.classList.toggle('scene-framed', scenes.framed);
       skip.style.display = main && scenes.skips ? 'flex' : 'none';
       if (!main) finger = null;
-      const label = document.body.classList.contains('touch') ? 'Hold to skip' : 'Hold Enter to skip';
+      const by = document.body.dataset.skipWith, label = !by && document.body.classList.contains('touch') ? 'Hold to skip' : `Hold ${by ?? 'Enter'} to skip`; // (menu/watch.ts says when it is a gamepad)
       if (say.textContent !== label) say.textContent = label;
       if (held !== ring) done.style.strokeDashoffset = String(RING * (1 - (ring = held)));
       document.body.classList.toggle('scene-live', scenes.given);

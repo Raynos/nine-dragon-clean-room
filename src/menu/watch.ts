@@ -1,7 +1,7 @@
 // A scene watched again, over the menu it was chosen in: the scenes' own page (pages/film/) in a frame, until the scene is over,
 // skipped or left. The menu lies still behind it, on the row he pressed. Held Enter, a held A or a held finger skips, as in the
 // game; Escape, B or "Back" leaves at once.
-import { PadReader, type PadLike } from './pad';
+import { okName, PadReader, type PadLike } from './pad';
 
 // (a scene has a film when it has a file there: no list here names one)
 const FILMS = new Set(Object.keys(import.meta.glob('../film/scenes/*.ts')).map((p) => p.split('/').at(-1)!.slice(0, -3)));
@@ -30,8 +30,11 @@ export function watchFilm(id: string, page: URL, over: (shown: boolean) => void,
   const pad = new PadReader(), since = performance.now();
   let begun = false, skipping = false, open = true, heard: Window | null = null;
   const end = (shown: boolean): void => { if (!open) return; open = false; removeEventListener('keydown', key, true); removeEventListener('keyup', key, true); root.remove(); requestAnimationFrame(() => requestAnimationFrame(() => over(shown))); }; // (two pictures later: the press that left the scene is not to leave the menu's page as well)
+  /** what the scene's own button says he has to hold: Enter, unless he has a gamepad in his hands */
+  const named = (button: string | null): void => { const body = frame.contentDocument?.body; if (body) { if (button) body.dataset.skipWith = button; else delete body.dataset.skipWith; } };
   // (whoever has the keyboard, this page or the one in the frame: the scene hears Enter, and Escape leaves)
   const key = (e: KeyboardEvent): void => {
+    if (e.isTrusted) named(null);
     if (e.code === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); if (e.type === 'keydown' && !e.repeat) end(true); return; }
     if (e.currentTarget === window) { e.preventDefault(); e.stopImmediatePropagation(); if (e.code === 'Enter' && !e.repeat) skip(e.type === 'keydown'); }
   };
@@ -39,11 +42,16 @@ export function watchFilm(id: string, page: URL, over: (shown: boolean) => void,
   back.onclick = () => end(true);
   addEventListener('keydown', key, true); addEventListener('keyup', key, true);
 
+  const pads = (): readonly (PadLike | null)[] => (navigator.getGamepads?.() as readonly (PadLike | null)[]) ?? [], inHand = (): string | null => { const p = pads().find((x) => x?.buttons.some((b) => b.pressed)); return p ? okName(p.id) : null; };
+  // (the press that chose the scene may be over before the next picture)
+  let padded = false, held = inHand();
   const look = (): void => {
     if (!open) return;
     const w = frame.contentWindow as (Window & { film?: Film }) | null, now = performance.now();
     if (w?.film && heard !== w) { heard = w; w.addEventListener('keydown', key, true); w.addEventListener('keyup', key, true); w.focus(); }
-    const words = pad.read(navigator.getGamepads?.() as readonly (PadLike | null)[] ?? [], now / 1000);
+    const words = pad.read(pads(), now / 1000);
+    held = inHand() ?? held;
+    if (held && w?.film) { named(held); held = null; }
     if (words.includes('back')) return end(true);
     const main = !!w?.film?.scenes.main;
     if (main && !begun) { begun = true; wait.remove(); }
@@ -51,7 +59,6 @@ export function watchFilm(id: string, page: URL, over: (shown: boolean) => void,
     else if (w?.document.body?.dataset.ready?.startsWith('error') || now - since > SOON * 1000) return end(false);
     requestAnimationFrame(look);
   };
-  let padded = false;
   requestAnimationFrame(look);
   return { shut: () => end(true) };
 }

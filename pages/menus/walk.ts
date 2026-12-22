@@ -97,6 +97,7 @@ export async function walk(b: Bench): Promise<void> {
         for (let i = 0; i < 300 && !film()?.win.film?.scenes.skips; i++) await wait(200);
         check(`the scene plays, to be ${way}`, !!film()?.win.film?.scenes.main);
         await wait(700);
+        if (d !== touch) check('the skip button names what he holds', film()!.doc.querySelector('.skip')!.textContent!.trim() === (d === padded ? 'Hold A to skip' : 'Hold Enter to skip'));
         if (way === 'left') { if (d === touch) await tap(document.querySelector<HTMLElement>('.watch button')!); else await d.back(); }
         else if (d === touch) { const { doc, win } = film()!, e = doc.querySelector('.skip')!; e.dispatchEvent(new win.PointerEvent('pointerdown', { pointerId: 9, bubbles: true, cancelable: true, pointerType: 'touch' })); await wait(2500); win.dispatchEvent(new win.PointerEvent('pointerup', { pointerId: 9, pointerType: 'touch' })); }
         else await d.press(2500);

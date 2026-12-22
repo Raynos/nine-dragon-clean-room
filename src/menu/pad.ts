@@ -6,7 +6,10 @@ export const FIRST = 0.4, AGAIN = 0.11;
 const LEAN = 0.55, SLACK = 0.35;
 const BUTTONS: readonly (readonly [number, Word])[] = [[12, 'up'], [13, 'down'], [14, 'left'], [15, 'right'], [0, 'ok'], [1, 'back']];
 
-export interface PadLike { readonly buttons: readonly { readonly pressed: boolean }[]; readonly axes: readonly number[] }
+export interface PadLike { /** what the browser calls it */ readonly id?: string; readonly buttons: readonly { readonly pressed: boolean }[]; readonly axes: readonly number[] }
+
+/** what is written on the lowest of the four buttons, the one that says yes */
+export const okName = (id = ''): string => (/054c|dualsense|dualshock|playstation|^wireless controller/i.test(id) ? '✕' : /057e|nintendo|joy-con/i.test(id) ? 'B' : 'A');
 
 export class PadReader {
   private held = new Map<Word, number>();

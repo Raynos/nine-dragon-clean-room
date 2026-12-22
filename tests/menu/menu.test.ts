@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import lessonList from '../../story/lessons.json';
-import { AGAIN, FIRST, PadReader, type PadLike } from '../../src/menu/pad';
+import { AGAIN, FIRST, okName, PadReader, type PadLike } from '../../src/menu/pad';
 import { gearPage } from '../../src/menu/pages/gear';
 import { lessons } from '../../src/menu/pages/lessons';
 import { logPage } from '../../src/menu/pages/log';
@@ -140,6 +140,9 @@ describe('the pages', () => {
     expect(named(page)).toEqual(['Slide']);
     expect(words(page)).toContain(`${lessonList.length - 1} more to learn`);
     expect(named(scenesPage(['c02'], () => {}))).toEqual(['The guard at the edge']);
+  });
+  it('calls the button that says yes by what is written on it', () => {
+    expect(['Xbox 360 Controller (XInput STANDARD GAMEPAD)', 'DualSense Wireless Controller (STANDARD GAMEPAD Vendor: 054c Product: 0ce6)', 'Wireless Controller', 'Xbox Wireless Controller', 'Pro Controller (Vendor: 057e Product: 2009)', undefined].map((id) => okName(id))).toEqual(['A', '✕', '✕', 'A', 'B', 'A']);
   });
   it('offers to play only a scene that has a film, and says so of the others', () => {
     const asked: string[] = [], page = scenesPage(['c02', 'c03'], (id) => { asked.push(id); }), rows = page.rows();
