@@ -13,6 +13,7 @@ import {
   positionWorld, pow, smoothstep, step, texture, transformNormalToView, uniform, vec2, vec3, vec4,
 } from '../look/tsl';
 import { faceDirection, modelWorldMatrixInverse, normalLocal, normalWorld, positionLocal, sign } from 'three/tsl';
+import { Rng } from '../core/rng';
 import { bakeNoise } from '../look/noise';
 import { wallWith, type Hole } from '../look/parts/parts';
 import { Shape, type Paint, type V3 } from '../look/parts/shape';
@@ -33,7 +34,7 @@ const BACK = { from: PLATFORM.z0, to: PLATFORM.z1, half: PLATFORM.hx }, LID = HA
 
 export const plain = (r: number, g: number, b: number, o: Partial<Paint> = {}): Paint => ({ scan: 'plain', tint: [r, g, b], wet: 1, grime: 0.5, metal: 0, ...o });
 export const PAINTS = {
-  deck: plain(0.105, 0.098, 0.09, { metal: 0.55, grime: 0.55 }), rib: plain(0.13, 0.12, 0.11, { metal: 0.7, grime: 0.4 }), red: plain(0.36, 0.035, 0.028, { grime: 0.75 }),
+  deck: plain(0.16, 0.15, 0.14, { metal: 0.55, grime: 0.55 }), rib: plain(0.13, 0.12, 0.11, { metal: 0.7, grime: 0.4 }), red: plain(0.36, 0.035, 0.028, { grime: 0.75 }),
   cream: plain(0.52, 0.45, 0.33, { grime: 0.7, wet: 0.7 }), iron: plain(0.085, 0.08, 0.075, { metal: 0.6, grime: 0.7 }), dark: plain(0.03, 0.03, 0.032, { metal: 0.3 }), rubber: plain(0.015, 0.015, 0.016, { grime: 0.2 }),
   bright: plain(0.4, 0.39, 0.37, { metal: 0.95, grime: 0.15 }), inside: plain(0.46, 0.43, 0.34, { wet: 0, grime: 0.12 }), floor: plain(0.27, 0.19, 0.125, { wet: 0.12, grime: 0.3 }), lamp: plain(1, 0.62, 0.3, { glow: 0.16, wet: 0, grime: 0 }), stone: plain(0.17, 0.17, 0.175, { grime: 0.8 }),
 } as const;
@@ -62,19 +63,20 @@ const shine = (air: CableAir): ((from: N, way: N, rough: N) => N) => Fn(([from, 
   };
   const signs: N = row(19, 2.5, 23, 34, 3, 0.8).mul(9).add(row(8.3, 0.8, 13, 48, 41, 0.6).mul(4)), windows: N = vec3(1, 0.58, 0.28).mul(exp(h.sub(16).div(26).pow(2).negate())).mul(0.16);
   const up: N = clamp(way.y, 0, 1), toSun: N = max(dot(normalize(way), normalize(air.way)), 0), sky: N = mix(air.high, air.low, exp(up.mul(-3.4))).add(air.glow.mul(pow(toSun, 9)).mul(exp(up.mul(-5))));
-  return sky.mul(air.bright).add(signs.mul(smoothstep(0.86, 0.6, normalize(way).y)).add(windows).mul(air.power).mul(exp(t.div(-260))));
+  return sky.mul(air.bright).add(signs.mul(smoothstep(0.74, 0.46, normalize(way).y)).add(windows).mul(air.power).mul(exp(t.div(-260))));
 }) as unknown as (from: N, way: N, rough: N) => N;
 
 /** Wet steel and old paint, for anything drawn into a Shape in 'plain' colours. */
 export function cableSteel(air: CableAir, noise: THREE.Texture): THREE.MeshStandardNodeMaterial {
-  const m = new THREE.MeshStandardNodeMaterial(), hue: N = attribute('aTint', 'vec4'), surf: N = attribute('aSurf', 'vec4'), run: N = attribute('aRun', 'vec2'), P: N = positionLocal, n: N = normalLocal, light = shine(air);
+  const m = new THREE.MeshStandardNodeMaterial(), hue: N = attribute('aTint', 'vec4'), surf: N = attribute('aSurf', 'vec4'), /* (never below zero: with fourfold smoothing a sample may lie beside a thin triangle, and `exp` below would blow it up) */ run: N = (attribute('aRun', 'vec2') as N).max(0), P: N = positionLocal, n: N = normalLocal, light = shine(air);
   const level: N = smoothstep(0.55, 0.9, n.y), across: N = step(abs(n.z), abs(n.x)), q: N = mix(mix(P.xy, P.zy, across), P.xz, smoothstep(0.5, 0.6, abs(n.y)));
-  const read = (k: number, x = 0, y = 0): N => texture(noise, q.mul(k).add(vec2(x, y)));
-  const wide: N = read(0.047), mid: N = read(0.19, 0.31, 0.17), fine: N = read(1.1), drops: N = read(2.7, 0.2, 0.6), runs: N = texture(noise, vec2(q.x.mul(0.42), q.y.mul(0.06)));
+  // (the big spots are read askew: straight, one sees the noise's own rows on a roof this long. And no picture comes back within a metre: that made scales of it from above)
+  const askew: N = vec2(q.x.mul(0.81).sub(q.y.mul(0.59)), q.x.mul(0.59).add(q.y.mul(0.81))), read = (k: number, x = 0, y = 0): N => texture(noise, (k === 1.1 ? q : askew).mul(k).add(vec2(x, y)));
+  const wide: N = read(0.047), mid: N = read(0.13, 0.31, 0.17), fine: N = read(1.1).mul(0.5).add(read(0.57, 0.4, 0.1).mul(0.5)), drops: N = read(0.83, 0.2, 0.6), runs: N = texture(noise, vec2(q.x.mul(0.42), q.y.mul(0.06)));
   const wet: N = air.wet.mul(hue.a), dirt: N = surf.y, metal: N = surf.w;
   // rust: in torn patches, more of it at the foot of a wall and where the water runs off its top edge
   const falls: N = float(1).sub(level).mul(runs.b).mul(exp(run.x.mul(-1.1)).add(exp(run.y.mul(-2.4)))), old: N = wide.g.mul(0.62).add(mid.r.mul(0.5)).add(falls.mul(0.36)).add(dirt.mul(0.3)), rust: N = smoothstep(0.78, 0.98, old.add(fine.a.sub(0.5).mul(0.16))).mul(dirt).mul(1.2).saturate();
-  const grime: N = float(1).sub(falls.mul(0.75).add(smoothstep(0.35, 0.75, mid.r).mul(0.34)).mul(dirt)), base: N = hue.rgb.mul(mix(float(0.42), float(2), step(0.999, surf.x))).mul(mid.r.mul(0.42).add(0.76)).mul(fine.r.mul(0.5).add(0.72)).mul(drops.a.mul(0.3).add(0.82)).mul(grime);
+  const grime: N = float(1).sub(falls.mul(0.75).add(smoothstep(0.35, 0.75, mid.r).mul(0.34)).mul(dirt)), base: N = hue.rgb.mul(mix(float(0.42), float(2), step(0.999, surf.x))).mul(mid.r.mul(0.24).add(0.86)).mul(fine.r.mul(0.5).add(0.72)).mul(drops.a.mul(0.3).add(0.82)).mul(grime);
   const paint: N = mix(base, mix(vec3(0.1, 0.038, 0.016), vec3(0.2, 0.085, 0.032), fine.r), rust);
   // water: a film on all of it, and standing in the low places of what is level
   const pool: N = level.mul(smoothstep(0.42, 0.66, mid.g.mul(0.62).add(wide.r.mul(0.32)).add(fine.r.sub(0.5).mul(0.16)))).mul(wet);
@@ -84,13 +86,18 @@ export function cableSteel(air: CableAir, noise: THREE.Texture): THREE.MeshStand
   // (what the city's signs lie in is calmer: only the long waves of it. With the small ones each sign falls to grains, for it is far away; they
   // make it longer instead, toward the eye, as wet streets do)
   // (looked at from above they'd be blots with a hem, so there it lies almost flat)
-  const steep: N = pow(float(1).sub(clamp(dot(normalWorld as N, normalize(cameraPosition.sub(positionWorld))), 0, 1)), 1.5).mul(0.92).add(0.08), calm: N = normalize((normalWorld as N).add(vec3(mid.r.sub(0.5), 0, mid.a.sub(0.5)).mul(mix(float(0.07), float(0.015), pool)).add(slope.mul(0.06)).mul(mix(float(1), float(0.4), smoothstep(6, 30, dist))).mul(steep).mul(level)));
+  // (and as steep in a pool as beside it: where the one slope went over into the other, each sign lay as a bright hem round the pool)
+  const steep: N = pow(float(1).sub(clamp(dot(normalWorld as N, normalize(cameraPosition.sub(positionWorld))), 0, 1)), 1.5).mul(0.92).add(0.08), calm: N = normalize((normalWorld as N).add(vec3(mid.r.sub(0.5), 0, mid.a.sub(0.5)).mul(0.02).add(drops.r.sub(0.5).mul(0.006)).mul(mix(float(1), float(0.4), smoothstep(6, 30, dist))).mul(steep).mul(level)));
   const eye: N = normalize(cameraPosition.sub(positionWorld)), way: N = eye.negate().sub(calm.mul(dot(eye.negate(), calm).mul(2))).toVar(), slant: N = pow(float(1).sub(clamp(dot(calm, eye), 0, 1)), 5);
   const own_: N = mix(float(0.55), float(1.35), level), mirror: N = mix(vec3(0.04), paint.mul(1.6).add(0.05), metal), F: N = mirror.add(vec3(1).sub(mirror).mul(slant).mul(float(1).sub(rough).pow(1.5)));
   // (under an edge or against a wall less of the sky gets there)
   const open: N = smoothstep(-0.7, 0.5, n.y);
   m.colorNode = paint.mul(mix(float(1), float(0.62), wet)); m.roughnessNode = rough; m.metalnessNode = metal.mul(float(1).sub(rust)).mul(0.85); m.normalNode = transformNormalToView(face);
-  m.emissiveNode = light(positionWorld, normalize(vec3(way.x, abs(way.y).add(0.015), way.z)), rough).mul(F).mul(own_).mul(mix(float(1), smoothstep(0.3, 0.68, fine.g.mul(0.6).add(drops.r.mul(0.4))).mul(0.8).add(0.55), level.mul(smoothstep(30, 8, dist)))).mul(mix(float(0.25), float(1), wet)).mul(open).add(hue.rgb.mul(2).mul(surf.z).mul(22).mul(air.cabin));
+  // (one blur for all of it, near enough: with the steel's own, a sign shows as a hem round every pool, where the blur just reaches it)
+  const blur: N = mix(rough.min(0.5), float(0.2), level.mul(0.9));
+  m.emissiveNode = light(positionWorld, normalize(vec3(way.x, abs(way.y).add(0.015), way.z)), blur).mul(F).mul(own_).mul(mix(float(1), smoothstep(0.3, 0.68, fine.g.mul(0.6).add(drops.r.mul(0.4))).mul(0.8).add(0.55), level.mul(smoothstep(30, 8, dist)))).mul(mix(float(0.25), float(1), wet)).mul(open).add(hue.rgb.mul(2).mul(surf.z).mul(22).mul(air.cabin))
+    // (what a wall of lit windows and signs throws back on the sides of a car: no lamp stands there, and without it they'd be black)
+    .add(paint.mul(vec3(0.15, 0.115, 0.125)).mul(air.power).mul(float(1).sub(level)).mul(open.mul(0.6).add(0.4)));
   return m;
 }
 /** Old window glass with rain on it: warm from outside, and from inside one looks through it. */
@@ -164,13 +171,24 @@ export interface CableAsk { /** benches, poles and notice */ inside?: boolean; /
 /** the whole car but its glass, in its own frame */
 export function carShape(o: CableAsk = {}): { steel: Shape; glass: Shape } {
   const s = new Shape(), glass = new Shape(), g: Glass = { shape: glass }, { deck, rib, red, iron, dark, inside, floor, bright } = PAINTS, y = roof, L = LID, holes = o.hatch ? L : null;
-  // the roof: sheets as long as a man, a rib on every joint along it, a flat strip with a bar in the middle for the lines to clip on to
-  const sheet = (x0: number, x1: number, z0: number, z1: number): void => { if (x1 - x0 > 0.01 && z1 - z0 > 0.01) s.quad([x0, y, z1], [x1, y, z1], [x1, y, z0], [x0, y, z0], deck, { u0: x0, v0: -z1 }); };
-  if (holes) { sheet(-2.5, 2.5, -7.4, L.z - L.half); sheet(-2.5, 2.5, L.z + L.half, 7.4); sheet(-2.5, L.x - L.half, L.z - L.half, L.z + L.half); sheet(L.x + L.half, 2.5, L.z - L.half, L.z + L.half); } else sheet(-2.5, 2.5, -7.4, 7.4);
+  // the roof: a rib between every two rows of sheets, a flat strip with a bar in the middle for the lines to clip on to
+  const lie = (x0: number, x1: number, z0: number, z1: number, paint: Paint): void => { if (x1 - x0 > 0.01 && z1 - z0 > 0.01) s.quad([x0, y, z1], [x1, y, z1], [x1, y, z0], [x0, y, z0], paint, { u0: x0, v0: -z1 }); };
+  const sheet = (x0: number, x1: number, z0: number, z1: number, paint: Paint): void => { if (!holes || x1 <= L.x - L.half || x0 >= L.x + L.half || z1 <= L.z - L.half || z0 >= L.z + L.half) { lie(x0, x1, z0, z1, paint); return; } const a = Math.max(z0, L.z - L.half), b = Math.min(z1, L.z + L.half); lie(x0, x1, z0, a, paint); lie(x0, x1, b, z1, paint); lie(x0, L.x - L.half, a, b, paint); lie(L.x + L.half, x1, a, b, paint); };
+  const free = (x0: number, x1: number, z0: number, z1: number): boolean => !holes || x1 < L.x - L.half - 0.1 || x0 > L.x + L.half + 0.1 || z1 < L.z - L.half - 0.1 || z0 > L.z + L.half + 0.1, dice = new Rng(`roof ${o.seed ?? 1}`), rivet = (x: number, z: number, h: number): void => s.box([x - 0.009, y, z - 0.009], [x + 0.009, y + h, z + 0.009], bright, { skip: 'y' });
+  // long sheets between the ribs, each of its own age, and no two joints side by side; rivets only where one lies over the next
+  for (let i = -6; i < 6; i++) {
+    const x0 = Math.max(-2.5, i * 0.44), x1 = Math.min(2.5, (i + 1) * 0.44); let z = -7.4;
+    while (z < 7.4) {
+      const k = dice.range(0.8, 1.22), warm = dice.range(-0.05, 0.05), [a, b, c] = deck.tint!, end = z + (z === -7.4 ? dice.range(1.6, 4.6) : dice.range(3.6, 5.4)), z1 = end > 6.3 ? 7.4 : end; sheet(x0, x1, z, z1, { ...deck, tint: [a * k * (1 + warm), b * k, c * k * (1 - warm)] });
+      if (z1 < 7.4 && free(x0, x1, z1 - 0.05, z1 + 0.05)) { s.box([x0 + 0.02, y - 0.01, z1 - 0.03], [x1 - 0.02, y + 0.004, z1 + 0.03], rib, { skip: 'y' }); for (let q = 0; q < 4; q++) rivet(x0 + (x1 - x0) * (0.17 + q * 0.22), z1, 0.011); }
+      z = z1;
+    }
+  }
+  // and where it once leaked, a plate on top of it, riveted all round
+  for (const [x, z, a, b, t] of [[-1.52, 2.1, 0.33, 0.24, 1.5], [1.1, 4.95, 0.17, 0.4, 0.7], [1.98, -1.4, 0.16, 0.3, 1.7], [-0.66, -1.9, 0.17, 0.22, 0.75], [-1.98, -6.1, 0.16, 0.36, 1.35]] as const) { const [q, w, e] = deck.tint!; s.box([x - a, y - 0.01, z - b], [x + a, y + 0.007, z + b], { ...deck, tint: [q * t, w * t, e * t] }, { bevel: 0.004, skip: 'y' }); for (const f of [-1, 1]) { for (let d = -a + 0.03; d < a; d += 0.095) rivet(x + d, z + f * (b - 0.025), 0.013); for (let d = -b + 0.11; d < b - 0.08; d += 0.095) rivet(x + f * (a - 0.025), z + d, 0.013); } }
   const along = (x: number, half: number, h: number, paint: Paint): void => { const spans = holes && Math.abs(x - L.x) < L.half + 0.05 ? [[-7.36, L.z - L.half - 0.06], [L.z + L.half + 0.06, 7.36]] : [[-7.36, 7.36]]; for (const [a, b] of spans) s.box([x - half, y - 0.01, a], [x + half, y + h, b], paint, { bevel: Math.min(half, h) * 0.6, skip: 'y' }); };
   for (let i = -5; i <= 5; i++) if (i) along(i * 0.44, 0.02, 0.026, rib);
   along(0, 0.075, 0.007, iron); along(0, 0.013, 0.029, bright);
-  for (let z = -7.36 + 1.84; z < 7.3; z += 1.84) if (!holes || Math.abs(z - L.z) > L.half + 0.08) { s.box([-2.46, y - 0.01, z - 0.045], [2.46, y + 0.005, z + 0.045], rib, { skip: 'y' }); for (let x = -2.31; x < 2.4; x += 0.22) for (const e of [-0.025, 0.025]) s.box([x - 0.009, y, z + e - 0.009], [x + 0.009, y + 0.011, z + e + 0.009], bright, { skip: 'y' }); }
   // its edge: red, thick and round, a little higher than the sheets, with a gutter behind it
   s.sweep([[-0.06, -0.345], [0.06, -0.33], [0.12, -0.24], [0.12, -0.05], [0.07, 0.035], [-0.02, 0.06], [-0.1, 0.035], [-0.16, -0.03]], round(hx - 0.02, hz - 0.02, 0.42, y), red, { soft: true, loop: true, closed: false });
   s.sweep([[-0.15, 0.004], [-0.24, 0.004]], round(hx - 0.02, hz - 0.02, 0.42, y), dark, { loop: true, closed: false });

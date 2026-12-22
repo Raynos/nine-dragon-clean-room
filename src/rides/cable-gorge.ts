@@ -34,12 +34,17 @@ function carry(b: Block, all: readonly Block[]): void {
   if (low - to > 0.8) { const top = b.y + b.hy; b.y = (top + to) / 2; b.hy = (top - to) / 2; }
 }
 export function realCity(): { blocks: Block[]; signs: Sign[]; glows: Glow[] } {
-  const raw = Uint8Array.from(atob(real.boxes), (c) => c.charCodeAt(0)), v = new DataView(raw.buffer), blocks: Block[] = [], signs: Sign[] = [], rng = new Rng('real'), hues = [0xff1a55, 0xff2a3a, 0xff7a28, 0x38b6ff, 0xa04cff];
+  const raw = Uint8Array.from(atob(real.boxes), (c) => c.charCodeAt(0)), v = new DataView(raw.buffer), signs: Sign[] = [], rng = new Rng('real'), hues = [0xff1a55, 0xff2a3a, 0xff7a28, 0x38b6ff, 0xa04cff];
+  let blocks: Block[] = [];
   for (let i = 0; i + 18 <= raw.length; i += 18) {
     const n = (k: number): number => v.getInt16(i + k * 2, true) / 10, c = v.getUint16(i + 16, true), storeys = v.getInt16(i + 14, true), b: Block = { x: n(0), y: n(1), z: n(2), hx: n(3) / 2, hy: n(4) / 2, hz: n(5) / 2, yaw: n(6) * Math.PI / 180, kind: storeys ? 1 : 0, hue: [(c >> 11) / 31, ((c >> 5) & 63) / 63, (c & 31) / 31] }; blocks.push(b);
     if (storeys > 2 && Math.abs(b.x) < 140 && rng.next() < (Math.abs(b.x) < 60 ? 0.3 : 0.13)) { const t = Math.atan2(-b.z + Math.max(0, Math.min(340, b.z)), -b.x), a = t - b.yaw!, out = Math.min(b.hx / Math.max(0.01, Math.abs(Math.cos(a))), b.hz / Math.max(0.01, Math.abs(Math.sin(a)))) + 1.3, h = Math.min(b.hy * 1.4, 4 + rng.next() * 10); signs.push({ x: b.x + Math.cos(t) * out, y: b.y + b.hy * (0.1 + rng.next() * 0.6) - h / 4, z: b.z + Math.sin(t) * out, w: h * 0.25, h, hue: hues[Math.floor(rng.next() * hues.length)], along: rng.next() < 0.7 }); }
   }
   for (const b of blocks) carry(b, blocks);
+  // a walkway of which the outline has lost an end would float there like a plank: only those stay that go from something to something
+  const meets = (b: Block, x: number, z: number): boolean => blocks.some((o) => { if (o === b || Math.abs(o.y - b.y) > o.hy + b.hy + 1.5) return false; const c = Math.cos(o.yaw!), s = Math.sin(o.yaw!), dx = x - o.x, dz = z - o.z; return Math.abs(dx * c + dz * s) < o.hx + 2 && Math.abs(dz * c - dx * s) < o.hz + 2; });
+  const loose = new Set(blocks.filter((b) => { if (b.kind !== 0 || b.hy > 3 || Math.hypot(b.x + 16.3, b.z - 295.7) < 40) return false; const c = Math.cos(b.yaw!), s = Math.sin(b.yaw!), long = b.hx > b.hz ? [b.hx * c, b.hx * s] : [-b.hz * s, b.hz * c]; return !(meets(b, b.x + long[0], b.z + long[1]) && meets(b, b.x - long[0], b.z - long[1])); }));
+  blocks = blocks.filter((b) => !loose.has(b));
   blocks.push(...dress(blocks, real.line.map((l) => [l[1], l[2] + 3, l[3]] as const)));
   const below = marketAbove({ at: [-16.3, real.square[1], 295.7], half: 9.4, deep: real.square[1] - real.lies[1], yaw: 45.8 * Math.PI / 180 }); blocks.push(...below.blocks);
   return { blocks, signs, glows: below.glows };

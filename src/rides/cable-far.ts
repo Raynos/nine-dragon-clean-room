@@ -31,6 +31,6 @@ export function farCar(look: CableLook): FarCarView {
     if (!cars.plank) { if (wood) wood.visible = false; return; }
     a.set(cars.plank.a.x, cars.plank.a.y, cars.plank.a.z); b.set(cars.plank.b.x, cars.plank.b.y, cars.plank.b.z); const l = a.distanceTo(b);
     if (!wood || Math.abs(l - long) > 0.05) { if (wood) { group.remove(wood); wood.geometry.dispose(); } long = l; wood = look.mesh(plankShape(l)); group.add(wood); }
-    wood.visible = true; wood.position.copy(a).add(b).multiplyScalar(0.5); wood.lookAt(b);
+    wood.visible = true; wood.position.copy(a).add(b).multiplyScalar(0.5); wood.position.y += 2 * PLANK.thick; wood.lookAt(b);
   } };
 }

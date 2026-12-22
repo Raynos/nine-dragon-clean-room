@@ -35,6 +35,7 @@ export function dress(blocks: readonly Block[], line: readonly P3[], reach = 45,
     const from = Math.max(low + 0.2, at[1] - 34), to = Math.min(top - 0.1, at[1] + 34), first = Math.ceil(from / FLOOR), last = Math.floor(to / FLOOR), paint = PAINTED[Math.floor(rng.next() * PAINTED.length)];
     for (let k = first; k <= last; k++) put(b, 0, k * FLOOR, 0, b.hx + 0.11, 0.13, b.hz + 0.11, GREY);
     put(b, 0, top + 0.1, 0, b.hx + 0.2, 0.22, b.hz + 0.2, GREY);
+    if (to - from < 2) continue;
     const [u0, w0] = local(b, at[0], at[2]);
     for (const [e, onX] of [[1, true], [-1, true], [1, false], [-1, false]] as const) {
       const half = onX ? b.hz : b.hx, edge = onX ? b.hx : b.hz; if ((onX ? u0 : w0) * e < edge + 1 || half < 1.6) continue;
