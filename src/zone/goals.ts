@@ -14,11 +14,17 @@ export interface Facts {
   beaten(foes: string): boolean;
   /** standing on that moving thing, or at that stop */
   aboard(ride: string): boolean;
+  /** what the counter says on that line; null: it has no such line yet */
+  count(line: string): number | null;
+  /** he has looked at it for a full second */
+  looked(at: string): boolean;
 }
+/** what the place he is in says: the rest his save knows (visit.ts) */
+export type World = Omit<Facts, 'count' | 'looked'>;
 export interface GoalKind {
   do: string;
   /** what the data must say: a name of each, and what it is */
-  needs: Record<string, 'name' | 'number' | 'options'>;
+  needs: Record<string, 'name' | 'number' | 'options' | 'ask'>;
   /** true once the world alone shows it is done. Without it, the game says so: quests.did() */
   holds?(g: Goal, f: Facts, memo: { t: number }): boolean;
 }

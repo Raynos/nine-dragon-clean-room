@@ -9,12 +9,12 @@ import { Streets } from '../../src/zone/street';
 import type { When } from '../../src/zone/when';
 
 export class Stage {
-  at = 'nowhere'; level = 1; calm = true; beaten = new Set<string>(); riding = '';
+  at = 'nowhere'; level = 1; calm = true; beaten = new Set<string>(); riding = ''; counts: Record<string, number> = {}; looked = new Set<string>();
   readonly quests: Quests;
   readonly streets: Streets;
   constructor(readonly book: Book, save: StorySave = newStory()) { this.quests = new Quests(book, save); this.streets = new Streets(this.quests); }
   facts(dt = 1): Facts {
-    return { dt, level: this.level, calm: this.calm, near: (p) => p === this.at, beaten: (f) => this.beaten.has(f), aboard: (r) => r === this.riding };
+    return { dt, level: this.level, calm: this.calm, near: (p) => p === this.at, beaten: (f) => this.beaten.has(f), aboard: (r) => r === this.riding, count: (l) => this.counts[l] ?? null, looked: (a) => this.looked.has(a) };
   }
   tick(n = 1): void { for (let i = 0; i < n; i++) { this.quests.tick(this.facts()); this.streets.tick(this.facts()); } }
   /** does whatever that step asks */
@@ -23,6 +23,8 @@ export class Stage {
     if (g.do === 'choose') this.quests.choose(q.id, step, option!);
     else if (g.do === 'beat') this.beaten.add(g.foes as string);
     else if (g.do === 'ride') this.riding = g.on as string;
+    else if (g.do === 'count') this.counts[g.line as string] = g.to as number;
+    else if (g.do === 'look') this.looked.add(g.at as string);
     else this.quests.did(q.id, step);
     this.tick(g.do === 'stay' ? Math.ceil(g.secs as number) : 1);
   }

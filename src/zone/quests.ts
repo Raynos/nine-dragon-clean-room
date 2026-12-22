@@ -70,12 +70,16 @@ export class Quests implements Known {
   step(id: string): Step | null { return this.book.get(id)?.steps.find((s) => s.id === this.save.on[id]) ?? null; }
   /** begun, and not waiting for a later stage */
   live(): { quest: Quest; step: Step }[] {
-    return Object.keys(this.save.on).flatMap((id) => { const quest = this.book.get(id), step = this.step(id); return quest && step && this.holds(step.waits) ? [{ quest, step }] : []; });
+    return Object.keys(this.save.on).flatMap((id) => { const quest = this.book.get(id), step = this.step(id); return quest && step && !quest.stands && this.holds(step.waits) ? [{ quest, step }] : []; });
   }
   /** what the screen shows: the one picked, else the main line */
   tracked(): { quest: Quest; step: Step } | null {
     const live = this.live();
     return live.find((l) => l.quest.id === this.save.tracked) ?? live.find((l) => l.quest.kind === 'main') ?? live[0] ?? null;
+  }
+  /** the goals that stand over the whole story, for the top of the list */
+  standing(): { quest: Quest; step: Step }[] {
+    return Object.keys(this.save.on).flatMap((id) => { const quest = this.book.get(id), step = this.step(id); return quest?.stands && step ? [{ quest, step }] : []; });
   }
   track(id: string | null): void { this.save.tracked = id; }
 
@@ -138,10 +142,18 @@ export class Quests implements Known {
       if (l) this.choose(l.quest.id, l.step.id, option); else this.save.chose[name] = option;
     }
   }
+  /** The play decided something: once, and for good. False: no such thing, or it was decided before */
+  mark(id: string, name: string, option: string): boolean {
+    const key = `${id}.${name}`;
+    if (key in this.save.chose || !this.book.get(id)?.marks?.some((m) => m.id === name && m.options.includes(option))) return false;
+    this.save.chose[key] = option;
+    return true;
+  }
   /** once a tick: the main line begins by itself, what is plainly true is done, and what is too late closes */
   tick(f: Facts): void {
     this.hero = f.level;
     for (const q of this.book.quests) if (q.kind === 'main' && this.open(q)) this.start(q.id);
+    for (const { quest, step } of this.standing()) if (this.holds(quest.stands)) this.finish(quest, step);
     for (const { quest, step } of this.live()) {
       const memo = this.memo.get(quest.id) ?? { t: 0 };
       this.memo.set(quest.id, memo);

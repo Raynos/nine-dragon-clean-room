@@ -3,7 +3,7 @@
 import type { Vec } from '../../src/core/hook';
 import { Book } from '../../src/zone/book';
 import { comeBack, type Back, type Ground } from '../../src/zone/comeback';
-import type { Facts } from '../../src/zone/goals';
+import type { World } from '../../src/zone/goals';
 import { Keeper } from '../../src/zone/keeper';
 import type { Quest } from '../../src/zone/quest';
 import { newStory, readStory } from '../../src/zone/quests';
@@ -51,7 +51,7 @@ export class Yard implements Ground {
   get car(): Vec { const k = this.along / WAY; return { x: FROM.x + (TO.x - FROM.x) * k, y: FROM.y + (TO.y - FROM.y) * k, z: 0 }; }
   private onCar(l: Vec): Vec { const c = this.car; return { x: c.x + l.x, y: c.y + l.y, z: 0 }; }
   get street(): string { return Object.entries(PLACES).sort(([, a], [, b]) => dist(a, this.pos) - dist(b, this.pos))[0][0]; }
-  facts(dt: number): Facts {
+  facts(dt: number): World {
     return {
       dt, level: this.visit.earner.person.level, calm: !this.fighting,
       near: (p, r, dy = r) => { const at = PLACES[p]; return !!at && Math.abs(at.x - this.pos.x) <= r && Math.abs(at.y - this.pos.y) <= dy; },

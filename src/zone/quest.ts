@@ -6,6 +6,9 @@ export type { When } from './when';
 /** what has to be done. `do` is a kind of goal, one file each in goals/ */
 export interface Goal { do: string; [more: string]: unknown }
 
+/** a number of the counter, moved when a step ends: set to `to`, or moved by `by`; `pencil`: the number written under it */
+export interface Count { line: string; to?: number; by?: number; pencil?: number; when?: When }
+
 export interface Option { id: string; text: string }
 export interface Step {
   /** kept in saves, so it never changes. The words may */
@@ -21,7 +24,15 @@ export interface Step {
   flags?: readonly string[];
   /** put into the hero's hands when it ends, or taken out of them */
   gives?: string; takes?: string;
+  /** what the counter says once it has ended (parts/counter.ts) */
+  counts?: readonly Count[];
+  /** a press he will not do meanwhile, and how the game shows that it heard. For whoever plays the step */
+  refuses?: { press: string; shows: string };
+  /** where it was written: the mission's file, and the scene in it */
+  from?: string;
 }
+/** something the play decides, with no step the player sees: the stair was clear. Kept like a choice, once */
+export interface Mark { id: string; options: readonly string[]; /** what in the play decides it */ by: string }
 /** what one place looks like because of this quest: the first look that holds */
 export interface Look {
   when: When;
@@ -42,6 +53,9 @@ export interface Quest {
   /** a main mission: how many foes share its purse. Without it each takes a plain foe's pay while the purse lasts */
   foes?: number;
   opens?: When;
+  /** It stands over the whole story: one goal, always shown, never the tracked one, not paid, and ticked the moment this holds */
+  stands?: When;
+  marks?: readonly Mark[];
   /** its last moment: undecided by now, it is late. Every side story has one, or says "never" */
   until?: When | 'never';
   steps: readonly Step[];

@@ -1,6 +1,7 @@
 // What is wrong with the quests. A quest with a mistake is refused with reasons: nothing is repaired in silence,
 // because a story that cannot end is only found out by a player. Tools run this file as it is, so it imports by full
 // name and nothing that a browser build has to put together.
+import { askFaults } from '../play/ask.ts';
 import type { GoalKind } from './goals.ts';
 import { optionsOf, type Quest, type Step } from './quest.ts';
 import { parts, type When } from './when.ts';
@@ -34,23 +35,32 @@ export function faults(book: Shelf): string[] {
         const other = book.get(id);
         if (!other) { if (!book.soon.includes(id)) bad(`${where}: there is no quest "${id}"`); continue; }
         if (!('past' in p) && !('chose' in p)) continue;
+        const mark = 'chose' in p ? other.marks?.find((m) => m.id === p.chose[1]) : undefined;
+        if (mark && 'chose' in p) { if (!mark.options.includes(p.chose[2])) bad(`${where}: "${mark.id}" in "${id}" is never "${p.chose[2]}"`); continue; }
         const name = 'past' in p ? p.past[1] : p.chose[1], n = other.steps.findIndex((s) => s.id === name);
         if (n < 0) { bad(`${where}: "${id}" has no step "${name}"`); continue; }
         if ('chose' in p && !optionsOf(other.steps[n]).some((o) => o.id === p.chose[2])) bad(`${where}: "${name}" in "${id}" has no option "${p.chose[2]}"`);
         if (other === q && n >= before) bad(`${where}: it asks about "${name}", which comes later`);
       }
     };
-    ask(q.opens, 'opens');
+    ask(q.opens, 'opens'); ask(q.stands, 'stands');
+    if (q.stands && (q.kind !== 'main' || q.steps.length !== 1)) bad('a goal that stands over the story is "main", and has one step');
+    for (const m of q.marks ?? []) {
+      if (!ID.test(m.id ?? '') || !m.by) bad(`a mark needs an id, and "by": what decides it`);
+      if (at.has(m.id)) bad(`"${m.id}" is a step and a mark`);
+      if (!Array.isArray(m.options) || m.options.length < 2 || new Set(m.options).size !== m.options.length) bad(`the mark "${m.id}" needs two options or more, all different`);
+    }
     if (q.until !== 'never') ask(q.until, 'until');
     else if (q.kind !== 'side') bad('only a side story says "never"');
     q.steps.forEach((s, n) => {
       const where = `step "${s.id}"`, kind = book.goals.get(s.goal?.do);
       if (!s.text) bad(`${where} tells the player nothing`);
       ask(s.only, where, n); ask(s.waits, where, n);
+      for (const c of s.counts ?? []) { ask(c.when, where); if (!c.line || (c.to === undefined && c.by === undefined && c.pencil === undefined)) bad(`${where}: a count needs a "line", and "to", "by" or "pencil"`); }
       if (!kind) { bad(`${where}: there is no goal "${s.goal?.do}". There are ${[...book.goals.keys()].sort().join(', ')}`); return; }
       for (const [key, what] of Object.entries(kind.needs)) {
         const x = s.goal[key];
-        if (what === 'options') {
+        if (what === 'ask') { for (const why of askFaults(x)) bad(`${where}: ${why}`); } else if (what === 'options') {
           const list = Array.isArray(x) ? x as { id?: string; text?: string }[] : [];
           if (list.length < 2 || new Set(list.map((o) => o.id)).size !== list.length || !list.every((o) => ID.test(o.id ?? '') && o.text)) bad(`${where}: a choice needs two options or more, each with its own id and words`);
         } else if (what === 'number' ? !(typeof x === 'number' && x > 0) : !(typeof x === 'string' && x)) bad(`${where}: "${s.goal.do}" needs "${key}"`);

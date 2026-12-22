@@ -5,10 +5,13 @@ import { PARTS } from './all-parts';
 import { story, type Book } from './book';
 import { Clock, whereabouts, type Round } from './clock';
 import { Earner } from './earn';
-import type { Facts } from './goals';
+import { Counter, Looked } from './counter';
+import type { Facts, World } from './goals';
 import campsPart from './parts/camps';
+import counterPart from './parts/counter';
 import gearPart from './parts/gear';
 import hourPart from './parts/hour';
+import lookedPart from './parts/looked';
 import personPart from './parts/person';
 import spotPart, { type Spot } from './parts/spot';
 import storyPart from './parts/story';
@@ -60,6 +63,10 @@ export class Visit {
   readonly earner: Earner;
   readonly gear: Gear;
   readonly spot: Spot;
+  /** Kang's, once he has it */
+  readonly counter: Counter;
+  /** what he has looked at for a full second, by name */
+  readonly looked: Looked;
   constructor(readonly city: City, shelf: Shelf | null, slot = '1', parts: readonly AnyPart[] = PARTS, book: Book = story()) {
     this.file = new HeroFile(shelf, slot, parts);
     this.quests = new Quests(book, this.file.mine.get(storyPart));
@@ -67,9 +74,12 @@ export class Visit {
     this.won = this.file.mine.get(wonPart);
     this.gear = this.file.hero.get(gearPart);
     this.spot = this.file.hero.get(spotPart);
+    this.counter = new Counter(this.file.mine.get(counterPart));
+    this.looked = new Looked(this.file.mine.get(lookedPart));
     this.earner = new Earner(this.file.hero.get(personPart), `${slot}/${city.clock.now}`);
     this.quests.onEvent((e) => { if (e.type === 'step_done' && typeof e.step.goal.foes === 'string') delete this.won.fallen[e.step.goal.foes]; });
-    this.quests.onEvent((e) => { if (e.type === 'over' && e.how === 'done') this.earner.over(e.quest); });
+    this.quests.onEvent((e) => { if (e.type === 'over' && e.how === 'done' && !e.quest.stands) this.earner.over(e.quest); });
+    this.quests.onEvent((e) => { if (e.type === 'step_done') for (const c of e.step.counts ?? []) if (this.quests.holds(c.when)) this.counter.move(c); });
   }
   /** the hour he sees: his mission's, or the city's */
   get hour(): number { return this.file.mine.get(hourPart).held ?? this.city.clock.hour(); }
@@ -80,6 +90,10 @@ export class Visit {
   stands(on: string | null, at: Vec, shape: string, ride: Spot['ride'] = null): void { Object.assign(this.spot, { on, at: { ...at }, shape, ride }); }
   /** one of the foes a quest sent is down, and stays down */
   fell(foes: string, place: number): void { const f = (this.won.fallen[foes] ??= []); if (!f.includes(place)) f.push(place); }
-  tick(f: Facts): void { this.earner.person.played += f.dt; this.quests.tick(f); this.streets.tick(f); }
+  /** `w`: what the place he is in says. What he counted and looked at, his own save says */
+  tick(w: World): void {
+    const f: Facts = { dt: w.dt, level: w.level, calm: w.calm, near: (p, r, dy) => w.near(p, r, dy), beaten: (x) => w.beaten(x), aboard: (x) => w.aboard(x), count: (line) => this.counter.of(line), looked: (at) => this.looked.has(at) };
+    this.earner.person.played += f.dt; this.quests.tick(f); this.streets.tick(f);
+  }
   keep(): Kept { const mine = this.file.keep(), all = this.city.file.keep(); return mine === 'kept' ? all : mine; }
 }
