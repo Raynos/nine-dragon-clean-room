@@ -21,7 +21,8 @@ import type { HoldFace } from '../../move/catches';
 import { lanterns } from '../../look/doors/fronts';
 import { window as pane } from '../../look/parts/parts';
 import { Set4 } from '../m4/build';
-import { PLAN, STAIR, stairOf } from './stair';
+import { HEAP, heapAt } from './fallen';
+import { FALLEN, PLAN, STAIR, stairOf } from './stair';
 
 const W = 4.4, BACK = 11.4, { foot, middle } = STAIR, PI = Math.PI;
 const p = (scan: string, tint: V3, wet = 0.8, grime = 0.7): Paint => ({ scan, tint, wet, grime });
@@ -119,13 +120,16 @@ function planks(s: Set4): void {
 /** a strip of slab on the third house's back, over nothing */
 function ledge(s: Set4): void { const { x, y, z } = LEDGE; s.box(x - 0.6, -BACK, y - 0.2, y, z - 1.6, z + 1.6, COPING, { tone: 'floor', bevel: 0.02 }); for (const a of [-1.2, 0, 1.2]) s.shape.tube([[-BACK, y - 1, z + a], [x - 0.4, y - 0.2, z + a]], 0.035, STEEL, 6); s.lamp([-BACK - 0.14, y + 1.5, z + 1.3], WARM, 11, 6); }
 
-export const roofs: BuildPlace = async (): Promise<PlaceParts> => {
-  const { roofs: tops, hung, ...street } = await stairOf(PLAN), look = street.look!, green = look.green as Green, cloth = look.cloth as Green, s = new Set4(), holds: HoldFace[] = [], anchors: Anchor[] = [], solids: Solid[] = [...houses(tops)];
+export const roofs: BuildPlace = () => over(false);
+/** the same after mission 6: no theatre, and so no tower. What was to be found on it lies on the hill, and the mast's chest on the third house */
+export const roofsFallen: BuildPlace = () => over(true);
+async function over(down: boolean): Promise<PlaceParts> {
+  const { roofs: tops, hung, ...street } = await stairOf(down ? FALLEN : PLAN), look = street.look!, green = look.green as Green, cloth = look.cloth as Green, s = new Set4(), holds: HoldFace[] = [], anchors: Anchor[] = [], solids: Solid[] = [...houses(tops)];
   // the mission's two walls and the end of its street go, and the theatre's front is no higher than one sees it
-  const kept = street.ground.solids.filter((b) => !(b.hy > 5 && Math.abs(b.x) > W && Math.abs(b.z - 23.5) < 0.1) && !(Math.abs(b.z - 47.4) < 0.1 && b.hy > 5)).map((b) => (b.y + b.hy > 11.9 ? block(b.x - b.hx, b.x + b.hx, b.y - b.hy, TOPS.theatre, b.z - b.hz, b.z + b.hz) : b));
+  const kept = street.ground.solids.filter((b) => !(b.hy > 5 && Math.abs(b.x) > W && Math.abs(b.z - 23.5) < 0.1) && !(Math.abs(b.z - 47.4) < 0.1 && b.hy > 5)).map((b) => (!down && b.y + b.hy > 11.9 ? block(b.x - b.hx, b.x + b.hx, b.y - b.hy, TOPS.theatre, b.z - b.hz, b.z + b.hz) : b));
   for (const a of [-1, 1]) solids.push(block(a < 0 ? -6.4 : W, a < 0 ? -W : 6.4, foot.y - 1, foot.y + 3.4, 45.98, 47)); // (the gap beside the last house)
   // the canopy over the door, and what hangs on the houses and carries a man
-  solids.push(block(-3.1, 3.1, 3.72, 3.9, 0, 2.5, 'floor'), block(-3.16, 3.16, 3.6, 4.12, 2.42, 2.56));
+  if (!down) solids.push(block(-3.1, 3.1, 3.72, 3.9, 0, 2.5, 'floor'), block(-3.16, 3.16, 3.6, 4.12, 2.42, 2.56));
   for (const q of hung) {
     const r: Roof = { front: '', at: q.at, turn: q.turn, wide: 0, deep: 0, y: q.at[1], edge: 0, shed: null }, w = (q.ask.wide ?? 2.6) / 2, y = q.at[1];
     if (q.part === 'balcony') solids.push(along(r, -w, w, y - 0.18, y, 0, 1.05, 'floor'), along(r, -w, w, y, y + 1, 1, 1.05), along(r, -w, -w + 0.05, y, y + 1, 0, 1.05), along(r, w - 0.05, w, y, y + 1, 0, 1.05));
@@ -135,11 +139,11 @@ export const roofs: BuildPlace = async (): Promise<PlaceParts> => {
   // ---- the ways up. Every iron has its landing 1 m behind the edge
   const hook = (id: string, x: number, top: number, z: number, side: 1 | -1): void => { const edge = tops.find((r) => Math.abs(r.y - top) < 0.02)?.edge ?? 0.6, y = top + edge + 0.55; iron(s, x, y, z, side); anchors.push({ id: `roof-${id}`, x, y, z, land: { x: x + side * 1.05, y: top, z } }); };
   hook('e5', W, TOPS.e5, 34.6, 1); hook('w6', -W, TOPS.w6, 38.4, -1); hook('w3', -W, TOPS.w3, 16.4, -1); hook('e1', W, TOPS.e1, 5, 1);
-  anchors.push({ id: 'roof-tower', x: TOWER.x + TOWER.half - 0.15, y: TOWER.b + 0.55, z: TOWER.z, land: { x: TOWER.x + TOWER.half - 0.6, y: TOWER.b, z: TOWER.z } });
+  if (!down) anchors.push({ id: 'roof-tower', x: TOWER.x + TOWER.half - 0.15, y: TOWER.b + 0.55, z: TOWER.z, land: { x: TOWER.x + TOWER.half - 0.6, y: TOWER.b, z: TOWER.z } });
   // the end house: its own pipes, from the street to the roof
   const END = { x: -0.55, z: 47, half: 0.34 }, last = tops.find((r) => Math.abs(r.y - 2.13) < 0.02)!, top = last.y + last.edge; s.shape.at([END.x, 0, END.z], 180, () => gripPipes(s.shape, { id: 'end', x: 0, z: 0.02, half: END.half, y0: foot.y + 0.1, y1: top }));
   holds.push({ id: 'end', x: END.x, z: END.z, nx: 0, nz: -1, half: END.half, y0: foot.y, y1: top });
-  tower(s, holds); mast(s); raft(s); planks(s); ledge(s);
+  if (!down) tower(s, holds); mast(s); raft(s); planks(s); ledge(s);
 
   // ---- what people keep up there
   for (const r of tops) { const t = r.turn * PI / 180, at = (x: number, z: number): V3 => [r.at[0] + Math.cos(t) * x + Math.sin(t) * z, r.y, r.at[2] - Math.sin(t) * x + Math.cos(t) * z];
@@ -149,12 +153,12 @@ export const roofs: BuildPlace = async (): Promise<PlaceParts> => {
     const near = at(wide ? 0.5 : r.wide - 0.3, -0.12); s.shape.tube([[near[0], y, near[2]], [near[0], y + 2.75, near[2]]], 0.024, IRON, 6); lanterns(s.shape, [near[0], y + 2.7, near[2]], [x, y + 2.45, z], { seed: Math.round(r.at[2] * 3), count: wide ? 6 : 4, lit: true });
     const mid = at(r.wide / 2, -r.deep / 2); s.shape.lamp({ at: [(near[0] + x) / 2, y + 2.1, (near[2] + z) / 2], colour: [1, 0.42, 0.18], power: 16, reach: 8, kind: 'lamp' }); s.shape.lamp({ at: [mid[0], y + 6.5, mid[2]], colour: [0.42, 0.56, 1], power: 60, reach: 13, kind: 'lamp' });
     if (r.shed) { const [a, b, high] = r.shed; s.shape.at([r.at[0], r.y, r.at[2]], r.turn, () => s.shape.at([(a + b) / 2, 0, -1.19], 0, () => pane(s.shape, { at: [0, Math.min(0.95, high - 1.05)], wide: Math.min(0.9, b - a - 0.5), tall: 0.8, lit: 0.8, room: 5, sill: true, cage: true }))); const l = at((a + b) / 2, -0.75); s.shape.lamp({ at: [l[0], y + 1.4, l[2]], colour: WARM, power: 14, reach: 6, kind: 'room' }); } }
-  for (const [x, y, z, k] of [[-5, TOPS.w5, 29.8, 0.6], [-5, TOPS.w5, 31, 0.45], [-5, TOPS.w4, 24, 0.5], [5, TOPS.e4, 23.4, 0.6], [5.1, TOPS.e4, 24.6, 0.4], [-10.8, TOPS.w3, 15.6, 0.7], [5, TOPS.e2, 9.4, 0.5], [-5, TOPS.w1, 4, 0.55], [10.8, TOPS.e6, 39.2, 0.7], [5, TOPS.e6, 40.4, 0.5], [-10.8, TOPS.w2, 8.8, 0.6], [4, TOPS.theatre, -0.7, 0.5], [0.4, TOPS.theatre, -0.7, 0.4]] as const) s.shape.at([x, y, z], x * 40, () => green.at([x, y, z], x * 40, () => leafPot(green, s.shape, { seed: Math.round(Math.abs(z * 10)), size: k, near: 1 })));
+  for (const [x, y, z, k] of [[-5, TOPS.w5, 29.8, 0.6], [-5, TOPS.w5, 31, 0.45], [-5, TOPS.w4, 24, 0.5], [5, TOPS.e4, 23.4, 0.6], [5.1, TOPS.e4, 24.6, 0.4], [-10.8, TOPS.w3, 15.6, 0.7], [5, TOPS.e2, 9.4, 0.5], [-5, TOPS.w1, 4, 0.55], [10.8, TOPS.e6, 39.2, 0.7], [5, TOPS.e6, 40.4, 0.5], [-10.8, TOPS.w2, 8.8, 0.6], [4, TOPS.theatre, -0.7, 0.5], [0.4, TOPS.theatre, -0.7, 0.4]] as const) if (!down || y !== TOPS.theatre) s.shape.at([x, y, z], x * 40, () => green.at([x, y, z], x * 40, () => leafPot(green, s.shape, { seed: Math.round(Math.abs(z * 10)), size: k, near: 1 })));
   for (const [x, y, z0, z1, seed] of [[9.4, TOPS.e5, 29.6, 34.9, 4], [10.3, TOPS.e5, 29.6, 34.9, 9], [-7.4, TOPS.w4, 21.4, 26.6, 6], [8, TOPS.e4, 22.6, 27.4, 11]] as const) { for (const z of [z0, z1]) { s.shape.tube([[x, y, z], [x, y + 2.25, z]], 0.03, IRON, 7, true); solids.push(block(x - 0.05, x + 0.05, y, y + 2.2, z - 0.05, z + 0.05)); } line(cloth, s.shape, [x, y + 2.2, z0], [x, y + 2.2, z1], { seed, near: 1 }); }
-  for (const [, x, y, z, , hx, hz, high] of [...HOUSEHOLD, ...PLANT]) solids.push(block(x - hx, x + hx, y, y + high, z - hz, z + hz));
-  const props = (await Promise.all([from<HomesName>(openHomes, (put) => { for (const [name, x, y, z, turn] of HOUSEHOLD) put(name, [x, y, z], turn); for (const [x, y, z, t] of [[-8.6, TOPS.w1, 6.6, 40], [-8.2, TOPS.w1, 4.7, 150], [-9, TOPS.w1, 7.2, 260], [TOWER.x + 1.6, TOWER.b, TOWER.z - 1.5, 30], [TOWER.x - 1.7, TOWER.b, TOWER.z + 1.2, 200]] as const) put('pigeon', [x, y + 0.012, z], t); }), from<RoofName>(openRoofs, (put) => { for (const [name, x, y, z, turn] of PLANT) put(name, [x, y, z], turn); })])).flat();
+  for (const [, x, y, z, , hx, hz, high] of [...HOUSEHOLD, ...PLANT]) if (!down || y !== TOPS.theatre) solids.push(block(x - hx, x + hx, y, y + high, z - hz, z + hz));
+  const props = (await Promise.all([from<HomesName>(openHomes, (put) => { for (const [name, x, y, z, turn] of HOUSEHOLD) if (!down || y !== TOPS.theatre) put(name, [x, y, z], turn); for (const [x, y, z, t] of [[-8.6, TOPS.w1, 6.6, 40], [-8.2, TOPS.w1, 4.7, 150], [-9, TOPS.w1, 7.2, 260], [TOWER.x + 1.6, TOWER.b, TOWER.z - 1.5, 30], [TOWER.x - 1.7, TOWER.b, TOWER.z + 1.2, 200]] as const) if (!down || y !== TOWER.b) put('pigeon', [x, y + 0.012, z], t); }), from<RoofName>(openRoofs, (put) => { for (const [name, x, y, z, turn] of PLANT) put(name, [x, y, z], turn); })])).flat();
 
-  const at = (x: number, y: number, z: number, facing = 0): Mark => ({ at: { x, y: y + 0.02, z }, facing });
+  const at = (x: number, y: number, z: number, facing = 0): Mark => ({ at: { x, y: y + 0.02, z }, facing }), hill = (x: number, z: number): Mark => at(x, z < HEAP.back ? HEAP.top : heapAt(z), z);
   return {
     ...street, things: [...street.things ?? [], ...props], look: { ...look, shapes: { ...look.shapes, roofs: s.shape } }, solids: [...street.solids, ...s.light], lamps: [...street.lamps, ...s.shape.lamps],
     ground: { ...street.ground, solids: [...kept, ...solids, ...s.solids], anchors, catches: { ...street.ground.catches, holds } },
@@ -163,7 +167,8 @@ export const roofs: BuildPlace = async (): Promise<PlaceParts> => {
       'view laundry': at(5.6, TOPS.e6, 37, 0), 'view theatre': at(3.6, TOPS.theatre, -1.1, 0), 'view tower': at(TOWER.x + 0.6, TOWER.top, TOWER.z + 0.5, 0),
       'find laundry': at(9.9, TOPS.e5, 32.2, -PI / 2), 'find canopy': at(-2.3, 3.9, 0.7, 0), 'find balcony': at(-3.95, 1.56, 13.95, PI / 2), 'find raft': at(0.45, RAFT.y, RAFT.z + 0.4, 0), 'find end': at(4.7, TOPS.end, 51.9, PI), 'find ledge': at(-11.85, LEDGE.y, LEDGE.z - 1.1, 0),
       'find mast': at(MAST.x, MAST.y, MAST.z, -PI / 2), 'find shed': at(7, TOPS.e3 + 2.2, 17.8, -PI / 2), 'find pigeons': at(-10.4, TOPS.w1, 6.9, PI / 2), 'find wing': at(6.4, TOPS.theatre - 0.52, -8.6, 0), 'find arm': at(TOWER.arm + 0.1, TOWER.a, TOWER.z, -PI / 2), 'find crown': at(TOWER.x - 0.45, TOWER.top, TOWER.z - 0.1, 0),
-      'find cartons': at(-3.85, middle.y, 18.1, PI / 2),
+      'find cartons': down ? at(3.85, middle.y, 15.4, -PI / 2) : at(-3.85, middle.y, 18.1, PI / 2),
+      ...(down ? { 'view theatre': hill(0, -9.5), 'view tower': at(-9.4, TOPS.w0, 1.7, 0), 'find canopy': hill(2.4, 4.2), 'find wing': hill(7.6, -6.5), 'find arm': hill(-8, -3.4), 'find crown': hill(-1.2, -12), 'find mast': at(6.2, TOPS.e2, 10.4, -PI / 2) } : {}),
     },
   };
-};
+}

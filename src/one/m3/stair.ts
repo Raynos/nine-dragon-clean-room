@@ -21,6 +21,7 @@ import { dice } from '../../look/stand/street';
 import { behind } from '../../look/towers/behind';
 import bin from './city/towers.bin?url';
 import list from './city/towers.json';
+import { drawHeap, HEAP, heapSolids } from './fallen';
 import { sign } from './signs';
 
 export const STAIR = {
@@ -58,11 +59,14 @@ export const PLAN: StreetPlan = {
     house('w2', -1, 8.2, middle.z, -2.5, middle.y, 6.4, 'homes'), house('e2', 1, 8.8, middle.z, -2.8, middle.y, 8.8, 'homes'),
     house('w3', -1, middle.z, middle.to, middle.y, middle.y, 5.2, 'homes', [shut('the emptied house', 3.4, middle.y)]), house('e3', 1, middle.z, middle.to, middle.y, middle.y, 3.8, 'shops', [shut('e3 door', 5.8, middle.y)]),
     house('w4', -1, middle.to, foot.z, middle.y, foot.y, 4.6, 'homes'), house('e4', 1, middle.to, foot.z, middle.y, foot.y, 5.6, 'homes'),
-    house('w5', -1, foot.z, 37, foot.y, foot.y, 3.186, 'shops', [shut('w5 door', 1.05, foot.y), whole('noodle front', 4.1, 3.36, 3.34)]), { ...house('e5', 1, foot.z, 36, foot.y, foot.y, 2.2, 'shops', [shut('e5 door', 6.2, foot.y)]), sells: ['hardware'], tidy: true },
+    house('w5', -1, foot.z, 37, foot.y, foot.y, 3.186, 'shops', [shut('w5 door', 1.05, foot.y), whole('noodle front', 4.1, 3.36, 3.34)]), { ...house('e5', 1, foot.z, 36, foot.y, foot.y, 2.2, 'shops', [shut('e5 door', 6.2, foot.y)]), sells: ['smith'], tidy: true },
     house('w6', -1, 37, 46, foot.y, foot.y, 5.253, 'homes', [shut('w6 door', 2.4, foot.y), whole('provisions front', 6.1, 4.78, 4.32)]), { ...house('e6', 1, 36, 46, foot.y, foot.y, 4.4, 'shops', [shut('e6 door', 3.4, foot.y)]), sells: ['roast'] },
     { id: 'behind him', left: [6, 47], right: [-6, 47], foot: [foot.y, foot.y], top: 3, deep: 6, ground: 'homes', doors: [whole('post front', 3.7, 3.86, 4.5)] },
   ],
 };
+
+/** the same street after mission 6: the theatre is gone, and the houses beside it stand */
+export const FALLEN: StreetPlan = { ...PLAN, id: 'stair-fallen', fronts: PLAN.fronts.filter((f) => !f.id.startsWith('theatre')) };
 
 const RED: Paint = { scan: 'wood-planks', tint: [0.62, 0.05, 0.035], wet: 0.25, grime: 0.35 }, DARK: Paint = { scan: 'wood-dark', tint: [0.6, 0.4, 0.3], grime: 0.4 }, BRASS: Paint = { scan: 'plain', tint: [0.72, 0.47, 0.16], metal: 1, wet: 0.7 }, CARPET: Paint = { scan: 'plain', tint: [0.24, 0.012, 0.014], wet: 0 }, PLASTER: Paint = { scan: 'plaster-pink', tint: [0.62, 0.3, 0.24], grime: 0.5 };
 /** lacquer: the one red in the street that is meant to be seen from its foot */
@@ -103,9 +107,9 @@ export function front(s: Shape, o: { leaves?: 'old' | 'new'; open?: boolean; wal
   if (o.leaves) for (const a of [-1, 1]) { const w = half - 0.03; if (o.open) s.at([a * w, 0, -0.06], -a * 84, () => s.at([-a * w, 0, 0], 0, () => door(o.leaves === 'old', s, [a]))); else door(o.leaves === 'old', s, [a]); }
   return { wide: half * 2, high };
 }
-/** the front in this street, and the hall behind the door */
-function theatre(b: Block): void {
-  const s = b.walls, { z, x } = STAIR.lobby; front(s);
+/** what the street has of its own on both evenings: lanterns, gates, bulbs */
+function own(b: Block): void {
+  const s = b.walls;
   // (the street's own paving narrows to the doorway: this lies under the rest of the shelf)
   s.box([-W, -0.4, -0.12], [W, -0.012, shelf + 0.02], { scan: 'paving-slabs', tint: [0.8, 0.8, 0.82], wet: 0.8, grime: 0.6 }, { skip: 'y' });
   lanterns(s, [-W + 0.15, 4.4, 9.2], [W - 0.15, 4.5, 9.2], { seed: 3, count: 7, lit: true }); lanterns(s, [-W + 0.15, -0.3, 16.4], [W - 0.15, -0.1, 17.6], { seed: 8, count: 5, lit: true });
@@ -127,6 +131,10 @@ function theatre(b: Block): void {
   bulb(-W + 0.75, foot.y + 2.75, 32.9, 0.9, WARM, 15, 6); 
   for (const a of [-1.2, -0.1, 1.1]) bulb(-W + 0.05, foot.y + 2.35, 39.9 + a, 0.4, WARM, 12, 5); bulb(-W + 0.9, foot.y + 3.75, 39.9, 0.8, PALE, 14, 6);
   for (const [x, power] of [[1.45, 20], [3.2, 26]] as const) bulb(x, foot.y + 2.75, 46.62, 0.5, PALE, power, 7); // (inside the body that stops his feet, which stops light too)
+}
+/** the front in this street, and the hall behind the door */
+function theatre(b: Block): void {
+  own(b); const s = b.walls, { z, x } = STAIR.lobby; front(s);
   // the lobby
   s.box([-x, -0.12, z], [x, 0, -0.1], DARK, { skip: 'yxXzZ' }); s.box([-1.5, 0, z], [1.5, 0.014, -0.12], CARPET, { skip: 'yz' });
   for (const a of [-1, 1]) { s.at([a * x, 0, z / 2], a < 0 ? 90 : -90, () => { wallWith(s, [-5, 0, 5, 4.4], [], PLASTER, 0.2); s.box([-5, 0, 0], [5, 0.95, 0.05], DARK, { bevel: 0.01 }); }); for (const lz of [-3, -7]) { s.box([a * (x - 0.12) - 0.05, 2.1, lz - 0.09], [a * (x - 0.12) + 0.05, 2.45, lz + 0.09], { scan: 'plain', tint: [1, 0.62, 0.3], glow: 0.6 }, { bevel: 0.02 }); s.lamp({ at: [a * (x - 0.5), 2.3, lz], colour: [1, 0.6, 0.31], power: 11, reach: 9, kind: 'lamp' }); } }
@@ -160,9 +168,10 @@ function loaded(): Shape {
 export const CHEST = sizeOf(looksOf('wardrobe')[0]);
 /** the street as a plan says, and what its houses are like from above. The mission's own is `stair`; whoever lets him up on the roofs begins from here (roofs.ts) */
 export async function stairOf(plan: StreetPlan): Promise<PlaceParts & Pick<StreetLook, 'roofs' | 'hung'>> {
+  const down = plan.id === FALLEN.id, ruin = (b: Block): void => { own(b); drawHeap(b.walls, (s) => { door(false, s, [1]); }); };
   // (the city over the roofs: city-bake.ts)
   const beyond = await behind(bin, list, { awake: [1.1, 1], asleep: [0.08, 0.5] }, 18.95, 1.6);
-  const { look, solids, lamps, things: signs, lens, roofs: tops, hung } = streetLook(plan, theatre), { half, high } = STAIR.door, { z: back, x: side } = STAIR.lobby;
+  const { look, solids, lamps, things: signs, lens, roofs: tops, hung } = streetLook(plan, down ? ruin : theatre), { half, high } = STAIR.door, { z: back, x: side } = STAIR.lobby;
   const state = { door: 'up', fell: -1, fresh: true, hung: -1, wardrobe: [STAIR.wardrobe.x, middle.y, STAIR.wardrobe.z, STAIR.wardrobe.yaw] as number[], cart: [1.7, middle.y, 19.3, 0, 0] as number[] | null }, away = (m: THREE.Matrix4): void => { m.makeTranslation(0, -4000, 0); };
   const old = { shape: door(true), at(now: number, m: THREE.Matrix4): void {
     if (state.door === 'gone') { away(m); return; } if (state.door === 'up') { state.fell = -1; m.identity(); return; }
@@ -177,18 +186,18 @@ export async function stairOf(plan: StreetPlan): Promise<PlaceParts & Pick<Stree
   const chest = { shape: piece(looksOf('wardrobe')[0], 7), at(_now: number, m: THREE.Matrix4): void { const [x, y, z, yaw] = state.wardrobe; m.makeRotationY(yaw).setPosition(x, y, z); } };
   const cart = { shape: loaded(), at(_now: number, m: THREE.Matrix4): void { const c = state.cart; if (!c) { away(m); return; } m.makeRotationFromEuler(new Euler(c[4], c[3], 0, 'YXZ')).setPosition(c[0]!, c[1]!, c[2]!); } };
   const north = (x0: number, x1: number, y0: number) => block(x0, x1, y0, 12, -0.3, 0);
-  const things = [...beyond, ...signs, sign('theatre', NAME), sign('tonight', [2.35, 1.5, 0.05]), sign('cloakroom', [-STAIR.lobby.x + 0.14, 2.3, -4.2], Math.PI / 2), sign('odds', [W - 0.22, groundAt(6.2) + 0.36, 6.2], -Math.PI / 2, 0.22)];
+  const things = down ? [...beyond, ...signs, sign('odds', [W - 0.22, groundAt(16.2) + 0.36, 16.2], -Math.PI / 2, 0.22)] : [...beyond, ...signs, sign('theatre', NAME), sign('tonight', [2.35, 1.5, 0.05]), sign('cloakroom', [-STAIR.lobby.x + 0.14, 2.3, -4.2], Math.PI / 2), sign('odds', [W - 0.22, groundAt(6.2) + 0.36, 6.2], -Math.PI / 2, 0.22)];
   return {
-    roofs: tops, hung, things, look: { ...look, movers: [old, fresh, chest, cart] }, solids: [...solids, { x: 0, y: 3.8, z: 1.25, hx: 3.1, hy: 0.1, hz: 1.25 }, { x: 0, y: 4.45, z: back / 2, hx: side, hy: 0.1, hz: -back / 2 }, { x: 0, y: -0.2, z: back / 2, hx: side, hy: 0.1, hz: -back / 2 }, ...[-1, 1].map((a) => ({ x: a * (side + 0.1), y: 2.2, z: back / 2, hx: 0.1, hy: 2.3, hz: -back / 2 })), { x: 0, y: 2.2, z: back - 2.6, hx: side, hy: 2.6, hz: 0.1 }], lamps,
+    roofs: tops, hung, things, look: { ...look, movers: down ? [chest, cart] : [old, fresh, chest, cart] }, solids: down ? [...solids, ...heapSolids().filter((b) => b.tone === 'floor')] : [...solids, { x: 0, y: 3.8, z: 1.25, hx: 3.1, hy: 0.1, hz: 1.25 }, { x: 0, y: 4.45, z: back / 2, hx: side, hy: 0.1, hz: -back / 2 }, { x: 0, y: -0.2, z: back / 2, hx: side, hy: 0.1, hz: -back / 2 }, ...[-1, 1].map((a) => ({ x: a * (side + 0.1), y: 2.2, z: back / 2, hx: 0.1, hy: 2.3, hz: -back / 2 })), { x: 0, y: 2.2, z: back - 2.6, hx: side, hy: 2.6, hz: 0.1 }], lamps,
     lights: { clock: 18.95, rain: 1.5, faces: 3 },
     lens: lens.map((b) => ({ ...b, tone: 'wall' })), ground: { solids: [
-      block(-W, W, -1, 0, 0, shelf, 'floor'), block(-side, side, -1, 0, back, 0, 'floor'), ...steps(0, middle.y, middle.z, '-z', upper.n, upper.rise, upper.run, W), block(-W, W, middle.y - 1, middle.y, middle.z, middle.to, 'floor'), ...steps(0, foot.y, foot.z, '-z', lower.n, lower.rise, lower.run, W), block(-W, W, foot.y - 1, foot.y, foot.z, 47, 'floor'),
+      block(-W, W, -1, 0, 0, shelf, 'floor'), ...(down ? [] : [block(-side, side, -1, 0, back, 0, 'floor')]), ...steps(0, middle.y, middle.z, '-z', upper.n, upper.rise, upper.run, W), block(-W, W, middle.y - 1, middle.y, middle.z, middle.to, 'floor'), ...steps(0, foot.y, foot.z, '-z', lower.n, lower.rise, lower.run, W), block(-W, W, foot.y - 1, foot.y, foot.z, 47, 'floor'),
       // the table at the lower end and the stand with tonight's plays: whoever walks here must not walk through them
-      ...handSolids(PLAN.id).map((b) => ({ ...b, tone: 'wall' as const })),
+      ...handSolids(plan.id).map((b) => ({ ...b, tone: 'wall' as const })),
       // the houses, and the street's lower end
       block(-W - 1, -W, foot.y - 1, 12, 0, 47), block(W, W + 1, foot.y - 1, 12, 0, 47), block(-W, W, foot.y - 1, 6, 46.9, 47.9),
-      // the theatre's front, and its hall
-      north(-W - 1, -half, 0), north(half, W + 1, 0), north(-half, half, high), block(-side - 0.5, -side, 0, 5, back, 0), block(side, side + 0.5, 0, 5, back, 0), block(-side, side, 0, 5, back - 0.5, back), block(-side, side, 4.4, 5, back, 0),
+      // the theatre's front, and its hall; or the hill
+      ...(down ? heapSolids() : [north(-W - 1, -half, 0), north(half, W + 1, 0), north(-half, half, high), block(-side - 0.5, -side, 0, 5, back, 0), block(side, side + 0.5, 0, 5, back, 0), block(-side, side, 0, 5, back - 0.5, back), block(-side, side, 4.4, 5, back, 0)]),
     ] },
     marks: {
       start: { at: { x: 0.6, y: foot.y + 0.05, z: 41 }, facing: Math.PI }, wardrobe: { at: { x: 0.4, y: foot.y + 0.05, z: 31.5 }, facing: Math.PI }, landing: { at: { x: 0.6, y: middle.y + 0.05, z: 17.5 }, facing: Math.PI },
@@ -197,7 +206,7 @@ export async function stairOf(plan: StreetPlan): Promise<PlaceParts & Pick<Stree
       // who stands behind a counter, for the free street (src/zone/open/shops.ts)
       smith: { at: { x: W + 0.86, y: foot.y + 0.07, z: 31.2 }, facing: -Math.PI / 2 },
     },
-    box: { min: { x: -W, y: foot.y - 1, z: back }, max: { x: W, y: 3, z: 46.9 } },
+    box: { min: { x: -W, y: foot.y - 1, z: down ? HEAP.end : back }, max: { x: W, y: 3, z: 46.9 } },
     states: { show(name, how) {
       if (name === 'door') { state.fresh = how !== 'lies'; state.door = how === 'lies' ? 'down' : how; } else if (name === 'new door') state.hung = how === 'none' ? -1 : Number(how); else if (name === 'wardrobe') state.wardrobe = how.split(',').map(Number); else if (name === 'cart') state.cart = how === 'none' ? null : how.split(',').map(Number); else return false;
       return true;

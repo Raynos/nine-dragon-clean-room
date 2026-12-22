@@ -80,3 +80,10 @@ export const free: Free = {
     await game.readies?.({ cleaver: 4, docker: 2, tollgun: 1, runner: 1, baton: 2, sergeant: 1 });
   },
 };
+/** The same street once mission 6 is done: the page takes this one instead of `free` then. He comes in on the landing, below the hill, and the red door's spot and the next mission's
+ *  mark are at its foot, since the door is gone. The toll gang stood there: it is gone too, with its two contracts, for people dig there now */
+const FOOT = { at: at(0, 15.2), facing: PI }, SPOTS: Ground['spots'] = { ...GROUND.spots, 'red-door': FOOT };
+export const fallen: Free = {
+  place: 'roofs-fallen', mark: FOOT, ground: { ...GROUND, camps: GROUND.camps.filter((c) => c.id !== LANDING), jobs: GROUND.jobs!.filter((j) => !['stair-street.toll', 'stair-street.eight'].includes(j.id)), missions: at(0, 15.2), spots: SPOTS, finds: FINDS }, spot: (name) => SPOTS![name] ?? null,
+  async opens(game) { game.show('cart', 'none'); game.show('wardrobe', '0,-4000,0,0'); Folk.of(game).only(); await street(game); await game.readies?.({ cleaver: 4, docker: 2, tollgun: 1, runner: 1, baton: 2, sergeant: 1 }); },
+};
