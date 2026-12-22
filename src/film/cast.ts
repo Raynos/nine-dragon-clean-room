@@ -60,13 +60,16 @@ export class RealPerson {
   private readonly at: THREE.Vector3[]; private readonly turn: THREE.Quaternion[];
   private readonly feet = V();
   private fresh = true;
+  /** the film is drawing it, this moment */
+  private films = false;
 
   private constructor(readonly kind: Kind, readonly body: Hero, private readonly worn: Worn | null) {
     this.mesh = body.group; this.tall = body.rig.m.H;
     this.at = body.rig.names.map(() => V()); this.turn = body.rig.names.map(() => Q());
-    // (between the clip and the cloth: hero.ts takes the skeleton from here as it is)
+    // (between the clip and the cloth: hero.ts takes the skeleton from here as it is. And only while the film draws it: in the duel this body is
+    // somebody else's, and turned back to where the film had left her she stood with her back to him)
     const { anim } = body, own = anim.update.bind(anim);
-    anim.update = (dt, st, ground) => { own(dt, st, ground); this.pose(); };
+    anim.update = (dt, st, ground) => { own(dt, st, ground); if (this.films) this.pose(); };
     if (kind === 'ho') { this.lid = lidOn(body); ringOn(body); }
     if (kind === 'zhen') tassel(body);
   }
@@ -144,8 +147,9 @@ export class RealPerson {
     st.clip = null; st.action = null;
     if (blow?.clip === 'block') st.action = { name: 'parry', t: Math.min(0.28, blow.u * 0.2) }; else if (blow) st.clip = { name: CLIP[blow.clip] ?? blow.clip, u: blow.u };
     // (what a shot begins with has been so for a while: the springs, the scarf and the skirt are at rest in it)
+    this.films = true;
     if (cut) for (let i = 0; i < 40; i++) this.body.update(1 / 60, { ...st, vel: a.air ? a.vel : { x: 0, y: 0, z: 0 } });
-    this.body.update(dt, st); if (cut) this.worn?.cut();
+    this.body.update(dt, st); this.films = false; if (cut) this.worn?.cut();
     if (this.lid) this.lid.rotation.set(0.1 - this.askew * 0.12, 0, 0.05 + this.askew * 0.3);
     if (this.body.sword) { this.body.sword.updateWorldMatrix(true, false); this.blade.grip.setFromMatrixPosition(this.body.sword.matrixWorld); this.blade.tip.set(0, 0.83, 0).applyMatrix4(this.body.sword.matrixWorld); }
     this.fresh = false;
