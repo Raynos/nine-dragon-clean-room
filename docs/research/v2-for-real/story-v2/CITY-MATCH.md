@@ -259,8 +259,8 @@ In the order the player meets them.
 ## Train rides
 
 The line in the open is 404 m long. That is under half a minute at a train's
-speed, and M2 needs about six. Either the ride goes round more than once, or the
-flats go by more slowly than they should. That is for whoever builds it.
+speed, and the ride in M2 lasts minutes. Either it goes round more than once, or
+the flats go by more slowly than they should. That is for whoever builds it.
 
 ## Places in the side stories with no home yet
 
