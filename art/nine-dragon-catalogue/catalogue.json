@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T14:30:26.904187+00:00",
+  "updated": "2026-12-22T14:35:33.049538+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -8386,12 +8386,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-plum-roof-strip-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/moon-plum-eave-roof-strip-lod-v3",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
       "previousSources": [
-        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-stair-architecture"
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-stair-architecture",
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-plum-roof-strip-v2"
       ]
     },
     {
@@ -11464,10 +11465,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "rigged character",
-      "scope": "Distinct public CC0 character base adaptation, original outfit and accessories, 53-joint skin and idle/walk/run, independently native stride tested; one genuine rig GLB per character, not game integrated.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-shift-workers-rigs",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-cross-blue-coal-sum-kei-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-shift-workers-rigs"
+      ]
     },
     {
       "id": "people-wardrobe.adult-market-vendor-rig",
@@ -20836,11 +20840,12 @@
       "status": "prototype",
       "type": "static/modular",
       "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-peony-opera-crowns-v2",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-peony-opera-crowns-v3",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
       "previousSources": [
-        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/opera-shop"
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/opera-shop",
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-peony-opera-crowns-v2"
       ]
     },
     {
@@ -31681,9 +31686,197 @@
       "preview": "previews/morning-swallow-12-sparrow-town-dairy-return-v1-1.webp",
       "scope": "Original first standalone dairy bottle return prop, with a separate crate and shaped refillable art bottles. Not a remaster or donor-derived mesh. Standalone art, native proof and three runtime tiers; no gameplay integration.",
       "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "sparrow-town.ceramic-songbird-whistle",
+      "name": "Willow Trill 08 porcelain songbird",
+      "pack": "Sparrow Town Décor",
+      "category": "Market and household props",
+      "districts": [
+        "Sparrow Town"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sparrow-town-willow-trill08-porcelain-bird-v1",
+      "preview": "previews/sparrow-town-willow-trill08-porcelain-bird-v1-1.webp",
+      "scope": "Original first standalone sealed porcelain bird figurine styled as a whistle, independent from the posed animal prop. Silent and decorative. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "taiping-ward.counter-rotary-telephone",
+      "name": "Greenline 07 rotary desk telephone",
+      "pack": "Taiping Ward",
+      "category": "Market and household props",
+      "districts": [
+        "Taiping Ward"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/taiping-greenline-counter-rotary-07-original",
+      "preview": "previews/taiping-greenline-counter-rotary-07-original-1.webp",
+      "scope": "Original first standalone countertop rotary telephone, separate from the archived wall payphone and its fixtures. Non-interactive art. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "studio-nine.film-synchronizer",
+      "name": "Lanternloop 35 editing-bench film synchronizer",
+      "pack": "Studio Nine Editorial",
+      "category": "Workshop & service",
+      "districts": [
+        "Studio Nine"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/studio-nine-lanternloop-35-film-synchronizer-v1",
+      "preview": "previews/studio-nine-lanternloop-35-film-synchronizer-v1-1.webp",
+      "scope": "Original first standalone editing-bench film synchronizer, separate from the canister stack and camera dolly. Static decorative artwork only. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Moon Plum ceramic eave V3 • seam-safe true far geometry",
+      "desc": "Existing modular P0 roof strip. New true far saves 47.3% of V2 medium triangles and 31.3% of batches while keeping all physical courses, five embossed plum terminals and all 48 exact border points. V2 near and medium byte-for-byte unchanged. Actual mixed-tier modular assay and matched world-camera proof, no placement fixup or live integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/moon-plum-eave-roof-strip-lod-v3",
+      "status": "Art revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 1,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 2,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/moon-plum-eave-roof-strip-lod-v3-1.webp",
+      "morePreviews": [
+        "previews/moon-plum-eave-roof-strip-lod-v3-2.webp",
+        "previews/moon-plum-eave-roof-strip-lod-v3-3.webp",
+        "previews/moon-plum-eave-roof-strip-lod-v3-4.webp",
+        "previews/moon-plum-eave-roof-strip-lod-v3-5.webp",
+        "previews/moon-plum-eave-roof-strip-lod-v3-6.webp",
+        "previews/moon-plum-eave-roof-strip-lod-v3-7.webp",
+        "previews/moon-plum-eave-roof-strip-lod-v3-8.webp"
+      ]
+    },
+    {
+      "name": "Cable Cross • Blue Coal commuter Sum Kei",
+      "desc": "Exact independently archived P1 Cable Cross early-shift commuter, with a new lined waxed fare pouch, actual shaped brass clasp and visibly joining webbing. Original adult identity, jacket, 53-joint bind and all idle/walk/run data retained. 28→21 authored draws; 43,743 triangles for the more detailed accessory. Sampled skin contacts 90→0, jacket contact 153→154 and jeans 109→43. One stable presentation export, editable source and ten real WebGL proofs; no gameplay integration or universal fit claim.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-cross-blue-coal-sum-kei-v2",
+      "status": "Art revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 1,
+      "runtimeGLBCount": 1,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cable-cross-blue-coal-sum-kei-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cable-cross-blue-coal-sum-kei-v2-2.webp",
+        "previews/ultra-cable-cross-blue-coal-sum-kei-v2-3.webp",
+        "previews/ultra-cable-cross-blue-coal-sum-kei-v2-4.webp",
+        "previews/ultra-cable-cross-blue-coal-sum-kei-v2-5.webp",
+        "previews/ultra-cable-cross-blue-coal-sum-kei-v2-6.webp",
+        "previews/ultra-cable-cross-blue-coal-sum-kei-v2-7.webp",
+        "previews/ultra-cable-cross-blue-coal-sum-kei-v2-8.webp",
+        "previews/ultra-cable-cross-blue-coal-sum-kei-v2-9.webp",
+        "previews/ultra-cable-cross-blue-coal-sum-kei-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Black Lotus • Moon Peony Opera Crowns V3",
+      "desc": "Existing-target V3; no new target. Two enamelled display crowns with real metallic petal cups, new kingfisher inlay, shaped silk bundles and tapered individual ends. Native proof preserves exact two stands and four anchors; near 47,656→32,372, far 12,344→9,448. Eleven labeled WebGL photos; decorative display only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-peony-opera-crowns-v3",
+      "status": "Art revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-moon-peony-opera-crowns-v3-1.webp",
+      "morePreviews": [
+        "previews/ultra-moon-peony-opera-crowns-v3-2.webp",
+        "previews/ultra-moon-peony-opera-crowns-v3-3.webp",
+        "previews/ultra-moon-peony-opera-crowns-v3-4.webp",
+        "previews/ultra-moon-peony-opera-crowns-v3-5.webp",
+        "previews/ultra-moon-peony-opera-crowns-v3-6.webp",
+        "previews/ultra-moon-peony-opera-crowns-v3-7.webp",
+        "previews/ultra-moon-peony-opera-crowns-v3-8.webp",
+        "previews/ultra-moon-peony-opera-crowns-v3-9.webp",
+        "previews/ultra-moon-peony-opera-crowns-v3-10.webp",
+        "previews/ultra-moon-peony-opera-crowns-v3-11.webp"
+      ]
+    },
+    {
+      "name": "Lanternloop 35 · Studio Nine",
+      "desc": "Original first standalone static editor machine, not a legacy remaster. Brass hand crank, cast enamel housing, twin sprockets, actual negative-space 35 mm film perforations and hand-drawn city frame art, with three locally validated runtime tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/studio-nine-lanternloop-35-film-synchronizer-v1",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/studio-nine-lanternloop-35-film-synchronizer-v1-1.webp",
+      "morePreviews": [
+        "previews/studio-nine-lanternloop-35-film-synchronizer-v1-2.webp",
+        "previews/studio-nine-lanternloop-35-film-synchronizer-v1-3.webp",
+        "previews/studio-nine-lanternloop-35-film-synchronizer-v1-4.webp",
+        "previews/studio-nine-lanternloop-35-film-synchronizer-v1-5.webp",
+        "previews/studio-nine-lanternloop-35-film-synchronizer-v1-6.webp",
+        "previews/studio-nine-lanternloop-35-film-synchronizer-v1-7.webp",
+        "previews/studio-nine-lanternloop-35-film-synchronizer-v1-8.webp",
+        "previews/studio-nine-lanternloop-35-film-synchronizer-v1-9.webp",
+        "previews/studio-nine-lanternloop-35-film-synchronizer-v1-10.webp"
+      ]
+    },
+    {
+      "name": "Taiping Ward • Greenline Telephone No. 07",
+      "desc": "First original desktop rotary telephone. Olive case, shaped handset on a separate cradle, actual fingerwheel apertures revealing an enamel legend and genuine geometric sprung cord. Three verified detail levels and native Taiping counter proof. Static art only, no operation or game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/taiping-greenline-counter-rotary-07-original",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/taiping-greenline-counter-rotary-07-original-1.webp",
+      "morePreviews": [
+        "previews/taiping-greenline-counter-rotary-07-original-2.webp",
+        "previews/taiping-greenline-counter-rotary-07-original-3.webp",
+        "previews/taiping-greenline-counter-rotary-07-original-4.webp",
+        "previews/taiping-greenline-counter-rotary-07-original-5.webp",
+        "previews/taiping-greenline-counter-rotary-07-original-6.webp",
+        "previews/taiping-greenline-counter-rotary-07-original-7.webp",
+        "previews/taiping-greenline-counter-rotary-07-original-8.webp"
+      ]
+    },
+    {
+      "name": "Willow Trill 08 • Sparrow Town porcelain songbird",
+      "desc": "New original ceramic-inspired tabletop collectible with cobalt wing flourishes, three closed decorative depressions, small gilt repair, and fired blue stamp. Three verified LODs; silent and static, not a remaster or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sparrow-town-willow-trill08-porcelain-bird-v1",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/sparrow-town-willow-trill08-porcelain-bird-v1-1.webp",
+      "morePreviews": [
+        "previews/sparrow-town-willow-trill08-porcelain-bird-v1-2.webp",
+        "previews/sparrow-town-willow-trill08-porcelain-bird-v1-3.webp"
+      ]
+    },
     {
       "name": "Rain Reed public transit bench V3 • true far geometry",
       "desc": "New distant seat where all real perforations remain open in physical geometry. 50.5% fewer triangles and 50% fewer primitive batches vs existing medium. V2 near and medium restored byte-for-byte; same shoe centers, original kit placement, same-view WebGL proof with three unmodified historical context modules from the native transit sample. Existing art only, no gameplay changes or device-performance proof.",
