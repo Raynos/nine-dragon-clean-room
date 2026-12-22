@@ -1,6 +1,7 @@
 // The square's look for the city (src/zone/city/district.ts): fetched when he is within 90 m of it.
 import type { Looks } from '../../zone/city/district';
 import type { Ground } from '../../zone/grounds';
+import { artStops, artThings } from './art';
 import { card } from './card';
 import { streetLook } from '../../look/street/look';
 import { DECK, FLOOR, PLAN, TEMPLE } from './plan';
@@ -24,5 +25,5 @@ const ZONE: Ground = { id: card.id, name: card.name, levels: [1, 3], camps: [], 
 
 export const load = async (): Promise<Looks> => {
   const { look, solids, lamps, things, roofs: kit } = streetLook(PLAN, (b) => { opening(b); neck(b); edges(b); south(b); houses(b); temple(b); gate(b); middle(b); roofs(b); }); paving(look.wet);
-  return { look, things: [...things, ...await roofThings()], lamps, solids: [...solids, ...SQUARE_SOLIDS], ground: { solids: [...stops(), ...roofStops(kit)] }, zone: ZONE };
+  return { look, things: [...things, ...await roofThings(), ...await artThings()], lamps, solids: [...solids, ...SQUARE_SOLIDS], ground: { solids: [...stops(), ...roofStops(kit), ...artStops()] }, zone: ZONE };
 };
