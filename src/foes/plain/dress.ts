@@ -25,6 +25,9 @@ const LOB: Swing = [
   { trunk: [24, 26, 0], R: [0.16, -0.3, 0.4], L: [0.36, -0.2, -0.2] },
 ];
 
+/** a straight sword: grip, guard, blade */
+const sword = (on: 'tool' | 'off', len = 0.92): Piece[] => [rod(on, 0.2, 0.035, DARK, -0.12), { on, s: 'box', at: [0, 0, 0.09], size: [0.03, 0.13, 0.03], hue: LINE }, { on, s: 'box', at: [0, 0, 0.1 + len / 2], size: [0.016, 0.045, len], hue: 0xd3dade }];
+
 export const DRESS: Record<string, Dress> = {
   baton: {
     tall: 1.78, wide: 0.44, deep: 0.25, limb: 1, skin: SKIN, top: SLATE, legs: SLATE2, boots: DARK,
@@ -136,6 +139,42 @@ export const DRESS: Record<string, Dress> = {
       rod('tool', 3.1, 0.045, WOOD, -1.1), { on: 'tool', s: 'box', at: [0.1, 0, 1.96], size: [0.24, 0.035, 0.05], hue: STEEL }, { on: 'tool', s: 'box', at: [0.21, 0, 1.87], size: [0.035, 0.035, 0.2], hue: STEEL }],
     stances: { ...COMMON, ready: {}, pole: { hip: [0, -0.05, 0], trunk: [10, 8, 7], nod: [8, 0], R: [-0.34, -0.12, 0.2], L: [0.24, -0.42, 0.14], tool: [0, 86], fR: [-0.18, -0.1], fL: [0.16, 0.14] }, stalk: { hip: [0, -0.22, 0], trunk: [32, -20, 0], nod: [-12, 0], R: [-0.32, -0.2, 0.12], L: [0.1, -0.14, 0.42], tool: [14, 18], fR: [-0.22, -0.26], fL: [0.2, 0.24] } },
     swings: { smash: [{ trunk: [-14, 0, 0], R: [-0.2, 0.42, -0.1], tool: [0, 104] }, { trunk: [14, 0, 0], R: [-0.12, 0.34, 0.3], tool: [0, 66] }, { trunk: [18, 0, 0], R: [-0.16, 0.0, 0.34], tool: [0, 50] }], pole: FELL },
+  },
+  spear: {
+    tall: 1.8, wide: 0.44, deep: 0.26, limb: 1, skin: 0x9c7657, top: 0x4a5a4c, legs: 0x2b2f2b, boots: DARK, grip: 0.78,
+    gear: [hair(), { on: 'head', s: 'ball', at: [0, 0.3, -0.08], size: [0.1, 0.1, 0.1], hue: HAIR }, { on: 'chest', s: 'box', at: [0, -0.18, 0], size: [0.45, 0.42, 0.3], hue: 0x5d6f5c }, { on: 'hips', s: 'rod', at: [0, 0.05, 0], size: [0.42, 0.32, 0.08], hue: 0x7c3f2e, turn: [H, 0, 0] },
+      rod('tool', 2.7, 0.045, WOOD, -0.9), { on: 'tool', s: 'cone', at: [0, 0, 1.95], size: [0.09, 0.32, 0.05], hue: STEEL, turn: [H, 0, 0] }, { on: 'tool', s: 'ball', at: [0, 0, 1.76], size: [0.13, 0.13, 0.14], hue: 0x9a2f22 }],
+    stances: { ...COMMON, ready: {}, level: { hip: [0, -0.16, -0.04], trunk: [6, -52, 0], nod: [0, 40], R: [-0.38, -0.12, -0.18], tool: [10, 10], fR: [-0.24, -0.34], fL: [0.12, 0.34] }, short: { hip: [0, -0.1, -0.06], trunk: [2, -10, 0], R: [-0.3, -0.24, 0.26], tool: [62, 46], fR: [-0.24, -0.2], fL: [0.2, 0.16] } },
+    swings: { thrust: [{ hip: [0, -0.18, -0.2], trunk: [2, -60, 0], nod: [0, 46], R: [-0.4, -0.06, -0.46], tool: [4, 4], fR: [-0.24, -0.4], fL: [0.12, 0.3] }, { hip: [0, -0.28, 0.26], trunk: [24, -6, 0], R: [-0.14, -0.06, 0.5], tool: [0, -2], fR: [-0.22, -0.46], fL: [0.14, 0.62] }, { hip: [0, -0.24, 0.1], trunk: [16, -26, 0], R: [-0.24, -0.1, 0.14], tool: [4, 2], fR: [-0.22, -0.42], fL: [0.14, 0.52] }], shaft: [{ hip: [0, -0.1, -0.12], trunk: [0, -34, 0], R: [-0.36, -0.1, 0], tool: [86, 40], fR: [-0.22, -0.24], fL: [0.2, 0.2] }, { hip: [0, -0.16, 0.18], trunk: [20, 10, 0], R: [-0.3, -0.05, 0.52], tool: [88, 4], fR: [-0.2, -0.34], fL: [0.2, 0.42] }, { hip: [0, -0.14, 0.14], trunk: [16, 20, 0], R: [-0.24, -0.08, 0.46], tool: [100, 0], fR: [-0.2, -0.32], fL: [0.2, 0.38] }] },
+  },
+  knives: {
+    tall: 1.68, wide: 0.36, deep: 0.21, limb: 0.86, skin: 0xb98a68, top: 0x7a2f3a, legs: INK, boots: DARK, bare: true,
+    gear: [hair(), { on: 'head', s: 'rod', at: [0, 0, -0.17], size: [0.06, 0.06, 0.52], hue: HAIR, turn: [-1.15, 0, 0] }, vest(0x2a2226, 0.36, 0.25),
+      ...(['tool', 'off'] as const).flatMap((on): Piece[] => [rod(on, 0.14, 0.035, WOOD, -0.07), { on, s: 'box', at: [0, 0, 0.25], size: [0.014, 0.06, 0.36], hue: STEEL }])],
+    stances: { ...COMMON, ready: {}, loose: { hip: [0, -0.24, 0], trunk: [20, 0, 0], nod: [-10, 0], R: [-0.52, -0.02, 0.12], L: [0.52, -0.02, 0.12], tool: [-46, -58], off: [46, -58], fR: [-0.32, -0.12], fL: [0.32, 0.14] }, winded: { hip: [0, -0.16, -0.04], trunk: [48, 0, 0], nod: [18, 0], R: [-0.2, -0.46, 0.2], L: [0.2, -0.46, 0.2], tool: [-20, -60], off: [20, -60], fR: [-0.24, 0.04], fL: [0.24, 0.06] } },
+    swings: { cut: [{ hip: [0, -0.2, -0.08], trunk: [4, 0, 0], R: [-0.56, 0.24, -0.1], L: [0.56, 0.24, -0.1], tool: [-80, 40], off: [80, 40] }, { hip: [0, -0.24, 0.18], trunk: [28, 0, 0], R: [0.06, -0.02, 0.5], L: [-0.06, -0.08, 0.5], tool: [30, 0], off: [-30, 0] }, { hip: [0, -0.24, 0.14], trunk: [32, 0, 0], R: [0.36, -0.3, 0.28], L: [-0.36, -0.34, 0.28], tool: [80, -30], off: [-80, -30] }] },
+  },
+  dashsword: {
+    tall: 1.78, wide: 0.42, deep: 0.24, limb: 0.94, skin: 0xb07f5c, top: 0x2d3a56, legs: 0x20242d, boots: DARK,
+    gear: [hair(), { on: 'hips', s: 'rod', at: [0, 0.08, 0], size: [0.37, 0.28, 0.07], hue: 0xc9b48a, turn: [H, 0, 0] }, skirt(0x2d3a56, 0.5, 0.3, 0.06),
+      // the scabbard, through his belt and out behind him
+      { on: 'hips', s: 'box', at: [0.24, 0.02, -0.3], size: [0.04, 0.06, 0.95], hue: 0x14161a, turn: [-0.34, -0.3, 0] }, ...sword('tool', 0.96)],
+    stances: { ...COMMON, ready: {}, drawn: { hip: [0, -0.34, 0.08], trunk: [28, -30, 0], nod: [-14, 24], R: [-0.46, -0.3, -0.36], L: [0.16, -0.1, 0.46], tool: [-164, 8], fR: [-0.18, -0.66], fL: [0.16, 0.36] }, step: { hip: [0, -0.3, 0.16], trunk: [40, -20, 0], nod: [-24, 14], R: [-0.44, -0.2, -0.42], L: [0.3, -0.2, 0.1], tool: [-170, 14], fR: [-0.16, -0.8], fL: [0.16, 0.5] } },
+    swings: { steps: [{ hip: [0, -0.32, 0.1], trunk: [32, -36, 0], nod: [-16, 26], R: [-0.48, -0.14, -0.42], L: [0.2, -0.1, 0.44], tool: [-168, 14], fR: [-0.18, -0.7], fL: [0.16, 0.44] }, { hip: [0, -0.3, 0.26], trunk: [26, 20, 0], R: [-0.04, 0.02, 0.64], L: [0.36, -0.2, -0.2], tool: [0, 8], fR: [-0.2, -0.6], fL: [0.16, 0.62] }, { hip: [0, -0.3, 0.22], trunk: [22, 46, 0], R: [0.42, 0.2, 0.3], L: [0.34, -0.3, -0.3], tool: [110, 30], fR: [-0.2, -0.56], fL: [0.16, 0.58] }], flick: ROUND },
+  },
+  student: {
+    tall: 1.7, wide: 0.36, deep: 0.21, limb: 0.86, skin: 0xb98a68, top: 0xbfc6bd, legs: 0x3b434c, boots: DARK,
+    gear: [hair(), skirt(0xbfc6bd, 0.42, 0.26, 0.06), { on: 'hips', s: 'rod', at: [0, 0.07, 0], size: [0.34, 0.27, 0.07], hue: 0x2f5a55, turn: [H, 0, 0] },
+      // the strap that holds the left arm
+      { on: 'chest', s: 'box', at: [0.02, -0.2, -0.005], size: [0.42, 0.05, 0.27], hue: 0x2f5a55 }, ...sword('tool', 0.9)],
+    stances: { ...COMMON, ready: {}, one_hand: { hip: [0, -0.05, 0], trunk: [0, 14, 0], nod: [0, -10], R: [-0.12, -0.02, 0.38], L: [0.1, -0.36, -0.18], tool: [0, 84], fR: [-0.1, 0.16], fL: [0.14, -0.16] }, wrist: { ...COMMON.sit, L: [-0.1, -0.3, 0.3], R: [-0.16, -0.3, 0.32], tool: [-90, -60] } },
+    swings: { rising: [{ hip: [0, -0.18, -0.06], trunk: [16, -34, 0], R: [-0.44, -0.44, -0.08], L: [0.1, -0.36, -0.18], tool: [-150, -30] }, { hip: [0, -0.1, 0.16], trunk: [8, 10, 0], R: [-0.06, 0.06, 0.6], L: [0.1, -0.36, -0.18], tool: [0, 24], fR: [-0.14, 0.4], fL: [0.16, -0.26] }, { hip: [0, -0.02, 0.14], trunk: [-6, 26, 0], R: [0.14, 0.5, 0.3], L: [0.1, -0.36, -0.18], tool: [30, 96], fR: [-0.14, 0.38], fL: [0.16, -0.24] }], level: ROUND.map((p) => ({ ...p, L: [0.1, -0.36, -0.18] })) as unknown as Swing, falling: DOWN.map((p) => ({ ...p, L: [0.1, -0.36, -0.18] })) as unknown as Swing },
+  },
+  senior: {
+    tall: 1.8, wide: 0.4, deep: 0.24, limb: 0.92, skin: 0xb98a68, top: 0x4b3f52, legs: 0x20282a, boots: DARK,
+    gear: [hair(), { on: 'head', s: 'ball', at: [0, 0.27, -0.1], size: [0.12, 0.11, 0.12], hue: HAIR }, skirt(0x4b3f52, 0.74, 0.62, 0.08), { on: 'hips', s: 'rod', at: [0, 0.08, 0], size: [0.36, 0.28, 0.08], hue: 0xbfc6bd, turn: [H, 0, 0] }, ...sword('tool', 0.98)],
+    stances: { ...COMMON, ready: {}, two_hands: { hip: [0, -0.12, -0.04], trunk: [-2, -34, 0], nod: [0, 28], R: [-0.3, 0.46, -0.06], L: [0.16, 0.02, 0.56], tool: [14, -4], fR: [-0.2, -0.28], fL: [0.12, 0.3] }, spent: { hip: [0, -0.18, 0.12], trunk: [30, 26, 0], nod: [10, 0], R: [0.24, -0.4, 0.32], L: [0.38, -0.3, -0.12], tool: [60, -50], fR: [-0.2, -0.3], fL: [0.18, 0.4] }, bow: { trunk: [38, 0, 0], nod: [16, 0], R: [-0.08, -0.2, 0.36], L: [0.06, -0.2, 0.36], tool: [0, -84] }, stand: { trunk: [0, 0, 0], R: [-0.24, -0.5, 0.02], L: [0.24, -0.5, 0.04], tool: [0, -78] } },
+    swings: { first: ROUND, second: [{ hip: [0.04, -0.06, 0], trunk: [0, 40, 0], R: [0.36, 0.4, 0.06], L: [0.34, -0.2, -0.1], tool: [150, 60], fR: [-0.2, -0.2], fL: [0.2, 0.3] }, { hip: [0, -0.18, 0.18], trunk: [26, -6, 0], R: [-0.1, -0.06, 0.62], L: [0.36, -0.1, -0.16], tool: [0, 0], fR: [-0.2, -0.34], fL: [0.18, 0.48] }, { hip: [0, -0.26, 0.16], trunk: [42, -26, 0], R: [-0.4, -0.44, 0.36], L: [0.3, 0.1, -0.2], tool: [-50, -40], fR: [-0.2, -0.34], fL: [0.18, 0.48] }] },
   },
 };
 /** the player, for the test ground only: a long coat's hem, a straight sword, a hook at the wrist */
