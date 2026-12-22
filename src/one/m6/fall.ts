@@ -7,7 +7,7 @@ import { ApartView } from '../../kit/apart-view';
 import type { Scene } from '../../kit/bout';
 import { bouts, House, LEANS, type Part } from '../../kit/bouts/house';
 import { M } from '../../metrics';
-import { swing, worn } from './dress';
+import { swing, worn, cutaway } from './dress';
 import { Homes } from './homes';
 import { carries, COUNT, sceneOf, stairOf, type StairMark } from './more';
 
@@ -91,7 +91,7 @@ export class Fall implements Extra {
   }
   /** once a tick, by the beat that is on, after the fight's own */
   play(): 'on' | 'lost' {
-    const { house: h, game, tally } = this; h.tick(game.hand); this.through(); this.rid();
+    const { house: h, game, tally } = this; h.tick(game.hand); this.through(); this.rid(); this.shouts();
     if (h.part !== this.was) { this.heard(h.part); this.was = h.part; }
     if (tally.tick(Tally.goal(h, tally.stair), M.tick)) game.sound('table_tap');
     return h.ended === 'failed' ? 'lost' : 'on';
@@ -101,6 +101,29 @@ export class Fall implements Extra {
   private rid(): void {
     const { game, house: { part } } = this, p = game.hero.pos; if (!later(part, 'well')) return; const calm = later(part, 'quiet');
     for (const f of game.fight.foes) if (f.alive && (calm || f.pos.y > p.y + 8 || Math.hypot(f.pos.x - p.x, f.pos.z - p.z) > 26)) f.overboard();
+  }
+  /** Her one-word calls, each for a move he knows (the script): the word she shouts is the caption, and its English stands on the button for that move until he has had time for it (s) */
+  private call: { text: string; press: 'dodge' | 'parry'; left: number } | null = null; private readonly called = new Set<string>();
+  private calls(is: 'slide' | 'stop'): void { if (this.called.has(is)) return; this.called.add(is); this.game.cue(is); this.call = { text: is === 'slide' ? 'Slide' : 'Stop', press: is === 'slide' ? 'dodge' : 'parry', left: 5 }; }
+  private shouts(): void {
+    const { game, house: { part } } = this, near = (name: string, m: number): boolean => game.fight.foes.some((f) => f.alive && f.kind.name === name && Math.hypot(f.pos.x - game.hero.pos.x, f.pos.z - game.hero.pos.z) < m && Math.abs(f.pos.y - game.hero.pos.y) < 2.5);
+    if (part === 'fight' && near('Shield', 5)) this.calls('stop'); if (part === 'stair' && near('Sergeant', 6)) this.calls('slide'); if (this.call && ((this.call.left -= M.tick) <= 0 || !game.fight.fighting)) this.call = null;
+  }
+  get prompt(): House['offer'] { return this.house.offer ?? (this.call && { press: this.call.press, text: this.call.text }); }
+  /**
+   * In the corridors a wall at his back would press the lens on to him. There it goes out behind the wall instead: the walls are drawn from inside only (dress.ts), and the doors on the side it
+   * stands on are left out (`cutaway`). Floors and ceilings still count, so it looks no steeper than it can without going through one. Asked once a picture, before the lens is set
+   */
+  private close = 0;
+  get shot(): { rise: number; tilt: number; boom?: number } | undefined {
+    const { game: { cam, hero }, house } = this, inside = ['doors', 'dust', 'peng', 'cable'].includes(house.part), hall = house.apart.section('hall'), feet = hall.local(hero.pos), own = cam.pitch + cam.shot.tilt;
+    let found: number | null = null, out = 0; if (inside && Math.abs(feet.x) < 7 && Math.abs(feet.z) < 2) {
+      const at = hero.pos, low = Math.round(feet.y / STOREY) * STOREY, eye = { x: at.x, y: at.y + 1.6, z: at.z };
+      for (let i = 0; i < 40 && found === null; i++) for (const s of [1, -1]) { const pitch = own + s * i * 0.02; if (pitch < -0.6 || pitch > 0.3) continue; const c = Math.cos(pitch) * OUT, q = hall.local({ x: eye.x + Math.sin(cam.yaw) * c, y: eye.y - Math.sin(pitch) * OUT, z: eye.z + Math.cos(cam.yaw) * c }), y = q.y - low; if (y > 0.5 && y < 2.45) { found = pitch; out = q.z; break; } }
+    }
+    cam.riding = found !== null; this.close += ((found === null ? 0 : found - own) - this.close) * 0.15; cutaway.z = 0;
+    if (found !== null) { /* (where it goes in this picture: he may turn right round between two) */ cutaway.z = Math.abs(out) > 1.2 ? Math.sign(out) : 0; return { rise: 0, tilt: this.close, boom: OUT / (4.3 * Math.max(0.5, cam.shot.boom)) }; }
+    return Math.abs(this.close) > 0.002 ? { rise: 0, tilt: this.close } : undefined;
   }
   private heard(p: Part): void {
     const { game } = this;
@@ -118,7 +141,7 @@ export class Fall implements Extra {
     const { game, house } = this;
     // (floors, walls, furniture and lamps are dress.ts's: the view gets a house without lamps, without its plain people and without the block of light that shows the way)
     this.view ??= new ApartView(Object.create(house, { lamps: { value: [] }, light: { value: null }, people: { value: [] } }) as House, this.group(), { bare: true, shards: new THREE.Color(0.3, 0.22, 0.15) });
-    this.view.draw(dt, game.hero.pos, game.camera); this.trickles(dt); swing.tick(house, dt, game.hero.pos); this.homes.draw(house, dt); worn.papers?.(house);
+    worn.eye = game.cam.eye; this.view.draw(dt, game.hero.pos, game.camera); this.trickles(dt); swing.tick(house, dt, game.hero.pos); this.homes.draw(house, dt); worn.papers?.(house);
     if (!this.lights) { this.lights = { swings: new THREE.PointLight(0xffb060, 16, 9, 1.7), way: new THREE.PointLight(0xff7a22, 13, 7, 1.6) }; this.own?.add(this.lights.swings, this.lights.way); }
     const { swings, way } = this.lights; swings.position.copy(swing.near); swings.intensity = swing.lit ? 16 : 0; way.position.copy(swing.way);
   }
@@ -133,10 +156,12 @@ export class Fall implements Extra {
     if (this.broken) return; this.broken = true; if (worn.by === this.house) worn.by = null; this.free(); const { game, house, scene } = this, { world } = game.fight.phys;
     for (const s of house.apart.sections) { for (const p of [...s.pieces, ...s.loads]) world.removeRigidBody(p.body); if (s.frame) world.removeRigidBody(s.frame); }
     world.removeRigidBody((house as unknown as Inside).bar); for (const r of house.rings) scene.place.anchors.removeBuilding(r.a.id);
-    game.hero.empty(); game.hero.soft = null; game.fight.moves = this.moves as typeof game.fight.moves; game.extras.delete(this); falls.delete(game); worn.papers?.(null); this.homes.stop();
+    game.hero.empty(); game.hero.soft = null; game.cam.riding = false; cutaway.z = 0; game.fight.moves = this.moves as typeof game.fight.moves; game.extras.delete(this); falls.delete(game); worn.papers?.(null); this.homes.stop();
     this.own?.removeFromParent(); game.scene.fog = this.fog;
   }
 }
+/** a storey of the house, and how far from him the lens stands in its corridors (m) */
+const STOREY = 3.2, OUT = 3.1;
 const falls = new WeakMap<Game, Fall>();
 
 
@@ -146,7 +171,7 @@ export const fall = (beat: FallBeat): Beat => async ({ game, fresh }) => {
   // (and black, with the house at a standstill, until they can be drawn: at most six seconds)
   let still = !f.homes.made; const from = Date.now(), dark = (): boolean => (still &&= !f.homes.made && Date.now() - from < 6000); let told = beat !== 'open-room';
   return {
-    get black() { return dark() ? true as const : undefined; }, get hands() { return dark() ? 'none' as const : 'all' as const; }, /* (the house has stops of its own, and what he fell off is often gone by then) */ fallLoses: true, get count() { return String(f.tally.now); }, get prompt() { return f.house.offer; },
+    get black() { return dark() ? true as const : undefined; }, get hands() { return dark() ? 'none' as const : 'all' as const; }, /* (the house has stops of its own, and what he fell off is often gone by then) */ fallLoses: true, get count() { return String(f.tally.now); }, get prompt() { return f.prompt; }, get shot() { return f.shot; },
     tick() { if (dark()) return 'on'; if (!told) { told = true; game.cue('open-room'); } const is = f.play(), { house } = f; if (is === 'lost') return is; if (house.ended === 'done') { f.tally.settle(COUNT.all - COUNT.short); return 'done'; } return until && later(house.part, until) ? 'done' : 'on'; },
     // (the house, and who is in it, stay from beat to beat)
     stop() { if (beat === 'old-floors' && f.house.ended === 'done') f.stop(); },

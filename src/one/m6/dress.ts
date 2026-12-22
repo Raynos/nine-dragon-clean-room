@@ -13,7 +13,7 @@ import { ball, can, turned } from '../../look/things/make';
 import { type Finish, FINISHES } from '../../look/things/room';
 import { type Goes, type Group, painted, type Put } from './furnish';
 import { type Pattern, type Sheet } from './paper';
-import { shaft, shell } from './shell';
+import { outside, shaft, shell } from './shell';
 
 interface Mover { shape: Shape; at(seconds: number, into: THREE.Matrix4): void }
 /** a storey of it (m), as the kit's house has them */
@@ -48,14 +48,14 @@ function leaf(s: Shape, x: number, y: number, z: number, side: 1 | -1, n: number
   });
 }
 /** a wall of the house, storey by storey: tiles or boards as high as the hip, a strip, and paper over it */
-function wall(s: Shape, section: string, b: BoxCol, sheets: Sheet[]): void {
+function wall(s: Shape, section: string, b: BoxCol, sheets: Sheet[], skip = ''): void {
   const a = lo(b), c = hi(b), thin = b.hx < b.hz ? 0 : 2;
   if (b.hy < 0.5 || Math.min(b.hx, b.hz) > 0.4) { s.box(a, c, section === 'upper' && b.hx < 0.2 ? JOIST : UNDER); return; }
   for (let k = Math.floor(a[1] / H); k * H < c[1]; k++) {
-    const f = wears(section, k), y0 = Math.max(a[1], k * H), y1 = Math.min(c[1], (k + 1) * H); if (y1 - y0 < 0.02) continue; if (!f) { s.box([a[0], y0, a[2]], [c[0], y1, c[2]], k % 2 ? RAW : BROKEN); continue; }
-    const mid = Math.min(y1, Math.max(y0, k * H + f.rise)); if (mid > y0) s.box([a[0], y0, a[2]], [c[0], mid, c[2]], f.low); if (y1 > mid) s.box([a[0], mid, a[2]], [c[0], y1, c[2]], f.wall);
-    if (mid > y0 && mid < y1) { const p: [number, number, number] = [a[0], mid - 0.03, a[2]], q: [number, number, number] = [c[0], mid + 0.03, c[2]]; p[thin] -= 0.018; q[thin] += 0.018; s.box(p, q, f.band); }
-    const pattern = storeyOf(section, k)?.[1]; if (pattern && y1 - mid > 0.1) for (const side of [-1, 1] as const) { const l: [number, number, number] = [a[0], mid, a[2]], h: [number, number, number] = [c[0], y1, c[2]]; l[thin] = h[thin] = side < 0 ? a[thin] - 0.008 : c[thin] + 0.008; sheets.push({ section, pattern, lo: l, hi: h, flat: thin, side }); }
+    const f = wears(section, k), y0 = Math.max(a[1], k * H), y1 = Math.min(c[1], (k + 1) * H); if (y1 - y0 < 0.02) continue; if (!f) { s.box([a[0], y0, a[2]], [c[0], y1, c[2]], k % 2 ? RAW : BROKEN, { skip }); continue; }
+    const mid = Math.min(y1, Math.max(y0, k * H + f.rise)); if (mid > y0) s.box([a[0], y0, a[2]], [c[0], mid, c[2]], f.low, { skip }); if (y1 > mid) s.box([a[0], mid, a[2]], [c[0], y1, c[2]], f.wall, { skip });
+    if (mid > y0 && mid < y1) { const p: [number, number, number] = [a[0], mid - 0.03, a[2]], q: [number, number, number] = [c[0], mid + 0.03, c[2]]; p[thin] -= 0.018; q[thin] += 0.018; s.box(p, q, f.band, { skip }); }
+    const pattern = storeyOf(section, k)?.[1]; if (pattern && y1 - mid > 0.1) for (const side of [-1, 1] as const) { if (skip.includes((side > 0 ? 'XYZ' : 'xyz')[thin])) continue; const l: [number, number, number] = [a[0], mid, a[2]], h: [number, number, number] = [c[0], y1, c[2]]; l[thin] = h[thin] = side < 0 ? a[thin] - 0.008 : c[thin] + 0.008; sheets.push({ section, pattern, lo: l, hi: h, flat: thin, side }); }
   }
 }
 /** The uppermost walls end where the house was torn off: every hand's breadth at another height, laths standing out of them, and paper that has come loose and hangs. What he bumps into is still the kit's straight wall */
@@ -110,7 +110,7 @@ function load(l: LoadSpec): Shape {
 }
 
 /** the house that is played now: what is drawn goes by it, and without one nothing is there */
-export const worn: { by: House | null; /** the wallpaper and the furniture of the place that was made last */ papers?: (h: House | null) => void } = { by: null };
+export const worn: { by: House | null; /** where the lens is */ eye?: Vec; /** the wallpaper and the furniture of the place that was made last */ papers?: (h: House | null) => void } = { by: null };
 /** Lampshades on cords. Each is a weight: its hook goes with the ceiling, and it swings until it hangs straight again. So does the lamp that stands for the way on */
 class Swing {
   private readonly all = new Map<number, { x: number; z: number; vx: number; vz: number; at: Vec }>(); readonly way = new THREE.Vector3(); /** the lamp nearest to him, for a light that swings with it */ readonly near = new THREE.Vector3(); lit = false;
@@ -146,29 +146,29 @@ const put = (into: THREE.Matrix4, at: Vec, rot: { x: number; y: number; z: numbe
 
 /** the movers, the wallpaper that goes on them (paper.ts) and the painted furniture (furnish.ts). `real`: that furniture is there, and what is drawn here in its place is left out */
 export function dress(real = painted()): { movers: Mover[]; sheets: Sheet[]; groups: Group[] } {
-  const out: Mover[] = [], sheets: Sheet[] = [], groups: Group[] = [], room: Put[] = [], hall: Put[] = [], below: Put[] = [], ZERO: Vec = { x: 0, y: 0, z: 0 };
+  const out: Mover[] = [], sheets: Sheet[] = [], groups: Group[] = [], room: Put[] = [], halls: { side: 1 | -1; puts: Put[] }[] = ([1, -1] as const).flatMap((side) => [{ side, puts: [] as Put[] }, { side, puts: [] as Put[] }]), ZERO: Vec = { x: 0, y: 0, z: 0 };
   const add = (shape: Shape, where: Goes): void => { if (shape.triangles) out.push({ shape, at(_t, into) { const w = worn.by && where(worn.by); if (w) put(into, w.at, w.rot); else into.copy(AWAY); } }); };
   const jams = [{ section: 'flat', x: 1.75, z: -5, f: 0 }, { section: 'hall', x: -2.4, z: 1.9, f: 0 }, { section: 'hall', x: 2.6, z: 1.9, f: 0 }];
   for (const spec of sections() as SectionSpec[]) {
-    const s = new Shape(); for (const b of spec.frame ?? []) { const upper = spec.id === 'flat' && b.y + b.hy > 2.9; if (!upper) { wall(s, spec.id, b, sheets); continue; } torn(s, b, sheets); const low = b.y - b.hy; if (low < -0.3) wall(s, spec.id, { ...b, y: low / 2, hy: -low / 2 }, sheets); }
+    const s = new Shape(); for (const b of spec.frame ?? []) { const upper = spec.id === 'flat' && b.y + b.hy > 2.9; if (!upper) { /* (the corridors' walls have no outside: the lens may stand there, fall.ts) */ wall(s, spec.id, b, sheets, spec.id !== 'hall' ? '' : b.hz < 0.2 ? (b.z > 0 ? 'Z' : 'z') : b.hx < 0.2 ? (b.x > 0 ? 'X' : 'x') : ''); continue; } torn(s, b, sheets); const low = b.y - b.hy; if (low < -0.3) wall(s, spec.id, { ...b, y: low / 2, hy: -low / 2 }, sheets); }
     if (spec.id === 'flat') { hangs(s, -6.8, 6.8, 0, -5, 1, 5, (x) => Math.abs(x - 1.75) > 1.2 && Math.abs(x + 5.6) > 1.1); hangs(s, -6.8, 6.8, 0, 5, -1, 11, () => true); hangs(s, -6.8, 6.8, -H, -5, 1, 17, () => true); hangs(s, -6.8, 6.8, -H, 5, -1, 23, () => true); if (real) room.push(['front-door', [-5.2, -H, 5], 180], ['ceiling-airer', [-1.2, -0.75, 2.6], 90]); else leaf(s, -5.2, -H, 5, -1, 2); }
     // what is left of the walls between its three rooms: a stump at each side and the head of the doorway, broken off in the middle, with only a joist across
-    if (spec.id === 'flat') for (const y0 of [0, -H]) for (const x of [-3.15, 3.85]) { const top = y0 + (y0 ? H - 0.3 : 3); s.box([x - 0.05, top - 0.14, -5], [x + 0.05, top, 5], JOIST);
-      for (const z of [-1, 1]) { const b = (z0: number, z1: number, a: number, c: number): void => { const l = Math.min(z * z0, z * z1), h = Math.max(z * z0, z * z1); wall(s, 'flat', { x, y: (a + c) / 2, z: (l + h) / 2, hx: 0.06, hy: (c - a) / 2, hz: (h - l) / 2 }, sheets); }; b(4.7, 5, y0, top - 0.14); for (let i = 0; i < 6; i++) s.box([x - 0.06, top - 0.8 + 0.09 * i + 0.05 * (i % 2), z < 0 ? -4.7 : 4.7 - 0.36 * (i + 1) - 0.8], [x + 0.06, top - 0.12, z < 0 ? -4.7 + 0.36 * (i + 1) + 0.8 : 4.7], i % 2 ? RAW : UNDER); } }
+    if (spec.id === 'flat') for (const y0 of [0, -H]) for (const x of [-3.15, 3.85]) { const s = new Shape(), stands: Goes = (h) => { const q = h.apart.section('flat'); return q.lost || (worn.eye && Math.abs(q.local(worn.eye).x - x) < 0.8) ? null : { at: q.world(ZERO), rot: q.rot }; }; const top = y0 + (y0 ? H - 0.3 : 3); s.box([x - 0.05, top - 0.14, -5], [x + 0.05, top, 5], JOIST);
+      for (const z of [-1, 1]) { const b = (z0: number, z1: number, a: number, c: number): void => { const l = Math.min(z * z0, z * z1), h = Math.max(z * z0, z * z1); wall(s, 'flat', { x, y: (a + c) / 2, z: (l + h) / 2, hx: 0.06, hy: (c - a) / 2, hz: (h - l) / 2 }, sheets); }; b(4.7, 5, y0, top - 0.14); for (let i = 0; i < 6; i++) s.box([x - 0.06, top - 0.8 + 0.09 * i + 0.05 * (i % 2), z < 0 ? -4.7 : 4.7 - 0.36 * (i + 1) - 0.8], [x + 0.06, top - 0.12, z < 0 ? -4.7 + 0.36 * (i + 1) + 0.8 : 4.7], i % 2 ? RAW : UNDER); } add(s, stands); }
     // (the arms that its lamps hang from)
     if (spec.id === 'flat') s.tube([[-3.2, 2.93, -2], [-3.5, 3, -2]], 0.02, BRASS, 6, true), s.tube([[3.8, 2.93, 2], [3.5, 3, 2]], 0.02, BRASS, 6, true);
     // the corridor: a door for every home, left and right, on each of its floors
-    if (spec.id === 'hall') for (let f = 0; f < 5; f++) for (const side of [-1, 1] as const) for (let i = 0; i < 4; i++) { const x = -5 + i * 3.2 + (side > 0 ? 0.8 : 0); if (side > 0 && f === 0 && jams.some((j) => j.section === 'hall' && Math.abs(j.x - x) < 1.3)) continue; if (Math.abs(x) >= 6.2) continue; if (real) (f < 2 ? hall : below).push(['front-door', [x, -f * H, side * 1.92], side > 0 ? 180 : 0]); else leaf(s, x, -f * H, side * 1.9, side > 0 ? -1 : 1, f * 5 + i * 3 + (side > 0 ? 1 : 0)); }
+    if (spec.id === 'hall') for (let f = 0; f < 5; f++) for (const side of [-1, 1] as const) for (let i = 0; i < 4; i++) { const x = -5 + i * 3.2 + (side > 0 ? 0.8 : 0); if (side > 0 && f === 0 && jams.some((j) => j.section === 'hall' && Math.abs(j.x - x) < 1.3)) continue; if (Math.abs(x) >= 6.2) continue; if (real) halls[(side > 0 ? 0 : 2) + (f < 2 ? 0 : 1)].puts.push(['front-door', [x, -f * H, side * 1.92], side > 0 ? 180 : 0]); else leaf(s, x, -f * H, side * 1.9, side > 0 ? -1 : 1, f * 5 + i * 3 + (side > 0 ? 1 : 0)); }
     // (what stands round the stair and over the corridors: shell.ts)
-    if (spec.id === 'upper') shell(s, sheets, [GREEN, ROSE, SAGE, GLOSS], leaf); if (spec.id === 'hall') shaft(s);
+    if (spec.id === 'upper') shell(s, sheets, [GREEN, ROSE, SAGE, GLOSS], leaf); if (spec.id === 'hall') shaft(s); if (spec.id === 'old') outside(s, [SAGE, ROSE, SAGE, GREEN]);
     // the rooms of the twelve new floors, cut open: a strip of somebody's wallpaper on each
     if (spec.id === 'upper') for (let f = 0; f < 4; f++) for (let i = 0; i < 6; i++) { const w = [SAGE, ROSE, GREEN][(f + i) % 3]; s.box([-8.8 + i * 4.1, 3.2 + 3 * f, 23.72], [-4.8 + i * 4.1, 5.9 + 3 * f, 23.8], w.wall); if ((f * 7 + i) % 4) sheets.push({ section: 'upper', pattern: (['roses', 'stripes', 'gold', 'blue'] as const)[(f * 7 + i) % 4], lo: [-8.8 + i * 4.1, 3.2 + 3 * f, 23.71], hi: [-4.8 + i * 4.1, 5.9 + 3 * f, 23.71], flat: 2, side: -1 }); }
-    const goes: Goes = (h) => { const q = h.apart.section(spec.id); return q.lost ? null : { at: q.world(ZERO), rot: q.rot }; }; add(s, goes); if (spec.id === 'flat' && room.length) groups.push({ puts: room, goes }); if (spec.id === 'hall') for (const puts of [hall, below]) if (puts.length) groups.push({ puts, goes });
+    const goes: Goes = (h) => { const q = h.apart.section(spec.id); return q.lost ? null : { at: q.world(ZERO), rot: q.rot }; }; add(s, goes); if (spec.id === 'flat' && room.length) groups.push({ puts: room, goes }); if (spec.id === 'hall') for (const { side, puts } of halls) if (puts.length) groups.push({ puts, goes: (h) => (cutaway.z === side ? null : goes(h)) });
     for (const [i, p] of spec.pieces.entries()) { const goes: Goes = (h) => { const q = h.apart.section(spec.id), it = q.pieces[i]; return it?.solid && !q.lost ? { at: q.world(it.at), rot: q.rot } : null; }; add(floor(spec.id, p, real), goes); const puts = real && spec.id === 'flat' && REAL[p.id]?.(p.box.hy, p.box.hz); if (puts) groups.push({ puts, goes }); }
     for (const [i, l] of (spec.loads ?? []).entries()) { const goes: Goes = (h) => { const q = h.apart.section(spec.id), it = q.loads[i]; if (!it || (it.state === 'over' && it.t > 2.5)) return null; const m = it.state === 'over' ? it.fell : q.world(it.mid), foot = new THREE.Vector3(0, -l.hy, 0).applyQuaternion(Q.set(q.rot.x, q.rot.y, q.rot.z, q.rot.w)); return { at: { x: m.x + foot.x, y: m.y + foot.y, z: m.z + foot.z }, rot: q.rot }; }; if (real && LOADS[l.id]) groups.push({ puts: LOADS[l.id], goes }); else add(load(l), goes); }
   }
   // the doors that have jammed, until they are open; and the old ladies' table
-  for (const [i, j] of jams.entries()) { const s = new Shape(); if (!real) leaf(s, 0, 0, 0, j.z < 0 ? 1 : -1, i + 1); s.box([-0.75, 1.2, j.z < 0 ? 0.16 : -0.21], [0.75, 1.33, j.z < 0 ? 0.21 : -0.16], JOIST); s.box([-0.72, 0.55, j.z < 0 ? 0.16 : -0.2], [0.74, 0.66, j.z < 0 ? 0.2 : -0.16], JOIST); const goes: Goes = (h) => { if (h.jams[i].open) return null; const q = h.apart.section(j.section); return { at: q.world({ x: j.x, y: 0, z: j.z }), rot: q.rot }; }; add(s, goes); if (real) groups.push({ puts: [['front-door', [0, 0, 0], j.z < 0 ? 0 : 180]], goes }); }
+  for (const [i, j] of jams.entries()) { const s = new Shape(); if (!real) leaf(s, 0, 0, 0, j.z < 0 ? 1 : -1, i + 1); s.box([-0.75, 1.2, j.z < 0 ? 0.16 : -0.21], [0.75, 1.33, j.z < 0 ? 0.21 : -0.16], JOIST); s.box([-0.72, 0.55, j.z < 0 ? 0.16 : -0.2], [0.74, 0.66, j.z < 0 ? 0.2 : -0.16], JOIST); const goes: Goes = (h) => { if (h.jams[i].open || (j.section === 'hall' && cutaway.z === Math.sign(j.z))) return null; const q = h.apart.section(j.section); return { at: q.world({ x: j.x, y: 0, z: j.z }), rot: q.rot }; }; add(s, goes); if (real) groups.push({ puts: [['front-door', [0, 0, 0], j.z < 0 ? 0 : 180]], goes }); }
   const table = new Shape(); stand(table, 'table', 'mah-jong', [0, 0, 0], 0, [0.95, 0.95, 0.75], 3); for (let i = 0; i < 9; i++) table.box([-0.36 + i * 0.075, 0.75, -0.3], [-0.31 + i * 0.075, 0.79, -0.27], PAPER);
   add(table, (h) => { if (h.part !== 'fight' && h.part !== 'table') return null; const q = h.apart.section('flat'); return { at: q.world({ x: h.tableX, y: 0, z: 0 }), rot: q.rot }; });
   // four stools round it, that slide with it
@@ -179,5 +179,7 @@ export function dress(real = painted()): { movers: Mover[]; sheets: Sheet[]; gro
   way(lantern(), 1.42, false); way(crook(), 0, true);
   return { movers: out, sheets, groups };
 }
+/** the side of the corridors behind whose wall the lens stands (-1 or 1), or 0: nothing on that wall is drawn */
+export const cutaway = { z: 0 };
 /** how many lamps the kit's house has */
 export const LAMPS = 23;
