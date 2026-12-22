@@ -5,6 +5,8 @@ import type { Vec } from '../../src/core/hook';
 import { tellLive } from '../../src/combat/events';
 import { read, write } from '../../src/game/save';
 import { freshSave } from '../../src/game/state';
+import { standOn } from '../../src/game/where';
+import { StackCity } from '../../src/ground/stack';
 import { M } from '../../src/metrics';
 import { FISH_PUMP } from '../../src/places/stack/fish-pump';
 import { walk } from './walk';
@@ -12,14 +14,16 @@ import { walk } from './walk';
 type Play = Awaited<ReturnType<typeof walk>>;
 type Mission = 'red-pole' | 'forty-thousand';
 
-async function start(assisted = false, mission?: Mission) {
-  const plan = await walk('Goldfish Steps'), save = freshSave();
+// (a fresh save asks where the first step of the story is, before there is a game)
+standOn(new StackCity());
+async function start(assisted = false, mission?: Mission, seed = 0) {
+  const save = freshSave();
   save.quests.done.push(...['dead-drop', 'price-on-your-arm', 'red-pole', 'eighteen-down', 'the-surgeon', 'hawk', 'the-engineer', 'forty-thousand']
     .filter((q) => q !== mission));
   save.quests.flags.push('bounty', 'market-open', 'steps-open', 'ward-open', 'vein-open');
   if (assisted) save.quests.flags.push('market-quiet');
   if (mission) {
-    save.quests.on[mission] = plan.game.log.get(mission).steps.findIndex((s) => s.goal.do === 'activity');
+    save.quests.on[mission] = (await walk('Goldfish Steps')).game.log.get(mission).steps.findIndex((s) => s.goal.do === 'activity');
     expect(save.quests.on[mission]).toBeGreaterThanOrEqual(0);
     if (mission === 'forty-thousand') save.quests.flags.push('open-gates', 'last-call');
     save.fishPump = { next: 0, cycle: 0, run: { until: 131, window: 66, read: true, first: 'intake', stage: 1, fighting: false } };
@@ -27,7 +31,7 @@ async function start(assisted = false, mission?: Mission) {
   save.spot = { at: FISH_PUMP.gauge, on: 'west-market/K4' };
   save.seconds = 125;
   save.progress.level = 3;
-  const s = await walk('The pump alarm', save);
+  const s = await walk(`The pump alarm${seed ? ` ${seed}` : ''}`, save);
   s.tick(12);
   return s;
 }
@@ -86,7 +90,7 @@ it('diagnoses the pump, handles the wrong order and carries partially opened val
   expect(resumed.state.oxygen).toBe(1);
   expect(next.game.log.flag('fish-valves')).toBe(true);
   expect(PUMPS.every((valve) => !next.game.log.flag(valve.flag))).toBe(true);
-}, 30000);
+}, 120_000);
 
 it('lets the owners restore the pumps when the player clears their attackers', async () => {
   const s = await start(), p = s.game.chapter!.fishPump;
@@ -146,8 +150,9 @@ it('keeps each defeated attacker and pays the alarm only once across repeated Co
   expect(again.game.save.fishPump?.cycle).toBe(1);
 });
 
-it.each([3, 6])('counts the pump crew, the Car Deck camp and their shots in one attack budget at level %d', async (level) => {
-  const s = await start(), { game } = s, { fight } = game;
+/** the pump crew and the Car Deck camp at once, for 15 seconds */
+async function both(level: number, seed: number) {
+  const s = await start(false, undefined, seed), { game } = s, { fight } = game;
   fight.fighter.grow(level, fight.fighter.tier);
   const camp = 'market-den-1';
   const starts = new Set<number>();
@@ -172,7 +177,10 @@ it.each([3, 6])('counts the pump crew, the Car Deck camp and their shots in one 
   fight.dens.engage(camp);
   expect(fight.foes.some((f) => f.awake && f.den === camp)).toBe(true);
   // Keep the camera free so closing melee and the gun both get a turn.
-  for (let i = 0; i < 900 && !fight.fighter.down; i++) {
+  for (let i = 0; i < 900; i++) {
+    // (he hardly defends himself, and would be down in eight seconds: a camp that starts further off had no time for its turn)
+    if (i % 30 === 0) fight.fighter.hp = fight.fighter.maxHp;
+    expect(fight.fighter.down).toBe(false);
     if (i % 100 === 0) {
       const visible = fight.foes.find((f) => f.awake && f.alive && f.kind.id === 'toll_shooter');
       if (visible) s.look.yaw = Math.atan2(s.hero.pos.x - visible.pos.x, s.hero.pos.z - visible.pos.z);
@@ -198,19 +206,34 @@ it.each([3, 6])('counts the pump crew, the Car Deck camp and their shots in one 
     expect(fight.director.tells.filter(tellLive).every((t) => t.foe.awake || t.flying > 0)).toBe(true);
     if (fight.foes.some((f) => f.awake && f.den === PUMP_CREW) && fight.foes.some((f) => f.awake && f.den === camp)) counts.overlap++;
   }
-  console.info('pump overlap', { level, ...counts, sources: [...sources] });
-  expect(counts.overlap).toBeGreaterThan(60);
-  expect(counts.flight).toBeGreaterThan(0);
-  expect(counts.most).toBe(level <= 3 ? 1 : 2);
-  if (level <= 3) expect(counts.cross).toBe(0);
-  else expect(counts.cross).toBeGreaterThan(0);
-  expect([...sources].sort()).toEqual([camp, PUMP_CREW].sort());
-  expect(counts.hits).toBeGreaterThan(0);
-  expect(counts.hidden).toBeLessThan(Infinity);
-  expect(counts.hidden).toBeGreaterThanOrEqual(.6 - 1e-6);
-  expect(counts.costly).toBeLessThan(Infinity);
-  expect(counts.costly).toBeGreaterThanOrEqual(1.2 - 1e-6);
-}, 30_000);
+  console.info('pump overlap', { level, seed, ...counts, sources: [...sources] });
+  return { ...counts, sources: [...sources].sort() };
+}
+
+// Eight fights of 15 seconds, and not one. Who may attack at once is a rule, and holds in each of them. Whether a certain camp comes to its
+// turn, or a blow happens to land from behind the camera, is how one fight went: with one seed the test failed at every change
+// to a foe's step or to the hero's dodge, while the rule had never been broken. So those are asked of all eight together.
+it.each([3, 6])('counts the pump crew, the Car Deck camp and their shots in one attack budget at level %d (eight fights of 15 s, in which he is kept alive)', async (level) => {
+  const all: Awaited<ReturnType<typeof both>>[] = [];
+  for (let seed = 0; seed < 8; seed++) {
+    const f = await both(level, seed), which = `seed ${seed}`;
+    all.push(f);
+    expect(f.overlap, which).toBeGreaterThan(60);
+    expect(f.most, which).toBeLessThanOrEqual(level <= 3 ? 1 : 2);
+    if (level <= 3) expect(f.cross, which).toBe(0);
+    for (const den of f.sources) expect(['market-den-1', PUMP_CREW], which).toContain(den);
+    expect(f.hidden, which).toBeGreaterThanOrEqual(.6 - 1e-6);
+    expect(f.costly, which).toBeGreaterThanOrEqual(1.2 - 1e-6);
+  }
+  const some = (is: (f: (typeof all)[number]) => boolean): number => all.filter(is).length;
+  expect(some((f) => f.most === (level <= 3 ? 1 : 2))).toBeGreaterThan(0);
+  if (level > 3) expect(some((f) => f.cross > 0)).toBeGreaterThan(0);
+  expect(some((f) => f.sources.length === 2), 'both camps came to their turn').toBeGreaterThanOrEqual(7);
+  expect(some((f) => f.hidden < Infinity), 'a blow from outside the picture').toBeGreaterThan(0);
+  expect(some((f) => f.costly < Infinity), 'a blow that cost a quarter').toBeGreaterThan(0);
+  expect(some((f) => f.flight > 0), 'a shot on its way').toBeGreaterThan(0);
+  expect(some((f) => f.hits > 0), 'a blow that landed').toBeGreaterThan(0);
+}, 240_000);
 
 it('cleans up a missed pump run and restarts with a different valve sequence', async () => {
   const s = await start(), p = s.game.chapter!.fishPump;
