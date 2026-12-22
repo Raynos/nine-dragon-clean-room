@@ -32,15 +32,15 @@ const run = (name: string, ...flags: string[]) => {
   return it;
 };
 
-test('four run at once, the fifth waits and is told for whom, and a killed one frees its slot', async () => {
+test('four long runs at once, the fifth waits and is told for whom, and a killed one frees its slot', async () => {
   for (const name of ['a', 'b', 'c', 'd']) make(name, 'go');
   make('e', '+e'); make('f', '+f');
-  const four = ['a', 'b', 'c', 'd'].map((name) => run(name));
+  const long = (name: string) => run(name, '--minutes', '9'), four = ['a', 'b', 'c', 'd'].map(long);
   await until(() => said().split('+').length === 5);
-  const fifth = run('e');
+  const fifth = long('e');
   await until(() => fifth.out.includes('Waiting'));
   expect(fifth.out).toMatch(/Waiting \d+ s for one of 4 slots, 0 ahead of you\. Running: .*\ba \(\d+ s\)/);
-  const sixth = run('f');
+  const sixth = long('f');
   await until(() => sixth.out.includes('Waiting'));
   expect(sixth.out).toContain('1 ahead of you');
   expect(said()).not.toMatch(/\+[ef]/);
@@ -51,14 +51,51 @@ test('four run at once, the fifth waits and is told for whom, and a killed one f
   expect(await Promise.all(four.slice(1).map(({ done }) => done))).toEqual([0, 0, 0]);
   // The killed one's vitest went with it.
   expect(said()).not.toContain('-a');
-});
+}, 120_000);
+
+test('a short run goes past long ones that wait, one short run at a time, and no long one takes its slot', async () => {
+  for (const name of ['a', 'b', 'c', 'd', 'w']) make(name, 'go');
+  make('n', '+n'); make('s', 'on');
+  const four = ['a', 'b', 'c', 'd'].map((name) => run(name, '--minutes', '9'));
+  await until(() => said().split('+').length === 5);
+  const waits = run('w', '--minutes', '9');
+  await until(() => waits.out.includes('Waiting'));
+  const first = run('s');
+  await until(() => said().includes('+s'));
+  const second = run('n');
+  await until(() => second.out.includes('Waiting'));
+  expect(second.out).toMatch(/for the short slot, 0 ahead of you, or one of 4 slots, 1 ahead of you/);
+  expect(said()).not.toMatch(/\+[wn]/);
+  writeFileSync(log, `${said()}on\n`);
+  expect(await Promise.all([first.done, second.done])).toEqual([0, 0]);
+  // The slot is free now, and the long one still waits.
+  await new Promise((next) => setTimeout(next, 1500));
+  expect(said()).not.toContain('+w');
+  writeFileSync(log, `${said()}go\n`);
+  expect(await Promise.all([...four, waits].map(({ done }) => done))).toEqual([0, 0, 0, 0, 0]);
+  // Whoever waits next is told how long the others took.
+  expect(readFileSync(join(work, 'tests/ended'), 'utf8').trim().split('\n').map((line) => JSON.parse(line).short)).toContain(true);
+}, 120_000);
 
 test('a run that takes too long is ended', async () => {
   make('slow', 'never');
   const slow = run('slow', '--minutes', '0.15');
   expect(await slow.done).not.toBe(0);
   expect(slow.out).toContain('Ended after 0.15 minutes');
-});
+}, 120_000);
+
+test('a run that says nothing for too long is ended, and so is one whose starter is gone', async () => {
+  make('hangs', 'never');
+  const hangs = spawnSync(process.execPath, [TOOL, 'tests/hangs.test.ts'], { cwd: work, env: { ...process.env, SLOTS_DIR: work, SILENT_MINUTES: '0.2' }, encoding: 'utf8' });
+  expect(hangs.status).toBe(124); expect(hangs.stderr).toContain('it had said nothing for 0.2 minutes');
+  // A shell that starts it, waits, and is killed. Its output goes to us, not to a file.
+  const shell = spawn('/bin/sh', ['-c', `"${process.execPath}" "${TOOL}" --minutes 9 tests/hangs.test.ts; true`], { cwd: work, env: { ...process.env, SLOTS_DIR: work } });
+  let out = ''; shell.stdout.on('data', (some) => { out += some; }); shell.stderr.on('data', (some) => { out += some; });
+  await until(() => said().split('+hangs').length === 3);
+  await new Promise((next) => setTimeout(next, 3500));
+  shell.kill('SIGKILL');
+  await until(() => out.includes('whoever started it is gone'));
+}, 120_000);
 
 test('it names the tests that reach a file, the nearest first', () => {
   writeFileSync(join(work, 'src/deep.ts'), 'export const deep = 1;');

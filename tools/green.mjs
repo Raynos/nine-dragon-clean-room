@@ -10,11 +10,10 @@
 // The last answer is kept in .vite/green/last.json.
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, symlinkSync, writeFileSync } from 'node:fs';
-import { setPriority } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import { quiet } from './ship/quiet.mjs';
 import { fetch, git, root, sleep, writeOut } from './ship/repo.mjs';
-import { inLine } from './ship/slots.mjs';
+import { TESTS, inLine } from './ship/slots.mjs';
 
 const has = (flag) => process.argv.includes(flag);
 const LAST = join(root, '.vite/green/last.json');
@@ -63,8 +62,7 @@ async function newest() {
   const last = existsSync(LAST) ? JSON.parse(readFileSync(LAST, 'utf8')) : {};
   if (has('--watch') && last.commit === commit) return;
   const folder = join(root, '.vite/green/tree');
-  setPriority(19);
-  const failed = await inLine('tests', 4, 'the green loop', () => quiet(() => {
+  const failed = await inLine('tests', TESTS, 'the green loop', () => quiet(() => {
     writeOut(commit, folder);
     if (!existsSync(join(folder, 'node_modules'))) symlinkSync(join(root, 'node_modules'), join(folder, 'node_modules'));
     return checkFolder(folder);

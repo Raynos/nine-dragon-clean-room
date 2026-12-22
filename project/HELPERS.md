@@ -50,8 +50,10 @@ Read this first, then your row in
 
 - About fifteen helpers share 18 cores. **Run tests only with**
   `node tools/test.mjs tests/a.test.ts`, never with `npx vitest`. Four runs go at once on the
-  whole Mac, in order of arrival, and the city's testers go before them. While you wait it
-  shows who is running. Ten minutes is the limit, unless you give `--minutes`.
+  whole Mac; the others wait in line, first come first served, and are told how long the last
+  ten took. A fifth slot is for up to 3 files and ends after 3 minutes: name few files and you
+  get it by yourself. For something longer add `--minutes 10`. A run that says nothing for 5
+  minutes is ended.
 - `node tools/test.mjs --for src/a.ts` names the tests that reach a file, the nearest first.
   Run the near ones. The whole suite is the green loop's job.
 - Start your own long jobs with `nice -n 9`, but never the city's testers.
