@@ -54,11 +54,27 @@ then draw and test from there. Work in that folder and commit it, not in a tempo
 One person owns each of `city/`, `upper/` and `under/`. The tester has changes the under
 city needs, in `under/patch_ts.py` and `under/scene.py`: see UNDER-CITY.md.
 
+**Read [TESTER-FAULTS.md](big/TESTER-FAULTS.md) before you trust any test.** Both testers
+pass some junk that should fall. A repair is under way. No part counts as standing until it
+passes the repaired tester.
+
 **Use the fast collapse tester**, through `stand.py` in `big/tools/collapse-fast/`. It is
 about twice as fast on the new city. Run the old one once more before the final verdict: the
 two count differently on the whole city (10,997 blocks fall in the new, 12,511 in the old).
 The README there says why. That is about three blocks in ten of an early draft of the whole
 city, so the Join lane is real work.
+
+## Small things still open
+
+- Dragon Gate Square, where the player starts, has no boss. The other 23 districts have one.
+  Ask the owner.
+- Ren Tao's head: the free one goes ahead unless the owner says he wants Epic's.
+- Guesses in the build plan the owner has not seen: awnings, nets and water save you from a
+  fall; the empty tower may repeat its rooms; 30 frames a second on a plain laptop.
+- In M16 Tao tells Zhen only "Go and knock." That is on purpose. Don't put the truth back.
+- The names, signs and shouts need a native speaker. Nobody has checked them.
+- The owner's picture page is public and spoils the story. Nothing made from Epic's person
+  goes on it.
 
 ## Rules
 
