@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T10:05:52.160767+00:00",
+  "updated": "2026-12-22T10:09:31.802666+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -16529,10 +16529,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Static decorative prototype; not operational or gameplay",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hammerfall-trestle-foundry-stock-trestle",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward"
+      ]
     },
     {
       "id": "furnace-ward.heavy-workbench",
@@ -20547,10 +20550,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein-cable-cross",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dragon-vein-river-forge-06-cantilever-tray-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein-cable-cross"
+      ]
     },
     {
       "id": "dragon-vein-cable-cross.vertical-conduit-sleeve",
@@ -30590,6 +30596,51 @@
     }
   ],
   "packs": [
+    {
+      "name": "Hammerfall 05 | Foundry Stock Trestles",
+      "desc": "Twin splayed iron trestles with true open bracing, grounded cast feet and fixed slotted stock bars. Three verified art LODs and an exact same-camera original FW05 comparison. No load rating or integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hammerfall-trestle-foundry-stock-trestle",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/hammerfall-trestle-foundry-stock-trestle-1.webp",
+      "morePreviews": [
+        "previews/hammerfall-trestle-foundry-stock-trestle-2.webp",
+        "previews/hammerfall-trestle-foundry-stock-trestle-3.webp",
+        "previews/hammerfall-trestle-foundry-stock-trestle-4.webp",
+        "previews/hammerfall-trestle-foundry-stock-trestle-5.webp",
+        "previews/hammerfall-trestle-foundry-stock-trestle-6.webp",
+        "previews/hammerfall-trestle-foundry-stock-trestle-7.webp",
+        "previews/hammerfall-trestle-foundry-stock-trestle-8.webp",
+        "previews/hammerfall-trestle-foundry-stock-trestle-9.webp"
+      ]
+    },
+    {
+      "name": "River Forge 06 Cantilever Tray · Dragon Vein",
+      "desc": "Three patinated forged cantilevers with recurved scrolls, eleven open cross slats, upturned rails and bronze touches. Three tiers preserve archived wall envelope, 30mm inset and six old mount datums. Actual native forge-wall placement and the matched historic source replay. Decorative art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dragon-vein-river-forge-06-cantilever-tray-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-dragon-vein-river-forge-06-cantilever-tray-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-dragon-vein-river-forge-06-cantilever-tray-v2-2.webp",
+        "previews/ultra-dragon-vein-river-forge-06-cantilever-tray-v2-3.webp",
+        "previews/ultra-dragon-vein-river-forge-06-cantilever-tray-v2-4.webp",
+        "previews/ultra-dragon-vein-river-forge-06-cantilever-tray-v2-5.webp",
+        "previews/ultra-dragon-vein-river-forge-06-cantilever-tray-v2-6.webp",
+        "previews/ultra-dragon-vein-river-forge-06-cantilever-tray-v2-7.webp",
+        "previews/ultra-dragon-vein-river-forge-06-cantilever-tray-v2-8.webp",
+        "previews/ultra-dragon-vein-river-forge-06-cantilever-tray-v2-9.webp",
+        "previews/ultra-dragon-vein-river-forge-06-cantilever-tray-v2-10.webp"
+      ]
+    },
     {
       "name": "Paper Lantern • Old Book Alley fascia",
       "desc": "P1 Old Book Alley fascia in indigo enamel, clipped walnut and satin brass with genuine raised book relief, preserved bilingual name and archived center mount. Three native-tested LODs and byte-proven showroom comparisons in an authored bookshop frontage.",
