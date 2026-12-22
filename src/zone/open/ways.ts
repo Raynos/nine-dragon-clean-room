@@ -9,6 +9,6 @@ export default {
   begin(o) {
     const { ways = [], spots } = o.ground, doors = ways.flatMap((w) => { const at = typeof w.from === 'string' ? spots?.[w.from]?.at : w.from; if (!at) console.warn(`${o.place}: no spot for its way out ${w.id}`); return at ? [{ ...w, at }] : []; }); if (!doors.length) return;
     o.marks(doors.map(({ id, at, name }) => ({ id, kind: 'door' as const, at, name, rim: true })));
-    o.offers(doors.map((d) => ({ id: d.id, at: d.at, reach: 1.8, word: `Go to ${d.name}`, press: () => o.goes(d.to, d.spot) })));
+    o.offers(doors.map((d) => ({ id: d.id, at: d.at, reach: 1.5, word: `Go to ${d.name}`, press: () => o.goes(d.to, d.spot) })));
   },
 } satisfies Part;
