@@ -53,6 +53,7 @@ def railway(LAN):
     for n in ('W1','W2','E1'):      # their feet go 3 m deeper into the rock: 4 m sheared under the tall legs in small blocks (147%)
         for q in (-1,1): F_=P[IX[f'line.{n}.foot{q}']]; F_['size']=(F_['size'][0],F_['size'][1]+3.,F_['size'][2]); F_['c']=(F_['c'][0],F_['c'][1]-1.5,F_['c'][2])
     F_=P[IX['line.W2.foot-1']]; F_['c']=(F_['c'][0]-.8,F_['c'][1],F_['c'][2]-.8)      # its south-east corner hung over the cliff, 9% of it. The leg stays where it is
+    l=P[IX['line.W2.leg-1.0']]; b0=F_['c'][1]-F_['size'][1]/2; t0=-70.15; t1=l['c'][1]+l['size'][1]/2; F_['c']=(F_['c'][0],(b0+t0)/2,F_['c'][2]); F_['size']=(F_['size'][0],t0-b0,F_['size'][2]); l['c']=(l['c'][0],(t0+t1)/2,l['c'][2]); l['size']=(l['size'][0],t1-t0,l['size'][2])      # its top lies under the ground (-70) and the leg goes down to it: standing 0.6 m out, it left 0.5 m beside the steps to Kitchen Line's door
     # W1 stands at the corner of a cliff: one raft under both legs, wholly in the ground, cast in three parts. The leg by the edge had 162 MN in the storm on 9 x 9 m, and the rock in front of it would have had to hold together at 0.91 MPa.
     x0,x1,bed,top=-101.75,-88.25,-194.,-186.9
     for nm,z0,z1 in (('line.W1.foot1',-13.,-3.83),('line.W1.tie',-3.83,2.43),('line.W1.foot-1',2.43,11.3)):
