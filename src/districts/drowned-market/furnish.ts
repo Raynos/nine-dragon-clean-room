@@ -13,6 +13,7 @@ import { stall } from '../../one/m4/drum';
 import { P, type Paint, type V3 } from '../../one/m4/paints';
 import { prints } from '../../one/m4/prints';
 import { stock } from '../../one/m4/stock';
+import { hanging, hungThings } from './hanging';
 import { round } from './where';
 
 const RAD = Math.PI / 180, Z = 15, BULB: Paint = { scan: 'plain', tint: WARM, glow: 0.7 };
@@ -43,7 +44,7 @@ export function furnish(s: Set4): Left {
     s.solids.push({ x, y: 0.4, z, hx: 1, hy: 0.4, hz: 0.45, rot: turn('y', a), tone: 'wall' }); tables.push({ x, z, a });
   }
   for (let k = 0; k < 12; k++) if (k % 6) { const deg = k * 30, [x, z] = round(deg, 14); shape.at([x, TOP, z], deg + 180, () => goods(s, k)); loads.push(...laid(k)); }
-  loads.push(...afloat()); return { tables, loads };
+  loads.push(...afloat(), ...hungThings()); return { tables, loads };
 }
 /** what is a thing and no box: stools, the painted sign, her poster */
 export const loose = async ({ tables, loads }: Left): Promise<THREE.Object3D[]> => [
@@ -111,7 +112,7 @@ const CANVAS: readonly (readonly [number, number, number])[] = [[0.26, 0.28, 0.1
 /** In the dark along the wall: more of the same blocks, smaller, each with a low lamp before it and an awning over it;
  *  and flat boats, tied up between the pillars. `open`: the market is held, and a paper lantern burns under every awning. In mission 4 it is not */
 export function market(s: Set4, open = false): void {
-  const { shape } = s; signs(s);
+  const { shape } = s; signs(s); hanging(s, open);
   for (let k = 0; k < 32; k++) {
     // (free: where he comes in from the two stairs and through the three arches)
     const deg = k * 11.25 + 5.6, off = (a: number): number => Math.abs(((deg - a + 540) % 360) - 180); if (k % 3 === 2 || [0, 180, 61.9, -118.1, -129.4].some((a) => off(a) < 11)) continue;
