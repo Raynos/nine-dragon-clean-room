@@ -1,6 +1,7 @@
 """Can he walk it?   python walk.py [try]
 JOIN_DIR says which city: a joined one, or a folder with one plain build in it (where scene.py has run).
 A walker half a metre wide, who steps 0.5 m up or down and needs 1.9 m of air (the game's own body: src/metrics.ts), goes over everything that is drawn, dressing and all (walk.c). He uses no lift, no ladder, no glide and no climbing.
+A way counts only where it is 0.9 m clear everywhere (wide.py).
 On a stair two or three treads lie in one half-metre column, so there 0.55 m between two columns is several small steps, not one high one.
 Bare rock steeper than the hero can walk, 52 degrees over the 2 m of the hill's grid, is no place to stand. SLOPE=0.839 (rise per run) asks the same for 40 degrees.
 Water (water.py) is never ground: what lies more than 0.5 m below it is no place to stand, up to 0.5 m he wades.
@@ -46,6 +47,7 @@ C[len(H):,1:4]=(O[:,[0,2,4]]+O[:,[1,3,5]])/2; C[len(H):,4:7]=(O[:,[1,3,5]]-O[:,[
 rails=np.array([[0,x,(lo+hi)/2,z,l,(hi-lo)/2,w,math.cos(a),math.sin(a),0,0,0] for q in P if q['id'].endswith('rail') for x,z,l,w,a,lo,hi in boxes(q,.5)],float).reshape(-1,12)      # the rails of stairs are sloping bars, cut here into pieces of half a metre
 B=np.vstack([B,C,rails,WB]).astype(np.float32)
 t_=tread(B,G,D); print(NAME,'\n','\n '.join(l for l in t_.split('\n') if not l.startswith('water ')))
+if os.environ.get('NARROW')!='1': import wide; print(' '+wide.narrow(D).replace('\n','\n '))      # what he only gets to through less than 0.9 m isn't reached; NARROW=1 counts it as before
 told=[l.split() for l in t_.split('\n') if l.startswith('water ')]; water.write(D+'/water.json',V['id'],WB,[(int(c),float(d),int(e)) for _,_,c,d,e in told])
 n,nc,col,Y,K=read(D); first=np.searchsorted(col,np.arange(1000*1000+1))
 def spot(x,y,z,r=1.5,up=.7):

@@ -69,6 +69,22 @@ if SE_ and SE_['version']==V['id']:
 SR_=json.load(open(D+'/share.json')) if os.path.exists(D+'/share.json') else None
 if SR_ and SR_['version']==V['id']:
     four+=[f"**Tested as drawn, for the lock: {int(SR_['share'])}%** of {SR_['pieces']:,} pieces. {SR_['safe']:,} are as drawn or on the",f"safe side, {SR_['rails']:,} are rails, accepted by name with the weight of open bars, and {SR_['summed']:,} of",f"{SR_['bolted']:,} beams held in the rock have a sum by hand{'' if SR_['bolts'] else ' (not worked out yet)'}. Still open: {SR_['weight']:,} pieces",f"weigh less in the test than drawn, {SR_['other']:,} are deeper, stronger or bigger there.",'','| Rule    | Owner    | Part           | Kind       | Pieces | Test / drawn |','|---------|----------|----------------|------------|-------:|-------------:|']+[f"| {q['rule']:7s} | {q['own']:8s} | {q['part'][:14]:14s} | {q['kind'][:10]:10s} | {q['n']:6,} | {q['off']:12} |" for q in SR_['rows'][:30]]+['']
+WD_=json.load(open(D+'/wide.json')) if os.path.exists(D+'/wide.json') else None
+if WD_ and WD_['version']==V['id']:
+    mw=[q for q in WD_['ways'] if q['main']]; red=[q for q in mw if not q['ok']]
+    four+=[f"**How wide the ways are.** A way counts only where it is {WD_['body']} m clear everywhere; the main ways need {WD_['main']:.0f} m, and 1.5 m on stairs.",f"{len(mw)-len(red)} of {len(mw)} main ways have that. The narrow places of the others, each one that no other",'way goes round (right to about 0.15 m):','','| Main way              | Width, m | Where (x, height, z)  | Long, m |','|-----------------------|---------:|-----------------------|--------:|']
+    sh=lambda t:re.sub(r'^the ','',t).replace('floor of the gorge, beside the open river','gorge floor').replace('highest place he reaches','highest roof')
+    for q in mw:
+        if q not in red: four.append(f"| {sh(q['to'])[:21]:21s} |    wide  | {'':21s} | {'':7s} |"); continue
+        for h in sorted(q['narrow'],key=lambda h:h['width'])[:8]: four.append(f"| {sh(q['to'])[:21]:21s} | {h['width']:8} | {str(tuple(round(v) for v in h['at'])):21s} | {h['metres']:7} |")
+    four+=['','Doors and stairs inside houses need 1.2 m; they are not drawn yet, so nothing is said about them.','']
+ST_=json.load(open(D+'/stops.json')) if os.path.exists(D+'/stops.json') else None
+if ST_ and ST_['version']==V['id']:
+    gp=lambda q:f"only {q['width']} m wide"+(' beside '+' and '.join('`'+v+'`' for v in q['by']) if q['by'] else ', between edges') if 'width' in q else ('stopped by '+' and '.join('`'+v+'`' for v in q['by'])) if q['by'] else f"no floor for {q['along']} m along and {abs(q['up'])} m {'up' if q['up']>=0 else 'down'}, to `{q['piece']}`"
+    four+=[f"**Places of the missions he does not reach: {len(ST_['places'])}.** The first thing on the way that stops him, and whose it is:",'']
+    for r in ST_['places']: four+=textwrap.wrap(f"- {r['place'][0].upper()+r['place'][1:]} (M{r['missions'].replace(' ',', ')}): "+(f"{r['owner']}, at {at(r['at'])}, {gp(r)}"+(f"; {r['links']-1} more behind it" if r['links']>1 else '') if 'along' in r else r['how'])+'.',110,subsequent_indent='  ',break_long_words=False,break_on_hyphens=False)
+    four+=['',f"**Closed homes: {ST_['shut']:,}.** The single links that would open most of them:",'','| Owner    | Homes | Behind | Where (x, height, z)  | To                       |','|----------|------:|-------:|-----------------------|--------------------------|']
+    four+=[f"| {r['owner'][:8]:8s} | {r['homes']:5,} | {r['behind']-r['homes']:6,} | {str(tuple(round(v) for v in r['at'])):21s} | {r['piece'][:24]:24s} |" for r in ST_['links'][:11] if r['at']]+['','"Homes" open by this link alone; those "behind" it need another one as well.','']
 OWES={'the station, its hall':'skeleton','the station, its platform':'skeleton','the terminus in the rock':'skeleton','the company lift':'skeleton','the storm doors':'skeleton','the burial wall and stair':'under','the water main':'upper','the cells':'upper','the New Tower, floor 40':'upper'}      # the lead's decision of 22 December
 HF_=D+'/homeways.json'
 if os.path.exists(HF_):

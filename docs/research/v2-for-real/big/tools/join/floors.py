@@ -54,6 +54,7 @@ def foot(p,at,far=1.5):
     return b and b[1]
 def places(F,P=(),at=None,every=None):
     """every: the same lookup over all ground, also what he does not reach"""
+    steps={q['id'] for q in P if q['kind']=='flight'}
     out=[]
     for n,m,r,lo,hi in PLACES:
         l=[q for q in F if r and re.search(r,q['id']) and lo<=q['at'][1]<=hi]; ok=sum(q['how']=='reached' for q in l); out.append(dict(place=n,missions=m,floors=len(l),reached=ok,how='not in the model' if not r else 'no floor to stand on' if not l else 'reached' if ok else 'cut off'))
@@ -65,7 +66,7 @@ def places(F,P=(),at=None,every=None):
             continue
         if at and r_.get('point'): r_['stand']=r_['point']
         elif at and l:      # the floor nearest the middle of the place, of those he reaches if he reaches any: both walkers go to this one
-            l=[q for q in l if q['how']=='reached'] or l; c=np.mean([q['at'] for q in l],axis=0); l=sorted(l,key=lambda q:math.dist(q['at'],c)); r_['stand']=next((s for s in (foot(q['at'],at if ok else every) for q in l[:40]) if s),None)
+            l=[q for q in l if q['how']=='reached'] or l; c=np.mean([q['at'] for q in l],axis=0); l=sorted(l,key=lambda q:(q['id'] in steps or bool(re.search(r'flight\d*$',q['id'])),math.dist(q['at'],c)))      # a landing or a floor before a flight of steps, where nobody waits; r_['stand']=next((s for s in (foot(q['at'],at if ok else every) for q in l[:40]) if s),None)
             if n=='the start square': r_['stand']=foot((-9.1,0.,75.6),at) or r_['stand']      # where the game begins, not the middle of all streets at 0
             if r_['how']!='reached' and any(planned(q['at']) for q in l[:40]): r_['how']='planned'
             if r_['stand'] is None: r_['fault']='no floor within 1.5 m of the point'
