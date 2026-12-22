@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T09:32:12.702968+00:00",
+  "updated": "2026-12-22T09:34:49.595533+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -3748,10 +3748,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-siltmark-pile-forest",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/saltlamp-18-pile-forest-floodlight",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-siltmark-pile-forest"
+      ]
     },
     {
       "id": "pile-forest.rebar-end-cover",
@@ -17435,10 +17438,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/laundromat",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-keel-folding-counter-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/laundromat"
+      ]
     },
     {
       "id": "laundromat.open-lattice-laundry-basket",
@@ -17851,10 +17857,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/civic-maintenance",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pump-cathedral-flood-atlas-cabinet-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/civic-maintenance"
+      ]
     },
     {
       "id": "civic-maintenance.static-decorative-pipe-support",
@@ -28055,10 +28064,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainfilm-relief-panels",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-quiet-jade-36-celadon-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainfilm-relief-panels"
+      ]
     },
     {
       "id": "ultra-rainfilm-relief-panels.salt-painted-corrugation",
@@ -30437,6 +30449,81 @@
     }
   ],
   "packs": [
+    {
+      "name": "Morning Keel • Taiping Wash Folding Station",
+      "desc": "Oil-worn ash and teak worktop, enameled folding trestles with open clearances, sculpted folded and rolled linen, and a hanging towel with a turned cloth edge. Exact footprint and room placement; standalone art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-keel-folding-counter-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-morning-keel-folding-counter-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-morning-keel-folding-counter-v2-2.webp",
+        "previews/ultra-morning-keel-folding-counter-v2-3.webp",
+        "previews/ultra-morning-keel-folding-counter-v2-4.webp",
+        "previews/ultra-morning-keel-folding-counter-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Quiet Jade 36 Celadon Relief · Eighteen Steps",
+      "desc": "Thirty-six physically crowned celadon squares, six low-relief botanical stamps, true inset grout and soft glaze crazing. Three metric tiers preserve the 1.20m module and joining seams, with actual adjacent-panel staging and byte-exact historical camera match. Standalone ceramic art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-quiet-jade-36-celadon-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-eighteen-steps-quiet-jade-36-celadon-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-eighteen-steps-quiet-jade-36-celadon-v2-2.webp",
+        "previews/ultra-eighteen-steps-quiet-jade-36-celadon-v2-3.webp",
+        "previews/ultra-eighteen-steps-quiet-jade-36-celadon-v2-4.webp",
+        "previews/ultra-eighteen-steps-quiet-jade-36-celadon-v2-5.webp",
+        "previews/ultra-eighteen-steps-quiet-jade-36-celadon-v2-6.webp",
+        "previews/ultra-eighteen-steps-quiet-jade-36-celadon-v2-7.webp",
+        "previews/ultra-eighteen-steps-quiet-jade-36-celadon-v2-8.webp",
+        "previews/ultra-eighteen-steps-quiet-jade-36-celadon-v2-9.webp",
+        "previews/ultra-eighteen-steps-quiet-jade-36-celadon-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Saltlamp 18 | Pile Forest Twin Floodlight",
+      "desc": "Splayed four-contact stand, twin recessed spun reflector housings, real open grilles and separate emissive optic surfaces. Three verified runtime LODs and exact matched same-camera original comparison. Static art only; no dynamic lamp or integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/saltlamp-18-pile-forest-floodlight",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/saltlamp-18-pile-forest-floodlight-1.webp",
+      "morePreviews": [
+        "previews/saltlamp-18-pile-forest-floodlight-2.webp",
+        "previews/saltlamp-18-pile-forest-floodlight-3.webp",
+        "previews/saltlamp-18-pile-forest-floodlight-4.webp",
+        "previews/saltlamp-18-pile-forest-floodlight-5.webp",
+        "previews/saltlamp-18-pile-forest-floodlight-6.webp",
+        "previews/saltlamp-18-pile-forest-floodlight-7.webp",
+        "previews/saltlamp-18-pile-forest-floodlight-8.webp",
+        "previews/saltlamp-18-pile-forest-floodlight-9.webp"
+      ]
+    },
+    {
+      "name": "Flood Atlas • C-27 closed utility cabinet",
+      "desc": "Lower-city municipal enclosure with weathered oxide-red cast panels, a shaped drip cap, a legible authority plaque and fourteen recessed metal louvers with fully closed backing. Three native-tested LODs and the measured original source-replay fit.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pump-cathedral-flood-atlas-cabinet-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pump-cathedral-flood-atlas-cabinet-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pump-cathedral-flood-atlas-cabinet-v2-2.webp",
+        "previews/ultra-pump-cathedral-flood-atlas-cabinet-v2-3.webp"
+      ]
+    },
     {
       "name": "Taiping Ward • Willow Joinery No. 08 trestle bench",
       "desc": "Original-fit carpentry workbench with hand-rubbed oiled grain, six true chamfered working bores, walnut bowtie repairs, a pinned stretcher, shaped raked legs and old oxblood apron with shop brass. Three validated geometric tiers, fresh proof and exact same-camera donor comparison. No gameplay.",
@@ -50350,6 +50437,25 @@
   ],
   "integrationHandoff": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/handoff-index.json",
   "verificationScenes": [
+    {
+      "name": "West Market · Salt and Ice",
+      "desc": "Five actual nearby-detail imports on a fictional fishmonger frontage: Copper Carp sign, Jade Bell shutter, Morrow Ice chest, Lau washstand and Golden Ear counter scale. Three native viewpoints check visually grounded placement and original storefront dressing. Static art test; not gameplay or a new pack count.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/verification-scenes/west-market-salt-and-ice-art-proof.zip",
+      "previews": [
+        {
+          "path": "previews/west-market-salt-and-ice-street-altitude.webp",
+          "label": "Whole street frontage: five real GLBs"
+        },
+        {
+          "path": "previews/west-market-salt-and-ice-fishmonger.webp",
+          "label": "Counter-height view: scale, washstand and ice chest"
+        },
+        {
+          "path": "previews/west-market-salt-and-ice-under-awning.webp",
+          "label": "Opposite sidewalk: enamel blade and open folding shutters"
+        }
+      ]
+    },
     {
       "name": "Sky Docks · Quay Seven Stores",
       "desc": "Five verified near-detail GLBs on an original suspended dock: cargo crane, sling stand, rope coils, stores cage and crate cradle. The stage confirms a shared deck datum and disjoint prop bounds from three viewpoints. Static art test; not gameplay or a new pack count.",
