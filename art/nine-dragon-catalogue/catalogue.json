@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T02:17:45.469186+00:00",
+  "updated": "2026-12-22T02:19:11.254402+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1646,10 +1646,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical asset prototype; independent native near/mid validation; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-orchard-court",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-larkspur-harvest-basket-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-orchard-court"
+      ]
     },
     {
       "id": "pear-garden.rain-irrigation-line",
@@ -2765,10 +2768,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-last-bell-station",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-last-bell-regulator-047-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-last-bell-station"
+      ]
     },
     {
       "id": "ghost-station.decommissioned-train-bench",
@@ -29012,6 +29018,37 @@
     }
   ],
   "packs": [
+    {
+      "name": "Larkspur • split-cane harvest basket",
+      "desc": "Pear Garden original rebuilt with open split-cane weave, printed orchard tag, removable picking tray and six seated pears. Three native detail tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-larkspur-harvest-basket-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-larkspur-harvest-basket-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-larkspur-harvest-basket-v2-2.webp",
+        "previews/ultra-larkspur-harvest-basket-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Last Bell No. 047 • municipal rail regulator",
+      "desc": "Single wall clock with original railway-enamel dial, real casting and three independently pivoted hands. Native tests sampled all 648 hand poses across near/mid/far, with no triangle crossings.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-last-bell-regulator-047-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-last-bell-regulator-047-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-last-bell-regulator-047-v2-2.webp",
+        "previews/ultra-last-bell-regulator-047-v2-3.webp",
+        "previews/ultra-last-bell-regulator-047-v2-4.webp"
+      ]
+    },
     {
       "name": "Kingfisher Glassworks • Frit Garden tray",
       "desc": "A hand-formed, handled Glass Market tray with physical millefiori slices, twisted glass grip threads and crossed filigrana. Lower detail tiers preserve both grip openings and bake progressively smaller canes.",
