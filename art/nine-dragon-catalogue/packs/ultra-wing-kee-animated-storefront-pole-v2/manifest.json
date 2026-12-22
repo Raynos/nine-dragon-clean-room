@@ -1,0 +1,23 @@
+{
+  "near": {
+    "file": "models/wing-kee-spiral.near.glb",
+    "bytes": 361576,
+    "triangles": 8812,
+    "sha256": "880768a64f9cfb72f42901a33e21f50f485bf0586ef7ce6986b093541b498f4a",
+    "drawPrimitives": 12
+  },
+  "mid": {
+    "file": "models/wing-kee-spiral.mid.glb",
+    "bytes": 233648,
+    "triangles": 6748,
+    "sha256": "d414a8b57fdecabbaab21a6e971f8dc5344a7a5c4dafd0a49fdf127e9c7820e7",
+    "drawPrimitives": 12
+  },
+  "far": {
+    "file": "models/wing-kee-spiral.far.glb",
+    "bytes": 156132,
+    "triangles": 4832,
+    "sha256": "4229798360b4fc0cb9b702bb467c6eda5c3c3c0fb81158d5f6ef934f8b180726",
+    "drawPrimitives": 12
+  }
+}

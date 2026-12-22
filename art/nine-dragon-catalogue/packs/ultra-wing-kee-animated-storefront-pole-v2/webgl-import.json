@@ -1,0 +1,47 @@
+{
+  "far": {
+    "triangles": 4832,
+    "primitives": 12,
+    "textureCount": 4,
+    "version": "186",
+    "clips": [
+      {
+        "name": "Spin",
+        "duration": 4,
+        "tracks": 1
+      }
+    ],
+    "renderCalls": 23,
+    "sourceSHA256": "4229798360b4fc0cb9b702bb467c6eda5c3c3c0fb81158d5f6ef934f8b180726"
+  },
+  "mid": {
+    "triangles": 6748,
+    "primitives": 12,
+    "textureCount": 4,
+    "version": "186",
+    "clips": [
+      {
+        "name": "Spin",
+        "duration": 4,
+        "tracks": 1
+      }
+    ],
+    "renderCalls": 23,
+    "sourceSHA256": "d414a8b57fdecabbaab21a6e971f8dc5344a7a5c4dafd0a49fdf127e9c7820e7"
+  },
+  "near": {
+    "triangles": 8812,
+    "primitives": 12,
+    "textureCount": 4,
+    "version": "186",
+    "clips": [
+      {
+        "name": "Spin",
+        "duration": 4,
+        "tracks": 1
+      }
+    ],
+    "renderCalls": 23,
+    "sourceSHA256": "880768a64f9cfb72f42901a33e21f50f485bf0586ef7ce6986b093541b498f4a"
+  }
+}

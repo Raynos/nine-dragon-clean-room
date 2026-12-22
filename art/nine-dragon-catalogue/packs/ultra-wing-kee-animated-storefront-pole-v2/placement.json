@@ -1,0 +1,16 @@
+{
+ "canonicalTarget":"barber-shop.helical-barber-pole-and-sign",
+ "canonicalPack":"barber-shop",
+ "canonicalSourceArchiveGitBlob":"a1c8c8039f6ea1b46e228228e25be1e64838d65f",
+ "canonicalPackageDeclaredModule":"modules/shop-pole-light.glb",
+ "comparisonSourceSubsetGeometry":"helical tube, metallic caps, two wall rods, printed OPEN board and two original hang wires from build.py, original transforms and generated printed maps, no unrelated lights; rebased",
+ "sourceSubsetLocallyRebuiltSHA256":"23e5923e7046ed10c771f8fa822227f00b39fea5940c688213c213082ed6895e",
+ "authoringOriginInOriginalRoomXYZ_ZUp_M":[1.29,-2.175,1.49],
+ "runtimeTranslationInOriginalGLTFRoom":[1.29,1.49,2.175],
+ "rotorNode":"WingKee_DrumPivot",
+ "placardNode":"WingKee_OpenPlacard",
+ "clipName":"Spin",
+ "clipPeriodS":4.0,
+ "fit":"Relative assembly envelope up to 5.434mm different from the old source subset. Barrel pushed 33mm outward and sleeve radius reduced to clear the original wall face; bracket position compensates. Old OPEN door signage remains in its doorway.",
+ "notes":"Z-up source, Y-up glTF, front +Z. Wall and door are preview context, not shipped. Start Spin in repeat mode in the integrating engine. No in-game integration performed."
+}

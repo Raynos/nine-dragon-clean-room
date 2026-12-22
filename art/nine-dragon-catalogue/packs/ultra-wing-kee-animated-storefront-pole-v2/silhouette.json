@@ -1,0 +1,18 @@
+{
+  "method": "Orthographic binary silhouettes of native reimported geometry. 800\u00d7660, 609 px/m; right-front, left-rear, low raking side. IoU, not a surface/material rating.",
+  "nearVsmid": [
+    0.99907,
+    0.99827,
+    0.9986
+  ],
+  "nearVsfar": [
+    0.99904,
+    0.99846,
+    0.99708
+  ],
+  "nearVsDonor": [
+    0.76227,
+    0.74425,
+    0.74647
+  ]
+}
