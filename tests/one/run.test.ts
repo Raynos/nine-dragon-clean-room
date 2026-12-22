@@ -37,6 +37,10 @@ describe('the first mission', () => {
     // (the broken one: it stood on the end screen, beside "Play again")
     expect(d.run.goals).toEqual({ standing: [], now: null }); expect(d.visit.quests.standing().map((l) => l.step.text)).toEqual([HANDS]); expect(d.of('done').map((e) => (e as { step: string }).step)).toEqual(['roof', 'car', 'stand']);
   });
+  it('keeps what he has done to a head he has not beaten, over a closed page, for that beat alone and until it is done', async () => {
+    const own = shelf(), d = await (await new Desk(own).begin()).to('fight'); expect(d.asked!.left!.get()).toBeNull(); d.asked!.left!.set({ share: 0.4, at: 1200 }); d.visit.keep();
+    const e = await new Desk(own).begin(); expect(e.run.beat.id).toBe('fight'); expect(e.asked!.left!.get()).toEqual({ share: 0.4, at: 1200 }); const old = e.asked!; await e.done(); expect(e.asked!.left!.get()).toBeNull(); expect(old.left!.get()).toBeNull(); old.left!.set({ share: 0.2, at: 1 }); expect(old.left!.get()).toBeNull();
+  });
   it('begins the same beat again when he has lost it, after a moment, and says how often', async () => {
     const d = await (await new Desk().begin()).to('ten'), n = d.started.length; d.says = 'lost'; d.run.tick(0.1); expect(d.run.phase).toBe('fell'); expect(d.started).toHaveLength(n); for (let i = 0; i < 25; i++) d.run.tick(0.1); await d.rest();
     expect(d.started.slice(n)).toEqual(['ten']); expect(d.asked).toMatchObject({ tries: 1, fresh: true }); d.says = 'lost'; d.run.tick(0.1); for (let i = 0; i < 25; i++) d.run.tick(0.1); expect(d.asked!.tries).toBe(2); await d.done(); expect(d.run.beat.id).toBe('ho'); expect(d.asked).toMatchObject({ tries: 0, fresh: false });

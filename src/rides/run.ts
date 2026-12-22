@@ -123,6 +123,16 @@ export class Run {
     this.rises();
   }
   private kingHp = Infinity;
+  /** what is left of the King (0 to 1), as it stays when he himself falls */
+  get kingLeft(): number { const k = this.king; return k ? clamp(Math.min(k.hp, this.kingHp) / k.maxHp, 0, 1) : 1; }
+  /** The page was closed in the middle of it: the train is as far along as it was, the two of them stand on its last roof, and he keeps his wounds. Both, because
+   *  the ride says how far he can be cut in each part of it. False: it could not be done, and it begins at the start */
+  resumes({ at, share }: { at: number; share: number }): boolean {
+    const { king, ride, roofs, course, hero } = this, { aboard, to } = ride; if (!king || king.yielded) return false; ride.aboard = null; ride.to = null;
+    if (!ride.bring(1, course.end - clamp(at, course.start, course.end - 60), { x: 0, y: -9e3, z: 0 })) { ride.aboard = aboard; ride.to = to; return false; }
+    const his = roofs.point(NINE, 0, 4), mine = roofs.point(NINE, 0, -3), { yaw } = ride.cars[NINE].pose; hero.teleport({ ...mine, y: mine.y + 0.05 }, yaw); king.carry(() => his, 0); king.facing = yaw + Math.PI; ride.aboard = NINE; this.frame.goes(NINE); this.stood = { car: NINE, z: -3 };
+    this.here = about(course, this.at).stretch; this.kingHp = king.hp = Math.max(1, Math.round(king.maxHp * share)); return true;
+  }
   private moved(): void {
     const { hero } = this, by = this.rides.tick(hero);
     if (by) this.onTurn?.(by);

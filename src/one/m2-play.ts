@@ -82,12 +82,14 @@ const oneMinute: Beat = ({ game }) => { gone(game); const him = king(game); him.
 
 // ---------------------------------------------------------------- the roof
 const roof = (game: Game): TrainGame => game as unknown as TrainGame;
-const beats: Beat = ({ game }) => {
-  const g = roof(game), { run } = g, fell = run.falls; let won = 0, ducked = 0; run.passing.on((e) => { if (e.type === 'ducked') ducked++; });
+const beats: Beat = ({ game, left }) => {
+  const g = roof(game), { run } = g, fell = run.falls; let won = 0, ducked = 0;
+  // (the page was closed in the middle of it: what he has cut stays cut, and the train is where it was)
+  const was = left?.get(); if (was && !run.falls && run.kingLeft === 1 && run.resumes(was)) g.put(); run.passing.on((e) => { if (e.type === 'ducked') ducked++; });
   return {
     // (the first beams of every try: what to press, for as long as there is time to press it)
     get prompt() { return ducked < 3 && !run.king!.yielded && g.beam !== null ? { press: 'dodge' as const, text: 'Get down' } : null; },
-    tick(dt) { if (run.falls > fell && run.black > 0.6) return 'lost'; if (run.king!.yielded) { won += dt; return won > 1.8 ? 'done' : 'on'; } return 'on'; }, stop() {},
+    tick(dt) { if (run.kingLeft < 1 && !run.king!.yielded) left?.set({ share: run.kingLeft, at: run.ride.s }); if (run.falls > fell && run.black > 0.6) return 'lost'; if (run.king!.yielded) { won += dt; return won > 1.8 ? 'done' : 'on'; } return 'on'; }, stop() {},
   };
 };
 /** The train has come into the terminus while the picture was black */

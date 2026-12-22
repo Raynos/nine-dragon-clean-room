@@ -13,7 +13,7 @@ import type { World } from '../zone/goals';
 import type { Keeper } from '../zone/keeper';
 import type { Quest } from '../zone/quest';
 import type { Visit } from '../zone/visit';
-import beatPart from '../zone/parts/beat';
+import beatPart, { type Left } from '../zone/parts/beat';
 import storyPart from '../zone/parts/story';
 
 export interface Beat {
@@ -31,7 +31,8 @@ export interface Beat {
 }
 export interface Playing { tick(dt: number): 'on' | 'done' | 'lost'; /** a place that a later beat `loads`, asked for already in a moment when the picture rests: building it stops the picture for a third of a second now and then */ readonly early?: string; /** a film or a talk can be left: the next tick says 'done' */ skip?(): void; stop(): void }
 export interface Place { stop(): void }
-export interface Start<P extends Place> { place: P; /** another place, if it is open by now */ other(id: string): P | null; /** how often he has lost this beat, one after the other */ tries: number; /** he comes in here and not from the beat before: put him, and the others, where they belong */ fresh: boolean }
+export interface Start<P extends Place> { place: P; /** another place, if it is open by now */ other(id: string): P | null; /** how often he has lost this beat, one after the other */ tries: number; /** he comes in here and not from the beat before: put him, and the others, where they belong */ fresh: boolean; /** what is kept of a fight he has not won yet, also when the page is closed; it is gone once the beat is done. Left out: nothing is */ left?: Keeps }
+export interface Keeps { get(): Omit<Left, 'beat'> | null; set(left: Omit<Left, 'beat'>): void }
 export type Starts<P extends Place> = Readonly<Record<string, (c: Start<P>) => Playing | Promise<Playing>>>;
 export type RunEvent =
   | { type: 'beat'; id: string; fresh: boolean } | { type: 'opens'; place: string } | { type: 'lost'; id: string; tries: number } | { type: 'again'; id: string }
@@ -55,6 +56,9 @@ export class Run<P extends Place = Place> {
   }
   on(f: (e: RunEvent) => void): this { this.ears.push(f); return this; }
   private tell(e: RunEvent): void { for (const f of this.ears) f(e); }
+  private get wounds(): Record<string, Left> { return (this.o.visit.file.mine.get(beatPart).left ??= {}); }
+  /** for one beat alone, whoever asks later */
+  private keeps(beat: string): Keeps { return { get: () => { const l = this.wounds[this.id]; return l?.beat === beat ? { share: l.share, at: l.at } : null; }, set: ({ share, at }) => { if (this.beat.id === beat) this.wounds[this.id] = { beat, share, at }; } }; }
   private get kept(): Record<string, string> { return this.o.visit.file.mine.get(beatPart).at; }
   get beat(): Beat { return this.beats[this.i]; }
   get over(): boolean { return this.phase === 'over'; }
@@ -95,7 +99,7 @@ export class Run<P extends Place = Place> {
   }
   /** all of this mission as if it had never been played */
   forget(): void {
-    const save = this.o.visit.file.mine.get(storyPart), own = new Set(this.quest.steps.flatMap((s) => s.flags ?? [])); this.been.clear(); delete save.on[this.id]; delete save.past[this.id]; save.over = save.over.filter((x) => x.id !== this.id); save.flags = save.flags.filter((f) => !own.has(f)); delete this.kept[this.id]; for (const k of Object.keys(save.chose)) if (k.startsWith(`${this.id}.`)) delete save.chose[k];
+    const save = this.o.visit.file.mine.get(storyPart), own = new Set(this.quest.steps.flatMap((s) => s.flags ?? [])); this.been.clear(); delete save.on[this.id]; delete save.past[this.id]; save.over = save.over.filter((x) => x.id !== this.id); save.flags = save.flags.filter((f) => !own.has(f)); delete this.kept[this.id]; delete this.wounds[this.id]; for (const k of Object.keys(save.chose)) if (k.startsWith(`${this.id}.`)) delete save.chose[k];
     const { looked } = this.o.visit; looked.save.at = looked.save.at.filter((x) => !this.quest.steps.some((s) => s.goal.do === 'look' && s.goal.at === x));
     // (and what it opened that stands over the story)
     for (const q of this.o.visit.quests.book.quests) if (q.stands && this.opens(q)) { delete save.on[q.id]; delete save.past[q.id]; save.over = save.over.filter((x) => x.id !== q.id); }
@@ -110,7 +114,7 @@ export class Run<P extends Place = Place> {
     if (this.phase !== 'on' || !this.playing) return; const is = this.playing.tick(dt), { early } = this.playing; if (early !== undefined && early !== this.asked) { this.asked = early; this.load(early).catch(() => { /* (asked for again by its beat) */ }); }
     if (is === 'lost') { this.lost++; this.t = 0; this.phase = 'fell'; this.tell({ type: 'lost', id: this.beat.id, tries: this.lost }); return; }
     if (is !== 'done') return;
-    const b = this.beat; if (b.step) this.finish(b.step); if (this.skipped && b.after) this.tell({ type: 'after', text: b.after }); this.lost = 0;
+    delete this.wounds[this.id]; const b = this.beat; if (b.step) this.finish(b.step); if (this.skipped && b.after) this.tell({ type: 'after', text: b.after }); this.lost = 0;
     if (this.i === this.beats.length - 1) { this.phase = 'over'; this.leave(); delete this.kept[this.id]; this.o.keeper?.soon(); this.tell({ type: 'over' }); return; }
     this.go(this.i + 1, false);
   }
@@ -128,7 +132,7 @@ export class Run<P extends Place = Place> {
       if (turn !== this.turn) { p.stop(); return; } this.playing = p; this.phase = 'on'; for (const [id, old] of this.open) if (!this.beats.some((x, n) => n >= this.i && x.place === id)) { old.stop(); this.open.delete(id); } this.here = b.place;
       this.tell({ type: 'beat', id: b.id, fresh }); for (const id of new Set(this.beats.slice(0, this.i + 1).flatMap((x) => x.loads ?? []))) if (this.beats.some((x, n) => n > this.i && x.place === id)) this.load(id).catch(() => { /* (asked for again, and told, when he gets there) */ });
     };
-    const start = (place: P): void => { if (turn !== this.turn) return; try { const p = starts[b.id]({ place, other: (id) => this.open.get(id) ?? null, tries: this.lost, fresh }); if (p instanceof Promise) p.then(is).catch(fail); else is(p); } catch (e) { fail(e); } };
+    const start = (place: P): void => { if (turn !== this.turn) return; try { const p = starts[b.id]({ place, other: (id) => this.open.get(id) ?? null, tries: this.lost, fresh, left: this.keeps(b.id) }); if (p instanceof Promise) p.then(is).catch(fail); else is(p); } catch (e) { fail(e); } };
     // (what is ready goes on in this very tick: no picture between two beats)
     const ready = this.open.get(b.place); if (ready) { start(ready); return; } if (this.here !== b.place) this.tell({ type: 'opens', place: b.place }); this.load(b.place).then(start).catch(fail);
   }

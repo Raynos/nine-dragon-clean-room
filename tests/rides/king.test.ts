@@ -16,3 +16,10 @@ it('he learns of it on the way: the ride goes on, and his next swing is the ligh
   run.falls = 1; go(6); expect(has()).toBeCloseTo(blows(4, 1)[0]!.mul, 6);
   run.falls = 7; go(6); expect(has()).toBeCloseTo(blows(4, 2)[0]!.mul, 6); expect(run.king!.hp).toBeGreaterThan(0);
 }, 60_000);
+it('goes on where the page was closed: as far along the line, the two of them on the last roof, and what was cut stays cut', async () => {
+  const first = await Run.open({ against: 'blade', level: 2, seed: 'closed' }), rider = new Rider(first, undefined, 'closed'), go = (run: Run, by: Rider, secs: number): void => { for (let i = 0; i < secs * 60; i++) { by.think(); run.tick(by.hand, by.look); } };
+  first.fight.shield = true; go(first, rider, 45); const kept = { share: first.kingLeft, at: first.ride.s }; expect(kept.share).toBeLessThan(0.95);
+  const next = await Run.open({ against: 'blade', level: 2, seed: 'closed-2' }), other = new Rider(next, undefined, 'closed-2'), full = next.king!.maxHp; expect(next.kingLeft).toBe(1); expect(next.resumes(kept)).toBe(true);
+  expect(next.kingLeft).toBeCloseTo(kept.share, 2); expect(Math.abs(next.ride.s - kept.at)).toBeLessThan(1); expect(next.stretch.id).toBe(first.stretch.id); expect(Math.hypot(next.hero.pos.x - next.king!.pos.x, next.hero.pos.z - next.king!.pos.z)).toBeLessThan(8);
+  next.fight.shield = true; go(next, other, 20); expect(next.falls).toBe(0); expect(next.king!.hp).toBeLessThanOrEqual(kept.share * full + 1); expect(next.ride.s).toBeGreaterThan(kept.at + 100);
+}, 60_000);
