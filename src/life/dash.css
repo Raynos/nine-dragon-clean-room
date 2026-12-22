@@ -7,3 +7,5 @@
 @media (max-width: 700px), (max-height: 480px) { .dash { min-width: 150px; padding: 5px 12px 7px; gap: 2px; } .dash b { font-size: 24px; } .dash p { font-size: 13px; } .dash ul { gap: 9px; font-size: 12px; } .dash li::before { width: 9px; height: 9px; } }
 /* (upright, the health plate and the map have the top: the clock stands under his health) */
 @media (max-width: 560px) { .dash { left: 10px; top: calc(76px + env(safe-area-inset-top)); translate: none; width: 176px; padding-inline: 6px; box-sizing: border-box; } .dash ul { gap: 8px; } body:has(.dash:not([hidden])) .mmo-log { top: calc(190px + env(safe-area-inset-top)); } }
+/* a race has the picture to itself: no jobs, no names of gangs and shops. (The round map stays: the next hoop is on its rim) */
+.racing :is(.mmo-track, .mmo-plate, .mmo-sign, .mmo-pointer.foe, .mmo-pointer.side) { display: none; }

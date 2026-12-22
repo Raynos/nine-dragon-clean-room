@@ -6,7 +6,7 @@ import { mix, smoothstep, uniform, uv, vec3 } from '../look/tsl';
 
 const CANE = { color: 0x8d6a35, roughness: 0.6 }, WIRE = { color: 0x0b0a0a, roughness: 0.7 }, LANTERNS = 10;
 type State = 'next' | 'later' | 'done';
-const LIT: Record<State, { colour: number; glow: number }> = { next: { colour: 0xff9a35, glow: 2.6 }, later: { colour: 0xd5301a, glow: 0.8 }, done: { colour: 0x3a1512, glow: 0.05 } };
+const LIT: Record<State, { colour: number; glow: number }> = { next: { colour: 0xff9a35, glow: 3.8 }, later: { colour: 0xe2421c, glow: 1.7 }, done: { colour: 0x2a1210, glow: 0 } };
 const same = (a: Vec, b: Vec): boolean => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) < 0.5;
 /** `foot`: the height of the roof under it, for one that stands; `wire`: how far out to either side the houses are that its wire is tied to */
 export interface HoopAt { at: Vec; yaw: number; wide: number; foot?: number; wire?: number }

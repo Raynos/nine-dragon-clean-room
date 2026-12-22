@@ -18,6 +18,7 @@ import jobsPart from './parts/jobs';
 import { camp, holdCamps } from './street-camps';
 import type { TroubleAt } from './open/trouble';
 import type { WayOut } from './open/ways';
+import type { RaceAt } from '../life/race-posts';
 import type { Visit } from './visit';
 
 export interface Camp extends Omit<Den, 'wounds' | 'once' | 'foes'> {
@@ -33,6 +34,7 @@ export interface Ground {
   id: string; name: string; levels: readonly [number, number]; camps: readonly Camp[]; /** none: a place of peace, and what he has taken on elsewhere waits for him there */ jobs: readonly Job[]; /** where work hangs out: after the first contract, which comes by itself, he chooses the next one here. Left out: they all come by themselves */ board?: Vec;
   rares: readonly Rare[]; /** room for somebody in trouble (src/zone/open/trouble.ts) */ trouble?: TroubleAt; /** its ways out to other places, on foot (src/zone/open/ways.ts) */ ways?: readonly WayOut[];
   /** what there is to be found here (src/zone/open/explore.ts) */ finds?: Finds;
+  /** its races over the roofs (src/zone/open/races.ts) */ races?: readonly RaceAt[];
   /** who lives there (src/zone/open/people.ts) */ people?: People;
 }
 export interface Rare extends Round { name: string; level: number; foe: Omit<DenFoe, 'at'>; /** by the names in `at` */ spots: Readonly<Record<string, Vec>> }

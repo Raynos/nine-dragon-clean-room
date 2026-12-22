@@ -6,8 +6,8 @@ import { Dash } from '../../src/life/dash';
 import { M } from '../../src/metrics';
 import { CodePad } from '../../src/move/climb-bot';
 import { Climber } from '../../src/move/climber';
-import { putUp } from '../../src/one/m3/race-posts';
-import { AIR, COURSE } from '../../src/one/m3/roof-race';
+import { putUp } from '../../src/life/race-posts';
+import { COURSE, RACE } from '../../src/one/m3/roof-race';
 import { roofs } from '../../src/one/m3/roofs';
 import racesPart, { type Races } from '../../src/zone/parts/races';
 import personPart from '../../src/zone/parts/person';
@@ -24,7 +24,7 @@ export const WAY: readonly Go[] = [
 ];
 export async function body(at: Vec = COURSE.start): Promise<Climber> {
   const { ground } = await roofs({ gone: 0, speed: 0, to: 0 }), place = new Place(await Physics.create(), { solids: ground.solids, anchors: ground.anchors ?? [], updrafts: [], labels: [], spawn: at });
-  putUp(place); place.setDraft('roof-race', AIR); place.phys.step(); place.phys.refreshQueries(); const h = new Climber(place, at, COURSE.facing, ground.catches); h.umbrella = true; return h;
+  putUp(place, RACE); place.setDraft('race', RACE.air!); place.phys.step(); place.phys.refreshQueries(); const h = new Climber(place, at, COURSE.facing, ground.catches); h.umbrella = true; return h;
 }
 export interface Ran { dash: Dash; log: string[]; stuck: Go | null; saved: Races }
 /** `pause`: he stands so long at every turn, as somebody does who has to look for the next one (s) */
