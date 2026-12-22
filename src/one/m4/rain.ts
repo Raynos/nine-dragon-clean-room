@@ -18,7 +18,7 @@ import { Ears } from '../../kit/ears';
 import { EarsView } from '../../kit/ears-view';
 import { Flood } from '../../kit/flood';
 import { WaterView } from '../../kit/flood-view';
-import { Rings } from '../../kit/rings';
+import { MOST, Rings } from '../../kit/rings';
 import { M } from '../../metrics';
 import { Moves } from '../../moves/moves';
 import { FoeBody } from '../../yard/bodies';
@@ -40,6 +40,8 @@ export const RAIN = {
   /** the lamps: out, and on (s) */ dark: 10, light: 4.5, listens: 3,
 } as const;
 
+/** the rings at her feet while she stands: how often (s), how fast (m/s), how clear (a step is drawn at a fifth of a blow's 1), and less when he has learnt to find her, how long (s) */
+const FEET = { every: 0.5, speed: 0.42, loud: 2.6, later: 1.5, lasts: 1.15 } as const;
 /** the light on a ring a drop makes: seen on black water, and less than on her steps */
 const DROP = [0.1, 0.135, 0.15] as const;
 /** the water of the hall, and what is written on it: there from the first step in to the last out */
@@ -141,7 +143,7 @@ export const rain: Beat = (c) => {
   // one lamp that stands for all of them: too far off for him to light it again
   const lamp = { at: { x: 90, y: 0, z: 0 }, r: 200, lit: true }; ears.field.lamps = [lamp]; fight.moves = moves;
   const lamps = (on: boolean): void => { lamp.lit = on; if (on) game.light.back(); else game.light.blackout(); game.sound(on ? 'blackout_up' : 'blackout_down'); };
-  let mind: Rain | null = null, told = false, heardOnce = false, over = 0, beside = false;
+  let mind: Rain | null = null, told = false, heardOnce = false, over = 0, beside = false, beats = 0;
   const kind = { ...OWN.baton, id: 'madam-rain', name: 'Madam Rain', zh: '雨夫人', elite: true, hp: 14, poise: 60, speed: 4.4, keep: 1.6, guard: undefined, slips: undefined, rare: undefined,
     attacks: [cut({}), cut({ id: 'long', name: 'The long cut', from: [0, 2.7], wind: 1, recover: 1, mul: 1, reach: 2.9, arc: 80 })].map((a) => Object.defineProperty(a, 'unseen', { get: () => (mind?.stage ?? 0) > 0, enumerable: true })),
     mind: (f: Foe, b: Grip) => { const m: Rain = new Rain(f, b, { lamps, stage: (n) => { reached.set(game, n); }, listened: () => { if (!told) { told = true; game.cue('she-hears-him-listen'); } } }); mind = m; return m; } } as unknown as OwnKind;
@@ -155,9 +157,12 @@ export const rain: Beat = (c) => {
   // (her finished head brings meshes of its own, and those have to be in the water too, and not above it)
   if (typeof document !== 'undefined') void headed(body.body, 'madam-rain', true).then(() => { coat?.stop(); coat = null; shown = null; });
   game.wears(foe, { group: body.body.group, draw: (dt, him) => { body.draw(dt, him, ''); shows(mind?.seen ?? false); const { still } = HallWater.in(game), go = Math.min(1, Math.hypot(foe.vel.x, foe.vel.z) / 1.4), v = still.value; stir += (go - stir) * Math.min(1, dt * (go > stir ? 7 : 1.6)); (coat?.stands as { value: Vector3 } | undefined)?.value.set(foe.pos.x, 0, foe.pos.z); v.set(foe.pos.x, foe.pos.z, stir); if (coat) { (coat.time as { value: number }).value += dt; (coat.stir as { value: number }).value = stir; } } });
+  // (where she truly stands, also while she stands still: small rings open at her feet all the time, as if she breathed there. Her reflection hangs from them, and a cut belongs above them.
+  // Not while she has slipped away from him, and not in the dark, where he goes by ear. They make no sound)
+  const water = HallWater.in(game), marks = (dt: number): void => { if (!mind || mind.seen || mind.gone > 0 || !lamp.lit) { beats = 0; return; } if ((beats -= dt) > 0) return; beats = FEET.every; const { x, z } = foe.pos; if (water.rings.all.length < MOST) water.rings.all.push({ kind: 'step', x, z, y: water.flood.height(foe.pos) ?? 0, speed: FEET.speed, loud: mind.stage ? FEET.later : FEET.loud, lasts: FEET.lasts, tell: null, foe, t: 0, r: 0.14, left: 1 }); };
   const unseen = (x: Tell): boolean => !x.struck && !x.cancelled && x.foe === foe, playing: Playing = {
     tick(dt) {
-      ears.tick(); foe.hidden = !!mind && !mind.seen; if (fight.fighter.down) return 'lost';
+      ears.tick(); marks(dt); foe.hidden = !!mind && !mind.seen; if (fight.fighter.down) return 'lost';
       if (!mind?.beaten) { // (never without her: she can lose her way, but not leave)
         if (foe.pos.y < -1 || !foe.alive) { mind?.ends(); } return 'on';
       }
