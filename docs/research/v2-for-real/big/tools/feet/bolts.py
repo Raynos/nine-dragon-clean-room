@@ -10,6 +10,7 @@ FORCES: the worst load of the first sum, lifted feet let go; friction under a pr
 HOW MANY: "bars": n on the piece in pieces.json, and "deep": metres if they are longer than 1.5; else the upper city's own count (upper/boltsum.py). What is cast into the rock and not bolted gets "bars": 0 and a sum of its own by hand, in the part's notes.
   A prop's block (stub.X, 2 x 2 m) takes the number of X, a strut's block (pad.X, 1.2 x 1.2 m) that of its strut; there the bars are spread over the block, and the cone starts at its edges.
 NEEDLES: a steel beam grouted into the rock ("peg": depth) needs no number, its drawn size says it: grout 500 kPa over its skin (1,000 in sound rock, halved for weathered), and the cone from its edges at 35 kPa.
+WRITES bolts.json beside slide.json. "summed": the names, as drawn, of all that hold with a result in every load. Only those count as summed; a piece in none of the lists had no forces in this run, and nobody has summed it.
 NO NUMBER: listed with what it would need. By the coordinator's word of 22 December that is a fault too, from the second new city after f37db57e on; which cities have come by is kept in bolts-seen.json beside the joined city."""
 import collections, json, math, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.dont_write_bytecode = True
@@ -38,7 +39,7 @@ def judge(held, pieces, count, long={}):
     for i in [i for i in row if ledge(i)]:      # a hanging floor is bolted through the ledge at its back: one row of bolts for both. Their worst loads are added, even if they are not the same one
         f = row.pop(i); k = row.get(ledge(i)) or dict(f, pull=0., push=0.); row[ledge(i)] = dict(k, id=ledge(i), pull=k['pull']+f['pull'], push=k['push']+f['push'], load=(k if k['pull']+k['push'] > f['pull']+f['push'] else f)['load'])
     for h in row.values():
-        q, face = drawn(h['id'], pieces); n = q.get('bars', count.get(h['id'])) if q else None; deep = (q or {}).get('deep', long.get(h['id'], DEEP)); pull, across = h['pull']*1000, h['push']*1000; x = dict(piece=h['id'], owner=h['own'], at=h['at'], pull=round(pull), across=round(across), force=h.get('force'), load=h['load'], bolts=n, needs=need(pull, across, deep))
+        q, face = drawn(h['id'], pieces); n = q.get('bars', count.get(h['id'])) if q else None; deep = (q or {}).get('deep', long.get(h['id'], DEEP)); pull, across = h['pull']*1000, h['push']*1000; x = dict(piece=h['id'], drawn=q['id'] if q else None, owner=h['own'], at=h['at'], pull=round(pull), across=round(across), force=h.get('force'), load=h['load'], bolts=n, needs=need(pull, across, deep))
         if q and q.get('peg') and n is None:
             b, l = q['size'][1:3], q['peg']; x.update(bolts=f'needle {l} m', used=max(grout(pull, *b, l)/GROUT, block(pull, *b, l)/ROCK), rock=block(pull, *b, l), needs=f'{next(k/10 for k in range(15, 200) if max(grout(pull, *b, k/10)/GROUT, block(pull, *b, k/10)/ROCK) <= 1)} m', long=False); (over if x['used'] > 1 else good).append(x); continue
         if n is None: blank.append(x); continue
@@ -69,7 +70,7 @@ def main(argv):
     notch = [i for i, v in count.items() if v[4].startswith('wall')]; print(f"in a notch, not on bolts, to be summed by hand: {len(notch)} {', '.join(notch[:6])}")
     g = collections.defaultdict(list); [g[x['owner'], family(x['piece'])].append(x) for x in blank]; print(f'\nNOT JUDGED, no number of bolts given: {len(blank)} pieces. Family, how many, most bolts one of them would need')
     for (o, k), v in sorted(g.items(), key=lambda t: -max(x['needs'] for x in t[1])): m = max(v, key=lambda x: x['needs']); print(f"   {o:9s}{k}: {len(v)}, {m['needs']} ({m['piece']}: {m['pull']} pull, {m['across']} across, {m['load']})")
-    json.dump(dict(version=d['version'], over=over, notJudged=blank, judged=len(over)+len(good)), open(os.path.join(os.path.dirname(os.path.abspath(file)), 'bolts.json'), 'w'), indent=0)
+    bad = {x['drawn'] for x in over+blank} | lost; json.dump(dict(version=d['version'], parts=d['sum'].get('parts', 'all'), summed=sorted({x['drawn'] for x in good}-bad), noResult=sorted(x['drawn'] or x['piece'] for x in good if x['drawn'] in lost or x['piece'] in lost), over=over, notJudged=blank, judged=len(over)+len(good)), open(os.path.join(os.path.dirname(os.path.abspath(file)), os.path.basename(file).replace('slide', 'bolts', 1)), 'w'), indent=0)
     must = late(D, d['version']) and blank; print('' if not blank else 'A fault: no anchor without a number' if must else 'Not a fault yet: it becomes one from the second new city after f37db57e on'); return bool(sure or must)
 
 
@@ -88,6 +89,7 @@ def check():
     S = lambda **k: judge([dict(H(1400, 60), id='stub.d.b.prop')], {'d.b.prop': dict(id='d.b.prop', size=[3., 1., 1.], **k)}, {}); ask('a prop\'s block takes the number of its prop: none, 16 short bars, 16 of 3 m', [[len(v) for v in S(**k)] for k in ({}, dict(bars=16), dict(bars=16, deep=3.))], [[0, 0, 1], [1, 0, 0], [0, 1, 0]])
     ask('one bar in pull, kN at 1, 1.5, 2.25, 3 and 5 m: by hand', [bar(l) for l in (1., 1.5, 2.25, 3., 5.)], [100., 150., 210., 270., 270.]); ask('the worst prop, 2,152 pull and 65 across: by hand 3013 / 270 / 0.922 = 12.1, so 13 bars of 4 m, not 12; 22 short ones', (need(2152, 65, 4.), need(2152, 65)), (13, 22))
     W = lambda n: [len(v) for v in judge([dict(H(2152, 65), id='stub.d.b.prop')], {'d.b.prop': dict(id='d.b.prop', size=[3., 1., 1.], bars=n, deep=4.)}, {})]; ask('   the whole way through: over with 12, good with 13', (W(12), W(13)), ([1, 0, 0], [0, 1, 0]))
+    ask('a needle in the test is named as it is drawn', judge([G(100)], N(2.5), {})[1][0]['drawn'], 'd.a.needlea')
     import tempfile
     with tempfile.TemporaryDirectory() as w: ask('no number is a fault from the second new city on', [late(w+'/now', c) for c in ('old', 'f37db57e', 'one', 'one', 'f37db57e', 'two', 'three')], [False, False, False, False, False, True, True])
     print(f'\n{bad} wrong'); return bool(bad)
