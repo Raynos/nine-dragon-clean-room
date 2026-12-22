@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T07:18:38.046815+00:00",
+  "updated": "2026-12-22T07:22:01.086107+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -15655,10 +15655,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/vendor-carts",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-brass-finch-hardware-stall-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/vendor-carts"
+      ]
     },
     {
       "id": "vendor-carts.dry-goods-bins",
@@ -17105,10 +17108,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/print-stationery",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-copper-imprint-poster-stand-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/print-stationery"
+      ]
     },
     {
       "id": "print-stationery.type-drawer-sorting-cabinet",
@@ -17309,10 +17315,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/laundromat",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-hour-laundry-press-rail-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/laundromat"
+      ]
     },
     {
       "id": "laundromat.laundry-counter-and-sign",
@@ -29948,6 +29957,66 @@
     }
   ],
   "packs": [
+    {
+      "name": "Brass Finch Hardware Stall · West Market",
+      "desc": "Open hardware stall with pierced chestnut board and separately modelled pegs, cast fittings, stocked compartment trays, wrapped boxes and a hand-painted merchant sign. Exact legacy footing, worktop and envelope. Native closeups, original comparisons and a separate mock-up market street. Art only; no game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-brass-finch-hardware-stall-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-brass-finch-hardware-stall-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-brass-finch-hardware-stall-v2-2.webp",
+        "previews/ultra-brass-finch-hardware-stall-v2-3.webp",
+        "previews/ultra-brass-finch-hardware-stall-v2-4.webp",
+        "previews/ultra-brass-finch-hardware-stall-v2-5.webp",
+        "previews/ultra-brass-finch-hardware-stall-v2-6.webp",
+        "previews/ultra-brass-finch-hardware-stall-v2-7.webp",
+        "previews/ultra-brass-finch-hardware-stall-v2-8.webp",
+        "previews/ultra-brass-finch-hardware-stall-v2-9.webp",
+        "previews/ultra-brass-finch-hardware-stall-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Eighteen Steps • Copper Imprint 07 print sample easel",
+      "desc": "Original-fit timber print easel with pinned curved paper, original Eighteen Steps block-print graphic, carved skids and a backed open handout tray. Exact archived official PS05 model with neutral showroom placement at three real matched setups: studio full, close type and candlelit print shop. Three inspected static LODs; fixtures do not ship.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-copper-imprint-poster-stand-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-eighteen-steps-copper-imprint-poster-stand-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-eighteen-steps-copper-imprint-poster-stand-v2-2.webp",
+        "previews/ultra-eighteen-steps-copper-imprint-poster-stand-v2-3.webp",
+        "previews/ultra-eighteen-steps-copper-imprint-poster-stand-v2-4.webp",
+        "previews/ultra-eighteen-steps-copper-imprint-poster-stand-v2-5.webp",
+        "previews/ultra-eighteen-steps-copper-imprint-poster-stand-v2-6.webp",
+        "previews/ultra-eighteen-steps-copper-imprint-poster-stand-v2-7.webp",
+        "previews/ultra-eighteen-steps-copper-imprint-poster-stand-v2-8.webp",
+        "previews/ultra-eighteen-steps-copper-imprint-poster-stand-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Blue Hour • Laundry Press Rail",
+      "desc": "Three individually draped work shirts with physical open cuffs, sewn panelling and tilted timber hangers on a wheeled enamel press rail. Preserves the original wash shop mount and envelope.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-hour-laundry-press-rail-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-blue-hour-laundry-press-rail-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-blue-hour-laundry-press-rail-v2-2.webp",
+        "previews/ultra-blue-hour-laundry-press-rail-v2-3.webp",
+        "previews/ultra-blue-hour-laundry-press-rail-v2-4.webp",
+        "previews/ultra-blue-hour-laundry-press-rail-v2-5.webp"
+      ]
+    },
     {
       "name": "Stone Signal | Dragon Vein Route Plates",
       "desc": "Three distinct enamel-over-bronze plaques with exact archived destination names, metal route-number relief, worn frame geometry and real wall fasteners. Same-pivot matched old evidence.",
