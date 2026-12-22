@@ -76,6 +76,8 @@ describe('the corner beside the door', () => {
   // (a man stood in it, unseen and out of reach, and the room never ended)
   it('nobody stays there', { timeout: 60_000 }, async () => {
     const s = await open(room('door') as unknown as Bout, 1), game = room('door').begin(s), hand = new KitPad();
+    // (both of them where they really stood, in seed 1)
+    s.hero.teleport({ x: -0.15, y: 0, z: -0.3 });
     const f = game.stand.send('cleaver', 3, game.stand.spot(0.62, -1.19));
     let since = 0, longest = 0;
     for (let t = 0; t < 12 && !game.ended; t += M.tick) {

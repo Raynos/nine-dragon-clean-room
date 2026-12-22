@@ -109,10 +109,10 @@ export class Deck extends Holds {
   override get lookFrom(): undefined { return undefined; }
   tail = DECK.from; cries = 0; private bunched = false; private sent = 0;
   constructor(s: Scene) {
-    super(s, { at: V(0, 0, 0), out: 0, wide: 0.95, steps: 40, moves: (t) => t.attack.id === 'shove' || t.attack.heavy === true });
+    super(s, { at: V(0, 0, 0), out: 0, wide: 0.95, fills: 1.2, steps: 40, moves: (t) => t.attack.id === 'shove' || t.attack.heavy === true });
     for (let i = 0; i < 4; i++) this.more(5 + Math.floor(i / 2) * 1.6);
   }
-  private more(z: number): void { this.stand.send(this.sent < 2 || this.sent % 3 === 0 ? 'shield' : 'baton', 16, V(this.sent % 2 ? 0.5 : -0.5, 0, z)); this.sent++; }
+  private more(z: number): void { this.stand.send(this.sent < 2 || this.sent % 3 === 0 ? 'shield' : 'baton', 13, V(this.sent % 2 ? 0.5 : -0.5, 0, z)); this.sent++; }
   get count(): string { return `${this.ended === 'done' ? DECK.people : Array.from({ length: DECK.people }, (_, i) => this.tail - Math.floor((DECK.people - 1 - i) / 2) * DECK.apart).filter((z) => z < DECK.to).length} of ${DECK.people} across`; }
   protected goes(): void {
     const { fight, hero } = this.s, near = hero.pos.z - this.tail < 0.95;
@@ -197,7 +197,7 @@ const YARDS: Record<string, () => Yard> = {
   deck: () => ({ solids: [block(-1.05, 1.05, -0.4, 0, -22, 16, 'floor'), block(-1.12, -1.05, -0.4, 1, -22, 16), block(1.05, 1.12, -0.4, 1, -22, 16), block(-4, 4, -1, 0, -28, -22, 'pass')], spawn: V(0, 0, 0), facing: 0 }),
   step: () => ({ solids: [block(-6, 6, -1, 0, -5, 10, 'floor'), ...door(-0.55, 0.75, 2.4), wall(-2.4, -2, -5, -0.8), wall(2, 2.4, -5, -0.8), wall(-2.4, 2.4, -5, -4.6)], spawn: V(0, 0, 0), facing: 0 }),
 };
-const KEYS = 'Hold Q and stand still: the Stop, once for each blow. Click cuts.';
+const KEYS = 'Hold {parry} and stand still: the Stop, once for each blow.';
 const bout = (id: string, name: string, level: number, begin: (s: Scene) => Holds): Bout<Holds> => ({
   id, name, row: 'K2', keys: KEYS, level, yard: YARDS[id], begin, bot: (g, s, how) => new Keeper(g, s, how), view: (g, _s, scene: THREE.Scene) => new StandView(g, scene),
 });

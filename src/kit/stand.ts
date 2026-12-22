@@ -158,7 +158,7 @@ export class Stand {
     const h = this.rel(this.fight.hero.pos);
     for (const f of this.order) {
       const r = this.rel(f.pos), least = f.kind.radius + M.bodyRadius + STAND.arm, in_ = least - (r.out - h.out);
-      if (in_ <= 0 || r.out < h.out - 0.3 || !f.grounded || Math.abs(r.side - h.side) > Math.min(this.fills, STAND.fills)) continue;
+      if (in_ <= 0 || r.out < h.out - 0.3 || !f.grounded || Math.abs(r.side - h.side) > (this.plan.wide < 1 ? this.fills : Math.min(this.fills, STAND.fills))) continue;
       const v = f.vel.x * this.s + f.vel.z * this.c, more = Math.max(0, in_ * STAND.holds - v);
       f.vel.x += this.s * more; f.vel.z += this.c * more;
     }
