@@ -2,6 +2,7 @@
 import { expect, it } from 'vitest';
 import { Flood, wade, type Wader } from '../../src/kit/flood';
 import { M } from '../../src/metrics';
+import { box, floor, Hands, yard } from '../move/hands';
 
 const V = (x: number, y: number, z: number) => ({ x, y, z }), pit = () => new Flood([{ id: 'pit', x0: -5, x1: 5, z0: -5, z1: 5, floor: 0, top: 0.1 }]);
 const run = (f: Flood, secs: number, b: Wader[] = []): void => { for (let i = 0, n = Math.round(secs / M.tick); i < n; i++) f.tick(M.tick, b); };
@@ -36,3 +37,14 @@ it('is the same water he swims in, and running water takes him along by its dept
   expect(knee).toBeGreaterThan(0.3); expect(knee).toBeLessThan(1); expect(f.belts[0].speed!).toBeCloseTo(2.1); expect(f.waters[0].top).toBe(3);
   expect(f.belts[0]).toMatchObject({ a: { x: 0, y: 0, z: 10 }, b: { x: 0, y: 0, z: -10 }, half: 2 });
 });
+it('lets him out of it as quickly as off dry ground: up a wall of holds, and by the hook', async () => {
+  // (water that slowed everything would drown him in a fight he cannot leave)
+  const hook = { id: 'a', x: 0, y: 6, z: 8, land: { x: 0, y: 5, z: 8 } }, deep = wade(1.1), up = async (wet: number): Promise<{ climbed: number; flew: number; walked: number }> => {
+    const a = new Hands(await yard([floor(0), box(0, 10, -3, 5, 10, 2)]), { x: 0, y: 0, z: -0.6 }, { holds: [{ id: 'h', x: 0, z: -1, nx: 0, nz: 1, half: 2, y0: 0, y1: 20 }] });
+    a.hero.wade = wet; a.hero.teleport({ x: 0, y: 1, z: -0.6 }); a.stick(0, -1); expect(a.run(1, () => a.hero.st === 'climb'), 'takes hold').toBe(true); const y0 = a.hero.pos.y; a.run(1); const climbed = a.hero.pos.y - y0;
+    const b = new Hands(await yard([floor(0), box(0, 2.5, 8, 2, 2.5, 1.5)], { anchors: [hook] }), { x: 0, y: 0, z: 0 }); b.hero.wade = wet; b.look.yaw = Math.PI; b.look.pitch = 0.4; b.run(0.1); expect(!!b.hero.hook).toBe(true);
+    const t0 = b.pad.now; b.pad.tap('grapple'); expect(b.run(4, () => b.hero.grounded && b.hero.pos.y > 4.5), 'up on the block').toBe(true);
+    const flew = b.pad.now - t0, c = new Hands(await yard([floor(0)]), { x: 0, y: 0, z: 0 }); c.hero.wade = wet; c.stick(0, 1); c.run(1); return { climbed, flew, walked: c.hero.pos.z };
+  };
+  const dry = await up(1), wet = await up(deep); expect(dry.climbed).toBeGreaterThan(0.8); expect(wet.climbed).toBeCloseTo(dry.climbed, 3); expect(wet.flew).toBeCloseTo(dry.flew, 1); expect(wet.walked / dry.walked, 'and his legs are slowed').toBeLessThan(0.7);
+}, 60_000);
