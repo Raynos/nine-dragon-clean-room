@@ -1,10 +1,11 @@
-// West Market's first street: its plan is sound, nothing stands in the way through it or on its named places, the hoist keeps to its
+// West Market's streets on the cliff: their plan is sound, nothing stands in the way through it or on its named places, the hoist keeps to its
 // tower, and it stays within what one street may cost.
 import { expect, test } from 'vitest';
 import { card } from '../../src/districts/west-market/card';
 import { byHand, paving } from '../../src/districts/west-market/dressing';
 import { solidsOf } from '../../src/districts/west-market/look';
 import { TOWER } from '../../src/districts/west-market/made';
+import { people } from '../../src/districts/west-market/people';
 import { heightAt } from '../../src/districts/west-market/moving';
 import { FROM, PLAN, TO } from '../../src/districts/west-market/plan';
 import { ROAD, outOf, road, spot } from '../../src/districts/west-market/where';
@@ -21,8 +22,19 @@ test('the way through is free, 1.8 m to each side, from end to end', () => {
   const all = solidsOf(); for (let s = FROM; s <= TO; s += .5) { const r = road(s), near = Math.min(...all.map((b) => gap(b, r.x, ROAD, r.z))); expect(near, `${s} m from the bridge`).toBeGreaterThan(1.8); }
 });
 test('nobody is put into something solid at a named place', () => { const all = solidsOf(); for (const [name, { at }] of Object.entries(card.spots)) expect(Math.min(...all.map((b) => gap(b, at.x, at.y, at.z))), name).toBeGreaterThan(.45); });
+test('everybody has room where they stand and walk, and a name of their own', () => {
+  const all = solidsOf(), { stands, rounds } = people, ids = [...stands, ...rounds].map((p) => p.id), clear = (p: { x: number; y: number; z: number }): number => Math.min(...all.map((b) => gap(b, p.x, p.y, p.z)));
+  expect(new Set(ids).size).toBe(ids.length); expect(stands.length + rounds.length).toBeLessThanOrEqual(66);
+  expect(stands.filter((p) => clear(p.at) < (p.role === 'sitter' ? .1 : .22)).map((p) => `${p.id} ${clear(p.at).toFixed(2)}`)).toEqual([]);
+  for (const [i, a] of stands.entries()) for (const b of stands.slice(i + 1)) expect(Math.hypot(a.at.x - b.at.x, a.at.z - b.at.z), `${a.id} and ${b.id}`).toBeGreaterThan(.7);
+  for (const { id, along, stops } of rounds) { for (const q of stops) expect(along[q.at], `${id} stops at ${q.at}`).toBeDefined(); for (let i = 1; i < along.length; i++) for (let k = 0; k <= 10; k++) { const a = along[i - 1]!, b = along[i]!, t = k / 10, d = clear({ x: a.x + (b.x - a.x) * t, y: Math.max(a.y, b.y), z: a.z + (b.z - a.z) * t }); expect(d, `${id} before point ${i}`).toBeGreaterThan(.45); } }
+});
+test('the yard where Luk fights is empty: 12 m along the road, 9.4 m deep', () => {
+  const all = solidsOf(); for (let s = 42.7; s <= 54.7; s += .5) for (let q = -14.7; q <= -5.3; q += .5) { const [x, y, z] = spot(s, q); expect(Math.min(...all.map((b) => gap(b, x, y, z))), `${s} ${q}`).toBeGreaterThan(.05); }
+});
+test('nobody walks nearer than 5 m to the ground Luk fights on', () => { for (const { id, along } of people.rounds) for (const p of along) { const { s, q } = outOf(p.x, p.z); if (s > 41 && s < 57) expect(q, id).toBeGreaterThan(-.5); } });
 test('the hoist goes from the ground to under its arm, and turns round there', () => { const all = Array.from({ length: 460 }, (_, i) => heightAt(i / 10)); expect(Math.min(...all)).toBeCloseTo(.35); expect(Math.max(...all)).toBeLessThan(TOWER.top - 3); for (let i = 1; i < all.length; i++) expect(Math.abs(all[i]! - all[i - 1]!)).toBeLessThan(.16); });
 test('it costs no more than a street may', () => {
   const { look, lamps, none } = streetLook(PLAN, byHand); paving(look.wet); const all = [...Object.values(look.shapes), look.green, look.cloth, look.awnings, look.goods, look.wet].reduce((n, s) => n + (s?.triangles ?? 0), 0);
-  expect(none ?? 0).toBeFalsy(); expect(all).toBeGreaterThan(200_000); expect(all).toBeLessThan(700_000); expect(lamps.length).toBeLessThan(220);
+  expect(none ?? 0).toBeFalsy(); expect(all).toBeGreaterThan(200_000); expect(all).toBeLessThan(900_000); expect(lamps.length).toBeLessThan(340);
 }, 20_000);

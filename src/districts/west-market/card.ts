@@ -16,11 +16,11 @@ import { GATE, HOIST, ROAD, SHELF, east, spot } from './where';
 const RAD = Math.PI / 180, mark = (s: number, q: number, turn: number) => { const [x, , z] = spot(s, q); return { at: { x, y: (q < -4 ? SHELF : ROAD) + .05, z }, facing: turn * RAD }; };
 export const card: Card = {
   id: 'west-market', number: 2, name: 'West Market',
-  box: { min: { x: -246, y: 240, z: 94 }, max: { x: -196, y: 310, z: 176 } },
-  // the city's two plain towers with all that hangs on their fronts, and the ledges at their feet
-  covers: [{ min: { x: -234, y: 246, z: 105 }, max: { x: -213, y: 306, z: 126 } }, { min: { x: -241.5, y: 246, z: 151 }, max: { x: -224, y: 290, z: 166 } }],
+  box: { min: { x: -246, y: 240, z: 34 }, max: { x: -192, y: 310, z: 176 } },
+  // the city's plain towers with all that hangs on their fronts, and the ledges at their feet
+  covers: [{ min: { x: -234, y: 246, z: 105 }, max: { x: -213, y: 306, z: 126 } }, { min: { x: -241.5, y: 246, z: 151 }, max: { x: -224, y: 290, z: 166 } }, { min: { x: -221, y: 246, z: 20 }, max: { x: -194, y: 278, z: 50 } }],
   spots: {
     bridge: { at: { x: GATE.at[0] + 8, y: ROAD - .1, z: GATE.at[2] + 1.8 }, facing: 257 * RAD }, landing: mark(0, 1, east(0) + 180), yard: mark(-6, -9.6, east(-6)), scale: mark(-3.4, -6.4, east(0) + 180), hoist: mark(HOIST.s, HOIST.q + 3.4, east(HOIST.s) + 180),
-    rice: mark(1, -13.3, east(0)), tea: mark(6, -13.6, east(5)), noodles: mark(14, -5.6, east(14)), herbs: mark(-22, -7.2, east(-22)), roofs: mark(35, -7.6, east(35)), south: mark(-33, 0, east(-33) + 90), north: mark(38, 0, east(38) - 90), view: mark(6.8, 2.7, east(6)),
+    rice: mark(1, -13.3, east(0)), tea: mark(6, -13.6, east(5)), noodles: mark(14, -5.6, east(14)), herbs: mark(-22, -7.2, east(-22)), roofs: mark(35, -7.6, east(35)), south: mark(-33, 0, east(-33) - 90), north: mark(38, 0, east(38) + 90), gate: mark(46.4, 0, east(46) + 90), luk: mark(48.7, -10, east(49)), 'luk-in': mark(48.7, -2.6, east(49) + 180), houses: mark(75, 0, east(75) + 90), 'to kitchen line': mark(99, 0, east(99) + 90), view: mark(6.8, 2.7, east(6)),
   },
 };

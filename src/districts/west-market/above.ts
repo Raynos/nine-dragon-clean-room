@@ -7,11 +7,11 @@ import { HOMES, clothe, type P3, type Piece } from '../../look/towers/clothe';
 import { KIT_TOP, TOWERS } from './plan';
 import { road } from './where';
 
-const HUES: readonly P3[] = [[.46, .4, .3], [.44, .25, .18]];
+const HUES: readonly P3[] = [[.46, .4, .3], [.44, .25, .18], [.3, .34, .3], [.42, .34, .26]];
 /** the bodies over the kit's fronts, and what has been built on to them */
 export function homesAbove(): { line: P3[]; all: Piece[] } {
-  const line = [-34, -20, -8, 4, 16, 28, 40].map((s): P3 => { const r = road(s); return [r.x, 252, r.z]; });
-  const own = TOWERS.map((t, i): Piece => ({ x: t.x, y: (KIT_TOP - .6 + t.top) / 2, z: t.z, hx: t.hx, hy: (t.top - KIT_TOP + .6) / 2, hz: t.hz, yaw: -t.yaw * Math.PI / 180, kind: HOMES, hue: HUES[i % 2]! }));
+  const line = [-34, -20, -8, 4, 16, 28, 40, 56, 72, 88, 100].map((s): P3 => { const r = road(s); return [r.x, 252, r.z]; });
+  const own = TOWERS.map((t, i): Piece => ({ x: t.x, y: (KIT_TOP - .6 + t.top) / 2, z: t.z, hx: t.hx, hy: (t.top - KIT_TOP + .6) / 2, hz: t.hz, yaw: -t.yaw * Math.PI / 180, kind: HOMES, hue: HUES[i % HUES.length]! }));
   return { line, all: [...own, ...clothe(own, line, { near: 60, reach: 160, clear: 5, up: 60, seed: 'west market' })] };
 }
 /** `clock`: whose sky lights them. Empty without a browser */

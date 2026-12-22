@@ -1,15 +1,21 @@
 // The first street of West Market as the street kit takes it (src/look/street/plan.ts): from the road's gate in the south, past the
 // market yard where the bridge lands, to the bare cliff in the north. The two towers are the city's; the low shops against the rock are ours.
 import type { Front, StreetPlan, WayPoint } from '../../look/street/plan';
+import { HOUSES } from './stalls';
 import { HALF, ROAD, SHELF, outOf, road, spot } from './where';
 
 /** where this street begins and ends, m from the bridge */
-export const FROM = -35.5, TO = 41;
+export const FROM = -35.5, TO = 103;
+/** the first street ends here: beyond is the way to Kitchen Line */
+export const FIRST = 41;
 /** how high the kit builds a tower's front; the homes above it are one drawing (above.ts) */
 export const KIT_TOP = 266.4;
 /** the city's two towers here (its pieces 2185 and 2186): middle, half length along the street, half depth, turn in degrees, roof */
-export const TOWERS = [{ id: 'north tower', x: -224.93, z: 115.5, hx: 7.42, hz: 5.77, yaw: -107.07, top: 304.9 }, { id: 'south tower', x: -234.7, z: 158.7, hx: 4.35, hz: 5.77, yaw: -97.69, top: 288.2 }] as const;
+export const TOWERS = [{ id: 'north tower', x: -224.93, z: 115.5, hx: 7.42, hz: 5.77, yaw: -107.07, top: 304.9 }, { id: 'south tower', x: -234.7, z: 158.7, hx: 4.35, hz: 5.77, yaw: -97.69, top: 288.2 },
+  // the two at the way to Kitchen Line (2184)
+  { id: 'arcade 1', x: -206.9, z: 38.8, hx: 4, hz: 6.25, yaw: -129.5, top: 276.2 }, { id: 'arcade 2', x: -205, z: 29.6, hx: 4, hz: 6.25, yaw: -130.6, top: 276.2 }] as const;
 type V2 = readonly [number, number];
+const at = (s: number, q: number): V2 => { const p = spot(s, q); return [p[0], p[2]]; };
 
 /** the walls of the towers that look into the yard, or north along the road: left and right as seen from there */
 function sideOf(t: (typeof TOWERS)[number], north: boolean, out = .1): { left: V2; right: V2 } {
@@ -17,13 +23,14 @@ function sideOf(t: (typeof TOWERS)[number], north: boolean, out = .1): { left: V
   return north ? { left: push(end), right: push(back) } : { left: push(back), right: push(end) };
 }
 export const SIDES = [sideOf(TOWERS[1], true), sideOf(TOWERS[0], false), sideOf(TOWERS[0], true), sideOf(TOWERS[1], false)];
+/** the free sides of our own houses: the first one's towards the yard in the south, the last one's in the north, and what looks out over a lower neighbour */
+export const HOUSE_SIDES = [{ left: at(HOUSES[0].from - .1, HOUSES[0].q - 7.4), right: at(HOUSES[0].from - .1, HOUSES[0].q - .1), from: 3.4, top: HOUSES[0].top }, { left: at(HOUSES[2].to + .1, HOUSES[2].q + .2), right: at(HOUSES[2].to + .1, HOUSES[2].q - 6.4), from: 3.4, top: HOUSES[2].top }, { left: at(HOUSES[2].from - .1, HOUSES[2].q - 6.4), right: at(HOUSES[2].from - .1, HOUSES[2].q - .1), from: HOUSES[1].top + .6, top: HOUSES[2].top }] as const;
 
 /** the two ends of a tower's street front, `out` before its wall: left is south, as somebody sees it who stands on the road */
 function wallOf(t: (typeof TOWERS)[number], out = .1): { left: V2; right: V2 } {
   const a = t.yaw * Math.PI / 180, u = [Math.cos(a), -Math.sin(a)] as const, v = [Math.sin(a), Math.cos(a)] as const, side = Math.sign(v[0]) || 1, put = (k: number): V2 => [t.x + u[0] * k * t.hx + v[0] * side * (t.hz + out), t.z + u[1] * k * t.hx + v[1] * side * (t.hz + out)], ends = [put(-1), put(1)].sort((p, q) => q[1] - p[1]);
   return { left: ends[0]!, right: ends[1]! };
 }
-const at = (s: number, q: number): V2 => { const p = spot(s, q); return [p[0], p[2]]; };
 /** a low row of shops with its back to the cliff */
 const low = (id: string, from: V2, to: V2, top: number, sells: Front['sells'], deep = 3): Front => ({ id, left: from, right: to, foot: [SHELF, SHELF], top: SHELF + top, deep, doors: [], sells });
 
@@ -35,7 +42,7 @@ const rails = (from: number, to: number): Front[] => { const out: Front[] = [], 
 
 export const PLAN: StreetPlan = {
   id: 'west-market-1', seed: 2207, bare: true,
-  way: [FROM, -26, -17, -8.5, 0, 9.5, 18, 27, TO].map(line),
+  way: [FROM, -26, -17, -8.5, 0, 9.5, 18, 27, FIRST, 50, 60, 70, 80, 90, TO].map(line),
   fronts: [
     { id: 'south tower', ...south, foot: [SHELF, SHELF], top: KIT_TOP, deep: 11.4, doors: [], sells: ['tea', 'herbs'] },
     { id: 'north tower', ...north, foot: [SHELF, SHELF], top: KIT_TOP, deep: 11.4, doors: [], sells: ['noodles', 'hardware', 'roast', 'tailor'] },
@@ -43,9 +50,12 @@ export const PLAN: StreetPlan = {
     low('yard 1', at(YARD.from + .4, YARD.back - .3), at(-6.2, YARD.back), 4.5, ['fruit', 'cakes']), low('yard 2', at(-6.1, YARD.back - .7), at(2.6, YARD.back - .5), 4.9, ['hardware', 'fish', 'herbs']), low('yard 3', at(2.7, YARD.back), at(YARD.to - .2, YARD.back + .7), 4.4, ['tea', 'fruit']),
     // before the road's gate, and under the bare cliff in the north
     low('gate row', at(FROM + .4, -9.4), at(outOf(...south.left).s - .5, -9.2), 5, ['cakes', 'electric']),
-    low('north row', at(outOf(...north.right).s + .6, -8.6), at(TO - .4, -10), 4.6, ['fruit', 'herbs', 'tea', 'fish']),
+    low('north row', at(outOf(...north.right).s + .6, -8.6), at(FIRST - .4, -10), 4.6, ['fruit', 'herbs', 'tea', 'fish']),
     // the cliff itself, as real rock before the city's plain one; the homes that hang on it stand out through it
-    { id: 'rock yard', kind: 'rock', left: at(YARD.from - 2, -21.6), right: at(YARD.to + 2, -20.4), foot: [SHELF, SHELF], top: SHELF + 32, deep: 2, doors: [] }, { id: 'rock north', kind: 'rock', left: at(26.9, -17.4), right: at(TO, -16.8), foot: [SHELF, SHELF], top: SHELF + 32, deep: 2, doors: [] },
+    { id: 'rock yard', kind: 'rock', left: at(YARD.from - 2, -21.6), right: at(YARD.to + 2, -20.4), foot: [SHELF, SHELF], top: SHELF + 32, deep: 2, doors: [] }, { id: 'rock north', kind: 'rock', left: at(26.9, -17.4), right: at(TO - 9, -17.4), foot: [SHELF, SHELF], top: SHELF + 32, deep: 2, doors: [] },
     ...rails(FROM, -4.9), ...rails(5.1, TO),
+    // on the shelf, houses of our own, each of another height, and the two old ones at the end
+    ...HOUSES.map((h, i): Front => ({ id: h.id, left: at(h.from, h.q), right: at(h.to, h.q + .3), foot: [SHELF, SHELF], top: SHELF + h.top, deep: h.deep, doors: [], sells: ([['hardware', 'tailor'], ['tea', 'cakes'], ['herbs', 'noodles']] as const)[i]! })),
+    ...[2, 3].map((i): Front => ({ id: TOWERS[i]!.id, ...wallOf(TOWERS[i]!), foot: [SHELF, SHELF], top: KIT_TOP, deep: 12.4, doors: [], sells: i === 2 ? ['roast'] : ['electric'] })),
   ],
 };
