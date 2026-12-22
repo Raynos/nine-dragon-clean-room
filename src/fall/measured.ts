@@ -39,9 +39,12 @@ export interface Past { x: number; y: number; z: number; from: number; w: number
 /** A block that fell, for the houses next door: its middle, tonnes, and how low its house stands */
 export interface Fell { x: number; y: number; z: number; m: number; ground: number }
 /** What a falling house pushes its neighbours with, sideways. Worked out from its blocks alone and never from the bodies that show the fall, so that the same things come down on every device.
- *  A block strikes each house within BESIDE m at three heights of its drop, together with SHARE of the speed it has gained by then. SHARE is a tenth over what 16 falls of the Red Door gave on average; the hardest gave 2.8 times the average.
- *  Do not raise it before the Red Door's neighbours have been run again: at 1.5 times this nothing falls beside it, from about 1.65 times on its tall neighbour comes down whole */
+ *  A block strikes each house within BESIDE m at three heights of its drop, each at the time it has fallen that far (asker.ts), together with SHARE of the speed it has gained by then.
+ *  SHARE is a tenth over what 16 falls of the Red Door gave on average, all its walls cut at once; the hardest gave 2.8 times the average.
+ *  Do not raise it before the Red Door's neighbours have been run again. (How much they stand was last tried when all of it still struck in one round: 1.5 times this, not 1.65) */
 export const SHARE = .0132;
+/** So long a blow lasts that is stopped within GIVE m (s): a round of the sum is one such beat, and what strikes within one strikes together */
+export const BEAT = Math.sqrt(GIVE / 9.81);
 const BESIDE = 6, /** a block in the middle of its house is this much further off */ FAR = 14, AT = [.3, .6, .9];
 /** rubble on a neighbour is worth a sum of its own once it adds this much to what a block carries already */
 const FELT = .03;
@@ -204,11 +207,12 @@ export class Standing {
     const on = this.under(p.x, p.y, p.z); return on < 0 ? null : { top: this.high[3 * on + 1], on: this.alive[on] ? on : -1 };
   }
   private outline(): number[] { return this.box ??= [0, 2].flatMap((c) => { let a = 1e9, e = -1e9; for (let i = 0; i < this.n; i++) { a = Math.min(a, this.low[3 * i + c]); e = Math.max(e, this.high[3 * i + c]); } return [a, e]; }); }
-  /** A block of the house next door has fallen past this one: does it push? */
-  pushed(p: Fell): boolean {
-    const o = this.outline(), dx = Math.max(o[0] - p.x, p.x - o[1], 0), dz = Math.max(o[2] - p.z, p.z - o[3], 0), drop = p.y - p.ground; if (drop <= 0 || Math.hypot(dx, dz) > BESIDE + FAR) return false; let any = false;
-    for (const f of AT) { const y = p.y - f * drop; let near = BESIDE + FAR, on = -1, tx = 0, tz = 0, ty = 0; for (let i = 0; i < this.n; i++) { if (!this.alive[i] || this.low[3 * i + 1] > y + 1 || this.high[3 * i + 1] < y - 1) continue; const x = Math.max(this.low[3 * i], Math.min(this.high[3 * i], p.x)), z = Math.max(this.low[3 * i + 2], Math.min(this.high[3 * i + 2], p.z)); if (Math.abs(x - p.x) >= near || Math.abs(z - p.z) >= near) continue; const t = this.nearest(i, p.x, y, p.z), e = Math.hypot(t[0] - p.x, t[2] - p.z); if (e < near) { near = e; on = i; [tx, ty, tz] = t; } }
-      if (on < 0 || near < 1e-3) continue; const V = SHARE * Math.sqrt(2 * 9.81 * drop) / AT.length; this.struck(on, p.m, [V * (tx - p.x) / near, 0, V * (tz - p.z) / near], [tx, ty, tz]); any = true; } return any;
+  /** A block of the house next door has let go: when does it strike this one, in seconds from then? One time for each height, none if it falls too far off */
+  strikes(p: Fell): number[] { const o = this.outline(), dx = Math.max(o[0] - p.x, p.x - o[1], 0), dz = Math.max(o[2] - p.z, p.z - o[3], 0), drop = p.y - p.ground; return drop <= 0 || Math.hypot(dx, dz) > BESIDE + FAR ? [] : AT.map((f) => Math.sqrt(2 * f * drop / 9.81)); }
+  /** Now it strikes, at the height of its `k`th time: on what still stands there */
+  pushed(p: Fell, k: number): boolean {
+    const drop = p.y - p.ground, y = p.y - AT[k] * drop; let near = BESIDE + FAR, on = -1, tx = 0, tz = 0, ty = 0; for (let i = 0; i < this.n; i++) { if (!this.alive[i] || this.low[3 * i + 1] > y + 1 || this.high[3 * i + 1] < y - 1) continue; const x = Math.max(this.low[3 * i], Math.min(this.high[3 * i], p.x)), z = Math.max(this.low[3 * i + 2], Math.min(this.high[3 * i + 2], p.z)); if (Math.abs(x - p.x) >= near || Math.abs(z - p.z) >= near) continue; const t = this.nearest(i, p.x, y, p.z), e = Math.hypot(t[0] - p.x, t[2] - p.z); if (e < near) { near = e; on = i; [tx, ty, tz] = t; } }
+    if (on < 0 || near < 1e-3) return false; const V = SHARE * Math.sqrt(2 * 9.81 * drop) / AT.length; this.struck(on, p.m, [V * (tx - p.x) / near, 0, V * (tz - p.z) / near], [tx, ty, tz]); return true;
   }
   /** the point of a block that is nearest to one in space */
   private nearest(i: number, x: number, y: number, z: number): [number, number, number] { const { pos: P, half: h, rot: R } = this, p = 3 * i, r = 9 * i, a = x - P[p], b = y - P[p + 1], c = z - P[p + 2], q = [0, 1, 2].map((k) => Math.max(-h[p + k], Math.min(h[p + k], R[r + k] * a + R[r + 3 + k] * b + R[r + 6 + k] * c))); return [0, 1, 2].map((k) => P[p + k] + R[r + 3 * k] * q[0] + R[r + 3 * k + 1] * q[1] + R[r + 3 * k + 2] * q[2]) as [number, number, number]; }

@@ -3,10 +3,10 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Physics } from '../../src/core/physics';
-import { Asker, Court, type Ask } from '../../src/fall/asker';
+import { Asker, Court, type Answer, type Ask } from '../../src/fall/asker';
 import { LIMITS } from '../../src/fall/collapse';
 import { Falls } from '../../src/fall/falls';
-import { SHARE, Standing, type Measured } from '../../src/fall/measured';
+import { BEAT, SHARE, Standing, type Measured } from '../../src/fall/measured';
 
 type Told = { city: string; d: Measured } | { city: string; took: string; blocks: number[] };
 const told = JSON.parse(readFileSync(new URL('./told.json', import.meta.url), 'utf8')) as Told[], cities = new Map(told.flatMap((q) => 'd' in q ? [[q.city, q.d] as const] : [])), takes = told.flatMap((q) => 'took' in q ? [q] : []);
@@ -51,10 +51,33 @@ describe('the house next door', () => {
     const q = takes.find((t) => t.took === 'side2')!, from = cities.get('case-loop-stands')!, b = cities.get('known-one_side-stands')!, wide = (d: Measured): number => Math.max(...d.held.flatMap((h, i) => h ? [] : [Math.abs(d.pos[3 * i] ?? 0) + Math.hypot(d.half[3 * i] ?? 0, d.half[3 * i + 2] ?? 0)])), off = wide(from) + wide(b) + 1.5, at = (x: number, heavy = 25): number => apart({ a: over(from, heavy, x, 0, 0), b }, 'a', q.blocks).get('b')!.size;
     const near = at(off), far = at(off + 30), real = Standing.prototype.pushed; let none = -1; try { Standing.prototype.pushed = () => false; none = at(off); } finally { Standing.prototype.pushed = real; } console.log(`pushed from the side: ${near} blocks go near, ${far} far off, ${none} without the push`); expect(near).toBeGreaterThan(0); expect(far).toBe(0); expect(none).toBe(0); expect(at(off, .01)).toBe(0);
   });
+  it('what falls strikes the house beside it when it has fallen that far, not all of it in the round it lets go in', () => {
+    // What falls from ten storeys strikes for two seconds. Added up in one instant it is a blow that never comes (the broken example: all at once)
+    const q = takes.find((t) => t.took === 'side2')!, from = cities.get('case-loop-stands')!, b = cities.get('known-one_side-stands')!, wide = (d: Measured): number => Math.max(...d.held.flatMap((h, i) => h ? [] : [Math.abs(d.pos[3 * i] ?? 0) + Math.hypot(d.half[3 * i] ?? 0, d.half[3 * i + 2] ?? 0)])), off = wide(from) + wide(b) + 1.5, { strikes, struck } = Standing.prototype;
+    const most = (once: boolean): { most: number; all: number; beats: number } => { const per = new Map<number, number>(); let court: Court | null = null; try {
+      if (once) Standing.prototype.strikes = function (p) { return strikes.call(this, p).map(() => 0); }; Standing.prototype.struck = function (on, m, v, at) { const r = (court as unknown as { round: number }).round; per.set(r, (per.get(r) ?? 0) + m * Math.hypot(v[0] ?? 0, v[2] ?? 0)); struck.call(this, on, m, v, at); };
+      court = new Court(() => {}, () => 0); court.ask({ open: 'a', what: { measured: over(from, 1, off, 0, 0) } }); court.ask({ open: 'b', what: { measured: b } }); court.ask({ lose: 'a', ids: q.blocks }); for (let i = 0; i < 500 && court.busy; i++) court.step(); expect(court.busy).toBe(false); } finally { Object.assign(Standing.prototype, { strikes, struck }); } return { most: Math.max(...per.values()), all: [...per.values()].reduce((x, y) => x + y, 0), beats: per.size }; };
+    const now = most(false), was = most(true); expect(now.all, JSON.stringify([now, was])).toBeCloseTo(was.all, 3); expect(now.beats).toBeGreaterThan(was.beats); expect(now.most, JSON.stringify([now, was])).toBeLessThan(was.most * .85);
+    // free fall: a block 19.62 m up is at three, six and nine tenths of its drop after so many seconds; and nothing strikes what is out of reach
+    const s = new Standing(b), [x, , z] = b.pos; expect(s.strikes({ x: x ?? 0, y: 19.62, z: z ?? 0, m: 1, ground: 0 })).toEqual([.3, .6, .9].map((f) => expect.closeTo(2 * Math.sqrt(f), 9))); expect(s.strikes({ x: 500, y: 19.62, z: 0, m: 1, ground: 0 })).toEqual([]);
+  });
+  it('a row of charges brings down the same blocks however slowly the device sums, and nothing is told before its charge', async () => {
+    // Fired by the clock, a slow device is at another round by then, and other blocks go in other rounds (the broken example)
+    const q = takes.find((t) => t.took === 'side2')!, d = over(cities.get('case-loop-stands')!, 25, 0, 0, 0), half = Math.ceil(q.blocks.length / 2), rest = d.held.flatMap((h, i) => h || q.blocks.includes(i) ? [] : [i]), steps = [q.blocks.slice(0, half), q.blocks.slice(half), rest.slice(0, 2)].filter((v) => v.length), EVERY = 3;
+    const go = async (pace: (tick: number) => number): Promise<{ sum: string; seen: Set<number>; fired: number[]; signs: number[] }> => { const phys = await Physics.create(), mail: Ask[] = [], said: Answer[] = [], asker: Asker = new Asker((m) => mail.push(structuredClone(m))), court = new Court((m) => { said.push(m); asker.hear(structuredClone(m)); }, () => 0), falls = new Falls(phys, asker), seen = new Set<number>(), fired: number[] = []; const heard = asker.onRound; let k = 0; const signs: number[] = [], base = steps.map((v) => key(v)); falls.sounds = { blast: () => fired.push(k), warn() {}, land() {}, tick() {} }; falls.onWarn = (_, ids) => { if (base.includes(key(ids))) signs.push(k); };
+      asker.onRound = (of, ids, ms, by) => { for (const i of ids) { expect(seen.has(i)).toBe(false); seen.add(i); } heard(of, ids, ms, by); }; falls.add('a', { measured: d }); const row = falls.charges('a', steps, EVERY)!; expect(row.fire()).toBe(true); expect(row.fire()).toBe(false);
+      for (; k < 900; k++) { falls.tick(1 / 60); for (let n = pace(k); n > 0; n--) { while (mail.length) court.ask(mail.shift()!); if (court.busy) court.step(); } } expect(court.busy).toBe(false); phys.world.free(); return { sum: JSON.stringify(said.filter((v) => 'gone' in v)), seen, fired, signs }; };
+    const fast = await go(() => 50), slow = await go((k) => k % 40 === 39 ? 1 : 0); expect(slow.sum).toBe(fast.sum); expect(key(slow.seen)).toBe(key(fast.seen)); expect(fast.seen.size).toBeGreaterThan(steps.flat().length);
+    // each goes off in its own second, whatever the thread is at
+    expect(fast.fired[0]).toBe(0); expect(fast.fired.slice(1)).toEqual(steps.slice(1).map((_, k) => Math.ceil((k + 1) * EVERY * BEAT * 60 - 1e-6) - 1));
+    // and half a second before it he hears it coming, if any of it still stands
+    for (const t of slow.signs) expect(slow.fired.some((f) => f - t >= 29 && f - t <= 31), JSON.stringify([slow.signs, slow.fired])).toBe(true); expect(slow.signs.length).toBeGreaterThan(0);
+    const clock = (rounds: number): string => { const said: Answer[] = [], court = new Court((m) => said.push(m), () => 0); court.ask({ open: 'a', what: { measured: d } }); for (const ids of steps) { court.ask({ lose: 'a', ids }); for (let i = 0; i < rounds; i++) if (court.busy) court.step(); } for (let i = 0; i < 900 && court.busy; i++) court.step(); return JSON.stringify(said.filter((v) => 'gone' in v)); }; expect(clock(1)).not.toBe(clock(5));
+  });
   it('pushes no harder than the Red Door\'s neighbours were tried with', () => {
     // The city's tester ran the Red Door's fall against both neighbours as drawn: with this push, and with 1.5 times it, nothing falls beside it. From about
-    // 1.65 times on, the tall neighbour comes down whole. So whoever raises SHARE has to run both neighbours again first, and only then change the number here
-    expect(SHARE, 'SHARE was raised: run the Red Door\'s neighbours again first, the tall one comes down from about 1.65 times .0132 on').toBeLessThanOrEqual(.0132);
+    // 1.65 times on, the tall neighbour comes down whole, if all strikes in one round. So whoever raises SHARE has to run both neighbours again first, and only then change the number here
+    expect(SHARE, 'SHARE was raised: run the Red Door\'s neighbours again first, both with their joints written out').toBeLessThanOrEqual(.0132);
   });
   it('the same blast brings down the same blocks in the laptop\'s and in the phone\'s settings, round by round', { timeout: 120_000 }, async () => {
     // (also when the pictures come late, when the bodies end elsewhere, and when the thread answers slowly. The broken example: one house next door on the phone, three on the laptop, as it was)

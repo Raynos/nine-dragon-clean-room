@@ -3,7 +3,7 @@
 import type { Physics } from '../core/physics';
 import type { Asker, Building } from './asker';
 import { pack, unpack } from './keep';
-import { lacks } from './measured';
+import { BEAT, lacks } from './measured';
 import { Collapse, fromGraph, fromMeasured, LIMITS, type Limits, type Stood } from './collapse';
 
 type At = { x: number; y: number; z: number };
@@ -40,6 +40,10 @@ export class Falls {
   refuses(of: string): readonly string[] { return this.all.get(of)?.needs ?? ['unknown']; }
   /** A charge on these blocks. Null where none can be set, and then nobody may be offered one */
   charge(of: string, blocks: readonly number[]): Charge | null { if (this.refuses(of).length || !blocks.length) return null; let done = false; return { of, blocks: [...blocks], fire: () => { if (!done) { done = true; this.lose(of, blocks); } } }; }
+  /** Several charges that go off one after another, `every` beats apart (measured.ts, BEAT): the sum counts in them, so that a slow device loses the same blocks as a fast one. Null where none can be set; false from fire() while another row is going off */
+  charges(of: string, steps: readonly (readonly number[])[], every: number): { fire(): boolean } | null { if (this.refuses(of).length || !steps.length || steps.some((s) => !s.length)) return null; return { fire: () => { if (this.row) return false; this.row = { of, steps: [...steps], every, t: 0, k: 1, told: 0 }; this.off(steps[0], () => this.asker.row(of, steps, every)); if (steps.length < 2) this.row = null; return true; } }; }
+  private row: { of: string; steps: (readonly number[])[]; every: number; t: number; k: number; /** the last one there was a sign of */ told: number } | null = null; /** so long before each charge it creaks, and dust runs where it sits (s) */ static readonly SIGN = .5;
+  private off(ids: readonly number[], go: () => void): void { const { of } = this.row!; this.touch(of); this.sounds?.blast(middle(this.stood(of), ids), Math.min(1.5, .4 + ids.length / 20)); this.collapse.hurry(of); this.blown = new Set(ids); go(); this.blown.clear(); }
   /** these blocks are gone, blown to dust */
   lose(of: string, ids: readonly number[]): void { this.out(of, ids, true); }
   /** These give way by themselves, as a rusty post buckles: a crack and no blast, and they come down like what they carried. What is gone already is left out;
@@ -55,7 +59,7 @@ export class Falls {
       // the point in the block's own axes
       const s = 2 * (z * q.y - y * q.z), t = 2 * (x * q.z - z * q.x), u = 2 * (y * q.x - x * q.y), px = x + q.w * s + (u * q.y - t * q.z), py = y + q.w * t + (s * q.z - u * q.x), pz = z + q.w * u + (t * q.x - s * q.y); if (Math.hypot(Math.max(Math.abs(px) - b.hx, 0), Math.max(Math.abs(py) - b.hy, 0), Math.max(Math.abs(pz) - b.hz, 0)) <= radius) ids.push(i); } n += ids.length; this.lose(of, ids); } return n;
   }
-  tick(dt: number): void { this.collapse.tick(dt); this.sounds?.tick(dt); }
+  tick(dt: number): void { const r = this.row; if (r) r.t += dt; if (r && r.told < r.k && r.t >= r.k * r.every * BEAT - Falls.SIGN) { r.told = r.k; const ids = r.steps[r.k].filter((i) => !this.collapse.lost(r.of, i)); if (ids.length) { this.onWarn(r.of, ids); this.sounds?.warn(middle(this.stood(r.of), ids), Falls.SIGN); } } if (r && r.t >= r.k * r.every * BEAT - 1e-6) { this.off(r.steps[r.k++], () => this.asker.next()); if (r.k >= r.steps.length) this.row = null; } this.collapse.tick(dt); this.sounds?.tick(dt); }
   /** every building that can come down */
   *known(): Generator<[string, Stood]> { for (const [of, { needs }] of this.all) if (!needs.length) yield [of, this.stood(of)]; }
   private stood(of: string): Stood { const b = this.all.get(of)!; return b.stood ??= { ...('graph' in b.what ? fromGraph(b.what.graph) : fromMeasured(b.what.measured)), ...b.room }; }
