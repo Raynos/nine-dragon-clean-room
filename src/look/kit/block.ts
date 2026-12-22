@@ -88,7 +88,7 @@ export const PARTS = {
   tank: { from: 'middle of its back, on the ground', size: [1.8, .75, 1.5], draw: (b, o) => fishTank(b.walls, { seed: o.seed, lit: !!o.open }) },
   tankDown: { from: 'as the tank', size: [1.8, 1.4, 1.5], draw: (b, o) => fishTank(b.walls, { seed: o.seed, lit: false, down: true }) },
   iceHeap: { from: 'middle of its back, on the ground', size: [1.6, 1, .35], wide: [.6, 3], draw: (b, o) => ice(b.walls, { seed: o.seed, wide: o.wide, deep: 1, high: o.high ?? .35 }) },
-  iceLoose: { from: 'middle of its back, on the ground', size: [2, 1.4, .06], wide: [.6, 4], draw: (b, o) => ice(b.walls, { seed: o.seed, wide: o.wide, deep: 1.4, high: 0 }) },
+  iceLoose: { from: 'middle of its back, on the ground; a low heap with red glass, to lie in', size: [2, 1.6, .15], wide: [.6, 4], draw: (b, o) => ice(b.walls, { seed: o.seed, wide: o.wide, deep: Math.min(1.8, o.wide * .8), high: o.high ?? .1, red: true }) },
   shards: { from: 'their middle, on the ground', size: [1.6, 1.6, .02], wide: [.4, 4], draw: (b, o) => shards(b.walls, { seed: o.seed, wide: o.wide, red: true }) },
   hose: { from: 'the middle of its coil, on the ground; its end lies to +x', size: [3, .8, .1], wide: [1, 6], draw: (b, o) => hose(b.walls, { seed: o.seed, long: o.wide }) },
   // where no house stands

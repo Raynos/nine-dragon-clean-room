@@ -12,7 +12,7 @@ import { BLACK, BRASS, CLOTHS as DYES, DARK, INOX, PALE, PLANK, RUB, STEEL, WORN
 import { sheetOf } from '../things/market';
 
 const lean = (x: number, z: number, y = 0): THREE.Quaternion => new THREE.Quaternion().setFromEuler(new THREE.Euler(x * Math.PI / 180, y * Math.PI / 180, z * Math.PI / 180, 'YXZ'));
-const WET = plain([.012, .014, .016], { wet: 1 }), GLASS = plain([.16, .3, .3], { wet: 1 }), RED_GLASS = plain([.3, .012, .012], { wet: 1 }), /* (light goes some way into ice: it is never black on its dark side) */ ICE = plain([.17, .215, .235], { wet: .95, glow: .004 }), SNOW = plain([.2, .235, .25], { wet: .8 });
+const WET = plain([.012, .014, .016], { wet: 1 }), GLASS = plain([.16, .3, .3], { wet: 1 }), RED_GLASS = plain([.3, .012, .012], { wet: 1 });
 
 /** a plank that has snapped: straight at x0, three long splinters at x1 */
 function snapped(s: Shape, x0: number, x1: number, y: number, z0: number, z1: number, thick: number, paint: Paint, r: Dice): void {
@@ -25,11 +25,6 @@ function shard(s: Shape, at: V3, size: number, paint: Paint, r: Dice, thick = .0
   const n = r() < .5 ? 3 : 4, a0 = r() * 6.28, tilt = between(r, -.25, .25), q = Array.from({ length: n }, (_, i): V3 => { const a = a0 - i / n * 6.283 + between(r, -.35, .35), k = size * between(r, .3, .62); return [at[0] + Math.cos(a) * k, at[1] + thick + Math.max(0, Math.cos(a - a0) * k * tilt), at[2] + Math.sin(a) * k]; }), nx = between(r, -.16, .16), nz = between(r, -.16, .16), up: V3 = [nx, .98, nz];
   const ids = q.map((v) => s.point(v, up, v[0], v[2], paint)); for (let i = 1; i + 1 < n; i++) s.tri(ids[0]!, ids[i]!, ids[i + 1]!); if (least(s)) return;
   for (let i = 0; i < n; i++) { const u = q[i]!, v = q[(i + 1) % n]!; s.quad([v[0], at[1], v[2]], [u[0], at[1], u[2]], u, v, dye(paint, 1.6)); }
-}
-/** a lump of ice: a box whose corners are each pushed a little, every face its own way to the light */
-function lump(s: Shape, at: V3, size: number, paint: Paint, r: Dice): void {
-  const c = Array.from({ length: 8 }, (_, i): V3 => [at[0] + ((i & 1 ? .5 : -.5) + between(r, -.2, .2)) * size, at[1] + ((i & 2 ? .5 : -.5) + between(r, -.2, .2)) * size * .75, at[2] + ((i & 4 ? .5 : -.5) + between(r, -.2, .2)) * size]);
-  for (const f of [[4, 5, 7, 6], [1, 0, 2, 3], [5, 1, 3, 7], [0, 4, 6, 2], [6, 7, 3, 2]]) s.quad(c[f[0]!]!, c[f[1]!]!, c[f[2]!]!, c[f[3]!]!, paint);
 }
 /** a puddle, a hand's thickness of nothing: dark and level, with an uneven edge */
 function puddle(s: Shape, x: number, z: number, wide: number, deep: number, r: Dice, y = .004): void { const n = 18, a0 = r() * 6, mid = s.point([x, y, z], [0, 1, 0], 0, 0, WET), ids = Array.from({ length: n }, (_, i) => { const a = -i / n * 6.283, k = .8 + .14 * Math.sin(a * 3 + a0) + .08 * Math.sin(a * 7 + a0 * 2); return s.point([x + Math.cos(a) * wide * .5 * k, y - .003, z + Math.sin(a) * deep * .5 * k], [0, 1, 0], 0, 0, WET); }); for (let i = 0; i < n; i++) s.tri(mid, ids[i]!, ids[(i + 1) % n]!); }
@@ -57,17 +52,34 @@ export function stallDown(s: Shape, c: Green, o: { seed: number; wide: number; d
   puddle(s, br * .6, D * .62, o.wide * .7, D * .66, r); if (o.ice) ice(s, { seed: o.seed + 1, wide: o.wide * .9, deep: D * .84, back: .08, high: .2, red: true });
 }
 
-/** Broken ice, its back edge `back` metres before the origin. `high`: a heap that high, or loose pieces if 0. With `red`, glass from the sign among it */
+/** Crushed ice, wet and grey, its back edge `back` metres before the origin. It is as clear as it is thin: at its rim the dark floor shows through it. A few
+ *  big lumps lie in it, and with `red` some bent pieces of the sign's tubes */
 export function ice(s: Shape, o: { seed: number; wide: number; deep: number; high: number; back?: number; red?: boolean }): void {
-  const r = dice(o.seed * 31 + 9), W = o.wide / 2, D = o.deep / 2, z0 = (o.back ?? 0) + D, few = !!least(s), at = (x: number, z: number): number => o.high * Math.max(0, 1 - (x / W) ** 2 - (z / D) ** 2) ** .8 * (.8 + .2 * Math.sin(x * 9 + o.seed) * Math.cos(z * 11));
-  if (o.high) { const n = few ? 8 : Math.round(o.wide * 17), m = few ? 5 : Math.round(o.deep * 17), q = Array.from({ length: m + 1 }, (_, j) => Array.from({ length: n + 1 }, (_, i): V3 => { const x = (i / n * 2 - 1) * W, z = (j / m * 2 - 1) * D, edge = !i || !j || i === n || j === m, y = at(x, z); return [x + (edge ? 0 : between(r, -.4, .4) * W * 2 / n), y + (y > .02 ? between(r, -.016, .02) : -.01), z0 + z + (edge ? 0 : between(r, -.4, .4) * D * 2 / m)]; }));
-    for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) { const a = q[j + 1]![i]!, b = q[j + 1]![i + 1]!, c = q[j]![i + 1]!, d = q[j]![i]!; const top = Math.max(a[1], b[1], c[1], d[1]); if (top < .005 || (top < o.high * .3 && r() < .45)) continue; /* (its edge is ragged) */ const X = (a[0] + c[0]) / 2, Z = (a[2] + c[2]) / 2 - z0, slope = o.high * 2.1, N: V3 = [X / W / W * slope + between(r, -.09, .09), 1, Z / D / D * slope + between(r, -.09, .09)], l = Math.hypot(...N); s.quad(a, b, c, d, r() < .25 ? dye(ICE, between(r, .7, 1)) : dye(SNOW, between(r, .82, 1)), { normal: [N[0] / l, N[1] / l, N[2] / l] }); } }
-  // lumps, and thin pieces between them: on a heap all over it, loose ones in three little drifts, never strewn evenly
-  const drifts = [0, 1, 2].map((k) => [between(r, -.5, .5) * W, between(r, -.45, .45) * D, [.34, .24, .16][k]!] as const), much = Math.min(1.6, o.wide * o.deep / 1.4), spot = (): [number, number] => { const a = r() * 6.283; if (o.high) { const k = Math.sqrt(r()) * .8; return [Math.cos(a) * k * W, Math.sin(a) * k * D]; } const d = drifts[Math.min(2, Math.floor(r() * r() * 3.6))]!, k = r() * d[2] * Math.min(W, D) * 1.7; return [d[0] + Math.cos(a) * k * 1.4, d[1] + Math.sin(a) * k]; };
-  for (let i = 0, n = Math.round((few ? 12 : 44) * much); i < n; i++) { const [x, z] = spot(), size = between(r, .012, .036) * (r() < .12 ? 1.8 : 1); lump(s, [x, at(x, z) + size * .3, z0 + z], size, dye(ICE, between(r, .7, 1.4)), r); }
-  for (let i = 0, n = Math.round((few ? 5 : 20) * much); i < n; i++) { const [x, z] = spot(); shard(s, [x, at(x, z) + .003, z0 + z], between(r, .015, .05), dye(ICE, between(r, .5, 1.1)), r, .007); }
-  if (o.red && !few) for (let i = 0; i < 3; i++) { const [x, z] = spot(); shard(s, [x, at(x, z) + .012, z0 + z], between(r, .05, .1), dye(RED_GLASS, .7), r); }
+  const r = dice(o.seed * 31 + 9), W = o.wide / 2, D = o.deep / 2, z0 = (o.back ?? 0) + D, few = !!least(s), p0 = r() * 6, p1 = r() * 6;
+  // its outline goes in and out, and its top is lumpy
+  const at = (x: number, z: number): number => { const a = Math.atan2(z / D, x / W), rim = .82 + .11 * Math.sin(a * 3 + p0) + .07 * Math.sin(a * 7 + p1), q = Math.hypot(x / W, z / D) / rim; return q > 1 ? -.012 : o.high * (1 - q * q) ** .75 * (.78 + .22 * Math.sin(x * 13 + p0) * Math.cos(z * 15 + p1)) + .006 * Math.sin(x * 61 + p1) * Math.sin(z * 57); };
+  // broken small: every grain a flat face of its own, all of nearly one grey, and only a few turned to the light
+  const step = few ? .13 : .026, n = Math.max(4, Math.round(o.wide / step)), m = Math.max(4, Math.round(o.deep / step)), top: V3[][] = [];
+  for (let j = 0; j <= m; j++) { top.push([]); for (let i = 0; i <= n; i++) { const x = (i / n * 2 - 1) * W + between(r, -.4, .4) * step, z = (j / m * 2 - 1) * D + between(r, -.4, .4) * step, h = at(x, z); top[j]!.push([x, h > 0 ? h + between(r, -.17, .2) * step * Math.min(1, h / .03) : h, z0 + z]); } }
+  const grey = (y: number, k: number): Paint => { const thick = Math.min(1, Math.max(0, y) / .07), v = (.14 + .86 * thick) * k; return plain([.018 + .15 * v, .022 + .182 * v, .025 + .196 * v], { wet: .8 }); };
+  for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) { const a = top[j]![i]!, b = top[j]![i + 1]!, c = top[j + 1]![i]!, d = top[j + 1]![i + 1]!; if (Math.max(a[1], b[1], c[1], d[1]) <= 0) continue; for (const q of (r() < .5 ? [[a, c, d], [a, d, b]] : [[a, c, b], [b, c, d]]) as [V3, V3, V3][]) { const k = between(r, .8, 1.15) * (r() < .03 ? 1.6 : 1); facet(s, q, q.map((v) => grey(v[1], k)) as [Paint, Paint, Paint]); } }
+  const spot = (far = .75): [number, number] => { const a = r() * 6.283, k = Math.sqrt(r()) * far; return [Math.cos(a) * k * W, Math.sin(a) * k * D]; }, big = few ? 4 : Math.round(9 + 5 * Math.min(1.5, o.wide * o.deep));
+  for (let i = 0; i < big; i++) { const [x, z] = spot(i < 4 ? .55 : .85), size = i < 4 ? between(r, .13, .2) : between(r, .05, .1); clear(s, [x, Math.max(0, at(x, z)) + size * .1, z0 + z], size, r); }
+  if (o.red) for (let i = 0; i < (few ? 2 : 6); i++) { const [x, z] = spot(.7); bent(s, [x, Math.max(0, at(x, z)) + .012, z0 + z], r); }
 }
+/** one flat face, each corner with its own tone */
+function facet(s: Shape, q: readonly [V3, V3, V3], of: readonly [Paint, Paint, Paint]): void {
+  const [a, b, c] = q, u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]] as const, v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]] as const, N: V3 = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = Math.hypot(...N); if (l < 1e-9) return;
+  const M: V3 = [N[0] / l, N[1] / l, N[2] / l], id = q.map((p2, i) => s.point(p2, M, p2[0], p2[2], of[i]!)); s.tri(id[0]!, id[1]!, id[2]!);
+}
+/** a lump broken off a block, sunk a third into the heap: twenty uneven faces, clearer here and milkier there */
+function clear(s: Shape, at: V3, size: number, r: Dice): void {
+  const g = 1.618, turn = r() * 6.283, sx = between(r, .75, 1.15), sz = between(r, .6, .95), raw = [[-1, g, 0], [1, g, 0], [-1, -g, 0], [1, -g, 0], [0, -1, g], [0, 1, g], [0, -1, -g], [0, 1, -g], [g, 0, -1], [g, 0, 1], [-g, 0, -1], [-g, 0, 1]];
+  const c = raw.map(([x, y, z]): V3 => { const k = size * .5 / 1.9 * between(r, .72, 1.3), X = x! * k * sx, Z = z! * k * sz; return [at[0] + X * Math.cos(turn) - Z * Math.sin(turn), Math.max(.001, at[1] + y! * k * .8), at[2] + X * Math.sin(turn) + Z * Math.cos(turn)]; }), tone = c.map(() => { const k = r() ** 1.6; return plain([.06 + .24 * k, .08 + .28 * k, .09 + .3 * k], { wet: .95 }); });
+  for (const [a, b, d] of [[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8], [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9], [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]] as const) facet(s, [c[a]!, c[b]!, c[d]!], [tone[a]!, tone[b]!, tone[d]!]);
+}
+/** a piece of the sign's glass tube, bent as the letter was, 12 to 30 cm long */
+function bent(s: Shape, at: V3, r: Dice): void { const turn = r() * 6.283, q = between(r, .09, .2), arc = between(r, 1.1, 1.9), up = between(r, -.12, .3), n = 7; s.tube(Array.from({ length: n + 1 }, (_, i): V3 => { const a = turn + arc * (i / n - .5), x = (Math.cos(a) - Math.cos(turn)) * q, z = (Math.sin(a) - Math.sin(turn)) * q; return [at[0] + x, Math.max(.012, at[1] + (x * Math.cos(turn + 1.57) + z * Math.sin(turn + 1.57)) * up), at[2] + z]; }), .0145, dye(RED_GLASS, between(r, .8, 1.3)), 8, true); }
 /** What wood and fruit become under boots: dark splinters lying all ways in a heap, and pulp. Within `wide` by `deep`, most of it in the middle */
 function trodden(s: Shape, x: number, z: number, wide: number, deep: number, y: number, pulp: RGB | null, r: Dice): void {
   const DARK_WOOD = [dye(PLANK, .55), dye(PLANK, .8), p('wood-dark', [.9, .65, .5], { wet: .5, grime: .6 })] as const, near = (k: number): number => (r() + r() - 1) * k / 2;
@@ -150,7 +162,7 @@ export function marketSign(s: Shape, o: { seed: number; down?: boolean }): void 
   if (!o.down) { for (const x of [-1.25, 0, 1.25]) for (const z of [-.1, .1]) s.tube([[x, H - .02, z], [x * .96, 2.6, z * .4]], .012, STEEL, 5); return; } if (few) return;
   // torn brackets and cable, and the glass that broke
   for (const x of [-1.35, -.2, .9]) s.tube([[x, .7, -1.5], [x + between(r, -.08, .08), .92, -1.68], [x + between(r, -.2, .2), .98, -1.92]], .016, STEEL, 5, true); wire(s, [-.1, .4, .1], [between(r, .5, 1.2), .02, 1.9], -.1, .013, BLACK, 12);
-  for (let k = 0; k < 7; k++) shard(s, [between(r, -1.6, -.2), .004, between(r, .75, 1.25)], between(r, .03, .09), dye(RED_GLASS, between(r, .35, .8)), r); for (let k = 0; k < 4; k++) { const x = between(r, -1.5, -.3), z = between(r, .8, 1.3), g = r() * 6; s.tube([[x, .015, z], [x + Math.cos(g) * .09, .015, z + Math.sin(g) * .09], [x + Math.cos(g + .7) * .17, .015, z + Math.sin(g + .7) * .17]], .013, dye(RED_GLASS, .8), 6, true); }
+  for (let k = 0; k < 3; k++) shard(s, [between(r, -1.4, -.3), .004, between(r, .75, 1.2)], between(r, .05, .1), dye(RED_GLASS, between(r, .5, .8)), r); for (let k = 0; k < 6; k++) bent(s, [between(r, -1.5, -.2), .014, between(r, .75, 1.35)], r);
 }
 
 /** back and belly */
