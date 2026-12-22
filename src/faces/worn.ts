@@ -5,6 +5,8 @@ import { readHead } from './file';
 import { LOOKS, Person } from './person';
 import { Ground } from './sway';
 import { t, type N } from './tsl';
+import { BODY_TINT } from '../hero/body';
+import { MAT } from '../hero/geo';
 import { MORPHS } from '../hero/head';
 import type { Hero } from '../hero/hero';
 
@@ -54,7 +56,7 @@ export class Worn {
   /** the body still shows the head it came with */
   private old = true;
 
-  private constructor(readonly body: Hero, people: Person[], place: THREE.Vector3, private readonly keep: boolean, size = 1) {
+  private constructor(readonly body: Hero, people: Person[], place: THREE.Vector3, private readonly keep: boolean, size = 1, private readonly tone?: readonly number[]) {
     this.size = size; this.people = people; this.now_ = people[people.length - 1];
     // the eyes of the head come where the body's eyes are
     const { rig } = body;
@@ -82,7 +84,7 @@ export class Worn {
     const mid = new THREE.Vector3(...eyes[0]).add(new THREE.Vector3(...eyes[1])).divideScalar(2000), size = sizeOn(body, name); mid.x = 0;
     const place = rig.restPos[rig.id.eyeL].clone().add(rig.restPos[rig.id.eyeR]).multiplyScalar(.5).addScaledVector(mid, -size); place.y -= o.keep || LEADS.has(name) ? 0 : sits(body, place.y + size * head.file.lips.chin[1] / 1000);
     const cloth = chains.length ? shoulders(body, place, size) : null, over = cloth && Ground.under(cloth, .01), back = cloth && Ground.behind(cloth, .006), chest = cloth && chains.some((c) => c.front !== undefined) ? Ground.before(cloth, .01) : null;
-    return new Worn(body, Person.of(name, head, o.close ? ['close', 'play', 'far'] : ['play', 'far'], { worn: true, over, back, chest, top: LOOKS[name]?.cap ? (rig.m.headY + .102 * rig.m.hk - place.y) / size : undefined }), place, !!o.keep, size);
+    return new Worn(body, Person.of(name, head, o.close ? ['close', 'play', 'far'] : ['play', 'far'], { worn: true, over, back, chest, top: LOOKS[name]?.cap ? (rig.m.headY + .102 * rig.m.hk - place.y) / size : undefined }), place, !!o.keep, size, neckTone(head.file.skin, LOOKS[name]?.sun ?? 0));
   }
   /** the picture jumps to another place or time: the hair hangs still at once */
   cut(): void { this.follow(0); for (const p of this.people) { this.set(p); p.settle(); } }
@@ -94,7 +96,7 @@ export class Worn {
 
   /** the body's own head and hat are not drawn any more */
   private takeOff(): void {
-    this.old = false;
+    this.old = false; if (this.tone) dye(this.body, this.tone);
     // (they leave the graphics card as well: in no scene any more, nothing would free them when the place goes. 25 MB a visit in all)
     for (const m of this.body.meshes) if (m.name === 'head' || m.name === 'eyeShade') { this.body.group.remove(m); (m as THREE.Mesh).geometry.dispose(); }
     for (const piece of this.body.costume) {
@@ -151,6 +153,20 @@ export class Worn {
 /** How far a finished head goes down onto its collar (m), at rest: a face made for another body, or a very tall one, else stands on too long a neck. Its chin
  *  comes as near to the seam as is natural (`neckLine` in hero/garments.ts), and no head goes down by more than 26 mm */
 export function sits(body: Hero, chin: number): number { const { m } = body.rig, s = m.H / 1.75; return Math.max(0, Math.min(.026 * s, chin - m.neckY - .032 * s)); }
+
+/** the neck as it is seen: its painted colour, tanned as the head's own material does it (skin.ts) */
+export const neckTone = (skin: readonly number[] | undefined, sun: number): number[] | undefined => skin?.map((v, i) => v * (1 - sun * [.03, .10, .26][i]));
+
+/** Hands, arms and chest take the tone of the neck; what is shaded in them stays, for every point is only multiplied */
+export function dye(body: Hero, tone: readonly number[]): void {
+  for (const m of body.meshes as THREE.Mesh[]) {
+    const { mat, color } = m.geometry.attributes; if (m.name === 'head' || !mat || !color) continue;
+    // (a body with bare arms has a warmer skin than the others, and says so: hero/body.ts)
+    const warm = (m.userData.tone as readonly number[] | undefined) ?? [1, 1, 1], by = tone.map((v, i) => v / (body.body.skinTone[i] * BODY_TINT * warm[i]));
+    let any = false; for (let v = 0; v < mat.count; v++) if (Math.round(mat.getX(v)) === MAT.skin) { any = true; color.setXYZ(v, color.getX(v) * by[0], color.getY(v) * by[1], color.getZ(v) * by[2]); }
+    if (any) color.needsUpdate = true;
+  }
+}
 
 /** How large a finished head is on that body: all are painted for somebody of 1.75 m, and on a man of two metres such a head is too small */
 export const sizeOn = (body: Hero, name: string): number => LEADS.has(name) ? 1 : Math.max(.9, Math.min(1.1, body.rig.m.hk));

@@ -24,6 +24,8 @@ export interface HeadFile {
   /** a strip of cloth tied round the head: rows of points, the upper edge first (mm) */
   band?: [number, number, number][][];
   lips: Record<'seam' | 'under nose' | 'chin', [number, number, number]>; crown: number;
+  /** the painted colour of the neck (linear, before sun): bare skin of the body under it takes this tone */
+  skin?: [number, number, number];
   /** long hair: joints from the head down (mm), and how thick the hair is round each */
   chains: { joints: [number, number, number][]; fat: number[]; swing?: number[]; front?: number }[];
 }
