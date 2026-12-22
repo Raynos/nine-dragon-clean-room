@@ -11,6 +11,7 @@ import { CREW } from '../../foes/clips/crew';
 import type { GangRole } from '../../hero/gang';
 import { Stand } from '../../kit/stand';
 import { walks } from '../plain';
+import { shot } from '../standing';
 import { Cast, atHim, far, speaks } from './cast';
 import { Crowd4, type Sits } from './crowd';
 import { Party } from './fights';
@@ -103,6 +104,8 @@ export const squad: Beat = ({ game, fresh }) => {
   if (waits) { const s = c.has('late')!; s.goes(2.5, 1.2, 0); s.looks = null; } else lets();
   const men = Array.from({ length: 7 }, (_, i) => [`squad ${i}`, i === 0 ? SERGEANT : CREW[i % CREW.length], { x: i === 0 ? 0.4 : -3.2 + 1.15 * i, z: i === 0 ? 5.6 : 6.6 + 0.8 * (i % 2) }] as const); for (const [name, role, to] of men) { walk.goes(name, role, { x: to.x + 9, z: 9 }, to, PI, 3.2); c.has(name)!.looks = atHim(game); }
   const playing: Playing = {
+    // (first one sees who comes, over the whole street)
+    get lens() { return t < 3.4 ? () => lensAt({ x: -2.4, y: 2.1, z: 1.2 }, { x: 1.7, y: 0.5, z: 8 }, 48) : undefined; },
     tick(dt) {
       t += dt; walk.tick(); party.tick(dt); if (game.fight.fighter.down) return 'lost'; if (n === ALL && (c.has('late')?.pos.z ?? 0) < -3) c.away('late');
       if (!sent && t > 6.5) { sent = true; const f = party.comes('baton', { x: 1.2, y: LOW, z: 5.4 }, PI, CREW[2]); f.hp = Math.round(f.maxHp * 0.8); }
@@ -121,9 +124,9 @@ export const passage: Beat = (c) => { const k = Cast.in(c.game); if (c.fresh) c.
 // ---------------------------------------------------------------- the coat
 /** The door opens a hand's width: he comes out for a coat, and a woman waits for it. Nobody says a word */
 export const theCoat: Beat = ({ game }) => {
-  const c = Cast.in(game); game.put('beside'); c.away('kang'); c.put('yun', YUN, { x: -2, z: 1.2, facing: PI / 2 }).looks = atHim(game);
+  const c = Cast.in(game); game.put('beside'); c.away('kang'); c.put('yun', YUN, { x: 2.5, z: 1, facing: -PI / 2 }).looks = atHim(game);
   const walk = walkers(game); let t = 0, left = false; const at = (s: number, dt: number): boolean => t >= s && t - dt < s, { rack } = DOOR;
-  return { hands: 'none', skip() { left = true; }, stop() { c.away('lady'); c.put('guest', GUEST, { x: 0.35, z: 0.75, facing: PI }); c.clear('lady'); },
+  return { hands: 'none', lens: () => ({ ...shot({ x: 2.6, y: 1.75, z: 6.4 }, { x: -1.5, y: 1.15, z: 0.4 }, 42), hero: true }), skip() { left = true; }, stop() { c.away('lady'); c.put('guest', GUEST, { x: 0.35, z: 0.75, facing: PI }); c.clear('lady'); },
     tick(dt) {
       t += dt; walk.tick();
       if (at(1, dt) || t === dt) walk.goes('guest', GUEST, { x: 0.3, z: -1.6 }, { x: 0.5, z: 1 }, -PI / 2, 1.1);
@@ -139,7 +142,7 @@ export const theCoat: Beat = ({ game }) => {
 /** Three knocks, from the inside. He is on the mat before he has thought about it. Then they clap */
 export const knock: Beat = ({ game, fresh }) => {
   const c = Cast.in(game); if (fresh) game.put('beside'); const s = c.has('guest') ?? c.put('guest', GUEST, { x: 0.35, z: 0.75, facing: PI }); s.put(0.35, 0.75, PI); let t = 0, left = false;
-  return { hands: 'none', skip() { left = true; }, stop() {}, tick(dt) { t += dt; for (const k of [0.1, 0.55, 1]) if (t >= k && t - dt < k) game.sound('step_wood', { x: 0, y: 1.3, z: -0.5 }); if (t >= 7 && t - dt < 7) game.sound('clapping', { x: 0, y: 1.5, z: -8 }); return left || t > 11 ? 'done' : 'on'; } };
+  return { hands: 'none', lens: () => ({ ...shot({ x: -2.9, y: 1.65, z: 3.3 }, { x: 0.1, y: 1.35, z: 0.1 }, 40), hero: true }), skip() { left = true; }, stop() {}, tick(dt) { t += dt; for (const k of [0.1, 0.55, 1]) if (t >= k && t - dt < k) game.sound('step_wood', { x: 0, y: 1.3, z: -0.5 }); if (t >= 7 && t - dt < 7) game.sound('clapping', { x: 0, y: 1.5, z: -8 }); return left || t > 11 ? 'done' : 'on'; } };
 };
 const OUT = [11, 12, 10, 13, 9, 11, 10, 11] as const;
 export const countOut: Beat = ({ game, fresh }) => {
@@ -148,9 +151,9 @@ export const countOut: Beat = ({ game, fresh }) => {
 };
 /** the empty rows, one lamp, and row F */
 export const seat: Beat = ({ game, fresh }) => {
-  const c = Cast.in(game), walk = walkers(game), at = DOOR.seat; if (fresh) { game.put('beside'); c.put('guest', GUEST, { x: -0.35, z: 0.35, facing: 0 }); game.cue('eighty-seven'); } c.put('sleeper', LATE, { x: at.x, z: at.z - 0.25, facing: PI }); let up = false, step = 0;
+  const c = Cast.in(game), walk = walkers(game), at = DOOR.seat; if (fresh) { game.put('beside'); c.put('guest', GUEST, { x: -0.35, z: 0.35, facing: 0 }); game.cue('eighty-seven'); } { const s = c.put('sleeper', LATE, { x: at.x, z: at.z, facing: PI }); s.st.mode = 'sit'; s.st.seat = 0.46; } let up = false, step = 0;
   const path = [{ x: 0.2, z: at.z - 0.25 }, { x: 0.2, z: -0.9 }, { x: 0.8, z: 1.1 }];
-  return { hands: 'walk', use: () => (!up && far(game, game.marks.seat.at) < 1.5 ? { at, word: 'Wake him', press: () => { up = true; walk.goes('sleeper', LATE, at, path[0], PI, 1.2); } } : null), stop() {},
+  return { hands: 'walk', use: () => (!up && far(game, game.marks.seat.at) < 1.5 ? { at, word: 'Wake him', press: () => { up = true; c.has('sleeper')!.st.mode = 'move'; walk.goes('sleeper', LATE, at, path[0], PI, 1.2); } } : null), stop() {},
     tick() { const s = c.has('sleeper')!; if (up && !s.walking && step < path.length - 1) { step++; walk.goes('sleeper', LATE, path[step - 1], path[step], 0, 1.7); } walk.tick(); return up && step === path.length - 1 && !s.walking && game.hero.pos.z > -1.2 ? 'done' : 'on'; } };
 };
 export const talk88: Beat = ({ game }) => {

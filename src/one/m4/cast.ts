@@ -1,7 +1,11 @@
 // Whoever stands about in a place of the fourth mission, by name, from beat to beat.
 import type { Extra, Game } from '../../../pages/one/types';
 import type { GangRole } from '../../hero/gang';
-import { Standing, type Stands } from '../standing';
+import { Standing, headed, type Stands } from '../standing';
+import { FONG, GUEST, HO, KANG } from './folk';
+
+/** whose finished head is there */
+const HEADS = new Map<GangRole, string>([[FONG, 'mrs-fong'], [KANG, 'kang'], [GUEST, 'kang'], [HO, 'ho']]);
 
 export class Cast implements Extra {
   private readonly all = new Map<string, Standing>();
@@ -11,7 +15,7 @@ export class Cast implements Extra {
   /** him, there: made if he is not here yet, else put there */
   has(name: string): Standing | null { return this.all.get(name) ?? null; }
   put(name: string, role: GangRole, at: Stands, o: { holds?: boolean } = {}): Standing {
-    let s = this.all.get(name); if (!s) this.all.set(name, (s = new Standing(this.game.scene, role, at, o)));
+    let s = this.all.get(name); if (!s) { this.all.set(name, (s = new Standing(this.game.scene, role, at, o))); const head = HEADS.get(role); if (head && typeof document !== 'undefined') void headed(s.body, head); }
     s.put(at.x, at.z, at.facing); s.pos.y = at.y ?? 0; s.body.group.visible = true; return s;
   }
   away(name: string): void { const s = this.all.get(name); if (s) { s.stop(); this.all.delete(name); } }

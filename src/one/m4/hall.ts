@@ -1,16 +1,25 @@
 // The fourth mission in the flooded hall, before and after the fight: a voice from nowhere, and the list.
-import type { Beat } from '../../../pages/one/types';
+import * as THREE from 'three/webgpu';
+import type { Beat, Extra, Game } from '../../../pages/one/types';
 import list from '../../../story/talks/m4/list.json';
 import { walks } from '../plain';
+import type { Standing } from '../standing';
 import { Cast, atHim, speaks } from './cast';
-import { RAIN } from './folk';
+import { RAIN_TALKS } from './folk';
 import { HALL } from './places';
 import { HallWater } from './rain';
 import { linesOf } from './roofs';
 
-export const leftBoot: Beat = ({ game }) => { game.hero.umbrella = false; HallWater.in(game); game.put('mid'); return game.talk('left-boot'); };
-export const theList: Beat = ({ game }) => {
-  HallWater.in(game); game.put('counter'); const s = Cast.in(game).put('rain', RAIN, { x: 0.4, y: 0.95, z: -HALL.z + 1.5, facing: 0 }); s.looks = atHim(game); s.speaks = speaks(game, linesOf(list), 'madam-rain'); return game.talk('list');
-};
+/** The one who will talk is drawn deep under the floor while he hears her: made only when she sits there, she'd come without her head for a moment */
+const warm = (game: Game): void => { Cast.in(game).put('rain', RAIN_TALKS, { x: 0.4, y: 0, z: 1.72 - HALL.z, facing: 0 }).hide(true); };
+export const leftBoot: Beat = ({ game }) => { game.hero.umbrella = false; HallWater.in(game); game.put('mid'); warm(game); return game.talk('left-boot'); };
+/** She sits on the counter with her feet over its edge, her hat beside her: whoever talks shows a face */
+const hats = new WeakSet<Game>();
+function sits(game: Game): Standing {
+  const z = -HALL.z + 1.72, s = Cast.in(game).put('rain', RAIN_TALKS, { x: 0.4, y: 0.95 - 0.46, z, facing: 0 }); s.hide(false); s.st.mode = 'sit'; s.st.seat = 0.46; s.looks = atHim(game);
+  if (!hats.has(game)) { hats.add(game); const hat = new THREE.Mesh(new THREE.ConeGeometry(0.34, 0.13, 28, 1, true), new THREE.MeshStandardNodeMaterial({ color: 0xc4d8df, roughness: 0.25, side: THREE.DoubleSide })); hat.position.set(1.15, 1.02, z - 0.1); hat.castShadow = hat.receiveShadow = true; game.scene.add(hat); game.extras.add({ nearest: () => null, stop: () => { game.scene.remove(hat); hat.geometry.dispose(); hats.delete(game); } } as unknown as Extra); }
+  return s;
+}
+export const theList: Beat = ({ game }) => { HallWater.in(game); game.put('counter'); sits(game).speaks = speaks(game, linesOf(list), 'madam-rain'); return game.talk('list'); };
 /** as he leaves she has begun: name, floor, window */
-export const leaves: Beat = (c) => { HallWater.in(c.game); if (c.fresh) { c.game.put('counter'); Cast.in(c.game).put('rain', RAIN, { x: 0.4, y: 0.95, z: -HALL.z + 1.5, facing: 0 }); } return walks('out', undefined, { within: 1.8 })(c); };
+export const leaves: Beat = (c) => { HallWater.in(c.game); if (c.fresh) c.game.put('counter'); sits(c.game); return walks('out', undefined, { within: 1.8 })(c); };

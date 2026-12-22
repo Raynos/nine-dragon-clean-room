@@ -8,7 +8,8 @@ import { P, type Paint, type V3 } from './paints';
 
 type Row = readonly number[];
 const RAD = Math.PI / 180, { boxes, flights, bars } = cut as unknown as { boxes: Row[]; flights: Row[]; bars: Row[] };
-export function drum(s: Set4): void {
+/** builds it, and says where the landings of its stairs are, the low ones first */
+export function drum(s: Set4): V3[] {
   const { shape } = s, solid = (x: number, y: number, z: number, l: number, h: number, w: number, deg: number, floor: boolean): void => { s.solids.push({ x, y, z, hx: l / 2, hy: h / 2, hz: w / 2, rot: turn('y', deg * RAD), tone: floor ? 'floor' : 'wall' }); };
   for (const [x, y, z, l, h, w, deg, r, g, b, arch, half, straight] of boxes) {
     const low = y - h / 2, wood = l === 5.4 && h === 1.5, floor = l > 30; if (floor) continue;
@@ -25,4 +26,5 @@ export function drum(s: Set4): void {
     if (!rail) { shape.tube([[ax, ay, az], [bx, by, bz]], Math.min(0.2, thick / 2), P.iron); continue; }
     const up = thick / 2 - 0.03; for (const d of [up, 0]) shape.tube([[ax, ay + d, az], [bx, by + d, bz]], 0.022, P.iron); for (let k = 0; k <= 4; k++) { const f = k / 4, x = ax + (bx - ax) * f, y = ay + (by - ay) * f, z = az + (bz - az) * f; shape.tube([[x, y - up - 0.05, z], [x, y + up, z]], 0.016, P.iron); }
   }
+  return flights.map(([, , , bx, by, bz]): V3 => [bx * 0.93, by, bz * 0.93]).filter(([, y]) => y < 17).sort((a, b) => a[1] - b[1]);
 }

@@ -16,10 +16,12 @@ const plain = (coat: RGB, hem: number, legs: RGB, hair: Outfit['hair'], more: Pa
 });
 /** strong as a porter, her hair up, a sleeveless blue work coat */
 export const YUN: GangRole = { seed: 961, params: { sex: 1, age: 29, height: 1.7, build: 0.35, muscle: 0.75, skin: 0.42, legRatio: 0.1, face: { jawWidth: 0.2, cheek: 0.3, eyeSize: 0.2, fat: 0.1 } }, outfit: plain(hex(0x2f5673), 0.66, hex(0x3a3630), { col: HAIR, style: 'bun' }, { wraps: hex(0xb9a27c) }) };
-/** the red coat folded away: a brown cardigan, and nowhere to put his hands */
-export const GUEST: GangRole = { ...KANG, outfit: { ...KANG.outfit, coat: { col: hex(0x6b4a30), trim: hex(0x54391f), hem: 0.78, flare: 0.03, sleeve: 1.8, sash: null, belt: null }, cap: null, wraps: null } };
+/** the red coat folded away: a brown cardigan, and nowhere to put his hands. The cap stays on: his finished head has no hair under it */
+export const GUEST: GangRole = { ...KANG, outfit: { ...KANG.outfit, coat: { col: hex(0x6b4a30), trim: hex(0x54391f), hem: 0.78, flare: 0.03, sleeve: 1.8, sash: null, belt: null }, wraps: null } };
 /** a clear raincoat, a wide clear hat, two short curved knives */
 export const RAIN: GangRole = { seed: 971, params: { sex: 1, age: 58, height: 1.68, build: -0.6, muscle: 0.4, skin: 0.34, legRatio: 0.3, face: { jawWidth: -0.2, chin: 0.3, cheek: 0.7, brow: 0.2, browTilt: 0.4, fat: -0.6, noseLen: 0.2 } }, outfit: plain(hex(0xb9ccd4), 0.42, INK, { col: hex(0xc9cbca), style: 'bun' }, { hat: { col: hex(0xc4d8df), radius: 0.34, height: 0.13 }, held: 'butterfly' }) };
+/** and her hat beside her, when she talks */
+export const RAIN_TALKS: GangRole = { ...RAIN, outfit: { ...RAIN.outfit, hat: null, held: null } };
 /** Ho out of uniform, in a tie */
 export const HO: GangRole = { ...CREW_HO, seed: 878, outfit: plain(hex(0x2c3550), 0.72, INK, { col: HAIR, style: 'short' }, { buttons: hex(0xd8d2c2) }) };
 export const MOTHER: GangRole = { seed: 982, params: { sex: 1, age: 55, height: 1.46, build: 0.1, muscle: 0.1, skin: 0.4, face: { cheek: 0.4, fat: 0.2 } }, outfit: plain(hex(0x6a2f45), 0.5, hex(0x2a2a30), { col: hex(0x3a3633), style: 'bun' }) };

@@ -21,9 +21,12 @@ import { Rings } from '../../kit/rings';
 import { M } from '../../metrics';
 import { Moves } from '../../moves/moves';
 import { FoeBody } from '../../yard/bodies';
+import { positionWorld, vec3 } from '../../look/tsl';
 import { Cast } from './cast';
+import { drips } from './drips';
 import { RAIN as HER } from './folk';
 import { HALL } from './places';
+import { Reflection, SHINES } from './reflection';
 
 const DT = M.tick;
 export const RAIN = {
@@ -35,6 +38,8 @@ export const RAIN = {
   /** the lamps: out, and on (s) */ dark: 10, light: 4.5, listens: 3,
 } as const;
 
+/** the light on a ring a drop makes: seen on black water, and less than on her steps */
+const DROP = [0.1, 0.135, 0.15] as const;
 /** the water of the hall, and what is written on it: there from the first step in to the last out */
 export class HallWater implements Extra {
   readonly flood = new Flood([{ id: 'hall', x0: -HALL.water, x1: HALL.water, z0: -HALL.water, z1: HALL.water, floor: 0, top: 0.02 }]); readonly rings: Rings; private view: WaterView | null = null;
@@ -44,7 +49,9 @@ export class HallWater implements Extra {
   tick(dt: number): void { this.flood.tick(dt, [this.game.hero, ...this.game.fight.foes] as { pos: Vec; wade?: number }[]); this.rings.tick(); }
   draw(dt: number): void {
     const { game } = this; if (!this.view) {
-      const air = (game.light as unknown as Lit).air, mirror = air?.mirror; this.view = new WaterView(game.scene, { flood: this.flood, rings: this.rings, hero: game.hero, water: mirror ? (own) => mirror.water(air!.light.grids, (p) => p.x.mul(0), 0.1, own) : null });
+      const air = (game.light as unknown as Lit).air, mirror = air?.mirror; this.view = new WaterView(game.scene, { flood: this.flood, rings: this.rings, hero: game.hero, water: mirror ? (own) => {
+        const fell = (p: N): N => drips(p, mirror.time), m = mirror.water(air!.light.grids, (p) => p.x.mul(0), 0.1, (p: N) => own(p).add(vec3(fell(p).xy, 0))); m.colorNode = m.colorNode.add(vec3(...DROP).mul(fell(positionWorld).z)); return m;
+      } : null });
       for (const m of this.view.meshes) (game.light as unknown as Lit).wet?.(m.material);
     }
     this.view.draw(dt, game.hero.pos, game.camera, 0);
@@ -54,7 +61,7 @@ export class HallWater implements Extra {
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
 /** what of the page's light this needs, and a test has not got */
-interface Lit { air?: { mirror?: { water(grids: N, falls: (p: N) => N, swell: number, own: N): N; onlyHere(o: N): void } | null; light: { grids: N } }; wet?(m: N): void }
+interface Lit { air?: { mirror?: { time: N; water(grids: N, falls: (p: N) => N, swell: number, own: N): N; onlyHere(o: N): void } | null; light: { grids: N } }; wet?(m: N): void }
 
 type Unseen = Attack & { unseen?: boolean };
 const cut = (o: Partial<Unseen>): Unseen => ({ id: 'slash', name: 'A short cut', strike: 'arc', from: [0, 2.5], wind: 0.75, recover: 0.8, cd: 0.6, mul: 0.75, reach: 2.6, arc: 120, knock: 2, ...o });
@@ -140,8 +147,9 @@ export const rain: Beat = (c) => {
   // (who has got as far as the second stage once does not begin at the first again)
   const from = c.fresh ? reached.get(game) ?? 0 : 0; if (from > 0) foe.hp = Math.round(foe.maxHp * RAIN.stages[from - 1]);
   moves.on((e) => { if (e.type === 'did' && e.id === 'listen' && (!e.foe || e.foe === foe)) { heardOnce = true; mind?.heard(); } });
-  const body = new FoeBody(foe, 'npc', HER), mirror = (game.light as unknown as Lit).air?.mirror ?? null; let shown: boolean | null = null;
-  const shows = (on: boolean): void => { if (on === shown) return; shown = on; const g = body.body.group; if (mirror) { if (on) g.traverse((o) => { o.layers.set(0); o.castShadow = true; }); else mirror.onlyHere(g); g.visible = true; } else g.visible = on; };
+  const body = new FoeBody(foe, 'npc', HER), mirror = (game.light as unknown as Lit).air?.mirror ?? null; let coat: Reflection | null = null, shown: boolean | null = null;
+  // (above the water there is nothing of her, and in it a light shape with the sign's red on its side. Where there is no mirror, she is seen a little)
+  const shows = (on: boolean): void => { if (mirror) { coat ??= new Reflection(body.body.group, HALL.sign); (coat.much as { value: number }).value = lamp.lit ? SHINES.lit : SHINES.dark; } if (on === shown) return; shown = on; body.body.group.visible = on || !!mirror; coat?.shows(on, (o) => mirror!.onlyHere(o)); };
   game.wears(foe, { group: body.body.group, draw: (dt, him) => { body.draw(dt, him, ''); shows(mind?.seen ?? false); } });
   const unseen = (x: Tell): boolean => !x.struck && !x.cancelled && x.foe === foe, playing: Playing = {
     tick(dt) {
@@ -155,7 +163,7 @@ export const rain: Beat = (c) => {
     get prompt() { return !mind || mind.beaten || mind.stage === 0 || heardOnce ? null : fight.director.tells.some(unseen) || mind.stage > 0 && !hero.vel.x && !hero.vel.z ? { press: 'parry' as const, text: 'Hold it, and listen' } : null; },
     get count() { return mind && mind.stage === 2 && !mind.beaten ? `${mind.listens} of ${RAIN.listens}` : null; },
     offer: { press: 'parry', text: 'Watch the rings' },
-    stop() { if (fight.moves === moves) fight.moves = was; if (!lamp.lit) lamps(true); ears.field.lamps = []; ears.k = 0; if (!foe.gone) fight.remove(foe); if (drawn.has(game)) draws(0); },
+    stop() { if (fight.moves === moves) fight.moves = was; if (!lamp.lit) lamps(true); ears.field.lamps = []; ears.k = 0; if (!foe.gone) fight.remove(foe); if (drawn.has(game)) draws(0); coat?.stop(); },
   };
   Object.assign(playing, { rain: () => mind }); return playing;
 };
