@@ -36,8 +36,8 @@ export function toGeometry(m: Mesh): THREE.BufferGeometry {
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(m.pos, 3));
   g.setAttribute('normal', new THREE.BufferAttribute(m.nrm, 4, true));
-  // (in shared buffers a shader never sees the normal's fourth number, so the tone has four bytes of its own: the first is it, three are free)
-  const tone = new Uint8Array(m.nrm.length); for (let i = 0; i < tone.length; i += 4) tone[i] = m.nrm[i + 3];
+  // (in shared buffers a shader never sees the normal's fourth number, so the tone has four bytes of its own: the first is it, the other three are the paint, where there is any)
+  const tone = new Uint8Array(m.nrm.length); for (let i = 0, p = 0; i < tone.length; i += 4) { tone[i] = m.nrm[i + 3]; if (m.paint) for (let k = 1; k < 4; k++) tone[i + k] = m.paint[p++]; }
   g.setAttribute('tone', new THREE.BufferAttribute(tone, 4, true));
   g.setIndex(new THREE.BufferAttribute(m.idx, 1));
   g.computeBoundingSphere(); g.computeBoundingBox();

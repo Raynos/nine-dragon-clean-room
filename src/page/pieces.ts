@@ -3,7 +3,7 @@
 // a piece stands where the file says, and what this script had to guess is said beside it.
 import type { Vec } from '../core/hook';
 import type { Floor, Quat } from '../core/physics';
-import type { Solid, Tone } from '../core/place';
+import type { Paint, Solid, Tone } from '../core/place';
 import type { RoomStorey } from '../core/rooms';
 import type { Built, Station } from './ground';
 import { RockLand, type Rock, type Room } from './rock';
@@ -14,7 +14,7 @@ export interface CityPiece {
   id: string; kind: string; /** its building or street */ g: string; dist: number; shape: 'box' | 'homes' | 'arch' | 'bar';
   /** its middle, and its full lengths along, up and across. Along points to (cos yaw, -sin yaw) in x and z */ c: P3; size: P3; yaw: number;
   /** half width, straight height, rise */ arch?: P3; /** a leaning piece, along its middle */ ends?: readonly [P3, P3]; /** up, across */ thick?: readonly [number, number]; /** the treads drawn on a flight of stairs */ steps?: Steps;
-  /** what it is made of */ mat?: string | null; /** how its owner painted it */ look?: { surface: number };
+  /** what it is made of */ mat?: string | null; /** how its owner painted it. `tint`: the number of its colour, in files that have colours */ look?: { surface: number; tint?: number }; /** a block of homes: metres from its bottom to its first full storey */ homes?: { first?: number };
 }
 /** `first` and `last`: the middle of the top of the lowest and the highest tread. A flight with odd ones lists the middle of each top instead */
 export type Steps = { n: number; deep: number; wide: number; first: P3; last: P3 } | { uneven: P3[]; wide: number };
@@ -30,6 +30,8 @@ const yawed = (deg: number): Quat | undefined => { const a = (deg * RAD) / 2; re
 /** What a step sounds like on a drawn surface, by the join's numbers (tools/join/togame.py): 3, 9 and 22 show steel, 11 wood, 0, 2 and 5 concrete, paving and stone. The rest say nothing about it */
 export const surfaceFloor = (n: number | undefined): Floor | undefined => (n === 3 || n === 9 || n === 22 ? 'metal' : n === 11 ? 'wood' : n === 0 || n === 2 || n === 5 ? 'stone' : undefined);
 /** and on a piece: what is painted on it, or else what it is made of. The file knows no tiles and no earth */
+/** The paint of a surface, by its number and its colour's (core/place.ts, Paint): 16 and the number of the surface; and the walls of homes 64 and how high their storeys of 3 m begin, in twelfths */
+export const paintOf = (surface: number, tint: number, foot?: number): Paint => (foot === undefined ? { as: 16 + surface, tint } : { as: 64 + (((Math.round(foot * 4) % 12) + 12) % 12), tint, pitch: 2.9 });
 const floorOf = (p: CityPiece): Floor => surfaceFloor(p.look?.surface) ?? (p.mat === 'steel' || p.mat === 'lattice' ? 'metal' : p.mat === 'timber' ? 'wood' : 'stone');
 
 /** A slice of an arch, upright at its sides: from x0 to x1 along, its underside at b0 and b1, its top flat. All about the piece's own middle */
@@ -56,7 +58,8 @@ function stepsOf(s: Steps): Omit<Solid, 'tone'>[] {
 }
 
 export function solidsOf(p: CityPiece, piece: number): Solid[] {
-  const tone = TONE[p.kind] ?? 'wall', floor = floorOf(p), own = { tone, of: p.g, piece, ...(floor === 'stone' ? {} : { floor }) }, [l, h, w] = p.size, rot = yawed(p.yaw), turned = rot ? { rot } : {};
+  const tone = TONE[p.kind] ?? 'wall', floor = floorOf(p), paint = p.look?.tint === undefined ? undefined : paintOf(p.look.surface, p.look.tint, p.shape === 'homes' && p.look.surface === 1 ? p.c[1] - p.size[1] / 2 + (p.homes?.first ?? 0) : undefined);
+  const own = { tone, of: p.g, piece, ...(floor === 'stone' ? {} : { floor }), ...(paint ? { paint } : {}) }, [l, h, w] = p.size, rot = yawed(p.yaw), turned = rot ? { rot } : {};
   if (p.shape === 'bar' && p.ends && p.thick) {
     const [a, b] = p.ends, d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], flat = Math.hypot(d[0], d[2]), long = Math.hypot(flat, d[1]);
     // turned about the upright, then tilted along itself. One that stands straight up keeps the yaw it was given

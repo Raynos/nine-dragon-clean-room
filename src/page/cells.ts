@@ -10,7 +10,10 @@ import type { Built, Land } from './ground';
 import { landTris, type Tri } from './land';
 
 /** a joined mesh: positions (m, from the cell's own middle, so that they stay exact far from 0), and four bytes a corner: the normal, and the tone */
-export interface Mesh { pos: Float32Array; nrm: Int8Array; idx: Uint32Array; at: [number, number, number] }
+export interface Mesh {
+  pos: Float32Array; nrm: Int8Array; idx: Uint32Array; at: [number, number, number];
+  /** only where boxes are painted (core/place.ts, Paint): three bytes a corner. Its colour's number; which window along the wall, 0 at its left edge and a whole number at its right; and a number of its own, 0 to 255 */ paint?: Uint8Array;
+}
 export interface PageCell extends CellData { mesh: Mesh }
 
 const TONES: readonly Tone[] = ['floor', 'wall', 'pass', 'fail'];
@@ -60,11 +63,12 @@ const FACES = ([[0, 1], [0, -1], [1, 1], [1, -1], [2, 1], [2, -1]] as const).map
 const corner = (hull: readonly number[], [x, y, z]: readonly number[]): readonly number[] => { const i = ((x > 0 ? 1 : 0) + (y > 0 ? 2 : 0) + (z > 0 ? 4 : 0)) * 3; return [hull[i], hull[i + 1], hull[i + 2]]; };
 
 /** boxes and land as one mesh about `at` */
-export function joinMesh(boxes: readonly (BoxCol & Partial<Pick<Solid, 'tone'>>)[], land: TriCol | undefined, at: [number, number, number]): Mesh {
+export function joinMesh(boxes: readonly (BoxCol & Partial<Pick<Solid, 'tone' | 'paint'>>)[], land: TriCol | undefined, at: [number, number, number]): Mesh {
   const lv = land ? land.idx.length : 0, n = boxes.length * 24 + lv, pos = new Float32Array(n * 3), nrm = new Int8Array(n * 4), idx = new Uint32Array(boxes.length * 36 + lv);
+  const paint = boxes.some((b) => b.paint) ? new Uint8Array(n * 3) : undefined;
   let v = 0, t = 0;
   for (const b of boxes) {
-    const kind = Math.max(0, TONES.indexOf(b.tone ?? 'wall')), { x: qx, y: qy, z: qz, w: qw } = b.rot ?? { x: 0, y: 0, z: 0, w: 1 };
+    const kind = b.paint?.as ?? Math.max(0, TONES.indexOf(b.tone ?? 'wall')), own = (Math.abs(Math.round(b.x * 7.3 + b.y * 13.7 + b.z * 5.9)) * 37) % 256, { x: qx, y: qy, z: qz, w: qw } = b.rot ?? { x: 0, y: 0, z: 0, w: 1 };
     // the box's own axes, turned
     const ax = [1 - 2 * (qy * qy + qz * qz), 2 * (qx * qy + qw * qz), 2 * (qx * qz - qw * qy), 2 * (qx * qy - qw * qz), 1 - 2 * (qx * qx + qz * qz), 2 * (qy * qz + qw * qx), 2 * (qx * qz + qw * qy), 2 * (qy * qz - qw * qx), 1 - 2 * (qx * qx + qy * qy)];
     for (const f of FACES) {
@@ -78,6 +82,7 @@ export function joinMesh(boxes: readonly (BoxCol & Partial<Pick<Solid, 'tone'>>)
         const p = f.c[i], [x, y, z] = b.hull ? corner(b.hull, p) : [p[0] * b.hx, p[1] * b.hy, p[2] * b.hz], o = (v + i) * 3;
         pos[o] = b.x + x * ax[0] + y * ax[3] + z * ax[6] - at[0]; pos[o + 1] = b.y + x * ax[1] + y * ax[4] + z * ax[7] - at[1]; pos[o + 2] = b.z + x * ax[2] + y * ax[5] + z * ax[8] - at[2];
         nrm[(v + i) * 4] = Math.round(nx * 127); nrm[(v + i) * 4 + 1] = Math.round(ny * 127); nrm[(v + i) * 4 + 2] = Math.round(nz * 127); nrm[(v + i) * 4 + 3] = kind;
+        if (paint && b.paint) { const o = (v + i) * 3, side = f.n[0] ? 2 : 0, many = b.paint.pitch ? Math.min(255, Math.max(1, Math.round((2 * (side ? b.hz : b.hx)) / b.paint.pitch))) : 1; paint[o] = b.paint.tint; paint[o + 1] = p[side] > 0 ? many : 0; paint[o + 2] = own; }
       }
       idx[t++] = v; idx[t++] = v + 1; idx[t++] = v + 2; idx[t++] = v; idx[t++] = v + 2; idx[t++] = v + 3; v += 4;
     }
@@ -87,7 +92,7 @@ export function joinMesh(boxes: readonly (BoxCol & Partial<Pick<Solid, 'tone'>>)
     const e = [0, 1, 2].map((a) => p[1][a] - p[0][a]), g = [0, 1, 2].map((a) => p[2][a] - p[0][a]), c = [e[1] * g[2] - e[2] * g[1], e[2] * g[0] - e[0] * g[2], e[0] * g[1] - e[1] * g[0]], l = Math.hypot(c[0], c[1], c[2]) || 1;
     for (const q of p) { pos[v * 3] = q[0] - at[0]; pos[v * 3 + 1] = q[1] - at[1]; pos[v * 3 + 2] = q[2] - at[2]; for (let a = 0; a < 3; a++) nrm[v * 4 + a] = Math.round((c[a] / l) * 127); nrm[v * 4 + 3] = LAND; idx[t++] = v++; }
   }
-  return { pos, nrm, idx, at };
+  return { pos, nrm, idx, at, ...(paint ? { paint } : {}) };
 }
 
 /** every cell of a ground, what is solid in it now and its mesh when it is asked for */

@@ -11,7 +11,10 @@ export interface Solid extends BoxCol {
   tone: Tone;
   /** its number in the city's file (page/pieces.ts) */ piece?: number;
   /** seen and met only near by: left out of the far picture (page/drawn.ts) */ near?: true;
+  /** what it is painted with, for a look that shows it (page/cells.ts, Mesh.paint) */ paint?: Paint;
 }
+/** `as`: how it is drawn, 8 to 127, whatever the look makes of it; `tint`: the number of its colour, 0 to 255; `pitch`: metres from window to window, on walls that have them */
+export interface Paint { as: number; tint: number; pitch?: number }
 /** an upright column of rising air. `keeps`: so thick that it holds an open umbrella near its middle until this far (m) under its top: nobody has to circle in it */
 export interface Updraft { x: number; z: number; r: number; y0: number; y1: number; lift: number; keeps?: number }
 /** `turn`: about y; without it a label reads from +z */
