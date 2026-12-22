@@ -5,6 +5,7 @@ import { Shape } from '../../src/look/parts/shape';
 import { build, dress, facade, winding } from '../../src/look/street/dress';
 import { HEAD, faults, joinRails, onWay, type StreetPlan } from '../../src/look/street/plan';
 import { streetLook } from '../../src/look/street/look';
+import { highest } from '../../src/look/street/over-way';
 import { CUT, type StreetPrint } from '../../src/look/street/signs';
 import { EDGES, TRIAL } from '../../src/look/street/trial';
 import { inTheWay, whole } from './in-the-way';
@@ -59,7 +60,8 @@ describe('a street\'s free way, its rock, rails, signs and ends', () => {
   it('hangs nothing where a front is to stay clear, and tells the lens what sticks out low', () => {
     const f = TRIAL.fronts[0]!, clear = [3, 9] as const, near = (plan: StreetPlan): number => dress(plan).pieces.flatMap((p) => p.hung).filter((q) => q.part !== 'door' && q.part !== 'wire' && q.part !== 'line' && q.part !== 'lanterns' && Math.abs(q.at[0] - f.left[0]) < 1.3 && Math.hypot(q.at[0] - f.left[0], q.at[2] - f.left[1]) > clear[0] && Math.hypot(q.at[0] - f.left[0], q.at[2] - f.left[1]) < clear[1]).length;
     expect(near(TRIAL)).toBeGreaterThan(3); expect(near({ ...TRIAL, fronts: [{ ...f, clear }, ...TRIAL.fronts.slice(1)] })).toBe(0);
-    const { lens, solids } = streetLook(TRIAL); expect(lens.length).toBeGreaterThan(10); for (const q of lens) { expect(q.hx * q.hy * q.hz).toBeGreaterThan(0); expect(q.y - q.hy - onWay(TRIAL.way, q.x, q.z).y).toBeLessThan(5.6); } expect(solids.every((q) => !!q.rot)).toBe(true);
+    // (5.6 m over the ground, and beside a stair up to 9: the ground drops there, and whoever fights higher up has his lens that high over its foot. Without boxes there a balcony filled the picture)
+    const { lens, solids } = streetLook(TRIAL); expect(lens.length).toBeGreaterThan(10); for (const q of lens) { expect(q.hx * q.hy * q.hz).toBeGreaterThan(0); const low = q.y - q.hy; expect(low - Math.max(...[-1, 0, 1].flatMap((i) => [-1, 0, 1].map((j) => highest(TRIAL.way, q.x + q.hx * i, q.z + q.hz * j))))).toBeLessThan(5.6); expect(low - onWay(TRIAL.way, q.x, q.z).y).toBeLessThan(9); } expect(solids.every((q) => !!q.rot)).toBe(true);
   });
   it('gives a stair that winds over itself an underside and a narrow edge, and a plain street neither', () => {
     const turns = (rise: number): StreetPlan => ({ id: 'w', seed: 2, fronts: [], way: [{ at: [0, 0, 0], free: 2, steps: 12 }, { at: [0, rise, -8], free: 2 }, { at: [3, rise, -8], free: 2, steps: 12 }, { at: [3, rise * 2, 0], free: 2 }] });
@@ -70,4 +72,11 @@ describe('a street\'s free way, its rock, rails, signs and ends', () => {
     const b = new Block(), solids = facade(b, { left: [0, 0], right: [14, 0], from: 20, top: 40, seed: 3 }); expect(solids).toHaveLength(2); expect(b.triangles).toBeGreaterThan(3000); expect(b.triangles).toBeLessThan(90_000); expect(b.walls.panes.length).toBeGreaterThan(20); expect(b.walls.panes.filter((q) => q.lit > 0).length / b.walls.panes.length).toBeGreaterThan(.2);
     for (const q of b.walls.panes) { expect(q.at[1]).toBeGreaterThan(20); expect(q.at[1]).toBeLessThan(40); expect(q.at[0]).toBeGreaterThan(-.1); expect(q.at[0]).toBeLessThan(14.1); } console.log('a facade 14 m wide and 20 m high:', b.triangles, 'triangles');
   });
+});
+
+it('lets the height of the lens boxes rise beside a stair without a step', () => {
+  // (one tread of the way at a time: the lens would jump where it rose at once)
+  const way = [{ at: [0, 0, 20], free: 7 }, { at: [0, 0, 10], free: 7, steps: 16 }, { at: [0, 3, 2], free: 7 }, { at: [0, 3, -10], free: 7 }] as unknown as StreetPlan['way']; let most = 0, was = highest(way, 0, 20);
+  for (let z = 19.9; z > -10; z -= 0.1) { const now = highest(way, 0, z); most = Math.max(most, Math.abs(now - was)); was = now; }
+  expect(highest(way, 0, 19)).toBe(0); expect(highest(way, 0, -8)).toBe(3); expect(highest(way, 0, 9)).toBeGreaterThan(1.5); expect(most).toBeLessThan(0.3);
 });

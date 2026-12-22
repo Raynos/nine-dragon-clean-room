@@ -4,11 +4,18 @@ import type { Shape } from '../parts/shape';
 import type { Yawed } from './look';
 import { onWay, type WayPoint } from './plan';
 
-/** the size of a cell (m); from how high over the way to how high (m): under that he walks, over that no lens comes on level ground (tests/look/street-edges.test.ts holds it under 5.6. Beside a stair it does, from whoever stands higher up); how far from a house's wall it begins: pipes and sills stay out of it */
-const CELL = [0.35, 0.3, 0.35] as const, FROM = 2.15, TO = 5.55, OFF = 0.2;
+/** the size of a cell (m); from how high over the way (m): under that he walks; to how high over the highest ground within the arm's reach: on level ground
+ *  that is 5.6 over the way, and beside a stair, where he may stand higher up, more, but never over `MOST`; how far from a house's wall it begins: pipes and sills stay out of it */
+const CELL = [0.35, 0.3, 0.35] as const, FROM = 2.15, TO = 5.55, REACH = 5.5, MOST = 8.95, OFF = 0.2;
 /** so much surface makes a cell full (m²): a wire or a cable has far less. One sample for so much of it */
 const FULL = 0.07, EACH = 0.03, ASIDE = 1.6;
 
+/** the highest ground of the way from which a lens may come to that place. It rises with the stair, so that no box ends in a step the lens could jump at */
+export function highest(way: readonly WayPoint[], x: number, z: number): number {
+  let y = onWay(way, x, z).y;
+  for (let i = 0; i + 1 < way.length; i++) { const a = way[i]!.at, b = way[i + 1]!.at, n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[2] - a[2]) / 0.5)); for (let k = 0; k <= n; k++) { const t = k / n; if (Math.hypot(a[0] + (b[0] - a[0]) * t - x, a[2] + (b[2] - a[2]) * t - z) < REACH) y = Math.max(y, a[1] + (b[1] - a[1]) * t); } }
+  return y;
+}
 export function overWay(walls: Shape, solids: readonly Yawed[], way: readonly WayPoint[]): Yawed[] {
   const cells = new Map<string, { at: readonly [number, number, number]; full: number; lo: number[]; hi: number[] }>();
   const near = solids.map((s) => ({ s, n: Math.sin(-s.yaw), m: Math.cos(s.yaw), r: Math.hypot(s.hx, s.hz) + OFF }));
@@ -17,14 +24,15 @@ export function overWay(walls: Shape, solids: readonly Yawed[], way: readonly Wa
     const dx = x - s.x, dz = z - s.z; if (Math.abs(y - s.y) > s.hy + OFF || Math.abs(dx) > r || Math.abs(dz) > r) return false;
     return Math.abs(dx * m + dz * n) < s.hx + OFF && Math.abs(dz * m - dx * n) < s.hz + OFF;
   });
+  const tops = new Map<number, number>(), top = (x: number, z: number, y: number): number => { const k = Math.round(x * 10) * 65536 + Math.round(z * 10); let h = tops.get(k); if (h === undefined) tops.set(k, (h = highest(way, x, z))); return Math.min(h + TO, y + MOST); };
   walls.each((a, b, c) => {
     const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2], area = Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx) / 2; if (area < 1e-5) return;
-    const mid = onWay(way, (a[0] + b[0] + c[0]) / 3, (a[2] + b[2] + c[2]) / 3), size = Math.max(Math.hypot(ux, uz), Math.hypot(vx, vz)); if (mid.off - size > mid.free / 2 + ASIDE || Math.max(a[1], b[1], c[1]) < mid.y + FROM - size || Math.min(a[1], b[1], c[1]) > mid.y + TO + size) return;
+    const mid = onWay(way, (a[0] + b[0] + c[0]) / 3, (a[2] + b[2] + c[2]) / 3), size = Math.max(Math.hypot(ux, uz), Math.hypot(vx, vz)); if (mid.off - size > mid.free / 2 + ASIDE || Math.max(a[1], b[1], c[1]) < mid.y + FROM - size || Math.min(a[1], b[1], c[1]) > mid.y + MOST + size) return;
     const n = Math.max(1, Math.ceil(Math.sqrt(area / EACH))), by = near.filter(({ s, r }) => Math.abs(s.x - a[0]) < r + size && Math.abs(s.z - a[2]) < r + size);
     for (let i = 0; i < n; i++) for (let j = 0; j < 2 * i + 1; j++) {
       // (the triangle in n rows of small ones, and the middle of each)
       const odd = j % 2, k = (j - odd) / 2, s = (i + (odd ? 1 / 3 : 2 / 3)) / n, t = (k + (odd ? 2 / 3 : 1 / 3)) / n, p = [a[0] + ux * (s - t) + vx * t, a[1] + uy * (s - t) + vy * t, a[2] + uz * (s - t) + vz * t], on = onWay(way, p[0], p[2]);
-      if (on.off > on.free / 2 + ASIDE || p[1] < on.y + FROM || p[1] > on.y + TO || inWall(by, p[0], p[1], p[2])) continue;
+      if (on.off > on.free / 2 + ASIDE || p[1] < on.y + FROM || p[1] > top(p[0], p[2], on.y) || inWall(by, p[0], p[1], p[2])) continue;
       const at = [Math.floor(p[0] / CELL[0]), Math.floor(p[1] / CELL[1]), Math.floor(p[2] / CELL[2])] as const, key = at.join(), q = cells.get(key) ?? { at, full: 0, lo: [...p], hi: [...p] };
       q.full += area / (n * n); for (const d of [0, 1, 2]) { q.lo[d] = Math.min(q.lo[d], p[d]); q.hi[d] = Math.max(q.hi[d], p[d]); } cells.set(key, q);
     }
