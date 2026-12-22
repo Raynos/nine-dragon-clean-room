@@ -11,11 +11,11 @@ import { goods } from '../things/home';
 import { roast, slats } from '../things/work';
 import { dice } from '../stand/street';
 import { gate, type Swing } from './doors';
-import { smithsGoods, smithy } from './insides';
+import { smithsGoods, smithy, tailorsGoods, wardrobe } from './insides';
 
 export const TRADES = ['noodles', 'roast', 'herbs', 'tea', 'fruit', 'electric', 'tailor', 'hardware', 'cakes', 'fish'] as const;
 /** and those of one place only, which a street never gets by chance */
-export type Trade = typeof TRADES[number] | 'smith';
+export type Trade = typeof TRADES[number] | 'smith' | 'coats';
 interface Sells { word: string; upright: string; neon: string; colour: RGB; room: number; counter: Paint; light: RGB }
 const T = (word: string, upright: string, neon: string, colour: RGB, room: number, counter: Paint, light: RGB = WARM): Sells => ({ word, upright, neon, colour, room, counter, light });
 const GREENT = p('tile-worn', [.45, 1.05, .75], { wet: .5, grime: .6 }), WHITET = p('tile-white', [1, .95, .85], { wet: .4, grime: .8 });
@@ -24,7 +24,7 @@ export const SELLS: Record<Trade, Sells> = {
   noodles: T('congee', 'wonton', '麵', RED, ROOMS.noodleShop, GREENT), roast: T('roast', 'restaurant', '燒臘', RED, ROOMS.roast, WHITET), herbs: T('herbalist', 'pharmacy', '藥', PINK, ROOMS.herbs, WOOD, GOLD), tea: T('teahouse', 'herbal', '茶', PINK, ROOMS.tea, WOOD),
   fruit: T('store', 'wanhinglung', '市', GOLD, ROOMS.goods, PLANK), electric: T('radio-repair', 'electric', '電', TEAL, ROOMS.repairs, painted([.08, .16, .2]), COLD), tailor: T('tailor', 'wanhinglung', '', PINK, ROOMS.tailor, WOOD, [1, .8, .55]),
   hardware: T('hardware', 'wanhinglung', '', GOLD, ROOMS.repairs, STEEL, COLD), cakes: T('cakes', 'wanhinglung', '', GOLD, ROOMS.tea, WHITET, GOLD), fish: T('seafood', 'wanhinglung', '海鮮', GREEN, ROOMS.goods, GREENT, COLD),
-  smith: T('hardware', 'wanhinglung', '', GOLD, ROOMS.workshop, dye(PLANK, .7), [1, .92, .82]),
+  smith: T('hardware', 'wanhinglung', '', GOLD, ROOMS.workshop, dye(PLANK, .7), [1, .92, .82]), coats: T('tailor', 'wanhinglung', '', PINK, ROOMS.tailor, WOOD, [1, .86, .68]),
 };
 export interface FrontSet { seed: number; open: boolean; wide: number; high?: number; trade?: Trade; /** metres of real floor behind the hole: a painted wall closes it. 0: a real room is there */ deep?: number }
 
@@ -32,6 +32,7 @@ function stock(s: Shape, r: Dice, t: Trade, a: number, b: number, h: number): vo
   const w = b - a, each = (step: number, draw: (x: number, i: number) => void): void => { const n = Math.max(1, Math.floor(w / step)); for (let i = 0; i < n; i++) draw(a + (i + .5) * w / n, i); }, y = .97, z = -.18;
   if (least(s) > .1) { s.box([a + .1, y, -.4], [b - .1, y + .22, .02], dyed([.3, .16, .07]), { skip: 'y' }); return; }
   if (t === 'smith') smithsGoods(s, r, a, b, y);
+  else if (t === 'coats') tailorsGoods(s, r, a, b, y);
   else if (t === 'noodles') { each(.62, (x, i) => { if (i % 3 === 1) for (let k = 0; k < 3; k++) for (let j = 0; j < 4 + (k * 7 + i) % 4; j++) bowl(s, [x - .17 + k * .17, y + j * .026, z], .072, .055, CHINA, CHINA, 10); else { turned(s, [x, y, z], [[.2, 0], [.215, .02], [.215, .24], [.2, .24], [.2, .18], [0, .18]], INOX, 18, { paints: [INOX, INOX, INOX, WORN_INOX, dyed([.3, .17, .06], { wet: 1 })] }); s.tube([[x + .05, y + .2, z], [x + .16, y + .42, z + .1]], .009, INOX, 5); } }); for (let i = 0; i < 9; i++) s.tube([[a + .12 + i * .008, y, .02], [a + .1 + i * .012, y + .22, .02 + (i % 3) * .01]], .0035, PALE, 3); can(s, [a + .13, y, .025], .045, .11, dyed([.3, .2, .08]), 10); }
   else if (t === 'roast') { s.tube([[a + .05, h - .55, -.12], [b - .05, h - .55, -.12]], .014, INOX, 7); each(.17, (x) => { if (r() < .93) roast(s, r, x, h - .56, -.12); }); s.box([a + .1, y, -.4], [a + .8, y + .06, .0], PALE, { bevel: .012 }); for (let i = 0; i < 9; i++) s.box([a + .2 + i * .045, y + .06, -.3], [a + .235 + i * .045, y + .1, -.12], dyed([.32, .1, .03], { wet: .9 }), { bevel: .008 }); each(.5, (x, i) => { if (i > 1) s.box([x - .19, y, -.36], [x + .19, y + .05, -.02], WORN_INOX, { bevel: .01 }); }); }
   else if (t === 'herbs' || t === 'cakes') each(.3, (x, i) => { const q = .11, H = t === 'herbs' ? .24 : .1; if (t === 'herbs') { turned(s, [x, y, z], [[q * .85, 0], [q, .03], [q, H], [q * .7, H + .03]], plain(pick(r, [[.18, .1, .04], [.3, .2, .08], [.1, .13, .05], [.24, .07, .04]] as RGB[]), { wet: .9 }), 12); turned(s, [x, y + H + .03, z], [[q * .75, 0], [q * .75, .03], [0, .05]], RED_WOOD, 12); } else { s.box([x - .13, y, z - .15], [x + .13, y + .02, z + .15], WORN_INOX); for (let k = 0; k < 9; k++) turned(s, [x - .08 + (k % 3) * .08, y + .02, z - .1 + Math.floor(k / 3) * .1], [[.03, 0], [.034, .03], [.02, .045], [0, .047]], plain(pick(r, [[.6, .36, .1], [.6, .5, .3], [.5, .18, .08]] as RGB[]), { wet: .4 }), 8); } void i; });
@@ -47,11 +48,11 @@ export function front(s: Shape, o: FrontSet): Swing[] {
   for (const a of [-1, 1]) worn(s, [a > 0 ? w - .1 : -w, 0, -.14], [a > 0 ? w : -w + .1, h, .05], wood, BARE, .012); worn(s, [-w, h - .18, -.14], [w, h, .07], wood, BARE, .012); s.box([-w - .06, -.02, -.3], [w + .06, .035, .2], p('paving-slabs', o.open ? [1.5, 1.45, 1.35] : [.8, .8, .82], { wet: .6, grime: o.open ? .1 : 1 }), { bevel: .012, skip: 'y' });
   if (!o.open) { shutUp(s, r, w, h, wood); return out; }
   // its floor, sides, ceiling, and what is painted on the far wall
-  if (deep) { const side = p('tile-white', [.95, .85, .65], { grime: .7 }); s.quad([-w, .03, -.14], [w, .03, -.14], [w, .03, back], [-w, .03, back], p('tile-mosaic', [1.1, 1, .9], { wet: .4 })); s.quad([-w, 0, -.14], [-w, 0, back], [-w, h, back], [-w, h, -.14], side); s.quad([w, 0, back], [w, 0, -.14], [w, h, -.14], [w, h, back], side); s.quad([-w, h, back], [w, h, back], [w, h, -.14], [-w, h, -.14], p('concrete-plain', [.9, .75, .55], { grime: 1 })); if (t === 'smith') smithy(s, r, { w, h, back, left }); else s.pane({ at: [-w, .0, back], wide: o.wide, tall: h, room: k.room, lit: 1 }); }
+  if (deep) { const side = p('tile-white', [.95, .85, .65], { grime: .7 }); s.quad([-w, .03, -.14], [w, .03, -.14], [w, .03, back], [-w, .03, back], p('tile-mosaic', [1.1, 1, .9], { wet: .4 })); s.quad([-w, 0, -.14], [-w, 0, back], [-w, h, back], [-w, h, -.14], side); s.quad([w, 0, back], [w, 0, -.14], [w, h, -.14], [w, h, back], side); s.quad([-w, h, back], [w, h, back], [w, h, -.14], [-w, h, -.14], p('concrete-plain', [.9, .75, .55], { grime: 1 })); if (t === 'smith') smithy(s, r, { w, h, back, left }); else { if (t === 'coats') wardrobe(s, { w, h, back, left }); s.pane({ at: [-w, .0, back], wide: o.wide, tall: h, room: k.room, lit: t === 'coats' ? .8 : 1 }); } }
   // the counter leaves a way in of 1.1 m at one end
   const a = left < 0 ? -w + 1.2 : -w + .1, b = left < 0 ? w - .1 : w - 1.2; if (b - a > .7) {
-    s.box([a, .03, -.45], [b, .92, .05], k.counter, { bevel: .015, skip: 'yY' }); s.box([a + .03, .03, .05], [b - .03, .14, .056], BLACK, { skip: 'z' }); worn(s, [a - .03, .92, -.5], [b + .03, .97, .12], t === 'tea' || t === 'herbs' || t === 'tailor' ? WOOD : WORN_INOX, INOX); stock(s, r, t, a + .05, b - .05, h);
-    if (!small && r() < .6 && t !== 'fruit' && t !== 'smith') { const g = plain([.05, .075, .075], { wet: 1, metal: .3 }), x1 = Math.min(b, a + 1.5); for (const x of [a + .02, x1 - .02]) s.box([x - .01, .97, .02], [x + .01, 1.36, .04], INOX); s.box([a, 1.36, -.12], [x1, 1.375, .05], g); s.box([a, 1.02, .035], [x1, 1.03, .045], INOX); s.box([a, 1.355, .035], [x1, 1.37, .05], INOX); }
+    s.box([a, .03, -.45], [b, .92, .05], k.counter, { bevel: .015, skip: 'yY' }); s.box([a + .03, .03, .05], [b - .03, .14, .056], BLACK, { skip: 'z' }); worn(s, [a - .03, .92, -.5], [b + .03, .97, .12], t === 'tea' || t === 'herbs' || t === 'tailor' || t === 'coats' ? WOOD : WORN_INOX, INOX); stock(s, r, t, a + .05, b - .05, h);
+    if (!small && r() < .6 && t !== 'fruit' && t !== 'smith' && t !== 'coats') { const g = plain([.05, .075, .075], { wet: 1, metal: .3 }), x1 = Math.min(b, a + 1.5); for (const x of [a + .02, x1 - .02]) s.box([x - .01, .97, .02], [x + .01, 1.36, .04], INOX); s.box([a, 1.36, -.12], [x1, 1.375, .05], g); s.box([a, 1.02, .035], [x1, 1.03, .045], INOX); s.box([a, 1.355, .035], [x1, 1.37, .05], INOX); }
     if (!small) for (let i = 0; i < 3; i++) s.box([a + .15 + i * .3, .5, .051], [a + .38 + i * .3, .8, .054], pick(r, [PAPER, dyed([.4, .05, .04]), dyed([.36, .28, .07])]), { skip: 'z' });
   }
   const X = left < 0 ? -w + .65 : w - .65; // the way in, its light and its short cloth

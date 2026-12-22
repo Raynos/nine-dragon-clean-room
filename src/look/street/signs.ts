@@ -48,7 +48,7 @@ export const CUT = {
 export type SignName = keyof typeof CUT;
 
 /** which trades have a board somebody painted for them */
-export const PAINTED: Partial<Record<Trade, SignName>> = { fruit: 'grocer', tea: 'tea', electric: 'radio', roast: 'roast', noodles: 'noodles', tailor: 'tailor', hardware: 'wire' };
+export const PAINTED: Partial<Record<Trade, SignName>> = { fruit: 'grocer', tea: 'tea', electric: 'radio', roast: 'roast', noodles: 'noodles', tailor: 'tailor', coats: 'tailor', hardware: 'wire' };
 /** those that hang from an iron arm over the street, and whether they are a board or cut to a shape */
 export const HUNG_OUT: readonly { name: SignName; shape: boolean }[] = [{ name: 'barber', shape: false }, { name: 'bones', shape: false }, { name: 'key', shape: true }, { name: 'boot', shape: true }, { name: 'umbrella', shape: true }, { name: 'bulb', shape: true }, { name: 'fan', shape: true }];
 export const TUBES: readonly SignName[] = ['neonTea', 'neonFish', 'neonScissors'];

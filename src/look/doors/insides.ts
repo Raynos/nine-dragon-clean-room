@@ -2,7 +2,7 @@
 // line back to `back`, `w` to each side and `h` high; the man stands .86 m behind that line in the middle, so nothing hangs beside his face.
 import * as THREE from 'three/webgpu';
 import type { Paint, Shape, V3 } from '../parts/shape';
-import { BARE, BLACK, BRASS, DARK, PALE, PLANK, RED_WOOD, RUB, STEEL, WOOD, ball, between, can, dye, dyed, least, p, plain, soft, turned, worn, type Dice, type RGB } from '../things/make';
+import { BARE, BLACK, BRASS, DARK, PALE, PLANK, RED_WOOD, RUB, STEEL, INOX, WOOD, ball, between, can, dye, dyed, least, p, plain, soft, turned, worn, cloth, type Dice, type RGB } from '../things/make';
 
 export interface Room { w: number; h: number; back: number; /** the end where one walks in: -1 or 1 */ left: number }
 const EDGE = plain([.34, .36, .39], { metal: 1, wet: .78 }), SIDE = plain([.13, .14, .16], { metal: 1, wet: .6 }), PLATE = plain([.03, .032, .038], { wet: .18 }), SOOT = plain([.035, .034, .036], { metal: .3, wet: .35 }), GRIPS: readonly RGB[] = [[.3, .03, .025], [.03, .06, .14], [.02, .02, .022], [.16, .08, .03]];
@@ -62,5 +62,46 @@ export function smithsGoods(s: Shape, r: Dice, a: number, b: number, y: number):
   // the blades lie on a board that leans towards the street, so that one sees them from there
   s.at([x0, y + .005, .03], 0, () => { s.box([0, 0, -.44], [long, .02, 0], red, { bevel: .006 }); s.box([0, .02, -.02], [long, .035, 0], WOOD, { bevel: .005 }); for (let i = 0; i < 3; i++) s.at([.27, .034, -.35 + i * .13], 0, () => sword(s, Math.min(.84, long - .32), GRIPS[(i * 2 + 1) % 4]!, { broad: i === 1 }), new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, Math.PI / 2, 'YXZ'))); }, laid(.38, 0, 0));
   const X = x0 + long + .2; s.box([X - .15, y, -.32], [X + .15, y + .05, -.1], WOOD, { bevel: .008 }); s.box([X - .13, y + .045, -.3], [X + .13, y + .054, -.12], plain([.02, .03, .034], { wet: 1 })); s.box([X - .1, y + .05, -.25], [X + .1, y + .085, -.17], plain([.2, .22, .23], { wet: .8 }), { bevel: .005 });
-  const more = b - X - .22; if (more > .2) s.at([X + .38, y, -.24], between(r, -14, 14), () => boots(s, [.09, .04, .02])); if (more > .75) { s.at([X + .8, y + .112, -.24], 0, () => reed(s, [0, 0, 0], .17), laid(-.87, 0, 0)); s.box([X + .77, y, -.34], [X + .83, y + .15, -.3], WOOD); } // the hat leans on a small stand if (more > 1.35) s.at([X + 1.3, y, -.24], between(r, -14, 14), () => boots(s, [.02, .02, .022]));
+  const more = b - X - .22; if (more > .2) s.at([X + .38, y, -.24], between(r, -14, 14), () => boots(s, [.09, .04, .02])); if (more > .75) { s.at([X + .8, y + .112, -.24], 0, () => reed(s, [0, 0, 0], .17), laid(-.87, 0, 0)); s.box([X + .77, y, -.34], [X + .83, y + .15, -.3], WOOD); } /* the hat leans on a small stand */ if (more > 1.35) s.at([X + 1.3, y, -.24], between(r, -14, 14), () => boots(s, [.02, .02, .022]));
+}
+
+/** the tailor's five cloths: slate, rust, deep jade, plum, and black with a gold edge */
+const COATS: readonly RGB[] = [[.075, .095, .125], [.3, .07, .025], [.02, .135, .09], [.16, .025, .085], [.013, .013, .016]], GILT = plain([.72, .45, .12], { metal: 1, wet: .5 }), LINING = dyed([.2, .15, .1]);
+/** A long coat that closes over the breast, a sash round it, the top of its collar at the origin. It hangs, or a form fills it. */
+export function robe(s: Shape, which: number, long = 1.15, /** how far its sleeves stand off */ arms = .15): void {
+  const c = dyed(COATS[which]!, { wet: .12 }), gold = which === 4, edge = gold ? GILT : dye(c, 2.1), at = [[0, .07, .055], [.03, .1, .07], [.08, .195, .09], [.17, .21, .115], [.42, .175, .095], [.62, .21, .12], [long, .28, .17]] as const;
+  const size = (y: number): [number, number] => { let i = 1; while (i < at.length - 1 && at[i]![0] < y) i++; const a = at[i - 1]!, b = at[i]!, k = Math.min(1, (y - a[0]) / (b[0] - a[0])), e = k * k * (3 - 2 * k); return [a[1] + (b[1] - a[1]) * e, a[2] + (b[2] - a[2]) * e]; };
+  const on = (a: number, y: number, out = 0): V3 => { const [w, d] = size(y), f = Math.max(0, (y - .5) / long), k = 1 + Math.cos(a * 9 + which) * .07 * f; return [Math.sin(a) * (w * k + out), -y, Math.cos(a) * (d * k + out)]; };
+  cloth(s, (u, v) => on((u * 2 - 1) * Math.PI, long * (1 - v) ** 1.25), 18, 9, c, { wide: 1.4, tall: long, one: true });
+  cloth(s, (u, v) => on((u * 2 - 1) * Math.PI, .4 + .085 * (1 - v), .008), 16, 1, gold ? dyed([.3, .02, .02]) : dye(c, .45), { one: true, tall: .09 });
+  for (const x of [-1, 1]) cloth(s, (u, v) => { const a = (u * 2 - 1) * Math.PI, t = 1 - v, r = .062 + .035 * t; return [x * (.165 + arms * t) + Math.sin(a) * r, -.1 - .52 * t + Math.sin(a) * x * .03, .01 + .05 * t + Math.cos(a) * r]; }, 9, 5, c, { wide: .5, tall: .55, one: true });
+  if (least(s)) return;
+  for (const x of [-1, 1]) { const y = -.62, r = .098; s.tube(Array.from({ length: 9 }, (_, i): V3 => { const a = i / 8 * Math.PI * 2; return [x * (.165 + arms) + Math.sin(a) * r, y + Math.sin(a) * x * .03, .06 + Math.cos(a) * r]; }), gold ? .009 : .006, edge, 4); }
+  const seam = (y: number): V3 => on(y < .42 ? -.35 + 1.05 * (y / .42) : .7, y, .005); s.tube([...Array.from({ length: 13 }, (_, i) => seam(.015 + (long - .02) * i / 12))], gold ? .01 : .006, edge, 5);
+  s.tube(Array.from({ length: 11 }, (_, i) => on(i / 10 * Math.PI * 2, .012, .004)), gold ? .012 : .008, edge, 5); if (gold) s.tube(Array.from({ length: 17 }, (_, i) => on(i / 16 * Math.PI * 2, long - .015, .004)), .009, edge, 4);
+  for (let i = 0; i < 3; i++) ball(s, seam(.12 + i * .12), .011, gold ? GILT : BRASS, 6);
+}
+/** A bolt of cloth lying along x, its middle at the origin. */
+const bolt = (s: Shape, which: number, long: number, r = .055): void => { const c = dyed(COATS[which]!, { wet: .1 }); s.tube([[-long / 2, 0, 0], [long / 2, 0, 0]], r, c, 9, true); if (which === 4) for (const x of [-1, 1]) s.tube([[x * (long / 2 - .03), 0, 0], [x * (long / 2 - .015), 0, 0]], r + .002, GILT, 9); s.tube([[-long / 2 - .012, 0, 0], [long / 2 + .012, 0, 0]], .014, LINING, 5, true); };
+
+/** What stands before the painted shelves of a tailor's shop: coats in his cloths on a rail, and the best one on a form by the way in. */
+export function wardrobe(s: Shape, { w, h, back, left }: Room): void {
+  const far = -left, near = !least(s);
+  s.lamp({ at: [0, h - .42, back + .6], colour: [1, .86, .68], power: 11, reach: 4.4, kind: 'room' });
+  // the closed end, before the painted shelves: his rail of coats
+  const from = .74, to = Math.min(w - .16, 1.95), at = (x: number): number => far * x, n = Math.max(2, Math.round((to - from) / .23));
+  s.tube([[at(from - .06), 2.12, back + .34], [at(to + .04), 2.12, back + .34]], .012, BRASS, 6, true); for (const x of [from - .05, to + .03]) s.tube([[at(x), 2.12, back], [at(x), 2.12, back + .34]], .009, BRASS, 5);
+  for (let i = 0; i < n; i++) { const x = at(from + .1 + (to - from - .2) * i / (n - 1)); s.at([x, 2.02, back + .34], far * 60, () => { robe(s, (i * 2 + 1) % 5 === 4 ? 0 : (i * 2 + 1) % 5, 1.05, .05); if (near) { s.tube([[-.16, -.05, 0], [0, .03, 0], [.16, -.05, 0]], .009, PALE, 5); s.tube([[0, .03, 0], [0, .1, 0]], .004, STEEL, 4); } }); }
+  // by the way in: the best coat on a form
+  const X = left * (w - .5), Z = back + .45; s.at([X, 0, Z], left * -14, () => { turned(s, [0, .03, 0], [[.17, 0], [.16, .02], [.04, .05], [.018, .09], [.018, .6]], WOOD, 12); s.at([0, 1.62, 0], 0, () => { robe(s, 4, 1.2); turned(s, [0, 0, 0], [[.05, -.02], [.045, .04], [.02, .07], [.028, .1], [0, .13]], WOOD, 10); }); });
+  s.lamp({ at: [X, 2.15, Z + .35], colour: [1, .84, .62], power: 9, reach: 2.2, kind: 'lamp' });
+}
+/** What lies on the tailor's counter between a and b: a length of cloth over its edge, bolts in all five, his machine, shears, chalk and a tape. */
+export function tailorsGoods(s: Shape, r: Dice, a: number, b: number, y: number): void {
+  const w = b - a, m = Math.min(.8, w * .4), c = dyed(COATS[3]!, { wet: .1 });
+  s.box([a + .05, y, -.42], [a + .05 + m, y + .012, .125], c, { skip: 'yz' }); cloth(s, (u, v) => [a + .05 + m * u, y + .012 - .34 * (1 - v), .128 + Math.sin(u * 19) * .006 * (1 - v)], 8, 3, c, { wide: m, tall: .34 }); s.at([a + .05 + m / 2, y + .062, -.36], 0, () => bolt(s, 3, m, .05));
+  s.at([a + .3, y + .018, -.12], 35, () => { for (const k of [-1, 1]) { s.quad([-.004, .004, 0], [.02 * k + .004, .004, 0], [.004, .004, .17], [0, .004, .17], STEEL); s.tube([[0, .006, 0], [-.03 * k, .006, -.06], [-.045 * k, .006, -.11], [-.015 * k, .006, -.12], [-.012 * k, .006, -.05]], .006, BLACK, 5); } });
+  s.tube(Array.from({ length: 12 }, (_, i): V3 => [a + .42 + i * .025, y + .02, -.02 + Math.sin(i * .8) * .035]), .005, plain([.75, .6, .15]), 4); s.box([a + .62, y + .012, -.1], [a + .66, y + .02, -.07], plain([.8, .8, .78]));
+  const X = a + m + .3; if (b - X > .25) { s.box([X - .2, y, -.32], [X + .2, y + .035, -.1], WOOD, { bevel: .008 }); s.box([X + .08, y + .035, -.26], [X + .15, y + .25, -.16], BLACK, { bevel: .02 }); s.box([X - .16, y + .2, -.25], [X + .12, y + .26, -.17], BLACK, { bevel: .02 }); s.box([X - .165, y + .09, -.24], [X - .115, y + .24, -.18], BLACK, { bevel: .012 }); s.tube([[X - .14, y + .036, -.21], [X - .14, y + .1, -.21]], .004, INOX, 4); s.box([X - .1, y + .222, -.169], [X + .08, y + .238, -.167], GILT, { skip: 'z' }); turned(s, [0, 0, 0], [[0, 0]], BLACK, 3); s.at([X + .16, y + .19, -.21], 90, () => s.tube([[0, 0, 0], [0, 0, .012]], .065, INOX, 12, true)); }
+  for (let i = 0, x = X + .55; x < b - .2; x += .42, i++) { s.at([x, y + .056, -.3], 0, () => bolt(s, [2, 0, 1][i % 3]!, .38)); s.at([x, y + .056, -.18], 0, () => bolt(s, [1, 4, 2][i % 3]!, .38)); s.at([x, y + .15, -.24], between(r, -5, 5), () => bolt(s, [4, 2, 0][i % 3]!, .38)); }
 }
