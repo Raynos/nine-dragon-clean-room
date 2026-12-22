@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T09:14:48.946068+00:00",
+  "updated": "2026-12-22T09:19:42.428866+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -4603,10 +4603,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-tide-stripe",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-town-swallowmouth-r13-scupper-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-tide-stripe"
+      ]
     },
     {
       "id": "rooftop-town.roof-access-hatch",
@@ -17006,10 +17009,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone decorative prototype; not approved quality, no operational mechanics.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sky-docks-logistics",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-gull-cant-sling-stand-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sky-docks-logistics"
+      ]
     },
     {
       "id": "sky-docks-logistics.hanging-utility-cage",
@@ -24955,10 +24961,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-skycourt-horticulture",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tea-terraces-morning-pine-cloud-pine-tray-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-skycourt-horticulture"
+      ]
     },
     {
       "id": "ultra-skycourt-horticulture.hanging-sword-fern",
@@ -25081,10 +25090,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-stonework",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/copper-dusk-evening-lantern",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-stonework"
+      ]
     },
     {
       "id": "ultra-cloud-terrace-stonework.five-cloud-terrace-step",
@@ -28641,10 +28653,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-heron-mechanic",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-furnace-ward-greyjaw-ribbed-roll-mat-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-heron-mechanic"
+      ]
     },
     {
       "id": "ultra-night-heron-mechanic.folded-printed-stock-box",
@@ -30374,6 +30389,99 @@
     }
   ],
   "packs": [
+    {
+      "name": "Tea Terraces • Morning Pine 05 tray bonsai",
+      "desc": "Exact donor-sized dwarf terrace pine in a rain-sage oval tray. Seven trained branch pads with individually modeled needles, formed roots seated in actual soil, glazed ceramic lip and pebble scatter. Three editable independent GLBs and six matched real WebGL proof shots. Art only, not integrated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tea-terraces-morning-pine-cloud-pine-tray-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-tea-terraces-morning-pine-cloud-pine-tray-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-tea-terraces-morning-pine-cloud-pine-tray-v2-2.webp",
+        "previews/ultra-tea-terraces-morning-pine-cloud-pine-tray-v2-3.webp",
+        "previews/ultra-tea-terraces-morning-pine-cloud-pine-tray-v2-4.webp",
+        "previews/ultra-tea-terraces-morning-pine-cloud-pine-tray-v2-5.webp",
+        "previews/ultra-tea-terraces-morning-pine-cloud-pine-tray-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Copper Dusk | Eight-Eave Evening Lantern",
+      "desc": "A sculpted celadon stone enclosure with eight lifted eaves, real copper lattice, raised ivory petals and a separate static emissive paper shade. Identical original placement, verified native views, three runtime LODs. Preview lighting not packaged. No gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/copper-dusk-evening-lantern",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/copper-dusk-evening-lantern-1.webp",
+      "morePreviews": [
+        "previews/copper-dusk-evening-lantern-2.webp",
+        "previews/copper-dusk-evening-lantern-3.webp",
+        "previews/copper-dusk-evening-lantern-4.webp",
+        "previews/copper-dusk-evening-lantern-5.webp",
+        "previews/copper-dusk-evening-lantern-6.webp",
+        "previews/copper-dusk-evening-lantern-7.webp",
+        "previews/copper-dusk-evening-lantern-8.webp",
+        "previews/copper-dusk-evening-lantern-9.webp"
+      ]
+    },
+    {
+      "name": "Greyjaw Roll • Night Heron workshop mat",
+      "desc": "One continuous sculpted graphite and copper-edged work mat with open spiral layers, true dual-compound thickness and herringbone traction. Three physical LODs and matched native comparisons against the exact original archived mat with two context props.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-furnace-ward-greyjaw-ribbed-roll-mat-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-furnace-ward-greyjaw-ribbed-roll-mat-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-furnace-ward-greyjaw-ribbed-roll-mat-v2-2.webp",
+        "previews/ultra-furnace-ward-greyjaw-ribbed-roll-mat-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Swallowmouth R13 Scupper · Rooftop Town",
+      "desc": "Decorative six-material pressed zinc wall scupper: open spill tray, three spaced comb fingers, copper lip, boxed bolted frame and rooftop enamel. Three verified metric tiers retain the historical envelope and exact anchor. Matched original comparison and roof context included. No operating drainage claims.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-town-swallowmouth-r13-scupper-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-rooftop-town-swallowmouth-r13-scupper-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rooftop-town-swallowmouth-r13-scupper-v2-2.webp",
+        "previews/ultra-rooftop-town-swallowmouth-r13-scupper-v2-3.webp",
+        "previews/ultra-rooftop-town-swallowmouth-r13-scupper-v2-4.webp",
+        "previews/ultra-rooftop-town-swallowmouth-r13-scupper-v2-5.webp",
+        "previews/ultra-rooftop-town-swallowmouth-r13-scupper-v2-6.webp",
+        "previews/ultra-rooftop-town-swallowmouth-r13-scupper-v2-7.webp",
+        "previews/ultra-rooftop-town-swallowmouth-r13-scupper-v2-8.webp",
+        "previews/ultra-rooftop-town-swallowmouth-r13-scupper-v2-9.webp",
+        "previews/ultra-rooftop-town-swallowmouth-r13-scupper-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Gull Cant • Sky Docks Cargo Sling Stand",
+      "desc": "A riveted oak display frame holding a deep two-sided red sling with woven edging, four open bronze keeper eyes, fixed hardware and raised patches. Exact measured donor extent, verified GLB tiers and editable source, with a matched original source-replay view.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-gull-cant-sling-stand-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-gull-cant-sling-stand-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-gull-cant-sling-stand-v2-2.webp",
+        "previews/ultra-gull-cant-sling-stand-v2-3.webp",
+        "previews/ultra-gull-cant-sling-stand-v2-4.webp",
+        "previews/ultra-gull-cant-sling-stand-v2-5.webp"
+      ]
+    },
     {
       "name": "Fort Ward • Harbor Twill No. 12 service crate",
       "desc": "Original-fit linen storage utility crate, individually grained blue cedar staves and genuine gaps, continuous pressed lid bands, wrought handholds and applied brass civic inventory marks. Three verified LODs, editable sources and native same-camera comparison. Static dressing only.",
