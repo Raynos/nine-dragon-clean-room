@@ -28,6 +28,10 @@ describe('standing under a fall', () => {
     const { falls, step, foot, floor, g } = await place(), harm = new Harm(falls.collapse), p = g.pieces[foot[0]], one = (x: number): Him & { deaths: number; st: string } => ({ pos: { x, y: floor, z: p.z }, vital: { hp: 100, max: 100 }, st: 'move', deaths: 0, die() { this.deaths++; this.st = 'dead'; } }), under = one(p.x), off = one(p.x + 90); step(10); falls.lose('b', foot);
     step(180, () => { harm.tick(DT); struck(under, harm, DT); struck(off, harm, DT); }); expect(under.vital.hp).toBe(0); expect(under.deaths).toBe(1); expect(off.vital.hp).toBe(100); expect(off.deaths).toBe(0);
   });
+  it('he does not die twice in one place: for a while after he stands again nothing falling hurts him', async () => {
+    const { falls, step, foot, floor, g } = await place(), harm = new Harm(falls.collapse), p = g.pieces[foot[0]], him = { pos: { x: p.x, y: floor, z: p.z }, vital: { hp: 100, max: 100 }, st: 'move', deaths: 0, die() { this.deaths++; this.st = 'dead'; } }; let up = 0, soon = 0; step(10); falls.lose('b', foot);
+    step(300, () => { harm.tick(DT); if (him.st === 'dead' && ++up > 30) { him.st = 'move'; him.vital.hp = 50; up = 0; soon = 170; } const was = him.vital.hp; struck(him, harm, DT); if (soon-- > 0) expect(him.vital.hp).toBe(was); }); expect(him.deaths).toBeGreaterThan(0);
+  });
   it('not while it stands, and not from rubble that lies still', async () => {
     const { falls, step, foot, floor, g } = await place(), harm = new Harm(falls.collapse), p = g.pieces[foot[0]], who = man(p.x, floor + 1, p.z); let hurt = 0; step(60, () => { harm.tick(DT); hurt += harm.on('a', who, DT)?.hurt ?? 0; }); expect(hurt).toBe(0);
     falls.lose('b', foot); step(60 * 40); expect(falls.collapse.busy).toBe(false); step(60, () => { harm.tick(DT); hurt += harm.on('a', who, DT)?.hurt ?? 0; }); expect(hurt).toBe(0);

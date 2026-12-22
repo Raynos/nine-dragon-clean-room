@@ -10,6 +10,8 @@ import { blockIn, turned, type Collapse, type Loose, type Part } from './collaps
 type V = { x: number; y: number; z: number };
 /** slower than this it only pushes; a body of `HEAVY` tonnes hits with half of all it could; nothing hits the same person twice within `AGAIN` s; and what lies on somebody takes this much of full health a second */
 const SOFT = 2.5, HEAVY = .15, AGAIN = .4, PRESS = .5;
+/** how long nothing falling hurts him after he stands again (s) */
+const SPARED = 3;
 /** the fall that ends at this speed. Buildings fall at the real pull (collapse.ts), so it is counted in real metres */
 export const asFall = (speed: number): number => speed * speed / (2 * 9.81);
 
@@ -24,6 +26,10 @@ export interface Blow { hurt: number; push: V; by: Loose; /** it lies on him, an
 export class Harm {
   private readonly last = new Map<string, number>(); private now = 0;
   constructor(private readonly collapse: Collapse) {}
+  private free = -9;
+  /** he has just died of it: nothing falling hurts him until so long after he stands again (s), or he would die twice in the same place */
+  spare(secs = SPARED): void { this.free = this.now + secs; }
+  get spared(): boolean { return this.now < this.free; }
   tick(dt: number): void { this.now += dt; if (this.last.size > 200) for (const [k, t] of this.last) if (this.now - t > AGAIN) this.last.delete(k); }
   /** what hits this person in this tick, the hardest of it. After `tick`, before the physics step */
   on(id: string, who: Person, dt: number): Blow | null {
@@ -44,7 +50,7 @@ export class Harm {
 export interface Him { readonly pos: V; vital: { hp: number; max: number }; readonly st: string; die(): void }
 /** what falls takes its toll of him, once a tick after the bodies' own. What killed him, or null */
 export function struck(him: Him, harm: Harm, dt: number): Blow | null {
-  if (him.st === 'dead') return null; const b = harm.on('him', { feet: him.pos, radius: M.bodyRadius, tall: 2 * (M.bodyRadius + M.bodyHalfHeight) }, dt); if (!b) return null;
+  if (him.st === 'dead') { harm.spare(); return null; } if (harm.spared) return null; const b = harm.on('him', { feet: him.pos, radius: M.bodyRadius, tall: 2 * (M.bodyRadius + M.bodyHalfHeight) }, dt); if (!b) return null;
   him.vital.hp = Math.max(0, him.vital.hp - b.hurt * him.vital.max); if (him.vital.hp > 0) return null; him.die(); return b;
 }
 /** of full health: what a landing at this speed takes, and all of it where that kills; a light bit does less */
