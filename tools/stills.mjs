@@ -99,13 +99,13 @@ export async function answered(url, seconds = 180) {
 const KEYS = { Enter: 13, Escape: 27, Space: 32, Tab: 9, ShiftLeft: 16, ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40 };
 /** One Chrome of its own, spoken to directly: the words are agent-browser's, but each of those was a program of its own and took 1 to 3 s on a full
  *  Mac, ten times a still. Its folder stays, so what was made of the shaders is there the next time. Started at the first word after a `close`. */
-async function browser() {
-  let chrome = null, ws = null, tab = null, id = 0, load = null; const PORT = 47990; const open = new Map(), wrong = [];
+async function browser(n = 0) {
+  let chrome = null, ws = null, tab = null, id = 0, load = null; const PORT = (process.env.STILLS_DIR ? 47980 : 47990) + n; const open = new Map(), wrong = [];
   const end = () => { try { chrome?.kill(); } catch { /* gone */ } chrome = ws = null; for (const no of open.values()) no({ error: { message: 'the browser ended' } }); open.clear(); };
   process.on('exit', end);
   const send = (method, params = {}, ms = 100_000) => new Promise((yes, no) => { const n = ++id, late = setTimeout(() => { open.delete(n); no(new Error(`${method}: no answer after ${ms / 1000} s`)); }, ms); open.set(n, (d) => { clearTimeout(late); if (d.error) no(new Error(d.error.message)); else yes(d.result); }); ws.send(JSON.stringify({ id: n, method, params })); });
   const start = async () => {
-    const dir = join(folder, 'chrome'), port = PORT; rmSync(join(dir, 'SingletonLock'), { force: true });
+    const dir = join(folder, `chrome${n || ''}`), port = PORT; rmSync(join(dir, 'SingletonLock'), { force: true });
     chrome = spawn(process.env.CHROME_BIN || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${dir}`, '--no-first-run', '--mute-audio', '--use-mock-keychain', '--password-store=basic', '--enable-unsafe-webgpu', '--hide-scrollbars', '--window-size=1280,720', 'about:blank'], { stdio: 'ignore' });
     let page = null; for (let i = 0; i < 150 && !page; i++) { await pause(.2); page = await fetch(`http://127.0.0.1:${port}/json`).then((r) => r.json()).then((l) => l.find((t) => t.type === 'page')).catch(() => null); } if (!page) { end(); throw new Error('Chrome did not start'); }
     await speak(page);
@@ -131,6 +131,8 @@ async function browser() {
   return async (what, ...how) => { if (what === 'fresh') { try { await fresh(); } catch { end(); } return ''; } if (what === 'close') { end(); await pause(.5); return ''; } if (!ws) await start(); return DO[what](...how); };
 }
 
+/** whose wish it is: the helper's folder, as the picture's path names it */
+export const whose = (w) => { const path = w.steps.find(([what]) => what === 'shot')?.[1] ?? ''; return /scratchpad\/([^/]+)\//.exec(path)?.[1] ?? dirname(path); };
 /** GB this run and its browser hold, as the line measured them in the last seconds (tools/ship/room.py); 0 when it did not */
 const holds = () => { const is = read(join(temp, 'nine-dragon-room/holds.txt')); return is && Date.now() / 1000 - is[0] < 30 ? is[1][String(process.pid)]?.[0] ?? 0 : 0; };
 
@@ -138,19 +140,21 @@ const holds = () => { const is = read(join(temp, 'nine-dragon-room/holds.txt'));
 async function take() {
   const other = read(taker); if (other?.in && other.pid !== process.pid && alive(other.pid)) return;   // (two at once would share one browser)
   write(taker, { pid: process.pid, in: true });
-  const ab = await browser();
-  let opened = 0, bare = true; /* (a changed tool is taken over by the next run) */ const ends = Date.now() + 3 * 3600_000, own = statSync(import.meta.filename).mtimeMs; for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(s, () => process.exit(130));
-  try {
-    for (let last = Date.now(); Date.now() - last < IDLE * 1000;) {
-      if (Date.now() > ends || statSync(import.meta.filename).mtimeMs !== own) break; const some = waiting(); if (!some.length) {
+  let last = Date.now(); const busy = new Set(), served = new Map(); /* (a changed tool is taken over by the next run) */ const ends = Date.now() + 3 * 3600_000, own = statSync(import.meta.filename).mtimeMs; for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(s, () => process.exit(130));
+  const lane = async (n) => { const ab = await browser(n); let opened = 0, bare = true; try {
+    while (busy.size || Date.now() - last < IDLE * 1000) {
+      if (Date.now() > ends || statSync(import.meta.filename).mtimeMs !== own) break;
+      if (readdirSync(temp).some((name) => /^nine-dragon-held-\d+\.json$/.test(name))) { last = Date.now(); await pause(1); continue; }   // (a quiet window is open: tools/quiet-window.mjs)
+      // (whoever was served longest ago comes first, so that ten wishes of one helper do not stand before the only one of another. The second browser helps when four or more wait)
+      const some = waiting().filter((w) => !busy.has(w.id)).sort((a, b) => (served.get(whose(a)) ?? 0) - (served.get(whose(b)) ?? 0) || a.at - b.at); if (some.length < (n ? 4 : 1)) {
         // (nobody asks: the page goes, so that it draws nothing, and after every fifteen the browser too, which gives its memory back)
         if (!bare && Date.now() - last > 3000) { bare = true; if (opened >= 15) { opened = 0; await ab('close').catch(() => ''); } }
         await pause(.4); continue;
-      } bare = false; if (++opened > 25 || holds() > 5) { opened = 1; await ab('close').catch(() => ''); }
+      } bare = false; if (++opened > 25 || holds() > 5 * (busy.size ? 2 : 1)) { opened = 1; await ab('close').catch(() => ''); }
       if (some.some((w) => !/^https?:/.test(w.page))) await shared(PORT);
-      const round = rounds(some)[0], said = Object.fromEntries(round.wishes.map((w) => [w.id, []])), all = (line) => { for (const w of round.wishes) said[w.id].push(line); }; let ok = true;
+      const round = rounds(some)[0]; for (const w of round.wishes) { busy.add(w.id); served.set(whose(w), Date.now()); } const said = Object.fromEntries(round.wishes.map((w) => [w.id, []])), all = (line) => { for (const w of round.wishes) said[w.id].push(line); }; let ok = true;
       try {
-        const [w, h] = round.view.split('x'); await ab('set', 'viewport', w, h); await ab('errors', '--clear').catch(() => ''); await answered(round.url); await ab('open', round.url);
+        const [w, h] = round.view.split('x'); await ab('set', 'viewport', w, h); await ab('errors', '--clear').catch(() => ''); await answered(round.url, 30); await ab('open', round.url);
         const mission = /\/one\/?\?/.test(round.url), from = Date.now();
         if (mission) { const is = await uncovered(ab, 60); if (is === 'no game' || is === 'covered') throw new Late(`the page had not uncovered itself after 60 s: ${await ab('eval', 'document.getElementById("wait")?.textContent||""').catch(() => '')}`); }
         all(`open after ${((Date.now() - from) / 1000).toFixed(0)} s: ${round.url}`);
@@ -167,13 +171,14 @@ async function take() {
         }
       } catch (e) {
         // (on a full machine a page may need longer than that: such wishes come once more, behind the others)
-        if (e instanceof Late && round.wishes.every((w) => !w.again)) { for (const w of round.wishes) write(join(folder, `wish-${w.id}.json`), { ...w, at: Date.now(), again: true }); continue; }
+        if (e instanceof Late && round.wishes.every((w) => !w.again)) { for (const w of round.wishes) write(join(folder, `wish-${w.id}.json`), { ...w, at: Date.now(), again: true }); for (const w of round.wishes) busy.delete(w.id); await ab('fresh'); continue; }
         ok = false; all(`failed: ${String(e.stderr || e.message).trim().slice(0, 800)}`); }
       const faults = await ab('errors').catch(() => ''); if (faults) all(`faults of the page:\n${faults.slice(0, 1500)}`);
-      for (const w of round.wishes) { rmSync(join(folder, `wish-${w.id}.json`), { force: true }); write(join(folder, `done-${w.id}.json`), { ok, said: said[w.id], shared: round.wishes.length }); }
+      for (const w of round.wishes) { rmSync(join(folder, `wish-${w.id}.json`), { force: true }); write(join(folder, `done-${w.id}.json`), { ok, said: said[w.id], shared: round.wishes.length }); busy.delete(w.id); }
       last = Date.now(); await ab('fresh');
     }
-  } finally { await ab('close').catch(() => ''); if (read(taker)?.pid === process.pid) rmSync(taker, { force: true }); }
+  } finally { await ab('close').catch(() => ''); } };
+  try { await Promise.all([lane(0), lane(1)]); } finally { if (read(taker)?.pid === process.pid) rmSync(taker, { force: true }); }
 }
 
 /** puts the wish down, sees to it that a run is under way, and waits for the pictures */

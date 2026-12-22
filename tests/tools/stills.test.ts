@@ -3,7 +3,7 @@ import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { expect, test } from 'vitest';
 // @ts-expect-error a tool in plain JavaScript
-import { addressOf, answered, rounds, wishOf, uncovered } from '../../tools/stills.mjs';
+import { addressOf, answered, rounds, whose, wishOf, uncovered } from '../../tools/stills.mjs';
 
 const wish = (id: string, ...words: string[]) => ({ id, ...wishOf(words) });
 
@@ -34,4 +34,8 @@ test('waits for a slow server before it opens the page, but not for ever', async
   const url = `http://127.0.0.1:${(server.address() as AddressInfo).port}/`;
   expect(await answered(url, 5)).toBe(true); expect(await answered(url, .03)).toBe(false);
   await new Promise((next) => server.close(next)); expect(await answered(url, 1)).toBe(false);
+});
+test('knows whose wish it is by the folder the picture goes to', () => {
+  expect(whose(wish('a', 'page=/one/', 'shot=/private/tmp/x/scratchpad/mission-3/st/a.png'))).toBe('mission-3');
+  expect(whose(wish('b', 'page=/one/', 'shot=/t/else/b.png'))).toBe('/t/else');
 });
