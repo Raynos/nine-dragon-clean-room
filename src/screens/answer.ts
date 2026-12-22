@@ -46,5 +46,5 @@ export class Street {
 /** Windows that go to bed: `night` from 0, nobody, to 1, all but the few who never sleep. Shops stay as they are. Give it the panes' material once. */
 export function bedtime(panes: THREE.MeshStandardNodeMaterial): { night: { value: number } } {
   const night = uniform(0), pane: N = attribute('aPane', 'vec4'), seed: N = fract(pane.w.mul(97.31)), when: N = (hash as N)(seed.mul(7717).add(4)).mul(1.12).add(0.02), home: N = step(floor(pane.z.add(0.5)), 7.5);
-  panes.emissiveNode = (panes.emissiveNode as N).mul(float(1).sub(smoothstep(when, when.add(0.012), night as N).mul(home)) as N); return { night: night as unknown as { value: number } };
+  panes.emissiveNode = (panes.emissiveNode as N).mul(float(1).sub(smoothstep(when, when.add(0.012), night as N).mul(home)) as N); panes.needsUpdate = true; return { night: night as unknown as { value: number } };
 }
