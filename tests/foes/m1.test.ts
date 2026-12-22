@@ -54,6 +54,13 @@ it('three come up at the far end, clip on, fight one at a time, and hang on thei
   for (const e of his) { expect(e.tell.attack.id).toBe('swing'); expect(e.tell.strikeAt - e.tell.t0).toBeGreaterThan(1.1); }
   expect(end.t).toBeGreaterThan(12); expect(end.t).toBeLessThan(110);
 }, 60_000);
+it('nobody of the ten stands with half of him over the edge', async () => {
+  const r = await roof(4); r.ring.play(); const long = new Map<unknown, number>(), hung = new Map<unknown, number>(); let worst = 0;
+  // (whoever has just come back up his line is still climbing over it)
+  await r.play(ten, 40, (t) => { r.whole(); for (const f of r.fight.foes) { if (f.line?.held) hung.set(f, t); const n = t - (hung.get(f) ?? -9) > 2 && f.alive && f.st === 'fight' && f.line && !f.line.held && Math.abs(r.local(f).x) > r.deck.hx - 0.35 ? (long.get(f) ?? 0) + M.tick : 0; long.set(f, n); worst = Math.max(worst, n); } });
+  if (process.env.SAY) console.log('EDGE', worst.toFixed(2));
+  expect(worst).toBeLessThan(0.5);
+}, 60_000);
 it('one of the three climbs back up his line, once', async () => {
   const r = await roof(2); let up = 0, was = false; r.ring.play();
   const p = await three({ place: r.game, game: r.game, fresh: true } as unknown as Cue);

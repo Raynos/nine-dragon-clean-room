@@ -26,6 +26,8 @@ const DT = M.tick, PI = Math.PI;
 export const ROOF = {
   /** s from one to the next: up the end of the car, over the plank, off the pylon */
   apart: { three: 1.1, five: 1.5, ten: 0.24 },
+  /** nobody stands nearer to the edge than this, from his middle (m) */
+  edge: 0.42,
   /** s he stands at the rail until his hook is on it */
   clips: 0.55,
   /** their health, against a plain guard's: four or five cuts; and at the end he is to feel unbeatable */
@@ -103,7 +105,12 @@ function arrives(kind: OwnKind, way: Way, there: (f: Foe) => void, first?: (b: G
       if (idle) {
         b.face(h, 5); (own.look as { stance: string }).stance = d < ROOF.clear ? 'guard' : 'wait';
         // (he comes to them: they give way, along the edge if there is no more roof behind them)
-        const x = (f.pos.x - h.x) / (d || 1), z = (f.pos.z - h.z) / (d || 1); if (d < ROOF.clear && !b.step(x, z, 3.2) && !b.step(-z, x, 3.2)) b.step(z, -x, 3.2);
+        const x = (f.pos.x - h.x) / (d || 1), z = (f.pos.z - h.z) / (d || 1); if (d < ROOF.clear) {
+          // (not towards the edge: there he would run on the spot, half of him over the drop. Along it, or he stays)
+          const over = (q: Vec): number => { const on = f.nav.nearest(q); return on ? Math.hypot(on.x - q.x, on.z - q.z) : 9; }, here = over(f.pos);
+          const goes = (sx: number, sz: number): boolean => over({ x: f.pos.x + sx * 0.12, y: f.pos.y, z: f.pos.z + sz * 0.12 }) < Math.max(0.02, here + 0.01) && b.step(sx, sz, 3.2);
+          if (!goes(x, z) && !goes(-z, x)) goes(z, -x);
+        }
         return true;
       }
       // two who work together: one on each side of him, and neither strikes before the other is there
@@ -173,6 +180,13 @@ export class Crew {
     this.rail.tick(); const f = this.blocked; this.blocked = null;
     // (and who has come to lie beyond the edge after all, on the plank, goes off that too)
     for (const m of this.men) if (m.alive && m.line && !m.line.held && m.st !== 'air' && Math.abs(toCar(this.deck.pose, m.pos).x) > this.deck.hx + 0.3) m.hurl(0, 0, LINES.lift);
+    // (whoever is on his feet has both of them on the roof: at the very edge, half of him would be over the drop)
+    for (const m of this.men) if (m.alive && m.st === 'fight' && m.line && !m.line.held) {
+      const l = toCar(this.deck.pose, m.pos), over = Math.abs(l.x) - (this.deck.hx - ROOF.edge); if (over <= 0 || this.wood() !== null && l.x > 0 && Math.abs(l.z - this.wood()!) < CLEAR) continue;
+      const to = this.deck.point(l.x - Math.sign(l.x) * Math.min(over, (0.8 + over * 26) * DT), l.z), x = to.x - m.pos.x, z = to.z - m.pos.z; m.carry((p) => ({ x: p.x + x, y: p.y, z: p.z + z }), 0);
+      // (nor does he run on the spot there)
+      const d = Math.hypot(x, z) || 1, off = (m.vel.x * x + m.vel.z * z) / d; if (off < 0) { m.vel.x -= (off * x) / d; m.vel.z -= (off * z) / d; }
+    }
     // (who hangs there for good is out of it: else the fight would go on for him, and the view would turn to him)
     for (const m of this.men) if (m.awake && m.line?.held && !m.line.climbs) { m.yielded = true; m.awake = false; }
     if (f?.alive && f.line && !f.line.held && f.st !== 'air') f.hurl(0, 0, LINES.lift);
