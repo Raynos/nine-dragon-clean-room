@@ -25,10 +25,20 @@ station's name on signs, clocks and a bench is our own, written with Nine
 Dragon Song (src/look/letters).
 
 lane.*, station-road.*, night-market.*, kitchen-street.*, workshop.*, west-market.*
-and square.* come from the same branch and folder, by the same converter; the lists of the same names are in
+square.*, games.*, finds.*, hum-street.*, drowned-market.* and new-tower.* come from the same branch and folder, by the same converter; the lists of the same names are in
 tools/look/catalogue. Each pack's notes were read on 22 December 2026: shapes and pictures are made by the scripts
 in the packs, nothing is somebody else's model, scan or photograph. Names of
 other places were painted out; on the tea sign, the bicycle sign, the post
-office, the station's boards and the night signs some words are our own. The
-notes of the night-market's game-table say that its wood is made from Wood092 of
-ambientCG (CC0 1.0).
+office, the station's boards, the night signs, the repair sign and the lift some
+words are our own. The
+notes of the night-market's game-table and of the games' dice-table say that their
+wood is made from Wood092 of ambientCG (CC0 1.0). The letters on the xiangqi men are
+outlines of Noto Serif CJK (SIL Open Font License), drawn into the picture.
+
+Our own work, drawn on 22 December 2026 by scripts in tools/look/catalogue:
+fronts.* (fronts.py), and out of things.py the dice, bowl, lid, coins, cards and
+lamp in games.*, the iron chests and the cash box in finds.*, the switch cabinet,
+signal lamp, socket, speaker, cables and pole in hum-street.*, the boat, pole,
+trap, net and diving gear in drowned-market.*, and the doors, benches, wedges,
+tools, bottle, bunk and small table in new-tower.*. Their nine surfaces and the
+walls behind the shop fronts were painted with an image model for this game.

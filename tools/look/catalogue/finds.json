@@ -1,0 +1,15 @@
+{ "page": 1024, "quality": 84, "props": [
+  {"name": "iron-chest", "pack": "things", "file": "chest.glb", "triangles": [664], "most": 128},
+  {"name": "iron-chest-open", "pack": "things", "file": "chest_open.glb", "triangles": [2200], "most": 128},
+  {"name": "cash-box", "pack": "things", "file": "cashbox.glb", "triangles": [244]},
+  {"name": "keepsake-box", "pack": "ultra-camellia-letter-chest-v3", "file": "models__camellia-letter-chest-mid.glb", "triangles": [2200], "most": 256, "sharp": "lid|cloth"},
+  {"name": "red-chest", "pack": "ultra-peony-house-wardrobe-chest-v2", "file": "models__peony-house-chest-mid.glb", "triangles": [2600], "most": 256, "words": {"House enamel": [{"clear": [0.16, 0.22, 0.84, 0.88], "like": [0.4, 0.12, 0.6, 0.2]}]}},
+  {"name": "long-crate", "pack": "petrel-cargo-chest-braced-long-case", "file": "models__petrel-cargo-chest.mid.glb", "triangles": [2600], "most": 256},
+  {"name": "parcels", "pack": "ultra-three-courier-parcels-v2", "file": "models__three-courier-parcels-mid.glb", "triangles": [1200], "most": 192, "sharp": "label"},
+  {"name": "telescope", "pack": "ultra-azurewatch-public-overlook-telescope-v2", "file": "models__azurewatch-telescope.mid.glb", "triangles": [3400], "most": 128, "turn": [{"from": [130, 215], "to": 16, "sat": 0.35, "val": 0.6}]},
+  {"name": "street-shrine", "pack": "ultra-temple-street-bell-of-first-rain-v2", "file": "models__first-rain-mid.glb", "triangles": [9000], "most": 256},
+  {"name": "offering", "pack": "ultra-temple-street-four-blessings-offering-v2", "file": "models__four-blessings-offering-mid.glb", "triangles": [1800], "most": 128},
+  {"name": "lantern-posts", "pack": "ultra-cinnabar-swallows-lanterns-v2", "file": "models__temple-lantern-cluster.mid.glb", "triangles": [4200], "most": 256, "sharp": "printed", "glow": "printed lantern"},
+  {"name": "lotus-bowl", "pack": "ultra-silk-tide-lotus-offering-bowl-v2", "file": "models__silk-tide.mid.glb", "triangles": [2600], "most": 128},
+  {"name": "family-shelf", "pack": "ultra-ferry-day-family-keepsake-v2", "file": "models__family-lounge.framed-family-shrine-shelf.mid.glb", "triangles": [4000], "wall": true, "most": 256, "words": {"/ note": [{"clear": [0.05, 0.1, 0.95, 0.9], "like": [0.01, 0.2, 0.04, 0.8]}]}}
+] }
