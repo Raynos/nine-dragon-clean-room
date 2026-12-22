@@ -4,6 +4,7 @@ import type { Vec } from '../../core/hook';
 import { OWN } from '../../foes/kinds';
 import { Standing } from '../../one/standing';
 import type { GangRole } from '../../hero/gang';
+import type { RGB } from '../../hero/garments';
 import type { Part, Zone } from '../open';
 
 /** Where a street has room for it (Ground.trouble). The street runs along z, and x 0 is its middle; `from`: or it begins there and runs that way, and `z` is
@@ -12,6 +13,8 @@ export interface TroubleAt { from?: { x: number; z: number; yaw: number }; /** z
 /** s of quiet before the first, and between two; how long a thief is about; how fast he runs (the hero runs 6.3 m/s) */
 export const TROUBLE = { first: 15, pause: 40, thief: 45, pace: 5.1, far: 9 } as const;
 export const /** m round it without anybody who fights: two are enough for one who has just come. (The camps' own men stand six and more from every spot) */ ROOM = 5.5, /** m: so far off somebody may come before his eyes, and further than that from the street nothing begins */ DISTANT = 48, BESIDE = 14;
+/** somebody from the street, for places that have nobody of their own for it: plain clothes, grey hair from 45 on */
+export const passer = (seed: number, coat: RGB, age: number): GangRole => ({ seed, params: { height: 1.7, build: age > 40 ? 0.2 : -0.3, muscle: 0.2, sex: 0, age, skin: 0.42 }, outfit: { coat: { col: coat, trim: coat.map((v) => v * 0.6) as RGB, hem: 0.72, flare: 0.08, sleeve: 1.8, sash: null, belt: null }, trousers: [0.04, 0.045, 0.06], boots: { col: [0.04, 0.03, 0.025], top: 1.2, sole: 0.016 }, bracers: null, scarf: null, hat: null, sword: false, hook: false, hair: { col: age > 44 ? [0.2, 0.2, 0.21] : [0.014, 0.012, 0.012], style: 'short' }, held: null } });
 type Now = { what: 'two'; den: string; spot: Vec } | { what: 'thief'; left: number; to: number } | { what: 'over'; left: number; who: Standing };
 
 export class Trouble {
