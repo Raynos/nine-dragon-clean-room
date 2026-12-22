@@ -155,6 +155,8 @@ const BENT = 0.985;
 const COMES = 0.05;
 /** a foot that only comes after the body in a blow: half a stance behind */
 const FOLLOW: Record<Side, readonly [number, number, number]> = { L: [0.15, -0.3, 0.35], R: [-0.15, -0.3, -0.35] };
+/** the same for one whose left foot leads: it stays ahead of him, also when the next punch begins before it was home */
+const LEADS: typeof FOLLOW = { L: [0.13, 0.12, 0], R: [-0.15, -0.3, -0.45] };
 /** how fast he gets up out of a blow once the fight has let go of it, as a share of the pace it had */
 const RISE = 0.7;
 export const BLEND = { /** from the last pose shown into: a blow of his own, one that lands on him, anything else (s) */ in: 0.1, hurt: 0.09, over: 0.13, out: 0.34, run: 0.18, leg: 0.74, catch: 0.13, heel: 0.95 } as const;
@@ -841,7 +843,7 @@ export class Animator {
         tx = st.pos.x + dx * lead + cosF * side; tz = st.pos.z + dz * lead - sinF * side;
       } else {
         // standing: feet a little wider than the hips, the right a touch ahead; wider still to fight
-        const stance = st.action || st.armed ? 1 : 0, wide = ((st.travelling ? .072 : .045) + stance * (st.travelling ? .079 : .05)) * s * f.sx, stag = -((st.travelling ? .048 : .02) + stance * .1) * s * f.sx;
+        const stance = st.action || st.armed ? 1 : 0, wide = ((st.travelling ? .072 : .045) + stance * (st.travelling ? .079 : .05)) * s * f.sx, stag = (st.leads ? 1 : -1) * ((st.travelling ? .048 : .02) + stance * .1) * s * f.sx;
         tx = base.x + cosF * (rb.x + wide) + sinF * (rb.z + stag); tz = base.z - sinF * (rb.x + wide) + cosF * (rb.z + stag);
       }
       const step = this.plant?.(tx, tz, st.pos.y, st.facing);
@@ -1008,7 +1010,7 @@ export class Animator {
     if (step.at !== 'home') return step.at;
     // (the same place stepFeet() has for one who stands armed, or he would shuffle there afterwards)
     const rb = this.restBall[sd], sx = sd === 'L' ? 1 : -1, there = this.home[sd];
-    there[0] = rb.x / this.s + (st.travelling ? .151 : .095) * sx; there[1] = rb.z / this.s - (st.travelling ? .148 : .12) * sx;
+    there[0] = rb.x / this.s + (st.travelling ? .151 : .095) * sx; there[1] = rb.z / this.s - (st.leads ? -1 : 1) * (st.travelling ? .148 : .12) * sx;
     return there;
   }
   private readonly home: Record<Side, [number, number, number]> = { L: [0, 0, 0], R: [0, 0, 0] };
@@ -1044,7 +1046,7 @@ export class Animator {
       if (!f.planted) {
         if (f.flew) { if (rear && b.u < 1) f.along *= STAYS ** (dt * 60); f.fx += this.goneX * f.along; f.fz += this.goneZ * f.along; }
         // where it is to stand: its step's place, or for a foot that only follows, half a stance behind
-        const at = f.step ? this.stepTo(sd, f.step, st) : FOLLOW[sd], own = f.catch > 0;
+        const at = f.step ? this.stepTo(sd, f.step, st) : (st.leads ? LEADS : FOLLOW)[sd], own = f.catch > 0;
         const u = own ? 1 - Math.max(0, f.catch - dt) / BLEND.catch : clamp((b.u - f.step!.from) / (f.step!.to - f.step!.from), 0, 1), e = ease(u);
         if (own) f.catch -= dt;
         f.u = u; f.lift = (f.step?.lift ?? 0.06) * s;

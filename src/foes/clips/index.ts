@@ -8,11 +8,12 @@ import { BLADES } from './blades';
 import { GUARDS } from './guards';
 import { LONG } from './long';
 import { LUK_CLIPS } from './luk';
+import { TSANG_CLIPS } from './tsang';
 import { STREET } from './street';
 import { WAITS } from './waits';
 import { WORKS } from './works';
 
-export const FOE_BLOWS: Readonly<Record<string, Blow>> = { ...STREET, ...GUARDS, ...WORKS, ...BLADES, ...LONG, ...WAITS, ...LUK_CLIPS };
+export const FOE_BLOWS: Readonly<Record<string, Blow>> = { ...STREET, ...GUARDS, ...WORKS, ...BLADES, ...LONG, ...WAITS, ...LUK_CLIPS, ...TSANG_CLIPS };
 
 export interface FoeClips { /** the first key of this clip is how he carries himself between blows */ rest: string; /** by the blow's own id (foes/kinds) */ blows: Readonly<Record<string, string>>; /** the same for a stance of its own mind's (mind.ts, Shown) */ stances?: Readonly<Record<string, string>>; /** while it is somebody else's turn: each man of a crew one of these */ calm?: readonly string[]; /** (calm: only while he has seen nobody, or it is not his turn; without it, as `waits`) */ waits?: readonly string[] }
 export const FOE_CLIPS: Readonly<Record<string, FoeClips>> = {

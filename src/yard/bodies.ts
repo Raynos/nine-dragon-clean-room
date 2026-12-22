@@ -6,6 +6,7 @@ import type { Fight } from '../combat/fight';
 import { HURT, type Reaction } from '../combat/hurt';
 import type { Vec } from '../core/hook';
 import { lukBlow, lukStands, turned } from '../foes/clips/luk';
+import { COUNTED, tsangBlow, tsangStands } from '../foes/clips/tsang';
 import { clockOf, FOE_BLOWS, FOE_CLIPS, STANDS } from '../foes/clips';
 import { worn } from '../foes/clips/crew';
 import { bodiesOf, thingOf, type Thing } from '../foes/clips/things';
@@ -122,7 +123,7 @@ export class FoeBody {
     this.thing = own?.bare ? thingOf(foe.kind.id, this.body) : null;
   }
   /** the next man in the same body: of the same kind, somewhere else, and with nothing of what was done to the last one (foes/m1.ts makes its bodies beforehand) */
-  takes(foe: Foe): this { this.foe = foe; this.last = foe.struck; this.touched = foe.hurtAt; this.lit = 0; this.blow.t = 9; this.kneels = 0; return this; }
+  takes(foe: Foe): this { this.foe = foe; this.last = foe.struck; this.touched = foe.hurtAt; this.lit = 0; this.blow.t = 9; this.kneels = 0; this.st.leads = undefined; return this; }
   private readonly life = { phase: 0, heat: 0 };
   /** what one of the newer kinds holds */
   readonly thing: Thing | null;
@@ -142,6 +143,14 @@ export class FoeBody {
       const wind = act.tell.strikeAt - act.tell.t0, told = !act.tell.struck, u = clockOf(told ? Math.min(wind - 1e-3, f.fight.time - act.tell.t0) : wind + Math.max(0, act.t), wind, act.a.recover);
       st.action = null; st.clip = { name: clip as never, u }; st.facing = f.facing + turned(clip, u);
     } else if (look.stance === 'shift') { const u = 3 * (1 - shift / 0.9); st.clip = { name: 'luk_shift' as never, u: side > 0 ? 3 - u : u }; }
+  }
+  /** Tsang (foes/bosses/tsang.ts, clips/tsang.ts): the left foot ahead, his breath, and the count */
+  private tsang(f: Foe, st: HeroState): void {
+    const { look, down = 0 } = f.mind as unknown as { look: { stance?: string }; down?: number }, act = f.act, clip = act ? tsangBlow(act.a.id) : null; st.leads = true;
+    if (down > 0) { st.mode = 'down'; st.grounded = true; st.armed = false; st.stance = st.clip = st.action = st.life = null; st.down = { t: COUNTED.of - down, up: COUNTED.of - COUNTED.gets, gets: COUNTED.gets, way: 'back' }; return; }
+    if (st.mode !== 'move') return;
+    if (!st.action) { st.stance = tsangStands(look.stance) as never; this.life.heat = look.stance === 'guard' ? 0.8 : 0.1; st.life = this.life; }
+    if (clip && act && st.clip === null) { const wind = act.tell.strikeAt - act.tell.t0; st.action = null; st.clip = { name: clip as never, u: clockOf(!act.tell.struck ? Math.min(wind - 1e-3, f.fight.time - act.tell.t0) : wind + Math.max(0, act.t), wind, act.a.recover) }; }
   }
   draw(dt: number, hero: Vec, move: string): void {
     this.lit = this.foe.struck !== this.last ? 3 : this.lit - 1;
@@ -191,7 +200,7 @@ export class FoeBody {
       st.hookTarget = act.tell.to ?? { x: hero.x, y: hero.y + 1.2, z: hero.z };
       st.face = told ? FACES.wind : FACES.blow;
     }
-    if ((f.kind.id as string) === 'luk') this.luk(f, st, dt);
+    if ((f.kind.id as string) === 'luk') this.luk(f, st, dt); else if ((f.kind.id as string) === 'tsang') this.tsang(f, st);
     this.body.update(dt, st);
     if (this.thing?.follow) { this.body.group.updateMatrixWorld(true); this.thing.follow(st.clip?.u ?? 0); }
   }

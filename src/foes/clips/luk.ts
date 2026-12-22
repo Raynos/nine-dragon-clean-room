@@ -2,26 +2,10 @@
 // shoulder, or in both fists, and he goes with it, not it with him. The pole is the line of his right hand's grip, always: whoever
 // draws it lays its middle MIDDLE[clip] along from there. The heavy can is at the end the grip points to.
 // His knees are not in here: he dips by `look.k` (state.ts, `dips`), whatever he is doing, because that is all there is to read.
-import type { Blow, BlowKey } from '../../hero/anim/blows';
+import type { Blow } from '../../hero/anim/blows';
+import { inChest as keys, type At, type P3 } from './key';
 
-type P3 = readonly [number, number, number];
-interface At { t: number; /** the right hand on the pole and which way the pole runs, in the chest's own space (left, up, forward) */ hand: P3; to: P3; /** the hips and the chest turned to his left, bent forward, over to the left (degrees) */ trunk: readonly [number, number, number, number]; /** forward, down, left (m) */ hips: P3; /** the left hand, when it is not on the pole */ off?: P3 }
 const DEG = 180 / Math.PI;
-/** the chest's own space, turned and bent, as the format's azimuth and elevation */
-function sees([x, y, z]: P3, yaw: number, bend: number): P3 {
-  const b = bend / DEG, a = yaw / DEG, y1 = y * Math.cos(b) - z * Math.sin(b), z1 = y * Math.sin(b) + z * Math.cos(b);
-  return [x * Math.cos(a) + z1 * Math.sin(a), y1, -x * Math.sin(a) + z1 * Math.cos(a)];
-}
-const polar = ([x, y, z]: P3): P3 => { const r = Math.hypot(x, y, z) || 1e-6; return [Math.atan2(x, z) * DEG, Math.asin(y / r) * DEG, r]; };
-function keys(all: readonly At[]): BlowKey[] {
-  let last = [0, 0];
-  return all.map(({ t, hand, to, trunk, hips, off }, i) => {
-    const yaw = trunk[0] + trunk[1], h = sees(hand, yaw, trunk[2]), a = polar([h[0], h[1] - 0.14, h[2]]), d = polar(sees(to, yaw, trunk[2]));
-    // (the short way round from key to key)
-    const near = (v: number, k: number): number => (i ? v + 360 * Math.round((last[k] - v) / 360) : v), az = near(a[0], 0), baz = near(d[0], 1); last = [az, baz];
-    return { t, hand: [az, a[1], a[2]], blade: [baz, d[1]], roll: 90, trunk, hips, off: off ?? [0, 0, 0.3] };
-  });
-}
 
 // ---- across his neck, a can at each end
 const ACROSS: Pick<At, 'hand' | 'to'> = { hand: [-0.35, 0.2, -0.07], to: [1, 0, 0] };

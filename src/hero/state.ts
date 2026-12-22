@@ -182,6 +182,8 @@ export interface HeroState {
    */
   /** how deep he goes into his knees on top of whatever he does, 0 to 1: for him whose blows are read off that */
   dips?: number;
+  /** a boxer: his left foot is the one ahead, where he stands and wherever a step takes a foot home */
+  leads?: boolean;
   down?: { /** he stays there: how his arms and legs have come to lie, 0, 1 or 2 */ lies?: number; /** nothing threw him: his knees go first, and then the rest of him, forward */ crumples?: boolean; t: number; up?: number; /** gets up in so many seconds from `up` on, by hands and knees (else at once, by a crouch) */ gets?: number; knee?: boolean; way?: FallWay; turn?: number } | null;
   /**
    * Struck: `from`, the way the blow came from (rad, as `facing`: atan2 of the striker's x and z from here), `t` seconds

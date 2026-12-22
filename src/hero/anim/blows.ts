@@ -29,7 +29,7 @@ export interface BlowKey {
 }
 /** One foot goes from the floor to a new place: between these two phases, to there from the body [left, forward, turned out], or home, to where it stands when nothing is going on. */
 export interface Step { foot: 'L' | 'R'; from: number; to: number; at: readonly [number, number, number] | 'home'; lift?: number; /** its toe stays on the floor: drawn after him */ drag?: boolean; /** not taken at all by a foot that stands this near there already (m) */ near?: number }
-export interface Blow { keys: readonly BlowKey[]; steps: readonly Step[]; /** the left hand: two fingers out as a sword's twin, or a fist, or open */ free?: 'sword' | 'fist' | 'open'; /** both hands on it: the left one so far along from the right (m; less than 0 is behind it), and `off` says nothing */ both?: number; /** no blow but a way to stand: it goes round in so many seconds, its last key its first */ loop?: number }
+export interface Blow { keys: readonly BlowKey[]; steps: readonly Step[]; /** the left hand: two fingers out as a sword's twin, or a fist, or open */ free?: 'sword' | 'fist' | 'open'; /** nothing in his right hand either: it hangs open, and `blade` says nothing */ empty?: boolean; /** both hands on it: the left one so far along from the right (m; less than 0 is behind it), and `off` says nothing */ both?: number; /** no blow but a way to stand: it goes round in so many seconds, its last key its first */ loop?: number }
 
 const key = (t: number, hand: BlowKey['hand'], blade: BlowKey['blade'], roll: number, trunk: BlowKey['trunk'], hips: BlowKey['hips'], off: BlowKey['off']): BlowKey => ({ t, hand, blade, roll, trunk, hips, off });
 
@@ -231,6 +231,7 @@ export function poseBlow(b: Blow, u: number, p: Pose, S: Solver, walks = false, 
   S.grip(p, 'R', _at, toward(baz, bel, _dir), edgeOf(baz, bel, roll, _edge));
   p.handR.pole.copy(S.dirFromChest(_pole.set(-0.6, -0.55, -0.5)));
   p.handR.curl = 1; p.handR.thumb = 0.9; p.handR.spread = 0; p.handR.pinch = 0;
+  if (b.empty) { p.handR.pos.copy(_at); p.handR.rotW = 0; p.handR.curl = b.free === 'fist' ? 1 : 0.3; p.handR.thumb = b.free === 'fist' ? 0.9 : 0.35; }
   S.fromChest(ox * s, oy * s, oz * s, p.handL.pos);
   p.handL.pole.copy(S.dirFromChest(_pole.set(0.65, -0.5, -0.5)));
   p.handL.rotW = 0; p.handL.spread = 0; p.handL.pinch = 0;
