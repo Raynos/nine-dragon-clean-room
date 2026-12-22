@@ -1,0 +1,97 @@
+// Foreman Wu on the screen (her rules are m5-wu.ts): the rows and how they sound, her body with a pole that gets shorter, the red handle, the
+// lamps going out, and the end, where she steps after her pole and he has her by the collar.
+import * as THREE from 'three/webgpu';
+import type { Beat, Extra, Game, Playing } from '../../pages/one/types';
+import type { Foe } from '../foes/foe';
+import { HazardView } from '../kit/hazard-view';
+import { Hazards, type Cue, type Row } from '../kit/hazards';
+import { M } from '../metrics';
+import { FoeBody } from '../yard/bodies';
+import { WU_ROLE } from './m5-folk';
+import { once, shot } from './m2/talks';
+import { Cast } from './m4/cast';
+import { HALL, WU, WuFight } from './m5-wu';
+
+const PI = Math.PI;
+/** what a row says for itself: that it wakes, that it is live, that it is dead, and that it has him */
+const HEARD: Partial<Record<Cue['what'], readonly string[]>> = { warn: ['lever', 'neon_buzz'], on: ['drone_zap'], off: ['lever'], hit: ['thunder_crack'] };
+
+/** the rows of the hall as they are drawn, from beat to beat; whichever fight is on brings its own */
+class Rows implements Extra {
+  now: Hazards = new Hazards([]); private readonly view: HazardView;
+  constructor(private readonly game: Game) { const self = this; this.view = new HazardView({ get all() { return self.now.all; }, onCue() {} } as unknown as Hazards, game.scene, game.fight); game.extras.add(this); }
+  wears(h: Hazards): void { this.now = h; h.onCue((c) => { for (const id of HEARD[c.what] ?? []) this.game.sound(id, c.at); }); }
+  draw(dt: number): void { this.view.draw(dt, this.game.hero.pos, this.game.camera); }
+  stop(): void { this.now = new Hazards([]); }
+}
+export const rowsOf = once((game: Game) => new Rows(game));
+
+/** her body in the fight, and the pole: insulated, yellow at its end, as long as there is of it */
+class WuBody {
+  readonly body: FoeBody; readonly group: THREE.Object3D; readonly pole = new THREE.Group(); private readonly rod: THREE.Mesh; private readonly tip: THREE.Mesh; private long: number = WU.pole;
+  constructor(foe: Foe, private readonly fight: WuFight) {
+    this.body = new FoeBody(foe, 'npc', WU_ROLE); this.group = this.body.body.group; const { gripR } = this.body.body.sockets; for (const o of gripR.children) if ((o as THREE.Mesh).isMesh) o.visible = false;
+    this.rod = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.022, 1, 12).translate(0, 0.5, 0), new THREE.MeshStandardNodeMaterial({ color: 0xb5541c, roughness: 0.55 })); this.tip = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.3, 12), new THREE.MeshStandardNodeMaterial({ color: 0xd8b021, roughness: 0.5 }));
+    this.rod.castShadow = this.tip.castShadow = true; this.pole.add(this.rod, this.tip); gripR.add(this.pole);
+  }
+  /** (her hand is half a metre before her: the rest of the length is pole, and some of it sticks out behind) */
+  draw(dt: number, him: { x: number; y: number; z: number }): void { this.long += (this.fight.pole - this.long) * Math.min(1, dt * 9); this.rod.position.y = -0.6; this.rod.scale.y = this.long + 0.1; this.tip.position.y = this.long - 0.6; this.body.draw(dt, him, ''); }
+}
+/** the red rubber handle on its post: up while the row is live, down when he has turned it */
+class Handle {
+  readonly group = new THREE.Group(); private readonly arm = new THREE.Group(); private down = 0;
+  constructor(private readonly foe: Foe, private readonly fight: WuFight) {
+    const iron = new THREE.MeshStandardNodeMaterial({ color: 0x3c4146, roughness: 0.5, metalness: 0.5 }), red = new THREE.MeshStandardNodeMaterial({ color: 0xb3150d, roughness: 0.6, emissive: 0x5a0602, emissiveIntensity: 0.8 });
+    const post = new THREE.Mesh(new THREE.BoxGeometry(0.16, 1.15, 0.16), iron), grip = new THREE.Mesh(new THREE.CapsuleGeometry(0.045, 0.34, 4, 12), red), rod = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.4, 0.04), iron); post.position.y = 0.57; rod.position.y = 0.2; grip.position.y = 0.45; this.arm.position.set(0, 1.1, 0.1); this.arm.add(rod, grip); this.group.add(post, this.arm); for (const m of [post, grip, rod]) m.castShadow = true;
+  }
+  draw(dt: number): void { const { x, y, z } = this.foe.pos; this.group.position.set(x, y, z); this.down += ((this.fight.stage > 1 ? 1 : 0) - this.down) * Math.min(1, dt * 14); this.arm.rotation.z = -0.5 + 2.3 * this.down; }
+}
+const fights = new WeakMap<Game, WuFight>();
+
+export const wu: Beat = ({ game, fresh, tries }) => {
+  if (fresh) { game.put('row'); game.light.reset(); fights.get(game)?.stop(); }
+  const cast = Cast.in(game), stood = cast.has('wu'), from = !fresh && stood ? { ...stood.pos } : undefined; cast.away('wu'); cast.away('yun');
+  const fight = new WuFight(game.fight, { tries, level: game.fight.fighter.level, cue: (c) => game.cue(c), from }); fights.set(game, fight);
+  game.wears(fight.foe, new WuBody(fight.foe, fight)); game.wears(fight.handle, new Handle(fight.handle, fight)); rowsOf(game).wears(fight.hazards); let won = 0;
+  fight.on((e) => { if (e === 'handle') game.sound('lever', fight.handle.pos); if (e === 'inch') game.sound('hit_metal', fight.foe.pos); if (e === 'back') game.sound('enemy_swing', game.hero.pos); if (e === 'dark') { game.light.blackout(); game.sound('blackout_down'); } });
+  const playing: Playing = {
+    // (what to do, said once where he stands right for it)
+    get prompt() {
+      const far = game.hero.pos.z - fight.frontZ, still = fight.state === 'on' && !fight.moving && far > HALL.hz - 0.2 && far < WU.line - 0.5; if (fight.stage === 1) return still ? { press: 'attack' as const, text: 'Stand still, and strike' } : null;
+      return still && fight.taken < 2 && fight.open ? { press: 'attack' as const, text: 'Stand still, and strike' } : null;
+    },
+    get offer() { return fight.stage === 1 ? { press: 'attack' as const, text: 'Up to the yellow line. Stand still, and strike' } : null; },
+    tick(dt) { if (fight.state === 'on') fight.tick(); else { won += dt; fight.hazards.tick(dt, []); } return fight.state === 'lost' ? 'lost' : won > 0.45 ? 'done' : 'on'; },
+    // (she stays for what comes now)
+    stop() { fight.stop(fight.state === 'won'); },
+  };
+  return playing;
+};
+
+/** s: the pole is off down the hall, she is after it; the last row sings; and how long one may press */
+export const COLLAR = { steps: 0.7, sings: 0.9, latest: 2.5, holds: 1.9, /** where he takes hold of her: so far before the last row's middle (m) */ at: 1.15 } as const;
+/** She steps after her pole without thinking, straight at a row that is starting to sing. He reaches over and has her; if nobody presses, he does it by himself */
+export const collar: Beat = ({ game, fresh }) => {
+  if (fresh) { game.put('end'); game.light.reset(); }
+  const cast = Cast.in(game), old = fights.get(game); let row: Row; if (old && !fresh) row = old.last; else { const f = new WuFight(game.fight, {}); f.stop(); rowsOf(game).wears(f.hazards); row = f.last; fights.set(game, f); }
+  const now = fights.get(game)!, z0 = fresh ? HALL.rows[4] - 1.6 : now.foe.pos.z, x0 = fresh ? 0 : now.foe.pos.x; if (!now.foe.gone) game.fight.remove(now.foe);
+  const { hero } = game, stops = HALL.last + COLLAR.at, she = cast.put('wu', WU_ROLE, { x: x0, y: 0, z: z0, facing: 0 }); she.looks = null;
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.022, 2.2, 12), new THREE.MeshStandardNodeMaterial({ color: 0xb5541c, roughness: 0.55 })); pole.castShadow = true; game.scene.add(pole);
+  let t = 0, caught = -1, sang = false; const from = { x: hero.pos.x, z: hero.pos.z }, hands = { x: 0.1, z: stops + 0.92 };
+  const playing: Playing = {
+    hands: 'none', get asks() { return t > COLLAR.steps && caught < 0 ? { press: 'attack' as const, done: 0, lasts: Math.max(0, 1 - (t - COLLAR.steps) / (COLLAR.latest - COLLAR.steps)) } : null; },
+    tick(dt) {
+      t += dt; game.fight.shield = true; now.hazards.tick(dt, []); if (!sang && t > COLLAR.sings) { sang = true; row.wake(1.4); }
+      if (t > COLLAR.steps * 0.5 && !she.walking && she.pos.z > stops + 0.05 && caught < 0) she.goes(0.1, stops, PI, (she.pos.z - stops) / (COLLAR.latest - 0.1 - COLLAR.steps * 0.5));
+      if (caught < 0 && t > COLLAR.steps && (game.hand.consume('attack', 0.2) || t > COLLAR.latest)) { caught = 0; from.x = hero.pos.x; from.z = hero.pos.z; she.put(she.pos.x, she.pos.z, PI); hands.x = she.pos.x; hands.z = she.pos.z + 0.92; game.sound('dodge', hero.pos); }
+      if (caught >= 0) { caught += dt; const k = Math.min(1, caught / 0.22), e = k * k * (3 - 2 * k); hero.carry({ x: from.x + (hands.x - from.x) * e, y: hero.pos.y, z: from.z + (hands.z - from.z) * e }, 0); hero.facing = PI; if (k >= 1) she.pos.z = hands.z - 0.92 + 0.14 * Math.min(1, (caught - 0.22) / 0.25); }
+      return caught > COLLAR.holds ? 'done' : 'on';
+    },
+    draw() { const u = Math.min(1, t / 0.75), y = u < 1 ? 1.2 + 2.6 * u * (1 - u) * 2 - 1.17 * u : 0.03; pole.position.set(x0 + 0.5 * u, y, z0 - (z0 - HALL.last + 0.2) * u); pole.rotation.set(PI / 2 * (0.2 + 0.8 * u) + (u < 1 ? 7 * (1 - u) : 0), 0, 0.6 * u); },
+    // (from the side, so that the yellow line stands between them)
+    lens: () => (caught >= 0 ? shot({ x: 2.5, y: 1.35, z: hands.z - 0.35 }, { x: 0.1, y: 1.2, z: hands.z - 0.55 }, 38) : t < 0.45 ? shot({ x: hero.pos.x + 0.8, y: 1.75, z: hero.pos.z + 1.7 }, { x: x0, y: 1.2, z: z0 - 1 }, 48) : shot({ x: 1.7, y: 1.5, z: stops + 3.4 }, { x: 0, y: 0.9, z: HALL.last }, 44)),
+    body: () => (caught < 0 ? null : { pos: { x: hero.pos.x, y: hero.pos.y - M.bodySkin, z: hero.pos.z }, facing: PI, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: false, action: null, blow: null, clip: { name: 'inch', u: Math.min(1.45, caught / 0.22) } }),
+    stop() { game.scene.remove(pole); rowsOf(game).stop(); now.stop(); fights.delete(game); },
+  };
+  return playing;
+};
