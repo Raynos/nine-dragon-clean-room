@@ -743,7 +743,7 @@ every argument.
 | Row  | Work                              | Needs             | Look | State  |
 |------|-----------------------------------|-------------------|------|--------|
 | L1   | Cameras, scores, costs            | –                 | –    | Open   |
-| L2   | Scanned surfaces, 24 sets         | –                 | –    | Open   |
+| L2   | Scanned surfaces, 24 sets         | –                 | –    | Done   |
 | L3   | Dark grade                        | L1                | –    | Open   |
 | L4   | Picture 01, one 50 m stretch      | L2, L3, B7        | 7    | Waits  |
 | L5   | Two light grids, 128 real lights  | L1                | –    | Open   |
