@@ -4,10 +4,10 @@ import { fightOne } from '../../src/duel/beat';
 import { bucket, leaves } from '../../src/one/cabin';
 import { dark, fong, marketOf } from '../../src/one/fong';
 import { car } from './car';
-import { HERE, market, wreck } from './market';
+import { HERE, market, readies, wreck } from './market';
 import { M1, type M1Beat } from '../../src/one/m1';
 import { gap, hatch, over } from '../../src/move/m1';
-import { five, ho, ten, three } from '../../src/foes/m1';
+import * as roof from '../../src/foes/m1';
 import type { Hero } from '../../src/hero/hero';
 import type { Beat, Game, Mission, Playing } from './types';
 
@@ -20,6 +20,7 @@ const film = (id: 'c1' | 'c2' | 'c3', secs: number): Beat => async (c) => (await
 /** her body, one for the film before the duel, the duel and the film after it */
 const zhenOf = async (game: Game): Promise<void> => { const zhen = game.zhen ? null : (await (await films?.())?.people())?.get('zhen'); if (zhen) game.zhen ??= zhen.body; };
 const withHer = (beat: Beat): Beat => async (c) => { await zhenOf(c.game); return beat(c); };
+const { five, ho, ten, three } = roof;
 const BEATS: Record<M1Beat, Beat> = {
   c1: film('c1', 0.1), bucket, hatch: leaves(hatch), three, five, gap, over, ten, ho,
   c2: film('c2', 1), 'both-hands': withHer(talk('both-hands')), fight: withHer(fightOne), c3: film('c3', 2), wreck, dark, fong,
@@ -33,8 +34,8 @@ export const mission: Mission = {
   parts: { hatch: 'car', three: 'roof', five: 'plank', gap: 'gap', over: 'gap', wreck: 'wreck' },
   dusk: { c1: 0, bucket: 0, hatch: 0.03, three: 0.08, five: 0.22, gap: 0.34, over: 0.44, ten: 0.62, ho: 0.82, c2: 0.86, 'both-hands': 0.88, fight: 0.9, c3: 1 },
   async opened(game) {
-    // (the film's people take a second to make: that is done while the first talk is on, not before the first picture)
-    if (game.id === 'car') setTimeout(() => { void zhenOf(game); }, 5000); else { game.hat?.(false); if (HERE) await marketOf(game); }
+    // (bodies take their time to make, the guards' and the film's people's: that is done while the first talk is on, not before the first picture and not in a fight)
+    if (game.id === 'car') setTimeout(() => { void Promise.resolve((roof as { readies?(game: Game): Promise<void> }).readies?.(game)).catch(() => undefined).then(() => zhenOf(game)); }, 1500); else { game.hat?.(false); if (HERE) await Promise.all([marketOf(game), readies(game)]); }
   },
   before(beat, fresh, drift) {
     if (fresh) drift.to = drift.speed = ['gap', 'five'].includes(beat) ? drift.to : PACE;

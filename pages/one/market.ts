@@ -1,9 +1,9 @@
 // The second place: the night market he falls into (src/look/market), as this page asks for it, and the fight in its wreck (src/kit/one-wreck.ts).
 // Both are taken from where they lie. While the market is not there, the mission stops behind the black after the fall and says so: an empty
 // floor is never shown as the market.
-import type { Beat, BuildPlace, PlaceParts } from './types';
+import type { Beat, BuildPlace, Game, PlaceParts } from './types';
 
-const files = import.meta.glob(['../../src/look/market/place.ts', '../../src/kit/one-wreck.ts']), place = files['../../src/look/market/place.ts'], fight = files['../../src/kit/one-wreck.ts'];
+const files: Partial<Record<string, () => Promise<unknown>>> = import.meta.glob(['../../src/look/market/place.ts', '../../src/kit/one-wreck.ts']), place = files['../../src/look/market/place.ts'], fight = files['../../src/kit/one-wreck.ts'];
 export const HERE = !!place;
 /** what `nightMarket()` gives, as far as the page needs to know it */
 type NightMarket = Omit<PlaceParts, 'draw' | 'states'> & { draw(dt: number, light: { readonly lit?: number }): void; states: { show(name: string, how: string): void }; grille(down: boolean, atOnce?: boolean): void };
@@ -21,6 +21,8 @@ export const market: BuildPlace = async () => {
     states: { show(name, how) { if (name !== 'grille') { m.states.show(name, how); return true; } m.grille(how === 'down'); return true; } },
   };
 };
+/** the fight's bodies, made before anybody sees the place */
+export const readies = async (game: Game): Promise<void> => { if (place && fight) await ((await fight()) as { readies?(game: Game): Promise<unknown> }).readies?.(game); };
 export const wreck: Beat = async (c) => {
   if (!place) return { hands: 'none', black: 'One Hand goes on in the night market. That part is still being built.', tick: () => 'on', stop() {} };
   if (!fight) { c.game.put('pillar'); return { hands: 'none', tick: () => 'done', stop() {} }; }
