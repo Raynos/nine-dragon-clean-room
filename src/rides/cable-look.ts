@@ -1,0 +1,236 @@
+// The big cable car as one sees it: a wet steel roof with ribs, a red edge, cream walls with lit windows, a hanger over each end
+// that goes up to the rope, and the pylon the line runs under. Only the look: what is solid is move/cars.ts, and every size here is
+// from there. On the roof nothing stands higher than 3 cm, except on its very edge.
+//
+// The frame is the car's own: the middle of it, y = 0 on the cabin floor, z along it. All patterns hang on that frame and not on the
+// world, or the dirt would swim as the car goes.
+//
+// Cost: a car is three draws (steel, glass, passengers) and about 9,000 triangles; the pylon one, the ropes one. The steel reads its
+// noise picture five times and the lights of the city in the wet from a formula, so it needs no mirror and no second drawing.
+import * as THREE from 'three/webgpu';
+import {
+  Fn, abs, attribute, cameraPosition, clamp, dot, exp, float, floor, fract, hash, max, min, mix, normalize,
+  positionWorld, pow, smoothstep, step, texture, transformNormalToView, uniform, vec2, vec3,
+} from '../look/tsl';
+import { faceDirection, normalLocal, normalWorld, positionLocal } from 'three/tsl';
+import { bakeNoise } from '../look/noise';
+import { wallWith, type Hole } from '../look/parts/parts';
+import { Shape, type Paint, type V3 } from '../look/parts/shape';
+import { BRAKE, HATCH as LIDDED, brakeFoot, brakeLever, cabin, hatchFrame, hatchLid } from '../look/kit/car';
+import { CABLE_CAR, HATCH, PLATFORM } from '../move/cars';
+import { LAMPS } from '../move/gap';
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+type N = any;
+const { hx, hz, roof } = CABLE_CAR;
+/** the rope over the roof, and the hanger's feet to either side of the middle (m) */
+export const LINE_UP = 3.7, HANG = { x: 1.75, z: hz + 0.2 } as const;
+const BACK = { from: PLATFORM.z0, to: PLATFORM.z1, half: PLATFORM.hx }, LID = HATCH;
+
+export const plain = (r: number, g: number, b: number, o: Partial<Paint> = {}): Paint => ({ scan: 'plain', tint: [r, g, b], wet: 1, grime: 0.5, metal: 0, ...o });
+export const PAINTS = {
+  deck: plain(0.105, 0.098, 0.09, { metal: 0.55, grime: 0.55 }), rib: plain(0.13, 0.12, 0.11, { metal: 0.7, grime: 0.4 }), red: plain(0.36, 0.035, 0.028, { grime: 0.75 }),
+  cream: plain(0.52, 0.45, 0.33, { grime: 0.7, wet: 0.7 }), iron: plain(0.085, 0.08, 0.075, { metal: 0.6, grime: 0.7 }), dark: plain(0.03, 0.03, 0.032, { metal: 0.3 }), rubber: plain(0.015, 0.015, 0.016, { grime: 0.2 }),
+  bright: plain(0.4, 0.39, 0.37, { metal: 0.95, grime: 0.15 }), inside: plain(0.42, 0.38, 0.29, { wet: 0, grime: 0.35 }), floor: plain(0.1, 0.085, 0.07, { wet: 0.25, grime: 0.6 }), lamp: plain(1, 0.62, 0.3, { glow: 0.16, wet: 0, grime: 0 }), stone: plain(0.17, 0.17, 0.175, { grime: 0.8 }),
+} as const;
+
+/** What the hour and the weather do to it. The page that owns the light sets these; the first values are 07-cable-car-fight-approved. */
+export const cableAir = () => ({
+  /** 0 dry, 1 after rain */ wet: uniform(1), /** the city's signs in the wet, and the light in the cabin */ power: uniform(1), cabin: uniform(1),
+  /** the sky that lies in the wet: over his head, low down, and the last of the sun */ high: uniform(new THREE.Color(0x26365c)), low: uniform(new THREE.Color(0x5a6184)), glow: uniform(new THREE.Color(0xb0502a)),
+  /** which way the sun went down */ way: uniform(new THREE.Vector3(-0.75, 0, -0.66)), bright: uniform(1),
+  /** how far the car has gone (m), where the page lets the car stand still and moves the city past it: the signs in the wet go by with it */ gone: uniform(0),
+});
+export type CableAir = ReturnType<typeof cableAir>;
+
+/** The city as it lies in something wet: signs and windows on both walls of the gorge and at its end, by where a ray would meet them.
+ *  They go by as the car goes. */
+const shine = (air: CableAir): ((from: N, way: N, rough: N) => N) => Fn(([from, way, rough]: N[]) => {
+  const side: N = mix(float(-1), float(1), step(0, way.x)), end: N = mix(float(-1), float(1), step(0, way.z));
+  const tx: N = float(62).div(max(abs(way.x), 0.02)), tz: N = float(120).div(max(abs(way.z), 0.02)), wall: N = step(tx, tz), t: N = min(tx, tz);
+  // (along the wall it meets, and how far over the car)
+  const u: N = mix(from.x.add(way.x.mul(t)), from.z.add(air.gone).add(way.z.mul(t)), wall).add(mix(end.mul(311), side.mul(137), wall)), h: N = way.y.mul(t);
+  const row = (every: number, wide: number, tall: number, high: number, seed: number, some: number): N => {
+    const q: N = u.div(every), id: N = floor(q), f: N = fract(q).sub(0.5).mul(every), a: N = hash(id.add(seed)), b: N = hash(id.mul(3.7).add(seed * 2 + 5)), c: N = hash(id.mul(7.3).add(seed * 3 + 11));
+    const w: N = float(wide).mul(rough.mul(3).add(0.6)), e: N = f.div(w), d: N = h.sub(c.mul(high)).div(float(tall).mul(rough.mul(2).add(1)));
+    const hue: N = mix(mix(vec3(1, 0.1, 0.36), vec3(1, 0.5, 0.2), step(0.34, b)), mix(vec3(0.3, 0.62, 1), vec3(0.62, 0.2, 1), step(0.86, b)), step(0.68, b));
+    return hue.mul(exp(e.mul(e).negate())).mul(exp(d.mul(d).negate())).mul(step(float(1).sub(some), a)).mul(a.mul(0.6).add(0.6));
+  };
+  const signs: N = row(17, 1.5, 15, 46, 3, 0.62).mul(6).add(row(7.3, 0.55, 7, 62, 41, 0.6).mul(3)), windows: N = vec3(1, 0.58, 0.28).mul(exp(h.sub(16).div(26).pow(2).negate())).mul(0.16);
+  const up: N = clamp(way.y, 0, 1), toSun: N = max(dot(normalize(way), normalize(air.way)), 0), sky: N = mix(air.high, air.low, exp(up.mul(-3.4))).add(air.glow.mul(pow(toSun, 9)).mul(exp(up.mul(-5))));
+  return sky.mul(air.bright).add(signs.add(windows).mul(air.power).mul(exp(t.div(-260))));
+}) as unknown as (from: N, way: N, rough: N) => N;
+
+/** Wet steel and old paint, for anything drawn into a Shape in 'plain' colours. */
+export function cableSteel(air: CableAir, noise: THREE.Texture): THREE.MeshStandardNodeMaterial {
+  const m = new THREE.MeshStandardNodeMaterial(), hue: N = attribute('aTint', 'vec4'), surf: N = attribute('aSurf', 'vec4'), run: N = attribute('aRun', 'vec2'), P: N = positionLocal, n: N = normalLocal, light = shine(air);
+  const level: N = smoothstep(0.55, 0.9, n.y), across: N = step(abs(n.z), abs(n.x)), q: N = mix(mix(P.xy, P.zy, across), P.xz, smoothstep(0.5, 0.6, abs(n.y)));
+  const read = (k: number, x = 0, y = 0): N => texture(noise, q.mul(k).add(vec2(x, y)));
+  const wide: N = read(0.047), mid: N = read(0.19, 0.31, 0.17), fine: N = read(1.1), drops: N = read(2.7, 0.2, 0.6), runs: N = texture(noise, vec2(q.x.mul(0.42), q.y.mul(0.06)));
+  const wet: N = air.wet.mul(hue.a), dirt: N = surf.y, metal: N = surf.w;
+  // rust: in torn patches, more of it at the foot of a wall and where the water runs off its top edge
+  const falls: N = float(1).sub(level).mul(runs.b).mul(exp(run.x.mul(-1.1)).add(exp(run.y.mul(-2.4)))), old: N = wide.g.mul(0.62).add(mid.r.mul(0.5)).add(falls.mul(0.36)).add(dirt.mul(0.3)), rust: N = smoothstep(0.78, 0.98, old.add(fine.a.sub(0.5).mul(0.16))).mul(dirt).mul(1.2).saturate();
+  const grime: N = float(1).sub(falls.mul(0.75).add(smoothstep(0.35, 0.75, mid.r).mul(0.34)).mul(dirt)), base: N = hue.rgb.mul(mix(float(0.42), float(2), step(0.999, surf.x))).mul(mid.r.mul(0.42).add(0.76)).mul(fine.r.mul(0.5).add(0.72)).mul(drops.a.mul(0.3).add(0.82)).mul(grime);
+  const paint: N = mix(base, mix(vec3(0.1, 0.038, 0.016), vec3(0.2, 0.085, 0.032), fine.r), rust);
+  // water: a film on all of it, and standing in the low places of what is level
+  const pool: N = level.mul(smoothstep(0.5, 0.58, mid.g.mul(0.62).add(wide.r.mul(0.32)).add(fine.r.sub(0.5).mul(0.16)))).mul(wet);
+  const dull: N = mix(mix(float(0.72), float(0.42), metal), float(0.92), rust), rough: N = mix(mix(dull, float(0.27).add(fine.r.mul(0.16)), wet.mul(0.85)), float(0.075), pool).toVar();
+  // (the film is not flat: small slopes, less in a pool)
+  const slope: N = vec3(drops.r.sub(0.5), 0, fine.g.sub(0.5)).mul(mix(float(0.16), float(0.03), pool)).add(vec3(drops.a.sub(0.5).mul(0.07), 0, drops.g.sub(0.5).mul(0.07))).mul(wet).mul(level.mul(0.8).add(0.2)), face: N = normalize((normalWorld as N).add(slope)).toVar();
+  const eye: N = normalize(cameraPosition.sub(positionWorld)), way: N = eye.negate().sub(face.mul(dot(eye.negate(), face).mul(2))).toVar(), slant: N = pow(float(1).sub(clamp(dot(face, eye), 0, 1)), 5);
+  const own_: N = mix(float(0.55), float(1.5), level), mirror: N = mix(vec3(0.04), paint.mul(1.6).add(0.05), metal), F: N = mirror.add(vec3(1).sub(mirror).mul(slant).mul(float(1).sub(rough).pow(1.5)));
+  // (under an edge or against a wall less of the sky gets there)
+  const open: N = smoothstep(-0.7, 0.5, n.y);
+  m.colorNode = paint.mul(mix(float(1), float(0.62), wet)); m.roughnessNode = rough; m.metalnessNode = metal.mul(float(1).sub(rust)).mul(0.85); m.normalNode = transformNormalToView(face);
+  m.emissiveNode = light(positionWorld, normalize(vec3(way.x, abs(way.y).add(0.015), way.z)), rough).mul(F).mul(own_).mul(mix(float(0.25), float(1), wet)).mul(open).add(hue.rgb.mul(2).mul(surf.z).mul(22).mul(air.cabin));
+  return m;
+}
+/** Old window glass with rain on it: warm from outside, and from inside one looks through it. */
+function cableGlass(air: CableAir, noise: THREE.Texture): THREE.MeshStandardNodeMaterial {
+  const m = new THREE.MeshStandardNodeMaterial({ transparent: true, side: THREE.DoubleSide, depthWrite: false, roughness: 0.12 }), P: N = positionLocal, light = shine(air), q: N = vec2(P.x.add(P.z), P.y), spots: N = texture(noise, q.mul(1.4)), runs: N = texture(noise, vec2(q.x.mul(1.1), q.y.mul(0.16)));
+  const out: N = smoothstep(-0.5, 0.5, faceDirection as N), eye: N = normalize(cameraPosition.sub(positionWorld)), n: N = normalize((normalWorld as N).add(vec3(spots.r.sub(0.5), spots.a.sub(0.5), spots.g.sub(0.5)).mul(0.1))), way: N = eye.negate().sub(n.mul(dot(eye.negate(), n).mul(2))), slant: N = pow(float(1).sub(clamp(abs(dot(n, eye)), 0, 1)), 4).mul(0.75).add(0.05);
+  const room: N = mix(vec3(1, 0.5, 0.2), vec3(1, 0.68, 0.38), smoothstep(1, 2.2, P.y)).mul(smoothstep(0.7, 2.3, P.y).mul(0.75).add(0.3)).mul(runs.b.mul(0.4).add(0.75));
+  m.colorNode = vec3(0.02); m.metalnessNode = float(0); m.emissiveNode = room.mul(air.cabin).mul(mix(float(0.03), float(0.62), out)).add(light(positionWorld, normalize(way), float(0.12)).mul(slant).mul(mix(float(0.3), float(1), out)));
+  m.opacityNode = mix(float(0.1).add(runs.b.mul(0.1)), float(0.5).add(slant.mul(0.4)), out);
+  return m;
+}
+
+/** a rectangle with round corners, seen from above, the way round that has its outside on the right */
+const round = (x: number, z: number, r: number, y: number, n = 6): V3[] => {
+  const out: V3[] = [];
+  for (const [cx, cz, a0] of [[-x + r, z - r, Math.PI], [x - r, z - r, Math.PI / 2], [x - r, -z + r, 0], [-x + r, -z + r, -Math.PI / 2]] as const) for (let i = 0; i <= n; i++) { const a = a0 - (i / n) * (Math.PI / 2); out.push([cx + Math.cos(a) * r, y, cz + Math.sin(a) * r]); }
+  return out;
+};
+/** the same upright, before a wall that looks to +z */
+const hoop = (x0: number, y0: number, x1: number, y1: number, r: number, z: number): V3[] => round((x1 - x0) / 2, (y1 - y0) / 2, r, 0, 4).map(([x, , y]) => [x + (x0 + x1) / 2, y + (y0 + y1) / 2, z]);
+
+interface Glass { shape: Shape }
+/** A length of wall that looks to +z, from x0 to x1, with its windows: red below, cream above, a rubber seal round each pane. */
+function side(s: Shape, g: Glass, x0: number, x1: number, windows: readonly Hole[], high = roof - 0.3): void {
+  const t = 0.2;
+  s.box([x0, -0.02, -t], [x1, 0.72, 0], PAINTS.red, { bevel: 0.015 }); s.box([x0, 0.72, -0.02], [x1, 0.775, 0.025], PAINTS.bright, { bevel: 0.012 });
+  wallWith(s, [x0, 0.775, x1, high], windows, PAINTS.cream, t, PAINTS.inside);
+  s.quad([x1, 0, -t - 0.004], [x0, 0, -t - 0.004], [x0, 0.95, -t - 0.004], [x1, 0.95, -t - 0.004], PAINTS.inside);
+  for (const [a, b, c, d] of windows) {
+    const line = hoop(a + 0.015, b + 0.015, c - 0.015, d - 0.015, 0.13, 0.005); s.tube([...line, line[0], line[1]], 0.032, PAINTS.rubber, 6);
+    // (the corners of the hole are square, those of the seal are not)
+    for (const [x, y, p, q] of [[a, b, 1, 1], [c, b, -1, 1], [c, d, -1, -1], [a, d, 1, -1]] as const) { const o: V3 = [x, y, -0.01], u: V3 = [x + p * 0.1, y, -0.01], v: V3 = [x, y + q * 0.1, -0.01]; if (p * q > 0) s.quad(o, u, [x + p * 0.045, y + q * 0.045, -0.01], v, PAINTS.cream); else s.quad(o, v, [x + p * 0.045, y + q * 0.045, -0.01], u, PAINTS.cream); }
+    s.box([a, (b + d) / 2 + 0.28, -0.03], [c, (b + d) / 2 + 0.31, 0.012], PAINTS.rubber); g.shape.quad([a, b, -0.02], [c, b, -0.02], [c, d, -0.02], [a, d, -0.02], PAINTS.lamp);
+  }
+  // rivets in two rows
+  for (let x = x0 + 0.1; x < x1; x += 0.34) for (const y of [0.66, high - 0.07]) s.box([x - 0.014, y - 0.014, -0.002], [x + 0.014, y + 0.014, 0.012], PAINTS.bright, { skip: 'z' });
+}
+const row = (from: number, n: number, wide: number, gap: number, y0 = 0.98, y1 = 2.24): Hole[] => Array.from({ length: n }, (_, i) => [from + i * (wide + gap), y0, from + i * (wide + gap) + wide, y1] as const);
+
+/** The hanger over one end: two legs, two cross pieces, plates with bolts, and four wheels on the rope. It looks to +z. */
+function hanger(s: Shape): void {
+  const top = roof + LINE_UP, { iron, bright, dark } = PAINTS, z = 0.18, leg: [number, number][] = [[-0.17, -0.13], [0.17, -0.13], [0.17, 0.13], [-0.17, 0.13]];
+  const x = (y: number): number => HANG.x - (HANG.x - 0.42) * Math.max(0, (y - roof + 0.35) / (top - 0.55 - roof + 0.35)) ** 0.82;
+  for (const e of [-1, 1]) {
+    const line: V3[] = Array.from({ length: 7 }, (_, i) => { const y = roof - 0.35 + (top - 0.55 - roof + 0.35) * (i / 6); return [e * x(y), y, z]; }); s.sweep(leg, line, iron, { ends: true, carry: true });
+    for (const o of [-0.17, 0.17]) s.sweep([[-0.035, -0.19], [0.035, -0.19], [0.035, 0.19], [-0.035, 0.19]], line.map(([a, b, c]) => [a + o, b, c]), iron, { ends: true, carry: true });
+    // its foot: a plate on the end wall, with bolts as thick as a wrist
+    s.box([e * HANG.x - 0.42, roof - 0.62, -0.22], [e * HANG.x + 0.42, roof - 0.12, 0.42], iron, { bevel: 0.03 }); for (const a of [-0.3, 0.3]) for (const b of [-0.12, 0.3]) s.tube([[e * HANG.x + a, roof - 0.13, b], [e * HANG.x + a, roof - 0.03, b]], 0.055, bright, 6, true);
+  }
+  for (const [y, h] of [[roof + 0.75, 0.17], [roof + 2.05, 0.14]] as const) { const w = x(y); s.box([-w, y - h, z - 0.12], [w, y + h, z + 0.12], iron, { bevel: 0.02 }); for (const u of [-h, h]) s.box([-w, y + u - 0.02, z - 0.2], [w, y + u + 0.02, z + 0.2], iron); }
+  for (const e of [-1, 1]) s.tube([[e * x(roof + 0.92) * 0.92, roof + 0.92, z], [0, roof + 1.94, z]], 0.05, iron, 6);
+  // the lamp under the cross piece: it is what lights the roof at night
+  s.box([-0.2, roof + 0.46, z - 0.31], [0.2, roof + 0.58, z - 0.1], dark, { bevel: 0.02 }); s.box([-0.17, roof + 0.44, z - 0.29], [0.17, roof + 0.462, z - 0.12], { ...PAINTS.lamp, glow: 0.5 });
+  // head, cheeks and wheels
+  s.box([-0.56, top - 0.72, z - 0.3], [0.56, top - 0.42, z + 0.3], iron, { bevel: 0.04 });
+  for (const e of [-1, 1]) for (const d of [0.14, 0.42]) s.box([e * d - 0.02, top - 0.5, z - 0.72], [e * d + 0.02, top + 0.62, z + 0.72], iron, { bevel: 0.015 });
+  const wheel = (cx: number, cz: number): void => {
+    const r = 0.4, y = top + r + 0.02, ring = (k: number, at: number): V3[] => Array.from({ length: 21 }, (_, i) => [at, y + Math.cos(i / 20 * Math.PI * 2) * k, cz + Math.sin(i / 20 * Math.PI * 2) * k]);
+    for (const at of [cx - 0.055, cx + 0.055]) s.tube(ring(r + 0.03, at), 0.035, iron, 6); s.tube(ring(r - 0.03, cx), 0.05, bright, 6);
+    for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; s.tube([[cx, y, cz], [cx, y + Math.cos(a) * (r - 0.03), cz + Math.sin(a) * (r - 0.03)]], 0.03, iron, 5); }
+    s.tube([[cx - 0.2, y, cz], [cx + 0.2, y, cz]], 0.075, bright, 8, true);
+  };
+  for (const cx of [-0.28, 0.28]) for (const cz of [z - 0.45, z + 0.45]) wheel(cx, cz);
+}
+
+export type CableCarView = THREE.Group & { lid: THREE.Object3D | null; lever: THREE.Object3D | null; lights: THREE.Group };
+export interface CableAsk { /** benches, poles and notice */ inside?: boolean; /** 3 or 5: its number plates */ number?: 3 | 5; /** the lamp posts at the edge that the hook bites on (move/gap.ts) */ bracket?: 'own' | 'far'; /** the red handle, and which way it looks (rad) */ brake?: { at: V3; turn: number }; /** the side doors stand open, as the grey car has them; shut: as it goes over the gorge */ doors?: 'open' | 'shut'; /** the hole in the roof, with its frame and its lid */ hatch?: boolean; /** the platform behind it */ platform?: boolean; seed?: number }
+/** the whole car but its glass, in its own frame */
+export function carShape(o: CableAsk = {}): { steel: Shape; glass: Shape } {
+  const s = new Shape(), glass = new Shape(), g: Glass = { shape: glass }, { deck, rib, red, iron, dark, inside, floor, bright } = PAINTS, y = roof, L = LID, holes = o.hatch ? L : null;
+  // the roof: sheets as long as a man, a rib on every joint along it, a flat strip with a bar in the middle for the lines to clip on to
+  const sheet = (x0: number, x1: number, z0: number, z1: number): void => { if (x1 - x0 > 0.01 && z1 - z0 > 0.01) s.quad([x0, y, z1], [x1, y, z1], [x1, y, z0], [x0, y, z0], deck, { u0: x0, v0: -z1 }); };
+  if (holes) { sheet(-2.5, 2.5, -7.4, L.z - L.half); sheet(-2.5, 2.5, L.z + L.half, 7.4); sheet(-2.5, L.x - L.half, L.z - L.half, L.z + L.half); sheet(L.x + L.half, 2.5, L.z - L.half, L.z + L.half); } else sheet(-2.5, 2.5, -7.4, 7.4);
+  const along = (x: number, half: number, h: number, paint: Paint): void => { const spans = holes && Math.abs(x - L.x) < L.half + 0.05 ? [[-7.36, L.z - L.half - 0.06], [L.z + L.half + 0.06, 7.36]] : [[-7.36, 7.36]]; for (const [a, b] of spans) s.box([x - half, y - 0.01, a], [x + half, y + h, b], paint, { bevel: Math.min(half, h) * 0.6, skip: 'y' }); };
+  for (let i = -5; i <= 5; i++) if (i) along(i * 0.44, 0.02, 0.026, rib);
+  along(0, 0.075, 0.007, iron); along(0, 0.013, 0.029, bright);
+  for (let z = -7.36 + 1.84; z < 7.3; z += 1.84) if (!holes || Math.abs(z - L.z) > L.half + 0.08) { s.box([-2.46, y - 0.01, z - 0.045], [2.46, y + 0.005, z + 0.045], rib, { skip: 'y' }); for (let x = -2.31; x < 2.4; x += 0.22) for (const e of [-0.025, 0.025]) s.box([x - 0.009, y, z + e - 0.009], [x + 0.009, y + 0.011, z + e + 0.009], bright, { skip: 'y' }); }
+  // its edge: red, thick and round, a little higher than the sheets, with a gutter behind it
+  s.sweep([[-0.06, -0.345], [0.06, -0.33], [0.12, -0.24], [0.12, -0.05], [0.07, 0.035], [-0.02, 0.06], [-0.1, 0.035], [-0.16, -0.03]], round(hx - 0.02, hz - 0.02, 0.42, y), red, { soft: true, loop: true, closed: false });
+  s.sweep([[-0.15, 0.004], [-0.24, 0.004]], round(hx - 0.02, hz - 0.02, 0.42, y), dark, { loop: true, closed: false });
+  // walls: two lengths and a door on each side, the ends, and round corners between them
+  for (const turn of [90, -90]) s.at([turn > 0 ? hx : -hx, 0, 0], turn, () => glass.at([turn > 0 ? hx : -hx, 0, 0], turn, () => {
+    side(s, g, 1.3, 7.1, row(1.52, 4, 1.18, 0.2)); side(s, g, -7.1, -1.3, row(-7.0 + 0.1, 4, 1.18, 0.2)); s.box([-1.3, roof - 0.42, -0.2], [1.3, roof - 0.3, 0], PAINTS.cream);
+    for (const e of [-1, 1]) s.box([e * 1.3 - 0.05, 0, -0.21], [e * 1.3 + 0.05, roof - 0.3, 0.03], bright, { bevel: 0.015 });
+    if (o.doors !== 'open') for (const e of [-1, 1]) s.at([0, 0, -0.09], 0, () => glass.at([0, 0, -0.09], 0, () => { const a = e < 0 ? -1.25 : 0.012, b = e < 0 ? -0.012 : 1.25; side(s, g, a, b, [[a + 0.2, 0.98, b - 0.2, 2.24]], roof - 0.42); s.box([e * 0.13 - 0.02, 0.9, 0.01], [e * 0.13 + 0.02, 1.3, 0.07], bright, { bevel: 0.01 }); }));
+    s.box([-1.3, -0.1, -0.1], [1.3, -0.02, 0.16], iron, { bevel: 0.02 });
+  }));
+  for (const turn of [0, 180]) s.at([0, 0, turn ? -hz : hz], turn, () => glass.at([0, 0, turn ? -hz : hz], turn, () => side(s, g, -2.2, 2.2, row(-2.06, 3, 1.26, 0.17).filter((_, i) => !turn || i !== 1))));
+  for (const ex of [-1, 1]) for (const ez of [-1, 1]) for (const [y0, y1, paint] of [[-0.02, 0.72, red], [0.72, roof - 0.28, PAINTS.cream]] as const) s.tube([[ex * (hx - 0.41), y0, ez * (hz - 0.41)], [ex * (hx - 0.41), y1, ez * (hz - 0.41)]], 0.41, paint, 20);
+  // under it and inside it
+  s.box([-hx + 0.06, -0.5, -hz + 0.06], [hx - 0.06, -0.04, hz - 0.06], iron, { bevel: 0.14 }); for (let z = -6; z <= 6; z += 2) s.box([-hx + 0.3, -0.68, z - 0.08], [hx - 0.3, -0.48, z + 0.08], dark);
+  s.quad([-2.4, 0.004, 7.3], [2.4, 0.004, 7.3], [2.4, 0.004, -7.3], [-2.4, 0.004, -7.3], floor);
+  const under = (x0: number, x1: number, z0: number, z1: number): void => s.quad([x0, roof - 0.302, z0], [x1, roof - 0.302, z0], [x1, roof - 0.302, z1], [x0, roof - 0.302, z1], inside);
+  if (holes) { under(-2.4, 2.4, -7.3, L.z - L.half); under(-2.4, 2.4, L.z + L.half, 7.3); under(-2.4, L.x - L.half, L.z - L.half, L.z + L.half); under(L.x + L.half, 2.4, L.z - L.half, L.z + L.half); } else under(-2.4, 2.4, -7.3, 7.3);
+  for (const x of [-1.5, 1.5]) for (const z of [-6, -2, 2, 6]) s.box([x - 0.07, roof - 0.34, z - 0.55], [x + 0.07, roof - 0.3, z + 0.55], { ...PAINTS.lamp, glow: 0.12 });
+  if (o.platform !== false) {
+    const { from, to } = BACK; const w = BACK.half; s.box([-w, -0.09, to], [w, 0, from], iron, { bevel: 0.02 }); for (let x = -w + 0.05; x <= w - 0.04; x += 0.1) s.box([x - 0.012, 0, to + 0.05], [x + 0.012, 0.008, from - 0.02], bright, { skip: 'y' });
+    for (const h of [0.55, 1.05]) s.tube([[-w + 0.04, h, from - 0.02], [-w + 0.04, h, to + 0.12], [-w + 0.14, h, to + 0.04], [w - 0.14, h, to + 0.04], [w - 0.04, h, to + 0.12], [w - 0.04, h, from - 0.02]], 0.028, red, 8); for (const x of [-w + 0.04, -w / 3, w / 3, w - 0.04]) s.tube([[x, 0, to + 0.05], [x, 1.05, to + 0.05]], 0.024, red, 6);
+  }
+  // the posts his hook bites on: a bent steel arm out over the edge, a lamp under it, and a thick bright ring
+  for (const z of o.bracket ? LAMPS[o.bracket] : []) {
+    const { x, up } = LAMPS; s.box([x - 0.09, y - 0.01, z - 0.12], [x + 0.13, y + 0.03, z + 0.12], iron, { bevel: 0.01 }); s.tube([[x + 0.06, y, z], [x + 0.06, up - 0.12, z], [x + 0.03, up + 0.12, z], [x - 0.04, up + 0.2, z], [x - 0.16, up + 0.2, z]], 0.032, red, 8, true);
+    s.tube(Array.from({ length: 13 }, (_, i): V3 => { const a = i / 12 * Math.PI * 2; return [x + Math.sin(a) * 0.1, up + Math.cos(a) * 0.1, z]; }), 0.018, bright, 6); s.box([x - 0.32, up + 0.11, z - 0.1], [x - 0.1, up + 0.2, z + 0.1], dark, { bevel: 0.02 }); s.box([x - 0.3, up + 0.095, z - 0.08], [x - 0.12, up + 0.112, z + 0.08], { ...PAINTS.lamp, glow: 0.7 });
+  }
+  for (const turn of [0, 180]) s.at([0, 0, turn ? -hz - 0.02 : hz + 0.02], turn, () => hanger(s));
+  return { steel: s, glass };
+}
+
+/** Two track ropes and the one that hauls, from one z to another, beside x = 0. In the world, not in the car: they stand still. */
+export function ropeShape(from: number, to: number, y: number): Shape {
+  const s = new Shape(), n = Math.max(2, Math.ceil((to - from) / 20)); for (const [x, up, r] of [[-0.28, 0, 0.045], [0.28, 0, 0.045], [0, -0.16, 0.028]] as const) s.tube(Array.from({ length: n + 1 }, (_, i) => [x, y + up, from + (to - from) * i / n] as V3), r, plain(0.05, 0.05, 0.054, { metal: 0.7, grime: 0.3 }), 6);
+  return s;
+}
+/** The pylon both lines run under, about the middle of the first car's way: y = 0 is that car's floor. `other` is where the second line is, `down` how deep its legs go. */
+export function pylonShape(other = 17.2, down = 90): Shape {
+  const s = new Shape(), { iron, stone, bright, lamp, dark } = PAINTS, beam = roof + LINE_UP + 1.25, lo = Math.min(0, other) - 6.2, hi = Math.max(0, other) + 6.2, mid = (lo + hi) / 2;
+  // two shafts of old concrete, steel over them, and the beam the ten stand on
+  for (const x of [lo, hi]) { s.box([x - 1.1, -down, -1.5], [x + 1.1, beam - 2.4, 1.5], stone, { bevel: 0.12 }); s.box([x - 1.35, beam - 2.4, -1.75], [x + 1.35, beam - 1.9, 1.75], stone, { bevel: 0.08 }); for (const z of [-1.1, 1.1]) for (const e of [-0.8, 0.8]) s.box([x + e - 0.14, beam - 1.9, z - 0.14], [x + e + 0.14, beam, z + 0.14], iron); for (let y = -down + 6; y < beam - 4; y += 6) s.box([x - 1.16, y, -1.56], [x + 1.16, y + 0.12, 1.56], dark); }
+  for (const z of [-1.15, 1.15]) {
+    s.box([lo - 1.3, beam, z - 0.14], [hi + 1.3, beam + 0.16, z + 0.14], iron); s.box([lo - 1.3, beam + 1.5, z - 0.14], [hi + 1.3, beam + 1.66, z + 0.14], iron); const n = Math.round((hi - lo) / 1.7), w = (hi - lo) / n;
+    for (let i = 0; i < n; i++) { const a = lo + i * w; s.box([a - 0.06, beam + 0.16, z - 0.07], [a + 0.06, beam + 1.5, z + 0.07], iron); s.tube([[a, beam + (i % 2 ? 1.5 : 0.16), z], [a + w, beam + (i % 2 ? 0.16 : 1.5), z]], 0.05, iron, 6); }
+    s.tube([[lo - 1.2, beam + 2.7, z], [hi + 1.2, beam + 2.7, z]], 0.03, PAINTS.red, 6);
+  }
+  s.box([lo - 1.3, beam + 1.66, -1.25], [hi + 1.3, beam + 1.72, 1.25], iron);
+  // a saddle and rollers over each line, and a lamp beside it
+  for (const x of [0, other]) { s.box([x - 0.5, beam - 0.12, -1.3], [x + 0.5, beam, 1.3], iron, { bevel: 0.03 }); for (const e of [-0.28, 0.28]) { s.box([x + e - 0.05, roof + LINE_UP + 0.9, -0.2], [x + e + 0.05, beam, 0.2], iron); } for (const e of [-1, 1]) { s.box([x + e * 2.3 - 0.16, beam - 0.3, -0.16], [x + e * 2.3 + 0.16, beam - 0.02, 0.16], dark, { bevel: 0.03 }); s.box([x + e * 2.3 - 0.13, beam - 0.33, -0.13], [x + e * 2.3 + 0.13, beam - 0.29, 0.13], { ...lamp, glow: 0.8 }); } }
+  for (const x of [lo, hi]) for (const z of [-1.75, 1.75]) s.box([x - 0.12, beam + 2.75, z - 0.12], [x + 0.12, beam + 3, z + 0.12], { ...lamp, tint: [1, 0.05, 0.03], glow: 0.9 }); void bright; void mid;
+  return s;
+}
+
+/** All of it that a page needs: one material for the steel, one for the glass, and the cars, ropes and pylon made of them. */
+export class CableLook {
+  readonly air = cableAir(); readonly noise: THREE.Texture; readonly steel: THREE.MeshStandardNodeMaterial; readonly glass: THREE.MeshStandardNodeMaterial;
+  constructor(noise?: THREE.Texture) { this.noise = noise ?? bakeNoise(); this.steel = cableSteel(this.air, this.noise); this.glass = cableGlass(this.air, this.noise); }
+  /** any Shape in plain colours, in this steel */
+  mesh(s: Shape, shadows = true): THREE.Mesh { const m = new THREE.Mesh(s.build(), this.steel); m.castShadow = m.receiveShadow = shadows; return m; }
+  /** One car. `lid` turns on its hinge, `lever` on its pivot (both about x), and `lights` are the lamps in the cabin: on only while somebody is in it. */
+  car(o: CableAsk = {}): CableCarView { const g = new THREE.Group(), { steel, glass } = carShape(o), pane = new THREE.Mesh(glass.build(), this.glass); pane.renderOrder = 2; g.add(this.mesh(steel), pane); g.name = 'cable car';
+    const own = (at: V3, draw: (s: Shape) => void, shadows = true): THREE.Mesh => { const s = new Shape(); draw(s); const m = this.mesh(s, shadows); m.position.set(...at); g.add(m); return m; };
+    const lights = new THREE.Group(); for (const z of [-4.8, 0, 4.8]) { const l = new THREE.PointLight(0xffb878, 9, 7, 1.7); l.position.set(0, 2.25, z); lights.add(l); } lights.visible = false; g.add(lights);
+    let lid: THREE.Object3D | null = null, lever: THREE.Object3D | null = null;
+    if (o.inside !== false) own([0, 0, 0], (s) => cabin(s, { seed: o.seed ?? 1 }), false);
+    if (o.hatch) { own([HATCH.x, roof, HATCH.z], hatchFrame); lid = own([HATCH.x + LIDDED.hinge[0], roof + LIDDED.hinge[1], HATCH.z + LIDDED.hinge[2]], hatchLid); }
+    if (o.brake) { const { at, turn } = o.brake, foot = own(at, brakeFoot); foot.rotation.y = turn; const s = new Shape(); brakeLever(s); lever = this.mesh(s); lever.position.set(...BRAKE.pivot); lever.rotation.x = BRAKE.off * Math.PI / 180; foot.add(lever); }
+    return Object.assign(g, { lid, lever, lights });
+  }
+  /** Two warm lamps under the cross pieces, for the page that has none of its own there: put them into the car's group. No shadow. */
+  lamps(k = 1): THREE.PointLight[] { return [-1, 1].map((e) => { const l = new THREE.PointLight(0xffb070, 11 * k, 12, 1.7); l.position.set(0, roof + 1.35, e * (hz - 0.35)); return l; }); }
+  ropes(from: number, to: number, y: number): THREE.Mesh { return this.mesh(ropeShape(from, to, y), false); }
+  pylon(other?: number, down?: number): THREE.Mesh { return this.mesh(pylonShape(other, down)); }
+}
