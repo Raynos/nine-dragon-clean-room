@@ -1,11 +1,12 @@
 // What is seen where a blow lands, for any fight and any page: sparks where metal meets metal, blood where an edge meets a man,
-// dust where a man meets the floor, and a light that is there for three pictures. One place for it, as combat/feel.ts is for the
+// dust where a man meets the floor, what is shot or thrown, and a light that is there for three pictures. One place for it, as combat/feel.ts is for the
 // camera. Add `group` to the scene and call `update` once a picture.
 import * as THREE from 'three/webgpu';
 import type { Vec } from '../core/hook';
 import type { Fight } from '../combat/fight';
 import { cuts } from '../combat/hurt';
 import { Bits } from './effects';
+import { Flying } from './flying';
 
 /** the light of steel on steel: so many pictures long, falling off by `FAR` metres (candela at its first picture) */
 const PICTURES = 3, FAR = 4.5, BRIGHT = 3;
@@ -14,10 +15,10 @@ export class Contact {
   readonly group = new THREE.Group();
   readonly bits = new Bits();
   private readonly light = new THREE.PointLight(0xffd9a0, 0, FAR, 2);
-  private pictures = 0;
+  private pictures = 0; private readonly flying: Flying;
   constructor(fight: Fight) {
     // (always in the scene and dark: a light that comes and goes would have every material made anew)
-    this.group.add(this.bits.mesh, this.light);
+    this.flying = new Flying(fight, (at, k) => { this.flash(at, k); }); this.group.add(this.bits.mesh, this.light, this.flying.group);
     const { bits } = this, hero = fight.hero;
     fight.on((e) => {
       const me = hero.pos;
@@ -55,6 +56,6 @@ export class Contact {
   /** `dt` seconds of the game: the air is not held when the two of them are */
   update(dt: number): void {
     if (this.pictures > 0) { if (this.pictures < PICTURES) this.light.intensity *= 0.55; this.pictures--; } else this.light.intensity = 0;
-    this.bits.update(dt);
+    this.bits.update(dt); this.flying.update(dt);
   }
 }
