@@ -1516,9 +1516,15 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | | city's storm cuts coarser than 3 m and they | |
 | | fall, that is a fall until a finer run of | |
 | | the same storm shows otherwise | |
-| railway, span 1 | 96% on its shoe line.shoeW2.1.1 | bridges, 77b3cb67 |
-| railway, span 8 | 88% on its shoe line.shoeE2.8.1; 98% | bridges, 77b3cb67 |
-| | when its half is tested alone | |
+| the railway | 82%, hinged posts under its spans, tested | bridges, 3dd0dba1: |
+| | with the main tower | 0 of 5,740 |
+| the great | with the anchors the rock must hold | bridges, 3dd0dba1, |
+| arch's east | together at 0.29 MPa (0.46 without; limit | a hand sum |
+| foot, at the | 0.5). If a crack already runs right | |
+| cliff's edge | through, friction and anchors reach only | |
+| | about 0.7 of what's needed. Full cover | |
+| | would be some 200 anchors of 2 MN, or a | |
+| | foot further back. Not decided | |
 | railway, three | feet by a sheer drop, the rock has to | bridges, 77b3cb67 |
 | feet | hold together at 0.41 to 0.78 MPa, no bolts | |
 | the Gauge with | gauge.12.1.tie 99%; inside walls of | skeleton, 36bdca09 |
