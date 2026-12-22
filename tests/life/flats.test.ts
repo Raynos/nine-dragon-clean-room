@@ -62,6 +62,15 @@ describe('a flat', () => {
     expect(home.put(IDS[7], SMALL.id, 'back-1'), 'not found yet').toBe(false);
     expect(home.put(IDS[0], MIDDLE.id, 'low-1'), 'not his').toBe(false);
   });
+  it('takes a thing from one flat to another, and never two on to one place', () => {
+    const { v, home } = open(shelf());
+    v.earner.person.coins = 30000; home.buy(SMALL.id, v.earner); v.won.finds.push(...IDS.slice(0, 4)); home.enter(SMALL.id); home.buy(MIDDLE.id, v.earner); home.enter(MIDDLE.id);
+    expect(home.in(MIDDLE.id), 'what stands somewhere stays there').toEqual([]); expect(home.elsewhere(MIDDLE.id).map((x) => [x.id, x.at?.id])).toEqual(IDS.slice(0, 4).map((id) => [id, SMALL.id]));
+    expect(home.bring(IDS[1], BIG.id), 'not his').toBe(false); expect(home.bring(IDS[7], MIDDLE.id), 'not found yet').toBe(false);
+    for (const id of IDS.slice(0, 4)) expect(home.bring(id, MIDDLE.id)).toBe(true);
+    expect(home.in(SMALL.id)).toEqual([]); expect(new Set(home.in(MIDDLE.id).map((x) => x.place.id)).size).toBe(4); expect(home.elsewhere(MIDDLE.id)).toEqual([]);
+    home.away(IDS[0]); expect(home.elsewhere(MIDDLE.id)).toMatchObject([{ id: IDS[0], at: null }]); expect(home.bring(IDS[0], MIDDLE.id)).toBe(true);
+  });
   it('that is built differently later loses nothing', () => {
     const s = shelf(), a = open(s);
     a.v.earner.person.coins = 2000; a.home.buy(SMALL.id, a.v.earner); a.v.won.finds.push(IDS[0], IDS[1]); a.home.enter(SMALL.id); a.v.keep();

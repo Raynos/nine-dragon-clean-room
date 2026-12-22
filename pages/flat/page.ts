@@ -28,7 +28,7 @@ function shape(f: Find): THREE.BufferGeometry {
 function boards(places: readonly Place[]): void {
   for (const p of places) if (p.on === 'shelf') { put(new THREE.BoxGeometry(p.room[0] + 0.22, 0.04, p.room[2]), WOOD, p.at[0], p.at[1] - 0.02, p.at[2], p.turn); if (Math.abs(p.turn) !== 90 ) put(new THREE.BoxGeometry(0.06, p.at[1], 0.06), WOOD, p.at[0], p.at[1] / 2, p.at[2]); }
 }
-let now: Flat = FLATS.find((f) => home.owns(f.id)) ?? FLATS[0];
+let full = '', now: Flat = FLATS.find((f) => home.owns(f.id)) ?? FLATS[0];
 function build(): void {
   room.clear();
   const [w, d, h] = now.size;
@@ -43,9 +43,10 @@ function build(): void {
   camera.position.set(w * 0.08, h * 0.95 + back * 0.22, d / 2 + back * 0.75); camera.lookAt(0, h * 0.36, -d * 0.12); stage.shine({ x: 0, y: 0, z: 0 }); stage.sun.position.set(-3, 14, 12);
   const has = home.in(now.id).map((x) => x.find.name), left = Object.keys(TEST_FINDS).filter((id) => !visit.won.finds.includes(id));
   $('says').textContent = `${now.name}. ${home.owns(now.id) ? (has.length ? `Here: ${has.join(', ')}.` : 'It is empty.') : `${now.says}. ${now.price} coins.`}`;
-  $('more').textContent = `${him.coins} coins. ${visit.won.finds.length} things found, ${home.chest.length} in the chest.`;
+  $('more').textContent = `${him.coins} coins. ${visit.won.finds.length} things found, ${home.chest.length} in the chest. ${full}`; full = '';
   const act = (text: string, f: () => void, off = false): HTMLButtonElement => { const b = document.createElement('button'); b.textContent = text; b.disabled = off; b.onclick = () => { f(); home.enter(now.id); keeper.now(); build(); }; return b; };
-  $('acts').replaceChildren(...FLATS.filter((f) => f !== now).map((f) => act(`Go to: ${f.name}`, () => { now = f; })), ...(home.owns(now.id) ? [act('Find something', () => { visit.won.finds.push(left[0]); }, !left.length)] : [act(`Buy it for ${now.price}`, () => { home.buy(now.id, visit.earner); }, him.coins < now.price)]), act('Win 20000 coins', () => { him.coins += 20000; }));
+  $('acts').replaceChildren(...FLATS.filter((f) => f !== now).map((f) => act(`Go to: ${f.name}`, () => { now = f; })), ...(home.owns(now.id) ? [act('Find something', () => { visit.won.finds.push(left[0]); }, !left.length)] : [act(`Buy it for ${now.price}`, () => { home.buy(now.id, visit.earner); }, him.coins < now.price)]), act('Win 20000 coins', () => { him.coins += 20000; }),
+    ...(home.owns(now.id) ? home.elsewhere(now.id).map((x) => act(`Bring here: ${x.find.name}, from ${x.at ? x.at.name.toLowerCase() : 'the chest'}`, () => { full = home.bring(x.id, now.id) ? '' : `There is no place left here for ${x.find.name.toLowerCase()}.`; })) : []));
 }
 home.enter(now.id); build();
 void stage.run(() => {});

@@ -45,13 +45,18 @@ export class Home {
   enter(flat: string): void {
     const f = this.owns(flat) ? this.all.find((x) => x.id === flat) : undefined;
     if (!f) return;
-    const taken = new Set(this.in(flat).map((x) => x.place.id));
-    for (const id of this.things) {
-      if (this.place(id)) continue;
-      // (the smallest place that will do, so that the big ones are there for big things)
-      const free = f.places.filter((p) => !taken.has(p.id) && fits(this.looks[id], p)).sort((a, b) => a.room[0] * a.room[1] - b.room[0] * b.room[1])[0];
-      if (free) { taken.add(free.id); this.homes.put[id] = [flat, free.id]; }
-    }
+    for (const id of this.things) if (!this.place(id)) this.bring(id, flat);
+  }
+  /** Takes it there, out of another flat or the chest, on to the smallest free place that will do: the big ones are for big things. False: there is none */
+  bring(id: string, flat: string): boolean {
+    const f = this.owns(flat) ? this.all.find((x) => x.id === flat) : undefined, look = this.things.includes(id) ? this.looks[id] : undefined, taken = new Set(this.in(flat).map((x) => x.place.id));
+    const free = f && look && f.places.filter((p) => !taken.has(p.id) && fits(look, p)).sort((a, b) => a.room[0] * a.room[1] - b.room[0] * b.room[1])[0];
+    if (free) this.homes.put[id] = [flat, free.id];
+    return !!free;
+  }
+  /** what he has that does not stand in this flat: in another one, or in the chest (null) */
+  elsewhere(flat: string): { id: string; find: Find; at: Flat | null }[] {
+    return this.things.flatMap((id) => { const p = this.place(id), at = p && p !== CHEST ? this.homes.put[id][0] : null; return at === flat ? [] : [{ id, find: this.looks[id], at: this.all.find((x) => x.id === at) ?? null }]; });
   }
   /** what stands in that flat, and where */
   in(flat: string): { id: string; find: Find; place: Place }[] {
