@@ -15,10 +15,6 @@ export interface Part<T> {
 // (a part of any shape)
 export type AnyPart = Part<any>;
 
-const files = import.meta.glob<AnyPart>('./parts/*.ts', { eager: true, import: 'default' });
-/** every part there is, found by folder */
-export const PARTS: readonly AnyPart[] = Object.values(files);
-
 /** where saves lie: the browser's own store now, a server for the city one day */
 export interface Shelf { getItem(key: string): string | null; setItem(key: string, value: string): void; removeItem(key: string): void }
 export const browser = (): Shelf | null => { try { return globalThis.localStorage ?? null; } catch { return null; } };
@@ -89,7 +85,7 @@ export class HeroFile {
   /** a later build wrote it: it is played on from nothing and never written over */
   readonly shut: boolean;
   private turn: number;
-  constructor(private readonly shelf: Shelf | null, readonly slot: string, parts: readonly AnyPart[] = PARTS) {
+  constructor(private readonly shelf: Shelf | null, readonly slot: string, parts: readonly AnyPart[]) {
     const read = (w: 'hero' | 'mine') => ['', '.was'].map((end) => { try { return parse(shelf?.getItem(this.key(w) + end) ?? null); } catch { return null; } });
     const heroes = read('hero'), mines = read('mine');
     this.shut = [...heroes, ...mines].includes('newer');
@@ -126,7 +122,7 @@ export class CityFile {
   readonly city: Held;
   readonly shut: boolean;
   readonly key: string;
-  constructor(private readonly shelf: Shelf | null, readonly id: string, parts: readonly AnyPart[] = PARTS) {
+  constructor(private readonly shelf: Shelf | null, readonly id: string, parts: readonly AnyPart[]) {
     this.key = `${ROOT}.city.${id}`;
     const file = this.there();
     this.shut = file === 'newer';

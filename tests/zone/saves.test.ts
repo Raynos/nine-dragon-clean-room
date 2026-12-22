@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { PARTS } from '../../src/zone/all-parts';
 import { Book } from '../../src/zone/book';
 import { Clock, DAWN_OF_IT, DAY, whereabouts, type Round } from '../../src/zone/clock';
-import { bag, CityFile, HeroFile, PARTS, type Part, type Shelf } from '../../src/zone/saves';
+import { bag, CityFile, HeroFile, type Part, type Shelf } from '../../src/zone/saves';
 import { CAMP_BACK, City, Visit } from '../../src/zone/visit';
 import { readStory, newStory } from '../../src/zone/quests';
 import { SHUTTER } from './shutter';

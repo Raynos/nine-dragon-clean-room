@@ -7,7 +7,8 @@ import type { Facts } from '../../src/zone/goals';
 import { Keeper } from '../../src/zone/keeper';
 import type { Quest } from '../../src/zone/quest';
 import { newStory, readStory } from '../../src/zone/quests';
-import { PARTS, type AnyPart, type Shelf } from '../../src/zone/saves';
+import { PARTS } from '../../src/zone/all-parts';
+import type { AnyPart, Shelf } from '../../src/zone/saves';
 import { City, Visit } from '../../src/zone/visit';
 
 export const PLACES: Readonly<Record<string, Vec>> = {

@@ -36,9 +36,11 @@ export class Earner {
     };
     return this.take({ xp: of('xp'), coins: of('coins') });
   }
+  /** something as long as a side story, a job or an event, that is no quest */
+  errand(kind: 'side' | 'job' | 'event'): Earned { return this.take(errand(kind, this.person.level)); }
   /** the end of a quest. For a main mission, with whatever its foes still had */
   over(q: Quest): Earned {
-    if (q.kind !== 'main') return this.take(errand(q.kind, this.person.level));
+    if (q.kind !== 'main') return this.errand(q.kind);
     const { end, purse } = mission(q.level), had = this.person.purse;
     const p = { xp: end.xp + purse.xp - (had.xp[q.id] ?? 0), coins: end.coins + purse.coins - (had.coins[q.id] ?? 0) };
     delete had.xp[q.id]; delete had.coins[q.id];

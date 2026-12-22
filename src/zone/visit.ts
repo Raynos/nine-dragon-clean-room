@@ -1,5 +1,6 @@
 // A city, and the heroes in it. The city holds what everybody shares; a visit holds one hero, his own version of the
 // streets, and his story. Nothing here is kept outside those objects, so there can be more than one hero.
+import { PARTS } from './all-parts';
 import { story, type Book } from './book';
 import { Clock, whereabouts, type Round } from './clock';
 import { Earner } from './earn';
@@ -15,7 +16,7 @@ import wonPart, { type Won } from './parts/won';
 import type { Vec } from '../core/hook';
 import type { Gear } from '../game/items';
 import { Quests } from './quests';
-import { CityFile, HeroFile, PARTS, type AnyPart, type Kept, type Shelf } from './saves';
+import { CityFile, HeroFile, type AnyPart, type Kept, type Shelf } from './saves';
 import { Streets } from './street';
 
 /** a camp fills again after this long, unless its own data says (s) */
