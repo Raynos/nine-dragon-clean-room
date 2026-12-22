@@ -1,9 +1,9 @@
 import { readdirSync, readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { firstHints } from '../../src/play/first-hints';
 import { FIND, Hints, toldOn, type Hint } from '../../src/play/hints';
 import type { LinesData, Scene } from '../../src/talk/lines';
-import { aloud, facesOf, GAP, retryOf, Street } from '../../src/talk/mission';
+import { aloud, facesOf, GAP, retryOf, Street, Words } from '../../src/talk/mission';
 import { Moving } from '../../src/talk/moving';
 import type { TalkData } from '../../src/talk/data';
 import { NOTHING, Talk } from '../../src/talk/talk';
@@ -97,7 +97,7 @@ it('a button is shown after six seconds, not before, and never twice', () => {
 });
 it('the handle has its button until he pulls it, and it goes with the pull; who walks away from it has not pulled it', () => {
   const at = { part: 'gap' as const, handle: true }, hero = { pos: { x: 0, y: 0, z: 0 }, vel: { x: 0, y: 0, z: 0 }, hook: null, grounded: true, st: 'run' };
-  const all = () => firstHints({ hero, fighter: { alive: true, act: null, parrying: 0 }, foes: [] } as never, { part: () => at.part, handle: () => at.handle });
+  const all = () => firstHints({ hero, fighter: { alive: true, act: null, parrying: 0 }, foes: [], on() {} } as never, { part: () => at.part, handle: () => at.handle });
   const stays = (hints: Hint[]): number => { at.handle = true; const h = new Hints(hints, toldOn(null)); for (let t = 0; t < FIND + 1; t += DT) h.tick(DT); expect(h.now?.id).toBe('handle'); at.handle = false; for (let t = 0; t < 5; t += DT) { h.tick(DT); if (!h.now) return t; } return 5; };
   expect(stays(all())).toBeLessThan(0.05);
   // (the broken one: nobody noticed the pull)
@@ -115,4 +115,41 @@ it('where no screen stands, what a screen says is a caption, in its place, and t
   // (the broken one: nobody says them)
   const none = hear(new Moving('m2', station, NOTHING), 40, false); for (const t of says) expect(none).not.toContain(t);
   const all = hear(new Moving('m2', aloud(station), NOTHING), 40, false); expect(all.slice(1)).toEqual(says); expect(all[0]).toMatch(/dead twenty years/);
+});
+describe('the words on a page', () => {
+  /** as much of a page as captions need */
+  const page = (quest: string, secs = 0) => {
+    const el = (): unknown => { const on = new Set<string>(); return { classList: { add: (c: string) => on.add(c), remove: (c: string) => on.delete(c), toggle: (c: string, y: boolean) => (y ? on.add(c) : on.delete(c)), contains: (c: string) => on.has(c) }, setAttribute() {}, append() {}, remove() {}, replaceChildren() {}, textContent: '' }; };
+    vi.stubGlobal('document', { createElement: el, body: el() }); vi.stubGlobal('Image', class { decode() { return Promise.resolve(); } });
+    const spoken: string[] = [], voices = { say: (id: string) => { spoken.push(id); return Promise.resolve(secs); }, stop() {}, warm() {} }, log = { lines: [] as unknown[], add(l: unknown) { this.lines.push(l); }, keep() {} };
+    const words = new Words(quest, { log, voices } as never);
+    /** until `f`, or so many seconds; the voices' lengths arrive in between, as on the page */
+    const until = async (f: () => boolean, cap: number, busy = false): Promise<number> => { let t = 0; for (; t < cap && !f(); t += DT) { words.tick(DT, { fight: false, busy }); await Promise.resolve(); await Promise.resolve(); } return t; };
+    return { words, spoken, until };
+  };
+  it('one line by itself is heard and written while a film has the screen, for as long as the voice takes', async () => {
+    const { words, spoken, until } = page('m6', 4);
+    // (the broken one: entered as a scene, it is not said at all)
+    words.enter('kang'); expect(await until(() => words.saying !== null, 3, true)).toBeGreaterThan(2.9); expect(spoken).toEqual([]);
+    words.say('m6/kang.late'); await until(() => words.saying !== null, 1, true); expect(words.saying).toBe('m6/kang.late'); expect(spoken).toEqual(['m6/kang.late']); expect(words.said('kang', 'late')).toBe(false);
+    expect(await until(() => words.saying === null, 9, true)).toBeGreaterThan(3.9); expect(words.said('kang', 'late')).toBe(true);
+    const ends = words.say('m6/kang.late'); await until(() => false, 0.5, true); expect(words.saying).toBe('m6/kang.late'); ends(); expect(words.saying).toBeNull(); ends();
+    expect(() => words.say('m6/kang.nobody')).toThrow(/no line/); expect(() => words.say('m2/wall.legs')).toThrow(/no line/);
+  });
+  it('a scene is over when nothing of it is left to say, however long the voices take', async () => {
+    const took: number[] = [];
+    for (const secs of [0, 6]) {
+      const { words, spoken, until } = page('m2', secs); expect(words.said('wall')).toBe(false);
+      words.enter('wall'); expect(words.said('wall')).toBe(false); took.push(await until(() => words.said('wall'), 90)); expect(spoken.length).toBe(6);
+      // (and it stays so in the next scene)
+      words.enter('station'); expect(words.said('wall')).toBe(true); expect(words.said('station')).toBe(false);
+      await until(() => words.said('station'), 90); expect(words.said('station', 'soup')).toBe(true); expect(words.said('station', 'said')).toBe(false);
+      words.cue('soup'); expect(words.said('station')).toBe(false); await until(() => words.said('station'), 20); expect(words.said('station', 'said')).toBe(true);
+    }
+    // (the broken one: seventeen seconds, whatever the voices do)
+    expect(took[0]).toBeGreaterThan(17); expect(took[1]).toBeGreaterThan(36);
+  });
+  it('a scene that was left half way is not over', async () => {
+    const { words, until } = page('m2'); words.enter('wall'); await until(() => words.said('wall', 'legs'), 20); words.enter('station'); expect(words.said('wall')).toBe(false);
+  });
 });

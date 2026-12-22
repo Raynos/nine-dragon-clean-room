@@ -7,6 +7,8 @@
 //   words.enter('roof'); words.cue('first-on-his-line');
 //   words.street('street-before')        people say these as he passes, one by one, each once; street(null): nobody
 //   words.again('again')                what the boss says at every new try, heard before or not
+//   words.say('m6/kang.late')          this one line now, over a film too: voice and caption. Gives back what ends it early
+//   words.said('wall')                 nothing of that scene is left to say; said('station', 'soup'): that line is over
 //   words.told(text)                   it has stood on black already: it is not said again
 //   words.close()                       the part he is in is broken off: nothing stays on the screen
 //   words.tick(dt, { fight, busy, far, passer })        once a frame
@@ -16,7 +18,7 @@ import { Captions } from './caption';
 import type { TalkData } from './data';
 import type { Log } from './log';
 import { isSaid, type Outside, type Scene } from './lines';
-import { CALM, readFor, type Around } from './moving';
+import { CALM, Moving, readFor, type Around } from './moving';
 import { NOTHING } from './talk';
 import type { Known } from '../zone/when';
 import type { Voices } from './voice';
@@ -58,6 +60,9 @@ export class Street {
 /** A scene's words for a new try, to be said at once over everything, each time anew. What else is in the scene is left out */
 export const retryOf = (s: Scene): Scene => ({ ...s, lines: s.lines.filter(isSaid).filter((l) => l.how === 'retry').map(({ cue: _, ...l }) => ({ ...l, how: 'shout' as const })) });
 
+/** One line of a scene by itself, to be said at once, whatever it hangs on in the scene */
+export const lineOf = (s: Scene, line: string): Scene => ({ ...s, lines: s.lines.filter(isSaid).filter((l) => l.id === line).map(({ cue: _, if: __, ...l }) => ({ ...l, how: 'shout' as const })) });
+
 /** the portraits of everybody who speaks in a talk of this mission */
 export function facesOf(quest: string): string[] {
   const all = new Set<string>(), walk = (steps: TalkData['steps']): void => { for (const s of steps) { if ('who' in s) all.add(portrait(s.who, s.face) ?? ''); else if ('choice' in s) for (const r of s.replies) walk(r.then ?? []); } };
@@ -85,6 +90,8 @@ export class Words {
   private on: { id: string; captions: Captions } | null = null;
   private box: TalkBox | null = null;
   private anew: Captions | null = null;
+  /** a line said by itself. It is up over a film too: there its beat asks for it */
+  private one: { scene: string; captions: Captions } | null = null;
   private readonly early = new Map<string, number>();
   private people: { id: string; street: Street } | null = null;
   /** their faces, here before their first word, and kept: the browser lets go of a picture that nobody holds */
@@ -103,7 +110,7 @@ export class Words {
   /** the line of the open talk that is on the screen, by its id, and null in a silence between two: things in the place may hang on it. A talk that is skipped goes past them all, so `over` has to put everything right as well */
   get line(): string | null { const talk = this.box?.talk; return talk && !talk.silent ? talk.line?.id ?? null : null; }
   /** the caption that is up, by the name of its voice: 'm2/station.forty'. A screen shows the picture that goes with it */
-  get saying(): string | null { return (this.anew?.talk.caption ?? this.on?.captions.talk.caption)?.said.voice ?? null; }
+  get saying(): string | null { return (this.one?.captions.talk.caption ?? this.anew?.talk.caption ?? this.on?.captions.talk.caption)?.said.voice ?? null; }
   /** what he has heard, by scene, for the save */
   get heard(): Record<string, string[]> { this.keep(); return Object.fromEntries([...this.had].map(([id, s]) => [id, [...s]])); }
 
@@ -129,8 +136,20 @@ export class Words {
     const { log, voices, known, home } = this.o;
     this.anew?.remove(); this.anew = new Captions(this.quest, scene, { log, voices, known, home });
   }
-  /** has he heard this line to its end? */
-  said(scene: string, line: string): boolean { this.keep(); return !!this.had.get(scene)?.has(line); }
+  /** One line by itself, at once, with its voice, also while a film or a lens of a beat's own has the screen: 'm6/kang.late'. It stays as long as the voice takes. What it gives back ends it early: for the beat's `stop` */
+  say(id: string): () => void {
+    const [, quest, scene, line] = /^([^/]+)\/([^.]+)\.(.+)$/.exec(id) ?? [], alone = quest === this.quest ? lineOf(this.scene(scene), line) : null;
+    if (!alone?.lines.length) throw new Error(`no line ${id} in ${this.quest}`);
+    const { log, voices, known, home } = this.o, captions = new Captions(this.quest, alone, { log, voices, known, home });
+    this.one?.captions.remove(); this.one = { scene, captions };
+    return () => { if (this.one?.captions === captions) { captions.remove(); this.one = null; } };
+  }
+  /** Has he heard this line to its end? Without a line: is nothing of the scene left to say? What waits for a cue that has not come does not count. False before the scene has begun */
+  said(scene: string, line?: string): boolean {
+    this.keep(); if (line !== undefined) return !!this.had.get(scene)?.has(line);
+    if (this.on?.id === scene) return this.on.captions.talk.quiet;
+    const had = this.had.get(scene); return !!had && new Moving(this.quest, this.o.screens ? this.scene(scene) : aloud(this.scene(scene)), this.o.known, {}, had).quiet;
+  }
   /** This line has stood on the screen by other means, on black or in a film: no scene says it again. By its text, since that is all the page knows of it */
   told(text: string): void { for (const [id, s] of this.scenes) for (const l of s.lines) if (isSaid(l) && l.text === text) this.mark(id, l.id); }
   /** Something has happened. Said a moment before its scene is entered, it waits for it */
@@ -144,10 +163,11 @@ export class Words {
   tick(dt: number, now: Now): void {
     for (const [name, left] of this.early) if (left <= dt) this.early.delete(name); else this.early.set(name, left - dt);
     const busy = !!now.busy || this.talking;
-    this.anew?.tick(dt, { ...now, busy });
+    if (this.one) { const { scene, captions } = this.one; captions.tick(dt, { ...now, busy: this.talking }); if (captions.talk.quiet) { for (const l of captions.talk.said) this.mark(scene, l); captions.remove(); this.one = null; } }
+    this.anew?.tick(dt, { ...now, busy: busy || !!this.one });
     if (this.anew?.talk.quiet) { this.anew.remove(); this.anew = null; }
-    this.on?.captions.tick(dt, { ...now, busy: busy || !!this.anew });
-    const still = !busy && !this.anew && !this.on?.captions.talk.caption;
+    this.on?.captions.tick(dt, { ...now, busy: busy || !!this.anew || !!this.one });
+    const still = !busy && !this.anew && !this.one && !this.on?.captions.talk.caption;
     this.people?.street.tick(dt, now.passer ?? null, still, now.fight);
     const line = this.people?.street.now ?? null;
     if (line === this.shown) return;
@@ -163,7 +183,7 @@ export class Words {
   }
   /** Broken off, by a new try or by going to another part: every word and voice is gone at once, and `over` is not told. What he had not heard to its end is said again when its scene is entered anew */
   close(): void {
-    this.box?.remove(); this.box = null; this.anew?.remove(); this.anew = null; this.early.clear();
+    this.box?.remove(); this.box = null; this.one?.captions.remove(); this.one = null; this.anew?.remove(); this.anew = null; this.early.clear();
     if (this.shown) { if (this.people) this.had.get(this.people.id)?.delete(this.shown.id); this.o.voices?.stop(); this.shown = null; this.passer.classList.remove('on'); }
     this.enter(null); this.people = null;
   }
