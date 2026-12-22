@@ -5,9 +5,9 @@ import { CARD, type Known, type Share } from '../../src/zone/share';
 import foes from '../../story/foes.json';
 import camps from '../../story/camp-kinds.json';
 
-const job = (id: string, fights: boolean): Quest => ({ id, kind: 'job', name: id, level: 2, place: 'yard', steps: [{ id: 'one', text: 'Do it', goal: fights ? { do: 'beat', foes: id } : { do: 'go', at: 'yard' } }] });
-export const known: Known = { quests: [SHUTTER, job('test-carry', false), job('test-chase', true)], foes: foes as unknown as Known['foes'], camps };
 const names = (what: string, n: number): string[] => Array.from({ length: n }, (_, i) => `${what}-${i + 1}`);
+const job = (id: string, fights: boolean): Quest => ({ id, kind: 'job', name: id, level: 2, place: 'yard', steps: [{ id: 'one', text: 'Do it', goal: fights ? { do: 'beat', foes: id } : { do: 'go', at: 'yard' } }] });
+export const known: Known = { quests: [SHUTTER, job('test-carry', false), job('test-chase', true)], foes: foes as unknown as Known['foes'], camps, rooms: names('yard-room', 40) };
 
 export const WHOLE: Share = {
   id: 'test-yard', name: 'The Yard', levels: [1, 3], done: ['a', 'b', 'c', 'd', 'e', 'f', 'g'],

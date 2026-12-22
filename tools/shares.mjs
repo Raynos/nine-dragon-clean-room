@@ -14,15 +14,23 @@ const HOME = join(import.meta.dirname, '..');
 const json = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const files = (folder, end) => (existsSync(folder) ? readdirSync(folder).filter((name) => name.endsWith(end)).sort().map((name) => join(folder, name)) : []);
 
-/** the shares and quests of a folder, and what is wrong with them. The rules are always this checkout's */
+/** The rooms somebody drew, whose sheets pass. Until src/plan/rooms says which those are, no room counts: a name alone is no room.
+ *  (that part of the game is written for Vite, so Vite reads it) */
+async function drawn() {
+  const file = join(HOME, 'src/plan/rooms/all.ts');
+  if (!existsSync(file)) return [];
+  const { runnerImport } = await import('vite');
+  return (await runnerImport(file, { configFile: false, root: HOME, logLevel: 'error' })).module.passing();
+}
+/** the shares and quests of a folder, and what is wrong with them. The rules are always this checkout's. */
 export async function look(folder = HOME) {
   const districts = join(folder, 'districts'), own = (name) => (existsSync(join(folder, 'story', name)) ? join(folder, 'story', name) : join(HOME, 'story', name));
   const goals = new Map();
   for (const file of files(join(HOME, 'src/zone/goals'), '.ts')) { const { default: kind } = await import(file); goals.set(kind.do, kind); }
   const quests = files(join(folder, 'story/quests'), '.json').map(json), soon = Object.keys(json(own('planned.json')));
   const book = { quests, soon, goals, get: (id) => quests.find((q) => q.id === id) };
-  const known = { quests, foes: json(own('foes.json')), camps: json(own('camp-kinds.json')) };
   const shares = existsSync(districts) ? readdirSync(districts).sort().map((name) => join(districts, name, 'share.json')).filter(existsSync).map(json) : [];
+  const known = { quests, foes: json(own('foes.json')), camps: json(own('camp-kinds.json')), rooms: shares.some((s) => s.rooms?.length) ? await drawn() : [] };
   return { shares, known, wrong: [...faults(book), ...shares.flatMap((s) => refused(s, known)), ...clashes(shares)] };
 }
 

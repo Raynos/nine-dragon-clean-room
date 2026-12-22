@@ -81,8 +81,15 @@ describe('the tool', () => {
     writeFileSync(join(work, 'districts/test-yard/share.json'), JSON.stringify(share));
     return spawnSync(process.execPath, [join(root, 'tools/shares.mjs'), '--in', work], { encoding: 'utf8' });
   };
-  it('lets a whole one through and ends badly on a half one', () => {
-    const good = run(WHOLE);
+  it('forty rooms that nobody drew are no rooms', () => {
+    const { status, stderr } = run(WHOLE), why = stderr.trim().split('\n').slice(1);
+    expect(status).toBe(1); expect(why.length).toBe(40);
+    expect(why.every((w) => /step e is not done\. room "yard-room-\d+" has no sheet that passes/.test(w))).toBe(true);
+    // (one is missing out of forty)
+    expect(refused(WHOLE, { ...known, rooms: known.rooms.slice(1) })).toEqual(['test-yard: step e is not done. room "yard-room-1" has no sheet that passes']);
+  });
+  it('lets one through that claims the rest, and ends badly on a half one', () => {
+    const good = run(s({ done: ['a', 'b', 'c', 'd', 'f', 'g'] }));
     expect(good.stderr).toBe(''); expect(good.status).toBe(0);
     const bad = run(s({ rooms: [] }));
     expect(bad.status).toBe(1); expect(bad.stderr).toMatch(/finished rooms: 0, and it needs 40/);

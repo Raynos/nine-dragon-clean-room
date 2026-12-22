@@ -40,7 +40,7 @@ export interface Share {
   /** walked streets that are dressed, of those there are */
   dressed?: { streets: readonly string[]; of: readonly string[] };
 }
-export interface Known { quests: readonly Quest[]; foes: Record<string, { family: string; levels: readonly (readonly [number, number])[] }>; camps: Record<string, { who: readonly string[] }>; /** room sheets that pass their own check. Left out: not looked at */ rooms?: readonly string[] }
+export interface Known { quests: readonly Quest[]; foes: Record<string, { family: string; levels: readonly (readonly [number, number])[] }>; camps: Record<string, { who: readonly string[] }>; /** the room sheets that pass their own check (src/plan/rooms). None: no named room counts */ rooms: readonly string[] }
 
 /** the furthest a slip on a marked or hidden climb may take him: over 25 kills */
 export const SLIP = 24;
@@ -102,7 +102,7 @@ export function missing(s: Share, k: Known): Record<StepId, string[]> {
   if (told.length && quiet < least) out.d.push(`stories and jobs with no fighting: ${quiet}, and one in four needs ${least}`);
 
   count('e', 'finished rooms', s.rooms, ROOMS);
-  if (k.rooms) for (const r of s.rooms ?? []) if (!k.rooms.includes(r)) out.e.push(`room "${r}" has no sheet that passes`);
+  for (const r of s.rooms ?? []) if (!k.rooms.includes(r)) out.e.push(`room "${r}" has no sheet that passes`);
 
   count('f', 'named people with a day of their own', s.people, 3);
   for (const p of s.people ?? []) if (!p.home || !p.work || !p.evening) out.f.push(`"${p.id}" needs a home, a job and an evening place`);
