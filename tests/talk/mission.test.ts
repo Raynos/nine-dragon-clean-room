@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { firstHints } from '../../src/play/first-hints';
 import { FIND, Hints, toldOn, type Hint } from '../../src/play/hints';
 import type { LinesData, Scene } from '../../src/talk/lines';
-import { GAP, retryOf, Street } from '../../src/talk/mission';
+import { aloud, facesOf, GAP, retryOf, Street } from '../../src/talk/mission';
 import { Moving } from '../../src/talk/moving';
 import type { TalkData } from '../../src/talk/data';
 import { NOTHING, Talk } from '../../src/talk/talk';
@@ -103,4 +103,16 @@ it('the handle has its button until he pulls it, and it goes with the pull; who 
   // (the broken one: nobody noticed the pull)
   expect(stays(all().map((h) => (h.id === 'handle' ? { ...h, did: () => false } : h)))).toBeGreaterThan(0.8);
   hero.vel.x = 4; expect(stays(all())).toBeGreaterThan(0.8);
+});
+it('a mission knows the portraits of everybody who speaks in its talks, before anybody does', () => {
+  const names = (quest: string): string[] => facesOf(quest).map((url) => /([\w-]+)\.webp/.exec(url)?.[1] ?? url).sort();
+  expect(names('m1')).toEqual(['fong', 'tao', 'zhen']);
+  expect(names('nobody')).toEqual([]);
+});
+it('where no screen stands, what a screen says is a caption, in its place, and the shout that hangs on a cue waits for it', () => {
+  const station = read<LinesData>('story/lines/m2.json').scenes.find((s) => s.id === 'station')!, says = station.lines.flatMap((l) => ('how' in l && l.how === 'screen' ? [l.text] : []));
+  expect(says.length).toBe(4);
+  // (the broken one: nobody says them)
+  const none = hear(new Moving('m2', station, NOTHING), 40, false); for (const t of says) expect(none).not.toContain(t);
+  const all = hear(new Moving('m2', aloud(station), NOTHING), 40, false); expect(all.slice(1)).toEqual(says); expect(all[0]).toMatch(/dead twenty years/);
 });

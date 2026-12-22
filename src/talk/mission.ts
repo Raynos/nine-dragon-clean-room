@@ -7,11 +7,13 @@
 //   words.enter('roof'); words.cue('first-on-his-line');
 //   words.street('street-before')        people say these as he passes, one by one, each once; street(null): nobody
 //   words.again('again')                what the boss says at every new try, heard before or not
+//   words.told(text)                   it has stood on black already: it is not said again
 //   words.close()                       the part he is in is broken off: nothing stays on the screen
 //   words.tick(dt, { fight, busy, far, passer })        once a frame
 import { TalkBox, type Over } from './box';
-import { LINES, TALKS } from './book';
+import { LINES, portrait, TALKS } from './book';
 import { Captions } from './caption';
+import type { TalkData } from './data';
 import type { Log } from './log';
 import { isSaid, type Outside, type Scene } from './lines';
 import { CALM, readFor, type Around } from './moving';
@@ -56,11 +58,23 @@ export class Street {
 /** A scene's words for a new try, to be said at once over everything, each time anew. What else is in the scene is left out */
 export const retryOf = (s: Scene): Scene => ({ ...s, lines: s.lines.filter(isSaid).filter((l) => l.how === 'retry').map(({ cue: _, ...l }) => ({ ...l, how: 'shout' as const })) });
 
+/** the portraits of everybody who speaks in a talk of this mission */
+export function facesOf(quest: string): string[] {
+  const all = new Set<string>(), walk = (steps: TalkData['steps']): void => { for (const s of steps) { if ('who' in s) all.add(portrait(s.who, s.face) ?? ''); else if ('choice' in s) for (const r of s.replies) walk(r.then ?? []); } };
+  for (const [id, t] of Object.entries(TALKS)) if (id.startsWith(`${quest}/`)) walk(t.steps);
+  all.delete(''); return [...all];
+}
+
+/** A scene where no screen is there to say what is said on screens: it is captions like the rest, in its place, and heard wherever he stands */
+export const aloud = (s: Scene): Scene => ({ ...s, lines: s.lines.map((l) => (isSaid(l) && l.how === 'screen' ? { ...l, how: 'moving' as const, hears: 'around' as const } : l)) });
+
 export interface Now extends Around { /** how far off the nearest passer-by is (m). Null, or left out: nobody */ passer?: number | null }
 export interface WordsOptions {
   log: Log; voices?: Voices | null; known?: Known; home?: HTMLElement;
   /** what stands on the screen after a talk that was skipped */
   after?(text: string): void;
+  /** the place has screens that say the lines of screens themselves (src/screens/shows.ts). Without them those are captions */
+  screens?: boolean;
   /** what he has heard, from `heard`, when he goes on from a save */
   heard?: Readonly<Record<string, readonly string[]>>;
 }
@@ -73,11 +87,14 @@ export class Words {
   private anew: Captions | null = null;
   private readonly early = new Map<string, number>();
   private people: { id: string; street: Street } | null = null;
+  /** their faces, here before their first word, and kept: the browser lets go of a picture that nobody holds */
+  readonly faces: readonly HTMLImageElement[];
   private readonly passer = document.createElement('div'); private shown: Outside | null = null;
 
   constructor(readonly quest: string, private readonly o: WordsOptions) {
     this.scenes = new Map((LINES[quest]?.scenes ?? []).map((s) => [s.id, s]));
     for (const [id, lines] of Object.entries(o.heard ?? {})) this.had.set(id, new Set(lines));
+    this.faces = facesOf(quest).map((url) => { const i = new Image(); i.src = url; void i.decode().catch(() => {}); return i; });
     this.passer.className = 'caption passer'; this.passer.setAttribute('role', 'status');
     (o.home ?? document.body).append(this.passer);
   }
@@ -101,7 +118,7 @@ export class Words {
     this.keep(); this.on?.captions.remove(); this.on = null;
     if (id === null) return;
     const { log, voices, known, home } = this.o;
-    this.on = { id, captions: new Captions(this.quest, this.scene(id), { log, voices, known, home, heard: this.had.get(id) }) };
+    this.on = { id, captions: new Captions(this.quest, this.o.screens ? this.scene(id) : aloud(this.scene(id)), { log, voices, known, home, heard: this.had.get(id) }) };
     for (const name of [...this.early.keys()]) if (has(this.scene(id), name)) { this.early.delete(name); this.on.captions.cue(name); }
   }
   /** He tries it again: the scene's `retry` words, every time. The scene that is open waits meanwhile, and stays as it is */
@@ -110,6 +127,10 @@ export class Words {
     const { log, voices, known, home } = this.o;
     this.anew?.remove(); this.anew = new Captions(this.quest, scene, { log, voices, known, home });
   }
+  /** has he heard this line to its end? */
+  said(scene: string, line: string): boolean { this.keep(); return !!this.had.get(scene)?.has(line); }
+  /** This line has stood on the screen by other means, on black or in a film: no scene says it again. By its text, since that is all the page knows of it */
+  told(text: string): void { for (const [id, s] of this.scenes) for (const l of s.lines) if (isSaid(l) && l.text === text) this.mark(id, l.id); }
   /** Something has happened. Said a moment before its scene is entered, it waits for it */
   cue(name: string): void { if (this.on && has(this.scene(this.on.id), name)) this.on.captions.cue(name); else this.early.set(name, EARLY); }
   street(id: string | null): void {
