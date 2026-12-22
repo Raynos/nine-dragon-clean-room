@@ -44,6 +44,10 @@ def turned(local, r):
     return np.stack([r[:, 1, None] + x*c + z*s, r[:, 2, None] + y, r[:, 3, None] - x*s + z*c], -1)
 def boxes(r): return turned(BOX[None] * r[:, None, 4:7], r)[:, FACE].reshape(-1, 3, 3), np.repeat(np.arange(len(r)), 12)
 def sides(r, least=6): return int(min(96, max(least, math.ceil(math.pi / math.acos(max(-1, 1 - .005 / max(r, .006)))))))
+def hung(a, b, deep, wide):
+    """the same under a line that is the middle of its top face"""
+    a, b = np.array(a, float), np.array(b, float); d = (b - a)/np.linalg.norm(b - a); up = np.array([0, 1., 0]) - d*d[1]; n = np.linalg.norm(up); up = up/n if n > 1e-6 else up*0
+    return beam(a - up*deep/2, b - up*deep/2, deep, wide)
 def pipe(q):
     a, b, r = q[1:4], q[4:7], q[7]; d = b - a; l = np.linalg.norm(d)
     if l < 1e-6 or r <= 0: return None
@@ -100,17 +104,22 @@ def pierced(tri, holes):
 
 def things(P):
     """(triangles, the piece each came from, how many had no size), each piece as rows() in scene.py hands it to the renderer"""
-    tri, row, none = [], [], 0
+    tri, row, none, odd = [], [], 0, set()
     for i, q in enumerate(P):
         s, y = q['size'], math.radians(q['yaw']); r = np.array([0, *q['c'], *[v/2 for v in s], math.cos(y), math.sin(y), *[0]*7, *[float(v) for v in (*(q.get('arch') or ()), 0, 0, 0, 0, 0, 0)][:6]], float); t = None
         if not np.isfinite(r).all() or min(s) <= 0: none += 1; continue
-        slant = next((w for w in q.get('raw') or () if 'from' in w and w['kind'] == 'beam'), None) if q['kind'] == 'raker' else None
-        if slant: t = pipe(np.array([2, *slant['from'], *slant['to'], min(slant['size'])/2], float))    # (a strut: its middle and size only say where, this is how it leans)
-        elif q.get('ends3'): a, b = q['ends3']; t = pipe(np.array([2, *a, *b, s[1]/2], float))
-        elif q.get('seg'): a, b, deep, wide = q['seg']; t = beam(a, b, deep, wide)
-        elif q.get('arch') and q['kind'] != 'x' and not q.get('truss'): t = panel(r)
+        # a strut that leans: its middle and size only say where, and how it lies is in `raw`
+        slant = next((w for w in q.get('raw') or () if 'from' in w), None) if q['kind'] == 'raker' else None
+        if slant and slant['kind'] == 'truss': t = hung(slant['from'], slant['to'], slant['size'][1], slant['size'][0])
+        elif slant and slant['kind'] == 'beam': t = pipe(np.array([2, *slant['from'], *slant['to'], min(slant['size'])/2], float))
+        elif slant: odd.add(slant['kind'])
+        elif q['kind'] == 'flight' and q.get('truss') and q.get('ends3'): t = hung(*q['ends3'], s[1], s[2])    # (stairs and their rails, which stairs.py draws)
+        if t is None and q.get('ends3'): a, b = q['ends3']; t = pipe(np.array([2, *a, *b, s[1]/2], float))
+        elif t is None and q.get('seg'): a, b, deep, wide = q['seg']; t = beam(a, b, deep, wide)
+        elif t is None and q.get('arch') and q['kind'] != 'x' and not q.get('truss'): t = panel(r)
         if t is None: t = boxes(r[None])[0]                                    # (a truss is as deep as it is drawn, and solid here)
         tri.append(np.asarray(t, np.float32)); row.append(np.full(len(t), i, np.int32))
+    if odd: print(f'pieces that lean in a way not known here ({", ".join(sorted(odd))}): taken as level boxes, so do not believe what is said of them')
     return np.concatenate(tri), np.concatenate(row), none
 def ground(prims, holes, tri):
     """the land as it is drawn: a grid of 2 m over the city, then coarse hills outside it"""

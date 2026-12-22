@@ -28,10 +28,14 @@ it.skipIf(!existsSync(python))('reads a planned city, passes what stands or is l
     mkdirSync(city); execFileSync(python, ['-c', save, city]);
     const good = [piece('house', 'one', [0, 4, 0], [8, 9, 8]), piece('bracket', 'two', [31, -15, 0], [6, 1, 1]), piece('arch', 'one', [-30, 3.9, 0], [12, 8, 3], { kind: 'arch', arch: [4, 3, 4] }),
       // a strut: its middle and size alone would be a level bar in the air, and how it leans is in `raw`
-      piece('strut', 'two', [-18, 1.75, 30], [4, 0.6, 0.6], { kind: 'raker', raw: [{ kind: 'beam', from: [-20, -0.5, 30], to: [-16, 4, 30], size: [0.8, 0.9] }] })];
+      piece('strut', 'two', [-18, 1.75, 30], [4, 0.6, 0.6], { kind: 'raker', raw: [{ kind: 'beam', from: [-20, -0.5, 30], to: [-16, 4, 30], size: [0.8, 0.9] }] }),
+      // a flight of stairs from the ground to a roof, the same way
+      piece('flight', 'one', [-13, 4, 0], [20, 0.6, 2.6], { kind: 'raker', raw: [{ kind: 'truss', from: [-24, 0.2, -12], to: [-3.5, 8.6, 0], size: [2.6, 1.8] }] }),
+      // stairs up to the house, and their rail standing on them: a line along the top of each
+      ...[['stair', 0, 0.3, 2], ['rail', 1.1, 1.1, 0.1]].map(([id, up, deep, wide]) => piece(id as string, 'one', [10, 4, 0], [14, deep as number, wide as number], { kind: 'flight', truss: true, ends3: [[18, 0.1 + (up as number), 0], [3.9, 8 + (up as number), 0]] }))];
     const a = look(good); expect(a.found).toEqual([]); expect(a.r.ok).toBe(true);
     // the same with a block over the house, and a bracket that ends short of the cave's wall
-    const b = look([...good, piece('block', 'two', [0, 20, 0], [4, 4, 4]), piece('short', 'one', [35, -15, 5], [6, 1, 1])]);
-    expect(b.found.map((f) => [f.names[0], f.own, f.why]).sort()).toEqual([['block', 'two', 'floats'], ['short', 'one', 'floats']]);
+    const b = look([...good, piece('block', 'two', [0, 20, 0], [4, 4, 4]), piece('short', 'one', [35, -15, 5], [6, 1, 1]), piece('loose rail', 'two', [10, 6, 0], [14, 1.1, 0.1], { kind: 'flight', truss: true, ends3: [[18, 1.7, 0.6], [4.6, 9.2, 0.6]] })]);
+    expect(b.found.map((f) => [f.names[0], f.own, f.why]).sort()).toEqual([['block', 'two', 'floats'], ['loose rail', 'two', 'floats'], ['short', 'one', 'floats']]);
   } finally { rmSync(tmp, { recursive: true, force: true }); }
 }, 60_000);
