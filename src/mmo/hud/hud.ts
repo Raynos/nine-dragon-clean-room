@@ -16,6 +16,8 @@ import { portrait } from '../../talk/book';
 import { deed, icon, NAMED, picture, type DeedId } from '../../ui/icons';
 import { settings } from '../../ui/settings';
 import type { Mmo, Note } from '../state';
+import { Bag } from './bag';
+import { BigMap } from './bigmap';
 import { Compass } from './compass';
 import { h, Meter, put, say } from './dom';
 import { Over } from './over';
@@ -38,22 +40,22 @@ const SHORT: Readonly<Record<string, string>> = { 'Left click': 'LMB', 'Right cl
 const STAYS = 9;
 
 export class Hud {
-  readonly root = h('div', 'mmo'); readonly compass: Compass;
+  readonly root = h('div', 'mmo'); readonly compass: Compass; readonly map: BigMap; readonly bag: Bag;
   private readonly over: Over; private readonly target: Target;
   private readonly hp = new Meter('hp'); private readonly breath = new Meter('breath'); private readonly level = h('b', 'mmo-level'); private readonly frame: HTMLElement; private readonly buffs = h('div', 'mmo-buffs');
   private readonly slots: Slot[] = []; private readonly bar = h('div', 'mmo-bar'); private readonly xp = h('div', 'mmo-xp'); private readonly xpFill = h('i'); private readonly xpText = h('span');
   private readonly log = h('div', 'mmo-log'); private readonly lines: { el: HTMLElement; left: number }[] = []; private readonly toast = h('div', 'mmo-toast'); private readonly toasts: Note[] = []; private toastLeft = 0;
-  private readonly heard = new WeakSet<Fight>(); private fight: Fight | null = null; private shown = false; private buffsAre = '';
+  private readonly heard = new WeakSet<Fight>(); private fight: Fight | null = null; private shown = false; private buffsAre = ''; private readonly keys = h('div', 'mmo-keys'); private keysAre = ''; private readonly has: readonly ('bag' | 'map' | 'menu')[];
 
   /** `goal`: the page's own goal line, which moves in under the round map */
-  constructor(readonly mmo: Mmo, private readonly input: Input, o: { who: string; name: string; quest: string; goal: HTMLElement; menu?: () => void }) {
+  constructor(readonly mmo: Mmo, private readonly input: Input, o: { who: string; name: string; quest: string; goal: HTMLElement; menu?: () => void; /** the game stands still, and gives the mouse free, as long as a window needs it */ still?: (on: boolean) => void }) {
     const face = portrait(o.who), art = h('span', 'mmo-face'); if (face) art.style.backgroundImage = `url("${face}")`;
     this.frame = h('section', 'mmo-me', h('div', 'mmo-medal', art, this.level), h('div', 'mmo-me-bars', h('strong', '', o.name), this.hp.root, this.breath.root)); this.frame.setAttribute('aria-label', o.name);
-    this.compass = new Compass(mmo, { quest: o.quest, goal: o.goal }); this.over = new Over(); this.target = new Target();
+    this.compass = new Compass(mmo, { quest: o.quest, goal: o.goal, opens: () => this.map.turn() }); this.map = new BigMap(mmo, o.quest); this.bag = new Bag(mmo, { who: o.who, name: o.name, health: () => this.fight?.fighter.maxHp ?? 0, still: o.still ?? null, closes: () => [settings.keys.bag, settings.keys.character] }); this.over = new Over(); this.target = new Target();
     for (const id of ['attack', 'heavy', 'parry', 'dodge', 'jump', 'grapple', ...TECHNIQUES] as WayId[]) this.slot(id);
     this.xp.append(this.xpFill, this.xpText); const foot = h('div', 'mmo-foot', this.bar, this.xp);
     const menu = h('button', 'mmo-menu'); menu.type = 'button'; menu.innerHTML = icon('menu'); menu.setAttribute('aria-label', 'Menu'); menu.hidden = !o.menu; menu.addEventListener('click', () => o.menu?.());
-    this.root.append(this.over.root, this.frame, this.buffs, this.target.root, this.compass.root, foot, this.log, this.toast, menu); this.log.setAttribute('role', 'log'); document.body.append(this.root); document.body.classList.add('has-mmo');
+    this.root.append(this.over.root, this.frame, this.buffs, this.target.root, this.compass.root, foot, this.log, this.toast, menu, this.keys, this.map.root, this.bag.root); this.root.classList.toggle('has-bag', !!o.still); this.has = [...(o.still ? ['bag'] as const : []), 'map', 'menu']; this.frame.firstElementChild!.addEventListener('click', () => this.bag.turn(true)); this.log.setAttribute('role', 'log'); document.body.append(this.root); document.body.classList.add('has-mmo');
     mmo.on((n) => this.note(n));
   }
 
@@ -65,11 +67,11 @@ export class Hud {
   draw(dt: number, g: Seen, now: Now): void {
     if (!this.heard.has(g.fight)) { this.heard.add(g.fight); g.fight.on((e) => { if (this.fight === g.fight) this.hears(e, g); }); }
     if (this.fight !== g.fight) { this.fight = g.fight; this.over.clear(); this.target.clear(); }
-    if (now.show !== this.shown) { this.shown = now.show; this.root.classList.toggle('on', now.show); document.body.classList.toggle('mmo-on', now.show); if (!now.show) this.over.clear(); }
-    if (!now.show) return;
+    if (now.show !== this.shown) { this.shown = now.show; this.root.classList.toggle('on', now.show); document.body.classList.toggle('mmo-on', now.show); if (!now.show) this.over.clear(); this.map.shut(); }
+    const maps = this.input.consumeUi('map'), bags = [this.input.consumeUi('bag'), this.input.consumeUi('character')].some((x) => x); if (!now.show) return; if (maps) this.map.turn(); if (bags) { this.map.shut(); this.bag.turn(true); }
     const { fight, hero } = g, f = fight.fighter, low = f.hp > 0 && f.hp < f.maxHp * 0.3;
     this.hp.set(f.hp, f.maxHp, dt); this.breath.set(hero.stamina, M.staminaMax, dt); say(this.level, String(this.mmo.level)); this.frame.classList.toggle('low', low); this.root.classList.toggle('low', low); this.root.classList.toggle('fighting', fight.fighting);
-    this.drawBuffs(g); this.drawBar(g, now); this.drawXp(); this.target.draw(dt, fight, hero.pos); this.compass.draw(dt, g, now.to, now.comes); this.over.draw(dt, g); this.over.points(g, now.to, now.comes ?? null); this.drawLog(dt);
+    this.drawBuffs(g); this.drawBar(g, now); this.drawXp(); this.drawKeys(); this.target.draw(dt, fight, hero.pos); this.compass.draw(dt, g, now.to, now.comes); this.over.draw(dt, g); this.over.points(g, now.to, now.comes ?? null); this.map.draw(dt, g, now.to, this.input.device === 'touch' ? 'Tap to close' : `${press('map', this.input.device, settings.keys).caps[0]} closes it`); this.drawLog(dt);
   }
 
   private drawBuffs(g: Seen): void {
@@ -94,6 +96,11 @@ export class Hud {
       s.root.classList.toggle('lit', !locked && !off && (!!(kit.lit as readonly string[] | undefined)?.includes(id) || (id === 'grapple' && g.hero.hook !== null) || (id === 'ultimate' && charge >= 1)));
       put(s.root, '--wait', (of ? Math.min(1, wait / of) : id === 'ultimate' && !locked ? 1 - charge : 0).toFixed(3)); say(s.count, wait > 0.05 && of ? (wait < 3 ? wait.toFixed(1) : String(Math.ceil(wait))) : id === 'ultimate' && !locked && charge < 1 ? `${Math.floor(charge * 100)}%` : '');
     }
+  }
+  /** the windows and their keys, bottom right */
+  private drawKeys(): void {
+    const caps = this.has.map((id) => press(id, this.input.device, settings.keys).caps.at(-1) ?? ''), is = caps.join(); if (is === this.keysAre) return; this.keysAre = is;
+    this.keys.replaceChildren(...this.has.map((id, i) => { const el = h('span'); el.innerHTML = icon(id); el.append(h('kbd', '', caps[i])); return el; }));
   }
   private drawXp(): void { const { level, xp, next } = this.mmo; put(this.xpFill, 'transform', `scaleX(${next ? (xp / next).toFixed(4) : 1})`); say(this.xpText, next ? `Level ${level}   ${xp.toLocaleString('en')} / ${next.toLocaleString('en')} XP` : `Level ${level}`); }
 

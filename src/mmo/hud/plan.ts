@@ -40,10 +40,14 @@ const meshes = new WeakMap<object, Map<number, { v: Float32Array; i: Uint32Array
 
 export class Plan {
   readonly picture: HTMLCanvasElement = document.createElement('canvas'); readonly at: Vec = { x: Infinity, y: Infinity, z: Infinity };
+  /** how far the floor he is on goes from him, along x and z (m) */ readonly wide = { x: 0, z: 0 };
   /** ms the last cut took, for whoever measures */ cost = 0;
   private age = 0; private of: Physics | null = null;
   /** `half`: metres from the middle to the edge; `scale`: picture points to a metre */
-  constructor(readonly half: number, readonly scale: number) { this.picture.width = this.picture.height = Math.ceil(2 * half * scale); }
+  half = 0; scale = 0;
+  constructor(half: number, scale: number) { this.fit(half, scale); }
+  /** another size of the sheet: it is cut anew at the next look */
+  fit(half: number, scale: number): void { this.half = half; this.scale = scale; this.picture.width = this.picture.height = Math.ceil(2 * half * scale); this.at.x = Infinity; }
 
   /** `slack`: how far he may go before it is cut anew (m); `moves`: the ground here may move */
   follow(phys: Physics, p: Vec, dt: number, slack: number, moves = false): void {
@@ -51,7 +55,7 @@ export class Plan {
     if (this.of !== phys || far || (dy > 0.8 && this.age > 0.4) || this.age > (moves ? 1.5 : 6)) this.cut(phys, p);
   }
   cut(phys: Physics, p: Vec): void {
-    const t0 = performance.now(), { half, scale, picture } = this, g = picture.getContext('2d')!; this.of = phys; this.age = 0; Object.assign(this.at, p);
+    const t0 = performance.now(), { half, scale, picture } = this, g = picture.getContext('2d')!; this.of = phys; this.age = 0; Object.assign(this.at, p); this.wide.x = this.wide.z = 0;
     const found: Solid[] = []; phys.world.collidersWithAabbIntersectingAabb({ x: p.x, y: p.y - DEEP / 2 + 1.5, z: p.z }, { x: half, y: DEEP / 2 + 1.5, z: half }, (c) => { if ((c.collisionGroups() >>> 16) & (G_WORLD | G_PLATFORM) && c.isEnabled()) found.push(c); return true; });
     const below = new Path2D(), floor = new Path2D(), stair = new Path2D(), wall = new Path2D(), y = p.y, X = (x: number): number => (x - p.x + half) * scale, Z = (z: number): number => (z - p.z + half) * scale;
     const add = (to: Path2D, r: ArrayLike<number>): void => { to.moveTo(X(r[0]), Z(r[1])); for (let i = 2; i < r.length; i += 2) to.lineTo(X(r[i]), Z(r[i + 1])); to.closePath(); };
@@ -63,7 +67,7 @@ export class Plan {
     }
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, picture.width, picture.height); g.lineJoin = 'round';
     // (an edge is drawn first and then covered by all of its kind: what is left is the outline of the whole, with no seams between the boxes)
-    const lay = (path: Path2D, fill: string, edge: string, wide: number): void => { g.strokeStyle = edge; g.lineWidth = wide; g.stroke(path); g.fillStyle = fill; g.fill(path); g.strokeStyle = fill; g.lineWidth = 0.6; g.stroke(path); };
+    const thick = Math.max(1, Math.min(2, scale / 6)), lay = (path: Path2D, fill: string, edge: string, wide: number): void => { g.strokeStyle = edge; g.lineWidth = wide * thick; g.stroke(path); g.fillStyle = fill; g.fill(path); g.strokeStyle = fill; g.lineWidth = 0.6; g.stroke(path); };
     lay(below, INK.below, INK.belowEdge, 1.6); lay(floor, INK.floor, INK.floorEdge, 3); g.fillStyle = INK.stair; g.fill(stair); lay(wall, INK.wall, INK.wallEdge, 2.4);
     this.cost = performance.now() - t0;
   }
@@ -71,7 +75,8 @@ export class Plan {
     if (b.low < y + CHEST && b.high > y + CHEST + 0.25 && b.flat) add(to.wall, b.ring);
     else if (!b.flat) { if (b.low < y + 2.5 && b.high > y - 2.5) add(to.stair, b.ring); else if (b.high <= y) add(to.below, b.ring); }
     else if (b.high > y + OVER) return;
-    else add(b.high > y - UNDER ? to.floor : to.below, b.ring);
+    else if (b.high <= y - UNDER) add(to.below, b.ring);
+    else { add(to.floor, b.ring); const { wide, at, half } = this; for (let i = 0; i < b.ring.length; i += 2) { wide.x = Math.max(wide.x, Math.min(half, Math.abs(b.ring[i] - at.x))); wide.z = Math.max(wide.z, Math.min(half, Math.abs(b.ring[i + 1] - at.z))); } }
   }
   private mesh(phys: Physics, c: Solid, y: number, to: { below: Path2D; floor: Path2D; stair: Path2D }, add: (to: Path2D, r: ArrayLike<number>) => void, wall: Path2D, X: (x: number) => number, Z: (z: number) => number): void {
     let all = meshes.get(phys); if (!all) meshes.set(phys, (all = new Map())); let m = all.get(c.handle); if (!m) { const s = c.shape as unknown as { vertices: Float32Array; indices: Uint32Array }; all.set(c.handle, (m = { v: s.vertices, i: s.indices })); }
@@ -80,7 +85,7 @@ export class Plan {
       const a = 3 * i[k], b = 3 * i[k + 1], d = 3 * i[k + 2], ax = v[a] + t.x, az = v[a + 2] + t.z; if (Math.abs(ax - at.x) > half + 12 || Math.abs(az - at.z) > half + 12) continue;
       const ay = v[a + 1], by = v[b + 1], dy = v[d + 1], top = Math.max(ay, by, dy) + t.y, bx = v[b] + t.x, bz = v[b + 2] + t.z, dx = v[d] + t.x, dz = v[d + 2] + t.z;
       const ux = bx - ax, uy = by - ay, uz = bz - az, wx = dx - ax, wy = dy - ay, wz = dz - az, ny = uz * wx - ux * wz, nx = uy * wz - uz * wy, nz = ux * wy - uy * wx, l = Math.hypot(nx, ny, nz); if (!(l > 0)) continue;
-      if (ny / l > 0.7) { if (top <= y + OVER && top > y - DEEP) add(top > y - UNDER ? (ny / l < 0.985 ? to.stair : to.floor) : to.below, [ax, az, bx, bz, dx, dz]); continue; }
+      if (ny / l > 0.7) { if (top <= y + OVER && top > y - DEEP) { const here = top > y - UNDER; add(here ? (ny / l < 0.985 ? to.stair : to.floor) : to.below, [ax, az, bx, bz, dx, dz]); if (here) { const { wide } = this; wide.x = Math.max(wide.x, Math.min(half, Math.abs(ax - at.x))); wide.z = Math.max(wide.z, Math.min(half, Math.abs(az - at.z))); } } continue; }
       const cross: number[] = []; for (const [px, py, pz, qx, qy, qz] of [[ax, ay, az, bx, by, bz], [bx, by, bz, dx, dy, dz], [dx, dy, dz, ax, ay, az]]) if (py < cut !== qy < cut) { const f = (cut - py) / (qy - py); cross.push(px + (qx - px) * f, pz + (qz - pz) * f); }
       if (cross.length === 4) { wall.moveTo(X(cross[0]), Z(cross[1])); wall.lineTo(X(cross[2]), Z(cross[3])); }
     }
