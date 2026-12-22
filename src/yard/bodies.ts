@@ -22,7 +22,7 @@ import { M } from '../metrics';
 import type { Parts } from './parts';
 
 /** which blow of the one clip format each of the sword's moves is (hero/anim/blows.ts) */
-export const SWORD: Readonly<Record<string, BlowName>> = { cut: 'cut', 'back cut': 'back', thrust: 'thrust', 'draw cut': 'cleave', launch: 'rise', 'sky cut': 'cut', counter: 'counter' };
+export const SWORD: Readonly<Record<string, BlowName>> = { cut: 'cut', 'back cut': 'back', thrust: 'thrust', 'draw cut': 'cleave', launch: 'rise', 'rising cut': 'rise', 'sky cut': 'cut', counter: 'counter' };
 /** those still one of the old clips, on a foe's clock (hero/state.ts) */
 const OLD: Readonly<Record<string, HeroActionName>> = { 'hook reversal': 'backhand', 'lantern sweep': 'sweep', 'nine dragons': 'slam', 'sky fall': 'plunge', 'hook throw': 'shove' };
 const oldClock = (u: number): number => (u < 1 ? u : u < 2 ? 1 + 0.25 * (u - 1) : 1.25 + 0.75 * (u - 2));

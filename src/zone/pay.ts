@@ -26,9 +26,10 @@ export const foePay = (rank: Rank, foe: number, hero: number): Pay => ({ xp: foe
 export const pocket = (coins: number, rng: Rng): number => Math.round(coins * rng.range(0.6, 1.4));
 
 /** A main mission: one level's worth. Half is for the end of it, half is a purse its foes carry, and so are some coins.
- *  What the hero ran past is his at the end, so nobody has to fight for a level. */
+ *  What the hero ran past is his at the end, so nobody has to fight for a level. The first mission's foes carry all of it: his first level comes
+ *  while he fights, and not on the last picture. */
 export const mission = (level: number): { end: Pay; purse: Pay } => {
-  const xp = toNext(level), half = Math.floor(xp / 2);
+  const xp = toNext(level), half = level === 1 ? xp : Math.floor(xp / 2);
   return { end: { xp: xp - half, coins: 40 + 20 * level }, purse: { xp: half, coins: Math.round(0.35 * (2 + level) * (level === MAX_LEVEL ? 120 : foesWorth(level))) } };
 };
 /** a part of the hero's level, by the plan. The coins are guesses */

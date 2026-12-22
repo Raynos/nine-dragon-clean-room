@@ -1,0 +1,110 @@
+// What a mission's fights bring him: experience, coins and things, a level when the fight is over, and gear on his body. The page says which
+// game he is in (`joins`) and gives a tick; whoever draws it listens (`on`) or reads the getters. It draws nothing and knows no mission by name.
+//
+// In a mission he fights at its own level or one over it, whatever he has reached: the bosses are measured there. What is shown is his real one.
+import { expectedTier } from '../combat/balance';
+import type { Fight } from '../combat/fight';
+import { SKILLS, TECHNIQUES } from '../combat/skills';
+import type { Vec } from '../core/hook';
+import { Rng } from '../core/rng';
+import type { Foe } from '../foes/foe';
+import { better, drop, slotOf, stow, wear, wornOf, type Item, type Slot } from '../game/items';
+import { MAX_LEVEL, toNext } from './pay';
+import type { Quest } from './quest';
+import type { Visit } from './visit';
+
+/** what lies on the floor until he comes by */
+export interface Fallen { readonly id: number; readonly item: Item; /** where it lies */ readonly at: Vec; /** where it fell from */ readonly from: Vec; /** s since it fell */ t: number }
+export type HaulEvent =
+  | { type: 'paid'; xp: number; coins: number; foe: string; at: Vec }
+  /** the mission is over, and pays */
+  | { type: 'end'; xp: number; coins: number }
+  | { type: 'fell'; what: Fallen }
+  /** `how`: put on at once, for that place was bare; into the bag; or the bag was full and it is parts now. `better`: than what he wears there */
+  | { type: 'took'; item: Item; how: 'worn' | 'bag' | 'parts'; better: boolean }
+  | { type: 'wore'; item: Item }
+  | { type: 'level'; level: number; /** what he can do from now on, as the skill list calls it */ learns: string[] };
+
+const RULES = {
+  /** he takes it as he walks by, this near (m) */ near: 1.5,
+  /** and once nobody fights any more it comes to him after so long (s) */ comes: 4,
+  /** the first thing of all falls from the third man, so that nobody plays a mission without having seen one */ first: 3,
+  /** a level waits until the fight has been over for so long (s) */ calm: 0.35,
+} as const;
+/** no mission lets him draw a bow yet: none falls */
+const NOT_YET: readonly Slot[] = ['bow'];
+
+export class Haul {
+  readonly fallen: Fallen[] = [];
+  private readonly ears: ((e: HaulEvent) => void)[] = []; private readonly known = new WeakSet<Fight>(); private readonly paid = new WeakSet<Foe>(); private readonly rng: Rng;
+  private fight: Fight | null = null; private shown: number; private quiet = 0; private ids = 0; private beaten = 0;
+  constructor(private readonly visit: Visit, private readonly quest: Quest, private readonly soon: () => void = () => {}) {
+    const { person } = visit.earner; // (he was let into this mission without the ones before it: their levels count as well)
+    if (person.level < quest.level) { person.level = quest.level; person.xp = 0; }
+    this.shown = person.level; this.rng = new Rng(`${quest.id}/${person.played}/${visit.gear.next}`);
+    this.had = visit.earner.total; this.purse = person.coins;
+    visit.quests.onEvent((e) => { if (e.type !== 'over' || e.how !== 'done' || e.quest.id !== quest.id) return; const xp = visit.earner.total - this.had, coins = person.coins - this.purse; this.counts(); if (xp > 0 || coins > 0) this.tell({ type: 'end', xp, coins }); });
+  }
+  /** all he had earned when it was last looked at: what is more at the end of the mission, the end has paid */
+  private had = 0; private purse = 0;
+  private counts(): void { this.had = this.visit.earner.total; this.purse = this.visit.earner.person.coins; }
+  on(f: (e: HaulEvent) => void): this { this.ears.push(f); return this; }
+  private tell(e: HaulEvent): void { for (const f of this.ears) f(e); }
+
+  // ---------------------------------------------------------------- what there is to show
+  /** the level that has been celebrated: the real one may be one ahead until the fight is over */
+  get level(): number { return this.shown; }
+  /** 0 to 1, to the next one */
+  get share(): number { return this.shown < this.visit.earner.person.level ? 1 : this.visit.earner.share; }
+  get xp(): { now: number; next: number } { const { person } = this.visit.earner; return this.shown < person.level ? { now: toNext(this.shown), next: toNext(this.shown) } : { now: person.xp, next: person.level === MAX_LEVEL ? 0 : toNext(person.level) }; }
+  get coins(): number { return this.visit.earner.person.coins; }
+  /** what he fights at in this mission */
+  get fights(): number { return Math.max(this.quest.level, Math.min(this.quest.level + 1, this.shown)); }
+
+  // ---------------------------------------------------------------- what he does with it
+  /** out of the bag and on. False: it is not in there */
+  wear(id: number): boolean { const { gear } = this.visit; if (!wear(gear, id)) return false; const item = Object.values(gear.worn).find((i) => i?.id === id)!; this.dress(); this.soon(); this.tell({ type: 'wore', item }); return true; }
+
+  /** the game he is in now: asked for in every tick, and it does something only when it is another one */
+  joins(fight: Fight): void {
+    if (fight === this.fight) return; this.sweeps(); this.fight = fight; this.dress(); if (this.known.has(fight)) return; this.known.add(fight);
+    fight.on((e) => { if (e.type === 'kill' && fight === this.fight && (e.credited || e.cause === 'fall')) this.pays(e.foe); if (e.type === 'boss_yield') this.pays(e.foe); });
+  }
+  private dress(): void {
+    const { fight, fights } = this; if (!fight) return; const { fighter } = fight, worn = wornOf(this.visit.gear, fights); fighter.worn = worn;
+    if (fighter.level !== fights || fighter.extra !== worn.health) fighter.grow(fights, expectedTier(fights), worn.health);
+  }
+  /** Each man pays once. One who is out for good without having died, on the end of his line, is beaten as well */
+  private pays(f: Foe): void {
+    if (this.paid.has(f) || !this.fight || (f.kind.family as string) === 'zhen') return; this.paid.add(f); this.beaten++; const { earner, gear } = this.visit, at = { ...f.pos }, p = earner.missionFoe(this.quest, f.rank); this.counts();
+    if (p.xp || p.coins) this.tell({ type: 'paid', xp: p.xp, coins: p.coins, foe: f.kind.name, at });
+    const got = drop(this.rng, gear, { level: Math.max(this.quest.level, f.level), rank: f.rank }, this.shown, false, NOT_YET, gear.next === 1 && this.beaten >= RULES.first); gear.parts += got.parts;
+    if (got.item) { const what: Fallen = { id: ++this.ids, item: got.item, from: { x: at.x, y: at.y + 1, z: at.z }, at: this.lies(at), t: 0 }; this.fallen.push(what); this.tell({ type: 'fell', what }); }
+    this.soon();
+  }
+  /** On the floor under the man; and if there is none, for he went over an edge, two steps from the hero on that side */
+  private lies(p: Vec): Vec {
+    const { phys, heroGround: h } = this.fight!, floor = (x: number, z: number, y: number): Vec | null => { const hit = phys.cast(x, y + 1, z, 0, -1, 0, 3.2); return hit && Math.abs(y + 1 - hit.t - h.y) < 2.2 ? { x, y: y + 1 - hit.t, z } : null; };
+    const d = Math.hypot(p.x - h.x, p.z - h.z) || 1; for (const far of [d, 1.8, 1.2, 0.7]) if (far <= d) { const is = floor(h.x + (p.x - h.x) / d * far, h.z + (p.z - h.z) / d * far, far === d ? p.y : h.y); if (is) return is; }
+    return { ...h };
+  }
+
+  /** after the fight's own tick */
+  tick(dt: number): void {
+    const { fight, visit: { earner: { person } } } = this; if (!fight) return;
+    for (const f of fight.foes) if (f.yielded && f.alive && !this.paid.has(f)) this.pays(f);
+    this.quiet = fight.fighting ? 0 : this.quiet + dt; const h = fight.hero.pos;
+    for (const x of [...this.fallen]) { x.t += dt; if (x.t > 0.6 && (Math.hypot(x.at.x - h.x, x.at.y - h.y, x.at.z - h.z) < RULES.near || (this.quiet > RULES.comes && x.t > RULES.comes))) this.takes(x); }
+    // (a level in the middle of a fight would close his wounds there, and nobody would see it)
+    if (this.shown < person.level && this.quiet > RULES.calm && fight.fighter.alive) this.rises();
+  }
+  /** he has played it to its end, or goes to another place: what is his by then is his now */
+  settles(): void { this.sweeps(); while (this.shown < this.visit.earner.person.level) this.rises(); }
+  private rises(): void { this.shown++; this.dress(); this.soon(); this.tell({ type: 'level', level: this.shown, learns: TECHNIQUES.filter((id) => SKILLS[id].level === this.shown).map((id) => SKILLS[id].name) }); }
+  /** nothing is left behind */
+  private sweeps(): void { for (const x of [...this.fallen]) this.takes(x); }
+  private takes(x: Fallen): void {
+    const i = this.fallen.indexOf(x); if (i < 0) return; this.fallen.splice(i, 1); const { gear } = this.visit, { item } = x, bare = !gear.worn[slotOf(item)], is = better(item, gear, this.shown) > 0, bag = stow(gear, item);
+    const on = bag && bare && wear(gear, item.id); if (on) this.dress(); this.soon(); this.tell({ type: 'took', item, how: on ? 'worn' : bag ? 'bag' : 'parts', better: is });
+  }
+}

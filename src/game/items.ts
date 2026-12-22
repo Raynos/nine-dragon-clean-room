@@ -185,13 +185,13 @@ export function roll(rng: Rng, gear: Gear, level: number, grades: readonly numbe
   const of = (chapter ? CHAPTER_DROP_IDS : STANDARD_IDS).filter((b) => !slot || BASES[b].slot === slot);
   return { id: gear.next++, base: of[rng.int(0, of.length - 1)], grade: grade as Grade, level };
 }
-/** What a fallen foe leaves. `bow`: the hero has one by now */
-export function drop(rng: Rng, gear: Gear, foe: { level: number; rank: Rank }, hero: number, chapter = false): { item: Item | null; parts: number } {
+/** What a fallen foe leaves. `without`: slots of which nothing falls; `sure`: a thing falls, whatever the dice say */
+export function drop(rng: Rng, gear: Gear, foe: { level: number; rank: Rank }, hero: number, chapter = false, without: readonly Slot[] = [], sure = false): { item: Item | null; parts: number } {
   const f = FALLS[foe.rank], [often, most] = f.parts, parts = rng.next() < often ? rng.int(1, most) : 0;
-  if (rng.next() >= f.chance + PITY * gear.dry) { gear.dry++; return { item: null, parts }; }
+  if (rng.next() >= f.chance + PITY * gear.dry && !sure) { gear.dry++; return { item: null, parts }; }
   gear.dry = 0;
   // (one slot in two is one that still has nothing on it)
-  const free = SLOTS.filter((s) => !gear.worn[s] && !gear.bag.some((i) => slotOf(i) === s) && (s !== 'bow' || hero >= 2)), slot = free.length && rng.next() < 0.5 ? free[rng.int(0, free.length - 1)] : undefined;
+  const free = SLOTS.filter((s) => !gear.worn[s] && !gear.bag.some((i) => slotOf(i) === s) && (s !== 'bow' || hero >= 2) && !without.includes(s)), rest = without.length ? SLOTS.filter((s) => !without.includes(s)) : [], slot = free.length && rng.next() < 0.5 ? free[rng.int(0, free.length - 1)] : rest.length ? rest[rng.int(0, rest.length - 1)] : undefined;
   return { item: roll(rng, gear, Math.max(1, Math.min(foe.level, hero + 1)), f.grades, slot, chapter), parts };
 }
 
