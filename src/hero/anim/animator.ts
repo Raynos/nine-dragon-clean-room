@@ -99,6 +99,16 @@ export const STARE = {
  * Beaten (Animator.poseKnee), in seconds from the blow: on the knee by `knee`; from `over[0]` to `over[1]` he goes over onto
  * his side. Getting up, from the second he is told to: back on the knee from `rise[0]` to `rise[1]`, on his feet by `rise[2]`.
  */
+/** how somebody who stays down has come to lie on his back: legs (forward, out, knee), arms (forward, out, elbow, turn), his head to one side. 0 is poseDown's own */
+const LIES = [
+  { legL: [0.78, 0.14, 1.35], legR: [0.1, 0.18, 0.2], armL: [-0.05, 1.25, 0.55, 0], armR: [0.95, 1.05], head: 0.5, heels: [0, 1] },
+  // (a hand on his belly, both legs long, his face to the other side)
+  { legL: [0.1, 0.26, 0.12], legR: [0.08, 0.2, 0.16], armL: [0.42, 0.3, 1.45, -0.5], armR: [1.35, 0.35], head: -0.95, heels: [1, 1] },
+  // (flung out: an arm up beside his head, one knee fallen outward)
+  { legL: [0.3, 0.62, 1.0], legR: [0.1, 0.34, 0.12], armL: [-0.03, 2.25, 0.7, 0], armR: [1.15, 0.7], head: 0.85, heels: [0.6, 1] },
+] as const;
+/** from here on in a stagger (share of it) he is on his way back into the way he stands */
+const REEL_ENDS = 0.42;
 export const KNEE = { knee: 0.34, over: [1.15, 1.75], rise: [0, 0.5, 1.15] } as const;
 /**
  * Struck (Animator.struck): the body is at its furthest `peak` s after the blow and back in `dur`. How far, for a blow of
@@ -173,7 +183,7 @@ export class Animator {
   private wSit = 0; private wCower = 0; private seat = 0.46;
   private wStiff = 0; private sinceLand = 9;
   private wAir = 0; private wDown = 0; private wCarry = 0; private wGlide = 0; private wDive = 0; private wZip = 0; private wDodge = 0; private wStun = 0; private wClimb = 0; private wLadder = 0; private wArmed = 0;
-  private wThrown = 0; private thrownT = 0; private wRope = 0; private ropeT = 0; private hauls = 0; private haul = 0;
+  private downLies = 0; private downCrumples = false; private wThrown = 0; private thrownT = 0; private wRope = 0; private ropeT = 0; private hauls = 0; private haul = 0;
   private stunT = 0; private downT = 9; private downUp = Infinity; private downGets = 0; private downKnee = false; private downWay: FallWay = 'back'; private downTurn = 0; private airT = 0; private wasGrounded = true; private lastVy = 0;
   private tailOn = false; private readonly tail: NonNullable<HeroState['action']> = { name: 'slash1', t: 0 };
   private land = 0; private landV = 0; private drop = 0; private wasMoving = false;
@@ -305,7 +315,7 @@ export class Animator {
     const thrown = m === 'down' && !st.grounded;
     this.wThrown = damp(this.wThrown, thrown ? 1 : 0, thrown ? 16 : 22, dt); this.thrownT = thrown ? this.thrownT + dt : 0;
     // (when it is told no more that it is down, the fall's clock runs on: it finishes getting up, it does not lie down again)
-    if (m === 'down') { this.downT = st.down?.t ?? this.downT + dt; this.downUp = st.down?.up ?? Infinity; this.downGets = st.down?.gets ?? 0; this.downKnee = !!st.down?.knee || st.down?.way === 'knee'; this.downWay = st.down?.way ?? 'back'; this.downTurn = st.down?.turn ?? 0; } else this.downT += dt;
+    if (m === 'down') { this.downT = st.down?.t ?? this.downT + dt; this.downUp = st.down?.up ?? Infinity; this.downGets = st.down?.gets ?? 0; this.downKnee = !!st.down?.knee || st.down?.way === 'knee'; this.downWay = st.down?.way ?? 'back'; this.downTurn = st.down?.turn ?? 0; this.downLies = st.down?.lies ?? 0; this.downCrumples = !!st.down?.crumples; } else this.downT += dt;
     this.stunT = m === 'stun' ? this.stunT + dt : 0;
     this.umbrella = damp(this.umbrella, m === 'glide' ? 1 : 0, m === 'glide' ? 14 : 20, dt);
     if (!st.grounded) { this.airT += dt; if (st.vel.y > this.lastVy + 3 && this.airT > 0.12) this.flip = 1; } else this.airT = 0;
@@ -455,7 +465,7 @@ export class Animator {
     if (this.wStiff > 0.002) { this.poseStiff(this.tmp, p, st, sinF, cosF, stiff); p.lerp(this.tmp, this.wStiff); }
     if (this.wDown > 0.002) {
       const slow = this.downGets > 0 && !this.downKnee, up = slow ? Infinity : this.downUp;
-      const w = (this.downKnee ? this.poseKnee(this.tmp, p, this.downT, up, !!st.armed) : this.downWay === 'back' ? this.poseDown(this.tmp, p, this.downT, up) : this.poseFall(this.tmp, p, this.downT, up, this.downWay)) * this.wDown;
+      const w = (this.downKnee ? this.poseKnee(this.tmp, p, this.downT, up, !!st.armed) : this.downCrumples ? this.poseCrumple(this.tmp, p, this.downT) : this.downWay === 'back' ? this.poseDown(this.tmp, p, this.downT, up) : this.poseFall(this.tmp, p, this.downT, up, this.downWay)) * this.wDown;
       if (slow && this.downT > this.downUp) this.getsUp(this.tmp, p, (this.downT - this.downUp) / this.downGets, this.downWay);
       p.lerp(this.tmp, w);
     }
@@ -581,7 +591,8 @@ export class Animator {
     }
     if (m === 'glide') this.swordInHand = false;
     // (how he stands lies under a blow the whole time, so that the blow comes back to it and not to how anybody stands)
-    const rests = st.stance && m === 'move' && !act ? BLOWS[st.stance as BlowName] ?? MORE[st.stance] ?? null : null;
+    // (nor does a reel end upright: he comes out of it into his stance, which begins under the last of it. Between the two he stood up straight for a moment and drew a foot off the floor)
+    const rests = st.stance && m === 'move' && (!act || (act.name === 'stagger' && act.t > REEL_ENDS)) ? BLOWS[st.stance as BlowName] ?? MORE[st.stance] ?? null : null;
     if (rests) this.restsAs = rests;
     this.wRests = damp(this.wRests, rests ? 1 : 0, 12, dt);
     if (this.restsAs && this.wRests > 0.01 && m === 'move') { const q = this.tmp.copy(p); const { loop } = this.restsAs; poseBlow(this.restsAs, loop ? (((this.t + (st.life?.phase ?? 0)) / loop) % 1) * 3 : 0, q, S, true, st.life ? this.lives(q, dt, st.life, th, amp, run, leanF, leanS, pelYaw) : null); p.lerp(q, this.wRests, 0); p.hips.lerp(q.hips, this.wRests); p.hipsRot.lerp(q.hipsRot, this.wRests); }
@@ -869,7 +880,7 @@ export class Animator {
           lift = mark ? err > .004 * s || yawErr > .09
             : (err > .09 * s || yawErr > .45) && (err >= oErr * .6 || !other.planted || yawErr > .45);
           if (lift && !other.planted) lift = other.u > 0.9;
-          if (lift) { f.dur = clamp(0.2 + err * 0.25, 0.2, 0.34); f.lift = clamp(0.03 + err * 0.12, 0.03, 0.09) * s; }
+          if (lift) { f.dur = clamp(0.2 + err * 0.25, 0.2, 0.34); f.lift = (clamp(0.03 + err * 0.12, 0.03, 0.09) + (st.life ? 0.045 * Math.min(1, yawErr) : 0)) * s; }
         }
         // (pushed off it, or drawn along by a blow of his own: whatever the other foot is doing, he cannot stand on this one. Getting up from a seat he can: they are out in front of it)
         if (!moving && !lift && this.wSit < 0.02 && Math.hypot(f.x - st.pos.x, f.z - st.pos.z) > 0.42 * s) { lift = true; f.dur = 0.16; f.lift = 0.07 * s; }
@@ -1390,11 +1401,13 @@ export class Animator {
       S.trunk(p);
       q.copy(p);
       const H = S.wp[id.hips], leg = (S.thigh + S.shin) * 0.97;
-      q.footL.pos.set(H.x + 0.12 * s, 0.07 * s, H.z - leg * 1.02); q.footL.pole.set(1, -0.25, 0.1).normalize(); q.footL.pitch = 1.3; q.footL.yaw = 0.25;
-      q.footR.pos.set(H.x - 0.24 * s, 0.07 * s, H.z - leg * 0.93); q.footR.pole.set(-1, -0.12, 0.1).normalize(); q.footR.pitch = 1.3; q.footR.yaw = -0.5;
+      const toes = 0.166 * s; q.footL.pos.set(H.x + 0.12 * s, toes, H.z - leg * 1.0); q.footL.pole.set(1, -0.25, 0.1).normalize(); q.footL.pitch = 1.3; q.footL.yaw = 0.25;
+      q.footR.pos.set(H.x - 0.24 * s, toes, H.z - leg * 0.93); q.footR.pole.set(-1, -0.12, 0.1).normalize(); q.footR.pitch = 1.3; q.footR.yaw = -0.5;
       const aL = S.wp[id.armL], aR = S.wp[id.armR];
       q.handL.pos.set(aL.x + 0.16 * s, 0.05 * s, aL.z + 0.3 * s); q.handL.pole.set(1, 0.25, -0.2).normalize();
       q.handR.pos.set(aR.x - 0.14 * s, 0.05 * s, aR.z - 0.46 * s); q.handR.pole.set(-1, 0.4, -0.2).normalize();
+      if (this.downLies === 1) { q.handL.pos.set(aL.x + 0.2 * s, 0.05 * s, aL.z - 0.4 * s); q.handL.pole.set(1, 0.4, -0.2).normalize(); q.handR.pos.set(aR.x - 0.22 * s, 0.05 * s, aR.z + 0.34 * s); q.handR.pole.set(-1, 0.25, -0.2).normalize(); p.neck.y = -0.5 * over; p.head.y = -0.75 * over; }
+      else if (this.downLies === 2) { q.footL.pos.set(H.x + 0.34 * s, toes, H.z - leg * 0.66); q.footL.pole.set(1, -0.1, 0.45).normalize(); q.footL.yaw = 0.7; q.handL.pos.set(aL.x + 0.02 * s, 0.05 * s, aL.z + 0.44 * s); }
     } else {
       const m = way === 'left' ? 1 : -1, under = way === 'left' ? 'L' : 'R', top = way === 'left' ? 'R' : 'L';
       p.hips.set(lerp(0, 0.45 * m * s, over), lerp(-0.3 * s * squat, -(hipY - 0.17 * s) + bounce, over), lerp(-0.04 * s * squat, -0.05 * s, over));
@@ -1414,11 +1427,26 @@ export class Animator {
     if (lie > 0) {
       const k = over > 0 ? Math.max(over, 1 - rise) * ss(0.05, 0.25, t) : 0;
       p.footL.lerp(q.footL, k); p.footR.lerp(q.footR, k);
-      S.grip(q, 'R', _hp.copy(q.handR.pos), _blade.set(-0.3, 0.03, 0.95).normalize(), _edge.set(0.1, -1, 0), over);
+      S.grip(q, 'R', _hp.copy(q.handR.pos), _blade.set(-0.3, 0.07, 0.95).normalize(), _edge.set(0.1, -1, 0), over);
       p.handL.lerp(q.handL, lie); p.handR.lerp(q.handR, lie);
       p.handL.curl = lerp(p.handL.curl, 0.3, over); p.handL.spread = 0.4 * over;
     }
     return Math.max(lie, ss(0, 0.1, t) * (1 - ss(up + 0.3, up + 0.55, t)));
+  }
+
+  /** Cut down where he stands: his knees give, he is on them for a moment with his arms hanging and his chin on his chest, and goes over on to his face */
+  private poseCrumple(p: Pose, ground: Pose, t: number): number {
+    const S = this.S, s = this.s, r = this.rig, hipY = r.restPos[r.id.hips].y, q = this.tmp3, down = ss(0, 0.36, t), over = ss(0.52, 0.98, t);
+    if (over > 0) this.poseFall(p, ground, 0.42 * over + Math.max(0, t - 0.98) + 0.001, Infinity, 'front'); else p.copy(ground);
+    if (over >= 1) return 1;
+    const jolt = 0.02 * s * Math.max(0, Math.sin((t - 0.34) * 16)) * ss(0.6, 0.34, t), nod = ss(0.3, 0.5, t);
+    q.copy(ground); q.hips.set(0.03 * s, -(hipY - 0.55 * s) - jolt, lerp(-0.02, 0.1, over) * s); q.hipsRot.set(lerp(-0.16, 0.16, nod) + 0.4 * over, 0.1, 0.05); q.spine.set(lerp(-0.06, 0.24, nod), 0, 0.05); q.chest.set(lerp(-0.12, 0.28, nod), 0.1, 0.05);
+    q.neck.set(0.12 + 0.2 * nod, 0, 0.05); q.head.set(0.1 + 0.3 * nod, 0.1, 0.08); q.shrugL = q.shrugR = -0.1; S.trunk(q);
+    q.footL.pos.set(0.13 * s, 0.155 * s, -0.42 * s); q.footL.pole.set(0.12, -0.5, 1).normalize(); q.footR.pos.set(-0.15 * s, 0.155 * s, -0.38 * s); q.footR.pole.set(-0.14, -0.5, 1).normalize(); q.footL.pitch = q.footR.pitch = 1.1; q.footL.yaw = 0.1; q.footR.yaw = -0.15;
+    S.arm(q, 'L', 0.15 + 0.2 * over, 0.16, 0.3); S.arm(q, 'R', 0.08 + 0.2 * over, 0.2, 0.25); q.handL.curl = 0.25; q.handL.rotW = 0;
+    S.grip(q, 'R', _hp.copy(q.handR.pos), _blade.set(-0.2, -0.25, 0.95).normalize(), _edge.set(0.1, -1, 0), 1);
+    const k = 1 - over; q.lerp(p, over); p.copy(q); p.lerp(ground, (1 - down) * k);
+    return Math.max(down, over);
   }
 
   private poseDown(p: Pose, ground: Pose, t: number, up: number): number {
@@ -1438,12 +1466,17 @@ export class Animator {
       // (legs and arms are swung from the body, not set on the ground: it has no weight on them)
       S.leg(this.tmp2.copy(p), 'L', lerp(0.9, 0.78, over), 0.14, lerp(1.7, 1.35, over)); S.leg(this.tmp2, 'R', lerp(0.75, 0.1, over), 0.18 * over + 0.08, lerp(1.6, 0.2, over));
       // (the sole of the bent leg flat on the floor; the straight one on its heel, toes up)
-      const low = r.restPos[r.id.footL].y; this.tmp2.footL.pos.y = lerp(this.tmp2.footL.pos.y, low, over); this.tmp2.footR.pos.y = Math.max(this.tmp2.footR.pos.y, 0.075 * s * over);
-      this.tmp2.footL.pitch = 0.2 * (1 - over); this.tmp2.footR.pitch = -over; this.tmp2.footL.yaw = this.tmp2.footR.yaw = 0;
+      const low = r.restPos[r.id.footL].y; this.tmp2.footL.pos.y = lerp(this.tmp2.footL.pos.y, low, over); const v = this.downLies, W = LIES[v];
+      if (v) { S.leg(this.tmp2, 'L', lerp(0.9, W.legL[0], over), W.legL[1], lerp(1.7, W.legL[2], over)); S.leg(this.tmp2, 'R', lerp(0.75, W.legR[0], over), W.legR[1] * over + 0.08, lerp(1.6, W.legR[2], over)); for (const f of [this.tmp2.footL, this.tmp2.footR]) f.pos.y = Math.max(f.pos.y, 0.075 * s * over); }
+      this.tmp2.footR.pos.y = Math.max(this.tmp2.footR.pos.y, 0.075 * s * over);
+      this.tmp2.footL.pitch = v ? -over * W.heels[0] : 0.2 * (1 - over); this.tmp2.footR.pitch = -over; this.tmp2.footL.yaw = this.tmp2.footR.yaw = 0;
       // (standing up, the feet stay where they are planted; only the fall takes them off the ground)
       const k = over > 0 ? Math.max(over, 1 - rise) * ss(0.05, 0.25, t) : 0;
       p.footL.lerp(this.tmp2.footL, k); p.footR.lerp(this.tmp2.footR, k);
-      S.arm(this.tmp2, 'L', lerp(0.6, -0.05, over), lerp(0.5, 1.25, over), lerp(0.9, 0.55, over), 0); S.arm(this.tmp2, 'R', lerp(-0.4, -0.02, over), lerp(0.6, 0.95, over), lerp(0.7, 1.05, over), 0);
+      S.arm(this.tmp2, 'L', lerp(0.6, -0.05, over), lerp(0.5, 1.25, over), lerp(0.9, 0.55, over), 0); S.arm(this.tmp2, 'R', lerp(-0.4, -0.02, over), lerp(0.6, v ? W.armR[0] : 0.95, over), lerp(0.7, v ? W.armR[1] : 1.05, over), 0);
+      if (v) { S.arm(this.tmp2, 'L', lerp(0.6, W.armL[0], over), lerp(0.5, W.armL[1], over), lerp(0.9, W.armL[2], over), W.armL[3] * over); const h = this.tmp2.handL;
+        if (v === 1) { h.pos.lerp(S.fromChest(0.03, -0.3, 0.17, _v), over); h.pole.lerp(S.dirFromChest(_v.set(1, -0.5, -0.25)), over).normalize(); } else { h.pos.y = lerp(h.pos.y, 0.05 * s, over); h.pole.lerp(_v.set(0.8, 0.05, -0.6), over).normalize(); }
+        p.neck.y = W.head * 0.4 * over; p.head.y = W.head * 0.6 * over; }
       // (what is in the hand lies along the ground beside it)
       S.grip(this.tmp2, 'R', _hp.copy(this.tmp2.handR.pos), _blade.set(-0.45, 0.03, 0.89), _edge.set(0.1, -1, 0), over);
       p.handL.lerp(this.tmp2.handL, lie); p.handR.lerp(this.tmp2.handR, lie);

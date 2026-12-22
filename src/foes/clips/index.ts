@@ -8,24 +8,25 @@ import { BLADES } from './blades';
 import { GUARDS } from './guards';
 import { LONG } from './long';
 import { STREET } from './street';
+import { WAITS } from './waits';
 import { WORKS } from './works';
 
-export const FOE_BLOWS: Readonly<Record<string, Blow>> = { ...STREET, ...GUARDS, ...WORKS, ...BLADES, ...LONG };
+export const FOE_BLOWS: Readonly<Record<string, Blow>> = { ...STREET, ...GUARDS, ...WORKS, ...BLADES, ...LONG, ...WAITS };
 
-export interface FoeClips { /** the first key of this clip is how he carries himself between blows */ rest: string; /** by the blow's own id (foes/kinds) */ blows: Readonly<Record<string, string>>; /** the same for a stance of its own mind's (mind.ts, Shown) */ stances?: Readonly<Record<string, string>>; /** while it is somebody else's turn: each man of a crew one of these */ waits?: readonly string[] }
+export interface FoeClips { /** the first key of this clip is how he carries himself between blows */ rest: string; /** by the blow's own id (foes/kinds) */ blows: Readonly<Record<string, string>>; /** the same for a stance of its own mind's (mind.ts, Shown) */ stances?: Readonly<Record<string, string>>; /** while it is somebody else's turn: each man of a crew one of these */ calm?: readonly string[]; /** (calm: only while he has seen nobody, or it is not his turn; without it, as `waits`) */ waits?: readonly string[] }
 export const FOE_CLIPS: Readonly<Record<string, FoeClips>> = {
   cleaver: { rest: 'cleaver_chop', waits: ['cleaver_itch', 'cleaver_dares', 'cleaver_itch'], blows: { chop: 'cleaver_chop', again: 'cleaver_again', bury: 'cleaver_bury' } },
   docker: { rest: 'docker_heave', waits: ['docker_rolls'], blows: { heave: 'docker_heave', charge: 'docker_charge' } },
-  runner: { rest: 'runner_whistle', blows: { whistle: 'runner_whistle' } },
+  runner: { rest: 'runner_whistle', calm: ['runner_hops'], blows: { whistle: 'runner_whistle' } },
   baton: { rest: 'baton_swing', waits: ['baton_wait', 'baton_shoulder'], blows: { swing: 'baton_swing', high: 'baton_high' } },
   // (his rules: src/kit/sergeant.ts)
-  sergeant: { rest: 'sergeant_over', blows: { over: 'sergeant_over', flat: 'sergeant_flat' }, stances: { spread: 'sergeant_spread' } },
-  tollgun: { rest: 'toll_shot', blows: { toll: 'toll_shot', club: 'toll_club' } },
+  sergeant: { rest: 'sergeant_over', calm: ['sergeant_waits'], blows: { over: 'sergeant_over', flat: 'sergeant_flat' }, stances: { spread: 'sergeant_spread' } },
+  tollgun: { rest: 'toll_shot', calm: ['toll_leans'], blows: { toll: 'toll_shot', club: 'toll_club' } },
   rifle: { rest: 'rifle_burst', blows: { burst: 'rifle_burst', butt: 'rifle_butt' } },
   marksman: { rest: 'marksman_shot', blows: { shot: 'marksman_shot' } },
   spear: { rest: 'spear_thrust', blows: { thrust: 'spear_thrust' } },
   lampbreaker: { rest: 'pole_down', blows: { pole: 'pole_down', smash: 'pole_lamp' } },
-  shield: { rest: 'shield_poke', blows: { shove: 'shield_shove', poke: 'shield_poke' } },
+  shield: { rest: 'shield_poke', calm: ['shield_eases'], blows: { shove: 'shield_shove', poke: 'shield_poke' } },
   grenade: { rest: 'grenade_lob', blows: { lob: 'grenade_lob', feet: 'grenade_feet' } },
   hookman: { rest: 'hook_wrench', blows: { wrench: 'hook_wrench' } },
   torch: { rest: 'torch_flame', blows: { flame: 'torch_flame', shove: 'torch_shove' } },
@@ -35,6 +36,14 @@ export const FOE_CLIPS: Readonly<Record<string, FoeClips>> = {
   dashsword: { rest: 'dash_flick', blows: { flick: 'dash_flick' } },
   student: { rest: 'student_rising', blows: { rising: 'student_rising', level: 'student_level', falling: 'student_falling' } },
   senior: { rest: 'senior_first', blows: { first: 'senior_first', second: 'senior_second' } },
+};
+
+/** Kinds from before these clips: their blows are the old moves (hero/anim/clips.ts), but they stand and wait like everybody else */
+export const STANDS: Readonly<Record<string, Pick<FoeClips, 'rest' | 'waits' | 'calm'>>> = {
+  red_pole: { rest: 'collector_guard', calm: ['collector_waits'] },
+  visor_blade: { rest: 'marshal_guard', calm: ['marshal_waits'] },
+  cleaver_boy: { rest: 'porter_guard', calm: ['porter_waits'] },
+  rope_dart: { rest: 'thread_guard', calm: ['thread_waits'] },
 };
 
 /** the times of those whose rules are somebody else's file, for the clips' own page and test */

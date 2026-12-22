@@ -180,7 +180,7 @@ export interface HeroState {
    * `knee`: beaten, and not thrown: down on a knee first, held up by what is in the hand, and then over onto the side,
    * propped on a forearm with the head hanging. Getting up goes back the same way.
    */
-  down?: { t: number; up?: number; /** gets up in so many seconds from `up` on, by hands and knees (else at once, by a crouch) */ gets?: number; knee?: boolean; way?: FallWay; turn?: number } | null;
+  down?: { /** he stays there: how his arms and legs have come to lie, 0, 1 or 2 */ lies?: number; /** nothing threw him: his knees go first, and then the rest of him, forward */ crumples?: boolean; t: number; up?: number; /** gets up in so many seconds from `up` on, by hands and knees (else at once, by a crouch) */ gets?: number; knee?: boolean; way?: FallWay; turn?: number } | null;
   /**
    * Struck: `from`, the way the blow came from (rad, as `facing`: atan2 of the striker's x and z from here), `t` seconds
    * since, `power` 0 to 1 (omit: 1), `high` where it landed, -1 the legs, 0 the body, 1 the head (omit: the body). The body
