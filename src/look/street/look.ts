@@ -5,11 +5,12 @@
 import type * as THREE from 'three/webgpu';
 import { Block } from '../kit/block';
 import { Shape, type Lamp } from '../parts/shape';
-import { BY_HAND, byHand, handSolids } from './by-hand';
+import { BY_HAND, byHand, handSolids, hangByHand } from './by-hand';
 import { build, dress, inTheLens } from './dress';
 import type { StreetPlan } from './plan';
+import { namesOf } from './terrace';
 import type { Turned } from '../light/boxes';
-import { signsOf, type StreetPrint } from './signs';
+import { TUBES, signsOf, type StreetPrint } from './signs';
 
 export interface Yawed { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw: number; rot?: Turned['rot'] }
 export interface StreetLook {
@@ -22,6 +23,6 @@ const yawed = (q: Turned): Yawed => ({ ...q, yaw: q.rot ? 2 * Math.atan2(q.rot.y
 /** `also` hangs what the place has of its own: stalls, a stair, a sign. */
 export function streetLook(plan: StreetPlan, also?: (b: Block) => void): StreetLook {
   const { pieces, solids } = dress(plan), b = new Block({ ground: plan.way[0]!.at[1] }), wet = new Shape(), prints: StreetPrint[] = []; let none = 0;
-  for (const p of pieces) none += build(p, b, wet, prints); also?.(b);
-  return { look: { shapes: { [plan.id]: b.walls }, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods, wet }, lamps: b.walls.lamps, things: typeof document === 'undefined' ? [] : [...(prints.length ? [signsOf(prints)] : []), ...(BY_HAND[plan.id] ? [byHand(plan.id)] : [])], none, solids: [...solids.map(yawed), ...handSolids(plan.id)], lens: inTheLens(plan, pieces).map(yawed) };
+  b.walls.dead = !!plan.dead; for (const p of pieces) none += build(p, b, wet, prints); b.walls.dead = false; if (plan.dead) prints.splice(0, Infinity, ...prints.filter((q) => !TUBES.includes(q.name))); hangByHand(plan.id, b); also?.(b);
+  return { look: { shapes: { [plan.id]: b.walls }, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods, wet }, lamps: b.walls.lamps, things: typeof document === 'undefined' ? [] : [...(prints.length ? [signsOf(prints)] : []), ...(BY_HAND[plan.id] ? [byHand(plan.id)] : []), ...namesOf(plan)], none, solids: [...solids.map(yawed), ...handSolids(plan.id)], lens: inTheLens(plan, pieces).map(yawed) };
 }

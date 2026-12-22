@@ -10,13 +10,13 @@ import { WARM, coveredBridge, hangSign, rail, wallWith, type Hole } from '../par
 import type { Paint, Shape, V3 } from '../parts/shape';
 import { TRADES } from '../doors/fronts';
 import { dice, type RGB } from '../stand/street';
-import { drawStretch, hangOn, onStretch, stretches, type Stretch } from './edges';
+import { drawStretch, hangOn, onStretch, stretches, type Stretch, shrine } from './edges';
 import { BY_DOORS, CUT, HUNG_OUT, PAINTED, TUBES, type SignName, type StreetPrint } from './signs';
 import { HEAD, faults, footAt, joinRails, longOf, onWay, turnOf, type BridgeOver, type Front, type FrontDoor, type StreetPlan, type WayPoint } from './plan';
 
 /** One thing that hangs on a wall or stands before it. The origin is on the wall, +z is the street. */
 export interface Hung {
-  part: PartName | 'neon' | 'bridge' | 'painted' | 'wire'; at: V3; turn: number; ask: Ask;
+  part: PartName | 'neon' | 'bridge' | 'painted' | 'wire' | 'shrine'; at: V3; turn: number; ask: Ask;
   /** the name of the place behind an open door */ leads?: string;
   /** a neon's character and its two colours */ word?: string; colour?: RGB; edge?: RGB;
   /** a painted sign: which one, whether it hangs out over the street or lies on the wall, whether it is cut to a shape, how crooked it is (degrees) */ sign?: SignName; out?: boolean; shape?: boolean; tilt?: number;
@@ -98,9 +98,9 @@ function lower(h: House, hung: Hung[]): void {
   for (const b of h.bays) {
     if (b.kind !== 'home' && b.kind !== 'blank') continue; const mid = (b.x0 + b.x1) / 2, wide = b.x1 - b.x0, foot = Math.min(b.low + .4, b.base), put = (part: PartName, x: number, y: number, z: number, o: Partial<Ask> = {}): void => { hung.push({ part, at: from(h, x, y, z), turn: h.turn, ask: { seed: b.seed + Math.round(x * 10), ...o } }); };
     if (b.kind === 'home' && live() < .4) put('cage', mid, b.base + 1.1, 0, { wide: 1.5, high: 1.3, out });
-    if (live() < .5 && wide > 1.2) put('pipes', b.x1 - .2, b.base + .05, 0, { high: h.ground - b.base - .3, out });
+    if (live() < .68 && wide > 1.2) put('pipes', b.x1 - .2, b.base + .05, 0, { high: h.ground - b.base - .3, out });
     // (it stands clear of the doors to its left and right)
-    const free = !h.bays.some((c) => c.door && Math.min(Math.abs(c.x0 - b.x1), Math.abs(c.x1 - b.x0)) < .05), x = b.x0 + wide * (live() < .5 ? .2 : .72); if (free && wide > 1.8 && out > .58 && live() < .7) put(pick(live, ['pot', 'pot', 'crates', 'basket', 'gas']), x, foot, .3);
+    const free = !h.front.tidy && !h.bays.some((c) => c.door && Math.min(Math.abs(c.x0 - b.x1), Math.abs(c.x1 - b.x0)) < .05), x = b.x0 + wide * (live() < .5 ? .2 : .72); if (free && wide > 1.8 && out > .58 && live() < .8) { if (live() < .28) hung.push({ part: 'shrine', at: from(h, x, foot + .06, .02), turn: h.turn, ask: { seed: b.seed } }); else put(pick(live, ['pot', 'pot', 'crates', 'basket', 'gas']), x, foot, .3); }
   }
   // somebody's own sign on an iron arm, and a small one beside a door or on a wall where nobody sells anything
   const own = dice(h.seed + 41), arm = own() < .42 && h.over / 2 > 1.1; if (arm) { const q = pick(own, HUNG_OUT), tall = CUT[q.name].size[1], b = h.bays[Math.floor(own() * h.bays.length)]!; if (h.ground - b.base > tall + HEAD - .2 || h.floors) hung.push({ part: 'painted', at: from(h, own() < .5 ? .5 : h.wide - .5, Math.max(...h.bays.map((c) => c.base)) + HEAD + .3 + tall / 2, 0), turn: h.turn, ask: { seed: h.seed }, sign: q.name, out: true, shape: q.shape, tilt: crooked(h.seed) }); }
@@ -142,7 +142,9 @@ function drawHouse(s: Shape, h: House, u: Upper): void {
     for (const b of h.bays) {
       const mid = (b.x0 + b.x1) / 2, wide = b.x1 - b.x0, hole: Hole | null = b.door ? [b.door.at - b.door.wide / 2, b.door.y, b.door.at + b.door.wide / 2, b.door.y + b.door.high] : b.kind === 'shop' || b.kind === 'shut' ? [mid - wide / 2 + .25, b.base, mid + wide / 2 - .25, b.base + 2.6] : b.kind === 'home' ? [mid - .75, b.base + 1.1, mid + .75, b.base + 2.4] : null;
       wallWith(s, [b.x0, b.low, b.x1, h.ground], hole ? [hole] : [], u.lower, .3);
-      if (b.kind === 'home' && hole) windowIn(s, { x: hole[0], y: hole[1], w: 1.5, h: 1.3, z: 0, lit: r() < .55 ? .8 : 0, room: Math.floor(r() * 8), colour: pick(r, LIT), frame: pick(r, FRAMES) });
+      if (b.kind === 'home' && hole) windowIn(s, { x: hole[0], y: hole[1], w: 1.5, h: 1.3, z: 0, lit: r() < .75 ? 1.2 : 0, room: Math.floor(r() * 8), colour: pick(r, LIT), frame: pick(r, FRAMES), ...(r() < .25 ? { who: .2 + r() * .6 } : {}) });
+      // bills beside the window, one half over another
+      if (b.kind === 'home' && wide > 2.3 && r() < .75) for (let i = 0, n = 1 + Math.floor(r() * 3), x = mid - .75 - Math.min(.45, (wide / 2 - .75) / 2); i < n; i++) s.bill(Math.floor(r() * 12), [x + (r() - .5) * .3, b.base + 1.15 + i * .34 + r() * .1, .008 + i * .002], .32 + r() * .08);
       if (b.kind === 'blank' && wide > .6) for (let i = 0; i < 2 + r() * 3; i++) s.bill(Math.floor(r() * 12), [mid + (r() - .5) * (wide - .5), b.base + 1.2 + r() * .8, .008 + i * .002], .34 + r() * .1);
       // on a slope the shop's floor is level and the street is not: a step makes up for it
       if ((b.kind === 'shop' || b.kind === 'shut') && b.base - b.low - .4 > .1 && h.room > .12) s.box([hole![0] - .1, b.low, 0], [hole![2] + .1, b.base - .02, Math.min(.34, h.room - .02)], SLAB, { bevel: .02, skip: 'yz' });
@@ -211,8 +213,8 @@ function wires(plan: StreetPlan, q: Strip, hung: Hung[]): void {
   }
 }
 /** wire, enamel shade and bulb: along x from the wall it starts on */
-function drawWire(s: Shape, q: Hung): void {
-  const W = q.ask.wide!, X = q.ask.out!, cold = q.ask.open!, y = (x: number): number => -.32 * Math.sin(x / W * Math.PI), h = y(X), [tint, light]: readonly [RGB, RGB] = cold ? [[.8, .95, 1], [.72, .9, 1]] : [[1, .74, .42], WARM];
+export function drawWire(s: Shape, q: { ask: { wide?: number; out?: number; open?: boolean } }): void {
+  const W = q.ask.wide!, X = q.ask.out!, cold = !!q.ask.open, y = (x: number): number => -.32 * Math.sin(x / W * Math.PI), h = y(X), [tint, light]: readonly [RGB, RGB] = cold ? [[.8, .95, 1], [.72, .9, 1]] : [[1, .74, .42], WARM];
   s.tube(Array.from({ length: 9 }, (_, i): V3 => [W * i / 8, y(W * i / 8), 0]), .011, IRON, 4); s.tube([[X, h, 0], [X, h - .2, 0]], .012, IRON, 4);
   s.tube([[X, h - .2, 0], [X, h - .3, 0]], .06, IRON, 9, true); s.tube([[X, h - .3, 0], [X, h - .37, 0]], .21, { scan: 'metal-green', tint: [.9, 1, .9], grime: .6, wet: .5 }, 12, true); s.tube([[X, h - .46, 0], [X, h - .37, 0]], .05, { scan: 'plain', tint, glow: .9 }, 7, true);
   s.lamp({ at: [X, h - .55, 0], colour: light, power: 105, reach: 14, kind: 'lamp' });
@@ -287,6 +289,7 @@ export function build(p: Piece, b: Block, ground: Shape = b.walls, /** the paint
   for (const q of p.hung) {
     if (q.part === 'neon') b.walls.at(q.at, q.turn, () => hangSign(b.walls, q.word!, { size: q.ask.high!, colour: q.colour!, edge: q.edge, power: 24, off: q.ask.out, turn: q.ask.seed % 2 ? 52 : -52 }));
     else if (q.part === 'painted') paintedSign(b.walls, q, prints);
+    else if (q.part === 'shrine') b.walls.at(q.at, q.turn, () => shrine(b.walls));
     else if (q.part === 'wire') b.walls.at(q.at, q.turn, () => drawWire(b.walls, q));
     else if (q.part === 'bridge') b.walls.at(q.at, q.turn, () => { const s = b.walls, w = q.ask.wide! / 2, d = q.deep! / 2; if (q.roof) { coveredBridge(s, { long: w * 2, wide: d * 2, seed: q.ask.seed }); return; } s.box([-w, -.4, -d], [w, 0, d], SLAB); for (const z of [-d + .06, d - .06]) rail(s, [[-w, 0, z], [w, 0, z]], { every: 1.8, paint: IRON }); });
     else if (!b.hang(q.part, q.at, q.turn, q.ask)) none++;

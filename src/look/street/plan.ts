@@ -44,6 +44,8 @@ export interface Front {
   top: number;
   /** from here to here (metres from its left end) the kit hangs nothing on it: whoever gives the plan has that stretch */
   clear?: readonly [number, number];
+  /** nothing stands at its foot: a ledge is there, or whoever gives the plan fills it by hand */
+  tidy?: boolean;
   /** how far the house goes back from the street: for light and shade alone */
   deep: number;
   doors: readonly FrontDoor[];
@@ -53,7 +55,7 @@ export interface Front {
   sells?: readonly Trade[];
 }
 export interface BridgeOver { id: string; from: V3; to: V3; wide: number; roof?: boolean }
-export interface StreetPlan { id: string; seed: number; way: readonly WayPoint[]; fronts: readonly Front[]; bridges?: readonly BridgeOver[]; /** the ground and the ceiling are drawn by whoever gives the plan: a hall, a square */ bare?: boolean }
+export interface StreetPlan { id: string; seed: number; way: readonly WayPoint[]; fronts: readonly Front[]; bridges?: readonly BridgeOver[]; /** the ground and the ceiling are drawn by whoever gives the plan: a hall, a square */ bare?: boolean; /** nobody lives there any more: no lamp, no window and no sign is lit, but what is put there by hand */ dead?: boolean }
 
 /** how high the free way is, and how far before a door nothing may stand */
 export const HEAD = 2.3, BEFORE = 1.2;

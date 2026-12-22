@@ -83,7 +83,7 @@ const lamp = (s: Shape, x: number, y: number, colour: RGB): void => {
   s.tube([[x, y + .12, -.9], [x, y + .2, .3], [x, y + .05, .48]], .014, IRON, 5); s.tube([[x, y - .06, .48], [x, y + .06, .48]], .11, { scan: 'metal-green', tint: [.8, .9, .85], grime: .7 }, 8, true); s.tube([[x, y - .1, .48], [x, y - .05, .48]], .05, { scan: 'plain', tint: colour, glow: .8 }, 6, true); s.lamp({ at: [x, y - .25, .55], colour, power: 20, reach: 7, kind: 'lamp' });
 };
 /** A house shrine in the rock: a red box with a gold edge, a light that never goes out, three sticks and an orange. Its foot is the origin. */
-function shrine(s: Shape): void {
+export function shrine(s: Shape): void {
   const red: Paint = { scan: 'wood-planks', tint: [.6, .05, .03], wet: .5, grime: .5 }, gold: Paint = { scan: 'plain', tint: [.7, .42, .1], metal: 1, wet: .6 }, glow: Paint = { scan: 'plain', tint: [1, .2, .08], glow: .8 };
   s.box([-.3, -.06, -.9], [.3, 0, .26], SLAB, { bevel: .01 }); for (const a of [-1, 1]) s.box([a < 0 ? -.28 : .24, 0, -.3], [a < 0 ? -.24 : .28, .62, .16], red, { skip: 'yz' }); s.box([-.24, 0, -.32], [.24, .62, -.28], red, { skip: 'yz' }); s.box([-.33, .62, -.32], [.33, .68, .22], red, { bevel: .01, skip: 'z' }); s.box([-.33, .68, .17], [.33, .71, .22], gold);
   s.box([-.09, .2, -.27], [.09, .5, -.265], gold); for (const a of [-1, 1]) s.tube([[a * .17, .02, -.05], [a * .17, .13, -.05]], .02, glow, 6, true);
@@ -113,9 +113,9 @@ export function drawStretch(s: Shape, plan: StreetPlan, q: Stretch): void {
       if (r() < .5) { const x0 = W * (.1 + r() * .35), x1 = Math.min(W - .2, x0 + 1.6 + r() * 1.4), m = (x0 + x1) / 2; s.at([0, y(m) + .04, -.09], 0, () => { if (Math.abs(y(x1) - y(x0)) < .12) net(s, x0, x1, 1.12, pick(r, NET), r); }); }
       for (let i = 0, n = Math.floor(r() * 3); i < n; i++) { const x = W * (.55 + i * .13 + r() * .06); if (clear(x, .22, .5)) s.at([x, y(x), .3], r() * 60, () => stool(s, pick(r, SEAT))); }
       // a post at every stretch carries a wire and a lamp; the lanterns between two posts hang over the drop, not over heads
-      const X = .06, H = HEAD + 1.15; s.tube([[X, y(X), -.14], [X, y(X) + H, -.14]], .035, IRON, 6); if (q.last) s.tube([[W - .06, y(W), -.14], [W - .06, y(W) + H, -.14]], .035, IRON, 6);
+      const X = .06, H = HEAD + 1.6; s.tube([[X, y(X), -.14], [X, y(X) + H, -.14]], .035, IRON, 6); if (q.last) s.tube([[W - .06, y(W), -.14], [W - .06, y(W) + H, -.14]], .035, IRON, 6);
       const wire = (t: number): V3 => [X + (W - X) * t, y(0) + (y(W) - y(0)) * t + H - .05 - Math.sin(t * Math.PI) * W * .035, -.14]; s.tube(Array.from({ length: 9 }, (_, i) => wire(i / 8)), .008, CORD, 3);
-      const warm = r() < .7; for (let i = 0, n = Math.max(2, Math.round(W / 1.7)); i < n; i++) { const p = wire((i + .5) / n), out = r() < .2, tint: RGB = pick(r, [[1, .24, .07], [1, .62, .2], [1, .36, .1]] as RGB[]); s.tube([[p[0], p[1] - .06, p[2]], [p[0], p[1] - .14, p[2]], [p[0], p[1] - .26, p[2]], [p[0], p[1] - .34, p[2]]], .1, { scan: 'plain', tint: out ? [.12, .04, .03] : tint, glow: out ? 0 : .42 }, 8, true); }
+      const warm = r() < .7; for (let i = 0, n = Math.max(2, Math.round(W / 1.7)); i < n; i++) { const p = wire((i + .5) / n), out = r() < .2, tint: RGB = pick(r, [[1, .24, .07], [1, .62, .2], [1, .36, .1]] as RGB[]); s.tube([[p[0], p[1] - .06, p[2]], [p[0], p[1] - .14, p[2]], [p[0], p[1] - .26, p[2]], [p[0], p[1] - .34, p[2]]], .1, { scan: 'plain', tint: out ? [.12, .04, .03] : tint, glow: out ? 0 : .42 }, 14, true); }
       s.lamp({ at: [W / 2, y(W / 2) + H - .5, .1], colour: warm ? [1, .55, .22] : COLD, power: 22, reach: 8, kind: 'lamp' }); return;
     }
     face(s, q); const high = q.top - Math.max(y(0), y(W)), x = W * (.3 + r() * .4);

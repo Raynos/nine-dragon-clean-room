@@ -45,6 +45,8 @@ export class Shape {
   private m = new THREE.Matrix4();
   private stack: THREE.Matrix4[] = [];
   private readonly v = new THREE.Vector3();
+  /** while this is true nothing that is drawn gives light: tubes, lamps, windows and boards are there, and dark */
+  dead = false;
   get triangles(): number { return this.index.length / 3; }
 
   /** Draw a part somewhere else: moved, turned about the upright by `turn` degrees (0 faces +z), and scaled along x by `flip`. */
@@ -58,14 +60,15 @@ export class Shape {
   private move(a: V3): V3 { this.v.set(...a).applyMatrix4(this.m); return [this.v.x, this.v.y, this.v.z]; }
   private turn(a: V3): V3 { this.v.set(...a).transformDirection(this.m); return [this.v.x, this.v.y, this.v.z]; }
 
-  lamp(l: Lamp): void { this.lamps.push({ ...l, at: this.move(l.at) }); }
+  lamp(l: Lamp): void { if (this.dead) return; this.lamps.push({ ...l, at: this.move(l.at) }); }
   /** A window or a shop front: `at` is its lower left corner seen from outside. */
   pane(q: Omit<Pane, 'right' | 'up'> & { right?: V3; up?: V3 }): void {
+    if (this.dead) q = { ...q, lit: 0 };
     this.panes.push({ ...q, at: this.move(q.at), right: this.turn(q.right ?? [1, 0, 0]), up: this.turn(q.up ?? [0, 1, 0]) });
   }
 
   bill(id: number, at: V3, size: number): void { this.bills.push({ id: String(id), at: this.move(at), right: this.turn([1, 0, 0]), up: this.turn([0, 1, 0]), wide: size, tall: size * .889, glow: 0 }); }
-  board(b: Omit<Board, 'right' | 'up'>): void { this.boards.push({ ...b, at: this.move(b.at), right: this.turn([1, 0, 0]), up: this.turn([0, 1, 0]) }); }
+  board(b: Omit<Board, 'right' | 'up'>): void { this.boards.push({ ...b, glow: this.dead ? 0 : b.glow, at: this.move(b.at), right: this.turn([1, 0, 0]), up: this.turn([0, 1, 0]) }); }
 
   point(at: V3, normal: V3, u: number, v: number, paint: Paint, top = FAR, base = FAR): number {
     const plain = paint.scan === 'plain', layer = plain ? 255 : layerOf(paint.scan), size = plain ? 1 : SCANS[layer].metres;
@@ -74,7 +77,7 @@ export class Shape {
     if (paint.turn) this.t.push(v / size, u / size); else this.t.push(u / size, v / size);
     // (tints go to 2, so that a scan can be made lighter as well as darker)
     this.c.push(r / 2, g / 2, bl / 2, paint.wet ?? 0);
-    this.s.push(layer, (paint.grime ?? .5) * 255, (paint.glow ?? 0) * 255, (paint.metal ?? 0) * 255);
+    this.s.push(layer, (paint.grime ?? .5) * 255, (this.dead ? 0 : paint.glow ?? 0) * 255, (paint.metal ?? 0) * 255);
     this.r.push(Math.min(FAR, Math.max(0, top)), Math.min(FAR, Math.max(0, base)));
     return this.p.length / 3 - 1;
   }
