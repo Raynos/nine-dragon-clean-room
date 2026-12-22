@@ -65,17 +65,27 @@ def cut(d, City, pins=None):
     return d, dict(spots=[(name(a), name(b), round(w, 2)) for a, b, w in found], cut=sorted(own), left=sorted(left), blocks=[int(c.nb), int(new(d).nb if own else c.nb)])
 
 
+LONG = 6.      # metres. The tester itself leaves a shorter piece in one block
+
+
+def spans(d, City, found):
+    """of the carriers found, those whose cuts are worth moving: bridges, and whatever is longer than 6 m. A short stout seat or shoe doesn't sag: with cuts moved in nine seats of 3 to 5 m 141 blocks of
+    the Well fell, for no other reason than a strip of 0.4 m under the end of a bridge. Such pieces keep their four blocks"""
+    c = City(json.loads(json.dumps(d)), log=lambda *a: None); return sorted({s[0] for s in found if c.pieces[c.index[s[0]]]['kind'] in ('truss', 'bridge') or max(c.psize[c.index[s[0]]][0], c.psize[c.index[s[0]]][2]) > LONG})
+
+
 def move(d, City, pins, carriers, by, settle=()):
-    """marks the carriers so that a core.py of movedcore.py moves their cuts. A pin that then lies on two blocks would clamp: that carrier keeps its cuts and is named. Back: moved, refused.
+    """marks the carriers so that a core.py of movedcore.py moves their cuts. A pin that then lies on two blocks would clamp: that carrier gets whole ends too, and if that doesn't help it keeps its cuts and is named. Back: moved, refused.
     settle: these also keep 2 m whole at each end, and between them get blocks half as long as before, 3 m at most; a floor none narrower than it is thick"""
     new = lambda: City(json.loads(json.dumps(d)), log=lambda *a: None); I = {p['id']: p for p in d['pieces']}; c = new(); n = np.bincount(c.pc, minlength=len(c.pieces)); on = {i for i in carriers if n[c.index[i]] > 1}; was = {tuple(q[:2]) for q in pins(c)}; no = []
-    for i in on:
-        I[i]['moved'] = by
-        if i in settle: a = c.index[i]; h = c.half[np.flatnonzero(c.pc == a)[0]]; thick = float(c.psize[a][1]) if c.pieces[a]['kind'] == 'slab' else 0.; I[i]['settle'] = [2., *(max(min(3., float(h[m])), thick) for m in (0, 2))]
+    def ends(i): a = c.index[i]; h = c.half[np.flatnonzero(c.pc == a)[0]]; thick = float(c.psize[a][1]) if c.pieces[a]['kind'] == 'slab' else 0.; I[i]['settle'] = [2., *(max(min(3., float(h[m])), thick) for m in (0, 2))]
+    for i in on: I[i]['moved'] = by; i in settle and ends(i)
     while on:
         bad = {i for q in pins(new()) if tuple(q[:2]) not in was for i in q[:2] if i in on}
         if not bad: break
-        for i in bad: I[i].pop('moved'); I[i].pop('settle', 0); on.remove(i); no.append(i)
+        for i in bad:
+            if 'settle' not in I[i]: ends(i)
+            else: I[i].pop('moved'); I[i].pop('settle'); on.remove(i); no.append(i)
     return sorted(on), sorted(no)
 
 
@@ -107,6 +117,7 @@ def check():
     d = case(0.); q = cut(d, City, lambda c: [('deck', 'leg5', 2, 1.)] if (c.pc == c.index['deck']).sum() > 2 else [])[1]; ask('a carrier whose pins would clamp goes back, and is named', (q['left'], q['cut'], n(d)), (['deck'], [], 2))
     d = case(0., 'slab', 8., third=True); d['pieces'][-1].update(kind='shell', size=[8., 6., 6.], weight=3.); ask('a wide house with a post under its middle is a spot all the same', ([s[:2] for s in f(d)['spots']], n(d)), ([('deck', 'post')], 16))
     d = case(0.); d['pieces'][-1] = dict(id='post', kind='beam', mat='rc', foot=[0, 4.8, 0], size=[6., .5, .5], yaw=90., live=0); ask('a beam that lies across a beam is a load too', [s[:2] for s in f(d)['spots']], [('deck', 'post')])
+    d = case(0.); d['pieces'] += [dict(id='seat', kind='beam', mat='rc', foot=[0, 7.8, 0], size=[5., 1.8, 2.], live=0), dict(id='cap', kind='wall', mat='rc', foot=[2., 9.6, 0], size=[.5, 1., .5])]; ask('only long spans get their cuts moved, a stout seat of 5 m does not', spans(d, City, [('deck', 'post', 1.), ('seat', 'cap', 2.)]), ['deck'])
     print(f'\n{bad} wrong'); return bool(bad)
 
 
