@@ -6,12 +6,11 @@ import { Shape, type Paint, type V3 } from '../../src/look/parts/shape';
 import { BAY, dice, house, type Kind } from '../../src/look/stand/street';
 import type { Turned } from '../../src/look/light/boxes';
 import type { Source } from '../../src/look/light/light';
-import type { District } from '../../src/look/light/power';
 import { body } from '../../src/screens/bodies';
 import { lampsOf, type Beam } from '../../src/screens/lamps';
 import type { Screen } from '../../src/screens/screens';
+import type { Ground } from './stage';
 
-export interface Spot { eye: V3; yaw: number; pitch: number; fov?: number }
 type Box = readonly [V3, V3];
 const solid = ([a, b]: Box): Turned => ({ x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, z: (a[2] + b[2]) / 2, hx: (b[0] - a[0]) / 2, hy: (b[1] - a[1]) / 2, hz: (b[2] - a[2]) / 2 });
 
@@ -45,7 +44,7 @@ export const SCREENS: Screen[] = [
   { id: 'far-5', kind: 'lamps', at: [-20, 32, FAR + 2.2], turn: 5, wide: 8, tall: 4.5, age: 0.9, dirt: 0.5, circuit: CIRCUIT.far },
 ];
 
-export interface Corner { shape: Shape; street: Shape; solids: Turned[]; sources: Source[]; /** the screens' lamps are the last ones */ first: number; beams: Beam[]; districts: District[]; spots: Record<string, Spot> }
+export interface Corner extends Ground { beams: Beam[] }
 
 /** the far side: a wall of homes, each a box of its own, and nothing that can be reached */
 function farSide(s: Shape): void {
