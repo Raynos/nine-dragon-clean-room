@@ -3,16 +3,24 @@
 //
 //   node tools/air.mjs                     every ground the new page has (src/page/grounds/)
 //   node tools/air.mjs slopes main-tower   only these
+//   node tools/air.mjs --plan under        the planned city, before it reaches the game: city (the skeleton), upper, under, or
+//                                          a folder with a built city in it, such as the joined one. Only what carries, not people
+//                                          and goods, with the land. Also written:
+//                                          <out>/plan-<name>.json, every fault with where it is and what the plan calls it
 //   --floor 0        the world has a flat bottom at this height that is not drawn (m). --floor lowest: at its lowest thing
+//   --joint 0.05     gaps up to this (m, 10 cm at most) count as touching. 0.005 without it, and 0.05 for a plan, which leaves joints open
+//   --skip '^rise\\.' for a plan: say nothing of pieces with such names
 //   --out <folder>   where the pictures go: .vite/air/ without it
 //   --most 6         pictures of each world, worst first
 //
 // How it judges, and what it allows: tools/air/stand.ts. What it must refuse and must pass: tests/air/.
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join, relative, resolve } from 'node:path';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { basename, join, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { createServer } from 'vite';
 import { picture } from './air/picture.ts';
+import { keep, listed, planned } from './air/plan/read.ts';
 import { Heap } from './air/shapes.ts';
 import { check } from './air/stand.ts';
 
@@ -43,25 +51,45 @@ export function shapesOf(cells, LAND) {
   return { drawn: drawn.done(), solid: solid.done() };
 }
 
+/** said first, on every run: nobody may read a pass as "it stands" */
+export const BLIND = `WHAT THIS CANNOT SEE: a large part left out of a thing that has others beside it. Take one floor, wall or leg out of the
+main tower, the train or the Red Door and it says nothing (0 of 8 noticed in each, 2026-12-22). It finds what hangs in the air,
+reaches too far or rests on too little. "Nothing found" does not mean "stands": only the collapse test can say that.\n`;
+
 /** checks one world, writes its pictures and says what it found. Returns the report */
-export function tell(name, shapes, { floor, open, out, most = 6, say = console.log } = {}) {
+export function tell(name, shapes, { floor, open, caves, out, most = 6, say = console.log, names, joint, skip } = {}) {
   // with no land and no floor all of it hangs in the air. Say so, then go on as if its lowest thing were the ground: the rest is worth knowing
-  const bare = !shapes.land && floor === undefined, r = check(shapes, { floor: bare ? 'lowest' : floor, open }), c = r.counts; if (bare) r.ok = false;
-  say(`${r.ok ? 'Stands' : `HANGS IN THE AIR: ${r.findings.length + (bare ? 1 : 0)} found`}   ${name}   ${c.triangles.toLocaleString('en')} triangles, ${c.pieces.toLocaleString('en')} pieces, ${(r.ms / 1000).toFixed(1)} s. Ground: ${r.ground}`);
+  const bare = !shapes.land && floor === undefined, r = check(shapes, { floor: bare ? 'lowest' : floor, open, caves, joint }), c = r.counts; if (bare) r.ok = false;
+  if (skip) { const all = r.findings.length; r.findings = r.findings.filter((f) => !skip.test(names(r, f)[0] ?? '')); if (all > r.findings.length) say(`${all - r.findings.length} found on pieces that were asked to be left out (${skip.source})`); }
+  say(`${r.ok ? 'Nothing found' : `HANGS IN THE AIR: ${r.findings.length + (bare ? 1 : 0)} found`}   ${name}   ${c.triangles.toLocaleString('en')} triangles, ${c.pieces.toLocaleString('en')} pieces, ${(r.ms / 1000).toFixed(1)} s. Ground: ${r.ground}${joint ? `. Gaps up to ${joint * 100} cm let pass` : ''}`);
   if (bare) say('   All of it: no land is drawn under it. What follows is what would still be wrong if its lowest thing stood on the ground');
   if (r.buried) say(`   ${r.buried} strips lie wholly under the land with nothing drawn beneath them: taken to lie on rock that is not drawn`);
   if (c.inverted) say(`   ${c.inverted} pieces are drawn inside out`);
   r.findings.slice(0, most).forEach((f, i) => {
     let file = ''; if (out && f.pieces.length) { mkdirSync(out, { recursive: true }); file = join(out, `${name.replace(/[^\w-]+/g, '-')}-${i + 1}.png`); writeFileSync(file, picture(shapes, r, f).png); }
-    say(`   ${i + 1}. ${f.why}, at x ${f.at[0].toFixed(1)}, y ${f.at[1].toFixed(1)}, z ${f.at[2].toFixed(1)}: ${f.say}${file ? `\n      ${relative(process.cwd(), file)}` : ''}`);
+    say(`   ${i + 1}. ${f.why}, at x ${f.at[0].toFixed(1)}, y ${f.at[1].toFixed(1)}, z ${f.at[2].toFixed(1)}: ${f.say}${names ? `\n      ${names(r, f).join(', ')}` : ''}${file ? `\n      ${relative(process.cwd(), file)}` : ''}`);
   });
   if (r.findings.length > most) say(`   and ${r.findings.length - most} more`);
   return r;
 }
 
 if (import.meta.main) {
-  const { values, positionals } = parseArgs({ allowPositionals: true, options: { floor: { type: 'string' }, out: { type: 'string', default: join(ROOT, '.vite/air') }, most: { type: 'string', default: '6' } } });
+  const { values, positionals } = parseArgs({ allowPositionals: true, options: { floor: { type: 'string' }, out: { type: 'string', default: join(ROOT, '.vite/air') }, most: { type: 'string', default: '6' }, plan: { type: 'string' }, joint: { type: 'string' }, skip: { type: 'string' } } });
+  const joint = values.joint === undefined ? (values.plan === undefined ? undefined : 0.05) : Number(values.joint);
   const floor = values.floor === undefined || values.floor === 'lowest' ? values.floor : Number(values.floor); let bad = 0;
-  for await (const w of worlds(positionals)) for (const kind of ['drawn', 'solid']) if (!tell(`${w.id} ${kind}`, w[kind], { floor, open: w.open, out: values.out, most: Number(values.most) }).ok) bad++;
+  console.log(BLIND);
+  if (values.plan !== undefined) {
+    const name = `plan-${basename(resolve(values.plan))}`, dir = mkdtempSync(join(tmpdir(), 'air-')); mkdirSync(values.out, { recursive: true });
+    try {
+      const p = planned(values.plan, dir); for (const s of p.told) console.log(s);
+      const r = tell(name, p.shapes, { floor, open: p.open, caves: p.caves, out: values.out, most: Number(values.most), names: p.names, joint, skip: values.skip && new RegExp(values.skip) }); if (!r.ok) bad++;
+      const l = p.lean; if (l) {
+        console.log(`${l.pieces.length ? `LEANS ON ROCK THAT IS NOT THERE: ${l.pieces.length} pieces` : 'No piece leans on rock that is not there'}. Of ${l.blocks} blocks of rock the plan's collapse test is given, ${l.empty} have no land in them`);
+        for (const n of l.notes.slice(0, 5)) console.log(`   ${n}`);
+        l.pieces.slice(0, Number(values.most)).forEach((q, i) => console.log(`   ${i + 1}. ${q.id}, at x ${q.at[0]}, y ${q.at[1]}, z ${q.at[2]}: ${q.say}`)); if (l.pieces.length) bad++;
+      }
+      keep(join(values.out, `${name}.json`), { version: p.name, found: listed(r, p), lean: p.lean });
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  } else for await (const w of worlds(positionals)) for (const kind of ['drawn', 'solid']) if (!tell(`${w.id} ${kind}`, w[kind], { floor, open: w.open, out: values.out, most: Number(values.most), joint }).ok) bad++;
   process.exitCode = bad ? 1 : 0;
 }
