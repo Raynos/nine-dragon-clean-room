@@ -30,13 +30,24 @@ def railway(LAN):
             a=(x,-35.,LZ+q*hz); b_=(TX+sg*17.,RAIL-RD-1.2,LZ+q*3.4); L=math.dist(a,b_); add('raker',f'line.raker{nm}{q}',((a[0]+b_[0])/2,(a[1]+b_[1])/2,(a[2]+b_[2])/2),(L,2.4,2.4),0,on=[f'line.rim{nm}.shoe{q}'],col=(.30,.10,.07),g='line.rakers',ends3=(a,b_),fix=[f'line.rim{nm}.shoe{q}'],clear=['lantern.*',f'line.rim{nm}.leg*'])
         fr[TX+sg*17.]=(lambda nm:(lambda y,d:f'line.head{nm}'))(nm); add('beam',f'line.head{nm}',(TX+sg*17.,RAIL-RD-1.1,LZ),(9.6,2.2,2.2),90,on=[f'line.raker{nm}-1',f'line.raker{nm}1'],col=(.17,.10,.08),g='line.rakers',strong='steel',pin=['rail.4','rail.5'] if sg<0 else ['rail.5','rail.6'])      # bolted to the track: the two pairs of leaning legs push against each other through it, and not outwards on the tower
     xw=min(x for x in np.arange(-250,-150,1.) if all(float(ground(q,LZ))<RAIL+3 for q in np.arange(x,-150,1.))); xe=max(x for x in np.arange(150,250,1.) if all(float(ground(q,LZ))<RAIL+3 for q in np.arange(150,x,1.)))
-    # the first and the last span run 3.5 m on into the rock, each onto a block of concrete let into it. Before, there was nothing under their ends: they hung on the next span
-    for nm,x,sg in (('W',xw,-1),('E',xe,1)): add('foundation',f'line.end{nm}',(x+sg*3.5,RAIL-RD-1.25,LZ),(3.4,2.5,9.),0,on='rock',col=CONC,g=f'line.end{nm}'); fr[x+sg*3.5]=(lambda n_:(lambda y,d:n_))(f'line.end{nm}')
+    # the first and the last span run 3.5 m on into the rock, each cast to a block of concrete let into it and bolted down. There the rock takes the wind that blows along the track: 4.0 MN. A plain bearing slid, and the tall legs leant on the short ones next to the rock, W3 and E3, until those tipped
+    for nm,x,sg in (('W',xw,-1),('E',xe,1)):
+        e=(x+sg*5.3,RAIL-RD-1.25,LZ); add('foundation',f'line.end{nm}',e,(7.,2.5,9.),0,on='rock',col=CONC,g=f'line.end{nm}',anchor=True); P[-1]['bars']=24; fr[x+sg*3.5]=(lambda n_:(lambda y,d:n_))(f'line.end{nm}')      # 24 bars of 32 mm, 3 m deep: sum in SKELETON.md. Their heads show in a row on each side of the track
+        for i in range(24): dress((e[0]-3.2+.58*(i//2),RAIL-RD+.06,LZ+(4.25 if i%2 else -4.25)),(.22,.12,.22),0,2,(.17,.10,.08))
     RAILX=[xw-3.5,-179.,-146.,-95.,TX-rimx,TX-17.,TX+17.,TX+rimx,95.,146.,186.,xe+3.5]
     for i,(a,b_) in enumerate(zip(RAILX,RAILX[1:])): truss(f'rail.{i}',(a,LZ),(b_,LZ),RAIL,8.,RD,[fr[q](RAIL,RD) if q in fr else 'rock' for q in (a,b_)],train=True); P[IX[f'rail.{i}']]['street']='rail'; SPANS.append((f'rail.{i}',RAIL,round(b_-a,1)))
     # a gap between two spans over a pair of legs. Joined, they were one long beam on two bearings 1.8 m apart, and one was pressed while the other tore up, at 8 to 12 times its strength. Only over the start tower the track goes through: there it holds the leaning legs together
     for i in (0,1,2,3,6,7,8,9): P[IX[f'rail.{i}']].setdefault('clear',[]).append(f'rail.{i+1}')
-    for i,x in ((1,-179.),(2,-95.),(8,95.),(9,186.)): P[IX[f'rail.{i}']].setdefault('pin',[]).append(fr[x](RAIL,RD))      # a hinge at this end: the legs may sway along the track without bending the span
+    for i in (0,1,2,3,7,8,9,10): P[IX[f'rail.{i}']]['rho']=round(1.1+24.5*.2/RD,2)      # the steel and the bed of the track, 20 cm of concrete, inside the .5 m that is drawn. In bare steel the empty spans were so light that the storm tipped them on their bearings
+    P[IX['rail.0']].setdefault('fix',[]).append('line.endW'); P[IX['rail.10']].setdefault('fix',[]).append('line.endE')
+    for nm,a_,b_ in (('W3',0,1),('W2',1,2),('W1',2,3),('E3',10,9),('E2',9,8),('E1',8,7)):      # under each end of a span two cast shoes, far apart. One is a hinge, the other slides along the track: so the span can neither roll nor pull the shoes apart when the side wind bends it
+        x={'W3':-179.,'W2':-146.,'W1':-95.,'E3':186.,'E2':146.,'E1':95.}[nm]; B=P[IX[fr[x](RAIL,RD)]]; B['size']=(B['size'][0],B['size'][1]-.5,B['size'][2]); B['c']=(B['c'][0],B['c'][1]-.25,B['c'][2]); sg=-1 if nm[0]=='W' else 1
+        for r,dx in ((a_,sg*.9),(b_,-sg*.9)):
+            for q in (-1,1): add('foundation',f'line.shoe{nm}.{r}.{q}',(x+dx,RAIL-RD-.25,LZ+(-1.9 if q<0 else 2.4)),(1.75,.5,4.2 if q<0 else 3.2),0,on=[B['id']],col=(.17,.10,.08),g=f'line.shoe{nm}.{r}.{q}',strong='steel',fix=[B['id']])
+            R_=P[IX[f'rail.{r}']]; R_['on']=[f'line.shoe{nm}.{r}.{q}' for q in (-1,1)]+[o for o in R_['on'] if o!=B['id']]; R_.setdefault('pin',[]).append(f'line.shoe{nm}.{r}.-1')
+    for n in ('W1','W2','E1'):      # their feet go 3 m deeper into the rock: 4 m sheared under the tall legs in small blocks (147%)
+        for q in (-1,1): F_=P[IX[f'line.{n}.foot{q}']]; F_['size']=(F_['size'][0],F_['size'][1]+3.,F_['size'][2]); F_['c']=(F_['c'][0],F_['c'][1]-1.5,F_['c'][2])
+    F_=P[IX['line.W2.foot-1']]; F_['c']=(F_['c'][0]-.8,F_['c'][1],F_['c'][2]-.8)      # its south-east corner hung over the cliff, 9% of it. The leg stays where it is
     for sg,x in ((-1,xw),(1,xe)): dress((x+sg*1.5,RAIL+3.5,LZ),(11.,9.,5.),90,0,CONC); dress((x-sg*1.05,RAIL+3.2,LZ),(7.,6.6,.3),90,3,(.01,.01,.012)); hole(min(x,sg*250),max(x,sg*250),RAIL,RAIL+7,LZ-3.8,LZ+3.8,(.7,.4,.2))
     keep('railway',-250,250,RAIL-7,RAIL+7,LZ-5,LZ+5)
     for x in (-22,30,-6.6): dress((x,RAIL+1.9,LZ),(15.,3.3,2.9),0,11,(.45,.44,.42),dist=3)
