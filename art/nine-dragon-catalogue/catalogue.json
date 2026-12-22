@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T06:15:16.083739+00:00",
+  "updated": "2026-12-22T06:19:16.916503+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -3654,10 +3654,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-siltmark-pile-forest",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pile-forest-fen-stitch-rope-gangway-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-siltmark-pile-forest"
+      ]
     },
     {
       "id": "pile-forest.floodlight-frame",
@@ -3766,10 +3769,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fort-five-swallows",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fort-five-gates-shutter-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fort-five-swallows"
+      ]
     },
     {
       "id": "fort-ward.staff-locker",
@@ -3916,10 +3922,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/balcony-access",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-siltglaze-suspended-wall-bay-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/balcony-access"
+      ]
     },
     {
       "id": "hanging-wall.hanging-scaffold",
@@ -4209,10 +4218,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-wayfinding",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-cross-crossing-ledger-13-board-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-wayfinding"
+      ]
     },
     {
       "id": "cable-cross.waiting-shelter",
@@ -5763,10 +5775,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-studio-glass-canonical",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-studio-nine-first-call-reception-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-studio-glass-canonical"
+      ]
     },
     {
       "id": "studio-nine.director-chair",
@@ -6579,10 +6594,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-garden",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-cloudline-almanac-kiosk-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-garden"
+      ]
     },
     {
       "id": "cloud-terrace.terrace-path-lighting",
@@ -18446,10 +18464,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/instrument-artisan",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-riverstring-pipa-display-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/instrument-artisan"
+      ]
     },
     {
       "id": "instrument-artisan.arched-guzheng",
@@ -29705,6 +29726,128 @@
     }
   ],
   "packs": [
+    {
+      "name": "Pile Forest • Fen Stitch 11 rope gangway",
+      "desc": "Original-size sagging timber rope gangway from Pile Forest. Seventeen fitted wood treads, actual open slots, visible seated ties, raised near braid geometry and original near seat placement. Original Siltmark R2 shown in identical paired full/detail shots. Three reimported, validated LODs and eight labeled authentic WebGL boards. Static art, no traversal or collision setup.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pile-forest-fen-stitch-rope-gangway-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pile-forest-fen-stitch-rope-gangway-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pile-forest-fen-stitch-rope-gangway-v2-2.webp",
+        "previews/ultra-pile-forest-fen-stitch-rope-gangway-v2-3.webp",
+        "previews/ultra-pile-forest-fen-stitch-rope-gangway-v2-4.webp",
+        "previews/ultra-pile-forest-fen-stitch-rope-gangway-v2-5.webp",
+        "previews/ultra-pile-forest-fen-stitch-rope-gangway-v2-6.webp",
+        "previews/ultra-pile-forest-fen-stitch-rope-gangway-v2-7.webp",
+        "previews/ultra-pile-forest-fen-stitch-rope-gangway-v2-8.webp"
+      ]
+    },
+    {
+      "name": "Siltglaze • Suspended Façade Bay",
+      "desc": "Hanging Wall shell with two true window apertures, weathered masonry, fitted reveals and six courses of green ceramic. Three static tiers preserve the original 3.2-metre stack seam and original district window fit.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-siltglaze-suspended-wall-bay-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-siltglaze-suspended-wall-bay-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-siltglaze-suspended-wall-bay-v2-2.webp",
+        "previews/ultra-siltglaze-suspended-wall-bay-v2-3.webp",
+        "previews/ultra-siltglaze-suspended-wall-bay-v2-4.webp",
+        "previews/ultra-siltglaze-suspended-wall-bay-v2-5.webp"
+      ]
+    },
+    {
+      "name": "First Call • Studio Nine reception",
+      "desc": "Studio Nine’s curved Art Deco walnut counter rebuilt with real reeding, a bowed enamel sign, jade stone top and open rear cabinets. Three LODs preserve the exact placement. The original director chair is context only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-studio-nine-first-call-reception-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-studio-nine-first-call-reception-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-studio-nine-first-call-reception-v2-2.webp",
+        "previews/ultra-studio-nine-first-call-reception-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Riverstring | Carved Pipa and Cradle",
+      "desc": "Slender pear-shaped lute with an aged crowned paulownia belly, polished deep walnut bowl and curved pegbox, twenty-four raised frets, four genuine fixed courses, faux shell blossoms and suede-bound carved cradle. Matched to original distributed subject envelope; static visual art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-riverstring-pipa-display-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-riverstring-pipa-display-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-riverstring-pipa-display-v2-2.webp",
+        "previews/ultra-riverstring-pipa-display-v2-3.webp",
+        "previews/ultra-riverstring-pipa-display-v2-4.webp",
+        "previews/ultra-riverstring-pipa-display-v2-5.webp",
+        "previews/ultra-riverstring-pipa-display-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Crossing Ledger 13 • Cable Cross travel board",
+      "desc": "Freestanding transit wayfinding board with an original porcelain district schematic, pine-enamel case, glazed mount details, formed weather hood, two stone footings and a finished maintenance back. Three checked geometry tiers retain the exact donor envelope.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-cross-crossing-ledger-13-board-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cable-cross-crossing-ledger-13-board-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cable-cross-crossing-ledger-13-board-v2-2.webp",
+        "previews/ultra-cable-cross-crossing-ledger-13-board-v2-3.webp",
+        "previews/ultra-cable-cross-crossing-ledger-13-board-v2-4.webp",
+        "previews/ultra-cable-cross-crossing-ledger-13-board-v2-5.webp",
+        "previews/ultra-cable-cross-crossing-ledger-13-board-v2-6.webp",
+        "previews/ultra-cable-cross-crossing-ledger-13-board-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Five Gates • Fort Ward Street Shutter",
+      "desc": "Remastered closed Fort Ward timber shutter with ten separate walnut boards, oxide-red transverse straps, two open bronze D pulls, and a raised porcelain swallow. The original floor and back-plane locators, frame bounds, and Five Gates / Shutter 09 markings are preserved.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fort-five-gates-shutter-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-fort-five-gates-shutter-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-fort-five-gates-shutter-v2-2.webp",
+        "previews/ultra-fort-five-gates-shutter-v2-3.webp",
+        "previews/ultra-fort-five-gates-shutter-v2-4.webp",
+        "previews/ultra-fort-five-gates-shutter-v2-5.webp",
+        "previews/ultra-fort-five-gates-shutter-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Cloudline Almanac • Cloud Terrace observation kiosk",
+      "desc": "A curved teal lookout kiosk with an original fictional panorama, recessed bronze monocular, and low compass plinth. Three LODs preserve the exact donor footprint and open frame. Original scholar stone is context only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-cloudline-almanac-kiosk-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cloud-terrace-cloudline-almanac-kiosk-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cloud-terrace-cloudline-almanac-kiosk-v2-2.webp",
+        "previews/ultra-cloud-terrace-cloudline-almanac-kiosk-v2-3.webp"
+      ]
+    },
     {
       "name": "Crimson Petal • Merchant Lantern Stand",
       "desc": "A removable Black Lotus lacquer table with red and celadon paper lights, a hollow hand-shaped rose lotus lantern, brass fittings, and a bilingual sample label. Three verified static tiers preserve the exact old ground datum and module envelope.",
