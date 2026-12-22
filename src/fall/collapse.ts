@@ -25,7 +25,7 @@ const PULL = 9.81 / 30, DEBRIS = groups(G_DEBRIS, G_WORLD | G_PLATFORM | G_DEBRI
 export interface Block { x: number; y: number; z: number; hx: number; hy: number; hz: number; q: Quat; mass: number }
 export interface Part extends Block { /** the block of the building that it is, or is a bit of */ of: number }
 /** a building that can come down: its blocks, and which of them hold together. `solid`: false for the ground it stands on */
-export interface Stood { blocks: Block[]; joins: [number, number][]; solid: Uint8Array; /** how far its rubble may get: planes [x, z, d], and a place is inside where x*X + z*Z <= d. Beyond lies what must not be hit */ yard?: readonly (readonly [number, number, number])[]; /** the one heap that is left when all of it is down */ mound?: Mound }
+export interface Stood { blocks: Block[]; joins: [number, number][]; solid: Uint8Array; /** how far its rubble may get: planes [x, z, d], and a place is inside where x*X + z*Z <= d. Beyond lies what must not be hit */ yard?: readonly (readonly [number, number, number])[]; /** the one heap that is left when all of it is down */ mound?: Mound; /** where people shelter while the rest comes down: a box, and the blocks that make the room. As long as all of those stand, no rubble is laid through it */ rooms?: readonly { b: Step; by: readonly number[] }[] }
 export type Stage = 'lump' | 'bit' | 'heap';
 export interface Loose { readonly id: number; readonly of: string; stage: Stage; body: RAPIER.RigidBody; /** in the body's own axes */ parts: Part[]; mass: number; age: number; quiet: number; /** its speed a tick ago, and where it was */ vx: number; vy: number; vz: number; at: { x: number; y: number; z: number }; landed: boolean; /** hit hard: it breaks when its turn comes */ broken: boolean; /** at rest: part of the ground now */ still: boolean; /** how large its lumps were cut (m) */ cut: number; /** its share of the heap: cells and metres */ heap?: [string, number][] }
 
@@ -193,7 +193,11 @@ export class Collapse {
     for (const l of on) { if (!l.still) continue; l.still = false; this.unpile(l); this.rubble.splice(this.rubble.indexOf(l), 1); for (let i = 0; i < l.body.numColliders(); i++) this.wake(l.body.collider(i));
       if (this.loose.length + this.spare >= this.most()) { this.onBody(l, false); this.bury(l.body); continue; } l.quiet = l.age = 0; l.vx = l.vy = l.vz = 0; l.at = { ...l.body.translation() }; l.body.setBodyType(RAPIER.RigidBodyType.Dynamic, true); for (let i = 0; i < l.body.numColliders(); i++) l.body.collider(i).setCollisionGroups(DEBRIS); this.loose.push(l); this.of.set(l.body.handle, l); }
   }
-  private swap(l: Loose, out: [Stage, Part[], number][]): void { this.drop(l); out.forEach(([stage, p, cut], n) => this.make(l.of, stage, p, p[0].of + n * 31 + l.id, cut, l)); this.bury(l.body); }
+  private swap(l: Loose, out: [Stage, Part[], number][], laid = false): void {
+    this.drop(l); out.forEach(([stage, p, cut], n) => { const m = this.make(l.of, stage, p, p[0].of + n * 31 + l.id, cut, l);
+      // (what a lump is squashed to may reach through a wall into a room where people shelter. What is laid next is looked at there)
+      if (stage === 'heap' && !laid) { const at = { ...m.body.translation() }, q = { ...m.body.rotation() }; if (this.sheltered(m, { from: at, to: at, a: q, b: q })) { this.onClear(m); this.drop(m); this.bury(m.body); } } }); this.bury(l.body);
+  }
   /** It comes to rest, if something fixed carries it: what does is noted, so that it falls again when that goes. False: nothing does */
   private rest(l: Loose): boolean {
     const n = this.loose.indexOf(l), under: number[] = [], beside: number[] = []; if (n < 0) return false;
@@ -239,12 +243,19 @@ export class Collapse {
   /** it could not come to rest by itself */
   private lay(l: Loose): boolean { const at = this.place(l); if (!at) return false; this.laid(l, at); return true; }
   private laid(l: Loose, at: Spot): void {
-    if (l.parts.length > 1) { const u = l.body.rotation(), up = turn({ x: -u.x, y: -u.y, z: -u.z, w: u.w }, 0, 1, 0); this.swap(l, [['heap', [squash(l.parts, up)], l.cut]]); l = this.loose[this.loose.length - 1]; }
+    if (l.parts.length > 1) { const u = l.body.rotation(), up = turn({ x: -u.x, y: -u.y, z: -u.z, w: u.w }, 0, 1, 0); this.swap(l, [['heap', [squash(l.parts, up)], l.cut]], true); l = this.loose[this.loose.length - 1]; }
     const n = this.loose.indexOf(l); if (n < 0) return; for (let i = 0; i < l.body.numColliders(); i++) this.wake(l.body.collider(i));
     // thin side up, turned as it was; what is mostly air goes flat first
     const [p] = l.parts, h = [p.hx, p.hy, p.hz], thin = h.indexOf(Math.min(...h)), q = mul(l.body.rotation(), p.q), up = turn(q, thin === 0 ? 1 : 0, thin === 1 ? 1 : 0, thin === 2 ? 1 : 0), b = l.parts.length > 1 ? l.body.rotation() : mul(level(up), l.body.rotation()), t = l.body.translation(), c = l.parts.length > 1 ? this.bottom(l) - t.y : -h[thin] , drop = Math.max(0, t.y + c - at.y);
     this.loose.splice(n, 1); this.houses.get(l.of)?.air.delete(l); this.of.delete(l.body.handle); l.landed = l.still = true; l.body.setBodyType(RAPIER.RigidBodyType.Fixed, false); for (let i = 0; i < l.body.numColliders(); i++) l.body.collider(i).setCollisionGroups(0); this.rubble.push(l); this.lying.add(l.body.handle); this.pile(l, at); (this.on.get(at.on) ?? this.on.set(at.on, []).get(at.on)!).push(l);
-    this.sinking.set(l, { from: { ...t }, to: { x: at.x, y: Math.min(at.y - c, t.y), z: at.z }, a: { ...l.body.rotation() }, b, t: 0, for: Math.max(.25, Math.sqrt(2 * drop / 9.81), Math.hypot(at.x - t.x, at.z - t.z) / 8) });
+    const way = { from: { ...t }, to: { x: at.x, y: Math.min(at.y - c, t.y), z: at.z }, a: { ...l.body.rotation() }, b, t: 0, for: Math.max(.25, Math.sqrt(2 * drop / 9.81), Math.hypot(at.x - t.x, at.z - t.z) / 8) };
+    if (!this.sheltered(l, way)) { this.sinking.set(l, way); return; } this.onClear(l); this.unpile(l); this.rubble.splice(this.rubble.indexOf(l), 1); l.still = false; this.onBody(l, false); this.bury(l.body);
+  }
+  /** What is laid glides to its place through whatever stands. Would it come through a room where people shelter, on the way or at the end of it? */
+  private sheltered(l: Loose, s: { from: At; to: At; a: Quat; b: Quat }): boolean {
+    for (const h of this.houses.values()) for (const { b: r, by } of h.what.rooms ?? []) { if (by.some((i) => h.gone[i])) continue; const over = new RAPIER.Cuboid(r.hx, r.hy, r.hz), size = Math.hypot(r.hx, r.hy, r.hz), n = Math.min(40, 1 + Math.ceil(Math.hypot(s.to.x - s.from.x, s.to.y - s.from.y, s.to.z - s.from.z) / .4));
+      for (const p of l.parts) { const far = Math.hypot(p.hx, p.hy, p.hz), own = new RAPIER.Cuboid(p.hx, p.hy, p.hz); for (let i = 0; i <= n; i++) { const k = i / n, q = blend(s.a, s.b, k), o = turn(q, p.x, p.y, p.z), at = { x: s.from.x + (s.to.x - s.from.x) * k + o.x, y: s.from.y + (s.to.y - s.from.y) * k * k + o.y, z: s.from.z + (s.to.z - s.from.z) * k + o.z }; if (Math.hypot(at.x - r.x, at.y - r.y, at.z - r.z) < far + size && own.intersectsShape(at, mul(q, p.q), over, r, r.q)) return true; } } }
+    return false;
   }
   /** How far it still is to whatever really lies below: the heap only knows the volume. Then it drops that much, and nothing hangs. (What touches it from above or at its side holds nothing up: hence the `false` below, and a shape that is SLIM m slimmer) */
   private settle(l: Loose): boolean {

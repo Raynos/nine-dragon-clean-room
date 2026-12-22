@@ -1,5 +1,6 @@
 // The heap that a house leaves for good (B10a): one shape on every device, a way over it that he can walk, everything that fell inside its yard
 // and nothing beyond. The broken examples: a yard that isn't told lets pieces out, and steps laid as steep as the heap can't be climbed.
+import RAPIER from '@dimforge/rapier3d-compat';
 import { describe, expect, it } from 'vitest';
 import { M } from '../../src/metrics';
 import { G_PLATFORM, G_PLAYER, G_WORLD, Physics } from '../../src/core/physics';
@@ -58,6 +59,15 @@ describe('the heap that stays', () => {
       const up = walk(phys, [2, -8.5, 0], [[2, -6], [2, 0], [2, 6.4]]); if (up.reached < 3) shut.push(`${seed}: on the way he stops at v ${up.v.toFixed(1)}, ${up.y.toFixed(1)} m up`);
       const p = steps(m).find((s) => s.x * Math.sin(A) + s.z * Math.cos(A) > -.4)!, into = walk(phys, [2, -.3, p.y + p.hy + .1], [[-1, 0], [-1, 4]]); if (into.reached < 2) shut.push(`${seed}: into the opening he stops at u ${into.u.toFixed(1)} v ${into.v.toFixed(1)}`); phys.world.free(); }
     expect(shut).toEqual([]); expect(shown).toBeGreaterThan(40); expect(dust).toBeGreaterThan(0); // (what made way said so: it goes in dust)
+  }, 180_000);
+  // What is laid to rest glides through whatever stands: slabs came through the walls of the room at the Red Door's stair in 6 of 6 falls
+  for (const [name, limits] of Object.entries(LIMITS)) it(`${name}: nothing comes into a room where people shelter while the house falls above it; and it does when the room isn't told (the broken example)`, async () => {
+    const box = { x: 0, y: 4.3, z: 0, hx: 2.2, hy: 1.1, hz: 2, q: { x: 0, y: Math.sin(A / 2), z: 0, w: Math.cos(A / 2) } }, by = [5, 8, 9, 12];
+    const inside = async (told: boolean, seed: number): Promise<{ inn: number; rest: number }> => { const phys = await Physics.create(); phys.addStatic([{ x: 0, y: -1, z: 0, hx: 60, hy: 1, hz: 60 }]); const what: Stood = { ...tower(12), ...(told ? { rooms: [{ b: box, by }] } : {}) }, c = new Collapse(phys, limits), shape = new RAPIER.Cuboid(box.hx, box.hy, box.hz), inn = new Set<number>(); c.open('t', what);
+      for (let s = 0; s < 9; s++) c.fall('t', what.blocks.flatMap((_, i) => i >= 21 && Math.floor(i / 7) % 9 === (s + seed) % 9 ? [i] : []), false);
+      for (let k = 0; k < 60 * 90 && (c.busy || k < 30); k++) { c.tick(DT); phys.step(); const mine = new Map([...c.loose, ...c.rubble].map((l) => [l.body.handle, l.id])); phys.world.intersectionsWithShape(box, box.q, shape, (o) => { const l = mine.get(o.parent()?.handle ?? -1); if (l !== undefined) inn.add(l); return true; }); }
+      const rest = c.rubble.length; expect(by.some((i) => c.gone('t')[i])).toBe(false); phys.world.free(); return { inn: inn.size, rest }; };
+    let open = 0; for (const seed of [0, 2, 5]) { open += (await inside(false, seed)).inn; const r = await inside(true, seed); expect(r.inn).toBe(0); expect(r.rest).toBeGreaterThan(10); } expect(open).toBeGreaterThan(0);
   }, 180_000);
   it('without a yard they do go over the edge (the broken example)', async () => { expect((await drop(LIMITS.laptop, false, 0, 9)).ever).toBeGreaterThan(0); }, 120_000);
   it('says what still stands over the heap: a wall that no fall took with it, though every loose piece lies as it should (the broken example), and nothing once that goes too', async () => {

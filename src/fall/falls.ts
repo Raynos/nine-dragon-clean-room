@@ -11,7 +11,7 @@ type At = { x: number; y: number; z: number };
 export interface Heard { blast(at: At, size?: number): void; /** a post buckles, a wall breaks, and nobody blew it up */ snap?(at: At, size?: number): void; warn(at: At, secs?: number): void; land(at: At, kg: number, speed: number): void; tick(dt: number): void }
 
 /** how far a building's rubble may get, and the heap that is left of it for good (collapse.ts, Stood) */
-export type Room = Pick<Stood, 'yard' | 'mound'>;
+export type Room = Pick<Stood, 'yard' | 'mound' | 'rooms'>;
 /** set on a building, fired once */
 export interface Charge { readonly of: string; readonly blocks: readonly number[]; fire(): void }
 
