@@ -19,6 +19,7 @@ layers=2 runs the city again with every first cause made unbreakable. What still
 Writes OUT/first-causes.txt (the table), OUT/layerN.json (one entry a spot) and OUT/layerN.npz (block by block) and OUT/pushes.npz (every force in every joint in the first sum: python pushes.py show OUT PIECE). The run before is kept as OUT/before.json."""
 import collections, contextlib, io, json, os, re, resource, shutil, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.dont_write_bytecode = True; sys.path.insert(0, HERE)
+os.environ.setdefault('VECLIB_MAXIMUM_THREADS', '1')      # before numpy: see README.md
 import numpy as np, fastcore, leaning, lines, pushes, slide
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import connected_components, dijkstra
@@ -159,7 +160,7 @@ def gust(r): return 'IN A GUST' if r.nwind else 'UNDER A CROWD ON ONE SIDE'     
 def open_(r):
     """Is it an answer at all, and what does core.py say of the feet that lift in a gust? Without `verdict` a zero proves nothing."""
     c = r.c; of = lambda b: c.pieces[c.pc[b]]['id']; skid = np.flatnonzero(r.skids.any(0)); by = collections.Counter(group(of(c.jb[j])) for j in skid)
-    L = [] if r.verdict else ['NO VERDICT, so neither a zero nor the number is an answer: '+', '.join(w for w, x in (('cut off at the limit on rounds', r.stopped), (f'{len(r.norest)} buildings whose feet find no rest', r.norest), (f'{len(r.sunk)} feet sunk into what they stood on', r.sunk)) if x)]
+    L = [] if r.verdict else ['NO VERDICT, so neither a zero nor the number is an answer: '+', '.join(w for w, x in (('cut off at the limit on rounds', r.stopped), (f'{len(r.norest)} buildings whose feet find no rest', r.norest), (f'{len(r.sunk)} feet sunk into what they stood on', r.sunk), ('a gust sum of the last look has no end', r.gusts_last_[0] != r.gusts_last_[1])) if x)]
     L += [f'   no rest: {n}, in {"; ".join(w[:6])}' for n, w in list(r.norest.items())[:20]]+[f'   sunk: {of(c.jb[j])} by {1000*x[0]:.0f} mm, in {x[1]}' for j, x in sorted(r.sunk.items(), key=lambda q: -q[1][0])[:20]]
     return L+[f'Feet that touch and slide in a gust: {len(skid)}'+(', in '+', '.join(f'{n} {k}' for n, k in by.most_common(12)) if len(skid) else '')]
 
@@ -285,10 +286,8 @@ def check():
         print(f"{'with a rest between' if rest else 'hit by the mast'}: {int(t.sum())} table blocks fall, {len(L)} causes: {[(s['why'], s['blocks']) for s in L]}", '' if ok else '  WRONG: a victim is called a cause' if t.any() else '  WRONG: nothing fell on the table, so this checks nothing')
     # legs that slide in a storm: an answer as it is, none if the search for rest is cut short, none if a foot may not sink at all
     legs = {q[0]: q[1:] for q in both.feet_()}; deep = core.SUNK
-    class Short(Watch):
-        def _crowds(self): super()._crowds(); self.tries = 1
-    for what, seed, kind, sunk, want in (('as it is', 175, Watch, deep, ''), ('one try only', 175, Short, deep, 'no rest: '), ('every lifted foot counts as sunk', 178, Watch, -9., 'sunk: ')):
-        d, k = legs[f'random legs {seed}']; core.SUNK = sunk; c, k2 = both.made(core.City, d, k); r = kind(c, log=both.quiet, **k2); r.go(); L = open_(r); core.SUNK = deep; ok = r.verdict == (not want) and (any(want in x for x in L[1:]) and L[0].startswith('NO VERDICT') if want else 'NO VERDICT' not in L[0] and r.skids.any()); bad += not ok; print(f'legs in a storm, {what}: {" | ".join(L)[:260]}', '' if ok else '  WRONG')
+    for what, seed, kind, sunk, want in (('as it is', 175, Watch, deep, ''), ('one try only', 175, Watch, deep, 'no rest: '), ('every lifted foot counts as sunk', 178, Watch, -9., 'sunk: ')):
+        d, k = legs[f'random legs {seed}']; core.SUNK = sunk; c, k2 = both.made(core.City, d, k); tries = core.GUST_TRIES; core.GUST_TRIES = 1 if what == 'one try only' else tries; r = kind(c, log=both.quiet, **k2); r.go(); core.GUST_TRIES = tries; L = open_(r); core.SUNK = deep; ok = r.verdict == (not want) and (any(want in x for x in L[1:]) and L[0].startswith('NO VERDICT') if want else 'NO VERDICT' not in L[0] and r.skids.any()); bad += not ok; print(f'legs in a storm, {what}: {" | ".join(L)[:260]}', '' if ok else '  WRONG')
     print(bad, 'wrong'); return bad
 
 

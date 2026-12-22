@@ -26,20 +26,22 @@ FAULTS = {
     'k_hinge': ('a joint that begins to turn is not noticed', [(C, SAME, 'if (!memcmp(q->k+6*j, v, 32)) return;')]),
     'k_slide': ('a joint that begins to slide is not noticed', [(C, SAME, 'if (!memcmp(q->k+6*j, v, 8) && !memcmp(q->k+6*j+3, v+3, 24)) return;')]),
     'k_slip': ('a joint that gives lengthways is not noticed', [(C, SAME, 'if (!memcmp(q->k+6*j+1, v+1, 40)) return;')]),
-    'grip': ('a sliding foot whose grip changes from try to try in a gust is not noticed', [(C, SAME, 'if (!memcmp(q->k+6*j, v, 48) || (!whole && v[0] == q->k[6*j] && v[1] > 0 && q->k[6*j+1] > 0)) return;')]),
-    'may_lean_no4': ('joints leant on later are not in the order, and nobody makes a new one', [(Y, 'may = run.on | c.lean & ~run.tried & run.alive[c.jb] & run.alive[c.ja]; z', 'may = run.on.copy(); z'), (C, 'if (lost) return -4;', '')]),
+    'grip': ('a sliding foot whose grip changes from try to try in a gust is not noticed', [(C, SAME, 'if (!memcmp(q->k+6*j, v, 48) || (!whole && v[0] == q->k[6*j] && !memcmp(q->k+6*j+4, v+4, 16) && v[1] > 0 && q->k[6*j+1] > 0)) return;')]),
+    'grip_weight': ('the same in the sum under weight, where a foot slides too', [(C, SAME, 'if (!memcmp(q->k+6*j, v, 48) || (whole && v[0] == q->k[6*j] && !memcmp(q->k+6*j+4, v+4, 16) && v[1] > 0 && q->k[6*j+1] > 0)) return;')]),
+    'may_lean_no4': ('joints leant on later are not in the order, and nobody makes a new one', [(Y, 'may = run.on | c.lean & ~run.tried & run.alive[c.jb] & run.alive[c.ja] | run._open(); z', 'may = run.on.copy(); z'), (C, 'if (lost) return -4;', '')]),
+    'trembles': ('the solver gives another thirteenth digit each time', [(Y, "if K.keep_solve(q.p, len(idx), P(idx), x, m, place): raise RuntimeError('solve failed')", "if K.keep_solve(q.p, len(idx), P(idx), x, m, place): raise RuntimeError('solve failed')\n        np.ctypeslib.as_array(C.cast(x, C.POINTER(C.c_double)), (m*len(idx)*6,))[:] *= 1+1e-13*np.random.random()")]),
     'later_first': ('the load cases that were put off are filled in for the first step', [(Y, 'run.later = (s, u, u[1:].copy())', 'run.later = run.later or (s, u, u[1:].copy())')]),
 }
 
 
-def one(name, sets=('loose', 'feet', 'fooled')):
+def one(name, sets=('loose', 'legs', 'feet', 'fooled')):
     """What both.py says of a copy with this fault: '' if it finds nothing."""
     with tempfile.TemporaryDirectory(prefix='planted-') as box:
         new = box+'/collapse-fast'; shutil.copytree(HERE, new, ignore=shutil.ignore_patterns('__pycache__', '*.dylib', '*.so', '*.o', '.*')); [os.symlink(os.path.dirname(HERE)+'/'+f, box+'/'+f) for f in ('collapse', 'city')]
         for f, a, b in FAULTS[name][1]:
             s = open(f'{new}/{f}').read(); assert s.count(a) == 1, f'{name}: its place in {f} is found {s.count(a)} times, so mend planted.py: {a[:60]}'; open(f'{new}/{f}', 'w').write(s.replace(a, b))
         for s in sets:
-            r = subprocess.run([sys.executable, new+'/both.py', s], capture_output=True, text=True, env=dict(os.environ, PYTHONDONTWRITEBYTECODE='1')); hit = [l.strip() for l in r.stdout.splitlines() if l.startswith(('KINDER', 'differ', 'NO ANSWER'))]
+            r = subprocess.run([sys.executable, new+'/both.py', s], capture_output=True, text=True, env=dict(os.environ, PYTHONDONTWRITEBYTECODE='1')); hit = [l.strip() for l in r.stdout.splitlines() if l.startswith(('KINDER', 'differ', 'NO ANSWER', 'UNSTEADY'))]
             if hit: return f'{s}: {len(hit)} cities, first {hit[0][:110]}'
             if r.returncode: return f'{s}: ended with an error, which proves nothing: '+(r.stderr.strip().splitlines() or [''])[-1][:110] if name == 'none' else f'ERROR {s}: '+(r.stderr.strip().splitlines() or [''])[-1][:110]
     return ''

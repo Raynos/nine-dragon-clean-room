@@ -45,11 +45,19 @@ gets wrong too. Neither joins a cable thinner than about 7 cm: it is an input er
 test cities it calls 130 sounder than the repaired tester in `../collapse` does. Use
 `fastcore.py` above. `both.py` shows every difference.
 
-`both.py` runs seven sets and also compares the sums of every round and every gust.
-Rings is a round tower whose straight walls overlap at every corner. Loose has joints
-that slide, turn and give way lengthways. Feet holds the great arch, old and new, and
-200 random buildings on many legs in a storm. `planted.py` puts 17 known faults into
-copies of the solver and asks whether `both.py` notices each.
+`both.py` compares core.py and fastcore.py in eleven sets of small cities: who falls and
+when, every load, the sums of every round and every gust, and whether the run is an
+answer. New ones: joints that slide or give way, frames whose legs push apart, feet that
+lift and come down again, houses on many legs, walls cast together, a round tower, the
+great arch and the dam.
+
+Where feet lift or slide, an answer can hang on the last digit. There fastcore.py runs
+three times and must give the same bits. core.py runs with loads changed by a trillionth;
+if it then disagrees with itself, the case is listed as torn and does not count as the
+same. `planted.py` puts 19 known faults into copies and asks whether `both.py` sees each.
+
+Run core.py with VECLIB_MAXIMUM_THREADS=1. Without it Apple's solver gives other last
+digits each time; THREADS=1 does not help.
 
 `causes.py` ends itself above `most=` GB (16 if you say nothing), also while it reads
 the city, and names the line it was in. Its head says whether the run is an answer: `NO

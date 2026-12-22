@@ -63,8 +63,8 @@ class Kept:
         c = self.c; j = np.flatnonzero(may & ~c.earth); lab = core.connected_components(core.csr_matrix((np.ones(len(j), 'i1'), (c.ja[j], c.jb[j])), (c.nb, c.nb)), False)[1]; return float((np.bincount(lab[alive]).astype(float)**1.5).sum())
 
     def look(self, run):
-        """Before each round: has the city come apart enough for a new order? Only joints that hold, or may yet be leant on, count."""
-        c = self.c; may = run.on | c.lean & ~run.tried & run.alive[c.jb] & run.alive[c.ja]; z = self.size(run.alive, may); self.step = 0
+        """Before each round: has the city come apart enough for a new order? Only joints that hold, or may yet be leant on, or that weight has lifted and a gust may press shut again, count."""
+        c = self.c; may = run.on | c.lean & ~run.tried & run.alive[c.jb] & run.alive[c.ja] | run._open(); z = self.size(run.alive, may); self.step = 0
         if not self.lump or z < FEW*self.lump: self.order(run.alive, may); self.lump = z
 
     def order(self, alive, may):
