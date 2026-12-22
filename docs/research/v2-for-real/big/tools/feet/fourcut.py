@@ -65,14 +65,17 @@ def cut(d, City, pins=None):
     return d, dict(spots=[(name(a), name(b), round(w, 2)) for a, b, w in found], cut=sorted(own), left=sorted(left), blocks=[int(c.nb), int(new(d).nb if own else c.nb)])
 
 
-def move(d, City, pins, carriers, by):
-    """marks the carriers so that a core.py of movedcore.py moves their cuts. A pin that then lies on two blocks would clamp: that carrier keeps its cuts and is named. Back: moved, refused"""
+def move(d, City, pins, carriers, by, settle=()):
+    """marks the carriers so that a core.py of movedcore.py moves their cuts. A pin that then lies on two blocks would clamp: that carrier keeps its cuts and is named. Back: moved, refused.
+    settle: these also keep 2 m whole at each end, and between them get blocks half as long as before, 3 m at most; a floor none narrower than it is thick"""
     new = lambda: City(json.loads(json.dumps(d)), log=lambda *a: None); I = {p['id']: p for p in d['pieces']}; c = new(); n = np.bincount(c.pc, minlength=len(c.pieces)); on = {i for i in carriers if n[c.index[i]] > 1}; was = {tuple(q[:2]) for q in pins(c)}; no = []
-    for i in on: I[i]['moved'] = by
+    for i in on:
+        I[i]['moved'] = by
+        if i in settle: a = c.index[i]; h = c.half[np.flatnonzero(c.pc == a)[0]]; thick = float(c.psize[a][1]) if c.pieces[a]['kind'] == 'slab' else 0.; I[i]['settle'] = [2., *(max(min(3., float(h[m])), thick) for m in (0, 2))]
     while on:
         bad = {i for q in pins(new()) if tuple(q[:2]) not in was for i in q[:2] if i in on}
         if not bad: break
-        for i in bad: I[i].pop('moved'); on.remove(i); no.append(i)
+        for i in bad: I[i].pop('moved'); I[i].pop('settle', 0); on.remove(i); no.append(i)
     return sorted(on), sorted(no)
 
 

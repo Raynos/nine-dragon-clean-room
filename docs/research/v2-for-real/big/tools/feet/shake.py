@@ -4,7 +4,7 @@
     python shake.py file=FILE.json [...]   a group that lifted.py saved
     python shake.py check                  the cases it must get right
     python shake.py table FILE.json [...]  the table of what OUT=FILE.json has kept, hardest place first
-CITYWIND=FILE: with the wind each piece gets in the whole city (collapse-fast/citywind.py makes the file; it must be of the same city). CORE=FOLDER: another core.py. FAST=1: fastcore.py, quicker; the line says so, and only core.py itself decides. FOUR=1: beams and floors that carry a post over a gap cut into four blocks or more, see fourcut.py. MOVED=.5 (with FOUR=1 and CORE= a copy made by movedcore.py): one run with the cuts of those beams and floors moved by half a block, written beside the group's result in OUT, which must be there already. RUNS=5, BY=.001. RUNS=0: one full storm as drawn and no shaking, enough for a part; the five are for the Red Door and its neighbours (owner, 22 December).
+CITYWIND=FILE: with the wind each piece gets in the whole city (collapse-fast/citywind.py makes the file; it must be of the same city). CORE=FOLDER: another core.py. FAST=1: fastcore.py, quicker; the line says so, and only core.py itself decides. FOUR=1: beams and floors that carry a post over a gap cut into four blocks or more, see fourcut.py. MOVED=.5 (with FOUR=1 and CORE= a copy made by movedcore.py): one run with the cuts of those beams and floors moved by half a block, written beside the group's result in OUT, which must be there already. SETTLE=1 with it: only if something fell there, once more with whole ends and cuts of 3 m or less in the beams and floors under what fell. RUNS=5, BY=.001. RUNS=0: one full storm as drawn and no shaking, enough for a part; the five are for the Red Door and its neighbours (owner, 22 December).
 
 WHAT. One run as drawn, then five with the weight of every piece changed by about a thousandth, each piece by itself (normal spread: two in three by less, one in twenty by more than two), as the tester's maker does it, from fixed seeds 1 to 5: the same command gives the same five. Wind, crowd and strength stay. A run stands if nothing falls, the tester gives a verdict, calls the run repeatable, and no foot is left below the rock (lifted.py, KEEPS).
     stands 5 of 5    as drawn and in all five. "But close" beside it: its hardest place is over 90% of its limit
@@ -44,7 +44,7 @@ def once(c, seed, by=BY):
     if not hasattr(c, 'drawn_weight'): c.drawn_weight = c.dead.copy()
     c.dead = c.drawn_weight*(1+by*np.random.default_rng(seed).normal(size=len(c.pieces))[c.pc]) if seed else c.drawn_weight.copy()
     r = lifted.Look(c, log=lambda *a: None).go(); q = lifted.read(r); s = r.summary(); told = q['tester'] or {}
-    return dict(seed=seed, stands=q['say'] == 'KEEPS' and s.get('repeatable') is not False, say=q['say'], fell=q['fell'], of=q['of'], verdict=told.get('verdict'), repeatable=s.get('repeatable'), hardest=round(float(s['hardest'])*100, 1), where=hard(r), weak=weak(r))
+    return dict(seed=seed, stands=q['say'] == 'KEEPS' and s.get('repeatable') is not False, say=q['say'], fell=q['fell'], of=q['of'], verdict=told.get('verdict'), repeatable=s.get('repeatable'), hardest=round(float(s['hardest'])*100, 1), where=hard(r), weak=weak(r), down=sorted({c.pieces[i]['id'] for i in c.pc[~np.asarray(r.alive, bool) & ~c.isground]}))
 
 
 def shake(fresh, runs=RUNS, by=BY, patience=60.):
@@ -109,6 +109,11 @@ def opens(k, q):
 def top(q): return max(q['hardest'], (q.get('moved') or {}).get('hardest', 0) if moved(q) == 'ok' else 0)      # the higher of the two passes
 
 
+def settled(q):
+    """what became of a fall with moved cuts once the beams under it were cut finely between whole ends"""
+    s = q.get('settled'); return '' if not s else ', but nothing falls in the settled cut: the coarse cut did it' if s['stands'] else f", and {s['fell']} still fall in the settled cut: a fault, {s['where']}"
+
+
 def look(q):
     """why somebody should look closer"""
     if not q['say'].startswith('stands'): return ''
@@ -131,8 +136,8 @@ def lines(rows):
     S = sorted(rows.items(), key=lambda t: -top(t[1]))
     for k, q in S: out.append(f"| {(k[:22]+(' **' if k in STRICT else ' *' if q.get('bridges') else ''))[:24]:24s} | {O[k]:5s} | {look(q):11s} | {format(top(q), '4.0f')+'%' if not q['runs'][0]['fell'] else ' fell'} | {moved(q):6s} | {old(q):9s} |")
     f = lambda w: ', '.join(f'{i} {p}% {t}' for i, p, t in w[:8])+(f' and {len(w)-8} more' if len(w) > 8 else '')
-    if by('no'): out += ['', "Doesn't open:"]+[f"- {k}: "+(why(q) if not q['say'].startswith('stands') else f"stands as cut, but with the cuts moved: {moved(q)}, {q['moved']['where']}" if moved(q) not in ('ok', 'none') else f"{top(q):.0f}%, over the 85% it must keep, {q['runs'][0]['where']}") for k, q in S if O[k] == 'no']
-    if any(look(q) for _, q in S): out += ['', 'Look closer:']+[f"- {k}: "+'; '.join(x for x in (f"{moved(q)} with the cuts moved, {q['moved']['where']}" if look(q) in ('moved', 'both') else '', (f(q['runs'][0].get('weak') or []) or f"{q['hardest']:.0f}% {q['runs'][0]['where']}") if q['hardest'] > 85 else f"{top(q):.0f}% with the cuts moved, {q['moved']['where']}" if top(q) > 85 else '') if x) for k, q in S if look(q)]
+    if by('no'): out += ['', "Doesn't open:"]+[f"- {k}: "+(why(q) if not q['say'].startswith('stands') else f"stands as cut, but with the cuts moved: {moved(q)}, {q['moved']['where']}{settled(q)}" if moved(q) not in ('ok', 'none') else f"{top(q):.0f}%, over the 85% it must keep, {q['runs'][0]['where']}") for k, q in S if O[k] == 'no']
+    if any(look(q) for _, q in S): out += ['', 'Look closer:']+[f"- {k}: "+'; '.join(x for x in (f"{moved(q)} with the cuts moved, {q['moved']['where']}{settled(q)}" if look(q) in ('moved', 'both') else '', (f(q['runs'][0].get('weak') or []) or f"{q['hardest']:.0f}% {q['runs'][0]['where']}") if q['hardest'] > 85 else f"{top(q):.0f}% with the cuts moved, {q['moved']['where']}" if top(q) > 85 else '') if x) for k, q in S if look(q)]
     for w in sorted({f"Drawn at {q['drawn']}, city {q['city']}, tester {q['tester']}, wind {'as in the whole city' if q.get('wind') == 'city' else 'of the group alone'}, beams under posts {'in four blocks or more' if q.get('four') else 'as the tester cuts them'}" for q in rows.values()}): out.append('' if not w else '\n'+w)
     return '\n'.join(out)
 
@@ -147,8 +152,14 @@ def main(asked):
         if not f and not T.pick(g): print('NOTHING |', name, flush=True); continue
         if os.environ.get('MOVED'):
             if name not in rows: print('NO RESULT |', name, '| no pass as cut yet, so nothing to hold the moved cuts against', flush=True); continue
-            x = once(lifted.cut(T, g)[2], 0); w = lifted.sawn; m = rows[name]['moved'] = dict(by=float(os.environ['MOVED']), pieces=len(w['moved']), refused=w['refused'], **{k: x[k] for k in ('stands', 'say', 'fell', 'of', 'hardest', 'where', 'weak')})
-            print(f"MOVED {moved(rows[name]):8s}| {name[:40]} | {m['fell']} of {m['of']} fell | hardest {m['hardest']:.0f}% {m['where']} | cuts moved in {m['pieces']} pieces{', '+str(len(m['refused']))+' refused, a pin would clamp: '+' '.join(m['refused'][:4]) if m['refused'] else ''} | {tester} | {time.time()-t:.0f} s", flush=True); json.dump(rows, open(out, 'w'), indent=0); continue
+            key = 'settled' if os.environ.get('SETTLE') else 'moved'
+            if key == 'settled':
+                was = rows[name].get('moved') or {}; down = set(was.get('down', ())); under = sorted({a for a, b, _ in (rows[name].get('four') or {}).get('spots', ()) if a in down or b in down})
+                if not was.get('fell') or not rows[name]['say'].startswith('stands'): continue      # it falls as cut already: nothing to settle
+                if not 0 < len(under) <= 40: print(f"SETTLED | {name} | not asked: {len(under)} beams and floors under what fell, this pass is for 1 to 40", flush=True); continue
+                os.environ['SETTLE'] = '|'.join(under)
+            x = once(lifted.cut(T, g)[2], 0); w = lifted.sawn; m = rows[name][key] = dict(by=float(os.environ['MOVED']), pieces=len(w['moved']), refused=w['refused'], **{k: x[k] for k in ('stands', 'say', 'fell', 'of', 'hardest', 'where', 'weak', 'down')}); m.update(settled=len(under)) if key == 'settled' else None; os.environ.get('SETTLE') and os.environ.update(SETTLE='1')
+            print(f"{key.upper()} {moved(rows[name]) if key == 'moved' else 'ok' if m['stands'] else m['fell'] or 'open'!s:8s}| {name[:40]} | {m['fell']} of {m['of']} fell | hardest {m['hardest']:.0f}% {m['where']} | cuts moved in {m['pieces']} pieces{', '+str(len(m['refused']))+' refused, a pin would clamp: '+' '.join(m['refused'][:4]) if m['refused'] else ''} | {tester} | {time.time()-t:.0f} s", flush=True); json.dump(rows, open(out, 'w'), indent=0); continue
         q = shake((lambda: lifted.saved(f)) if f else (lambda: lifted.cut(T, g)[2])); sel = [] if f else T.pick(g); have = {x['id'] for x in sel}; braced = sorted({x['g'] for x in T.PC if x['id'] not in have and have & {*x['on'], *(x['fix'] if isinstance(x.get('fix'), list) else [])}}) if sel else []; q.update(four=lifted.sawn if not f else None, bridges=laden(sel), leftOut=braced, missing=len({o for x in sel for o in x['on'] if o != 'rock' and o not in have}), group=g, tester=tester, wind='city' if lifted.WIND and not f else 'own', drawn=os.environ.get('DRAWN') or V.get('commit', '?'), city=V.get('id', '?'))
         if q['missing'] and not q['runs'][0]['stands']: q['say'] = 'NOT ALONE'
         else: rows[name] = q
