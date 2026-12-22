@@ -29,8 +29,8 @@ export function stainAt(x: number, y: number, high: number, drips: readonly Drip
 }
 
 /** A plastered wall facing +z, from x 0 to `wide` and from the ground to `high`. */
-export function plaster(s: Shape, o: { wide: number; high: number; seed: number; drips: readonly Drip[]; /** metres between two points across; down it is two and a half times that */ step?: number; /** the paint, and what the sun has made of it here and there */ paint?: readonly [RGB, RGB]; /** no ground under it, so no damp: how high its foot is */ foot?: number; /** how much soot and damp it has gathered, 1 is a wall in the rain's way */ old?: number }): void {
+export function plaster(s: Shape, o: { wide: number; high: number; seed: number; drips: readonly Drip[]; /** metres between two points across; down it is two and a half times that */ step?: number; /** the paint, and what the sun has made of it here and there */ paint?: readonly [RGB, RGB]; /** no ground under it, so no damp: how high its foot is */ foot?: number; /** how much soot and damp it has gathered, 1 is a wall in the rain's way */ old?: number; /** the surface under the paint */ scan?: string }): void {
   const soft = clouds(dice(o.seed)), nx = Math.ceil(o.wide / (o.step ?? .036)), ny = Math.ceil(o.high / ((o.step ?? .036) * 2.5)), ids: number[] = [];
-  for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) { const x = o.wide * i / nx, y = o.high * j / ny, up = y + (o.foot ?? 0); ids.push(s.point([x, y, 0], [0, 0, 1], x, y, { scan: 'concrete-stained', tint: stainAt(x, up, o.high + (o.foot ?? 0), o.drips, soft, o.paint, o.old), grime: .3 }, o.high - y, y)); }
+  for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) { const x = o.wide * i / nx, y = o.high * j / ny, up = y + (o.foot ?? 0); ids.push(s.point([x, y, 0], [0, 0, 1], x, y, { scan: o.scan ?? 'concrete-stained', tint: stainAt(x, up, o.high + (o.foot ?? 0), o.drips, soft, o.paint, o.old), grime: .3 }, o.high - y, y)); }
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i, b = a + nx + 1; s.tri(ids[a], ids[a + 1], ids[b + 1]); s.tri(ids[a], ids[b + 1], ids[b]); }
 }

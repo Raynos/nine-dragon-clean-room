@@ -40,13 +40,13 @@ const LIT: RGB[] = [[1.5, .92, .46], [1.5, 1, .55], [1.45, 1.08, .7], [1.5, .8, 
 interface Stack { x0: number; x1: number; high: number; floor: number; from: number; steps: { y0: number; y1: number; out: number }[]; paint: Paint }
 /** A wall is a row of narrow houses that lean on each other. Each has its own width, height, floors and colour, and steps in
  *  and out as it climbs, because everybody built on top of somebody else. */
-function stacks(wide: number, high: number, r: () => number, foot = 3.2, skins = SKINS, /** how much the roofs differ, as a part of the height */ ragged = .3): Stack[] {
+function stacks(wide: number, high: number, r: () => number, foot = 3.2, skins = SKINS, /** how much the roofs differ, as a part of the height */ ragged = .3, /** metres that upper floors may stand out over the street */ most = 2.7): Stack[] {
   const out: Stack[] = [], h = wide / 2;
   for (let x = -h; x < h - .1;) {
     let w = 2 + r() * 1.7; if (h - x - w < 1.7) w = h - x;
     const skin = skins[Math.floor(r() * skins.length)], shade = 1.7 + r() * 1.2, floor = 2.45 + r() * .65, from = foot + r() * .5, top = high * (1.02 - ragged + r() * ragged), steps: Stack['steps'] = [];
     let y = from, stick = out.length % 2 ? 1.3 + r() * 1.1 : r() * .7;
-    while (y < top) { const y1 = y + floor * (1 + Math.floor(r() * 3)); steps.push({ y0: y, y1, out: stick }); y = y1; const by = (.45 + r() * .95) * (r() < .5 ? -1 : 1); stick = stick + by < 0 || stick + by > 2.7 ? stick - by : stick + by; stick = Math.min(2.7, Math.max(0, stick)); }
+    while (y < top) { const y1 = y + floor * (1 + Math.floor(r() * 3)); steps.push({ y0: y, y1, out: Math.min(most, stick) }); y = y1; const by = (.45 + r() * .95) * (r() < .5 ? -1 : 1); stick = stick + by < 0 || stick + by > 2.7 ? stick - by : stick + by; stick = Math.min(2.7, Math.max(0, stick)); }
     out.push({ x0: x, x1: x + w, high: y, floor, from, steps, paint: { scan: skin[0], tint: skin[1].map((c) => c * shade) as unknown as RGB, wet: .9, grime: skins === SKINS ? .6 : .75 } }); x += w;
   }
   return out;
@@ -72,8 +72,8 @@ export function patch(s: Shape, x: number, y: number, z: number, w: number, h: n
 }
 
 /** One far wall. `toEye` is the end of the wall (-1 or 1 along x) that faces those who walk up the street. */
-export function farWall(s: Shape, wide: number, high: number, seed: number, near: boolean, toEye: -1 | 0 | 1, shops = true, o: { skins?: Skin[]; /** in the sun: things hang on every bay, and awnings are hung by whoever asks */ day?: boolean; /** far off in the sun: what the near walls carry, at a tenth of the detail */ dots?: boolean } = {}): void {
-  const r = dice(seed + 400), row = stacks(wide, high, r, shops ? 3.2 : 0, o.skins, o.dots ? .13 : .3), paint = row[0].paint, h = wide / 2;
+export function farWall(s: Shape, wide: number, high: number, seed: number, near: boolean, toEye: -1 | 0 | 1, shops = true, o: { skins?: Skin[]; /** in the sun: things hang on every bay, and awnings are hung by whoever asks */ day?: boolean; /** far off in the sun: what the near walls carry, at a tenth of the detail */ dots?: boolean; /** metres that upper floors may stand out */ most?: number } = {}): void {
+  const r = dice(seed + 400), row = stacks(wide, high, r, shops ? 3.2 : 0, o.skins, o.dots ? .13 : .3, o.most), paint = row[0].paint, h = wide / 2;
   if (shops) s.quad([-h, 0, 0], [h, 0, 0], [h, 3.9, 0], [-h, 3.9, 0], paint);
   // a tower in the sun is a house first, and boxes hung on it second: two or three bays in a row share one flat wall
   const calm = new Set<Stack>(); if (o.dots) for (let i = 0; i < row.length;) { const m = 1 + Math.floor(r() * 2.4), of = row.slice(i, i + m); if (m > 1) for (const k of of) { calm.add(k); k.paint = of[0].paint; k.floor = of[0].floor; k.from = of[0].from; k.high = of[0].high; k.steps = of[0].steps.length > 2 ? [{ y0: k.from, y1: of[0].steps[of[0].steps.length >> 1].y0, out: .9 }, { y0: of[0].steps[of[0].steps.length >> 1].y0, y1: k.high, out: .4 }] : [{ y0: k.from, y1: k.high, out: .6 }]; } i += m; }
@@ -98,7 +98,7 @@ export function farWall(s: Shape, wide: number, high: number, seed: number, near
     for (let i = 0, m = 1 + Math.floor(e() * 3); i < m; i++) { const x = k.x0 + .1 + i * .13, c = e(); s.tube([[x, y, z + .07], [x, y + tall, z + .07]], .03 + e() * .035, { scan: 'metal-flaking', tint: c < .4 ? [1.5, 1.1, .85] : c < .7 ? [1.1, 1.4, 1.3] : [1.9, 1.9, 1.8], grime: .9 }, 6); s.box([x - .07, y + tall * .5, z], [x + .07, y + tall * .5 + .05, z + .13], { scan: 'metal-flaking', tint: [.7, .5, .4], grime: 1 }, { skip: 'z' }); }
     // bundles of wire under the ceiling, from house to house
     for (let i = 0, m = 2 + Math.floor(e() * 3); i < m; i++) { const h = y + tall - .2 - i * .05 - e() * .12, sag = .05 + e() * .22; s.tube(Array.from({ length: 5 }, (_, j): V3 => [k.x0 + W * j / 4, h - Math.sin(j / 4 * Math.PI) * sag, z + .06 + i * .02]), .011, { scan: 'plain', tint: [.025, .025, .028] }, 4); }
-    if (e() < .5) s.at([k.x0 + W * (.25 + e() * .5), y + .15, z], 0, () => airBox(s, { seed: n(), far: cheap }));
+    if (e() < .85) s.at([k.x0 + W * (.25 + e() * .5), y + .15, z], 0, () => airBox(s, { seed: n(), far: cheap }));
     if (e() < .42) s.at([mid, y + tall - .35, z], 0, () => washing(s, { wide: W * (.6 + e() * .3), seed: n(), far: cheap }));
     if (e() < .4) s.at([mid, y + .2, z], 0, () => greens(s, { wide: W * (.4 + e() * .4), seed: n(), far: cheap }));
     if (e() < .4) s.at([mid, y + tall * .78, z], 0, () => leanTo(s, { wide: W * (.6 + e() * .35), seed: n(), far: cheap }));

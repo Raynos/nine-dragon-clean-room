@@ -282,11 +282,12 @@ export function cooler(s: Shape): void {
 export function awning(s: Shape, o: { wide: number; out?: number; drop?: number; tint?: RGB; tin?: boolean }): void {
   const w = o.wide / 2, out = o.out ?? 1.25, drop = o.drop ?? .5, n = o.tin ? 1 : Math.max(2, Math.round(o.wide / .8)), paint = o.tin ? p('metal-sheet', o.tint ?? [.7, .6, .55], { wet: 1, grime: .8 }) : p('plaster-pink', o.tint ?? [.75, .25, .2], { wet: 1, grime: .5 });
   // cloth sags a little between its ribs, so its top is drawn in strips
+  // (two strips share the edge between them, or the lamps above shine through a slit)
   const sag = (i: number, t: number): number => o.tin ? 0 : -Math.sin(t * Math.PI) * .05 * (i % 2 ? 1 : .6);
   for (let i = 0; i < n; i++) for (let j = 0; j < (o.tin ? 1 : 3); j++) {
-    const m = o.tin ? 1 : 3, x0 = -w + o.wide * i / n, x1 = -w + o.wide * (i + 1) / n, t0 = j / m, t1 = (j + 1) / m, y = (t: number): number => -drop * t + sag(i, t), a: V3 = [x0, y(t1), out * t1], b: V3 = [x1, y(t1), out * t1], c: V3 = [x1, y(t0), out * t0], d: V3 = [x0, y(t0), out * t0];
+    const m = o.tin ? 1 : 3, x0 = -w + o.wide * i / n, x1 = -w + o.wide * (i + 1) / n, t0 = j / m, t1 = (j + 1) / m, y = (t: number, e: number): number => -drop * t + sag(e, t), a: V3 = [x0, y(t1, i), out * t1], b: V3 = [x1, y(t1, i + 1), out * t1], c: V3 = [x1, y(t0, i + 1), out * t0], d: V3 = [x0, y(t0, i), out * t0];
     s.quad(a, b, c, d, paint, { u0: x0, v0: -t1 * out, top: 9, base: 9 });
-    s.quad([x1, a[1] - .012, a[2]], [x0, a[1] - .012, a[2]], [x0, d[1] - .012, d[2]], [x1, d[1] - .012, d[2]], { ...paint, wet: 0, glow: o.tin ? 0 : .006 }, { top: 9, base: 9 });
+    s.quad([x1, b[1] - .012, b[2]], [x0, a[1] - .012, a[2]], [x0, d[1] - .012, d[2]], [x1, c[1] - .012, c[2]], { ...paint, wet: 0, glow: o.tin ? 0 : .006 }, { top: 9, base: 9 });
   }
   if (!o.tin) for (let i = 0; i < n * 2; i++) { const x0 = -w + o.wide * i / n / 2, x1 = x0 + o.wide / n / 2; // the hanging edge, in scallops
     s.quad([x0 + .02, -drop - .2, out + .015], [x1 - .02, -drop - .2, out + .015], [x1, -drop, out], [x0, -drop, out], paint); s.quad([x1 - .02, -drop - .2, out], [x0 + .02, -drop - .2, out], [x0, -drop, out - .01], [x1, -drop, out - .01], paint); }

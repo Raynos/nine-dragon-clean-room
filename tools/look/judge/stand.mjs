@@ -17,6 +17,9 @@ export function places(seed, count) {
   return Array.from({ length: count }, () => ({ eye: [(r() - .5) * 5, 1.62, 1 - r() * 58], yaw: (r() < .7 ? 0 : 180) + (r() - .5) * 90, pitch: r() * 22 - 4, fov: 62 }));
 }
 
+/** Under a dry awning in the deep street, looking up past its edge: cloth, lamps and black all in one frame. */
+export const AWNING = { eye: [4.9, 1.65, -4.1], yaw: 54, pitch: 14, fov: 78 };
+
 async function main() {
   const { values: arg } = parseArgs({ options: { at: { type: 'string' }, out: { type: 'string' }, random: { type: 'string', default: '8' }, seed: { type: 'string', default: '3' }, with: { type: 'string', default: '' }, hour: { type: 'string', default: 'deep' }, session: { type: 'string' } } });
   if (!arg.at || !arg.out || !arg.session) { console.error('usage: node tools/look/judge/stand.mjs --at http://localhost:<port>/look/ --out <folder> --session <a browser name of your own>'); process.exit(2); }
@@ -27,6 +30,7 @@ async function main() {
   const files = [], shoot = (name, how) => { ab('eval', `window.__camera.${how}.then(() => 'held')`); files.push(join(out, `${name}.png`)); ab('screenshot', files.at(-1)); };
   await open('&place=tower'); shoot('tower', "go('tower')");
   await open('&place=gorge'); shoot('gorge', "go('gorge')");
+  shoot('awning', `hold(${JSON.stringify(AWNING)})`);
   await open('&place=lane');
   for (const name of JSON.parse(JSON.parse(ab('eval', 'JSON.stringify(window.__camera.spots)')))) if (name !== 'tower' && name !== 'gorge') shoot(name, `go('${name}')`);
   places(Number(arg.seed), Number(arg.random)).forEach((p, i) => shoot(`random-${i + 1}`, `hold(${JSON.stringify(p)})`));

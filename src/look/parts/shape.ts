@@ -173,6 +173,17 @@ export class Shape {
   }
 
   /** The mesh. Points take 40 bytes each. */
+  /** Paints over what was drawn since `from` (`points` at that time): `how` gets a point's scan, tint and place, and gives back what changes. */
+  repaint(from: number, how: (scan: string, tint: readonly [number, number, number], at: V3) => { scan?: string; tint?: readonly [number, number, number]; grime?: number; wet?: number } | null): void {
+    for (let i = from; i < this.points; i++) {
+      const layer = this.s[i * 4]!, old = layer === 255 ? 'plain' : SCANS[layer]!.id, q = how(old, [this.c[i * 4]! * 2, this.c[i * 4 + 1]! * 2, this.c[i * 4 + 2]! * 2], [this.p[i * 3]!, this.p[i * 3 + 1]!, this.p[i * 3 + 2]!]); if (!q) continue;
+      if (q.scan && q.scan !== old && layer !== 255) { const to = layerOf(q.scan), k = SCANS[layer]!.metres / SCANS[to]!.metres; this.s[i * 4] = to; this.t[i * 2]! *= k; this.t[i * 2 + 1]! *= k; }
+      if (q.tint) for (let c = 0; c < 3; c++) this.c[i * 4 + c] = q.tint[c]! / 2;
+      if (q.wet !== undefined) this.c[i * 4 + 3] = q.wet; if (q.grime !== undefined) this.s[i * 4 + 1] = q.grime * 255;
+    }
+  }
+  get points(): number { return this.p.length / 3; }
+
   build(): THREE.BufferGeometry {
     const g = new THREE.BufferGeometry(), count = this.p.length / 3;
     g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3));

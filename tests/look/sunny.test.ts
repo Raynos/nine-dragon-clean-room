@@ -6,12 +6,12 @@ import { dice } from '../../src/look/stand/street';
 import { SUNNY_BOXES, SUNNY_SPOT, sunny } from '../../src/look/stand/sunny';
 import { awning } from '../../src/look/green/awning';
 
-const [walls, ground] = [0, 1].map(() => new Shape()) as [Shape, Shape], green = new Green(), linen = new Green(), sails = new Green();
-sunny(walls, ground, green, linen, sails);
+const [walls, ground] = [0, 1].map(() => new Shape()) as [Shape, Shape], green = new Green(), linen = new Green(), sails = new Green(), wares = new Green();
+sunny(walls, ground, green, linen, sails, true, wares);
 
 describe('the sunny street', () => {
   it('stays inside its budget of triangles', () => {
-    expect(walls.triangles + ground.triangles + green.triangles + linen.triangles + sails.triangles).toBeLessThan(900_000);
+    expect(walls.triangles + ground.triangles + green.triangles + linen.triangles + sails.triangles + wares.triangles).toBeLessThan(900_000);
   });
 
   it('draws only the awning by the lens fine', () => {
@@ -26,9 +26,16 @@ describe('the sunny street', () => {
     for (const [lo, hi] of SUNNY_BOXES) expect(x > lo[0] && x < hi[0] && y > lo[1] && y < hi[1] && z > lo[2] && z < hi[2]).toBe(false);
   });
 
+  it('leaves the palace free: nothing high stands before its wings', () => {
+    const before = (at: readonly number[]): number => { let n = 0; for (let i = 0; i < at.length; i += 3) if (Math.abs(at[i]!) < 9 && at[i + 1]! > 6 && at[i + 2]! < -34.5 && at[i + 2]! > -40.5) n++; return n; }, p = (walls as unknown as { p: number[] }).p;
+    expect(before(p)).toBe(0);
+    // what it must catch: the rows going on to the end, as they did
+    expect(before([...p, -5.2, 12, -38])).toBe(1);
+  });
+
   it('has no point that is not a number', () => {
     const bad = (s: Shape | Green): number => (s as unknown as { p: number[] }).p.filter((v) => !Number.isFinite(v)).length;
-    expect([walls, ground, green, linen, sails].map(bad)).toEqual([0, 0, 0, 0, 0]);
+    expect([walls, ground, green, linen, sails, wares].map(bad)).toEqual([0, 0, 0, 0, 0, 0]);
   });
 });
 

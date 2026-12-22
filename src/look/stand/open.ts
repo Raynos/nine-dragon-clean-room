@@ -13,6 +13,7 @@ import { SPOTS, WALL, lane, tower, wall, type Spot } from './street';
 import { CityAir, solidsOf } from '../light/air';
 import { toSun } from '../light/hours';
 import { GORGE_BOXES, GORGE_SPOT, GORGE_STEAM, gorge } from './gorge';
+import { goodsMaterial, goodsSheets } from '../green/goods';
 import { SUNNY_BOXES, SUNNY_CLOCK, SUNNY_SPOT, SUNNY_STEAM, sunny } from './sunny';
 import { clamp, mix, normalWorldGeometry, positionWorld, uniform, vec3 } from '../tsl';
 import { steamMesh } from '../parts/steam';
@@ -35,10 +36,10 @@ export async function openStand(canvas: HTMLCanvasElement, ask = new URLSearchPa
   const renderer = new THREE.WebGPURenderer({ canvas, antialias: false, trackTimestamp: ask.has('time') });
   renderer.toneMapping = THREE.NoToneMapping; renderer.shadowMap.enabled = has('shadows'); renderer.shadowMap.type = THREE.PCFShadowMap;
   await renderer.init();
-  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(60, 1, .08, 500), shape = new Shape(), street = new Shape(), green = new Green(), linen = new Green(), sails = new Green(), day = place === 'sunny';
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(60, 1, .08, 500), shape = new Shape(), street = new Shape(), green = new Green(), linen = new Green(), sails = new Green(), wares = new Green(), day = place === 'sunny';
   scene.background = new THREE.Color(.05, .085, .15);
   const set = SCANS.find((s) => s.id === ask.get('set')) ?? SCANS[0], ground = set.kind === 'paving', rack = place === 'wall';
-  if (place === 'gorge') gorge(shape, street); else if (day) sunny(shape, street, green, linen, sails, has('goods')); else if (place === 'tower') tower(shape); else if (rack) wall(shape, set, ask.get('side') !== 'today'); else lane(shape, street);
+  if (place === 'gorge') gorge(shape, street); else if (day) sunny(shape, street, green, linen, sails, has('goods'), wares); else if (place === 'tower') tower(shape); else if (rack) wall(shape, set, ask.get('side') !== 'today'); else lane(shape, street);
   const [scans, dirt, rooms, atlas] = await Promise.all([Scans.load(renderer, SCANS.map((s) => s.id), phone), dirtPictures(), roomPictures(), boardAtlas(shape.boards)]);
   // the city's own light on the deep street (?without=air: the plain one of this test ground, which the lane still has)
   const air = day || (place === 'gorge' && has('air')) ? new CityAir(renderer, scene, { solids: solidsOf(day ? SUNNY_BOXES : GORGE_BOXES), lamps: shape.lamps, clock: Number(ask.get('clock') ?? (day ? SUNNY_CLOCK : 16.8)), weather: has('rain') && !day ? 'rain' : 'dry', phone, without: new Set([...without, ...(day ? ['rain', 'mirror'] : [])].map((w) => ({ shadows: 'sun', lamps: 'near' })[w] ?? w)) }) : null;
@@ -50,16 +51,17 @@ export async function openStand(canvas: HTMLCanvasElement, ask = new URLSearchPa
   if (light && !has('shadows')) for (const l of light.spots) l.visible = false;
   // ?shared draws the same things out of shared buffers, as the game will
   const { SharedMeshes } = ask.has('shared') ? await import('../../draw/shared') : { SharedMeshes: null };
-  const add = (g: THREE.BufferGeometry, m: THREE.Material, shade = true): void => {
-    if (SharedMeshes) { const all = new SharedMeshes(m, { shadow: shade }); all.add(m.name, g, new THREE.Matrix4()); scene.add(all.group); return; }
-    const mesh = new THREE.Mesh(g, m); mesh.castShadow = mesh.receiveShadow = shade; mesh.frustumCulled = false; scene.add(mesh); };
+  const add = (g: THREE.BufferGeometry, m: THREE.Material, shade = true, casts = shade): void => {
+    if (SharedMeshes) { const all = new SharedMeshes(m, { shadow: casts }); all.add(m.name, g, new THREE.Matrix4()); scene.add(all.group); return; }
+    const mesh = new THREE.Mesh(g, m); mesh.castShadow = casts; mesh.receiveShadow = shade; mesh.frustumCulled = false; scene.add(mesh); };
   add(shape.build(), scanMaterial(scans, dirt, now));
   if (street.triangles) add(street.build(), scanMaterial(scans, dirt, now, mirror ? { mirror: mirror.read } : {}));
   let leaves: Leaves | null = null, washing: Leaves | null = null, sail: Leaves | null = null;
   if (day && air) { const way = toSun(air.hours.hour);
     if (sails.triangles) { sail = awningMaterial(await awningSheets(), { toSun: way }); add(sails.build(), sail.material); }
     if (linen.triangles) { washing = clothMaterial(await clothSheet(), { toSun: way }); add(linen.build(), washing.material); }
-    if (green.triangles) { leaves = leafMaterial(await leafSheet(), { toSun: way, calm: 1 }); add(green.build(), leaves.material); }
+    if (wares.triangles) add(wares.build(), goodsMaterial(await goodsSheets(), { calm: 1 }));
+    if (green.triangles) { leaves = leafMaterial(await leafSheet(), { toSun: way, calm: 1.35 }); add(green.build(), leaves.material, true, false); } // (their shadows would break the one clear edge on the ground)
   }
   const above = day && air ? air.hours.hour : null, high = above && uniform(new THREE.Vector3(...above.zenith)), low = above && uniform(new THREE.Vector3(...above.skyline));
   add(paneMesh(shape.panes), paneMaterial(rooms, dirt.noise, now, high && low && air ? (way) => mix(low, high, clamp(way.y, 0, 1)).mul(air.light.grids.air(positionWorld.add(normalWorldGeometry.mul(.6))).sky) : undefined), false);
@@ -71,8 +73,12 @@ export async function openStand(canvas: HTMLCanvasElement, ask = new URLSearchPa
   const dark = darkPicture(renderer, scene, camera, { phone, shade: has('shade'), glow: has('glow'), grade: has('grade'), steady: has('steady'), haze: has('haze') ? air ? air.haze?.apply : fog!.apply : undefined });
   // the sun wants another film than the deep: open shade, honest colours, no dark corners
   // (and hardly a glow: in the sun it was a grey veil over the whole street, blacks at 32 of 255 where the target has 21)
-  if (day) { const t = dark.tone; t.exposure.value *= 1.044; if (t.glow) { t.glow.value *= .75; t.glowFrom.value = 6; } t.contrast.value *= .638; t.saturation.value *= 1.22; t.corners.value *= .35; (t.shadow.value as THREE.Vector3).set(.98, 1, 1.05); (t.light.value as THREE.Vector3).set(1.01, 1, .97); }
+  if (day) { const t = dark.tone; t.exposure.value *= 1.044; if (t.glow) { t.glow.value *= .75; t.glowFrom.value = 6; } t.contrast.value *= .638; t.saturation.value *= 1.22; t.corners.value *= .35; (t.shadow.value as THREE.Vector3).set(.92, 1, 1.19); (t.light.value as THREE.Vector3).set(1.02, .995, 1.02); }
   air?.dress(dark);
+  // (house behind house across the drop: each paler than the one before it)
+  if (day && air?.haze) (air.haze.clear.value as THREE.Vector2).set(38, 150);
+  // one hard sun: its edge on the ground is a hand wide
+  if (day && air && !phone) { air.hours.sun.shadow.mapSize.setScalar(4096); air.hours.sun.shadow.radius = 1; }
   for (const clear of [wet, steam]) if (clear) dark.clear(clear.mesh.material as THREE.Material);
 
   const fixed = ask.get('size')?.split('x').map(Number);

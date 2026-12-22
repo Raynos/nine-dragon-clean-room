@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Shape } from '../../src/look/parts/shape';
-import { DOOR, arch, balcony, coveredBridge, door, hangSign, neonSign, pier, rail, shop, shutFront, towerRing, wallWith } from '../../src/look/parts/parts';
+import { DOOR, arch, awning, balcony, coveredBridge, door, hangSign, neonSign, pier, rail, shop, shutFront, towerRing, wallWith } from '../../src/look/parts/parts';
 import { GORGE_BOXES, GORGE_SPOT, gorge } from '../../src/look/stand/gorge';
 import { lane } from '../../src/look/stand/street';
 import { litBy } from '../../src/look/parts/steam';
@@ -38,6 +38,27 @@ describe('every part', () => {
   for (const [name, draw] of Object.entries(parts)) it(`${name} faces outwards`, () => expect(inside(drawn(draw))).toBeLessThan(.01));
   it('turned inside out would be caught', () => expect(inside(drawn((s) => s.quad([0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], { scan: 'plain' }, { normal: [0, 0, -1] })))).toBe(1));
   it('stays cheap: a shop under 4,000 triangles, a bridge under 4,000, a ring of doors and windows under 40,000', () => { expect(drawn(parts.shop).triangles).toBeLessThan(4000); expect(drawn(parts.bridge).triangles).toBeLessThan(4000); expect(drawn(parts.ring).triangles).toBeLessThan(40000); });
+});
+
+describe('the cloth of an awning', () => {
+  /** metres that the strips stand apart at their seams, at the worst place */
+  const slit = (at: ArrayLike<number>, normal: ArrayLike<number>): number => {
+    const seen = new Map<string, [number, number]>(); let worst = 0;
+    for (let i = 0; i < at.length / 3; i++) { const up = normal[i * 4 + 1]!; if (Math.abs(up) < 64) continue; const key = [Math.sign(up), at[i * 3]!.toFixed(3), at[i * 3 + 2]!.toFixed(3)].join(), y = at[i * 3 + 1]!, [lo, hi] = seen.get(key) ?? [y, y], next: [number, number] = [Math.min(lo, y), Math.max(hi, y)]; seen.set(key, next); worst = Math.max(worst, next[1] - next[0]); }
+    return worst;
+  };
+  const g = drawn((s) => awning(s, { wide: 3.4, out: 1.2, drop: .4 })).build(), at = Array.from(g.getAttribute('position').array), n = Array.from(g.getAttribute('normal').array);
+  it('is closed at every seam', () => expect(slit(at, n)).toBeLessThan(.001));
+  it('would be caught with one strip hung a centimetre lower, as it once was', () => { const torn = at.slice(); for (let i = 0; i < 24; i++) torn[i * 3 + 1]! -= .01; expect(slit(torn, n)).toBeGreaterThan(.009); });
+});
+
+describe('painting over', () => {
+  it('keeps the size of the scan in metres, and leaves alone what was there before', () => {
+    const s = new Shape(), wall = (scan: string): void => s.quad([0, 0, 0], [3, 0, 0], [3, 3, 0], [0, 3, 0], { scan, tint: [1, 1, 1] }); wall('roof-tin'); const from = s.points; wall('roof-tin');
+    s.repaint(from, (scan, t) => scan === 'roof-tin' ? { scan: 'metal-sheet', tint: [t[0] * 1.5, t[1], t[2]] } : null);
+    const plain = new Shape(); plain.quad([0, 0, 0], [3, 0, 0], [3, 3, 0], [0, 3, 0], { scan: 'metal-sheet', tint: [1.5, 1, 1] });
+    const [a, b] = [s.build(), plain.build()]; for (const name of ['uv', 'aTint']) { const [all, want] = [a, b].map((g) => Array.from(g.getAttribute(name).array)); all!.slice(want!.length).forEach((v, i) => expect(v).toBeCloseTo(want![i]!, 4)); expect(all!.slice(0, want!.length)).not.toEqual(want); }
+  });
 });
 
 describe('walls', () => {
