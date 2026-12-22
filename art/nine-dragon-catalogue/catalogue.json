@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T13:42:02.133765+00:00",
+  "updated": "2026-12-22T13:46:47.150303+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -11685,10 +11685,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "wearable or groom",
-      "scope": "Original independent skin-compatible garment or footwear design; one GLB and editable recipe; native motion samples on pinned CC0 adult fit body. Pack-specific remaining contact and coverage limits; no universal fit, cloth or gameplay certification.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-district-wardrobe-workroom",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-fogline-ticket-shirt-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-district-wardrobe-workroom"
+      ]
     },
     {
       "id": "people-wardrobe.market-apron",
@@ -11752,10 +11755,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "wearable or groom",
-      "scope": "Original independent skin-compatible garment or footwear design; one GLB and editable recipe; native motion samples on pinned CC0 adult fit body. Pack-specific remaining contact and coverage limits; no universal fit, cloth or gameplay certification.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-camellia-pattern-room",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/camellia-lane-camellia-dusk-wrap-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-camellia-pattern-room"
+      ]
     },
     {
       "id": "people-wardrobe.plain-work-boots",
@@ -11787,10 +11793,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "wearable or groom",
-      "scope": "Original independent skin-compatible garment or footwear design; one GLB and editable recipe; native motion samples on pinned CC0 adult fit body. Pack-specific remaining contact and coverage limits; no universal fit, cloth or gameplay certification.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-camellia-pattern-room",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/vermilion-shuttle-12-camellia-street-sneakers-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-camellia-pattern-room"
+      ]
     },
     {
       "id": "people-wardrobe.commuter-messenger-bag",
@@ -11914,10 +11923,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "wearable or groom",
-      "scope": "Original independent skin-compatible garment or footwear design; one GLB and editable recipe; native motion samples on pinned CC0 adult fit body. Pack-specific remaining contact and coverage limits; no universal fit, cloth or gameplay certification.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-weather-wardrobe",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-weather-knot-loom-scarf-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-weather-wardrobe"
+      ]
     },
     {
       "id": "people-wardrobe.fabric-face-covering",
@@ -16227,10 +16239,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-grain-sower-west-market-golden-harvest-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2"
+      ]
     },
     {
       "id": "shop-signs-v2.south-gate-tea",
@@ -21103,10 +21118,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terraces-landscape",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-briar-sun-pergola-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terraces-landscape"
+      ]
     },
     {
       "id": "tea-terraces-landscape.tiled-step-terrace",
@@ -31340,6 +31358,130 @@
     }
   ],
   "packs": [
+    {
+      "name": "Fogline Ticket Shirt 06 · Eighteen Steps",
+      "desc": "Exact Stone Steps cotton shirt remaster on the original 53-joint CC0 fit rig: natural ecru cotton, turned jade cuffs, stitched placket, genuine ticket pocket and tag. Native idle/walk/run proof and original shirt comparisons. Individually tuned three lattice density variants; no samples below −5mm in separately checked main panels on the original fit form. Garment only, no universal cloth or gameplay claim.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-fogline-ticket-shirt-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-eighteen-steps-fogline-ticket-shirt-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-eighteen-steps-fogline-ticket-shirt-v2-2.webp",
+        "previews/ultra-eighteen-steps-fogline-ticket-shirt-v2-3.webp",
+        "previews/ultra-eighteen-steps-fogline-ticket-shirt-v2-4.webp",
+        "previews/ultra-eighteen-steps-fogline-ticket-shirt-v2-5.webp",
+        "previews/ultra-eighteen-steps-fogline-ticket-shirt-v2-6.webp",
+        "previews/ultra-eighteen-steps-fogline-ticket-shirt-v2-7.webp",
+        "previews/ultra-eighteen-steps-fogline-ticket-shirt-v2-8.webp",
+        "previews/ultra-eighteen-steps-fogline-ticket-shirt-v2-9.webp",
+        "previews/ultra-eighteen-steps-fogline-ticket-shirt-v2-10.webp",
+        "previews/ultra-eighteen-steps-fogline-ticket-shirt-v2-11.webp"
+      ]
+    },
+    {
+      "name": "West Market • Grain Sower Golden Harvest board",
+      "desc": "Exact archived Golden Harvest rice-merchant sign. Original bilingual artwork relettered across three physically separated cedar planks, with the same footprint and thickly cast pinned rice relief. Three deterministic validated tiers and matched native archive/context/dusk proof. Strictly non-emissive static art; no backdrop or integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-grain-sower-west-market-golden-harvest-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-grain-sower-west-market-golden-harvest-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-grain-sower-west-market-golden-harvest-v2-2.webp",
+        "previews/ultra-grain-sower-west-market-golden-harvest-v2-3.webp",
+        "previews/ultra-grain-sower-west-market-golden-harvest-v2-4.webp",
+        "previews/ultra-grain-sower-west-market-golden-harvest-v2-5.webp",
+        "previews/ultra-grain-sower-west-market-golden-harvest-v2-6.webp",
+        "previews/ultra-grain-sower-west-market-golden-harvest-v2-7.webp",
+        "previews/ultra-grain-sower-west-market-golden-harvest-v2-8.webp",
+        "previews/ultra-grain-sower-west-market-golden-harvest-v2-9.webp",
+        "previews/ultra-grain-sower-west-market-golden-harvest-v2-10.webp",
+        "previews/ultra-grain-sower-west-market-golden-harvest-v2-11.webp",
+        "previews/ultra-grain-sower-west-market-golden-harvest-v2-12.webp",
+        "previews/ultra-grain-sower-west-market-golden-harvest-v2-13.webp",
+        "previews/ultra-grain-sower-west-market-golden-harvest-v2-14.webp"
+      ]
+    },
+    {
+      "name": "Camellia Lane • Vermilion Shuttle No. 12 sneakers",
+      "desc": "Distinct Camellia Pattern Room street sneaker remaster. Indigo sewn duck uppers, beaked red quarter panels, crossed real cotton laces, lined empty collars and separate ivory vulcanized sidewall over crepe sole. Original neutral 53-joint footwear bind preserved, newly authored three actual LODs and matched archive proof on a neutral fitting table. No body integration or animation clips.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/vermilion-shuttle-12-camellia-street-sneakers-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/vermilion-shuttle-12-camellia-street-sneakers-v2-1.webp",
+      "morePreviews": [
+        "previews/vermilion-shuttle-12-camellia-street-sneakers-v2-2.webp",
+        "previews/vermilion-shuttle-12-camellia-street-sneakers-v2-3.webp",
+        "previews/vermilion-shuttle-12-camellia-street-sneakers-v2-4.webp",
+        "previews/vermilion-shuttle-12-camellia-street-sneakers-v2-5.webp",
+        "previews/vermilion-shuttle-12-camellia-street-sneakers-v2-6.webp",
+        "previews/vermilion-shuttle-12-camellia-street-sneakers-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Knot Loom • Nine Dragon Weather Scarf",
+      "desc": "Exact-source weather-scarf revision with a fitted wool wrap, two formed lined indigo ends, 3D yarn fringe and woven copper bands. Three independently verified garment-only tiers on exactly the original 53-joint inverse binds, with native idle/walk/run sampling, repaired pinned undershirt layering and a matched rendered archival comparison. Not a universal fit or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-weather-knot-loom-scarf-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-city-weather-knot-loom-scarf-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-city-weather-knot-loom-scarf-v2-2.webp",
+        "previews/ultra-city-weather-knot-loom-scarf-v2-3.webp",
+        "previews/ultra-city-weather-knot-loom-scarf-v2-4.webp",
+        "previews/ultra-city-weather-knot-loom-scarf-v2-5.webp",
+        "previews/ultra-city-weather-knot-loom-scarf-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Camellia Dusk • Camellia Lane wrap skirt",
+      "desc": "Standalone weighted oxblood linen wrap with geometric piping, folded hem and original illustrated camellia weave. Three GLB tiers retain the exact 53-joint bind; native rest comparison and measured garment deformation, no bundled avatar.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/camellia-lane-camellia-dusk-wrap-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/camellia-lane-camellia-dusk-wrap-v2-1.webp",
+      "morePreviews": [
+        "previews/camellia-lane-camellia-dusk-wrap-v2-2.webp",
+        "previews/camellia-lane-camellia-dusk-wrap-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Briar Sun • Woven Bamboo Pergola",
+      "desc": "A bowed tea-terrace pergola made from genuinely woven split cane, knotted bamboo posts and tied curved ribs on stone plinths. Three static tiers preserve the original envelope and terrace placement.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-briar-sun-pergola-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-briar-sun-pergola-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-briar-sun-pergola-v2-2.webp",
+        "previews/ultra-briar-sun-pergola-v2-3.webp",
+        "previews/ultra-briar-sun-pergola-v2-4.webp",
+        "previews/ultra-briar-sun-pergola-v2-5.webp"
+      ]
+    },
     {
       "name": "Weather Wardrobe • Indigo Ferry 06 cotton face covering",
       "desc": "Exact P1 Weather Wardrobe covering, redesigned with real fitted indigo cotton pleats, closed natural lining and intact ear loops rerouted above and behind the pinna. Original head bind, actual 15 sampled idle/walk/run frames per tier on a private proof scene with no body shipped. Three validated runtime LODs and editable source, 11 labeled genuine WebGL proof photos with exact matched archive. No game integration.",
@@ -57174,6 +57316,29 @@
   ],
   "integrationHandoff": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/handoff-index.json",
   "verificationScenes": [
+    {
+      "name": "The Balance · Cloud Observatory",
+      "desc": "Five verified GLBs: Daymark compass terrace, Equinox Twin Pavilion, Double Fan rail, Pearl Ascent and Azure Loom. Real native rays recover the six original stair heights and actual compass recess. Geometry skyline, mountains and clouds are verification scenery. Standalone art; not a new pack count.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/verification-scenes/balance-cloud-observatory-art-proof.zip",
+      "previews": [
+        {
+          "path": "previews/balance-cloud-observatory-plaza.webp",
+          "label": "Cloud observatory terraces at player scale"
+        },
+        {
+          "path": "previews/balance-cloud-observatory-compass.webp",
+          "label": "Daymark compass rose alongside the Pearl Ascent"
+        },
+        {
+          "path": "previews/balance-cloud-observatory-ridge.webp",
+          "label": "Vertical skyline and the full Azure Loom landmark"
+        },
+        {
+          "path": "previews/balance-cloud-observatory-pavilion.webp",
+          "label": "Bronze pavilion and the paired stone weights"
+        }
+      ]
+    },
     {
       "name": "Fort Ward · East Kiln Passage",
       "desc": "Five source-pinned art models at street scale: East Kiln Arcade, Crimson Clover, Rainlark notice, Oxheart table and Foxglove cabinet. Native rays verify an open arch aperture and an unobstructed left visual channel. Original procedural room, floor and lighting are proof dressing only. Not gameplay or a new pack count.",
