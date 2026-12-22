@@ -1,6 +1,6 @@
 """The missing links that open the most streets.   JOIN_DIR=... CITY=city-XXXX.json OUTL=streets python missing.py [most=20] [try]      (after islands.py, homeways.py, plans.py)
 islands.py knows the shortest gap from every piece of ground to the next one, all the way to the start. This goes through that tree and always takes next what opens most for each link that has to be built: a street behind two gaps counts half as much as one behind a single gap.
-Streets are those of plans.py: rows of floors with a house front on them. Homes are counted as for the lock (homeways.py): only as high as he can climb. A house that two grounds touch counts once.
+Streets are those of plans.py that are rows of floors with a front on them; stairs and strips along a single wall don't count. Homes are counted as for the lock (homeways.py): only as high as he can climb. A house that two grounds touch counts once.
 Two lists, below and above the start, `most` links each. For each link: place on the ground he will have by then, the place across, metres along and up, what fits (a passage or a wall to take out, a bridge, a stair), streets, homes and mission places gained, the pieces on both sides and their owners, and "after", the link that has to come first.
 Then the same gaps by kind: one rule in the drawing repeats itself at every storey and every row, so one change there mends all of its gaps. A kind is a pair of names with their numbers taken out, the owner's group of pieces kept: how many gaps, their usual size, the streets and homes right behind them, and the largest three. All of a kind closed opens only what the links before them reach too.
 Writes missing.json. "try": a small street that hides a large one, and a middle one beside the start."""
@@ -38,6 +38,7 @@ if __name__=='__main__':
     for p in glob.glob(os.environ['OUTL']+'/street-*.json'):
         J=json.load(open(p)); assert J['city']==V['id'],f'{p} is of another join'
         for q in J['plans']:
+            if q['street'].startswith('along ') or q.get('stair'): continue      # ground along one wall, and flights: no street of their own in this count
             c=collections.Counter()
             for a,b in zip(q['way'],q['way'][1:]):
                 for t in (.2,.5,.8):
