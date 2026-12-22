@@ -6,7 +6,7 @@ import type { Front, FrontDoor, StreetPlan, WayPoint } from '../../look/street/p
 export const BRIDGES = [{ y: 22.5, z: 34 }, { y: 15, z: 68 }, { y: 7.5, z: 102 }] as const, DEEP = 3.4;
 /** half the street's width: under the bridges, and in the ward, which begins at `ward.from` */
 export const LANE = 3.5, WARD = { half: 4.5, from: 106, to: 135 } as const, /** how far back the houses go */ BACK = 10;
-/** how high he glides here if he holds the umbrella all the way: nothing hangs over the street from 7 m under this line upwards */
+/** how high he glides here if he holds the umbrella all the way: nothing hangs over the street from 6.5 m under this line upwards */
 export const glideAt = (z: number): number => { let y = 30, from = 0; for (const b of BRIDGES) if (z > b.z) { y = b.y; from = b.z; } return y - (z - from) * 0.221; };
 
 const ROWS: readonly [from: number, to: number, right: number, left: number][] = [[0.3, 15, 21, 24], [15, 30.5, 25, 20], [30.5, 37.5, 27, 27], [37.5, 51, 18, 21.5], [51, 64.5, 21, 17], [64.5, 71.5, 19.5, 19.5], [71.5, 85, 14.5, 17], [85, 98.5, 16.5, 12.5], [98.5, 106, 12.5, 12.5], [106, 121, 10.5, 13], [121, 135, 13, 10]];
@@ -20,4 +20,4 @@ const fronts = ROWS.flatMap(([from, to, right, left], i): Front[] => {
 });
 const at = (z: number, free: number): WayPoint => ({ at: [0, 0, z], free });
 /** the ward's own shops are shut or carried out: homes there, shops under the bridges */
-export const STREET: StreetPlan = { id: 'm4-ward', seed: 4409, way: [at(0.3, 5.4), at(WARD.from - 0.5, 5.4), at(WARD.from + 0.5, 7.2), at(WARD.to, 7.2)], fronts };
+export const STREET: StreetPlan = { id: 'm4-ward', seed: 4409, day: true, sky: (_x, z) => glideAt(z) - 6.5, way: [at(0.3, 5.4), at(WARD.from - 0.5, 5.4), at(WARD.from + 0.5, 7.2), at(WARD.to, 7.2)], fronts };

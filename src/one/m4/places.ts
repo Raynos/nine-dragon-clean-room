@@ -12,6 +12,8 @@ import { NAME, front } from '../m3/stair';
 import { COLD, GOLD, TEAL, WARM, lantern, neonSign, rail, window as pane } from '../../look/parts/parts';
 import { turn } from '../../core/physics';
 import { streetLook } from '../../look/street/look';
+import { wardRoofs } from '../../look/street/m4';
+import { cityBehind } from '../../look/street/m4-city';
 import { Set4 } from './build';
 import { drum } from './drum';
 import { P, type Paint, type RGB } from './paints';
@@ -28,7 +30,7 @@ export const ROOF = 30, HALF = 14;
 /** the covered stair into the hall */
 export const STAIR = { z: 134, n: 14, rise: 0.17, run: 0.42, half: 2.6, top: 14 * 0.17, end: 134 + 14 * 0.42 } as const;
 export const roofs: BuildPlace = async () => {
-  const s = new Set4(), { shape } = s, r = dice(44), street = streetLook(PLAN), far = HALF + 13;
+  const s = new Set4(), { shape } = s, r = dice(44), street = streetLook(PLAN, wardRoofs), far = HALF + 13;
   // the theatre, and its roof with the table
   s.box(-HALF, HALF, 0, ROOF - 0.4, -24, 0, P.plaster); s.floor(-HALF, HALF, ROOF, -24, 0, P.paving, 0.4);
   // the empty flat on the top landing, with a window for the lamp
@@ -49,9 +51,10 @@ export const roofs: BuildPlace = async () => {
   const { half, end, top } = STAIR;
   for (const [a, b] of [[-far, -half], [half, far]]) s.box(a, b, -0.6, 15, STAIR.z + 1, 151, P.plaster);
   s.box(-half, half, 5.2, 15, STAIR.z + 1, 151, P.plaster); s.box(-half - 0.6, half + 0.6, 4.9, 5.05, STAIR.z - 1.2, STAIR.z + 1, P.roof, { tone: 'pass' });
+  // (steps, ledge and walls go into one another: where they only met, the sun came through as a white line)
   // (a stone ledge on both sides of its foot, for bags: without it whoever came along the wall stood in a corner beside the steps)
-  for (const side of [-1, 1]) s.box(Math.min(side * half, side * WARD.half), Math.max(side * half, side * WARD.half), -0.6, 0.9, STAIR.z, STAIR.z + 1, P.stone);
-  s.stair(-half, half, 0, STAIR.z, 1, STAIR.n, STAIR.rise, STAIR.run, P.stone); s.floor(-half, half, top, end, 147, P.stone, 1); s.box(-half, half, top, 5.2, 146.6, 147, P.dark);
+  for (const side of [-1, 1]) s.box(Math.min(side * half, side * WARD.half), Math.max(side * half, side * WARD.half), -0.6, 0.9, STAIR.z, STAIR.z + 1.1, P.stone);
+  s.stair(-half - 0.1, half + 0.1, 0, STAIR.z, 1, STAIR.n, STAIR.rise, STAIR.run, P.stone); s.floor(-half - 0.1, half + 0.1, top, end, 147, P.stone, 1); s.box(-half, half, top, 5.2, 146.6, 147, P.dark);
   shape.at([0, top, 146.58], 180, () => shape.box([-0.9, 0, 0], [0.9, 2.3, 0.04], P.black)); for (const z of [STAIR.z + 2, end + 2]) s.lamp([-half + 0.25, 4.3, z], WARM, 9, 8);
   // (where nobody can run out of it)
   s.box(-far, far, 0, 40, 151, 152, P.plaster, { unseen: true });
@@ -60,12 +63,12 @@ export const roofs: BuildPlace = async () => {
   for (const [, x, z, , hx, hz, h] of ward) s.box(x - hx, x + hx, 0, h, z - hz, z + hz, P.wood, { unseen: true, clear: true });
   const kept = [...await roofLook(s, street.look), ...await household((put) => { for (const [name, x, z, t] of ward) put(name, [x, 0, z], t); for (const [x, z, t] of [[0.45 - wall, 108.1, 90], [0.45 - wall, 111.5, 80], [wall - 0.45, 114.4, 90]] as const) put('quilt', [x, 0.42, z], t); for (const [x, z, t] of [[0.4 - wall, 114.7, 30], [0.5 - wall, 116.5, 100]] as const) put('wood-stool', [x, 0, z], t); })];
   const plain = parts(s, {
-    things: [...street.things, ...kept, ...await prints([{ name: 'm4-ward', at: [0, 5.9, STAIR.z + 0.96], turn: 180, wide: 2.7, high: 0.89 }, { name: 'm4-letters', at: [-3.7, 1.75, STAIR.z + 0.96], turn: 180, wide: 0.6, high: 0.9 }, { name: 'm4-letter', at: [-half + 0.03, 2.2, STAIR.z + 2.4], turn: 90, wide: 0.2, high: 0.3 }])],
+    things: [...street.things, ...cityBehind(), ...kept, ...await prints([{ name: 'm4-ward', at: [0, 5.9, STAIR.z + 0.96], turn: 180, wide: 2.7, high: 0.89 }, { name: 'm4-letters', at: [-3.7, 1.75, STAIR.z + 0.96], turn: 180, wide: 0.6, high: 0.9 }, { name: 'm4-letter', at: [-half + 0.03, 2.2, STAIR.z + 2.4], turn: 90, wide: 0.2, high: 0.3 }])],
     lights: { clock: 14.5 },
     marks: { table: mark(0, ROOF, -14.4), start: mark(0, ROOF, -10), lamp: mark(4.4, ROOF, -6, PI / 2), edge: mark(0, ROOF, -1), ward: mark(0, 0, 118), stair: mark(0, 0, STAIR.z - 3), in: mark(0, top, 145), ...Object.fromEntries(BRIDGES.map((b, i) => [`bridge ${i + 1}`, mark(0, b.y, b.z)])) },
     box: { min: V(-WARD.half, -1, 107), max: V(WARD.half, top + 1.5, 146.5) },
   });
-  return { ...plain, look: { ...street.look, shapes: { ...street.look.shapes, all: s.shape } }, lamps: [...s.shape.lamps, ...street.lamps.filter((l) => l.at[1] < 5)], lens: street.lens.map((b) => ({ ...b, tone: 'wall' as const })) };
+  return { ...plain, look: { ...street.look, shapes: { ...street.look.shapes, all: s.shape } }, lamps: [...s.shape.lamps, ...street.lamps], lens: street.lens.map((b) => ({ ...b, tone: 'wall' as const })) };
 };
 
 // ---------------------------------------------------------------- the hall
