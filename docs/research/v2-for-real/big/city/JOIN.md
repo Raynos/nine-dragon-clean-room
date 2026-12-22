@@ -1588,6 +1588,25 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | hung streets | their beams go 3.8 m into the rock now, | under, 5604e013 |
 | | the pads hold by bolts alone: only Temple | |
 | | Street's have had a storm like that | |
+| **Upper half** | one storm, big blocks, on drawings near | upper, a list of |
+| | 9e81a72a that were never committed as such | 22 December |
+| u.carphall.0 | 97% with its eave, sheared | upper |
+| u.carp.4.2 | wall1 99% without wind, wall 91%; | upper |
+| and 2.0 | u.carp.2.0.wall 90% without wind | |
+| village planks | u.vplank133.1172 96%, slides; 139.1123 | upper |
+| | 87%; 89.1145 82% | |
+| u.ledge5, | 93%, slides; 82% | upper |
+| u.ledge2 | | |
+| u.vpath24 to | 90 to 91%, tips: the plank path into the | upper |
+| 31 | village | |
+| u.cloudbridge | 86%, tips, with its foot and pier | upper |
+| over the limit | u.roofwalk15 and 55, u.clE314h0, | upper; didn't |
+| | u.clE412h3 900%, bent; u.clW422h1 209%; | fall in the |
+| | u.engine4.raft 164%; u.tall6 160%; | storm |
+| | u.clE37h8 146%. Below it: u.E4f1l2 91% | |
+| no figure in | Gold Street, crown, rich towers, Kite | upper; older |
+| this tester | Roofs, beach, lanes, Goodnight Bridge, | testers only |
+| | upper walls, cliff homes in the east | |
 | whole city | diagonal wind isn't tested, only wind along | the tester |
 | | x and along z, both ways | |
 | whole city | the tester lets what topples pass through | the tester, seen at |
@@ -1603,6 +1622,16 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 
 | Part | What fails | Found by |
 |---|---|---|
+| u.watermain, | 63 of 400 fell in its group, 50 of them | upper |
+| stair landings | here; props since, not tested since | |
+| u.roofwalk2, | 11 of 5,575 fell, with the cliff house | upper |
+| 32, 43, 49, 80 | u.clW31h7; the houses are drawn anew, not | |
+| | tested since | |
+| u.way.*, rails | 34 of 3,082 fell, without wind; not | upper |
+| of u.laststair | tested since | |
+| u.beach.rib8 | seats sheared in round 8 of a whole-city | upper |
+| to 11 | storm, cause not known; alone 88% in an | |
+| | older tester | |
 | d.tie*, thin | 35 of 1,019 fell; mended, runs tonight | under, e41b4b3c |
 | towers' bridges | | |
 | Foundry, west | 227 of 8,130 fell under the old railway; | under, e41b4b3c |
