@@ -1,14 +1,13 @@
 import { expect, it } from 'vitest';
-import { grantReward } from '../../src/chapter/economy';
 import { RULES } from '../../src/combat/data';
-import { newGear, PERKS, perkOf, wear, wornOf, type RewardId } from '../../src/game/items';
+import { newGear, PERKS, perkOf, stow, UNIQUE_REWARDS, wear, wornOf, type RewardId } from '../../src/game/items';
 import { M } from '../../src/metrics';
 import { ring, type Ring } from './ring';
 
 function wearReward(r: Ring, id: RewardId, usePerk = true): void {
-  const gear = newGear(), reward = grantReward(gear, id)!;
-  expect(perkOf(reward.item)).toBe(PERKS[id].text);
-  expect(wear(gear, reward.item.id)).toBe(true);
+  const gear = newGear(), item = { id: gear.next++, ...UNIQUE_REWARDS[id] };
+  expect(stow(gear, item)).toBe(true); expect(perkOf(item)).toBe(PERKS[id].text);
+  expect(wear(gear, item.id)).toBe(true);
   const w = wornOf(gear, r.fighter.level);
   r.fighter.worn = usePerk ? w : { ...w, perks: [] };
 }
