@@ -1,0 +1,26 @@
+// D2, West Market, levels 1 to 3: Luk's porters and everything they carry.
+//
+//   Shape      one ledge road on a cliff: 75 m of rock on one side, the gorge on the other. Nothing here is square but the yard.
+//   Moving     along the edge, up by stairs and bamboo, down through a gate into a house that hangs below the street.
+//   Light      late sun across the gorge on the rock; after dark paper lanterns and bulbs, little neon.
+//   Landmark   the hoist, 20 m of bamboo with 市 on top. One sees it from the bridge and from over the gorge.
+//   Trade      what is weighed and carried: rice, tea, rope, baskets, fruit, dried fish. No cart can climb here.
+//   Runs it    Luk, head stair porter, 52, and his thirty porters. Paid when a load is sold.
+//   People     porters in rubber shoes with a towel on one shoulder, shopkeepers, whoever lives in the homes on the rock.
+//   Trouble    a toll on the stair, a gang that empties loads, water cans held back (Luk's three camps).
+//   Only here  carrying poles in their racks, loads in the air on the hoist, the public scale, homes hung over the shops.
+//   Sound      the hoist's wheel, prices called out, wind from the gorge.
+import type { Card } from '../../zone/city/district';
+import { GATE, HOIST, ROAD, SHELF, east, spot } from './where';
+
+const RAD = Math.PI / 180, mark = (s: number, q: number, turn: number) => { const [x, , z] = spot(s, q); return { at: { x, y: (q < -4 ? SHELF : ROAD) + .05, z }, facing: turn * RAD }; };
+export const card: Card = {
+  id: 'west-market', number: 2, name: 'West Market',
+  box: { min: { x: -246, y: 240, z: 94 }, max: { x: -196, y: 310, z: 176 } },
+  // the city's two plain towers with all that hangs on their fronts, and the ledges at their feet
+  covers: [{ min: { x: -234, y: 246, z: 105 }, max: { x: -213, y: 306, z: 126 } }, { min: { x: -241.5, y: 246, z: 151 }, max: { x: -224, y: 290, z: 166 } }],
+  spots: {
+    bridge: { at: { x: GATE.at[0] + 8, y: ROAD - .1, z: GATE.at[2] + 1.8 }, facing: 257 * RAD }, landing: mark(0, 1, east(0) + 180), yard: mark(-6, -9.6, east(-6)), scale: mark(-3.4, -6.4, east(0) + 180), hoist: mark(HOIST.s, HOIST.q + 3.4, east(HOIST.s) + 180),
+    rice: mark(1, -13.3, east(0)), tea: mark(6, -13.6, east(5)), noodles: mark(14, -5.6, east(14)), herbs: mark(-22, -7.2, east(-22)), roofs: mark(35, -7.6, east(35)), south: mark(-33, 0, east(-33) + 90), north: mark(38, 0, east(38) - 90), view: mark(6.8, 2.7, east(6)),
+  },
+};
