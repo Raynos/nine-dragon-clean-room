@@ -160,6 +160,19 @@ export class Baker {
       return most; });
   }
 
+  /**
+   * How much sky stands open round each cell: the mean of the air in the three by three cells about it and those above, 0 to 255.
+   * Whoever stands in a covered walk beside a wide drop looks out into the daylight all the same, and his eye goes by it.
+   */
+  airy(): Uint8Array<ArrayBuffer> {
+    const { nx, ny, nz } = this.block, { sky, full } = this, to = new Uint8Array(this.n);
+    for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      let sum = 0, n = 0; for (let c = Math.max(0, k - 1); c <= Math.min(nz - 1, k + 1); c++) for (let b = j; b <= Math.min(ny - 1, j + 1); b++) for (let a = Math.max(0, i - 1); a <= Math.min(nx - 1, i + 1); a++) { const v = (c * ny + b) * nx + a; if (full[v] <= 0.6) { sum += sky[v]; n++; } }
+      if (n) to[(k * ny + j) * nx + i] = Math.min(255, Math.round((sum / n) * 255));
+    }
+    return to;
+  }
+
   /** The block with its lowest cell at `low`. The same place, lamps and hour always give the same numbers. */
   bake(low: [number, number, number], lamps: Float32Array, power: Float32Array, sun: Sun, burns?: Float32Array): Baked {
     const t = performance.now(), { nx, ny, nz } = this.block, { n, full, lit, back, sky, zenith, way } = this, seen = this.sun;

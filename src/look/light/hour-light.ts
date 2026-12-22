@@ -5,7 +5,7 @@
 // Cost: one shadow pass of what stands within 70 m, and only in a frame where he has gone 4 m or the sun has moved a degree.
 import * as THREE from 'three/webgpu';
 import { Fn, clamp, dot, exp, length, max, mix, normalize, positionWorld, positionWorldDirection, pow, smoothstep, uniform, vec3 } from '../tsl';
-import { hourAt, lift, sunOf, another, type Hour } from './hours';
+import { filmAt, hourAt, lift, sunOf, another, type Hour } from './hours';
 import { WEATHER, under, type Weather } from './storm';
 import type { CityLight } from './light';
 import type { Haze } from './haze';
@@ -13,6 +13,11 @@ import type { Haze } from './haze';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
 const NEAR = 64;
+/** The day's film, against the deep's (dark.ts DARK): times its exposure, saturation, contrast, glow and dark corners, and from where the glow begins. Found by the look rows on the sunny street: open shade, honest colours, no veil. */
+export const DAY = { exposure: 1.044, saturation: 1.22, contrast: 0.638, corners: 0.35, glow: 0.75, glowFrom: 6, shadow: new THREE.Vector3(0.92, 1, 1.19), light: new THREE.Vector3(1.02, 0.995, 1.02) };
+type Own<T> = { node: { value: unknown }; own: T };
+export interface Film { corners: Own<number>; glow?: Own<number>; glowFrom?: Own<number>; shadow: Own<THREE.Vector3>; light: Own<THREE.Vector3> }
+const mixed = (a: number, b: number, k: number): number => a + (b - a) * k;
 
 export class HourLight {
   readonly sun = new THREE.DirectionalLight(0xffffff, 1);
@@ -23,6 +28,8 @@ export class HourLight {
   readonly home = uniform(1);
   /** the picture step's own exposure, saturation and contrast (`tone` of darkPicture), if the hour may lean them */
   tone?: { node: { value: unknown }; own: number }[];
+  /** the picture step's other numbers, if the day may lean them (`DAY`) */
+  film?: Film; private lean = 0;
   private readonly colour = uniform(new THREE.Color()); private readonly eye = uniform(new THREE.Vector3()); private readonly at = new THREE.Vector3(1e9, 0, 0); private readonly drawn = new THREE.Vector3();
   private readonly zenith = uniform(new THREE.Color()); private readonly skyline = uniform(new THREE.Color()); private readonly glow = uniform(new THREE.Color()); private readonly way = uniform(new THREE.Vector3(0, 1, 0));
   constructor(scene: THREE.Scene, private readonly light: CityLight, private readonly haze: Haze | null, shadow = 2048) {
@@ -44,9 +51,19 @@ export class HourLight {
     put(this.colour, h.sun); put(this.zenith, h.zenith); put(this.skyline, h.skyline); put(this.glow, h.glow); (this.way.value as THREE.Vector3).set(...sun.dir);
     const k = lift(h); light.thrown.value = h.thrown / k; put(light.round, h.round.map((v) => v / k)); light.grids.lift.value = k; light.daylight(h.day); put(light.sky, h.sky); put(light.ground, h.ground); this.sun.visible = true;
     if (haze) { put(haze.sky, h.sky.map((v, i) => v * h.air[i])); put(haze.tint, h.tint); put(haze.sunLight, h.sun); (haze.sunWay.value as THREE.Vector3).set(...sun.dir); haze.thick.value = 0.0011 * h.haze; (haze.clear.value as THREE.Vector2).set(...h.clear); haze.over.value = h.over; haze.seen.value = h.seen; (haze.deep.value as THREE.Vector3).y = h.mist; } this.home.value = h.home;
-    this.tone?.forEach((t, i) => { t.node.value = t.own * h.lens[i]; });
+    this.lens();
     if (another(light.sun, sun)) { light.sun = sun; light.again(); }
     this.at.setScalar(1e9);
+  }
+  /** Once a frame: how much sky stands open round the eye (CityLight.opens). The film follows as an eye does, in about two seconds; at once the first time. */
+  sees(open: number, dt: number): void {
+    if (!this.film) return; const to = filmAt(this.hour, open), next = dt > 0 ? this.lean + (to - this.lean) * (1 - Math.exp(-dt * 1.5)) : to;
+    if (Math.abs(next - this.lean) > 1e-4) { this.lean = next; this.lens(); }
+  }
+  private lens(): void {
+    const { hour: h, film: f } = this, k = f ? this.lean : 0, by = [DAY.exposure, DAY.saturation, DAY.contrast]; this.tone?.forEach((t, i) => { t.node.value = t.own * h.lens[i] * mixed(1, by[i], k); });
+    if (!f) return; f.corners.node.value = f.corners.own * mixed(1, DAY.corners, k); if (f.glow) f.glow.node.value = f.glow.own * mixed(1, DAY.glow, k); if (f.glowFrom) f.glowFrom.node.value = mixed(f.glowFrom.own, DAY.glowFrom, k);
+    for (const q of ['shadow', 'light'] as const) (f[q].node.value as THREE.Vector3).copy(f[q].own).lerp(DAY[q], k);
   }
   /** lightning: all that sees the sky, for a moment */
   strike(flash: number): void {

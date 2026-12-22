@@ -77,7 +77,7 @@ export class CityLight extends THREE.Light {
     this.worker.onmessage = this.quick.onmessage = ({ data }) => {
       if (data.did === 'roofs') this.roofed?.(data);
       else if (data.did === 'round') this.near.saw(data.lamp, data.map);
-      else { this.busy = false; this.took[data.which as 'fine' | 'coarse'] = data.ms; this.took.bakes++; this.grids[data.which as 'fine' | 'coarse'].take(data); if (data.open) { this.open = data.open; this.settle(); } }
+      else { this.busy = false; this.took[data.which as 'fine' | 'coarse'] = data.ms; this.took.bakes++; this.grids[data.which as 'fine' | 'coarse'].take(data); if (data.airy) this.airy = { sky: data.airy, low: data.low }; if (data.open) { this.open = data.open; this.settle(); } }
     };
     const boxes = upright(solids); this.worker.postMessage({ do: 'open', ...size, boxes, lamps: list } satisfies Ask); this.quick.postMessage({ do: 'open', ...size, boxes, lamps: list, quick: true } satisfies Ask);
   }
@@ -103,6 +103,12 @@ export class CityLight extends THREE.Light {
     const which = this.stale.coarse && !coarse.busy && (!coarse.low || !this.stale.fine || this.took.bakes % 2) ? 'coarse' : this.stale.fine && coarse.low !== null && !fine.busy ? 'fine' : null; if (!which) return;
     this.stale[which] = false; this.busy = true;
     this.send({ do: 'bake', which, low: which === 'fine' ? this.want : [-c.nx / 2, -c.ny / 2, -c.nz / 2], power: this.power.slice(), sun: this.sun, burns: this.burns });
+  }
+  private airy: { sky: Uint8Array; low: readonly number[] } | null = null;
+  /** how much sky stands open round a place, 0 to 1 (`Baker.airy`): 0.6 in a sunny street, 0.2 in a covered walk high over a drop, 0.07 at its bottom. 0 before the grids are in */
+  opens(p: { x: number; y: number; z: number }): number {
+    const { airy } = this, { cell, nx, ny, nz } = this.grids.coarse.block; if (!airy) return 0;
+    const at = (v: number, low: number, n: number): number => Math.min(n - 1, Math.max(0, Math.floor(v / cell) - low)); return airy.sky[(at(p.z, airy.low[2], nz) * ny + at(p.y, airy.low[1], ny)) * nx + at(p.x, airy.low[0], nx)] / 255;
   }
   /** when all that was asked for is in */
   settled(): Promise<void> { return new Promise((r) => this.waiting.push(r)); }

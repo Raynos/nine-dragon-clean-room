@@ -12,18 +12,23 @@ type N = any;
 
 /** seconds until the rings of a plunge are gone */
 export const RINGS = 4.5;
+/** the layer of what is seen in the mirror and nowhere else */
+const ONLY_HERE = 31;
 
 export class Mirror {
   private readonly node: N; private readonly y = uniform(0); private readonly on = uniform(0);
   /** seconds, and how hard it rains: rings on the water */
   readonly time = uniform(0); readonly rain = uniform(1);
   constructor(scene: THREE.Scene, size = 0.5) { this.node = reflector({ resolutionScale: size, generateMipmaps: true, bounces: false } as never); this.node.target.rotateX(-Math.PI / 2); scene.add(this.node.target); this.lay(null);
-    const { reflector: own } = this.node, draw = own.updateBefore.bind(own) as (frame: unknown) => unknown;
+    const { reflector: own } = this.node, draw = own.updateBefore.bind(own) as (frame: unknown) => unknown, eye = own.getVirtualCamera.bind(own) as (c: THREE.Camera) => THREE.Camera;
+    own.getVirtualCamera = (c: THREE.Camera): THREE.Camera => { const v = eye(c); v.layers.enable(ONLY_HERE); return v; };
     own.updateBefore = (frame: unknown): unknown => { const seen = [...this.worn].filter((m) => m.visible); for (const m of seen) m.visible = false; try { return draw(frame); } finally { for (const m of seen) m.visible = true; } };
   }
   private readonly worn = new Set<THREE.Material>();
   /** Say so of every material that reads this mirror, when there is more than one: none may stand in the mirror's own picture (three hides only the one it draws first, and the chip then refuses the whole picture). Water says it itself. */
   wears(m: THREE.Material): THREE.Material { this.worn.add(m); return m; }
+  /** This and all that hangs on it is seen in the mirror and nowhere else: whoever looks up finds nothing there. It throws no shadow. On phones, which have no mirror, it is not seen at all. */
+  onlyHere(o: THREE.Object3D): void { o.traverse((x) => { x.layers.set(ONLY_HERE); x.castShadow = false; }); }
   /** Lay it on a height, or put it away. Away it costs nothing. */
   lay(y: number | null): void { const t = this.node.target as THREE.Object3D; this.on.value = y === null ? 0 : 1; t.visible = y !== null; this.node.reflector.forceUpdate = false; if (y !== null) { this.y.value = y; t.position.y = y; t.updateMatrixWorld(); } this.height = y; }
   height: number | null = null;

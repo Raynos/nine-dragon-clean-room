@@ -52,9 +52,13 @@ export class CityAir {
   weather(): { wet: N; power: N; cut: N; home: N } { const wet: N = this.wet; return { wet: this.rain ? wet.mul(mix(0.34, 1, this.rain.wets(positionWorld))) : wet, power: this.power.at(positionWorld).mul(this.burns(positionWorld)), cut: this.power.at(positionWorld), home: this.hours.home }; }
   /** TSL: the lamps' own rule (hours.ts `burning`) for what glows: windows and signs go out where the day is bright. Read in the wide grid, once a corner. */
   private burns(p: N): N { const { light } = this, day: N = max(light.grids.coarse.at('bounce', p).a, 0).mul(light.day); return vertexStage(float(1).sub(smoothstep(DAYLIGHT[0], DAYLIGHT[1], day))); }
-  private hold: ((much: number) => void) | null = null; private held = 0;
+  private hold: ((much: number) => void) | null = null; private held = 0; private seen = false;
   /** After darkPicture: the hour leans its lens, and rain writes no slopes or speeds. */
-  dress(dark: { tone: Record<string, N>; clear(m: THREE.Material): void; hold?(much: number): void }): void { this.hold = (much) => dark.hold?.(much); this.hours.tone = ['exposure', 'saturation', 'contrast'].map((k) => ({ node: dark.tone[k], own: dark.tone[k].value as number })); this.hours.set(this.hours.clock, this.storm.now); for (const m of this.rain?.meshes ?? []) dark.clear(m.material as THREE.Material); this.rain?.dress(); }
+  /** `film`: the picture's film leans to the day's where the sky stands open; leave it out if the place has set a film of its own. */
+  dress(dark: { tone: Record<string, N>; clear(m: THREE.Material): void; hold?(much: number): void }, film = false): void {
+    const own = <T>(k: string, take: (v: N) => T): { node: N; own: T } => ({ node: dark.tone[k], own: take(dark.tone[k].value) }), one = (v: N): number => v as number, copy = (v: N): THREE.Vector3 => (v as THREE.Vector3).clone();
+    if (film) this.hours.film = { corners: own('corners', one), shadow: own('shadow', copy), light: own('light', copy), ...(dark.tone.glow ? { glow: own('glow', one), glowFrom: own('glowFrom', one) } : {}) };
+    this.hold = (much) => dark.hold?.(much); this.hours.tone = ['exposure', 'saturation', 'contrast'].map((k) => ({ node: dark.tone[k], own: dark.tone[k].value as number })); this.hours.set(this.hours.clock, this.storm.now); for (const m of this.rain?.meshes ?? []) dark.clear(m.material as THREE.Material); this.rain?.dress(); }
 
   /** Once a frame, before it is drawn. */
   follow(camera: THREE.PerspectiveCamera, dt: number): void {
@@ -64,6 +68,7 @@ export class CityAir {
     storm.tick(dt); this.wet.value = storm.wet; hours.strike(storm.flash);
     if (rain) { const [x, z] = leanOf(storm.now); rain.hard.value = storm.now.rain; (rain.lean.value as THREE.Vector2).set(x, z); (rain.sky.value as THREE.Color).copy(light.sky.value as THREE.Color); rain.follow(eye, dt); }
     if (mirror) { mirror.time.value += dt; mirror.rain.value = storm.now.rain; const y = this.floor(eye.y); if (y !== mirror.height) mirror.lay(y); }
+    if (light.grids.coarse.low) { hours.sees(light.opens(eye), this.seen ? dt : 0); this.seen = true; }
     hours.follow(eye); if (haze) { haze.dim.value = power.dark ? 1 : 0; haze.follow(camera, dt); } light.follow(eye, dt);
   }
   /** Are both grids in, and wholly written? No photograph before that. */

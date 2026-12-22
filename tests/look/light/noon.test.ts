@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { Baker, type Block } from '../../../src/look/light/bake';
 import { Boxes, upright } from '../../../src/look/light/boxes';
-import { burning, hourAt, lift, sunOf, type Hour } from '../../../src/look/light/hours';
+import { burning, filmAt, hourAt, lift, sunOf, type Hour } from '../../../src/look/light/hours';
 import { WEATHER, under } from '../../../src/look/light/storm';
 
 const COARSE: Block = { cell: 5.4, nx: 40, ny: 24, nz: 40 }, FINE: Block = { cell: 1.5, nx: 40, ny: 24, nz: 40 };
@@ -25,6 +25,13 @@ describe('noon', () => {
     expect(all[1].blue).toBeLessThan(1.1);
     // the broken twin: thrown light held as low as at night
     expect(shade({ ...hourAt(12.5), thrown: hourAt(22).thrown, round: [0, 0, 0] }).wall / all[1].sun).toBeLessThan(0.1);
+  });
+});
+describe('the film', () => {
+  it('is the day\'s in an open street, and stays the deep\'s under a wide roof, at night and in the rain', () => {
+    const open = (boxes: typeof street): number => { const b = new Baker(COARSE, new Boxes(upright(boxes)), new Map()); b.bake([-20, -4, -20], new Float32Array(0), new Float32Array(256).fill(1), sunOf(hourAt(12.5))); return b.airy()[(20 * COARSE.ny + 4) * COARSE.nx + 20] / 255; };
+    const sunny = open(street), roofed = open([...street, { x: 0, y: 17, z: 0, hx: 90, hy: 1, hz: 90 }]), noon = hourAt(12.5);
+    expect(filmAt(noon, sunny)).toBeGreaterThan(0.75); expect(filmAt(noon, roofed)).toBe(0); expect(filmAt(hourAt(22), sunny)).toBe(0); expect(filmAt(under(noon, WEATHER.rain), sunny)).toBe(0);
   });
 });
 describe('lamps by day', () => {

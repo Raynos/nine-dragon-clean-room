@@ -35,7 +35,7 @@ async function open(): Promise<void> {
   if (shape.bills.length) add(billMesh(shape.bills), await billMaterial(dirt.noise, now));
   if (ground.water) { const { wide, long, y } = ground.water, water = new THREE.Mesh(new THREE.PlaneGeometry(wide, long + 8).rotateX(-Math.PI / 2).translate(wide / 2, 0, -long / 2 + 4), mirror && rain ? mirror.water(light.grids, (p) => rain.falls(p)) : new THREE.MeshBasicNodeMaterial({ color: 0x020304 })); water.position.y = y; scene.add(water); }
   const dark = darkPicture(renderer, scene, camera, { phone, shade: has('shade'), glow: has('glow'), grade: has('grade'), steady: has('steady'), haze: haze?.apply });
-  air.dress(dark);
+  air.dress(dark, true);
   // the look rows' people and steam, on their street
   const deep = ask.get('place') === 'gorge', steam = deep && has('steam') ? steamMesh(GORGE_STEAM, shape.lamps, dirt.noise, (p: Any) => { const a = light.grids.air(p); return (light.sky as Any).mul(a.sky.mul(.55).add(a.zenith.mul(.25))); }, (p: Any) => power.at(p)) : null; if (steam) { scene.add(steam.mesh); dark.clear(steam.mesh.material as THREE.Material); }
   const people = deep && has('people') ? await gorgePeople(scene, camera, { boxes: GORGE_BOXES, power: now.power }) : null; for (const m of people?.clear ?? []) dark.clear(m); let seconds = 0;

@@ -21,7 +21,7 @@ onmessage = ({ data: q }: MessageEvent<Ask>): void => {
   else if (q.do === 'boxes') {
     boxes = new Boxes(q.boxes); fine?.stand(boxes); coarse?.stand(boxes); const w = q.where;
     for (const n of [...round.keys()]) { const o = n * LAMP, r = lamps[o + 3]; if ([0, 1, 2].every((a) => lamps[o + a] + r >= w[a] && lamps[o + a] - r <= w[a + 3])) round.delete(n); }
-  } else if (q.do === 'bake') { const b = (q.which === 'fine' ? fine : coarse)!.bake(q.low, lamps, q.power, q.sun, q.burns); send({ did: 'bake', which: q.which, open: q.which === 'coarse' ? coarse!.open(lamps) : null, ...b }, [b.lamps.buffer, b.bounce.buffer, b.way.buffer]); }
+  } else if (q.do === 'bake') { const b = (q.which === 'fine' ? fine : coarse)!.bake(q.low, lamps, q.power, q.sun, q.burns); send({ did: 'bake', which: q.which, open: q.which === 'coarse' ? coarse!.open(lamps) : null, airy: q.which === 'coarse' ? coarse!.airy() : null, ...b }, [b.lamps.buffer, b.bounce.buffer, b.way.buffer]); }
   else if (q.do === 'roofs') { const m = roofsRound(boxes, ...q.at, q.lean); send({ did: 'roofs', ...m }, [m.land.buffer, m.spare.buffer, m.drips.buffer]); }
   else if (q.do === 'round') for (const n of q.lamps) {
     const o = n * LAMP; let map = round.get(n); if (!map) round.set(n, (map = lookRound(boxes, lamps[o], lamps[o + 1], lamps[o + 2], lamps[o + 3]))); send({ did: 'round', lamp: n, map: map.slice() });
