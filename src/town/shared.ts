@@ -49,6 +49,8 @@ export class Shared {
       if (had) { o.material = had; continue; }
       const m = o.material as THREE.Material;
       if (key === 'body' || key === 'cloth') tailorLight(m);
+      // (a walk through the material does not find those that say where the cloth was)
+      if (key === 'cloth' && gpu) for (const n of gpu.reads as Asked[]) n.onObjectUpdate(({ object }) => of(object).sheet);
       if (key === 'cloth' && gpu) gpu.normalRow.onObjectUpdate(({ object }) => object ? of(object).normalRow : gpu.rows);
       this.worn.set(key, givesWay(m, 'body'));
       if (key === 'shade') continue;

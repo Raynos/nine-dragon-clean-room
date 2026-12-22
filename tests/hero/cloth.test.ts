@@ -46,6 +46,28 @@ it('uses one resident cloth material for different sheets and reads each sheetâ€
   }
 });
 
+it('says where the cloth was in the last picture: its own, once, and not somebody elseâ€™s', () => {
+  const { params, seed, outfit } = CAST.girl, face = new THREE.Texture(), two = [0, 1].map(() => create(params, seed, 'npc', { outfit, face })), shared = new Shared();
+  for (const h of two) shared.dress(h, face);
+  const slot = (h: Hero) => h.meshes.find((m): m is THREE.Mesh => m instanceof THREE.Mesh && m.name === 'cloth')!;
+  const st = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move' as const };
+  const turn = (h: Hero, facing: number) => h.update(DT, { ...st, facing });
+  for (const h of two) turn(h, 0);
+  const g = two[1].clothGPU!, places = () => g.data.slice(0, g.cols * g.rows * 4), was = () => g.data.slice(g.cols * g.rows * 8);
+  const before = places(); turn(two[1], 0.3);
+  const rows = was(), now = places(); let moved = 0;
+  for (let i = 0; i < before.length; i += 4) { for (const k of [0, 1, 2]) expect(rows[i + k]).toBe(before[i + k]); moved = Math.max(moved, Math.hypot(now[i] - before[i], now[i + 1] - before[i + 1], now[i + 2] - before[i + 2])); }
+  expect(moved).toBeGreaterThan(0.005); // (a turn like that throws it about)
+  // the material is the first one's; drawn on the second it reads the second's sheet, wherever it reads one
+  const lent = two[0].clothGPU! as unknown as { reads: THREE.TextureNode[]; wasRow: THREE.UniformNode<'int', number> }, frame = new THREE.NodeFrame();
+  expect(lent.reads.length).toBeGreaterThan(11);
+  frame.object = slot(two[1]); for (const n of lent.reads) { n.update(frame); expect(n.value).toBe(g.tex); }
+  // moved in the picture after it was laid out, in all its passes; and still in the next, if nobody laid it out again
+  const down = (picture: number) => { frame.frameId = picture; lent.wasRow.update(frame); return lent.wasRow.value; };
+  expect([down(7), down(7), down(8)]).toEqual([g.rows * 2, g.rows * 2, 0]);
+  turn(two[1], 0.6); expect(down(9)).toBe(g.rows * 2);
+});
+
 /** Measure the skirt as it is now and keep the worst of each thing. */
 function look(h: Hero, w: Worst) {
   const p = h.sim.patches.find((q) => q.spec.name === 'skirt');

@@ -3,6 +3,7 @@
 // shader, with thickness, pleats and fringe riding on the simulated sheet.
 import * as THREE from 'three/webgpu';
 import { attribute, floor, int, ivec2, mix, normalize, textureLoad, uniform, varying, vec3 } from 'three/tsl';
+import { placed } from '../look/before';
 import type { Patch } from './clothsim';
 
 export interface SheetOpts {
@@ -110,29 +111,47 @@ export class ClothGeo {
   }
 }
 
-/** The particle texture and the shader nodes that read it. */
+/** whose sheet is this? (one material serves many people, and each brings their own: src/town/shared.ts) */
+const owner = new WeakMap<THREE.Texture, ClothGPU>();
+
+/** The particle texture and the shader nodes that read it: rows of places, rows of normals, and the places of the picture before. */
 export class ClothGPU {
   readonly data: Float32Array;
   readonly tex: THREE.DataTexture;
   readonly positionNode: any;
   readonly normalNode: any;
   readonly normalRow = uniform(0, 'int');
+  /** every place where a shader reads the sheet: whoever gives it another sheet does it to all of these */
+  readonly reads: any[] = [];
+  /** down from a place to where it was in the last picture. 0 when the cloth has not been laid out since: then it is where it was */
+  private readonly wasRow: any = uniform(0, 'int').onObjectUpdate(({ object, frameId }: any): number => (owner.get(object?.userData.mine?.sheet) ?? this).back(frameId));
+  private fresh = false; private shownAt = -1;
   constructor(readonly cols: number, readonly rows: number) {
-    this.data = new Float32Array(cols * rows * 2 * 4);
-    this.tex = new THREE.DataTexture(this.data, cols, rows * 2, THREE.RGBAFormat, THREE.FloatType);
+    this.data = new Float32Array(cols * rows * 3 * 4);
+    this.tex = new THREE.DataTexture(this.data, cols, rows * 3, THREE.RGBAFormat, THREE.FloatType);
     this.tex.minFilter = this.tex.magFilter = THREE.NearestFilter;
     this.tex.needsUpdate = true;
+    owner.set(this.tex, this);
     this.normalRow.value = rows;
     const a = attribute('aCloth', 'vec4'), s = attribute('aSlope', 'vec3');
     const c0 = floor(a.x), r0 = floor(a.y), fx = a.x.sub(c0), fy = a.y.sub(r0), ic = int(c0), ir = int(r0);
-    const L = (dc: number, dr: number, row = ir) => textureLoad(this.tex, ivec2(ic.add(dc), row.add(dr))).xyz;
+    const L = (dc: number, dr: number, row = ir) => { const t = textureLoad(this.tex, ivec2(ic.add(dc), row.add(dr))); this.reads.push(t); return t.xyz; };
     const p00 = L(0, 0), p10 = L(1, 0), p01 = L(0, 1), p11 = L(1, 1);
     const nr = int(ir.add(this.normalRow));
     const n = normalize(mix(mix(L(0, 0, nr), L(1, 0, nr), fx), mix(L(0, 1, nr), L(1, 1, nr), fx), fy));
     const tu = normalize(mix(p10.sub(p00), p11.sub(p01), fy)), tv = normalize(mix(p01.sub(p00), p11.sub(p10), fx));
     const pos = mix(mix(p00, p10, fx), mix(p01, p11, fx), fy);
-    this.positionNode = pos.add(n.mul(a.z)).add(tv.mul(a.w));
+    // (its thickness and its fringe are taken as they lie now: millimetres)
+    const thick = n.mul(a.z).add(tv.mul(a.w)), wr = int(ir.add(this.wasRow));
+    const was = mix(mix(L(0, 0, wr), L(1, 0, wr), fx), mix(L(0, 1, wr), L(1, 1, wr), fx), fy);
+    this.positionNode = placed(() => pos.add(thick), () => was.add(thick));
     this.normalNode = varying(vec3(normalize(n.sub(tu.mul(s.x)).sub(tv.mul(s.y))).mul(s.z)), 'vClothN');
+  }
+
+  /** asked as somebody's cloth is drawn: the first picture after it was laid out shows it moving, in all its passes, and the next shows it still */
+  private back(frame: number): number {
+    if (this.fresh) { this.fresh = false; this.shownAt = frame; }
+    return this.shownAt === frame ? this.rows * 2 : 0;
   }
 
   /** Copy a patch into the texture, moved into the person's own space. */
@@ -140,13 +159,15 @@ export class ClothGPU {
     const { cols, rows } = p.spec, D = this.data, W = this.cols;
     const m = _m.makeRotationFromQuaternion(rootInvQ).elements;
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-      const i = (r * cols + c) * 3, o = ((row0 + r) * W + c) * 4, on = ((row0 + r + this.rows) * W + c) * 4;
+      const i = (r * cols + c) * 3, o = ((row0 + r) * W + c) * 4, on = ((row0 + r + this.rows) * W + c) * 4, ow = ((row0 + r + this.rows * 2) * W + c) * 4;
       const x = p.pos[i] - rootPos.x, y = p.pos[i + 1] - rootPos.y, z = p.pos[i + 2] - rootPos.z;
+      if (D[ow + 3]) { D[ow] = D[o]; D[ow + 1] = D[o + 1]; D[ow + 2] = D[o + 2]; }
       D[o] = m[0] * x + m[4] * y + m[8] * z; D[o + 1] = m[1] * x + m[5] * y + m[9] * z; D[o + 2] = m[2] * x + m[6] * y + m[10] * z;
+      if (!D[ow + 3]) { D[ow] = D[o]; D[ow + 1] = D[o + 1]; D[ow + 2] = D[o + 2]; D[ow + 3] = 1; } // (its first picture: it comes from nowhere)
       const nx = p.nrm[i], ny = p.nrm[i + 1], nz = p.nrm[i + 2];
       D[on] = m[0] * nx + m[4] * ny + m[8] * nz; D[on + 1] = m[1] * nx + m[5] * ny + m[9] * nz; D[on + 2] = m[2] * nx + m[6] * ny + m[10] * nz;
     }
-    this.tex.needsUpdate = true;
+    this.tex.needsUpdate = this.fresh = true;
   }
 }
 const _m = new THREE.Matrix4();
