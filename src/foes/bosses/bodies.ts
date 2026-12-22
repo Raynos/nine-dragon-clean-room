@@ -8,6 +8,7 @@ import { Geo, MAT, type Ring } from '../../hero/geo';
 import type { GangRole } from '../../hero/gang';
 import { pad } from '../../hero/guard';
 import type { CreateOptions, Hero } from '../../hero/hero';
+import { tinCan } from './cans';
 import { BODY_TINT } from '../../hero/body';
 
 export type Boss = GangRole & Pick<CreateOptions, 'fittings'>;
@@ -87,20 +88,6 @@ function pole(): THREE.Mesh {
   for (const x of [-h + 0.05, h - 0.05]) { const ring = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.96, r * 0.96, 0.036, 12), wire); ring.rotation.z = Math.PI / 2; ring.position.x = x; mesh.add(ring); }
   return named(mesh, 'pole');
 }
-/** a square twenty litre can, its origin where the rope is tied, over the middle of its bail */
-function can(name: string): THREE.Group {
-  const [w, h, d] = POLE.can, o = new THREE.Group(), tin = std(0x4f7d86, 0.42, 0.35), bright = std(0xa9b0ae, 0.35, 0.8), rust = std(0x7a4a2c, 0.8, 0.2), up = 0.11;
-  const add = (g: THREE.BufferGeometry, m: THREE.Material, x: number, y: number, z: number): THREE.Mesh => { const k = new THREE.Mesh(g, m); k.position.set(x, y - up, z); o.add(k); return k; };
-  const side = new THREE.Shape(), r = 0.022, a = w / 2, b = d / 2;
-  side.moveTo(-a + r, -b); side.lineTo(a - r, -b); side.quadraticCurveTo(a, -b, a, -b + r); side.lineTo(a, b - r); side.quadraticCurveTo(a, b, a - r, b); side.lineTo(-a + r, b); side.quadraticCurveTo(-a, b, -a, b - r); side.lineTo(-a, -b + r); side.quadraticCurveTo(-a, -b, -a + r, -b);
-  const box = (tall: number, grow: number): THREE.BufferGeometry => { const g = new THREE.ExtrudeGeometry(side, { depth: tall, bevelEnabled: false, curveSegments: 3 }); g.rotateX(-Math.PI / 2); g.scale(1 + grow, 1, 1 + grow); return g; };
-  add(box(h - 0.012, 0), tin, 0, -h + 0.006, 0); add(box(0.014, 0.05), rust, 0, -h, 0); add(box(0.014, 0.05), bright, 0, -0.014, 0);
-  // two beads pressed into its sides, its screw cap, and the bail the rope goes to
-  for (const y of [-h * 0.34, -h * 0.68]) add(box(0.012, 0.035), tin, 0, y, 0);
-  add(new THREE.CylinderGeometry(0.032, 0.034, 0.022, 14), bright, a * 0.52, 0.011, b * 0.48);
-  const bail = add(new THREE.TorusGeometry(0.1, 0.006, 6, 18, Math.PI), bright, 0, 0.002, 0); bail.scale.y = 1.05;
-  return named(o, name) as THREE.Group;
-}
 /** hemp, hanging down from its origin */
 function rope(name: string): THREE.Mesh {
   const g = new THREE.CylinderGeometry(0.0095, 0.0095, POLE.rope, 7, 22), p = g.attributes.position, c: number[] = [];
@@ -123,5 +110,5 @@ export interface LukThings { pole: THREE.Mesh; canLeft: THREE.Group; canRight: T
 /** What Luk has with him. The pole (2.4 m along x, its middle at the origin), the cans (origin where the rope is tied) and the ropes (0.55 m down from their origin: `scale.y` stretches them) hang on nothing: whoever plays the fight adds and moves them. The towels lie on his shoulders, the right one put away */
 export function lukThings(body: Hero): LukThings {
   const towelLeft = towel(body, 'L'), towelRight = towel(body, 'R'); towelRight.visible = false;
-  return { pole: pole(), canLeft: can('can-left'), canRight: can('can-right'), ropeLeft: rope('rope-left'), ropeRight: rope('rope-right'), towelLeft, towelRight };
+  return { pole: pole(), canLeft: tinCan(0, 'can-left'), canRight: tinCan(1, 'can-right'), ropeLeft: rope('rope-left'), ropeRight: rope('rope-right'), towelLeft, towelRight };
 }
