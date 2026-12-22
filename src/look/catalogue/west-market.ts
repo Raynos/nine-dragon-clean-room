@@ -7,6 +7,7 @@
 //
 // All have their front to +z and the middle of their foot at the origin. `grain-sign` goes on a wall, `dried-peel` hangs from its top. The silk of
 // the lanterns glows. `market-gate` stands on two columns, 4.88 m over all, and says West Market to +z and a blessing to -z.
+// `porters-board` counts loads in chalk, five strokes to a sign: what comes up on its front, what goes down on its back.
 import { opener, type PropFacts } from './catalogue';
 import binUrl from './west-market.bin?url';
 import list from './west-market.json';
