@@ -10,6 +10,7 @@ export type Tone = 'floor' | 'wall' | 'pass' | 'fail';
 export interface Solid extends BoxCol {
   tone: Tone;
   /** its number in the city's file (page/pieces.ts) */ piece?: number;
+  /** seen and met only near by: left out of the far picture (page/drawn.ts) */ near?: true;
 }
 /** an upright column of rising air. `keeps`: so thick that it holds an open umbrella near its middle until this far (m) under its top: nobody has to circle in it */
 export interface Updraft { x: number; z: number; r: number; y0: number; y1: number; lift: number; keeps?: number }

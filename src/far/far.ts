@@ -15,7 +15,7 @@ export interface FarSource<T> { ids: readonly CellId[]; make(id: CellId): T }
 const MAKE = 2, SPARE = 96;
 /** what is thinner than this both ways (half, m) is not drawn from afar: a rail is two pixels wide at 112 m, where the first far cell can be */
 const THIN = 0.12;
-export const showsFar = (b: BoxCol): boolean => b.hx + b.hy + b.hz - Math.max(b.hx, b.hy, b.hz) - Math.min(b.hx, b.hy, b.hz) >= THIN;
+export const showsFar = (b: BoxCol & { near?: true }): boolean => !b.near && b.hx + b.hy + b.hz - Math.max(b.hx, b.hy, b.hz) - Math.min(b.hx, b.hy, b.hz) >= THIN;
 
 export class FarView<T> {
   private readonly made = new Map<CellId, { on: boolean; used: number }>();
