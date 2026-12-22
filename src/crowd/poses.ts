@@ -5,7 +5,7 @@ import type { Doll } from '../town/jobs';
 
 /** proud: the cage, the chin up and the eyes on what goes on at the side. over: far across a counter for the thing at the back. leads, led: a woman's left hand and a child's right.
  * pole: two baskets on a shoulder pole. tells, hears: two who talk as they walk, she on his right. eat: at a table, sitting. bowl: the same, standing. umbrella: over the head, in the right hand. fan: the left hand on the hip. behind: the hands clasped behind the back. shades: a hand over the eyes. points: at something on the counter. listen and talk: two who have stopped */
-export type Pose = 'push' | 'cage' | 'crate' | 'pot' | 'wash' | 'eat' | 'bowl' | 'umbrella' | 'talk' | 'listen' | 'phone' | 'up' | 'bag' | 'fold' | 'pockets' | 'rain' | 'strap' | 'proud' | 'over' | 'leads' | 'led' | 'pole' | 'tells' | 'hears' | 'child runs' | 'fan' | 'hip' | 'behind' | 'shades' | 'points';
+export type Pose = 'push' | 'cage' | 'crate' | 'pot' | 'wash' | 'eat' | 'bowl' | 'umbrella' | 'talk' | 'listen' | 'phone' | 'up' | 'bag' | 'fold' | 'pockets' | 'rain' | 'strap' | 'proud' | 'over' | 'leads' | 'led' | 'pole' | 'tells' | 'hears' | 'child runs' | 'fan' | 'hip' | 'behind' | 'shades' | 'points' | 'pressed' | 'winds';
 
 const _r = new Quaternion(), _w = new Quaternion(), _p = new Vector3(), _b = new Vector3(), X = new Vector3(1, 0, 0), Y = new Vector3(0, 1, 0), Z = new Vector3(0, 0, 1);
 /** turns one bone, and all that hangs on it: over 0 is down and forward, and to their left */
@@ -47,7 +47,7 @@ function roll(d: Doll, bone: string, by: number): void {
 }
 /** Whoever stands has their weight on one leg, and now and then changes it; between the two they stand on both for a moment. Before carry().
  * Some poses have a stance of their own */
-const STANDS: ReadonlySet<Pose> = new Set<Pose>(['pot', 'listen', 'up', 'fold', 'eat', 'wash', 'push', 'over', 'points']);
+const STANDS: ReadonlySet<Pose> = new Set<Pose>(['pot', 'listen', 'up', 'fold', 'eat', 'wash', 'push', 'over', 'points', 'pressed', 'winds']);
 export function stance(d: Doll, habit: number, t: number, pose: Pose | Bend | null): void {
   if (typeof pose === 'function' || (pose && STANDS.has(pose))) return;
   const w = Math.max(-1, Math.min(1, 2.6 * Math.sin(t * (0.19 + 0.1 * habit) + habit * 40))), much = 0.7 + 0.45 * ((habit * 5.1) % 1);
@@ -148,6 +148,16 @@ export function bend(d: Doll, pose: Pose, t: number): void {
     case 'cage': d.arm('L', [0.4, -1, 0.05 + 0.02 * s(t * 1.9)], [0.3, -1, 0.3 + 0.02 * s(t * 1.9)]); return;
     // a crate on the forearms, held against the belly: the back leans away from it
     case 'crate': tip(d, 'spine', -0.06); d.solve(); tip(d, 'chest', -0.03); d.solve(); tip(d, 'neck', 0.12); d.solve(); hand(d, 'L', 0.2, 0.93 * tall, 0.3, 0.5, 0.6); hand(d, 'R', -0.2, 0.93 * tall, 0.3, 0.5, 0.6); return;
+    // back against a wall, as far as it goes: the shoulders up, both hands before the chest, the head drawn in
+    case 'pressed': {
+      const breath = s(t * 1.7) * 0.012, id = rig.id; d.hips.z -= 0.07; d.hips.y -= 0.02 * tall; d.solve(); tip(d, 'spine', -0.09); d.solve(); tip(d, 'chest', 0.05 + breath); d.solve(); roll(d, 'clavL', 0.16); roll(d, 'clavR', -0.16); d.solve(); tip(d, 'neck', 0.12); d.solve(); tip(d, 'head', -0.1, 0.08 * s(t * 0.5)); d.solve();
+      const y = d.wp[id.chest].y; hand(d, 'L', 0.05, y + 0.02 + breath, 0.2, 0.7); hand(d, 'R', -0.03, y - 0.03 + breath, 0.23, 0.7); return;
+    }
+    // winding a hose: bent a little, hand over hand round a coil that hangs before the belly
+    case 'winds': {
+      const a = t * 3.1; tip(d, 'spine', 0.24); d.solve(); tip(d, 'chest', 0.14, 0.06 * s(a)); d.solve(); tip(d, 'neck', 0.12); d.solve(); tip(d, 'head', 0.08); d.solve();
+      hand(d, 'L', 0.16, 0.92 * tall, 0.36, 0.7); hand(d, 'R', -0.12 + 0.13 * s(a), (0.94 + 0.12 * Math.cos(a)) * tall, 0.38, 0.8); return;
+    }
     // bent over what is on the counter: one hand on its edge, the other stirs
     case 'pot':
       lean(d, 'R', 0.7, 0.14); tip(d, 'spine', 0.26); d.solve(); tip(d, 'chest', 0.2); d.solve(); tip(d, 'neck', 0.16); d.solve(); tip(d, 'head', 0.1, 0.12 * s(t * 0.4)); d.solve();

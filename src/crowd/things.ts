@@ -6,8 +6,9 @@ import type { RGB } from '../town/clothes';
 import type { Doll } from '../town/jobs';
 import { steady } from '../look/before';
 
-export const THINGS = ['umbrella', 'bowl', 'sticks', 'pan', 'ladle', 'bag', 'phone', 'sword', 'pack', 'crate', 'tub', 'cage', 'stand', 'pole', 'fan', 'cut hat'] as const;
+export const THINGS = ['umbrella', 'bowl', 'sticks', 'pan', 'ladle', 'bag', 'phone', 'sword', 'pack', 'crate', 'tub', 'cage', 'stand', 'pole', 'fan', 'cut hat', 'helmet'] as const;
 export type Thing = (typeof THINGS)[number];
+export const onHead = (t: Thing): boolean => t === 'cut hat' || t === 'helmet';
 
 const hex = (h: number): RGB => new THREE.Color(h).toArray() as RGB;
 const CANE = hex(0xc4ab78), BAR = hex(0x55341f);
@@ -94,6 +95,7 @@ const BITS: Readonly<Record<Thing, () => Bit[]>> = {
   // a wooden tub with suds, and the low stool of whoever washes in it: from the ground between their feet
   tub: () => [{ g: new THREE.CylinderGeometry(0.27, 0.22, 0.24, 18, 1, true).translate(0, 0.12, 0.62), c: hex(0x7c5836) }, { g: new THREE.TorusGeometry(0.262, 0.01, 5, 20).rotateX(Math.PI / 2).translate(0, 0.17, 0.62), c: IRON, rough: 0.5 }, { g: new THREE.CircleGeometry(0.25, 18).rotateX(-Math.PI / 2).translate(0, 0.19, 0.62), c: hex(0xa9b4b8), rough: 0.25 }, { g: sack(0.13, 0.05, 0.1).translate(0.03, 0.21, 0.66), c: hex(0xb8ad98) }, { g: new THREE.BoxGeometry(0.34, 0.03, 0.24).translate(0, 0.27, -0.02), c: WOOD }, ...[-0.13, 0.13].map((x) => ({ g: new THREE.BoxGeometry(0.03, 0.26, 0.2).translate(x, 0.13, -0.02), c: WOOD }))],
   'cut hat': cutHat,
+  helmet: () => [{ g: new THREE.SphereGeometry(0.128, 16, 8, 0, Math.PI * 2, 0, Math.PI * 0.56).scale(0.95, 1.02, 1.1).translate(0, -0.125, 0), c: hex(0x17191d), rough: 0.35 }, { g: new THREE.TorusGeometry(0.128, 0.007, 5, 18, Math.PI).rotateY(Math.PI / 2).scale(1, 1.03, 1.11).translate(0, -0.123, 0), c: hex(0x565d66), rough: 0.6 }],
   pack: () => [{ g: sack(0.145, 0.19, 0.085).translate(0, -0.05, -0.05), c: [1, 1, 1], own: 1 }, { g: sack(0.1, 0.075, 0.035).translate(0, -0.12, -0.13), c: HIDE }, { g: sack(0.13, 0.05, 0.07).translate(0, 0.11, -0.06), c: HIDE }],
 };
 
@@ -150,7 +152,7 @@ export class Things {
   }
   /** in the hands of somebody whose pose is known (their feet at x, y, z), or of somebody far off, where the hands are as good as guessed */
   held(t: Thing, doll: Doll | null, x: number, y: number, z: number, facing: number, tall: number, own: RGB, /** of somebody far off: where the left hand is, or the crown of the head */ hand?: THREE.Vector3): void {
-    place(t, doll, tall, _p, _q); if (hand && (t === 'bag' || t === 'cut hat')) _p.copy(hand);
+    place(t, doll, tall, _p, _q); if (hand && (t === 'bag' || onHead(t))) _p.copy(hand);
     _p.applyAxisAngle(Y, facing); _p.x += x; _p.y += y; _p.z += z;
     // (a small person's umbrella is a little smaller, and no higher over the head)
     this.add(t, _p, _q.premultiply(_turn.setFromAxisAngle(Y, facing)), own, t === 'umbrella' ? Math.min(1, tall / 1.7) : 1);
@@ -185,7 +187,7 @@ function place(t: Thing, d: Doll | null, tall: number, p: THREE.Vector3, q: THRE
     case 'crate': p.copy(w('handL', 0.2, 0.93, 0.3)); if (d) p.add(d.wp[d.rig.id.handR]).multiplyScalar(0.5); else p.x = 0; p.y += 0.01; p.z += 0.07; return;
     case 'tub': case 'stand': p.set(0, 0, 0); return;
     // (as high over the head's joint as the street's own hats: hero/garments.ts, hat)
-    case 'cut hat': {
+    case 'cut hat': case 'helmet': {
       if (!d) { p.set(0, tall + 0.09, 0.01); return; }
       const { m, id, restPos, restQ } = d.rig, h = id.head; q.copy(d.wq[h]).multiply(_turn.copy(restQ[h]).invert());
       p.set(0, m.H + m.sole + 0.08 * m.hk - restPos[h].y, 0.004 - restPos[h].z).applyQuaternion(q).add(d.wp[h]); return;

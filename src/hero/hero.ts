@@ -40,6 +40,7 @@ export class Hero {
   }
   /** Half-open vertex ranges for the pieces that can be dyed while worn. */
   readonly costume: { part: 'boots' | 'coat' | 'bracers' | 'hat' | 'scabbard'; mesh: 'gear' | 'skin' | 'cloth'; first: number; end: number }[] = [];
+  /** the shape of the straw hat he wears: brim.ts cuts it */ brim: Outfit['hat'] = null;
   triangles = 0;
   readonly sim = new ClothSim();
   readonly sheets: { slot: number; patch: number }[] = [];
@@ -283,7 +284,7 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
     if (W.courier) roadKit(W);
     piece('coat', () => skirt(W));
     if (out.scarf) scarf(W);
-    if (out.hat) piece('hat', () => hat(W));
+    if (out.hat) { piece('hat', () => hat(W)); hero.brim = out.hat; }
     if (out.hood) hood(W);
     gangPieces(W);
     tradePieces(W);

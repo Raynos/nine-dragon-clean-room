@@ -22,7 +22,7 @@ import type { Bend, Pose } from './poses';
 import { Shapes, type Shape } from './shapes';
 import { dayAir, skyLight } from './sky';
 import { pressed, type SunShade } from './sun-shade';
-import type { Thing, Things } from './things';
+import { onHead, type Thing, type Things } from './things';
 
 /** What counts is how tall somebody is in the picture, not how far off they are: a close-up through a long lens brings the whole street near. So nearness is
  * counted in metres before a common lens (46 degrees, 941 pixels high), where somebody is 1900 pixels tall at one metre. Below 60 pixels they are figures,
@@ -164,7 +164,7 @@ export class CrowdView {
       if (!x.inSight || !kit) continue;
       kit.add(s.x, s.y + (clip === 'sit' && a.seat ? a.seat - SEAT : 0), s.z, s.facing, tall, clip, s.round + hash2(x.seed, 8), x.dye, !!b);
       if (!b) figures++;
-      if (things) for (const t of a.holds ?? []) if (t === 'cut hat') { if (!covered(b ? b.o.outfit : this.heads.get(x.look))) things.held(t, b?.doll ?? null, s.x, s.y + (!b && clip === 'sit' && a.seat ? a.seat - SEAT : 0), s.z, s.facing, kit.tall, WORN, b ? undefined : kit.crown(clip, s.round + hash2(x.seed, 8), tall, this.palm)); } else if (b || !HANDS.has(t) && (t !== 'umbrella' || clip === 'shade' || clip === 'shaded')) things.held(t, b?.doll ?? null, s.x, s.y, s.z, s.facing, b ? kit.tall : kit.tall * tall, a.own ?? WORN, b || t !== 'bag' ? undefined : kit.hand(clip, s.round + hash2(x.seed, 8), tall, this.palm));
+      if (things) for (const t of a.holds ?? []) if (onHead(t)) { if (t === 'helmet' || !covered(b ? b.o.outfit : this.heads.get(x.look))) things.held(t, b?.doll ?? null, s.x, s.y + (!b && clip === 'sit' && a.seat ? a.seat - SEAT : 0), s.z, s.facing, kit.tall, WORN, b ? undefined : kit.crown(clip, s.round + hash2(x.seed, 8), tall, this.palm)); } else if (b || !HANDS.has(t) && (t !== 'umbrella' || clip === 'shade' || clip === 'shaded')) things.held(t, b?.doll ?? null, s.x, s.y, s.z, s.facing, b ? kit.tall : kit.tall * tall, a.own ?? WORN, b || t !== 'bag' ? undefined : kit.hand(clip, s.round + hash2(x.seed, 8), tall, this.palm));
     }
     for (const f of this.figures.values()) f.end();
     shade?.end(); things?.end(); this.o.sun?.draw();
