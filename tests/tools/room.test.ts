@@ -9,7 +9,7 @@ import { afterEach, beforeEach, expect, test } from 'vitest';
 const it = test.runIf(process.platform === 'darwin');
 const ROOM = join(import.meta.dirname, '../../tools/ship/room.py');
 let folder = '', runs: ChildProcess[] = [], log: string[] = [];
-const env = (more = {}) => { const e: NodeJS.ProcessEnv = { ...process.env, ROOM_DIR: folder, ROOM_TOTAL: '20', ROOM_OTHERS: '6', ROOM_DISK: '40', ROOM_CITY: '0', ROOM_SWAP: '0', ...more }; if (!('ROOM_PLACE' in more)) delete e.ROOM_PLACE; return e; };
+const env = (more = {}) => { const e: NodeJS.ProcessEnv = { ...process.env, ROOM_DIR: folder, ROOM_TOTAL: '20', ROOM_OTHERS: '6', ROOM_DISK: '40', ROOM_CITY: '0', ROOM_SWAP: '0', ROOM_MOVED: '0', ...more }; if (!('ROOM_PLACE' in more)) delete e.ROOM_PLACE; return e; };
 beforeEach(() => { folder = mkdtempSync(join(tmpdir(), 'nd-room-')); runs = []; log = []; });
 afterEach(() => { for (const run of runs) run.kill('SIGKILL'); rmSync(folder, { recursive: true, force: true }); });
 
@@ -176,3 +176,13 @@ it('lets a run that asked for 24 GB hold them, and stops one that asked for 8 ab
   expect(await until(() => other.signalCode === 'SIGTERM')).toBe(true); await wait(4);
   expect([whole.exitCode, whole.signalCode]).toEqual([null, null]);
 }, 60_000);
+
+it('lets nobody in while memory is moved to the swap file, and counts nothing of a full one as free', async () => {
+  start('before', 'strength', 2); expect(await until(() => isIn().length === 1)).toBe(true);
+  start('meanwhile', 'strength', 2, { ROOM_MOVED: '900' });                      // 900 more pages there than a moment ago
+  expect(await until(() => log.some((line) => /memory is being moved to the swap file/.test(line)))).toBe(true);
+  expect(isIn()).toEqual(['before']);
+  expect(await until(() => isIn().includes('meanwhile'), 45)).toBe(true);        // and nothing more since
+  const free = (swap: string) => spawnSync('python3', ['-I', ROOM, 'list'], { env: env({ ROOM_SWAP: swap }), encoding: 'utf8' }).stdout.split(' GB')[0];
+  expect([free('0'), free('7'), free('9')]).toEqual(['6', '10', '6']);          // 7 / 2 = 3.5 more, and above 8 none
+}, 90_000);

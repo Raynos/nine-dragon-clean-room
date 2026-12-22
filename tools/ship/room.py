@@ -16,7 +16,8 @@ Only the first in line may go in. When it has not fitted for 3 minutes, those be
 first for 15; then nobody passes any more and it goes in, at the latest when all others are out. Nobody ever passes the whole city.
 It fits when the Mac's memory, less the system, less every program outside the line, less what those in it hold or asked
 for (the larger), leaves the GB it asks for. Of what lies in the swap file half
-counts as free, except while the whole city runs. Under 15 GB of free disk nobody new gets in: memory that does not fit goes there.
+counts as free, except above 8 GB of it and while the whole city runs. While memory is being moved there, and half a minute after,
+nobody new gets in. Under 15 GB of free disk nobody new gets in: memory that does not fit goes there.
 The small door: while the whole city runs, a run that says --small and asks for 1.5 GB at most (strength or tests, never a
 page, a film or a full type check) may go past the line, two at a time, if the Mac physically has 8 GB free and nothing has
 been moved to the swap file for five seconds. mini-run.sh ends such a run above 2 GB.
@@ -28,6 +29,7 @@ mini-run.sh and tools/ship/quiet.mjs use this. Commits do not: they are over in 
 import argparse, fcntl, json, os, re, select, shutil, signal, subprocess, sys, tempfile, time
 
 KINDS = ['whole', 'strength', 'pages', 'types']
+FULL = 8                                # GB in the swap file above which none of it counts as free
 DISK, SPARE = 15, 4                     # GB of free disk below which nobody gets in; GB of memory always left over
 PATIENT = 10 * 60                       # s after which a waiter goes before all but the whole city, or tests would never get on
 LONG = float(os.environ.get('ROOM_LONG', 25 * 60))       # s after which a waiter also goes before the tests' turn
@@ -109,6 +111,18 @@ def entries(at, ps):
     return found
 
 
+def moving(at):
+    """is memory being moved to the swap file, or was it in the last half minute? Call it with the lock held."""
+    path, now = os.path.join(at, 'swapouts.txt'), int(os.environ.get('ROOM_MOVED') or physical()[1])
+    try:
+        with open(path) as f: count, since = json.load(f)
+    except (OSError, ValueError): count, since = now, 0
+    if now > count: since = time.time()
+    with open(path + '.new', 'w') as f: json.dump([now, since], f)
+    os.replace(path + '.new', path)
+    return time.time() - since < 30
+
+
 def of(one): return one.get('was', one['kind'])
 
 
@@ -165,7 +179,7 @@ def fits(some, ps, mem):
         claimed += max(one['holds'], one['gb'])
     total = float(os.environ.get('ROOM_TOTAL') or int(subprocess.run(['/usr/sbin/sysctl', '-n', 'hw.memsize'], capture_output=True, text=True).stdout) / 2**30)
     others = float(os.environ.get('ROOM_OTHERS') or sum(gb for pid, gb in mem.items() if pid not in taken))
-    idle = 0 if city_runs() else swapped() / 2
+    idle = 0 if swapped() > FULL or city_runs() else swapped() / 2
     return total - SPARE - others - claimed + idle, f'{total:.0f} GB in all, {others:.0f} outside the line, {claimed:.0f} for those in it, {SPARE} left over' + (f', {idle:.0f} idle in the swap file' if idle >= .5 else '')
 
 
@@ -294,7 +308,7 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False):
             elif ahead:
                 why, mem = f"{ahead} ahead of you, first {lead['what']}", None
                 stands = time.time() - lead['stuck'] if lead.get('stuck') else 0
-                if PASS < stands < ALONE and not (city and kind == 'types') and of(lead) != 'whole':
+                if PASS < stands < ALONE and not moving(at) and not (city and kind == 'types') and of(lead) != 'whole':
                     try: free = float(open(count).read()) if time.time() - os.path.getmtime(count) < 20 else 0
                     except (OSError, ValueError): free = 0
                     if gb <= free and not any(o['gb'] <= free for o in line[1:ahead]):
@@ -303,6 +317,7 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False):
             elif city and kind == 'types': why, mem = 'the whole city runs, and no test or type check goes in beside it', None
             else:
                 why = ''
+                if moving(at): why, mem = 'memory is being moved to the swap file, and until half a minute after that nobody new gets in', None
                 if mem is not None:
                     free, parts = fits(some, ps, mem)
                     if free >= gb or (not running and time.time() - one.get('stuck', time.time()) > ALONE and not (free + SPARE < 4 and city_runs())): return enter('In')
