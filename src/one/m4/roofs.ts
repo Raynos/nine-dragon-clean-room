@@ -8,15 +8,17 @@ import { Crowd4, type Sits } from './crowd';
 import { Party } from './fights';
 import { FEI, FONG, YUN } from './folk';
 import { ROOF, STAIR } from './places';
+import { SEATS } from './roof';
+import { WARD } from './ward';
 
 const PI = Math.PI;
 /** which lines of a talk are whose */
 export const linesOf = (talk: { steps: readonly object[] }): Record<string, string[]> => { const out: Record<string, string[]> = {}; for (const s of talk.steps as { who?: string; id?: string }[]) if (s.who && s.id) (out[s.who] ??= []).push(s.id); return out; };
 
-/** round the table over the theatre */
+/** round the table over the theatre, each on a stool (roof.ts) */
 function table(game: Game): Cast {
   const c = Cast.in(game), lines = linesOf(addresses);
-  for (const [name, role, x, z, facing] of [['fong', FONG, 0.2, -12, PI], ['fei', FEI, 1.7, -12.9, -PI / 2], ['yun', YUN, -1.7, -13.1, PI / 2]] as const) { const s = c.has(name) ?? c.put(name, role, { x, y: ROOF, z, facing }); s.looks = atHim(game); s.speaks = speaks(game, lines, name); }
+  for (const [name, role] of [['fong', FONG], ['fei', FEI], ['yun', YUN]] as const) { const q = SEATS[name], s = c.has(name) ?? c.put(name, role, { x: q.x, y: ROOF, z: q.z, facing: q.facing }); s.st.mode = 'sit'; s.st.seat = q.seat; s.looks = atHim(game); s.speaks = speaks(game, lines, name); }
   return c;
 }
 export const talkAtTable: Beat = ({ game }) => { game.hero.umbrella = true; game.put('table'); table(game); return game.talk('addresses'); };
@@ -25,7 +27,7 @@ export const talkAtTable: Beat = ({ game }) => { game.hero.umbrella = true; game
 export const glide: Beat = ({ game, fresh }) => {
   const { hero } = game, c = table(game), fei = c.has('fei')!; hero.umbrella = true; if (fresh) game.put('start');
   // (she is at the window with the lamp before him)
-  fei.speaks = null; const L = game.marks.lamp.at; if (fresh) fei.put(L.x, L.z, PI / 2); else fei.goes(L.x, L.z, PI / 2, 4.6);
+  fei.speaks = null; fei.st.mode = 'move'; const L = game.marks.lamp.at; if (fresh) fei.put(L.x, L.z, PI / 2); else fei.goes(L.x, L.z, PI / 2, 4.6);
   let air = 0; const playing: Playing = {
     hands: 'walk', tick(dt) { air = hero.grounded || hero.st === 'glide' ? 0 : air + dt; return hero.grounded && hero.pos.z > 113 && hero.pos.y < 5 ? 'done' : 'on'; },
     get prompt() { return air > 0.25 ? { press: 'jump' as const, text: 'Hold: the umbrella' } : null; }, stop() {},
@@ -38,7 +40,7 @@ const queues = new WeakSet<Game>();
 function queue(game: Game): void {
   if (queues.has(game)) return; queues.add(game);
   const sits = Array.from({ length: STAIR.n * 2 }, (_, i): Sits => { const n = i >> 1, side = i % 2 ? 1 : -1; return { at: { x: side * (1.72 + 0.3 * hash2(i, 1)), y: STAIR.rise * (n + 1), z: STAIR.z + (n + 0.5) * STAIR.run }, facing: PI - side * (0.35 + 0.5 * hash2(i, 2)), seat: 0.4, holds: i % 3 ? [] : ['bag'] }; });
-  const stands = Array.from({ length: 12 }, (_, i): Sits => { const side = i % 2 ? 1 : -1; return { at: { x: side * (7 + 5 * hash2(i, 5)), y: 0, z: 118 + 1.3 * i }, facing: -side * PI / 2 + (hash2(i, 6) - 0.5), pose: (['fold', 'bag', 'talk', 'pockets', 'listen', 'hip'] as const)[i % 6], holds: i % 6 === 1 ? ['bag'] : i % 4 === 0 ? ['pack'] : [], child: i % 7 === 5 }; });
+  const stands = Array.from({ length: 12 }, (_, i): Sits => { const side = i % 2 ? 1 : -1; return { at: { x: side * (WARD.half - 0.95 + 0.35 * hash2(i, 5)), y: 0, z: 119.8 + 1.1 * i }, facing: -side * PI / 2 + (hash2(i, 6) - 0.5), pose: (['fold', 'bag', 'talk', 'pockets', 'listen', 'hip'] as const)[i % 6], holds: i % 6 === 1 ? ['bag'] : i % 4 === 0 ? ['pack'] : [], child: i % 7 === 5 }; });
   game.extras.add(new Crowd4(game, [...sits, ...stands], true));
 }
 /** on the stair, or right at its foot, a fight treads off the chalk; so long of it, and the queue has lost its places (s) */
