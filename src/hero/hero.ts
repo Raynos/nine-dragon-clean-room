@@ -18,7 +18,7 @@ import { faceTexture } from './facetex';
 import { gangPieces } from './gang';
 import { mask } from './opera';
 import { tradePieces } from './trades';
-import { COURIER_OUTFIT, SWORD, bracers, boots, coatUpper, hat, hood, sashBelt, scabbard, scarf, skirt, sleeves, swordGeo, trousers, type Outfit, type Wardrobe } from './garments';
+import { COURIER_OUTFIT, SWORD, besideJacket, bracers, boots, coatUpper, hat, hood, sashBelt, scabbard, scarf, skirt, sleeves, swordGeo, trousers, type Outfit, type Wardrobe } from './garments';
 
 const _s = new THREE.Vector3(), _q = new THREE.Quaternion();
 type Deck = { x: number; y: number; z: number; yaw: number };
@@ -255,7 +255,7 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   const hero = new Hero(rig, body, tier, seed, head.marks);
   hero.anim.stoop = Math.min(1, Math.max(0, (p.age - 58) / 26));
   // a long coat on a woman's frame: the skirt hangs from hips that are wider than the shoulders the arms hang from
-  { const c = (opts.outfit ?? COURIER_OUTFIT).coat; hero.anim.armOut = c && c.hem < 0.48 ? 0.11 * p.sex : 0; }
+  { const c = (opts.outfit ?? COURIER_OUTFIT).coat; hero.anim.armOut = !c ? 0 : c.hem < 0.48 ? 0.11 * p.sex : c.hem < 0.85 ? besideJacket(body, c) : 0; }
   const skin = new Geo(), gear = new Geo(), cloth = new ClothGeo();
   const W: Wardrobe = { B: body, gear, cloth, sim: hero.sim, sheets: hero.sheets, out,
     courier };

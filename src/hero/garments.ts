@@ -416,15 +416,17 @@ export function sleeves(W: Wardrobe) {
   for (const sd of ['L', 'R'] as const) {
     const m0 = g.mark(), seed = sd === 'L' ? 21 : 23;
     // (sleeves torn off at the shoulder: what is left lies close, and ends in a rolled edge)
-    const grow = (t: number) => spl(end < 0.6 ? [[-0.1, -0.036], [-0.07, -0.014], [-0.03, 0.004], [0.08, 0.011], [end - 0.05, 0.009], [end, 0.013]] : [[-0.1, -0.036], [-0.07, -0.014], [-0.03, 0.004], ...(W.courier ? [[0.1, 0.013], [0.4, 0.022], [0.85, 0.027], [1.05, 0.03], [end - 0.22, 0.04], [end - 0.08, 0.034]] as const : [[0.1, 0.013], [0.4, 0.011], [0.8, 0.013], [1.05, 0.017], [end - 0.22, 0.021], [end - 0.08, 0.019]] as const), [end, 0.012]], t) * s * (t > 0 ? lerp(1, c.wide ?? 1, Math.min(1, t / 0.2)) : 1);
+    const grow = (t: number) => spl(end < 0.6 ? [[-0.1, -0.036], [-0.07, -0.014], [-0.03, 0.004], [0.08, 0.011], [end - 0.05, 0.009], [end, 0.013]] : [[-0.1, -0.036], [-0.07, -0.014], [-0.03, 0.004], ...(W.courier ? [[0.1, 0.013], [0.4, 0.022], [0.85, 0.027], [1.05, 0.03], [end - 0.22, 0.04], [end - 0.08, 0.034]] as const : [[0.1, 0.013], [0.4, 0.011], [0.8, 0.013], [1.05, 0.014], [1.25, 0.009], [end - 0.12, 0.01]] as const), [end, 0.012]], t) * s * (t > 0 ? lerp(1, c.wide ?? 1, Math.min(1, t / 0.2)) : 1);
     // the sleeve starts above the joint as a rounded cap: that is the shoulder
     // (a dome, whose outline goes on where the coat's shoulder ends)
     const dome = W.courier ? [] : sleeveHead(B, sd, 0.013 * s), work = !!W.out.guard && end > 1.9;
-    const sts = work ? ARM : [...(W.courier ? [-0.1, -0.07] : []), ...stations(W.courier ? -0.03 : FULL, end, Math.round(14 * B.q))];
+    const sts: readonly number[] = work ? ARM : [...(W.courier ? [-0.1, -0.07] : []), ...stations(W.courier ? -0.03 : FULL, end, Math.round(14 * B.q))];
     const rolls = (t: number, a: number): number => breaks(t, a, seed, [[0.98, 0.14, 0.4 + 0.6 * ss(-0.4, 0.6, Math.cos(a)), 1.4], [1.76, 0.09, 0.9, 1.2], [0.3, 0.14, 0.35, 2.6]]);
-    const rings = [...dome, ...sts.map((t) => B.limbRing('arm', sd, t, grow(t)))];
+    // (the ring before the last lies right above the hem: from further up the wrist's twist pulled the cloth in through it)
+    const along = W.courier || work || end < 1.25 ? sts : sts.map((t, i) => (i === sts.length - 2 ? end - 0.07 : t));
+    const rings = [...dome, ...along.map((t) => B.limbRing('arm', sd, t, grow(t)))];
     // the cuff turns in
-    rings.push({ ...B.limbRing('arm', sd, end, 0.006 * s), s: end }, { ...B.limbRing('arm', sd, end - 0.05, 0.006 * s), s: end - 0.05 });
+    const hem = Math.min(0.006 * s, 0.4 * grow(end)); rings.push({ ...B.limbRing('arm', sd, end, hem), s: end }, { ...B.limbRing('arm', sd, end - 0.05, hem), s: end - 0.05 });
     const last = rings.length - 2;
     g.tube(rings, work ? 14 : Math.round(18 * B.q), {
       mat: MAT.cloth, cap0: true, skin: (r, _i, _a, _p, o) => B.limbSkin('arm', sd, Math.max(0, r.s!), o),
@@ -444,27 +446,30 @@ export function sleeves(W: Wardrobe) {
         const t = r.s!;
         if (end < 0.6) return 0.002 * s * fold(a * 1.1, t * 6.5, seed) * ss(0, 0.1, t);
         if (work) return s * ss(0, 0.2, t) * (0.0075 * rolls(t, a) + 0.004 * fold(a * 1.1, t * 5, seed));
-        const elbow = gauss(t, 1, 0.16), bag = gauss(t, end - 0.2, 0.16), arm = ss(0, 0.2, t);
+        const elbow = gauss(t, 1, 0.16), bag = gauss(t, end - 0.2, 0.16) * (W.courier ? 1 : 0.3), arm = ss(0, 0.2, t);
         // at the crook of the arm the cloth stacks in rings; below it, it hangs in a bag off the forearm
         const crook = gauss(t, 1.0, 0.13) * ss(-0.3, 0.7, Math.cos(a)) * Math.sin(t * 52 + 1.5 * Math.sin(a * 2 + seed));
-        const hang = gauss(t, 1.3, 0.22) * ss(-0.2, 0.9, -Math.cos(a));
+        const hang = gauss(t, 1.3, 0.22) * ss(-0.2, 0.9, -Math.cos(a)) * (W.courier ? 1 : 0.35);
         // cloth hangs from the shoulder: it is pulled long and slanting down the upper arm, and gathers above the bend
         const pull = W.courier ? 0 : gauss(t, 0.5, 0.3) * (0.0032 * Math.sin(t * 13 + a * 2 + seed) + 0.0024 * Math.sin(t * 21 - a * 1.3 + seed)) + 0.005 * gauss(t, 0.84, 0.13) * Math.sin(t * 40 + 1.2 * Math.sin(a + seed));
-        return arm * s * Math.min(1, (c.wide ?? 1) * 0.9 + 0.1) * ((0.004 + 0.009 * elbow + 0.009 * bag) * fold(a * 1.1, t * 6.5, seed) + 0.006 * bag * Math.sin(a * 7 + seed) * ss(end, end - 0.15, t) + 0.0065 * crook + 0.012 * hang + pull);
+        // (toward a slim wrist the folds run out, or they would dip under the turned-in hem)
+        const calm = W.courier ? 1 : 1 - 0.75 * ss(end - 0.5, end - 0.12, t);
+        return arm * calm * s * Math.min(1, (c.wide ?? 1) * 0.9 + 0.1) * ((0.004 + 0.009 * elbow + 0.009 * bag) * fold(a * 1.1, t * 6.5, seed) + 0.006 * bag * Math.sin(a * 7 + seed) * ss(end, end - 0.15, t) + (W.courier ? 0.0065 : 0.0045) * crook + 0.012 * hang + pull);
       },
     });
     g.smooth(m0);
     if (B.q >= 0.6 && end > 1.25) {
       const mark = g.mark(), n = Math.round(18 * B.q);
       const roll = [[-0.102, 0.031], [-0.091, 0.041], [-0.072, 0.044], [-0.033, 0.039], [-0.019, 0.037], [-0.008, 0.031], [0, 0.024], [0, 0.011]];
-      g.tube(roll.map(([t, d]) => B.limbRing('arm', sd, end + t, d * s)), n, {
+      // (the travelling coat's cuff is a thick roll; everybody else's lies on the sleeve)
+      g.tube(roll.map(([t, d]) => B.limbRing('arm', sd, end + t, (W.courier ? d : 0.0115 + 0.22 * d) * s)), n, {
         mat: MAT.cloth, skin: (r, _i, _a, _p, o) => B.limbSkin('arm', sd, r.s!, o),
         col: (_r, i, _a, out) => {
           const col = c.cuffs ?? (i === 4 || i === 5 ? c.trim : c.sleeves ?? c.col);
           const k = [0.52, 0.77, 1.07, 0.72, 0.92, 0.92, 0.62, 0.42][i];
           for (let j = 0; j < 3; j++) out[j] = col[j] * k;
         },
-        disp: (_r, _i, a) => 0.002 * s * Math.sin(6 * a + seed),
+        disp: (_r, _i, a) => (W.courier ? 0.002 : 0.0007) * s * Math.sin(6 * a + seed),
       });
       g.smooth(mark);
     }
@@ -585,17 +590,24 @@ function meterAndKeys(W: Wardrobe): void {
 }
 
 /** The coat below the belt: simulated, open at the front, left over right. */
+/** how far from the body the arms have to hang (radians) so that the hands are beside a jacket and not in its cloth */
+export function besideJacket(B: Body, c: Outfit['coat']): number {
+  const M = B.rig.m, half = coatRing(B, M.hipY - 0.02 * B.s, 0.004 * B.s).rx + 0.4 * c.flare * B.s;
+  return clamp((half + 0.05 * B.s - M.sw) / (0.36 * M.H) - 0.045, 0, 0.2);
+}
+
 export function skirt(W: Wardrobe) {
   const { B, sim, cloth } = W, M = B.rig.m, s = B.s, c = W.out.coat, yb = beltY(B);
   const hero = B.q > 0.8;
   const cols = hero ? 24 : 14, rows = hero ? 8 : 6;
   const yTop = yb - 0.035 * s, yHem = c.hem * s, hipMax = M.hipY - 0.02 * s;
-  const a0 = -0.34, a1 = Math.PI * 2 + 0.2;
+  const a0 = -0.34, a1 = Math.PI * 2 + 0.2, jacket = !W.courier && c.hem >= 0.55;
   const rest = new Float32Array(cols * rows * 3), p = new Vector3(), g = new Geo();
   const ringAt = (y: number): Ring => {
     if (y >= hipMax) return coatRing(B, y, 0.004 * s);
     const r = coatRing(B, hipMax, 0.004 * s), k = Math.pow((hipMax - y) / (hipMax - yHem), 0.9) * c.flare * s;
-    return { ...r, c: new Vector3(0, y, r.c.z - 0.01 * s * (k / (c.flare * s || 1))), rx: r.rx + k, rz: r.rz + k * 0.95, rzb: r.rzb! + k * 1.05, n: lerp(r.n!, 2, 0.7) };
+    // (a jacket that ends by the hands falls straight at the sides, or the hands hang in it)
+    return { ...r, c: new Vector3(0, y, r.c.z - 0.01 * s * (k / (c.flare * s || 1))), rx: r.rx + k * (jacket ? 0.4 : 1), rz: r.rz + k * 0.95, rzb: r.rzb! + k * 1.05, n: lerp(r.n!, 2, 0.7) };
   };
   for (let r = 0; r < rows; r++) {
     const y = lerp(yTop, yHem, Math.pow(r / (rows - 1), 0.92)), ring = ringAt(y);
@@ -628,7 +640,7 @@ export function skirt(W: Wardrobe) {
   const slot = cloth.reserve(cols, rows);
   const pleat = (cu: number, rv: number) => {
     const t = cu / (cols - 1), d = rv / (rows - 1);
-    const A = (0.003 + (W.courier ? 0.038 : 0.026) * Math.pow(d, 1.25)) * s;
+    const A = (0.003 + (W.courier ? 0.038 : jacket ? 0.013 : 0.026) * Math.pow(d, 1.25)) * s;
     const w = c.pressed ? 0.45 * Math.sin(t * Math.PI * 2 * 6) : 0.62 * Math.sin(t * Math.PI * 2 * 9 + 2.2 * Math.sin(t * 17)) + 0.38 * Math.sin(t * Math.PI * 2 * 17 + 1.3 + d * 1.5);
     // (under the belt a fold only stands out, never dips in: what is under the coat there is a hair's breadth away)
     const out = ss(0.5, 0.12, d);

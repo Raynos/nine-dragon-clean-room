@@ -100,7 +100,8 @@ export function wraps(W: Wardrobe) {
   const { B, gear: g } = W, s = B.s, c = W.out.wraps;
   if (!c) return;
   for (const sd of ['L', 'R'] as const) {
-    const m0 = g.mark(), sts = [1.4, 1.42, 1.5, 1.6, 1.7, 1.8, 1.88, 1.93, 1.94], last = sts.length - 1;
+    // (under a long sleeve only what comes out of the cuff: further up it came through the cloth in spots)
+    const from = Math.max(1.4, W.out.coat.sleeve - 0.07), m0 = g.mark(), sts = [from, from + 0.02, ...[1.5, 1.6, 1.7, 1.8, 1.88].filter((t) => t > from + 0.04), 1.93, 1.94], last = sts.length - 1;
     const rings = sts.map((t, i) => ({ ...B.limbRing('arm', sd, t, (i === 0 || i === last ? 0.001 : 0.0065) * s), s: t }));
     g.tube(rings, Math.max(8, Math.round(16 * B.q)), {
       mat: MAT.cloth, skin: (r, _i, _a, _p, o) => B.limbSkin('arm', sd, r.s!, o),
