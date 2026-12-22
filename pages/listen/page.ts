@@ -117,6 +117,8 @@ async function hit(folder: 'effects' | 'auditions', name: string, wait = 0, out:
   for (const [person, { voices, lines }] of Object.entries(cast.auditions)) voices.forEach((voice, i) => {
     // (three lines are enough to choose by: the first three that every voice has spoken)
     const all = Object.entries(lines).filter(([line]) => voices.every((v) => takes('auditions', `${v}.${line}`).length)).slice(0, 3);
+    // (as soon as the first line on the list has a sound in every voice, the real ones are here)
+    if (all[0]?.[0] !== Object.keys(lines)[0]) $('old').hidden = false;
     $(person).append(row(`Voice ${i + 1}`, button('All of them', () => void say(voice, all)), ...all.map(([line, text]) => button(caption(text), () => void say(voice, [[line, text]])))));
   });
 }
