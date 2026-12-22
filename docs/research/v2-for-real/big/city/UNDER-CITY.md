@@ -39,7 +39,7 @@ can fall on it or take its hold away.
 | Foundry south                       | 0    | 3,850 | 82%     |
 | Sparrow Town south                  | 0    | 3,368 | 95%     |
 | Sparrow Town east                   | 0    | 5,175 | 99%     |
-| Red Door block, both neighbours     | 0    | 2,734 | 81%     |
+| Red Door block, both neighbours     | 0    | 2,757 | 81%     |
 | Coffin Row                          | 0    | 2,183 | 82%     |
 | Hum Street, switch hall             | 0    | 2,161 | 86%     |
 | The Lid, Black Streets, shut gates  | 0    | 1,952 | 88%     |
@@ -184,6 +184,16 @@ normal load only.
 landings are cast between the core's walls: 2.89 m from the middle on floors 1
 to 6, 3.025 m above, and to wall c. Before, they ended short of the walls, and
 108 of 2,506 blocks fell. Doors in the inner walls are 1.0 m wide.
+Every landing now has two held edges. The two small ones are 26 cm thick and
+cast to two walls each. Under the free edge of the wide one lies a beam, 80 cm
+wide and 44 cm deep, on every floor but the one below the shelter. The first
+drawing held one landing at one wall only, and fell when the tester's session
+cut it finer. Headroom is 2.10 m under the beam and 2.08 m at the lowest place.
+
+**The shelter on floor 6** (M6) is a small room of concrete beside the stair, 2.05
+by 1.5 m and 2.04 m high, with a door 1.0 m wide. The landing before it is 50 cm
+thick. In the storm nothing falls. The two falls of the house on this drawing
+are still to be run.
 The front door is open 1.9 m wide between two piers, the back door 1.5 m.
 
 ### Mends that are worked out and not drawn

@@ -17,7 +17,7 @@ STEEL=('iron','red','cage')
 PLAN=[(-1,1,7,'zig','iron',4),(-1,8,10,'tower','stone',8),(-1,11,14,'tower','tile',12),(-1,15,25,'climb','red',15),(1,5,14,'zig','plain',11),(1,15,20,'tower','cage',18),(1,21,25,'tower','cage',22)]      # side, first and last foot it may use, shape, look, the foot it would like to begin at
 LIT=os.environ.get('WELLS_LIT')=='1'                                                          # the Black Streets start dark: he carries the only light (UNDER-CITY 11). True lights every landing, for the ending
 IRONB=(.16,.13,.11)
-RAFT=(30,3.,1.2)                                                   # under the raft of a stairwell on its own legs: how many rods, how deep they go into the rock, and how far the raft reaches out over the river side
+RAFT=(30,3.,2.6)                                                   # under the raft of a stairwell on its own legs: how many rods, how deep they go into the rock, and how far the raft reaches out over the river side
 BOLTS={}                                                          # landings of the gate stair that need more rods than four or eight: (along x, along z)
 LOADS={}                                                          # kN on the edge of each lane and on each foot, for the owner of the lanes
 def told(i,dead,live): a=LOADS.setdefault(i,[0.,0.]); a[0]+=dead; a[1]+=live
@@ -96,24 +96,60 @@ def frame(tag,A,B,s,low,look):
     """a stairwell on its own legs: a shaft of concrete walls on a raft that is bolted to the rock, cast together with its landings and flights. It touches neither lane nor foot of an arch, for those move against each other in the wind. It stands before the lanes of foot A, 0.1 m off; a loose plate covers the gap. Open to the lane and to the river at every storey, a window at every half landing. u runs to the next foot, d out over the river from its own back"""
     sk=LOOK[look]; q=.3; th=.3; col=sk.get('fin',OLD); a_,b_=A.f.at(0,FACE),B.f.at(0,FACE); L=math.dist(a_,b_); t=((b_[0]-a_[0])/L,(b_[1]-a_[1])/L); o=(-t[1],t[0]); w=A.f.at(0,1.); v=A.f.at(0,0.); o=o if o[0]*(w[0]-v[0])+o[1]*(w[1]-v[1])>0 else (t[1],-t[0]); f=Fr(a_[0]+o[0]*.1,a_[1]+o[1]*.1,math.degrees(math.atan2(-t[1],t[0])),o); g=f'd.well.{tag}'; k=dict(g=g,dist=26,clear=['d.black.*','d.lid.*','d.shut.*','d.well.street*','d.well.quay*','d.well.ford.*'])
     hs=[A.y[j+1]-A.y[j] for j in range(low,6)]; ns=[max(2,math.ceil(h/2/STEP-1e-6)) for h in hs]; run=max(.262*(n-1) for n in ns); D=2*W+.05+2*q; l1,l2=q+W/2,q+W*1.5+.05; u0,u1=-.6-q,.6+q; v0,v1=u1+run,u1+run+1.3+q; ya=[A.y[j] for j in range(low,7)]; yb=[(A.y[j]+A.y[j+1])/2 for j in range(low,6)]; land=[]; half=[]; side=1 if o[0]==-t[1] else -1
-    raft=f.box('foundation',f'{g}.raft',(u0-.7,v1+.7),(0.,D+RAFT[2]),(-241.2,-240.),on='rock',col=STONE,anchor=True,bars=RAFT[0],deep=RAFT[1],**k); under=dict.fromkeys('abcde',raft)
+    out=max([0.]+[f.loc(q_['c'][0]+math.cos(a)*x*q_['size'][0]/2+math.sin(a)*y*q_['size'][2]/2,q_['c'][2]-math.sin(a)*x*q_['size'][0]/2+math.cos(a)*y*q_['size'][2]/2)[1]+.1 for m in (A.n-1,A.n,B.n,B.n+1) for j in range(7) for i_ in (f'd.black.{m}.{A.e}.{j}',f'd.black.{m}.{A.e}.{j}.lane') if i_ in IX for q_ in (P[IX[i_]],) for a in (math.radians(q_['yaw']),) for x in (-1,1) for y in (-1,1) if u0-3<f.loc(q_['c'][0],q_['c'][2])[0]<v1+3]); f=Fr(f.x+o[0]*out,f.z+o[1]*out,f.yaw,o)      # at a bend the floors of the row reach out past the line of the lanes: the shaft stands clear of them, its landings reach back to the lane
+    raft=f.box('foundation',f'{g}.raft',(u0-.7,v1+.7),(0.,D+RAFT[2]),(-241.4,-240.2),on='rock',col=STONE,anchor=True,bars=RAFT[0],deep=RAFT[1],**k); under=dict.fromkeys('abcde',raft)
     def wall(c,i,u,d,y): under[c]=f.box('wall',f'{g}.{c}{i}',u,d,y,on=[under[c]],col=col,**k)
     for i in range(len(hs)):                                       # a: the end beside the landing, b: the back, c: the river side, d: the far end. The river side has a window at the half landing
-        y0,y1,w0=-240. if i==0 else ya[i],ya[i+1],yb[i]+1.1; wall('a',i,(u0,u0+q),(0.,D),(y0,y1)); wall('b',i,(u1,v1),(0.,q),(y0,y1)); wall('c',i,(u1,v0+.1),(D-q,D),(y0,y1)); wall('d',i,(v1-q,v1),(q,D-q),(y0,y1)); under['e']=under['c'] if i else raft
+        y0,y1,w0=-240.2 if i==0 else ya[i],ya[i+1],yb[i]+1.1; wall('a',i,(u0,u0+q),(0.,D),(y0,y1)); wall('b',i,(u1,v1),(0.,q),(y0,y1)); wall('c',i,(u1,v0+.1),(D-q,D),(y0,y1)); wall('d',i,(v1-q,v1),(q,D-q),(y0,y1)); under['e']=under['c'] if i else raft
         f.box('wall',f'{g}.e{i}',(v0+.1,v1),(D-q,D),(y0,w0),on=[under['c'],under['d']],col=col,**k)
         if y1-w0-1.2>.3: f.box('wall',f'{g}.h{i}',(v0+.1,v1),(D-q,D),(w0+1.2,y1),on=[under['c'],under['d']],col=col,**k)
         for v in range(1,6): x=v0+.1+(v1-q-v0-.1)*v/6; f.dress((x-.012,x+.012),(D-q/2-.012,D-q/2+.012),(w0,w0+1.2),3,IRONB,dist=26)
-    for i,y in enumerate(ya): land.append(f.box('slab',f'{g}.{low+i}.land',(u0+q,u1+.02),(0.,D),(-240. if i==0 else y-th,y),on=[under['a'],under['b']] if i else [raft],mat=2,col=sk['step'],walk=True,**k))
-    for i,y in enumerate(yb): half.append(f.box('slab',f'{g}.{low+i}.half',(v0,v1-q),(q,D-q),(y-th,y),on=[f'{g}.b{i}',f'{g}.d{i}'],mat=2,col=sk['step'],walk=True,**k))
+    for i,y in enumerate(ya):                                      # a landing is held on three sides: by the end wall, by a beam along the river between that wall and the river side, and by the back wall's corner
+        if i: f.box('beam',f'{g}.{low+i}.edge',(u0+q,u1+.02),(D-q,D),(y-th-.35,y-th),on=[f'{g}.a{i-1}',f'{g}.c{i-1}'],col=col,**k)
+        land.append(f.box('slab',f'{g}.{low+i}.land',(u0+q,u1+.02),(-out,D),(-240.2 if i==0 else y-th,y),on=[f'{g}.a{i-1}',f'{g}.b{i-1}',f'{g}.c{i-1}',f'{g}.{low+i}.edge'] if i else [raft],mat=2,col=sk['step'],walk=True,**k))
+    for i,y in enumerate(yb): half.append(f.box('slab',f'{g}.{low+i}.half',(v0,v1-q),(q,D-q),(y-th,y),on=[f'{g}.b{i}',f'{g}.d{i}',f'{g}.e{i}'],mat=2,col=sk['step'],walk=True,**k))
     for i,n in enumerate(ns):
         j=low+i; flight(f,f'{g}.{j}.flight0',(u1,l1),(v0,l1),ya[i],yb[i],W,n,g,26,[land[i],half[i]],sk,rails=(side,),waist=.24,clear=k['clear']); flight(f,f'{g}.{j}.flight1',(v0,l2),(u1,l2),yb[i],ya[i+1],W,n,g,26,[half[i],land[i+1]],sk,rails=(side,),waist=.24,clear=k['clear'])
     r=lambda i,u,d,y,on:rail(f,i,u,d,y,g,26,[on],sk)
     for i,y in enumerate(ya):
-        e=land[i]; r(e+'.o',(u0+q+.03,u1-.03),(D-.15,D-.05),y,e); f.dress((-.6,.6),(-.32,.2),(y,y+.02),3,IRONB,dist=26)
+        e=land[i]; r(e+'.o',(u0+q+.03,u1-.03),(D-.15,D-.05),y,e); f.dress((-.6,.6),(-out-.32,-out+.2),(y,y+.02),3,IRONB,dist=26)
         if i==0: r(e+'.a',(u1-.12,u1-.02),(l2-W/2+.05,l2+W/2-.03),y,e)
         if i==len(ya)-1: r(e+'.a',(u1-.12,u1-.02),(l1-W/2+.03,l1+W/2-.05),y,e)
     for i,y in enumerate(yb): light(f,v1-q-.25,D/2,y,sk['hand'])
-    return f'{tag} {look}, feet {A.n}-{B.n}, {len(ns)} storeys, steps of {max(h/2/n for h,n in zip(hs,ns)):.3f} by {min(run/(n-1) for n in ns):.3f}'
+    return f'{tag} {look}, feet {A.n}-{B.n}, {out:.2f} m out, {len(ns)} storeys, steps of {max(h/2/n for h,n in zip(hs,ns)):.3f} by {min(run/(n-1) for n in ns):.3f}'
+def deep():
+    """the way from the Black Streets to the First Station (M11, M12): in beside the first foot of the west row (-237.3), through the rock, 31 steps down to a room before a wall that is warm to the touch and hums. The wall is a door, d.nave.leaf0 (the join walks once with it and once without), with its bolt on the inside: from the supper hall (-242.8) one can always go out and up, from here nobody gets in before mission 12. 2.4 m wide, everything lies on the rock"""
+    A=foot(0,-1); Y0,Y1=-242.8,A.y[0]; N=31; r=(Y1-Y0)/N; T=.3; X0,X1=-59.2,-56.8; H=3.; g='d.well.deep'; WET,PALE=(.17,.165,.15),(.30,.29,.26); kw=dict(on='rock',mat=2,col=(.22,.21,.19),dist=16,walk=True); n_=[0]; ym=Y0+16*r
+    def floor(x0,x1,z0,z1,y,th=.3,**k): i=f'{g}.floor{n_[0]}'; n_[0]+=1; return add('foundation',i,((x0+x1)/2,y-th/2,(z0+z1)/2),(x1-x0,th,z1-z0),0,g=i,**{**kw,**k})
+    def box(x0,x1,y0,y1,z0,z1,mat=0,col=WET,**k): dress(((x0+x1)/2,(y0+y1)/2,(z0+z1)/2),(x1-x0,y1-y0,z1-z0),0,mat,col,**{'dist':16,**k})
+    def cut(x0,x1,z0,z1,y,open='',y1=None):
+        """a length of passage: the hole in the rock and its lining. open: the sides that go on, n s w e"""
+        y1=y if y1 is None else y1; t=.35; hole(x0-t if 'w' not in open else x0-.02,x1+t if 'e' not in open else x1+.02,y-.35,y1+H+t,z0-t if 'n' not in open else z0-.02,z1+t if 's' not in open else z1+.02); box(x0-t,x1+t,y1+H,y1+H+t,z0,z1)
+        if 'w' not in open: box(x0-t,x0,y-.3,y1+H,z0-.02,z1+.02)
+        if 'e' not in open: box(x1,x1+t,y-.3,y1+H,z0-.02,z1+.02)
+        if 'n' not in open: box(x0-t,x1+t,y-.3,y1+H,z0-t,z0)
+        if 's' not in open: box(x0-t,x1+t,y-.3,y1+H,z1,z1+t)
+    def steps(z,y,n):
+        for i in range(n):
+            floor(X0,X1,z+i*T,z+(i+1)*T-.004,y+(i+1)*r,.3+r,**({} if i%4 else dict(col=(.26,.25,.22))))
+            if i%4==0: m=min(4,n-i); cut(X0,X1,z+i*T,z+(i+m)*T,y+i*r,'ns',y+(i+m)*r)
+        for x in (X0+.09,X1-.09): pipe((x,y+.95+r,z),(x,y+.95+n*r,z+(n-1)*T),.03,(.30,.10,.07),3)      # a rail on both walls
+        return z+n*T
+    U0,U1,Z0,Zr=-61.5,-54.5,8.06,13.4; cut(U0,U1,Z0+.36,Zr,Y0,'ns'); floor(U0,U1,Z0,Zr,Y0); box(U0-.35,X0,Y0-.3,Y0+H+.35,Zr,Zr+.35); box(X1,U1+.35,Y0-.3,Y0+H+.35,Zr,Zr+.35)      # the room before the wall, 7 m wide
+    HOLES.append(((X0+X1)/2,Y0+1.15,Z0-.45,1.2,1.5,.85,1.,0.)); add('wall','d.nave.leaf0',((X0+X1)/2,Y0+1.3,Z0+.18),(2.36,2.6,.3),0,on=[f'{g}.floor0'],mat=2,col=(.27,.17,.13),dist=16,g='d.nave.leaf0',clear=['supper.*'])      # the warm wall
+    for x0,x1 in ((U0,X0),(X1,U1)): box(x0,x1,Y0,Y0+H,Z0+.02,Z0+.36,2,(.25,.16,.12))
+    box(X0-.02,X1+.02,Y0+2.6,Y0+H,Z0+.02,Z0+.36,2,(.25,.16,.12))
+    z1=14.4; cut(X0,X1,Zr,z1,Y0,'ns'); floor(X0,X1,Zr+.01,z1,Y0); z2=steps(z1,Y0,16); za=z2+2.; cut(X0,X1,z2,za,ym,'ns'); floor(X0,X1,z2+.01,za,ym); z3=steps(za,ym,15); cut(X0,X1,z3,40.2,Y1,'ns'); floor(X0,X1,z3+.01,40.2,Y1); cut(-66.9,X1,40.2,42.6,Y1,'nw'); floor(-66.,X1,40.22,42.6,Y1)
+    for nm,x0,x1,za_,zb in (('quay3',-70.5,-66.,40.05,43.6),('quay4',-70.5,-68.2,43.6,44.7)): add('foundation','d.well.'+nm,((x0+x1)/2,(Y1-.004-240.2)/2,(za_+zb)/2),(x1-x0,Y1-.004+240.2,zb-za_),0,on='rock',mat=2,col=STONE,dist=26,walk=True,g='d.well.quay3',clear=[A.lane(0),A.lane(0)[:-5],A.id,'d.well.street*'])      # and out on the first lane of the west row, round the foot of the arch
+    for z in np.arange(z3+1.2,40.,4.):                             # ribs of old concrete
+        box(X0,X0+.12,Y1,Y1+H,z-.2,z+.2,col=PALE); box(X1-.12,X1,Y1,Y1+H,z-.2,z+.2,col=PALE); box(X0,X1,Y1+H-.18,Y1+H,z-.2,z+.2,col=PALE)
+    for x,h,q in ((X1-.22,2.62,.09),(X1-.42,2.68,.05),(X0+.2,2.66,.06)): pipe((x,Y1+h,z3),(x,Y1+h,40.),q,(.19,.12,.08),3)
+    for x in (X0-.5,X0-1.,X1+.6): pipe((x,Y0,Z0+.5),(x,Y0+H,Z0+.5),.07 if x<X0 else .12,(.24,.11,.07),3)      # pipes go up the warm wall: something runs behind it
+    for x,z,y in ((-58.,11.,Y0),(-58.,z2+1.,ym),(-58.,28.,Y1),(-58.,38.,Y1),(-63.,41.4,Y1)): dress((x,y+2.74,z),(.5,.1,.18),0,13,(1.,.66,.34),em=.5,dist=16); lamp(x,y+2.5,z,(1.,.62,.30),.9,16,8.)      # weak lamps: the one bright thing down here is the lamp in his hand
+    rn=random.Random('warm wall')
+    for i in range(9):                                             # what two hundred people set down here
+        x=rn.choice((rn.uniform(U0+.3,X0-.5),rn.uniform(X1+.4,U1-.3))); z=rn.uniform(Z0+1.,Zr-.4); h=rn.uniform(.22,.5); box(x-.3,x+.3,Y0,Y0+h,z-.22,z+.22,7,rn.choice(((.34,.12,.09),(.16,.24,.26),(.36,.31,.20),(.20,.26,.17))))
+    return f'{n_[0]} floors and steps, {r:.3f} by {T}'
 def light(f,u,d,y,col):
     """a lamp on a pole at a half landing, or nobody finds the next step down here"""
     x,z=f.at(u,d); pipe((x,y,z),(x,y+2.35,z),.03,col,3); dress((x,y+2.4,z),(.5,.1,.16),f.yaw,13 if LIT else 3,(1.,.72,.42) if LIT else (.30,.27,.22),em=1.4 if LIT else 0,dist=26); LIT and lamp(x,y+2.2,z,(1.,.70,.40),2.2,26,9.)
@@ -154,10 +190,10 @@ def planks():
         for m in range(26):
             A,B=foot(m,e),foot(m+1,e)
             if not A or not B: continue
-            for j in range(7):
+            for j in range(1,7):                             # the lowest street is filled up instead: street()
                 q=P[IX[A.lane(j)[:-5]]] if A.lane(j)[:-5] in IX else P[IX[A.lane(j)]]; z=P[IX[B.lane(j)]]
                 def end(o,F,s):                               # the middle of the end that looks along the row, 1 m behind the lane's edge
-                    u,_=F.f.loc(o['c'][0],o['c'][2]); a=math.radians(o['yaw']-F.f.yaw); u+=s*o['size'][0]/2*abs(math.cos(a)); return F.f.at(u,FACE-1.15)
+                    u,_=F.f.loc(o['c'][0],o['c'][2]); a=math.radians(o['yaw']-F.f.yaw); u+=s*o['size'][0]/2*abs(math.cos(a)); return F.f.at(u,FACE-1.05)
                 p,w=end(q,A,1),end(z,B,-1); d=(w[0]-p[0],w[1]-p[1]); gap=d[0]*A.f.t[0]+d[1]*A.f.t[1]; L=math.hypot(*d)
                 if gap<.1: continue
                 id=f'd.well.{"w" if e<0 else "e"}{m}.{j}.plank'; u=(d[0]/L,d[1]/L); yw=math.degrees(math.atan2(-d[1],d[0])); kw=dict(mat=3,col=(.27,.26,.24),g=f'd.well.plank{m}.{e}.{j}',dist=26,strong='steel',rho=20.); far=['d.lid.foot*','rock.*',f'd.black.{m+1}.*']      # a chequered steel plate, welded to a plate that is bolted to the slab; 3 cm of air under its far end, because two feet move apart in the wind
@@ -174,6 +210,7 @@ def quay():
     a,b=foot(6,-1),foot(6,1); p,q=a.f.at(0,FACE),b.f.at(0,FACE); L=math.dist(p,q); t=((q[0]-p[0])/L,(q[1]-p[1])/L); f=Fr(p[0],p[1],math.degrees(math.atan2(-t[1],t[0])),(-t[1],t[0])); g='d.well.ford'; kw=dict(g=g,dist=26); P_=[f.box('wall',f'{g}.pier{i}',(L*c-.35,L*c+.35),(-1.1,1.1),(-240.2,y-.55),on='rock',col=STONE,**kw) for i,c in enumerate((.45/L,1/3,2/3,1-.45/L))]      # over the middle of the river the arches stand 50 m high: nothing is in its way
     f.box('slab',f'{g}.deck',(-.01,L+.01),(-1.1,1.1),(y-.55,y),on=P_,mat=2,col=STONE,walk=True,clear=[a.lane(0),b.lane(0),a.lane(0)[:-5],b.lane(0)[:-5]],**kw)
     for i in (-1,1): rail(f,f'{g}.r{i}',(.3,L-.3),(i*1.05-.05,i*1.05+.05),y,g,26,[f'{g}.deck'],sk)
+BESIDE=set()                                                      # (side, foot) where a stairwell stands in the river beside the lowest street: the street keeps its line there
 def street():
     """the lowest street is a main way, 2 m clear: between one lane and the next the quay goes on in the same line, or he would have to squeeze past the corner of the slab behind"""
     n_=0
@@ -182,9 +219,9 @@ def street():
             a,b=foot(n,e),foot(n+1,e)
             if not a or not b or abs(a.y[0]-b.y[0])>.35 or a.y[0]<-238.9: continue
             s=1 if a.f.at(1,0)[0]*(b.f.at(0,0)[0]-a.f.at(0,0)[0])+a.f.at(1,0)[1]*(b.f.at(0,0)[1]-a.f.at(0,0)[1])>a.f.at(0,0)[0]*(b.f.at(0,0)[0]-a.f.at(0,0)[0])+a.f.at(0,0)[1]*(b.f.at(0,0)[1]-a.f.at(0,0)[1]) else -1
-            p,q=a.f.at(s*1.9,1.4),b.f.at(-s*1.9,1.4); L=math.dist(p,q)
+            p,q=a.f.at(s*1.9,1.4 if (e,n) not in BESIDE else 1.),b.f.at(-s*1.9,1.4 if (e,n) not in BESIDE else 1.); L=math.dist(p,q)
             if L<.05 or L>9: continue
-            y=min(a.y[0],b.y[0]); i=f'd.well.street{"w" if e<0 else "e"}{n}'; add('foundation',i,((p[0]+q[0])/2,(y-.004-240.2)/2,(p[1]+q[1])/2),(L+1.,y-.004+240.2,2.8),math.degrees(math.atan2(-(q[1]-p[1]),q[0]-p[0])),on='rock',mat=2,col=STONE,dist=26,walk=True,g=i,clear=[a.lane(0),b.lane(0),a.lane(0)[:-5],b.lane(0)[:-5],a.id,b.id,'d.well.ford.*','d.well.quay0','d.well.street*']); n_+=1
+            y=min(a.y[0],b.y[0]); i=f'd.well.street{"w" if e<0 else "e"}{n}'; w_=2.8 if (e,n) not in BESIDE else 2.; add('foundation',i,((p[0]+q[0])/2,(y-.004-240.2)/2,(p[1]+q[1])/2),(L+1.,y-.004+240.2,w_),math.degrees(math.atan2(-(q[1]-p[1]),q[0]-p[0])),on='rock',mat=2,col=STONE,dist=26,walk=True,g=i,clear=[a.lane(0),b.lane(0),a.lane(0)[:-5],b.lane(0)[:-5],a.id,b.id,'d.well.ford.*','d.well.quay0','d.well.street*']); n_+=1
     return n_
 GATE=[(0,1,16,''),(0,1,18,''),(0,1,18,''),(0,1,18,''),(0,1,18,'turn'),(1,-1,18,'turn'),(0,1,11,''),(0,1,14,'side'),(1,1,18,''),(1,1,18,'turn'),(2,-1,16,'turn'),(1,1,16,'side'),(2,1,18,'side'),(3,1,16,'turn'),(2,-1,10,'turn'),(3,1,18,'turn'),(2,-1,9,'turn'),(3,1,18,'')]      # every flight behind the gate: lane (2 m apart, from the west wall out), down the ramp or back, risers, how the landing at its end leads on. Found by search (22 December): over the rock, 2.15 m of air, past the bars, down to the quay
 def gate_stair():
@@ -261,13 +298,14 @@ def frames(only=None):
     for i,(e,a,b,shape,look,want) in enumerate(PLAN):
         if only is not None and i not in only: continue
         one=next(foot(n,e) for n in range(a,b+1) if foot(n,e)); low=next(j for j in range(7) if one.y[j]>-238.2); at=next(((n,s) for n in sorted(range(a,b+1),key=lambda n:abs(n-want)) for s in (1,-1) if a<=n+s<=b and foot(n,e) and foot(n+s,e)),None)      # the river stands at -238.3: no stair starts under water
-        if at: said.append(frame(f'{"w" if e<0 else "e"}{a}',foot(at[0],e),foot(sum(at),e),at[1],low,look))
+        if at: BESIDE.add((e,min(at[0],sum(at)))); said.append(frame(f'{"w" if e<0 else "e"}{a}',foot(at[0],e),foot(sum(at),e),at[1],low,look))
         else: print('WELLS: NO ROOM for a stair on side',e,'feet',a,'to',b)
     print('wells:',len(said),'stairwells on their own legs:','; '.join(said))
 def build(G):
-    """WELLS=all draws the stairwells too. They do not stand in a storm yet, so by default only the way in is drawn: the stair behind the gate, the quay and the low bridge"""
+    """the stair behind the gate, the quay and the low bridge, the seven stairwells of the Black Streets and the way down to the First Station. WELLS=gate leaves the stairwells out, WELLS_DEEP=0 the way down"""
     begin('under')
-    w=os.environ.get('WELLS','gate')
+    if os.environ.get('WELLS_DEEP')!='0': print('wells: the way down to the First Station:',deep())
+    w=os.environ.get('WELLS','all')
     if w=='old': black()
-    elif w!='gate': quay(); street(); gate_stair(); frames(None if w=="all" else [int(i) for i in w.split(",")]); planks(); free()
+    elif w!='gate': quay(); gate_stair(); frames(None if w=="all" else [int(i) for i in w.split(",")]); street(); planks(); free()
     else: quay(); street(); gate_stair(); free()
