@@ -1,0 +1,27 @@
+// The camps of a street in a fight, held to the city's save: who is down stays down when the page closes, and an empty
+// camp stays empty as long as the city says. Nothing of it knows which camp it is.
+import type { Fight } from '../combat/fight';
+import type { Den } from '../foes/dens';
+import { CAMP_BACK, type Visit } from './visit';
+
+const after = (d: Den): number => d.respawn ?? CAMP_BACK;
+/** what a den needs to fill again when the city says so */
+export const camp = (d: Den): Den => ({ ...d, respawn: after(d) });
+
+/** Puts the camps as the city has them, before the first tick, and tells the city what becomes of them. `soon`: something
+ *  worth keeping has happened */
+export function holdCamps(fight: Fight, visit: Visit, dens: readonly Den[], soon: () => void = () => {}): void {
+  const { city } = visit, mine = new Map(dens.filter((d) => !d.once).map((d) => [d.id, d]));
+  for (const d of mine.values()) {
+    const back = city.campBack(d.id, after(d)), t = city.thinned(d.id);
+    if (back > 0) fight.dens.restore(d.id, back); else if (t.down.length) fight.dens.restore(d.id, t.back, t.down);
+  }
+  fight.on((e) => {
+    if (e.type !== 'kill') return;
+    const d = mine.get(e.foe.den);
+    if (!d || e.foe.place < 0) return;
+    city.thin(d.id, e.foe.place, after(d));
+    if (city.thinned(d.id).down.length >= d.foes.length) visit.beatCamp(d.id);
+    soon();
+  });
+}

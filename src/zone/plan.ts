@@ -6,7 +6,7 @@ export const COUNTS = {
   missions: [3, 3, 3, 3, 3, 3, 2],
   sides: [4, 4, 4, 4, 5, 5, 4],
   jobs: [12, 7, 7, 7, 11, 10, 6],
-  // (the start square has no boss of its own; the Night Market has one at 19. zone.md said 5 and 2)
+  // (the start square has no boss of its own)
   heads: [4, 3, 3, 3, 4, 4, 3],
   camps: [12, 10, 11, 11, 14, 14, 12],
   groups: [8, 6, 6, 6, 8, 8, 6],

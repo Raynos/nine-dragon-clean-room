@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import guesses from '../../story/guesses.json';
 import { Rng } from '../../src/core/rng';
 import { CardTable, deal, RAKE, strength, type Hand, type Rival } from '../../src/life/cards';
 import { GAMES, House, NIGHT } from '../../src/life/house';
@@ -129,9 +130,10 @@ describe('the games', () => {
 describe('food', () => {
   it('helps for a while, costs little, and never decides a fight', () => {
     const e = new Earner(personPart.fresh()), meal = mealPart.fresh();
+    expect(Object.keys(guesses.food.dishes).sort(), 'every dish has a price').toEqual(Object.keys(DISHES).sort());
     for (const [id, d] of Object.entries(DISHES)) {
       for (const [k, v] of Object.entries(d.gives)) expect(v, `${id} ${k}`).toBeLessThanOrEqual(MOST[k as keyof typeof MOST]);
-      for (let l = 1; l <= 20; l++) expect(priceOf(d, l), `${id} at ${l}: no more than three foes carry`).toBeLessThanOrEqual(3 * foePay('common', l, l).coins + 2);
+      for (let l = 1; l <= 20; l++) expect(priceOf(id, l), `${id} at ${l}: no more than three foes carry`).toBeLessThanOrEqual(3 * foePay('common', l, l).coins + 2);
     }
     expect(eat('beef-noodles', meal, e), 'no coins').toBe(false);
     e.person.coins = 100;

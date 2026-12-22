@@ -74,19 +74,20 @@ shares**. A small district takes one; a big one takes two.
 | 18 | 12 | 6 | 1½ or 3 |
 | 12 | 0 | 12 | 3, over two visits |
 
-Every share has a **head**: the district's one great boss, or in a second share a
-lieutenant with their own hall. Twelve key bosses carry the story and teach the
+Every share but the start square has a **head**: the district's one great boss, or in a
+second share a lieutenant with their own hall. The start is home and has none. Its place
+goes to the second dungeon's. Twelve key bosses carry the story and teach the
 moves in the [player chapter](player.md); the other twelve heads carry no plot.
 
 | Levels | Key bosses, by mission                  | Other heads |
 | ------ | --------------------------------------- | ----------: |
-| 1–3    | The Rail King (2), Kang (3)             |           3 |
+| 1–3    | The Rail King (2), Kang (3)             |           2 |
 | 4–6    | Madam Rain (4), Foreman Wu (5)          |           1 |
 | 7–9    | Brother Shek (8), Lady Sung (9)         |           1 |
 | 10–12  | Master Lo (10), Captain Yip (12)        |           1 |
 | 13–15  | Doctor Lin (14), Old Sze (15)           |           2 |
 | 16–18  | Siu (16), General Mok (17)              |           2 |
-| 19–20  | None: Mrs Fong, Shing and Zhen's fights |           2 |
+| 19–20  | None: Mrs Fong, Shing and Zhen's fights |           3 |
 
 **The first districts** are the ones the opening missions use, M1 to M6. The table
 above gives those levels eight shares. The city's skeleton names 24 places, and the
@@ -100,7 +101,7 @@ plan proposes which share each one is.
 | Main missions | 3 | 3 | 3 | 3 | 3 | 3 | 2 | 20 |
 | Side stories | 4 | 4 | 4 | 4 | 5 | 5 | 4 | 30 |
 | Short jobs | 12 | 7 | 7 | 7 | 11 | 10 | 6 | 60 |
-| Heads | 5 | 3 | 3 | 3 | 4 | 4 | 2 | 24 |
+| Heads | 4 | 3 | 3 | 3 | 4 | 4 | 3 | 24 |
 | Camps | 12 | 10 | 11 | 11 | 14 | 14 | 12 | 84 |
 | Wandering groups | 8 | 6 | 6 | 6 | 8 | 8 | 6 | 48 |
 | Elites | 2 | 2 | 2 | 3 | 3 | 3 | 3 | 18 |
@@ -112,7 +113,7 @@ plan proposes which share each one is.
 - **Every band** also has two named rares, one big event and one hidden sword
   master: 14, 7 and 7 in all.
 - **The start has two shares,** so the first streets anyone sees are full. Its second
-  share brings 40 rooms, shops, a boss, a climb and finds. It brings no camps: those stay
+  share brings 40 rooms, shops, a climb and finds. It brings no boss and no camps: those stay
   at levels 19 and 20, so the experience table below still holds. Z1 checks it again.
 - **Balance:** 10 shares below, 5 for levels 1 to 3, 9 above. One 13–15 share is
   deep. Safe visits to the top come at levels 3, 7 and 10.

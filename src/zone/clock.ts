@@ -1,12 +1,13 @@
 // The city's own time. Everything that comes and goes by itself is worked out from it: the hour, who is where, when a
 // camp fills again, which rare is out. Never from where one player stands. Others read it; nobody else keeps a clock.
+import guesses from '../../story/guesses.json';
 import { Rng } from '../core/rng';
 import type { Time } from './parts/time';
 
-/** one day of the city in seconds of play: two seconds to the minute */
-export const DAY = 48 * 60;
-/** a new city begins at dusk */
-export const DAWN_OF_IT = 18.5;
+/** one day of the city in seconds of play */
+export const DAY = guesses.time.day;
+/** the hour a new city begins at: dusk */
+export const DAWN_OF_IT = guesses.time.firstHour;
 
 export class Clock {
   constructor(private readonly save: Time) {}

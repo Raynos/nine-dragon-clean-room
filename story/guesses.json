@@ -1,0 +1,32 @@
+{
+  "about": "First numbers. Every one here is a guess that nobody has played yet: change it here and nowhere else. Numbers from the plan are not here.",
+  "time": {
+    "about": "Seconds of play, but for the hour a new city begins at",
+    "day": 2880,
+    "firstHour": 18.5,
+    "campBack": 600,
+    "rareBack": 4320
+  },
+  "coins": {
+    "about": "The end of a side story, a job and an event, as a part of what a main mission of his level pays at its end. A race: so much, and so much a level, for the second win and later",
+    "side": 0.5,
+    "job": 0.15,
+    "event": 0.3,
+    "race": [5, 1]
+  },
+  "house": {
+    "about": "A gambling house. The part of his purse one night may cost, how many times that he may win, the least stake, and the part of a win at cards it keeps",
+    "night": 0.2,
+    "won": 2,
+    "least": 5,
+    "rake": 0.025
+  },
+  "food": {
+    "about": "A plain bowl costs so much, and so much a level. Each dish costs this many bowls",
+    "bowl": [4, 1],
+    "dishes": {
+      "rice-porridge": 0.4, "fried-dough": 0.3, "beef-noodles": 1, "wonton-soup": 0.8, "roast-goose-rice": 1.5, "fish-balls": 0.5,
+      "steamed-buns": 0.5, "clay-pot-rice": 1.4, "stinky-tofu": 0.6, "egg-tart": 0.3, "herbal-tea": 0.4, "snake-soup": 2
+    }
+  }
+}

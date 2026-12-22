@@ -1,5 +1,6 @@
 // A city, and the heroes in it. The city holds what everybody shares; a visit holds one hero, his own version of the
 // streets, and his story. Nothing here is kept outside those objects, so there can be more than one hero.
+import guesses from '../../story/guesses.json';
 import { PARTS } from './all-parts';
 import { story, type Book } from './book';
 import { Clock, whereabouts, type Round } from './clock';
@@ -20,9 +21,9 @@ import { CityFile, HeroFile, type AnyPart, type Kept, type Shelf } from './saves
 import { Streets } from './street';
 
 /** a camp fills again after this long, unless its own data says (s) */
-export const CAMP_BACK = 10 * 60;
+export const CAMP_BACK = guesses.time.campBack;
 /** a rare taken is gone for the rest of that day and all of the next (s) */
-export const RARE_BACK = 72 * 60;
+export const RARE_BACK = guesses.time.rareBack;
 
 export class City {
   readonly file: CityFile;
@@ -34,7 +35,17 @@ export class City {
   private get camps() { return this.file.city.get(campsPart); }
   /** seconds until it is full again; 0: they are there */
   campBack(id: string, after = CAMP_BACK): number { return Math.max(0, (this.camps.beaten[id] ?? -Infinity) + after - this.clock.now); }
-  beat(id: string): void { this.camps.beaten[id] = this.clock.now; }
+  beat(id: string): void { this.camps.beaten[id] = this.clock.now; delete this.camps.thinned[id]; }
+  /** one of a camp is down, by his place in it, and stays down until somebody else has had time to come */
+  thin(id: string, place: number, after = CAMP_BACK): void {
+    const now = this.clock.now, was = this.camps.thinned[id], t = was && was.until > now ? was : { from: now, until: 0, down: [] };
+    this.camps.thinned[id] = { from: t.from, until: now + after, down: t.down.includes(place) ? t.down : [...t.down, place] };
+  }
+  /** who of it is down now, and how long until it is full (s) */
+  thinned(id: string): { down: readonly number[]; back: number } {
+    const t = this.camps.thinned[id], back = t ? t.until - this.clock.now : 0;
+    return back > 0 ? { down: t.down, back } : { down: [], back: 0 };
+  }
   /** where a rare is now, if it is about and nobody has had it lately */
   rare(r: Round): string | null { return (this.camps.rares[r.id] ?? -Infinity) + RARE_BACK > this.clock.now ? null : whereabouts(r, this.clock); }
   takeRare(id: string): void { this.camps.rares[id] = this.clock.now; }

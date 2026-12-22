@@ -1,5 +1,6 @@
 // What everything pays, for levels 1 to 20: formulas only. The table they make is in docs/research/v2-for-real/plan/
 // zone.md, part 3.4, and tests/zone/pay.test.ts holds the two together.
+import guesses from '../../story/guesses.json';
 import { foeXp, MAX_LEVEL } from '../combat/balance';
 import type { Rng } from '../core/rng';
 import { SLOTS, type Grade, type Slot } from '../game/items';
@@ -30,11 +31,10 @@ export const mission = (level: number): { end: Pay; purse: Pay } => {
   const xp = toNext(level), half = Math.floor(xp / 2);
   return { end: { xp: xp - half, coins: 40 + 20 * level }, purse: { xp: half, coins: Math.round(0.35 * (2 + level) * (level === MAX_LEVEL ? 120 : foesWorth(level))) } };
 };
-/** [share of the hero's level, share of a mission's coins]. The coins are guesses: the plan gives only the first */
-const SHARE = { side: [0.1, 0.5], job: [0.02, 0.15], event: [0.05, 0.3] } as const;
+/** a part of the hero's level, by the plan. The coins are guesses */
+const SHARE = { side: 0.1, job: 0.02, event: 0.05 } as const;
 export function errand(kind: keyof typeof SHARE, hero: number): Pay {
-  const [xp, coins] = SHARE[kind];
-  return { xp: Math.round(toNext(hero) * xp), coins: Math.round((40 + 20 * hero) * coins) };
+  return { xp: Math.round(toNext(hero) * SHARE[kind]), coins: Math.round((40 + 20 * hero) * guesses.coins[kind]) };
 }
 
 /** Every second mission gives a piece: each slot twice, Fine to level 8 and Master after */

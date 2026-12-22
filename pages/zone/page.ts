@@ -23,7 +23,14 @@ addEventListener('keyup', (e) => { if (KEYS[e.code] === walk) walk = 0; });
 $('auto').onclick = () => { auto = !auto; };
 $('shut').onclick = () => location.reload();
 $('fresh').onclick = () => { yard.keeper.stop(); visit.file.forget(); location.reload(); };
-$('camp').onclick = () => { visit.beatCamp('test-stair'); yard.keeper.soon(); };
+// (four of them. The city keeps who is down, so half a camp is half a camp after the page was closed)
+$('camp').onclick = () => {
+  const { city } = visit, down = city.thinned('test-stair').down.length;
+  if (city.campBack('test-stair')) return;
+  city.thin('test-stair', down);
+  if (down + 1 >= 4) visit.beatCamp('test-stair');
+  yard.keeper.soon();
+};
 for (const n of ['1', '2']) { const b = button(`Hero ${n}`, () => { location.search = `?hero=${n}`; }); b.className = n === slot ? 'now' : ''; $('heroes').append(b); }
 
 /** what he can press for a step, if anything */
@@ -50,7 +57,7 @@ function draw(): void {
   $('his').textContent = `Hero ${slot}: level ${p.level}, ${p.xp} experience, ${p.coins} coins. In his hands: ${quests.save.carry.join(', ') || 'nothing'}. Saved: ${yard.keeper.last}.`;
   $('auto').className = auto ? 'now' : '';
   const back = visit.city.campBack('test-stair'), h = visit.city.clock.hour();
-  $('city').textContent = `${String(Math.floor(h)).padStart(2, '0')}:${String(Math.floor(h % 1 * 60)).padStart(2, '0')}, day ${visit.city.clock.day() + 1}. The camp on the stair ${back ? `is empty for ${Math.ceil(back)} seconds more` : 'is there'}. This hero ${visit.won.camps.includes('test-stair') ? 'has' : 'has not'} beaten it.`;
+  $('city').textContent = `${String(Math.floor(h)).padStart(2, '0')}:${String(Math.floor(h % 1 * 60)).padStart(2, '0')}, day ${visit.city.clock.day() + 1}. The camp on the stair ${back ? `is empty for ${Math.ceil(back)} seconds more` : `has ${4 - visit.city.thinned('test-stair').down.length} of its four there`}. This hero ${visit.won.camps.includes('test-stair') ? 'has' : 'has not'} beaten it.`;
   if (!SIDE) return;
   const at = quests.step(SIDE.id);
   $('side-name').textContent = SIDE.name;

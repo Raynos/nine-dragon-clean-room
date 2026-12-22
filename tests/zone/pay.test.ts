@@ -5,6 +5,8 @@ import { asks, drop, newGear, worth, type Item } from '../../src/game/items';
 import { Earner } from '../../src/zone/earn';
 import personPart from '../../src/zone/parts/person';
 import { foePay, foePays, foesWorth, levelAt, mission, storyPiece, toNext, type Rank } from '../../src/zone/pay';
+import bosses from '../../docs/research/v2-for-real/story-v2/bosses-and-zone.md?raw';
+import zone from '../../docs/research/v2-for-real/plan/zone.md?raw';
 import { BANDS, COUNTS, IN_CAMP, IN_GROUP } from '../../src/zone/plan';
 import type { Quest } from '../../src/zone/quest';
 
@@ -27,6 +29,18 @@ it('the formulas make the table of the plan', () => {
     expect(m.end.xp + m.purse.xp).toBe(toNext(level));
   });
   expect(levelAt(20)).toBe(188070);
+});
+
+/** the row of the plan's table of how much there is, part 3.2 */
+const row = (md: string, name: string): number[] => (new RegExp(`^\\| ${name} \\|(.*)\\|$`, 'm').exec(md)?.[1] ?? '').split('|').map((x) => Number(x.trim()) || 0).slice(0, 7);
+it('counts what the plan counts: heads, camps, wanderers, elites and the rest', () => {
+  const ROWS = { shares: 'Shares', missions: 'Main missions', sides: 'Side stories', jobs: 'Short jobs', heads: 'Heads', camps: 'Camps', groups: 'Wandering groups', elites: 'Elites' } as const;
+  const differ = (md: string): string[] => Object.entries(ROWS).filter(([k, name]) => row(md, name).join() !== COUNTS[k as keyof typeof ROWS].join()).map(([k]) => k);
+  expect(differ(zone)).toEqual([]);
+  expect(differ(zone.replace(/^\| Heads .*$/m, '| Heads | 5 | 3 | 3 | 3 | 4 | 4 | 2 | 24 |')), 'as it was').toEqual(['heads']);
+  // (the story's own chapter: 84 camps by band, and 12 heads beside the 12 of the missions)
+  expect(row(bosses, '\\s*\\*\\*All\\*\\*\\s*')).toEqual([...COUNTS.camps]);
+  expect(/That is ([\d, ]+), as in the zone plan/.exec(bosses)?.[1]).toBe(COUNTS.heads.join(', '));
 });
 
 const quest = (level: number, foes?: number): Quest => ({ id: `m-${level}`, kind: 'main', name: 'x', level, place: 'x', foes, steps: [] });

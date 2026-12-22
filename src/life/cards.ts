@@ -1,5 +1,6 @@
 // Three cards each, one stake, and one raise that may be a lie. Whoever sits across has a habit when they lie, and
 // sometimes the same habit when they do not. Watching pays better than luck.
+import guesses from '../../story/guesses.json';
 import type { Rng } from '../core/rng';
 import type { House, No } from './house';
 
@@ -25,8 +26,8 @@ export function deal(rng: Rng, r: Rival): Dealt {
   const good = strength(theirs) >= GOOD, raise = rng.next() < (good ? 0.9 : r.bluffs);
   return { mine, theirs, raise, habit: raise && rng.next() < (good ? r.alsoTrue : r.shows) };
 }
-/** the house keeps one coin in forty of what is won */
-export const RAKE = 0.025;
+/** the house keeps this part of what is won */
+export const RAKE = guesses.house.rake;
 
 export class CardTable {
   constructor(private readonly house: House, readonly rival: Rival) {}

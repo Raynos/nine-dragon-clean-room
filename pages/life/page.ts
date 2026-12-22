@@ -47,7 +47,7 @@ $('go').onclick = () => { race = new Race(ROOFS, races, visit.earner, city.clock
 $('run').onpointerdown = () => { running = true; };
 addEventListener('pointerup', () => { running = false; });
 
-$('food').append(...Object.entries(DISHES).map(([id, d]) => button(`${d.name}, ${priceOf(d, him.level)}`, () => { if (!eat(id, meal, visit.earner)) $('food-says').textContent = 'Not enough coins.'; })));
+$('food').append(...Object.entries(DISHES).map(([id, d]) => button(`${d.name}, ${priceOf(id, him.level)}`, () => { if (!eat(id, meal, visit.earner)) $('food-says').textContent = 'Not enough coins.'; })));
 const WORDS = { health: 'health', breath: 'breath', hits: 'hard hits', found: 'things found' } as const;
 
 let last = performance.now();

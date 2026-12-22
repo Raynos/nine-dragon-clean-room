@@ -1,4 +1,5 @@
 // Races over the roofs, and glides. Gates in order against somebody who knows the way. Losing costs nothing.
+import guesses from '../../story/guesses.json';
 import { MOVES } from '../move/numbers';
 import type { Vec } from '../core/hook';
 import type { Clock } from '../zone/clock';
@@ -31,6 +32,7 @@ export function raceFaults(r: RaceData): string[] {
 }
 
 export type RaceEnd = { won: boolean; time: number; best: boolean; coins: number };
+const PRIZE = guesses.coins.race;
 /** so far behind, or so long away from the next gate, and it is over */
 const SLOW = 2.5;
 
@@ -65,7 +67,7 @@ export class Race {
     let coins = 0;
     // the first win pays like a short job; after that a drink's worth, once a day
     if (won && paid[id] === undefined) coins = this.earner.errand('job').coins;
-    else if (won && paid[id] !== day) coins = this.earner.take({ xp: 0, coins: 5 + this.earner.person.level }).coins;
+    else if (won && paid[id] !== day) coins = this.earner.take({ xp: 0, coins: PRIZE[0] + PRIZE[1] * this.earner.person.level }).coins;
     if (won) paid[id] = day;
     this.over = { won, time: this.t, best: record, coins };
   }

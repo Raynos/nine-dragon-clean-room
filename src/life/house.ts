@@ -3,14 +3,17 @@
 // tomorrow he may come again. It also stops when he has won twice that much.
 //
 // What is dealt hangs on the night and the round, which are kept. So closing the page never deals another card.
+import guesses from '../../story/guesses.json';
 import { Rng } from '../core/rng';
 import type { Clock } from '../zone/clock';
 import type { Earner } from '../zone/earn';
 import type { Night } from '../zone/parts/night';
 
 /** the part of his purse that one night may cost */
-export const NIGHT = 1 / 5;
-export const LEAST = 5;
+export const NIGHT = guesses.house.night;
+/** and how many times that he may win */
+const WON = guesses.house.won;
+export const LEAST = guesses.house.least;
 export type No = 'short' | 'lost enough' | 'won enough' | 'too much' | 'a hand is open';
 
 /** a game with one throw: found by folder, in games/ */
@@ -38,14 +41,14 @@ export class House {
   /** the most he may stake now on something that can cost `times` the stake and pay `best` */
   most(best = 1, times = 1): number {
     const n = this.tonight();
-    return Math.max(0, Math.floor(Math.min((this.limit + n.net) / times, (this.limit * 2 - n.net) / best, this.earner.person.coins / times)));
+    return Math.max(0, Math.floor(Math.min((this.limit + n.net) / times, (this.limit * WON - n.net) / best, this.earner.person.coins / times)));
   }
   /** why he may not play, or null */
   no(): No | null {
     const n = this.tonight();
     if (n.hand) return 'a hand is open';
     if (this.limit < LEAST) return 'short';
-    if (n.net >= this.limit * 2) return 'won enough';
+    if (n.net >= this.limit * WON) return 'won enough';
     return this.limit + n.net < LEAST ? 'lost enough' : null;
   }
   private rng(): Rng { const r = new Rng(`${this.night.dice}/${this.night.dealt}`); r.next(); return r; }

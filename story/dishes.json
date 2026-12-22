@@ -1,14 +1,14 @@
 {
-  "rice-porridge": { "name": "Rice porridge", "costs": 0.4, "gives": { "health": 0.06 }, "minutes": 10 },
-  "fried-dough": { "name": "Fried dough stick", "costs": 0.3, "gives": { "breath": 0.06 }, "minutes": 10 },
-  "beef-noodles": { "name": "Beef noodles", "costs": 1, "gives": { "health": 0.12 }, "minutes": 15 },
-  "wonton-soup": { "name": "Wonton soup", "costs": 0.8, "gives": { "health": 0.06, "breath": 0.06 }, "minutes": 15 },
-  "roast-goose-rice": { "name": "Roast goose on rice", "costs": 1.5, "gives": { "health": 0.12, "hits": 0.03 }, "minutes": 15 },
-  "fish-balls": { "name": "Curry fish balls", "costs": 0.5, "gives": { "breath": 0.1 }, "minutes": 10 },
-  "steamed-buns": { "name": "Steamed buns", "costs": 0.5, "gives": { "health": 0.09 }, "minutes": 10 },
-  "clay-pot-rice": { "name": "Clay pot rice", "costs": 1.4, "gives": { "health": 0.1, "breath": 0.08 }, "minutes": 20 },
-  "stinky-tofu": { "name": "Stinky tofu", "costs": 0.6, "gives": { "hits": 0.03 }, "minutes": 10 },
-  "egg-tart": { "name": "Egg tart", "costs": 0.3, "gives": { "found": 0.05 }, "minutes": 10 },
-  "herbal-tea": { "name": "Bitter herbal tea", "costs": 0.4, "gives": { "breath": 0.12 }, "minutes": 10 },
-  "snake-soup": { "name": "Snake soup", "costs": 2, "gives": { "health": 0.1, "hits": 0.05 }, "minutes": 20 }
+  "rice-porridge": { "name": "Rice porridge", "gives": { "health": 0.06 }, "minutes": 10 },
+  "fried-dough": { "name": "Fried dough stick", "gives": { "breath": 0.06 }, "minutes": 10 },
+  "beef-noodles": { "name": "Beef noodles", "gives": { "health": 0.12 }, "minutes": 15 },
+  "wonton-soup": { "name": "Wonton soup", "gives": { "health": 0.06, "breath": 0.06 }, "minutes": 15 },
+  "roast-goose-rice": { "name": "Roast goose on rice", "gives": { "health": 0.12, "hits": 0.03 }, "minutes": 15 },
+  "fish-balls": { "name": "Curry fish balls", "gives": { "breath": 0.1 }, "minutes": 10 },
+  "steamed-buns": { "name": "Steamed buns", "gives": { "health": 0.09 }, "minutes": 10 },
+  "clay-pot-rice": { "name": "Clay pot rice", "gives": { "health": 0.1, "breath": 0.08 }, "minutes": 20 },
+  "stinky-tofu": { "name": "Stinky tofu", "gives": { "hits": 0.03 }, "minutes": 10 },
+  "egg-tart": { "name": "Egg tart", "gives": { "found": 0.05 }, "minutes": 10 },
+  "herbal-tea": { "name": "Bitter herbal tea", "gives": { "breath": 0.12 }, "minutes": 10 },
+  "snake-soup": { "name": "Snake soup", "gives": { "health": 0.1, "hits": 0.05 }, "minutes": 20 }
 }
