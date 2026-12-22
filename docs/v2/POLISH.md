@@ -142,9 +142,10 @@ Each is seen in a real browser on a fresh save, at 402x874, 874x402 and
 
 ## How it is kept
 
-- Each surface has an owner: look, people, scenes and the screens' design
-  are Fable's; camera, moving, fights, quests, shops, saves and menus'
-  workings are Opus's. The lead checks, and does not pass own work.
+- Each surface has an owner. One lane has look, people, scenes and the
+  screens' design; another has camera, moving, fights, quests, shops, saves
+  and menus' workings. All of them are Opus 5.6 (Jake, 2026-12-22: it
+  replaces Fable 5.2). The lead checks, and does not pass own work.
 - Every delivery says which checks it passed, with pictures, and which
   it failed. A failed check is the next job.
 - After each round a fresh reviewer who has not seen the code plays 15

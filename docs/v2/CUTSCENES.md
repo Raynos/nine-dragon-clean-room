@@ -133,8 +133,9 @@ Place and cast of 3 need the lead's nod against `DISTRICTS.md`.
 3. Scene player in the game. 4. Scenes 2 to 4. 5. Camera capture, if
    Jake agrees.
 
-**Opus:** scene player and its clock, loading and timing of sound,
-subtitles, save, skip and pause safety, hand back to play. **Fable:**
+Two Opus 5.6 lanes (Jake, 2026-12-22: it replaces Fable 5.2).
+**Player:** scene player and its clock, loading and timing of sound,
+subtitles, save, skip and pause safety, hand back to play. **Acting:**
 faces, mouth shapes, acting layers, gestures, shots, lenses, light.
 
 Score each scene 0 to 3 beside a 2077 scene of the same kind. Ship at
