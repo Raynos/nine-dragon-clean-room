@@ -79,6 +79,8 @@ export class Framing {
   private wait = 0;
   private on = 0;
   private lift = 0;
+  /** how far the lens has come in over his head, for want of room behind him (0 to 1) */
+  private near = 0;
   private readonly eye: Vec = { x: 0, y: 0, z: 0 };
 
   constructor(private cam: SpringCamera, private fight: Fight) {}
@@ -129,7 +131,9 @@ export class Framing {
     shot.rise = this.rise * this.on + this.over + this.lift;
     // (up there with the arm still short, as when the bow is put away, it would look straight down on a hat)
     shot.haste = this.over > 0.3 ? FRAME.haste : 1;
-    shot.side = this.duel ? -(aspect < 1 ? M.shoulderTall : M.shoulderWide) * this.on : aspect < 1 ? FRAME.sideTall * this.on : 0; // (a duel has two people in it: neither shoulder)
+    // (and where the arm is short it comes in over his head: a step beside him and that near, he is out of the picture at its side)
+    this.near = damp(this.near, foe && !this.duel && aspect >= 1 ? clamp((2 - cam.arm) / 1.2, 0, 1) : 0, 8, dt);
+    shot.side = this.duel ? -(aspect < 1 ? M.shoulderTall : M.shoulderWide) * this.on : aspect < 1 ? FRAME.sideTall * this.on : -M.shoulderWide * this.near; // (a duel has two people in it: neither shoulder)
     // (an upright phone is close in while they are, and steps back for whoever runs at them from further off)
     const h = fight.hero.pos, off = Math.max(0, ...[foe, this.also, ...(foe ? fight.director.tells.filter((t) => !t.done && t.foe.alive).map((t) => t.foe) : [])].map((f) => (f ? Math.hypot(f.pos.x - h.x, f.pos.z - h.z) : 0)));
     const [a, b] = FRAME.closeTall, near = this.duel ? this.own.boom + this.own.swing * clamp((Math.abs(angDiff(cam.yaw, this.wantYaw)) * (this.turning ? 1 : 0) - 0.3) / 0.9, 0, 1) : aspect < 1 ? FRAME.boomTall : FRAME.boom, want = near + ((this.duel ? this.own.far : FRAME.boom) - near) * clamp((off - a) / (b - a), 0, 1);
@@ -141,7 +145,9 @@ export class Framing {
     const long = 1 + (this.boom - 1) * this.on;
     shot.boom = long + (foe ? (FRAME.overBoom - long) * clamp(this.over / FRAME.over[0], 0, 1) : 0);
     // (the look down comes with the climb, or it looks at the sky on the way)
-    shot.tilt = this.tilt.from(shot.tilt).to(foe ? Math.max(this.wantTilt, this.floor(this.over) - cam.pitch) : this.restTilt, this.over > 0.3 ? FRAME.up : FRAME.ease, dt, FRAME.turnPush);
+    // (and with a wall at his back, where the arm is short and the lens is over his hat, it looks down as far as it must to have him in the picture)
+    const him = foe && !this.duel ? this.down(feet) - cam.pitch : Infinity, least = foe ? Math.max(this.wantTilt, this.floor(this.over) - cam.pitch) : this.restTilt;
+    shot.tilt = this.tilt.from(shot.tilt).to(Math.min(least, him), him < least || this.over > 0.3 ? FRAME.up : FRAME.ease, dt, him < least ? 3 * FRAME.turnPush : FRAME.turnPush);
     if (dt <= 0) return;
     const on = foe && free && this.turning, d = on ? angDiff(cam.yaw, this.wantYaw) : 0, far = clamp((Math.abs(d) - 0.35) / 1.2, 0, 1), max = FRAME.turnRate + (FRAME.turnFar * (aspect < 1 ? FRAME.tallFar : 1) - FRAME.turnRate) * far;
     this.rate = spin(this.rate, d, max, dt, !free ? FRAME.turnDrop : this.duel ? this.own.push : FRAME.turnPush);
@@ -245,6 +251,11 @@ export class Framing {
     const tv = Math.tan((this.cam.fov * Math.PI) / 360), steep = Math.abs(up) / d, half = (TOP * Math.sqrt(1 - steep * steep) + 2 * M.bodyRadius * steep) / (2 * d * tv), mid = Math.tan(clamp(-Math.atan2(up, flat) - pitch, -1.5, 1.5)) / tv;
     const high = Math.max(0, Math.min(1, mid + half) - Math.max(-1, mid - half)) / 2, wide = Math.min(1, M.bodyRadius / (d * tv * aspect));
     return FRAME.coverCost * Math.max(0, high * wide - FRAME.coverFree);
+  }
+  /** the least it must look down (rad) to have his chest in the picture from where the lens is now, a little steeper than from up and over if it hangs right above him */
+  private down(feet: Vec): number {
+    const { eye, fov } = this.cam, flat = Math.hypot(feet.x - eye.x, feet.z - eye.z), up = eye.y - feet.y - 1.3;
+    return up <= 0 ? Infinity : Math.max(FRAME.steepOver - 0.3, 0.8 * ((fov * Math.PI) / 360) - Math.atan2(up, flat));
   }
   /** the share of the hero that is out of the picture from this.eye: hips, chest and head */
   private lost(feet: Vec, aspect: number, yaw: number, pitch: number): number {

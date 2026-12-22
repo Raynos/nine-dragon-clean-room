@@ -4,6 +4,12 @@ import { SpringCamera } from '../../src/actors/camera';
 import { FRAME } from '../../src/combat/data';
 import { Framing, Glide, spin } from '../../src/combat/framing';
 import { angDiff, clamp, damp } from '../../src/core/rng';
+import { GridNav } from '../../src/foes/nav';
+import { Climber } from '../../src/move/climber';
+import { stair } from '../../src/one/m3/stair';
+import { yard } from '../move/hands';
+import { Hand } from '../../src/combat/bot';
+import { Fight } from '../../src/combat/fight';
 import { ring } from './ring';
 
 const ASPECT = 402 / 874, DT = 1 / 30;
@@ -68,3 +74,17 @@ it('so do its tilt and its climb over his head, and what they were is caught', (
   let x = 0;
   expect(most(() => (x = damp(x, 2.3, FRAME.up, 1 / 60))).m).toBeGreaterThan(0.3);
 });
+// (it climbed over his hat, came to hang right above and beside him, and looked out over him: gone for 1.2 s, and that a second after the hand was off it)
+it.each([['wide', 16 / 9, 1.6, 0], ['wide', 16 / 9, 0, 1.6], ['upright', 390 / 844, -0.9, 0.9]] as const)('with a house wall at his back he stays in the picture, turned by hand and left alone (%s, %f, %f %f)', async (_, aspect, fx, fz) => {
+  const built = await (stair as unknown as () => Promise<{ ground: { solids: never[] } }>)(), at = { x: -3.6, y: -5.6, z: 22.4 }, place = await yard(built.ground.solids), hero = new Climber(place, at, 0);
+  const fight = new Fight({ level: 3, seed: 3, hero, place, nav: new GridNav(place.phys, { min: { x: -4, y: -9, z: 0 }, max: { x: 4, y: 3, z: 40 } }) }), f = fight.spawn('cleaver_boy', 3, { x: at.x + fx, y: at.y + 0.6, z: at.z + fz }, { committed: true }); f.wake(); f.begin = () => {}; f.hold(Infinity);
+  const cam = new SpringCamera(place.phys), framing = new Framing(cam, fight), hand = new Hand(), look = { yaw: 0, pitch: 0 }, dt = 1 / 60; let n = 0, out = 0, row = 0, most = 0;
+  for (let k = 0; k < 8; k++) for (let i = 0; i < 180; i++) {
+    if (i < 40) cam.turn(k % 3 === 2 ? -0.025 : 0.025, 0);
+    hand.now += dt; look.yaw = cam.yaw; fight.tick(hand, look); framing.update(dt, hero.pos, aspect); cam.update(dt, hero.pos, aspect); n++;
+    const e = cam.eye, { yaw, pitch } = cam.look, sy = Math.sin(yaw), cy = Math.cos(yaw), sp = Math.sin(pitch), cp = Math.cos(pitch), tv = Math.tan((cam.fov * Math.PI) / 360), x = hero.pos.x - e.x, z = hero.pos.z - e.z;
+    const seen = [0.6, 1.1, 1.6].some((up) => { const y = hero.pos.y + up - e.y, a = -sy * cp * x + sp * y - cy * cp * z; return a > 0.1 && Math.abs(cy * x - sy * z) < a * tv * aspect && Math.abs(sy * sp * x + cp * y + cy * sp * z) < a * tv; });
+    if (seen) row = 0; else { out++; most = Math.max(most, ++row); }
+  }
+  expect(out / n).toBeLessThan(0.01); expect(most * dt).toBeLessThan(0.2);
+}, 60_000);
