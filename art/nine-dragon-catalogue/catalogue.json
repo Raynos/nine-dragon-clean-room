@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T05:20:11.351410+00:00",
+  "updated": "2026-12-22T05:28:11.350775+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1682,10 +1682,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-understreet-supply",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-garden-orchard-rainrun-rill-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-understreet-supply"
+      ]
     },
     {
       "id": "pear-garden.garden-tool-cabinet",
@@ -2307,10 +2310,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-salt-finch-r3",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-second-bowl-bench-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-salt-finch-r3"
+      ]
     },
     {
       "id": "sparrow-town.wooden-balcony-screen",
@@ -17586,10 +17592,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-display-fittings",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-west-market-suncrumb-stepped-bakery-case-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-display-fittings"
+      ]
     },
     {
       "id": "market-display-fittings.tall-curio-cabinet",
@@ -17730,10 +17739,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/merchant-tools",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-golden-ear-counter-scale-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/merchant-tools"
+      ]
     },
     {
       "id": "merchant-tools.hanging-produce-balance",
@@ -24700,10 +24712,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-lane-carpentry",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-juniper-joinery-holdfast-rack-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-lane-carpentry"
+      ]
     },
     {
       "id": "ultra-willow-lane-carpentry.bobbin-and-dowel-shelf",
@@ -25256,10 +25271,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mercer-court-textiles",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mercer-court-brocade-bolt-trestle-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mercer-court-textiles"
+      ]
     },
     {
       "id": "ultra-morning-archive.cloud-boss-suspended-bell",
@@ -29468,6 +29486,112 @@
     }
   ],
   "packs": [
+    {
+      "name": "West Market • Mercer Brocade bolt trestle",
+      "desc": "Three original brocade weaves on separately posed coils, truly hollow ends, sculpted draped fringes and individual timber stays. Preserves the exact Mercer Court donor footprint. Native proof includes independent bolts removed from the uncovered rack.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mercer-court-brocade-bolt-trestle-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-mercer-court-brocade-bolt-trestle-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-mercer-court-brocade-bolt-trestle-v2-2.webp",
+        "previews/ultra-mercer-court-brocade-bolt-trestle-v2-3.webp",
+        "previews/ultra-mercer-court-brocade-bolt-trestle-v2-4.webp",
+        "previews/ultra-mercer-court-brocade-bolt-trestle-v2-5.webp",
+        "previews/ultra-mercer-court-brocade-bolt-trestle-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Juniper No.04 — Willow Lane Holdfast Rack",
+      "desc": "Four distinct decorative iron and timber workshop clamps replace repeated flat forms. Actual openings, forged hooks, wood battens and lettered plaque. Three density tiers with preserved original mount plane and bounds; 36 open-throat rays per tier. Includes editable material/mesh source and matched original/new live WebGL proof. Static prop, not gameplay integrated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-juniper-joinery-holdfast-rack-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-juniper-joinery-holdfast-rack-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-juniper-joinery-holdfast-rack-v2-2.webp",
+        "previews/ultra-juniper-joinery-holdfast-rack-v2-3.webp",
+        "previews/ultra-juniper-joinery-holdfast-rack-v2-4.webp",
+        "previews/ultra-juniper-joinery-holdfast-rack-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Suncrumb • stepped bakery display",
+      "desc": "West Market’s stepped bakery case remastered with actual glazing, walnut and jade paneling, 18 sculpted baked goods and a collision-tested rear service slide. Three actual GLBs retain original placement and shelf heights, with a physical 686 mm clip and in-engine shots. The original checkout is separate fixture context.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-west-market-suncrumb-stepped-bakery-case-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-west-market-suncrumb-stepped-bakery-case-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-west-market-suncrumb-stepped-bakery-case-v2-2.webp",
+        "previews/ultra-west-market-suncrumb-stepped-bakery-case-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Pear Garden • Orchard Rainrun 14 ceramic rill",
+      "desc": "Actual Understreet Supply flume recast with weathered terracotta, dry celadon interiors, open stone inspection junction and a separately pivoted bronze grille. Exact original footprint. Native rays check 168 flume beds, 112 lips, 75 branch beds and 121 genuine well interior points per detail tier. Actual same-camera donor still and lifted-grille proof only; no fluid or game wiring.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-garden-orchard-rainrun-rill-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pear-garden-orchard-rainrun-rill-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pear-garden-orchard-rainrun-rill-v2-2.webp",
+        "previews/ultra-pear-garden-orchard-rainrun-rill-v2-3.webp",
+        "previews/ultra-pear-garden-orchard-rainrun-rill-v2-4.webp",
+        "previews/ultra-pear-garden-orchard-rainrun-rill-v2-5.webp",
+        "previews/ultra-pear-garden-orchard-rainrun-rill-v2-6.webp",
+        "previews/ultra-pear-garden-orchard-rainrun-rill-v2-7.webp",
+        "previews/ultra-pear-garden-orchard-rainrun-rill-v2-8.webp",
+        "previews/ultra-pear-garden-orchard-rainrun-rill-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Second Bowl Bench • Sparrow Town shared noodle bench",
+      "desc": "Repaired timber seating and green bracing with painted swallow porcelain, modeled noodle and egg garnishes, a layered fitted indigo runner, two glaze jars and an open chopstick cup. Three validated tiers preserve the original seating and placement.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-second-bowl-bench-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sparrow-town-second-bowl-bench-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sparrow-town-second-bowl-bench-v2-2.webp",
+        "previews/ultra-sparrow-town-second-bowl-bench-v2-3.webp",
+        "previews/ultra-sparrow-town-second-bowl-bench-v2-4.webp",
+        "previews/ultra-sparrow-town-second-bowl-bench-v2-5.webp",
+        "previews/ultra-sparrow-town-second-bowl-bench-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Golden Ear • West Market Counter Scale",
+      "desc": "West Market merchant scale remaster: shaped jade enamel, a raised fixed needle over original bilingual dial art, and a genuinely hollow rolled nickel pan. Three editable-source runtime tiers preserve the original ground pivot and donor scale.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-golden-ear-counter-scale-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-golden-ear-counter-scale-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-golden-ear-counter-scale-v2-2.webp",
+        "previews/ultra-golden-ear-counter-scale-v2-3.webp",
+        "previews/ultra-golden-ear-counter-scale-v2-4.webp",
+        "previews/ultra-golden-ear-counter-scale-v2-5.webp"
+      ]
+    },
     {
       "name": "Wing Kee — Animated Barber Pole & Door Placard",
       "desc": "Eighteen Steps storefront fixture: jade-and-brass cast caps, actual thick transmissive glass over a separate striped drum, and a bilingual OPEN/CLOSED entrance placard. All three GLB tiers carry one verified four-second Spin clip. Source-relative placement, 49 zero-overlap native angular tests and matched original-source subset comparison, plus two authentic browser animation frames.",
