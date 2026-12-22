@@ -13,7 +13,7 @@ import { basis, type Side } from './skeleton';
 export type RGB = [number, number, number];
 
 export interface Outfit {
-  coat: { col: RGB; trim: RGB; hem: number; flare: number; sleeve: number; /** the stand collar so much higher (m) */ collar?: number; /** sleeves of another colour than the coat */ sleeves?: RGB; sash: RGB | null; belt: RGB | null };
+  coat: { col: RGB; trim: RGB; hem: number; flare: number; sleeve: number; /** the stand collar so much higher (m) */ collar?: number; /** sleeves of another colour than the coat */ sleeves?: RGB; /** cuffs turned back, a hand wide, of another cloth than the trim */ cuffs?: RGB; /** wet and dirty along the hem: the colour of the dirt */ worn?: RGB; sash: RGB | null; belt: RGB | null };
   trousers: RGB;
   boots: { col: RGB; top: number; sole: number; /** the sole's own colour: a player's boots stand on white */ soleCol?: RGB };
   bracers: RGB | null;
@@ -370,7 +370,7 @@ export function sleeves(W: Wardrobe) {
     g.tube(rings, Math.round(18 * B.q), {
       mat: MAT.cloth, cap0: true, skin: (r, _i, _a, _p, o) => B.limbSkin('arm', sd, Math.max(0, r.s!), o),
       col: (r, i, a, o) => {
-        const t = r.s!, tr = i >= last - 1 || t > end - 0.035 ? c.trim : c.sleeves ?? c.col;
+        const t = r.s!, tr = i >= last - 1 || t > end - 0.035 ? c.cuffs ?? c.trim : c.cuffs && t > end - 0.13 ? c.cuffs : c.sleeves ?? c.col;
         const k = i >= last ? 0.48 : 0.92 + 0.17 * fold(a * 1.1, t * 6.5, seed) - 0.15 * gauss(t, 0.94, 0.12);
         o[0] = tr[0]; o[1] = tr[1]; o[2] = tr[2]; o[3] = Math.max(0, (k - 0.4) / 0.6);
       },
@@ -392,7 +392,7 @@ export function sleeves(W: Wardrobe) {
       g.tube(roll.map(([t, d]) => B.limbRing('arm', sd, end + t, d * s)), n, {
         mat: MAT.cloth, skin: (r, _i, _a, _p, o) => B.limbSkin('arm', sd, r.s!, o),
         col: (_r, i, _a, out) => {
-          const col = i === 4 || i === 5 ? c.trim : c.sleeves ?? c.col;
+          const col = c.cuffs ?? (i === 4 || i === 5 ? c.trim : c.sleeves ?? c.col);
           const k = [0.52, 0.77, 1.07, 0.72, 0.92, 0.92, 0.62, 0.42][i];
           for (let j = 0; j < 3; j++) out[j] = col[j] * k;
         },
@@ -554,7 +554,9 @@ export function skirt(W: Wardrobe) {
       let tr = !W.courier && (rv > trimRow || cu < trimCol) ? c.trim : c.col;
       // an apron's skirt is the front of this one, to a hand above the hem
       if (ap) { const f = Math.cos(lerp(a0, a1, cu / (cols - 1))), d = rv / (rows - 1); if (f > 0.42 && d < 0.9) tr = f < 0.52 || d > 0.84 ? ap.edge : ap.col; }
-      out[0] = tr[0]; out[1] = tr[1]; out[2] = tr[2];
+      // (the wet climbs higher in some places than in others)
+      const w = c.worn ? 0.85 * ss(0.5 + 0.2 * Math.sin(cu * 1.7) + 0.1 * Math.sin(cu * 4.3 + 1), 1.05, rv / (rows - 1)) : 0;
+      for (let k = 0; k < 3; k++) out[k] = w ? lerp(tr[k], c.worn![k], w) : tr[k];
     },
   };
   cloth.sheet(patch, slot, o);
