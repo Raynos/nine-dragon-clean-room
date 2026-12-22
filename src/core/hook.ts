@@ -11,6 +11,8 @@ export interface Anchor extends Vec {
   id: string; land: Vec; /** the building it is fixed to, and falls with */ of?: string;
   /** what a tap does here in place of carrying the hero over (a foe is pulled in) */
   take?: () => void;
+  /** the hook bites this one from so far away, when that is further than it reaches else (m) */
+  reach?: number;
 }
 
 export interface HookAim {
@@ -25,10 +27,10 @@ export interface HookAim {
 }
 
 /** how badly `a` fits the aim (0 is dead ahead and at hand), or null when the hook cannot take it */
-export function hookScore(aim: HookAim, a: Vec): number | null {
+export function hookScore(aim: HookAim, a: Vec & { reach?: number }): number | null {
   const dx = a.x - aim.eye.x, dy = a.y - aim.eye.y, dz = a.z - aim.eye.z;
   const d = Math.hypot(dx, dy, dz);
-  if (d < M.grappleMin || d > (aim.reach ?? M.grappleRange)) return null;
+  if (d < M.grappleMin || d > Math.max(aim.reach ?? M.grappleRange, a.reach ?? 0)) return null;
   const flat = Math.hypot(dx, dz);
   const cosHead = flat > 1e-6 ? (dx * Math.sin(aim.heading) + dz * Math.cos(aim.heading)) / flat : 1;
   const cosView = (dx * aim.view.x + dy * aim.view.y + dz * aim.view.z) / d;

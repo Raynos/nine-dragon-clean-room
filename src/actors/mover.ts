@@ -115,6 +115,8 @@ export class Mover {
   // ---------------------------------------------------------------- what a fight asks of the body
   /** for the next tick the hero goes at just this speed, whatever the stick says (a lunge, a shove, a drop) */
   drive(x: number, z: number, y?: number): void { this.driven = { x, z, y }; }
+  /** the anchor the rope is on now */
+  get ropeTo(): Anchor | null { return this.zip?.a ?? null; }
   /** throws the line at `a`, as a tap on a marked anchor does */
   hookTo(a: Anchor): void {
     if (this.canHook && !this.canHook(a)) return;
@@ -325,7 +327,7 @@ export class Mover {
     if (!a) return false;
     if (buffered) {
       const eye = this.eye;
-      if ((this.canHook && !this.canHook(a)) || Math.hypot(a.x - eye.x, a.y - eye.y, a.z - eye.z) > this.hookReach || !this.lineClear(eye, a)) return false;
+      if ((this.canHook && !this.canHook(a)) || Math.hypot(a.x - eye.x, a.y - eye.y, a.z - eye.z) > Math.max(this.hookReach, a.reach ?? 0) || !this.lineClear(eye, a)) return false;
     }
     if (!a.take) { this.hookTo(a); return true; }
     this.hook = null;

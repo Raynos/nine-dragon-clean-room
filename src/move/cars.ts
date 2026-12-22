@@ -21,20 +21,37 @@ export function cableCar(): CarShape {
   }
   return { boxes, doors: [], hx, hz, roof };
 }
+/** the hatch in the roof of the opening's car: its middle, and half its side (m) */
+export const HATCH = { x: 0, z: -4.6, half: 0.7 } as const;
+/** the small platform behind it, as high as its floor: half its width, and from where to where */
+export const PLATFORM = { hx: 1.3, z0: -7.5, z1: -8.7 } as const;
+/** The car the game opens in: the same one, with its side doors shut, a hatch to climb out of and a platform at its end. The hatch
+ *  shuts as he stands over it; Ride.lidKept keeps it so */
+export function openingCar(): CarShape {
+  const { hx, hz, roof } = CABLE_CAR, t = 0.1, y = roof - 0.15, { x, z, half } = HATCH, base = cableCar(), P = PLATFORM;
+  const boxes = base.boxes.filter((b) => !(b.y === y && b.hx === hx));
+  const slab = (x0: number, x1: number, z0: number, z1: number) => boxes.push(box((x0 + x1) / 2, y, (z0 + z1) / 2, (x1 - x0) / 2, 0.15, (z1 - z0) / 2));
+  slab(-hx, hx, z + half, hz); slab(-hx, hx, -hz, z - half); slab(-hx, x - half, z - half, z + half); slab(x + half, hx, z - half, z + half);
+  for (const s of [1, -1]) boxes.push(box(s * (hx - t), y / 2, 0, t, y / 2, 0.65));
+  boxes.push(box(0, -0.15, (P.z0 + P.z1) / 2, P.hx, 0.15, (P.z0 - P.z1) / 2));
+  return { boxes, doors: [], hx, hz, roof, lid: box(x, y, z, half, 0.15, half) };
+}
 export const cableLine = (id: string, corners: Vec[], stops: RideStop[]): RideSpec => ({
   id, kind: 'rail', loop: false, corners, radius: 30, stops, car: cableCar(), speed: N.cableSpeed,
   sway: { deg: N.cableSway, every: N.cableSpeed * N.cableSwayTime, over: CABLE_CAR.roof + 3 },
 });
 
 /** a hook point on a car: where its ring is and where he comes down, both in the car's own frame */
-export interface CarHook { id: string; car: number; at: Vec; land: Vec }
+export interface CarHook { id: string; car: number; at: Vec; land: Vec; /** as Anchor.reach */ reach?: number; /** it is there to take now. Left out: always */ on?: () => boolean }
 /** Hook points that ride. The rope reads its ring every tick, so it is enough to keep the ring where the car is. */
 export class CarHooks {
   private readonly all: { h: CarHook; ride: Ride; a: Anchor }[] = [];
-  add(ride: Ride, hooks: readonly CarHook[]): void { for (const h of hooks) this.all.push({ h, ride, a: { id: h.id, ...h.at, land: { ...h.land } } }); this.moved(); }
+  add(ride: Ride, hooks: readonly CarHook[]): void { for (const h of hooks) this.all.push({ h, ride, a: { id: h.id, ...h.at, land: { ...h.land }, ...(h.reach ? { reach: h.reach } : {}) } }); this.moved(); }
   /** they are his to use beside whatever else he can hook */
   give(hero: Mover): void { const more = hero.moreHooks; hero.moreHooks = (eye) => [...more(eye), ...this.near(eye, hero.hookReach)]; }
-  near(p: Vec, r: number): Anchor[] { return this.all.filter(({ a }) => Math.hypot(a.x - p.x, a.y - p.y, a.z - p.z) < r).map((o) => o.a); }
+  near(p: Vec, r: number): Anchor[] { return this.all.filter(({ a, h }) => (!h.on || h.on()) && Math.hypot(a.x - p.x, a.y - p.y, a.z - p.z) < Math.max(r, h.reach ?? 0)).map((o) => o.a); }
+  /** the one of this name, as it is now */
+  get(id: string): Anchor | null { return this.all.find((o) => o.h.id === id)?.a ?? null; }
   /** once a tick, after the rides */
   moved(): void { for (const { h, ride, a } of this.all) { const { pose } = ride.cars[h.car]; Object.assign(a, fromCar(pose, h.at)); Object.assign(a.land, fromCar(pose, h.land)); } }
 }

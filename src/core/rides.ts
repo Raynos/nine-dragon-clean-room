@@ -133,6 +133,8 @@ export class Ride {
   /** ... how far each car door has slid, 0 shut to 1 open. One may walk through from half way on */
   readonly doorAt: number[][];
   readonly gateOpen: boolean[];
+  /** its lids stay solid, wherever the hero is (a hatch that is shut behind him) */
+  lidKept = false;
   /** the lids that are solid now */
   readonly lidOn: boolean[];
   /** the car the hero rides, or null */
@@ -219,6 +221,12 @@ export class Ride {
     if (i < 0) return;
     this.at = i; this.to = null; this.v = 0; this.s = this.stopS[i]; this.aboard = null; this.wait = this.held = 0; this.stayed = this.unasked = false;
     this.cars.forEach((c, k) => { c.pose = c.prev = this.poseOf(k, this.s); });
+    this.put();
+  }
+  /** set down so many metres along its line, on its way to stop `to`: nobody is on it, and nobody may see it happen */
+  place(s: number, to: number): void {
+    this.s = s; this.at = null; this.to = to; this.v = 0; this.held = this.wait = 0; this.aboard = null;
+    this.cars.forEach((c, k) => { c.pose = c.prev = this.poseOf(k, s); });
     this.put();
   }
   /** go to a stop (a button in the car, a call from the landing). False when it is not open. */
@@ -335,7 +343,7 @@ export class Ride {
     if (!lid) return;
     const top = lid.y + lid.hy;
     this.cars.forEach((c, i) => {
-      const y = near ? toCar(c.pose, h.pos).y : -1, on = y > (this.lidOn[i] ? top - 0.4 : top - 0.01);
+      const y = near ? toCar(c.pose, h.pos).y : -1, on = this.lidKept || y > (this.lidOn[i] ? top - 0.4 : top - 0.01);
       if (on !== this.lidOn[i]) { this.lidOn[i] = on; c.body.collider(this.lidAt).setEnabled(on); }
     });
   }

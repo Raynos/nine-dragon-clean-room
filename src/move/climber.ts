@@ -150,6 +150,8 @@ export class Climber extends Mover {
   revive(p: Vec, facing: number, hp: number): void { this.vital.hp = hp; this.teleport(p, facing); this.woke = N.backSteady; }
   /** alive again, hanging from this lip */
   reviveOn(lip: Lip, hp: number): void { this.revive(this.hangAt(lip), Math.atan2(-lip.nx, -lip.nz), hp); this.lip = lip; this.grounded = false; this.enter('hang'); }
+  /** the rope has slammed him against this edge: he hangs from it, and it cost him so much of his health (a share) */
+  slam(lip: Lip, cost: number): void { this.vital.hp = Math.max(1, this.vital.hp - cost * this.vital.max); this.zip = null; this.vault = null; this.catchLip(lip, true); }
   /** the nearest lip round `p`, where he brushed a strip too narrow to stand on, that he can hang from: on nothing that moves or gives way */
   lipNear(p: Vec): Lip | null {
     const { phys } = this.place;
