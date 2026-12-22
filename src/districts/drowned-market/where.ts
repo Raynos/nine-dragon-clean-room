@@ -1,6 +1,7 @@
 // D5: where the flooded hall lies in the city. Everything in it is written in the hall's own metres, as mission 4 has them (src/one/m4):
 // its floor is 0, he comes in from the stair at +z, the noodle bar stands at -z. In the city the same hall is turned by a quarter.
 import type { Vec } from '../../core/hook';
+import { hash2 } from '../../core/rng';
 
 const RAD = Math.PI / 180;
 /** the middle of the hall's floor, city metres */
@@ -20,3 +21,13 @@ export const BOARDS = [-14, 14].map((z) => ({ min: { x: AT.x + z - 3.6, y: 63.5,
 export const HALL_AIR = { min: { x: AT.x - 31, y: 62, z: AT.z - 31 }, max: { x: AT.x + 31, y: 98, z: AT.z + 31 } } as const;
 /** a point of the hall by angle (degrees from +z towards +x) and distance from the middle */
 export const round = (deg: number, r: number): readonly [x: number, z: number] => [Math.sin(deg * RAD) * r, Math.cos(deg * RAD) * r];
+/** the bridge in the east: */
+/** its middle: hall degrees and metres from the hall's middle; half its length and half its width; the floor */
+export const BRIDGE = { deg: -5.625, r: 55.3, long: 9.25, wide: 2.5, y: 38.8 } as const;
+/** ring 1: its floor, the front of its homes and the inner edge, m */
+export const RING = { y: 38.8, front: 30.45, edge: 24.4, bay: 11.25 } as const;
+/** the bays that are homes: the middle's angle, and how high the block is. The other four lead out through the wall */
+export const HOMES: readonly (readonly [deg: number, high: number])[] = [[-174.4, 7.2], [-163.1, 18.1], [-151.9, 18.1], [-140.6, 18.1], [-129.4, 10.2], [-118.1, 10.2], [-106.9, 7.2], [-84.4, 18.1], [-73.1, 18.1], [-61.9, 18.1], [-50.6, 18.1], [-39.4, 18.1], [-28.1, 7.2], [-16.9, 13.2],
+  [28.1, 4.2], [39.4, 4.2], [50.6, 7.2], [61.9, 7.2], [73.1, 7.2], [84.4, 7.2], [95.6, 18.1], [106.9, 18.1], [118.1, 18.1], [129.4, 18.1], [140.6, 18.1], [151.9, 18.1], [163.1, 13.2], [174.4, 13.2]];
+/** is the shop of that home open, or its shutter down? (by its number in HOMES) */
+export const isOpen = (i: number): boolean => hash2(i + 300, 2) < 0.5 || [-16.9, 28.1].includes(HOMES[i]![0]);

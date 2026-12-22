@@ -5,21 +5,16 @@ import type { Set4 } from '../../one/m4/build';
 import { P, type Paint, type V3 } from '../../one/m4/paints';
 import { ROOMS } from '../../look/parts/panes';
 import { COLD, PINK, TEAL, WARM, awning, balcony, cooler, hangSign, lantern, neonSign, pipes, shop, shutFront, wallWith, window, type Hole } from '../../look/parts/parts';
-import { round } from './where';
+import { HOMES, RING, isOpen, round } from './where';
 
-/** its floor, the front of its homes and the inner edge, m */
-export const RING = { y: 38.8, front: 30.45, edge: 24.4, bay: 11.25 } as const;
-/** the bays that are homes: the middle's angle, and how high the block is. The other four lead out through the wall */
-const HOMES: readonly (readonly [deg: number, high: number])[] = [[-174.4, 7.2], [-163.1, 18.1], [-151.9, 18.1], [-140.6, 18.1], [-129.4, 10.2], [-118.1, 10.2], [-106.9, 7.2], [-84.4, 18.1], [-73.1, 18.1], [-61.9, 18.1], [-50.6, 18.1], [-39.4, 18.1], [-28.1, 7.2], [-16.9, 13.2],
-  [28.1, 4.2], [39.4, 4.2], [50.6, 7.2], [61.9, 7.2], [73.1, 7.2], [84.4, 7.2], [95.6, 18.1], [106.9, 18.1], [118.1, 18.1], [129.4, 18.1], [140.6, 18.1], [151.9, 18.1], [163.1, 13.2], [174.4, 13.2]];
 const WIDE = 4.2, FLOOR = 3.6, UP = 3.4;
 const WALLS: readonly Paint[] = [P.teal, P.plaster, P.cast, P.brick, { ...P.teal, tint: [0.7, 0.78, 0.74] }];
 /** what the shops say: noodles, tea, ice, wine, medicine, pawn */
 const WORDS = ['麵', '茶', '冰', '酒', '藥', '押'] as const;
 
 /** one home from the gallery's floor to its top: a shop or a shutter below, windows over it */
-function home(s: Set4, deg: number, high: number, seed: number): void {
-  const { shape } = s, r = (k: number): number => hash2(seed + 300, k), w = WIDE / 2 - 0.06, wall = WALLS[Math.floor(r(1) * WALLS.length)]!, open = seed >= 40 || r(2) < 0.5 || Math.abs(deg + 16.9) < 1 || Math.abs(deg - 28.1) < 1, holes: Hole[] = [[-1.55, 0, 1.55, 2.75]], rooms = Object.values(ROOMS);
+export function home(s: Set4, deg: number, high: number, seed: number): void {
+  const { shape } = s, r = (k: number): number => hash2(seed + 300, k), w = WIDE / 2 - 0.06, wall = WALLS[Math.floor(r(1) * WALLS.length)]!, open = seed >= HOMES.length || isOpen(seed), holes: Hole[] = [[-1.55, 0, 1.55, 2.75]], rooms = Object.values(ROOMS);
   const storeys = Math.max(0, Math.floor((high - FLOOR) / UP)); for (let k = 0; k < storeys; k++) { const y = FLOOR + k * UP + 0.75; if (r(k * 9 + 10) < 0.75) holes.push([-1.6, y, -0.2, y + 1.5]); if (r(k * 9 + 11) < 0.75) holes.push([0.35, y, 1.55, y + 1.5]); }
   wallWith(shape, [-w, 0, w, high], holes, wall, 0.3);
   shape.at([0, 0, 0], 0, () => {
@@ -39,8 +34,8 @@ function net(s: Set4, deg: number, y: number, seed: number): void {
   for (let i = 0; i <= 8; i++) shape.tube([0, 0.25, 0.5, 0.75, 1].map((t) => line(i / 8, t)), 0.01, P.cloth, 4); for (let j = 0; j <= 7; j++) shape.tube([0, 0.17, 0.33, 0.5, 0.67, 0.83, 1].map((u) => line(u, j / 7)), 0.01, P.cloth, 4);
   for (let i = 0; i < 7; i++) { const [x, a, z] = line((i + 0.5) / 7, 1); shape.box([x - 0.07, a - 0.12, z - 0.07], [x + 0.07, a + 0.02, z + 0.07], { ...P.wood, tint: [1.3, 0.5, 0.25] }, { bevel: 0.03 }); }
 }
-/** The bays without a home, 11 m deep. One leads under an arch to the bridge in the east; the other two end at a wall, with a shop at the back */
-const THROUGH = -5.6, YARDS = [5.6, 16.9] as const;
+/** The bays without a home, 11 m deep. One leads under an arch to the bridge in the east; the other three end at a wall, with a shop at the back */
+const THROUGH = -5.6, YARDS = [5.6, 16.9, -95.6] as const;
 function bays(s: Set4): void {
   const { shape } = s, { y, front } = RING, lamp = (deg: number, r: number, side: number, colour: typeof WARM): void => {
     const [x, z] = round(deg, r); shape.at([x, y, z], deg + 180, () => { shape.box([side * 1.9 - 0.16, 2.9, -0.16], [side * 1.9 + 0.16, 2.96, 0.16], P.black); shape.box([side * 1.9 - 0.07, 2.76, -0.07], [side * 1.9 + 0.07, 2.9, 0.07], { scan: 'plain', tint: colour, glow: 0.7 }, { bevel: 0.03 }); shape.tube([[side * 1.9, 2.96, 0], [side * 2.7, 3.2, 0]], 0.02, P.iron); shape.lamp({ at: [side * 1.9, 2.66, 0], colour, power: 9, reach: 8, kind: 'lamp' }); });
@@ -69,6 +64,14 @@ export function ring(s: Set4): void {
     const a = (k * 360) / steps, b = ((k + 1) * 360) / steps, mid = (a + b) / 2; if (heads.some((h) => Math.abs(((mid - h + 540) % 360) - 180) < 4.4)) continue;
     const [ax, az] = round(a, edge + 0.12), [bx, bz] = round(b, edge + 0.12), [x, z] = round(mid, edge + 0.12); for (const [h, q] of [[1.08, 0.028], [0.62, 0.016], [0.2, 0.016]] as const) shape.tube([[ax, y + h, az], [bx, y + h, bz]], q, P.iron);
     shape.tube([[ax, y, az], [ax, y + 1.08, az]], 0.024, P.iron); const t = (mid * Math.PI) / 360; s.solids.push({ x, y: y + 0.55, z, hx: 0.82, hy: 0.55, hz: 0.05, rot: { x: 0, y: Math.sin(t), z: 0, w: Math.cos(t) }, tone: 'wall' });
+  }
+  // the two stairs up are shut: bars across, boards nailed over them, until ring 2 is dressed
+  for (const deg of [-44.1, 135.9]) {
+    const [x, z] = round(deg, edge + 0.12), t = (deg * Math.PI) / 360; shape.at([x, y, z], deg, () => {
+      for (let k = 0; k <= 14; k++) shape.tube([[-1.96 + k * 0.28, 0, 0], [-1.96 + k * 0.28, 2.5, 0]], k % 7 ? 0.014 : 0.04, P.iron, 5); for (const h of [0.1, 1.25, 2.45]) shape.box([-1.98, h, -0.03], [1.98, h + 0.06, 0.03], P.iron);
+      for (const [a, b] of [[0.7, 1.05], [1.6, 1.4]] as const) shape.quad([-1.9, a, 0.05], [1.9, b, 0.05], [1.9, b + 0.22, 0.05], [-1.9, a + 0.22, 0.05], P.planks);
+    });
+    s.solids.push({ x, y: y + 1.25, z, hx: 1.98, hy: 1.25, hz: 0.06, rot: { x: 0, y: Math.sin(t), z: 0, w: Math.cos(t) }, tone: 'wall' });
   }
   // wet boards over the slab, a gutter along the edge
   for (let k = 0; k < 32; k++) { const deg = k * bay + bay / 2, [x, z] = round(deg, (front + edge) / 2); shape.at([x, y, z], deg, () => shape.quad([-3.05, 0.006, 3.05], [3.05, 0.006, 3.05], [2.45, 0.006, -3.05], [-2.45, 0.006, -3.05], P.wetPaving)); const [a, b] = round(deg, edge + 0.35); shape.at([a, y, b], deg, () => shape.box([-2.4, 0.004, -0.12], [2.4, 0.02, 0.12], P.black)); }

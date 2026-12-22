@@ -10,7 +10,7 @@ import { bridge } from './bridge';
 import drum from './drum.json';
 import { furnish, loose, market, pillars, type Left } from './furnish';
 import { hung } from './hung';
-import { ring } from './ring';
+import { home, ring } from './ring';
 import { AT, TURN, round } from './where';
 
 type Row = readonly (number | readonly number[])[];
@@ -43,20 +43,40 @@ function walls(s: Set4): void {
 }
 /** low light on the walls behind the ring, so that pillars and stairs stand before something */
 function lights({ shape }: Set4): void { for (let k = 0; k < 9; k++) { const [x, z] = round(k * 40 + 20, 32); shape.lamp({ at: [x, 2.4, z], colour: k % 3 === 1 ? [0.2, 0.9, 0.82] : k % 3 === 2 ? [1, 0.2, 0.42] : [1, 0.55, 0.28], power: 13, reach: 13, kind: 'lamp' }); } }
+/** While the market is held: in every third bay of the wall a shop with somebody's rooms over it, its sill in the water. None near the noodle
+ *  bar, the stairs and the flood gates, and none in mission 4, when the lights are cut */
+function trade(s: Set4): void {
+  for (let k = 2; k < 32; k += 3) {
+    const deg = k * 11.25 + 5.625; if ([0, 180, ...ARCHES].some((a) => Math.abs(((deg - a + 540) % 360) - 180) < (a === 180 ? 24 : 11))) continue;
+    const [x, z] = round(deg, 30.45), half = (deg * RAD) / 2; s.shape.at([x, 0, z], deg + 180, () => home(s, deg, k % 2 ? 10.2 : 7.2, 60 + k));
+    s.solids.push({ x, y: 4, z, hx: 2.1, hy: 4, hz: 0.5, rot: { x: 0, y: Math.sin(half), z: 0, w: Math.cos(half) }, tone: 'wall' });
+  }
+}
 /** black water from wall to wall, a wheel of 32 */
 function water(s: Set4): void { for (let k = 0; k < 32; k++) { const p = (d: number): readonly [number, number, number] => { const [x, z] = round(k * 11.25 + d, 46.5); return [x, 0.02, z]; }; s.wet.quad([0, 0.02, 0], p(-5.625), p(0), p(5.625), WATER, { normal: [0, 1, 0] }); } }
-/** behind the walls, so that no daylight comes through their joints. Open where the arches are */
+/** The three arches in the hall's wall lead to no floor: each has a flood gate of steel, let down to the water */
 const ARCHES = [-118.1, -129.4, 61.9];
+function gates(s: Set4): void {
+  for (const deg of ARCHES) {
+    const [x, z] = round(deg, 42.6), half = ((deg + 180) * RAD) / 2, steel: Paint = { ...P.iron, tint: [0.5, 0.42, 0.36], grime: 1, wet: 0.5 };
+    s.shape.at([x, 0, z], deg + 180, () => {
+      s.shape.box([-2.7, -0.3, -0.08], [2.7, 7, 0.08], steel); for (let k = 0; k < 6; k++) s.shape.box([-2.6, 0.5 + k * 1.15, 0.08], [2.6, 0.68 + k * 1.15, 0.24], P.iron); for (const u of [-2.55, 0, 2.55]) s.shape.box([u - 0.1, -0.3, 0.08], [u + 0.1, 7, 0.2], P.iron);
+      s.shape.tube([[-1.2, 6.9, 0.3], [-1.2, 9.6, 0.3]], 0.05, P.iron); s.shape.tube([[1.2, 6.9, 0.3], [1.2, 9.6, 0.3]], 0.05, P.iron); s.shape.lamp({ at: [0, 3.4, 1.4], colour: [1, 0.55, 0.28], power: 5, reach: 6, kind: 'lamp' });
+    });
+    s.solids.push({ x, y: 3.4, z, hx: 2.7, hy: 3.7, hz: 0.2, rot: { x: 0, y: Math.sin(half), z: 0, w: Math.cos(half) }, tone: 'wall' });
+  }
+}
+/** behind the walls, so that no daylight comes through their joints */
 function shell(s: Set4): void {
   for (let k = 0; k < 32; k++) {
-    const deg = k * 11.25, [x, z] = round(deg, 46.6); if (ARCHES.some((a) => Math.abs(((deg - a + 540) % 360) - 180) < 6)) continue;
+    const deg = k * 11.25, [x, z] = round(deg, 46.6);
     s.shape.at([x, 0, z], deg, () => s.shape.box([-4.7, -2, -0.1], [4.7, 38, 0.1], P.black)); s.light.push({ x, y: 18.4, z, hx: 4.7, hy: 20.4, hz: 0.1, yaw: deg * RAD });
   }
 }
 const turned = (b: Solid): Solid => { const q = b.rot ?? { x: 0, y: 0, z: 0, w: 1 }, h = (TURN * RAD) / 2, a = Math.atan2(q.y, q.w) + h; return { ...b, x: b.z, z: -b.x, rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) } }; };
 export async function load(_: Asked): Promise<Looks> {
   let left: Left = { tables: [], loads: [] }; const s = new Set4(), all = new THREE.Group(); all.rotation.y = TURN * RAD;
-  s.shape.at([0, 0, 0], TURN, () => { walls(s); shell(s); left = furnish(s); market(s); pillars(s); lights(s); ring(s); bridge(s); hung(s); }); s.wet.at([0, 0, 0], TURN, () => water(s));
+  s.shape.at([0, 0, 0], TURN, () => { walls(s); shell(s); gates(s); left = furnish(s); market(s, true); pillars(s); trade(s); lights(s); ring(s); bridge(s); hung(s); }); s.wet.at([0, 0, 0], TURN, () => water(s));
   all.add(...await loose(left));
   return { at: AT, look: { shapes: { all: s.shape }, wet: s.wet }, things: [all], lamps: s.shape.lamps, solids: s.light.map((b) => ({ ...b, x: b.z, z: -b.x, yaw: (b.yaw ?? 0) + TURN * RAD })), ground: { solids: s.solids.map(turned) } };
 }
