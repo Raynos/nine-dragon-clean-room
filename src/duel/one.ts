@@ -157,6 +157,11 @@ export class OneOnOne {
     // (at the tip of a corner there is no floor straight in from the edge: to the middle, then)
     const m = ground.middle?.(); if (m) fight.fighter.step(Math.atan2(m.x - h.pos.x, m.z - h.pos.z), 0.6, 0.3);
   }
+  /** Who stands before her stands to her: while he neither runs nor strikes his body comes round, and never waits for her point with his back */
+  private minds(): void {
+    const { hero, fighter } = this.fight, p = this.foe.pos; if (hero.st !== 'move' || !hero.grounded || fighter.act || fighter.floored || Math.hypot(hero.vel.x, hero.vel.z) > 0.6) return;
+    const d = angDiff(hero.facing, Math.atan2(p.x - hero.pos.x, p.z - hero.pos.z)), most = 9 * M.tick; hero.facing += Math.abs(d) < most ? d : Math.sign(d) * most;
+  }
   private phrases = 0;
   /** He has had enough of that place, on the floor or at the edge as she finishes a phrase, whether he turned it or not: she goes two metres back toward the middle and lets him come */
   private room(): void {
@@ -171,6 +176,7 @@ export class OneOnOne {
   /** right after the fight's own tick */
   tick(): void { Object.assign(this.was, this.now); Object.assign(this.now, this.foe.pos);
     this.catches();
+    this.minds();
     const { here, fight } = this, h = fight.hero.pos, p = this.foe.pos, x = (h.x + p.x) / 2, z = (h.z + p.z) / 2, way = Math.atan2(p.x - h.x, p.z - h.z);
     if (Math.hypot(x - here.x, z - here.z) > ELSEWHERE || Math.abs(angDiff(here.way, way)) > TURNED) { here.x = x; here.z = z; here.way = way; here.t = 0; } else here.t += M.tick;
     if (this.her.phrases === this.phrases) return; this.phrases = this.her.phrases;
