@@ -9,6 +9,7 @@ import { bouts, House, LEANS, type Part } from '../../kit/bouts/house';
 import { clamp } from '../../core/rng';
 import { M } from '../../metrics';
 import { swing, worn, cutaway } from './dress';
+import { Beside } from './beside';
 import { Homes } from './homes';
 import { carries, COUNT, sceneOf, stairOf, type StairMark } from './more';
 
@@ -80,7 +81,7 @@ export class Fall implements Extra {
     // the twelve behind the dresser are the ones who never got down the stair. If it was clear the room has a table and a kettle in it, and nobody
     const [dresser] = this.house.jams; if (stair === 'clear') { dresser.open = true; dresser.people = 0; } else dresser.people = COUNT.twelve;
     settle(this.house, s, beat); this.was = this.house.part; game.cam.yaw = game.hero.facing + Math.PI + (beat === 'open-room' ? 0.32 : 0); /* (so that he does not stand before the four at their table) */ game.cam.pitch = -0.2; game.cam.cut();
-    this.tally = new Tally(stair); this.tally.settle(Tally.goal(this.house, stair)); game.extras.add(this); falls.set(game, this); worn.by = this.house; this.homes = new Homes(game);
+    this.tally = new Tally(stair); this.tally.settle(Tally.goal(this.house, stair)); game.extras.add(this); falls.set(game, this); worn.by = this.house; this.homes = new Homes(game); this.beside = new Beside(game, this.house);
   }
   /** the house of this place, as it stands; anew if a beat is begun again */
   static of(game: Game, beat: FallBeat, fresh: boolean): Fall { const f = falls.get(game); if (f && !fresh) return f; f?.stop(); return new Fall(game, beat); }
@@ -141,7 +142,7 @@ export class Fall implements Extra {
   private heard(p: Part): void {
     const { game } = this;
     if (p === 'doors') game.cue('second-door'); if (p === 'dust') { game.cue('listen'); game.cue('dust'); } if (p === 'peng') game.cue('wardrobe');
-    if (p === 'stair') game.cue('one-stair'); if (p === 'quiet') game.hero.soft = 'soft'; if (p === 'old') game.cue('three-short');
+    if (p === 'stair') game.cue('one-stair'); if (p === 'quiet') { game.hero.soft = 'soft'; /* (said while he still ran from the wall, they were words in the wind) */ (game as Partial<Game>).enter?.('quiet-floor'); } if (p === 'old') game.cue('three-short');
   }
   /** plaster keeps running from the torn edge of the uppermost walls */
   private trickle = 0;
@@ -149,12 +150,12 @@ export class Fall implements Extra {
     if (later(this.house.part, 'well') || (this.trickle -= dt) > 0) return; this.trickle = 0.25 + 0.5 * Math.random(); const flat = this.house.apart.section('flat'), back = Math.random() < 0.35, u = Math.random() * 2 - 1;
     (this.view as unknown as { cloud(at: Vec, wide: number, up: number): void }).cloud(flat.world(back ? { x: -6.8, y: 2.6, z: u * 4.6 } : { x: u * 6.6, y: 2.6, z: Math.random() < 0.5 ? -4.8 : 4.8 }), 0.12, 0.15);
   }
-  readonly homes: Homes; private lights: { swings: THREE.PointLight; way: THREE.PointLight } | null = null;
+  private readonly beside: Beside; readonly homes: Homes; private lights: { swings: THREE.PointLight; way: THREE.PointLight } | null = null;
   draw(dt: number): void {
     const { game, house } = this;
     // (floors, walls, furniture and lamps are dress.ts's: the view gets a house without lamps, without its plain people and without the block of light that shows the way)
     this.view ??= new ApartView(Object.create(house, { lamps: { value: [] }, light: { value: null }, people: { value: [] } }) as House, this.group(), { bare: true, shards: new THREE.Color(0.3, 0.22, 0.15) });
-    worn.eye = game.cam.eye; this.view.draw(dt, game.hero.pos, game.camera); this.trickles(dt); swing.tick(house, dt, game.hero.pos); this.homes.draw(house, dt); worn.papers?.(house);
+    worn.eye = game.cam.eye; this.view.draw(dt, game.hero.pos, game.camera); this.trickles(dt); swing.tick(house, dt, game.hero.pos); this.homes.draw(house, dt, this.beside.draw(dt)); worn.papers?.(house);
     if (!this.lights) { this.lights = { swings: new THREE.PointLight(0xffb060, 16, 9, 1.7), way: new THREE.PointLight(0xff7a22, 13, 7, 1.6) }; this.own?.add(this.lights.swings, this.lights.way); }
     const { swings, way } = this.lights; swings.position.copy(swing.near); swings.intensity = swing.lit ? 16 : 0; way.position.copy(swing.way);
   }

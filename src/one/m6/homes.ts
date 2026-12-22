@@ -29,12 +29,14 @@ export class Homes {
   private all: Residents | null = null; private readonly was = new Map<Resident, Vec>(); private readonly names = new WeakMap<object, Resident>(); private readonly slots = new Map<string, Resident>(); private rises = 0; private gone = false;
   /** they are there, or never will be */ readonly come: Promise<void>; /** and can be seen */ made = false;
   constructor(game: Game) { this.come = made(game).then(({ all, made: m }) => { if (this.gone) all.stop(); else this.all = all; if (!('view' in game)) this.made = true; void m.then(() => { this.made = true; }); }, (e: unknown) => { this.made = true; console.warn('the people of the house do not come:', e); }); }
-  draw(h: House, dt: number): void {
+  /** `beside`: where the old lady is who goes down the last stair with him (beside.ts) */
+  draw(h: House, dt: number, beside: { at: Vec; facing: number } | null = null): void {
     const { all } = this; if (!all) return; const here = new Set<Resident>(), carried = new Set((h as unknown as { s: { hero: { people: { id: string }[] } } }).s.hero.people.map((q) => ({ lok: 'boy', sister: 'sister', peng: 'peng' })[q.id] as Resident));
     const put = (who: Resident, at: Vec, facing: number, reel: number, sits?: number): void => {
       const p = this.was.get(who), far = p ? Math.hypot(at.x - p.x, at.z - p.z) : 0, speed = p && dt > 0 && far < 1.5 ? far / dt : 0; this.was.set(who, { ...at }); here.add(who); all.put(who, at, facing, { speed, reel: speed > 0.3 ? reel * 0.4 : reel, sits });
     };
     const free = (): Resident | undefined => ORDER.find((q) => !here.has(q) && !carried.has(q) && !taken.has(q)), taken = new Set<Resident>(), people = h.people as readonly One[], flat = h.apart.section('flat');
+    if (beside) { taken.add('granny'); put('granny', beside.at, beside.facing, 0); }
     // those who have a name already keep it, before anybody new gets one
     for (const o of people) { const n = this.names.get(o); if (n) taken.add(n); }
     const sitting = h.part === 'fight' || (h.part === 'table' && !(h as unknown as { tabled: boolean }).tabled);
