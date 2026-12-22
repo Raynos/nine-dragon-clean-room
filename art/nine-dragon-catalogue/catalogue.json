@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T04:41:47.359508+00:00",
+  "updated": "2026-12-22T04:43:47.969685+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -5787,10 +5787,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-glass-market-three-moons",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-glass-market-mirrorkeeper-bench-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-glass-market-three-moons"
+      ]
     },
     {
       "id": "glass-market.atrium-rail",
@@ -27902,10 +27905,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-court-mosaic",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-court-three-currents-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-court-mosaic"
+      ]
     },
     {
       "id": "ultra-tide-court-mosaic.kingfisher-turn-nosing",
@@ -29258,6 +29264,39 @@
     }
   ],
   "packs": [
+    {
+      "name": "Mirrorkeeper’s Bench • Glass Market repair bench",
+      "desc": "Matched oak-and-cast-steel optician’s bench, engraved felt, swatch caddy, real transparent loupe and spectacles. The separate three-compartment drawer translates on its prepared tracks; native placement checks and Three.js clip playback verified independently in all three tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-glass-market-mirrorkeeper-bench-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-glass-market-mirrorkeeper-bench-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-glass-market-mirrorkeeper-bench-v2-2.webp",
+        "previews/ultra-glass-market-mirrorkeeper-bench-v2-3.webp",
+        "previews/ultra-glass-market-mirrorkeeper-bench-v2-4.webp",
+        "previews/ultra-glass-market-mirrorkeeper-bench-v2-5.webp",
+        "previews/ultra-glass-market-mirrorkeeper-bench-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Three Currents • glazed civic koi frieze",
+      "desc": "Three sculpted koi over tide-green and celadon clay, with shaped fins, pearl bubbles, real mortar gaps and a matching tile repeat. All three tiers retain the old 974 mm wall pitch and mounting plane. Native checks measured 22.2 mm of eye relief and a 15 mm inboard grout recess; Three.js proof shows the actual repeated panels in a separate wall fixture.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-court-three-currents-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-tide-court-three-currents-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-tide-court-three-currents-v2-2.webp",
+        "previews/ultra-tide-court-three-currents-v2-3.webp"
+      ]
+    },
     {
       "name": "Ghost Station • Bore 09 masonry recess",
       "desc": "Open-ended Ghost Station passage with individual fired brick and draughted limestone voussoirs, a staggered lining with continuous recessed mortar and stepped side verges. No simulated route; real center cavity from both directions with registered near/mid/far meshes and fresh runtime photos.",
