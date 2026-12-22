@@ -260,4 +260,23 @@ It stays on the safe side, and where it is stricter than the sum by hand there i
 
 ## Is the leaning load counted? (`leaning.py`)
 
-What leans gets extra load from its own weight. core.py leaves that out for the whole city, for that round, as soon as one figure anywhere passes .95, even at a block that hangs safely or hardly moves. So a run where nothing falls is only proved if the load was counted in its last round. `leaning.py` says so, and which block set the switch; `causes.py` prints it at the head of its table. core.py itself is not changed.
+What leans gets extra load from its own weight. Since 65e525fe core.py judges
+each connected building by itself. A building that is going over, or that swings
+back harder each time, is judged without that load, and its blocks are marked in
+`r.unleaned`. `causes.py` prints how many standing blocks are marked, by owner:
+those are not proved to stand. `python leaning.py check` puts a mast beside a
+hung weight: it must fall as it does alone.
+
+## Cause or victim? (`causes.py`, `pushes.py`)
+
+A piece that is over 100% in the first sum is a first cause only if it gives way
+before rubble comes near it and before the city first comes to rest. What starts
+to fall after a rest goes in a gust, and the table says so. Until 22 December
+the table lacked both rules: it named streets that the great arch had fallen on.
+`python causes.py check` drops a mast on a table, which must come out as the
+victim. The head of each table gives the blocks before and after each rest, and
+before and after the largest single round.
+
+Each run keeps the forces of its first sum in OUT/pushes.npz.
+`python pushes.py show OUT PIECE` prints weight, wind, neighbours and every joint
+of a piece; `compare` sets two runs side by side, say a part alone and the city.

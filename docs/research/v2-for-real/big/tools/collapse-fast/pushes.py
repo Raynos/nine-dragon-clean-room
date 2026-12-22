@@ -1,6 +1,7 @@
 """What pushes on a piece in the whole city, before anything has fallen.
 
     python pushes.py read FOLDER OUT [parts=all | near=x,y,z,r]     one sum of the city (FOLDER as for causes.py), kept in OUT/pushes.npz: every force in every joint, by load case
+    (causes.py keeps the same file, OUT/pushes.npz, of every run)
     python pushes.py show OUT PIECE [PIECE ...]      weight, wind, neighbours, and every joint of a piece with its force in the load case that is worst for it. PIECE may end in *
     python pushes.py compare OUT OUT2 PIECE ...      the same pieces in two readings, say in the city and in a part alone: wind, weight and what each neighbour hands over
 
@@ -8,6 +9,13 @@ Forces are in kN and kNm: push is across the joint, minus is pull. Nothing here 
 import os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.dont_write_bytecode = True
+
+
+def keep(r, gov, words, file):
+    """The first sum of a run, piece by piece and joint by joint. gov: the force that decided each joint, as limits() gives it the first time."""
+    c, v = r.c, r.first; at = np.zeros(c.nj, int); best = np.full(c.nj, np.inf)
+    for m, x in enumerate(r.mix): d = np.abs(np.einsum('c,cjk->jk', x, np.asarray(v['Q']))-gov).sum(1); z = d < best; at[z] = m; best[z] = d[z]
+    W = words; np.savez_compressed(file, ids=np.array([p['id'] for p in c.pieces]), pc=c.pc, pos=c.pos.astype('f4'), size=(2*c.half).astype('f4'), dead=c.dead, live=c.livew, wind=np.stack([np.asarray(w, 'f4') for w in (c.wx, c.wz)]), ja=np.where(c.earth, -1, c.ja), jb=c.jb, jt=c.jt, jp=c.jp.astype('f4'), n=c.jf[:, 0].astype('f4'), w=np.stack([c.w1, c.w2], 1).astype('f4'), lim=c.lim.astype('f4'), mix=r.mix, nwind=r.nwind, words=np.array([str(W.get(i, '')) for i in range(32)]), use=v['use'], why=v['why'], cut=v['cut'], cutwhy=v['cutwhy'], gov=gov, case=at, Q=np.asarray(v['Q'], 'f4'), unleaned=r.unleaned)
 
 
 def read(where, out, parts='all', near=''):
@@ -29,9 +37,9 @@ def read(where, out, parts='all', near=''):
             tell(f'   {time.strftime("%H:%M:%S")} read: {c.nb} blocks, {c.nj} joints; most memory so far {gb():.1f} GB')
             class Kept(Base):
                 def limits(self, dyn): o = super().limits(dyn); self.gov = getattr(self, 'gov', o[2].copy()); return o
-            r = Kept(c, log=lambda *a: None, max_rounds=1); Base.go(r); v = r.first; q = np.einsum('mc,cjk->mjk', r.mix, np.asarray(v['Q'])); at = np.abs(q-r.gov[None]).sum(2).argmin(0); mine = dict(use=v['use'], why=v['why'], cut=v['cut'], cutwhy=v['cutwhy'], gov=r.gov, case=at, Q=np.asarray(v['Q'], 'f4'), unleaned=r.unleaned)
+            r = Kept(c, log=lambda *a: None, max_rounds=1); Base.go(r); v = r.first
             tell(f'   {time.strftime("%H:%M:%S")} joints over breaking {int((v["use"] >= 1).sum())}, blocks {int((v["cut"] >= 1).sum())}; most memory so far {gb():.1f} GB')
-            W = core.WHY; np.savez_compressed(out+'/pushes.npz', ids=np.array([p['id'] for p in c.pieces]), pc=c.pc, pos=c.pos.astype('f4'), size=(2*c.half).astype('f4'), dead=c.dead, live=c.livew, wind=np.stack([np.asarray(w, 'f4') for w in (c.wx, c.wz)]), ja=np.where(c.earth, -1, c.ja), jb=c.jb, jt=c.jt, jp=c.jp.astype('f4'), n=c.jf[:, 0].astype('f4'), w=np.stack([c.w1, c.w2], 1).astype('f4'), lim=c.lim.astype('f4'), mix=r.mix, nwind=r.nwind, words=np.array([str(W.get(i, '')) for i in range(32)]), **mine); tell(f'   kept in {out}/pushes.npz'); os._exit(0)
+            keep(r, r.gov, core.WHY, out+'/pushes.npz'); tell(f'   kept in {out}/pushes.npz'); os._exit(0)
     core.Run = One
     with contextlib.redirect_stdout(io.StringIO()): T.run('near', sel=around(T.PC, near), name='near') if near else T.run(parts, name='pushes') if parts != 'all' else T.run('all', sel=T.PC, name='all')
 
@@ -44,7 +52,7 @@ def around(ps, near):
 def case(z, m):
     x = z['mix'][m]
     if m == 0: return 'weight'
-    if m <= z['nwind']: return 'wind '+('+x' if x[1] > 0 else '-x' if x[1] < 0 else '+z' if x[2] > 0 else '-z')
+    if m <= z['nwind']: return 'wind '+('+x' if x[1] > 0 else '-x' if x[1] < 0 else '+z' if x[2] > 0 else '-z')+(' over empty streets' if x[3] < 0 else '')
     return f"crowd to one side {m-int(z['nwind'])}"
 
 

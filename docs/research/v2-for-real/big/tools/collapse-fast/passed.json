@@ -1,10 +1,10 @@
 {
  "files": {
-  "collapse/core.py": "ab6010b3f476aa3b",
+  "collapse/core.py": "97cc5eecc147798c",
   "collapse/fast.c": "058112844a7dab7b",
   "collapse-fast/keep.c": "ed70d0822263c9cc",
   "collapse-fast/fastcore.py": "ad7fb15738049576"
  },
  "day": "2026-12-22",
- "cities": 378
+ "cities": 380
 }
