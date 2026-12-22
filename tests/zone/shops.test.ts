@@ -1,0 +1,47 @@
+import { describe, expect, it } from 'vitest';
+import { asks, price, ROOM, rework, slotOf, titleOf, type Item } from '../../src/game/items';
+import { Mmo, type Note } from '../../src/mmo/state';
+import { Haul } from '../../src/zone/haul';
+import { foePay } from '../../src/zone/pay';
+import type { Shelf } from '../../src/zone/saves';
+import { goods, smith } from '../../src/zone/shops/smith';
+import { City, Visit } from '../../src/zone/visit';
+
+const shelf = (): Shelf => { const m = new Map<string, string>(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v), removeItem: (k) => void m.delete(k) }; };
+function open(s = shelf()) {
+  const visit = new Visit(new City(s), s), haul = new Haul(visit, visit.quests.book.get('m3')!), mmo = new Mmo(), notes: Note[] = []; let saves = 0; mmo.on((n) => notes.push(n)); haul.free = true;
+  return { s, visit, haul, notes, saves: () => saves, p: visit.earner.person, gear: visit.gear, shop: smith({ id: 'smith', name: 'Smith' }, { visit, haul, mmo, soon: () => saves++ }) };
+}
+const thing = (id: number, o: Partial<Item> = {}): Item => ({ id, base: 'post-coat', grade: 0, level: 1, ...o });
+
+describe('the smith', () => {
+  it('always has something plain for each slot, the same all day, and other fine things tomorrow', () => {
+    for (const level of [1, 3, 8, 20]) { const g = goods('smith', 7, 3, level); expect(new Set(g.filter((p) => !p.single).map((p) => slotOf(p.item)))).toEqual(new Set(['blade', 'coat', 'boots', 'module'])); expect(goods('smith', 7, 3, level)).toEqual(g); expect(new Set(g.map((p) => p.key)).size).toBe(g.length); for (const p of g) expect([p.item.level, p.item.grade < 3]).toEqual([level, true]); }
+    const days = Array.from({ length: 6 }, (_, d) => goods('smith', 7, d, 3).filter((p) => p.single).map((p) => titleOf(p.item)).join()); expect(new Set(days).size).toBeGreaterThan(3);
+  });
+  it('asks what the street pays: a plain piece one or two camps, a fine one a few, the best an evening', () => {
+    for (let level = 1; level <= 20; level++) { const foe = foePay('common', level, level).coins, foes = (grade: 0 | 1 | 2) => asks(thing(1, { grade, level })) / foe; expect(foes(0)).toBeLessThan(7); expect(foes(1)).toBeGreaterThan(8); expect(foes(1)).toBeLessThan(16); expect(foes(2)).toBeGreaterThan(20); expect(foes(2)).toBeLessThan(40); }
+  });
+  it('sells it for the coins, puts it on where he wears nothing, and it is his when the page opens again', () => {
+    const { s, shop, p, gear, saves, notes } = open(), coat = shop.stock.find((o) => o.slot === 'coat' && o.quality === 0)!; expect(shop.buy(coat.id)).toBe(false);
+    p.coins = coat.price + 1; expect(coat.better).toBe(1); expect(shop.buy(coat.id)).toBe(true); expect(p.coins).toBe(1); expect(gear.worn.coat?.base).toBeTruthy(); expect(gear.bag).toEqual([]); expect(saves()).toBeGreaterThan(0); expect(notes.some((n) => n.type === 'loot')).toBe(true);
+    expect(shop.stock.find((o) => o.id === coat.id)!.better).toBe(0); const v = open(s); expect(v.gear.worn.coat).toBeUndefined();
+  });
+  it('keeps what he bought, and that the single one is gone', () => {
+    const a = open(), one = a.shop.stock.find((o) => o.left === 1)!; a.p.coins = 9999; expect(a.shop.buy(one.id)).toBe(true); expect(a.shop.buy(one.id)).toBe(false); expect(a.shop.stock.find((o) => o.id === one.id)).toMatchObject({ left: 0, not: 'Sold out' });
+    a.visit.keep(); const b = open(a.s); expect(b.gear).toEqual(a.gear); expect(b.p.coins).toBe(9999 - one.price); expect(b.shop.buy(one.id)).toBe(false);
+  });
+  it('sells nothing into a full bag, and takes no coins for it', () => {
+    const { shop, p, gear } = open(); p.coins = 9999; gear.bag = Array.from({ length: ROOM }, (_, i) => thing(i + 1)); gear.next = 99; const o = shop.stock[0]; expect(o.not).toBe('Your bag is full'); expect(shop.buy(o.id)).toBe(false); expect(p.coins).toBe(9999); expect(gear.parts).toBe(0);
+  });
+  it('buys what he found, for less than he asks, and never a prize or what he wears', () => {
+    const { shop, p, gear } = open(), i = thing(1, { grade: 1 }); gear.bag = [i, thing(2, { base: 'heat-guard', grade: 3, level: 6 })]; gear.worn.coat = thing(3); gear.next = 9;
+    expect(shop.worth!(1)).toBe(price(i)); expect(price(i)).toBeLessThan(asks(i)); expect(shop.sell!(1)).toBe(true); expect(p.coins).toBe(price(i)); expect(shop.sell!(1)).toBe(false); expect(shop.sell!(2)).toBe(false); expect(shop.sell!(3)).toBe(false); expect(gear.bag.length).toBe(1);
+  });
+  it('brings an old thing up to him for scrap and coins, worn or in the bag, and not without them', () => {
+    const { shop, visit, haul, p, gear } = open(); p.level = 4; const at4 = new Haul(visit, visit.quests.book.get('m3')!), s4 = smith({ id: 'smith', name: 'Smith' }, { visit, haul: at4, mmo: new Mmo(), soon: () => {} }); void haul; void shop;
+    gear.worn.coat = thing(1, { level: 2 }); const c = rework(gear.worn.coat, 4)!; expect(s4.improve!.cost(1)).toMatchObject(c); expect(s4.improve!.do(1)).toBe(false); p.coins = c.coins; expect(s4.improve!.do(1)).toBe(false); expect(p.coins).toBe(c.coins);
+    gear.parts = c.parts; expect(s4.improve!.do(1)).toBe(true); expect([gear.worn.coat.level, gear.parts, p.coins]).toEqual([4, 0, 0]); expect(s4.improve!.cost(1)).toBeNull();
+  });
+  it('cannot be milked: improving a thing only to sell it loses coins', () => { for (let l = 1; l < 20; l++) for (const grade of [0, 1, 2, 3] as const) { const i = thing(1, { grade, level: l }), c = rework(i, 20)!; expect(price({ ...i, level: 20 }) - price(i)).toBeLessThan(c.coins); } });
+});

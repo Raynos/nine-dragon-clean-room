@@ -56,7 +56,7 @@ export const PLAN: StreetPlan = {
     house('w2', -1, 8.2, middle.z, -2.5, middle.y, 6.4, 'homes'), house('e2', 1, 8.8, middle.z, -2.8, middle.y, 8.8, 'homes'),
     house('w3', -1, middle.z, middle.to, middle.y, middle.y, 5.2, 'homes', [shut('the emptied house', 3.4, middle.y)]), house('e3', 1, middle.z, middle.to, middle.y, middle.y, 3.8, 'shops', [shut('e3 door', 5.8, middle.y)]),
     house('w4', -1, middle.to, foot.z, middle.y, foot.y, 4.6, 'homes'), house('e4', 1, middle.to, foot.z, middle.y, foot.y, 5.6, 'homes'),
-    house('w5', -1, foot.z, 37, foot.y, foot.y, 3.2, 'shops', [shut('w5 door', 1.6, foot.y)]), house('e5', 1, foot.z, 36, foot.y, foot.y, 2.2, 'shops', [shut('e5 door', 6.2, foot.y)]),
+    house('w5', -1, foot.z, 37, foot.y, foot.y, 3.2, 'shops', [shut('w5 door', 1.6, foot.y)]), { ...house('e5', 1, foot.z, 36, foot.y, foot.y, 2.2, 'shops', [shut('e5 door', 6.2, foot.y)]), sells: ['hardware'], tidy: true },
     house('w6', -1, 37, 46, foot.y, foot.y, 5.4, 'homes', [shut('w6 door', 4.2, foot.y)]), house('e6', 1, 36, 46, foot.y, foot.y, 4.4, 'shops', [shut('e6 door', 3.4, foot.y)]),
     { id: 'behind him', left: [6, 47], right: [-6, 47], foot: [foot.y, foot.y], top: 3, deep: 6, ground: 'homes', doors: [] },
   ],
@@ -178,6 +178,8 @@ export const stair: BuildPlace = async () => {
       start: { at: { x: 0.6, y: foot.y + 0.05, z: 41 }, facing: Math.PI }, wardrobe: { at: { x: 0.4, y: foot.y + 0.05, z: 31.5 }, facing: Math.PI }, landing: { at: { x: 0.6, y: middle.y + 0.05, z: 17.5 }, facing: Math.PI },
       kang: { at: { x: 0, y: 0, z: 0.62 }, facing: 0 }, 'before-kang': { at: { x: 0, y: 0.05, z: 2.4 }, facing: Math.PI }, 'kang-start': { at: { x: 0, y: 0.05, z: 3 }, facing: Math.PI }, 'kang-foot': { at: { x: 0, y: -0.8, z: 4.9 }, facing: Math.PI },
       sill: { at: { x: 0.3, y: 0.05, z: 1.5 }, facing: Math.PI }, hall: { at: { x: 0.4, y: 0.05, z: -8.6 }, facing: 0 }, mat: { at: { x: 0.55, y: 0.05, z: 0.1 }, facing: 0 }, outside: { at: { x: 0, y: 0.05, z: 1.9 }, facing: Math.PI },
+      // who stands behind a counter, for the free street (src/zone/open/shops.ts)
+      smith: { at: { x: W + 0.86, y: foot.y + 0.07, z: 31.2 }, facing: -Math.PI / 2 },
     },
     box: { min: { x: -W, y: foot.y - 1, z: back }, max: { x: W, y: 3, z: 45.6 } },
     states: { show(name, how) {
