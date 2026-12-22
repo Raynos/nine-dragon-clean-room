@@ -114,11 +114,12 @@ export class FoeBody {
   /** which way he goes down, and how far over he is already as he lands (s) */
   private way: FallWay = 'back'; private tipped = 0; private flew = false; private fell = false; private wasY = 0; /** cut down and not thrown: his knees go first */ private sinks = false; /** s he has stood where he is */ private stood = 0; /** s since he had his chest over the edge again */ private edge = Infinity;
   private last: Foe['struck'] = null; /** when he was last hit at all, taken or caught */ private touched = -Infinity; private readonly blow = { from: 0, t: 9, power: 1, high: 0, caught: false };
-  /** `who`: he was somebody before he fought, and keeps that body and those clothes. What he holds and how he stands are his kind's */
-  constructor(public foe: Foe, tier: Tier = 'npc', who?: GangRole & Pick<CreateOptions, 'fittings'>, parts?: Parts) {
+  /** `who`: he was somebody before he fought, and keeps that body and those clothes. What he holds and how he stands are his kind's; `holds`: what
+   *  he holds is his own as well */
+  constructor(public foe: Foe, tier: Tier = 'npc', who?: GangRole & Pick<CreateOptions, 'fittings'> & { holds?: boolean }, parts?: Parts) {
     const own = ownOf(foe.kind.id), role = roleOf(foe.kind.id, foe.id);
     const { params, seed, outfit } = who ?? role, fittings = (who ?? role).fittings;
-    this.body = create(params, seed, tier, { outfit: { ...outfit, held: own?.bare ? null : role.outfit.held }, fittings, ...parts });
+    this.body = create(params, seed, tier, { outfit: { ...outfit, held: own?.bare ? null : who?.holds ? who.outfit.held : role.outfit.held }, fittings, ...parts });
     this.st.carry = this.body.anim.carry ?? undefined;
     worn(who ?? role, this.body); farForm(this.body);
     this.thing = own?.bare ? thingOf(foe.kind.id, this.body) : null;

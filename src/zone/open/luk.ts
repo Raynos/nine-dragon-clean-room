@@ -54,7 +54,9 @@ class Yard {
   private beaten(): void {
     const { o } = this; this.done = true; this.fights = false; this.offers();
     // (a strong one's pay comes by itself; what a district's head gives on top of it)
-    const all = foePay('boss', this.level, o.visit.earner.person.level), had = foePay('elite', this.level, o.visit.earner.person.level); o.haul.gives({ xp: all.xp - had.xp, coins: all.coins - had.coins }, 'Luk');
+    const all = foePay('boss', this.level, o.visit.earner.person.level), had = foePay('elite', this.level, o.visit.earner.person.level); const more = { xp: all.xp - had.xp, coins: all.coins - had.coins };
+    // (into his purse, and then told: `gives` only tells it)
+    o.visit.earner.take(more); o.haul.gives(more, 'Luk');
     this.says = 1.6;
   }
   /** he can be drawn; and s until his ground is asked for again */ private came = false; private late = 0;

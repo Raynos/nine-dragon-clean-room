@@ -45,7 +45,7 @@ export class LukView {
 /** how far along the pole its middle is from his right hand (m) */ private along: number = MIDDLE.across; /** where on the pole the last can hangs: 1 the end his hand points to, which is the heavy one */ private end = 0; private after = ''; private down = 0;
   private readonly mid = new THREE.Vector3(); private readonly dir = new THREE.Vector3(1, 0, 0); private readonly a = new THREE.Vector3(); private readonly b = new THREE.Vector3(); private readonly q = new THREE.Quaternion();
   constructor(private readonly foe: Foe, private readonly luk: Luk, parts?: Parts) {
-    this.body = new FoeBody(foe, 'npc', LUK, parts); const t = this.things = lukThings(this.body.body); this.left = new Can(t.canLeft, t.ropeLeft); this.right = new Can(t.canRight, t.ropeRight);
+    this.body = new FoeBody(foe, 'npc', { ...LUK, holds: true }, parts); const t = this.things = lukThings(this.body.body); this.left = new Can(t.canLeft, t.ropeLeft); this.right = new Can(t.canRight, t.ropeRight);
     this.group.add(this.body.body.group, t.pole, t.canLeft, t.canRight, t.ropeLeft, t.ropeRight); this.group.name = 'luk';
   }
   /** how far before him he can set the pole down (m) without a can in its way */ private lays = 0.75;
