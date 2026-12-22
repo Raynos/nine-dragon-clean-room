@@ -55,9 +55,13 @@ hunt you, and homes [C].
 | Ring                         | Laptop        | Phone        |
 |------------------------------|--------------:|-------------:|
 | Full bodies                  | 24, to 34 m   | 10, to 22 m  |
+| Triangles in each            | 12,000; 6,000 | 6,000        |
+|                              | past 10 m     |              |
 | Acting faces among them      | 4             | 2            |
-| Simple moving figures        | 250, to 140 m | 80, to 90 m  |
-| Shapes in windows, on bridges| 2,000         | 500          |
+| Simple moving figures, 300   | 250, to 140 m | 80, to 90 m  |
+| triangles each               |               |              |
+| Shapes in windows, on        | 2,000         | 500          |
+| bridges, 40 triangles each   |               |              |
 | Thinking at once             | 300           | 120          |
 | Residents in the whole city  | 4,000         | 4,000        |
 
@@ -65,7 +69,8 @@ All [E]. Today's limits are 16 and 10 bodies, and 48 figures of each look [C].
 
 Budget: 80 draws and 450,000 triangles on a laptop, 35 and 130,000 on a phone
 [E]. The [build chapter](build.md) now carries this line. **It covers everyone:**
-Ren Tao, foes, bosses and residents. In a fight the crowd nearby thins to make
+Ren Tao, foes, bosses and residents. With six bodies inside 10 m, the laptop's rings come
+to 415,000 [S]. A resident costs one draw, not today's four [C]. In a fight the crowd nearby thins to make
 room, so a phone never shows more than ten full bodies.
 
 ### Homes and days
@@ -231,7 +236,8 @@ names and a rewatch list.
 **One repair; a second failure deletes the scene, however much work is in it.**
 Only fine means failed.
 
-Every scene has subtitles, skips with a 0.8 s hold and leaves the same result.
+Every scene has subtitles, skips with the same half-second hold as talk, and leaves the
+same result.
 None replays after a death.
 
 ### Sound
@@ -292,12 +298,18 @@ pass the bar.
 - **T1. Talk box, all three layouts.** Needs nothing. Done: one talk works on a
   laptop, and in both phone layouts in a small window; mashing never picks a reply.
   (Yes)
-- **T2. Line checker.** Done: a line or talk over its limit fails the build.
+- **T2. Line checker.** Done: the build fails if a line or talk is over its limit, a voice
+  clip has no caption, or anything cannot be skipped to the same result.
 - **T3. One steady camera.** Done: no cut in ten talks in tight places.
 - **T4. Talk on the move.** Done: a fight stops it, and it resumes.
 - **T5. The script as data,** levels 1 to 20. Needs T2 and the finished
   [missions](../story-v2/missions/). Done: T2 passes, a fresh reader has checked it
   against the tone rules, a Chinese speaker has checked the Chinese.
+- **T6. Menus:** title, three saves, pause, settings, gear, lessons, quest log, scenes
+  seen, credits. Needs T1, Z1, Z3. Done: all work by keyboard, gamepad and touch.
+- **T7. Twelve heads and seven masters, on paper.** Needs the district sheets (G9) and
+  the mended story (W5). Done: each has a fight idea with a cause, something to teach, and
+  a line on how they differ from the rest.
 
 **Sound**
 
@@ -305,20 +317,24 @@ pass the bar.
   night, one sword. Needs nothing. (Yes)
 - **S2. Voices for Ren Tao and Zhen,** three each. Beside S1. (Yes)
 - **S3. Music player:** fights, height, silence. Done: ten switches, no clash.
-- **S4. City beds.** Needs the city layout. Done: a listener tells top, middle
+- **S4. City beds.** Needs the finished city (G8). Done: a listener tells top, middle
   and bottom blind.
 - **S5. Weapon sounds.** Needs the combat move list. Done: families told apart
   blind.
 - **S6. The full score.** Needs S3. Done: every height and duel has its piece.
 - **S7. Story voices.** Needs S2 and the locked script. Done: a speech checker
   reads back every line.
+- **S8. World and body sounds:** footsteps by surface, hook, umbrella, trains, lifts,
+  doors, menus, falling walls. Needs S1. Done: eight in ten named with eyes shut.
+- **S9. Every other voice:** foes' shouts, street chatter, Shing's shows, side stories.
+  Needs S2, T5 and W3. Done: each has a caption.
 
 **People**
 
 - **R1. Crowd in one grey street.** Done: the laptop numbers above hold at half
-  speed, inside the people budget. The phone numbers stay estimates until there is
+  speed, inside 80 draws and 450,000 triangles, counted by the renderer with shadows in. The phone numbers stay estimates until there is
   a real phone.
-- **R2. Clock, homes, jobs.** Done: follow one resident for a whole day.
+- **R2. Homes, jobs and daily routes.** Needs R1 and the clock (Z3). Done: follow one resident for a whole day.
 - **R3. Entering and stealing.** Needs one finished room (B16). Done: all four
   answers seen.
 - **R4. Guards.** Needs R3 and routes in tiles (B8b). Done: 20 chases over three

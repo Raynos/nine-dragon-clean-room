@@ -234,7 +234,9 @@ drawing them**.
 | Light grids                |     20 |    10 |
 | **Total**                  |**610** |**200**|
 
-Meshes belong to the engine chapter.
+Meshes belong to the engine chapter. **When four people share a scene,** only the speaker
+and the listener keep full pictures. The others use quarter size, or the supper in mission
+15 would need 248 MB.
 
 The phone keeps the same city, hours, power cuts and wet streets, at 30 frames a
 second. It gives up shafts (today's haze stays), corner shade, lamp shadows, all
@@ -269,7 +271,8 @@ row.
 - **L3. Dark grade.** Exposure limit, colour, grain. Needs: L1. Beside: L2.
   Done: frames land in the new bands.
 - **L4. Picture 01, one stretch.** 50 m of ledge street, the drop, four bridges.
-  Needs: L2, L3. Beside: L5. Done: 11 of 20 or better, inside 14 ms. **Yes.**
+  Needs: L2, L3 and the grey city (B7). Beside: L5. Done: 11 of 20 or better, inside 10.8 ms, which leaves room for people and falls.
+  **Yes.**
 
 **Light and air**
 
@@ -279,7 +282,7 @@ row.
   shows; under 0.7 ms on the laptop.
 - **L7. Power number.** Needs: L5. Beside: L6, L8. Done: a lit street goes dark
   in six seconds with no frame over 20 ms. **Yes.**
-- **L8. Four hours and depth.** Needs: L5. Beside: L6, L9. Done: judges sort one
+- **L8. Four hours and depth.** Needs: L5, and Z3 for the clock. Beside: L6, L9. Done: judges sort one
   street's shots by hour and by depth. **Yes.**
 - **L9. Wet ground, water, stacked rain, storm.** Needs: L5. Beside: L8. Done:
   no rain under any roof.
@@ -320,9 +323,10 @@ row.
   the story bible. All other bosses are made with their districts, Foreman Wu
   included.
 - **L21a. Residents.** Needs: L17. Beside: L18 to L20. Done: 24 near bodies in
-  budget, about 12,000 triangles each [C].
+  budget: 12,000 triangles each within 10 m, 6,000 beyond, one draw each.
 - **L21b, L21c. Foe bodies,** levels 1 to 6, then the rest. Needs: L21a. Done:
-  every kind is told apart at 20 m and dressed for a real job.
+  every kind is told apart at 20 m and dressed for a real job. L21b includes the plain
+  baton guard of mission 1.
 - **L25. Talk portraits,** rendered from the finished heads. Needs: L18 to L20.
   Done: each reads at phone size.
 

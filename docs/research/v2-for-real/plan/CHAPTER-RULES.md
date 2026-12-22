@@ -1,5 +1,7 @@
 # Rules for the chapters of the final build plan
 
+**For the chapter writers only.** The builder follows "Which file wins" in the plan.
+
 The final plan is a handoff. A new agent on another machine, with none of our
 conversation, will build the game from it for weeks. Each chapter is written on
 its own, then one editor joins them.

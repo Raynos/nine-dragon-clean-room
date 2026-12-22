@@ -378,9 +378,12 @@ One sitting each. **Yes** means the owner must approve.
 - **P22–P26 Fights 1 to 5 in place,** a row each. Needs: their city places,
   P20, P8 for 1, P15 for 2 and 3, P16 for 4, P21 for 5. Beside: each other.
   Done: bot and person finish.
-- **P27a–P27g The seven masters,** a row each. Needs: P9–P14 and their places.
+- **P27a–P27g The seven masters,** a row each. Needs: P9–P14, and T7, which writes them.
   Beside: P22–P26. Done: each master beaten.
 - **P28 Gear.** Needs: P9–P13, Z1. Done: pack fights stay at 13 to 17 s.
+- **P30 One control sheet, and prompts.** Needs: P7. Done: every action has a key, a
+  gamepad button and a thumb place, with no clashes. A prompt shows only if he has not
+  found the move in six seconds, and never twice.
 - **P29 Phone.** Parked until there is a real phone. Needs: P7, P16. Done: fight 2
   won by thumb.
 
@@ -401,7 +404,8 @@ same room, and P7, the grey tower.
    become one. Test: P5, before any art. If every win looks the same, change
    her rules.
 2. **Clips pass and still look stiff.** Test: P2 beside Showcase, by eye.
-3. **Movement changes after the city is laid out.** Test: P7 approved first.
+3. **Movement changes after the city is laid out.** Test: the numbers are frozen when P7
+   passes its proof, whatever the owner has answered.
 4. **The camera fails indoors, on roofs or in falls.** Test: P7, plus P8 in the
    smallest allowed room.
 5. **Too much for thumbs.** Test: P5 on a phone, when there is one.
@@ -416,6 +420,8 @@ Answered on 22 December: big falls kill (part 3).
 
 1. **May the hook reach 25 m during a fast fall?** The owner set 15 m.
    Recommended: yes, only then.
-2. **Does he have dash and double jump in the opening?** Recommended: yes.
-3. **Does the umbrella come from Kang in mission 3?** Recommended: yes, as the
+2. **Do awnings, nets and deep water save him?** The owner named the hook, the umbrella and
+   a ledge. Recommended: yes.
+3. **Does he have dash and double jump in the opening?** Recommended: yes.
+4. **Does the umbrella come from Kang in mission 3?** Recommended: yes, as the
    mission draft has it.

@@ -105,7 +105,9 @@ everyone: Ren Tao, foes, bosses and residents.
 | 99% of frames under   |       25 ms |       50 ms |
 | Memory in all [G]     |      2.5 GB |        1 GB |
 | Sent before the menu  |      6.5 MB |        4 MB |
+| Before the first step |       25 MB |       15 MB |
 | Each new district [G] |        8 MB |        5 MB |
+| The whole game [G]    |      350 MB |      200 MB |
 
 **With people in, the total does not fit an ordinary laptop yet.** Issuing 337 draws
 took 8.9 ms on a fast Mac [M]. At the same cost each, 395 take 10.4 ms there and
@@ -118,9 +120,9 @@ took 8.9 ms on a fast Mac [M]. At the same cost each, 395 take 10.4 ms there and
 | Phone at half speed     |    14 |             5 |  19 |  33.3 |
 | Phone at quarter speed  |    29 |             9 |  38 |  33.3 |
 
-Game logic comes on top and has not been timed alone. So B9 must bring 395 draws to
+Game logic comes on top and has not been timed alone. So B9b to B9d must bring 395 draws to
 12 ms at half speed with game logic counted, about 60% off, not half. Even then a falling tower leaves
-almost nothing spare. If B9 falls short, cut in this order: far figures, lamp
+almost nothing spare. If they fall short, cut in this order: far figures, lamp
 shadows, rubble pieces, then 30 frames a second on plain laptops while something
 falls. Shadows can double the draws [M], and the city line does not say whether it
 counts them: B9a lists shadow and mirror passes apart. The graphics chip has
@@ -177,7 +179,7 @@ lane that broke it fixes it first.
 ### Showing work
 
 **One page, updated in place:** `next/looks/`. A look is a link that opens at
-the right spot on a phone, up to six pictures, a film under a minute, and one
+the right spot, up to six pictures, a film under a minute, and one
 question, put with the question tool. At most three wait.
 
 **Answers go in `project/looks.json`:** question, commit, answer and what
@@ -346,10 +348,13 @@ These are reached by proof, not by an answer. An open look never holds one back.
 |     |                      |          | in the player's build   |     |
 | B11a| Laptop test, crowd   | B7–B10,  | Ten minutes, tower and  | –   |
 |     | included             | R1       | 40 rooms, at half speed |     |
+| B11c| Laptop test in the   | D4       | At 1920 x 1200, three   | –   |
+|     | first finished one   |          | browsers, noon and rain |     |
 | B11b| Phone test. Parked   | B11a     | The same on two phones, | –   |
 |     |                      |          | no reload               |     |
 | B12 | Saves; engine names  | Z3       | A mission is added with | –   |
-|     | no mission           |          | no engine edit          |     |
+|     | no mission           |          | no engine edit. Reload  |     |
+|     |                      |          | anywhere, same place    |     |
 | B13 | The moving room:     | B10a, P5 | Two fight and two are   | 17  |
 |     | play while it falls  |          | led out, 50 m down;     |     |
 |     |                      |          | nobody left in the air  |     |
@@ -365,6 +370,10 @@ These are reached by proof, not by an answer. An open look never holds one back.
 |     | levels 1 to 6        |          | plan, no earlier score  |     |
 | B19 | Epic's files, credit | B2       | `ship` refuses them;    | –   |
 |     | and player terms     |          | the site still has them |     |
+| B20 | Map, and finding the | B7, B8b  | A stranger finds a goal | –   |
+|     | way                  |          | on another level        |     |
+| B21 | Ready for strangers  | Z16      | Credits, crash report,  | –   |
+|     |                      |          | a way back, total size  |     |
 | B22 | Owner's page; go,    | B2       | Changed within an hour  | –   |
 |     | pause or stop        |          | of a look; pause works  |     |
 
@@ -373,7 +382,7 @@ grey zone. B3 and B14 are one job, in one quiet hour.
 Side by side: B0, B1, B2 and B4a; B5 and B6; B8, B9b, B12, B16 and B17. **B11a passes
 before any district is finished.** B11b is parked until there is a real phone, and
 nothing waits for it. District steps are
-the zone chapter's a to f. If two sittings on B6 cannot stop the hero jamming on
+the zone chapter's a to g. If two sittings on B6 cannot stop the hero jamming on
 leans, level the streets and tell the owner.
 
 **B19 matters early.** Files made from Epic's person never go into this public

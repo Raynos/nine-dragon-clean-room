@@ -9,33 +9,36 @@
 **Three stages.** The State cell of every row says which it is in.
 
 1. **Now.** Every row marked **Open**, once the rows it needs have passed. That is
-   169 rows. None of them needs the final city.
+   174 rows. None of them needs the final city.
 2. **When the owner says yes to the city.** Its data, the whole city in grey, the laptop
-   test and the first real street: B4d, B4c, B7, B11a, L4, Z5, Z7.
+   test, mission 1 in grey and the first real street: B4d, B4c, B7, B20, B11a, M1a, L4, Z5,
+   Z7.
 3. **After that, to release:** districts, missions and the rest.
 
 Rows marked **Waits** belong to stages two and three. Do not start one, do not guess at
 it, and do not make a stand-in city to get round it. Rows that need something to stand on
 use a plain test ground or the test blocks the engine study already has.
 
-**The lanes run side by side.** Take each list in order. First read
-[the handoff](../../research/v2-for-real/HANDOFF.md): some of lanes 2 to 4 may be done.
+**The lanes run side by side.** Take each list in order. **Lane 1 is yours now.** Lanes
+2, 3 and 4 may still be in the hands of the design session.
+[The handoff](../../research/v2-for-real/HANDOFF.md) says who has what. Do not start their
+rows until it says they are yours. The lead pulls before starting, and often after that.
 
 | Lane    | Owner       | Rows, in order              | Starts            |
 |---------|-------------|-----------------------------|-------------------|
 | 1 Build | Lead        | B0, B9a, B1. Later B3, B14  | At once           |
-|         | Ground 1    | B4a, B4b, B16               | At once           |
+|         | Ground 1    | B4a, B4b, B19, B16          | At once           |
 |         | Ground 2    | B2, B22, B6, B17, B9b–B9d   | At once           |
 |         | Player 1    | P1 to P5                    | When B2 passes    |
-|         | Player 2    | P6, P7, P8                  | When B2 passes    |
+|         | Player 2    | P6, P7, P8, P30             | When B2 passes    |
 |         | Zone        | Z2, Z3, Z1, Z6, B12         | When B2 passes    |
 |         | Look        | L1, L3, L2, L15, L5         | When B2 passes    |
-|         | People      | T1, S1, S2, T2, R1          | When B2 passes    |
+|         | People      | T1, S1, S2, T2, T6, S8, R1  | When B2 passes    |
 |         | Checker     | B5, then others' proofs     | When B4b passes   |
 | 2 City  | Skeleton    | G1, G2, G3, G6, G7, G8      | At once           |
 |         | Upper       | G4                          | When G2 passes    |
 |         | Under       | G5, G9                      | When G2 passes    |
-| 3 Story | Writer 1    | W1, W2a, W5                 | At once           |
+| 3 Story | Writer 1    | W1, W2a, W5, T7, T5         | At once           |
 |         | Writers 2–4 | W2b, W2c, W2d               | When W1 is in     |
 |         | Side        | W3                          | When W1 is in     |
 |         | Codex Astra | W4                          | After W2 and W3   |
@@ -44,8 +47,9 @@ use a plain test ground or the test blocks the engine study already has.
 **Rules for tonight**
 
 - **Never stop a running helper.** Message it, or add one beside it.
-- **Twelve helpers at once at most.** Fill lanes 2, 3 and 4 first, because the owner's yes
-  depends on lane 2. They write no game code, so they need not wait for B2.
+- **Twelve helpers at once at most.** When lanes 2 to 4 become yours, fill lane 2 first,
+  because the owner's yes depends on it. They write no game code, so they need not wait
+  for B2.
 - **Timing needs a quiet machine.** Do B9a before the first city test, or between two.
 - **B3 and B14 are one job in one quiet hour,** after B6 and B12, while no other helper is
   editing code.
@@ -77,7 +81,7 @@ everything else is about 29 more.
   weight or it falls.
 - The look: the approved pictures, moving.
 - The tone: realistic, cool and serious, with a joke only now and then.
-- Big falls kill. The hook, the umbrella, a ledge or an awning saves him.
+- Big falls kill. The hook, the umbrella or a ledge saves him.
 - About 1,000 rooms you can enter, each designed on purpose.
 - The build waits for one answer only: your yes to the city. Otherwise it pushes on, and
   redoes the work after a no.
@@ -158,8 +162,6 @@ repository. Read in this order:
 missions. On where things stand, the skeleton. On everything else, DECISIONS, then One
 city, then the city brief, then this plan, then the chapters, then the studies.
 [Faces][faces] beats the look chapter.
-DECISIONS still says that nothing starts before the lock. The three stages above replace
-that line: stage one starts now.
 Anyone who writes a line, a sign or a shout follows the brief's tone rules.
 
 **Old documents that will mislead you**
@@ -242,6 +244,14 @@ until the owner says otherwise.
 |--------------------------------------------|------------------------|--------|
 | From what height does a fall kill?         | Over 25 m. From 7 m it | player |
 |                                            | hurts                  |        |
+| Do awnings, nets and deep water also save  | Yes                    | player |
+| him?                                       |                        |        |
+| May the empty tower repeat its rooms, with | Yes, there only. The   | story  |
+| doors he can only knock on?                | story needs it         |        |
+| If the draw cost cannot be cut enough, do  | Yes, and the build     | build  |
+| plain laptops run at 30 frames a second?   | goes on                |        |
+| Does the start get two shares of content,  | Yes                    | zone   |
+| and Engine Row one?                        |                        |        |
 | Does Kang give him the umbrella in mission | Yes. Before that, hook | story  |
 | 3?                                         | only                   |        |
 | May the hook reach 25 m, not 15, in a fast | Yes, only then         | player |
@@ -282,15 +292,21 @@ back.
 | people in it, while a tower falls          |                               |
 | 3 One street and one head look like their  | L1–L4, L15, L16               |
 | pictures                                   |                               |
-| 4 The one-handed duel is fun in grey       | P1–P5                         |
-| 5 First district finished. A stranger      | Z1–Z7, B16, L5–L9, L23, L24,  |
-| plays an hour unaided                      | T1–T5, D1                     |
-| 6 Levels 1 to 6 in one go. The block falls | D2–D7, M1–M6, K1–K13, F1–F6,  |
-|                                            | B18                           |
-| 7 Down to the power station. Lights go out | D8–D13, M7–M12, K14–K17, Z13a |
-| 8 The climb, the last duel, the ending     | D14–D24, M13–M20, K18–K27,    |
-|                                            | P21, F7                       |
-| 9 The whole story on a laptop. Switch over | Z15, Z16, B14, B15            |
+| 4 The one-handed duel is fun in grey. Then | P1–P5, P8, P30, Z4, M1a       |
+| mission 1 is played in grey, from the cable|                               |
+| car to the wreck                           |                               |
+| 5 First district finished. A stranger      | Z1–Z7, B16, B20, T1–T7, L5–L9,|
+| plays an hour unaided                      | L23, L24, R2, R3, S4, D4, B11c|
+| 6 Levels 1 to 6 in one go. The block falls | D1–D3, D5–D7, D24, M1–M6,     |
+|                                            | K1–K13, K15, K18, K20, K21,   |
+|                                            | K22a, K23, F1–F6, F8a, F8b,   |
+|                                            | S8, Z17, B18                  |
+| 7 Down to the power station. Lights go out | D8–D13, M7–M12, K14, K16, K17,|
+|                                            | Z13a, F8e, F8f                |
+| 8 The climb, the last duel, the ending     | D14–D23, M13–M20, K19,        |
+|                                            | K22b–K27b, P21, F7, F8c, F8d, |
+|                                            | F8g                           |
+| 9 The whole story on a laptop. Switch over | Z15, Z16, B14, B21, B15       |
 
 Rows not named here fit in beside these as soon as their needs are met.
 
@@ -309,6 +325,9 @@ Rows not named here fit in beside these as soon as their needs are met.
 - **P1 to P3 before any filmed fight.** Today the sword cuts behind him.
 - **W1 before any mission file is changed,** and W5 before any K row or T5.
 - **G8 before B4d.** No city data goes into the game until the owner has said yes.
+- **M1a as soon as it can be played.** Stand-in bodies, and captions in place of films. It
+  shows early whether the parts make a game.
+- **D4 before every other share is dressed.** Time it, then re-plan the other 23 from it.
 
 How the lanes, helpers and commits work is in [the build chapter][build].
 
@@ -393,15 +412,17 @@ row, and a small letter is one sitting of it: `B8c` is the third sitting of row 
 |        |                            |        | game: drawings and tests      |
 | W      | The written story          |        |                               |
 
-- **273 rows, about 493 sittings.** Most rows are one sitting. P7 and most M rows
-  are two, M6 four, M20 five, and each D row is nine.
+- **301 rows, about 596 sittings.** Most rows are one sitting. P7 and B4b are
+  longer. Each mission is two, M6 four and M20 five. A D row is thirteen.
 - **Needs** names rows that must have passed their proof.
-- **Never stuck on a person.** If all that is missing from a proof is a newcomer, a
-  Chinese speaker or an answer, start the next rows anyway. The row itself stays open
-  until it has it.
+- **"A stranger" in a proof** is a fresh helper who has seen no plan and plays through the
+  browser. That closes the row. The five real newcomers play at milestones 5, 6 and 9.
+- **Never stuck on a person.** If only a Chinese speaker, an ordinary laptop or an answer
+  is missing, write **Built** in the State cell, with what it waits for, and start the next
+  rows. Count the Built rows in every report.
 - **Look** is the number of the look that asks the owner. A dash means none. D rows
   ask looks 13 and 14.
-- **State** is Open, Waits, Parked or Done. "Waits" means stage two or three. When the
+- **State** is Open, Built, Waits, Parked or Done. "Waits" means stage two or three. When the
   State line at the top changes, change every Waits to Open. "Parked" rows wait for a
   real phone, and
   [one list](#parked-until-there-is-a-real-phone) has them all. Write "Done" and the
@@ -423,10 +444,10 @@ row, and a small letter is one sitting of it: `B8c` is the third sitting of row 
 | B4d  | Bring in the skeleton             | B4b, G8           | –    | Waits  |
 | B5   | Air check, by a second agent      | B4b               | –    | Open   |
 | B6   | New page: hero on slopes          | B1                | –    | Open   |
-| B7a  | Rough grey zone, part 1 of 4      | B4c, B5, B6       | 4    | Waits  |
-| B7b  | Rough grey zone, part 2 of 4      | B4c, B5, B6       | 4    | Waits  |
-| B7c  | Rough grey zone, part 3 of 4      | B4c, B5, B6       | 4    | Waits  |
-| B7d  | Rough grey zone, part 4 of 4      | B4c, B5, B6       | 4    | Waits  |
+| B7a  | Rough grey zone, part 1 of 4      | B4c, B5, B6, P7   | 4    | Waits  |
+| B7b  | Rough grey zone, part 2 of 4      | B4c, B5, B6, P7   | 4    | Waits  |
+| B7c  | Rough grey zone, part 3 of 4      | B4c, B5, B6, P7   | 4    | Waits  |
+| B7d  | Rough grey zone, part 4 of 4      | B4c, B5, B6, P7   | 4    | Waits  |
 | B8a  | Cells that load and unload        | B6                | –    | Open   |
 | B8b  | Walking routes in tiles           | B8a               | –    | Open   |
 | B8c  | Rooms that load by storey         | B8a               | –    | Open   |
@@ -440,14 +461,17 @@ row, and a small letter is one sitting of it: `B8c` is the third sitting of row 
 | B10c | Developer explosives, and a film  | B10a              | 6    | Open   |
 | B11a | Laptop test, crowd included       | B7–B10, R1        | –    | Waits  |
 | B11b | Phone test                        | B11a              | –    | Parked |
+| B11c | Laptop test, finished district    | D4                | –    | Waits  |
 | B12  | Save parts; engine names no quest | Z3                | –    | Open   |
 | B13  | The moving room: play as it falls | B10a, P5          | 17   | Open   |
 | B14  | Delete the last old city, story   | B3                | –    | Open   |
-| B15  | Switch the public game over       | all               | 18   | Waits  |
+| B15  | Switch the public game over       | all but parked    | 18   | Waits  |
 | B16  | Room sheets and their checker     | B4b               | –    | Open   |
 | B17  | Fix code that sees only x and z   | B6                | –    | Open   |
 | B18  | Outside review, levels 1 to 6     | M6, Z17           | –    | Waits  |
 | B19  | Epic's files, credit and terms    | B2                | –    | Open   |
+| B20  | Map, and finding the way          | B7, B8b           | –    | Waits  |
+| B21  | Ready for strangers               | Z16               | –    | Waits  |
 | B22  | Owner's page, and pause or stop   | B2                | –    | Open   |
 
 **Proof**
@@ -461,7 +485,9 @@ row, and a small letter is one sitting of it: `B8c` is the third sitting of row 
   today it copies only the newest commit. `next/` is a web address, not a folder of
   source. `NEXT.md` and the plans index point here.
 - **B2** Four short-lived test helpers commit at once and nothing is lost. A commit that
-  fails the checks is not published. Every link in this plan and its chapters opens.
+  fails the checks is not published. Every link in this plan and its chapters opens. Films
+  are too big for the repository's history, so they go up as release files of this
+  repository. One real film is tested.
 - **B3, B14** Nothing imports the old cities or the old story. The new page and the old
   game in `play/` still play the same, and so do the sword and climbing test pages. The
   old city B5 must fail is copied into its test first.
@@ -477,6 +503,8 @@ row, and a small letter is one sitting of it: `B8c` is the third sitting of row 
   support is removed. Data runs from 0 to 500 m. Only screens and documents show -250 to
   250, and one function converts, because today's code calls anything below -12 "out of
   the world".
+  The prototype's `keep` switch, which builds a refused house anyway, is for the
+  developer's blast test only. A build that uses it is never published.
 - **B4d** Every piece of the finished city is in the plan file, or on a list with a
   reason. B4a decides what stands in the game; the city's own tester is a second opinion.
 - **B4c** The zone compiles, stands, and is on film with a person for scale.
@@ -497,8 +525,13 @@ row, and a small letter is one sitting of it: `B8c` is the third sitting of row 
 - **B11a** Ten minutes on a laptop at half speed, with a crowd, 40 rooms and a falling
   tower: 60 frames a second in quiet play, 30 while it falls, no frame over 100 ms, last
   minute as good as the first. Then once at the phone's settings, for an estimate.
+- **B11c** B11a again in D4 once it is finished, at 1920 x 1200, in Chrome, Safari and
+  Firefox, at noon and at night in rain. The download limits hold. No other district is
+  finished before it passes.
 - **B11b** The same on two real phones at 30 frames a second, with no reload.
-- **B12** A mission is added with no engine edit.
+- **B12** A mission is added with no engine edit. Closing the page at any goal, in a fight or
+  on the moving cable car, and opening it again gives the same goal, street and
+  belongings. Tried on M1a and M6a as soon as they exist.
 - **B13** Two fight and two are led out, 50 m down, and nobody is left in the air. This
   makes M6 better, but M6 can ship on K8 alone.
 - **B15** Milestone 9 holds on a laptop.
@@ -510,6 +543,11 @@ row, and a small letter is one sitting of it: `B8c` is the third sitting of row 
   still has them. Today the site is built from this public repository, so they need
   another way in. The credit line, player terms and Epic's form are ready before the
   game earns money.
+- **B20** From ten random spots a stranger finds a goal on another level with the map and
+  the marker on screen, without asking. Levels 3 m apart never look like one.
+- **B21** Credits for every tool and scan that asks for one, a page that says what machine
+  it needs, a report when the game crashes, one step back to the old game, and the size of
+  the whole site.
 - **B22** One short page on the site, changed within an hour of every look: what works,
   one link to open, what is next, what went wrong. Under 150 plain words. The owner writes
   "pause" in `project/OWNER.md` from a browser and no new row starts. "Stop" ends each
@@ -632,15 +670,16 @@ every argument.
 | P24  | Fight 3 in place: the gate        | B7, P15, P20      | –    | Waits  |
 | P25  | Fight 4 in place: the empty tower | B7, P16, P20      | –    | Waits  |
 | P26  | Fight 5 in place: highest roof    | B7, P20, P21      | –    | Waits  |
-| P27a | Hidden master 1 of 7              | P9–P14, G9        | –    | Waits  |
-| P27b | Hidden master 2 of 7              | P9–P14, G9        | –    | Waits  |
-| P27c | Hidden master 3 of 7              | P9–P14, G9        | –    | Waits  |
-| P27d | Hidden master 4 of 7              | P9–P14, G9        | –    | Waits  |
-| P27e | Hidden master 5 of 7              | P9–P14, G9        | –    | Waits  |
-| P27f | Hidden master 6 of 7              | P9–P14, G9        | –    | Waits  |
-| P27g | Hidden master 7 of 7              | P9–P14, G9        | –    | Waits  |
+| P27a | Hidden master 1 of 7              | P9–P14, T7        | –    | Waits  |
+| P27b | Hidden master 2 of 7              | P9–P14, T7        | –    | Waits  |
+| P27c | Hidden master 3 of 7              | P9–P14, T7        | –    | Waits  |
+| P27d | Hidden master 4 of 7              | P9–P14, T7        | –    | Waits  |
+| P27e | Hidden master 5 of 7              | P9–P14, T7        | –    | Waits  |
+| P27f | Hidden master 6 of 7              | P9–P14, T7        | –    | Waits  |
+| P27g | Hidden master 7 of 7              | P9–P14, T7        | –    | Waits  |
 | P28  | Gear                              | P9–P13, Z1        | –    | Open   |
 | P29  | The whole hero by thumb           | P7, P16           | –    | Parked |
+| P30  | One control sheet, and prompts    | P7                | –    | Open   |
 
 **Proof**
 
@@ -663,6 +702,9 @@ every argument.
   guards come ten at once at most, six on a phone.
 - **P9–P13** Each passes the clip test and beats the sword at its one job.
 - **P14** Tests with 12, 18 and 24 bosses.
+- **P30** Every action has a key, a gamepad button and a thumb place, with no clashes. A
+  prompt shows only if he has not found the move in six seconds, and never twice. A
+  stranger plays the sword and climbing test pages without help.
 - **P15, P16** Each lesson beats the attack of Zhen's that it answers. Her point lifts
   before every blow, and nothing makes her step back before the last duel.
 - **P17** Drone, turret and gate in one yard.
@@ -686,7 +728,7 @@ every argument.
 | L5   | Two light grids, 128 real lights  | L1                | –    | Open   |
 | L6   | Haze and light shafts             | L5                | –    | Open   |
 | L7   | Power number for each district    | L5                | 11   | Open   |
-| L8   | Four hours, and depth             | L5                | 11   | Open   |
+| L8   | Four hours, and depth             | L5, Z3            | 11   | Open   |
 | L9   | Wet ground, water, rain, storm    | L5                | –    | Open   |
 | L10  | Near-to-far hand-over             | L2, B8d           | –    | Open   |
 | L11  | Far city, pictures 05 and 06      | L7, B7            | 15   | Waits  |
@@ -703,7 +745,7 @@ every argument.
 | L16b | His head, public-domain base      | –                 | –    | Open   |
 | L16c | His head, Epic's base             | L16a              | –    | Open   |
 | L16d | Choose one                        | L16b, L16c        | 8    | Open   |
-| L16e | Onto our bones                    | L16d              | –    | Open   |
+| L16e | Onto our bones                    | L16d, B19         | –    | Open   |
 | L16f | Zhen's hair                       | L16a              | –    | Open   |
 | L16g | Skin, eyes, stubble               | L16d              | –    | Open   |
 | L16h | Ren Tao's robes                   | L16e              | 8    | Open   |
@@ -773,10 +815,10 @@ outside the game. Bosses not named here get their bodies in step c of their dist
 | Z1   | Levels, pay and the gear cap      | –                 | –    | Open   |
 | Z2   | Quests that turn on a choice      | –                 | –    | Open   |
 | Z3   | Three saves and a clock           | –                 | –    | Open   |
-| Z4   | Eight kinds of foe, levels 1 to 6 | –                 | 10   | Open   |
-| Z5   | The stair street, 15 minutes      | Z2, Z4, B7        | 10   | Waits  |
+| Z4   | Nine kinds of foe, levels 1 to 6  | –                 | 10   | Open   |
+| Z5   | The stair street, 15 minutes      | Z2, Z4, B7, B17   | 10   | Waits  |
 | Z6   | A share as data; refuses gaps     | Z2                | –    | Open   |
-| Z7   | First share in grey, one hour     | Z1, Z5–Z6, B7, P7 | 13   | Waits  |
+| Z7   | Red Door in grey, steps a to d    | Z1, Z5–Z6, B20    | 13   | Waits  |
 | Z8   | Machines that fly, chase, crush   | Z4                | 16   | Open   |
 | Z9a  | Ten other kinds, first five       | Z4                | –    | Open   |
 | Z9b  | Ten other kinds, last five        | Z4                | –    | Open   |
@@ -789,7 +831,7 @@ outside the game. Bosses not named here get their bodies in step c of their dist
 | Z14  | Four ways out                     | B7                | 16   | Waits  |
 | Z15  | After level 20                    | Z10, Z13          | –    | Waits  |
 | Z16  | Story-only run, 1 to 20           | M20               | 18   | Waits  |
-| Z17  | The fallen block as a place       | M6, B10b          | –    | Waits  |
+| Z17  | The fallen block as a place       | M6a, F5           | –    | Waits  |
 | Z18  | Two hideouts                      | T5, B7            | –    | Waits  |
 
 **Proof**
@@ -798,10 +840,12 @@ outside the game. Bosses not named here get their bodies in step c of their dist
 - **Z2** A test plays both endings of a side story, and the street differs after a
   reload.
 - **Z3** Two heroes load into one city.
-- **Z4** Eight kinds told apart at 20 m with the sound off.
+- **Z4** Nine kinds, the plain baton guard of M1 included, told
+  apart at 20 m with the sound off.
 - **Z5** Kang plays differently once two camps are cleared, and the owner feels it.
 - **Z6** A half-filled share is refused, with reasons.
-- **Z7** A stranger plays for an hour and asks nothing.
+- **Z7** The first district in grey: steps a to d of D4, which has a sheet, a written boss
+  and Z5's stair street. A stranger plays for an hour and asks nothing.
 - **Z8** A drone crosses a gap no man can.
 - **Z9a, Z9b** Each kind passes today's time-to-kill test and asks for something new.
 - **Z10** Win, lose and ignore leave three different streets.
@@ -811,8 +855,9 @@ outside the game. Bosses not named here get their bodies in step c of their dist
 - **Z14** No side of the zone ends at an unseen wall.
 - **Z15** Three things worth an hour each.
 - **Z16** A bot plays the story alone, clears no camp and never waits for a level.
-- **Z17** The rubble has new paths, fights and secrets, and nothing needed is lost in
-  it.
+- **Z17** The wreck is a designed place set inside the heap that F5 recorded: a shop, a
+  stair and rows of seats he can walk through. It has new paths, fights and secrets, and
+  nothing needed is lost in it.
 - **Z18** Visits at levels 3, 10 and 18 look like three different rooms.
 
 ## Talk, sound, residents and film
@@ -824,6 +869,8 @@ outside the game. Bosses not named here get their bodies in step c of their dist
 | T3   | One steady camera                 | T1                | –    | Open   |
 | T4   | Talk on the move                  | T1                | –    | Open   |
 | T5   | The script as data, M1 to M20     | T2, W5            | –    | Open   |
+| T6   | Menus                             | T1, Z1, Z3        | –    | Open   |
+| T7   | Twelve heads, seven masters       | G9, W5            | –    | Open   |
 
 | Row  | Work                              | Needs             | Look | State  |
 |------|-----------------------------------|-------------------|------|--------|
@@ -834,11 +881,13 @@ outside the game. Bosses not named here get their bodies in step c of their dist
 | S5   | Weapon sounds, six families       | P9–P13            | –    | Open   |
 | S6   | The full score                    | S3, W5            | –    | Open   |
 | S7   | Story voices                      | S2, T5            | –    | Open   |
+| S8   | World and body sounds             | S1                | –    | Open   |
+| S9   | Every other voice                 | S2, W3, T5        | –    | Open   |
 
 | Row  | Work                              | Needs             | Look | State  |
 |------|-----------------------------------|-------------------|------|--------|
 | R1   | Crowd in one grey street          | –                 | –    | Open   |
-| R2   | Clock, homes, jobs                | R1                | –    | Open   |
+| R2   | Homes, jobs and daily routes      | R1, Z3            | –    | Open   |
 | R3   | Entering and stealing             | R2, B8c, B16      | –    | Open   |
 | R4   | Guards who chase                  | R3, B8b           | –    | Open   |
 | R5   | The power switch                  | R2, L7            | 11   | Open   |
@@ -868,11 +917,16 @@ C1 to C12 are the twelve cutscenes in the story bible.
 
 - **T1** One talk works on a laptop, and in both phone layouts in a small window. Mashing
   never picks a reply.
-- **T2** A line or talk over its limit fails the build.
+- **T2** The build fails if a line or talk is over its limit, if a voice clip has no caption,
+  or if a scene or talk cannot be skipped to the same result.
 - **T3** No camera cut in ten talks in tight places.
 - **T4** A fight stops a talk on the move, and it resumes.
 - **T5** T2 passes, a fresh reader has checked it against the tone rules, and a Chinese
   speaker has checked the Chinese.
+- **T6** Title, three saves, pause, settings, gear, lessons, quest log, scenes seen and
+  credits. All work by keyboard, gamepad and touch in a small window.
+- **T7** Each of the nineteen has a name, one fight idea with a cause, something to teach,
+  and a line on how they differ from the other 23. Written against the tone rules.
 - **S1, S2** The owner has heard one fight piece in layers, one street by day and
   night, one sword, and three voices each.
 - **S3** Ten switches with no clash.
@@ -880,9 +934,13 @@ C1 to C12 are the twelve cutscenes in the story bible.
 - **S5** Six weapon families told apart by ear.
 - **S6** Every height and duel has its piece.
 - **S7** A speech checker reads back every line.
-- **R1** 24 full bodies, 250 figures and 2,000 shapes on a laptop at half speed, inside
-  the people budget.
-- **R2** Follow one resident for a whole day.
+- **S8** Footsteps by surface, hook, umbrella, trains, lifts, doors, menus and falling
+  walls. Someone listening with eyes shut names eight in ten.
+- **S9** Foes' shouts, street chatter, Shing's shows and the thirty side stories, each with
+  a caption.
+- **R1** 24 full bodies, 250 figures and 2,000 shapes on a laptop at half speed, inside 80
+  draws and 450,000 triangles. The renderer counts them, shadows included.
+- **R2** Follow one resident for a whole day. Z3 owns the clock; R2 and L8 only read it.
 - **R3** All four answers to walking into a home are seen.
 - **R4** 20 chases over three levels, none stuck.
 - **R5** A power cut seen from across the city and from inside the street.
@@ -896,38 +954,64 @@ C1 to C12 are the twelve cutscenes in the story bible.
 
 ## Main missions
 
-**Every M row also needs** T5, Z7, K9 to K13, K18, K20, K22a, K23, and the streets and
-boss it uses (steps a and c of that district). The first sitting makes it playable in
-grey, the last adds voice, sound and film. [The missions][missions] hold the play and
-every line. [The brief](../../research/v2-for-real/story-v2/BOTH-HANDS-BRIEF.md) has the
-tone rules.
+**Each mission has two rows.** **a** makes it playable in grey, with stand-in bodies and
+captions in place of films. **b** finishes it with voices, sound, film and faces.
+
+- **Every a row also needs** B7, B12, P7, P30, Z2, Z4, T1, K10, K11 and W5.
+- **Every b row also needs** T5, Z7, G9, K9, K12, K13, K18, K20, K22a, K23 and S8, and the
+  streets and boss it uses (steps a and c of that district).
+
+[The missions][missions] hold the play and every line.
+[The brief](../../research/v2-for-real/story-v2/BOTH-HANDS-BRIEF.md) has the tone rules.
 
 | Row  | Work                      | Needs                    | Look | State  |
 |------|---------------------------|--------------------------|------|--------|
-| M1   | One Hand                  | F4, K1                   | –    | Waits  |
-| M2   | The Rent                  | F3, K7                   | –    | Waits  |
-| M3   | The Door                  | L20a, K2, K3, K15        | –    | Waits  |
-| M4   | The Show                  | K2, K15                  | –    | Waits  |
-| M5   | Nine O'Clock              | K3, K5, K21              | –    | Waits  |
-| M6   | One More Cut              | F6, P23, K1–K8           | –    | Waits  |
-| M7   | Six Hundred and Eleven    | M6, K6, K8, K17          | –    | Waits  |
-| M8   | The Burying               | K4, K7, K16a, K17        | –    | Waits  |
-| M9   | Goodnight                 | R5, K6, K16a             | –    | Waits  |
-| M10  | The Gate                  | P24, K4, K5              | –    | Waits  |
-| M11  | The Count                 | K2, K4, K14, K15, K16a   | –    | Waits  |
-| M12  | The First Station         | Z13a, K5, K6, K16b       | –    | Waits  |
-| M13  | Nobody Believes a Screen  | R7, L20c, K16a, K19      | –    | Waits  |
-| M14  | Left Arm                  | K4, K16a                 | –    | Waits  |
-| M15  | Supper                    | Z13b, L20b, K1, K17      | –    | Waits  |
-| M16  | Their Windows             | K5–K6, K15, K19, K25–K26 | –    | Waits  |
-| M17  | The Cut                   | K2, K7, K15, K27         | –    | Waits  |
-| M18  | Quiet                     | P25, F8c, K3, K4, K21    | –    | Waits  |
-| M19  | The Last Day              | F8d, K5, K6, K16a        | –    | Waits  |
-| M20  | Both Hands                | P26, F7, Z13c, K15       | –    | Waits  |
+| M1a  | One Hand                  | P5, P8, K1               | –    | Waits  |
+| M1b  | One Hand, finished        | M1a, F4, F8a, F8b        | –    | Waits  |
+| M2a  | The Rent                  | P8, K7                   | –    | Waits  |
+| M2b  | The Rent, finished        | M2a, F3                  | –    | Waits  |
+| M3a  | The Door                  | K2, K3, K15              | –    | Waits  |
+| M3b  | The Door, finished        | M3a, L20a                | –    | Waits  |
+| M4a  | The Show                  | K2, K15                  | –    | Waits  |
+| M4b  | The Show, finished        | M4a                      | –    | Waits  |
+| M5a  | Nine O'Clock              | K3, K5                   | –    | Waits  |
+| M5b  | Nine O'Clock, finished    | M5a, K21                 | –    | Waits  |
+| M6a  | One More Cut              | P15, K1–K8               | –    | Waits  |
+| M6b  | One More Cut, finished    | M6a, F6, P23             | –    | Waits  |
+| M7a  | Six Hundred and Eleven    | M6a, Z17, K6, K8, K17    | –    | Waits  |
+| M7b  | Six Eleven, finished      | M7a, M6b                 | –    | Waits  |
+| M8a  | The Burying               | K4, K7, K16a, K17        | –    | Waits  |
+| M8b  | The Burying, finished     | M8a                      | –    | Waits  |
+| M9a  | Goodnight                 | K6, K16a                 | –    | Waits  |
+| M9b  | Goodnight, finished       | M9a, R5, F8e             | –    | Waits  |
+| M10a | The Gate                  | K4, K5                   | –    | Waits  |
+| M10b | The Gate, finished        | M10a, P24                | –    | Waits  |
+| M11a | The Count                 | K2, K4, K14, K15, K16a   | –    | Waits  |
+| M11b | The Count, finished       | M11a                     | –    | Waits  |
+| M12a | The First Station         | Z13a, K5, K6             | –    | Waits  |
+| M12b | First Station, finished   | M12a, K16b, F8f          | –    | Waits  |
+| M13a | Nobody Believes a Screen  | K16a, K19                | –    | Waits  |
+| M13b | The Screen, finished      | M13a, R7, L20c           | –    | Waits  |
+| M14a | Left Arm                  | K4, K16a                 | –    | Waits  |
+| M14b | Left Arm, finished        | M14a                     | –    | Waits  |
+| M15a | Supper                    | Z13b, K1, K17            | –    | Waits  |
+| M15b | Supper, finished          | M15a, L20b, L20d, L20e   | –    | Waits  |
+| M16a | Their Windows             | K5–K6, K15, K25–K26      | –    | Waits  |
+| M16b | Their Windows, finished   | M16a, K19                | –    | Waits  |
+| M17a | The Cut                   | K2, K7, K15, K27a        | –    | Waits  |
+| M17b | The Cut, finished         | M17a, K27b               | –    | Waits  |
+| M18a | Quiet                     | P16, K3, K4              | –    | Waits  |
+| M18b | Quiet, finished           | M18a, P25, F8c, K21      | –    | Waits  |
+| M19a | The Last Day              | K5, K6, K16a             | –    | Waits  |
+| M19b | The Last Day, finished    | M19a, F8d                | –    | Waits  |
+| M20a | Both Hands                | P21, Z13c, K15           | –    | Waits  |
+| M20b | Both Hands, finished      | M20a, P26, F7, F8g       | –    | Waits  |
 
-**Proof for each.** A person who has not read the script plays it, says afterwards what
-happened and why, and was never told to defeat ten of anything. A bot finishes it. It
-takes 15 to 20 minutes, or 26 for M20.
+**Proof for a.** A bot finishes it, and its run joins the hourly checks. A stranger gets from
+the first goal to the last without help.
+
+**Proof for b.** A stranger says afterwards what happened and why, and was never told to
+defeat ten of anything. It takes within two minutes of the time its draft gives.
 
 ## Story kit
 
@@ -993,8 +1077,8 @@ room, then used wherever a mission names it.
 - **K8** (M6, M7) Four tilted sections, 50 m down, in 8 minutes. Dust warns 2 s before
   anything drops, lamps hang straight, furniture slides, and a rescue takes under 5 s.
   Nobody is left in the air. It is a rescue and a fight at once.
-- **K9** (M1, M6, M16 to M18, M20) A button works inside a scene. If nobody presses it, the scene
-  goes on.
+- **K9** (M1, M6, M16 to M18, M20) A button works inside a scene. If nobody
+  presses it, the scene goes on.
 - **K10** (all) Click, knock, hold for 1.5 s, hold two at once, one button that moves by
   itself, and a press Tao refuses while the game shows it heard.
 - **K11** (all) One goal stays unticked from M1 to M20. The counter runs 88, 611, 612,
@@ -1009,7 +1093,8 @@ room, then used wherever a mission names it.
   reflection and by rings. He can walk through a fall.
 - **K16a** (M4, M6 to M11, M13, M19) People queue, stream past his back, lean out of a
   fight, and shout when a shadow lifts its arm behind him.
-- **K16b** (M12) Nine thousand at supper, all quiet at once, inside the people budget.
+- **K16b** (M12) Nine thousand at supper, all quiet at once, inside the people budget. Far
+  diners have 20 triangles each.
 - **K17** (M7, M8, M15) A door opens in the middle of a fight and lets him out
   somewhere useful.
 - **K18** (M1 to M19) Shing's shows play on every screen, and at goodnight the streets
@@ -1039,16 +1124,16 @@ room, then used wherever a mission names it.
 ## District shares
 
 The content is fixed at 24 shares. **Every D row also needs** G9, W5, B7,
-B16 and P7 to start, and B11a, L4 and L24 to finish.
+B16 and P7 to start. D4 needs B11a to finish, and the others need B11c.
 
 **The names are a proposal.** The skeleton lists 24 places. They fit the zone chapter's
-levels and bosses exactly if the start's three (Dragon Gate Square, West Market and
-Station Road) are one share, and Goodnight Bridge and Engine Row are two each. A name in
-brackets is its key boss. The other heads are still to be written.
+levels and bosses if the start's three (Dragon Gate Square, West Market and Station Road)
+make two shares, Goodnight Bridge two, and every other place one. D24 is the start's second
+share. A name in brackets is its key boss. T7 writes the other heads.
 
 | Row  | Work                              | Needs             | Look | State  |
 |------|-----------------------------------|-------------------|------|--------|
-| D1   | The start, levels 1–3             | Z7                | 13+  | Waits  |
+| D1   | The start, 1–3                    | Z7                | 13+  | Waits  |
 | D2   | Night Market, 1–3                 | Z7                | 13+  | Waits  |
 | D3   | Kitchen Line (Rail King), 1–3     | Z7                | 13+  | Waits  |
 | D4   | Red Door (Kang), 1–3              | Z7                | 13+  | Waits  |
@@ -1071,27 +1156,40 @@ brackets is its key boss. The other heads are still to be written.
 | D21  | The New Tower, 16–18              | Z7                | 13+  | Waits  |
 | D22  | Goodnight Bridge again, 19–20     | Z7                | 13+  | Waits  |
 | D23  | Engine Row, 19–20                 | Z7                | 13+  | Waits  |
-| D24  | Engine Row again, 19–20           | Z7                | 13+  | Waits  |
+| D24  | The start again, 1–3              | Z7                | 13+  | Waits  |
 
-**Nine sittings each.** Write the finished steps in the State cell.
+**Thirteen sittings each.** D4 is nine, because Z7 does its first four. Write the finished
+steps in the State cell.
 
-| Step | What                                                   | Sittings |
-|------|--------------------------------------------------------|---------:|
-| a    | District card, and detailed grey streets               |        1 |
-| b    | Camps, elites and wanderers                            |        1 |
-| c    | The head: fight, body, entrance, lesson                |        1 |
-| d    | Side stories, jobs and the level band's event          |        1 |
-| e    | 40 rooms, written as one set                           |        4 |
-| f    | Climbs, finds, people, sound and polish                |        1 |
+| Step | What                        | Also needs               | Sittings |
+|------|-----------------------------|--------------------------|---------:|
+| a    | District card, and detailed | G9                       |        1 |
+|      | grey streets                |                          |          |
+| b    | Camps, elites, wanderers    | P19, L21b or L21c; Z8,   |        1 |
+|      |                             | Z9 from level 7          |          |
+| c    | The head: fight, body,      | T7, L17                  |        1 |
+|      | entrance, lesson            |                          |          |
+| d    | Side stories, jobs, the     | Z10, K24, R3             |        1 |
+|      | level band's event          |                          |          |
+| e    | 40 rooms, written as one set| B16, L23                 |        4 |
+| f    | Climbs, finds, people,      | R2, L5 to L9, S4         |        1 |
+|      | sound, polish               |                          |          |
+| g    | Dress the streets: fronts,  | L4, L24                  |        4 |
+|      | signs, light, wet ground and|                          |          |
+|      | clutter on every walked one |                          |          |
+
+Steps e and g are guesses. A share has about 750 m of street front, and nobody has made ten
+rooms in a sitting yet. **Time both in D4, then correct this table before any other share is
+dressed.**
 
 **Proof for each.** The [zone chapter's][zone] checklist for a finished share passes. A
 stranger plays it for an hour without asking what to do, finds no fake door, and can say
 who ran it. All 40 rooms are looked at together in one picture before the next share.
 
 Grey streets, camps and room sheets run as far ahead as the helpers can take them. The
-finishing step goes one district at a time, starting with the ones M1 to M6 use. Neither
-waits for an answer. Step c includes the boss's entrance, the finish on the player's own
-press, and any health bar that is not a bar: Kang's heel, Foreman Wu's pole.
+finishing steps (f and g) go one district at a time: D4 first, then the others M1 to M6
+use. Neither waits for an answer. Step c includes the boss's entrance, the finish on the
+player's own press, and any health bar that is not a bar: Kang's heel, Foreman Wu's pole.
 
 ## Parked until there is a real phone
 
@@ -1146,14 +1244,20 @@ laptop's draws. This is the time to issue the draws, scaled from a measured 8.9 
 | Phone at quarter speed  |    29 |             9 |       38 |  33.3 |
 
 - **Fast Mac:** fits until a building falls. Then it can miss.
-- **Plain laptop:** the draws alone are over. B9 must bring them to 8 ms. Then it fits
-  in quiet frames, and a falling tower leaves almost nothing spare.
-- **Good phone:** fits. **Slow phone:** fits only after B9.
-- **Game logic comes on top.** Nobody has timed it alone. B9 must.
+- **Plain laptop:** the draws alone are over. B9b to B9d must bring drawing and game logic
+  together to 12 ms. Then it fits in quiet frames, and a falling tower leaves almost
+  nothing spare.
+- **Good phone:** fits. **Slow phone:** fits only after B9d.
+- **Game logic comes on top.** Nobody has timed it alone. In today's slow frames it took
+  half as long as drawing. B9a measures it first.
+- **Shadows and mirrors count.** The 395 must hold every pass. If it does not, the real
+  number is nearer 790.
+- **People fit only if they are thinner.** Full bodies past 10 m have 6,000 triangles,
+  moving figures 300, and a resident costs one draw.
 - **The graphics chip has room:** 14.0 of 16.7 ms with people counted. That rests on a
   guess that a plain laptop is five times slower than the fast Mac.
-- **If B9 falls short,** cut in this order: far figures, lamp shadows, rubble, then 30
-  frames a second on plain laptops while something falls.
+- **If B9d falls short,** cut in this order: far figures, lamp shadows, rubble, then 30
+  frames a second on plain laptops. The build goes on.
 - **Indoors** rooms may use 45 draws on a laptop and 30 on a phone, because the street is
   mostly hidden.
 
@@ -1165,7 +1269,10 @@ laptop's draws. This is the time to issue the draws, scaled from a measured 8.9 
 |                           |         |        | the phone version          |
 | The look's share of it    |  610 MB | 200 MB | estimate                   |
 | Sent before the menu      |  6.5 MB |   4 MB | today 6.4 or more, and 3.9 |
+| Sent before the first     |   25 MB |  15 MB | guess                      |
+| step                      |         |        |                            |
 | Each new district         |    8 MB |   5 MB | guess                      |
+| The whole game            |  350 MB | 200 MB | guess                      |
 | Moving pieces in a fall   |     300 |     60 | measured on a fast Mac     |
 | Rubble kept               |   1,500 |    300 | estimate                   |
 | Rooms built at once       |       6 |      2 | estimate                   |
@@ -1174,8 +1281,9 @@ laptop's draws. This is the time to issue the draws, scaled from a measured 8.9 
 
 | Risk                                     | Settled early by                 |
 |------------------------------------------|----------------------------------|
-| **1** Plain laptops cannot hold it       | B9 and B11a, before any district |
-|                                          | is finished                      |
+| **1** Plain laptops cannot hold it       | B9a at the very start, then B11a |
+|                                          | and B11c. 30 frames is the way   |
+|                                          | out                              |
 | **2** Checks go green over a floating    | B4a and B5. Both must fail the   |
 | city, once again                         | city that was rejected           |
 | **3** Work runs far ahead of a shape the | Looks 1 and 4 go out before any  |
@@ -1187,16 +1295,18 @@ laptop's draws. This is the time to issue the draws, scaled from a measured 8.9 
 | fights                                   |                                  |
 | **6** Movement changes after streets are | P7 frozen first                  |
 | laid out                                 |                                  |
-| **7** Shares turn into copies            | The second share is built beside |
-|                                          | the first                        |
+| **7** Shares turn into copies, or take   | D4 is timed and judged before any|
+| three times as long as planned           | other share is dressed           |
 | **8** The falling block feels fake       | K8, in a grey room               |
 | **9** Twelve helpers in one folder break | B2's trial with four             |
 | each other's work                        |                                  |
-| **10** The lead forgets after a memory   | The drill on day one             |
+| **10** The lead forgets after a memory   | The drill on the second day      |
 | cut                                      |                                  |
 | **11** Deaths by falling feel cheap      | P7, tried by someone new to it   |
 | **12** The phone version turns out too   | Nothing yet. B11a gives a guess  |
 | heavy, late                              |                                  |
+| **13** The parts are done and no mission | M1a, played in grey as soon as   |
+| can be played                            | its rows pass                    |
 
 Each chapter lists its own smaller risks, with their tests.
 
@@ -1246,10 +1356,22 @@ these in G2, and tell the writers which way each one went:
 
 **Smaller gaps**
 
-- What the twelve other heads and the seven masters teach.
-- A boss for the palace restaurant at level 15.
 - When the company opens the four ways out.
 - Real numbers from an ordinary laptop. Nobody has any.
+- Two blanks in `docs/research/vertical-cities/collapse-test.md`.
+
+## What the outside reader found
+
+[The break report](../../research/v2-for-real/plan/BREAK-REPORT.md) has 45 findings. All are
+in this plan and its chapters except these three:
+
+- **10, links.** They were already right from this folder. B2 now tests them.
+- **35, the rule about Opus 5.6.** It stays a settled decision, and DECISIONS now has it.
+- **37, half of it.** The start has two shares and Engine Row one. But the camps stay at
+  the top, because moving them would upset the experience table, which adds up today.
+
+Its row numbers are older than this plan: M1 is now M1a and M1b, and D4's first four steps
+are Z7.
 
 ## What the editor settled between chapters
 
@@ -1272,6 +1394,7 @@ So that nobody opens these again:
   portraits (L25), supporting people (L20), foe bodies (L21), the fallen block (Z17),
   hideouts (Z18), the script as data (T5), city screens (R7) and the main missions (M1
   to M20).
+- **B20, B21, B11c, P30, T6, T7, S8 and S9** come from the outside reader.
 - **The story kit, K1 to K27b,** from reading every mission and side story.
 - **The umbrella** costs double, so one bar crosses 230 m. The upper city's plan still
   uses today's 460.
@@ -1283,10 +1406,10 @@ The first message to the new lead:
 > You lead the build of Nine Dragon in this repository. Read
 > `docs/research/v2-for-real/HANDOFF.md`, then
 > `docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-22-opus-both-hands-mega-build-PLAN.md`. Start
-> stage one now, all lanes side by side. Do not start a row marked Waits, guess at it, or
-> build a stand-in city. Stage two opens only when the owner has said yes to the finished
-> city and the plan says so. Show the city as soon as it passes its tests, and keep
-> building while you wait. Use Opus 5.6 for yourself and every helper, never Fable. Commit
+> stage one now, with lane 1. The handoff says when lanes 2 to 4 are yours. Do not start a
+> row marked Waits, guess at it, or build a stand-in city. Stage two opens only when the
+> owner has said yes to the finished city and the plan says so. Show the city as soon as it
+> passes its tests, and keep building while you wait. Use Opus 5.6 for yourself and every helper, never Fable. Commit
 > to `main` in small checked commits. No force pushes, branches or worktrees. Touch no
 > other project. Never stop a running helper. Ask through the question tool, in short plain
 > words. Look at `project/OWNER.md` before each new row.

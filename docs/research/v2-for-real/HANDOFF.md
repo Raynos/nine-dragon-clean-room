@@ -46,6 +46,10 @@ take timings when it is quiet.
 To tell what a lane has finished, read the "Done if" at the start of its proofs in the
 plan.
 
+Already drafted, but nobody else has read it: `story-v2/bosses-and-zone.md` holds T7's other
+bosses, the seven masters, the rares and the events. `story-v2/NAMES.md` holds every name,
+sign and shout.
+
 ## Known to fail
 
 - **The city does not stand yet.** The great arch stands since about 2:05, as a trussed

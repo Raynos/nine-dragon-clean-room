@@ -80,38 +80,41 @@ moves in the [player chapter](player.md); the other twelve heads carry no plot.
 
 | Levels | Key bosses, by mission                  | Other heads |
 | ------ | --------------------------------------- | ----------: |
-| 1–3    | The Rail King (2), Kang (3)             |           2 |
+| 1–3    | The Rail King (2), Kang (3)             |           3 |
 | 4–6    | Madam Rain (4), Foreman Wu (5)          |           1 |
 | 7–9    | Brother Shek (8), Lady Sung (9)         |           1 |
 | 10–12  | Master Lo (10), Captain Yip (12)        |           1 |
 | 13–15  | Doctor Lin (14), Old Sze (15)           |           2 |
 | 16–18  | Siu (16), General Mok (17)              |           2 |
-| 19–20  | None: Mrs Fong, Shing and Zhen's fights |           3 |
+| 19–20  | None: Mrs Fong, Shing and Zhen's fights |           2 |
 
 **The first districts** are the ones the opening missions use, M1 to M6. The table
-above gives those levels seven shares. The city's skeleton names 24 places, and the
+above gives those levels eight shares. The city's skeleton names 24 places, and the
 plan proposes which share each one is.
 
 ### 3.2 The count
 
 | Levels | 1–3 | 4–6 | 7–9 | 10–12 | 13–15 | 16–18 | 19–20 | All |
 | --- | --: | --: | --: | --: | --: | --: | --: | --: |
-| Shares | 4 | 3 | 3 | 3 | 4 | 4 | 3 | 24 |
+| Shares | 5 | 3 | 3 | 3 | 4 | 4 | 2 | 24 |
 | Main missions | 3 | 3 | 3 | 3 | 3 | 3 | 2 | 20 |
 | Side stories | 4 | 4 | 4 | 4 | 5 | 5 | 4 | 30 |
-| Short jobs | 10 | 7 | 7 | 7 | 11 | 10 | 8 | 60 |
-| Heads | 4 | 3 | 3 | 3 | 4 | 4 | 3 | 24 |
+| Short jobs | 12 | 7 | 7 | 7 | 11 | 10 | 6 | 60 |
+| Heads | 5 | 3 | 3 | 3 | 4 | 4 | 2 | 24 |
 | Camps | 12 | 10 | 11 | 11 | 14 | 14 | 12 | 84 |
 | Wandering groups | 8 | 6 | 6 | 6 | 8 | 8 | 6 | 48 |
 | Elites | 2 | 2 | 2 | 3 | 3 | 3 | 3 | 18 |
 | Dungeons | – | – | – | 1 | 1 | – | 1 | 3 |
-| Hidden climbs | 4 | 3 | 3 | 3 | 4 | 4 | 3 | 24 |
-| Secret rooms | 24 | 18 | 18 | 18 | 24 | 24 | 18 | 144 |
-| Small finds | 20 | 15 | 15 | 15 | 20 | 20 | 15 | 120 |
+| Hidden climbs | 5 | 3 | 3 | 3 | 4 | 4 | 2 | 24 |
+| Secret rooms | 30 | 18 | 18 | 18 | 24 | 24 | 12 | 144 |
+| Small finds | 25 | 15 | 15 | 15 | 20 | 20 | 10 | 120 |
 
 - **Every band** also has two named rares, one big event and one hidden sword
   master: 14, 7 and 7 in all.
-- **Balance:** 10 shares below, 4 at the start, 10 above. One 13–15 share is
+- **The start has two shares,** so the first streets anyone sees are full. Its second
+  share brings 40 rooms, shops, a boss, a climb and finds. It brings no camps: those stay
+  at levels 19 and 20, so the experience table below still holds. Z1 checks it again.
+- **Balance:** 10 shares below, 5 for levels 1 to 3, 9 above. One 13–15 share is
   deep. Safe visits to the top come at levels 3, 7 and 10.
 - **Foes standing:** about 340 in camps, 100 wandering [E]. The siblings have
   148 to 373 [M].
@@ -239,14 +242,15 @@ story.
 
 ### 3.5 Who you fight
 
-Twenty-two kinds are enough. Fourteen have working rules today and need new
-bodies; eight are new. Levels 1 to 6 need eight in all.
+Twenty-three kinds are enough. Fourteen have working rules today and need new
+bodies; eight are new. Levels 1 to 6 need nine in all, with the plain baton guard.
 
 | Family | Levels | Kinds, and how each fights |
 | --- | --- | --- |
 | Street gangs | 1–6, | Cleaver: slow chops. Toll gun: one heavy shot. |
 | | 13–15 | Runner: fetches help. Docker: shoulder charge |
-| Company | 3–20 | Shield: get behind him. Rifle: sweeping burst. |
+| Company | 1–20 | Baton guard, from level 1: plain, one at a time. |
+| | | From 3: shield: get behind him. Rifle: sweeping burst. |
 | guards | | Marksman: laser sight. Grenade man: blinking fuse |
 | Machines | 7–20 | Watcher drone: marks you. Gun drone: hovers, |
 | | | strafes. Hound: chases. Loader: slow, crushing |
@@ -322,20 +326,19 @@ To keep online play possible:
 | | floor | | reload | |
 | Z3 | Three saves and a clock | – | Two heroes load into one | – |
 | | | | city | |
-| Z4 | Eight kinds, levels 1–6, | – | Told apart at 20 m, | Yes |
+| Z4 | Nine kinds, levels 1–6, | – | Told apart at 20 m, | Yes |
 | | today's bodies first | | sound off | |
-| Z5 | Stair street (part 5) | Z2, Z4 | Owner feels the camps | Yes |
-| | | | change the boss | |
+| Z5 | Stair street (part 5) | Z2, Z4, | Owner feels the camps | Yes |
+| | | B7, B17 | change the boss | |
 | Z6 | Share as data; build | Z2 | A half-filled share is | – |
 | | refuses an unfinished one | | refused, with reasons | |
-| Z7 | First share, grey | Z1, Z5, | Stranger plays an hour, | Yes |
-| | | Z6, B7, | asks nothing | |
-| | | P7 | | |
+| Z7 | Red Door in grey: D4, | Z1, Z5, | Stranger plays an hour, | Yes |
+| | steps a to d | Z6, B20 | asks nothing | |
 | Z8 | Machines: flight, hound, | Z4 | Drone crosses a gap no | Yes |
 | | loader | | man can | |
 | Z9a, | Ten other kinds, two rows | Z4 | Each passes today's | – |
 | Z9b | | | time-to-kill test | |
-| Z10 | Event engine, first event | Z3 | Win, lose and ignore | – |
+| Z10 | Event engine, first event | Z3, B7 | Win, lose and ignore | – |
 | | | | leave three streets | |
 | Z11 | Food, gambling, races | Z6 | A bad night cannot cost | – |
 | | | | gear or story | |
@@ -346,26 +349,28 @@ To keep online play possible:
 | | | | wall | |
 | Z15 | After level 20 | Z10, Z13 | Three things worth an | – |
 | | | | hour each | |
-| Z16 | Story-only run, 1 to 20 | M20 | No camps cleared, no | Yes |
+| Z16 | Story-only run, 1 to 20 | M20b | No camps cleared, no | Yes |
 | | | | wait for a level | |
-| Z17 | The fallen block as a | M6, | New paths, fights and | – |
-| | place, for good | B10b | secrets; nothing lost in it | |
+| Z17 | The wreck, designed, set | M6a, | New paths, fights and | – |
+| | in the recorded heap | F5 | secrets; nothing lost in it | |
 | Z18 | Two hideouts: before and | T5 | Three visits, three | – |
 | | after the block falls | | different rooms | |
 
 **Side by side:** Z1 to Z4 now; Z8 to Z12 with the shares; the three Z13 rows
 together.
 
-**Main missions are rows M1 to M20,** two sittings each: playable in grey, then
-finished with voice, sound and film.
+**Main missions are rows M1a to M20b:** a is playable in grey, b is finished with
+voice, sound and film.
 
-**Shares are rows D1 to D24,** nine sittings each: **a** card and detailed grey;
+**Shares are rows D1 to D24,** thirteen sittings each: **a** card and detailed grey;
 **b** camps, elites and wanderers; **c** the head: fight, body, entrance, lesson;
 **d** side stories, jobs and the band's event; **e** 40 rooms, in four sittings;
-**f** climbs, finds, people, sound and polish. Steps d and e run together.
+**f** climbs, finds, people, sound and polish; **g** dress the streets, in four sittings:
+fronts, signs, light, wet ground and clutter on every walked one. Steps d and e run
+together. The plan says what each step needs. D4 is timed before any other is dressed.
 
 Grey streets, camps and room sheets of later shares may run far ahead, side by
-side, once Z7's test passes. The finishing pass takes one district at a time. The
+side, once Z7's test passes. The finishing passes, f and g, take one district at a time. The
 owner looks after a and after f. Nobody waits for the answer: the next share goes on
 in the same shape, and is redone if the answer is no.
 
@@ -374,8 +379,8 @@ in the same shape, and is redone if the answer is no.
 **The stair street, 15 minutes.** One grey stair street in the rain, about 90 m
 long: Kang with his iron door bar at one end, three camps and one side story with
 two endings. It is the heart of mission 3, so nothing is thrown away. Play it
-twice: straight at the boss, then with two camps cleared. It fits any hillside,
-so it can start as soon as Z2 and three kinds work.
+twice: straight at the boss, then with two camps cleared. It waits for the real Red
+Door street in grey (B7). Nobody makes a stand-in for it.
 
 ## 6. Risks, worst first
 
