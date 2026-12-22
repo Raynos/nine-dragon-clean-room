@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T12:18:58.023090+00:00",
+  "updated": "2026-12-22T12:26:41.937491+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -3341,10 +3341,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-cabinet-glass",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-copper-sinter-furnace-soot-stained-windows-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-cabinet-glass"
+      ]
     },
     {
       "id": "furnace-ward.cooling-rack",
@@ -5321,10 +5324,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-quay-four",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-wind-ledger-terminal-canopy-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-quay-four"
+      ]
     },
     {
       "id": "sky-docks.cargo-crane-silhouette",
@@ -6645,10 +6651,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rooftop-garden",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-fan-cloud-terrace-maple",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rooftop-garden"
+      ]
     },
     {
       "id": "cloud-terrace.ornamental-pond",
@@ -12466,10 +12475,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lower-city-signage",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-clove-coil-lower-city-helical-barber-pole-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lower-city-signage"
+      ]
     },
     {
       "id": "lower-city-signage.spoke-wheel-bicycle-shop-sign",
@@ -14009,10 +14021,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target; first pass, not approved final art",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/birdshop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-chestnut-whistle-07-perched-sparrow-v2",
       "preview": null,
-      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes."
+      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/birdshop"
+      ]
     },
     {
       "id": "birdshop.posed-stylized-pigeon",
@@ -14025,10 +14040,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target; first pass, not approved final art",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/birdshop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-rain-slate-posed-pigeon-v2",
       "preview": null,
-      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes."
+      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/birdshop"
+      ]
     },
     {
       "id": "flower-vendor.wrapped-peony-bouquet",
@@ -14219,10 +14237,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target; first pass, not approved final art",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/carpentry",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/coffin-row-cloud-sprig-open-shell-and-lid-v2",
       "preview": null,
-      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes."
+      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/carpentry"
+      ]
     },
     {
       "id": "carpentry.decorative-carved-wood-plaque",
@@ -18267,10 +18288,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/record-shop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-soundwell-record-shop-shell-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/record-shop"
+      ]
     },
     {
       "id": "market-display-fittings.curved-deli-case",
@@ -31052,6 +31076,166 @@
     }
   ],
   "packs": [
+    {
+      "name": "Furnace Ward • Copper Sinter K-06 transom",
+      "desc": "Exact archived smoke-stained window remaster: twelve individually clouded bowed panes, tactile oxidized cast iron, fitted basalt sill and recessed copper catches. Three authored detail tiers with matched exact original native evidence and editable deterministic source. Surround and lighting demonstrate placement only; static art, not integrated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-copper-sinter-furnace-soot-stained-windows-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-copper-sinter-furnace-soot-stained-windows-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-copper-sinter-furnace-soot-stained-windows-v2-2.webp",
+        "previews/ultra-copper-sinter-furnace-soot-stained-windows-v2-3.webp",
+        "previews/ultra-copper-sinter-furnace-soot-stained-windows-v2-4.webp",
+        "previews/ultra-copper-sinter-furnace-soot-stained-windows-v2-5.webp",
+        "previews/ultra-copper-sinter-furnace-soot-stained-windows-v2-6.webp",
+        "previews/ultra-copper-sinter-furnace-soot-stained-windows-v2-7.webp",
+        "previews/ultra-copper-sinter-furnace-soot-stained-windows-v2-8.webp",
+        "previews/ultra-copper-sinter-furnace-soot-stained-windows-v2-9.webp",
+        "previews/ultra-copper-sinter-furnace-soot-stained-windows-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Wind Ledger • Sky Docks Terminal Canopy",
+      "desc": "Original-fit Quay Four passenger canopy with formed copper standing seams, double-foil vent ridge, brass drip lip, bowed underside rafters, four lacquer piers and matched historic bilingual fascia. Three verified static GLBs with editable source, native WebGL photos and an exact archived donor comparison.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-wind-ledger-terminal-canopy-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sky-docks-wind-ledger-terminal-canopy-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sky-docks-wind-ledger-terminal-canopy-v2-2.webp",
+        "previews/ultra-sky-docks-wind-ledger-terminal-canopy-v2-3.webp",
+        "previews/ultra-sky-docks-wind-ledger-terminal-canopy-v2-4.webp",
+        "previews/ultra-sky-docks-wind-ledger-terminal-canopy-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Cloud Terrace • Amber Fan No. 31 upper-garden maple",
+      "desc": "Exact remaster of the original rooftop garden RG03 upper tree. Windswept branching, independently shaped maple blades, real rooted potting bed and a wheel-thrown celadon planter. Original stand-off and untouched native staged terrace surroundings. Inert environment art, no collision, animation or gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-fan-cloud-terrace-maple",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-amber-fan-cloud-terrace-maple-1.webp",
+      "morePreviews": [
+        "previews/ultra-amber-fan-cloud-terrace-maple-2.webp",
+        "previews/ultra-amber-fan-cloud-terrace-maple-3.webp",
+        "previews/ultra-amber-fan-cloud-terrace-maple-4.webp",
+        "previews/ultra-amber-fan-cloud-terrace-maple-5.webp",
+        "previews/ultra-amber-fan-cloud-terrace-maple-6.webp"
+      ]
+    },
+    {
+      "name": "Sparrow Town • Chestnut Whistle 07 perched sparrow",
+      "desc": "Authentic exact Birdshop #07 static pose replacement, with new chestnut-and-cream feather shells, inset dark eyes, split bill and real curled toes. True sculpted folded wings and five tail blades, three verified authored LODs, editable recipe and seven native WebGL proof boards. Stage props not included. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-chestnut-whistle-07-perched-sparrow-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sparrow-town-chestnut-whistle-07-perched-sparrow-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sparrow-town-chestnut-whistle-07-perched-sparrow-v2-2.webp",
+        "previews/ultra-sparrow-town-chestnut-whistle-07-perched-sparrow-v2-3.webp",
+        "previews/ultra-sparrow-town-chestnut-whistle-07-perched-sparrow-v2-4.webp",
+        "previews/ultra-sparrow-town-chestnut-whistle-07-perched-sparrow-v2-5.webp",
+        "previews/ultra-sparrow-town-chestnut-whistle-07-perched-sparrow-v2-6.webp",
+        "previews/ultra-sparrow-town-chestnut-whistle-07-perched-sparrow-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Cloud Sprig • Coffin Row open joinery shell and lid",
+      "desc": "P2 Coffin Row exhibit: an actual hollow curved cherry cabinet shell and a separately pivoted leaning lid, with raised lacquer trim, carved fan relief, bronze handles and distinct wood trestles. Exact original LOD0 mounts, true open cavity and three verified runtime tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/coffin-row-cloud-sprig-open-shell-and-lid-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/coffin-row-cloud-sprig-open-shell-and-lid-v2-1.webp",
+      "morePreviews": [
+        "previews/coffin-row-cloud-sprig-open-shell-and-lid-v2-2.webp",
+        "previews/coffin-row-cloud-sprig-open-shell-and-lid-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Soundwell Record Shop Shell · Sparrow Town",
+      "desc": "Standalone fitted record shop enclosure with sage ceramic, amber joists, a real three-bay window and fitted acoustic timber. Three validated GLB tiers retain the original core placement; matched native comparisons replay the actual archived procedural showroom shell. Old furniture stays proof-only; no integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-soundwell-record-shop-shell-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sparrow-soundwell-record-shop-shell-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sparrow-soundwell-record-shop-shell-v2-2.webp",
+        "previews/ultra-sparrow-soundwell-record-shop-shell-v2-3.webp",
+        "previews/ultra-sparrow-soundwell-record-shop-shell-v2-4.webp",
+        "previews/ultra-sparrow-soundwell-record-shop-shell-v2-5.webp",
+        "previews/ultra-sparrow-soundwell-record-shop-shell-v2-6.webp",
+        "previews/ultra-sparrow-soundwell-record-shop-shell-v2-7.webp",
+        "previews/ultra-sparrow-soundwell-record-shop-shell-v2-8.webp",
+        "previews/ultra-sparrow-soundwell-record-shop-shell-v2-9.webp",
+        "previews/ultra-sparrow-soundwell-record-shop-shell-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Lower City • Clove Coil barber pole",
+      "desc": "Exact legacy wall-mounted barber pole remaster: true tricolor helical enamel surfaces, transparent outer cylinder and opal finial, original crest and fitted antique brass mounts. Three validated geometric details, editable and deterministic source, matched native archive geometry replay under the same camera; storefront, ruler and lights are proof context only. Decorative static art, no electrical or gameplay functionality.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-clove-coil-lower-city-helical-barber-pole-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-clove-coil-lower-city-helical-barber-pole-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-clove-coil-lower-city-helical-barber-pole-v2-2.webp",
+        "previews/ultra-clove-coil-lower-city-helical-barber-pole-v2-3.webp",
+        "previews/ultra-clove-coil-lower-city-helical-barber-pole-v2-4.webp",
+        "previews/ultra-clove-coil-lower-city-helical-barber-pole-v2-5.webp",
+        "previews/ultra-clove-coil-lower-city-helical-barber-pole-v2-6.webp",
+        "previews/ultra-clove-coil-lower-city-helical-barber-pole-v2-7.webp",
+        "previews/ultra-clove-coil-lower-city-helical-barber-pole-v2-8.webp",
+        "previews/ultra-clove-coil-lower-city-helical-barber-pole-v2-9.webp",
+        "previews/ultra-clove-coil-lower-city-helical-barber-pole-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Rain Slate • Sparrow Town Posed Pigeon",
+      "desc": "Original-fit standing pigeon with continuous slate plumage, true layered bar-and-flight feathers, a green-violet throat, amber eyes and gripping toes in fitted reach of its original wooden branch. Three verified static GLBs with editable source and four actual WebGL photos, plus an exact donor comparison.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-rain-slate-posed-pigeon-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sparrow-town-rain-slate-posed-pigeon-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sparrow-town-rain-slate-posed-pigeon-v2-2.webp",
+        "previews/ultra-sparrow-town-rain-slate-posed-pigeon-v2-3.webp",
+        "previews/ultra-sparrow-town-rain-slate-posed-pigeon-v2-4.webp",
+        "previews/ultra-sparrow-town-rain-slate-posed-pigeon-v2-5.webp"
+      ]
+    },
     {
       "name": "West Market • Spring Mandarin No. 08 fruit storefront plaque",
       "desc": "Exact historical Spring Fruit cedar painted signage remaster. Distinct carved crown, gilded profile, raised clustered tangerines and leaves, genuine turned tacks and slotted rear relief. Traditional Chinese and English identity preserved. Tracked showroom transform preserved. Static art only.",
