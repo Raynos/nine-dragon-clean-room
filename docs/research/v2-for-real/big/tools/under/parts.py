@@ -49,6 +49,6 @@ if __name__=='__main__':
             for w in ((1.,1.2,1.5,2.) if what=='margin' else (float(opt.get('wind',1)),)):
                 r=go(n,w)
                 if r is None: break
-                f=[x.split('.arch')[0] for x in r['fallen']]; print(f'{n:10} wind x{w}{" EMPTY" if os.environ.get("EMPTY")=="1" else ""}  fell {r["fell"]} of {r["of"]}  input errors {r["errors"]}{"" if r["fell"] or os.environ.get("FINE") else "  BIG BLOCKS ONLY, NOT PROVED"}{"  LEANING LOAD DROPPED" if r.get("lean")=="DROPPED" else ""}  {list(dict.fromkeys(f))[:7]}',flush=True)
+                f=[x.split('.arch')[0] for x in r['fallen']]; print(f'{n:10} wind x{w}{" EMPTY" if os.environ.get("EMPTY")=="1" else ""}  fell {r["fell"]} of {r["of"]}  input errors {r["errors"]}  core.py {r.get("tester") or "NOT USED, quick look"}{"" if r["fell"] or os.environ.get("FINE") else "  BIG BLOCKS ONLY, NOT PROVED"}{"  LEANING LOAD DROPPED" if r.get("lean")=="DROPPED" else ""}  {list(dict.fromkeys(f))[:7]}',flush=True)
                 if what=='margin' and r['fell']: break
         os.chdir(HERE)

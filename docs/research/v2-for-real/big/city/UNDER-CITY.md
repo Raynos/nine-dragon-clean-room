@@ -19,57 +19,78 @@ The district sheets further down are measured in the model. The other parts of
 the older plan still hold for their ideas, secrets and mission notes. **Their
 positions do not**: read those from `skeleton.py`.
 
-### Counts in the repaired tester, 22 December, under the stricter rules
+### Counts in the repaired tester, 22 December, with a verdict beside each
 
 **These replace every other count on this page.** One build, every part tested
-by itself: own weight, full crowd, full typhoon (wind factor 1.00). The rules of
-commit 26da089c hold: a house drawn as one box counts with 1/1.8 of its strength
-(timber 1/1.6), and a pin that holds like a clamp is refused. In every row but
-the thin towers the load of a leaning wall was counted to the last round. Big
-blocks only.
+by itself: own weight, full crowd, full typhoon (wind factor 1.00). A house
+drawn as one box counts with 1/1.8 of its strength (timber 1/1.6), a pin that
+holds like a clamp is refused, and every foot that only rests may slide at 0.6
+of its weight. Big blocks only.
+
+**A 0 counts only with the verdict "True"**: every gust found its rest, and no
+lifted foot ended inside what it stood on. All rows below but the last have it.
+Tester A is `core.py` 52602131, tester B the newer 30b28315.
 
 **A 0 here holds for that part standing alone.** In the joined city other parts
-can fall on it or take its hold away. In the full storm of an older state Hum
-Street, Coffin Row and the switch hall went down that way, after the great arch;
-in the rounds before, they stood.
+can fall on it or take its hold away.
 
-| Part                                    | Fell | Of    |
-|-----------------------------------------|------|-------|
-| Hum Street, switch hall                 | 0    | 2,123 |
-| Foundry south                           | 0    | 3,701 |
-| Sparrow Town east                       | 0    | 4,301 |
-| Sparrow Town south                      | 0    | 2,723 |
-| Coffin Row                              | 0    | 2,079 |
-| Red Door block and both neighbours      | 0    | 2,397 |
-| The Lid, Black Streets, shut gates      | 0    | 1,880 |
-| Burial wall and stair, with the court   | 0    | 716   |
-| Riverside huts, flood doors             | 0    | 688   |
-| First Station                           | 0    | 591   |
-| Freight yard                            | 0    | 193   |
-| Foundry gate without the railway leg    | 0    | 152   |
-| Arched bridges                          | 0    | 119   |
-| Road on legs                            | 0    | 97    |
-| Drowned Market                          | 0    | 60    |
-| Medicine yard, cable tunnel's mouth     | 0    | 49    |
-| Chimneys and temples                    | 0    | 39    |
-| Pump pit, Auntie Kiu's block            | 0    | 22    |
-| Temple Street, court, Kitchen Line      | 220  | 3,587 |
-| Foundry west with the railway leg W1    | 161  | 2,891 |
-| Thin towers and their small bridges     | 24   | 1,019 |
-| Bars over the river's mouth             | 9    | 48    |
-| Plank homes                             | 6    | 706   |
-| Red Door walls, terrace                 | refused | one pin |
+| Part                                | Fell | Of    | Tester |
+|-------------------------------------|------|-------|--------|
+| Foundry south                       | 0    | 3,629 | A, B   |
+| Road on legs                        | 0    | 109   | B      |
+| Arched bridges                      | 0    | 134   | A, B   |
+| Hum Street, switch hall             | 0    | 2,077 | A      |
+| Sparrow Town south                  | 0    | 2,667 | A      |
+| Coffin Row                          | 0    | 2,079 | A      |
+| The Lid, Black Streets, shut gates  | 0    | 1,952 | A      |
+| Burial wall and stair, with court   | 0    | 664   | A      |
+| Riverside huts, flood doors         | 0    | 688   | A      |
+| First Station                       | 0    | 591   | A      |
+| Freight yard                        | 0    | 193   | A      |
+| Foundry gate without the railway    | 0    | 152   | A      |
+| Drowned Market                      | 0    | 60    | A      |
+| Medicine yard, cable tunnel's mouth | 0    | 49    | A      |
+| Chimneys and temples                | 0    | 39    | A      |
+| Pump pit, Auntie Kiu's block        | 0    | 30    | A      |
+| Red Door walls, terrace             | 0    | 968   | A      |
+| Red Door walls, terrace             | 4    | 968   | B      |
+| Sparrow Town east                   | 142  | 4,241 | A      |
+| Sparrow Town east                   | 1    | 4,241 | B      |
+| Temple Street, court, Kitchen Line  | 198  | 3,457 | A      |
+| Foundry west with the railway       | 232  | 8,130 | A      |
+| Thin towers and their small bridges | 35   | 1,019 | A      |
+| Bars over the river's mouth         | 9    | 48    | A, B   |
+| Plank homes                         | 6    | 706   | A      |
+| Red Door block and both neighbours  | refused | seven pins | |
 
 What falls, and why:
 
+- **Red Door walls.** Two boxes of homes in the wall behind the terrace shear
+  through, at 113%. Only in the newer tester.
+- **Sparrow Town east.** One box of homes at the foot of the wall, 124%. In the
+  older tester a hung street at the top let go of the rock too. The hill behind
+  one of its beams isn't whole there.
 - **Temple Street.** One house, `d.tem0`, 15 m long and 70 m high, with no
   neighbour to lean on along the street.
-- **Foundry west.** The railway's leg W1 breaks first, bent and sheared. With
-  only its own beams, without the deck on top, it falls too, 66 of 66.
+- **Foundry west.** The railway's leg E1 breaks first.
 - **Thin towers.** Small bridges over gaps of less than about 5 m lose their
-  hold. In this row the leaning load was dropped in the last round.
+  hold.
 - **Bars.** The outermost bar and its post, which is 20 m high.
 - **Plank homes.** Two stacks three boxes high and only 1.5 to 1.7 m wide.
+- **Red Door block.** Seven floors lay on the lintels of the new windows as if
+  clamped. The block over its cistern has not been tested yet.
+
+**The road on legs is a hollow box**: top 30 cm, bottom 25, two webs of 35, with
+cross walls 11 kN/m3 over its whole outline. As a solid slab 1.8 m thick its
+ends sheared at 140%. Before 22 December it was drawn solid and tested hollow by
+mistake, so the older 0 did not count.
+
+**Every bolted foot carries its number of bars**, from the forces of the joined
+city c0908e8c. 14 bars 4.2 m deep behind the props of the switch hall and the
+last street, 11 of 3.5 m in the court and Temple Street's back row, 12 of 3 m in
+the hung Red Door wall, 7 of 3 m behind every other prop, 6 to 8 of 1.5 m under
+a strut. The beams of the hung streets go 3.6 m into the rock. That the rock
+takes 35 kPa on a cone is an assumption of ours.
 
 **The Lid** fell at 233 and then, after a wrong mend, at 1,178. Four causes, one
 behind the other: a slab of the lowest Black Street was cast to two arch feet
@@ -77,7 +98,13 @@ that sink under their load; the ends of the arches stood only partly on rock;
 where the river bends, neighbouring decks lay in each other; and a deck laid
 loose on its posts let them slip. Now the lowest street is a quay on rock, the
 arches reach until the whole foot has rock, five arches share each bend, and the
-deck of each arch is four lengths, each cast in one with its own posts.
+deck of each arch is four lengths, each cast in one with its own posts. The rock
+bank pushes both ends of a deck inward, by 0.7 to 2.8 MN more than friction
+holds. So the four lengths press on each other, through a rubber strip 3 cm
+thick in each of the three gaps. By hand: 20 degrees more make a deck of 32 m
+6 mm longer. Shared by three strips of rubber (5 MPa stiff) that is 3.4 MN more
+push, and with the 2.8 MN about 0.65 MPa on the slab's end. In the test the
+lengths simply touch.
 
 **The Red Door block with real walls.** Six cross walls and a stair core stand
 on the rock, and the floors lie from wall to wall on a hinge. The fronts carry
@@ -118,6 +145,27 @@ rock over the beam. The largest pull is 874 kN, held 3.0 times. The worst beam
 is in Temple Street, 684 kN, held 2.8 times. This is for pull only, at normal
 load. **The strength used, 0.14 MPa on the cone's base, is an assumption made
 for this page. It has no source and must be checked.**
+
+**The railway's leg on the low neighbour's raft.** The bridge helper gives 62 MN
+from the leg. It lands on `d.nextlow.raft2`, 11.35 by 17.5 m and 4.4 m thick,
+3.6 m off its middle. With that raft's own 21 MN and about 11 MN of homes at the
+other end, 94 MN stand 1.8 m off the middle, so the whole raft stays pressed
+down. The most on the rock is 0.95 MPa. Right under the leg's own foot it is
+1.2 MPa. Sliding: at a friction of 0.6 the raft holds 56 MN sideways, or 37 MN
+with half as much again to spare. The weight of the homes is an estimate, and
+the bridge's push sideways still has to be set against the 37.
+
+**Bolts against lifting.** Some decks are lifted by the wind and need holding
+down. At 60 kN for a steel bolt 20 mm thick, the joints ask for:
+
+| Joint                  | Lifts, up to | Bolts of 20 mm |
+|------------------------|--------------|----------------|
+| Coffin Row's streets   | 87 kN        | 2              |
+| Plank homes' streets   | 56 kN        | 2              |
+| Lip foundry's roof     | 11 kN        | 1              |
+| Bridges between towers | 5 kN         | 1              |
+
+The lifts are the join's figures from an older drawing. The bolts are not drawn.
 
 ### Districts
 
@@ -232,6 +280,23 @@ been run at that load. Do not call the walls strong; they stand at normal load.
   stands at 31 and 37. If the floors were good concrete the push would be 53 to
   74 MN, more than either was shown to hold. The neighbours were tested as
   simple straight models, not as the turned ones in the city.
+- **The old cistern** is under the theatre: a room 6.6 by 9 m and 6.1 m high in
+  the rock, floor at -66, with two columns 1.1 m thick and a double brick vault.
+  Behind the front door the raft has a hole of 2.6 by 4 m, now covered with
+  boards. The raft is 2.6 m thick and bridges the room. In the test it gets rock
+  only round the cistern and none over the drain. The scene takes the columns.
+- **The storm drain** runs along the front side of the cistern in a bed 2.5 m
+  wide and 2 m deeper, with a dry bank 1.3 m wide beside it. After 8.6 m it falls
+  down a shaft 6 by 5 m, with a stair of 24 flights beside the water, and comes
+  out at the foot of the cliff at -126. People go on by the Red Door's streets.
+  The water goes on in the rock and is not drawn.
+- **Kerb.** 1 m high and 0.5 m thick, along the outer edge of the terrace, from
+  the old foundation walls. It is there to hold a metre of rubble.
+- **Windows for mission 6.** The tall neighbour's end wall is shut but for nine
+  windows, 0.9 by 1.4 m: two each on the block's floors 18 and 17, for Yun's
+  plank and the guards, and one each on floors 12, 10, 9, 8 and 7, for the
+  squad's lines. Between v -4.6 and -1.2 it stays bare for the marks the block
+  leaves. No home loses light: that wall never had a window.
 - **Nearer is gentler.** At 2 m the push is about 30 MN, at 6 m about 50.
 - **Heap.** 10.6 m high in the middle with a 6 m cellar, 12.9 m with none, so
   about four floors, not two. In the gaps it is 10 to 11 m.
@@ -266,11 +331,15 @@ within 25 m of a point.
 6. **Read the piece count of every test.** One of mine tested the wrong pieces
    and still gave an answer.
 7. **Slabs are good concrete in the tester unless told otherwise.** Marking them
-   as new concrete changes nothing.
+   as new concrete changes nothing. A piece of kind `bridge` is taken for a
+   hollow box of 11 kN/m3. A solid deck needs its weight in the word `rho`.
 8. **`under/w/` is an old copy.** Work in `under/`.
 9. **Never test a part alone when its support lies in another part.** The
    railway's leg W1 falls alone, because only the track holds its head.
-10. **Look at the round, not only at the piece.** What falls after a bigger
+10. **A zero counts only with "VERDICT True".** The run prints it beside every
+    count since 22 December. False means a gust found no rest, or a lifted foot
+    ended up inside what it stood on.
+11. **Look at the round, not only at the piece.** What falls after a bigger
     thing has fallen is not a cause.
 
 ### What to do next, in order
@@ -466,8 +535,12 @@ most of the 40 are not marked yet.
 - **Places (40):** 10 ways, 6 fights, 8 shops, 12 homes, 4 secrets.
 - **Boss:** the Rail King, on the train roof, past people's kitchens.
 - **Dark:** the train stops between blocks, and people lay planks to it.
-- **Unlike the others:** the train runs at +28 through the upper floors of these
-  blocks, so you can ride its roof through somebody's home.
+- **Unlike the others:** two of the blocks end at +19, right under the rails.
+  Cooks have their stoves on those roofs and hand bowls up to a stopped train.
+  The third is a gate house: the train runs through it, with two storeys of
+  homes over the rails, up to +38.
+  (They used to reach +59, and the train ran through them. They hid the red
+  hotel's arcades from the far view.)
 
 ### 3. Red Door
 

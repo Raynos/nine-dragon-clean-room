@@ -4,7 +4,15 @@ city=none (the default) builds the skeleton alone; city=band,under,upper or city
 fine=1 cuts every big block small, so that none can hide its own bending. -v shows what goes first, -vv the hardest worked pieces too."""
 import os, sys, time, shutil, subprocess, tempfile
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE)
+def words():
+    """every word teststand.py asks a piece for must be on the list that the drawing passes on, in both files that write it. 'frame' once was not: the temple's timber posts were tested as concrete"""
+    import re
+    t=open(HERE+'/teststand.py').read(); ask=set(re.findall(r"\bq\.get\('(\w+)'",t))|set(re.findall(r"\bq\['(\w+)'\]",t)); bad=[]
+    for f in ('scene.py','sight.py'): l=set(re.findall(r"'(\w+)'",re.search(r"if k in\(([^)]*)\)",open(HERE+'/'+f).read()).group(1))); bad+=[f'{w} ({f})' for w in sorted(ask-l-NOT_DRAWN)]
+    if bad: sys.exit('teststand.py asks pieces for words that the drawing does not pass on: '+', '.join(bad)+'. Put them on the list, or they are never seen')
+NOT_DRAWN={'fell','limit','load','reason','round'}      # words of the result, not of a piece
 def build(tmp,city):
+    words()
     shutil.copytree(HERE,tmp+'/city',ignore=shutil.ignore_patterns('*.jpg','*.npy','*.bin','*.ppm','__pycache__','look','pieces.json','fixed.json')); open(tmp+'/.city-root','w').close(); 'newtower' in city and shutil.copy(ROOT+'/upper/upper_g.py',tmp+'/city/upper_g.txt')
     e=dict(os.environ,PYTHONDONTWRITEBYTECODE='1'); e.pop('CITY',None)
     if city!='all': e['CITY']=city

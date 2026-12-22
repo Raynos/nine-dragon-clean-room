@@ -7,7 +7,7 @@ for q in P:
         if q['id'].split('.')[0].split(' ')[0] in TOW and q['id'].rsplit('.',1)[-1].rstrip('0123456789') in RM: UP[TOW[q['id'].split('.')[0]]]+=q['size'][0]*q['size'][2]*max(1,round(q['size'][1]/2.95))/45
         continue
     i=q['id'].split('.'); last=i[-1]; L,H,W=q['size']; A=L*W
-    name=D.get(i[1][:3]) if i[0]=='d' else TOW[i[0]] if i[0] in TOW and last.rstrip('0123456789') in RM else None
+    name='Terraces' if i[1][:4] in ('tere','terw') else D.get(i[1][:3]) if i[0]=='d' else TOW[i[0]] if i[0] in TOW and last.rstrip('0123456789') in RM else None
     if name is None: rest['.'.join(i[:2]).rstrip('0123456789')]+=1; continue
     H=min(H,-12-(q['c'][1]-H/2)) if i[0]=='d' and i[1][:4]=='line' else H; n=max(1,round(H/2.95))
     if last.startswith('shop'): S[name]+=n*A; continue

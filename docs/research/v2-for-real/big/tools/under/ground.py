@@ -61,8 +61,8 @@ def height(x,z,q=True):
     x=np.asarray(x,float); z=np.asarray(z,float); sh=x.shape; x=x.ravel(); z=z.ravel(); best=np.full(len(x),1e18); G=np.full(len(x),FLOOR); K=np.zeros(len(x),int); D=np.zeros(len(x))
     for ki,k in enumerate('WSE'):
         b=B[k]
-        for i in range(0,len(x),20000):
-            j=slice(i,i+20000); dd=(x[j,None]-b.P[None,:,0])**2+(z[j,None]-b.P[None,:,1])**2; m=dd.argmin(1); r=dd[np.arange(len(m)),m]; w=r<best[j]; dn=np.sqrt(r)*np.sign((x[j]-b.P[m,0])*b.N[m,0]+(z[j]-b.P[m,1])*b.N[m,1])
+        for i in range(0,len(x),1000):                    # in small bites: 20,000 points at a time took 2.4 GB, 1,000 take 0.16 and give the same to the last bit
+            j=slice(i,i+1000); dd=(x[j,None]-b.P[None,:,0])**2+(z[j,None]-b.P[None,:,1])**2; m=dd.argmin(1); r=dd[np.arange(len(m)),m]; w=r<best[j]; dn=np.sqrt(r)*np.sign((x[j]-b.P[m,0])*b.N[m,0]+(z[j]-b.P[m,1])*b.N[m,1])
             y=np.where(dn>0,prof(k,dn,b.par[m]),FLOOR); best[j]=np.where(w,r,best[j]); G[j]=np.where(w,y,G[j]); K[j]=np.where(w,ki,K[j]); D[j]=np.where(w,dn,D[j])
     G=carve(x,z,G); return G.reshape(sh),K.reshape(sh),D.reshape(sh)
 X,Z=np.meshgrid(GR,GR)

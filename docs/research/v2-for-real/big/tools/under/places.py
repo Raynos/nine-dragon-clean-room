@@ -82,11 +82,51 @@ def first_gate(rd,RY):
 
 # ---- M11: the pump pit, the hatch, the hoist shaft with four rings, nine metres of floor, one iron door and a dry stair down to the station
 PIT_=(-30.,-101.); PIT_S=(14.,18.)
+def cistern(rd,RY,g='d.block'):
+    """the old cistern under the theatre, 6.6 by 9 m and 6.1 m high, with two columns and a brick vault, and the storm drain that runs through it: a bed 2.5 m wide and 2 m deeper, a dry bank beside it, down a shaft in the rock with a stair, out at the foot of the cliff between two buttresses.
+    Columns, landings and flights are pieces. The rock's face, the vault and the water are only drawn"""
+    import stairs as ST
+    rn=random.Random('cistern'); dd=14; a=math.radians(RY); fr=ST.Fr(*rd(0,0),RY,(math.sin(a),math.cos(a))); TOP=-59.9; FL=-66.; BED=-68.; BLACK=(.02,.02,.025); DR_=(.20,.15,.13); b=Bay(lambda u,d:rd(u,d),0.,RY,dd,rn); GR=(.17,.16,.15)
+    bx=lambda u0,u1,v0,v1,y0,y1,mat=0,col=BRICK,em=0:b.box((u0+u1)/2,(y0+y1)/2,(v0+v1)/2,(u1-u0,y1-y0,v1-v0),mat,col,em=em)
+    for u0,u1,v0,v1,y0,y1 in ((-10.9,-4.1,-4.6,4.6,BED-.3,TOP),(-4.2,4.5,-4.6,-.6,BED-.3,-63.5),(4.3,10.54,-4.6,.7,-127.,-63.5)): x,z=rd((u0+u1)/2,(v0+v1)/2); HOLES.append((x,(y0+y1)/2,z,(u1-u0)/2,(y1-y0)/2,(v1-v0)/2,math.cos(a),math.sin(a)))      # the rooms in the rock, for the pictures and for whoever walks there
+    # the room. The channel runs along its front side
+    bx(-10.8,4.4,-2.,-.7,-66.3,FL,2,GR); bx(-10.8,-4.2,-.7,4.5,-66.3,FL,2,GR); bx(-10.8,4.4,-4.5,-2.,-68.3,BED,0,GR); bx(-10.8,4.4,-2.,-1.9,-68.,-66.02,0,BRICK); bx(-10.8,4.4,-4.48,-2.02,-67.1,-67.05,7,BLACK)
+    bx(-11.2,-10.8,-4.9,4.9,-68.3,TOP); bx(-10.8,-4.2,4.5,4.9,FL,TOP); bx(-10.8,-4.2,-4.9,-4.5,-68.3,TOP); bx(-4.2,-3.8,-.7,4.9,FL,TOP); bx(-4.2,-3.8,-4.5,-.7,-63.6,TOP); bx(-10.85,-10.75,-4.1,-2.4,-67.9,-66.4,13,(.01,.01,.01))      # the last: where the drain comes in, a low dark mouth
+    for v in (-1.9,1.9): b.box(-7.5,TOP-.25,v,(1.7,.5,1.7),0,DR_); b.box(-7.5,FL+.25,v,(1.5,.5,1.5),0,DR_)
+    for side in (-1,1):                                                                                                  # two barrels of brick, side by side on the columns; the front half of the right one is open, under the lobby
+        m=-7.5+side*1.65
+        for i in range(7):
+            q=math.pi*(i+.5)/7; v0=0. if side>0 else -4.5; b.box(m+1.65*math.cos(q),TOP-1.55+1.35*math.sin(q),(v0+4.5)/2,(.2,.86,4.5-v0),0,tuple(k*rn.uniform(.9,1.1) for k in BRICK),turn=0) if i in (0,6) else b.box(m+1.65*math.cos(q),TOP-1.55+1.35*math.sin(q),(v0+4.5)/2,(.80,.24,4.5-v0),0,tuple(k*rn.uniform(.9,1.1) for k in BRICK))
+    for h in (-61.6,-63.4): bx(-10.79,-10.7,-4.5,4.5,h,h+.12,0,DR_); bx(-10.8,-4.2,4.42,4.5,h,h+.12,0,DR_)               # tide marks of a hundred years
+    ladder(Bay(lambda u,d:rd(-10.7+d,3.4+u),FL,RY,dd,rn),0,.05,0,5.6); b.ball(-5.2,-63.,3.9,(.09,.12,.09),13,life.WARM,3.); b.lamp(-5.2,-63.2,3.6,life.WARM,5.,13.); b.lamp(-7.5,-64.6,-3.6,COLD,2.2,9.)
+    bx(-6.9,-4.3,-4.4,-.4,-57.34,-57.28,12,(.20,.12,.07)); [bx(-6.9,-4.3,-4.4+k*.95,-4.4+k*.95+.16,-57.6,-57.34,12,(.16,.10,.06)) for k in range(5)]      # the lobby's floor over the hole in the raft: boards on joists
+    for i,v in enumerate((-1.9,1.9)):
+        fr.box('foundation',f'{g}.cistpad{i}',(-8.4,-6.6),(v-.9 if i else -2.8,v+.9),(-69.2,FL-.02 if i else -67.2),on='rock',mat=0,col=DR_,g=g,dist=dd); fr.box('column',f'{g}.cist{i}',(-8.05,-6.95),(v-.55,v+.55),(FL-.02 if i else -67.2,TOP),on=[f'{g}.cistpad{i}'],mat=0,col=DR_,g=g,dist=dd,tm='rc')
+    # the way on: bank and channel under 2.4 m of air, then the shaft: water falls on the cliff's side, two flights a storey on the other
+    bx(-3.8,4.4,-4.9,-4.5,-68.3,-63.2); bx(-3.8,4.4,-.7,-.3,-66.3,-63.2); bx(-3.8,4.4,-4.9,-.3,-63.6,-63.2)
+    U0,U1,V0,V1=4.4,10.44,-4.5,.6; Y1=-126.; n_=12; p=(FL-Y1)/n_; n=math.ceil(p/2/.176); W=1.2; run=(n-1)*.26; S0=-1.9; H=-63.6-Y1
+    s=Bay(lambda u,d:rd((U0+U1)/2+u,V0+d),Y1,RY,dd,rn); s.box(-(U1-U0)/2-.2,H/2-1.3,(V1-V0)/2,(.4,H-2.6,V1-V0+.8),0,GR) ; s.box((U1-U0)/2+.2,H/2,(V1-V0)/2,(.4,H,V1-V0+.8),0,GR); s.box(0,H/2,V1-V0+.2,(U1-U0+.8,H,.4),0,GR); s.box(0,H/2+1.3,-.2,(U1-U0+.8,H-2.6,.4),0,GR); s.box(-1.9,1.3,-.2,(2.6,2.6,.4),0,GR); s.box(2.2,1.3,-.2,(2.,2.6,.4),0,GR); s.box(0,H+.2,(V1-V0)/2,(U1-U0+.8,.4,V1-V0+.8),0,GR); s.box(0,-1.2,1.25,(U1-U0,.4,2.5),0,GR)
+    bx(U0,U0+1.3,-4.4,-2.1,Y1-.9,-67.2,7,(.05,.07,.08)); bx(U0,U1,-4.48,-2.02,Y1-.45,Y1-.4,7,BLACK); g2='d.drain'; sk=dict(step=(.20,.19,.175),rail='iron',hand=IRON); k_=dict(on='rock',mat=0,col=GR,g=g2,dist=dd,walk=True); ids=[]
+    fr.box('slab',f'{g2}.bank',(-4.2,U0),(-2.,-.7),(FL-.3,FL),**k_); w=U0+W
+    for q in range(n_+1):
+        y=Y1+p*q; ids.append(fr.box('slab',f'{g2}.{q}.land',(U0,w),(S0-.1 if q==n_ else S0,V1),(y-.3,y),**k_))
+        if q:
+            ym=y-p/2; h=fr.box('slab',f'{g2}.{q}.half',(w+run,w+run+W),(S0,V1),(ym-.3,ym),**k_); s.lamp(1.,ym-Y1+2.1,3.9,life.WARM if q%3 else PALE,2.6,9.)
+            ST.flight(fr,f'{g2}.{q}.up0',(w,S0+W/2),(w+run,S0+W/2),y-p,ym,W-.04,n,g2,dd,[ids[q-1],h],sk); ST.flight(fr,f'{g2}.{q}.up1',(w+run,V1-W/2),(w,V1-W/2),ym,y,W-.04,n,g2,dd,[h,ids[q]],sk)
+            m=s.p(0,0,0); mx,mz=rd(w+run/2,S0+.02); dress((mx,ym+.55,mz),(run,1.1,.06),RY,3,IRON,t=3,p=(1.7,0),dist=dd)
+    # out at the bottom: over the water on a slab, through the cliff, between two buttresses of the terrace
+    fr.box('slab',f'{g2}.sill',(7.5,9.1),(-4.5,S0-.02),(Y1-.3,Y1),**k_); fr.box('slab',f'{g2}.join',(w+.02,9.1),(S0,S0+W),(Y1-.3,Y1),**k_); o=Bay(lambda u,d:rd(8.3+u,-14.+d),Y1,RY,dd,rn); cave(o,2.2,2.4,9.5,GR,'fb'); fr.box('slab',f'{g2}.out',(7.5,9.1),(-14.,-4.52),(Y1-.3,Y1),**k_); doorway(o,0,.5,1.7,2.2,STEEL); o.lamp(0,2.,6.,life.WARM,2.6,9.)
+    print(f'  drain: {n_} storeys of 2x{n} steps, {p/2/n:.3f} m high, .26 deep, from {FL} to {Y1}')
 def drains():
+    import stairs as ST
     dd=10; X,Z=PIT_; L,D=PIT_S; g='d.pit'; rn=random.Random('pump pit'); top=-181.4
-    for nm,x,z,s in (('w',X-L/2-1.2,Z,(2.4,D+4.8)),('e',X+L/2+1.2,Z,(2.4,D+4.8)),('n',X,Z-D/2-1.2,(L,2.4)),('s',X,Z+D/2+1.2,(L,2.4))): add('wall',f'{g}.{nm}',(x,(-186.8+top)/2,z),(s[0],top+186.8,s[1]),0,on='rock',col=(.17,.16,.15),g=f'{g}.{nm}',dist=dd,walk=True); PLACED.append((x,z,max(s)/2.4,-187,top+3))
-    for nm,x,z,w,yw in (('w',X-L/2-2.3,Z,D+4.8,90),('e',X+L/2+2.3,Z,D+4.8,90),('n',X,Z-D/2-2.3,L+4.8,0),('s',X,Z+D/2+2.3,L+4.8,0)): dress((x,top+.55,z),(w,1.1,.08),yw,3,IRON,t=3,p=(1.7,0),dist=dd)
-    b=Bay(lambda u,d:(X+u,Z-D/2+d),-186.,0,dd,rn); b.box(0,.03,D/2,(L,.06,D),0,(.10,.095,.09)); stairs(b,-L/2+1.3,.6,4.6,0.,8.,2.,'d')
+    for nm,x0,x1,z0,z1,lo_,hi_,on in (('w',X-9.4,X-7.,Z-8.78,Z+11.4,-186.8,top,'rock'),('e',X+7.,X+9.4,Z-11.4,Z+11.4,-186.8,top,'rock'),('n',X-3.9,X+7.,Z-11.4,Z-9.,-186.8,top,'rock'),('n2',X-6.28,X-3.92,Z-11.4,Z-9.,-186.8,-182.5,'rock'),('n3',X-7.45,X-6.3,Z-11.38,Z-8.8,-186.1,-182.5,['d.arc1.foot1']),('s',X-7.,X+7.,Z+9.,Z+11.4,-186.8,top,'rock')): add('wall',f'{g}.{nm}',((x0+x1)/2,(lo_+hi_)/2,(z0+z1)/2),(x1-x0,hi_-lo_,z1-z0),0,on=on,col=(.17,.16,.15),g=f'{g}.{nm[0]}',dist=dd,walk=True); PLACED.append(((x0+x1)/2,(z0+z1)/2,max(x1-x0,z1-z0)/2.4,-187,top+3))
+    # the bridge comes in 0.8 m lower than the rim: a landing level with it, five steps up to the rim, and two flights down to the floor
+    fr=ST.Fr(0,0,0,(0,1)); sk=dict(step=(.20,.19,.17),rail='iron',hand=IRON); k_=dict(mat=0,col=(.17,.16,.15),g=f'{g}.n',dist=dd,walk=True); ld=fr.box('slab',f'{g}.land',(X-7.45,X-3.92),(Z-11.38,Z-9.),(-182.5,-182.2),on=[f'{g}.n2',f'{g}.n3'],clear=['d.arc1*'],**k_)
+    hf=fr.box('foundation',f'{g}.half',(X-6.7,X-5.1),(Z-6.1,Z-4.9),(-187.,-184.1),on='rock',**k_); ft=fr.box('foundation',f'{g}.pad',(X-6.7,X-5.1),(Z-2.,Z-1.2),(-187.,-186.),on='rock',**k_)
+    for nm,a,b_,y0,y1,w,n,on in (('rim',(X-5.06,Z-10.2),(X-3.9,Z-10.2),-182.2,top,2.2,5,[f'{g}.land',f'{g}.n']),('upper',(X-5.9,Z-6.1),(X-5.9,Z-9.),-184.1,-182.2,1.5,11,[f'{g}.half',f'{g}.land']),('lower',(X-5.9,Z-2.),(X-5.9,Z-4.9),-186.,-184.1,1.5,11,[f'{g}.pad',f'{g}.half'])): ST.flight(fr,f'{g}.{nm}',a,b_,y0,y1,w,n,f'{g}.n',dd,on,sk)
+    for x,z,w,yw in ((X-9.3,Z+1.3,20.2,90),(X+9.3,Z,22.8,90),(X+1.6,Z-11.3,15.4,0),(X,Z+11.3,18.8,0),(X-6.8,Z-7.4,3.2,90),(X-5.05,Z-7.4,3.2,90)): dress((x,top+.55,z),(w,1.1,.08),yw,3,IRON,t=3,p=(1.7,0),dist=dd)
+    b=Bay(lambda u,d:(X+u,Z-D/2+d),-186.,0,dd,rn); b.box(0,.03,D/2,(L,.06,D),0,(.10,.095,.09));
     q=0
     for i in range(4):
         for j in range(3):
@@ -125,10 +165,9 @@ def pump_shaft(s0):
     b.box(0,3.,-7.7,(3.6,3.1,.12),3,IRON); return dict(foot=at(0,f+12.4),top=at(0,f+14.))
 SHUT=os.environ.get('SHUT','0')=='1'                      # ONE SWITCH for every gate of the under city: SHUT=1 draws them down (M11, and before M8 the burial wall), otherwise all are open
 def burial(s=1260.,u0=-1.,d1=30.):
-    """the burial wall at the back of the temple court (-140) and behind it the burial stair (M8), cut in the rock: seven times round a pillar, wide and shallow, down to the river street at -186, with two greased rails for the coffins"""
+    """the burial wall at the back of the temple court (-140) and behind it the burial stair (M8), cut in the rock: four times round a pillar, wide and shallow, down to the river street at -186, with two greased rails for the coffins"""
     import stairs as ST
-    g='d.burial'; dd=9; at,yw=frame('W',s); a=math.radians(yw); n_=(math.sin(a),math.cos(a)); f=ST.Fr(*at(0,0),yw,n_); rn=random.Random(g); GR=(.21,.205,.195); W=2.4; S_=10.; Y1,Y0=-140.,-186.; M=28; dy=(Y1-Y0)/M; q_=2*round(dy/.15)      # half a coffin-bearer.s pace: 7 cm up, 36 cm on
-   
+    g='d.burial'; dd=9; at,yw=frame('W',s); a=math.radians(yw); n_=(math.sin(a),math.cos(a)); f=ST.Fr(*at(0,0),yw,n_); rn=random.Random(g); GR=(.21,.205,.195); W=2.4; S_=8.8; Y1,Y0=-140.,-186.; M=16; dy=(Y1-Y0)/M; q_=round(dy/.144)      # an easy pace for people who carry: 14 cm up, 34 cm on
     # the wall between two columns of the court: niches with names, and an opening. Its stone door stands beside it, or in it
     ja=[f.box('wall',f'{g}.jamb{e}',(u0+e*1.65-.55,u0+e*1.65+.55),(24.2,24.9),(Y1,Y1+5.4),on='rock',col=GR,g=g,dist=dd) for e in (-1,1)]; f.box('beam',f'{g}.lintel',(u0-1.1,u0+1.1),(24.2,24.9),(Y1+2.7,Y1+5.4),on=ja,pin=ja,col=GR,g=g,dist=dd,tm='rc')
     for i in range(7):
@@ -146,7 +185,7 @@ def burial(s=1260.,u0=-1.,d1=30.):
         (ua,da),(ub,db_)=C[k%4],C[(k+1)%4]; y=Y1-(k+1)*dy; eu,ed=(ub-ua)/S_,(db_-da)/S_; lo,hi=(ub-eu*W/2,db_-ed*W/2),(ua+eu*W/2,da+ed*W/2)
         ST.flight(f,f'{g}.f{k}',lo,hi,y,y+dy,W-.06,q_,g,dd,[ids[k+1],ids[k]],dict(step=(.20,.19,.17),rail='iron',hand=IRON),clear=[f'{g}.land*'] if 0 else [])
         for e in (-.42,.42):
-            if (k,e)==(17,.42): continue                                                                                 # the place where a rail is missing
+            if (k,e)==(9,.42): continue                                                                                 # the place where a rail is missing
             p,q=f.at(lo[0]-ed*e,lo[1]+eu*e),f.at(hi[0]-ed*e,hi[1]+eu*e); pipe((p[0],y+.2,p[1]),(q[0],y+dy+.2,q[1]),.06,(.26,.15,.07),11)
         if k%2==0: m=((ua+ub)/2,(da+db_)/2); x,z=f.at(*m); glow(x,y+dy/2+2.6,z,(1.,.6,.28),2.6,10.,dd)
         for v in range(5): m=(ua+(ub-ua)*(.2+.15*v)+ed*1.17,da+(db_-da)*(.2+.15*v)-eu*1.17); f.dress((m[0]-(.4 if eu else .03),m[0]+(.4 if eu else .03)),(m[1]-(.4 if ed else .03),m[1]+(.4 if ed else .03)),(y+dy/2+.7,y+dy/2+2.1),0,tuple(w_*rn.uniform(.55,.8) for w_ in GR),dist=dd)      # a hundred years of names
