@@ -6,7 +6,7 @@ import { play } from '../../src/kit/bout';
 import { bouts, type BoxRoom } from '../../src/kit/bouts/box';
 import { Box, BOX, type BoxEvent, type Machine } from '../../src/hack/box';
 import { Gate, Gated } from '../../src/hack/gate';
-import { atEdge, onScreen, SCREEN } from '../../src/hack/screen';
+import { atEdge, mostAcross, onScreen, SCREEN } from '../../src/hack/screen';
 import { TAKEN } from '../../src/hack/taken';
 import { box } from '../bot';
 import { yard } from '../foes/yard';
@@ -71,8 +71,21 @@ describe('what is in the picture', () => {
     const eye = camera(TALL); expect(await offers(eye, beside)).toBe(0);
     expect(atEdge(eye, before)).toBeNull(); expect(atEdge(camera(16 / 9), beside)).toBeNull();
     const side = atEdge(eye, beside)!, top = atEdge(eye, over)!, behind = atEdge(eye, { x: -3, y: 51, z: 9 })!;
-    expect(side.x).toBeCloseTo(SCREEN.wide); expect(top.y).toBeCloseTo(SCREEN.high); expect(behind.x).toBeLessThan(0);
-    for (const m of [side, top, behind]) { expect(Math.abs(m.x)).toBeLessThanOrEqual(SCREEN.wide + 1e-6); expect(Math.abs(m.y)).toBeLessThanOrEqual(SCREEN.high + 1e-6); }
+    expect(side.x).toBeCloseTo(mostAcross(eye)); expect(top.y).toBeCloseTo(SCREEN.high); expect(behind.x).toBeLessThan(0);
+    // and the arrow goes on from there to the machine
+    expect(side.dx).toBeGreaterThan(0); expect(top.dy).toBeGreaterThan(0); expect(behind.dx).toBeLessThan(0);
+    for (const m of [side, top, behind]) { expect(Math.abs(m.x)).toBeLessThanOrEqual(mostAcross(eye) + 1e-6); expect(m.y).toBeLessThanOrEqual(SCREEN.high + 1e-6); expect(m.y).toBeGreaterThanOrEqual(SCREEN.low); }
+  });
+  it('the whole mark, arrow and all, is on the screen and under the row at the top', () => {
+    // [width, height] in the picture's own points; the row of buttons ends 54 from the top on a phone
+    for (const [w, h] of [[960, 540], [844, 390], [390, 844]]) {
+      const eye = camera(w / h), p = eye.projectionMatrix.elements, up = (SCREEN.tip * p[5]) / SCREEN.off, across = (SCREEN.tip * p[0]) / SCREEN.off;
+      const top = atEdge(eye, over)!, side = atEdge(eye, { x: 40, y: 51.2, z: -7 })!;
+      expect(((1 - (top.y + up)) / 2) * h, `${w}: the top`).toBeGreaterThan(54); expect(side.x + across, `${w}: the side`).toBeLessThan(1);
+      // (the broken ones: 0.76 up, under the buttons on a phone on its side; 0.84 across, off an upright one)
+      if (h === 390) expect(((1 - (0.76 + up)) / 2) * h).toBeLessThan(54);
+      if (w === 390) expect(0.84 + across).toBeGreaterThan(1);
+    }
   });
 });
 

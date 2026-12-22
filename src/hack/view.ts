@@ -7,7 +7,7 @@ import type { SfxId } from '../audio/types';
 import type { Box, BoxEvent } from './box';
 import { atEdge, onScreen, SCREEN } from './screen';
 
-const PARTS = 28, HIS = new THREE.Color(0.25, 1.5, 1.35), DIM = new THREE.Color(0.05, 0.2, 0.19);
+const PARTS = 28, HIS = new THREE.Color(0.25, 1.5, 1.35), DIM = new THREE.Color(0.05, 0.2, 0.19), MID = new THREE.Color(0.12, 0.8, 0.72);
 /** what he hears, so that he need not look: it has it, it lost it. While it listens it ticks, faster and higher as it fills */
 const HEARD: Partial<Record<BoxEvent['type'], SfxId>> = { obeys: 'box_has', broken: 'box_lost' };
 const BEAT = { far: 0.16, near: 0.09, up: 0.6 };
@@ -22,24 +22,24 @@ export class BoxView {
     box.onEvent((e) => { const s = HEARD[e.type] ?? (e.type === 'stops' && box.far > 0.1 ? 'box_lost' : undefined); if (s) play(s, { volume: 1, pitch: 1 }); if (e.type === 'starts') this.beat = 0; if (e.type === 'obeys') { this.flash = 0.35; this.flashAt = { ...e.on!.at }; } });
   }
   private put(c: THREE.Color): void { if (this.n < PARTS * 2 + 8) { this.m.compose(this.p, this.q, this.s); this.bits.setMatrixAt(this.n, this.m); this.bits.setColorAt(this.n++, c); } }
-  /** a ring that faces the eye, `far` of it lit; as large from far off as from near */
-  private ring(at: Vec, r: number, far: number, eye: THREE.Camera): void {
+  /** a ring that faces the eye, `far` of it lit; as large from far off as from near. `bold`: nothing else is there to see, so it has to be found */
+  private ring(at: Vec, r: number, far: number, eye: THREE.Camera, bold = false): void {
     const k = Math.max(1, eye.position.distanceTo(this.d.set(at.x, at.y, at.z)) / 7) * r;
     for (let i = 0; i < PARTS; i++) {
       const a = (i / PARTS) * Math.PI * 2, lit = i < far * PARTS - 1e-6;
       this.q.copy(eye.quaternion).multiply(this.spin.setFromAxisAngle(this.d.set(0, 0, 1), -a));
       this.p.set(Math.sin(a) * k, Math.cos(a) * k, 0).applyQuaternion(eye.quaternion); this.p.x += at.x; this.p.y += at.y; this.p.z += at.z;
-      this.s.set(k * 0.19, k * (lit ? 0.13 : 0.05), 0.004); this.put(lit ? HIS : DIM);
+      this.s.set(k * 0.21, k * (bold ? (lit ? 0.26 : 0.12) : lit ? 0.13 : 0.05), 0.004); this.put(lit ? HIS : bold ? MID : DIM);
     }
   }
-  /** the ring at the edge of the picture, 7 m before the eye, and two strokes that point on to the machine */
-  private edge(e: { x: number; y: number }, far: number, eye: THREE.Camera): void {
-    const p = eye.projectionMatrix.elements, x = (e.x * 7) / p[0], y = (e.y * 7) / p[5], on = Math.atan2(y, x), put = (dx: number, dy: number): THREE.Vector3 => this.d.set(x + dx, y + dy, -7).applyQuaternion(eye.quaternion).add(eye.position);
-    const c = put(0, 0); this.ring({ x: c.x, y: c.y, z: c.z }, 0.24, far, eye);
+  /** the ring at the edge of the picture, and two strokes that point on to the machine */
+  private edge(e: { x: number; y: number; dx: number; dy: number }, far: number, eye: THREE.Camera): void {
+    const p = eye.projectionMatrix.elements, z = SCREEN.off, x = (e.x * z) / p[0], y = (e.y * z) / p[5], on = Math.atan2(e.dy / p[5], e.dx / p[0]), put = (dx: number, dy: number): THREE.Vector3 => this.d.set(x + dx, y + dy, -z).applyQuaternion(eye.quaternion).add(eye.position);
+    const c = put(0, 0); this.ring({ x: c.x, y: c.y, z: c.z }, 0.26, far, eye, true);
     for (const side of [-1, 1]) {
-      const a = on + side * 0.75, tip = 0.46, l = 0.2;
+      const a = on + side * 0.75, { tip } = SCREEN, l = 0.27;
       this.p.copy(put(Math.cos(on) * tip - Math.cos(a) * l / 2, Math.sin(on) * tip - Math.sin(a) * l / 2));
-      this.q.copy(eye.quaternion).multiply(this.spin.setFromAxisAngle(this.d.set(0, 0, 1), a)); this.s.set(l, 0.05, 0.004); this.put(HIS);
+      this.q.copy(eye.quaternion).multiply(this.spin.setFromAxisAngle(this.d.set(0, 0, 1), a)); this.s.set(l, 0.085, 0.004); this.put(HIS);
     }
   }
   draw(dt: number, hand: Vec, eye: THREE.Camera): void {

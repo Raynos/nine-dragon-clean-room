@@ -12,6 +12,7 @@ select, button { font: inherit; padding: 6px 10px; border: 0; border-radius: 6px
 #bars #breath { background: #e6d9a8; height: 4px; }
 #keys { right: 14px; bottom: 10px; margin: 0; font-size: 13px; opacity: .85; max-width: 32em; text-align: right; }
 .touch #keys { display: none; }
+@media (max-width: 600px) { #keys { bottom: 50px; } }
 #live { right: 12px; top: 10px; margin: 0; font: 12px/1.35 ui-monospace, monospace; }
 #wait { position: fixed; inset: 0; display: grid; place-items: center; margin: 0; background: #14181b; }
 #wait[hidden] { display: none; }
