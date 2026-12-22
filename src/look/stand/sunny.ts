@@ -5,17 +5,32 @@
 import { ROOMS } from '../parts/panes';
 import { coveredBridge, rail, shop, signBoard } from '../parts/parts';
 import { airBox, cage, greens, homeBalcony, leanTo } from '../doors/hanging';
-import { awningCloth, awningPoles, bananas, birdCage, bougainvillea, cliffRail, fishStrings, gasBottle, handcart, leafPot, sheetOf, stack, stall, vines } from '../things/market';
+import { BLUE_RIM, ENAMEL, bowl, turned } from '../things/make';
+import { bananas, birdCage, cliffRail, fishStrings, gasBottle, handcart, stack, stall } from '../things/market';
 import type { Paint, Shape, V3 } from '../parts/shape';
 import { farWall, patch, type Box, type Skin } from './gorge';
+import { Green, type Near } from '../green/green';
+import { bougainvillea, climber, leafPot, type Climb } from '../green/plants';
+import { awning, awningFrame, type Awning } from '../green/awning';
+import { line } from '../green/washing';
+import type { Steam } from '../parts/steam';
 import { plaster, type Drip } from './plaster';
 import { dice, type RGB, type Spot } from './street';
 
 /** half the street between its walls, and where the houses on the right begin: before them there is a rail and the drop */
-export const SUNNY_HALF = 5;
-const HALF = SUNNY_HALF, OPEN = -12, END = -42, NEAR = 9, HIGH = 16, DROP = -80, BACK = 1.7;
-/** on a balcony of the roof walk: over the awnings, a little down */
-export const SUNNY_SPOT: Spot = { eye: [-.7, 4.5, 11], yaw: -3, pitch: -6.5, fov: 46 };
+export const SUNNY_HALF = 4;
+const HALF = SUNNY_HALF, OPEN = -3, END = -42, NEAR = 9, HIGH = 16, DROP = -50, BACK = 1.7;
+/** On a balcony one floor up, just over the awnings. Measured from the target by the height of its people: those near the lens and those
+ *  at the stalls both say that it hangs 3.1 m over the stones, and its horizon that it looks five degrees down. */
+export const SUNNY_SPOT: Spot = { eye: [.5, 3.1, 11], yaw: -.5, pitch: -4.9, fov: 46 };
+/** For whoever puts people here. The stalls, as a side of the street and a place along it, and how far from the middle their fronts stand: */
+export const SUNNY_STALLS: readonly (readonly [-1 | 1, number])[] = [[-1, -3.6], [1, -.9], [-1, -8], [1, -5.6], [-1, -12.4], [1, -10], [-1, -17], [1, -14.4], [-1, -21.4], [1, -18.8], [-1, -26], [1, -23.4], [-1, -31], [1, -27.8], [1, -32]];
+export const SUNNY_FREE = 2;
+/** where the cook stands, and the pot she looks at; and the cart, which somebody pushes away from us */
+export const SUNNY_COOK: { at: readonly [number, number]; pot: V3 } = { at: [2.3, 5.5], pot: [2.95, .9, 5.6] };
+/** what rises from the cook's pot, and from a kitchen further in; the sun lights it (open.ts) */
+export const SUNNY_STEAM: Steam[] = [{ at: [2.95, 1.1, 5.6], high: .75, wide: .24, thick: .3 }, { at: [HALF - .9, 1.2, -9], high: 1.6, wide: .35, thick: .25 }];
+export const SUNNY_CART: { at: readonly [number, number]; turn: number } = { at: [-.25, -3.2], turn: -86 };
 /** the hour of the clock at which the sun stands to the right and behind the lens, as in the picture: high, and nearly noon */
 export const SUNNY_CLOCK = 10.4;
 
@@ -26,18 +41,18 @@ const PALE: Paint = { scan: 'concrete-stained', tint: [1.75, 1.8, 1.9], grime: .
 const RED: Paint = { scan: 'plaster-pink', tint: [.86, .27, .24], grime: .85 }, LACQUER: Paint = { scan: 'plaster-pink', tint: [.92, .2, .17], grime: .6 }, GREEN: Paint = { scan: 'roof-tiles', tint: [.7, 1.02, .8], grime: .9 }, RIDGE: Paint = { scan: 'concrete-stained', tint: [.5, .74, .56], grime: .9 };
 
 /** the same walls far off, with less colour in them: the air takes it away */
-const AWAY: Skin[] = [['concrete-stained', [.72, .7, .66]], ['concrete-cast', [.66, .68, .7]], ['concrete-stained', [.8, .7, .62]], ['plaster-mossy', [.7, .74, .66]], ['concrete-stained', [.6, .62, .62]], ['concrete-cast', [.78, .72, .66]]];
+const AWAY: Skin[] = [['concrete-stained', [.44, .5, .58]], ['concrete-cast', [.42, .5, .6]], ['concrete-stained', [.52, .55, .58]], ['plaster-mossy', [.44, .54, .56]], ['concrete-stained', [.36, .43, .52]], ['concrete-cast', [.5, .54, .6]]];
 
-/** the city across the drop: towers one behind the other, their fronts to the sun. x, z, how wide, and the height of their roofs */
-const TOWERS: readonly (readonly [number, number, number, number])[] = [[78, -86, 20, 25], [90, -140, 30, 19], [122, -158, 34, 36], [74, -196, 34, 22], [150, -230, 130, 30]];
+/** the city across the drop: cliffs of houses one behind the other, the first so near that its windows can be counted. x, z, how wide, and the height of their roofs */
+const TOWERS: readonly (readonly [number, number, number, number])[] = [[46, -62, 9, 9], [66, -65, 32, 18], [55, -112, 11, 8], [66, -119, 11, 15], [78, -113, 14, 11], [108, -140, 34, 24], [120, -235, 150, 22], [170, -330, 240, 30]];
 /** how deep the houses on the right are: the last of them ends here, and then there is only air */
-const THICK = 6.2;
+const THICK = 3;
 /** and how much of the row the house at the corner takes: the others begin behind it, or their roofs and frames come through its walls */
 const BLOCK = 5;
 
 /** A house behind the lens, never in the picture: its shade crosses the foreground in one slanting band two metres wide,
  *  with sun on both sides: whoever comes towards us on the left has it in his face. */
-const BEHIND: Box = [[5.5, 0, 12.4], [6.3, 22, 16]];
+const BEHIND: Box = [[5.5, 0, 12.4], [6.5, 22, 14.4]];
 
 /** What stands in the way of light: walls, the street's own slab, the palace and the city across the drop. */
 export const SUNNY_BOXES: Box[] = [
@@ -47,7 +62,7 @@ export const SUNNY_BOXES: Box[] = [
   // the awnings, all in one on each side
   [[-HALF - .3, 2.6, -33], [-HALF + 2.7, 2.9, -1.6]], [[HALF - 2.7, 2.6, -34.4], [HALF + .3, 2.9, OPEN + 4]],
   BEHIND,
-  ...TOWERS.map(([x, z, wide, top]): Box => [[x - wide / 2, DROP, z - 16], [x + wide / 2, top, z]]),
+  ...TOWERS.map(([x, z, wide, top]): Box => [[x - wide / 2, DROP, z - (z > -70 ? 8 : 16)], [x + wide / 2, top, z]]),
 ];
 
 /** One tiled roof with its corners bent up: `w` and `d` are half its width and depth at the eaves, `top` how much is left of them above
@@ -96,32 +111,12 @@ function tinRoof(s: Shape, wide: number, out: number, drop: number): void {
   for (const x of [-wide / 2 + .1, wide / 2 - .1]) s.tube([[x, -3.3, out * .93], [x, -drop - .04, out * .93]], .05, { scan: 'wood-dark', tint: [1.6, 1.4, 1.2], grime: .8 }, 8);
 }
 
-/** What a family has washed, on a cane from x0 to x1: shirts, trousers, a checked cloth, a vest. No two hang alike. */
-function washed(s: Shape, x0: number, x1: number, y: number, z: number, seed: number): void {
-  const r = dice(seed * 61), plain = (c: Readonly<RGB>): Paint => ({ scan: 'plain', tint: [c[0], c[1], c[2]] }), kinds = ['shirt', 'check', 'trousers', 'vest', 'shirt', 'towel', 'shirt', 'trousers'] as const;
-  const WASH: RGB[] = [[.66, .65, .61], [.62, .5, .4], [.6, .62, .64], [.3, .38, .5], [.62, .42, .42], [.5, .5, .42]], DARKER: RGB[] = [[.1, .11, .13], [.13, .15, .22], [.2, .17, .13]];
-  for (let x = x0 + .15 + r() * .15, i = seed; ; i++) {
-    const kind = kinds[i % kinds.length], w = { shirt: .5, check: .72, trousers: .42, vest: .4, towel: .34 }[kind], long = { shirt: .78, check: .95, trousers: 1.05, vest: .62, towel: .7 }[kind] * (.9 + r() * .2);
-    if (x + w > x1 - .05) return;
-    const c = kind === 'trousers' ? DARKER[Math.floor(r() * 3)] : WASH[Math.floor(r() * WASH.length)], lean = (r() - .5) * .16, twist = (r() - .5) * .34, blow = .05 + r() * .13, q = r() * 9, slip = (r() - .5) * .07;
-    // u across, v from the hem (0) to the cane (1); `cut` takes the sides in, `from` and `to` are a part of the width
-    const part = (from: number, to: number, drop: number, nu: number, nv: number, cut: (v: number) => number, paint: (u: number, v: number) => Paint, out = 0): void => sheetOf(s, (u, v) => { const d = 1 - v, side = (u - .5) * cut(v), a = from + (to - from) * (.5 + side), fold = Math.sin(a * 15 + q) * .022 * (.35 + d) + Math.sin(a * 6 + q * 2) * .02 * d; return [x + w * a + lean * d * drop + out * d, y - drop * d - Math.abs(side) * .03 + slip * (a - .5) - Math.sin(a * 7 + q) * .012 * d, z + fold + (a - .5) * twist * d + blow * d * d]; }, nu, nv, paint, {});
-    const shade = (k: number) => (u: number, v: number): Paint => plain([0, 1, 2].map((j) => c[j] * k * (.88 + Math.sin(u * 9 + q) * .08 + v * .06)) as unknown as RGB);
-    if (kind === 'trousers') { part(0, .5, long, 5, 7, (v) => .8 + v * .2, shade(1)); part(.5, 1, long * .98, 5, 7, (v) => .8 + v * .2, shade(.92)); part(0, 1, .16, 6, 2, () => 1, shade(1.15)); }
-    else if (kind === 'shirt') { part(.12, .88, long, 9, 8, (v) => 1 + (1 - v) * .08 - Math.max(0, v - .85) * .9, shade(1)); part(-.16, .15, long * .5, 4, 4, () => 1, shade(.9), -.05); part(.85, 1.16, long * .47, 4, 4, () => 1, shade(.94), .05); }
-    else if (kind === 'vest') part(.05, .95, long, 8, 7, (v) => v > .72 ? .62 : 1, shade(1.05));
-    else if (kind === 'check') part(0, 1, long, 22, 28, () => 1, (u, v) => { const a = Math.floor(u * 11) % 2, b = Math.floor(v * 14) % 2; return plain(a && b ? [.12, .16, .3] : a || b ? [.34, .38, .48] : [.64, .64, .62]); });
-    else part(0, 1, long, 5, 6, () => 1, (u, v) => (v < .16 && v > .06 ? plain([.5, .12, .12]) : shade(1)(u, v)));
-    x += w + (kind === 'shirt' ? .13 : .03) + r() * .1;
-  }
-}
-
 /** The house at the corner, where the row on the right ends: the largest wall in the sun, white once. */
 function corner(s: Shape): void {
   const X = HALF - .2, W = THICK - .6, H = HIGH - 1, iron: Paint = { scan: 'metal-flaking', tint: [1.1, .8, .6], grime: 1 }, frame: Paint = { scan: 'metal-green', tint: [1.6, 1.8, 1.6], grime: .6 };
   // windows: from where, how high, how wide, how tall, and what hangs on them
-  const windows = [[.5, 8.3, 1.05, 1.35, 'cage'], [2.75, 9, 1.5, 1.3, 'tin'], [3.55, 5.2, 1.15, 1.25, 'cage'], [2.55, 12, 1.9, 1.7, ''], [.55, 11.9, .9, 1.3, 'tin'], [3.9, 2.3, .8, 1, '']] as const;
-  const drips: Drip[] = [...windows.map(([x, y, w], i): Drip => ({ x0: x - .12, x1: x + w + .12, y: y - .1, long: 1 + (i * 37 % 10) / 9 })), { x0: .1, x1: .32, y: 14.5, long: 4, rust: .75 }, { x0: 1.62, x1: 2.6, y: 7.5, long: 1.3, rust: .6 }, { x0: 1.2, x1: 2.4, y: 7.62, long: .9 }, { x0: 2.2, x1: W, y: 10.75, long: 1.5 }, { x0: 0, x1: W, y: H, long: 1.6 }, { x0: 4.9, x1: 5.05, y: 9.5, long: 3, rust: .9 }];
+  const windows = [[.35, 6.5, .95, 1.25, 'cage'], [.4, 9.4, 1.2, 1.3, 'tin'], [1.5, 1.5, .6, .9, '']] as const;
+  const drips: Drip[] = [...windows.map(([x, y, w], i): Drip => ({ x0: x - .12, x1: x + w + .12, y: y - .1, long: 1 + (i * 37 % 10) / 9 })), { x0: .02, x1: .2, y: 9.5, long: 4, rust: .75 }, { x0: .5, x1: 1.4, y: 5.4, long: 1.2, rust: .5 }, { x0: 1.2, x1: W, y: 6.1, long: 1.5 }, { x0: 0, x1: W, y: H, long: 2.4 }, { x0: W - .25, x1: W - .1, y: 5.6, long: 2.4, rust: .9 }];
   const old = (x: number, y: number, w: number, h: number, hangs: '' | 'cage' | 'tin'): void => {
     s.pane({ at: [x, y, .012], wide: w, tall: h, room: ROOMS.living, lit: 0 }); const bar = (a: number, b: number, c: number, d: number): void => s.box([x + a, y + b, 0], [x + c, y + d, .06], frame, { skip: 'z' });
     bar(-.05, -.05, w + .05, 0); bar(-.05, h, w + .05, h + .05); bar(-.05, 0, 0, h); bar(w, 0, w + .05, h); for (let i = 1, n = Math.max(2, Math.round(w / .5)); i < n; i++) bar(w * i / n - .02, 0, w * i / n + .02, h); bar(0, h * .68, w, h * .68 + .04);
@@ -132,12 +127,12 @@ function corner(s: Shape): void {
   s.at([X, 0, OPEN + .03], 0, () => {
     const r = dice(97);
     plaster(s, { wide: W, high: H, seed: 53, drips });
-    for (const [x, y, w, h] of [[1.2, 10.4, .5, .3], [4.7, 7.6, .5, .7], [2.6, 7.9, .3, .22], [.3, 6.6, .22, .5], [3.2, 3.9, .6, .3]] as const) patch(s, x, y, .008, w, h, { scan: 'concrete-dark', tint: [1.5, 1.35, 1.2], grime: .7 }, r, true);
+    for (const [x, y, w, h] of [[.25, 4.4, .24, .5], [1.9, 4.9, .22, .3], [.7, 2.9, .3, .2], [2.1, 2.7, .2, .45], [1.2, 5.9, .35, .16]] as const) patch(s, x, y, .008, w, h, { scan: 'concrete-dark', tint: [1.5, 1.35, 1.2], grime: .7 }, r, true);
     for (const [x, y, w, h, hangs] of windows) old(x, y, w, h, hangs);
-    s.at([2.1, 7.6, 0], 0, () => airBox(s, { seed: 61 })); s.at([W - 1.6, 10.8, 0], 0, () => homeBalcony(s, { wide: 3, seed: 62 }));
-    for (const [x, q] of [[.16, .05], [.3, .03], [W - .5, .045]] as const) { s.tube([[x, 0, .08], [x, H, .08]], q, iron, 8); for (let y = 1; y < H; y += 2.3) s.box([x - q - .04, y, 0], [x + q + .04, y + .06, .13], iron, { skip: 'z' }); }
+    s.at([.55, 5.5, 0], 0, () => airBox(s, { seed: 61 })); s.at([W - .3, 6.15, 0], 0, () => homeBalcony(s, { wide: 2.6, seed: 62 }));
+    for (const [x, q] of [[.12, .05], [.25, .03], [W - .16, .04]] as const) { s.tube([[x, 0, .08], [x, H, .08]], q, iron, 8); for (let y = 1; y < H; y += 2.3) s.box([x - q - .04, y, 0], [x + q + .04, y + .06, .13], iron, { skip: 'z' }); }
     // the wires of the whole street end here: thick bundles that sweep in over our heads, and thin ones along the wall
-    for (let i = 0; i < 6; i++) { const y = 7.9 + i * .16, black: Paint = { scan: 'plain', tint: [.022, .022, .025] }; s.tube(Array.from({ length: 15 }, (_, k): V3 => { const t = k / 14; return [.35 + i * .06 + t * (4.6 + i * .5), y + t * (2.6 + i * .35) - Math.sin(t * Math.PI) * (1 + i * .12), .1 + t * 19]; }), i % 3 ? .013 : .024, black, 6); s.tube(Array.from({ length: 9 }, (_, k): V3 => [W * k / 8, y - .5 - Math.sin(k / 8 * Math.PI) * (.1 + i * .05), .05 + i * .012]), .012, black, 4); }
+    for (let i = 0; i < 6; i++) { const y = 5.35 + i * .09, black: Paint = { scan: 'plain', tint: [.022, .022, .025] }; s.tube(Array.from({ length: 15 }, (_, k): V3 => { const t = k / 14; return [.1 + i * .06 + t * (-.3 + i * .22), y + t * (.75 + i * .09) - Math.sin(t * Math.PI) * (.5 + i * .06), .1 + t * 11]; }), i % 3 ? .013 : .024, black, 6); s.tube(Array.from({ length: 9 }, (_, k): V3 => [W * k / 8, y + .02 - Math.sin(k / 8 * Math.PI) * (.1 + i * .05), .05 + i * .012]), .012, black, 4); }
   });
   // its other side looks into the street: a shop, and three floors of windows with all that hangs on them
   s.at([X - .01, 0, OPEN - BLOCK / 2], -90, () => {
@@ -157,9 +152,9 @@ function palace(s: Shape): void {
     const n = Math.round(w * 2 / 1.9);
     for (let i = 0; i <= n; i++) { const x = -w + w * 2 * i / n; s.tube([[x, y0, d], [x, y1, d]], .19, LACQUER, 9); }
     for (let i = 0; i < n; i++) {
-      const x0 = -w + w * 2 * i / n + .28, x1 = -w + w * 2 * (i + 1) / n - .28, gate = f === 0 && Math.abs((x0 + x1) / 2) < 2.2, top = y1 - 1;
+      const x0 = -w + w * 2 * i / n + .28, x1 = -w + w * 2 * (i + 1) / n - .28, gate = f === 0 && Math.abs((x0 + x1) / 2) < 2.2, top = gate ? 3.4 : y1 - 1;
       // (the gate stands half open on a lit hall)
-      if (gate) { s.pane({ at: [x0 - .1, y0, d - .6], wide: x1 - x0 + .2, tall: top - y0, room: ROOMS.corridor, lit: .9 }); for (const q of [x0 + .3, x1 - .3]) s.box([q - .32, y0, d - .5], [q + .32, top, d - .43], LACQUER, { bevel: .02 }); for (const q of [x0, x1]) s.box([q - .05, y0, d - .6], [q + .05, top, d + .5], LACQUER, { bevel: .02 }); continue; }
+      if (gate) { s.pane({ at: [x0 - .1, y0, d - .6], wide: x1 - x0 + .2, tall: top - y0, room: ROOMS.tea, lit: 5 }); s.box([x0 - .2, top, d - .62], [x1 + .2, y1, d - .4], RED, { skip: 'z' }); for (let k = 0; k < 5; k++) s.box([x0 + (x1 - x0) * k / 5 + .04, top + .3, d - .42], [x0 + (x1 - x0) * (k + 1) / 5 - .04, y1 - 1, d - .36], LACQUER, { skip: 'z' }); for (const q of [x0, x1]) s.box([q - .05, y0, d - .6], [q + .05, top, d + .5], LACQUER, { bevel: .02 }); continue; }
       s.pane({ at: [x0, y0 + 1, d - .69], wide: x1 - x0, tall: top - y0 - 1, room: ROOMS.living, lit: .25 });
       for (let k = 0; k <= 4; k++) { const x = x0 + (x1 - x0) * k / 4, y = y0 + 1 + (top - y0 - 1) * k / 4; s.box([x - .03, y0 + 1, d - .68], [x + .03, top, d - .6], LACQUER, { skip: 'z' }); s.box([x0, y - .03, d - .68], [x1, y + .03, d - .6], LACQUER, { skip: 'z' }); }
     }
@@ -177,8 +172,8 @@ function palace(s: Shape): void {
   s.at([0, 0, 0], 0, () => { for (let i = 0; i < 4; i++) s.box([-3.4, 0, 6.6 + i * .32], [3.4, .6 - i * .15, 6.92 + i * .32], OLD, { bevel: .02, skip: 'yz' }); });
 }
 
-/** `cloth` and `green` take what the sun shines through: awnings and leaves. Each wears a material of its own. */
-export function sunny(s: Shape, ground: Shape = s, cloth: Shape = s, green: Shape = s, goods = true): void {
+/** `green`, `linen` and `sails` take what the sun shines through: all that grows, washing, and awnings. Each wears a material of its own. */
+export function sunny(s: Shape, ground: Shape = s, green = new Green(), linen = new Green(), sails = new Green(), goods = true): void {
   const r = dice(41);
   // paving of two ages, a kerb and gutter along the houses
   // (each slab is real, so that the sun finds its edges; under and between them lies dirt)
@@ -193,7 +188,7 @@ export function sunny(s: Shape, ground: Shape = s, cloth: Shape = s, green: Shap
       if (Math.max(w, d * 1.25) > most) { const k = .34 + r() * .32; if (w > d * 1.25) { const x = x0 + w * k; cut(x0, z0, x, z1); cut(x, z0, x1, z1); } else { const z = z0 + d * k; cut(x0, z0, x1, z); cut(x0, z, x1, z1); } return; }
       const k = tone * (.95 + r() * .1), cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, X = cx * Math.cos(a) + cz * Math.sin(a), Z = cz * Math.cos(a) - cx * Math.sin(a);
       if (X < -HALF + .1 || X > HALF + .35 || Math.abs(Z) > long / 2 + .3) return;
-      ground.at([cx, 0, cz], (r() - .5) * 2, () => ground.box([-w / 2 + .006, -.05, -d / 2 + .006], [w / 2 - .006, r() * .011, d / 2 - .006], { scan: 'concrete-stained', tint: [k * 1.56, k * 1.58, k * 1.68], grime: .42 }, { bevel: mid > -8 ? .012 : 0, skip: mid > -8 ? 'y' : 'yxXz', shift: r() * 40 }));
+      ground.at([cx, 0, cz], (r() - .5) * 2, () => ground.box([-w / 2 + .006, -.05, -d / 2 + .006], [w / 2 - .006, r() < .06 ? .018 + r() * .012 : r() * .011, d / 2 - .006], { scan: 'concrete-stained', tint: [k * 1.56, k * 1.58, k * 1.68], grime: .42 }, { bevel: mid > -8 ? .012 : 0, skip: mid > -8 ? 'y' : 'yxXz', shift: r() * 40 }));
     };
     ground.at([0, (lay % 3) * .004, mid], turn, () => cut(-far, -far, far, far));
     from -= long;
@@ -209,68 +204,87 @@ export function sunny(s: Shape, ground: Shape = s, cloth: Shape = s, green: Shap
   s.at([-HALF - BACK, 0, (END - 1.4) / 2], 90, () => farWall(s, -1.4 - END, HIGH, 11, true, -1, true, o));
   s.at([HALF + BACK, 0, (OPEN - BLOCK + END) / 2], -90, () => farWall(s, OPEN - BLOCK - END, HIGH - 1, 12, true, 1, true, o));
   // (on its open end the row on the right goes on downwards, as everything here does)
-  s.at([HALF + 3.7, -31, OPEN - 2.4], 0, () => farWall(s, 5, 31, 13, true, 0, false, o));
+  s.at([HALF + THICK / 2, -31, OPEN - 2.4], 0, () => farWall(s, THICK, 31, 13, true, 0, false, o));
   corner(s);
   // the nearest house on the left, close to the lens: peeling pink over green, and nothing else on it to look at
-  s.box([-HALF - 9, 0, -1.4], [-HALF + .5, 3.9, NEAR + 3], { scan: 'concrete-stained', tint: [1.2, 1.25, 1.2], grime: .9 }, { skip: 'yxZ' });
-  s.box([-HALF - 9, 3.9, -1.4], [-HALF + .5, 11, NEAR + 3], { scan: 'plaster-pink', tint: [1.9, 1.75, 1.8], grime: .35 }, { skip: 'yxXZ' });
-  s.at([-HALF + .5, 3.9, NEAR + 3], 90, () => plaster(s, { wide: NEAR + 4.4, high: 7.1, foot: 3.9, seed: 71, step: .07, old: .4, paint: [[2, 1.4, 1.48], [1.9, 1.52, 1.5]], drips: [{ x0: 8.4, x1: 12.4, y: 10.9, long: .8 }, { x0: 12.5, x1: 13.1, y: 9, long: 1.1, rust: .7 }, { x0: 2, x1: 7, y: 11, long: 1 }] }));
-  s.at([-HALF + .5, 0, 0], 90, () => { const t: Paint = { scan: 'plaster-teal', tint: [1.05, 1.12, .98], grime: .5 }; for (const [x, y, w, h] of [[-3.6, 5.6, 1.5, 1], [-1.2, 6.1, 1, .85], [-5.6, 6.4, 1.1, 1.2], [.6, 5.2, .7, .5], [-2.4, 4.5, .5, .35], [-4.7, 4.6, .6, .3], [-6.8, 5, .9, .7], [-2.6, 7.6, .8, .6], [-.4, 4.6, .4, .3], [-7.6, 6.9, .8, .9]] as const) patch(s, x, y, .008, w, h, t, r, true); for (const [x, y] of [[-2.5, 5.1], [-4.8, 5], [-.3, 6.9]] as const) patch(s, x, y, .013, .45, .3, OLD, r, true); });
-  for (const [z, seed] of [[1.9, 1], [4.4, 2], [6.7, 3]] as const) s.at([-HALF + .5, 0, z], 90, () => { s.pane({ at: [-.95, 2.5, .012], wide: 1.9, tall: 1.05, room: ROOMS.workshop, lit: 0 }); for (let i = 0; i <= 4; i++) s.box([-.97 + i * .475, 2.45, 0], [-.92 + i * .475, 3.6, .06], { scan: 'wood-dark', tint: [1.7, 2, 1.7], grime: .5 }, { skip: 'z' }); for (const y of [2.45, 3.55]) s.box([-1, y, 0], [1, y + .07, .08], { scan: 'wood-dark', tint: [1.7, 2, 1.7], grime: .5 }, { skip: 'z' }); void seed; });
-  s.at([-HALF + .5, 7.1, 1.6], 90, () => greens(s, { wide: 3.4, seed: 81 })); s.box([-HALF, 6.95, -.4], [-HALF + 1.05, 7.1, 3.6], PALE, { bevel: .02 });
+  s.box([-HALF - 9, 0, -1.4], [-HALF + .5, 3.25, NEAR + 3], { scan: 'concrete-stained', tint: [1.2, 1.25, 1.2], grime: .9 }, { skip: 'yxZ' });
+  s.box([-HALF - 9, 3.25, -1.4], [-HALF + .5, 11, NEAR + 3], { scan: 'plaster-pink', tint: [1.9, 1.75, 1.8], grime: .35 }, { skip: 'yxXZ' });
+  s.at([-HALF + .5, 3.25, NEAR + 3], 90, () => plaster(s, { wide: NEAR + 4.4, high: 7.75, foot: 3.25, seed: 71, step: .07, old: .4, paint: [[2, 1.4, 1.48], [1.9, 1.52, 1.5]], drips: [{ x0: 6.2, x1: 10.2, y: 4.95, long: .7 }, { x0: 7.7, x1: 8.1, y: 4.9, long: .8, rust: .8 }, { x0: 10, x1: 10.3, y: 4.6, long: .9, rust: .7 }, { x0: 2, x1: 13, y: 10.9, long: 1.4 }] }));
+  s.at([-HALF + .5, 0, 0], 90, () => { const t: Paint = { scan: 'plaster-teal', tint: [1.05, 1.12, .98], grime: .5 }; for (const [x, y, w, h] of [[-5.4, 4.2, .85, .62], [-3.2, 4.6, .6, .3], [-6.6, 4.9, .7, .5], [-.8, 4.4, .55, .7], [.7, 5, .4, .3], [-4.2, 3.5, .3, .16], [-2.2, 3.6, .22, .2], [-1.7, 5.3, .35, .22], [-6.4, 3.6, .4, .2], [.4, 3.7, .2, .25], [-4.4, 5.5, .5, .25], [-2.9, 3.95, .12, .1], [-.1, 3.5, .14, .1], [-3.7, 4.9, .14, .18]] as const) patch(s, x, y, .008, w, h, t, r, true); for (const [x, y] of [[-2.7, 4.3], [-4.9, 4.9], [-.2, 5.6]] as const) patch(s, x, y, .013, .45, .3, OLD, r, true);
+    // and what comes off after them: flakes from a thumb's width to a hand's, thickest near the large ones and under the sill
+    const e = dice(929); for (let i = 0; i < 150; i++) { const [X, Y] = ([[-5.4, 4.2], [-3.2, 4.6], [-6.6, 4.9], [-.8, 4.4], [-4.4, 5.5], [-1.7, 5.3]] as const)[Math.floor(e() * 6)]!, x = X + (e() + e() - 1) * 1.9, y = Math.max(3.34, Y + (e() + e() - 1) * 1.3 - e() * .3), w = .012 + e() ** 3 * .11; patch(s, x, y, .0085 + i * .00001, w, w * (.7 + e() * .9), e() < .62 ? t : OLD, e); } });
+  for (const z of [.4, 2.6, 4.8]) s.at([-HALF + .5, 0, z], 90, () => { s.pane({ at: [-.95, 1.9, .012], wide: 1.9, tall: 1.05, room: ROOMS.tea, lit: 1.3 }); for (let i = 0; i <= 4; i++) s.box([-.97 + i * .475, 1.85, 0], [-.92 + i * .475, 3, .06], { scan: 'wood-dark', tint: [1.7, 2, 1.7], grime: .5 }, { skip: 'z' }); for (const y of [1.85, 2.95]) s.box([-1, y, 0], [1, y + .07, .08], { scan: 'wood-dark', tint: [1.7, 2, 1.7], grime: .5 }, { skip: 'z' }); });
+  s.at([-HALF + .5, 5.1, 3.8], 90, () => greens(s, { wide: 3.4, seed: 81 })); s.box([-HALF, 4.95, 1.8], [-HALF + 1.05, 5.1, 5.8], PALE, { bevel: .02 });
 
   s.box(BEHIND[0], BEHIND[1], PALE, { skip: 'y' });
   // the rail along the drop
   s.at([HALF + .3, 0, (OPEN + NEAR + 6) / 2], -90, () => cliffRail(s, { seed: 7, long: NEAR + 6 - OPEN }));
 
-  // awnings that the sun shines through: red and white on one side, turquoise and white on the other
-  const RED_CLOTH: RGB = [.5, .05, .045], WHITE: RGB = [.62, .58, .5], SEA: RGB = [.05, .33, .36], ROSE: RGB = [.55, .2, .2], BLUE: RGB = [.1, .2, .38];
-  const hang = (at: V3, turn: number, seed: number, wide: number, out: number, colours: readonly [RGB, RGB]): void => { const q = { seed, wide, out, high: at[1], colours, far: at[2] < -26 }; cloth.at(at, turn, () => awningCloth(cloth, { ...q, torn: seed === 81 ? 0 : null })); s.at(at, turn, () => awningPoles(s, q)); };
-  for (const [i, z] of [OPEN + 2, OPEN - 2.6, OPEN - 7, OPEN - 11.4, OPEN - 15.8, OPEN - 20.4].entries()) hang([HALF + .3, 3.4, z], -90, 60 + i, 3.9, 2.9 + (i % 2) * .25, [[SEA, WHITE], [RED_CLOTH, WHITE], [SEA, WHITE], [ROSE, WHITE], [BLUE, WHITE], [RED_CLOTH, WHITE]][i] as [RGB, RGB]);
-  for (const [i, z] of [-3.6, -8, -12.4, -17, -21.4, -26, -31].entries()) hang([-HALF - .2, 3.4, z], 90, 70 + i, 3.9, 2.7 + (i % 3) * .2, [[RED_CLOTH, WHITE], [ROSE, WHITE], [RED_CLOTH, WHITE], [SEA, WHITE], [RED_CLOTH, WHITE], [BLUE, WHITE], [RED_CLOTH, WHITE]][i] as [RGB, RGB]);
-  hang([-HALF + .5, 3.45, 4.6], 90, 81, 4, 2.4, [RED_CLOTH, WHITE]);
-  s.at([HALF - .4, 0, OPEN + 1.9], -90, () => shop(s, { wide: 3.6, high: 2.7, room: ROOMS.goods, lit: .5, front: 'wood-planks' }));
+  // awnings, red and rose on one side, teal first on the other; the one under the lens has a dark tarpaulin sewn on
+  const hang = (at: V3, turn: number, o: Omit<Awning, 'near'>): void => { const q: Awning = { ...o, near: o.side === 'dark' ? 2 : at[2] > -15 ? 1 : 0 }; sails.at(at, turn, () => awning(sails, q)); s.at(at, turn, () => awningFrame(s, { ...q, high: at[1] })); };
+  SUNNY_STALLS.filter(([side]) => side > 0).forEach(([, z], i) => hang([HALF + .3, 3.2, z], -90, { seed: 60 + i, wide: 3.9, out: 2.7 + (i % 2) * .2, cloth: (['teal', 'rose', 'teal', 'red', 'rose', 'teal'] as const)[i % 6]! }));
+  for (const [i, z] of [-3.6, -8, -12.4, -17, -21.4, -26, -31].entries()) hang([-HALF - .2, 3.3, z], 90, { seed: 70 + i, wide: 3.9, out: 2.5 + (i % 3) * .2, cloth: (['rose', 'red', 'rose', 'teal', 'red', 'rose', 'teal'] as const)[i]! });
+  hang([-HALF + .5, 2.75, 8.4], 90, { seed: 81, wide: 4, out: 2.3, cloth: 'red', side: 'dark' });
+  // the first stall on the right has no house behind it: a wall of old planks, with shelves and what is on them
+  s.at([HALF - .1, 0, OPEN + 2], -90, () => {
+    const r = dice(515), wood = (k: number): Paint => ({ scan: 'wood-planks', tint: [1.5 * k, 1.35 * k, 1.15 * k], grime: .9 }); for (let i = 0; i < 13; i++) s.box([-1.9 + i * .3, 0, -.04], [-1.61 + i * .3, 2.5 + r() * .12, r() * .015], wood(.75 + r() * .45), { bevel: .006, skip: 'z' });
+    // faded tins with a paper band, jars with a lid, a folded cloth, and gaps where something was sold
+    const old: RGB[] = [[.3, .11, .08], [.42, .35, .2], [.15, .21, .2], [.44, .41, .34], [.17, .22, .13], [.26, .2, .14]], paper: Paint = { scan: 'plain', tint: [.5, .45, .34], grime: .8 };
+    for (const y of [1.05, 1.5, 1.95]) { s.box([-1.8, y, 0], [1.9, y + .03, .32], wood(1.2)); for (let x = -1.7; x < 1.7;) {
+      const k = r(), c = old[Math.floor(r() * 6)], dull: Paint = { scan: 'plain', tint: c, wet: .15, grime: .9 }, b = y + .03, z = .14 + r() * .06; let w = .09 + r() * .06;
+      if (k < .24) w = .12 + r() * .2; // (nothing here)
+      else if (k < .58) { const h = .12 + r() * .1, m = x + w / 2; s.tube([[m, b, z], [m, b + h, z]], w / 2, dull, 10, true); s.tube([[m, b + h * .25, z], [m, b + h * .75, z]], w / 2 + .002, paper, 10); if (r() < .35) s.tube([[m + .01, b + h, z], [m + .01, b + h * 1.8, z]], w / 2, { ...dull, tint: old[Math.floor(r() * 6)] }, 10, true); }
+      else if (k < .86) { const h = .16 + r() * .1, m = x + w / 2; s.tube([[m, b, z], [m, b + h, z]], w / 2, { scan: 'plain', tint: [c[0] * .5, c[1] * .5, c[2] * .45], wet: .85 }, 10, true); s.tube([[m, b + h, z], [m, b + h + .025, z]], w / 2 - .008, { scan: 'plain', tint: [.3, .27, .22], metal: .6 }, 10, true); }
+      else { w = .24; const h = .06 + r() * .1; s.box([x, b, .06], [x + w, b + h, .27], { scan: 'plain', tint: [.4, .37, .31], grime: 1 }, { bevel: .02 }); }
+      x += w + .012 + r() * .03; } }
+  });
 
-  // (pots and stems wear the walls' material, leaves one of their own: the sun shines through them a little)
-  const plant = <O extends object>(at: V3, turn: number, grow: (s: Shape, o: O & { of: 'stand' | 'leaves' }) => void, o: O): void => { s.at(at, turn, () => grow(s, { ...o, of: 'stand' })); green.at(at, turn, () => grow(green, { ...o, of: 'leaves' })); };
+  // (pots wear the walls' material)
+  const pot = (at: V3, turn: number, grow: typeof leafPot, seed: number, size: number): void => s.at(at, turn, () => green.at(at, turn, () => grow(green, s, { seed, size, near: 2 })));
+  const climbs = (at: V3, turn: number, o: Omit<Climb, 'near'>, near: Near = 0): void => green.at(at, turn, () => climber(green, { ...o, near }));
   // a lean-to of tin in the lower right corner, and pots on the wall of our own balcony, close to the lens
-  s.at([HALF + .5, 3.35, 5.6], -90, () => tinRoof(s, 4.6, 2.6, .8));
-  plant([-1.42, 3.62, 9.85], 20, leafPot, { seed: 5, size: .36, close: true }); plant([-1.1, 3.56, 10.1], 130, leafPot, { seed: 9, size: .28, close: true });
-  plant([.52, 3.32, 9.1], 200, bougainvillea, { seed: 3, size: .42, close: true }); plant([.1, 3.35, 9.5], 70, leafPot, { seed: 12, size: .3, close: true });
+  s.at([HALF + 1.2, 2.8, 6.4], -90, () => tinRoof(s, 4.6, 2.6, .75));
+  pot([-.22, 2.22, 9.85], 20, leafPot, 5, .36); pot([.1, 2.16, 10.1], 130, leafPot, 9, .28);
+  pot([1.72, 1.92, 9.1], 200, bougainvillea, 3, .42); pot([1.3, 1.95, 9.5], 70, leafPot, 12, .3);
   // green over the ledges
-  for (const [x, y, z, turn, wide, drop, flowers, seed] of [[-HALF + 1.08, 7, 1.6, 90, 3.6, 1.2, .35, 1], [-HALF, 7.4, -7, 90, 3, 2.2, 0, 2], [HALF + .1, 8.6, -15, -90, 3, 2.4, .1, 3], [HALF + 3.6, 9.4, OPEN + .4, 0, 2.6, 3, 0, 4], [-HALF, 9.6, -16, 90, 3, 2.6, .5, 5],
-    [HALF + 1.1, 9.9, OPEN + .1, 0, 1.9, 2.8, 0, 6], [HALF + 4.5, 7.4, OPEN, 0, 1.3, 3.4, 0, 7], [HALF + 3.9, 10.75, OPEN + .8, 0, 2.6, 1.5, .25, 8], [-HALF + .5, 9.4, -4.4, 90, 2.6, 2.4, 0, 9], [-HALF + .4, 6.4, -9.5, 90, 2.2, 2, 0, 10], [-HALF + .5, 8.4, -13, 90, 3, 2.6, .2, 11], [HALF - .3, 7.2, -18.5, -90, 3, 2.8, 0, 12], [HALF - .4, 10.4, -21, -90, 3, 2.8, .3, 13], [-HALF + .6, 11.8, -21, 90, 3.6, 3, 0, 14],
-    [HALF + 1.3, 9.95, OPEN + .2, 0, 1.6, 2.2, 0, 15], [HALF + 1, 9.8, OPEN + .16, 0, 1.4, 1.7, 0, 16], [HALF + 4.6, 7.5, OPEN + .08, 0, 1.1, 2.6, 0, 17], [HALF + 3.6, 10.8, OPEN + .9, 0, 2.4, 1.2, 0, 18], [HALF + 4.4, 10.8, OPEN + .5, 0, 1.4, 3, 0, 19]] as const) plant([x, y, z], turn, vines, { seed, wide, drop, flowers });
+  // over the ledge by the tea house, flowers and all; the bush over the pharmacy, round the corner of the house, and what has run down its edge
+  climbs([-HALF + 1.05, 5.05, 3.7], 90, { seed: 1, wide: 3.4, drop: .8, crown: .5, flowers: .3 }, 1);
+  climbs([HALF + .75, 5.75, OPEN + .05], 0, { seed: 11, wide: 2.7, drop: 1, out: 1, crown: .7, flowers: .06 }); climbs([HALF - .2, 5.9, OPEN - 1.3], -90, { seed: 14, wide: 2.4, drop: 1.6, out: .8, crown: .6 });
+  climbs([HALF + 2.15, 4.9, OPEN + .05], 0, { seed: 7, wide: .7, drop: 3.6, out: .35, crown: .2, loose: .8 }); climbs([HALF + 2.3, 7.1, OPEN + .75], 0, { seed: 8, wide: 2.6, drop: 1.1, out: .5, crown: .6, flowers: .12 });
+  for (const [side, y, z, wide, drop, flowers, seed] of [[-1, 6.1, -7.5, 2.4, 1.9, 0, 2], [-1, 7.6, -11, 3, 2.4, .15, 3], [-1, 5.4, -13.5, 2.2, 1.4, 0, 4], [-1, 9.4, -16, 3, 2.6, .3, 5], [-1, 6.8, -20, 3, 2.2, 0, 6], [-1, 11, -23, 3.4, 3, 0, 9], [1, 5.6, -8.6, 2.4, 1.8, 0, 10], [1, 7.6, -11.5, 3, 2.6, 0, 12], [1, 6, -15.5, 2.6, 2, .1, 13], [1, 9.6, -18, 3, 2.8, .25, 15], [1, 7.4, -23, 3, 2.4, 0, 16]] as const) climbs([side * (HALF - (z % 1 ? .7 : .3)), y, z], side * -90, { seed, wide, drop, flowers, out: .75, crown: .5 });
 
   // painted signs, one word each, as in the picture
-  for (const [id, side, z, y, wide, tall] of [['day-teahouse', -1, .2, 4.5, 1.02, 2.1], ['day-roast', -1, -6.2, 3.5, .84, 1.95], ['day-pharmacy', 1, OPEN + .5, 4.6, 1.3, 2.9]] as const) {
-    const off = side < 0 ? -HALF + 1.25 : HALF + 1.5;
+  for (const [id, side, z, y, wide, tall, off] of [['day-teahouse', -1, 4, 3.45, .68, 1.4, -2.6], ['day-roast', -1, 1.8, 2, .62, 1.44, -2.8], ['day-pharmacy', 1, OPEN + .5, 3.2, .9, 2.3, HALF + .95]] as const) {
     s.at([off, y, z], 0, () => { signBoard(s, id, { wide, tall, both: true });
       // rust has come in from the edge of the tin
-      const e = dice(tall * 100), iron: Paint = { scan: 'metal-flaking', tint: [1.25, .7, .42], grime: .6 }; for (let i = 0; i < 26; i++) { const t = e() * 2 * (wide + tall), size = .02 + e() * e() * .09, [x, v] = t < wide ? [t - wide / 2, 0] : t < 2 * wide ? [t - wide * 1.5, tall] : t < 2 * wide + tall ? [-wide / 2, t - 2 * wide] : [wide / 2, t - 2 * wide - tall]; patch(s, x * .985, v * .99 + .01, .0965 + i * .0001, size, size * (1 + e() * 1.6), iron, e); } }); s.tube([[side < 0 ? -HALF : HALF, y + tall + .12, z], [off + wide * .6, y + tall + .12, z]], .03, { scan: 'metal-flaking', tint: [.8, .6, .5], grime: .8 }, 6);
+      const e = dice(tall * 100), iron: Paint = { scan: 'metal-flaking', tint: [1.25, .7, .42], grime: .6 }; for (let i = 0; i < 26; i++) { const t = e() * 2 * (wide + tall), size = .02 + e() * e() * .09, [x, v] = t < wide ? [t - wide / 2, 0] : t < 2 * wide ? [t - wide * 1.5, tall] : t < 2 * wide + tall ? [-wide / 2, t - 2 * wide] : [wide / 2, t - 2 * wide - tall]; patch(s, x * .985, v * .99 + .01, .0965 + i * .0001, size, size * (1 + e() * 1.6), iron, e); } }); s.tube([[side < 0 ? -HALF : HALF - .2, y + tall + .12, z], [off + wide * .6, y + tall + .12, z]], .03, { scan: 'metal-flaking', tint: [.8, .6, .5], grime: .8 }, 6);
   }
   // washing on canes out of the windows: over the stalls at the sides, for the middle belongs to the palace
-  for (const [side, z, y, reach, seed] of [[-1, -7, 7.75, 2.1, 24], [-1, -7.8, 7.5, 1.6, 22], [-1, -13.5, 9.6, 1.5, 28], [-1, -19, 7.4, 1.2, 27], [1, -16.5, 8.3, 2.2, 25], [1, -22, 10.6, 2.4, 26]] as const) { const a: V3 = [side * (HALF + .1), y, z], b: V3 = [side * (HALF - reach - .3), y + .1, z]; s.tube([a, b], .018, { scan: 'wood-planks', tint: [1.9, 1.6, .9] }, 5, true); washed(s, Math.min(a[0], b[0]), Math.max(a[0], b[0]), y + .05, z, seed); }
+  for (const [side, z, y, reach, seed] of [[-1, -4.2, 6.35, 1.9, 24], [-1, -5, 6.1, 1.6, 22], [-1, -9.8, 6.6, 1.5, 25], [-1, -13.5, 9.6, 1.5, 28], [-1, -19, 7.4, 1.4, 27], [1, -6.4, 7.6, 1.4, 31], [1, -13.6, 8.3, 1.7, 29], [1, -21, 10.6, 1.8, 26]] as const) { const a: V3 = [side * (HALF + .2), y, z], b: V3 = [side * (HALF - reach - .3), y + .08, z]; s.tube([a, b], .018, { scan: 'wood-planks', tint: [1.9, 1.6, .9] }, 5, true); line(linen, s, side < 0 ? a : b, side < 0 ? b : a, { seed, near: z > -12 ? 1 : 0 }); }
   // wires from house to house: their shadows lie on the stones
   for (let i = 0; i < 16; i++) { const z = 3 - i * 2.6 - r() * 1.5, deep = Math.max(0, -z - 6) * .11, y0 = 7.2 + deep + r() * 4, y1 = 7.2 + deep + r() * 4, sag = .35 + r() * .5; s.tube(Array.from({ length: 9 }, (_, k): V3 => [-HALF - .8 + (HALF * 2 + 1.6) * k / 8, y0 + (y1 - y0) * k / 8 - Math.sin(k / 8 * Math.PI) * sag, z - k * .32]), .013 + r() * .012, { scan: 'plain', tint: [.03, .03, .03] }, 4); }
 
   if (goods) {
     // what is sold, and what stands about because somebody will need it in a minute
-    s.at([HALF - 1.7, 0, OPEN + 2.1], -90, () => stall(s, { seed: 11, wide: 3, goods: ['melons', 'oranges', 'tomatoes'], bar: 2.2 })); s.at([HALF - 2.1, 2.1, OPEN + 2.9], -90, () => bananas(s, { seed: 4 }));
-    for (const [i, z] of [OPEN - 2.6, OPEN - 7, OPEN - 11.4, OPEN - 15.8, OPEN - 20.4].entries()) s.at([HALF - 1.7, 0, z], -90, () => stall(s, { seed: 20 + i, wide: 2.8, far: i > 1 }));
-    for (const [i, z] of [-3.6, -8, -12.4, -17, -21.4, -26, -31].entries()) s.at([-HALF + 1.7, 0, z], 90, () => stall(s, { seed: 30 + i, wide: 2.8, far: i > 2 }));
+    s.at([HALF - 1.5, 0, OPEN + 2.1], -90, () => stall(s, { seed: 11, wide: 3, goods: ['melons', 'oranges', 'tomatoes'], bar: 2.2 })); s.at([HALF - 2.1, 2.1, OPEN + 2.9], -90, () => bananas(s, { seed: 4 }));
+    for (const [i, z] of [-5.6, -10, -14.4, -18.8, -23.4, -27.8, -32].entries()) s.at([HALF - 1.5, 0, z], -90, () => stall(s, { seed: 20 + i, wide: 2.8, far: i > 1 }));
+    for (const [i, z] of [-3.6, -8, -12.4, -17, -21.4, -26, -31].entries()) s.at([-HALF + 1.5, 0, z], 90, () => stall(s, { seed: 30 + i, wide: 2.8, far: i > 2 }));
     s.at([-HALF + 1.5, 2.5, -3.6], 90, () => fishStrings(s, { seed: 2, wide: 2.6 }));
-    for (const [x, z, turn, of, seed] of [[HALF - 1.9, OPEN + 4.7, -90, 'mixed', 1], [-HALF + 2.2, -1.2, 90, 'baskets', 2], [-HALF + 2.1, -5.8, 90, 'cartons', 3], [HALF - 1.9, OPEN - .4, -90, 'crates', 4], [-HALF + 2, -10.2, 90, 'mixed', 5], [HALF - .9, 3.6, -90, 'crates', 6], [-HALF + 1.9, -14.7, 90, 'baskets', 7], [HALF - 1.8, OPEN - 4.8, -90, 'cartons', 8], [HALF - 1, -2.4, -90, 'mixed', 9], [HALF - 2, OPEN - 9.2, -90, 'baskets', 10], [-HALF + 2, -19.2, 90, 'crates', 11]] as const) s.at([x, 0, z], turn, () => stack(s, of, { seed }));
+    for (const [x, z, turn, of, seed, count] of [[1.75, .7, -90, 'mixed', 1, 2], [-HALF + 1.7, -1.2, 90, 'baskets', 2], [-HALF + 1.7, -5.8, 90, 'cartons', 3], [HALF - 1.6, -3.3, -90, 'crates', 4], [-HALF + 1.6, -10.2, 90, 'mixed', 5], [2.05, 3.9, -90, 'crates', 6, 2], [-HALF + 1.6, -14.7, 90, 'baskets', 7], [HALF - 1.6, -7.8, -90, 'cartons', 8], [HALF - .95, 2.6, -90, 'mixed', 9], [HALF - 1.6, -12.2, -90, 'baskets', 10], [-HALF + 1.6, -19.2, 90, 'crates', 11], [-2.3, 5.2, 90, 'baskets', 12]] as [number, number, number, 'mixed' | 'baskets' | 'cartons' | 'crates', number, number?][]) s.at([x, 0, z], turn, () => stack(s, of, { seed, count }));
     // the cook's counter at the rail, with her pots and bowls
-    s.box([HALF - 1.25, .86, .2], [HALF - .6, .9, 2.2], { scan: 'metal-sheet', tint: [1.5, 1.5, 1.5], grime: .5 }, { bevel: .01 }); s.box([HALF - 1.2, 0, .26], [HALF - .65, .86, 2.14], { scan: 'wood-planks', tint: [1.1, 1, .9], grime: 1 }, { skip: 'yY' });
-    for (const [x, z, q, high] of [[3.95, 1.1, .2, .18], [4.08, 1.68, .16, .15]] as const) { const steel: Paint = { scan: 'plain', tint: [.36, .37, .38], wet: .7, metal: .8 }; s.tube([[x, .9, z], [x, .9 + high, z]], q, steel, 20); s.tube([[x, .9 + high - .035, z], [x, .9 + high - .03, z]], q * .97, { scan: 'plain', tint: [.3, .22, .12], wet: .8 }, 20, true); }
-    for (const [x, z] of [[3.92, .42], [4.12, .48], [3.95, .66], [4.15, .72]] as const) s.tube([[x, .9, z], [x, .965, z]], .085, { scan: 'plain', tint: [.55, .57, .6], wet: .5 }, 14, true);
-    s.at([HALF - 1.75, 0, OPEN + 5.9], 10, () => gasBottle(s, { seed: 1, colour: 'orange' })); s.at([HALF - 1.35, 0, OPEN + 6.1], 80, () => gasBottle(s, { seed: 2, colour: 'blue' }));
-    s.at([-.9, 0, -11.5], -82, () => handcart(s, { seed: 3, load: 'baskets' })); s.at([-HALF + 1.55, 3.9, .9], 30, () => birdCage(s, { seed: 5, bird: 'green' })); s.at([HALF - 1.6, 3, OPEN - .6], 0, () => birdCage(s, { seed: 6, bird: 'yellow' }));
+    s.box([HALF - 1.25, .86, 4.6], [HALF - .5, .9, 6.9], { scan: 'metal-sheet', tint: [1.5, 1.5, 1.5], grime: .5 }, { bevel: .01 }); s.box([HALF - 1.2, 0, 4.66], [HALF - .55, .86, 6.84], { scan: 'wood-planks', tint: [1.1, 1, .9], grime: 1 }, { skip: 'yY' });
+    for (const [x, z, q, high] of [[2.98, 5.6, .2, .18], [3.12, 6.18, .16, .15]] as const) { const steel: Paint = { scan: 'plain', tint: [.36, .37, .38], wet: .7, metal: .8 }; s.tube([[x, .9, z], [x, .9 + high, z]], q, steel, 20); s.tube([[x, .9 + high - .035, z], [x, .9 + high - .03, z]], q * .97, { scan: 'plain', tint: [.3, .22, .12], wet: .8 }, 20, true); turned(s, [x, .9 + high - .012, z], [[q, 0], [q * 1.05, .006], [q * 1.05, .014], [q * .95, .016]], steel, 20); for (const e of [-1, 1]) s.tube([[x - .04, .9 + high - .05, z + e * q], [x - .035, .9 + high - .05, z + e * (q + .045)], [x + .035, .9 + high - .05, z + e * (q + .045)], [x + .04, .9 + high - .05, z + e * q]], .008, steel, 6); }
+    // enamel bowls with a blue rim, in ones and in piles; one has soup in it, with something green on top
+    for (const [x, z, q, up, soup] of [[2.93, 6.5, .088, 3], [3.16, 6.5, .1, 1, 1], [2.95, 6.74, .088, 1], [3.02, 4.9, .095, 4], [2.86, 5.12, .075, 1]] as [number, number, number, number, number?][]) for (let k = 0; k < up; k++) {
+      const y = .9 + k * .022, last = k === up - 1; bowl(s, [x, y, z], q, .066, ENAMEL, ENAMEL, 18); turned(s, [x, y + .061, z], [[q * 1.005, 0], [q * 1.025, .005], [q * .95, .007]], BLUE_RIM, 18);
+      if (last) s.tube([[x, y + .028, z], [x, y + (soup ? .044 : .029), z]], q * (soup ? .84 : .62), { scan: 'plain', tint: soup ? [.42, .2, .05] : [.2, .21, .23], wet: soup ? .95 : .3 }, 16, true);
+      if (soup) for (const [a, b] of [[.02, .01], [-.03, .02], [0, -.035], [.035, -.02]] as const) s.box([x + a - .009, y + .044, z + b - .006], [x + a + .009, y + .049, z + b + .006], { scan: 'plain', tint: [.12, .3, .05], wet: .5 }); }
+    s.at([2.3, 0, 1.75], 10, () => gasBottle(s, { seed: 1, colour: 'orange' })); s.at([2.72, 0, 1.65], 80, () => gasBottle(s, { seed: 2, colour: 'blue' }));
+    s.at([SUNNY_CART.at[0], 0, SUNNY_CART.at[1]], SUNNY_CART.turn, () => handcart(s, { seed: 3, load: 'baskets' })); s.at([-2.75, 3.05, 4.2], 30, () => birdCage(s, { seed: 5, bird: 'green' })); s.at([HALF - 1.6, 3, OPEN - .6], 0, () => birdCage(s, { seed: 6, bird: 'yellow' }));
   }
 
   s.at([0, 0, END - 7], 0, () => palace(s));
   // the other side of the drop, wall behind wall, and a bridge over to it
-  TOWERS.forEach(([x, z, wide, top], i) => { const away = { skins: AWAY, day: true, dots: i < 4 }; s.at([x, DROP, z], 0, () => farWall(s, wide, top - DROP, 731 + i, false, -1, false, away)); s.at([x - wide / 2, DROP, z - 8], -90, () => farWall(s, 16, top - DROP, 741 + i, false, 1, false, away)); });
-  s.at([92, 3, -112], 0, () => coveredBridge(s, { long: 60, wide: 4, roof: 'tin', seed: 5, lit: 0 })); s.at([112, -24, -170], 0, () => coveredBridge(s, { long: 60, wide: 4, roof: 'tin', seed: 6, lit: 0 }));
+  TOWERS.forEach(([x, z, wide, top], i) => { const away = { skins: AWAY, day: true, dots: i < 6 }; s.at([x, DROP, z], 0, () => farWall(s, wide, top - DROP, 731 + i, false, -1, false, away)); s.at([x - wide / 2, DROP, z - (z > -70 ? 4 : 8)], -90, () => farWall(s, z > -70 ? 8 : 16, top - DROP, 741 + i, false, 1, false, away)); });
+  s.at([38, 9, -98], 0, () => coveredBridge(s, { long: 60, wide: 3, roof: 'tin', seed: 5, lit: 0 })); s.at([40, -9, -130], 0, () => coveredBridge(s, { long: 34, wide: 3, roof: 'tin', seed: 6, lit: 0 }));
 }

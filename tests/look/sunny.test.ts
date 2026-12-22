@@ -1,23 +1,24 @@
 import { describe, expect, it } from 'vitest';
+import { Green } from '../../src/look/green/green';
 import { Shape, type V3 } from '../../src/look/parts/shape';
 import { clouds, stainAt, type Drip } from '../../src/look/stand/plaster';
 import { dice } from '../../src/look/stand/street';
 import { SUNNY_BOXES, SUNNY_SPOT, sunny } from '../../src/look/stand/sunny';
-import { awningCloth } from '../../src/look/things/market';
+import { awning } from '../../src/look/green/awning';
 
-const [walls, ground, cloth, green] = [0, 1, 2, 3].map(() => new Shape()) as [Shape, Shape, Shape, Shape];
-sunny(walls, ground, cloth, green);
+const [walls, ground] = [0, 1].map(() => new Shape()) as [Shape, Shape], green = new Green(), linen = new Green(), sails = new Green();
+sunny(walls, ground, green, linen, sails);
 
 describe('the sunny street', () => {
   it('stays inside its budget of triangles', () => {
-    expect(walls.triangles + ground.triangles + cloth.triangles + green.triangles).toBeLessThan(900_000);
+    expect(walls.triangles + ground.triangles + green.triangles + linen.triangles + sails.triangles).toBeLessThan(900_000);
   });
 
-  it('tears the awning by the lens and no other', () => {
-    const MOST = 32_000, one = (seed: number, torn?: null): number => { const s = new Shape(); awningCloth(s, { seed, wide: 3.9, out: 2.9, high: 3.4, colours: [[.5, .05, .045], [.62, .58, .5]], ...(torn === null ? { torn } : {}) }); return s.triangles; };
-    expect(cloth.triangles).toBeLessThan(MOST);
-    // what it was: every ninth seed tears by itself, and two of those hang where nobody sees it
-    expect(cloth.triangles + [63, 72].reduce((sum, seed) => sum + one(seed) - one(seed, null), 0)).toBeGreaterThan(MOST);
+  it('draws only the awning by the lens fine', () => {
+    const MOST = 38_000, count = (near: 0 | 1 | 2): number => { const c = new Green(); awning(c, { seed: 60, wide: 3.9, out: 2.7, cloth: 'teal', near }); return c.triangles; };
+    expect(sails.triangles).toBeLessThan(MOST);
+    // what it must catch: one more drawn as fine as that
+    expect(sails.triangles + count(2) - count(1)).toBeGreaterThan(MOST);
   });
 
   it('keeps the lens out of everything that stands in the light', () => {
@@ -26,8 +27,8 @@ describe('the sunny street', () => {
   });
 
   it('has no point that is not a number', () => {
-    const bad = (s: Shape): number => (s as unknown as { p: number[] }).p.filter((v) => !Number.isFinite(v)).length;
-    expect([walls, ground, cloth, green].map(bad)).toEqual([0, 0, 0, 0]);
+    const bad = (s: Shape | Green): number => (s as unknown as { p: number[] }).p.filter((v) => !Number.isFinite(v)).length;
+    expect([walls, ground, green, linen, sails].map(bad)).toEqual([0, 0, 0, 0, 0]);
   });
 });
 

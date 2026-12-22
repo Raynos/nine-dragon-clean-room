@@ -13,9 +13,11 @@ import { SPOTS, WALL, lane, tower, wall, type Spot } from './street';
 import { CityAir, solidsOf } from '../light/air';
 import { toSun } from '../light/hours';
 import { GORGE_BOXES, GORGE_SPOT, GORGE_STEAM, gorge } from './gorge';
-import { SUNNY_BOXES, SUNNY_CLOCK, SUNNY_SPOT, sunny } from './sunny';
-import { clamp, dot, float, max, mix, normalWorldGeometry, positionWorld, smoothstep, uniform, vec3 } from '../tsl';
+import { SUNNY_BOXES, SUNNY_CLOCK, SUNNY_SPOT, SUNNY_STEAM, sunny } from './sunny';
+import { clamp, mix, normalWorldGeometry, positionWorld, uniform, vec3 } from '../tsl';
 import { steamMesh } from '../parts/steam';
+import { Green } from '../green/green';
+import { awningMaterial, awningSheets, clothMaterial, clothSheet, leafMaterial, leafSheet, type Leaves } from '../green/leaf-material';
 import { Lamps, mist, rain, sky, streetMirror, surroundings } from './light';
 
 export interface Stand { renderer: THREE.WebGPURenderer; scene: THREE.Scene; camera: THREE.PerspectiveCamera;
@@ -33,10 +35,10 @@ export async function openStand(canvas: HTMLCanvasElement, ask = new URLSearchPa
   const renderer = new THREE.WebGPURenderer({ canvas, antialias: false, trackTimestamp: ask.has('time') });
   renderer.toneMapping = THREE.NoToneMapping; renderer.shadowMap.enabled = has('shadows'); renderer.shadowMap.type = THREE.PCFShadowMap;
   await renderer.init();
-  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(60, 1, .08, 500), shape = new Shape(), street = new Shape(), cloth = new Shape(), green = new Shape(), day = place === 'sunny';
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(60, 1, .08, 500), shape = new Shape(), street = new Shape(), green = new Green(), linen = new Green(), sails = new Green(), day = place === 'sunny';
   scene.background = new THREE.Color(.05, .085, .15);
   const set = SCANS.find((s) => s.id === ask.get('set')) ?? SCANS[0], ground = set.kind === 'paving', rack = place === 'wall';
-  if (place === 'gorge') gorge(shape, street); else if (day) sunny(shape, street, cloth, green, has('goods')); else if (place === 'tower') tower(shape); else if (rack) wall(shape, set, ask.get('side') !== 'today'); else lane(shape, street);
+  if (place === 'gorge') gorge(shape, street); else if (day) sunny(shape, street, green, linen, sails, has('goods')); else if (place === 'tower') tower(shape); else if (rack) wall(shape, set, ask.get('side') !== 'today'); else lane(shape, street);
   const [scans, dirt, rooms, atlas] = await Promise.all([Scans.load(renderer, SCANS.map((s) => s.id), phone), dirtPictures(), roomPictures(), boardAtlas(shape.boards)]);
   // the city's own light on the deep street (?without=air: the plain one of this test ground, which the lane still has)
   const air = day || (place === 'gorge' && has('air')) ? new CityAir(renderer, scene, { solids: solidsOf(day ? SUNNY_BOXES : GORGE_BOXES), lamps: shape.lamps, clock: Number(ask.get('clock') ?? (day ? SUNNY_CLOCK : 16.8)), weather: has('rain') && !day ? 'rain' : 'dry', phone, without: new Set([...without, ...(day ? ['rain', 'mirror'] : [])].map((w) => ({ shadows: 'sun', lamps: 'near' })[w] ?? w)) }) : null;
@@ -53,24 +55,23 @@ export async function openStand(canvas: HTMLCanvasElement, ask = new URLSearchPa
     const mesh = new THREE.Mesh(g, m); mesh.castShadow = mesh.receiveShadow = shade; mesh.frustumCulled = false; scene.add(mesh); };
   add(shape.build(), scanMaterial(scans, dirt, now));
   if (street.triangles) add(street.build(), scanMaterial(scans, dirt, now, mirror ? { mirror: mirror.read } : {}));
-  if (cloth.triangles && air) { // (six parts in ten of the light come through a worn awning)
-    const { hour } = air.hours, way = toSun(hour), sun = uniform(new THREE.Vector3(...hour.sun)), to = vec3(...way), past = positionWorld.add(to.mul(1.2));
-    const through = (part: number) => () => sun.mul(max(dot(normalWorldGeometry, to).negate(), 0)).mul(air.light.grids.air(past).sun).mul(part / Math.PI);
-    add(cloth.build(), scanMaterial(scans, dirt, now, { through: through(.6) }));
-    // (leaves are darker and greyer than their paint, petals keep theirs, and two parts in ten of the light come through)
-    if (green.triangles) { const leaves = scanMaterial(scans, dirt, now, { through: through(.2) }), own = vec3(leaves.colorNode as never), isLeaf = smoothstep(0, .02, own.y.sub(own.x)); leaves.colorNode = mix(own.mul(.85), mix(vec3(dot(own, vec3(.3, .6, .1))), own, .62).mul(.5), isLeaf) as never; leaves.roughnessNode = float(.62) as never; add(green.build(), leaves); }
+  let leaves: Leaves | null = null, washing: Leaves | null = null, sail: Leaves | null = null;
+  if (day && air) { const way = toSun(air.hours.hour);
+    if (sails.triangles) { sail = awningMaterial(await awningSheets(), { toSun: way }); add(sails.build(), sail.material); }
+    if (linen.triangles) { washing = clothMaterial(await clothSheet(), { toSun: way }); add(linen.build(), washing.material); }
+    if (green.triangles) { leaves = leafMaterial(await leafSheet(), { toSun: way, calm: 1 }); add(green.build(), leaves.material); }
   }
   const above = day && air ? air.hours.hour : null, high = above && uniform(new THREE.Vector3(...above.zenith)), low = above && uniform(new THREE.Vector3(...above.skyline));
   add(paneMesh(shape.panes), paneMaterial(rooms, dirt.noise, now, high && low && air ? (way) => mix(low, high, clamp(way.y, 0, 1)).mul(air.light.grids.air(positionWorld.add(normalWorldGeometry.mul(.6))).sky) : undefined), false);
-  if (shape.boards.length) add(boardMesh(shape.boards, atlas), boardMaterial(atlas, dirt.noise, now), false);
+  if (shape.boards.length) add(boardMesh(shape.boards, atlas), boardMaterial(atlas, dirt.noise, day ? { ...now, dirt: now.dirt.mul(.35) as never } : now), false);
   if (shape.bills.length) add(billMesh(shape.bills), await billMaterial(dirt.noise, now), false);
   const wet = !air && has('rain') && !rack ? rain() : null; if (wet) scene.add(wet.mesh);
-  const steam = has('steam') && place === 'gorge' ? steamMesh(GORGE_STEAM, shape.lamps, dirt.noise, air ? (p) => { const a = air.light.grids.air(p); return air.light.sky.mul(a.sky.mul(.55).add(a.zenith.mul(.25))); } : undefined, air ? (p) => air.power.at(p) : undefined) : null; if (steam) scene.add(steam.mesh);
+  const steam = has('steam') && (place === 'gorge' || day) ? steamMesh(day ? SUNNY_STEAM : GORGE_STEAM, shape.lamps, dirt.noise, air ? (p) => { const a = air.light.grids.air(p); const sky = air.light.sky.mul(a.sky.mul(.55).add(a.zenith.mul(.25))); return day && air.haze ? sky.add(vec3(air.haze.sunLight as never).mul(.11)) : sky; } : undefined, air ? (p) => air.power.at(p) : undefined) : null; if (steam) scene.add(steam.mesh);
   if (ask.has('crowd')) { const body = new THREE.CapsuleGeometry(.24, 1.2, 24, 80), crowd = new THREE.InstancedMesh(body, new THREE.MeshStandardNodeMaterial({ color: 0x1b1c20, roughness: .7 }), 48), m = new THREE.Matrix4(); for (let i = 0; i < 48; i++) crowd.setMatrixAt(i, m.makeTranslation(Math.sin(i * 7.3) * 2.6, .85, -4 - i * 1.3)); crowd.castShadow = true; scene.add(crowd); }
   const dark = darkPicture(renderer, scene, camera, { phone, shade: has('shade'), glow: has('glow'), grade: has('grade'), steady: has('steady'), haze: has('haze') ? air ? air.haze?.apply : fog!.apply : undefined });
   // the sun wants another film than the deep: open shade, honest colours, no dark corners
   // (and hardly a glow: in the sun it was a grey veil over the whole street, blacks at 32 of 255 where the target has 21)
-  if (day) { const t = dark.tone; t.exposure.value *= .926; if (t.glow) { t.glow.value *= .75; t.glowFrom.value = 6; } t.contrast.value *= .638; t.saturation.value *= 1.22; t.corners.value *= .35; (t.shadow.value as THREE.Vector3).set(.98, 1, 1.05); (t.light.value as THREE.Vector3).set(1.01, 1, .97); }
+  if (day) { const t = dark.tone; t.exposure.value *= 1.044; if (t.glow) { t.glow.value *= .75; t.glowFrom.value = 6; } t.contrast.value *= .638; t.saturation.value *= 1.22; t.corners.value *= .35; (t.shadow.value as THREE.Vector3).set(.98, 1, 1.05); (t.light.value as THREE.Vector3).set(1.01, 1, .97); }
   air?.dress(dark);
   for (const clear of [wet, steam]) if (clear) dark.clear(clear.mesh.material as THREE.Material);
 
@@ -83,7 +84,7 @@ export async function openStand(canvas: HTMLCanvasElement, ask = new URLSearchPa
   let reading: (() => void) | null = null;
   let moving = true, last = performance.now(), frames = 0, busy: number[] | null = null;
   const ticks: Stand['ticks'] = []; let seconds = 0;
-  const draw = (): void => { const t = performance.now(), dt = Math.min(.05, (t - last) / 1000); last = t; seconds += dt; for (const f of ticks) f(dt, seconds); if (moving) for (const m of [wet, steam]) if (m) m.time.value += dt; lamps?.follow(camera.position); fog?.follow(camera, shape.lamps); air?.follow(camera, dt); dark.render(); frames++; busy?.push(performance.now() - t); if (reading) reading(); };
+  const draw = (): void => { const t = performance.now(), dt = Math.min(.05, (t - last) / 1000); last = t; seconds += dt; for (const f of ticks) f(dt, seconds); if (moving) for (const m of [wet, steam]) if (m) m.time.value += dt; lamps?.follow(camera.position); fog?.follow(camera, shape.lamps); air?.follow(camera, dt); if (air) { leaves?.wind(air.storm); washing?.wind(air.storm); sail?.wind(air.storm); } dark.render(); frames++; busy?.push(performance.now() - t); if (reading) reading(); };
   renderer.setAnimationLoop(draw);
   const settle = async (n: number): Promise<void> => { const to = frames + n; while (frames < to) await new Promise((r) => setTimeout(r, 15)); };
   /** the chip's own clock over `n` frames: the middle reading, drawing and light grid together */
