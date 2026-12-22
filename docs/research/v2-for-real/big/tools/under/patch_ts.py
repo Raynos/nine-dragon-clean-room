@@ -1,7 +1,7 @@
 # what the under city adds to the shared PICTURE tools. The test bridge needs nothing any more: tools/city/teststand.py holds it all since b22b2c6b
 # a shell may be drawn with its shop front cut out: only the picture changes, never what is tested
 t=open("scene.py").read(); a="        if q.get('truss'): continue\n"
-if "q.get('draw')" not in t:
+if "        if q.get('draw'):\n" not in t:      # the line itself. Until 22 December any mention of q.get('draw') would do, and the join writes one into its list of looks first: so no joined city had a door in the Red Door's walls
     assert t.count(a)==1; open("scene.py","w").write(t.replace(a,a+"        if q.get('draw'):\n            out+=[rec(0,c,[v/2 for v in z],q['yaw'],q['mat'],q['col'],q['em'],sd,q['dist'],(b,)+tuple(q['p'])[1:]) for c,z,b in q['draw']]; continue\n"))
 
 # signs with a name of their own, all of them from story-v2/NAMES.md: a seed of 10000+k asks for word k, the order is WORDS below. Every other sign takes the shared words
