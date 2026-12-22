@@ -4,10 +4,13 @@
 //   node tools/open-pages.mjs dist-site/next              every page in the folder
 //   node tools/open-pages.mjs dist-next walk climb        only these
 //   node tools/open-pages.mjs https://raynos.github.io/nine-dragon-clean-room/next/ . looks zone    pages online
+//   node tools/open-pages.mjs dist-site/next --unless-online https://raynos.github.io/nine-dragon-clean-room/next/
+//                          skips a page that is online already, byte for byte. Its html names its scripts
+//                          and pictures by what is in them, so the same html is the same page
 //
 // It needs Chrome, and nothing else. CHROME=/path/to/chrome picks another one.
 import { spawn } from 'node:child_process';
-import { createReadStream, existsSync, mkdtempSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { extname, join, normalize, relative, resolve } from 'node:path';
@@ -17,7 +20,9 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
   '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.wasm': 'application/wasm', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
 const rest = (ms) => new Promise((done) => setTimeout(done, ms));
 
-const [where, ...only] = process.argv.slice(2);
+const words = process.argv.slice(2), at = words.indexOf('--unless-online');
+const live = at < 0 ? null : words.splice(at, 2)[1].replace(/\/?$/, '/');
+const [where, ...only] = words;
 if (!where) { console.error('usage: node tools/open-pages.mjs <folder or address> [page ...]'); process.exit(2); }
 const online = /^https?:/.test(where);
 const pages = only.length ? only.map((page) => page.replace(/^\.?\/?$/, '')) : online ? [''] : readdirSync(where, { recursive: true })
@@ -132,10 +137,18 @@ async function open({ send, listeners }, address) {
 const server = online ? null : await serve(where);
 const base = online ? where.replace(/\/?$/, '/') : `http://127.0.0.1:${server.address().port}/`;
 const browser = await launch();
+/** Is this very page online already? It was opened before it went there. */
+async function isOnline(page) {
+  if (!live) return false;
+  const answer = await fetch(`${live}${page && `${page}/`}index.html`, { cache: 'no-store', signal: AbortSignal.timeout(10_000) }).catch(() => null);
+  return Boolean(answer?.ok) && await answer.text() === readFileSync(join(where, page, 'index.html'), 'utf8');
+}
+
 const queue = [...pages];
 let broken = 0;
 await Promise.all(Array.from({ length: AT_ONCE }, async () => {
   for (let page = queue.shift(); page !== undefined; page = queue.shift()) {
+    if (await isOnline(page)) { console.log(`online ${page || '(front page)'}, the same`); continue; }
     const { wrong, seen, seconds } = await open(browser, `${base}${page && `${page}/`}`);
     if (wrong.length) broken++;
     console.log(`${wrong.length ? 'BROKEN' : 'opens '} ${page || '(front page)'}, ${seconds.toFixed(1)} s, ${seen} colours`);

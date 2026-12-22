@@ -1,12 +1,12 @@
 # Every test that does not need the old city, on the newest commit. A failure shows as a red cross on
 # the commit and here: whoever broke it fixes it first. It does not hold back the site, because
-# pages.yml opens every page itself before publishing.
+# pages.yml opens every new or changed page itself before publishing.
 name: Tests
 
 on:
   push:
     branches: [main]
-    paths: ['src/**', 'tools/**', 'tests/**', 'pages/**', 'story/**', 'voices/**', 'docs/**', 'project/**', '*.json', '*.ts', 'pnpm-lock.yaml', '.github/workflows/tests.yml']
+    paths: ['src/**', 'tools/**', 'tests/**', 'pages/**', 'story/**', 'voices/**', 'docs/plans/**', 'docs/research/v2-for-real/plan/**', 'docs/v2/**', 'project/*', '*.json', '*.ts', 'pnpm-lock.yaml', '.github/workflows/tests.yml']
   workflow_dispatch:
 
 permissions:
