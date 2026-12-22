@@ -26,7 +26,7 @@ export const LOOKS: Record<string, Look> = {
   cook: { grain: .8, dirt: .20, wet: .45, sun: .15, round: 'scarf', light: 'lamp', hair: { root: [.07, .067, .065], tip: [.15, .145, .14] } },
   // mission 1: the young guard, who wears a helmet, and the owner of the night market
   ho: { grain: .8, dirt: .12, wet: .20, sun: .12, round: 'scarf', light: 'lamp', rest: { browInnerUp: .12 } },
-  'mrs-fong': { grain: .8, dirt: .06, wet: .10, sun: .20, round: 'collar', light: 'lamp', hair: { root: [.60, .59, .57], tip: [.80, .795, .78], bound: [[0, 18, -88], [0, -52, -140]] } },
+  'mrs-fong': { grain: .8, dirt: .06, wet: .10, sun: .20, round: 'collar', light: 'lamp', hair: { root: [.36, .345, .325], tip: [.70, .685, .655], bound: [[0, 18, -88], [0, -52, -140]] } },
   // the bosses and friends of missions 2 to 6
   kang: { grain: .8, dirt: .05, wet: .10, sun: .15, round: 'collar', light: 'lamp', hair: { root: [.090, .087, .085], tip: [.40, .39, .38] } },
   'rail-king': { grain: .9, dirt: .30, wet: .25, sun: .35, round: 'scarf', light: 'lamp', rest: { browDownLeft: .1, browDownRight: .1 }, hair: { root: [.050, .046, .042], tip: [.40, .37, .33] } },
@@ -38,14 +38,14 @@ export const LOOKS: Record<string, Look> = {
 };
 
 /** the chains her hair hangs on, in metres */
-export const chainsOf = (file: HeadFile): Chain[] => file.chains.map((c) => ({ rest: c.joints.map((p) => new THREE.Vector3(...p).divideScalar(1000)), fat: c.fat.map((r) => .004 + r / 1000), swing: c.swing?.map((r) => r / 1000) }));
+export const chainsOf = (file: HeadFile): Chain[] => file.chains.map((c) => ({ rest: c.joints.map((p) => new THREE.Vector3(...p).divideScalar(1000)), fat: c.fat.map((r) => .004 + r / 1000), swing: c.swing?.map((r) => r / 1000), front: c.front }));
 /** the head turned on the neck (radians: left, and down), as a matrix from its own space to the body's */
 export function neck(file: HeadFile, left: number, down: number, to: THREE.Matrix4): THREE.Matrix4 {
   const about = new THREE.Vector3(0, file.lips.chin[1] / 1000 + .012, -.075), turn = new THREE.Euler(down, left, 0, 'YXZ');
   return to.makeRotationFromEuler(turn).setPosition(about.clone().sub(about.applyEuler(turn)));
 }
 
-export interface Options { /** the picture gathers frames (the game's does): strips of hair are cut hard, and the frames soften them */ gathers?: boolean; size?: Size; /** head, hair and hat alone: somebody else's body wears the clothes */ worn?: boolean; /** the shoulders of that body, in the head's space */ over?: Ground | null; /** its back, seen from behind */ back?: Ground | null; bare?: boolean; clay?: boolean }
+export interface Options { /** the picture gathers frames (the game's does): strips of hair are cut hard, and the frames soften them */ gathers?: boolean; size?: Size; /** head, hair and hat alone: somebody else's body wears the clothes */ worn?: boolean; /** the shoulders of that body, in the head's space */ over?: Ground | null; /** its back, seen from behind */ back?: Ground | null; /** its chest, seen from the front */ chest?: Ground | null; bare?: boolean; clay?: boolean }
 
 export class Person {
   readonly group = new THREE.Group();
@@ -95,7 +95,7 @@ export class Person {
       hats[1].visible = false; this.hat.position.set(0, look.hat.up, look.hat.back); this.hat.rotation.x = look.hat.tilt; this.skull.add(this.hat);
       this.triangles.hat = hat.geometry.index!.count / 3;
     }
-    this.sway = new Sway(chains, cloth.length ? Ground.under(cloth) : o.over ?? null, o.back ?? null); this.turn(0, 0); this.settle();
+    this.sway = new Sway(chains, cloth.length ? Ground.under(cloth) : o.over ?? null, o.back ?? null, o.chest ?? null); this.turn(0, 0); this.settle();
   }
   /** the same head in several sizes, which share their pictures */
   static async sizes(name: string, sizes: Size[], o: Options = {}): Promise<Person[]> {

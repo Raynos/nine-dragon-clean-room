@@ -87,7 +87,7 @@ hat have to lose about a third in F5. Each person is about 4.3 MB of files.
 
 Ho, the young guard of mission 1 (19), is made the same way: 52,600 triangles close,
 12,000 play, 3,100 far. He wears a helmet; bare, his shorn head is two shades of brown.
-Mrs Fong (72) has 66,300, 13,300 and 3,900. Her plait swings, and on a body it slides
+Mrs Fong (72) has 66,800, 13,500 and 3,950. Her plait swings, and on a body it slides
 down her back. It belongs to the head: her body needs none of its own.
 
 A porter (43), a tea seller (66) and a roofer (76), made the same way from

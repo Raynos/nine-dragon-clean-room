@@ -45,6 +45,8 @@ export class Worn {
   /** every piece of it, and whether it throws a shadow */
   private readonly pieces: [THREE.Mesh, boolean][] = [];
   private readonly now: Record<string, number> = {};
+  /** the sizes that have not been in a picture yet, and what of them is still missing */
+  private readonly raw = new Map<Person, Set<THREE.Object3D>>();
 
   private constructor(readonly body: Hero, people: Person[], place: THREE.Vector3, keep: boolean) {
     this.people = people; this.now_ = people[people.length - 1];
@@ -56,7 +58,11 @@ export class Worn {
       p.group.traverse((o) => {
         const mesh = o as THREE.Mesh; if (!mesh.isMesh) return;
         mesh.userData.lit = body.lit; mesh.userData.gone = body.gone; goes(mesh.material as unknown as Parameters<typeof goes>[0]); this.pieces.push([mesh, mesh.castShadow]);
-        mesh.onBeforeRender = (r, _s, camera): void => this.seen(r as unknown as THREE.WebGPURenderer, camera);
+        let calls = 0; const drawn = (r: unknown): number => (r as THREE.WebGPURenderer).info.render.drawCalls;
+        mesh.onBeforeRender = (r, _s, camera): void => { this.seen(r as unknown as THREE.WebGPURenderer, camera); calls = drawn(r); };
+        // while its shader is being made, three.js passes over a mesh without a word: only the count of what was drawn tells
+        mesh.onAfterRender = (r, s): void => { if (!s.overrideMaterial && drawn(r) > calls) this.raw.get(p)?.delete(mesh); };
+        if (!this.raw.has(p)) this.raw.set(p, new Set()); this.raw.get(p)!.add(mesh);
       });
     }
     this.takeOff(keep); this.hat(true); this.cut();
@@ -67,8 +73,8 @@ export class Worn {
   static async on(body: Hero, name: string, o: WornOptions = {}): Promise<Worn> {
     const head = await readHead(name, o.close ? ['close', 'hair', 'play', 'far'] : ['play', 'far']), { rig } = body, { eyes, chains } = head.file;
     const mid = new THREE.Vector3(...eyes[0]).add(new THREE.Vector3(...eyes[1])).divideScalar(2000); mid.x = 0;
-    const place = rig.restPos[rig.id.eyeL].clone().add(rig.restPos[rig.id.eyeR]).multiplyScalar(.5).sub(mid), cloth = chains.length ? shoulders(body, place) : null, over = cloth && Ground.under(cloth, .01), back = cloth && Ground.behind(cloth, .01);
-    return new Worn(body, Person.of(name, head, o.close ? ['close', 'play', 'far'] : ['play', 'far'], { worn: true, gathers: true, over, back }), place, !!o.keep);
+    const place = rig.restPos[rig.id.eyeL].clone().add(rig.restPos[rig.id.eyeR]).multiplyScalar(.5).sub(mid), cloth = chains.length ? shoulders(body, place) : null, over = cloth && Ground.under(cloth, .01), back = cloth && Ground.behind(cloth, .01), chest = cloth && chains.some((c) => c.front !== undefined) ? Ground.before(cloth, .01) : null;
+    return new Worn(body, Person.of(name, head, o.close ? ['close', 'play', 'far'] : ['play', 'far'], { worn: true, gathers: true, over, back, chest }), place, !!o.keep);
   }
   /** the picture jumps to another place or time: the hair hangs still at once */
   cut(): void { this.follow(0); for (const p of this.people) { this.set(p); p.settle(); } }
@@ -106,10 +112,13 @@ export class Worn {
   /** once a frame, after the body has moved */
   follow(dt: number): void {
     const at = this.people.indexOf(this.now_), n = this.people.length, big = (i: number): number => (i === n - 1 ? 0 : i === n - 2 ? NEAR : CLOSE) * (i === at ? .9 : 1);
-    const p = this.people.find((_, i) => this.tall >= big(i))!, { face } = this.body.anim, here = this.body.gone.value < .99, skin = this.body.meshes[0];
+    for (const [q, left] of this.raw) { let missing = false; q.group.traverseVisible((o) => { missing ||= left.has(o); }); if (q.group.visible && !missing) this.raw.delete(q); }
+    // a size that cannot be drawn yet leaves the one before it standing: nobody is ever without a head
+    const want = this.people.find((_, i) => this.tall >= big(i))!, p = this.raw.has(want) ? this.people.find((q) => !this.raw.has(q)) ?? want : want, { face } = this.body.anim, here = this.body.gone.value < .99, skin = this.body.meshes[0];
     // it is drawn for the same cameras and throws its shadow as long as the body does
     for (const [m, casts] of this.pieces) { m.layers.mask = skin.layers.mask; m.castShadow = casts && skin.castShadow; }
-    for (const q of this.people) q.group.visible = q === p && here;
+    for (const q of this.people) q.group.visible = here && (q === p || this.raw.has(q));
+    for (const q of this.raw.keys()) if (q !== p) { this.set(q); q.step(dt); }
     this.set(p); if (p !== this.now_) { this.now_ = p; p.settle(); } else p.step(dt);
     for (const k of Object.keys(this.now)) this.now[k] = 0;
     MORPHS.forEach((m, i) => { const w = face.weights[i]; if (w > .002) for (const [move, by] of SAME[m]) this.now[move] = Math.min(1, (this.now[move] ?? 0) + w * by); });

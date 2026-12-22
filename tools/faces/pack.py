@@ -139,10 +139,12 @@ for k, t in got.items():
 root = hair['root']
 spots = {k: np.unique(t) for k, t in got.items()}
 cards = person.get('cards', False)
+short_cards = cards and person.get('style') == 'parted'
 swept = person.get('style') == 'swept'
 plait = cards and 'plait' in person.get('knot', {})
-if plait:
-    from tied import PLAIT, spine
+tail = cards and 'tail' in person.get('knot', {})
+if plait or tail:
+    from tied import over, PLAIT, spine, TAIL, tail_path
 kind = hair['kind'][:, 0]
 if cards:
     from cards import grid, root_coverage, fit_forehead
@@ -187,6 +189,9 @@ def samples(count, stride):
 def reduced_cards(size):
     pos, uv = hair['pos'].copy(), strip.copy()
     triangles = []
+    if short_cards:
+        from short import reduce
+        directions = hair['nrm']
     for (start, rows), (cols, play, far, group), k in zip(hair['many'], layout, nth):
         end = start + rows * cols
         p = pos[start:end].reshape(rows, cols, 3)
@@ -205,11 +210,11 @@ def reduced_cards(size):
             # With most outer cards gone, the round bundles carry the hair colour.
             if size == 'far' and kind[start] == FILL:
                 uv[start:end, 2] = (16 * SOLID + 15) / 255
-        elif plait and size == 'far' and kind[start] <= FILL:
+        elif (plait or tail) and group == 0 and size == 'far' and kind[start] <= FILL:
             # Keep the longer chords outside the simplified crown.
             lift = np.clip((p[:, :, 1] - 10) / 50, 0, 1)
             p += 2.8 * hair['nrm'][start:end].reshape(p.shape) * lift[:, :, None]
-        elif plait and step == 1:
+        elif (plait or tail) and step == 1:
             across = 2
             overlap = .58 * np.sin(np.linspace(0, np.pi, rows))
             p += (p - p.mean(1, keepdims=True)) * overlap[:, None, None]
@@ -240,6 +245,8 @@ def reduced_cards(size):
             if kind[start] == LOOSE:
                 fuller = FINE
             uv[start:end, 2] = (16 * fuller + fade[start:end]) / 255
+        if short_cards and kind[start] <= FILL:
+            reduce(p, uv[start:end], directions[start:end], size == 'far')
         # Longer chords between the remaining rows need clearance at the ear.
         x, y, z = p.transpose(2, 0, 1)
         if swept and group < 0 and kind[start] == FILL:
@@ -323,24 +330,57 @@ for c, mine in enumerate(groups + sweeps):
         bone[i[up]], share[i[up]] = [0, o], above[up]
 hang = {'bone': np.repeat(bone, widths, 0), 'share': np.repeat(share, widths)}
 hanging = len(long) + sum(map(len, sweeps))
+fronts = {}
 if plait:
     knot = person['knot']
-    drop = np.r_[np.linspace(0, knot['plait'], 8), knot['plait'] + 50]
-    joints = spine(knot, drop)
-    fat = np.r_[np.linspace(knot['width'] / 2, 10, 8), 6]
+    count = 14 if 'over' in knot else 8
+    drop = np.r_[np.linspace(0, knot['plait'], count), knot['plait'] + 50]
+    joints = over(knot, drop)[0] if 'over' in knot else spine(knot, drop)
+    fat = np.r_[np.linspace(knot['width'] / 2, 10, count), 6]
     chains.append((joints, fat))
     hanging += int((layout[:, 3] == PLAIT).sum())
     # A single weight field keeps the crossing locks together even where
     # the sides of a card sit higher or lower than its middle.
     braid = group == PLAIT
-    heights = joints[0, 1] - hair['pos'][braid, 1]
+    if 'over' in knot:
+        reach = np.linspace(-40, knot['plait'] + 60, 1500)
+        heights = reach[cKDTree(over(knot, reach)[0]).query(hair['pos'][braid])[1]]
+        fronts[len(chains) - 1] = int(np.argmax((joints[:, 1] < -215) & (joints[:, 2] > 0)))
+    else:
+        heights = joints[0, 1] - hair['pos'][braid, 1]
     f = np.interp(heights, np.r_[-18, drop], np.arange(len(drop) + 1))
     low = np.minimum(f.astype(int), len(drop) - 1)
     hang['bone'][braid] = np.stack([low, low + 1], 1)
     hang['share'][braid] = f - low
+if tail:
+    knot = person['knot']
+    count = 5 if knot['centre'][1] > 0 else 9
+    joints = tail_path(knot, np.linspace(0, 1, count))
+    fat = knot['width'] * np.interp(np.linspace(0, 1, count), [0, .35, 1], [.44, .56, .22])
+    chains.append((joints, fat))
+    hanging += int((layout[:, 3] == TAIL).sum())
+    # Measure along the arch, since the first locks rise before falling.
+    progress = np.linspace(0, 1, 1001)
+    curve = cKDTree(tail_path(knot, progress))
+    projected = progress[curve.query(mids)[1]]
+    for q in np.flatnonzero(layout[:, 3] == TAIL):
+        start, rows = hair['many'][q]
+        cols = layout[q, 0]
+        points = slice(start, start + rows * cols)
+        # The rows are evenly spaced in curve time. Estimate each lock's
+        # reach from its middle so a flared tip cannot pull the weights back.
+        t = np.linspace(0, 1, rows)
+        mid = (t >= .2) & (t <= .8)
+        reach = np.median(projected[first[q]:first[q] + rows][mid] / t[mid])
+        f = np.repeat(np.minimum(t * reach, 1) * (count - 1), cols)
+        low = np.minimum(f.astype(int), count - 2)
+        hang['bone'][points] = np.stack([low + 1, low + 2], 1)
+        hang['share'][points] = f - low
 head['chains'] = [{'joints': np.round(j, 1).tolist(), 'fat': np.round(f, 1).tolist()} for j, f in chains]
 for index, limit in limits.items():
     head['chains'][index]['swing'] = limit
+for index, first_ in fronts.items():  # from this joint on it lies on the chest
+    head['chains'][index]['front'] = first_
 print('chains', [len(j) for j, _ in chains], 'locks on them', hanging, 'of', len(many))
 
 for k, (t, at, strands) in {'hair': (hair['tri'], hair['pos'], strip), 'hair play': smaller('play'), 'hair far': smaller('far')}.items():
@@ -350,7 +390,10 @@ for k, (t, at, strands) in {'hair': (hair['tri'], hair['pos'], strip), 'hair pla
     if cards and swept:
         fit_forehead(at, normals_, along, strands, hair['many'], layout, P[got[skin_part]], skin_part)
     head['parts'][k], u = part(at, normals_, None, t, {}, {'strip': strands, 'along': along * .999 - 1e-6})
-    if cards:
+    if short_cards:
+        assert len(t) <= {'hair': 45000, 'hair play': 6500, 'hair far': 1800}[k], (k, len(t))
+        assert len(u) <= 55000
+    elif cards:
         assert len(t) <= {'hair': 61000, 'hair play': 7500, 'hair far': 2000}[k], (k, len(t))
         assert len(u) <= 65000
     head['parts'][k] |= {'bone': put(hang['bone'][u], 'u1'), 'share': put(np.round(hang['share'][u] * 255), 'u1')}
@@ -394,7 +437,7 @@ head['crown'] = round(float(P[:, 1].max()), 1)
 (to / 'head.json').write_text(json.dumps(head, separators=(',', ':')) + '\n')
 for f, q in (('color', 90), ('detail', 88), ('mask', 82)):
     image = Image.open(work / f'out/{name}/{f}.png')
-    if cards and f == 'color':
+    if cards and not short_cards and f == 'color':
         if person.get('style') in ('tied', 'back'):
             from tied import clear_ears
             image = clear_ears(image, z['pos'], skin['tri'], skin['uv'])

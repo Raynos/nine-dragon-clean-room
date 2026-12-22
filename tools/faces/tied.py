@@ -45,10 +45,10 @@ def scalp(points):
     return project
 
 
-def comb(hairline, centre):
+def comb(hairline, centre, messy=False):
     """Each guide goes from the edge, over the head, to the base of the knot."""
     h = hairline - 71
-    low = np.clip((90 - centre[1]) / 125, 0, 1)
+    low = 0 if messy else np.clip((90 - centre[1]) / 125, 0, 1)
     edge = np.array([
         [0, 62 + h, 11], [21, 65 + h, 9], [39, 54 + h, 6], [50, 43 + .7 * h, 2],
         [53, 29 + .4 * h, -8], [54, 14, -18], [54, -7, -38], [57, -2, -55],
@@ -100,13 +100,14 @@ def grow(strips, person, skin, used, tree):
     rng = np.random.default_rng(seed)
     rand = rng.uniform
     knot = person.get('knot', {})
+    messy = knot.get('messy', False)
     high = person['style'] == 'tied'
     centre = np.array(knot.get('centre', [0, 91, -124] if high else [0, -36, -151]), float)
     radius = knot.get('width', 62) / 2
     depth = knot.get('depth', 50) / 2
     height = person.get('hair_height', 5.3)
     project = scalp(skin[used])
-    path, boundary = comb(person.get('hairline', 69), centre)
+    path, boundary = comb(person.get('hairline', 69), centre, messy)
     edge, _ = project(boundary(np.linspace(-1, 1, 1025))[0])
     border = cKDTree(edge)
     scatter = np.random.default_rng([seed, 1]).uniform
@@ -154,6 +155,9 @@ def grow(strips, person, skin, used, tree):
     def sides(p):
         x, y, _ = p.T
         above = np.clip((68 - y) / 27, 0, 1)
+        if messy:
+            fullness = 1 - .47 * np.clip((16 - y) / 60, 0, 1)
+            return fullness * (1 - .42 * above * np.clip((abs(x) - 42) / 17, 0, 1))
         return 1 - .51 * above * np.clip((abs(x) - 42) / 17, 0, 1)
 
     def edge_weight(u):
@@ -187,6 +191,8 @@ def grow(strips, person, skin, used, tree):
             loft = height * (.51 if high else .31)
         else:
             loft = lift + .58 * np.cos(41 * u + v * 6) + .42 * np.sin(rate * v + phase)
+        if messy:
+            loft += 2.1 * np.sin(44 * u + 14 * v) + 1.55 * np.sin(71 * u - 18 * v)
         if layer != 3:
             # Bury the tips where a loose card ends on the exposed sweep.
             loft *= np.clip((last - v) / .12, 0, 1)
@@ -197,10 +203,12 @@ def grow(strips, person, skin, used, tree):
 
     across = np.linspace(-1, 1, 57)
     setback = 8 * edge_weight(across)
-    fill = [sweep(u, 14, 18.5 + delay + 1.3 * np.cos(12 * np.pi * u), 3, .98)
+    # how far behind the hairline the closed hair begins; light hair hides no bare band there
+    begin = knot.get('begin', 18.5)
+    fill = [sweep(u, 14, begin + delay + 1.3 * np.cos(12 * np.pi * u), 3, .98)
             for u, delay in zip(across, setback)]
     p, n, _, inset = [np.stack(a, axis=1) for a in zip(*fill)]
-    append(p, n, np.clip((inset - 18 - setback) / 13, 0, 1), FILL, 2, 3)
+    append(p, n, np.clip((inset - begin + .5 - setback) / 13, 0, 1), FILL, 2, 3)
 
     for layer, count in enumerate([96, 96, 60]):
         for j in range(count):
@@ -211,6 +219,8 @@ def grow(strips, person, skin, used, tree):
             kind = rng.choice([(FULL, FULL, BODY), (BODY, FINE, FINE), (LOOSE, WISP)][layer])
             width = rand(*[(14, 19), (9, 15), (6, 12)][layer])
             start = scatter(16, 24) if not layer else scatter(6, 18)
+            if not layer:
+                start += begin - 18.5
             start += edge_weight(u) * (8 if not layer or kind == BODY else 4)
             p, n, v, d = sweep(u, 14 if layer < 2 else 12, start, layer, reach, lift, phase, rate)
             spread = np.clip((d - start) / 13, 0, 1)
@@ -318,6 +328,21 @@ def grow(strips, person, skin, used, tree):
         p += n * (sides(p) * lift * np.clip(border.query(p)[0] / 26, 0, 1))[:, None]
         ribbon(p, n, rand(.12, .19), STRAY)
 
+    if messy:
+        # Loops lift away from the same comb paths as the larger locks.
+        for j in range(105):
+            u = rand(-1, 1)
+            t = np.linspace(0, 1, 12)
+            v = rand(.09, .64) + t * rand(.12, .32)
+            q = path(u, v)
+            across = unit(np.cross(np.gradient(q, axis=0), q - MID))
+            wave = np.sin(np.pi * t)
+            wiggle = wave * (rand(-10, 10) + 4 * np.sin(10 * t + j))
+            p, n = project(q + across * wiggle[:, None])
+            lift = height - 5 + wave * (rand(6, 13) + 3 * np.sin(11 * t + j))
+            p += n * (sides(p) * lift * np.clip(border.query(p)[0] / 30, 0, 1))[:, None]
+            ribbon(p, n, rand(.09, .18), STRAY)
+
     if 'plait' in knot:
         first = len(strips)
         plait(knot, rng, append, ribbon, strips)
@@ -325,8 +350,14 @@ def grow(strips, person, skin, used, tree):
         for strip in strips[first:]:
             strip['across'][0][3] = PLAIT
             strip['root'] = np.full(len(strip['pos']), anchor)
+    elif 'tail' in knot:
+        first = len(strips)
+        ponytail(knot, rng, append, ribbon, strips)
+        anchor = used[tree.query(centre)[1]]
+        for strip in strips[first:]:
+            strip['root'] = np.full(len(strip['pos']), anchor)
     else:
-        wind(centre, radius, depth, rng, append, ribbon)
+        wind(centre, radius, depth, rng, append, ribbon, messy)
 
     # Add the finer hairs after winding so changes in their number leave the knot intact.
     fringe(True, 172, 2, extra=True)
@@ -339,8 +370,139 @@ PLAIT = -2
 CORD = 11
 
 
+TAIL = -3
+
+
+def tail_path(knot, t):
+    """Rest curve shared by the cards and the chain, starting inside the band."""
+    centre = np.array(knot['centre'], float)
+    length = knot['tail']
+    if centre[1] > 0:
+        arc = CubicSpline([0, .21, .43, .68, 1],
+                          [[0, 0, 0], [1, 9, -23], [2, -1, -45],
+                           [2, -28, -56], [-2, -70, -46]], bc_type='natural')
+        return centre + arc(t) * (length / 120)
+    drop = t * length
+    back = np.interp(drop, [0, 28, 75, 145, 235, 350, 420], [0, 11, 22, 43, 55, 62, 65])
+    return centre + np.stack([3 * np.sin(5 * t), -drop, -back], -1)
+
+
+def ponytail(knot, rng, append, ribbon, strips):
+    high = knot['centre'][1] > 0
+    radius = knot['width'] / 2
+    rand = rng.uniform
+    right = np.array([1., 0., 0.])
+    tau = 2 * np.pi
+    steps = 16 if high else 22
+
+    def frame(t):
+        p = tail_path(knot, t)
+        along = unit(tail_path(knot, t + .001) - tail_path(knot, t - .001))
+        return p, unit(np.cross(along, right))
+
+    def shell(p, up, r, kind, play, far):
+        a = np.linspace(0, tau, 17)
+        n = right * np.cos(a[:, None]) + up[:, None] * np.sin(a)[None, :, None]
+        append(p[:, None] + n * r[:, None, None], n, 1., kind, play, far)
+
+    # Fan out towards the skull on the inner side of the tie.
+    centre, up = frame(np.zeros(1))
+    axis = np.cross(right, up)
+    d = np.linspace(-30, 0, 9)
+    line = centre + d[:, None] * axis
+    if not high:
+        line[:, 2] += -.52 * d
+    r = np.interp(d, [-30, -17, -6, 0], [1.35, 1.16, .86, .8]) * radius
+    shell(line, np.repeat(up, len(d), 0), r * .83, FILL, 2, 4)
+    for j in range(30):
+        a = tau * j / 30 + d * rand(-.013, .013)
+        n = right * np.cos(a[:, None]) + up * np.sin(a[:, None])
+        ribbon(line + n * r[:, None], n, r * .9, FULL, 2 if j % 3 == 0 else 0,
+               4 if j % 5 == 0 else 0, bend=.18)
+    d = np.linspace(-6, 5, 9)
+    shell(centre + d[:, None] * axis, np.repeat(up, len(d), 0),
+          radius * (.94 + .035 * np.cos(1.38 * d) - .46 * (abs(d + .5) / 5.5) ** 8), CORD, 2, 4)
+
+    # Close the tie inside both lips, including at the coarsest detail.
+    d = np.linspace(-4, 4, 5)
+    shell(centre + d[:, None] * axis, np.repeat(up, len(d), 0),
+          radius * np.array([.76, .89, .9, .89, .76]), FILL, 2, 2)
+    first = len(strips)
+    t = np.linspace(0, .9, steps + 1)
+    p, up = frame(t)
+    shell(p, up, radius * np.interp(t, [0, .12, .4, .68, .9],
+                                  [.87, .84, .86, .51, .02] if high else [.87, .91, .91, .77, .02]),
+          FILL, 2, 4)
+
+    for layer, count in enumerate([68, 66, 42, 96]):
+        for j in range(count):
+            single = layer == 3
+            s = np.linspace(0, 1, (12 if single else steps) + 1)
+            end = rand(.79, 1.05) if layer == 0 or not high else rand(.56, 1.04)
+            t = s * end
+            p, up = frame(t)
+            a = tau * (j + rand(.1, .9)) / count + t * rand(-.48, .48)
+            a += rand(.025, .12) * np.sin(t * rand(6, 12) + j)
+            n = right * np.cos(a[:, None]) + up * np.sin(a[:, None])
+            spread = np.clip((t - .025) / (.27 if high else .16), 0, 1)
+            root = rand(.35, .76)
+            outer = rand(*[(.64, 1.12), (.94, 1.34), (1.14, 1.52), (1.12, 1.62)][layer])
+            loft = root + spread * (outer - root + .07 * np.sin(12 * t + j))
+            if high:
+                loft *= 1.0 + .17 * np.sin(np.pi * t) - .58 * t ** 2
+            else:
+                loft *= 1 - .24 * t ** 3
+            p += n * (loft * radius)[:, None]
+            p += s[:, None] ** 3 * rand(-1, 1, 3) * ([7, 5, 11] if high else [13, 6, 8])
+            if high and layer >= 2:
+                # The shorter outside hairs break away on the back of the arc.
+                p[:, 2] -= s ** 3 * np.clip(-n[:, 2], 0, 1) * rand(2, 22)
+            if single:
+                ribbon(p, n, rand(.1, .18), STRAY)
+            else:
+                width = rand(*[(12, 18), (8, 14), (5, 10)][layer])
+                taper = np.clip((1 - s) * 4, 0, 1)
+                width *= (.45 + .55 * spread) * (.06 + .94 * taper)
+                play = 2 if (layer == 0 and j % 2 == 0) or (layer == 1 and j % 4 == 0) else 0
+                far = 4 if layer == 0 and j % 3 == 0 else 0
+                ribbon(p, n, width, [FULL, BODY, FINE][layer], play, far, taper[:, None], bend=.12)
+    for strip in strips[first:]:
+        strip['across'][0][3] = TAIL
+
+
+def over(knot, drop):
+    """The braid's way over the shoulder: its middle at each length, and the two directions across it.
+
+    `over` lists the places it passes after the knot. It leaves the knot downwards."""
+    way = np.array([knot['centre'], *knot['over']], float)
+    u = np.r_[0, np.cumsum(np.linalg.norm(np.diff(way, axis=0), axis=1))]
+    line = CubicSpline(u, way, bc_type=((1, [0., -1., 0.]), (2, [0., 0., 0.])))(np.linspace(0, u[-1], 600))
+    d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))]
+    end = unit(line[-1] - line[-2])
+    line = np.r_[[line[0] + [0, 80, 0]], line, [line[-1] + 160 * end]]
+    d = np.r_[-80, d, d[-1] + 160]
+    along = unit(np.gradient(line, d, axis=0))
+    across = np.empty_like(along)
+    a = np.array([1., 0., 0.])
+    for i, t in enumerate(along):  # carried along without a twist of its own
+        a = across[i] = unit(a - (a @ t) * t)
+    third = np.cross(along, across)
+    drop = np.asarray(drop, float)
+    return [np.stack([np.interp(drop, d, q[:, k]) for k in range(3)], -1) for q in (line, across, third)]
+
+
+def bent(knot, p, n):
+    """A weave made straight down, laid along that way."""
+    middle, a, b = over(knot, -p[..., 1])
+    up = np.cross(b, a)
+    n = np.broadcast_to(n, p.shape)
+    return middle + p[..., :1] * a + p[..., 2:] * b, unit(n[..., :1] * a + n[..., 1:2] * up + n[..., 2:] * b)
+
+
 def spine(knot, drop):
     """The same centre line guides the weave and the joints down the back."""
+    if 'over' in knot:
+        return np.stack([0 * drop, -drop, 0 * drop], -1)
     origin = np.array(knot['centre'], float)
     back = np.interp(drop, [0, 26, 65, 135, 220, 340, 480], [0, 8, 19, 43, 55, 64, 67])
     return origin + np.stack([0 * drop, -drop, -back], -1)
@@ -352,6 +514,14 @@ def plait(knot, rng, append, ribbon, strips):
     depth = knot['depth'] / knot['width']
     tau = 2 * np.pi
     rand = rng.uniform
+    if 'over' in knot:
+        flat, card = append, ribbon
+
+        def append(p, n, *a, **k):
+            flat(*bent(knot, p, n), *a, **k)
+
+        def ribbon(p, n, *a, **k):
+            card(*bent(knot, p, n), *a, **k)
 
     def tube(line, r, sides, play, far, kind=FILL):
         angle = np.linspace(0, tau, sides + 1)
@@ -377,7 +547,7 @@ def plait(knot, rng, append, ribbon, strips):
     for j in range(3):
         # Each lock traces a figure eight. At successive crossings the
         # approaching outside lock passes behind the other one in head space.
-        a = tau * (4 * t + j / 3)
+        a = tau * (knot.get('turns', 4) * t + j / 3)
         x = .57 * np.sin(a)
         z = .39 * depth * np.sin(2 * a)
         line = axis + np.stack([x, 0 * t, z], 1) * (size * (.46 + .54 * bind))[:, None]
@@ -436,7 +606,7 @@ def plait(knot, rng, append, ribbon, strips):
     tube(spine(knot, d), 7.3 + .45 * np.sin(np.linspace(0, 2 * np.pi, 9)) ** 2, 16, 2, 4, CORD)
 
 
-def wind(centre, radius, depth, rng, append, ribbon):
+def wind(centre, radius, depth, rng, append, ribbon, messy):
     """Wind the locks from the base around a filled oval, tucking the ends across its pole."""
     axis = unit(centre - MID)
     right = unit(np.cross(axis, [0, 1, 0]))
@@ -462,6 +632,9 @@ def wind(centre, radius, depth, rng, append, ribbon):
             b = 2.94 - 3.2 * t
             a = phase + twist * t + .14 * np.sin(7 * t + j) + [0, -.13, .12, .23, -.2][k]
             lift = np.sin(np.pi * t) * ([3.6, 4.1, 4.6, 5.3, 8][k] + .95 * np.sin(10 * t + j)) - 3
+            if messy:
+                lift += 3.8 * np.sin(8 * t + j) * np.sin(np.pi * t)
+                a += .24 * np.sin(11 * t + j)
             p, n = oval(a, b, lift)
             width = radius * [.84, .46, .48, .36, 0][k] * (.51 + .49 * np.sin(np.pi * t))
             if kind == STRAY:
@@ -481,6 +654,33 @@ def wind(centre, radius, depth, rng, append, ribbon):
             ribbon(p, n, radius * .42, BODY if j < 3 else LOOSE, 3 if j < 3 else 0, cols=3, bend=.12)
         else:
             ribbon(p, n, .14, STRAY)
+
+
+    if messy:
+        # A tuft curls back over the top of the fastening.
+        for j in range(27):
+            t = np.linspace(0, 1, 10)
+            p = centre + (t * rand(-14, 14) + rand(-6, 6))[:, None] * right
+            p += (radius * (.46 + t * rand(.9, 1.42)))[:, None] * up
+            p += (depth * (-.8 + t ** 2 * rand(.48, 1.36)))[:, None] * axis
+            if j % 3:
+                ribbon(p, np.broadcast_to(axis, p.shape), rand(.1, .17), STRAY)
+            else:
+                ribbon(p, np.broadcast_to(axis, p.shape), 8 * (1 - .95 * t), FINE, 3)
+        # Ends slip out together at the top and sides of the turn.
+        for j in range(7):
+            angle = j * .94
+            for k in range(10):
+                t = np.linspace(0, 1, 10)
+                a = angle + rand(-.15, .15) + t * rand(.34, .91)
+                b = 2.5 - rand(.87, 1.56) * t
+                p, n = oval(a, b, -5 + t * rand(10, 19) + 3 * np.sin(4 * t))
+                p += (t ** 2)[:, None] * rand(-6, 6, 3)
+                if k < 4:
+                    ribbon(p, n, (1 - .95 * t) * rand(7, 12), FINE if k == 0 else LOOSE,
+                           2 if k == 0 else 0)
+                else:
+                    ribbon(p, n, rand(.1, .17), STRAY)
 
 
 def clear_ears(image, p, tri, uv):

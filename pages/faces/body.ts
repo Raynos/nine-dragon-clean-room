@@ -5,6 +5,7 @@ import { create, type Hero } from '../../src/hero/hero';
 import type { Outfit } from '../../src/hero/garments';
 import type { HeroState } from '../../src/hero/state';
 import { Worn } from '../../src/faces/worn';
+import { FONG } from '../../src/one/folk';
 import { Lights, RIGS } from '../../src/faces/light';
 import { darkPicture } from '../../src/look/dark';
 
@@ -17,11 +18,6 @@ const HER: { params: Parameters<typeof create>[0]; outfit: Outfit } = {
 const HO: typeof HER = {
   params: { sex: 0, age: 19, height: 1.68, build: -.6, muscle: .15, skin: .3 },
   outfit: { coat: { col: [.13, .15, .17], trim: [.32, .23, .03], hem: .44, flare: .03, sleeve: 1.8, sash: null, belt: [.03, .025, .02] }, trousers: [.035, .045, .06], boots: { col: [.025, .022, .02], top: .55, sole: .03 }, bracers: null, scarf: null, hat: null, sword: false, hook: false, hair: { col: [.014, .012, .012], style: 'short' } },
-};
-/** the owner of the night market, as the end of mission 1 dresses her */
-const FONG: typeof HER = {
-  params: { sex: 1, age: 72, height: 1.78, build: -.35, muscle: .35, skin: .36, legRatio: .25 },
-  outfit: { coat: { col: [.434, .161, .197], trim: [.255, .078, .108], hem: .52, flare: .07, sleeve: 1.5, sash: null, belt: null }, trousers: [.040, .042, .054], boots: { col: [.69, .67, .62], top: .35, sole: .034 }, bracers: null, scarf: null, hat: null, sword: false, hook: false, hair: { col: [.70, .69, .65], style: 'bun', cut: 'brushed' } },
 };
 /** the lamps of light.ts are set for a head that stands in the middle */
 const DOWN = -1.64;

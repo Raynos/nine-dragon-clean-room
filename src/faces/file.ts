@@ -22,7 +22,7 @@ export interface HeadFile {
   lids: [number, number, number][][];
   lips: Record<'seam' | 'under nose' | 'chin', [number, number, number]>; crown: number;
   /** long hair: joints from the head down (mm), and how thick the hair is round each */
-  chains: { joints: [number, number, number][]; fat: number[]; swing?: number[] }[];
+  chains: { joints: [number, number, number][]; fat: number[]; swing?: number[]; front?: number }[];
 }
 export interface Head { file: HeadFile; data: Record<string, ArrayBuffer>; color: THREE.Texture; detail: THREE.Texture; mask: THREE.Texture; teeth: THREE.Texture; locks: THREE.Texture }
 
