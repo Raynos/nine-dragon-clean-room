@@ -39,7 +39,19 @@ g=collections.defaultdict(list); [g[q['owner'],fam(q['floor']) if q['owner']!='u
 for (o,_),r in g.items(): L[o]['Floors inside the rock, with no room cut'].append(f"`{r[0]['floor']}`"+(f' and {len(r)-1} like it' if len(r)>1 else '')+f" at {at(r[0]['at'])}: up to {r[0]['inside']} m in")
 for q in C['kept']:
     if q['building']!='u.new': L[q['owner']]['In space the skeleton keeps'].append(f"`{q['piece']}` at {at(q['at'])}: {q['deep']} m into {q['space']}")
-out=[f"Joined {V['joined'][11:16]}, city `{V['id']}`: "+', '.join(f"{n} {k}" for k,n in V['pieces'].items())+' pieces.','']
+OTHER='Tested in another shape, weight or strength than drawn'
+S=json.load(open(D+'/asdrawn.json')); assert S['version']==V['id'],'asdrawn.py is of another join'
+say={'stand-in':'Another body is tested in their place','shape':'Another shape','hollow box':'Houses, each tested as one hollow box','hand mark':'Bolted by a mark, with a sum by hand','extra block':'Held by a concrete block that is tested but not drawn','weight':'Weight set by hand','material':'Look like another material'}
+for k,words in say.items():
+    for o in ('skeleton','band','under','upper'):
+        b=sorted((q for q in S['buildings'] if q['own']==o and q['sort']==k),key=lambda q:-q['n'])
+        if not b: continue
+        more=lambda q:(f", {q['volume']:.0f}% of the drawn volume" if q.get('volume') else '')+(f", {q['why'][0][0]}" if k in('material','weight') and q['why'][0][0] else '')
+        L[o][OTHER].append(f"{words}: {sum(q['n'] for q in b)} pieces, {sum(q['blocks'] for q in b)} blocks in the test. Most in "+', '.join(f"`{q['building']}` ({q['n']}{more(q)})" for q in b[:5])+(f', and {len(b)-5} more' if len(b)>5 else ''))
+n=sum(S['total'].values()); dr,ho=S['total'].get('as drawn',0),S['total'].get('hollow box',0); none=sum(len(l) for k in 'AB' for l in U[k].values()); walked=sum(q['how']=='reached' for q in K['floors'])
+four=['Four numbers of this join:','',f"- pairs of buildings inside each other: **{len(C['inside'])}**",f"- pieces that no test sees: **{none}** of {n}",f"- floors reached on foot: **{walked}** of {len(K['floors'])}",f"- pieces tested as they are drawn: **{dr/n*100:.0f}%** ({dr} of {n}). Another {ho/n*100:.0f}% are houses: one box in the drawing, one hollow box in the test",'']
+print('\n'.join(four))
+out=[f"Joined {V['joined'][11:16]}, city `{V['id']}`: "+', '.join(f"{n} {k}" for k,n in V['pieces'].items())+' pieces.','',*four]
 MUST=('In no collapse run','Left out by the export','Tested without what it stands on','Floors that are only drawn')
 for o in ('skeleton','band','under','upper'):
     out+=[f'### {WHO[o]}','']

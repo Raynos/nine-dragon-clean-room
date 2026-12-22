@@ -4,7 +4,7 @@ All heights are 0 to 500 (the start square is at 250). x is east, z is south.
 yaw, degrees: 'along' points to (cos yaw, -sin yaw) in x, z, so east at 0 and north at 90; 'across' points to (sin yaw, cos yaw), so south at 0.
 piece:  id, kind, g (building or street), own, dist, c (middle), size (along, up, across), yaw, mat (as the tester has it), look (surface number, colour, glow 0 to 1, seed)
   shape 'box' solid, or 'homes' a whole house block, solid here: the tester takes it as mostly air. 'arch' a box with an opening right through it in the across direction: arch = half width, straight height, rise, from the
-        bottom of the box; the top of the opening is half an ellipse. 'bar' a leaning piece: ends = its two ends on its centre line, thick = up, across. 'vault' an arch with a solid wall on it: ends = where its centre line springs, rise, thick
+        bottom of the box; the top of the opening is half an ellipse. 'bar' a leaning piece: ends = its two ends on its centre line, thick = up, across.
   on    what it rests on: ids, or 'rock'.   ties = what it is joined to in the test, and how: fixed, pin, anchor (bolted to rock), rest, none (a gap on purpose)
   peg   metres of it that are let into the rock.   weight kN/m3 and live kPa, only where the test uses another figure than its material's
   homes storey (height of one), first (where the first full storey starts above its bottom), storeys, windows (along, across: in a row on each long and each short side), open (the street front cut out of it: how deep, how high)
@@ -44,8 +44,7 @@ for q in P:
     k=L[q['id']]; l,h,w=q['size']; r=dict(id=q['id'],kind=q['kind'],g=q['g'],own=q['own'],dist=q['dist'],shape='box',c=up(q['c']),size=[round(v,3) for v in q['size']],yaw=round(q['yaw'],3),on=q['on'],look=dict(surface=k['mat'],colour=[round(v,3) for v in k['col']],glow=k['em'],seed=k['seed']))
     if q.get('ends3'): r.update(shape='bar',ends=[up(e) for e in q['ends3']],thick=[h,w])
     elif q.get('seg'): r.update(shape='bar',ends=[up(e) for e in q['seg'][:2]],thick=q['seg'][2:4])
-    elif q.get('ends'): r.update(shape='vault',ends=[[e[0],q['ay']+UP,e[1]] for e in q['ends']],rise=q['rise'],thick=[.9,w])
-    elif q.get('arch'): r.update(shape='arch',arch=q['arch'][:3])
+    elif q.get('arch'): r.update(shape='arch',arch=q['arch'][:3])      # also the great arches under the bridges: the picture cuts half an ellipse out of the box. The test takes a ring 0.9 m thick with a wall on it
     elif q['kind']=='shell':
         r['shape']='homes'
         if k['mat']==1:
@@ -61,21 +60,17 @@ for q in P:
     if pl: r['plan']=pl
     if q['id'] in ties: r['ties']=ties[q['id']]
     out.append(r)
-from ground import B,TOPS,FEET,edge,back,G
-def lines():
-    for k in 'WSE':
-        s=np.arange(0,B[k].len,4.)
-        for j,t in enumerate(TOPS[k]):
-            for what,f in (('lip',edge),('foot of the next cliff',back)):
-                xy=[(float(a),float(b)) for a,b in (B[k].at(v,f(k,v,j)) for v in s)]; seg=[]; run=[]
-                for a in xy:
-                    if abs(a[0])<=252 and abs(a[1])<=252: run.append([round(v,2) for v in a])
-                    elif run: seg.append(run); run=[]
-                if run: seg.append(run)
-                for r in seg: yield dict(wall=k,street=t+UP,what=what,line=r)
+import ground as gr
+def bank(k):
+    b=gr.B[k]; near=np.max(np.abs(b.P),axis=1)<420; i,j=np.flatnonzero(near)[[0,-1]]          # far outside the cube nothing is nearest to it
+    return dict(name=k,tops=[t+UP for t in gr.TOPS[k]],foot=np.round(b.P[i:j+1],3).tolist(),lips=np.round(b.par[i:j+1],3).tolist())
+def rock():
+    """the ground as ground.py defines it: three walls (foot line, street heights, how far behind the foot each lip lies), the river, the gorge with its stair, the shaft"""
+    return dict(floor=gr.FLOOR+UP,lean=gr.LEAN,banks=[bank(k) for k in 'WSE'],river=dict(line=gr.RIVER,half=gr.RIVW,bed=gr.BED+UP,north=12.5),
+        gorge=dict(line=gr.GORGE,half=gr.GW,bed=gr.SLOT+UP,south=11.5,stair={'wide':gr.STAIRW,'long':66.,'from':4.,'to':62.}),shaft=dict(x=gr.LANTERN[0],z=gr.LANTERN[1],r=gr.SHAFT,bed=gr.PIT+UP))
 holes=np.load(A+'/holes.npy').reshape(-1,8).tolist()
-land=dict(step=2,n=251,order='row by row: first number is the corner x -250, z -250 (north-west); x runs fastest, then z',heights=[[round(float(v)+UP,2) for v in row] for row in G],lean='every cliff leans back 0.06 m for each metre up',lines=list(lines()),
+land=dict(step=2,n=251,order='row by row: first number is the corner x -250, z -250 (north-west); x runs fastest, then z',heights=[[round(float(v)+UP,2) for v in row] for row in gr.G],lean='every cliff leans back 0.06 m for each metre up',rock=rock(),
   rooms=[dict(c=up(h[:3]),half=h[3:6],yaw=round(math.degrees(math.atan2(h[7],h[6])),3)) for h in holes],rooms_note='boxes cut out of the rock: floor = c.y - half.y, ceiling = c.y + half.y. Only rooms the drawing really cuts out are here')
 res=dict(city=V['id'],up=UP,counts=dict(pieces=len(out),by_owner=dict(collections.Counter(r['own'] for r in out)),by_shape=dict(collections.Counter(r['shape'] for r in out)),untested=sum('untested' in r for r in out)),districts='see dist',pieces=out,land=land)
 with open(OUTF:=os.environ['OUTF'],'w') as f: json.dump(res,f,separators=(',',':'))
-print(OUTF,res['counts'],round(os.path.getsize(OUTF)/1e6,1),'MB; lines',len(land['lines']),'rooms',len(holes)); print(json.dumps(next(r for r in out if r['shape']=='homes'))); print('no colour or material:',sum('mat' not in r for r in out))
+print(OUTF,res['counts'],round(os.path.getsize(OUTF)/1e6,1),'MB; rooms',len(holes)); print(json.dumps(next(r for r in out if r['shape']=='homes'))); print('no colour or material:',sum('mat' not in r for r in out))
