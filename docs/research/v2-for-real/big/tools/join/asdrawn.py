@@ -26,7 +26,17 @@ def solid(p):
     if r: l*=1+8/3*(r/l)**2; m=m+[0,r*2/3,0]
     elif abs(b[1]-a[1])<.7*l: m=m-[0,s[1]/2,0]
     return l*s[0]*s[1],m
+def wedge(q):
+    """a slice of a round tower is drawn as a box as long as its OUTER edge, so that no gap shows, and neighbours overlap in a wedge at every corner. Its true volume is that of the slice. Only for a piece that lies along the ring and is as long as one side of a ring with a whole number of sides"""
+    from districts import TOWER
+    t=re.match(r'gauge|lantern|well|drum|u\.new',q['id']); L,_,D0=q['size']
+    if not t or q.get('ends3') or q.get('seg') or L<2 or D0<1: return 1.
+    x,z=TOWER['drum' if t[0]=='u.new' else t[0]][:2]; dx,dz=q['c'][0]-x,q['c'][2]-z; m=math.hypot(dx,dz); a=math.radians(q['yaw'])
+    if m<D0 or abs(dx*math.cos(a)-dz*math.sin(a))>.03*m: return 1.
+    n=math.pi/math.atan(L/2/(m+D0/2)); return m/(m+D0/2) if abs(n-round(n))<.03*n and n>7 else 1.
 def drawn(q):
+    v,m=box_(q); return v*wedge(q),m
+def box_(q):
     mid=middle(q)
     if mid or q.get('seg'):
         a,b=(np.array(e,float) for e in (mid or q['seg'][:2])); t,w=(q['size'][1:3] if mid else q['seg'][2:4]); return float(np.linalg.norm(b-a))*t*w,(a+b)/2
@@ -60,7 +70,7 @@ def kinder(q,ps,mat,extra=False):
     if mid: L0,H0,D0=math.dist(*mid),q['size'][1],q['size'][2]
     elif q.get('seg'): L0,H0,D0=math.dist(*q['seg'][:2]),*q['seg'][2:4]
     else:
-        L0,H0,D0=q['size']
+        L0,H0,D0=q['size']; L0*=wedge(q)      # its length in the middle of the ring, or its section would seem to grow
         if q.get('peg'): v0*=(L0-q['peg']+.3)/L0; L0=L0-q['peg']+.3
     main=max(ps,key=lambda p:solid(p)[0]); body=[p for p in ps if p['kind']==main['kind']]; k=main['kind']; mt=main.get('mat',core.KIND[k]['mat']); v1=sum(solid(p)[0] for p in body)
     if q['kind']!='shell' and k=='shell': return {'a hollow box in its place':1.}
@@ -78,7 +88,7 @@ def kinder(q,ps,mat,extra=False):
             told=q.get('tm')==mt or q.get('strong')==mt or q['kind']=='raker' and mt=='steel' or any(w.get('mat')==mt for w in q.get('raw') or ())      # its owner says steel, and only painted it like concrete: togame.py gives it the right surface
             if mt not in ok and told: PAINT[q['id']]=f"{mt}, painted like {'/'.join(sorted(ok))}"
             elif mt not in ok and r>1.03: out[f"stronger: looks like {'/'.join(sorted(ok))}, tested as {mt}"]=r
-    want=q.get('strong') if q['kind']=='shell' or q.get('strong')=='steel' else None; own_=q.get('tm') or want or ('steel' if q['kind']=='raker' else main['mat'] if q.get('raw') and 'mat' in main else core.KIND.get(q['kind'],core.KIND['beam'])['mat']); r0=rho_of('shell' if q['kind']=='shell' else k,own_) or rho_of(k,mt)
+    want=q.get('strong') if q['kind']=='shell' or q.get('strong')=='steel' or q.get('strong')=='timber' and mat==11 else None; own_=q.get('tm') or want or ('steel' if q['kind']=='raker' else main['mat'] if q.get('raw') and 'mat' in main else core.KIND.get(q['kind'],core.KIND['beam'])['mat']); r0=rho_of('shell' if q['kind']=='shell' else k,own_) or rho_of(k,mt)
     w1=sum(solid(p)[0]*p.get('weight',rho_of(p['kind'],p.get('mat',core.KIND[p['kind']]['mat'])) or 0) for p in (ps if k=='arch' else body) if p['kind']!='ground'); w0=v0*r0      # an arch is a ring and the filling on it
     if q.get('gap') and q.get('split') and q['g'] in T.TOW:      # a tower street is a wedge, wide outside and narrow inside, and its last 0.9 m lies as weight on the beam at the wall
         T0=T.TOWER[q['g']]; ri=math.hypot(q['c'][0]-T0[0],q['c'][2]-T0[1])-D0/2; w0*=(ri+D0/2)/(ri+D0)*(1-(q['gap']+.12)/L0)*(1-.95/D0)
@@ -103,6 +113,8 @@ KIND_={}; PAINT={}
 def building(q):
     w=q['g'].split('.'); return re.sub(r'\d+.*$','','.'.join(w[:2]) if w[0] in('u','d') else w[0]) or q['g']
 if TRY:
+    from districts import TOWER
+    gx,gz=TOWER['gauge'][:2]; ring=lambda n,D0,turn=0.,far=0.:wedge(dict(id='gauge.1.0',c=[gx+(30-D0/2)*math.cos(.3)+far,0,gz-(30-D0/2)*math.sin(.3)],yaw=math.degrees(.3)+90+turn,size=[2*30*math.tan(math.pi/n),9.,D0])); W=[ring(24,4.),ring(24,10.),ring(24,4.,20.),ring(24,4.,0.,9.),wedge(dict(id='rise.x',c=[gx+28,0,gz],yaw=90.,size=[7.9,9.,4.]))]; print('slices of a ring 4 and 10 m deep, a turned one, one out of its place, no tower:',[round(v,3) for v in W]); assert abs(W[0]-28/30)<1e-6 and abs(W[1]-25/30)<1e-6 and W[2:]==[1.,1.,1.]
     b=dict(yaw=0.,on=[],arch=None,own='x',dist=5); mk=lambda id,kind,x,size,**k:dict(b,id=id,g=id,kind=kind,c=(x,100.,0.),size=size,**k); w=(4.,3.,.5)
     want={'t.same':('as drawn',mk('t.same','wall',0.,w),0),'t.storey':('stand-in',mk('t.storey','wall',10.,w,raw=[dict(kind='shell',mat='brick',mid=[10.,100.,0.],size=[4.,3.,9.],yaw=0.)]),0),'t.none':('stand-in',mk('t.none','wall',20.,w,raw=[]),0),
      't.thick':('shape',mk('t.thick','wall',30.,w,raw=[dict(kind='wall',mid=[30.,100.,0.],size=[4.,3.,.7],yaw=0.)]),0),'t.door':('shape',mk('t.door','wall',40.,(4.,3.,.5),**{}),0),'t.moved':('shape',mk('t.moved','wall',50.,w,raw=[dict(kind='wall',mid=[52.,100.,0.],size=list(w),yaw=0.)]),0),
