@@ -1,0 +1,90 @@
+// Plain ground for the drains (row K14): a start room, two forks, a pit, and a shaft forty metres deep. Data only: the page
+// draws it and the tests walk it. Not the city's own drains; those come with the district.
+//
+//   z ^                  wrong (north)
+//     |                      |
+//        the pit (wrong) -- hub ----- right ----- head [shaft] ---- the iron door
+//                            |
+//        wrong ---- start ---+ right
+//
+// At a fork the tunnels go off to the sides, never straight on: a flame that is blown at the lens looks upright.
+import type { Anchor, Vec } from '../core/hook';
+import type { Solid, Tone } from '../core/place';
+import type { HoldFace, Water } from '../move/catches';
+import type { Built } from '../page/ground';
+import type { AirPlan } from './air';
+
+/** the tunnels' floor, the shaft's, and the rock's foot and top */
+export const TOP = 100, BOTTOM = 60;
+const FOOT = 54, ROOF = 114;
+interface Room { x0: number; x1: number; z0: number; z1: number; floor: number; ceil: number }
+const room = (x0: number, x1: number, z0: number, z1: number, floor = TOP, ceil = TOP + 3.2): Room => ({ x0, x1, z0, z1, floor, ceil });
+const STEPS = 11, RISE = 0.25, TREAD = 0.55, PIT = TOP - STEPS * RISE, EDGE = -10;
+/** the rungs go down the shaft's west wall, in one string */
+export const SHAFT = { x0: 40, x1: 52, z0: 45, z1: 56 }, RUNGS = { x: SHAFT.x0, z: 50.5, half: 0.45 };
+export const DOOR: Vec = { x: 61, y: BOTTOM, z: 50.5 };
+export const ROOMS = {
+  start: room(-5, 5, 0, 10, TOP, TOP + 4),
+  wrong1: room(-33, -5, 5.5, 8.5), right1: room(5, 11, 5.5, 8.5), bend: room(8, 11, 8.5, 46),
+  hub: room(2, 14, 46, 56, TOP, TOP + 5),
+  north: room(6.5, 9.5, 56, 88),
+  landing: room(EDGE, 2, 49.5, 52.5),
+  pit: room(-32, EDGE - STEPS * TREAD, 47.5, 54.5, PIT),
+  right2: room(14, 34, 49.5, 52.5),
+  head: room(34, SHAFT.x0, 46, 55, TOP, TOP + 4),
+  shaft: room(SHAFT.x0, SHAFT.x1, SHAFT.z0, SHAFT.z1, BOTTOM, TOP + 12),
+  way: room(SHAFT.x1, DOOR.x, 48, 53, BOTTOM),
+} as const;
+/** under the rungs, so that a slip from high up ends in water */
+export const SUMP: Water = { id: 'sump', x0: SHAFT.x0, x1: SHAFT.x0 + 5.5, z0: 48.6, z1: 52.4, top: BOTTOM - 0.25, floor: BOTTOM - 3.6 };
+
+/** Four rings, one over each ledge. The ledges stand on both sides of the rungs by turns */
+export interface Ring { id: string; at: Vec; /** where he stands to tie */ stand: Vec }
+const LEDGES = [91, 82, 73, 64].map((y, i) => ({ y, z0: i % 2 ? 51.3 : 46, z1: i % 2 ? 55 : 49.7 }));
+export const RINGS: readonly Ring[] = LEDGES.map(({ y, z0, z1 }, i) => ({ id: `ring ${i + 1}`, at: { x: SHAFT.x0 + 0.12, y: y + 1.35, z: (z0 + z1) / 2 }, stand: { x: SHAFT.x0 + 0.9, y, z: (z0 + z1) / 2 } }));
+
+const pocket = (r: Room, along: 'x' | 'z', a: number, b: number) => ({ min: { x: r.x0, y: r.floor - 1, z: r.z0 }, max: { x: r.x1, y: r.ceil, z: r.z1 }, along, a, b });
+export const DRAIN_AIR: AirPlan = {
+  pockets: [
+    pocket(ROOMS.wrong1, 'x', -7, -30),
+    pocket(ROOMS.north, 'z', 58, 82),
+    // a little of it has crept up to the way in: the flame is small before he is at the steps
+    { ...pocket(ROOMS.landing, 'x', 1, -7), worst: 0.4 },
+    // it lies in the pit like water in a bath: yellow at the top of the steps, blue half way down, none left on the floor
+    { min: { x: ROOMS.pit.x0, y: PIT - 1, z: 47 }, max: { x: EDGE, y: TOP + 3.2, z: 55 }, along: 'y', a: TOP + 1.5, b: PIT + 1.2 },
+  ],
+  // up out of the shaft, along the right tunnels, and out through the start's roof
+  draught: [{ x: 46, y: BOTTOM, z: 50.5 }, { x: 45, y: TOP + 1, z: 50.8 }, { x: 7, y: TOP + 1, z: 51 }, { x: 9.4, y: TOP + 1, z: 44 }, { x: 9.5, y: TOP + 1, z: 7.2 }, { x: 5, y: TOP + 1, z: 7 }, { x: -2, y: TOP + 1, z: 6.5 }],
+  // water falls through a grating here, on the way along the right tunnel's middle: he can go round it
+  drips: [{ min: { x: 20, y: TOP, z: 50.6 }, max: { x: 21.4, y: TOP + 3.2, z: 52.5 } }],
+};
+
+/** Rock with the rooms cut out of it: every piece goes from the foot up to a floor, or from a ceiling to the top. */
+function cut(rooms: readonly Room[], out: Room): Solid[] {
+  const lines = (of: (r: Room) => number[]) => [...new Set([out, ...rooms].flatMap(of))].sort((a, b) => a - b), xs = lines((r) => [r.x0, r.x1]), zs = lines((r) => [r.z0, r.z1]), solids: Solid[] = [];
+  const put = (tone: Tone, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) => solids.push({ tone, x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: (z0 + z1) / 2, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: (z1 - z0) / 2 });
+  for (let k = 1; k < zs.length; k++) for (let i = 1, from = 0; i < xs.length; i++) {
+    const at = (n: number) => rooms.find((r) => xs[n] >= r.x0 && xs[n + 1] <= r.x1 && zs[k - 1] >= r.z0 && zs[k] <= r.z1), here = at(i - 1);
+    if (i < xs.length - 1 && at(i) === here) continue;
+    if (here) { put('floor', xs[from], xs[i], FOOT, here.floor, zs[k - 1], zs[k]); put('wall', xs[from], xs[i], here.ceil, ROOF, zs[k - 1], zs[k]); } else put('wall', xs[from], xs[i], FOOT, ROOF, zs[k - 1], zs[k]);
+    from = i;
+  }
+  return solids;
+}
+
+export function buildDrains(): Built {
+  const steps = Array.from({ length: STEPS }, (_, i) => room(EDGE - (i + 1) * TREAD, EDGE - i * TREAD, 49.5, 52.5, TOP - (i + 1) * RISE));
+  // (the first that holds a spot is it: the sump before the shaft)
+  const sump: Room = { x0: SUMP.x0, x1: SUMP.x1, z0: SUMP.z0, z1: SUMP.z1, floor: SUMP.floor, ceil: ROOMS.shaft.ceil };
+  const solids = cut([sump, ...Object.values(ROOMS), ...steps], { x0: -36, x1: 64, z0: -3, z1: 91, floor: 0, ceil: 0 });
+  for (const { y, z0, z1 } of LEDGES) solids.push({ tone: 'floor', x: SHAFT.x0 + 1.4, y: y - 0.2, z: (z0 + z1) / 2, hx: 1.4, hy: 0.2, hz: (z1 - z0) / 2 });
+  const anchors: Anchor[] = RINGS.map((r, i) => ({ id: `drain-${i}`, x: r.at.x + 0.5, y: r.stand.y + 4, z: r.at.z, land: { ...r.stand, x: r.stand.x + 0.2 } }) as Anchor);
+  const holds: HoldFace[] = [{ id: 'rungs', x: RUNGS.x, z: RUNGS.z, nx: 1, nz: 0, half: RUNGS.half, y0: BOTTOM + 0.6, y1: TOP }];
+  const at = (id: string, name: string, x: number, y: number, z: number, facing: number) => ({ id, name, at: { x, y: y + 0.05, z }, facing });
+  return {
+    geo: { solids, anchors, updrafts: [], labels: [], spawn: { x: 0, y: TOP + 0.05, z: 2 } },
+    land: { height: () => FOOT + 0.5, x0: -48, z0: -16, x1: 80, z1: 112 },
+    catches: { holds, waters: [SUMP] },
+    stations: [at('start', 'With the lamp', 0, TOP, 2, 0), at('fork', 'The second fork', 9.5, TOP, 46.5, 0), at('pit', 'Over the pit', 1.2, TOP, 51, -Math.PI / 2), at('shaft', 'The top of the shaft', 37, TOP, 50.5, Math.PI / 2), at('foot', 'The foot of the shaft', 48.4, BOTTOM, 49.2, -Math.PI / 2)],
+  };
+}

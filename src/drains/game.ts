@@ -1,0 +1,64 @@
+// The drains as they are played on the test ground (row K14): the lamp in his hand, his breath, four rings to tie, and the
+// people who come down once the fourth rope is on. No renderer: the page, the bot and the tests all play this one.
+import type { Vec } from '../core/hook';
+import type { Climber } from '../move/climber';
+import { Asking, type Hands } from '../play/ask';
+import { AIR, Air, Breath, Lamp } from './air';
+import { Descent } from './down';
+import { DRAIN_AIR, RINGS, SHAFT, TOP } from './ground';
+
+/** where he holds the lamp, over his feet; and his mouth (m) */
+const LAMP = 1.3, MOUTH = 1.55;
+/** near enough to a ring to tie, and seconds it takes */
+const REACH = 1.5, TIE = 1.4;
+export type Cue = 'blue' | 'out' | 'lit' | 'tied' | 'come' | 'fell' | 'through';
+
+export class DrainGame {
+  readonly air = new Air(DRAIN_AIR); readonly lamp = new Lamp(); readonly breath = new Breath(); readonly people = new Descent();
+  readonly tied = new Set<number>();
+  /** the press that is offered now */
+  asking: Asking | null = null; private asks = '';
+  /** no foe is near him */
+  quiet = true;
+  readonly cues: Cue[] = [];
+  /** he has gone down for want of air: 0 to 1 and back, black over the picture */
+  faint = 0;
+  private wasBlue = false; private was = 0;
+  /** the last place with good air under his own feet */
+  private readonly good: { at: Vec; facing: number };
+  constructor(readonly hero: Climber, private readonly place: (at: Vec, facing: number) => void) { this.good = { at: { ...hero.pos }, facing: hero.facing }; }
+
+  get goal(): string {
+    const { hero, people } = this, n = this.tied.size;
+    if (people.through === people.people.length) return 'Twenty-eight are down. The rest will follow.';
+    if (people.running) return 'Stand and watch them come.';
+    return hero.pos.x > SHAFT.x0 - 6 || hero.pos.y < TOP - 4 ? `Tie a rope at each of the four rings: ${n} of 4.` : 'Follow the flame.';
+  }
+
+  /** once a tick, after he has moved */
+  tick(dt: number, hands: Hands): void {
+    const { hero, lamp, breath, people } = this, p = hero.pos, at = this.air.at({ x: p.x, y: p.y + LAMP, z: p.z });
+    const lit = lamp.lit; lamp.tick(dt, at); if (lit && !lamp.lit) this.cues.push('out');
+    const blue = lamp.lit && lamp.blue > 0.5; if (blue && !this.wasBlue) this.cues.push('blue'); this.wasBlue = blue;
+    const mouth = this.air.at({ x: p.x, y: p.y + MOUTH, z: p.z }).bad;
+    this.faint = Math.max(0, this.faint - dt * 1.2);
+    if (!hero.dead) breath.tick(dt, mouth);
+    if (breath.gone) {
+      this.cues.push('fell'); this.faint = 1; breath.full();
+      this.place(this.good.at, this.good.facing); lamp.light(); return;
+    }
+    if (hero.grounded && !hero.dead && mouth < AIR.shrinks) { Object.assign(this.good.at, p); this.good.facing = hero.facing; }
+    this.offer(at, hands, dt);
+    if (this.tied.size === RINGS.length && !people.running) { people.start(); this.cues.push('come'); }
+    people.tick(dt); if (people.through > this.was) { this.was = people.through; this.cues.push('through'); }
+  }
+  /** the ring he can reach and has not tied */
+  get ring(): number { const { hero } = this, p = hero.pos; return hero.grounded ? RINGS.findIndex((r, i) => !this.tied.has(i) && Math.abs(p.y - r.stand.y) < 0.6 && Math.hypot(p.x - r.stand.x, p.z - r.stand.z) < REACH) : -1; }
+  private offer(here: ReturnType<Air['at']>, hands: Hands, dt: number): void {
+    const ring = this.ring, want = ring >= 0 ? `tie ${ring}` : this.lamp.canLight(here, this.quiet) ? 'light' : '';
+    if (want !== this.asks) { this.asks = want; this.asking?.stop(); this.asking = want ? new Asking({ button: 'interact', how: 'hold', say: ring >= 0 ? 'Tie' : 'Strike a match', secs: ring >= 0 ? TIE : 0.8 }).start() : null; }
+    if (!this.asking) return; void dt;
+    if (this.asking.tick(hands) !== 'done') return;
+    if (ring >= 0) { this.tied.add(ring); this.cues.push('tied'); } else { this.lamp.light(); this.cues.push('lit'); }
+  }
+}
