@@ -1,0 +1,33 @@
+// What the street's people do with their hands (src/crowd/poses.ts), the ones a market needs most: the hands are where the
+// thing, the knee or the mouth is, and nobody's foot leaves the floor or goes through it.
+import { expect, it } from 'vitest';
+import { bend, carry, gait, stance, type Pose } from '../../src/crowd/poses';
+import { Animator } from '../../src/hero/anim/animator';
+import { resolveParams } from '../../src/hero/params';
+import { buildRig, sockets } from '../../src/hero/skeleton';
+import type { HeroState } from '../../src/hero/state';
+import { Doll } from '../../src/town/jobs';
+
+type P = { x: number; y: number; z: number };
+/** `secs` of that pose, after a second to get into it: where a bone is at each tick, in their own space */
+function does(pose: Pose, { v = 0, sits = false, secs = 11 } = {}): ((bone: string) => P)[] {
+  const p = resolveParams({ height: 1.68, sex: 0, age: 40 } as Parameters<typeof resolveParams>[0], 5), rig = buildRig(p, 0.02, false), anim = new Animator(rig, sockets(rig), 5, 1), doll = new Doll(rig), dt = 1 / 30, out: ((bone: string) => P)[] = [];
+  const st: HeroState = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: v }, grounded: true, mode: sits ? 'sit' : 'move' };
+  for (let t = -1; t < secs; t += dt) {
+    st.pos.z += v * dt; anim.update(dt, st, null); doll.set(anim.S.localQ, anim.S.hipsPos); doll.solve();
+    if (!sits) { if (v > 0.4) gait(doll, 0.4); else stance(doll, 0.4, t + 5, pose); } carry(doll, 0.4, t + 5, pose); doll.solve(); bend(doll, pose, t + 20); doll.solve();
+    if (t >= 0) { const at = doll.wp.map(({ x, y, z }) => ({ x, y, z })); out.push((b) => at[rig.id[b]]); }
+  }
+  return out;
+}
+const far = (a: P, b: P): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
+
+it('chats: sits, the hands on the thighs or up with the words, never through them', () => {
+  const all = does('chats', { sits: true }); let up = 0;
+  for (const at of all) for (const s of ['L', 'R']) { const h = at(`hand${s}`), k = at(`shin${s}`); expect(h.y).toBeGreaterThan(Math.min(k.y, at('hips').y) + 0.03); if (h.y > at('chest').y) up++; }
+  expect(up / all.length).toBeGreaterThan(0.08); expect(up / all.length).toBeLessThan(0.6);
+});
+it.each([0, 1.1])('sack: the right hand is up at the shoulder, at %f m/s', (v) => { for (const at of does('sack', { v, secs: 3 })) { expect(at('handR').y).toBeGreaterThan(at('armR').y); expect(far(at('handR'), at('armR'))).toBeLessThan(0.4); expect(at('handL').y).toBeLessThan(at('chest').y); } });
+it('calls: the hand is beside the mouth, and later it shows', () => { const all = does('calls'); expect(Math.min(...all.map((at) => far(at('handR'), at('head'))))).toBeLessThan(0.24); expect(Math.max(...all.map((at) => at('handR').z))).toBeGreaterThan(0.4); });
+it('haggles: no hand goes through the other', () => { const all = does('haggles'); expect(Math.min(...all.map((at) => far(at('handL'), at('handR'))))).toBeGreaterThan(0.07); });
+it.each(['calls', 'haggles', 'sack', 'old'] as const)('%s: both feet on the floor', (pose) => { for (const at of does(pose, { secs: 5 })) for (const s of ['L', 'R']) { const y = at(`foot${s}`).y; expect(y).toBeGreaterThan(0.05); expect(y).toBeLessThan(0.14); } });

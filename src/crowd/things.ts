@@ -6,7 +6,7 @@ import type { RGB } from '../town/clothes';
 import type { Doll } from '../town/jobs';
 import { steady } from '../look/before';
 
-export const THINGS = ['umbrella', 'bowl', 'sticks', 'pan', 'ladle', 'bag', 'phone', 'sword', 'pack', 'crate', 'tub', 'cage', 'stand', 'pole', 'fan', 'cut hat', 'helmet'] as const;
+export const THINGS = ['umbrella', 'bowl', 'sticks', 'pan', 'ladle', 'bag', 'phone', 'sword', 'pack', 'crate', 'tub', 'cage', 'stand', 'pole', 'fan', 'cut hat', 'helmet', 'sack'] as const;
 export type Thing = (typeof THINGS)[number];
 export const onHead = (t: Thing): boolean => t === 'cut hat' || t === 'helmet';
 
@@ -96,6 +96,8 @@ const BITS: Readonly<Record<Thing, () => Bit[]>> = {
   tub: () => [{ g: new THREE.CylinderGeometry(0.27, 0.22, 0.24, 18, 1, true).translate(0, 0.12, 0.62), c: hex(0x7c5836) }, { g: new THREE.TorusGeometry(0.262, 0.01, 5, 20).rotateX(Math.PI / 2).translate(0, 0.17, 0.62), c: IRON, rough: 0.5 }, { g: new THREE.CircleGeometry(0.25, 18).rotateX(-Math.PI / 2).translate(0, 0.19, 0.62), c: hex(0xa9b4b8), rough: 0.25 }, { g: sack(0.13, 0.05, 0.1).translate(0.03, 0.21, 0.66), c: hex(0xb8ad98) }, { g: new THREE.BoxGeometry(0.34, 0.03, 0.24).translate(0, 0.27, -0.02), c: WOOD }, ...[-0.13, 0.13].map((x) => ({ g: new THREE.BoxGeometry(0.03, 0.26, 0.2).translate(x, 0.13, -0.02), c: WOOD }))],
   'cut hat': cutHat,
   helmet: () => [{ g: new THREE.SphereGeometry(0.128, 16, 8, 0, Math.PI * 2, 0, Math.PI * 0.56).scale(0.95, 1.02, 1.1).translate(0, -0.125, 0), c: hex(0x17191d), rough: 0.35 }, { g: new THREE.TorusGeometry(0.128, 0.007, 5, 18, Math.PI).rotateY(Math.PI / 2).scale(1, 1.03, 1.11).translate(0, -0.123, 0), c: hex(0x565d66), rough: 0.6 }],
+  /** rice, of jute, with a printed band; its middle at 0 and its long side ahead */
+  sack: () => [{ g: sack(0.145, 0.105, 0.31), c: hex(0xa08a62), rough: 0.95 }, { g: sack(0.148, 0.107, 0.055), c: hex(0x8c3b2a), rough: 0.95 }, { g: sack(0.05, 0.035, 0.05).translate(0.02, 0.01, 0.33), c: hex(0x8d7850), rough: 0.95 }],
   pack: () => [{ g: sack(0.145, 0.19, 0.085).translate(0, -0.05, -0.05), c: [1, 1, 1], own: 1 }, { g: sack(0.1, 0.075, 0.035).translate(0, -0.12, -0.13), c: HIDE }, { g: sack(0.13, 0.05, 0.07).translate(0, 0.11, -0.06), c: HIDE }],
 };
 
@@ -192,6 +194,8 @@ function place(t: Thing, d: Doll | null, tall: number, p: THREE.Vector3, q: THRE
       const { m, id, restPos, restQ } = d.rig, h = id.head; q.copy(d.wq[h]).multiply(_turn.copy(restQ[h]).invert());
       p.set(0, m.H + m.sole + 0.08 * m.hk - restPos[h].y, 0.004 - restPos[h].z).applyQuaternion(q).add(d.wp[h]); return;
     }
+    // (over the shoulder and against the neck; what hangs over is behind)
+    case 'sack': p.copy(w('armR', -0.19, 1.36, 0)); p.x -= 0.045 * k; p.y += 0.135 * k; p.z -= 0.03; q.setFromEuler(_e.set(-0.12, 0.16, 0.22)); return;
     case 'pack': p.copy(w('chest', 0, 1.25, -0.02)); p.y += 0.03; p.z -= 0.12; if (d) { const id = d.rig.id.chest; q.copy(d.wq[id]).multiply(_turn.copy(d.rig.restQ[id]).invert()); } return;
   }
 }

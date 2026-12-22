@@ -9,6 +9,7 @@ import type { GangRole } from '../hero/gang';
 import { create, type Hero } from '../hero/hero';
 import type { Parts } from '../yard/parts';
 import type { HeroState } from '../hero/state';
+import { bears, type Bearing } from './bearing';
 
 export interface Stands { x: number; z: number; y?: number; /** (sin, cos) */ facing: number }
 const TURN = 5, PACE = 1.35;
@@ -28,10 +29,13 @@ export class Standing implements Extra {
   private to: { x: number; z: number } | null = null; private turns: number; private speed = PACE; private readonly level: (() => void) | null;
   /** whom he looks at */
   looks: (() => Vec | null) | null = null;
+  /** how he stands and walks while he has not the word (bearing.ts); null: as the kit has it */
+  bears: Bearing | null = null;
   /** has the word just now: his hands go with it */
   speaks: (() => boolean) | null = null;
+  private readonly seed: number;
   constructor(private readonly scene: THREE.Object3D, role: GangRole, at: Stands, o: { /** the bucket for everybody's knives */ bucket?: boolean; /** keeps what his role holds */ holds?: boolean; /** his head and face, made beforehand (yard/parts.ts) */ parts?: Parts } = {}) {
-    this.body = create(role.params, role.seed, 'npc', { outfit: { ...role.outfit, held: o.holds ? role.outfit.held : null }, ...o.parts }); worn(role, this.body);
+    this.seed = role.seed; this.body = create(role.params, role.seed, 'npc', { outfit: { ...role.outfit, held: o.holds ? role.outfit.held : null }, ...o.parts }); worn(role, this.body);
     this.pos = { x: at.x, y: at.y ?? 0, z: at.z }; this.facing = this.turns = at.facing; this.level = o.bucket ? bucketIn(this.body).userData.level as () => void : null;
     this.st = { pos: { ...this.pos }, facing: at.facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: false }; scene.add(this.body.group);
   }
@@ -48,7 +52,7 @@ export class Standing implements Extra {
   draw(dt: number): void {
     // (half a second under the floor is enough; after that it would only cost)
     if (this.under && ++this.warm > 30) { this.body.group.visible = false; return; }
-    const { st, pos } = this; Object.assign(st.pos, pos); st.pos.y -= this.under; st.facing = this.facing; const at = this.looks?.() ?? null; st.lookAt = at && { x: at.x, y: at.y + 1.5, z: at.z }; st.speak = this.speaks?.() ? 1 : 0;
+    const { st, pos } = this; Object.assign(st.pos, pos); st.pos.y -= this.under; st.facing = this.facing; const at = this.looks?.() ?? null; st.lookAt = at && { x: at.x, y: at.y + 1.5, z: at.z }; st.speak = this.speaks?.() ? 1 : 0; if (this.bears || st.stance?.startsWith('bears')) bears(st, this.bears, this.seed);
     this.body.update(dt, st); if (this.under) for (const o of this.body.group.children) o.visible = true; if (this.level) { this.body.group.updateMatrixWorld(true); this.level(); }
   }
   /** Not to be seen yet, but drawn, deep under the floor: a body that is first drawn when it is needed comes late by as long as its shader takes. Every size of a finished head too, or she stands there without one when the finest is wanted */

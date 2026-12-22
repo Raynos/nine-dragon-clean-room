@@ -1,0 +1,36 @@
+// How people stand who do not fight: arms folded, hands behind the back, a hand on the hip, a load in both arms. For the full
+// bodies (standing.ts, or any HeroState): one word, and he stands, breathes and walks so. (The light crowd has its own, crowd/poses.ts.)
+//   bears(st, 'folded', seed)       each picture, before body.update; null: as he would stand by himself
+// Every one goes round in its own time (`loop`), shifts its weight once or twice and looks about; `seed` sets two of them apart.
+import { inChest, type At, type P3 } from '../foes/clips/key';
+import { MORE, type Blow } from '../hero/anim/blows';
+import type { HeroState } from '../hero/state';
+
+/** hands (left, up, forward from the middle of the chest; m), trunk (hips and chest to the left, forward, over to the left; degrees), hips (forward, down, left; m) */
+const at = (t: number, hand: P3, off: P3, trunk: At['trunk'], hips: P3 = [0, 0, 0]): At => ({ t, hand, off, to: [0, 0, 1], trunk, hips });
+const of = (loop: number, keys: readonly At[], free: Blow['free'] = 'open'): Blow => ({ keys: inChest([...keys, { ...keys[0], t: 3 }]), steps: [], free, empty: true, loop });
+
+const HANG_R: P3 = [-0.235, -0.5, 0.05], HANG_L: P3 = [0.235, -0.5, 0.05];
+const BEARINGS = {
+  /** nothing in particular: on one leg, on the other, a look over there */
+  loose: of(8.5, [at(0, HANG_R, HANG_L, [3, 1, 1, 1], [0, 0.012, 0.035]), at(0.9, HANG_R, [0.235, -0.49, 0.07], [4, 6, 2, 1], [0, 0.014, 0.04]), at(1.4, [-0.23, -0.49, 0.08], HANG_L, [-2, -4, 1, 0], [0, 0.006, -0.005]), at(1.8, HANG_R, HANG_L, [-4, -3, 1, -1], [0, 0.012, -0.036]), at(2.5, HANG_R, [0.24, -0.5, 0.04], [-3, -8, 2, -1], [0, 0.014, -0.038])]),
+  folded: of(7.5, [at(0, [0.13, -0.05, 0.2], [-0.12, -0.11, 0.235], [2, 0, 0, 1], [0, 0.012, 0.035]), at(0.9, [0.13, -0.035, 0.205], [-0.12, -0.095, 0.24], [3, 5, -2, 1], [0, 0.012, 0.038]), at(1.6, [0.13, -0.055, 0.2], [-0.12, -0.115, 0.235], [-3, -3, 1, -1], [0, 0.012, -0.034]), at(2.4, [0.13, -0.04, 0.205], [-0.12, -0.1, 0.24], [-3, -7, -1, -1], [0, 0.012, -0.034])]),
+  behind: of(9, [at(0, [-0.03, -0.37, -0.17], [0.05, -0.35, -0.19], [0, 0, -2, 0]), at(1, [-0.03, -0.36, -0.17], [0.05, -0.34, -0.19], [2, 7, -3, 0], [0.012, 0, 0.012]), at(1.9, [-0.03, -0.37, -0.17], [0.05, -0.35, -0.19], [-2, -7, -2, 0], [-0.01, 0.004, -0.012])]),
+  hip: of(8, [at(0, HANG_R, [0.235, -0.3, 0], [5, -3, 0, -2], [0, 0.012, 0.05]), at(1.1, [-0.23, -0.49, 0.07], [0.235, -0.29, 0], [6, 2, -1, -2], [0, 0.012, 0.052]), at(2, HANG_R, [0.235, -0.3, 0], [4, -8, 1, -1], [0, 0.014, 0.045])]),
+  /** his hands one in the other before him: he waits for somebody more important */
+  before: of(8, [at(0, [-0.02, -0.39, 0.17], [0.035, -0.4, 0.2], [0, 0, 4, 0], [0, 0.008, 0.01]), at(1.2, [-0.02, -0.38, 0.175], [0.035, -0.39, 0.205], [2, 4, 5, 0], [0, 0.01, 0.025]), at(2.1, [-0.02, -0.39, 0.17], [0.035, -0.4, 0.2], [-2, -4, 4, 0], [0, 0.01, -0.02])]),
+  /** a crate or a pot against his belly (middle: 0.34 m before the chest, 0.24 under it): he leans back from it, and hitches it up now and then */
+  load: of(5, [at(0, [-0.19, -0.27, 0.3], [0.19, -0.27, 0.3], [0, 0, -7, 0], [0.03, 0.03, 0]), at(1.2, [-0.19, -0.29, 0.3], [0.19, -0.29, 0.3], [1, 1, -5, 1], [0.03, 0.04, 0.015]), at(1.5, [-0.19, -0.23, 0.3], [0.19, -0.23, 0.3], [0, 0, -9, 0], [0.04, 0.015, 0]), at(2.2, [-0.19, -0.27, 0.3], [0.19, -0.27, 0.3], [-1, -1, -7, -1], [0.03, 0.03, -0.012])], 'open'),
+  /** a sack on his right shoulder, one hand up to it, the other on his thigh */
+  sack: of(5.5, [at(0, [-0.17, 0.26, 0.12], [0.24, -0.46, 0.09], [-3, -4, 9, 3], [0, 0.03, 0.03]), at(1.5, [-0.17, 0.25, 0.12], [0.24, -0.46, 0.1], [-4, -5, 12, 4], [0, 0.045, 0.035])]),
+} as const satisfies Record<string, Blow>;
+export type Bearing = keyof typeof BEARINGS;
+for (const [k, b] of Object.entries(BEARINGS)) MORE[`bears ${k}`] = b;
+
+const LIFE = new WeakMap<HeroState, { phase: number; heat: number }>();
+/** whoever has the word needs his hands for it, and whoever fights, sits or lies does not stand like this */
+export function bears(st: HeroState, how: Bearing | null, seed = 0): void {
+  if (!how || st.mode !== 'move' || st.armed || st.action || st.clip || (st.speak ?? 0) > 0) { st.stance = null; st.life = null; return; }
+  let life = LIFE.get(st); if (!life) LIFE.set(st, (life = { phase: seed * 1.93, heat: 0 }));
+  st.stance = `bears ${how}` as never; st.life = life;
+}
