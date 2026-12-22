@@ -125,8 +125,11 @@ export class Dens {
     for (const d of this.live.values()) {
       const far = outside(h, d.den.box);
       if (!d.in && far < FOES.spawnFrom && this.ready(d, far)) this.fill(d);
+      // (in a street camp who gave up is out of it like the dead: he goes with the others, and they come back without him)
+      if (d.in && d.den.wounds) for (const x of d.foes) if (x.yielded && x.place >= 0) this.remember(d, x.place);
       // the hero is well away, or the ground under one of them has gone with its cell: all of them, till next time
-      else if (d.in && !d.foes.some((x) => x.yielded) &&
+      if (d.in && this.over(d) && far > 0 && f.time - d.deadAt >= (d.den.respawn ?? FOES.respawn)) this.empty(d);
+      else if (d.in && (d.den.wounds || !d.foes.some((x) => x.yielded)) &&
           ((far > FOES.spawnTo && !d.foes.some((x) => x.awake)) || !d.foes.every((x) => f.ready(x.pos)))) this.empty(d);
       if (!d.in) continue;
       d.foes = d.foes.filter((x) => { if (!x.alive && x.place >= 0) this.remember(d, x.place); return x.alive; });
@@ -162,7 +165,10 @@ export class Dens {
     const whole = this.whole(d);
     for (const x of d.foes) { if (!whole && x.alive && !x.yielded && x.place >= 0) d.left.set(x.place, x.hp / x.maxHp); this.fight.remove(x); }
     d.foes = []; d.in = false;
+    if (this.over(d)) { d.clearedAt = d.deadAt; d.dead.clear(); d.left.clear(); }
   }
+  /** a street camp with nobody left in it who fights */
+  private over(d: Camp): boolean { return !!d.den.wounds && d.dead.size === d.den.foes.length; }
   private fill(d: Camp): void {
     const entrance = d.clearedAt !== -Infinity ? d.den.callAt : undefined;
     const arrivals: Vec[] = [];

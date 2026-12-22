@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Den } from '../../src/foes/dens';
 import { OWN } from '../../src/foes/kinds';
+import { quits } from '../../src/foes/mind';
 import { camp, holdCamps } from '../../src/zone/street-camps';
 import { CAMP_BACK, City, Visit } from '../../src/zone/visit';
 import campsPart, { type Camps } from '../../src/zone/parts/camps';
@@ -99,6 +100,33 @@ describe('the wounded of a street camp', () => {
     c.wound(3, 0.5); c.run(0.1); c.close();
     c.visit.city.tick(CAMP_BACK + 1); c.close();
     expect(rounded((await open(s)).health())).toEqual({ 0: 1, 1: 1, 2: 1, 3: 1 });
+  });
+});
+
+describe('one of a street camp who gave up', () => {
+  const gaveUp = (a: Awaited<ReturnType<typeof open>>, ...places: number[]): void => { for (const f of [...a.r.fight.dens.of(DEN.id)]) if (places.includes(f.place)) quits(f); };
+  it('sits there while he looks, goes when he goes, and is not there when he comes back', async () => {
+    const a = await open(shelf());
+    gaveUp(a, 1); a.wound(2, 0.4); a.run(0.1);
+    expect(a.there()).toEqual([0, 1, 2, 3]);
+    expect(a.away(), 'they were taken away').toBe(0);
+    expect(a.health()).toMatchObject({ 0: 1, 3: 1 }); expect(a.health()[2]).toBeCloseTo(0.4, 1); expect(a.there()).toEqual([0, 2, 3]);
+  });
+  it('when it is all of them, the camp is empty, and fills again in its time without a reload', async () => {
+    const a = await open(shelf());
+    gaveUp(a, 0, 1, 3); a.fell(2); a.run(0.1);
+    expect(a.r.fight.dens.cleared(DEN.id)).toBe(true); expect(a.visit.won.camps).toEqual([DEN.id]);
+    expect([a.away(), a.there().length], 'he came back too soon').toEqual([0, 0]);
+    expect(a.r.fight.dens.cleared(DEN.id)).toBe(true);
+    const back = a.r.fight.dens.returnIn(DEN.id)!;
+    expect(back).toBeGreaterThan(CAMP_BACK - 5); expect(back).toBeLessThan(CAMP_BACK);
+    a.r.fight.time += back + 1; a.run(0.1);
+    expect(a.health()).toEqual({ 0: 1, 1: 1, 2: 1, 3: 1 });
+  });
+  it('and he never left: they go when the others come', async () => {
+    const a = await open(shelf());
+    gaveUp(a, 0, 1, 2, 3); a.run(0.1); a.r.fight.time += CAMP_BACK + 1; a.run(0.2);
+    expect(a.r.fight.dens.of(DEN.id).map((f) => f.yielded)).toEqual([false, false, false, false]);
   });
 });
 
