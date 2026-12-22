@@ -1096,7 +1096,7 @@ room, then used wherever a mission names it.
 | K11  | Goals, and Kang's counter         | T1                | –    | Done   |
 | K12  | Looking and counting              | T1                | –    | Done   |
 | K13  | Lights that follow the story      | R5, Z3            | 11   | Open   |
-| K14  | The drains: lamp, bad air, ropes  | L5                | –    | Open   |
+| K14  | The drains: lamp, bad air, ropes  | L5                | –    | Done   |
 | K15  | Water that rises and tells        | B6, L9            | –    | Open   |
 | K16a | Crowds with one job               | R1, L13           | –    | Open   |
 | K16b | Nine thousand at supper           | K16a, B11a        | –    | Waits  |
