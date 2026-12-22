@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T13:46:47.150303+00:00",
+  "updated": "2026-12-22T13:51:14.731847+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1783,10 +1783,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rooftop-garden",
+      "scope": "First original standalone artwork for this target; earlier contextual source remains linked in history; not gameplay tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pear-garden-rain-pear-nursery-tray-08-first-standalone",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rooftop-garden"
+      ]
     },
     {
       "id": "pear-garden.water-vessel",
@@ -11589,10 +11592,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "wearable or groom",
-      "scope": "Original independent hair-card geometry, two detail tiers on exact pinned public CC0 head joint; neutral torso clearance and ±23° yaw sampled. Not a new body or universal physics/fit.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-house-long-grooms",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-house-river-silk-17-braided-updo-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-house-long-grooms"
+      ]
     },
     {
       "id": "people-wardrobe.straight-shoulder-length-hairstyle",
@@ -11669,10 +11675,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "wearable or groom",
-      "scope": "Original independent skin-compatible garment or footwear design; one GLB and editable recipe; native motion samples on pinned CC0 adult fit body. Pack-specific remaining contact and coverage limits; no universal fit, cloth or gameplay certification.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-district-wardrobe-workroom",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward-kiln-union-05-chore-jacket-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-district-wardrobe-workroom"
+      ]
     },
     {
       "id": "people-wardrobe.cotton-shirt",
@@ -11723,10 +11732,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "wearable or groom",
-      "scope": "Original independent skin-compatible garment or footwear design; one GLB and editable recipe; native motion samples on pinned CC0 adult fit body. Pack-specific remaining contact and coverage limits; no universal fit, cloth or gameplay certification.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-district-wardrobe-workroom",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-garden-orchard-lace-blouse-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-district-wardrobe-workroom"
+      ]
     },
     {
       "id": "people-wardrobe.utility-trousers",
@@ -31358,6 +31370,86 @@
     }
   ],
   "packs": [
+    {
+      "name": "Kiln Union No. 05 • Furnace Ward chore jacket",
+      "desc": "Three 53-joint oilskin jacket tiers with arched yoke, gusseted pockets and the exact archived idle/walk/run samples. Same-form nine-pose checks show fewer deep contacts at sampled main-shell vertices; no gameplay or cloth simulation claim.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward-kiln-union-05-chore-jacket-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/furnace-ward-kiln-union-05-chore-jacket-v2-1.webp",
+      "morePreviews": [
+        "previews/furnace-ward-kiln-union-05-chore-jacket-v2-2.webp",
+        "previews/furnace-ward-kiln-union-05-chore-jacket-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Orchard Lace No. 3 • Pear Garden Blouse",
+      "desc": "Exact-source fitted cross-front blouse revision with an original jade leaf jacquard, formed folded cuffs, corded closure loops and an open neckline. Three runtime tiers on the byte-exact Lam Sui 53-joint bind, with close, side, rear, stride and original-match native evidence. Prototype garment only, no integration or universal fit claim.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-garden-orchard-lace-blouse-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pear-garden-orchard-lace-blouse-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pear-garden-orchard-lace-blouse-v2-2.webp",
+        "previews/ultra-pear-garden-orchard-lace-blouse-v2-3.webp",
+        "previews/ultra-pear-garden-orchard-lace-blouse-v2-4.webp",
+        "previews/ultra-pear-garden-orchard-lace-blouse-v2-5.webp",
+        "previews/ultra-pear-garden-orchard-lace-blouse-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Pear Garden · Rain Pear Nursery Tray 08",
+      "desc": "First standalone art for Pear Garden’s proposed seedling-tray slot. An enamel carrier with genuine open grips houses 24 independently turned clay pots and staggered ornamental shoots. Native Blender verifies all 24 soil/foot samples and real raised rims. Three usable GLBs with no gameplay integration. Original design, not an archived prop remaster.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pear-garden-rain-pear-nursery-tray-08-first-standalone",
+      "status": "First standalone artwork / previously proposed target",
+      "metricMode": "original",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/pear-garden-rain-pear-nursery-tray-08-first-standalone-1.webp",
+      "morePreviews": [
+        "previews/pear-garden-rain-pear-nursery-tray-08-first-standalone-2.webp",
+        "previews/pear-garden-rain-pear-nursery-tray-08-first-standalone-3.webp",
+        "previews/pear-garden-rain-pear-nursery-tray-08-first-standalone-4.webp",
+        "previews/pear-garden-rain-pear-nursery-tray-08-first-standalone-5.webp",
+        "previews/pear-garden-rain-pear-nursery-tray-08-first-standalone-6.webp"
+      ]
+    },
+    {
+      "name": "Lantern House • River Silk 17 braided updo",
+      "desc": "Exact P1 Lantern House braided updo, newly modeled auburn scalp fans, laid fibre edge and genuine coronet plait with a folded chignon and separate carved jade pin assembly. Original 53-joint head bind. Nine native fit pose/tier tests found zero scalp intersections on the exact unshipped neutral avatar, 18 eye sightlines remain open. Three runtime LODs, editable source and 13 actual labeled matched WebGL proofs. No gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-house-river-silk-17-braided-updo-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-lantern-house-river-silk-17-braided-updo-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-lantern-house-river-silk-17-braided-updo-v2-2.webp",
+        "previews/ultra-lantern-house-river-silk-17-braided-updo-v2-3.webp",
+        "previews/ultra-lantern-house-river-silk-17-braided-updo-v2-4.webp",
+        "previews/ultra-lantern-house-river-silk-17-braided-updo-v2-5.webp",
+        "previews/ultra-lantern-house-river-silk-17-braided-updo-v2-6.webp",
+        "previews/ultra-lantern-house-river-silk-17-braided-updo-v2-7.webp",
+        "previews/ultra-lantern-house-river-silk-17-braided-updo-v2-8.webp",
+        "previews/ultra-lantern-house-river-silk-17-braided-updo-v2-9.webp",
+        "previews/ultra-lantern-house-river-silk-17-braided-updo-v2-10.webp",
+        "previews/ultra-lantern-house-river-silk-17-braided-updo-v2-11.webp",
+        "previews/ultra-lantern-house-river-silk-17-braided-updo-v2-12.webp",
+        "previews/ultra-lantern-house-river-silk-17-braided-updo-v2-13.webp"
+      ]
+    },
     {
       "name": "Fogline Ticket Shirt 06 · Eighteen Steps",
       "desc": "Exact Stone Steps cotton shirt remaster on the original 53-joint CC0 fit rig: natural ecru cotton, turned jade cuffs, stitched placket, genuine ticket pocket and tag. Native idle/walk/run proof and original shirt comparisons. Individually tuned three lattice density variants; no samples below −5mm in separately checked main panels on the original fit form. Garment only, no universal cloth or gameplay claim.",
