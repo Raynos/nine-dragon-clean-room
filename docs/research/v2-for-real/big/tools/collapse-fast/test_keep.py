@@ -53,7 +53,7 @@ def go(K, seed, steps=40):
         idx = I(idx); jn = np.ascontiguousarray(jn, 'i8'); k = F(stiff[jn]); d = F(np.where(alive[idx][:, None], dg[idx], 1)); args = (p, len(idx), P(idx), C.c_long(len(jn)), P(jn), P(k), P(d), int(whole)); r = K.keep_factor(*args)
         if r == -4: K.keep_order(p, P(B(alive)), P(B(np.ones(nj, bool)))); r = K.keep_factor(*args)
         for _ in range(int(R.integers(1, 4))):
-            place = int(R.integers(-1, 4)) if whole else -1; m = int(R.integers(1, 5)); old = asked.get(place); x = np.zeros((m, n, 6)); x[:] = R.normal(size=(m, n, 6))*(R.random((1, n, 1)) < R.choice([.05, 1.]))
+            place = int(R.choice([-1, 0, 1, 2, 9, 31])) if whole else -1; m = int(R.integers(1, 5)); old = asked.get(place); x = np.zeros((m, n, 6)); x[:] = R.normal(size=(m, n, 6))*(R.random((1, n, 1)) < R.choice([.05, 1.]))
             if old is not None and R.random() < .7: x = old.copy(); m = len(x); i = R.integers(0, n, 2); x[:, i] += R.random() < .5
             asked[place] = x.copy(); x = F(np.where(alive[idx][None, :, None], x[:, idx], 0)); u = x.copy(); r1 = K.keep_solve(p, len(idx), P(idx), P(u), m, place); r2, v = fresh(idx, jn, ja, jb, k, f, ra, rb, d, x)
             if r or r1 or r2: return np.inf if not r2 else worst

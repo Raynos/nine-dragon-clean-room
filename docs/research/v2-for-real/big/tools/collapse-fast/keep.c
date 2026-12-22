@@ -1,6 +1,7 @@
 // An exact solver for the stiffness of a whole city that keeps its work. When a few joints change it redoes only the parts of the sum that depend on them.
 // It holds no rule about what stands or falls: it answers K u = f for core.py, as fast.c does, and nothing else.
 // Cholesky, front by front (multifrontal), six unknowns a body. Apple's library gives the order of elimination and does the small dense sums.
+#define PLACES 32      // questions of one round that are remembered: core.py adds the lean up in as many as 20 passes. Room is taken only when a place is used
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -30,7 +31,7 @@ typedef struct {
   int ns, *first, *sn, *par, *tree, ntree; long *r0; int *rows, *rel; int *c0, *ch;   // fronts: columns, rows below, parent, place of its rows in the parent, children
   double **L, **U; unsigned char *dirty, *bdirty, *sdirty, *ddirty; int *job, njob, *top, ntop; double *cost; int *sub1;      // job: roots of the subtrees that one thread does alone; sub1: first front of a subtree
   long *w0; double *W; long wcap; double *X; long xcap; _Atomic int *wait; long *stamp, now_;
-  unsigned char *may; long *fver, *tver; struct Memo { double *B, *X, *Y, *W; long *when, n, w; int m; long whole; } memo[8];      // fver, tver: when a front, a tree was last worked out. memo: earlier answers, by the place in core.py that asks
+  unsigned char *may; long *fver, *tver; struct Memo { double *B, *X, *Y, *W; long *when, n, w; int m; long whole; } memo[PLACES];      // fver, tver: when a front, a tree was last worked out. memo: earlier answers, by the place in core.py that asks
   double lsize, usize; long done, skipped; double t[4]; long n_factor, n_solve;
 } Keep;
 
@@ -43,7 +44,7 @@ static void drop_fronts(Keep *q) {
   for (size_t i = 0; i < sizeof v/sizeof *v; i++) free(v[i]);
   q->pos = q->inv = q->arow = q->apos = q->first = q->sn = q->par = q->tree = q->rows = q->rel = q->c0 = q->ch = q->job = q->top = q->sub1 = 0; q->a0 = q->slot = q->s0 = q->sj = q->r0 = q->w0 = 0; q->aval = q->dval = q->cost = 0; q->L = q->U = 0; q->dirty = q->bdirty = q->sdirty = q->ddirty = 0; q->wait = 0; q->fver = q->tver = 0; q->ns = 0;
 }
-static void drop_memo(Keep *q) { for (int i = 0; i < 8; i++) { free(q->memo[i].B); free(q->memo[i].X); free(q->memo[i].Y); free(q->memo[i].W); free(q->memo[i].when); memset(&q->memo[i], 0, sizeof q->memo[i]); } }
+static void drop_memo(Keep *q) { for (int i = 0; i < PLACES; i++) { free(q->memo[i].B); free(q->memo[i].X); free(q->memo[i].Y); free(q->memo[i].W); free(q->memo[i].when); memset(&q->memo[i], 0, sizeof q->memo[i]); } }
 int keep_order(void *p, const unsigned char *in, const unsigned char *may) {            // in: bodies that take part; may: joints that hold now or may yet. Everything is worked out afresh after this
   Keep *q = p; double t0 = now(); drop_fronts(q); drop_memo(q); memcpy(q->may, may, q->nj); int nb = q->nb, n = 0; q->pos = malloc(4*(nb+1)); int *of = malloc(4*(nb+1)), *id = malloc(4*(nb+1));
   for (int b = 0; b < nb; b++) { if (in[b]) { of[n] = b; id[b] = n++; } else id[b] = -1; }
@@ -157,10 +158,10 @@ static void up1(Keep *q, int s, double *X, long N, double *W, int m) {          
   int nc = q->first[s+1]-q->first[s], nr = (int)(q->r0[s+1]-q->r0[s]), c6 = 6*nc, r6 = 6*nr, M = c6+r6; double *x = X+6*(long)q->first[s], *w = W+q->w0[s]*m; const int *R = q->rows+q->r0[s];
   if (r6) { for (int h = 0; h < m; h++) for (int a = 0; a < nr; a++) memcpy(w+(long)r6*h+6*a, X+N*h+6*(long)R[a], 48); cblas_dgemm(CblasColMajor, CblasTrans, CblasNoTrans, c6, m, r6, -1, q->L[s]+c6, M, w, r6, 1, x, (int)N); }
   cblas_dtrsm(CblasColMajor, CblasLeft, CblasLower, CblasTrans, CblasNonUnit, c6, m, 1, q->L[s], M, x, (int)N); }
-// place: which question of core.py this is, 0 to 7, or -1 to remember nothing. A tree of bodies whose sum and loads are what they were gives the answer it gave.
+// place: which question of core.py this is, 0 to PLACES-1, or -1 to remember nothing. A tree of bodies whose sum and loads are what they were gives the answer it gave.
 int keep_solve(void *p, int ni, const int *idx, double *x, int m, int place) {
   Keep *q = p; double t0 = now(); if (!q->n || !ni) return 0; long N = 6*(long)q->n, S = 6*(long)ni; for (int i = 0; i < ni; i++) if (q->pos[idx[i]] < 0) for (int h = 0; h < m; h++) for (int e = 0; e < 6; e++) if (x[S*h+6*i+e] != 0) return -3;      // a fallen block may be named, but it carries nothing and stays where it is
-  struct Memo *o = place >= 0 && place < 8 ? &q->memo[place] : 0; double *X, *W, *Y = 0; int fresh = 0;
+  struct Memo *o = place >= 0 && place < PLACES ? &q->memo[place] : 0; double *X, *W, *Y = 0; int fresh = 0;
   if (o) { if (o->m != m || o->n != N) { free(o->B); free(o->X); free(o->Y); free(o->W); free(o->when); o->m = m; o->n = N; o->B = malloc(8*N*m); o->X = malloc(8*N*m); o->when = malloc(8*(q->ntree+1)); for (int t = 0; t < q->ntree; t++) o->when[t] = -1; o->Y = place ? 0 : malloc(8*N*m); o->W = place ? 0 : malloc(8*q->w0[q->ns]*m+8); fresh = 1; } X = o->X; Y = o->Y; } (void)fresh;
   if (!o) { if (q->xcap < N*m) { free(q->X); q->xcap = N*m; q->X = malloc(8*q->xcap); } X = q->X; memset(X, 0, 8*N*m); }
   if (o && o->W) W = o->W; else { if (q->wcap < q->w0[q->ns]*m) { free(q->W); q->wcap = q->w0[q->ns]*m; q->W = malloc(8*q->wcap+8); } W = q->W; }

@@ -105,7 +105,7 @@ class Lib:
         if SHORT and whole and m > 3 and not self.put_off:                                                  # core.py asks for every load case each time it lets something lift, and looks at the first alone until nothing lifts any more: the rest is worked out then, once
             f = sys._getframe(1).f_locals; u = f.get('u')
             if u is not None and u.shape == (m, len(idx), 6) and u.ctypes.data == x.value: run.later = (s, u, u[1:].copy()); u[1:] = np.nan; m = 1; place = 0      # not a number until they are worked out, so that nothing can take them for no load
-        elif whole: q.step = 1 if self.put_off else q.step+1; place = q.step if q.step < 8 else -1      # each question of a round has its own place in the memory
+        elif whole: q.step = 1 if self.put_off else q.step+1; place = q.step if q.step < 32 else -1      # each question of a round has its own place in the memory
         if K.keep_solve(q.p, len(idx), P(idx), x, m, place): raise RuntimeError('solve failed')
         if len(idx) and not np.isfinite(np.ctypeslib.as_array(C.cast(x, C.POINTER(C.c_double)), (m*len(idx)*6,)).sum()): raise RuntimeError('the solver gave something that is not a number')      # it would count as not over any limit
 
