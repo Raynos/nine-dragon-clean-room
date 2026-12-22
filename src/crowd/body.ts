@@ -55,7 +55,9 @@ export class Bones {
 /** what the one shader reads from whoever is being drawn */
 interface Mine { threads: THREE.Vector4; age: number; skinWet: number; face: THREE.Texture; row: number; /** the shadow of what is over them: how dark, and from which height up (m) */ under: THREE.Vector2 }
 const of = (o: THREE.Object3D | null | undefined): Mine | undefined => o?.userData.mine as Mine | undefined;
-interface Asked { value: unknown; isNode?: boolean; onObjectUpdate(f: (frame: { object: THREE.Object3D }) => unknown): unknown; traverse(f: (n: Asked) => void): void }
+interface Asked { value: unknown; isNode?: boolean; onObjectUpdate(f: (frame: { object: THREE.Object3D }) => unknown): unknown; getChildren(): Iterable<Asked> }
+/** every node of a shader once. (three's own `traverse` goes down a shared branch each time it meets it: 300 ms for this skin, in the middle of the first talk) */
+function each(from: Asked, f: (n: Asked) => void, seen: Set<Asked>): void { if (seen.has(from)) return; seen.add(from); f(from); for (const n of from.getChildren()) each(n, f, seen); }
 
 /** one material for all of them. `face`: any one of their faces. `light`: by night cloth is as dark as it is dyed and has the sky's edge; by day the old street's warm light thrown back; in the sun nothing but the scene's own light */
 export function skinOf(bones: Bones, face: THREE.Texture, light: 'night' | 'day' | 'sun' = 'day', /** for six metres and more (lite.ts) */ lite = false): THREE.Material {
@@ -76,7 +78,7 @@ export function skinOf(bones: Bones, face: THREE.Texture, light: 'night' | 'day'
   const over: any = uniform(new THREE.Vector2(0, 9)).onObjectUpdate(({ object }) => of(object)?.under ?? new THREE.Vector2(0, 9)), straw: any = smoothstep(0.3, 0.5, attribute('mat', 'float').sub(3).abs());
   if (light === 'sun') m.colorNode = (m.colorNode as any).mul(smoothstep(over.y, over.y.add(0.16), positionGeometry.y).mul(over.x).mul(straw).oneMinus());
   own.skinWet.onObjectUpdate(({ object }) => of(object)?.skinWet ?? 1);
-  for (const part of Object.values(m) as (Asked | null | undefined)[]) if (part?.isNode) part.traverse((n) => { if (n.value === face) n.onObjectUpdate(({ object }) => of(object)?.face ?? face); });
+  const seen = new Set<Asked>(); for (const part of Object.values(m) as (Asked | null | undefined)[]) if (part?.isNode) each(part, (n) => { if (n.value === face) n.onObjectUpdate(({ object }) => of(object)?.face ?? face); }, seen);
   return givesWay(m, 'body');
 }
 

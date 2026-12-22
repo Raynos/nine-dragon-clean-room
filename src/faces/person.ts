@@ -1,6 +1,6 @@
 // A person's head put together: skin, eyes, teeth, hair, and what sits round it.
 import * as THREE from 'three/webgpu';
-import { geometry, readHead, type Head, type HeadFile } from './file';
+import { geometry, geometryAhead, readHead, type Head, type HeadFile } from './file';
 import { t } from './tsl';
 import { skinMaterial, teethMaterial, wear } from './skin';
 import { Eyes, type EyeLook, type Size } from './eyes';
@@ -102,8 +102,11 @@ export class Person {
   }
   /** the same head in several sizes, which share their pictures */
   static async sizes(name: string, sizes: Size[], o: Options = {}): Promise<Person[]> {
-    return Person.of(name, await readHead(name, sizes.flatMap((s) => s === 'close' ? ['close', 'hair'] : [s])), sizes, o);
+    const head = await readHead(name, sizes.flatMap((s) => s === 'close' ? ['close', 'hair'] : [s]));
+    await Person.ahead(head, sizes, o); return Person.of(name, head, sizes, o);
   }
+  /** what `of` puts together, made beforehand between the pictures: call it first where one can wait */
+  static async ahead(head: Head, sizes: Size[], o: Options = {}): Promise<void> { for (const s of sizes) { await geometryAhead(head, s, true, !!o.worn); if (!o.bare) await geometryAhead(head, `hair${s === 'close' ? '' : ` ${s}`}`, false); } }
   static of(name: string, head: Head, sizes: Size[], o: Options = {}): Person[] { return sizes.map((size) => new Person(head, LOOKS[name], { ...o, size })); }
   static async load(name: string, o: Options = {}): Promise<Person> { return new Person(await readHead(name, !o.size || o.size === 'close' ? ['close', 'hair'] : [o.size]), LOOKS[name], o); }
 

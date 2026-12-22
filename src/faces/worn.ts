@@ -77,6 +77,7 @@ export class Worn {
   /** put the head called `name` on that body, once its files are there */
   static async on(body: Hero, name: string, o: WornOptions = {}): Promise<Worn> {
     const head = await readHead(name, o.close ? ['close', 'hair', 'play', 'far'] : ['play', 'far']), { rig } = body, { eyes, chains } = head.file;
+    await Person.ahead(head, o.close ? ['close', 'play', 'far'] : ['play', 'far'], { worn: true });
     const mid = new THREE.Vector3(...eyes[0]).add(new THREE.Vector3(...eyes[1])).divideScalar(2000); mid.x = 0;
     const place = rig.restPos[rig.id.eyeL].clone().add(rig.restPos[rig.id.eyeR]).multiplyScalar(.5).sub(mid); place.y -= o.keep || LEADS.has(name) ? 0 : sits(body, place.y + head.file.lips.chin[1] / 1000);
     const cloth = chains.length ? shoulders(body, place) : null, over = cloth && Ground.under(cloth, .01), back = cloth && Ground.behind(cloth, .006), chest = cloth && chains.some((c) => c.front !== undefined) ? Ground.before(cloth, .01) : null;

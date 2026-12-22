@@ -1,5 +1,6 @@
 // Reads a head that tools/faces/pack.py made: 16-bit places, moves kept only where the skin moves, three pictures.
 // Millimetres in the file, metres on the page. Y is up, the face looks along +Z, the origin lies between the eyes.
+import { atOnce, between } from '../core/breath';
 import * as THREE from 'three/webgpu';
 
 type Run = [offset: number, count: number];
@@ -99,6 +100,18 @@ function straight(place: Float32Array, chin: number): void {
 
 /** `turn` also turns the normals with each move; hair and teeth do without. `slim`: for a body that has shoulders of its own */
 export function geometry(head: Head, name: string, turn: boolean, slim = false): THREE.BufferGeometry {
+  const key = `${name} ${turn} ${slim}`, had = ahead.get(head)?.get(key); if (had) { ahead.get(head)!.delete(key); return had; }
+  return atOnce(shape(head, name, turn, slim));
+}
+/** shapes made beforehand, each for one body: `geometry` hands them out */
+const ahead = new WeakMap<Head, Map<string, THREE.BufferGeometry>>();
+/** The same shape a few milliseconds a picture, while something is on the screen: a face's moves take 60 to 130 ms, which in one go is a jerk. Before that nobody waits for a picture, and it is made at once */
+export async function geometryAhead(head: Head, name: string, turn: boolean, slim = false): Promise<void> {
+  if (typeof document === 'undefined' || document.documentElement.dataset?.shown !== 'yes') return;
+  const g = await between(shape(head, name, turn, slim)); let all = ahead.get(head); if (!all) ahead.set(head, (all = new Map())); all.set(`${name} ${turn} ${slim}`, g);
+}
+/** it stops for breath after every move of the face */
+function* shape(head: Head, name: string, turn: boolean, slim: boolean): Generator<undefined, THREE.BufferGeometry> {
   const p = head.file.parts[name], g = new THREE.BufferGeometry();
   if (!p) throw new Error(`This head has no part named ${name}`);
   const data = head.data[p.file];
@@ -145,6 +158,7 @@ export function geometry(head: Head, name: string, turn: boolean, slim = false):
       const moved = normals(place.map((v, i) => v + d[i]), index, same);
       tilt.push(new THREE.BufferAttribute(moved.map((v, i) => v - rest[i]), 3));
     }
+    yield;
   }
   g.morphAttributes.position = by;
   if (rest) g.morphAttributes.normal = tilt;

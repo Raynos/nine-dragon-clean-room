@@ -7,6 +7,7 @@
 //   m.grille(true);                           // the steel grille comes down before the stair
 //
 // The walls and shops come from the street kit, by the list in hall.ts; stalls, awnings, lamp post and sign from the parts kit.
+import { atOnce, between } from '../../core/breath';
 import * as THREE from 'three/webgpu';
 import type { Solid } from '../../core/place';
 import { stall } from '../things/market';
@@ -125,12 +126,15 @@ function outside(s: Shape): void {
 const GREENS = 4, FISH = 5;
 /** the cloths over the northern stalls: where, and which. The lens stays out from under them */
 const AWNINGS = [[-3.45, 'teal'], [2.35, 'red'], [6.7, 'rose'], [11.6, 'red']] as const;
-export function market(): MarketPlace {
+export const market = (): MarketPlace => atOnce(building());
+/** the same, some of it in every picture: while Ho talks, the market is made */
+export const marketBetween = (): Promise<MarketPlace> => between(building());
+function* building(): Generator<undefined, MarketPlace> {
   const goods = new Kept(), awnings = new Kept(), states = new States([goods, awnings]), sharing = (walls?: Shape): Block => Object.assign(new Block(), { goods, awnings }, walls ? { walls } : {}), b = sharing(), s = b.walls, wet = new Shape(), far = new Shape(), { pieces, solids } = dress(PLAN, { piece: 40 });
   // the walls and shops. (What the kit would put on the ground before them stands where the market has its own things)
-  for (const p of pieces) { p.hung = p.hung.filter((q) => q.part !== 'stall'); build(p, b, wet); }
-  hall(s, wet, b); stairs(s); outside(far);
-  for (const [x, z, turn, deep, seed] of [[ROOM.x0, 10, 90, 9, 4], [ROOM.x0, 0, 90, 11, 7], [ROOM.x1, 10, -90, 9, 10], [ROOM.x1, 0, -90, STAIR.x0 - ROOM.x1, 1]] as const) s.at([x, 0, z], turn, () => doorway(s, deep, seed));
+  for (const p of pieces) { p.hung = p.hung.filter((q) => q.part !== 'stall'); build(p, b, wet); yield; }
+  hall(s, wet, b); stairs(s); outside(far); yield;
+  for (const [x, z, turn, deep, seed] of [[ROOM.x0, 10, 90, 9, 4], [ROOM.x0, 0, 90, 11, 7], [ROOM.x1, 10, -90, 9, 10], [ROOM.x1, 0, -90, STAIR.x0 - ROOM.x1, 1]] as const) s.at([x, 0, z], turn, () => doorway(s, deep, seed)); yield;
   const put = (part: PartName, x: number, z: number, turn = 0, o: Partial<Ask> = {}, y = 0): void => b.draw(part, [x, y, z], turn, { seed: Math.round(Math.abs(x * 31 + z * 57)) + 1, ...o });
 
   // the stalls, each whole and broken. Stall 5 sells greens, which the catalogue lays on it (place.ts), stall 6 fish. Its table's back is half its depth behind its middle
@@ -139,32 +143,32 @@ export function market(): MarketPlace {
     const whole = (): void => states.add(`stall ${i + 1}`, 'whole', i === FISH ? (into) => { const f = sharing(into); f.at(at, turn, () => f.at([0, 0, TABLE.deep / 2], 0, () => stall(f.walls, { seed: ask.seed, wide: TABLE.wide, deep: TABLE.deep, near: 1, goods: ['fish'] }, f.goods))); } : one('stall')), broken = (): void => states.add(`stall ${i + 1}`, 'broken', one(i < 2 ? 'stallIce' : 'stallDown')); if (lies) { broken(); whole(); } else { whole(); broken(); }
     // each has its bulb, on a stick at its back
     if (!lies) { const z = at[2] + (south ? -.35 : .35), x = q.at.x + (i % 2 ? .5 : -.5); s.tube([[x, 0, at[2]], [x, 2.55, at[2]], [x, 2.62, z]], .018, IRON, 5); shade(s, [x, 2.44, z], { size: .13, cold: i % 4 === 3, power: 24, reach: 6 }); }
-  });
+  }); yield;
   // the two striped roofs he can hook down, and four that stay
-  for (const q of HALL.roofs) { const west = q.id === 'west', at: V3 = [west ? ROOM.x0 : ROOM.x1, 3.15, q.at.z], ask: Ask = { seed: west ? 15 : 28, wide: q.hz * 2, high: 3.15, reach: 2.6, cloth: west ? 'red' : 'teal' }; states.add(`roof ${q.id}`, 'up', (into) => sharing(into).draw('awning', at, west ? 90 : -90, ask)); states.add(`roof ${q.id}`, 'down', (into) => sharing(into).draw('awningDown', at, west ? 90 : -90, ask)); states.comesDown(`roof ${q.id}`, { from: 'up', to: 'down', secs: .42, sinks: 2.3, edge: (x) => Math.min(1, Math.abs(x - at[0]) / 2.6) }); }
-  for (const [x, cloth] of AWNINGS) { put('awning', x, -5.75, 0, { wide: 3.4, high: 3.2, cloth, seed: Math.round(x * 3) + 20 }, 3.2); for (const e of [-1.6, 1.6]) s.tube([[x + e, 0, -5.72], [x + e, 3.24, -5.72]], .035, { scan: 'wood-planks', tint: [.5, .4, .3], wet: .4, grime: 1 }, 6); }
+  for (const q of HALL.roofs) { const west = q.id === 'west', at: V3 = [west ? ROOM.x0 : ROOM.x1, 3.15, q.at.z], ask: Ask = { seed: west ? 15 : 28, wide: q.hz * 2, high: 3.15, reach: 2.6, cloth: west ? 'red' : 'teal' }; states.add(`roof ${q.id}`, 'up', (into) => sharing(into).draw('awning', at, west ? 90 : -90, ask)); states.add(`roof ${q.id}`, 'down', (into) => sharing(into).draw('awningDown', at, west ? 90 : -90, ask)); states.comesDown(`roof ${q.id}`, { from: 'up', to: 'down', secs: .42, sinks: 2.3, edge: (x) => Math.min(1, Math.abs(x - at[0]) / 2.6) }); } yield;
+  for (const [x, cloth] of AWNINGS) { put('awning', x, -5.75, 0, { wide: 3.4, high: 3.2, cloth, seed: Math.round(x * 3) + 20 }, 3.2); for (const e of [-1.6, 1.6]) s.tube([[x + e, 0, -5.72], [x + e, 3.24, -5.72]], .035, { scan: 'wood-planks', tint: [.5, .4, .3], wet: .4, grime: 1 }, 6); } yield;
   // the wreck he lies in: the great sign on the broken stall in the north row, 夜 dark and 市 alight, ice and red glass on the floor
-  const SIGN: V3 = [-.4, .1, -4.7], TURN = 6; put('marketSignDown', SIGN[0], SIGN[2], TURN, { seed: 5 }, SIGN[1]);
-  const prints: Print[] = [], place = new THREE.Matrix4().makeRotationY(TURN * Math.PI / 180).setPosition(...SIGN), hangs = (name: PrintName, x: number, y: number, z: number, turn: number): void => { prints.push({ name, at: new THREE.Matrix4().makeRotationY(turn * Math.PI / 180).setPosition(x, y, z) }); };
-  for (const f of signFaces(true)) { const at = place.clone().multiply(f.at), lit = f.char === '市', p = new THREE.Vector3(0, 0, .5).applyMatrix4(at); prints.push({ name: lit ? 'market' : 'night', at, burns: lit ? 1 : 0 }); if (lit) s.lamp({ at: [p.x, p.y, p.z], colour: RED, power: 34, reach: 7, kind: 'sign' }); }
+  const SIGN: V3 = [-.4, .1, -4.7], TURN = 6; put('marketSignDown', SIGN[0], SIGN[2], TURN, { seed: 5 }, SIGN[1]); yield;
+  const prints: Print[] = [], place = new THREE.Matrix4().makeRotationY(TURN * Math.PI / 180).setPosition(...SIGN), hangs = (name: PrintName, x: number, y: number, z: number, turn: number): void => { prints.push({ name, at: new THREE.Matrix4().makeRotationY(turn * Math.PI / 180).setPosition(x, y, z) }); }; yield;
+  for (const f of signFaces(true)) { const at = place.clone().multiply(f.at), lit = f.char === '市', p = new THREE.Vector3(0, 0, .5).applyMatrix4(at); prints.push({ name: lit ? 'market' : 'night', at, burns: lit ? 1 : 0 }); if (lit) s.lamp({ at: [p.x, p.y, p.z], colour: RED, power: 34, reach: 7, kind: 'sign' }); } yield;
   // (from the sign in the north to where he lies: what he dragged along lies in heaps, and little between them)
-  put('iceLoose', -.4, -.35, 0, { wide: 2.3, high: .05 }); rubble(s, [[-.7, -2.3, 1.1], [-.35, -1.35, .8], [.75, -.75, .55], [-.95, .35, .7], [1.7, .95, .6]], 9);
+  put('iceLoose', -.4, -.35, 0, { wide: 2.3, high: .05 }); rubble(s, [[-.7, -2.3, 1.1], [-.35, -1.35, .8], [.75, -.75, .55], [-.95, .35, .7], [1.7, .95, .6]], 9); yield;
   // the lamp post with the key, the tank, and what a market leaves lying about
-  put('lampPost', POST.x, POST.z, POST.turn, { seed: 2, open: true }); hangs('hour', POST.x - LAMP_POST.board[2] - .004, LAMP_POST.board[1], POST.z, POST.turn);
+  put('lampPost', POST.x, POST.z, POST.turn, { seed: 2, open: true }); hangs('hour', POST.x - LAMP_POST.board[2] - .004, LAMP_POST.board[1], POST.z, POST.turn); yield;
   // small boards where they are read: on the pillar by the tank, on the stalls' sticks, at the shops' corners
-  hangs('fish', 3.8, 1.95, 5, -90); hangs('noodles', 4.5, 1.8, 4.29, 180); hangs('knives', -2.12, 1.75, 8.2, -90); hangs('tea', 6.38, 1.8, 7.5, -90); hangs('buns', 2.62, 1.85, 8.6, 90); hangs('snacks', 12.62, 2.7, 7.4, 90); hangs('snacks', -4.86, 2.9, 2.6, 90);
-  states.add('tank', 'whole', (into) => sharing(into).draw('tank', [3.6, 0, 7.6], 180, { seed: 6, open: true })); states.add('tank', 'broken', (into) => sharing(into).draw('tankDown', [3.6, 0, 7.6], 180, { seed: 6 }));
-  put('cart', 5.6, 9.4, 14); for (const [x, z, t] of [[-4.4, -5.4, 10], [4.4, -3.9, 4], [8.6, -5.5, 12], [13.3, -5.3, -20], [13.2, 7.9, 8]] as const) put('crates', x, z, t); for (const [x, z] of [[-2.9, -5.7], [5.1, -4.0], [10.6, -5.6], [-3, 3.6], [10.9, 3.5], [6.2, 4.6]] as const) { put('basket', x, z); put('carton', x + .55, z + .1, 24); } for (const [x, z] of [[-4.6, 2.2], [13.55, 1.95 + .5]] as const) put('gas', x, z);
+  hangs('fish', 3.8, 1.95, 5, -90); hangs('noodles', 4.5, 1.8, 4.29, 180); hangs('knives', -2.12, 1.75, 8.2, -90); hangs('tea', 6.38, 1.8, 7.5, -90); hangs('buns', 2.62, 1.85, 8.6, 90); hangs('snacks', 12.62, 2.7, 7.4, 90); hangs('snacks', -4.86, 2.9, 2.6, 90); yield;
+  states.add('tank', 'whole', (into) => sharing(into).draw('tank', [3.6, 0, 7.6], 180, { seed: 6, open: true })); states.add('tank', 'broken', (into) => sharing(into).draw('tankDown', [3.6, 0, 7.6], 180, { seed: 6 })); yield;
+  put('cart', 5.6, 9.4, 14); for (const [x, z, t] of [[-4.4, -5.4, 10], [4.4, -3.9, 4], [8.6, -5.5, 12], [13.3, -5.3, -20], [13.2, 7.9, 8]] as const) put('crates', x, z, t); for (const [x, z] of [[-2.9, -5.7], [5.1, -4.0], [10.6, -5.6], [-3, 3.6], [10.9, 3.5], [6.2, 4.6]] as const) { put('basket', x, z); put('carton', x + .55, z + .1, 24); } for (const [x, z] of [[-4.6, 2.2], [13.55, 1.95 + .5]] as const) put('gas', x, z); yield;
   // a cable over the aisle from wall to wall with four lamps: his fight needs light on the floor
-  const over = (x: number): number => 6.1 - .5 * Math.sin((x - ROOM.x0) / (ROOM.x1 - ROOM.x0) * Math.PI); s.tube(Array.from({ length: 13 }, (_, i): V3 => { const x = ROOM.x0 + (ROOM.x1 - ROOM.x0) * i / 12; return [x, over(x), -.6]; }), .012, IRON, 4); for (const [i, x] of [-2.6, 1.9, 6.4, 10.9].entries()) { s.tube([[x, over(x), -.6], [x, 5, -.6]], .007, IRON, 4); shade(s, [x, 4.7, -.6], { size: .24, cold: i === 2, power: 95, reach: 11 }); }
-  used(s, put);
+  const over = (x: number): number => 6.1 - .5 * Math.sin((x - ROOM.x0) / (ROOM.x1 - ROOM.x0) * Math.PI); s.tube(Array.from({ length: 13 }, (_, i): V3 => { const x = ROOM.x0 + (ROOM.x1 - ROOM.x0) * i / 12; return [x, over(x), -.6]; }), .012, IRON, 4); for (const [i, x] of [-2.6, 1.9, 6.4, 10.9].entries()) { s.tube([[x, over(x), -.6], [x, 5, -.6]], .007, IRON, 4); shade(s, [x, 4.7, -.6], { size: .24, cold: i === 2, power: 95, reach: 11 }); } yield;
+  used(s, put); yield;
   // light over the heads: lanterns from the north posts to the shops, and signs on the pillars
-  for (const [x, X, seed] of [[-3, -1.4, 3], [1.8, 1.4, 4], [7.4, 7.9, 6], [12.2, 11.4, 8]] as const) { s.tube([[x, 0, -6], [x, 6.45, -6]], .04, IRON, 6); put('lanterns', x, -6, 0, { seed, open: true, to: [X - x, -.1, 12.8] }, 6.4); }
-  s.at([4.5, 3.4, -4.37], 0, () => hangSign(s, '冰', { size: 1, colour: [.1, .9, .85], power: 26, off: .5, turn: 0 })); s.at([5.13, 3.3, 5], 90, () => hangSign(s, '麵', { size: 1.05, colour: RED, edge: [1, .66, .16], power: 26, off: .9, turn: 90 }));
+  for (const [x, X, seed] of [[-3, -1.4, 3], [1.8, 1.4, 4], [7.4, 7.9, 6], [12.2, 11.4, 8]] as const) { s.tube([[x, 0, -6], [x, 6.45, -6]], .04, IRON, 6); put('lanterns', x, -6, 0, { seed, open: true, to: [X - x, -.1, 12.8] }, 6.4); } yield;
+  s.at([4.5, 3.4, -4.37], 0, () => hangSign(s, '冰', { size: 1, colour: [.1, .9, .85], power: 26, off: .5, turn: 0 })); s.at([5.13, 3.3, 5], 90, () => hangSign(s, '麵', { size: 1.05, colour: RED, edge: [1, .66, .16], power: 26, off: .9, turn: 90 })); yield;
 
   // the grille before the stair: up in its box, or down
-  const bars = new Block(); bars.draw('grille', [0, 0, 0], 0, { seed: 4, wide: ROOM.door.wide, high: GRILLE.high }); put('grilleFrame', GRILLE.x, 0, GRILLE.turn, { seed: 4, wide: ROOM.door.wide, high: GRILLE.high }); s.at([GRILLE.x, 0, 0], GRILLE.turn, () => s.box([-ROOM.door.wide / 2, GRILLE.high + .4, -.06], [ROOM.door.wide / 2, ROOM.door.high, .06], { scan: 'metal-sheet', tint: [.7, .7, .7], wet: .6, grime: 1 }));
-  let want = 0, down = 0; const turn = new THREE.Matrix4().makeRotationY(GRILLE.turn * Math.PI / 180); const gate: Moving = { shape: bars.walls, at: (_, m) => { m.copy(turn).setPosition(GRILLE.x, down > 0 ? (1 - down * down) * (GRILLE.high - .2) : -4000, 0); } };
+  const bars = new Block(); bars.draw('grille', [0, 0, 0], 0, { seed: 4, wide: ROOM.door.wide, high: GRILLE.high }); put('grilleFrame', GRILLE.x, 0, GRILLE.turn, { seed: 4, wide: ROOM.door.wide, high: GRILLE.high }); s.at([GRILLE.x, 0, 0], GRILLE.turn, () => s.box([-ROOM.door.wide / 2, GRILLE.high + .4, -.06], [ROOM.door.wide / 2, ROOM.door.high, .06], { scan: 'metal-sheet', tint: [.7, .7, .7], wet: .6, grime: 1 })); yield;
+  let want = 0, down = 0; const turn = new THREE.Matrix4().makeRotationY(GRILLE.turn * Math.PI / 180); const gate: Moving = { shape: bars.walls, at: (_, m) => { m.copy(turn).setPosition(GRILLE.x, down > 0 ? (1 - down * down) * (GRILLE.high - .2) : -4000, 0); } }; yield;
 
   const { x0, x1, z0, z1, top } = ROOM, box = (X0: number, X1: number, Y0: number, Y1: number, Z0: number, Z1: number): Box => ({ x: (X0 + X1) / 2, y: (Y0 + Y1) / 2, z: (Z0 + Z1) / 2, hx: (X1 - X0) / 2, hy: (Y1 - Y0) / 2, hz: (Z1 - Z0) / 2 }), h = ROOM.door.high, half = ROOM.door.wide / 2, solid = (tone: Solid['tone'], q: Box): Solid => ({ tone, ...q });
   // the walls with their doorways, for feet and for light: between the doors, and over them
