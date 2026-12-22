@@ -13,6 +13,7 @@ white|u.white*,gauge
 bridge|u.bridgeS*,u.bridgeN*,u.studio*,u.gate*,u.stall*,arch
 cliffhomes|u.clW*,u.clE*
 walls|u.W*,u.E*
-places|u.staff*,u.climb*,u.rink,u.summer,u.cablestep,u.fronthall
+places|u.staff*,u.climb*,u.rink,u.summer*,u.cablestep*,u.fronthall,u.seven*,u.water*,u.eaststair*,u.records*
 lanes|u.tower road*,u.fan row*,u.kite row*,u.engine row*
 walks|@walks
+ways|u.way*

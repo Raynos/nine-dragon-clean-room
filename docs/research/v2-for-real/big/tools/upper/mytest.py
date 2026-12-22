@@ -66,7 +66,7 @@ def run(names,quiet=False):
     if not sel: print('== nothing called',names); return [],[]
     for q in stand: x,y,z=q['c']; L,H,D=q['size']; d['pieces'].append(dict(id='stand.'+q['id'],kind='ground',mat='rock',mid=[x,(y+H/2-262)/2,z],size=[L*.999,y+H/2+262,D*.999],yaw=q['yaw']))
     bolts(sel,d); beachrock(sel,d); LOAD=float(os.environ.get('LOAD','1')); LOAD!=1 and T.double(d,LOAD); w=fair(d); d['wind']=w
-    c=core.City(d,log=lambda *a:None); r=core.Run(c,log=lambda *a:None).go(); s=r.summary(); rep=r.report(); dn=[q for q in rep if q['fell']>0]; hot=sorted([q for q in rep if q['load']>=60 and not q['fell']],key=lambda q:-q['load']); g=collections.Counter('.'.join(q['id'].split('.')[:2]) for q in dn); n=len({q['g'] for q in sel})
+    c=core.City(d,log=lambda *a:None); T.pincheck(d,c); r=core.Run(c,log=lambda *a:None).go(); s=r.summary(); rep=r.report(); dn=[q for q in rep if q['fell']>0]; hot=sorted([q for q in rep if q['load']>=60 and not q['fell']],key=lambda q:-q['load']); g=collections.Counter('.'.join(q['id'].split('.')[:2]) for q in dn); n=len({q['g'] for q in sel})
     print(f"== {names}: groups {n}, pieces {len(d['pieces'])}, blocks {s['of']}, stand-ins {len(stand)}, wind x{w:.2f}, input errors {len(c.err)} {c.err[:2]}\n   FELL {s['fell']} blocks in {len(g)} groups, rounds {s['rounds']}; standing but over 60%: {len(hot)}",flush=True)
     if not quiet:
         for q in sorted(dn,key=lambda q:(q['round'],-q['load']))[:7]: print('     r',q['round'],q['id'],round(q['load']),q['limit'],'|',q['reason'][:70])

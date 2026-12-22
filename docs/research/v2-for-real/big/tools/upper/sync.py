@@ -1,24 +1,30 @@
 """take the shared files again from the city folder; never touch my own files, never write to the city folder"""
 _ROOT=next(str(p) for p in __import__('pathlib').Path(__file__).resolve().parents if (p/'.city-root').exists())  # the folder of the city tools, wherever it is
 import shutil, os, filecmp
-A = (_ROOT+'/city/')
+import subprocess
+H=_ROOT+'/upper/t/head'; shutil.rmtree(H,ignore_errors=True); os.makedirs(H)      # what is committed, never somebody's unfinished work
+subprocess.run('git archive HEAD city under | tar -x -C upper/t/head',shell=True,check=True,cwd=_ROOT); print('from commit',subprocess.run(['git','log','-1','--format=%h %s','--','city'],capture_output=True,text=True,cwd=_ROOT).stdout.strip())
+A = H+'/city/'
 B = (_ROOT+'/upper/')
-for f in 'ground districts kit bridges stairs skeleton band fill_under fill_mix fill_upper scene wind shot sheet check measure sight teststand trial city under'.split():
+for f in 'ground districts kit bridges stairs startstair water skeleton band fill_under fill_mix fill_upper scene wind shot sheet check measure sight teststand trial city under'.split():
     a, b = A+f+'.py', B+f+'.py'
     if os.path.exists(a) and not (os.path.exists(b) and filecmp.cmp(a, b, False)): shutil.copy(a, b); print('took', f)
 # the street kit is the under city's: life.py, as it is. A shell may be drawn with its shop front cut out ('draw'); the shared scene.py does not know that key yet, so it is added to my copy, as in under/patch_ts.py
-U=_ROOT+'/under/life.py'
+U=H+'/under/life.py'
 if os.path.exists(U) and not (os.path.exists(B+'life.py') and filecmp.cmp(U,B+'life.py',False)): shutil.copy(U,B+'life.py'); print('took life, the street kit')
 t=open(B+'scene.py').read(); a="        if q.get('tilt'):"
 if "q.get('draw')" not in t:
     assert t.count(a)==1; open(B+'scene.py','w').write(t.replace(a,"        if q.get('draw'):\n            out+=[rec(0,c,[v/2 for v in z],q['yaw'],q['mat'],q['col'],q['em'],sd,q['dist'],(b,)+tuple(q['p'])[1:]) for c,z,b in q['draw']]; continue\n"+a)); print('scene.py knows cut-out shop fronts')
-if not filecmp.cmp(A+'look', B+'look', False): shutil.copy(A+'look', B+'look'); print('took look')
+if not filecmp.cmp(_ROOT+'/city/look', B+'look', False): shutil.copy(_ROOT+'/city/look', B+'look'); print('took look')
 
 # signs say real words and puddles have ragged edges: look.c and shot.py from the city folder, then the under city's own change to both, never one without the other
 shutil.copy(A+'look.c',B+'look.c'); shutil.copy(A+'shot.py',B+'shot.py')
-_t=open(_ROOT+'/under/patch_ts.py').read(); _m='# signs say real words'; assert _t.count(_m)==1
+_t=open(H+'/under/patch_ts.py').read(); _m='# signs say real words'; assert _t.count(_m)==1
 _t=_t.replace("['市','燈','夜市','晚安','樓梯街','河底湯','即將開幕'","['茶','麵','夜市','酒家','涼茶鋪','河底湯','即將開幕'"); assert '涼茶鋪' in _t      # up here 晚安 and Stair Street do not hang on every shop: tea, noodles, night market, restaurant, herb tea. Plain shop words, for the names writer to check
-_c=os.getcwd(); os.chdir(B); exec(_t[_t.index(_m):],{}); os.chdir(_c); print('look.c and shot.py know the real words')
+_c=os.getcwd(); os.chdir(B)
+if "WORDS='" in open(B+'shot.py').read(): print('look.c and shot.py bring their own words')      # the city's own list of shop words, since 22 December
+else: exec(_t[_t.index(_m):],{}); print('look.c and shot.py know the real words')
+os.chdir(_c)
 t=open(B+'look.c').read(); a="b=mul(b,1-.35f*wet);}"; assert t.count(a)==1      # up in the sun and the wind a floor dries: above +70 the paving is dull, and wet only where somebody spilled something
 open(B+'look.c','w').write(t.replace(a,"if(p.y>70)wet*=.05f; "+a).replace("m!=6)wet=.15f;","m!=6)wet=p.y>70?0.f:.15f;"))
 t=open(B+'look.c').read(); a=" if(m==4&&!side){b=mul(b,.1f);}"; assert t.count(a)==1      # by day six signs in seven are off: painted letters on a faded board. And a floor in full sun is a shade darker, warm and dusty
