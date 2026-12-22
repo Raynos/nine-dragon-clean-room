@@ -4,7 +4,7 @@ go
 
 ## What works
 
-Fight on a moving train, climb, fall, talk, learn bosses' moves, in plain grey. One street has its real look. Both old cities are deleted.
+Fight on a train, climb, fall, talk, enter homes, learn bosses' moves, in grey. One street has its real look. Both old cities are deleted.
 
 ## Open this
 
