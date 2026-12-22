@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T04:35:10.918949+00:00",
+  "updated": "2026-12-22T04:37:22.702946+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -25611,10 +25611,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-span-shop-stairs",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-four-tide-workshop-railing-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-span-shop-stairs"
+      ]
     },
     {
       "id": "ultra-south-span-shop-stairs.lower-ward-grate-landing",
@@ -29240,6 +29243,23 @@
     }
   ],
   "packs": [
+    {
+      "name": "Four Tide Workshop • wrought railing",
+      "desc": "South Span’s original 1.237 m railing recast with four continuous forged waves, pierced gilded ginkgo leaves, a convex copper cap and updated cast shoes. Original socket, post centres and silhouette retained across three verified standalone detail tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-four-tide-workshop-railing-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-four-tide-workshop-railing-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-four-tide-workshop-railing-v2-2.webp",
+        "previews/ultra-four-tide-workshop-railing-v2-3.webp",
+        "previews/ultra-four-tide-workshop-railing-v2-4.webp",
+        "previews/ultra-four-tide-workshop-railing-v2-5.webp"
+      ]
+    },
     {
       "name": "Ghost Station • Last Bell booking hall 09",
       "desc": "Freestanding copper-barrel and timber ticket booth with open wicket, glazed dado, separate closed rear door and real hollow interior. Original bilingual fascia, interior timetable and shut-down plaque. Inspect in-engine from the outside or with the roof and door hidden, then import any of the three registered tiers.",
