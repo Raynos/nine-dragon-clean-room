@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T09:07:46.317357+00:00",
+  "updated": "2026-12-22T09:12:23.844663+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -2774,10 +2774,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-first-sitting",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-violet-service-black-lotus-tea-tray",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-first-sitting"
+      ]
     },
     {
       "id": "black-lotus.hanging-fabric-canopy",
@@ -5001,10 +5004,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-reed-arcade",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-works-mica-stair-r04-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-reed-arcade"
+      ]
     },
     {
       "id": "rain-works.water-inspection-window",
@@ -12702,10 +12708,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terrace",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-verdant-ledger-nursery-trays-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terrace"
+      ]
     },
     {
       "id": "communal-kitchen.double-deep-stainless-sink",
@@ -27321,10 +27330,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-ferry-dry-goods",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-west-market-peacock-ferry-scallop-enamel-holder-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-ferry-dry-goods"
+      ]
     },
     {
       "id": "ultra-rain-ferry-dry-goods.stacked-lacquer-trays",
@@ -30344,6 +30356,81 @@
     }
   ],
   "packs": [
+    {
+      "name": "Verdant Ledger • Pear Garden Tea Nursery Trays",
+      "desc": "Seven separately thrown ceramic tea pots with real recessed compost and layered tea shoots, fed into a signed bamboo carrier. Three independently verified GLB tiers preserve the exact historical nursery envelope. Matched proof recreates both byte-verified original runtime parts together.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-verdant-ledger-nursery-trays-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-verdant-ledger-nursery-trays-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-verdant-ledger-nursery-trays-v2-2.webp",
+        "previews/ultra-verdant-ledger-nursery-trays-v2-3.webp",
+        "previews/ultra-verdant-ledger-nursery-trays-v2-4.webp",
+        "previews/ultra-verdant-ledger-nursery-trays-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Mica Stair R04 · Rain Works",
+      "desc": "Rain-darkened four-step slate module with cut basalt, staggered slabs, copper repair stitches and a small fired R04 survey plaque. Three verified metric tiers preserve the original tread rhythm and fit, with original matched cameras and sharp in-context rain passage views. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-works-mica-stair-r04-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-rain-works-mica-stair-r04-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rain-works-mica-stair-r04-v2-2.webp",
+        "previews/ultra-rain-works-mica-stair-r04-v2-3.webp",
+        "previews/ultra-rain-works-mica-stair-r04-v2-4.webp",
+        "previews/ultra-rain-works-mica-stair-r04-v2-5.webp",
+        "previews/ultra-rain-works-mica-stair-r04-v2-6.webp",
+        "previews/ultra-rain-works-mica-stair-r04-v2-7.webp",
+        "previews/ultra-rain-works-mica-stair-r04-v2-8.webp",
+        "previews/ultra-rain-works-mica-stair-r04-v2-9.webp",
+        "previews/ultra-rain-works-mica-stair-r04-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Black Lotus • Violet Service No. 07 tea tray",
+      "desc": "Original-fit satin lacquer tea service, fitted violet sculpted pot with a genuinely open spout, fine handmade cane wrapping, individually applied petals, two open porcelain cups, three verified LODs and a same-camera archived original comparison. Standalone not gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-violet-service-black-lotus-tea-tray",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-violet-service-black-lotus-tea-tray-1.webp",
+      "morePreviews": [
+        "previews/ultra-violet-service-black-lotus-tea-tray-2.webp",
+        "previews/ultra-violet-service-black-lotus-tea-tray-3.webp",
+        "previews/ultra-violet-service-black-lotus-tea-tray-4.webp",
+        "previews/ultra-violet-service-black-lotus-tea-tray-5.webp",
+        "previews/ultra-violet-service-black-lotus-tea-tray-6.webp"
+      ]
+    },
+    {
+      "name": "West Market • Peacock Ferry 16 enamel holder",
+      "desc": "Exact native-sized enamel counter vessel in weathered peacock blue and warm ivory, a true scalloped and raised rolled mouth, little open wire eyes, and raised brass ferry badge. Neither handles nor mounts pierce inside. Three validated independently rebuilt GLB tiers and native exact donor comparisons. Art not yet placed in game.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-west-market-peacock-ferry-scallop-enamel-holder-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-west-market-peacock-ferry-scallop-enamel-holder-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-west-market-peacock-ferry-scallop-enamel-holder-v2-2.webp",
+        "previews/ultra-west-market-peacock-ferry-scallop-enamel-holder-v2-3.webp",
+        "previews/ultra-west-market-peacock-ferry-scallop-enamel-holder-v2-4.webp",
+        "previews/ultra-west-market-peacock-ferry-scallop-enamel-holder-v2-5.webp",
+        "previews/ultra-west-market-peacock-ferry-scallop-enamel-holder-v2-6.webp"
+      ]
+    },
     {
       "name": "Sunthread | Kite Mender’s Roll",
       "desc": "Stitched indigo roll and woven kite pocket with three wound wooden bobbins, real open bores, quilted pin cushion and compact brass shears. Three verified runtime LODs, editable source and an exact matched prior model. Static art only; not integrated.",
