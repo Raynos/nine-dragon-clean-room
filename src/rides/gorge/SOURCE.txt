@@ -1,0 +1,2 @@
+towers.bin, towers.json: the houses of the cable car's gorge as boxes. Made by tools/look/bake-towers.mjs.
+Made from: our own city plan (docs/research/v2-for-real/big) and our own formulas (src/look/towers/clothe.ts). Nothing from anybody else.

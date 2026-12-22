@@ -1,6 +1,7 @@
 // What the near houses of the gorge need so that they aren't boxes: a band at every floor, balconies, pipes and air boxes on the sides one
 // sees from the line, and something that carries whatever hangs. More boxes of the same kind, so the same draw (cable-gorge.ts).
 import { Rng } from '../core/rng';
+import { clothe, type Spot } from '../look/towers/clothe';
 import type { Block } from './cable-gorge';
 
 type P3 = readonly [number, number, number];
@@ -8,8 +9,8 @@ type P3 = readonly [number, number, number];
 const FLOOR = 3;
 const GREY: P3 = [0.34, 0.33, 0.32], DARK: P3 = [0.17, 0.16, 0.16], PAINTED: readonly P3[] = [[0.2, 0.34, 0.29], [0.42, 0.13, 0.09], [0.44, 0.38, 0.28], [0.22, 0.3, 0.4], [0.36, 0.35, 0.33]];
 
-/** `line`: the points the car goes past; `reach`: how far from them things are still dressed (m) */
-export function dress(blocks: readonly Block[], line: readonly P3[], reach = 45, seed = 'dress'): Block[] {
+/** `kit`: with what the tower kit hangs on them; 'bare': something else brings that (gorge-fronts.ts). `line`: the points the car goes past; `reach`: how far from them things are still dressed (m) */
+export function dress(blocks: readonly Block[], line: readonly P3[], reach = 45, seed = 'dress', kit: boolean | 'bare' = false, spots?: Spot[]): Block[] {
   const rng = new Rng(seed), r = (a: number, b: number): number => a + (b - a) * rng.next(), out: Block[] = [];
   const local = (b: Block, x: number, z: number): [number, number] => { const c = Math.cos(b.yaw ?? 0), s = Math.sin(b.yaw ?? 0), dx = x - b.x, dz = z - b.z; return [dx * c + dz * s, dz * c - dx * s]; };
   const world = (b: Block, u: number, w: number): [number, number] => { const c = Math.cos(b.yaw ?? 0), s = Math.sin(b.yaw ?? 0); return [b.x + u * c - w * s, b.z + u * s + w * c]; };
@@ -35,7 +36,7 @@ export function dress(blocks: readonly Block[], line: readonly P3[], reach = 45,
     const from = Math.max(low + 0.2, at[1] - 34), to = Math.min(top - 0.1, at[1] + 34), first = Math.ceil(from / FLOOR), last = Math.floor(to / FLOOR), paint = PAINTED[Math.floor(rng.next() * PAINTED.length)];
     for (let k = first; k <= last; k++) put(b, 0, k * FLOOR, 0, b.hx + 0.11, 0.13, b.hz + 0.11, GREY);
     put(b, 0, top + 0.1, 0, b.hx + 0.2, 0.22, b.hz + 0.2, GREY);
-    if (to - from < 2) continue;
+    if (to - from < 2 || kit) continue;
     const [u0, w0] = local(b, at[0], at[2]);
     for (const [e, onX] of [[1, true], [-1, true], [1, false], [-1, false]] as const) {
       const half = onX ? b.hz : b.hx, edge = onX ? b.hx : b.hz; if ((onX ? u0 : w0) * e < edge + 1 || half < 1.6) continue;
@@ -49,5 +50,6 @@ export function dress(blocks: readonly Block[], line: readonly P3[], reach = 45,
       }
     }
   }
-  return out;
+  // what hangs on them and stands on their roofs is the same for every tower of the game; the car, its hanger and its ropes stay free
+  return kit === true ? out.concat(clothe(blocks, line, { near: reach, reach: 190, clear: 7, under: 8, over: 8, seed, spots }) as Block[]) : out;
 }

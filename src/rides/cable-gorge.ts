@@ -8,13 +8,18 @@
 //
 // Cost: nine draws (houses, signs, river, ropes, pylons, the far hills), about 60,000 triangles; the houses' windows are a formula, no picture.
 import * as THREE from 'three/webgpu';
-import { abs, attribute, cameraPosition, cross, exp, float, floor, fract, fwidth, length, max, mix, mod, mx_noise_float, normalGeometry, normalize, positionGeometry, positionWorld, pow, sin, smoothstep, step, uniform, varying, vec2, vec3 } from 'three/tsl';
+import { abs, attribute, cameraPosition, cross, dot, exp, float, floor, fract, fwidth, length, max, mix, mod, mx_noise_float, normalGeometry, normalize, positionGeometry, positionWorld, pow, sin, smoothstep, step, uniform, varying, vec2, vec3 } from 'three/tsl';
 import { Rng } from '../core/rng';
 import { CABLE_CAR } from '../move/cars';
 import { LINE_UP, type CableLook } from './cable-look';
 import { dress } from './gorge-dress';
+import type { Plan } from './gorge-fronts';
 import { CANVAS, marketAbove, type Glow } from './gorge-market';
 import { behind, gorgeAir, houseColour, signGlow } from './gorge-paint';
+import { clothe, hedge, touch, type Piece, type Spot } from '../look/towers/clothe';
+import { towersOf, type Lamp, type Packed } from '../look/towers/mesh';
+import { BALCONIES, NEW_TOWERS } from '../look/towers/switch';
+import { hang, type Hung } from '../look/towers/hang';
 import real from './gorge-real.json';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -23,7 +28,7 @@ type N = any;
 export const ROUND = 780, RIVER = -250, SECOND = 17.2, PYLONS = 60;
 const HALF = ROUND / 2;
 /** One house of the outline: its middle, half its sizes, and whether it has windows (1), is bare stone (0) or a lit terrace (2) */
-export interface Block { x: number; y: number; z: number; hx: number; hy: number; hz: number; kind?: 0 | 1 | 2 | 4; /** which way its x runs, rad, from x to z */ yaw?: number; hue?: readonly [number, number, number] }
+export interface Block { x: number; y: number; z: number; hx: number; hy: number; hz: number; kind?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 10; round?: boolean; added?: boolean; /** which way its x runs, rad, from x to z */ yaw?: number; hue?: readonly [number, number, number] }
 /** the metres of line that go through the drawn city */
 export const REAL = real.line[real.line.length - 1][0];
 /** The drawn city's houses, and signs on some of them where they look at the line */
@@ -33,7 +38,39 @@ function carry(b: Block, all: readonly Block[]): void {
   let to = real.river; for (const o of all) { const oLow = o.y - o.hy, oTop = o.y + o.hy; if (o === b || oLow > low - 0.3 || Math.abs(o.x - b.x) > 60 || Math.abs(o.z - b.z) > 60) continue; const c = Math.cos(o.yaw!), s = Math.sin(o.yaw!), dx = b.x - o.x, dz = b.z - o.z; if (Math.abs(dx * c + dz * s) < o.hx + 0.5 && Math.abs(dz * c - dx * s) < o.hz + 0.5 && o.hx * o.hz > b.hx * b.hz * 0.5) to = Math.max(to, Math.min(oTop, low)); }
   if (low - to > 0.8) { const top = b.y + b.hy; b.y = (top + to) / 2; b.hy = (top - to) / 2; }
 }
-export function realCity(): { blocks: Block[]; signs: Sign[]; glows: Glow[] } {
+/** does it keep off the car's way? (the car is 17 m long and hangs 7 m under its rope) */
+function clear(b: Piece, way: readonly (readonly [number, number, number])[]): boolean { return !way.some((p) => Math.abs(p[1] - b.y) < b.hy + 12 && Math.hypot(p[0] - b.x, p[2] - b.z) < Math.hypot(b.hx, b.hz) + 16); }
+/** A long narrow floor in the air is a way for people: it gets a rail at each edge, posts, warm tubes under the rail and pipes along its belly */
+function walkways(all: readonly Piece[], way: readonly (readonly [number, number, number])[], rng: Rng): Piece[] {
+  const out: Piece[] = [], STEEL = [0.2, 0.13, 0.1] as const, WARM = [1, 0.56, 0.22] as const;
+  for (const b of all) {
+    if (b.added || b.kind !== 0 || b.hy > 0.6) continue; const onX = b.hx > b.hz, long = Math.max(b.hx, b.hz), wide = Math.min(b.hx, b.hz); if (long < 5 || wide < 0.6 || wide > 3.2 || !way.some((p) => Math.hypot(p[0] - b.x, p[1] - b.y, p[2] - b.z) < 110 + long)) continue;
+    const c = Math.cos(b.yaw ?? 0), s = Math.sin(b.yaw ?? 0), top = b.y + b.hy, put = (a: number, y: number, q: number, ha: number, hy: number, hq: number, hue: readonly [number, number, number], kind: Piece['kind']): void => { const u = onX ? a : q, w = onX ? q : a, p: Piece = { x: b.x + u * c - w * s, y, z: b.z + u * s + w * c, hx: onX ? ha : hq, hy, hz: onX ? hq : ha, yaw: b.yaw ?? 0, kind, hue, added: true }; if (clear(p, way)) out.push(p); };
+    for (const e of [-1, 1]) { const q = e * (wide - 0.06), n = Math.max(1, Math.round(long / 2.5)); for (let i = 0; i < n; i++) { const a = ((i + 0.5) / n * 2 - 1) * long, h = long / n; put(a, top + 1, q, h, 0.035, 0.035, STEEL, 0); put(a, top + 0.5, q, h, 0.02, 0.02, STEEL, 0); put(a - h, top + 0.5, q, 0.035, 0.5, 0.035, STEEL, 0); if ((i + (e > 0 ? 1 : 0)) % 2 === 0) put(a, top + 0.93, q - e * 0.06, Math.min(1, h * 0.6), 0.035, 0.035, WARM, 7); if (i % 2 === 0 && rng.next() < 0.7) put(a, b.y - b.hy - 0.08, q * 0.3, Math.min(1, h * 0.6), 0.04, 0.05, WARM, 7); } }
+    for (const q of [-0.55, 0.5]) put(0, b.y - b.hy - 0.13, q * wide, long * 0.98, 0.1, 0.1, STEEL, 0);
+  }
+  return out;
+}
+/** Houses of the plan on which little is drawn, whole: the plan stacks a house from boxes of a few floors, and here they're one again, so that a front goes all the way up. Those that were plain are homes from now on */
+function bareHouses(all: readonly Piece[]): Piece[] {
+  const solid = all.filter((b) => !b.added && !b.round && (b.kind === 0 || b.kind === 1) && b.hy > 1.2 && Math.min(b.hx, b.hz) > 1.7 && Math.max(b.hx, b.hz) > 3.5 && Math.max(b.hx, b.hz) < 40), parts = all.filter((b) => b.added && Math.max(b.hx, b.hy, b.hz) > 0.4), stacks = new Map<string, Piece[]>(), W = 12, near = new Map<number, Piece[]>();
+  for (const b of solid) { const id = [b.x, b.z, b.hx, b.hz, (b.yaw ?? 0) * 10].map((n) => Math.round(n * 2)).join(), l = stacks.get(id); if (l) l.push(b); else stacks.set(id, [b]); }
+  for (const p of parts) { const id = Math.floor(p.x / W) * 4099 + Math.floor(p.z / W), l = near.get(id); if (l) l.push(p); else near.set(id, [p]); }
+  // (a high wall that stands alone and thin is a house's front too)
+  for (const b of all) if (!b.added && b.kind === 0 && ((b.hy > 4.4 && Math.max(b.hx, b.hz) > 3.5 && Math.min(b.hx, b.hz) > 0.5) || (b.hy > 1.2 && Math.min(b.hx, b.hz) > 1.9))) b.kind = 1;
+  const out: Piece[] = [];
+  for (const l of stacks.values()) {
+    l.sort((a, b) => a.y - b.y); let from = 0; for (let i = 1; i <= l.length; i++) {
+      if (i < l.length && l[i].y - l[i].hy - (l[i - 1].y + l[i - 1].hy) < 1) continue; const run = l.slice(from, i), a = run[0], z = run[run.length - 1], low = a.y - a.hy, top = z.y + z.hy; from = i; if (top - low < 4.5) continue;
+      const house: Piece = { ...a, kind: 1, y: (low + top) / 2, hy: (top - low) / 2 }, r = Math.hypot(a.hx, a.hz) + 1; let n = 0;
+      for (let u = Math.floor((a.x - r) / W); u <= Math.floor((a.x + r) / W); u++) for (let w = Math.floor((a.z - r) / W); w <= Math.floor((a.z + r) / W); w++) for (const p of near.get(u * 4099 + w) ?? []) if (touch(p, house, 0.3)) n++;
+      if (n > (a.hx + a.hz) * 4 * house.hy * 2 / 60) continue; for (const b of run) b.kind = 1; out.push(house);
+    }
+  }
+  return out;
+}
+/** `plan`: the plan's own fronts (gorge-fronts.ts), and then the tower kit's too; only the tool that packs them beforehand gives it */
+export function realCity(plan?: Plan, spots?: Spot[]): { blocks: Block[]; signs: Sign[]; glows: Glow[] } {
   const raw = Uint8Array.from(atob(real.boxes), (c) => c.charCodeAt(0)), v = new DataView(raw.buffer), signs: Sign[] = [], rng = new Rng('real'), hues = [0xff1a55, 0xff2a3a, 0xff7a28, 0x38b6ff, 0xa04cff];
   let blocks: Block[] = [];
   for (let i = 0; i + 18 <= raw.length; i += 18) {
@@ -45,8 +82,20 @@ export function realCity(): { blocks: Block[]; signs: Sign[]; glows: Glow[] } {
   const meets = (b: Block, x: number, z: number): boolean => blocks.some((o) => { if (o === b || Math.abs(o.y - b.y) > o.hy + b.hy + 1.5) return false; const c = Math.cos(o.yaw!), s = Math.sin(o.yaw!), dx = x - o.x, dz = z - o.z; return Math.abs(dx * c + dz * s) < o.hx + 2 && Math.abs(dz * c - dx * s) < o.hz + 2; });
   const loose = new Set(blocks.filter((b) => { if (b.kind !== 0 || b.hy > 3 || Math.hypot(b.x + 16.3, b.z - 295.7) < 40) return false; const c = Math.cos(b.yaw!), s = Math.sin(b.yaw!), long = b.hx > b.hz ? [b.hx * c, b.hx * s] : [-b.hz * s, b.hz * c]; return !(meets(b, b.x + long[0], b.z + long[1]) && meets(b, b.x - long[0], b.z - long[1])); }));
   blocks = blocks.filter((b) => !loose.has(b));
-  blocks.push(...dress(blocks, real.line.map((l) => [l[1], l[2] + 3, l[3]] as const)));
+  blocks = blocks.concat(dress(blocks, real.line.map((l) => [l[1], l[2] + 3, l[3]] as const), undefined, undefined, plan && 'bare'));
+  // (a sign stands along the line or across it, whichever is nearer to how it was drawn)
+  if (plan) { const own = plan; signs.length = 0; for (const s of own.signs) signs.push({ ...s, along: Math.abs(Math.cos(s.yaw)) > 0.7 });
+    // the plan's great bare walls get homes, pipes and rooms as well, and a big sign where they look at the line
+    const way = real.line.map((l) => [l[1], l[2] + 3, l[3]] as const), bare = bareHouses(own.blocks);
+    const tall = own.blocks.filter((b) => !b.added && b.kind === 1 && b.hy >= 4 && b.hy < 13 && Math.max(b.hx, b.hz) > 2.5 && rng.next() < 0.16);
+    for (const b of [...bare, ...tall]) { if (b.hy < 4) continue; const p = way.reduce((a, q) => Math.hypot(q[0] - b.x, q[2] - b.z) < Math.hypot(a[0] - b.x, a[2] - b.z) ? q : a), d = Math.hypot(p[0] - b.x, p[2] - b.z), top = Math.min(b.y + b.hy, p[1] + 26); if (d > 95 || rng.next() < 0.3 || top - Math.min(20, b.hy * 1.7) < b.y - b.hy) continue; const t = Math.atan2(p[2] - b.z, p[0] - b.x), a = t - (b.yaw ?? 0), out = Math.min(b.hx / Math.max(0.01, Math.abs(Math.cos(a))), b.hz / Math.max(0.01, Math.abs(Math.sin(a)))), h = Math.min(b.hy * 1.5, 11 + rng.next() * 7), w = h * 0.27; if (d - out < 13) continue; signs.push({ x: b.x + Math.cos(t) * (out + w * 0.5 + 0.1), y: top - Math.min(3, b.hy * 0.2) - h / 2, z: b.z + Math.sin(t) * (out + 1), w, h, hue: hues[Math.floor(rng.next() * hues.length)], along: true }); }
+    const extra: Piece[] = walkways(own.blocks, way, rng); for (const b of own.blocks) if (b.kind === 10 && !b.round && b.hy < 0.5 && Math.min(b.hx, b.hz) > 0.9) hedge(b, [true, true, true, true], (p) => { if (clear(p, way)) extra.push(p); }, rng);
+    blocks = own.blocks.concat(extra, clothe(bare, way, { near: 45, reach: 130, clear: 7, under: 8, over: 8, seed: 'bare', among: own.blocks, spots })) as Block[];
+    // (and no sign without a house behind it)
+    const sound = signs.filter((s) => { const p: Piece = { x: s.x, y: s.y, z: s.z, hx: s.along ? s.w / 2 : 0.1, hy: s.h / 2, hz: s.along ? 0.1 : s.w / 2 }; return own.blocks.some((b) => b.kind !== 7 && touch(p, b, 0.3)); }); signs.length = 0; signs.push(...sound); }
   const below = marketAbove({ at: [-16.3, real.square[1], 295.7], half: 9.4, deep: real.square[1] - real.lies[1], yaw: 45.8 * Math.PI / 180 }); blocks.push(...below.blocks);
+  // (from afar the market is a glow in the haze: one sees where the ride goes)
+  if (plan) for (const [r, k] of [[26, 0.89], [50, 0.89], [95, 0.85]] as const) below.glows.push({ x: -16.3, y: real.square[1] + 8, z: 295.7, r, hue: 0xff8a3c, k });
   return { blocks, signs, glows: below.glows };
 }
 /** where the line is, so many metres into the drawn city: straight on before it begins */
@@ -56,7 +105,7 @@ export function lineAt(e: number, out = new THREE.Vector3()): THREE.Vector3 {
 export interface Sign { x: number; y: number; z: number; w: number; h: number; hue: number; /** it looks along the line, or across it */ along: boolean }
 
 /** Two slopes of houses over houses, each row further back and higher; terraces with light under them; here and there a great pier. */
-export function outline(seed = 'gorge'): { blocks: Block[]; signs: Sign[] } {
+export function outline(seed = 'gorge', kit = false, spots?: Spot[]): { blocks: Block[]; signs: Sign[] } {
   const rng = new Rng(seed), r = (a: number, b: number): number => a + (b - a) * rng.next(), blocks: Block[] = [], signs: Sign[] = [], hues = [0xff1a55, 0xff2a3a, 0xff7a28, 0x38b6ff, 0xa04cff, 0xff3d8a];
   for (const side of [-1, 1]) for (let row = 0; row < 7; row++) {
     const near = (side > 0 ? 62 : 46) + row * 19;
@@ -82,9 +131,15 @@ export function outline(seed = 'gorge'): { blocks: Block[]; signs: Sign[] } {
   for (let i = 0; i < 34; i++) { const side = i % 3 ? 1 : -1, h = r(3.5, 8); signs.push({ x: side * r(side > 0 ? 44 : 31, side > 0 ? 56 : 40), y: side > 0 ? r(-62, -18) : r(-95, -60), z: -HALF + (i + rng.next()) * ROUND / 34, w: h * r(0.22, 0.34), h, hue: hues[[0, 0, 5, 1, 4, 3][i % 6]], along: rng.next() < 0.75 }); }
   // bridges from wall to wall, well under the car, and piers that carry them
   for (let i = 0; i < 9; i++) { const z = -HALF + (i + 0.5) * ROUND / 9 + r(-20, 20), y = r(-150, -68); blocks.push({ x: 4, y, z, hx: 62, hy: 1.1, hz: 3.4, kind: 2 }, { x: 4, y: y + 2, z: z + 3.2, hx: 62, hy: 0.6, hz: 0.12, kind: 0 }); for (const x of [-26, 34]) blocks.push({ x, y: (y + RIVER) / 2, z, hx: 2.4, hy: (y - RIVER) / 2, hz: 2.6, kind: 0 }); }
-  blocks.push(...dress(blocks, Array.from({ length: 53 }, (_, i) => [0, 3, -HALF + i * 15] as const), 56, seed));
-  return { blocks, signs };
+  return { blocks: blocks.concat(dress(blocks, Array.from({ length: 53 }, (_, i) => [0, 3, -HALF + i * 15] as const), 56, seed, kit, spots)), signs };
 }
+
+/** what lights the houses round it: a sign as a tube of its height */
+export const signLamps = (signs: readonly Sign[]): Lamp[] => signs.map((s) => ({ x: s.x, y: s.y, z: s.z, hy: s.h / 2, hue: [(s.hue >> 16) / 255, ((s.hue >> 8) & 255) / 255, (s.hue & 255) / 255] as const }));
+/** the points he goes past, on what repeats and in the drawn city */
+export const wayPast = (isReal: boolean): (readonly [number, number, number])[] => isReal ? real.line.map((l) => [l[1], l[2] + 3, l[3]] as const) : Array.from({ length: 53 }, (_, i) => [0, 3, -HALF + i * 15] as const);
+// (the new towers come ready from a file, and nobody can build the gorge before it is here; without it the old ones stand)
+const made = NEW_TOWERS && typeof document !== 'undefined' ? await import('./gorge-ready').then((m) => m.ready()).catch((e: unknown) => { console.error('no new towers', e); return null; }) : null;
 
 export class CableGorge {
   readonly group = new THREE.Group();
@@ -94,8 +149,13 @@ export class CableGorge {
   /** where the drawn city stands now: its beginning, and from where on ahead nothing repeats */
   private readonly there = uniform(new THREE.Vector3(0, 0, 1e6)); private readonly at0 = new THREE.Vector3(); private readonly at1 = new THREE.Vector3(); private readonly ropes = new THREE.Group(); private bed: THREE.Mesh | null = null; private last: THREE.Object3D[] = [];
   private readonly every: { sign: Sign; real: boolean }[] = [];
-  constructor(private readonly look: CableLook, city = outline()) {
-    const own = realCity(); this.houses(city.blocks, false); this.signs(city.signs, false); this.last = [this.houses(own.blocks, true), this.signs(own.signs, true), this.glows(own.glows)]; this.river();
+  /** the catalogue's balconies, once they have come: on what repeats, and on the drawn city */
+  private hung: [Hung, Hung] | null = null;
+  constructor(private readonly look: CableLook, city?: ReturnType<typeof outline>) {
+    if (made && BALCONIES) void import('../look/catalogue/balconies').then((m) => m.openBalconies()).then((b) => { const on = (list: Spot[], isReal: boolean): Hung => { const h = hang(list, { ...b, air: this.air, place: (at, o) => this.stands(at, o, isReal), far: (c) => this.streets(c) }); this.group.add(h.group); return h; }; this.hung = [on(made.round.spots, false), on(made.real.spots, true)]; });
+    if (made) { this.packed(made.round.packs, false); this.signs(made.round.signs, false); this.last = [this.packed(made.real.packs, true), this.signs(made.real.signs, true), this.glows(made.real.glows)]; }
+    else { city ??= outline(); const own = realCity(); this.houses(city.blocks, false); this.signs(city.signs, false); this.last = [this.houses(own.blocks, true), this.signs(own.signs, true), this.glows(own.glows)]; }
+    this.river();
     const pylon = look.pylon(SECOND, -RIVER), n = Math.floor(ROUND / PYLONS); for (let i = 0; i < n; i++) { const m = i ? new THREE.Mesh(pylon.geometry, pylon.material) : pylon; m.castShadow = false; m.receiveShadow = false; this.pylons.push(m); this.group.add(m); }
     // (the ropes are the same everywhere along them, so they stand still too)
     for (const x of [0, SECOND]) { const r = look.ropes(-HALF, HALF, CABLE_CAR.roof + LINE_UP); r.position.set(x, -CABLE_CAR.roof - LINE_UP, 0); r.frustumCulled = false; this.ropes.add(r); } this.ropes.position.y = CABLE_CAR.roof + LINE_UP; this.group.add(this.ropes);
@@ -107,6 +167,7 @@ export class CableGorge {
     if (near) lineAt(e, at0); else at0.set(0, 0, 0);
     // (how far along z he has come: on the way down a metre of line is less than a metre of z)
     const z = near ? from + at0.z : drift.gone; this.t.value += dt; this.gone.value = ((z % ROUND) + ROUND) % ROUND; this.look.air.gone.value = z; this.there.value.set(-at0.x, -at0.y, near ? -at0.z : 1e6);
+    if (this.hung) { const at = this.there.value; this.hung[0].update({ x: 0, y: 3 - at.y, z: this.gone.value }, ROUND); this.hung[1].group.visible = near; if (near) this.hung[1].update({ x: -at.x, y: 3 - at.y, z: -at.z }); }
     for (const o of this.last) o.visible = near; if (this.bed) { this.bed.position.y = near ? real.river - at0.y : RIVER; this.bed.scale.x = near ? 4 : 1; }
     // the ropes lie along the line where he hangs on it
     if (near && e > 0) { lineAt(e + 9, at1).sub(lineAt(Math.max(0, e - 9), this.tmp)); this.ropes.rotation.x = -Math.atan2(at1.y, Math.max(1, at1.z)); } else this.ropes.rotation.x = 0;
@@ -127,6 +188,17 @@ export class CableGorge {
   private stands(A: N, own: N, isReal: boolean): N { if (isReal) return own.add(A.xyz).add(this.there); const z: N = this.at(A.z), on: N = step(z, (this.there as N).z.sub(105)); return own.add(vec3(A.x, A.y.add((this.there as N).y), z)).mul(on).add(vec3(0, -5000, 0).mul(float(1).sub(on))); }
   /** into the haze, by how far off and how deep down */
   private far(c: N): N { const d: N = length((positionWorld as N).sub(cameraPosition)), low: N = smoothstep(-60, -240, positionWorld.y).mul(0.35).mul(this.air.thick), k: N = float(1).sub(exp(d.div(-330).mul(this.air.thick))).add(low).clamp(0, 1), gone: N = smoothstep(HALF * 0.72, HALF * 0.97, abs(positionWorld.z)); return mix(mix(c, this.air.haze, k.mul(0.93)), behind(this.air, normalize((positionWorld as N).sub(cameraPosition))), gone); }
+  /** The night market's light in the haze round it, along the whole way from the eye to what one looks at: one sees far off where the ride goes. Close to it, its own lamps do that */
+  private ahead(): N {
+    const eye: N = cameraPosition, to: N = (positionWorld as N).sub(eye), l: N = length(to), way: N = to.div(l), hall: N = (this.there as N).add(vec3(-16.3, real.square[1] + 6, 295.7)).sub(eye), off: N = length(hall), by: N = length(way.mul(dot(hall, way).clamp(0, l)).sub(hall));
+    return vec3(1, 0.44, 0.19).mul(exp(by.div(-24)).mul(0.75).add(exp(by.div(-75)).mul(0.2))).mul(exp(off.div(-480))).mul(smoothstep(30, 130, off)).mul(this.air.power);
+  }
+  /** Far below there are streets with their lamps on: what stands there gets their warm light, and so does the haze over them, here more and there less */
+  private streets(c: N): N {
+    const p: N = positionWorld, z: N = p.z.add(this.gone), low: N = smoothstep(-12, -120, p.y), some: N = (mx_noise_float(vec3(p.x.div(34), p.y.div(60), z.div(34))) as N).mul(0.9).add(0.55).clamp(0.08, 1.2), hue: N = mix(vec3(1, 0.5, 0.2), vec3(1, 0.2, 0.42), smoothstep(0.25, 0.5, mx_noise_float(vec3(p.x.div(70), 5, z.div(70))) as N)), by: N = length(p.sub(cameraPosition)), up: N = low.mul(some).mul(this.air.power);
+    return this.far(c.mul(vec3(1, 1, 1).add(hue.mul(up).mul(5)))).add(hue.mul(up).mul(float(1).sub(exp(by.div(-210)))).mul(0.62)).add(this.ahead());
+  }
+  private packed(packs: readonly Packed[], isReal: boolean): THREE.Mesh { const mesh = towersOf(packs, { air: this.air, place: (at, own) => this.stands(at, own, isReal), far: (c) => this.streets(c) }); this.group.add(mesh); return mesh; }
   private houses(list: readonly Block[], isReal: boolean): THREE.Mesh {
     const n = list.length, box = new THREE.BoxGeometry(2, 2, 2), g = new THREE.InstancedBufferGeometry(), at = new Float32Array(n * 4), size = new Float32Array(n * 4), turn = new Float32Array(n * 2), tint = new Float32Array(n * 3); g.index = box.index; for (const k of ['position', 'normal']) g.setAttribute(k, box.attributes[k]); g.instanceCount = n;
     list.forEach((b, i) => { at.set([b.x, b.y, b.z, (i * 0.6180339) % 1], i * 4); size.set([b.hx, b.hy, b.hz, b.kind ?? 1], i * 4); turn.set([Math.cos(b.yaw ?? 0), Math.sin(b.yaw ?? 0)], i * 2); const q = (i * 0.6180339) % 1; tint.set(b.hue ? b.hue.map((c) => c * 0.5) : [0.17 + 0.07 * q, 0.17 + 0.03 * q, 0.18 - 0.01 * q], i * 3); }); g.setAttribute('iTurn', new THREE.InstancedBufferAttribute(turn, 2)); g.setAttribute('iTint', new THREE.InstancedBufferAttribute(tint, 3)); g.setAttribute('iAt', new THREE.InstancedBufferAttribute(at, 4)); g.setAttribute('iSize', new THREE.InstancedBufferAttribute(size, 4));
@@ -154,7 +226,7 @@ export class CableGorge {
     list.forEach((q, i) => { at.set([q.x, q.y, q.z, q.r], i * 4); c.setHex(q.hue).toArray(hue, i * 4); hue[i * 4 + 3] = q.k; }); g.setAttribute('iAt', new THREE.InstancedBufferAttribute(at, 4)); g.setAttribute('iHue', new THREE.InstancedBufferAttribute(hue, 4));
     const m = new THREE.MeshBasicNodeMaterial({ fog: false, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }), A: N = attribute('iAt', 'vec4'), H: N = varying(attribute('iHue', 'vec4')), P: N = positionGeometry, mid: N = A.xyz.add(this.there), to: N = normalize((cameraPosition as N).sub(mid)), side: N = normalize(cross(vec3(0, 1, 0), to)), up: N = cross(to, side);
     m.positionNode = mid.add(side.mul(P.x.mul(A.w))).add(up.mul(P.y.mul(A.w))) as never; const u: N = varying((P as N).xy), d: N = length(u);
-    m.colorNode = H.rgb.mul(H.a).mul(smoothstep(0.24, 0.16, d).mul(step(0.9, H.a)).mul(1.6).add(pow(max(float(1).sub(d), 0), 2.4).mul(0.5))).mul(this.air.power).mul(exp(length((positionWorld as N).sub(cameraPosition)).div(-260))) as never;
+    m.colorNode = H.rgb.mul(H.a).mul(smoothstep(0.24, 0.16, d).mul(step(0.9, H.a)).mul(1.6).add(pow(max(float(1).sub(d), 0), 2.4).mul(0.5))).mul(this.air.power).mul(mix(exp(length((positionWorld as N).sub(cameraPosition)).div(-260)), exp(length((positionWorld as N).sub(cameraPosition)).div(-900)).mul(1.3), varying(step(24, A.w)))) as never;
     const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; mesh.renderOrder = 1; this.group.add(mesh); return mesh;
   }
   private river(): void {
