@@ -54,7 +54,7 @@ export const PLAN: StreetPlan = {
     // (a front over 9.5 m long is drawn as several houses, and the wall between two of them stood in the hall. So the theatre is one, as wide as its hall, with a wing on either side)
     { id: 'theatre west', left: [-8, 0], right: [-4.75, 0], foot: [0, 0], top: 9, deep: 10, ground: 'blank', doors: [] }, { id: 'theatre east', left: [4.75, 0], right: [8, 0], foot: [0, 0], top: 9.2, deep: 10, ground: 'blank', doors: [] },
     { id: 'theatre', left: [-4.75, 0], right: [4.75, 0], foot: [0, 0], top: 9.5, deep: 10, ground: 'blank', clear: [1.95, 7.55], doors: [{ id: 'red door', at: 4.75, y: 0, wide: 2.3, high: 2.9, open: false, through: true }] },
-    house('w0', -1, 0.3, shelf, 0, 0, 7.5, 'blank'), house('e0', 1, 0.3, shelf, 0, 0, 8.5, 'blank'),
+    house('w0', -1, 0.3, shelf, 0, 0, 7.5, 'blank'), house('e0', 1, 0.3, shelf, 0, 0, 8.5, 'blank', [shut('to the terrace', 1.5, 0)]),
     house('w1', -1, shelf, 8.2, 0, -2.5, 9, 'homes'), house('e1', 1, shelf, 8.8, 0, -2.8, 7.6, 'homes'),
     house('w2', -1, 8.2, middle.z, -2.5, middle.y, 6.4, 'homes'), house('e2', 1, 8.8, middle.z, -2.8, middle.y, 8.8, 'homes'),
     house('w3', -1, middle.z, middle.to, middle.y, middle.y, 5.2, 'homes', [shut('the emptied house', 3.4, middle.y)]), house('e3', 1, middle.z, middle.to, middle.y, middle.y, 3.8, 'shops', [shut('e3 door', 5.8, middle.y)]),

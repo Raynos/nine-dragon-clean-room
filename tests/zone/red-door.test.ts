@@ -1,0 +1,48 @@
+// Red Door on the city's floors: every spot of its card stands inside it and clear of what was put there by hand, and nobody of its people stands in a
+// thing, walks through one, or stands on another's feet.
+import { expect, test } from 'vitest';
+import { card } from '../../src/districts/red-door/card';
+import { load, MORE, TERRACE_PLAN } from '../../src/districts/red-door/look';
+import { people } from '../../src/districts/red-door/people';
+import { inside } from '../../src/zone/city/district';
+
+const looks = await load(), stands = looks.ground!.solids!;
+/** m from a point on the ground to a turned box, 0 inside it */
+const off = (x: number, z: number, b: (typeof stands)[number]): number => {
+  const a = 2 * Math.atan2(b.rot!.y, b.rot!.w), c = Math.cos(a), s = Math.sin(a), dx = x - b.x, dz = z - b.z;
+  return Math.hypot(Math.max(0, Math.abs(dx * c - dz * s) - b.hx), Math.max(0, Math.abs(dx * s + dz * c) - b.hz));
+};
+const low = stands.filter((b) => b.y - b.hy < 193.6);
+test('its spots are inside it and clear of its own things', () => {
+  for (const [name, { at }] of Object.entries(card.spots)) {
+    expect([name, inside({ ...at, hx: 0, hy: 0, hz: 0 }, card.box)]).toEqual([name, true]);
+    for (const b of low) expect(off(at.x, at.z, b), name).toBeGreaterThan(0.45);
+  }
+});
+test('its people have room, and those who walk have a free way', () => {
+  people.stands.forEach((p, i) => {
+    for (const q of people.stands.slice(i + 1)) expect(Math.hypot(p.at.x - q.at.x, p.at.z - q.at.z), `${p.id} and ${q.id}`).toBeGreaterThan(0.7);
+    if (p.role !== 'sitter' && p.role !== 'vendor') for (const b of low) expect(off(p.at.x, p.at.z, b), p.id).toBeGreaterThan(0.2);
+  });
+  for (const { id, along } of people.rounds) along.slice(1).forEach((b, i) => {
+    const a = along[i]!; for (let k = 0; k <= 1; k += 0.05) {
+      const x = a.x + (b.x - a.x) * k, z = a.z + (b.z - a.z) * k; for (const q of low) expect(off(x, z, q), `${id} at ${i} + ${k.toFixed(2)}`).toBeGreaterThan(0.25);
+      for (const p of people.stands) expect(Math.hypot(p.at.x - x, p.at.z - z), `${id} past ${p.id}`).toBeGreaterThan(0.55);
+    }
+  });
+});
+test('whoever walks from one end to the other stays in what is open', () => {
+  const open = (p: { x: number; y: number; z: number }): boolean => card.walk!.some(({ min, max }) => p.x >= min.x - 0.5 && p.x <= max.x + 0.5 && p.y >= min.y && p.y <= max.y && p.z >= min.z - 0.5 && p.z <= max.z + 0.5);
+  for (const [name, { at }] of Object.entries(card.spots)) expect(open(at), name).toBe(true);
+  for (const { way } of [TERRACE_PLAN, ...MORE]) way.slice(1).forEach((b, i) => { const a = way[i]!.at; for (let k = 0; k <= 1; k += 0.05) { const p = { x: a[0] + (b.at[0] - a[0]) * k, y: a[1] + (b.at[1] - a[1]) * k, z: a[2] + (b.at[2] - a[2]) * k }; expect(open(p), JSON.stringify(p)).toBe(true); } });
+});
+test('the tower\'s gang stands in its camp, a stride apart, and out of the way of those who live there', () => {
+  const [camp] = looks.zone!.camps, { min, max } = camp!.box;
+  for (const band of camp!.bands) band.forEach((f, i) => {
+    expect(f.at.x > min.x && f.at.x < max.x && f.at.z > min.z && f.at.z < max.z).toBe(true); for (const g of band.slice(i + 1)) expect(Math.hypot(f.at.x - g.at.x, f.at.z - g.at.z)).toBeGreaterThan(1.2);
+    for (const p of [...people.stands.map((q) => q.at), ...people.rounds.flatMap((r) => r.along)]) expect(Math.hypot(f.at.x - p.x, f.at.z - p.z)).toBeGreaterThan(8);
+  });
+});
+test('nobody stands behind a shut gate, and its gates face away from him', () => {
+  for (const w of card.ways!) for (const { at } of Object.values(card.spots)) expect((at.x - w.at.x) * Math.sin(w.facing) + (at.z - w.at.z) * Math.cos(w.facing) < -1 || Math.hypot(at.x - w.at.x, at.z - w.at.z) > 6, JSON.stringify([w.at, at])).toBe(true);
+});

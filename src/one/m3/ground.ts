@@ -2,6 +2,7 @@
 // Night Porter. Up at the red door nobody bothers him.
 import type { Free } from '../../../pages/one/types';
 import type { Foe } from '../../foes/foe';
+import { OPEN } from '../../districts/red-door/open';
 import { OWN } from '../../foes/kinds';
 import { sergeant } from '../../kit/sergeant';
 import type { Finds } from '../../zone/finds';
@@ -47,7 +48,8 @@ export const GROUND: Ground = {
     { id: 'red-thread', name: 'Red Thread', from: 19, to: 2, days: 6, at: ['wall', 'corner'], level: 6, foe: { kind: 'rope_dart', variant: 'red_thread', facing: PI }, spots: { wall: at(2.2, 24), corner: at(-2.2, 25.8) } },
   ],
   // (between the red door and the guardian east of it: the west of the shelf and the rest of the east belong to the side stories)
-  ways: [{ id: 'to-night-market', from: { x: 1.9, y: 0.05, z: 0.6 }, name: 'Night Market', to: 'night-market', spot: 'west' }],
+  ways: [{ id: 'to-night-market', from: { x: 1.9, y: 0.05, z: 0.6 }, name: 'Night Market', to: 'night-market', spot: 'west' },
+    ...(OPEN ? [{ id: 'to-terrace', from: { x: 3.7, y: 0.05, z: 1.8 }, name: 'the terrace', to: 'city', spot: 'red-door/stair' }] : [])],
   trouble: { spots: [8.6, 23, 29.4], ends: [5, 42], floor: groundAt, half: 4.4, man: ROLES.right, thief: ROLES.left },
   missions: at(0, 0.6), spots: { /* (out on the landing: beside the door a stone guardian fills the lens) */ 'red-door': { at: at(0, 2.7), facing: 0 }, /** below the stair, between the rares' ground and the patrol's */ foot: { at: at(-1.4, 31.8), facing: PI } },
   jobs: [
