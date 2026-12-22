@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T05:11:55.528940+00:00",
+  "updated": "2026-12-22T05:16:40.441109+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1609,10 +1609,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rooftop-garden",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-garden-pear-guild-nursery-trough-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rooftop-garden"
+      ]
     },
     {
       "id": "pear-garden.weathered-orchard-trellis",
@@ -2087,10 +2090,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/temple-shrine",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-temple-street-four-blessings-offering-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/temple-shrine"
+      ]
     },
     {
       "id": "temple-street.fortune-stick-vessel",
@@ -4557,10 +4563,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-roof-water-goods",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-heron-14-refill-rack-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-roof-water-goods"
+      ]
     },
     {
       "id": "water-tower-village.roof-basin",
@@ -5756,10 +5765,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-carp-moon-gallery",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-glass-market-carp-moon-fan-screen-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-carp-moon-gallery"
+      ]
     },
     {
       "id": "glass-market.glass-tile-mosaic",
@@ -18710,10 +18722,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-station",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-last-claim-shelf-ghost-station-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-station"
+      ]
     },
     {
       "id": "ghost-station.station-bench",
@@ -23778,10 +23793,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windowkeepers-arcade",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windowkeepers-arcade-jade-rain-scallop-canopy-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windowkeepers-arcade"
+      ]
     },
     {
       "id": "ultra-windowkeepers-arcade.blue-wave-drip-sill",
@@ -27534,10 +27552,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-steps-entry",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-steps-petalwake-cedar-transom-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-steps-entry"
+      ]
     },
     {
       "id": "ultra-heron-steps-entry.heron-steps-address",
@@ -29426,6 +29447,131 @@
     }
   ],
   "packs": [
+    {
+      "name": "Eighteen Steps • Jade Rain scallop canopy",
+      "desc": "Independent glazed tile geometry, authentic standing seams, wet patinated copper fringe and original dark open iron brackets. Same mount plane and donor envelope, with a real standalone player-approach view and a separate neutral-wall placement test.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windowkeepers-arcade-jade-rain-scallop-canopy-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-windowkeepers-arcade-jade-rain-scallop-canopy-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-windowkeepers-arcade-jade-rain-scallop-canopy-v2-2.webp",
+        "previews/ultra-windowkeepers-arcade-jade-rain-scallop-canopy-v2-3.webp",
+        "previews/ultra-windowkeepers-arcade-jade-rain-scallop-canopy-v2-4.webp",
+        "previews/ultra-windowkeepers-arcade-jade-rain-scallop-canopy-v2-5.webp",
+        "previews/ultra-windowkeepers-arcade-jade-rain-scallop-canopy-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Four Blessings Offering • Temple Street carved tray",
+      "desc": "A standalone dark-blue porcelain citrus platter replacing the exact fruit plate component previously bundled in Temple Street’s shrine ensemble. Four sculpted fruits have fitted bases, shaped stems and modeled leaves; the rounded plate keeps original local dimensions.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-temple-street-four-blessings-offering-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-temple-street-four-blessings-offering-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-temple-street-four-blessings-offering-v2-2.webp",
+        "previews/ultra-temple-street-four-blessings-offering-v2-3.webp",
+        "previews/ultra-temple-street-four-blessings-offering-v2-4.webp",
+        "previews/ultra-temple-street-four-blessings-offering-v2-5.webp",
+        "previews/ultra-temple-street-four-blessings-offering-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Pear Garden • Pear Guild No. 04 nursery trough",
+      "desc": "Canonical RG04 raised garden trough recut as weather-brushed jade cedar with fitted copper pulls, genuine three-bay hollow and three modeled herb forms. The original near envelope and ground pivot are preserved. Native checks confirm 189 dry-floor and 189 soil hits per tier and visible timber handles are physically attached. Nine native WebGL shots include dry shell and explicitly far-to-far original comparison.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-garden-pear-guild-nursery-trough-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pear-garden-pear-guild-nursery-trough-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pear-garden-pear-guild-nursery-trough-v2-2.webp",
+        "previews/ultra-pear-garden-pear-guild-nursery-trough-v2-3.webp",
+        "previews/ultra-pear-garden-pear-guild-nursery-trough-v2-4.webp",
+        "previews/ultra-pear-garden-pear-guild-nursery-trough-v2-5.webp",
+        "previews/ultra-pear-garden-pear-guild-nursery-trough-v2-6.webp",
+        "previews/ultra-pear-garden-pear-guild-nursery-trough-v2-7.webp",
+        "previews/ultra-pear-garden-pear-guild-nursery-trough-v2-8.webp",
+        "previews/ultra-pear-garden-pear-guild-nursery-trough-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Last Claim Shelf • Ghost Station",
+      "desc": "The original Ghost Station lost-property shelf remastered as a complete standalone fixture: softened cloth and leather cases with actual open handles, real paper ties, fitted timber, and a clearer original bilingual notice. Three geometry tiers share the original local envelope and preview placement.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-last-claim-shelf-ghost-station-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-last-claim-shelf-ghost-station-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-last-claim-shelf-ghost-station-v2-2.webp",
+        "previews/ultra-last-claim-shelf-ghost-station-v2-3.webp",
+        "previews/ultra-last-claim-shelf-ghost-station-v2-4.webp",
+        "previews/ultra-last-claim-shelf-ghost-station-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Petalwake • lotus-ray cedar transom",
+      "desc": "Eighteen Steps openwork entry transom remastered as a genuine carved cedar fan, with bent petals, mirrored jade pins, and a pegged frame. Three actual GLBs preserve original frame dimensions and wall datum. A native sample tests 3,312 physical sight rays per face; original address plaque is fixture context only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-steps-petalwake-cedar-transom-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-heron-steps-petalwake-cedar-transom-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-heron-steps-petalwake-cedar-transom-v2-2.webp",
+        "previews/ultra-heron-steps-petalwake-cedar-transom-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Carp Moon Fan Screen • Glass Market shop divider",
+      "desc": "A freestanding leaded glass storefront screen with eight curved fanlight panes, a two-sided cast carp emblem, actual translucent main glazing and shaped bronze mounting shoes. Retains original width, set depth and near silhouette across all three detail tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-glass-market-carp-moon-fan-screen-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-glass-market-carp-moon-fan-screen-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-glass-market-carp-moon-fan-screen-v2-2.webp",
+        "previews/ultra-glass-market-carp-moon-fan-screen-v2-3.webp",
+        "previews/ultra-glass-market-carp-moon-fan-screen-v2-4.webp",
+        "previews/ultra-glass-market-carp-moon-fan-screen-v2-5.webp",
+        "previews/ultra-glass-market-carp-moon-fan-screen-v2-6.webp",
+        "previews/ultra-glass-market-carp-moon-fan-screen-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Blue Heron 14 — Water Tower Village Refill Rack",
+      "desc": "A human-use Water Tower Village rack with six hollow slip-painted ceramic jugs, two pegged cedar shelves, rear joinery and an original co-op plaque. Real vessel openings, all six shelf contacts, and original shelf placements verified across three independently rebuilt GLB tiers. Four authentic browser captures and like-for-like comparison with the original.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-heron-14-refill-rack-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-blue-heron-14-refill-rack-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-blue-heron-14-refill-rack-v2-2.webp",
+        "previews/ultra-blue-heron-14-refill-rack-v2-3.webp",
+        "previews/ultra-blue-heron-14-refill-rack-v2-4.webp",
+        "previews/ultra-blue-heron-14-refill-rack-v2-5.webp"
+      ]
+    },
     {
       "name": "Weirglass 09 — Rain Works Observation Port",
       "desc": "Rain Works wall-mounted gauge: a genuinely transmissive, closed glass lens, physically recessed cast readout and waterline, rubbed jade enamel, seated hex fasteners and original service plaque. Three checked detail tiers match the old placement envelope within 0.28 mm. Real mount view, detail views, a matched original donor, and a WebGL optical test that toggles the glass alone.",

@@ -1,0 +1,140 @@
+{
+  "near": {
+    "authoredBackDiagonalBracesContactPosts": 34,
+    "authorXYZBounds": [
+      [
+        -0.7300000190734863,
+        -0.3100000023841858,
+        0.0
+      ],
+      [
+        0.7300000190734863,
+        0.3100000023841858,
+        1.531999945640564
+      ]
+    ],
+    "signedDonorBoundsDeltaMM": [
+      0.0,
+      0.0,
+      0.0,
+      6e-05,
+      0.0,
+      0.0
+    ],
+    "triangles": 23078,
+    "zeroDegenerate": true,
+    "sampledShelfHeightMaxDriftMM": 0.0,
+    "shelfSurfaceSamplesCompared": 56,
+    "originalGradeSamples": 4,
+    "trueHollowMouthFloorRaysAcrossSixJugs": 30,
+    "mouthToCavityDepthMM": [
+      500.34,
+      501.85,
+      490.59,
+      483.27,
+      522.88,
+      487.5
+    ],
+    "sixJugFootToShelfContactTrianglePairs": [
+      94,
+      72,
+      96,
+      96,
+      74,
+      88
+    ],
+    "unblockedBetweenJugsRays": 12
+  },
+  "mid": {
+    "authoredBackDiagonalBracesContactPosts": 34,
+    "authorXYZBounds": [
+      [
+        -0.7300000190734863,
+        -0.3100000023841858,
+        0.0
+      ],
+      [
+        0.7300000190734863,
+        0.3100000023841858,
+        1.531999945640564
+      ]
+    ],
+    "signedDonorBoundsDeltaMM": [
+      0.0,
+      0.0,
+      0.0,
+      6e-05,
+      0.0,
+      0.0
+    ],
+    "triangles": 17334,
+    "zeroDegenerate": true,
+    "sampledShelfHeightMaxDriftMM": 0.0,
+    "shelfSurfaceSamplesCompared": 56,
+    "originalGradeSamples": 4,
+    "trueHollowMouthFloorRaysAcrossSixJugs": 30,
+    "mouthToCavityDepthMM": [
+      500.34,
+      501.85,
+      490.59,
+      483.27,
+      522.88,
+      487.5
+    ],
+    "sixJugFootToShelfContactTrianglePairs": [
+      70,
+      56,
+      74,
+      78,
+      58,
+      70
+    ],
+    "unblockedBetweenJugsRays": 12
+  },
+  "far": {
+    "authoredBackDiagonalBracesContactPosts": 34,
+    "authorXYZBounds": [
+      [
+        -0.7300000190734863,
+        -0.3100000023841858,
+        0.0
+      ],
+      [
+        0.7300000190734863,
+        0.3100000023841858,
+        1.531999945640564
+      ]
+    ],
+    "signedDonorBoundsDeltaMM": [
+      0.0,
+      0.0,
+      0.0,
+      6e-05,
+      0.0,
+      0.0
+    ],
+    "triangles": 9558,
+    "zeroDegenerate": true,
+    "sampledShelfHeightMaxDriftMM": 0.0,
+    "shelfSurfaceSamplesCompared": 56,
+    "originalGradeSamples": 4,
+    "trueHollowMouthFloorRaysAcrossSixJugs": 30,
+    "mouthToCavityDepthMM": [
+      500.34,
+      501.85,
+      490.59,
+      483.27,
+      522.88,
+      487.5
+    ],
+    "sixJugFootToShelfContactTrianglePairs": [
+      54,
+      44,
+      56,
+      56,
+      46,
+      52
+    ],
+    "unblockedBetweenJugsRays": 12
+  }
+}

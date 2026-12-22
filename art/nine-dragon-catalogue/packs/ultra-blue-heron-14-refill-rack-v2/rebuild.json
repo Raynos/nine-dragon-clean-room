@@ -1,0 +1,14 @@
+{
+  "near": {
+    "sha256": "0c08a2d7cdfc8b8178b2a07339372abe2932604116177f62c5e6b975b3c1ded7",
+    "byteIdentical": true
+  },
+  "mid": {
+    "sha256": "b2f323940fa89cb2a809459c0ddaba0b64295375ba8df51959a01258496fff22",
+    "byteIdentical": true
+  },
+  "far": {
+    "sha256": "7b0836cdd4ea62f7a601240742b0d7c04e5e2632f71f3685d8e3224f8d587715",
+    "byteIdentical": true
+  }
+}

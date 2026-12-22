@@ -1,0 +1,11 @@
+{
+ "canonicalTarget":"water-tower-village.water-jug-rack",
+ "donorPack":"ultra-roof-water-goods",
+ "donorRuntimeArchiveGitBlob":"12cf71be6cbbff7286ede7e086ae94c79bea61a9",
+ "donorNearFile":"models/water-jug-rack-near.glb",
+ "donorNearSHA256":"4e707f49be6b2232294dfafbe1f7ee72bbc9f511fc2082fb21ffbb301cfef741",
+ "GLTFEnvelopeM":[[-0.73,0,-0.31],[0.73,1.532,0.31]],
+ "shelfWorktopHeightsM":[0.210,0.860],
+ "axes":"Source Z-up; GLB Y-up, front +Z. Copy donor origin, heading and scale.",
+ "integration":"Standalone art with six stationary, empty jugs. No separate physics objects, game collider, fluid or water-quality claims."
+}
