@@ -23,7 +23,7 @@ same outline. Any other change goes through the skeleton's owner.
 
 | Piece                  | Height       | Size                                |
 |------------------------|--------------|-------------------------------------|
-| Valley floor           | -186         | gorge 140 wide, arms 145, bowl 230  |
+| Valley floor           | -186         | gorge 152 wide, arms 145, bowl 230  |
 | Open river             | bed -190     | 16 wide, down the west of the gorge |
 | The fall               | -190 to -240 | 28 wide, at x -80, z 12             |
 | Its mouth              | open to sky  | z 12 to 46                          |
@@ -42,7 +42,7 @@ see: the whole valley floor is at one height, level with the upper river.
 
 | Tower     | Middle x, z | Radius | From, to     | Streets inside       |
 |-----------|-------------|-------:|--------------|----------------------|
-| Main      | 2, 4        |     50 | -186 to -21  | 8, from -150 to -24  |
+| Main      | 2, 4        |     50 | -186 to -36  | 7, from -150 to -39  |
 | Gauge     | 0, -140     |     30 | -186 to +129 | one spiral, climbing |
 |           |             |        |              | 23 m each turn       |
 | West      | -126, 122   |     34 | -186 to -62  | 5, from -168 to -86  |
@@ -50,10 +50,15 @@ see: the whole valley floor is at one height, level with the upper river.
 | New Tower | 120, 140    |     45 | 0 to +215    | the upper city's     |
 
 - **The main tower's middle stays clear** for 14 m each way from its axis, from
-  -246 to the sky. Only the train crosses it, 49 m above the rim.
+  -246 to the sky. Only the train crosses it, 64 m above the rim.
 - **The New Tower stands on the Drum.** The Drum ends in a ring of concrete
   5.5 m deep, from radius 24 to 46. Its top is 0 m. The road to the east gate
-  runs through the New Tower's ground floor, so keep that open to +7.
+  runs through the New Tower's ground floor, so keep that open to +5.
+- **The New Tower must be light:** a steel frame of 3 kN per cubic metre, on
+  short walls up to +5 and a solid ring beam from +5 to +9.5. A concrete New
+  Tower fails at twice its load.
+- **Homes in the towers** hang between the inside walls. They must not press on
+  the street slab or touch the ring beams above them.
 - **The Gauge and the main tower** have feet down to -246 on the side by the
   station hall.
 
@@ -65,14 +70,15 @@ The railway and the cross street share one line of tall legs, along z -0.7.
 |--------------------|-------:|-------------------------------------------|
 | Railway            |    +28 | tunnel at x -203 to tunnel at x 201,      |
 |                    |        | dead straight                             |
-| Cross street       |    -24 | west wall, main tower's rim, east wall    |
+| Cross street       |    -39 | west wall, main tower's rim, east wall    |
 | Low street, west   |    -90 | main tower to the west wall               |
 | Low street, east   |   -110 | main tower to the east wall               |
-| Great arch         |  +87.8 | wall to wall at z -61, 20 wide            |
+| Great arch         |  +87.8 | wall to wall at z -61, 20 wide, on two    |
+|                    |        | trussed steel ribs                        |
 | Arch to Gauge      |  +87.8 | roofed, 39 m                              |
 | High bridge, west  |  +70.5 | Gauge to the west wall's houses           |
 | High bridge, east  |    +81 | Gauge to the east shelf at 80             |
-| Three spur bridges |        | main tower to the spur: -24, -72, -130    |
+| Three spur bridges |        | main tower to the spur: -39, -72, -130    |
 | West road          |      0 | start, over the west tower's mouth, wall  |
 | East road          |      0 | start, through the New Tower's foot, wall |
 | Street at 0        |      0 | along both walls and over the dam         |
@@ -86,18 +92,18 @@ rock, with a square of street on top. Bring your street to it at that height.
 
 | Bridge          | Lands at x, z | Height | District      |
 |-----------------|---------------|-------:|---------------|
-| Cross street, W | -139, -22     |    -24 | Kitchen Line  |
-| Cross street, E | 138, -22      |    -24 | Red Door      |
-| Low street, W   | -114, -8      |    -90 | Temple Street |
+| Cross street, W | -139, -21     |    -39 | Kitchen Line  |
+| Cross street, E | 138, -22      |    -39 | Red Door      |
+| Low street, W   | -115, -8      |    -90 | Temple Street |
 | Low street, E   | 113, -7       |   -110 | Red Door      |
-| Main tower, W   | -68, -53      |   -150 | Coffin Row    |
-| Main tower, W   | -75, -59      |   -110 | Coffin Row    |
+| Main tower, W   | -75, -59      |   -150 | Coffin Row    |
+| Main tower, W   | -81, -64      |   -110 | Coffin Row    |
 | Main tower, E   | 75, -35       |   -150 | Red Door      |
 | Main tower, E   | 81, -20       |   -130 | Red Door      |
 | Main tower, E   | 76, -57       |    -72 | Hum Street    |
-| Gauge, W        | -60, -148     |   -137 | Coffin Row    |
-| Gauge, W        | -60, -132     |    -92 | Coffin Row    |
-| Gauge, W        | -66, -167     |    -44 | Coffin Row    |
+| Gauge, W        | -72, -150     |   -136 | Coffin Row    |
+| Gauge, W        | -72, -131     |    -91 | Coffin Row    |
+| Gauge, W        | -78, -173     |    -44 | Coffin Row    |
 | Gauge, E        | 56, -147      |   -149 | Hum Street    |
 | Gauge, E        | 59, -132      |   -102 | Hum Street    |
 | Gauge, E        | 66, -167      |    -35 | Hum Street    |
@@ -111,6 +117,16 @@ rock, with a square of street on top. Bring your street to it at that height.
 | Drum, W         | 63, 145       |   -124 | Sparrow Town  |
 | Drum, W         | 50, 133       |    -80 | Sparrow Town  |
 | Drum, W         | 55, 160       |    -28 | Sparrow Town  |
+| High bridge, W  | -121, -156    |    +70 | Hanging Vill. |
+
+## The start
+
+The start is a stone tongue off the spur's tip, from z 83 to 74. It steps down
+0.2 m five times and narrows from 5.5 m to 2.1 m. There is no rail on its west
+side, only a slack rope at shin height across the point. The player stands at
+-9.1, 0, 75.6, two metres back, and looks 22 degrees down. From there they see
+the fall, four rings of the main tower, the train over its mouth, the arch, the
+four towers and the New Tower to floor 40 and above.
 
 ## Where the two halves meet
 
@@ -119,8 +135,8 @@ the places in this table.
 
 | Place              | At x, z   | Goes down to     | Goes up to       |
 |--------------------|-----------|------------------|------------------|
-| Stairs, W gorge    | -70, -186 | -186             | +200             |
-| Stairs, W bowl     | -87, -30  | -186             | +200             |
+| Stairs, W gorge    | -82, -186 | -186             | +200             |
+| Stairs, W bowl     | -91, -30  | -186             | +200             |
 | Stairs, W arm      | -203, 186 | -186             | +150             |
 | Stairs, E gorge    | 70, -104  | -186             | +205             |
 | Stairs, E bowl     | 128, 34   | -186             | +145             |
@@ -128,7 +144,7 @@ the places in this table.
 | The spur's hall    | 1, 114    | ten floors, -186 | the start square |
 | Gauge spiral       | 0, -140   | -186             | +129             |
 | Drum and New Tower | 120, 140  | -186             | +215             |
-| Main tower's lift  | 2, 4      | -150             | -24              |
+| Main tower's lift  | 2, 4      | -150             | -39              |
 | Cable car          | -26, 163  | none             | 225, -80 at +152 |
 
 Each stair is a strip of wall 15 m wide. Its x and z are where it meets the
@@ -198,8 +214,11 @@ where its plan put them:
 
 | What                         | Where                                      |
 |------------------------------|--------------------------------------------|
-| Red Door block, level 6      | x 173, z 39, 24 by 14, from -58 to -8,     |
-|                              | clear all round                            |
+| Red Door block, level 6      | x 173, z 39, 24 by 14, from -58 to -8.     |
+|                              | Homes may stand 4 m from its two ends.     |
+|                              | Front and back stay clear for 12 m         |
+| Legs of the great arch       | x -124 to -98 and 88 to 110, z -73 to -49, |
+|                              | from the shelf up to 0 m                   |
 | Station hall                 | x -70 to -36, z -175 to -45, below -203    |
 | Round hall                   | under the main tower, radius 30, below -198|
 | Six storeys at most          | valley floor above the station hall        |
@@ -285,6 +304,155 @@ begin('under')          # or 'upper': your own dice, your own name on each piece
 Copy the folder before you draw or test, so that two builds never write over each
 other. Send back only your own file.
 
-## What is proved
+## Where this stands
 
-@@PROOF@@
+Written on 22 December 2026, for whoever takes the skeleton over.
+
+### The wind rule
+
+The collapse tester blows on every face that nothing touches, including the
+faces inside rooms and inside hollow towers. For these towers that is four to
+eight times too much. So the wind is scaled for each structure tested alone:
+
+- **Pressure:** 3.7 kPa at the top of the cube and a little less lower down,
+  times the tester's own shape factor.
+- **Area:** the outline of the structure seen from the side the wind comes from.
+- **Why:** a storm pushes on a building's outline. It does not push again on
+  every inside wall.
+- **The unscaled wind was not passed.** For the Drum with the New Tower the
+  tester alone would push 926 MN. The scaled push is 150 MN.
+- **Margin: none proved.** At the scaled wind the real Drum loses 23 blocks,
+  all small. At 1.25 times it loses 139, with 15 pieces of outer wall. At twice
+  the wind, three quarters of it falls.
+
+`fair_wind()` in `teststand.py` does this. `raw=1` turns it off.
+
+### Last test of each part
+
+Each part was tested alone, on rock, with crowds and full typhoon. "Broke"
+counts tester blocks. The tester breaks a joint at 100% of its strength. The aim
+is to stay under 60%, and no part below meets that aim everywhere yet.
+
+| Part                 | Blocks | Normal load      | Twice the load      |
+|----------------------|-------:|------------------|---------------------|
+| Great arch           |    627 | stands, 0 broke  | stands, 0 broke     |
+| West tower           |  1,654 | stands, 0 broke  | 16 broke            |
+| Main tower           |  3,570 | 20 broke         | **fails**, 880      |
+| Gauge                |  3,527 | 23 broke         | **fails**, 1,220    |
+| Drum and New Tower   |  4,042 | 23 broke         | **fails**, 2,570    |
+| Street at 0 m        |    482 | stands, 0 broke  | not run             |
+| Dam, stand-in homes  |  1,309 | 41 broke         | not run             |
+| Prow and tongue      |  3,121 | **fails**, 61    | not run             |
+| Railway, legs and    |  3,935 | **fails**, 220,  | not run             |
+| main tower           |        | the whole track  |                     |
+| Roads, landings      |        | not proved       | not run             |
+
+At normal load what breaks is streets, room floors, their beams and one door
+frame each in the Gauge and the Drum. **The Drum's pass is fragile.** Small
+changes to its streets and doors gave anything from 4 to about 250 broken
+blocks. Do not call it safe yet.
+
+**The start does not stand yet.** The tongue and its two struts fall in the prow
+test. The hall's beams on the ground floor go first, then the struts, at 261%
+and 393%. **All eleven lengths of the railway fall too.**
+
+**The whole city has never been tested in one piece.** The road and landing runs
+gave no usable result.
+
+### What was tried
+
+**Great arch.** A plain concrete rib fell every time, even with seats tilted into
+the thrust. It now has two trussed steel ribs and a light steel deck. Its feet
+run 12 m into real rock. The deck and every post kept their places. It carries
+homes of up to 40 kPa over the middle 14 m; a small model stood at 60. Its worst
+joint, a seat, is at 86%.
+
+**Drum with the New Tower.**
+
+- A simple frame model stood at twice its load, with a worst part at 88%. It also
+  stood with any one of four inside walls removed. That model had an outer wall
+  of 2.2 m thinning to 1.5. The skeleton's is at least 3.4 m thick, with inside
+  walls 2.4 m thinning to 2.0. That exact mix was never run in the small model.
+- The real skeleton adds doors, streets and homes. It fell until these changes:
+  brackets under the Drum's rim, foot walls the full 21 m deep under the New
+  Tower, a 6 m concrete ring under the walls, and streets on sliding bearings.
+- A New Tower of 140 m lost about as many streets as one of 215 m. So making it
+  shorter does not help, and its height was left alone.
+- At twice the load, the beams between the inside walls bend too far, first at
+  the top street (-28) and then at the lowest (-147).
+
+**Gauge.** Its inside walls barely touched the outer wall, so 2,881 blocks fell.
+They now run into the wall's corners, with a ring of beams at each street. At
+twice the load it still fails. The street edges go first at the top turn, then
+the lowest street by the door.
+
+**Streets in all four towers** are now separate slabs. Each has one fixed bearing
+on the inner beam and slides on the other. Slabs cast to the walls tore when the
+tower moved by a few millimetres.
+
+### Next steps, in order
+
+1. **Drum.** The worst joints in every run are where wall bay 0 meets its
+   neighbours, 1 and 31, at the lowest street (-147). They are at about 260%.
+   Next are the inside walls at the belt of beams at -166, at about 250%. Start
+   there: thicken the outer wall below -120 (`tw=` in `DRU=` and the slope in
+   `wt` in `kit.py`), or move that door off the most loaded bay.
+   **Two things made it worse:** more and wider ring beams (146 broke) and doors
+   3.4 m wide (153 broke). Neither is in the files.
+2. **Gauge at twice its load.** Hold the last two bays of the top turn, 22 and
+   23, where the spiral ends. Then look at the door in bay 1 of the lowest
+   street, and at the wall joint `gauge.1.0.fin` to `gauge.0.23.low0`.
+3. **Main tower at twice its load.** The top street at -39 goes first, near bays
+   14 and 29, next to the cross street's doors.
+4. **The start and the railway.** In the prow, strengthen the hall's lowest
+   beams (`prow.0.bx...`) and the tongue's struts. For the railway, look first
+   at the leaning legs on the main tower's rim (`line.rakerW-1`, 388%) and the
+   beams between the legs at E1 and W1.
+5. **Red Door's lengthwise fall: tried, no answer yet.** The block was blasted
+   with the stand-in houses round it. Those houses fall without any blast (253
+   of 661 blocks), so the run shows nothing about the gap. Use the real homes
+   from `under.py`, 4 m off both ends. First make them stand with no blast. Then
+   run `teststand.py "Red Door block,<neighbours>" --blast 173,-55,39,5`. If one
+   is hit, widen only that side's gap, and tell the under city's designer.
+6. **Join the halves.** Copy in `under.py` and `upper.py`, run `check.py`, then
+   test `all`.
+7. Add the mission places below, then finish the band round 0 m.
+8. Final pictures. The stones and seated person hide the lower left of the start
+   view, and the paving is too white. The arch and the New Tower are still bare.
+
+To test here: `CITY=none python3 sight.py`, copy `pieces.json` and `fixed.json`
+to `proof/sk/`, then `PIECES=proof/sk teststand.py drum load=2 -v`. On the Mac
+mini, use `./mini-job test city drum load=2 -v`. `why.py drum` prints what breaks
+first. `proof/last.log` holds the runs behind the table.
+
+### Pieces with negative sizes: fixed
+
+There were eight: the Red Door block, and seven homes and shops named
+`u.W3.4.4...`. The Red Door stand-in now has its own foot at -58. `add()` in
+`kit.py` leaves out any home thinner than 0.6 m. A fresh build has 24,907 pieces
+and none has a negative size.
+
+### Homes for the mission places
+
+These places were worked out on the drawings. **None is in the files yet.** Add
+each to `ROOMS` in `kit.py`, with its kept space.
+
+| Place             | Where it goes                                       |
+|-------------------|-----------------------------------------------------|
+| Beach             | hall cut in solid rock behind the bare west cliff:  |
+|                   | x -246 to -208, y 95 to 123, z -190 to -86. Rock    |
+|                   | over it is at least 27 m thick                      |
+| Beach's door      | steel door on a 5 m ledge at -179, 98, -95, then a  |
+|                   | 25 to 30 m passage                                  |
+| Cable to the door | from a mast at 180, 190, -126 to -162, 104, -92:    |
+|                   | 340 m long, 86 m down. The mission says 150 m       |
+| Round ballroom    | radius 17, at +186 to +200, on the rich tower at    |
+|                   | x 147, z -142. The upper city builds it             |
+| Glide from the    | balconies at +165, +115 and +65 on the side facing  |
+| New Tower's roof  | the start, down to the Red Door gap. Keep air clear |
+| Glide from the    | ledge at +45 on the arch's east side, then the      |
+| great arch        | street at 0, cross street -39, shelf -58            |
+| Climb by the fall | two ledges at -222 and -204 on the slot's east      |
+|                   | side, at x -66, z 14 to 20                          |
+
+One full glide drops about 52 m, so landings are never more than 50 m apart.

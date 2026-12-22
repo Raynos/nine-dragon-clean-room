@@ -1,0 +1,159 @@
+{
+ "name": "a 383 kN block on a 30 m post 0.5 m thick; a weight hangs from a crane 40 m away under the same group name",
+ "units": "m, kN",
+ "base": -10,
+ "wind": 0,
+ "edge": 250,
+ "pieces": [
+  {
+   "id": "rock",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    0,
+    -10,
+    0
+   ],
+   "size": [
+    400,
+    10,
+    400
+   ]
+  },
+  {
+   "id": "pad",
+   "kind": "foundation",
+   "foot": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    6,
+    1,
+    6
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "post",
+   "kind": "column",
+   "foot": [
+    0,
+    1,
+    0
+   ],
+   "size": [
+    0.5,
+    30,
+    0.5
+   ],
+   "group": "g",
+   "cell": 4
+  },
+  {
+   "id": "block",
+   "kind": "foundation",
+   "foot": [
+    0,
+    31,
+    0
+   ],
+   "size": [
+    2.5,
+    2.5,
+    2.5
+   ],
+   "group": "g"
+  },
+  {
+   "id": "m1.foot",
+   "kind": "foundation",
+   "foot": [
+    40,
+    0,
+    0
+   ],
+   "size": [
+    10,
+    1.2,
+    8
+   ],
+   "group": "m1"
+  },
+  {
+   "id": "m1",
+   "kind": "wall",
+   "foot": [
+    40,
+    1.2,
+    0
+   ],
+   "size": [
+    4,
+    38.8,
+    6
+   ],
+   "group": "m1"
+  },
+  {
+   "id": "arm",
+   "kind": "beam",
+   "from": [
+    38,
+    43,
+    0
+   ],
+   "to": [
+    46,
+    43,
+    0
+   ],
+   "size": [
+    4,
+    3
+   ],
+   "group": "m1"
+  },
+  {
+   "id": "rod",
+   "kind": "column",
+   "mat": "steel",
+   "foot": [
+    45,
+    12,
+    0
+   ],
+   "size": [
+    0.3,
+    28.05,
+    0.3
+   ],
+   "group": "g",
+   "cell": 4
+  },
+  {
+   "id": "bob",
+   "kind": "foundation",
+   "foot": [
+    45,
+    10.5,
+    0
+   ],
+   "size": [
+    1.5,
+    1.5,
+    1.5
+   ],
+   "group": "g"
+  }
+ ],
+ "joints": [
+  {
+   "a": "rod",
+   "b": "arm",
+   "type": "pin"
+  }
+ ]
+}

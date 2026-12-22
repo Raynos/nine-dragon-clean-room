@@ -1,0 +1,71 @@
+{
+ "name": "a deck all to one side of a 5 m pad \"bolted\" to soil",
+ "units": "m, kN",
+ "base": -10,
+ "wind": 1.0,
+ "edge": 100,
+ "pieces": [
+  {
+   "id": "soil",
+   "kind": "ground",
+   "mat": "soil",
+   "foot": [
+    0,
+    -10,
+    0
+   ],
+   "size": [
+    200,
+    10,
+    200
+   ]
+  },
+  {
+   "id": "pad",
+   "kind": "foundation",
+   "foot": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    5,
+    1,
+    5
+   ],
+   "group": "m",
+   "anchor": true
+  },
+  {
+   "id": "mast",
+   "kind": "column",
+   "foot": [
+    0,
+    1,
+    0
+   ],
+   "size": [
+    2.2,
+    20,
+    2.2
+   ],
+   "group": "m"
+  },
+  {
+   "id": "deck",
+   "kind": "slab",
+   "top": [
+    6,
+    22.2,
+    0
+   ],
+   "size": [
+    14,
+    1.2,
+    5
+   ],
+   "group": "m"
+  }
+ ],
+ "joints": []
+}

@@ -1,0 +1,70 @@
+{
+ "name": "deck on one thin column",
+ "units": "m, kN",
+ "base": -10,
+ "wind": 1.0,
+ "edge": 250,
+ "pieces": [
+  {
+   "id": "rock",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    0,
+    -10,
+    0
+   ],
+   "size": [
+    160,
+    10,
+    160
+   ]
+  },
+  {
+   "id": "deck",
+   "kind": "slab",
+   "top": [
+    0,
+    12,
+    0
+   ],
+   "size": [
+    18,
+    0.4,
+    18
+   ],
+   "group": "deck"
+  },
+  {
+   "id": "deck.pad00",
+   "kind": "foundation",
+   "foot": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    2.5,
+    0.8,
+    2.5
+   ],
+   "group": "deck"
+  },
+  {
+   "id": "deck.col00",
+   "kind": "column",
+   "foot": [
+    0,
+    0.8,
+    0
+   ],
+   "size": [
+    0.7,
+    10.799999999999999,
+    0.7
+   ],
+   "group": "deck"
+  }
+ ],
+ "joints": []
+}

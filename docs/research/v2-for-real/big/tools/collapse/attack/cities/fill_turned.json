@@ -1,0 +1,72 @@
+{
+ "name": "a 30 m heap of loose fill with upright sides, turned one degree",
+ "units": "m, kN",
+ "base": -10,
+ "wind": 1.0,
+ "edge": 250,
+ "pieces": [
+  {
+   "id": "rock",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    0,
+    -10,
+    0
+   ],
+   "size": [
+    400,
+    10,
+    400
+   ]
+  },
+  {
+   "id": "heap",
+   "kind": "ground",
+   "mat": "fill",
+   "foot": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    40,
+    30,
+    40
+   ],
+   "yaw": 1
+  },
+  {
+   "id": "h.raft",
+   "kind": "foundation",
+   "foot": [
+    12,
+    30,
+    0
+   ],
+   "size": [
+    11,
+    1,
+    11
+   ],
+   "group": "h"
+  },
+  {
+   "id": "h",
+   "kind": "shell",
+   "mat": "rc",
+   "foot": [
+    12,
+    31,
+    0
+   ],
+   "size": [
+    10,
+    9,
+    10
+   ],
+   "group": "h"
+  }
+ ],
+ "joints": []
+}

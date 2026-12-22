@@ -18,6 +18,10 @@ session has handed them over. Pull before you start work and often after that.
 **The new lead starts with lane 1.** City tests may run on the build Mac now and then, so
 take timings when it is quiet.
 
+**The planning goes on first (02:30).** [FINISH-THE-PLAN.md](FINISH-THE-PLAN.md) is the
+brief for the lead who finishes lanes 2 and 3 on the Mac mini. The build comes after it, and
+the owner starts it himself.
+
 ## Read in this order
 
 1. [The plan](../../plans/NINE-DRAGON-CITY-SAGA/2026-12-22-opus-both-hands-mega-build-PLAN.md),
@@ -58,16 +62,17 @@ sign and shout.
 
 ## Known to fail
 
-- **The city does not stand yet.** The great arch stands since about 2:05, as a trussed
-  steel arch. The Gauge stands at normal load, not proven at twice. The Drum with the New
-  Tower passes as a bare frame, not yet with its doors, streets and homes. In the upper city the moving street, a
-  rich tower, the cloud bridge and a garden building lost pieces too. Test again before
-  you mend anything, because these were changing by the minute.
-- **The skeleton's proof section was blank** at that time, so it was not frozen.
+- **The city does not stand yet (02:25).** The great arch stands at twice its load, and the
+  west tower and the street at 0 m stand at normal load. The start ledge and the whole
+  railway fall. The main tower, the Gauge and the Drum with the New Tower lose small parts
+  at normal load and fail at twice. Read "Where this stands" in `big/city/SKELETON.md`,
+  `UPPER.md` and `UNDER-CITY.md` before you touch anything.
+- **The upper city was tested on solid stand-ins**, never on the real skeleton. No district
+  of the under city is finished. The whole city has never been tested as one.
 - **The city plans and the missions disagree** in about ten places. The table is near the
   end of the plan.
-- **The story's facts contradict each other** about power, people and the night of the
-  murder. `story-v2/reviews/holes.md` lists every case.
+- **The story's facts are settled** in `story-v2/FOUNDATIONS.md`, but the rewritten
+  missions have not been read against each other yet, or reviewed a second time.
 - **The game is too slow for a plain laptop** by the sums. Nobody has timed one.
 - **Today's public game** is the older city and story. Leave it playable.
 

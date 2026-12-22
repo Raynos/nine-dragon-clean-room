@@ -1,0 +1,59 @@
+{
+ "name": "a tower the shape of Highcliff",
+ "units": "m, kN",
+ "base": -10,
+ "wind": 1.0,
+ "edge": 250,
+ "pieces": [
+  {
+   "id": "rock",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    0,
+    -10,
+    0
+   ],
+   "size": [
+    400,
+    10,
+    400
+   ]
+  },
+  {
+   "id": "raft",
+   "kind": "foundation",
+   "foot": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    16.4,
+    6,
+    46
+   ],
+   "group": "h",
+   "anchor": true
+  },
+  {
+   "id": "h",
+   "kind": "shell",
+   "mat": "mega",
+   "foot": [
+    0,
+    6,
+    0
+   ],
+   "size": [
+    12.6,
+    252,
+    40
+   ],
+   "group": "h",
+   "cell": 8.4,
+   "strength": 2
+  }
+ ],
+ "joints": []
+}

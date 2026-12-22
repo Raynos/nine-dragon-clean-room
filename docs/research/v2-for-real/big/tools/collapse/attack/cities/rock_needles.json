@@ -1,0 +1,280 @@
+{
+ "name": "a plaza on 16 rock needles 1 m square and 300 m tall",
+ "units": "m, kN",
+ "base": -10,
+ "wind": 1.0,
+ "edge": 250,
+ "pieces": [
+  {
+   "id": "rock",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    0,
+    -10,
+    0
+   ],
+   "size": [
+    400,
+    10,
+    400
+   ]
+  },
+  {
+   "id": "n00",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    -9,
+    0,
+    -9
+   ],
+   "size": [
+    1,
+    300,
+    1
+   ]
+  },
+  {
+   "id": "n01",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    -9,
+    0,
+    -3
+   ],
+   "size": [
+    1,
+    300,
+    1
+   ]
+  },
+  {
+   "id": "n02",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    -9,
+    0,
+    3
+   ],
+   "size": [
+    1,
+    300,
+    1
+   ]
+  },
+  {
+   "id": "n03",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    -9,
+    0,
+    9
+   ],
+   "size": [
+    1,
+    300,
+    1
+   ]
+  },
+  {
+   "id": "n10",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    -3,
+    0,
+    -9
+   ],
+   "size": [
+    1,
+    300,
+    1
+   ]
+  },
+  {
+   "id": "n11",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    -3,
+    0,
+    -3
+   ],
+   "size": [
+    1,
+    300,
+    1
+   ]
+  },
+  {
+   "id": "n12",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    -3,
+    0,
+    3
+   ],
+   "size": [
+    1,
+    300,
+    1
+   ]
+  },
+  {
+   "id": "n13",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    -3,
+    0,
+    9
+   ],
+   "size": [
+    1,
+    300,
+    1
+   ]
+  },
+  {
+   "id": "n20",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    3,
+    0,
+    -9
+   ],
+   "size": [
+    1,
+    300,
+    1
+   ]
+  },
+  {
+   "id": "n21",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    3,
+    0,
+    -3
+   ],
+   "size": [
+    1,
+    300,
+    1
+   ]
+  },
+  {
+   "id": "n22",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    3,
+    0,
+    3
+   ],
+   "size": [
+    1,
+    300,
+    1
+   ]
+  },
+  {
+   "id": "n23",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    3,
+    0,
+    9
+   ],
+   "size": [
+    1,
+    300,
+    1
+   ]
+  },
+  {
+   "id": "n30",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    9,
+    0,
+    -9
+   ],
+   "size": [
+    1,
+    300,
+    1
+   ]
+  },
+  {
+   "id": "n31",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    9,
+    0,
+    -3
+   ],
+   "size": [
+    1,
+    300,
+    1
+   ]
+  },
+  {
+   "id": "n32",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    9,
+    0,
+    3
+   ],
+   "size": [
+    1,
+    300,
+    1
+   ]
+  },
+  {
+   "id": "n33",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    9,
+    0,
+    9
+   ],
+   "size": [
+    1,
+    300,
+    1
+   ]
+  },
+  {
+   "id": "plaza",
+   "kind": "slab",
+   "top": [
+    0,
+    300.5,
+    0
+   ],
+   "size": [
+    19,
+    0.5,
+    19
+   ],
+   "group": "p"
+  }
+ ],
+ "joints": []
+}

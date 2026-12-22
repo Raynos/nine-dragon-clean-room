@@ -1,0 +1,101 @@
+{
+ "name": "long bridge with no piers",
+ "units": "m, kN",
+ "base": -10,
+ "wind": 1.0,
+ "edge": 250,
+ "pieces": [
+  {
+   "id": "rock",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    0,
+    -10,
+    0
+   ],
+   "size": [
+    160,
+    10,
+    160
+   ]
+  },
+  {
+   "id": "cliff-1",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    -70,
+    0,
+    0
+   ],
+   "size": [
+    20,
+    20,
+    40
+   ]
+  },
+  {
+   "id": "seat-1",
+   "kind": "foundation",
+   "foot": [
+    -61,
+    20,
+    0
+   ],
+   "size": [
+    3,
+    1.5,
+    7
+   ]
+  },
+  {
+   "id": "cliff1",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    70,
+    0,
+    0
+   ],
+   "size": [
+    20,
+    20,
+    40
+   ]
+  },
+  {
+   "id": "seat1",
+   "kind": "foundation",
+   "foot": [
+    61,
+    20,
+    0
+   ],
+   "size": [
+    3,
+    1.5,
+    7
+   ]
+  },
+  {
+   "id": "span",
+   "kind": "bridge",
+   "from": [
+    -61.5,
+    23,
+    0
+   ],
+   "to": [
+    61.5,
+    23,
+    0
+   ],
+   "size": [
+    6,
+    1.5
+   ]
+  }
+ ],
+ "joints": []
+}

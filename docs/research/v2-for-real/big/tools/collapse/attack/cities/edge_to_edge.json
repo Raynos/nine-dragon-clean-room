@@ -1,0 +1,430 @@
+{
+ "name": "three decks touching end to end, the middle one with no legs",
+ "units": "m, kN",
+ "base": -10,
+ "wind": 1.0,
+ "edge": 250,
+ "pieces": [
+  {
+   "id": "rock",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    0,
+    -10,
+    0
+   ],
+   "size": [
+    400,
+    10,
+    400
+   ]
+  },
+  {
+   "id": "left",
+   "kind": "slab",
+   "top": [
+    -10,
+    8,
+    0
+   ],
+   "size": [
+    10,
+    0.35,
+    8
+   ],
+   "group": "left"
+  },
+  {
+   "id": "left.pad00",
+   "kind": "foundation",
+   "foot": [
+    -14.7,
+    0,
+    -3.7
+   ],
+   "size": [
+    2.0,
+    0.8,
+    2.0
+   ],
+   "group": "left"
+  },
+  {
+   "id": "left.col00",
+   "kind": "column",
+   "foot": [
+    -14.7,
+    0.8,
+    -3.7
+   ],
+   "size": [
+    0.6,
+    6.8500000000000005,
+    0.6
+   ],
+   "group": "left"
+  },
+  {
+   "id": "left.pad01",
+   "kind": "foundation",
+   "foot": [
+    -14.7,
+    0,
+    3.7
+   ],
+   "size": [
+    2.0,
+    0.8,
+    2.0
+   ],
+   "group": "left"
+  },
+  {
+   "id": "left.col01",
+   "kind": "column",
+   "foot": [
+    -14.7,
+    0.8,
+    3.7
+   ],
+   "size": [
+    0.6,
+    6.8500000000000005,
+    0.6
+   ],
+   "group": "left"
+  },
+  {
+   "id": "left.pad10",
+   "kind": "foundation",
+   "foot": [
+    -10.0,
+    0,
+    -3.7
+   ],
+   "size": [
+    2.0,
+    0.8,
+    2.0
+   ],
+   "group": "left"
+  },
+  {
+   "id": "left.col10",
+   "kind": "column",
+   "foot": [
+    -10.0,
+    0.8,
+    -3.7
+   ],
+   "size": [
+    0.6,
+    6.8500000000000005,
+    0.6
+   ],
+   "group": "left"
+  },
+  {
+   "id": "left.pad11",
+   "kind": "foundation",
+   "foot": [
+    -10.0,
+    0,
+    3.7
+   ],
+   "size": [
+    2.0,
+    0.8,
+    2.0
+   ],
+   "group": "left"
+  },
+  {
+   "id": "left.col11",
+   "kind": "column",
+   "foot": [
+    -10.0,
+    0.8,
+    3.7
+   ],
+   "size": [
+    0.6,
+    6.8500000000000005,
+    0.6
+   ],
+   "group": "left"
+  },
+  {
+   "id": "left.pad20",
+   "kind": "foundation",
+   "foot": [
+    -5.3,
+    0,
+    -3.7
+   ],
+   "size": [
+    2.0,
+    0.8,
+    2.0
+   ],
+   "group": "left"
+  },
+  {
+   "id": "left.col20",
+   "kind": "column",
+   "foot": [
+    -5.3,
+    0.8,
+    -3.7
+   ],
+   "size": [
+    0.6,
+    6.8500000000000005,
+    0.6
+   ],
+   "group": "left"
+  },
+  {
+   "id": "left.pad21",
+   "kind": "foundation",
+   "foot": [
+    -5.3,
+    0,
+    3.7
+   ],
+   "size": [
+    2.0,
+    0.8,
+    2.0
+   ],
+   "group": "left"
+  },
+  {
+   "id": "left.col21",
+   "kind": "column",
+   "foot": [
+    -5.3,
+    0.8,
+    3.7
+   ],
+   "size": [
+    0.6,
+    6.8500000000000005,
+    0.6
+   ],
+   "group": "left"
+  },
+  {
+   "id": "right",
+   "kind": "slab",
+   "top": [
+    10,
+    8,
+    0
+   ],
+   "size": [
+    10,
+    0.35,
+    8
+   ],
+   "group": "right"
+  },
+  {
+   "id": "right.pad00",
+   "kind": "foundation",
+   "foot": [
+    5.3,
+    0,
+    -3.7
+   ],
+   "size": [
+    2.0,
+    0.8,
+    2.0
+   ],
+   "group": "right"
+  },
+  {
+   "id": "right.col00",
+   "kind": "column",
+   "foot": [
+    5.3,
+    0.8,
+    -3.7
+   ],
+   "size": [
+    0.6,
+    6.8500000000000005,
+    0.6
+   ],
+   "group": "right"
+  },
+  {
+   "id": "right.pad01",
+   "kind": "foundation",
+   "foot": [
+    5.3,
+    0,
+    3.7
+   ],
+   "size": [
+    2.0,
+    0.8,
+    2.0
+   ],
+   "group": "right"
+  },
+  {
+   "id": "right.col01",
+   "kind": "column",
+   "foot": [
+    5.3,
+    0.8,
+    3.7
+   ],
+   "size": [
+    0.6,
+    6.8500000000000005,
+    0.6
+   ],
+   "group": "right"
+  },
+  {
+   "id": "right.pad10",
+   "kind": "foundation",
+   "foot": [
+    10.0,
+    0,
+    -3.7
+   ],
+   "size": [
+    2.0,
+    0.8,
+    2.0
+   ],
+   "group": "right"
+  },
+  {
+   "id": "right.col10",
+   "kind": "column",
+   "foot": [
+    10.0,
+    0.8,
+    -3.7
+   ],
+   "size": [
+    0.6,
+    6.8500000000000005,
+    0.6
+   ],
+   "group": "right"
+  },
+  {
+   "id": "right.pad11",
+   "kind": "foundation",
+   "foot": [
+    10.0,
+    0,
+    3.7
+   ],
+   "size": [
+    2.0,
+    0.8,
+    2.0
+   ],
+   "group": "right"
+  },
+  {
+   "id": "right.col11",
+   "kind": "column",
+   "foot": [
+    10.0,
+    0.8,
+    3.7
+   ],
+   "size": [
+    0.6,
+    6.8500000000000005,
+    0.6
+   ],
+   "group": "right"
+  },
+  {
+   "id": "right.pad20",
+   "kind": "foundation",
+   "foot": [
+    14.7,
+    0,
+    -3.7
+   ],
+   "size": [
+    2.0,
+    0.8,
+    2.0
+   ],
+   "group": "right"
+  },
+  {
+   "id": "right.col20",
+   "kind": "column",
+   "foot": [
+    14.7,
+    0.8,
+    -3.7
+   ],
+   "size": [
+    0.6,
+    6.8500000000000005,
+    0.6
+   ],
+   "group": "right"
+  },
+  {
+   "id": "right.pad21",
+   "kind": "foundation",
+   "foot": [
+    14.7,
+    0,
+    3.7
+   ],
+   "size": [
+    2.0,
+    0.8,
+    2.0
+   ],
+   "group": "right"
+  },
+  {
+   "id": "right.col21",
+   "kind": "column",
+   "foot": [
+    14.7,
+    0.8,
+    3.7
+   ],
+   "size": [
+    0.6,
+    6.8500000000000005,
+    0.6
+   ],
+   "group": "right"
+  },
+  {
+   "id": "mid",
+   "kind": "slab",
+   "top": [
+    0,
+    8,
+    0
+   ],
+   "size": [
+    10,
+    0.35,
+    8
+   ],
+   "group": "mid"
+  }
+ ],
+ "joints": []
+}

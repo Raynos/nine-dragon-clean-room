@@ -1,0 +1,56 @@
+{
+ "name": "a 9 m tower 82 m tall on a raft on soil",
+ "units": "m, kN",
+ "base": -10,
+ "wind": 1.0,
+ "edge": 100,
+ "pieces": [
+  {
+   "id": "soil",
+   "kind": "ground",
+   "mat": "soil",
+   "foot": [
+    0,
+    -10,
+    0
+   ],
+   "size": [
+    200,
+    10,
+    200
+   ]
+  },
+  {
+   "id": "raft",
+   "kind": "foundation",
+   "foot": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    9.9,
+    1.5,
+    9.9
+   ],
+   "group": "t"
+  },
+  {
+   "id": "tower",
+   "kind": "shell",
+   "mat": "mega",
+   "foot": [
+    0,
+    1.5,
+    0
+   ],
+   "size": [
+    9,
+    82,
+    9
+   ],
+   "group": "t"
+  }
+ ],
+ "joints": []
+}

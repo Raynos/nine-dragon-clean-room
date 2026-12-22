@@ -1,0 +1,7 @@
+#!/bin/bash
+_ROOT=$(cd "$(dirname "$0")" && pwd -P); while [ ! -e "$_ROOT/.city-root" ] && [ "$_ROOT" != / ]; do _ROOT=$(dirname "$_ROOT"); done   # the folder of the city tools
+# The city lane: collapse tests of the real new city only. Checks of the old city and
+# of the tester itself stay in gentle, so that they never hold up the design.
+LOCK="$_ROOT"/.gentle-test.lock
+export VECLIB_MAXIMUM_THREADS=4 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 RAYON_NUM_THREADS=4 LOOK_THREADS=4
+exec lockf -k "$LOCK" "$@"

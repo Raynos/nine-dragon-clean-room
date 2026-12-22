@@ -1,0 +1,103 @@
+{
+ "name": "flats lying across a 96 m gap, drawn with one big cell",
+ "units": "m, kN",
+ "base": -10,
+ "wind": 1.0,
+ "edge": 250,
+ "pieces": [
+  {
+   "id": "rock",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    0,
+    -10,
+    0
+   ],
+   "size": [
+    400,
+    10,
+    400
+   ]
+  },
+  {
+   "id": "h-1.raft",
+   "kind": "foundation",
+   "foot": [
+    -55,
+    0,
+    0
+   ],
+   "size": [
+    15,
+    1,
+    15
+   ],
+   "group": "g"
+  },
+  {
+   "id": "h-1",
+   "kind": "shell",
+   "mat": "rc",
+   "foot": [
+    -55,
+    1,
+    0
+   ],
+   "size": [
+    14,
+    30,
+    14
+   ],
+   "group": "g"
+  },
+  {
+   "id": "h1.raft",
+   "kind": "foundation",
+   "foot": [
+    55,
+    0,
+    0
+   ],
+   "size": [
+    15,
+    1,
+    15
+   ],
+   "group": "g"
+  },
+  {
+   "id": "h1",
+   "kind": "shell",
+   "mat": "rc",
+   "foot": [
+    55,
+    1,
+    0
+   ],
+   "size": [
+    14,
+    30,
+    14
+   ],
+   "group": "g"
+  },
+  {
+   "id": "block",
+   "kind": "shell",
+   "foot": [
+    0,
+    31,
+    0
+   ],
+   "size": [
+    124,
+    6,
+    12
+   ],
+   "group": "g",
+   "cell": 200
+  }
+ ],
+ "joints": []
+}

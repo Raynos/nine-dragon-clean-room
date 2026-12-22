@@ -1,0 +1,296 @@
+{
+ "name": "a 10,000 kN block on four 30 cm posts, each drawn four times in the same place",
+ "units": "m, kN",
+ "base": -10,
+ "wind": 0,
+ "edge": 250,
+ "pieces": [
+  {
+   "id": "rock",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    0,
+    -10,
+    0
+   ],
+   "size": [
+    400,
+    10,
+    400
+   ]
+  },
+  {
+   "id": "pad",
+   "kind": "foundation",
+   "foot": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    8,
+    1.5,
+    8
+   ],
+   "group": "g",
+   "cell": 1
+  },
+  {
+   "id": "c0-3-3",
+   "kind": "column",
+   "foot": [
+    -3,
+    1.5,
+    -3
+   ],
+   "size": [
+    0.3,
+    3,
+    0.3
+   ],
+   "group": "g"
+  },
+  {
+   "id": "c0-33",
+   "kind": "column",
+   "foot": [
+    -3,
+    1.5,
+    3
+   ],
+   "size": [
+    0.3,
+    3,
+    0.3
+   ],
+   "group": "g"
+  },
+  {
+   "id": "c03-3",
+   "kind": "column",
+   "foot": [
+    3,
+    1.5,
+    -3
+   ],
+   "size": [
+    0.3,
+    3,
+    0.3
+   ],
+   "group": "g"
+  },
+  {
+   "id": "c033",
+   "kind": "column",
+   "foot": [
+    3,
+    1.5,
+    3
+   ],
+   "size": [
+    0.3,
+    3,
+    0.3
+   ],
+   "group": "g"
+  },
+  {
+   "id": "c1-3-3",
+   "kind": "column",
+   "foot": [
+    -3,
+    1.5,
+    -3
+   ],
+   "size": [
+    0.3,
+    3,
+    0.3
+   ],
+   "group": "g"
+  },
+  {
+   "id": "c1-33",
+   "kind": "column",
+   "foot": [
+    -3,
+    1.5,
+    3
+   ],
+   "size": [
+    0.3,
+    3,
+    0.3
+   ],
+   "group": "g"
+  },
+  {
+   "id": "c13-3",
+   "kind": "column",
+   "foot": [
+    3,
+    1.5,
+    -3
+   ],
+   "size": [
+    0.3,
+    3,
+    0.3
+   ],
+   "group": "g"
+  },
+  {
+   "id": "c133",
+   "kind": "column",
+   "foot": [
+    3,
+    1.5,
+    3
+   ],
+   "size": [
+    0.3,
+    3,
+    0.3
+   ],
+   "group": "g"
+  },
+  {
+   "id": "c2-3-3",
+   "kind": "column",
+   "foot": [
+    -3,
+    1.5,
+    -3
+   ],
+   "size": [
+    0.3,
+    3,
+    0.3
+   ],
+   "group": "g"
+  },
+  {
+   "id": "c2-33",
+   "kind": "column",
+   "foot": [
+    -3,
+    1.5,
+    3
+   ],
+   "size": [
+    0.3,
+    3,
+    0.3
+   ],
+   "group": "g"
+  },
+  {
+   "id": "c23-3",
+   "kind": "column",
+   "foot": [
+    3,
+    1.5,
+    -3
+   ],
+   "size": [
+    0.3,
+    3,
+    0.3
+   ],
+   "group": "g"
+  },
+  {
+   "id": "c233",
+   "kind": "column",
+   "foot": [
+    3,
+    1.5,
+    3
+   ],
+   "size": [
+    0.3,
+    3,
+    0.3
+   ],
+   "group": "g"
+  },
+  {
+   "id": "c3-3-3",
+   "kind": "column",
+   "foot": [
+    -3,
+    1.5,
+    -3
+   ],
+   "size": [
+    0.3,
+    3,
+    0.3
+   ],
+   "group": "g"
+  },
+  {
+   "id": "c3-33",
+   "kind": "column",
+   "foot": [
+    -3,
+    1.5,
+    3
+   ],
+   "size": [
+    0.3,
+    3,
+    0.3
+   ],
+   "group": "g"
+  },
+  {
+   "id": "c33-3",
+   "kind": "column",
+   "foot": [
+    3,
+    1.5,
+    -3
+   ],
+   "size": [
+    0.3,
+    3,
+    0.3
+   ],
+   "group": "g"
+  },
+  {
+   "id": "c333",
+   "kind": "column",
+   "foot": [
+    3,
+    1.5,
+    3
+   ],
+   "size": [
+    0.3,
+    3,
+    0.3
+   ],
+   "group": "g"
+  },
+  {
+   "id": "tank",
+   "kind": "foundation",
+   "foot": [
+    0,
+    4.5,
+    0
+   ],
+   "size": [
+    8,
+    6.5,
+    8
+   ],
+   "group": "g"
+  }
+ ],
+ "joints": []
+}

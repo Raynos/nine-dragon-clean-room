@@ -1,0 +1,1 @@
+{"name": "t", "units": "m, kN", "base": -10, "wind": 1.0, "edge": 400, "pieces": [{"id": "rock", "kind": "ground", "mat": "rock", "foot": [0, -10, 0], "size": [700, 10, 700]}, {"id": "h.raft", "kind": "foundation", "foot": [0, 0, 0], "size": [31, 1, 31], "group": "h"}, {"id": "h", "kind": "shell", "mat": "rc", "foot": [0, 1, 0], "size": [30, 60, 30], "group": "h"}], "joints": []}

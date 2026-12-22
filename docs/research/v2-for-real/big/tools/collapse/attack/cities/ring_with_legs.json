@@ -1,0 +1,221 @@
+{
+ "name": "four bridges, each held by the next",
+ "units": "m, kN",
+ "base": -10,
+ "wind": 1.0,
+ "edge": 250,
+ "pieces": [
+  {
+   "id": "rock",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    0,
+    -10,
+    0
+   ],
+   "size": [
+    400,
+    10,
+    400
+   ]
+  },
+  {
+   "id": "b0",
+   "kind": "bridge",
+   "from": [
+    -6,
+    10,
+    -2
+   ],
+   "to": [
+    3,
+    10,
+    -2
+   ],
+   "size": [
+    1,
+    0.4
+   ],
+   "group": "g0"
+  },
+  {
+   "id": "leg0.foot",
+   "kind": "foundation",
+   "foot": [
+    -6,
+    0,
+    -2
+   ],
+   "size": [
+    2,
+    1.2,
+    4
+   ],
+   "group": "leg0"
+  },
+  {
+   "id": "leg0",
+   "kind": "wall",
+   "foot": [
+    -6,
+    1.2,
+    -2
+   ],
+   "size": [
+    1,
+    8.4,
+    2
+   ],
+   "group": "leg0"
+  },
+  {
+   "id": "b1",
+   "kind": "bridge",
+   "from": [
+    2,
+    10,
+    -6
+   ],
+   "to": [
+    2,
+    10,
+    3
+   ],
+   "size": [
+    1,
+    0.4
+   ],
+   "group": "g1"
+  },
+  {
+   "id": "leg1.foot",
+   "kind": "foundation",
+   "foot": [
+    2,
+    0,
+    -6
+   ],
+   "size": [
+    2,
+    1.2,
+    4
+   ],
+   "group": "leg1"
+  },
+  {
+   "id": "leg1",
+   "kind": "wall",
+   "foot": [
+    2,
+    1.2,
+    -6
+   ],
+   "size": [
+    1,
+    8.4,
+    2
+   ],
+   "group": "leg1"
+  },
+  {
+   "id": "b2",
+   "kind": "bridge",
+   "from": [
+    6,
+    10,
+    2
+   ],
+   "to": [
+    -3,
+    10,
+    2
+   ],
+   "size": [
+    1,
+    0.4
+   ],
+   "group": "g2"
+  },
+  {
+   "id": "leg2.foot",
+   "kind": "foundation",
+   "foot": [
+    6,
+    0,
+    2
+   ],
+   "size": [
+    2,
+    1.2,
+    4
+   ],
+   "group": "leg2"
+  },
+  {
+   "id": "leg2",
+   "kind": "wall",
+   "foot": [
+    6,
+    1.2,
+    2
+   ],
+   "size": [
+    1,
+    8.4,
+    2
+   ],
+   "group": "leg2"
+  },
+  {
+   "id": "b3",
+   "kind": "bridge",
+   "from": [
+    -2,
+    10,
+    6
+   ],
+   "to": [
+    -2,
+    10,
+    -3
+   ],
+   "size": [
+    1,
+    0.4
+   ],
+   "group": "g3"
+  },
+  {
+   "id": "leg3.foot",
+   "kind": "foundation",
+   "foot": [
+    -2,
+    0,
+    6
+   ],
+   "size": [
+    2,
+    1.2,
+    4
+   ],
+   "group": "leg3"
+  },
+  {
+   "id": "leg3",
+   "kind": "wall",
+   "foot": [
+    -2,
+    1.2,
+    6
+   ],
+   "size": [
+    1,
+    8.4,
+    2
+   ],
+   "group": "leg3"
+  }
+ ],
+ "joints": []
+}

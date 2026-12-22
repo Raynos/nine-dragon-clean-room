@@ -1,0 +1,750 @@
+{
+ "name": "four thin towers tied together",
+ "units": "m, kN",
+ "base": -10,
+ "wind": 1.0,
+ "edge": 250,
+ "pieces": [
+  {
+   "id": "rock",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    0,
+    -10,
+    0
+   ],
+   "size": [
+    160,
+    10,
+    160
+   ]
+  },
+  {
+   "id": "t0.raft",
+   "kind": "foundation",
+   "foot": [
+    -9,
+    0,
+    -9
+   ],
+   "size": [
+    10,
+    1,
+    10
+   ],
+   "group": "t0"
+  },
+  {
+   "id": "t0",
+   "kind": "shell",
+   "mat": "rc",
+   "foot": [
+    -9,
+    1,
+    -9
+   ],
+   "size": [
+    9,
+    120,
+    9
+   ],
+   "group": "t0"
+  },
+  {
+   "id": "t1.raft",
+   "kind": "foundation",
+   "foot": [
+    9,
+    0,
+    -9
+   ],
+   "size": [
+    10,
+    1,
+    10
+   ],
+   "group": "t1"
+  },
+  {
+   "id": "t1",
+   "kind": "shell",
+   "mat": "rc",
+   "foot": [
+    9,
+    1,
+    -9
+   ],
+   "size": [
+    9,
+    120,
+    9
+   ],
+   "group": "t1"
+  },
+  {
+   "id": "t2.raft",
+   "kind": "foundation",
+   "foot": [
+    9,
+    0,
+    9
+   ],
+   "size": [
+    10,
+    1,
+    10
+   ],
+   "group": "t2"
+  },
+  {
+   "id": "t2",
+   "kind": "shell",
+   "mat": "rc",
+   "foot": [
+    9,
+    1,
+    9
+   ],
+   "size": [
+    9,
+    120,
+    9
+   ],
+   "group": "t2"
+  },
+  {
+   "id": "t3.raft",
+   "kind": "foundation",
+   "foot": [
+    -9,
+    0,
+    9
+   ],
+   "size": [
+    10,
+    1,
+    10
+   ],
+   "group": "t3"
+  },
+  {
+   "id": "t3",
+   "kind": "shell",
+   "mat": "rc",
+   "foot": [
+    -9,
+    1,
+    9
+   ],
+   "size": [
+    9,
+    120,
+    9
+   ],
+   "group": "t3"
+  },
+  {
+   "id": "tie20.0",
+   "kind": "truss",
+   "mid": [
+    0,
+    20,
+    -9
+   ],
+   "size": [
+    9,
+    6,
+    8
+   ],
+   "group": "t0"
+  },
+  {
+   "id": "tie20.1",
+   "kind": "truss",
+   "mid": [
+    9,
+    20,
+    0
+   ],
+   "size": [
+    8,
+    6,
+    9
+   ],
+   "group": "t1"
+  },
+  {
+   "id": "tie20.2",
+   "kind": "truss",
+   "mid": [
+    0,
+    20,
+    9
+   ],
+   "size": [
+    9,
+    6,
+    8
+   ],
+   "group": "t2"
+  },
+  {
+   "id": "tie20.3",
+   "kind": "truss",
+   "mid": [
+    -9,
+    20,
+    0
+   ],
+   "size": [
+    8,
+    6,
+    9
+   ],
+   "group": "t3"
+  },
+  {
+   "id": "tie40.0",
+   "kind": "truss",
+   "mid": [
+    0,
+    40,
+    -9
+   ],
+   "size": [
+    9,
+    6,
+    8
+   ],
+   "group": "t0"
+  },
+  {
+   "id": "tie40.1",
+   "kind": "truss",
+   "mid": [
+    9,
+    40,
+    0
+   ],
+   "size": [
+    8,
+    6,
+    9
+   ],
+   "group": "t1"
+  },
+  {
+   "id": "tie40.2",
+   "kind": "truss",
+   "mid": [
+    0,
+    40,
+    9
+   ],
+   "size": [
+    9,
+    6,
+    8
+   ],
+   "group": "t2"
+  },
+  {
+   "id": "tie40.3",
+   "kind": "truss",
+   "mid": [
+    -9,
+    40,
+    0
+   ],
+   "size": [
+    8,
+    6,
+    9
+   ],
+   "group": "t3"
+  },
+  {
+   "id": "tie60.0",
+   "kind": "truss",
+   "mid": [
+    0,
+    60,
+    -9
+   ],
+   "size": [
+    9,
+    6,
+    8
+   ],
+   "group": "t0"
+  },
+  {
+   "id": "tie60.1",
+   "kind": "truss",
+   "mid": [
+    9,
+    60,
+    0
+   ],
+   "size": [
+    8,
+    6,
+    9
+   ],
+   "group": "t1"
+  },
+  {
+   "id": "tie60.2",
+   "kind": "truss",
+   "mid": [
+    0,
+    60,
+    9
+   ],
+   "size": [
+    9,
+    6,
+    8
+   ],
+   "group": "t2"
+  },
+  {
+   "id": "tie60.3",
+   "kind": "truss",
+   "mid": [
+    -9,
+    60,
+    0
+   ],
+   "size": [
+    8,
+    6,
+    9
+   ],
+   "group": "t3"
+  },
+  {
+   "id": "tie80.0",
+   "kind": "truss",
+   "mid": [
+    0,
+    80,
+    -9
+   ],
+   "size": [
+    9,
+    6,
+    8
+   ],
+   "group": "t0"
+  },
+  {
+   "id": "tie80.1",
+   "kind": "truss",
+   "mid": [
+    9,
+    80,
+    0
+   ],
+   "size": [
+    8,
+    6,
+    9
+   ],
+   "group": "t1"
+  },
+  {
+   "id": "tie80.2",
+   "kind": "truss",
+   "mid": [
+    0,
+    80,
+    9
+   ],
+   "size": [
+    9,
+    6,
+    8
+   ],
+   "group": "t2"
+  },
+  {
+   "id": "tie80.3",
+   "kind": "truss",
+   "mid": [
+    -9,
+    80,
+    0
+   ],
+   "size": [
+    8,
+    6,
+    9
+   ],
+   "group": "t3"
+  },
+  {
+   "id": "tie100.0",
+   "kind": "truss",
+   "mid": [
+    0,
+    100,
+    -9
+   ],
+   "size": [
+    9,
+    6,
+    8
+   ],
+   "group": "t0"
+  },
+  {
+   "id": "tie100.1",
+   "kind": "truss",
+   "mid": [
+    9,
+    100,
+    0
+   ],
+   "size": [
+    8,
+    6,
+    9
+   ],
+   "group": "t1"
+  },
+  {
+   "id": "tie100.2",
+   "kind": "truss",
+   "mid": [
+    0,
+    100,
+    9
+   ],
+   "size": [
+    9,
+    6,
+    8
+   ],
+   "group": "t2"
+  },
+  {
+   "id": "tie100.3",
+   "kind": "truss",
+   "mid": [
+    -9,
+    100,
+    0
+   ],
+   "size": [
+    8,
+    6,
+    9
+   ],
+   "group": "t3"
+  },
+  {
+   "id": "tie120.0",
+   "kind": "truss",
+   "mid": [
+    0,
+    120,
+    -9
+   ],
+   "size": [
+    9,
+    6,
+    8
+   ],
+   "group": "t0"
+  },
+  {
+   "id": "tie120.1",
+   "kind": "truss",
+   "mid": [
+    9,
+    120,
+    0
+   ],
+   "size": [
+    8,
+    6,
+    9
+   ],
+   "group": "t1"
+  },
+  {
+   "id": "tie120.2",
+   "kind": "truss",
+   "mid": [
+    0,
+    120,
+    9
+   ],
+   "size": [
+    9,
+    6,
+    8
+   ],
+   "group": "t2"
+  },
+  {
+   "id": "tie120.3",
+   "kind": "truss",
+   "mid": [
+    -9,
+    120,
+    0
+   ],
+   "size": [
+    8,
+    6,
+    9
+   ],
+   "group": "t3"
+  }
+ ],
+ "joints": [
+  {
+   "a": "tie20.0",
+   "b": "t0",
+   "type": "fixed"
+  },
+  {
+   "a": "tie20.0",
+   "b": "t1",
+   "type": "fixed"
+  },
+  {
+   "a": "tie20.1",
+   "b": "t1",
+   "type": "fixed"
+  },
+  {
+   "a": "tie20.1",
+   "b": "t2",
+   "type": "fixed"
+  },
+  {
+   "a": "tie20.2",
+   "b": "t2",
+   "type": "fixed"
+  },
+  {
+   "a": "tie20.2",
+   "b": "t3",
+   "type": "fixed"
+  },
+  {
+   "a": "tie20.3",
+   "b": "t3",
+   "type": "fixed"
+  },
+  {
+   "a": "tie20.3",
+   "b": "t0",
+   "type": "fixed"
+  },
+  {
+   "a": "tie40.0",
+   "b": "t0",
+   "type": "fixed"
+  },
+  {
+   "a": "tie40.0",
+   "b": "t1",
+   "type": "fixed"
+  },
+  {
+   "a": "tie40.1",
+   "b": "t1",
+   "type": "fixed"
+  },
+  {
+   "a": "tie40.1",
+   "b": "t2",
+   "type": "fixed"
+  },
+  {
+   "a": "tie40.2",
+   "b": "t2",
+   "type": "fixed"
+  },
+  {
+   "a": "tie40.2",
+   "b": "t3",
+   "type": "fixed"
+  },
+  {
+   "a": "tie40.3",
+   "b": "t3",
+   "type": "fixed"
+  },
+  {
+   "a": "tie40.3",
+   "b": "t0",
+   "type": "fixed"
+  },
+  {
+   "a": "tie60.0",
+   "b": "t0",
+   "type": "fixed"
+  },
+  {
+   "a": "tie60.0",
+   "b": "t1",
+   "type": "fixed"
+  },
+  {
+   "a": "tie60.1",
+   "b": "t1",
+   "type": "fixed"
+  },
+  {
+   "a": "tie60.1",
+   "b": "t2",
+   "type": "fixed"
+  },
+  {
+   "a": "tie60.2",
+   "b": "t2",
+   "type": "fixed"
+  },
+  {
+   "a": "tie60.2",
+   "b": "t3",
+   "type": "fixed"
+  },
+  {
+   "a": "tie60.3",
+   "b": "t3",
+   "type": "fixed"
+  },
+  {
+   "a": "tie60.3",
+   "b": "t0",
+   "type": "fixed"
+  },
+  {
+   "a": "tie80.0",
+   "b": "t0",
+   "type": "fixed"
+  },
+  {
+   "a": "tie80.0",
+   "b": "t1",
+   "type": "fixed"
+  },
+  {
+   "a": "tie80.1",
+   "b": "t1",
+   "type": "fixed"
+  },
+  {
+   "a": "tie80.1",
+   "b": "t2",
+   "type": "fixed"
+  },
+  {
+   "a": "tie80.2",
+   "b": "t2",
+   "type": "fixed"
+  },
+  {
+   "a": "tie80.2",
+   "b": "t3",
+   "type": "fixed"
+  },
+  {
+   "a": "tie80.3",
+   "b": "t3",
+   "type": "fixed"
+  },
+  {
+   "a": "tie80.3",
+   "b": "t0",
+   "type": "fixed"
+  },
+  {
+   "a": "tie100.0",
+   "b": "t0",
+   "type": "fixed"
+  },
+  {
+   "a": "tie100.0",
+   "b": "t1",
+   "type": "fixed"
+  },
+  {
+   "a": "tie100.1",
+   "b": "t1",
+   "type": "fixed"
+  },
+  {
+   "a": "tie100.1",
+   "b": "t2",
+   "type": "fixed"
+  },
+  {
+   "a": "tie100.2",
+   "b": "t2",
+   "type": "fixed"
+  },
+  {
+   "a": "tie100.2",
+   "b": "t3",
+   "type": "fixed"
+  },
+  {
+   "a": "tie100.3",
+   "b": "t3",
+   "type": "fixed"
+  },
+  {
+   "a": "tie100.3",
+   "b": "t0",
+   "type": "fixed"
+  },
+  {
+   "a": "tie120.0",
+   "b": "t0",
+   "type": "fixed"
+  },
+  {
+   "a": "tie120.0",
+   "b": "t1",
+   "type": "fixed"
+  },
+  {
+   "a": "tie120.1",
+   "b": "t1",
+   "type": "fixed"
+  },
+  {
+   "a": "tie120.1",
+   "b": "t2",
+   "type": "fixed"
+  },
+  {
+   "a": "tie120.2",
+   "b": "t2",
+   "type": "fixed"
+  },
+  {
+   "a": "tie120.2",
+   "b": "t3",
+   "type": "fixed"
+  },
+  {
+   "a": "tie120.3",
+   "b": "t3",
+   "type": "fixed"
+  },
+  {
+   "a": "tie120.3",
+   "b": "t0",
+   "type": "fixed"
+  }
+ ]
+}

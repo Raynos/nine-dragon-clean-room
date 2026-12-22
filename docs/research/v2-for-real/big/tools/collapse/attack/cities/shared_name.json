@@ -1,0 +1,87 @@
+{
+ "name": "a 7 m wide 90 m tower that shares its group name with a low house 80 m away",
+ "units": "m, kN",
+ "base": -10,
+ "wind": 1.0,
+ "edge": 250,
+ "pieces": [
+  {
+   "id": "rock",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    0,
+    -10,
+    0
+   ],
+   "size": [
+    400,
+    10,
+    400
+   ]
+  },
+  {
+   "id": "traft",
+   "kind": "foundation",
+   "foot": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    7,
+    1,
+    7
+   ],
+   "group": "row"
+  },
+  {
+   "id": "t",
+   "kind": "shell",
+   "mat": "mega",
+   "foot": [
+    0,
+    1,
+    0
+   ],
+   "size": [
+    7,
+    90,
+    7
+   ],
+   "group": "row"
+  },
+  {
+   "id": "far.raft",
+   "kind": "foundation",
+   "foot": [
+    80,
+    0,
+    0
+   ],
+   "size": [
+    21,
+    1,
+    21
+   ],
+   "group": "row"
+  },
+  {
+   "id": "far",
+   "kind": "shell",
+   "mat": "rc",
+   "foot": [
+    80,
+    1,
+    0
+   ],
+   "size": [
+    20,
+    10,
+    20
+   ],
+   "group": "row"
+  }
+ ],
+ "joints": []
+}

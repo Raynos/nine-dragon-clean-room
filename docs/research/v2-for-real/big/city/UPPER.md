@@ -4,13 +4,13 @@ Everything above about +12 m. It follows ONE-CITY.md and the story bible.
 Heights are metres above the start. x is east, z is south. Edges come from
 `where()` in `districts.py`.
 
-It is built as code (`upper.py`, about 4,700 pieces in 650 separate buildings),
-drawn, and tested for collapse.
+It is built as code (`upper.py`, about 4,700 pieces in some 650 separate
+buildings), drawn, and tested for collapse.
 
 ## Where this stands
 
-**Done** means built, drawn and tested at normal load. The rooms inside are still
-only outlines everywhere.
+**Done** means built, drawn and tested at normal load. The rooms inside are
+still only outlines everywhere.
 
 | District         | State     | What is missing                              |
 |------------------|-----------|----------------------------------------------|
@@ -18,11 +18,11 @@ only outlines everywhere.
 | Hanging Village  | done      | margin: many joints are near their limit     |
 | Gold Street      | done      | nothing                                      |
 | The Carp         | done      | two arcades fail at twice the load           |
-| The beach        | half done | two slabs of its outside ledge fall          |
-| The Last Stair   | done      | falls at twice the load                      |
+| The beach        | done      | many joints near their limit                 |
+| The Last Stair   | done      | nothing                                      |
 | Engine Row       | done      | nothing                                      |
 | The Four Towers  | done      | the ballroom tower falls at twice the load   |
-| Kite Roofs       | done      | market floor in the yard fails at twice      |
+| Kite Roofs       | done      | nothing                                      |
 | Cloud Gardens    | half done | cells are doors only; villas are plain       |
 | White Wards      | half done | surgery, signs and wards are there; too few  |
 |                  |           | homes on the spiral, and the rim glows pink  |
@@ -30,9 +30,9 @@ only outlines everywhere.
 | Upper west walls | done      | far south is thin                            |
 | Upper east walls | half done | cliff from 0 to +80, z -100 to -40, is bare  |
 
-**Not begun:** the ice rink and the indoor summer, the company lift beside the Red
-Door, the cable car's top station, the second climb on the west side, and rooms
-for the six bosses who have no part in the plot.
+**Not begun:** the ice rink and the indoor summer, the company lift beside the
+Red Door, the cable car's top station, the second climb on the west side, and
+rooms for the six bosses who have no part in the plot.
 
 ### Every test result
 
@@ -48,57 +48,59 @@ weight and people, with full wind.
 | 88 village houses, plank path |  1,243 |    0 |            16 |
 | The Carp                      |    446 |    0 |            57 |
 | Freezing ledge                |     21 |    0 |             0 |
-| Beach hall, lamp, side ledge  |    358 |    2 |           354 |
-| Beach wall and ledge alone    |     12 |    0 |             2 |
-| Last Stair and switch house   |    898 |    0 |           898 |
+| Beach hall and lamp           |    356 |    0 |           352 |
+| Beach wall and ledge alone    |     10 |    0 |             0 |
+| Last Stair and switch house   |    898 |    0 |             0 |
 | Engine Row, engines, street   |    262 |    0 |             0 |
-| Four Towers and gap homes     |  2,039 |    0 |           528 |
+| Four Towers and gap homes     |  2,042 |    0 |           502 |
 | Kite Roofs, both rows         |    305 |    0 |             0 |
-| Market floor in the yard      |     70 |    0 |            56 |
+| Market floor in the yard      |     70 |    0 |             0 |
 | Stepped roofs                 |    110 |    0 |             0 |
 | First garden and tea house    |    150 |    0 |             0 |
 | Last lawn and footbridge      |    317 |    0 |             0 |
-| Ballroom bridge with its ends |    689 |    0 |           546 |
+| Ballroom bridge with its ends |    689 |    0 |           502 |
 | Villas                        |    146 |    0 |             0 |
-| Escalator block               |    348 |    0 |           348 |
+| Escalator block               |    348 |    0 |             0 |
 | Bridge head                   |     21 |    0 |             0 |
 | Surgery on the Gauge's rim    |     28 |    0 |             0 |
 | West walls, +12 to +200       |  2,386 |    0 |           260 |
-| East walls, +12 to +205       |  2,327 |    0 |           345 |
+| East walls, +12 to +205       |  2,345 |    0 |             0 |
 | Gold Street                   |    406 |    0 |             0 |
 | Other streets on the shelves  |    599 |    0 |             0 |
 | The New Tower                 |  8,478 |    0 |             0 |
 
-- **Read the beach at twice with care.** The test doubled the 13 m of rock over it
-  too, and rock does not get heavier.
-- **Over the safe line at normal load** (60% of breaking): about 240 joints in the
-  village, 130 in the beach hall, 60 in the plank paths, 32 in the west walls, 25
-  in the Carp, and under 15 in every other group. The aim is none.
+- **Read the beach at twice with care.** The test doubled the 13 m of rock over
+  it too, and rock does not get heavier.
+- **Over the safe line at normal load** (60% of breaking): about 240 joints in
+  the village, 60 in the beach hall, 60 in the plank paths, 26 in the west
+  walls, 25 in the Carp, and under 15 in every other group. The aim is none.
 - **Never tested:** everything together on the real skeleton, and any blast.
-- **Load on the arch:** the limit is 40 kPa over the middle 14 m. By a hand sum the
-  houses give 18 to 47 kPa a bay, and the studio about 40 after I made it
-  steel. This sum has to be done again on the finished pieces.
+- **Load on the arch:** the limit is 40 kPa, averaged over the middle 14 m. By a
+  sum of my pieces, people included, the houses and the studio come to 37 kPa on
+  average and 63 kPa in the heaviest bay of 23 m. The arch has not been tested
+  with them on it.
 
 ### What to do next, in this order
 
 1. **Run the whole city as one test**, skeleton and all. Send any piece of the
    skeleton that fails to its owner.
-2. **Last Stair at twice the load.** Its halls are concrete shells. Try halls 0 to
-   3 in the `mega` shell and halls 4 to 8 in `steel`. A test script for this is
-   ready: `st2.py`.
-3. **Ballroom tower at twice the load.** Its weak place is the open garden floor
-   at +118. Close more of it, or make the shaft above it steel.
-4. **Escalator block at twice the load.** Same cure: heavy at the foot, steel
-   above. Then the market floor: more posts, because its six posts a bay fail.
-5. **Beach.** Bolt the last two ledge slabs. Then thicken the twelve ribs until
-   none is over 60%.
+2. **Ballroom tower at twice the load.** The only big building that still falls.
+   It starts at the bottom of the shaft, at +90, just over the lobby. Widen the
+   lobby core, or bring the four corner columns inside the shaft's line. Steel
+   in the shaft made it worse. `st2.py` tries changes one at a time.
+3. **West walls at twice the load.** It starts with the street slabs of `u.W3b2`
+   and `u.W5j3`. Make those two shorter or give them more piers.
+4. **The Carp at twice the load.** Its floors `u.carp.4.3` and `4.4` bend too
+   far. Use steel floors or narrower bays.
+5. **Beach.** Thicken the twelve ribs and the lamp's chains until none is over
+   60%.
 6. **Village.** Give each house a third prop or a deeper cut in the rock, until
    nothing is over 60%.
 7. **New Tower's face.** Wait until the Drum's owner reports a pass on the real
    skeleton. Then add dressing only, no weight: storeys with no glass, builders'
    nets, one dead crane, a sign that says the flats are for sale.
-8. **White Wards.** Ask the skeleton's owner for more homes on the Gauge above
-   0 m, and for white light on its rim, not pink.
+8. **White Wards.** Ask the skeleton's owner for more homes on the Gauge above 0
+   m, and for white light on its rim, not pink.
 9. **Fill the bare east cliff** from 0 to +80 between z -100 and -40.
 10. Build the places listed above as not begun.
 
@@ -108,26 +110,38 @@ weight and people, with full wind.
   `join.py`. Edit the parts. Any script that skips `join.py` tests old code
   without saying so.
 - **The towers are built last.** White Wards has to run after the skeleton's
-  `finish()`, so it hooks itself there. Look for tower pieces before that and you
-  find none.
+  `finish()`, so it hooks itself there. Look for tower pieces before that and
+  you find none.
 - **The tester blows wind inside open frames.** Scale it with `fair()` in
   `mytest.py`, and leave the rock out of that sum.
-- **Open frames of concrete fail.** Every one I made fell. What stands: solid rooms
-  behind, one open bay in front, and that bay in steel.
-- **A stiff column beside a soft building breaks the floor between them,** because
-  they shorten by different amounts.
+- **Open frames of concrete fail.** Every one I made fell. What stands: solid
+  rooms behind, one open bay in front, and that bay in steel.
+- **A stiff column beside a soft building breaks the floor between them,**
+  because they shorten by different amounts.
+- **Heavy at the foot and light at the top.** Thick walls in the lowest floors
+  and steel above made the Last Stair and the escalator stand at twice the load.
 - **Open floors and lobbies need a core about 70% as wide as the tower.** At 40%
   the ballroom tower fell.
 - **Pieces must touch exactly.** A gap of 0.2 m counts as nothing there.
-- **Things bolted to the cliff need a rock bolt.** Mark them `cliff=(wall, s)`, and
-  `mytest.py` adds the bolt. The shared export does not.
-- **The shared cliff arcades fell** in 20 places. The list is `FELL_ONCE` in
+- **Things bolted to the cliff need a rock bolt.** Mark them `cliff=(wall, s)`,
+  and `mytest.py` adds the bolt. The shared export does not.
+- **The shared cliff arcades fell** in 21 places. The list is `FELL_ONCE` in
   `upper_f.py`. Terraces and plain houses took their places.
 - **Shelves in the far south are 12 m deep.** Arcades don't fit, houses do.
-- **The last lawn is turned about 35 degrees** to follow the cliff's edge. Square to
-  the wall, its corner hung in the air.
-- **The Carp still brushes the west gate's kept space** with three pieces. Move it
-  a metre or two further along the wall.
+- **The last lawn is turned about 35 degrees** to follow the cliff's edge.
+  Square to the wall, its corner hung in the air.
+- **The Carp still brushes the west gate's kept space** with three pieces. Move
+  it a metre or two further along the wall.
+
+### How to build and test it
+
+| Do this                         | With                                     |
+|---------------------------------|------------------------------------------|
+| Take the shared files again     | `sync.py`, before every session          |
+| Build and check, 5 seconds      | `dry.sh ""`                              |
+| Test every group, twice too     | `runtall.sh BWEHDGN "1 2"`               |
+| Draw                            | cameras in `mycams.py`, `morecams.py`    |
+| Hand over                       | copy only `upper.py` to the city folder  |
 
 ## The feel
 
@@ -157,8 +171,8 @@ running over an arch between them.
 
 ### Goodnight Bridge
 
-- **Shape:** the great arch at z -61 with 54 houses along its back, on both sides
-  of one street at +87.8. Four gate houses cross over the street.
+- **Shape:** the great arch at z -61 with 54 houses along its back, on both
+  sides of one street at +87.8. Four gate houses cross over the street.
 - **The studio** is a hall 66 m long over the crown, on 13 steel frames, with a
   round lit office on top. The street runs under it between stalls.
 - **The giant screen** hangs from the deck at +60 to +83, facing the start.
@@ -170,8 +184,8 @@ running over an arch between them.
 
 ### White Wards
 
-- **Shape:** the tall hollow tower at 0, -140. One street winds up inside it, 23 m
-  a turn, to a rim that climbs from +106 to +129.
+- **Shape:** the tall hollow tower at 0, -140. One street winds up inside it, 23
+  m a turn, to a rim that climbs from +106 to +129.
 - **At its door,** from the bridge at +87.8: a wall of dentists' signs and two
   teeth as big as doors. **On the rim:** the surgery, seven white steel rooms on
   posts, with a white cross the start can see. The walk round the rim runs under
@@ -183,44 +197,45 @@ running over an arch between them.
 
 ### Hanging Village, Gold Street and the Carp
 
-- **The village:** 88 timber houses on ten rows from +84 to +140, on the bare west
-  cliff, z -115 to -70. Each stands half on a ledge cut in the rock, with
+- **The village:** 88 timber houses on ten rows from +84 to +140, on the bare
+  west cliff, z -115 to -70. Each stands half on a ledge cut in the rock, with
   braced props under the front. Some grow a second room downward.
-- **Four great ropes and one iron ring** hang down the face from the lip. They are
-  what the story needs; no house hangs from them.
+- **Four great ropes and one iron ring** hang down the face from the lip. They
+  are what the story needs; no house hangs from them.
 - **The way in** is a plank path 1.5 m wide, straight above Gold Street.
 - **Gold Street:** +75, from z -225 to -70, restaurants on both sides.
-- **The Carp:** three red halls above +75 on four tiers of arches from 0. The third
-  tier opens on the **freezing ledge** at +56.
-- **The duct:** rust-red, as wide as a door, from the ledge up the bare cliff to the
-  beach.
+- **The Carp:** three red halls above +75 on four tiers of arches from 0. The
+  third tier opens on the **freezing ledge** at +56.
+- **The duct:** rust-red, as wide as a door, from the ledge up the bare cliff to
+  the beach.
 - **Holds it up:** rock, everywhere. **Light:** lamp oil, and gold from below.
 
 ### The beach
 
 - **In solid rock** in the west wall, behind a steel door at +112.5, z -202. The
   hall is 38 m wide, 48 m long and 24 m high under twelve concrete ribs.
-- **Inside:** sand, warm water, palms, 40 beds, a painted sky, and a ring lamp 9 m
-  across on four chains from the middle rib.
-- **Outside:** a windowless wall, one sign, a narrow ledge. The cable from engine
-  4 comes in over the door, and the duct at its side.
+- **Inside:** sand, warm water, palms, 40 beds, a painted sky, and a ring lamp 9
+  m across on four chains from the middle rib.
+- **Outside:** a windowless wall, one sign, a narrow ledge. The cable from
+  engine 4 comes in over the door, and the duct at its side.
 
 ### Kite Roofs
 
-- **Shape:** seven tall houses along the lip at +145 under one ridge 60 m long and
-  3 m wide, a yard 12 m across with a market floor six metres up in it, then a
-  second row of 11 to 14 storeys.
+- **Shape:** seven tall houses along the lip at +145 under one ridge 60 m long
+  and 3 m wide, a yard 12 m across with a market floor six metres up in it, then
+  a second row of 11 to 14 storeys.
 - **Engine 4** stands on the engine house at the ridge's south end.
-- **Holds it up:** each house has its own feet, sunk 33 m, below the line from the
-  cliff's foot.
-- **Arrive** by the stairs from the east bank, or from the Four Towers. **Leave** by
-  kite or over the gardens. **Light:** open sky.
+- **Holds it up:** each house has its own feet, sunk 33 m, below the line from
+  the cliff's foot.
+- **Arrive** by the stairs from the east bank, or from the Four Towers.
+  **Leave** by kite or over the gardens. **Light:** open sky.
 
 ### The Four Towers
 
-- **Four shapes in a row** at about x 150, on the shelf at +80, each with an engine on its
-  roof: the ballroom tower at z -126, a stepped one at -154, a pair of thin slabs
-  at -188, and Mr Tse's, tapered, with a gold lantern, at -219.
+- **Four shapes in a row** at about x 150, on the shelf at +80, each with an
+  engine on its roof: the ballroom tower at z -126, a stepped one at -154, a
+  pair of thin slabs at -188, and Mr Tse's, tapered, with a gold lantern, at
+  -219.
 - **The ballroom:** a round floor 35 m across at +162 with glass all round, gold
   columns, and a smaller tower standing over it. 200 guests fit.
 - **Holds them up:** legs sunk 44 m, a raft, and a wide core through every open
@@ -229,28 +244,28 @@ running over an arch between them.
 
 ### Cloud Gardens
 
-- **The first garden:** white arcades up to +162, a tea house, and three iron doors
-  at the bottom: the cells. A 39 m bridge joins it to the ballroom.
-- **The last lawn:** three tiers of arches up to +172, with a pool one finger deep in
-  its edge. A footbridge of two 25 m spans joins it to the first garden.
+- **The first garden:** white arcades up to +162, a tea house, and three iron
+  doors at the bottom: the cells. A 39 m bridge joins it to the ballroom.
+- **The last lawn:** three tiers of arches up to +172, with a pool one finger
+  deep in its edge. A footbridge of two 25 m spans joins it to the first garden.
 - **Behind:** eight villas with walled lawns. **Light:** sunrise pink.
 
 ### The New Tower
 
-- **On the Drum** at 120, 140: a ring 90 m across with a 48 m hollow, 18 lifts of
-  light steel up to +215, its top stepping down like a stair. The road runs through
-  its open ground floor where two walls are left out.
+- **On the Drum** at 120, 140: a ring 90 m across with a 48 m hollow, 18 lifts
+  of light steel up to +215, its top stepping down like a stair. The road runs
+  through its open ground floor where two walls are left out.
 - **Floor 40** is at +121, lit, facing the start.
 - **Keep it light:** 3 kN for each cubic metre, people included. In concrete it
   fails. **Light:** cold, and nearly none.
 
 ### Engine Row and the Last Stair
 
-- **Five red wind engines** along +200 at x -236, sheds for the people who keep them
-  turning, and a last street of twelve doors in facing pairs at +150.
-- **The Last Stair:** nine halls, no two the same height, from +150 to +240, with
-  one open bay for the stair. The switch house and the lightning mast stand on the
-  highest roof, and from its edge you see the whole city.
+- **Five red wind engines** along +200 at x -236, sheds for the people who keep
+  them turning, and a last street of twelve doors in facing pairs at +150.
+- **The Last Stair:** nine halls, no two the same height, from +150 to +240,
+  with one open bay for the stair. The switch house and the lightning mast stand
+  on the highest roof, and from its edge you see the whole city.
 - **Light:** bare sun, and red mast lamps.
 
 ## Measured
@@ -268,8 +283,8 @@ running over an arch between them.
 | Highest roof                      | 3 of 3  |
 | Floor 40 of the New Tower         | 3 of 3  |
 
-What hides the lower rings and most of the fall is the tongue of rock itself, not
-the upper city.
+What hides the lower rings and most of the fall is the tongue of rock itself,
+not the upper city.
 
 **Levels you can walk within 25 m,** under city not yet included:
 
@@ -324,14 +339,15 @@ hall. The first three belong to the under city if it has room.
 - The lamp hangs on four chains. One mission has it on a curved rail.
 - Engines are five in the west, four on the rich towers and one on Kite Roofs.
 - The New Tower has 70 floors. The story says 80.
-- The ride on engine 4's cable is about 370 m across the valley. The mission says
-  150 m.
+- The ride on engine 4's cable is about 370 m across the valley. The mission
+  says 150 m.
 
 ## What is weak
 
 - **The New Tower** is the biggest thing in every view and has the dullest face.
-- **Margins are thin.** At normal load it stands, but many joints pass the 60% line.
+- **Margins are thin.** At normal load nothing falls, but many joints pass the
+  60% line.
 - **Nothing has been tested on the real skeleton yet.**
 - **The south is low and thin.** The best of the upper city is all to the north.
-- **People and shop fronts are blocks.** Streets read well from ten metres, and not
-  from two.
+- **People and shop fronts are blocks.** Streets read well from ten metres, and
+  not from two.

@@ -1,0 +1,101 @@
+{
+ "name": "a 1 m wall holding 12 m of fill, let 0.35 m into the fill",
+ "units": "m, kN",
+ "base": -10,
+ "wind": 1.0,
+ "edge": 250,
+ "pieces": [
+  {
+   "id": "rock",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    0,
+    -10,
+    0
+   ],
+   "size": [
+    400,
+    10,
+    400
+   ]
+  },
+  {
+   "id": "fill",
+   "kind": "ground",
+   "mat": "fill",
+   "foot": [
+    -20,
+    0,
+    0
+   ],
+   "size": [
+    40,
+    12,
+    40
+   ]
+  },
+  {
+   "id": "bk",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    -50,
+    0,
+    0
+   ],
+   "size": [
+    20,
+    12,
+    40
+   ]
+  },
+  {
+   "id": "s-1",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    -20,
+    0,
+    -25
+   ],
+   "size": [
+    40,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "s1",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    -20,
+    0,
+    25
+   ],
+   "size": [
+    40,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "wall",
+   "kind": "retaining",
+   "foot": [
+    0.15000000000000002,
+    0,
+    0
+   ],
+   "size": [
+    1,
+    12,
+    40
+   ],
+   "group": "w",
+   "anchor": true
+  }
+ ],
+ "joints": []
+}

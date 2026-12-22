@@ -1,0 +1,206 @@
+{
+ "name": "ten rock shelves, each 19 m further out, a tower on the last",
+ "units": "m, kN",
+ "base": -10,
+ "wind": 1.0,
+ "edge": 250,
+ "pieces": [
+  {
+   "id": "rock",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    0,
+    -10,
+    0
+   ],
+   "size": [
+    400,
+    10,
+    400
+   ]
+  },
+  {
+   "id": "shelf0",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    50,
+    10,
+    50
+   ]
+  },
+  {
+   "id": "shelf1",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    19,
+    10,
+    0
+   ],
+   "size": [
+    50,
+    10,
+    50
+   ]
+  },
+  {
+   "id": "shelf2",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    38,
+    20,
+    0
+   ],
+   "size": [
+    50,
+    10,
+    50
+   ]
+  },
+  {
+   "id": "shelf3",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    57,
+    30,
+    0
+   ],
+   "size": [
+    50,
+    10,
+    50
+   ]
+  },
+  {
+   "id": "shelf4",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    76,
+    40,
+    0
+   ],
+   "size": [
+    50,
+    10,
+    50
+   ]
+  },
+  {
+   "id": "shelf5",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    95,
+    50,
+    0
+   ],
+   "size": [
+    50,
+    10,
+    50
+   ]
+  },
+  {
+   "id": "shelf6",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    114,
+    60,
+    0
+   ],
+   "size": [
+    50,
+    10,
+    50
+   ]
+  },
+  {
+   "id": "shelf7",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    133,
+    70,
+    0
+   ],
+   "size": [
+    50,
+    10,
+    50
+   ]
+  },
+  {
+   "id": "shelf8",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    152,
+    80,
+    0
+   ],
+   "size": [
+    50,
+    10,
+    50
+   ]
+  },
+  {
+   "id": "shelf9",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    171,
+    90,
+    0
+   ],
+   "size": [
+    50,
+    10,
+    50
+   ]
+  },
+  {
+   "id": "tower.raft",
+   "kind": "foundation",
+   "foot": [
+    185,
+    100,
+    0
+   ],
+   "size": [
+    21,
+    1,
+    21
+   ],
+   "group": "tower"
+  },
+  {
+   "id": "tower",
+   "kind": "shell",
+   "mat": "rc",
+   "foot": [
+    185,
+    101,
+    0
+   ],
+   "size": [
+    20,
+    60,
+    20
+   ],
+   "group": "tower"
+  }
+ ],
+ "joints": []
+}

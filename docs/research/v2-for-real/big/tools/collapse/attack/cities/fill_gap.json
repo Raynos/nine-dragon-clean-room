@@ -1,0 +1,115 @@
+{
+ "name": "fill 10 m high behind a rock dam with a 5 m wide hole down to the ground",
+ "units": "m, kN",
+ "base": -10,
+ "wind": 1.0,
+ "edge": 250,
+ "pieces": [
+  {
+   "id": "rock",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    0,
+    -10,
+    0
+   ],
+   "size": [
+    400,
+    10,
+    400
+   ]
+  },
+  {
+   "id": "fill",
+   "kind": "ground",
+   "mat": "fill",
+   "foot": [
+    -20,
+    0,
+    0
+   ],
+   "size": [
+    40,
+    10,
+    40
+   ]
+  },
+  {
+   "id": "bk",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    -50,
+    0,
+    0
+   ],
+   "size": [
+    20,
+    10,
+    40
+   ]
+  },
+  {
+   "id": "s-1",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    -20,
+    0,
+    -25
+   ],
+   "size": [
+    40,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "s1",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    -20,
+    0,
+    25
+   ],
+   "size": [
+    40,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "dam-1",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    3,
+    0,
+    -11.25
+   ],
+   "size": [
+    6,
+    10,
+    17.5
+   ]
+  },
+  {
+   "id": "dam1",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    3,
+    0,
+    11.25
+   ],
+   "size": [
+    6,
+    10,
+    17.5
+   ]
+  }
+ ],
+ "joints": []
+}

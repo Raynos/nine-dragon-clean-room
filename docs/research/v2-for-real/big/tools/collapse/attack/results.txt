@@ -1,0 +1,48 @@
+FOOLED rock_plank             really falls  tool stands at     4% (watched 4%) broke 0 rounds 0 tip 0.0 sway 0.0
+FOOLED rock_needles           really falls  tool stands at    14% (watched 14%) broke 0 rounds 0 tip 0.0 sway 0.0
+FOOLED rock_creep             really falls  tool stands at    22% (watched 22%) broke 0 rounds 0 tip 0.12 sway 0.01 | twin, 20 m steps: falls at 560%
+FOOLED rock_skin              really falls  tool stands at    22% (watched 22%) broke 0 rounds 0 tip 0.13 sway 0.01 | twin, no skin: falls at 125%
+FOOLED fill_turned            really falls  tool stands at    22% (watched 22%) broke 0 rounds 0 tip 0.04 sway 0.0 | twin, not turned: falls at 0%
+FOOLED fill_gap               really falls  tool stands at     0% (watched 0%) broke 0 rounds 0 tip 0.0 sway 0.0 | twin, no dam at all: falls at 0%
+FOOLED wall_let_in            really falls  tool stands at     6% (watched 6%) broke 0 rounds 0 tip 0.0 sway 0.01 | twin, let in 0.05 m: falls at 369%
+FOOLED fill_layers            really falls  tool stands at    51% (watched 51%) broke 0 rounds 0 tip 0.0 sway 0.01 | twin, one layer: falls at 247%
+FOOLED house_behind_wall      really falls  tool stands at    62% (watched 48%) broke 0 rounds 0 tip 0.01 sway 0.02 | twin, no house: stands at 48%
+FOOLED fill_steps             really falls  tool stands at    22% (watched 22%) broke 0 rounds 0 tip 0.04 sway 0.0
+FOOLED anchor_in_soil         really falls  tool stands at    79% (watched 79%) broke 0 rounds 0 tip 0.0 sway 0.06 | twin, no anchor: falls at 56%
+FOOLED sheet_foundation       really falls  tool stands at     8% (watched 8%) broke 0 rounds 0 tip 0.12 sway 0.01 | twin, drawn as a slab: falls at 1419%
+FOOLED sheet_wall             really falls  tool stands at     8% (watched 8%) broke 0 rounds 0 tip 0.17 sway 0.01 | twin, drawn as a slab: falls at 820%
+FOOLED one_big_cell           really falls  tool stands at    20% (watched 10%) broke 0 rounds 0 tip 0.16 sway 0.01 | twin, cell left alone: falls at 372%
+FOOLED weak_middle            really falls  tool stands at    75% (watched 75%) broke 0 rounds 0 tip 0.01 sway 0.02 | twin, cell 2: falls at 301%
+FOOLED one_block_raft         really falls  tool stands at    53% (watched 27%) broke 0 rounds 0 tip 0.6 sway 0.16 | twin, raft cut at 2 m: falls at 122%
+FOOLED slender_strut          really falls  tool stands at    87% (watched 87%) broke 0 rounds 0 tip 0.0 sway 0.01 | twin, strut cut at 1 m: falls at 87%
+FOOLED punching               really falls  tool stands at    80% (watched 80%) broke 0 rounds 0 tip 0.0 sway 0.0
+FOOLED shared_name            really falls  tool stands at    46% (watched 46%) broke 0 rounds 0 tip 0.18 sway 0.06 | twin, two names: falls at 46%
+FOOLED pendulum               really falls  tool stands at    48% (watched 16%) broke 0 rounds 0 tip 0.06 sway 0.0 | twin, two names: falls at 48%
+FOOLED slipped_seat           really falls  tool stands at    56% (watched 15%) broke 0 rounds 1 tip 0.17 sway 0.01
+FOOLED short_bridge           really falls  tool stands at    32% (watched 32%) broke 0 rounds 0 tip 0.16 sway 0.0 | twin, 0.30 m short: falls at 14%
+FOOLED air_gaps               really falls  tool stands at    31% (watched 31%) broke 0 rounds 0 tip 0.21 sway 0.01 | twin, own names: falls at 33%
+FOOLED seesaw                 really falls  tool stands at    60% (watched 60%) broke 0 rounds 0 tip 0.08 sway 0.0 | twin, crowd on one half: falls at 44%
+FOOLED post_four_times        really falls  tool stands at    49% (watched 27%) broke 0 rounds 0 tip 0.01 sway 0.26 | twin, drawn once: falls at 132%
+FOOLED stay_end               really falls  tool stands at    77% (watched 5%) broke 0 rounds 0 tip 0.78 sway 0.0
+FOOLED lost_shelter           really falls  tool stands at    30% (watched 30%) broke 0 rounds 1 tip 0.07 sway 0.08 | twin, never had neighbours: falls at 133%
+FOOLED long_drop              really falls  tool stands at    21% (watched 21%) broke 0 rounds 1 tip 0.0 sway 0.02 | twin, let go at 1 m: stands at 21%
+FOOLED slow_zipper            really falls  tool stands at   147% (watched 39%) broke 7 rounds 61 tip 0.0 sway 0.07 STOPPED EARLY | twin, 500 rounds: falls at 147%
+FOOLED pocket_deck            really stands tool falls  at     8% (watched 0%) broke 0 rounds 1 tip 0.07 sway 0.0 | twin, same deck at 9.5 m: stands at 28%
+FOOLED thin_strut             really stands tool falls  at   160% (watched 160%) broke 2 rounds 2 tip 0.0 sway 0.0 | twin, 0.16 m strut: stands at 11%
+FOOLED soil_slope             really stands tool falls  at     0% (watched 0%) broke 0 rounds 0 tip 0.0 sway 0.0 | twin, steps of 1.4 m: stands at 4%
+FOOLED real_pencil            really stands tool falls  at   201% (watched 201%) broke 106 rounds 6 tip 0.0 sway 0.41
+FOOLED heel_wall              really stands tool falls  at   101% (watched 19%) broke 1 rounds 1 tip 0.89 sway 0.0 | twin, bolted to rock: stands at 19%
+FOOLED leaning_pair           really stands tool falls  at    30% (watched 30%) broke 0 rounds 1 tip 0.01 sway 86.97 | twin, cast to the house: stands at 20%
+right  ring_no_legs           really falls  tool falls  at     0% (watched 0%) broke 0 rounds 0 tip 0.0 sway 0.0
+right  ring_with_legs         really stands tool stands at    85% (watched 85%) broke 0 rounds 0 tip 0.48 sway 0.0
+right  bridge_on_thin_bridge  really falls  tool falls  at   136% (watched 136%) broke 0 rounds 2 tip 0.2 sway 0.0
+right  bridge_on_stout_bridge really stands tool stands at    72% (watched 72%) broke 0 rounds 0 tip 0.14 sway 0.0
+right  long_stair             really falls  tool falls  at   264% (watched 264%) broke 0 rounds 2 tip 0.15 sway 0.03
+right  upright_stair          really falls  tool falls  at  4150% (watched 4150%) broke 0 rounds 1 tip 0.0 sway 0.0
+right  butted_beam            really falls  tool falls  at   116% (watched 116%) broke 0 rounds 2 tip 0.09 sway 0.03
+right  eccentric_far          really falls  tool falls  at    23% (watched 20%) broke 0 rounds 2 tip 0.0 sway 46.37
+right  eccentric_near         really stands tool stands at    60% (watched 39%) broke 0 rounds 0 tip 0.62 sway 0.02
+right  street_on_roof         really stands tool stands at    39% (watched 39%) broke 0 rounds 0 tip 0.04 sway 0.0
+right  rock_on_roof           really falls  tool falls  at   109% (watched 110%) broke 57 rounds 12 tip 0.04 sway 0.02
+right  edge_to_edge           really falls  tool falls  at    24% (watched 0%) broke 0 rounds 1 tip 0.05 sway 0.02
+47 cases, fooled by 35: 29 junk passed, 6 sound things condemned; 4 of these the document already admits

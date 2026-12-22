@@ -1,0 +1,3273 @@
+{
+ "name": "a 451 m deck on 101 posts at 58%, the first post blown",
+ "units": "m, kN",
+ "base": -10,
+ "wind": 0,
+ "edge": 240,
+ "pieces": [
+  {
+   "id": "rock",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    0,
+    -10,
+    0
+   ],
+   "size": [
+    480,
+    10,
+    480
+   ]
+  },
+  {
+   "id": "deck",
+   "kind": "slab",
+   "top": [
+    0,
+    9,
+    0
+   ],
+   "size": [
+    451.0,
+    1.0,
+    3
+   ],
+   "group": "g",
+   "live": 0
+  },
+  {
+   "id": "p0",
+   "kind": "foundation",
+   "foot": [
+    -225.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c0",
+   "kind": "column",
+   "foot": [
+    -225.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p1",
+   "kind": "foundation",
+   "foot": [
+    -220.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c1",
+   "kind": "column",
+   "foot": [
+    -220.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p2",
+   "kind": "foundation",
+   "foot": [
+    -216.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c2",
+   "kind": "column",
+   "foot": [
+    -216.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p3",
+   "kind": "foundation",
+   "foot": [
+    -211.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c3",
+   "kind": "column",
+   "foot": [
+    -211.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p4",
+   "kind": "foundation",
+   "foot": [
+    -207.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c4",
+   "kind": "column",
+   "foot": [
+    -207.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p5",
+   "kind": "foundation",
+   "foot": [
+    -202.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c5",
+   "kind": "column",
+   "foot": [
+    -202.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p6",
+   "kind": "foundation",
+   "foot": [
+    -198.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c6",
+   "kind": "column",
+   "foot": [
+    -198.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p7",
+   "kind": "foundation",
+   "foot": [
+    -193.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c7",
+   "kind": "column",
+   "foot": [
+    -193.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p8",
+   "kind": "foundation",
+   "foot": [
+    -189.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c8",
+   "kind": "column",
+   "foot": [
+    -189.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p9",
+   "kind": "foundation",
+   "foot": [
+    -184.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c9",
+   "kind": "column",
+   "foot": [
+    -184.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p10",
+   "kind": "foundation",
+   "foot": [
+    -180.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c10",
+   "kind": "column",
+   "foot": [
+    -180.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p11",
+   "kind": "foundation",
+   "foot": [
+    -175.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c11",
+   "kind": "column",
+   "foot": [
+    -175.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p12",
+   "kind": "foundation",
+   "foot": [
+    -171.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c12",
+   "kind": "column",
+   "foot": [
+    -171.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p13",
+   "kind": "foundation",
+   "foot": [
+    -166.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c13",
+   "kind": "column",
+   "foot": [
+    -166.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p14",
+   "kind": "foundation",
+   "foot": [
+    -162.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c14",
+   "kind": "column",
+   "foot": [
+    -162.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p15",
+   "kind": "foundation",
+   "foot": [
+    -157.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c15",
+   "kind": "column",
+   "foot": [
+    -157.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p16",
+   "kind": "foundation",
+   "foot": [
+    -153.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c16",
+   "kind": "column",
+   "foot": [
+    -153.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p17",
+   "kind": "foundation",
+   "foot": [
+    -148.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c17",
+   "kind": "column",
+   "foot": [
+    -148.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p18",
+   "kind": "foundation",
+   "foot": [
+    -144.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c18",
+   "kind": "column",
+   "foot": [
+    -144.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p19",
+   "kind": "foundation",
+   "foot": [
+    -139.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c19",
+   "kind": "column",
+   "foot": [
+    -139.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p20",
+   "kind": "foundation",
+   "foot": [
+    -135.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c20",
+   "kind": "column",
+   "foot": [
+    -135.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p21",
+   "kind": "foundation",
+   "foot": [
+    -130.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c21",
+   "kind": "column",
+   "foot": [
+    -130.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p22",
+   "kind": "foundation",
+   "foot": [
+    -126.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c22",
+   "kind": "column",
+   "foot": [
+    -126.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p23",
+   "kind": "foundation",
+   "foot": [
+    -121.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c23",
+   "kind": "column",
+   "foot": [
+    -121.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p24",
+   "kind": "foundation",
+   "foot": [
+    -117.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c24",
+   "kind": "column",
+   "foot": [
+    -117.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p25",
+   "kind": "foundation",
+   "foot": [
+    -112.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c25",
+   "kind": "column",
+   "foot": [
+    -112.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p26",
+   "kind": "foundation",
+   "foot": [
+    -108.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c26",
+   "kind": "column",
+   "foot": [
+    -108.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p27",
+   "kind": "foundation",
+   "foot": [
+    -103.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c27",
+   "kind": "column",
+   "foot": [
+    -103.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p28",
+   "kind": "foundation",
+   "foot": [
+    -99.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c28",
+   "kind": "column",
+   "foot": [
+    -99.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p29",
+   "kind": "foundation",
+   "foot": [
+    -94.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c29",
+   "kind": "column",
+   "foot": [
+    -94.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p30",
+   "kind": "foundation",
+   "foot": [
+    -90.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c30",
+   "kind": "column",
+   "foot": [
+    -90.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p31",
+   "kind": "foundation",
+   "foot": [
+    -85.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c31",
+   "kind": "column",
+   "foot": [
+    -85.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p32",
+   "kind": "foundation",
+   "foot": [
+    -81.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c32",
+   "kind": "column",
+   "foot": [
+    -81.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p33",
+   "kind": "foundation",
+   "foot": [
+    -76.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c33",
+   "kind": "column",
+   "foot": [
+    -76.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p34",
+   "kind": "foundation",
+   "foot": [
+    -72.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c34",
+   "kind": "column",
+   "foot": [
+    -72.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p35",
+   "kind": "foundation",
+   "foot": [
+    -67.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c35",
+   "kind": "column",
+   "foot": [
+    -67.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p36",
+   "kind": "foundation",
+   "foot": [
+    -63.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c36",
+   "kind": "column",
+   "foot": [
+    -63.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p37",
+   "kind": "foundation",
+   "foot": [
+    -58.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c37",
+   "kind": "column",
+   "foot": [
+    -58.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p38",
+   "kind": "foundation",
+   "foot": [
+    -54.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c38",
+   "kind": "column",
+   "foot": [
+    -54.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p39",
+   "kind": "foundation",
+   "foot": [
+    -49.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c39",
+   "kind": "column",
+   "foot": [
+    -49.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p40",
+   "kind": "foundation",
+   "foot": [
+    -45.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c40",
+   "kind": "column",
+   "foot": [
+    -45.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p41",
+   "kind": "foundation",
+   "foot": [
+    -40.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c41",
+   "kind": "column",
+   "foot": [
+    -40.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p42",
+   "kind": "foundation",
+   "foot": [
+    -36.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c42",
+   "kind": "column",
+   "foot": [
+    -36.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p43",
+   "kind": "foundation",
+   "foot": [
+    -31.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c43",
+   "kind": "column",
+   "foot": [
+    -31.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p44",
+   "kind": "foundation",
+   "foot": [
+    -27.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c44",
+   "kind": "column",
+   "foot": [
+    -27.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p45",
+   "kind": "foundation",
+   "foot": [
+    -22.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c45",
+   "kind": "column",
+   "foot": [
+    -22.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p46",
+   "kind": "foundation",
+   "foot": [
+    -18.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c46",
+   "kind": "column",
+   "foot": [
+    -18.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p47",
+   "kind": "foundation",
+   "foot": [
+    -13.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c47",
+   "kind": "column",
+   "foot": [
+    -13.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p48",
+   "kind": "foundation",
+   "foot": [
+    -9.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c48",
+   "kind": "column",
+   "foot": [
+    -9.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p49",
+   "kind": "foundation",
+   "foot": [
+    -4.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c49",
+   "kind": "column",
+   "foot": [
+    -4.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p50",
+   "kind": "foundation",
+   "foot": [
+    0.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c50",
+   "kind": "column",
+   "foot": [
+    0.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p51",
+   "kind": "foundation",
+   "foot": [
+    4.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c51",
+   "kind": "column",
+   "foot": [
+    4.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p52",
+   "kind": "foundation",
+   "foot": [
+    9.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c52",
+   "kind": "column",
+   "foot": [
+    9.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p53",
+   "kind": "foundation",
+   "foot": [
+    13.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c53",
+   "kind": "column",
+   "foot": [
+    13.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p54",
+   "kind": "foundation",
+   "foot": [
+    18.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c54",
+   "kind": "column",
+   "foot": [
+    18.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p55",
+   "kind": "foundation",
+   "foot": [
+    22.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c55",
+   "kind": "column",
+   "foot": [
+    22.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p56",
+   "kind": "foundation",
+   "foot": [
+    27.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c56",
+   "kind": "column",
+   "foot": [
+    27.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p57",
+   "kind": "foundation",
+   "foot": [
+    31.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c57",
+   "kind": "column",
+   "foot": [
+    31.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p58",
+   "kind": "foundation",
+   "foot": [
+    36.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c58",
+   "kind": "column",
+   "foot": [
+    36.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p59",
+   "kind": "foundation",
+   "foot": [
+    40.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c59",
+   "kind": "column",
+   "foot": [
+    40.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p60",
+   "kind": "foundation",
+   "foot": [
+    45.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c60",
+   "kind": "column",
+   "foot": [
+    45.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p61",
+   "kind": "foundation",
+   "foot": [
+    49.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c61",
+   "kind": "column",
+   "foot": [
+    49.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p62",
+   "kind": "foundation",
+   "foot": [
+    54.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c62",
+   "kind": "column",
+   "foot": [
+    54.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p63",
+   "kind": "foundation",
+   "foot": [
+    58.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c63",
+   "kind": "column",
+   "foot": [
+    58.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p64",
+   "kind": "foundation",
+   "foot": [
+    63.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c64",
+   "kind": "column",
+   "foot": [
+    63.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p65",
+   "kind": "foundation",
+   "foot": [
+    67.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c65",
+   "kind": "column",
+   "foot": [
+    67.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p66",
+   "kind": "foundation",
+   "foot": [
+    72.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c66",
+   "kind": "column",
+   "foot": [
+    72.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p67",
+   "kind": "foundation",
+   "foot": [
+    76.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c67",
+   "kind": "column",
+   "foot": [
+    76.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p68",
+   "kind": "foundation",
+   "foot": [
+    81.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c68",
+   "kind": "column",
+   "foot": [
+    81.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p69",
+   "kind": "foundation",
+   "foot": [
+    85.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c69",
+   "kind": "column",
+   "foot": [
+    85.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p70",
+   "kind": "foundation",
+   "foot": [
+    90.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c70",
+   "kind": "column",
+   "foot": [
+    90.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p71",
+   "kind": "foundation",
+   "foot": [
+    94.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c71",
+   "kind": "column",
+   "foot": [
+    94.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p72",
+   "kind": "foundation",
+   "foot": [
+    99.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c72",
+   "kind": "column",
+   "foot": [
+    99.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p73",
+   "kind": "foundation",
+   "foot": [
+    103.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c73",
+   "kind": "column",
+   "foot": [
+    103.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p74",
+   "kind": "foundation",
+   "foot": [
+    108.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c74",
+   "kind": "column",
+   "foot": [
+    108.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p75",
+   "kind": "foundation",
+   "foot": [
+    112.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c75",
+   "kind": "column",
+   "foot": [
+    112.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p76",
+   "kind": "foundation",
+   "foot": [
+    117.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c76",
+   "kind": "column",
+   "foot": [
+    117.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p77",
+   "kind": "foundation",
+   "foot": [
+    121.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c77",
+   "kind": "column",
+   "foot": [
+    121.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p78",
+   "kind": "foundation",
+   "foot": [
+    126.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c78",
+   "kind": "column",
+   "foot": [
+    126.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p79",
+   "kind": "foundation",
+   "foot": [
+    130.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c79",
+   "kind": "column",
+   "foot": [
+    130.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p80",
+   "kind": "foundation",
+   "foot": [
+    135.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c80",
+   "kind": "column",
+   "foot": [
+    135.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p81",
+   "kind": "foundation",
+   "foot": [
+    139.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c81",
+   "kind": "column",
+   "foot": [
+    139.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p82",
+   "kind": "foundation",
+   "foot": [
+    144.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c82",
+   "kind": "column",
+   "foot": [
+    144.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p83",
+   "kind": "foundation",
+   "foot": [
+    148.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c83",
+   "kind": "column",
+   "foot": [
+    148.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p84",
+   "kind": "foundation",
+   "foot": [
+    153.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c84",
+   "kind": "column",
+   "foot": [
+    153.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p85",
+   "kind": "foundation",
+   "foot": [
+    157.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c85",
+   "kind": "column",
+   "foot": [
+    157.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p86",
+   "kind": "foundation",
+   "foot": [
+    162.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c86",
+   "kind": "column",
+   "foot": [
+    162.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p87",
+   "kind": "foundation",
+   "foot": [
+    166.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c87",
+   "kind": "column",
+   "foot": [
+    166.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p88",
+   "kind": "foundation",
+   "foot": [
+    171.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c88",
+   "kind": "column",
+   "foot": [
+    171.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p89",
+   "kind": "foundation",
+   "foot": [
+    175.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c89",
+   "kind": "column",
+   "foot": [
+    175.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p90",
+   "kind": "foundation",
+   "foot": [
+    180.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c90",
+   "kind": "column",
+   "foot": [
+    180.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p91",
+   "kind": "foundation",
+   "foot": [
+    184.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c91",
+   "kind": "column",
+   "foot": [
+    184.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p92",
+   "kind": "foundation",
+   "foot": [
+    189.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c92",
+   "kind": "column",
+   "foot": [
+    189.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p93",
+   "kind": "foundation",
+   "foot": [
+    193.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c93",
+   "kind": "column",
+   "foot": [
+    193.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p94",
+   "kind": "foundation",
+   "foot": [
+    198.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c94",
+   "kind": "column",
+   "foot": [
+    198.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p95",
+   "kind": "foundation",
+   "foot": [
+    202.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c95",
+   "kind": "column",
+   "foot": [
+    202.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p96",
+   "kind": "foundation",
+   "foot": [
+    207.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c96",
+   "kind": "column",
+   "foot": [
+    207.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p97",
+   "kind": "foundation",
+   "foot": [
+    211.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c97",
+   "kind": "column",
+   "foot": [
+    211.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p98",
+   "kind": "foundation",
+   "foot": [
+    216.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c98",
+   "kind": "column",
+   "foot": [
+    216.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p99",
+   "kind": "foundation",
+   "foot": [
+    220.5,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c99",
+   "kind": "column",
+   "foot": [
+    220.5,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  },
+  {
+   "id": "p100",
+   "kind": "foundation",
+   "foot": [
+    225.0,
+    0,
+    0
+   ],
+   "size": [
+    3,
+    1,
+    3
+   ],
+   "group": "g",
+   "anchor": true
+  },
+  {
+   "id": "c100",
+   "kind": "column",
+   "foot": [
+    225.0,
+    1,
+    0
+   ],
+   "size": [
+    0.6,
+    7,
+    0.6
+   ],
+   "group": "g",
+   "strength": 0.08
+  }
+ ],
+ "joints": []
+}

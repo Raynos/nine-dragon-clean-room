@@ -3,12 +3,181 @@
 Everything below about -12 m. It follows `ONE-CITY.md`, `CITY-BRIEF.md` and
 `story-v2/both-hands-bible.md`.
 
-**This is a plan.** Four parts have been through the collapse tester: the First
-Station's roof, the lid's arches, the bars over the mouth, and a lost pier or
-rib. Nothing is built or drawn yet. T is the main tower, the Lantern.
+**This is a plan with a first model.** The model builds and nearly all of it
+carries its own weight, but most of its walls of streets fail at double load.
+T is the main tower, the Lantern.
 
 **The idea.** The deeper you go, the narrower, wetter and brighter it gets. Then
 a gate shuts and it is black. Then, under the river, it is gold.
+
+## Where this stands
+
+Written on 22 December, when the first building session stopped. The city under
+-12 m is a model of 12,924 pieces, `under.py` in the work folder `under/`. It
+builds. It has not been put in the shared `city/` folder.
+
+Everything after this section is the older plan. Its ideas, secrets and mission
+notes still hold. **Its positions do not**: read those from `skeleton.py`. It
+has eleven districts and the skeleton has thirteen, so Coffin Row and Sparrow
+Town have no sheet yet, and the other sheets need their new places.
+
+### Districts
+
+"Shape" means streets, buildings and supports are in the model and tested. No
+district is finished: none has its forty rooms, its boss place or its full mess.
+
+| District       | State     | Still missing                           |
+|----------------|-----------|-----------------------------------------|
+| Coffin Row     | shape     | street life; now lit, a lamp to a home  |
+| Temple Street  | shape     | brow to 15 m, net, burial stair         |
+| Riverside      | shape     | denser quays; first stalls are in       |
+| The Foundry    | shape     | light; eleven pumps, pump pit, drains   |
+| First Station  | shape     | tables, grain store, switchboard, three |
+|                |           | streets, front door behind the fall     |
+| Black Streets  | shape     | first pass only; too dark to judge      |
+| Red Door       | half done | gully or lower heap, old stair, steel   |
+|                |           | wall with its slit, inside of theatre   |
+| Hum Street     | half done | many gaps became plank homes; pit       |
+|                |           | bridge, cable tunnel to the cliff       |
+| Kitchen Line   | half done | street life on the podium               |
+| Sparrow Town   | half done | three loose bridges, cages, nets        |
+| Night Market   | half done | stalls and people only, on three floors |
+| Drowned Market | half done | stalls and gallery only; waits for      |
+|                |           | proof that the Drum holds the New Tower |
+| The Well       | not begun | only the skeleton's tower is there;     |
+|                |           | covered stair, wash-house, flooded hall |
+
+Not begun anywhere: second ways round, flood floors, tunnel shops, going dark
+one district at a time, the daylight check.
+
+### Test results
+
+All of these were run after both faults in `teststand.py` were fixed. The
+numbers are blocks that fell, of blocks tested, in one block size only. Double
+load means `LOAD=2`.
+
+| Part                                 | Normal load | Double load |
+|--------------------------------------|-------------|-------------|
+| Station hall                         | 0 / 566     | 0           |
+| Bars over the mouth                  | 0 / 63      | 0           |
+| Lid and Black Streets                | 0 / 1852    | 47          |
+| Lip foundry                          | 0 / 147     | 0           |
+| Gate foundry, last street            | 0 / 358     | 187         |
+| Riverside huts, flood doors          | 0 / 592     | 0           |
+| Road on legs                         | 0 / 97      | 0           |
+| Humped bridges                       | 3 / 104     | 3           |
+| Kitchen Line blocks                  | 0 / 412     | 0           |
+| Kitchen Line walls (`kit`)           | 0 / 880     | 692         |
+| Red Door terrace                     | 0 / 74      | 0           |
+| Red Door walls (`red`)               | 1 / 997     | 266         |
+| Drowned Market gallery               | 0 / 48      | 0           |
+| Coffin Row                           | 0 / 1514    | 1253        |
+| Plank homes in other walls (`slot`)  | 0 / 4213    | 426         |
+| Temple court and walls (`tem`)       | 1 / 1588    | all         |
+| Hum Street, switch hall (`hum`)      | 37 / 1014   | all         |
+| Sparrow Town, east walls (`spa`)     | 18 / 2164   | 1264        |
+| Sparrow Town, south walls (`spr`)    | 6 / 2204    | 883         |
+| Sparrow Town, towers and bridges     | 8 / 850     | 8           |
+| Foundry, west walls (`fou`)          | 7 / 1288    | all         |
+| Foundry, south walls (`fos`)         | 11 / 2659   | 621         |
+
+**So the walls of streets have no spare strength.** The project asks for twice
+the load, and every wall of streets fails that. Do not call them safe. The three
+blocks of humped bridge are 13% of the volume tested there: a bridge fails.
+
+Run earlier, on simple models that did not use the faulty code: the station hall
+stands at twice its load in every block size and falls at three times in the
+finer ones. With one pier gone it stands at normal load and falls at double. The
+lid and the bars stand at three times.
+
+**Not tested:** the station hall with rock that can fail and with the Gauge (6 m
+away) and the Lantern (12 m) beside it, and any wall in a second block size.
+
+### The Red Door block
+
+- **Standing.** With each storey as one shell, which is how the tester treats
+  every other building, it stands at normal and double load. Modelled wall by
+  wall it falls completely, after five redesigns. The slabs beside the stair
+  break first, on the lower floors. Setting `BLOCK=walls` builds that version.
+- **Inside.** The theatre fills the west end, 8.6 by 13 m and two storeys high,
+  with one girder over it. The stair and the east rooms reach the ground. The
+  west end is where the mission makes it give way.
+- **Falling, 4 m from its neighbours.** Falling as the mission says, it touches
+  the low neighbour at 14.3 degrees and rests at 14.8. If its thin floors
+  crumple the push is 41 MN. The worst cases are 43 to the west and 31 to the
+  east.
+- **Neighbours.** The low one is 30 m long, with feet 5 m into the rock and an
+  end wall 2.2 m thick. It stands at 43 and 60 MN and falls at 86. The tall one
+  stands at 31 and 37. If the floors were good concrete the push would be 53 to
+  74 MN, more than either was shown to hold. The neighbours were tested as
+  simple straight models, not as the turned ones in the city.
+- **Nearer is gentler.** At 2 m the push is about 30 MN, at 6 m about 50.
+- **Heap.** 10.6 m high in the middle with a 6 m cellar, 12.9 m with none, so
+  about four floors, not two. In the gaps it is 10 to 11 m.
+- **Clash with the story.** Its back is to the cliff, so the New Tower cannot be
+  seen through the gap from the front street. It can from the rim above.
+
+### Levels
+
+Counted from the data: walkable levels at least 2.9 m apart, above plus below,
+within 25 m of a point.
+
+| Spot                      | Levels  |
+|---------------------------|---------|
+| Coffin Row, at -91        | 11 + 12 |
+| Red Door cliff, at -79    | 13 + 15 |
+| Furnace Row, at -108      | 9 + 14  |
+| Sparrow Town, at -100     | 10 + 9  |
+
+### Traps
+
+1. **Never bolt a wall of streets to the cliff.** The stack settles, the rock in
+   the tester does not, and the bolts tear. Let it stand free beside the rock.
+2. **No stack one bay wide.** Its arches have nothing to push against. `run()`
+   turns such gaps into plank homes.
+3. **Never use `skip` in `stack()`.** The bay beside the hole loses an end wall.
+   Make two shorter stacks.
+4. **A hall under streets needs a real deck.** The temple court needed 2.4 m of
+   deck on three rows of beams 3.4 m deep.
+5. **`tm`, `peg`, `raw` and `tie` must be in the export list in `scene.py`.**
+   They were missing once, and the tests ignored them without a word. `sync.sh`
+   puts them back after it copies the shared files.
+6. **Read the piece count of every test.** One of mine tested the wrong pieces
+   and still gave an answer.
+7. **Slabs are good concrete in the tester unless told otherwise.** Marking them
+   as new concrete changes nothing.
+8. **`under/w/` is an old copy.** Work in `under/`.
+
+### What to do next, in order
+
+1. **Light.** The quays, the temple piers, the houses beside the Red Door and
+   Coffin Row were lit in the last minutes and now read at street level. The
+   view `hearth`, the foundry, is still too dark: light it from its casting pit.
+   The Black Streets (`black`) are nearly invisible.
+2. **Cameras.** `market` and `court` were moved and work. `sparrow` stands in a
+   lane but tilts up too steeply under an awning. `hearth` looks at bare rock.
+3. **Spare strength.** Run the walls with `LOAD=2`, `fou`, `hum` and `tem`
+   first, since they fall completely. Try thicker piers and shorter bays, then
+   repeat in a second block size.
+4. **Small faults.** The humped bridge that fails; the bridges `d.tie5`,
+   `d.tie12` and `d.tie17`; and `d.redu0`, which still pokes into the great
+   arch's east leg. `check.py` lists other pieces in kept space, among them the
+   approved bars, block and neighbours. Go through the list.
+5. **The station hall** with rock that can fail and both towers beside it.
+6. **Story places** from the district table, then second ways round.
+7. **Finish.** Six pictures, sheets for all thirteen districts, and then copy
+   `under.py`, and nothing else, into `city/`. The skeleton drops its solid Red
+   Door box by itself once that file is there. The additions to the tester are
+   in `patch_ts.py`. The skeleton's owner must take them too, with the longer
+   export list, or Coffin Row and the Red Door block will be tested wrongly.
+
+How to run things, from `under/`:
+
+- `python3 scene.py` builds, and `python3 check.py under` lists broken rules.
+- `./try.sh "d.coffin*+d.hum*"` tests groups. Results go to `try.log`.
+- `dbg.py "d.fou*"` shows what fails first. It needs the tester's own Python, in
+  `collapse/venv`.
+- From the folder above, `./mini-job pic under quay` draws one view.
 
 ## The ground it stands on
 

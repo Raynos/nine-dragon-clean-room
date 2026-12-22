@@ -1,0 +1,105 @@
+{
+ "name": "a bridge 0.22 m short of the wall at each end",
+ "units": "m, kN",
+ "base": -10,
+ "wind": 1.0,
+ "edge": 250,
+ "pieces": [
+  {
+   "id": "rock",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    0,
+    -10,
+    0
+   ],
+   "size": [
+    400,
+    10,
+    400
+   ]
+  },
+  {
+   "id": "a.raft",
+   "kind": "foundation",
+   "foot": [
+    -14,
+    0,
+    0
+   ],
+   "size": [
+    13,
+    1,
+    13
+   ],
+   "group": "a"
+  },
+  {
+   "id": "a",
+   "kind": "shell",
+   "mat": "rc",
+   "foot": [
+    -14,
+    1,
+    0
+   ],
+   "size": [
+    12,
+    40,
+    12
+   ],
+   "group": "a"
+  },
+  {
+   "id": "b.raft",
+   "kind": "foundation",
+   "foot": [
+    14,
+    0,
+    0
+   ],
+   "size": [
+    13,
+    1,
+    13
+   ],
+   "group": "b"
+  },
+  {
+   "id": "b",
+   "kind": "shell",
+   "mat": "rc",
+   "foot": [
+    14,
+    1,
+    0
+   ],
+   "size": [
+    12,
+    40,
+    12
+   ],
+   "group": "b"
+  },
+  {
+   "id": "br",
+   "kind": "bridge",
+   "from": [
+    -7.78,
+    30,
+    0
+   ],
+   "to": [
+    7.78,
+    30,
+    0
+   ],
+   "size": [
+    3,
+    0.8
+   ]
+  }
+ ],
+ "joints": []
+}

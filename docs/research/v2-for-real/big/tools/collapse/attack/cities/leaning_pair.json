@@ -1,0 +1,236 @@
+{
+ "name": "a stepped 6 m wide block that leans on the stout house beside it, on a slope",
+ "units": "m, kN",
+ "base": -10,
+ "wind": 0,
+ "edge": 250,
+ "pieces": [
+  {
+   "id": "rock",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    0,
+    -10,
+    0
+   ],
+   "size": [
+    400,
+    10,
+    400
+   ]
+  },
+  {
+   "id": "step",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    -50,
+    0,
+    0
+   ],
+   "size": [
+    109,
+    6,
+    60
+   ]
+  },
+  {
+   "id": "stout.raft",
+   "kind": "foundation",
+   "foot": [
+    24.02,
+    0,
+    0
+   ],
+   "size": [
+    25,
+    1,
+    25
+   ],
+   "group": "s"
+  },
+  {
+   "id": "stout",
+   "kind": "shell",
+   "mat": "rc",
+   "foot": [
+    24.02,
+    1,
+    0
+   ],
+   "size": [
+    24,
+    42,
+    24
+   ],
+   "group": "s"
+  },
+  {
+   "id": "leanraft",
+   "kind": "foundation",
+   "foot": [
+    0,
+    6,
+    0
+   ],
+   "size": [
+    7,
+    1,
+    13
+   ],
+   "group": "l"
+  },
+  {
+   "id": "lean0",
+   "kind": "shell",
+   "foot": [
+    0.0,
+    7,
+    0
+   ],
+   "size": [
+    6,
+    3,
+    12
+   ],
+   "group": "l"
+  },
+  {
+   "id": "lean1",
+   "kind": "shell",
+   "foot": [
+    1.0,
+    10,
+    0
+   ],
+   "size": [
+    6,
+    3,
+    12
+   ],
+   "group": "l"
+  },
+  {
+   "id": "lean2",
+   "kind": "shell",
+   "foot": [
+    2.0,
+    13,
+    0
+   ],
+   "size": [
+    6,
+    3,
+    12
+   ],
+   "group": "l"
+  },
+  {
+   "id": "lean3",
+   "kind": "shell",
+   "foot": [
+    3.0,
+    16,
+    0
+   ],
+   "size": [
+    6,
+    3,
+    12
+   ],
+   "group": "l"
+  },
+  {
+   "id": "lean4",
+   "kind": "shell",
+   "foot": [
+    4.0,
+    19,
+    0
+   ],
+   "size": [
+    6,
+    3,
+    12
+   ],
+   "group": "l"
+  },
+  {
+   "id": "lean5",
+   "kind": "shell",
+   "foot": [
+    5.0,
+    22,
+    0
+   ],
+   "size": [
+    6,
+    3,
+    12
+   ],
+   "group": "l"
+  },
+  {
+   "id": "lean6",
+   "kind": "shell",
+   "foot": [
+    6.0,
+    25,
+    0
+   ],
+   "size": [
+    6,
+    3,
+    12
+   ],
+   "group": "l"
+  },
+  {
+   "id": "lean7",
+   "kind": "shell",
+   "foot": [
+    7.0,
+    28,
+    0
+   ],
+   "size": [
+    6,
+    3,
+    12
+   ],
+   "group": "l"
+  },
+  {
+   "id": "lean8",
+   "kind": "shell",
+   "foot": [
+    8.0,
+    31,
+    0
+   ],
+   "size": [
+    6,
+    3,
+    12
+   ],
+   "group": "l"
+  },
+  {
+   "id": "lean9",
+   "kind": "shell",
+   "foot": [
+    9.0,
+    34,
+    0
+   ],
+   "size": [
+    6,
+    3,
+    12
+   ],
+   "group": "l"
+  }
+ ],
+ "joints": []
+}

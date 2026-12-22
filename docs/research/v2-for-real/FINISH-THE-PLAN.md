@@ -21,13 +21,16 @@ Run the lanes side by side, one Opus 5.6 helper each at xhigh effort.
 
 | Lane       | Work                                                         |
 |------------|--------------------------------------------------------------|
-| Skeleton   | The main tower with the New Tower on top must stand with its |
-|            | doors, streets and homes. If it can't, make the New Tower    |
-|            | shorter; the story only needs floor 40. Then the Gauge at    |
-|            | twice its load, then the Red Door block's fall without       |
-|            | hitting its neighbours                                       |
+| Skeleton   | The start ledge and the whole railway fall at normal load:   |
+|            | fix those first. The Drum with the New Tower on top, the     |
+|            | main tower and the Gauge lose small parts, and all three     |
+|            | fail at twice the load. A shorter New Tower does not help.   |
+|            | Then the Red Door block's fall without hitting its           |
+|            | neighbours. Follow "Next steps" in SKELETON.md               |
 | Upper city | Finish its districts, tested, with their homes on the arch   |
-| Under city | The same. Street level must be bright enough to read         |
+| Under city | The same: no district is finished, The Well is not begun,    |
+|            | and every wall of streets fails at twice the load. Street    |
+|            | level must be bright enough to read                          |
 | Join       | After those: one city, one whole-city collapse test, and     |
 |            | every item under "Done means" in ONE-CITY.md                 |
 | Missions   | Four writers, one file each, second drafts from part 7 of    |

@@ -1,0 +1,47 @@
+# ==== 6. the great arch: two trussed steel ribs from rock to rock over the gorge, a street with homes on its back =====
+# The ribs follow the line of thrust for the deck, the homes and their own weight. They spring from the shelf at -70 in the west and at -58 in the east; the north rib meets the cliff a little sooner than the south one.
+AZ,ADECK,ACROWN=-61.,87.75,78.; AX0,AY0,AX1,AY1=-122.,-70.,106.,-58.; APOST=[float(x) for x in np.arange(-172.5,162,23.)]; ARW,APW,ABR=3.6,3.,2.6     # rib width, post side, brace side
+def adep(x): m=(AX0+AX1)/2; return 4.6+3.*min(1.,abs((x-m)/(AX1-m)))**1.5                                         # how deep a rib is: 4.6 m at the crown, 7.6 at the feet
+def thrust(x0,y0,x1,y1,crown,own,point,n=456):
+    """the shape a hanging chain takes under this load, turned over. own(x) = kN per metre along the rib, point = [(x, kN)]"""
+    x=np.linspace(x0,x1,n+1); base=y0+(y1-y0)*(x-x0)/(x1-x0); dx=(x1-x0)/n; y=base+(crown-(y0+y1)/2)*4*(x-x0)*(x1-x)/(x1-x0)**2
+    for _ in range(40):
+        w=np.array([own(a) for a in x])*np.sqrt(1+np.gradient(y,x)**2)*dx; w[0]*=.5; w[-1]*=.5
+        for px,f in point: w[int(round((px-x0)/dx))]+=f(float(np.interp(px,x,y)))
+        V=np.sum(w*(x1-x))/(x1-x0)-np.cumsum(w); M=np.concatenate([[0],np.cumsum(V[:-1])*dx]); M-=np.linspace(0,M[-1],n+1); lo,hi=1e3,1e6
+        for _ in range(40):
+            H=math.sqrt(lo*hi); lo,hi=(H,hi) if (base+M/H).max()>crown else (lo,H)
+        y=base+M/H
+    return x,y,H
+def longarch(z=AZ,deck=ADECK,w=20,home=40.):
+    und=deck-2.8; inn=[x for x in APOST if AX0+4<x<AX1-4]; wl=(2.8*20*5+5*20+home*14)/2; ax,ay,H=thrust(AX0,AY0,AX1,AY1,ACROWN,lambda a:adep(a)*ARW*10,[(x,(lambda y:23*wl+APW*APW*10*max(0,und-y))) for x in inn])
+    Y=lambda x:float(np.interp(x,ax,ay)); nodes=sorted({AX0,AX1,*[round(a+(b-a)*k/3,2) for a,b in zip([AX0]+inn,inn+[AX1]) for k in range(3)]}); n=len(nodes)-1; st=(.33,.085,.055); dark=(.17,.10,.08)
+    for q in (-1,1):
+        zq=z+q*7.6; alive=[i for i in range(n) if min(nodes[i]-AX0,AX1-nodes[i+1])>20 or float(ground((nodes[i]+nodes[i+1])/2,zq))<Y((nodes[i]+nodes[i+1])/2)-2]; i0,i1=min(alive),max(alive)            # the pieces that are out of the rock
+        for i in range(i0,i1+1):
+            a,b=nodes[i],nodes[i+1]; ya,yb=Y(a),Y(b); L=math.hypot(b-a,yb-ya); d=adep((a+b)/2); onn=[f'arch.foot0.{q}'] if i==i0 else [f'arch.foot1.{q}'] if i==i1 else [f'arch.{i-1}.{q}' if (a+b)/2<-8 else f'arch.{i+1}.{q}']
+            add('archrib',f'arch.{i}.{q}',((a+b)/2,(ya+yb)/2,zq),(L,d,ARW),0,on=onn,mat=22,g='arch',dist=17,truss=True,strong='steel',seg=((a,ya,zq),(b,yb,zq),d,ARW)); ux,uy=(b-a)/L,(yb-ya)/L
+            for v in (-1,1):                              # what is seen: four tubes, zigzag between them
+                for h in (-1,1): DR.append((2,(a-uy*h*(d/2-.35),ya+ux*h*(d/2-.35),zq+v*(ARW/2-.35)),(b-uy*h*(d/2-.35),yb+ux*h*(d/2-.35),zq+v*(ARW/2-.35)),.42,0,st,0,(),17,None))
+                DR.append((2,(a-uy*(d/2-.35),ya+ux*(d/2-.35),zq+v*(ARW/2-.35)),(b+uy*(d/2-.35),yb-ux*(d/2-.35),zq+v*(ARW/2-.35)),.24,0,st,0,(),17,None)); DR.append((2,(b-uy*(d/2-.35),yb+ux*(d/2-.35),zq+v*(ARW/2-.35)),(b+uy*(d/2-.35),yb-ux*(d/2-.35),zq+v*(ARW/2-.35)),.24,0,st,0,(),17,None))
+            for h in (-1,1): DR.append((2,(a-uy*h*(d/2-.35),ya+ux*h*(d/2-.35),zq-ARW/2+.35),(b-uy*h*(d/2-.35),yb+ux*h*(d/2-.35),zq+ARW/2-.35),.2,0,st,0,(),17,None))
+        for f,(i,s) in enumerate(((i0,-1),(i1,1))):       # the seat: a block of concrete along the line of thrust, 12 m into the rock, square to the push
+            x=nodes[i] if s<0 else nodes[i+1]; xx=nodes[i+1] if s<0 else nodes[i]; L=math.hypot(xx-x,Y(xx)-Y(x)); u=((x-xx)/L,(Y(x)-Y(xx))/L); e=(x+u[0]*12,Y(x)+u[1]*12)
+            add('archfoot',f'arch.foot{f}.{q}',((x+e[0])/2,(Y(x)+e[1])/2,zq),(12,adep(x)+3.6,ARW+3.6),0,on='rock',col=CONC,g='arch',dist=17,tilt=math.degrees(math.atan2(e[1]-Y(x),e[0]-x)) if s>0 else math.degrees(math.atan2(Y(x)-e[1],x-e[0])),seg=((x,Y(x),zq),(*e,zq),adep(x)+3.6,ARW+3.6))
+    top={}
+    for i,x in enumerate(APOST):
+        ins=x in inn
+        for q in (-1,1):
+            zq=z+q*7.6; j=min(range(n),key=lambda k:abs((nodes[k]+nodes[k+1])/2-x-.01)); foot=float(ground(x,zq))-1. if ins and float(ground(x,zq))>Y(x) else None
+            gs=[float(ground(x+u,zq+v)) for u in (-APW/2,APW/2) for v in (-APW/2,APW/2)]; b=(Y(x)+adep(x)*.2 if ins and foot is None else min(gs)-1.); onn=[f'arch.{j}.{q}'] if ins and foot is None else ['rock']
+            if und-b>2: add('column',f'arch.post{i}.{q}',(x,(b+und)/2,zq),(APW,und-b,APW),0,on=onn,mat=0,col=dark,g='arch',dist=17,strong='steel'); top[i,q]=f'arch.post{i}.{q}'
+            else: top[i,q]='rock' if onn==['rock'] else onn[0]
+        if ins and Y(x)>float(ground(x,z)): add('beam',f'arch.brace{i}',(x,Y(x),z),(ABR,ABR*1.4,15.2-ARW+.1),0,on=[top[i,1],top[i,-1]] if Y(x)<60 else [f'arch.{j}.1',f'arch.{j}.-1'],col=dark,g='arch',dist=17,strong='steel')
+        if und-(Y(x) if ins else float(ground(x,z)))>12: add('beam',f'arch.cap{i}',(x,und-1.2,z),(2.4,2.38,15.2-APW+.1),0,on=[top[i,1],top[i,-1]],col=dark,g='arch',dist=17,strong='steel')
+        if i:
+            xm=(x+APOST[i-1])/2; add('slab',f'arch.deck{i}',(xm,deck-1.4,z),(23.05,2.8,w),0,on=[*{top[k,q] for k in (i-1,i) for q in (-1,1)}],mat=2,col=PAVE,g='arch',dist=17,walk=True,strong='steel',rho=5.)
+            for q in (-1,1): lamp(xm-6,deck+3.3,z+q*2.6,i=4,d=17); lamp(xm+6,deck+3.3,z+q*2.6,i=4,d=17); dress((xm,deck+.55,z+q*(w/2-.1)),(23,1.1,.1),0,3,(.12,.12,.12),t=3,p=(1.9,0),dist=17)
+    for q in (-1,1): keepo(f'the great arch, west leg {q}',-111,z+q*7.6,13,4.5,0,-82,2); keepo(f'the great arch, east leg {q}',99,z+q*7.6,11,4.5,0,-70,2)
+    for k,xm,y0,y1 in (('W',-112.,-70.,0.),('E',102.,-58.,0.)): reserve(k,at_z(k,z),16,y0,y1)
+    return Y,H
+AY,ATHRUST=longarch(); keep('Long Arch street',-172,161,ADECK,ADECK+5,AZ-3.2,AZ+3.2)

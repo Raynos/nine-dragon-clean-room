@@ -1,0 +1,33 @@
+# ---- the tongue: old worn stone over the drop, where the game starts. It narrows and steps down to its point. The west side and the point have no rail: that is where the fall and the tower's mouth are
+TREAD=[(82.9,81.0,-11.7,-6.2),(81.0,79.1,-11.3,-6.6),(79.1,77.2,-10.6,-7.0),(77.2,75.4,-9.75,-7.3),(75.4,73.6,-9.7,-7.6)]      # z south, z north, x west, x east; each 20 cm lower than the one before
+START=(-9.1,.9,75.6)                                    # the player's eye: two metres back from the point, 65 cm from the west edge
+rt=random.Random('tongue'); LAMPGLASS=(1.,.42,.14)
+for i,(z1,z0,xa,xb) in enumerate(TREAD):
+    y=-.2*(i+1); add('slab',f'prow.tongue{i}',((xa+xb)/2,y-.55,(z0+z1)/2-(.15 if i else 0)),(xb-xa,1.1,z1-z0+(.3 if i else 0)),0,on=['prow.9.floor1.0','prow.9.floor2.0'] if i==0 else [f'prow.tongue{i-1}','prow.tongue.strut-1','prow.tongue.strut1'],mat=0,col=(.20,.185,.165),g='prow',dist=1,walk=True)
+    z=z1
+    while z>z0+.2:                                       # flagstones, no two alike, a few sunk or missing
+        d=min(rt.uniform(.5,.75),z-z0); x=xa
+        while x<xb-.1:
+            w=min(rt.uniform(.45,1.15),xb-x); w=xb-x if xb-x-w<.25 else w; f=rt.uniform(.75,1.25)*(1.18 if abs(x+w/2-(xa+xb)/2)<.6 else .86)
+            if rt.random()>.06: dress((x+w/2,y+rt.uniform(.0,.022),z-d/2),(w-.035,.05,d-.035),rt.uniform(-.8,.8),0,(.215*f,.198*f,.172*f),dist=1)
+            x+=w
+        z-=d
+    if i<4:
+        for q in range(3):                               # low kerb stones along the east side, knee high at most, worn round; two are gone
+            if (i,q) in ((1,1),(3,2)): continue
+            zz=z1-(q+.5)*(z1-z0)/3; dress((xb-.16,y+.15,zz),(.30,rt.uniform(.24,.34),(z1-z0)/3-.05),rt.uniform(-2,2),0,(.17,.16,.14),dist=1)
+    if i<2: dress((xa+.16,y+.14,(z0+z1)/2),(.30,.28,z1-z0-.1),0,0,(.17,.16,.14),dist=1)
+for q,x in ((-1,-9.5),(1,-7.8)): dress((x,-.79,73.86),(.30,.42,.30),20*q,0,(.14,.13,.115),dist=1)                                 # two mooring stones at the point
+DR.append((2,(-9.5,-.72,73.86),(-7.8,-.74,73.86),.022,12,(.25,.17,.09),0,(),1,None))                                             # and one slack rope between them, at the shin
+for q in (-1,1): a,b_=(TREAD[0][2]+1.4 if q<0 else TREAD[0][3]-1.4,-13.,83.4),(-9.3 if q<0 else -8.,-2.0,75.2); add('raker',f'prow.tongue.strut{q}',tuple((u+v)/2 for u,v in zip(a,b_)),(math.dist(a,b_),1.1,1.1),0,on=['prow.9.2.0'],col=STONE,g='prow',dist=1,ends3=(a,b_))
+# lived in: washing on a bamboo pole over the drop, a bowl and a kettle, a broom, moss, somebody eating with their feet over the edge
+pole=((-7.5,-.35,77.0),(-3.9,1.05,73.2)); DR.append((2,*pole,.035,12,(.34,.27,.12),0,(),1,None))
+for t,wd,hh,cc in ((.30,.62,.95,(.42,.40,.36)),(.50,.55,.70,(.30,.07,.05)),(.68,.70,1.15,(.10,.17,.22)),(.86,.5,.8,(.45,.33,.12))): px_,py_,pz_=(pole[0][k]+(pole[1][k]-pole[0][k])*t for k in range(3)); dress((px_,py_-hh/2-.03,pz_),(wd,hh,.03),47+rt.uniform(-9,9),12,cc,dist=1)
+def small_lamp(x,y,z,i=.5): DR.append((4,(x,y,z),(.085,.12,.085),0,13,LAMPGLASS,1.1,(),1,None)); lamp(x,y-.05,z,(1.,.45,.16),i,1,7.)
+small_lamp(-4.05,.78,73.35); small_lamp(-6.35,1.75,81.2); DR.append((2,(-6.35,-.4,81.2),(-6.35,2.0,81.2),.035,12,(.06,.05,.045),0,(),1,None)); small_lamp(-11.55,1.75,82.2); DR.append((2,(-11.55,-.2,82.2),(-11.55,2.0,82.2),.035,12,(.06,.05,.045),0,(),1,None))
+sx,sz=-7.95,74.55
+for c_,s_,k_ in (((sx,-.62,sz),(.40,.62,.26),(.10,.13,.17)),((sx-.02,-.86,sz-.32),(.34,.17,.55),(.05,.05,.06)),((sx,-1.25,sz-.98),(.30,.75,.16),(.05,.05,.06))): dress(c_,s_,8,12,k_,dist=1)
+DR.append((4,(sx,-.17,sz),(.10,.13,.11),0,12,(.05,.04,.04),0,(),1,None)); DR.append((4,(sx-.45,-.96,sz+.05),(.09,.05,.09),0,12,(.55,.52,.45),0,(),1,None)); DR.append((4,(sx-.62,-.90,sz+.42),(.12,.10,.12),0,12,(.08,.08,.085),0,(),1,None))
+DR.append((2,(-9.05,-.78,77.05),(-10.05,-.55,78.6),.018,12,(.30,.22,.10),0,(),1,None)); dress((-8.98,-.76,76.92),(.34,.06,.24),33,12,(.36,.27,.12),dist=1)       # the broom, put down
+for q in range(26): zz=rt.uniform(74,82.6); i=min(4,int((82.9-zz)/1.9)); xx=TREAD[i][2]+rt.uniform(.03,.3) if rt.random()<.6 else TREAD[i][3]-rt.uniform(.03,.4); dress((xx,-.2*(i+1)+.03,zz),(rt.uniform(.08,.35),.03,rt.uniform(.08,.4)),rt.uniform(0,90),6,(.05,.075,.03),dist=1)
+keep('the tongue',-13,-4,-14,8,72,86)

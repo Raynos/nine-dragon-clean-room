@@ -1,0 +1,137 @@
+## Where this stands
+
+Written on 22 December 2026, for whoever takes the skeleton over.
+
+### The wind rule
+
+The collapse tester blows on every face that nothing touches, including the
+faces inside rooms and inside hollow towers. For these towers that is four to
+eight times too much. So the wind is scaled for each structure tested alone:
+
+- **Pressure:** 3.7 kPa at the top of the cube and a little less lower down,
+  times the tester's own shape factor.
+- **Area:** the outline of the structure seen from the side the wind comes from.
+- **Why:** a storm pushes on a building's outline. It does not push again on
+  every inside wall.
+- **The unscaled wind was not passed.** For the Drum with the New Tower the
+  tester alone would push 926 MN. The scaled push is 150 MN.
+- **Margin: none proved.** At the scaled wind the real Drum loses 23 blocks,
+  all small. At 1.25 times it loses 139, with 15 pieces of outer wall. At twice
+  the wind, three quarters of it falls.
+
+`fair_wind()` in `teststand.py` does this. `raw=1` turns it off.
+
+### Last test of each part
+
+Each part was tested alone, on rock, with crowds and full typhoon. "Broke"
+counts tester blocks. The tester breaks a joint at 100% of its strength. The aim
+is to stay under 60%, and no part below meets that aim everywhere yet.
+
+| Part                 | Blocks | Normal load      | Twice the load      |
+|----------------------|-------:|------------------|---------------------|
+| Great arch           |    627 | stands, 0 broke  | stands, 0 broke     |
+| West tower           |  1,654 | stands, 0 broke  | 16 broke            |
+| Main tower           |  3,570 | 20 broke         | **fails**, 880      |
+| Gauge                |  3,527 | 23 broke         | **fails**, 1,220    |
+| Drum and New Tower   |  4,042 | 23 broke         | **fails**, 2,570    |
+| Prow, rail, roads,   |        | not proved       | not run             |
+| landings, dam        |        |                  |                     |
+
+At normal load what breaks is streets, room floors, their beams and one door
+frame each in the Gauge and the Drum. **The Drum's pass is fragile.** Small
+changes to its streets and doors gave anything from 4 to about 250 broken
+blocks. Do not call it safe yet.
+
+**The whole city has never been tested in one piece.** The Red Door block's fall,
+the tongue at the start and the band round 0 m are also untested.
+
+### What was tried
+
+**Great arch.** A plain concrete rib fell every time, even with seats tilted into
+the thrust. It now has two trussed steel ribs and a light steel deck. Its feet
+run 12 m into real rock. The deck and every post kept their places. It carries
+homes of up to 40 kPa over the middle 14 m; a small model stood at 60. Its worst
+joint, a seat, is at 86%.
+
+**Drum with the New Tower.**
+
+- A simple frame model stood at twice its load, with a worst part at 88%. It also
+  stood with any one of four inside walls removed. That model had an outer wall
+  of 2.2 m thinning to 1.5. The skeleton's is at least 3.4 m thick, with inside
+  walls 2.4 m thinning to 2.0. That exact mix was never run in the small model.
+- The real skeleton adds doors, streets and homes. It fell until these changes:
+  brackets under the Drum's rim, foot walls the full 21 m deep under the New
+  Tower, a 6 m concrete ring under the walls, and streets on sliding bearings.
+- A New Tower of 140 m lost about as many streets as one of 215 m. So making it
+  shorter does not help, and its height was left alone.
+- At twice the load, the beams between the inside walls bend too far, first at
+  the top street (-28) and then at the lowest (-147).
+
+**Gauge.** Its inside walls barely touched the outer wall, so 2,881 blocks fell.
+They now run into the wall's corners, with a ring of beams at each street. At
+twice the load it still fails. The street edges go first at the top turn, then
+the lowest street by the door.
+
+**Streets in all four towers** are now separate slabs. Each has one fixed bearing
+on the inner beam and slides on the other. Slabs cast to the walls tore when the
+tower moved by a few millimetres.
+
+### Next steps, in order
+
+1. **Drum.** The worst joints in every run are where wall bay 0 meets its
+   neighbours, 1 and 31, at the lowest street (-147). They are at about 260%.
+   Next are the inside walls at the belt of beams at -166, at about 250%. Start
+   there: thicken the outer wall below -120 (`tw=` in `DRU=` and the slope in
+   `wt` in `kit.py`), or move that door off the most loaded bay.
+   **Two things made it worse:** more and wider ring beams (146 broke) and doors
+   3.4 m wide (153 broke). Neither is in the files.
+2. **Gauge at twice its load.** Hold the last two bays of the top turn, 22 and
+   23, where the spiral ends. Then look at the door in bay 1 of the lowest
+   street, and at the wall joint `gauge.1.0.fin` to `gauge.0.23.low0`.
+3. **Main tower at twice its load.** The top street at -39 goes first, near bays
+   14 and 29, next to the cross street's doors.
+4. **Red Door's lengthwise fall.** Test the block with neighbours 4 m off both
+   ends, using `teststand.py` with `--blast 173,-56,39,8`. If one is hit, widen
+   only that side's gap, and tell the under city's designer the number.
+5. **Join the halves.** Copy in `under.py` and `upper.py`, run `check.py`, then
+   test `all`.
+6. Add the mission places below, then finish the band round 0 m.
+7. Final pictures. The stones and seated person hide the lower left of the start
+   view, and the paving is too white. The arch and the New Tower are still bare.
+
+To test here: `CITY=none python3 sight.py`, copy `pieces.json` and `fixed.json`
+to `proof/sk/`, then `PIECES=proof/sk teststand.py drum load=2 -v`. On the Mac
+mini, use `./mini-job test city drum load=2 -v`. `why.py drum` prints what breaks
+first. `proof/last.log` holds the runs behind the table.
+
+### Pieces with negative sizes: fixed
+
+There were eight: the Red Door block, and seven homes and shops named
+`u.W3.4.4...`. The Red Door stand-in now has its own foot at -58. `add()` in
+`kit.py` leaves out any home thinner than 0.6 m. A fresh build has 24,907 pieces
+and none has a negative size.
+
+### Homes for the mission places
+
+These places were worked out on the drawings. **None is in the files yet.** Add
+each to `ROOMS` in `kit.py`, with its kept space.
+
+| Place             | Where it goes                                       |
+|-------------------|-----------------------------------------------------|
+| Beach             | hall cut in solid rock behind the bare west cliff:  |
+|                   | x -246 to -208, y 95 to 123, z -190 to -86. Rock    |
+|                   | over it is at least 27 m thick                      |
+| Beach's door      | steel door on a 5 m ledge at -179, 98, -95, then a  |
+|                   | 25 to 30 m passage                                  |
+| Cable to the door | from a mast at 180, 190, -126 to -162, 104, -92:    |
+|                   | 340 m long, 86 m down. The mission says 150 m       |
+| Round ballroom    | radius 17, at +186 to +200, on the rich tower at    |
+|                   | x 147, z -142. The upper city builds it             |
+| Glide from the    | balconies at +165, +115 and +65 on the side facing  |
+| New Tower's roof  | the start, down to the Red Door gap. Keep air clear |
+| Glide from the    | ledge at +45 on the arch's east side, then the      |
+| great arch        | street at 0, cross street -39, shelf -58            |
+| Climb by the fall | two ledges at -222 and -204 on the slot's east      |
+|                   | side, at x -66, z 14 to 20                          |
+
+One full glide drops about 52 m, so landings are never more than 50 m apart.

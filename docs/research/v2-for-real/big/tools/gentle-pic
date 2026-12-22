@@ -1,0 +1,7 @@
+#!/bin/bash
+_ROOT=$(cd "$(dirname "$0")" && pwd -P); while [ ! -e "$_ROOT/.city-root" ] && [ "$_ROOT" != / ]; do _ROOT=$(dirname "$_ROOT"); done   # the folder of the city tools
+# The picture lane: like gentle, with a queue of its own, so that a small picture
+# never waits behind a long test. One job at a time, 5 threads, a normal share of the Mac, agreed with its owner.
+LOCK="$_ROOT"/.gentle-pic.lock
+export VECLIB_MAXIMUM_THREADS=4 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 RAYON_NUM_THREADS=4 LOOK_THREADS=5
+exec lockf -k "$LOCK" "$@"

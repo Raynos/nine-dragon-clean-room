@@ -1,0 +1,207 @@
+{
+ "name": "two 12 m walls of fill held apart by one 20 cm steel strut",
+ "units": "m, kN",
+ "base": -10,
+ "wind": 0,
+ "edge": 250,
+ "pieces": [
+  {
+   "id": "rock",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    0,
+    -10,
+    0
+   ],
+   "size": [
+    400,
+    10,
+    400
+   ]
+  },
+  {
+   "id": "fillw",
+   "kind": "ground",
+   "mat": "fill",
+   "foot": [
+    -14.5,
+    0,
+    0
+   ],
+   "size": [
+    20,
+    12,
+    5
+   ]
+  },
+  {
+   "id": "backw",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    -29.5,
+    0,
+    0
+   ],
+   "size": [
+    10,
+    12,
+    30
+   ]
+  },
+  {
+   "id": "sidew-1",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    -14.5,
+    0,
+    -6.5
+   ],
+   "size": [
+    20,
+    12,
+    8
+   ]
+  },
+  {
+   "id": "sidew1",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    -14.5,
+    0,
+    6.5
+   ],
+   "size": [
+    20,
+    12,
+    8
+   ]
+  },
+  {
+   "id": "wallw",
+   "kind": "retaining",
+   "foot": [
+    -4.05,
+    0,
+    0
+   ],
+   "size": [
+    0.9,
+    12,
+    5
+   ],
+   "group": "ww",
+   "anchor": true
+  },
+  {
+   "id": "fille",
+   "kind": "ground",
+   "mat": "fill",
+   "foot": [
+    14.5,
+    0,
+    0
+   ],
+   "size": [
+    20,
+    12,
+    5
+   ]
+  },
+  {
+   "id": "backe",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    29.5,
+    0,
+    0
+   ],
+   "size": [
+    10,
+    12,
+    30
+   ]
+  },
+  {
+   "id": "sidee-1",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    14.5,
+    0,
+    -6.5
+   ],
+   "size": [
+    20,
+    12,
+    8
+   ]
+  },
+  {
+   "id": "sidee1",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    14.5,
+    0,
+    6.5
+   ],
+   "size": [
+    20,
+    12,
+    8
+   ]
+  },
+  {
+   "id": "walle",
+   "kind": "retaining",
+   "foot": [
+    4.05,
+    0,
+    0
+   ],
+   "size": [
+    0.9,
+    12,
+    5
+   ],
+   "group": "we",
+   "anchor": true
+  },
+  {
+   "id": "strut",
+   "kind": "beam",
+   "from": [
+    -3.6,
+    9.1,
+    0
+   ],
+   "to": [
+    3.6,
+    9.1,
+    0
+   ],
+   "size": [
+    0.2,
+    0.2
+   ],
+   "mat": "steel"
+  }
+ ],
+ "joints": [
+  {
+   "a": "strut",
+   "b": "wallw",
+   "type": "pin"
+  },
+  {
+   "a": "strut",
+   "b": "walle",
+   "type": "pin"
+  }
+ ]
+}

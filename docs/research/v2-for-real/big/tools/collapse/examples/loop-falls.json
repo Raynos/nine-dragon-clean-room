@@ -1,0 +1,329 @@
+{
+ "name": "ring of decks that hold up only each other",
+ "units": "m, kN",
+ "base": -10,
+ "wind": 1.0,
+ "edge": 250,
+ "pieces": [
+  {
+   "id": "rock",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    0,
+    -10,
+    0
+   ],
+   "size": [
+    160,
+    10,
+    160
+   ]
+  },
+  {
+   "id": "side0",
+   "kind": "slab",
+   "top": [
+    0,
+    15,
+    -12
+   ],
+   "size": [
+    30,
+    0.5,
+    6
+   ],
+   "group": "ring"
+  },
+  {
+   "id": "side1",
+   "kind": "slab",
+   "top": [
+    12,
+    15,
+    0
+   ],
+   "size": [
+    6,
+    0.5,
+    18
+   ],
+   "group": "ring"
+  },
+  {
+   "id": "side2",
+   "kind": "slab",
+   "top": [
+    0,
+    15,
+    12
+   ],
+   "size": [
+    30,
+    0.5,
+    6
+   ],
+   "group": "ring"
+  },
+  {
+   "id": "side3",
+   "kind": "slab",
+   "top": [
+    -12,
+    15,
+    0
+   ],
+   "size": [
+    6,
+    0.5,
+    18
+   ],
+   "group": "ring"
+  },
+  {
+   "id": "post0",
+   "kind": "column",
+   "foot": [
+    -12,
+    15,
+    -12
+   ],
+   "size": [
+    0.5,
+    4,
+    0.5
+   ],
+   "group": "ring"
+  },
+  {
+   "id": "post1",
+   "kind": "column",
+   "foot": [
+    -4,
+    15,
+    -12
+   ],
+   "size": [
+    0.5,
+    4,
+    0.5
+   ],
+   "group": "ring"
+  },
+  {
+   "id": "post2",
+   "kind": "column",
+   "foot": [
+    4,
+    15,
+    -12
+   ],
+   "size": [
+    0.5,
+    4,
+    0.5
+   ],
+   "group": "ring"
+  },
+  {
+   "id": "post3",
+   "kind": "column",
+   "foot": [
+    12,
+    15,
+    -12
+   ],
+   "size": [
+    0.5,
+    4,
+    0.5
+   ],
+   "group": "ring"
+  },
+  {
+   "id": "post4",
+   "kind": "column",
+   "foot": [
+    12,
+    15,
+    -4
+   ],
+   "size": [
+    0.5,
+    4,
+    0.5
+   ],
+   "group": "ring"
+  },
+  {
+   "id": "post5",
+   "kind": "column",
+   "foot": [
+    12,
+    15,
+    4
+   ],
+   "size": [
+    0.5,
+    4,
+    0.5
+   ],
+   "group": "ring"
+  },
+  {
+   "id": "post6",
+   "kind": "column",
+   "foot": [
+    12,
+    15,
+    12
+   ],
+   "size": [
+    0.5,
+    4,
+    0.5
+   ],
+   "group": "ring"
+  },
+  {
+   "id": "post7",
+   "kind": "column",
+   "foot": [
+    4,
+    15,
+    12
+   ],
+   "size": [
+    0.5,
+    4,
+    0.5
+   ],
+   "group": "ring"
+  },
+  {
+   "id": "post8",
+   "kind": "column",
+   "foot": [
+    -4,
+    15,
+    12
+   ],
+   "size": [
+    0.5,
+    4,
+    0.5
+   ],
+   "group": "ring"
+  },
+  {
+   "id": "post9",
+   "kind": "column",
+   "foot": [
+    -12,
+    15,
+    12
+   ],
+   "size": [
+    0.5,
+    4,
+    0.5
+   ],
+   "group": "ring"
+  },
+  {
+   "id": "post10",
+   "kind": "column",
+   "foot": [
+    -12,
+    15,
+    4
+   ],
+   "size": [
+    0.5,
+    4,
+    0.5
+   ],
+   "group": "ring"
+  },
+  {
+   "id": "post11",
+   "kind": "column",
+   "foot": [
+    -12,
+    15,
+    -4
+   ],
+   "size": [
+    0.5,
+    4,
+    0.5
+   ],
+   "group": "ring"
+  },
+  {
+   "id": "roof0",
+   "kind": "slab",
+   "top": [
+    0,
+    19.35,
+    -12
+   ],
+   "size": [
+    26,
+    0.35,
+    3
+   ],
+   "group": "ring",
+   "live": 2
+  },
+  {
+   "id": "roof1",
+   "kind": "slab",
+   "top": [
+    0,
+    19.35,
+    12
+   ],
+   "size": [
+    26,
+    0.35,
+    3
+   ],
+   "group": "ring",
+   "live": 2
+  },
+  {
+   "id": "roof2",
+   "kind": "slab",
+   "top": [
+    -12,
+    19.35,
+    0
+   ],
+   "size": [
+    3,
+    0.35,
+    21
+   ],
+   "group": "ring",
+   "live": 2
+  },
+  {
+   "id": "roof3",
+   "kind": "slab",
+   "top": [
+    12,
+    19.35,
+    0
+   ],
+   "size": [
+    3,
+    0.35,
+    21
+   ],
+   "group": "ring",
+   "live": 2
+  }
+ ],
+ "joints": []
+}

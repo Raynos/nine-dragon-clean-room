@@ -1,0 +1,51 @@
+## Against the old tester
+
+CPU seconds, wall seconds and peak memory on an 18-core M5 Pro. The old tester
+had 12 threads, the new one 4.
+
+| City                      | Old                    | New                    |
+|---------------------------|------------------------|------------------------|
+| 64 frames, one blown up   | 21.5 s, 10.7 s, 0.4 GB | 1.1 s, 0.7 s, 0.2 GB   |
+| Whole game city, plain rc | 89.5 s, 12.7 s, 2.4 GB | 24.0 s, 24.3 s, 2.1 GB |
+| Whole game city, strong   | 333.6 s, 66.8 s, 1.9 GB| not yet rerun          |
+
+- A city of separate buildings needs about 20 times less work, because only the
+  damaged building is solved again.
+- The present game city is one lump of 67,000 blocks, and there the new tester
+  does no less work. It costs less because it uses one thread a structure. Held
+  to 4 threads, the old one took 37.1 s and 13.0 s on the plain rc city. The new
+  one takes longer by the clock on such a lump.
+- An unchanged city is answered from the cache, for nothing.
+
+The answers:
+
+- 65 small cities (planted junk and sound twins, blown-up towers, blocks and
+  streets, 36 frames): the same blocks fall in the same rounds, loads within
+  0.7 per cent.
+- Whole game city, plain rc: the same blocks fall (all of them), first loads the
+  same to 0.01 per cent.
+- 64 frames, one blown up: 1,196 blocks fall instead of 1,195. The old tester
+  solves the whole city as one, so a deck turning on its edge in one building
+  delays the sum in all the others. `--together` copies that and then matches
+  block for block. The new way is right: buildings that do not touch should not
+  affect each other.
+- Whole game city, strong: loads the same at the start, but in a first run 795 of
+  69,202 blocks differed after 60 rounds, with both testers still moving. The
+  cause, traced on a piece of that city, was rubble falling exactly on the line
+  between two blocks: each tester gave it to a different one. Neither was right.
+  The new tester now chooses as the old one does, and that piece matches in every
+  round. The whole city has not been compared again since.
+
+## What is left
+
+- It has not yet been compared on the new city itself: `realcity.py` in the work
+  folder does that, part by part.
+- A lump of tens of thousands of blocks still takes an exact solve of the whole
+  lump every round, about 1 CPU second each. Nothing tried made that cheaper.
+  Fewer, bigger pieces would.
+- 60 rounds are not enough for the strong game city. Use `--rounds 400`.
+- Films were tried on one small tower only.
+
+## Should designers switch now?
+
+SWITCH

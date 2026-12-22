@@ -1,0 +1,181 @@
+{
+ "name": "a 40 m bridge with its middle on a 24 m bridge 1.5 m deep",
+ "units": "m, kN",
+ "base": -10,
+ "wind": 1.0,
+ "edge": 250,
+ "pieces": [
+  {
+   "id": "rock",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    0,
+    -10,
+    0
+   ],
+   "size": [
+    400,
+    10,
+    400
+   ]
+  },
+  {
+   "id": "p-1.foot",
+   "kind": "foundation",
+   "foot": [
+    -12,
+    0,
+    0
+   ],
+   "size": [
+    6,
+    1.2,
+    7
+   ],
+   "group": "p-1"
+  },
+  {
+   "id": "p-1",
+   "kind": "wall",
+   "foot": [
+    -12,
+    1.2,
+    0
+   ],
+   "size": [
+    1.5,
+    8.8,
+    5
+   ],
+   "group": "p-1"
+  },
+  {
+   "id": "q-1.foot",
+   "kind": "foundation",
+   "foot": [
+    0,
+    0,
+    -20
+   ],
+   "size": [
+    7,
+    1.2,
+    6
+   ],
+   "group": "q-1"
+  },
+  {
+   "id": "q-1",
+   "kind": "wall",
+   "foot": [
+    0,
+    1.2,
+    -20
+   ],
+   "size": [
+    5,
+    10.3,
+    1.5
+   ],
+   "group": "q-1"
+  },
+  {
+   "id": "p1.foot",
+   "kind": "foundation",
+   "foot": [
+    12,
+    0,
+    0
+   ],
+   "size": [
+    6,
+    1.2,
+    7
+   ],
+   "group": "p1"
+  },
+  {
+   "id": "p1",
+   "kind": "wall",
+   "foot": [
+    12,
+    1.2,
+    0
+   ],
+   "size": [
+    1.5,
+    8.8,
+    5
+   ],
+   "group": "p1"
+  },
+  {
+   "id": "q1.foot",
+   "kind": "foundation",
+   "foot": [
+    0,
+    0,
+    20
+   ],
+   "size": [
+    7,
+    1.2,
+    6
+   ],
+   "group": "q1"
+  },
+  {
+   "id": "q1",
+   "kind": "wall",
+   "foot": [
+    0,
+    1.2,
+    20
+   ],
+   "size": [
+    5,
+    10.3,
+    1.5
+   ],
+   "group": "q1"
+  },
+  {
+   "id": "low",
+   "kind": "bridge",
+   "from": [
+    -12.7,
+    11.5,
+    0
+   ],
+   "to": [
+    12.7,
+    11.5,
+    0
+   ],
+   "size": [
+    4,
+    1.5
+   ]
+  },
+  {
+   "id": "up",
+   "kind": "bridge",
+   "from": [
+    0,
+    12.7,
+    -20.7
+   ],
+   "to": [
+    0,
+    12.7,
+    20.7
+   ],
+   "size": [
+    4,
+    1.2
+   ]
+  }
+ ],
+ "joints": []
+}

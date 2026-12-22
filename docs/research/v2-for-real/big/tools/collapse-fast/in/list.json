@@ -1,0 +1,524 @@
+{
+ "case-floating-falls": {
+  "blast": null,
+  "rounds": 60,
+  "must": "home",
+  "stay": null,
+  "good": false
+ },
+ "case-floating-stands": {
+  "blast": null,
+  "rounds": 60,
+  "must": "home",
+  "stay": null,
+  "good": true
+ },
+ "case-stair-falls": {
+  "blast": null,
+  "rounds": 60,
+  "must": "flight",
+  "stay": "high low",
+  "good": false
+ },
+ "case-stair-stands": {
+  "blast": null,
+  "rounds": 60,
+  "must": "flight",
+  "stay": "high low",
+  "good": true
+ },
+ "case-bridge-falls": {
+  "blast": null,
+  "rounds": 60,
+  "must": "span",
+  "stay": "cliff",
+  "good": false
+ },
+ "case-bridge-stands": {
+  "blast": null,
+  "rounds": 60,
+  "must": "span",
+  "stay": "cliff",
+  "good": true
+ },
+ "case-topheavy-falls": {
+  "blast": null,
+  "rounds": 60,
+  "must": "head",
+  "stay": null,
+  "good": false
+ },
+ "case-topheavy-stands": {
+  "blast": null,
+  "rounds": 60,
+  "must": "head",
+  "stay": null,
+  "good": true
+ },
+ "case-onecolumn-falls": {
+  "blast": null,
+  "rounds": 60,
+  "must": "deck",
+  "stay": null,
+  "good": false
+ },
+ "case-onecolumn-stands": {
+  "blast": null,
+  "rounds": 60,
+  "must": "deck",
+  "stay": null,
+  "good": true
+ },
+ "case-loop-falls": {
+  "blast": null,
+  "rounds": 60,
+  "must": "side",
+  "stay": null,
+  "good": false
+ },
+ "case-loop-stands": {
+  "blast": null,
+  "rounds": 60,
+  "must": "side",
+  "stay": null,
+  "good": true
+ },
+ "case-fillcut-falls": {
+  "blast": null,
+  "rounds": 60,
+  "must": "home",
+  "stay": null,
+  "good": false
+ },
+ "case-fillcut-stands": {
+  "blast": null,
+  "rounds": 60,
+  "must": "home",
+  "stay": null,
+  "good": true
+ },
+ "case-pencils-falls": {
+  "blast": null,
+  "rounds": 60,
+  "must": "t0",
+  "stay": null,
+  "good": false
+ },
+ "case-pencils-stands": {
+  "blast": null,
+  "rounds": 60,
+  "must": "t0",
+  "stay": null,
+  "good": true
+ },
+ "case-arch-falls": {
+  "blast": null,
+  "rounds": 60,
+  "must": "arch",
+  "stay": null,
+  "good": false
+ },
+ "case-arch-stands": {
+  "blast": null,
+  "rounds": 60,
+  "must": "arch",
+  "stay": null,
+  "good": true
+ },
+ "case-balcony-falls": {
+  "blast": null,
+  "rounds": 60,
+  "must": "out",
+  "stay": "home",
+  "good": false
+ },
+ "case-balcony-stands": {
+  "blast": null,
+  "rounds": 60,
+  "must": "out",
+  "stay": "home",
+  "good": true
+ },
+ "case-softground-falls": {
+  "blast": null,
+  "rounds": 60,
+  "must": "tower",
+  "stay": null,
+  "good": false
+ },
+ "case-softground-stands": {
+  "blast": null,
+  "rounds": 60,
+  "must": "tower",
+  "stay": null,
+  "good": true
+ },
+ "case-stilts-falls": {
+  "blast": null,
+  "rounds": 60,
+  "must": "house",
+  "stay": null,
+  "good": false
+ },
+ "case-stilts-stands": {
+  "blast": null,
+  "rounds": 60,
+  "must": "house",
+  "stay": null,
+  "good": true
+ },
+ "case-stays-falls": {
+  "blast": null,
+  "rounds": 60,
+  "must": "deck",
+  "stay": null,
+  "good": false
+ },
+ "case-stays-stands": {
+  "blast": null,
+  "rounds": 60,
+  "must": "deck",
+  "stay": null,
+  "good": true
+ },
+ "case-island-falls": {
+  "blast": null,
+  "rounds": 60,
+  "must": "home",
+  "stay": null,
+  "good": false
+ },
+ "case-island-stands": {
+  "blast": null,
+  "rounds": 60,
+  "must": "home",
+  "stay": null,
+  "good": true
+ },
+ "frames-6x20": {
+  "blast": null,
+  "rounds": 60
+ },
+ "frames-8x20-blast": {
+  "blast": [
+   [
+    -12,
+    5,
+    -3
+   ],
+   8
+  ],
+  "rounds": 60
+ },
+ "frames-8x20": {
+  "blast": null,
+  "rounds": 60
+ },
+ "legs-2-3.2": {
+  "blast": null,
+  "rounds": 60
+ },
+ "legs-2-3.2-blast": {
+  "blast": [
+   [
+    -10.4,
+    9,
+    -10.4
+   ],
+   6
+  ],
+  "rounds": 60
+ },
+ "legs-3-2.4": {
+  "blast": null,
+  "rounds": 60
+ },
+ "legs-3-2.4-blast": {
+  "blast": [
+   [
+    -10.8,
+    9,
+    -10.8
+   ],
+   6
+  ],
+  "rounds": 60
+ },
+ "legs-4-1.8": {
+  "blast": null,
+  "rounds": 60
+ },
+ "legs-4-1.8-blast": {
+  "blast": [
+   [
+    -11.1,
+    9,
+    -11.1
+   ],
+   6
+  ],
+  "rounds": 60
+ },
+ "legs-3-3.2": {
+  "blast": null,
+  "rounds": 60
+ },
+ "legs-3-3.2-blast": {
+  "blast": [
+   [
+    -10.4,
+    9,
+    -10.4
+   ],
+   6
+  ],
+  "rounds": 60
+ },
+ "legs-5-1.6": {
+  "blast": null,
+  "rounds": 60
+ },
+ "legs-5-1.6-blast": {
+  "blast": [
+   [
+    -11.2,
+    9,
+    -11.2
+   ],
+   6
+  ],
+  "rounds": 60
+ },
+ "block-blast": {
+  "blast": [
+   [
+    15,
+    4,
+    15
+   ],
+   9
+  ],
+  "rounds": 60
+ },
+ "bridge-between": {
+  "blast": null,
+  "rounds": 60
+ },
+ "rod": {
+  "blast": null,
+  "rounds": 60
+ },
+ "solid-rc_old-36-r6": {
+  "blast": [
+   [
+    18.0,
+    4,
+    18.0
+   ],
+   6
+  ],
+  "rounds": 60
+ },
+ "solid-rc_old-36-r12": {
+  "blast": [
+   [
+    18.0,
+    4,
+    18.0
+   ],
+   12
+  ],
+  "rounds": 60
+ },
+ "solid-rc-16-r6": {
+  "blast": [
+   [
+    8.0,
+    4,
+    8.0
+   ],
+   6
+  ],
+  "rounds": 60
+ },
+ "solid-rc-16-r12": {
+  "blast": [
+   [
+    8.0,
+    4,
+    8.0
+   ],
+   12
+  ],
+  "rounds": 60
+ },
+ "solid-brick-14-r6": {
+  "blast": [
+   [
+    7.0,
+    4,
+    7.0
+   ],
+   6
+  ],
+  "rounds": 60
+ },
+ "solid-brick-14-r12": {
+  "blast": [
+   [
+    7.0,
+    4,
+    7.0
+   ],
+   12
+  ],
+  "rounds": 60
+ },
+ "street-blast": {
+  "blast": [
+   [
+    10,
+    4,
+    0
+   ],
+   9
+  ],
+  "rounds": 60
+ },
+ "game-mega": {
+  "blast": null,
+  "rounds": 60
+ },
+ "game-mega-mass": {
+  "blast": null,
+  "rounds": 200
+ },
+ "game-rc": {
+  "blast": null,
+  "rounds": 60
+ },
+ "known-corbel-falls": {
+  "blast": null,
+  "rounds": 60,
+  "must": "floor9",
+  "stay": null,
+  "good": false
+ },
+ "known-corbel-stands": {
+  "blast": null,
+  "rounds": 60,
+  "must": "floor9",
+  "stay": null,
+  "good": true
+ },
+ "known-corbel_loose-falls": {
+  "blast": null,
+  "rounds": 60,
+  "must": "floor9",
+  "stay": null,
+  "good": false
+ },
+ "known-corbel_loose-stands": {
+  "blast": null,
+  "rounds": 60,
+  "must": "floor9",
+  "stay": null,
+  "good": true
+ },
+ "known-ledge-falls": {
+  "blast": null,
+  "rounds": 60,
+  "must": "house",
+  "stay": null,
+  "good": false
+ },
+ "known-ledge-stands": {
+  "blast": null,
+  "rounds": 60,
+  "must": "house",
+  "stay": null,
+  "good": true
+ },
+ "known-sticks-falls": {
+  "blast": null,
+  "rounds": 60,
+  "must": "deck",
+  "stay": null,
+  "good": false
+ },
+ "known-sticks-stands": {
+  "blast": null,
+  "rounds": 60,
+  "must": "deck",
+  "stay": null,
+  "good": true
+ },
+ "known-one_side-falls": {
+  "blast": null,
+  "rounds": 60,
+  "must": "deck",
+  "stay": null,
+  "good": false
+ },
+ "known-one_side-stands": {
+  "blast": null,
+  "rounds": 60,
+  "must": "deck",
+  "stay": null,
+  "good": true
+ },
+ "known-tray-falls": {
+  "blast": null,
+  "rounds": 60,
+  "must": "deck",
+  "stay": null,
+  "good": false
+ },
+ "known-tray-stands": {
+  "blast": null,
+  "rounds": 60,
+  "must": "deck",
+  "stay": null,
+  "good": true
+ },
+ "known-bracket-falls": {
+  "blast": null,
+  "rounds": 60,
+  "must": "shelf",
+  "stay": null,
+  "good": false
+ },
+ "known-bracket-stands": {
+  "blast": null,
+  "rounds": 60,
+  "must": "shelf",
+  "stay": null,
+  "good": true
+ },
+ "known-mushroom-falls": {
+  "blast": null,
+  "rounds": 60,
+  "must": "block",
+  "stay": null,
+  "good": false
+ },
+ "known-mushroom-stands": {
+  "blast": null,
+  "rounds": 60,
+  "must": "block",
+  "stay": null,
+  "good": true
+ },
+ "part-rc": {
+  "blast": null,
+  "rounds": 60
+ },
+ "part-mega": {
+  "blast": null,
+  "rounds": 60
+ },
+ "tea-house": {
+  "blast": null,
+  "rounds": 60
+ }
+}

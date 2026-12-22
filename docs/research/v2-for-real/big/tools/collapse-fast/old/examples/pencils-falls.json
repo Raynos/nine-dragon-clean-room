@@ -1,0 +1,56 @@
+{
+ "name": "one thin tower alone",
+ "units": "m, kN",
+ "base": -10,
+ "wind": 1.0,
+ "edge": 250,
+ "pieces": [
+  {
+   "id": "rock",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    0,
+    -10,
+    0
+   ],
+   "size": [
+    160,
+    10,
+    160
+   ]
+  },
+  {
+   "id": "t0.raft",
+   "kind": "foundation",
+   "foot": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    10,
+    1,
+    10
+   ],
+   "group": "t0"
+  },
+  {
+   "id": "t0",
+   "kind": "shell",
+   "mat": "rc",
+   "foot": [
+    0,
+    1,
+    0
+   ],
+   "size": [
+    9,
+    120,
+    9
+   ],
+   "group": "t0"
+  }
+ ],
+ "joints": []
+}

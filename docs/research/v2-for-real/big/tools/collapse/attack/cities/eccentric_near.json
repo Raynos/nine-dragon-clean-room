@@ -1,0 +1,361 @@
+{
+ "name": "twenty storeys, each 0.3 m further out",
+ "units": "m, kN",
+ "base": -10,
+ "wind": 0,
+ "edge": 250,
+ "pieces": [
+  {
+   "id": "rock",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    0,
+    -10,
+    0
+   ],
+   "size": [
+    400,
+    10,
+    400
+   ]
+  },
+  {
+   "id": "raft",
+   "kind": "foundation",
+   "foot": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    10,
+    1,
+    10
+   ],
+   "group": "t",
+   "cell": 10
+  },
+  {
+   "id": "s0",
+   "kind": "shell",
+   "foot": [
+    0.3,
+    1,
+    0
+   ],
+   "size": [
+    10,
+    3,
+    10
+   ],
+   "group": "t",
+   "cell": 10
+  },
+  {
+   "id": "s1",
+   "kind": "shell",
+   "foot": [
+    0.6,
+    4,
+    0
+   ],
+   "size": [
+    10,
+    3,
+    10
+   ],
+   "group": "t",
+   "cell": 10
+  },
+  {
+   "id": "s2",
+   "kind": "shell",
+   "foot": [
+    0.8999999999999999,
+    7,
+    0
+   ],
+   "size": [
+    10,
+    3,
+    10
+   ],
+   "group": "t",
+   "cell": 10
+  },
+  {
+   "id": "s3",
+   "kind": "shell",
+   "foot": [
+    1.2,
+    10,
+    0
+   ],
+   "size": [
+    10,
+    3,
+    10
+   ],
+   "group": "t",
+   "cell": 10
+  },
+  {
+   "id": "s4",
+   "kind": "shell",
+   "foot": [
+    1.5,
+    13,
+    0
+   ],
+   "size": [
+    10,
+    3,
+    10
+   ],
+   "group": "t",
+   "cell": 10
+  },
+  {
+   "id": "s5",
+   "kind": "shell",
+   "foot": [
+    1.7999999999999998,
+    16,
+    0
+   ],
+   "size": [
+    10,
+    3,
+    10
+   ],
+   "group": "t",
+   "cell": 10
+  },
+  {
+   "id": "s6",
+   "kind": "shell",
+   "foot": [
+    2.1,
+    19,
+    0
+   ],
+   "size": [
+    10,
+    3,
+    10
+   ],
+   "group": "t",
+   "cell": 10
+  },
+  {
+   "id": "s7",
+   "kind": "shell",
+   "foot": [
+    2.4,
+    22,
+    0
+   ],
+   "size": [
+    10,
+    3,
+    10
+   ],
+   "group": "t",
+   "cell": 10
+  },
+  {
+   "id": "s8",
+   "kind": "shell",
+   "foot": [
+    2.6999999999999997,
+    25,
+    0
+   ],
+   "size": [
+    10,
+    3,
+    10
+   ],
+   "group": "t",
+   "cell": 10
+  },
+  {
+   "id": "s9",
+   "kind": "shell",
+   "foot": [
+    3.0,
+    28,
+    0
+   ],
+   "size": [
+    10,
+    3,
+    10
+   ],
+   "group": "t",
+   "cell": 10
+  },
+  {
+   "id": "s10",
+   "kind": "shell",
+   "foot": [
+    3.3,
+    31,
+    0
+   ],
+   "size": [
+    10,
+    3,
+    10
+   ],
+   "group": "t",
+   "cell": 10
+  },
+  {
+   "id": "s11",
+   "kind": "shell",
+   "foot": [
+    3.5999999999999996,
+    34,
+    0
+   ],
+   "size": [
+    10,
+    3,
+    10
+   ],
+   "group": "t",
+   "cell": 10
+  },
+  {
+   "id": "s12",
+   "kind": "shell",
+   "foot": [
+    3.9,
+    37,
+    0
+   ],
+   "size": [
+    10,
+    3,
+    10
+   ],
+   "group": "t",
+   "cell": 10
+  },
+  {
+   "id": "s13",
+   "kind": "shell",
+   "foot": [
+    4.2,
+    40,
+    0
+   ],
+   "size": [
+    10,
+    3,
+    10
+   ],
+   "group": "t",
+   "cell": 10
+  },
+  {
+   "id": "s14",
+   "kind": "shell",
+   "foot": [
+    4.5,
+    43,
+    0
+   ],
+   "size": [
+    10,
+    3,
+    10
+   ],
+   "group": "t",
+   "cell": 10
+  },
+  {
+   "id": "s15",
+   "kind": "shell",
+   "foot": [
+    4.8,
+    46,
+    0
+   ],
+   "size": [
+    10,
+    3,
+    10
+   ],
+   "group": "t",
+   "cell": 10
+  },
+  {
+   "id": "s16",
+   "kind": "shell",
+   "foot": [
+    5.1,
+    49,
+    0
+   ],
+   "size": [
+    10,
+    3,
+    10
+   ],
+   "group": "t",
+   "cell": 10
+  },
+  {
+   "id": "s17",
+   "kind": "shell",
+   "foot": [
+    5.3999999999999995,
+    52,
+    0
+   ],
+   "size": [
+    10,
+    3,
+    10
+   ],
+   "group": "t",
+   "cell": 10
+  },
+  {
+   "id": "s18",
+   "kind": "shell",
+   "foot": [
+    5.7,
+    55,
+    0
+   ],
+   "size": [
+    10,
+    3,
+    10
+   ],
+   "group": "t",
+   "cell": 10
+  },
+  {
+   "id": "s19",
+   "kind": "shell",
+   "foot": [
+    6.0,
+    58,
+    0
+   ],
+   "size": [
+    10,
+    3,
+    10
+   ],
+   "group": "t",
+   "cell": 10
+  }
+ ],
+ "joints": []
+}

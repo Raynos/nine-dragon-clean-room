@@ -1,0 +1,293 @@
+{
+ "name": "bridge on piers",
+ "units": "m, kN",
+ "base": -10,
+ "wind": 1.0,
+ "edge": 250,
+ "pieces": [
+  {
+   "id": "rock",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    0,
+    -10,
+    0
+   ],
+   "size": [
+    160,
+    10,
+    160
+   ]
+  },
+  {
+   "id": "cliff-1",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    -70,
+    0,
+    0
+   ],
+   "size": [
+    20,
+    20,
+    40
+   ]
+  },
+  {
+   "id": "seat-1",
+   "kind": "foundation",
+   "foot": [
+    -61,
+    20,
+    0
+   ],
+   "size": [
+    3,
+    1.5,
+    7
+   ]
+  },
+  {
+   "id": "cliff1",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    70,
+    0,
+    0
+   ],
+   "size": [
+    20,
+    20,
+    40
+   ]
+  },
+  {
+   "id": "seat1",
+   "kind": "foundation",
+   "foot": [
+    61,
+    20,
+    0
+   ],
+   "size": [
+    3,
+    1.5,
+    7
+   ]
+  },
+  {
+   "id": "pier0.foot",
+   "kind": "foundation",
+   "foot": [
+    -36,
+    0,
+    0
+   ],
+   "size": [
+    6,
+    1.2,
+    7
+   ],
+   "group": "pier0"
+  },
+  {
+   "id": "pier0",
+   "kind": "wall",
+   "foot": [
+    -36,
+    1.2,
+    0
+   ],
+   "size": [
+    1.4,
+    20.3,
+    5
+   ],
+   "group": "pier0"
+  },
+  {
+   "id": "pier1.foot",
+   "kind": "foundation",
+   "foot": [
+    -12,
+    0,
+    0
+   ],
+   "size": [
+    6,
+    1.2,
+    7
+   ],
+   "group": "pier1"
+  },
+  {
+   "id": "pier1",
+   "kind": "wall",
+   "foot": [
+    -12,
+    1.2,
+    0
+   ],
+   "size": [
+    1.4,
+    20.3,
+    5
+   ],
+   "group": "pier1"
+  },
+  {
+   "id": "pier2.foot",
+   "kind": "foundation",
+   "foot": [
+    12,
+    0,
+    0
+   ],
+   "size": [
+    6,
+    1.2,
+    7
+   ],
+   "group": "pier2"
+  },
+  {
+   "id": "pier2",
+   "kind": "wall",
+   "foot": [
+    12,
+    1.2,
+    0
+   ],
+   "size": [
+    1.4,
+    20.3,
+    5
+   ],
+   "group": "pier2"
+  },
+  {
+   "id": "pier3.foot",
+   "kind": "foundation",
+   "foot": [
+    36,
+    0,
+    0
+   ],
+   "size": [
+    6,
+    1.2,
+    7
+   ],
+   "group": "pier3"
+  },
+  {
+   "id": "pier3",
+   "kind": "wall",
+   "foot": [
+    36,
+    1.2,
+    0
+   ],
+   "size": [
+    1.4,
+    20.3,
+    5
+   ],
+   "group": "pier3"
+  },
+  {
+   "id": "span0",
+   "kind": "bridge",
+   "from": [
+    -60,
+    23,
+    0
+   ],
+   "to": [
+    -36,
+    23,
+    0
+   ],
+   "size": [
+    6,
+    1.5
+   ]
+  },
+  {
+   "id": "span1",
+   "kind": "bridge",
+   "from": [
+    -36,
+    23,
+    0
+   ],
+   "to": [
+    -12,
+    23,
+    0
+   ],
+   "size": [
+    6,
+    1.5
+   ]
+  },
+  {
+   "id": "span2",
+   "kind": "bridge",
+   "from": [
+    -12,
+    23,
+    0
+   ],
+   "to": [
+    12,
+    23,
+    0
+   ],
+   "size": [
+    6,
+    1.5
+   ]
+  },
+  {
+   "id": "span3",
+   "kind": "bridge",
+   "from": [
+    12,
+    23,
+    0
+   ],
+   "to": [
+    36,
+    23,
+    0
+   ],
+   "size": [
+    6,
+    1.5
+   ]
+  },
+  {
+   "id": "span4",
+   "kind": "bridge",
+   "from": [
+    36,
+    23,
+    0
+   ],
+   "to": [
+    60,
+    23,
+    0
+   ],
+   "size": [
+    6,
+    1.5
+   ]
+  }
+ ],
+ "joints": []
+}

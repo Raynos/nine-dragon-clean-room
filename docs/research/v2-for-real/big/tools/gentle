@@ -1,0 +1,7 @@
+#!/bin/bash
+_ROOT=$(cd "$(dirname "$0")" && pwd -P); while [ ! -e "$_ROOT/.city-root" ] && [ "$_ROOT" != / ]; do _ROOT=$(dirname "$_ROOT"); done   # the folder of the city tools
+# Run one heavy job without slowing the Mac down: gentle <command> [args]
+# Background priority, and one heavy job at a time across all city work.
+LOCK="$_ROOT"/.gentle.lock
+export VECLIB_MAXIMUM_THREADS=4 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 RAYON_NUM_THREADS=4 LOOK_THREADS=4
+exec lockf -k "$LOCK" taskpolicy -b nice -n 19 "$@"

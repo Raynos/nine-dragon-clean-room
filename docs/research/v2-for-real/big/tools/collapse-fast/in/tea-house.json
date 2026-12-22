@@ -1,0 +1,88 @@
+{
+ "name": "tea house on a cliff",
+ "base": -10,
+ "wind": 1,
+ "edge": 250,
+ "pieces": [
+  {
+   "id": "rock",
+   "kind": "ground",
+   "mat": "rock",
+   "foot": [
+    0,
+    -10,
+    0
+   ],
+   "size": [
+    80,
+    10,
+    80
+   ]
+  },
+  {
+   "id": "pad",
+   "kind": "foundation",
+   "group": "tea",
+   "foot": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    11,
+    1,
+    11
+   ]
+  },
+  {
+   "id": "house",
+   "kind": "shell",
+   "mat": "rc",
+   "group": "tea",
+   "foot": [
+    0,
+    1,
+    0
+   ],
+   "size": [
+    10,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "way",
+   "kind": "bridge",
+   "from": [
+    5,
+    7,
+    0
+   ],
+   "to": [
+    17,
+    7,
+    0
+   ],
+   "size": [
+    3,
+    0.5
+   ]
+  },
+  {
+   "id": "far",
+   "kind": "wall",
+   "mat": "rc",
+   "foot": [
+    17,
+    0,
+    0
+   ],
+   "size": [
+    1.5,
+    6.5,
+    4
+   ]
+  }
+ ],
+ "joints": []
+}
