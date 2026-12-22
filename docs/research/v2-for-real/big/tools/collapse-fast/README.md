@@ -98,8 +98,8 @@ had 12 threads, or 4 for the new city. The new one had 4.
 | Whole game city, strong   | 334 s, 67 s, 1.9 GB    | 141 s, 147 s, 1.7 GB   |
 | New city, all 36,339      | 129 s, 65 s            | 62 s, 29 s             |
 
-- A city of separate buildings needs about 20 times less work, because only the
-  damaged building is solved again.
+- A city of separate buildings with one damaged took 20 times less work,
+  because only the damaged one is solved again.
 - The present game city is one lump of 67,000 blocks, and there the new tester
   does no less work. It costs less because it uses one thread a structure. Held
   to 4 threads, the old one took 37.1 s and 13.0 s on the plain rc city. The new
@@ -115,13 +115,13 @@ The answers:
   same to 0.01 per cent.
 - New city, four parts alone (lantern, well, prow, dam): the same blocks, the
   same loads.
-- **Cities of many loose structures differ.** The old tester solves the whole city
-  as one. If one piece anywhere sways over, it leaves out the extra load of
+- **Cities of many loose structures differ.** The old tester solves the whole
+  city as one. If one piece anywhere sways over, it leaves out the extra load of
   leaning for every building, and a deck turning on its edge delays the sums of
-  all the others. The new tester judges each structure by itself, which is right:
+  all the others. The new tester judges each structure by itself. That is right:
   buildings that do not touch should not affect each other. `--together` copies
-  the old way, and there the first two below match block for block. The last two
-  were not checked that way.
+  the old way, and with it the first three below match block for block. In the
+  last, 6 pieces (17 blocks, all under `land.well`) still differ, unexplained.
 
   | Blocks that fall         | Old    | New    |
   |--------------------------|--------|--------|
@@ -129,17 +129,15 @@ The answers:
   | New city, upper          | 4,724  | 4,966  |
   | New city, lower          | 6,663  | 6,629  |
   | New city, all            | 12,511 | 10,997 |
-- Whole game city, strong: the same 9,233 of 69,202 blocks fall within 60 rounds,
-  15 of them in another round, first loads the same to 0.01 per cent. An earlier
-  build differed by 795 blocks. The cause was rubble falling exactly on the line
-  between two blocks: each tester gave it to a different one. Neither was right,
-  so the new tester now chooses as the old one does.
+
+- Whole game city, strong: the same 9,233 of 69,202 blocks fall within 60
+  rounds, 15 of them in another round, first loads the same to 0.01 per cent.
+  Rubble falling exactly on the line between two blocks goes to the same one as
+  in the old tester. Before that was so, 795 blocks differed.
 
 ## What is left
 
-- Run the lower and the whole new city with `--together` too. If they match the
-  old tester, the cause above explains everything. `realcity.py` in the work
-  folder does it: `python realcity.py +together all`.
+- Explain those 6 pieces: `python realcity.py +together all` in the work folder.
 - A lump of tens of thousands of blocks still takes an exact solve of the whole
   lump every round, about 1 CPU second each. Nothing tried made that cheaper.
   Fewer, bigger pieces would.
@@ -149,9 +147,9 @@ The answers:
 
 ## Should designers switch now?
 
-Yes for single parts, separate buildings, blasts and quick repeats, through
-`stand.py`. For a verdict on the whole new city, wait for the check above: until
-then its count of falling blocks differs from the old one by an eighth.
+Yes, through `stand.py`. On the whole new city expect about 12 per cent fewer
+fallen blocks than the old tester gives, for the reason above. Until the 6 pieces
+are explained, run the old one once more before a final verdict on that city.
 
 ## Checks
 

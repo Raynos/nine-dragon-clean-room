@@ -33,10 +33,10 @@ Run the lanes side by side, one Opus 5.6 helper each at xhigh effort.
 |            | level must be bright enough to read                          |
 | Join       | After those: one city, one whole-city collapse test, and     |
 |            | every item under "Done means" in ONE-CITY.md                 |
-| Missions   | Four writers, one file each, second drafts from part 7 of    |
-|            | FOUNDATIONS.md. The first line of each file says which       |
-|            | missions are done                                            |
-| Bible      | Match it to FOUNDATIONS.md, if its first lines say it isn't  |
+| Missions   | All twenty are second drafts. One helper reads them in one   |
+|            | go as a player and makes them agree: each file's "For the    |
+|            | editor" list, the plants in side-stories.md, NAMES.md and    |
+|            | FOUNDATIONS.md. M6 to M15 most need the read                 |
 | Review     | After the missions: Codex Astra reads the whole story again, |
 |            | as a player and for holes. Fix what it finds, once           |
 | Plan       | Last: fold the final city, story and research into the build |
@@ -49,9 +49,15 @@ wait for it and don't redo it.
 
 ## The city's tools
 
-They are in `big/tools/`. Read its `README.md`, run `setup.sh` once, then draw and test from
-there. Work in that folder and commit it; don't use a copy in a temporary folder. One
+They are in `big/tools/`. They are set up and tried on the Mac mini: read `README.md`,
+then draw and test from there. Work in that folder and commit it; don't use a copy in a temporary folder. One
 person owns each of `city/`, `upper/` and `under/`.
+
+**Use the fast collapse tester**, through `stand.py` in `big/tools/collapse-fast/`. It is
+about twice as fast on the new city. Run the old one once more before the final verdict: the
+two count differently on the whole city (10,997 blocks fall in the new, 12,511 in the old).
+The README there says why. That is about three blocks in ten of an early draft of the whole
+city, so the Join lane is real work.
 
 ## Rules
 

@@ -89,16 +89,17 @@ solve instead of making a new one (7 to 20 steps where 1 or 2 would pay).
 ## Against the old tester
 
 CPU seconds, wall seconds and peak memory on an 18-core M5 Pro. The old tester
-had 12 threads, the new one 4.
+had 12 threads, or 4 for the new city. The new one had 4.
 
 | City                      | Old                    | New                    |
 |---------------------------|------------------------|------------------------|
 | 64 frames, one blown up   | 21.5 s, 10.7 s, 0.4 GB | 1.1 s, 0.7 s, 0.2 GB   |
 | Whole game city, plain rc | 89.5 s, 12.7 s, 2.4 GB | 24.0 s, 24.3 s, 2.1 GB |
-| Whole game city, strong   | 333.6 s, 66.8 s, 1.9 GB| not yet rerun          |
+| Whole game city, strong   | 334 s, 67 s, 1.9 GB    | 141 s, 147 s, 1.7 GB   |
+| New city, all 36,339      | 129 s, 65 s            | 62 s, 29 s             |
 
-- A city of separate buildings needs about 20 times less work, because only the
-  damaged building is solved again.
+- A city of separate buildings with one damaged took 20 times less work,
+  because only the damaged one is solved again.
 - The present game city is one lump of 67,000 blocks, and there the new tester
   does no less work. It costs less because it uses one thread a structure. Held
   to 4 threads, the old one took 37.1 s and 13.0 s on the plain rc city. The new
@@ -112,33 +113,43 @@ The answers:
   0.7 per cent.
 - Whole game city, plain rc: the same blocks fall (all of them), first loads the
   same to 0.01 per cent.
-- 64 frames, one blown up: 1,196 blocks fall instead of 1,195. The old tester
-  solves the whole city as one, so a deck turning on its edge in one building
-  delays the sum in all the others. `--together` copies that and then matches
-  block for block. The new way is right: buildings that do not touch should not
-  affect each other.
-- Whole game city, strong: the same loads at the start, but in a first run 795
-  of 69,202 blocks differed after 60 rounds, with both testers still moving. The
-  cause, traced on a piece of that city, was rubble falling exactly on the line
-  between two blocks: each tester gave it to a different one. Neither was right.
-  The new tester now chooses as the old one does, and that piece matches in
-  every round. The whole city has not been compared again since.
+- New city, four parts alone (lantern, well, prow, dam): the same blocks, the
+  same loads.
+- **Cities of many loose structures differ.** The old tester solves the whole
+  city as one. If one piece anywhere sways over, it leaves out the extra load of
+  leaning for every building, and a deck turning on its edge delays the sums of
+  all the others. The new tester judges each structure by itself. That is right:
+  buildings that do not touch should not affect each other. `--together` copies
+  the old way, and with it the first three below match block for block. In the
+  last, 6 pieces (17 blocks, all under `land.well`) still differ, unexplained.
+
+  | Blocks that fall         | Old    | New    |
+  |--------------------------|--------|--------|
+  | 64 frames, one blown up  | 1,195  | 1,196  |
+  | New city, upper          | 4,724  | 4,966  |
+  | New city, lower          | 6,663  | 6,629  |
+  | New city, all            | 12,511 | 10,997 |
+
+- Whole game city, strong: the same 9,233 of 69,202 blocks fall within 60
+  rounds, 15 of them in another round, first loads the same to 0.01 per cent.
+  Rubble falling exactly on the line between two blocks goes to the same one as
+  in the old tester. Before that was so, 795 blocks differed.
 
 ## What is left
 
-- It has not yet been compared on the new city itself: `realcity.py` in the work
-  folder does that, part by part.
+- Explain those 6 pieces: `python realcity.py +together all` in the work folder.
 - A lump of tens of thousands of blocks still takes an exact solve of the whole
   lump every round, about 1 CPU second each. Nothing tried made that cheaper.
   Fewer, bigger pieces would.
-- 60 rounds are not enough for the strong game city. Use `--rounds 400`.
+- The strong game city is still moving after 60 rounds in both testers. Longer
+  runs have not been compared.
 - Films were tried on one small tower only.
 
 ## Should designers switch now?
 
-Yes for checks of separate buildings, blasts and quick repeats, through
-`stand.py`. Before passing the whole new city on it, run both testers on that
-city once and compare.
+Yes, through `stand.py`. On the whole new city expect about 12 per cent fewer
+fallen blocks than the old tester gives, for the reason above. Until the 6 pieces
+are explained, run the old one once more before a final verdict on that city.
 
 ## Checks
 
