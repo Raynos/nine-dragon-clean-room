@@ -144,7 +144,8 @@ export interface HeroState {
   lookAt?: Vec3Like | null;
   /** The anchor the hook flies to or hauls from, in the world. Needed for 'zip' and 'hookFire'. */
   hookTarget?: Vec3Like | null;
-  action?: { name: HeroActionName; t: number } | null;
+  /** `from`: for 'stagger' alone, the yaw in the world it was struck from, so that he reels the other way. Omit: from the front */
+  action?: { name: HeroActionName; t: number; from?: number } | null;
   /** A blow of the one clip format (anim/blows.ts): which, and where in it, 0 to 3 (1 is the hit). It has the whole body, feet and all. */
   clip?: { name: BlowName | (string & {}); u: number } | null;
   /** How he carries himself between blows: hands, trunk and head as at the very start of this clip (anim/blows.ts), over whatever his legs do. */
@@ -185,7 +186,7 @@ export interface HeroState {
    * since, `power` 0 to 1 (omit: 1), `high` where it landed, -1 the legs, 0 the body, 1 the head (omit: the body). The body
    * goes with the blow, away from where it came from, and comes back: it lies on top of whatever else it is doing.
    */
-  blow?: { from: number; t: number; power?: number; high?: number } | null;
+  blow?: { from: number; t: number; power?: number; high?: number; /** he caught it on what he holds: his hands take it, and give */ caught?: boolean } | null;
   /** Wind at the body, world metres a second. */
   wind?: Vec3Like | null;
   /** 0..1 how hot the vibro-edge glows. */

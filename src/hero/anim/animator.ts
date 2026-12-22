@@ -549,6 +549,7 @@ export class Animator {
     const ctx: ActionCtx = { aim: _aim, armed: !!st.armed, left: carry === 'kettle' || carry === 'paddle' || carry === 'lantern' };
     const opponent = st.opponent;
     if (act) this.swordInHand = applyAction(act.name, opponent ? release(act, opponent) : act.t, p, S, ctx);
+    if (st.action?.name === 'stagger' && st.action.from !== undefined) this.reels(p, st.action.t, st.action.from, sinF, cosF);
     if (opponent && opponent.style !== 'other' && m === 'move')
       oppose(p, this.tmp, S, opponent, act, this.wArmed, this.wCarry, this.t, run * amp, _aim);
     // what somebody has in hand for their work stays there through whatever else they do: the other hand does the talking
@@ -1270,7 +1271,9 @@ export class Animator {
     p.neck.set(-0.1 - 0.12 * h, 0, 0); p.head.set(-0.16 - 0.2 * h + 0.35 * jerk, 0.1 * k2, 0); p.shrugL = 0.14 + 0.08 * h * pull; p.shrugR = 0.1 - 0.08 * h * pull;
     S.trunk(p);
     const q = this.tmp2.copy(p);
-    S.leg(q, 'L', lerp(0.75 + 0.42 * k1 + 0.4 * jerk, 0.85 + 0.45 * pull, h), 0.14, lerp(0.95 + 0.4 * k2, 1.25 + 0.3 * pull, h)); S.leg(q, 'R', lerp(0.42 - 0.42 * k1 + 0.4 * jerk, 0.85 - 0.45 * pull, h), 0.17, lerp(0.75 - 0.4 * k2, 1.25 - 0.3 * pull, h));
+    // (his belt stops and his legs do not: they are shot out straight under him, and swing after)
+    const shot = Math.exp(-t * 5) * Math.cos(t * 6);
+    S.leg(q, 'L', lerp(0.5 + 0.42 * k1 * (1 - shot) - 0.3 * shot, 0.85 + 0.45 * pull, h), 0.14, lerp(0.6 + 0.4 * k2 - 0.45 * shot, 1.25 + 0.3 * pull, h)); S.leg(q, 'R', lerp(0.24 - 0.42 * k1 * (1 - shot) - 0.2 * shot, 0.85 - 0.45 * pull, h), 0.17, lerp(0.5 - 0.35 * k2 - 0.35 * shot, 1.25 - 0.3 * pull, h));
     q.footL.pitch = 0.5; q.footR.pitch = 0.6; q.footL.yaw = 0.1; q.footR.yaw = -0.1;
     // along the line, from the ring at his belt
     const dx = a.x - st.pos.x, dz = a.z - st.pos.z, ring = _hp.set(0.12 * s, 1.0 * s, 0.13 * s); _v.set(dx * cosF - dz * sinF, a.y - st.pos.y, dx * sinF + dz * cosF).sub(ring); _v.z = Math.max(_v.z, 0.1); _v.normalize();
@@ -1279,6 +1282,14 @@ export class Animator {
     // (the stick arm flies out for balance, until he needs that hand too)
     S.arm(q, 'R', 0.5 + 0.45 * k2 - 0.5 * jerk, 0.95 + 0.25 * k1, 0.55 + 0.25 * k1); on(0.5 - 0.17 * Math.cos(turn), _w); _w.x -= 0.035 * s; q.handR.pos.lerp(_w, h); q.handR.pole.lerp(_blade.set(-0.8, -0.6, -0.2), h); q.handR.curl = 1; q.handR.thumb = 0.9;
     p.footL.copy(q.footL); p.footR.copy(q.footR); p.handL.copy(q.handL); p.handR.copy(q.handR);
+  }
+
+  /** The stagger clip goes over backwards. From behind it is his chest that is thrown forward, and from the side he goes over that hip */
+  private reels(p: Pose, t: number, from: number, sinF: number, cosF: number): void {
+    const wx = -Math.sin(from), wz = -Math.cos(from), px = wx * cosF - wz * sinF, pz = wx * sinF + wz * cosF, k = ss(0, 0.14, t) * (1 - ss(0.34, 0.8, t)), on = (1 + pz) * k;
+    p.hipsRot.x += 0.12 * on; p.spine.x += 0.06 * on; p.chest.x += 0.2 * on; p.neck.x -= 0.1 * on; p.head.x -= 0.02 * on;
+    p.hips.x += 0.09 * px * k * this.s; p.hips.z += 0.13 * on * this.s;
+    p.hipsRot.z -= 0.16 * px * k; p.spine.z -= 0.12 * px * k; p.chest.z -= 0.24 * px * k; p.chest.y += 0.2 * px * k; p.head.z -= 0.14 * px * k;
   }
 
   /**
@@ -1315,6 +1326,7 @@ export class Animator {
       ft.pos.x += px * far; ft.pos.z += pz * far; ft.pos.y += 0.07 * s * Math.min(1, P) * (Math.sin(Math.PI * out) + Math.sin(Math.PI * home));
     }
     // (the arms are left where they were for a moment: the hands lag the body)
+    if (b.caught) { const c = k * s; p.handR.pos.x += px * 0.2 * c; p.handR.pos.z += pz * 0.2 * c; p.handR.pos.y += 0.07 * Math.abs(c); p.handL.pos.z += pz * 0.08 * c; p.shrugR += 0.25 * Math.abs(k); return; }
     for (const h of [p.handL, p.handR]) { h.pos.x -= px * 0.1 * k * s; h.pos.z -= pz * 0.1 * k * s; h.pos.y += 0.05 * Math.abs(k) * s * (1 - low); }
   }
 

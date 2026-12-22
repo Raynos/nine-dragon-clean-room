@@ -108,8 +108,8 @@ export class FoeBody {
   readonly body: Hero;
   readonly st: HeroState = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: true };
   /** which way he goes down, and how far over he is already as he lands (s) */
-  private way: FallWay = 'back'; private tipped = 0; private flew = false; private fell = false; private wasY = 0; /** s since he had his chest over the edge again */ private edge = Infinity;
-  private last: Foe['struck'] = null; private readonly blow = { from: 0, t: 9, power: 1, high: 0 };
+  private way: FallWay = 'back'; private tipped = 0; private flew = false; private fell = false; private wasY = 0; /** s he has stood where he is */ private stood = 0; /** s since he had his chest over the edge again */ private edge = Infinity;
+  private last: Foe['struck'] = null; /** when he was last hit at all, taken or caught */ private touched = -Infinity; private readonly blow = { from: 0, t: 9, power: 1, high: 0, caught: false };
   /** `who`: he was somebody before he fought, and keeps that body and those clothes. What he holds and how he stands are his kind's */
   constructor(public foe: Foe, tier: Tier = 'npc', who?: GangRole & Pick<CreateOptions, 'fittings'>, parts?: Parts) {
     const own = ownOf(foe.kind.id), role = roleOf(foe.kind.id, foe.id);
@@ -120,7 +120,7 @@ export class FoeBody {
     this.thing = own?.bare ? thingOf(foe.kind.id, this.body) : null;
   }
   /** the next man in the same body: of the same kind, somewhere else, and with nothing of what was done to the last one (foes/m1.ts makes its bodies beforehand) */
-  takes(foe: Foe): this { this.foe = foe; this.last = foe.struck; this.lit = 0; this.blow.t = 9; return this; }
+  takes(foe: Foe): this { this.foe = foe; this.last = foe.struck; this.touched = foe.hurtAt; this.lit = 0; this.blow.t = 9; return this; }
   private readonly life = { phase: 0, heat: 0 };
   /** what one of the newer kinds holds */
   readonly thing: Thing | null;
@@ -131,8 +131,11 @@ export class FoeBody {
     this.body.lit.setScalar(this.lit > 0 ? 0.012 : 0);
     const { foe: f, st, blow: b } = this, { act } = f, dead = f.st === 'dead', thrown = f.st === 'air', lying = f.st === 'down' || f.st === 'fallen' || dead;
     if (f.struck !== this.last) {
-      this.last = f.struck;
+      this.last = f.struck; this.touched = f.hurtAt; b.caught = false;
       if (f.struck) { const c = CUTS[move || (f.fight.fighter.act?.move.id ?? '')] ?? { side: 0, high: 0.2 }, { x, z, hard } = f.struck; b.from = Math.atan2(-x - c.side * z, -z + c.side * x); b.t = 0; b.high = c.high; b.power = hard ? 1.15 : 0.8; }
+    } else if (f.hurtAt > this.touched) {
+      // (caught on the stick or the shield: no light and no wound, but it was a blow, and he feels it in his arms)
+      this.touched = f.hurtAt; if (f.awake && !act) { b.from = Math.atan2(hero.x - f.pos.x, hero.z - f.pos.z); b.t = 0; b.high = 0.15; b.power = 0.55; b.caught = true; }
     } else b.t += dt;
     const hit = b.t < BLOW.dur && !lying && !thrown, busy = lying || hit || thrown || f.st === 'attack' || f.st === 'stagger' || f.st === 'broken', fin = f.fight.fighter.act?.kill === f ? f.fight.fighter.act : null;
     st.pos.x = f.pos.x; st.pos.y = f.pos.y - M.bodySkin; st.pos.z = f.pos.z; st.facing = f.facing;
@@ -151,14 +154,16 @@ export class FoeBody {
     if (line && f.pos.y > line.at.y - 0.05) { if (this.edge > 9) this.edge = 0; } else if (line || dead || f.st === 'attack') this.edge = Infinity;
     const crawls = (this.edge += dt) < EDGE && !fin; if (crawls) { st.rope = null; st.mode = 'down'; st.grounded = true; st.vel.x = st.vel.y = st.vel.z = 0; st.down = { t: 1 + this.edge, up: 1 - EDGE * 0.3, gets: EDGE * 1.3, way: 'front' }; }
     const own = FOE_CLIPS[f.kind.id];
-    const as = f.mind?.look?.stance ?? '', waits = as === 'wait' && Math.hypot(hero.x - f.pos.x, hero.z - f.pos.z) > 3;
-    st.stance = own && f.awake && !f.broken ? own.stances?.[as] ?? (waits && own.waits ? own.waits[f.id % own.waits.length] : own.rest) : null; this.life.phase = f.id * 2.37; this.life.heat = waits ? 0.15 : 0.8; st.life = st.stance ? this.life : null;
+    const as = f.mind?.look?.stance ?? '', away = Math.hypot(hero.x - f.pos.x, hero.z - f.pos.z);
+    // (a kind that takes no turns waits too, when somebody stands in his way)
+    this.stood = f.st === 'fight' && !act && Math.hypot(f.vel.x, f.vel.z) < 0.4 ? this.stood + dt : 0; const waits = as === 'wait' ? away > 3 : as !== 'guard' && this.stood > 0.5 && away > 2.6;
+    st.stance = own && f.awake && !f.broken ? own.stances?.[as] ?? (waits && own.waits ? own.waits[f.id % own.waits.length] : own.rest) : null; this.life.phase = f.id * 2.37; this.life.heat = waits && as === 'wait' ? 0.15 : 0.8; st.life = st.stance ? this.life : null;
     st.blow = hit ? b : null; st.action = null; st.clip = null; st.face = f.awake ? FACES.fight : null;
     st.lookAt = f.awake && !lying ? { x: hero.x, y: hero.y + 1.5, z: hero.z } : null;
     if (fin) { const k = finisherOf(f.id); st.action = { name: k.foe, t: setPiece(k.hero, fin.t, fin.move.wind, fin.move.end) }; st.face = FACES.hurt; }
     else if (crawls) st.face = FACES.wind;
     else if (lying) st.face = FACES.dead;
-    else if (f.st === 'stagger') { st.action = { name: 'stagger', t: Math.min(0.999, f.stT / FOES.stagger) }; st.face = FACES.hurt; }
+    else if (f.st === 'stagger') { st.action = { name: 'stagger', t: Math.min(0.999, f.stT / FOES.stagger), from: b.t < 1 ? b.from : undefined }; st.face = FACES.hurt; }
     else if (f.broken) { st.action = { name: 'broken', t: Math.min(0.88, f.stT / FOES.broken[f.rank]) }; st.face = FACES.hurt; }
     else if (act) {
       const a = act.a, told = !act.tell.struck, clip = own?.blows[a.id], wind = act.tell.strikeAt - act.tell.t0;
