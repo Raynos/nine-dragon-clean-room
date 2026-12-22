@@ -78,10 +78,11 @@ describe('the goals of mission 1', () => {
     // (the broken one: "Get the car moving" stood there before the car had stopped, and her name before she had come)
     expect(quest.steps.map((s) => s.text || '-')).toEqual(['Get up to the roof. Zhen will come', '-', 'Get the car moving', '-', 'Make her use both hands', 'Stay on your feet']);
   });
-  it('never say the same twice, and keep the one that is never ticked on top', () => {
+  it('never say the same twice, and keep the one that is never ticked below his own, small until it lights up', () => {
     expect(lines([], 'Make her use both hands', 'Make her use both hands.')).toEqual([{ text: 'Make her use both hands', how: 'lit' }]);
-    expect(lines(['Make her use both hands'], 'Stay on your feet', '').map((r) => r.how)).toEqual(['stands', 'now']);
-    expect(lines(['Make her use both hands'], null, 'You owe Mrs Fong eleven stalls and a tank.').map((r) => r.text)).toEqual(['Make her use both hands', 'You owe Mrs Fong eleven stalls and a tank']);
+    expect(lines(['Make her use both hands'], 'Stay on your feet', '')).toEqual([{ text: 'Stay on your feet', how: 'now' }, { text: 'Make her use both hands', how: 'stands' }]);
+    expect(lines(['Make her use both hands'], 'Stay on your feet', 'Make her use both hands').map((r) => r.how)).toEqual(['now', 'lit']);
+    expect(lines(['Make her use both hands'], null, 'You owe Mrs Fong eleven stalls and a tank.').map((r) => r.text)).toEqual(['You owe Mrs Fong eleven stalls and a tank', 'Make her use both hands']);
     expect(lines([], null, '')).toEqual([]);
   });
   it('and a skipped talk leaves nothing behind when its goal is over', () => {
@@ -155,6 +156,10 @@ describe('the words on a page', () => {
     expect(spoken).toEqual(['m4/coat.who', 'm4/coat.su-wan']); words.cue('doors-open'); await until(() => words.said('coat'), 30);
     // (the broken one: "Who is it?" came once more, when they were all on their way out)
     expect(spoken).toEqual(['m4/coat.who', 'm4/coat.su-wan', 'm4/coat.end', 'm4/coat.seat']);
+  });
+  it('and a line he skipped in a film does not come after it', async () => {
+    const { words, spoken, until } = page('m4'); words.enter('coat'); const ends = words.say('m4/coat.who'); await until(() => false, 0.5, true); ends(); words.say('m4/coat.su-wan')();
+    words.cue('doors-open'); await until(() => words.said('coat'), 30); expect(spoken).toEqual(['m4/coat.who', 'm4/coat.end', 'm4/coat.seat']);
   });
   it('a scene that was left half way is not over', async () => {
     const { words, until } = page('m2'); words.enter('wall'); await until(() => words.said('wall', 'legs'), 20); words.enter('station'); expect(words.said('wall')).toBe(false);
