@@ -98,13 +98,19 @@ def there(ps, pid, born=None):
 
 
 def footprints():
-    """GB of every program, squeezed and moved to disk included. From top: it alone may read the virtual machine and the system."""
-    out = {}
+    """GB of every program, squeezed and moved to disk included. From top: it alone may read the virtual machine and the system.
+    At most 3 s old and asked once for all who look: a look costs a third of a core for two seconds."""
+    out, path = {}, os.path.join(folder(), 'memory.txt')
+    try:
+        if 0 <= time.time() - os.path.getmtime(path) < 3:
+            with open(path) as f: return {int(k): v for k, v in json.load(f).items()}
+    except (OSError, ValueError): pass
     for line in subprocess.run(['/usr/bin/top', '-l', '1', '-stats', 'pid,mem'], capture_output=True, text=True).stdout.splitlines():
         m = re.match(r'^\s*(\d+)\*?\s+([\d.]+)([BKMGT])[+-]?\s*$', line)
         if m: out[int(m[1])] = float(m[2]) * 1024.0 ** ('BKMGT'.index(m[3]) - 3)
     if sum(out.values()) < 1: raise RuntimeError('top gave no memory')
-    return out
+    with open(f'{path}.{os.getpid()}', 'w') as f: json.dump(out, f)
+    os.replace(f'{path}.{os.getpid()}', path); return out
 
 
 def city_runs():
@@ -276,10 +282,16 @@ def later(one, some):
     return of(one) == 'strength' and joining() and not re.search(r'\bjoin\b', one['what'])
 
 
+def drawing(some):
+    """is the join's draw of the city in, for which six districts wait? Until it is done two page runs at a time and no heavy run but the join's own go in,
+    so that its one thread gets more of the cores (the lead, 16:28). Whatever runs already goes on"""
+    return any(o['state'] == 'in' and of(o) == 'strength' and o['what'].startswith('join of 16:30: the city') for o in some)
+
+
 def shut(some):
     """says of a waiter whether it has to stand by, and others go past it: a third page of mission 1, or a page while PAGES of them are in"""
-    full, packed = two(some), sum(1 for o in some if o['state'] == 'in' and of(o) == 'pages' and not warm(o)) >= PAGES
-    return lambda o: not warm(o) and ((packed and of(o) == 'pages') or (not named(o) and (later(o, some) or (full and ones(o)))))      # (more than PAGES never, put first or not)
+    draws = drawing(some); full, packed = two(some), sum(1 for o in some if o['state'] == 'in' and of(o) == 'pages' and not warm(o)) >= (min(2, PAGES) if draws else PAGES)
+    return lambda o: not warm(o) and ((draws and of(o) == 'strength' and not re.search(r'\bjoin\b', o['what'])) or (packed and of(o) == 'pages') or (not named(o) and (later(o, some) or (full and ones(o)))))      # (more than PAGES never, put first or not)
 
 
 def mission(one): return m[1] if of(one) == 'pages' and one['gb'] <= 5 and (m := re.search(r'\bL16 (M[2-6])\b', one['what'])) else None
@@ -637,6 +649,7 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False, shares=None):
             gb = min(gb, one['gb'])                                                        # (less() may have changed it)
             ahead = next((n for n, o in enumerate(line) if o['pid'] == pid), 0); lead = line[0] if line else one
             if left < LEAST: why = f'nobody new gets in: {left:.1f} GB of disk free, under {LEAST}'
+            elif held(one) and drawing(some): why, mem, mine = "the join draws the city the zone stands on, and until that is done only two page runs at a time and no other strength run go in", None, False
             elif held(one) and later(one, some): why, mem = 'one heavy run for the open zone is in, and the next follows it' if zonework(one) else 'before the join (until 17:00 at the latest) only strength runs for it (join in the name) or for the open zone (ZONE) go in', None
             elif held(one): why, mem = 'two pages of mission 1 are in, and never more at once' if two(some) and ones(one) else f'{PAGES} page runs are in, and more would only crawl. For a still: node tools/stills.mjs, which does not wait', None
             elif ahead:

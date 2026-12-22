@@ -242,6 +242,13 @@ it('takes heavy work for the open zone one at a time, before the join as well', 
   runs[0].kill('SIGKILL'); expect(await until(() => isIn().length === 2)).toBe(true); expect(isIn()[1]).toBe('ZONE head b'); expect(await waits('head c')).toBe(true);
 }, 60_000);
 
+it('keeps the cores for the draw of the join: two pages, and no heavy run but its own', async () => {
+  const day = { ROOM_LATER: '1' }; start('join of 16:30: the city x', 'strength', 1, day); expect(await until(() => isIn().length === 1)).toBe(true);
+  for (const n of ['a', 'b', 'c']) start(`ZONE page ${n}`, 'pages', 1, day); expect(await until(() => isIn().length === 3)).toBe(true);
+  start('ZONE giver head', 'strength', 1, day); expect(await waits('ZONE giver head')).toBe(true); await wait(5); expect(isIn().length).toBe(3); expect(isIn()).not.toContain('ZONE giver head');
+  runs[0].kill('SIGKILL'); expect(await until(() => isIn().length === 5)).toBe(true); expect(isIn()).toContain('ZONE giver head');
+}, 60_000);
+
 it('says who has held the lock too long, and that it stands still', async () => {
   const holder = spawn('python3', ['-I', '-c', `import fcntl,os,time; f=open(${JSON.stringify(join(folder, 'lock'))},'a+'); fcntl.flock(f,fcntl.LOCK_EX); f.truncate(0); f.write(str(os.getpid())); f.flush(); print('has it',flush=True); time.sleep(60)`]);
   await new Promise((done) => holder.stdout.once('data', done)); holder.kill('SIGSTOP');
