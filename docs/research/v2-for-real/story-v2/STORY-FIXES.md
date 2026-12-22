@@ -62,3 +62,57 @@ the unasked knock in M8; the supper and the telephone in M12; the restaurant in
 M15; the empty tower in M18; the step back in M20; the three endings; the private
 sun; the ballroom. The reviewer's five best moments are listed in `player.md`.
 Do not polish them until they shine less.
+
+## Second pass
+
+The second reader gave it 8.8, and found real holes. The notes are in
+`reviews/second-player.md` and `reviews/second-holes.md`. Everything below is in
+the scenes now. No mission got longer.
+
+**The big ones**
+
+- **The murder can be timed.** The five seconds start when the lever touches
+  STATION. She cuts at two. C4 and M20 use one table, in `FOUNDATIONS.md`,
+  part 5. The engines coast for about twenty seconds, which is why the city came
+  back that night and doesn't in M20.
+- **M12: the player does the failed test himself,** on a frame of forty lamps.
+  Wrong, then right, holding the handle for five seconds. Wen's lecture is gone.
+- **The two seconds stay hidden until M20.** Zhen finds them with a fingertip,
+  on ruled paper. Nobody says the number.
+- **M6: Tao always takes something.** He holds the stair against her for forty
+  seconds before the player can help. After that the stair and the cart are two
+  separate choices, and the old man remembers both.
+- **Zhen's bargain** is one sentence everywhere: every street empty before its
+  pumps come out.
+- **Shing's plan** is on his desk in M19: take the old board, keep its
+  engineers, light the top from it. Two of the three orders were never carried
+  out.
+- **The private supplies.** Wu tries a new handle and finds it cut further up.
+  Shing has new ones, turned down low enough for one engine to carry.
+- **The way up is real.** In M20 the small leaf in the storm doors is wound open
+  by hand, and a line of people crosses to the New Tower.
+- **The way down closes** when the last climb starts, and the map says so first.
+- **The districts say yes in the street,** with beaten bosses among their own
+  neighbours.
+
+**Smaller**
+
+- The optional bosses don't talk about Zhen after a fight any more. What each
+  one saw is a note for whoever builds the fight.
+- Shorter: M4's queue, M8's squad, M11's slingers, M18's climb, M19's market,
+  M20's first street, two events, Mak, and side stories 14, 21 and 28.
+- The twenty weak lines are changed or cut. Food, water, seals, counts,
+  dates and the last few plants are mended where they happen.
+- Who knows what, and when, for M6, M12, M18, M19 and M20 is a table in the
+  bible, part 2.
+
+**Left alone, on purpose**
+
+- "Who taught you to stop that?" "Kang." It comes in the rest, not over the
+  click.
+- Doctor Lin's one remark about Zhen in the middle of her fight. It is short,
+  and she is a doctor looking at an arm.
+- Nothing in the reader's five best moments, apart from facts and times.
+
+**Still guesses, until somebody plays it:** every minute, and whether five
+seconds of nothing feels long enough.

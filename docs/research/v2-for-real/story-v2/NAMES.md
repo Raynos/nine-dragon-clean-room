@@ -594,8 +594,13 @@ Goodnight, a show 《晚安》, Ladder Street 樓梯街, cut hat 缺角帽 (?).
 | M16       | 本室專用                       | This room only                  |
 | M16       | 本室 / 全城                    | This room / city. On a switch   |
 | M17       | 四萬人的新家                   | A new home for forty thousand   |
+| M16       | *to come*                      | Gardens. On a lift door         |
 | M18       | 門 10,116 扇，傢俱齊全，已簽   | 10,116 doors, furnished. Signed |
-|           | 收。                           | for                             |
+|           | 收。                           | for. *To come:* Blankets, none  |
+|           |                                | ordered                         |
+| M19       | *to come*                      | Three orders on Shing's desk,   |
+|           |                                | and a card, "First street:      |
+|           |                                | fetch them up in the morning"   |
 | M19       | 阿真：先把人全部接上去。辦妥   | Zhen. Move them all first.      |
 |           | (?)                            | Done. A card in his hand        |
 | M19       | 燈 / 閘門                      | Lamps / gates. On two sets of   |

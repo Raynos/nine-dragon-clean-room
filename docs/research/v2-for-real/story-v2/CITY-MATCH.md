@@ -178,7 +178,10 @@ is the newer. The numbers were read, not measured in the model.
 | M16   | The cable       | Kite Roofs to | 370 m long    | Mission. It runs   |
 |       |                 | the west      |               | down to a bare     |
 |       |                 | cliff         |               | cliff, not to a    |
-|       |                 |               |               | tower              |
+|       |                 |               |               | tower. The lift    |
+|       |                 |               |               | wire leaves it at  |
+|       |                 |               |               | the mast, for the  |
+|       |                 |               |               | Gardens            |
 | M16   | The steel door, | west cliff    | +112; 38 x 48 | Both. It is a hall |
 |       | the beach       |               | x 24 m        | in the rock. One   |
 |       |                 |               |               | lamp on four       |
@@ -221,7 +224,9 @@ is the newer. The numbers were read, not measured in the model.
 |       |                 |               |               | and past the foot  |
 |       |                 |               |               | of the bridge      |
 | M19   | The storm doors | under the     | just below 0  | City. They aren't  |
-|       |                 | square        |               | in the model yet   |
+|       |                 | square        |               | in the model yet.  |
+|       |                 |               |               | One small leaf,    |
+|       |                 |               |               | wound by hand      |
 | M19   | The stage       | Goodnight     | +95           | Neither            |
 |       |                 | Bridge        |               |                    |
 | M20   | The last street | Last Stair    | +150          | Neither            |
@@ -249,13 +254,17 @@ In the order the player meets them.
    and the foundry shut every other side of the lip (M11 to M13).
 7. **The bars at the top of the fall,** with a door in them (M13).
 8. **The valve hall,** with its small table (M13, M19).
-9. **Ropes from the cliff top to the legs of the village** (M15).
-10. **A second wire** beside engine 4's cable, for the lift cars (M15).
+9. **Ropes from the cliff top to the legs of the village,** and a drum to wind
+   them in on (M15).
+10. **A second wire** beside engine 4's cable, for the lift cars (M15). It
+    branches off to the Gardens at the mast (M16).
 11. **One lamp in the beach hall.** The model has a ring of them. It wants one,
     as big as a house, on four chains, with a hand wheel to let it down (M16).
 12. **The water main:** a tank above the rim, a shaft in the cliff, a pipe under
     the street and grilles at the bridge (M19).
-13. **Storm doors** just under the start square (M9, M19, M20).
+13. **Storm doors** just under the start square, with one leaf that is wound
+    open by hand (M9, M19, M20). The queue at it, and the way from it to the New
+    Tower's front door, have to be in sight from the last street (M20).
 
 ## The train ride in M2
 
