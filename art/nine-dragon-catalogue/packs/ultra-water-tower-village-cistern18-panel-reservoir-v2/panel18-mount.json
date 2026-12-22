@@ -1,0 +1,164 @@
+{
+  "id": "roof-services-v2.panel-reservoir",
+  "units": "m",
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "runtimeFront": "+Z",
+  "up": "+Y",
+  "standaloneStatic": true,
+  "interoperability": {
+    "nativeKhronos": {
+      "panel18.far.glb": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "messages": []
+      },
+      "panel18.mid.glb": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "messages": []
+      },
+      "panel18.near.glb": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "messages": []
+      }
+    },
+    "nativeBlender": {
+      "panel18.far.glb": {
+        "bounds": [
+          [
+            -0.9300000071525574,
+            -0.9490000009536743,
+            0.0
+          ],
+          [
+            0.9300000071525574,
+            0.7649999856948853,
+            1.715999960899353
+          ]
+        ],
+        "triangles": 1916,
+        "materials": [
+          "Bilingual register",
+          "Bronze trim",
+          "Dark rubber and mounts",
+          "Lagoon edge and service panels",
+          "Porcelain field A"
+        ],
+        "geometryTests": {
+          "floor": 36,
+          "clearBetweenFeet": 25,
+          "faceRearAndTop": 109,
+          "raisedPanelControls": 12
+        }
+      },
+      "panel18.mid.glb": {
+        "bounds": [
+          [
+            -0.9300000071525574,
+            -0.9490000009536743,
+            0.0
+          ],
+          [
+            0.9300000071525574,
+            0.7649999856948853,
+            1.715999960899353
+          ]
+        ],
+        "triangles": 2696,
+        "materials": [
+          "Bilingual register",
+          "Bronze trim",
+          "Dark rubber and mounts",
+          "Lagoon edge and service panels",
+          "Porcelain field A"
+        ],
+        "geometryTests": {
+          "floor": 36,
+          "clearBetweenFeet": 25,
+          "faceRearAndTop": 109,
+          "raisedPanelControls": 12
+        }
+      },
+      "panel18.near.glb": {
+        "bounds": [
+          [
+            -0.9300000071525574,
+            -0.9490000009536743,
+            0.0
+          ],
+          [
+            0.9300000071525574,
+            0.7649999856948853,
+            1.715999960899353
+          ]
+        ],
+        "triangles": 3688,
+        "materials": [
+          "Bilingual register",
+          "Bronze trim",
+          "Dark rubber and mounts",
+          "Lagoon edge and service panels",
+          "Porcelain field A"
+        ],
+        "geometryTests": {
+          "floor": 36,
+          "clearBetweenFeet": 25,
+          "faceRearAndTop": 109,
+          "raisedPanelControls": 12
+        }
+      }
+    },
+    "ThreeWebGL2": {
+      "three": "186",
+      "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "static": true,
+      "originalDatum": [
+        0,
+        0,
+        0
+      ],
+      "matchedBeforeAfterDistinctPixels": 217776,
+      "assets": {
+        "near": "5bb6d97ae37fdff832067ead9c9d72f237e2f8595d20e36e140b57656a31040a",
+        "mid": "cdb770bc7143f592f4e32df3c7eff0ff957581a5220c0e072c740def9df7e1f5",
+        "far": "299738625f45f703e74003668541b2cf424b05b05e4e9fb14ee13f9b086edb4a",
+        "donor": "790c0f335cf3aa85bff7e0ed1e5e6866fd5f4e163c8528ad7a6a84a1c635c05c"
+      }
+    }
+  },
+  "original": {
+    "exactTarget": "roof-services-v2.panel-reservoir",
+    "archiveGitBlob": "e5c6ccb1bc8d6c20a21f314f0f898b3117191e25",
+    "archivePath": "art/nine-dragon-catalogue/packs/roof-services-v2/nine-dragon-roof-services-final-source.zip",
+    "fullLOD0ReplaySHA256": "545cccd5ad32efea302ea6ed650f28698c76159d201db2bc4eaba54680a720c0",
+    "nodeName": "ND_Roof_PanelReservoir_LOD0.001",
+    "originalPooledTranslation": [
+      4,
+      0,
+      0
+    ],
+    "originalBounds": [
+      [
+        -0.9300000071525574,
+        0,
+        -0.7649999856948853
+      ],
+      [
+        0.9300000071525574,
+        1.715999960899353,
+        0.9490000009536743
+      ]
+    ],
+    "originalNearTriangles": 2646,
+    "evidence": "Archived native Blender LOD0 replay. Actual eight exact mesh children selected, pool placement removed only. Not a claimed historical published standalone GLB."
+  },
+  "placement": "Floor plane Y=0, keep original local scene transform. Decorative only."
+}

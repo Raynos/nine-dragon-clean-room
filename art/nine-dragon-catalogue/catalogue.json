@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T11:06:34.896814+00:00",
+  "updated": "2026-12-22T11:14:30.170304+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -12330,10 +12330,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lower-city-signage",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-kettle-lower-city-circular-brass-tea-plaque",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lower-city-signage"
+      ]
     },
     {
       "id": "lower-city-signage.fish-silhouette-shop-sign",
@@ -16670,10 +16673,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/roof-services-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-water-tower-village-cistern18-panel-reservoir-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/roof-services-v2"
+      ]
     },
     {
       "id": "roof-services-v2.horizontal-cradle-tank",
@@ -17142,10 +17148,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone decorative prototype; not approved quality, no operational mechanics.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sky-docks-logistics",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-cloud-freight-04-tally-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sky-docks-logistics"
+      ]
     },
     {
       "id": "sky-docks-logistics.stocked-storage-rack",
@@ -18623,10 +18632,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-v1",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-garden-evening-heron-indigo-dinner-plate-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-v1"
+      ]
     },
     {
       "id": "ceramics-v1.white-noodle-bowl",
@@ -18705,10 +18717,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-v1",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sparrow-clay-west-market-ochre-mug",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-v1"
+      ]
     },
     {
       "id": "ceramics-v1.porcelain-teapot",
@@ -18826,10 +18841,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/payphone-alcove",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-lineside-post-17-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/payphone-alcove"
+      ]
     },
     {
       "id": "payphone-alcove.payphone-alcove-shelter",
@@ -20506,10 +20524,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/visitor-hospitality",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-air-cloud-terrace-woven-seat",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/visitor-hospitality"
+      ]
     },
     {
       "id": "visitor-hospitality.umbrella-stand",
@@ -21190,10 +21211,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village-southwind-dyeworks-ribbon-stand-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village"
+      ]
     },
     {
       "id": "kite-village.decorative-bunting",
@@ -21336,10 +21360,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/spire-observatory",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/last-light-spire-observatory-memorial",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/spire-observatory"
+      ]
     },
     {
       "id": "spire-observatory.observation-terrace-bench",
@@ -30815,6 +30842,192 @@
     }
   ],
   "packs": [
+    {
+      "name": "Cistern 18 • Rooftop panel reservoir",
+      "desc": "Rooftop square reservoir with 28 independent pressed porcelain faces, oxidized bronze fittings, landed floor shoes and a bilingual enamel ledger. Static exterior with three validated GLBs and physically matched native-source replay. Not gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-water-tower-village-cistern18-panel-reservoir-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-water-tower-village-cistern18-panel-reservoir-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-water-tower-village-cistern18-panel-reservoir-v2-2.webp",
+        "previews/ultra-water-tower-village-cistern18-panel-reservoir-v2-3.webp",
+        "previews/ultra-water-tower-village-cistern18-panel-reservoir-v2-4.webp",
+        "previews/ultra-water-tower-village-cistern18-panel-reservoir-v2-5.webp",
+        "previews/ultra-water-tower-village-cistern18-panel-reservoir-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Sparrow Clay | West Market Ochre Mug",
+      "desc": "Fired amber slip, original painted swallow and cream lip, deep hollow interior, pulled loop handle and visible clay foot. Three verified tiers and exact same-camera archive-source comparison. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sparrow-clay-west-market-ochre-mug",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/sparrow-clay-west-market-ochre-mug-1.webp",
+      "morePreviews": [
+        "previews/sparrow-clay-west-market-ochre-mug-2.webp",
+        "previews/sparrow-clay-west-market-ochre-mug-3.webp",
+        "previews/sparrow-clay-west-market-ochre-mug-4.webp",
+        "previews/sparrow-clay-west-market-ochre-mug-5.webp",
+        "previews/sparrow-clay-west-market-ochre-mug-6.webp",
+        "previews/sparrow-clay-west-market-ochre-mug-7.webp",
+        "previews/sparrow-clay-west-market-ochre-mug-8.webp",
+        "previews/sparrow-clay-west-market-ochre-mug-9.webp"
+      ]
+    },
+    {
+      "name": "Evening Heron Indigo Dinner Plate · Pear Garden",
+      "desc": "Wheel-thrown indigo dinner plate with original hand-painted heron, marsh reed and moon artwork underneath a true ceramic glaze, recessed clay foot, fired underside stamp and cobalt rolled lip. Three metric LODs preserve the old .302 m table footprint and original datum. Matched byte-derived archival LOD2, actual native table setting and close inspection. Standalone art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-garden-evening-heron-indigo-dinner-plate-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pear-garden-evening-heron-indigo-dinner-plate-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pear-garden-evening-heron-indigo-dinner-plate-v2-2.webp",
+        "previews/ultra-pear-garden-evening-heron-indigo-dinner-plate-v2-3.webp",
+        "previews/ultra-pear-garden-evening-heron-indigo-dinner-plate-v2-4.webp",
+        "previews/ultra-pear-garden-evening-heron-indigo-dinner-plate-v2-5.webp",
+        "previews/ultra-pear-garden-evening-heron-indigo-dinner-plate-v2-6.webp",
+        "previews/ultra-pear-garden-evening-heron-indigo-dinner-plate-v2-7.webp",
+        "previews/ultra-pear-garden-evening-heron-indigo-dinner-plate-v2-8.webp",
+        "previews/ultra-pear-garden-evening-heron-indigo-dinner-plate-v2-9.webp",
+        "previews/ultra-pear-garden-evening-heron-indigo-dinner-plate-v2-10.webp",
+        "previews/ultra-pear-garden-evening-heron-indigo-dinner-plate-v2-11.webp"
+      ]
+    },
+    {
+      "name": "Cloud Terrace • Willow Air No. 17 weatherproof woven seat",
+      "desc": "One exact legacy P1 outdoor chair remaster using physically alternating and genuinely open cane back and seat, bentwood rails, indigo lash accents and distinct planted shoes. Same source socket with exact archived comparison, editable and three original native web LODs. No seating behavior or integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-air-cloud-terrace-woven-seat",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-willow-air-cloud-terrace-woven-seat-1.webp",
+      "morePreviews": [
+        "previews/ultra-willow-air-cloud-terrace-woven-seat-2.webp",
+        "previews/ultra-willow-air-cloud-terrace-woven-seat-3.webp",
+        "previews/ultra-willow-air-cloud-terrace-woven-seat-4.webp",
+        "previews/ultra-willow-air-cloud-terrace-woven-seat-5.webp",
+        "previews/ultra-willow-air-cloud-terrace-woven-seat-6.webp"
+      ]
+    },
+    {
+      "name": "Sky Docks • Cloud Freight 04 A-frame tally",
+      "desc": "Exact-fit remaster of the original A-frame dock tally. An authored bilingual cargo dispatch and distinct reverse route map are mounted to a raked timber frame with four actual ground shoes, physical spreader brackets and hinge fittings. Separate tally tabs, metal chalk ledge, and genuinely open lower frame. Matched same-camera native WebGL evidence from the archived source replay; staged surroundings do not ship. Static art only, no game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-cloud-freight-04-tally-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sky-docks-cloud-freight-04-tally-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sky-docks-cloud-freight-04-tally-v2-2.webp",
+        "previews/ultra-sky-docks-cloud-freight-04-tally-v2-3.webp",
+        "previews/ultra-sky-docks-cloud-freight-04-tally-v2-4.webp",
+        "previews/ultra-sky-docks-cloud-freight-04-tally-v2-5.webp",
+        "previews/ultra-sky-docks-cloud-freight-04-tally-v2-6.webp",
+        "previews/ultra-sky-docks-cloud-freight-04-tally-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Lineside Post 17 · Eighteen Steps",
+      "desc": "Two standalone, individually placeable wall models: a pinned bilingual neighborhood bulletin in a walnut frame and a small cast jade phone-service box with zinc door, physical vents and brass hardware. Three metric LODs preserve both archival mount points. Matched actual source-replayed comparison and native alcove scene beside existing phone and hood models.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-lineside-post-17-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-eighteen-steps-lineside-post-17-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-eighteen-steps-lineside-post-17-v2-2.webp",
+        "previews/ultra-eighteen-steps-lineside-post-17-v2-3.webp",
+        "previews/ultra-eighteen-steps-lineside-post-17-v2-4.webp",
+        "previews/ultra-eighteen-steps-lineside-post-17-v2-5.webp",
+        "previews/ultra-eighteen-steps-lineside-post-17-v2-6.webp",
+        "previews/ultra-eighteen-steps-lineside-post-17-v2-7.webp",
+        "previews/ultra-eighteen-steps-lineside-post-17-v2-8.webp",
+        "previews/ultra-eighteen-steps-lineside-post-17-v2-9.webp",
+        "previews/ultra-eighteen-steps-lineside-post-17-v2-10.webp",
+        "previews/ultra-eighteen-steps-lineside-post-17-v2-11.webp",
+        "previews/ultra-eighteen-steps-lineside-post-17-v2-12.webp"
+      ]
+    },
+    {
+      "name": "Last Light | Spire Observatory Memorial",
+      "desc": "Tapered aged granite, stepped ground plinth, raised bronze tablet, original engraved dedication and independent celadon seal. Three verified tiers and exact same-camera archive-source comparison. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/last-light-spire-observatory-memorial",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/last-light-spire-observatory-memorial-1.webp",
+      "morePreviews": [
+        "previews/last-light-spire-observatory-memorial-2.webp",
+        "previews/last-light-spire-observatory-memorial-3.webp",
+        "previews/last-light-spire-observatory-memorial-4.webp",
+        "previews/last-light-spire-observatory-memorial-5.webp",
+        "previews/last-light-spire-observatory-memorial-6.webp",
+        "previews/last-light-spire-observatory-memorial-7.webp",
+        "previews/last-light-spire-observatory-memorial-8.webp",
+        "previews/last-light-spire-observatory-memorial-9.webp"
+      ]
+    },
+    {
+      "name": "Lower City • Moon Kettle No. 09 circular brass tea plaque",
+      "desc": "Exact legacy lower city P1 projecting tea plaque under the same wall origin. A bilateral fired Cloud Leaf tea disk with layered cast brass rim, dimensional cloud curls, real hanging loop openings and an anchored forged stabilizer. Three authored native GLB tiers, editable inputs and actual matched archival source-replay captures. Fixed art, no swinging sign or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-kettle-lower-city-circular-brass-tea-plaque",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-moon-kettle-lower-city-circular-brass-tea-plaque-1.webp",
+      "morePreviews": [
+        "previews/ultra-moon-kettle-lower-city-circular-brass-tea-plaque-2.webp",
+        "previews/ultra-moon-kettle-lower-city-circular-brass-tea-plaque-3.webp",
+        "previews/ultra-moon-kettle-lower-city-circular-brass-tea-plaque-4.webp",
+        "previews/ultra-moon-kettle-lower-city-circular-brass-tea-plaque-5.webp",
+        "previews/ultra-moon-kettle-lower-city-circular-brass-tea-plaque-6.webp"
+      ]
+    },
+    {
+      "name": "Southwind Dyeworks • Kite Village tail ribbon stand",
+      "desc": "P1 Kite Village weighted cedar ribbon display with five distinct dyed silk tails, physical armatures, visible sewn edges and separate fringes. Verified exact archived KV09 fit in three distance tiers; matched in native WebGL2 with exact archive rooftop neighbors.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village-southwind-dyeworks-ribbon-stand-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/kite-village-southwind-dyeworks-ribbon-stand-v2-1.webp",
+      "morePreviews": [
+        "previews/kite-village-southwind-dyeworks-ribbon-stand-v2-2.webp",
+        "previews/kite-village-southwind-dyeworks-ribbon-stand-v2-3.webp"
+      ]
+    },
     {
       "name": "Jade Tonsure | Wing Kee Wall Shelves",
       "desc": "Three-tier fitted red elm shelves, six individual pottery labels, brass rails and clear sightlines around the original Wing Kee mirror. Three verified tiers and exact same-camera archive-source comparison. Static art only.",
