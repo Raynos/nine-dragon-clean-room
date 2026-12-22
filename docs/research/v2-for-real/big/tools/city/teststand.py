@@ -151,7 +151,7 @@ def export(sel,name,wind=1.):
     lost=[i for i in LEFT if '.haunch' not in i]
     if lost: raise SystemExit(f'teststand.py: {len(lost)} pieces are drawn and would not be tested: {lost[:8]}')
     if LEFT: print(f'   {len(LEFT)} haunches are drawn only: their decks are tested without them')
-    out,cut,over=hills(out,J); none=[k for k,n in cut.items() if not n]
+    export.uncut=[dict(p) for p in out]; out,cut,over=hills(out,J); none=[k for k,n in cut.items() if not n]
     if cut: print(f'   {len(cut)} posts of rock are not wholly in the hill and were cut to it; {len(none)} of them reach their full height nowhere: {none[:6]}')
     if over: print(f'   NOT TESTED: {len(over)} posts of rock go down through the buried hall: {over[:6]}')
     return dict(name=name,units='m, kN',base=-262,wind=wind,edge=250,pieces=out,joints=J,over=over),notes
@@ -190,6 +190,11 @@ def fair_wind(d):
                 if v>end: tot+=(v-max(u,end))*s; end=v
             want[k]+=qz*tot*2
     f=[min(1.,w/g) if g else 1. for w,g in zip(want,got)]; return max(f),want,got
+def feet_lost(d,c,uncut):
+    """pieces that touched rock before the posts were cut to the hill and touch none now. They are judged as they stand, on air; this only names them, because a foot without a joint of its own would go unsaid"""
+    f=lambda c:{c.pieces[y]['id'] for a,b in zip(c.pc[c.con['a']],c.pc[c.con['b']]) for x,y in ((a,b),(b,a)) if c.pieces[x]['kind']=='ground' and c.pieces[y]['kind']!='ground'}
+    if sum(p['kind']=='ground' for p in uncut)==sum(p['kind']=='ground' for p in d['pieces']): return []
+    return sorted(f(City(dict(d,pieces=[dict(p) for p in uncut],joints=[]),log=lambda *a:None))-f(c))
 def touching(d,c):
     """Two things only the real contacts can tell. (1) Asked-for gaps ("none") between pieces that do not touch say nothing, and the tester counts each as an input error: they are taken out, so that an error that is left is a real one.
     (2) Each foot has its own block of rock, as high as that foot. A piece may stand only on its own block: the block of a higher neighbour beside it is not a wall to lean on, and rock drawn twice does not hold twice."""
@@ -198,11 +203,12 @@ def touching(d,c):
     con=c.con; ids=[p['id'] for p in c.pieces]; t={(min(x,y),max(x,y)) for x,y in zip(c.pc[con['a']].tolist(),c.pc[con['b']].tolist())}; n=len(d['joints'])
     near={}
     for x,y in t: near.setdefault(ids[x],[]).append(ids[y]); near.setdefault(ids[y],[]).append(ids[x])
-    out=[]; plain={frozenset((j['a'],j['b'])) for j in d['joints'] if 'wild' not in j}
+    air=[]; out=[]; plain={frozenset((j['a'],j['b'])) for j in d['joints'] if 'wild' not in j}
     for j in d['joints']:
         if 'wild' not in j: out.append(j); continue
         m=[b for b in near.get(j['a'],[]) if b.startswith(j['b'][:-1]) and b!=j['a'] and frozenset((j['a'],b)) not in plain]; out+=[dict(a=j['a'],b=b,type=j['type']) for b in m]
-        if not m and j['type']!='none' and 'opt' not in j: c.err.append(f"{j['a']} should be cast to {j['b']} and touches none of them"); print('   NOT TOUCHING:',c.err[-1])
+        if not m and j['type']!='none' and 'opt' not in j: c.err.append(f"{j['a']} should be cast to {j['b']} and touches none of them"); print('   NOT TOUCHING:',c.err[-1]); air.append(j['a']) if j['b'].startswith(('rock:','cliff.')) else None
+    if air and os.environ.get('AIR')!='1': raise SystemExit(f'teststand.py: {len(air)} pieces should be cast to rock and there is no hill there, so there is no result: {air[:8]}. AIR=1 runs it all the same, for a look only')
     out=[j for j in out if 'opt' not in j or (j['a'] in c.index and j['b'] in c.index and tuple(sorted((c.index[j['a']],c.index[j['b']]))) in t)]; [j.pop('opt',0) for j in out]      # a hinge is asked for with every neighbour a street might have; only those it touches count
     d['joints']=out; n=len(out)
     d['joints']=[j for j in d['joints'] if not(j['type']=='none' and j['a'] in c.index and j['b'] in c.index and tuple(sorted((c.index[j['a']],c.index[j['b']]))) not in t)]; n-=len(d['joints']); said={(j['a'],j['b']) for j in d['joints']}|{(j['b'],j['a']) for j in d['joints']}; k=0
@@ -221,10 +227,11 @@ def run(names,blast=None,v=0,sel=None,name=None,tester=None):
     """tester: None for the repaired one, which decides, or the stand module of collapse-fast for a quick look"""
     sel=[json.loads(json.dumps(q)) for q in (sel or pick(names))]; d,notes=export(sel,name or names); have={q['id'] for q in sel}; miss=sorted({o for q in sel for o in q['on'] if o!='rock' and o not in have})
     if os.environ.get('FINE')=='1': d=fine(d)
-    c0=City(json.loads(json.dumps(d)),log=lambda *a:None); gaps=touching(d,c0); fw,want,got,lost=set_wind(d,c0); d=double(d,float(os.environ.get('LOAD','1'))); t=time.time()
+    c0=City(json.loads(json.dumps(d)),log=lambda *a:None); gaps=touching(d,c0); lone=feet_lost(d,c0,export.uncut); fw,want,got,lost=set_wind(d,c0); d=double(d,float(os.environ.get('LOAD','1'))); t=time.time()
     if tester: r=tester.run(d,blast,threads=int(os.environ.get('THREADS','4'))); s=r.summary(); err=r.err; nb,nj=s['blocks'],s['joints']; near=r.near_miss; push=rockpush=None
     else: c=wind.put(City(d,log=lambda *a:None)); push=[float(np.abs(w[~c.isground]).sum())/1000 for w in (c.wx,c.wz)]; rockpush=[float(np.abs(w[c.isground]).sum())/1000 for w in (c.wx,c.wz)]; r=core.Run(c,blast=blast,log=lambda *a:None).go(); s=r.summary(); err=c.err; nb,nj=c.nb,c.nj; near=core.near_miss(c,r)
     err=[*err,*(e for e in c0.err if 'touches none' in e)]; rep=r.report(); print(f'== {name or names}: {len(d["pieces"])} pieces, {nb} blocks, {nj} joints; feet not fully on ground: {len(notes)} {notes[:4]}; input errors {len(err)} {err[:3]}; {gaps[0]} asked-for gaps were gaps already, {gaps[1]} leanings on the rock of another foot taken away',flush=True)
+    if lone: print(f'   ON AIR: {len(lone)} pieces lose their rock when it is cut to the hill: {lone[:8]}')
     if miss: print(f'   WRONG CHOICE OF PARTS? leaned on but not in the test: {len(miss)} {miss[:6]}')
     print(f'   wind {want[0]/1000:.1f} and {want[1]/1000:.1f} MN on the outline (the tester alone would push {max(got)/1000:.0f}), {"one share for all" if os.environ.get("GUST")=="group" else "each surface its own"}, factor {d["wind"]:.2f}, not placed {max(lost):.1f}, really pushed {'not told' if push is None else ' and '.join(f'{v:.1f}' for v in push)} MN (and {'' if rockpush is None else ' and '.join(f'{v:.1f}' for v in rockpush)} on the hill itself, which cannot move), load x{os.environ.get("LOAD","1")}'); print(f"   fell {s['fell']} of {s['of']} blocks ({s['share']*100:.1f}% by volume), blown {s['blown']}, rounds {s['rounds']}, {'fast' if tester else 'repaired'} tester, {time.time()-t:.0f} s",flush=True)
     down=[q for q in rep if q['fell']>0]; print('   fallen by group:',collections.Counter(q['id'].rsplit('.',1)[-1].rstrip('0123456789') if len(names.split(','))==1 else SP(q['id'])[0] for q in down).most_common(8))
@@ -232,7 +239,7 @@ def run(names,blast=None,v=0,sel=None,name=None,tester=None):
         for q in sorted(down,key=lambda q:(q['round'],-q['load']))[:14*v]: print('     r',q['round'],q['id'],round(q['load']),q['limit'],'|',q['reason'])
         print('   near misses:',len(near),(list(near.items()) if isinstance(near,dict) else list(near))[:5])
     hot=sorted([q for q in rep if q['load']>=60],key=lambda q:-q['load']); print('   over the working limit (60%):',len(hot),'over 100%:',sum(q['load']>=100 for q in hot),[(q['id'],round(q['load']),q['limit']) for q in hot[:5 if v<2 else 40]],flush=True)
-    return dict(name=name or names,**{k:s[k] for k in('fell','of','blown','share','rounds')},pieces=len(d['pieces']),blocks=nb,fallen=[q['id'] for q in down],hot=[(q['id'],round(q['load']),q['limit']) for q in hot[:30]],nhot=len(hot),errors=len(err),untested=d.get('over',[]))
+    return dict(name=name or names,**{k:s[k] for k in('fell','of','blown','share','rounds')},pieces=len(d['pieces']),blocks=nb,fallen=[q['id'] for q in down],hot=[(q['id'],round(q['load']),q['limit']) for q in hot[:30]],nhot=len(hot),errors=len(err),untested=d.get('over',[]),onair=lone)
 if __name__=='__main__':
     b=None
     if '--blast' in sys.argv: v=[float(x) for x in sys.argv[sys.argv.index('--blast')+1].split(',')]; b=(v[:3],v[3])

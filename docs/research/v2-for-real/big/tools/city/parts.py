@@ -40,7 +40,7 @@ if __name__=='__main__':
         def go(n,w):
             os.environ['WIND']=str(w); b=io.StringIO()
             with contextlib.redirect_stdout(b): r=T.run(RUNS[n],v=int(v),tester=stand if opt.get('fast') else None)
-            [print('  ',l.strip()[:400]) for l in b.getvalue().split('\n') if not v and ('really pushed' in l or 'posts of rock' in l or 'WRONG CHOICE' in l or 'NOT TOUCHING' in l or 'over the working' in l)]
+            [print('  ',l.strip()[:400]) for l in b.getvalue().split('\n') if not v and ('really pushed' in l or 'posts of rock' in l or 'WRONG CHOICE' in l or 'NOT T' in l or 'ON AIR' in l or 'over the working' in l)]
             if v: print(b.getvalue())
             return r
         for n in which:
