@@ -42,6 +42,7 @@ counted. Then, with the same `JOIN_DIR`:
 | `walk.py`     | which floors he can reach on foot                          |
 | `floors.py`   | the same for streets, places of the missions and homes     |
 |               | apart, and the whole way through the city                  |
+| `way.py`      | which way he goes, point by point, for the game's own body |
 | `islands.py`  | what is still cut off, with the shortest gap to each       |
 | `rows.py`     | buildings with dense open rows, which need more wind       |
 | `pins.py`     | pins that lie on several blocks and hold like clamps       |
