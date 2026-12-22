@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T10:13:23.395477+00:00",
+  "updated": "2026-12-22T10:17:03.676116+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -16014,10 +16014,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2-stillwater-taiping-clinic-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2"
+      ]
     },
     {
       "id": "shop-signs-v2.liang-apothecary",
@@ -17861,10 +17864,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/civic-maintenance",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pluvial-chronicle-archival-dial-bank",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/civic-maintenance"
+      ]
     },
     {
       "id": "civic-maintenance.closed-utility-cabinet",
@@ -18249,10 +18255,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-display-fittings",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-saffron-quay-botanical-showcase-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-display-fittings"
+      ]
     },
     {
       "id": "merchant-tools.analog-counter-scale",
@@ -21029,10 +21038,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kite-village-august-flight-festival-bunting-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village"
+      ]
     },
     {
       "id": "spire-observatory.fixed-decorative-brass-viewing-scope",
@@ -30626,6 +30638,82 @@
     }
   ],
   "packs": [
+    {
+      "name": "Stillwater • Taiping Clinic entry marker",
+      "desc": "P1 Taiping Clinic portrait marker in celadon, ivory porcelain, zinc and brass, with original bilingual identity and an actual raised pair of leaf sculptures. Three native-tested tiers preserve the old mount and original placard envelope. Same-view shipped LOD2 archive comparisons.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2-stillwater-taiping-clinic-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/shop-signs-v2-stillwater-taiping-clinic-v2-1.webp",
+      "morePreviews": [
+        "previews/shop-signs-v2-stillwater-taiping-clinic-v2-2.webp",
+        "previews/shop-signs-v2-stillwater-taiping-clinic-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Saffron Quay • West Market Botanical Showcase",
+      "desc": "Real tilted glass, shaped hardwood counter, brass tracks and three sloped trays holding individually modeled labeled botanicals. Three compact verified tiers with editable source and exact original recipe comparison.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-saffron-quay-botanical-showcase-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-saffron-quay-botanical-showcase-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-saffron-quay-botanical-showcase-v2-2.webp",
+        "previews/ultra-saffron-quay-botanical-showcase-v2-3.webp",
+        "previews/ultra-saffron-quay-botanical-showcase-v2-4.webp",
+        "previews/ultra-saffron-quay-botanical-showcase-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Kite Village • August Flight 15 festival pennants",
+      "desc": "Exact-envelope legacy KV10 decorated rooftop marker: five original painted silk patterns, actual shaped cloth, two-point sewn ties, continuous taut flax line and grounded timber masts. Three lean independent GLB tiers plus editable source and true same-camera original/near/far proof. Rooftop stage is not part of the model.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kite-village-august-flight-festival-bunting-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-kite-village-august-flight-festival-bunting-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-kite-village-august-flight-festival-bunting-v2-2.webp",
+        "previews/ultra-kite-village-august-flight-festival-bunting-v2-3.webp",
+        "previews/ultra-kite-village-august-flight-festival-bunting-v2-4.webp",
+        "previews/ultra-kite-village-august-flight-festival-bunting-v2-5.webp",
+        "previews/ultra-kite-village-august-flight-festival-bunting-v2-6.webp",
+        "previews/ultra-kite-village-august-flight-festival-bunting-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Pluvial Chronicle | Fictional Dial Exhibit",
+      "desc": "Three decorative fixed dials on an open cast pedestal, with real recessed faces and separate glass. Three verified LODs and direct same-camera proof against the documented original Civic Maintenance group. Fictional exhibit only, no operation or integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pluvial-chronicle-archival-dial-bank",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/pluvial-chronicle-archival-dial-bank-1.webp",
+      "morePreviews": [
+        "previews/pluvial-chronicle-archival-dial-bank-2.webp",
+        "previews/pluvial-chronicle-archival-dial-bank-3.webp",
+        "previews/pluvial-chronicle-archival-dial-bank-4.webp",
+        "previews/pluvial-chronicle-archival-dial-bank-5.webp",
+        "previews/pluvial-chronicle-archival-dial-bank-6.webp",
+        "previews/pluvial-chronicle-archival-dial-bank-7.webp",
+        "previews/pluvial-chronicle-archival-dial-bank-8.webp",
+        "previews/pluvial-chronicle-archival-dial-bank-9.webp"
+      ]
+    },
     {
       "name": "Blue Hour 19 Public Call Hood · Eighteen Steps",
       "desc": "Swept dark blue enamel wings, rolled nickel rails, a beveled raised canopy and separate writing ledge on the original single calling-bay datum. Three tiers preserve aperture widths and envelope. Native twins plus existing Willow phone props staged at original spacing, with matched archived source replay. Hood art only.",
