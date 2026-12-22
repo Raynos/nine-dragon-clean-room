@@ -3,7 +3,7 @@ import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { expect, test } from 'vitest';
 // @ts-expect-error a tool in plain JavaScript
-import { addressOf, ahead, answered, late, rounds, whose, wishOf, uncovered } from '../../tools/stills.mjs';
+import { addressOf, ahead, answered, helps, late, rounds, whose, wishOf, uncovered } from '../../tools/stills.mjs';
 
 const wish = (id: string, ...words: string[]) => ({ id, ...wishOf(words) });
 
@@ -44,3 +44,6 @@ test('puts a wish before all others only if the lead named its folder or its pag
   expect([ahead(red, null), ahead(red, ['shops']), ahead(red, ['red']), ahead(red, [':47519/'])]).toEqual([false, false, true, true]);
 });
 test('lets nobody wait much longer than five minutes behind the others', () => { expect([late({ at: 0 }, 299_000), late({ at: 0 }, 301_000)]).toEqual([0, 1]); });
+test('calls a second browser at four wishes, and a third at fifteen while there is memory', () => {
+  expect([helps(0, 1, 0, 9), helps(1, 3, 100, 0), helps(1, 4, 0, 9), helps(2, 14, 90, 1), helps(2, 15, 90, 1), helps(2, 15, 50, 1), helps(2, 15, 90, 9)]).toEqual([true, false, true, false, true, false, false]);
+});

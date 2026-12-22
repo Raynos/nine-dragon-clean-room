@@ -15,8 +15,8 @@
 // It ends when your pictures are there, with what the page said and its faults: 0 for well, 1 when something failed. Wishes without
 // `press` and `js` for the same page and window share one opening of it. One browser takes them all and stays open: the first to come
 // starts it, it stands before all others in the line, and closes when nobody has asked for ten minutes. A wish has 100 s: one place, one look.
-import { execFile, spawn } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { execFile, spawn, spawnSync } from 'node:child_process';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { promisify } from 'node:util';
@@ -137,8 +137,10 @@ export const whose = (w) => { const path = w.steps.find(([what]) => what === 'sh
 export const ahead = (w, names) => (names ?? []).some((name) => whose(w) === name || w.page.includes(name));
 /** has it waited five minutes? Then it goes before those of helpers served longer ago: whoever asked for many at once waited 14 */
 export const late = (w, now = Date.now()) => Number(now - w.at > 300_000);
-/** does the lead want it still just now (room.py `still`)? Then one browser has to do */
-const hushed = () => { const is = read(join(temp, 'nine-dragon-room/still.txt')), now = Date.now() / 1000; if (!is || !(is.since <= now && now < is.until)) return false; try { return statSync(is.file).mtimeMs / 1000 <= is.since; } catch { return true; } };
+/** how many wishes must wait before browser n helps: the second from four, the third from fifteen, and the third only while the Mac has memory to spare */
+export const helps = (n, wait, free, held) => wait >= [1, 4, 15][n] && (n < 2 || (free >= 60 && held < 8));
+/** per cent of the memory free, by the Mac itself */
+const free = () => Number(spawnSync('/usr/sbin/sysctl', ['-n', 'kern.memorystatus_level'], { encoding: 'utf8' }).stdout) || 0;
 /** GB this run and its browser hold, as the line measured them in the last seconds (tools/ship/room.py); 0 when it did not */
 const holds = () => { const is = read(join(temp, 'nine-dragon-room/holds.txt')); return is && Date.now() / 1000 - is[0] < 30 ? is[1][String(process.pid)]?.[0] ?? 0 : 0; };
 
@@ -146,25 +148,25 @@ const holds = () => { const is = read(join(temp, 'nine-dragon-room/holds.txt'));
 async function take() {
   const other = read(taker); if (other?.in && other.pid !== process.pid && alive(other.pid)) return;   // (two at once would share one browser)
   write(taker, { pid: process.pid, in: true });
-  let last = Date.now(); const busy = new Set(), served = new Map(); /* (a changed tool is taken over by the next run) */ const ends = Date.now() + 3 * 3600_000, own = statSync(import.meta.filename).mtimeMs; for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(s, () => process.exit(130));
+  let last = Date.now(); const busy = new Set(), going = new Set(), served = new Map(); /* (a changed tool is taken over by the next run) */ const ends = Date.now() + 3 * 3600_000, own = statSync(import.meta.filename).mtimeMs; for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(s, () => process.exit(130));
   const lane = async (n) => { const ab = await browser(n); let opened = 0, bare = true; try {
     while (busy.size || Date.now() - last < IDLE * 1000) {
       if (Date.now() > ends || statSync(import.meta.filename).mtimeMs !== own) break;
       if (readdirSync(temp).some((name) => /^nine-dragon-held-\d+\.json$/.test(name))) { last = Date.now(); await pause(1); continue; }   // (a quiet window is open: tools/quiet-window.mjs)
       // (whoever was served longest ago comes first, so that ten wishes of one helper do not stand before the only one of another. The second browser helps when four or more wait)
       // (those the lead named keep to the first browser: two long ones of theirs held up 47 others for two minutes)
-      const names = read(join(folder, 'first.json')), some = n && hushed() ? [] : waiting().filter((w) => !busy.has(w.id) && !(n && ahead(w, names))).sort((a, b) => ahead(b, names) - ahead(a, names) || late(b) - late(a) || (served.get(whose(a)) ?? 0) - (served.get(whose(b)) ?? 0) || a.at - b.at); if (some.length < (n ? 4 : 1)) {
+      const names = read(join(folder, 'first.json')), some = waiting().filter((w) => !busy.has(w.id) && !(n && ahead(w, names))).sort((a, b) => ahead(b, names) - ahead(a, names) || late(b) - late(a) || (served.get(whose(a)) ?? 0) - (served.get(whose(b)) ?? 0) || a.at - b.at); if (!some.length || !helps(n, some.length, n > 1 ? free() : 100, n > 1 ? holds() : 0)) {
         // (nobody asks: the page goes, so that it draws nothing, and after every fifteen the browser too, which gives its memory back)
         if (!bare && Date.now() - last > 3000) { bare = true; if (opened >= 15) { opened = 0; await ab('close').catch(() => ''); } }
         await pause(.4); continue;
-      } bare = false; if (++opened > 25 || holds() > 5 * (busy.size ? 2 : 1)) { opened = 1; await ab('close').catch(() => ''); }
+      } bare = false; if (++opened > 25 || holds() > Math.min(10, 5 * Math.max(1, going.size + 1))) { opened = 1; await ab('close').catch(() => ''); }
       if (some.some((w) => !/^https?:/.test(w.page))) await shared(PORT);
-      const round = rounds(some)[0]; for (const w of round.wishes) { busy.add(w.id); served.set(whose(w), Date.now()); } const said = Object.fromEntries(round.wishes.map((w) => [w.id, []])), all = (line) => { for (const w of round.wishes) said[w.id].push(line); }; let ok = true;
+      const round = rounds(some)[0], began = Date.now(); let shown = 0; going.add(n); for (const w of round.wishes) { busy.add(w.id); served.set(whose(w), Date.now()); } const said = Object.fromEntries(round.wishes.map((w) => [w.id, []])), all = (line) => { for (const w of round.wishes) said[w.id].push(line); }; let ok = true;
       try {
         const [w, h] = round.view.split('x'); await ab('set', 'viewport', w, h); await ab('errors', '--clear').catch(() => ''); await answered(round.url, 30); await ab('open', round.url);
         const mission = /\/one\/?\?/.test(round.url), from = Date.now();
         if (mission) { const is = await uncovered(ab, 60); if (is === 'no game' || is === 'covered') throw new Late(`the page had not uncovered itself after 60 s: ${await ab('eval', 'document.getElementById("wait")?.textContent||""').catch(() => '')}`); }
-        all(`open after ${((Date.now() - from) / 1000).toFixed(0)} s: ${round.url}`);
+        shown = Date.now(); all(`open after ${((Date.now() - from) / 1000).toFixed(0)} s: ${round.url}`);
         for (const s of round.steps) {
           if (Date.now() - from > 100_000) throw new Error('over 100 s: others wait. Ask for one place and one look at a time');
           if (s.what === 'go') { if (mission) await ab('eval', `one.go(${s.how}).then(()=>1)`); else await pause(s.how); }
@@ -178,14 +180,16 @@ async function take() {
         }
       } catch (e) {
         // (on a full machine a page may need longer than that: such wishes come once more, behind the others)
-        if (e instanceof Late && round.wishes.every((w) => !w.again)) { for (const w of round.wishes) write(join(folder, `wish-${w.id}.json`), { ...w, at: Date.now(), again: true }); for (const w of round.wishes) busy.delete(w.id); await ab('fresh'); continue; }
+        if (e instanceof Late && round.wishes.every((w) => !w.again)) { for (const w of round.wishes) write(join(folder, `wish-${w.id}.json`), { ...w, at: Date.now(), again: true }); for (const w of round.wishes) busy.delete(w.id); going.delete(n); await ab('fresh'); continue; }
         ok = false; all(`failed: ${String(e.stderr || e.message).trim().slice(0, 800)}`); }
       const faults = await ab('errors').catch(() => ''); if (faults) all(`faults of the page:\n${faults.slice(0, 1500)}`);
       for (const w of round.wishes) { rmSync(join(folder, `wish-${w.id}.json`), { force: true }); write(join(folder, `done-${w.id}.json`), { ok, said: said[w.id], shared: round.wishes.length }); busy.delete(w.id); }
-      last = Date.now(); await ab('fresh');
+      last = Date.now(); going.delete(n);
+      try { appendFileSync(join(folder, 'costs.txt'), `${JSON.stringify({ at: new Date().toTimeString().slice(0, 8), n, who: whose(round.wishes[0]), url: round.url.slice(0, 120), view: round.view, open: ((shown || last) - began) / 1000, steps: shown ? (last - shown) / 1000 : 0, asked: round.steps.reduce((t, x) => t + (x.what === 'go' || x.what === 'wait' ? x.how : 0), 0), shots: round.steps.filter((x) => x.what === 'shot').length, ok, waited: (began - round.wishes[0].at) / 1000, wait: some.length })}\n`); } catch { /* only a note */ }
+      await ab('fresh');
     }
   } finally { await ab('close').catch(() => ''); } };
-  try { await Promise.all([lane(0), lane(1)]); } finally { if (read(taker)?.pid === process.pid) rmSync(taker, { force: true }); }
+  try { await Promise.all([lane(0), lane(1), lane(2)]); } finally { if (read(taker)?.pid === process.pid) rmSync(taker, { force: true }); }
 }
 
 /** puts the wish down, sees to it that a run is under way, and waits for the pictures */
