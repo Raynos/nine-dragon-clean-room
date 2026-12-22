@@ -52,6 +52,20 @@ describe('the first mission', () => {
     const d = await (await new Desk().begin()).to('wreck'); d.run.forget(); expect(d.visit.quests.flag('stalls-broken')).toBe(false); expect(d.visit.quests.standing()).toEqual([]); await d.begin(); expect(d.run.beat.id).toBe('c1');
     for (const { id } of M1) { const e = await new Desk().begin(id); expect(e.started, id).toEqual([id]); for (let i = 0; !e.run.over && i < 40; i++) await e.done(); expect(e.visit.quests.done('m1'), id).toBe(true); }
   });
+  it('opens a later one for everybody, with the ones before it counted as done, and those can still be played', async () => {
+    const s = shelf(), visit = new Visit(new City(s), s), { quests } = visit, runs = (id: string): Run => { const steps = quests.book.get(id)!.steps.map((x) => x.id); return new Run(id, steps.map((x) => ({ id: x, place: 'here', step: x })), { visit, places: { here: async () => ({ stop() {} }) }, starts: Object.fromEntries(steps.map((x) => [x, () => ({ tick: () => 'done' as const, stop() {} })])) }); };
+    const rest = async (r: Run): Promise<void> => { for (let i = 0; i < 40 && !r.over; i++) { for (let k = 0; k < 6; k++) await Promise.resolve(); r.tick(0.1); } }, one = runs('m1'); one.begin(); for (let k = 0; k < 6; k++) await Promise.resolve(); one.tick(0.1); expect(quests.past('m1', 'roof')).toBe(true); one.stop();
+    const four = runs('m4'); four.begin(); expect(four.beat.id).toBe('glide'); for (const id of ['m1', 'm2', 'm3']) expect(quests.done(id), id).toBe(true); expect(quests.standing()).toHaveLength(1); await rest(four); expect(four.over).toBe(true); expect(quests.on('m5')).toBe(true);
+    // (he is in mission 1 where he left it, in mission 2 at its start, and mission 4 stays over)
+    const again = runs('m1'); again.begin(); expect(again.beat.id).toBe('three'); await rest(again); expect(quests.done('m1')).toBe(true); const two = runs('m2'); two.begin(); expect(two.beat.id).toBe('climb'); const over = runs('m4'); over.begin(); expect(over.over).toBe(true);
+    const late = new Desk(); expect(() => { late.run.begin('hatch'); }).not.toThrow(); expect(late.visit.quests.done('m1')).toBe(false);
+  });
+  it('gets every step of missions 1 to 6 into the story: ridden, beaten, looked at and counted ones too', async () => {
+    for (const id of ['m1', 'm2', 'm3', 'm4', 'm5', 'm6']) {
+      const visit = new Visit(new City(null), null), { quests } = visit, steps = quests.book.get(id)!.steps.map((x) => x.id), errors: string[] = [], r = new Run(id, steps.map((x) => ({ id: x, place: 'here', step: x })), { visit, places: { here: async () => ({ stop() {} }) }, starts: Object.fromEntries(steps.map((x) => [x, () => ({ tick: () => 'done' as const, stop() {} })])) });
+      r.begin(); for (let i = 0; i < 40 && !r.over; i++) { for (let k = 0; k < 6; k++) await Promise.resolve(); try { r.tick(0.1); } catch (e) { errors.push(String(e)); break; } } expect(errors, id).toEqual([]); expect(quests.done(id), id).toBe(true);
+    }
+  });
   it('forgets what he chose in it, and nothing he chose elsewhere', async () => {
     const d = await new Desk().begin(), { chose } = d.visit.file.mine.get((await import('../../src/zone/parts/story')).default); Object.assign(chose, { 'm1.stair': 'clear', 'm12.stair': 'clear', 'm6.cart': 'cut' });
     d.run.forget(); expect(d.visit.quests.chose('m1', 'stair')).toBeNull(); expect(chose).toEqual({ 'm12.stair': 'clear', 'm6.cart': 'cut' });

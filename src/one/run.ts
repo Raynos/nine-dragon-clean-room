@@ -71,15 +71,31 @@ export class Run<P extends Place = Place> {
 
   /** he begins, or goes on where he was. `at`: a beat to begin at, whatever the save says, for trying it out: the steps before it count as done */
   begin(at?: string): void {
-    const { visit } = this.o, { quests } = visit; this.world(); if (!quests.on(this.id) && !quests.done(this.id)) quests.start(this.id);
+    const { visit } = this.o, { quests } = visit; this.world(); this.opened(); if (!quests.on(this.id) && !quests.done(this.id)) quests.start(this.id);
     if (at !== undefined) { const to = this.beats.findIndex((b) => b.id === at); if (to < 0) throw new Error(`${this.id} has no beat ${at}`); this.forget(); for (const b of this.beats.slice(0, to)) if (b.step) this.finish(b.step); this.go(to, true); return; }
     if (quests.done(this.id)) { this.phase = 'over'; this.tell({ type: 'over' }); return; }
     const n = this.quest.steps.findIndex((s) => s.id === quests.step(this.id)?.id); if (n < 0) throw new Error(`${this.id} does not open for him`);
     const from = this.first(n), to = this.beats.findIndex((b, k) => k >= from && b.step !== undefined), was = this.beats.findIndex((b) => b.id === this.kept[this.id]); this.go(this.back(was >= from && was <= to ? was : from), true);
   }
+  /** Asked for by its number, a mission opens for everybody: the ones before it count as done. One that was only counted, and not played to its end, still has its beat in the save, and goes on from there */
+  private opened(): void {
+    const { quests, file } = this.o.visit, save = file.mine.get(storyPart), { kept } = this;
+    if (quests.done(this.id)) {
+      if (!(this.id in kept)) return; const k = Math.max(0, this.beats.findIndex((b) => b.id === kept[this.id])), past = this.beats.slice(0, k).flatMap((b) => b.step ?? []);
+      save.over = save.over.filter((x) => x.id !== this.id); save.past[this.id] = past; save.on[this.id] = this.quest.steps[past.length].id; return;
+    }
+    if (quests.on(this.id) || quests.open(this.quest)) return; const all: Quest[] = [];
+    for (let q: Quest | undefined = this.quest; q;) { const id: unknown = (q.opens as { done?: unknown } | undefined)?.done; q = typeof id === 'string' ? quests.book.get(id) : undefined; if (!q || all.includes(q)) break; all.unshift(q); }
+    for (const q of all) if (!quests.done(q.id)) {
+      kept[q.id] ??= ''; delete save.on[q.id]; save.past[q.id] = q.steps.map((s) => s.id); save.over.push({ id: q.id, how: 'done' });
+      for (const s of q.steps) { for (const f of s.flags ?? []) quests.raise(f); if (s.gives && !save.carry.includes(s.gives)) save.carry.push(s.gives); }
+    }
+    this.world(); // (what they open begins now)
+  }
   /** all of this mission as if it had never been played */
   forget(): void {
     const save = this.o.visit.file.mine.get(storyPart), own = new Set(this.quest.steps.flatMap((s) => s.flags ?? [])); this.been.clear(); delete save.on[this.id]; delete save.past[this.id]; save.over = save.over.filter((x) => x.id !== this.id); save.flags = save.flags.filter((f) => !own.has(f)); delete this.kept[this.id]; for (const k of Object.keys(save.chose)) if (k.startsWith(`${this.id}.`)) delete save.chose[k];
+    const { looked } = this.o.visit; looked.save.at = looked.save.at.filter((x) => !this.quest.steps.some((s) => s.goal.do === 'look' && s.goal.at === x));
     // (and what it opened that stands over the story)
     for (const q of this.o.visit.quests.book.quests) if (q.stands && this.opens(q)) { delete save.on[q.id]; delete save.past[q.id]; save.over = save.over.filter((x) => x.id !== q.id); }
     this.o.visit.quests.start(this.id); this.o.keeper?.soon();
@@ -121,14 +137,19 @@ export class Run<P extends Place = Place> {
   }
 
   // ---------------------------------------------------------------- the story file
-  /** Told as every other mission is: a place he has to reach by being there, everything else by saying so */
+  /** Told as every other mission is: what the story sees for itself by its being so, everything else by saying so */
   private finish(step: string): void {
     const { quests } = this.o.visit, s = this.quest.steps.find((x) => x.id === step)!; if (quests.step(this.id)?.id !== step) return;
-    if (!quests.did(this.id, step)) { this.been.add(String(s.goal.at)); this.world(); }
+    if (!quests.did(this.id, step)) { this.sees(s.goal); this.world(); }
     if (!quests.past(this.id, step)) throw new Error(`${this.id}: the beats are through with ${step}, and the story is not`);
     this.world(); // (what it opens begins now)
     // a goal that stands over the whole story is never ticked: it goes on standing there in the same words
     if (s.text && !quests.standing().some((l) => l.step.text === s.text)) this.tell({ type: 'done', step, text: s.text });
   }
-  private world(dt = 0): void { const { visit, level } = this.o, w: World = { dt, level: level ?? visit.earner.person.level, calm: true, near: (p) => this.been.has(p), beaten: () => false, aboard: () => false }; visit.tick(w); }
+  /** a place he is at, a thing he rides, somebody he has beaten, a look, a count: the beat says that it is so */
+  private sees(g: Quest['steps'][number]['goal']): void {
+    const { counter, looked } = this.o.visit, line = String(g.line), to = Number(g.to);
+    if (g.do === 'look') looked.add(String(g.at)); else if (g.do === 'count') { if ((counter.of(line) ?? -Infinity) < to) counter.move({ line, to }); } else this.been.add(String(g.at ?? g.on ?? g.foes));
+  }
+  private world(dt = 0): void { const { visit, level } = this.o, w: World = { dt, level: level ?? visit.earner.person.level, calm: true, near: (p) => this.been.has(p), beaten: (x) => this.been.has(x), aboard: (x) => this.been.has(x) }; visit.tick(w); }
 }
