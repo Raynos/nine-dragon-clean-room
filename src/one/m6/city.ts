@@ -66,6 +66,13 @@ export const EAST: readonly Row[] = [58, 76, 96, 120, 148].flatMap((x, k) => Arr
   if (FALLEN.some((r) => Math.hypot(r[0] - px, r[2] - z) < (Math.max(r[3], r[5]) + Math.max(long, wide)) / 2 + 1.5 && r[1] + r[4] / 2 > top - high && r[1] - r[4] / 2 < top + 1)) return null;
   return [px, top - high / 2, z, long, high, wide, 14 * (d(8) - 0.5), warm, warm * 0.87, warm * 0.78, d(9) < 0.6 ? 'h' : 'p', storeys];
 }).filter((r) => r !== null));
+/** The town all round the block, for the roof: the cut of the city has holes there through which one saw nothing but sky down to his feet. Rings of houses, each higher than the one before it, so that they close to
+ *  a skyline a little over the roof's rail; none stands where the drawing has something (m, y 0 at the roof) */
+export const ROUND: readonly Row[] = [72, 96, 126, 162, 206, 258].flatMap((far, k) => { const n = Math.round((2 * Math.PI * far) / (17 + 3.5 * k)); return Array.from({ length: n }, (_, i): Row | null => {
+  const d = (m: number): number => dice(k * 23 + i * 2.7, m + 40), turn = ((i + 0.6 * (d(1) - 0.5)) / n) * 2 * Math.PI, r = far + (10 + 3 * k) * (d(2) - 0.5), x = Math.sin(turn) * r, z = Math.cos(turn) * r, long = 9 + 2 * k + 7 * d(3), wide = 9 + 2 * k + 6 * d(4), top = [-27, -18, -8, 3, 16, 32][k] + (12 + 4 * k) * (d(5) - 0.5) + (d(9) > 0.86 ? 14 + 6 * k : 0), high = top + 78, warm = 0.25 + 0.15 * d(7);
+  if ((drawn as unknown as Row[]).some((q) => q[3] * q[5] > 20 && Math.hypot(q[0] - x, q[2] - z) < (Math.max(q[3], q[5]) + Math.max(long, wide)) / 2 + 1 && q[1] + q[4] / 2 > -78 && q[1] - q[4] / 2 < top + 1)) return null;
+  return [x, top - high / 2, z, long, high, wide, 40 * (d(8) - 0.5), warm, warm * 0.88, warm * 0.8, d(6) < 0.6 ? 'h' : 'p', Math.round(high / 3)];
+}).filter((q) => q !== null); });
 /** the neighbours of the falling house, and the cliff they are bolted to; not under `free`, where the place has its own ground */
 export function neighbours(s: Shape, up: number, free: { x0: number; x1: number; z0: number; z1: number }, rows = FALLEN): void {
   // what stands behind the hole in the stair's wall: three old towers in the evening haze, each leaning its own way, so that he sees how far his own house has gone over

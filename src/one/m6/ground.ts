@@ -16,7 +16,7 @@ import { front as theatreFront, NAME } from '../m3/stair';
 import { dice as rolls } from '../../look/stand/street';
 import { can } from '../../look/things/make';
 import type { P3 } from '../../look/towers/clothe';
-import { EAST, ACROSS, FALLEN, airAt, around, carried, dressed, neighbours, sloping } from './city';
+import { EAST, ACROSS, FALLEN, ROUND, airAt, around, carried, dressed, neighbours, sloping } from './city';
 import { dress, worn } from './dress';
 import { BROUGHT, ROOM, SAVED } from './after';
 import { furnish, laid, painted, roofThings, supperTable, theatreThings } from './furnish';
@@ -85,8 +85,8 @@ export const red: BuildPlace = async () => {
   // the neighbours' windows, and the city round them
   for (const [x0, y0, top, z] of [[-32, down, -9, front + 2], [16, down, 7, front + 1]] as const) for (let f = 0; y0 + f * 2.9 + 2.4 < top; f++) for (let i = 0; i < 6; i++) { const y = y0 + f * 2.9 + 0.8, d = dice(i + x0, f + 9); s.pane({ at: [x0 + 0.8 + i * 2.6, y, z + 0.02], wide: 1.3, tall: 1.35, room: Math.floor(d * 89) % 8, lit: d > 0.66 ? 0.7 : 0.05 }); s.box([x0 + 0.7 + i * 2.6, y - 0.1, z], [x0 + 2.2 + i * 2.6, y, z + 0.14], IRON); }
   // (from the roof, from the wall he climbs and from the street at its foot)
-  const seen: P3[] = [[-9, 1.7, 3], [0, 1.7, 3], [9, 1.7, 3], [0, down * 0.35, front + 5], [0, down * 0.7, front + 6], [-9, down + 1.7, front + 10], [0, down + 1.7, front + 11], [9, down + 1.7, front + 10]], round = painted() ? [dressed(seen, airAt(17.4), 0, undefined, { y: down, x: 26, z0: front - 16, z1: front + 30 })] : [];
-  around(city, 0, painted() ? sloping() : undefined);
+  const seen: P3[] = [[-9, 1.7, 3], [0, 1.7, 3], [9, 1.7, 3], [0, down * 0.35, front + 5], [0, down * 0.7, front + 6], [-9, down + 1.7, front + 10], [0, down + 1.7, front + 11], [9, down + 1.7, front + 10]], held = carried(BLOCK.down + 1.5), round = painted() ? [dressed(seen, airAt(17.4), 0, [...held, ...ROUND], { y: down, x: 26, z0: front - 16, z1: front + 30 })] : [];
+  around(city, 0, painted() ? sloping(held) : held);
   // four bowls
   for (const [x, z] of [[-0.24, 0.02], [0.02, 0.25], [0.26, 0.04], [0.03, -0.24]] as const) { const at = (y: number): V3 => [TABLE.x + x, down + TABLE.high + y, front + TABLE.z + z]; s.tube([at(0.012), at(0.058)], 0.066, { scan: 'plain', tint: [0.72, 0.75, 0.72], wet: 0.7 }, 18, true); s.tube([at(0.056), at(0.0595)], 0.058, { scan: 'plain', tint: [0.5, 0.34, 0.14], wet: 0.5 }, 18, true); }
   const hang: Sign[] = [{ name: 'plate', at: [3.1, down + 2.3, front + 0.02], size: [1.2, 0.4] }, { name: 'stage', at: [-9.25, down + 1.05, front + 0.02], size: [0.9, 2.1] }, { name: 'notice', at: [1.5, 1.55, -0.285], size: [0.4, 0.6] }];
