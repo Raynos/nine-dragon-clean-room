@@ -67,6 +67,11 @@ Read this first, then your row in
 - Do not trust a timing taken while others are working. Take it under the timing lock:
   `node tools/timing.mjs -- <command>`. Put `--busy` before the `--` for a long build, test or
   capture, so that it waits for a timing to end.
+- Heavy runs wait in one line until they fit into this Mac's memory, the whole city first, then
+  strength runs, pages and films, type checks and tests; `mini-run.sh`, `try.mjs`, `test.mjs` and
+  `timing.mjs` do it by themselves, and nobody new gets in under 15 GB of free disk. Start any
+  other run over 2 GB with `python3 tools/ship/room.py run --gb 4 --kind strength -- <command>`
+  (`whole`, `strength`, `pages` or `types`), and see who is in with `python3 tools/ship/room.py list`.
 - To time the graphics chip, take a quiet window of five minutes at most:
   `node tools/quiet-window.mjs --label "what (row)" --keep <your browser session> -- <command>`.
   It holds everybody's browsers, tests and testers where they are, then lets them go on. If your

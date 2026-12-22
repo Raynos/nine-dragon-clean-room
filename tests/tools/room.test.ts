@@ -1,0 +1,57 @@
+// The line for heavy runs (tools/ship/room.py), with sleeping stand-ins in a line of their own: 20 GB in all, 6 used by
+// others, 4 always left over, so 10 to give away.
+import { type ChildProcess, spawn, spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, beforeEach, expect, test } from 'vitest';
+
+const it = test.runIf(process.platform === 'darwin');
+const ROOM = join(import.meta.dirname, '../../tools/ship/room.py');
+let folder = '', runs: ChildProcess[] = [], log: string[] = [];
+const env = (more = {}) => { const e: NodeJS.ProcessEnv = { ...process.env, ROOM_DIR: folder, ROOM_TOTAL: '20', ROOM_OTHERS: '6', ROOM_DISK: '40', ...more }; if (!('ROOM_PLACE' in more)) delete e.ROOM_PLACE; return e; };
+beforeEach(() => { folder = mkdtempSync(join(tmpdir(), 'nd-room-')); runs = []; log = []; });
+afterEach(() => { for (const run of runs) run.kill('SIGKILL'); rmSync(folder, { recursive: true, force: true }); });
+
+/** a stand-in that says its name once it is in, and then sleeps */
+const start = (name: string, kind: string, gb: number, more = {}) => {
+  const run = spawn('python3', ['-I', ROOM, 'run', '--gb', String(gb), '--kind', kind, '--what', name, '--', '/bin/sh', '-c', `echo "in ${name}"; exec sleep 60`], { env: env(more) });
+  run.stdout.on('data', (some) => log.push(...String(some).trim().split('\n')));
+  runs.push(run); return run;
+};
+const list = () => spawnSync('python3', ['-I', ROOM, 'list'], { env: env(), encoding: 'utf8' }).stdout;
+const isIn = () => log.filter((line) => line.startsWith('in ')).map((line) => line.slice(3));
+const until = async (what: () => boolean, s = 20) => { for (const end = Date.now() + s * 1000; Date.now() < end;) { if (what()) return true; await wait(.1); } return false; };
+const wait = (s: number) => new Promise((done) => setTimeout(done, s * 1000));
+const waits = (name: string) => until(() => new RegExp(`waits .*${name}`).test(list()));
+
+it('lets in what fits, then goes by rank and not by arrival, and overtakes nobody', async () => {
+  const a = start('a', 'strength', 4); expect(await until(() => isIn().length === 1)).toBe(true);
+  const b = start('b', 'strength', 4); expect(await until(() => isIn().length === 2)).toBe(true);
+  for (const [name, kind, gb] of [['types', 'types', 3], ['page', 'pages', 3], ['strong', 'strength', 4], ['city', 'whole', 8]] as const) { start(name, kind, gb); expect(await waits(name)).toBe(true); }
+  await wait(3);
+  expect(isIn()).toEqual(['a', 'b']);
+  a.kill('SIGKILL'); await wait(4);
+  expect(isIn()).toEqual(['a', 'b']);                       // 6 GB free: too little for the city, and the type check that would fit does not overtake it
+  b.kill('SIGKILL');
+  expect(await until(() => isIn().length === 3)).toBe(true);
+  expect(isIn()[2]).toBe('city');
+  runs[5].kill('SIGKILL');
+  expect(await until(() => isIn().length === 6)).toBe(true);
+  expect(isIn().slice(3)).toEqual(['strong', 'page', 'types']);
+}, 90_000);
+
+it('lets nobody in when the disk is nearly full, and says why', async () => {
+  start('late', 'whole', 1, { ROOM_DISK: '14.2' });
+  expect(await until(() => log.some((line) => /nobody new gets in: 14\.2 GB of disk free, under 15/.test(line)))).toBe(true);
+  expect(isIn()).toEqual([]);
+}, 40_000);
+
+it('forgets a waiter that is gone, and does not queue twice inside one run', async () => {
+  const big = start('big', 'strength', 9); expect(await until(() => isIn().length === 1)).toBe(true);
+  const gone = start('gone', 'strength', 9); expect(await waits('gone')).toBe(true);
+  gone.kill('SIGKILL');
+  start('part', 'strength', 9, { ROOM_PLACE: String(big.pid) });
+  expect(await until(() => isIn().includes('part'))).toBe(true);
+  expect(list()).not.toMatch(/gone/);
+}, 60_000);

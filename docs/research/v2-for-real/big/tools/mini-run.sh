@@ -7,10 +7,12 @@
 # FOLDER is city, upper, under/w, city/proof, under/tests, collapse ... OUT gets the pictures or answers and log.txt.
 # LANE=name gives a lane its own queue, so lanes do not wait for each other: use THREADS=5 with it.
 # THREADS=1..12 (12 if unset). UP and CITY mean what they mean to city.py. The job works on a copy, never in FOLDER.
+# On the build Mac a job first waits until it fits into memory beside the others (tools/ship/room.py): it asks for 4 GB, a
+# picture for 3, NEED_GB= for another number. ROOM_KIND=whole for a run on the whole city: that goes first.
 # MEM_GB=14 is the most memory a job may take, all it starts together. Above it the job says "stopped at N GB" and ends with 99.
 set -u -o pipefail
 R=$(cd "$(dirname "$0")" && pwd -P); M=$R/mini; PY=$R/collapse/venv/bin/python; CAP=$R/cap.h; [ -f "$CAP" ] || CAP=$M/cap.h
-use() { sed -n '2,10s/^# \{0,1\}//p' "$0"; exit 2; }
+use() { sed -n '2,12s/^# \{0,1\}//p' "$0"; exit 2; }
 [ $# -ge 4 ] || use
 kind=$1; lane=${2%/}; case $kind in pic|test) ;; *) use ;; esac
 case "$lane" in ''|/*|*..*|mini*) echo "FOLDER is a folder inside $R"; exit 2 ;; esac
@@ -24,6 +26,13 @@ out=$3; shift 3; T=${THREADS:-12}; case $T in [1-9]|1[0-2]) ;; *) T=12 ;; esac
 export MINI_THREADS=$T LOOK_THREADS=$T VECLIB_MAXIMUM_THREADS=$T OMP_NUM_THREADS=$T OPENBLAS_NUM_THREADS=$T
 export PYTHONDONTWRITEBYTECODE=1 IN_GENTLE=1 PATH=$(dirname "$PY"):$PATH
 [ "$lane" = upper ] && export CITY=${CITY:-band,upper}      # what upper/small.sh and upper/test.sh do
+L=${ROOM_PY:-$R/../../../../../tools/ship/room.py}
+if [ -z "${ROOM_PLACE:-}" ] && [ -f "$L" ]; then
+  G=$([ $kind = pic ] && echo 3 || echo 4); [ "${MEM_GB:-14}" = 14 ] || G=$MEM_GB
+  K=$([ $kind = pic ] && echo pages || echo strength); case "$*" in *causes.py*) K=whole ;; esac
+  /usr/bin/python3 -I "$L" take --pid $$ --gb "${NEED_GB:-$G}" --kind "${ROOM_KIND:-$K}" --what "$kind $lane $(for w in "$@"; do printf '%s ' "${w##*/}"; done)" || echo "the line for memory did not answer: going on without it"
+  export ROOM_PLACE=$$
+fi
 J=$(mktemp -d "$M/work/$kind.XXXXXX") || exit 1; watch=; trap 'kill $watch 2>/dev/null; rm -rf "$J"' EXIT; trap 'exit 130' INT TERM; log=$out/log.txt; start=$SECONDS
 say() { echo "$*" | tee -a "$log"; }
 stopped() { [ ! -f "$J/.stopped" ] || { say "stopped at $(cat "$J/.stopped") GB while $1 (limit ${MEM_GB:-14}, MEM_GB=): this is not a result. It may be an honest run: ask for MEM_GB=24"; exit 99; }; }
