@@ -112,6 +112,12 @@ function theatre(b: Block): void {
   // where they fight, light from the side: a row along the emptied house, and one on the other wall of the lower flight. Both well over 4.2 m above the ground: so high the lens climbs beside a wall, and lower down they hid him
   lanterns(s, [-W + 0.35, 0.2, 14.4], [-W + 0.35, 0.2, 20], { seed: 5, count: 4, lit: true }); lanterns(s, [W - 0.35, 0.3, 21.6], [W - 0.35, -0.2, 27.6], { seed: 11, count: 4, lit: true });
   for (const at of [[-3.3, -2.9, 15.6], [-3.3, -2.9, 18.8], [3.2, -3.9, 24.4]] as const) s.lamp({ at, colour: [1, 0.6, 0.32], power: 18, reach: 9, kind: 'lamp' });
+  // between the last houses and the wall behind him a lane a metre wide leads off on either side: a gate of planks shuts it
+  for (const a of [-1, 1]) s.at([a * (W - 0.04), foot.y, 46.5], a < 0 ? 90 : -90, () => {
+    for (let i = 0; i < 6; i++) s.box([-0.6 + i * 0.2, 0.05, -0.03], [-0.6 + i * 0.2 + 0.19, 2.3 + (i * 7 % 3) * 0.05, 0.02], { ...DARK, tint: [0.55 + (i * 5 % 3) * 0.12, 0.42, 0.32], wet: 0.5 }, { bevel: 0.006, shift: i });
+    for (const y of [0.45, 1.75]) s.box([-0.6, y, 0.02], [0.6, y + 0.12, 0.05], DARK, { bevel: 0.006 }); s.tube([[0.42, 1, 0.05], [0.42, 1, 0.1], [0.42, 1.22, 0.1], [0.42, 1.22, 0.05]], 0.011, BRASS, 6);
+    s.box([-0.64, 2.45, -0.06], [0.64, 2.6, 0.06], DARK, { bevel: 0.01 });
+  });
   // the lobby
   s.box([-x, -0.12, z], [x, 0, -0.1], DARK, { skip: 'yxXzZ' }); s.box([-1.5, 0, z], [1.5, 0.014, -0.12], CARPET, { skip: 'yz' });
   for (const a of [-1, 1]) { s.at([a * x, 0, z / 2], a < 0 ? 90 : -90, () => { wallWith(s, [-5, 0, 5, 4.4], [], PLASTER, 0.2); s.box([-5, 0, 0], [5, 0.95, 0.05], DARK, { bevel: 0.01 }); }); for (const lz of [-3, -7]) { s.box([a * (x - 0.12) - 0.05, 2.1, lz - 0.09], [a * (x - 0.12) + 0.05, 2.45, lz + 0.09], { scan: 'plain', tint: [1, 0.62, 0.3], glow: 0.6 }, { bevel: 0.02 }); s.lamp({ at: [a * (x - 0.5), 2.3, lz], colour: [1, 0.6, 0.31], power: 11, reach: 9, kind: 'lamp' }); } }
@@ -164,13 +170,13 @@ export const stair: BuildPlace = async () => {
   const things = [...beyond, ...signs, sign('theatre', NAME), sign('tonight', [2.35, 1.5, 0.05]), sign('cloakroom', [-STAIR.lobby.x + 0.14, 2.3, -4.2], Math.PI / 2), sign('odds', [W - 0.22, groundAt(6.2) + 0.36, 6.2], -Math.PI / 2, 0.22)];
   return {
     things, look: { ...look, movers: [old, fresh, chest, cart] }, solids: [...solids, { x: 0, y: 3.8, z: 1.25, hx: 3.1, hy: 0.1, hz: 1.25 }, { x: 0, y: 4.45, z: back / 2, hx: side, hy: 0.1, hz: -back / 2 }, { x: 0, y: -0.2, z: back / 2, hx: side, hy: 0.1, hz: -back / 2 }, ...[-1, 1].map((a) => ({ x: a * (side + 0.1), y: 2.2, z: back / 2, hx: 0.1, hy: 2.3, hz: -back / 2 })), { x: 0, y: 2.2, z: back - 2.6, hx: side, hy: 2.6, hz: 0.1 }], lamps,
-    lights: { clock: 18.95, rain: 1.5 },
+    lights: { clock: 18.95, rain: 1.5, faces: 3 },
     lens: lens.map((b) => ({ ...b, tone: 'wall' })), ground: { solids: [
       block(-W, W, -1, 0, 0, shelf, 'floor'), block(-side, side, -1, 0, back, 0, 'floor'), ...steps(0, middle.y, middle.z, '-z', upper.n, upper.rise, upper.run, W), block(-W, W, middle.y - 1, middle.y, middle.z, middle.to, 'floor'), ...steps(0, foot.y, foot.z, '-z', lower.n, lower.rise, lower.run, W), block(-W, W, foot.y - 1, foot.y, foot.z, 47, 'floor'),
       // the table at the lower end and the stand with tonight's plays: whoever walks here must not walk through them
       ...handSolids(PLAN.id).map((b) => ({ ...b, tone: 'wall' as const })),
       // the houses, and the street's lower end
-      block(-W - 1, -W, foot.y - 1, 12, 0, 47), block(W, W + 1, foot.y - 1, 12, 0, 47), block(-W, W, foot.y - 1, 6, 45.6, 46.6),
+      block(-W - 1, -W, foot.y - 1, 12, 0, 47), block(W, W + 1, foot.y - 1, 12, 0, 47), block(-W, W, foot.y - 1, 6, 46.9, 47.9),
       // the theatre's front, and its hall
       north(-W - 1, -half, 0), north(half, W + 1, 0), north(-half, half, high), block(-side - 0.5, -side, 0, 5, back, 0), block(side, side + 0.5, 0, 5, back, 0), block(-side, side, 0, 5, back - 0.5, back), block(-side, side, 4.4, 5, back, 0),
     ] },
@@ -181,7 +187,7 @@ export const stair: BuildPlace = async () => {
       // who stands behind a counter, for the free street (src/zone/open/shops.ts)
       smith: { at: { x: W + 0.86, y: foot.y + 0.07, z: 31.2 }, facing: -Math.PI / 2 },
     },
-    box: { min: { x: -W, y: foot.y - 1, z: back }, max: { x: W, y: 3, z: 45.6 } },
+    box: { min: { x: -W, y: foot.y - 1, z: back }, max: { x: W, y: 3, z: 46.9 } },
     states: { show(name, how) {
       if (name === 'door') { state.fresh = how !== 'lies'; state.door = how === 'lies' ? 'down' : how; } else if (name === 'new door') state.hung = how === 'none' ? -1 : Number(how); else if (name === 'wardrobe') state.wardrobe = how.split(',').map(Number); else if (name === 'cart') state.cart = how === 'none' ? null : how.split(',').map(Number); else return false;
       return true;
