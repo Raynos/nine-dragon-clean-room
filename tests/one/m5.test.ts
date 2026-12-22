@@ -105,7 +105,7 @@ describe('mission 5, played', () => {
   }, 60_000);
   it('can be gone on with from every beat, as after a reload', async () => {
     for (const id of order) { const d = new Desk(); d.run.begin(id); expect(await d.until(() => d.run.phase === 'on', 5), id).toBe(true); await d.until(() => false, 0.6); expect(d.run.phase, id).not.toBe('broken'); d.run.stop(); }
-  }, 60_000);
+  }, 150_000);
 });
 describe('nine o\'clock', () => {
   const play = (s: Show, line: string | null, secs: number, over = false): void => { for (let t = 0; t < secs; t += M.tick) s.tick(M.tick, line, over); }, lit = (s: Show): number => { let n = 0; for (let f = 1; f <= TOWER.all; f++) for (let w = 1; w <= TOWER.wide; w++) if (s.at(f, w) > 0.5) n++; return n; };

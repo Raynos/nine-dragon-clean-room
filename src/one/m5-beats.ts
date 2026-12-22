@@ -39,8 +39,10 @@ export function round(game: Game, id: string, who: Readonly<Record<string, Stand
 /** whose finished heads are there by now, by the name of the head */
 const HEADS: Readonly<Record<string, string>> = { fong: 'mrs-fong', kang: 'kang' };
 const put = (game: Game, name: string, role: ConstructorParameters<typeof Standing>[1], mark: string): Standing => {
-  const m = game.marks[mark], cast = Cast.in(game), is = cast.has(name), s = cast.put(name, role, { ...m.at, facing: m.facing }); if (!is && HEADS[name]) void headed(s.body, HEADS[name]); return s;
+  const m = game.marks[mark], cast = Cast.in(game), is = cast.has(name), s = cast.put(name, role, { ...m.at, facing: m.facing }); if (!is && HEADS[name]) void headed(s.body, HEADS[name]); s.hide(false); return s;
 };
+/** Whoever comes in later in this place is made now and drawn under the floor, so that he is there at once when it is his turn */
+const waitsBelow = (game: Game, name: string, role: ConstructorParameters<typeof Standing>[1], mark: string): void => { if (!Cast.in(game).has(name)) put(game, name, role, mark).hide(true); };
 
 // ---------------------------------------------------------------- 1. Unopened
 export const unopened: Beat = ({ game }) => {
@@ -52,7 +54,7 @@ export const unopened: Beat = ({ game }) => {
 
 // ---------------------------------------------------------------- 2. One gate
 export const gallery: Beat = ({ game, fresh }) => {
-  if (fresh) game.put('start'); let done = false; doors(game);
+  if (fresh) game.put('start'); let done = false; doors(game); waitsBelow(game, 'yun', YUN, 'bridge'); waitsBelow(game, 'wu', WU_ROLE, 'wu');
   return { tick() { if (game.hero.pos.z < 9.4) done = true; return done ? 'done' : 'on'; }, stop() {} };
 };
 /** the gate, once for the place: shut till he has had it open */
@@ -80,14 +82,14 @@ export const DRONES = { all: 3, secs: 4 } as const, STUCK = { at: 0.22, secs: 1.
 export const gate: Beat = ({ game, fresh }) => {
   const { fight, hero } = game, g = doors(game), beam = lamp(game), level = fight.fighter.level; if (fresh) { game.put('bridge'); g.open = false; g.far = 0; g.tick(fight); }
   const nav = new Gated(fight.nav, [g]), foes = [send(fight, 'spear', level, V(0, 0, -3), { nav }), send(fight, 'rifle', level, { ...POST }, { nav })] as const, [, rifle] = foes; for (const f of foes) { f.facing = 0; f.wake(); }
-  const sweep = new Sweep(fight, { from: () => V(rifle.pos.x, rifle.pos.y + 1.7, rifle.pos.z + 0.3), a: V(0, 0, 5), b: V(0.6, 0, -9), secs: 4, r: 1.9, sure: 0.35 }); let drones: number = DRONES.all, hangs = -1, opened = false, t = 0;
+  const sweep = new Sweep(fight, { from: () => V(rifle.pos.x, rifle.pos.y + 1.7, rifle.pos.z + 0.3), a: V(0, 0, 5), b: V(0.6, 0, -9), secs: 4, r: 1.9, sure: 0.35 }); let drones: number = DRONES.all, hangs = -1, opened = false, here = false, t = 0; waitsBelow(game, 'yun', YUN, 'bridge'); waitsBelow(game, 'wu', WU_ROLE, 'wu');
   // (he shoots at what his lamp has found, and at nothing else)
   const mind = rifle.mind!, own = mind.fight!.bind(mind); mind.fight = () => (sweep.found ? own() : true);
   const lock = machine(g, V(0, 3.4, -11.9), { at: LOCK, hold: 5, text: 'Open the lock' }), box = new Box(fight, [{ id: 'gate', at: LOCK, text: 'Open the lock', hold: 5, reach: 2, ready: () => !opened && lock.ready(), obeys() { opened = true; hangs = 0; g.open = true; game.sound('lever', LOCK); } }], { drones: () => false });
   const view = new BoxView(box, game.scene, (id) => game.sound(id)), meshes = game.scene.children.slice(-1);
   const fei = (): void => { if (drones <= 0 || !rifle.open) return; if (drones === DRONES.all) game.cue('lamp-crosses'); drones--; sweep.block(DRONES.secs); game.sound('drone_hum', rifle.pos); };
   box.onEvent((e) => { if (e.type === 'starts') fei(); });
-  const yun = (): void => { const s = Cast.in(game).put('yun', YUN, { x: 0, y: 0, z: -13.1, facing: 0 }); s.looks = () => hero.pos; game.cue('gate-too-heavy'); };
+  const yun = (): void => { const s = Cast.in(game).put('yun', YUN, { x: 0, y: 0, z: -13.1, facing: 0 }); s.hide(false); here = true; s.looks = () => hero.pos; game.cue('gate-too-heavy'); };
   const playing: Playing = {
     get prompt() { return box.offer; }, get count() { return !opened && drones < DRONES.all ? `${drones} ${drones === 1 ? 'drone' : 'drones'}` : null; },
     tick(dt) {
@@ -97,7 +99,7 @@ export const gate: Beat = ({ game, fresh }) => {
       if (was > 0 && sweep.blocked === 0 && box.on?.id === 'gate') { sweep.restart(); game.sound('drone_zap', rifle.pos); }
       if (!opened && ((drones === 3 && z < 3.5) || (drones === 2 && z < -1 && sweep.hot > 0.2 && !box.asking))) fei();
       box.tick(game.hand, fight.look);
-      if (hangs >= 0) { hangs += dt; if (g.far >= STUCK.at && hangs < STUCK.secs) { g.far = STUCK.at; if (!Cast.in(game).has('yun')) yun(); } else g.tick(fight); } else g.tick(fight);
+      if (hangs >= 0) { hangs += dt; if (g.far >= STUCK.at && hangs < STUCK.secs) { g.far = STUCK.at; if (!here) yun(); } else g.tick(fight); } else g.tick(fight);
       if (fight.fighter.down || hero.pos.y < -3) return 'lost'; return z < -15.8 ? 'done' : 'on';
     },
     draw(dt) { beam.draw(sweep, t); const p = hero.pos, c = Math.cos(hero.facing), n = Math.sin(hero.facing); view.draw(dt, V(p.x + n * 0.45 - c * 0.2, p.y + 1.25, p.z + c * 0.45 + n * 0.2), game.camera); },
@@ -115,16 +117,16 @@ export const hall: Beat = ({ game, fresh }) => {
 
 // ---------------------------------------------------------------- 5. The strip, and 6. Slow with the lights
 /** twenty of them in the dark, and nobody dares to move */
-const guards = (game: Game, n: number): void => { const c = Cast.in(game); for (let i = 0; i < n; i++) { const s = c.put(`guard ${i}`, PUBLIC[(i * 2) % PUBLIC.length], { x: -3.2 + 1.3 * (i % 6), y: 0, z: -17.2 - 1.4 * Math.floor(i / 6), facing: PI }); s.looks = null; } };
+const guards = (game: Game, n: number, below = false): void => { const c = Cast.in(game); for (let i = 0; i < n; i++) { const s = c.put(`guard ${i}`, PUBLIC[(i * 2) % PUBLIC.length], { x: -3.2 + 1.3 * (i % 6), y: 0, z: -17.2 - 1.4 * Math.floor(i / 6), facing: PI }); s.looks = null; s.hide(below); } };
 export const strip: Beat = ({ game }) => {
-  game.light.reset(); game.put('strip'); const wu = put(game, 'wu', WU_ROLE, 'sits'); wu.st.mode = 'sit'; wu.st.seat = 0.1; let knocked = false;
+  game.light.reset(); game.put('strip'); const wu = put(game, 'wu', WU_ROLE, 'sits'); wu.st.mode = 'sit'; wu.st.seat = 0.1; guards(game, 6, true); let knocked = false;
   const board = (): Lens => shot(V(0.4, 1.7, -48.6), V(0, 3.9, -53.3), 52), paper = (): Lens => shot(V(-0.75, 1.75, -50.6), V(0.05, 0.62, -52.9), 40);
   return round(game, 'strip', { 'foreman-wu': wu }, { side: -1, cuts: { lamps: paper, polish: board }, tick(_dt, line) { if (line === 'slow' && !knocked) { knocked = true; game.sound('door', game.marks.inside.at); } }, over() { wu.st.mode = 'move'; } });
 };
 const lamps = once((game: Game) => { const m = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.05, 0.1), new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(0.25, 1.3, 0.5) }), 12), q = new THREE.Matrix4(); for (let i = 0; i < 12; i++) { const k = i / 11; m.setMatrixAt(i, q.makeTranslation(-0.4 + (TUNNEL.x + 0.1) * k, 0.03, -50.2 - 1 * k)); } m.frustumCulled = false; game.scene.add(m); return m; });
 /** out by the cables, while behind him it goes dark */
 export const lights: Beat = ({ game, fresh }) => {
-  if (fresh) game.put('strip'); const wu = put(game, 'wu', WU_ROLE, 'sits'); wu.looks = () => game.hero.pos; lamps(game); guards(game, 12); let t = 0, dark = false;
+  if (fresh) game.put('strip'); const wu = put(game, 'wu', WU_ROLE, 'sits'); wu.looks = () => game.hero.pos; lamps(game); guards(game, 6); let t = 0, dark = false;
   const at = game.marks.tunnel.at;
   return {
     hands: 'walk',
@@ -135,7 +137,7 @@ export const lights: Beat = ({ game, fresh }) => {
 };
 /** Out of the hole with a run, and down over the roofs. Whoever comes down short of the terrace is up on the ledge again */
 export const glide: Beat = ({ game }) => {
-  const { hero } = game; hero.umbrella = true; game.put('start'); let air = 0, flown = false;
+  const { hero } = game; hero.umbrella = true; game.put('start'); waitsBelow(game, 'kang', KANG, 'kang'); let air = 0, flown = false;
   const at = V(0, 0, DOOR.z + 4.4), playing: Playing = {
     hands: 'walk', get prompt() { return air > 0.25 && !flown ? { press: 'jump' as const, text: 'Hold: the umbrella' } : null; },
     tick(dt) {

@@ -5,6 +5,7 @@ import * as THREE from 'three/webgpu';
 import type { Beat, Extra, Game, Lens } from '../../pages/one/types';
 import type { Vec } from '../core/hook';
 import { clamp } from '../core/rng';
+import { M } from '../metrics';
 import { shot } from './m2/talks';
 import { Cast } from './m4/cast';
 import { says } from './cabin';
@@ -20,7 +21,7 @@ export const NINE = {
 const COLS = Math.ceil(TOWER.wide / 4);
 
 /** low behind the three of them, who stand dark before the lit tower */
-const behind = (): Lens => shot({ x: 1.15, y: 0.5, z: ROOF.edge + 3.7 }, { x: NEW_TOWER.x * 0.72, y: 62, z: NEW_TOWER.z + 30 }, 78);
+const behind = (): Lens => shot({ x: 1.5, y: 0.5, z: ROOF.edge + 4.7 }, { x: NEW_TOWER.x * 0.72, y: 48, z: NEW_TOWER.z + 30 }, 78);
 
 export class Show {
   /** how much of the tower is lit, 1 to 0: it is their light too */
@@ -56,7 +57,7 @@ class Nine implements Extra {
   private constructor(readonly game: Game) {
     const { marks } = game, cast = this.cast = Cast.in(game), look = (id: string) => () => says('m5/sixth-window', game.line) === id;
     const y = marks.yun, yun = cast.put('yun', YUN, { ...y.at, facing: y.facing }), f = marks.fei, fei = cast.put('fei', FEI, { ...f.at, facing: f.facing });
-    yun.st.mode = 'sit'; yun.st.seat = 0.42; yun.looks = () => { const w = this.window; return { ...w, y: w.y - 1.5 }; }; yun.speaks = look('yun'); fei.speaks = look('fei'); fei.looks = () => (this.show.out < 0 ? this.game.hero.pos : { x: f.at.x - 0.2, y: f.at.y - 0.7, z: f.at.z - 0.7 });
+    yun.st.mode = 'sit'; yun.st.seat = 0.42; yun.looks = () => this.up; yun.speaks = look('yun'); fei.speaks = look('fei'); fei.looks = () => (this.show.out < 1.6 ? this.up : { x: f.at.x - 0.2, y: f.at.y - 0.7, z: f.at.z - 0.7 });
     this.front = game.scene.getObjectByName(TOWER_LIGHT) as THREE.Light;
     // her phone, with the plan of the tower on it: forty floors, orange, and of every four windows one, his among them
     this.phone = new THREE.Mesh(new THREE.BoxGeometry(0.078, 0.16, 0.009), new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(0.02, 0.022, 0.03) }));
@@ -66,6 +67,8 @@ class Nine implements Extra {
   }
   private static readonly all = new WeakMap<Game, Nine>();
   static of(game: Game): Nine { let n = Nine.all.get(game); if (!n) Nine.all.set(game, (n = new Nine(game))); return n; }
+  /** where they all look (a Standing looks 1.5 m over what he is given) */
+  private get up(): Vec { const w = this.window; return { ...w, y: w.y - 1.5 }; }
   get window(): Vec { return towers.get(this.game.marks)!.at(TOWER.lit, TOWER.his); }
   /** what has changed since the last picture */
   private paint(): void {
@@ -86,7 +89,7 @@ class Nine implements Extra {
     if (show.thumb >= 0 && show.lit < 0) return shot({ x: fei.x - 0.55, y: fei.y + 1.35, z: fei.z - 0.75 }, { x: fei.x - 0.12, y: fei.y + 1.02, z: fei.z }, 30);
     if (show.out >= 0 && !show.dark) return wide();
     if (line === 'brother' || line === 'watch') return line === 'watch' && show.out < 0 ? her() : wide();
-    if (who === 'tao') return shot({ x: tao.x - 0.95, y: tao.y + 1.6, z: tao.z - 1.35 }, { x: tao.x, y: tao.y + 1.52, z: tao.z }, 36);
+    if (who === 'tao') return shot({ x: tao.x + 0.5, y: tao.y + 1.42, z: tao.z - 1.5 }, { x: tao.x, y: tao.y + 1.52, z: tao.z }, 36);
     if (who === 'fei') return shot({ x: fei.x - 1.1, y: fei.y + 1.45, z: fei.z - 1.25 }, { x: fei.x, y: fei.y + 1.36, z: fei.z }, 34);
     if (line === 'ten-past' || line === 'there' || (show.dark && show.thumb < 0)) return her();
     return wide();
@@ -101,6 +104,8 @@ export const nine: Beat = ({ game, fresh }) => {
   return {
     get hands() { return over ? 'walk' as const : 'none' as const; }, skip() { if (!over) talk.skip?.(); },
     tick(dt) { if (!over && talk.tick(dt) !== 'on') over = true; const was = n.show.lit; n.show.tick(dt, over ? null : game.line, over); if (was < 0 && n.show.lit >= 0) game.sound('lantern_pop', n.window); return over && n.show.over ? 'done' : 'on'; },
-    draw(dt, between) { if (!over) talk.draw?.(dt, between); }, lens: () => (over ? null : n.lens(game.line)), stop() { talk.stop(); },
+    draw(dt, between) { if (!over) talk.draw?.(dt, between); }, lens: () => (over ? null : n.lens(game.line)),
+    // (he looks up at it as well, but for his own line, which is said to her)
+    body() { const p = game.hero.pos, yun = game.marks.yun.at; return over ? null : { pos: { x: p.x, y: p.y - M.bodySkin, z: p.z }, facing: game.marks.tao.facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: false, action: null, clip: null, blow: null, lookAt: game.line === 'tell' ? { x: yun.x, y: yun.y + 1.1, z: yun.z } : n.window }; }, stop() { talk.stop(); },
   };
 };
