@@ -1,0 +1,59 @@
+// The people who live here, by the hour: who sells, who eats, who waits, who walks which way round (`people` of the place's Ground,
+// src/zone/people.ts, and `people` of src/districts/<id>/people.ts, fetched when he comes near).
+// They step aside for him, run from a fight and come back when it is over. Near ones are bodies, far ones figures, from the one crowd the place has.
+import type { Vec } from '../../core/hook';
+import { hash2 } from '../../core/rng';
+import type { Live } from '../../crowd/view';
+import { Crowd, type Ball } from '../../town/crowd';
+import type { Part, Zone } from '../open';
+import { away, CARDS, NEAR } from '../city/district';
+import { planOf, sharedOf, type Own, type People } from '../people';
+
+/** a fighter is run from as if he were so wide (m); who comes or goes by the hour does it so far off (m), or where he does not look; feet are set on the steps up to here (m) */
+const WIDE = 1.2, FAR = 32, STEPS = 28, LIGHT = [0.02, 0.022, 0.026] as const;
+const files = import.meta.glob<People>('../../districts/*/people.ts', { import: 'people' }) as Readonly<Record<string, (() => Promise<People>) | undefined>>;
+type Somebody = Live & { i: number; walk: unknown; scared: number };
+
+async function crowdOf(o: Zone, more: () => readonly Live[]): Promise<{ draw(dt: number): void; end(): void }> {
+  const { game } = o, there = sharedOf(game.scene); if (there) { there.joins(more); return { draw() {}, end() { there.joins(() => []); } }; }
+  const [{ CrowdView }, { Things }, { FloorShade }, { HER, nightDye, nightRoster }] = await Promise.all([import('../../crowd/view'), import('../../crowd/things'), import('../../crowd/floor-shade'), import('../../crowd/wardrobe')]);
+  const view = new CrowdView(game.scene, game.camera, { bodies: 12, roster: nightRoster(24).filter((x) => x.key !== HER), most: 32, dye: nightDye, night: true, shade: new FloorShade(), things: new Things(56) }); view.group.name = 'people'; await view.make(); let t = 0;
+  return { draw(dt) { t += dt; view.draw(dt, t, game.camera.position, more(), null); }, end() { game.scene.remove(view.group); } };
+}
+
+export default {
+  id: 'people',
+  async begin(o) {
+    /* (a district's own part runs beside the city's, which has them all already) */ const { game, clock } = o, coming = CARDS.some((c) => c.id === o.place) ? [] : CARDS.flatMap((c) => { const get = files[`../../districts/${c.id}/people.ts`]; return get && Object.keys(c.spots).some((k) => game.marks[`${c.id}/${k}`]) ? [{ c, get }] : []; });
+    if (!o.ground.people && !coming.length) return;
+    const own = new Map<string, Own>(), crowd = new Crowd(), here = new Map<string, boolean>(), danger: Ball[] = [], none: Ball[] = []; let list: Live[] = [];
+    const live = (p: People, id: string): void => { const made = planOf(p, id, { rain: true }); for (const [k, h] of made.own) own.set(k, h); crowd.add(made.plan); };
+    if (o.ground.people) live(o.ground.people, o.place);
+    /** a district whose list cannot be read stays empty, and the rest goes on */
+    const comes = (): void => { for (let i = coming.length - 1; i >= 0; i--) if (away(game.hero.pos, coming[i]!.c.box) < NEAR) { const [{ c, get }] = coming.splice(i, 1) as [(typeof coming)[number]]; void get().then((p) => live(p, c.id)).catch((e: unknown) => { console.warn(`nobody lives in ${c.id}:`, e); }); } };
+    /** by the hour, and never before his eyes */
+    const isHere = (p: Live, h: Own): boolean => {
+      const { id } = p.who, now = here.get(id), due = !h.hours || clock.between(h.hours[0], h.hours[1]); if (now === undefined) { here.set(id, due); return due; }
+      if (now !== due && (p.far > FAR || !o.fight.seesAt(p.pos))) { here.set(id, due); return due; } return now;
+    };
+    const feel = (from: Vec, x: number, z: number): number | null => {
+      const { phys } = o.fight.place, y = from.y + 0.9, dx = x - from.x, dz = z - from.z, d = Math.hypot(dx, dz); if (d > 0.02 && phys.cast(from.x, y, from.z, dx / d, 0, dz / d, d + 0.25)) return null;
+      const hit = phys.below(x, y, z, 1.7); return hit ? y - hit.t : null;
+    };
+    const view = await crowdOf(o, () => list);
+    return {
+      tick(dt) {
+        comes(); const { hero } = game; danger.length = 0; for (const f of o.fight.foes) if (f.alive && f.awake) danger.push({ x: f.pos.x, y: f.pos.y, z: f.pos.z, r: WIDE });
+        crowd.tick(dt, { hero: hero.pos, vel: hero.vel, rain: 0, danger, keep: none, ready: () => true, feel }); const next: Live[] = [];
+        for (const a of crowd.awake as Iterable<Somebody>) {
+          const h = own.get(a.who.id)!; if (!isHere(a, h)) continue; const flees = a.scared !== 0 || a.doing === 'hide' || a.doing === 'run', hands = flees ? null : a.walk ? h.way : h.at[a.i] ?? h.way;
+          a.pose = hands?.pose ?? null; a.holds = hands?.holds ?? []; a.own ??= LIGHT.map((v) => v * (0.7 + hash2(a.who.seed, 3))) as unknown as Live['own'];
+          if (a.walk && a.far < STEPS) { const hit = o.fight.place.phys.below(a.pos.x, a.pos.y + 0.8, a.pos.z, 1.5); if (hit) a.pos.y += 0.8 - hit.t; }
+          next.push(a);
+        }
+        list = next;
+      },
+      draw(dt) { view.draw(dt); }, end() { list = []; view.end(); },
+    };
+  },
+} satisfies Part;

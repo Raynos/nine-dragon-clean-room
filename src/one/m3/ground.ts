@@ -8,6 +8,7 @@ import type { Finds } from '../../zone/finds';
 import type { Ground } from '../../zone/grounds';
 import { door, wardrobe } from './beats';
 import { Folk, ROLES, street } from './folk';
+import { PEOPLE } from './people';
 import { TOPS } from './roofs';
 import { groundAt, STAIR } from './stair';
 
@@ -76,7 +77,7 @@ const FINDS: Finds = {
 };
 /** the street as the mission left it, and the bodies for its camps */
 export const free: Free = {
-  place: 'roofs', mark: { at: at(0, 2.7), facing: 0 }, ground: { ...GROUND, finds: FINDS }, spot: (name) => GROUND.spots![name] ?? null,
+  place: 'roofs', mark: { at: at(0, 2.7), facing: 0 }, ground: { ...GROUND, finds: FINDS, people: PEOPLE }, spot: (name) => GROUND.spots![name] ?? null,
   async opens(game) {
     door(game, 'new'); game.show('cart', 'none'); wardrobe(game, -3.1, middle.y, 13.9, STAIR.wardrobe.yaw, true); Folk.of(game).only(); await street(game);
     await game.readies?.({ cleaver: 4, docker: 2, tollgun: 1, runner: 1, baton: 2, sergeant: 1 });

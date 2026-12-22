@@ -18,6 +18,7 @@ import { partsOf, type Parts } from '../../yard/parts';
 import { headed, Standing } from '../standing';
 import { KANG } from './kang-look';
 import { YUN } from './yun-look';
+import { shares } from '../../zone/people';
 import { groundAt } from './stair';
 import { downTo } from './gate';
 import { sign } from './signs';
@@ -153,8 +154,8 @@ const streets = new WeakMap<THREE.Scene, Promise<Street>>();
 export function street(game: Game): Promise<Street> {
   let s = streets.get(game.scene); if (s) return s;
   s = (async () => {
-    const view = new CrowdView(game.scene, game.camera, { bodies: 12, roster: nightRoster(24).filter((o) => o.key !== HER), most: 24, dye: nightDye, night: true, shade: new FloorShade(), things: new Things(32) }), low = game.id === 'roofs-fallen', /* (after the fall they stand on the lower flight) */ down = (z: number): number => (low ? 21 + (z - 3.9) * 0.7 : z), all = ROW.map((q, i) => new One(i, low ? { ...q, z: down(q.z), to: q.to && { x: q.to.x, z: down(q.to.z) } } : q)); await view.make();
-    let clock = 0, away = false;
+    const view = new CrowdView(game.scene, game.camera, { bodies: 12, roster: nightRoster(24).filter((o) => o.key !== HER), most: 32, dye: nightDye, night: true, shade: new FloorShade(), things: new Things(56) }), low = game.id === 'roofs-fallen', /* (after the fall they stand on the lower flight) */ down = (z: number): number => (low ? 21 + (z - 3.9) * 0.7 : z), all = ROW.map((q, i) => new One(i, low ? { ...q, z: down(q.z), to: q.to && { x: q.to.x, z: down(q.to.z) } } : q)); view.group.name = 'people'; await view.make();
+    let clock = 0, away = false, more: (() => readonly Live[]) | null = null;
     // whoever stands before the lens, or with his umbrella between it and him, isn't drawn: a picture without him in it is worth nothing
     const out = new Set<One>(), seen = (): One[] => {
       const e = game.camera.position, h = game.hero.pos, d = { x: h.x - e.x, y: h.y + 1.1 - e.y, z: h.z - e.z }, l = d.x * d.x + d.y * d.y + d.z * d.z || 1;
@@ -163,10 +164,11 @@ export function street(game: Game): Promise<Street> {
     const it: Street = {
       gone(yes) { away = yes; view.group.visible = !yes; },
       tick(dt) { clock += dt; const h = game.hero.pos, him = { x: h.x, y: h.y + 1.4, z: h.z }; for (const [i, p] of all.entries()) { const near = Math.hypot(h.x - p.pos.x, h.z - p.pos.z) < 5, to = ROW[i]!.to; p.look = near || hash2(i, 5) < 0.3 ? him : to ? { x: to.x, y: groundAt(down(to.z)) + 1.5, z: down(to.z) } : { x: 0, y: low ? 4 : 1.2, z: 0.6 }; } },
-      draw(dt) { mirrored.value = -1e6; SHOPS.much.value = 0; SKY.much.value = 0.4; view.draw(dt, clock, game.camera.position, away ? [] : seen(), null); },
+      draw(dt) { mirrored.value = -1e6; SHOPS.much.value = 0; SKY.much.value = 0.4; view.draw(dt, clock, game.camera.position, away ? [] : more ? [...seen(), ...more()] : seen(), null); },
       nearest() { if (away) return null; const h = game.hero.pos; let d = Infinity; for (const p of all) d = Math.min(d, Math.hypot(p.pos.x - h.x, p.pos.y - h.y, p.pos.z - h.z)); return d; },
-      stop() { game.scene.remove(view.group); game.extras.delete(it); streets.delete(game.scene); },
+      stop() { game.scene.remove(view.group); game.extras.delete(it); streets.delete(game.scene); shares(game.scene, null); },
     };
+    shares(game.scene, { joins(m) { more = m; } });
     game.extras.add(it); return it;
   })();
   streets.set(game.scene, s); return s;

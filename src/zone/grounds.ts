@@ -11,6 +11,7 @@ import { GridNav, type Box3 } from '../foes/nav';
 import { variantKind } from '../foes/variants';
 import type { Mark, Mmo, Task } from '../mmo/state';
 import type { Round } from './clock';
+import type { People } from './people';
 import type { Finds } from './finds';
 import type { Haul } from './haul';
 import jobsPart from './parts/jobs';
@@ -32,6 +33,7 @@ export interface Ground {
   id: string; name: string; levels: readonly [number, number]; camps: readonly Camp[]; /** none: a place of peace, and what he has taken on elsewhere waits for him there */ jobs: readonly Job[];
   rares: readonly Rare[]; /** room for somebody in trouble (src/zone/open/trouble.ts) */ trouble?: TroubleAt; /** its ways out to other places, on foot (src/zone/open/ways.ts) */ ways?: readonly WayOut[];
   /** what there is to be found here (src/zone/open/explore.ts) */ finds?: Finds;
+  /** who lives there (src/zone/open/people.ts) */ people?: People;
 }
 export interface Rare extends Round { name: string; level: number; foe: Omit<DenFoe, 'at'>; /** by the names in `at` */ spots: Readonly<Record<string, Vec>> }
 export const eliteOf = (f: Pick<DenFoe, 'kind' | 'own' | 'variant'>): boolean => !!(f.own ? f.own.elite : f.variant ? variantKind(f.variant).elite : KINDS[f.kind].elite);

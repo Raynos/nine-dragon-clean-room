@@ -1,0 +1,23 @@
+import { expect, test } from 'vitest';
+import { Crowd } from '../../src/town/crowd';
+import { planOf, type People } from '../../src/zone/people';
+import { PEOPLE } from '../../src/one/m3/people';
+import { GROUND } from '../../src/one/m3/ground';
+
+const at = (x: number, z: number) => ({ x, y: 0, z }), hero = at(0, 0);
+const two: People = { stands: [{ id: 'cook', at: at(3, 0), facing: 0, does: 'calls' }, { id: 'eats', at: at(-3, 0), facing: 0, does: 'eat', away: [at(-30, 0)] }], rounds: [{ id: 'porter', along: [at(0, 5), at(0, 15), at(5, 15)], carries: 'pole', stops: [{ at: 0, secs: 1 }, { at: 2, secs: 2, does: 'phone' }] }] };
+const world = { hero, vel: hero, rain: 0, danger: [], keep: [], ready: () => true, feel: () => 0 };
+const run = (crowd: Crowd, secs: number, w: Parameters<Crowd['tick']>[1] = world): void => { for (let i = 0; i < secs * 30; i++) crowd.tick(1 / 30, w); };
+
+test('who walks there and back stops at both ends, with what each stop asks for', () => {
+  const { plan, own } = planOf(two, 'here'), p = plan.residents[2]!; expect(p.walks.map((w) => Math.round(w.length))).toEqual([15, 15]);
+  expect(own.get('here/porter')!.at.map((h) => h.pose)).toEqual(['pole', 'phone']); expect(own.get('here/cook')!.at[0]!.pose).toBe('tells');
+});
+test('they run from a fight and are back at their places when it is over', () => {
+  const crowd = new Crowd(); crowd.add(planOf(two, 'here').plan); run(crowd, 2); const eats = [...crowd.awake].find((a) => a.who.id === 'here/eats')!; expect(eats.pos.x).toBeCloseTo(-3, 1);
+  run(crowd, 5, { ...world, danger: [{ x: 0, y: 0, z: 0, r: 1 }] }); expect(eats.pos.x).toBeLessThan(-10); run(crowd, 60); expect(eats.pos.x).toBeCloseTo(-3, 1);
+});
+test('nobody of the stair street lives in the ground of a camp', () => {
+  for (const { residents } of [planOf(PEOPLE, 'stairs').plan]) for (const r of residents) for (const p of [...r.stops.map((s) => s.spot), ...r.walks.flatMap((w) => Array.from({ length: w.pts.length / 4 }, (_, i) => ({ x: w.pts[i * 4]!, z: w.pts[i * 4 + 2]! })))])
+    for (const c of GROUND.camps) expect(p.z > c.box.min.z && p.z < c.box.max.z, `${r.id} in ${c.id}`).toBe(false);
+});

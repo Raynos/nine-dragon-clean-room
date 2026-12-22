@@ -17,7 +17,7 @@ const ease = (k: number): number => k * k * (3 - 2 * k);
 const free = (): THREE.MeshBasicNodeMaterial => new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false });
 
 /** seen from the street: how high the light over a viewpoint stands (m), how wide a glint is at hand, and at least of its distance */
-const SEEN = { beam: 13, glint: 0.7, least: 0.055, far: 60, over: 0.75 } as const;
+const SEEN = { beam: 13, glint: 1, least: 0.07, far: 60, over: 0.75 } as const;
 /** A ring on the floor and a thin shaft over each of them, a tall one over a viewpoint, so that it stands over the roofs, and a glint that twinkles and
  *  does not get smaller with the way there: one looks up and sees it. Three draws for all, and one matrix each a picture for the glints */
 class Lights {
@@ -56,9 +56,9 @@ export default {
   async begin(o) {
     if (!o.ground.finds) return;
     const { place, game, visit, mmo, haul } = o, { views, hidden } = o.ground.finds, marks = game.marks as Readonly<Record<string, { at: Vec; facing: number } | undefined>>;
-    const spot = (kind: 'view' | 'find', id: string): { at: Vec; facing: number } => { const m = marks[`${kind} ${id}`]; if (!m) throw new Error(`${place} has no mark '${kind} ${id}'`); return m; };
+    const spot = (kind: 'view' | 'find', { id, on }: View | Hidden): { at: Vec; facing: number } => { const m = on ?? marks[`${kind} ${id}`]; if (!m) throw new Error(`${place} has no mark '${kind} ${id}'`); return m; };
     const { finds } = visit.won, has = (what: 'view' | 'find', id: string): boolean => finds.includes(nameOf(place, what, id)), rng = new Rng(`${place}/${finds.length}/${visit.gear.next}`);
-    const all = hidden.map((h) => ({ h, ...spot('find', h.id) })), posts = views.map((v) => ({ v, ...spot('view', v.id) }));
+    const all = hidden.map((h) => ({ h, ...spot('find', h) })), posts = views.map((v) => ({ v, ...spot('view', v) }));
     // (what is opened stands there still, without its light. A thing lies a hand's breadth beyond the mark, for that is where he stands)
     const lie = (p: { at: Vec; facing: number }): Vec => ({ x: p.at.x - Math.sin(p.facing) * BOX, y: p.at.y - 0.02, z: p.at.z - Math.cos(p.facing) * BOX }), lies = all.map(lie);
     const { mesh } = await layLuggage(all.map(({ h, facing }, i) => ({ name: h.look, paint: h.paint, at: [lies[i]!.x, lies[i]!.y, lies[i]!.z], turn: facing * 180 / Math.PI }))); game.scene.add(mesh);
@@ -94,6 +94,6 @@ export default {
       });
     };
     tells();
-    return { draw: (dt) => lights.draw(dt, game.camera), end() { lights.end(); mesh.removeFromParent(); mesh.geometry.dispose(); mmo.pin('explore', []); mmo.area = null; } };
+    return { draw: (dt) => lights.draw(dt, game.camera), end() { lights.end(); mesh.removeFromParent(); mesh.geometry.dispose(); mmo.pin('explore', []); if (mmo.area?.id === place) mmo.area = null; } };
   },
 } satisfies Part;
