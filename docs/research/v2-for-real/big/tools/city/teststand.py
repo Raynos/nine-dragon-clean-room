@@ -53,11 +53,26 @@ for q in PC:
     if len(i)==4 and i[-1]=='street' and i[0] not in TOW: LV.setdefault(i[0],set()).add((int(i[2]),round(q['c'][1]+.4,2)))
     if len(i)==3 and i[-1]=='top' and i[0] not in TOW: LV.setdefault(i[0],set()).add((999,round(q['c'][1]+q['size'][1]/2,2)))
 LV={k:[y for _,y in sorted(v)] for k,v in LV.items()}
+RING=re.compile(r'(lantern|gauge|well|drum)\.\d+\.\d+(\.low\d+)?|u\.new\.(sill\d+|\d+\.\d+)')      # the pieces of the round walls
+def heard(sel,out):
+    """a word in the drawing must change something in the test. The weight of a truss once was dropped here without a sound, and a bridge was said to stand on a concrete deck that nobody had weighed"""
+    by={}; bad=[]; W={}
+    for p in out: by.setdefault(p['id'],[]).append(p)
+    for q in sel:
+        ps=by.get(q['id'],[])
+        for w,k in (('rho','weight'),('strong','mat'),('cut','cell'),('links','links'),('anchor','anchor'),('live','home')):
+            if not q.get(w): continue
+            want=q[w]-(q['live']/q['size'][1] if w=='rho' and q.get('live') else 0) if w=='rho' else q[w]
+            if w=='rho': v=W.setdefault(q['kind'],[0,0.,0.]); v[0]+=1; v[1]+=want; v[2]+=sum(p.get(k,0.) for p in ps)/max(1,len(ps))
+            if not ps or any(k not in p or w=='rho' and abs(p[k]-want)>.02*want or w=='strong' and p[k]!=want for p in ps): bad.append(f"{q['id']} ({q['kind']}): {w}")
+    if W: print('   WEIGHTS given in the drawing, kN/m3 on average, drawn and tested: '+', '.join(f'{k} {v[1]/v[0]:.2f} {v[2]/v[0]:.2f} ({v[0]})' for k,v in sorted(W.items())))
+    if bad: raise SystemExit(f"teststand.py: {len(bad)} words of the drawing change nothing in the test: "+', '.join(bad[:8]))
 def export(sel,name,wind=1.):
     LEFT=[]; out=[]; J=[]; rk=0; notes=[]; bare=[]; have={q['id'] for q in sel}; cl=set()
     def box(r,k,c,s,yaw,**k2): out.append(dict(r,kind=k,mid=[float(v) for v in c],size=[float(v) for v in s],yaw=yaw,**k2))
     for q in sel:
         L,H,D=q['size']; x,y,z=q['c']; k=q['kind']; bot=y-H/2; g=q['g']; r=dict(id=q['id'],group=g); a=math.radians(q['yaw']); tx,tz=math.cos(a),-math.sin(a); ar=q.get('arch'); rock='rock' in q['on']; i=SP(q['id'])
+        if RING.fullmatch(q['id']): X_,Z_=TOWER['drum' if q['id'][0]=='u' else g][:2]; rm=math.hypot(x-X_,z-Z_); L*=rm/(rm+D/2)/1.002; q=dict(q,size=(L,H,D))      # a piece of a ring is drawn as long as its OUTER edge, so that no gap shows. Tested so, neighbours share a wedge at every corner and the ring has too much area and weight: 5% in a 4 m wall, 30% in the New Tower, 21 m deep. The test gets the length at the middle of the wall, which gives the true ring
         for n_,(m_,s_,w_) in enumerate(q.get('bolts') or ()): out.append(dict(id=f"bolt.{q['id']}{'#%d'%n_ if n_ else ''}",kind='ground',mat='rock',mid=list(m_),size=list(s_),yaw=w_)); J.append(dict(a=q['id'],b=out[-1]['id'],type='anchor'))
         if q.get('rawj') is not None: out+=[dict(r,**w) for w in q['raw']]; J+=[dict(j) for j in q['rawj']]; continue
         if q.get('tm'): r['mat']=q['tm']
@@ -87,7 +102,7 @@ def export(sel,name,wind=1.):
                 t=(m+.5)/n; ya=q['ay']+4*(top-.45-q['ay'])*t*(1-t)+.25; 
                 wd=D if top-ya<1.6 else .5; [box(dict(id=f"{q['id']}.fill{m+n*e}",group=g),'wall',(ax+(bx-ax)*t+tz*(2*e-1)*(D-wd)/2,(ya+top)/2,az+(bz-az)*t-tx*(2*e-1)*(D-wd)/2),(L/n,top-ya,wd),q['yaw'],cell=[9,99,99]) for e in ((0,1) if wd<D else (0,)) if top-ya>.5]
         elif k=='arch': LEFT.append(q['id']); continue
-        elif k=='truss': out.append(dict(r,kind='truss',**{'from':[x-tx*L/2,y+H/2,z-tz*L/2],'to':[x+tx*L/2,y+H/2,z+tz*L/2]},size=[D,H]))
+        elif k=='truss': out.append(dict(r,kind='truss',**{'from':[x-tx*L/2,y+H/2,z-tz*L/2],'to':[x+tx*L/2,y+H/2,z+tz*L/2]},size=[D,H],**(dict(weight=q['rho']) if q.get('rho') else {})))
         elif k=='bridge': out.append(dict(r,kind='bridge',**{'from':[x-tx*L/2,y+H/2,z-tz*L/2],'to':[x+tx*L/2,y+H/2,z+tz*L/2]},size=[D,H]))
         elif k=='beam' and ar: h=max(.8,H-ar[2]-ar[1]); box(r,'beam',(x,y+H/2-h/2,z),(L,h,D),q['yaw'])
         elif k=='wall' and ar and g in TOW:                                     # a doorway: two jambs and what is left above
@@ -188,6 +203,7 @@ def export(sel,name,wind=1.):
     export.uncut=[dict(p) for p in out]; out,cut,over=hills(out,J); none=[k for k,n in cut.items() if not n]
     if cut: print(f'   {len(cut)} posts of rock are not wholly in the hill and were cut to it; {len(none)} of them reach their full height nowhere: {none[:6]}')
     if over: print(f'   NOT TESTED: {len(over)} posts of rock go down through the buried hall: {over[:6]}')
+    heard(sel,out)
     return dict(name=name,units='m, kN',base=-262,wind=wind,edge=250,pieces=out,joints=J,over=over),notes
 def pick(names):
     T={k:lambda k=k:[q for q in PC if q['g']==k] for k in TOW}

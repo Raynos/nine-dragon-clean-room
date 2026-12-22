@@ -380,7 +380,7 @@ in the houses stay in, until each house says how many it holds (`live`).
 | Main tower, stairs, railway   |  5,517 |  **3** | hall on E -130|
 | Main tower, hall, spurs       |  8,156 |      0 |          95%  |
 | West tower, west road         |  2,689 |      0 |          91%  |
-| Drum, east roads              |  5,836 |      0 |               |
+| Drum, east roads              |  5,818 | **25** | bridge S -80  |
 | Drum with the New Tower       | 14,296 |      0 |          99%  |
 | Stairs up the walls           |  9,167 |      0 |          91%  |
 | Street at 0, ridge, station   |    928 |      0 |          99%  |
@@ -388,6 +388,15 @@ in the houses stay in, until each house says how many it holds (`live`).
 | Cable car stations            |     32 |      0 |               |
 | Gauge, great arch, high       |  7,418 | **69** |     over 500% |
 | bridges                       |        |        |               |
+
+**The five round towers are being run again**, so their lines above are old. The tester counted
+too much joint where walls meet at a corner (mended in 3168421b), and the drawing gave each piece
+of a ring the length of its outer edge, so the ring had 4 to 8% too much area and weight, and the
+New Tower, 21 m deep, 31%. The test now gets the length at the middle of the wall.
+
+An earlier 0 for the Drum is withdrawn. It was put down to a concrete deck on S -80 that no run
+had ever weighed: the test dropped the weight of every steel span. Now a run stops if a weight, a
+material or a cut in the drawing changes nothing in the test.
 
 The Gauge is not proved. Six hundred of its pieces are over 100%: joints between inside and
 outside walls that tear and hand their load on. Many places in the other parts are over 85%, which is the goal. No pin in the skeleton
@@ -405,8 +414,14 @@ What was mended for this:
 - **Homes inside the towers** are houses of their own now and stand on their floor. Cast to the
   inside walls they were torn when those sank. Only in the Drum, with rooms 11 m deep, they
   still span from wall to wall.
-- **Covered flat bridges have a deck of 20 cm of concrete.** In steel alone the empty bridge was
-  so light that the storm on its hall tipped it off its bearing (Drum, S -80).
+- **Covered flat bridges have a deck of 45 cm of concrete**, inside the paving as drawn. By hand,
+  empty, storm from the side, held ends not counted, bearings 0.25 m in from the edge: in bare
+  steel all six would tip (0.56 to 0.77 of what is needed, about the edge); with 40 cm they have
+  1.50 (E -54) to 1.97, and 45 cm adds a little to that.
+- **What the test cannot judge on them:** the bending of a block sits in the seam to the next, so a
+  hall wall across a seam got 2.2 times its share. The walls now end at the seams. By hand, on
+  E -54, the longest on the Drum, the bridge's own weight would shear them to 79%. On longer spans
+  it is more, over 100% if the hall is fixed before the deck is poured: **pour the deck first**.
 - **The temple's posts and eaves are timber in the test too.** The word for it got lost on the way
   from the drawing, and they were tested as concrete. Every build now checks for lost words.
 - **Brackets under the ring streets** stand on the inside walls alone, clear of the homes.
