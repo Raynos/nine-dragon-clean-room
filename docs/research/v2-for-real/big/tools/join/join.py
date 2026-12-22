@@ -106,10 +106,9 @@ MENDS.append(('teststand.py','            if not q.get(w): continue\n           
 def loads(A,py):
     """does the tester take this city? Its own export over all pieces, half a minute. Without it a city was called finished that stopped every run at its first line"""
     code="import json,os,sys,io,contextlib; sys.path.insert(0,'.'); sys.argv=['teststand.py']; import teststand as T\nwith contextlib.redirect_stdout(io.StringIO()): d,_=T.export([dict(q) for q in T.PC],'all')\nprint(len(d['pieces']))"
-    p=subprocess.run([py,'-B','-c',code],cwd=A,env={**os.environ,'COLLAPSE':os.path.dirname(HERE)+'/collapse'},capture_output=True,text=True); return (int(p.stdout.split()[-1]),'') if p.returncode==0 and p.stdout.split() else (0,(p.stderr or p.stdout)[-1500:])
+    p=subprocess.run([py,'-B','-c',code],cwd=A,env={**os.environ,'COLLAPSE':os.environ.get('COLLAPSE') or os.path.dirname(HERE)+'/collapse'},capture_output=True,text=True); return (int(p.stdout.split()[-1]),'') if p.returncode==0 and p.stdout.split() else (0,(p.stderr or p.stdout)[-1500:])
 # Seams where only the joint is wrong, not the form: piece, what it says now, what it should say, why. Checked against the drawing each time; a seam that has changed is left alone and named
-SEAMS=[('spur bridge 72.seat1',dict(on=['prow.5.floor2.0']),dict(clear=['prow.5.3.0']),'it grazes the edge of a column beside it, and the whole bridge end hung on that edge'),
-       ('line.E2.foot-1',dict(on=['rock']),dict(on=['d.nextlow.raft','d.nextlow.raft2']),'one common foot: the raft under d.nextlow, two pieces cast as one, carries the railway leg too')]
+SEAMS=[('line.E2.foot-1',dict(on=['rock']),dict(on=['d.nextlow.raft','d.nextlow.raft2']),'one common foot: the raft under d.nextlow, two pieces cast as one, carries the railway leg too')]
 WHOLE={'line.E2.foot-1'}      # these must lie on the new support with their whole underside, level with its top. Until that is drawn the seam waits, and is named
 def seams(P,shapes):
     """mend the joints of SEAMS in the list of pieces. The new support must touch over a square metre, or the seam stays as it is and is named"""
@@ -187,7 +186,7 @@ if __name__=='__main__':
     git=lambda *a:subprocess.run(['git',*a],cwd=LIVE,capture_output=True,text=True).stdout; dirty=[] if COMMIT else [l[3:] for l in git('status','--porcelain','--','.').splitlines()]
     V=dict(joined=time.strftime('%Y-%m-%d %H:%M:%S'),commit=COMMIT[:8] if COMMIT else 'working folders',pieces=n,files={k:dict(sha=h[k],saved=time.strftime('%H:%M:%S',time.localtime(os.path.getmtime(v))),commit=git('log','-1','--format=%h',COMMIT or 'HEAD','--',f'{LIVE}/{os.path.relpath(v,R)}').strip(),not_committed=any(x.endswith('/'+k) for x in dirty)) for k,v in S.items()})
     V['id']=hashlib.sha1(json.dumps(h,sort_keys=True).encode()).hexdigest()[:8]; part=lambda w:hashlib.sha1(json.dumps({k:v for k,v in h.items() if k.startswith(w)},sort_keys=True).encode()).hexdigest()[:6]
-    V['tester']={f:hashlib.sha1(open(f'{LIVE}/collapse/{f}','rb').read()).hexdigest()[:8] for f in ('core.py','fast.c')}
+    V['tester']={f:hashlib.sha1(open((os.environ.get('COLLAPSE') or f'{LIVE}/collapse')+'/'+f,'rb').read()).hexdigest()[:8] for f in ('core.py','fast.c')}
     lanes=dict(skeleton=['skeleton','band','kit','districts','ground'],stairs=['stairs'],bridges=['bridges'],shared=['teststand','wind','scene'],under=None,upper=None)      # whose last change is in this city: the newest commit of the lane's own files
     V['lanes']={w:git('log','-1','--format=%h of %cd, %s','--date=format:%H:%M',COMMIT or 'HEAD','--',*(sorted(f'{LIVE}/{k}' for k in S if k.startswith(w+'/')) if fs is None else [f'{LIVE}/city/{f}.py' for f in fs])).strip() for w,fs in lanes.items()}
     V['mended_here']=mended; V['parts']={w:part(w+'/') for w in ('city','under','upper')}

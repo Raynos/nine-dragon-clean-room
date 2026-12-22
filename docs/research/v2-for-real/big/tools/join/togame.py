@@ -34,7 +34,7 @@ STEP=None
 def steps(q):
     global STEP
     m=middle(q)
-    if not m or q['kind'] not in('flight','raker') or 'flight' not in q['id'] and '.st_' not in q['id'] or q['id'].endswith('rail'): return None
+    if not m or q['kind'] not in('flight','raker') or q['kind']=='raker' and 'flight' not in q['id'] and '.st_' not in q['id'] or q['id'].endswith('rail'): return None
     if STEP is None: STEP=drawn_steps()
     r,tree=STEP; a,b=np.array(m[0]),np.array(m[1]); 
     if a[1]>b[1]: a,b=b,a
@@ -108,6 +108,6 @@ land=dict(step=2,n=251,order='row by row: first number is the corner x -250, z -
 HF=json.load(open(D+'/floors.json')); assert HF['version']==V['id'],'floors.py is of another join'
 wf=D+'/water.json'; wd=json.load(open(wf)) if os.path.exists(wf) else None; assert wd and wd['version']==V['id'],'walk.py has not measured the water of this join yet'
 land.update(water=[dict(q,c=up(q['c']),top=round(q['top']+UP,2)) for q in wd['water']],water_note='water is never ground: a body sinks to what lies under it. top = height of the surface, depth = mean depth in m down to the next solid thing, area = open water in m2, deep = share of it that is more than 0.5 m deep. area 0: something solid covers it, or it lies outside the cube')
-res=dict(city=V['id'],up=UP,counts=dict(pieces=len(out),by_owner=dict(collections.Counter(r['own'] for r in out)),by_shape=dict(collections.Counter(r['shape'] for r in out)),untested=sum('untested' in r for r in out),with_steps=sum('steps' in r for r in out),uneven_steps=sum('uneven' in r.get('steps',()) for r in out),flights_without_steps=[r['id'] for r in out if r['shape']=='bar' and ('flight' in r['id'] or '.st_f' in r['id']) and not r['id'].endswith('rail') and 'steps' not in r],repainted=sum('was' in r['look'] for r in out)),districts='see dist',places=spots(W_,{q['id']:q['own'] for q in P},halls=HF['places']),pieces=out,land=land)
+res=dict(city=V['id'],up=UP,counts=dict(pieces=len(out),by_owner=dict(collections.Counter(r['own'] for r in out)),by_shape=dict(collections.Counter(r['shape'] for r in out)),untested=sum('untested' in r for r in out),with_steps=sum('steps' in r for r in out),uneven_steps=sum('uneven' in r.get('steps',()) for r in out),flights_without_steps=[r['id'] for r in out if r['shape']=='bar' and (r['kind']=='flight' or 'flight' in r['id'] or '.st_f' in r['id']) and not r['id'].endswith('rail') and 'steps' not in r],repainted=sum('was' in r['look'] for r in out)),districts='see dist',places=spots(W_,{q['id']:q['own'] for q in P},halls=HF['places']),pieces=out,land=land)
 with open(OUTF:=os.environ['OUTF'],'w') as f: json.dump(res,f,separators=(',',':'))
 print(OUTF,res['counts'],round(os.path.getsize(OUTF)/1e6,1),'MB; rooms',len(holes)); print(json.dumps(next(r for r in out if r['shape']=='homes'))); print('no colour or material:',sum('mat' not in r for r in out))
