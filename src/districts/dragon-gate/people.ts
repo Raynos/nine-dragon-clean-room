@@ -38,8 +38,8 @@ export const people: People = {
     { id: 'porter', along: way([[-7.6, 92.2], [-1, 91.9], [6, 91.4], [10, 90.4]]), carries: 'pole', voice: 'porter', pace: 1.05, stops: [{ at: 0, secs: 7 }, { at: 3, secs: 9 }] },
     { id: 'home', along: way([[11.4, 98.7], [4, 98.8], [-3, 98.7], [-9, 98.9]]), carries: 'bag', voice: 'granny', pace: .95, stops: [{ at: 0, secs: 8 }, { at: 3, secs: 6 }] },
     { id: 'child', along: way([[-5.6, 94.4], [1, 95.8], [7.6, 95.2], [7.8, 92.3], [-1.8, 92.7]]), round: true, child: true, pace: 2.3, stops: [{ at: 0, secs: 4 }, { at: 2, secs: 3 }] },
-    // round the opening
-    { id: 'crates', along: way([[-11.6, 103], [-11.7, 113], [-11.6, 125.6]]), carries: 'crate', voice: 'skewer', pace: 1, stops: [{ at: 0, secs: 6 }, { at: 2, secs: 8 }] },
+    // round the opening, west of the lane the pickpocket runs in (x -11.1; trouble.ts)
+    { id: 'crates', along: way([[-12.45, 102.6], [-12.4, 113], [-12.45, 125.6]]), carries: 'crate', voice: 'skewer', pace: 1, stops: [{ at: 0, secs: 6 }, { at: 2, secs: 8 }] },
     { id: 'strolls', along: way([[13.4, 124.8], [13.3, 114], [13.4, 105.4]]), voice: 'tiles', pace: .9, stops: [{ at: 0, secs: 10 }, { at: 2, secs: 12, facing: Math.PI }] },
     { id: 'gallery', along: way([[10.3, 105.4], [10.3, 113.5]], UP), carries: 'bag', voice: 'bun', pace: .9, dry: true, stops: [{ at: 0, secs: 14 }, { at: 1, secs: 9 }] },
   ],

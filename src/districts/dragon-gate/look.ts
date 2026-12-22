@@ -5,10 +5,12 @@ import { card } from './card';
 import { streetLook } from '../../look/street/look';
 import { DECK, FLOOR, PLAN, TEMPLE } from './plan';
 import { opening } from './opening';
+import { roofs, roofStops, roofThings } from './roofs';
 import { edges, houses, middle, neck, paving, stops } from './square';
 import { south } from './south';
 import { trouble } from './trouble';
 import { gate, temple } from './temple';
+import { finds } from './finds';
 
 const box = (x: number, y: number, z: number, hx: number, hy: number, hz: number): { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw: number } => ({ x, y, z, hx, hy, hz, yaw: 0 }), { x, z, hall, low, floor, high, upper } = TEMPLE;
 // what stands in the way of light: the deck itself, the temple with its roofs, the posts
@@ -16,11 +18,11 @@ export const SQUARE_SOLIDS = [box((DECK[0] - 9) / 2, FLOOR - .5, 114, (-9 - DECK
   ...[[-9.8, 114, .8, 11.6], [11.8, 114, .8, 11.6], [1, 103.2, 10, .8], [1, 124.8, 10, .8]].map(([cx, cz, hx, hz]) => box(cx!, 239.7, cz!, hx!, 7.5, hz!))];
 
 /** a place of peace: no camps, no head. Shops, food and contracts begin where there is a zone (src/zone/open) */
-const ZONE: Ground = { id: card.id, name: card.name, levels: [1, 3], camps: [], jobs: [], rares: [], spots: card.spots,
+const ZONE: Ground = { id: card.id, name: card.name, levels: [1, 3], camps: [], jobs: [], rares: [], spots: card.spots, finds,
   // (until the market's hall stands in the city under the opening, its door is another place: a word at the head of the stair)
   ways: [{ id: 'to-night-market', from: 'stair', name: 'Night Market', to: 'night-market', spot: 'stair' }], trouble };
 
 export const load = async (): Promise<Looks> => {
-  const { look, solids, lamps, things } = streetLook(PLAN, (b) => { opening(b); neck(b); edges(b); south(b); houses(b); temple(b); gate(b); middle(b); }); paving(look.wet);
-  return { look, things, lamps, solids: [...solids, ...SQUARE_SOLIDS], ground: { solids: stops() }, zone: ZONE };
+  const { look, solids, lamps, things, roofs: kit } = streetLook(PLAN, (b) => { opening(b); neck(b); edges(b); south(b); houses(b); temple(b); gate(b); middle(b); roofs(b); }); paving(look.wet);
+  return { look, things: [...things, ...await roofThings()], lamps, solids: [...solids, ...SQUARE_SOLIDS], ground: { solids: [...stops(), ...roofStops(kit)] }, zone: ZONE };
 };
