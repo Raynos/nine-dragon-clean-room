@@ -4,6 +4,8 @@
 //   node tools/bench/quiet.mjs --only draws     look | page | draws | fight, or several with commas, always in this order
 //   --without haze,rain,mirror                  what to leave out of the deep street, one after the other (haze, mirror, shadows, people)
 //   node tools/bench/quiet.mjs --window         holds the other helpers' browsers and tests meanwhile (tools/quiet-window.mjs).
+//                                               It says "OPEN IN 60 s" when it has the lock: warn the others then, not before.
+//                                               --give-up 5: minutes to wait for the lock
 //                                               Never the other way round: both take the timing lock
 //
 // It takes the last commit, not the files being worked on, builds the pages it needs into a folder of its own, and only then
@@ -125,6 +127,6 @@ else {
     if (await run(process.execPath, [...lock, '--busy', '--label', 'building pages to time (B9b)', '--', process.execPath, me, '--build', folder])) throw new Error('the pages did not build');
     server = await serve(join(folder, 'site'));
     console.log(`Pages of ${commit} are built. Waiting for the timing lock.`);
-    process.exitCode = await run(process.execPath, [...(process.argv.includes('--window') ? [join(ROOT, 'tools/quiet-window.mjs'), '--minutes', '5'] : lock), '--label', 'everything that needs a quiet Mac, under 5 min (B8c, B9b, L1)', '--', process.execPath, me, '--measure', `http://127.0.0.1:${server.address().port}`, '--only', only.join(','), ...(arg('without') ? ['--without', arg('without')] : [])]);
+    process.exitCode = await run(process.execPath, [...(process.argv.includes('--window') ? [join(ROOT, 'tools/quiet-window.mjs'), '--minutes', '5', '--notice', '60', '--give-up', arg('give-up', '5')] : lock), '--label', 'everything that needs a quiet Mac, under 5 min (B8c, B9b, L1)', '--', process.execPath, me, '--measure', `http://127.0.0.1:${server.address().port}`, '--only', only.join(','), ...(arg('without') ? ['--without', arg('without')] : [])]);
   } finally { server?.close(); server?.closeAllConnections(); rmSync(folder, { recursive: true, force: true }); }
 }
