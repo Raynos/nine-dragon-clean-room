@@ -32,7 +32,14 @@ export interface Head { file: HeadFile; data: Record<string, ArrayBuffer>; color
 const urls = import.meta.glob<string>('./heads/**/*.{json,bin,webp}', { query: '?url', import: 'default', eager: true });
 const url = (path: string): string => { const u = urls[`./heads/${path}`]; if (!u) throw new Error(`No such file: heads/${path}`); return u; };
 
-async function picture(path: string, colour: boolean): Promise<THREE.Texture> {
+const pictures = new Map<string, Promise<THREE.Texture>>();
+/** each file once: the hair's sheet is the same for many heads */
+function picture(path: string, colour: boolean): Promise<THREE.Texture> {
+  let is = pictures.get(path); if (!is) { is = fetched(path, colour); pictures.set(path, is); is.catch(() => pictures.delete(path)); } return is;
+}
+/** Nobody is on the screen (he goes to another place): the heads' pictures leave the graphics card, some 67 MB for each person. They stay in memory, and go up again by themselves with the next body that wears them */
+export function headsRest(): void { for (const p of pictures.values()) void p.then((t) => t.dispose()).catch(() => { /* (it never came) */ }); }
+async function fetched(path: string, colour: boolean): Promise<THREE.Texture> {
   const p = await new THREE.TextureLoader().loadAsync(url(path));
   p.flipY = false; p.colorSpace = colour ? THREE.SRGBColorSpace : THREE.NoColorSpace; p.anisotropy = 8;
   return p;

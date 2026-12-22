@@ -38,10 +38,12 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #07090d; col
 /* (at the end the buttons stand at the right: the line keeps to the left of them, or above them) */
 .over #credits { text-align: left; right: 450px; } @media (max-width: 700px) { .over #credits { right: 0; bottom: calc(130px + var(--safe-bottom)); } }
 /* (title.ts: the title has the game's name and says what loads; and the last picture of the place he left) */
-body.titled #first, #first[data-place] { background-image: url(./first/city.webp); } .titled #first h1, .titled #rough, .titled #credits, .titled #wait { display: none; }
+body.titled #first, #first[data-place] { background-image: url(./first/city.webp); }
+/* (in the middle of a mission: only its name on the dark) */ #first[data-amid] { background: #0a0c0f; }
+#first[data-place="night-market"] { background-image: url(./first/night-market.webp); } .titled #first h1, .titled #rough, .titled #credits, .titled #wait { display: none; }
 /* (in a film or a talk the frames are away, and their menu button with them. A finger has no Escape) */
 #menu { display: none; position: fixed; z-index: 33; left: calc(10px + var(--safe-left, 0px)); top: calc(10px + var(--safe-top)); min-width: 48px; min-height: 48px; padding: 0 12px; font: 600 14px system-ui, sans-serif; color: #f3eee3; background: #0a0c0f9e; border: 0; border-radius: 24px; } @media (pointer: coarse) { .watches:not(.loading):not(.over) #menu { display: block; } }
-#first.comes { animation: comes .6s ease-in-out backwards; } @keyframes comes { from { opacity: 0; } }
+#first.comes { animation: comes .3s ease-out backwards; } @keyframes comes { from { opacity: 0; } }
 #last { position: fixed; inset: 0; z-index: 30; background: #07090d center / cover no-repeat; pointer-events: none; animation: leaves 1.4s .35s ease-in-out both; } @keyframes leaves { to { opacity: 0; } }
 /* (over a mission that has not been played through yet: missions.ts) */
 #rough { position: fixed; z-index: 33; top: calc(6px + var(--safe-top)); left: 50%; translate: -50% 0; margin: 0; padding: 2px 12px 3px; font-size: 13px; white-space: nowrap; color: #f3eee3; background: #000a; border-radius: 3px; pointer-events: none; }

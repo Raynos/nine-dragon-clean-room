@@ -16,19 +16,19 @@ export function still(canvas: HTMLCanvasElement): string | null {
   try { const c = document.createElement('canvas'), k = Math.min(1, 1280 / canvas.width); c.width = Math.round(canvas.width * k); c.height = Math.round(canvas.height * k); c.getContext('2d')!.drawImage(canvas, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', 0.8); } catch { return null; }
 }
 /** The first picture of the place he goes to, with its name: it comes over the last picture of the one he leaves, and the page fades from it into the game (index.html does the same for the page's own first place) */
-export function stands(to: { place?: string; mission?: string }): HTMLElement {
+export function stands(to: { place?: string; mission?: string }, amid: boolean): HTMLElement {
   document.getElementById('first')?.remove(); const at = document.createElement('div'), name = to.place !== undefined ? placeName(to.place) : TITLES[to.mission!] ?? '';
-  at.id = 'first'; at.className = 'comes'; if (to.place !== undefined) at.dataset.place = to.place; else at.dataset.m = to.mission!.slice(1); at.append(Object.assign(document.createElement('h1'), { textContent: name })); document.title = `Nine Dragon: ${name}`; document.body.append(at); return at;
+  at.id = 'first'; at.className = 'comes'; if (to.place !== undefined) at.dataset.place = to.place; else at.dataset.m = to.mission!.slice(1); if (amid) at.dataset.amid = ''; at.append(Object.assign(document.createElement('h1'), { textContent: name })); document.title = `Nine Dragon: ${name}`; document.body.append(at); return at;
 }
 /** index.html has decided it: the address asks for nothing, and he does not come from another place */
 export const titled = (): boolean => document.body.classList.contains('titled');
 
-export interface TitleDoes { shelf: Shelf | null; /** the mission he is in, or was in before he walked into the city */ mission: string; /** he has a save */ been: boolean; city: () => void; story: () => void; }
+export interface TitleDoes { shelf: Shelf | null; /** the mission he is in the middle of (`midway`), else the first he has not done. None: he has done them all */ mission: string | null; midway: boolean; /** he has a save */ been: boolean; /** and stood in the city last */ inCity: boolean; city: () => void; story: () => void; }
 export const title = (o: TitleDoes): Page => ({
   id: 'title', title: 'Nine Dragon', han: '九龍', first: true,
   rows: () => [
-    { act: 'Enter the city', main: true, do: o.city },
-    { act: o.been ? 'Continue' : 'Begin the story', note: `${o.mission.slice(1)}. ${TITLES[o.mission] ?? ''}`, do: o.story },
+    { act: o.been && o.inCity ? 'Continue in the city' : 'Enter the city', main: true, do: o.city },
+    ...(o.mission ? [{ act: !o.been ? 'Begin the story' : o.midway ? 'Continue the story' : 'Next mission', note: `${o.mission.slice(1)}. ${TITLES[o.mission] ?? ''}`, do: o.story }] : []),
     { go: 'Settings', open: settingsPage },
     { go: 'Credits', open: credits },
   ] satisfies Row[],
