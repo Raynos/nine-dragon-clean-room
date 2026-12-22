@@ -262,7 +262,7 @@ def hollow_build(T):
     def ties(y,i,tag,ft,on):                             # a beam from each inside wall to the next, at the inner edge and against the outer wall: they tie the tower into one, and the street lies on them
         w_,h_=T['tie']; c,s,yw=ring(rc+.5,rc+.5+w_,y-h_,y,i,2*(rc+.5+w_/2)*math.tan(math.pi/n)-ft+.1); add('beam',f'{name}.{tag}.tie',c,s,yw,on=on,col=CONC,g=name,dist=d_)
         if 'belt' in tag: return
-        c,s,yw=ring(rb-1.3,rb+.05,y-2.4,y,i,2*(rb-.65)*math.tan(math.pi/n)-ft+.1); add('beam',f'{name}.{tag}.ledge',c,s,yw,on=on[:1],col=CONC,g=name,dist=d_)
+        c,s,yw=ring(rb-1.3,rb+.05,y-2.4,y,i,2*(rb-.65)*math.tan(math.pi/n)-ft-.5); add('beam',f'{name}.{tag}.ledge',c,s,yw,on=on[:1],col=CONC,g=name,dist=d_)
     for i in range(n):
         c,s,yw=ring(max(rc-3.,T['core']),Ro+3.,TL[0]-6.,TL[0],i); raft_=add('foundation',f'{name}.raft{i}',c,s,yw,on='rock',col=CONC,g=name,dist=T['low'] or d_)      # a ring of concrete 6 m deep under the walls, wider than they are
         Y=[level(T,j,i) for j in range(nl)]+[1e9]; pf=pw_=raft_; rm_=rim(i); rf=min(rim(i),rim((i-1)%n))

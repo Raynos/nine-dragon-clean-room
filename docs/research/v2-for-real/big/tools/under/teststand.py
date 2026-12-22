@@ -11,7 +11,8 @@ def corners(q,f=.96):
     a=math.radians(q['yaw']); c,s=math.cos(a),math.sin(a); L,H,D=q['size']; return [(q['c'][0]+u*L/2*f*c+v*D/2*f*s,q['c'][2]-u*L/2*f*s+v*D/2*f*c) for u in (-1,0,1) for v in (-1,0,1)]
 # cliff stacks: street ids are name.bay.level.street
 LV={}
-PID={q['id']:q for q in PC}
+PID={q['id']:q for q in PC}; T_N=dict(lantern=32,gauge=24,well=24,drum=32)
+STREET=dict(zip(('lip','tie','ledge'),os.environ.get('SJ','fixed,pin,fixed').split(',')))
 def opts():                                             # load=2 wind=1.5 raw=1 on the command line (or LOAD, WIND, RAW in the environment)
     for a in sys.argv[1:]:
         if '=' in a and not a.startswith('-'): k,v=a.split('=',1); os.environ[k.upper()]=v
@@ -30,7 +31,12 @@ def export(sel,name,wind=1.):
         if q.get('tm'): r['mat']=q['tm']
         if q.get('raw') is not None: out+=[dict(r,**w) for w in q['raw']]; continue
         if q.get('peg'):                                                        # a beam let into the rock: only what sticks out, held at the rock face
-            L2=L-q['peg']+.3; e=(x-tx*(L/2-q['peg']+.3),z-tz*(L/2-q['peg']+.3)); box(r,k,(e[0]+tx*L2/2,y,e[1]+tz*L2/2),(L2,H,D),q['yaw']); nr=f"peg.{q['id']}"; out.append(dict(id=nr,kind='ground',mat='rock',firm=True,mid=[e[0]-tx*1.5,y,e[1]-tz*1.5],size=[3.,3.,2.],yaw=q['yaw'])); J.append(dict(a=q['id'],b=nr,type='anchor')); continue
+            L2=L-q['peg']+.3; e=(x-tx*(L/2-q['peg']+.3),z-tz*(L/2-q['peg']+.3)); box(r,k,(e[0]+tx*L2/2,y,e[1]+tz*L2/2),(L2,H,D),q['yaw']); nr=f"peg.{q['id']}"; out.append(dict(id=nr,kind='ground',mat='rock',firm=True,mid=[e[0]-tx*1.5,y,e[1]-tz*1.5],size=[3.,3.,2.],yaw=q['yaw'])); big=q['peg']>=2.4
+            if big: out[-1]['mid']=[e[0]-tx*2.1,y,e[1]-tz*2.1]; out.append(dict(id='grout.'+q['id'],group=g,kind='wall',mat='rc',mid=[e[0]-tx*.25,y,e[1]-tz*.25],size=[.7,1.4,1.4],yaw=q['yaw'],cell=[9,9,9]))
+            J.append(dict(a=('grout.' if big else '')+q['id'],b=nr,type='anchor')); continue
+        if q.get('pend'):                                                       # wall, pin, steel strut, pin, a concrete block bolted to the rock face
+            r2=dict(r,group=q['id'],mat=q.get('tm','steel')); S0=.5; L1=L-S0; at=lambda u:(x+tx*u,z+tz*u); a0,a1,a2=at(-L/2),at(L/2-S0),at(L/2-S0/2); out.append(dict(r2,kind='beam',**{'from':[a0[0],y+H/2,a0[1]],'to':[a1[0],y+H/2,a1[1]]},size=[D,H])); nr='cliff.'+q['id']; ns='stub.'+q['id']
+            out.append(dict(id=ns,group=ns,kind='wall',mat='rc',mid=[a2[0],y,a2[1]],size=[S0,2.,2.],yaw=q['yaw'],cell=[9,9,9])); out.append(dict(id=nr,kind='ground',mat='rock',mid=[x+tx*(L/2+2.),(y+1.05-262)/2,z+tz*(L/2+2.)],size=[4.,y+1.05+262,2.4],yaw=q['yaw'])); J+=[dict(a=ns,b=nr,type='anchor'),dict(a=q['id'],b=ns,type='pin')]+([dict(a=q['id'],b=q['pend'],type='pin')] if q['pend'] in have else []); continue
         if k in('x-haunch','stair','retaining') or '.deep' in q['id']: continue
         if q.get('ends3'): a_,b_=q['ends3']; out.append(dict(r,kind='beam',mat='steel',**{'from':list(a_),'to':list(b_)},size=[min(2.4,q['size'][1]),min(2.4,q['size'][2])])); continue
         if q.get('seg'):                                                        # the great arch: each length of rib is a steel box beam, each seat a concrete block cast into the rock
@@ -56,14 +62,17 @@ def export(sel,name,wind=1.):
             else: box(r,'beam',(x,y+H/2-.6,z),(L,1.2,D),q['yaw'])
         elif k=='slab' and g in TOW and q.get('gap'):                           # a street inside a tower lies on its two beams. It is not cast to the walls, so it cannot help them or drag on them
             S=q['split']; o=(math.sin(a),math.cos(a)); b0=q['id'][:-6]           # a joint over the middle beam: the street lies on the edge beam and the tie, the room floor on the tie and the wall. Each is cast to its outer beam and pinned on the tie
-            for nm,d0,d1,two in (('',.05,S-.05,('lip','tie')),('.room',S+.05,D-.12,('tie','ledge'))):
-                m=(d0+d1)/2-D/2; T0=TOWER[g]; ri=math.hypot(x-T0[0],z-T0[1])-D/2; w0=L*(ri+d0)/(ri+D)-q['gap']-.12; f=((ri+(d0+d1)/2)/(ri+D)*L)/w0; out.append(dict(id=q['id']+nm,group=q['id']+nm,kind='slab',mid=[float(x+o[0]*m),float(y),float(z+o[1]*m)],size=[w0,H,d1-d0],yaw=q['yaw'],cell=[20,20,30],weight=24.5*f,live=5.*f)); J+=[dict(a=q['id']+nm,b=b0+e,type='pin' if e=='tie' else 'fixed') for e in two if b0+e in have]
+            T0=TOWER[g]; rm=math.hypot(x-T0[0],z-T0[1]); ox,oz=(x-T0[0])/rm,(z-T0[1])/rm; ri=rm-D/2
+            for nm,d0,d1,two in (('',.05,S-.05,('lip','tie')),('.room',S+.05,D-.12,('tie','ledge'))):       # precast lengths on bearings: they lie on the beams and slide a little, so the tower can breathe without tearing them
+                w0=L*(ri+d0)/(ri+D)-q['gap']-.12; f=((ri+(d0+d1)/2)/(ri+D)*L)/w0; out.append({'id':q['id']+nm,'group':q['id']+nm,'kind':'bridge','from':[float(T0[0]+ox*(ri+d0)),float(y+H/2),float(T0[1]+oz*(ri+d0))],'to':[float(T0[0]+ox*(ri+d1)),float(y+H/2),float(T0[1]+oz*(ri+d1))],'size':[w0,H],'weight':24.5*f,'live':5.*f}); J+=[dict(a=q['id']+nm,b=b0+e,type='pin' if e in os.environ.get('SP','tie').split(',') else 'rest') for e in two if b0+e in have]
+        elif g in TOW and q['id'].endswith('.lip') and k=='beam': out.append({'id':q['id'],'group':q['id'],'kind':'bridge','from':[float(x-tx*L/2),float(y+H/2),float(z-tz*L/2)],'to':[float(x+tx*L/2),float(y+H/2),float(z+tz*L/2)],'size':[D,H]}); J+=[dict(a=q['id'],b=f"{q['id'][:-4]}.bracket2",type='pin')] if os.environ.get('LIP')=='pin' and f"{q['id'][:-4]}.bracket2" in have else []
         else:
             p={}
             if q.get('strong') and (k=='shell' or q['strong']=='steel'): p['mat']=q['strong']
             if q.get('rho'): p['weight']=q['rho']
             if k=='shell' and g in TOW and H>15: p['cell']=[25,25,25]            # a slice of the New Tower is one block
             if k=='wall': p['cell']=[20,20,20] if g in TOW+('dam',) else [12,9,99]
+            if q.get('cut'): p['cell']=q['cut']
             box(r,k,q['c'],q['size'],q['yaw'],**p)
         if rock and k=='slab' and 'brace' not in q['id']:
             for u in (-1,0,1):
@@ -88,12 +97,18 @@ def export(sel,name,wind=1.):
             for b in ((int(i[1]),int(i[1])-1) if i[-1]=='wall' else (int(i[1]),)):
                 if f'cliff.{i[0]}.{b}.{i[2]}' in cl: J.append(dict(a=q['id'],b=f'cliff.{i[0]}.{b}.{i[2]}',type='pin'))
         if q.get('hinge'): b=q['id'].rsplit('.',1)[0]; J+=[dict(a=q['id'],b=f'{b}.{k}',type='pin') for k in('floor','wall','wall1','homes','shops') if f'{b}.{k}' in have]; m,l=b.rsplit('.',1); J+=[dict(a=q['id'],b=f'{m}.{int(l)-1}.wall',type='pin')] if f'{m}.{int(l)-1}.wall' in have and 0 else []
-    for q in sel:                                                               # a gallery bracket is cast to the wall behind it, not to the edge of the next bay's wall that it happens to graze
+    IDS={p['id'] for p in out}
+    for q in sel:                                                               # gallery brackets are cast to the wall behind them, gallery floors to their own bay's wall, room floors to no wall: a movement joint where they only graze
         w=q['id'].split('.')
-        if q['g'] in TOW and len(w)==5 and w[1].startswith('out') and w[-1][0]=='b':
-            for b in (f'{w[0]}.{w[1][3:]}.{w[3]}',f'{w[0]}.{w[1][3:]}.{int(w[3])-1}',f'{w[0]}.{w[1][3:]}.{int(w[3])+1}'):
-                for p in (PID.get(b),PID.get(b+'.low0')):
-                    if p and p['id'] in have and -.09<(q['c'][1]+q['size'][1]/2)-(p['c'][1]-p['size'][1]/2)<.7 and math.dist(q['c'],p['c'])<14: J.append(dict(a=q['id'],b=p['id'],type='none'))
+        if q['g'] not in TOW: continue
+        if len(w)==5 and w[1].startswith('out') and (w[-1][0]=='b' or w[-1]=='gallery'):
+            jd,i_=int(w[1][3:]),int(w[3]); n_=T_N[q['g']]; gal=w[-1]=='gallery'
+            W=[f'{w[0]}.{jd}.{(i_+e)%n_}' for e in (-1,0,1)]+([f'{w[0]}.{jd-1}.{(i_+e)%n_}' for e in (-1,1)] if gal else [])
+        elif len(w)==4 and w[-1]=='street': W=[f'{w[0]}.{l}.{w[2]}' for l in (int(w[1]),int(w[1])-1)]; 
+        else: continue
+        for b in W:
+            for p in (b,b+'.low0',b+'.low1',b+'.low2',b+'.jamb1',b+'.jamb-1'):
+                if p in IDS: J.append(dict(a=q['id']+('.room' if w[-1]=='street' else ''),b=p,type='none'))
     for q in sel:                                                               # homes inside a tower: every floor spans from one inside wall to the next, so they do not load the street
         if q['g'] in TOW and q['id'].endswith('.homes') and q['id'][:-5]+'street' in have: J+=[dict(a=q['id'],b=q['id'][:-5]+'street'+e,type='none') for e in ('','.room')]
     for nm,l in FX['land'].items():                                             # the rock a landing is bolted to
@@ -132,16 +147,33 @@ def fair_wind(d):
                 if v>end: tot+=(v-max(u,end))*s; end=v
             want[k]+=qz*tot*2
     f=[min(1.,w/g) if g else 1. for w,g in zip(want,got)]; return max(f),want,got
-def run(names,blast=None,v=False,sel=None,name=None):
+def touching(d,c):
+    """Asked-for gaps ("none") between pieces that do not touch say nothing, and the tester counts each as an input error. They are taken out here, so that an error that is left is a real one."""
+    con=c.con; t={(min(x,y),max(x,y)) for x,y in zip(c.pc[con['a']].tolist(),c.pc[con['b']].tolist())}; n=len(d['joints'])
+    d['joints']=[j for j in d['joints'] if not(j['type']=='none' and j['a'] in c.index and j['b'] in c.index and tuple(sorted((c.index[j['a']],c.index[j['b']]))) not in t)]; return n-len(d['joints'])
+def fine(d):
+    """FINE=1: no block bigger than about 6 m and at least two through a deep piece's length, whatever cell was asked for"""
+    for p in d['pieces']:
+        if p['kind']=='ground': continue
+        if 'cell' in p or p['kind'] in('foundation','column','wall'): p['cell']=[6,6,6] if p['kind']!='foundation' else [4,4,4]
+    return d
+def run(names,blast=None,v=0,sel=None,name=None,tester=None):
+    """tester: None for the old one, or the stand module of collapse-fast"""
     import core
-    sel=[json.loads(json.dumps(q)) for q in (sel or pick(names))]; d,notes=export(sel,name or names); fw,want,got=fair_wind(d); d['wind']=float(os.environ.get('WIND','1'))*(fw if os.environ.get('RAW')!='1' else 1.); d=double(d,float(os.environ.get('LOAD','1'))); t=time.time(); c=core.City(d,log=lambda *a:None); print(f'== {name or names}: {len(d["pieces"])} pieces, {c.nb} blocks, {c.nj} joints; feet not fully on ground: {len(notes)} {notes[:4]}; input errors {len(c.err)} {c.err[:3]}',flush=True)
-    print(f'   wind {max(want)/1000:.0f} MN on the outline (the tester alone would push {max(got)/1000:.0f}), factor {d["wind"]:.2f}, load x{os.environ.get("LOAD","1")}'); t=time.time(); r=core.Run(c,blast=blast,log=lambda *a:None).go(); s=r.summary(); rep=r.report(); print(f"   fell {s['fell']} of {s['of']} blocks ({s['share']*100:.1f}% by volume), blown {s['blown']}, rounds {s['rounds']}, {time.time()-t:.0f} s",flush=True)
+    sel=[json.loads(json.dumps(q)) for q in (sel or pick(names))]; d,notes=export(sel,name or names); have={q['id'] for q in sel}; miss=sorted({o for q in sel for o in q['on'] if o!='rock' and o not in have})
+    if os.environ.get('FINE')=='1': d=fine(d)
+    c0=core.City(json.loads(json.dumps(d)),log=lambda *a:None); gaps=touching(d,c0); fw,want,got=fair_wind(d); d['wind']=float(os.environ.get('WIND','1'))*(fw if os.environ.get('RAW')!='1' else 1.); d=double(d,float(os.environ.get('LOAD','1'))); t=time.time()
+    if tester: r=tester.run(d,blast,threads=int(os.environ.get('THREADS','4'))); s=r.summary(); err=r.err; nb,nj=s['blocks'],s['joints']; near=r.near_miss
+    else: c=core.City(d,log=lambda *a:None); r=core.Run(c,blast=blast,log=lambda *a:None).go(); s=r.summary(); err=c.err; nb,nj=c.nb,c.nj; near=core.near_miss(c,r)
+    rep=r.report(); print(f'== {name or names}: {len(d["pieces"])} pieces, {nb} blocks, {nj} joints; feet not fully on ground: {len(notes)} {notes[:4]}; input errors {len(err)} {err[:3]}; {gaps} asked-for gaps were gaps already',flush=True)
+    if miss: print(f'   WRONG CHOICE OF PARTS? leaned on but not in the test: {len(miss)} {miss[:6]}')
+    print(f'   wind {max(want)/1000:.0f} MN on the outline (the tester alone would push {max(got)/1000:.0f}), factor {d["wind"]:.2f}, load x{os.environ.get("LOAD","1")}'); print(f"   fell {s['fell']} of {s['of']} blocks ({s['share']*100:.1f}% by volume), blown {s['blown']}, rounds {s['rounds']}, {'fast' if tester else 'old'} tester, {time.time()-t:.0f} s",flush=True)
     down=[q for q in rep if q['fell']>0]; print('   fallen by group:',collections.Counter(q['id'].rsplit('.',1)[-1].rstrip('0123456789') if len(names.split(','))==1 else SP(q['id'])[0] for q in down).most_common(8))
     if v:
-        for q in sorted([q for q in down if q['round'] in (0,1)],key=lambda q:(q['round'],-q['load']))[:14]: print('     r',q['round'],q['id'],round(q['load']),q['limit'],'|',q['reason'])
-        if hasattr(core,'near_miss'): nm=core.near_miss(c,r); print('   near misses:',len(nm),list(nm.items())[:5])
-    hot=sorted([q for q in rep if q['load']>=60],key=lambda q:-q['load']); print('   over the working limit (60%):',len(hot),[(q['id'],round(q['load']),q['limit']) for q in hot[:5]],flush=True)
-    return dict(name=name or names,**{k:s[k] for k in('pieces','blocks','fell','of','blown','share','rounds')},fallen=[q['id'] for q in down],hot=[(q['id'],round(q['load']),q['limit']) for q in hot[:30]],nhot=len(hot))
+        for q in sorted([q for q in down if q['round'] in (0,1)],key=lambda q:(q['round'],-q['load']))[:14*v]: print('     r',q['round'],q['id'],round(q['load']),q['limit'],'|',q['reason'])
+        print('   near misses:',len(near),(list(near.items()) if isinstance(near,dict) else list(near))[:5])
+    hot=sorted([q for q in rep if q['load']>=60],key=lambda q:-q['load']); print('   over the working limit (60%):',len(hot),'over 100%:',sum(q['load']>=100 for q in hot),[(q['id'],round(q['load']),q['limit']) for q in hot[:5 if v<2 else 40]],flush=True)
+    return dict(name=name or names,**{k:s[k] for k in('fell','of','blown','share','rounds')},pieces=len(d['pieces']),blocks=nb,fallen=[q['id'] for q in down],hot=[(q['id'],round(q['load']),q['limit']) for q in hot[:30]],nhot=len(hot),errors=len(err))
 if __name__=='__main__':
     b=None
     if '--blast' in sys.argv: v=[float(x) for x in sys.argv[sys.argv.index('--blast')+1].split(',')]; b=(v[:3],v[3])

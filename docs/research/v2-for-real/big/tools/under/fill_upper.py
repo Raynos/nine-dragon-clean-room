@@ -16,6 +16,7 @@ for k in 'WE':
     a,c=(at_z(k,-214),at_z(k,250)) if k=='W' else (at_z(k,250),at_z(k,-214))
     ledge_houses(f'u.{k}3',k,3,a,c,h=lambda r:r.choice((8,11,14,20,26,38,52)),rows=2,street=6.); ledge_houses(f'u.{k}4',k,4,a,c,h=lambda r:r.choice((11,17,26,38,50,64)),rows=2,street=6.); ledge_houses(f'u.{k}5',k,5,a,c,h=lambda r:r.choice((8,14,20,28,36)),rows=3,street=6.)
 rq=random.Random(3)
+import os; NEWTOP=float(os.environ.get('NEWTOP','215'))
 # the New Tower, on the Drum: an open ground floor of short walls and posts, a ring beam from 5 to 9.5 m, then a light steel frame. The road runs through where walls 0 and 16 are left out
 for i in range(32):
     a=2*math.pi*(i+.5)/32; b=2*math.pi*i/32; pr=f'u.new.sill{i}'; at_=lambda r,y,t:(120+math.cos(t)*r,y,140+math.sin(t)*r)
@@ -23,7 +24,7 @@ for i in range(32):
     else: add('column',f'u.new.post{i}',at_(25.5,2.5,b),(2.4,5.,2.4),90-math.degrees(b),on=[f'drum.deck{i}'],col=CONC,g='drum',dist=24)
     add('beam',f'u.new.sill{i}',at_(34.5,7.25,a),(2*45*math.tan(math.pi/32)*1.002,4.5,21.),90-math.degrees(a),on=[f'u.new.{"post" if k in (0,16) else "foot"}{k}' for k in (i,(i+1)%32)],col=CONC,g='drum',dist=24)
     for q in range(9):
-        h0,h1=9.5+205.5*q/9,9.5+205.5*(q+1)/9; r0,r1=24.,45.; L=2*r1*math.tan(math.pi/32)*1.002; pr=add('shell',f'u.new.{q}.{i}',at_((r0+r1)/2,(h0+h1)/2,a),(L,h1-h0,r1-r0),90-math.degrees(a),on=[pr],mat=1,col=(.42,.45,.47),em=.75,g='drum',dist=24,strong='steel')
+        h0,h1=9.5+(NEWTOP-9.5)*q/9,9.5+(NEWTOP-9.5)*(q+1)/9; r0,r1=24.,45.; L=2*r1*math.tan(math.pi/32)*1.002; pr=add('shell',f'u.new.{q}.{i}',at_((r0+r1)/2,(h0+h1)/2,a),(L,h1-h0,r1-r0),90-math.degrees(a),on=[pr],mat=1,col=(.42,.45,.47),em=.75,g='drum',dist=24,strong='steel')
         if i%2==0: b=2*math.pi*i/32; dress((120+math.cos(b)*45.2,(h0+h1)/2,140+math.sin(b)*45.2),(1.4,h1-h0,1.8),90-math.degrees(b),0,(.5,.5,.48),dist=24)
         if q in (2,4,6): dress((120+math.cos(a)*45.6,h0+1.2,140+math.sin(a)*45.6),(9.3,2.4,1.6),90-math.degrees(a),0,(.46,.46,.45),dist=24)
 # four rich towers, and the Last Stair with the highest roof

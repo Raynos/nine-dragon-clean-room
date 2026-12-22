@@ -1,7 +1,7 @@
 """order of collapse: dbg.py group [group...]"""
 import sys,json,collections,math; import teststand as T, core, numpy as np
 def go(names,n=6,rounds=4,mode='bolted'):
-    sel=[json.loads(json.dumps(q)) for q in T.pick(names)]; d,_=T.export(sel,names); d['wind']=T.fair_wind(d)[0]
+    sel=[json.loads(json.dumps(q)) for q in T.pick(names)]; d,_=T.export(sel,names); d['wind']=T.fair_wind(d)[0]*float(__import__('os').environ.get('WIND','1')); d=T.double(d,float(__import__('os').environ.get('LOAD','1')))
     if mode=='free':                                                               # nothing is bolted to the cliff, and every slab stops short of it: the stack stands on its own feet
         cl={p['id'] for p in d['pieces'] if p['id'].startswith('cliff.')}; d['joints']=[j for j in d['joints'] if j['b'] not in cl and j['a'] not in cl]; d['pieces']=[p for p in d['pieces'] if p['id'] not in cl]
     c=core.City(d,log=lambda *a:None); r=core.Run(c,daf=1.,log=lambda *a:None); r.go(); s=r.summary(); f=r.first; nm=lambda b:c.pieces[int(c.pc[b])]['id']

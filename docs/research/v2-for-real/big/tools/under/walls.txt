@@ -1,0 +1,1 @@
+d.hum*,d.switch*+d.fou*,d.hearth*+d.fos*+d.tem*,d.court*,d.kit*,d.line*+d.red*,d.climb*,d.terrace*+d.spa*+d.spr*+d.cof*

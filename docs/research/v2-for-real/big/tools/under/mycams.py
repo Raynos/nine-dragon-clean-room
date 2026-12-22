@@ -16,3 +16,12 @@ J.update(coffin=((-44,-136,-172),(-84,-122,-112),78,'dusk',{},W,E), coffinup=((-
  market=((-29,-37.3,109),(6,-37.,109),84,'dusk',{},W,E), sump=((104,-183.4,128),(132,-172,150),88,'dusk',{},W,E),
  bowl=((60,-60,60),(170,-80,30),70,'dusk',{},W,E), nave=((900,-205,-60),(-53,-205,-60),30,'flat',dict(ortho=72,cut=-53,axis=0,haze=0),16,9),
  all=((60,-20,215),(-20,-120,-60),76,'dusk',{},W,E))
+# street(name,...): stand in a street of the model and look along it. name is a piece one walks on, h the eye height, side -1 by the rail, 1 by the shops, turn 1 or -1 which way
+import json as _j, os as _o
+_P=_j.load(open('pieces.json')) if _o.path.exists('pieces.json') else []
+def street(want,turn=1,side=0.,back=.35,down=2.,far=26.,fov=74,mode='dusk',**kw):
+    import fnmatch; q=next((p for p in _P if fnmatch.fnmatch(p['id'],want)),None)
+    if q is None: return ((0,0,0),(1,0,0),fov,mode,kw,16,9)
+    a=math.radians(q['yaw']); L,H,D=q['size']; t=(math.cos(a)*turn,-math.sin(a)*turn); n=(math.sin(a),math.cos(a)); y=q['c'][1]+H/2+1.7; e=[q['c'][k]-t[i]*L*back+n[i]*side for i,k in ((0,0),(1,2))]; return ((e[0],y,e[1]),(e[0]+t[0]*far,y-down,e[1]+t[1]*far),fov,mode,kw,16,9)
+for k_,w_ in dict(s_hum='d.humm2.1.3.deck',s_spa='d.spam0.2.3.deck',s_spr='d.sprm0.2.2.deck',s_fos='d.fosm0.3.3.deck',s_fou='d.foum3.2.3.deck',s_red='d.redu0.1.2.street',s_tem='d.tem0.1.2.street',s_kit='d.kit1.2.2.street').items(): J[k_]=street(w_,side=-1.4)
+J['s_fosb']=street('d.fosm0.2.4.deck',turn=-1,side=-1.6)

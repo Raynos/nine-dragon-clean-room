@@ -13,7 +13,74 @@ def mx(seed,w):
     """which front a house gets: L plain, F arcade, H set back, B stair"""
     def f(i,j): r=random.Random(f'{seed}.{i//3}.{j}').random(); return 'L' if r<w[0] else 'F' if r<w[0]+w[1] else 'H' if r<w[0]+w[1]+w[2] else 'B'
     return f
-BAY=8.4; GRID={}; BUILT=set(); OPEN=set(); SPLIT=set(); SLOTS=[]; SLOTS2=[]                                                                                  # every wall is cut once into lengths of whole bays, and all three cliffs use the same cuts, so that wall stands on wall
+# ---- streets stacked up a cliff, the under city's own frame. Every bay is two old houses 4 m wide with a party wall between them, so no floor carries homes over more than half a bay.
+# Every wall and pier has a footing cut 1.7 m into the rock, and only where there is rock: where there is none, it stands on the wall of the street below.
+PROP=int(os.environ.get('PROP','1')); SLIT=1.2                                                                                                                  # the slit between a wall of streets and its cliff: drains, pipes, washing, and a way round for the thin and the brave
+PALEW=(.86,.94,1.); WARMW=(1.,.74,.44); GREENW=(.66,1.,.82)
+def footing(id,b,s,d0,d1,y,wd,g,step=2.6):
+    """a strip footing across the ledge, in lengths, each only where its whole underside is on rock"""
+    n=max(1,round((d1-d0)/step)); h=1.7
+    for q in range(n):
+        a,e=d0+(d1-d0)*q/n,d0+(d1-d0)*(q+1)/n
+        if all(float(ground(*b.at(s+u*wd/2,d)))>=y-1.9 for u in (-1,1) for d in (a+.1,(a+e)/2,e-.1)): x,z=b.at(s,(a+e)/2); add('foundation',f'{id}{q}',(x,y-.8-h/2,z),(e-a-.02,h,wd),b.yaw(s)+90,on='rock',col=OLD,g=g)
+def tubes(at,yw,w,y,d,dd,rn,h=3.7,i=4.6,r=15.):
+    """the street's own light: tubes on the ceiling, white, warm or green, one every four metres"""
+    for u in (-w/4,w/4):
+        if rn.random()<.12: continue                                                                                      # now and then one is dead
+        c=rn.choice((PALEW,PALEW,WARMW,WARMW,GREENW)); x,z=at(u,d); dress((x,y+h,z),(1.5,.10,.16),yw,13,c,em=3.2,dist=dd); lamp(x,y+h-.35,z,c,i,dd,r)
+def stack(name,b,s0,s1,lv,dout,face,bay=7.,ledge=5.,style=None,dist=None,lit=.32,shopw=1.,pw=1.5,first_on='rock',open=False,grp=None,mid=True,tm_=.55,lip=None):
+    """b: a Bank. lv: street heights. dout: where the outer piers stand. face(s,y): where the rock behind is. style(i,j) picks the bay's front.
+    It stands free of the cliff behind it, a slit off, so it can settle. lip: how far behind the foot its own rock begins; in front of that the roof of the street below is its ground"""
+    n=max(1,round((s1-s0)/bay)); g=grp or name; df=dout if callable(dout) else (lambda q:dout); STK[name]=dict(lv=lv,n=n,pt={},b=b); rn=random.Random(name); tone=[rn.choice(HOME) for _ in range(40)]; rock=first_on=='rock'
+    def props(N,ends,y,D,to):                                                                                             # steel props across the slit, pinned at both ends: they stop the wall leaning, and let it settle beside the rock
+        if int(N.rsplit('.',1)[1])%PROP: return
+        for e_,u_,s_ in ends:
+            u=u_+(.75 if not e_ else -.75); d1=face(s_,y)-df(s_)+.35
+            if d1-D<6: x,z=at(u,(D-.02+d1)/2); add('beam',f'{N}.prop{e_ or ""}',(x,y-.4,z),(d1-D+.02,.5,1.9),yw-90,on=[to,'rock'],mat=3,col=(.20,.12,.09),g=g,dist=dist,pend=to,tm='steel')
+    for i in range(n):
+        a=s0+(s1-s0)*i/n; c=s0+(s1-s0)*(i+1)/n; m=(a+c)/2; A=b.at(a,df(a)); C=b.at(c,df(c)); w=math.hypot(C[0]-A[0],C[1]-A[1]); tx,tz=(C[0]-A[0])/w,(C[1]-A[1])/w; yw=math.degrees(math.atan2(-tz,tx)); nx,nz=-tz,tx; mx_,mz_=(A[0]+C[0])/2,(A[1]+C[1])/2
+        at=lambda u,d,mx_=mx_,mz_=mz_,tx=tx,tz=tz,nx=nx,nz=nz:(mx_+tx*u+nx*d,mz_+tz*u+nz*d); hc=[tone[(i//3)%40],tone[(i*2+7)%40]]; ends=((0,-w/2,a),(1,w/2,c)) if i==n-1 else ((0,-w/2,a),)
+        for j in range(len(lv)-1):
+            y0,y1=lv[j],lv[j+1]; H=y1-y0; D=min(face(q_,y0)-df(q_) for q_ in (a,m,c))-SLIT; st=style(i,j) if style else 'L'; st=dict(F='L',B='H').get(st,st) if open else st; k=len(lv)-1-j; pt=pw+.13*k; tp=.85+.10*k; tm=tm_+.07*k; N=f'{name}.{i}.{j}'; M=f'{name}.{i}.{j-1}'
+            d0_=ledge if lip is None or j else max(ledge,max(lip(q_)-df(q_) for q_ in (a,m,c))+.15); x,z=at(0,(d0_+D)/2); fl=add('slab',N+'.floor',(x,y0-.4,z),(w+.05,.8,D-d0_),yw,on=[M+'.wall',M+'.mid'] if j and mid else [M+'.wall'] if j else [first_on],mat=2,col=PAVE,g=g,dist=dist) if j or rock else first_on; dd=P[-1]['dist'] if j or rock else dist if dist is not None else where(*at(0,2)[:1],y0+1,at(0,2)[1])
+            x,z=at(0,ledge/2); sl=add('slab',N+'.street',(x,y0-.4,z),(w+.05,.8,ledge),yw,on=([M+'.pier'] if not open else [N+'.bracket2'])+[fl] if j else [first_on],mat=2,col=PAVE,g=g,dist=dd,hinge=None if open else True) if j or (rock and lip is None) else fl; WALK.append((x,y0,z,w/2,ledge/2,yw,dd,sl))
+            f0=max(ledge+.02,d0_); f1=max(f0+3,D-.1); f=dict(L=max(ledge,d0_),F=0,H=ledge+3.5,B=ledge+3.2)[st]; hb=min(7.,H*.4) if st=='F' else 0; seed=rn.randrange(9999); hw=H-.8
+            if j==0 and rock:
+                if mid: footing(N+'.fm',b,m,df(m)+max(ledge,f),df(m)+D-.1,y0,tm+.9,g)
+                for e_,u_,s_ in ends:
+                    footing(N+f'.fw{e_ or ""}.',b,s_,df(s_)+f0,df(s_)+f1,y0,tp+1.,g)
+                    if not open: footing(N+f'.fp{e_ or ""}.',b,s_,df(s_)-.35,df(s_)+pt*.9+.35,y0,pt+.9,g)
+            for e_,u_,s_ in ends:
+                x,z=at(u_,(f0+f1)/2); add('wall',N+f'.wall{e_ or ""}',(x,y0+hw/2,z),(f1-f0,hw,tp),yw+90,on=[M+f'.wall{e_ or ""}' if j else first_on,fl],col=OLD,g=g,dist=dd)
+                if not open: x,z=at(u_,pt*.45); add('column',N+f'.pier{2 if e_ else ""}',(x,y0+hw/2,z),(pt,hw,pt*.9),yw,on=[sl],col=OLD if (i//4)%3 else CONC,g=g,dist=dd)
+            if j: props(N,ends,y0,D,fl)
+            pr=N+'.pier' if not open else fl; STK[name]['pt'][(i,j)]=(at(-w/2,0),(nx,nz),yw,y0,y1); fm=f if st=='B' else (ledge if st=='F' else f)-.12
+            if mid:                                                                                                       # the party wall in the middle of the bay
+                x,z=at(0,(fm+f1)/2); add('wall',N+'.mid',(x,y0+hw/2,z),(f1-fm,hw,tm),yw+90,on=[M+'.mid' if j else first_on,fl],col=OLD,g=g,dist=dd)
+                if st=='F' and hw-hb>1.5: x,z=at(0,(1.15+fm)/2); add('wall',N+'.midf',(x,y0+hb+(hw-hb)/2,z),(fm-1.15,hw-hb,tm),yw+90,on=[N+'.mid'],col=OLD,g=g,dist=dd)
+            ah=min(w*.5,H*.42); arch=lambda y_,h_,ri:add('beam',N+'.arch',(at(0,.55)[0],y_,at(0,.55)[1]),(w,h_,1.1),yw,on=[pr],col=CONC,arch=(w/2-pt/2,0,ri),g=g,dist=dd)
+            def rooms(tag,d0,d1,y_,h_,on_,p=()):
+                for e,nm in (((-1,'a'),(1,'b')) if mid else ((0,''),)): ww=(w-tp-tm)/2-.05 if mid else w-tp-.03; x,z=at(e*(tm/2+.025+ww/2),(d0+d1)/2); add('shell',N+f'.{tag}{nm}',(x,y_+h_/2,z),(ww,h_,d1-d0),yw,on=on_,mat=1,col=hc[e>0],em=lit,p=p,g=g,dist=dd,seed=seed+(e>0)*37)
+            if st=='F': rooms('homes',1.1,D-.05,y0+hb,hw-.25-hb,[N+'.wall']); rooms('shops',ledge,D-.05,y0,hb,[fl]); arch(y0+hb-ah/2+.4,ah+.8,ah-.1)
+            elif st=='B':
+                nf=max(4,round(H/3.7)); hu=w/2-pt/2-.9
+                for k_ in range(nf):
+                    e=1 if k_%2 else -1; d_=ledge+.9+1.5*(k_%2)
+                    for q_ in range(6): u=e*(-hu+(q_+.5)*2*hu/6); yy=y0+H*(k_+(q_+1)/6)/nf; x,z=at(u,d_); dress((x,yy-.35,z),(2*hu/6+.03,.7,1.35),yw,2,STONE,dist=dd)
+                    x,z=at(e*(hu+.45),ledge+1.6); dress((x,y0+H*(k_+1)/nf-.1,z),(1.1,.2,3.),yw,2,STONE,dist=dd); lamp(x,y0+H*(k_+1)/nf+2.4,z,WARMW,3.,dd)
+                x,z=at(0,ledge+.15); dress((x,y0+H/2,z),(w-pt,H-3,.08),yw,3,(.13,.12,.11),t=3,p=(1.7,3.7),dist=dd); arch(y1-.8-ah/2,ah,ah-.8)
+            else:
+                rooms('homes',f,D-.05,y0,hw-.25,[fl])
+                if not open and (i+j)%5!=4: arch(y1-.8-ah/2,ah,ah-.8)
+            if open and j:                                                                                                # the street hangs on three-step corbels, one from every wall
+                for e_,u_,wn in [(('','e')[e_],u_,f'wall{e_ or ""}') for e_,u_,_ in ends]+([('m',0,'mid')] if mid else []):
+                    for q_,(f1_,h0,h1) in enumerate(((.40,-6.2,-4.4),(.70,-4.4,-2.6),(.97,-2.6,-.8))): L_=ledge*f1_; x,z=at(u_,ledge-L_/2); add('beam',N+f'.bracket{q_}{e_}',(x,y0+(h0+h1)/2,z),(.8 if e_=='m' else 1.2,h1-h0,L_),yw,on=[f'{M}.{wn}'],col=CONC,g=g,dist=dd)
+            x,z=at(0,.12); dress((x,y0+.55,z),(w-(0 if open else pt),1.1,.08),yw,3,(.10,.10,.11),t=3,p=(1.7,0),dist=dd); tubes(at,yw,w,y0,ledge*.45,dd,rn,min(3.7,H-1.4))
+            if st!='B' and rn.random()<shopw: x,z=at(0,(ledge if st in 'LF' else f)-.14); dress((x,y0+1.8,z),(w-.3,3.6,.3),yw,8,WOOD,p=(w/2,),dist=dd,seed=seed); street_things(at,w,y0,ledge if st in 'LF' else f,H,yw,dd,rn)
+            facade_things(at,w,y0+(hb if st=='F' else 4.4),y1-.8,0 if st=='F' else f,yw,dd,rn)
+        y=lv[-1]; D=min(face(q_,y)-df(q_) for q_ in (a,m,c))-SLIT; props(f'{name}.{i}.{len(lv)-1}',ends,y,D,f'{name}.{i}.top'); x,z=at(0,D/2); add('slab',f'{name}.{i}.top',(x,y-.4,z),(w+.05,.8,D),yw,on=[f'{name}.{i}.{len(lv)-2}.wall'],mat=2,col=PAVE,g=g,dist=dist,walk=True); x,z=at(0,.12); dress((x,y+.55,z),(w,1.1,.1),yw,3,(.12,.12,.12),t=3,p=(1.7,0))
+    return g
+BAY=8.4; GRID={}; SLOTS=[]; SLOTS2=[]                                                                                  # every wall is cut once into lengths of whole bays, and all three cliffs use the same cuts, so that wall stands on wall
 def cut_wall(k,s0,s1,fixed,seed):
     rn=random.Random(seed); out=[]; s=s0
     for f0,n in sorted(fixed)+[(s1,0)]:
@@ -40,25 +107,66 @@ def bay_ok(k,j,s):
     if any(max(abs(p[0]),abs(p[1]),abs(q[0]),abs(q[1]))>v for v in (246.5,)) or any(math.hypot(q[0]-c[0],q[1]-c[1])<c[2]+4 for c in TOWER.values()): return False
     if any(k_==k and abs(s_-s)<h+w_ and y0<hi and y1>lo for k_,s_,w_,y0,y1 in STRIP): return False
     if kept(k,s,h,f-1.,f+12.,lo+.5,hi-.8): return False
-    return j==0 or front(k,s,lo+1)>edge(k,s,j-1)+.6 or (k,round(s),j-1) in BUILT
-def run(tag,k,j,z0,z1,lv,w=(.5,.24,.16,.10),opens=.4,lit=.36,bay=None,near=None,L=None,style=None,**kw):
-    """streets along cliff j of wall k between two z"""
-    a,b=sorted((at_z(k,z0,near),at_z(k,z1,near))); rn=random.Random(tag); T=TOPS[k]; lo=T[j-1] if j else FLOOR; q=0
+    return True
+def run(tag,k,j,z0,z1,lv,w=(.5,.24,.16,.10),opens=.4,lit=.36,near=None,style=None,**kw):
+    """streets along cliff j of wall k between two z. Each bay stands on one thing only: all on the ledge, its walls on the ledge with the street hung out in front, or all on the wall of streets below.
+    Never half on rock and half on a wall that settles: that tore every joint between the two"""
+    a,b=sorted((at_z(k,z0,near),at_z(k,z1,near))); rn=random.Random(tag); T=TOPS[k]; lo=T[j-1] if j else FLOOR; q=0; f=lambda s:front(k,s,lo+1); face=lambda s,y:inv(k,s,max(y,lo+.5)); lip=(lambda s:edge(k,s,j-1)) if j else None
+    def base(m):
+        S=(m-BAY/2,m,m+BAY/2)
+        if not j or all(f(s)>lip(s)+.6 for s in S): return 'own'
+        if min(face(s,lo+1)-lip(s) for s in S)>7.4 and max(lip(s)-f(s) for s in S)<6.8: return 'ledge'
+        return 'cliff'
     for s0,n in GRID[k]:
         if not a<=s0+n*BAY/2<=b: continue
-        op0=rn.random()<opens; i=0
+        op0=rn.random()<opens; ok=[bay_ok(k,j,s0+(e+.5)*BAY) and base(s0+(e+.5)*BAY) for e in range(n)]; i=0
         while i<n:
             e=i
-            while e<n and bay_ok(k,j,s0+(e+.5)*BAY): e+=1
-            if e>i:
-                S0,S1=s0+i*BAY,s0+e*BAY; F=[B[k].at(s,front(k,s,lo+1)) for s in np.linspace(S0,S1,4*(e-i)+1)]; Lf=sum(math.dist(a_,b_) for a_,b_ in zip(F,F[1:])); own=j and all(front(k,s,lo+1)>edge(k,s,j-1)+.6 for s in np.linspace(S0,S1,5)); nb=max(1,math.ceil(Lf/9.)) if own else e-i; lone=e-i==1; low=any((k,round(s0+(m+.5)*BAY),j-1) in OPEN for m in range(i,e)) and not own; op=op0 or low      # on a wide ledge the bays follow the front, which is longer or shorter than the wall behind it
-                if lone: SLOTS.append((k,j,s0+(i+.5)*BAY,lv)); i=e; continue      # nothing beside it to push against: plank homes instead
-                stack(f'd.{tag}{q}',B[k],S0,S1,lv,lambda s:front(k,s,lo+1),lambda s,y:inv(k,s,max(y,lo+.5)),bay=(S1-S0)/nb,style=style or mx(f'{tag}{q}',w),open=op,lit=lit,**kw); q+=1
-                for m in range(i,e):
-                    BUILT.add((k,round(s0+(m+.5)*BAY),j))
-                    if op: OPEN.add((k,round(s0+(m+.5)*BAY),j))      # a street on brackets has no piers in front, so the one above it must hang on brackets too
-            else: SLOTS.append((k,j,s0+(i+.5)*BAY,lv)); e=i+1
-            i=e
+            while e<n and ok[e] and ok[e]==ok[i]: e+=1
+            e=max(e,i+1)
+            if ok[i]=='cliff': galleries(f'{tag}{q}',k,s0+i*BAY,s0+e*BAY,lv,lit,LOOKS[tag[:3]]); q+=1; i=e; continue
+            if not ok[i]: i+=1; continue
+            if e-i<2: SLOTS.append((k,j,s0+(i+.5)*BAY,lv)); i+=1; continue                                                 # a gap one bay wide has nothing beside it to push against: plank homes instead
+            S0,S1=s0+i*BAY,s0+e*BAY; Lf=sum(math.dist(B[k].at(s,f(s)),B[k].at(s_,f(s_))) for s,s_ in zip(np.linspace(S0,S1,4*(e-i)+1),np.linspace(S0,S1,4*(e-i)+1)[1:])); nb=max(1,math.ceil(Lf/9.)) if ok[i]=='own' and j else e-i      # on a wide ledge the bays follow the front, which is longer or shorter than the wall behind it
+            ff=(lambda s,F0=TOPF.get((k,round(s0+(i+.5)*BAY),j-1),f):F0(s)+SET) if ok[i]=='wall' else f; op=op0 if ok[i]=='own' or (ok[i]=='wall' and SET<.1) else True; wide=max(5.,max(lip(s)-f(s) for s in np.linspace(S0,S1,9))+.4) if ok[i]=='ledge' else 5.
+            stack(f'd.{tag}{q}',B[k],S0,S1,lv,ff,face,bay=(S1-S0)/nb,ledge=wide,style=style or mx(f'{tag}{q}',w),open=op,lit=lit,first_on='rock' if ok[i]!='wall' else TOPAT[(k,round(s0+(i+.5)*BAY),j-1)],lip=lip if ok[i]=='ledge' else None,**({'grp':P[IX[TOPAT[(k,round(s0+(i+.5)*BAY),j-1)]]]['g']} if ONE and ok[i]=='wall' and TOPAT[(k,round(s0+(i+.5)*BAY),j-1)] in IX else {}),**kw)
+            for m in range(e-i): TOPF[(k,round(S0+(m+.5)*BAY),j)]=ff
+            if nb==e-i:
+                for m in range(nb): TOPAT[(k,round(S0+(m+.5)*BAY),j)]=f'd.{tag}{q}.{m}.top'
+            q+=1; i=e
+def ray(s_,y,k): return inv(k,s_,y)
+def galleries(tag,k,S0,S1,lv,lit,look):
+    """streets on a sheer cliff with no ledge to stand on: every street hangs on its own. Steel needles let 2.5 m into the rock, a raking strut under each down to the rock 7 m below, a deck, and homes at the back.
+    No street stands on another, so no wall is 180 m tall, and the lengths need not line up"""
+    steel,deck,strong,cols=look; n=round((S1-S0)/BAY); g='d.'+tag; b=B[k]; ys=[]
+    for y0,y1 in zip(lv,lv[1:]): ys+=[y0+(y1-y0)/2,y1] if y1-y0>12.4 else [y1]
+    ys=[y for y in ys if y<-7]; RO={}
+    for j in range(len(ys)-1,-1,-1):
+        rn=random.Random(f'{tag}{j}'); q=0; NOW={}
+        while q<n:
+            m=min(rn.choice((1,2,2,3,3,4)),n-q); near=any(l['k']==k and abs(l['y']-ys[j])<1.2 and abs(l['s']-(S0+(q+m/2)*BAY))<30 for l in LAND.values()); y=ys[j]+(0 if near else rn.choice((-1.6,-.8,0,0,.8,1.6)))
+            if not near and rn.random()<.07: q+=1; continue                                                               # a gap: bare rock, a pipe, a way for the hook
+            for i in range(q,q+m):
+                s=S0+(i+.5)*BAY; at,yw=frame(k,s); d=min(inv(k,q_,y-.2) for q_ in (s-BAY/2,s,s+BAY/2)); reach=8.-(.9 if (j+i//3)%3==0 else 0); up=min([RO.get(i_,1e9) for i_ in (i-1,i,i+1)]); NOW[i]=y
+                if up-y<5.2 or blocked(k,s,BAY/2,y-8,y+5) or kept(k,s,BAY/2,d-reach,d,y-8,y+4.6) or not free(*at(0,d-reach/2),3.4,y-6,y+4.6): NOW.pop(i); RO.get(i) and NOW.setdefault(i,RO[i]); continue
+                N=f'{g}.{i}.{j}'; wd=min(BAY,math.dist(b.at(s-BAY/2,d-reach),b.at(s+BAY/2,d-reach)),math.dist(b.at(s-BAY/2,d),b.at(s+BAY/2,d)))-.12; bm=[]
+                for q_,u_ in (('a',-2.15),('b',2.15)):
+                    f0=max(inv(k,s_,y-7.4) for s_ in (s+u_-1,s+u_+1)); fd=inv(k,s+u_,y-.9); x,z=at(u_,fd+(2.5-(fd-d)-reach)/2+0); L=reach+2.5+(fd-d); x,z=at(u_,fd+2.5-L/2); bm.append(add('beam',f'{N}.needle{q_}',(x,y-.9,z),(L,.8,.5),yw+90,on='rock',col=steel,g=N,peg=2.5,tm='steel',mat=3)); p0=at(u_,f0+.5); p1=at(u_,d-reach+1.1); x2,z2=at(u_,f0+3.1); xp,zp=at(u_,f0+.65)
+                    pipe((p0[0],y-7.4,p0[1]),(p1[0],y-1.4,p1[1]),.27,steel,3); add('raker',f'{N}.strut{q_}',((p0[0]+p1[0])/2,y-4.4,(p0[1]+p1[1])/2),(math.dist(p0,p1),.5,.5),yw+90,on='rock',col=steel,g=N,raw=[dict(kind='beam',mat='steel',cell=[2.4,9,9],**{'from':[p0[0],y-7.15,p0[1]],'to':[p1[0],y-1.25,p1[1]]},size=[.5,.5]),dict(id=f'pad.{N}{q_}',group=N,kind='wall',mat='rc',mid=[xp,y-7.4,zp],size=[1.2,1.2,1.],yaw=yw,anchor=True,cell=[9,9,9]),dict(id=f'rock.{N}{q_}',group=f'rock.{N}{q_}',kind='ground',mat='rock',mid=[x2,(y-6.2-262)/2,z2],size=[2.,y-6.2+262,4.],yaw=yw)])
+                x,z=at(0,d-reach/2+.05); fl=add('slab',N+'.deck',(x,y-.25,z),(wd,.5,reach-.1),yw,on=bm,mat=2,col=deck,g=N,walk=True); dd=P[-1]['dist']; x,z=at(0,d-reach+.1); dress((x,y+.55,z),(wd,1.1,.08),yw,3,(.10,.10,.11),t=3,p=(1.7,0),dist=dd); HD=4.2 if rn.random()<.75 else 3.4; hs=min(up-y-1.6,rn.choice((3.2,6.1,8.6,8.6)))
+                for u0,u1 in ((-1.75,1.75),(-wd/2,-2.55),(2.55,wd/2)):                                                    # homes between the struts of the street above, so they can be tall
+                    h=max(2.7,hs*rn.choice((1,1,.72))); x,z=at((u0+u1)/2,d-HD/2-.05); add('shell',f'{N}.home{u0:.0f}',(x,y+h/2,z),(u1-u0,h,HD-.1),yw,on=[fl],mat=1,col=rn.choice(cols),em=lit,g=N,dist=dd,strong=strong,seed=rn.randrange(9999)); x,z=at((u0+u1)/2,d-HD/2-.3); dress((x,y+h+.07,z),(u1-u0+.3,.14,HD+.5),yw,3,rn.choice((TIN,(.24,.12,.08))),dist=dd)
+                f=lambda u,v,at=at,d=d,reach=reach:at(u,d-reach+v); sf=reach-HD
+                if rn.random()<.62: x,z=f(0,sf-.12); dress((x,y+1.6,z),(wd-.3,3.1,.25),yw,8,WOOD,p=(wd/2,),dist=dd,seed=rn.randrange(999)); street_things(f,wd,y,sf,min(up-y,12),yw,dd,rn)
+                else: x,z=f(rn.uniform(-2,2),sf-.9); lamp(x,y+2.8,z,WARMW,4.,dd,14.); [person(*f(rn.uniform(-3,3),rn.uniform(1,sf-1))[:1],y,f(0,rn.uniform(1,sf-1))[1],rn) for _ in range(rn.random()<.4)]
+                if hs>5: grow(f,wd,y+3.4,y+hs-.2,sf,yw,dd,rn,.9,1.5)
+                if up-y<14: tubes(f,yw,wd,y,sf*.5,dd,rn,min(3.6,up-y-1.6),4.2,14.)
+                if i==q and i: x,z=f(-BAY/2+.2,1.2); dress((x,y,z),(.8,6.5,.12),yw,3,(.35,.26,.16),t=3,p=(.8,.35),dist=dd)      # a ladder to the next length
+            q+=m
+        RO.update(NOW)
+LOOKS=dict(hum=((.20,.24,.25),(.17,.18,.19),'steel',[(.30,.33,.36),(.24,.27,.30),(.36,.37,.38),(.28,.30,.29)]),spa=((.34,.35,.34),PAVE,'timber',[(.40,.44,.42),(.50,.48,.40),(.34,.42,.44),(.52,.44,.36),(.44,.50,.46)]),fou=((.24,.12,.08),(.16,.14,.13),'steel',[(.22,.19,.17),(.28,.22,.18),(.20,.20,.20),(.30,.25,.21)]),tem=((.26,.14,.08),(.22,.16,.12),'timber',[(.50,.36,.20),(.44,.30,.18),(.52,.42,.28),(.38,.28,.20)]),red=((.26,.12,.10),(.19,.17,.16),'rc_old',[(.42,.26,.20),(.36,.20,.16),(.48,.34,.26),(.44,.38,.32)]))
+LOOKS['spr']=LOOKS['spa']; LOOKS['fos']=LOOKS['fou']; LOOKS['kit']=LOOKS['tem']
+TOPAT={}; TOPF={}; ONE=int(os.environ.get('ONE','1')); SET=float(os.environ.get('SETB','0'))
 for nm_,l_ in LAND.items():                                                                                                # a landing's fin goes down past the cliffs below it: no homes there either
     ys_=[(b0,b1) for n0,*_,b0,b1 in KEEPO+KEEP if n0==f'landing {nm_}' and len(_)==5] or [(-250,l_['y'])]
     for b0,b1 in ys_: reserve(l_['k'],l_['s'],l_['w']/2+.6,b0,b1)
@@ -96,7 +204,7 @@ GOLD=(1.,.62,.20); EMBER=(1.,.36,.08); PALE=(.72,.86,1.); VIOLET=(.55,.30,1.)
 
 # ==== 1. main streets: the walls, street heights uneven on purpose, each set taking in the bridges that land on it ======
 tones((.42,.26,.20),(.36,.20,.16),(.48,.34,.26),(.30,.18,.15),(.44,.38,.32))                                             # Red Door: brick
-SR=926.2; reserve('E',957.+BAY,BAY-.1,-125,-59); reserve('E',SWITCH+2*BAY,2*BAY-.1,-185,-127); reserve('W',HEARTH+1.5*BAY,1.5*BAY-.1,-185,-141); reserve('W',COURT+3*BAY,3*BAY-.1,-139,-71); [BUILT.add((k_,round(s_+(m_+.5)*BAY),j_)) for k_,s_,n_,j_ in (('E',957.,2,1),('E',SWITCH,4,0),('W',HEARTH,3,0),('W',COURT,6,1)) for m_ in range(n_)]; None
+SR=926.2; reserve('E',957.+BAY,BAY-.1,-125,-59); reserve('E',SWITCH+2*BAY,2*BAY-.1,-185,-127); reserve('W',HEARTH+1.5*BAY,1.5*BAY-.1,-185,-141); reserve('W',COURT+3*BAY,3*BAY-.1,-139,-71); [TOPAT.__setitem__((k_,round(s_+(m_+.5)*BAY),j_),f'd.{t_}.{m_}.top') for k_,s_,n_,j_,t_ in (('E',957.,2,1,'climb'),('E',SWITCH,4,0,'switchup'),('W',HEARTH,3,0,'last'),('W',COURT,6,1,'courtup0')) for m_ in range(n_)]; None
 run('red',  'E',0,-38,66,[-186,-175,-162,-150,-137,-126],(.45,.25,.10,.20),.3); run('redm','E',1,-38,72,[-126,-117,-110,-97,-89,-77,-67,-58],(.40,.22,.13,.25),.35); run('redu','E',2,-38,72,[-58,-46,-39,-26,-14,0],(.45,.25,.15,.15),.4)
 tones((.30,.33,.36),(.24,.27,.30),(.36,.37,.38),(.28,.30,.29))                                                            # Hum Street: painted steel
 run('hum',  'E',0,-196,-66,[-186,-173,-162,-149,-138,-126],(.25,.15,.55,.05),.2,.30); run('humm','E',1,-196,-42,[-126,-113,-102,-94,-81,-72,-58],(.3,.1,.55,.05),.45,.30); run('humu','E',2,-196,-42,[-58,-46,-35,-27,-13,0],(.3,.1,.55,.05),.6,.30)

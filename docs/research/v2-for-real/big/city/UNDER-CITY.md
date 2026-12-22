@@ -50,6 +50,33 @@ district is finished: none has its forty rooms, its boss place or its full mess.
 Not begun anywhere: second ways round, flood floors, tunnel shops, going dark
 one district at a time, the daylight check.
 
+### Being rebuilt now: the walls of streets
+
+**Read this before the table below. The table is from the first model, and some
+of its passes were false.** The feet of the upper stacks made blocks of rock in
+the tester that ran straight down behind the lower stacks. The lower floors
+gripped that rock. It was a support that isn't there.
+
+With it taken away, a wall of streets 180 m tall and 13 m deep, free beside the
+rock, falls at normal load. So on the sheer cliffs each street now hangs on its
+own: two steel beams let 2.5 m into the rock, and a strut under each one.
+
+The new figures are from the old fast tester, at normal load, in one block size.
+Nothing here is finished.
+
+| Part, tested together                | Fell / blocks |
+|--------------------------------------|---------------|
+| Red Door terraces, climb             | 0 / 1406      |
+| Coffin Row                           | 0 / 1712      |
+| Temple, court, Kitchen Line          | 367 / 3813    |
+| Hum Street, switch hall              | 1881 / 2573   |
+| Foundry walls, hearth                | 2324 / 3120   |
+| Foundry south walls                  | 2218 / 3798   |
+| Sparrow Town, first walls            | 2735 / 4752   |
+| Sparrow Town, second walls           | 1540 / 2991   |
+
+First picture: `shots/un-red-door.jpg`, a street in the Red Door terraces.
+
 ### Test results
 
 All of these were run after both faults in `teststand.py` were fixed. The

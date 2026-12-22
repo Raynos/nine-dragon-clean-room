@@ -9,7 +9,7 @@ LOOK=dict(
  rain=dict(sun=(.3,.9,.3),sc=(0,0,0),top=(.62,.80,1.02),hor=(.70,.86,1.02),fog=(.0010,.0026,80),ex=.95,vg=1.5),
  flat=dict(sun=(.34,.80,.50),sc=(2.6,2.4,2.1),top=(.45,.55,.7),hor=(.8,.84,.9),fog=(.0001,.0001,70),ex=.62,vg=1.0,dl=.35))
 CAM={}
-GENTLE=(_ROOT+'/gentle-pic')
+GENTLE=(_ROOT+'/gentle')
 def glyphs():
     from PIL import ImageDraw, ImageFont
     out=b''; F=ImageFont.truetype('/System/Library/Fonts/STHeiti Medium.ttc',30)
