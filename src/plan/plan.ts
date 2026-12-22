@@ -1,6 +1,15 @@
 // The plan of the city: what there is, and what each thing rests on. Nobody writes a height, except for a street on the ground.
 // Every other height is worked out from what the thing stands on (compile.ts), so a thing that rests on nothing cannot be built.
 // Metres: x east, z south, y up from 0 to 500. Screens show -250 to 250 (height.ts).
+//
+// What is refused most, and what to write instead (each refusal says it too):
+//   a thin tower or slab: a typhoon tips 60 x 10 m over at 20 storeys, and 15 x 15 m at 30. On rock write `sunk`, the metres its foot is
+//     let in: the refusal says how many. It holds rock only. Or make it wider
+//   tall legs under a bridge: a typhoon tips each pair by itself. A deck holds their heads only when it is short for its width (concrete 20
+//     times, steel 30). Set the legs wider apart or make them thicker
+//   a house on soil or fill near a slope: at the top of a 40 degree bank soil carries a fifteenth of what it carries on the flat. Set it
+//     back three times its own width, hold the bank with a wall, or stand it on rock
+//   timber is bolted down by itself, and small stalls stand. More than two storeys of it, or a long side to the wind, still go over
 import type { Earth } from '../fall/materials';
 
 /** 'ground' | 'roof:<building>' | 'floor:<building>@<storey>' | 'span:<span>' | 'shelf:<shelf>' | 'hall:<hall>' (its floor) | 'pier:<span>' | 'arch:<arch>' (the ground past its feet).

@@ -1,14 +1,15 @@
-// The seven ways a checker made falling things stand, and a maker of random plans that looks for the next one (cheats.ts).
-// More of those: CHEATS=1000 npx vitest run tests/fall/cheats.test.ts --maxWorkers 2
+// The ways a checker made falling things stand, and a maker of random plans that looks for the next one (cheats.ts).
+// More of those: CHEATS=1000 node tools/test.mjs tests/fall/cheats.test.ts
 import { describe, expect, it } from 'vitest';
 import { settle } from '../../src/fall/graph';
 import { tips } from '../../src/fall/steady';
 import { compile } from '../../src/plan/compile';
+import { five } from '../../src/plan/five';
 import type { Cable, Plan, Span } from '../../src/plan/plan';
 import { all, cheats, dice, numbers } from './cheats';
 import { house, plan, rules, why } from './plans';
 
-const says = (p: Plan): string => [...new Set(rules(p))].sort().join(' '), MANY = Number(process.env.CHEATS ?? 60);
+const says = (p: Plan): string => [...new Set(rules(p))].sort().join(' '), told = (p: Plan): string => compile(p).faults.map((f) => `${f.what} [${f.rule}]: ${f.why}`).join('\n'), MANY = Number(process.env.CHEATS ?? 60);
 const track = (o: Partial<Span>, piers: object, more: Partial<Plan> = {}): Plan => plan({ ground: (x) => x < 0 || x > 60 ? 20 : 0, streets: [-3, 63].map((x, i) => ({ id: `s${i}`, line: [[x, -12], [x, 12]] as [number, number][], wide: 6, on: 'ground' })), spans: [{ id: 'deck', from: 'street:s0', to: 'street:s1', line: [[0, 0], [60, 0]], wide: 12.8, mat: 'steel', deep: 1.5, piers: { every: 10, wide: 2, across: 3, mat: 'steel', on: 'ground', ...piers }, ...o }], ...more });
 const cliff = (x: number): number => x < 0 ? 200 : 100, shelf = { id: 'row', line: [[0, 0], [0, 40]] as [[number, number], [number, number]], y: 170, out: 7, mat: 'concrete', held: 'strut' as const, off: 6, thick: .8 };
 
@@ -54,6 +55,31 @@ describe('5 to 7: a support is what is really there', () => {
     const p = (o: Partial<Cable>, more: Partial<Plan> = {}): Plan => plan({ buildings: [house({ id: 'a', storeys: 10 }), house({ id: 'b', foot: [120, 0, 140, 20], storeys: 10 }), ...more.buildings ?? []], ground: more.ground ?? (() => 0), cables: [{ id: 'k', from: 'a@roof', to: 'b@roof', ropes: 2, thick: .08, sag: 5, load: 4, ...o }] });
     expect(says(p({}))).toBe(''); expect(says(p({}, { buildings: [house({ id: 'mid', foot: [60, 0, 80, 20], storeys: 12 })] }))).toBe('shared'); expect(says(p({}, { buildings: [house({ id: 'low', foot: [60, 0, 80, 20], storeys: 7 })] }))).toBe(''); expect(says(p({}, { ground: (x) => x > 40 && x < 80 ? 60 : 0 }))).toBe('shared'); expect(says(p({ sag: 60 }, { ground: () => 100 }))).toBe('shared');
   });
+});
+
+describe('8: the wind tips what a bridge stands on', () => {
+  const train = (thick: number): Plan => { const p = five.train(); (p.spans[0].piers as { legs: { thick: number } }[])[0].legs.thick = thick; return p; };
+  it('the railway on legs of 1.5 and 2 m falls across the line, and on 3 m it stands', () => { for (const w of [1.5, 2]) expect(told(train(w)), `${w} m`).toMatch(/typhoon tips railway\/pier2 over across the line/); expect(told(train(3))).toBe(''); });
+  const via = (long: number, high: number, across: number, wide = 8): Plan => plan({ ground: (x) => x < 0 || x > long ? high : 0, streets: [-3, long + 3].map((x, i) => ({ id: `s${i}`, line: [[x, -12], [x, 12]] as [number, number][], wide: 6, on: 'ground' })), spans: [{ id: 'd', from: 'street:s0', to: 'street:s1', line: [[0, 0], [long, 0]], wide, mat: 'steel', deep: 1.5, piers: { every: 25, wide: 3, across, mat: 'concrete', on: 'ground' } }] });
+  it('a deck holds the heads of narrow piers only where it is short for its width', () => { expect(told(via(50, 40, 2.5))).toBe(''); expect(told(via(400, 40, 2.5))).toMatch(/too slender to hold its head/); expect(told(via(400, 40, 9))).toBe(''); });
+  it('what the wind does to a bridge on a bridge, or to houses on one, comes down on the lowest piers too', () => {
+    const homes = (storeys: number): Plan => { const p = via(400, 40, 9, 12); return { ...p, buildings: [house({ id: 'homes', foot: [150, -5, 250, 5], bay: 5, on: 'span:d', storeys, mat: 'steel' })] }; };
+    expect(told(homes(1))).toBe(''); expect(rules(homes(8))).toContain('tips');
+  });
+});
+
+describe('9: loose earth at the top of its own slope', () => {
+  const bank = (is: 'soil' | 'fill' | 'rock', degrees: number, storeys: number, gap: number): Plan => plan({ earth: () => [{ is, deep: 80 }], ground: (x) => 100 - Math.min(40, Math.max(0, (x - 20 - gap) * Math.tan(degrees * Math.PI / 180))), buildings: [house({ id: 't', foot: [0, 0, 20, 20], storeys })] });
+  it('carries a house well back from the edge, and not at it', () => { for (const [is, deg, n] of [['soil', 40, 20], ['soil', 40, 12], ['soil', 30, 20], ['soil', 20, 20], ['fill', 30, 8]] as const) { expect(told(bank(is, deg, n, 1)), `${is} ${deg}`).toMatch(/so near the edge of a slope/); if (n < 20) expect(told(bank(is, deg, n, 65)), `${is} ${deg}`).toBe(''); } expect(told(bank('soil', 20, 4, 1))).toBe(''); expect(told(bank('rock', 40, 20, 6))).toBe(''); });
+  it('nor with its foot on the slope', () => { expect(told(plan({ earth: () => [{ is: 'soil', deep: 80 }], ground: (x) => Math.max(0, 60 - x * .84), buildings: [house({ id: 't', foot: [0, 0, 20, 20], storeys: 20 })] }))).toMatch(/so near the edge of a slope/); });
+  it('a kerb is not a cliff', () => { expect(told(plan({ earth: () => [{ is: 'soil', deep: 80 }], ground: (x) => x < 21 ? 100 : 99.5, buildings: [house({ id: 't', foot: [0, 0, 20, 20], storeys: 8 })] }))).toBe(''); });
+});
+
+describe('light things are bolted down, and the wind can still beat the bolts', () => {
+  const hut = (foot: [number, number, number, number], storeys: number, o: object = {}): Plan => plan({ buildings: [house({ id: 'hut', foot, storeys, mat: 'timber', bay: 4, storey: 2.8, ...o })] });
+  it('stalls and huts stand, tall ones go over', () => { for (const [f, n] of [[[0, 0, 2, 2], 1], [[0, 0, 4, 4], 1], [[0, 0, 3, 30], 1], [[0, 0, 8, 8], 2]] as const) expect(told(hut([...f], n)), `${f}`).toBe(''); for (const f of [[0, 0, 2, 2], [0, 0, 3, 30]] as const) expect(told(hut([...f], 2)), `${f}`).toMatch(/typhoon tips it over/); });
+  it('and in fill the bolts hold less', () => { expect(told({ ...hut([0, 0, 2, 2], 1), earth: () => [{ is: 'fill', deep: 40 }] })).toMatch(/typhoon tips it over/); });
+  it('a thin tower or slab is told how deep to let its foot in, and then it stands', () => { for (const [f, n] of [[[0, 0, 60, 10], 20], [[0, 0, 15, 15], 30]] as const) { const p = (sunk?: number): Plan => plan({ buildings: [house({ id: 't', foot: [...f], storeys: n, sunk })] }), deep = Number(/Let its foot ([\d.]+) m into the rock/.exec(told(p()))?.[1]); expect(deep, `${f}`).toBeGreaterThan(0); expect(told(p(deep)), `${f}, ${deep} m`).toBe(''); } });
 });
 
 describe('numbers', () => {

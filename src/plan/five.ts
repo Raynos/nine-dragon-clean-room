@@ -36,7 +36,7 @@ function mainTower(): { buildings: Building[]; streets: Street[] } {
   for (let j = 0; j + 1 < LEVELS.length; j++) {
     const tall = LEVELS[j + 1] - LEVELS[j], storeys = Math.round(tall / 3.5), voids: Void[] = [];
     for (let i = 0; i < AROUND; i++) voids.push(i % 3 === 2 ? { bays: [i, 0, i + 1, 3], from: 0, to: storeys - 1, why: 'open to the well' } : { bays: [i, 1, i + 1, 3], from: 0, to: j ? storeys - 1 : 2, why: 'the street goes through' });
-    buildings.push({ id: `main ${j}`, ring, on: j ? `roof:main ${j - 1}` : 'ground', storeys, storey: tall / storeys, bay: 3, mat: j < 5 ? 'walled' : 'concrete', voids });
+    buildings.push({ id: `main ${j}`, ring, on: j ? `roof:main ${j - 1}` : 'ground', storeys, storey: tall / storeys, bay: 3, mat: j === 5 ? 'concrete' : 'walled', voids });
     streets.push({ id: `ring ${LEVELS[j + 1]}`, line: circle(MID, 38), wide: 5.4, on: `roof:main ${j}` });
   }
   buildings.push({ id: 'main rim', ring: { ...ring, in: 41 }, on: `roof:main ${LEVELS.length - 2}`, storeys: 1, storey: 3, bay: 3, mat: 'walled' });
@@ -60,9 +60,9 @@ export const five: Record<'main tower' | 'great arch' | 'train' | 'Red Door' | '
     streets: [{ id: 'west tunnel', line: [[-206.5, -5, up(28)], [-206.5, 4, up(28)]], wide: 6, on: 'ground' }, { id: 'east tunnel', line: [[204.5, -5, up(28)], [204.5, 4, up(28)]], wide: 6, on: 'ground' }, { id: 'rails', line: [[-200, -.7], [198, -.7]], wide: 7, on: 'span:railway' }],
     spans: [{
       id: 'railway', from: 'street:west tunnel', to: 'street:east tunnel', line: [[-204, -.7], [202, -.7]], wide: 8, mat: 'truss', deep: 6,
-      piers: [{ at: [-179, -146, -95, 95, 146, 186].map((x) => x + 204), on: 'ground', wide: 10, across: 14, mat: 'concrete', legs: { thick: 3, every: 20 } }, { at: [-46.1, 50.1].map((x) => x + 204), on: 'roof:main rim', wide: 2.4, across: 4, mat: 'steel' }],
+      piers: [{ at: [-179, -146, -95, 95, 146, 186].map((x) => x + 204), on: 'ground', wide: 10, across: 14, mat: 'concrete', legs: { thick: 3, every: 20 } }, { at: [-44.5, 48.5].map((x) => x + 204), on: 'roof:main rim', wide: 2.8, across: 16, mat: 'concrete', legs: { thick: 2.8, every: 26 } }],
     }],
-    rakers: [{ id: 'leaning legs', under: 'railway', on: 'roof:main rim', wide: 2.4, mat: 'steel', legs: [[-1, -1], [-1, 1], [1, -1], [1, 1]].map(([e, n]) => ({ foot: [2 + e * 46, -.7 + n * 6.6] as [number, number], head: 204 + 2 + e * 17 })) }],
+    rakers: [{ id: 'leaning legs', under: 'railway', on: 'roof:main rim', wide: 2.4, mat: 'steel', legs: [[-1, -1], [-1, 1], [1, -1], [1, 1]].map(([e, n]) => ({ foot: [2 + e * 42.4, -.7 + n * 6.6] as [number, number], head: 204 + 2 + e * 17 })) }],
   }]),
 
   // 24 by 14 m from -58 to -8, alone on its shelf, with a theatre two storeys high in its west end

@@ -42,10 +42,12 @@ export interface Graph {
   /** named heights: streets and lobbies */ levels: Map<string, number>; owners: Map<string, number[]>;
   /** who touches whom, for finding what a blast can change */ near: Map<string, Set<string>>;
   /** storeys of houses, highest first, and how deep each house is let into the rock: for tipping */ storeys: number[][]; sunk: Map<string, number>;
-  /** cables and arches that pull or push sideways on a building, t, for as long as their frame stands */ pulls: { on: number; frame: number; x: number; z: number; /** where. Without it x and z are tonne-metres: a load that hangs beside the wall */ y?: number }[];
+  /** cables and arches that pull or push sideways on a building, t, for as long as their frame stands */ pulls: { on: number; frame: number; /** instead of a frame: one piece */ by?: number; x: number; z: number; /** where. Without it x and z are tonne-metres: a load that hangs beside the wall */ y?: number }[];
   /** true when the plan was refused and this was made all the same, for a developer's blast test. Never published */ refused: boolean;
 }
 
+/** is what pulls there still there? */
+export const pulling = (g: Graph, st: State, q: Graph['pulls'][0]): boolean => !!st.stands[q.by ?? g.frames[q.frame].ids[0]];
 /** how a piece stands. The order matters: only the first two may hold up something beside them */
 export const Mode = { None: 0, Bears: 1, Between: 2, Across: 3, Hangs: 4 } as const;
 export interface State {
@@ -61,7 +63,12 @@ export const copy = (s: State): State => ({ stands: s.stands.slice(), mode: s.mo
 export const HOLD = .25;
 const EPS = 1e-4;
 
-/** One pass up, one pass down. `only`: just these layers, for a blast that can change nothing else (touched) */
+/** for each layer, the layers with something in them that rests on it or is let into it. Asked for once a graph is whole, so that no blast waits for it */
+const rests = new WeakMap<Graph, Set<number>[]>();
+export function above(g: Graph): Set<number>[] { let a = rests.get(g); if (!a) { a = g.layers.map(() => new Set()); rests.set(g, a); for (const p of g.pieces) for (const q of [...p.on, ...p.side]) if (q >= 0 && g.pieces[q].layer !== p.layer) a[g.pieces[q].layer].add(p.layer); } return a; }
+
+/** One pass up, one pass down. `only`: just these layers, upwards, on top of `into`. What rests on them from other layers weighs on
+ *  them as it did, and what lies under them is left alone: right as long as nothing at the border has changed (judge.ts looks) */
 export function solve(g: Graph, dead: Uint8Array, into?: State, only?: readonly number[]): State {
   const { pieces: P, layers } = g, st = into ?? fresh(g), { stands, mode, load, used, past, by, share } = st;
   st.over = []; st.overFrames = [];
@@ -79,14 +86,14 @@ export function solve(g: Graph, dead: Uint8Array, into?: State, only?: readonly 
     const out = rest.filter((i) => hangs(g, dead, st, i)); for (const i of out) { stands[i] = 1; mode[i] = Mode.Hangs; }
   }
   for (const l of order) for (const i of layers[l]) load[i] = stands[i] ? P[i].dead + P[i].live : 0;
-  for (let o = order.length - 1; o >= 0; o--) {
-    const ids = layers[order[o]], pass = (m: number): void => { for (const i of ids) if (mode[i] === m) for (let c = i * 4; c < i * 4 + 4; c++) if (by[c] >= 0) load[by[c]] += load[i] * share[c]; };
+  const mine = only && new Set(only), down = mine ? [...new Set([...only, ...only.flatMap((l) => [...above(g)[l]])])].sort((a, b) => a - b) : order, takes = (q: number): boolean => !mine || mine.has(P[q].layer);
+  for (let o = down.length - 1; o >= 0; o--) {
+    const ids = layers[down[o]], asked = !mine || mine.has(down[o]), pass = (m: number): void => { for (const i of ids) if (mode[i] === m) for (let c = i * 4; c < i * 4 + 4; c++) if (by[c] >= 0 && takes(by[c])) load[by[c]] += load[i] * share[c]; };
     pass(Mode.Hangs); pass(Mode.Across); pass(Mode.Between);
     for (const i of ids) if (mode[i] === Mode.Bears) {
-      const p = P[i]; if (load[i] > g.cap[i] + EPS) st.over.push(i);
-      if (p.frame >= 0) st.frameLoad[p.frame] += load[i];
+      const p = P[i]; if (asked) { if (load[i] > g.cap[i] + EPS) st.over.push(i); if (p.frame >= 0) st.frameLoad[p.frame] += load[i]; }
       let sum = 0; for (let c = 0; c < p.on.length; c++) if (stands[p.on[c]]) sum += weight(p, c);
-      if (sum) for (let c = 0; c < p.on.length; c++) if (stands[p.on[c]]) load[p.on[c]] += load[i] * weight(p, c) / sum;
+      if (sum) for (let c = 0; c < p.on.length; c++) if (stands[p.on[c]] && takes(p.on[c])) load[p.on[c]] += load[i] * weight(p, c) / sum;
     }
   }
   for (let f = 0; f < g.frames.length; f++) if (st.frameLoad[f] > g.frameCap[f] + EPS) st.overFrames.push(f);

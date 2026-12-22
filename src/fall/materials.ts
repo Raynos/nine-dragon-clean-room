@@ -48,6 +48,12 @@ export type Earth = 'rock' | 'dense' | 'soil' | 'fill';
 export const EARTH: Record<Earth, { bed: number; lean: number }> = {
   rock: { bed: 500, lean: 90 }, dense: { bed: 50, lean: 45 }, soil: { bed: 30, lean: 40 }, fill: { bed: 10, lean: 30 },
 };
+/** loose ground at the edge of a slope carries less: what is under the foot can go sideways (Hansen: 1 less half the slope, five times
+ *  over). The slope is felt this many times the width of the foot away, for a foot up to `wide` metres */
+export const BANK = { feel: 3, wide: 20, carries: (slope: number): number => Math.max(0, 1 - .5 * slope) ** 5 };
+/** light things are bolted down to what they stand on, by one common ground screw or anchor for each m² of foot: t that the wind has to pull
+ *  up there. In poorer ground they hold less, as its strength does. Enough for a stall 2 m square and one storey high, not for two */
+export const BOLTED: Record<string, number> = { timber: 1.2 };
 /** t/m³ */
 export const ROCK = 2.6, CONCRETE = 2.5;
 /** an arch: how long for its depth. Then how flat, how long for its width, and how hard its foot or a hall's roof presses on rock (t/m²) */
