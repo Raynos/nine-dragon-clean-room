@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T11:36:00.789939+00:00",
+  "updated": "2026-12-22T11:44:27.370816+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -12489,10 +12489,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lower-city-signage",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-azure-wake-lower-city-cobalt-inn-lightbox-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lower-city-signage"
+      ]
     },
     {
       "id": "lower-city-signage.gooseneck-pendant-lamp",
@@ -12524,10 +12527,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lower-city-signage",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-amber-fold-16-printed-lantern-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lower-city-signage"
+      ]
     },
     {
       "id": "lower-city-signage.corrugated-steel-window-shade",
@@ -17189,10 +17195,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone decorative prototype; not approved quality, no operational mechanics.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sky-docks-logistics",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-harbor-gull-no16-dock-stores-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sky-docks-logistics"
+      ]
     },
     {
       "id": "social-tea-room.felt-social-tile-table",
@@ -18643,10 +18652,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-v1",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-marigold-carp-market-serving-plate-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-v1"
+      ]
     },
     {
       "id": "ceramics-v1.indigo-dinner-plate",
@@ -19999,10 +20011,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barracks-residential",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-laurel-linen-visor-quarters-towel-rack",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barracks-residential"
+      ]
     },
     {
       "id": "barracks-residential.wash-counter",
@@ -20627,10 +20642,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/visitor-hospitality",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-snowfinch-cloud-terrace-tea-service-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/visitor-hospitality"
+      ]
     },
     {
       "id": "visitor-hospitality.shade-curtain",
@@ -20644,10 +20662,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/visitor-hospitality",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-cloud-heron-veil-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/visitor-hospitality"
+      ]
     },
     {
       "id": "visitor-hospitality.visitor-ticket-desk",
@@ -21153,10 +21174,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village-paper-omen-swallow-kite-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village"
+      ]
     },
     {
       "id": "kite-village.painted-koi-kite",
@@ -30911,6 +30935,169 @@
     }
   ],
   "packs": [
+    {
+      "name": "Cloud Heron Terrace Veil · Cloud Terrace",
+      "desc": "Original-fit wall shade with an original blue heron screenprint, woven folds, stitched edge, actual doubled cloth and seven open hanging rings on a bronze-trimmed timber pole. Three validated mesh tiers, editable source, and sharp native image comparisons with the SHA-identical historical source export. Static scenery only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-cloud-heron-veil-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cloud-terrace-cloud-heron-veil-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cloud-terrace-cloud-heron-veil-v2-2.webp",
+        "previews/ultra-cloud-terrace-cloud-heron-veil-v2-3.webp",
+        "previews/ultra-cloud-terrace-cloud-heron-veil-v2-4.webp",
+        "previews/ultra-cloud-terrace-cloud-heron-veil-v2-5.webp",
+        "previews/ultra-cloud-terrace-cloud-heron-veil-v2-6.webp",
+        "previews/ultra-cloud-terrace-cloud-heron-veil-v2-7.webp",
+        "previews/ultra-cloud-terrace-cloud-heron-veil-v2-8.webp",
+        "previews/ultra-cloud-terrace-cloud-heron-veil-v2-9.webp",
+        "previews/ultra-cloud-terrace-cloud-heron-veil-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Marigold Carp • West Market ochre serving plate",
+      "desc": "P1 West Market tabletop ceramic: original twin-carp painted ochre slip, true shallow serving bowl profile, rolled glaze apron and a separate recessed kiln ring. Exact archived LOD2 footprint and three verified runtime LODs with native tabletop before/afters.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-marigold-carp-market-serving-plate-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ceramics-marigold-carp-market-serving-plate-v2-1.webp",
+      "morePreviews": [
+        "previews/ceramics-marigold-carp-market-serving-plate-v2-2.webp",
+        "previews/ceramics-marigold-carp-market-serving-plate-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Lower City • Azure Wake inn blade",
+      "desc": "Exact original cobalt inn lightbox with a custom Chinese and Latin waterbird nameplate, selective baked emissive details, a rolled bronze inset and two open wrought mounts. Three validated geometry tiers reproduce the historic plate datum and full projection. Ten labeled native WebGL renders include same-camera true archived original. Walls, scale and entrance are proof-only; decorative static art, no gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-azure-wake-lower-city-cobalt-inn-lightbox-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-azure-wake-lower-city-cobalt-inn-lightbox-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-azure-wake-lower-city-cobalt-inn-lightbox-v2-2.webp",
+        "previews/ultra-azure-wake-lower-city-cobalt-inn-lightbox-v2-3.webp",
+        "previews/ultra-azure-wake-lower-city-cobalt-inn-lightbox-v2-4.webp",
+        "previews/ultra-azure-wake-lower-city-cobalt-inn-lightbox-v2-5.webp",
+        "previews/ultra-azure-wake-lower-city-cobalt-inn-lightbox-v2-6.webp",
+        "previews/ultra-azure-wake-lower-city-cobalt-inn-lightbox-v2-7.webp",
+        "previews/ultra-azure-wake-lower-city-cobalt-inn-lightbox-v2-8.webp",
+        "previews/ultra-azure-wake-lower-city-cobalt-inn-lightbox-v2-9.webp",
+        "previews/ultra-azure-wake-lower-city-cobalt-inn-lightbox-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Harbor Gull No.16 Dock Stores · Sky Docks",
+      "desc": "Original-fit static dock equipment rack with weathered ocean enamel, discrete slatted floors, cross braces, loaded repair cases, shaped canvas sacks and original dispatch plates. Three validated mesh tiers, editable source, and sharp matched native archive and quay views. Standalone art; no gameplay or integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-harbor-gull-no16-dock-stores-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sky-docks-harbor-gull-no16-dock-stores-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sky-docks-harbor-gull-no16-dock-stores-v2-2.webp",
+        "previews/ultra-sky-docks-harbor-gull-no16-dock-stores-v2-3.webp",
+        "previews/ultra-sky-docks-harbor-gull-no16-dock-stores-v2-4.webp",
+        "previews/ultra-sky-docks-harbor-gull-no16-dock-stores-v2-5.webp",
+        "previews/ultra-sky-docks-harbor-gull-no16-dock-stores-v2-6.webp",
+        "previews/ultra-sky-docks-harbor-gull-no16-dock-stores-v2-7.webp",
+        "previews/ultra-sky-docks-harbor-gull-no16-dock-stores-v2-8.webp",
+        "previews/ultra-sky-docks-harbor-gull-no16-dock-stores-v2-9.webp",
+        "previews/ultra-sky-docks-harbor-gull-no16-dock-stores-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Paper Omen • Kite Village fixed swallow display",
+      "desc": "P1 Kite Village swallow kite: hand-painted indigo and sun-colored textile, fixed reverse bamboo ribs, shaped separate streamers and two rooted timber supports. Three verified LODs, exact original KV02 envelope, and showroom evidence beside signed original diamond and koi.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village-paper-omen-swallow-kite-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/kite-village-paper-omen-swallow-kite-v2-1.webp",
+      "morePreviews": [
+        "previews/kite-village-paper-omen-swallow-kite-v2-2.webp",
+        "previews/kite-village-paper-omen-swallow-kite-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Visor Barracks • Laurel Linen No. 53 towel rack",
+      "desc": "Standalone exact P1 Visor Barracks resident towel rack. Three physically double-faced woven towels with shaped folds, each with discrete fabric hanger eye, mounted brass pegs and varnished laurel rail. Exact original scale and authentic archived room placement in matched native proof. No cloth simulation, collision or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-laurel-linen-visor-quarters-towel-rack",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-laurel-linen-visor-quarters-towel-rack-1.webp",
+      "morePreviews": [
+        "previews/ultra-laurel-linen-visor-quarters-towel-rack-2.webp",
+        "previews/ultra-laurel-linen-visor-quarters-towel-rack-3.webp",
+        "previews/ultra-laurel-linen-visor-quarters-towel-rack-4.webp",
+        "previews/ultra-laurel-linen-visor-quarters-towel-rack-5.webp",
+        "previews/ultra-laurel-linen-visor-quarters-towel-rack-6.webp"
+      ]
+    },
+    {
+      "name": "Eighteen Steps • Amber Fold 16 printed paper lantern",
+      "desc": "Exact-fit remaster of the original wall-hung snack lantern. Four folded amber paper faces, retained bilingual Snacks front, new Tea side print, timber cage with actual internal space, subtly emissive paper and interleaved individually closed bronze suspension links. Verified three detail tiers and native WebGL same-camera comparisons against the byte-identical historic source replay. No game integration; stage point lights and surroundings are excluded.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-amber-fold-16-printed-lantern-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-eighteen-steps-amber-fold-16-printed-lantern-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-eighteen-steps-amber-fold-16-printed-lantern-v2-2.webp",
+        "previews/ultra-eighteen-steps-amber-fold-16-printed-lantern-v2-3.webp",
+        "previews/ultra-eighteen-steps-amber-fold-16-printed-lantern-v2-4.webp",
+        "previews/ultra-eighteen-steps-amber-fold-16-printed-lantern-v2-5.webp",
+        "previews/ultra-eighteen-steps-amber-fold-16-printed-lantern-v2-6.webp",
+        "previews/ultra-eighteen-steps-amber-fold-16-printed-lantern-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Cloud Terrace • Snowfinch tea service",
+      "desc": "Exact original visitor-hospitality portable tray remaster: a hand-inlaid walnut carrier with true open cast loops, a fired celadon pot with recessed decorative spout bore, and three separately glazed open-cavity cups. Original 60 cm tabletop footprint retained. Three validated details, editable deterministic source and labeled same-camera native WebGL against the authentic archived replay. Table and terrace shown for scale only; no gameplay integration or fluids.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-snowfinch-cloud-terrace-tea-service-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-snowfinch-cloud-terrace-tea-service-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-snowfinch-cloud-terrace-tea-service-v2-2.webp",
+        "previews/ultra-snowfinch-cloud-terrace-tea-service-v2-3.webp",
+        "previews/ultra-snowfinch-cloud-terrace-tea-service-v2-4.webp",
+        "previews/ultra-snowfinch-cloud-terrace-tea-service-v2-5.webp",
+        "previews/ultra-snowfinch-cloud-terrace-tea-service-v2-6.webp",
+        "previews/ultra-snowfinch-cloud-terrace-tea-service-v2-7.webp",
+        "previews/ultra-snowfinch-cloud-terrace-tea-service-v2-8.webp",
+        "previews/ultra-snowfinch-cloud-terrace-tea-service-v2-9.webp",
+        "previews/ultra-snowfinch-cloud-terrace-tea-service-v2-10.webp"
+      ]
+    },
     {
       "name": "Silt Ledger • Pile Forest board-formed concrete pier",
       "desc": "P1 Pile Forest concrete pier with damp board-formed weathering, true geometric spall relief and visible aggregate, closed cap and a fictional bilingual inspection plaque. Exact legacy footprint and anchor; three verified LODs, native views with unchanged neighboring modules.",
