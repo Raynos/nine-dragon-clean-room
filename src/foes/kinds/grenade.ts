@@ -56,7 +56,7 @@ class Grenade implements Mind {
     }
     this.ball = { from: { ...spot, y: spot.y + 0.1 }, to, t: 0, air: Math.max(0.1, Math.min(0.45, left - 0.05)), back: true };
     act.tell.spot = to;
-    f.fight.freeze(3);
+    f.fight.freeze(3); // (the ball, not the thrower: only he is held)
     f.fight.emit({ type: 'sever', foe: f, at: { ...spot } });
   }
   strike(act: Act): boolean {
