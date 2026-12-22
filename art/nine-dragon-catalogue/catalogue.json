@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T10:53:25.942983+00:00",
+  "updated": "2026-12-22T10:58:32.522782+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -16640,10 +16640,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/roof-services-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-water-tower-village-rain-archive-06-vertical-tank-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/roof-services-v2"
+      ]
     },
     {
       "id": "roof-services-v2.panel-reservoir",
@@ -17030,10 +17033,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone decorative prototype; not approved quality, no operational mechanics.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sky-docks-logistics",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hawthorn-handtruck-padded-dock-truck",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sky-docks-logistics"
+      ]
     },
     {
       "id": "sky-docks-logistics.helical-rope-coils",
@@ -17282,10 +17288,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/print-stationery",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/print-stationery-vesper-press-guarded-exhibit-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/print-stationery"
+      ]
     },
     {
       "id": "print-stationery.paper-roll-rack",
@@ -17405,10 +17414,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/print-stationery",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-dawn-dispatch-08-press-consignments-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/print-stationery"
+      ]
     },
     {
       "id": "print-stationery.card-and-envelope-stand",
@@ -18104,10 +18116,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/record-shop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-amber-harmonics-acoustic-display-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/record-shop"
+      ]
     },
     {
       "id": "record-shop.counter-and-sleeve-display",
@@ -19163,10 +19178,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/instrument-artisan",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/instrument-artisan-clear-string-waiting-bench-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/instrument-artisan"
+      ]
     },
     {
       "id": "pile-forest.steel-lattice-column",
@@ -20526,10 +20544,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/visitor-hospitality",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-skylark-cloud-terrace-visitor-ticket-desk",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/visitor-hospitality"
+      ]
     },
     {
       "id": "tea-terraces-landscape.curved-tiered-planters",
@@ -30764,6 +30785,140 @@
     }
   ],
   "packs": [
+    {
+      "name": "Vesper Press • Sealed print shop exhibit",
+      "desc": "P1 Studio Nine static enclosed print-shop display. Patinated cast enamel, three cherry drawers, bilingual exhibit badge and a fixed paper sample on the sealed prop. Exact PS02 archive fit and three native verified LODs; no operational parts.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/print-stationery-vesper-press-guarded-exhibit-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/print-stationery-vesper-press-guarded-exhibit-v2-1.webp",
+      "morePreviews": [
+        "previews/print-stationery-vesper-press-guarded-exhibit-v2-2.webp",
+        "previews/print-stationery-vesper-press-guarded-exhibit-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Cloud Terrace • Skylark No. 21 visitor ticket desk",
+      "desc": "Independent exact P1 art remaster. Fluted honed oak with celadon cabinetry, splayed legs and an open staff bay, an authentic visible ticket tray, static brass bell and fired cloud platform label. Source-backed and three authored native GLB LODs with placed WebGL comparisons. No admissions, animation or game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-skylark-cloud-terrace-visitor-ticket-desk",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-skylark-cloud-terrace-visitor-ticket-desk-1.webp",
+      "morePreviews": [
+        "previews/ultra-skylark-cloud-terrace-visitor-ticket-desk-2.webp",
+        "previews/ultra-skylark-cloud-terrace-visitor-ticket-desk-3.webp",
+        "previews/ultra-skylark-cloud-terrace-visitor-ticket-desk-4.webp",
+        "previews/ultra-skylark-cloud-terrace-visitor-ticket-desk-5.webp",
+        "previews/ultra-skylark-cloud-terrace-visitor-ticket-desk-6.webp"
+      ]
+    },
+    {
+      "name": "Hawthorn 06 | Sky Docks Padded Hand Truck",
+      "desc": "Formed steel toe, dusty canvas pads and red webbing, enclosed handle and genuinely open paired wheel castings. Three verified tiers and exact same-camera archive-source comparison. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hawthorn-handtruck-padded-dock-truck",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/hawthorn-handtruck-padded-dock-truck-1.webp",
+      "morePreviews": [
+        "previews/hawthorn-handtruck-padded-dock-truck-2.webp",
+        "previews/hawthorn-handtruck-padded-dock-truck-3.webp",
+        "previews/hawthorn-handtruck-padded-dock-truck-4.webp",
+        "previews/hawthorn-handtruck-padded-dock-truck-5.webp",
+        "previews/hawthorn-handtruck-padded-dock-truck-6.webp",
+        "previews/hawthorn-handtruck-padded-dock-truck-7.webp",
+        "previews/hawthorn-handtruck-padded-dock-truck-8.webp",
+        "previews/hawthorn-handtruck-padded-dock-truck-9.webp"
+      ]
+    },
+    {
+      "name": "Water Tower Village • Rain Archive 06 vertical ribbed water tank",
+      "desc": "Exact-envelope remaster of the legacy vertical galvanized roof tank. Twelve true ribs, three fastened rim joints, sealed decorative outlet, formed hatch and four seated stone support pads. Three separately retessellated tiers, editable and matched native WebGL against the verified archived-source replay. This is nonfunctional static scenery.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-water-tower-village-rain-archive-06-vertical-tank-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-water-tower-village-rain-archive-06-vertical-tank-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-water-tower-village-rain-archive-06-vertical-tank-v2-2.webp",
+        "previews/ultra-water-tower-village-rain-archive-06-vertical-tank-v2-3.webp",
+        "previews/ultra-water-tower-village-rain-archive-06-vertical-tank-v2-4.webp",
+        "previews/ultra-water-tower-village-rain-archive-06-vertical-tank-v2-5.webp",
+        "previews/ultra-water-tower-village-rain-archive-06-vertical-tank-v2-6.webp",
+        "previews/ultra-water-tower-village-rain-archive-06-vertical-tank-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Amber Harmonics • Sparrow Town Acoustic Display",
+      "desc": "Two individually shaped guitars in cherry-burst and amber spruce, with actual hollow soundholes, physical rosettes and strings, distinct tuning heads and fixed padded floor stands. Three verified, compact static GLBs and editable source with identical native camera and exact archive comparison.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-amber-harmonics-acoustic-display-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sparrow-town-amber-harmonics-acoustic-display-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sparrow-town-amber-harmonics-acoustic-display-v2-2.webp",
+        "previews/ultra-sparrow-town-amber-harmonics-acoustic-display-v2-3.webp",
+        "previews/ultra-sparrow-town-amber-harmonics-acoustic-display-v2-4.webp",
+        "previews/ultra-sparrow-town-amber-harmonics-acoustic-display-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Clear String • Instrument artisan bench and sign",
+      "desc": "P1 Sparrow Town instrument artisan waiting bench and freestanding sign, with cabriole timber, string-wave relief, original bilingual plaque and an actual raised lute emblem. Verified LODs use exact IA10 original bounds with archive-matched context proof.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/instrument-artisan-clear-string-waiting-bench-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/instrument-artisan-clear-string-waiting-bench-v2-1.webp",
+      "morePreviews": [
+        "previews/instrument-artisan-clear-string-waiting-bench-v2-2.webp",
+        "previews/instrument-artisan-clear-string-waiting-bench-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Dawn Dispatch 08 Printer Consignments · Eighteen Steps",
+      "desc": "Four earth-toned paper freight parcels in two true ground stacks, crossed hemp bindings, folded ends and original Morning Press routing slips. Three metric tiers keep the original floor contact and deployment transform. Actual native printer-front placement and matched archived PS08 comparison. Standalone art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-dawn-dispatch-08-press-consignments-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-eighteen-steps-dawn-dispatch-08-press-consignments-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-eighteen-steps-dawn-dispatch-08-press-consignments-v2-2.webp",
+        "previews/ultra-eighteen-steps-dawn-dispatch-08-press-consignments-v2-3.webp",
+        "previews/ultra-eighteen-steps-dawn-dispatch-08-press-consignments-v2-4.webp",
+        "previews/ultra-eighteen-steps-dawn-dispatch-08-press-consignments-v2-5.webp",
+        "previews/ultra-eighteen-steps-dawn-dispatch-08-press-consignments-v2-6.webp",
+        "previews/ultra-eighteen-steps-dawn-dispatch-08-press-consignments-v2-7.webp",
+        "previews/ultra-eighteen-steps-dawn-dispatch-08-press-consignments-v2-8.webp",
+        "previews/ultra-eighteen-steps-dawn-dispatch-08-press-consignments-v2-9.webp",
+        "previews/ultra-eighteen-steps-dawn-dispatch-08-press-consignments-v2-10.webp"
+      ]
+    },
     {
       "name": "Lichen Turn 08 | Hanging Wall Quarter Stair",
       "desc": "Eight real annular steps, two original tangent landing levels, textured cast concrete and jade guard openings. Three verified native tiers with exact archived-source comparison. Static art only.",
