@@ -67,7 +67,7 @@ async function play(stage: Stage): Promise<Record<string, unknown>> {
   const live = new THREE.Mesh(new THREE.BoxGeometry(STRIP.hx * 2, 0.012, STRIP.hz * 2), new THREE.MeshStandardNodeMaterial({ color: 0xb98a1c, roughness: 0.35, metalness: 0.7, emissive: 0x6a4a08 })); live.position.set(STRIP.x, 0.006, STRIP.z);
   stage.scene.add(body.body.group, blur.mesh, contact.group, live);
   const lamps = stage.scene.children.filter((o): o is THREE.Light => o instanceof THREE.Light).map((l) => ({ l, full: l.intensity })), sky = (stage.scene.background as THREE.Color).clone();
-  let night = 0, name = 0, black = 0, card = 0;
+  let night = 0, name = 0, black = 0, card = 0, hush = 0;
   const said = $('#card'), title = $('#name'), buttons = new Map<string, HTMLButtonElement>(), list = $('#lessons');
   const start = (id: string, part: Part): void => { const at = lessons.indexOf(id as never); for (const l of BOOK.lessons) school.wear(l.id, null); for (let i = 0; i < at; i++) if (OPEN.includes(lessons[i])) course.learn(lessons[i]); if (part !== 'boss') course.learn(id); course.go(at, part); cam.yaw = 0; cam.pitch = -0.16; beside.placed(); };
   const all = Object.assign(document.createElement('button'), { className: 'all', textContent: 'Lessons' });
@@ -75,7 +75,7 @@ async function play(stage: Stage): Promise<Record<string, unknown>> {
   for (const id of lessons) { const l = named(id), b = Object.assign(document.createElement('button'), { textContent: `${l.from}: ${l.name}` }); b.onclick = () => { start(id, 'boss'); if (innerWidth < 900) list.classList.add('shut'); canvas.focus(); }; list.append(b); buttons.set(id, b); }
   /** what is in his way and what to do about it, with the key he has for it */
   const say = (): void => {
-    const l = lineOf(course.lesson); card = l && course.part !== 'boss' ? STANDS : 0; said.classList.remove('did');
+    const l = lineOf(course.lesson); card = l && course.part !== 'boss' ? STANDS : 0; hush = 0;
     if (card) spell();
   };
   let spelt = '';
@@ -86,10 +86,12 @@ async function play(stage: Stage): Promise<Record<string, unknown>> {
   };
   let last: { foe: Foe | null; t: number } | null = null;
   m.on((e) => { if (e.type === 'did' && (e.id === 'relay' || e.id === 'swerve' || e.id === 'half-step')) last = { foe: e.foe, t: time }; });
-  // the first time that it lands: his line turns to brass, the name of it stands over him, and time takes a breath
+  // his line goes as soon as he begins the move: then there is something better to look at. If nothing came of it, it is back soon
+  m.on((e) => { if (e.type === 'did' && e.id === course.lesson) hush = time + 2.5; });
+  // the first time that it lands: the name of it stands over him, and time takes a breath
   m.on((e) => {
     if (e.type !== 'lands' || e.id !== course.lesson && !(e.id === 'stop' && course.lesson === 'listen')) return;
-    card = Math.max(card, 1.4); said.classList.add('did');
+    card = 0;
     if (e.first) { title.textContent = named(e.id).name; name = 1.8; fight.slow(0.4, 0.45); }
   });
   course.on((e) => {
@@ -131,7 +133,7 @@ async function play(stage: Stage): Promise<Record<string, unknown>> {
     c.updateProjectionMatrix();
     const edge = body.edge(); blur.draw(own, edge?.[0] ?? null, edge?.[1] ?? null); contact.update(world); glint.draw(own);
     box.draw(hints.now, input.device, settings.keys);
-    card -= dt; if (card > 0 && spelt !== input.device) spell(); said.classList.toggle('on', card > 0);
+    card -= dt; if (card > 0 && spelt !== input.device) spell(); said.classList.toggle('on', card > 0 && time > hush);
     audio.setListener(c.position, new THREE.Vector3(0, 0, -1).applyQuaternion(c.quaternion)); audio.update(dt);
     name -= dt; title.classList.toggle('on', name > 0); black = Math.max(0, black - dt * 3); dark.style.opacity = String(black);
     const f = fight.fighter; hp.style.width = `${(f.hp / f.maxHp) * 100}%`; breath.style.width = `${hero.stamina}%`;
