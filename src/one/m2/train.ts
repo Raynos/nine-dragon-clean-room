@@ -40,7 +40,7 @@ export class TrainGame implements PlayedGame {
   readonly fight: Run['fight']; readonly hero: Carrier; readonly cam: SpringCamera; readonly rides: Run['rides']; readonly kit: Kit; readonly him: HeroBody['body'];
   /** the talk at the end of the line: the King is on one knee and nobody fights */ quiet = false;
   private readonly lensOf: RoofLens; private readonly now = new Into(); private readonly body: HeroBody; private readonly people = new Map<Foe, FoeBody>(); private readonly dips = new Map<Foe, number>();
-  private readonly view: Scenery; private readonly train = new TrainView(); private readonly sparks = new BrakeSparks(); private readonly contact: Contact; private readonly blur = new SteelBlur();
+  private readonly world: Scenery; private readonly train = new TrainView(); private readonly sparks = new BrakeSparks(); private readonly contact: Contact; private readonly blur = new SteelBlur();
   private readonly sun = new THREE.DirectionalLight(0xffffff, 0); private readonly hemi = new THREE.HemisphereLight(0xffffff, 0x000000, 1); private readonly rim = new THREE.DirectionalLight(0x8fb4ff, 0.5); private readonly fog = new THREE.Fog(0x000000, 10, 100); private readonly lamps = [0, 1, 2].map(() => new THREE.PointLight(0xffb062, 0, 22, 1.7));
   private readonly rail = new THREE.Mesh(new THREE.BoxGeometry(0.075, 1, 0.13).translate(0, 0.5, 0), new THREE.MeshStandardNodeMaterial({ color: 0x8c9196, roughness: 0.34, metalness: 0.85 }));
   private readonly wind = { x: 0, y: 0, z: 0 }; private readonly looked = { x: 0, y: 0 }; private readonly inverse = new THREE.Matrix4(); private readonly cars: THREE.Matrix4[]; private readonly tip = new THREE.Vector3(0, 0, 1); private readonly edge = new THREE.Vector3(); private readonly hand3 = new THREE.Vector3();
@@ -50,10 +50,10 @@ export class TrainGame implements PlayedGame {
     const { fight, course } = run, phone = host.told.phone; this.fight = fight; this.hero = run.hero as Carrier; this.rides = run.rides; this.kit = new Kit(fight); this.cars = run.ride.cars.map(() => new THREE.Matrix4());
     const cam = this.cam = new SpringCamera(run.place.phys), framing = new Framing(cam, fight), { scene, sun, rim, rail } = this; feel(fight, cam); cam.riding = true;
     this.body = new HeroBody(fight); new MovesBody(this.body, run.moves); this.him = this.body.body; this.ducks();
-    this.view = new Scenery(course); this.view.group.matrixAutoUpdate = false; this.contact = new Contact(fight); this.throws();
+    this.world = new Scenery(course); this.world.group.matrixAutoUpdate = false; this.contact = new Contact(fight); this.throws();
     sun.castShadow = true; sun.shadow.mapSize.setScalar(phone ? 1024 : 2048); sun.shadow.normalBias = 0.02; Object.assign(sun.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 60 }); rail.castShadow = true; rail.visible = false;
-    scene.fog = this.fog; scene.add(this.view.group, this.train.group, this.sparks.group, sun, sun.target, this.hemi, rim, rim.target, ...this.lamps, this.him.group, this.contact.group, this.blur.mesh, rail);
-    this.behind(); run.onTurn = (by) => { cam.ease(by); }; this.lensOf = new RoofLens(run, cam, framing, null); this.sounds(); this.view.update(0, run.at, this.air(), 0);
+    scene.fog = this.fog; scene.add(this.world.group, this.train.group, this.sparks.group, sun, sun.target, this.hemi, rim, rim.target, ...this.lamps, this.him.group, this.contact.group, this.blur.mesh, rail);
+    this.behind(); run.onTurn = (by) => { cam.ease(by); }; this.lensOf = new RoofLens(run, cam, framing, null); this.sounds(); this.world.update(0, run.at, this.air(), 0);
   }
   static async open(host: Host): Promise<TrainGame> {
     register(); const game = new TrainGame(host, await Run.open({ line: { crossings: 3, power: true }, against: 'blade', level: 2, seed: 'six-ten' }));
@@ -96,7 +96,7 @@ export class TrainGame implements PlayedGame {
     run.tick(still || (p?.hands ?? 'all') === 'none' ? NONE : input, cam); fight.fighter.drawn = 'melee'; for (const e of [...this.extras]) e.tick?.(M.tick);
   }
   draw(dt: number, k: number, p: Playing | null): void {
-    const { run, fight, cam, lensOf, now, view, inverse, cars, sun, hemi, rim, fog, lamps, wind, host } = this, { ride, course, frame, brake, hero } = run, c = host.screen.camera, { renderer } = host.screen;
+    const { run, fight, cam, lensOf, now, world: view, inverse, cars, sun, hemi, rim, fog, lamps, wind, host } = this, { ride, course, frame, brake, hero } = run, c = host.screen.camera, { renderer } = host.screen;
     host.input.consumeLook(this.looked); if ((p?.hands ?? 'all') !== 'none') cam.turn(this.looked.x, this.looked.y);
     const world = fight.slowed(dt), own = fight.frozen ? 0 : world; lensOf.update(dt, k, c.aspect, host.input.move); const { mine, here, mid } = lensOf; now.set(frame.now); p?.draw?.(dt, k);
     const s = run.at, v = ride.v, fast = clamp(v / 21, 0, 1), rock = about(course, s).stretch.sort === 'rock';
