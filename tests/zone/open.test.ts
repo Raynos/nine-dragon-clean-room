@@ -1,0 +1,33 @@
+import { describe, expect, it, vi } from 'vitest';
+import type { Playing } from '../../pages/one/types';
+import { Mmo } from '../../src/mmo/state';
+import { GROUND } from '../../src/one/m3/ground';
+import { Haul } from '../../src/zone/haul';
+import { Open, partsOf, type Base, type Part, type Zone } from '../../src/zone/open';
+import { City, Visit } from '../../src/zone/visit';
+import { ring } from '../combat/ring';
+
+async function zone(parts?: readonly Part[]) {
+  const visit = new Visit(new City(null), null), haul = new Haul(visit, visit.quests.book.get('m1')!), mmo = new Mmo(), r = await ring({ level: 1 }), went: string[] = []; let held = false; haul.free = true; haul.joins(r.fight);
+  const game = { hero: r.hero, hand: { isHeld: () => held } }, base = { place: 'stair-street', game, ground: GROUND, visit, fight: r.fight, input: null, clock: visit.city.clock, mmo, haul, soon() {}, menu() {}, window() {}, mission: (id: string) => went.push(id), goes() {} } as unknown as Base;
+  const open = await Open.begin(base, parts); return { open, mmo, visit, haul, r, went, hold: (on: boolean) => { held = on; } };
+}
+
+describe('the open zone', () => {
+  it('finds its parts by folder, and holds the camps to a new hero\'s level', async () => {
+    expect((await partsOf()).map((p) => p.id)).toEqual(expect.arrayContaining(['camps', 'missions'])); const { open, mmo, haul, visit } = await zone(); open.tick(1 / 60);
+    expect(haul.level).toBe(1); expect(mmo.marks.filter((m) => m.kind === 'camp').map((m) => m.level)).toEqual([1]); expect(mmo.marks.find((m) => m.kind === 'elite')!.level).toBe(2);
+    expect(mmo.marks.find((m) => m.id === 'mission')!.name).toBe(visit.quests.book.get('m1')!.name); expect(mmo.tasks.length).toBe(1); expect(mmo.zone).toBe('Stair street');
+  });
+  it('shows the nearest offer, lets it be held, and plays what a part asks for until that is over', async () => {
+    const done: string[] = []; let o!: Zone, left = 3; const { open, r, hold } = await zone([{ id: 'a', begin(z) { o = z; } }]), at = { ...r.hero.pos }, p: Playing = { hands: 'none', tick: () => (--left ? 'on' : 'done'), stop: () => { done.push('stop'); } };
+    o.offers([{ id: 'far', at: { ...at, x: at.x + 1.5 }, word: 'Far', press() {} }, { id: 'near', at, word: 'Near', press: () => { o.plays(p, (how) => done.push(how)); } }]);
+    const u = open.playing.use!()!; expect(u.word).toBe('Near'); u.press(); expect(open.playing).toBe(p); expect(o.calm).toBe(false); expect(o.plays(p)).toBe(false); for (let i = 0; i < 3; i++) open.tick(1 / 60); expect(done).toEqual(['stop', 'done']); expect(o.calm).toBe(true);
+    o.offers([{ id: 'lift', at, word: 'Lift', hold: 0.5, press: () => done.push('lift') }]); expect(open.playing.use!()).toBe(null); expect(open.playing.prompt).toMatchObject({ text: 'Lift', far: 0 }); hold(true); for (let i = 0; i < 60; i++) open.tick(1 / 60); expect(done.filter((x) => x === 'lift').length).toBe(1);
+  });
+  it('goes on without a part that breaks', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {}); let ticks = 0;
+    const { open, mmo } = await zone([{ id: 'bad', begin(o) { o.marks([{ id: 'x', kind: 'shop', at: { x: 0, y: 0, z: 0 } }]); return { tick() { throw new Error('no'); } }; } }, { id: 'worse', begin() { throw new Error('no'); } }, { id: 'good', begin: () => ({ tick() { ticks++; } }) }]);
+    open.tick(1 / 60); open.tick(1 / 60); expect(ticks).toBe(2); expect(mmo.marks).toEqual([]); expect(warn).toHaveBeenCalledTimes(2); warn.mockRestore();
+  });
+});

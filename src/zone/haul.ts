@@ -24,6 +24,8 @@ export type HaulEvent =
   /** `how`: put on at once, for that place was bare; into the bag; or the bag was full and it is parts now. `better`: than what he wears there */
   | { type: 'took'; item: Item; how: 'worn' | 'bag' | 'parts'; better: boolean }
   | { type: 'wore'; item: Item }
+  /** something else about his things or his coins has changed: in a shop, in the menu */
+  | { type: 'fits' }
   | { type: 'level'; level: number; /** what he can do from now on, as the skill list calls it */ learns: string[] };
 
 const RULES = {
@@ -73,15 +75,17 @@ export class Haul {
   salvage(id: number): boolean { const is = salvage(this.visit.gear, id); if (is) this.soon(); return !!is; }
   get gear(): Gear { return this.visit.gear; }
   /** something was put on elsewhere: in the menu */
-  refits(): void { this.dress(); this.soon(); }
+  refits(): void { this.dress(); this.soon(); this.tell({ type: 'fits' }); }
 
   /** the game he is in now: asked for in every tick, and it does something only when it is another one */
   joins(fight: Fight): void {
     if (fight === this.fight) return; this.sweeps(); this.fight = fight; this.dress(); if (this.known.has(fight)) return; this.known.add(fight);
     fight.on((e) => { if (e.type === 'kill' && fight === this.fight && (e.credited || e.cause === 'fall')) this.pays(e.foe); if (e.type === 'boss_yield') this.pays(e.foe); });
   }
+  /** what else changes him while it lasts: a meal. Whoever adds one calls refits() when it begins and when it is over */
+  readonly adds: ((worn: ReturnType<typeof wornOf>) => ReturnType<typeof wornOf>)[] = [];
   private dress(): void {
-    const { fight, fights } = this; if (!fight) return; const { fighter } = fight, worn = wornOf(this.visit.gear, fights); fighter.worn = worn; fighter.learnt = this.shown;
+    const { fight, fights } = this; if (!fight) return; const { fighter } = fight, worn = this.adds.reduce((w, add) => add(w), wornOf(this.visit.gear, fights)); fighter.worn = worn; fighter.learnt = this.shown;
     if (fighter.level !== fights || fighter.extra !== worn.health) fighter.grow(fights, expectedTier(fights), worn.health);
   }
   /** Each man pays once. One who is out for good without having died, on the end of his line, is beaten as well */
@@ -89,9 +93,11 @@ export class Haul {
     if (this.paid.has(f) || !this.fight || (f.kind.family as string) === 'zhen') return; this.paid.add(f); this.beaten++; const { earner, gear } = this.visit, at = { ...f.pos }, purse = this.free ? earner.foe(f.rank, f.level) : earner.missionFoe(this.quest, f.rank), p = purse.xp ? purse : earner.take(this.little(f)); this.counts();
     if (p.xp || p.coins) this.tell({ type: 'paid', xp: p.xp, coins: p.coins, foe: f.kind.name, at });
     const got = drop(this.rng, gear, { level: Math.max(this.quest.level, f.level), rank: f.rank }, this.shown, false, NOT_YET, gear.next === 1 && this.beaten >= RULES.first); gear.parts += got.parts;
-    if (got.item) { const what: Fallen = { id: ++this.ids, item: got.item, from: { x: at.x, y: at.y + 1, z: at.z }, at: this.lies(at), t: 0 }; this.fallen.push(what); this.tell({ type: 'fell', what }); }
+    if (got.item) this.finds(got.item, at);
     this.soon();
   }
+  /** a thing falls there for him to take: out of a man's hand, or out of a chest. Its `id` is new: `visit.gear.next++` */
+  finds(item: Item, at: Vec): void { const what: Fallen = { id: ++this.ids, item, from: { x: at.x, y: at.y + 1, z: at.z }, at: this.lies(at), t: 0 }; this.fallen.push(what); this.tell({ type: 'fell', what }); }
   /** for something else than a foe: a contract */
   gives(p: { xp: number; coins: number }, from: string): void { this.counts(); this.tell({ type: 'paid', xp: p.xp, coins: p.coins, foe: from, at: null }); this.soon(); }
   /** the mission's purse is empty, for he had to begin a fight again: each still gives a little */

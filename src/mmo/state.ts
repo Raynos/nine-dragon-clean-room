@@ -92,6 +92,7 @@ export class Mmo {
   get pins(): readonly Mark[] { return this.pinned.size ? [...this.marks, ...[...this.pinned.values()].flat()] : this.marks; }
   get has(): readonly Buff[] { return this.felt.size ? [...this.buffs, ...[...this.felt.values()].flat()] : this.buffs; }
   get quests(): readonly Quest[] { return [...this.logged.values()].flat(); }
+  /** writes the bag, coins and levels anew at once: under a window the game doesn't tick */ fresh: (() => void) | null = null;
   private readonly ears: ((n: Note) => void)[] = [];
   on(f: (n: Note) => void): void { this.ears.push(f); }
   note(n: Note): void { for (const f of this.ears) f(n); }

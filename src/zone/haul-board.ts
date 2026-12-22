@@ -23,10 +23,12 @@ export function board(haul: Haul, mmo: Mmo): () => void {
       case 'level': mmo.note({ type: 'level', level: e.level, gives: e.learns }); break;
     }
   });
-  mmo.wear = (id) => haul.wear(id); mmo.salvage = (id) => haul.salvage(id); let was = '';
-  return () => {
-    const { gear } = haul, is = `${haul.level} ${gear.parts} ${SLOTS.map((s) => gear.worn[s]?.id).join()} ${gear.bag.map((i) => i.id).join()}`; if (is !== was) { was = is; bagOf(haul, mmo); }
+  let was = '';
+  const tell = () => {
+    const { gear } = haul, is = `${haul.level} ${gear.parts} ${[...SLOTS.map((s) => gear.worn[s]), null, ...gear.bag].map((i) => i && `${i.id}.${i.level}.${i.grade}`).join()}`; if (is !== was) { was = is; bagOf(haul, mmo); }
     const { now, next } = haul.xp; mmo.level = haul.level; mmo.fights = haul.fights < haul.level ? haul.fights : null; mmo.xp = now; mmo.next = next; mmo.coins = haul.coins;
     const lies = haul.fallen; if (lies.length || mmo.marks.some((m) => m.kind === 'loot')) mmo.marks = [...mmo.marks.filter((m) => m.kind !== 'loot'), ...lies.map((x) => ({ id: `loot ${x.id}`, kind: 'loot' as const, at: x.at, name: titleOf(x.item) }))];
   };
+  // (under a window the game stands still, and nobody ticks: whoever changes something there asks for the new state)
+  mmo.fresh = tell; mmo.wear = (id) => { const is = haul.wear(id); tell(); return is; }; mmo.salvage = (id) => { const is = haul.salvage(id); tell(); return is; }; haul.on((e) => { if (e.type === 'fits') tell(); }); return tell;
 }
