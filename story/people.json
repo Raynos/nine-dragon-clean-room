@@ -3,5 +3,8 @@
   "zhen": { "name": "Ren Zhen", "han": "任真", "portrait": "zhen" },
   "fong": { "name": "Mrs Fong", "han": "方太太", "portrait": "fong" },
   "ho": { "name": "Ho", "han": "何" },
-  "sergeant": { "name": "Sergeant" }
+  "sergeant": { "name": "Sergeant" },
+  "street": { "name": "Passer-by" },
+  "m1-guard": { "name": "Guard" },
+  "m1-brake-guard": { "name": "Brake guard" }
 }

@@ -1,0 +1,19 @@
+{
+  "id": "m1/wreck",
+  "kind": "main",
+  "from": "missions/m01-m05.md, M1, 8. The wreck",
+  "hears": "near",
+  "steps": [
+    { "id": "light", "who": "fong", "text": "That light's by the hour, Sergeant. Yours just ran out.", "tone": "dry, in no hurry" },
+    { "note": "The lamps come back on. A steel grille is down across the foot of the stair, and the forty are behind it." },
+    { "id": "eleven", "who": "fong", "text": "Eleven stalls and a tank. The fish were on loan.", "tone": "adding up" },
+    { "id": "pay", "who": "tao", "text": "I'll pay.", "tone": "flat" },
+    { "id": "dear", "who": "fong", "text": "Yes, dear. You will.", "tone": "kind, and final" },
+    { "id": "scarf", "who": "fong", "text": "That's a lovely scarf. What do you owe on it?", "tone": "sweet, pricing it" },
+    { "id": "nothing", "who": "tao", "text": "Nothing.", "tone": "wary" },
+    { "id": "now", "who": "fong", "text": "You do now.", "tone": "pleasant" },
+    { "note": "He takes one step to leave. The leg gives way, and he goes down on one knee. He keeps hold of the sword." },
+    { "id": "far", "who": "fong", "text": "He won't get far on that. Yun! One to carry.", "tone": "brisk, then calling" }
+  ],
+  "skip": "You owe Mrs Fong eleven stalls and a tank."
+}

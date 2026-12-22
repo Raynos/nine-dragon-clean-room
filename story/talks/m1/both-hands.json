@@ -1,13 +1,14 @@
 {
   "id": "m1/both-hands",
   "kind": "boss",
-  "from": "missions/m01-m05.md, M1, after C2",
+  "from": "missions/m01-m05.md, M1, C2, Zhen lands. 12 seconds, 4 shots",
+  "hears": "near",
   "steps": [
     { "note": "Ho is on his knees by the hatch, holding on to it. Zhen keeps ten metres off." },
-    { "id": "knives", "who": "zhen", "text": "Take the knives inside, Ho. Well done." },
-    { "id": "thin", "who": "zhen", "text": "You've got thin, Tao." },
-    { "id": "hands", "who": "tao", "text": "Both hands." },
-    { "id": "no", "who": "zhen", "text": "No." }
+    { "id": "knives", "who": "zhen", "text": "Take the knives inside, Ho. Well done.", "tone": "gentle, to the boy" },
+    { "id": "thin", "who": "zhen", "text": "You've got thin, Tao.", "tone": "light, over something sadder" },
+    { "id": "hands", "who": "tao", "text": "Both hands.", "tone": "flat, a demand" },
+    { "id": "no", "who": "zhen", "text": "No.", "tone": "quiet" }
   ],
   "skip": "Make her use both hands."
 }

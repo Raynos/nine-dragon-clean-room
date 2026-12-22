@@ -2,10 +2,11 @@
   "id": "m1/bucket",
   "kind": "main",
   "from": "missions/m01-m05.md, M1, 1. The bucket",
+  "hears": "near",
   "steps": [
-    { "id": "evening", "who": "ho", "text": "Evening. Knives, scissors, anything sharp. In the bucket, please." },
-    { "id": "fit", "who": "tao", "text": "It won't fit." },
-    { "id": "other", "who": "sergeant", "text": "Ho. That's Ren Tao. Master Ren's other one." },
+    { "id": "evening", "who": "ho", "text": "Evening. Knives, scissors, anything sharp. In the bucket, please.", "tone": "polite, learnt by heart" },
+    { "id": "fit", "who": "tao", "text": "It won't fit.", "tone": "flat" },
+    { "id": "other", "who": "sergeant", "text": "Ho. That's Ren Tao. Master Ren's other one.", "tone": "low, a warning" },
     { "note": "The whole car goes quiet." }
   ],
   "skip": "Get up to the roof."

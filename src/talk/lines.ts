@@ -33,7 +33,7 @@ export interface Scene {
   film?: string;
   lines: readonly OutsideStep[];
 }
-export interface LinesData { /** 'm1' */ quest: string; from: string; scenes: readonly Scene[] }
+export interface LinesData { /** the mission or side story */ quest: string; from: string; scenes: readonly Scene[] }
 
 export const isSign = (l: OutsideStep): l is Sign => 'sign' in l;
 export const isSaid = (l: OutsideStep): l is Outside => 'who' in l;

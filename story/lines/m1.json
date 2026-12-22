@@ -1,0 +1,50 @@
+{
+  "quest": "m1",
+  "from": "missions/m01-m05.md, M1",
+  "scenes": [
+    { "id": "valley", "from": "C1, the valley. 12 seconds, 3 shots", "film": "c01", "lines": [
+      { "id": "no-blades", "sign": true, "han": "請勿攜帶刀具", "text": "NO BLADES, PLEASE" }
+    ] },
+    { "id": "roof", "from": "2. Three on the roof", "hears": "around", "lines": [
+      { "id": "clip", "who": "m1-guard", "how": "shout", "han": "先扣好！", "text": "Clip on first!", "tone": "barked" },
+      { "id": "leave", "who": "m1-guard", "how": "shout", "han": "他扣好了！別管他！", "text": "He's clipped! Leave him!", "tone": "barked", "cue": "first-on-his-line" }
+    ] },
+    { "id": "gap", "from": "4. The gap", "hears": "around", "lines": [
+      { "id": "come", "who": "m1-brake-guard", "how": "shout", "han": "來啊！", "text": "Come on, then!", "tone": "a challenge" }
+    ] },
+    { "id": "ho", "from": "6. Ho", "hears": "near", "lines": [
+      { "id": "inside", "who": "tao", "how": "moving", "text": "Go back inside.", "tone": "quiet, meant kindly" },
+      { "id": "week", "who": "ho", "how": "moving", "text": "I can't. It's my first week.", "tone": "frightened" }
+    ] },
+    { "id": "fight", "from": "The boss: Zhen, fight one", "hears": "near", "lines": [
+      { "id": "good", "who": "zhen", "how": "moving", "text": "Good.", "tone": "approving, a teacher", "cue": "first-clean-block" },
+      { "id": "all-right", "who": "zhen", "how": "moving", "text": "All right.", "tone": "quiet, making up her mind", "cue": "third-clean-block" },
+      { "id": "left", "who": "zhen", "how": "moving", "text": "You always went left.", "tone": "fond", "cue": "left-side" },
+      { "id": "let", "who": "tao", "how": "moving", "text": "You always let me.", "tone": "short of breath", "cue": "left-side" }
+    ] },
+    { "id": "defeat", "from": "C3, the first defeat. 28 seconds, 6 shots", "hears": "near", "film": "c03", "lines": [
+      { "id": "place", "who": "zhen", "how": "scene", "text": "I kept your place. Second post, next to mine.", "tone": "tender" },
+      { "id": "come-back", "who": "zhen", "how": "scene", "text": "You can still come back.", "tone": "asking" },
+      { "id": "night-market", "sign": true, "han": "夜市", "text": "night market" },
+      { "id": "both-hands", "sign": true, "han": "雙手", "text": "BOTH HANDS" }
+    ] },
+    { "id": "street-before", "from": "In the street", "hears": "near", "lines": [
+      { "id": "cleaver", "who": "street", "how": "street", "text": "Will I get that cleaver back? It was my mother's." },
+      { "id": "nine", "who": "street", "how": "street", "text": "Nine turning. There used to be ten." },
+      { "id": "gate", "who": "street", "how": "street", "text": "Is the edge gate still shut?" },
+      { "id": "company", "who": "street", "how": "street", "text": "It's the company's gate. It'll open when they say." }
+    ] },
+    { "id": "street-after", "from": "In the street", "hears": "near", "lines": [
+      { "id": "signs", "who": "street", "how": "street", "text": "He came down through three signs, and he got up." },
+      { "id": "one-hand", "who": "street", "how": "street", "text": "She did that with one hand." },
+      { "id": "born", "who": "street", "how": "street", "text": "That sign's been there since I was born." },
+      { "id": "eaten", "who": "street", "how": "street", "han": "吃了嗎？坐一會兒吧。", "text": "Have you eaten? Sit down a minute." }
+    ] },
+    { "id": "changes", "from": "What changes", "lines": [
+      { "id": "night", "sign": true, "han": "夜", "text": "night" },
+      { "id": "market", "sign": true, "han": "市", "text": "market" },
+      { "id": "reward", "sign": true, "han": "懸賞", "text": "REWARD" },
+      { "id": "arrest", "sign": true, "text": "for his arrest" }
+    ] }
+  ]
+}
