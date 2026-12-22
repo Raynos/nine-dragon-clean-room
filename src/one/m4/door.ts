@@ -5,6 +5,7 @@
 import type { Beat, Game, Lens, Playing } from '../../../pages/one/types';
 import favour from '../../../story/talks/m4/favour.json';
 import eightyEight from '../../../story/talks/m4/eighty-eight.json';
+import lateTalk from '../../../story/talks/m4/late.json';
 import type { Vec } from '../../core/hook';
 import { hash2 } from '../../core/rng';
 import { CREW } from '../../foes/clips/crew';
@@ -98,7 +99,9 @@ export const stream: Beat = ({ game, fresh }) => {
   // (the whole queue turns to look, once)
   Object.defineProperty(all, 'lens', { get: () => (looks > 0 ? () => lensAt({ x: -2.7, y: 2.1, z: 1.2 }, { x: 0.4, y: 3.7, z: 15 }, 46) : undefined) }); return all;
 };
-export const late: Beat = ({ game, fresh }) => { noQueue(game); if (fresh) game.put('beside'); const s = Cast.in(game).put('late', LATE, { x: 0.75, z: 1.35, facing: PI }); s.looks = atHim(game); s.speaks = () => game.line === 'late'; return game.talk('late'); };
+/** beside the mat: both of them, then a face each. He has the lit street behind him, Tao the wall and the coats, Kang the red door */
+const BESIDE = { all: [0.5, 1.55, 4.2, -0.35, 1.2, 0.95, 38], 'm4-late-man': [-0.7, 1.5, 0.75, 0.75, 1.42, 1.35, 32], tao: [0.15, 1.5, 1.9, -1.5, 1.46, 0.8, 32] } as const satisfies Views, AFTER: Views = { all: [0.7, 1.6, 4, -0.3, 1.2, 0.7, 40], 'm4-late-man': [-0.6, 1.5, 1.45, 0.85, 1.42, 1.1, 32], tao: BESIDE.tao, kang: [-1.3, 1.5, 1.4, -0.1, 1.46, 0.1, 32] };
+export const late: Beat = ({ game, fresh }) => { noQueue(game); if (fresh) game.put('beside'); const s = Cast.in(game).put('late', LATE, { x: 0.75, z: 1.35, facing: PI }); s.looks = atHim(game); s.speaks = () => game.line === 'late'; return pictured(game, 'late', linesOf(lateTalk), BESIDE); };
 
 /** eight in the rain, one of them comes, and one is stopped */
 export const squad: Beat = ({ game, fresh }) => {
@@ -168,7 +171,7 @@ export const seat: Beat = ({ game, fresh }) => {
     tick() { const s = c.has('sleeper')!; if (up && !s.walking && step < path.length - 1) { step++; walk.goes('sleeper', LATE, path[step - 1], path[step], 0, 1.7); } walk.tick(); return up && step === path.length - 1 && !s.walking && game.hero.pos.z > -1.2 ? 'done' : 'on'; } };
 };
 export const talk88: Beat = ({ game }) => {
-  const c = Cast.in(game), lines = linesOf(eightyEight); game.put('beside'); for (const [name, role, x, z, facing] of [['sleeper', LATE, 0.85, 1.1, -PI / 2], ['guest', GUEST, -0.1, 0.1, 0]] as const) { const s = c.put(name, role, { x, z, facing }); s.looks = atHim(game); s.speaks = speaks(game, lines, name === 'guest' ? 'kang' : 'm4-late-man'); } return game.talk('eighty-eight');
+  const c = Cast.in(game), lines = linesOf(eightyEight); game.put('beside'); for (const [name, role, x, z, facing] of [['sleeper', LATE, 0.85, 1.1, -PI / 2], ['guest', GUEST, -0.1, 0.1, 0]] as const) { const s = c.put(name, role, { x, z, facing }); s.looks = atHim(game); s.speaks = speaks(game, lines, name === 'guest' ? 'kang' : 'm4-late-man'); } return pictured(game, 'eighty-eight', lines, AFTER);
 };
 /** eighty-eight; and he is in the red coat again, and on his mat */
 export const last: Beat = ({ game, fresh }) => {
