@@ -22,6 +22,8 @@ export interface Way {
 }
 export type WayId = Action | 'walk' | 'look' | 'glide';
 
+/** a trackpad has none, nor has every mouse: whoever is told what to press is told the key */
+const SIDE = 'Side button';
 export const SHEET: Readonly<Record<WayId, Way>> = {
   walk: { name: 'Walk', keys: ['forward', 'left', 'back', 'right'], pad: 'left', thumb: 'stick' },
   look: { name: 'Look', keys: [], mouse: 'Mouse', pad: 'right', thumb: 'drag' },
@@ -33,7 +35,7 @@ export const SHEET: Readonly<Record<WayId, Way>> = {
   interact: { name: 'Use', keys: ['interact'], pad: 13, thumb: 'ask' },
   attack: { name: 'Cut', hand: 'blade', keys: ['attack'], mouse: 'Left click', pad: 2, thumb: 'attack' },
   heavy: { name: 'Heavy blow', hand: 'blade', keys: ['aim'], mouse: 'Right click', pad: 3, thumb: 'attack', thumbHow: 'hold' },
-  parry: { name: 'Parry', hand: 'blade', keys: ['parry'], mouse: 'Side button', pad: 6, thumb: 'parry' },
+  parry: { name: 'Parry', hand: 'blade', keys: ['parry'], mouse: SIDE, pad: 6, thumb: 'parry' },
   fire: { name: 'Shoot', hand: 'bow', keys: ['attack'], mouse: 'Left click', pad: 7, thumb: 'fire' },
   aim: { name: 'Sights', hand: 'bow', keys: ['aim'], mouse: 'Right click', pad: 6, thumb: 'aim' },
   reload: { name: 'Reload', hand: 'bow', keys: ['reload'], pad: 2, thumb: 'aim', thumbHow: 'hold' },
@@ -81,7 +83,7 @@ export function press(id: WayId, on: Device, keys: Keys): { hold: boolean; caps:
   const w = SHEET[id];
   if (on === 'gamepad') return { hold: w.padHow === 'hold', caps: [...(w.held ? ['Left stick in'] : []), typeof w.pad === 'number' ? PAD_NAMES[w.pad] : w.pad === 'left' ? 'Left stick' : 'Right stick'] };
   if (on === 'touch') return { hold: w.thumbHow === 'hold', caps: [PLACES[w.thumb] ?? (SHEET[w.thumb as WayId]?.name ?? 'Menu')] };
-  return { hold: w.keyHow === 'hold', caps: w.mouse ? [w.mouse] : w.keys.map((k) => keyName(keys[k])) };
+  return { hold: w.keyHow === 'hold', caps: w.mouse && !(w.mouse === SIDE && w.keys.length) ? [w.mouse] : w.keys.map((k) => keyName(keys[k])) };
 }
 /** the disc to light for it, if it is one */
 export const discOf = (id: WayId): ThumbAction | null => (SHEET[id].thumb in SHEET ? SHEET[id].thumb as ThumbAction : null);

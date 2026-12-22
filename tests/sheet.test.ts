@@ -67,3 +67,9 @@ describe('the control sheet', () => {
     expect([discOf('glide'), discOf('walk'), discOf('interact')]).toEqual(['jump', null, null]);
   });
 });
+
+// (the checker's play on 22 December: "Side button Block" on a laptop, whose trackpad has none)
+it('tells nobody to press a button that a trackpad does not have', () => {
+  expect(press('parry', 'desktop', USUAL).caps).toEqual(['X']);
+  for (const [id] of rows) expect(press(id, 'desktop', USUAL).caps.join()).not.toMatch(/side/i);
+});
