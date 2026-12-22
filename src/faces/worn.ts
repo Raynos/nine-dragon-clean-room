@@ -35,6 +35,9 @@ function goes(m: THREE.NodeMaterial & { colorNode: N; emissiveNode?: N; maskNode
   m.maskNode = m.maskNode ? m.maskNode.and(here) : here;
 }
 
+/** a size that is not ready is drawn all the same, or it would never be: but no grain of it is seen */
+const UNSEEN = { value: 1 };
+
 export class Worn {
   /** from the finest to the coarsest, and the one that is drawn */
   private readonly people: Person[];
@@ -47,8 +50,10 @@ export class Worn {
   private readonly now: Record<string, number> = {};
   /** the sizes that have not been in a picture yet, and what of them is still missing */
   private readonly raw = new Map<Person, Set<THREE.Object3D>>();
+  /** the body still shows the head it came with */
+  private old = true;
 
-  private constructor(readonly body: Hero, people: Person[], place: THREE.Vector3, keep: boolean) {
+  private constructor(readonly body: Hero, people: Person[], place: THREE.Vector3, private readonly keep: boolean) {
     this.people = people; this.now_ = people[people.length - 1];
     // the eyes of the head come where the body's eyes are
     const { rig } = body;
@@ -57,7 +62,7 @@ export class Worn {
       p.group.position.copy(place); body.group.add(p.group);
       p.group.traverse((o) => {
         const mesh = o as THREE.Mesh; if (!mesh.isMesh) return;
-        mesh.userData.lit = body.lit; mesh.userData.gone = body.gone; goes(mesh.material as unknown as Parameters<typeof goes>[0]); this.pieces.push([mesh, mesh.castShadow]);
+        mesh.userData.lit = body.lit; mesh.userData.gone = UNSEEN; goes(mesh.material as unknown as Parameters<typeof goes>[0]); this.pieces.push([mesh, mesh.castShadow]);
         let calls = 0; const drawn = (r: unknown): number => (r as THREE.WebGPURenderer).info.render.drawCalls;
         mesh.onBeforeRender = (r, _s, camera): void => { this.seen(r as unknown as THREE.WebGPURenderer, camera); calls = drawn(r); };
         // while its shader is being made, three.js passes over a mesh without a word: only the count of what was drawn tells
@@ -65,7 +70,7 @@ export class Worn {
         if (!this.raw.has(p)) this.raw.set(p, new Set()); this.raw.get(p)!.add(mesh);
       });
     }
-    this.takeOff(keep); this.hat(true); this.cut();
+    this.hat(true); this.cut();
     const { update } = body; body.update = (dt, state = null): void => { update.call(body, dt, state); this.follow(dt); };
   }
 
@@ -85,10 +90,11 @@ export class Worn {
   slice(): THREE.Group { this.set(this.people[0]); return this.people[0].slice(); }
 
   /** the body's own head and hat are not drawn any more */
-  private takeOff(keep: boolean): void {
+  private takeOff(): void {
+    this.old = false;
     for (const m of this.body.meshes) if (m.name === 'head' || m.name === 'eyeShade') this.body.group.remove(m);
     for (const piece of this.body.costume) {
-      if (keep || piece.part !== 'hat') continue;
+      if (this.keep || piece.part !== 'hat') continue;
       const mesh = this.body.meshes.find((m) => m.name === piece.mesh) as THREE.Mesh | undefined, index = mesh?.geometry.index; if (!index) continue;
       for (let i = 0; i < index.count; i += 3) { const a = index.getX(i); if (a >= piece.first && a < piece.end) { index.setX(i + 1, a); index.setX(i + 2, a); } }
       index.needsUpdate = true;
@@ -112,11 +118,12 @@ export class Worn {
   /** once a frame, after the body has moved */
   follow(dt: number): void {
     const at = this.people.indexOf(this.now_), n = this.people.length, big = (i: number): number => (i === n - 1 ? 0 : i === n - 2 ? NEAR : CLOSE) * (i === at ? .9 : 1);
-    for (const [q, left] of this.raw) { let missing = false; q.group.traverseVisible((o) => { missing ||= left.has(o); }); if (q.group.visible && !missing) this.raw.delete(q); }
-    // a size that cannot be drawn yet leaves the one before it standing: nobody is ever without a head
+    for (const [q, left] of this.raw) { let missing = false; q.group.traverseVisible((o) => { missing ||= left.has(o); }); if (q.group.visible && !missing) { this.raw.delete(q); q.group.traverse((o) => { if (o.userData.gone === UNSEEN) o.userData.gone = this.body.gone; }); } }
+    // a size that cannot be drawn yet leaves the one before it standing, and the first of all the body's own head: nobody is ever without one
+    if (this.old && this.raw.size < this.people.length) this.takeOff();
     const want = this.people.find((_, i) => this.tall >= big(i))!, p = this.raw.has(want) ? this.people.find((q) => !this.raw.has(q)) ?? want : want, { face } = this.body.anim, here = this.body.gone.value < .99, skin = this.body.meshes[0];
     // it is drawn for the same cameras and throws its shadow as long as the body does
-    for (const [m, casts] of this.pieces) { m.layers.mask = skin.layers.mask; m.castShadow = casts && skin.castShadow; }
+    for (const [m, casts] of this.pieces) { m.layers.mask = skin.layers.mask; m.castShadow = casts && skin.castShadow && m.userData.gone !== UNSEEN; }
     for (const q of this.people) q.group.visible = here && (q === p || this.raw.has(q));
     for (const q of this.raw.keys()) if (q !== p) { this.set(q); q.step(dt); }
     this.set(p); if (p !== this.now_) { this.now_ = p; p.settle(); } else p.step(dt);
