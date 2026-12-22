@@ -1,0 +1,16 @@
+{ "page": 1024, "quality": 84, "props": [
+  {"name": "market-boat", "pack": "things", "file": "boat.glb", "triangles": [324]},
+  {"name": "boat-pole", "pack": "things", "file": "boat_pole.glb", "triangles": [24]},
+  {"name": "eel-trap", "pack": "things", "file": "eel_trap.glb", "triangles": [1204]},
+  {"name": "net", "pack": "things", "file": "net.glb", "triangles": [1770], "wall": true},
+  {"name": "diving-gear", "pack": "things", "file": "diving.glb", "triangles": [1398]},
+  {"name": "fish-tank", "pack": "ultra-goldfish-house-v21", "file": "models__west-market.goldfish-display-tank-mid.glb", "triangles": [7000], "most": 256},
+  {"name": "tank-pump", "pack": "ultra-twin-river-pump-v2", "file": "models__twin-river-far.glb", "triangles": [2600], "most": 256, "turn": [{"from": [130, 215], "to": 30, "sat": 0.3, "val": 0.8}]},
+  {"name": "fish-crate", "pack": "ultra-ferry09-fish-crate-v2", "file": "models__west-market-ferry09-fish-crate-mid.glb", "triangles": [1800], "most": 256, "turn": [{"from": [130, 215], "to": 212, "sat": 0.45, "val": 0.8}]},
+  {"name": "fish-slab", "pack": "ultra-red-tide-slab-v2", "file": "models__markets-food.fish-display-slab-near.glb", "triangles": [4200], "most": 256},
+  {"name": "buckets", "pack": "ultra-garnet-bucket-brick-v2", "file": "models__garnet-nested-buckets-far.glb", "triangles": [900], "most": 256, "words": {"atlas": [{"clear": [0.335, 0.335, 0.665, 0.665], "like": [0.04, 0.05, 0.3, 0.28]}]}},
+  {"name": "bird-lamp", "pack": "lower-city-kingfisher-bend-enamel-pendant-v2", "file": "models__kingfisher-bend-enamel-pendant.far.glb", "triangles": [1500], "wall": true, "most": 128, "glow": "opal", "turn": [{"from": [130, 215], "to": 12, "sat": 0.9, "val": 0.9}], "words": {"numberplate": [{"clear": [0.12, 0.24, 0.88, 0.83], "like": [0.08, 0.3, 0.13, 0.8]}]}},
+  {"name": "knee-lamp", "pack": "ultra-siltline-056-guarded-lamp-v2", "file": "models__siltline-056.far.glb", "triangles": [1800], "most": 128, "glow": "opal", "turn": [{"from": [130, 215], "to": 30, "sat": 0.4, "val": 0.8}], "scale": 0.46, "words": {"plaque": [{"clear": [0.05, 0.05, 0.95, 0.95], "like": [0.01, 0.3, 0.04, 0.7]}]}},
+  {"name": "lifebuoy", "pack": "sky-docks-whitewake-04-railing-lifebuoy-v1", "file": "models__whitewake-04-far.glb", "triangles": [1600], "most": 256, "words": {"numbered plate": [{"clear": [0.1, 0.2, 0.9, 0.8], "like": [0.07, 0.3, 0.09, 0.7]}]}, "turn": [{"from": [130, 215], "to": 30, "sat": 0.3, "val": 0.8}]},
+  {"name": "umbrella", "pack": "ultra-rainline-eight-v2", "file": "models__street-clutter.folded-umbrella-far.glb", "triangles": [800], "most": 128}
+] }
