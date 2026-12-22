@@ -45,34 +45,36 @@ export const MOMENTS: Readonly<Record<string, readonly [Mix, secs: number]>> = {
   'hum-stops': [{ hum: 0, market: 0, hush: 0, after: 0, below: 0.5 }, 0.06], 'hum-back': [{ hum: 0.4, market: 0.03, hush: 0.6, after: 0.4, below: 0.14 }, 0.5],
 };
 /** one-off sounds: how loud, what moment comes with it, and what stands in until it has a file of its own */
-const ONCE: Readonly<Record<string, { gain?: number; with?: string; till?: SfxId }>> = {
+const ONCE: Readonly<Record<string, { gain?: number; with?: string; till?: SfxId; /** cut to a film: always at the same pitch and level, and it fades when the next beat begins, so that it ends with a scene he skips */ film?: true }>> = {
   clack: { till: 'grapple_hit' }, 'line-tight': { till: 'grapple_release' }, 'car-stop': { till: 'monorail_pass' }, 'car-go': { till: 'lever' }, plank: { till: 'hit_metal' }, pylon: { till: 'cablecar' }, hatch: { till: 'door' }, bucket: { till: 'hit_metal' },
   duel_breath: {}, duel_touch: {}, duel_roll: {}, duel_point: {}, reel: { till: 'grapple_zip' }, 'sign-fall': { gain: 0.6, till: 'wall_fall' }, stall: { till: 'block_fall' }, boots: {},
   'lights-out': { with: 'hum-stops', till: 'blackout_down' }, bulb: { till: 'neon_buzz' }, 'lamps-on': { with: 'hum-back', till: 'blackout_up' }, grille: { till: 'wall_fall' },
   // (mission 4: three knocks from inside, and eighty-eight people clap, for a long time)
   clapping: { gain: 0.6 },
+  // (mission 6: the Red Door's second fall, 13 s in one piece)
+  'house-falls': { till: 'block_fall', film: true },
 };
 export const NAMES: readonly string[] = [...Object.keys(ONCE), ...Object.keys(MOMENTS)];
 
 export class OneSound {
   /** what should be heard now, whether or not there is sound yet */
   readonly want: Record<Layer, number>;
-  /** begun once, and then only louder or softer: a silent loop costs next to nothing */ private readonly level = new Map<Layer, GainNode>(); private secs = 0.6; private once: Sounds | null = null; private eye: Ear | null = null;
+  /** begun once, and then only louder or softer: a silent loop costs next to nothing */ private readonly level = new Map<Layer, GainNode>(); private secs = 0.6; private once: Sounds | null = null; private eye: Ear | null = null; /** what is cut to a film and still sounds */ private film: { fade: GainNode; source: AudioBufferSourceNode }[] = []; private scene = 0;
   /** until they talk again (s) */ private quiet = Infinity;
   /** computed while he is still on the first page: the drums take half a second */ private readonly ahead = new MadeAhead((Object.keys(MADE) as MadeId[]).filter((l) => !loopNames().includes(`one-${l}`)));
   constructor(private readonly engine: Engine) { this.want = Object.fromEntries(Object.keys(LAYERS).map((l) => [l, 0])) as Record<Layer, number>; }
 
-  beat(id: M1Beat): void { const [mix, secs] = BEATS[id]; for (const l of Object.keys(this.want) as Layer[]) this.want[l] = mix[l] ?? 0; this.quiet = id === 'wreck' ? TALK : Infinity; this.secs = secs; this.apply(); }
+  beat(id: M1Beat): void { this.cut(); const [mix, secs] = BEATS[id]; for (const l of Object.keys(this.want) as Layer[]) this.want[l] = mix[l] ?? 0; this.quiet = id === 'wreck' ? TALK : Infinity; this.secs = secs; this.apply(); }
   /** when a beat of any mission begins: what that beat sounds like, or else its place */
   at(mission: string, beat: string, place: string): void {
     if (mission === 'm1') { this.beat(beat as M1Beat); return; }
-    const [mix, secs] = BEDS[mission]?.[beat] ?? BEDS[mission]?.[place] ?? [{}, 1]; for (const l of Object.keys(this.want) as Layer[]) this.want[l] = (mix[l] ?? 0) / LIFT; this.quiet = Infinity; this.secs = secs; this.apply();
+    this.cut(); const [mix, secs] = BEDS[mission]?.[beat] ?? BEDS[mission]?.[place] ?? [{}, 1]; for (const l of Object.keys(this.want) as Layer[]) this.want[l] = (mix[l] ?? 0) / LIFT; this.quiet = Infinity; this.secs = secs; this.apply();
   }
   sound(id: string, at?: V): void {
     const o = ONCE[id], moment = MOMENTS[o?.with ?? id];
     if (moment) { for (const [l, v] of Object.entries(moment[0]) as [Layer, number][]) this.want[l] = v; if (o?.with) this.quiet = o.with === 'hum-back' ? TALK : Infinity; this.secs = moment[1]; this.apply(); }
     if (o) {
-      if (this.once && takes('effects', `one-${id}`).length) { const { gain, pan } = this.heard(at); void this.once.play(`one-${id}`, { gain: gain * (o.gain ?? 1), pan }); } else if (o.till) this.engine.play(o.till, at ? { pos: at } : undefined);
+      if (this.once && takes('effects', `one-${id}`).length) { const { gain, pan } = this.heard(at), how = { gain: gain * (o.gain ?? 1), pan }; if (o.film) void this.along(`one-${id}`, how); else void this.once.play(`one-${id}`, how); } else if (o.till) this.engine.play(o.till, at ? { pos: at } : undefined);
     } else if (!moment && (SFX_IDS as readonly string[]).includes(id)) this.engine.play(id as SfxId, at ? { pos: at } : undefined);
   }
   /** once a picture: the first one after his first tap opens it all */
@@ -81,8 +83,14 @@ export class OneSound {
     if (!this.once) { const e = this.engine.into('sfx'); if (!e) return; this.once = new Sounds(e.ctx, e.to); void this.once.ready(...Object.keys(ONCE).map((n) => `one-${n}`)).catch(() => {}); this.apply(); }
   }
   /** all of it off, for a page that goes away */
-  stop(): void { for (const l of Object.keys(this.want) as Layer[]) this.want[l] = 0; this.secs = 0.3; this.apply(); }
+  stop(): void { this.cut(); for (const l of Object.keys(this.want) as Layer[]) this.want[l] = 0; this.secs = 0.3; this.apply(); }
 
+  private async along(name: string, how: { gain: number; pan: number }): Promise<void> {
+    const { ctx, to } = this.engine.into('sfx')!, fade = ctx.createGain(), scene = this.scene; fade.connect(to);
+    const source = await new Sounds(ctx, fade).play(name, { ...how, wander: 0 }); if (!source) return;
+    if (scene !== this.scene) { source.stop(); return; } this.film.push({ fade, source });
+  }
+  private cut(): void { this.scene++; for (const { fade, source } of this.film) { const t = fade.context.currentTime; fade.gain.setTargetAtTime(0, t, 0.08); source.stop(t + 0.5); } this.film = []; }
   private apply(): void {
     if (!this.once) return;
     for (const l of Object.keys(this.want) as Layer[]) {
