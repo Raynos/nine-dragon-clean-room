@@ -5,6 +5,7 @@ from kit import *
 import skeleton as K
 import kit, os
 begin('upper')
+DR0=len(DR)                                               # everything seen from here on is mine
 ONLY=[q for q in os.environ.get('UP','').split(',') if q]
 part=lambda n:not ONLY or n in ONLY
 # ================================================================================================ 0. small tools
@@ -24,6 +25,11 @@ def rope(a,b,sag=0.,r=.06,col=(.06,.06,.06),n=8,mat=0,em=0):
         if p: pipe(p,q,r,col,mat,em)
         p=q
 def lantern(x,y,z,s=.42,c=(1.,.25,.08),i=2.4,d=None): ball(x,y,z,(s,s*1.15,s),c,2.2,dist=d); lamp(x,y-.6,z,(1.,.38,.14),i,d)
+EYES=((-149.6,76.7,-166.),(-52.,89.5,-61.6),(188.1,146.7,-182.9))        # street cameras: people here are only blocks, so nobody stands within 11 m in front of one
+_person=person
+def person(x,y,z,*a,**k):
+    if not any(abs(y+1.5-e[1])<3 and math.hypot(x-e[0],z-e[2])<11 for e in EYES): _person(x,y,z,*a,**k)
+kit.person=person                                        # street_things in the kit puts people out too
 def people(f,u0,u1,v0,v1,y,n,rn):
     for _ in range(n): x,z=f(rn.uniform(u0,u1),rn.uniform(v0,v1)); person(x,y,z,rn)
 _A=[]
@@ -72,6 +78,14 @@ def house(name,f,w,dep,y,nf,on='rock',shop=True,dist=None,strong=None,col=None,l
 def pitch(f,u,v,y,L,D,h,dd,col=(.13,.16,.15),n=5,ridge=True):
     """a steep tiled roof, drawn as steps: ridge along u"""
     for q in range(n): db(f,u,v,y+h*q/n,y+h*(q+1)/n+.04,L-.12*q,D*(1-(q+.25)/n)+.25,3,tuple(c*(1+.06*(q%2)) for c in col),dist=dd)
+    rq=random.Random(f'{f.x:.1f}{f.z:.1f}{y:.1f}')
+    if L>4 and D>4:                                       # patched, vented, lived on
+        for _ in range(rq.randint(3,6)):
+            q=rq.randrange(1,n-1) if n>3 else 0; vv=v+rq.choice((-1,1))*D*(1-(q+.75)/n)/2; uu=u+rq.uniform(-.4,.4)*L; yy=y+h*(q+1)/n; k=rq.random(); px,pz=f(uu,vv)
+            if k<.45: db(f,uu,vv,yy-.1,yy+.16,rq.uniform(1.2,2.8),D/n*.8,3,rq.choice(((.17,.24,.30),(.30,.15,.09),(.34,.33,.30),(.40,.10,.06))),dist=dd)
+            elif k<.62: db(f,uu,vv,yy-.2,yy+rq.uniform(.7,1.5),.8,.8,0,(.34,.22,.17),dist=dd)
+            elif k<.80: db(f,uu,vv,yy-.1,yy+1.5,1.9,1.3,1,rq.choice(SHED),em=.7,dist=dd,seed=rq.randrange(999))
+            else: DR.append((2,(px,yy,pz),(px,yy+1.5,pz),.55,0,(.5,.5,.5),0,(),dd,None))
     if ridge: db(f,u,v,y+h-.02,y+h+.35,L+.3,.42,3,(.20,.09,.06),dist=dd)
 def lane(name,k,s0,s1,off,w,y,step=8.,keepclear=True,lit=True):
     """a paved street on a shelf: off(s) is how far behind the wall's foot its near edge runs"""

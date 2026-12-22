@@ -1,6 +1,27 @@
 # ================================================================================================ 6. the Four Towers, on the street at 80
 TZ=dict(A=-125.5,B=-154.,C=-191.,D=-229.); GLASS=dict(A=(.34,.42,.46),B=(.30,.40,.42),C=(.42,.44,.46),D=(.44,.36,.24))
 def rich_frame(q): z=TZ[q]; return on_wall('E',sE(z),edge('E',sE(z),3)+23.2)
+def glass_face(f,w,y0,y1,rn,dd,trim,service=False):
+    """a rich face is calm, never blank: plant floors, stacks of balconies, a bay of rooms pushed out, a window cradle. The side away from the valley is the servants': stairs, pipes, cold boxes, washing"""
+    st=3.8; n=int((y1-y0)/st)
+    if n<2: return
+    for q in range(3+rn.randrange(2),n-1,rn.choice((5,6,7))): y=y0+q*st; db(f,0,-.3,y,y+1.5,w-2.4,.4,3,(.20,.20,.20),t=3,p=(.5,0),dist=dd); db(f,0,-.2,y,y+1.5,w-2.4,.2,0,(.10,.10,.10),dist=dd)
+    if service:
+        u=rn.choice((-1,1))*(w/2-3.6)
+        for q in range(n):
+            y=y0+q*st; e=1 if q%2 else -1; db(f,u,-1.1,y-.16,y,5.,1.9,0,(.42,.41,.39),dist=dd); rail(f,u-2.5,u+2.5,-2.,y,dd)
+            for s in range(7): db(f,u+e*(-2.+4.*(s+.5)/7),-1.5,y+st*s/7,y+st*(s+1)/7-.1,.62,.8,3,(.24,.23,.22),dist=dd)
+            [db(f,-u*.35+a*1.1,-.35,y+.4,y+1.2,.9,.6,0,(.52,.52,.49),dist=dd) for a in range(-2,3) if rn.random()<.7]; rn.random()<.35 and wash(f,-u*.9,y+.6,-1.,f.yw,dd,rn); q%3==0 and lamp(*[f(u,-2.6)[0],y+2.6,f(u,-2.6)[1]],i=2.4,d=dd)
+        for a in (-1.6,-.9,1.5): x,z=f(-u*.05+a,-.25); pipe((x,y0,z),(x,y1,z),rn.uniform(.1,.24),rn.choice(((.34,.33,.31),(.30,.13,.08),(.16,.26,.30))),3)
+        return
+    for u in rn.sample([-w*.36,-w*.12,w*.12,w*.36],2):           # balconies, one over the other, a few turned into rooms
+        a,b=sorted((rn.randrange(0,n),rn.randrange(0,n))); a,b=(a,max(b,min(n,a+4)))
+        for q in range(a,b):
+            y=y0+q*st; bw=3.9; db(f,u,-.95,y-.2,y,bw,1.7,0,trim,dist=dd); r=rn.random()
+            if r<.16: db(f,u,-.9,y,y+st-.5,bw-.2,1.5,9,(.5,.42,.3),em=.8,dist=dd,seed=rn.randrange(999))
+            else: db(f,u,-1.75,y,y+1.05,bw,.07,3,(.30,.38,.40),t=3,p=(1.2,0),dist=dd); r<.55 and ball(*[f(u+rn.uniform(-1,1),-1.2)[0],y+.6,f(u,-1.2)[1]],(rn.uniform(.4,.9),.5,.4),(.05,.13,.04),0,6,dd); .55<r<.7 and db(f,u,-1.1,y+2.7,y+2.8,bw,2.2,14,rn.choice(((.55,.50,.42),(.12,.20,.24),(.44,.10,.08))),dist=dd); r>.86 and lamp(*[f(u,-1.4)[0],y+2.4,f(u,-1.4)[1]],i=2.2,d=dd)
+    if n>=6 and w>18: u=rn.uniform(-.22,.22)*w; a=rn.randrange(1,n-4); k=rn.choice((3,4)); y=y0+a*st; db(f,u,-.75,y,y+k*st,6.4,1.4,9,(.46,.42,.36),em=.6,dist=dd,seed=rn.randrange(999)); db(f,u,-.75,y+k*st,y+k*st+.3,7.,1.8,0,trim,dist=dd); db(f,u,-.75,y-.3,y,7.,1.8,0,trim,dist=dd); [ball(*[f(u+c,-1.)[0],y+k*st+.8,f(u+c,-1.)[1]],(.8,.7,.6),(.05,.13,.04),0,6,dd) for c in (-2.4,-.8,.8,2.4)]
+    if n>=8 and rn.random()<.7: u=rn.uniform(-.3,.3)*w; y=y0+rn.uniform(.25,.7)*(y1-y0); db(f,u,-1.,y,y+1.1,5.,.8,3,(.55,.40,.10),dist=dd); [pipe((*f(u+c,-1.)[:1],y+1,f(u+c,-1.)[1]),(*f(u+c,-1.)[:1],y1+1.2,f(u+c,-1.)[1]),.035,(.1,.1,.1)) for c in (-2.2,2.2)]; person(*[f(u,-1.)[0],y+.1,f(u,-1.)[1]],rn)
 def stage(id,f,u,v,y0,y1,L,D,on,g,col,lit=.5,fins=True,trim=(.55,.52,.46),dd=20,strong='mega'):
     bx('shell',id,f,u,v,y0,y1,L,D,on=on,mat=9,col=col,em=lit,g=g,dist=dd,strong=strong); 
     for a,b_ in ((-1,-1),(1,-1),(1,1),(-1,1)): db(f,u+a*(L/2-.3),v+b_*(D/2-.3),y0,y1,1.5,1.5,0,trim,dist=dd)
@@ -8,6 +29,7 @@ def stage(id,f,u,v,y0,y1,L,D,on,g,col,lit=.5,fins=True,trim=(.55,.52,.46),dd=20,
         for q in range(1,int(L/4.4)): db(f,u-L/2+q*L/int(L/4.4),v+e*(D/2+.12),y0,y1,.32,.5,0,trim,dist=dd)
         for q in range(1,int(D/4.4)): db(f,u+e*(L/2+.12),v-D/2+q*D/int(D/4.4),y0,y1,.5,.32,0,trim,dist=dd)
     db(f,u,v,y1-.9,y1+.2,L+.9,D+.9,0,trim,dist=dd)
+    for sd,(w,off) in enumerate(((L,D/2),(D,L/2),(L,D/2),(D,L/2))): glass_face(f.by(u,v,90*sd).by(0,-off),w,y0,y1,random.Random(f'{id}{sd}'),dd,trim,service=sd==2)
 def open_floor(id,f,u,v,y0,h,L,D,on,g,n=3,trees=3,dd=20,rn=random):
     """a floor left open to the wind: columns, a garden, and light under the ceiling"""
     ids=[]
@@ -146,7 +168,13 @@ def gardens():
     # the cells: three iron doors in the lowest tier, at the foot of the garden stair
     for u in (-9.9,-3.3,9.9): db(f,u,-.2,145,152.4,5.2,.6,0,(.36,.35,.34),dist=dd); db(f,u,-.6,145,148.2,1.5,.2,3,(.16,.17,.18),dist=dd); lamp(*[f(u,-1.6)[0],149,f(u,-1.6)[1]],(.7,.85,1.),3,dd)
     # the bridge from the ballroom
-    fa=rich_frame('A'); x0,z0=fa(0,0); a=(x0+17.4,z0); c=f(z0*-1-(-f.z),0); c=(f(0,0)[0]+9.,z0); truss('u.cloudbridge',a,c,162.,4.4,4.4,['u.richA.fl3.0','u.gardenA.f1.body'],dist=dd); print('ballroom bridge',round(math.dist(a,c)-9.6,1),'m')
+    fa=rich_frame('A'); x0,z0=fa(0,0); a=(x0+17.4,z0); c=f(z0*-1-(-f.z),0); c=(f(0,0)[0]+9.,z0); truss('u.cloudbridge',a,c,162.,4.4,4.4,['u.richA.fl3.0','u.gardenA.f1.body'],dist=dd); fb=F((a[0]+c[0])/2,(a[1]+c[1])/2,math.degrees(math.atan2(-(c[1]-a[1]),c[0]-a[0]))); Lb=math.dist(a,c)
+    for q in range(10):
+        u=-Lb/2+3+q*(Lb-6)/9; [db(fb,u,e*2.,162.,165.1,.2,.2,0,(.50,.07,.05),dist=dd) for e in (-1,1)]; db(fb,u,0,165.1,165.35,.24,4.6,0,(.50,.07,.05),dist=dd); lantern(*[fb(u,0)[0],164.5,fb(u,0)[1]],.3,i=1.8,d=dd)
+        if q<9 and q%3!=1: db(fb,u+1.9,1.75,162.,162.55,2.6,.7,0,(.60,.58,.53),dist=dd); [ball(*[fb(u+1.9+k,1.75)[0],162.95,fb(u+1.9+k,1.75)[1]],(.6,.55,.45),rn.choice(((.06,.14,.05),(.40,.08,.10),(.09,.16,.05))),0,6,dd) for k in (-.8,.1,.9)]
+        if q in(1,4,7): db(fb,u+1.6,-1.5,162.8,162.95,1.8,.8,11,WOOD,dist=dd); db(fb,u+1.6,-1.5,164.4,164.5,2.6,1.8,14,rn.choice(((.5,.05,.04),(.1,.2,.26),(.45,.25,.06))),dist=dd); people(fb,u+.6,u+2.6,-.6,.8,162.,3,rn)
+    for e in (-1,1): db(fb,0,e*2.,165.35,165.5,Lb-5,.24,0,(.50,.07,.05),dist=dd)
+    print('ballroom bridge',round(math.dist(a,c)-9.6,1),'m')
     # the last lawn: three tiers of white arches on the lip, a lawn on the roof, a pool cut into its edge
     s=LAWN_S; e=edge('E',s,4); q0,q1=(B['E'].at(s+q,edge('E',s+q,4)) for q in (-14,14)); yw=math.degrees(math.atan2(-(q1[1]-q0[1]),q1[0]-q0[0])); ex=B['E'].at(s,e); f=F(ex[0],ex[1],yw).by(0,LAWN_IN); U,V=garden_block('u.lastlawn',f,5,3,6.8,6.2,[145.,154.,163.,172.],dd); LASTLAWN=f; Y=172.
     db(f,3.6,9.4,Y,Y+.4,26.6,18.,6,LAWN,dist=dd); db(f,-13.2,8,Y,Y+.2,6.6,19,2,(.60,.58,.53),dist=dd); db(f,-13.4,4.2,Y+.02,Y+.42,8.4,8.6,0,(.70,.69,.66),dist=dd); db(f,-13.4,4.2,Y+.3,Y+.46,7.6,7.8,7,(.02,.05,.06),dist=dd)

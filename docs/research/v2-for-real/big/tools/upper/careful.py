@@ -1,12 +1,14 @@
 """The upper city's own careful test, written round TESTER-FAULTS.md. The tester itself is not touched: this only sends it fairer pieces, then checks by itself what it does not check.
-   python careful.py "groups" ["groups" ...] [load=2] [crowd=x+|x-|z+|z-] [only=top]     groups of the skeleton may be named too: "u.bridge*,arch"
+   python careful.py "groups" ["groups" ...] [load=2] [crowd=x+|x-|z+|z-] [old=1]     groups of the skeleton may be named too: "u.bridge*,arch"
+The verdict comes from the fast tester, or from the old one with old=1. Neither is proof (see TESTER-FAULTS.md). The checks after it come from the old tester's first round.
 No piece is ever turned into rock. A piece that stands on something not named is reported as MISSING, and the run is then worth nothing.
 What it does before the run:  a group whose parts do not touch is split in two names (5) | struts cut at 1 m, rafts at 2 m (9, 18) | no big cells of ours (7) | crowd on one side (17)
 What it checks after:         whole buildings on a slab or raft at their true strength (8) | punching (20) | rock that is drawn where there is none (1, 2) | decks drawn as walls or feet (7) | twins in one place (22)"""
 import sys,os,copy,collections,math,json; import numpy as np
 sys.dont_write_bytecode=True; os.environ.setdefault('VECLIB_MAXIMUM_THREADS','5')
 ARGS=[a for a in sys.argv[1:] if '=' not in a]; [os.environ.__setitem__(a.split('=')[0].upper(),a.split('=',1)[1]) for a in sys.argv[1:] if '=' in a]
-import teststand as T, core, mytest as M
+_ROOT=next(str(p) for p in __import__('pathlib').Path(__file__).resolve().parents if (p/'.city-root').exists()); sys.path.append(os.environ.get('FASTDIR',_ROOT+'/collapse-fast'))
+import stand, teststand as T, core, mytest as M
 from ground import ground,B,inv,height
 LOAD=lambda:float(os.environ.get('LOAD','1')); mine=lambda i:i.startswith(('u.','bolt.','siderock'))
 def obb(p):
@@ -121,8 +123,11 @@ def run(names,quiet=False):
     miss=sorted({o for q in sel for o in q['on'] if o!='rock' and o not in ids}); empty=[n for n in names.split(',') if not T.pick(n)]; d,notes=T.export(sel,names); M.bolts(sel,d); M.beachrock(sel,d); tr=trim_rock(d); ns,nr,nc=cut(d); sp=split_groups(d)
     if LOAD()!=1: heavier(d,LOAD())
     side=os.environ.get('CROWD'); off=crowd(d,side) if side else 0; w=M.fair(d); d['wind']=w*float(os.environ.get('WIND','1')); bad=honest_rock(d,sel); o,dup=statics(sel)
-    c=core.City(d,log=lambda *a:None); r=core.Run(c,log=lambda *a:None).go(); s=r.summary(); rep=r.report(); dn=[q for q in rep if q['fell']>0]; hot=sorted([q for q in rep if q['load']>=60 and not q['fell']],key=lambda q:-q['load']); own=[q for q in dn if mine(q['id'])]; seats,punch=after(c,r)
-    print(f"== {names} | load x{LOAD():g} crowd {side or 'everywhere'} | pieces {len(sel)} of mine {sum(q.get('own')=='upper' for q in sel)}, blocks {s['of']}, wind x{w:.2f} | cut: struts {ns} rafts {nr} cells {nc}; names split {sp}, rock trimmed {tr[0]} gone {tr[1]}\n   FELL {s['fell']} (mine {sum(q['fell'] for q in own)}) rounds {s['rounds']} | over 60%: {len(hot)} | building feet over 100%: {sum(q[0]>=100 for q in seats)}, over 60%: {sum(q[0]>=60 for q in seats)} | punching over 100%: {sum(q[0]>=100 for q in punch)}",flush=True)
+    c=core.City(d,log=lambda *a:None); old=os.environ.get('OLD')=='1'; r=core.Run(c,log=lambda *a:None,**({} if old else dict(max_rounds=1))).go()
+    if old: s=r.summary(); rep=r.report()
+    else: a_=stand.run(d,threads=5); s=a_.summary(); rep=a_.report()
+    dn=[q for q in rep if q["fell"]>0]; hot=sorted([q for q in rep if q['load']>=60 and not q['fell']],key=lambda q:-q['load']); own=[q for q in dn if mine(q['id'])]; seats,punch=after(c,r)
+    print(f"== {names} | {'old' if old else 'fast'} tester | load x{LOAD():g} crowd {side or 'everywhere'} | pieces {len(sel)} of mine {sum(q.get('own')=='upper' for q in sel)}, blocks {s['of']}, wind x{w:.2f} | cut: struts {ns} rafts {nr} cells {nc}; names split {sp}, rock trimmed {tr[0]} gone {tr[1]}\n   FELL {s['fell']} (mine {sum(q['fell'] for q in own)}) rounds {s['rounds']} | over 60%: {len(hot)} | building feet over 100%: {sum(q[0]>=100 for q in seats)}, over 60%: {sum(q[0]>=60 for q in seats)} | punching over 100%: {sum(q[0]>=100 for q in punch)}",flush=True)
     if miss: print('   MISSING UNDERNEATH',len(miss),miss[:5])
     if empty: print('   NO SUCH GROUP',empty)
     if c.err: print('   input errors',len(c.err),c.err[:3])

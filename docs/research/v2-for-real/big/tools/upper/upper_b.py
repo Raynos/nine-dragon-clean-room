@@ -59,10 +59,9 @@ def bridge():
     sx0,sx1,sy0,sy1=17.,55.,60.,83.4; z=zc+10.5; fr=(.10,.10,.11); SC=(sx0+sx1)/2,(sy0+sy1)/2
     for x in np.linspace(sx0,sx1,6): pipe((x,Y-.6,zc+9.8),(x,sy0-.6,z),.16,fr); pipe((x,Y+.2,zc+9.7),(x,Y+.2,z+1.2),.12,fr)
     for y in (sy0-.5,sy1+.5): pipe((sx0-.4,y,z),(sx1+.4,y,z),.22,fr)
-    pic=lambda x_,y_,w,h,c,e,dz=.12: DR.append((4,(SC[0]+x_,SC[1]+y_,z+.1+dz),(w,h,.10),0,13,c,e,(),17,None))
-    dress((SC[0],SC[1],z+.05),(sx1-sx0,sy1-sy0,.12),0,13,(.16,.34,.44),em=1.0,dist=17)
-    pic(0,-11,11,6,(.95,.62,.12),1.1,.10); pic(0,-1,6.2,8.,(.95,.70,.52),1.15,.2); pic(0,5.2,6.6,4.2,(.05,.04,.05),.3,.26); pic(0,-1.4,5.4,6.6,(1.,.74,.56),1.2,.32); pic(-2.3,.7,1.,.42,(.03,.03,.04),.2,.5); pic(2.3,.7,1.,.42,(.03,.03,.04),.2,.5); pic(-2.3,2.,1.3,.22,(.06,.04,.04),.2,.5); pic(2.3,2.,1.3,.22,(.06,.04,.04),.2,.5); pic(0,-4.1,2.5,1.1,(.75,.10,.10),1.,.5); pic(0,-3.8,2.2,.55,(1.,1.,.96),1.3,.58); pic(0,-1.4,.55,1.1,(.9,.6,.44),1.,.45)
-    for q in range(5): db(F(0,z+.3,0),sx1-2.3,0,sy1-1.6-(q+1)*3.9,sy1-1.8-q*3.9,3.,.1,4,(1.,.85,.3),dist=17,seed=60+q)
+    dress((SC[0],SC[1],z+.05),(sx1-sx0,sy1-sy0,.12),0,13,(.02,.03,.05),em=.4,dist=17)
+    import zlib,base64; tw,th=(sx1-sx0)/SHING_WH[0],(sy1-sy0)/SHING_WH[1]; lin=lambda c:((c/255+.055)/1.055)**2.4 if c>10 else c/3294       # his face, painted as a film still and hung as lit tiles
+    for tx_,ty_,n_,r_,g_,b_ in np.frombuffer(zlib.decompress(base64.b85decode(SHING_PIC)),np.uint8).reshape(-1,6).astype(int): dress((sx0+(tx_+n_/2)*tw,sy1-(ty_+.5)*th,z+.16),(n_*tw,th,.08),0,13,(lin(r_),lin(g_),lin(b_)),em=2.1,dist=17)
     for q in range(3): [lamp(sx0+5+q*14,SC[1]+u,z+9,(.45,.72,1.),13,17,34.) for u in (-7,7)]
     # the street itself
     for q in range(34):
