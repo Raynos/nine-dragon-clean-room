@@ -5,6 +5,8 @@
 //   ?cam=side           looked at from the side
 //   ?film=1             nothing runs by itself: window.yard.step(ticks) goes on by so many ticks and draws once
 import { Mover } from '../actors/mover';
+import { fightCues } from '../audio/fight-cues';
+import { HisSounds } from '../audio/his-sounds';
 import { SpringCamera } from '../actors/camera';
 import { Bot, Hand } from '../combat/bot';
 import { feel } from '../combat/feel';
@@ -48,6 +50,7 @@ export async function play(stage: Stage, q: URLSearchParams): Promise<Record<str
   const stand = (d: number) => { const f = fight.spawn('cleaver_boy', level, { x: 0, y: M.bodySkin, z: hero.pos.z - d }); f.facing = 0; f.wake = () => {}; return f; };
   if (dummy) stand(2.6);
   const touch = film ? null : touchControls(input, matchMedia('(pointer: coarse)').matches || q.get('touch') === '1'), kit = new Kit(fight);
+  const his = film ? null : HisSounds.open(hero, matchMedia('(pointer: coarse)').matches ? 'phone' : 'desktop', q); if (his) fightCues(fight, his.audio);
   let time = 0, down = 0;
   const tick = () => {
     time += M.tick; input.update(time); input.rangedMode = false; fight.thumb = input.device !== 'desktop'; hand.now += M.tick;
@@ -64,7 +67,7 @@ export async function play(stage: Stage, q: URLSearchParams): Promise<Record<str
     const world = fight.slowed(dt), gone = fight.frozen ? 0 : world, aspect = stage.camera.aspect;
     for (const a of ['x', 'y', 'z'] as const) feet[a] = Math.abs(hero.pos[a] - was[a]) > 2 ? hero.pos[a] : was[a] + (hero.pos[a] - was[a]) * k;
     framing.update(dt, feet, aspect);
-    cam.update(dt, feet, aspect, fight.fighting ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) }, input.move);
+    cam.update(dt, feet, aspect, fight.fighting ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) }, input.move); his?.update(dt, cam);
     body.draw(gone, feet);
     for (const f of fight.foes) { let p = people.get(f); if (!p) { people.set(f, (p = new FoeBody(f))); stage.scene.add(p.body.group); } p.draw(fight.holds(f) ? 0 : world, feet, fight.fighter.act?.move.id ?? ''); }
     for (const [f, p] of people) if (!fight.foes.includes(f)) { stage.scene.remove(p.body.group); people.delete(f); }

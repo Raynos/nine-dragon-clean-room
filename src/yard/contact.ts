@@ -8,7 +8,7 @@ import { cuts } from '../combat/hurt';
 import { Bits } from './effects';
 
 /** the light of steel on steel: so many pictures long, falling off by `FAR` metres (candela at its first picture) */
-const PICTURES = 3, FAR = 4.5, BRIGHT = 26;
+const PICTURES = 3, FAR = 4.5, BRIGHT = 9;
 
 export class Contact {
   readonly group = new THREE.Group();
@@ -25,7 +25,7 @@ export class Contact {
         case 'hit': {
           const { hit: h } = e, across = h.move === 'cut' || h.move === 'draw cut' ? 1 : h.move === 'back cut' ? -1 : 0;
           // (thrown the way the edge went: across him for a cut, straight on for a thrust)
-          const dx = h.dx * (across ? 0.45 : 1) + h.dz * across * 0.9, dz = h.dz * (across ? 0.45 : 1) - h.dx * across * 0.9, at = { x: h.at.x - h.dx * 0.18, y: h.at.y, z: h.at.z - h.dz * 0.18 };
+          const dx = h.dx * (across ? 0.45 : 1) + h.dz * across * 0.9, dz = h.dz * (across ? 0.45 : 1) - h.dx * across * 0.9, off = h.blocked ? 0.75 : 0.18, at = { x: h.at.x - h.dx * off, y: h.at.y, z: h.at.z - h.dz * off }; // (steel meets steel an arm's length in front of whoever held it up, not in his chest)
           if (h.blocked) { bits.sparks(at, -h.dx * 0.4, -h.dz * 0.4, 14, h.foe.pos.y); this.flash(at, 0.7); }
           else if (h.weapon !== 'hook') bits.blood(at, dx, dz, h.killed ? 26 : h.heavy ? 20 : 9, h.foe.pos.y);
           break;
