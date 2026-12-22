@@ -107,7 +107,7 @@ export class Fall implements Extra {
   private heard(p: Part): void {
     const { game } = this;
     if (p === 'doors') game.cue('second-door'); if (p === 'dust') { game.cue('listen'); game.cue('dust'); } if (p === 'peng') game.cue('wardrobe');
-    if (p === 'stair') game.cue('one-stair'); if (p === 'quiet') game.hero.soft = 'soft';
+    if (p === 'stair') game.cue('one-stair'); if (p === 'quiet') game.hero.soft = 'soft'; if (p === 'old') game.cue('three-short');
   }
   /** plaster keeps running from the torn edge of the uppermost walls */
   private trickle = 0;
