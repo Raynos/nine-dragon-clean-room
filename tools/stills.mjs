@@ -45,6 +45,7 @@ export function wishOf(words) {
   }
   if (!wish.page) throw new Error('page= is missing'); if (!/^\d+x\d+$/.test(wish.view)) throw new Error('view= is like 1280x720');
   if (!wish.steps.some(([what]) => what === 'shot')) throw new Error('no shot= : nothing to take');
+  const long = wish.steps.reduce((t, [what, how]) => t + (what === 'go' || what === 'wait' ? how : 0), 0); if (long > 100) throw new Error(`go and wait are in seconds, and a wish has 100 of them: this one asks for ${long}`);
   return wish;
 }
 
@@ -178,8 +179,9 @@ async function take() {
         shown = Date.now(); all(next ? `in the page your last wish left open (alone=1 opens it anew): ${round.url}` : `open after ${((Date.now() - from) / 1000).toFixed(0)} s: ${round.url}`);
         for (const s of round.steps) {
           if (Date.now() - from > 100_000) throw new Error('over 100 s: others wait. Ask for one place and one look at a time');
-          if (s.what === 'go') { if (mission) await ab('eval', `one.go(${s.how}).then(()=>1)`); else await pause(s.how); }
-          else if (s.what === 'wait') await pause(s.how); else if (s.what === 'press') await ab('press', s.how);
+          const most = Math.max(0, 101 - (Date.now() - from) / 1000);   // (a wait of 1500, meant as ms, once kept a browser from everybody for 25 minutes)
+          if (s.what === 'go') { if (mission) await ab('eval', `one.go(${s.how}).then(()=>1)`); else await pause(Math.min(s.how, most)); }
+          else if (s.what === 'wait') await pause(Math.min(s.how, most)); else if (s.what === 'press') await ab('press', s.how);
           else if (s.what === 'js') said[s.for].push(await ab('eval', s.how));
           else {
             mkdirSync(dirname(s.how), { recursive: true });

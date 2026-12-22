@@ -24,7 +24,7 @@ test('opens it anew for whoever presses or runs something, for another window an
 test('lets the mission page stand still by itself, leaves other pages and whole addresses alone, and refuses what it does not know', () => {
   expect(addressOf('/one/?at=dark&new=0', 5)).toBe('http://localhost:5/one/?at=dark&new=0&mute=1&still=1&ratio=1');
   expect(addressOf('http://localhost:7/walk/?a=1', 5)).toBe('http://localhost:7/walk/?a=1');
-  for (const bad of [['go=1', 'shot=/t/a.png'], ['page=/one/'], ['page=/one/', 'shot=/t/a.gif'], ['page=/one/', 'go=x', 'shot=/t/a.png'], ['page=/one/', 'fly=1', 'shot=/t/a.png']]) expect(() => wishOf(bad)).toThrow();
+  for (const bad of [['go=1', 'shot=/t/a.png'], ['page=/one/'], ['page=/one/', 'shot=/t/a.gif'], ['page=/one/', 'go=x', 'shot=/t/a.png'], ['page=/one/', 'wait=1500', 'shot=/t/a.png'], ['page=/one/', 'fly=1', 'shot=/t/a.png']]) expect(() => wishOf(bad)).toThrow();
 });
 test('waits until the page has uncovered itself, and says when a beat holds it dark', async () => {
   const page = (...shows: string[]) => { const asked: string[] = []; return { asked, ab: async (_: string, code: string) => { if (code.startsWith('(()')) { const is = shows.length > 1 ? shows.shift()! : shows[0]!; asked.push(is); return `"${is}"`; } return ''; } }; };
