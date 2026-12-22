@@ -19,18 +19,26 @@ export class Ways {
   path(a: string, b: string): readonly string[] | null {
     const key = `${a}>${b}`, had = this.found.get(key);
     if (had !== undefined) return had;
-    const { points } = this.net, far = new Map([[a, 0]]), from = new Map<string, string>(), open = new Set([a]);
-    while (open.size) {
-      let at = '', least = Infinity;
-      for (const p of open) if (far.get(p)! < least) { least = far.get(p)!; at = p; }
-      if (at === b) break;
-      open.delete(at);
-      for (const n of this.next.get(at) ?? []) { const d = least + between(points[at], points[n]); if (d < (far.get(n) ?? Infinity)) { far.set(n, d); from.set(n, at); open.add(n); } }
-    }
-    let out: string[] | null = null;
-    if (far.has(b) && points[a] && points[b]) { out = [b]; while (out[0] !== a) out.unshift(from.get(out[0])!); }
+    const back = this.found.get(`${b}>${a}`);
+    let out: readonly string[] | null = null;
+    if (back !== undefined) out = back && [...back].reverse();
+    else if (this.net.points[a] && this.net.points[b]) out = this.search(a, b);
     this.found.set(key, out);
     return out;
+  }
+  /** those that lead towards the goal first */
+  private search(a: string, b: string): string[] | null {
+    const { points } = this.net, goal = points[b], far = new Map([[a, 0]]), from = new Map<string, string>(), done = new Set<string>(), heap: [number, string][] = [[between(points[a], goal), a]];
+    const up = (i: number): void => { while (i) { const u = (i - 1) >> 1; if (heap[u][0] <= heap[i][0]) return; [heap[u], heap[i]] = [heap[i], heap[u]]; i = u; } };
+    const down = (): void => { for (let i = 0; ;) { let k = 2 * i + 1; if (k >= heap.length) return; if (k + 1 < heap.length && heap[k + 1][0] < heap[k][0]) k++; if (heap[i][0] <= heap[k][0]) return; [heap[k], heap[i]] = [heap[i], heap[k]]; i = k; } };
+    while (heap.length) {
+      const at = heap[0][1], last = heap.pop()!; if (heap.length) { heap[0] = last; down(); }
+      if (at === b) { const out = [b]; while (out[0] !== a) out.unshift(from.get(out[0])!); return out; }
+      if (done.has(at)) continue;
+      done.add(at);
+      for (const n of this.next.get(at) ?? []) { const d = far.get(at)! + between(points[at], points[n]); if (d < (far.get(n) ?? Infinity)) { far.set(n, d); from.set(n, at); heap.push([d + between(points[n], goal), n]); up(heap.length - 1); } }
+    }
+    return null;
   }
 }
 
@@ -45,12 +53,15 @@ export class Track {
     });
   }
   get length(): number { return this.upTo[this.upTo.length - 1]; }
+  /** how steep the piece was that was asked for last: metres up for each metre walked */
+  steep = 0;
   /** so far along it: into `out`. What comes back is the way he faces, or null where it has no length */
   along(s: number, out: Vec): number | null {
     const { at, upTo } = this;
     let i = 1; while (i < upTo.length - 1 && upTo[i] < s) i++;
     if (at.length < 2) { Object.assign(out, at[0]); return null; }
     const a = at[i - 1], b = at[i], l = upTo[i] - upTo[i - 1], k = l > 0 ? Math.max(0, Math.min(1, (s - upTo[i - 1]) / l)) : 1;
+    this.steep = l > 0 ? (b.y - a.y) / l : 0;
     out.x = a.x + (b.x - a.x) * k; out.y = a.y + (b.y - a.y) * k; out.z = a.z + (b.z - a.z) * k;
     return Math.hypot(b.x - a.x, b.z - a.z) > 1e-6 ? Math.atan2(b.x - a.x, b.z - a.z) : null;
   }

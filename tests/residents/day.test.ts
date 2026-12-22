@@ -76,6 +76,18 @@ describe('a street full of them', () => {
     const wide = (k: number): Days => new Days(new Ways({ links: NET.links, points: Object.fromEntries(Object.entries(NET.points).map(([id, [x, y, z, b]]) => [id, [x, y, z * k, b] as const])) }), PLACES.map((p) => ({ ...p, spots: p.spots?.map((s) => ({ ...s, at: [s.at[0], s.at[1], s.at[2] * k] as const })) })));
     for (const k of [1.6, 40]) { const d = wide(k), all = passersBy(d, 60, 2); expect(d.faults(all)).toEqual([]); expect(all.length).toBeLessThanOrEqual(k === 40 ? 30 : 60); }
   });
+  it('costs little however many are near: hardly anybody is worked out anew in a tick, and they are still where the clock says', () => {
+    const c = clock(DAY * 0.05), many = passersBy(days, 1500, 9), r = new Residents(days, c, many), eye = { x: 0, y: 0, z: -40 }; r.tick(eye);
+    let most = 0, all = 0, off = 0, asked = 0; const n = 1200, real = days.at.bind(days); days.at = (...a) => { asked++; return real(...a); };
+    try {
+      for (let i = 0; i < n; i++) {
+        c.tick(1 / 60); asked = 0; const street = r.tick(eye); most = Math.max(most, asked); all += asked;
+        if (i % 50 === 0) for (const a of street) { const p = many.find((x) => x.id === a.who.id)!, t = since(c), w = real(p, days.leg(p, t), t); off = Math.max(off, Math.hypot(a.pos.x - w.pos.x, a.pos.y - w.pos.y, a.pos.z - w.pos.z)); }
+      }
+    } finally { days.at = real; }
+    // (as it was, everybody near was worked out in every tick: 1,500 of them)
+    expect(many.length).toBeGreaterThan(1200); expect(most).toBeLessThan(120); expect(all / n).toBeLessThan(60); expect(off).toBeLessThan(0.45);
+  }, 30_000);
   it('every kind of life is one of those that can be made up, and its voices are the street\'s', () => { expect(Object.keys(LIVES).length).toBeGreaterThan(5); expect(new Set(folk.slice(1).map((p) => p.id)).size).toBe(folk.length - 1); });
   it('nobody is ever handed over who is behind a door, and whoever is far off costs next to nothing', () => {
     const c = clock(), r = new Residents(days, c, folk);
@@ -88,5 +100,15 @@ describe('a way', () => {
     const p = new Ways(NET).path('street 1', 'upstairs 5')!; expect(p).toContain('stair head'); expect(p[p.length - 1]).toBe('upstairs 5');
     const t = new Track([[0, 0, 0, 3], [0, 0, -10, 3], [0, 0, -20, 0]], 1); expect(t.at.map((v) => Math.round(v.x * 10) / 10)).toEqual([1, 1, 0]);
     expect(new Ways({ points: { a: [0, 0, 0], b: [1, 0, 0] }, links: [] }).path('a', 'b')).toBeNull();
+  });
+  it('is the shortest one, there and back, from everywhere to everywhere', () => {
+    const ids = Object.keys(NET.points), at = new Map(ids.map((id, i) => [id, i])), n = ids.length, d = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? 0 : Infinity)));
+    const long = (a: string, b: string): number => { const p = NET.points[a], q = NET.points[b]; return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]); };
+    for (const [a, b] of NET.links) d[at.get(a)!][at.get(b)!] = d[at.get(b)!][at.get(a)!] = long(a, b);
+    // (every point between every two: slow, and too simple to be wrong)
+    for (let k = 0; k < n; k++) for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) d[i][j] = Math.min(d[i][j], d[i][k] + d[k][j]);
+    const w = new Ways(NET); let worst = 0;
+    for (const a of ids) for (const b of ids) { const p = w.path(a, b)!; worst = Math.max(worst, Math.abs(p.slice(1).reduce((s, x, i) => s + long(p[i], x), 0) - d[at.get(a)!][at.get(b)!])); }
+    expect(worst).toBeLessThan(1e-6);
   });
 });

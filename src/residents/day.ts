@@ -27,7 +27,7 @@ export interface Resident {
   id: string; seed: number; /** m/s */ pace: number; day: readonly Hour[];
   /** how many minutes of the city early or late they are at most: another each day. 0: like a clock */ late?: number;
 }
-export interface Where { pos: Vec; facing: number; pace: number; hour: Hour; /** on the way there, not there yet */ onWay: boolean; inside: boolean; seat?: number }
+export interface Where { pos: Vec; facing: number; pace: number; hour: Hour; /** on the way there, not there yet */ onWay: boolean; inside: boolean; seat?: number; /** nothing about it changes before then; a walker's place changes at once (s) */ till: number; /** goes up or down on the way */ climbs: boolean }
 
 const HOUR = DAY / 24, LATE = 6;
 interface Part { from: number; to: number; track: Track | null; stand: Spot }
@@ -74,14 +74,14 @@ export class Days {
   /** `leg`: what `leg()` gave for this time */
   at(who: Resident, leg: Leg, now: number): Where {
     const pos: Vec = { x: 0, y: 0, z: 0 }, { hour } = leg, done = now - leg.there;
-    const walking = (t: Track, s: number, onWay: boolean): Where => { const facing = t.along(s * who.pace, pos) ?? leg.spot.face; return { pos, facing, pace: who.pace, hour, onWay, inside: false }; };
-    const standing = (s: Spot, inside: boolean): Where => { pos.x = s.at[0]; pos.y = s.at[1]; pos.z = s.at[2]; return { pos, facing: s.face, pace: 0, hour, onWay: false, inside, seat: doing(hour.do).sits ? s.seat : undefined }; };
+    const walking = (t: Track, s: number, onWay: boolean): Where => { const facing = t.along(s * who.pace, pos) ?? leg.spot.face; return { pos, facing, pace: who.pace, hour, onWay, inside: false, till: now, climbs: t.steep !== 0 }; };
+    const standing = (s: Spot, inside: boolean, till: number): Where => { pos.x = s.at[0]; pos.y = s.at[1]; pos.z = s.at[2]; return { pos, facing: s.face, pace: 0, hour, onWay: false, inside, seat: doing(hour.do).sits ? s.seat : undefined, till, climbs: false }; };
     if (done < 0) return walking(leg.way, now - leg.from, true);
     if (done < leg.rounds * leg.loop) {
       const t = done % leg.loop, p = leg.round.find((x) => t < x.to) ?? leg.round[leg.round.length - 1];
-      return p.track ? walking(p.track, t - p.from, false) : standing(p.stand, false);
+      return p.track ? walking(p.track, t - p.from, false) : standing(p.stand, false, now - t + p.to);
     }
-    return standing(leg.spot, !!leg.place.inside);
+    return standing(leg.spot, !!leg.place.inside, leg.to);
   }
   /** the same, for one who asks once */
   where(who: Resident, clock: Clock): Where { const now = since(clock); return this.at(who, this.leg(who, now), now); }
