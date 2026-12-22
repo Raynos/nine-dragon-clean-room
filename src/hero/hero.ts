@@ -141,7 +141,7 @@ export class Hero {
     // (what is left out of a state stays as it last was; these are for now only)
     // The rack authors two-handed constraints only while wielding a pole.
     // Letting the last one persist overrides later attacks and speaking hands.
-    st.pole = src.pole; st.clip = src.clip ?? null; st.contact = src.contact; st.opponent = src.opponent;
+    st.pole = src.pole; st.clip = src.clip ?? null; st.contact = src.contact; st.opponent = src.opponent; st.load = src.load ?? null;
     st.speak = src.speak ?? 0; st.listen = src.listen ?? 0; st.stare = src.stare ?? 0; st.blow = src.blow ?? null;
     this.group.position.set(st.pos.x, st.pos.y, st.pos.z);
     this.group.rotation.set(0, st.facing, 0);

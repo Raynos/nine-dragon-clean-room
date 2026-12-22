@@ -9,6 +9,7 @@ import { ACTIONS, applyAction, type ActionCtx } from './clips';
 import { BLOWS, poseBlow, type Blow, type Step } from './blows';
 import { oppose, release } from './opponent';
 import { CityMoves } from './city-moves';
+import { Loads } from './loads';
 import { Face, type FacePose } from './face';
 import type { FallWay, GroundProbe, HeroState } from '../state';
 import type { Rig, Side } from '../skeleton';
@@ -119,6 +120,7 @@ export class Animator {
   readonly S: Solver;
   /** on walls, lips and in water */
   private readonly city: CityMoves;
+  private readonly loads: Loads;
   readonly pose = new Pose();
   readonly feet: Record<Side, Foot> = { L: new Foot('L', 1), R: new Foot('R', -1) };
   phase = 0; speed = 0;
@@ -181,6 +183,7 @@ export class Animator {
   constructor(readonly rig: Rig, grips: Record<string, { q: Quaternion; pos?: Vector3 }>, seed = 1, lidClose = 0.8) {
     this.S = new Solver(rig, grips);
     this.city = new CityMoves(this.S, rig, rig.m.H / 1.75);
+    this.loads = new Loads(this.S, rig, rig.m.H / 1.75);
     this.r = rng(seed * 31 + 7);
     this.face = new Face(rng(seed * 53 + 3), lidClose);
     const id = rig.id, P = rig.restPos;
@@ -411,6 +414,7 @@ export class Animator {
     if (this.wClimb > 0.002) { this.poseClimb(this.tmp, st, dt, false); p.lerp(this.tmp, this.wClimb); }
     if (this.wLadder > 0.002) { this.poseClimb(this.tmp, st, dt, true); p.lerp(this.tmp, this.wLadder); }
     this.city.pose(dt, st, p);
+    this.loads.pose(dt, st, p, th, amp);
 
     this.converse(dt, st, p, (m === 'move' && st.grounded && !moving) || m === 'sit');
 

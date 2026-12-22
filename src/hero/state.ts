@@ -4,6 +4,7 @@
 
 import type { BlowName } from './anim/blows';
 import type { FacePose } from './anim/face';
+import type { LoadPose } from './anim/loads';
 
 export interface Vec3Like { x: number; y: number; z: number }
 
@@ -119,6 +120,8 @@ export interface HeroState {
   /** The two hands on a long shaft, timed by the live portion of the blow. */
   pole?: { move: 'ready' | 'guard' | 'cut' | 'thrust' | 'sweep'; load: number; strike: number; weight: number; arc?: number };
   contact?: Contact;
+  /** What he carries, and how it weighs on him: somebody on his back, a child on each arm, a corner of a coffin (anim/loads.ts). */
+  load?: LoadPose | null;
   /** The feet, in the world. */
   pos: Vec3Like;
   /** Yaw of the body: forward is (sin facing, 0, cos facing), as in the Mover. */
