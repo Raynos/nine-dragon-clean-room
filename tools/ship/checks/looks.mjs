@@ -32,19 +32,18 @@ export function faultsInLooks(looks, hasFile) {
 }
 
 /** What pages/owner/ writes by itself. */
-const ADDED = 'How the build is going The build is running. Change that, by making the first word go, pause or stop. Waiting for your eye Also to try';
+const ADDED = 'How the build is going The build is running. Change that, by making the first word go, pause or stop.';
 
-export function faultsInOwnerPage(text, looks = []) {
+export function faultsInOwnerPage(text) {
   const wrong = [], word = text.match(/[A-Za-z]+/)?.[0].toLowerCase();
   if (!['go', 'pause', 'stop'].includes(word)) wrong.push(`${OWNER}: its first word is go, pause or stop.`);
   const shown = (text.split(/^# .*$/m)[1] ?? '').split(/^## Notes from you/m)[0];
   for (const part of ['What works', 'Open this', 'What is next', 'What went wrong']) {
     if (!shown.includes(`\n## ${part}\n`)) wrong.push(`${OWNER}: the part "${part}" is missing.`);
   }
-  // The page adds the names of the looks that wait and of the things to try.
-  const names = looks.filter(({ state }) => ['waiting', 'try'].includes(state)).map(({ title }) => title).join(' ');
-  const count = words(shown) + words(names) + words(ADDED);
-  if (count >= 150) wrong.push(`${OWNER}: ${count} words, counting the names of the looks that wait or can be tried. Keep it under 150, or give the oldest look to try the state "shown".`);
+  // (the four parts. The page's lists of links do not count: B22 in the plan)
+  const count = words(shown) + words(ADDED);
+  if (count >= 150) wrong.push(`${OWNER}: ${count} words. Keep it under 150.`);
   const links = shown.split('## Open this')[1]?.split('\n## ')[0].match(/\]\(/g)?.length ?? 0;
   if (links > 1) wrong.push(`${OWNER}: one link to open, not ${links}.`);
   return wrong;
@@ -63,8 +62,8 @@ export default function owner(changed, { base, tree, git }) {
   }
   if (moved) wrong.push(...faultsInLooks(looks, (path) => files.has(path)));
   if (!files.has(OWNER)) return wrong;
-  // The page lists the looks by itself, so a new look can make it too long. What the owner writes is theirs.
+  // What the owner writes is theirs.
   const text = git(['show', `${tree}:${OWNER}`]);
-  if (moved || (page?.to && git(['rev-parse', `${base}:${OWNER}`]) !== page.to.sha)) wrong.push(...faultsInOwnerPage(text, looks));
+  if (page?.to && git(['rev-parse', `${base}:${OWNER}`]) !== page.to.sha) wrong.push(...faultsInOwnerPage(text));
   return wrong;
 }

@@ -8,7 +8,7 @@ Fight on a train, climb, fall, talk, enter homes, learn bosses' moves, in grey. 
 
 ## Open this
 
-[Fight on the train roof](https://raynos.github.io/nine-dragon-clean-room/next/train/)
+[Fight on the train roof](https://raynos.github.io/nine-dragon-clean-room/next/train/). It is the best thing to play today.
 
 ## What is next
 

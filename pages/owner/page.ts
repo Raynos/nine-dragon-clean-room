@@ -48,8 +48,8 @@ function show() {
         : el('p', {}, ...line(part)));
   const next = parts.findIndex((part) => part.tagName === 'H2' && part.textContent === 'What is next');
   parts.splice(next < 0 ? parts.length : next, 0,
-    ...lines('Try it', links.try.map((one) => ({ ...one, says: one.does }))), el('p', { className: 'quiet', textContent: links.keys }),
-    ...lines('Yes or no', links.ask.map((one) => ({ ...one, says: one.question }))));
+    ...lines('Yes or no', links.ask.map((one) => ({ ...one, says: one.question }))),
+    ...lines('Try it', links.try.map((one) => ({ ...one, says: one.does }))), el('p', { className: 'quiet', textContent: links.keys }));
   parts.push(...rest());
   document.getElementById('page')!.replaceChildren(...parts);
 }
