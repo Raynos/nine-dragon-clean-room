@@ -6,6 +6,7 @@
 //   words.talk('bucket', () => ...)      the talk box. The fight and the captions wait while `words.talking`
 //   words.enter('roof'); words.cue('first-on-his-line');
 //   words.street('street-before')        people say these as he passes, one by one, each once; street(null): nobody
+//   words.again('again')                what the boss says at every new try, heard before or not
 //   words.tick(dt, { fight, busy, far, passer })        once a frame
 import { TalkBox, type Over } from './box';
 import { LINES, TALKS } from './book';
@@ -51,6 +52,9 @@ export class Street {
   }
 }
 
+/** A scene's words for a new try, to be said at once over everything, each time anew. What else is in the scene is left out */
+export const retryOf = (s: Scene): Scene => ({ ...s, lines: s.lines.filter(isSaid).filter((l) => l.how === 'retry').map(({ cue: _, ...l }) => ({ ...l, how: 'shout' as const })) });
+
 export interface Now extends Around { /** how far off the nearest passer-by is (m). Null, or left out: nobody */ passer?: number | null }
 export interface WordsOptions {
   log: Log; voices?: Voices | null; known?: Known; home?: HTMLElement;
@@ -65,6 +69,7 @@ export class Words {
   private readonly had = new Map<string, Set<string>>();
   private on: { id: string; captions: Captions } | null = null;
   private box: TalkBox | null = null;
+  private anew: Captions | null = null;
   private readonly early = new Map<string, number>();
   private people: { id: string; street: Street } | null = null;
   private readonly passer = document.createElement('div'); private shown: Outside | null = null;
@@ -98,6 +103,12 @@ export class Words {
     this.on = { id, captions: new Captions(this.quest, this.scene(id), { log, voices, known, home, heard: this.had.get(id) }) };
     for (const name of [...this.early.keys()]) if (has(this.scene(id), name)) { this.early.delete(name); this.on.captions.cue(name); }
   }
+  /** He tries it again: the scene's `retry` words, every time. The scene that is open waits meanwhile, and stays as it is */
+  again(id: string): void {
+    const scene = retryOf(this.scene(id)); if (!scene.lines.length) throw new Error(`nothing for a new try in ${this.quest}/${id}`);
+    const { log, voices, known, home } = this.o;
+    this.anew?.remove(); this.anew = new Captions(this.quest, scene, { log, voices, known, home });
+  }
   /** Something has happened. Said a moment before its scene is entered, it waits for it */
   cue(name: string): void { if (this.on && has(this.scene(this.on.id), name)) this.on.captions.cue(name); else this.early.set(name, EARLY); }
   street(id: string | null): void {
@@ -109,8 +120,10 @@ export class Words {
   tick(dt: number, now: Now): void {
     for (const [name, left] of this.early) if (left <= dt) this.early.delete(name); else this.early.set(name, left - dt);
     const busy = !!now.busy || this.talking;
-    this.on?.captions.tick(dt, { ...now, busy });
-    const still = !busy && !this.on?.captions.talk.caption;
+    this.anew?.tick(dt, { ...now, busy });
+    if (this.anew?.talk.quiet) { this.anew.remove(); this.anew = null; }
+    this.on?.captions.tick(dt, { ...now, busy: busy || !!this.anew });
+    const still = !busy && !this.anew && !this.on?.captions.talk.caption;
     this.people?.street.tick(dt, now.passer ?? null, still, now.fight);
     const line = this.people?.street.now ?? null;
     if (line === this.shown) return;
@@ -124,7 +137,7 @@ export class Words {
     han.lang = 'zh-Hant'; han.className = 'caption-han'; han.textContent = line.han ?? ''; p.textContent = line.text;
     this.passer.classList.toggle('spoken-han', !!line.han); this.passer.replaceChildren(han, p);
   }
-  remove(): void { this.enter(null); this.street(null); this.box?.remove(); this.box = null; this.passer.remove(); }
+  remove(): void { this.anew?.remove(); this.anew = null; this.enter(null); this.street(null); this.box?.remove(); this.box = null; this.passer.remove(); }
 
   private scene(id: string): Scene { const s = this.scenes.get(id); if (!s) throw new Error(`no scene ${id} in ${this.quest}`); return s; }
   private mark(scene: string, line: string): void { let s = this.had.get(scene); if (!s) this.had.set(scene, (s = new Set())); s.add(line); }

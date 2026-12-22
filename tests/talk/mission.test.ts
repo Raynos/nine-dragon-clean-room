@@ -1,8 +1,8 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { FIND, Hints, toldOn, type Hint } from '../../src/play/hints';
 import type { LinesData, Scene } from '../../src/talk/lines';
-import { GAP, Street } from '../../src/talk/mission';
+import { GAP, retryOf, Street } from '../../src/talk/mission';
 import { Moving } from '../../src/talk/moving';
 import type { TalkData } from '../../src/talk/data';
 import { NOTHING, Talk } from '../../src/talk/talk';
@@ -59,6 +59,17 @@ it("Mrs Fong's lamps and his knee have their silence, and nothing else waits", (
   const data = read<TalkData>('story/talks/m1/wreck.json'), talk = new Talk(data, NOTHING, 0), quiet: string[] = []; let t = 1;
   for (let i = 0; i < 20 && !talk.over; i++) { const id = talk.line!.id; talk.press(t); talk.release(); const from = t; while (talk.silent && t < from + 5) talk.tick((t += DT)); if (t > from) quiet.push(`${id} ${(t - from).toFixed(1)}`); t += 0.4; talk.tick(t); }
   expect(talk.over).toBe(true); expect(quiet).toEqual(['light 1.2', 'now 1.6']);
+});
+it('at a new try the boss has his word every time, in a fight too, in every mission that has one', () => {
+  let bosses = 0;
+  for (const f of readdirSync('story/lines')) for (const s of read<LinesData>(`story/lines/${f}`).scenes) {
+    const mine = s.lines.flatMap((l) => ('how' in l && l.how === 'retry' ? [l.text] : [])); if (!mine.length) continue;
+    bosses++;
+    // (the broken one: as a scene like any other it is never said)
+    expect(hear(new Moving('x', { ...s, lines: s.lines.filter((l) => 'how' in l && l.how === 'retry') }, NOTHING), 4, true)).toEqual([]);
+    for (let n = 0; n < 3; n++) { const m = new Moving('x', retryOf(s), NOTHING); expect(hear(m, 12, true), f).toEqual(mine); expect(m.quiet).toBe(true); }
+  }
+  expect(bosses).toBeGreaterThan(14);
 });
 describe('the goals of mission 1', () => {
   const quest = read<Quest>('story/quests/m1.json');
