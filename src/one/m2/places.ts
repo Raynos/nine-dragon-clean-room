@@ -7,9 +7,9 @@ import type { Solid } from '../../core/place';
 import { block, steps } from '../../kit/grey';
 import { rooms } from '../../kit/rooms/climb';
 import { type Paint, Shape, type V3 } from '../../look/parts/shape';
+import { climbWall } from '../../look/kit/climb-wall';
 import { lampPost } from '../../look/kit/wreck';
 import { dice as rolls } from '../../look/stand/street';
-import { turned } from '../../look/things/make';
 import { basket, carton, handcart, stack } from '../../look/things/market';
 import { CAR, CARS, PITCH } from '../../rides/train';
 import { TrainView } from '../../rides/train-view';
@@ -21,39 +21,16 @@ const lo = (b: Solid): V3 => [b.x - b.hx, b.y - b.hy, b.z - b.hz], hi = (b: Soli
 const lights = (all: readonly Solid[]): PlaceParts['solids'] => all.map(({ x, y, z, hx, hy, hz }) => ({ x, y, z, hx, hy, hz }));
 /** the same number for the same place, 0 to 1 */
 const dice = (a: number, b: number): number => { const v = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return v - Math.floor(v); };
-const CONCRETE: Paint = { scan: 'concrete-stained', tint: [1.05, 1.02, 0.98], grime: 0.8, wet: 0.3 }, IRON: Paint = { scan: 'metal-flaking', grime: 0.8, wet: 0.2 }, WARM: V3 = [1, 0.74, 0.44];
-
-/** an enamel lamp on an iron arm, on a wall that faces +z */
-function wallLamp(s: Shape, x: number, y: number, z: number): void {
-  const at: V3 = [x, y, z + 0.62], SHADE: Paint = { scan: 'plain', tint: [0.035, 0.11, 0.075], wet: 0.8, grime: 0.8 }; s.box([x - 0.06, y - 0.02, z], [x + 0.06, y + 0.24, z + 0.03], IRON);
-  s.tube([[x, y + 0.1, z + 0.02], [x, y + 0.32, z + 0.2], [x, y + 0.36, z + 0.45], [x, y + 0.24, z + 0.62]], 0.016, IRON, 7, true);
-  turned(s, at, [[0.2, 0], [0.21, 0.008], [0.17, 0.06], [0.06, 0.14], [0.04, 0.22], [0, 0.24]], SHADE, 16); turned(s, at, [[0, 0.13], [0.06, 0.12], [0.165, 0.05], [0.198, 0.004]], { scan: 'plain', tint: [0.95, 0.72, 0.46], glow: 0.012 }, 16);
-  turned(s, [x, y - 0.03, z + 0.62], [[0, 0], [0.03, 0.008], [0.045, 0.04], [0.035, 0.08], [0.018, 0.12]], { scan: 'plain', tint: [1, 0.72, 0.4], glow: 0.6 }, 10); s.lamp({ at: [x, y - 0.18, z + 0.66], colour: WARM, power: 13, reach: 11, kind: 'lamp' });
-}
+const IRON: Paint = { scan: 'metal-flaking', grime: 0.8, wet: 0.2 }, WARM: V3 = [1, 0.74, 0.44];
 
 // ---------------------------------------------------------------- the wall
 /** The kit's own climbing room (kit/rooms/climb.ts), to the centimetre, as a house wall before dawn */
 export const wall: BuildPlace = () => {
-  const { geo, catches } = rooms[0].built(), s = new Shape(), PLASTER: Paint[] = [CONCRETE, { scan: 'plaster-teal', grime: 0.8, wet: 0.25 }, { scan: 'plaster-pink', grime: 0.85, wet: 0.25 }];
-  geo.solids.forEach((b, i) => { const wide = b.hx > 10; s.box(lo(b), hi(b), wide ? (b.hy > 2 ? PLASTER[i % 3] : { scan: 'concrete-plain', grime: 0.7, wet: 0.4 }) : IRON); });
-  // windows, four storeys to a wall, and a few of them lit so early: never where the holds are
-  const holds = catches!.holds!, faces = [[0, 20, 0], [20, 31, -3], [31, 40, -6], [40, 46, -9]] as const;
-  for (const [y0, y1, z] of faces) for (let y = y0 + 1; y + 1.5 < y1; y += 3.1) for (let x = -13; x < 13; x += 2.6) {
-    if (holds.some((h) => Math.abs(h.x - x - 0.65) < h.half + 1 && y < h.y1 && y + 1.5 > h.y0 && Math.abs(h.z - z) < 1)) continue;
-    const d = dice(x + 40, y), on = d > 0.72; s.box([x - 0.1, y - 0.1, z], [x + 1.4, y, z + 0.14], IRON); s.pane({ at: [x, y, z + 0.02], wide: 1.3, tall: 1.4, room: Math.floor(d * 97) % 8, lit: on ? 0.9 : 0.02 });
-    if (on && d > 0.86) s.lamp({ at: [x + 0.65, y + 0.8, z + 0.6], colour: WARM, power: 5, reach: 7, kind: 'room' });
-  }
-  // what one climbs by: pipes with their brackets, and rungs over them
-  for (const h of holds) for (const k of [-0.7, 0.1, 0.8]) {
-    const x = h.x + k * h.half; s.tube([[x, h.y0, h.z + 0.09], [x, h.y1, h.z + 0.09]], 0.055, IRON, 8, true);
-    for (let y = h.y0 + 0.5; y < h.y1; y += 0.9) s.box([x - 0.32, y, h.z + 0.02], [x + 0.32, y + 0.05, h.z + 0.15], IRON);
-  }
-  for (const [x, y, z] of [[-5, 4, 0], [5.5, 10, 0], [-3, 22.6, -3], [3.4, 33.2, -6], [-2.4, 42.4, -9]] as const) wallLamp(s, x, y, z);
-  s.at([3.6, 0, 1.4], 0, () => lampPost(s, { seed: 4, lit: true }));
-  // his hook's iron
-  s.box([1.9, 31.1, -3], [2.1, 31.3, -2.7], { scan: 'metal-flaking', tint: [1.6, 1.1, 0.5] });
+  // (what is seen of it, and its pots and boxes: look/kit/climb-wall.ts, which a test holds against the rules)
+  const { geo, catches } = rooms[0].built(), w = climbWall(), post = new Shape(), solids: Solid[] = [/* (nobody walks off the far side of the roof, 46 m up, while she talks) */ block(-14, 14, 46, 47.4, -14.2, -13.8), ...geo.solids, ...w.solids.map((b): Solid => ({ ...b, tone: 'wall' }))];
+  post.at([3.6, 0, 1.4], 0, () => lampPost(post, { seed: 4, lit: true }));
   return {
-    look: { shapes: { wall: s, valley: valley() } }, ground: { solids: geo.solids, anchors: geo.anchors, catches }, solids: lights(geo.solids.slice(0, 7)), lamps: s.lamps, lights: { clock: 5.7, view: 'dawn' },
+    look: { ...w.look, shapes: { ...w.look.shapes, post, valley: valley() } }, ground: { solids, anchors: geo.anchors, catches }, solids: lights(geo.solids.slice(0, 7)), lamps: [...w.lamps, ...post.lamps], lights: { clock: 5.7, view: 'dawn' },
     marks: { foot: mark(0, 0, 3, Math.PI), first: mark(1.4, 20, -1.2, Math.PI), second: mark(0, 31, -4.4, Math.PI), ledge: mark(-1, 40, -7.4, Math.PI), top: mark(0, 46, -11, Math.PI) },
     box: { min: { x: -3, y: 39.5, z: -8.8 }, max: { x: 3, y: 42, z: -6.2 } },
   };
@@ -83,7 +60,7 @@ const SIGNS: readonly Sign[] = [
 export const station: BuildPlace = async () => {
   const LACQUER: Paint = { scan: 'plaster-pink', tint: [0.95, 0.4, 0.34], grime: 0.7 }, POST: Paint = { scan: 'wood-dark', tint: [1.5, 0.5, 0.4], grime: 0.6 }, PAVE: Paint = { scan: 'paving-granite', grime: 0.6, wet: 0.35 }, STONE: Paint = { scan: 'rock-dark', grime: 0.8, wet: 0.5 }, HIGH = 7.2;
   const flights = steps(-3.18, 0, 2.6, 'x', 24, BRIDGE / 24, 0.32, 0.95), floors: [Solid, Paint][] = [
-    [block(-13, 13, -1.6, 0, 0, 12, 'floor'), PAVE], [block(-34, 34, DEEP - 1, DEEP, -4.4, 0, 'floor'), { scan: 'concrete-dark', grime: 1, wet: 0.5 }],
+    /* (on under the walls: their edges are rounded, and the sky shone through below them) */ [block(-13.6, 13.6, -1.6, 0, 0, 12.6, 'floor'), PAVE], [block(-34, 34, DEEP - 1, DEEP, -4.4, 0, 'floor'), { scan: 'concrete-dark', grime: 1, wet: 0.5 }],
     [block(-13, 13, 0, HIGH, 12, 12.6), LACQUER], [block(-13.6, -13, 0, HIGH, 0, 12.6), LACQUER], [block(13, 13.6, 0, HIGH, 0, 12.6), LACQUER], [block(-13.6, 13.6, HIGH, HIGH + 0.4, -0.4, 12.6), { scan: 'wood-dark', grime: 0.8 }],
     [block(-34, 34, DEEP, 11, -5, -4.4), STONE], [block(-34, -13.6, DEEP, 11, 0, 0.6), STONE], [block(13.6, 34, DEEP, 11, 0, 0.6), STONE],
     // the bridge: a landing over the platform, and out across the track to the rock. Its rail has a gap on the side the train goes to

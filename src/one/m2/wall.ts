@@ -21,6 +21,9 @@ const FROM = { carried: 'foot', burnt: 'first', fair: 'second', alone: 'ledge' }
 /** So long do the words of each piece take (s): it is not over before, or whoever climbs fast never hears them. Meanwhile he climbs on */
 const WORDS = { carried: 17, burnt: 9, fair: 9.5, alone: 3 } as const;
 
+/** She talks as she climbs: at the kit's 3.5 m/s they would be up before she has said a third of it. Still faster than he is (2.2) */
+const PACE = { up: 2.5, side: 2.2 };
+
 class Climb implements Extra {
   /** she waves at somebody across the gap: for so long already (s), or not */ waves = -1; /** the guards' torches are drawn: not while one looks at the city */ torch = true; pair!: Pair; readonly yun: Hero = bodyOf('yun'); private reach = 0; private state: HeroState | null = null; private readonly rider: Hero;
   private readonly cones: { c: THREE.Mesh; s: THREE.Mesh }[] = []; private readonly sheets: { l: Line; all: THREE.Mesh[] }[] = []; private readonly guards: Standing[] = []; private readonly group = new THREE.Group();
@@ -41,12 +44,12 @@ class Climb implements Extra {
   /** the highest floor he has stood on with her: there he begins again */ private top = 0;
   /** she has let him down on the ledge: whoever is caught after that begins there, without her */ parted = false;
   /** where a piece begins (again) */
-  from(id: keyof typeof FROM): string { return id === 'alone' || (id === 'fair' && this.parted) ? FROM.alone : this.top > UP.burnt ? FROM.fair : this.top > UP.carried ? FROM.burnt : FROM[id]; }
+  from(id: keyof typeof FROM): string { return id === 'alone' || this.parted ? FROM.alone : this.top > UP.burnt ? FROM.fair : this.top > UP.carried ? FROM.burnt : FROM[id]; }
   stands(): void { const { hero } = this.game; if (hero.grounded && !this.pair.yun) this.top = Math.max(this.top, hero.pos.y); }
   /** from the very foot, with all its words */
   anew(): void { this.top = 0; this.parted = false; for (const k of Object.keys(this.said) as (keyof typeof FROM)[]) this.said[k] = 0; this.begins(); }
   /** on her back again, wherever he stands */
-  begins(): void { const { hero } = this.game; hero.empty(); hero.onCarry = null; hero.limp = 0; hero.rooted = false; this.pair = new Pair((this.game as Game & { place: Place }).place, hero); }
+  begins(): void { const { hero } = this.game; hero.empty(); hero.onCarry = null; hero.limp = 0; hero.rooted = false; this.pair = new Pair((this.game as Game & { place: Place }).place, hero); hero.trade = { ...hero.trade, ...PACE }; }
   /** she has let him down already, on the ledge */
   apart(): void { const { hero, marks } = this.game; this.begins(); hero.empty(); hero.trade = TAO; hero.limp = 1; this.pair.yun = { at: { ...marks.ledge.at, x: marks.ledge.at.x + 1.3 }, facing: Math.PI + 0.6 }; }
   draw(dt: number): void {
@@ -69,14 +72,14 @@ export const climbOf = once((game: Game) => new Climb(game));
 
 /** a piece of the wall on her back, or the last one without her */
 export const climbs = (id: keyof typeof FROM): Beat => ({ game, fresh }) => {
-  const climb = climbOf(game), { hero } = game; if (fresh) { game.put(climb.from(id)); if (id === 'alone' || (id === 'fair' && climb.parted)) climb.apart(); else climb.begins(); }
+  const climb = climbOf(game), { hero } = game; if (fresh) { game.put(climb.from(id)); if (id === 'alone' || climb.parted) climb.apart(); else climb.begins(); }
   let far = false, hangs = 0;
   return {
     hands: 'walk', get offer() { return climb.pair.offer ? { press: 'attack' as const, text: 'Cut the washing line' } : null; },
     // (the first holds end where the next are to the right of them: whoever only pushes up hangs there)
     get prompt() { return hangs > 1.5 ? { press: 'walk' as 'jump', text: 'Climb right' } : null; }, body: (dt) => climb.carried(dt),
     tick(dt) {
-      const { pair } = climb; pair.tick(game.hand, game.cam); if (pair.ended === 'failed') return 'lost';
+      const { pair } = climb; pair.tick(game.hand, game.cam); if (pair.yun) climb.parted = true; if (pair.ended === 'failed') return 'lost';
       climb.stands(); hangs = !pair.yun && hero.st === 'climb' && hero.hold?.id === 'b' && hero.pos.y > hero.hold.y1 - 2.2 ? hangs + dt : 0;
       const told = (climb.said[id] += dt) >= WORDS[id];
       if (id === 'fair') { if (pair.yun) { if (!far) setDown((climb as unknown as { rider: Hero }).rider, hero.pos, hero.facing); far = climb.parted = true; } return far && told ? 'done' : 'on'; }
