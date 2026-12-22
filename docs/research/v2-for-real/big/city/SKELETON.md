@@ -400,6 +400,42 @@ bridges and the spur bridges to the bridges helper.
 |------------|----:|----:|------------------:|-----------------|
 | Start hall |   0 |   0 |                 0 | 45, shops first |
 
+### One runner for all
+
+`tools/city/teststand.py` turns drawn pieces into what the tester gets, for every lane.
+The lanes' own versions are merged into it. A piece asks for its support by a key:
+
+| Key           | What the tester gets                                         |
+|---------------|--------------------------------------------------------------|
+| `bolts`       | blocks of rock of its own, bolted                            |
+| `anchor`      | the whole foot bolted to the rock under it                   |
+| `peg`         | a beam let into the cliff, held at the rock face             |
+| `pend`        | a steel prop to the cliff, pinned at both ends               |
+| `tie`         | a fin pinned to the cliff behind it                          |
+| `raw`, `rawj` | other pieces, and their joints, in place of the drawn one    |
+| `sail`        | wind on signs and awnings that are only drawn, in kN         |
+| `tm`, `cut`   | its material; the size of its blocks                         |
+
+Every rock asked for this way is cut to the real hill like any other. Every run says how
+many pieces are **bolted to the rock**, by kind, and how many are **not tested as
+drawn**. A 0 for the second sort proves nothing about the drawn thing. Red Door is the
+largest: 287 drawn walls, floors and posts are tested as 18 boxes.
+
+The same pieces through each lane's own runner and through this one give the same input,
+piece for piece, so also the same count:
+
+| Pieces                               | Own runner | This one   |
+|--------------------------------------|-----------:|-----------:|
+| Under: `d.terrace*`                  |    0 of 74 |    0 of 74 |
+| Under: `d.spam0*,d.spau0*`           | 0 of 1,840 | 0 of 1,840 |
+| Under: `d.fos0*,d.fosm0*,d.fosu0*`   | 0 of 2,659 | 0 of 2,659 |
+| Under: `d.block*`                    |   0 of 222 |   0 of 222 |
+| Upper: `u.E3a2*,u.E3a0*`             |   0 of 628 |   0 of 628 |
+| Upper: `u.new*`, without its base,   |  all 8,478 |  all 8,478 |
+| so it has to fall                    |            |            |
+
+`why.py` still uses the old wind.
+
 ### The start hall and ledge
 
 **What was wrong.** Edge and corner columns were as thick as the middle ones but

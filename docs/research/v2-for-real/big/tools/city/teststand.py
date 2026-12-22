@@ -60,6 +60,15 @@ def export(sel,name,wind=1.):
         L,H,D=q['size']; x,y,z=q['c']; k=q['kind']; bot=y-H/2; g=q['g']; r=dict(id=q['id'],group=g); a=math.radians(q['yaw']); tx,tz=math.cos(a),-math.sin(a); ar=q.get('arch'); rock='rock' in q['on']; i=SP(q['id'])
         for n_,(m_,s_,w_) in enumerate(q.get('bolts') or ()): out.append(dict(id=f"bolt.{q['id']}{'#%d'%n_ if n_ else ''}",kind='ground',mat='rock',mid=list(m_),size=list(s_),yaw=w_)); J.append(dict(a=q['id'],b=out[-1]['id'],type='anchor'))
         if q.get('rawj') is not None: out+=[dict(r,**w) for w in q['raw']]; J+=[dict(j) for j in q['rawj']]; continue
+        if q.get('tm'): r['mat']=q['tm']
+        if q.get('raw') is not None: out+=[dict(r,**{k_:v_ for k_,v_ in w.items() if k_!='bolt'}) for w in q['raw']]; J+=[dict(a=w['id'],b=w['bolt'],type='anchor') for w in q['raw'] if w.get('bolt')]; continue
+        if q.get('peg'):                                                        # a beam let into the rock: only what sticks out, held at the rock face
+            L2=L-q['peg']+.3; e=(x-tx*(L/2-q['peg']+.3),z-tz*(L/2-q['peg']+.3)); box(r,k,(e[0]+tx*L2/2,y,e[1]+tz*L2/2),(L2,H,D),q['yaw']); nr=f"peg.{q['id']}"; out.append(dict(id=nr,kind='ground',mat='rock',mid=[e[0]-tx*1.5,y,e[1]-tz*1.5],size=[3.,3.,2.],yaw=q['yaw'])); big=q['peg']>=2.4
+            if big: out[-1]['mid']=[e[0]-tx*2.1,y,e[1]-tz*2.1]; out.append(dict(id='grout.'+q['id'],group=g,kind='wall',mat='rc',mid=[e[0]-tx*.25,y,e[1]-tz*.25],size=[.7,1.4,1.4],yaw=q['yaw'],cell=[9,9,9]))
+            J.append(dict(a=('grout.' if big else '')+q['id'],b=nr,type='anchor')); continue
+        if q.get('pend'):                                                       # wall, pin, steel strut, pin, a concrete block bolted to the rock face
+            r2=dict(r,group=q['id'],mat=q.get('tm','steel')); S0=.5; L1=L-S0; at=lambda u:(x+tx*u,z+tz*u); a0,a1,a2=at(-L/2),at(L/2-S0),at(L/2-S0/2); out.append(dict(r2,kind='beam',**{'from':[a0[0],y+H/2,a0[1]],'to':[a1[0],y+H/2,a1[1]]},size=[D,H])); nr='cliff.'+q['id']; ns='stub.'+q['id']
+            out.append(dict(id=ns,group=ns,kind='wall',mat='rc',mid=[a2[0],y,a2[1]],size=[S0,2.,2.],yaw=q['yaw'],cell=[9,9,9])); out.append(dict(id=nr,kind='ground',mat='rock',mid=[x+tx*(L/2+2.),(y+1.05-262)/2,z+tz*(L/2+2.)],size=[4.,y+1.05+262,2.4],yaw=q['yaw'])); J+=[dict(a=ns,b=nr,type='anchor'),dict(a=q['id'],b=ns,type='pin')]+([dict(a=q['id'],b=q['pend'],type='pin')] if q['pend'] in have else []); continue
         if k=='x-haunch': LEFT.append(q['id']); continue                         # the curved underside of a deck: drawn only, and its deck is tested without it
         if k=='flight': a_,b_=q['ends3']; out.append(dict(r,kind='beam',mat=q.get('strong') or 'rc',**{'from':list(a_),'to':list(b_)},size=[q['size'][2],q['size'][1]],weight=q.get('rho') or 24.5,live=0. if q['id'].endswith('rail') else 5.)); continue      # a sloping flight of stairs with a full crowd, or its rail. Its line is the top face
         if q.get('ends3'):                                                      # drawn round its middle line; the tester's line is the middle of the top face, so it goes up by half the thickness
@@ -100,6 +109,7 @@ def export(sel,name,wind=1.):
             if q.get('anchor'): p['anchor']=True         # bolted to the rock, 1,000 kPa. Only with a sum by hand for the bolts in SKELETON.md; every run names these pieces
             if k=='shell' and g in TOW and H>15: p['cell']=[25,25,25]            # a slice of the New Tower is one block
             if k=='wall': p['cell']=[20,20,20] if g in TOW+('dam',) else [12,9,99]
+            if q.get('cut'): p['cell']=q['cut']
             box(r,k,q['c'],q['size'],q['yaw'],**p)
         if rock and k=='slab' and 'brace' not in q['id']:
             for u in (-1,0,1):
@@ -115,12 +125,17 @@ def export(sel,name,wind=1.):
                     for v in (-1,0,1):
                         cx,cz=x+u*L/3*math.cos(a)+v*D/3*math.sin(a),z-u*L/3*math.sin(a)+v*D/3*math.cos(a)
                         if float(ground(cx,cz))>=bot-1.6: rk+=1; out.append(dict(id=f"rock:{q['id']}:{rk}",kind='ground',mat='rock',mid=[cx,(bot-262)/2,cz],size=[L/3*.96,bot+262,D/3*.96],yaw=q['yaw']))
-        if i[0] in LV and k=='slab' and i[-1] in('floor','top') and i[0]!='land' and not i[0].startswith('wall'):  # the rock face behind this street, solid down to the base
-            lv=LV[i[0]]; j=int(i[2]) if i[-1]=='floor' else len(lv)-1; nx,nz=math.sin(a),math.cos(a); f=D/2-.8; ytop=lv[j+1]-.9 if j+1<len(lv) else y+.4; Y=y+.4
+        if i[0] in LV and not i[0].startswith('d_') and k=='slab' and i[-1] in('floor','top') and i[0]!='land' and not i[0].startswith('wall'):  # the rock face behind this street, solid down to the base
+            lv=LV[i[0]]; j=int(i[2]) if i[-1]=='floor' else len(lv)-1; nx,nz=math.sin(a),math.cos(a); f=D/2-.8; ytop=lv[j+1]-.9 if j+1<len(lv) else y-.4; Y=y+.4
             hill=min(float(np.median([ground(x+nx*(f+v)+u*L*nz,z+nz*(f+v)-u*L*nx) for u in (-.4,0,.4)])) for v in (2,5))+1.5      # no rock where the hill is lower than the storey (the ground is drawn on a 2 m grid, hence the 1.5)
             ytop=min(ytop,hill)
             if ytop<y+.4: bare.append(q['id']); continue
             id=f'cliff.{i[0]}.{i[1]}.{j}'; out.append(dict(id=id,kind='ground',mat='rock',mid=[x+nx*(f+5),(ytop-262)/2,z+nz*(f+5)],size=[L*1.0,ytop+262,10],yaw=q['yaw'])); cl.add(id)
+    ties={}
+    for q in sel:                                                               # fins bolted to the cliff behind them
+        if q.get('tie'): ties.setdefault(q['id'].rsplit('.',1)[0],[]).append(q)
+    for nm,qs in ties.items():
+        q=max(qs,key=lambda q:q['c'][1]); a=math.radians(q['yaw']); tx,tz=math.cos(a),-math.sin(a); L,H,D=q['size']; hi=q['c'][1]+H/2-.6; out.append(dict(id=f'cliff.{nm}',kind='ground',mat='rock',mid=[q['c'][0]-tx*(L/2+3.),(hi-262)/2,q['c'][2]-tz*(L/2+3.)],size=[8.,hi+262,5.],yaw=q['yaw'])); J+=[dict(a=p['id'],b=f'cliff.{nm}',type='pin') for p in qs]
     for q in sel:
         i=SP(q['id'])
         if i[0] in LV and i[-1]=='lining' and f'cliff.{i[0]}.{i[1]}.{i[2]}' in cl: J.append(dict(a=q['id'],b=f'cliff.{i[0]}.{i[1]}.{i[2]}',type='pin',opt=1)); J.append(dict(a=q['id'],b=q['id'][:-6]+'homes',type='none',opt=1))
@@ -154,11 +169,10 @@ def export(sel,name,wind=1.):
     lost=[i for i in LEFT if '.haunch' not in i]
     if lost: raise SystemExit(f'teststand.py: {len(lost)} pieces are drawn and would not be tested: {lost[:8]}')
     if LEFT: print(f'   {len(LEFT)} haunches are drawn only: their decks are tested without them')
-    bolted=sorted({p['id'] for p in out if p.get('anchor')})
-    if bolted: print(f'   BOLTED to the rock, needs its sum by hand: {len(bolted)} {bolted[:12]}')
-    ties=sorted({j['a'] for j in J if j['type']=='anchor' and str(j['b']).startswith('bolt.')}); own=[q['id'] for q in sel if q.get('rawj') is not None]
-    if ties: print(f'   BOLTED to a block of rock of their own ("bolts"), needs its sum by hand: {len(ties)} {ties[:12]}')
-    if own: print(f'   TESTED AS OTHER PIECES than the drawn one ("raw"): {len(own)} {own[:12]}')
+    fam=lambda b:str(b).split('.')[0].split(':')[0]; ties=collections.defaultdict(set); [ties['own mark'].add(p['id']) for p in out if p.get('anchor')]; [ties[fam(j['b'])].add(j['a']) for j in J if j['type']=='anchor']
+    if ties: print('   BOLTED to the rock, each kind needs its sum by hand:',', '.join(f'{len(v)} by {k_} ({min(v)})' for k_,v in sorted(ties.items())))
+    other=[q for q in sel if q.get('raw') is not None]; got=sum(len(q['raw']) for q in other)
+    if other: print(f'   NOT TESTED AS DRAWN: {len(other)} drawn pieces are tested as {got} others:',dict(collections.Counter(q['g'] for q in other).most_common(8)))
     sham=[p['id'] for p in out if p.get('firm') or p.get('hill')]
     if sham: raise SystemExit(f'teststand.py: only hills() may say what cannot move: {sham[:8]}')
     export.uncut=[dict(p) for p in out]; out,cut,over=hills(out,J); none=[k for k,n in cut.items() if not n]
