@@ -1,4 +1,4 @@
-# Every test that does not need the old city, on the newest commit. A failure shows as a red cross on
+# Every test, on the newest commit, in five parts side by side. A failure shows as a red cross on
 # the commit and here: whoever broke it fixes it first. It does not hold back the site, because
 # pages.yml opens every new or changed page itself before publishing.
 name: Tests
@@ -19,6 +19,13 @@ concurrency:
 jobs:
   tests:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      # (the longest file alone takes 8 minutes on a slow machine; with five parts no part takes much longer)
+      # (one part that fails does not keep the others from saying what they found)
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -29,7 +36,7 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: node tools/green.mjs --here
+      - run: node tools/green.mjs --here --part ${{ matrix.part }}/5
 
   # Does anything hang in the air? Only the grounds whose code changed since they last passed: the
   # cache remembers which did. The mark names the ground, the place and the commits, and ship shows it.

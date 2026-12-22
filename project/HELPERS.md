@@ -105,8 +105,8 @@ lead:
 
 ## For the lead
 
-- `node tools/green.mjs --watch` checks every new commit on `main`: types, all tests that do not
-  need the old city, and the pages. The publish job runs the types and the site's own tests and
+- `node tools/green.mjs --watch` checks every new commit on `main`: types, all tests
+  and the pages. The publish job runs the types and the site's own tests and
   opens every changed page, and publishes nothing if one fails. All the other tests run beside
   it (`tests.yml`) and do not hold it back. Whoever broke it fixes it first.
 - **A look** is one small file, `project/looks/<row>-<name>.json`, with its pictures beside it.

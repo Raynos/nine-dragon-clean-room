@@ -8,8 +8,15 @@ import type { Share } from '../../src/zone/share';
 import planned from '../../story/planned.json';
 
 const SRC = resolve(import.meta.dirname, '../../src');
-/** the old game, which goes with rows B3 and B14 */
-const OLD = ['chapter', 'quests', 'game', 'city', 'cityscape', 'places', 'world'];
+/** Code that is one mission or one scene, and may say its name: missions 1 to 6 are built by hand, each in its own files (`one/`, or a file called after it). */
+const MISSION = /^(one|film\/scenes)\/|\/m\d+(-[\w-]+)?\.ts$/;
+/** Tables and plans that only list by name what is there. Whoever is new here gives the reason. */
+const LISTS: Record<string, { why: string; names: string[] }> = {
+  'faces/person.ts': { why: 'how each person of the story looks: a row for each head', names: ['madam-rain', 'foreman-wu'] },
+  'film/noise.ts': { why: 'two recorded lines of a scene, which the tryout leaves silent', names: ['m1'] },
+  'look/market/hall.ts': { why: 'the plan of one market, by its name', names: ['m1'] },
+  'look/street/by-hand.ts': { why: 'one street furnished by hand; a washing line is also a thing that hangs there', names: ['stair-street', 'washing-line'] },
+};
 const shares = Object.values(import.meta.glob<Share>('../../districts/*/share.json', { eager: true, import: 'default' }));
 
 /** every id that belongs to the story */
@@ -29,9 +36,9 @@ it('the check sees a name when there is one', () => {
   expect(named("// 'm6' in a remark\nconst seven = 'doors', m6 = 'm66';", names())).toEqual([]);
 });
 it('nothing in src/ names a quest, a mission, a camp or a district', () => {
-  const files = readdirSync(SRC, { recursive: true, encoding: 'utf8' }).filter((f) => /\.tsx?$/.test(f) && !OLD.includes(f.split(/[\\/]/)[0]));
+  const files = readdirSync(SRC, { recursive: true, encoding: 'utf8' }).filter((f) => /\.tsx?$/.test(f) && !MISSION.test(f));
   expect(files.length).toBeGreaterThan(100);
-  expect(files.flatMap((f) => named(readFileSync(join(SRC, f), 'utf8'), names()).map(([line, name]) => `src/${f}:${line} names "${name}"`))).toEqual([]);
+  expect(files.flatMap((f) => named(readFileSync(join(SRC, f), 'utf8'), names()).filter(([, name]) => !LISTS[f]?.names.includes(name)).map(([line, name]) => `src/${f}:${line} names "${name}"`))).toEqual([]);
 });
 it('a mission is one more file: the book holds every file in story/quests/, and no list of them exists', () => {
   const files = readdirSync(resolve(SRC, '../story/quests')).filter((f) => f.endsWith('.json')).map((f) => f.replace('.json', '')).sort();

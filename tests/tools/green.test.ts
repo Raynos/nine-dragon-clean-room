@@ -23,11 +23,7 @@ test('main turns red when a type or a test breaks, and says which commits came s
   put('tsconfig.json', JSON.stringify({ compilerOptions: { strict: true, module: 'ESNext', moduleResolution: 'bundler', noEmit: true, types: [], skipLibCheck: true }, include: ['src'] }));
   const sum = (is: number) => `import { expect, test } from 'vitest'; import { two } from '../src/two'; test('two', () => expect(two).toBe(${is}));\n`;
   put('src/two.ts', 'export const two: number = 2;\n');
-  put('src/city/old.ts', 'export const old = 1;\n');
-  put('src/between.ts', "export { old } from './city/old';\n");
   put('tests/two.test.ts', sum(2));
-  // Broken, but it needs the old city, so it does not count.
-  put('tests/old.test.ts', "import { expect, test } from 'vitest'; import { old } from '../src/between'; test('old', () => expect(old).toBe(9));\n");
   push('Start');
   expect(green()).toMatchObject({ ok: true, said: expect.stringContaining('GREEN') });
 

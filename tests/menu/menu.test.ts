@@ -145,12 +145,12 @@ describe('the pages', () => {
     expect(['Xbox 360 Controller (XInput STANDARD GAMEPAD)', 'DualSense Wireless Controller (STANDARD GAMEPAD Vendor: 054c Product: 0ce6)', 'Wireless Controller', 'Xbox Wireless Controller', 'Pro Controller (Vendor: 057e Product: 2009)', undefined].map((id) => okName(id))).toEqual(['A', '✕', '✕', 'A', 'B', 'A']);
   });
   it('offers to play only a scene that has a film, and says so of the others', () => {
-    const asked: string[] = [], page = scenesPage(['c02', 'c03'], (id) => { asked.push(id); }), rows = page.rows();
+    const asked: string[] = [], page = scenesPage(['c02', 'c04'], (id) => { asked.push(id); }), rows = page.rows();
     expect(named(page)).toEqual(['The guard at the edge']);
     expect(rows.map((r) => ('note' in r ? r.note : ''))).toEqual(['Watch', 'Not filmed yet']);
     // (the broken one: every scene could be pressed, and nothing played)
     for (const r of rows) if ('act' in r && !r.off) r.do();
-    expect(asked).toEqual(['c02']); expect(asked.every(hasFilm)).toBe(true); expect(hasFilm('c03')).toBe(false);
+    expect(asked).toEqual(['c02']); expect(asked.every(hasFilm)).toBe(true); expect(hasFilm('c04')).toBe(false);
   });
   it('says once how much worse a thing is, and what he did in a quest that is over', () => {
     const s = shelf(); sample(s); const visit = new Visit(new City(s), s), gear = gearPage(visit.gear, 4).rows()[0];

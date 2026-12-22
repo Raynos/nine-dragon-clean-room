@@ -73,8 +73,8 @@ describe('the first mission', () => {
   it('leaves a film or a talk when he has had enough, with the line for that, and never a fight', async () => {
     const d = await (await new Desk().begin()).to('bucket'); expect(d.run.skip()).toBe(true); d.run.tick(0.1); expect(d.of('after')).toEqual([{ type: 'after', text: 'Get up to the roof. Zhen will come.' }]); expect(d.run.beat.id).toBe('hatch'); await d.to('ten'); expect(d.run.skip()).toBe(false); expect(d.of('after')).toHaveLength(1);
   });
-  it('opens the market while he still fights on the roof, and closes the car only when the market stands', async () => {
-    const d = await (await new Desk().begin()).to('over'); expect(d.opened).toEqual(['car']); await d.to('ten'); expect(d.opened).toEqual(['car', 'market']); await d.to('c3'); expect(d.opened, 'and it stayed').toEqual(['car', 'market']); expect(d.asked!.other('market')).not.toBeNull(); expect(d.closed).toEqual([]); const n = d.told.length;
+  it('opens the market in the first talk, before anybody fights, and closes the car only when the market stands', async () => {
+    const d = await new Desk().begin(); expect(d.opened).toEqual(['car']); await d.to('bucket'); expect(d.opened).toEqual(['car', 'market']); await d.to('c3'); expect(d.opened, 'and it stayed').toEqual(['car', 'market']); expect(d.asked!.other('market')).not.toBeNull(); expect(d.closed).toEqual([]); const n = d.told.length;
     // (whoever comes back later than that has it opened too)
     const e = await new Desk().begin('fight'); expect(e.opened).toEqual(['car', 'market']);
     d.says = 'done'; d.run.tick(0.1); expect(d.run.beat.id, 'in the same tick').toBe('wreck'); expect(d.run.phase).toBe('on'); expect(d.closed).toEqual(['car']); expect(d.told.slice(n).some((e) => e.type === 'opens')).toBe(false); expect(d.opened).toEqual(['car', 'market']);
