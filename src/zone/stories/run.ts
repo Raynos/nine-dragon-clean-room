@@ -38,7 +38,9 @@ export class Run implements Tools {
   }
   private counts(): void { const { earner } = this.o.visit; this.had = { xp: earner.total, coins: earner.person.coins }; }
   private paid(): void {
-    const { earner } = this.o.visit, xp = earner.total - this.had.xp, coins = earner.person.coins - this.had.coins; this.counts(); this.o.haul.gives({ xp, coins }, this.quest.name); this.o.mmo.note({ type: 'task', name: this.quest.name, what: 'done' }); this.o.soon();
+    const { earner } = this.o.visit, xp = earner.total - this.had.xp, coins = earner.person.coins - this.had.coins; this.counts(); this.o.haul.gives({ xp, coins }, this.quest.name); this.o.mmo.note({ type: 'task', name: this.quest.name, what: 'done' });
+    // (the thing it pays by name lies before his feet, once; one that isn't made yet is left out)
+    if (this.quest.pays) this.o.haul.reward(this.quest.pays); this.o.soon();
   }
   /** the step he is at now, if it is another one: who was there goes, who is there comes */
   private enters(fresh: boolean): void {
