@@ -3,7 +3,7 @@ import { ARCH, ARCHES, BANK, BOLT, CONCRETE, DECKS, EARTH, MATS, NEEDLE, PILLAR,
 import { above, LIP, Mode, solve, type Graph, type Grip, type Piece } from '../fall/graph';
 import { corners as cornersOf, edges, hull, nearest, overlap, within, type Foot, type P2 } from '../fall/shape';
 import { steady } from '../fall/steady';
-import { blown, endOf, leaning, rooted, seen, type End, type Stood } from './blown';
+import { blown, endOf, leaning, rooted, seen, type Bow, type End, type Stood } from './blown';
 import { cliffs, type Host } from './cliff';
 import type { Arch, Building, Hall, Piers, Plan, Rakers, Span, Spring } from './plan';
 import { firm, sane } from './sane';
@@ -94,7 +94,7 @@ export function compile(given: Plan, o: Options = {}): Made {
   let home: number[] = [];
   for (const w of plan.walls ?? []) cliff.wall(w);
 
-  const arched = new Map<string, Arched>(), pierRows = (s: Span): Piers[] => s.piers ? [s.piers].flat() : [];
+  const arched = new Map<string, Arched>(), bows: Bow[] = [], pierRows = (s: Span): Piers[] => s.piers ? [s.piers].flat() : [];
   // ---- halls in the rock, the lowest first. What stands over one stands on its roof
   const cuts: Cut[] = [], halls = (plan.halls ?? []).filter((h) => h.foot || h.round).map((h) => ({ h, foot: h.foot ? { x: (h.foot[0] + h.foot[2]) / 2, z: (h.foot[1] + h.foot[3]) / 2, hx: (h.foot[2] - h.foot[0]) / 2, hz: (h.foot[3] - h.foot[1]) / 2, yaw: 0 } : { x: h.round!.mid[0], z: h.round!.mid[1], hx: h.round!.r, hz: h.round!.r, yaw: 0 } }));
   const dugIn = halls.length ? plan.buildings.flatMap((b) => { const g = b.on === 'ground' ? plotOf(b) : ''; return typeof g === 'string' ? [] : [{ cells: g.cells, base: Math.min(...g.cells.flatMap(under5)) }]; }) : [];
@@ -363,7 +363,7 @@ export function compile(given: Plan, o: Options = {}): Made {
       ids.push(g); pieces[g].frame = frame; pieces[g].share = [1 - u, u]; rests(g, seats.map((q) => ({ q, grip: null })));
     }
     for (const [e, v] of [r0.q, r1.q].entries()) if (v >= 0) shoves.push({ frame, q: v, x: e ? ux : -ux, z: e ? uz : -uz, y: e ? y1 : y0, by: whole / rise / 8 });
-    arched.set(a.id, { a, ids, from: p, ux, uz, len: whole, y });
+    arched.set(a.id, { a, ids, from: p, ux, uz, len: whole, y }); bows.push({ id: a.id, a: p, ux, uz, len: whole, y, feet: [y0, y1], wide: a.wide, deep: a.deep, mat: a.mat, frame, slant, strong: graph.frames[frame].max * slant, seats });
   }
 
   // ---- leaning legs: each pushes the deck along, so they come in sets whose pushes cancel, and the deck between them is part of it
@@ -478,7 +478,7 @@ export function compile(given: Plan, o: Options = {}): Made {
       if (press > EARTH.rock.bed) once(p, 'hall', `${p.id} carries ${q.toFixed(0)} t/m²: its rock is pressed at ${press.toFixed(0)} t/m², over ${EARTH.rock.bed}`);
     }
     for (const c of cuts) for (const i of c.rim) if (st.load[i] / c.area > EARTH.rock.bed) once(pieces[i], 'hall', `the rock beside it is pressed at ${(st.load[i] / c.area).toFixed(0)} t/m², over ${EARTH.rock.bed}`);
-    blown(graph, [...laid.values()], deckUnder, (what, rule, why) => { if (!said.has(what + rule)) { said.add(what + rule); bad(what, rule, why); } });
+    blown(graph, [...laid.values()], bows, deckUnder, (what, rule, why) => { if (!said.has(what + rule)) { said.add(what + rule); bad(what, rule, why); } });
     for (const t of steady(graph, st)) once(pieces[t.at], t.rule, `${pieces[t.at].id} and all above it: ${t.why}`);
   }
 

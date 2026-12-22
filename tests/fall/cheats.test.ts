@@ -68,6 +68,12 @@ describe('8: the wind tips what a bridge stands on', () => {
   });
 });
 
+describe('8: the wind turns an arch over about its feet', () => {
+  const bow = (wide: number, storeys: number, o: object = {}): Plan => plan({ ground: (x) => x < 0 || x > 200 ? 120 : 10, streets: [-3, 203].map((x, i) => ({ id: `s${i}`, line: [[x, -9], [x, 9]] as [number, number][], wide: 6, on: 'ground' })), spans: [{ id: 'd', from: 'street:s0', to: 'street:s1', line: [[0, 0], [200, 0]], wide: 6, mat: 'steel', deep: 1.5, piers: { at: [20, 40, 60, 80, 100, 120, 140, 160, 180], wide: 2.2, across: 6, mat: 'concrete', on: 'arch:r' } }], arches: [{ id: 'r', under: 'd', feet: [[1.5, 0], [198.5, 0]], clear: 1, wide, deep: 4, solid: .2, mat: 'truss', ...o }], buildings: storeys ? [house({ id: 'k', on: 'span:d', foot: [10, -2.5, 190, 2.5], storeys, mat: 'steel', bay: 5 })] : [] });
+  it('200 m of truss, 10 m wide and 110 high, with two storeys on its deck: 128,900 tonne-metres by hand against 82,000', () => { expect(told(bow(10, 2))).toMatch(/r \[tips\]: a typhoon from the side turns it over about its two feet/); expect(rules(bow(10, 1, { mat: 'concrete', solid: .4 }))).toContain('tips'); expect(told(bow(10, 1, { mat: 'concrete', solid: 1 }))).toBe(''); });
+  it('the great arch stands 18.8 m wide, and not 14', () => { const p = (wide: number): Plan => { const q = five['great arch'](); q.arches![0].wide = wide; (q.spans[0].piers as { across: number }).across = wide - 2.8; return q; }; expect(told(p(18.8))).toBe(''); expect(rules(p(14))).toContain('tips'); });
+});
+
 describe('9: loose earth at the top of its own slope', () => {
   const bank = (is: 'soil' | 'fill' | 'rock', degrees: number, storeys: number, gap: number): Plan => plan({ earth: () => [{ is, deep: 80 }], ground: (x) => 100 - Math.min(40, Math.max(0, (x - 20 - gap) * Math.tan(degrees * Math.PI / 180))), buildings: [house({ id: 't', foot: [0, 0, 20, 20], storeys })] });
   it('carries a house well back from the edge, and not at it', () => { for (const [is, deg, n] of [['soil', 40, 20], ['soil', 40, 12], ['soil', 30, 20], ['soil', 20, 20], ['fill', 30, 8]] as const) { expect(told(bank(is, deg, n, 1)), `${is} ${deg}`).toMatch(/so near the edge of a slope/); if (n < 20) expect(told(bank(is, deg, n, 65)), `${is} ${deg}`).toBe(''); } expect(told(bank('soil', 20, 4, 1))).toBe(''); expect(told(bank('rock', 40, 20, 6))).toBe(''); });

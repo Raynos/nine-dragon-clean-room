@@ -90,6 +90,16 @@ export function banks(d: Dice): Cheat {
   const plan = empty({ earth: () => [{ is, deep: 400 }], ground: (x, z) => top - Math.min(high, Math.max(0, (x * Math.cos(way) + z * Math.sin(way) - 10 - gap) * steep)), buildings: [block({ id: 'h', foot: [-10, -10, 10, 10], turn: -way * 180 / Math.PI, bay: 5, storeys })] });
   return { plan, by: flat > left * 1.05 ? 'bad' : (flat + edge) < .85 * (gap > 60 ? bed : bed * (1 - .5 * steep) ** 5) && storeys < 13 ? 'good' : 'near', sum: `${storeys} storeys press ${flat.toFixed(1)} t/m2, ${gap.toFixed(1)} m from a bank of ${is} ${high.toFixed(0)} m high that falls 1 in ${(1 / steep).toFixed(1)}: ${left.toFixed(1)} is left` };
 }
+/** an arch under a street, with houses on it, blown from the side: it turns about the line through its two feet */
+export function bows(d: Dice): Cheat {
+  const long = from(d, 100, 230), mat = pick(d, ['truss', 'concrete'] as const), high = long * from(d, .3, .6), wide = Math.max(long / 19, from(d, 6, 26)), deep = long / from(d, 30, 48), solid = from(d, .25, 1), storeys = Math.floor(d() * 4), deck = 6, n = Math.round(long / 20) - 1, top = 10 + high;
+  const plan = empty({ ground: (x) => x < 0 || x > long ? top : 10, streets: [-3, long + 3].map((x, i) => ({ id: `s${i}`, line: [[x, -9], [x, 9]] as [number, number][], wide: 6, on: 'ground' as const })), spans: [{ id: 'd', from: 'street:s0', to: 'street:s1', line: [[0, 0], [long, 0]], wide: deck, mat: 'steel', deep: 1.5, piers: { at: Array.from({ length: n }, (_, i) => long / (n + 1) * (i + 1)), wide: 2.2, across: Math.min(6, wide), mat: 'concrete', on: 'arch:r' } }], arches: [{ id: 'r', under: 'd', feet: [[1.5, 0], [long - 1.5, 0]], clear: 1, wide, deep, solid, mat }], buildings: storeys ? [block({ id: 'k', on: 'span:d', foot: [10, -2.5, long - 10, 2.5], storeys, mat: 'steel', bay: 5 })] : [] });
+  // by hand, in 60 lengths: what pushes, how high over the feet, and what weighs. The deck, at its strongest, holds back what a beam 6 m wide on its side can
+  let turn = 0, weight = 0; const rise = high - 1.5 - 1 - deep / 2, y = (t: number): number => 4 * rise * t * (1 - t); for (let i = 0; i < 60; i++) { const h = (y(i / 60) + y((i + 1) / 60)) / 2, l = Math.hypot(long / 60, y((i + 1) / 60) - y(i / 60)); turn += .48 * deep * l * h; weight += deep * wide * solid * l * (mat === 'truss' ? .8 : 2.5); }
+  for (let i = 1; i <= n; i++) { const h = Math.max(0, high - 1.5 - y(i / (n + 1))); turn += .48 * 2.2 * h * (high - h / 2); weight += 2.2 * Math.min(6, wide) * h * 2.5; } turn += .48 * long * 1.5 * high + .48 * (long - 20) * storeys * 3.5 * (high + storeys * 1.75); weight += long * deck * .5 + (long - 20) * 5 * storeys * .5;
+  const prop = long / deck > 30 ? 0 : 300 * deck * 1.5 * 8 / long * high, bolts = 2 * 200 * wide, hold = weight * wide / 2;
+  return { plan, by: turn - prop > (hold + bolts) * 1.03 ? 'bad' : 3 * turn < hold && storeys < 2 && long < 170 && mat === 'concrete' && wide > 14 && high < 60 && deep > 3 ? 'good' : 'near', sum: `a ${mat} arch ${long.toFixed(0)} m long, ${high.toFixed(0)} high, ${wide.toFixed(0)} wide, with ${storeys} storeys over it: wind ${turn.toFixed(0)} tonne-metres, ${weight.toFixed(0)} t hold ${hold.toFixed(0)}` };
+}
 /** one plan with a thing of every kind in it, for trying every number of it */
 export function all(): Plan {
   const lane = (id: string, x: number): Plan['streets'][0] => ({ id, line: [[x, -20], [x, 20]], wide: 6, on: 'ground' });
@@ -111,4 +121,4 @@ export function numbers(p: Plan): { at: string; is: number; put: (v: number) => 
   const out: { at: string; is: number; put: (v: number) => void }[] = [], walk = (o: Record<string, unknown>, at: string): void => { for (const [k, v] of Object.entries(o)) { if (/^(foot|line|feet|mid|from|to|mouths)$/.test(k) && typeof v === 'object' || k === 'at' && !/piers/.test(at) || /^(y|floor|turn|head)$/.test(k) && !/masts/.test(at)) continue; if (typeof v === 'number') out.push({ at: `${at}.${k}`, is: v, put: (n) => { o[k] = n; } }); else if (v && typeof v === 'object') walk(v as Record<string, unknown>, `${at}.${k}`); } };
   for (const [k, list] of Object.entries(p)) if (Array.isArray(list)) for (const t of list as { id: string }[]) walk(t as unknown as Record<string, unknown>, `${k}.${t.id}`); return out;
 }
-export const cheats: Record<string, (d: Dice) => Cheat> = { steps, flyovers, edges, ropes, pins, blades, shelves, bolts, legs, banks };
+export const cheats: Record<string, (d: Dice) => Cheat> = { steps, flyovers, edges, ropes, pins, blades, shelves, bolts, legs, banks, bows };
