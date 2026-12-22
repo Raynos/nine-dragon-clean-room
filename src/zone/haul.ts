@@ -98,7 +98,8 @@ export class Haul {
     if (this.paid.has(f) || !this.fight || (f.kind.family as string) === 'zhen') return; this.paid.add(f); this.beaten++; const { earner, gear } = this.visit, at = { ...f.pos }, purse = this.free ? earner.foe(f.rank, f.level) : earner.missionFoe(this.quest, f.rank), p = purse.xp ? purse : earner.take(this.little(f)); this.counts();
     if (p.xp || p.coins) this.tell({ type: 'paid', xp: p.xp, coins: p.coins, foe: f.kind.name, at });
     const got = drop(this.rng, gear, { level: Math.max(this.quest.level, f.level), rank: f.rank }, this.shown, false, NOT_YET, gear.next === 1 && this.beaten >= RULES.first); gear.parts += got.parts;
-    if (got.item) this.finds(got.item, at);
+    // (a rare in the street leaves what he is known for, the first time; after that he leaves what the dice say)
+    const named = this.free && f.rare && f.variant ? reward(gear, f.variant.replaceAll('_', '-'), NOT_YET) : null, item = named ?? got.item; if (item) this.finds(item, at);
     this.soon();
   }
   /** a thing falls there for him to take: out of a man's hand, or out of a chest. Its `id` is new: `visit.gear.next++` */

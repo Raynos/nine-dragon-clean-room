@@ -53,6 +53,7 @@ const CHAPTER_BASES = {
   'heat-guard': { slot: 'coat', name: 'Heat guard', what: 'Ceramic scales and copper wire worn by Blue Rupture.', picture: 'plate-coat', look: { colour: '#5b3428', accent: '#ff9650' } },
   'insulated-wrap': { slot: 'module', name: 'Insulated wrap', what: 'Cloth and copper braid from the restored Switch House.', picture: 'parts', look: { colour: '#395954', accent: '#70dbc2' } },
   'sonar-module': { slot: 'module', name: 'Sonar module', what: 'The Flood Archive’s receiver, dried out and polished.', picture: 'parts', look: { colour: '#203b57', accent: '#59dde5' } },
+  'carrying-strap': { slot: 'module', name: 'Carrying strap', what: 'Worn smooth by other people’s bags.', picture: 'parts', look: { colour: '#6b4a2c', accent: '#d8a860' } },
   // (what a side story pays, by the name its file gives it: story/quests, `pays`)
   'steel-shoulder-plate': { slot: 'coat', name: 'Steel shoulder plate', what: 'A curved plate of door steel on two straps.', picture: 'plate-coat', look: { colour: '#5f666c', accent: '#c9d2d6' } },
 } as const satisfies Record<string, ChapterBase>;
@@ -70,13 +71,14 @@ export const UNIQUE_REWARDS = {
   'blue-rupture': { base: 'heat-guard', grade: 3, level: 6 },
   'switch-house': { base: 'insulated-wrap', grade: 1, level: 2 },
   'flood-archive': { base: 'sonar-module', grade: 3, level: 5 },
+  'next-week': { base: 'carrying-strap', grade: 2, level: 2 },
   'steel-shoulder-plate': { base: 'steel-shoulder-plate', grade: 2, level: 3 },
 } as const satisfies Record<string, { base: BaseId; grade: Grade; level: number }>;
 export type RewardId = keyof typeof UNIQUE_REWARDS;
 const REWARD_IDS = Object.keys(UNIQUE_REWARDS) as RewardId[];
 const rewardOf = (i: Item): RewardId | undefined => REWARD_IDS.find((id) => UNIQUE_REWARDS[id].base === i.base);
-/** A thing with a name of its own, once in a hero's life. Null: he has had it, or nothing is called that */
-export function reward(gear: Gear, name: string): Item | null { const id = REWARD_IDS.find((x) => x === name); if (!id || gear.rewards.includes(id)) return null; gear.rewards.push(id); return { id: gear.next++, ...UNIQUE_REWARDS[id] }; }
+/** A thing with a name of its own, once in a hero's life. Null: he has had it, or nothing is called that, or it is for a slot he can't use yet (`without`) */
+export function reward(gear: Gear, name: string, without: readonly Slot[] = []): Item | null { const id = REWARD_IDS.find((x) => x === name); if (!id || gear.rewards.includes(id) || without.includes(BASES[UNIQUE_REWARDS[id].base].slot)) return null; gear.rewards.push(id); return { id: gear.next++, ...UNIQUE_REWARDS[id] }; }
 export const canDiscard = (i: Item): boolean => !rewardOf(i);
 
 export const PERKS = {
