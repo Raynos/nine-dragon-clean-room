@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { Dash, medalOf, nextOf } from '../../src/life/dash';
-import { COURSE, STANDS } from '../../src/one/m3/roof-race';
+import { CodePad } from '../../src/move/climb-bot';
+import { HOOKS, leads } from '../../src/one/m3/race-posts';
+import { BY, COURSE, STANDS } from '../../src/one/m3/roof-race';
 import { Clock } from '../../src/zone/clock';
 import { Earner } from '../../src/zone/earn';
 import personPart from '../../src/zone/parts/person';
@@ -17,6 +19,17 @@ describe('the race over the stair street', () => {
       for (let a = 0; a < 8; a++) for (const r of [0.2, 0.7, 1.3]) { const x = g.at.x + Math.cos(g.yaw) * Math.cos(a * Math.PI / 4) * r, z = g.at.z - Math.sin(g.yaw) * Math.cos(a * Math.PI / 4) * r, y = g.at.y + Math.sin(a * Math.PI / 4) * r; expect([i, a, r, place.phys.cast(x, y, z - 0.25, 0, 0, 1, 0.5) === null]).toEqual([i, a, r, true]); }
       if (!g.flown) { const down = place.phys.cast(g.at.x, g.at.y, g.at.z, 0, -1, 0, 3); expect([i, down && Math.abs(down.t - STANDS) < 0.1]).toEqual([i, true]); }
     }
+  });
+  it('gives him the hook to the next hoop at every hoop, wherever his body points, and not another that is near too', async () => {
+    const h = await body(), pad = new CodePad();
+    for (const [i, by] of BY.entries()) {
+      if (!i || !by || by === 'foot') continue; const from = COURSE.gates[i - 1]!.at, post = HOOKS.find((q) => q.id === `race ${by}`)!;
+      for (const [dx, dz] of [[0, 0], [0.8, 0], [-0.8, 0], [0, 0.8], [0, -0.8]] as const) {
+        h.teleport({ x: from.x + dx, y: from.y - STANDS + 0.05, z: from.z + dz }); leads(by); const look = { yaw: 0, pitch: 0.3 };
+        for (let t = 0; t < 30; t++) { look.yaw = Math.atan2(-(post.x - h.pos.x), -(post.z - h.pos.z)); h.tick(pad, look); h.place.phys.step(); } expect([i, dx, dz, h.hook?.id]).toEqual([i, dx, dz, post.id]);
+      }
+    }
+    leads(null); expect(HOOKS.some((q) => q.first)).toBe(false);
   });
   it('goes on when he flies past a hoop, and takes three seconds for it', () => {
     const d = new Dash(COURSE, racesPart.fresh(), new Earner(personPart.fresh()), new Clock({ t: 0, seed: 1 } as never)), [a, b, c] = COURSE.gates; d.tick(0.1, { ...a!.at, y: a!.at.y - 0.95 });

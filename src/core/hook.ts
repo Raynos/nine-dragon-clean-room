@@ -13,6 +13,8 @@ export interface Anchor extends Vec {
   take?: () => void;
   /** the hook bites this one from so far away, when that is further than it reaches else (m) */
   reach?: number;
+  /** it goes before all others that he could take just now (the next one of a race) */
+  first?: boolean;
 }
 
 export interface HookAim {
@@ -48,7 +50,7 @@ export function pickAnchor(aim: HookAim, near: Iterable<Anchor>, lineClear: (a: 
   const fit: { a: Anchor; s: number }[] = [];
   for (const a of near) {
     const s = hookScore(aim, a);
-    if (s !== null) fit.push({ a, s: a.id === held?.id ? s - M.hookHold : s });
+    if (s !== null) fit.push({ a, s: (a.id === held?.id ? s - M.hookHold : s) - (a.first ? 9 : 0) });
   }
   fit.sort((p, q) => p.s - q.s || (p.a.id < q.a.id ? -1 : 1));
   for (const { a } of fit) if (lineClear(a)) return a;

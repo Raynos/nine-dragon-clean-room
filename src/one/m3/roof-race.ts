@@ -9,6 +9,8 @@ const gate = (x: number, y: number, z: number, r: number, yaw: number, flown?: t
 export const STANDS = 1.45;
 /** air that rises over the kitchens on the right of the lower flight, and holds him up for the last houses */
 export const AIR = { x: 0.4, z: 25, r: 4.4, y0: -4, y1: 11, lift: 6.5 } as const;
+/** by which post (race-posts.ts) he comes up to each of the hoops; null: he runs, jumps or flies there */
+export const BY = ['theatre', null, null, null, null, 'foot', 'e6', 'w5', 'e3', 'w2', 'w1', 'theatre'] as const;
 export const COURSE: DashData = {
   id: 'stair-street-roofs', name: 'Roof race', start: { x: 0, y: groundAt(7.4) + 0.05, z: 7.4 }, facing: UP,
   gates: [
@@ -16,7 +18,7 @@ export const COURSE: DashData = {
     gate(0, 10.6, 9, 3, DOWN, true), gate(-1, 9.1, 17, 3, DOWN, true), gate(0.8, 9, 28, 3.2, DOWN, true), gate(0, 7.9, 38, 3.2, DOWN, true),
     gate(1.4, TOPS.end + STANDS, 49.4, 2.4, DOWN),
     gate(6.8, TOPS.e6 + STANDS, 37.4, 2, UP), gate(-6, TOPS.w4 + STANDS, 22.8, 2.2, UP), gate(6.6, TOPS.e3 + STANDS, 15, 2.2, UP),
-    gate(-6.6, TOPS.w2 + STANDS, 10.6, 2.2, UP), gate(-6.4, TOPS.w1 + STANDS, 6.4, 1.9, UP), gate(1.6, TOPS.theatre + STANDS, -2.3, 2.2, UP),
+    gate(-6.6, TOPS.w2 + STANDS, 10.6, 2.2, UP), gate(-6.4, TOPS.w1 + STANDS, 7.2, 1.9, UP), gate(1.6, TOPS.theatre + STANDS, -2.3, 2.2, UP),
   ],
   medals: { gold: 26, silver: 38, bronze: 60 },
 };

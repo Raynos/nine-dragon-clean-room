@@ -20,7 +20,7 @@ export const WAY: readonly Go[] = [
   { x: 0.8, z: 0.8, hook: 'theatre' }, { x: 1, z: -2.2, near: 0.8 }, { x: 0, z: 1, jump: true, near: 1.2 },
   { x: 0, z: 9, glide: true }, { x: -1.4, z: 17, glide: true }, { x: 1.2, z: 28, glide: true }, { x: 0, z: 38, glide: true }, { x: 1.4, z: 49.6, near: 1.6 },
   { x: 5, z: 38.2, hook: 'e6' }, { x: 6.4, z: 36.9 }, { x: -5, z: 31.2, hook: 'w5' }, { x: -8.7, z: 29.4 }, { x: -8.7, z: 27, jump: true }, { x: -8.6, z: 24.4 }, { x: -6.2, z: 22.8 },
-  { x: 5, z: 15, hook: 'e3' }, { x: 6.6, z: 14.6 }, { x: -5, z: 10.8, hook: 'w2' }, { x: -6.6, z: 9.6 }, { x: -5, z: 7.1, hook: 'w1' }, { x: -6.3, z: 6.4 }, { x: 1.6, z: -0.5, hook: 'theatre' }, { x: 0.4, z: -2.3 },
+  { x: 5, z: 15, hook: 'e3' }, { x: 6.6, z: 14.6 }, { x: -5, z: 10.8, hook: 'w2' }, { x: -6.6, z: 9.6 }, { x: -5, z: 7.1, hook: 'w1' }, { x: -6.3, z: 6.9 }, { x: 1.6, z: -0.5, hook: 'theatre' }, { x: 0.4, z: -2.3 },
 ];
 export async function body(at: Vec = COURSE.start): Promise<Climber> {
   const { ground } = await roofs({ gone: 0, speed: 0, to: 0 }), place = new Place(await Physics.create(), { solids: ground.solids, anchors: ground.anchors ?? [], updrafts: [], labels: [], spawn: at });

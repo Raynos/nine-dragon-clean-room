@@ -9,8 +9,8 @@ import { DashClock, secs } from '../../life/dash-clock';
 import { Hoops, type HoopAt } from '../../life/hoops';
 import type { Row } from '../../menu/data';
 import type { Mark } from '../../mmo/state';
-import { dropLook, putUp, raceLook } from '../../one/m3/race-posts';
-import { AIR, COURSE, STANDS } from '../../one/m3/roof-race';
+import { dropLook, leads, putUp, raceLook } from '../../one/m3/race-posts';
+import { AIR, BY, COURSE, STANDS } from '../../one/m3/roof-race';
 import type { Part } from '../open';
 import racesPart from '../parts/races';
 
@@ -24,7 +24,7 @@ export default {
   begin(o) {
     // (after mission 6 the theatre lies in ruins over the start: there is no race then)
     const roof = COURSE.gates[0]!.at; if (!(o.fight.place as Place).phys.cast(roof.x, roof.y, roof.z, 0, -1, 0, STANDS + 0.3)) return;
-    const { game, visit, mmo, haul } = o, saved = visit.file.hero.get(racesPart), clock = new DashClock(), start = COURSE.start, place = o.fight.place as Place, look = raceLook(); putUp(place); game.scene.add(look);
+    const { game, visit, mmo, haul } = o, saved = visit.file.hero.get(racesPart), clock = new DashClock(), start = COURSE.start, place = o.fight.place as Place, look = raceLook(); putUp(place); game.scene.add(look.group);
     const hoops = new Hoops(COURSE.gates.map((g): HoopAt => (g.flown ? { at: g.at, yaw: g.yaw, wide: WIDE * 1.3, wire: 4.6 } : { at: g.at, yaw: g.yaw, wide: WIDE, foot: g.at.y - STANDS }))); game.scene.add(hoops.group); hoops.show(null);
     let dash: Dash | null = null, shown = -1, /** s that a missed hoop is still said */ miss = 0;
     const marks = (): void => {
@@ -34,7 +34,7 @@ export default {
     const race = (): void => {
       const d = new Dash(COURSE, saved, visit.earner, o.clock); let rest = 0, still = 0, stops = false, was = { ...start };
       const playing: Playing = {
-        hands: 'all', stop() { place.setDraft(ID, null); clock.hide(); dash = null; hoops.show(null); marks(); },
+        hands: 'all', stop() { place.setDraft(ID, null); clock.hide(); dash = null; hoops.show(null); leads(null); look.next(null); marks(); },
         tick(dt) {
           if (stops || d.left) return 'lost'; if (d.over) { rest += dt; return rest > REST ? 'done' : 'on'; }
           const at = game.hero.pos; still = Math.hypot(at.x - was.x, at.y - was.y, at.z - was.z) < 0.4 ? still + dt : 0; if (!still) was = { ...at };
@@ -58,10 +58,10 @@ export default {
     marks(); o.offers([{ id: ID, at: start, reach: 2.2, word: 'Roof race', press: race }]);
     return {
       draw(dt) {
-        hoops.draw(dt); const d = dash; if (!d) return; if (d.next !== shown) { shown = d.next; hoops.show(d.next); marks(); }
+        hoops.draw(dt); look.draw(dt); const d = dash; if (!d) return; if (d.next !== shown) { shown = d.next; hoops.show(d.next); const by = d.over ? null : BY[d.next] ?? null; leads(by); look.next(by); marks(); }
         const cap = press('grapple', o.input.device === 'touch' ? 'touch' : o.input.device === 'gamepad' ? 'gamepad' : 'desktop', settings.keys).caps.join(' '); clock.draw(d, miss > 0 ? `Missed a hoop: +${MISS} s` : null, `Hook up to the green lantern: ${cap}`);
       },
-      end() { hoops.stop(); clock.stop(); dropLook(look); },
+      end() { hoops.stop(); clock.stop(); leads(null); dropLook(look.group); },
     };
   },
 } satisfies Part;

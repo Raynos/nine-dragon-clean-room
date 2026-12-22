@@ -22,13 +22,14 @@ export const POSTS: readonly Post[] = [
 ];
 /** (the lantern hangs out over the street: from down there nothing is between it and him) */
 const lanternAt = (p: Post): Vec => ({ x: p.at.x + p.arm[0], y: p.at.y + HIGH, z: p.at.z + p.arm[1] });
-export const HOOKS: readonly Anchor[] = POSTS.map((p) => ({ id: `race ${p.id}`, ...lanternAt(p), land: p.land, of: OF }));
+export const HOOKS: readonly Anchor[] = POSTS.map((p) => ({ id: `race ${p.id}`, ...lanternAt(p), land: p.land, of: OF, first: false }));
+/** this one is taken before all others that are in reach, or none of them */
+export const leads = (id: string | null): void => { for (const h of HOOKS) h.first = h.id === `race ${id}`; };
 /** the two houses at the lower end: from x to x, and from which height the net goes up */
 const NET = { x: [-6, 6], low: 2.13, high: TOPS.end + 6, z: 53 } as const;
 
-export const raceSolids = (): Solid[] => [
-  ...POSTS.map((p): Solid => ({ ...block(p.at.x - 0.06, p.at.x + 0.06, p.at.y, p.at.y + HIGH, p.at.z - 0.06, p.at.z + 0.06), of: OF })), { ...block(NET.x[0], NET.x[1], NET.low, NET.high, NET.z, NET.z + 0.12), of: OF },
-];
+/** (the posts are none: a pole as thin as that would stand between him and the next hook, and he would not see why it doesn't bite) */
+export const raceSolids = (): Solid[] => [{ ...block(NET.x[0], NET.x[1], NET.low, NET.high, NET.z, NET.z + 0.12), of: OF }];
 const has = new WeakSet<Place>();
 /** solids and hooks, once for a place: he may leave it and come back */
 export function putUp(place: Place): void {
@@ -59,5 +60,9 @@ function scaffold(): THREE.Object3D[] {
   const thread = uv().mul(vec2(260, 150)).fract(), web = step(0.62, max(thread.x, thread.y)), cloth = new THREE.MeshStandardNodeMaterial({ color: 0x1f5a48, roughness: 0.9, side: THREE.DoubleSide, transparent: true }); cloth.opacityNode = web.mul(0.5).add(0.42);
   const net = new THREE.Mesh(g, cloth); net.position.set((x0 + x1) / 2, (low + high) / 2, z + 0.2); net.rotation.y = Math.PI; return [canes, net];
 }
-export function raceLook(): THREE.Group { const g = new THREE.Group(); g.name = 'posts and net of the roof race'; g.add(...posts(), ...scaffold()); return g; }
+export interface RaceLook { group: THREE.Group; /** the lantern that he hooks up to next is larger, and beats; null: none */ next(id: string | null): void; draw(dt: number): void }
+export function raceLook(): RaceLook {
+  const group = new THREE.Group(), glow = paper(0x5cffce, 4), one = new THREE.Mesh(lanternShape(0.34), glow); let t = 0; group.name = 'posts and net of the roof race'; one.visible = false; group.add(...posts(), ...scaffold(), one);
+  return { group, next(id) { const p = POSTS.find((q) => q.id === id); one.visible = !!p; if (p) { const l = lanternAt(p); one.position.set(l.x, l.y, l.z); } }, draw(dt) { t += dt; glow.power.value = 4 + 1.6 * Math.sin(t * 7); } };
+}
 export function dropLook(g: THREE.Object3D): void { g.removeFromParent(); g.traverse((o) => { if (o instanceof THREE.Mesh) { o.geometry.dispose(); (o.material as THREE.Material).dispose(); } }); }
