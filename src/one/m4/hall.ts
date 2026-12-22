@@ -21,7 +21,7 @@ function sits(game: Game): Standing {
   return s;
 }
 /** the two of them under the noodle sign, and then their faces */
-const VIEWS: Views = { all: [1.9, 1.6, 4.7 - HALL.z, -0.1, 1.6, 1.9 - HALL.z, 38], 'madam-rain': [-0.45, 1.72, 3.2 - HALL.z, 0.4, 1.62, 1.72 - HALL.z, 32], tao: [-0.5, 1.3, 2.05 - HALL.z, 0, 1.5, 3.4 - HALL.z, 36] };
+const VIEWS: Views = { all: [1.9, 1.6, 4.7 - HALL.z, -0.1, 1.6, 1.9 - HALL.z, 38], 'madam-rain': [1.2, 1.68, 3.15 - HALL.z, 0.32, 1.6, 1.72 - HALL.z, 32], tao: [-0.5, 1.3, 2.05 - HALL.z, 0, 1.5, 3.4 - HALL.z, 36] };
 export const theList: Beat = ({ game }) => { HallWater.in(game); game.put('counter'); sits(game).speaks = speaks(game, linesOf(list), 'madam-rain'); return pictured(game, 'list', linesOf(list), VIEWS); };
 /** as he leaves she has begun: name, floor, window */
 export const leaves: Beat = (c) => { HallWater.in(c.game); if (c.fresh) c.game.put('counter'); sits(c.game); return walks('out', undefined, { within: 1.8 })(c); };
