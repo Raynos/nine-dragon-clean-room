@@ -60,6 +60,10 @@ blocks: 30 of 31 fall there, 0 here, and neither run is an answer.
 
 `planted.py` puts 19 known faults into copies and asks whether `both.py` sees each.
 
+`shaking.py` puts the weights of a part off by a thousandth, five times after one reading of
+the city, and says whether it stands every time. A single run with verdict True is not
+enough: row 7 gives 0 fallen and verdict True in 1 shaken run of 5, and falls in others.
+
 Run core.py with VECLIB_MAXIMUM_THREADS=1. Without it Apple's solver gives other last
 digits each time; THREADS=1 does not help.
 
