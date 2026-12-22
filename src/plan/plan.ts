@@ -3,7 +3,8 @@
 // Metres: x east, z south, y up from 0 to 500. Screens show -250 to 250 (height.ts).
 import type { Earth } from '../fall/materials';
 
-/** 'ground' | 'roof:<building>' | 'floor:<building>@<storey>' | 'span:<span>' | 'shelf:<shelf>' | 'pier:<span>' | 'arch:<arch>' (the ground past its feet) */
+/** 'ground' | 'roof:<building>' | 'floor:<building>@<storey>' | 'span:<span>' | 'shelf:<shelf>' | 'hall:<hall>' (its floor) | 'pier:<span>' | 'arch:<arch>' (the ground past its feet).
+ *  A house over a street stands on two: 'roof:west gate + roof:east gate', as high as each other */
 export type Rest = string;
 type Box = [x0: number, z0: number, x1: number, z1: number];
 type At = [x: number, z: number];
@@ -25,7 +26,8 @@ export interface Street { id: string; line: [x: number, z: number, y?: number][]
 export interface Piers { /** metres from one to the next, or just where (metres from `from`) */ every?: number; at?: number[]; on: Rest; /** along the deck, and across it */ wide?: number; across?: number; mat?: string;
   /** not one solid block but legs this thick at its corners (two when it is as thin as they are), with beams between them every so many metres */ legs?: { thick: number; every: number } }
 export interface Span {
-  id: string; /** '<building>@<storey>', '<building>@roof', 'shelf:<shelf>' or 'street:<a street on the ground>' */ from: string; to: string;
+  id: string; /** '<building>@<storey>', '<building>@roof', 'shelf:<shelf>', 'street:<a street on the ground>', 'span:<another, laid before it>', or 'pier@<height>': it ends
+   *  on a pier of its own there. A road that bends is such lengths, one from the end of the other */ from: string; to: string;
   /** from inside, or up against, the one to the other. It is cut off at their walls */ line: [[x: number, z: number], [x: number, z: number]];
   wide: number; mat: string; /** how thick the deck is (1 m) */ deep?: number; piers?: Piers | Piers[];
 }

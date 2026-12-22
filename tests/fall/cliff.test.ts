@@ -94,6 +94,18 @@ const cases: Record<string, Case> = {
     p: () => plan({ ground: () => 140, halls: [{ id: 'beach', foot: [0, 0, 38, 48], floor: 100, high: 24, bay: 4, ribs: { wide: 3, deep: 2, mat: 'concrete' } }], hung: [{ id: 'lamp', under: 'hall:beach', at: [19, 24], drop: 6, size: [9, 1, 9], weight: 5, ropes: 4 }] }), gone: /^beach\/rib/, falls: ['lamp'],
     bad: { 'without them': ['reach', 'no two supports', (p) => { delete p.halls![0].ribs; }], 'as thin as paper': ['arch', 'too flat or too thin', (p) => { p.halls![0].ribs!.deep = .5; }], 'made of too little': ['load', 'With 2 times to spare', (p) => { p.halls![0].ribs!.wide = .3; }] },
   },
+  'a road that bends, on piers of its own': {
+    p: () => plan({ streets: [{ id: 'a', line: [[-3, -9], [-3, 9]], wide: 6, on: 'ground' }, { id: 'b', line: [[60, 63], [84, 63]], wide: 6, on: 'ground' }], ground: (x, z) => x < 0 || z > 60 ? 20 : 0, spans: [{ id: 'first', from: 'street:a', to: 'pier@20', line: [[0, 0], [70, 0]], wide: 7, mat: 'concrete', deep: 1.5, piers: { at: [17, 34, 51, 68.5], on: 'ground', wide: 3, across: 5 } }, { id: 'second', from: 'span:first', to: 'street:b', line: [[67, 1], [72, 60]], wide: 5, mat: 'concrete', deep: 1.5, piers: { at: [16, 31, 46], on: 'ground', wide: 2, across: 4 } }] }),
+    gone: /^first\/pier3$/, falls: [], bad: { 'its last pier left out': ['reach', 'past the last foot', (p) => { (p.spans[0].piers as { at: number[] }).at.pop(); }], 'each from the end of the other': ['circle', 'in a circle', (p) => { p.spans[0].from = 'span:second'; }] },
+  },
+  'a house over a street, on two others': {
+    p: () => plan({ streets: [{ id: 'way', line: [[13, -20], [13, 40]], wide: 5, on: 'ground' }], buildings: [house({ id: 'over', foot: [0, 0, 26, 10], bay: 5, on: 'roof:west + roof:east', storeys: 2 }), house({ id: 'west', foot: [0, 0, 10, 10], storeys: 2 }), house({ id: 'east', foot: [16, 0, 26, 10], storeys: 2 })] }),
+    gone: /^(west|east)\/0\//, falls: ['over'], bad: { 'one of them lower': ['rest', 'not there', (p) => { p.buildings[1].storeys = 3; }], 'one of them gone': ['rest', 'not there', (p) => { p.buildings.pop(); }], 'a wide street, in brick': ['reach', 'past the last foot', (p) => { p.buildings[0].mat = 'brick'; p.buildings[2].foot = [20, 0, 30, 10]; p.buildings[0].foot = [0, 0, 30, 10]; }] },
+  },
+  'a bar in a hall in the rock': {
+    p: () => plan({ ground: () => 170, halls: [{ id: 'cave', foot: [0, 0, 32, 32], floor: 100, high: 20 }], buildings: [house({ id: 'bar', foot: [4, 4, 14, 14], on: 'hall:cave', storeys: 3 }), house({ id: 'loft', foot: [4, 4, 14, 14], on: 'roof:bar', storeys: 1, mat: 'timber' })], streets: [{ id: 'sand', line: [[20, 2], [20, 30]], wide: 6, on: 'hall:cave' }] }),
+    gone: /^bar\/0\//, falls: ['bar', 'loft'], bad: { 'through its wall': ['hall', 'does not fit', (p) => { p.buildings[0].foot = [-4, 4, 6, 14]; }], 'through its roof': ['hall', 'does not fit', (p) => { p.buildings[0].storeys = 7; }], 'a street out through the rock': ['air', 'leaves cave', (p) => { p.streets[0].line[1] = [20, 50]; }], 'a street through the bar': ['street', 'runs into', (p) => { p.streets[0].line = [[9, 2], [9, 30]]; }] },
+  },
   'a lamp on chains under a bridge of houses': { p: () => plan({ buildings: [house({ id: 'a', storeys: 8 })], hung: [{ id: 'sign', under: 'floor:a@6', at: [22, 10], drop: 3, size: [1, 4, 2], weight: 2, ropes: 2 }] }), gone: /./, falls: [], bad: {} },
 };
 // (a sign hangs under what is over it, so the good one hangs inside)

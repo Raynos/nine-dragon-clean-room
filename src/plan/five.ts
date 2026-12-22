@@ -4,6 +4,20 @@
 //
 // From the outlines: every place, height, width and edge given as a number in that file. Mine, where it gives none: how thick
 // things are and what they are made of, how the bays are cut, and the steps of the ground between the heights it names.
+//
+// Worked out by hand (B4b): which is right about the train's tallest legs, x -95, from -186 to +22? This plan first had each pair as
+// one solid block of 6 by 12 m and let it through only in steel. The skeleton has two legs of concrete, 5.8 m square at the foot and
+// 3.3 at the head, on footings 9 m square. Its own tester passes them.
+//   the block   A block of any width presses its own height on the rock: 208 m x 2.5 t/m3 = 520 t/m2. The rock takes 500. Made wider
+//               it only weighs more. So in concrete it can never stand, and that says nothing about the skeleton's legs.
+//   a leg       Ten lengths of 20.6 m, their widths squared add up to 216 m2: 216 x 20.6 = 4,455 m3 = 11,140 t. Its footing, 9 x 9 x 4 m,
+//               810 t. Of the track 50 m hang on the pair, 8 m wide at 0.95 t/m2: 190 t a leg, and the cross street about as much again.
+//   the rock    12,300 t on 81 m2 = 152 t/m2, or 1.5 MPa: the skeleton's own figure. 500 allowed.
+//   the leg     11,500 t on 33.6 m2 = 340 t/m2 at its foot. 1,000 allowed, with 2 to spare.
+//   buckling    4.6 m wide on average: I = 37 m4, E = 3 million t/m2. Fixed below and held above: 20 E I / 206^2 = 52,000 t, 4.5 times
+//               what it carries, without counting the beams between the two.
+// The skeleton is right, and this plan was wrong: a leg needs a footing wider than itself, and a pair is two legs, not a block. Piers
+// have `legs` for that now, each on its own footing, and the train stands on concrete below.
 import { data as up } from './height';
 import { circle, join, type Building, type Plan, type Street, type Void } from './plan';
 
@@ -46,7 +60,7 @@ export const five: Record<'main tower' | 'great arch' | 'train' | 'Red Door' | '
     streets: [{ id: 'west tunnel', line: [[-204, -5, up(28)], [-204, 4, up(28)]], wide: 6, on: 'ground' }, { id: 'east tunnel', line: [[202, -5, up(28)], [202, 4, up(28)]], wide: 6, on: 'ground' }, { id: 'rails', line: [[-200, -.7], [198, -.7]], wide: 7, on: 'span:railway' }],
     spans: [{
       id: 'railway', from: 'street:west tunnel', to: 'street:east tunnel', line: [[-203, -.7], [201, -.7]], wide: 8, mat: 'truss', deep: 6,
-      piers: [{ at: [-179, -146, -95, 95, 146, 186].map((x) => x + 203), on: 'ground', wide: 6, across: 12, mat: 'steel' }, { at: [-46.1, 50.1].map((x) => x + 203), on: 'roof:main rim', wide: 2.4, across: 4, mat: 'steel' }],
+      piers: [{ at: [-179, -146, -95, 95, 146, 186].map((x) => x + 203), on: 'ground', wide: 10, across: 14, mat: 'concrete', legs: { thick: 3, every: 20 } }, { at: [-46.1, 50.1].map((x) => x + 203), on: 'roof:main rim', wide: 2.4, across: 4, mat: 'steel' }],
     }],
     rakers: [{ id: 'leaning legs', under: 'railway', on: 'roof:main rim', wide: 2.4, mat: 'steel', legs: [[-1, -1], [-1, 1], [1, -1], [1, 1]].map(([e, n]) => ({ foot: [2 + e * 46, -.7 + n * 6.6] as [number, number], head: 203 + 2 + e * 17 })) }],
   }]),
