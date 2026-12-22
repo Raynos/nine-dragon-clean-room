@@ -1,6 +1,6 @@
 // The timing lock, for one command.
 //
-//   node tools/timing.mjs -- node tools/bench/run.mjs      a timing: waits until no build, test or
+//   node tools/timing.mjs -- node tools/bench/quiet.mjs    a timing: waits until no build, test or
 //                                                          capture is running, and keeps new ones out
 //   node tools/timing.mjs --busy -- npx vitest run x       a heavy job: waits for a timing to end
 //   node tools/timing.mjs --label "draws, 90 s (B9b)" -- <command>

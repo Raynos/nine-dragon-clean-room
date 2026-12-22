@@ -61,6 +61,9 @@ B9b is first because B9c is built on it.
 
 ## Do it again
 
+The numbers above are the old game's. Its code and this tool, `tools/bench/parts.mjs`, left the
+repository on 22 December 2026, so this can only be done again from a commit before that:
+
 ```sh
 pnpm site
 node tools/timing.mjs -- node tools/bench/parts.mjs dist-site/play --slow 1,2 --out parts.json
