@@ -7,7 +7,7 @@ import { sergeant } from '../../kit/sergeant';
 import type { Finds } from '../../zone/finds';
 import type { Ground } from '../../zone/grounds';
 import { door, wardrobe } from './beats';
-import { Folk, street } from './folk';
+import { Folk, ROLES, street } from './folk';
 import { groundAt, STAIR } from './stair';
 
 const at = (x: number, z: number) => ({ x, y: groundAt(z) + 0.05, z }), { middle, foot } = STAIR, PI = Math.PI;
@@ -37,6 +37,7 @@ export const GROUND: Ground = {
     { id: 'night-porter', name: 'Night Porter', from: 0, to: 24, days: 7, at: ['steps', 'end'], level: 4, foe: { kind: 'cleaver_boy', variant: 'night_porter', facing: PI }, spots: { steps: at(-1.6, 24.5), end: at(1, 25.8) } },
     { id: 'red-thread', name: 'Red Thread', from: 19, to: 2, days: 6, at: ['wall', 'corner'], level: 4, foe: { kind: 'rope_dart', variant: 'red_thread', facing: PI }, spots: { wall: at(2.2, 24), corner: at(-2.2, 25.8) } },
   ],
+  trouble: { spots: [8.6, 23, 29.4], ends: [5, 42], floor: groundAt, half: 4.4, man: ROLES.right, thief: ROLES.left },
   missions: at(0, 0.6), spots: { 'red-door': { at: at(0, 1.9), facing: 0 }, /** below the stair, between the rares' ground and the patrol's */ foot: { at: at(-1.4, 31.8), facing: PI } },
   jobs: [
     { id: 'stair-street.toll', name: 'No more toll', text: 'Beat the gang on the landing', of: 4, counts: of(LANDING), at: at(0, 17) },

@@ -7,7 +7,7 @@ import { groundAt } from '../../src/one/m3/stair';
 import { Haul } from '../../src/zone/haul';
 import { Open, partsOf, type Base, type Part, type Zone } from '../../src/zone/open';
 import missions from '../../src/zone/open/missions';
-import { ROOM, SPOTS, Trouble, TROUBLE } from '../../src/zone/open/trouble';
+import { ROOM, Trouble, TROUBLE } from '../../src/zone/open/trouble';
 import { City, Visit } from '../../src/zone/visit';
 import { ring } from '../combat/ring';
 
@@ -30,12 +30,12 @@ describe('the open zone', () => {
     o.offers([{ id: 'lift', at, word: 'Lift', hold: 0.5, press: () => done.push('lift') }]); expect(open.playing.use!()).toBe(null); expect(open.playing.prompt).toMatchObject({ text: 'Lift', far: 0 }); hold(true); for (let i = 0; i < 60; i++) open.tick(1 / 60); expect(done.filter((x) => x === 'lift').length).toBe(1);
   });
   it('has somebody in trouble in a quiet minute: two who fall upon one, then a thief, and each pays once', async () => {
-    let t!: Trouble; const { open, mmo, r, visit } = await zone([{ id: 'trouble', begin: (o) => (t = new Trouble(o)) }]), xp = () => visit.earner.person.xp; r.fight.seesAt = () => false; const run = (s: number, till: () => boolean): void => { for (let i = 0; i < s * 60 && !till(); i++) open.tick(1 / 60); };
+    let t!: Trouble; const { open, mmo, r, visit } = await zone([{ id: 'trouble', begin: (o) => (t = new Trouble(o, GROUND.trouble!)) }]), xp = () => visit.earner.person.xp; r.fight.seesAt = () => false; const run = (s: number, till: () => boolean): void => { for (let i = 0; i < s * 60 && !till(); i++) open.tick(1 / 60); };
     run(TROUBLE.first - 1, () => !!t.now); expect(t.now).toBe(null); run(3, () => !!t.now); expect(t.now!.what).toBe('two'); expect(mmo.tasks[0].name).toBe('Two against one'); let was = xp(); r.fight.dens.cleared = () => true; open.tick(1 / 60); expect(xp()).toBeGreaterThan(was); expect(mmo.marks).toEqual([]);
     run(TROUBLE.pause + 30, () => t.now?.what === 'thief'); Object.assign(r.hero.pos, { y: groundAt(24), z: 24 }); run(5, () => t.now?.what === 'thief'); expect(t.now?.what).toBe('thief'); was = xp(); run(12, () => !!open.playing.use!()); const u = open.playing.use!()!; expect(u.word).toBe('Stop him'); u.press(); expect(xp()).toBeGreaterThan(was); expect(open.playing.use!()).toBe(null);
   });
   it('has room for the two while every camp stands, and none beside a man who fights', () => {
-    const men = GROUND.camps.flatMap((c) => c.bands.flat()).map((f) => f.at); for (const z of SPOTS) expect(Math.min(...men.map((m) => Math.hypot(m.x, m.y - groundAt(z), m.z - z))) > ROOM, `z ${z}`).toBe(z !== 23);
+    const men = GROUND.camps.flatMap((c) => c.bands.flat()).map((f) => f.at); for (const z of GROUND.trouble!.spots) expect(Math.min(...men.map((m) => Math.hypot(m.x, m.y - groundAt(z), m.z - z))) > ROOM, `z ${z}`).toBe(z !== 23);
   });
   it('begins a mission at the door it names, and where the place says so if that door is elsewhere or unknown', async () => {
     for (const [b, own] of [[{ place: 'stair-street', at: 'red-door', word: 'Go in' }, true], [{ place: 'stair-street', at: 'nowhere', word: 'Go in' }, false], [{ place: 'far-away', at: 'red-door', word: 'Go in' }, false]] as const) {
