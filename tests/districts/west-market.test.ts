@@ -16,6 +16,8 @@ type Flat = ReturnType<typeof solidsOf>[number];
 /** m from a point to a solid thing, on the floor; none counts that begins over his head or ends under his feet */
 const gap = (b: Flat, x: number, y: number, z: number): number => { if (b.y - b.hy > y + 1.8 || b.y + b.hy < y + .3) return Infinity; const c = Math.cos(b.yaw), s = Math.sin(b.yaw), dx = x - b.x, dz = z - b.z, u = dx * c - dz * s, v = dx * s + dz * c; return Math.hypot(Math.max(0, Math.abs(u) - b.hx), Math.max(0, Math.abs(v) - b.hz)); };
 
+/** the whole street, built once: it takes seconds */
+let built: ReturnType<typeof streetLook> | undefined; const street = (): ReturnType<typeof streetLook> => (built ??= streetLook(PLAN, byHand));
 test('the plan has no faults', () => { expect(faults(PLAN)).toEqual([]); });
 test('a place is where its s and q say, there and back', () => { for (const s of [-30, -4, 0, 12.5, 39]) { const [x, , z] = spot(s, -9), q = outOf(x, z); expect(q.s).toBeCloseTo(s, 0); expect(q.q).toBeCloseTo(-9, 0); } });
 test('the way through is free, 1.8 m to each side, from end to end', () => {
@@ -34,11 +36,11 @@ test('the yard where Luk fights is empty: 12 m along the road, 9.4 m deep', () =
 });
 test('nobody walks nearer than 5 m to the ground Luk fights on', () => { for (const { id, along } of people.rounds) for (const p of along) { const { s, q } = outOf(p.x, p.z); if (s > 41 && s < 57) expect(q, id).toBeGreaterThan(-.5); } });
 test('the lens keeps out of the cloth and roofs over the yard, where he may fight, not only of those over the road', () => {
-  const { lens } = streetLook(PLAN, byHand), out = lens.map((b) => ({ ...outOf(b.x, b.z), up: b.y - ROAD })).filter((p) => p.s > -14 && p.s < 10 && p.q < -6 && p.q > -14 && p.up > 1.9 && p.up < 4);
+  const { lens } = street(), out = lens.map((b) => ({ ...outOf(b.x, b.z), up: b.y - ROAD })).filter((p) => p.s > -14 && p.s < 10 && p.q < -6 && p.q > -14 && p.up > 1.9 && p.up < 4);
   expect(out.length).toBeGreaterThan(20); expect(out.some((p) => p.q < -11)).toBe(true);
 }, 20_000);
 test('the hoist goes from the ground to under its arm, and turns round there', () => { const all = Array.from({ length: 460 }, (_, i) => heightAt(i / 10)); expect(Math.min(...all)).toBeCloseTo(.35); expect(Math.max(...all)).toBeLessThan(TOWER.top - 3); for (let i = 1; i < all.length; i++) expect(Math.abs(all[i]! - all[i - 1]!)).toBeLessThan(.16); });
 test('it costs no more than a street may', () => {
-  const { look, lamps, none } = streetLook(PLAN, byHand); paving(look.wet); const all = [...Object.values(look.shapes), look.green, look.cloth, look.awnings, look.goods, look.wet].reduce((n, s) => n + (s?.triangles ?? 0), 0);
+  const { look, lamps, none } = street(); paving(look.wet); const all = [...Object.values(look.shapes), look.green, look.cloth, look.awnings, look.goods, look.wet].reduce((n, s) => n + (s?.triangles ?? 0), 0);
   expect(none ?? 0).toBeFalsy(); expect(all).toBeGreaterThan(200_000); expect(all).toBeLessThan(900_000); expect(lamps.length).toBeLessThan(340);
 }, 20_000);

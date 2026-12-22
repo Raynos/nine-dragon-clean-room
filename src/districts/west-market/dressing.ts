@@ -4,7 +4,8 @@ import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { turned } from '../../look/things/make';
 import { dice } from '../../look/stand/street';
 import { facade } from '../../look/street/dress';
-import { beamScale, coils, gate, hoistTower, lamp, load, openSack, poleRack, roofBoard, roofedStall, ropeRail, sacks, yoke } from './made';
+import { beamScale, coils, gate, hoistTower, lamp, load, openSack, poleRack, roofBoard, roofedStall, sacks, yoke } from './made';
+import { WEST, drawBridge } from './bridge';
 import { southEnd } from './end';
 import { lodge } from './lodge';
 import { FIRST, FROM, HOUSE_SIDES, KIT_TOP, SIDES, TO, YARD } from './plan';
@@ -32,7 +33,7 @@ export function byHand(b: Block): void {
   // rice stands open before the shops, and the rows' boards stand on their roofs
   for (const [a, q, n] of [[-12.6, -12.3, 4], [-3.6, -12.9, 5], [3.8, -12.4, 3], [28.9, -8, 3], [36.6, -8.4, 4], [-25.6, -7.4, 3], [21.2, -5.2, 4]] as const) for (let i = 0; i < n; i++) b.at(spot(a + i * .62, q + (i % 2) * .16, .03), a * 9 + i * 70, () => openSack(s, Math.round(a * 5) + i * 3 + 90, .24 + (i % 3) * .02));
   for (const [a, q, up, sign, wide, high] of [[-1.7, -14.3, 4.95, 'rice', 3.9, 1.5], [-9.6, -13.9, 4.5, 'tea', 2.6, 1.1], [7.6, -13.4, 4.4, 'herbal', 2.8, 1.1]] as const) b.at(spot(a, q, up), east(a), () => roofBoard(b, sign, wide, high, Math.round(a + 40)));
-  SIDES.forEach((w, i) => facade(b, { left: w.left, right: w.right, from: SHELF + 3.4, top: KIT_TOP, seed: 61 + i, reach: 1 })); bridge(b);
+  SIDES.forEach((w, i) => facade(b, { left: w.left, right: w.right, from: SHELF + 3.4, top: KIT_TOP, seed: 61 + i, reach: 1 })); drawBridge(b, WEST);
   // lamps the homes have hung out over the yard: they show the rock
   for (const [a, q, up] of [[-12, -18.4, 8], [-4.6, -18.8, 14], [1.4, -18.6, 7.5], [9.6, -17.6, 11], [-9, -18.6, 21], [5.6, -18.2, 23], [30.4, -15, 7], [36.6, -14.6, 12]] as const) { const at = spot(a, q, up); s.tube([[at[0], at[1] + .1, at[2]], [at[0] - 1.6, at[1] + .5, at[2] + .3]], .025, IRON, 5); s.tube([[at[0], at[1] - .08, at[2]], [at[0], at[1] + .12, at[2]]], .15, { scan: 'metal-green', tint: [.9, 1, .9], grime: .6 }, 10, true); s.lamp({ at: [at[0], at[1] - .3, at[2]], colour: [1, .7, .42], power: 120, reach: 15, kind: 'lamp' }); }
   // north of the painted gate: stalls, what the porters leave lying in the open yard, cloth before the houses, lanterns from house to rail
@@ -60,14 +61,6 @@ export function byHand(b: Block): void {
   // the shops' cloth over the yard and before the towers
   for (const [a, q, wide, seed] of [[-12, -14.45, 3.9, 3], [-8, -14.35, 3.6, 8], [-3.9, -14.9, 4, 14], [.4, -14.85, 3.6, 21], [4.6, -14.2, 3.6, 30], [8.3, -13.8, 3.6, 37], [15.4, -7.25, 3.6, 41], [22.8, -6.8, 3.7, 44], [-25, -8.65, 3.9, 52], [30, -8.75, 3.9, 57], [34.4, -9.2, 3.6, 62], [38.6, -9.8, 3.4, 66], [-33, -9.5, 3.8, 71]] as const) b.at([0, -kerb, 0], 0, () => { const v = spot(a, q, 3.05); b.draw('awning', [v[0], v[1] + kerb, v[2]], east(a), { seed, wide, reach: 1.7 + seed % 3 * .25 }); });
   strings(b);
-}
-/** The bridge's western half, from the gate back towards the square: planks over the city's plain slab, and a railing on both sides */
-export const BRIDGE = { from: [-196, 142] as const, west: [-212.4, 138.7] as const, east: [-136, 141.2] as const, half: 3.72 } as const;
-function bridge(b: Block): void {
-  const s = b.walls, legs = [[BRIDGE.west, BRIDGE.from], [BRIDGE.from, BRIDGE.east]] as const, r = dice(77);
-  for (const [i, [p, q]] of legs.entries()) { const long = Math.hypot(q[0] - p[0], q[1] - p[1]), turn = Math.atan2(-(q[1] - p[1]), q[0] - p[0]) * 180 / Math.PI; b.at([p[0], SHELF, p[1]], turn, () => {
-    for (let x = i ? 0 : -.75; x < long; x += .42) { const k = .75 + r() * .45, e = (r() - .5) * .1; s.box([x, .012, -BRIDGE.half - .36 + e], [Math.min(long, x + .4), .05 + r() * .008, BRIDGE.half + .36 + e], { scan: 'wood-planks', tint: [1.2 * k, .98 * k, .76 * k], wet: .5, grime: .6, turn: true }, { skip: 'y' }); }
-    for (const z of [-1, 1]) s.at([i ? 0 : 1.6, .04, z * BRIDGE.half], 0, () => ropeRail(s, long - (i ? 0 : 1.6), 3 + i * 5 + z)); }); }
 }
 /** lanterns on cords from the towers to the hoist and the gate, and lamps on posts along the railing */
 function strings(b: Block): void {
