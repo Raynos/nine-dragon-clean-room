@@ -12,9 +12,11 @@ const TURN = 3.4;
 export class Pupil {
   readonly hand = new Hand();
   readonly look: Look = { yaw: 0, pitch: -0.12 };
+  /** he fights well, and never does what the lesson was: he turns plain blows aside, steps out of hard ones and cuts after them */
+  plain = false;
   private wait = 0; private then: { at: number; tap: 'attack' } | null = null; private parried = -9; private t = 0;
-  constructor(private readonly c: Course) { c.fight.on((e) => { if (e.type === 'parry') this.parried = this.t; }); c.m.on((e) => { if (e.type === 'did' && e.id === 'pull') this.pulled = this.t; }); }
-  private held = 0; private pulled = -9;
+  constructor(private readonly c: Course) { c.fight.on((e) => { if (e.type === 'parry') this.parried = this.t; }); c.m.on((e) => { if (e.type === 'did' && e.id === 'pull') this.pulled = this.t; if (e.type === 'full') this.full = this.t; }); }
+  private held = 0; private pulled = -9; /** when his blade rang */ private full = -9;
   private tap(a: 'attack' | 'heavy' | 'dodge' | 'parry' | 'grapple' | 'jump', rest = 0.25): void { if (this.wait > 0) return; this.hand.tap(a); this.wait = rest; }
   /** he looks round toward there, no faster than a person */
   private turn(to: number, k: number): void { this.look.yaw += clamp(angDiff(this.look.yaw, to) * k, -TURN * M.tick, TURN * M.tick); }
@@ -39,7 +41,7 @@ export class Pupil {
     if (this.then && this.t >= this.then.at) { hand.tap(this.then.tap); this.then = null; }
     const act = foe.act, left = act && !act.tell.struck ? act.tell.strikeAt - fight.time : Infinity, just = this.t - this.parried, spent = !!act?.tell.struck || foe.st === 'stagger' || foe.st === 'broken';
     const near = (to: number) => { if (d > to) hand.move.y = 1; else if (d < to - 0.5) hand.move.y = -0.5; return Math.abs(d - to) < 0.5; };
-    if (c.part === 'boss') {
+    if (c.part === 'boss' || this.plain) {
       // as anybody fights: he turns a plain blow aside, gets out of the way of a hard one, and cuts after it
       if (left < 0.2 && d < 4) { if (act!.a.heavy) { hand.move.x = 1; hand.move.y = 0; this.tap('dodge', 0.6); } else if (!act!.a.feint) this.tap('parry', 0.5); return; }
       const mind = foe.mind as { open?: number; times?: number } | null, once = c.lesson === 'slide' || c.lesson === 'wrap' && c.t < 3;
@@ -62,7 +64,7 @@ export class Pupil {
       }
       case 'listen': {
         if (just < 0.7) { hand.release('parry'); return this.tap('attack', 0.34); }
-        if (c.part === 'zhen' && d > 3.1 && !hand.isHeld('parry')) { hand.move.y = 1; return; }
+        if (c.part === 'zhen' && d > 4.4 && !hand.isHeld('parry')) { hand.move.y = 1; return; }
         hand.press('parry'); return;
       }
       case 'inch': {
@@ -102,7 +104,7 @@ export class Pupil {
       }
       case 'change': {
         const a = fight.fighter.act;
-        if (a?.move.id === 'cut') { if (a.t > a.move.next * 0.7) hand.move.x = 1; if (a.t >= a.move.next) this.tap('attack', 0.5); return; }
+        if (a?.move.id === 'cut') { if (a.t > a.move.next * 0.7) { hand.move.x = 1; this.tap('attack', 0.5); } return; }
         if (left < 0.45) { if (d < 5) { hand.move.y = -1; this.tap('dodge', 0.6); } return; }
         if (near(2.1) && !a) this.tap('attack', 0.1);
         return;
@@ -120,9 +122,11 @@ export class Pupil {
       }
       case 'draw': {
         const a = fight.fighter.act;
-        if (hand.isHeld('heavy')) { if ((this.held += M.tick) > 1.6 || left < 0.12) { hand.release('heavy'); this.held = 0; this.wait = 1.2; } return; }
+        if (hand.isHeld('heavy')) { if ((this.held += M.tick) > 1.7 || left < 0.12 || (this.full >= 0 && this.t - this.full > 0.2)) { hand.release('heavy'); this.held = 0; this.full = -9; this.wait = 1.2; } return; }
+        // (out of her reach again before she comes round)
+        if (c.part === 'zhen' && d < 3.4 && !a) { hand.move.y = -1; return this.tap('dodge', 0.45); }
         if (left < 0.35 && !a) { if (act!.a.heavy) { hand.move.x = 1; return this.tap('dodge', 0.6); } return this.tap('parry', 0.5); }
-        if (near(2.9) && !a && this.wait <= 0 && fight.hero.stamina > 30) hand.press('heavy');
+        if (near(c.part === 'zhen' ? 4.6 : 2.9) && !a && this.wait <= 0 && fight.hero.stamina > 30) hand.press('heavy');
         return;
       }
     }

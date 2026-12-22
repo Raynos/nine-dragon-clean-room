@@ -108,10 +108,11 @@ export class School {
   shown(id: string): void { if (this.shows(id)) this.save.shown.push(id); }
 }
 
-/** A school that hangs on a visit: his missions teach him at the step their boss falls. Whoever ends a head's fight calls `head` */
+/** A school that hangs on a visit: his missions teach him at the step their boss falls, and a head when he is beaten (zone/heads.ts) */
 export function schoolOf(visit: Visit, safe: () => boolean, made: ReadonlySet<string> = MADE): School {
   const s = new School(visit.file.hero.get(movesPart), safe, BOOK, made);
   s.catchUp({ past: (m, x) => visit.quests.past(m, x), done: (m) => visit.quests.done(m), heads: visit.won.heads });
   visit.quests.onEvent((e) => { if (e.type === 'step_done') s.step(e.quest.id, e.step.id); });
+  visit.onHead((id) => s.head(id));
   return s;
 }

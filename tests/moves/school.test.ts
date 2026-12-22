@@ -42,7 +42,7 @@ describe.each([12, 18, 24])('a city with %i bosses', (count) => {
     s.onLearn((e) => told.push(e.move.id));
     for (const level of LEVELS) {
       play(v, `m${level}`);
-      for (const h of heads) if (h.level === level) { v.won.heads.push(h.id); s.head(h.id); }
+      for (const h of heads) if (h.level === level) v.beatHead(h.id);
     }
     expect(told).toHaveLength(count);
     expect(new Set(told).size).toBe(count);

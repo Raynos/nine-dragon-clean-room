@@ -7,7 +7,7 @@ import { angDiff } from '../../core/rng';
 import type { Tell } from '../../combat/events';
 import type { Foe } from '../../foes/foe';
 import { free, under } from '../ground';
-import { DT, type Art, type Moves, type Press } from '../moves';
+import { DT, mindOf, type Art, type Moves, type Press } from '../moves';
 
 export const SLIDE = {
   /** a blow that lands within so long (s), of somebody this near (m), this near the way he dashes (rad) */
@@ -96,6 +96,7 @@ export class Slide implements Art {
       h.facing = this.m.to(r.foe).yaw;
       if (r.foe.open) { fighter.edge = RULES.slipTime; h.stamina = Math.min(M.staminaMax, h.stamina + RULES.slipStamina); }
     }
+    if (r.foe) mindOf(r.foe).under?.();
     this.m.did('slide', r.foe);
   }
   /** everything goes over him */

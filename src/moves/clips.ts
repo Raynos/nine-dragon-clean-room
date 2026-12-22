@@ -79,4 +79,4 @@ export const CLIPS = {
 } as const satisfies Record<string, Blow>;
 export type MoveClip = keyof typeof CLIPS;
 /** which of them each move of a lesson's is */
-export const CLIP_OF: Readonly<Record<string, MoveClip>> = { inch: 'inch', wrap: 'wrap', 'false cut': 'false' };
+export const CLIP_OF: Readonly<Record<string, MoveClip>> = { inch: 'inch', wrap: 'wrap', 'false cut': 'false', change: 'false' };

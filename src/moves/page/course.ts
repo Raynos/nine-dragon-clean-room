@@ -13,8 +13,8 @@ import { ASKERS, TEACHERS, type Person } from './people';
 
 export const FIRST = ['slide', 'stop', 'listen', 'inch', 'wrap', 'false-cut'] as const;
 export const LAST = ['break', 'turn', 'change', 'pull', 'drop', 'draw'] as const;
-/** the ones that can be played: the last six are not built yet (P16) */
-export const OPEN: readonly string[] = FIRST;
+/** the ones that can be played */
+export const OPEN: readonly string[] = [...FIRST, ...LAST];
 /** the blow of hers that each answers */
 export const ANSWERS: Record<string, Cut> = { slide: 'shoulder', stop: 'long', listen: 'robe', inch: 'turning', wrap: 'cut', 'false-cut': 'cut', break: 'cut', turn: 'cut', change: 'long', pull: 'long', drop: 'long', draw: 'turning' };
 export type Part = 'boss' | 'next' | 'zhen';
@@ -76,7 +76,7 @@ export class Course {
     Object.assign(fight.heroGround, fight.hero.pos);
     const f = fight.fighter;
     if (!f.alive) f.revive(); f.hp = f.maxHp; f.act = null; fight.hero.stamina = M.staminaMax; m.bound = 0;
-    const kind = part === 'boss' ? TEACHERS[id](m) : part === 'next' ? ASKERS[id](m) : zhen([ANSWERS[id]]);
+    const kind = part === 'boss' ? TEACHERS[id](m) : part === 'next' ? ASKERS[id](m) : zhen([ANSWERS[id]], id === 'draw');
     this.foe = fight.spawn('cleaver_boy', f.level, { x: them.x, y: them.y, z: them.z }, { own: kind, facing: 0 });
     this.foe.wake();
     this.emit({ type: 'part', lesson: id, part });
@@ -95,6 +95,8 @@ export class Course {
     // (the strip bites whoever stands on it, and throws him off the way he came)
     if (this.strip && h.grounded && Math.abs(h.pos.z - STRIP.z) < STRIP.hz && Math.abs(h.pos.x - STRIP.x) < STRIP.hx && !f.safe) { f.act = null; f.hp = Math.max(1, f.hp - f.maxHp * 0.08); h.toss(3); h.vel.z = 6; this.bitten++; }
     const beaten = this.part === 'zhen' ? this.answered() : foe.yielded || !foe.alive;
+    this.below = !beaten && this.lesson === 'drop' && this.part !== 'boss' && h.grounded && h.pos.y < LEDGE / 2 ? this.below + M.tick : 0;
+    if (this.below > 3) { this.below = 0; this.emit({ type: 'again' }); return this.go(this.at, this.part); }
     if (!beaten) return;
     if (this.won <= 0 && this.part === 'boss') { this.school.teach(this.lesson); this.emit({ type: 'learned', lesson: this.lesson }); }
     if ((this.won += M.tick) > 1.6) this.next();
@@ -104,7 +106,10 @@ export class Course {
   /** cuts of his that got past her sword in this part, and blows he took */
   hits = 0; hurts = 0;
   /** how much of whoever it is there is left, 0 to 1 */
-  get left(): number { const p = this.foe?.mind as unknown as Partial<Person> | null; return this.part === 'zhen' ? 1 - Math.min(2, this.hits) / 2 : p?.left ?? 0; }
-  /** twice he has cut her: her blow was answered */
-  private answered(): boolean { return this.hits >= 2; }
+  get left(): number { const p = this.foe?.mind as unknown as Partial<Person> | null; return this.part === 'zhen' ? 1 - Math.min(this.needs, this.hits) / this.needs : p?.left ?? 0; }
+  /** twice he has cut her: her blow was answered. Once is enough of a fall: there is only one ledge */
+  private get needs(): number { return this.lesson === 'drop' ? 1 : 2; }
+  private answered(): boolean { return this.hits >= this.needs; }
+  /** how long he has stood under the ledge with nothing done (s): he is put back on it */
+  private below = 0;
 }

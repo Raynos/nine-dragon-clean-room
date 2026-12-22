@@ -42,7 +42,7 @@ export class Stop implements Art {
     this.held = on ? this.held + DT : 0;
     if (on) h.drive(0, 0);
     const now = this.stance;
-    if (now !== this.was) { this.was = now; this.m.emit({ type: 'stance', id: now }); }
+    if (now !== this.was) { this.was = now; this.m.emit({ type: 'stance', id: now }); if (now === 'listen') this.m.emit({ type: 'full', id: 'listen' }); }
   }
   meets(tell: Tell, _mul: number, _d: unknown, heavy: boolean): boolean {
     const { fight, knows } = this.m, { fighter: f, hero: h } = fight;

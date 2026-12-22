@@ -1,5 +1,6 @@
 // The hero's body with the lessons on it. The yard's own body does the rest (yard/bodies.ts).
-import { BLOWS } from '../../hero/anim/blows';
+import { WEAPONS } from '../../combat/data';
+import { BLOWS, phaseOf } from '../../hero/anim/blows';
 import type { Foe } from '../../foes/foe';
 import { GANG, type GangRole } from '../../hero/gang';
 import type { HeroActionName, HeroState } from '../../hero/state';
@@ -12,9 +13,11 @@ import { Stop } from '../arts/stop';
 import type { Zhen } from '../zhen';
 import { lifted, raise } from './point';
 
+/** the heavy blow of his sword: the Draw is the same one, let go later, and looks as that one looks */
+export const HEAVY = WEAPONS.jian.heavy;
 const SECS: Record<MoveClip, readonly [number, number, number]> = { inch: [0.1, 0.07, 0.43], wrap: [0.12, 0.06, 0.26], false: [0.1, 0.07, 0.31], slide: [0.12, 0.2, 0.14], stop: [0.1, 0.2, 0.3] };
 /** the clips where the body looks for them, until its own list takes other people's (the sword's row, P3) */
-export function register(): void { Object.assign(BLOWS, CLIPS); Object.assign(SWORD, CLIP_OF); Object.assign(TIMES, SECS); Object.assign(GANG, { 'zhen-practice': [ZHEN] }); }
+export function register(): void { Object.assign(BLOWS, CLIPS); Object.assign(SWORD, CLIP_OF, { draw: SWORD[HEAVY.id] }); Object.assign(TIMES, SECS); Object.assign(GANG, { 'zhen-practice': [ZHEN] }); }
 
 /** A stand-in for Zhen until she has a body of her own: the plum robe of the scenes in grey (film/people.ts), a long sword, no hat */
 const PLUM = [0.12, 0.026, 0.075] as const, DARK = [0.03, 0.026, 0.036] as const;
@@ -32,6 +35,8 @@ export function dress(foe: Foe, body: FoeBody): FoeBody {
   return body;
 }
 
+/** the Draw goes on from where the heavy blow was held: raised, this far through its wind-up */
+export const RAISED = phaseOf(HEAVY.commit?.[0] ?? HEAVY.wind, HEAVY.wind, HEAVY.active, HEAVY.end);
 export class MovesBody {
   /** seconds since a blow met the planted blade, and how far into listening he is */
   private met = 9; private low = 0; private up = 0; private was = { x: 0, z: 0 };
@@ -51,6 +56,7 @@ export class MovesBody {
         const k = Math.min(1, t / 0.08);
         for (const foot of [body.anim.feet.L, body.anim.feet.R]) { foot.x += (st.pos.x - this.was.x) * k; foot.z += (st.pos.z - this.was.z) * k; foot.fx += (st.pos.x - this.was.x) * k; foot.fz += (st.pos.z - this.was.z) * k; }
       } else if (held && !f.act && !f.down) clip(st, 'stop', this.met < 0.4 ? 1 + 0.6 * Math.sin(Math.PI * Math.min(1, this.met / 0.4) ** 0.6) : this.up < 1 ? this.up : 1 + this.low);
+      if (st.clip && f.act?.move.id === 'draw' && st.clip.u < 1) st.clip.u = RAISED + (1 - RAISED) * st.clip.u;
       this.was = { x: st.pos.x, z: st.pos.z };
       update(dt, st);
     };

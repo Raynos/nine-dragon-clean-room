@@ -23,17 +23,25 @@ import { TickClock } from '../../render/frames';
 import { settings } from '../../ui/settings';
 import { touchControls } from '../../ui/touch';
 import { FoeBody, HeroBody } from '../../yard/bodies';
+import { AudioEngine, listenToPage, wantsSilence } from '../../audio/engine';
+import { fightCues } from '../../audio/fight-cues';
+import { press } from '../../core/sheet';
 import { Contact } from '../../yard/contact';
+import { Glint } from './glint';
 import { SteelBlur } from '../../yard/effects';
 import { Stage } from '../../yard/stage';
 import { strip } from '../../yard/strip';
 import movesPart from '../../zone/parts/moves';
 import { drags, moveHints } from '../hints';
+import { heavier } from '../weight';
 import { Moves } from '../moves';
 import { BOOK, School } from '../school';
 import { dress, MovesBody, register } from './body';
 import { BOUNDS, COURSE, Course, OPEN, PARTS, STRIP, type Part } from './course';
+import { LINES, STANDS } from './lines';
 import { Pupil } from './pupil';
+import { Side } from './side';
+import { wave } from './wave';
 
 const q = new URLSearchParams(location.search), on = (k: string): boolean => q.get(k) === '1', $ = <T extends HTMLElement>(s: string): T => document.querySelector<T>(s)!;
 const canvas = $<HTMLCanvasElement>('#gl'), page = window as unknown as { moves: Record<string, unknown> };
@@ -43,23 +51,42 @@ async function play(stage: Stage): Promise<Record<string, unknown>> {
   const hero = new Mover(place, spawn), fight = new Fight({ place, hero, nav: new GridNav(phys, BOUNDS), level: 6, seed: q.get('seed') ?? 'lessons' });
   const only = on('only'), first = Math.max(0, OPEN.indexOf(q.get('lesson') ?? '')), lessons = only ? [OPEN[first]] : OPEN;
   const school = new School(movesPart.fresh()), m = fight.moves = new Moves(fight, school), course = new Course(fight, m, school, lessons), bot = on('bot') ? new Pupil(course) : null;
-  const cam = new SpringCamera(phys), framing = new Framing(cam, fight), input = new Input(canvas), kit = new Kit(fight), hints = new Hints(moveHints(m), school), dragged = drags(fight, hints), box = new HintBox();
-  const body = new HeroBody(fight), people = new Map<Foe, FoeBody>(), blur = new SteelBlur(), contact = new Contact(fight);
+  const cam = new SpringCamera(phys), framing = new Framing(cam, fight), beside = new Side(cam, fight), input = new Input(canvas), kit = new Kit(fight), hints = new Hints(moveHints(m), school), dragged = drags(fight, hints), box = new HintBox();
+  let time = 0;
+  const body = new HeroBody(fight), people = new Map<Foe, FoeBody>(), blur = new SteelBlur(), contact = new Contact(fight), glint = new Glint(m, body.body.sockets.gripR);
   new MovesBody(body, m); feel(fight, cam);
+  const audio = new AudioEngine(matchMedia('(pointer: coarse)').matches ? 'phone' : 'desktop'), heard: [number, string, unknown][] = [];
+  // (a film has no ears: it is told what was played and when, and the sound is laid under it afterwards)
+  const ears = on('film') ? { play: (id: string, o?: unknown) => { heard.push([time, id, o ?? null]); } } : audio;
+  fightCues(fight, ears); heavier(m, ears);
+  if (on('film') || wantsSilence(q, navigator.webdriver)) audio.setMuted(true); else listenToPage(audio, document, window);
   stage.build(COURSE);
   // the strip: brass between two yellow lines, and a hum of light over it while there is somebody to keep off it
   const live = new THREE.Mesh(new THREE.BoxGeometry(STRIP.hx * 2, 0.012, STRIP.hz * 2), new THREE.MeshStandardNodeMaterial({ color: 0xb98a1c, roughness: 0.35, metalness: 0.7, emissive: 0x6a4a08 })); live.position.set(STRIP.x, 0.006, STRIP.z);
   stage.scene.add(body.body.group, blur.mesh, contact.group, live);
   const lamps = stage.scene.children.filter((o): o is THREE.Light => o instanceof THREE.Light).map((l) => ({ l, full: l.intensity })), sky = (stage.scene.background as THREE.Color).clone();
-  let night = 0, name = 0, black = 0, time = 0;
-  const title = $('#name'), buttons = new Map<string, HTMLButtonElement>(), list = $('#lessons');
-  const start = (id: string, part: Part): void => { const at = lessons.indexOf(id as never); for (let i = 0; i < at; i++) school.teach(lessons[i]); if (part !== 'boss') school.teach(id); course.go(at, part); cam.yaw = 0; cam.pitch = -0.16; };
+  let night = 0, name = 0, black = 0, card = 0;
+  const said = $('#card'), title = $('#name'), buttons = new Map<string, HTMLButtonElement>(), list = $('#lessons');
+  const start = (id: string, part: Part): void => { const at = lessons.indexOf(id as never); for (let i = 0; i < at; i++) school.teach(lessons[i]); if (part !== 'boss') school.teach(id); course.go(at, part); cam.yaw = 0; cam.pitch = -0.16; beside.placed(); };
   const all = Object.assign(document.createElement('button'), { className: 'all', textContent: 'Lessons' });
   all.onclick = () => list.classList.toggle('shut'); list.append(all); list.classList.toggle('shut', innerWidth < 900 || innerHeight < 500);
   for (const id of lessons) { const l = BOOK.lessons.find((x) => x.id === id)!, b = Object.assign(document.createElement('button'), { textContent: `${l.from}: ${l.name}` }); b.onclick = () => { start(id, 'boss'); if (innerWidth < 900) list.classList.add('shut'); canvas.focus(); }; list.append(b); buttons.set(id, b); }
+  /** what is in his way and what to do about it, with the key he has for it */
+  const say = (): void => {
+    const l = LINES[course.lesson]; card = l && course.part !== 'boss' ? STANDS : 0; said.classList.remove('did');
+    if (!card) return;
+    const p = press(l.way, input.device, settings.keys);
+    said.replaceChildren(...p.caps.map((c) => Object.assign(document.createElement('kbd'), { textContent: c })), Object.assign(document.createElement('span'), { textContent: course.part === 'next' ? l.next : l.zhen }));
+  };
+  // the first time that it lands: his line turns to brass, the name of it stands over him, and time takes a breath
+  m.on((e) => {
+    if (e.type !== 'lands' || e.id !== course.lesson && !(e.id === 'stop' && course.lesson === 'listen')) return;
+    card = Math.max(card, 1.4); said.classList.add('did');
+    if (e.first) { title.textContent = BOOK.lessons.find((l) => l.id === e.id)!.name; name = 1.8; fight.slow(0.4, 0.45); }
+  });
   course.on((e) => {
     if (e.type === 'learned') { title.textContent = BOOK.lessons.find((l) => l.id === e.lesson)!.name; name = 2.2; }
-    if (e.type === 'part' || e.type === 'again') { black = 1; for (const [id, b] of buttons) b.classList.toggle('on', id === course.lesson); }
+    if (e.type === 'part' || e.type === 'again') { black = 1; beside.placed(); for (const [id, b] of buttons) b.classList.toggle('on', id === course.lesson); say(); }
     if (e.type === 'over') setTimeout(() => start(lessons[0], 'boss'), 1500);
   });
   start(lessons[only ? 0 : first], (PARTS as readonly string[]).includes(q.get('part') ?? '') ? q.get('part') as Part : 'boss');
@@ -76,9 +103,9 @@ async function play(stage: Stage): Promise<Record<string, unknown>> {
   const show = (dt: number, k: number): void => {
     const world = fight.slowed(dt), own = fight.frozen ? 0 : world, aspect = stage.camera.aspect;
     for (const a of ['x', 'y', 'z'] as const) feet[a] = Math.abs(hero.pos[a] - was[a]) > 2 ? hero.pos[a] : was[a] + (hero.pos[a] - was[a]) * k;
-    if (bot) { cam.yaw = bot.look.yaw; cam.pitch = bot.look.pitch; }
-    framing.update(dt, feet, aspect);
-    cam.update(dt, feet, aspect, fight.fighting ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) }, input.move);
+    const by = beside.update(dt, feet, aspect, course.foe?.alive ? course.foe : null, m.arts.some((a) => a.busy));
+    if (!by) framing.update(dt, feet, aspect);
+    cam.update(dt, by ? beside.at : feet, aspect, fight.fighting ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) }, input.move);
     body.draw(own, feet);
     for (const f of fight.foes) { let p = people.get(f); if (!p) { people.set(f, (p = dress(f, new FoeBody(f)))); stage.scene.add(p.body.group); } p.draw(fight.holds(f) ? 0 : world, feet, fight.fighter.act?.move.id ?? ''); }
     for (const [f, p] of people) if (!fight.foes.includes(f)) { stage.scene.remove(p.body.group); people.delete(f); }
@@ -92,8 +119,10 @@ async function play(stage: Stage): Promise<Record<string, unknown>> {
       c.position.set(mid.x - (course.part === 'next' && course.lesson !== 'stop' ? 0.1 : 6.6), course.part === 'next' && course.lesson !== 'stop' ? 7.5 : 1.35, mid.z + 0.01); c.fov = 32; c.lookAt(mid.x, 0.95, mid.z);
     } else { c.position.set(cam.eye.x, cam.eye.y, cam.eye.z); c.rotation.set(cam.look.pitch, cam.look.yaw, cam.roll, 'YXZ'); c.fov = cam.fov; }
     c.updateProjectionMatrix();
-    const edge = body.edge(); blur.draw(own, edge?.[0] ?? null, edge?.[1] ?? null); contact.update(world);
+    const edge = body.edge(); blur.draw(own, edge?.[0] ?? null, edge?.[1] ?? null); contact.update(world); glint.draw(own);
     box.draw(hints.now, input.device, settings.keys);
+    card -= dt; said.classList.toggle('on', card > 0);
+    audio.setListener(c.position, new THREE.Vector3(0, 0, -1).applyQuaternion(c.quaternion)); audio.update(dt);
     name -= dt; title.classList.toggle('on', name > 0); black = Math.max(0, black - dt * 3); dark.style.opacity = String(black);
     const f = fight.fighter; hp.style.width = `${(f.hp / f.maxHp) * 100}%`; breath.style.width = `${hero.stamina}%`;
     foe.style.visibility = course.foe?.alive ? '' : 'hidden'; foeName.textContent = course.foe?.kind.name ?? ''; foeHp.style.width = `${course.left * 100}%`;
@@ -111,7 +140,7 @@ async function play(stage: Stage): Promise<Record<string, unknown>> {
       show(dt, clock.between); touch?.(hero.hook !== null, kit.now());
     });
   }
-  return { fight, hero, moves: m, course, school, step, body, cam, start, renderer: stage.renderer };
+  return { heard, wave, framing, fight, hero, moves: m, course, school, step, body, cam, start, renderer: stage.renderer };
 }
 page.moves = { done: false };
 (async () => {

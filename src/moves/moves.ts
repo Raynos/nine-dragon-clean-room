@@ -12,17 +12,24 @@ import type { Vec } from '../core/hook';
 import { angDiff } from '../core/rng';
 import type { Foe } from '../foes/foe';
 import { M } from '../metrics';
+import { Break } from './arts/break';
+import { Change } from './arts/change';
+import { Draw } from './arts/draw';
+import { Drop } from './arts/drop';
 import { FalseCut } from './arts/false-cut';
 import { Inch } from './arts/inch';
+import { Pull } from './arts/pull';
 import { Slide } from './arts/slide';
 import { Stop } from './arts/stop';
+import { Turn } from './arts/turn';
 import { Wrap } from './arts/wrap';
 import type { MoveLayer } from './layer';
+import { Weight } from './weight';
 
 export const DT = M.tick;
 
 /** What somebody with a mind of her own makes of a lesson, and whether anything moves her off her feet (src/moves/zhen.ts) */
-export interface Taught { rooted?: boolean; wrapped?(secs: number): void; fooled?(): void; stopped?(): void; /** sent half round, or pulled round: her back is to him for so long (s) */ turned?(secs: number): void; /** a blow with all of him in it is on its way */ drawn?(): void; /** she struck him in the middle of his own heavy blow, and it came on */ broken?(): void }
+export interface Taught { rooted?: boolean; wrapped?(secs: number): void; /** he went under her blow, and she lost him */ under?(): void; fooled?(): void; stopped?(): void; /** sent half round, or pulled round: her back is to him for so long (s) */ turned?(secs: number): void; /** a blow with all of him in it is on its way */ drawn?(): void; /** she struck him in the middle of his own heavy blow, and it came on */ broken?(): void }
 export const mindOf = (f: Foe): Taught => (f.mind ?? {}) as Taught;
 
 /** what he may do; src/moves/school.ts is one */
@@ -31,8 +38,12 @@ export interface Knows { does(id: string): boolean }
 export const ALL: Knows = { does: () => true };
 
 export type MoveEvent =
+  /** what he holds is all there from now on: the Draw may go, the Listen hears */
+  | { type: 'full'; id: string }
   /** he did it, to this one if it was to anybody */
   | { type: 'did'; id: string; foe: Foe | null; at: Vec }
+  /** and the blow it opened got home; `first`: for the first time */
+  | { type: 'lands'; id: string; foe: Foe; first: boolean }
   /** a stance taken up or let go: the planted blade, and the listening one */
   | { type: 'stance'; id: 'stop' | 'listen' | null };
 
@@ -64,8 +75,10 @@ export class Moves implements MoveLayer {
   readonly arts: readonly Art[];
   /** what he has done, since this began */
   readonly found = new Set<string>();
+  private readonly weight: Weight;
   constructor(readonly fight: Fight, readonly knows: Knows = ALL) {
-    this.arts = [new Slide(this), new Stop(this), new Wrap(this), new FalseCut(this), new Inch(this)];
+    this.arts = [new Slide(this), new Stop(this), new Wrap(this), new FalseCut(this), new Break(this), new Turn(this), new Change(this), new Pull(this), new Drop(this), new Draw(this), new Inch(this)];
+    this.weight = new Weight(this, fight);
   }
   on(f: (e: MoveEvent) => void): void { this.ears.push(f); }
   emit(e: MoveEvent): void { for (const f of this.ears) f(e); }
@@ -86,7 +99,7 @@ export class Moves implements MoveLayer {
     for (const a of this.arts) { a.hands?.(p); if (a.busy) return STILL; }
     return p.c;
   }
-  after(): void { this.lands(); for (const a of this.arts) a.after?.(); }
+  after(): void { this.weight.after(); this.lands(); for (const a of this.arts) a.after?.(); }
   meets(tell: Tell, mul: number, d: Vec, heavy: boolean): boolean { return this.arts.some((a) => a.meets?.(tell, mul, d, heavy) ?? false); }
   may(what: 'drop'): boolean { return this.knows.does(what) || this.knows.does('stoop'); }
 
@@ -143,7 +156,7 @@ export class Moves implements MoveLayer {
     const to = this.to(foe);
     if (!foe.open || to.gap > move.reach || !this.fight.clear(f.eye, foe.chest) || (!move.heavy && foe.slips())) return;
     // it goes the way of a cut from there: from her left it goes to her right
-    const way = to.yaw - s.turn, sharp = f.edge > 0 ? RULES.slipMul : 1;
+    const way = to.yaw + s.turn, sharp = f.edge > 0 ? RULES.slipMul : 1;
     f.edge = 0;
     f.land(foe, { weapon, move: move.id, base: WEAPONS[f.melee].base, mul: move.mul * sharp, poise: move.poise, knock: move.knock, heavy: !!move.heavy, stop: move.stop, dx: Math.sin(way), dz: Math.cos(way), at: foe.chest });
   }

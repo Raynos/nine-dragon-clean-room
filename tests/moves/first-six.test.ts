@@ -158,7 +158,7 @@ describe('the Inch', () => {
   });
   it('lands on her back as she winds up the turning cut, and it does not reach him; a step in walks into it', async () => {
     expect(await lands(['inch'], 0, false)).toEqual([true, 0]);
-    expect(await lands([], 0, false)).toEqual([true, 1]);
+    expect(await lands([], 0, false)).toEqual([false, 1]);
   });
 });
 
@@ -258,6 +258,15 @@ describe('Zhen, as the lessons find her', () => {
     expect(Math.min(...struck)).toBeGreaterThan(ZHEN.tip - 0.05);
     expect(back).toBeLessThan(0.005);
     expect(new Set(g.did).size).toBeGreaterThan(1);
+  });
+  it('does not make room for a man who walks into her: he stops', async () => {
+    const walk = async (roots: boolean) => {
+      const g = await ground(knowing()), f = g.put(zhen([]), 0, -2.4), z = f.pos.z; if (!roots) (f.mind as { move?: unknown }).move = undefined;
+      f.hold(9); at(g, f, 1); g.run(2.5); return { back: z - f.pos.z, gap: g.m.to(f).gap };
+    };
+    const w = await walk(true), o = await walk(false);
+    expect(w.back).toBeLessThan(0.005); expect(w.gap).toBeGreaterThan(0.2);
+    expect(o.back).toBeGreaterThan(0.3); // (as she was: the check sees it)
   });
   it('(and the check sees one who does neither)', async () => {
     const { struck, back } = await watch((z, f) => { const tick = z.tick.bind(z); z.tick = () => { tick(); z.look.tip = 0; }; const b = z.blow.bind(z); z.blow = (x) => { f.vel.x = x.dx * 6; f.vel.z = x.dz * 6; return b(x); }; });

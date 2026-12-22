@@ -24,6 +24,8 @@ interface Way {
   slips?(p: Person): boolean;
   strike?(p: Person, act: Act): void;
   tick?(p: Person): void;
+  /** his own blow was turned aside */
+  parried?(p: Person): void;
   /** clean cuts he takes before he has had enough */
   takes: number;
   /** ... and none of them counts before he has done his own move so often: the player has felt it first */
@@ -64,7 +66,7 @@ export class Person implements Mind {
     if (!this.way.stays && to.d > f.kind.keep) b.step(to.x, to.z, f.kind.speed);
     return true;
   }
-  strike(act: Act): boolean { if (act.t <= 0) this.way.strike?.(this, act); return false; }
+  strike(act: Act): boolean { this.went = act.a.id; if (act.t <= 0) this.way.strike?.(this, act); return false; }
   slips(): boolean { return this.way.slips?.(this) ?? false; }
   blow(b: Blow) {
     const reels = this.f.st === 'stagger' || this.f.st === 'broken';
@@ -74,11 +76,15 @@ export class Person implements Mind {
     return { amount: 0, poise: 0, knock: 0, blocked: true };
   }
   struck(_b: Blow, blocked: boolean): void { if (!blocked && this.times >= (this.way.shows ?? 0) && ++this.taken >= this.way.takes && !this.f.yielded) quits(this.f); }
+  /** which blow of his was the last to go */
+  went = '';
+  parried(): void { this.way.parried?.(this); }
   last(): boolean { quits(this.f); return true; }
   out(): void { this.b.face(this.hero, 4); this.look.stance = this.f.stT < 2 ? 'bow' : 'stand'; this.b.move(); }
 }
 const person = (m: Moves, name: string, attacks: Attack[], way: Way, o: Partial<OwnKind> = {}): OwnKind => ({
-  id: 'lesson', family: 'gang', name, zh: '', levels: [1, 20], outline: '', asks: '', hp: 60, speed: 3, keep: 2, poise: 60, radius: 0.35, height: 1.75, elite: true, attacks,
+  id: 'lesson', family: 'gang', name, zh: '', levels: [1, 20], outline: '', asks: '', hp: 600, speed: 3, keep: 2, poise: 60, // (he stops when he has shown it and been cut for it, and not because he has bled enough)
+  radius: 0.35, height: 1.75, elite: true, attacks,
   mind: (f, b) => new Person(f, b, m, way), ...o,
 } as OwnKind);
 
@@ -123,9 +129,11 @@ export const TEACHERS: Record<string, (m: Moves) => OwnKind> = {
   /** her second cut is never on the side the first was */
   change: (m) => person(m, 'Doctor Lin', [cut({ wind: 0.6, recover: 0.02, then: 'backhand' }), cut({ id: 'backhand', wind: 0.3, recover: 1.1, chained: true, from: [0, 3.6] })], {
     takes: 2, shows: 2, covers: (p, b) => !p.f.act?.tell.struck && p.front(b, 2), tick(p) { const a = p.f.act; if (a && a !== p.before && a.a.chained) p.times++; p.before = a; },
+    // (turn the first aside, and the other hand is already on its way)
+    parried(p) { if (p.went !== 'backhand') { p.b.enter('fight'); p.b.ask('backhand', { blind: true }); } },
   }),
   /** he is out of reach, and then he is not: the line brings the player to him and past */
-  pull: (m) => person(m, 'Old Sze', [cut({ id: 'hook', from: [2.6, 8], wind: 0.7, recover: 0.9, cd: 1.4, reach: 8, arc: 20, mul: 0.3, knock: 0 }), cut({ wind: 0.6 })], {
+  pull: (m) => person(m, 'Old Sze', [cut({ id: 'hook', from: [1.2, 8], wind: 0.7, recover: 0.9, cd: 1.4, reach: 8, arc: 20, mul: 0.3, knock: 0 }), cut({ wind: 0.6 })], {
     takes: 2, shows: 2, strike(p, act) { if (act.a.id !== 'hook') return; p.times++; const { x, z } = p.to; m.fight.hero.toss(2); m.fight.hero.vel.x = -x * 9; m.fight.hero.vel.z = -z * 9; },
   }),
   /** she is over his head more than she is on the floor */
@@ -166,6 +174,6 @@ export const ASKERS: Record<string, (m: Moves) => OwnKind> = {
   pull: (m) => person(m, 'A pole man', [cut({ id: 'lunge', from: [2, 7], wind: 0.8, recover: 0.3, reach: 6.5, arc: 24, heavy: true, knock: 9 })], { takes: 2, sure: true, covers: (p, b) => p.front(b, 2) }),
   /** under a roof of shields: he is open only from above */
   drop: (m) => person(m, 'A tray man', [cut({ wind: 0.8, recover: 0.6 })], { stays: true, takes: 1, sure: true, covers: (_p, b) => !b.drop }),
-  /** he waits, and turns whatever comes, until something comes that cannot be turned */
-  draw: (m) => person(m, 'A guard who waits', [cut({ wind: 0.7, recover: 0.4, cd: 4 })], { stays: true, takes: 1, sure: true, covers: () => m.fight.fighter.act?.move.id !== 'draw' }),
+  /** he waits, and turns whatever comes, until something comes that cannot be turned. He strikes only at somebody who stands on his toes */
+  draw: (m) => person(m, 'A guard who waits', [cut({ from: [0, 1.9], wind: 0.7, recover: 0.4, cd: 4 })], { stays: true, takes: 1, sure: true, covers: () => m.fight.fighter.act?.move.id !== 'draw' }),
 };
