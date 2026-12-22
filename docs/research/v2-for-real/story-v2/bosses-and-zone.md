@@ -31,9 +31,8 @@ The skeleton has 24 districts. The zone plan has 24 shares and wants twelve
 heads beside the twelve key bosses. Twelve districts have no boss yet. So one
 district can be one share, if two things are agreed:
 
-- **Dragon Gate Square has no boss.** It is home. People come there to find
-  Tao, and by M15 it is full of cut hats. A boss there would be fighting for
-  the player's own front step.
+- **Dragon Gate Square has no boss.** It is home. Every boss Tao has beaten can
+  come there for a rematch. Who comes, and when, is at the end of this part.
 - **Its place goes to the Carp,** the second dungeon, whose head the zone plan
   already counts.
 
@@ -101,6 +100,41 @@ already has by then, swapped at safe places.
 Against her, Yoke, Rise and Wedge are plain heavy cuts, and the Joint is a
 plain light one. Nothing here may make fight five easier than M20 means it to
 be.
+
+## Rematches in Dragon Gate Square
+
+**When it opens.** The morning of M15, when the square fills with cut hats. The
+hats make a ring, and somebody who lost to him is standing in it. From then on
+there is one at a time, and the player walks up and asks.
+
+**The rules.** One person and one weapon. The flooded hall, the lift and the
+wheels stay where they are. Whoever is down gets a hand up. It pays practice,
+and never a key, a gate or a yes. It shuts when the storm comes in M19, and
+opens again after the ending.
+
+| Who              | From      | Why they come                               |
+|------------------|-----------|---------------------------------------------|
+| The Rail King    | M15       | His leg has healed. He has eleven minutes   |
+| Madam Rain       | M15       | She has never heard him fight in the dry    |
+| Foreman Wu       | M15       | The square's fuse box wants looking at      |
+| Brother Shek     | M15       | The word he gave Zhen is spent              |
+| Lady Sung        | M15       | She has a bet on it                         |
+| Master Lo        | M15       | To see what he has done to the edge         |
+| Doctor Lin       | M15       | To look at the arm. Then to test it         |
+| Old Sze          | after M15 | He is still clipped on, she says            |
+| Siu              | after M16 | He wants the square to see it this time     |
+| General Mok      | after M17 | Once a day, at sunrise. One cut each        |
+| Captain Yip      | the ending| She won't leave her gate while anyone is    |
+|                  |           | below it                                    |
+| The twelve here  | once      | To try again what they taught him           |
+|                  | beaten    |                                             |
+
+- **Never.** Kang and Miss Kwan are dead. Zhen fights him five times, and no
+  more. Shing and Mrs Fong were never fighters.
+- **Kang's place is kept.** Nobody stands on the side of the ring where his door
+  frame is.
+- **Away when the story needs them.** Nobody is in the square while a mission
+  has them somewhere else.
 
 ---
 
@@ -245,7 +279,7 @@ telling them the round he lost.
 
 ## Mrs Yiu, the Well
 
-*Level 5. The open lift up the middle of the main tower, from -150 to -24.*
+*Level 5. The open lift up the middle of the main tower, from -150 to -39.*
 
 **Who.** 61. Grey cardigan, one leather glove. She has stood at that brass
 lever since she was nineteen. In her other hand is the landing hook, a steel
@@ -1414,15 +1448,9 @@ brings an answer. The company's letter room burns what comes up and sends back a
 printed one, the same for everyone. On one old postman's round it is a real
 letter (Hui, in side story 11). And everyone is "next week" themselves.
 
-*One gap.* This city has telephones. Shing tells people to ring their mothers,
-and in M9 a man says his wife "never even rang". He would have rung her.
-
-**Fix, M4,** in the queue for Madam Rain's list:
-
-> **Woman in the queue:** They've no telephones up there yet. You have to write.
-
-Then in M9 "rang" becomes "wrote". M12 has a telephone on the wall, with nine
-thousand people beside it. If the player looks at it:
+*The telephones.* This city has them, and Shing tells people to ring their
+mothers. So the queue in M4 is told that there are none up there yet: you have
+to write. In M12 one hangs on the wall, with nine thousand people beside it.
 
 > **Wen:** That one only rings. It doesn't call out.
 
@@ -1433,39 +1461,26 @@ it the company sells nothing. And he is keeping the station for the four
 towers, for the day the last engine dies. It is locked up, and General Mok has
 the key.
 
-*But no mission says so.*
-
-**Fix, M12,** from Wen, if the player talks to him again by the cable:
-
-> **Wen:** He can't take it out. He'll want us himself, one day.
+Wen says it in M12, by the cable: "He can't take it out."
 
 **3. Does electricity fix the air too, or only the light?**
 
 Both. Fans push air into homes deep in the rock. With no power, the air is bad
 in about a day. M9, M11 and M19 all show it.
 
-*One gap.* The riverside's pumps moved its air, and ten of them were melted in
-M10. C12 already has the answer in the picture: the flood doors go up, and the
-quays are open to the river again. Nobody says it.
-
-**Fix, M20,** one line in the street afterwards. (My strip crew camps put six
-fans back as well.)
-
-> **Street:** Leave the river doors up. Best fan we've ever had.
+The riverside's pumps moved its air, and ten of them were melted in M10. So in
+C12 the flood doors go up, and the quays are open to the river again. The street
+says it in M20: "Best fan we've ever had." (My strip crew camps put six fans
+back as well.)
 
 **4. How many people are still down there on the last night?**
 
-All of them. Forty thousand live in the lower city. Nobody was ever moved up.
-By then the riverside has gone down too, so fourteen thousand are at the
-station. Twenty-six thousand are shut in the dark above it, with less than a day
-of air. So when Zhen offers to carry up ten thousand, she is offering to leave
-sixteen thousand. *The player can't do that sum, because nobody has said the
-number.* The counts are in `FOUNDATIONS.md`, part 2.
-
-**Fix, M20, step 1,** straight after the bottom is shown live:
-
-> **Fei:** Fourteen thousand here. Twenty-six thousand more in the dark. I
-> counted.
+All of them. Forty thousand live in the lower city. Nobody was ever moved up. By
+then the riverside has gone down too, so fourteen thousand are at the station.
+Twenty-six thousand are shut in the dark above it, with less than a day of air.
+So when Zhen offers to carry up ten thousand, she is offering to leave sixteen
+thousand. Fei says both numbers aloud in M20, straight after the bottom is shown
+live. The counts are in `FOUNDATIONS.md`, part 2.
 
 **5. Does the climb turn into a hunt for keys?**
 
@@ -1480,12 +1495,12 @@ M7 half answers it: 611 people are alive, and their doors open. *The gap is the
 next hour of play.* If the first thing on offer after the funeral is a duck,
 the funeral is over.
 
-**Fix, a rule for the jobs board after M6, M8, M12, M15 and M18:** the first
+**The rule for the jobs board after M6, M8, M12, M15 and M18:** the first
 two jobs come from somebody the player has just carried, freed or met, take
 five minutes, and are about that same trouble. Anything funny waits until one
-of them is done. M7 should hand over the first, as a line in the street:
+of them is done. M7 hands over the first, as a line in the street:
 
-> **Man with one boot:** You got my mother out. We can't find her sister.
+> **Neighbour:** You got my mother out. We can't find her sister.
 
 She is behind one of the doors with a cut hat on it. The job is knocking.
 
@@ -1553,36 +1568,6 @@ Zhen's first fight isn't there. It teaches that nothing works yet.
 
 # For the editor
 
-## Clashes with other files
-
-| With         | What                                 | Who should change      |
-|--------------|--------------------------------------|------------------------|
-| UNDER-CITY,  | Between them, two shares each for    | Those two. The         |
-| UPPER        | Red Door, Riverside, Goodnight       | skeleton now has 24    |
-|              | Bridge and Engine Row                | districts, one each    |
-| UPPER        | Goodnight Bridge has a boss at 13    | Settled. The one at 13 |
-|              | and another at 19                    | goes. Mine is at 19    |
-| M9           | "My wife's gone up. She never even   | M9, one word. See      |
-|              | rang."                               | question 1             |
-| M20          | "The ten engines are still"          | Nobody, if Fung may    |
-|              |                                      | let hers turn on windy |
-|              |                                      | days, joined to nothing|
-| M20          | Zhen carries water on a pole, if he  | Nobody. I say the pole |
-|              | turned his back                      | is Luk's. Cut my line  |
-|              |                                      | if you'd rather not    |
-| M18, M19     | Zhen is opening doors in the New     | Nobody. Mak is on      |
-|              | Tower all day                        | floors she has done    |
-| M15          | The Carp's cooks help Tao, and no    | Nobody. Kwok covers    |
-|              | head chef is seen                    | for the one who did    |
-| M10 notes    | Hot metal is Master Lo's idea        | Watch it. Szeto throws |
-|              |                                      | rivets, Lo hits with   |
-|              |                                      | soft swords            |
-| Side story   | It has two patient marksmen          | Nobody. My sniper is   |
-| 25           |                                      | at 13–15, not 17       |
-| `player.md`  | Four masters for five other weapon   | Agree that the Rail    |
-|              | families                             | King teaches the heavy |
-|              |                                      | blade                  |
-
 ## Facts I needed, and the smallest I could choose
 
 1. **Master Ren walked from the river to the roof on his last day.** The bible
@@ -1610,22 +1595,14 @@ Zhen's first fight isn't there. It teaches that nothing works yet.
   anything else is made.
 - **Tsui** needs nothing special but the counts, and gives the most back.
 
-## Planted for others, if wanted
+## Planted in the missions
 
 - **M1:** as the lamps go back on, four people in canvas coats, winding up a
-  hose.
-- **M2:** a line of porters on a stair, one of them older, watching Tao.
-- **M15:** in the kitchen, a man with two cleavers who sees the hatch open, and
-  looks away.
-- **M18:** wooden wedges under some of the doors.
-- **M20:** the smell of a forge going out, somewhere below.
-
-## For the owner to settle
-
-- **Dragon Gate Square has no boss.** The decisions ask for one in each of the
-  24 districts. I think the square is better as home. If all 24 are wanted,
-  don't write another boss: let every boss Tao has beaten come there for a
-  return match.
+  hose. Pui's fire watch.
+- **M2:** a line of porters on a stair, the oldest watching Tao. Luk.
+- **M15:** in the kitchen, a big man with two cleavers who sees the hatch open.
+  Kwok.
+- **M18:** wooden wedges by some of the doors. Mak.
 
 ## The weakest, honestly
 
