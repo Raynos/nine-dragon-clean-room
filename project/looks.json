@@ -1,0 +1,10 @@
+[
+  {
+    "id": "b2-first-game-trailer",
+    "row": "B2",
+    "title": "The film player, tried on an old trailer",
+    "state": "shown",
+    "says": "This is the first public game, not the new city. It only shows that films reach this page.",
+    "film": "https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/b2-first-game-trailer.mp4"
+  }
+]

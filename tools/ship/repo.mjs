@@ -47,18 +47,19 @@ const writeJson = (file, value) => {
 };
 
 /** One at a time. The system drops the lock when its holder dies, so it can never go stale. */
-export async function withLock(name, work, log = console.error) {
+export async function withLock(name, work, log = console.error, { shared = false } = {}) {
   const lock = new DatabaseSync(join(own, `${name}.lock`), { timeout: 0 });
   const who = join(own, `${name}.holder`);
   const started = Date.now();
   let said = 0;
   for (;;) {
-    try { lock.exec('BEGIN EXCLUSIVE'); break; } catch (error) {
+    try { lock.exec(shared ? 'BEGIN; SELECT * FROM sqlite_schema' : 'BEGIN EXCLUSIVE'); break; } catch (error) {
+      if (lock.isTransaction) lock.exec('ROLLBACK');
       if (!/locked|busy/i.test(error.message)) throw error;
-      if (Date.now() - started > 20 * 60_000) throw new Refused(`Waited 20 minutes for the ${name} lock. Tell the lead.`);
+      if (Date.now() - started > 30 * 60_000) throw new Refused(`Waited 30 minutes for the ${name} lock. Tell the lead.`);
       if (Date.now() - said > 15_000) {
         said = Date.now();
-        log(`Waiting for a turn. Now: ${existsSync(who) ? readFileSync(who, 'utf8') : 'another helper'}`);
+        log(`Waiting for the ${name} lock. Now: ${existsSync(who) ? readFileSync(who, 'utf8') : 'another helper'}`);
       }
       sleep(100 + Math.random() * 100);
     }
