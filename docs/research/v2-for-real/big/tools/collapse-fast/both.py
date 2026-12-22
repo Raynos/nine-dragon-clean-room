@@ -9,7 +9,8 @@ import copy, glob, json, os, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.dont_write_bytecode = True
 sys.path.insert(0, HERE); sys.path.insert(0, ROOT+'/collapse')
 import numpy as np
-import core
+import core, fastcore
+TRUE = fastcore.hilly(core)      # the repaired tester with the word "hill", as teststand.py uses it
 quiet = lambda *a: None
 
 
@@ -51,7 +52,7 @@ def answer(c, r):
 
 
 def repaired(d, run):
-    c = core.City(copy.deepcopy(d), log=quiet); return answer(c, core.Run(c, log=quiet, **run).go())
+    c = TRUE(copy.deepcopy(d), log=quiet); return answer(c, core.Run(c, log=quiet, **run).go())
 
 
 def stand_(d, run):
