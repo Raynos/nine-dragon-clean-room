@@ -14,8 +14,8 @@ import type { MoveLayer } from '../moves/layer';
 import { M } from '../metrics';
 import { expectedTier, foeXp } from './balance';
 import { Boss, PRESSES } from './boss';
-import { EASE, type Ease } from './ease';
-import { tellLive, type Cause, type FightEvent } from './events';
+import { EASE, eased, type Ease } from './ease';
+import { tellLive, type Cause, type FightEvent, type Tell } from './events';
 import { Fighter, type FightControls } from './fighter';
 import { Hold } from './hurt';
 import { Pace } from './pace';
@@ -51,10 +51,22 @@ export class Fight {
   readonly nav: Nav;
   readonly rng: Rng;
   readonly fighter: Fighter;
-  /** easy, normal or hard (ease.ts); it may change at any time */
+  /** easy, normal or hard (ease.ts); it may change at any time, and nothing that has already begun gets worse for him by it: not
+   *  a blow in the air (`costs`), nor a fall that easy would have saved him from */
   get ease(): Ease { return this.easeNow; }
-  set ease(e: Ease) { this.easeNow = e; if ('easy' in this.hero) this.hero.easy = e.saves; } // (move/climber.ts)
-  private easeNow = EASE.normal;
+  set ease(e: Ease) {
+    this.easeNow = e;
+    if (!('easy' in this.hero)) return; // (move/climber.ts)
+    this.falling = !e.saves && !!this.hero.easy && !this.hero.grounded;
+    if (!this.falling) this.hero.easy = e.saves;
+  }
+  private easeNow: Ease = EASE.normal;
+  /** easy was left in the middle of a jump: it still holds until he stands */
+  private falling = false;
+  /** the level each blow was shown on */
+  private readonly shown = new WeakMap<Tell, Ease>();
+  /** what a blow takes: by the gentler of the level it was shown on and the one there is now */
+  costs(tell: Tell, made: number, full: number): number { return Math.min(eased(this.easeNow, made, full), eased(this.shown.get(tell) ?? this.easeNow, made, full)); }
   readonly director = new Pace(() => this.ease, (f) => !!f.kind.hops || this.inView(f));
   readonly train = new TrainFight(this);
   readonly shots: Shots;
@@ -99,7 +111,7 @@ export class Fight {
     this.shots = new Shots(this.phys, () => this.hero.pos, () => this.foes, (p) => this.inSmoke(p));
     this.dens = new Dens(this, s.dens ?? []);
     this.boss = new Boss(this);
-    this.on((e) => { if (e.type === 'hurt') this.director.landed(this.time); });
+    this.on((e) => { if (e.type === 'hurt') this.director.landed(this.time); if (e.type === 'tell') this.shown.set(e.tell, this.easeNow); });
   }
 
   on(f: (e: FightEvent) => void): void { this.ears.push(f); }
@@ -130,6 +142,7 @@ export class Fight {
     const aboard = this.train.aboard || !!this.onDeck?.();
     if (!aboard) { this.moved?.(); this.train.moved(); }
     if (this.hero.grounded) Object.assign(this.heroGround, this.hero.pos);
+    if (this.falling && this.hero.grounded && 'easy' in this.hero) { this.falling = false; this.hero.easy = this.easeNow.saves; }
     this.cutLine();
 
     this.dens.tick();
