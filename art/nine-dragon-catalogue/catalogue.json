@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T13:39:09.349441+00:00",
+  "updated": "2026-12-22T13:42:02.133765+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -11768,10 +11768,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "wearable or groom",
-      "scope": "Original independent skin-compatible garment or footwear design; one GLB and editable recipe; native motion samples on pinned CC0 adult fit body. Pack-specific remaining contact and coverage limits; no universal fit, cloth or gameplay certification.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-camellia-pattern-room",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/copper-lane-38-camellia-plain-work-boots-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-camellia-pattern-room"
+      ]
     },
     {
       "id": "people-wardrobe.street-sneakers",
@@ -11927,10 +11930,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "wearable or groom",
-      "scope": "Original independent skin-compatible garment or footwear design; one GLB and editable recipe; native motion samples on pinned CC0 adult fit body. Pack-specific remaining contact and coverage limits; no universal fit, cloth or gameplay certification.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-weather-wardrobe",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-weather-wardrobe-indigo-ferry-mask-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-weather-wardrobe"
+      ]
     },
     {
       "id": "materials-fx.weathered-concrete-pbr",
@@ -16410,10 +16416,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-filament-works-furnace-ward-wo-hing-lightbox-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2"
+      ]
     },
     {
       "id": "shop-signs-v2.old-bookshop",
@@ -16479,10 +16488,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-town-skylark-rooftop-tea-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2"
+      ]
     },
     {
       "id": "shop-signs-v2.sparrow-birds",
@@ -31328,6 +31340,102 @@
     }
   ],
   "packs": [
+    {
+      "name": "Weather Wardrobe • Indigo Ferry 06 cotton face covering",
+      "desc": "Exact P1 Weather Wardrobe covering, redesigned with real fitted indigo cotton pleats, closed natural lining and intact ear loops rerouted above and behind the pinna. Original head bind, actual 15 sampled idle/walk/run frames per tier on a private proof scene with no body shipped. Three validated runtime LODs and editable source, 11 labeled genuine WebGL proof photos with exact matched archive. No game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-weather-wardrobe-indigo-ferry-mask-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-weather-wardrobe-indigo-ferry-mask-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-weather-wardrobe-indigo-ferry-mask-v2-2.webp",
+        "previews/ultra-weather-wardrobe-indigo-ferry-mask-v2-3.webp",
+        "previews/ultra-weather-wardrobe-indigo-ferry-mask-v2-4.webp",
+        "previews/ultra-weather-wardrobe-indigo-ferry-mask-v2-5.webp",
+        "previews/ultra-weather-wardrobe-indigo-ferry-mask-v2-6.webp",
+        "previews/ultra-weather-wardrobe-indigo-ferry-mask-v2-7.webp",
+        "previews/ultra-weather-wardrobe-indigo-ferry-mask-v2-8.webp",
+        "previews/ultra-weather-wardrobe-indigo-ferry-mask-v2-9.webp",
+        "previews/ultra-weather-wardrobe-indigo-ferry-mask-v2-10.webp",
+        "previews/ultra-weather-wardrobe-indigo-ferry-mask-v2-11.webp"
+      ]
+    },
+    {
+      "name": "Furnace Ward • Filament Works lightbox",
+      "desc": "Exact archived Wo Hing Electrical sign. Opal-shaped lenticular front with stencil emission, genuine recessed side slats and retained case projection. Original bilingual lettering, three deterministic validated GLB tiers and matched native day/context/dusk evidence. Decorative case only with no operating electronics, added lamp or gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-filament-works-furnace-ward-wo-hing-lightbox-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-filament-works-furnace-ward-wo-hing-lightbox-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-filament-works-furnace-ward-wo-hing-lightbox-v2-2.webp",
+        "previews/ultra-filament-works-furnace-ward-wo-hing-lightbox-v2-3.webp",
+        "previews/ultra-filament-works-furnace-ward-wo-hing-lightbox-v2-4.webp",
+        "previews/ultra-filament-works-furnace-ward-wo-hing-lightbox-v2-5.webp",
+        "previews/ultra-filament-works-furnace-ward-wo-hing-lightbox-v2-6.webp",
+        "previews/ultra-filament-works-furnace-ward-wo-hing-lightbox-v2-7.webp",
+        "previews/ultra-filament-works-furnace-ward-wo-hing-lightbox-v2-8.webp",
+        "previews/ultra-filament-works-furnace-ward-wo-hing-lightbox-v2-9.webp",
+        "previews/ultra-filament-works-furnace-ward-wo-hing-lightbox-v2-10.webp",
+        "previews/ultra-filament-works-furnace-ward-wo-hing-lightbox-v2-11.webp",
+        "previews/ultra-filament-works-furnace-ward-wo-hing-lightbox-v2-12.webp",
+        "previews/ultra-filament-works-furnace-ward-wo-hing-lightbox-v2-13.webp",
+        "previews/ultra-filament-works-furnace-ward-wo-hing-lightbox-v2-14.webp"
+      ]
+    },
+    {
+      "name": "Skylark Rooftop Tea · Rooftop Town",
+      "desc": "Exact Sky Tea portrait sign from the published showroom, 天台茶座 / ROOFTOP TEA. Four genuinely modeled bent emissive glass characters with separate warm accents, exact original wall datum, original tea-shop design and matched native archive and rooftop café proof. Three deterministic LODs. Static art only, no integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-town-skylark-rooftop-tea-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-rooftop-town-skylark-rooftop-tea-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rooftop-town-skylark-rooftop-tea-v2-2.webp",
+        "previews/ultra-rooftop-town-skylark-rooftop-tea-v2-3.webp",
+        "previews/ultra-rooftop-town-skylark-rooftop-tea-v2-4.webp",
+        "previews/ultra-rooftop-town-skylark-rooftop-tea-v2-5.webp",
+        "previews/ultra-rooftop-town-skylark-rooftop-tea-v2-6.webp",
+        "previews/ultra-rooftop-town-skylark-rooftop-tea-v2-7.webp",
+        "previews/ultra-rooftop-town-skylark-rooftop-tea-v2-8.webp",
+        "previews/ultra-rooftop-town-skylark-rooftop-tea-v2-9.webp",
+        "previews/ultra-rooftop-town-skylark-rooftop-tea-v2-10.webp",
+        "previews/ultra-rooftop-town-skylark-rooftop-tea-v2-11.webp",
+        "previews/ultra-rooftop-town-skylark-rooftop-tea-v2-12.webp"
+      ]
+    },
+    {
+      "name": "Camellia Lane • Copper Lane No. 38 work boots",
+      "desc": "Exact original Camellia Pattern Room leather Chelsea work boots, independently remastered with distinct burnished hides, solid heel pulls, sewn welt, shaped elastic gussets, true ankle openings and individual outsole lands. Exact preserved neutral legacy footwear bind, five draw materials and three distinct LODs. Native neutral fitting comparison plus individual foot-joint checks, no body integration or animation clips.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/copper-lane-38-camellia-plain-work-boots-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/copper-lane-38-camellia-plain-work-boots-v2-1.webp",
+      "morePreviews": [
+        "previews/copper-lane-38-camellia-plain-work-boots-v2-2.webp",
+        "previews/copper-lane-38-camellia-plain-work-boots-v2-3.webp",
+        "previews/copper-lane-38-camellia-plain-work-boots-v2-4.webp",
+        "previews/copper-lane-38-camellia-plain-work-boots-v2-5.webp",
+        "previews/copper-lane-38-camellia-plain-work-boots-v2-6.webp",
+        "previews/copper-lane-38-camellia-plain-work-boots-v2-7.webp"
+      ]
+    },
     {
       "name": "West Market · Bluefin Apron 28",
       "desc": "Woven split-front apron with joined bellows pockets, fitted back ties and a West Market guild label. Exact original 53-joint bind, seven material-batched skinned parts per tier, three detail levels with inherited clip validation, matched comparison and original-body pose samples. No avatar or game integration. Standalone garment only.",
