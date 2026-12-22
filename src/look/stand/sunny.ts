@@ -35,8 +35,9 @@ const THICK = 6.2;
 /** and how much of the row the house at the corner takes: the others begin behind it, or their roofs and frames come through its walls */
 const BLOCK = 5;
 
-/** A house behind the lens, never in the picture: its shade crosses the foreground in one slanting band, with sun on both sides. */
-const BEHIND: Box = [[5.5, 0, 12.4], [7.6, 22, 19]];
+/** A house behind the lens, never in the picture: its shade crosses the foreground in one slanting band two metres wide,
+ *  with sun on both sides: whoever comes towards us on the left has it in his face. */
+const BEHIND: Box = [[5.5, 0, 12.4], [6.3, 22, 16]];
 
 /** What stands in the way of light: walls, the street's own slab, the palace and the city across the drop. */
 export const SUNNY_BOXES: Box[] = [
@@ -185,14 +186,14 @@ export function sunny(s: Shape, ground: Shape = s, cloth: Shape = s, green: Shap
   let lay = 0;
   for (let from = NEAR + 6; from > END - 5; lay++) {
       // every few metres another gang laid them, in another year, at another angle, over the edge of what lay there
-    const long = 4 + r() * 5, turn = (lay % 2 ? 1 : -1) * (1.5 + r() * 9) + (lay % 3 === 1 ? 90 : 0), tone = .95 + r() * .12, big = [1.15, 1.5, 1.25, 1.65][lay % 4], mid = from - long / 2, a = turn * Math.PI / 180, far = Math.max(long / 2, HALF) + 2.5;
+    const long = 4 + r() * 5, turn = (lay % 2 ? 1 : -1) * (1.5 + r() * 9) + (lay % 3 === 1 ? 90 : 0), tone = .95 + r() * .12, big = [.72, .95, .78, 1.05][lay % 4], mid = from - long / 2, a = turn * Math.PI / 180, far = Math.max(long / 2, HALF) + 2.5;
     // (no rows: whatever stone there was, cut to the gap that was left)
     const cut = (x0: number, z0: number, x1: number, z1: number): void => {
       const w = x1 - x0, d = z1 - z0, most = big * (.8 + r() * .75);
       if (Math.max(w, d * 1.25) > most) { const k = .34 + r() * .32; if (w > d * 1.25) { const x = x0 + w * k; cut(x0, z0, x, z1); cut(x, z0, x1, z1); } else { const z = z0 + d * k; cut(x0, z0, x1, z); cut(x0, z, x1, z1); } return; }
       const k = tone * (.95 + r() * .1), cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, X = cx * Math.cos(a) + cz * Math.sin(a), Z = cz * Math.cos(a) - cx * Math.sin(a);
       if (X < -HALF + .1 || X > HALF + .35 || Math.abs(Z) > long / 2 + .3) return;
-      ground.at([cx, 0, cz], (r() - .5) * 2, () => ground.box([-w / 2 + .008, -.05, -d / 2 + .008], [w / 2 - .008, r() * .011, d / 2 - .008], { scan: 'concrete-stained', tint: [k * 1.56, k * 1.58, k * 1.68], grime: .42 }, { bevel: .016, skip: 'y', shift: r() * 40 }));
+      ground.at([cx, 0, cz], (r() - .5) * 2, () => ground.box([-w / 2 + .006, -.05, -d / 2 + .006], [w / 2 - .006, r() * .011, d / 2 - .006], { scan: 'concrete-stained', tint: [k * 1.56, k * 1.58, k * 1.68], grime: .42 }, { bevel: mid > -8 ? .012 : 0, skip: mid > -8 ? 'y' : 'yxXz', shift: r() * 40 }));
     };
     ground.at([0, (lay % 3) * .004, mid], turn, () => cut(-far, -far, far, far));
     from -= long;
