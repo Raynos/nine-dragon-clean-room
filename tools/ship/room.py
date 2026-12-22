@@ -9,7 +9,9 @@
                                   the coordinator's word. Each use is written down, with the reason, and list shows it
 
 Order, whoever came first within each: whole (the whole city), strength, pages (films too), types (type checks and tests).
-Whoever has waited ten minutes goes before all but the whole city.
+Whoever has waited ten minutes goes before all but the whole city, by arrival. After every two others one of the types gets a turn,
+the smallest first, unless somebody has waited 25 minutes or the whole city waits. Beside the whole city none of them goes in,
+except by the small door.
 Only the first in line may go in. When it has not fitted for 3 minutes, those behind it that fit may pass, until it has stood
 first for 15; then nobody passes any more and it goes in, at the latest when all others are out. Nobody ever passes the whole city.
 It fits when the Mac's memory, less the system, less every program outside the line, less what those in it hold or asked
@@ -26,6 +28,8 @@ import argparse, fcntl, json, os, re, shutil, subprocess, sys, tempfile, time
 KINDS = ['whole', 'strength', 'pages', 'types']
 DISK, SPARE = 15, 4                     # GB of free disk below which nobody gets in; GB of memory always left over
 PATIENT = 10 * 60                       # s after which a waiter goes before all but the whole city, or tests would never get on
+LONG = float(os.environ.get('ROOM_LONG', 25 * 60))       # s after which a waiter also goes before the tests' turn
+TURN = 1e5                              # 'came' of the one whose turn it is: after those put first by hand, before all others
 PASS = float(os.environ.get('ROOM_PASS', 3 * 60))        # s the first in line has not fitted, after which others may pass it
 ALONE = float(os.environ.get('ROOM_ALONE', 15 * 60))     # s after which the first in line goes in though it does not fit, if nobody
                                         # holds a place; but not beside the whole city's run with under 4 GB of memory free
@@ -103,6 +107,42 @@ def entries(at, ps):
     return found
 
 
+def of(one): return one.get('was', one['kind'])
+
+
+def city_now(at):
+    """city_runs(), asked once in five seconds for all who wait. Call it with the lock held."""
+    if 'ROOM_CITY' in os.environ: return city_runs()
+    path = os.path.join(at, 'city.txt')
+    try:
+        if 0 <= time.time() - os.path.getmtime(path) < 5: return open(path).read() == '1'
+    except OSError: pass
+    now = city_runs()
+    with open(path, 'w') as f: f.write('1' if now else '0')
+    return now
+
+
+def turns(at, some, city):
+    """After every two others one of the types gets a turn. It is written into its entry, so it holds for all who wait."""
+    path = os.path.join(at, 'turns.txt')
+    try:
+        with open(path) as f: known, others = json.load(f)
+    except (OSError, ValueError): known, others = None, 0
+    now = sorted(o['pid'] for o in some if o['state'] == 'in')
+    if known is None: known = now
+    for o in some:
+        if o['state'] == 'in' and o['pid'] not in known and not o.get('door'): others = 0 if of(o) == 'types' else others + 1
+    with open(path + '.new', 'w') as f: json.dump([now, others], f)
+    os.replace(path + '.new', path)
+    line = [o for o in some if o['state'] == 'waits']; has = next((o for o in line if o.get('turn')), None)
+    whole = city or any(of(o) == 'whole' for o in some)
+    if has and whole:
+        has.update(kind='types', came=has['began']); [has.pop(k, None) for k in ('turn', 'first', 'was', 'stuck')]; write(at, has)
+    if has or whole or others < 2 or any(time.time() - o['came'] > LONG for o in line if o['came'] > TURN): return
+    small = min((o for o in line if o['kind'] == 'types'), key=lambda o: (o['gb'], o['came']), default=None)
+    if small: small.update(was='types', began=small['came'], kind='whole', came=TURN, turn=True, first='its turn, after two others'); write(at, small)
+
+
 def order(one):
     rank = KINDS.index(one['kind'])
     return (.5 if rank and time.time() - one['came'] > PATIENT else rank), one['came']
@@ -168,19 +208,21 @@ def take(pid, gb, kind, what, small=False, with_starter=False):
             if pid not in ps or ps[pid][1] != one['born']: sys.exit(1)                     # whoever asked is gone
             if with_starter and starter > 1 and ps[pid][0] != starter:
                 print('Whoever started this run is gone. It leaves the line.', flush=True); sys.exit(3)
-            some = entries(at, ps); line = sorted((o for o in some if o['state'] == 'waits'), key=order); running = [o for o in some if o['state'] == 'in']
+            some = entries(at, ps); city = city_now(at); turns(at, some, city)
+            line = sorted((o for o in some if o['state'] == 'waits'), key=lambda o: (city and of(o) == 'types', order(o))); running = [o for o in some if o['state'] == 'in']
             one = next((o for o in some if o['pid'] == pid), one)                          # (go_first may have changed it)
             ahead = next((n for n, o in enumerate(line) if o['pid'] == pid), 0); left = disk(at); lead = line[0] if line else one
             if left < DISK: why = f'nobody new gets in: {left:.1f} GB of disk free, under {DISK}'
             elif ahead:
                 why, mem = f"{ahead} ahead of you, first {lead['what']}", None
                 stands = time.time() - lead['stuck'] if lead.get('stuck') else 0
-                if PASS < stands < ALONE and (lead['kind'] != 'whole' or lead.get('first')):
+                if PASS < stands < ALONE and not (city and kind == 'types') and of(lead) != 'whole':
                     try: free = float(open(count).read()) if time.time() - os.path.getmtime(count) < 20 else 0
                     except (OSError, ValueError): free = 0
                     if gb <= free and not any(o['gb'] <= free for o in line[1:ahead]):
                         with open(count, 'w') as f: f.write(str(free - gb))
                         return enter(f"In, past {lead['what']}, which does not fit yet")
+            elif city and kind == 'types': why, mem = 'the whole city runs, and no test or type check goes in beside it', None
             else:
                 why = ''
                 if mem is not None:
@@ -200,7 +242,7 @@ def take(pid, gb, kind, what, small=False, with_starter=False):
             print(f'Waiting for memory: {why}.' + (' In: ' + '; '.join(f"{o['what']} ({o['gb']:g} GB)" for o in running) if running else ''), flush=True)
             said, reason = time.time(), why[:12]
         if why: time.sleep(2)
-        mem = None if ahead or left < DISK else {} if 'ROOM_OTHERS' in os.environ else footprints()                               # (a second's work, so outside the lock)
+        mem = None if ahead or left < DISK or (city and kind == 'types') else {} if 'ROOM_OTHERS' in os.environ else footprints()                               # (a second's work, so outside the lock)
 
 
 def drop(pid):
@@ -217,7 +259,7 @@ def go_first(pid, why):
     with locked(at):
         some = entries(at, programs()); one = next((o for o in some if o['pid'] == pid), None)
         if not one or one['state'] != 'waits': sys.exit(f'process {pid} does not wait in the line')
-        one.update(kind='whole', came=1 + max((o['came'] for o in some if o.get('first')), default=0), first=' '.join(why.split())); write(at, one)
+        one.update(was=of(one), began=one.get('began', one['came']), kind='whole', came=1 + max((o['came'] for o in some if o.get('first') and o['came'] < TURN), default=0), first=' '.join(why.split())); write(at, one)
         git = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../.git/ship')
         with open(os.path.join(git if os.path.isdir(git) and 'ROOM_DIR' not in os.environ else at, 'room-first.txt'), 'a') as f:
             f.write(f"{time.strftime('%F %T')}  process {pid}, {one['what']}: {one['first']}\n")
@@ -237,7 +279,7 @@ def show():
     mem = footprints(); free, parts = fits(some, ps, mem); left = disk(at)
     print(f'{free:.0f} GB free for new runs ({parts}); {left:.1f} GB of disk free' + (f', under {DISK}: nobody new gets in' if left < DISK else ''))
     for one in sorted(some, key=lambda o: (o['state'] != 'in', *order(o))):
-        print(f"  {'in   ' if one['state'] == 'in' else 'waits'} {(time.time() - one.get('since', one['came'])) / 60 if one['came'] > 1e6 or one['state'] == 'in' else 0:4.0f} min  {one['kind']:8s} asked {one['gb']:g} GB"
+        print(f"  {'in   ' if one['state'] == 'in' else 'waits'} {(time.time() - one.get('since', one.get('began', one['came']))) / 60:4.0f} min  {of(one):8s} asked {one['gb']:g} GB"
               + (f", holds {one['holds']:.1f}" if 'holds' in one else '') + (', by the small door' if one.get('door') else '') + (f", put first: {one['first']}" if one.get('first') else '') + f"  {one['what']}, process {one['pid']}")
     held = {one['pid'] for one in some if one['state'] == 'in'}
     for pid, (place, session) in sorted(browsers().items(), key=lambda b: b[1][1]):

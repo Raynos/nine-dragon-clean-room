@@ -38,7 +38,7 @@ it('lets in what fits, then goes by rank and not by arrival, and overtakes nobod
   expect(isIn()[2]).toBe('city');
   runs[5].kill('SIGKILL');
   expect(await until(() => isIn().length === 6)).toBe(true);
-  expect(isIn().slice(3)).toEqual(['strong', 'page', 'types']);
+  expect(isIn().slice(3)).toEqual(['types', 'strong', 'page']);              // three others went in before: the types' turn
 }, 90_000);
 
 it('lets nobody in when the disk is nearly full, and says why', async () => {
@@ -125,3 +125,37 @@ it('lets nobody pass the whole city', async () => {
   start('small', 'types', 1, soon); await wait(12);
   expect(isIn()).toEqual(['long']);
 }, 50_000);
+
+it('gives the smallest of the tests a turn after every two others', async () => {
+  const a = start('a', 'strength', 5); expect(await until(() => isIn().length === 1)).toBe(true);
+  start('large test', 'types', 7); expect(await waits('large test')).toBe(true);
+  const small = start('small test', 'types', 6); expect(await waits('small test')).toBe(true);
+  const b = start('b', 'strength', 4); expect(await until(() => isIn().length === 2)).toBe(true);
+  const strong = start('strong', 'strength', 4); expect(await waits('its turn, after two others {2}small test')).toBe(true);
+  expect(await waits('strong')).toBe(true);
+  a.kill('SIGKILL');
+  expect(await until(() => isIn().length === 3)).toBe(true);
+  expect(isIn()[2]).toBe('small test');
+  b.kill('SIGKILL');
+  expect(await until(() => isIn().length === 4)).toBe(true);
+  expect(isIn()[3]).toBe('strong'); await wait(5);
+  expect(list()).not.toMatch(/waits .*its turn/);                            // only one other since
+  small.kill('SIGKILL'); strong.kill('SIGKILL');
+  expect(await until(() => isIn().includes('large test'))).toBe(true);
+}, 110_000);
+
+it('gives no turn while somebody has waited very long', async () => {
+  const soon = { ROOM_LONG: '3' };
+  start('a', 'strength', 4, soon); expect(await until(() => isIn().length === 1)).toBe(true);
+  start('b', 'strength', 4, soon); expect(await until(() => isIn().length === 2)).toBe(true);
+  start('strong', 'strength', 4, soon); expect(await waits('strong')).toBe(true); await wait(4);
+  start('test', 'types', 3, soon); await wait(7);
+  expect(list()).not.toMatch(/its turn/);
+}, 60_000);
+
+it('lets no test in beside the whole city, and the test holds up nobody', async () => {
+  const city = { ROOM_CITY: '1' };
+  start('test', 'types', 2, city); expect(await until(() => log.some((line) => /no test or type check goes in beside it/.test(line)))).toBe(true);
+  start('strong', 'strength', 3, city); expect(await until(() => isIn().includes('strong'))).toBe(true);
+  expect(isIn()).toEqual(['strong']);
+}, 60_000);
