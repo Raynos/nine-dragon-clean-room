@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T07:32:24.268228+00:00",
+  "updated": "2026-12-22T07:36:04.149852+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -12823,10 +12823,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/traditional-roof",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-golden-eddy-ceramic-ridge-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/traditional-roof"
+      ]
     },
     {
       "id": "traditional-roof.curved-plaster-gable",
@@ -17312,10 +17315,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/laundromat",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-suds-detergent-shelf-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/laundromat"
+      ]
     },
     {
       "id": "laundromat.rounded-static-hanging-shirts",
@@ -18442,10 +18448,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/payphone-alcove",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-street-public-directory-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/payphone-alcove"
+      ]
     },
     {
       "id": "payphone-alcove.wall-notice-board-and-utility-box",
@@ -24912,10 +24921,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-steam-lane-fixtures",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-west-market-sparrow-harvest-rice-jar-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-steam-lane-fixtures"
+      ]
     },
     {
       "id": "ultra-steam-lane-fixtures.lau-steel-prep-sink",
@@ -25345,10 +25357,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-court",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-court-pearl-dispatch-bulletin-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-court"
+      ]
     },
     {
       "id": "ultra-pearl-court.petal-post-pillar",
@@ -29996,6 +30011,100 @@
     }
   ],
   "packs": [
+    {
+      "name": "Morning Suds Shelf · Taiping Ward",
+      "desc": "Taiping Ward’s wall laundry shelf rebuilt with furniture-grade joinery, folded cartons, separately sculpted refill containers, physical contents and brand-new native label art. Preserved three original ledge planes, wall fit and envelope. Exact donor comparison and actual WebGL context, not game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-suds-detergent-shelf-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-morning-suds-detergent-shelf-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-morning-suds-detergent-shelf-v2-2.webp",
+        "previews/ultra-morning-suds-detergent-shelf-v2-3.webp",
+        "previews/ultra-morning-suds-detergent-shelf-v2-4.webp",
+        "previews/ultra-morning-suds-detergent-shelf-v2-5.webp",
+        "previews/ultra-morning-suds-detergent-shelf-v2-6.webp",
+        "previews/ultra-morning-suds-detergent-shelf-v2-7.webp",
+        "previews/ultra-morning-suds-detergent-shelf-v2-8.webp",
+        "previews/ultra-morning-suds-detergent-shelf-v2-9.webp",
+        "previews/ultra-morning-suds-detergent-shelf-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Pearl Dispatch • Pearl Court community bulletin",
+      "desc": "Original-fit freestanding glazed roof bulletin with granite feet, elm brackets, cork ribs, and four separately curled fictional neighborhood notices. Three validated LODs, labeled native proofs, and matched original/installed comparison.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-court-pearl-dispatch-bulletin-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pearl-court-pearl-dispatch-bulletin-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pearl-court-pearl-dispatch-bulletin-v2-2.webp",
+        "previews/ultra-pearl-court-pearl-dispatch-bulletin-v2-3.webp"
+      ]
+    },
+    {
+      "name": "West Market • Sparrow Harvest 08 celadon rice jar",
+      "desc": "Original-fit wheel-thrown celadon, curved harvest brush marks and sparrows, timber foot, distinct domed lid and real ceramic interior. Exact Steam Lane archive donor paired in full, close and staged market-counter cameras. Three independent static GLBs reimported; open vessel photo only isolates geometry for proof, without an interaction or world integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-west-market-sparrow-harvest-rice-jar-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-west-market-sparrow-harvest-rice-jar-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-west-market-sparrow-harvest-rice-jar-v2-2.webp",
+        "previews/ultra-west-market-sparrow-harvest-rice-jar-v2-3.webp",
+        "previews/ultra-west-market-sparrow-harvest-rice-jar-v2-4.webp",
+        "previews/ultra-west-market-sparrow-harvest-rice-jar-v2-5.webp",
+        "previews/ultra-west-market-sparrow-harvest-rice-jar-v2-6.webp",
+        "previews/ultra-west-market-sparrow-harvest-rice-jar-v2-7.webp",
+        "previews/ultra-west-market-sparrow-harvest-rice-jar-v2-8.webp",
+        "previews/ultra-west-market-sparrow-harvest-rice-jar-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Golden Eddy • Ceramic Ridge Guardians",
+      "desc": "Paired original glazed cloud-carp ornaments with high-fired scale relief, closed flowing curved fins, individually formed ridge barrels and exact original mount. Three reviewed geometry tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-golden-eddy-ceramic-ridge-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-golden-eddy-ceramic-ridge-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-golden-eddy-ceramic-ridge-v2-2.webp",
+        "previews/ultra-golden-eddy-ceramic-ridge-v2-3.webp",
+        "previews/ultra-golden-eddy-ceramic-ridge-v2-4.webp",
+        "previews/ultra-golden-eddy-ceramic-ridge-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Willow Street | Public Telephone Directory",
+      "desc": "Separate bound page block, original fictional bilingual print, blue enamel wall holder and 34 modeled alternating tether links. Exact original housing, articulated static silhouette and three independently verified LODs. No telephony or game logic.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-street-public-directory-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-willow-street-public-directory-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-willow-street-public-directory-v2-2.webp",
+        "previews/ultra-willow-street-public-directory-v2-3.webp",
+        "previews/ultra-willow-street-public-directory-v2-4.webp",
+        "previews/ultra-willow-street-public-directory-v2-5.webp",
+        "previews/ultra-willow-street-public-directory-v2-6.webp",
+        "previews/ultra-willow-street-public-directory-v2-7.webp"
+      ]
+    },
     {
       "name": "Water Tower Village • Bronze Koi 04 figured overflow spout",
       "desc": "Mineral-green kiln glaze over new carp geometry: embossed scales and gills, curled cast-metal tendrils, an open through-throat, and an octolobed wall collar at the original Water Tower Village mount. Three editable and verified render tiers; rooftop context is preview-only.",
