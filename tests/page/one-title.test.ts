@@ -4,7 +4,7 @@ import { HOME, outOf, placeName, PLACES, SEEN, TITLES } from '../../pages/one/mi
 import { title, wasAt } from '../../pages/one/title';
 
 const names = (rows: readonly unknown[]): string[] => (rows as Row[]).map((r) => ('act' in r ? r.act : 'go' in r ? r.go : ''));
-const page = (been: boolean, seen: string[], o: Partial<Parameters<typeof title>[0]> = {}) => title({ shelf: null, mission: 'm3', been, midway: been, inCity: !been, place: HOME, ...o, city: () => seen.push('city'), story: () => seen.push('story') });
+const page = (been: boolean, seen: string[], o: Partial<Parameters<typeof title>[0]> = {}) => title({ shelf: null, mission: 'm3', been, midway: been, inCity: !been, place: HOME, called: placeName(HOME), ...o, city: () => seen.push('city'), story: () => seen.push('story') });
 
 it('offers the city first, and then the story', () => {
   expect(names(page(false, []).rows())).toEqual(['Enter the city', 'Begin the story', 'Settings', 'Credits']);

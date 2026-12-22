@@ -161,6 +161,11 @@ export class OneGame implements PlayedGame {
     const near = [...this.place.anchors.near(hero.eye, hero.hookReach + 9), ...hero.moreHooks(hero.eye)].filter((a) => a === hero.hook || !a.id.startsWith('foe-')); this.sight.group.visible = !given && !own && (p?.hands ?? 'all') === 'all'; this.sight.update(dt, hero, cam, c.aspect, { x: feet.x, y: feet.y + 1.4, z: feet.z }, near);
     this.sounds.update(dt, { eye: c.position, look: lens.look }); this.parts.draw?.(dt, k, this); this.view.draw(dt);
   }
+  /** While the place is still covered: the men who stand there already get their heads and faces from the workers, as those get who come later. Made in the middle of a picture, twelve of them kept the page still for 1.5 s */
+  private early = true; private drawnEarly = 0; private readonly heads = new WeakMap<Foe, Parts | undefined>();
+  private async headed(f: Foe): Promise<void> { const parts = await partsOf(roleOf(f.kind.id, f.id)).catch(() => undefined); if (!this.heads.has(f)) this.heads.set(f, parts); }
+  /** everybody who stands there has his head: from here on he can be drawn */
+  async arrived(): Promise<void> { const bare = (): Foe[] => this.fight.foes.filter((f) => !this.worn.get(f) && !this.foes.has(f) && !this.heads.has(f)); for (let l = bare(); l.length; l = bare()) await Promise.all(l.map((f) => this.headed(f))); this.early = false; }
   private making: Promise<void> = Promise.resolve();
   /** Bodies for men who come later, by the name of their kind (foe.kind.id), made now: one after the other, their shaders between the pictures, each drawn once too small to be seen. So many lie ready then; those that do already count */
   readies(kinds: Readonly<Record<string, number>>): Promise<void> {
@@ -176,10 +181,11 @@ export class OneGame implements PlayedGame {
   }
   private bodies(world: number): void {
     const { fight, foes, spare, feet, scene, shown } = this, now = new Set(fight.foes);
+    if (this.early && ++this.drawnEarly > 200) this.early = false; /* (nobody covered this place: then he is made at once, as in a fight) */
     for (const f of fight.foes) {
       const own = this.worn.get(f), dt = fight.holds(f) ? 0 : world;
       if (own) { if (!shown.has(own)) { shown.add(own); scene.add(own.group); this.light.edge?.on(own.group); } own.draw(dt, feet); continue; }
-      let b = foes.get(f); if (!b) { const i = spare.findIndex((x) => x.foe.kind.id === f.kind.id); if (i >= 0) b = spare.splice(i, 1)[0].takes(f); else { b = new FoeBody(f); this.light.edge?.on(b.body.group); } foes.set(f, b); scene.add(b.body.group); } b.draw(dt, feet, fight.fighter.act?.move.id ?? '');
+      let b = foes.get(f); if (!b) { const i = spare.findIndex((x) => x.foe.kind.id === f.kind.id); if (i >= 0) b = spare.splice(i, 1)[0].takes(f); else if (this.early && !this.heads.has(f)) { void this.headed(f); continue; } else { b = new FoeBody(f, 'npc', undefined, this.heads.get(f)); this.light.edge?.on(b.body.group); } foes.set(f, b); scene.add(b.body.group); } b.draw(dt, feet, fight.fighter.act?.move.id ?? '');
     }
     for (const [f, b] of foes) if (!now.has(f)) { scene.remove(b.body.group); foes.delete(f); spare.push(b); }
     for (const own of shown) if (![...now].some((f) => this.worn.get(f) === own)) { scene.remove(own.group); shown.delete(own); }

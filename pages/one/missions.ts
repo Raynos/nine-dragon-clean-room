@@ -17,7 +17,7 @@ export const HOME = 'stair-street', PLACES: Readonly<Record<string, { mission: s
 /** the missions that begin and end in the city, by the small files they bring */
 export const ZONES: Readonly<Record<string, ZoneOf>> = Object.fromEntries(Object.entries(import.meta.glob<{ zone: ZoneOf }>(['../../src/one/m*/zone.ts', '../../src/one/m*-zone.ts'], { eager: true })).map(([path, { zone }]) => [/\/(m\d+)(?:\/|-)zone\.ts$/.exec(path)![1], zone]));
 /** what a place is called before it is open: by its id, `night-market` is Night Market */
-const CALLED: Readonly<Record<string, string>> = { [HOME]: 'Stair street' };
+const CALLED: Readonly<Record<string, string>> = { [HOME]: 'Stair street', city: 'Nine Dragon' };
 export const placeName = (id: string): string => CALLED[id] ?? id.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
 /** the place he stands in when he goes into the city at that mission's end: where it left him, if that is a place of the city already */
 const ENDS: Readonly<Record<string, string>> = { m1: 'night-market' };

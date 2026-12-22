@@ -21,10 +21,11 @@ export function stands(to: { place?: string; mission?: string }, amid: boolean):
   at.id = 'first'; at.className = 'comes'; if (to.place !== undefined) at.dataset.place = to.place; else at.dataset.m = to.mission!.slice(1); if (amid) at.dataset.amid = ''; at.append(Object.assign(document.createElement('h1'), { textContent: name })); document.title = `Nine Dragon: ${name}`; document.body.append(at); return at;
 }
 /** Where he was last, by his save: what the title says first, and what loads behind it */
-export interface Was { /** he has a save */ been: boolean; /** he stood in the city, or his mission is done: then in this place of it, and else he would go to this one */ inCity: boolean; place: string; /** the mission he has begun and not finished */ midway: boolean; /** that one, or the first he has not done. None: he has done them all */ mission: string | null }
-export function wasAt(o: { /** the shelf's: his last mission, the place he is in, the place he stood in last */ mission: string | null; stay: string | null; stood: string | null; /** begun: it has a beat to go on from */ begun: (id: string) => boolean; done: (id: string) => boolean }): Was {
+export interface Was { /** he has a save */ been: boolean; /** he stood in the city, or his mission is done: then in this place of it, and else he would go to this one */ inCity: boolean; place: string; /** what it is called where he stood: in the big city that is the district */ called: string; /** the mission he has begun and not finished */ midway: boolean; /** that one, or the first he has not done. None: he has done them all */ mission: string | null }
+export function wasAt(o: { /** the shelf's: his last mission, the place he is in, the place he stood in last */ mission: string | null; stay: string | null; stood: string | null; /** and what that was called */ called?: string; /** begun: it has a beat to go on from */ begun: (id: string) => boolean; done: (id: string) => boolean }): Was {
   const { mission } = o, midway = !!mission && !o.done(mission) && o.begun(mission), over = !!mission && o.done(mission), open = (x: string | null): string | null => (x !== null && x in PLACES ? x : null);
-  return { been: !!mission || o.stay !== null, inCity: o.stay !== null || !midway, place: open(o.stay) ?? (over ? outOf(mission) : open(o.stood)) ?? HOME, midway, mission: midway ? mission : SEEN.find((id) => !o.done(id)) ?? null };
+  const place = open(o.stay) ?? (over ? outOf(mission) : open(o.stood)) ?? HOME;
+  return { been: !!mission || o.stay !== null, inCity: o.stay !== null || !midway, place, called: (place === o.stood && o.called) || placeName(place), midway, mission: midway ? mission : SEEN.find((id) => !o.done(id)) ?? null };
 }
 /** index.html has decided it: the address asks for nothing, and he does not come from another place */
 export const titled = (): boolean => document.body.classList.contains('titled');
@@ -40,7 +41,7 @@ export const title = (o: TitleDoes): Page => ({
 
 /** the first row goes on where he was: in the city, or in the mission he has begun and not finished. Only that one is ever called Continue */
 function here(o: TitleDoes): Row[] {
-  const name = o.mission ? `${o.mission.slice(1)}. ${TITLES[o.mission] ?? ''}` : '', city: Row = { act: o.been && o.inCity ? 'Continue in the city' : 'Enter the city', note: o.been && o.inCity ? placeName(o.place) : undefined, main: o.inCity, do: o.city };
+  const name = o.mission ? `${o.mission.slice(1)}. ${TITLES[o.mission] ?? ''}` : '', city: Row = { act: o.been && o.inCity ? 'Continue in the city' : 'Enter the city', note: o.been && o.inCity ? o.called : undefined, main: o.inCity, do: o.city };
   const story: Row | null = o.mission ? { act: !o.been ? 'Begin the story' : o.midway ? `Continue: ${name}` : 'Next mission', note: o.midway ? undefined : name, main: !o.inCity, do: o.story } : null;
   return [city, story].filter((x) => x !== null).sort((a, b) => Number(!!('main' in b && b.main)) - Number(!!('main' in a && a.main)));
 }
