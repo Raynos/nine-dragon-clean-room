@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T04:09:23.901027+00:00",
+  "updated": "2026-12-22T04:10:02.010825+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -4167,10 +4167,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-transit",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-harbour-sun-roof-collector-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-transit"
+      ]
     },
     {
       "id": "rooftop-town.metal-rooftop-shed",
@@ -29118,6 +29121,21 @@
     }
   ],
   "packs": [
+    {
+      "name": "Rooftop Town • Harbour Sun No. 09",
+      "desc": "An original cream-and-jade municipal reservoir over ten individually collared cobalt collectors. Three detail tiers preserve the old roof footprint and true tube gaps; 2,284-triangle far tier retains 97.29–99.32% of the near silhouette in three views. Native Blender and standalone Three.js tested; static set dressing.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-harbour-sun-roof-collector-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-harbour-sun-roof-collector-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-harbour-sun-roof-collector-v2-2.webp",
+        "previews/ultra-harbour-sun-roof-collector-v2-3.webp"
+      ]
+    },
     {
       "name": "Tide Compass • Four Winds Pavilion",
       "desc": "A remaster of the existing four-post plaza shelter with layered glazed tile pans, open gable wheels, carved column feet and a jointed compass court. The two benches and tested through-route remain in place across three standalone detail tiers.",
