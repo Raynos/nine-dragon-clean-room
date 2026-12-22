@@ -21,8 +21,9 @@ Big jobs wait their turn: put `node tools/timing.mjs --busy --` in front of the 
 - **Only Chrome can be driven so far.** Firefox 162 and WebKit 27.2 are installed through
   Playwright 1.66.1, in `$T/browsers/npm`, and neither starts from a helper's session. Firefox
   stops at "Could not find profile folder". The likely reason: the session may not make a
-  folder in `~/Library/Application Support`. WebKit hangs, and nobody knows why yet. B11c needs
-  both.
+  folder in `~/Library/Application Support`. WebKit hangs. The checker found the same, and a small
+  program with Apple's own web view shows nothing either: perhaps a helper's session gets no
+  window. B11c needs both.
 - Safari 27.0 is on the Mac. Nothing here drives it. `tools/bench/safari.mjs` is for the
   iPhone simulator.
 
@@ -98,8 +99,13 @@ What each made, on a Mac that others were using:
 | MOSS          | `moss-sword.wav`         |  3.0 s | 137 s |
 | Demucs        | `stems/`, four layers    |  9.0 s |  19 s |
 
-Nobody has listened to them. They are the right length and not silent, and that is all that
-was checked. Music 3 was asked for 15 s and stopped at 9.
+Nobody has listened to them. The people helper measured them and ran a speech checker (Whisper):
+
+- Both spoken lines came out word for word as written.
+- The sword is a swing, not a hit, and 2.2 of its 3 seconds are silence. Cut that off.
+- Music 3 was asked for 15 s and stopped at 9. It is cut off at both ends and does not loop.
+- Of the four layers, the bass is empty and the drums are thin. A bowed string landed in
+  "vocals". Join "vocals" and "other" before use.
 
 **Effects are made with MOSS-SoundEffect 2.** Stable Audio 3 has not made a file. Its official
 download needs an account. A copy is on the second Mac, but on 22 December other people's jobs
