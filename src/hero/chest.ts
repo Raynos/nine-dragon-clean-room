@@ -101,24 +101,28 @@ export function band(g: Geo, B: Body, pts: readonly Vector3[], wide: number, thi
 }
 
 /** a cotton singlet, cut like one: a round neck, deep arm holes, a hand's breadth of cloth over each shoulder; loose over the belt */
-export function singlet(W: Wardrobe, col: RGB): void {
-  const { B, gear: g } = W, s = B.s, M = B.rig.m, yb = beltY(B), low = yb - 0.045 * s, arm = B.chestY + 0.005 * s, rows = 13, m = g.mark(), p = new Vector3(), sk = new Skin();
+/** how a shirt without sleeves is cut. Its edge, column by column from the middle to the side: [x, how far from its low place (0) to the top of the shoulder (1)] */
+export interface Cut { cols: readonly (readonly [number, number])[]; /** the hem under the belt (m) */ low: number; /** the low place of the neck over the breast, before and behind (m) */ neck: readonly [number, number]; /** how far out the shoulder is covered (m) */ out: number; /** it buttons down the front: a dark line there. And pale dust on the shoulders */ jacket?: boolean }
+const SINGLET: Cut = { cols: [[0, 0], [0.022, 0.03], [0.042, 0.15], [0.054, 0.42], [0.06, 1], [0.076, 1], [0.092, 1], [0.108, 1], [0.114, 0.5], [0.124, 0.2], [0.138, 0.04], [0.156, 0]], low: 0.045, neck: [0.045, 0.095], out: 0.108 };
+/** a labourer's jacket with its sleeves left off: close round the neck, over the whole shoulder, down over the hips */
+export const JACKET: Cut = { cols: [[0, 0], [0.006, 0.02], [0.024, 0.12], [0.044, 0.5], [0.056, 1], [0.092, 1], [0.13, 1], [0.142, 0.62], [0.15, 0.26], [0.158, 0.06], [0.166, 0]], low: 0.13, neck: [0.105, 0.14], out: 0.13, jacket: true };
+export function singlet(W: Wardrobe, col: RGB, cut: Cut = SINGLET): void {
+  const { B, gear: g } = W, s = B.s, M = B.rig.m, yb = beltY(B), low = yb - cut.low * s, last = cut.cols[cut.cols.length - 1][0], arm = B.chestY + 0.005 * s, rows = 13, m = g.mark(), p = new Vector3(), sk = new Skin();
   const crest = (x: number): number => { let y = M.shY; for (let k = M.shY - 0.03 * s; k < M.neckY + 0.03 * s; k += 0.002 * s) { const r = trunkRing(B, k); if (r.rx + (r.wing ?? 0) > x * s * 1.02) y = k; } return y; };
-  // the edge of the cloth, column by column from the middle to the side: [x, how far from its low place (0) to the top of the shoulder (1)]
-  const cols: [number, number][] = [[0, 0], [0.022, 0.03], [0.042, 0.15], [0.054, 0.42], [0.06, 1], [0.076, 1], [0.092, 1], [0.108, 1], [0.114, 0.5], [0.124, 0.2], [0.138, 0.04], [0.156, 0]];
-  const turn = trunkRing(B, arm), round = [...cols.map(([x, k]) => ({ a: overlap(turn, 0, 0, x * s), k, x })), ...[0.35, 0.7, 1].map((u) => ({ a: lerp(overlap(turn, 0, 0, 0.156 * s), Math.PI / 2, u), k: 0, x: 0.2 }))];
+  const turn = trunkRing(B, arm), round = [...cut.cols.map(([x, k]) => ({ a: overlap(turn, 0, 0, x * s), k, x })), ...[0.35, 0.7, 1].map((u) => ({ a: lerp(overlap(turn, 0, 0, last * s), Math.PI / 2, u), k: 0, x: 0.2 }))];
   const list = [...round.map((c) => ({ ...c, back: false })), ...[...round].reverse().slice(1).map((c) => ({ ...c, a: Math.PI - c.a, back: true }))];
   const all = [...list, ...[...list].reverse().slice(1).map((c) => ({ ...c, a: -c.a, x: -c.x }))], first = g.verts;
   all.forEach((c, i) => {
-    const ax = Math.abs(c.x), mid = ax < 0.057, foot = mid ? B.chestY + (c.back ? 0.095 : 0.045) * s : arm, edge = c.k ? lerp(foot, crest(Math.min(0.108, Math.max(0.058, ax))) + 0.004 * s, c.k) : foot;
+    const ax = Math.abs(c.x), mid = ax < 0.057, foot = mid ? B.chestY + cut.neck[c.back ? 1 : 0] * s : arm, edge = c.k ? lerp(foot, crest(Math.min(cut.out, Math.max(0.058, ax))) + 0.004 * s, c.k) : foot;
     for (let j = 0; j <= rows + 1; j++) {
-      const hem = j > rows, y = lerp(low, edge, Math.min(1, j / rows)), h = (y - yb) / s, off = (hem ? 0.001 : 0.0075 + 0.013 * gauss(h, 0.05, 0.05) + 0.006 * ss(arm, M.shY + 0.02 * s, y)) * s, r = trunkRing(B, y, off);
-      const a = y <= arm ? c.a : (c.back ? Math.PI * Math.sign(c.a || 1) : 0) + (c.back ? -1 : 1) * overlap(r, 0, 0, Math.min(ax, 0.156) * s) * Math.sign(c.x || 1);
+      const hem = j > rows, y = lerp(low, edge, Math.min(1, j / rows)), h = (y - yb) / s, off = (hem ? 0.001 : 0.0075 + (cut.jacket ? 0.017 * gauss(h, 0.13, 0.07) : 0.013 * gauss(h, 0.05, 0.05)) + 0.006 * ss(arm, M.shY + 0.02 * s, y) + (cut.jacket ? 0.004 * ss(0.06, 0.12, h) - 0.004 * gauss(h, 0, 0.06) + 0.012 * ss(-0.075, -0.12, h) : 0)) * s, r = trunkRing(B, y, off);
+      const a = y <= arm ? c.a : (c.back ? Math.PI * Math.sign(c.a || 1) : 0) + (c.back ? -1 : 1) * overlap(r, 0, 0, Math.min(ax, last) * s) * Math.sign(c.x || 1);
       const crease = 0.0032 * s * Math.sin(a * 6 + 2 * Math.sin(h * 25)) * ss(0.17, 0, h) + 0.0022 * s * Math.sin(a * 4 + h * 60) * ss(0.02, 0.2, h);
       g.ringPoint(r, a, hem ? 0 : Math.max(0, relief(B, r.rx * Math.sin(a), y, !c.back, 0)) * ss(0.05, 0.3, Math.abs(Math.cos(a))) + crease, p);
       B.torsoSkin(p, sk.clear());
       const k = hem || (j === rows) ? 0.66 : 0.9 + 12 * crease / s - 0.17 * gauss(h, 0.24, 0.05) * Math.max(0, Math.cos(a)) - 0.1 * ss(0.06, 0, h);
-      g.vert(p, sk, (i / all.length) * 1.1, y, MAT.cloth, [col[0] * k, col[1] * k * 0.99, col[2] * k * 0.97, hem ? 0.5 : 1]);
+      const line = cut.jacket && i === 0 ? 0.45 : 1, ash = cut.jacket && !hem ? 0.05 * ss(M.shY - 0.03 * s, M.shY + 0.05 * s, y) * (0.6 + 0.4 * Math.sin(a * 23 + h * 90)) : 0;
+      g.vert(p, sk, (i / all.length) * 1.1, y, MAT.cloth, [col[0] * k * line + ash, col[1] * k * 0.99 * line + ash, col[2] * k * 0.97 * line + ash, hem ? 0.5 : 1]);
     }
   });
   const n = rows + 2; for (let i = 0; i + 1 < all.length; i++) for (let j = 0; j + 1 < n; j++) { const a = first + i * n + j, b = a + n; g.idx.push(a, b, b + 1, a, b + 1, a + 1); }

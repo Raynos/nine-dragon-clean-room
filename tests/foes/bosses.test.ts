@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { Box3, Vector3, type Mesh, type Object3D } from 'three/webgpu';
 import { LUK, lukThings, TSANG, type Boss } from '../../src/foes/bosses/bodies';
 import { COLLECTOR, collectorPlate, MARSHAL, marshalShield } from '../../src/foes/bosses/elites';
+import { SHEK, shekStrap, STRAP } from '../../src/foes/bosses/shek-body';
 import { farForm } from '../../src/hero/far';
 import { create, type Hero } from '../../src/hero/hero';
 
@@ -11,11 +12,11 @@ const size = (o: Object3D): Box3 => { o.updateMatrixWorld(true); return new Box3
 
 describe('the district bosses', () => {
   it('cost no more than anybody else', () => {
-    for (const [name, r] of [['Luk', LUK], ['Tsang', TSANG]] as const) { const b = made(r), far = farForm(b); expect(b.triangles, name).toBeLessThanOrEqual(15000); expect(far, `${name}, far`).toBeLessThanOrEqual(11000); }
+    for (const [name, r] of [['Luk', LUK], ['Tsang', TSANG], ['Shek', SHEK]] as const) { const b = made(r), far = farForm(b); expect(b.triangles, name).toBeLessThanOrEqual(15000); expect(far, `${name}, far`).toBeLessThanOrEqual(11000); }
   });
 
   it('have no hole in them: every corner is a number, and every skinned one moves with something', () => {
-    for (const r of [LUK, TSANG]) for (const m of made(r).meshes as Mesh[]) {
+    for (const r of [LUK, TSANG, SHEK]) for (const m of made(r).meshes as Mesh[]) {
       const { position, normal, skinWeight } = m.geometry.attributes;
       expect(Array.from(position.array).every(Number.isFinite) && Array.from(normal.array).every(Number.isFinite)).toBe(true);
       if (skinWeight) for (let i = 0; i < skinWeight.count; i++) expect(skinWeight.getX(i) + skinWeight.getY(i) + skinWeight.getZ(i) + skinWeight.getW(i)).toBeGreaterThan(0.98);
@@ -36,6 +37,12 @@ describe('the district bosses', () => {
     expect(plate.name).toBe('plate'); expect(plate.skeleton).toBe(c.skeleton); expect(whole).toBeLessThanOrEqual(16500); expect(c.triangles - whole).toBeLessThanOrEqual(2600);
     m.group.updateMatrixWorld(true); s.follow(); expect(s.shield.name).toBe('shield'); expect(s.shield.parent).toBe(m.group); expect(m.triangles).toBeLessThanOrEqual(22500);
     const at = size(s.shield), d = at.getSize(new Vector3()); expect(d.y).toBeGreaterThan(1.1); expect(at.min.z).toBeGreaterThan(-0.1);
+  });
+
+  it('Shek\'s strap goes where it is laid, flat and a hand wide', () => {
+    const s = shekStrap(); s.lay((u, p) => { p.set(0, 0.5, u * STRAP.long); }); const p = s.mesh.geometry.attributes.position, n = s.mesh.geometry.attributes.normal; let near = Infinity, far = -Infinity, half = 0;
+    for (let i = 0; i < p.count; i++) { near = Math.min(near, p.getZ(i)); far = Math.max(far, p.getZ(i)); half = Math.max(half, Math.abs(p.getX(i))); expect(p.getY(i)).toBeCloseTo(0.5, 5); expect(n.getY(i)).toBeCloseTo(1, 5); }
+    expect(near).toBeCloseTo(0, 5); expect(far).toBeCloseTo(5, 5); expect(half * 2).toBeCloseTo(STRAP.wide, 5); s.wet.value = 0;
   });
 
   it('his towel lies on the one shoulder or on the other', () => {
