@@ -108,7 +108,7 @@ describe('the street once its mission is over', () => {
     const { dens } = r.fight as unknown as { dens: { live: Map<string, { den: Den }> } }, gang = dens.live.get('stair-street.landing')!.den; expect(gang.level).toBe(1); expect(gang.foes.map((f) => f.own!.id)).toEqual(['cleaver', 'cleaver']);
   });
   it('has fifteen metres of free ground where he gets up, and nobody who fights on quiet ground', () => {
-    const men = [...GROUND.camps.flatMap((c) => c.bands.flat().map((f) => f.at)), ...GROUND.rares.flatMap((r) => Object.values(r.spots))], d = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z); expect(GROUND.quiet!.length).toBe(4);
+    const men = [...GROUND.camps.flatMap((c) => c.bands.flat().map((f) => f.at)), ...GROUND.rares.flatMap((r) => Object.values(r.spots))], d = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z); for (const { at: s } of Object.values(GROUND.spots!)) expect(Math.min(...GROUND.quiet!.map((q) => d(q, s)))).toBeLessThan(4);
     for (const m of men) { expect(d(m, GROUND.spots!['red-door'].at), JSON.stringify(m)).toBeGreaterThan(15); for (const q of GROUND.quiet!) expect(d(m, q), `${JSON.stringify(m)} ${JSON.stringify(q)}`).toBeGreaterThan(QUIET); }
   });
   it('sends a gang two and two to whoever has just begun, the second two soon after, and nobody hard and no rare', async () => {

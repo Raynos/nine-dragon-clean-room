@@ -55,7 +55,7 @@ export const GROUND: Ground = {
   trouble: { spots: [12.1], ends: [5, 42], floor: groundAt, half: 4.4, man: ROLES.right, thief: ROLES.left },
   // (between the landing and the lower end nobody fights: the shops, the playbills, and up there the way to the market. The lower end is one ground: the
   // patrol and the dice players take turns there)
-  board: BOARD, quiet: [BOARD, at(-5.3, 33.3), at(5.3, 31.2), at(1.9, 0.6)], smith: at(3.8, 31.2),
+  board: BOARD, quiet: [BOARD, at(-5.3, 33.3), at(5.3, 31.2), at(1.9, 0.6), /* the third mission's door */ at(-1.4, 31.8)], smith: at(3.8, 31.2),
   missions: at(0, 0.6), spots: { /* (out on the landing: beside the door a stone guardian fills the lens) */ 'red-door': { at: at(0, 2.7), facing: 0 }, /** below the stair, on the quiet ground by the shops */ foot: { at: at(-1.4, 31.8), facing: PI } },
   jobs: [
     { id: 'stair-street.toll', name: 'No more toll', text: 'Beat the gang on the landing', of: 4, counts: of(LANDING), at: at(0, 17) },
