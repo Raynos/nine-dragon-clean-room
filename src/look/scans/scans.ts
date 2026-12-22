@@ -13,6 +13,8 @@ export interface ScanSet { id: string; kind: string; metres: number; note: strin
   grid?: boolean;
   /** it has large blotches of its own, which must fade from afar or they give its repeats away */
   blotches?: boolean;
+  /** makes a very dark scan lighter */
+  lift?: number;
   /** painted or tinned iron: rust breaks out in patches larger than the scan */
   rusts?: boolean }
 export const SCANS = list.sets as ScanSet[];

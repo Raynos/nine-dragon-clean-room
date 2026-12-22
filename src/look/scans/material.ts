@@ -1,0 +1,127 @@
+// The one material of everything built from scanned surfaces. A point of the mesh (parts/shape.ts) says which layer it
+// wears, its tint, how wet and how dirty it is, and how far it is below the edge that rain runs off, so one program
+// draws a whole street and no two walls match.
+//
+//   dirt      runs down from the top edge of every upright face, and gathers along its foot
+//   repeats   a scan without a grid is mixed with a shifted copy of itself in large torn patches, so that no mark comes
+//             back at even steps; and every surface has pale and dark clouds larger than its scan
+//   wet       darker and glossier; water stands in the low parts of a level face
+//   far off   slopes finer than a pixel turn into roughness, so that wet tiles do not sparkle
+//
+// Bible 1.3 (one node material), 4.5 (little mirror on dry stone), 4.6 (wet: darker, glossier, puddles), 4.12 (wear with a cause).
+import * as THREE from 'three/webgpu';
+import {
+  attribute, cameraPosition, clamp, dFdx, dFdy, dot, exp, float, max, min, mix, normalize, normalWorldGeometry, positionWorld, smoothstep,
+  sqrt, step, texture, uniform, uv, vec2, vec3,
+} from '../tsl';
+import { normalMap, uniformArray } from 'three/tsl';
+import { bakeNoise } from '../noise';
+import { SCANS, type Scans } from './scans';
+import streaksUrl from '../painted/streaks.webp?url';
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+type N = any;
+
+/** how bright glow = 1 is, in the units of the lamps */
+export const BRIGHTEST = 22;
+
+export interface Weather {
+  /** 0 dry, 1 soaked */
+  wet: N;
+  /** 0 as clean as the scan, 1 as the parts ask */
+  dirt: N;
+  /** 0 dark, 1 lit: what a district's power number drives */
+  power: N;
+}
+export const weather = (): Weather => ({ wet: uniform(1), dirt: uniform(1), power: uniform(1) });
+
+export async function dirtPictures(): Promise<{ streaks: THREE.Texture; noise: THREE.Texture }> {
+  const streaks = await new THREE.TextureLoader().loadAsync(streaksUrl);
+  streaks.wrapS = THREE.RepeatWrapping; streaks.wrapT = THREE.ClampToEdgeWrapping;
+  streaks.anisotropy = 4; streaks.name = 'Painted • streaks';
+  return { streaks, noise: bakeNoise() };
+}
+
+export interface Extra {
+  /** For the street alone: a mirror leaves out everything that wears this material, so walls need one without it.
+   *  What a level wet face mirrors, already blurred by its roughness: added by the mirror's strength (Fresnel) */
+  mirror?: (rough: N, slope: N) => N;
+}
+
+export function scanMaterial(scans: Scans, dirt: { streaks: THREE.Texture; noise: THREE.Texture }, sky: Weather, extra: Extra = {}): THREE.MeshStandardNodeMaterial {
+  const mat = new THREE.MeshStandardNodeMaterial();
+  mat.name = 'Scanned surfaces';
+  const surf: N = attribute('aSurf', 'vec4'), paint: N = attribute('aTint', 'vec4'), run: N = attribute('aRun', 'vec2');
+  const layer: N = surf.x.mul(255).add(.5).floor(), plain: N = step(254.5, layer), at: N = min(layer, SCANS.length - 1).toInt();
+  const metres: N = uniformArray(SCANS.map((s) => s.metres)).element(at);
+  const st: N = uv(), P: N = positionWorld, up: N = normalWorldGeometry.y;
+  const level: N = smoothstep(.7, .9, up), upright: N = smoothstep(.3, .55, up.abs()).oneMinus();
+  const free: N = uniformArray(SCANS.map((s) => (s.grid ? 0 : 1))).element(at);
+  const grey = (c: N): N => dot(c, vec3(.2126, .7152, .0722));
+
+  // patches of a shifted copy, torn along the scan's own height so that no seam shows
+  const spread: N = texture(dirt.noise, st.mul(.137).add(.31)), other: N = st.add(vec2(.47, .39));
+  // (joints and ribs are thin: read a step sharper, or they are gone at 20 m. The steady edges calm what then flickers)
+  const sharp: N = free.sub(1).mul(1.1), lift: N = uniformArray(SCANS.map((s) => s.lift ?? 1)).element(at);
+  const first: N = (texture(scans.colour, st) as N).depth(at).bias(sharp), second: N = (texture(scans.colour, other) as N).depth(at);
+  const torn: N = smoothstep(-.07, .07, spread.r.sub(.5).add(second.a.sub(first.a).mul(.22))).mul(free);
+  const colour: N = mix(first, second, torn), relief: N = mix((texture(scans.relief, st) as N).depth(at).bias(sharp), (texture(scans.relief, other) as N).depth(at), torn);
+  // from across the street a scan's own blotches are what gives its repeats away: they fade, and the dirt takes over
+  const far: N = smoothstep(7, 26, P.distance(cameraPosition)).mul(uniformArray(SCANS.map((s) => (s.grid ? 0 : s.blotches ? .6 : .12))).element(at)), usual: N = uniformArray(SCANS.map((s) => new THREE.Vector3(...s.mean as [number, number, number]))).element(at);
+  const skin: N = mix(colour.rgb, usual, far).mul(lift);
+  const tint: N = paint.rgb.mul(2);
+
+  // dirt: u in metres along the wall, and metres down from the edge
+  const along: N = dot(P, normalize(vec3(normalWorldGeometry.z, 0, normalWorldGeometry.x.negate()).add(vec3(1e-4, 0, 0))));
+  const face: N = mix(vec2(along, P.y), P.xz, level), n1: N = texture(dirt.noise, face.mul(.071)), n2: N = texture(dirt.noise, vec2(face.x.add(face.y.mul(.3)), face.y).mul(.61));
+  const cloud: N = n1.g.mul(.5).add(n1.r.mul(.3)).add(.6);
+  // long faint runs down the whole height: what a wall shows from across the street
+  const long: N = texture(dirt.noise, vec2(along.mul(.083), P.y.mul(.0037).add(along.mul(.002)))).b, thin: N = texture(dirt.noise, vec2(along.mul(.31), P.y.mul(.017))).b;
+  const damp: N = smoothstep(.42, .95, long.mul(.6).add(thin.mul(.4)).add(n1.r.sub(.5).mul(.6))).mul(upright);
+  const reach: N = mix(float(1.1), float(3.6), n1.r);
+  const streak: N = texture(dirt.streaks, vec2(along.mul(.31).add(n1.g.mul(.05)), float(1).sub(clamp(run.x.div(reach), 0, 1)))).r;
+  const foot: N = exp(run.y.mul(-3.2)).mul(n2.g.mul(1.3).add(.15));
+  // (dirt sits in the low parts first: grout, cracks, the bottoms of ribs)
+  const low: N = float(1).sub(colour.a);
+  const soot: N = clamp(streak.mul(1.15).add(foot).add(damp.mul(.55)).mul(low.mul(.7).add(.65)), 0, 1).mul(upright).mul(surf.y).mul(sky.dirt);
+  const lying: N = smoothstep(.35, .8, n1.g.add(low.mul(.35))).mul(level).mul(surf.y).mul(sky.dirt).mul(float(.6).sub(paint.a.mul(sky.wet).mul(.3)));
+  const grime: N = max(soot, lying);
+  const stain: N = mix(vec3(.035, .028, .02), vec3(.085, .045, .02), smoothstep(.45, .7, n1.a));
+
+  // water
+  const rain: N = paint.a.mul(sky.wet);
+  const pool: N = smoothstep(.0, .16, rain.mul(.62).add(n1.r.mul(.75)).add(n2.r.mul(.12)).sub(colour.a.mul(.34)).sub(.72)).mul(level).mul(step(.02, rain));
+  const film: N = rain.mul(mix(n2.b.mul(.25).add(.45).add(damp.mul(.35)), float(1), level));
+
+  // rust breaks through paint and tin in patches, with a dark run under each
+  const rusts: N = uniformArray(SCANS.map((s) => (s.rusts ? 1 : 0))).element(at), n3: N = texture(dirt.noise, face.mul(3.3)), sore: N = n1.r.mul(.5).add(n2.r.mul(.32)).add(n3.r.mul(.18)).add(thin.sub(.5).mul(.12)), rust: N = smoothstep(.565, .63, sore).mul(rusts), stainRun: N = smoothstep(.49, .62, sore.add(thin.sub(.5).mul(.3))).mul(rusts).mul(.5);
+  // (the scans were taken in daylight and lean yellow; this city is lit cold from above)
+  let base: N = mix(vec3(grey(skin)), skin, .8).mul(vec3(.95, 1, 1.06)).mul(cloud).mul(tint);
+  base = mix(base.mul(float(1).sub(stainRun.mul(.6))), mix(vec3(.05, .018, .01), vec3(.32, .13, .05), smoothstep(.3, .7, n3.r.mul(.6).add(n2.g.mul(.4)))).mul(grey(skin).mul(1.5).add(.6).min(1.3)), rust.mul(.9));
+  base = mix(base, stain, grime.mul(.86));
+  // joints and cracks hold dirt and shade: seen from afar they are most of what is left of a floor
+  base = base.mul(smoothstep(-.05, .5, colour.a).mul(level.mul(.72)).add(float(1).sub(level.mul(.72))));
+  // (a porous wall soaks up water and goes dark; glazed tile hardly changes)
+  const soaks: N = smoothstep(.25, .75, relief.b);
+  base = base.mul(float(1).sub(film.mul(soaks.mul(.34).add(.1)))).mul(float(1).sub(pool.mul(.42)));
+
+  // (wet stone glitters: its film follows the grain, finer than the scan holds)
+  const grain: N = vec2(n3.r, n3.g).sub(.5).mul(film).mul(level).mul(.22);
+  const slope: N = relief.rg.mul(2).sub(1).add(grain).mul(float(1).sub(pool.mul(.94))).mul(float(1).sub(plain));
+  const flat: N = float(1).sub(relief.a).mul(.85).oneMinus();
+  let rough: N = mix(mix(relief.b, float(.95), grime.mul(.75)), float(.92), rust);
+  rough = mix(rough, rough.mul(.42).add(.05), film);
+  rough = mix(rough, float(.045), pool);
+  // slopes that change within a pixel (Tokuyoshi and Kaplanyan)
+  const sx: N = dFdx(slope), sy: N = dFdy(slope), wide: N = min(dot(sx, sx).add(dot(sy, sy)).mul(.55), .16);
+  rough = sqrt(clamp(rough.mul(rough).add(wide), .0016, 1));
+
+  const own: N = tint.mul(surf.z).mul(BRIGHTEST).mul(sky.power);
+  mat.colorNode = mix(base, tint.mul(float(1).sub(step(.01, surf.z).mul(.85))), plain);
+  mat.roughnessNode = mix(rough, mix(float(.75), float(.2), paint.a), plain);
+  mat.metalnessNode = surf.w;
+  mat.aoNode = mix(flat, float(1), plain);
+  mat.normalNode = normalMap(vec3(slope.mul(.5).add(.5), sqrt(clamp(float(1).sub(dot(slope, slope)), .05, 1)).mul(.5).add(.5)) as N);
+  mat.emissiveNode = extra.mirror ? own.add(extra.mirror(rough, slope).mul(level).mul(float(1).sub(plain))) : own;
+  return mat;
+}
