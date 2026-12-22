@@ -271,8 +271,9 @@ since was built on to it.
 
 The lever stands taller than a man. **Up is COMPANY. Down is STATION.** At the
 bottom is an iron catch. Let go before the catch, and a weight pulls the lever
-back up. The station's side touches a hand's width above the catch. **The pen
-and the five seconds start at the touch. The catch only holds the lever down.**
+back up. The station's side touches a hand's width above the catch, and the
+lever needs two and a half seconds more to fall that far. **The pen and the five
+seconds start at the touch. The catch only holds the lever down.**
 
 **M20, step by step**
 
@@ -284,7 +285,7 @@ and the five seconds start at the touch. The catch only holds the lever down.**
 3. Tao pulls. The lever leaves COMPANY. The three engines are cut off, and
    coast.
 4. The lever touches STATION. The pen climbs. Nothing glows.
-5. Two seconds later it drops into the catch.
+5. Two and a half seconds after the touch it drops into the catch.
 6. **Five seconds after the touch** the first street lights, at the very bottom.
    A little later the three engines have stopped.
 7. Wu, at the old board, hands out one street at a time, bottom to top. It takes
@@ -864,8 +865,11 @@ touches STATION.
 |  **0** | **It touches**           | **It touches**           | The pen     |
 |        |                          |                          | climbs      |
 |   +1 s | She is up. One step      |                          | Climbing    |
-|   +2 s | **The cut.** The weight  | It drops into the catch, | Ren's stops |
-|        | takes the lever back up  | and holds itself         | here        |
+|   +2 s | **The cut.** The weight  | Only his hands hold it   | Ren's stops |
+|        | takes the lever back up  |                          | here        |
+| +2.5 s |                          | It falls into the catch, | Climbing    |
+|        |                          | seen and heard, and      |             |
+|        |                          | holds itself             |             |
 |   +4 s | It is at COMPANY. The    | Nothing to do but wait   | Climbing    |
 |        | engines take the load.   |                          |             |
 |        | Tao reaches the          |                          |             |
@@ -964,8 +968,9 @@ An iron frame, a paper drum, two pens.
   still lies flat.
 - The blood stuck the pen to the paper, and the pen jammed the drum. **The
   clockwork didn't run down. It stopped, still wound.** When the line comes
-  alive in M20 the pen tears free, the drum turns, and the line goes on from
-  where it stopped.
+  alive in M20, at the first touch, the pen tears free and the drum turns. That
+  happens once. If the player lets go, the line drops back, and the short climb
+  stays on the paper. C12 begins with the drum turning.
 
 **What the paper proves, and what it doesn't.** It proves that Ren was
 interrupted. It doesn't prove that the station can hold the whole city. Wu's
@@ -1702,7 +1707,7 @@ twice. Step and talk numbers are the ones in the mission files as they stand.
 - **4, talk E** (1.35). "It takes one to start one. When those stop, there's
   nothing to start them with." It was planted in M5.
 - **5. The paper** (8.22). The drum stopped because it jammed. It's still wound.
-  In C12 the live pen pulls free and the drum turns.
+  In step 8 the live pen pulls free at the first touch, and the drum turns.
 - **5. The paper** (8.23). The labels: POWER TO THE CITY, FROM THE ENGINES.
   POWER TO THE CITY, FROM THE FIRST STATION.
 - **5. The paper** (2.36). The clock that ran the test is gone. There's a clean
