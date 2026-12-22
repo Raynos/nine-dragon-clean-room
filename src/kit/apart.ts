@@ -29,6 +29,8 @@ export const APART = {
   lands: 0.14, rode: 0.08, /** a panel that goes down with him takes so long for a storey (s) */ sinks: 0.85,
   /** a section moves for so long at the least and at the most (s) */
   least: 3, most: 5,
+  /** a block that shears off: how it gathers way (m/s2), its speed at the most (m/s), and how far out it tips (m) */
+  shears: { gathers: 3, most: 14, tips: 16 },
   /** he stands about for so long (s): then it groans, and again after so long */
   idles: 40, again: 12, /** he has moved when he is this far from where he was (m) */ about: 4,
   /** furniture: the slope it starts to slide on, what holds it back, the speed at which it knocks somebody over (m/s), what that takes */
@@ -43,6 +45,7 @@ export interface SectionSpec {
   id: string; /** what it turns about, in the world */ at: Vec; axis: 'x' | 'z'; tilt: number;
   pieces: PieceSpec[]; /** walls, ceilings, beams: they go where the section goes, and nowhere else */ frame?: BoxCol[]; loads?: LoadSpec[];
   /** how far loads can slide (own frame), and the side with no wall */ room?: { x0: number; x1: number; z0: number; z1: number }; open?: readonly ('x0' | 'x1' | 'z0' | 'z1')[];
+  /** it hangs over him and never has him in it: what is about to shear off */ over?: boolean;
 }
 /** whoever is in it */
 export interface Rider {
@@ -54,7 +57,7 @@ export interface Rider {
 export type State = 'stands' | 'dust' | 'sinks' | 'falls' | 'gone';
 export type Happened =
   | { type: 'dust' | 'goes'; piece: Piece; at: Vec } | { type: 'lands'; piece: Piece; at: Vec; on: number }
-  | { type: 'leans' | 'settles'; section: Section; at: Vec } | { type: 'slides' | 'stops' | 'over'; load: Load; at: Vec } | { type: 'groans'; at: Vec };
+  | { type: 'leans' | 'settles'; section: Section; at: Vec } | { type: 'slides' | 'stops' | 'over'; load: Load; at: Vec } | { type: 'groans' | 'rumbles' | 'thuds' | 'mended'; at: Vec } | { type: 'shears'; section: Section; at: Vec };
 
 const rotate = (q: Quat, v: Vec): Vec => {
   const tx = 2 * (q.y * v.z - q.z * v.y), ty = 2 * (q.z * v.x - q.x * v.z), tz = 2 * (q.x * v.y - q.y * v.x);
@@ -80,6 +83,7 @@ export class Piece {
     this.turns = { x: rng.range(-1, 1), y: rng.range(-0.4, 0.4), z: rng.range(-1, 1) };
   }
   get id(): string { return this.spec.id; }
+  mend(): void { this.state = 'stands'; this.t = 0; this.passed = this.sunk = false; this.speed = 0; this.far = null; this.rode.clear(); this.at.y = this.spec.box.y; this.of.place(this); }
   get solid(): boolean { return this.state !== 'falls' && this.state !== 'gone'; }
   /** the middle of its top, in the world */
   get top(): Vec { const b = this.at; return this.of.world({ x: b.x, y: b.y + this.spec.box.hy, z: b.z }); }
@@ -106,6 +110,8 @@ export class Section {
   readonly pieces: Piece[]; readonly loads: Load[];
   readonly frame: RAPIER.RigidBody | null;
   private go: { t: number; secs: number; from: [number, number]; to: [number, number] } | null = null;
+  /** how far it has slid off sideways (m), and whether it is out of sight */ readonly off = { x: 0, z: 0 }; lost = false;
+  private away: { x: number; z: number; v: number } | null = null;
   private haul: { to: number; v: number; a: number } | null = null;
   readonly bounds: { x0: number; x1: number; y0: number; y1: number; z0: number; z1: number };
   constructor(readonly spec: SectionSpec, private readonly phys: Physics, rng: Rng) {
@@ -117,21 +123,29 @@ export class Section {
     this.put();
   }
   get id(): string { return this.spec.id; }
-  get moving(): boolean { return this.go !== null || this.haul !== null; }
+  get moving(): boolean { return this.go !== null || this.haul !== null || this.away !== null; }
   /** 0 to 1 of the move it is in */
   get gone(): number { return this.go ? this.go.t / this.go.secs : 1; }
-  world(p: Vec): Vec { const q = rotate(this.rot, p), a = this.spec.at; return { x: a.x + q.x, y: a.y - this.drop + q.y, z: a.z + q.z }; }
-  local(p: Vec): Vec { const a = this.spec.at; return rotate(back(this.rot), { x: p.x - a.x, y: p.y - a.y + this.drop, z: p.z - a.z }); }
+  world(p: Vec): Vec { const q = rotate(this.rot, p), a = this.spec.at; return { x: a.x + this.off.x + q.x, y: a.y - this.drop + q.y, z: a.z + this.off.z + q.z }; }
+  local(p: Vec): Vec { const a = this.spec.at; return rotate(back(this.rot), { x: p.x - a.x - this.off.x, y: p.y - a.y + this.drop, z: p.z - a.z - this.off.z }); }
   /** which way is down in here, along its own floor; `steep`: the sine of the slope */
   get downhill(): { x: number; z: number; steep: number } { const g = rotate(back(this.rot), { x: 0, y: -1, z: 0 }), l = Math.hypot(g.x, g.z); return l < 1e-6 ? { x: 0, z: 0, steep: 0 } : { x: g.x / l, z: g.z / l, steep: l }; }
-  holds(p: Vec): boolean { const q = this.local(p), b = this.bounds; return q.x > b.x0 - 0.3 && q.x < b.x1 + 0.3 && q.z > b.z0 - 0.3 && q.z < b.z1 + 0.3 && q.y > b.y0 - 0.2 && q.y < b.y1 + 0.5; }
+  holds(p: Vec): boolean { if (this.spec.over) return false; const q = this.local(p), b = this.bounds; return q.x > b.x0 - 0.3 && q.x < b.x1 + 0.3 && q.z > b.z0 - 0.3 && q.z < b.z1 + 0.3 && q.y > b.y0 - 0.2 && q.y < b.y1 + 0.5; }
   lean(to: { tilt?: number; drop?: number; secs?: number }): void { this.go = { t: 0, secs: clamp(to.secs ?? 4, APART.least, APART.most), from: [this.tilt, this.drop], to: [to.tilt ?? this.tilt, to.drop ?? this.drop] }; }
   /** its ropes give: it falls to `drop` (m under where it was built), and is caught there with a jerk */
   gives(drop: number): void { this.haul = { to: drop, v: 0, a: APART.falls }; }
   /** it is wound to `drop`, at `v` m/s: a drum and a crank */
   wound(drop: number, v: number): void { if (Math.abs(drop - this.drop) > 1e-6) this.haul = { to: drop, v, a: 0 }; }
+  shears(x: number, z: number): void { const l = Math.hypot(x, z) || 1; this.away = { x: x / l, z: z / l, v: 0 }; }
+  mend(): void { this.away = this.go = this.haul = null; this.off.x = this.off.z = this.drop = 0; this.lost = false; this.tilt = this.spec.tilt; this.rot = turn(this.spec.axis, this.tilt); this.put(); }
   /** One tick of its move. It gives at once, catches, and gives again: never one smooth glide */
   step(riders: readonly Rider[]): boolean {
+    if (this.away) {
+      const w = this.away; w.v = Math.min(APART.shears.most, w.v + APART.shears.gathers * DT); this.off.x += w.x * w.v * DT; this.off.z += w.z * w.v * DT;
+      const far = Math.hypot(this.off.x, this.off.z) - APART.shears.tips; if (far > 0) this.drop = (far * far) / APART.shears.tips;
+      if (this.drop > 60) { this.lost = true; this.away = null; }
+      this.put(); return false;
+    }
     const { go, haul } = this; if (!go && !haul) return false;
     const on = riders.filter((r) => !r.loose && this.holds(r.pos)), old = this.rot, oldDrop = this.drop;
     if (!go) {
@@ -151,12 +165,12 @@ export class Section {
     if (go.t >= go.secs) this.go = null;
     return this.go === null;
   }
-  place(p: Piece): void { const at = this.world(p.at); if (p.solid) this.phys.movePlatform(p.body, at.x, at.y, at.z, this.rot); else this.phys.movePlatform(p.body, 0, AWAY, 0); }
-  placeLoad(l: Load): void { if (l.state === 'stands') { const at = this.world(l.mid); this.phys.movePlatform(l.body, at.x, at.y, at.z, this.rot); } else this.phys.movePlatform(l.body, 0, AWAY, 0); }
+  place(p: Piece): void { const at = this.world(p.at); if (p.solid && !this.lost) this.phys.movePlatform(p.body, at.x, at.y, at.z, this.rot); else this.phys.movePlatform(p.body, 0, AWAY, 0); }
+  placeLoad(l: Load): void { if (l.state === 'stands' && !this.lost) { const at = this.world(l.mid); this.phys.movePlatform(l.body, at.x, at.y, at.z, this.rot); } else this.phys.movePlatform(l.body, 0, AWAY, 0); }
   private put(): void {
     for (const p of this.pieces) this.place(p);
     for (const l of this.loads) this.placeLoad(l);
-    if (this.frame) { const a = this.spec.at; this.phys.movePlatform(this.frame, a.x, a.y - this.drop, a.z, this.rot); }
+    if (this.frame) { const a = this.spec.at; this.phys.movePlatform(this.frame, a.x + this.off.x, this.lost ? AWAY : a.y - this.drop, a.z + this.off.z, this.rot); }
   }
 }
 const ease = (u: number): number => u * u * (3 - 2 * u);
@@ -164,7 +178,7 @@ const ease = (u: number): number => u * u * (3 - 2 * u);
 export class Apart {
   readonly sections: Section[]; readonly rng: Rng;
   private readonly ears: ((e: Happened) => void)[] = [];
-  private readonly trails: { ids: string[]; lead: number; pace: number | readonly number[]; at: number; next: number; t: number }[] = [];
+  private readonly trails: { ids: string[]; lead: number; pace: number | readonly number[]; at: number; next: number; t: number; under: boolean }[] = [];
   /** seconds he has stood about */ stood = 0;
   private spot: Vec | null = null;
   /** The floor is not what it was: whoever finds ways over it looks again */ changed = false;
@@ -187,8 +201,24 @@ export class Apart {
   lean(id: string, to: { tilt?: number; drop?: number; secs?: number }): void { const s = this.section(id); s.lean(to); this.say({ type: 'leans', section: s, at: s.spec.at }); }
   /** Its ropes give, and it falls so far (m under where it was built) in well under a second. `wound` on the section brings it up again */
   gives(id: string, drop: number): void { const s = this.section(id); s.gives(drop); this.say({ type: 'leans', section: s, at: s.spec.at }); }
-  /** These go behind him, in this order: each once he is `lead` further on. With a `pace` (s, or one for each) they come on by themselves from the first one, however slow he is */
-  trail(ids: string[], lead = 2, pace: number | readonly number[] = Infinity): void { this.trails.push({ ids, lead, pace, at: -1, next: 0, t: 0 }); }
+  /** something large goes, there: heard and felt, and nothing of his moves yet */
+  rumbles(at: Vec): void { this.say({ type: 'rumbles', at }); }
+  /** something lands far off, outside: heard, dull, and nothing shakes */
+  thuds(at: Vec): void { this.say({ type: 'thuds', at }); }
+  /** the whole section slides off that way, faster and faster, tips over the edge and is gone */
+  shears(id: string, x: number, z: number): void { const s = this.section(id); s.shears(x, z); this.say({ type: 'shears', section: s, at: s.spec.at }); }
+  /**
+   * He has missed, and starts again at that stop: these stand as they were built, and go behind him as they did the first
+   * time. Without it a stop he has fallen from has no floor any more, and there is no way on
+   */
+  mends(ids: readonly string[], sections: readonly string[] = []): void {
+    for (const id of sections) this.section(id).mend();
+    for (const id of ids) this.piece(id).mend();
+    for (const t of this.trails) if (ids.includes(t.ids[0])) { t.next = 0; t.at = -1; t.t = 0; }
+    this.changed = true; this.say({ type: 'mended', at: ids.length ? this.piece(ids[0]).top : this.section(sections[0]).spec.at });
+  }
+  /** These go behind him, in this order: each once he is `lead` further on. With a `pace` (s, or one for each) they come on by themselves from the first one, however slow he is, up to the one he stands on; `under`: that one too, so he had better run (and then the room has to `mend` them) */
+  trail(ids: string[], lead = 2, pace: number | readonly number[] = Infinity, under = false): void { this.trails.push({ ids, lead, pace, at: -1, next: 0, t: 0, under }); }
 
   /** in the fight's own `moved`, before the world's step */
   moves(riders: readonly Rider[]): void { for (const s of this.sections) if (s.moving && s.step(riders)) { this.changed = true; this.say({ type: 'settles', section: s, at: s.spec.at }); }
@@ -216,7 +246,7 @@ export class Apart {
       if (r.next >= r.ids.length) continue;
       r.t += DT;
       // (one that keeps going by itself still waits for him to have set foot on it: he is never left without a way)
-      const due = r.at >= r.next + r.lead || (r.next > 0 && r.t >= (typeof r.pace === 'number' ? r.pace : r.pace[r.next]) && r.at > r.next);
+      const due = r.at >= r.next + r.lead || (r.next > 0 && r.t >= (typeof r.pace === 'number' ? r.pace : r.pace[r.next]) && (r.under ? r.at >= r.next : r.at > r.next));
       if (due && (this.piece(r.ids[r.next]).passed = true, this.warn(r.ids[r.next]) || !this.piece(r.ids[r.next]).solid)) { r.next++; r.t = 0; }
     }
   }

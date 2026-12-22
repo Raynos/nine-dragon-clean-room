@@ -28,14 +28,14 @@ export const CLIFF = {
   /** the tail is over the edge after so long, and the next rope goes so long after the first (s) */ tail: 7, next: 45,
   /** what a turn alone takes from him: his stitches (share of his full health) */ stitches: 0.012,
 } as const;
-const HOUSES = 88, COLS = 15, PITCH = 3.6;
+const HOUSES = 88, COLS = 15, PITCH = 3.6, OUT = 4.6, DOWN = 2.3;
 /** where each house's floor is */
-export const HOMES: readonly Vec[] = Array.from({ length: HOUSES }, (_, i) => V(2.4 + 2.7 * Math.floor(i / COLS), -4.4 - 3.1 * Math.floor(i / COLS), ((i % COLS) - (COLS - 1) / 2) * PITCH));
+export const HOMES: readonly Vec[] = Array.from({ length: HOUSES }, (_, i) => V(2.8 + OUT * Math.floor(i / COLS), -2.9 - DOWN * Math.floor(i / COLS), ((i % COLS) - (COLS - 1) / 2) * PITCH));
 const ROWS = Math.ceil(HOUSES / COLS);
 
 export function cliff(): SectionSpec[] {
   return [{ id: 'village', at: V(0, 0, 0), axis: 'x', tilt: 0,
-    pieces: HOMES.map((h, i) => ({ id: `h${i}`, box: box(h.x, h.y - 0.1, h.z, 1.35, 0.1, 1.6), keeps: true })),
+    pieces: HOMES.map((h, i) => ({ id: `h${i}`, box: box(h.x - 0.35, h.y - 0.1, h.z, 1.75, 0.1, 1.6), keeps: true })),
     frame: HOMES.flatMap((h) => [box(h.x - 1.2, h.y + 1.1, h.z, 0.08, 1.1, 1.4), box(h.x, h.y + 1.1, h.z - 1.4, 1.2, 1.1, 0.08), box(h.x - 0.35, h.y + 2.25, h.z, 1, 0.06, 1.6), box(h.x + 1, h.y - 1.2, h.z + 1.2, 0.09, 1.1, 0.09), box(h.x + 1, h.y - 1.2, h.z - 1.2, 0.09, 1.1, 0.09)]) }];
 }
 /** the drum whose rope parts, its crank on the side away from the lip, and the three others */
@@ -57,6 +57,8 @@ export class Cliff implements Game, Shows {
   /** where the cut end lies: it runs from the drum to the lip, and he has it in his hand after that */
   get tail(): Vec { return this.part === 'back' ? { ...this.s.hero.pos } : V(DRUM.x + 1 + 3.8 * this.ran ** 1.5, 0.05, 0); }
   get light(): Vec | null { return this.part === 'tail' ? this.tail : this.part === 'back' || this.part === 'wind' ? CRANK : null; }
+  /** from above, over the lip: what hangs on this rope is the whole of the picture */
+  get shot() { return this.part === 'saw' ? { rise: 1.2, boom: 1.25, tilt: -0.08 } : { rise: 2.6, boom: 1.55, tilt: -0.16 }; }
   get count(): string | undefined { return this.part === 'wind' ? `${this.turns} of ${CLIFF.turns}` : undefined; }
   private to(p: Part): void { this.part = p; this.partT = 0; }
   /** the rest of the ropes go, one after another, and the village with them */
@@ -102,14 +104,14 @@ export class Cliff implements Game, Shows {
   private lives(village: ReturnType<Apart['section']>): void {
     const y = this.young, to = this.turns >= CLIFF.joins ? V(CRANK.x, 0, 1.3) : SAWED, d = flat(y, to);
     if (d > 0.1) { y.x += ((to.x - y.x) / d) * 2.4 * M.tick; y.z += ((to.z - y.z) / d) * 2.4 * M.tick; } else if (this.turns >= CLIFF.joins && this.part === 'wind') this.both = true;
-    this.people = [{ ...y, facing: this.turns >= CLIFF.joins ? Math.PI : Math.PI / 2, stance: 'ready' }, ...LIVES.map((i) => ({ ...village.world(V(HOMES[i].x + 0.7, HOMES[i].y, HOMES[i].z)), facing: -Math.PI / 2, reel: village.drop > 0.05 && village.moving ? 0.6 : 0 }))];
+    this.people = [{ ...y, facing: this.turns >= CLIFF.joins ? Math.PI : Math.PI / 2, stance: 'ready' }, ...LIVES.map((i) => ({ ...village.world(V(HOMES[i].x - 1.75, HOMES[i].y, HOMES[i].z)), facing: -Math.PI / 2, reel: village.drop > 0.05 && village.moving ? 0.6 : 0 }))];
   }
 }
 const LIVES = Array.from({ length: 22 }, (_, i) => i * 4 + 1);
-const LAMPS = HOMES.map((h) => ({ section: 'village', at: V(h.x + 0.6, h.y + 2.15, h.z) }));
+const LAMPS = HOMES.map((h) => ({ section: 'village', at: V(h.x - 1.5, h.y + 2.15, h.z + 0.7) }));
 
 function yard(): Yard {
-  const rock: Solid[] = Array.from({ length: ROWS + 1 }, (_, r) => block(-0.2 + 2.7 * r - 6, 0.6 + 2.7 * r, -40, -3.4 - 3.1 * r - 3, -32, 32));
+  const rock: Solid[] = Array.from({ length: ROWS + 1 }, (_, r) => block(OUT * r - 6.2, 0.6 + OUT * r, -40, -4.9 - DOWN * r, -32, 32));
   return { solids: [block(-24, 0, -8, 0, -32, 32, 'floor'), ...rock, ...[0, ...OTHERS].map((z) => block(DRUM.x - 0.6, DRUM.x + 0.6, 0, 1.9, z - 0.8, z + 0.8))], spawn: V(-9.5, 0, 2.2), facing: Math.PI / 2 };
 }
 
@@ -144,7 +146,7 @@ class CliffView {
       // the gears: twelve teeth as tall as a man, on the side of the drum
       for (let i = 0; i < 12; i++) { const u = a / 8 + (i / 12) * Math.PI * 2; this.put(DRUM.x + Math.cos(u) * 0.95, 1.15 + Math.sin(u) * 0.95, z - 0.95, 0.2, 0.26, 0.14, IRON, u); }
       if (mine) { this.put(DRUM.x - 0.9 + Math.cos(a) * 0.22, 1.15 + Math.sin(a) * 0.22, 0.95, 0.5, 0.07, 0.07, BRASS, a); this.put(DRUM.x - 0.9 + Math.cos(a) * 0.45, 1.15 + Math.sin(a) * 0.45, 1.05, 0.08, 0.08, 0.4, BRASS); }
-      const lip = V(-0.02, 0.12, z), low = V(2.4, -2 - drop, z);
+      const lip = V(-0.02, 0.12, z), low = V(2.6, -0.65 - drop, z);
       if (!mine || whole) { this.rope(V(DRUM.x + 0.5, 1.5, z), lip); this.rope(lip, low); }
       else if (!g.ended) { const t = g.tail; this.rope(V(t.x, g.part === 'back' ? 1 : 0.06, t.z), lip); this.rope(lip, low); }
     }

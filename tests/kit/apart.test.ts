@@ -6,8 +6,9 @@ import { APART, Apart, type Happened, type Rider, type SectionSpec } from '../..
 import { play, type Bout } from '../../src/kit/bout';
 import { bouts as cliffs, CLIFF, type Cliff } from '../../src/kit/bouts/cliff';
 import { bouts as heaps, type Heap } from '../../src/kit/bouts/heap';
-import { bouts as houses, house, type House } from '../../src/kit/bouts/house';
-import { HAS } from '../../src/foes/plain/figure';
+import { bouts as houses, house, QUIET, type House } from '../../src/kit/bouts/house';
+import type { Dress } from '../../src/foes/plain/body';
+import { DRESS } from '../../src/foes/plain/dress';
 import { RESIDENTS } from '../../src/kit/apart-view';
 import { M } from '../../src/metrics';
 
@@ -61,6 +62,18 @@ describe('the rules of the fall', () => {
     expect(r.log.some((e) => e.type === 'groans')).toBe(true); expect(r.a.piece('t0').state).toBe('stands');
     expect(r.a.section('row').pieces.some((p) => p.state === 'dust')).toBe(true);
   });
+  it('is built up again for a second try; without that he would have no floor', async () => {
+    const ids = ['t0', 't1', 't2', 't3', 't4'], run = async (again: boolean) => {
+      const r = await row(ROW, -4); r.a.trail(ids, 1, 0.2); r.run(6, () => { r.man.pos.x = Math.min(4, r.man.pos.x + 3 * M.tick); }); expect(r.a.piece('t1').solid).toBe(false);
+      if (again) r.a.mends(ids); r.man.pos.x = -4; r.run(0.05); return r;
+    };
+    expect((await run(false)).a.on({ x: -4, y: 0, z: 0 })).toBeNull();
+    const r = await run(true); expect(r.a.on({ x: -4, y: 0, z: 0 })?.id).toBe('t0'); r.run(6, () => { r.man.pos.x = Math.min(4, r.man.pos.x + 3 * M.tick); }); expect(r.a.piece('t1').solid).toBe(false);
+  });
+  it('shears off over him, takes nobody along, and is gone', async () => {
+    const r = await row({ ...ROW, over: true }, 0), s = r.a.section('row'); r.a.shears('row', 0, 1); r.run(1); expect(s.off.z).toBeGreaterThan(1); expect(r.man.pos).toEqual({ x: 0, y: 0, z: 0 });
+    r.run(9); expect(s.lost).toBe(true); expect(s.moving).toBe(false);
+  });
   it('drops at once when its ropes give, and is wound up again with him in it', async () => {
     const r = await row(ROW, 0), s = r.a.section('row'); r.a.gives('row', 0.5); r.run(0.4); expect(s.drop).toBeCloseTo(0.5, 5); expect(r.man.pos.y).toBeCloseTo(-0.5, 5);
     r.run(1, () => s.wound(0, 0.6)); expect(s.drop).toBe(0); expect(r.man.pos.y).toBeCloseTo(0, 5);
@@ -71,24 +84,29 @@ const go = <G>(room: Bout<any>, how: string, secs: number, seed = 1) => play(roo
 describe('a house he fights his way down through (M6)', () => {
   it('four sections and fifty metres, with everybody out, whatever the seed', { timeout: 400_000 }, async () => {
     for (const seed of [1, 2, 3]) {
-      let foesAt = 0, most = 0;
-      const r = await play(houses[0], { how: 'well', seed, secs: 260, each: (_s, g, t) => { const k = g as House; if (k.up.length) { most = Math.max(most, t - foesAt); } else foesAt = t; } }), g = r.game as House;
-      expect(g.ended, `seed ${seed}, in ${g.part}`).toBe('done'); expect(g.saved).toBe(8); expect(r.fight.hero.pos.y).toBeLessThan(1);
+      let foesAt = 0, most = 0, jolts = 0, told = false, now = 0; const parts: [string, number][] = [];
+      const r = await play(houses[0], { how: 'well', seed, secs: 260, each: (_s, g, t) => { const k = g as House; now = t; if (!told) { told = true; k.apart.onHappened((e) => { if ((e.type === 'rumbles' || e.type === 'groans') && k.part === 'quiet' && now - parts.at(-1)![1] < 11) jolts++; }); } if (!parts.at(-1) || parts.at(-1)![0] !== k.part) parts.push([k.part, t]); if (k.up.length) { most = Math.max(most, t - foesAt); } else foesAt = t; } }), g = r.game as House;
+      expect(g.ended, `seed ${seed}, in ${g.part}`).toBe('done'); expect(g.saved).toBe(18); expect(r.fight.hero.pos.y).toBeLessThan(1);
       expect(g.apart.sections.filter((s) => Math.abs(s.tilt) > 0.03).length).toBe(4);
-      expect(g.rescues).toHaveLength(4); expect(Math.max(...g.rescues)).toBeLessThan(5);
+      expect(g.rescues).toHaveLength(6); expect(Math.max(...g.rescues)).toBeLessThan(5);
+      // the order of the story: the block above is gone when he is in the old stair, then the quiet, then the run
+      const at = (part: string): number => parts.find(([q]) => q === part)![1];
+      expect(parts.slice(-5).map(([q]) => q)).toEqual(['stair', 'seam', 'quiet', 'old', 'out']); expect(g.apart.section('upper').lost).toBe(true);
+      expect(jolts, 'nothing shakes in the quiet').toBe(0); expect(at('old') - at('quiet')).toBeCloseTo(QUIET.secs, 1); expect(g.children).toBe(true);
       expect(most, 'one fight').toBeLessThan(60); // (nobody is left standing where no foot can go)
     }
   });
+  it('a miss in the run costs health and never the way on', { timeout: 200_000 }, async () => { const r = await go<House>(houses[0], 'stumbles', 300); expect(r.g.falls).toBeGreaterThan(0); expect(r.g.ended).toBe('done'); expect(r.g.saved).toBe(18); });
   it('is lost by whoever stands there, and by whoever sees no dust and stops no blow', { timeout: 200_000 }, async () => {
     for (const how of ['idle', 'blind']) expect((await go<House>(houses[0], how, 120)).g.ended, how).toBe('failed');
   });
   it('always leaves one way on: every floor has one that keeps or goes down with him', () => {
-    const [flat, , hall, stair, old] = house(), way = (s: SectionSpec, id: string) => s.pieces.filter((p) => p.id.startsWith(id)).some((p) => p.keeps || p.sinks);
+    const [flat, , hall, stair, seam, , old] = house(), way = (s: SectionSpec, id: string) => s.pieces.filter((p) => p.id.startsWith(id)).some((p) => p.keeps || p.sinks);
     for (const id of ['a-', 'b-']) expect(way(flat, id)).toBe(true); for (const f of [0, 1, 2, 3, 4]) expect(way(hall, `c${f}`)).toBe(true);
-    expect(stair.pieces.filter((p) => p.id.startsWith('d-i')).every((p) => p.keeps)).toBe(true); expect(old.pieces.every((p) => p.keeps)).toBe(true);
+    expect(stair.pieces.filter((p) => p.id.startsWith('d-i')).every((p) => p.keeps)).toBe(true); expect([...seam.pieces, ...old.pieces].every((p) => p.keeps)).toBe(true);
   });
 });
-it('those who live there have a body to be drawn with', () => { expect(RESIDENTS.filter((id) => !HAS(id))).toEqual([]); expect(HAS('granny')).toBe(false); });
+it('nobody who lives there has a weapon in his hands (the fighters they are made from have)', () => { const armed = (d: Dress): boolean => d.gear.some((g) => g.on === 'tool' || g.on === 'off'); expect(RESIDENTS.some(armed)).toBe(false); expect(armed(DRESS.student)).toBe(true); });
 describe('inside the heap (M7)', () => {
   it('whoever listens never takes the wrong lane; whoever does not falls, and gets out again', { timeout: 200_000 }, async () => {
     const well = await go<Heap>(heaps[0], 'well', 90), deaf = await go<Heap>(heaps[0], 'deaf', 150);

@@ -13,6 +13,8 @@ import { smoothstep, uv } from 'three/tsl';
 import type { Vec } from '../core/hook';
 import { clamp, Rng } from '../core/rng';
 import { APART, type Apart, type Piece } from './apart';
+import type { Dress } from '../foes/plain/body';
+import { DRESS } from '../foes/plain/dress';
 import { Crowd, type One } from './crowd';
 import { Many } from './hazard-view';
 import { Sounds } from './sounds';
@@ -26,7 +28,8 @@ export interface Shows {
   /** 0 to 1: dust so thick that he sees three metres */ readonly dusty: number;
   readonly taps: readonly { at: Vec; t: number }[]; readonly people: readonly One[];
   /** a table in the flat, at this x, while there is one */ readonly tableX?: number; readonly part?: string;
-  /** a door that has jammed, in the section `hall` */ readonly jams?: readonly { at: Vec; open: boolean }[];
+  /** a beam that comes down across the way: its middle, its half sizes and how it lies */ readonly beam?: { at: Vec; hx: number; hy: number; hz: number; lean: number } | null;
+  /** a door that has jammed, in that section */ readonly jams?: readonly { section: string; at: Vec; open: boolean }[];
 }
 interface Shard { p: THREE.Vector3; v: THREE.Vector3; q: THREE.Quaternion; w: THREE.Vector3; s: THREE.Vector3; t: number; span: number }
 interface Puff { x: number; y: number; z: number; vx: number; vy: number; vz: number; t: number; span: number; size: number }
@@ -35,15 +38,18 @@ const FLOOR = new THREE.Color(0.34, 0.32, 0.29), LAST = new THREE.Color(0.27, 0.
 const ORANGE = new THREE.Color(2.4, 0.85, 0.12), BULB = new THREE.Color(2.2, 1.7, 0.95), CORD = new THREE.Color(0.03, 0.03, 0.03), DOOR = new THREE.Color(0.12, 0.05, 0.03), KNOCK = new THREE.Color(1.5, 1.2, 0.6), DUST = new THREE.Color(0.62, 0.58, 0.5);
 const CORD_LONG = 0.7, NO = new THREE.Quaternion();
 
+const UP = new THREE.Vector3(0, 1, 0);
 /** those who live in it: plain bodies there are (src/foes/plain/dress.ts), until the city's own people have theirs */
-export const RESIDENTS = ['student', 'docker', 'student', 'senior'] as const;
+const plain = (id: string, tall: number, top: number): Dress => ({ ...DRESS[id], tall, top, gear: DRESS[id].gear.filter((g) => g.on === 'head' || g.s === 'cone'), grip: undefined });
+/** an old lady, a man, a girl, another old lady, a young man, a boy: nobody here has anything in his hands */
+export const RESIDENTS: readonly Dress[] = [plain('senior', 1.5, 0x6a4a5c), plain('docker', 1.72, 0x7d745c), plain('student', 1.34, 0xa8895a), plain('senior', 1.56, 0x3f5a5e), plain('student', 1.7, 0x8f9a94), plain('student', 1.18, 0x9a5b46)];
 
 export class ApartView {
   private readonly solid: Many; private readonly loose: Many; private readonly bright: Many; private readonly rings: Many; private readonly puffs: Many;
   private readonly crowd = new Crowd(RESIDENTS);
   private readonly shards: Shard[] = []; private readonly dust: Puff[] = [];
   private readonly m = new THREE.Matrix4(); private readonly p = new THREE.Vector3(); private readonly q = new THREE.Quaternion(); private readonly s = new THREE.Vector3(); private readonly e = new THREE.Euler(); private readonly c = new THREE.Color();
-  private readonly rng = new Rng('apart-view'); private readonly sway: { x: number; z: number; vx: number; vz: number; at: Vec | null }[];
+  private readonly q2 = new THREE.Quaternion(); private readonly rng = new Rng('apart-view'); private readonly sway: { x: number; z: number; vx: number; vz: number; at: Vec | null }[];
   private readonly fog: THREE.Fog; private readonly clear: [number, number]; private readonly glow: THREE.PointLight;
   private dirty = true; private jolt = 0; private spill = 0; private t = 0; private readonly tapped = new Set<object>();
 
@@ -67,6 +73,9 @@ export class ApartView {
       if (h.type === 'leans') { s?.play('boss_slam', { volume: 1, pitch: 0.5 }); this.jolt = 1; }
       if (h.type === 'settles') { s?.play('land_heavy', { volume: 1, pitch: 0.5 }); this.jolt = 0.6; }
       if (h.type === 'groans') { s?.play('lift', { volume: 0.9, pitch: 0.4 }); this.jolt = 0.25; }
+      if (h.type === 'rumbles') { s?.play('boss_slam', { pos: h.at, volume: 1.3, pitch: 0.6 }); this.jolt = Math.max(this.jolt, 0.5); }
+      if (h.type === 'thuds') s?.play('boss_slam', { pos: h.at, volume: 0.22, pitch: 0.4 });
+      if (h.type === 'shears') { s?.play('block_fall', { volume: 1.2 }); this.jolt = 1; }
       if (h.type === 'slides') s?.play('cart', { pos: h.at, volume: 0.5, pitch: 0.8 });
       if (h.type === 'stops') s?.play('step_wood', { pos: h.at, volume: 1.1, pitch: 0.6 });
     });
@@ -98,12 +107,16 @@ export class ApartView {
     for (const s of apart.sections) {
       q.set(s.rot.x, s.rot.y, s.rot.z, s.rot.w);
       for (const p of s.pieces) if (p.state === 'dust') {
-        const { hx, hy, hz } = p.spec.box, u = clamp(p.t / APART.dust, 0, 1), y = p.at.y + hy + 0.012, w = 0.02 + 0.05 * u; c.copy(CRACK).multiplyScalar(0.35 + 0.65 * u);
+        const { hx, hy, hz } = p.spec.box, u = clamp(p.t / APART.dust, 0, 1), y = p.at.y + hy + 0.012, w = 0.05 + 0.09 * u; c.copy(CRACK).multiplyScalar(0.35 + 0.65 * u);
         // (it runs round: one side after another)
         ([[0, -hz, hx, 0], [hx, 0, 0, hz], [0, hz, hx, 0], [-hx, 0, 0, hz]] as const).forEach(([x, z, lx, lz], i) => {
           const far = clamp(u * 6 - i, 0, 1); if (far <= 0) return;
           const a = s.world({ x: p.at.x + x, y, z: p.at.z + z }); this.put(this.bright, a.x, a.y, a.z, lx ? 2 * lx * far : w, 0.015, lz ? 2 * lz * far : w, q, c);
         });
+        // (and across it, corner to corner, once it is half gone)
+        if (u > 0.35) for (const s2 of [-1, 1]) { const long = 2 * Math.hypot(hx, hz) * clamp((u - 0.35) / 0.5, 0, 1), a = s.world({ x: p.at.x, y, z: p.at.z }); this.put(this.bright, a.x, a.y, a.z, long, 0.015, w * 0.6, this.q2.setFromAxisAngle(UP, s2 * Math.atan2(hz, hx)).premultiply(q), c); }
+        // (dust stands up all round it, as high as his knee, so that he sees it over the shoulders of the others)
+        if (pours) for (let i = 0; i < 2; i++) { const side = this.rng.chance(0.5), a = s.world({ x: p.at.x + (side ? this.rng.range(-hx, hx) : this.rng.chance(0.5) ? hx : -hx), y, z: p.at.z + (side ? (this.rng.chance(0.5) ? hz : -hz) : this.rng.range(-hz, hz)) }); this.cloud(a, 0.1, 0.1); this.dust[this.dust.length - 1].vy = 0.7 + 0.5 * u; }
         if (pours) for (let i = 0; i < 3; i++) { const a = s.world({ x: p.at.x + this.rng.range(-hx, hx), y: p.at.y - hy, z: p.at.z + this.rng.range(-hz, hz) }); this.cloud(a, 0.1, 0.1); this.dust[this.dust.length - 1].vy = -1.6 - u; }
         if (pours && this.rng.chance(0.5)) this.cloud(p.top, Math.min(hx, hz), 0.5);
       }
@@ -134,6 +147,7 @@ export class ApartView {
   private places(): void {
     const { solid, q } = this; solid.begin();
     for (const s of this.g.apart.sections) {
+      if (s.lost) continue;
       q.set(s.rot.x, s.rot.y, s.rot.z, s.rot.w);
       for (const p of s.pieces) if (p.solid) { const a = s.world(p.at), b = p.spec.box; this.put(solid, a.x, a.y, a.z, 2 * b.hx - 0.03, 2 * b.hy, 2 * b.hz - 0.03, q, p.spec.keeps || p.spec.sinks ? FLOOR : LAST); }
       for (const b of s.spec.frame ?? []) { const a = s.world(b); this.put(solid, a.x, a.y, a.z, 2 * b.hx, 2 * b.hy, 2 * b.hz, q, WALL); }
@@ -144,7 +158,8 @@ export class ApartView {
   private hangs(dt: number): void {
     const { g, q, e } = this;
     g.lamps.forEach((l, i) => {
-      const s = this.sway[i], at = g.apart.section(l.section).world(l.at), step = Math.min(dt, 1 / 30);
+      const sec = g.apart.section(l.section); if (sec.lost) return;
+      const s = this.sway[i], at = sec.world(l.at), step = Math.min(dt, 1 / 30);
       if (s.at) { s.x -= (at.x - s.at.x) / CORD_LONG; s.z -= (at.z - s.at.z) / CORD_LONG; }
       s.at = at; s.vx += (-14 * s.x - 1.1 * s.vx) * step; s.vz += (-14 * s.z - 1.1 * s.vz) * step; s.x = clamp(s.x + s.vx * step, -0.9, 0.9); s.z = clamp(s.z + s.vz * step, -0.9, 0.9);
       q.setFromEuler(e.set(-s.z, 0, s.x)); const dx = Math.sin(s.x), dz = Math.sin(s.z), dy = -Math.cos(Math.hypot(s.x, s.z));
@@ -154,7 +169,11 @@ export class ApartView {
   }
   private doors(): void {
     const { g, q } = this;
-    if (g.jams) { const s = g.apart.section('hall'); q.set(s.rot.x, s.rot.y, s.rot.z, s.rot.w); for (const j of g.jams) { const a = s.world({ ...j.at, y: 1.05, z: j.at.z - (j.open ? 0 : 0.03) }); this.put(this.loose, a.x, a.y, a.z, 1, 2.1, 0.06, q, j.open ? CORD : DOOR); } }
+    if (g.beam) { const b = g.beam; this.put(this.loose, b.at.x, b.at.y, b.at.z, 2 * b.hx, 2 * b.hy, 2 * b.hz, q.setFromEuler(this.e.set(0, 0, b.lean)), WOOD); }
+    for (const j of g.jams ?? []) {
+      // (on the wall, and on his side of it)
+      const s = g.apart.section(j.section); q.set(s.rot.x, s.rot.y, s.rot.z, s.rot.w);
+      { const a = s.world({ ...j.at, y: 1.05, z: j.at.z - Math.sign(j.at.z) * 0.03 }); this.put(this.loose, a.x, a.y, a.z, 1, 2.1, 0.06, q, j.open ? CORD : DOOR); } }
     if (g.tableX !== undefined && (g.part === 'fight' || g.part === 'table')) { const s = g.apart.section('flat'), a = s.world({ x: g.tableX, y: 0.72, z: 0 }); q.set(s.rot.x, s.rot.y, s.rot.z, s.rot.w); this.put(this.loose, a.x, a.y, a.z, 0.95, 0.06, 0.95, q, WOOD); const b = s.world({ x: g.tableX, y: 0.36, z: 0 }); this.put(this.loose, b.x, b.y, b.z, 0.14, 0.7, 0.14, q, WOOD); }
   }
   /** what turns its face to him: dust, and the rings of a knock */

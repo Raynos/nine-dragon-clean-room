@@ -65,7 +65,7 @@ function walls(): BoxCol[] {
     // over him: the outer walls of the house, which are its roof now
     box(X0 + 0.6, X1 + 0.3, IN + 2.6, IN + 2.9, -W - 0.3, W + 0.3), box(X1 - 27.3, X1 - 3.4, LOW + 2.2, LOW + 2.5, W, BACK + W + 0.3),
     // the shop: its counter and its shelves stand out of the wall, at the height of a man
-    box(X0 + 2, X0 + 2.5, IN + 0.9, IN + 2.6, -W, 0.4), box(X0 + 4.6, X0 + 5.1, IN - 0.7, IN + 0.45, -0.3, W),
+    box(X0 + 2, X0 + 2.5, IN + 0.9, IN + 2.6, -W, -0.4), box(X0 + 4.6, X0 + 5.1, IN - 0.7, IN + 0.2, 0.6, W),
     // the stair on its side: its steps are teeth, left and right
     teeth(X0 + 16, IN - 2, 1), teeth(X0 + 17.4, IN - 2, -1), teeth(X0 + 19.2, IN - 2.6, 1), teeth(X0 + 20.4, IN - 2.6, -1),
     // a lane between two ways
@@ -111,6 +111,8 @@ export class Heap implements Game, Shows {
   say(t: string): void { if (this.said.at(-1) !== t) this.said.push(t); }
   /** nobody hangs a light in here. There is only the lamp at the bottom, once he sees it */
   get light(): Vec | null { return this.part === 'sill' || this.part === 'out' ? V(DOOR.x + 1.3, -0.9, DOOR.z + 1.3) : null; }
+  /** close behind him and level: there is no room for more in here, and the way lies ahead and not under his feet */
+  get shot() { return this.part === 'slabs' ? undefined : { boom: 0.68, rise: -0.1, tilt: 0.06 }; }
   get listening(): boolean { return this.hears > 0.99; }
   /** the fork he stands before, if he does */
   get fork(): Fork | null { const h = this.s.hero.pos; return FORKS.find((f) => { const on = (h.x - f.x) * f.way; return on > -4.2 && on < 1.4 && Math.abs(h.z - f.z) < W + 0.3 && Math.abs(h.y - f.y) < 1.6; }) ?? null; }
