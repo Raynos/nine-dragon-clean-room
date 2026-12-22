@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T02:54:09.485825+00:00",
+  "updated": "2026-12-22T02:56:17.479466+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -785,12 +785,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-braid-steamer-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-braid-insert-v3",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
       "previousSources": [
-        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/noodle-stall"
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/noodle-stall",
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-braid-steamer-v2"
       ]
     },
     {
@@ -29082,6 +29083,21 @@
     }
   ],
   "packs": [
+    {
+      "name": "Cloud Braid CB-02 • lift-out steamer insert",
+      "desc": "Cloud Braid’s hand-woven bamboo stack gains a removable 2.2 mm pierced steel liner with brass grips, seat pads and artisan mark. Actual lift-out motion and separable food are embedded at all three tiers; donor resting placement retained.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-braid-insert-v3",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cloud-braid-insert-v3-1.webp",
+      "morePreviews": [
+        "previews/ultra-cloud-braid-insert-v3-2.webp",
+        "previews/ultra-cloud-braid-insert-v3-3.webp"
+      ]
+    },
     {
       "name": "Nan Yun South Loop • retired fare pair",
       "desc": "Ghost Station pair of vintage ticket vending machines, with original bilingual route menu, cracked out-of-service sister unit and operational art for the west tray and tactile key. Both cases preserve exact legacy placement. Native tests verified 3 mm press, 78° flap, 161 mm newly accessible tray depth and both clips across all three runtime LODs.",
