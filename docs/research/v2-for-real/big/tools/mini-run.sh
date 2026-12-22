@@ -5,10 +5,11 @@
 #   mini-run.sh test FOLDER OUT script.py [arguments]       any test script in that folder
 #   mini-run.sh test collapse-fast OUT stand check in/case-arch-stands.json
 # FOLDER is city, upper, under/w, city/proof, under/tests, collapse ... OUT gets the pictures or answers and log.txt.
+# LANE=name gives a lane its own queue, so lanes do not wait for each other: use THREADS=5 with it.
 # THREADS=1..12 (12 if unset). UP and CITY mean what they mean to city.py. The job works on a copy, never in FOLDER.
 set -u -o pipefail
 R=$(cd "$(dirname "$0")" && pwd -P); M=$R/mini; PY=$R/collapse/venv/bin/python; CAP=$R/cap.h; [ -f "$CAP" ] || CAP=$M/cap.h
-use() { sed -n '2,8s/^# \{0,1\}//p' "$0"; exit 2; }
+use() { sed -n '2,9s/^# \{0,1\}//p' "$0"; exit 2; }
 [ $# -ge 4 ] || use
 kind=$1; lane=${2%/}; case $kind in pic|test) ;; *) use ;; esac
 case "$lane" in ''|/*|*..*|mini*) echo "FOLDER is a folder inside $R"; exit 2 ;; esac
@@ -16,7 +17,7 @@ case "$lane" in ''|/*|*..*|mini*) echo "FOLDER is a folder inside $R"; exit 2 ;;
 [ -x "$PY" ] || { echo "no Python here: run setup.sh, or see MINI.md"; exit 2; }
 if [ -z "${MINI_LOCKED:-}" ]; then
   mkdir -p "$3" "$M/work" "$M/bin" "$M/cache" || exit 2; out=$(cd "$3" && pwd -P); shift 3
-  MINI_LOCKED=1 exec lockf -k "$M/$kind.lock" /bin/bash "$R/mini-run.sh" "$kind" "$lane" "$out" "$@"
+  MINI_LOCKED=1 exec lockf -k "$M/$kind-${LANE:-any}.lock" /bin/bash "$R/mini-run.sh" "$kind" "$lane" "$out" "$@"
 fi
 out=$3; shift 3; T=${THREADS:-12}; case $T in [1-9]|1[0-2]) ;; *) T=12 ;; esac
 export MINI_THREADS=$T LOOK_THREADS=$T VECLIB_MAXIMUM_THREADS=$T OMP_NUM_THREADS=$T OPENBLAS_NUM_THREADS=$T

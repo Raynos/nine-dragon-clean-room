@@ -20,7 +20,8 @@ ssh "$MINI" "cd '$PWD' && ./mini-run.sh test city mini/out/lantern lantern -v"
   `PX=1600 SPP=16` in front of `./mini-run.sh` gives a bigger, cleaner picture.
 - `test FOLDER OUT parts` runs `teststand.py`, with `-v` or `--blast x,y,z,r`.
   `test city/proof OUT tube4.py CASE full` runs any script in a folder.
-- One picture job and one test job run at a time. Others wait. Each uses up to 12
+- One picture job and one test job run at a time in each lane. Others wait. Set `LANE=skeleton`
+  (or `upper`, `under`) and `THREADS=5` when several lanes work at once. Each uses up to 12
   threads; `THREADS=4` uses fewer.
 - The city is built afresh from its source for every job, about 4 s, in a copy that
   is thrown away. `UP` and `CITY` work as before. `upper` gets `CITY=band,upper`.
