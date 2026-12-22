@@ -38,8 +38,9 @@ export class Quests implements Known {
   private hero = 1;
 
   constructor(readonly book: Book, readonly save: StorySave = newStory()) {}
-  onEvent(f: (e: QuestEvent) => void): void { this.ears.push(f); }
-  private emit(e: QuestEvent): void { for (const f of this.ears) f(e); }
+  /** gives back what signs off again: the quests live as long as the page, and whoever listens may not */
+  onEvent(f: (e: QuestEvent) => void): () => void { this.ears.push(f); return () => { const i = this.ears.indexOf(f); if (i >= 0) this.ears.splice(i, 1); }; }
+  private emit(e: QuestEvent): void { for (const f of [...this.ears]) f(e); }
 
   // ---------------------------------------------------------------- what is known
   private how(id: string): string | null { return this.save.over.find((o) => o.id === id)?.how ?? null; }

@@ -75,6 +75,9 @@ describe('what a mission brings him', () => {
     visit.earner.take({ xp: toNext(4) + 200, coins: 0 }); falls(man()); run(1); expect(haul.level).toBe(5); expect(says()).toContain('Level 5 for this mission'); expect(notes.some((n) => n.type === 'level')).toBe(false);
     ends(visit, 'm4'); run(1); const said = notes.filter((n) => n.type === 'level').map((n) => (n as { level: number }).level); expect(said.length ? said.at(-1) : Number(/\d+/.exec(says().at(-1)!)![0])).toBe(visit.earner.person.level);
   });
+  it('hears nothing of the quests any more once its stay is over', async () => {
+    const { visit, haul } = await open('m1'), ears = (visit.quests as unknown as { ears: unknown[] }).ears, was = ears.length; haul.ends(); expect(ears.length).toBe(was - 1); haul.ends(); expect(ears.length).toBe(was - 1);
+  });
   it('lets a rare in the street leave what he is known for, once', async () => {
     const { visit, haul, r } = await open('m3', shelf()); haul.free = true; const kills = (): void => { const f = r.fight.spawn('cleaver_boy', 2, { x: 0, y: 50, z: -4 }, { variant: 'night_porter' }); expect(f.rare).toBe(true); f.hit({ amount: 99999, poise: 0, knock: 0, heavy: true, dx: 0, dz: -1 }); };
     kills(); expect(haul.fallen.map((x) => x.item.base)).toEqual(['conductor-coat']); kills(); expect(haul.fallen.filter((x) => x.item.base === 'conductor-coat').length).toBe(1); expect(visit.gear.rewards).toEqual(['night-porter']);

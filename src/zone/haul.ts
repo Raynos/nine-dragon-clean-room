@@ -45,12 +45,14 @@ export class Haul {
   readonly fallen: Fallen[] = [];
   private readonly ears: ((e: HaulEvent) => void)[] = []; private readonly known = new WeakSet<Fight>(); private readonly paid = new WeakSet<Foe>(); private readonly rng: Rng;
   private fight: Fight | null = null; private shown: number; private quiet = 0; private ids = 0; private beaten = 0;
+  /** he has left this stay for good: from now on it hears nothing of the quests any more. (Not when the page is only being saved) */
+  readonly ends: () => void;
   constructor(private readonly visit: Visit, private readonly quest: Quest, private readonly soon: () => void = () => {}) {
     const { person } = visit.earner, at = visit.file.mine.get(beatPart).at; // (a mission that was only counted, for he went straight to a later one, still has its beat in the save: src/one/run.ts)
     visit.earner.lends(quest.level, visit.quests.book.quests.filter((q) => q.kind === 'main' && visit.quests.done(q.id) && !(q.id in at)).length);
     this.shown = !this.lent && person.told === person.level - 1 ? person.told : person.level; if (!this.lent) person.told = this.shown; this.rng = new Rng(`${quest.id}/${person.played}/${visit.gear.next}`);
     this.had = visit.earner.total; this.purse = person.coins;
-    visit.quests.onEvent((e) => { if (e.type !== 'over' || e.how !== 'done' || e.quest.id !== quest.id) return; const xp = visit.earner.total - this.had, coins = person.coins - this.purse; this.counts(); if (xp > 0 || coins > 0) this.tell({ type: 'end', xp, coins }); const lent = visit.earner.keeps(); person.told = Math.min(this.shown, person.level); if (lent) this.tell({ type: 'keeps', level: person.told }); });
+    this.ends = visit.quests.onEvent((e) => { if (e.type !== 'over' || e.how !== 'done' || e.quest.id !== quest.id) return; const xp = visit.earner.total - this.had, coins = person.coins - this.purse; this.counts(); if (xp > 0 || coins > 0) this.tell({ type: 'end', xp, coins }); const lent = visit.earner.keeps(); person.told = Math.min(this.shown, person.level); if (lent) this.tell({ type: 'keeps', level: person.told }); });
   }
   /** all he had earned when it was last looked at: what is more at the end of the mission, the end has paid */
   private had = 0; private purse = 0;

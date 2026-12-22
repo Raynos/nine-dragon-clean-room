@@ -8,6 +8,7 @@
 //     return { tick(dt) {}, draw(dt) {}, end() {} };
 //   } } satisfies Part;
 import type { Game, Playing } from '../../pages/one/types';
+import type { AudioEngine } from '../audio/engine';
 import type { Fight } from '../combat/fight';
 import type { Vec } from '../core/hook';
 import type { Input } from '../core/input';
@@ -26,6 +27,7 @@ export interface Base {
   /** its scene, his body, marks, sounds, talks: game.scene, game.hero.pos, game.sound('coin'), game.talk('m3/knock'), game.extras */ readonly game: Game;
   /** he is in a district of the city, and this part runs for it beside the city's own ones: what belongs to the whole city is theirs. Its `place` may be called otherwise than the district */ readonly inside?: true;
   readonly ground: Ground; readonly visit: Visit; readonly fight: Fight; readonly input: Input; readonly clock: Clock; readonly mmo: Mmo; readonly haul: Haul;
+  /** for a part that makes a tone of its own; everything else is game.sound */ readonly audio?: AudioEngine;
   /** something worth keeping has happened: the save is written at the end of this tick */ soon(): void;
   /** a menu over the game, which stands still under it. Its page's `back` is `shut` */ menu(page: (shut: () => void) => Page): void;
   /** a window of the part's own: the game stands still while it is on, and the mouse is free */ window(on: boolean): void;
