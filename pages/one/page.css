@@ -11,7 +11,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #07090d; col
 /* (the title goes before the first word is said) */ #first h1 { transition: opacity .25s; } #first.speaks h1, #first.gone h1 { opacity: 0; }
 #first.gone { opacity: 0; } .loading #wait, .loading #credits { text-shadow: 0 1px 4px #000, 0 0 10px #000; color: #f3eee3; }
 #wait { position: fixed; z-index: 31; left: 0; right: 0; bottom: calc(12vh + var(--safe-bottom)); margin: 0; text-align: center; color: #cfc8b8; white-space: pre-line; padding: 0 24px; }
-#wait:empty { display: none; }
+#wait:empty { display: none; } #wait button { display: block; margin: 16px auto 0; min-height: 44px; padding: 8px 24px; font: inherit; color: #14110c; background: #e9c46a; border: 0; border-radius: 4px; cursor: pointer; }
 #credits { position: fixed; z-index: 31; left: 0; right: 0; bottom: calc(14px + var(--safe-bottom)); margin: 0; text-align: center; font-size: 13px; color: #a8a293; padding: 0 24px; opacity: 0; transition: opacity .6s; pointer-events: none; }
 .loading #credits, .over #credits { opacity: 1; }
 #hp { position: fixed; z-index: 12; left: 50%; bottom: calc(18px + var(--safe-bottom)); translate: -50% 0; width: min(15rem, 40vw); height: 6px; background: #0009; opacity: 0; transition: opacity .5s; }
@@ -40,7 +40,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #07090d; col
 /* (title.ts: the title has the game's name and says what loads; and the last picture of the place he left) */
 body.titled #first, #first[data-place] { background-image: url(./first/city.webp); }
 /* (in the middle of a mission: only its name on the dark) */ #first[data-amid] { background: #0a0c0f; }
-#first[data-place="night-market"] { background-image: url(./first/night-market.webp); } .titled #first h1, .titled #rough, .titled #credits, .titled #wait { display: none; }
+#first[data-place="night-market"], body.titled #first[data-place="night-market"] { background-image: url(./first/night-market.webp); } .titled #first h1, .titled #rough, .titled #credits, .titled #wait { display: none; }
 /* (in a film or a talk the frames are away, and their menu button with them. A finger has no Escape) */
 #menu { display: none; position: fixed; z-index: 33; left: calc(10px + var(--safe-left, 0px)); top: calc(10px + var(--safe-top)); min-width: 48px; min-height: 48px; padding: 0 12px; font: 600 14px system-ui, sans-serif; color: #f3eee3; background: #0a0c0f9e; border: 0; border-radius: 24px; } @media (pointer: coarse) { .watches:not(.loading):not(.over) #menu { display: block; } }
 #first.comes { animation: comes .3s ease-out backwards; } @keyframes comes { from { opacity: 0; } }

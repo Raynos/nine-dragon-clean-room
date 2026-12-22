@@ -60,7 +60,8 @@ const ANYWAY = 'nine-dragon anyway', warned = (): Promise<void> => new Promise((
 /** how far it has come: index.html watches it, and opens the page once more when nothing moves for 20 s */
 const step = (name: string): void => { document.documentElement.dataset.step = name; };
 /** a file that did not come: the page opens once more, if it has not done so already. True: it does */
-const anew = (e: unknown): boolean => (/dynamically imported|importing a module|failed to fetch|load failed/i.test(String(e)) || !!(window as { fileGone?: string }).fileGone) && !!(window as { openAgain?: (why: string) => boolean }).openAgain?.(String(e));
+const openAgain = (e: unknown): boolean => !!(window as { openAgain?: (why: string) => boolean }).openAgain?.(String(e));
+const anew = (e: unknown): boolean => (/dynamically imported|importing a module|failed to fetch|load failed|network|cannot be decoded/i.test(String(e)) || !navigator.onLine || !!(window as { fileGone?: string }).fileGone) && openAgain(e);
 /** where he stood in the city when the page was closed */
 interface Stood { place: string; at: { x: number; y: number; z: number }; facing: number }
 /** the same place to stand on, if there is still a floor there and no wall */
@@ -100,7 +101,7 @@ async function boot(): Promise<void> {
   // (the end's button has the focus. Enter may still be down from leaving a film: that is not pressing it)
   addEventListener('keydown', (e) => { if (e.repeat && document.body.classList.contains('over') && !pause.on) e.preventDefault(); }, true);
   addEventListener('pagehide', () => now?.saves());
-  addEventListener('keydown', (e) => { if (e.code === 'Escape' && !e.repeat && now?.there) pause.stop(); }); // (a film is left with Enter held, a talk with its own button)
+  /* (the pause key is the HUD's own while he plays, and nobody's in a talk or a film) */ addEventListener('keydown', (e) => { if ((e.code === 'Escape' || document.body.classList.contains('watches') && e.code === (settings.keys.pause ?? 'KeyP')) && !e.repeat && now?.there) pause.stop(); }); // (a film is left with Enter held, a talk with its own button)
   // (the film's own layer: its black, its title, its words and its press. Between films it has nothing to show)
   const film = (): Scenes => now?.film ?? NO_SCENES, films = {} as Scenes;
   for (const k of Object.keys(NO_SCENES) as (keyof Scenes)[]) Object.defineProperty(films, k, { get: () => { const s = film(), v = s[k]; /* (a film with a talk in it: the talk has its own Skip and its own Enter, in the same corner) */ if (now?.talking && k === 'skips') return false; if (now?.talking && k === 'hold') return (_on: boolean, dt: number) => s.hold(false, dt); return typeof v === 'function' ? (v as (...a: unknown[]) => unknown).bind(s) : v; }, set: (v) => { const s = film(); if (s !== NO_SCENES) (s as unknown as Record<string, unknown>)[k] = v; } });
@@ -117,7 +118,7 @@ async function boot(): Promise<void> {
     void (async () => {
       const first = stands(goes, !goes.fresh && !!goes.mission && shelf?.getItem(AMID) === goes.mission); wait.textContent = 'Loading'; document.body.classList.add('loading'); /* (the still comes over the picture by itself, whatever the page does meanwhile. Under it nothing has to be made in small pieces) */ document.documentElement.dataset.shown = 'no'; await Promise.all([new Promise((r) => setTimeout(r, 60)), missionAt(goes)]); if (goes.mission) been.add(goes.mission);
       old.leave(); headsRest(); await Promise.resolve(); if ((screen.renderer.info.memory as { total?: number }).total! > FULL || ++changed >= OFTEN) { opens(goes); return; } document.body.classList.add('loading'); if (!first.isConnected) document.body.append(first); dark(true); pause.begins(); await comesIn(goes, null); input.blocked = false;
-    })().catch((e: unknown) => { console.error(e); opens(goes); });
+    })().catch((e: unknown) => { console.error(e); if (goes.fresh && goes.mission) shelf?.setItem(ANEW, goes.mission); if (!anew(e)) again(); });
     return true;
   };
   if (first.mission) been.add(first.mission); moves = changes;
@@ -137,6 +138,7 @@ async function boot(): Promise<void> {
   const pays = (g: PlayedGame): void => { haul.joins(g.fight); if (lit.has(g)) return; lit.add(g); const lies = new HaulView(haul, () => (g as Partial<{ feet: PlayedGame['hero']['pos'] }>).feet ?? g.hero.pos, () => game === g, (s) => audio.play(s)); g.scene.add(lies.group); g.extras.add(lies); };
   const said: { cue?: string; sound?: string; beat: string }[] = []; let game: PlayedGame | null = null, playing: Playing | null = null, passer: number | null = null;
   const told = {
+    /** gates and ways out that open after a mission ask this */ done,
     story: {
       mark: (name: string, option: string) => visit.quests.mark(mission.id, name, option), chose: (name: string) => visit.quests.chose(mission.id, name),
       count: (line: string) => visit.counter.of(line), click: (line: string, by = 1) => visit.counter.click(line, by), enter: (scene: string | null) => words.enter(scene), said: (scene: string, line?: string) => words.said(scene, line),
@@ -163,10 +165,13 @@ async function boot(): Promise<void> {
   const run = new Run<PlayedGame>(mission.id, mission.beats, { visit, keeper, starts, places: Object.fromEntries(Object.keys(mission.places).map((id) => [id, () => open(id)])) });
 
   let town: Open | null = null, lies = 0;
-  const live = (): boolean => run.phase === 'on' || !!town;
+  let covers = 0; const live = (): boolean => (run.phase === 'on' || !!town) && !covers;
+  const covered = async (work: () => Promise<void> | void): Promise<void> => {
+    covers++; dark(true); try { await new Promise((r) => setTimeout(r, 400)); if (!gone) await work(); const t = time; while (!gone && time === t) await new Promise((r) => setTimeout(r, 16)); } finally { covers--; if (!gone && !covers) dark(false); }
+  };
   const roam = async (f: NonNullable<typeof free>): Promise<void> => {
     const g = await open(f.place, f.open), spot = shelf?.getItem('spot'); shelf?.removeItem('spot'); await f.opens?.(g as Game); /* (the page opened again: where he stood, or the nearest place by it that is good to stand on) */ const last = stood; stood = null; const before = last && last.place === goes.place ? f.rise?.(last.at) ?? footing(g, last) : null; g.put((spot && f.spot?.(spot)) || before || f.mark); game = g; haul.free = true; pays(g);
-    town = await Open.begin({ place: f.ground.id, game: g as Game, ground: f.ground, visit, fight: g.fight, input, clock: visit.city.clock, mmo, haul, soon: () => keeper.soon(), menu: (page) => pause.shows(() => page(() => pause.resume())), window: (on) => pause.aside(on), missions: SEEN, zones: ZONES, places: Object.keys(PLACES), mission: (id) => to(id, visit.quests.done(id) ? id : null), goes: (place, spot) => enters(place, spot) }); playing = town.playing;
+    town = await Open.begin({ place: f.ground.id, game: g as Game, ground: f.ground, visit, fight: g.fight, input, clock: visit.city.clock, mmo, haul, soon: () => keeper.soon(), menu: (page) => pause.shows(() => page(() => pause.resume())), window: (on) => pause.aside(on), missions: SEEN, zones: ZONES, places: Object.keys(PLACES), mission: (id) => to(id, visit.quests.done(id) ? id : null), goes: (place, spot) => enters(place, spot), covered }); playing = town.playing;
     one.at(f.sounds?.mission ?? mission.id, run.beats.at(-1)!.id, f.sounds?.place ?? f.place); words.enter(null); /* (what they say after the mission, nobody says before it) */ try { words.street(f.street ?? (!f.sounds && visit.quests.done(mission.id) ? mission.after ?? null : null)); } catch (e) { /* (a scene that is not there yet: nobody speaks, and he can walk all the same) */ console.warn('nobody speaks here:', e); } step('free'); cover();
   };
   /** one tick of it. Beaten, he gets up where he came in; who is down stays down */
@@ -217,7 +222,7 @@ async function boot(): Promise<void> {
   const tick = (): void => {
     time += M.tick; input.update(time); const ends = drift.end === undefined ? Infinity : Math.max(0.15, (drift.end - drift.gone) / 20); drift.speed += Math.max(-2.2 * M.tick, Math.min(1.2 * M.tick, Math.min(drift.to, ends) - drift.speed)); drift.gone += drift.speed * M.tick;
     game?.tick(live() ? playing : null, words.talking || !live());
-    const u = live() ? playing?.use?.() : null; if (u && input.consume('interact')) u.press();
+    /* (not behind the big map: he sees no door there) */ const u = live() && !round.hud.map.on ? playing?.use?.() : null; if (u && input.consume('interact')) u.press();
     const was = run.beat.id; run.tick(M.tick); if (run.beat.id !== was && !live()) playing = null; if (free && game) walks(game);
     if (game && live()) hintsOf(game).tick(M.tick / game.hero.pace); if (game) { haul.tick(M.tick, words.talking || filmed || !live()); tells(); } keeper.tick(M.tick); if (game) belowOf(game)?.tick(M.tick);
   };
@@ -237,7 +242,7 @@ async function boot(): Promise<void> {
     const line = live() ? p?.black : run.phase === 'opens' && behind; if (typeof line === 'string' && line !== onBlack) { onBlack = line; words.told(line); } if (!!line !== behind) { behind = !!line; dark(behind || veiled); document.body.classList.toggle('behind', behind && !!p?.stays); if (behind && p?.stays) pause.ends(); }
     layer.draw(dt); let near = Infinity; for (const e of now.extras) near = Math.min(near, e.nearest?.() ?? Infinity); passer = near < Infinity ? near : null;
     /* (nobody speaks before there is a picture) */ if (!veiled) words.tick(dt, { fight: now.fight.fighting, busy: film, passer }); goal.draw(dt, film || words.talking);
-    offer = p?.offer ? offer + dt : 0; const o = p?.offer && offer > 6 && shown.shows(`offer ${p.offer.text}`) ? p.offer : null, pr = live() && !words.talking ? (film || run.beat.id === 'hatch' ? null : belowOf(now)?.prompt as NonNullable<Playing['prompt']> | null | undefined) ?? p?.prompt ?? null : null, u = (input.device === 'touch' || mission.id !== 'm1') && live() ? p?.use?.() ?? null : null, says = pr ?? (u ? { press: 'interact' as const, text: u.word } : o); more.draw(live() ? p : null, film || words.talking);
+    offer = p?.offer ? offer + dt : 0; const o = p?.offer && offer > 6 && shown.shows(`offer ${p.offer.text}`) ? p.offer : null, pr = live() && !words.talking ? (film || run.beat.id === 'hatch' ? null : belowOf(now)?.prompt as NonNullable<Playing['prompt']> | null | undefined) ?? p?.prompt ?? null : null, u = (input.device === 'touch' || mission.id !== 'm1') && live() && !round.hud.map.on ? p?.use?.() ?? null : null, says = pr ?? (u ? { press: 'interact' as const, text: u.word } : o); more.draw(live() ? p : null, film || words.talking);
     use.hidden = !says || (film && !pr); use.style.setProperty('--far', String(pr?.hold ? pr.far ?? 0 : 0)); use.classList.toggle('pressed-here', input.device === 'touch' && says?.press === 'interact'); if (says) { const caps = press(says.press as Parameters<typeof press>[0], input.device, settings.keys).caps, glass = input.device === 'touch', is = `${caps.join()} ${says.text} ${!!pr?.hold} ${glass}`; if (use.dataset.is !== is) { use.dataset.is = is; use.replaceChildren(...(pr?.hold ? ['Hold '] : []), /* (a finger presses the box itself: no letter) */ ...(glass ? [] : caps).map((c) => Object.assign(document.createElement('kbd'), { textContent: c })), Object.assign(document.createElement('span'), { textContent: says.text })); } if (o && offer > 12) shown.shown(`offer ${o.text}`); }
     const lit = box.draw(film || says || words.talking ? null : hintsOf(now).now, input.device, settings.keys), kit = now.kit.now(); touch(now.hero.hook !== null, lit ? { ...kit, lit: [...kit.lit ?? [], lit] } : kit);
     document.body.classList.toggle('watches', words.talking || film && (p?.hands ?? 'none') === 'none'); if (words.talking || words.saying) document.getElementById('first')?.classList.add('speaks'); document.body.classList.toggle('hurt', f.hp < f.maxHp * 0.99 && !film); ($('hp').firstElementChild as HTMLElement).style.width = `${100 * f.hp / f.maxHp}%`;
@@ -261,7 +266,7 @@ async function boot(): Promise<void> {
       async go(secs: number, fps = 60) { for (let i = 0; i < secs * fps; i++) { frame(1 / fps); if (i % 4 === 3) await new Promise((r) => setTimeout(r)); } } },
   };
   Object.assign(window, { one: now.one });
-  if (free) roam(free).catch((e: unknown) => { if (gone) return; /* (a place that does not open: he is not left before a loading picture, the page opens where the story stands) */ console.error(e); shelf?.removeItem(STAY); if (!anew(e)) again(); }); else { if (goes.fresh) run.forget(); run.begin(goes.at); }
+  if (free) roam(free).catch((e: unknown) => { if (gone) return; /* (a place that does not open, mostly for the network: the page tries the same one again, and tells him in the end. His save stays as it is: he is still there) */ console.error(e); if (!openAgain(e)) again(); }); else { if (goes.fresh) run.forget(); run.begin(goes.at); }
   };
   await comesIn(first, chosen);
   let last = 0; const loop = (at: number): void => { const dt = last ? Math.min(0.1, (at - last) / 1000) : 0; last = at; if (now && !pause.holds()) now.frame(dt); };

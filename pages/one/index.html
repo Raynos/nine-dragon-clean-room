@@ -25,8 +25,9 @@
     window.openAgain = (reason) => {
       if (reason) why = reason; const at = /https?:\/\/\S+/.exec(reason ?? '')?.[0]; if (at) missing.add(at); if (on) return true; on = true;
       const say = (text) => { const w = document.getElementById('wait'); if (w) w.textContent = text; };
-      if (had < 2) { say('Loading'); void rest(300).then(() => Promise.all([...missing].map(comes))).then(() => { try { sessionStorage.setItem(KEY, String(had + 1)); } catch { /* then without */ } location.reload(); }); return true; }
-      document.getElementById('first')?.remove(); document.getElementById('black')?.classList.add('on'); say(`The game does not load. Check your connection and reload the page.${why ? `\n${why}` : ''}`); try { sessionStorage.removeItem(KEY); } catch { /* none */ } return true;
+      /* (without a network the page would not come either: it waits for that, however long) */ const line = async () => { while (!navigator.onLine) { say('No connection. The game goes on when it is back.'); await rest(1000); } say('Loading'); };
+      if (had < 2) { say('Loading'); void rest(300).then(line).then(() => Promise.all([...missing].map(comes))).then(line).then(() => { try { sessionStorage.setItem(KEY, String(had + 1)); } catch { /* then without */ } location.reload(); }); return true; }
+      document.getElementById('first')?.remove(); document.getElementById('black')?.classList.add('on'); say(`The game does not load. Check your connection and try again. Your save is safe.${why ? `\n${why}` : ''}`); document.getElementById('wait')?.append(Object.assign(document.createElement('button'), { textContent: 'Try again', onclick: () => location.reload() })); try { sessionStorage.removeItem(KEY); } catch { /* none */ } return true;
     };
     addEventListener('error', (e) => { const t = e.target, at = t?.src || t?.href; if (root.dataset.shown !== 'yes' && at && (t.tagName === 'SCRIPT' || t.tagName === 'LINK')) window.openAgain(`This file did not come: ${at}`); }, true);
     const bell = setInterval(() => {
