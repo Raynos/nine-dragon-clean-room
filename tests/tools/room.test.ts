@@ -182,6 +182,31 @@ it('gives every second of those turns to the checker, also when an older line ga
   expect(await until(() => isIn().includes('small test'))).toBe(true);
 }, 150_000);
 
+it('gives three tests their turn together while many wait and enough is really free', async () => {
+  const many = { ROOM_CROWD: '4', ROOM_FREE: '9' };
+  start('a', 'strength', 5, many); expect(await until(() => isIn().length === 1)).toBe(true);
+  start('b', 'strength', 4, many); expect(await until(() => isIn().length === 2)).toBe(true);
+  for (const name of ['one', 'two', 'three', 'four']) { start(name, 'types', 3, many); expect(await waits(`${name}, process`)).toBe(true); }
+  const turns = () => list().split('\n').filter((line) => /its turn, after two others/.test(line)).length;
+  expect(await until(() => turns() === 3)).toBe(true); await wait(4); expect(turns()).toBe(3);
+}, 60_000);
+
+it('goes by what the Mac itself has free while nothing is moved to the swap file, less what others were promised', async () => {
+  const tight = { ROOM_OTHERS: '15' };                                        // 20 in all, 4 left over: by the sum 1 GB is free
+  const no = start('no', 'strength', 3, tight); expect(await until(() => log.some((line) => /you are first; 3 GB do not fit yet/.test(line)))).toBe(true); no.kill('SIGKILL');
+  start('yes', 'strength', 3, { ...tight, ROOM_REAL: '8' }); expect(await until(() => isIn().includes('yes'))).toBe(true);
+  start('more', 'strength', 3, { ...tight, ROOM_REAL: '8' }); expect(await until(() => log.some((line) => /8 to be had now, 3 of it promised/.test(line)))).toBe(true);
+  expect(isIn()).toEqual(['yes']);
+}, 60_000);
+
+it('ends one program by its number with all below it, and only if the word is in its command', async () => {
+  const run = (word: string) => spawnSync('python3', ['-I', ROOM, 'end', '--pid', String(mine.pid), '--what', word], { env: env(), encoding: 'utf8' });
+  const mine = spawn('/bin/sh', ['-c', ': my own shake; sleep 71 & sleep 72']), other = spawn('/bin/sh', ['-c', ': my own shake; sleep 73']); runs.push(mine, other); await wait(1);
+  const wrong = run('somebody else'); expect(wrong.status).not.toBe(0); expect(wrong.stderr).toMatch(/Nothing ended/); expect(mine.exitCode ?? mine.signalCode).toBe(null);
+  expect(run('my own shake').stdout).toMatch(/3 of 3 programs ended/);
+  expect(spawnSync('/bin/ps', ['-axo', 'command='], { encoding: 'utf8' }).stdout).not.toMatch(/^sleep 7[12]$/m); expect(other.exitCode ?? other.signalCode).toBe(null);
+}, 60_000);
+
 it('gives no turn while somebody has waited very long', async () => {
   const soon = { ROOM_LONG: '3' };
   start('a', 'strength', 4, soon); expect(await until(() => isIn().length === 1)).toBe(true);

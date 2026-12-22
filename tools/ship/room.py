@@ -3,6 +3,7 @@
 
     room.py take --pid N --gb 4 --kind strength --what "arch, all parts"    waits, and ends when N may start
     room.py less --pid N --gb 2    N, which waits or is in, needs only so much: it keeps its place
+    room.py end --pid N --what W   ends your own program N and all below it, if W stands in its command. Never use pkill.
     room.py drop --pid N          gives N's place back. It also goes when N ends
     room.py run --gb 4 --kind strength [--what W] -- COMMAND    waits, then runs it
     room.py list                  who is in, who waits, and what fits
@@ -76,11 +77,15 @@ def city_runs():
     return any(re.match(r'^\S*python\S* (?:-\S+ )*\S*causes\.py(?!.*\sparts=(?!all\b))', line, re.I) for line in subprocess.run(['/bin/ps', '-axo', 'command='], capture_output=True, text=True, errors='replace').stdout.splitlines())
 
 
+STEADY = 120                            # s without a page moved to the swap file, after which the Mac's own count of free memory holds
+CROWD, AT_ONCE, ROOMY = int(os.environ.get('ROOM_CROWD', 30)), 3, 6        # from so many waiting on, this many tests get their turn together, if so many GB are really free
+
+
 def physical():
-    """(GB of memory that nobody uses at this moment, pages moved to the swap file since the Mac started)"""
+    """(GB of memory that can be had at once: unused, and two thirds of the pages that only mirror files; pages moved to the swap file since the Mac started)"""
     text = subprocess.run(['/usr/bin/vm_stat'], capture_output=True, text=True).stdout
     page, get = int(text.split('page size of ')[1].split()[0]), lambda name: next(int(l.split()[-1].rstrip('.')) for l in text.splitlines() if l.startswith(name))
-    return float(os.environ.get('ROOM_FREE') or (get('Pages free') + get('Pages speculative')) * page / 2**30), get('Swapouts')
+    return float(os.environ.get('ROOM_FREE') or (get('Pages free') + get('Pages speculative') + get('File-backed pages') * 2 / 3) * page / 2**30), get('Swapouts')
 
 
 def swapped():
@@ -145,6 +150,14 @@ def moving(at):
     return time.time() - since < 30
 
 
+def steady():
+    """has nothing been moved to the swap file for two minutes?"""
+    try:
+        with open(os.path.join(folder(), 'swapouts.txt')) as f: count, since = json.load(f)
+    except (OSError, ValueError): return False
+    return time.time() - since > STEADY and physical()[1] <= count
+
+
 def named(one): return bool(one.get('first')) and not one.get('turn')                       # put first by hand
 
 
@@ -198,14 +211,15 @@ def turns(at, some, city):
         if o['state'] == 'in' and o['pid'] not in known and not o.get('door'): others = 0 if of(o) == 'types' else others + 1
     with open(path + '.new', 'w') as f: json.dump([now, others], f)
     os.replace(path + '.new', path)
-    line = [o for o in some if o['state'] == 'waits']; has = next((o for o in line if o.get('turn')), None)
+    line = [o for o in some if o['state'] == 'waits']; all_turns = [o for o in line if o.get('turn')]; has = all_turns[0] if all_turns else None
     whole = city or any(of(o) == 'whole' and (o['state'] == 'waits' or o['gb'] >= LARGE) for o in some)
     due = checker_next(at, some)
-    if has and whole: back(at, has)
+    if has and whole:
+        for o in all_turns: back(at, o)
     elif has and due and not checks(has) and any(o['kind'] == 'types' and checks(o) for o in line): back(at, has); has, others = None, 2   # (given by an older room.py)
-    if has or whole or others < 2 or any(time.time() - o['came'] > LONG for o in line if o['came'] > TURN): return
-    small = min((o for o in line if o['kind'] == 'types'), key=lambda o: (0, o['came'], 0) if due and checks(o) else (2 if checks(o) else 1, o['gb'], o['came']), default=None)
-    if small: small.update(was='types', began=small['came'], kind='whole', came=TURN, turn=True, first='its turn, after two others'); write(at, small)
+    many = AT_ONCE if len(line) >= CROWD and physical()[0] >= ROOMY else 1; given = sum(1 for o in line if o.get('turn'))
+    if given >= many or whole or others < 2 or any(time.time() - o['came'] > LONG for o in line if o['came'] > TURN): return
+    for small in sorted((o for o in line if o['kind'] == 'types'), key=lambda o: (0, o['came'], 0) if due and checks(o) else (2 if checks(o) else 1, o['gb'], o['came']))[:many - given]: small.update(was='types', began=small['came'], kind='whole', came=TURN, turn=True, first='its turn, after two others'); write(at, small)
 
 
 def order(one):
@@ -229,6 +243,12 @@ def fits(some, ps, mem):
     total = float(os.environ.get('ROOM_TOTAL') or int(subprocess.run(['/usr/sbin/sysctl', '-n', 'hw.memsize'], capture_output=True, text=True).stdout) / 2**30)
     others = float(os.environ.get('ROOM_OTHERS') or sum(gb for pid, gb in mem.items() if pid not in taken))
     idle = 0 if swapped() > FULL or city_runs() else swapped() / 2
+    # What programs were given and what lies in the swap file since long ago both stand in that sum. While nothing is being moved
+    # there, the Mac's own count is the truer one: what can be had now, without what those in the line were promised and do not hold yet.
+    really = float(os.environ.get('ROOM_REAL') or ('ROOM_OTHERS' not in os.environ and steady() and physical()[0]) or 0)
+    if really:
+        owed = sum(max(0, o['gb'] - o['holds']) for o in some if o['state'] == 'in')
+        if really - owed - SPARE > total - SPARE - others - claimed + idle: return really - owed - SPARE, f'{total:.0f} GB in all, {really:.0f} to be had now, {owed:.0f} of it promised to those in it, {SPARE} left over'
     return total - SPARE - others - claimed + idle, f'{total:.0f} GB in all, {others:.0f} outside the line, {claimed:.0f} for those in it, {SPARE} left over' + (f', {idle:.0f} idle in the swap file' if idle >= .5 else '')
 
 
@@ -447,6 +467,23 @@ def under(pid, top, ps):
     return False
 
 
+def end(pid, word):
+    """ends one program and all below it, by its number, and only if `word` stands in its command: an old number may be another's by now"""
+    ps = programs(); command = subprocess.run(['/bin/ps', '-ww', '-o', 'command=', '-p', str(pid)], capture_output=True, text=True, errors='replace').stdout.strip()
+    if pid not in ps or not command: sys.exit(f'no program {pid}')
+    if len(word) < 4 or word not in command: sys.exit(f'process {pid} is: {command[:200]}\nNothing ended. Is it yours? Then say --what with a word out of that command, four letters or more.')
+    if under(os.getpid(), pid, ps): sys.exit(f'you yourself run below process {pid}. Nothing ended.')
+    tree = [p for p in ps if under(p, pid, ps)]; born = {p: ps[p][1] for p in tree}
+    for p in tree:
+        try: os.kill(p, 15)
+        except (ProcessLookupError, PermissionError): pass
+    for _ in range(25):
+        time.sleep(.2); now = programs(); dead = {int(l.split()[0]) for l in subprocess.run(['/bin/ps', '-axo', 'pid=,stat='], capture_output=True, text=True).stdout.splitlines() if l.split()[1].startswith('Z')}   # (ended, but its starter has not looked yet)
+        left = [p for p in tree if now.get(p, (0, ''))[1] == born[p] and p not in dead]
+        if not left: break
+    print(f'{len(tree) - len(left)} of {len(tree)} programs ended: {command[:120]}' + (f". Still there: {', '.join(map(str, left))}" if left else ''))
+
+
 def ask(peak):
     """what to ask for after such a peak: a third more, in halves of a GB"""
     return max(.5, -(-peak * 4 / 3 // .5) * .5)
@@ -483,7 +520,7 @@ def main():
     rest = sys.argv[1:]; command = []
     if '--' in rest: command = rest[rest.index('--') + 1:]; rest = rest[:rest.index('--')]
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('do', choices=['take', 'drop', 'run', 'list', 'first', 'peaks', 'less']); p.add_argument('--pid', type=int); p.add_argument('--gb', type=float, default=4)
+    p.add_argument('do', choices=['take', 'drop', 'run', 'list', 'first', 'peaks', 'less', 'end']); p.add_argument('--pid', type=int); p.add_argument('--gb', type=float, default=4)
     p.add_argument('--kind', choices=KINDS, default='strength'); p.add_argument('--what', default=''); p.add_argument('--small', action='store_true'); p.add_argument('--with-starter', action='store_true')
     a = p.parse_args(rest)
     if a.do == 'list': return show()
@@ -496,6 +533,7 @@ def main():
     if not a.pid: p.error('which --pid?')
     if a.do == 'drop': return drop(a.pid)
     if a.do == 'less': return less(a.pid, a.gb)
+    if a.do == 'end': return end(a.pid, a.what)
     if a.do == 'first': return go_first(a.pid, a.what)
     take(a.pid, a.gb, a.kind, a.what, a.small, a.with_starter)
 

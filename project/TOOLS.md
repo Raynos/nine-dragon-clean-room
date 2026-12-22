@@ -17,7 +17,8 @@ they fit into the build Mac's memory: `tools/ship/room.py`. `timing.mjs`, `test.
 - **Order:** the whole city, then strength runs, pages and films, type checks and tests. Whoever has
   waited 10 minutes goes by arrival, before all but the whole city. After every two other runs a
   test gets a turn, by turns the smallest and the checker's oldest (3 GB at most; keep it under 4
-  minutes), unless somebody has waited 25 minutes. The checker's are known by their name: it begins
+  minutes), unless somebody has waited 25 minutes. With 30 waiting and 6 GB really free, three get
+  that turn together. The checker's are known by their name: it begins
   "the checker" or "tests: checker".
 - **Starting again:** a run that is ended while it waits, and started again within ten minutes under
   exactly the same name, keeps the time it had already waited. When the rules here change, whoever
@@ -32,6 +33,9 @@ they fit into the build Mac's memory: `tools/ship/room.py`. `timing.mjs`, `test.
   and whoever asked for more than 20 GB may hold it.
   `room.py peaks` shows what finished runs held at most and what to ask for: a third more.
   `room.py less --pid N --gb 2` lets a run that waits or runs ask for less, and it keeps its place.
+- **Free memory** is what the Mac itself can give at once, less what those in the line were promised
+  and do not hold yet, less 4 GB. If anything was moved to the swap file in the last two minutes, the
+  sum of all programs counts instead, which is stricter.
 - **Free disk:** under 15 GB no pages, films or joins of the city get in, and the others pass them.
   Only a join put first by hand may still go in. Under 12 GB nobody gets in, nor while memory is
   being moved to the swap file.
@@ -55,6 +59,11 @@ they fit into the build Mac's memory: `tools/ship/room.py`. `timing.mjs`, `test.
 
 - Node 24 comes from nvm: `nvm use 24`. The publishing machine uses 24.24.0 exactly, because
   the old game must come out byte for byte the same (`tools/dead-drop.ts`).
+- **End only your own programs, one by one, by number:**
+  `python3 tools/ship/room.py end --pid N --what "a word of its command"`. Never `pkill` or `killall`:
+  on macOS `pkill -f X -u 501` takes everything after X as further patterns, and 501 is in the path
+  of every scratch folder. On 22 December that ended a run of nine minutes on the whole city
+  and 28 that waited.
 - This Mac has no `timeout` command: with errors hidden, `timeout 40 grep …` looks like a search that
   found nothing. Give the time limit to the tool that starts the command.
 - **Firefox 162 and WebKit 27.2, the engine of Safari, open six of our pages:** `tools/engines.mjs`,
