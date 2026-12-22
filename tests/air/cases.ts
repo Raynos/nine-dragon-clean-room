@@ -73,6 +73,8 @@ export const BROKEN: Case[] = [
   { name: 'the same street in pieces of 70 cm, each lapped over the next', why: /too thin|too far out/, draw: (s) => { towers(s, 40, 20); step(160, (i) => s.box(-40.1 + i * 0.5, -39.4 + i * 0.5, i % 2 ? 20 : 19.8, i % 2 ? 20.2 : 20, -3, 3)); } },
   { name: 'a street of 30 m, 20 cm thick, in pieces of 1 m, held at one end', why: /too thin|too far out/, draw: (s) => { s.land().box(-10, 0, -1, 30, -5, 5); step(30, (i) => s.box(i, i + 1, 19.8, 20, -3, 3)); } },
   { name: 'a tower of 40 storeys on a deck 10 cm thick, between two walls', why: /too thin/, draw: (s) => { towers(s, 6.5, 20, 7); s.box(-7, 7, 20, 20.1, -6, 6); step(40, (i) => s.box(-6, 6, 20.1 + i * 3.5, 23.6 + i * 3.5, -6, 6)); } },
+  { name: 'the same tower on the same deck, between walls that go on past it', why: /too thin/, draw: (s) => { towers(s, 8, 60, 8); s.box(-9, 9, 30, 30.1, -6, 6).box(-6, 6, 30.1, 190, -6, 6); } },
+  { name: 'three storeys on a deck 10 cm thick, between walls that go on past it', why: /too thin/, draw: (s) => { towers(s, 8, 60, 8); s.box(-9, 9, 30, 30.1, -6, 6).box(-6, 6, 30.1, 42.1, -6, 6); } },
   { name: 'the same tower on the same deck, laid in tiles of 1 m', why: /too thin/, draw: (s) => { towers(s, 6.5, 20, 7); step(14, (i) => step(12, (k) => s.box(-7 + i, -6 + i, 20, 20.1, -6 + k, -5 + k))); step(40, (i) => s.box(-6, 6, 20.1 + i * 3.5, 23.6 + i * 3.5, -6, 6)); } },
   { name: 'a tower of 40 storeys on a deck 10 cm thick, on four piers', why: /too thin/, draw: (s) => { s.land(); for (const x of [-9, 9]) for (const z of [-9, 9]) s.box(x - 1, x + 1, -1, 12, z - 1, z + 1); s.box(-10, 10, 12, 12.1, -10, 10); step(40, (i) => s.box(-7, 7, 12.1 + i * 3.5, 15.6 + i * 3.5, -7, 7)); } },
   { name: 'a corner that is no number', why: /floats/, draw: (s) => { s.land().box(-5, 5, -1, 12, -5, 5); s.heap.triangles([0, 5, 0, NaN, 5, 0, 1, 6, 0]); } },
@@ -107,6 +109,7 @@ export const HONEST: Case[] = [
   { name: 'a street of 80 m, 20 cm thick, in pieces of 1 m, with a wall under every 10 m', draw: (s) => { towers(s, 40, 20); step(80, (i) => s.box(-40 + i, -39 + i, 19.8, 20, -3, 3)); step(7, (i) => s.box(-30.3 + i * 10, -29.7 + i * 10, -1, 19.8, -3, 3)); } },
   { name: 'a tower of 40 storeys on a deck 2 m thick, between two walls', draw: (s) => { towers(s, 6.5, 20, 7); s.box(-7, 7, 20, 22, -6, 6); step(40, (i) => s.box(-6, 6, 22 + i * 3.5, 25.5 + i * 3.5, -6, 6)); } },
   { name: 'a tower of 40 storeys with a 10 cm floor under each, one on another', draw: (s) => { s.land().box(-6, 6, -1, 4, -6, 6); step(40, (i) => s.box(-6.5, 6.5, 4 + i * 3.6, 4.1 + i * 3.6, -6.5, 6.5).box(-6, 6, 4.1 + i * 3.6, 7.6 + i * 3.6, -6, 6)); } },
+  { name: 'the same tower on 2 m, between walls that go on past it', draw: (s) => { towers(s, 8, 60, 8); s.box(-9, 9, 30, 32, -6, 6).box(-6, 6, 32, 192, -6, 6); } },
   { name: 'a tower of 40 storeys over a gap, on a 10 cm deck, standing on both walls', draw: (s) => { towers(s, 4, 20, 7); s.box(-9, 9, 20, 20.1, -6, 6); step(40, (i) => s.box(-8, 8, 20.1 + i * 3.5, 23.6 + i * 3.5, -6, 6)); } },
   { name: 'a house of three storeys on a deck 30 cm thick, over 8 m', draw: (s) => { towers(s, 4, 20, 5); s.box(-5, 5, 20, 20.3, -5, 5).box(-3.5, 3.5, 20.3, 30.8, -4, 4); } },
   { name: 'a truss of 51 m whose bars are 72 cm thick', draw: (s) => { towers(s, 24, 20); for (const z of [-3, 3]) { for (const y of [20.3, 25]) s.bar([-25.5, y, z], [25.5, y, z], 0.72); step(9, (i) => s.bar([-24 + i * 6, 20.3, z], [-24 + i * 6, 25, z], 0.4)); step(8, (i) => s.bar([-24 + i * 6, i % 2 ? 25 : 20.3, z], [-18 + i * 6, i % 2 ? 20.3 : 25, z], 0.48)); } s.box(-25.5, 25.5, 25, 25.5, -3.4, 3.4); } },
@@ -114,4 +117,4 @@ export const HONEST: Case[] = [
   { name: 'a bolt sunk whole into a wall', draw: (s) => s.land().box(-5, 5, -1, 20, -5, 5).box(1, 1.8, 9, 9.8, 1, 1.8) },
 ];
 /** places and turns: whole metres, odd ones, and turned */
-export const SPOTS: readonly [number, number, number][] = [[0, 0, 0], [2, 2, 0], [1.37, -0.61, 0], [-201.3, 77.7, 0.3], [133.1, -240.9, Math.PI / 4]];
+export const SPOTS: readonly [number, number, number][] = [[0, 0, 0], [2, 2, 0], [1.37, -0.61, 0], [-201.3, 77.7, 0.3], [133.1, -240.9, Math.PI / 4], [-3.54, -2.59, 1.19], [0.7, 3.1, 0.52]];

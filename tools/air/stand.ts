@@ -480,7 +480,7 @@ export function check(shapes: Shapes, ask: Ask = {}): Report {
       const s = done[i], l = by[s]; if (l < 0) continue; const t = L[l * 4] === s ? L[l * 4 + 1] : L[l * 4], on = L[l * 4 + 2] === 1 && !spot[l * 8 + 3] && T[s * N + 3] >= T[t * N + 3] - 0.01; let far = bore[s];
       // within one column: s stands on t beside what t stands on, with a gap between the two. The nearest of the things under t counts
       if (on && !far) {
-        let least = Infinity, to = 0; for (let e = deg[t]; e < deg[t + 1] && least > 0.1; e++) { const u = nb[e], b = u * 8, r = other[e]; if (L[u * 4 + 2] !== 1 || spot[b + 3] || T[r * N + 3] > T[t * N + 3] - 0.01 || T[r * N + 2] > T[t * N + 2] - 0.001) continue; const d = between(l, u); if (d < least) { least = d; to = b; } }
+        let least = Infinity, to = 0; for (let e = deg[t]; e < deg[t + 1] && least > 0.1; e++) { const u = nb[e], b = u * 8, r = other[e]; if (L[u * 4 + 2] !== 1 || spot[b + 3] || r === s || T[r * N + 2] > T[t * N + 2] - 0.001) continue; const d = between(l, u); if (d < least) { least = d; to = b; } }
         if (least > 0.1 && least < Infinity) far = Math.max(least, Math.hypot(spot[l * 8] - spot[to], spot[l * 8 + 2] - spot[to + 2]));
       }
       bend[t] += load[s] * far + (on ? 0 : bend[s]);
