@@ -6,7 +6,7 @@ import { Place } from '../../src/core/place';
 import { AIR, Air, Breath, Lamp } from '../../src/drains/air';
 import { DrainBot, FORKS, type Seen } from '../../src/drains/bot';
 import { type Cue, DrainGame } from '../../src/drains/game';
-import { buildDrains, DRAIN_AIR, ROOMS, SHAFT, TOP } from '../../src/drains/ground';
+import { buildDrains, DRAIN_AIR, GRATE, RAGS, ROOMS, SHAFT, TOP } from '../../src/drains/ground';
 import { M } from '../../src/metrics';
 import { CodePad } from '../../src/move/climb-bot';
 import { Climber } from '../../src/move/climber';
@@ -42,7 +42,7 @@ class Walk {
 const mid = (r: { x0: number; x1: number; z0: number; z1: number }) => ({ x: (r.x0 + r.x1) / 2, z: (r.z0 + r.z1) / 2 });
 
 /** he plays by the flame, or by something less, until he is at the shaft */
-function byTheFlame(read: (lamp: Lamp) => Seen, secs = 150): { hero: Climber; game: DrainGame; bot: DrainBot; cues: Cue[]; least: number } {
+function byTheFlame(read: (lamp: Lamp) => Seen, secs = 170): { hero: Climber; game: DrainGame; bot: DrainBot; cues: Cue[]; least: number } {
   const hero = new Climber(place, { x: 0, y: TOP + 0.05, z: 2 }, 0, built.catches), game = new DrainGame(hero, (at, facing) => hero.teleport(at, facing)), bot: DrainBot = new DrainBot(game, () => read(game.lamp)), cues: Cue[] = []; let least = 1;
   for (let t = 0; t < secs && hero.pos.x < SHAFT.x0 - 4; t += M.tick) { bot.think(LOOK); hero.tick(game.hands(bot.pad), LOOK); game.tick(M.tick, bot.hands); place.phys.step(); cues.push(...game.cues.splice(0)); least = Math.min(least, game.breath.left / AIR.breath); }
   return { hero, game, bot, cues, least };
@@ -85,6 +85,26 @@ describe('the flame', () => {
       expect(stays.breath.gone).toBe(true);
     });
   }
+  it('stands up and leans away from the grating, before he has to choose; he says so once', () => {
+    const at = { ...GRATE.stand, y: TOP + 0.05 }, h = air.at({ ...at, y: TOP + HAND }); expect(h.bad).toBe(0);
+    // out of the wall, and hardly along it
+    expect(h.x * AIR.lean * 180 / Math.PI).toBeGreaterThan(30); expect(Math.abs(h.z)).toBeLessThan(0.05);
+    // and a few steps on it burns straight
+    expect(Math.hypot(air.at({ x: 0, y: TOP + HAND, z: -11 }).x, air.at({ x: 0, y: TOP + HAND, z: -11 }).z)).toBeLessThan(0.15);
+    // (the button counts from when it is pressed after its words are there)
+    const hero = new Climber(place, at, 0, built.catches), game = new DrainGame(hero, () => {}), cues: Cue[] = []; expect(game.goal).toContain('grating');
+    for (let t = 0; t < 6; t += M.tick) { hero.tick(new CodePad(), LOOK); game.tick(M.tick, { held: () => t > 0.5, hit: () => false }); place.phys.step(); cues.push(...game.cues.splice(0)); }
+    expect(cues).toEqual(['air']); expect(game.goal).toBe('Find the good air.');
+  });
+  it('and the cloth at each mouth says the same: blown out of the good one, hanging at the wrong ones', () => {
+    // (the way out of a tunnel into the room before it)
+    const OUT: Record<string, readonly [number, number, boolean]> = { '-5.7': [1, 0, false], '5.7': [-1, 0, true], '1.3': [1, 0, false], '14.7': [-1, 0, true], north: [0, -1, false] };
+    for (const { at, long, across } of RAGS) {
+      if (across === 'y') continue;
+      const [x, z, good] = OUT[at.z > 56 ? 'north' : String(at.x)], h = air.at({ ...at, y: at.y - long / 2 });
+      if (good) expect(h.x * x + h.z * z, `cloth at ${at.x}, ${at.z}`).toBeGreaterThan(0.6); else expect(Math.hypot(h.x, h.z), `cloth at ${at.x}, ${at.z}`).toBeLessThan(0.02);
+    }
+  });
   it('slows him and makes him cough while it is blue, and lets him run again in good air', () => {
     const b = new Breath(); expect(b.pace).toBe(1);
     let coughs = 0, slowest = 1; for (let t = 0; t < 6; t += M.tick) { b.tick(M.tick, 0.8); if (b.coughs) coughs++; slowest = Math.min(slowest, b.pace); }

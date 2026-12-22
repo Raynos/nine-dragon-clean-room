@@ -5,14 +5,14 @@ import { M } from '../metrics';
 import { CodePad } from '../move/climb-bot';
 import type { Hands } from '../play/ask';
 import type { DrainGame } from './game';
-import { BOTTOM, RINGS, RUNGS, SHAFT } from './ground';
+import { BOTTOM, GRATE, RINGS, RUNGS, SHAFT } from './ground';
 
 /** what he may know of the flame */
 export interface Seen { x: number; z: number; tall: number }
 interface Way { name: string; door: readonly [number, number]; end: readonly [number, number] }
 /** the openings he sees at each fork. Which one is right is not said here */
 export const FORKS: readonly { stand: readonly [number, number]; ways: readonly Way[] }[] = [
-  { stand: [0, 7], ways: [{ name: 'west', door: [-6, 7], end: [-32, 7] }, { name: 'east', door: [6, 7], end: [9.5, 7] }] },
+  { stand: [0, 3.6], ways: [{ name: 'west', door: [-6, 7], end: [-32, 7] }, { name: 'east', door: [6, 7], end: [9.5, 7] }] },
   { stand: [9.6, 50.6], ways: [{ name: 'pit', door: [1.5, 51], end: [-31, 51] }, { name: 'north', door: [8, 57], end: [8, 87] }, /* close to the wall: water falls in the middle */ { name: 'shaft', door: [15, 50.05], end: [37, 50.05] }] },
 ];
 const SMALL = 0.75;
@@ -33,6 +33,8 @@ export class DrainBot {
   think(look: Look): void { this.pad.now += M.tick; this.look = look; this.pad.world(0, 0, look); this.pressing = false; if (this.game.breath.coughs) this.coughs++; if (this.plan.next().done) this.done = true; }
 
   private *stand(secs: number): Generator<void> { for (let t = 0; t < secs; t += M.tick) yield; }
+  /** he stands, and looks to one side and to the other */
+  private *round(): Generator<void> { const { yaw } = this.look; for (let t = 0; t < 3; t += M.tick) { this.look.yaw = yaw + 0.5 * Math.sin((2 * Math.PI * t) / 3); yield; } this.look.yaw = yaw; }
   /** true once he is there; false when the flame got small on the way, or he had no more time */
   private *to([x, z]: readonly [number, number], heed: boolean | 'late' = false, most = 40, near = 0.35): Generator<void, boolean> {
     for (let t = 0; t < most; t += M.tick) {
@@ -44,9 +46,14 @@ export class DrainBot {
     return false;
   }
   private *go(): Generator<void> {
+    if (this.game.hero.pos.z < -1) {
+      this.doing = 'holds the lamp to the grating'; yield* this.to([GRATE.stand.x, GRATE.stand.z], false, 12, 0.3); yield* this.stand(0.6);
+      for (let t = 0; t < 4 && !this.game.knows; t += M.tick) { this.pressing = true; yield; }
+      yield* this.stand(2.4); yield* this.to([0, 0], false, 12);
+    }
     // (put down at the shaft, he has no forks to choose at)
     if (this.game.hero.pos.x < SHAFT.x0 - 6) for (const { stand, ways } of FORKS) {
-      this.doing = 'looks at the flame'; yield* this.to(stand); yield* this.stand(1.6);
+      this.doing = 'looks at the flame'; yield* this.to(stand); yield* this.round();
       const s = this.read(), way = (w: Way): number => { const dx = w.door[0] - stand[0], dz = w.door[1] - stand[1]; return this.first.includes(w.name) ? 9 : -(dx * s.x + dz * s.z) / Math.hypot(dx, dz); };
       for (const w of [...ways].sort((a, b) => way(b) - way(a))) {
         this.doing = `goes ${w.name}`; yield* this.to(w.door);

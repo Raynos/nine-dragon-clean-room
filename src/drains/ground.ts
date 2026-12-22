@@ -6,6 +6,8 @@
 //        the pit (wrong) -- hub ----- right ----- head [shaft] ---- the iron door
 //                            |
 //        wrong ---- start ---+ right
+//                     |
+//                    kerb: a grating in its wall, where he learns what the flame does before he has to choose
 //
 // At a fork the tunnels go off to the sides, never straight on: a flame that is blown at the lens looks upright.
 import type { Anchor, Vec } from '../core/hook';
@@ -13,6 +15,7 @@ import type { Solid, Tone } from '../core/place';
 import type { HoldFace, Water } from '../move/catches';
 import type { Built } from '../page/ground';
 import type { AirPlan } from './air';
+import type { Hung } from './rag';
 
 /** the tunnels' floor, the shaft's, and the rock's foot and top */
 export const TOP = 100, BOTTOM = 60;
@@ -26,7 +29,7 @@ export const SHAFT = { x0: 40, x1: 52, z0: 45, z1: 56 }, RUNGS = { x: SHAFT.x0, 
 export const LADDER: HoldFace = { id: 'rungs', x: RUNGS.x, z: RUNGS.z, nx: 1, nz: 0, half: RUNGS.half, y0: BOTTOM + 0.6, y1: TOP };
 export const DOOR: Vec = { x: 61, y: BOTTOM, z: 50.5 };
 export const ROOMS = {
-  start: room(-5, 5, 0, 10, TOP, TOP + 4),
+  start: room(-5, 5, 0, 10, TOP, TOP + 4), kerb: room(-3, 3, -14, 0, TOP, TOP + 3.4),
   wrong1: room(-33, -5, 5.5, 8.5), right1: room(5, 11, 5.5, 8.5), bend: room(8, 11, 8.5, 46),
   hub: room(2, 14, 46, 56, TOP, TOP + 5),
   north: room(6.5, 9.5, 56, 88),
@@ -37,6 +40,8 @@ export const ROOMS = {
   shaft: room(SHAFT.x0, SHAFT.x1, SHAFT.z0, SHAFT.z1, BOTTOM, TOP + 12),
   way: room(SHAFT.x1, DOOR.x, 48, 53, BOTTOM),
 } as const;
+/** The grating: good air blows out of it. Where he stands to hold the lamp to it */
+export const GRATE = { x: ROOMS.kerb.x0, y: TOP + 1.25, z: -6, half: 0.6, high: 0.5, stand: { x: ROOMS.kerb.x0 + 0.95, y: TOP, z: -6.1 } };
 /** under the rungs, so that a slip from high up ends in water */
 export const SUMP: Water = { id: 'sump', x0: SHAFT.x0, x1: SHAFT.x0 + 5.5, z0: 48.6, z1: 52.4, top: BOTTOM - 0.25, floor: BOTTOM - 3.6 };
 
@@ -55,11 +60,21 @@ export const DRAIN_AIR: AirPlan = {
     // it lies in the pit like water in a bath: yellow at the top of the steps, blue half way down, none left on the floor
     { min: { x: ROOMS.pit.x0, y: PIT - 1, z: 47 }, max: { x: EDGE, y: TOP + 3.2, z: 55 }, along: 'y', a: TOP + 1.5, b: PIT + 1.2 },
   ],
+  vents: [{ at: { x: GRATE.x, y: GRATE.y, z: GRATE.z }, x: 1, z: 0, reach: 1.9 }],
+  still: [{ ...pocket(ROOMS.wrong1, 'x', -5, -5.6) }, { ...pocket(ROOMS.north, 'z', 56, 56.6) }, { min: { x: ROOMS.pit.x0, y: PIT - 1, z: 47 }, max: { x: ROOMS.landing.x1, y: TOP + 3.2, z: 55 }, along: 'x', a: 2, b: 1.4 }],
   // up out of the shaft, along the right tunnels, and out through the start's roof
-  draught: [{ x: 46, y: BOTTOM, z: 50.5 }, { x: 45, y: TOP + 1, z: 50.8 }, { x: 7, y: TOP + 1, z: 51 }, { x: 9.4, y: TOP + 1, z: 44 }, { x: 9.5, y: TOP + 1, z: 7.2 }, { x: 5, y: TOP + 1, z: 7 }, { x: -2, y: TOP + 1, z: 6.5 }],
+  draught: [{ x: 46, y: BOTTOM, z: 50.5 }, { x: 45, y: TOP + 1, z: 50.8 }, { x: 7, y: TOP + 1, z: 51 }, { x: 9.4, y: TOP + 1, z: 44 }, { x: 9.5, y: TOP + 1, z: 7.2 }, { x: 5, y: TOP + 1, z: 6.9 }, { x: 0, y: TOP + 1, z: 4.4 }, { x: -2.5, y: TOP + 1, z: 3.6 }],
   // water falls through a grating here, on the way along the right tunnel's middle: he can go round it
   drips: [{ min: { x: 20, y: TOP, z: 50.6 }, max: { x: 21.4, y: TOP + 3.2, z: 52.5 } }],
 };
+
+/** Torn cloth at both sides of every mouth he has to choose from, and one on the grating's bars. All alike: the air makes the difference */
+export const RAGS: readonly Hung[] = [
+  ...[-5.7, 5.7].flatMap((x) => [5.95, 8.05].map((z): Hung => ({ at: { x, y: TOP + 3.1, z }, across: 'z', long: 1.35, wide: 0.42 }))),
+  ...[1.3, 14.7].flatMap((x) => [49.95, 52.05].map((z): Hung => ({ at: { x, y: TOP + 3.1, z }, across: 'z', long: 1.35, wide: 0.42 }))),
+  ...[6.95, 9.05].map((x): Hung => ({ at: { x, y: TOP + 3.1, z: 56.7 }, across: 'x', long: 1.35, wide: 0.42 })),
+  ...[[0.42, 0.52], [-0.3, 0.3]].map(([up, z]): Hung => ({ at: { x: GRATE.x + 0.09, y: GRATE.y + up, z: GRATE.z + z }, across: 'y', long: 0.85, wide: 0.24 })),
+];
 
 /** Rock with the rooms cut out of it: every piece goes from the foot up to a floor, or from a ceiling to the top. */
 function cut(rooms: readonly Room[], out: Room): Solid[] {
@@ -78,15 +93,15 @@ export function buildDrains(): Built {
   const steps = Array.from({ length: STEPS }, (_, i) => room(EDGE - (i + 1) * TREAD, EDGE - i * TREAD, 49.5, 52.5, TOP - (i + 1) * RISE));
   // (the first that holds a spot is it: the sump before the shaft)
   const sump: Room = { x0: SUMP.x0, x1: SUMP.x1, z0: SUMP.z0, z1: SUMP.z1, floor: SUMP.floor, ceil: ROOMS.shaft.ceil };
-  const solids = cut([sump, ...Object.values(ROOMS), ...steps], { x0: -36, x1: 64, z0: -3, z1: 91, floor: 0, ceil: 0 });
+  const solids = cut([sump, ...Object.values(ROOMS), ...steps], { x0: -36, x1: 64, z0: -17, z1: 91, floor: 0, ceil: 0 });
   for (const { y, z0, z1 } of LEDGES) solids.push({ tone: 'floor', x: SHAFT.x0 + 1.4, y: y - 0.2, z: (z0 + z1) / 2, hx: 1.4, hy: 0.2, hz: (z1 - z0) / 2 });
   const anchors: Anchor[] = RINGS.map((r, i) => ({ id: `drain-${i}`, x: r.at.x + 0.5, y: r.stand.y + 4, z: r.at.z, land: { ...r.stand, x: r.stand.x + 0.2 } }) as Anchor);
   const holds: HoldFace[] = [LADDER];
   const at = (id: string, name: string, x: number, y: number, z: number, facing: number) => ({ id, name, at: { x, y: y + 0.05, z }, facing });
   return {
-    geo: { solids, anchors, updrafts: [], labels: [], spawn: { x: 0, y: TOP + 0.05, z: 2 } },
-    land: { height: () => FOOT + 0.5, x0: -48, z0: -16, x1: 80, z1: 112 },
+    geo: { solids, anchors, updrafts: [], labels: [], spawn: { x: 0, y: TOP + 0.05, z: -11.5 } },
+    land: { height: () => FOOT + 0.5, x0: -48, z0: -30, x1: 80, z1: 112 },
     catches: { holds, waters: [SUMP] },
-    stations: [at('start', 'With the lamp', 0, TOP, 2, 0), at('fork', 'The second fork', 9.5, TOP, 46.5, 0), at('pit', 'Over the pit', 1.2, TOP, 51, -Math.PI / 2), at('shaft', 'The top of the shaft', 37, TOP, 50.5, Math.PI / 2), at('foot', 'The foot of the shaft', 48.2, BOTTOM, 55.2, -Math.PI / 2)],
+    stations: [at('start', 'With the lamp', 0, TOP, -11.5, 0), at('first', 'The first fork', 0, TOP, 2, 0), at('fork', 'The second fork', 9.5, TOP, 46.5, 0), at('pit', 'Over the pit', 1.2, TOP, 51, -Math.PI / 2), at('shaft', 'The top of the shaft', 37, TOP, 50.5, Math.PI / 2), at('foot', 'The foot of the shaft', 48.2, BOTTOM, 55.2, -Math.PI / 2)],
   };
 }

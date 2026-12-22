@@ -6,13 +6,15 @@ import type { Climber } from '../move/climber';
 import { Asking, type Hands } from '../play/ask';
 import { AIR, Air, Breath, Lamp } from './air';
 import { Descent } from './down';
-import { DRAIN_AIR, LADDER, RINGS, RUNGS, SHAFT, TOP } from './ground';
+import { DRAIN_AIR, GRATE, LADDER, RINGS, RUNGS, SHAFT, TOP } from './ground';
 
 /** where he holds the lamp, over his feet; and his mouth (m) */
 const LAMP = 1.3, MOUTH = 1.55;
 /** near enough to a ring to tie, and seconds it takes */
 const REACH = 1.5, TIE = 1.4;
-export type Cue = 'blue' | 'out' | 'lit' | 'tied' | 'come' | 'fell' | 'through' | 'cough';
+/** seconds he holds the lamp to the grating */
+const HOLDS = 1.1;
+export type Cue = 'blue' | 'out' | 'lit' | 'tied' | 'come' | 'fell' | 'through' | 'cough' | 'air';
 
 /** his own pad, with less in it when he has less breath */
 class Short implements Controls {
@@ -26,6 +28,8 @@ class Short implements Controls {
 export class DrainGame {
   readonly air = new Air(DRAIN_AIR); readonly lamp = new Lamp(); readonly breath = new Breath(); readonly people = new Descent();
   readonly tied = new Set<number>();
+  /** he has held the lamp to the grating, and seen what air does to it */
+  knows = false;
   /** the press that is offered now */
   asking: Asking | null = null; private asks = '';
   /** no foe is near him */
@@ -45,7 +49,7 @@ export class DrainGame {
     const { hero, people } = this, n = this.tied.size;
     if (people.through === people.people.length) return 'Twenty-eight are down. The rest will follow.';
     if (people.running) return 'Stand and watch them come.';
-    return hero.pos.x > SHAFT.x0 - 6 || hero.pos.y < TOP - 4 ? `Tie a rope at each of the four rings: ${n} of 4.` : 'Find the good air.';
+    return hero.pos.x > SHAFT.x0 - 6 || hero.pos.y < TOP - 4 ? `Tie a rope at each of the four rings: ${n} of 4.` : !this.knows && hero.pos.z < 0 ? 'Hold your lamp to the grating.' : 'Find the good air.';
   }
 
   /** once a tick, after he has moved */
@@ -69,13 +73,15 @@ export class DrainGame {
   get next(): number { return RINGS.findIndex((_, i) => !this.tied.has(i)); }
   /** the ring he can reach and has not tied */
   get ring(): number { const { hero } = this, p = hero.pos; return hero.grounded ? RINGS.findIndex((r, i) => !this.tied.has(i) && Math.abs(p.y - r.stand.y) < 0.6 && Math.hypot(p.x - r.stand.x, p.z - r.stand.z) < REACH) : -1; }
+  /** he stands before the grating */
+  get grate(): boolean { const { hero } = this, p = hero.pos; return hero.grounded && !this.knows && Math.abs(p.y - TOP) < 0.5 && Math.hypot(p.x - GRATE.stand.x, p.z - GRATE.stand.z) < 1.1; }
   /** he stands over the rungs, and can turn round and go down them */
   get over(): boolean { const { hero } = this, p = hero.pos; return hero.grounded && hero.st === 'move' && Math.abs(p.y - TOP) < 0.5 && p.x > SHAFT.x0 - 1.4 && Math.abs(p.z - RUNGS.z) < RUNGS.half + 0.4; }
   private offer(here: ReturnType<Air['at']>, hands: Hands, dt: number): void {
-    const ring = this.ring, want = ring >= 0 ? `tie ${ring}` : this.over ? 'down' : this.lamp.canLight(here, this.quiet) ? 'light' : '';
-    if (want !== this.asks) { this.asks = want; this.asking?.stop(); this.asking = want ? new Asking(want === 'down' ? { button: 'interact', say: 'Climb down' } : { button: 'interact', how: 'hold', say: ring >= 0 ? 'Tie' : 'Strike a match', secs: ring >= 0 ? TIE : 0.8 }).start() : null; }
+    const ring = this.ring, want = ring >= 0 ? `tie ${ring}` : this.grate && this.lamp.lit ? 'grate' : this.over ? 'down' : this.lamp.canLight(here, this.quiet) ? 'light' : '';
+    if (want !== this.asks) { this.asks = want; this.asking?.stop(); this.asking = want ? new Asking(want === 'down' ? { button: 'interact', say: 'Climb down' } : { button: 'interact', how: 'hold', say: ring >= 0 ? 'Tie' : want === 'grate' ? 'Hold the lamp to it' : 'Strike a match', secs: ring >= 0 ? TIE : want === 'grate' ? HOLDS : 0.8 }).start() : null; }
     if (!this.asking) return; void dt;
     if (this.asking.tick(hands) !== 'done') return;
-    if (want === 'down') { this.asks = ''; this.hero.climbDown(LADDER); } else if (ring >= 0) { this.tied.add(ring); this.cues.push('tied'); } else { this.lamp.light(); this.cues.push('lit'); }
+    if (want === 'grate') { this.knows = true; this.cues.push('air'); } else if (want === 'down') { this.asks = ''; this.hero.climbDown(LADDER); } else if (ring >= 0) { this.tied.add(ring); this.cues.push('tied'); } else { this.lamp.light(); this.cues.push('lit'); }
   }
 }

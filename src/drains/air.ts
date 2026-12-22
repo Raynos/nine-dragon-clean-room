@@ -34,7 +34,9 @@ export const AIR = {
 /** Air that gets worse from `a` to `b` along one axis, inside a box. Along y with a over b it lies in a pit like water */
 export interface Pocket { min: Vec; max: Vec; along: 'x' | 'y' | 'z'; a: number; b: number; worst?: number }
 /** The way the good air comes, from where it enters to where it is lost. */
-export interface AirPlan { pockets: readonly Pocket[]; draught: readonly Vec[]; /** water that falls here puts a flame out */ drips?: readonly { min: Vec; max: Vec }[] }
+/** A hole that good air comes out of: a jet, level, felt less the farther from it */
+export interface Vent { at: Vec; x: number; z: number; reach: number }
+export interface AirPlan { pockets: readonly Pocket[]; draught: readonly Vec[]; vents?: readonly Vent[]; /** dead ends: from `a` to `b` whatever blows outside dies away */ still?: readonly Pocket[]; /** water that falls here puts a flame out */ drips?: readonly { min: Vec; max: Vec }[] }
 export interface Here { /** 0 good, 1 none left */ bad: number; /** the way the air moves, level; its length is how strong, 0 to 1 */ x: number; z: number; /** under falling water */ wet: boolean }
 
 const inside = (p: Vec, b: { min: Vec; max: Vec }): boolean => p.x >= b.min.x && p.x <= b.max.x && p.y >= b.min.y && p.y <= b.max.y && p.z >= b.min.z && p.z <= b.max.z;
@@ -46,7 +48,8 @@ export class Air {
   at(p: Vec): Here {
     let bad = 0;
     for (const o of this.plan.pockets) if (inside(p, o)) bad = Math.max(bad, clamp((p[o.along] - o.a) / (o.b - o.a), 0, 1) * (o.worst ?? 1));
-    const flow = this.flow(p), k = 1 - ease(bad * 2);
+    const flow = this.flow(p); let k = 1 - ease(bad * 2);
+    for (const o of this.plan.still ?? []) if (inside(p, o)) k *= 1 - clamp((p[o.along] - o.a) / (o.b - o.a), 0, 1);
     return { bad, x: flow.x * k, z: flow.z * k, wet: !!this.plan.drips?.some((d) => inside(p, d)) };
   }
   /** 0 to 1: how loud the air is to him who stands here. It grows all the way to where the air comes in */
@@ -57,6 +60,7 @@ export class Air {
       const far = Math.hypot(p.x - a.x - (b.x - a.x) * u, p.y - a.y - (b.y - a.y) * u, p.z - a.z - (b.z - a.z) * u);
       best = Math.max(best, (1 - (0.85 * (gone + long[i] * u)) / all) / (1 + (far / 6) ** 2));
     }
+    for (const v of this.plan.vents ?? []) best = Math.max(best, 0.75 / (1 + (Math.hypot(p.x - v.at.x, p.y - v.at.y, p.z - v.at.z) / v.reach) ** 2));
     return best;
   }
   /** away from where the good air comes in, along its way; weaker with every metre beside it */
@@ -69,7 +73,9 @@ export class Air {
       const w = 1 / (0.15 + far * far) ** 2, l = Math.sqrt(l2), k = 1 / (1 + (far / AIR.reach) ** 4);
       x += (dx / l) * k * w; z += (dz / l) * k * w; all += w;
     }
-    return all ? { x: x / all, z: z / all } : { x: 0, z: 0 };
+    if (all) { x /= all; z /= all; }
+    for (const v of this.plan.vents ?? []) { const k = 1 / (1 + (Math.hypot(p.x - v.at.x, (p.y - v.at.y) * 0.5, p.z - v.at.z) / v.reach) ** 4); x += v.x * k; z += v.z * k; }
+    return { x, z };
   }
 }
 

@@ -20,12 +20,13 @@ import { BEAM, SLINGS } from './down';
 import { Drift } from './drift';
 import { LampArm, LampView } from './flame';
 import { DrainGame, type Cue } from './game';
-import { BOTTOM, buildDrains, DOOR, RINGS, ROOMS, RUNGS, SHAFT, SUMP, TOP } from './ground';
+import { BOTTOM, buildDrains, DOOR, GRATE, RAGS, RINGS, ROOMS, RUNGS, SHAFT, SUMP, TOP } from './ground';
+import { Rags } from './rag';
 import { Rope } from './rope';
 
 const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T, q = new URLSearchParams(location.search);
 const phone = q.get('tier') === 'phone' || (q.get('tier') !== 'desktop' && matchMedia('(pointer: coarse)').matches);
-const TELLS: Partial<Record<Cue, string>> = { out: 'The lamp is out.', fell: 'Bad air. He wakes where it was good.', come: 'Three bangs on the pipe.' };
+const TELLS: Partial<Record<Cue, string>> = { out: 'The lamp is out.', fell: 'Bad air. He wakes where it was good.', come: 'Three bangs on the pipe.', air: 'There\'s air down there.' };
 
 /** where the dust hangs: everywhere but in the rock */
 const DRY = Object.values(ROOMS);
@@ -43,7 +44,7 @@ const black: MakeLook = (renderer, scene) => {
 /** iron and rope: the rungs, four rings with a lamp at each, the ropes he ties and the slings hang from */
 class Iron {
   readonly group = new THREE.Group(); readonly lamps: THREE.PointLight[] = [];
-  private readonly ropes: Rope[] = []; private readonly rings: THREE.MeshStandardNodeMaterial[] = []; private t = 0; private readonly slings: { rope: THREE.Mesh; seat: THREE.Mesh }[] = []; private readonly heads: THREE.Mesh[] = [];
+  private readonly ropes: Rope[] = []; private readonly rings: THREE.MeshStandardNodeMaterial[] = []; private t = 0; private readonly slings: { rope: THREE.Mesh; seat: THREE.Mesh; lamp: THREE.Mesh }[] = []; private readonly slung = new THREE.PointLight(new THREE.Color().setRGB(1, 0.66, 0.34), 0, 14, 1.6); private readonly heads: THREE.Mesh[] = [];
   private readonly belt = new THREE.Vector3();
   constructor() {
     const iron = new THREE.MeshStandardNodeMaterial({ color: 0x5a4a3e, roughness: 0.7, metalness: 0.35 }), rope = new THREE.MeshStandardNodeMaterial({ color: 0xa08a62, roughness: 0.95 }), g = this.group;
@@ -59,9 +60,15 @@ class Iron {
       const head = add(new THREE.SphereGeometry(0.07, 10, 8), new THREE.MeshBasicNodeMaterial({ color: new THREE.Color().setRGB(4, 2.4, 0.9) }), at.x + 1.9, at.y + 0.9, at.z); head.visible = false; this.heads.push(head);
       from = at;
     }
+    // a lamp hangs under each sling, and one light does for the four of them
+    const wick = new THREE.MeshBasicNodeMaterial({ color: new THREE.Color().setRGB(3, 1.8, 0.7) }); this.slung.position.set(47.6, 0, 50.5); g.add(this.slung);
+    // the grating: a black hole with bars before it
+    add(new THREE.BoxGeometry(0.02, GRATE.high * 2, GRATE.half * 2), new THREE.MeshBasicNodeMaterial({ color: 0x010101 }), GRATE.x + 0.012, GRATE.y, GRATE.z);
+    for (let i = 0; i < 7; i++) add(new THREE.CylinderGeometry(0.018, 0.018, GRATE.high * 2, 8), iron, GRATE.x + 0.07, GRATE.y, GRATE.z + (i / 3 - 1) * (GRATE.half - 0.05));
+    for (const y of [-1, 1]) add(new THREE.BoxGeometry(0.09, 0.06, GRATE.half * 2 + 0.1), iron, GRATE.x + 0.05, GRATE.y + y * GRATE.high, GRATE.z);
     for (const s of SLINGS) {
       add(new THREE.BoxGeometry(0.3, 0.3, 0.3), iron, s.x, BEAM, s.z);
-      this.slings.push({ rope: add(new THREE.CylinderGeometry(0.018, 0.018, 1, 6), rope, s.x, 0, s.z), seat: add(new THREE.BoxGeometry(0.46, 0.05, 0.24), rope, s.x, 0, s.z) });
+      this.slings.push({ rope: add(new THREE.CylinderGeometry(0.018, 0.018, 1, 6), rope, s.x, 0, s.z), seat: add(new THREE.BoxGeometry(0.46, 0.05, 0.24), rope, s.x, 0, s.z), lamp: add(new THREE.SphereGeometry(0.06, 10, 8), wick, s.x, 0, s.z) });
     }
     for (const z of [47, 53.6]) add(new THREE.BoxGeometry(SHAFT.x1 - SHAFT.x0, 0.35, 0.3), iron, (SHAFT.x0 + SHAFT.x1) / 2, BEAM + 0.3, z);
     // the iron door at the end of it, one person wide, and the water under the rungs
@@ -76,8 +83,9 @@ class Iron {
       this.rings[i].emissiveIntensity = i === next && near ? 1.6 + 1.1 * Math.sin(this.t * 3.2) + tying : 0;
       this.ropes[i].draw(dt, on, i === next && near && !on ? this.belt.set(feet.x, feet.y + 0.98, feet.z) : null);
     });
-    game.people.people.filter((p) => p.sling).forEach((p, i) => {
-      const { rope, seat } = this.slings[i], on = game.people.running, y = p.hangs ? p.pos.y + 0.46 : p.phase === 'waits' ? TOP + 2.4 : BOTTOM + 0.5; rope.visible = seat.visible = on;
+    const sit = game.people.people.filter((p) => p.sling), air = sit.filter((p) => p.hangs); this.slung.intensity = game.people.running && air.length ? 16 : 0; if (air.length) this.slung.position.y = air.reduce((sum, p) => sum + p.pos.y, 0) / air.length + 0.6;
+    sit.forEach((p, i) => {
+      const { rope, seat, lamp } = this.slings[i], on = game.people.running, y = p.hangs ? p.pos.y + 0.46 : p.phase === 'waits' ? TOP + 2.4 : BOTTOM + 0.5; rope.visible = seat.visible = lamp.visible = on; lamp.position.y = y - 0.16;
       seat.position.y = y - 0.03; const top = BEAM, low = y + 0.95; rope.scale.y = top - low; rope.position.y = (top + low) / 2;
     });
   }
@@ -91,7 +99,7 @@ async function boot(): Promise<void> {
   hero.umbrella = false; hero.short = (pad) => game.hands(pad);
   // the same air that blows the flame over has hold of his scarf and his coat
   const air = { x: 0, y: 0, z: 0 }, drawn = page.body.hero, update = drawn.update.bind(drawn); drawn.update = (dt, state) => update(dt, { ...state!, wind: air });
-  const lamp = new LampView(), arm = new LampArm(page.body.hero), iron = new Iron(), drift = new Drift(game.air, DRY, phone ? 70 : 130), ring = new THREE.Vector3(); scene.add(lamp.group, iron.group, drift.mesh); let blows = 0;
+  const lamp = new LampView(), arm = new LampArm(page.body.hero), iron = new Iron(), drift = new Drift(game.air, DRY, phone ? 90 : 180), rags = new Rags(game.air, RAGS), ring = new THREE.Vector3(); scene.add(lamp.group, iron.group, drift.mesh, rags.group); let blows = 0, seen = 0;
   for (let i = 0; i < Math.min(4, Number(q.get('tied') ?? 0)); i++) game.tied.add(i);
   const how = q.get('bot'), bot = how ? new DrainBot(game, () => ({ ...game.lamp.lean, tall: game.lamp.tall }), how === 'wrong' ? ['north'] : []) : null; if (bot) hero.pad = bot.pad;
   const crowd = new CrowdView(scene, camera, { roster: ROSTER() }); let cut = false;
@@ -104,6 +112,7 @@ async function boot(): Promise<void> {
     bot?.think(page.cam); game.tick(dt, hands);
     for (const c of game.cues.splice(0)) {
       if (TELLS[c]) tell(TELLS[c]!);
+      if (c === 'air') seen = 3;
       if (c === 'out') audio.play('land'); else if (c === 'lit') audio.play('flame_burst', { volume: 0.4 }); else if (c === 'tied') { audio.play('grapple_hit', { volume: 0.9, pitch: 0.8 }); audio.play('crossbow_charge', { volume: 0.55, pitch: 0.62, delay: 0.1 }); page.cam.shake(0.12); }
       // (two sounds for a blow, until somebody has coughed for him)
       else if (c === 'cough') { audio.play('hurt', { volume: 0.55, pitch: 0.82 }); audio.play('hurt', { volume: 0.4, pitch: 0.72, delay: 0.24 }); } else if (c === 'blue') audio.play('low_hp_beat');
@@ -117,7 +126,9 @@ async function boot(): Promise<void> {
     blows += (game.air.roar(p) * (1 - here.bad) - blows) * Math.min(1, dt * 2.5); audio.loop('wind', 0.5 * blows ** 1.6, 0.62 + 0.2 * blows);
     // on the rungs the lens stands out in the shaft, behind his back, unless he looks about himself. It gets there over his head, not through the wall
     if ((hero.st === 'climb' || hero.st === 'hang' || hero.st === 'mantle') && p.x > SHAFT.x0 - 1.2 && page.cam.handsOff > 0.3) { const d = Math.atan2(Math.sin(hero.facing + Math.PI - page.cam.yaw), Math.cos(hero.facing + Math.PI - page.cam.yaw)); page.cam.yaw += d * Math.min(1, dt * 6); page.cam.pitch += ((Math.abs(d) > 0.5 ? -1.05 : -0.22) - page.cam.pitch) * Math.min(1, dt * (Math.abs(d) > 0.5 ? 9 : 2.5)); }
-    arm.hold(dt, (hero.st === 'move' || hero.st === 'stun') && !hero.dead, ring, camera.aspect < 0.8, game.breath.cough); lamp.draw(game.lamp, ring, dt); iron.draw(game, dt, feet); drift.draw(dt, ring, game.lamp.lit ? 0.35 + 0.65 * game.lamp.tall : 0, game.lamp.blue, page.cam.eye);
+    // before the grating the lens looks along the wall: the hole at one side of the flame, and the flame blown to the other
+    if ((game.grate || seen > 0) && page.cam.handsOff > 0.3) { const d = Math.atan2(Math.sin(Math.PI - page.cam.yaw), Math.cos(Math.PI - page.cam.yaw)); page.cam.yaw += d * Math.min(1, dt * 3); page.cam.pitch += (-0.04 - page.cam.pitch) * Math.min(1, dt * 2); } seen -= dt;
+    arm.hold(dt, (hero.st === 'move' || hero.st === 'stun') && !hero.dead, ring, camera.aspect < 0.8, game.breath.cough); lamp.draw(game.lamp, ring, dt); iron.draw(game, dt, feet); const shine = game.lamp.lit ? 0.35 + 0.65 * game.lamp.tall : 0; rags.draw(dt, ring, shine, game.lamp.blue); drift.draw(dt, ring, shine, game.lamp.blue, page.cam.eye);
     if (cut && game.people.running) crowd.draw(dt, clock, page.cam.eye, game.people.shown(), null);
     if (goal.textContent !== game.goal) goal.textContent = game.goal; tellT -= dt; if (tellT <= 0) told.classList.remove('on');
     edge.style.opacity = String(game.breath.dark); dark.style.opacity = String(Math.max(page.back.black, Math.min(1, game.faint * 1.6)));
