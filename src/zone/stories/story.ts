@@ -29,5 +29,7 @@ export interface Story {
   /** Who and what is there now: called when a step begins and when the place opens. `step`: null before it is taken and when it is over */
   sets(t: Tools, step: string | null): void;
   /** by step */ acts?: Readonly<Record<string, (t: Tools) => Act>>;
+  /** not to be begun while one of these is running: both need the same ground */ apart?: readonly string[];
+  /** it is over, and he is there: what they say and do now */ after?(t: Tools, /** it ended a moment ago */ fresh: boolean): Act;
   /** how it hurts nobody to leave: what it changed in the place is put back */ end?(t: Tools): void;
 }

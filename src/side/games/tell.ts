@@ -6,7 +6,7 @@ import type { Rng } from '../../core/rng';
 
 interface Data { rival: string; dress: string; /** each hand (s) */ hands: readonly number[]; /** how long his hand stays in the sleeve (s) */ open: number; cues: readonly string[] }
 const TAP = guess('tell').tap;
-class Tell extends Game {
+export class Tell extends Game {
   private n = 0; private t = 0; private stops: number; private tap = 0; private last = -9;
   constructor(private readonly d: Data, private readonly rng: Rng) { super(); this.start = at(0, 0.95); this.pinned = this.start; this.view = { from: at(1.75, 1.7, 1.5), to: at(0.1, -0.5, 0.75) }; this.stops = this.when(); }
   private when(): number { const h = this.d.hands[this.d.hands.length - 1]; return this.rng.range(h * 0.35, h * 0.7); }
@@ -26,8 +26,10 @@ class Tell extends Game {
   }
   /** the same hand again */
   private deal(w: World): void { this.tries++; this.last = 0; this.dark(); this.t = 1e-6; this.stops = this.when(); w.sound('cards'); }
+  /** what there is to see of it: how high his foot is (m), and how many cards each has */
+  get seen(): { foot: number; cards: number } { return { foot: this.still ? 0 : Math.max(0, this.tap / TAP - 0.5) * 0.16, cards: Math.min(3, 1 + Math.floor(this.t / 1.2)) }; }
   show(): Show {
-    const { d } = this, foot = this.still ? 0 : Math.max(0, this.tap / TAP - 0.5) * 0.16, cards = Math.min(3, 1 + Math.floor(this.t / 1.2));
+    const { d } = this, { foot, cards } = this.seen;
     return show({
       men: [{ id: d.rival, at: at(0, -0.95), facing: 0, dress: d.dress, stance: 'sit' }],
       things: [

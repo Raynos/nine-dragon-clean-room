@@ -24,15 +24,16 @@ const WITH = 4.5, SPEAKS = 2.3;
 const before = (all: readonly Offer[]): readonly Offer[] => { for (const o of all) o.first = true; return all; };
 
 export class Run implements Tools {
+  /** hears no more of the quests: they outlive this place */ private readonly off: () => void;
   readonly quest: Quest; readonly cast: Cast; readonly props: Props;
   private step: string | null = null; private act: Act | null = null; private had = { xp: 0, coins: 0 }; private talking = false; /** the step before ended just now, with him there */ private fresh = false; private on = false; private words: string | null = null; private waits = false;
   constructor(readonly o: Zone, private readonly story: Story) {
     const q = o.visit.quests.book.get(story.quest); if (!q) throw new Error(`no quest ${story.quest}`); this.quest = q; this.cast = new Cast(o.game); this.props = new Props(o.game);
-    o.visit.quests.onEvent((e) => { if (this.on && e.type === 'over' && e.quest === q && e.how === 'done') this.paid(); });
+    this.off = o.visit.quests.onEvent((e) => { if (this.on && e.type === 'over' && e.quest === q && e.how === 'done') this.paid(); });
   }
   private get quests() { return this.o.visit.quests; }
   /** it may be begun, or is running, or is over and has left something behind */
-  get open(): boolean { return this.quests.open(this.quest); }
+  get open(): boolean { return this.quests.open(this.quest) && !this.story.apart?.some((id) => this.quests.on(id)); }
   /** somebody or something of it is there, or soon: until then nobody makes its people */
   get wanted(): boolean { const { quests, quest } = this; return quests.open(quest) || quests.on(quest.id) || quests.done(quest.id) || quests.late(quest.id); }
   async begin(): Promise<void> {
@@ -49,7 +50,7 @@ export class Run implements Tools {
   }
   /** the step he is at now, if it is another one: who was there goes, who is there comes */
   private enters(fresh: boolean): void {
-    this.act?.end?.(); this.act = null; const s = this.quests.on(this.quest.id) ? this.quests.step(this.quest.id) : null; this.step = s?.id ?? null; this.fresh = fresh; this.story.sets(this, this.step); this.act = (s && this.story.acts?.[s.id]?.(this)) || null; this.waits = this.open;
+    this.act?.end?.(); this.act = null; const s = this.quests.on(this.quest.id) ? this.quests.step(this.quest.id) : null; this.step = s?.id ?? null; this.fresh = fresh; this.story.sets(this, this.step); this.act = (s ? this.story.acts?.[s.id]?.(this) : this.quests.done(this.quest.id) ? this.story.after?.(this, fresh) : null) ?? null; this.waits = this.open;
   }
   // ---------------------------------------------------------------- what an act may ask for
   done(): void {
@@ -106,5 +107,5 @@ export class Run implements Tools {
   private get lines(): Logged['lines'] { const s = this.quests.step(this.quest.id), n = this.act?.count?.(), text = s?.text || this.quest.steps.slice(0, s ? this.quest.steps.indexOf(s) : 0).reverse().find((x) => x.text)?.text; return text ? [{ text, ...(n ? { have: n.have, of: n.of } : {}) }] : []; }
   get log(): Logged | null { return this.step === null ? null : { id: this.quest.id, name: this.quest.name, kind: 'side', state: 'running', area: this.o.ground.name, lines: this.lines, at: this.to, level: this.quest.level }; }
 
-  end(): void { this.act?.end?.(); this.act = null; this.on = false; this.o.game.extras.delete(this.after); this.scene(null); this.story.end?.(this); this.cast.stop(); this.props.stop(); }
+  end(): void { this.off(); this.act?.end?.(); this.act = null; this.on = false; this.o.game.extras.delete(this.after); this.scene(null); this.story.end?.(this); this.cast.stop(); this.props.stop(); }
 }

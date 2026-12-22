@@ -5,6 +5,7 @@ import { Mmo, type Note } from '../../src/mmo/state';
 import { Haul } from '../../src/zone/haul';
 import { Open, type Base } from '../../src/zone/open';
 import type { Shelf } from '../../src/zone/saves';
+import { owns } from '../../src/zone/stories/pays';
 import { Run } from '../../src/zone/stories/run';
 import { story as doors } from '../../src/one/stories/stair-street/seven-doors';
 import type { Story } from '../../src/zone/stories/story';
@@ -31,7 +32,9 @@ describe('a side story in the free street', () => {
     const it = await open(shelf(), 'bolted'); it.go(); expect(it.run.mark).toMatchObject({ id: 'seven-doors', kind: 'giver', quest: 'new' }); expect(it.run.log).toBe(null);
     expect(it.press()).toBe('Talk'); expect(it.step()).toBe('stair'); expect(it.run.log).toMatchObject({ kind: 'side', state: 'running' }); expect(it.quests.save.tracked).toBe('seven-doors');
     it.press(); expect(it.step()).toBe('door'); it.press(); expect(it.step()).toBe('fu'); expect(it.press()).toBe('Talk'); expect(it.step()).toBe('hang');
+    expect(owns(it.quests, 'steel-shoulder-plate')).toBe(false);
     const { person } = it.visit.earner, coins = person.coins; it.press(); it.go(20); expect(it.heard).toEqual(['seven-doors/ask', 'seven-doors/fu', 'seven-doors/bolt', 'seven-doors/goodnight']);
+    expect(owns(it.quests, 'steel-shoulder-plate')).toBe(true); expect(owns(it.quests, 'marked-cards')).toBe(false);
     expect(it.quests.done('seven-doors')).toBe(true); expect(it.quests.chose('seven-doors', 'bolt')).toBe('bolted'); expect(person.coins).toBeGreaterThan(coins); expect(it.run.mark).toBe(null); expect(it.notes.filter((n) => n.type === 'task').map((n) => n.what)).toEqual(['new', 'done']);
   });
   it('pays the thing it names once, and to somebody who finished it before that thing was made as well', async () => {

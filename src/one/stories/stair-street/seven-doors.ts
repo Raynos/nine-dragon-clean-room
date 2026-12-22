@@ -15,7 +15,9 @@ import type { Shape } from '../../../look/parts/shape';
 import { BARE, BRASS, cloth, dyed, INOX, p, PALE, PLANK, plain, RED_WOOD, turned, WOOD, worn } from '../../../look/things/make';
 import { FoeBody } from '../../../yard/bodies';
 import { partsOf } from '../../../yard/parts';
+import { Band } from '../../../zone/stories/band';
 import type { Act, Story, Tools } from '../../../zone/stories/story';
+import { chair } from '../../../zone/stories/things';
 
 const PI = Math.PI, on = (x: number, z: number): Vec => ({ x, y: groundAt(z), z });
 /** the wall of the houses on his left as he climbs */ const WALL = -4.4;
@@ -53,11 +55,6 @@ function gap(s: Shape, room: number, lit: number, tint: RGB, down = 0): void {
   s.box([-w - 0.2, -0.05 - down, 0], [w + 0.2, 0, 0.62], { scan: 'concrete-plain', tint: [0.8, 0.82, 0.85], wet: 0.6, grime: 0.8 }, { bevel: 0.02 });
   // (what is left of the hinges)
   for (const y of [0.25, HIGH - 0.35]) s.box([-w - 0.004, y, 0.03], [-w + 0.01, y + 0.13, 0.1], INOX);
-}
-/** a kitchen chair: the seat 0.46 m high, its back to -z */
-function chair(s: Shape, paint = RED_WOOD): void {
-  s.box([-0.2, 0.43, -0.19], [0.2, 0.46, 0.2], paint, { bevel: 0.01 }); for (const x of [-0.17, 0.17]) { s.box([x - 0.018, 0, 0.15], [x + 0.018, 0.43, 0.186], paint, { bevel: 0.004 }); s.box([x - 0.018, 0, -0.19], [x + 0.018, 0.9, -0.155], paint, { bevel: 0.004 }); s.box([x - 0.01, 0.17, -0.16], [x + 0.01, 0.2, 0.16], paint); }
-  for (const y of [0.6, 0.74, 0.86]) s.box([-0.17, y, -0.185], [0.17, y + 0.05, -0.165], paint, { bevel: 0.004 });
 }
 /** a jam jar full of screws, and the lunch tin she takes to work */
 const jar = (s: Shape): void => { turned(s, [0, 0, 0], [[0.036, 0], [0.04, 0.02], [0.04, 0.085], [0.034, 0.1], [0.034, 0.11], [0, 0.11]], plain([0.3, 0.34, 0.33], { wet: 0.9 }), 14); turned(s, [0, 0.002, 0], [[0.0405, 0.002], [0.0407, 0.06], [0, 0.06]], INOX, 12); };
@@ -108,36 +105,28 @@ class Holds {
 }
 const P = new THREE.Vector3(), V = new THREE.Vector3(), Q = new THREE.Quaternion(), R = new THREE.Quaternion(), NO = new THREE.Quaternion();
 function stair(t: Tools): Act {
-  const { o } = t, { fight, game, visit } = o, it = things.get(t)!, fallen = (): number[] => visit.won.fallen[FOES] ?? [], men: (Holds | null)[] = MEN.map(() => null), kicked = new Map<Foe, number>(); let clock = 0, wound = 0, quiet = 0, ended = false, beaten = false;
+  const { fight, game } = t.o, it = things.get(t)!, holds: (Holds | null)[] = MEN.map(() => null), kicked = new Map<Foe, number>(); let clock = 0, wound = 0, quiet = 0, ended = false, foot = Infinity;
   const offers = MEN.map((_, i) => ({ id: `kick ${i}`, at: { x: 0, y: 0, z: 0 } as Vec, reach: KICK.reach, word: 'Kick it low', always: true, press: () => kick(i) }));
-  const comes = (i: number): void => {
-    const [x, z] = STANDS[i], f = fight.spawn('cleaver_boy', fight.fighter.level, { ...on(x, z), y: groundAt(z) + 0.1 }, { own: { ...OWN.shield, name: 'Tung’s man' }, facing: 0, den: DEN }), h = new Holds(f, it.men[i].takes(f), it.doors[i], x < 0 ? -1 : 1); men[i] = h; offers[i].at = f.pos;
-    game.wears(f, { get group() { return h.group; }, draw: (dt, him) => h.draw(dt, him) });
-  };
-  let foot = Infinity;
-  const kick = (i: number): void => { const f = men[i]?.foe; if (!f?.alive) return; foot = 0; const h = game.hero; h.facing = Math.atan2(f.pos.x - h.pos.x, f.pos.z - h.pos.z); f.wake(); f.reel(KICK.opens, true); kicked.set(f, clock); game.sound('door', f.pos); game.sound('hit_armor', f.pos); game.cam.kick(0, 0.012); };
-  /** in which group he stands */
-  const group = (i: number): number => { let g = 0; for (let n = GROUPS[0] as number; i >= n; n += GROUPS[g]) g++; return g; };
+  const band = new Band(t, {
+    foes: FOES, den: DEN, groups: GROUPS, near: NEAR, out: (h) => h.z > EDGE, fell: (_, f) => game.sound('door', f.pos),
+    sends(i) {
+      const [x, z] = STANDS[i], f = fight.spawn('cleaver_boy', fight.fighter.level, { ...on(x, z), y: groundAt(z) + 0.1 }, { own: { ...OWN.shield, name: 'Tung’s man' }, facing: 0, den: DEN }), h = new Holds(f, it.men[i].takes(f), it.doors[i], x < 0 ? -1 : 1); holds[i] = h; offers[i].at = f.pos;
+      game.wears(f, { get group() { return h.group; }, draw: (dt, him) => h.draw(dt, him) }); return f;
+    },
+  });
+  const kick = (i: number): void => { const f = band.men[i]; if (!f?.alive) return; foot = 0; const h = game.hero; h.facing = Math.atan2(f.pos.x - h.pos.x, f.pos.z - h.pos.z); f.wake(); f.reel(KICK.opens, true); kicked.set(f, clock); game.sound('door', f.pos); game.sound('hit_armor', f.pos); game.cam.kick(0, 0.012); };
   t.scene('stair');
   return {
     tick(dt) {
-      clock += dt; const { hero, hand } = game, down = fallen(), out = hero.dead || fight.fighter.down;
-      // (he fell: when he is up again those who still stand are back on their steps, whole, and wait for him)
-      if (out) beaten = true; else if (beaten) { beaten = false; for (const m of men) if (m?.foe.alive) fight.remove(m.foe); }
-      for (let i = 0; i < MEN.length; i++) { const m = men[i]; if (down.includes(i)) continue; if (m && !m.foe.alive) { visit.fell(FOES, i); o.soon(); game.sound('door', m.foe.pos); continue; } if (!m || !fight.foes.includes(m.foe)) { if (!out) comes(i); } }
-      // (one group after the other: the rest stand on their steps and look on)
-      const left = MEN.map((_, i) => i).filter((i) => !fallen().includes(i)), now = left.length ? group(left[0]) : -1, near = Math.min(...left.filter((i) => group(i) === now).map((i) => (men[i] ? Math.hypot(men[i]!.foe.pos.x - hero.pos.x, men[i]!.foe.pos.y - hero.pos.y, men[i]!.foe.pos.z - hero.pos.z) : 99)));
-      const others = fight.foes.some((f) => f.awake && f.alive && f.den !== DEN), below = hero.pos.z > EDGE;
-      for (const i of left) { const m = men[i], f = m?.foe; if (!f?.alive || out) continue; if (below) { if (f.awake) f.leave(f.home); } else if (!f.awake && f.st !== 'home' && ((group(i) === now && near < NEAR && !others) || f.hp < f.maxHp)) f.wake(); }
+      clock += dt; band.tick();
       // (whose door it is, is screamed from below the first time he winds up to split one)
-      wound = hand.isHeld('attack') && near < 5 ? wound + dt : 0; if (wound > 0.35) t.cue('winds-up-a-heavy-blow');
-      quiet = left.length ? 0 : quiet + dt; if (quiet > 0.8 && !ended) { ended = true; t.scene('tung'); t.cue('nobody-left-in-front'); t.done(); }
+      wound = game.hand.isHeld('attack') && band.near < 5 ? wound + dt : 0; if (wound > 0.35) t.cue('winds-up-a-heavy-blow');
+      quiet = band.left.length ? 0 : quiet + dt; if (quiet > 0.8 && !ended) { ended = true; t.scene('tung'); t.cue('nobody-left-in-front'); t.done(); }
     },
-    offers: () => offers.filter((_, i) => { const f = men[i]?.foe; return !!f?.alive && f.awake && f.st !== 'stagger' && f.st !== 'broken' && Math.abs(f.pos.y - game.hero.pos.y) < KICK.up && clock - (kicked.get(f) ?? -9) > KICK.opens + KICK.again; }),
-    to: () => { const i = MEN.findIndex((_, k) => !fallen().includes(k)), f = i < 0 ? null : men[i]?.foe; return f ? f.pos : TUNG; },
-    count: () => ({ have: fallen().length, of: MEN.length }),
+    offers: () => offers.filter((_, i) => { const f = band.men[i]; return !!f?.alive && f.awake && f.st !== 'stagger' && f.st !== 'broken' && Math.abs(f.pos.y - game.hero.pos.y) < KICK.up && clock - (kicked.get(f) ?? -9) > KICK.opens + KICK.again; }),
+    to: () => band.to ?? TUNG, count: () => band.count,
     draw(dt) { if ((foot += dt) < KICK.takes) kicks(game.him, game.hero.facing, Math.sin((foot / KICK.takes) ** 0.6 * PI)); },
-    end() { for (const [i, m] of men.entries()) if (m?.foe.alive) { fight.remove(m.foe); it.doors[i].visible = false; } },
+    end() { band.end(); for (const [i, f] of band.men.entries()) if (f?.alive) it.doors[i].visible = false; },
   };
 }
 
@@ -172,7 +161,7 @@ const holds = (t: Tools, id: string, word: string, secs: number, at: Vec, each: 
 };
 
 export const story: Story = {
-  quest: 'seven-doors', giver: 'gallery-neighbour',
+  quest: 'seven-doors', giver: 'gallery-neighbour', apart: ['a-place-in-the-queue'],
   roles: {
     'gallery-neighbour': { face: 'neighbour', seed: 3011, params: { height: 1.58, build: 0.15, muscle: 0, sex: 1, age: 50, skin: 0.42, face: { jawWidth: -0.6, fat: 0.6, brow: -0.6, browTilt: -0.3, eyeSize: 0.3, lips: 0.3, chin: -0.4 } }, outfit: wears([0.13, 0.055, 0.06], 0.62, INK, { col: [0.13, 0.125, 0.12], style: 'long', cut: 'parted' }, { scarf: { col: [0.05, 0.12, 0.11], tail: 0.15 } }) },
     tung: { seed: 3032, params: { height: 1.7, build: 0.5, muscle: 0, sex: 0, age: 45, skin: 0.38 }, outfit: wears([0.055, 0.05, 0.062], 0.44, INK, { col: HAIR, style: 'short', cut: 'brushed' }, { scarf: { col: [0.2, 0.15, 0.06], tail: 0.2 } }) },
