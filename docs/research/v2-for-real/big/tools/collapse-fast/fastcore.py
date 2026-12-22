@@ -83,6 +83,13 @@ class Lib:
 
     def __getattr__(self, name): return getattr(self.plain, name)
 
+    def contacts(self, n, pos, half, rot, flat, pc, near, out):
+        """A drawing with "rock_apart" asks only what touches rock, never for a sum: rock against rock is then not looked for. The library leaves out touches inside one piece, so all rock goes in as one piece.
+        In a sum it is needed: a strip that two overlapping posts of rock both touch counts once. See lighter()."""
+        city = sys._getframe(1).f_locals.get('self')
+        if city is not None and getattr(city, 'data', {}).get('rock_apart') and len(city.isground) == n: one = I(np.where(city.isground, -1, city.pc)); pc = P(one)
+        return self.plain.contacts(n, pos, half, rot, flat, pc, near, out)
+
     def solver_new(self, n, nj, ja, jb):
         """core.py numbers the bodies of each sum afresh. Which blocks and joints of the city they are is read from the caller, and checked against what it handed over."""
         f = sys._getframe(1); run = f.f_locals['self']; whole = f.f_code.co_name == 'solve'; idx, jn = (run.idx, run.jn) if whole else (f.f_locals['idx'], f.f_locals['jn']); c = run.c; nj = getattr(nj, 'value', nj)
@@ -132,13 +139,20 @@ def hilly(core_):
     src = open(ROOT+'/city/teststand.py').read(); a = src.index('class City('); space = dict(core=core_, np=np); exec(src[a:src.index('CAVE=', a)], space); return space['City']
 
 
+def lighter(teststand):
+    """teststand.py reads the city once more with its posts of rock at full height, only to name the pieces that lost their rock when it was cut to the hill. Uncut, the posts run through each other: 34 GB of touches in the city of 22 December. Here that one reading goes without rock against rock; the names stay the same."""
+    old = teststand.feet_lost; teststand.feet_lost = lambda d, c, uncut: old(dict(d, rock_apart=True), c, uncut)
+
+
 class Run(core.Run):
     """core.py's own, but for the moment at which the load cases that were put off are worked out: before it looks at leaning, the first thing that needs them."""
     later = None
 
     def go(self):
         """A run that is cut short by the limit on rounds never reads as "stands": it is an error, and the lanes print those."""
-        r = super().go()
+        self.c.err[:] = [e for e in self.c.err if not str(e).startswith(('NOT COMPARED', 'NOT FINISHED'))]      # said by a run before on the same city
+        try: r = super().go()
+        finally: self.__dict__.pop('kept', None)      # half a gigabyte for a city, and nobody asks it again
         if CHANGED and not COMPARING: self.c.err.append(f'NOT COMPARED: {", ".join(CHANGED)} changed since both.py last found this tester the same as the repaired one. Run both.py'); print('fastcore.py:', self.c.err[-1], file=sys.stderr)
         if self.stopped: self.c.err.append(f'NOT FINISHED: things still gave way after {self.max_rounds} rounds, so this is no verdict'); print('fastcore.py:', self.c.err[-1], file=sys.stderr)
         return r

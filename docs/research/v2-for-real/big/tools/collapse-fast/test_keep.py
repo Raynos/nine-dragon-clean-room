@@ -1,4 +1,4 @@
-"""Tries to make keep.c give an old or a wrong answer.   python test_keep.py [rounds=60] [breaks]
+"""Tries to make keep.c give an old or a wrong answer.   python test_keep.py [rounds=60] [breaks] [bits]
 
 Random bodies and joints go through what core.py does to them, in any order: joints change, break, come back, bodies fall, a few are worked out apart (a gust), the same question is asked twice,
 the same place in the memory is asked something else, the order of elimination is made afresh in the middle. After every step the answer is compared with fast.c, which starts from nothing each time.
@@ -78,6 +78,31 @@ for n, d, k in own.cities():
 print(json.dumps(out))"""
 
 
+def bits(planted=False):
+    """Whole runs of real cases, once as they are and once with everything forgotten at each step (keep_forget): the same to the last bit, with no other tester asked. Many rounds, which random steps on small heaps do not have."""
+    import both; L = [(n, d, k) for s in ('feet', 'own', 'fooled') for n, d, k in getattr(both, s+'_')()]; plain = fastcore.K
+
+    def run(d, k, forget):
+        fastcore.K.keep_forget(forget); c, k = both.made(fastcore.City, d, k); r = fastcore.Run(c, log=lambda *a: None, **k); sums = []; old = r.limits
+        def limits(dyn): sums.append(r.Q.copy()); return old(dyn)
+        r.limits = limits; r.go(); fastcore.K.keep_forget(0); return r.fell, sums
+
+    def off():
+        n = 0; most = 0
+        for name, d, k in L:
+            a, b = run(d, k, 0), run(d, k, 1); most = max(most, len(a[1])); n += not ((a[0] == b[0]).all() and len(a[1]) == len(b[1]) and all(np.array_equal(x, y) for x, y in zip(a[1], b[1])))
+        return n, most
+    n, most = off(); print('right ' if not n else 'WRONG ', f'{len(L)} whole runs of up to {most} rounds, what is kept against everything afresh: {n} differ in any bit of any sum'); bad = n > 0
+    if planted:
+        src = open(fastcore.HERE+'/keep.c').read()
+        for what, (a, b) in FAULTS.items():
+            assert src.count(a) == 1, what; fastcore.K = rebuilt(src.replace(a, b))
+            try: n, _ = off(); word = f'{n} runs differ'
+            except RuntimeError as e: n = 1; word = str(e)
+            print('noticed ' if n else 'MISSED  ', what+': '+word); bad += not n; fastcore.K = plain
+    return bad
+
+
 def early():
     """In a copy of both folders, with the fingerprint of today's files beside a core.py that has since been changed."""
     top = os.path.dirname(fastcore.HERE); bad = 0
@@ -115,4 +140,5 @@ if __name__ == '__main__':
     x, y = fastcore.Run(fastcore.City(d, log=quiet), log=quiet), fastcore.Run(fastcore.City(d, log=quiet), log=quiet); y._push_over = lambda *a: fastcore.Run._push_over(y, *a); x.go(); y.go(); ok = (x.fell == y.fell).all() and np.array_equal(x.first['Q'], y.first['Q']); bad += not ok; print('right ' if ok else 'WRONG ', 'a method put round _push_over: the same answer to the last bit')
     refused('a joint whose direction is not a number', nan); refused('core.py no longer comes by the place where the wind and the crowd are worked out', forgets)
     if 'breaks' in sys.argv: bad += early()
+    bad += bits('bits' in sys.argv)
     sys.exit(bad > 0)

@@ -19,7 +19,7 @@ def keep(r, gov, words, file):
 
 
 def read(where, out, parts='all', near=''):
-    import contextlib, ctypes, io, resource, time; sys.path.insert(0, HERE); import fastcore; core = fastcore.use(); os.environ.setdefault('COLLAPSE', ROOT+'/collapse'); os.makedirs(out, exist_ok=True); out = os.path.abspath(out); os.chdir(where); sys.path.insert(0, os.getcwd()); sys.argv = ['teststand.py']; import teststand as T
+    import contextlib, ctypes, io, resource, time; sys.path.insert(0, HERE); import fastcore; core = fastcore.use(); os.environ.setdefault('COLLAPSE', ROOT+'/collapse'); os.makedirs(out, exist_ok=True); out = os.path.abspath(out); os.chdir(where); sys.path.insert(0, os.getcwd()); sys.argv = ['teststand.py']; import teststand as T; fastcore.lighter(T)
     gb = lambda: resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/2**30; one = core.CDT.itemsize; tell = lambda *a: print(*a, file=sys.__stdout__, flush=True)
 
     class Plain:

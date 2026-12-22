@@ -1,11 +1,12 @@
 """What falls first, and what is only pulled down with it.
 
-    python causes.py ALL_FOLDER OUT [layers=1] [parts=all] [fine=1] [pins=FILE] [hold=arch.foot,arch.pad]
+    python causes.py ALL_FOLDER OUT [layers=1] [parts=all] [fine=1] [pins=FILE] [hold=arch.foot,arch.pad] [most=16]
                                                                          ALL_FOLDER holds teststand.py and pieces.json: city/ after a build, or all/ of a join
     python causes.py check               a table hit by a falling mast must come out as a victim
 
 pins=FILE: the join's list of pins that hold like clamps; their number goes to the head of the table, the list by owner to its foot.
 hold=NAMES: every piece whose name begins so is cast to the rock under it, to see what else falls once these stand. NO VERDICT, and the table says so.
+most=GB: it ends itself when it holds more, and says in which line.
 WIND=0 before it: no wind; what fails then is certain, whatever the wind should be.
 The same command after each join, with the same OUT and the same settings, also says what became of every cause since the run before: gone, better, worse or new.
 Beside each cause stands the hardest whole line through the piece (lines.py): over 100% the overload is real, under it only a peak that grows as blocks shrink.
@@ -157,6 +158,25 @@ def open_(r):
     return [f"NO VERDICT: {'cut off at the limit on rounds; ' if r.stopped else ''}{s.get('norest', 0)} buildings found no rest in the last look at the gusts"]+[f'   no rest: {x}' for x in list(names)[:20]]
 
 
+def ceiling(most):
+    """The run ends itself, and says where, before it takes the machine from everybody else. Looks at what it holds now, also while the city is read."""
+    import threading, traceback; main_ = threading.main_thread().ident
+
+    def look():
+        t = ''
+        while True:
+            time.sleep(.2); g = holds()
+            if g > most:
+                f = [q for q in traceback.extract_stack(sys._current_frames()[main_]) if os.path.basename(q.filename) in ('core.py', 'teststand.py', 'wind.py', 'keep.c', 'fastcore.py', 'lines.py', 'causes.py')]
+                print(f"STOPPED ITSELF at {g:.1f} GB, over the {most:g} GB it may take (most=): no result. It was in "+' < '.join(f'{os.path.basename(q.filename)}:{q.lineno} {q.name}' for q in f[::-1][:5]), file=sys.__stderr__, flush=True); os._exit(4)
+    threading.Thread(target=look, daemon=True).start()
+
+
+def holds():
+    """GB that this process holds now."""
+    return int(subprocess.run(['ps', '-o', 'rss=', '-p', str(os.getpid())], capture_output=True, text=True).stdout or 0)/2**20
+
+
 LANES = []      # the last commit of each lane in the drawing, if versions.json says
 BRIDGES = r'(line|rail|arch|high|spur|cross|low)\b'      # what city/bridges.py draws. The stairs have a maker of their own too
 
@@ -215,7 +235,7 @@ def write(path, head, L, gone, of):
 
 
 def main():
-    opt = dict(a.split('=', 1) for a in sys.argv[3:]); where, out = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]); os.makedirs(out, exist_ok=True); os.environ.setdefault('COLLAPSE', os.path.dirname(HERE)+'/collapse'); os.chdir(where); sys.path.insert(0, where); sys.argv = ['teststand.py']; import teststand as T
+    opt = dict(a.split('=', 1) for a in sys.argv[3:]); where, out = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]); os.makedirs(out, exist_ok=True); os.environ.setdefault('COLLAPSE', os.path.dirname(HERE)+'/collapse'); os.chdir(where); sys.path.insert(0, where); sys.argv = ['teststand.py']; import teststand as T; fastcore.lighter(T); ceiling(float(opt.get('most', 16)))
     if opt.get('fine') == '1': os.environ['FINE'] = '1'
     if os.path.exists(where+'/../versions.json'): v = json.load(open(where+'/../versions.json')).get('lanes') or {}; LANES[:] = [f'  {k}: {x}' for k, x in (v.items() if isinstance(v, dict) else enumerate(v))]
     CLAMPS = clamps(opt.get('pins'), json.load(open(where+'/../versions.json')).get('id')) if os.path.exists(where+'/../versions.json') else []

@@ -131,8 +131,10 @@ static int front(Keep *q, int s) {
   if (r6) { cblas_dtrsm(CblasColMajor, CblasRight, CblasLower, CblasTrans, CblasNonUnit, r6, c6, 1, L, m, L+c6, m); cblas_dsyrk(CblasColMajor, CblasLower, CblasNoTrans, r6, c6, -1, L+c6, m, 1, U, r6); } return 0; }
 
 // joints jn[0..nv) get the stiffness k, bodies idx[0..ni) the diagonal d. Joints of those bodies that are not named are off. whole: the rest of the city is off as well, else it stays as it was
+static int FORGET = 0;
+void keep_forget(int on) { FORGET = on; }      // everything is worked out afresh each time: what is kept must give the same answer to the last bit (test_keep.py bits)
 int keep_factor(void *p, int ni, const int *idx, long nv, const long *jn, const double *k, const double *d, int whole) {
-  Keep *q = p; double t0 = now(); if (!q->n) return 0; long st = ++q->now_; static const double none[6] = {0}, one[6] = {1, 1, 1, 1, 1, 1};
+  Keep *q = p; double t0 = now(); if (!q->n) return 0; if (FORGET) { memset(q->bdirty, 1, q->n); memset(q->sdirty, 1, q->a0[q->n]); memset(q->dirty, 1, q->ns); drop_memo(q); } long st = ++q->now_; static const double none[6] = {0}, one[6] = {1, 1, 1, 1, 1, 1};
   __block int lost = 0; void (^set)(long, const double*) = ^(long j, const double *v) { if (v[0]+v[1]+v[2] <= 0) v = none; int b = q->pos[q->jb[j]], a = q->ja[j] < 0 ? -1 : q->pos[q->ja[j]]; if (v != none && q->slot[j] < 0 && (b < 0 || (q->ja[j] >= 0 && a != b))) lost = 1; if (!memcmp(q->k+6*j, v, 48)) return; memcpy(q->k+6*j, v, 48); if (b >= 0) q->bdirty[b] = 1; if (a >= 0) q->bdirty[a] = 1; if (q->slot[j] >= 0) q->sdirty[q->slot[j]] = 1; };      // no place in this order: asked first, as its stiffness may be what it was
   for (long i = 0; i < nv; i++) { long j = jn[i]; q->stamp[j] = st; set(j, k+6*i); }
   if (whole) { for (long j = 0; j < q->nj; j++) if (q->stamp[j] != st) set(j, none); } else for (int i = 0; i < ni; i++) for (long e = q->b0[idx[i]]; e < q->b0[idx[i]+1]; e++) if (q->stamp[q->bj[e]] != st) { q->stamp[q->bj[e]] = st; set(q->bj[e], none); }
@@ -161,7 +163,7 @@ static void up1(Keep *q, int s, double *X, long N, double *W, int m) {          
 // place: which question of core.py this is, 0 to PLACES-1, or -1 to remember nothing. A tree of bodies whose sum and loads are what they were gives the answer it gave.
 int keep_solve(void *p, int ni, const int *idx, double *x, int m, int place) {
   Keep *q = p; double t0 = now(); if (!q->n || !ni) return 0; long N = 6*(long)q->n, S = 6*(long)ni; for (int i = 0; i < ni; i++) if (q->pos[idx[i]] < 0) for (int h = 0; h < m; h++) for (int e = 0; e < 6; e++) if (x[S*h+6*i+e] != 0) return -3;      // a fallen block may be named, but it carries nothing and stays where it is
-  struct Memo *o = place >= 0 && place < PLACES ? &q->memo[place] : 0; double *X, *W, *Y = 0; int fresh = 0;
+  struct Memo *o = place >= 0 && place < PLACES && !FORGET ? &q->memo[place] : 0; double *X, *W, *Y = 0; int fresh = 0;
   if (o) { if (o->m != m || o->n != N) { free(o->B); free(o->X); free(o->Y); free(o->W); free(o->when); o->m = m; o->n = N; o->B = malloc(8*N*m); o->X = malloc(8*N*m); o->when = malloc(8*(q->ntree+1)); for (int t = 0; t < q->ntree; t++) o->when[t] = -1; o->Y = place ? 0 : malloc(8*N*m); o->W = place ? 0 : malloc(8*q->w0[q->ns]*m+8); fresh = 1; } X = o->X; Y = o->Y; } (void)fresh;
   if (!o) { if (q->xcap < N*m) { free(q->X); q->xcap = N*m; q->X = malloc(8*q->xcap); } X = q->X; memset(X, 0, 8*N*m); }
   if (o && o->W) W = o->W; else { if (q->wcap < q->w0[q->ns]*m) { free(q->W); q->wcap = q->w0[q->ns]*m; q->W = malloc(8*q->wcap+8); } W = q->W; }
