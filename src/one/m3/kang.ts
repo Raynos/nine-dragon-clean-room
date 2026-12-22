@@ -30,6 +30,8 @@ export const RULES = {
   breath: 0.5,
   /** a blow stopped, and he may be cut at without paying for it for so long (s): the arm goes there by itself */
   open: 1.3,
+  /** down the stair so often and not one blow stopped: he says where to look; and then it stands on the screen. Later on, missed so often on the same inch, it stands there again */
+  says: 2, shows: 3, anew: 2,
   /** missed this often on the same inch, each warning is so much longer */
   eases: 2, by: 1.3,
   /** the shoes and the sill are looked at for so long (s) */
@@ -59,6 +61,8 @@ export class Kang implements Mind {
   readonly look: Shown = { stance: 'stand' }; readonly rooted = true; readonly stays = true; readonly dogged = true;
   /** blows stopped, and times he was sent down the stair before Kang began */
   stood = 0; tried = 0;
+  /** every time he went down, whatever for */
+  thrown = 0;
   /** he strikes now, and no longer only stands there */
   strikes = false;
   t = 0; private rest = 1.2; private z: number = RULES.stands; private openT = 0; private missed = 0; private empty = 0; private was: Foe['act'] = null; private eased = -1;
@@ -68,6 +72,8 @@ export class Kang implements Mind {
   /** inches he has given */
   get heel(): number { return Math.max(0, this.stood - 1); }
   get over(): boolean { return this.heel >= RULES.inches; }
+  /** it is time to say it in so many words */
+  get hints(): boolean { return !this.over && (this.stood ? this.missed >= RULES.anew : this.thrown >= RULES.shows); }
   /** he breathes in, and there is no blow in it */
   private get breathes(): boolean { return this.f.act?.tell.attack.feint === true; }
   /** where he is on his way back (m, out from the sill) */
@@ -103,7 +109,7 @@ export class Kang implements Mind {
   private throws(steps: number, costs = true): void {
     if (this.sends) return;
     this.sends = { to: RULES.thrown.from + steps * RULES.thrown.run, t: 0, next: 0 }; if (!this.strikes) this.tried++;
-    this.tells('click'); this.tells('throws');
+    this.thrown++; this.tells('click'); this.tells('throws');
     if (costs) this.f.fight.fighter.scathe('the iron bar', RULES.costs, { x: 0, y: 0, z: 1 }, 0, 'stagger');
   }
   fight(): boolean {
@@ -161,6 +167,8 @@ export function kangOn({ game, fresh, tries }: Pick<Cue, 'game' | 'fresh' | 'tri
   const at = marks.kang?.at ?? { x: 0, y: 0, z: RULES.stands }; let mind!: Kang, look = 0, side = 1, left: number = RULES.after, on = true;
   const f = fight.spawn('cleaver_boy', fight.fighter.level, { x: at.x, y: at.y, z: RULES.stands }, { own: kind((m) => { mind = m; }, at, (e) => {
     if (e === 'click') game.sound('table_tap', f.chest);
+    // (his own words for it, "Feet first.": the page has them for a new try, and says them then by itself)
+    if (e === 'throws' && !tries && !mind.stood && mind.thrown === RULES.says) game.cue('again');
     if (e === 'throws') game.sound('land_heavy', f.pos);
     if (e === 'inch' || e === 'over') { look = RULES.shoes * (e === 'over' ? 1.5 : 1); side = fight.hero.pos.x > 0 ? -1 : 1; game.sound('step_stone', f.pos); }
     if (e === 'over') { fight.slow(0.35, 0.6); game.show('door', 'down'); }
@@ -169,13 +177,13 @@ export function kangOn({ game, fresh, tries }: Pick<Cue, 'game' | 'fresh' | 'tri
   // (the sergeant's stick has a live tip: this is a plain bar)
   for (const o of dressed(game, f, KANG).body.sockets.gripR.children) if (o instanceof THREE.Mesh) o.material = IRON;
   // (he has been here before: he has seen that nothing works)
-  if (tries > 0) mind.strikes = true;
+  if (tries > 0) { mind.strikes = true; mind.thrown = RULES.shows; }
   fight.on((e) => { if (on && e.type === 'hurt' && e.tell.foe === f) mind.hit(); });
   return { kang: mind, playing: {
     hands: 'all', duel: true,
     tick(dt: number) { if (fight.fighter.down || game.hero.dead) return 'lost' as const; if (!mind.over) return 'on' as const; return (left -= dt) <= 0 ? 'done' as const : 'on' as const; },
     lens(dt: number) { return (look -= dt) > 0 ? shoes(mind.spot, side) : null; },
-    get offer() { return mind.strikes && !mind.stood ? { press: 'parry' as const, text: 'Stand still, and hold it' } : null; },
+    get prompt() { return mind.hints ? { press: 'parry' as const, text: 'Stand still. Block.' } : null; },
     stop() { on = false; if (!f.gone) fight.remove(f); },
   } };
 }
