@@ -94,8 +94,10 @@ export class Grounds {
     const { held, fight } = this; if (this.later(id, mark, hard)) { held.add(id); return true; }
     if (held.has(id) && (far(fight.hero.pos, mark) < HURRY.far || fight.seesAt(mark))) return true; held.delete(id); return false;
   }
+  /** as a beginner meets a gang: two of them, and then the others */
+  private halves({ bands }: Camp, n: number): [DenFoe[], DenFoe[]] { const plain = bands.filter((b) => !b.some(eliteOf)), b = plain[Math.floor(n / 2) % plain.length] ?? bands[0]; return [b.slice(0, NEW.pair), b.slice(NEW.pair)]; }
   private band(c: Camp, level: number): DenFoe[] {
-    const { bands, hard } = c, n = this.save.bands[c.id] ?? 0; if (this.fresh && !hard) { const plain = bands.filter((b) => !b.some(eliteOf)), b = plain[Math.floor(n / 2) % plain.length] ?? bands[0], rest = b.slice(NEW.pair); return (n % 2 && rest.length ? rest : b.slice(0, NEW.pair)).map((f) => grown(f, level)); }
+    const { bands, hard } = c, n = this.save.bands[c.id] ?? 0; if (this.fresh && !hard) { const [two, rest] = this.halves(c, n); return (n % 2 && rest.length ? rest : two).map((f) => grown(f, level)); }
     const hero = this.haul.level, ease = !hard && !this.ground.fixed, turn = bands.map((_, i) => bands[(n + i) % bands.length]), hers = ease && hero <= EASY.none ? turn.find((b) => !b.some(eliteOf)) ?? turn[0] : turn[0], strong = hers.find(eliteOf);
     return (ease && strong && hero <= EASY.one ? [strong, ...hers.filter((f) => f !== strong).slice(0, 1)] : hers).map((f) => grown(f, level));
   }
@@ -135,7 +137,8 @@ export class Grounds {
   take(id: string): void { const { save: { on }, ground } = this, job = ground.jobs.find((j) => j.id === id); if (!job || !this.idle) return; on[job.in ?? ground.id] = { id, have: 0 }; this.t = 0; this.mmo.note({ type: 'task', name: job.name, what: 'new' }); this.soon(); }
   /** where a camp is now: a patrol is where it walks */
   private where(c: Camp): Vec { const one = c.walks && this.fight.dens.of(c.id).find((f) => f.alive); return one ? { ...one.pos } : c.mark; }
-  private about({ c, back }: { c: Camp; back: number }): string { if (back === Infinity) return 'Not here at the moment'; if (back > 0) return `They come back in ${clock(back)}`; const men = this.dens.find((d) => d.id === c.id)!.foes; return `Level ${this.level(c.level, c.hard)}, ${men.length} of them${men.some(eliteOf) ? ', one of them hard' : ''}`; }
+  private about({ c, back }: { c: Camp; back: number }): string { if (back === Infinity) return 'Not here at the moment'; const n = this.save.bands[c.id] ?? 0, rest = this.fresh && !c.hard ? this.halves(c, n)[1].length : 0;
+    if (back > 0) return rest && n % 2 ? `${rest} more come in ${clock(back)}` : `They come back in ${clock(back)}`; if (rest && !(n % 2)) return `Level ${this.level(c.level, c.hard)}, ${NEW.pair} now and ${rest} after them`; const men = this.dens.find((d) => d.id === c.id)!.foes; return `Level ${this.level(c.level, c.hard)}, ${men.length} of them${men.some(eliteOf) ? ', one of them hard' : ''}`; }
   private takes(): void { const { save: { on }, job, ground: { id } } = this; if (!job || this.on(job) || this.hurt || this.idle) return; on[id] = { id: job.id, have: 0 }; this.mmo.note({ type: 'task', name: job.name, what: 'new' }); this.soon(); }
   private fell(f: Foe): void {
     const { visit, job } = this;
