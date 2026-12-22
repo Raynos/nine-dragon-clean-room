@@ -4,6 +4,7 @@
 //
 // Metres, y up, as everywhere in the game. A front runs from its left end to its right end as seen by somebody who stands in the
 // street and looks at it: so the list alone says which side is outside.
+import type { Trade } from '../doors/fronts';
 type V2 = readonly [x: number, z: number];
 type V3 = readonly [x: number, y: number, z: number];
 
@@ -44,6 +45,8 @@ export interface Front {
   doors: readonly FrontDoor[];
   /** what the ground floor is. Left out: shops wherever there is room between the doors */
   ground?: 'shops' | 'homes' | 'blank';
+  /** what its shops sell, from left to right. Left out: whatever the seed says */
+  sells?: readonly Trade[];
 }
 export interface BridgeOver { id: string; from: V3; to: V3; wide: number; roof?: boolean }
 export interface StreetPlan { id: string; seed: number; way: readonly WayPoint[]; fronts: readonly Front[]; bridges?: readonly BridgeOver[]; /** the ground and the ceiling are drawn by whoever gives the plan: a hall, a square */ bare?: boolean }

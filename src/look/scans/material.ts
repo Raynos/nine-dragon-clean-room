@@ -169,6 +169,7 @@ export function scanMaterial(scans: Scans, dirt: { streaks: THREE.Texture; noise
   mat.normalNode = normalMap(vec3(slope.mul(.5).add(.5), sqrt(clamp(float(1).sub(dot(slope, slope)), .05, 1)).mul(.5).add(.5)) as N);
   const { through } = extra;
   if (through) { mat.emissiveNode = Fn(() => own.add(skin.mul(tint).mul(cloud).mul(grime.mul(.5).oneMinus()).mul(through())))(); return mat; }
-  mat.emissiveNode = extra.mirror ? own.add(extra.mirror(rough, slope).mul(level).mul(float(1).sub(plain))) : own;
+  // (damp stone breaks the picture up in its own grain: only standing water shows all of it, else the whole floor is one pale sheet)
+  mat.emissiveNode = extra.mirror ? own.add(extra.mirror(max(rough, mix(float(.36), float(.07), pool)), slope).mul(level).mul(mix(float(.3), float(1), pool)).mul(float(1).sub(plain))) : own;
   return mat;
 }
