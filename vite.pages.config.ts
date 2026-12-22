@@ -30,6 +30,11 @@ export default defineConfig({
   base: './',
   cacheDir: resolve(ROOT, '.vite/next'),
   publicDir: false,
+  // A page that draws first asks whether this browser can draw at all, and says so in one sentence if not.
+  plugins: [{
+    name: 'cannot-draw',
+    transformIndexHtml: { order: 'pre', handler: (html) => !html.includes('<canvas') ? html : html.replace(/<script[^>]*type="module"/, (own) => `<script type="module" src="/@fs${resolve(ROOT, 'src/page/cannot.ts')}"></script>\n${own}`) },
+  }],
   server: { port: 47331, strictPort: true, host: true, fs: { allow: [ROOT] } },
   preview: { port: 47331, strictPort: true, host: true },
   build: {

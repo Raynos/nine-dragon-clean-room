@@ -4,6 +4,7 @@
 //   node tools/engines.mjs --only firefox climb
 //   node tools/engines.mjs --at http://127.0.0.1:47329/ climb    pages of a server here
 //   node tools/engines.mjs --only firefox --bare climb           as on a machine that cannot draw at all: is he told so?
+//                                                                (Firefox only: WebKit has no such switch)
 //   ... --out <folder>                                           keeps a picture of each, before and after he walks
 //
 // A page is good when it draws within a minute, says no error, and the picture changes while W is held. (A page where
@@ -47,12 +48,35 @@ const compare = async ([now, before]) => {
   return { colours: seen.size, other: other / (a.length / 4) };
 };
 
+/** On a machine that cannot draw: is he told so in one plain sentence that fits his screen, with the technical words folded under it? */
+async function told(browser, name, page) {
+  let bad = 0;
+  for (const [screen, width, height] of [['desktop', 1280, 720], ['phone', 390, 844]]) {
+    const context = await browser.newContext({ viewport: { width, height } }), tab = await context.newPage(); let wrong = '', words = '';
+    try {
+      await tab.goto(base + page + (page.includes('?') || page.endsWith('/') ? '' : '/'), { waitUntil: 'load', timeout: PATIENCE });
+      await tab.waitForSelector('#cannot-draw', { timeout: PATIENCE }); await rest(3000);
+      const seen = await tab.evaluate(() => {
+        const over = document.getElementById('cannot-draw'), p = over.querySelector('p'), at = p.getBoundingClientRect(), top = document.elementFromPoint(at.x + at.width / 2, at.y + at.height / 2);
+        return { says: p.textContent, onTop: top === p, fits: at.left >= 0 && at.right <= innerWidth && at.top >= 0 && at.bottom <= innerHeight, size: parseFloat(getComputedStyle(p).fontSize), folded: !over.querySelector('details').open };
+      });
+      if (out) writeFileSync(join(out, `${name}-${page.replaceAll('/', '-')}-told-${screen}.png`), await tab.screenshot());
+      await tab.click('#cannot-draw summary'); words = await tab.innerText('#cannot-draw pre');
+      if (out) writeFileSync(join(out, `${name}-${page.replaceAll('/', '-')}-told-${screen}-open.png`), await tab.screenshot());
+      wrong = !seen.says.startsWith("This browser can't draw 3D here.") ? `it says "${seen.says}"` : !seen.onTop ? 'something lies over the sentence' : !seen.fits ? 'the sentence runs off the screen' : seen.size < 16 ? `the letters are ${seen.size} px` : !seen.folded ? 'the technical words are not folded' : !words.trim() ? 'no technical words under it' : '';
+    } catch (error) { wrong = String(error.message).slice(0, 300); }
+    await context.close().catch(() => {}); if (wrong) bad++;
+    console.log(`${wrong ? 'NOT GOOD' : 'good'}  ${name}  ${page}, cannot draw, ${screen}: ${wrong || 'he is told so in one sentence'}${words ? `\n    (folded under it: ${words.trim().replace(/\s+/g, ' ').slice(0, 260)})` : ''}`);
+  }
+  return bad;
+}
+
 async function look(browser, name, page) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 720 } }), tab = await context.newPage(), blank = await context.newPage();
-  const wrong = new Set(), told = [], site = new URL(base).origin, started = Date.now();
+  const wrong = new Set(), notes = [], site = new URL(base).origin, started = Date.now();
   tab.on('pageerror', (error) => wrong.add(String(error.stack || error).slice(0, 500)));
   tab.on('crash', () => wrong.add('the page crashed'));
-  tab.on('console', (line) => { if (line.type() === 'error') wrong.add(line.text().slice(0, 500)); else if (/webgpu is not|webgl2? is not/i.test(line.text())) told.push(line.text().slice(0, 200)); });
+  tab.on('console', (line) => { if (line.type() === 'error') wrong.add(line.text().slice(0, 500)); else if (/webgpu is not|webgl2? is not/i.test(line.text())) notes.push(line.text().slice(0, 200)); });
   tab.on('response', (answer) => { if (answer.status() >= 400 && answer.url().startsWith(site) && !answer.url().endsWith('/favicon.ico')) wrong.add(`${answer.status()} for ${answer.url()}`); });
   const shoot = async (when) => { const png = await tab.screenshot({ timeout: PATIENCE }); if (out) writeFileSync(join(out, `${name}-${page.replaceAll('/', '-')}-${when}.png`), png); return png.toString('base64'); };
   let first = { colours: 0, other: 0 }, drawn = 0, walked = 1, scene = true, has = '', text = '';
@@ -84,7 +108,7 @@ async function look(browser, name, page) {
   else if (walked < 0.02) wrong.add(`the picture hardly changes while W is held (${(walked * 100).toFixed(1)}% more than by itself)`);
   console.log(`${wrong.size ? 'NOT GOOD' : 'good'}  ${name}  ${page}: ${has}${drawn ? `, drawn after ${drawn.toFixed(1)} s, ${first.colours} colours${scene ? `, W changes ${(walked * 100).toFixed(0)}%` : ', a page of words'}` : ''}`);
   for (const line of [...wrong].slice(0, 6)) console.log(`    ${line.replaceAll('\n', '\n    ')}`);
-  for (const line of [...new Set(told)].slice(0, 2)) console.log(`    (it said: ${line})`);
+  for (const line of [...new Set(notes)].slice(0, 2)) console.log(`    (it said: ${line})`);
   return wrong.size;
 }
 
@@ -99,7 +123,7 @@ for (const name of ['firefox', 'webkit']) {
   // (sound off for whoever sleeps beside it, should a page not know that it is driven)
   try { browser = await kinds[name].launch({ timeout: 60_000, ...(name === 'firefox' ? { env: { ...process.env, HOME: own, CFFIXED_USER_HOME: own }, firefoxUserPrefs: { 'media.volume_scale': '0.0', ...(bare ? { 'webgl.disabled': true } : {}) } } : {}) }); } catch (error) { bad++; console.log(`${name} does not start: ${String(error.message).slice(0, 600)}`); continue; }
   console.log(`${name} ${browser.version()}`);
-  for (const page of words) if (await look(browser, name, page)) bad++;
+  for (const page of words) if (await (bare ? told : look)(browser, name, page)) bad++;
   await browser.close();
 }
 process.exitCode = bad ? 1 : 0;
