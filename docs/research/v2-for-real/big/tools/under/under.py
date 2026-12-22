@@ -428,8 +428,8 @@ def pegs(tag,k,z0,z1,ys,bay=6.,reach=4.6,din=2.5,ends=None):
                             if y+h+hh>roomy-.25 or y+h+hh>-1.2: break
                             below=add('shell',f'{me}.box{"a" if u<0 else "b"}{v}',(x,y+h+hh/2,z),(w-.1,hh,dd),yw,on=[below],mat=1,col=rn.choice(BOX),em=.42,g=me,dist=DD,strong='timber'); x,z=at(u,d-dd-.05); dress((x,y+h+hh-.12,z),(w+.15,.16,.7),yw,3,rn.choice((TIN,(.24,.12,.08))),dist=DD); h+=hh
                         if rn.random()<.4: wash(lambda p,q_,at=at:at(p,q_),u,y+h-2.2,d-3.0,yw,DD,rn) if h>4 else None
-                c_=rn.choice(((1.,.80,.50),(1.,.80,.50),(1.,.55,.22),(1.,.14,.40),(.10,.85,.75))); x,z=at(rn.uniform(-2,2),d-3.1); dress((x,y+2.2,z),(.5,.75,.5),yw,13,c_,em=1.8,dist=DD); lamp(x,y+2.2,z,c_,5.,DD,15.)       # a lantern on every plank road, one to a home
-                if rn.random()<.18: x,z=at(rn.uniform(-2,2),d-3.6); person(x,y,z,rn)
+                c_=rn.choice(((1.,.80,.50),(1.,.80,.50),(1.,.55,.22),(1.,.14,.40),(.10,.85,.75))); x,z=at(rn.uniform(-2,2),d-3.3); dress((x,y+2.75,z),(.5,.75,.5),yw,13,c_,em=1.8,dist=DD); lamp(x,y+2.75,z,c_,5.,DD,15.)       # a lantern on every plank road, one to a home, high enough to walk under
+                if rn.random()<.18: x,z=at(rn.uniform(-2,2),d-2.9); person(x,y,z,rn)      # close to the homes: 1.3 m stay free to the rail
                 if i and abs(HY[i]-HY[i-1])>.1: e_=1 if HY[i-1]>HY[i] else -1; x,z=at(-bay/2+e_*.24,d-3.7); dress((x,y0+min(HY[i],HY[i-1])+.1125,z),(.36,.225,1.5),yw,11,(.20,.14,.09),dist=DD)      # half a step
             q+=r
         TOPY.update(NEXT)
@@ -562,7 +562,7 @@ for q,z in enumerate((-153.75,-119.75,-85.75)):                                 
 dress((-53,-244.9,-116),(33,.4,108),0,7,(.012,.02,.022),dist=6)
 for i in range(15): z=-170.+8.25*i; add('column',f'd.nave.leg{i}',(-50.3,-244.8,z),(2.6,2.4,.9),0,on='rock',mat=0,col=(.20,.19,.17),g='d.nave.leg',dist=6)      # the walk through the hall stands over the water on low trestles, down to the floor of the cave
 for i in range(14): z=-170.+8.25*(i+.5); add('slab',f'd.nave.walk{i}',(-50.3,-243.2,z),(3.,.8,8.23),0,on=[f'd.nave.leg{i}',f'd.nave.leg{i+1}'],mat=2,col=(.24,.17,.11),g='d.nave.walk',dist=6,walk=True)
-wd_=[add('wall',f'd.nave.wood{nm_}',((x0_+x1_)/2,-236.,-59.),(x1_-x0_,20.,.9),0,on='rock',mat=11,col=WOOD,g='d.nave.wood',dist=6,tm='timber',clear=['d.nave.walk*']) for nm_,x0_,x1_ in (('a',-69.,-52.15),('b',-48.65,-37.))]; add('wall','d.nave.woodc',(-50.4,(-239.4-226.)/2,-59.),(3.5,13.4,.9),0,on=wd_,mat=11,col=WOOD,g='d.nave.wood',dist=6,tm='timber',clear=['d.nave.walk*']);      # the walkway goes through it glow(-53,-238,-62,(1.,.62,.30),14,30.,6)
+wd_=[add('wall',f'd.nave.wood{nm_}',((x0_+x1_)/2,-236.,-59.),(x1_-x0_,20.,.9),0,on='rock',mat=11,col=WOOD,g='d.nave.wood',dist=6,tm='timber',clear=['d.nave.walk*']) for nm_,x0_,x1_ in (('a',-69.,-52.15),('b',-48.65,-37.))]; add('wall','d.nave.woodc',(-50.4,(-239.4-226.)/2,-59.),(3.5,13.4,.9),0,on=wd_,mat=11,col=WOOD,g='d.nave.wood',dist=6,tm='timber',clear=['d.nave.walk*']); glow(-53,-238,-62,(1.,.62,.30),14,30.,6)      # the walkway goes through it
 for z in np.arange(-168,-60,8.5):
     for x in (-57.6,-48.4): dress((x,-236.8,z),(.4,.9,.4),0,13,(1.,.66,.32),em=3.,dist=6); lamp(x,-236.8,z,(1.,.62,.30),7,6,20.)
 
@@ -912,6 +912,7 @@ def doorsteps(tag,x,z,yaw,y0,y1,w=2.,going=.3,on='rock',into=.5):
     n=math.ceil((y1-y0)/.175-.01); r_=(y1-y0)/n; a=math.radians(yaw); return [add('foundation',f'{tag}.step{q}',(x+math.cos(a)*going*(q+.5),(y0-into+y1-r_*(q+1))/2,z-math.sin(a)*going*(q+.5)),(going,y1-r_*(q+1)-y0+into,w),yaw,on=on,mat=0,col=STONE,g='d.line0.steps',dist=7,walk=True) for q in range(n-1)]
 doorsteps('d.line0.door1',-162.6+10.8+.03,K.LZ+11.3,0,-70.,-69.); doorsteps('d.line0.door-1',-156.4,K.LZ-11.3+6.53,-90,-70.,-69.)      # two doors a metre above the ground shut off 193 homes
 doorsteps('d.line0.top-1',-161.53,-17.2,180,.1,1.3,1.3,.28,['zero.W29','zero.W30'],0.)      # and one on the rim, 1.2 m above the street that runs past it, 76 more
+q_=P[IX['d.lid.deck16.0']]; a_=math.radians(q_['yaw']); doorsteps('d.lid.edge16',q_['c'][0]-math.sin(a_)*(q_['size'][2]/2+.03),q_['c'][2]-math.cos(a_)*(q_['size'][2]/2+.03),q_['yaw']+90,-186.,LID,5.,.34)      # the Lid's deck ends a metre above the square before the Foundry's south walls: 118 homes
 # they end under the rails, at +19: higher they hid the red hotel's arcades from the far view (coordinator, 22 December). Before, they were 45, 59 and 51 m high and the train went through them. The last one keeps its train: two sides up to +38 and two storeys across the rails. By 450 sight lines it hides nothing more there than a low one
 for q,(x,b0,h1,w) in enumerate(((-157.,0.,19.,9.),(-168.6,0.,19.,9.),(-191.1,0.,38.,7.8))):
     ids=[]; g=f'd.line{q}'; rn=random.Random(g)
