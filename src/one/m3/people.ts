@@ -22,3 +22,5 @@ export const PEOPLE: People = {
     { id: 'late', along: [at(-1.2, 12.8), at(-1, 7.6), at(-1.1, 4.2)], carries: 'strap', voice: 'bun', pace: 1.25, stops: [{ at: 0, secs: 8 }, { at: 2, secs: 11, does: 'phone', facing: DOWN }] },
   ],
 };
+/** After mission 6 the hill lies on the upper flight and the landing: the two who walked home there are not in the street any more */
+export const PEOPLE_BELOW: People = { ...PEOPLE, rounds: PEOPLE.rounds!.filter((r) => !['home', 'late'].includes(r.id)) };
