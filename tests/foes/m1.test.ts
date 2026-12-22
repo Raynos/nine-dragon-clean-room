@@ -47,7 +47,7 @@ it('three come up at the far end, clip on, fight one at a time, and hang on thei
   expect(end.s).toBe('done'); expect(r.worn.length).toBe(3); expect(most).toBe(1);
   // (nobody lifts his stick before his hook is on)
   expect([...first.values()].every((x) => x.clipped)).toBe(true);
-  expect(r.cues[0]).toBe('clip'); expect(calls).toBe(true); expect(r.cues.filter((c) => c === 'first-on-his-line').length).toBe(r.sounds.length > 3 ? 1 : 0);
+  expect(r.cues[0]).toBe('clip'); expect(calls).toBe(true); expect(r.cues.filter((c) => c === 'first-on-his-line').length).toBe(r.sounds.includes('line-tight') ? 1 : 0);
   // the first one swings wide and slow, and nothing else
   const his = r.ring.of('tell').filter((e) => e.tell.foe === (r.worn[0] as typeof e.tell.foe));
   for (const e of his) { expect(e.tell.attack.id).toBe('swing'); expect(e.tell.strikeAt - e.tell.t0).toBeGreaterThan(1.1); }
@@ -105,17 +105,17 @@ it('he is beaten, and the same beat begins again with nobody left over from befo
     again.stop(); expect(r.fight.foes.filter((f) => !f.gone && f.alive).length).toBe(0);
   }
 }, 60_000);
-it('ten drop from the pylon within three seconds, ten hooks go on, and none of them gives up', async () => {
+it('ten drop from the pylon within three seconds, ten hooks go on, and none of them gives up; who only hangs is out of it', async () => {
   const r = await roof(4); let there = Infinity, gaveUp = false; r.ring.play();
-  const end = await r.play(ten, 240, (t) => { r.whole(); if (r.sounds.length >= 10) there = Math.min(there, t); gaveUp ||= r.fight.foes.some((f) => f.yielded); });
-  expect(r.worn.length).toBe(10); expect(there).toBeLessThan(4.2); expect(gaveUp).toBe(false); expect(end.s).toBe('done');
+  const end = await r.play(ten, 240, (t) => { r.whole(); if (r.sounds.filter((s) => s === 'clack').length >= 10) there = Math.min(there, t); gaveUp ||= r.fight.foes.some((f) => f.yielded && !f.line?.held); });
+  expect(r.worn.length).toBe(10); expect(there).toBeLessThan(4.2); expect(gaveUp).toBe(false); expect(end.s).toBe('done'); expect(r.fight.fighting).toBe(false);
 }, 90_000);
 it.each(['stands', 'cuts', 'steps aside'])('Ho goes over the side by himself, whatever he does: he %s', async (does) => {
   const r = await roof(5), away = () => { if (does === 'cuts') r.ring.hand.tap('attack'); if (does === 'steps aside') r.ring.hand.move.x = 1; };
   // (he stands on the way from the hatch to the edge)
   if (does === 'stands') r.hero.teleport({ ...r.deck.point(0.6, -2.4) }, 0);
   let clacks = 0, close = 9;
-  const end = await r.play(ho, 12, (t) => { away(); clacks = r.sounds.length; const f = r.worn[0] as Parameters<typeof r.local>[0]; if (t > 1 && t < 5) close = Math.min(close, Math.hypot(f.pos.x - r.hero.pos.x, f.pos.z - r.hero.pos.z)); }), f = r.worn[0] as Parameters<typeof r.local>[0], l = r.local(f);
+  const end = await r.play(ho, 12, (t) => { away(); clacks = r.sounds.filter((s) => s === 'clack').length; const f = r.worn[0] as Parameters<typeof r.local>[0]; if (t > 1 && t < 5) close = Math.min(close, Math.hypot(f.pos.x - r.hero.pos.x, f.pos.z - r.hero.pos.z)); }), f = r.worn[0] as Parameters<typeof r.local>[0], l = r.local(f);
   expect(close).toBeGreaterThan(0.6);
   expect(end.s).toBe('done'); if (does !== 'cuts') expect(end.t - 1).toBeGreaterThan(ROOF.says); expect(clacks).toBe(0); expect(r.cues).toEqual(['ho-out']);
   expect(l.x).toBeGreaterThan(r.deck.hx - 0.3); expect(Math.abs(l.z - 2.5)).toBeLessThan(0.7);

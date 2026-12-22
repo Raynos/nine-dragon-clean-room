@@ -28,6 +28,10 @@ export const ROOF = {
   clips: 0.55,
   /** their health, against a plain guard's: four or five cuts; and at the end he is to feel unbeatable */
   hp: { three: 1, five: 0.9, ten: 1.2 },
+  /** with so much of his health a man comes back up his line */
+  back: 0.6,
+  /** what a blow of one of the ten takes, against a plain guard's: ten men, and he feels unbeatable */
+  soft: 0.55,
   /** the very first man's swing takes so much longer, and leaves him open so much longer */
   slow: 1.4,
   /** so many of the ten are at him at once, each with his own turn. (Blows still fall one by one: foes/director.ts) */
@@ -108,21 +112,21 @@ const out = (f: Foe): boolean => !f.alive || f.gone || f.yielded || (!!f.line?.h
 
 export class Crew {
   readonly rail: Rail; readonly men: Foe[] = [];
-  readonly lines = new Lines(); private told = false;
+  readonly lines = new Lines(); private told = false; private readonly again = new WeakMap<Foe, number>();
   constructor(readonly game: Game, readonly deck: Deck) {
     this.rail = new Rail(game.fight, roofOf(deck)); game.scene.add(this.lines.mesh);
     // (his arms fly open, and over the edge he goes)
     game.fight.on((e) => { if (e.type === 'parry' && e.precise && this.flies.has(e.tell.foe)) this.blocked = e.tell.foe; });
     this.rail.onEvent((e) => {
-      if (e.type === 'taut') { game.sound('grapple_hit', e.at); if (!this.told) { this.told = true; game.cue('first-on-his-line'); } }
-      // he is up again, and that was the once: the next time he stays there
-      if (e.type === 'up' && e.foe?.line) { e.foe.line.climbs = false; e.foe.hp = Math.round(e.foe.maxHp * 0.5); }
+      if (e.type === 'taut') { game.sound('line-tight', e.at); if (!this.told) { this.told = true; game.cue('first-on-his-line'); } }
+      // he is up again, as often as he has it in him: after that he stays there
+      if (e.type === 'up' && e.foe?.line) { const left = (this.again.get(e.foe) ?? 1) - 1; this.again.set(e.foe, left); e.foe.line.climbs = left > 0; e.foe.hp = Math.round(e.foe.maxHp * ROOF.back); }
     });
   }
-  /** one more of them: who he is, how he comes, and whether he climbs back up his line once */
-  comes(o: { role: GangRole; way: Way; hp: number; climbs?: boolean; first?: (b: Grip) => void; turn?: Turn; slow?: boolean; /** a last-moment block sends him over the edge */ flies?: boolean }): Foe {
-    const { game, deck } = this, { baton } = OWN, kind = arrives({ ...baton, hp: baton.hp * o.hp, attacks: o.slow ? baton.attacks.map((a) => ({ ...a, wind: a.wind * ROOF.slow, recover: a.recover * ROOF.slow })) : baton.attacks }, o.way, (f) => {
-      this.rail.clip(f, o.climbs ?? false); game.sound('grapple_hit', f.pos);
+  /** one more of them: who he is, how he comes, and how often he climbs back up his line */
+  comes(o: { role: GangRole; way: Way; hp: number; climbs?: number; first?: (b: Grip) => void; turn?: Turn; slow?: boolean; /** his blows take so much of a plain guard's */ mul?: number; /** a last-moment block sends him over the edge */ flies?: boolean }): Foe {
+    const { game, deck } = this, { baton } = OWN, kind = arrives({ ...baton, hp: baton.hp * o.hp, attacks: baton.attacks.map((a) => ({ ...a, mul: a.mul * (o.mul ?? 1), wind: a.wind * (o.slow ? ROOF.slow : 1), recover: a.recover * (o.slow ? ROOF.slow : 1) })) }, o.way, (f) => {
+      this.again.set(f, o.climbs ?? 0); this.rail.clip(f, !!o.climbs); game.sound('clack', f.pos);
     }, o.first, o.turn);
     const f = guard(game, deck, o.way(0)!.p, this.rail.wants(kind));
     this.men.push(f); if (o.flies) this.flies.add(f); dressed(game, f, o.role);
@@ -133,6 +137,8 @@ export class Crew {
   private readonly flies = new Set<Foe>(); private blocked: Foe | null = null;
   tick(): void {
     this.rail.tick(); const f = this.blocked; this.blocked = null;
+    // (who hangs there for good is out of it: else the fight would go on for him, and the view would turn to him)
+    for (const m of this.men) if (m.awake && m.line?.held && !m.line.climbs) { m.yielded = true; m.awake = false; }
     if (f?.alive && f.line && !f.line.held && f.st !== 'air') f.hurl(0, 0, LINES.lift);
   }
   /** whoever is still here goes; `all`: those who lie or hang as well */
@@ -202,7 +208,7 @@ export const three: Beat = (c) => {
   return wave(c, (crew) => {
     const end = farEnd(c.game);
     // the middle one climbs back up his line
-    for (const [i, x] of [0, -1.3, 1.3].entries()) crew.comes({ role: CREW[i], hp: ROOF.hp.three, climbs: i === 1, slow: i === 0, way: after(i * ROOF.apart.three, past(() => c.game.hero.pos, climbs(crew.deck, x, end))), first: (b) => { if (i === 0) b.rest('high', 1e4); if (!told) { told = true; c.game.cue('clip'); } } });
+    for (const [i, x] of [0, -1.3, 1.3].entries()) crew.comes({ role: CREW[i], hp: ROOF.hp.three, climbs: i === 1 ? 1 : 0, slow: i === 0, way: after(i * ROOF.apart.three, past(() => c.game.hero.pos, climbs(crew.deck, x, end))), first: (b) => { if (i === 0) b.rest('high', 1e4); if (!told) { told = true; c.game.cue('clip'); } } });
   });
 };
 
@@ -229,12 +235,12 @@ export const five: Beat = (c) => {
 export const ten: Beat = (c) => {
   if (c.fresh) c.game.put('roof');
   return wave(c, (crew) => {
-    const { deck } = crew, him = toCar(deck.pose, c.game.hero.pos);
+    const { deck } = crew, him = toCar(deck.pose, c.game.hero.pos); c.game.sound('pylon', deck.point(0, deck.hz));
     // along both edges from one end to the other, and nobody on his head
     const spots = Array.from({ length: 14 }, (_, i) => ({ x: (i % 2 ? 1 : -1) * (deck.hx - 0.9), z: (Math.floor(i / 2) / 6 - 0.5) * 2 * (deck.hz - 1.2) })).filter((s) => Math.hypot(s.x - him.x, s.z - him.z) > 2.6).slice(0, 10);
     const turns: Turn[] = Array.from({ length: ROOF.press }, () => ({ by: null, since: 0, free: 0 }));
-    spots.forEach((s, i) => crew.comes({ role: i === 1 ? BAND : CREW[i % CREW.length], hp: ROOF.hp.ten, climbs: true, turn: turns[i % ROOF.press], way: after(0.4 + i * ROOF.apart.ten, drops(deck.point(s.x, s.z), ROOF.drop)) }));
-    // (each of them climbs back up once: ninety seconds of throwing men off a roof, and he feels unbeatable)
+    spots.forEach((s, i) => crew.comes({ role: i === 1 ? BAND : CREW[i % CREW.length], hp: ROOF.hp.ten, mul: ROOF.soft, climbs: 2, turn: turns[i % ROOF.press], way: after(0.4 + i * ROOF.apart.ten, drops(deck.point(s.x, s.z), ROOF.drop)) }));
+    // (each of them climbs back up twice: ninety seconds of throwing men off a roof, and he feels unbeatable)
     // (whoever still hung there from before has been pulled in: ten men are what a frame can carry)
   }, true);
 };
@@ -288,7 +294,7 @@ export const ho: Beat = (c) => {
   crew.clear(c.fresh);
   // out of the hatch (rides/cable-look.ts, LID), and to the edge of the roof, which is where he should not be
   const hatch = deck.point(0, -4.6), stands = deck.point(1.5, 0.9), up: Way = (t) => (t < 0.9 ? { p: { ...hatch, y: hatch.y - 1.5 + 1.55 * ease(t / 0.9) }, walks: false } : walks(hatch, stands, 2.2)(t - 0.9));
-  let mind: Afraid | null = null, said = false, t = 0;
+  let mind: Afraid | null = null, said = false, t = 0; game.sound('hatch', hatch);
   const kind = arrives({ ...OWN.baton, name: 'Ho', mind: (f, b) => (mind = new Afraid(f, b, deck)) }, past(() => game.hero.pos, up), () => { said = true; });
   const f = guard(game, deck, up(0)!.p, kind);
   shaking(dressed(game, f, HO));
