@@ -230,7 +230,7 @@ it('takes pages of mission 1 and of missions 2 to 6 by turns, one per mission, a
 
 it('lets three page runs in at most, others past the fourth, and the stills for everybody beside them', async () => {
   const three = { ROOM_PAGES: '3' };
-  for (const name of ['a', 'b', 'c', 'd']) { start(name, 'pages', 1, three); await wait(.4); }
+  for (const name of ['a', 'b', 'c', 'd']) { start(name, 'pages', 1, three); await wait(2); }   // (each in the line before the next: on a full Mac .4 s was too short)
   expect(await until(() => isIn().length === 3)).toBe(true); start('strong', 'strength', 1, three); start('stills for everybody, kept open', 'pages', 1, three);
   expect(await until(() => isIn().length === 5)).toBe(true); expect(isIn()).not.toContain('d'); expect(await until(() => log.some((line) => /3 page runs are in, and more would only crawl/.test(line)))).toBe(true);
   runs[0].kill('SIGKILL'); expect(await until(() => isIn().includes('d'))).toBe(true);
@@ -239,6 +239,15 @@ it('lets three page runs in at most, others past the fourth, and the stills for 
 it('lets one page run more in while the Mac has little to do', async () => {
   const calm = { ROOM_PAGES: '2', ROOM_CALM: '9999' }; for (const name of ['a', 'b', 'c', 'd']) { start(name, 'pages', 1, calm); await wait(.4); }
   expect(await until(() => isIn().length === 3)).toBe(true); await wait(5); expect(isIn().length).toBe(3);
+}, 60_000);
+
+it('puts the names the lead has written down before all others, also those put first by hand, and lets no extra page in beside them', async () => {
+  const calm = { ROOM_PAGES: '2', ROOM_CALM: '9999' }; writeFileSync(join(folder, 'front.txt'), JSON.stringify({ until: Date.now() / 1000 + 300, names: ['the walk', 'the checker'], measured: ['the walk'] }));
+  start('a', 'pages', 1, calm); await wait(.4); start('b', 'pages', 1, calm); expect(await until(() => isIn().length === 2)).toBe(true);
+  const hand = start('by hand', 'pages', 12, calm); expect(await waits('by hand')).toBe(true); spawnSync('python3', ['-I', ROOM, 'first', '--pid', String(hand.pid), '--what', 'the lead said so'], { env: env() });
+  start('the checker, 1', 'pages', 1, calm); expect(await until(() => isIn().includes('the checker, 1'))).toBe(true);   // (the extra place)
+  start('the walk, 1', 'pages', 1, calm); expect(await waits('the walk, 1')).toBe(true); runs[0].kill('SIGKILL'); await wait(6); expect(isIn()).not.toContain('the walk, 1');
+  runs[1].kill('SIGKILL'); expect(await until(() => isIn().includes('the walk, 1'))).toBe(true); expect(isIn()).not.toContain('by hand');
 }, 60_000);
 
 it('takes heavy work for the open zone one at a time, before the join as well', async () => {

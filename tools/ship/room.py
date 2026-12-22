@@ -65,6 +65,41 @@ def folder():
     return path
 
 
+FRESH, OLD = 4, 15                      # s: a waiter looks anew before it takes the lock when the last look is older than FRESH; with the lock held one up to OLD will do
+
+
+def looked(name, make, old=OLD):
+    """What make() says of the system, asked once for all who wait and kept in the line's folder. On 22 December each of 41 waiters asked for itself with the
+    lock held, 1 to 3 s each at load 60: a round took 60 to 100 s, and a free place stood empty for as long."""
+    path = os.path.join(folder(), f'look-{name}.txt')
+    try:
+        if 0 <= time.time() - os.path.getmtime(path) < old:
+            with open(path) as f: return json.load(f)
+    except (OSError, ValueError): pass
+    is_ = make()
+    with open(f'{path}.{os.getpid()}', 'w') as f: json.dump(is_, f)
+    os.replace(f'{path}.{os.getpid()}', path); return is_
+
+
+def words(*command): return subprocess.run(command, capture_output=True, text=True, errors='replace').stdout
+
+
+LOOKS = {'commands': lambda: [l for l in words('/bin/ps', '-axo', 'command=').splitlines() if 'causes.py' in l], 'vm': lambda: words('/usr/bin/vm_stat'), 'swap': lambda: words('/usr/sbin/sysctl', '-n', 'vm.swapusage'),
+         'level': lambda: words('/usr/sbin/sysctl', '-n', 'kern.memorystatus_level'), 'browsers': lambda: {str(k): v for k, v in started().items()}}
+
+
+def look(name): return looked(name, LOOKS[name])
+
+
+def look_round(at):
+    """Before the lock: one of those who wait looks at everything, if the last look is getting old; the others go on with that."""
+    with open(os.path.join(at, 'look.lock'), 'a') as f:
+        try: fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError: return
+        lately(at, FRESH)
+        for name in LOOKS: looked(name, LOOKS[name], FRESH)
+
+
 def programs():
     out = {}
     for _ in range(5):                                                                     # (on a very busy Mac ps may fail or miss some: it must at least know this one)
@@ -75,12 +110,12 @@ def programs():
     return out
 
 
-def lately(at):
-    """programs(), at most 1.5 s old and asked once for all who look: each asked for itself with the lock held, and 15 waiters made that 6 to 17 s for
+def lately(at, old=OLD):
+    """programs(), at most `old` s old and asked once for all who look: each asked for itself with the lock held, and 15 waiters made that 6 to 17 s for
     the last. Good for looking only, never for ending anything."""
     path = os.path.join(at, 'programs.txt')
     try:
-        if 0 <= time.time() - os.path.getmtime(path) < 1.5:
+        if 0 <= time.time() - os.path.getmtime(path) < old:
             with open(path) as f: ps = {int(k): (v[0], v[1]) for k, v in json.load(f).items()}
             if os.getpid() in ps: return ps
     except (OSError, ValueError): pass
@@ -116,7 +151,7 @@ def footprints():
 def city_runs():
     """is a run on the whole city going, in the line or past it? (with parts= it is a piece of the city)"""
     if 'ROOM_CITY' in os.environ: return os.environ['ROOM_CITY'] == '1'                    # (for the test)
-    return any(re.match(r'^\S*python\S* (?:-\S+ )*\S*causes\.py(?!.*\sparts=(?!all\b))', line, re.I) for line in subprocess.run(['/bin/ps', '-axo', 'command='], capture_output=True, text=True, errors='replace').stdout.splitlines())
+    return any(re.match(r'^\S*python\S* (?:-\S+ )*\S*causes\.py(?!.*\sparts=(?!all\b))', line, re.I) for line in look('commands'))
 
 
 PAGES = int(os.environ.get('ROOM_PAGES', 4))            # page runs in at once, beside the stills for everybody: more only crawl (22 December: load 46 on 18 cores with five)
@@ -129,17 +164,20 @@ CROWD, AT_ONCE, ROOMY = int(os.environ.get('ROOM_CROWD', 30)), 3, 6        # fro
 
 def physical():
     """(GB of memory that can be had at once: unused, and two thirds of the pages that only mirror files; pages moved to the swap file since the Mac started)"""
-    text = subprocess.run(['/usr/bin/vm_stat'], capture_output=True, text=True).stdout
+    text = look('vm')
     page, get = int(text.split('page size of ')[1].split()[0]), lambda name: next(int(l.split()[-1].rstrip('.')) for l in text.splitlines() if l.startswith(name))
     return float(os.environ.get('ROOM_FREE') or (get('Pages free') + get('Pages speculative') + get('File-backed pages') * 2 / 3) * page / 2**30), get('Swapouts')
 
 
 def swapped():
     if 'ROOM_SWAP' in os.environ: return float(os.environ['ROOM_SWAP'])                    # (for the test)
-    return float(re.search(r'used = ([\d.]+)M', subprocess.run(['/usr/sbin/sysctl', '-n', 'vm.swapusage'], capture_output=True, text=True).stdout)[1]) / 1024
+    return float(re.search(r'used = ([\d.]+)M', look('swap'))[1]) / 1024
 
 
-def browsers():
+def browsers(): return {int(k): tuple(v) for k, v in look('browsers').items()}
+
+
+def started():
     """{agent-browser's program: (the place it was started in, or 0; its session)}. It leaves its starter, but keeps what ROOM_PLACE said."""
     home, out = os.path.expanduser('~/.agent-browser'), {}
     try: pids = {open(os.path.join(home, f)).read().strip(): f[:-4] for f in os.listdir(home) if f.endswith('.pid')}
@@ -299,14 +337,24 @@ def drawing(some):
     return any(o['state'] == 'in' and of(o) == 'strength' and o['what'].startswith('join of 16:30: the city') for o in some)
 
 
-def places():
-    """page runs in at once: PAGES, and one more while the Mac has little to do (load under ROOM_CALM, 45; the lead, 22 December 17:08)"""
+def front(at=None):
+    """The lead's names, in their order, whose runs go before all others as soon as they ask, every part of them: `front.txt` in the line's folder,
+    {"until": s, "names": [...], "measured": [those of them beside which no fifth page run begins]}"""
+    try:
+        with open(os.path.join(at or folder(), 'front.txt')) as f: is_ = json.load(f)
+        return (is_['names'], is_.get('measured', [])) if time.time() < is_['until'] else ([], [])
+    except (OSError, ValueError, KeyError): return [], []
+
+
+def places(some=()):
+    """page runs in at once: PAGES, and one more while the Mac has little to do (load under ROOM_CALM, 45; the lead, 22 December 17:08), but not beside one whose frame times count"""
+    if any(name in o['what'] for name in front()[1] for o in some): return PAGES
     calm = float(os.environ.get('ROOM_CALM', 0 if 'ROOM_PAGES' in os.environ else 45)); return PAGES + (os.getloadavg()[0] < calm)
 
 
 def shut(some):
     """says of a waiter whether it has to stand by, and others go past it: a third page of mission 1, or a page while PAGES of them are in"""
-    draws = drawing(some); none = still(); full, packed = two(some), sum(1 for o in some if o['state'] == 'in' and of(o) == 'pages' and not warm(o)) >= (min(2 if time.strftime('%F %H:%M') < '2026-12-22 16:55' or 'ROOM_LATER' in os.environ else 3, PAGES) if draws else places())
+    draws = drawing(some); none = still(); full, packed = two(some), sum(1 for o in some if o['state'] == 'in' and of(o) == 'pages' and not warm(o)) >= (min(2 if time.strftime('%F %H:%M') < '2026-12-22 16:55' or 'ROOM_LATER' in os.environ else 3, PAGES) if draws else places(some))
     return lambda o: not warm(o) and ((none and of(o) != 'types') or (draws and of(o) == 'strength' and not re.search(r'\bjoin\b', o['what'])) or (packed and of(o) == 'pages') or (not named(o) and (later(o, some) or (full and ones(o)))))      # (more than PAGES never, put first or not)
 
 
@@ -373,6 +421,9 @@ def turns(at, some, city):
     whole = city or any(of(o) == 'whole' and (o['state'] == 'waits' or o['gb'] >= LARGE) for o in some)
     for o in all_turns:
         if not joins(o) and o['turn'] not in (*MARKS, 'seat') and (city or (whole and not checks(o))): back(at, o)
+    for i, name in enumerate(front(at)[0]):
+        for o in line:
+            if name in o['what'] and not o['came'] < 0: o.update(was=of(o), began=o.get('began', o['came']), kind='whole', came=i - 100 + o.get('began', o['came']) % 1e6 * 1e-7, first='by its name, on the lead\'s word'); o.pop('turn', None); write(at, o)
     give = lambda o, came, why: (o.update(was=of(o), began=o['came'], kind='whole', came=came, turn=True, first=why), write(at, o))
     for o in line:
         if warm(o) and not o.get('first'): give(o, TURN - 5, 'it takes the stills for everybody'); o['turn'] = 'seat'; write(at, o)
@@ -435,7 +486,7 @@ def fits(some, ps, mem):
                 if kid not in tree: tree.add(kid); todo.append(kid)
         one['holds'] = sum(mem.get(pid, 0) for pid in tree - taken); one['tree'] = sorted(tree - taken); taken |= tree
         claimed += max(one['holds'], promised(one))
-    total = float(os.environ.get('ROOM_TOTAL') or int(subprocess.run(['/usr/sbin/sysctl', '-n', 'hw.memsize'], capture_output=True, text=True).stdout) / 2**30)
+    total = float(os.environ.get('ROOM_TOTAL') or os.sysconf('SC_PAGE_SIZE') * os.sysconf('SC_PHYS_PAGES') / 2**30)
     others = float(os.environ.get('ROOM_OTHERS') or sum(gb for pid, gb in mem.items() if pid not in taken))
     idle = 0 if swapped() > FULL or city_runs() else swapped() / 2
     # What programs were given and what lies in the swap file since long ago both stand in that sum. While nothing is being moved
@@ -443,7 +494,7 @@ def fits(some, ps, mem):
     really = float(os.environ.get('ROOM_REAL') or ('ROOM_OTHERS' not in os.environ and steady() and physical()[0]) or 0)
     # The sum counts what programs share and what is squeezed several times over: on 22 December it said -2 GB while the Mac called 79 % free. So the
     # Mac's own level counts too, down to a floor of 50 %, less what those in the line were promised and do not hold yet. While anything goes to the swap file nobody gets in (moving).
-    level = float(os.environ.get('ROOM_LEVEL') or ('ROOM_OTHERS' not in os.environ and re.sub(r'\D', '', subprocess.run(['/usr/sbin/sysctl', '-n', 'kern.memorystatus_level'], capture_output=True, text=True).stdout)) or 0)
+    level = float(os.environ.get('ROOM_LEVEL') or ('ROOM_OTHERS' not in os.environ and re.sub(r'\D', '', look('level'))) or 0)
     if level > 50:
         owed = sum(max(0, promised(o) - o['holds']) for o in some if o['state'] == 'in'); free = (level - 50) / 100 * total - owed
         if free > max(total - SPARE - others - claimed + idle, really - owed - SPARE if really else -99): return free, f'{total:.0f} GB in all, {level:.0f} % free by the Mac itself and 50 % always kept, {owed:.0f} promised to those in it'
@@ -522,7 +573,7 @@ def measured(at):
     with open(os.path.join(at, 'holds.lock'), 'w') as only:
         try: fcntl.flock(only, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError: return 0, {}                                                       # somebody else is looking
-        with locked(at): ps = lately(at); some = entries(at, ps)
+        with locked(at): ps = lately(at, FRESH); some = entries(at, ps)
         roots = ','.join(str(o['pid']) for o in some if o['state'] == 'in')
         if not roots or 'T' in subprocess.run(['/bin/ps', '-o', 'state=', '-p', roots], capture_output=True, text=True).stdout: return 0, {}   # (held by a quiet window: do not disturb it)
         fits(some, ps, footprints())
@@ -608,7 +659,7 @@ def take(pid, *how, **more):
 
 
 OWN = os.path.abspath(__file__); BORN = os.stat(OWN).st_mtime_ns
-RULES = 6                               # one more with every change to who goes in: copies of the repository then hand over to the newest
+RULES = 7                               # one more with every change to who goes in: copies of the repository then hand over to the newest
 
 
 def newest():
@@ -665,11 +716,11 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False, shares=None):
                 if o['state'] == 'waits' and o.get('shares') == shares and o['pid'] != pid: o.update(state='follows', whom=pid); write(at, o)
         if said or how != 'In': print(f'{how}, after {time.time() - came:.0f} s.', flush=True)
         return True
-    came, ahead, looked, mine = one.get('began', one['came']), 0, 0, False
+    came, ahead, seen, mine = one.get('began', one['came']), 0, 0, False
     while True:
         renew()
-        while ahead >= 4 and time.time() - looked < 45 and far(at, one): time.sleep(min(10, max(3, ahead / 5))); renew()
-        looked = time.time()
+        while ahead >= 4 and time.time() - seen < 45 and far(at, one): time.sleep(min(10, max(3, ahead / 5))); renew()
+        seen = time.time(); look_round(at)
         with locked(at):
             ps = lately(at)
             if not there(ps, pid, one['born']): sys.exit(1)                     # whoever asked is gone
@@ -687,7 +738,7 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False, shares=None):
             elif held(one) and (word := still(at)): why, mem, mine = f'nobody new goes in for now: {word}', None, False
             elif held(one) and drawing(some): why, mem, mine = "the join draws the city the zone stands on, and until that is done only two page runs at a time and no other strength run go in", None, False
             elif held(one) and later(one, some): why, mem = 'one heavy run for the open zone is in, and the next follows it' if zonework(one) else 'before the join (until 17:00 at the latest) only strength runs for it (join in the name) or for the open zone (ZONE) go in', None
-            elif held(one): why, mem = 'two pages of mission 1 are in, and never more at once' if two(some) and ones(one) else f'{places()} page runs are in, and more would only crawl. For a still: node tools/stills.mjs, which does not wait', None
+            elif held(one): why, mem = 'two pages of mission 1 are in, and never more at once' if two(some) and ones(one) else f'{places(some)} page runs are in, and more would only crawl. For a still: node tools/stills.mjs, which does not wait', None
             elif ahead:
                 why, mem = f"{ahead} ahead of you, first {lead['what']}", None
                 stands = time.time() - lead['stuck'] if lead.get('stuck') else 0
