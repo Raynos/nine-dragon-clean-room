@@ -7,7 +7,7 @@
 //   things.push(props.mesh(g));
 //
 // Origin: the middle of the foot, front to +z; vase-shelf, wall-shelf, curtain, both doors and door-lamp go on a wall: the middle of their back, at the lowest point.
-// The doors are shut, their windows lit from behind; like the lamps they glow but throw no light. Put the rug with { near: 0 }: 22 triangles, and it looks the same.
+// The doors are shut, their windows lit from behind; they and `door-lamp` glow but throw no light, `desk-lamp` does neither. Put the rug with { near: 0 }: 22 triangles, and it looks the same.
 import { opener, type PropFacts } from './catalogue';
 import binUrl from './home.bin?url';
 import list from './home.json';

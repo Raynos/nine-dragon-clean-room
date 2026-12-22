@@ -1,6 +1,6 @@
 { "props": [
   {"name": "desk", "pack": "ultra-reed-bank-writing-desk-v2", "file": "models__micro-apartments.small-desk-mid.glb", "triangles": [2400], "most": 256, "turn": [{"from": [95, 230], "to": 8, "sat": 0.9, "val": 0.75}]},
-  {"name": "desk-lamp", "pack": "ultra-morrow-reading-lamp-v2", "file": "models__micro-apartments.desk-lamp-mid.glb", "triangles": [3200], "most": 128, "glow": "opal|bulb"},
+  {"name": "desk-lamp", "pack": "ultra-morrow-reading-lamp-v2", "file": "models__micro-apartments.desk-lamp-mid.glb", "triangles": [3200], "most": 128},
   {"name": "cane-chair", "pack": "ultra-heron-wing-reading-stool-v2", "file": "models__micro-apartments.stool-mid.glb", "triangles": [2400], "most": 128},
   {"name": "folding-screen", "pack": "ultra-eight-reeds-opera-folding-screen-v2", "file": "models__eight-reeds-screen.mid.glb", "triangles": [2400], "most": 512, "sharp": "landscape|motif|paint|silk"},
   {"name": "rug", "pack": "ultra-moon-ferry-lounge-rug-v2", "file": "models__family-lounge.woven-fringe-rug-mid.glb", "triangles": [3600], "most": 384, "sharp": "wool", "turn": [{"from": [95, 230], "to": 4, "sat": 0.85, "val": 0.6}], "drop": ["Cotton", "Jute"]},
