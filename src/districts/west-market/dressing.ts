@@ -1,9 +1,12 @@
 // Where everything stands on the first street, by hand: s metres north of the bridge, q metres out from the road's middle (where.ts).
 import type { Block } from '../../look/kit/block';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
+import { turned } from '../../look/things/make';
 import { dice } from '../../look/stand/street';
 import { facade } from '../../look/street/dress';
 import { beamScale, coils, gate, hoistTower, lamp, load, openSack, poleRack, roofBoard, roofedStall, ropeRail, sacks, yoke } from './made';
+import { southEnd } from './end';
+import { lodge } from './lodge';
 import { FIRST, FROM, HOUSE_SIDES, KIT_TOP, SIDES, TO, YARD } from './plan';
 import { BEHIND, HOUSES, NORTH_GATE, NORTH_STALLS, RAIL_STALLS, YARD_STALLS } from './stalls';
 import { GATE, HALF, HOIST, ROAD, SHELF, east, spot } from './where';
@@ -35,7 +38,11 @@ export function byHand(b: Block): void {
   // north of the painted gate: stalls, what the porters leave lying in the open yard, cloth before the houses, lanterns from house to rail
   NORTH_STALLS.forEach(([a, wide, cloth, sells], i) => b.at(spot(a, HALF - .32, .012), east(a) + 180, () => roofedStall(b, { seed: 131 + i * 5, wide, cloth, sells, ground: ROAD, reach: 2, behind: BEHIND })));
   HOUSE_SIDES.forEach((w, i) => facade(b, { left: w.left, right: w.right, from: SHELF + w.from, top: SHELF + w.top, seed: 81 + i, reach: .9 }));
-  for (const [a, q, wide, high, turn] of [[44, -15.4, 3, 5, 0], [54.2, -15.4, 3, 6, 0], [94.6, -9.4, 2, 5, 4]] as const) b.at(spot(a, q, .03), east(a) + turn, () => sacks(b, { wide, high, seed: Math.round(a * 10 + 200) }));
+  for (const [a, q, wide, high, turn] of [[44, -15.4, 3, 5, 0], [54.2, -15.4, 3, 6, 0], [91.3, -7.3, 2, 5, 4]] as const) b.at(spot(a, q, .03), east(a) + turn, () => sacks(b, { wide, high, seed: Math.round(a * 10 + 200) }));
+  // what the gangs have at the edge of their camps: at the toll a pole for a barrier and a tin for the money; where loads are emptied, sacks, one of them burst
+  b.at(spot(-7, 2.72, .47), east(-7), () => { s.tube([[-1.3, 0, .02], [-.4, .012, 0], [.5, .01, 0], [1.35, 0, -.03]], .028, { scan: 'wood-planks', tint: [1.1, .82, .5], wet: .3, grime: .5 }, 7, true); }); s.at(spot(-5.95, 2.6, .43), 0, () => { s.tube([[0, 0, 0], [0, .15, 0]], .085, { scan: 'metal-flaking', tint: [.5, .07, .05], grime: .5 }, 12); s.tube([[0, 0, 0], [0, .06, 0]], .08, { scan: 'metal-flaking', tint: [.72, .55, .2], metal: .8 }, 10, true); });
+  b.at(spot(-30.2, -7.6, .03), east(-30), () => sacks(b, { wide: 2, high: 2, seed: 61 })); b.at(spot(-28.9, -7.3, .03), east(-29) + 25, () => { openSack(s, 64, .27); turned(s, [.42, 0, .3], [[.52, 0], [.36, .035], [.16, .085], [.01, .11]], { scan: 'plaster-mossy', tint: [1.3, 1.15, .8], grime: .2 }, 13); }); load(b, 'basket', spot(-31.4, -7, .03), 40, 9);
+  lodge(b); southEnd(b);
   for (const [a, q, turn, cans] of [[57.6, -5.6, 0, 1], [69.6, -5.7, 4, 0], [92.4, -6.2, 60, 0]] as const) b.at(spot(a, q, .03), east(a) + turn, () => yoke(b, { seed: Math.round(a * 3 + 90), cans: !!cans }));
   b.at(spot(49.2, -16, .03), east(49), () => poleRack(s, 411, 13));
   for (const [a, q, wide, seed] of [[58.6, -9.35, 3.9, 74], [62.6, -9.3, 3.7, 79], [67.2, -9.15, 3.9, 83], [73, -8.6, 3.8, 88], [77.8, -8.5, 3.6, 92], [83.4, -9.1, 3.8, 97], [88.2, -8.95, 3.9, 104]] as const) b.at([0, -kerb, 0], 0, () => { const v = spot(a, q, 3.05); b.draw('awning', [v[0], v[1] + kerb, v[2]], east(a), { seed, wide, reach: 1.7 + seed % 3 * .25 }); });
@@ -59,7 +66,7 @@ export const BRIDGE = { from: [-196, 142] as const, west: [-212.4, 138.7] as con
 function bridge(b: Block): void {
   const s = b.walls, legs = [[BRIDGE.west, BRIDGE.from], [BRIDGE.from, BRIDGE.east]] as const, r = dice(77);
   for (const [i, [p, q]] of legs.entries()) { const long = Math.hypot(q[0] - p[0], q[1] - p[1]), turn = Math.atan2(-(q[1] - p[1]), q[0] - p[0]) * 180 / Math.PI; b.at([p[0], SHELF, p[1]], turn, () => {
-    for (let x = i ? 0 : -.75; x < long; x += .42) { const k = .75 + r() * .45, e = (r() - .5) * .1; s.box([x, .012, -BRIDGE.half - .12 + e], [Math.min(long, x + .4), .05 + r() * .008, BRIDGE.half + .12 + e], { scan: 'wood-planks', tint: [1.2 * k, .98 * k, .76 * k], wet: .5, grime: .6, turn: true }, { skip: 'y' }); }
+    for (let x = i ? 0 : -.75; x < long; x += .42) { const k = .75 + r() * .45, e = (r() - .5) * .1; s.box([x, .012, -BRIDGE.half - .36 + e], [Math.min(long, x + .4), .05 + r() * .008, BRIDGE.half + .36 + e], { scan: 'wood-planks', tint: [1.2 * k, .98 * k, .76 * k], wet: .5, grime: .6, turn: true }, { skip: 'y' }); }
     for (const z of [-1, 1]) s.at([i ? 0 : 1.6, .04, z * BRIDGE.half], 0, () => ropeRail(s, long - (i ? 0 : 1.6), 3 + i * 5 + z)); }); }
 }
 /** lanterns on cords from the towers to the hoist and the gate, and lamps on posts along the railing */
@@ -74,7 +81,7 @@ function strings(b: Block): void {
 type Stop = readonly [s: number, q: number, up: number, along: number, high: number, out: number, more?: number];
 export const STOPS: readonly Stop[] = [
   ...RAIL_STALLS.map(([a, w]): Stop => [a, HALF - .85 - BEHIND, 0, w / 2, .5, .5]), ...YARD_STALLS.map(([a, q, w, , out]): Stop => [a, q + (out ? .55 : -.55), 0, w / 2, .5, .5]),
-  ...NORTH_STALLS.map(([a, w]): Stop => [a, HALF - .85 - BEHIND, 0, w / 2, .5, .5]), ...[-1, 1].map((k): Stop => [NORTH_GATE.s, k * NORTH_GATE.half, 0, .7, 2.2, .14]), [44, -15.9, 0, 1.2, .55, .5], [54.2, -15.9, 0, 1.2, .65, .5], [94.6, -9.9, 0, .8, .55, .5, 4],
+  ...NORTH_STALLS.map(([a, w]): Stop => [a, HALF - .85 - BEHIND, 0, w / 2, .5, .5]), ...[-1, 1].map((k): Stop => [NORTH_GATE.s, k * NORTH_GATE.half, 0, .7, 2.2, .14]), [44, -15.9, 0, 1.2, .55, .5], [54.2, -15.9, 0, 1.2, .65, .5], [91.3, -7.8, 0, .8, .55, .5, 4], [-30.2, -8, 0, .8, .25, .5],
   ...[[-1.7, 1.8], [-11.7, 1.3], [4.4, 1]].map(([a, l]): Stop => [a!, -12.5, 0, l!, .25, .3]),
   [-1.2, -11.7, 0, 1.2, .55, .5, 4], [-5.6, -11.8, 0, .8, .45, .5, -8], [6.9, -12.1, 0, 1.2, .65, .5], [28.6, -7.1, 0, .8, .45, .5], [-3.4, -8.6, 0, .85, .65, .55, 8],
 ];

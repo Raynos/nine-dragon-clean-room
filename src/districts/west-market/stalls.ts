@@ -9,4 +9,4 @@ export const NORTH_STALLS = [[49.5, 2.6, 'teal', 'fruit'], [58, 2.5, 'red', 'tea
 /** the painted gate one walks through on the way north */
 export const NORTH_GATE = { s: 43.6, half: 2.24 } as const;
 /** Houses of ours on the shelf before the cliff, from south to north: from and to (s), how far out their fronts stand, how high, how deep */
-export const HOUSES = [{ id: 'rope house', from: 56.5, to: 70, q: -9.3, top: 13.4, deep: 7.6 }, { id: 'tea lodging', from: 70.5, to: 80.4, q: -8.6, top: 9.6, deep: 7.6 }, { id: 'scale house', from: 80.9, to: 91, q: -9.1, top: 16.6, deep: 6.6 }] as const;
+export const HOUSES = [{ id: 'rope house', from: 56.5, to: 70, q: -9.3, top: 13.4, deep: 7.6 }, { id: 'tea lodging', from: 70.5, to: 80.4, q: -8.6, top: 9.6, deep: 7.6 }, { id: 'scale house', from: 80.9, to: 91, q: -9.1, top: 16.6, deep: 6.6 }, /* up to Kitchen Line's first house */ { id: 'basket house', from: 91.5, to: 99.3, q: -8.7, top: 10.6, deep: 6.6 }] as const;

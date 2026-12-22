@@ -24,7 +24,7 @@ function sideOf(t: (typeof TOWERS)[number], north: boolean, out = .1): { left: V
 }
 export const SIDES = [sideOf(TOWERS[1], true), sideOf(TOWERS[0], false), sideOf(TOWERS[0], true), sideOf(TOWERS[1], false)];
 /** the free sides of our own houses: the first one's towards the yard in the south, the last one's in the north, and what looks out over a lower neighbour */
-export const HOUSE_SIDES = [{ left: at(HOUSES[0].from - .1, HOUSES[0].q - 7.4), right: at(HOUSES[0].from - .1, HOUSES[0].q - .1), from: 3.4, top: HOUSES[0].top }, { left: at(HOUSES[2].to + .1, HOUSES[2].q + .2), right: at(HOUSES[2].to + .1, HOUSES[2].q - 6.4), from: 3.4, top: HOUSES[2].top }, { left: at(HOUSES[2].from - .1, HOUSES[2].q - 6.4), right: at(HOUSES[2].from - .1, HOUSES[2].q - .1), from: HOUSES[1].top + .6, top: HOUSES[2].top }] as const;
+export const HOUSE_SIDES = [{ left: at(HOUSES[0].from - .1, HOUSES[0].q - 7.4), right: at(HOUSES[0].from - .1, HOUSES[0].q - .1), from: 3.4, top: HOUSES[0].top }, { left: at(HOUSES[2].to + .1, HOUSES[2].q + .2), right: at(HOUSES[2].to + .1, HOUSES[2].q - 6.4), from: HOUSES[3].top + .6, top: HOUSES[2].top }, { left: at(HOUSES[2].from - .1, HOUSES[2].q - 6.4), right: at(HOUSES[2].from - .1, HOUSES[2].q - .1), from: HOUSES[1].top + .6, top: HOUSES[2].top }, { left: at(HOUSES[3].to + .1, HOUSES[3].q + .2), right: at(HOUSES[3].to + .1, HOUSES[3].q - 6.4), from: 3.4, top: HOUSES[3].top }] as const;
 
 /** the two ends of a tower's street front, `out` before its wall: left is south, as somebody sees it who stands on the road */
 function wallOf(t: (typeof TOWERS)[number], out = .1): { left: V2; right: V2 } {
@@ -51,11 +51,13 @@ export const PLAN: StreetPlan = {
     // before the road's gate, and under the bare cliff in the north
     low('gate row', at(FROM + .4, -9.4), at(outOf(...south.left).s - .5, -9.2), 5, ['cakes', 'electric']),
     low('north row', at(outOf(...north.right).s + .6, -8.6), at(FIRST - .4, -10), 4.6, ['fruit', 'herbs', 'tea', 'fish']),
+    // the porters' lodge, the back of Luk's yard: a house to live in, with nothing before it that would stand in a fight
+    { id: 'porters lodge', left: at(39.4, -16.3), right: at(56.2, -16.3), foot: [SHELF, SHELF], top: SHELF + 10.4, deep: 2.6, doors: [], ground: 'homes', tidy: true },
     // the cliff itself, as real rock before the city's plain one; the homes that hang on it stand out through it
     { id: 'rock yard', kind: 'rock', left: at(YARD.from - 2, -21.6), right: at(YARD.to + 2, -20.4), foot: [SHELF, SHELF], top: SHELF + 32, deep: 2, doors: [] }, { id: 'rock north', kind: 'rock', left: at(26.9, -17.4), right: at(TO - 9, -17.4), foot: [SHELF, SHELF], top: SHELF + 32, deep: 2, doors: [] },
     ...rails(FROM, -4.9), ...rails(5.1, TO),
     // on the shelf, houses of our own, each of another height, and the two old ones at the end
-    ...HOUSES.map((h, i): Front => ({ id: h.id, left: at(h.from, h.q), right: at(h.to, h.q + .3), foot: [SHELF, SHELF], top: SHELF + h.top, deep: h.deep, doors: [], sells: ([['hardware', 'tailor'], ['tea', 'cakes'], ['herbs', 'noodles']] as const)[i]! })),
+    ...HOUSES.map((h, i): Front => ({ id: h.id, left: at(h.from, h.q), right: at(h.to, h.q + .3), foot: [SHELF, SHELF], top: SHELF + h.top, deep: h.deep, doors: [], sells: ([['hardware', 'tailor'], ['tea', 'cakes'], ['herbs', 'noodles'], ['hardware', 'cakes']] as const)[i]! })),
     ...[2, 3].map((i): Front => ({ id: TOWERS[i]!.id, ...wallOf(TOWERS[i]!), foot: [SHELF, SHELF], top: KIT_TOP, deep: 12.4, doors: [], sells: i === 2 ? ['roast'] : ['electric'] })),
   ],
 };
