@@ -160,6 +160,9 @@ DR.append((2,(-9.05,-.78,77.05),(-10.05,-.55,78.6),.018,12,(.30,.22,.10),0,(),1,
 for q in range(26): zz=rt.uniform(74,82.6); i=min(4,int((82.9-zz)/1.9)); xx=TREAD[i][2]+rt.uniform(.03,.3) if rt.random()<.6 else TREAD[i][3]-rt.uniform(.03,.4); dress((xx,-.2*(i+1)+.03,zz),(rt.uniform(.08,.35),.03,rt.uniform(.08,.4)),rt.uniform(0,90),6,(.05,.075,.03),dist=1)
 keep('the tongue',-13,-4,-14,8,72,86)
 spur_bridges(LAN,PL,PX,PZ)      # bridges.py
+for n_,x0_,x1_,y0_,*_ in [k for k in KEEP if k[0].startswith('bridge spur')]:      # the rail along the hall's front is open where a bridge comes in
+    for q_ in [q for q in DR if q[0]==3 and q[1][2]==PZ[0]-1. and abs(q[1][1]-.55-y0_-8)<.1 and q[1][0]-q[2][0]/2<x0_ and q[1][0]+q[2][0]/2>x1_]:
+        DR.remove(q_); a_,b_=q_[1][0]-q_[2][0]/2,q_[1][0]+q_[2][0]/2; [DR.append((3,((u+v)/2,*q_[1][1:]),(v-u,*q_[2][1:]),*q_[3:])) for u,v in ((a_,x0_),(x1_,b_))]
 # ==== 6. the great arch, and its span to the Gauge ====================================================================
 great_arch(GAU)      # bridges.py
 # ==== 7. the roads at 0: from the start west over the Well's open mouth, and east through the Drum ======================
@@ -168,13 +171,13 @@ wx,wz,wr,_=TOWER['well']; ch=math.sqrt((wr-1.6)**2-(RZ-wz)**2); ss=at_z('S',RZ,-
 for nm,x in (('E',wx+ch),('W',wx-ch)):      # the two legs stand along the wall of the tower, which runs askew under the road here
     ph=math.atan2(RZ-wz,x-wx); fr[x]=legs_frame(f'road.rim{nm}',x-.25*math.cos(ph),RZ-.25*math.sin(ph),[(0.,5.)],half=4.7,yaw=math.degrees(math.atan2(-math.cos(ph),-math.sin(ph))),base=-62.,on=lambda px,pz:f'well.5.{sector(WEL,px,pz)}',t=2.)
     q_=P[IX[f'road.rim{nm}.beam-5']]; q_['c']=(q_['c'][0],-6.6,q_['c'][2]); q_['size']=(q_['size'][0],2.2,4.8)      # wide enough for the ends of two lengths of road, each on a bearing of its own, so that it can turn
-    for q in (-1,1): l_=P[IX[f'road.rim{nm}.leg{q}.2']]; l_['c']=(l_['c'][0],l_['c'][1]-.25,l_['c'][2]); l_['size']=(l_['size'][0],l_['size'][1]-.5,l_['size'][2]); add('beam',f'road.rim{nm}.shoe{q}',(x+q*.9,-5.25,RZ),(3.2,.5,1.4),90,on=[f'road.rim{nm}.beam-5'],col=(.2,.2,.2),strong='steel',g=f'road.rim{nm}')
+    for q in (-1,1): l_=P[IX[f'road.rim{nm}.leg{q}.2']]; cut_=l_['c'][1]+l_['size'][1]/2+7.7; l_['c']=(l_['c'][0],l_['c'][1]-cut_/2,l_['c'][2]); l_['size']=(l_['size'][0],l_['size'][1]-cut_,l_['size'][2]); add('beam',f'road.rim{nm}.shoe{q}',(x+q*.9,-5.25,RZ),(3.2,.5,1.4),90,on=[f'road.rim{nm}.beam-5'],col=(.2,.2,.2),strong='steel',g=f'road.rim{nm}')
     for q in (-1,1): P[IX[f'road.rim{nm}.leg{q}.0']]['fix']=['well.5.*']
+    q_=P[IX[f'road.rim{nm}.beam-28']]; q_['size']=(q_['size'][0],2.6,3.4)      # the tie half way down is wider than the legs, so that it holds them all round: as wide as they are it sheared off in the wind (123%)
 RP=[e1,(wx+ch,RZ),(wx-ch,RZ),e2]; RO=[('land.road SW.top','road.rimE.shoe1'),('road.rimE.shoe-1','road.rimW.shoe1'),('road.rimW.shoe-1','land.road W.top')]
 for i,(a,b_) in enumerate(zip(RP,RP[1:])): truss(f'west road.{i}',a,b_,0.,8.,5.,RO[i],big=ROADS); SPANS.append((f'west road.{i}',0,round(math.dist(a,b_),1)))
 for i in (0,1): P[IX[f'west road.{i}']]['fix']=[f'west road.{i+1}']      # one length of steel from cliff to cliff
-for i,o in ((0,['road.rimE.shoe1']),(1,['road.rimE.shoe-1','road.rimW.shoe1']),(2,['road.rimW.shoe-1'])): P[IX[f'west road.{i}']]['pin']=[*(P[IX[f'west road.{i}']].get('pin') or []),*o]
-P[IX['west road.2']]['pin'].remove('west road.2.seat1')      # 148 m of steel grow and shrink by some 15 cm in a year: held at the start's side, free to slide at the west wall
+P[IX['west road.2']]['pin'].remove('west road.2.seat1')      # 148 m of steel grow and shrink by some 15 cm in a year: held at the start's side only, free to slide on the four bearings at the tower's rim and at the west wall. Pinned to the rim as well, it jams: the tower sinks a little and 22,900 kN push along the road
 ES=[]
 for nm,k,sg,zz in (('road SE','S',-1,145.2),('road E','E',1,135.5)):        # on to the Drum's top, round the New Tower's open ground floor, and off again. The south-east landing stands between those of the Drum's bridges at -80 and -124, clear of the hall's corner
     s=at_z(k,zz,46) if k=='S' else at_z(k,zz); e=landing(nm,k,s,0,8.,t=ROADT); a=(120+sg*46.,e[1]); truss(nm,a,e,0.,8.,5.,[f'drum.deck{16 if sg<0 else 31}',f'land.{nm}.top'],big=ROADE); P[IX[f'{nm}.seat0']]['fix']=['drum.deck15','drum.deck16'] if sg<0 else ['drum.deck31','drum.deck0']; SPANS.append((nm,0,round(math.dist(a,e),1))); span_keep(nm,a,e,8.,0.,6.); keep('west road',-215,-44,-6,6,RZ-5,RZ+5)
@@ -281,7 +284,7 @@ def finish():
         if T_ is GAU:                                    # below 0 the Gauge goes dark with Riverside
             for q in P[n0[0]:]: q['dist']=10 if q['c'][1]<0 else 23
             DR[n0[1]:]=[(*d[:8],(10 if d[1][1]<0 else 23),d[9]) for d in DR[n0[1]:]]; LAMP[n0[2]:]=[(*l[:6],(10 if l[1]<0 else 23),l[7]) for l in LAMP[n0[2]:]]; WALK[n0[3]:]=[(*w[:6],(10 if w[1]<0 else 23),w[7]) for w in WALK[n0[3]:]]
-    if os.environ.get('STAIRS')!='0': import stairs; stairs.build(globals())      # the stairs a person can walk, drawn by the stairs helper (stairs.py)
+    if os.environ.get('STAIRS')!='0': import stairs, startstair; startstair.build(globals()); stairs.build(globals())      # the one from the tower's top ring to the start, and the stairs helper's up the walls
     for i in range(32):                                  # a stepped bracket on every inside wall carries the rim out to the edge of the open middle, where the New Tower's inner posts stand
         for q,(r_,y0_,y1_) in enumerate(((28.4,-22.,-16.5),(26.2,-16.5,-11.),(24.05,-11.,-5.5))): c,s,yw=DRU['ring'](r_,DRU['rc']+.3,y0_,y1_,i,2.8,True); add('wall',f'drum.crown{i}.{q}',c,s,yw,on=[f'drum.6.{i}.fin'],col=CONC,g='drum',dist=16)
     for i in range(32): c,s,yw=DRU['ring'](24.,46.2,-5.5,0.,i); add('slab',f'drum.deck{i}',c,s,yw,on=[f'drum.6.{i}',f'drum.6.{i}.fin',f'drum.6.{(i+1)%32}.fin'],mat=2,col=PAVE,g='drum',dist=16,walk=True)      # a ring of concrete 5.5 m deep: the New Tower stands on it

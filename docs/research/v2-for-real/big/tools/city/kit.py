@@ -182,6 +182,13 @@ def seat(name,p,q,top,w,on,dep=1.8,out=1.4,into=.6,dist=None):
     elif tw in TOWER or on.startswith('arch.'): holds=[on] if tw in TOWER else ['arch.deck*']
     else: return [],[]
     L=math.dist(p,q); u=((q[0]-p[0])/L,(q[1]-p[1])/L); m=(out-into)/2; add('beam',name,(p[0]+u[0]*m,top-dep/2,p[1]+u[1]*m),(w,dep,out+into),math.degrees(math.atan2(-u[1],u[0]))+90,on=[on],col=CONC,g=name,dist=dist,fix=holds); return [name],[tw+'.*'] if tw in TOWER else holds
+def roofed(name,mx,mz,y,L,w,yw,dist=None,clear=()):
+    """the timber hall of a covered bridge, open at both ends so that one walks through: a latticed wall along each side and a roof across, in lengths of about 4 m with a gap between, so that the bridge can bend under them"""
+    n=max(1,round(L/4.)); a=math.radians(yw); at=lambda u,v:(mx+math.cos(a)*u+math.sin(a)*v,mz-math.sin(a)*u+math.cos(a)*v)
+    for i in range(n):
+        u=-L/2+L*(i+.5)/n; l=L/n-.2
+        for e in (-1,1): x,z=at(u,e*(w/2-.125)); add('wall',f'{name}.hall.{"l" if e<0 else "r"}{i}',(x,y+1.675,z),(l,3.35,.25),yw,on=[name],mat=11,col=WOOD,g=name,dist=dist,strong='timber',fix=[name],clear=list(clear))
+        x,z=at(u,0.); add('slab',f'{name}.hall.roof{i}',(x,y+3.475,z),(l,.25,w),yw,on=[f'{name}.hall.l{i}',f'{name}.hall.r{i}'],mat=11,col=WOOD,g=name,dist=dist,strong='timber',clear=list(clear))
 def arcbridge(name,a,b,y,w=5.,rise=None,t=1.0,on=('rock','rock'),covered=False,dist=None,col=CONC,lit=.4,shops=False):
     """one stone or concrete arch from a to b (x,z), deck at y"""
     L=math.hypot(b[0]-a[0],b[1]-a[1]); tx,tz=(b[0]-a[0])/L,(b[1]-a[1])/L; yw=math.degrees(math.atan2(-tz,tx)); mx,mz=(a[0]+b[0])/2,(a[1]+b[1])/2; rise=rise or L*.24; dep=rise+t
@@ -189,7 +196,7 @@ def arcbridge(name,a,b,y,w=5.,rise=None,t=1.0,on=('rock','rock'),covered=False,d
     ss=[seat(f'{name}.seat{i}',*e,y-.6-dep+.7,w+.6,o,dep=2.8,dist=dist) for i,(e,o) in enumerate((((a,b),on[0]),((b,a),on[1])))]; st=[n for q in ss for n in q[0]]; cl=[c for q in ss for c in q[1]]; ar=add('arch',name+'.arch',(mx,y-.6-dep/2,mz),(L,dep,w),yw,on=[q[0][0] if q[0] else o for q,o in zip(ss,on)],col=col,arch=(L/2-.02,0,rise),g=name,dist=dist,ends=(a,b),rise=rise,ay=y-.6-dep,pin=st,clear=cl); dk=add('bridge',name,(mx,y-.3,mz),(L+1,.6,w+.4),yw,on=[ar],mat=2,col=PAVE,g=name,dist=dist,walk=True,clear=cl,fix=[name+'.arch*']); dd=P[-1]['dist']
     for q in (-1,1): x,z=mx-tz*q*(w/2+.1),mz+tx*q*(w/2+.1); dress((x,y+.55,z),(L,1.1,.1),yw,3,(.13,.13,.13),t=3,p=(1.9,0),dist=dd)
     if covered:
-        add('shell',name+'.hall',(mx,y+1.8,mz),(L-.6,3.6,w-.8),yw,on=[name],mat=11,col=WOOD,g=name,dist=dist,strong='timber',fix=[name]); dress((mx,y+3.9,mz),(L+.6,.5,w+1.6),yw,3,TIN,dist=dd); dress((mx,y+4.5,mz),(L+.2,.7,w*.4),yw,3,TIN,dist=dd)
+        roofed(name,mx,mz,y,L-.6,w-.8,yw,dist); dress((mx,y+3.9,mz),(L+.6,.5,w+1.6),yw,3,TIN,dist=dd); dress((mx,y+4.5,mz),(L+.2,.7,w*.4),yw,3,TIN,dist=dd)
     else:
         for u in np.arange(-L/2+3,L/2-1,7.): lamp(mx+tx*u,y+3,mz+tz*u,i=1.8,d=dd); 
         for _ in range(int(L/9)): u=R.uniform(-L/2,L/2); v_=R.uniform(-w*.3,w*.3); person(mx+tx*u-tz*v_,y,mz+tz*u+tx*v_)
@@ -375,7 +382,7 @@ def hop(T,k,y,a,cov=False,w=5.,name=None,face=None,flat=False):
     span_keep(f'bridge {name}',A,e,w,y,9.)
     if flat and cov:                                     # a flat span can carry the same timber hall
         r_=truss(name,A,e,y,w,2.8,on); t=math.degrees(math.atan2(-(e[1]-A[1]),e[0]-A[0])); mx,mz=(A[0]+e[0])/2,(A[1]+e[1])/2; dd=P[IX[name]]['dist']
-        add('shell',name+'.hall',(mx,y+1.8,mz),(L-5.,3.6,w-.8),t,on=[name],mat=11,col=WOOD,g=name,dist=dd,strong='timber',fix=[name],clear=[f'land.{name}.*']); dress((mx,y+3.9,mz),(L-3.8,.5,w+1.6),t,3,TIN,dist=dd); dress((mx,y+4.5,mz),(L-4.2,.7,w*.4),t,3,TIN,dist=dd); return r_
+        roofed(name,mx,mz,y,L-5.,w-.8,t,dd,[f'land.{name}.*']); dress((mx,y+3.9,mz),(L-3.8,.5,w+1.6),t,3,TIN,dist=dd); dress((mx,y+4.5,mz),(L-4.2,.7,w*.4),t,3,TIN,dist=dd); return r_
     return arcbridge(name,A,e,y,w,on=on,covered=cov) if L<37 and not flat else truss(name,A,e,y,w,2.8 if flat else 4.2,on)      # flat: a steel span that slides at the tower, where the tower sinks too far for an arch
 SPANS=[]
 def escalator(k,x,z,y0,y1,name,w=3.4):

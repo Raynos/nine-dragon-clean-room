@@ -372,28 +372,37 @@ are kept in the last column to show that, and no part is locked on them.
 Blocks that fall at normal load, 22 December, repaired tester, hill cut to its real
 shape, big blocks:
 
-| Part, with all it carries     | Blocks | Falls     | Old zero from       |
-|-------------------------------|-------:|----------:|---------------------|
-| Start hall, ledge, square     |  3,499 |     **0** | old tester          |
-| Main tower                    |  3,618 |     **0** | not run             |
-| Main tower with the railway   |  4,489 |   **591** | old, weak wind: 0   |
-| Gauge, great arch, high       |  4,766 |   **691** | old, weak wind: 0   |
-| bridges                       |        |           |                     |
-| West tower, west road         |  2,083 |     **0** | old, weak wind: 0   |
-| Drum, east roads              |  4,081 |     **0** | old, weak wind: 0   |
-| Stairs up the walls, new      |  9,178 |     **0** | old, false rock: 0  |
-| Street at 0, ridge, station   |    918 |     **0** | old, false rock: 0  |
-| Dam and ferry house, no lake  |    646 |     **0** | old: 0              |
-| Cable car stations            |     32 |     **0** | old: 0              |
-| Spur bridges, with hall and   |  7,061 |    **87** | not run             |
-| main tower                    |        |           |                     |
-| Drum with the New Tower       | 12,559 |     **0** | old, weak wind: 0   |
+| Part, with all it carries     | Blocks | Falls     | What falls             |
+|-------------------------------|-------:|----------:|------------------------|
+| Start hall, square, new stair |  3,633 |    **25** | temple, floor under it |
+| Main tower with the railway   |  5,461 |    **62** | bridge E -130          |
+| Gauge, great arch, high       |  7,318 |    **33** | huts, homes, one wall  |
+| bridges                       |        |           | piece at the foot      |
+| West tower, west road         |  2,645 |     **8** | 2 huts                 |
+| Drum, east roads              |  5,810 |    **16** | 4 huts                 |
+| Drum with the New Tower       | 14,288 |    **16** | the same 4 huts        |
+| Stairs up the walls           |  9,178 |     **0** |                        |
+| Street at 0, ridge, station   |    918 |     **0** |                        |
+| Dam and ferry house, no lake  |    646 |     **0** |                        |
+| Cable car stations            |     32 |     **0** |                        |
 
-All zeros here are big blocks, which prove nothing by themselves; see below. They were run
-again with the wind as it is since `c1e6a32e`. The stairs belong to the stairs helper; the great arch, the railway, the high
-bridges and the spur bridges to the bridges helper.
+Run on 22 December, 07:05. Before that the test was kinder than the drawing in four ways, and
+the zeros from then are void:
 
-**How much more wind until something falls.** 1.0 is the full typhoon.
+- The edge beams of the ring streets weighed 11 kN/m3 and not 24.5.
+- The body of an arched bridge was a panel 1 m thick. It is now hollow in the design, with
+  a wall of half a metre along each side, and is tested like that.
+- A house counted as a closed box. Until its open front has a frame it now counts with
+  1/1.8 of its strength in concrete and brick, 1/1.6 in timber. That is what drops the
+  huts and the temple.
+- The beams under the west road ended 0.4 m above their legs and hung from the road.
+
+All zeros here are big blocks, which prove nothing by themselves; see below. The stairs
+belong to the stairs helper; the great arch, the railway, the high bridges and the spur
+bridges to the bridges helper.
+
+**How much more wind until something falls.** 1.0 is the full typhoon. These are from before
+the four changes above and must be run again.
 
 | Part                 | 1.0 big | 1.0 small    | 1.5 big | 2 x load, big |
 |----------------------|--------:|-------------:|--------:|--------------:|
@@ -434,6 +443,8 @@ pins with a lever between them, 70 to 80% of a clamp, so a frame that must fall 
 - By hand for every pinned pad: the pressure under it, bearing and bursting under the pin.
 - A wall held to the rock behind it at several heights has ties and not a hinge. The run
   lists those: 29 landings of bridges and roads. They are held against turning.
+- The end of a deck or beam in rock is no such wall. Several blocks deep, it is refused
+  like any other. `pincase.py` has 22 small cases with a known answer.
 
 **Slivers.** Where two pieces are cut on lines that do not meet, the joint between them
 can be a few centimetres wide and read as the worst spot of all. The run lists joints
@@ -718,6 +729,12 @@ Drawn by the stairs helper in `tools/city/stairs.py`, called from `finish()` in
 - **The station is one red gatehouse** on rock behind the street, and the train runs in
   through its upper part. x 190.3 to 196.8, z -10.2 to 18.8, 42 m high, its tower 49 m.
   Kept free: x 182 to 197.2, z -10.6 to 19.2, y 0 to 50. The two halls are gone.
+- **A stair leads from the main tower's top ring up to the start** (`startstair.py`): over
+  the bridge at -39 into the hall, through the doorway at x 11, then 12 flights in the
+  open front bay, x 11 to 21, z 82.8 to 94, out on the square 20 m east of the start.
+  Kept free from -39 to 3. Steps of 17 cm, 2.9 m wide, every flight level with its floor.
+- **Halls on covered bridges are open at both ends**: two latticed walls and a roof, in
+  lengths of 4 m, named `.hall.l0`, `.r0`, `.roof0`. The one solid `.hall` is gone.
 - **The road from the start to the Drum** runs along z 143.6 and no longer z 132.8, from x 49
   to 74. Its landing stands at (42, 148), 4.4 m thick, from -186 to 0, under a street 8 m
   wide and 17 m long that ends on the hill beside the square.

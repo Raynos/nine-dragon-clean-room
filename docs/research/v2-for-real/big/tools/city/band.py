@@ -17,8 +17,8 @@ def stall(x,z,yw,i,dist=1,y=0.):
 # ---- the start: a small square at the drop, 24 m wide and 17 m deep, houses on three sides, open to the north
 for q,(z,nf) in enumerate(((89.2,2),(98.6,4),(109,6),(119,5),(129,7),(138.6,4))):
     house(f'square.w{q}',-23.6,z,9.6 if q else 8.4,9.,nf,-90,[top(0,min(5,int((z-84)//10)))]); house(f'square.e{q}',25.6,z,9.6 if q else 8.4,9.,(3,2,5,7,4,6)[q],90,[top(5,min(5,int((z-84)//10)))])
-for q,(x,nf) in enumerate(((-14.2,3),(16.4,4))): house(f'square.n{q}',x,95 if q else 94.4,7.4,6.6,nf,90 if q else -90,[top(1 if q==0 else 4,1)])
-for q,(x,z,yw) in enumerate(((-15,106.5,-90),(-15,113,-90),(-15,120,-90),(17,106,90),(17,113.4,90),(17,121,90),(-6,101.6,180),(1.4,101.4,180),(9,101.8,180),(-20,88.6,20),(12.6,88.6,-14))): stall(x,z,yw,q)
+for q,(x,nf) in enumerate(((-14.2,3),(16.4,4))): house(f'square.n{q}',x,98.4 if q else 94.4,7.4,6.6,nf,90 if q else -90,[top(1 if q==0 else 4,1)])
+for q,(x,z,yw) in enumerate(((-15,106.5,-90),(-15,113,-90),(-15,120,-90),(17,106,90),(17,113.4,90),(17,121,90),(-6,101.6,180),(1.4,101.4,180),(9,101.8,180),(-20,88.6,20),(6.4,88.6,-14))): stall(x,z,yw,q)
 temple(1,0,137,15,8,on=top(3,5),dist=1,name='fooktak')
 for z in (88.5,93,99,126.5):
     n=11
@@ -26,8 +26,8 @@ for z in (88.5,93,99,126.5):
 for i in range(74):
     x,z=rq.uniform(-10,14),rq.uniform(85.5,102)
     if i>44: x,z=rq.choice((-12,14))+rq.uniform(-2.4,2.4),rq.uniform(102,133)
-    person(x,0,z,rq)
-tree(-10,0,100); tree(16.4,0,101.5)
+    person(x-6*(10.6<x and z<94.6),0,z,rq)      # not in the stairwell
+tree(-10,0,100); tree(13.2,0,103.6)
 for x0_,x1_ in ((-30.2,-11.7),(-6.2,32.2)): dress(((x0_+x1_)/2,.24,82.95),(x1_-x0_,.48,.42),0,0,(.19,.175,.155),dist=1)        # a low stone wall that people sit on
 # ---- the south ridge
 for i,z in enumerate(np.arange(151,247,9.6)):
