@@ -626,7 +626,7 @@ wind on.
 | W3   | Side stories, and NAMES.md        | W1                | –    | Done   |
 | W4   | Codex Astra reviews it all again  | W2, W3            | –    | Done   |
 | W5   | K and M rows match the missions   | W4                | –    | Done   |
-| W6   | Side stories' lines, all thirty   | W3, T5            | –    | Open   |
+| W6   | Side stories' lines, all thirty   | W3, T5            | –    | Done   |
 
 **Proof.** The owner's rulings in
 [the brief](../../research/v2-for-real/story-v2/BOTH-HANDS-BRIEF.md) and the list "What may
@@ -1068,7 +1068,7 @@ room, then used wherever a mission names it.
 | K9   | Live presses inside a scene       | F1                | –    | Open   |
 | K10  | Buttons: click, knock, hold, wind | T1                | –    | Done   |
 | K11  | Goals, and Kang's counter         | T1                | –    | Done   |
-| K12  | Looking and counting              | T1                | –    | Open   |
+| K12  | Looking and counting              | T1                | –    | Done   |
 | K13  | Lights that follow the story      | R5, Z3            | 11   | Open   |
 | K14  | The drains: lamp, bad air, ropes  | L5                | –    | Open   |
 | K15  | Water that rises and tells        | B6, L9            | –    | Open   |
