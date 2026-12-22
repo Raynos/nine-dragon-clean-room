@@ -1,0 +1,121 @@
+// The nearest 128 lamps as real lights (row L5): sharp pools, shine on wet stone, and shade behind whatever stands in their way.
+//
+// They are 256 numbers of four, not lights of three.js, so they cost no draws and nothing is ever compiled again. A second
+// small texture says which of them touch each 4 m of the space round the eye. A third holds what each one can see (round.ts).
+// A lamp keeps its place while it is among the nearest and fades in and out by distance, so that none pops; the grid's own
+// lamp light fades the other way, so that the sum stays the same.
+import * as THREE from 'three/webgpu';
+import { Break, If, Loop, int, ivec2, textureLoad, uniformArray } from 'three/tsl';
+import { abs, clamp, dot, float, length, max, mix, normalize, smoothstep, step, texture, uniform, vec2, vec3 } from '../tsl';
+import { LAMP } from './bake';
+import { SIDE, TEXELS } from './round';
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+type N = any;
+export const NEAREST = 128;
+const ACROSS = 16;
+/** cells of the list, m, and how many lamps one can name */
+const CELL = 4, NX = 28, NY = 18, NZ = 28, NAMES = 24, WIDE = 224;
+
+export class Near {
+  private readonly data = Array.from({ length: NEAREST * 2 }, () => new THREE.Vector4()); private readonly numbers: N = uniformArray(this.data, 'vec4');
+  private readonly names = new Uint8Array(WIDE * Math.ceil((NX * NY * NZ * (NAMES / 4)) / WIDE) * 4);
+  private readonly list = new THREE.DataTexture(this.names, WIDE, this.names.length / 4 / WIDE, THREE.RGBAFormat, THREE.UnsignedByteType);
+  private readonly seen = new Uint16Array(ACROSS * SIDE * (NEAREST / ACROSS) * SIDE);
+  private readonly round = new THREE.DataTexture(this.seen, ACROSS * SIDE, (NEAREST / ACROSS) * SIDE, THREE.RedFormat, THREE.HalfFloatType);
+  /** the lowest cell of the list, and how far the 128 reach */
+  private readonly low = uniform(new THREE.Vector3()); readonly edge = uniform(40); private readonly eye = uniform(new THREE.Vector3());
+  private readonly slots: ({ lamp: number; map: boolean; on: number } | null)[]; private readonly place = new Map<number, number>();
+  private order: { n: number; d: number }[] = []; private readonly from = new THREE.Vector3(1e9, 0, 0); private radius = 0;
+  /** only for the check that must fail: the lamps then come and go at once */
+  sudden = false;
+  /** lamps a cell had no room for, at the last look: 0 is well */
+  dropped = 0;
+  constructor(private lamps: Float32Array, private readonly ask: (lamps: number[]) => void, readonly most = NEAREST) {
+    this.slots = Array.from({ length: most }, () => null);
+    for (const t of [this.list]) { t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; }
+    this.round.minFilter = this.round.magFilter = THREE.LinearFilter; this.round.needsUpdate = true; this.list.name = 'Light • who is where'; this.round.name = 'Light • what they see';
+  }
+  set(lamps: Float32Array): void { this.lamps = lamps; this.slots.fill(null); this.place.clear(); this.from.setScalar(1e9); }
+  /** forget what these see: something near them moved */
+  forget(where: readonly number[]): void { const l = this.lamps, again: number[] = []; for (const s of this.slots) if (s) { const o = s.lamp * LAMP, r = l[o + 3]; if ([0, 1, 2].every((a) => l[o + a] + r >= where[a] && l[o + a] - r <= where[a + 3])) again.push(s.lamp); } if (again.length) this.ask(again); }
+
+  /** what a lamp sees has been worked out */
+  saw(lamp: number, map: Float32Array): void {
+    const at = this.place.get(lamp); if (at === undefined) return; const s = this.slots[at]!, x = (at % ACROSS) * SIDE, y = Math.floor(at / ACROSS) * SIDE, H = THREE.DataUtils.toHalfFloat;
+    for (let i = 0; i < TEXELS; i++) this.seen[(y + Math.floor(i / SIDE)) * ACROSS * SIDE + x + (i % SIDE)] = H(map[i]);
+    s.map = true; this.round.needsUpdate = true;
+  }
+
+  /** Once a frame. About 0.1 ms, and 0.5 when he has gone a metre and the nearest are picked again. */
+  follow(eye: THREE.Vector3, dt: number, power: Float32Array, flicker?: (lamp: number) => number): void {
+    const l = this.lamps, { slots, place, data } = this; (this.eye.value as THREE.Vector3).copy(eye);
+    let moved = false; const first = this.from.x === 1e9;
+    if (eye.distanceToSquared(this.from) > 1) {
+      moved = true; this.from.copy(eye); this.order.length = 0;
+      for (let n = 0; n < l.length / LAMP; n++) { const o = n * LAMP, d = Math.hypot(l[o] - eye.x, l[o + 1] - eye.y, l[o + 2] - eye.z); if (d < 72) this.order.push({ n, d }); }
+      this.order.sort((a, b) => a.d - b.d);
+      this.radius = Math.min(56, this.order[this.most]?.d ?? 56); this.order.length = Math.min(this.order.length, this.most);
+      const now = new Set(this.order.map((q) => q.n)), want: number[] = [];
+      slots.forEach((s, i) => { if (s && !now.has(s.lamp)) { place.delete(s.lamp); slots[i] = null; } });
+      let free = 0; for (const { n } of this.order) if (!place.has(n)) { while (slots[free]) free++; slots[free] = { lamp: n, map: false, on: 0 }; place.set(n, free); want.push(n); }
+      if (want.length) this.ask(want);
+    }
+    // (a metre and a half to spare: he may go one before they are picked again, and the edge may glide both ways)
+    const e = this.edge.value as number, to = this.radius - 1.5; this.edge.value = first ? to : e + Math.max(-dt * 14, Math.min(dt * 14, to - e)); const far = this.edge.value as number;
+    slots.forEach((s, i) => {
+      if (!s) { data[NEAREST + i].set(0, 0, 0, i); return; }
+      const q = s.lamp * LAMP, d = Math.hypot(l[q] - eye.x, l[q + 1] - eye.y, l[q + 2] - eye.z); if (s.map) s.on = this.sudden ? 1 : Math.min(1, s.on + dt * 2);
+      const k = s.on * (this.sudden ? 1 : fade(d, far)) * (power[l[q + 7]] ?? 1) * (flicker?.(s.lamp) ?? 1);
+      data[i].set(l[q], l[q + 1], l[q + 2], l[q + 3]); data[NEAREST + i].set(l[q + 4] * k, l[q + 5] * k, l[q + 6] * k, i);
+    });
+    if (moved) this.write(eye);
+  }
+  /** how much each named lamp does for its cell, while the list is written */
+  private readonly worth = new Float32Array(NX * NY * NZ * NAMES); private readonly count = new Uint8Array(NX * NY * NZ);
+  private write(eye: THREE.Vector3): void {
+    const l = this.lamps, low = [Math.floor(eye.x / CELL) - NX / 2, Math.floor(eye.y / CELL) - NY / 2, Math.floor(eye.z / CELL) - NZ / 2], { count, worth, names } = this, edge = this.edge.value as number; count.fill(0); (this.low.value as THREE.Vector3).set(low[0], low[1], low[2]);
+    names.fill(0); this.dropped = 0;
+    // a full cell gives up the lamp that does least for it, counted at the cell's nearest point
+    this.slots.forEach((s, i) => {
+      if (!s) return; const o = s.lamp * LAMP, r = l[o + 3], bright = (l[o + 4] + l[o + 5] + l[o + 6]) * (fade(Math.hypot(l[o] - eye.x, l[o + 1] - eye.y, l[o + 2] - eye.z) - 1.5, edge) + 1e-4);
+      const cx = l[o] / CELL - low[0], cy = l[o + 1] / CELL - low[1], cz = l[o + 2] / CELL - low[2], g = r / CELL, from = (c: number): number => Math.max(0, Math.floor(c - g)), to = (c: number, n: number): number => Math.min(n - 1, Math.floor(c + g)), off = (c: number, q: number): number => (c < q ? q - c : c > q + 1 ? c - q - 1 : 0);
+      for (let z = from(cz), z1 = to(cz, NZ), y1 = to(cy, NY), x1 = to(cx, NX); z <= z1; z++) for (let y = from(cy); y <= y1; y++) for (let x = from(cx); x <= x1; x++) {
+        const u = off(cx, x), v = off(cy, y), w = off(cz, z), dd = (u * u + v * v + w * w) / (g * g); if (dd >= 1) continue;
+        const cell = (z * NY + y) * NX + x, first = cell * NAMES, k = 1 - dd * dd, does = bright * k * k / Math.max(dd * r * r, 0.5); let at = count[cell];
+        if (at === NAMES) { this.dropped++; at = 0; for (let q = 1; q < NAMES; q++) if (worth[first + q] < worth[first + at]) at = q; if (worth[first + at] >= does) continue; } else count[cell]++;
+        names[first + at] = i + 1; worth[first + at] = does;
+      }
+    });
+    this.list.needsUpdate = true;
+  }
+
+  /** TSL: how much of the grid's own lamp light a place still needs: 0 near the eye, where the 128 do it */
+  rest(p: N): N { const d: N = length(p.sub(this.eye)); return smoothstep(this.edge.mul(0.7), this.edge, d); }
+
+  /** TSL: every near lamp that reaches this place, given to `light(way, colour)`: the way to it and what arrives */
+  each(p: N, light: (way: N, colour: N) => void): void {
+    const at: N = p.div(CELL).floor().sub(this.low), n: N = vec3(NX, NY, NZ), ok: N = at.x.greaterThanEqual(0).and(at.y.greaterThanEqual(0)).and(at.z.greaterThanEqual(0)).and(at.x.lessThan(n.x)).and(at.y.lessThan(n.y)).and(at.z.lessThan(n.z));
+    If(ok, () => {
+      const cell: N = int(at.z.mul(NY).add(at.y).mul(NX).add(at.x)).mul(NAMES / 4).toVar();
+      Loop(NAMES, ({ i }: { i: N }) => {
+        const t: N = cell.add(int(i).div(4)), four: N = textureLoad(this.list, ivec2(t.mod(WIDE), t.div(WIDE)) as N), who: N = int(four.element(int(i).mod(4)).mul(255).add(0.5)).toVar();
+        If(who.equal(0), () => { Break(); });
+        const A: N = this.numbers.element(who.sub(1)).toVar(), to: N = A.xyz.sub(p).toVar(), dd: N = dot(to, to).toVar(), rr: N = A.w.mul(A.w);
+        If(dd.lessThan(rr), () => {
+          const B: N = this.numbers.element(who.add(NEAREST - 1)).toVar(), w: N = dd.div(rr), fall: N = float(1).sub(w.mul(w)), lit: N = this.sees(to.negate(), B.w, dd);
+          light(normalize(to), B.rgb.mul(fall.mul(fall).div(max(dd, 0.04))).mul(lit));
+        });
+      });
+    });
+  }
+  /** the same sum as `reaches` in round.ts */
+  private sees(from: N, slot: N, dd: N): N {
+    const s: N = from.div(abs(from.x).add(abs(from.y)).add(abs(from.z)).add(1e-5)), sign = (v: N): N => step(0, v).mul(2).sub(1), fold: N = vec2(float(1).sub(abs(s.y)).mul(sign(s.x)), float(1).sub(abs(s.x)).mul(sign(s.y)));
+    const o: N = mix(s.xy, fold, step(s.z, 0)).mul(0.5).add(0.5).mul(SIDE - 1).add(0.5), row: N = slot.div(ACROSS).floor(), at: N = o.add(vec2(slot.sub(row.mul(ACROSS)), row).mul(SIDE)).div(vec2(ACROSS * SIDE, (NEAREST / ACROSS) * SIDE));
+    const far: N = (texture(this.round, at) as N).level(0).r, d: N = dd.sqrt(), slack: N = d.mul(0.07).add(0.12);
+    return clamp(float(1).sub(d.sub(far).sub(slack).div(slack.add(0.1))), 0, 1);
+  }
+}
+/** how strong a real light is, by how far it is and how far the 128 reach */
+export const fade = (d: number, edge: number): number => { const t = Math.min(1, Math.max(0, (d / edge - 0.7) / 0.3)); return 1 - t * t * (3 - 2 * t); };
