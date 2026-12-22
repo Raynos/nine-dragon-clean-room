@@ -77,7 +77,7 @@ async function bare(id: string, parts: PlaceParts, start: Mark, told: Host['told
     ...(told as unknown as { story: object }).story, get lost() { return f.down && !hero.dead; }, talk: told.talk, cue() {}, sound() {}, show: () => false, wears() {}, stop() {}, draw() {},
     put(m: string | Mark) { const at = typeof m === 'string' ? marks[m] : m; if (!at) throw new Error(`${id} has no place called ${String(m)}`); if (hero.dead || f.down) whole(at); hero.teleport(at.at, at.facing); back.placed(); cam.yaw = at.facing + Math.PI; cam.pitch = -0.1; },
     clean() { const at = { at: { ...hero.pos }, facing: hero.facing }; for (const x of [...fight.foes]) fight.remove(x); fight.revive(at.at); whole(at); },
-    tick(p: Playing | null, still: boolean) { const hands = still ? 'none' : p?.hands ?? 'all'; fight.shield = hands !== 'all'; fight.tick(hands === 'none' ? NONE : hand, cam); f.drawn = 'melee'; if (mayFall(still ? null : p) && offTheEdge(hero, low, parts.gone)) hero.die(hero.drop); back.tick(M.tick / hero.pace); parts.tick?.(M.tick); for (const e of [...g.extras] as { tick?(dt: number): void }[]) e.tick?.(M.tick); },
+    tick(p: Playing | null, still: boolean) { const hands = still ? 'none' : p?.hands ?? 'all'; fight.shield = hands !== 'all' || hero.dead; fight.tick(hands === 'none' ? NONE : hand, cam); f.drawn = 'melee'; if (mayFall(still ? null : p) && offTheEdge(hero, low, parts.gone)) hero.die(hero.drop); back.tick(M.tick / hero.pace); parts.tick?.(M.tick); for (const e of [...g.extras] as { tick?(dt: number): void }[]) e.tick?.(M.tick); },
   } as unknown as typeof g;
   return g;
 }
