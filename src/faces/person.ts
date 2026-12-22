@@ -1,0 +1,99 @@
+// A person's head put together: skin, eyes, teeth, hair, and what sits round it.
+import * as THREE from 'three/webgpu';
+import { geometry, readHead, type Head, type HeadFile } from './file';
+import { t } from './tsl';
+import { skinMaterial, teethMaterial, wear } from './skin';
+import { Eyes, type EyeLook } from './eyes';
+import { hairMaterial, type HairLook } from './hair';
+import { HAT, drops, hatGeometry, hatMaterial } from './hat';
+import { collar, scarf } from './cloth';
+import { comb } from './comb';
+import { Ground, Sway, type Chain } from './sway';
+import type { RIGS } from './light';
+
+export interface Look { eyes?: EyeLook; hair?: HairLook; dirt: number; wet: number; sun: number; round: 'scarf' | 'collar'; light: keyof typeof RIGS; comb?: boolean; hat?: { up: number; back: number; tilt: number } }
+export const LOOKS: Record<string, Look> = {
+  'ren-tao': { dirt: .75, wet: .45, sun: .8, round: 'scarf', light: 'picture', eyes: { iris: [.040, .018, .008], ring: [.009, .005, .003] }, hat: { up: .050, back: -.078, tilt: .05 } },
+  zhen: { dirt: .10, wet: .40, sun: 0, round: 'collar', light: 'lantern', comb: true, hair: { root: [.0095, .0070, .0074], tip: [.0155, .0108, .0110], bound: [[0, 18, -88], [80, -20, -95]] } },
+};
+
+/** the chains her hair hangs on, in metres */
+export const chainsOf = (file: HeadFile): Chain[] => file.chains.map((c) => ({ rest: c.joints.map((p) => new THREE.Vector3(...p).divideScalar(1000)), fat: c.fat.map((r) => .004 + r / 1000) }));
+/** the head turned on the neck (radians: left, and down), as a matrix from its own space to the body's */
+export function neck(file: HeadFile, left: number, down: number, to: THREE.Matrix4): THREE.Matrix4 {
+  const about = new THREE.Vector3(0, file.lips.chin[1] / 1000 + .012, -.075), turn = new THREE.Euler(down, left, 0, 'YXZ');
+  return to.makeRotationFromEuler(turn).setPosition(about.clone().sub(about.applyEuler(turn)));
+}
+
+export interface Options { play?: boolean; bare?: boolean; clay?: boolean }
+
+export class Person {
+  readonly group = new THREE.Group();
+  readonly hat = new THREE.Group();
+  readonly eyes: Eyes;
+  readonly today = wear();
+  private readonly mouth = t.uniform(0);
+  private readonly shut = t.uniform(new THREE.Vector2());
+  private readonly moving: THREE.Mesh[] = [];
+  /** the head, which turns on the neck; the hair follows it */
+  readonly skull = new THREE.Bone();
+  private readonly bones: THREE.Bone[] = [];
+  private readonly laid: THREE.Matrix4[] = [];
+  readonly sway: Sway;
+  readonly triangles: Record<string, number> = {};
+  private constructor(readonly head: Head, look: Look, o: Options) {
+    const chains = chainsOf(head.file);
+    const body = new THREE.Bone(); this.group.add(body, this.skull); this.bones.push(body, this.skull); this.skull.matrixAutoUpdate = false;
+    for (const c of chains) for (let i = 0; i < c.rest.length; i++) { const b = new THREE.Bone(); b.matrixAutoUpdate = false; this.group.add(b); this.bones.push(b); this.laid.push(b.matrix); }
+    const skeleton = new THREE.Skeleton(this.bones, this.bones.map(() => new THREE.Matrix4()));
+    const size = o.play ? ' play' : '', add = (what: string, g: THREE.BufferGeometry, m: THREE.Material, shade = true): THREE.Mesh => {
+      const mesh = new THREE.SkinnedMesh(g, m); mesh.bind(skeleton, new THREE.Matrix4()); mesh.castShadow = shade; mesh.receiveShadow = true; mesh.frustumCulled = false; this.group.add(mesh);
+      if (g.morphAttributes.position) this.moving.push(mesh);
+      this.triangles[what] = (g.index?.count ?? 0) / 3; return mesh;
+    };
+    this.today.dirt.value = look.dirt; this.today.wet.value = look.wet; this.today.sun.value = look.sun;
+    add('skin', geometry(head, o.play ? 'play' : 'close', true), skinMaterial(head, this.today, this.shut, o.clay));
+    add('teeth', geometry(head, `teeth${size}`, false), teethMaterial(head, this.mouth), false);
+    this.eyes = new Eyes(head.file, look.eyes, o.play); this.skull.add(this.eyes.group); this.triangles.eyes = this.eyes.triangles;
+    if (o.bare) { this.sway = new Sway(chains, null); return; }
+    const round = (look.round === 'scarf' ? scarf : collar)(head.file.lips.chin[1] / 1000);
+    round.traverse((m) => { m.castShadow = m.receiveShadow = true; }); this.group.add(round);
+    const cloth: THREE.Mesh[] = []; round.traverse((m) => { if ((m as THREE.Mesh).isMesh && (m as THREE.Mesh).geometry.index) cloth.push(m as THREE.Mesh); });
+    const lies = cloth.filter((m) => m.name === 'shoulders');
+    add('hair', geometry(head, `hair${size}`, false), hairMaterial(head, this.today.wet, look.hair, lies.length ? Ground.under(lies) : null));
+    if (look.comb) { const c = comb(); c.traverse((m) => { m.castShadow = m.receiveShadow = true; }); this.skull.add(c); }
+    if (look.hat) {
+      const hat = new THREE.Mesh(hatGeometry(HAT, o.play), hatMaterial(HAT, this.today.wet)); hat.castShadow = hat.receiveShadow = true;
+      this.hat.add(hat, drops(HAT)); this.hat.position.set(0, look.hat.up, look.hat.back); this.hat.rotation.x = look.hat.tilt; this.skull.add(this.hat);
+      this.triangles.hat = hat.geometry.index!.count / 3;
+    }
+    this.sway = new Sway(chains, Ground.under(cloth)); this.turn(0, 0); this.settle();
+  }
+  static async load(name: string, o: Options = {}): Promise<Person> { return new Person(await readHead(name, o.play ? ['play'] : ['close', 'hair']), LOOKS[name], o); }
+
+  /** turn the head on the neck (radians): left, and down */
+  turn(left: number, down: number): void {
+    neck(this.head.file, left, down, this.skull.matrix); this.skull.matrixWorldNeedsUpdate = true;
+  }
+  /** the hair moves on by dt seconds; `settle` lets it come to rest at once */
+  step(dt: number): void { this.sway.step(this.skull.matrix, dt); this.sway.bones(this.skull.matrix, this.laid); }
+  settle(): void { this.sway.settle(this.skull.matrix); this.sway.bones(this.skull.matrix, this.laid); }
+
+  /** how the face is set: any of the head's moves by name, 0 to 1 */
+  set(moves: Record<string, number>): void {
+    const names = this.head.file.moves;
+    for (const m of this.moving) names.forEach((n, i) => { m.morphTargetInfluences![i] = moves[n] ?? 0; });
+    this.mouth.value = Math.min(1, (moves.jawOpen ?? 0) * 6 + (moves.mouthUpperUpLeft ?? 0) * 3);
+    this.shut.value.set(moves.eyeBlinkLeft ?? 0, moves.eyeBlinkRight ?? 0);
+    this.eyes.close(moves.eyeBlinkLeft ?? 0, moves.eyeBlinkRight ?? 0);
+  }
+}
+
+/** faces to judge */
+export const FACES: Record<string, Record<string, number>> = {
+  rest: {},
+  blink: { eyeBlinkLeft: 1, eyeBlinkRight: 1 },
+  speech: { jawOpen: .30, mouthFunnel: .22, mouthUpperUpLeft: .22, mouthUpperUpRight: .22, browInnerUp: .15 },
+  smile: { mouthSmileLeft: .52, mouthSmileRight: .20, cheekSquintLeft: .45, cheekSquintRight: .2, eyeSquintLeft: .4, eyeSquintRight: .3 },
+  anger: { browDownLeft: .9, browDownRight: .9, noseSneerLeft: .5, noseSneerRight: .5, mouthPressLeft: .5, mouthPressRight: .5, eyeSquintLeft: .4, eyeSquintRight: .4 },
+};

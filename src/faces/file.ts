@@ -1,0 +1,121 @@
+// Reads a head that tools/faces/pack.py made: 16-bit places, moves kept only where the skin moves, three pictures.
+// Millimetres in the file, metres on the page. Y is up, the face looks along +Z, the origin lies between the eyes.
+import * as THREE from 'three/webgpu';
+
+type Run = [offset: number, count: number];
+type Places = [offset: number, count: number, reach: number];
+export interface Piece {
+  /** which .bin it lies in */
+  file: string;
+  points: number; triangles: number; index: Run; place: Places; normal: Run; uv?: Run; same?: Run;
+  moves: Record<string, { at: Run; by: Places }>;
+  shade?: Run; strip?: Run; along?: Run; low?: Run;
+  /** hair: the piece of skin it rides on, and the point each of its own points moves with */
+  rides?: string; root?: Run;
+  /** hair: the two joints it hangs on (0 is the head), and how much it belongs to the second */
+  bone?: Run; share?: Run;
+}
+export interface HeadFile {
+  eyes: [number, number, number][]; radius: number; moves: string[]; parts: Record<string, Piece>;
+  /** the edge of each lid from corner to corner: his right eye's upper and lower, then his left's */
+  lids: [number, number, number][][];
+  lips: Record<'seam' | 'under nose' | 'chin', [number, number, number]>; crown: number;
+  /** long hair: joints from the head down (mm), and how thick the hair is round each */
+  chains: { joints: [number, number, number][]; fat: number[] }[];
+}
+export interface Head { file: HeadFile; data: Record<string, ArrayBuffer>; color: THREE.Texture; detail: THREE.Texture; mask: THREE.Texture; teeth: THREE.Texture; locks: THREE.Texture }
+
+const urls = import.meta.glob<string>('./heads/**/*.{json,bin,webp}', { query: '?url', import: 'default', eager: true });
+const url = (path: string): string => { const u = urls[`./heads/${path}`]; if (!u) throw new Error(`No such file: heads/${path}`); return u; };
+
+async function picture(path: string, colour: boolean): Promise<THREE.Texture> {
+  const p = await new THREE.TextureLoader().loadAsync(url(path));
+  p.flipY = false; p.colorSpace = colour ? THREE.SRGBColorSpace : THREE.NoColorSpace; p.anisotropy = 8;
+  return p;
+}
+
+/** `sizes`: only the files needed, 'play' for the game's size, 'close' and 'hair' for the full one */
+export async function readHead(name: string, sizes: string[]): Promise<Head> {
+  const get = async (f: string): Promise<Response> => { const r = await fetch(url(`${name}/${f}`)); if (!r.ok) throw new Error(`${f}: ${r.status}`); return r; };
+  const [file, bins, color, detail, mask, teeth, locks] = await Promise.all([
+    get('head.json').then((r) => r.json() as Promise<HeadFile>), Promise.all(sizes.map((f) => get(`${f}.bin`).then((r) => r.arrayBuffer()))),
+    picture(`${name}/color.webp`, true), picture(`${name}/detail.webp`, false), picture(`${name}/mask.webp`, false), picture(`${name}/teeth.webp`, true), picture('locks.webp', false),
+  ]);
+  return { file, data: Object.fromEntries(sizes.map((f, i) => [f, bins[i]])), color, detail, mask, teeth, locks };
+}
+
+const places = (data: ArrayBuffer, [at, count, reach]: Places): Float32Array => {
+  const from = new Int16Array(data, at, count), to = new Float32Array(count), k = reach / 32767 / 1000;
+  for (let i = 0; i < count; i++) to[i] = from[i] * k;
+  return to;
+};
+
+/** Smooth normals of a mesh whose texture seams are joined by `same`. */
+function normals(place: Float32Array, index: Uint16Array, same: Uint16Array): Float32Array {
+  const n = new Float32Array(place.length);
+  for (let i = 0; i < index.length; i += 3) {
+    const a = index[i] * 3, b = index[i + 1] * 3, c = index[i + 2] * 3;
+    const ux = place[b] - place[a], uy = place[b + 1] - place[a + 1], uz = place[b + 2] - place[a + 2];
+    const vx = place[c] - place[a], vy = place[c + 1] - place[a + 1], vz = place[c + 2] - place[a + 2];
+    const x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx;
+    for (const p of [index[i], index[i + 1], index[i + 2]]) { const q = same[p] * 3; n[q] += x; n[q + 1] += y; n[q + 2] += z; }
+  }
+  for (let i = 0; i < same.length; i++) {
+    const q = same[i] * 3, l = Math.hypot(n[q], n[q + 1], n[q + 2]) || 1;
+    if (same[i] === i) { n[q] /= l; n[q + 1] /= l; n[q + 2] /= l; } else { n[i * 3] = n[q]; n[i * 3 + 1] = n[q + 1]; n[i * 3 + 2] = n[q + 2]; }
+  }
+  return n;
+}
+
+/** `turn` also turns the normals with each move; hair and teeth do without. */
+export function geometry(head: Head, name: string, turn: boolean): THREE.BufferGeometry {
+  const p = head.file.parts[name], g = new THREE.BufferGeometry();
+  if (!p) throw new Error(`This head has no part named ${name}`);
+  const data = head.data[p.file];
+  const place = places(data, p.place), index = new Uint16Array(data, p.index[0], p.index[1]), same = p.same ? new Uint16Array(data, p.same[0], p.same[1]) : null;
+  g.setIndex(new THREE.BufferAttribute(index, 1));
+  g.setAttribute('position', new THREE.BufferAttribute(place, 3));
+  const small = new Int8Array(data, p.normal[0], p.normal[1]), n = new Float32Array(small.length);
+  for (let i = 0; i < n.length; i++) n[i] = small[i] / 127;
+  g.setAttribute('normal', new THREE.BufferAttribute(n, 3));
+  if (p.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Uint16Array(data, p.uv[0], p.uv[1]), 2, true));
+  const whole = (run: Run, each: number, signed: boolean): THREE.BufferAttribute => {
+    const from = signed ? new Int8Array(data, run[0], run[1]) : new Uint8Array(data, run[0], run[1]);
+    return new THREE.BufferAttribute(Float32Array.from(from, (v) => v / (signed ? 127 : 255)), each);
+  };
+  if (p.shade) g.setAttribute('shade', whole(p.shade, 1, false));
+  if (p.low) g.setAttribute('low', whole(p.low, 1, false));
+  if (p.strip) g.setAttribute('strip', whole(p.strip, 4, false));
+  if (p.along) { // as the tangent, so that it turns with the bones
+    const from = new Int8Array(data, p.along[0], p.along[1]), to = new Float32Array(p.points * 4);
+    for (let i = 0; i < p.points; i++) { to[i * 4] = from[i * 3] / 127; to[i * 4 + 1] = from[i * 3 + 1] / 127; to[i * 4 + 2] = from[i * 3 + 2] / 127; to[i * 4 + 3] = 1; }
+    g.setAttribute('tangent', new THREE.BufferAttribute(to, 4));
+  }
+  // bone 0 is the body, 1 the head, then the joints of the hair
+  const bones = new Uint16Array(p.points * 4), much = new Float32Array(p.points * 4), chin = head.file.lips.chin[1] / 1000;
+  const pair = p.bone && new Uint8Array(data, p.bone[0], p.bone[1]), share = p.share && new Uint8Array(data, p.share[0], p.share[1]);
+  for (let i = 0; i < p.points; i++) {
+    if (pair && share) { bones[i * 4] = pair[i * 2] + 1; bones[i * 4 + 1] = pair[i * 2 + 1] + 1; much[i * 4 + 1] = share[i] / 255; much[i * 4] = 1 - share[i] / 255; continue; }
+    const s = Math.max(0, Math.min(1, (place[i * 3 + 1] - chin + .050) / .046)), w = s * s * (3 - 2 * s); // the neck twists between them
+    bones[i * 4 + 1] = 1; much[i * 4] = 1 - w; much[i * 4 + 1] = w;
+  }
+  g.setAttribute('skinIndex', new THREE.BufferAttribute(bones, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(much, 4));
+  g.morphTargetsRelative = true;
+  const rest = turn && same ? normals(place, index, same) : null, by: THREE.BufferAttribute[] = [], tilt: THREE.BufferAttribute[] = [];
+  for (const move of head.file.moves) {
+    const d = new Float32Array(place.length), m = p.moves[move], under = p.rides ? head.file.parts[p.rides] : undefined;
+    if (under?.moves[move] && p.root) {
+      const { at, by: far } = under.moves[move], from = head.data[under.file], skin = new Float32Array(under.points * 3), v = places(from, far), root = new Uint16Array(data, p.root[0], p.root[1]);
+      new Uint16Array(from, at[0], at[1]).forEach((q, i) => skin.set(v.subarray(i * 3, i * 3 + 3), q * 3));
+      root.forEach((q, i) => d.set(skin.subarray(q * 3, q * 3 + 3), i * 3));
+    } else if (m) { const at = new Uint16Array(data, m.at[0], m.at[1]), v = places(data, m.by); at.forEach((q, i) => d.set(v.subarray(i * 3, i * 3 + 3), q * 3)); }
+    by.push(new THREE.BufferAttribute(d, 3));
+    if (rest && same) {
+      const moved = normals(place.map((v, i) => v + d[i]), index, same);
+      tilt.push(new THREE.BufferAttribute(moved.map((v, i) => v - rest[i]), 3));
+    }
+  }
+  g.morphAttributes.position = by;
+  if (rest) g.morphAttributes.normal = tilt;
+  return g;
+}

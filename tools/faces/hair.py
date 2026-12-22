@@ -1,0 +1,393 @@
+"""Grow the hair: brows, beard and lashes hair by hair, and wet locks that fall and slide over the head.
+
+    python tools/faces/hair.py people/x.json WORK x
+
+Reads WORK/out/x-fit.npz and what paint.py wrote. Writes WORK/out/x/hair.npz: flat strips, each with a place across
+(u) and along (v), a column of the lock picture, a shade, and the skin point its root rides on.
+Brow and beard hairs stand where the painting has them, so the face keeps its own pattern.
+"""
+import json
+import os
+import sys
+
+import numpy as np
+from scipy.ndimage import gaussian_filter
+from scipy.spatial import cKDTree
+
+from mesh import load, normals, sample, weld
+from shape import LINES, at  # noqa: F401  (the slits are in the order of LINES)
+
+person, work, name = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3]
+z, k = np.load(f'{work}/out/{name}-fit.npz'), np.load(f'{work}/out/{name}/skin.npz')
+P, T, UV = z['pos'], k['tri'], k['uv']
+N = normals(P, z['tri'], weld(P))
+colour, mask = load(f'{work}/out/{name}/color.png'), load(f'{work}/out/{name}/mask.png')
+S = colour.shape[0]
+eyes = z['eyes']
+rng = np.random.default_rng(11)
+used = np.unique(T)
+tree = cKDTree(P[used])
+SOLID = 7  # the picture's last column is one plain hair
+strips = []
+
+
+def unit(v):
+    return v / (np.linalg.norm(v, axis=-1, keepdims=True) + 1e-9)
+
+
+def push(q, off):
+    """keep points `off` outside the skin"""
+    d, i = tree.query(q)
+    i = used[i]
+    s = ((q - P[i]) * N[i]).sum(1)
+    near = d < 40
+    return q + N[i] * np.where(near, np.maximum(off - s, 0), 0)[:, None], N[i]
+
+
+def grow(root, way, length, wide, column, rings=8, tip=.15, shade=None, **how):
+    """one strip from each root"""
+    L, F, ids = fall(root, way, length, rings, **how)
+    lay(L, F, np.broadcast_to(wide, len(root)).astype(float), column, tip, shade, ids)
+
+
+def bundle(root, way, length, wide, each, rings=12, loose=1.6, sway=4., **how):
+    """wet hair: hairs that start apart, run together into one strand, and part again at the tip"""
+    L, F, ids = fall(root, way, length, rings, **how)
+    n = len(root)
+    v = np.linspace(0, 1, rings + 1)[None, None, :, None]
+    apart = rng.normal(0, 1, (n, each, 1, 3)) * [1, .4, 1]
+    stray = rng.normal(0, 1, (n, each, 1, 3)) * (rng.random((n, each, 1, 1)) < .25)
+    shape = (1 - v) ** 2 * loose + .30 + .9 * loose * np.clip((v - .6) / .4, 0, 1) ** 1.5
+    turn_ = rng.uniform(4, 9, (n, 1, 1, 3))
+    wave = (np.sin(v * turn_ + rng.uniform(0, 6, (n, 1, 1, 3))) + .35 * np.sin(v * turn_ * 2.1 + rng.uniform(0, 6, (n, each, 1, 3)))) * [1, .2, 1]
+    M = L[:, None] + apart * shape + wave * v ** 1.2 * sway + stray * v ** 1.5 * 9
+    M[:, :, :, 1] += (rng.uniform(0, .25, (n, each, 1)) * length[:, None, None] * v[..., 0])
+    lay(M.reshape(-1, rings + 1, 3), np.repeat(F, each, 0), rng.uniform(*wide, n * each), SOLID, .25, np.clip(np.repeat(rng.random(n), each) * .7 + rng.random(n * each) * .3, 0, 1), np.repeat(ids, each))
+
+
+def fall(root, way, length, rings, gravity=.0, stiff=1., off=.6, curl=0., wander=0., lift=0., pull=None):
+    """the line of each lock: every step bends toward gravity, wanders a little, and stays outside the head"""
+    n = len(root)
+    length = np.broadcast_to(length, n).astype(float)
+    off = np.broadcast_to(off, n).astype(float)
+    ids = used[tree.query(root)[1]]
+    out = N[ids]
+    d = unit(way * np.cos(lift) + out * np.sin(lift))
+    p, line, face = root.copy(), [root.copy()], [out]
+    phase, turn_ = rng.uniform(0, 6.28, (n, 3)), rng.uniform(.6, 1.6, (n, 3))
+    many = rings * 3
+    for s in range(1, many + 1):
+        t = s / many
+        g = np.array([0, -1., 0])
+        d = unit(d + (g * gravity * np.sqrt(t) + wander * np.sin(phase + turn_ * t * 7) - out * curl) / many * 3 * (1 / stiff))
+        if pull is not None:
+            d = unit(d + pull(p, t) / many * 3)
+        q = p + d * (length / many)[:, None]
+        q, out = push(q, off * min(1, .25 + t * 4))
+        d = unit(q - p)
+        p = q
+        if s % 3 == 0:
+            line.append(p.copy())
+            face.append(out)
+    return np.stack(line, 1), np.stack(face, 1), ids
+
+
+def lay(L, F, wide, column, tip, shade, ids, turned=.35):
+    """flat strips along those lines, lying on the head"""
+    if L.shape[1] > 9:  # wet hair has no corners
+        L = L.copy()
+        for _ in range(3):
+            L[:, 1:-1] = L[:, 1:-1] * .5 + (L[:, :-2] + L[:, 2:]) * .25
+    n, rings = len(L), L.shape[1] - 1
+    along = unit(np.gradient(L, axis=1))
+    side = unit(np.cross(along, F))
+    twist = rng.normal(0, turned, n)[:, None, None]
+    side = side * np.cos(twist) + unit(np.cross(side, along)) * np.sin(twist)
+    v = np.linspace(0, 1, rings + 1)
+    half = wide[:, None] / 2 * np.where(v < .15, .55 + 3 * v, 1) * (1 - (1 - tip) * np.clip((v - .3) / .7, 0, 1) ** 1.6)
+    add(L, side, half, along, unit(np.cross(side, along)), v, column, shade, ids)
+
+
+def add(L, side, half, along, out, v, column, shade, ids):
+    n, r = L.shape[:2]
+    pos = np.stack([L - side * half[..., None], L + side * half[..., None]], 2)
+    i = np.arange(r - 1)[None, :] * 2 + np.arange(n)[:, None] * 2 * r
+    quad = np.stack([i, i + 1, i + 2, i + 1, i + 3, i + 2], -1).reshape(-1, 3)
+    both = lambda a: np.repeat(a[:, :, None], 2, 2)
+    out = np.where((out * N[ids][:, None]).sum(-1, keepdims=True) < -.2, -out, out)
+    column = np.broadcast_to(column, n)
+    shade = rng.random(n) if shade is None else np.broadcast_to(shade, n)
+    strips.append(dict(many=np.stack([np.arange(n) * 2 * r, np.full(n, r)], 1),
+        pos=pos.reshape(-1, 3), nrm=both(out).reshape(-1, 3), tan=both(along).reshape(-1, 3), tri=quad,
+        uv=np.stack([np.broadcast_to([0., 1.], (n, r, 2)), np.broadcast_to(v[None, :, None], (n, r, 2))], -1).reshape(-1, 2),
+        kind=np.repeat(np.stack([column, shade], 1), 2 * r, 0), root=np.repeat(ids, 2 * r)))
+    print(f'{n:5} strips, {len(quad):6} triangles')
+
+
+# ---- brows and beard: many tries over the face, kept where the painting is dark
+def roots(per_mm, where):
+    a = np.linalg.norm(np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]), axis=1) / 2
+    c = P[T].mean(1)
+    a = a * where(c)
+    t = np.repeat(np.arange(len(T)), rng.poisson(a * per_mm))
+    b = rng.dirichlet([1, 1, 1], len(t))
+    return (P[T[t]] * b[..., None]).sum(1), sample(soft, (UV[T[t]] * b[..., None]).sum(1) * S)
+
+
+light = np.log((colour @ [.3, .59, .11]).clip(.004))
+dark = np.clip((gaussian_filter(light, 30) - light - .22) / .5, 0, 1)
+soft = gaussian_filter(dark.astype(np.float32), 2.2)
+brow_y = eyes[:, 1].mean() + person.get('brow', 17)
+box = lambda x0, x1, y0, y1: (lambda c: (np.abs(c[:, 0]) > x0) & (np.abs(c[:, 0]) < x1) & (c[:, 1] > y0) & (c[:, 1] < y1) & (c[:, 2] > -45))
+hairs = person.get('hairs', {})
+
+p, w = roots(hairs.get('brows', 3.), box(6, 62, brow_y - 13, brow_y + 14))
+p = p[rng.random(len(p)) < w * 1.5]
+if len(p):
+    t = np.clip((np.abs(p[:, 0]) - 12) / 40, 0, 1)
+    way = np.stack([np.sign(p[:, 0]) * (.35 + 1.1 * t), 1.0 - 1.35 * t, t * 0], 1) + rng.normal(0, .16, (len(p), 3))
+    grow(p, unit(way), rng.uniform(4., 7.5, len(p)) * hairs.get('brow length', 1), rng.uniform(.10, .17, len(p)), SOLID, 2, off=.12, lift=.22, curl=.35, tip=.1)
+if hairs.get('beard'):
+    lip = at((z['pin_tri'], z['pin_bary']), P)
+    seam, nose, chin = lip[13], lip[2], lip[152]
+    p, w = roots(hairs['beard'], lambda c: (c[:, 1] < nose[1] - 1) & (c[:, 1] > chin[1] - 6) & (np.abs(c[:, 0]) < 44) & (c[:, 2] > -35))
+    p, w = p[(k_ := rng.random(len(p)) < w * 1.4)], w[k_]
+    over = p[:, 1] > seam[1] - 1
+    x = p[:, 0] - seam[0]
+    way = np.where(over[:, None], np.stack([np.sign(x) * (.3 + np.abs(x) * .035), -.9 + 0 * x, 0 * x], 1), np.stack([x * .02, -1 + 0 * x, .3 + 0 * x], 1))
+    keep = ~((np.abs(p[:, 1] - seam[1]) < 7.5) & (np.abs(x) < 23))
+    p, way, over = p[keep], way[keep], over[keep]
+    grow(p, unit(way + rng.normal(0, .2, p.shape)), np.where(over, rng.uniform(3.2, 6.5, len(p)), rng.uniform(3, 7.5, len(p))), rng.uniform(.09, .15, len(p)), SOLID, 2, off=.12, lift=.42, curl=.5, tip=.1)
+
+# ---- lashes, on the very edge of the lids
+for eye in range(2):
+    c = eyes[1 - eye]
+    for up in (True, False):
+        i = eye * 2 + (0 if up else 1)
+        e = (P[z['slit_tri'][i]] * z['slit_bary'][i][..., None]).sum(1)
+        n = 110 if up else 60
+        s = np.sort(rng.random(n)) * .96 + .02
+        root = np.stack([np.interp(s, np.linspace(0, 1, len(e)), e[:, a]) for a in range(3)], 1)
+        root = root + unit(root - c) * .15
+        x = (root[:, 0] - c[0]) / 15
+        outer = np.clip(x * np.sign(c[0]), -1, 1)
+        long = (hairs.get('lash', 5.) * (.75 + .35 * outer) if up else 2.6) * rng.uniform(.7, 1.1, n)
+        way = np.stack([x * .75, np.full(n, .28 if up else -.5), np.full(n, .85)], 1) + rng.normal(0, .08, (n, 3))
+        ids = used[tree.query(root)[1]]
+        d = unit(way)
+        L = [root]
+        for q in range(3):
+            L.append(L[-1] + d * (long / 3)[:, None])
+            d = unit(d + np.array([0, .42 if up else -.05, 0]))
+        L = np.stack(L, 1)
+        along = unit(np.gradient(L, axis=1))
+        out = unit(L - c)
+        side = unit(np.cross(along, out))
+        v = np.linspace(0, 1, 4)
+        add(L, side, np.repeat((rng.uniform(.10, .15, n) / 2)[:, None], 4, 1) * (1 - .85 * v ** 1.5), along, out, v, SOLID, 0., ids)
+
+# ---- the hair of the head
+crown = P[used][:, 1].max()
+line = person.get('hairline', 55)
+
+
+def scalp(n, where):
+    """evenly spread roots on the part of the skull that `where` picks"""
+    c = P[T].mean(1)
+    a = np.linalg.norm(np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]), axis=1) * where(c)
+    t = rng.choice(len(T), n, p=a / a.sum())
+    b = rng.dirichlet([1, 1, 1], n)
+    return (P[T[t]] * b[..., None]).sum(1)
+
+
+def side_line(c):
+    """how far a point lies behind the hairline, in mm: over the brow, round the temple, down before the ear"""
+    ax = np.abs(c[:, 0])
+    return np.minimum(c[:, 1] - line + np.clip(ax - 38, 0, 40) * .75, 200) * (c[:, 2] > -45) + (c[:, 2] <= -45) * np.minimum(c[:, 1] + 25 - np.clip(-60 - c[:, 2], 0, 60) * .7, 80)
+
+
+def down(p):
+    """the way hair lies: away from the crown, along the skin"""
+    ids = used[tree.query(p)[1]]
+    n = N[ids]
+    d = unit(p - np.array([0, crown - 4, -85.])) + np.array([0, -.25, 0])
+    return unit(d - n * (d * n).sum(1, keepdims=True))
+
+
+if person.get('style') == 'hat':  # long wet hair, loose, coming out from under a hat's brim
+    root = scalp(250, lambda c: (side_line(c) > 6) & (c[:, 1] > -30) & (c[:, 2] < -95))
+    grow(root, down(root), rng.uniform(110, 175, len(root)), rng.uniform(5, 9, len(root)), rng.integers(2, 6, len(root)), 8, gravity=1.1, off=rng.uniform(1, 6, len(root)), wander=.3, tip=.5)
+    for s, n in ((-1, 118), (1, 108)):  # the curtains beside the face, fine and wet, each side as thin as rain
+        root = scalp(n, lambda c: (side_line(c) > 0) & (side_line(c) < 34) & (c[:, 0] * s > 50) & (c[:, 1] > 4) & (c[:, 2] > -80) & (c[:, 2] < (4 if s < 0 else -6)))
+        way = np.stack([np.full(n, s * .18), np.full(n, -1.), np.full(n, .20)], 1)
+        bundle(root, unit(way + rng.normal(0, .2, (n, 3))), rng.uniform(80, 200, n), (.24, .56), 4, 13, 3.0, rng.uniform(3, 9, (n, 1, 1, 1)), gravity=2.4, off=rng.uniform(1.5, 9, n), wander=.9)
+        m = 26  # flat locks behind them, for body
+        root = scalp(m, lambda c: (side_line(c) > 8) & (c[:, 0] * s > 60) & (c[:, 1] > 0) & (c[:, 2] > -100) & (c[:, 2] < -48))
+        grow(root, unit(np.stack([np.full(m, s * .15), np.full(m, -.9), np.full(m, -.1)], 1)), rng.uniform(80, 165, m), rng.uniform(4, 8, m), rng.integers(4, 7, m), 10, gravity=1.4, off=rng.uniform(1, 5, m), wander=.5, tip=.5)
+    # wet strands across the brow, most of them over his right eye, crossing one another
+    n = 34
+    root = np.stack([np.where(rng.random(n) < .75, rng.uniform(-54, -4, n), rng.uniform(-4, 46, n)), np.full(n, line + 4.), np.full(n, 0.)], 1)
+    root = P[used[tree.query(root)[1]]] + rng.normal(0, 1.5, (n, 3))
+    bundle(root, unit(np.stack([rng.uniform(-.8, .9, n), np.full(n, -.8), np.full(n, .5)], 1)), rng.uniform(56, 135, n), (.20, .44), 3, 15, 2.4, rng.uniform(2, 9, (n, 1, 1, 1)), gravity=.55, off=rng.uniform(1.5, 8, n), wander=1.0)
+    n = 90  # single hairs, everywhere loose
+    root = scalp(n, lambda c: (side_line(c) > 0) & (side_line(c) < 22) & (c[:, 2] > -70) & (np.abs(c[:, 0]) > 30))
+    s = np.sign(root[:, 0])
+    grow(root, unit(np.stack([s * rng.uniform(.0, .6, n), np.full(n, -.8), np.full(n, .4)], 1)), rng.uniform(50, 170, n), rng.uniform(.10, .19, n), SOLID, 13, gravity=1.7, off=rng.uniform(1.5, 14, n), wander=.7, tip=.4)
+
+def through(stops, many):
+    """a smooth line through given points: (strips, stops, 3) to (strips, many, 3), evenly spaced"""
+    from scipy.interpolate import CubicSpline
+    far = np.concatenate([np.zeros((len(stops), 1)), np.cumsum(np.linalg.norm(np.diff(stops, axis=1), axis=2) + 1e-3, 1)], 1)
+    return np.stack([CubicSpline(f, q)(np.linspace(0, f[-1], many)) for f, q in zip(far, stops)])
+
+
+def combed(root, puff, rings, length, waist=1., rise=.55):
+    """back over the skull, gathered behind her left ear, then down in front of her left shoulder"""
+    n = len(root)
+    mid = np.array([0., 18., -88.])
+    d0, tie = unit(root - mid), np.array([80., -30., -92.])
+    right = np.clip((26 - root[:, 0]) / 60, 0, 1)[:, None]
+    back = unit(np.array([.30, .34, -.95]) * right + np.array([.72, .50, -.42]) * (1 - right))
+    # the hair on top rises before it goes back, the hair at the sides goes straight back
+    t = np.linspace(0, 1, 13)[None, :, None]
+    way = unit((1 - t) ** 2 * d0[:, None] + 2 * t * (1 - t) * back[:, None] * 1.25 + t ** 2 * unit(tie - mid))
+    size = np.linalg.norm(root - mid, axis=1)
+    q = mid + way * (size[:, None, None] * (1 - t) + np.linalg.norm(tie - mid) * t)
+    lift = (puff[:, None] * np.sin(np.pi * np.clip(t[..., 0] * 1.15 + .04, 0, 1)) ** np.broadcast_to(rise, n)[:, None] + .8)
+    q = push(q.reshape(-1, 3), lift.reshape(-1))[0].reshape(n, 13, 3)
+    # each hair keeps its own place in the tail: what grew in front lies outside
+    spot = np.stack([rng.normal(0, 1, n), rng.normal(0, .6, n), rng.normal(0, 1, n)], 1).clip(-1.9, 1.9)
+    q[:, 9:] += spot[:, None] * [4, 5, 4] * np.linspace(.2, 1, 4)[None, :, None]
+    down_ = np.array([[92, -74, -74], [103, -122, -45], [106, -160, -12], [101, -205, 40], [94, -265, 84], [88, -350, 104]], float)
+    wide = np.array([7, 9, 12, 15, 17, 18.])[None, :, None] * waist
+    tail = down_[None] + spot[:, None] * wide * [1.25, .3, .8] + rng.normal(0, 2.2, (n, 6, 3))
+    L = through(np.concatenate([q[:, :12], tail], 1), rings * 4 + 1)
+    far = np.concatenate([np.zeros((n, 1)), np.cumsum(np.linalg.norm(np.diff(L, axis=1), axis=2), 1)], 1)
+    end = far[:, -1] * length
+    L = np.stack([np.stack([np.interp(np.linspace(0, e, rings + 1), f, l[:, a]) for a in range(3)], 1) for e, f, l in zip(end, far, L)])
+    # which way each strip faces: off the head, then out from the middle of the tail
+    core = np.stack([np.interp(L[..., 1], down_[::-1, 1], down_[::-1, a]) for a in range(3)], -1)
+    face = unit(np.where(L[..., 1:2] < -60, L - core + np.array([.3, 0, .8]) * 6, L - mid))
+    return L, face
+
+
+def wing(root, s, rings, off, loose):
+    """from the parting over the temple and the ear, back to the tie at her left or loose at her right"""
+    n = len(root)
+    if s > 0:
+        stops = [[70, 44, -30], [78, 2, -40], [84, -50, -46], [96, -112, -32], [106, -160, -6], [101, -205, 42], [94, -265, 86], [88, -345, 105]]
+    else:
+        stops = [[-74, 50, -44], [-86, 8, -54], [-86, -34, -66], [-74, -70, -84], [-52, -100, -104]]
+    m = len(stops)
+    own = rng.normal(0, 1, (n, 1, 3)) * [4, 8, 9] + rng.normal(0, 1, (n, m, 3)) * [2, 3, 3]
+    q = np.array(stops, float)[None] + own * loose
+    first = root + np.stack([np.full(n, s * 13.), rng.uniform(5, 9, n), rng.uniform(-14, -5, n)], 1)
+    L = through(np.concatenate([root[:, None], first[:, None], q], 1), rings + 1)
+    for i in range(1, rings + 1):
+        L[:, i] = push(L[:, i], off * min(1, .3 + i / 4))[0]
+    face = unit(np.where(L[..., 1:2] < -70, L * [1, 0, 1] - np.array([90., 0, -10]) + np.array([.2, 0, .8]) * 12, L - np.array([0., 18., -88.])))
+    return L, face
+
+
+if person.get('style') == 'swept':  # wet and long, parted, combed back, bound at her left and down over that shoulder
+    n = 560
+    root = np.concatenate([scalp(330, lambda c: (side_line(c) > 2) & (side_line(c) < 30) & (c[:, 1] > -52)), scalp(n - 330, lambda c: (side_line(c) > 26) & (c[:, 1] > -52) | (c[:, 2] < -92) & (c[:, 1] > -62) & (c[:, 1] < 0))])
+    front = side_line(root) < 30
+    # neighbours rise alike, so the outline is one soft wave and not a row of steps
+    heave = np.sin(root[:, 0] * .075 + 1) * np.sin(root[:, 2] * .06 + .5) * 4
+    # what grows on the crown stays under what comes from the front, and rises slowly, so no root shows
+    layer = rng.integers(0, 3, n)
+    puff = np.where(front, 24 - layer * 2.6, 19 - layer * 3) * np.where((root[:, 1] < -10) & ~front, .35, 1) + heave * np.where(front, 1, .3) + rng.uniform(-.6, .6, n)
+    L, F = combed(root, puff, 17, rng.uniform(.72, 1, n), 1., np.where(front, .9, 1.3))
+    edge = np.clip((side_line(root) - 2) / 12, .35, 1)  # narrow at the hairline, so that it is not a row of teeth
+    lay(L, F, rng.uniform(4, 7, n) * edge, np.where(layer == 0, rng.integers(3, 6, n), rng.integers(0, 4, n)), .5, None,  # the top layer is thin, so the outline is hairs and not ribbons
+        used[tree.query(root)[1]], .06)
+    for s, n in ((-1, 120), (1, 105)):  # what frames the face
+        root = scalp(n, lambda c: (side_line(c) > -2) & (side_line(c) < 30) & (c[:, 0] * s > -8) & (c[:, 0] * s < 52) & (c[:, 1] > line - 4))
+        L, F = wing(root, s, 16, rng.uniform(3, 15, n), 1.)
+        lay(L, F, rng.uniform(4, 9, n) * np.clip((side_line(root) + 2) / 12, .35, 1), rng.integers(1, 6, n), .4, None, used[tree.query(root)[1]], .15)
+        n = 70
+        root = scalp(n, lambda c: (side_line(c) > -2) & (side_line(c) < 26) & (c[:, 0] * s > -8) & (c[:, 0] * s < 56) & (c[:, 1] > line - 10))
+        L, F = wing(root, s, 16, rng.uniform(4, 22, n), 1.7)
+        lay(L, F, rng.uniform(.14, .34, n), SOLID, .3, None, used[tree.query(root)[1]])
+    n = 220  # single hairs lying over them
+    root = scalp(n, lambda c: (side_line(c) > 2) & (c[:, 1] > -45))
+    L, F = combed(root, rng.uniform(17, 27, n), 17, rng.uniform(.4, 1, n), 1.5)
+    v = np.linspace(0, 1, 18)[None, :, None]
+    L = L + (np.sin(v * rng.uniform(4, 12, (n, 1, 3)) + rng.uniform(0, 6, (n, 1, 3))) * v * rng.uniform(.5, 6, (n, 1, 1)))
+    lay(L, F, rng.uniform(.12, .30, n), SOLID, .3, None, used[tree.query(root)[1]])
+    n = 420  # the soft short hairs of the hairline
+    root = scalp(n, lambda c: (side_line(c) > -4) & (side_line(c) < 4) & (c[:, 1] > 5))
+    grow(root, down(root) * [1, -1, 1] + [0, .5, -.6], rng.uniform(9, 30, n), rng.uniform(.08, .16, n), SOLID, 4, lift=.25, off=.6, wander=.8, tip=.1)
+    for s, m in ((-1, 40), (1, 12)):  # loose wet strands: many at her right, a few across her left temple
+        root = scalp(m, lambda c: (side_line(c) > 0) & (side_line(c) < (24 if s < 0 else 14)) & (c[:, 0] * s > (40 if s < 0 else 30)) & (c[:, 1] > 6) & (c[:, 2] > (-85 if s < 0 else -30)))
+        way = np.stack([np.full(m, s * .22), np.full(m, -.8), np.full(m, .22)], 1)
+        bundle(root, unit(way + rng.normal(0, .16, (m, 3))), rng.uniform(90, 200, m), (.20, .46), 4, 17, 2.2, rng.uniform(2, 6, (m, 1, 1, 1)), gravity=3.4, off=rng.uniform(4, 12, m), wander=.8)
+    n = 70
+    root = scalp(n, lambda c: (side_line(c) > 0) & (c[:, 2] > -120))
+    grow(root, unit(np.stack([np.sign(root[:, 0]) * .5, rng.uniform(-.3, .4, n), rng.uniform(-.7, .3, n)], 1)), rng.uniform(30, 90, n), rng.uniform(.09, .18, n), SOLID, 10, gravity=3.4, off=rng.uniform(10, 24, n), wander=.8, tip=.3)
+
+cap = None
+if person.get('style') == 'swept':  # a dark shell under the locks, so that no sky shows between them
+    c = P[T].mean(1)
+    bare = (side_line(c) > 5) & (c[:, 1] > -20) | (c[:, 2] < -96) & (c[:, 1] > -58)
+    ids = np.unique(T[bare])
+    q = P[ids]
+    high = (15 + np.sin(q[:, 0] * .075 + 1) * np.sin(q[:, 2] * .06 + .5) * 4) * np.clip((side_line(q) - 5) / 60, 0, 1) ** .7 * np.clip((q[:, 1] + 5) / 40, 0, 1) + .7
+    new = np.zeros(len(P), int)
+    new[ids] = np.arange(len(ids))
+    to = unit(np.array([80., -20, -95]) - q)
+    cap = dict(pos=q + N[ids] * high[:, None], nrm=N[ids], tan=unit(to - N[ids] * (to * N[ids]).sum(1, keepdims=True)), uv=np.tile([.5, 0.], (len(ids), 1)),
+               kind=np.tile([SOLID, 0.], (len(ids), 1)), root=ids, tri=new[T[bare]])
+
+start = np.cumsum([0] + [len(s['pos']) for s in strips])
+whole = {q: np.concatenate([s[q] for s in strips]) for q in ('pos', 'nrm', 'tan', 'uv', 'kind', 'root')}
+whole['many'] = np.concatenate([s['many'] + [o, 0] for s, o in zip(strips, start)])  # each strip: its first point, its steps
+whole['tri'] = np.concatenate([s['tri'] + o for s, o in zip(strips, start)])
+if cap:  # comes last and is no strip; an even number of points, as the strips have
+    odd = len(cap['pos']) % 2
+    cap['tri'] = cap['tri'] + len(whole['pos'])
+    for q in ('pos', 'nrm', 'tan', 'uv', 'kind', 'root'):
+        whole[q] = np.concatenate([whole[q], cap[q], cap[q][:odd]])
+    whole['tri'], whole['cap'] = np.concatenate([whole['tri'], cap['tri']]), cap['tri']
+    print('shell', len(cap['tri']), 'triangles')
+np.savez_compressed(f'{work}/out/{name}/hair.npz', **whole)
+print('hair in all', len(whole['tri']), 'triangles', len(whole['pos']), 'points')
+
+
+# ---- the picture of the locks: eight columns, r how bright the strand, g how deep in the lock, a the cover
+def locks(W=128, H=1024, columns=8):
+    big = np.zeros((H, W * columns, 4), np.float32)
+    y = np.linspace(0, 1, H)
+    X = np.arange(W) + .5
+    r = np.random.default_rng(3)
+    for c in range(columns):
+        cover, bright, deep = np.zeros((H, W), np.float32), np.zeros((H, W), np.float32), np.zeros((H, W), np.float32)
+        many = [120, 100, 80, 60, 24, 15, 9, 0][c]
+        thin = [1.4, 1.3, 1.2, 1.1, .95, .9, .85, 0][c]
+        for j in range(many):
+            u0, u1 = r.uniform(.06, .94), np.clip(r.normal(.5, .2), .05, .95)
+            wave = r.uniform(.0, .035) * np.sin(y * r.uniform(4, 11) + r.uniform(0, 6)) + r.normal(0, .018) * y
+            u = (u0 + (u1 - u0) * y ** r.uniform(.8, 2.2) * [.35, .45, .55, .65, .8, .85, .6, 0][c] + wave) * W
+            end = r.uniform(.35, 1.02) if c > 2 else r.uniform(.6, 1.02)
+            half = thin * r.uniform(.6, 1.25) * np.clip((end - y) / .3, 0, 1) ** .6 * np.clip(.4 + y * 8, 0, 1)
+            half = half * (y > r.uniform(0, .07))
+            a = np.clip(half[:, None] - np.abs(X[None] - u[:, None]) + .5, 0, 1) * (half[:, None] > 0)
+            shine = r.uniform(.25, 1)
+            z_ = j / many
+            bright = bright * (1 - a) + a * shine * (1 - .5 * (np.abs(X[None] - u[:, None]) / (half[:, None] + .4)).clip(0, 1))
+            deep = deep * (1 - a) + a * z_
+            cover = np.maximum(cover, a)
+        if c == columns - 1:
+            cover[:], bright[:], deep[:] = 1, .7, 1
+        else:  # carry the colour out past the edge, so far pictures do not go dark
+            soft_a = gaussian_filter(cover, 3) + 1e-4
+            bright = np.where(cover > .05, bright, gaussian_filter(bright * cover, 3) / soft_a)
+            deep = np.where(cover > .05, deep, gaussian_filter(deep * cover, 3) / soft_a)
+        big[:, c * W:(c + 1) * W] = np.stack([bright, deep, deep * 0, cover], 2)
+    return big
+
+
+if not os.path.exists(f'{work}/out/locks.png'):
+    from PIL import Image
+    Image.fromarray((locks().clip(0, 1) * 255 + .5).astype(np.uint8)).save(f'{work}/out/locks.png')

@@ -1,0 +1,3 @@
+Made from: MPFB's person, public domain (MakeHuman's base mesh, targets, skins and teeth, CC0), shaped by tools/faces/shape.py.
+Skin painted by Codex for this game from our own approved pictures in docs/mockups/both-hands/cast. Hair, eyes, hat and cloth: our own code.
+Nothing here is made from Epic's person.

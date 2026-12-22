@@ -1,0 +1,154 @@
+{
+ "macro": {
+  "gender": 1.0,
+  "age": 0.55,
+  "muscle": 0.6,
+  "weight": 0.42,
+  "height": 0.55,
+  "proportions": 0.75
+ },
+ "race": {
+  "asian": 1.0,
+  "caucasian": 0.0,
+  "african": 0.0
+ },
+ "skin": "middleage_asian_male",
+ "keep": 0.36,
+ "moves": [
+  "eyeBlinkLeft",
+  "eyeBlinkRight",
+  "eyeSquintLeft",
+  "eyeSquintRight",
+  "jawOpen",
+  "mouthFunnel",
+  "mouthPucker",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "mouthFrownLeft",
+  "mouthFrownRight",
+  "mouthPressLeft",
+  "mouthPressRight",
+  "mouthUpperUpLeft",
+  "mouthUpperUpRight",
+  "browDownLeft",
+  "browDownRight",
+  "browInnerUp",
+  "noseSneerLeft",
+  "noseSneerRight",
+  "cheekSquintLeft",
+  "cheekSquintRight"
+ ],
+ "skin_file": "middleage_lightskinned_male_diffuse2.png",
+ "views": {
+  "front": [
+   0,
+   0,
+   590,
+   809
+  ],
+  "quarter": [
+   600,
+   0,
+   1210,
+   809
+  ],
+  "side": [
+   1235,
+   0,
+   1942,
+   809
+  ]
+ },
+ "profile": [
+  -112,
+  42
+ ],
+ "marks": {
+  "cornea": [
+   1846,
+   344
+  ],
+  "wing": [
+   1844,
+   463
+  ],
+  "ear top": [
+   1539,
+   315
+  ],
+  "ear low": [
+   1594,
+   479
+  ],
+  "ear back": [
+   1500,
+   354
+  ],
+  "ear front": [
+   1590,
+   397
+  ]
+ },
+ "beard": [
+  [
+   -300,
+   4
+  ],
+  [
+   -105,
+   4
+  ],
+  [
+   -92,
+   2.5
+  ],
+  [
+   -84,
+   2
+  ],
+  [
+   -80,
+   1
+  ],
+  [
+   -76,
+   0
+  ],
+  [
+   -66,
+   0
+  ],
+  [
+   -60,
+   1
+  ],
+  [
+   -54,
+   0.6
+  ],
+  [
+   -50,
+   0
+  ],
+  [
+   300,
+   0
+  ]
+ ],
+ "hairline": 62,
+ "style": "hat",
+ "hairs": {
+  "brows": 3.2,
+  "beard": 1.6,
+  "lash": 4.2
+ },
+ "open": 1.34,
+ "nearer": {
+  "mouth": 0.865,
+  "nose": 2.2,
+  "lips": 3.7,
+  "chin": 3.3,
+  "inner": 1.0,
+  "thin": 0.04
+ }
+}
