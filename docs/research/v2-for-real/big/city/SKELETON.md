@@ -1166,6 +1166,9 @@ rooms are not drawn yet, only the floors, the arches and the stair house.
 - **The Gauge's wall is 0.7 m thicker round its six bridge doors** below 0, on the outside, from
   7 m below the door to the ring above its head. The bridges are 0.7 m shorter. Streets and
   landings stay where they are. The six doors are 4.4 m wide instead of 5.2.
+- **Hang nothing on the Gauge's ring beams**, least of all on `gauge.12.1.tie` under the last turn
+  of the street at 83 (99% used), nor on the wall over the south gateway, `gauge.0.1` (95%). No
+  signs, tanks, stairs or bridges there. Both are to get a tenth more in a later test.
 - **No homes in bays 0 and 1 of the Gauge's first street**, at -171 and -170: open, with lamps.
 - **Outside galleries of the Gauge** are 0.7 m thick, 0.9 m beside a bridge door, instead of 0.5,
   with two brackets each. Their floors stay where they are.
