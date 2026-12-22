@@ -12,6 +12,7 @@ import { loopNames, openLoop, takes } from '../sound/book';
 import { Sounds } from '../sound/play';
 import type { M1Beat } from './m1';
 import { MADE, RATE, type MadeId } from './made';
+import { MadeAhead } from './made-ahead';
 
 type V = { x: number; y: number; z: number };
 export interface Ear { readonly eye: V; readonly look: { readonly yaw: number } }
@@ -53,6 +54,7 @@ export class OneSound {
   readonly want: Record<Layer, number>;
   /** begun once, and then only louder or softer: a silent loop costs next to nothing */ private readonly level = new Map<Layer, GainNode>(); private secs = 0.6; private once: Sounds | null = null; private eye: Ear | null = null;
   /** until they talk again (s) */ private quiet = Infinity;
+  /** computed while he is still on the first page: the drums take half a second */ private readonly ahead = new MadeAhead((Object.keys(MADE) as MadeId[]).filter((l) => !loopNames().includes(`one-${l}`)));
   constructor(private readonly engine: Engine) { this.want = Object.fromEntries(Object.keys(LAYERS).map((l) => [l, 0])) as Record<Layer, number>; }
 
   beat(id: M1Beat): void { const [mix, secs] = BEATS[id]; for (const l of Object.keys(this.want) as Layer[]) this.want[l] = mix[l] ?? 0; this.quiet = id === 'wreck' ? TALK : Infinity; this.secs = secs; this.apply(); }
@@ -82,8 +84,8 @@ export class OneSound {
   private async begin(ctx: AudioContext, l: Layer, out: GainNode): Promise<void> {
     const { file: other } = LAYERS[l] as { file?: string }, name = loopNames().includes(`one-${l}`) ? `one-${l}` : other;
     if (name) { const file = await openLoop(ctx, name, out); file.start(Object.fromEntries(file.loop.layers.map((n) => [n, 1]))); return; }
-    const make = MADE[l as MadeId]; if (!make) return;
-    const x = make(), source = ctx.createBufferSource(); source.buffer = ctx.createBuffer(1, x.length, RATE); source.buffer.copyToChannel(x, 0); source.loop = true; source.connect(out); source.start();
+    if (!(l in MADE)) return;
+    const x = await this.ahead.take(l as MadeId), source = ctx.createBufferSource(); source.buffer = ctx.createBuffer(1, x.length, RATE); source.buffer.copyToChannel(x, 0); source.loop = true; source.connect(out); source.start();
   }
   private heard(at?: V): { gain: number; pan: number } {
     if (!at || !this.eye) return { gain: 1, pan: 0 };
