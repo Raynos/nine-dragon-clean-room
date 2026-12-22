@@ -1502,16 +1502,29 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 |---|---|---|
 | cross E.1 | 88% of its strength used | skeleton's storm, 7cd7c9ff |
 | the Drum | 85% used, New Tower on it | skeleton's storm, 8af15939 |
-| the high bridges | the cliff under their feet has to hold | bridges, 2281d159 |
-| | together at 0.13 to 0.35 MPa; no bolts | |
-| high bridge W | 87% on top of its landing, small blocks | bridges, 2281d159 |
 | gauge E-102 | 84% in its span, 89% in its landing, | bridges |
 | | 82% in the bracket on the Gauge | |
-| the great arch | falls at a little over 1.5 times all loads | bridges, d6a7da11 |
+| the great arch | falls at just over 1.5 times all loads | bridges, d6a7da11 |
+| railway, span 1 | 96% on its shoe line.shoeW2.1.1 | bridges, 77b3cb67 |
+| railway, span 8 | 88% on its shoe line.shoeE2.8.1; 98% | bridges, 77b3cb67 |
+| | when its half is tested alone | |
+| railway, three | feet by a sheer drop, the rock has to | bridges, 77b3cb67 |
+| feet | hold together at 0.41 to 0.78 MPa, no bolts | |
 | the start block | 85% used | skeleton, 70436653 |
 | the west gate | 82% used | skeleton, 70436653 |
+| porters' stair | 90% against tipping, tested without the | stairs, 8b3836af |
+| | station; a heavier foot is to follow | |
 | whole city | 9 pins hold like clamps | pins.py, 910b377b |
 | whole city | 7 feet stood over an edge | edges.py, 910b377b |
+
+### Not standing yet
+
+| Part | What fails | Found by |
+|---|---|---|
+| high bridges | sliding shoes go to 245% and 213% with | bridges, 2281d159 |
+| E and W | the real Gauge; being mended | |
+| arch to gauge | its hall falls when the span is cut into | bridges, 992822e3 |
+| | blocks at other places; being mended | |
 
 The seven feet belong to the old gate stair, which has been replaced. The next join shows
 whether they are gone. Each part was tested
