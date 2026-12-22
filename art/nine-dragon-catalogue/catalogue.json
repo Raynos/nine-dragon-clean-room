@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T05:52:39.733468+00:00",
+  "updated": "2026-12-22T05:55:28.993362+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -2722,10 +2722,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-first-sitting",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-white-reed-moon-arched-screen-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-first-sitting"
+      ]
     },
     {
       "id": "black-lotus.tea-set-tray",
@@ -3209,10 +3212,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-court",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-furnace-ward-copper-breath-bellows-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-court"
+      ]
     },
     {
       "id": "furnace-ward.ladle-carrier",
@@ -6320,10 +6326,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-meridian-viaduct",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-azurewatch-public-overlook-telescope-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-meridian-viaduct"
+      ]
     },
     {
       "id": "the-balance.hanging-sign",
@@ -17341,10 +17350,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/civic-maintenance",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-verdigris-six-cast-housing-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/civic-maintenance"
+      ]
     },
     {
       "id": "civic-maintenance.capped-junction-housing",
@@ -20162,10 +20174,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/throats-foot-transit",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-throats-foot-tide-line-route-map-kiosk-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/throats-foot-transit"
+      ]
     },
     {
       "id": "throats-foot-transit.concrete-timber-bench",
@@ -26062,10 +26077,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-carriage",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-breathing-tray-rack-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-carriage"
+      ]
     },
     {
       "id": "ultra-through-tower-carriage.fluted-terminal",
@@ -29615,6 +29633,113 @@
     }
   ],
   "packs": [
+    {
+      "name": "Verdigris Six • Pump Cathedral Cast Housing",
+      "desc": "A twin-foot decorative Pump Cathedral housing with asymmetric cast contours, truly blind exterior caps, seated bolts and aged green patina. Three standalone static tiers preserve the exact ground datum and donor dimensions.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-verdigris-six-cast-housing-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-verdigris-six-cast-housing-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-verdigris-six-cast-housing-v2-2.webp",
+        "previews/ultra-verdigris-six-cast-housing-v2-3.webp",
+        "previews/ultra-verdigris-six-cast-housing-v2-4.webp",
+        "previews/ultra-verdigris-six-cast-housing-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Furnace Ward • Copper Breath 08 expansion bellows",
+      "desc": "Original-size industrial pipe with eight raised heat-blued folds, genuinely open rolled bore, fitted bronze rings/hex fasteners and cast jade saddle feet. Direct archived original at matched full and close cameras. Three validated GLBs and nine true WebGL boards. Static standalone art, not an industrial simulation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-furnace-ward-copper-breath-bellows-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-furnace-ward-copper-breath-bellows-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-furnace-ward-copper-breath-bellows-v2-2.webp",
+        "previews/ultra-furnace-ward-copper-breath-bellows-v2-3.webp",
+        "previews/ultra-furnace-ward-copper-breath-bellows-v2-4.webp",
+        "previews/ultra-furnace-ward-copper-breath-bellows-v2-5.webp",
+        "previews/ultra-furnace-ward-copper-breath-bellows-v2-6.webp",
+        "previews/ultra-furnace-ward-copper-breath-bellows-v2-7.webp",
+        "previews/ultra-furnace-ward-copper-breath-bellows-v2-8.webp",
+        "previews/ultra-furnace-ward-copper-breath-bellows-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Through-Tower Local • Breathing Tray luggage rack",
+      "desc": "Exact lower-transit wall fixture: continuous welded deck with all 52 physically punched cells, aged bronze rails with mitered rosettes, reinforced curved supports and dark pressed green enamel. Three real LODs; standalone, not integrated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-breathing-tray-rack-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-through-tower-breathing-tray-rack-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-through-tower-breathing-tray-rack-v2-2.webp",
+        "previews/ultra-through-tower-breathing-tray-rack-v2-3.webp",
+        "previews/ultra-through-tower-breathing-tray-rack-v2-4.webp",
+        "previews/ultra-through-tower-breathing-tray-rack-v2-5.webp",
+        "previews/ultra-through-tower-breathing-tray-rack-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Tide Line Atlas • transit map kiosk",
+      "desc": "Throat’s Foot’s exact freestanding route kiosk remastered with jade enamel, original fictional Lower City routes, genuine protective glass and a recessed rear case. Three LODs fit the unchanged ground mount; the tiled entrance is original context only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-throats-foot-tide-line-route-map-kiosk-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-throats-foot-tide-line-route-map-kiosk-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-throats-foot-tide-line-route-map-kiosk-v2-2.webp",
+        "previews/ultra-throats-foot-tide-line-route-map-kiosk-v2-3.webp"
+      ]
+    },
+    {
+      "name": "White Reed Moon • Black Lotus tea-house divider",
+      "desc": "Freestanding arched screen with garnet bentwood, physical diagonal rosewood lattice, an open bronze lotus coronet, recessed enamel scenery, shell pegging and fitted hardwood shoes. Three checked tiers keep the original footprint and double-sided finish.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-white-reed-moon-arched-screen-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-black-lotus-white-reed-moon-arched-screen-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-black-lotus-white-reed-moon-arched-screen-v2-2.webp",
+        "previews/ultra-black-lotus-white-reed-moon-arched-screen-v2-3.webp",
+        "previews/ultra-black-lotus-white-reed-moon-arched-screen-v2-4.webp",
+        "previews/ultra-black-lotus-white-reed-moon-arched-screen-v2-5.webp",
+        "previews/ultra-black-lotus-white-reed-moon-arched-screen-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Azurewatch — The Balance Overlook Telescope",
+      "desc": "Static public overlook telescope with fluted enamel castings, aged rims and four genuinely closed curved transmission panes. Original native envelope, short unobstructed hood openings, stone foot and fixed yokes. Three density tiers, editable source, matched V1 browser and independent on/off glass look proof. No functional view, motion or interactive optics.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-azurewatch-public-overlook-telescope-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-azurewatch-public-overlook-telescope-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-azurewatch-public-overlook-telescope-v2-2.webp",
+        "previews/ultra-azurewatch-public-overlook-telescope-v2-3.webp",
+        "previews/ultra-azurewatch-public-overlook-telescope-v2-4.webp",
+        "previews/ultra-azurewatch-public-overlook-telescope-v2-5.webp",
+        "previews/ultra-azurewatch-public-overlook-telescope-v2-6.webp"
+      ]
+    },
     {
       "name": "Sparrow Town • Blue Hour 11 living-room cabinet",
       "desc": "Original-sized ash-and-indigo parlor cabinet with 17 actual reeded slats, pale crown marquetry, a separate sliding panel, two hollow lower drawers, glazed upright vessels and old ledgers. Exact archived donor in two same-camera pairs, one full and one close. Three native reimported LODs with actual clear storage preview sweeps; static exported art only.",
