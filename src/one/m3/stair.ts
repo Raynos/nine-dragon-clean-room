@@ -103,6 +103,9 @@ function theatre(b: Block): void {
   lanterns(s, [-W + 0.15, 4.4, 9.2], [W - 0.15, 4.5, 9.2], { seed: 3, count: 7, lit: true }); lanterns(s, [-W + 0.15, -0.3, 16.4], [W - 0.15, -0.1, 17.6], { seed: 8, count: 5, lit: true });
   // (and what the two rows of lanterns throw on the people under them)
   for (const [y, lz] of [[1.9, 9.2], [-1.6, 16.9]] as const) s.lamp({ at: [0, y, lz], colour: [1, 0.58, 0.3], power: 17, reach: 10, kind: 'lamp' });
+  // where they fight, light from the side: a row along the emptied house, and one across the lower flight
+  lanterns(s, [-W + 0.35, -2.3, 14.4], [-W + 0.35, -2.3, 20], { seed: 5, count: 4, lit: true }); lanterns(s, [-W + 0.15, -2.7, 24], [W - 0.15, -2.6, 24], { seed: 11, count: 6, lit: true });
+  for (const at of [[-3.3, -2.9, 15.6], [-3.3, -2.9, 18.8], [0, -3.3, 24]] as const) s.lamp({ at, colour: [1, 0.6, 0.32], power: 18, reach: 9, kind: 'lamp' });
   // the lobby
   s.box([-x, -0.12, z], [x, 0, -0.1], DARK, { skip: 'yxXzZ' }); s.box([-1.5, 0, z], [1.5, 0.014, -0.12], CARPET, { skip: 'yz' });
   for (const a of [-1, 1]) { s.at([a * x, 0, z / 2], a < 0 ? 90 : -90, () => { wallWith(s, [-5, 0, 5, 4.4], [], PLASTER, 0.2); s.box([-5, 0, 0], [5, 0.95, 0.05], DARK, { bevel: 0.01 }); }); for (const lz of [-3, -7]) { s.box([a * (x - 0.12) - 0.05, 2.1, lz - 0.09], [a * (x - 0.12) + 0.05, 2.45, lz + 0.09], { scan: 'plain', tint: [1, 0.62, 0.3], glow: 0.6 }, { bevel: 0.02 }); s.lamp({ at: [a * (x - 0.5), 2.3, lz], colour: [1, 0.6, 0.31], power: 11, reach: 9, kind: 'lamp' }); } }
@@ -110,6 +113,9 @@ function theatre(b: Block): void {
   s.at([0, 0, z], 0, () => { wallWith(s, [-x, 0, x, 4.4], [[-0.95, 0, 0.95, 2.5]], PLASTER, 0.3); for (const a of [-1, 1]) s.box([a < 0 ? -1.1 : 0.95, 0, -0.02], [a < 0 ? -0.95 : 1.1, 2.65, 0.08], DARK, { bevel: 0.01 }); s.box([-1.1, 2.5, -0.02], [1.1, 2.65, 0.08], DARK, { bevel: 0.01 }); });
   s.box([-1, -0.6, z - 2.6], [1, 2.6, z - 2.5], { scan: 'rock-dark', tint: [0.4, 0.4, 0.42] }); for (const a of [-1, 1]) s.box([a < 0 ? -1.1 : 0.95, -0.6, z - 2.6], [a < 0 ? -0.95 : 1.1, 2.6, z - 0.3], { scan: 'rock-dark', tint: [0.5, 0.5, 0.52] }); s.box([-1, 2.5, z - 2.6], [1, 2.6, z - 0.3], { scan: 'rock-dark' }); for (let i = 0; i < 6; i++) s.box([-0.95, -0.9, z - 0.3 - (i + 1) * 0.34], [0.95, -0.001 - 0.17 * i, z - 0.3 - i * 0.34], { scan: 'concrete-stained', tint: [0.6, 0.58, 0.55] });
   s.box([-x, 4.4, z], [x, 4.5, -0.1], { scan: 'wood-planks', tint: [0.4, 0.26, 0.18] });
+  // one lamp hangs in the middle of the hall: whoever is pushed in over the sill stands dark against it
+  s.tube([[0, 4.4, -5.6], [0, 3.28, -5.6]], 0.012, DARK, 6); s.box([-0.17, 2.86, -5.77], [0.17, 3.24, -5.43], { scan: 'plain', tint: [1, 0.64, 0.32], glow: 0.7 }, { bevel: 0.05 }); for (const ly of [2.82, 3.24]) s.box([-0.2, ly, -5.8], [0.2, ly + 0.05, -5.4], BRASS, { bevel: 0.015 });
+  s.lamp({ at: [0, 2.7, -5.6], colour: [1, 0.62, 0.32], power: 20, reach: 9, kind: 'lamp' });
   // the ticket box, and what the house of the landing has already lost
   s.at([-3.6, 0, -4.2], 90, () => { s.box([-0.8, 0, -0.5], [0.8, 1.05, 0.4], RED, { bevel: 0.02 }); s.box([-0.85, 1.05, -0.5], [0.85, 1.1, 0.46], BRASS, { bevel: 0.01 }); });
   const y = middle.y; b.draw('crates', [3.1, y, 14.4], -90, { seed: 4 }); b.draw('carton', [-3.2, y, 18.6], 20, { seed: 6 }); b.draw('carton', [-2.7, y, 19], 50, { seed: 9 }); b.draw('basket', [-3.3, y, 17.8], 0, { seed: 4 }); b.draw('crate', [3.2, y, 19.2], 10, { seed: 3 });
@@ -147,7 +153,7 @@ export const stair: BuildPlace = () => {
   return {
     things, look: { ...look, movers: [old, fresh, chest, cart] }, solids: [...solids, { x: 0, y: 3.8, z: 1.25, hx: 3.1, hy: 0.1, hz: 1.25 }, { x: 0, y: 4.45, z: back / 2, hx: side, hy: 0.1, hz: -back / 2 }, { x: 0, y: -0.2, z: back / 2, hx: side, hy: 0.1, hz: -back / 2 }, ...[-1, 1].map((a) => ({ x: a * (side + 0.1), y: 2.2, z: back / 2, hx: 0.1, hy: 2.3, hz: -back / 2 })), { x: 0, y: 2.2, z: back - 2.6, hx: side, hy: 2.6, hz: 0.1 }], lamps,
     lights: { clock: 18.95, rain: 1.5 },
-    ground: { lens, solids: [
+    lens: lens.map((b) => ({ ...b, tone: 'wall' })), ground: { solids: [
       block(-W, W, -1, 0, 0, shelf, 'floor'), block(-side, side, -1, 0, back, 0, 'floor'), ...steps(0, middle.y, middle.z, '-z', upper.n, upper.rise, upper.run, W), block(-W, W, middle.y - 1, middle.y, middle.z, middle.to, 'floor'), ...steps(0, foot.y, foot.z, '-z', lower.n, lower.rise, lower.run, W), block(-W, W, foot.y - 1, foot.y, foot.z, 47, 'floor'),
       // the houses, and the street's lower end
       block(-W - 1, -W, foot.y - 1, 12, 0, 47), block(W, W + 1, foot.y - 1, 12, 0, 47), block(-W, W, foot.y - 1, 6, 45.6, 46.6),

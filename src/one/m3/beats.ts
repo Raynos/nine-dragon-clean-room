@@ -70,13 +70,13 @@ export const wardrobeFight: Beat = async ({ game, fresh }) => {
 
 /** Two dockers bring a third down past him, a very big man, a hand on his ribs. He makes them stop, turns round, and bows to the top of the stair */
 function brings(game: Game): { tick(dt: number): void; stop(): void } {
-  const folk = Folk.of(game), { hero } = game, X = 1.05, SIDE = 0.62, all = ['big', 'left', 'right'] as const, [big, left, right] = all.map((w) => folk.put(w, X + (w === 'big' ? 0 : w === 'left' ? SIDE : -SIDE), 4.6, 0)); let z = 4.6, t = 0, bow = -1;
+  const folk = Folk.of(game), { hero } = game, X = 1.55, SIDE = 0.6, all = ['big', 'left', 'right'] as const, [big, left, right] = all.map((w) => folk.put(w, X + (w === 'big' ? 0 : w === 'left' ? SIDE : -SIDE), 4.6, 0)); let z = 4.6, t = 0, bow = -1;
   for (const s of [big!, left!, right!]) s.looks = null;
   return {
     tick(dt) {
       t += dt; if (bow < 0 && z > 5.6 && (hero.pos.z - z < 3.4 || z > 10.4)) bow = 0; else if (bow >= 0) bow += dt;
       const stands = bow >= 0 && bow < 3.4, goes = !stands && t > 0.4 && z < 15.6 ? 0.95 : 0; z += goes * dt; const back = stands ? PI : 0, down = stands ? ease((bow - 0.8) / 0.7) * (1 - ease((bow - 2.3) / 0.7)) : 0;
-      for (const [s, x] of [[big!, X], [left!, X + SIDE], [right!, X - SIDE]] as const) { const turn = s === big ? back : 0, off = turn - s.facing; s.put(x, z - (s === big ? 0 : 0.08), s.facing + Math.sign(off) * Math.min(Math.abs(off), 4 * dt)); s.st.vel.z = goes; }
+      for (const [s, x] of [[big!, X], [left!, X + SIDE], [right!, X - SIDE]] as const) { const turn = s === big ? back : 0, off = turn - s.facing; s.put(x, z - (s === big ? 0 : 0.08), s.facing + Math.sign(off) * Math.min(Math.abs(off), 4 * dt)); s.st.vel.z = goes; const e = game.camera.position; s.body.group.visible = Math.hypot(s.pos.x - e.x, s.pos.y + 1.2 - e.y, s.pos.z - e.z) > 1.5; }
       // (his own hand on his ribs, and one of each of theirs on his back)
       const c = Math.sin(big!.facing), d = Math.cos(big!.facing), y = big!.pos.y, p = (a: number, f: number, h: number): Vec => ({ x: big!.pos.x + d * a + c * f, y: y + h, z: big!.pos.z - c * a + d * f });
       big!.st.contact = { weight: 1, bow: 0.18 + 0.75 * down, right: p(0.12, 0.2, 1.12 - 0.12 * down) };
@@ -169,7 +169,10 @@ export const toKang: Beat = async ({ game, fresh }) => {
   if (fresh || game.hero.pos.z > -2) game.put('hall'); stops(game); door(game, 'lies'); (await street(game)).gone(true); const folk = Folk.of(game), { hero } = game; folk.only('kang'); folk.put('kang', -0.62, 0.12, 0, 0).looks = null;
   return { hands: 'walk', tick: () => { if (hero.pos.z > 0.6) hero.carry({ x: hero.pos.x, y: hero.pos.y, z: 0.6 }, 0); return hero.pos.z > -0.7 ? 'done' : 'on'; }, stop() {} };
 };
-export const mats = (fight: Beat): Beat => async (c) => { door(c.game, 'lies'); stops(c.game); (await street(c.game)).gone(true); Folk.of(c.game).only('kang'); return fight(c); };
+/** In a crowd his lens climbs over his head, and in a doorway that is over its beam, with two backs below. Here it stays under the beam: no higher, no steeper and no further off than so. (A getter: it is asked once for each picture, after the fight has set the lens) */
+const LOW = { rise: 0.25, tilt: -0.1, boom: 1.05 } as const;
+const under = (game: Game, p: Playing): Playing => Object.defineProperty(p, 'shot', { configurable: true, get: () => { const { shot } = game.cam; return { rise: Math.min(0, LOW.rise - shot.rise), tilt: Math.max(0, LOW.tilt - shot.tilt), boom: Math.min(1, LOW.boom / shot.boom) }; } });
+export const mats = (fight: Beat): Beat => async (c) => { door(c.game, 'lies'); stops(c.game); (await street(c.game)).gone(true); Folk.of(c.game).only('kang'); return under(c.game, await fight(c)); };
 /** the queue is back on the stair, and somebody says it */
 export const queue: Beat = async ({ game, fresh }) => {
   if (fresh || dist(game.hero.pos, at(0.5, 1)) > 2) game.put('sill'); stops(game); door(game, 'lies'); (await street(game)).gone(false); const folk = Folk.of(game); folk.only('kang'); folk.put('kang', -0.7, 0.9, 0.2, 0); let t = 0, left = false;
