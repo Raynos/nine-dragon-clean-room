@@ -2,6 +2,11 @@
 skeleton.py calls each part from the place where it always stood, so the order of the pieces and the dice do not change. fr holds, for each pair of legs, the name of the beam under a deck: fr[x](height, depth)."""
 from kit import *
 # ==== the railway at +28, on one line of tall legs with the cross street at -39, straight over the open Lantern =======
+def anchor_head(xy,n,at):
+    """a strand anchor's plate and cap, on the face of the cliff at this height; n: the way out of the rock, at(d): the point d metres out"""
+    y=xy[1]; d=next((d for d in np.arange(0,25,.1) if float(ground(*at(d)))<y),None)
+    if d is None: return 0
+    x,z=at(d+.05); a,b=at(d+.1),at(d+.42); dress((x,y,z),(.62,.62,.16),math.degrees(math.atan2(n[0],n[1])),3,(.20,.11,.07)); DR.append((2,(a[0],y,a[1]),(b[0],y,b[1]),.15,3,(.30,.29,.27),0,(),where(x,y,z),None)); return 1
 LZ=TZ-4.7; RAIL=28.; CROSS=-39.                                                                          # the line's z, the train's height, the street's height
 def legs_frame(name,x,z,decks,half=7.6,yaw=90.,base=None,on=None,t=3.2,jamb={}):
     """two tall legs side by side with a beam under every deck; decks = (top of deck, depth of its lattice), jamb = {leg: (up to which height its first length is thicker, by how much on each side)}"""
@@ -48,6 +53,14 @@ def railway(LAN):
     for n in ('W1','W2','E1'):      # their feet go 3 m deeper into the rock: 4 m sheared under the tall legs in small blocks (147%)
         for q in (-1,1): F_=P[IX[f'line.{n}.foot{q}']]; F_['size']=(F_['size'][0],F_['size'][1]+3.,F_['size'][2]); F_['c']=(F_['c'][0],F_['c'][1]-1.5,F_['c'][2])
     F_=P[IX['line.W2.foot-1']]; F_['c']=(F_['c'][0]-.8,F_['c'][1],F_['c'][2]-.8)      # its south-east corner hung over the cliff, 9% of it. The leg stays where it is
+    # W1 stands at the corner of a cliff: one raft under both legs, wholly in the ground, cast in three parts. The leg by the edge had 162 MN in the storm on 9 x 9 m, and the rock in front of it would have had to hold together at 0.91 MPa.
+    x0,x1,bed,top=-101.75,-88.25,-194.,-186.9
+    for nm,z0,z1 in (('line.W1.foot1',-13.,-3.83),('line.W1.tie',-3.83,2.43),('line.W1.foot-1',2.43,11.3)):
+        if nm not in IX: add('foundation',nm,(0,0,0),(1,1,1),90,on='rock',col=CONC,g='line.W1'); P[-1]['fix']=['line.W1.foot-1','line.W1.foot1']
+        F_=P[IX[nm]]; F_['c']=((x0+x1)/2,(bed+top)/2,(z0+z1)/2); F_['size']=(z1-z0,top-bed,x1-x0)
+    for q in (-1,1): l=P[IX[f'line.W1.leg{q}.0']]; t1=l['c'][1]+l['size'][1]/2; l['c']=(l['c'][0],(top+t1)/2,l['c'][2]); l['size']=(l['size'][0],t1-top,l['size'][2])
+    for r in range(10):      # 50 strand anchors of 2 MN and 30 m in the face of the cliff below W1: with them the rock must hold together at 0.3 MPa. Only the heads show
+        for x in (-93.3,-92.1,-90.9,-89.7,-88.5): anchor_head((x,-195.5-2*r),(0.,1.),lambda d,x=x:(x,6.9+d))
     for sg,x in ((-1,xw),(1,xe)): dress((x+sg*1.5,RAIL+3.5,LZ),(11.,9.,5.),90,0,CONC); dress((x-sg*1.05,RAIL+3.2,LZ),(7.,6.6,.3),90,3,(.01,.01,.012)); hole(min(x,sg*250),max(x,sg*250),RAIL,RAIL+7,LZ-3.8,LZ+3.8,(.7,.4,.2))
     keep('railway',-250,250,RAIL-7,RAIL+7,LZ-5,LZ+5)
     for x in (-22,30,-6.6): dress((x,RAIL+1.9,LZ),(15.,3.3,2.9),0,11,(.45,.44,.42),dist=3)
@@ -213,14 +226,12 @@ def hall_on_feet(nm,feet=.3):
 FREE_=('O..OOOOOOOOOO','O.OOOOO.OOO..','OOOOOO..OOO..','O...OO...O...','OOOOOOO.OOOOO','O...OO...OO..','O..OOO..OOO..','OO..OO...OO..','OO..OO...OO..','O.OOOOO.OOO..')      # rows from the foot down, 2 m apart, 1.8 m from head to head. A point: homes of the under city hang there (22 December)
 def rock_anchors():
     """78 strand anchors, 2 MN and 30 m each, level into the face below the arch's east foot 1.1, whose corner stands at the cliff's edge with 267 MN in the storm. Without them the slice of rock in front of the foot must hold together at 0.46 MPa, with them at 0.29 (sum in SKELETON.md). Only their heads show"""
-    f=P[IX['arch.foot1.1']]['c']; n=(-.769,.639); t=(-n[1],n[0]); yw=math.degrees(math.atan2(n[0],n[1])); done=0
+    f=P[IX['arch.foot1.1']]['c']; n=(-.769,.639); t=(-n[1],n[0]); done=0
     for r,row in enumerate(FREE_):
         y=-79.5-2*r
         for q,ch in enumerate(row):
             if ch!='O': continue
-            u=-10.8+1.8*q; at=lambda d: (f[0]+d*n[0]+u*t[0],f[2]+d*n[1]+u*t[1]); d=next((d for d in np.arange(0,25,.1) if float(ground(*at(d)))<y),None)
-            if d is None: continue
-            x,z=at(d+.05); dress((x,y,z),(.62,.62,.16),yw,3,(.20,.11,.07)); a,b=at(d+.1),at(d+.42); DR.append((2,(a[0],y,a[1]),(b[0],y,b[1]),.15,3,(.30,.29,.27),0,(),where(x,y,z),None)); done+=1
+            u=-10.8+1.8*q; done+=anchor_head((None,y),n,lambda d: (f[0]+d*n[0]+u*t[0],f[2]+d*n[1]+u*t[1]))
     return done
 def great_arch(GAU):
     global AY,ATHRUST
