@@ -1,6 +1,7 @@
 // Films a scene in grey, frame by frame, however slow the machine is: every frame is a sixtieth of a second.
 //   node tools/film/shoot.mjs c02 --out <folder> [--w 1280 --h 720] [--press 1.2] [--skip 4] [--more 2] [--port 47487]
-// Writes <scene>-<w>x<h>.mp4 with its sound, and <...>-sheet.jpg, a sheet of stills. The page is pages/film/.
+// Writes <scene>-<w>x<h>.mp4 with its sound, and <...>-sheet.jpg, a sheet of stills. The page is pages/film/,
+// or another that has the same window.film: --page clash.
 import { execFile, execFileSync, spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -10,7 +11,7 @@ import { createServer } from 'vite';
 const text = (value) => ({ type: 'string', ...(value === undefined ? {} : { default: value }) });
 const { positionals: [scene], values: v } = parseArgs({
   allowPositionals: true,
-  options: { out: text(), w: text('1280'), h: text('720'), press: text(), skip: text(), more: text('1.5'), port: text('47487'), session: text('nine-dragon-film'), name: text(), every: text('0.5') },
+  options: { out: text(), w: text('1280'), h: text('720'), press: text(), skip: text(), more: text('1.5'), port: text('47487'), session: text('nine-dragon-film'), name: text(), every: text('0.5'), page: text('film') },
 });
 if (!scene || !v.out) throw new Error('say which scene, and --out <folder>');
 mkdirSync(v.out, { recursive: true });
@@ -77,7 +78,7 @@ async function shoot({ w, h, skip, more }) {
 try {
   const query = new URLSearchParams({ film: '1', scene, w: v.w, h: v.h, ...(v.press ? { press: v.press } : {}) });
   await browser('set', 'viewport', v.w, v.h);
-  await browser('open', `http://127.0.0.1:${v.port}/film/?${query}`);
+  await browser('open', `http://127.0.0.1:${v.port}/${v.page}/?${query}`);
   const told = JSON.stringify({ w: Number(v.w), h: Number(v.h), skip: Number(v.skip ?? -1), more: Number(v.more) });
   await browser('eval', `void (${shoot})(${told}); 'filming'`);
   const said = await done;

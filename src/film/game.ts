@@ -19,7 +19,7 @@ import { SCENES } from './scenes';
 export class FilmGame {
   readonly place: Place; readonly hero: Mover; readonly cam: SpringCamera; readonly rides: Rides; readonly scenes: ScenePlayer; readonly fight: Fight; readonly framing: Framing;
   /** the place's numbers: how far the roof tips (degrees), the helmet's own tilt, the drums */
-  readonly nums: Record<string, number> = { dip: 0, helmet: 0, drums: 1 };
+  readonly nums: Record<string, number> = { dip: 0, helmet: 0, drums: 1, sign1: 1, sign2: 1, sign3: 1 };
   /** what the scenes did to the game, in order */
   readonly told: string[] = [];
   /** what he chose by a press */

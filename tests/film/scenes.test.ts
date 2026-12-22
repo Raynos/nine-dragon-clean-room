@@ -129,6 +129,8 @@ describe('scenes in grey', () => {
       const r = new FilmRig(await Physics.create(), aspect); r.ready(id); r.run(0.6);
       if (id === 'hook') { r.waits = SCENES.hook; r.hand.tap('grapple'); while (!r.scenes.main) r.step(); } else r.play(id);
       const last = r.scenes.main!.score.shots.at(-1)!;
+      // (one that ends in black, with the next thing somewhere else, hands nothing over: then it must be black from its last cut to its end)
+      if (!last.follow) { while (r.scenes.main!.t < last.t + 0.05) r.step(); while (r.scenes.main) { expect(r.scenes.dark, `${id} at ${r.scenes.main.t.toFixed(2)} s`).toBe(1); r.step(); } continue; }
       while (r.scenes.main!.t < last.t + last.follow!.into![0] - 0.1) r.step();
       let was = r.lens, by = r.hero.pos.z, v = -1, worst = 0, over = 0;
       while (over < 5) {

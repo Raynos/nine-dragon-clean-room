@@ -66,10 +66,10 @@ export interface Stance {
 }
 /**
  * Off the ground. drop: falls from where they are to `to`, as fast as things fall. leap: thrown, there in `for` seconds.
- * haul: along a line to `hook`, in `for` seconds. hang: from a hand, a line or a lip, and stays there.
+ * haul: along a line to `hook`, in `for` seconds. reel: down on a line to `hook` that pays out and brakes, there in `for` seconds. hang: from a hand, a line or a lip, and stays there.
  * cut: there at once, on the ground: only as the picture cuts, so that nobody sees it.
  */
-export interface Flight { to: Where; how: 'drop' | 'leap' | 'haul' | 'hang' | 'cut'; for?: number; hook?: Target }
+export interface Flight { to: Where; how: 'drop' | 'leap' | 'haul' | 'reel' | 'hang' | 'cut'; for?: number; hook?: Target }
 
 export interface Follow {
   who: string;

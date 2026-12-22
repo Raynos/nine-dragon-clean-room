@@ -16,7 +16,7 @@ type Item<K extends keyof SceneData> = NonNullable<SceneData[K]> extends readonl
 type KeyOf<K extends keyof SceneData> = NonNullable<SceneData[K]> extends Readonly<Record<string, readonly (infer C)[]>> ? C : never;
 
 /** off the ground: how, the speed upwards it begins with (m/s), and how hard it is pulled down (m/s²) */
-interface Air { how: 'drop' | 'leap' | 'haul' | 'hang'; vy: number; g: number; hook?: Target }
+interface Air { how: 'drop' | 'leap' | 'haul' | 'reel' | 'hang'; vy: number; g: number; hook?: Target }
 /** one walk, straight: off at `v0` m/s, up to `top`, and down to a stop. Or one flight */
 interface Leg { t: number; end: number; a: P3; b: P3; len: number; v0: number; top: number; /** m/s² off the mark */ up: number; air?: Air }
 interface Facing { t: number; over: number; to: number | Target }
@@ -452,7 +452,7 @@ function onWay(w: Way, t: number): { at: P3; v: number; air?: Air } {
     const n = Math.min(t, l.end) - l.t, k = n / (l.end - l.t), { how, vy, g } = l.air;
     if (t >= l.end) return { at: l.b, v: 0 };
     // (a line hauls harder and harder; what falls has the level speed it set out with)
-    const j = how === 'haul' ? k * (0.45 + 0.55 * k) : k;
+    const j = how === 'haul' ? k * (0.45 + 0.55 * k) : how === 'reel' ? 1 - (1 - k) ** 2.6 : k;
     return { at: { x: l.a.x + (l.b.x - l.a.x) * j, y: g ? l.a.y + vy * n - (g * n * n) / 2 : l.a.y + (l.b.y - l.a.y) * j, z: l.a.z + (l.b.z - l.a.z) * j }, v: 1, air: l.air };
   }
   const { s, v } = along(l, t), k = l.len ? s / l.len : 1;

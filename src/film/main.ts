@@ -21,7 +21,10 @@ import { touchControls } from '../ui/touch';
 import { FilmGame } from './game';
 import { BRACKET, filmGround, HIGH, LOW, ROOF } from './ground';
 import { bed, sound } from './noise';
+import { RealPerson } from './cast';
 import { Person, type Kind } from './people';
+import { Defeat } from './props';
+import { meet as cross } from '../scene/clash';
 import { SCENES } from './scenes';
 import { PYLON } from './scenes/c02';
 
@@ -69,8 +72,11 @@ async function boot(): Promise<void> {
   const bucket = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.12, 0.3, 20, 1, true).rotateZ(Math.PI / 2), new THREE.MeshStandardNodeMaterial({ color: 0xa8552e, roughness: 0.6, side: THREE.DoubleSide })); bucket.castShadow = true; scene.add(bucket); bucket.visible = false;
 
   // the people: his body is one, the rest come and go with who is there
-  const people = new Map<string, Person>(), foes = new Map<Foe, Person>();
-  const person = (key: string, kind: Kind) => { let p = people.get(key); if (!p) { people.set(key, (p = new Person(kind))); scene.add(p.mesh); } return p; };
+  // (on the game's own bodies; ?clay=1: the plain stand-ins)
+  const clay = q.get('clay') === '1', ready = new Map<string, RealPerson>();
+  if (!clay) for (const [key, kind] of [['hero', 'tao'], ['zhen', 'zhen'], ['ho', 'ho']] as const) { const p = await RealPerson.make(kind); p.mesh.visible = false; scene.add(p.mesh); ready.set(key, p); }
+  const people = new Map<string, Person | RealPerson>(), foes = new Map<Foe, Person>();
+  const person = (key: string, kind: Kind) => { let p = people.get(key); if (!p) { people.set(key, (p = ready.get(key) ?? new Person(kind))); scene.add(p.mesh); } return p; };
   const tao = person('hero', 'tao');
 
   const input = new Input(canvas), hand = new Hand(), pad = film ? hand : input;
@@ -108,7 +114,7 @@ async function boot(): Promise<void> {
   const plain = (pos: P3, facing: number, vel: P3, lookAt: P3 | null): ActorPose => ({ pos, facing, vel, lookAt, gaze: null, action: null, face: {}, line: null });
   const still = { x: 0, y: 0, z: 0 };
   const stayed = new Map<string, { a: ActorPose; on: P3 | null }>();
-  let ms = 0, lately = -1;
+  let ms = 0, lately = -1, props: Defeat | null = null, lock = NaN;
   const show = (dt: number, k: number) => {
     const t0 = performance.now(), aspect = camera.aspect, world = dt * (scenes.main ? scenes.pace : 1);
     for (const a of ['x', 'y', 'z'] as const) feet[a] = Math.abs(hero.pos[a] - was[a]) > 2 ? hero.pos[a] : was[a] + (hero.pos[a] - was[a]) * k;
@@ -134,9 +140,15 @@ if (scenes.main) {
       const kind = KINDS[who]; if (!kind || (who === 'hero' && a.own) || game.taken.has(who)) continue;
       const p = person(who, kind); seen.add(who); p.mesh.visible = true;
       if (who === 'ho') p.askew = game.nums.helmet;
-      p.drawn = who !== 'zhen'; p.show(a, world, air, fresh);
+      p.drawn = who !== 'zhen' || scenes.main?.data.id === 'c03'; p.show(a, world, air, fresh);
       if (a.air?.hook && a.air.how === 'haul') lined(p.blade.grip, a.air.hook);
     }
+    const third = scenes.main?.data.id === 'c03';
+    if (third && !clay) {
+      if (!props) { props = new Defeat(ready.get('hero')!.body, ready.get('hero')!.head, ready.get('ho')!.body); scene.add(props.group); }
+      const two = [ready.get('hero')!.body, ready.get('zhen')!.body] as const; if (acting.get('hero')?.strike?.clip === 'c3 push' && acting.get('zhen')?.strike?.clip === 'c3 holds') lock = cross(...two).gap;
+      props.draw(scenes.main!.t, c, [game.nums.sign1, game.nums.sign2, game.nums.sign3]);
+    } else if (props) { props.close(); props = null; }
     if (!seen.has('hero')) {
       const act = fight.fighter.act, a = plain(feet, hero.facing, hero.grounded ? { ...hero.vel, y: 0 } : hero.vel, fight.foes[0]?.pos ? { ...fight.foes[0].pos, y: fight.foes[0].pos.y + 1.5 } : null);
       a.strike = strike(act as never); if (fight.fighter.parrying > 0) a.strike = { clip: 'block', u: 1.5 };
@@ -181,7 +193,7 @@ if (scenes.main) {
   let turned = { x: 0, y: 0 }, said = '', known = 0;
   const go = new TickClock(), advance = (dt: number) => { for (let n = go.advance(game.pace(dt)); n > 0; n--) tick(); show(dt, go.between); };
   const api = {
-    game, scenes, camera, people, foes, start, again, marks, levels, draws: () => renderer.info.render.drawCalls, ms: () => ms,
+    game, scenes, camera, people, foes, start, again, marks, levels, lock: () => lock, draws: () => renderer.info.render.drawCalls, ms: () => ms,
     press: Number(q.get('press') ?? 'NaN'),
     /** one sixtieth of a second, whole */
     frame(): number {

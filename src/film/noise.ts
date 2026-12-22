@@ -42,6 +42,10 @@ const MADE: Record<string, (c: BaseAudioContext, o: Out, t: number) => void> = {
   draw: (c, o, t) => { rush(c, o, t, 0.28, 2200, 5200, 0.35, 6, 0.18); },
   swing: (c, o, t) => { rush(c, o, t, 0.24, 700, 2600, 0.8, 1.4, 0.12); },
   clash: (c, o, t) => { for (const [f, g] of [[1870, 0.3], [2930, 0.22], [4210, 0.14], [610, 0.2]] as const) tone(c, o, t, 0.7, f, f * 0.995, g, 'triangle'); rush(c, o, t, 0.1, 3200, 900, 1); tone(c, o, t, 0.25, 120, 45, 0.9); },
+  // (the game turns its wind down and up for these three: src/audio. Here the bed goes on)
+  'm1/defeat.place': () => {}, 'm1/defeat.come-back': () => {}, silence: () => {}, 'wind-back': (c, o, t) => { rush(c, o, t, 0.5, 260, 520, 0.2, 0.8, 0.3); }, 'wind-drops': (c, o, t) => { rush(c, o, t, 0.9, 700, 180, 0.3, 0.8); },
+  reel: (c, o, t) => { tone(c, o, t, 1.5, 1900, 620, 0.12, 'sawtooth'); rush(c, o, t, 1.5, 3800, 1300, 0.45, 5, 0.06); },
+  'sign-fall': (c, o, t) => { tone(c, o, t, 0.8, 130, 36, 0.9); rush(c, o, t, 0.5, 900, 200, 0.8); for (let i = 0; i < 16; i++) tone(c, o, t + 0.2 + i * 0.055 + (i % 3) * 0.02, 0.22, 2600 + (i * 977) % 3100, 2500 + (i * 977) % 3000, 0.07, 'triangle'); },
 };
 export const SOUNDS: readonly string[] = Object.keys(MADE);
 export function sound(c: BaseAudioContext, out: Out, id: string, t: number, gain = 1): void {

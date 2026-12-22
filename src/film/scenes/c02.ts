@@ -7,8 +7,8 @@
 import type { SceneData } from '../../scene/data';
 import { ROOF } from '../ground';
 
-/** the lip he goes over, and the hatch she sets him down by */
-const LIP = 2.36, Z = 2.5, HATCH = -4.6;
+/** along the roof: where he goes over, and the hatch she sets him down by */
+const Z = 2.5, HATCH = -4.6;
 /** she drops this far from the pylon, which the roof is running towards: so she comes from in front, at the roof's own speed */
 const HIGH = 5.2, FALLS = Math.sqrt((2 * HIGH) / 9.8), JUMPS = 0.62, LANDS = JUMPS + FALLS;
 /** the cuts */
@@ -17,8 +17,9 @@ const LANDING = 1.12, FIST = LANDS + 0.05, GRAB = LANDS + 0.24, WEIGHT = LANDS +
 /** where the pylon stands over the roof at the scene's start, for whoever builds it: she steps off it at JUMPS */
 export const PYLON = { z: Z - 0.3 + ROOF.speed * (FALLS + JUMPS), up: HIGH } as const;
 
-export const C02: SceneData = {
-  id: 'c02', title: 'Zhen lands', kind: 'framed', aboard: { ride: ROOF.id, car: 0 }, holds: {}, brave: true,
+/** `edge`: how far the roof reaches from its middle to the side he goes over (m); `up`: how high it lies over the floor of the car */
+export const c02 = (edge: number = ROOF.hx, up = 0): SceneData => { const LIP = edge - 0.14; return {
+  id: 'c02', title: 'Zhen lands', kind: 'framed', aboard: { ride: ROOF.id, car: 0 }, origin: { x: 0, y: up, z: 0, yaw: 0 }, holds: {}, brave: true,
   marks: {
     zhen: { x: LIP - 0.27, y: 0, z: Z - 0.3, yaw: Math.PI / 2 },
     // (she is the nearer to Tao, with her back to him; and she is still on the left of the picture, Ho on the right)
@@ -138,4 +139,5 @@ export const C02: SceneData = {
     // 4. behind him. She turns round, and the two of them stand there: the one shot that takes its time (3.5 s), and it is her face that it is for: from far off, so that he is not so much larger than she is
     { t: TURN, name: 'she turns', frame: ['hero:top', 'hero:chest', 'zhen:top', 'zhen:hips'], az: 9, el: 3, fov: 12, fill: 0.86, push: 0.92, track: 4, follow: { who: 'hero', into: [2.7, 3.55] }, tall: { fov: 20, fill: 0.9 } },
   ],
-};
+}; };
+export const C02 = c02();
