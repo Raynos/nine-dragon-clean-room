@@ -14,8 +14,9 @@ const CLOTHS: readonly (readonly [cloth: readonly number[], print: readonly numb
 ];
 const SAG = .035;
 
-/** One line of bed sheets. `open`: .28 while they hang gathered, 1 when he has cut them loose, 0 when they are gone. `torch`: the one that shines on them */
-export function washing(line: Line): { group: THREE.Group; draw(dt: number, open: number, t: number, torch?: { from: Readonly<Vec>; to: Readonly<Vec>; half: number }): void } {
+/** One line of bed sheets. `open`: .28 while they hang gathered, 1 when he has cut them loose, 0 when they are gone. `torch`: the one that shines on them. `thick`: 1 is solid cloth;
+ *  0.2 lets one see him, while they hang between him and the lens */
+export function washing(line: Line): { group: THREE.Group; draw(dt: number, open: number, t: number, torch?: { from: Readonly<Vec>; to: Readonly<Vec>; half: number }, thick?: number): void } {
   const { a, b, drop } = line, W = b.x - a.x, n = Math.max(3, Math.round(W / 1.4)), NU = 18, NV = 12, own: number[] = [], where: number[] = [], dye: number[] = [], print: number[] = [], index: number[] = [];
   for (let i = 0; i < n; i++) {
     // they lap over each other by a hand, so that no light comes between two of them
@@ -33,7 +34,7 @@ export function washing(line: Line): { group: THREE.Group; draw(dt: number, open
     const s: N = x.div(W).mul(2).sub(1); return vec3(x, v.mul(hangs).mul(long).negate().sub(float(1).sub(s.mul(s)).mul(SAG)), folds.add(wind).add(at.z));
   };
   const u: N = mine.x, x: N = at.x, v: N = at.y, here: N = lies(x, v, u), E = .012, side: N = lies(x.add(mine.y.mul(E)), v, u.add(E)).sub(here), down: N = lies(x, v.add(E), u).sub(here);
-  const cloth = new THREE.MeshStandardNodeMaterial({ side: THREE.DoubleSide, roughness: .92, metalness: 0 }); cloth.name = 'cut washing'; cloth.positionNode = here;
+  const cloth = new THREE.MeshStandardNodeMaterial({ side: THREE.DoubleSide, roughness: .92, metalness: 0, transparent: true, depthWrite: true, forceSinglePass: true }), solid = uniform(1); cloth.opacityNode = solid; cloth.name = 'cut washing'; cloth.positionNode = here;
   cloth.normalNode = transformNormalToView(normalize(varying(normalize(cross(down, side))) as N)).mul(float(frontFacing as N).mul(2).sub(1));
   const U: N = varying(u) as N, V: N = varying(v) as N, S: N = varying(seed) as N, kind: N = varying(mine.w) as N, X: N = U.mul(varying(mine.y) as N), Y: N = V.mul(drop), near = (k: number): N => step(kind.sub(k).abs(), .3);
   const stripe: N = smoothstep(.42, .46, fract(X.mul(5.2))).mul(float(1).sub(smoothstep(.76, .8, fract(X.mul(5.2))))), band = (q: N): N => step(.5, fract(q.mul(3.4))), check: N = band(X).add(band(Y)).mul(.5);
@@ -44,7 +45,7 @@ export function washing(line: Line): { group: THREE.Group; draw(dt: number, open
   // a torch on it: the round shows on the cloth and through it, for he is behind
   const lampAt = uniform(new THREE.Vector3()), lampTo = uniform(new THREE.Vector3(0, 0, -1)), wide = uniform(0), off: N = (positionWorld as N).sub(lampAt), deep: N = dot(off, lampTo), from: N = length(off.sub(vec3(lampTo as N).mul(deep))).div(deep.max(.1).mul(wide.max(.001)));
   cloth.emissiveNode = vec3(cloth.colorNode as N).mul(vec3(1, .74, .42)).mul(float(1).sub(smoothstep(.93, 1.1, from))).mul(exp(from.mul(from).mul(-1.6)).mul(.9).add(.55)).mul(step(.0005, wide));
-  const sheets = new THREE.Mesh(geo, cloth); sheets.position.set(a.x, a.y, a.z); sheets.castShadow = sheets.receiveShadow = true; sheets.frustumCulled = false;
+  const sheets = new THREE.Mesh(geo, cloth); sheets.position.set(a.x, a.y, a.z); sheets.castShadow = sheets.receiveShadow = true; sheets.frustumCulled = false; sheets.renderOrder = 3; /* (after the torch's round and haze, which are to be seen through it) */
 
   // the line itself, and two pegs to a sheet
   const sag = (q: number): number => -SAG * (1 - (2 * q / W - 1) ** 2), painted = (g: THREE.BufferGeometry, c: readonly number[]): THREE.BufferGeometry => { const p = g.index ? g.toNonIndexed() : g, k = p.attributes.position.count; p.setAttribute('color', new THREE.Float32BufferAttribute(Array.from({ length: k }, () => c).flat(), 3)); p.deleteAttribute('uv'); return p; };
@@ -52,7 +53,7 @@ export function washing(line: Line): { group: THREE.Group; draw(dt: number, open
   for (let i = 0; i < n; i++) for (const e of [.14, .86]) { const q = (W / n) * (i + e); parts.push(painted(new THREE.BoxGeometry(.016, .085, .035).rotateZ((e - .5) * .2).translate(q, sag(q) - .018, 0), i % 2 ? [.5, .36, .18] : [.1, .28, .42])); }
   const rope = new THREE.Mesh(mergeGeometries(parts), new THREE.MeshStandardNodeMaterial({ vertexColors: true, roughness: .8 })); rope.position.copy(sheets.position);
   const group = new THREE.Group(); group.name = 'washing he cuts'; group.add(sheets, rope);
-  return { group, draw(dt, open, t, torch) { wide.value = torch ? Math.tan(torch.half) : 0; if (torch) { const { from: f, to } = torch; lampAt.value.set(f.x, f.y, f.z); lampTo.value.set(to.x - f.x, to.y - f.y, to.z - f.z).normalize(); } hangs.value += (drop * open - hangs.value) * (1 - Math.exp(-6 * dt)); time.value = t; sheets.visible = hangs.value > .05; } };
+  return { group, draw(dt, open, t, torch, thick = 1) { solid.value = thick; wide.value = torch ? Math.tan(torch.half) : 0; if (torch) { const { from: f, to } = torch; lampAt.value.set(f.x, f.y, f.z); lampTo.value.set(to.x - f.x, to.y - f.y, to.z - f.z).normalize(); } hangs.value += (drop * open - hangs.value) * (1 - Math.exp(-6 * dt)); time.value = t; sheets.visible = hangs.value > .05; } };
 }
 const fractOf = (q: number): number => q - Math.floor(q);
 /** m from the nearer side of a sheet */
