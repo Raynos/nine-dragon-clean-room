@@ -11,8 +11,8 @@ import { made } from './homes';
 export const SAVED: readonly Put[] = [
   ['sofa', [-10.6, 0, 20.1], 176], ['house-chest', [-8.8, 0, 20.3], 190], ['paper-lamp', [-8.8, 0.61, 20.3], 20], ['bird-cages', [-12.6, 0, 20.4], 170], ['wood-stool', [-12.9, 0, 18.6], 50], ['quilt', [-9.6, 0, 18.9], 25], ['rice-cooker', [-8.1, 0, 19.4], 210], ['alarm-clock', [-8.55, 0.61, 20.15], 200],
   ['wardrobe', [12.6, 0, 20.7], 184], ['camp-bed', [9.9, 0, 20.1], 3], ['cabinet', [14.6, 0, 20.4], 165], ['enamel-lamp', [14.4, 1.07, 20.3], 10], ['radio', [14.95, 1.07, 20.4], 170], ['house-chest', [11, 0, 18.4], 60], ['quilt', [9.4, 0.42, 20.15], 95, 0.8], ['fan', [13.6, 0, 20.1], 200], ['newspapers', [8.3, 0, 19.2], 35],
-  // (somebody has put a lantern down by the hole)
-  ['paper-lamp', [7.7, 0, 12.7], 30, 1.2],
+  // (somebody has put lanterns down along the heap: one by the hole, one where he comes out)
+  ['paper-lamp', [7.7, 0, 12.7], 30, 1.2], ['paper-lamp', [-1.4, 0, 12.9], 75, 1.2],
 ];
 interface Stays { who: Resident; at: readonly [x: number, z: number]; facing: number; how: How }
 const HILL = Math.PI;
@@ -22,8 +22,8 @@ export const THERE: readonly Stays[] = [
   { who: 'granny', at: [10.3, 19.85], facing: HILL, how: { sits: 0.43, pose: null } }, { who: 'girl', at: [9.1, 18.7], facing: HILL + 0.4, how: { pose: 'pressed' } }, { who: 'peng', at: [12.9, 19.7], facing: HILL + 0.25, how: { pose: 'grips' } },
   { who: 'boy', at: [11.1, 18.35], facing: HILL - 0.2, how: { sits: 0.6, pose: null } }, { who: 'sister', at: [11.75, 17.9], facing: HILL - 0.6, how: { pose: 'stares' } },
 ];
-/** the lamps they brought */
-export const BROUGHT: readonly Lamp[] = ([[-8.8, 0.95, 20.1], [14.4, 1.35, 20.1], [7.7, 0.7, 12.9]] as const).map((at, i): Lamp => ({ at, colour: [1, 0.62, 0.3], power: i === 2 ? 14 : 9, reach: i === 2 ? 8 : 6, kind: 'lamp' }));
+/** the lamps they brought. (The two by the heap are strong: they light Zhen's face and his when they talk, against the evening sky) */
+export const BROUGHT: readonly Lamp[] = ([[-8.8, 0.95, 20.1], [14.4, 1.35, 20.1], [7.6, 1.1, 13.1], [-1.5, 1.2, 13.3]] as const).map((at, i): Lamp => ({ at, colour: [1, 0.62, 0.3], power: i >= 2 ? 40 : 9, reach: i >= 2 ? 10 : 6, kind: 'lamp' }));
 /** nobody walks into them */
 export const ROOM: readonly Solid[] = [[-13.6, -7.2, 17.8], [7.8, 15.6, 17.5]].map(([x0, x1, z]) => ({ x: (x0 + x1) / 2, y: 1.5, z: (z + 21.6) / 2, hx: (x1 - x0) / 2, hy: 1.5, hz: (21.6 - z) / 2, tone: 'pass' }) as Solid);
 
