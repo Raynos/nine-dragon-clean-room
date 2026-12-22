@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T12:26:41.937491+00:00",
+  "updated": "2026-12-22T12:31:13.799195+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -2907,10 +2907,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-festival-textile-works",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-moonwater-brocade-partition-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-festival-textile-works"
+      ]
     },
     {
       "id": "ghost-station.abandoned-ticket-booth",
@@ -4453,10 +4456,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-transit",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-morning-stitch-apartment-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-transit"
+      ]
     },
     {
       "id": "rooftop-town.solar-water-heater",
@@ -6616,10 +6622,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-meridian-viaduct",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-horizon-needle-balance-bridge-threshold-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-meridian-viaduct"
+      ]
     },
     {
       "id": "cloud-terrace.cloud-view-pavilion",
@@ -6689,10 +6698,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-above-the-cloudline",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-plum-ridge-31-viewing-seat-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-above-the-cloudline"
+      ]
     },
     {
       "id": "cloud-terrace.wind-screen-glazing",
@@ -6873,10 +6885,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-structural",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eight-arches-spire-foot-ceremonial-plinth",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-structural"
+      ]
     },
     {
       "id": "spire-foot.service-access-panel",
@@ -13989,10 +14004,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target; first pass, not approved final art",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/birdshop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sparrow-town-stillwing-exchange-rack-v2",
       "preview": null,
-      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes."
+      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/birdshop"
+      ]
     },
     {
       "id": "birdshop.ceramic-bird-feed-cup",
@@ -31076,6 +31094,125 @@
     }
   ],
   "packs": [
+    {
+      "name": "Moonwater • Black Lotus Tea Room Partition",
+      "desc": "Original-fit jade, indigo and plum silk tea-room divider with a continuous moonlit lotus scroll, solid folded brocade, fitted brass hinges and truly open diamond fretwork. Three verified static GLBs, editable procedural source and sharp contextual WebGL proof including an exact native archived comparison.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-moonwater-brocade-partition-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-black-lotus-moonwater-brocade-partition-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-black-lotus-moonwater-brocade-partition-v2-2.webp",
+        "previews/ultra-black-lotus-moonwater-brocade-partition-v2-3.webp",
+        "previews/ultra-black-lotus-moonwater-brocade-partition-v2-4.webp",
+        "previews/ultra-black-lotus-moonwater-brocade-partition-v2-5.webp"
+      ]
+    },
+    {
+      "name": "The Balance • Horizon Needle bridge threshold",
+      "desc": "Exact Meridian Viaduct floor approach remaster: twin inlaid limestone posts with signed sun relief, beveled slate paving, and eight split compass stones inside a real segmented tessera ring. Authentic native same-camera archival proof and three validated geometric detail tiers. Strength, gameplay and integration not verified; preview context is not shipped.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-horizon-needle-balance-bridge-threshold-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-horizon-needle-balance-bridge-threshold-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-horizon-needle-balance-bridge-threshold-v2-2.webp",
+        "previews/ultra-horizon-needle-balance-bridge-threshold-v2-3.webp",
+        "previews/ultra-horizon-needle-balance-bridge-threshold-v2-4.webp",
+        "previews/ultra-horizon-needle-balance-bridge-threshold-v2-5.webp",
+        "previews/ultra-horizon-needle-balance-bridge-threshold-v2-6.webp",
+        "previews/ultra-horizon-needle-balance-bridge-threshold-v2-7.webp",
+        "previews/ultra-horizon-needle-balance-bridge-threshold-v2-8.webp",
+        "previews/ultra-horizon-needle-balance-bridge-threshold-v2-9.webp",
+        "previews/ultra-horizon-needle-balance-bridge-threshold-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Spire Foot • Eight Arches No. 12 open footing",
+      "desc": "Exact independent historical Spire Foot footing remaster: sixteen physically distinct basalt stone sectors, true clear central collar, eight pierced radial web windows and thin copper/enamel trim. Original archived shape envelope, root and clear passage preserved. Static environment art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eight-arches-spire-foot-ceremonial-plinth",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-eight-arches-spire-foot-ceremonial-plinth-1.webp",
+      "morePreviews": [
+        "previews/ultra-eight-arches-spire-foot-ceremonial-plinth-2.webp",
+        "previews/ultra-eight-arches-spire-foot-ceremonial-plinth-3.webp",
+        "previews/ultra-eight-arches-spire-foot-ceremonial-plinth-4.webp",
+        "previews/ultra-eight-arches-spire-foot-ceremonial-plinth-5.webp",
+        "previews/ultra-eight-arches-spire-foot-ceremonial-plinth-6.webp"
+      ]
+    },
+    {
+      "name": "Stillwing Exchange • Sparrow Town hooked storefront rack",
+      "desc": "P2 Sparrow Town shop fixture with chiseled cypress braces, green lacquer, two slatted levels, three open bronze hooks, and the traditional gold Sparrow Town merchant plate. Exact old rack envelope and original archive prop positions verified. Three verified runtime tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sparrow-town-stillwing-exchange-rack-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/sparrow-town-stillwing-exchange-rack-v2-1.webp",
+      "morePreviews": [
+        "previews/sparrow-town-stillwing-exchange-rack-v2-2.webp",
+        "previews/sparrow-town-stillwing-exchange-rack-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Morning Stitch Rooftop Apartment · Rooftop Town",
+      "desc": "Original-fit furnished rooftop apartment with modeled indigo quilt, traditional open sash with curtains, jade wood-and-plaster joinery and domestic fittings. Three validated GLBs with deterministic editable source. Actual WebGL against the original unchanged near room; surrounding proof props are excluded.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-morning-stitch-apartment-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-rooftop-morning-stitch-apartment-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rooftop-morning-stitch-apartment-v2-2.webp",
+        "previews/ultra-rooftop-morning-stitch-apartment-v2-3.webp",
+        "previews/ultra-rooftop-morning-stitch-apartment-v2-4.webp",
+        "previews/ultra-rooftop-morning-stitch-apartment-v2-5.webp",
+        "previews/ultra-rooftop-morning-stitch-apartment-v2-6.webp",
+        "previews/ultra-rooftop-morning-stitch-apartment-v2-7.webp",
+        "previews/ultra-rooftop-morning-stitch-apartment-v2-8.webp",
+        "previews/ultra-rooftop-morning-stitch-apartment-v2-9.webp",
+        "previews/ultra-rooftop-morning-stitch-apartment-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Cloud Terrace • Plum Ridge 31 viewing seat",
+      "desc": "Exact legacy outdoor bench with eight individually tooled teak boards, open limestone arch supports and reprofiled patinated bronze scroll arms. Native geometry checks for open joints and arches and recessed support bars. Three static GLBs, deterministic editable source, and seven matched WebGL proof boards in neutral studio or staged historical pavilion context. No integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-plum-ridge-31-viewing-seat-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cloud-terrace-plum-ridge-31-viewing-seat-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cloud-terrace-plum-ridge-31-viewing-seat-v2-2.webp",
+        "previews/ultra-cloud-terrace-plum-ridge-31-viewing-seat-v2-3.webp",
+        "previews/ultra-cloud-terrace-plum-ridge-31-viewing-seat-v2-4.webp",
+        "previews/ultra-cloud-terrace-plum-ridge-31-viewing-seat-v2-5.webp",
+        "previews/ultra-cloud-terrace-plum-ridge-31-viewing-seat-v2-6.webp",
+        "previews/ultra-cloud-terrace-plum-ridge-31-viewing-seat-v2-7.webp"
+      ]
+    },
     {
       "name": "Furnace Ward • Copper Sinter K-06 transom",
       "desc": "Exact archived smoke-stained window remaster: twelve individually clouded bowed panes, tactile oxidized cast iron, fitted basalt sill and recessed copper catches. Three authored detail tiers with matched exact original native evidence and editable deterministic source. Surround and lighting demonstrate placement only; static art, not integrated.",
@@ -55073,6 +55210,25 @@
   ],
   "integrationHandoff": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/handoff-index.json",
   "verificationScenes": [
+    {
+      "name": "Sky Docks · Quay Four Passenger Terminal",
+      "desc": "Five verified near-detail GLBs on a new passenger concourse: Wind Ledger canopy, Quay Four arrivals, Cloud Jack crane, Harbor Gull stores and Tern Goods freight. Shared deck placement and 15 open sightlines beneath the canopy were measured in the art stage. Not gameplay or a new pack count.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/verification-scenes/sky-docks-quay-four-passenger-terminal-art-proof.zip",
+      "previews": [
+        {
+          "path": "previews/sky-docks-quay-four-passenger-terminal-overlook.webp",
+          "label": "High overlook: all five real GLBs"
+        },
+        {
+          "path": "previews/sky-docks-quay-four-passenger-terminal-approach.webp",
+          "label": "Platform approach and sheltered passenger space"
+        },
+        {
+          "path": "previews/sky-docks-quay-four-passenger-terminal-platform.webp",
+          "label": "Dusk view of the original arrivals board and canopy"
+        }
+      ]
+    },
     {
       "name": "Rain Works · Ghost Fern Lane",
       "desc": "Six exact model exports on a rainy frontage: Ghost Fern hood, Siltgate hatch, Reedlock grate, Rainsill shutters, Verdigris shade and Kingfisher pendant. Actual native transmission material and the four verified Rainfilm concrete maps; procedural rain and ripple marks are stage dressing, not gameplay.",
