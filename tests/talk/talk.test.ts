@@ -1,0 +1,154 @@
+import { describe, expect, it } from 'vitest';
+import bucket from '../../story/talks/m01-bucket.json';
+import pump from '../../story/talks/m10-the-pump.json';
+import wheel from '../../story/talks/m19-the-last-wheel.json';
+import type { Chosen, TalkData } from '../../src/talk/data';
+import { KEEP, Log } from '../../src/talk/log';
+import { DEAF, QUIET, QUIET_HERE, SKIP, Talk, type Spot } from '../../src/talk/talk';
+
+interface End { skipped: boolean; chosen: Chosen; next: string }
+/** a talk with a clock that moves by hand */
+function had(data: unknown, before: Chosen = {}) {
+  const ends: End[] = [], talk = new Talk(data as TalkData, before, 0, { over: (e) => ends.push(e) });
+  let now = 0;
+  const wait = (s: number, step = 1 / 60): void => { for (let t = 0; t < s; t += step) { now += step; talk.tick(now); } };
+  const tap = (spot?: Spot, held = 0.05): void => { talk.press(now, spot); wait(held); talk.release(); };
+  return { talk, ends, wait, tap, now: () => now };
+}
+/** to the first reply, a tap at a time */
+function toReplies(h: ReturnType<typeof had>): void { h.wait(1); while (!h.talk.choice && !h.talk.over) { h.tap(); h.wait(1); } }
+
+describe('a talk, tapped through', () => {
+  it('shows one whole line a tap, and never moves by itself', () => {
+    const h = had(bucket);
+    expect(h.talk.line?.id).toBe('evening');
+    h.wait(60);
+    expect(h.talk.line?.id).toBe('evening');
+    h.tap();
+    expect(h.talk.line?.id).toBe('fit');
+    h.wait(1); h.tap(); h.wait(1); h.tap();
+    expect(h.ends).toEqual([{ skipped: false, chosen: {}, next: 'Get up to the roof.' }]);
+  });
+  it('is deaf at first, for a player who arrives mid-swing', () => {
+    const h = had(bucket);
+    h.tap();
+    expect(h.talk.line?.id).toBe('evening');
+    h.wait(DEAF); h.tap();
+    expect(h.talk.line?.id).toBe('fit');
+  });
+  it('says only the lines that fit what he chose before', () => {
+    expect(had(pump, { 'm08.flowers': 'kept' }).talk.line?.id).toBe('kept');
+    expect(had(pump, { 'm08.flowers': 'thrown' }).talk.line?.id).toBe('thrown');
+    expect(had(pump).talk.line?.id).toBe('why');
+  });
+});
+
+describe('mashing never picks a reply', () => {
+  const under: Spot = { x: 700, y: 600 };
+  // The replies come up under the finger, so every tap from then on lands on the middle one.
+  for (const every of [0.06, 0.1, 0.15, 0.2, 0.3, 0.45, 0.7, 1]) {
+    it(`tapping the same place every ${every} s`, () => {
+      for (const data of [pump, wheel]) {
+        const h = had(data);
+        // (a press shorter than a hold: a hold skips)
+        const down = Math.min(every / 2, 0.2);
+        for (let i = 0; i < 200; i++) {
+          if (h.talk.choice) { h.talk.pick(1, h.now(), under); h.wait(down); h.talk.release(); } else h.tap(under, down);
+          h.wait(every - down);
+        }
+        expect(h.talk.choice, data.id).not.toBeNull();
+        expect(h.talk.chosen).toEqual({});
+        expect(h.ends).toEqual([]);
+      }
+    });
+  }
+  it('E, Space and Enter do nothing while replies show, however long', () => {
+    const h = had(pump);
+    toReplies(h);
+    for (let i = 0; i < 100; i++) h.tap(undefined, 0.03);
+    h.talk.press(h.now()); h.wait(3); h.talk.release();
+    expect(h.talk.choice).not.toBeNull();
+    expect(h.talk.lit).toBe(-1);
+  });
+  it('yet a player who means it is heard at once', () => {
+    const moved = had(pump);
+    toReplies(moved);
+    expect(moved.talk.pick(1, moved.now(), { x: 700, y: 400 })).toBe(true);
+    expect(moved.talk.line?.id).toBe('midnight');
+    expect(moved.talk.answered?.text).toBe("I don't know.");
+    const here = had(pump);
+    here.wait(1);
+    while (!here.talk.choice) { here.tap(under); here.wait(QUIET + 0.05); }
+    expect(here.talk.pick(1, here.now(), under)).toBe(false);
+    here.wait(QUIET_HERE + 0.05);
+    expect(here.talk.pick(1, here.now(), under)).toBe(true);
+  });
+  it('fails a talk that has no guard', () => {
+    // the broken one: a talk box that takes any press on a reply
+    const h = had(pump);
+    toReplies(h);
+    (h.talk as unknown as { may: () => boolean }).may = () => true;
+    h.talk.pick(1, h.now(), under); h.talk.pick(1, h.now(), under);
+    expect(h.talk.choice).toBeNull();
+  });
+});
+
+describe('a reply that changes the story', () => {
+  it('is held, and letting go early takes it back', () => {
+    const h = had(wheel);
+    toReplies(h);
+    expect(h.talk.pick(0, h.now())).toBe(true);
+    h.wait(1.3); h.talk.release(); h.wait(2);
+    expect(h.talk.choice).not.toBeNull();
+    h.talk.pick(1, h.now()); h.wait(1.55);
+    expect(h.talk.line?.id).toBe('much');
+    expect(h.talk.chosen).toEqual({ fong: 'can' });
+  });
+});
+
+describe('skipping', () => {
+  it('is one hold of half a second', () => {
+    const h = had(bucket);
+    h.wait(1); h.talk.press(h.now()); h.wait(SKIP + 0.02);
+    expect(h.ends).toEqual([{ skipped: true, chosen: {}, next: 'Get up to the roof.' }]);
+    // nothing is lost: all of it is in the log
+    expect(h.talk.said.map((s) => s.voice)).toEqual(['m01-bucket.evening', 'm01-bucket.fit', 'm01-bucket.other']);
+  });
+  it('is never done by a stutter', () => {
+    const h = had(wheel);
+    h.wait(1); h.talk.press(h.now()); h.talk.tick(h.now() + 4);
+    expect(h.talk.line?.id).toBe('fish');
+    h.talk.release(); h.wait(6); toReplies(h);
+    h.talk.pick(0, h.now()); h.talk.tick(h.now() + 9);
+    expect(h.talk.choice).not.toBeNull();
+    expect(h.talk.chosen).toEqual({});
+  });
+  it('passes a reply that changes nothing, and stops at one that does', () => {
+    const light = had(pump);
+    light.talk.skip();
+    expect(light.ends[0]).toMatchObject({ skipped: true, chosen: {} });
+    const heavy = had(wheel);
+    heavy.talk.skip();
+    expect(heavy.talk.choice?.choice).toBe('fong');
+    expect(heavy.talk.canSkip).toBe(false);
+    heavy.talk.skip();
+    expect(heavy.ends).toEqual([]);
+    // and goes on skipping after it
+    heavy.wait(1); heavy.talk.pick(1, heavy.now()); heavy.wait(1.6);
+    expect(heavy.ends).toEqual([{ skipped: true, chosen: { fong: 'can' }, next: 'Turn the last wheel.' }]);
+  });
+});
+
+describe('the log', () => {
+  it('keeps the last 200 lines between visits, and believes nothing broken', () => {
+    const kept = new Map<string, string>(), shelf = { getItem: (k: string) => kept.get(k) ?? null, setItem: (k: string, v: string) => void kept.set(k, v) };
+    const log = new Log(shelf);
+    for (let i = 0; i < 250; i++) log.add({ talk: 't', who: 'tao', text: String(i), voice: `t.${i}` });
+    log.keep();
+    const again = new Log(shelf);
+    expect(again.lines).toHaveLength(KEEP);
+    expect(again.lines[0].text).toBe('50');
+    kept.set([...kept.keys()][0], '{"not":"a list"');
+    expect(new Log(shelf).lines).toEqual([]);
+  });
+});

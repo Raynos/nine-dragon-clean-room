@@ -1,0 +1,62 @@
+// The voice of a talk: one line at a time. A tap fades it out in under a tenth of a second, and the next begins.
+// The words never wait for it: a clip that is late, missing or switched off leaves the talk as it is.
+
+/** a voice is gone this long after the tap (s) */
+export const FADE = 0.08;
+/** between his reply and the answer to it (s) */
+const BREATH = 0.12;
+
+export class Voices {
+  private readonly clips = new Map<string, Promise<AudioBuffer | null>>();
+  private now: { gain: GainNode; sources: AudioBufferSourceNode[] } | null = null;
+  private turn = 0;
+  private readonly takes = new Map<string, number>();
+
+  /** `find`: where the takes of a voice are, best first. `out`: the speech bus of whoever mixes */
+  constructor(private readonly ctx: AudioContext, private readonly find: (voice: string) => readonly string[], private readonly out: AudioNode = ctx.destination) {}
+
+  /** have them ready before they are wanted */
+  warm(voices: readonly string[]): void { for (const v of voices) for (const url of this.find(v)) void this.clip(url); }
+
+  /** says these, one after the other, over whatever was being said */
+  async say(...voices: string[]): Promise<void> {
+    this.stop();
+    const turn = ++this.turn;
+    const urls = voices.map((v) => { const takes = this.find(v), n = this.takes.get(v) ?? 0; this.takes.set(v, n + 1); return takes[n % takes.length]; });
+    const clips = await Promise.all(urls.map((url) => (url ? this.clip(url) : null)));
+    if (turn !== this.turn) return;
+    const gain = this.ctx.createGain(), sources: AudioBufferSourceNode[] = [];
+    gain.connect(this.out);
+    let at = this.ctx.currentTime + 0.01;
+    for (const clip of clips) {
+      if (!clip) continue;
+      const source = this.ctx.createBufferSource();
+      source.buffer = clip;
+      source.connect(gain);
+      source.start(at);
+      at += clip.duration + BREATH;
+      sources.push(source);
+    }
+    if (sources.length) this.now = { gain, sources }; else gain.disconnect();
+    sources.at(-1)?.addEventListener('ended', () => gain.disconnect());
+  }
+
+  stop(): void {
+    this.turn++;
+    const was = this.now, at = this.ctx.currentTime;
+    this.now = null;
+    if (!was) return;
+    was.gain.gain.setValueAtTime(1, at);
+    was.gain.gain.linearRampToValueAtTime(0, at + FADE);
+    for (const s of was.sources) s.stop(at + FADE + 0.01);
+  }
+
+  private clip(url: string): Promise<AudioBuffer | null> {
+    let clip = this.clips.get(url);
+    if (!clip) {
+      clip = fetch(url).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status))))).then((b) => this.ctx.decodeAudioData(b)).catch(() => { this.clips.delete(url); return null; });
+      this.clips.set(url, clip);
+    }
+    return clip;
+  }
+}

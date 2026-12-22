@@ -1,0 +1,33 @@
+{
+  "id": "m10-the-pump",
+  "kind": "turn",
+  "from": "missions/m06-m10.md, M10, 10.4. The pump goes by",
+  "steps": [
+    { "note": "Points down, two metres apart, while the pump goes by on its rollers." },
+    { "id": "kept", "who": "zhen", "text": "You left my flowers there. Thank you.", "if": { "m08.flowers": "kept" } },
+    { "id": "thrown", "who": "zhen", "text": "You threw my flowers away. I would have too.", "if": { "m08.flowers": "thrown" } },
+    { "id": "why", "who": "tao", "text": "Why did you do it, Zhen?" },
+    { "id": "seven", "who": "zhen", "text": "Seven engines left by winter. Four of them drive the air." },
+    { "id": "three", "who": "zhen", "text": "Three for homes. That's half of us." },
+    { "id": "light", "who": "tao", "text": "He said he could light them all." },
+    { "id": "ward", "who": "zhen", "text": "They tried it on one ward. I held a lamp for the nurses." },
+    { "id": "night", "who": "zhen", "text": "He'd have had the whole city on it that night, Tao." },
+    { "id": "shing", "who": "zhen", "text": "Shing said: stop him, and I'll move them all first." },
+    { "id": "forty", "who": "zhen", "text": "Forty thousand people, before one lamp went out." },
+    { "id": "man", "who": "tao", "text": "For one old man." },
+    { "id": "father", "who": "zhen", "text": "For my father. Yes. What would you have done?" },
+    {
+      "choice": "answer",
+      "replies": [
+        { "id": "asked", "text": "Asked them first.", "then": [{ "id": "half", "who": "zhen", "text": "I'd have had to ask which half." }] },
+        { "id": "unsure", "text": "I don't know.", "then": [{ "id": "midnight", "who": "zhen", "text": "No. And I had until midnight." }] },
+        {
+          "id": "same",
+          "text": "The same, maybe.",
+          "then": [{ "note": "She looks at him for a long time." }, { "id": "help", "who": "zhen", "text": "Then help me." }]
+        }
+      ]
+    }
+  ],
+  "skip": "She did it to save them. Get past her."
+}

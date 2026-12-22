@@ -1,0 +1,13 @@
+{
+  "id": "m01-both-hands",
+  "kind": "boss",
+  "from": "missions/m01-m05.md, M1, after C2",
+  "steps": [
+    { "note": "Ho is on his knees by the hatch, holding on to it. Zhen keeps ten metres off." },
+    { "id": "knives", "who": "zhen", "text": "Take the knives inside, Ho. Well done." },
+    { "id": "thin", "who": "zhen", "text": "You've got thin, Tao." },
+    { "id": "hands", "who": "tao", "text": "Both hands." },
+    { "id": "no", "who": "zhen", "text": "No." }
+  ],
+  "skip": "Make her use both hands."
+}
