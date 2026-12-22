@@ -8,7 +8,7 @@ import { Hazards, type Cue, type Row } from '../kit/hazards';
 import { M } from '../metrics';
 import { FoeBody } from '../yard/bodies';
 import { WU_ROLE } from './m5-folk';
-import { ROW_LIGHT } from './m5-places';
+import { ROW_LIGHT, STEAM } from './m5-places';
 import { once, shot } from './m2/talks';
 import { Cast } from './m4/cast';
 import { HALL, WU, WuFight } from './m5-wu';
@@ -30,7 +30,7 @@ class Rows implements Extra {
     lamp.intensity = row ? 13 + 6 * Math.sin(this.t * 47) * Math.sin(this.t * 17.3) : this.dark ? this.glow : 0;
   }
   /** her lamps are out */ dark = false; /** what is left then between two live rows */ glow = 4; private t = 0;
-  draw(dt: number): void { this.lights(dt); this.view.draw(dt, this.game.hero.pos, this.game.camera); }
+  draw(dt: number): void { this.lights(dt); STEAM.time.value += dt; STEAM.light.value = this.dark ? 0.12 : 1; this.view.draw(dt, this.game.hero.pos, this.game.camera); }
   stop(): void { this.now = new Hazards([]); this.dark = false; this.glow = 4; }
 }
 export const rowsOf = once((game: Game) => new Rows(game));

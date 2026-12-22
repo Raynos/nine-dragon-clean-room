@@ -17,7 +17,7 @@ import { FEI, FONG, GLUE, KANG, PENG, PUBLIC, WU_ROLE, YUN } from './m5-folk';
 import { nineOf } from './m5-nine';
 import { DOOR, GATE, LEDGE, LOCK, POST, ROOF, TERRACE, TUNNEL } from './m5-places';
 import { signs } from './m5-signs';
-import { headed, type Standing } from './standing';
+import type { Standing } from './standing';
 
 const PI = Math.PI, V = (x: number, y: number, z: number): Vec => ({ x, y, z });
 /** he turns to somebody */
@@ -36,10 +36,8 @@ export function round(game: Game, id: string, who: Readonly<Record<string, Stand
     },
   };
 }
-/** whose finished heads are there by now, by the name of the head */
-const HEADS: Readonly<Record<string, string>> = { fong: 'mrs-fong', kang: 'kang' };
 const put = (game: Game, name: string, role: ConstructorParameters<typeof Standing>[1], mark: string): Standing => {
-  const m = game.marks[mark], cast = Cast.in(game), is = cast.has(name), s = cast.put(name, role, { ...m.at, facing: m.facing }); if (!is && HEADS[name]) void headed(s.body, HEADS[name]); s.hide(false); return s;
+  const m = game.marks[mark], cast = Cast.in(game), s = cast.put(name, role, { ...m.at, facing: m.facing }); s.hide(false); return s;
 };
 /** Whoever comes in later in this place is made now and drawn under the floor, so that he is there at once when it is his turn */
 const waitsBelow = (game: Game, name: string, role: ConstructorParameters<typeof Standing>[1], mark: string): void => { if (!Cast.in(game).has(name)) put(game, name, role, mark).hide(true); };
@@ -63,17 +61,25 @@ const doors = once((game: Game) => {
   for (let i = -2; i <= 2; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.1, GATE.hy * 2, GATE.hz * 2 + 0.1), bar); b.position.x = i * 0.5; mesh.add(b); } mesh.add(signs('danger', [{ at: [0.25, 0.25, GATE.hz + 0.06] }]));
   game.scene.add(mesh); const draw = (): void => { mesh.position.set(GATE.x, GATE.y + g.far * 2.7, GATE.z); }; draw(); game.extras.add({ draw, stop() { game.scene.remove(mesh); } }); return g;
 });
+/** Fei's: a round body the size of a teapot, four arms with their rotors, and a small lamp in front */
+const drone = (): THREE.Group => {
+  const g = new THREE.Group(), add = (geo: THREE.BufferGeometry, m: THREE.Material, x: number, y: number, z: number): THREE.Mesh => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.frustumCulled = false; g.add(o); return o; };
+  const coat = new THREE.MeshStandardNodeMaterial({ color: 0xc8641f, roughness: 0.5 }), dark = new THREE.MeshStandardNodeMaterial({ color: 0x15161a, roughness: 0.6 }), blur = new THREE.MeshBasicNodeMaterial({ color: 0xb8c4d0, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide });
+  add(new THREE.SphereGeometry(0.1, 20, 12).scale(1, 0.62, 1.15), coat, 0, 0, 0); add(new THREE.SphereGeometry(0.022, 12, 8), new THREE.MeshBasicNodeMaterial({ color: 0xffd9a0 }), 0, 0, 0.12);
+  for (const [x, z] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) { add(new THREE.CylinderGeometry(0.009, 0.012, 0.2, 8).rotateX(PI / 2), dark, x * 0.1, 0.02, z * 0.1).rotation.y = Math.atan2(x, z); add(new THREE.CylinderGeometry(0.018, 0.018, 0.05, 10), dark, x * 0.17, 0.035, z * 0.17); add(new THREE.CircleGeometry(0.105, 24).rotateX(-PI / 2), blur, x * 0.17, 0.065, z * 0.17); }
+  return g;
+};
 const lamp = once((game: Game) => {
   const soft = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide } as const, light = new THREE.MeshBasicNodeMaterial({ color: 0xffe9bd, ...soft });
   // (thick in the middle and nothing at its edge, and thinner the farther it comes)
   light.opacityNode = pow(abs(dot(normalize(normalView), normalize(positionView))), 2.5).mul(uv().y.mul(0.07).add(0.012)); const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 1.9, 1, 40, 1, true).translate(0, -0.5, 0).rotateX(-PI / 2), light);
-  const pool = new THREE.Mesh(new THREE.CircleGeometry(1.9, 40).rotateX(-PI / 2), new THREE.MeshBasicNodeMaterial({ color: 0xffe9b0, ...soft })), hers = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.1, 0.5), new THREE.MeshStandardNodeMaterial({ color: 0xc8641f, roughness: 0.6 })), all = [beam, pool, hers];
+  const pool = new THREE.Mesh(new THREE.CircleGeometry(1.9, 40).rotateX(-PI / 2), new THREE.MeshBasicNodeMaterial({ color: 0xffe9b0, ...soft })), hers = drone(), all = [beam, pool, hers];
   (pool.material as THREE.MeshBasicNodeMaterial).opacityNode = smoothstep(1, 0.72, uv().sub(0.5).length().mul(2)).mul(0.2);
   for (const o of all) { o.frustumCulled = false; o.visible = false; game.scene.add(o); }
   return { hide() { for (const o of all) o.visible = false; }, draw(s: Sweep, t: number) {
     const a = s.plan.from(), b = s.spot(), l = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z), on = s.on; beam.visible = pool.visible = on; hers.visible = s.blocked > 0;
     beam.position.set(a.x, a.y, a.z); beam.lookAt(b.x, b.y, b.z); beam.scale.set(1, 1, l); pool.position.set(b.x, b.y + 0.03, b.z); (pool.material as THREE.MeshBasicNodeMaterial).color.setRGB(1.2, 1.05 - 0.9 * s.hot, 0.7 - 0.65 * s.hot);
-    hers.position.set(a.x + ((b.x - a.x) / l) * 0.9, a.y + ((b.y - a.y) / l) * 0.9 + 0.03 * Math.sin(t * 9), a.z + ((b.z - a.z) / l) * 0.9); hers.rotation.y = t * 3;
+    hers.position.set(a.x + ((b.x - a.x) / l) * 0.9, a.y + ((b.y - a.y) / l) * 0.9 + 0.03 * Math.sin(t * 9), a.z + ((b.z - a.z) / l) * 0.9); hers.rotation.set(0.12 * Math.sin(t * 5), Math.atan2(a.x - b.x, a.z - b.z) + 0.25 * Math.sin(t * 1.7), 0.1 * Math.sin(t * 6.3));
   } };
 });
 /** her drones, and how long each lasts (s); how far the gate gets by itself, and how long it hangs there till she has it (s) */

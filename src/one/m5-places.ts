@@ -6,7 +6,9 @@
 import * as THREE from 'three/webgpu';
 import type { BuildPlace, Mark, PlaceParts } from '../../pages/one/types';
 import type { Vec } from '../core/hook';
+import { steamMesh, type Steam } from '../look/parts/steam';
 import { dice } from '../look/stand/street';
+import { uniform } from '../look/tsl';
 import { Set4 } from './m4/build';
 import { P, type Paint } from './m4/paints';
 import city from './m5-city.json';
@@ -80,6 +82,16 @@ export const STRIP = V(0, 1.1, -52.6), TUNNEL = V(4.4, 0, -51.2), END = -53;
 /** a light of ours for the bodies and the walls, made with its place: nothing waits for a shader when a beat turns it up */
 const ours = (name: string, light: THREE.Light): THREE.Light => { light.name = name; light.castShadow = false; return light; };
 export const ROW_LIGHT = 'the live row', TOWER_LIGHT = 'the lit tower';
+/** soft noise, 64 x 64, that goes on over its edges: what tears the steam */
+function clouds(): THREE.Texture {
+  const n = 64, d = new Uint8Array(n * n * 4), r = dice(57), at = [4, 8, 16].map((g) => ({ g, v: Array.from({ length: g * g * 2 }, () => r()) }));
+  const soft = (k: number): number => k * k * (3 - 2 * k), one = ({ g, v }: (typeof at)[number], x: number, y: number, c: number): number => { const a = (x / n) * g, b = (y / n) * g, i = Math.floor(a), j = Math.floor(b), u = soft(a - i), w = soft(b - j), q = (p: number, o: number): number => v[((o % g) * g + (p % g)) * 2 + c]; return (q(i, j) * (1 - u) + q(i + 1, j) * u) * (1 - w) + (q(i, j + 1) * (1 - u) + q(i + 1, j + 1) * u) * w; };
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const i = (y * n + x) * 4; for (const c of [0, 1]) d[i + c] = 255 * (0.5 * one(at[0], x, y, c) + 0.3 * one(at[1], x, y, c) + 0.2 * one(at[2], x, y, c)); d[i + 3] = 255; }
+  const t = new THREE.DataTexture(d, n, n); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true; return t;
+}
+/** the steam of the hall: its clock (s), and how much light there is to see it by (1 her lamps, 0 none) */
+export const STEAM = { time: { value: 0 }, light: { value: 1 } };
+
 export const switchHall: BuildPlace = () => {
   const s = new Set4(), { shape } = s, r = dice(52), { hx, hz } = HALL;
   // the gallery, cables on both walls
@@ -133,8 +145,11 @@ export const switchHall: BuildPlace = () => {
   for (let i = 0; i < 9; i++) for (const x of [0, 0.13]) shape.box([-3.9 + i * 0.36 + x, 0, -15.62], [-3.8 + i * 0.36 + x, 0.24 + 0.05 * (i % 3), -15.4], flat(0.02 + 0.01 * (i % 2), 0.018, 0.016));
   // the way out: a low door on the right, and a few steps of tunnel
   shape.box([hx + 0.1, 0, TUNNEL.z - 0.9], [hx + 0.16, 2.2, TUNNEL.z - 0.8], YELLOW); shape.box([hx + 0.1, 0, TUNNEL.z + 0.8], [hx + 0.16, 2.2, TUNNEL.z + 0.9], YELLOW); shape.box([hx + 0.1, 2.2, TUNNEL.z - 0.9], [hx + 0.16, 2.3, TUNNEL.z + 0.9], YELLOW);
+  // steam from the joints at the feet of the cabinets, out of the way of the fight, and from the pit under the bridge
+  const leaks: Steam[] = [[1, -19.3], [-1, -27.4], [1, -35.5], [-1, -43.6], [1, -50]].map(([side, z]) => ({ at: [side * (hx - 0.1), 0.15, z], high: 2.6, wide: 0.5, thick: 0.4 })); for (const x of [-3.4, 3.6]) leaks.push({ at: [x, -4, -3], high: 5, wide: 1.1, thick: 0.3 });
+  const light = uniform(1), steam = steamMesh(leaks, shape.lamps, clouds(), undefined, () => light); STEAM.time = steam.time; STEAM.light = light;
   return parts(s, {
-    things: [...hung, ours(ROW_LIGHT, new THREE.PointLight(0x9fd2ff, 0, 15, 1.4))], marks: { start: mark(0, 0, 27.5), bridge: mark(0, 0, 8.6), inside: mark(0, 0, -16.6), wu: mark(0.5, 0, -19.4, 0), row: mark(0, 0, -20), end: mark(0, 0, HALL.rows[4] + 1.4), strip: mark(-0.9, 0, -50.6), sits: mark(0.55, 0, -50.9, -1.9), tunnel: mark(TUNNEL.x - 0.6, 0, TUNNEL.z, PI / 2) },
+    things: [...hung, steam.mesh, ours(ROW_LIGHT, new THREE.PointLight(0x9fd2ff, 0, 15, 1.4))], marks: { start: mark(0, 0, 27.5), bridge: mark(0, 0, 8.6), inside: mark(0, 0, -16.6), wu: mark(0.5, 0, -19.4, 0), row: mark(0, 0, -20), end: mark(0, 0, HALL.rows[4] + 1.4), strip: mark(-0.9, 0, -50.6), sits: mark(0.55, 0, -50.9, -1.9), tunnel: mark(TUNNEL.x - 0.6, 0, TUNNEL.z, PI / 2) },
     box: { min: V(-6, -0.5, -53), max: V(6, 5.2, 11) },
   });
 };
