@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T04:40:46.008669+00:00",
+  "updated": "2026-12-22T04:41:47.359508+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -2929,10 +2929,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fallow-signal",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ghost-station-bore09-tunnel-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fallow-signal"
+      ]
     },
     {
       "id": "ghost-station.station-debris-pack",
@@ -5229,10 +5232,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tea-kite-canonical",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-north-seep-stone-wall-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tea-kite-canonical"
+      ]
     },
     {
       "id": "tea-terraces.tea-picking-basket",
@@ -29252,6 +29258,40 @@
     }
   ],
   "packs": [
+    {
+      "name": "Ghost Station • Bore 09 masonry recess",
+      "desc": "Open-ended Ghost Station passage with individual fired brick and draughted limestone voussoirs, a staggered lining with continuous recessed mortar and stepped side verges. No simulated route; real center cavity from both directions with registered near/mid/far meshes and fresh runtime photos.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ghost-station-bore09-tunnel-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-ghost-station-bore09-tunnel-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-ghost-station-bore09-tunnel-v2-2.webp",
+        "previews/ultra-ghost-station-bore09-tunnel-v2-3.webp",
+        "previews/ultra-ghost-station-bore09-tunnel-v2-4.webp",
+        "previews/ultra-ghost-station-bore09-tunnel-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Tea Terraces • North Seep retaining wall",
+      "desc": "Weathered, separately shaped slate and greywacke courses, recessed mortar core, exposed capstones, and a real open weep passage. Retains the original envelope with zero triangle intersections in 18 mixed-LOD neighbor pair tests at 2.50 m. Three native tiers with lower far geometry; five original Three.js plates include the open niche, mixed-LOD repeat, and matched Tea–Kite donor. Standalone art only; no collision/gameplay/drainage simulation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-north-seep-stone-wall-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-north-seep-stone-wall-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-north-seep-stone-wall-v2-2.webp",
+        "previews/ultra-north-seep-stone-wall-v2-3.webp",
+        "previews/ultra-north-seep-stone-wall-v2-4.webp",
+        "previews/ultra-north-seep-stone-wall-v2-5.webp"
+      ]
+    },
     {
       "name": "Lantern-Lock • Glass Market window mullion",
       "desc": "Four-bay cast-bronze T-profile frame with recessed gasket seats, rear service clips, pierced corners and an original kiln-blue carp medallion. Original exact outer envelope and axes; no glass packed into the deliberately open sockets. Five material draws at three independently verified detail tiers.",
