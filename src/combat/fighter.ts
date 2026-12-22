@@ -105,6 +105,8 @@ export class Fighter {
   private mercy = 0;
   /** on the ground, so long, and which way he lies; null on his feet */
   floored: { t: number; way: ReturnType<typeof fallWay> } | null = null;
+  /** what is in his hand in place of the blade he has drawn: half a sword, or nothing (src/kit/less.ts); null: the blade */
+  instead: (Melee & { counter?: Move; bare?: boolean }) | null = null;
   /** a dodge pressed while a blow held him */
   private slipping = false;
   private cool = 0;
@@ -189,7 +191,6 @@ export class Fighter {
   /** the buttons and the stick, less what the fight has taken */
   private pass(c: FightControls): Controls {
     const held = this.plunge !== null || this.shove !== null || this.flinch > 0 || this.floored !== null || this.landT > 0 || this.act !== null || this.parrying > 0;
-    const k = held ? 0 : this.aiming ? RULES.aimPace : 1;
     const a = this.act, t = a?.t ?? 0;
     const struck = !a || t >= a.move.wind + a.move.active;
     const may = (b: MoveAction): boolean => {
@@ -198,6 +199,10 @@ export class Fighter {
       if (b === 'dodge') return this.flinch <= 0 && !(a?.move.commit && t >= a.move.commit[0] && t < a.move.commit[1]);
       return this.flinch <= 0 && struck;
     };
+    // Out of a cut or a parry he dodges the way the stick points. (It was taken from him until the act was over, and the dodge
+    // with no stick to go by went straight back, whatever he had pressed.)
+    if (held && !this.slipping && this.hero.st === 'move' && this.hero.stamina >= this.hero.dodgeCost && may('dodge')) this.slipping = c.consume('dodge', RULES.buffer);
+    const k = held && !this.slipping ? 0 : this.aiming ? RULES.aimPace : 1;
     return {
       move: { x: c.move.x * k, y: c.move.y * k },
       isHeld: (b) => c.isHeld(b),
@@ -220,7 +225,7 @@ export class Fighter {
     const id = h.hook?.id;
     this.hookFoe = id?.startsWith('foe-') ? this.fight.foes.find((f) => `foe-${f.id}` === id) ?? null : null;
     if (this.plunge && h.grounded) this.slam();
-    this.finish = this.ripe();
+    this.finish = this.instead?.bare ? null : this.ripe();
   }
 
   // ---------------------------------------------------------------- weapons in hand
@@ -298,7 +303,7 @@ export class Fighter {
     this.fight.emit({ type: 'swing', weapon: this.melee, move: THROW.id, heavy: true });
   }
   private tickMelee(c: FightControls, stick: number | null): void {
-    const w = WEAPONS[this.melee], h = this.hero;
+    const w: Melee = this.instead ?? WEAPONS[this.melee], h = this.hero;
     if (h.st === 'move' && h.grounded && this.parryRest <= 0 && !this.paired && c.consume('parry', RULES.buffer / 2)) return this.guard();
     const a = this.act;
     const grab = this.grab;
@@ -335,10 +340,10 @@ export class Fighter {
       this.held = c.isHeld('attack') || c.isHeld('heavy');
       if (this.finish) return this.end(this.finish, w.id);
       this.counter = 0; this.chain = 0;
-      return this.swing(w, COUNTER, stick);
+      return this.swing(w, this.instead?.counter ?? COUNTER, stick);
     }
     if (h.stamina >= Math.min(w.heavy.stamina ?? 0, LIFT.stamina ?? 0) && pressed('heavy')) {
-      const target = w.id === 'jian' && (this.queued === 'launch' || c.move.y > 0.5) ? this.target(LIFT.reach + LIFT.lunge, stick) : null;
+      const target = w.id === 'jian' && !this.instead && (this.queued === 'launch' || c.move.y > 0.5) ? this.target(LIFT.reach + LIFT.lunge, stick) : null;
       const heavy = target && launchable(target) ? LIFT : w.heavy;
       if (h.stamina < (heavy.stamina ?? 0)) return;
       h.stamina -= heavy.stamina ?? 0; this.chain = 0; this.held = c.isHeld('attack');
