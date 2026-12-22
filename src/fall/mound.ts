@@ -42,6 +42,19 @@ export function steps(m: Mound): Step[] {
 /** is this place, or one within `off` m of it, over the way in? No rubble may lie there */
 export function atMouth(m: Mound, x: number, z: number, off = 0): boolean { const o = m.mouth; if (!o) return false; const a = m.turn * Math.PI / 180, dx = x - m.x, dz = z - m.z, u = dx * Math.cos(a) - dz * Math.sin(a), v = dx * Math.sin(a) + dz * Math.cos(a); return u > o.u0 - off && u < o.u1 + off && v > o.v0 - off && v < o.v1 + off; }
 
+/** how much room he needs over a step (m), how long the free places in front of the first step and of the way in are, and how finely a slope is cut */
+const ROOM = 2.2, FORE = 2, FINE = .25;
+/** Where nothing may lie, or he can't get past: before the first step, over every step of the way, from there to the way in beside it, and in that */
+export function free(m: Mound): Step[] {
+  const o = m.mouth, w = m.way; if (!w) return []; const out = steps(m).map((s) => ({ ...s, y: s.y + s.hy + .02 + ROOM / 2, hy: ROOM / 2 })), a = m.turn * Math.PI / 360, q: Quat = { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) };
+  const put = (u0: number, u1: number, v0: number, v1: number, y: number, high: number): void => { const [x, z] = world(m, (u0 + u1) / 2, (v0 + v1) / 2); out.push({ x, y: y + high / 2, z, hx: (u1 - u0) / 2, hy: high / 2, hz: (v1 - v0) / 2, q }); };
+  const front = w.from - Math.sign(w.to - w.from) * FORE; put(w.u - w.wide / 2, w.u + w.wide / 2, Math.min(front, w.from), Math.max(front, w.from), m.base + .2, ROOM); if (!o) return out;
+  const u0 = Math.min(o.u0, w.u), u1 = Math.max(o.u1, w.u), mid = (o.u0 + o.u1) / 2, begin = height(m, mid, o.v0) ?? m.base;
+  for (let v = o.v0 - FORE; v < o.v0 - 1e-6; v += FINE) put(u0, u1, v, v + FINE, Math.max(...[u0, mid, u1].map((u) => height(m, u, v + FINE / 2) ?? m.base)) + .2, ROOM);
+  for (let v = o.v0; v < o.v0 + o.deep - 1e-6; v += FINE) put(o.u0, o.u1, v, v + FINE, begin - o.fall * (v + FINE / 2 - o.v0) + .2, o.high - .3);
+  return out;
+}
+
 const THICK = .3, SLICE = .5;
 /** The way in: a floor that goes down, a wall on either side, a slab as its roof, and an end */
 export function passage(m: Mound): Step[] {

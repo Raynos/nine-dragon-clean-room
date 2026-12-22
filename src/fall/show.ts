@@ -20,6 +20,7 @@ export class Show {
     for (const o of [this.bits, this.dust]) o.frustumCulled = false; this.bits.castShadow = this.bits.receiveShadow = true; this.group.add(this.bits, this.dust);
     collapse.onMound = (of, grown, m, way) => this.mound(of, grown, m, way);
     collapse.onBody = (l, here) => here ? this.come(l) : this.go(l);
+    collapse.onClear = (l) => this.cover(l);
     collapse.onGone = (of, ids, blown) => { const mesh = this.stands.get(of); if (!mesh) return; for (const i of ids) { mesh.setMatrixAt(i, NONE); if (blown) { const b = this.what.get(of)!.blocks[i]; this.cloud(b.x, b.y, b.z, Math.max(b.hx, b.hz) * 3, 2, .9); } } mesh.instanceMatrix.needsUpdate = true; };
   }
   private readonly mounds = new Map<string, THREE.Group>();
@@ -52,6 +53,11 @@ export class Show {
     this.bodies.set(l.id, { body: l, slots, now, nowQ, was: now.clone(), wasQ: nowQ.clone(), done: false }); if (l.landed && l.stage === 'heap') { const h = l.parts[0]; this.cloud(t.x, t.y, t.z, Math.min(14, 4 + Math.max(h.hx, h.hz) * 2), 1.2, .8); }
   }
   private go(l: Loose): void { const b = this.bodies.get(l.id); if (!b) return; this.bodies.delete(l.id); for (const i of b.slots) { this.bits.setMatrixAt(i, NONE); this.free.push(i); } this.dirty = true; }
+  /** dust along the whole of a piece, thick from the first picture on, so that nobody sees it slide away */
+  private cover(l: Loose): void {
+    const t = l.body.translation(), a = l.body.rotation(); r.set(a.x, a.y, a.z, a.w); const big = [...l.parts].sort((x, y) => y.hx * y.hy * y.hz - x.hx * x.hy * x.hz).slice(0, 3);
+    for (const v of big) { const h = [v.hx, v.hy, v.hz], long = h.indexOf(Math.max(...h)), wide = [...h].sort((x, y) => y - x)[1], n = Math.min(4, Math.max(1, Math.round(h[long] / Math.max(1, wide)))); for (let i = 0; i < n; i++) { p.set(0, 0, 0).setComponent(long, h[long] * ((2 * i + 1) / n - 1)).applyQuaternion(v.q as THREE.Quaternion); p.x += v.x; p.y += v.y; p.z += v.z; p.applyQuaternion(r); this.cloud(t.x + p.x, t.y + p.y, t.z + p.z, 2 * Math.max(wide, h[long] / n) + 1.5, .6, .95); } }
+  }
   /** a puff of dust, the oldest one makes way */
   private cloud(x: number, y: number, z: number, wide: number, up: number, thick: number): void { const { at: a, look, go } = this.puff, n = this.puff.n = (this.puff.n + 1) % PUFFS, o = 4 * n, w = n * 2.399; a.set([x, y, z, wide], o); go.set([Math.sin(w) * wide * .5, up, Math.cos(w) * wide * .5, 9], o); look.set([thick, thick / 9, 0, 0], o); }
 }

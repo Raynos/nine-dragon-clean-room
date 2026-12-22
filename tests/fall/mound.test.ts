@@ -12,13 +12,20 @@ const heap = (first = 0): Mound => { const nu = 25, nv = 15; return { x: 0, z: 0
 /** a tower of rooms: walls and floors of a metre's thickness and less, `n` storeys of 3 m */
 const tower = (n: number): Stood => { const blocks: Stood['blocks'] = [], joins: [number, number][] = [], q = { x: 0, y: Math.sin(A / 2), z: 0, w: Math.cos(A / 2) }, put = (u: number, y: number, v: number, hx: number, hy: number, hz: number): number => blocks.push({ x: u * Math.cos(A) + v * Math.sin(A), y, z: v * Math.cos(A) - u * Math.sin(A), hx, hy, hz, q, mass: 8 * hx * hy * hz * 2.4 }) - 1; let under: number[] = [];
   for (let s = 0; s < n; s++) { const walls = [-9, -3, 3, 9].map((u) => put(u, s * 3 + 1.4, 0, .2, 1.4, 5)); walls.forEach((w) => under.forEach((f) => joins.push([f, w]))); under = [-6, 0, 6].map((u, i) => { const f = put(u, s * 3 + 2.9, 0, 2.95, .1, 5); joins.push([walls[i], f], [walls[i + 1], f]); return f; }); } return { blocks, joins, solid: new Uint8Array(blocks.length).fill(1) }; };
-const drop = async (limits: Limits, yard: boolean, seed = 0, EDGE = 12): Promise<{ c: Collapse; past: number; ever: number; fastest: number; out: number; mounds: number[] }> => {
+const drop = async (limits: Limits, yard: boolean, seed = 0, EDGE = 12, mound = heap()): Promise<{ phys: Physics; c: Collapse; past: number; ever: number; fastest: number; out: number; mounds: number[]; cleared: number }> => {
   // the house on a terrace that ends so far in front of its middle; beyond, 60 m down
-  const phys = await Physics.create(); phys.addStatic([{ x: 0, y: -1, z: 0, hx: 40, hy: 1, hz: EDGE }, { x: 0, y: -61, z: 0, hx: 200, hy: 1, hz: 200 }]); const what = { ...tower(12), ...(yard ? { yard: [[0, 1, EDGE - 1], [0, -1, EDGE - 1]] as [number, number, number][] } : {}), mound: heap() }, c = new Collapse(phys, limits), mounds: number[] = []; c.onMound = (_, k) => mounds.push(k);
+  const phys = await Physics.create(); phys.addStatic([{ x: 0, y: -1, z: 0, hx: 40, hy: 1, hz: EDGE }, { x: 0, y: -61, z: 0, hx: 200, hy: 1, hz: 200 }]); const what = { ...tower(12), ...(yard ? { yard: [[0, 1, EDGE - 1], [0, -1, EDGE - 1]] as [number, number, number][] } : {}), mound }, c = new Collapse(phys, limits), mounds: number[] = []; let cleared = 0; c.onMound = (_, k) => mounds.push(k); c.onClear = () => { cleared++; };
   c.open('t', what); let ever = 0, fastest = 0, out = 0, n = 0; const was = new Map<number, { x: number; y: number; z: number; n: number }>(); for (let s = 0; s < 12; s++) c.fall('t', what.blocks.flatMap((_, i) => Math.floor(i / 7) === (s + seed) % 12 ? [i] : []), false);
   // (every body in every tick, as the picture shows them, those that sink into the heap too)
   for (let t = 0; t < 90 && (c.busy || t < .5); t += DT, n++) { c.tick(DT); for (const l of [...c.loose, ...c.rubble]) { const p = { ...l.body.translation(), n }, w = was.get(l.id); if (w && w.n === n - 1) fastest = Math.max(fastest, Math.hypot(p.x - w.x, p.y - w.y, p.z - w.z) / DT); was.set(l.id, p); if (p.y < -3 || Math.abs(p.z) > EDGE) ever++; out = Math.max(out, Math.hypot(p.x, p.z)); } phys.step(); }
-  return { c, past: [...c.rubble, ...c.loose].filter((l) => { const p = l.body.translation(); return Math.abs(p.z) > EDGE || p.y < -3; }).length, ever, fastest, out, mounds };
+  return { phys, c, past: [...c.rubble, ...c.loose].filter((l) => { const p = l.body.translation(); return Math.abs(p.z) > EDGE || p.y < -3; }).length, ever, fastest, out, mounds, cleared };
+};
+
+/** he walks from place to place (u, v) as src/actors/mover.ts moves him: how many of them he reaches in so many seconds each, and where he ends */
+const walk = (phys: Physics, from: [number, number, number], to: [number, number][], seconds = 9): { reached: number; u: number; v: number; y: number } => {
+  const at = (u: number, v: number): [number, number] => [u * Math.cos(A) + v * Math.sin(A), v * Math.cos(A) - u * Math.sin(A)], [x, z] = at(from[0], from[1]), him = phys.capsule(x, from[2] + .05 + M.bodyRadius + M.bodyHalfHeight, z, M.bodyHalfHeight, M.bodyRadius, G_PLAYER, G_WORLD | G_PLATFORM), o = { x: 0, y: 0, z: 0 }; phys.step(); let v = 0, on = false, n = 0, left = 0;
+  for (; n < to.length && left < 60 * seconds; left++) { const t = him.body.translation(), [a, b] = at(...to[n]), far = Math.hypot(a - t.x, b - t.z); if (far < .4) { n++; left = 0; continue; } const dx = (a - t.x) / far, dz = (b - t.z) / far, want = 2.5 * DT, was = on; v = was ? 0 : v - 30 * DT; on = phys.move(him, dx * want, was ? 0 : v * DT, dz * want, o); if (was && Math.hypot(o.x, o.z) < want * .5) phys.stepUp(him, dx, dz, o); him.body.setNextKinematicTranslation({ x: t.x + o.x, y: t.y + o.y, z: t.z + o.z }); phys.step(); }
+  const t = him.body.translation(); return { reached: n, u: t.x * Math.cos(A) - t.z * Math.sin(A), v: t.x * Math.sin(A) + t.z * Math.cos(A), y: t.y - M.bodyRadius - M.bodyHalfHeight };
 };
 
 describe('the heap that stays', () => {
@@ -43,6 +50,14 @@ describe('the heap that stays', () => {
     for (const seed of [0, 1, 2, 3, 4, 5, 7, 9]) { const r = await drop(limits, true, seed); expect(r.past).toBe(0); expect(r.ever).toBe(0); expect(r.fastest).toBeLessThan(Math.sqrt(2 * 9.81 * 36) + 3); expect(r.c.busy).toBe(false); expect(r.mounds.at(-1)).toBe(1); expect(r.mounds.every((k, i) => !i || k > r.mounds[i - 1])).toBe(true);
       // what still shows lies on the heap, not in the air and not deep inside
       const m = heap(); for (const l of r.c.rubble) { const t = l.body.translation(), y = top(m, t.x, t.z); if (y !== null) expect(t.y).toBeLessThan(y + 1.2); } }
+  }, 180_000);
+  // The heap alone was always free. With what fell on it, two beams lay across the Red Door's way at the height of his chest
+  for (const [name, limits] of Object.entries(LIMITS)) it(`${name}: no rubble bars the way over it, nor the way in beside it, in eight falls`, async () => {
+    const m: Mound = { ...heap(), mouth: { u0: -2, u1: 0, v0: 1, v1: 3, deep: 4, fall: .7, high: 2.2 } }, shut: string[] = []; let shown = 0, dust = 0;
+    for (const seed of [0, 1, 2, 3, 4, 5, 7, 9]) { const { phys, c, cleared } = await drop(limits, true, seed, 12, m); shown += c.rubble.length; dust += cleared;
+      const up = walk(phys, [2, -8.5, 0], [[2, -6], [2, 0], [2, 6.4]]); if (up.reached < 3) shut.push(`${seed}: on the way he stops at v ${up.v.toFixed(1)}, ${up.y.toFixed(1)} m up`);
+      const p = steps(m).find((s) => s.x * Math.sin(A) + s.z * Math.cos(A) > -.4)!, into = walk(phys, [2, -.3, p.y + p.hy + .1], [[-1, 0], [-1, 4]]); if (into.reached < 2) shut.push(`${seed}: into the opening he stops at u ${into.u.toFixed(1)} v ${into.v.toFixed(1)}`); phys.world.free(); }
+    expect(shut).toEqual([]); expect(shown).toBeGreaterThan(40); expect(dust).toBeGreaterThan(0); // (what made way said so: it goes in dust)
   }, 180_000);
   it('without a yard they do go over the edge (the broken example)', async () => { expect((await drop(LIMITS.laptop, false, 0, 9)).ever).toBeGreaterThan(0); }, 120_000);
   it('says what still stands over the heap: a wall that no fall took with it, though every loose piece lies as it should (the broken example), and nothing once that goes too', async () => {

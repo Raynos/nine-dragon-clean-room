@@ -12,7 +12,7 @@ import RAPIER from '@dimforge/rapier3d-compat';
 import { G_DEBRIS, G_ENEMY, G_PLATFORM, G_PLAYER, G_WORLD, groups, type Physics, type Quat } from '../core/physics';
 import type { Graph } from './graph';
 import type { Measured } from './measured';
-import { atMouth, passage, steps, surface, top, type Mound, type Step } from './mound';
+import { atMouth, free, passage, steps, surface, top, type Mound, type Step } from './mound';
 
 export interface Limits { /** loose bodies at one time */ moving: number; /** rubble that stays */ kept: number; /** let go in one tick */ go: number; /** lumps broken in one tick */ breaks: number; /** blocks of a building that go in one tick: a lump more is always let go */ blocks: number; /** solids made in one tick for a building that may be hit */ solids: number; /** houses beside the one that was hit that may come down with it: the same everywhere, because what falls is story */ extra: number }
 export const LIMITS: Record<'laptop' | 'phone', Limits> = { laptop: { moving: 300, kept: 1500, go: 40, breaks: 12, blocks: 200, solids: 500, extra: 3 }, phone: { moving: 60, kept: 300, go: 12, breaks: 4, blocks: 80, solids: 150, extra: 3 } };
@@ -33,6 +33,7 @@ interface House { what: Stood; body: RAPIER.RigidBody; solid: (RAPIER.Collider |
 
 export class Collapse {
   readonly loose: Loose[] = []; readonly rubble: Loose[] = []; /** what came to rest on each solid, and what is loose, by its body */ private readonly on = new Map<number, Loose[]>(); private readonly of = new Map<number, Loose>();
+  /** this piece can be seen, and has to make way: it goes into the heap, or goes at once. Whoever draws it hides that in dust */ onClear: (l: Loose) => void = () => {};
   /** a body comes, or goes */ onBody: (l: Loose, here: boolean) => void = () => {};
   /** these blocks no longer stand; `blown`: by the blast itself, so they are dust and no bodies */ onGone: (of: string, ids: readonly number[], blown: boolean) => void = () => {};
   /** something loose has hit something: where, how heavy (kg), and how much speed that took from it (m/s) */ onLand: (at: { x: number; y: number; z: number }, kg: number, speed: number) => void = () => {};
@@ -111,9 +112,16 @@ export class Collapse {
   /** what lies inside the heap goes, and what sticks out sinks in, or goes as well where the heap is too thin to hide it. Outside the heap nothing stays: what lay there would not be the same everywhere */
   private fit(l: Loose, m: Mound): void {
     const t = l.body.translation(), y = top(m, t.x, t.z) ?? Infinity; let high = -Infinity; for (const p of l.parts) { const at = turn(l.body.rotation(), p.x, p.y, p.z); high = Math.max(high, t.y + at.y + reach({ ...p, q: mul(l.body.rotation(), p.q) }).y); }
-    this.unpile(l); let wide = 0; for (const p of l.parts) wide = Math.max(wide, Math.hypot(p.x, p.z) + Math.min(2, Math.hypot(p.hx, p.hz))); const deep = this.bottom(l) - Math.max(0, high - y - SHOWS) < m.base - 1; if (high < y || deep || atMouth(m, t.x, t.z, wide)) { this.rubble.splice(this.rubble.indexOf(l), 1); l.still = false; this.onBody(l, false); this.bury(l.body); return; } this.lying.add(l.body.handle); if (high <= y + SHOWS + .05) return;
-    for (let i = 0; i < l.body.numColliders(); i++) l.body.collider(i).setCollisionGroups(0); const drop = high - y - SHOWS, a = { ...l.body.rotation() }; this.sinking.set(l, { from: { ...t }, to: { x: t.x, y: t.y - drop, z: t.z }, a, b: a, t: 0, for: Math.max(.5, drop / 1.5) });
+    this.unpile(l); let wide = 0; for (const p of l.parts) wide = Math.max(wide, Math.hypot(p.x, p.z) + Math.min(2, Math.hypot(p.hx, p.hz))); const deep = this.bottom(l) - Math.max(0, high - y - SHOWS) < m.base - 1; if (high < y || deep || atMouth(m, t.x, t.z, wide)) { if (high >= y || y === Infinity) this.onClear(l); this.rubble.splice(this.rubble.indexOf(l), 1); l.still = false; this.onBody(l, false); this.bury(l.body); return; } this.lying.add(l.body.handle); const bars = this.bars(l, m, Math.max(0, high - y - SHOWS)); if (!bars && high <= y + SHOWS + .05) return;
+    for (let i = 0; i < l.body.numColliders(); i++) l.body.collider(i).setCollisionGroups(0); // (what would bar his way goes right in, and is gone when it is under)
+    if (bars) this.onClear(l); const drop = high - y - (bars ? -.05 : SHOWS), a = { ...l.body.rotation() }; this.sinking.set(l, { from: { ...t }, to: { x: t.x, y: t.y - drop, z: t.z }, a, b: a, t: 0, for: Math.max(.5, drop / 1.5) });
   }
+  /** does it stand in his way over the heap, once it has sunk so much? */
+  private bars(l: Loose, m: Mound, sunk: number): boolean {
+    let f = this.room.get(m); if (!f) this.room.set(m, f = free(m).map((b) => ({ b, s: new RAPIER.Cuboid(b.hx, b.hy, b.hz) }))); const t = l.body.translation(), r = l.body.rotation();
+    return l.parts.some((p) => { const o = turn(r, p.x, p.y, p.z), at = { x: t.x + o.x, y: t.y + o.y - sunk, z: t.z + o.z }, q = mul(r, p.q), far = Math.hypot(p.hx, p.hy, p.hz); let s: RAPIER.Cuboid | null = null; return f.some(({ b, s: over }) => Math.hypot(at.x - b.x, at.y - b.y, at.z - b.z) < far + Math.hypot(b.hx, b.hy, b.hz) && (s ??= new RAPIER.Cuboid(p.hx, p.hy, p.hz)).intersectsShape(at, q, over, b, b.q)); });
+  }
+  private readonly room = new WeakMap<Mound, { b: Step; s: RAPIER.Cuboid }[]>();
   private solidify(h: House, m: Mound, way: readonly Step[]): void { h.mound = this.phys.addStatic(way.map(({ q, ...b }) => ({ ...b, rot: q })), surface(m)); }
   /** Gone at once, and taken out of the world four a tick: the engine walks through every solid of the city each time */
   private bury(b: RAPIER.RigidBody): void { b.setEnabled(false); this.dead.push(b); }

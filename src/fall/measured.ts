@@ -39,8 +39,10 @@ export interface Past { x: number; y: number; z: number; from: number; w: number
 /** A block that fell, for the houses next door: its middle, tonnes, and how low its house stands */
 export interface Fell { x: number; y: number; z: number; m: number; ground: number }
 /** What a falling house pushes its neighbours with, sideways. Worked out from its blocks alone and never from the bodies that show the fall, so that the same things come down on every device.
- *  A block strikes each house within BESIDE m at three heights of its drop, together with SHARE of the speed it has gained by then. SHARE is a tenth over what 16 falls of the Red Door gave on average; the hardest gave 2.8 times the average */
-const BESIDE = 6, /** a block in the middle of its house is this much further off */ FAR = 14, SHARE = .0132, AT = [.3, .6, .9];
+ *  A block strikes each house within BESIDE m at three heights of its drop, together with SHARE of the speed it has gained by then. SHARE is a tenth over what 16 falls of the Red Door gave on average; the hardest gave 2.8 times the average.
+ *  Do not raise it before the Red Door's neighbours have been run again: at 1.5 times this nothing falls beside it, from about 1.65 times on its tall neighbour comes down whole */
+export const SHARE = .0132;
+const BESIDE = 6, /** a block in the middle of its house is this much further off */ FAR = 14, AT = [.3, .6, .9];
 /** rubble on a neighbour is worth a sum of its own once it adds this much to what a block carries already */
 const FELT = .03;
 

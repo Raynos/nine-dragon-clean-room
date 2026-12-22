@@ -6,7 +6,7 @@ import { Physics } from '../../src/core/physics';
 import { Asker, Court, type Ask } from '../../src/fall/asker';
 import { LIMITS } from '../../src/fall/collapse';
 import { Falls } from '../../src/fall/falls';
-import { Standing, type Measured } from '../../src/fall/measured';
+import { SHARE, Standing, type Measured } from '../../src/fall/measured';
 
 type Told = { city: string; d: Measured } | { city: string; took: string; blocks: number[] };
 const told = JSON.parse(readFileSync(new URL('./told.json', import.meta.url), 'utf8')) as Told[], cities = new Map(told.flatMap((q) => 'd' in q ? [[q.city, q.d] as const] : [])), takes = told.flatMap((q) => 'took' in q ? [q] : []);
@@ -50,6 +50,11 @@ describe('the house next door', () => {
     // beside, a metre and a half off, not above: no rubble can land on it. Heavy enough to do harm
     const q = takes.find((t) => t.took === 'side2')!, from = cities.get('case-loop-stands')!, b = cities.get('known-one_side-stands')!, wide = (d: Measured): number => Math.max(...d.held.flatMap((h, i) => h ? [] : [Math.abs(d.pos[3 * i] ?? 0) + Math.hypot(d.half[3 * i] ?? 0, d.half[3 * i + 2] ?? 0)])), off = wide(from) + wide(b) + 1.5, at = (x: number, heavy = 25): number => apart({ a: over(from, heavy, x, 0, 0), b }, 'a', q.blocks).get('b')!.size;
     const near = at(off), far = at(off + 30), real = Standing.prototype.pushed; let none = -1; try { Standing.prototype.pushed = () => false; none = at(off); } finally { Standing.prototype.pushed = real; } console.log(`pushed from the side: ${near} blocks go near, ${far} far off, ${none} without the push`); expect(near).toBeGreaterThan(0); expect(far).toBe(0); expect(none).toBe(0); expect(at(off, .01)).toBe(0);
+  });
+  it('pushes no harder than the Red Door\'s neighbours were tried with', () => {
+    // The city's tester ran the Red Door's fall against both neighbours as drawn: with this push, and with 1.5 times it, nothing falls beside it. From about
+    // 1.65 times on, the tall neighbour comes down whole. So whoever raises SHARE has to run both neighbours again first, and only then change the number here
+    expect(SHARE, 'SHARE was raised: run the Red Door\'s neighbours again first, the tall one comes down from about 1.65 times .0132 on').toBeLessThanOrEqual(.0132);
   });
   it('the same blast brings down the same blocks in the laptop\'s and in the phone\'s settings, round by round', { timeout: 120_000 }, async () => {
     // (also when the pictures come late, when the bodies end elsewhere, and when the thread answers slowly. The broken example: one house next door on the phone, three on the laptop, as it was)
