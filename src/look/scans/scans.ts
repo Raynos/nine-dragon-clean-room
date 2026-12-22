@@ -67,7 +67,8 @@ export class Scans {
   private async fetch(id: string, kind: Kind): Promise<THREE.CompressedTexture> {
     const url = urls[`./files/${id}.${kind}.ktx2`];
     if (!url) throw new Error(`the ${kind} of ${id} has not been packed`);
-    const t = await this.loader.loadAsync(url) as THREE.CompressedTexture;
+    // (a busy server refuses one file in a thousand, and without this one the whole place would not open: asked once more)
+    const get = () => this.loader.loadAsync(url), t = await get().catch(() => new Promise((r) => setTimeout(r, 700)).then(get)) as THREE.CompressedTexture;
     t.mipmaps!.splice(0, this.skip);
     return t;
   }
