@@ -11,6 +11,9 @@ export interface Lesson { id: string; /** the mission it is in */ after: string;
 export interface Form { id: string; from: string; /** the head's id in his share */ head: string; district: string; level: number; name: string; how: string; why: string; /** the lesson it is a second form of */ of?: string; finisher?: boolean }
 export interface Book { lessons: readonly Lesson[]; forms: readonly Form[] }
 export const BOOK: Book = { lessons: lessonsFile, forms: formsFile };
+/** The second forms and finishers that have a move behind them. Any other one is not taught, not known and not worn: in its lesson's place it would
+ *  switch the lesson off and give nothing back. Whoever builds one adds it here, and its proof to tests/moves/forms.test.ts */
+export const MADE: ReadonlySet<string> = new Set(['sink', 'stoop']);
 
 /** the level of a main mission: they are one a level */
 const levelOf = (l: Lesson): number => Number(l.after.slice(1));
@@ -47,10 +50,12 @@ export interface Beaten { past(mission: string, step: string): boolean; done(mis
 export class School {
   private readonly ears: ((e: Learned) => void)[] = [];
   /** `safe`: is he somewhere that he may change how he fights? Whoever builds the place says so */
-  constructor(readonly save: MovesSave, readonly safe: () => boolean = () => true, readonly book: Book = BOOK) {}
+  constructor(readonly save: MovesSave, readonly safe: () => boolean = () => true, readonly book: Book = BOOK, readonly made: ReadonlySet<string> = MADE) {}
+  /** the forms there are moves for */
+  private get taught(): Form[] { return this.book.forms.filter((f) => this.made.has(f.id)); }
   onLearn(f: (e: Learned) => void): void { this.ears.push(f); }
 
-  knows(id: string): boolean { return this.save.learned.includes(id) && (this.book.lessons.some((l) => l.id === id) || this.book.forms.some((f) => f.id === id)); }
+  knows(id: string): boolean { return this.save.learned.includes(id) && (this.book.lessons.some((l) => l.id === id) || this.taught.some((f) => f.id === id)); }
   /** may he do this now? A lesson, unless its second form is in its place; that form, if it is, and he knows the lesson; a finisher always */
   does(id: string): boolean {
     if (!this.knows(id)) return false;
@@ -86,9 +91,9 @@ export class School {
     const l = this.book.lessons.find((x) => x.after === mission && x.beat === step);
     return l ? this.teach(l.id) : null;
   }
-  /** a head is beaten. A rematch teaches nothing new */
+  /** A head is beaten. A rematch teaches nothing new. (One whose move is not made yet teaches nothing: `catchUp` gives it to him once it is) */
   head(id: string): Form | null {
-    const f = this.book.forms.find((x) => x.head === id);
+    const f = this.taught.find((x) => x.head === id);
     if (!f || !this.learn(f.id)) return null;
     for (const e of this.ears) e({ type: 'form', move: f });
     return f;
@@ -96,7 +101,7 @@ export class School {
   /** What he had earned before this part of the save was there. Nobody is told: he was there */
   catchUp(b: Beaten): void {
     for (const l of this.book.lessons) if (b.done(l.after) || b.past(l.after, l.beat)) this.learn(l.id);
-    for (const f of this.book.forms) if (b.heads.includes(f.head)) this.learn(f.id);
+    for (const f of this.taught) if (b.heads.includes(f.head)) this.learn(f.id);
   }
   /** Is this the once that its button may be shown? */
   shows(id: string): boolean { return !this.save.shown.includes(id); }
@@ -104,8 +109,8 @@ export class School {
 }
 
 /** A school that hangs on a visit: his missions teach him at the step their boss falls. Whoever ends a head's fight calls `head` */
-export function schoolOf(visit: Visit, safe: () => boolean): School {
-  const s = new School(visit.file.hero.get(movesPart), safe);
+export function schoolOf(visit: Visit, safe: () => boolean, made: ReadonlySet<string> = MADE): School {
+  const s = new School(visit.file.hero.get(movesPart), safe, BOOK, made);
   s.catchUp({ past: (m, x) => visit.quests.past(m, x), done: (m) => visit.quests.done(m), heads: visit.won.heads });
   visit.quests.onEvent((e) => { if (e.type === 'step_done') s.step(e.quest.id, e.step.id); });
   return s;

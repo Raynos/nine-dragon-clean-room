@@ -10,6 +10,8 @@ import { Box } from '../zone/saves.test';
 import { Stage, grant } from '../zone/stage';
 import { optionsOf } from '../../src/zone/quest';
 
+/** as if every form had its move: who teaches what has to be right for all of them (which ones have, is in forms.test.ts) */
+const ALL = new Set(BOOK.forms.map((f) => f.id));
 const LEVELS = Array.from({ length: 20 }, (_, i) => i + 1);
 /** a city with the twelve of the story and so many heads beside them, every other one or all */
 const steps = (m: string) => story().get(m)?.steps.map((s) => s.id) ?? [];
@@ -36,7 +38,7 @@ describe.each([12, 18, 24])('a city with %i bosses', (count) => {
     expect(faults(BOOK, heads, steps)).toEqual([]);
   });
   it('teaches one move a boss as he plays it through, and a save brings every one of them back', () => {
-    const shelf = new Box(), v = come(shelf), s = schoolOf(v, () => true), told: string[] = [];
+    const shelf = new Box(), v = come(shelf), s = schoolOf(v, () => true, ALL), told: string[] = [];
     s.onLearn((e) => told.push(e.move.id));
     for (const level of LEVELS) {
       play(v, `m${level}`);
@@ -54,7 +56,7 @@ describe.each([12, 18, 24])('a city with %i bosses', (count) => {
       expect([s.does(f.id), s.does(f.of!)], f.id).toEqual([met, !met]);
     }
     v.keep();
-    const again = schoolOf(come(shelf), () => true);
+    const again = schoolOf(come(shelf), () => true, ALL);
     for (const x of [...BOOK.lessons, ...BOOK.forms]) expect(again.does(x.id), x.id).toBe(s.does(x.id));
     for (const l of BOOK.lessons) expect(again.wear(l.id, null), l.id).toBeNull();
     for (const l of BOOK.lessons) expect(again.does(l.id), l.id).toBe(true);
@@ -89,7 +91,7 @@ describe('a lesson', () => {
     const shelf = new Box(), v = come(shelf);
     play(v, 'm1'); play(v, 'm2'); play(v, 'm3'); v.won.heads.push('luk');
     v.keep();
-    const s = schoolOf(come(shelf), () => true);
+    const s = schoolOf(come(shelf), () => true, ALL);
     expect(['slide', 'stop', 'yoke', 'listen'].map((x) => s.does(x))).toEqual([true, true, true, false]);
   });
   it('is swapped only where he is safe, and a second form waits for the lesson it belongs to', () => {
