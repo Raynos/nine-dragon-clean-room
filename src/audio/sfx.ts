@@ -100,6 +100,14 @@ export const RECIPES: Record<SfxId, Recipe> = {
     s.noise({ dur: 0.03, peak: 0.25, type: 'highpass', f: 3000 });
     thump(s, 0, 110, 60, 0.06, 0.2);
   } },
+  step_tile: { g: 0.22, sp: 1.5, fn: (s) => {
+    s.noise({ dur: 0.045, peak: 0.35, type: 'bandpass', f: rand(2600, 3400), q: 1.6 });
+    thump(s, 0, 120, 70, 0.05, 0.2);
+  } },
+  step_dirt: { g: 0.22, sp: 1.5, fn: (s) => {
+    s.noise({ dur: 0.1, a: 0.006, peak: 0.3, type: 'lowpass', f: rand(700, 1000), q: 0.6 });
+    thump(s, 0, 80, 48, 0.07, 0.25);
+  } },
   jump: { g: 0.32, sp: 1, fn: (s) => {
     whoosh(s, 0, 400, 1500, 900, 0.2, 0.18, 1.5);
     thump(s, 0, 85, 50, 0.08, 0.3);
@@ -115,6 +123,42 @@ export const RECIPES: Record<SfxId, Recipe> = {
     s.noise({ dur: 0.4, peak: 0.55, color: 'b', type: 'lowpass', f: 1600, f2: 250, q: 0.7 });
     transient(s, 0, 0.3, 1800);
     debris(s, 0.04, 4, 0.12);
+  } },
+  wall_crack: { g: 0.7, sp: 1, ref: 8, fn: (s) => {
+    transient(s, 0, 0.6, 1400);
+    debris(s, 0.03, 6, 0.16);
+  } },
+  wall_fall: { g: 0.95, sp: 0.6, ref: 14, duck: 0.4, fn: (s) => {
+    thump(s, 0, 70, 26, 0.7, 1);
+    s.noise({ dur: 1.4, a: 0.05, peak: 0.6, color: 'b', type: 'lowpass', f: 1400, f2: 180, q: 0.7 });
+    debris(s, 0.1, 12, 0.2);
+  } },
+  blast: { g: 1, sp: 0.5, ref: 30, duck: 0.7, fn: (s) => {
+    transient(s, 0, 0.9, 1200);
+    thump(s, 0, 90, 24, 0.9, 1);
+    s.noise({ dur: 1.1, a: 0.004, peak: 0.9, color: 'b', type: 'lowpass', f: 2600, f2: 140, q: 0.6 });
+    s.noise({ t: 0.06, dur: 2.6, a: 0.1, peak: 0.35, color: 'b', type: 'lowpass', f: 420, f2: 70, q: 0.7 });
+    debris(s, 0.25, 10, 0.12);
+  } },
+  // concrete and the iron in it, bending: low, uneven, a little like an animal
+  groan: { g: 0.7, sp: 1.5, ref: 12, fn: (s) => {
+    s.noise({ dur: 0.9, a: 0.15, peak: 0.5, color: 'b', type: 'bandpass', f: rand(150, 210), f2: rand(90, 120), q: 9 });
+    s.noise({ t: 0.12, dur: 0.7, a: 0.2, peak: 0.28, type: 'bandpass', f: rand(380, 460), f2: rand(290, 330), q: 14 });
+    for (let i = 0; i < 5; i++) s.noise({ t: rand(0.1, 0.85), dur: 0.018, peak: rand(0.1, 0.25), type: 'bandpass', f: rand(900, 2200), q: 2 });
+  } },
+  block_fall: { g: 0.8, sp: 1, ref: 12, duck: 0.2, fn: (s) => {
+    thump(s, 0, 85, 34, 0.35, 0.9);
+    s.noise({ dur: 0.3, peak: 0.5, color: 'b', type: 'lowpass', f: 1900, f2: 260, q: 0.7 });
+    debris(s, 0.05, 5, 0.15);
+  } },
+  rubble: { g: 0.4, sp: 3, ref: 8, fn: (s) => {
+    for (let i = 0; i < 6; i++) s.noise({ t: rand(0, 0.4), dur: rand(0.012, 0.04), peak: rand(0.12, 0.4), type: 'bandpass', f: rand(700, 3200), q: 3 });
+    s.noise({ dur: 0.45, a: 0.08, peak: 0.12, type: 'bandpass', f: 1500, q: 0.8 });
+  } },
+  tower_fall: { g: 1, sp: 0.3, ref: 60, duck: 0.6, fn: (s) => {
+    thump(s, 0, 48, 20, 2.4, 1);
+    s.noise({ dur: 5, a: 0.6, peak: 0.7, color: 'b', type: 'lowpass', f: 900, f2: 90, q: 0.7 });
+    debris(s, 0.5, 20, 0.2);
   } },
   dodge: { g: 0.85, sp: 1.2, fn: (s) => {
     whoosh(s, 0, 300, 1900, 600, 0.26, 0.4, 1.8);

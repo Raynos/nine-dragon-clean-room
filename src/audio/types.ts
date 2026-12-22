@@ -5,7 +5,7 @@ export type Stratum = StratumId;
 
 export const SFX_IDS = [
   // player movement
-  'step_stone', 'step_wet', 'step_wood', 'table_tap', 'pane_tap', 'step_metal', 'jump', 'land', 'land_heavy', 'dodge', 'slide',
+  'step_stone', 'step_wet', 'step_wood', 'table_tap', 'pane_tap', 'step_metal', 'step_tile', 'step_dirt', 'jump', 'land', 'land_heavy', 'dodge', 'slide',
   // traversal
   'grapple_fire', 'grapple_hit', 'grapple_zip', 'grapple_release', 'umbrella_open', 'umbrella_close', 'glide_loop_start', 'wind_rush', 'wings', 'bike_bell', 'rats', 'squeal', 'cart', 'crackers',
   // melee
@@ -21,6 +21,8 @@ export const SFX_IDS = [
   'tell_arc', 'tell_ring', 'tell_shot', 'tell_pull', 'tell_leap', 'tell_dash', 'tell_smoke', 'tell_mark', 'tell_call', 'hop_beat',
   // Fei's little box, held towards a machine: it listens (one beat of it: play it again and again, higher as the bar fills), it has it, it lost it
   'box_listen', 'box_has', 'box_lost',
+  // what comes down: a crack that runs through a wall, a wall, a tower
+  'wall_crack', 'wall_fall', 'tower_fall', 'blast', 'groan', 'block_fall', 'rubble',
   // player state
   'hurt', 'death', 'heal', 'level_up', 'xp_tick', 'low_hp_beat',
   // world + ui

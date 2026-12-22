@@ -1,5 +1,5 @@
 // The one Web Audio graph. Effects, ambience and music are synthesised from code (ported from V1's
-// src/core/audio.ts); speech is clips, streamed in by bank of lines (lines.ts) and placed by speech.ts.
+// src/core/audio.ts), and steps, hook, umbrella, doors and falling walls are recorded takes (recorded.ts); speech is clips, streamed in by bank of lines (lines.ts) and placed by speech.ts.
 //
 //   effects  -> sfxVol -> under -+-> master -> glue comp -> limiter -> out
 //                                +-> send -> reverb -> master
@@ -14,6 +14,7 @@ import { Ambience, LOOP_BUS, Rig, bedReverb, buildLoop, type BedId } from './amb
 import type { WorkSound } from './work-sounds';
 import { Bank } from './bank';
 import { Music } from './music';
+import { Recorded } from './recorded';
 import { RECIPES } from './sfx';
 import { SpeechDesk, type Placed, type Speaking } from './speech';
 import { S } from './synth';
@@ -57,6 +58,7 @@ type Ctor = new (opts?: AudioContextOptions) => AudioContext;
 export class AudioEngine {
   private ctx: AudioContext | null = null;
   private bank: Bank | null = null;
+  private recorded: Recorded | null = null;
   private failed = false;
   private everRan = false;
   private userSuspended = false;
@@ -175,6 +177,7 @@ export class AudioEngine {
 
   private build(ctx: AudioContext): void {
     this.bank = new Bank(ctx);
+    this.recorded = new Recorded(ctx);
     const gain = (v: number, to?: AudioNode): GainNode => {
       const g = ctx.createGain();
       g.gain.value = v;
@@ -307,7 +310,7 @@ export class AudioEngine {
         head = p;
       }
       head.connect(rec.ui ? this.uiVol : this.sfxWorld);
-      rec.fn(new S(ctx, this.bank!, v, t, pitch));
+      if (!this.recorded?.play(id, v, t, pitch)) rec.fn(new S(ctx, this.bank!, v, t, pitch));
       if (rec.duck) this.duck(rec.duck * clamp(gain, 0, 1), t);
     } catch (e) {
       report(e);

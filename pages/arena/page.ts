@@ -1,6 +1,9 @@
 // An arena on plain ground, with plain bodies. ?in=upper the other one  ?lv=6 his level  ?bot=1 somebody plays it  ?eat=beef-noodles
 import { SpringCamera } from '../../src/actors/camera';
 import { Mover } from '../../src/actors/mover';
+import { BodySounds } from '../../src/audio/body-sounds';
+import { AudioEngine, listenToPage, wantsSilence } from '../../src/audio/engine';
+import { fightCues } from '../../src/audio/fight-cues';
 import { Bot } from '../../src/combat/bot';
 import { feel } from '../../src/combat/feel';
 import { Fight } from '../../src/combat/fight';
@@ -42,6 +45,8 @@ ground.furnish(fieldOf(fight));
 const input = new Input(stage.canvas), cam = new SpringCamera(phys), framing = new Framing(cam, fight), kit = new Kit(fight), bot = q.get('bot') === '1' ? new Bot(fight, undefined, 1) : null, crowd = new Crowd(fight), marks = new Marks(fight), clock = new TickClock();
 bot?.holds(cam); feel(fight, cam); stage.scene.add(crowd.group, marks.group);
 const touch = touchControls(input, matchMedia('(pointer: coarse)').matches);
+const audio = new AudioEngine(matchMedia('(pointer: coarse)').matches ? 'phone' : 'desktop'), heard = new BodySounds(hero, audio);
+fightCues(fight, audio); if (wantsSilence(q, navigator.webdriver)) audio.setMuted(true); else listenToPage(audio, document, window);
 
 let bout = new Bout(data, fight, ground.floor, saved, visit.earner, city.clock), time = 0;
 const button = (text: string, act: () => void): HTMLButtonElement => { const b = document.createElement('button'); b.textContent = text; b.onclick = () => { act(); keeper.soon(); }; return b; };
@@ -75,6 +80,6 @@ void stage.run((dt) => {
   for (const a of ['x', 'y', 'z'] as const) feet[a] = Math.abs(hero.pos[a] - was[a]) > 2 ? hero.pos[a] : was[a] + (hero.pos[a] - was[a]) * clock.between;
   framing.update(dt, feet, stage.camera.aspect); cam.update(dt, feet, stage.camera.aspect, fight.fighting ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) }, input.move);
   const c = stage.camera; c.position.set(cam.eye.x, cam.eye.y, cam.eye.z); c.rotation.set(cam.look.pitch, cam.look.yaw, cam.roll, 'YXZ'); c.fov = cam.fov; c.updateProjectionMatrix();
-  crowd.draw(fight.slowed(dt), feet, cam.eye); marks.draw(); stage.shine(feet); touch(hero.hook !== null, kit.now()); say();
+  crowd.draw(fight.slowed(dt), feet, cam.eye); marks.draw(); heard.update(dt); audio.setListener(cam.eye, { x: -Math.sin(cam.look.yaw), y: 0, z: -Math.cos(cam.look.yaw) }); audio.update(dt); stage.shine(feet); touch(hero.hook !== null, kit.now()); say();
 });
 Object.assign(window, { arena: { fight, visit, get bout() { return bout; }, tick, say } });

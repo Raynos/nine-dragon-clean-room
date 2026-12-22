@@ -145,7 +145,7 @@ class ClimbPage {
     if (this.pad) this.pad.now += M.tick;
     const zip = h.zip;
     h.tick(pad, this.cam);
-    if (h.zip && !zip) this.audio.play('grapple_fire');
+    if (h.zip && !zip) { this.audio.play('grapple_fire'); this.audio.play('grapple_hit', { delay: 0.12 }); this.audio.play('grapple_zip', { delay: 0.18, volume: 0.8 }); }
     this.back.tick(M.tick / h.pace);
     if (!this.bot) { this.moves.tick(); this.hints.tick(M.tick / h.pace); }
     // (put somewhere else: nothing to draw between there and here)
