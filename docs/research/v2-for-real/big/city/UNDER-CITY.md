@@ -63,6 +63,23 @@ can fall on it or take its hold away.
 | Temple Street, court, Kitchen Line  | 220  | 3,773 | falls   |
 | Foundry west with the old railway   | 227  | 8,130 | falls   |
 
+**The counts of five districts do not hold until their next storm.** The lowest
+walls stand on strips of concrete. Those strips followed the curve of the cliff,
+but the walls stand square to the front of their bay. Where a street bends, 38
+walls stood partly or wholly beside their strips. The tester did not notice: the
+walls found their hold on the floor and the rock. The cliff check found it on 22
+December.
+
+| District                     | Lowest walls | Beside their strip |
+|------------------------------|--------------|--------------------|
+| Kitchen Line                 | 16           | 16                 |
+| Temple Street                | 12           | 12                 |
+| Foundry                      | 20           | 5                  |
+| Sparrow Town, one row        | 11           | 3                  |
+| Wall beside the Red Door     | 5            | 2                  |
+
+A wall counts as beside it when less than 80% of it lies over the strip.
+
 **Red Door and its neighbours have a stricter test**, because the story brings
 that house down: shaken five times, nothing falls, hardest place 85% or less.
 The block meets it with its open doors and its stair: 5 of 5 at 81% (a lintel on

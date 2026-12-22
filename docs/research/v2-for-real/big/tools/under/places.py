@@ -34,7 +34,8 @@ def tubeshaft(b,h0,h1,L,D,col=BRICK,bands=4.,skip='',pillar=0.):
         if k not in skip: b.box(u,m,d,s,0,col)
     y=h0+2.
     while y<h1-.5:
-        for u,d,s in ((0,.06,(L,.35,.12)),(0,D-.06,(L,.35,.12)),(-L/2+.06,D/2,(.12,.35,D)),(L/2-.06,D/2,(.12,.35,D))): b.box(u,y,d,s,0,tuple(v*.6 for v in col))
+        for k,u,d,s in (('f',0,.06,(L,.35,.12)),('b',0,D-.06,(L,.35,.12)),('l',-L/2+.06,D/2,(.12,.35,D)),('r',L/2-.06,D/2,(.12,.35,D))):
+            if k not in skip: b.box(u,y,d,s,0,tuple(v*.6 for v in col))      # no ring where the wall is left open: it hung across 36 doorways, 1.73 m over the floor
         y+=bands
     x,_,z=b.p(0,0,D/2); r=max(L,D)/2+.4; rock(x-r,x+r,b.y+h0,b.y+h1,z-r,z+r)
 def stairs(b,u0,d0,h0,h1,run,w,axis='d',col=(.17,.16,.15)):
@@ -86,7 +87,7 @@ def first_gate(rd,RY):
             if rn.random()<.5: life.shutter(b,1.2,1.9,.1,2.5,.06)
             else: b.box(1.2,1.6,.05,(1.5,1.3,.08),12,(.035,.04,.05)); [b.rod((1.2+k*.3,.95,.12),(1.2+k*.3,2.25,.12),.014,3,IRON) for k in range(-2,3)]
             rn.choice((life.plant,life.bucket,life.crates,life.stool,life.bike))(b,.2 if not blue else 2.,.55)
-            b.box(.2,3.6,.35,(.7,1.4,.12),12,rn.choice([(.16,.05,.05),(.05,.13,.12),(.15,.12,.05)]))                       # signs, all dead
+            b.box(.2,3.6,.35,(.7,1.4,.12),12,rn.choice([(.10,.035,.035),(.03,.07,.066),(.09,.075,.035)]))                    # signs, all dead
         if q%2: s.wire((-W/2,h+3.8,d+1),(W/2,h+3.9,d+1),.01,.25); [s.box(-W/2+.8+k*.62,h+3.2-rn.random()*.12,d+1,(.44,.8,.03),14,rn.choice(life.RAG)) for k in range(8)]
     e_=Bay(s.at,s.y-F,RY+90,dd,rn); m=D0+L; e_.box(0,3.2,m+.2,(W+.8,8.,.4),3,IRON); e_.box(0,.03,m-2.,(W,.04,4.),7,(.02,.02,.025)); e_.ball(-1.2,2.6,m-1.6,(.10,.14,.10),13,PALE,1.5); e_.lamp(-1.2,2.6,m-1.6,PALE,9.,26.)      # black water at the bottom, and a ghost lamp over it, by the second gate
     g_=Bay(s.at,s.y-F*.5,RY+90,dd,rn); m=D0+4*(ST_+FL_)+ST_+2.5; g_.rod((.5,7.1,m),(.5,4.6,m),.012,12,IRON); g_.ball(.5,4.45,m,(.10,.14,.10),13,PALE,1.5); g_.lamp(.5,4.2,m,PALE,6.,18.);      # from the roof, over the middle: beside a wall it lit one sign so brightly that nobody saw the stair
@@ -191,7 +192,7 @@ def burial(s=1260.,u0=-1.,d1=30.):
     top=Bay(lambda u,d:at(u0+u,24.95+d),Y1,yw,dd,rn); cave(top,2.5,2.8,d1-24.95,WETROCK,'fb'); top.lamp(0,2.3,3.4,WARM,3.,9.); top.ball(0,2.45,3.4,(.07,.10,.07),13,WARM,3.)
     # the shaft and its pillar
     c=Bay(lambda u,d:at(u0+S_/2+u,d1+d),Y0,yw,dd,rn); T=S_+W; H=Y1-Y0+3.4; tubeshaft(c,-.3,H,T,T,(.20,.185,.165),dy*4,'f',S_-W); c.box(W/2+.2,H/2,-.2,(S_+.4,H,.4),0,(.20,.185,.165)); c.box(-S_/2,(2.8+Y1-Y0)/2,-.2,(W,Y1-Y0-2.8,.4),0,(.20,.185,.165)); c.box(0,H/2,T/2,(S_-W,H,S_-W),0,(.185,.17,.15)); c.box(0,H+.2,T/2,(T+.8,.4,T+.8),0,WETROCK)
-    C=[(u0,d1+W/2),(u0,d1+W/2+S_),(u0+S_,d1+W/2+S_),(u0+S_,d1+W/2)]; ids=[]
+    C=[(u0,d1+W/2),(u0,d1+W/2+S_),(u0+S_,d1+W/2+S_),(u0+S_,d1+W/2)]; ids=[]; f.dress((u0-1.2,u0+1.2),(d1-.6,d1+.3),(Y1-.05,Y1+.02),0,(.17,.16,.145),dist=dd)      # a worn sill, 2 cm high, where the passage meets the first landing
     for k in range(M+1): (u,d),y=C[k%4],Y1-k*dy; ids.append(f.box('slab',f'{g}.land{k}',(u-W/2,u+W/2),(d-W/2,d+W/2),(y-.35,y),on='rock',mat=0,col=(.19,.18,.165),g=g,dist=dd,walk=True))
     for k in range(M):
         (ua,da),(ub,db_)=C[k%4],C[(k+1)%4]; y=Y1-(k+1)*dy; eu,ed=(ub-ua)/S_,(db_-da)/S_; lo,hi=(ub-eu*W/2,db_-ed*W/2),(ua+eu*W/2,da+ed*W/2)
