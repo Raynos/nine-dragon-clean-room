@@ -15,7 +15,7 @@ import { doorway, type Swing } from '../doors/doors';
 import { aerial, airBox, cage, homeBalcony, leanTo, tank } from '../doors/hanging';
 import { awning, awningFrame, type AwningCloth } from '../green/awning';
 import { Rock, cliff } from '../green/cliff';
-import { bananas } from '../green/goods';
+import { bananas, type Heaped } from '../green/goods';
 import { Green } from '../green/green';
 import { bougainvillea, climber, leafPot } from '../green/plants';
 import { line, poles } from '../green/washing';
@@ -29,6 +29,7 @@ import { basket, carton, cliffRail, gasBottle, handcart, plasticCrate, stack, st
 export interface Ask {
   seed: number; /** metres along the wall, held between what the part allows */ wide?: number; /** metres up or down, for what has a height of its own: a door's hole, a pipe's length, how far a climber hangs */ high?: number;
   /** lit, and open where one can go in. Shut and dark if left out */ open?: boolean; /** what a shop sells */ trade?: Trade; /** an awning's cloth, and how far it stands out from the wall: 2.3 to 2.8 m by its seed if left out */ cloth?: AwningCloth; reach?: number; /** the other end of a line or of lanterns, from the part's own place */ to?: V3; /** which board: an id out of src/look/signs.ts */ sign?: string;
+  /** a whole stall: its table alone, .74 m high, for goods that somebody else lays on it */ bare?: boolean; /** a broken stall: what lies in it; its seed says if left out */ sells?: Heaped;
   /** it may stand out no farther than this from the wall under HEAD (m). What cannot is not drawn, and `hang` says false */ out?: number;
 }
 /** a stall keeps its table's edge .1 m inside what it may stand out */
@@ -66,8 +67,8 @@ export const PARTS = {
   pot: { from: 'middle of its foot', size: [.5, .5, .6], draw: (b, o) => (o.seed % 4 ? leafPot : bougainvillea)(b.leaves, b.walls, { seed: o.seed, size: o.high ?? .55, near: 1 }) },
   rail: { from: 'middle of its foot', size: [4, .15, 1.1], wide: [1, 12], draw: (b, o) => cliffRail(b.walls, { seed: o.seed, long: o.wide }) },
   // on the ground
-  stall: { from: 'middle of its back, on the ground', size: [2.7, 1, 1.1], wide: [1.6, 4], draw: (b, o) => { const deep = deepOf(o); b.at([0, 0, deep / 2], 0, () => stall(b.walls, { seed: o.seed, wide: o.wide, deep, near: 1 }, b.goods)); } },
-  stallDown: { from: 'as the stall: middle of its back, on the ground', size: [2.7, 1, .7], wide: [1.6, 4], draw: (b, o) => stallDown(b.walls, b.goods, { seed: o.seed, wide: o.wide, deep: deepOf(o) }) },
+  stall: { from: 'middle of its back, on the ground', size: [2.7, 1, 1.1], wide: [1.6, 4], draw: (b, o) => { const deep = deepOf(o); b.at([0, 0, deep / 2], 0, () => stall(b.walls, { seed: o.seed, wide: o.wide, deep, near: 1, bare: o.bare }, b.goods)); } },
+  stallDown: { from: 'as the stall: middle of its back, on the ground', size: [2.7, 1, .7], wide: [1.6, 4], draw: (b, o) => stallDown(b.walls, b.goods, { seed: o.seed, wide: o.wide, deep: deepOf(o), sells: o.sells }) },
   stallIce: { from: 'the same; the one he falls into: ice, fish and red glass', size: [2.7, 1, .7], wide: [1.6, 4], draw: (b, o) => stallDown(b.walls, b.goods, { seed: o.seed, wide: o.wide, deep: deepOf(o), ice: true }) },
   basket: { from: 'its middle, on the ground', size: [.56, .56, .4], draw: (b, o) => basket(b.walls, { seed: o.seed, full: (['garlic', 'oranges', 'mangoes', 'greens', 'lid'] as const)[o.seed % 5], near: 1 }, b.goods) },
   bananas: { from: 'the cord they hang on', size: [.4, .4, .7], draw: (b, o) => bananas(b.goods, { seed: o.seed, near: 1 }) },
