@@ -30,6 +30,7 @@ export interface AirOpts {
   solids: readonly Turned[]; lamps: readonly Source[]; districts?: readonly District[]; clock?: number; weather?: keyof typeof WEATHER; phone?: boolean; without?: ReadonlySet<string>;
   /** where people light a lamp when the street loses its power, at most 16 */
   hands?: readonly P3[];
+  /** the height of the middle of the wide grid (light.ts): 0 without it */ middle?: number;
   /** the height of the wet floor to mirror for an eye at this height, or null */
   floor?: (eye: number) => number | null;
 }
@@ -43,7 +44,7 @@ export class CityAir {
   private readonly wet = uniform(1); private readonly floor: (eye: number) => number | null;
 
   constructor(renderer: THREE.WebGPURenderer, scene: THREE.Scene, o: AirOpts) {
-    const has = (p: AirPart): boolean => !o.without?.has(p), { phone = false } = o, light = (this.light = new CityLight(renderer, o.solids, [...o.lamps, ...handLamps(o.hands ?? [])], { phone, parts: { grid: has('grid'), near: has('near') } }));
+    const has = (p: AirPart): boolean => !o.without?.has(p), { phone = false } = o, light = (this.light = new CityLight(renderer, o.solids, [...o.lamps, ...handLamps(o.hands ?? [])], { phone, middle: o.middle, parts: { grid: has('grid'), near: has('near') } }));
     scene.add(light); this.floor = o.floor ?? (() => 0);
     this.power = new Power(renderer, o.districts ?? []); light.power = this.power.now;
     this.hands = o.hands?.length ? new Hands(scene, o.hands) : null;

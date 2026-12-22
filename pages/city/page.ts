@@ -8,36 +8,21 @@
 import { Seen } from '../../src/far/seen';
 import { press } from '../../src/core/sheet';
 import { Hud } from '../../src/move/hud';
-import { withDrawn, type DrawnFile } from '../../src/page/drawn';
+import { builtCity, fetchCity, waterOf } from '../../src/page/city-file';
 import { Page } from '../../src/page/engine';
 import { PARTS } from '../../src/page/parts';
-import { cityOf, type CityFile } from '../../src/page/pieces';
-import { waterSheet, watersOf } from '../../src/page/water';
+import { waterSheet } from '../../src/page/water';
 import { settings } from '../../src/ui/settings';
 import { Day } from './day';
-import type { CityLightFile } from './hours';
 import { cityWalls } from './look';
 import { FloorMap } from './map';
 import now from './now.json';
 import places from './places.json';
 
 const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T, q = new URLSearchParams(location.search), wait = $('wait');
-interface Packed { city: CityFile; drawn: DrawnFile; seen: string | null; /** its colours, 0xrrggbb, each the root of the light it gives back */ palette?: number[]; light?: CityLightFile }
-
-/** The file, unpacked. It says how far it is, for whoever waits on a slow line */
-async function fetched(): Promise<Packed> {
-  const name = now.file.split('/').pop()!, from = (import.meta.env.DEV && q.get('from')) || '../films', answer = await fetch(`${from}/${name}`);
-  if (!answer.ok || !answer.body) throw new Error(`the city's file answered ${answer.status}`);
-  let got = 0; const count = new TransformStream<Uint8Array<ArrayBuffer>, Uint8Array<ArrayBuffer>>({ transform(part, on) { got += part.length; wait.textContent = `Loading the city: ${Math.min(99, Math.round((100 * got) / now.bytes))}%`; on.enqueue(part); } });
-  // (a server may have unpacked it on the way: then it starts with a brace, not with the two bytes of gzip)
-  const [peek, all] = answer.body.pipeThrough(count).tee(), first = (await peek.getReader().read()).value, packed = first?.[0] === 0x1f && first[1] === 0x8b;
-  return await new Response(packed ? all.pipeThrough(new DecompressionStream('gzip')) : all).json() as Packed;
-}
-
 async function boot(): Promise<void> {
-  const file = await fetched(); wait.textContent = 'Building the city'; await new Promise((r) => setTimeout(r));
-  file.city.spots = places.map(({ id, name, at: [x, y, z], facing }) => ({ id, name, at: { x, y: y + 0.05, z }, facing: (facing * Math.PI) / 180 }));
-  const wet = (file.city.land as { water?: Parameters<typeof waterSheet>[0] }).water ?? [], built = withDrawn({ ...cityOf(file.city), catches: { waters: watersOf(wet) } }, file.city, file.drawn);
+  const file = await fetchCity(now, (import.meta.env.DEV && q.get('from')) || '../films', (k) => { wait.textContent = `Loading the city: ${Math.min(99, Math.round(100 * k))}%`; }); wait.textContent = 'Building the city'; await new Promise((r) => setTimeout(r));
+  const wet = waterOf(file), built = builtCity(file, places);
   if (built.dropped.length) console.warn(`${built.dropped.length} pieces are not in it`, built.dropped.slice(0, 5));
   const seen = file.seen && q.get('far') !== 'all' ? new Seen(Uint8Array.from(atob(file.seen), (c) => c.charCodeAt(0))) : null;
   const day = new Day(file.light, new Set(q.get('without')?.split(','))); if (q.get('hour') === 'noon') day.now = 'noon';

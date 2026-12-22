@@ -65,7 +65,7 @@ export type MakeLook = (renderer: THREE.WebGPURenderer, scene: THREE.Scene, came
 
 export class Drawing implements CellMeshes {
   readonly scene = new THREE.Scene();
-  readonly camera = new THREE.PerspectiveCamera(60, 1, NEAR, 900);
+  readonly camera: THREE.PerspectiveCamera;
   readonly sun = new THREE.DirectionalLight(0xfff0dd, 3);
   readonly fill = new THREE.HemisphereLight(0xbfd4e6, 0x6a6058, 1.5);
   readonly sunFrom = new THREE.Vector3(26, 52, 30);
@@ -80,7 +80,8 @@ export class Drawing implements CellMeshes {
   bytes = 0;
   get held(): number { return (this.shared?.stats.bytes ?? 0) + (this.farShared?.stats.bytes ?? 0); }
 
-  constructor(readonly renderer: THREE.WebGPURenderer, tier: Tier) {
+  constructor(readonly renderer: THREE.WebGPURenderer, tier: Tier, camera?: THREE.PerspectiveCamera) {
+    this.camera = camera ?? new THREE.PerspectiveCamera(60, 1, NEAR, 900);
     const haze = new THREE.Color(0x93a4b1), s = this.scene;
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -156,6 +157,8 @@ export class Drawing implements CellMeshes {
     const c = this.camera; c.position.set(eye.x, eye.y, eye.z); c.rotation.set(pitch, yaw, roll, 'YXZ');
     if (c.fov !== fov || c.near !== near) { c.fov = fov; c.near = near; c.updateProjectionMatrix(); }
   }
+  /** the ground is left: what it holds on the card goes */
+  dispose(): void { this.shared?.dispose(); this.farShared?.dispose(); this.shared = this.farShared = null; this.material.dispose(); this.own.far?.dispose(); this.sun.dispose(); this.sizes.clear(); }
   draw(): void { if (this.own.draw) this.own.draw(this.renderer, this.scene, this.camera); else this.renderer.render(this.scene, this.camera); }
 }
 const AT = new THREE.Matrix4();

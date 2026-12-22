@@ -75,6 +75,9 @@ export class Day {
     return { material, light: (feet) => { (this.he.value as THREE.Vector3).set(feet.x, feet.y + 1.1, feet.z); this.follow(feet); }, draw: () => this.dark!.render() };
   };
 
+  /** the city is left: its pictures and passes go */
+  dispose(): void { this.light.dispose(); this.suns.dispose(); this.sun.dispose(); this.dark?.dispose(); this.dark = null; }
+
   set(name: keyof typeof HOURS): void {
     const h = HOURS[name]; this.now = name; const put = (u: N, v: readonly number[]): void => { (u.value as THREE.Color).setRGB(v[0]!, v[1]!, v[2]!); };
     for (const [u, v] of [[this.sunColour, h.sun], [this.sky, h.sky], [this.ground, h.ground], [this.zenith, h.zenith], [this.skyline, h.skyline], [this.glow, h.glow], [this.strip, h.strip], [this.under, h.under]] as const) put(u, v);

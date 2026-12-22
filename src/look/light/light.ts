@@ -37,7 +37,7 @@ class CityLightNode extends (THREE as N).AnalyticLightNode {
 import { cameraViewMatrix } from '../tsl';
 const cameraView = (): N => cameraViewMatrix;
 
-export interface LightOpts { phone?: boolean; most?: number; parts?: Partial<Record<'grid' | 'near', boolean>> }
+export interface LightOpts { phone?: boolean; /** the height of the wide grid's middle, m: 0 without it */ middle?: number; most?: number; parts?: Partial<Record<'grid' | 'near', boolean>> }
 
 export class CityLight extends THREE.Light {
   readonly grids: Grids; readonly near: Near; private readonly worker: Worker;
@@ -65,13 +65,13 @@ export class CityLight extends THREE.Light {
   }
   /** ms of the last bake of each grid, in the worker, and of the slowest write here */
   readonly took = { fine: 0, coarse: 0, write: 0, bakes: 0 };
-  private busy = false; private stale = { fine: true, coarse: true }; private want: [number, number, number] = [0, 0, 0]; private waiting: (() => void)[] = [];
+  private readonly mid: number; private busy = false; private stale = { fine: true, coarse: true }; private want: [number, number, number] = [0, 0, 0]; private waiting: (() => void)[] = [];
 
   constructor(renderer: THREE.WebGPURenderer, public solids: readonly Turned[], public lamps: readonly Source[], o: LightOpts = {}) {
     super(0xffffff, 1);
     this.parts = { grid: true, near: true, ...o.parts };
     const size = o.phone ? PHONE : { fine: FINE, coarse: COARSE }, list = pack(lamps); this.burns = new Float32Array(lamps.length).fill(1); this.grids = new Grids(renderer, size.fine, size.coarse);
-    this.near = new Near(list, (l) => this.send({ do: 'round', lamps: l }), o.most ?? (o.phone ? 12 : NEAREST));
+    this.mid = Math.round((o.middle ?? 0) / size.coarse.cell); this.near = new Near(list, (l) => this.send({ do: 'round', lamps: l }), o.most ?? (o.phone ? 12 : NEAREST));
     this.worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
     this.quick = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
     this.worker.onmessage = this.quick.onmessage = ({ data }) => {
@@ -87,6 +87,8 @@ export class CityLight extends THREE.Light {
   private send(q: Ask): void { if (q.do !== 'round' && q.do !== 'roofs') this.worker.postMessage(q); if (q.do !== 'bake') this.quick.postMessage(q); }
   /** the hour, the power or the walls changed: both grids are made again, one after the other */
   again(): void { this.stale = { fine: true, coarse: true }; }
+  /** other lamps, and other things in their way: a part of the city has come in or gone. Both grids are made again */
+  relit(solids: readonly Turned[], lamps: readonly Source[]): void { const list = pack(lamps), boxes = upright(solids), { fine: { block: fine }, coarse: { block: coarse } } = this.grids; this.solids = solids; this.lamps = lamps; this.burns = new Float32Array(lamps.length).fill(1); this.open = null; this.near.set(list); this.worker.postMessage({ do: 'open', fine, coarse, boxes, lamps: list } satisfies Ask); this.quick.postMessage({ do: 'open', fine, coarse, boxes, lamps: list, quick: true } satisfies Ask); this.again(); }
   /** boxes went or came inside `where` (low x, y, z, high x, y, z) */
   rebuilt(solids: readonly Turned[], where: readonly number[]): void { this.solids = solids; this.send({ do: 'boxes', boxes: upright(solids), where }); this.near.forget(where); this.again(); }
 
@@ -102,7 +104,7 @@ export class CityLight extends THREE.Light {
     if (this.busy) return;
     const which = this.stale.coarse && !coarse.busy && (!coarse.low || !this.stale.fine || this.took.bakes % 2) ? 'coarse' : this.stale.fine && coarse.low !== null && !fine.busy ? 'fine' : null; if (!which) return;
     this.stale[which] = false; this.busy = true;
-    this.send({ do: 'bake', which, low: which === 'fine' ? this.want : [-c.nx / 2, -c.ny / 2, -c.nz / 2], power: this.power.slice(), sun: this.sun, burns: this.burns });
+    this.send({ do: 'bake', which, low: which === 'fine' ? this.want : [-c.nx / 2, this.mid - c.ny / 2, -c.nz / 2], power: this.power.slice(), sun: this.sun, burns: this.burns });
   }
   private airy: { sky: Uint8Array; low: readonly number[] } | null = null;
   /** how much sky stands open round a place, 0 to 1 (`Baker.airy`): 0.6 in a sunny street, 0.2 in a covered walk high over a drop, 0.07 at its bottom. 0 before the grids are in */

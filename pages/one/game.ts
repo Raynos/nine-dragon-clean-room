@@ -43,6 +43,9 @@ const NONE: FightControls = { move: { x: 0, y: 0 }, isHeld: () => false, heldFor
 const WALK = new Set(['attack', 'heavy', 'fire', 'aim', 'ultimate', 'sweep', 'rise', 'reversal', 'holster']);
 const walks = (c: FightControls): FightControls => ({ get move() { return c.move; }, isHeld: (a) => !WALK.has(a) && c.isHeld(a), heldFor: (a) => (WALK.has(a) ? 0 : c.heldFor(a)), consume: (a, t) => !WALK.has(a) && c.consume(a, t) });
 
+/** Ground that comes in round him as he goes, and is not all there from the start (src/zone/city) */
+export interface Comes { place: Place; nav: Nav; /** is the ground there in yet? */ ready(p: Vec): boolean; /** before each tick. False: what he could touch in it is not in yet, and time stands still */ tick(hero: Carrier): boolean }
+
 export class OneGame implements PlayedGame {
   readonly phys: Physics; readonly place: Place; readonly hero: Carrier; readonly fight: Fight; readonly cam: SpringCamera; readonly rides: Rides; readonly deck: Deck | null; readonly marks: Readonly<Record<string, Mark>>;
   readonly kit: Kit; readonly back: Back; readonly sounds: HisSounds; readonly ways: Ways | null; readonly him: Hero; zhen?: Hero; armed = true; readonly extras = new Set<Extra>(); moves: (() => void) | null = null; aboard: (() => boolean) | null = null;
@@ -51,16 +54,16 @@ export class OneGame implements PlayedGame {
   private readonly foes = new Map<Foe, FoeBody>(); /** bodies of men who are gone, for the next of their kind. New ones at every try filled the page until it stood still: whatever lights a body keeps it */ private readonly spare: FoeBody[] = []; private readonly worn = new WeakMap<Foe, Parameters<Game['wears']>[1]>(); private readonly shown = new Set<Parameters<Game['wears']>[1]>();
   private readonly blur = new SteelBlur(); private readonly contact: Contact; private readonly looked = { x: 0, y: 0 }; private hooks = new CarHooks();
 
-  private constructor(readonly id: string, readonly screen: Screen, readonly view: Scenery, readonly parts: PlaceParts, phys: Physics, readonly drift: Drift, readonly input: Input, readonly told: Told, start: Mark, made?: Parts) {
+  private constructor(readonly id: string, readonly screen: Screen, readonly view: Scenery, readonly parts: PlaceParts, phys: Physics, readonly drift: Drift, readonly input: Input, readonly told: Told, start: Mark, made?: Parts, private readonly comes?: Comes) {
     this.phys = phys; this.marks = parts.marks; this.lowest = Math.min(...Object.values(parts.marks).map((m) => m.at.y)); const { ground } = parts, spawn = { ...start.at };
-    this.place = new Place(phys, { solids: ground.solids, veils: parts.lens ?? [], anchors: ground.anchors ?? [], updrafts: ground.updrafts ?? [], labels: [], spawn });
+    this.place = comes?.place ?? new Place(phys, { solids: ground.solids, veils: parts.lens ?? [], anchors: ground.anchors ?? [], updrafts: ground.updrafts ?? [], labels: [], spawn });
     this.rides = new Rides(phys, ground.rides ?? []); const own = this.rides.get('roof') ?? null;
     this.hero = new Carrier(this.place, spawn, start.facing, ground.catches); this.hero.umbrella = false; this.cam = new SpringCamera(phys);
-    this.deck = own ? new Deck(own, 0, CABLE_CAR.roof) : null; this.ways = own ? null : new Ways(phys); this.ways?.look(parts.box);
+    this.deck = own ? new Deck(own, 0, CABLE_CAR.roof) : null; this.ways = own || comes ? null : new Ways(phys); this.ways?.look(parts.box);
     for (const [ride, h] of Object.entries(ground.hooks ?? {})) this.hooks.add(this.rides.get(ride), h);
     this.way = new WayBack(this.hero, this.rides.rides);
     let all: DeckFight | null = null;
-    this.fight = new Fight({ place: this.place, hero: this.hero, level: told.level, seed: `one ${id}`, nav: (this.deck ?? this.ways) as Nav, aboard: () => !!all?.aboard || !!this.aboard?.(), moved: () => { this.moves?.(); this.cam.ease(this.rides.tick(this.hero)); all?.moved(); this.hooks.moved(); this.way.tick(); } });
+    this.fight = new Fight({ place: this.place, hero: this.hero, level: told.level, seed: `one ${id}`, nav: (comes?.nav ?? this.deck ?? this.ways) as Nav, ready: comes && ((p) => comes.ready(p)), aboard: () => !!all?.aboard || !!this.aboard?.(), moved: () => { this.moves?.(); this.cam.ease(this.rides.tick(this.hero)); all?.moved(); this.hooks.moved(); this.way.tick(); } });
     this.way.fight = this.fight;
     if (this.deck) all = new DeckFight(this.fight, this.deck);
     this.hooks.give(this.hero); // (the fight has its own to give, and sets them first)
@@ -72,7 +75,13 @@ export class OneGame implements PlayedGame {
   }
   static async open(id: string, screen: Screen, parts: PlaceParts, drift: Drift, input: Input, told: Told, mark: string): Promise<OneGame> {
     const [phys, view, made] = await Promise.all([Physics.create(), screen.scene(id, parts, told.phone, drift), heroParts()]);
-    const game = new OneGame(id, screen, view, parts, phys, drift, input, told, parts.marks[mark], made);
+    return OneGame.dressed(new OneGame(id, screen, view, parts, phys, drift, input, told, parts.marks[mark], made));
+  }
+  /** a place whose ground comes in as he goes: it brings its own picture and its own ground */
+  static async over(id: string, screen: Screen, view: Scenery, parts: PlaceParts, comes: Comes, drift: Drift, input: Input, told: Told, mark: string): Promise<OneGame> {
+    return OneGame.dressed(new OneGame(id, screen, view, parts, comes.place.phys, drift, input, told, parts.marks[mark], await heroParts(), comes));
+  }
+  private static async dressed(game: OneGame): Promise<OneGame> {
     await Worn.on(game.him, 'ren-tao', { close: true }).then((w) => { game.head = w; }).catch((e: unknown) => { console.warn('his finished head does not come:', e); }); return game;
   }
   get scene(): Scenery['scene'] { return this.view.scene; }
@@ -110,7 +119,7 @@ export class OneGame implements PlayedGame {
   /** So far under the roof he is gone (m): nobody watches him fall for eight seconds. And a fight on the roof does not find him on the platform behind
    *  the car or in its cabin: after seven seconds there he stands on the roof again, as far from the men as it goes */
   private falls(): void {
-    const { deck, hero, fight } = this; if (hero.dead) return; if (!deck) { if (offTheEdge(hero, this.lowest, this.parts.gone)) hero.die(hero.drop); return; } const y = deck.point(0, 0).y;
+    const { deck, hero, fight } = this; if (hero.dead || this.comes) return; /* (ground that is not in yet is no abyss: there he falls until he lands) */ if (!deck) { if (offTheEdge(hero, this.lowest, this.parts.gone)) hero.die(hero.drop); return; } const y = deck.point(0, 0).y;
     if (!hero.grounded) { if (!hero.hook && hero.pos.y < y - UNDER) hero.die(hero.drop); return; }
     this.low = fight.fighting && hero.pos.y < y - 1 ? this.low + M.tick : 0; if (this.low < 7) return; this.low = 0;
     const men = fight.foes.filter((f) => f.alive), far = (z: number): number => { const p = deck.point(0, z); return Math.min(...men.map((f) => Math.hypot(f.pos.x - p.x, f.pos.z - p.z))); };
@@ -121,6 +130,7 @@ export class OneGame implements PlayedGame {
   /** one tick; `p`: what is played now */
   tick(p: Playing | null, still: boolean): void {
     const { fight, input, hero, was } = this, hands = still ? 'none' : p?.hands ?? 'all'; Object.assign(was, hero.pos);
+    if (this.comes && !this.comes.tick(hero)) { fight.phys.step(); return; }
     input.rangedMode = false; fight.thumb = input.device === 'touch'; fight.shield = hands !== 'all' || hero.dead; // (a blow on a man who has fallen to his death would count as his defeat)
     fight.tick(hands === 'none' ? NONE : hands === 'walk' ? this.walk : input, this.cam); fight.fighter.drawn = 'melee';
     if (mayFall(still ? null : p, this.filmed)) this.falls();

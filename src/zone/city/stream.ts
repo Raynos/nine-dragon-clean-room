@@ -1,0 +1,64 @@
+// The planned city under a game: its cells come in round him and go again behind him, the far ones are drawn beyond them, and nobody
+// is ever in a cell that is not there. What pages/city does with a page of its own (src/page/engine.ts), for a game that has the
+// page, the screen and the hero already.
+//
+// Cost: a few solids put in a tick; one draw for each cell in view, near or far, and one more for each that throws a shadow.
+import type * as THREE from 'three/webgpu';
+import type { Vec } from '../../core/hook';
+import { Physics, type BoxCol } from '../../core/physics';
+import { Place } from '../../core/place';
+import { cellMid, cellOf, type CellId } from '../../core/space';
+import { CellStream } from '../../core/stream';
+import { FarView, showsFar } from '../../far/far';
+import type { Seen } from '../../far/seen';
+import { Cells, type Mesh, type PageCell } from '../../page/cells';
+import { Drawing, type MakeLook } from '../../page/draw';
+import type { Built } from '../../page/ground';
+import type { Tier } from '../../render/tier';
+import { M } from '../../metrics';
+import type { Ways } from '../../ways/bundle';
+import { TileNav } from '../../ways/nav';
+import { inside, type Box, type Card } from './district';
+
+const meets = (id: CellId, { min, max }: Box): boolean => { const c = cellMid(id), h = M.cellSize / 2; return (['x', 'y', 'z'] as const).every((a) => c[a] - h < max[a] && c[a] + h > min[a]); };
+interface Him { pos: Vec; vel: Vec; grounded: boolean; dead: boolean }
+
+export class CityGround {
+  readonly place: Place; readonly nav = new TileNav(); readonly stream: CellStream; readonly far: FarView<Mesh>;
+  /** boxes whose plain pieces are not drawn: a district has its own look there (dress.ts) */
+  private readonly hidden = new Map<string, readonly Box[]>();
+  private readonly bare = (b: BoxCol): boolean => { for (const all of this.hidden.values()) for (const box of all) if (inside(b, box)) return true; return false; };
+  hides(card: Card, yes: boolean): void {
+    if (!card.covers?.length) return; if (yes) this.hidden.set(card.id, card.covers); else this.hidden.delete(card.id);
+    for (const id of this.cells.ids) if (this.drawing.has(id) && card.covers.some((b) => meets(id, b))) this.drawing.again(id, this.cells.make(id, (b) => this.phys.absent(b) || this.bare(b)));
+  }
+  /** s the game has stood still for ground that was late */ get late(): number { return this.stream.heldFor; }
+  private constructor(readonly phys: Physics, readonly cells: Cells, readonly drawing: Drawing, seen: Seen | null, ways: Ways | null) {
+    this.place = new Place(phys);
+    this.stream = new CellStream(this.place, { has: (id) => cells.has(id), load: async (id) => cells.make(id, (b) => phys.absent(b) || this.bare(b)) }, {
+      add: (id, data) => { drawing.add(id, data as PageCell); this.far.isNear(id, true); const t = ways?.tile(id); if (t) this.nav.put(id, t); },
+      remove: (id) => { this.far.isNear(id, false); drawing.remove(id); this.nav.drop(id); },
+    });
+    this.far = new FarView({ ids: cells.ids, make: (id) => cells.make(id, (b) => phys.isGone(b.of ?? '') || !showsFar(b)).mesh }, drawing.far, seen);
+    for (const id of ways?.ids ?? []) this.nav.gates(id, ways!.gates(id));
+  }
+  static async open(built: Built, look: MakeLook, o: { renderer: THREE.WebGPURenderer; camera: THREE.PerspectiveCamera; tier: Tier; seen: Seen | null; ways: Ways | null }): Promise<CityGround> {
+    const drawing = new Drawing(o.renderer, o.tier, o.camera); await drawing.use(look, o.tier);
+    return new CityGround(await Physics.create(), new Cells(built), drawing, o.seen, o.ways);
+  }
+
+  /** once a tick, before anybody moves. False: ground he could touch is missing, and time stands still */
+  tick(h: Him): boolean { this.stream.tick(h.pos, h.vel, h); this.nav.work(); return !this.stream.holds(h.pos, h.vel); }
+  /** he has left the city: its ground and all that is drawn of it go. It can't be opened again after that */
+  end(): void { this.drawing.dispose(); this.phys.world.free(); }
+  /** is the ground there in? */
+  ready(p: Vec): boolean { return this.stream.ready(cellOf(p.x, p.y, p.z)); }
+  /** everything worth having round a spot, before he is put there. `s`: longer than that nobody waits */
+  async round(at: Vec, s = 12): Promise<void> {
+    const him: Him = { pos: at, vel: { x: 0, y: 0, z: 0 }, grounded: true, dead: false }, from = performance.now();
+    for (;;) {
+      this.tick(him); this.phys.step(); this.far.look(at); const [here, all] = this.stream.around(at);
+      if (here >= all && !this.far.counts.missing || performance.now() - from > s * 1000) return; await new Promise((r) => setTimeout(r));
+    }
+  }
+}
