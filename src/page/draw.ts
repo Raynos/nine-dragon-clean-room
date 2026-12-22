@@ -12,6 +12,7 @@ import type { CellId } from '../core/space';
 import type { RoomStorey } from '../core/rooms';
 import type { CellMeshes } from '../core/stream';
 import { SharedMeshes } from '../draw/shared';
+import type { FarMeshes } from '../far/far';
 import type { Tier } from '../render/tier';
 import { joinMesh, type Mesh, type PageCell } from './cells';
 
@@ -48,6 +49,8 @@ export function toGeometry(m: Mesh): THREE.BufferGeometry {
 export interface Look {
   /** for the joined mesh of every cell, all in shared buffers: the attributes are position, normal, and tone (vec4, the tone in x, 0 to 1 for 0 to 255) */
   material?: THREE.Material;
+  /** and for the cells beyond those (left out: the same). Same attributes */
+  far?: THREE.Material;
   /** once a frame, before it is drawn: where he stands */
   light?(feet: Vec): void;
   /** in place of renderer.render */
@@ -70,11 +73,12 @@ export class Drawing implements CellMeshes {
   private own: Look = {};
   /** made with the first piece, when the material is known */
   private shared: SharedMeshes | null = null;
+  private farShared: SharedMeshes | null = null;
   private readonly sizes = new Map<string, { triangles: number; bytes: number }>();
   /** triangles and bytes of the cells and rooms that are in (the shared buffers hold more: Drawing.held) */
   triangles = 0;
   bytes = 0;
-  get held(): number { return this.shared?.stats.bytes ?? 0; }
+  get held(): number { return (this.shared?.stats.bytes ?? 0) + (this.farShared?.stats.bytes ?? 0); }
 
   constructor(readonly renderer: THREE.WebGPURenderer, tier: Tier) {
     const haze = new THREE.Color(0x93a4b1), s = this.scene;
@@ -102,6 +106,16 @@ export class Drawing implements CellMeshes {
     const id = `rooms ${building}`, r = storeys[0]; if (!r) { this.take(id); return; }
     this.put(id, joinMesh(storeys.flatMap((s) => s.boxes), undefined, [(r.min.x + r.max.x) / 2, (r.min.y + r.max.y) / 2, (r.min.z + r.max.z) / 2]));
   }
+
+  /** the cells beyond (src/far): the same material, without shadows either way */
+  readonly far: FarMeshes<Mesh> = {
+    add: (id, m) => {
+      if (!this.farShared) { this.farShared = new SharedMeshes(this.own.far ?? this.material); this.scene.add(this.farShared.group); }
+      if (m.idx.length) this.farShared.add(id, toGeometry(m), AT.makeTranslation(...m.at));
+    },
+    remove: (id) => this.farShared?.remove(id),
+    show: (id, on) => { if (this.farShared?.has(id)) this.farShared.show(id, on); },
+  };
 
   private put(id: string, m: Mesh): void {
     this.take(id); if (!m.idx.length) { this.sizes.set(id, { triangles: 0, bytes: 0 }); return; }

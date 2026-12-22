@@ -178,6 +178,7 @@ export class Physics {
   }
   hasCell(id: CellId) { return this.cells.has(id); }
   loadedCells(): CellId[] { return [...this.cells.keys()]; }
+  bodiesOf(id: CellId): number[] { return [...this.cells.get(id)?.values() ?? []].map((b) => b.handle); }
 
   /** The world stamp of a cell, or null before it was first built. A save records the stamp of its cell. */
   stamp(id: CellId): string | null { return this.stamps.get(id) ?? null; }

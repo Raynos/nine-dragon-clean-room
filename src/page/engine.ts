@@ -17,13 +17,15 @@ import { CellStream } from '../core/stream';
 import { M } from '../metrics';
 import { Back } from '../move/back';
 import { Climber } from '../move/climber';
+import { FarView, showsFar } from '../far/far';
+import type { Seen } from '../far/seen';
 import { FrameGovernor, TickClock } from '../render/frames';
 import { fullRatio, pickTier, type Tier } from '../render/tier';
 import { touchControls } from '../ui/touch';
 import type { Ways } from '../ways/bundle';
 import { TileNav } from '../ways/nav';
 import { Body } from './body';
-import { Cells, type PageCell } from './cells';
+import { Cells, type Mesh, type PageCell } from './cells';
 import { Drawing, type MakeLook } from './draw';
 import type { Built, Station } from './ground';
 import { Parts } from './parts';
@@ -36,11 +38,15 @@ export interface Options {
   look?: MakeLook;
   /** this ground's routes, made beforehand (tools/ways.mjs): a tile is in `page.nav` while its cell is in */
   ways?: Ways;
+  /** which cells show from where, made beforehand (tools/seen.mjs). Without it every far cell in view is drawn */
+  seen?: Seen;
 }
 
 export class Page {
   readonly stream: CellStream;
   readonly rooms: RoomStream;
+  /** the city beyond the cells that are in */
+  readonly far: FarView<Mesh>;
   readonly hero: Climber;
   /** dying, and standing again */
   readonly back: Back;
@@ -71,9 +77,10 @@ export class Page {
   private constructor(readonly canvas: HTMLCanvasElement, readonly built: Built, readonly cells: Cells, readonly phys: Physics, readonly place: Place, readonly drawing: Drawing, readonly tier: Tier, start: Station, o: Options) {
     const cost = this.parts;
     this.stream = new CellStream(place, { has: (id) => cells.has(id), load: async (id) => cost.time('load', () => cells.make(id, (b) => phys.absent(b))) }, {
-      add: (id, data) => { drawing.add(id, data as PageCell); const t = o.ways?.tile(id); if (t) this.nav.put(id, t); },
-      remove: (id) => { drawing.remove(id); this.nav.drop(id); this.drawn(`cell ${id}`); },
+      add: (id, data) => { drawing.add(id, data as PageCell); this.far.isNear(id, true); const t = o.ways?.tile(id); if (t) this.nav.put(id, t); },
+      remove: (id) => { this.far.isNear(id, false); drawing.remove(id); this.nav.drop(id); this.drawn(`cell ${id}`); },
     });
+    this.far = new FarView({ ids: cells.ids, make: (id) => cells.make(id, (b) => phys.isGone(b.of ?? '') || !showsFar(b)).mesh }, drawing.far, o.seen ?? null);
     this.rooms = new RoomStream(phys, built.rooms ?? [], {
       add: (r) => { this.stale.add(`house ${r.of}`); for (const c of cells.holding('room', r.id)) this.stale.add(`cell ${c}`); },
       remove: (r) => { for (const c of cells.holding('room', r.id)) this.stale.add(`cell ${c}`); this.stale.add(`house ${r.of}`); },
@@ -126,6 +133,9 @@ export class Page {
   private readonly floors: (() => void)[] = [];
   private readonly waits: { left: Set<string>; done: () => void }[] = [];
   private changed(of: string): Promise<void> {
+    const min = { x: Infinity, y: Infinity, z: Infinity }, max = { x: -Infinity, y: -Infinity, z: -Infinity };
+    for (const c of this.cells.holding('of', of)) { this.far.again(c); for (const b of this.cells.solid(c).boxes) if (b.of === of) { const r = b.rot ? Math.hypot(b.hx, b.hy, b.hz) : 0; for (const [a, h] of [['x', b.hx], ['y', b.hy], ['z', b.hz]] as const) { min[a] = Math.min(min[a], b[a] - (r || h)); max[a] = Math.max(max[a], b[a] + (r || h)); } } }
+    if (max.x > min.x) this.far.gap(min, max);
     const left = new Set<string>(); for (const c of this.cells.holding('of', of)) if (this.drawing.has(c)) { this.stale.add(`cell ${c}`); left.add(`cell ${c}`); }
     if (this.stale.has(`house ${of}`)) left.add(`house ${of}`);
     return left.size ? new Promise((done) => { this.waits.push({ left, done }); }) : Promise.resolve();
@@ -178,6 +188,7 @@ export class Page {
     });
     parts.time('body', () => this.body.draw(hero, feet, dt * slow, cam.heroShown));
     parts.time('logic', () => { for (const f of this.frames) f(dt, feet); });
+    parts.time('load', () => this.far.look(cam.eye));
     drawing.look(cam.eye, cam.look.yaw, cam.look.pitch, cam.roll, cam.fov); drawing.light(feet);
     parts.time('draw', () => drawing.draw());
     this.drawTouch(hero.hook !== null);
