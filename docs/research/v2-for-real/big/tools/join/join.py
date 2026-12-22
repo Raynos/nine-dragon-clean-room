@@ -101,7 +101,7 @@ def seams(P,shapes):
 def shared_words(A):
     """city/look.c writes whole words on its signs, and the under city's patch puts its own words into those very lines. When the skeleton has changed them since, the patch would stop: then its lines about words are left out of the copy, and its puddles and rooms stay"""
     s=open(A+'/patch_ts.py').read(); look=open(A+'/look.c').read(); l=s.split('\n'); w=[i for i,v in enumerate(l) if v.startswith('    for a,b in (("') and 'wglyph(' in v]
-    if not w: return False
+    if not w or '# real words' not in s: return False      # the newer patch puts its words behind the shared ones, and needs no help
     if len(w)==1 and all(look.count(p)==1 for p,_ in ast.literal_eval(l[w[0]].split(' in ',1)[1].split(': assert')[0])): return False      # it fits
     cut=[i for i,v in enumerate(l) if v.startswith('    a=" static V SUN,SC,SKT,SKH;"')]+w
     if len(cut)!=2 or s.count("if '# real words' not in t:")!=1: sys.exit('patch_ts.py has changed: look at shared_words() again')
