@@ -34,7 +34,7 @@ export const WU = {
   /** she stands so far behind the middle of the live row; and the end of her pole comes so far this side of it when she leans out */ home: 3, ends: 2.4,
   /** s that the row behind him is live for, after its second of singing */ live: 1.9,
   /** her warning, her rest after a thrust, and her breath before the next (s): at first, and with the last foot of the pole */ wind: [0.95, 0.72], open: [1.35, 1.05], breath: [4.4, 3.2],
-  /** a thrust that hits him leaves her open for so much less: to take it is no way to stay near */ hit: 0.8,
+  /** a thrust that hits him leaves her open for so much less: to take it is no way to stay near */ hit: 0.66,
   /** a thrust turned aside leaves her open for so long (s) */ turned: 1.7,
   /** her push (m/s for 0.16 s: 1.8 m), and what it takes (against an ordinary blow) */ push: 11, mul: 0.36,
   /** so far from the middle of the row (m) a cut with still feet is an Inch */ line: 2.7,

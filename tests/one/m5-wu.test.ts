@@ -57,6 +57,9 @@ describe('Foreman Wu', () => {
     const b = await played(3, (x) => { let next = 0, there = false; return () => { x.look.yaw = 0; there ||= to(x, 0, x.wu.frontZ + 1.1); x.hand.move.x = x.hand.move.y = 0; if (!there) to(x, 0, x.wu.frontZ + 1.1); if (x.t > next) { x.hand.tap('attack'); next = x.t + 0.2; } }; }, 60);
     expect(b.wu.state).not.toBe('won');
   }, 60_000);
+  it('does not fall to somebody who stands right and cuts, but never answers her pole, however quick he is', async () => {
+    for (const late of [0.15, 0.3, 0.5]) { const b = await played(1, (x) => ordinary(x, { heeds: 0, late }), 100); expect(b.wu.state, `${late} s late`).not.toBe('won'); }
+  }, 90_000);
   it('hurts nobody who only stands and looks to death within half a minute', async () => {
     const b = await played(4, (x) => () => { to(x, 0, x.wu.frontZ + 2.2); }, 30); expect(b.wu.state).toBe('on');
   }, 60_000);
