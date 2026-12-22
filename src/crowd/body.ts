@@ -200,7 +200,7 @@ export class Body {
     }
     doll.solve();
     const pace = Math.hypot(st.vel.x, st.vel.z);
-    if (this.own && !this.now && pace > 0.4) gait(doll, this.habit);
+    if (this.own && !this.now && pace > 0.4) gait(doll, this.habit, anim.stoop);
     if (this.own && !this.now && pace < 0.05) stance(doll, this.habit, this.t, this.pose);
     if (this.own) { carry(doll, this.habit, this.t, this.pose); doll.solve(); }
     // (one pose goes over into the next: from the one they had a moment ago)
