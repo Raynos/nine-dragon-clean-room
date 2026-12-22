@@ -10,6 +10,7 @@ import type { Wear } from '../../../pages/one/stage';
 import type { Vec } from '../../core/hook';
 import type { Solid } from '../../core/place';
 import { SharedMeshes } from '../../draw/shared';
+import { tilesOf } from '../../draw/tiles';
 import { goodsMaterial, goodsSheets } from '../../look/green/goods';
 import { rockMaterial, rockSheets } from '../../look/green/cliff';
 import { awningMaterial, awningSheets, clothMaterial, clothSheet, leafMaterial, leafSheet, type Leaves } from '../../look/green/leaf-material';
@@ -105,8 +106,8 @@ export class Dress {
   private async make({ look = { shapes: {} }, things = [] }: Looks, slowly: boolean, own: In['own'], moves: In['moves']): Promise<THREE.Group> {
     const g = new THREE.Group(), { wear: { dirt, rooms } } = this.city, { now } = this, one = new THREE.Matrix4(), shapes = Object.values(look.shapes), pieces = new SharedMeshes(this.skin, { shadow: true, vertices: 400_000, indices: 900_000 }); g.add(pieces.group); own.push(pieces);
     let since = performance.now(); const breath = async (): Promise<void> => { if (!slowly || performance.now() - since < 4) return; await new Promise((r) => { setTimeout(r, 16); }); since = performance.now(); };
-    const mesh = (q: THREE.BufferGeometry, by: THREE.Material): void => { const x = new THREE.Mesh(q, by); x.castShadow = x.receiveShadow = true; g.add(x); };
-    for (const [name, s] of Object.entries(look.shapes)) if (s.triangles) { pieces.add(name, s.build(), one); await breath(); }
+    const mesh = (q: THREE.BufferGeometry, by: THREE.Material): void => { for (const part of tilesOf(q, 80)) { const x = new THREE.Mesh(part, by); x.castShadow = x.receiveShadow = true; g.add(x); } };
+    for (const [name, s] of Object.entries(look.shapes)) if (s.triangles) for (const [i, part] of tilesOf(s.build(), 32).entries()) { pieces.add(i ? `${name} ${i}` : name, part, one); await breath(); }
     for (const [i, v] of (look.movers ?? []).entries()) { const m = new THREE.Matrix4(); v.at(0, m); pieces.add(`mover ${i}`, v.shape.build(), m); shapes.push(v.shape); moves.push((s) => { v.at(s, m); pieces.move(`mover ${i}`, m); }); }
     if (look.green?.triangles) { mesh(look.green.build(), await this.kit('leaves', async () => this.wind(leafMaterial(await leafSheet(), { calm: 0 })))); await breath(); }
     if (look.cloth?.triangles) { mesh(look.cloth.build(), await this.kit('cloth', async () => this.wind(clothMaterial(await clothSheet())))); await breath(); }

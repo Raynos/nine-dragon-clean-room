@@ -1,0 +1,22 @@
+// A street cut into tiles: no triangle is lost or moved, each tile keeps to its place, and what is small stays whole.
+import * as THREE from 'three/webgpu';
+import { expect, test } from 'vitest';
+import { tilesOf } from '../../src/draw/tiles';
+
+/** a strip of `n` squares of 1 m along x, with a normal in bytes as the leaves have it */
+function strip(n: number): THREE.BufferGeometry {
+  const g = new THREE.BufferGeometry(), p: number[] = [], normal: number[] = [], index: number[] = [];
+  for (let i = 0; i <= n; i++) for (const z of [0, 1]) { p.push(i, i * .1, z); normal.push(0, 127, i % 100, 0); }
+  for (let i = 0; i < n; i++) index.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
+  g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(normal), 4, true)); g.setIndex(index); return g;
+}
+const triangles = (g: THREE.BufferGeometry): string[] => { const { position: at, normal } = g.attributes, i = g.index!.array, out: string[] = []; for (let t = 0; t < i.length; t += 3) out.push([0, 1, 2].map((k) => { const v = i[t + k]!; return [at!.getX(v), at!.getY(v), at!.getZ(v), normal!.array[v * 4 + 2]].map((q) => q!.toFixed(3)).join(); }).join(' ')); return out; };
+
+test('every triangle is in one tile and one only, with its own corners', () => {
+  const whole = strip(95), tiles = tilesOf(whole, 20); expect(tiles.length).toBe(5);
+  expect(tiles.flatMap(triangles).sort()).toEqual(triangles(whole).sort());
+});
+test('a tile is no larger than it should be, and keeps the kind of its numbers', () => {
+  for (const t of tilesOf(strip(95), 20)) { t.computeBoundingBox(); expect(t.boundingBox!.max.x - t.boundingBox!.min.x).toBeLessThanOrEqual(21); expect(t.attributes.normal!.array).toBeInstanceOf(Int8Array); expect(t.attributes.normal!.normalized).toBe(true); }
+});
+test('what fits into one tile comes back as it is', () => { const g = strip(8); expect(tilesOf(g, 20)[0]).toBe(g); });
