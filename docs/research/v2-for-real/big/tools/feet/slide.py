@@ -202,12 +202,12 @@ def look(c, r, drawn, rock):
             q['pushed'] = [dict(by=o, force=f_.tolist()) for o, f_ in sorted(sums.items(), key=lambda t_: -math.hypot(t_[1][0], t_[1][2]))[:3]]
         q['say'] = say; also = [i_ for p in P for i_ in by.get(p, ())]; q['held'] = bool(also); free.append(q)
     for p, J in by.items():
-        J = np.array(J); V = faces(n[J], w[J]); best = (0., 0., 0., 0)
+        J = np.array(J); V = faces(n[J], w[J]); best = (0., 0., 0., 0, np.zeros(3))
         for up, k in V:
             T = F[:, J[k]].sum(1); e = T@up; h = np.linalg.norm(T-e[:, None]*up, axis=1); pull = np.maximum(-e, 0); slip = np.maximum(h-mu[J].min()*np.maximum(e, 0), 0); z = np.hypot(pull, slip); i = int(z.argmax())
-            if z[i] > best[0]: best = (float(z[i]), float(pull[i]), float(slip[i]), i)
+            if z[i] > best[0]: best = (float(z[i]), float(pull[i]), float(slip[i]), i, -T[i]/1000)
         hold = socket(drawn(ids[p]), rock) if best[0] > SMALL else 0.; kind = 'anchored' if c.anchor[j[J]].any() else 'cast' if (c.jt[j[J]] == 0).any() else 'cable' if c.cab[j[J]].any() else 'pinned'
-        tied.append(dict(id=ids[p], how=kind, at=(c.jp[j[J]]*w[J][:, None]).sum(0)/w[J].sum(), area=float(w[J].sum()), pull=best[1]/1000, push=best[2]/1000, load=r.names[best[3]], into=hold, bond=best[0]/max(hold, 1e-9), say='friction does' if best[0] <= SMALL else 'let in' if best[0] <= BOND*hold else 'too little let in' if hold > .05 else 'nothing drawn'))
+        tied.append(dict(id=ids[p], how=kind, at=(c.jp[j[J]]*w[J][:, None]).sum(0)/w[J].sum(), area=float(w[J].sum()), pull=best[1]/1000, push=best[2]/1000, force=[round(float(v), 3) for v in best[4]], load=r.names[best[3]], into=hold, bond=best[0]/max(hold, 1e-9), say='friction does' if best[0] <= SMALL else 'let in' if best[0] <= BOND*hold else 'too little let in' if hold > .05 else 'nothing drawn'))
     return sorted(free, key=lambda q: -q['share']/q['limit']), sorted(tied, key=lambda q: -math.hypot(q['pull'], q['push']))
 
 
