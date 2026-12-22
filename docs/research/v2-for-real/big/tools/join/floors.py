@@ -25,7 +25,7 @@ PLACES=[('the start square','1 15',r'^zero\.',-3,5),('Night Market, upper hall',
 # halls that stand on bare ground: he has to stand under the hall's roof, on ground joined to the start. Place: names of the roofs, lowest and highest y of that ground
 HALLS={'Hum Street, switch hall':(r'^d\.switch\.roof\d',-188,-183),'the gate and the hearth':(r'^d\.hearth\.roof\d|^d\.gate\.head$',-188,-183)}
 EDGE={'west':[(-248,0,z) for z in range(-245,250,5)],'east':[(248,0,z) for z in range(-245,250,5)],'north':[(x,0,-248) for x in range(-245,250,5)],'south':[(x,0,248) for x in range(-245,250,5)]}
-SPOTS={'the storm doors':(r'^storm\.leaf',(16.5,0.,83.4)),'the old stair, the first shut gate at its foot':(r'^d\.terrace',(179.3,-166.3,32.8)),'the dark street, its gate under the east cliff':(r'^d\.shut\.Ebowl\d+\.head',(120.,-186.,42.)),'the Carp':(r'^u\.carp\.[34]\.top',(-190.5,75.,-24.5))}      # no floor of its own name, but doors on somebody else's street, steps that are only painted, or a floor whose middle is taken: what has to be drawn, and where he stands
+SPOTS={'the storm doors':(r'^storm\.leaf',(16.5,0.,83.4)),'the old stair, the first shut gate at its foot':(r'^d\.terrace',(179.3,-166.3,32.8)),'the dark street, its gate under the east cliff':(r'^d\.shut\.Ebowl\d+\.head',(120.,-186.,42.)),'the Carp':(r'^u\.carp\.[34]\.top',(-186.8,75.,-23.8))}      # no floor of its own name, but doors on somebody else's street, steps that are only painted, or a floor whose middle is taken: what has to be drawn, and where he stands
 HID=r'^(d\.nave|supper)\.'; LEAF=r'^d\.nave\.leaf\d*$'
 def leaf(q,X,K,home,inside):
     """does this shut door part the ground of the start from the ground inside? X, K: cells and the ground each belongs to"""
