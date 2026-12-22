@@ -60,7 +60,12 @@ export function findLip(phys: Physics, feet: Vec, dx: number, dz: number, lo: nu
       nx = face.nx / l; nz = face.nz / l;
       if (nx * dx + nz * dz > -0.42) continue;
       x = feet.x + dx * face.t; z = feet.z + dz * face.t;
-    } else { x = hit.witness1.x; z = hit.witness1.z; }
+    } else {
+      // (no face, because he is under the thing and not in front of it: the top of a thin floor over his head is no lip)
+      const head = feet.y + 2 * BODY_C;
+      if (lipY > head && phys.cast(feet.x, head, feet.z, 0, 1, 0, lipY + 0.1 - head, SOLID)) continue;
+      x = hit.witness1.x; z = hit.witness1.z;
+    }
     const lip: Lip = { x, y: lipY, z, nx, nz, stand: null, collider: hit.collider };
     // in the open in front of it?
     if (!fits(phys, x + nx * OFF_WALL, Math.min(feet.y, lipY - 0.3), z + nz * OFF_WALL)) continue;
