@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T04:39:45.723858+00:00",
+  "updated": "2026-12-22T04:40:46.008669+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -5727,10 +5727,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-carp-moon-gallery",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-glass-market-lantern-lock-mullion-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-carp-moon-gallery"
+      ]
     },
     {
       "id": "glass-market.shopping-bag-stack",
@@ -25637,10 +25640,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-span-shop-stairs",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-span-rain-ledger-landing-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-span-shop-stairs"
+      ]
     },
     {
       "id": "ultra-south-span-shop-stairs.kingfisher-bullnose-riser",
@@ -29246,6 +29252,39 @@
     }
   ],
   "packs": [
+    {
+      "name": "Lantern-Lock • Glass Market window mullion",
+      "desc": "Four-bay cast-bronze T-profile frame with recessed gasket seats, rear service clips, pierced corners and an original kiln-blue carp medallion. Original exact outer envelope and axes; no glass packed into the deliberately open sockets. Five material draws at three independently verified detail tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-glass-market-lantern-lock-mullion-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-glass-market-lantern-lock-mullion-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-glass-market-lantern-lock-mullion-v2-2.webp",
+        "previews/ultra-glass-market-lantern-lock-mullion-v2-3.webp",
+        "previews/ultra-glass-market-lantern-lock-mullion-v2-4.webp",
+        "previews/ultra-glass-market-lantern-lock-mullion-v2-5.webp",
+        "previews/ultra-glass-market-lantern-lock-mullion-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Rain Ledger Landing • South Span drain",
+      "desc": "Lower Ward’s two-level street landing rebuilt with staggered granite, open bronze-bordered grates, original ward enamel and a centre panel that pivots for inspection. Three standalone tiers keep the old street footprint and drain depth. The reimported native sweep checked the real slot, bar and service clearances; WebGL2 plates include the original neighboring rail in a size-verified fixture.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-span-rain-ledger-landing-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-south-span-rain-ledger-landing-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-south-span-rain-ledger-landing-v2-2.webp",
+        "previews/ultra-south-span-rain-ledger-landing-v2-3.webp"
+      ]
+    },
     {
       "name": "Osmanthus Joinery • lacquered workshop shutter",
       "desc": "Coffin Row’s original shop shutter rebuilt as worn oxblood timber, three pierced hinges and a forged pull. Two independently movable banks have seven louver blades each, stable across all three LODs. Native ray tests verify actual open sightlines and a front-facing privacy pose. Exact donor rest envelope and at least 99.6% matched silhouette; standalone facade insert with no zone integration.",
