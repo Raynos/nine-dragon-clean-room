@@ -11,7 +11,7 @@ import { SFX_IDS } from '../audio/engine';
 import { loopNames, openLoop, takes } from '../sound/book';
 import { Sounds } from '../sound/play';
 import type { M1Beat } from './m1';
-import { BEDS } from './beds';
+import { BEDS, LIFT } from './beds';
 import { MADE, RATE, type MadeId } from './made';
 import { MadeAhead } from './made-ahead';
 
@@ -50,7 +50,7 @@ const ONCE: Readonly<Record<string, { gain?: number; with?: string; till?: SfxId
   duel_breath: {}, duel_touch: {}, duel_roll: {}, duel_point: {}, reel: { till: 'grapple_zip' }, 'sign-fall': { gain: 0.6, till: 'wall_fall' }, stall: { till: 'block_fall' }, boots: {},
   'lights-out': { with: 'hum-stops', till: 'blackout_down' }, bulb: { till: 'neon_buzz' }, 'lamps-on': { with: 'hum-back', till: 'blackout_up' }, grille: { till: 'wall_fall' },
   // (mission 4: three knocks from inside, and eighty-eight people clap, for a long time)
-  clapping: {},
+  clapping: { gain: 0.6 },
 };
 export const NAMES: readonly string[] = [...Object.keys(ONCE), ...Object.keys(MOMENTS)];
 
@@ -66,7 +66,7 @@ export class OneSound {
   /** when a beat of any mission begins: what that beat sounds like, or else its place */
   at(mission: string, beat: string, place: string): void {
     if (mission === 'm1') { this.beat(beat as M1Beat); return; }
-    const [mix, secs] = BEDS[mission]?.[beat] ?? BEDS[mission]?.[place] ?? [{}, 1]; for (const l of Object.keys(this.want) as Layer[]) this.want[l] = mix[l] ?? 0; this.quiet = Infinity; this.secs = secs; this.apply();
+    const [mix, secs] = BEDS[mission]?.[beat] ?? BEDS[mission]?.[place] ?? [{}, 1]; for (const l of Object.keys(this.want) as Layer[]) this.want[l] = (mix[l] ?? 0) / LIFT; this.quiet = Infinity; this.secs = secs; this.apply();
   }
   sound(id: string, at?: V): void {
     const o = ONCE[id], moment = MOMENTS[o?.with ?? id];

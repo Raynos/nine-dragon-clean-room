@@ -2,8 +2,12 @@
 // a beat sounds different from the place it is in. Mission 1 has a table of its own (sound.ts, BEATS).
 //
 // By measure: a spoken line comes out at -22 LUFS, the quietest of them at -23. All layers of a bed together stay at -33 or under, 10 below those.
+// The numbers here are reckoned from the files; what the engine adds to them comes off again in LIFT.
 import type { Mix } from './sound';
 
+/** What the page adds to a bed over a voice, by measure: the engine's two compressors lift everything that goes through them by 6.7 dB, and the voices do not go
+ *  through them; but a voice is one channel in its file and comes out of two loudspeakers, which is 3 dB for the voice */
+export const LIFT = 10 ** (4 / 20);
 export type Bed = readonly [Mix, secs: number];
 const at = (mix: Mix, secs = 2.5): Bed => [mix, secs];
 /** the stair street and the theatre's steps in heavy rain; `house`: how much of the audience comes out through the door */
