@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T05:28:11.350775+00:00",
+  "updated": "2026-12-22T05:31:43.777383+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1647,10 +1647,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical asset prototype; independent native near/mid validation; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-orchard-court",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-garden-orchard-eyes-wall-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-orchard-court"
+      ]
     },
     {
       "id": "pear-garden.fruit-harvest-basket",
@@ -4779,10 +4782,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pluvial-office",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-works-bronzewake-spillway-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pluvial-office"
+      ]
     },
     {
       "id": "rain-works.corrugated-rain-shelter",
@@ -15373,10 +15379,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/vendor-carts",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-citrus-bridge-fruit-cart-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/vendor-carts"
+      ]
     },
     {
       "id": "vendor-carts.newspaper-kiosk",
@@ -24672,10 +24681,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-lane-carpentry",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-taiping-scallop-ash-joinery-drawer-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-lane-carpentry"
+      ]
     },
     {
       "id": "ultra-willow-lane-carpentry.profiled-timber-offcuts",
@@ -26656,10 +26668,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windward-market-decor",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-west-market-saffron-flight-pennant-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windward-market-decor"
+      ]
     },
     {
       "id": "ultra-windward-market-decor.03-twin-bay-lantern",
@@ -29486,6 +29501,96 @@
     }
   ],
   "packs": [
+    {
+      "name": "Saffron Flight • market pennant",
+      "desc": "Windward’s wayfinding pennant remastered as a hanging indigo textile with 3 embroidered swallow motifs, shaped folds, a genuine open ring and separate reverse weave. Near/mid/far preserve the original envelope; an evaluated 4 s morph clip moves the hem without shifting the fixed mount. The original lantern is context only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-west-market-saffron-flight-pennant-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-west-market-saffron-flight-pennant-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-west-market-saffron-flight-pennant-v2-2.webp",
+        "previews/ultra-west-market-saffron-flight-pennant-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Taiping Ward • Scallop Ash joinery drawer",
+      "desc": "Static Willow Lane workshop drawer with an actual scooped front, clear handle bridge, real endgrain dovetail-like plugs, woven blue floor lining and independent chalk insert. Exact original footprint with new material grain and shape detail.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-taiping-scallop-ash-joinery-drawer-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-taiping-scallop-ash-joinery-drawer-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-taiping-scallop-ash-joinery-drawer-v2-2.webp",
+        "previews/ultra-taiping-scallop-ash-joinery-drawer-v2-3.webp",
+        "previews/ultra-taiping-scallop-ash-joinery-drawer-v2-4.webp",
+        "previews/ultra-taiping-scallop-ash-joinery-drawer-v2-5.webp",
+        "previews/ultra-taiping-scallop-ash-joinery-drawer-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Bronzewake Spillway • Rain Works overflow",
+      "desc": "Four jade-lined ledges, wet masonry with original faience, an actual gapped intake grate, and optional animated transmissive water over a complete dry mesh. Original installation envelope; 3 verified runtime tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-works-bronzewake-spillway-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-rain-works-bronzewake-spillway-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rain-works-bronzewake-spillway-v2-2.webp",
+        "previews/ultra-rain-works-bronzewake-spillway-v2-3.webp",
+        "previews/ultra-rain-works-bronzewake-spillway-v2-4.webp",
+        "previews/ultra-rain-works-bronzewake-spillway-v2-5.webp",
+        "previews/ultra-rain-works-bronzewake-spillway-v2-6.webp",
+        "previews/ultra-rain-works-bronzewake-spillway-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Pear Garden • Orchard Eyes 08 windowed stone wall",
+      "desc": "Exact-footprint Pear Orchard Court remaster: dressed limestone and inset mortar, four open sea-green ceramic cash lights physically seated into both sill and lintel, thirty shaped roof pans and a raised kiln stamp. Three reimported LODs, 808 true optical through-rays per tier, matching original archived donor photograph. No integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-garden-orchard-eyes-wall-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pear-garden-orchard-eyes-wall-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pear-garden-orchard-eyes-wall-v2-2.webp",
+        "previews/ultra-pear-garden-orchard-eyes-wall-v2-3.webp",
+        "previews/ultra-pear-garden-orchard-eyes-wall-v2-4.webp",
+        "previews/ultra-pear-garden-orchard-eyes-wall-v2-5.webp",
+        "previews/ultra-pear-garden-orchard-eyes-wall-v2-6.webp",
+        "previews/ultra-pear-garden-orchard-eyes-wall-v2-7.webp",
+        "previews/ultra-pear-garden-orchard-eyes-wall-v2-8.webp",
+        "previews/ultra-pear-garden-orchard-eyes-wall-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Citrus Bridge • West Market Fruit Handcart",
+      "desc": "The West Market handcart remade with worn green lacquer, open spoked running gear, four fitted crates of individually shaped produce and original fictional stall art. Three standalone static tiers match the exact source envelope and local ground pivot.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-citrus-bridge-fruit-cart-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-citrus-bridge-fruit-cart-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-citrus-bridge-fruit-cart-v2-2.webp",
+        "previews/ultra-citrus-bridge-fruit-cart-v2-3.webp",
+        "previews/ultra-citrus-bridge-fruit-cart-v2-4.webp",
+        "previews/ultra-citrus-bridge-fruit-cart-v2-5.webp"
+      ]
+    },
     {
       "name": "West Market • Mercer Brocade bolt trestle",
       "desc": "Three original brocade weaves on separately posed coils, truly hollow ends, sculpted draped fringes and individual timber stays. Preserves the exact Mercer Court donor footprint. Native proof includes independent bolts removed from the uncovered rack.",
