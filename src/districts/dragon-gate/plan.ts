@@ -1,0 +1,55 @@
+// Dragon Gate Square (D1) as the street kit reads it: the fronts round the deck and the free way through it. City metres; the deck's floor is y 250.
+// The walls are the city's own (groups 369 to 385 of its file, 22 December): a front lies 3 cm before the plain wall behind it.
+//
+//   north: the gate and the neck he comes in by      west and east: a row of six houses each      middle: the opening down to the market halls
+//   south: the temple, and past the edge two houses of the next deck
+import type { Trade } from '../../look/doors/fronts';
+import type { Front, FrontDoor, StreetPlan } from '../../look/street/plan';
+
+export const FLOOR = 250;
+/** the deck, the opening in its middle and the hole of the stair down, as [x0, x1, z0, z1] */
+export const DECK = [-30.2, 32.2, 82.8, 145.2] as const, WELL = [-9, 11, 104, 124] as const, STAIR = [13.53, 19.57, 85.63, 92.37] as const;
+/** the houses on the deck: x0, x1, z0, z1 and the roof */
+export const HOUSES: Readonly<Record<string, readonly [number, number, number, number, number]>> = {
+  w1: [-27.8, -19.4, 84.7, 93.7, 256.6], w2: [-28.4, -18.8, 94.1, 103.1, 262.6], w3: [-28.4, -18.8, 104.5, 113.5, 268.6], w4: [-28.4, -18.8, 114.5, 123.5, 265.6], w5: [-28.4, -18.8, 124.5, 133.5, 271.6], w6: [-28.4, -18.8, 134.1, 143.1, 262.6],
+  e1: [21.4, 29.8, 84.7, 93.7, 259.6], e2: [20.8, 30.4, 94.1, 103.1, 256.6], e3: [20.8, 30.4, 104.5, 113.5, 265.6], e4: [20.8, 30.4, 114.5, 123.5, 271.6], e5: [20.8, 30.4, 124.5, 133.5, 262.6], e6: [20.8, 30.4, 134.1, 143.1, 268.6],
+  tea: [-17.9, -10.5, 91.1, 97.7, 259.6], corner: [12.7, 20.1, 95.1, 101.7, 262.6],
+};
+/** the temple: its hall, its upper storey, its six pillars and how high its two roofs begin */
+export const TEMPLE = { x: 1, z: 137, hall: [7.5, 4], upper: [5.7, 3.04], pillars: [[-7.7, 131.8], [1, 131.8], [9.7, 131.8], [-7.7, 142.2], [1, 142.2], [9.7, 142.2]], low: 255.2, floor: 256.4, high: 261.6 } as const;
+
+/** The city's kiosks, 3 x 2 m and 2.6 high, solid in its file: the market stands exactly there. x, z, turn */
+export const KIOSKS = [[-15, 106.5, -90], [-15, 113, -90], [-15, 120, -90], [17, 106, 90], [17, 113.4, 90], [17, 121, 90], [-6, 101.6, 180], [1.4, 101.4, 180], [9, 101.8, 180], [6.4, 88.6, -14]] as const;
+/** where people fight in the morning, and where those he has beaten will wait for him */
+export const RING = [3.4, 94.8] as const;
+
+const OUT = .03, y = FLOOR;
+const door = (id: string, at: number, open: boolean, wide = 1.2): FrontDoor => ({ id: `${id} door`, at, y: y + .05, wide, high: 2.5, open, to: open ? `dragon-gate ${id}` : undefined });
+type Side = 'e' | 'w' | 'n' | 's';
+/** the side of a house that looks east, west, north or south */
+function side(id: string, looks: Side, o: Partial<Front> = {}): Front {
+  const [x0, x1, z0, z1, top] = HOUSES[id]!, [left, right] = ({ e: [[x1 + OUT, z1], [x1 + OUT, z0]], w: [[x0 - OUT, z0], [x0 - OUT, z1]], s: [[x0, z1 + OUT], [x1, z1 + OUT]], n: [[x1, z0 - OUT], [x0, z0 - OUT]] } as const)[looks];
+  return { id: `${id} ${looks}`, left, right, foot: [y, y], top, deep: looks === 'e' || looks === 'w' ? x1 - x0 : z1 - z0, doors: [], ...o };
+}
+const shops = (id: string, looks: Side, sells: readonly Trade[], ...doors: FrontDoor[]): Front => side(id, looks, { ground: 'shops', sells, doors });
+const rail = (id: string, left: readonly [number, number], right: readonly [number, number]): Front => ({ id, kind: 'rail', left, right, foot: [y, y], top: y, deep: 0, doors: [] });
+const [wx0, wx1, wz0, wz1] = WELL, E = .1;
+
+export const PLAN: StreetPlan = {
+  id: 'dragon-gate', seed: 138, bare: true,
+  // in by the gate, past the tea house, and round the opening between its railing and the kiosks
+  way: ([[-9.2, 83.6, 5], [-4, 90, 5], [-4, 97.4, 5], [-11.55, 100.4, 3.2], [-11.55, 126.8, 4], [13.6, 126.8, 4], [13.6, 105, 4]] as const).map(([x, z, free]) => ({ at: [x, y, z] as const, free })),
+  fronts: [
+    shops('w1', 'e', ['cakes'], door('w1', 7.6, false)), shops('w2', 'e', ['noodles', 'roast'], door('w2', 4.5, true)), shops('w3', 'e', ['herbs', 'fruit'], door('w3', 1.3, false)), shops('w4', 'e', ['tailor'], door('w4', 6.8, true, 2.4)), shops('w5', 'e', ['tea', 'cakes'], door('w5', 7.8, false)), shops('w6', 'e', ['hardware'], door('w6', 1.4, true)),
+    shops('e1', 'w', ['electric'], door('e1', 1.4, false)), shops('e2', 'w', ['tea', 'noodles'], door('e2', 7.7, true)), shops('e3', 'w', ['roast', 'fruit'], door('e3', 1.3, false)), shops('e4', 'w', ['herbs', 'fish'], door('e4', 4.5, true)), shops('e5', 'w', ['hardware'], door('e5', 2, true, 2.4)), shops('e6', 'w', ['tailor', 'cakes'], door('e6', 7.7, false)),
+    // the tea house stands free: its shop looks at the square, its other sides are homes
+    shops('tea', 'e', ['tea']), shops('tea', 's', ['cakes'], door('tea', 6.2, true)), shops('corner', 's', ['noodles'], door('corner', 1.2, true)),
+    rail('well w', [wx0 - E, wz0 - E], [wx0 - E, wz1 + E]), rail('well s', [wx0 - E, wz1 + E], [wx1 + E, wz1 + E]), rail('well e', [wx1 + E, wz1 + E], [wx1 + E, wz0 - E]), rail('well n', [wx1 + E, wz0 - E], [wx0 - E, wz0 - E]),
+    rail('north w', [-29.9, 83.1], [-12.9, 83.1]), rail('north e', [-5.1, 83.1], [31.9, 83.1]), rail('south e', [26, 144.9], [8.5, 144.9]), rail('south w', [-6.5, 144.9], [-24, 144.9]),
+  ],
+};
+/** what else of the houses is seen: a tower's kind of wall, without a ground floor. [house, side] */
+export const PLAIN_SIDES: readonly (readonly [string, Side])[] = [['tea', 'n'], ['tea', 'w'], ['corner', 'n'], ['corner', 'w'], ['corner', 'e'], ['w1', 'n'], ['w1', 's'], ['e1', 'n'], ['e1', 's'], ['w6', 's'], ['e6', 's']];
+export const wallOf = (id: string, looks: Side): Front => side(id, looks);
+/** a hole in the paving? */
+export const isHole = (x: number, z: number): boolean => [WELL, STAIR].some(([x0, x1, z0, z1]) => x > x0 && x < x1 && z > z0 && z < z1);
