@@ -68,14 +68,72 @@ The tool says itself whether the Mac was quiet. To see that it blames the right 
 
 ## The new pages
 
-Processor time in milliseconds, the middle frame unless it says otherwise. Except where noted, all of
-it is one run of `tools/bench/quiet.mjs` on commit `dc36cb0f`, alone in the timing lock but **on a
-busy Mac** (load 26 to 31 on 18 cores). Take it again in the quiet window.
+Two runs of `tools/bench/quiet.mjs`, on 22 December 2026. Processor time in milliseconds, the middle
+frame unless it says otherwise.
+
+- **Window:** commit `b22b2c6b`, 05:15 to 05:20, with the other helpers' browsers and tests held
+  (`--window`). The Mac's load fell from 34 to 6. Two city testers ran beside the first part.
+- **Busy:** commit `dc36cb0f`, 04:45, alone in the timing lock, load 26 to 31.
+
+### The deep street (L1, L6)
+
+`/look/?place=gorge` with people, haze, rain, mirror and the new light, 1920 x 1200, in the window.
+
+| What                            | Full speed | Half speed |
+|---------------------------------|-----------:|-----------:|
+| Pictures a second (60 at most)  |         60 |         60 |
+| Between two pictures, worst     |       16.8 |       16.8 |
+| Processor, middle               |        2.2 |        5.0 |
+| Processor, 1 in 20              |        2.9 |        7.0 |
+
+- 107 draws and 1.66 million triangles, all passes together.
+- "Half speed" slows the processor only, not the graphics chip.
+- **The chip's share is not known.** The reading of one picture alone came out at 0.7 to 1.8 ms, less
+  than the processor needs for it, and the same with half the pixels. So it does not wait for the
+  chip, and what it says about haze and the other parts is worth nothing.
+- **So the margin may be thin.** With Chrome's limit of 60 lifted, on a busy Mac (load 41), a picture
+  took 18 to 24 ms, and 49 with four times the pixels. That reading does see the chip, but other
+  programs shared it. `quiet.mjs` now takes it for the whole street and without each part; it needs
+  a second window.
+- All that is sure: the chip needs less than 16.7 ms on this Mac. That is no promise for a laptop.
+- The street does not start with `&without=steady`.
+
+### The walk page (B8c, B8d)
+
+In the window, load 6 to 9.
+
+| Where he runs               | Draws | Frame, full | Frame, half | Draw, half |
+|-----------------------------|------:|------------:|------------:|-----------:|
+| Houses with rooms           |    33 |         1.1 |         1.9 |        0.7 |
+| Towers, far cells that show |    85 |         1.3 |         1.9 |        0.8 |
+| Towers, every far cell      |   152 |         1.3 |         2.1 |        0.9 |
+
+"Frame" is all of the page's own work: ticks, body, camera, drawing. On the busy Mac the same frames
+took 4.5, 4.4 and 5.3 at half speed.
+
+### The hero, the camera, sound and words
+
+This is what cost 7.4 in the old game at half speed, on a busy Mac. The limit for it is 2. Means, at
+half speed, in the window:
+
+| Part                          | Running | Climbing room |
+|-------------------------------|--------:|--------------:|
+| Camera                        |     0.1 |           0.0 |
+| His body, and who is with him |     0.6 |           0.9 |
+| Other people, sound, words    |     0.0 |           0.2 |
+| Together                      |     0.7 |           1.1 |
+| Together, on the busy Mac     |     1.3 |           2.3 |
+
+- Running is among the towers. In the story kit's climbing room he rides on Yun's back, so "his
+  body" is two people there.
+- **Under the limit.** The biggest part of his body is the cloth of his coat, 0.4 to 0.5.
+- The rooms play no music and have no map. Measure again when they are in.
 
 ### Drawing (B9b, B9c)
 
 Every draw is counted, shadows too. "Shared" is `src/draw/shared.ts`: one material and one set of
-buffers for many meshes.
+buffers for many meshes. **On the busy Mac.** The window ended after the first line, which took 1.9 at
+full and 3.8 at half speed there, so the others will come out lower too.
 
 | What is drawn               | Way    | Draws | Full speed | Half speed |
 |-----------------------------|--------|------:|-----------:|-----------:|
@@ -93,41 +151,12 @@ buffers for many meshes.
   draws because each shared set goes out in one call.
 - **Joining pieces further saves little (B9c):** a quarter of the draws, 0.4 less at half speed. The
   page already joins each cell into one piece and gives each building one physics body.
-- One shared material without shared buffers saves little: 6.3 of 7.6 in an earlier run.
 - Not timed yet: the real wall material and the 128 lamps in shared buffers.
-
-### The walk page (B8c, B8d)
-
-| Where he runs               | Draws | Frame, full | Frame, half | Draw, half |
-|-----------------------------|------:|------------:|------------:|-----------:|
-| Houses with rooms           |    33 |         1.9 |         4.5 |        2.1 |
-| Towers, far cells that show |    85 |         2.1 |         4.4 |        2.2 |
-| Towers, every far cell      |   152 |         2.3 |         5.3 |        2.9 |
-
-"Frame" is all of the page's own work: ticks, body, camera, drawing.
-
-### The hero, the camera, sound and words
-
-This is what cost 7.4 in the old game at half speed. The limit for it is 2. Means, at half speed:
-
-| Part                          | Running | Climbing room |
-|-------------------------------|--------:|--------------:|
-| Camera                        |     0.1 |           0.1 |
-| His body, and who is with him |     1.1 |           1.6 |
-| Other people, sound, words    |     0.0 |           0.6 |
-| Together                      |     1.3 |           2.3 |
-
-- Running is among the towers. In the story kit's climbing room he rides on Yun's back, so "his
-  body" is two people there.
-- So the 7.4 is gone. Running is under the limit; the climbing room is 0.3 over it.
-- The biggest part of his body is the cloth of his coat, 0.7 to 0.8.
-- Sound alone was 0.08 and words 0.1 to 0.3 in an earlier run outside the timing lock.
-- The rooms play no music and have no map. Measure again when they are in.
 
 ### A fight (B9d)
 
-One tick at half speed with a bot fighting, nobody dying. Physics is part of the tick. This table is
-an earlier run outside the timing lock. The run in the lock had 12 foes only, and gave 1.8.
+One tick at half speed with a bot fighting, nobody dying. Physics is part of the tick. An earlier run
+on the busy Mac, outside the timing lock. In the lock, 12 foes took 1.8.
 
 | Foes awake | Middle | 1 in 20 | Physics |
 |-----------:|-------:|--------:|--------:|
@@ -142,11 +171,12 @@ crowd or a boss push a tick over 4.
 
 ### Does it fit?
 
-Added up, not measured together, at half speed: drawing 1.9, the hero and the rest 2.3, a tick with 12
-foes 1.8. That is 6 of the 12 allowed. The crowd, the light, the real materials and a falling building
-are not in it. The proof of B9b to B9d needs one page with all of them, and there is none yet.
+Added up, not measured together, at half speed: the deep street with people and light 5.0, the hero
+and the rest 1.1, a tick with 12 foes 1.8. That is about 8 of the 12 allowed. The proof of B9b to B9d
+needs one page with all of them, and there is none yet.
 
 ```sh
-node tools/bench/quiet.mjs                 # all of the above and the look street
-node tools/bench/quiet.mjs --only draws    # or page, fight, look
+node tools/bench/quiet.mjs                 # all of the above, in the timing lock
+node tools/bench/quiet.mjs --only draws    # or look, page, fight
+node tools/bench/quiet.mjs --window        # holds the other helpers meanwhile: warn them first
 ```
