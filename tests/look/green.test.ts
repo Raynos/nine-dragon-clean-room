@@ -1,0 +1,53 @@
+// Leaves (row L12): each is a whole piece that faces the way it should, plants keep to their cost, and all of them are one mesh.
+import { describe, expect, it } from 'vitest';
+import { Green, type Kind, type Leaf, type Near } from '../../src/look/green/green';
+import sheet from '../../src/look/green/leaves.json';
+import { bougainvillea, climber, leafPot } from '../../src/look/green/plants';
+import { Shape } from '../../src/look/parts/shape';
+
+const KINDS = Object.keys(sheet.leaves) as Kind[], flat: Omit<Leaf, 'kind' | 'near'> = { at: [0, 0, 0], long: 1, yaw: 0, rise: 0, droop: 0, roll: 0, fold: 0, tint: [1, 1, 1], open: 1, sway: 1, beat: 0 };
+const leaf = (kind: Kind, near: Near): Green => { const g = new Green(); g.leaf({ ...flat, kind, near }); return g; };
+type V = [number, number, number];
+/** every triangle's area, how far it faces up by its corners' order, and whether its corners' own normals say the same */
+function faces(g: Green): { area: number; up: number; agrees: number }[] {
+  const b = g.build(), p = b.getAttribute('position'), n = b.getAttribute('normal'), i = b.index!, at = (k: number): V => [p.getX(k), p.getY(k), p.getZ(k)];
+  return Array.from({ length: i.count / 3 }, (_, t) => {
+    const [a, c, d] = [0, 1, 2].map((k) => i.getX(t * 3 + k)) as V, [A, C, D] = [at(a), at(c), at(d)], u = C.map((v, k) => v - A[k]!) as V, w = D.map((v, k) => v - A[k]!) as V;
+    const x: V = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], l = Math.hypot(...x) || 1; return { area: l / 2, up: x[1] / l, agrees: (x[0] * n.getX(a) + x[1] * n.getY(a) + x[2] * n.getZ(a)) / l };
+  });
+}
+const size = (g: Green): number => faces(g).reduce((n, f) => n + f.area, 0);
+
+describe('a leaf', () => {
+  it('has its cost by how near it is', () => { for (const kind of KINDS) expect([2, 1, 0].map((near) => leaf(kind, near as Near).triangles)).toEqual([30, 10, 2]); });
+  it('lies with its upper face up, no triangle turned over', () => {
+    for (const kind of KINDS) for (const near of [0, 1, 2] as const) for (const { area, up, agrees } of faces(leaf(kind, near))) if (area > 1e-5) { expect(up, `${kind} ${near}`).toBeGreaterThan(.99); expect(agrees, `${kind} ${near}`).toBeGreaterThan(.99); }
+  });
+  it('keeps its size when it is drawn cheaply', () => {
+    for (const kind of KINDS) { const a = size(leaf(kind, 2)); expect(a, kind).toBeGreaterThan(.2); expect(size(leaf(kind, 1)) / a, kind).toBeGreaterThan(.8); expect(size(leaf(kind, 0)) / a, kind).toBeGreaterThan(.6); expect(size(leaf(kind, 0)) / a, kind).toBeLessThan(1.15); }
+  });
+  it('stays inside its own cell of the picture', () => {
+    for (const [i, kind] of KINDS.entries()) { const uv = leaf(kind, 2).build().getAttribute('uv'); for (let k = 0; k < uv.count; k++) { expect(Math.floor(uv.getX(k) * 4), kind).toBe(i % 4); expect(Math.floor((1 - uv.getY(k)) * 3), kind).toBe(Math.floor(i / 4)); } }
+  });
+});
+
+const PLANTS: Record<string, [(g: Green, s: Shape, seed: number, near: Near) => void, Record<Near, number>]> = {
+  'pot of leaves': [(g, s, seed, near) => leafPot(g, s, { seed, near }), { 2: 1900, 1: 700, 0: 30 }],
+  bougainvillea: [(g, s, seed, near) => bougainvillea(g, s, { seed, near }), { 2: 18_500, 1: 8000, 0: 300 }],
+  climber: [(g, _, seed, near) => climber(g, { seed, near, wide: 3, drop: 2, flowers: seed % 3 / 4 }), { 2: 45_000, 1: 34_000, 0: 8000 }],
+};
+describe('plants', () => {
+  for (const [name, [draw, most]] of Object.entries(PLANTS)) it(`${name}: within its cost, whole numbers only, and the cheap one as large`, () => {
+    for (let seed = 1; seed <= 12; seed++) {
+      const box = ([0, 1, 2] as const).map((near) => { const g = new Green(); draw(g, new Shape(), seed, near); expect(g.triangles, `${near} ${seed}`).toBeLessThanOrEqual(most[near]); const b = g.build(); expect(Array.from(b.getAttribute('position').array).every(Number.isFinite)).toBe(true); return b.boundingBox!; });
+      for (const k of ['x', 'y', 'z'] as const) for (const b of box.slice(0, 2)) expect(Math.abs((b.max[k] - b.min[k]) / (box[2]!.max[k] - box[2]!.min[k]) - 1), `${k} ${seed}`).toBeLessThan(.45);
+    }
+  });
+  it('hangs where it is told and never through the wall behind it', () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      const g = new Green(); climber(g, { seed, near: 0, wide: 3, drop: 2 }); const b = g.build(), p = b.getAttribute('position'); expect(b.boundingBox!.min.y).toBeLessThan(-1.1); expect(b.boundingBox!.min.y).toBeGreaterThan(-3);
+      let inside = 0; for (let i = 0; i < p.count; i++) if (p.getY(i) < -.15 && p.getZ(i) < -.12) inside++; expect(inside / p.count, `${seed}`).toBeLessThan(.01);
+    }
+  });
+  it('is the same again from the same seed', () => { const make = (): ArrayLike<number> => { const g = new Green(); climber(g, { seed: 5, near: 0, wide: 2, drop: 1 }); return g.build().getAttribute('position').array; }; expect(make()).toEqual(make()); });
+});

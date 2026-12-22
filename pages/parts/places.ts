@@ -13,6 +13,7 @@ import { rooms } from './rooms';
 import { dice } from '../../src/look/stand/street';
 import type { Place } from './stage';
 import { corner } from './corner';
+import { green } from './green';
 
 export interface Shown { place: Place; title: string; words: string; next?: Record<string, string> }
 const studio = (s: Shape, wide: number, deep: number, high = 4): void => {
@@ -79,6 +80,8 @@ export const PLACES: Record<string, (ask: URLSearchParams) => Shown> = {
     for (let i = 0; i < n; i++) { const t = new Shape(); t.at([(i - (n - 1) / 2) * gap, 0, 0], 0, () => draw[part]!(t, from + i)); shapes[`${part} ${i}`] = t; says.push(cost(t)); }
     const y = { cage: 1.35, leaves: 1.35, pink: 1.35, vines: 2.4, awning: 1.9 }[part] ?? .7; return { title: `Market: ${part}`, words: says.join('\n'), next: Object.fromEntries(Object.keys(draw).map((k) => [k, `?show=market&part=${k}`])), place: { shapes, solids: [...floor, [[-20, 0, -1.6], [20, 5, -1.25]]], hour: 13, exposure: .8, spots: { all: { eye: [zoom * .25, y + zoom * .36, zoom], at: [0, y, 0], fov: 55 }, near: { eye: [-gap / 2 + gap * .1, y + zoom * .16, zoom * .42], at: [-gap / 2, y, 0], fov: 55 }, corner: { eye: [-6.2, 4.6, 5.6], at: [-3.2, 2.6, .6], fov: 42 } } } };
   },
+  // leaves (row L12): the sunny street's distances, new or as they were (?side=today), on the same walls in the same sun
+  green,
   // one bridge, pier, arch, rail or gallery, with what it does for a player in words
   ways(ask) {
     const n = Math.max(0, Math.min(WAYS.length - 1, Number(ask.get('n') ?? 0))), k = WAYS[n]!, s = ask.has('far') ? new Rough(LEAST.far) : new Shape(), ground = new Shape(), high = k.sort === 'bridge' || k.sort === 'ring', up = high ? 4.2 : 0; studio(ground, 24, 5, 12); let h = { stand: [] as unknown[], hang: [] as unknown[], hide: [] as unknown[] };

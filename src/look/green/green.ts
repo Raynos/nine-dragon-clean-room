@@ -1,0 +1,82 @@
+// Leaves (row L12). All that grows in a place is drawn into one mesh with one material (leaf-material.ts), so a plant more is no
+// draw more. A leaf is a solid piece of its own outline, folded along its middle and bent, never a see-through card: nothing is
+// drawn twice behind it. Its picture is one of twelve painted leaves (leaves.webp), its outline is measured from it (leaves.json).
+//
+//   28 bytes a corner: place 12, normal 4, picture 4, tint and openness 4, wind, roundness and gloss 4. 
+//   Triangles a leaf: 30 close to the lens, 10 across a street, 2 from about 15 m on.
+import * as THREE from 'three/webgpu';
+import type { V3 } from '../parts/shape';
+import sheet from './leaves.json';
+
+export type RGB = readonly [number, number, number];
+/** 0 from 15 m on, 1 across the street, 2 within 4 m of the lens */
+export type Near = 0 | 1 | 2;
+export type Kind = 'pothos' | 'young' | 'old' | 'rubber' | 'small' | 'long' | 'heart' | 'ivy' | 'bract' | 'pale' | 'dry' | 'yellow';
+interface Cut { /** its cell in the sheet: left, bottom, width, height in 0 to 1 */ cell: number[]; /** from stem to tip: how high, and where its left edge, middle and right edge are, all in heights of the leaf */ rows: number[][]; /** the lowest point left and right of the stem */ lobes: number[] }
+const CUTS = sheet.leaves as unknown as Record<Kind, Cut>, PLAIN = sheet.plain as unknown as readonly [number, number];
+/** how much each kind shines: petals and dead leaves are paper */
+const GLOSS: Partial<Record<Kind, number>> = { bract: .12, pale: .1, dry: .1, yellow: .4, small: .5, heart: .45, ivy: .6 };
+/** which of its rows each fineness keeps */
+const ROWS: Record<1 | 2, readonly number[]> = { 1: [0, 2, 5, 8], 2: [0, 1, 2, 3, 4, 5, 6, 7, 8] };
+
+export interface Leaf {
+  /** where its stem ends */ at: V3; /** its length in metres */ long: number; kind: Kind; near: Near;
+  /** the way it points, in radians about the upright; and how steeply it starts, up is more than 0 */ yaw: number; rise: number;
+  /** how far it bends down to its tip (radians), how it is rolled about its own length, how sharply it is folded (0 flat) */ droop: number; roll: number; fold: number;
+  tint: RGB; /** broader (above 1) or narrower than its picture */ wide?: number;
+  /** how much of the light of the open air reaches it, 0 deep in the bush to 1 on top */ open: number;
+  /** how far the wind takes it, 0 to 1 */ sway: number; /** 0 to 1: leaves of one twig move together */ beat: number;
+  /** which way the bush faces here. The leaf is lit partly as the bush is, so that a bush has one light and one dark side */ out?: V3; /** how much so, 0 to 1 */ round?: number;
+}
+
+export class Green {
+  private p: number[] = []; private n: number[] = []; private t: number[] = []; private c: number[] = []; private w: number[] = []; private index: number[] = [];
+  private m = new THREE.Matrix4(); private readonly stack: THREE.Matrix4[] = []; private readonly v = new THREE.Vector3();
+  leaves = 0;
+  get triangles(): number { return this.index.length / 3; }
+  get points(): number { return this.p.length / 3; }
+
+  /** as Shape.at: `turn` in degrees about the upright */
+  at(where: V3, turn: number, draw: () => void): void {
+    this.stack.push(this.m.clone()); this.m.multiply(new THREE.Matrix4().compose(new THREE.Vector3(...where), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), turn * Math.PI / 180), new THREE.Vector3(1, 1, 1)));
+    try { draw(); } finally { this.m = this.stack.pop()!; }
+  }
+  private point(at: V3, n: V3, u: number, v: number, tint: RGB, open: number, sway: number, beat: number, round = 0, gloss = 0): number {
+    this.v.set(...at).applyMatrix4(this.m); this.p.push(this.v.x, this.v.y, this.v.z); this.v.set(...n).transformDirection(this.m); this.n.push(this.v.x, this.v.y, this.v.z);
+    this.t.push(u, v); this.c.push(tint[0] / 2, tint[1] / 2, tint[2] / 2, open); this.w.push(sway, beat - Math.floor(beat), round, gloss); return this.p.length / 3 - 1;
+  }
+
+  leaf(o: Leaf): void {
+    const { cell, rows, lobes } = CUTS[o.kind], keep = o.near ? ROWS[o.near] : null, cy = Math.cos(o.yaw), sy = Math.sin(o.yaw), L = o.long, cr = Math.cos(o.roll), sr = Math.sin(o.roll), k = o.out ? o.round ?? .5 : 0, out = o.out ?? [0, 1, 0]; this.leaves++;
+    const foot = rows[0]![0]!, span = 1 - foot, gloss = GLOSS[o.kind] ?? .85;
+    // the line of its middle rib: it starts at `rise` and bends down evenly
+    const rib = (v: number): { at: V3; along: V3; up: V3; side: V3 } => { const a = o.rise - o.droop * v, mid = o.rise - o.droop * v * .5, h = Math.cos(mid) * v * span * L, y = Math.sin(mid) * v * span * L, up: V3 = [-Math.sin(a) * cy, Math.cos(a), -Math.sin(a) * sy], side: V3 = [-sy, 0, cy];
+      return { at: [o.at[0] + h * cy, o.at[1] + y, o.at[2] + h * sy], along: [Math.cos(a) * cy, Math.sin(a), Math.cos(a) * sy], up: [up[0] * cr - side[0] * sr, up[1] * cr - side[1] * sr, up[2] * cr - side[2] * sr], side: [side[0] * cr + up[0] * sr, side[1] * cr + up[1] * sr, side[2] * cr + up[2] * sr] }; };
+    /** a corner: `x` across in heights of the leaf (0 the rib), `v` along, `s` the side it is on */
+    const put = (x: number, h: number, s: -1 | 0 | 1, mx: number): number => { const v = (h - foot) / span, f = rib(Math.max(0, v)), back = Math.min(0, v) * span * L, d = (x - mx) * L * (o.wide ?? 1), lift = Math.abs(d) * o.fold, at = [0, 1, 2].map((i) => f.at[i]! + f.along[i]! * back + f.side[i]! * d + f.up[i]! * lift) as unknown as V3;
+      const n = [0, 1, 2].map((i) => (f.up[i]! - f.side[i]! * s * o.fold) * (1 - k) + out[i]! * k) as unknown as V3; return this.point(at, n, cell[0]! + x * cell[3]! * sheet.shape, cell[1]! + h * cell[3]!, o.tint, o.open, o.sway * (.35 + .65 * Math.max(0, v)), o.beat, k, gloss); };
+    if (!keep) { // far: two triangles, folded along the rib, as wide as the leaf is
+      const w = rows.reduce((a, b) => b[3]! - b[1]! > a[3]! - a[1]! ? b : a), a = put(rows[0]![2]!, foot, 0, rows[0]![2]!), b = put(rows[8]![2]!, 1, 0, rows[8]![2]!), l = put(w[1]!, w[0]!, -1, w[2]!), r = put(w[3]!, w[0]!, 1, w[2]!); this.index.push(a, b, l, a, r, b); return;
+    }
+    let was: [number, number, number] | null = null; const last = keep[keep.length - 1]!;
+    for (const j of keep) { const [h, l, mid, r] = rows[j]! as [number, number, number, number], end = j === last;
+      const now: [number, number, number] = end ? (() => { const i = put(mid, 1, 0, mid); return [i, i, i]; })() : j ? [put(l, h, -1, mid), put(mid, h, 0, mid), put(r, h, 1, mid)] : [put(lobes[0]!, lobes[1]!, -1, mid), put(mid, h, 0, mid), put(lobes[2]!, lobes[3]!, 1, mid)];
+      if (was) { const [a, b, c] = was, [d, e, f] = now; if (end) this.index.push(a, b, d, b, c, d); else this.index.push(a, b, d, b, e, d, b, c, e, c, f, e); } was = now; }
+  }
+
+  /** A stem: a thin tube that moves as its leaves do, from still at its foot to `sway` at its end */
+  stem(line: readonly V3[], thick: number, tint: RGB, o: { sides?: number; sway?: number; beat?: number; open?: number } = {}): void {
+    const sides = o.sides ?? 4, n = line.length; let was: number[] | null = null;
+    for (let i = 0; i < n; i++) { const a = line[Math.max(0, i - 1)]!, b = line[Math.min(n - 1, i + 1)]!, d = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize(), x = Math.abs(d.y) > .9 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0), s = d.clone().cross(x).normalize(), u = s.clone().cross(d), q = thick * (1 - .45 * i / (n - 1)), c = line[i]!, t = i / (n - 1);
+      const now = Array.from({ length: sides }, (_, j) => { const g = j / sides * 6.2832, e = s.clone().multiplyScalar(Math.cos(g)).addScaledVector(u, Math.sin(g)); return this.point([c[0] + e.x * q, c[1] + e.y * q, c[2] + e.z * q], [e.x, e.y, e.z], PLAIN[0], PLAIN[1], tint, o.open ?? .7, (o.sway ?? 0) * t * t * .35, o.beat ?? 0); });
+      if (was) for (let j = 0; j < sides; j++) { const k = (j + 1) % sides; this.index.push(was[j]!, was[k]!, now[k]!, was[j]!, now[k]!, now[j]!); } was = now; }
+  }
+
+  build(): THREE.BufferGeometry {
+    const g = new THREE.BufferGeometry(), count = this.points, bytes = (a: number[]): Uint8Array => Uint8Array.from(a, (v) => Math.min(255, Math.max(0, Math.round(v * 255))));
+    g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3)); const n = new Int8Array(count * 4); for (let i = 0; i < count; i++) for (let k = 0; k < 3; k++) n[i * 4 + k] = Math.round(this.n[i * 3 + k]! * 127);
+    g.setAttribute('normal', new THREE.BufferAttribute(n, 4, true)); g.setAttribute('uv', new THREE.BufferAttribute(Uint16Array.from(this.t, (v) => Math.min(65535, Math.max(0, Math.round(v * 65535)))), 2, true)); g.setAttribute('aTint', new THREE.BufferAttribute(bytes(this.c), 4, true));
+    g.setAttribute('aWind', new THREE.BufferAttribute(bytes(this.w), 4, true));
+    g.setIndex(count > 65535 ? new THREE.Uint32BufferAttribute(this.index, 1) : new THREE.Uint16BufferAttribute(this.index, 1)); g.computeBoundingSphere(); g.computeBoundingBox(); return g;
+  }
+}

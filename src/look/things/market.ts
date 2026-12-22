@@ -166,7 +166,7 @@ function leaf(s: Shape, at: V3, turn: number, L: number, droop: number, c: RGB, 
 export type Near = 0 | 1 | 2;
 /** from young yellow-green to old and dark */
 const LEAF: readonly RGB[] = [[.2, .26, .03], [.12, .2, .025], [.07, .155, .02], [.045, .12, .02], [.03, .085, .022], [.022, .06, .02]];
-const potOf = (s: Shape, q: number, foot: number, fine: Near): void => turned(s, [0, 0, 0], fine ? [[q * .68, 0], [q * .95, foot * .8], [q * 1.1, foot * .8], [q * 1.14, foot * .84], [q * 1.14, foot * .97], [q * 1.1, foot], [q * .98, foot], [q * .95, foot * .9], [0, foot * .9]] : [[q * .7, 0], [q * 1.1, foot], [0, foot]], CLAY, [6, 14, 34][fine]!, { paints: fine ? [...Array(7).fill(CLAY), SOIL] as Paint[] : [CLAY, SOIL] });
+export const potOf = (s: Shape, q: number, foot: number, fine: Near): void => turned(s, [0, 0, 0], fine ? [[q * .68, 0], [q * .95, foot * .8], [q * 1.1, foot * .8], [q * 1.14, foot * .84], [q * 1.14, foot * .97], [q * 1.1, foot], [q * .98, foot], [q * .95, foot * .9], [0, foot * .9]] : [[q * .7, 0], [q * 1.1, foot], [0, foot]], CLAY, [6, 14, 34][fine]!, { paints: fine ? [...Array(7).fill(CLAY), SOIL] as Paint[] : [CLAY, SOIL] });
 /** A clay pot with big leaves, its foot at the origin. `size` is about its height. `close`: fine enough to stand half a metre from the lens. */
 export function leafPot(s: Shape, o: Plant & { size?: number; close?: boolean; pot?: boolean }): void {
   const r = dice(o.seed * 41 + 6), z = o.size ?? .6, fine: Near = o.far ? 0 : o.close ? 2 : 1, foot = o.pot === false ? 0 : z * .42, q = z * .24, stand = o.of !== 'leaves', leaves = o.of !== 'stand', age = r() * 2;
